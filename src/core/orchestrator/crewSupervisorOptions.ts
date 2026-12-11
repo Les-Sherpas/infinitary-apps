@@ -668,6 +668,7 @@ export type CrewSupervisorOptions = {
    * close" and "Work outside the pass"); absent, the work only runs.
    */
   step?: StepRunner;
+  sendDraftOnly?: import("./changeDelivery").ChangeDelivery["sendDraftOnly"];
   /**
    * Put the change in where the project lives (the forge seam), injected
    * beside check_pr_ci; a merge under the captain's kept approval passes

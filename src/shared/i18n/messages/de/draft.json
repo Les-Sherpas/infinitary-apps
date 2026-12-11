@@ -1,0 +1,9 @@
+{
+  "draftOnlyAsks": "Dein Klick bittet {who} um ein Review.",
+  "draftOnlyButton": "Nur zum Review senden",
+  "draftOnlyEligible": "Keine automatischen Anfragen. Zur Genehmigung berechtigt: {who}.",
+  "draftOnlyMoved": "Die Version hat sich beim Senden geändert. Die angefragten Personen sehen möglicherweise die neuere Version. Das Zusammenführen wurde nicht genehmigt.",
+  "draftOnlyNotSent": "Der Entwurf hat sich geändert oder ließ sich nicht prüfen. Es wurde keine Anfrage gesendet.",
+  "draftOnlyRecipientsUnknown": "Der Host hat nicht angegeben, wer gefragt würde.",
+  "draftOnlyUnknown": "Die App konnte nicht bestätigen, dass der Entwurf zum Review bereit ist. Sie sendet die Anfrage nicht erneut."
+}

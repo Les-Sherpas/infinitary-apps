@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "send-draft-without-merging",
+      "kind": "feature",
+      "area": "cards",
+      "title": "Send an existing draft for review without approving a merge",
+      "body": "If your task’s pull request is already a draft, its merge card can now show Send for review only. The card says who the host will ask or who may approve, and a reply can request another reviewer. Sending the draft never approves a merge, even if no review is required.",
+      "picture": {"dark":"send-draft-without-merging-dark.webp","light":"send-draft-without-merging-light.webp","alt":"A draft pull request card naming a reviewer above the Send for review only button."},
+      "docsSite": ["cards-and-decisions", "projects"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

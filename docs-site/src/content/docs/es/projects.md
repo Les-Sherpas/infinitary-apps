@@ -247,6 +247,8 @@ Desactívalo, y el trabajo que supera las comprobaciones puede fusionarse sin pr
 Mientras está activada, cada solicitud de incorporación de cambios se abre como borrador, y **Enviar a revisión** en su tarjeta la marca como lista para revisión.
 Si el servicio del proyecto rechaza los borradores, la solicitud no se abre hasta que desactives esta opción.
 
+Con este ajuste desactivado, puedes enviar a revisión un borrador existente de la tarea sin aprobar su fusión.
+
 **Tarjetas de decisión** decide quién responde las tarjetas de decisión de un tripulante en este repositorio.
 **Preguntarme**, la opción predeterminada, te espera en cada tarjeta.
 **Recomendar por defecto** sigue esperándote, con las respuestas recomendadas de cada tarjeta ya marcadas, así que un toque en su opción sugerida las acepta.

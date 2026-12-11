@@ -3,6 +3,7 @@ import { ChangeContext, type ChangeDeliveryOptions } from "./changeContext";
 import { ChangeMerge } from "./changeMerge";
 import { ChangePublication } from "./changePublication";
 import { CheckChangeTool } from "./checkChangeTool";
+import { sendDraftOnly } from "./draftHandoff";
 import { DraftReadiness } from "./draftReadiness";
 import { MergeCardSteps } from "./mergeCardSteps";
 import { MergeReviews } from "./mergeReviews";
@@ -19,6 +20,7 @@ export type ChangeDelivery = {
   checks: ChangeChecks;
   merges: ChangeMerge;
   reviews: MergeReviews;
+  sendDraftOnly: (taskId: string, cardId: string, offerId: string, round: string) => Promise<void>;
   settleHooks: Pick<SettleServiceHost, "mergePullRequest" | "removeQueuedApproval" | "mergeReview">;
   checkTool: CheckChangeTool;
   publication: ChangePublication;
@@ -46,6 +48,7 @@ export function createChangeDelivery(options: ChangeDeliveryOptions): ChangeDeli
     checks,
     merges,
     reviews,
+    sendDraftOnly: sendDraftOnly.bind(null, context),
     settleHooks: {
       mergePullRequest: merges.merge.bind(merges),
       removeQueuedApproval: merges.removeQueuedApproval.bind(merges),

@@ -247,6 +247,8 @@ Schalte es aus, und Arbeit, die die Überprüfungen besteht, darf ohne Rückfrag
 Solange es an ist, öffnet sich jeder Pull Request als Entwurf, und **Zum Review senden** auf seiner Karte markiert ihn als bereit zum Review.
 Wo der Host des Projekts Entwürfe ablehnt, öffnet sich der Pull Request erst, wenn du dies ausschaltest.
 
+Auch bei ausgeschalteter Einstellung kannst du einen bestehenden Entwurf der Aufgabe zum Review senden, ohne das Zusammenführen zu genehmigen.
+
 **Entscheidungskarten** legt fest, wer in diesem Repository die Entscheidungskarten eines Crewmitglieds beantwortet.
 **Mich fragen**, die Voreinstellung, wartet bei jeder Karte auf dich.
 **Standards vorschlagen** wartet weiter auf dich, mit den empfohlenen Antworten jeder Karte schon ausgewählt, sodass ein Klick auf ihre vorgeschlagene Wahl sie übernimmt.

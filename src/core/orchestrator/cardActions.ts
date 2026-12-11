@@ -71,6 +71,7 @@ import { CardWriteAsks, type TakenCard } from "./cardWriteAsks";
 import { recordMergeClick } from "./carefulRepair";
 import type { CrewCore } from "./crewCore";
 import { SUPERVISOR_STEER } from "./crewRuntime";
+import { currentHandoff } from "./draftHandoff";
 import type { WriteAskSent } from "./githubGateway";
 import { standingAuthorization } from "./mergeAuthorization";
 import { MergeCardActions } from "./mergeCardActions";
@@ -552,7 +553,7 @@ export class CardActions {
     const chrome = source === "chrome" ? chromeValue(value) : undefined;
     const answers = chrome?.answers;
     const decisionTaskId = card.taskId ?? associated?.id;
-    if (source === "frame" && (chosen.effect || chosen.care || chosen.critique)) {
+    if (source === "frame" && (chosen.effect || chosen.care || chosen.critique || chosen.sendDraft)) {
       throw new Error("This action is available only from the card controls.");
     }
     if (chosen.critique) return new PlanCritiques(this.core).press(card, anythingElseOf(answers));
@@ -623,6 +624,34 @@ export class CardActions {
     const effect = chosen.effect;
     // The one merge effect (INF-2744), whichever pull request it names.
     const merge = mergeEffectOf(chosen);
+    if (chosen.sendDraft) {
+      const gesture = submission === undefined ? undefined : gestureSchema.safeParse(submission);
+      if (
+        source !== "chrome" ||
+        chosen.effect ||
+        chosen.care ||
+        chosen.passes ||
+        !card.taskId ||
+        !card.offerId ||
+        chosen.sendDraft !== this.merges.sendOnlyRound(card) ||
+        !this.core.options.sendDraftOnly ||
+        (gesture &&
+          (!gesture.success ||
+            gesture.data.remounted ||
+            gesture.data.offerId !== card.offerId ||
+            gesture.data.lifecycleId !== card.lifecycleId))
+      )
+        throw new CardChoiceUnavailableError("action-changed");
+    }
+    if (
+      merge &&
+      !merge.review &&
+      (associated?.delivery?.completionOffers?.some(
+        (o) => o.cardId === card.id && o.offerId === card.offerId && !!o.sendRound,
+      ) ||
+        currentHandoff(associated?.delivery)?.draft)
+    )
+      throw new CardChoiceUnavailableError("action-changed");
     // A merge click merges the change its card was shown for, at the version
     // it showed: a card behind its change is refused (`mergeBehind`), and
     // the card is held or redrawn at once, so the next look shows why.
@@ -1075,6 +1104,15 @@ export class CardActions {
     // the card's version before the merge below runs, so it merges now.
     if (exception && card.taskId && !closedAnswer)
       this.merges.passChecksFromCard(card, exception, chosen.label, anythingElseOf(answers));
+    if (chosen.sendDraft && card.taskId && card.offerId && source === "chrome") {
+      const taskId = card.taskId;
+      void this.core.options.sendDraftOnly!(taskId, card.id, card.offerId, chosen.sendDraft)
+        .finally(() => this.steerChoice(taskId, card, source, choice, undefined, kept, true))
+        .catch((caught: unknown) =>
+          console.warn("[crew] review-only handoff did not finish:", caught),
+        );
+      return {};
+    }
     // The merge card's click (INF-2744): the one merge effect, whichever
     // pull request it names and whatever it declared follows. Only this
     // chrome click runs it; the declaration granted nothing.

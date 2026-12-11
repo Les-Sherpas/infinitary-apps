@@ -75,6 +75,7 @@ import { allowsStop, standingAction, standingRefusal, standingStrip, yesStrip } 
 import { type CardChecksDeps, pendingCiGate } from "./crewmateCardChecks";
 import type { TaskRuntime } from "./crewRuntime";
 import type { CrewSupervisorOptions, FirstmateHooks } from "./crewSupervisorOptions";
+import { currentHandoff } from "./draftHandoff";
 import {
   type CoveredFailure,
   coveredNextStep,
@@ -1394,7 +1395,17 @@ export class CrewmateCards {
         });
       return;
     }
+    const handoff = currentHandoff(record.delivery);
     this.host.keepOffer(taskId, offers, {
+      ...(handoff &&
+      !contribution &&
+      baseline &&
+      handoff.head === head &&
+      handoff.number === prNumber
+        ? handoff.draft
+          ? { sendRound: handoff.round }
+          : { afterDraft: handoff.round }
+        : {}),
       cardId,
       offerId,
       headSha: head,
@@ -1449,7 +1460,11 @@ export class CrewmateCards {
     const kept = coveringApproval(record, head, review);
     // A pull request merged outside the app leaves nothing for the approval
     // to merge: its card closes the task out instead.
-    if (!kept || (!review && record?.delivery?.ci === "merged")) return undefined;
+    if (
+      !kept ||
+      (!review && (record?.delivery?.ci === "merged" || currentHandoff(record?.delivery)?.draft))
+    )
+      return undefined;
     const reading = review ? undefined : record?.delivery;
     const failure: CoveredFailure =
       !reading || !head || reading.headSha !== head || currentCheckStatus(reading) !== "red"

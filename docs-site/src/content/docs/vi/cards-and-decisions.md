@@ -293,6 +293,9 @@ Khi máy chủ dự án vẫn cần một người rà soát, nút ghi **Gộp n
 Khi việc gộp của một dự án cần rà soát, pull request của nó mở dưới dạng bản nháp, và nút ghi **Gửi đi rà soát**: lần nhấp của bạn đánh dấu nó sẵn sàng cho những người rà soát mà thẻ nêu tên, hoặc cho biết ai có thể phê duyệt khi máy chủ không yêu cầu ai cả, và thay đổi được gộp ngay khi được phê duyệt.
 Xem [Tác vụ đầu tiên của bạn](/vi/your-first-task/) để biết mỗi nút làm gì trong khi các kiểm tra đang chạy hoặc sau khi chúng thất bại.
 
+Nếu pull request của tác vụ đã tồn tại dưới dạng bản nháp, **Chỉ gửi đi rà soát** đánh dấu bản nháp là sẵn sàng mà không phê duyệt việc gộp, ngay cả khi các kiểm tra bỏ qua bản nháp.
+Nêu tên một người trong câu trả lời sẽ yêu cầu họ rà soát chứ không đánh dấu bản nháp là sẵn sàng.
+
 ## Phản biện một kế hoạch {#critique-a-plan}
 
 Thẻ kế hoạch đã sẵn sàng để duyệt có nút **Phản biện** bên trái nút chính.

@@ -24,6 +24,7 @@ import { branchCheckTarget, currentChecksPassed } from "./branchCheckException";
 import type { CardActionUndone } from "./captainWakes";
 import { namedFailedChecks } from "./checkVerdicts";
 import type { CrewCore } from "./crewCore";
+import { offeredHandoff } from "./draftHandoff";
 import { approvableOffer, matchesOfferDestination, taskPull } from "./mergeAuthorization";
 import { publicationRepo } from "./publicationRepo";
 import { offeredDraftReview, offeredPullReview } from "./pullReviews";
@@ -202,6 +203,13 @@ export class MergeCardActions {
         current.number,
       ) !== undefined
     );
+  }
+
+  sendOnlyRound(card: Card): string | null | undefined {
+    const record = card.taskId ? this.core.options.tasks.get(card.taskId) : undefined;
+    if (!record || card.author !== "crewmate") return undefined;
+    const h = offeredHandoff(record, card.id, card.offerId);
+    return h ? (this.mergeBehind(card, record) ? null : h.round) : h;
   }
 
   /**

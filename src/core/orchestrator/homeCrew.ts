@@ -491,6 +491,7 @@ export function startHomeCrew({
       });
     },
     ...changeDelivery.settleHooks,
+    sendDraftOnly: changeDelivery.sendDraftOnly,
     // An integration's ask runs through its binding, a reader's web page
     // through its page reader; every other is a forge write.
     sendWriteAsk: (taskId, askId, choice) => {

@@ -220,6 +220,8 @@ Turn it off, and work that passes the checks may merge without asking you.
 While it is on, each pull request opens as a draft, and **Send for review** on its merge card marks it ready for review.
 Where the project's host refuses drafts, the pull request does not open until you turn this off.
 
+With this setting off, a task can still send its existing draft for review without approving a merge.
+
 **Decision cards** decides who answers a crewmate's decision cards in this repository.
 **Ask me**, the default, waits for you on every card.
 **Recommend defaults** still waits for you, with each card's recommended answers already picked, so one press of its suggested choice accepts them.

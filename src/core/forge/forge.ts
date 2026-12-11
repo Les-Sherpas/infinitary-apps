@@ -228,6 +228,8 @@ export type ForgePull = {
    * failed read is `unknown`, never `none`.
    */
   review?: import("@shared/pullReview").PullReview;
+  /** Reviewers actually listed on readback, not the people eligible under branch rules. */
+  requestedReviewers?: import("@shared/pullReview").PullReviewer[];
   mergeable?: boolean | null;
   mergeableState?: string;
   /**
@@ -666,7 +668,7 @@ export interface Forge {
    * now: the pinned read a kept merge approval runs on. Absent on a kind
    * with no pull requests.
    */
-  pull?(number: number, options?: { description: true }): Promise<ForgePull>;
+  pull?(number: number, options?: { description: true } | "read-recipients"): Promise<ForgePull>;
   /**
    * The pull request's comments, line comments and reviews changed at or
    * after `since` (the host's own time), or every one without it (docs/forge.md,

@@ -134,6 +134,10 @@ export type CompletionOffer = {
   shownFor?: number;
   /** Project address as shown; absence cannot authorize a numbered request. */
   destination?: { repoId: string; origin: string; branch: string };
+  /** These offers can only send the draft. They cannot become merge offers after readback. */
+  sendRound?: string;
+  /** A separate offer made after the draft became ready, never the offer that sent it. */
+  afterDraft?: string;
   /** A move retired this offer; a return to that address cannot revive it. */
   retired?: true;
   /** The merge card declared the task continues after this merge (INF-2744). */
@@ -298,6 +302,8 @@ export type MergeAuthorization = {
   /** Even a project-policy fallback from the merge question covers only the offered version. */
   questionHead?: string;
   direction?: DirectionApproval;
+  /** Only a fresh merge click made after this review-only handoff. */
+  afterDraft?: string;
   /**
    * Kept in the captain's name from the captain's words recorded as passing
    * asking first, never from a click (`SettleService.mergeOnCaptainWords`):
@@ -518,6 +524,22 @@ export type TaskDelivery = {
    * ready again under that approval once a person returns it to a draft.
    */
   reviewDraft?: import("@shared/pullReview").ReviewDraft;
+  /** Publication, not a branch lookup, establishes ownership of a review-only handoff. */
+  ownPublishedPull?: { origin: string; branch: string; number: number; head: string; url: string };
+  draftHandoff?: {
+    origin: string;
+    branch: string;
+    number: number;
+    head: string;
+    url: string;
+    draft: boolean;
+    round: string;
+    /** A merge card already on offer when a refresh first discovered this draft. */
+    existingOffer?: { cardId: string; offerId: string };
+    asks?: import("@shared/pullReview").PullReviewer[];
+    eligible?: true;
+    attempt?: { offer: string; confirmed: boolean };
+  };
   /**
    * Where the comment reading of the task's pull request stands
    * (docs/forge.md, "Comments on a pull request"): what it last read, so a

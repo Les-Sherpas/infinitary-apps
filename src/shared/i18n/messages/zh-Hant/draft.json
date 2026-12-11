@@ -1,0 +1,9 @@
+{
+  "draftOnlyAsks": "按下後會請 {who} 審查。",
+  "draftOnlyButton": "僅送交審查",
+  "draftOnlyEligible": "不會自動要求審查。可核准者：{who}。",
+  "draftOnlyMoved": "送出就緒要求期間版本已變更。審查者可能會看到較新的版本。未核准合併。",
+  "draftOnlyNotSent": "草稿已變更或無法確認。未送出就緒要求。",
+  "draftOnlyRecipientsUnknown": "託管平台未說明會向誰要求審查。",
+  "draftOnlyUnknown": "應用程式無法確認草稿已就緒，不會再次送出要求。"
+}

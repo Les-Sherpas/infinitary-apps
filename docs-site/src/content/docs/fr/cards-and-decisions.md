@@ -293,6 +293,9 @@ Quand l’hébergeur du projet attend encore la revue d’une personne, le bouto
 Quand les fusions d’un projet demandent une revue, sa demande de tirage s’ouvre en brouillon, et le bouton indique **Envoyer en revue** : votre clic la marque comme prête pour les personnes que la carte nomme, ou la carte indique qui peut l’approuver quand l’hébergeur ne sollicite personne, et la modification est fusionnée une fois approuvée.
 Voir [Votre première tâche](/fr/your-first-task/) pour ce que fait chaque bouton pendant que les vérifications tournent ou après leur échec.
 
+Si la demande de tirage de la tâche existe déjà à l’état de brouillon, **Envoyer en revue uniquement** la marque comme prête sans approuver sa fusion, même si les vérifications ignorent les brouillons.
+Nommer une personne dans une réponse lui demande une revue, sans marquer le brouillon comme prêt.
+
 ## Faire critiquer un plan {#critique-a-plan}
 
 Une carte de plan prête à approuver a un bouton **Critiquer** à gauche de son bouton principal.

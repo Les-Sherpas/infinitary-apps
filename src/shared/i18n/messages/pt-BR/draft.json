@@ -1,0 +1,9 @@
+{
+  "draftOnlyAsks": "Ao clicar, você pede uma revisão a {who}.",
+  "draftOnlyButton": "Enviar apenas para revisão",
+  "draftOnlyEligible": "Sem pedidos automáticos. Pode aprovar: {who}.",
+  "draftOnlyMoved": "A versão mudou durante o pedido. Os revisores podem ver a versão mais recente. Nenhuma mesclagem foi aprovada.",
+  "draftOnlyNotSent": "O rascunho mudou ou não pôde ser verificado. Nenhum pedido foi enviado.",
+  "draftOnlyRecipientsUnknown": "O servidor não informou a quem seria pedida a revisão.",
+  "draftOnlyUnknown": "O aplicativo não conseguiu confirmar se o rascunho ficou pronto. Não repetirá o pedido."
+}

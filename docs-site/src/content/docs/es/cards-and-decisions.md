@@ -293,6 +293,9 @@ Cuando el servidor del proyecto todavía necesita la revisión de una persona, e
 Cuando las fusiones de un proyecto necesitan revisión, su solicitud de incorporación de cambios se abre como un borrador, y el botón dice **Enviar a revisión**: tu clic la marca como lista para las personas que nombra la tarjeta, o la tarjeta dice quién puede aprobarla cuando el servicio no pide revisión a nadie, y el cambio se fusiona cuando se aprueba.
 Consulta [Tu primera tarea](/es/your-first-task/) para saber qué hace cada botón mientras las comprobaciones están en curso o después de que fallan.
 
+Si la solicitud de incorporación de cambios de la tarea ya existe como borrador, **Enviar solo para revisión** la marca como lista sin aprobar la fusión, incluso si las comprobaciones omiten los borradores.
+Nombrar a alguien en una respuesta le pide una revisión; no marca el borrador como listo.
+
 ## Criticar un plan {#critique-a-plan}
 
 Una tarjeta de plan lista para aprobar tiene un botón **Criticar** a la izquierda de su botón principal.

@@ -423,6 +423,7 @@ export class CrewSupervisor {
         this.settling.declared.closeAnsweredTask(card, resolved, by, carried),
       settleFacts: (taskId, part, target) => this.settleFacts.strip(taskId, part, target),
       mergeLabel: (card) => this.cardActions.merges.mergeLabel(card),
+      sendOnlyRound: (card) => this.cardActions.merges.sendOnlyRound(card),
       mergeAnyway: (card) => this.cardActions.merges.mergeAnyway(card),
       mergeBehind: (card) => this.cardActions.merges.mergeBehind(card),
       mergeFellBehind: (cardId, behind) => this.mergeFellBehind(cardId, behind),
@@ -1124,7 +1125,12 @@ export class CrewSupervisor {
       : origin && repoId && record
         ? { repoId, origin, branch: currentChange(record.delivery, record.branch).branch }
         : undefined;
-    offer = { ...offer, destination, ...(previous?.retired ? { retired: true } : {}) };
+    offer = {
+      ...offer,
+      destination,
+      ...(previous?.sendRound ? { sendRound: previous.sendRound } : {}),
+      ...(previous?.retired ? { retired: true } : {}),
+    };
     const all = [
       ...offers.filter((entry) => entry.cardId !== offer.cardId || entry.offerId !== offer.offerId),
       offer,

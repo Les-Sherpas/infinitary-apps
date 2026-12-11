@@ -30,9 +30,11 @@ import {
   checksSpanWords,
 } from "@shared/checksSpan";
 import { type FactDotState, factDotSvg } from "@shared/factDot";
+import { sameRequestLink } from "@shared/forge";
 import { changePageUrl } from "@shared/forgeKinds";
 import { overrideCellWords, overrideWords, standingOverride } from "@shared/holds";
 import { formatList } from "@shared/i18n/format";
+import * as m from "@shared/i18n/messages.generated";
 import {
   englishOf,
   type Said,
@@ -84,6 +86,7 @@ import { TaskService } from "../tasks/taskService";
 import { escapeCardText } from "./cardText";
 import { checkVerdicts } from "./checkVerdicts";
 import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
+import { currentHandoff } from "./draftHandoff";
 import { offeredDraftReview, offeredPullReview } from "./pullReviews";
 import { reviewCoversHead, reviewPassesUnpushed, reviewSameFilesAt } from "./reviewCarry";
 
@@ -106,6 +109,7 @@ export type SettleFactsReading = {
   othersOpen: () => boolean;
   /** The words a settle card's merge reads now, when the host names it; undefined leaves it. */
   mergeLabel?: (card: Card) => string | undefined;
+  sendOnlyRound?: (card: Card) => string | null | undefined;
   mergeAnyway?: (card: Card) => string | undefined;
   /**
    * Why a merge card no longer shows its task's current change
@@ -214,7 +218,8 @@ export function settleCardFacts(card: Card, read: SettleFactsReading): Card {
   // card current again gets back the merge the line kept; a line on a card
   // with no offer to compare is dropped and brings nothing back.
   const line = HELD_LINE.test(card.body);
-  const behind = line || card.actions.some(merges) ? read.behind?.(card) : undefined;
+  const behind =
+    line || card.actions.some((a) => merges(a) || a.sendDraft) ? read.behind?.(card) : undefined;
   if (line && read.behind && !holdsMerge(behind)) {
     const ids = new Set(card.actions.map((action) => action.id));
     const back = behind === undefined ? [] : (heldMerges(card.body) ?? []);
@@ -282,6 +287,34 @@ export function settleCardFacts(card: Card, read: SettleFactsReading): Card {
       actions: [...actions.slice(0, at), action, ...actions.slice(at)],
     };
   };
+  // Never relabel a merge as a send. Even a stale window must submit a different action ID.
+  const sending = card.actions.find((a) => a.sendDraft);
+  if ((sending || card.actions.some(merges)) && read.sendOnlyRound) {
+    const round = read.sendOnlyRound(card);
+    if (round === null)
+      card = {
+        ...card,
+        actions: card.actions.filter((a) => !merges(a) && !a.passes && !a.sendDraft),
+      };
+    else if (sending && sending.sendDraft !== round)
+      card = { ...card, actions: card.actions.filter((a) => !a.sendDraft) };
+    else if (round && !sending)
+      card = {
+        ...card,
+        actions: card.actions
+          .filter((a) => !a.passes)
+          .map((a) =>
+            merges(a)
+              ? {
+                  id: `send-draft-${round}`,
+                  label: m.draftOnlyButton(),
+                  default: true,
+                  sendDraft: round,
+                }
+              : a,
+          ),
+      };
+  }
   const facts = withMergeClosesLine(
     read.facts(taskFactsPartOf(card)),
     card.actions,
@@ -649,14 +682,16 @@ export class SettleFacts {
     const approval = offeredPullReview(factsDelivery);
     // The crew's review draft (docs/forge.md, "A project whose merges need a
     // review"): who the click would ask, before anyone has seen it.
-    const draft = offersReviewDraft(factsDelivery);
+    const handoff = currentHandoff(factsDelivery);
+    const sendOnly = handoff?.draft;
+    const draft = sendOnly || offersReviewDraft(factsDelivery);
     if (draft) {
       const kept = offeredDraftReview(factsDelivery);
       state(
         "approval",
         "idle",
         saidMark(said("settleApprovalLabel")),
-        saidMark(draftApprovalWords(kept)),
+        saidMark(sendOnly ? draftOnlyWords(handoff) : draftApprovalWords(kept)),
       );
     } else if (approval) {
       const who = reviewWho(approval);
@@ -1202,6 +1237,11 @@ function nonCurrentDelivery(
       ...(override ? { override: override as TaskDelivery["override"] } : {}),
       ...(pullReview ? { pullReview } : {}),
       ...(reviewDraft ? { reviewDraft } : {}),
+      ...(record.delivery?.draftHandoff?.number === prNumber &&
+      !record.delivery?.checkTarget &&
+      sameRequestLink(prUrl, record.delivery?.draftHandoff?.url)
+        ? { draftHandoff: record.delivery?.draftHandoff }
+        : {}),
     },
   };
 }
@@ -1368,6 +1408,13 @@ export function storyNoteMergeReceipt(record: TaskRecord, card: Card): ChangeRec
   const landed = record.delivery?.landedHead;
   if (story && landed && story !== landed) return undefined;
   return receipt;
+}
+
+function draftOnlyWords(review: NonNullable<TaskDelivery["draftHandoff"]>): Said {
+  if (!review?.asks) return said("draftOnlyRecipientsUnknown");
+  if (!review.asks.length) return said("settleApprovalDraftNoOne");
+  const who = formatList([...new Set(review.asks.map(reviewerHandle))]);
+  return review.eligible ? said("draftOnlyEligible", { who }) : said("draftOnlyAsks", { who });
 }
 
 /**

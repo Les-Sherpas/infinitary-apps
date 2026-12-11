@@ -168,6 +168,8 @@ export const cardActionSchema = z.object({
    * it, and a body's script cannot press it.
    */
   critique: z.literal(true).optional(),
+  /** Only the host binds this send to a draft observation; it carries no merge effect. */
+  sendDraft: z.string().optional(),
   /** The choice says no to every other one (INF-3108); a decision with none gets `withAppDecline`'s. */
   declines: z.literal(true).optional(),
   /** A put-off ("Not until…", INF-3846 piece 3): the host keeps the card and raises it again (`./putOff`). */
@@ -337,7 +339,12 @@ export const MERGE_HELD_MARK = "data-inf-merge-held";
  */
 type FactsCard = Pick<Card, "actions" | "reviewTaskId" | "risk"> & { body?: string };
 export function takesTaskFacts(card: FactsCard): boolean {
-  if (card.reviewTaskId || card.body?.includes(MERGE_HELD_MARK)) return true;
+  if (
+    card.reviewTaskId ||
+    card.body?.includes(MERGE_HELD_MARK) ||
+    card.actions.some((a) => a.sendDraft)
+  )
+    return true;
   if (card.actions.some((action) => settleEffectOf(action) || mergeEffectOf(action))) return true;
   return card.risk !== undefined && card.actions.length === 0;
 }

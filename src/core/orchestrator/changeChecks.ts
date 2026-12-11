@@ -55,6 +55,7 @@ import {
 import { observeCheckRepair } from "./checkRepair";
 import { armWatch, type WatchedCheck, type WatchedReading } from "./checkWatch";
 import { manualHoldWords } from "./deliveryWakes";
+import { observeHandoff } from "./draftHandoff";
 import type { DraftReadiness } from "./draftReadiness";
 import type { MainBranchReading } from "./mainCheckWake";
 import { closingApprovalOn } from "./mergeAuthorization";
@@ -210,13 +211,13 @@ export class ChangeChecks {
       }
       const words = changeWords(forge, change);
       // Finished checks are when the merge card goes up: the review that may
-      // still hold the merge is read with them (docs/forge.md, "A review the
-      // host requires"). A failed read keeps the last review reading.
+      // still hold the merge is read with them. Read drafts even with pending checks:
+      // their checks may start only after an explicit send.
       const reviewed =
         !checks.problem &&
         change.number !== undefined &&
         forge.pull &&
-        !this.checksPending(record, { change, forge, ...project }, checks)
+        (change.draft || !this.checksPending(record, { change, forge, ...project }, checks))
           ? await forge.pull(change.number).catch(() => undefined)
           : undefined;
       this.assertCheckTarget(record, change);
@@ -687,6 +688,7 @@ export class ChangeChecks {
 
   /** Keep the review a reading of a pull request carries (`observePullReview`). */
   observeReview(taskId: string, pull: ForgePull): void {
+    observeHandoff(this.context, taskId, pull);
     observePullReview(
       this.options.tasks,
       taskId,

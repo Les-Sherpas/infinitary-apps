@@ -252,6 +252,9 @@ When the project's host still needs a person's review, the button reads **Merge 
 When a project's merges need a review, its pull request opens as a draft, and the button reads **Send for review**: your click marks it ready for the reviewers the card names, or says who may approve where the host asks no one, and the change merges once approved.
 See [Your first task](/your-first-task/) for what each button does while the checks run or after they fail.
 
+If the task’s pull request already exists as a draft, **Send for review only** marks it ready without approving a merge, even when checks skip drafts.
+A reply naming a reviewer asks that person for review; it does not mark the draft ready.
+
 ## Critique a plan
 
 A plan card that is ready to approve has a **Critique** button left of its main button.

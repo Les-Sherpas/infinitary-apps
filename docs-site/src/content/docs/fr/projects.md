@@ -247,6 +247,8 @@ Désactivez-le, et le travail qui réussit les vérifications peut fusionner san
 Tant qu’elle est activée, chaque demande de tirage s’ouvre en brouillon, et **Envoyer en revue** sur sa carte la marque comme prête pour la revue.
 Si l’hébergeur du projet refuse les brouillons, la demande de tirage ne s’ouvre pas tant que vous ne désactivez pas cette option.
 
+Même si ce réglage est désactivé, vous pouvez envoyer un brouillon existant de la tâche en revue sans approuver sa fusion.
+
 **Cartes de décision** décide qui répond aux cartes de décision d’un équipier dans ce dépôt.
 **Me demander**, le réglage par défaut, vous attend sur chaque carte.
 **Proposer les choix par défaut** vous attend toujours, avec les réponses recommandées de chaque carte déjà cochées : un clic sur son option proposée les accepte.

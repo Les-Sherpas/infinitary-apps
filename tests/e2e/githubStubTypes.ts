@@ -69,7 +69,7 @@ export type StubCheckRun = {
  * `reviewDecision` and review requests say it.
  */
 export type StubReview = {
-  decision: "REVIEW_REQUIRED" | "CHANGES_REQUESTED" | "APPROVED";
+  decision: "REVIEW_REQUIRED" | "CHANGES_REQUESTED" | "APPROVED" | null;
   /** Who was asked and has not answered: a person's login or a team's slug. */
   requested?: { login?: string; team?: string; codeOwner?: boolean }[];
   /** Whose newest review asks for changes. */

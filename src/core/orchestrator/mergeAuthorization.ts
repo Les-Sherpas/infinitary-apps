@@ -144,7 +144,7 @@ export function approvableOffer(
   const baseline = record.delivery?.completionOffers?.find(
     (offer) => offer.cardId === card.cardId && offer.offerId === card.offerId,
   );
-  if (!baseline) return undefined;
+  if (!baseline || baseline.sendRound) return undefined;
   const pull =
     resolved ??
     (changes ? taskPull(record, changes, baseline.prNumber, baseline.destination) : undefined);

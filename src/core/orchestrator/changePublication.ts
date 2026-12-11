@@ -971,6 +971,28 @@ export class ChangePublication {
         this.options.tasks.delivery.recordChangeEvidence(taskId, {
           reviewDraft: { number: change.number, draft: change.draft === true },
         });
+      const origin = this.context.approvedOrigin(taskId);
+      if (
+        own &&
+        !prerequisite &&
+        !reviewDraft &&
+        selectedRequest === undefined &&
+        origin &&
+        !contributesUpstream(current.delivery?.contribution) &&
+        change.number !== undefined &&
+        change.url &&
+        change.branch === record.branch
+      ) {
+        this.options.tasks.delivery.recordChangeEvidence(taskId, {
+          ownPublishedPull: {
+            origin,
+            branch: change.branch,
+            number: change.number,
+            head: change.headSha,
+            url: change.url,
+          },
+        });
+      }
       // The change it opened or answered becomes current only once it is
       // there: a refused call leaves the current change as it was (INF-3717).
       if (own && this.options.tasks.get(taskId)?.delivery?.checkTarget)

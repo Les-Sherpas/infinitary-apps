@@ -1,0 +1,9 @@
+{
+  "draftOnlyAsks": "クリックすると {who} にレビューを依頼します。",
+  "draftOnlyButton": "レビューのみに送る",
+  "draftOnlyEligible": "自動依頼はありません。承認できる人：{who}。",
+  "draftOnlyMoved": "リクエスト中にバージョンが変わりました。レビュアーには新しいバージョンが表示される場合があります。マージは承認していません。",
+  "draftOnlyNotSent": "ドラフトが変更されたか、確認できませんでした。リクエストは送信していません。",
+  "draftOnlyRecipientsUnknown": "依頼先をホストから確認できませんでした。",
+  "draftOnlyUnknown": "ドラフトがレビュー可能になったか確認できませんでした。リクエストは再送しません。"
+}

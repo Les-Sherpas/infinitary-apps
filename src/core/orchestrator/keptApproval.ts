@@ -16,6 +16,7 @@ import { TaskService } from "../tasks/taskService";
 import type { RepoRegistry } from "../workspace/repoRegistry";
 import { currentCarefulApproval, endCarefulApproval, recordCarefulApproval } from "./carefulRepair";
 import type { MergeGuard, PrOutcome } from "./changeMerge";
+import { currentHandoff } from "./draftHandoff";
 import {
   approvableOffer,
   candidateHead,
@@ -579,6 +580,17 @@ export class KeptApproval {
     const shown = record.delivery?.completionOffers?.find(
       (item) => item.cardId === approval.cardId && item.offerId === approval.offerId,
     );
+    const handoff = !review && currentHandoff(record.delivery);
+    if (
+      !review &&
+      (shown?.sendRound ||
+        (handoff &&
+          (handoff.draft ||
+            declared.issuer === "autonomy" ||
+            declared.fromWords ||
+            shown?.afterDraft !== handoff.round)))
+    )
+      return undefined;
     const pull = shown ? taskPull(record, changes, shown.prNumber, shown.destination) : undefined;
     const targetRepo = shown?.destination
       ? this.host.repos.get(shown.destination.repoId)
@@ -622,6 +634,7 @@ export class KeptApproval {
       ...(declared.questionHead ? { questionHead: declared.questionHead } : {}),
       ...(declared.direction ? { direction: declared.direction } : {}),
       ...(declared.fromWords ? { fromWords: true } : {}),
+      ...(handoff && shown?.afterDraft ? { afterDraft: shown.afterDraft } : {}),
       at: now,
       card: {
         id: approval.cardId,

@@ -1,0 +1,9 @@
+{
+  "draftOnlyAsks": "Votre clic demande une revue à {who}.",
+  "draftOnlyButton": "Envoyer en revue uniquement",
+  "draftOnlyEligible": "Aucune demande automatique. Approbation possible par {who}.",
+  "draftOnlyMoved": "La version a changé pendant la demande. Les relecteurs peuvent voir la nouvelle version. Aucune fusion n’a été approuvée.",
+  "draftOnlyNotSent": "Le brouillon a changé ou sa vérification a échoué. Aucune demande n’a été envoyée.",
+  "draftOnlyRecipientsUnknown": "L’hébergeur n’a pas indiqué qui serait sollicité.",
+  "draftOnlyUnknown": "L’application n’a pas pu confirmer que le brouillon était prêt. Elle ne renverra pas la demande."
+}

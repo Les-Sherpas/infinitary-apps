@@ -56,6 +56,7 @@ export class CardFactsRefresh {
         },
         othersOpen: () => this.seams.othersOpen(taskId, card.id),
         mergeLabel: (shown) => this.host.mergeLabel?.(shown),
+        sendOnlyRound: (shown) => this.host.sendOnlyRound?.(shown),
         mergeAnyway: (shown) => this.host.mergeAnyway?.(shown),
         ...(this.host.mergeBehind
           ? {

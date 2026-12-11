@@ -49,6 +49,7 @@ import {
   projectOf,
 } from "./changeContext";
 import { UNPUSHED_COMMITS_KEPT, unpushedCommits } from "./checkedOutHead";
+import { currentHandoff } from "./draftHandoff";
 import {
   candidateHead,
   MERGE_CHECKS_HOLD_REASON,
@@ -350,6 +351,23 @@ export class ChangeMerge {
     const handed =
       guard && checked ? await this.handedOver(checked.forge, checked.change, guard) : undefined;
     if (handed) return handed;
+    const draftHold = () => {
+      const d = this.options.tasks.get(taskId)?.delivery;
+      const h = currentHandoff(d);
+      if (!h || checked?.change.number !== h.number) return undefined;
+      const approval = d?.mergeAuthorization;
+      if (
+        !h.draft &&
+        approval?.status === "standing" &&
+        approval.issuer === "captain" &&
+        guard?.approval === approval.id &&
+        approval.afterDraft === h.round
+      )
+        return undefined;
+      return "Sending a draft for review does not approve a merge. Show its current card for a separate decision.";
+    };
+    const heldDraft = draftHold();
+    if (heldDraft) return { ok: false, stop: "draft", text: heldDraft };
     // The crew's review draft goes for review first, whatever its checks
     // read: checks that skip drafts start only once it is ready, so the
     // merge reads them again from the top rather than pass on this reading.
@@ -524,7 +542,10 @@ export class ChangeMerge {
       const leaving = atDispatch(
         forge,
         guard,
-        () => guard?.beforeDispatch(change.headSha) ?? boundary?.beforeDispatch(change.headSha),
+        () =>
+          draftHold() ??
+          guard?.beforeDispatch(change.headSha) ??
+          boundary?.beforeDispatch(change.headSha),
         () => {
           dispatched = true;
         },

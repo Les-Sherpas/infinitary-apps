@@ -1262,6 +1262,14 @@ A person who returns it to a draft is respected: the same approval stops on `dra
 When the captain names a reviewer in a reply, the crew requests that person's review on the pull request.
 Evidence: `codeOwners.test.ts` holds the matching rules; each forge test maps a draft's answers and the rules' reading; `repoRegistry.test.ts` holds the record and the person's switch; `changePublication.test.ts` holds the draft opening; `settleCardFacts.test.ts` holds the strip; `changeMerge.test.ts` holds the click's one ready step and the draft a person returned to, and `changeMerge.reviewDraft.test.ts` checks the ready step's rule over every order of up to three events and replays the orders a spec check of the design found (an approval ending at the send, a lost answer, a restart); `tests/e2e/review-draft.spec.ts` carries a crewmate's change on GitHub and GitLab from its publication as a draft through the click's one ready step, a reviewer the captain names in a reply, and the reviewer's approval to one merge of the approved version; `tests/e2e/request-merge.spec.ts` learns the record from the first pull request held for a review and merges an administrator's draft at once.
 
+### Sending an existing draft without approving its merge
+
+A task may publish its change into an existing draft, or someone may return its published pull request to draft. If the project did not open it under the review rule above, its card offers **Send for review only** instead of a merge. A check reading with no checks run still reads pending. The card uses the same reviewer information and reply as a recorded draft.
+
+The task matches its publication to the open request, repository, source branch and commit. Validation drafts, selected requests, upstream contributions and branch-only changes do not qualify. Each observed return to draft gets a new offer. Only an explicit press can dispatch the ready request, and the app records the attempt before dispatch. An unanswered write is never retried automatically. The app reads the request immediately before sending and reads it back afterward: a changed commit before dispatch stops the send; a concurrent push can reach reviewers and is reported without resending. Activity names only the reviewers on the ready request, not the draft's predicted recipients.
+
+The send offer cannot mint a merge approval. Neither an existing approval nor autonomy can turn the review-only handoff into a merge. Merging the ready change needs a separate merge decision.
+
 ### Disclosing AI assistance
 
 What the crew posts to an outside contributor opens with a line saying a crewmate wrote it: today, a fork review's story comment.
