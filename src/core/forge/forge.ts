@@ -320,6 +320,9 @@ export type ForgeFailure =
   | "refused"
   | "unsupported";
 
+// i18n-exempt: the operation inside the clients’ English write-error diagnostics, not the translated Activity note.
+export const SEND_DRAFT_OPERATION = "sending the draft for review";
+
 export class ForgeError extends Error {
   constructor(
     readonly failure: ForgeFailure,

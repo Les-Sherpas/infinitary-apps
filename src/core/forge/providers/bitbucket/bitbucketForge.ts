@@ -24,6 +24,7 @@ import {
   isFullCommitId,
   isSignInForgeFailure,
   type MergeAnswer,
+  SEND_DRAFT_OPERATION,
   type WhichChange,
   whichOf,
 } from "../../forge";
@@ -698,7 +699,7 @@ export class BitbucketForge implements Forge {
       "PUT",
       this.pullRequestPath(request.id),
       { draft: false },
-      "sending the draft for review",
+      SEND_DRAFT_OPERATION,
       beforeSend,
     );
     const ready = await this.changeOf(updated.body as PullRequestJson, request.id);

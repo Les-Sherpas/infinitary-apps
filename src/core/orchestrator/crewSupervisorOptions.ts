@@ -59,7 +59,7 @@ import type { RepoRegistry } from "../workspace/repoRegistry";
 import type { WorkspaceService } from "../workspace/workspaceService";
 import type { PrCiOverall } from "./changeChecks";
 import type { MergeGuard, PrOutcome } from "./changeMerge";
-import type { WatchedReading } from "./checkWatch";
+import type { CheckWatcherHost } from "./checkWatch";
 import type { CrewmateSpec } from "./crewSession";
 import type { RunBatchFacts } from "./deliveryWakes";
 import type { WriteAskSent } from "./githubGateway";
@@ -812,7 +812,7 @@ export type CrewSupervisorOptions = {
    * again when they finish. Absent means
    * nothing is watched and a standing watch never holds the idle ladder.
    */
-  readCheckWatch?: (taskId: string) => Promise<WatchedReading>;
+  readCheckWatch?: CheckWatcherHost["read"];
   /**
    * The quiet refresh's comment reading (`PullComments.readTask`,
    * docs/forge.md "Comments on a pull request"): new comments on the task's

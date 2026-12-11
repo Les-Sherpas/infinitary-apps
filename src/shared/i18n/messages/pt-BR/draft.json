@@ -1,10 +1,17 @@
 {
   "draftOnlyAsks": "Ao clicar, você pede uma revisão a {who}.",
   "draftOnlyButton": "Enviar apenas para revisão",
+  "draftOnlyDenied": "O servidor negou a permissão para enviar este rascunho para revisão.",
   "draftOnlyEligible": "Sem pedidos automáticos. Pode aprovar: {who}.",
+  "draftOnlyMergeHold": "Enviar um rascunho para revisão não autoriza o merge. O merge exige uma decisão separada.",
+  "draftOnlyMissing": "O servidor não encontrou o rascunho.",
   "draftOnlyMoved": "A versão mudou durante o pedido. Os revisores podem ver a versão mais recente. Nenhuma mesclagem foi aprovada.",
-  "draftOnlyNotSent": "O rascunho não foi enviado para revisão.",
+  "draftOnlyNotSent": "O rascunho mudou ou não pôde ser verificado. Nenhum pedido foi enviado.",
   "draftOnlyOfferEnded": "Esta opção não corresponde mais a um rascunho a enviar. A equipe poderá mostrar outro cartão após verificar a solicitação atual.",
   "draftOnlyRecipientsUnknown": "O servidor não informou a quem seria pedida a revisão.",
-  "draftOnlyUnknown": "O aplicativo não conseguiu confirmar se o rascunho ficou pronto. Não repetirá o pedido."
+  "draftOnlyRefused": "O servidor recusou a solicitação de enviar o rascunho para revisão.",
+  "draftOnlySignIn": "O servidor não aceitou o login. O rascunho não foi enviado para revisão.",
+  "draftOnlyUnavailable": "Um erro temporário do servidor impediu o envio do rascunho para revisão.",
+  "draftOnlyUnknown": "O aplicativo não conseguiu confirmar se o rascunho ficou pronto. Não repetirá o pedido.",
+  "draftOnlyUnsupported": "O servidor não permite enviar este rascunho para revisão."
 }

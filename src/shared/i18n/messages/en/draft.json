@@ -1,10 +1,17 @@
 {
   "draftOnlyAsks": "Your click asks {who} for review.",
   "draftOnlyButton": "Send for review only",
+  "draftOnlyDenied": "The host denied permission to send this draft for review.",
   "draftOnlyEligible": "No automatic requests. {who} can approve.",
+  "draftOnlyMergeHold": "Sending a draft for review grants no merge approval. Its merge needs a separate decision.",
+  "draftOnlyMissing": "The host could not find the draft.",
   "draftOnlyMoved": "The version changed during the ready request. Reviewers may see the newer version. No merge was approved.",
-  "draftOnlyNotSent": "The draft was not sent for review.",
+  "draftOnlyNotSent": "The draft changed or could not be checked. No ready request was sent.",
   "draftOnlyOfferEnded": "This offer no longer matches an unsent draft. The crew can show a new card after verifying the current request.",
   "draftOnlyRecipientsUnknown": "The host did not identify who would be asked.",
-  "draftOnlyUnknown": "The app could not confirm the draft became ready. It will not send the request again."
+  "draftOnlyRefused": "The host refused the request to send the draft for review.",
+  "draftOnlySignIn": "The host did not accept the sign-in. The draft was not sent for review.",
+  "draftOnlyUnavailable": "A temporary host error prevented sending the draft for review.",
+  "draftOnlyUnknown": "The app could not confirm the draft became ready. It will not send the request again.",
+  "draftOnlyUnsupported": "The host does not support sending this draft for review."
 }

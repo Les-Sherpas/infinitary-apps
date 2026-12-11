@@ -53,7 +53,12 @@ import {
   type SignInFact,
 } from "./changeContext";
 import { observeCheckRepair } from "./checkRepair";
-import { armWatch, type WatchedCheck, type WatchedReading } from "./checkWatch";
+import {
+  armWatch,
+  CHECK_WATCH_FAST_READS,
+  type WatchedCheck,
+  type WatchedReading,
+} from "./checkWatch";
 import { manualHoldWords } from "./deliveryWakes";
 import { atPublishedHead, observeHandoff } from "./draftHandoff";
 import type { DraftReadiness } from "./draftReadiness";
@@ -169,7 +174,7 @@ export class ChangeChecks {
    * records pending as well as settled checks, so every surface follows a
    * new head immediately. Pending readings spend no repair round.
    */
-  async readWatched(taskId: string): Promise<WatchedReading> {
+  async readWatched(taskId: string, afterTurn = false): Promise<WatchedReading> {
     const located = this.context.locate(taskId);
     if ("said" in located) return { kind: "failed", transient: false, problem: located.said };
     const { record, forge } = located;
@@ -213,10 +218,13 @@ export class ChangeChecks {
       // Finished checks are when the merge card goes up: the review that may
       // still hold the merge is read with them (docs/forge.md, "A review the
       // host requires"). A failed read keeps the last review reading.
-      // A pending draft needs this extra read only to discover a new handoff.
+      // Do not read the full draft on each fast tick. Refresh recipients on slow reads
+      // and after a crew turn, which may have requested a reviewer on this draft.
       const origin = this.context.approvedOrigin(taskId);
       const handoff = record.delivery?.draftHandoff;
-      const discover =
+      const watch = record.delivery?.ciWatch;
+      const refresh = afterTurn || !watch || watch.tries >= CHECK_WATCH_FAST_READS;
+      const readDraft =
         change.draft &&
         change.number !== undefined &&
         !record.delivery?.checkTarget &&
@@ -225,14 +233,15 @@ export class ChangeChecks {
         !contributesUpstream(record.delivery?.contribution) &&
         record.delivery?.reviewDraft?.number !== change.number &&
         record.delivery?.validationReadiness?.number !== change.number &&
-        !(handoff?.draft && handoff.head === change.headSha && handoff.number === change.number) &&
+        (!(handoff?.draft && handoff.head === change.headSha && handoff.number === change.number) ||
+          (refresh && !handoff.attempt)) &&
         !!origin &&
         atPublishedHead(this.context, record, change, origin);
       const reviewed =
         !checks.problem &&
         change.number !== undefined &&
         forge.pull &&
-        (discover || !this.checksPending(record, { change, forge, ...project }, checks))
+        (readDraft || !this.checksPending(record, { change, forge, ...project }, checks))
           ? await forge.pull(change.number).catch(() => undefined)
           : undefined;
       this.assertCheckTarget(record, change);

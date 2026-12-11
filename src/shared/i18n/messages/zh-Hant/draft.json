@@ -1,10 +1,17 @@
 {
   "draftOnlyAsks": "按下後會請 {who} 審查。",
   "draftOnlyButton": "僅送交審查",
+  "draftOnlyDenied": "託管平台拒絕授予將此草稿送審的權限。",
   "draftOnlyEligible": "不會自動要求審查。可核准者：{who}。",
+  "draftOnlyMergeHold": "將草稿送審不表示同意合併。是否合併需要另行決定。",
+  "draftOnlyMissing": "託管平台找不到此草稿。",
   "draftOnlyMoved": "送出就緒要求期間版本已變更。審查者可能會看到較新的版本。未核准合併。",
-  "draftOnlyNotSent": "草稿未送審。",
+  "draftOnlyNotSent": "草稿已變更或無法確認。未送出就緒要求。",
   "draftOnlyOfferEnded": "此選項已不再對應待送審的草稿。成員核實目前的請求後即可顯示新卡片。",
   "draftOnlyRecipientsUnknown": "託管平台未說明會向誰要求審查。",
-  "draftOnlyUnknown": "應用程式無法確認草稿已就緒，不會再次送出要求。"
+  "draftOnlyRefused": "託管平台拒絕了草稿送審請求。",
+  "draftOnlySignIn": "託管平台未接受此次登入。草稿未送審。",
+  "draftOnlyUnavailable": "託管平台發生暫時性錯誤，草稿未能送審。",
+  "draftOnlyUnknown": "應用程式無法確認草稿已就緒，不會再次送出要求。",
+  "draftOnlyUnsupported": "託管平台不支援將此草稿送審。"
 }

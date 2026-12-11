@@ -260,9 +260,22 @@ export async function sendDraftOnly(
       sent = true;
     });
   } catch (caught) {
-    if (sent && caught instanceof ForgeWriteError && caught.outcome === "failed") {
+    if (caught instanceof ForgeWriteError && caught.outcome === "failed") {
+      // Keep the typed cause, not a raw server message that could include private details.
+      fact = said(
+        (
+          {
+            permission: "draftOnlyDenied",
+            "sign-in": "draftOnlySignIn",
+            "not-found": "draftOnlyMissing",
+            refused: "draftOnlyRefused",
+            unsupported: "draftOnlyUnsupported",
+            transient: "draftOnlyUnavailable",
+          } as const
+        )[caught.failure],
+      );
       const kept = tasks.get(taskId)?.delivery?.draftHandoff;
-      if (kept?.round === round && kept.attempt?.offer === offerId) {
+      if (sent && kept?.round === round && kept.attempt?.offer === offerId) {
         // Only a fresh press may try again, even if the old gesture arrives twice.
         tasks.delivery.recordChangeEvidence(taskId, {
           draftHandoff: {

@@ -21,6 +21,7 @@ import {
   ForgeWriteError,
   isFullCommitId,
   type MergeAnswer,
+  SEND_DRAFT_OPERATION,
   type WhichChange,
   whichOf,
 } from "../../forge";
@@ -619,7 +620,7 @@ export class DataCenterForge implements Forge {
       "PUT",
       this.pullRequestPath(request.id),
       this.update(request, { draft: false }),
-      "sending the draft for review",
+      SEND_DRAFT_OPERATION,
       beforeSend,
     );
     const ready = this.changeOf(updated.body as PullRequestJson | null, request.id);

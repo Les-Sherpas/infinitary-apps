@@ -964,6 +964,10 @@ function readerCardWords(cardId: string, reader: true | undefined): (words: stri
   return (words) => (reader ? readerSavedLine(`card:${cardId}`, words) : words);
 }
 
+// i18n-exempt: the card-choice wake instructs the model, not the person who pressed it.
+const DRAFT_CHOICE_WORDS =
+  "The captain requested review only, not a merge. Check the recorded outcome. Merging needs a separate decision.";
+
 export const CAPTAIN_WORDS: KindWords<CaptainFacts> = {
   "card-action-undone": (facts) => {
     const words = readerCardWords(facts.card.id, facts.readerCard);
@@ -1015,7 +1019,7 @@ export const CAPTAIN_WORDS: KindWords<CaptainFacts> = {
     }
     if (facts.browserGone) return renderBrowserGone(facts);
     if (facts.automatic) return renderAutomaticChoice(facts, facts.automatic);
-    return `Card "${facts.card.title}": ${facts.source === "frame" ? "a script" : "the user"} chose "${facts.choice.label}" (${facts.choice.id}).${fromText(facts.from, "chose it")}${declined}${facts.choice.draftOnly ? " The captain requested review only, not a merge. Check the recorded outcome. Merging needs a separate decision." : ""}${facts.carriedOut ? ` ${CARRIED_OUT_ASKER_WORDS}` : ""}${valueText(facts.choice)}${answersText(facts.choice, facts.source)}${carriedText(facts.choice.carried)}`;
+    return `Card "${facts.card.title}": ${facts.source === "frame" ? "a script" : "the user"} chose "${facts.choice.label}" (${facts.choice.id}).${fromText(facts.from, "chose it")}${declined}${facts.choice.draftOnly ? ` ${DRAFT_CHOICE_WORDS}` : ""}${facts.carriedOut ? ` ${CARRIED_OUT_ASKER_WORDS}` : ""}${valueText(facts.choice)}${answersText(facts.choice, facts.source)}${carriedText(facts.choice.carried)}`;
   },
   "card-closed": (facts) =>
     facts.duplicateOf

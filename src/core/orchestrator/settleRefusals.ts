@@ -2,6 +2,7 @@ import { HERE } from "@shared/deviceNames";
 import { fixedHoldWords, overridePasses, softHoldWords } from "@shared/holds";
 import { inLanguage } from "@shared/i18n/current";
 import { SOURCE_LANGUAGE } from "@shared/i18n/languages";
+import { draftOnlyMergeHold } from "@shared/i18n/messages.generated";
 import { opensPullRequest } from "@shared/repos";
 import { MERGE_WORDS, mergeWordsFor } from "@shared/vocabulary";
 import { seatTool, seatWords } from "../axi/appToolWords";
@@ -209,7 +210,7 @@ export function mergeGate(
       task: { id: record.id, key: record.key || record.id, title: record.title },
       tasks: [],
       ways: [],
-      text: "Sending a draft for review grants no merge approval. Its merge needs a separate decision.",
+      text: draftOnlyMergeHold(),
     };
   // His own words to the first mate are his consent too: an override on
   // asking first lets the first mate's merge through.

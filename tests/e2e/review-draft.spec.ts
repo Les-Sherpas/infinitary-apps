@@ -447,6 +447,8 @@ test("an existing draft with skipped checks sends once from its card and never a
     await expect(
       page.locator('[data-thread-message="crewmate"]').filter({ hasText: REVIEWER_REPLY_ANSWER }),
     ).toBeVisible({ timeout: 30_000 });
+    await expect(strip.approval).toContainText("@bob", { timeout: 30_000 });
+    await expect(strip.approval).toContainText("@alice");
     expect(github.readied()).toEqual([]);
     await pressKey(button, "Enter");
     await expect.poll(() => delivery()?.draftHandoff?.attempt?.confirmed).toBe(true);

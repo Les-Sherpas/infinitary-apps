@@ -150,7 +150,7 @@ export type CheckWatcherHost = {
   tasks: TaskService;
   inbox: Pick<InboxStore, "woken">;
   /** Read the watched change's checks where the project lives. */
-  read(taskId: string): Promise<WatchedReading>;
+  read(taskId: string, afterTurn?: boolean): Promise<WatchedReading>;
   /**
    * The task stands idle behind another task, nothing else moving it or
    * before the captain (`WorkPostures.workPosture`'s `dependency`): its
@@ -346,6 +346,7 @@ export class CheckWatcher {
   private async pollRecord(record: TaskRecord, now: number): Promise<void> {
     const mark = {};
     this.reading.set(record.id, mark);
+    const afterTurn = this.turnSince(record);
     this.refreshAfter.set(record.id, now);
     if (this.host.working?.(record) === true) this.readWhileWorking.add(record.id);
     else this.readWhileWorking.delete(record.id);
@@ -361,7 +362,10 @@ export class CheckWatcher {
       }, REQUEST_QUIET_MS);
     });
     try {
-      await Promise.race([underSignal(abort.signal, () => this.readRecord(record, now)), limit]);
+      await Promise.race([
+        underSignal(abort.signal, () => this.readRecord(record, now, afterTurn)),
+        limit,
+      ]);
     } finally {
       clearTimeout(timer);
       if (this.reading.get(record.id) === mark) this.reading.delete(record.id);
@@ -369,7 +373,7 @@ export class CheckWatcher {
   }
 
   /** Merge facts outlive check watches, captain choices, dependencies and app restarts. */
-  private async readRecord(record: TaskRecord, now: number): Promise<void> {
+  private async readRecord(record: TaskRecord, now: number, afterTurn: boolean): Promise<void> {
     if (record.delivery?.prNumber !== undefined && this.host.reconcileMerged) {
       try {
         if (await this.host.reconcileMerged(record.id)) return;
@@ -396,7 +400,7 @@ export class CheckWatcher {
       await this.host.readComments?.(record.id).catch((caught: unknown) => {
         console.warn("[crew] could not read a pull request's comments:", caught);
       });
-    if (after.delivery?.ciWatch) await this.pollTask(record.id, now);
+    if (after.delivery?.ciWatch) await this.pollTask(record.id, now, afterTurn);
     else if (this.refreshesChecks(after)) await this.refreshTask(record.id, now);
     await this.host.readUnpushed?.(record.id).catch((caught: unknown) => {
       console.warn("[crew] could not read a task's unpushed commits:", caught);
@@ -556,7 +560,7 @@ export class CheckWatcher {
       .catch((caught: unknown) => console.warn("[crew] check observation not forwarded:", caught));
   }
 
-  private async pollTask(taskId: string, now: number): Promise<void> {
+  private async pollTask(taskId: string, now: number, afterTurn: boolean): Promise<void> {
     const watch = this.watchOf(taskId);
     if (!watch) return;
     // Its wake already went out - the app stopped between the wake and the
@@ -570,7 +574,7 @@ export class CheckWatcher {
     }
     let read: WatchedReading;
     try {
-      read = await this.host.read(taskId);
+      read = await this.host.read(taskId, afterTurn);
       this.readRecorded(taskId, read);
     } catch (caught) {
       const retryAt = allowanceResetOf(caught);

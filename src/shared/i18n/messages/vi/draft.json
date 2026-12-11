@@ -1,10 +1,17 @@
 {
   "draftOnlyAsks": "Khi bạn nhấn, {who} sẽ nhận yêu cầu rà soát.",
   "draftOnlyButton": "Chỉ gửi đi rà soát",
+  "draftOnlyDenied": "Máy chủ từ chối cấp quyền gửi bản nháp này để xét duyệt.",
   "draftOnlyEligible": "Không tự động gửi yêu cầu. Người có thể phê duyệt: {who}.",
+  "draftOnlyMergeHold": "Gửi bản nháp để xét duyệt không cho phép hợp nhất. Việc hợp nhất cần một quyết định riêng.",
+  "draftOnlyMissing": "Máy chủ không tìm thấy bản nháp.",
   "draftOnlyMoved": "Phiên bản đã thay đổi trong khi gửi yêu cầu. Người rà soát có thể thấy phiên bản mới hơn. Việc gộp chưa được phê duyệt.",
-  "draftOnlyNotSent": "Bản nháp chưa được gửi để xét duyệt.",
+  "draftOnlyNotSent": "Bản nháp đã thay đổi hoặc không thể kiểm tra. Ứng dụng chưa gửi yêu cầu.",
   "draftOnlyOfferEnded": "Lựa chọn này không còn khớp với bản nháp chờ gửi. Đội có thể hiển thị thẻ mới sau khi kiểm tra yêu cầu hiện tại.",
   "draftOnlyRecipientsUnknown": "Máy chủ không cho biết ai sẽ nhận yêu cầu.",
-  "draftOnlyUnknown": "Ứng dụng không xác nhận được bản nháp đã sẵn sàng. Ứng dụng sẽ không gửi lại yêu cầu."
+  "draftOnlyRefused": "Máy chủ từ chối yêu cầu gửi bản nháp để xét duyệt.",
+  "draftOnlySignIn": "Máy chủ không chấp nhận thông tin đăng nhập. Bản nháp chưa được gửi để xét duyệt.",
+  "draftOnlyUnavailable": "Lỗi tạm thời của máy chủ khiến bản nháp không thể gửi đi xét duyệt.",
+  "draftOnlyUnknown": "Ứng dụng không xác nhận được bản nháp đã sẵn sàng. Ứng dụng sẽ không gửi lại yêu cầu.",
+  "draftOnlyUnsupported": "Máy chủ không hỗ trợ gửi bản nháp này để xét duyệt."
 }

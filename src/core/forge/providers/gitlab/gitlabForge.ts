@@ -17,6 +17,7 @@ import {
   ForgeWriteError,
   isFullCommitId,
   isSignInForgeFailure,
+  SEND_DRAFT_OPERATION,
   type TeamQueueLeftovers,
   type WhichChange,
   whichOf,
@@ -584,7 +585,7 @@ export class GitLabForge implements Forge {
       "PUT",
       this.mergeRequestPath(request.iid),
       { title: request.title.slice("Draft: ".length) },
-      "sending the draft for review",
+      SEND_DRAFT_OPERATION,
       beforeSend,
     )) as MergeRequestJson;
     const ready = this.changeOf(updated);

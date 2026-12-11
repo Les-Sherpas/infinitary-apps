@@ -35,6 +35,7 @@ import {
   isFullCommitId,
   isSignInForgeFailure,
   type MergeAnswer,
+  SEND_DRAFT_OPERATION,
   type TeamQueueLeftovers,
   type WhichChange,
   whichOf,
@@ -954,7 +955,7 @@ export class GitHubForge implements Forge {
       },
     ).catch((caught: unknown) => {
       if (status !== undefined && caught instanceof ForgeError) {
-        const failure = changeWriteError(status, "sending the draft for review", "");
+        const failure = changeWriteError(status, SEND_DRAFT_OPERATION, "");
         if (failure.outcome === "failed")
           throw new ForgeWriteError("failed", caught.failure, caught.message);
       }

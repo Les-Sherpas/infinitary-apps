@@ -990,6 +990,17 @@ export async function startGitHubStub(
             send(404, { message: "Not Found" });
             return;
           }
+          const review = reviewsHeld.get(number) ?? { decision: null };
+          const requested = review.requested ?? [];
+          reviewsHeld.set(number, {
+            ...review,
+            requested: [
+              ...requested,
+              ...reviewers
+                .filter((login) => !requested.some((who) => who.login === login))
+                .map((login) => ({ login })),
+            ],
+          });
           send(201, pullJson(pull, owner, name));
           return;
         }

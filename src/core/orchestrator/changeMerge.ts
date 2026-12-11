@@ -364,7 +364,7 @@ export class ChangeMerge {
         approval.afterDraft === h.round
       )
         return undefined;
-      return "Sending a draft for review does not approve a merge. Show its current card for a separate decision.";
+      return englishOf(said("draftOnlyMergeHold"));
     };
     const heldDraft = draftHold();
     if (heldDraft) return { ok: false, stop: "draft", text: heldDraft };

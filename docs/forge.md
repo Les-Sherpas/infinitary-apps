@@ -1264,11 +1264,24 @@ Evidence: `codeOwners.test.ts` holds the matching rules; each forge test maps a 
 
 ### Sending an existing draft without approving its merge
 
-A task may publish its change into an existing draft, or someone may return its published pull request to draft. If the project did not open it under the review rule above, its card offers **Send for review only** instead of a merge. A check reading with no checks run still reads pending. The card uses the same reviewer information and reply as a recorded draft.
+A task may publish its change into an existing draft, or someone may return its published pull request to draft.
+If the project did not open it under the review rule above, its card offers **Send for review only** instead of a merge.
+A check reading with no checks run still reads pending.
+The card uses the same reviewer information and reply as a recorded draft.
 
-The task matches its publication to the open request, repository, source branch and commit. Validation drafts, selected requests, upstream contributions and branch-only changes do not qualify. Each observed return to draft gets a new offer. Only an explicit press can dispatch the ready request, and the app records the attempt before dispatch. If the host definitively refuses the write, a new offer can ask for a fresh press. An unanswered write is read back, never replayed. The app reads the request immediately before sending and reads it back afterward: a changed commit before dispatch stops the send; a concurrent push can reach reviewers and is reported without resending. Activity names only the reviewers on the ready request, not the draft's predicted recipients.
+The task matches its publication to the open request, repository, source branch and commit.
+Validation drafts, selected requests, upstream contributions and branch-only changes do not qualify.
+While draft checks pend, the slow watch reads and the read after a crew turn refresh the named reviewers; fast polls do not.
+Each observed return to draft gets a new offer.
+Only an explicit press can dispatch the ready request, and the app records the attempt before dispatch.
+If the host definitively refuses the write, Activity names the refusal and a new offer can ask for a fresh press.
+An unanswered write is read back, never replayed.
+The app reads the request immediately before sending and reads it back afterward: a changed commit before dispatch stops the send; a concurrent push can reach reviewers and is reported without resending.
+Activity names only the reviewers on the ready request, not the draft's predicted recipients.
 
-The send offer cannot mint a merge approval. Neither an existing approval nor autonomy can turn the review-only handoff into a merge. Merging the ready change needs a separate merge decision.
+The send offer cannot mint a merge approval.
+Neither an existing approval nor autonomy can turn the review-only handoff into a merge.
+Merging the ready change needs a separate merge decision.
 
 ### Disclosing AI assistance
 

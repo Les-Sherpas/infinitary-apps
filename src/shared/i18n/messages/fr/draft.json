@@ -1,10 +1,17 @@
 {
   "draftOnlyAsks": "Votre clic demande une revue à {who}.",
   "draftOnlyButton": "Envoyer en revue uniquement",
+  "draftOnlyDenied": "L’hébergeur a refusé l’autorisation d’envoyer ce brouillon en revue.",
   "draftOnlyEligible": "Aucune demande automatique. Approbation possible par {who}.",
+  "draftOnlyMergeHold": "Envoyer un brouillon en revue n’autorise pas sa fusion. La fusion nécessite une décision distincte.",
+  "draftOnlyMissing": "L’hébergeur n’a pas trouvé le brouillon.",
   "draftOnlyMoved": "La version a changé pendant la demande. Les relecteurs peuvent voir la nouvelle version. Aucune fusion n’a été approuvée.",
-  "draftOnlyNotSent": "Le brouillon n’a pas été envoyé en revue.",
+  "draftOnlyNotSent": "Le brouillon a changé ou sa vérification a échoué. Aucune demande n’a été envoyée.",
   "draftOnlyOfferEnded": "Cette proposition ne correspond plus à un brouillon à envoyer. L’équipage pourra présenter une nouvelle carte après avoir vérifié la demande actuelle.",
   "draftOnlyRecipientsUnknown": "L’hébergeur n’a pas indiqué qui serait sollicité.",
-  "draftOnlyUnknown": "L’application n’a pas pu confirmer que le brouillon était prêt. Elle ne renverra pas la demande."
+  "draftOnlyRefused": "L’hébergeur a refusé la demande d’envoi du brouillon en revue.",
+  "draftOnlySignIn": "L’hébergeur n’a pas accepté la connexion. Le brouillon n’a pas été envoyé en revue.",
+  "draftOnlyUnavailable": "Une erreur temporaire de l’hébergeur a empêché l’envoi du brouillon en revue.",
+  "draftOnlyUnknown": "L’application n’a pas pu confirmer que le brouillon était prêt. Elle ne renverra pas la demande.",
+  "draftOnlyUnsupported": "L’hébergeur ne permet pas d’envoyer ce brouillon en revue."
 }
