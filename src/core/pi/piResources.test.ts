@@ -881,5 +881,6 @@ it("keeps the full authoring and handoff sources word for word", () => {
   // and has one that undoes no earlier choice say so beside its recommendation.
   // INF-14081's approved plan, part step-moment, has a plan step waiting on a part's merge alone say at_merge true,
   // and a side-effect task name waits_for for an outside event, following a standing direction that says which.
-  expect(hash(HANDOFF)).toBe("d8d85668feb8f43a3090fc36b45cb7a523b9f2085758c250781c8c2dcf294441");
+  // The approved conditional handoff adds the owner, merge prerequisite and verdict rules to the plans guide.
+  expect(hash(HANDOFF)).toBe("a3aab7b8bb18aeb10348546c7c300b35b3ee4d14f2801b1c182354d99ad4653e");
 });

@@ -998,6 +998,18 @@ const PROTECTED: { intent: ProtectedIntent; rule: string; home: Home; says: stri
   },
   {
     intent: "what reaches the captain",
+    rule: "an agreed follow-up asks once about only its uncovered scope or cost",
+    home: { guide: "plans" },
+    says: "If authority is missing, reuse a reachable question or ask once about just the uncovered scope or cost.",
+  },
+  {
+    intent: "consent",
+    rule: "arranging a conditional check does not release the protected action",
+    home: { guide: "plans" },
+    says: "Do not lift a stop to arrange the check.",
+  },
+  {
+    intent: "what reaches the captain",
     rule: "a policy edit asks the captain only what is unclear",
     home: { tool: "update_task" },
     says: "Ask only unclear task/scope/consent; refusals name blockers.",
