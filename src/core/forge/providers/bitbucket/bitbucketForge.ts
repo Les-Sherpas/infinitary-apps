@@ -694,10 +694,11 @@ export class BitbucketForge implements Forge {
         "The prerequisite pull request changed; review its current version first.",
       );
     if (!current.draft) return current;
-    const updated = await this.client.request(
+    const updated = await this.client.write(
       "PUT",
       this.pullRequestPath(request.id),
       { draft: false },
+      "sending the draft for review",
       beforeSend,
     );
     const ready = await this.changeOf(updated.body as PullRequestJson, request.id);

@@ -45,6 +45,31 @@ import { MERGE_CHECKS_HOLD_REASON } from "./mergeAuthorization";
 fakeCrewTimersEachTest();
 
 describe("CrewSupervisor", () => {
+  it("rejects a stale merge control for a send-only offer even after the draft is ready", () => {
+    const { supervisor, tasks } = setup(fakeCrewmate());
+    seedTask(tasks, { id: "draft", title: "Send the meter for review", status: "idle" });
+    const id = supervisor.addFirstmateCard({
+      taskId: "draft",
+      requiredActions: [],
+      title: "Meter change",
+      body: "<p>The meter is ready.</p>",
+      actions: [{ id: "merge", label: "Merge", default: true, effect: SETTLE_MERGE }],
+    });
+    const shown = supervisor.cards.shown(id)!;
+    tasks.delivery.recordPermissionRecords("draft", {
+      completionOffers: [
+        {
+          cardId: id,
+          offerId: shown.offerId!,
+          headSha: "a".repeat(40),
+          sendRound: "draft-1",
+          at: 100,
+        },
+      ],
+    });
+    expect(() => supervisor.cardActions.act(id, "merge")).toThrow("This action changed");
+    expect(tasks.get("draft")?.delivery?.mergeAuthorization).toBeUndefined();
+  });
   it("says a git or GitHub failure plainly in the feed and hands the Firstmate the raw words", async () => {
     const signedOut =
       "fatal: could not read Username for 'https://github.com': terminal prompts disabled";

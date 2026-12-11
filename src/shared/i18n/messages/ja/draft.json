@@ -3,7 +3,8 @@
   "draftOnlyButton": "レビューのみに送る",
   "draftOnlyEligible": "自動依頼はありません。承認できる人：{who}。",
   "draftOnlyMoved": "リクエスト中にバージョンが変わりました。レビュアーには新しいバージョンが表示される場合があります。マージは承認していません。",
-  "draftOnlyNotSent": "ドラフトが変更されたか、確認できませんでした。リクエストは送信していません。",
+  "draftOnlyNotSent": "下書きはレビューに送信されませんでした。",
+  "draftOnlyOfferEnded": "この選択肢は未送信の下書きに対応していません。クルーは現在のリクエストを確認した後、新しいカードを表示できます。",
   "draftOnlyRecipientsUnknown": "依頼先をホストから確認できませんでした。",
   "draftOnlyUnknown": "ドラフトがレビュー可能になったか確認できませんでした。リクエストは再送しません。"
 }

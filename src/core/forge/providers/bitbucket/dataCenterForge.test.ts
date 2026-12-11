@@ -499,6 +499,18 @@ describe("Bitbucket Data Center pull requests", () => {
     };
     const noDefaults = () => Response.json([]);
 
+    it("reads requested Data Center users by slug after a review-only send", async () => {
+      const { fetcher } = server({
+        [`GET ${REPO}/pull-requests/7`]: () =>
+          Response.json(
+            pullRequest({ reviewers: [{ user: { slug: "alice", name: "Alice Smith" } }] }),
+          ),
+        [`GET ${REPO}/pull-requests/7/merge`]: () => Response.json({ canMerge: true, vetoes: [] }),
+      });
+      expect((await forgeWith(fetcher).pull(7, "read-recipients")).requestedReviewers).toEqual([
+        { name: "alice" },
+      ]);
+    });
     it("names the reviewers the draft lists, leaving out its author", async () => {
       const pull = await read([{ user: person("alice") }, { user: person("kun") }], noDefaults);
       expect(pull.readiness).toBe("draft");

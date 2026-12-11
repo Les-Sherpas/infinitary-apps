@@ -3,7 +3,8 @@
   "draftOnlyButton": "仅发送审查",
   "draftOnlyEligible": "不会自动请求审查。可批准者：{who}。",
   "draftOnlyMoved": "发送就绪请求期间版本发生了变化。审查者可能会看到较新的版本。未批准合并。",
-  "draftOnlyNotSent": "草稿已更改或无法核实。未发送就绪请求。",
+  "draftOnlyNotSent": "草稿未送审。",
+  "draftOnlyOfferEnded": "此选项已不再对应待送审的草稿。成员核实当前请求后即可显示新卡片。",
   "draftOnlyRecipientsUnknown": "托管平台未说明会向谁请求审查。",
   "draftOnlyUnknown": "应用无法确认草稿已就绪，不会再次发送请求。"
 }

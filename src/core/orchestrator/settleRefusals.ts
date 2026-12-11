@@ -182,6 +182,9 @@ export type MergeActor = "captain" | "firstmate" | "app";
  *   A decision to ask or the crewmate's asksFirst keeps the merge for a click;
  *   a stale grant cannot fall through to the project policy.
  *
+ * Sending an untracked draft for review never passes the first mate or the app.
+ * The captain must make a separate merge decision after the handoff.
+ *
  * A withdrawn or outgrown merge approval holds the task for the captain
  * whatever autonomy says (FI3-304): only his new click merges it. The one
  * way out the refusal names is the button it is already sitting on: the

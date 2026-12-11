@@ -14,6 +14,7 @@ describe("which actions a card body may raise", () => {
     { id: "discard", label: "Discard", effect: { kind: "settle", mode: "discard" } },
     { id: "open-subs", label: "Subscriptions", effect: { kind: "open", target: "subscriptions" } },
     { id: "retry", label: "Retry", effect: { kind: "host", op: "retry-firstmate" } },
+    { id: "review-only", label: "Send for review only", sendDraft: "draft-round" },
     { id: "explain", label: "Explain more", keepsOpen: true },
     { id: "await-queue", label: "Await the queue", default: true },
   ];

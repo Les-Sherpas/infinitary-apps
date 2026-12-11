@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { FakeForge, insertTask, setup } from "../../../tests/helpers/prCiHarness";
-import type { ForgeChange, ForgePull } from "../forge";
+import { type ForgeChange, type ForgePull, ForgeWriteError } from "../forge";
 import { TaskService } from "../tasks/taskService";
 import { seedProject } from "../workspace/seedProject";
 import { createChangeDelivery } from "./changeDelivery";
@@ -14,6 +14,7 @@ class DraftForge extends FakeForge {
   headRepo = "x/y";
   afterDispatch?: () => void;
   async pull(): Promise<ForgePull> {
+    this.calls.push("pull by number");
     const change = this.change!;
     return {
       number: change.number!,
@@ -124,6 +125,32 @@ describe("the task's untracked draft sends only for review", () => {
     await h.restart().sendDraftOnly(id, card, "first", round);
     expect(h.ready()).toHaveLength(1);
     expect(h.delivery().draftHandoff?.attempt).toEqual({ offer: "first", confirmed: false });
+    expect(h.merges()).toEqual([]);
+  });
+  it("reads the full pending draft to discover a handoff, not on every watch tick", async () => {
+    const h = fixture();
+    h.forge.states = ["skipped"];
+    await h.service.checks.readWatched(id);
+    expect(h.delivery().draftHandoff?.draft).toBe(true);
+    await h.service.checks.readWatched(id);
+    expect(h.forge.calls.filter((c) => c === "pull by number")).toHaveLength(1);
+    expect(h.delivery().ci).toBe("pending");
+  });
+  it("offers a fresh press after a definite refusal but never repeats the refused gesture", async () => {
+    const h = fixture();
+    await h.observe();
+    const round = h.delivery().draftHandoff!.round;
+    h.forge.failReady = new ForgeWriteError("failed", "permission", "The host denied this write");
+    await h.service.sendDraftOnly(id, card, "first", round);
+    expect(h.tasks.timeline(id).at(-1)?.text).toBe("The draft was not sent for review.");
+    expect(h.delivery().draftHandoff?.attempt).toBeUndefined();
+    h.forge.failReady = undefined;
+    await h.restart().sendDraftOnly(id, card, "first", round);
+    expect(h.ready()).toHaveLength(1);
+    h.offer("retry");
+    await h.service.sendDraftOnly(id, card, "retry", h.delivery().draftHandoff!.round);
+    expect(h.delivery().draftHandoff?.attempt).toEqual({ offer: "retry", confirmed: true });
+    expect(h.ready()).toHaveLength(2);
     expect(h.merges()).toEqual([]);
   });
   it.each([

@@ -3,7 +3,8 @@
   "draftOnlyButton": "Chỉ gửi đi rà soát",
   "draftOnlyEligible": "Không tự động gửi yêu cầu. Người có thể phê duyệt: {who}.",
   "draftOnlyMoved": "Phiên bản đã thay đổi trong khi gửi yêu cầu. Người rà soát có thể thấy phiên bản mới hơn. Việc gộp chưa được phê duyệt.",
-  "draftOnlyNotSent": "Bản nháp đã thay đổi hoặc không thể kiểm tra. Ứng dụng chưa gửi yêu cầu.",
+  "draftOnlyNotSent": "Bản nháp chưa được gửi để xét duyệt.",
+  "draftOnlyOfferEnded": "Lựa chọn này không còn khớp với bản nháp chờ gửi. Đội có thể hiển thị thẻ mới sau khi kiểm tra yêu cầu hiện tại.",
   "draftOnlyRecipientsUnknown": "Máy chủ không cho biết ai sẽ nhận yêu cầu.",
   "draftOnlyUnknown": "Ứng dụng không xác nhận được bản nháp đã sẵn sàng. Ứng dụng sẽ không gửi lại yêu cầu."
 }

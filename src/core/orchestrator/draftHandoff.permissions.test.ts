@@ -1,0 +1,109 @@
+import type { Card } from "@shared/cards";
+import * as m from "@shared/i18n/messages.generated";
+import { describe, expect, it } from "vitest";
+import { HEAD, PR, settleWorld, TASK } from "../../../tests/helpers/settleHarness";
+import { seedDelivery } from "../../../tests/helpers/taskDelivery";
+import { approvableOffer } from "./mergeAuthorization";
+import { settleCardFacts } from "./settleCardFacts";
+import { renderWake } from "./wakes";
+
+// A send-only offer is never approval. Only the captain's later merge click may approve this version.
+function handoff({ draft = false, send = false, fresh = true } = {}) {
+  const w = settleWorld();
+  w.live.autonomy = true;
+  const record = w.tasks.get(TASK)!;
+  const repo = w.repos.get(record.repoId!)!;
+  const destination = { repoId: repo.id, origin: repo.origin!, branch: record.branch };
+  const url = `https://github.com/o/meter/pull/${PR}`;
+  const round = "draft-1";
+  const click = { cardId: "draft-card", offerId: "current", actionId: "merge" };
+  seedDelivery(w.tasks, TASK, {
+    prUrl: url,
+    draftHandoff: { ...destination, number: PR, head: HEAD, draft, url, round },
+    completionOffers: [
+      {
+        ...click,
+        destination,
+        headSha: HEAD,
+        prNumber: PR,
+        at: 100,
+        ...(send ? { sendRound: round } : fresh ? { afterDraft: round } : {}),
+      },
+    ],
+  });
+  return { w, repo, click, record: w.tasks.get(TASK)! };
+}
+
+describe("separate merge consent after a review-only handoff", () => {
+  it("explains an expired send offer without restoring a merge control", () => {
+    const card: Card = {
+      id: "review",
+      taskId: TASK,
+      title: "Meter change",
+      body: "<p>Meter change</p>",
+      meta: "",
+      author: "crewmate",
+      status: "ready",
+      priority: 30,
+      createdAt: 100,
+      actions: [{ id: "send", label: "Send for review only", sendDraft: "offered" }],
+    };
+    const expired = settleCardFacts(card, {
+      facts: () => undefined,
+      othersOpen: () => false,
+      sendOnlyRound: () => null,
+    });
+    expect(expired.actions).toEqual([]);
+    expect(expired.body).toContain(m.draftOnlyOfferEnded());
+  });
+  it("tells the author that a review-only press did not approve merging", () => {
+    const words = renderWake({
+      facts: {
+        kind: "card-choice",
+        to: "crewmate",
+        source: "chrome",
+        card: { title: "Meter change" },
+        choice: { id: "send", label: "Send for review only", draftOnly: true },
+      },
+    });
+    expect(words).toContain("The captain requested review only, not a merge.");
+    expect(words).toContain("Merging needs a separate decision.");
+  });
+  it.each(["firstmate", "app"] as const)("holds a merge by %s with autonomy on", (actor) => {
+    const { w, record } = handoff();
+    expect(w.settle.mergeRefusal(record, "merge-pr", actor)?.text).toContain("separate decision");
+  });
+  it("excludes the send-only offer from approvable heads", () => {
+    const { repo, click, record } = handoff({ send: true });
+    expect(approvableOffer(record, repo, "direct-pr", click)).toBeUndefined();
+  });
+  it.each(["send-only", "still draft", "autonomy", "words", "before draft", "fresh click"])(
+    "mints no approval except the separate click: %s",
+    (source) => {
+      const { w, click } = handoff({
+        draft: source === "still draft",
+        send: source === "send-only",
+        fresh: source !== "before draft",
+      });
+      w.approvals.authorizeMerge(
+        TASK,
+        click,
+        false,
+        undefined,
+        source === "autonomy"
+          ? { issuer: "autonomy" }
+          : source === "words"
+            ? { fromWords: true }
+            : {},
+      );
+      const approval = w.tasks.get(TASK)?.delivery?.mergeAuthorization;
+      if (source === "fresh click")
+        expect(approval).toMatchObject({
+          status: "standing",
+          issuer: "captain",
+          afterDraft: "draft-1",
+        });
+      else expect(approval).toBeUndefined();
+    },
+  );
+});

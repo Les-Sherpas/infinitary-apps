@@ -55,7 +55,7 @@ import {
 import { observeCheckRepair } from "./checkRepair";
 import { armWatch, type WatchedCheck, type WatchedReading } from "./checkWatch";
 import { manualHoldWords } from "./deliveryWakes";
-import { observeHandoff } from "./draftHandoff";
+import { atPublishedHead, observeHandoff } from "./draftHandoff";
 import type { DraftReadiness } from "./draftReadiness";
 import type { MainBranchReading } from "./mainCheckWake";
 import { closingApprovalOn } from "./mergeAuthorization";
@@ -211,13 +211,28 @@ export class ChangeChecks {
       }
       const words = changeWords(forge, change);
       // Finished checks are when the merge card goes up: the review that may
-      // still hold the merge is read with them. Read drafts even with pending checks:
-      // their checks may start only after an explicit send.
+      // still hold the merge is read with them (docs/forge.md, "A review the
+      // host requires"). A failed read keeps the last review reading.
+      // A pending draft needs this extra read only to discover a new handoff.
+      const origin = this.context.approvedOrigin(taskId);
+      const handoff = record.delivery?.draftHandoff;
+      const discover =
+        change.draft &&
+        change.number !== undefined &&
+        !record.delivery?.checkTarget &&
+        change.branch === record.branch &&
+        !batched &&
+        !contributesUpstream(record.delivery?.contribution) &&
+        record.delivery?.reviewDraft?.number !== change.number &&
+        record.delivery?.validationReadiness?.number !== change.number &&
+        !(handoff?.draft && handoff.head === change.headSha && handoff.number === change.number) &&
+        !!origin &&
+        atPublishedHead(this.context, record, change, origin);
       const reviewed =
         !checks.problem &&
         change.number !== undefined &&
         forge.pull &&
-        (change.draft || !this.checksPending(record, { change, forge, ...project }, checks))
+        (discover || !this.checksPending(record, { change, forge, ...project }, checks))
           ? await forge.pull(change.number).catch(() => undefined)
           : undefined;
       this.assertCheckTarget(record, change);

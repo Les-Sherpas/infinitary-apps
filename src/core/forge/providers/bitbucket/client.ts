@@ -149,9 +149,10 @@ export class BitbucketClient {
     path: string,
     body: unknown,
     what: string,
+    beforeSend?: () => void,
   ): Promise<{ status: number; body: unknown; location: string | null }> {
     try {
-      return await this.request(method, path, body);
+      return await this.request(method, path, body, beforeSend);
     } catch (caught) {
       if (!(caught instanceof ForgeError)) throw caught;
       if (

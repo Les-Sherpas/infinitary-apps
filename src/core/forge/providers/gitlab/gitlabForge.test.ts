@@ -46,6 +46,19 @@ function forgeAnswering(answer: (method: string, path: string, init?: RequestIni
 }
 
 describe("GitLabForge", () => {
+  it("reads requested GitLab users, not eligible approvers, after a review-only send", async () => {
+    const { forge } = forgeAnswering(() =>
+      Response.json(
+        request({
+          detailed_merge_status: "mergeable",
+          reviewers: [{ username: "alice", name: "Alice Smith" }, { name: "No login" }],
+        }),
+      ),
+    );
+    expect((await forge.pull(4, "read-recipients")).requestedReviewers).toEqual([
+      { name: "alice" },
+    ]);
+  });
   it("INF-203 F5: removes only the prerequisite draft prefix, at the reviewed version", async () => {
     let draft = true;
     const { forge, fetcher } = forgeAnswering((method) => {

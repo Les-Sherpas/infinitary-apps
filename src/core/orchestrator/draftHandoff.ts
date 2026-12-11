@@ -6,7 +6,7 @@ import { englishOf, type Said, said } from "@shared/i18n/said";
 import { storyAtOrigin } from "@shared/presentationDestination";
 import { reviewerHandle } from "@shared/pullReview";
 import { deliveryForRecord, opensPullRequest } from "@shared/repos";
-import { type ForgePull, forgeLocationOf, requestLinkAtRepo } from "../forge";
+import { type ForgePull, ForgeWriteError, forgeLocationOf, requestLinkAtRepo } from "../forge";
 import type { TaskDelivery, TaskRecord } from "../storage/taskRecords";
 import { TaskService } from "../tasks/taskService";
 import type { ChangeContext } from "./changeContext";
@@ -110,10 +110,21 @@ function owns(context: ChangeContext, record: TaskRecord, pull: ForgePull): bool
     !requestLinkAtRepo(repo, pull.url)
   )
     return false;
-  const saved = d.ownPublishedPull;
+  return atPublishedHead(context, record, pull, repo.origin);
+}
+
+/** Publication evidence predates handoff records when an earlier build published the story. */
+export function atPublishedHead(
+  context: ChangeContext,
+  record: TaskRecord,
+  pull: { branch?: string; number?: number; headSha: string; url?: string | null },
+  origin: string,
+): boolean {
+  if (!pull.branch || pull.number === undefined || !pull.url) return false;
+  const saved = record.delivery?.ownPublishedPull;
   if (
     saved &&
-    saved.origin === repo.origin &&
+    saved.origin === origin &&
     saved.branch === pull.branch &&
     saved.number === pull.number &&
     saved.head === pull.headSha &&
@@ -130,8 +141,8 @@ function owns(context: ChangeContext, record: TaskRecord, pull: ForgePull): bool
     published?.state === "confirmed" &&
     published.number === pull.number &&
     published.head === pull.headSha &&
-    storyAtOrigin(revision.destination, repo.origin) &&
-    sameRequestLink(d.prUrl, pull.url)
+    storyAtOrigin(revision.destination, origin) &&
+    sameRequestLink(record.delivery?.prUrl, pull.url)
   );
 }
 
@@ -248,7 +259,22 @@ export async function sendDraftOnly(
       });
       sent = true;
     });
-  } catch {
+  } catch (caught) {
+    if (sent && caught instanceof ForgeWriteError && caught.outcome === "failed") {
+      const kept = tasks.get(taskId)?.delivery?.draftHandoff;
+      if (kept?.round === round && kept.attempt?.offer === offerId) {
+        // Only a fresh press may try again, even if the old gesture arrives twice.
+        tasks.delivery.recordChangeEvidence(taskId, {
+          draftHandoff: {
+            ...kept,
+            round: randomUUID(),
+            existingOffer: undefined,
+            attempt: undefined,
+          },
+        });
+      }
+      sent = false;
+    }
     // A lost response can still mean the reviewers were notified. Read, never replay.
   } finally {
     if (sent && h && !("said" in located)) {

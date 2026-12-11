@@ -528,6 +528,8 @@ export type AutomaticChoiceMark = {
  * carried (inline decisions, contract 4.22).
  */
 export type WakeChoice = {
+  /** The chrome press requested review, not a merge or proof the host accepted it. */
+  draftOnly?: true;
   id: string;
   label: string;
   value?: string;
@@ -1013,7 +1015,7 @@ export const CAPTAIN_WORDS: KindWords<CaptainFacts> = {
     }
     if (facts.browserGone) return renderBrowserGone(facts);
     if (facts.automatic) return renderAutomaticChoice(facts, facts.automatic);
-    return `Card "${facts.card.title}": ${facts.source === "frame" ? "a script" : "the user"} chose "${facts.choice.label}" (${facts.choice.id}).${fromText(facts.from, "chose it")}${declined}${facts.carriedOut ? ` ${CARRIED_OUT_ASKER_WORDS}` : ""}${valueText(facts.choice)}${answersText(facts.choice, facts.source)}${carriedText(facts.choice.carried)}`;
+    return `Card "${facts.card.title}": ${facts.source === "frame" ? "a script" : "the user"} chose "${facts.choice.label}" (${facts.choice.id}).${fromText(facts.from, "chose it")}${declined}${facts.choice.draftOnly ? " The captain requested review only, not a merge. Check the recorded outcome. Merging needs a separate decision." : ""}${facts.carriedOut ? ` ${CARRIED_OUT_ASKER_WORDS}` : ""}${valueText(facts.choice)}${answersText(facts.choice, facts.source)}${carriedText(facts.choice.carried)}`;
   },
   "card-closed": (facts) =>
     facts.duplicateOf

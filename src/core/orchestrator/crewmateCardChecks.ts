@@ -37,7 +37,7 @@ export function pendingCiGate(
   taskId: string,
   cardId: string | undefined,
   requested: MergeEffect | undefined,
-): Promise<"checked" | "running"> | undefined {
+): Promise<"checked" | "running" | "draft"> | undefined {
   if (requested?.review) {
     if (!deps.options.reviewGate) return undefined;
     const reviewId = requested.review;
@@ -143,7 +143,7 @@ export function pendingCiGate(
     // project whose merges need a review"): the click marks it ready, its
     // checks start then, and the kept merge waits on them as on the review.
     if (empty && (offersReviewDraft(delivery) || currentHandoff(delivery)?.draft))
-      return "checked" as const;
+      return "draft" as const;
     throw new CardRefusedError(
       `Card refused: the checks read ${state}, not passed; a merge decision must wait. Read them again with ${appTool("check_change")}, fix or wait, and emit the merge card again once they pass.${read.overall === "red" ? ` If they still fail after you tried, it goes up once every failed check at this version carries your diagnosis (${appTool("check_change")} diagnosis), and the app offers Merge anyway on it; when main's newest run of every failed check failed too, the reading says so and the card goes up at once stating that fact, so spend no rerun on it.` : ""}${batch ? " The failed batch check is the batch's: no checks override passes a batch, so it gets no Merge anyway; fix the cause in a new version, which joins the project's next batch once approved." : ""}${empty ? ` No check has run at this version: if this pull request has no checks that run, declare that with ${appTool("check_change")} absentChecks (its version, the evidence and the local gate run at it), and the reading then says no checks; an empty or all-skipped reading alone stays pending.` : ""}${waiting.length > 0 ? ` ${manualHoldWords(waiting)}` : ""}${unread}${waitingReplyNote(deps.host, taskId)} ${softHoldWords("checks", "crewmate")}`,
       "checks",

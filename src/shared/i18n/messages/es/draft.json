@@ -3,7 +3,8 @@
   "draftOnlyButton": "Enviar solo para revisión",
   "draftOnlyEligible": "No hay solicitudes automáticas. Puede aprobar: {who}.",
   "draftOnlyMoved": "La versión cambió durante la solicitud. Los revisores podrían ver la versión más reciente. No se aprobó la fusión.",
-  "draftOnlyNotSent": "El borrador cambió o no se pudo comprobar. No se envió ninguna solicitud.",
+  "draftOnlyNotSent": "El borrador no se envió a revisión.",
+  "draftOnlyOfferEnded": "Esta opción ya no corresponde a un borrador pendiente de envío. El equipo podrá mostrar otra tarjeta tras comprobar la solicitud actual.",
   "draftOnlyRecipientsUnknown": "El servidor no indicó a quién se pediría la revisión.",
   "draftOnlyUnknown": "La aplicación no pudo confirmar que el borrador estuviera listo. No repetirá la solicitud."
 }

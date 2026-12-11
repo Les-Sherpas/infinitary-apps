@@ -580,11 +580,11 @@ export class GitLabForge implements Forge {
         "refused",
         "The draft title changed; read the merge request before making it ready.",
       );
-    const updated = (await this.client.request(
+    const updated = (await this.client.write(
       "PUT",
       this.mergeRequestPath(request.iid),
       { title: request.title.slice("Draft: ".length) },
-      GITLAB_READ_MAX_BYTES,
+      "sending the draft for review",
       beforeSend,
     )) as MergeRequestJson;
     const ready = this.changeOf(updated);

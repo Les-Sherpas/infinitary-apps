@@ -1,0 +1,1 @@
+The review-only draft handoff keeps readiness separate from merge approval. Its card-choice wake tells the crewmate the captain requested review only, to read the outcome, and that merging needs a separate decision. No fixed context grows.

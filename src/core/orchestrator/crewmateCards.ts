@@ -1203,9 +1203,9 @@ export class CrewmateCards {
         });
     };
     const gated = (risk?: RiskAssessment) =>
-      (gate as Promise<"checked" | "running">).then(async (reading) => {
+      (gate as Promise<"checked" | "running" | "draft">).then(async (reading) => {
         const shown = await decideThenPublish(true, risk);
-        return reading === "checked" ? shown : `${shown} ${COMPLETION_REVISED_WHILE_RUNNING}`;
+        return reading === "running" ? `${shown} ${COMPLETION_REVISED_WHILE_RUNNING}` : shown;
       });
     const show = (risk?: RiskAssessment) => (gate ? gated(risk) : decideThenPublish(false, risk));
     const result = paused

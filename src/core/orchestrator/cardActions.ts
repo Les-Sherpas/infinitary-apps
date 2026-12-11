@@ -1107,7 +1107,9 @@ export class CardActions {
     if (chosen.sendDraft && card.taskId && card.offerId && source === "chrome") {
       const taskId = card.taskId;
       void this.core.options.sendDraftOnly!(taskId, card.id, card.offerId, chosen.sendDraft)
-        .finally(() => this.steerChoice(taskId, card, source, choice, undefined, kept, true))
+        .finally(() =>
+          this.steerChoice(taskId, card, source, { ...choice, draftOnly: true }, undefined, kept),
+        )
         .catch((caught: unknown) =>
           console.warn("[crew] review-only handoff did not finish:", caught),
         );

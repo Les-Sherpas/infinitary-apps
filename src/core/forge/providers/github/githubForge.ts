@@ -937,6 +937,7 @@ export class GitHubForge implements Forge {
     if (!pull.draft) return changeOf(pull, change.branch);
     if (!pull.node_id)
       throw new ForgeError("refused", "GitHub did not identify the draft pull request.");
+    let status: number | undefined;
     const answer = (await this.request(
       "POST",
       "",
@@ -948,10 +949,30 @@ export class GitHubForge implements Forge {
       API_VERSION,
       beforeSend,
       githubGraphqlUrl(this.base),
-    )) as {
-      errors?: unknown[];
+      (read) => {
+        status = read;
+      },
+    ).catch((caught: unknown) => {
+      if (status !== undefined && caught instanceof ForgeError) {
+        const failure = changeWriteError(status, "sending the draft for review", "");
+        if (failure.outcome === "failed")
+          throw new ForgeWriteError("failed", caught.failure, caught.message);
+      }
+      throw caught;
+    })) as {
+      errors?: { type?: string }[];
       data?: { markPullRequestReadyForReview?: { pullRequest?: { isDraft?: boolean } } };
     };
+    if (
+      !answer.data?.markPullRequestReadyForReview &&
+      answer.errors?.length &&
+      answer.errors.every((e) => e.type === "FORBIDDEN" || e.type === "UNAUTHORIZED")
+    )
+      throw new ForgeWriteError(
+        "failed",
+        "permission",
+        "GitHub refused permission to send the draft for review.",
+      );
     if (
       answer.errors?.length ||
       answer.data?.markPullRequestReadyForReview?.pullRequest?.isDraft !== false

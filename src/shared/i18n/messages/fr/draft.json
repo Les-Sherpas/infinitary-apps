@@ -3,7 +3,8 @@
   "draftOnlyButton": "Envoyer en revue uniquement",
   "draftOnlyEligible": "Aucune demande automatique. Approbation possible par {who}.",
   "draftOnlyMoved": "La version a changé pendant la demande. Les relecteurs peuvent voir la nouvelle version. Aucune fusion n’a été approuvée.",
-  "draftOnlyNotSent": "Le brouillon a changé ou sa vérification a échoué. Aucune demande n’a été envoyée.",
+  "draftOnlyNotSent": "Le brouillon n’a pas été envoyé en revue.",
+  "draftOnlyOfferEnded": "Cette proposition ne correspond plus à un brouillon à envoyer. L’équipage pourra présenter une nouvelle carte après avoir vérifié la demande actuelle.",
   "draftOnlyRecipientsUnknown": "L’hébergeur n’a pas indiqué qui serait sollicité.",
   "draftOnlyUnknown": "L’application n’a pas pu confirmer que le brouillon était prêt. Elle ne renverra pas la demande."
 }

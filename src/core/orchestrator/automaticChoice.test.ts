@@ -34,6 +34,7 @@ const EFFECTS = [
   "write-on-other",
   "care-on-other",
   "passes-on-other",
+  "send-on-other",
 ] as const;
 
 type Case = {
@@ -95,6 +96,7 @@ function cardOf(c: Case): Card {
     id: "other",
     label: "Other way",
     ...(c.effect === "write-on-other" ? { effect: WRITE } : {}),
+    ...(c.effect === "send-on-other" ? { sendDraft: "draft-round" } : {}),
     ...(c.effect === "care-on-other" ? { care: "reviewed" as const } : {}),
     ...(c.effect === "passes-on-other" ? { passes: "checks" as const } : {}),
   };
@@ -178,8 +180,7 @@ describe("the Decision cards safety rule, over every combination", () => {
       } else if (result) chosen++;
     }
     expect(wrong.slice(0, 3)).toEqual([]);
-    // 4 × 4 × 3 × 6 × 2^8 combinations, every one run.
-    expect(total).toBe(73728);
+    expect(total).toBe(4 * 4 * 3 * EFFECTS.length * 2 ** 8);
     expect(guarded).toBeLessThan(total);
     // The check is not vacuous: an ordinary card under Decide automatically is chosen.
     expect(chosen).toBeGreaterThan(0);

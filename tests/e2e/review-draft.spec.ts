@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
 import { openDatabase } from "../../src/core/storage/db";
 import { TaskStore } from "../../src/core/storage/taskRecords";
+import { TaskService } from "../../src/core/tasks/taskService";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { scratchDir } from "../helpers/scratchDirs";
 import { cardBody } from "./frames";
@@ -430,13 +431,14 @@ test("an existing draft with skipped checks sends once from its card and never a
       readSavedData(userDataDir, (db) => new TaskStore(db).get(task.id)?.delivery);
     const strip = factsStrip(cardBody(page, MOCK_GITHUB_CHANGE.title));
     await expect(strip.approval).toContainText(m.draftOnlyAsks({ who: "@alice" }));
+    await expect(strip.checks).toContainText("skipped");
     expect(delivery()?.ci).toBe("pending");
     await regionShot(card, test.info().outputPath("evidence", "review-only.png"));
     await heroShot(launched.app, page, {
       region: card,
       anchors: [button],
       name: "send-draft-without-merging",
-      dir: test.info().outputPath("hero"),
+      dir: test.info().outputPath("evidence", "hero"),
     });
     const reply = cardReply(page);
     await reply.field.fill(REVIEWER_REPLY);
@@ -456,10 +458,23 @@ test("an existing draft with skipped checks sends once from its card and never a
         hasText: m.mergeSentForReview({ change: "#100", place: "GitHub", who: "@alice and @bob" }),
       }),
     ).toHaveCount(1, { timeout: 20_000 });
-    github.setChecks([{ name: "linux-checks", status: "completed", conclusion: "success" }]);
     await launched.close();
+    github.setChecks([{ name: "linux-checks", status: "completed", conclusion: "success" }]);
+    const db = openDatabase(userDataDir);
+    try {
+      const tasks = new TaskService({ db, strict: true });
+      const watch = tasks.get(task.id)?.delivery?.ciWatch;
+      // Advance only the watch clock, not its host reading or its merge permissions.
+      tasks.delivery.recordChangeEvidence(
+        task.id,
+        watch ? { ciWatch: { ...watch, nextAt: 0 } } : { ciAt: 0 },
+      );
+    } finally {
+      db.close();
+    }
     launched = await launch();
     await taskOf(launched.page, title);
+    await expect.poll(() => delivery()?.ci, { timeout: 30_000 }).toBe("green");
     expect(delivery()?.mergeAuthorization).toBeUndefined();
     expect(github.readied()).toEqual([100]);
     expect(github.merges()).toEqual([]);

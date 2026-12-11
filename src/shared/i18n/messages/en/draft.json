@@ -3,7 +3,8 @@
   "draftOnlyButton": "Send for review only",
   "draftOnlyEligible": "No automatic requests. {who} can approve.",
   "draftOnlyMoved": "The version changed during the ready request. Reviewers may see the newer version. No merge was approved.",
-  "draftOnlyNotSent": "The draft changed or could not be checked. No ready request was sent.",
+  "draftOnlyNotSent": "The draft was not sent for review.",
+  "draftOnlyOfferEnded": "This offer no longer matches an unsent draft. The crew can show a new card after verifying the current request.",
   "draftOnlyRecipientsUnknown": "The host did not identify who would be asked.",
   "draftOnlyUnknown": "The app could not confirm the draft became ready. It will not send the request again."
 }

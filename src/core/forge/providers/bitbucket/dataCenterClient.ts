@@ -274,9 +274,10 @@ export class DataCenterClient {
     path: string,
     body: unknown,
     what: string,
+    beforeSend?: () => void,
   ): Promise<DataCenterAnswer> {
     try {
-      return await this.request(method, path, body);
+      return await this.request(method, path, body, beforeSend);
     } catch (caught) {
       if (!(caught instanceof ForgeError)) throw caught;
       if (

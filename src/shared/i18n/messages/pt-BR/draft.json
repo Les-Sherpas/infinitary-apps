@@ -3,7 +3,8 @@
   "draftOnlyButton": "Enviar apenas para revisão",
   "draftOnlyEligible": "Sem pedidos automáticos. Pode aprovar: {who}.",
   "draftOnlyMoved": "A versão mudou durante o pedido. Os revisores podem ver a versão mais recente. Nenhuma mesclagem foi aprovada.",
-  "draftOnlyNotSent": "O rascunho mudou ou não pôde ser verificado. Nenhum pedido foi enviado.",
+  "draftOnlyNotSent": "O rascunho não foi enviado para revisão.",
+  "draftOnlyOfferEnded": "Esta opção não corresponde mais a um rascunho a enviar. A equipe poderá mostrar outro cartão após verificar a solicitação atual.",
   "draftOnlyRecipientsUnknown": "O servidor não informou a quem seria pedida a revisão.",
   "draftOnlyUnknown": "O aplicativo não conseguiu confirmar se o rascunho ficou pronto. Não repetirá o pedido."
 }

@@ -243,6 +243,22 @@ describe("a Bitbucket Cloud pull request", () => {
       }).forge.pull(7);
     const noDefaults = () => Response.json({ values: [] });
 
+    it("reads requested Bitbucket users, not all participants, after a review-only send", async () => {
+      const { forge } = standIn({
+        [`GET ${REPO}/pullrequests/7`]: () =>
+          Response.json({
+            ...pullRequest({}),
+            participants: [
+              { user: user("alice"), role: "REVIEWER" },
+              { user: user("bob"), role: "PARTICIPANT" },
+            ],
+          }),
+        ...commits(HEAD),
+      });
+      expect((await forge.pull(7, "read-recipients")).requestedReviewers).toEqual([
+        { name: "alice" },
+      ]);
+    });
     it("names the reviewers the draft lists, leaving out its author", async () => {
       const pull = await read(
         [

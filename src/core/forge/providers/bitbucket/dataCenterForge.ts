@@ -615,10 +615,11 @@ export class DataCenterForge implements Forge {
         "The prerequisite pull request changed; review its current version first.",
       );
     if (!current.draft) return current;
-    const updated = await this.client.request(
+    const updated = await this.client.write(
       "PUT",
       this.pullRequestPath(request.id),
       this.update(request, { draft: false }),
+      "sending the draft for review",
       beforeSend,
     );
     const ready = this.changeOf(updated.body as PullRequestJson | null, request.id);

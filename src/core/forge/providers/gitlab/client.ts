@@ -162,7 +162,13 @@ export class GitLabClient {
    * success that cannot be read may follow a write, so it is `uncertain` and
    * is read back before any retry, never replayed.
    */
-  async write(method: string, path: string, body: unknown, what: string): Promise<unknown> {
+  async write(
+    method: string,
+    path: string,
+    body: unknown,
+    what: string,
+    beforeSend?: () => void,
+  ): Promise<unknown> {
     const token = await this.options.token();
     if (!token)
       throw new ForgeWriteError("failed", "sign-in", notSignedInText(this.place, this.host));
@@ -173,6 +179,7 @@ export class GitLabClient {
         `${this.place} ${answered} when ${what}; read it back before any retry.`,
       );
     let response: Response;
+    beforeSend?.();
     try {
       response = await this.send(token, method, path, body, { redirect: "manual" });
     } catch {

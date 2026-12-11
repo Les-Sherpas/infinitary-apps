@@ -291,13 +291,12 @@ export function settleCardFacts(card: Card, read: SettleFactsReading): Card {
   const sending = card.actions.find((a) => a.sendDraft);
   if ((sending || card.actions.some(merges)) && read.sendOnlyRound) {
     const round = read.sendOnlyRound(card);
-    if (round === null)
+    if (round === null || (sending && sending.sendDraft !== round))
       card = {
         ...card,
+        body: saidMark(said("draftOnlyOfferEnded"), "p") + card.body,
         actions: card.actions.filter((a) => !merges(a) && !a.passes && !a.sendDraft),
       };
-    else if (sending && sending.sendDraft !== round)
-      card = { ...card, actions: card.actions.filter((a) => !a.sendDraft) };
     else if (round && !sending)
       card = {
         ...card,
