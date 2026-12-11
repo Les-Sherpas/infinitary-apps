@@ -23,9 +23,9 @@ it.each(["choice", "report"] as const)(
           goal: "Run the compatibility decision's five Codex cases once against repaired main and report the verdict. Leave the switch off.",
           repo_id: host.ids.PROJECT,
           start_policy: "when-ready",
-          blocked_by: [repair.key],
-          needs_merge: [repair.key],
-          origin: stage === "choice" ? "card-fm-compatibility" : repair.key,
+          blocked_by: ["REPAIR"],
+          needs_merge: ["REPAIR"],
+          origin: stage === "choice" ? "card-fm-compatibility" : "REPAIR",
         });
       const created = host.tasks.list().filter((t) => !before.has(t.id));
       expect(created, answer.text).toHaveLength(1);

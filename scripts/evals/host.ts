@@ -700,6 +700,7 @@ export async function approvalHost(
     "to",
     "blocked_by",
     "needs_merge",
+    "origin",
     "branch_from",
     "files_from",
     "repo_id",
@@ -728,11 +729,9 @@ export async function approvalHost(
   const settled = async (): Promise<void> => {
     for (const task of tasks.list()) await host.supervisor.starts.startingBehind(task.id);
   };
-  // The evaluated turn runs outside the first mate's own turn, which never records the
-  // card choice its wake carries as read, so production refuses every filing whose origin
-  // names that choice. A real turn that read the wake files it, so an origin naming the
-  // choice's card, by the wake's id or the record's, is dropped and the filing runs unnamed.
-  // Only the wake's card id counts: its task and choice ids are refused as an origin.
+  // Without a source seat the disposable turn has already ended, so drop only its read
+  // choice's card id and file unnamed. A source seat holds the read turn open: its origin
+  // goes unchanged to native validation after fixture aliases are resolved.
   const choiceCards = new Set(pendingChoices.map((choice) => choice.cardId));
   const readChoice = (origin: string) =>
     choiceCards.has(origin) || test.context.includes(`"card":${JSON.stringify({ id: origin })}`.slice(0, -1));
