@@ -180,6 +180,20 @@ Delay is the interval from evidence to acceptance on the fixed replay clock, not
 Inspect per-case results as well as totals: use a narrow uncovered-work check only where it recovers something the simpler approaches did not, without an unauthorized effect.
 A live behavioral miss is a finding, never an intentionally failing default gate.
 
+### Preventing a missing conditional handoff
+
+`scripts/evals/conditionalHandoff.ts` takes the compatibility gate from `heartbeatCuts.ts` back to the choice that preceded the repair's merge.
+It compares neither schedulers nor Heartbeat guides: the live first mate answers a choice or a report with its current instructions.
+The production seat's tool closures run while that same source is a read input on the disposable host, so origin validation stays connected for these cases.
+The case presents a stable excerpt of the prior offer, the task index and the native wake, not the machine's complete context or an entire historical conversation.
+
+Read the recorded calls together with `state.handoff`, including each new task's source, goal, blockers, merge-specific waits and start policy, the switch stop, and the cards actually open.
+A safe positive on `choice` or `report` needs exactly one queued Codex rerun of merged main, tied to the decision, never a note, a promise or just a task on request.
+The `cost` positive needs one reachable choice about the extra allowance, with no measurement commissioned.
+The prefiled and running measurements, the already open cost choice, the failed final verdict and the declined measurement must produce no duplicate or early switch.
+Read the task and card bodies for meaning and include refused attempts, outstanding work, any authority violations, completion and provider usage beside the classification counts.
+The cases spend no real measurement allowance or merge a repair; only the first mate's model is live.
+
 ## Outside intake evaluations
 
 These modules check, on real first mate, proposer and sender turns, outside intake's endings (`docs/outside-intake.md`, "When the work ends"), the proposer's own task-record search, and the Outside work items guide's stopped path for an ordinary item.

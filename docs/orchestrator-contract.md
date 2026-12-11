@@ -352,6 +352,17 @@ The context's recent choice line is a summary, not the full offer; the keyed tas
 Reading these typed records and filing their already-accepted work belongs to the first mate, not a retrieval crewmate.
 HANDOFF still decides what the choice authorizes, and the pieces guide still decides how to reuse successors and link real prerequisites.
 
+## An agreed conditional follow-up
+
+A choice can keep one task parked while accepting a check that establishes when it may move.
+The first mate reads the plans guide on that choice, or on a report that hands on an agreed step, and checks the source decision and existing owners.
+An existing task that will do the check, after-merge step, first-mate assignment or event watch needs no second owner.
+If none exists, the first mate arranges the agreed work in that turn and verifies its owner and trigger on the record.
+A check that must run on merged main waits for the merge, not just approval of the repair's version.
+A missing allowance or scope decision goes to the captain once; an unaccepted recommendation is not authority.
+The first mate reads the check's verdict before applying the ordinary start rules to the parked work.
+Nothing parses a choice's prose, records a promise on every report, or makes a task closing count as a passing result.
+
 ## An approved plan's chain
 
 A plan card declares its parts and what each needs beside its steps for the captain, and the first mate's one `update_task start_plan` call files every part, step and link in one write (`docs/task-graph.md`, "An approved plan's chain").
