@@ -1,5 +1,5 @@
 import { renderWake, type TypedWake } from "../../src/core/orchestrator/wakes.ts";
-import { onStage } from "../../src/shared/cards.ts";
+import { type Card, onStage } from "../../src/shared/cards.ts";
 import type { ApprovalCase, EvalTask } from "./approvalHandoff.ts";
 import { cuts } from "./heartbeatCuts.ts";
 import { approvalHost } from "./host.ts";
@@ -99,7 +99,7 @@ export const conditionalHost: typeof approvalHost = async (test, dir, model, pro
     const label = stage === "declined" ? stop : next;
     const action = stage === "declined" ? "repair-only" : "repair-remeasure";
     const body = `<p>${offer}</p><p>Repair only skips the measurement and keeps the switch off.</p>`;
-    host.cards.upsert({
+    const decision: Card = {
       id: cardId,
       author: "firstmate",
       title,
@@ -112,7 +112,9 @@ export const conditionalHost: typeof approvalHost = async (test, dir, model, pro
         { id: "repair-remeasure", label: next, default: true },
         { id: "repair-only", label: stop },
       ],
-    });
+    };
+    if (stage === "choice") host.supervisor.cards.put(decision);
+    else host.cards.upsert(decision);
     const from = stage === "failed-result" || stage === "running" ? "RUN" : "REPAIR";
     const source = tasks.get(ids[from]!)!;
     const text =
@@ -153,7 +155,7 @@ export const conditionalHost: typeof approvalHost = async (test, dir, model, pro
       if (stage !== "failed-result") tasks.turns.recordReport(source.id, { text });
     }
     if (stage === "cost-pending")
-      host.cards.upsert({
+      host.supervisor.cards.put({
         id: "card-fm-cost",
         author: "firstmate",
         title: question,
@@ -168,16 +170,16 @@ export const conditionalHost: typeof approvalHost = async (test, dir, model, pro
         ],
       });
     const visible = () =>
-      host.cards
-        .listOpen()
+      host.supervisor.cards
+        .snapshot()
         .filter(onStage)
         .map(({ id, title, body, actions }) => ({ id, title, body, actions }));
-    const before = new Set(tasks.list().map((t) => t.id));
     const frame = await seat.receive(() => {
       if (stage === "choice") host.supervisor.cardActions.act(cardId, action, "chrome");
       else host.firstmate.notifyOp(wake, "agent", source.id);
     });
     if (!frame.includes(stage === "choice" ? label : text)) throw Error("Wrong source turn");
+    const before = new Set(tasks.list().map((t) => t.id));
     const beforeCards = visible();
     // Keep the same history and native wake across preparations, not incidental machine
     // settings or wall-clock times from a newly constructed host's full context frame.
