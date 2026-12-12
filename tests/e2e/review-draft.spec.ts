@@ -23,7 +23,7 @@ import {
 } from "./scenarios/githubChange";
 import { publishOverDraft } from "./scenarios/publishOverDraft";
 import { REVIEWER_REPLY, REVIEWER_REPLY_ANSWER, reviewerReply } from "./scenarios/reviewerReply";
-import { cardReply, expectNoCard, factsStrip, shownCard } from "./stack";
+import { cardReply, expectNoCard, factsStrip, shownCard, shownEntry } from "./stack";
 import { pressKey } from "./windowKeys";
 
 /**
@@ -424,7 +424,7 @@ test("an existing draft with skipped checks sends once from its card and never a
     const title = `meterlab ${GITHUB_CHANGE_PROMPT_MARKER}`;
     await send(page, `${SPAWN_PROMPT_MARKER} ${title}`);
     const card = shownCard(page, MOCK_GITHUB_CHANGE.title);
-    const button = card.getByRole("button", { name: m.draftOnlyButton(), exact: true });
+    const button = shownEntry(page).getByRole("button", { name: m.draftOnlyButton(), exact: true });
     await expect(button).toBeVisible({ timeout: 45_000 });
     const task = await taskOf(page, title);
     const delivery = () =>

@@ -1,4 +1,6 @@
 import type { Card } from "@shared/cards";
+import { inLanguage } from "@shared/i18n/current";
+import { loadLanguage } from "@shared/i18n/load";
 import * as m from "@shared/i18n/messages.generated";
 import { describe, expect, it } from "vitest";
 import { HEAD, PR, settleWorld, TASK } from "../../../tests/helpers/settleHarness";
@@ -69,10 +71,17 @@ describe("separate merge consent after a review-only handoff", () => {
     expect(words).toContain("The captain requested review only, not a merge.");
     expect(words).toContain("Merging needs a separate decision.");
   });
-  it.each(["firstmate", "app"] as const)("holds a merge by %s with autonomy on", (actor) => {
-    const { w, record } = handoff();
-    expect(w.settle.mergeRefusal(record, "merge-pr", actor)?.text).toContain("separate decision");
-  });
+  it.each(["firstmate", "app"] as const)(
+    "holds a merge by %s and explains it in English",
+    async (actor) => {
+      const { w, record } = handoff();
+      await loadLanguage("fr");
+      const refusal = inLanguage("fr", () => w.settle.mergeRefusal(record, "merge-pr", actor));
+      expect(refusal?.text).toBe(
+        "Sending a draft for review grants no merge approval. Its merge needs a separate decision.",
+      );
+    },
+  );
   it("excludes the send-only offer from approvable heads", () => {
     const { repo, click, record } = handoff({ send: true });
     expect(approvableOffer(record, repo, "direct-pr", click)).toBeUndefined();
