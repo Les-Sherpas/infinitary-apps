@@ -6640,7 +6640,10 @@ settingsSubscriptionsMenuUseResetDetail
 settingsSubscriptionsMenuUseResets		
 settingsSubscriptionsMenuUseResetsDetail		
 settingsSubscriptionsModelCheckBusy		
+settingsSubscriptionsModelCheckCannotRun	models	
+settingsSubscriptionsModelCheckCatalog	date	
 settingsSubscriptionsModelCheckDone		
+settingsSubscriptionsModelCheckDoneAsked	version	
 settingsSubscriptionsModelCheckFailed		
 settingsSubscriptionsModelCheckMissing	provider	
 settingsSubscriptionsModelCheckNone		

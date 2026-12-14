@@ -19,7 +19,7 @@ source:
   "#choose-which-account-does-what":
     "1a1ef5874691e74d"
   "#new-models":
-    "b1f2cf4c64080fe7"
+    "3ea6a11ce25fb668"
   "#crew-speed":
     "5ecb43eed8fed359"
   "#when-an-allowance-runs-out":
@@ -225,6 +225,8 @@ Una revisión no envía ningún prompt, así que no gasta nada de tu asignación
 Las conexiones de Amazon Bedrock y de API personalizada no se revisan así.
 Para comprobar una cuenta al momento, abre su menú **⋯** y elige **Buscar modelos nuevos**.
 No usa asignación, y la fila dice después **Comprobado ahora mismo** o por qué no se pudo comprobar.
+En una cuenta de Codex, la fila dice la versión de Codex con la que preguntó Infinitary.
+En una cuenta de Codex o Grok, también da la fecha de la lista de modelos que Infinitary puede usar y nombra cualquier modelo que tu cuenta ofrece y que Infinitary aún no puede usar.
 
 ## Velocidad de la tripulación {#crew-speed}
 
