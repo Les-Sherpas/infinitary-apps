@@ -231,6 +231,10 @@ export async function createServices(
   const own = createOwnAccounts({
     paths,
     clientVersion: host.app.version,
+    // The settings store opens below; the reader first reads it at the
+    // routing's start refresh. A development or end-to-end run may name its
+    // own file; a packaged app never reads that setting.
+    servedStarters: { store: () => settings, url: standIns.startersUrl, starters: true },
     store: {
       pi: piBackend,
       backends: [claudeBackend],
@@ -515,7 +519,7 @@ export async function createServices(
   const homeRouting = startHomeRouting({
     onSpentAt: (piProviders, deviceId) => onSpentAt(piProviders, deviceId),
     onCreditsAt: (piProviders, deviceId) => onCreditsAt(piProviders, deviceId),
-    standIns,
+    servedStarters: own.servedStarters,
     settings,
     vault,
     served,

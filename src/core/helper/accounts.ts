@@ -16,7 +16,7 @@ import { defaultClaudeConfigDir } from "../claude/claudeQuota";
 import { servedLists } from "../computers/signInsReport";
 import { absentKeychain, type HostKeychain } from "../host";
 import { type AccountStoreOptions, CATALOG_REFRESH_EVERY_MS } from "../models/accountStore";
-import { createServedStarters, servedStartersFile } from "../models/servedStarters";
+import { servedStartersFile } from "../models/servedStarters";
 import { appPathsFor } from "../paths";
 import type { AccountVault } from "../pi/accountVault";
 import { PiAccountBackend } from "../pi/piAccountBackend";
@@ -198,6 +198,7 @@ export async function startComputerAccounts(
   // passwords locked - is said in the row at the home, in words for a
   // computer (`KEYCHAIN_VALUE_FAILURE_THERE`), and the next read tries
   // again: with no Retry here, a refusal is never held.
+  const startersFile = servedStartersFile(join(options.dataDir, "served-starters.json"));
   const own = createOwnAccounts({
     paths: { accountsDir },
     ...(options.clientVersion ? { clientVersion: options.clientVersion } : {}),
@@ -215,6 +216,13 @@ export async function startComputerAccounts(
       ...(options.log ? { log: options.log } : {}),
     },
     claude: { access: () => claude.access(), keychain, mayAsk: false },
+    // The served Codex client version reaches this computer's own Codex list
+    // reads as the home's do; the starting levels stay the home's.
+    servedStarters: {
+      store: () => startersFile,
+      url: readStandIns(options.packaged ?? false, process.env).startersUrl,
+      starters: false,
+    },
     now,
   });
   const {
@@ -226,6 +234,7 @@ export async function startComputerAccounts(
     health,
     allowance: sensor,
     antigravity,
+    servedStarters,
   } = own;
   const providers = () => providerViewsOf(vault, base, [claude, antigravity.backend]);
   const pushed = new PushedQuotaStore();
@@ -348,16 +357,6 @@ export async function startComputerAccounts(
   };
   let timers: NodeJS.Timeout[] = [];
   if (options.clock !== false) {
-    // The Codex client version the served starter list names reaches this
-    // computer's own Codex list reads, as the home's (docs/model-lists.md,
-    // "The served starter list"); the starting levels stay the home's.
-    const startersUrl = readStandIns(options.packaged ?? false, process.env).startersUrl;
-    const servedStarters = createServedStarters({
-      settings: servedStartersFile(join(options.dataDir, "served-starters.json")),
-      ...(startersUrl ? { url: startersUrl } : {}),
-      now,
-      starters: false,
-    });
     void servedStarters.refresh();
     timers = [
       setInterval(() => void readAntigravity("interval"), ALLOWANCE_EVERY_MS),

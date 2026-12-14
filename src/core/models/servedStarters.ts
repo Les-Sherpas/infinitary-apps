@@ -72,7 +72,10 @@ export type ServedStartersOptions = {
 };
 
 export type ServedStartersReader = {
-  /** Asks the feed when the last answer is a day old, or never came. */
+  /**
+   * Puts the kept answer in force on its first call, then asks the feed
+   * when the last answer is a day old, or never came.
+   */
   refresh(): Promise<void>;
 };
 
@@ -85,7 +88,9 @@ export function createServedStarters(options: ServedStartersOptions): ServedStar
     if (putsStarters) putServedStarters(saved?.starters ?? null);
     putServedCodexClientVersion(saved?.codexClientVersion);
   };
-  inForce(options.settings.getServedStarters());
+  // The kept answer goes in force at the first refresh, not here, so an owner
+  // may build the reader before the store behind `settings` exists.
+  let started = false;
   let running: Promise<void> | null = null;
 
   const keep = (
@@ -126,6 +131,10 @@ export function createServedStarters(options: ServedStartersOptions): ServedStar
   return {
     refresh() {
       const saved = options.settings.getServedStarters();
+      if (!started) {
+        started = true;
+        inForce(saved);
+      }
       if (saved && options.now() - saved.checkedAt < STARTERS_REFRESH_MS) return Promise.resolve();
       running ??= ask().finally(() => {
         running = null;

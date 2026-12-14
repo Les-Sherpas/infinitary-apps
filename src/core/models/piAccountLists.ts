@@ -8,6 +8,7 @@ import {
   type ProviderUnavailable,
   type ProviderView,
 } from "@shared/providers";
+import { isNewerVersion } from "@shared/semver";
 import type { ComputerSignIns } from "@shared/signIns";
 import { isOfferedAntigravityModel } from "../antigravity/acpReading";
 import type { ManagedAuth } from "../quota/auth";
@@ -67,19 +68,9 @@ export function putServedCodexClientVersion(version: string | undefined): void {
  */
 export function codexClientVersion(): string {
   const served = servedCodexClientVersion;
-  return served && compareVersions(served, CODEX_MODELS_CLIENT_VERSION) > 0
+  return served && isNewerVersion(served, CODEX_MODELS_CLIENT_VERSION)
     ? served
     : CODEX_MODELS_CLIENT_VERSION;
-}
-
-function compareVersions(a: string, b: string): number {
-  const left = a.split(".").map(Number);
-  const right = b.split(".").map(Number);
-  for (let i = 0; i < 3; i++) {
-    const delta = (left[i] ?? 0) - (right[i] ?? 0);
-    if (delta !== 0) return delta;
-  }
-  return 0;
 }
 
 export const CODEX_MODELS_URL = "https://chatgpt.com/backend-api/codex/models";

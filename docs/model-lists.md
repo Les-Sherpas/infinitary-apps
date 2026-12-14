@@ -57,8 +57,9 @@ Changing the starting levels is a commit to that file in the tap; a development 
 
 The same file moves the Codex client version Codex's own model list is asked as (below, "Where "served" comes from"), so a new Codex model reaches every install with no release (INF-12506's finding 1).
 `codexClientVersion` is used only when it is newer than the shipped `CODEX_MODELS_CLIENT_VERSION`; a lower one is ignored, since an older version only hides models, and a value that is not three dotted numbers is dropped without failing the rest of the file.
-The reader keeps it with the last answer and puts it in force at start (`codexClientVersion()` in `src/core/models/piAccountLists.ts`).
-Each computer that runs work reads the same file on its own clock, puts only the version in force, since it keeps no starting levels, and keeps its last answer in `served-starters.json` in its data folder, so its own Codex list reads ask as the home's do.
+The reader keeps it with the last answer and puts it in force at its first refresh (`codexClientVersion()` in `src/core/models/piAccountLists.ts`).
+The account owner every computer builds (`createOwnAccounts`) builds the reader, with its store and whether the starting levels go in force as required options: the home keeps its answer in settings and puts both in force, and a computer that runs work keeps its answer in `served-starters.json` in its data folder and puts only the version in force, since it keeps no starting levels, so its own Codex list reads ask as the home's do.
+Each computer refreshes it on its own clock.
 
 ## Where "served" comes from
 
