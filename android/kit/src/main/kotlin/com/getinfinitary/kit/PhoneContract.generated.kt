@@ -43,6 +43,10 @@ object PhoneContract {
     const val homeUpdateFolded = 17
     const val homeUpdateSaveMinutes = 2
     const val connectionPort = 47623
+    const val liveVoiceCalls = "live-voice-calls"
+    const val callLive = "inf:call:live"
+    const val callAudioInRate = 16000
+    const val callAudioOutRate = 24000
     const val takeBackMessage = "take-back-message"
     const val ownThemesWorked = "own-themes-worked"
     const val crewGrouping = "crew-grouping"
@@ -188,6 +192,11 @@ enum class PhoneRequest(val raw: String) {
     `devicesPush`("inf:devices:push"),
     `devicesPhoneTailscale`("inf:devices:phone-tailscale"),
     `takeBack`("inf:conversation:take-back"),
+    `liveVoice`("inf:settings:live-voice"),
+    `callStart`("inf:call:start"),
+    `callAudio`("inf:call:audio"),
+    `callCard`("inf:call:card"),
+    `callEnd`("inf:call:end"),
     `crewGrouping`("inf:settings:crew-grouping:get"),
     `ownThemes`("inf:settings:own-themes:get"),
     `sentPicture`("inf:pictures:sent"),
@@ -200,7 +209,7 @@ enum class PhoneRequest(val raw: String) {
 
     val changes: Boolean
         get() = when (this) {
-            `converse`, `run`, `pin`, `steer`, `interrupt`, `secretEnroll`, `secretDecide`, `secretKeep`, `secretBring`, `signIn`, `signInReturn`, `signInCancel`, `integrationRemove`, `keepClient`, `integrationCheck`, `automationApply`, `automationState`, `automationPauseAll`, `automationSave`, `projectConfigure`, `runbookSet`, `homeUpdateInstall`, `homeUpdateLater`, `homeUpdateCheck`, `devicesPush`, `takeBack`, `viewAnswer`, `devicesAddedAddressAdd`, `report` -> true
+            `converse`, `run`, `pin`, `steer`, `interrupt`, `secretEnroll`, `secretDecide`, `secretKeep`, `secretBring`, `signIn`, `signInReturn`, `signInCancel`, `integrationRemove`, `keepClient`, `integrationCheck`, `automationApply`, `automationState`, `automationPauseAll`, `automationSave`, `projectConfigure`, `runbookSet`, `homeUpdateInstall`, `homeUpdateLater`, `homeUpdateCheck`, `devicesPush`, `takeBack`, `callStart`, `callAudio`, `callCard`, `callEnd`, `viewAnswer`, `devicesAddedAddressAdd`, `report` -> true
             else -> false
         }
 
