@@ -1628,7 +1628,7 @@ export class CrewSteer {
     also: Pick<InterruptSource, "switching"> = {},
   ): Promise<CrewSendResult> {
     const task = this.core.tasks.get(taskId);
-    if (!task || !task.turn.busy) {
+    if (!task?.turn.busy) {
       return { ok: false, text: "Its turn is not running." };
     }
     try {

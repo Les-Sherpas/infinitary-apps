@@ -24,8 +24,11 @@ const reading: Extract<ResourceObservation, { status: "sampled" }> = {
   memory: { totalBytes: TOTAL, freeBytes: TOTAL, availableBytes: TOTAL, memoryPressure: "normal" },
 };
 // A recorded process identity, one leader per run in these tests.
-const recorded = processesFromPs("  118 1 118 1:17.87 45040 Tue Oct 27 11:03:36 2026")?.[0];
-if (!recorded) throw new Error("The recorded process identity is missing");
+const recorded: ProcessReading = (() => {
+  const row = processesFromPs("  118 1 118 1:17.87 45040 Tue Oct 27 11:03:36 2026")?.[0];
+  if (!row) throw new Error("The recorded process identity is missing");
+  return row;
+})();
 
 const lines: LoadLine[] = [];
 afterEach(() => {
@@ -45,7 +48,7 @@ function setup(groups: "on" | "off" = "on") {
   let next = 200;
   const claim = async (memoryBytes: number) => {
     const pid = next++;
-    rows.push({ ...recorded!, pid, group: pid, parent: 1 });
+    rows.push({ ...recorded, pid, group: pid, parent: 1 });
     return line.forTask(`task-${pid}`).claim({ pid, demand: { cpu: 1, memoryBytes } });
   };
   const end = (pid: number) => {

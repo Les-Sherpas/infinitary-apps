@@ -328,13 +328,17 @@ const gigabytes = (bytes: number) => `${(bytes / 1024 ** 3).toFixed(2)} GB`;
 
 /** What the kernel did with a crewmate's programs, the program, its memory and the ceiling. */
 function renderCrewMemory(facts: CrewMemoryFacts): string {
+  // i18n-exempt: a wake served to the crewmate, never shown to a person
   const ceiling = `${gigabytes(facts.ceilingBytes)} memory ceiling that every task's programs share there`;
   if (facts.event === "held") {
+    // i18n-exempt: a wake served to the crewmate, never shown to a person
     const most = facts.program === undefined ? "" : ` The largest is \`${facts.program}\`.`;
     // i18n-exempt: a wake served to the crewmate, never shown to a person
     return `The system is slowing your task's programs on ${facts.label}: together they use ${gigabytes(facts.memoryBytes)}, at the ${ceiling}.${most} While they stay there the system slows them rather than stopping one, so they may seem stuck. If a program is running away, end it; if the work needs this much memory, run less at once or wait for other programs to end. The app stopped nothing.`;
   }
-  const which = facts.program === undefined ? "one of your programs" : `your program \`${facts.program}\``;
+  // i18n-exempt: a wake served to the crewmate, never shown to a person
+  const which =
+    facts.program === undefined ? "one of your programs" : `your program \`${facts.program}\``;
   // i18n-exempt: a wake served to the crewmate, never shown to a person
   return `The system stopped ${which} on ${facts.label} when memory ran out: it last used ${gigabytes(facts.memoryBytes)}, under the ${ceiling}. Your other programs and the app keep running, and whatever started it sees it killed by a signal (status 137 in a shell). Decide whether to run it again with less running beside it or with a smaller job, and say what you did in your next report. The app stopped nothing itself.`;
 }

@@ -99,7 +99,7 @@ export function crewSliceProperties(ceiling: CrewCeiling): string[] {
 export function ownerWord(owner: string): string {
   if (/^[A-Za-z0-9_]{1,64}$/.test(owner)) return owner;
   let hash = 0x811c9dc5;
-  for (const char of owner) hash = Math.imul(hash ^ char.codePointAt(0)!, 0x01000193) >>> 0;
+  for (const char of owner) hash = Math.imul(hash ^ (char.codePointAt(0) ?? 0), 0x01000193) >>> 0;
   return `x${hash.toString(16).padStart(8, "0")}`;
 }
 
@@ -134,7 +134,11 @@ export type CrewHost = {
   env: NodeJS.ProcessEnv;
   read: (path: string) => string | undefined;
   exists: (path: string) => boolean;
-  run: (file: string, args: string[], env: NodeJS.ProcessEnv) => Promise<{ ok: boolean; out: string }>;
+  run: (
+    file: string,
+    args: string[],
+    env: NodeJS.ProcessEnv,
+  ) => Promise<{ ok: boolean; out: string }>;
 };
 
 const CGROUP_ROOT = "/sys/fs/cgroup";
@@ -220,9 +224,7 @@ function memoryAbove(host: CrewHost, cgroup: string): number | undefined {
   let total = kib ? Number(kib) * 1024 : undefined;
   const parts = cgroup.split("/").filter(Boolean);
   for (let depth = 0; depth <= parts.length; depth++) {
-    const limit = numberIn(
-      host.read(join(CGROUP_ROOT, ...parts.slice(0, depth), "memory.max")),
-    );
+    const limit = numberIn(host.read(join(CGROUP_ROOT, ...parts.slice(0, depth), "memory.max")));
     if (limit !== undefined) total = total === undefined ? limit : Math.min(total, limit);
   }
   return total;
@@ -246,7 +248,8 @@ async function detect(host: CrewHost): Promise<CrewGroups> {
   const managerGroup = manager.ok ? manager.out.trim() : "";
   if (!managerGroup.startsWith("/")) return { kind: "off", why: "no-user-systemd" };
   const delegated = host.read(join(CGROUP_ROOT, managerGroup, "cgroup.subtree_control"));
-  if (!delegated?.split(/\s+/).includes("memory")) return { kind: "off", why: "memory-not-delegated" };
+  if (!delegated?.split(/\s+/).includes("memory"))
+    return { kind: "off", why: "memory-not-delegated" };
   const systemdRun = findSystemdRun(host);
   if (!systemdRun) return { kind: "off", why: "no-systemd-run" };
   const totalBytes = memoryAbove(host, managerGroup);
@@ -261,7 +264,11 @@ async function detect(host: CrewHost): Promise<CrewGroups> {
   );
   if (!set.ok) return { kind: "off", why: "slice-refused" };
   // One scope started and ended proves every later start can make one.
-  const probe = await host.run(systemdRun, [...scopeArgs(CREW_SLICE, "infinitary-probe"), "true"], env);
+  const probe = await host.run(
+    systemdRun,
+    [...scopeArgs(CREW_SLICE, "infinitary-probe"), "true"],
+    env,
+  );
   if (!probe.ok) return { kind: "off", why: "scope-refused" };
   return {
     kind: "on",
@@ -282,7 +289,9 @@ function appPeak(host: CrewHost, appFolder: string | undefined): number {
  * past what the reserve allowed for, the crew's ceiling comes down. Never
  * raises it. Answers the ceiling now in force.
  */
-export async function refreshCrewCeiling(host: CrewHost = localHost()): Promise<number | undefined> {
+export async function refreshCrewCeiling(
+  host: CrewHost = localHost(),
+): Promise<number | undefined> {
   const groups = current;
   if (groups.kind !== "on") return undefined;
   const next = crewCeiling(groups.totalBytes, appPeak(host, groups.appFolder));

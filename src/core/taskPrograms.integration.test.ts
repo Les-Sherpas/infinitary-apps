@@ -86,11 +86,15 @@ describe("asTaskProgram", () => {
     afterEach(() => resetCrewGroups());
     const groupsOn = () => {
       const systemdRun = join(scratchDir("systemd-run-"), "systemd-run");
-      writeFileSync(systemdRun, '#!/bin/sh\nwhile [ "$1" != "--" ]; do shift; done\nshift\nexec "$@"\n');
+      writeFileSync(
+        systemdRun,
+        '#!/bin/sh\nwhile [ "$1" != "--" ]; do shift; done\nshift\nexec "$@"\n',
+      );
       chmodSync(systemdRun, 0o755);
       resetCrewGroups({
         kind: "on",
-        crewFolder: "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/infinitary.slice/infinitary-crew.slice",
+        crewFolder:
+          "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/infinitary.slice/infinitary-crew.slice",
         systemdRun,
         runtimeDir: "/run/user/1000",
         ...crewCeiling(16 * 1024 ** 3),
@@ -104,33 +108,44 @@ describe("asTaskProgram", () => {
       expect(asTaskProgram("git", ["status"], "linux").args).not.toContain("--user");
     });
 
-    it.runIf(linux)("passes the program its arguments, output, exit status and the task score", () => {
-      groupsOn();
-      const words = ["two words", `it's "quoted"`, "$HOME", "*", "", "--"];
-      const command = asTaskProgram(
-        "/bin/sh",
-        ["-c", 'printf "%s|" "$@"; cat /proc/self/oom_score_adj; exit 3', "sh", ...words],
-        "linux",
-        task,
-      );
-      const run = spawnSync(command.file, command.args, { encoding: "utf8" });
-      expect(run.stdout).toBe(`two words|it's "quoted"|$HOME|*||--|500\n`);
-      expect(run.status).toBe(3);
-    });
+    it.runIf(linux)(
+      "passes the program its arguments, output, exit status and the task score",
+      () => {
+        groupsOn();
+        const words = ["two words", `it's "quoted"`, "$HOME", "*", "", "--"];
+        const command = asTaskProgram(
+          "/bin/sh",
+          ["-c", 'printf "%s|" "$@"; cat /proc/self/oom_score_adj; exit 3', "sh", ...words],
+          "linux",
+          task,
+        );
+        const run = spawnSync(command.file, command.args, { encoding: "utf8" });
+        expect(run.stdout).toBe(`two words|it's "quoted"|$HOME|*||--|500\n`);
+        expect(run.status).toBe(3);
+      },
+    );
 
-    it.runIf(linux)("gives systemd-run the person's runtime folder when the caller's environment lacks it", () => {
-      groupsOn();
-      const command = asTaskProgram("/bin/sh", ["-c", 'printf "%s" "$XDG_RUNTIME_DIR"'], "linux", task);
-      const { XDG_RUNTIME_DIR: _dropped, ...rest } = process.env;
-      expect(spawnSync(command.file, command.args, { encoding: "utf8", env: rest }).stdout).toBe(
-        "/run/user/1000",
-      );
-      expect(
-        spawnSync(command.file, command.args, {
-          encoding: "utf8",
-          env: { ...rest, XDG_RUNTIME_DIR: "/run/user/1001" },
-        }).stdout,
-      ).toBe("/run/user/1001");
-    });
+    it.runIf(linux)(
+      "gives systemd-run the person's runtime folder when the caller's environment lacks it",
+      () => {
+        groupsOn();
+        const command = asTaskProgram(
+          "/bin/sh",
+          ["-c", 'printf "%s" "$XDG_RUNTIME_DIR"'],
+          "linux",
+          task,
+        );
+        const { XDG_RUNTIME_DIR: _dropped, ...rest } = process.env;
+        expect(spawnSync(command.file, command.args, { encoding: "utf8", env: rest }).stdout).toBe(
+          "/run/user/1000",
+        );
+        expect(
+          spawnSync(command.file, command.args, {
+            encoding: "utf8",
+            env: { ...rest, XDG_RUNTIME_DIR: "/run/user/1001" },
+          }).stdout,
+        ).toBe("/run/user/1001");
+      },
+    );
   });
 });

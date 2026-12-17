@@ -2,7 +2,6 @@ import { execFile } from "node:child_process";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { CrewMemoryEvent, LoadSnapshot } from "@shared/load";
-import { hostEnv } from "../hostEnv";
 import {
   type CrewProgram,
   crewCeilingBytes,
@@ -14,6 +13,7 @@ import {
   scopeFolder,
   startCrewGroups,
 } from "../crewGroups";
+import { hostEnv } from "../hostEnv";
 
 /**
  * Watches the crew's groups for the kernel holding or stopping a task's
@@ -47,7 +47,7 @@ export const HELD_QUIET_MS = 120_000;
 /** How long an event stays in the readings, so a home that missed a few still reads it. */
 export const CREW_EVENT_KEEP_MS = 10 * 60_000;
 /** The app's peak is read again this often, which may lower the ceiling. */
-const CEILING_REFRESH_MS = 60_000;
+const RESERVE_REFRESH_MS = 60_000;
 /** systemd's message id for "systemd-oomd killed some process(es) in this unit". */
 export const OOMD_KILL_MESSAGE = "d989611b15e44c9dbf31e3c81256e4ed";
 /** The most events one reading carries, newest kept (`crewMemoryEventSchema`). */
@@ -163,7 +163,7 @@ export class CrewMemory {
     const groups = (this.options.groups ?? crewGroups)();
     if (groups.kind !== "on") return;
     const now = this.now();
-    if (now - this.lastRefresh >= CEILING_REFRESH_MS) {
+    if (now - this.lastRefresh >= RESERVE_REFRESH_MS) {
       this.lastRefresh = now;
       void (this.options.refresh ?? refreshCrewCeiling)();
     }
@@ -226,8 +226,9 @@ export class CrewMemory {
       if (crewHeld && stall >= HELD_STALL_US) {
         const quietSince = this.heldUntil.get(owner);
         if (quietSince === undefined || now - quietSince > HELD_QUIET_MS) {
-          const named = largest(own.filter((program) => scopes.has(program.unit)), (program) =>
-            scopes.get(program.unit)?.memory ?? 0,
+          const named = largest(
+            own.filter((program) => scopes.has(program.unit)),
+            (program) => scopes.get(program.unit)?.memory ?? 0,
           );
           this.keep({
             taskId: owner,
@@ -296,7 +297,8 @@ function journalOomdStopped(units: string[], runtimeDir: string): Promise<string
         encoding: "utf8",
         maxBuffer: 4 * 1024 * 1024,
       },
-      (_error, stdout) => resolve(oomdStoppedUnits(stdout ?? "").filter((unit) => wanted.has(unit))),
+      (_error, stdout) =>
+        resolve(oomdStoppedUnits(stdout ?? "").filter((unit) => wanted.has(unit))),
     );
   });
 }

@@ -34,8 +34,11 @@ function watch(programs: CrewProgram[], oomd: string[] = []) {
       read: (path) => files.get(path),
       folders: (path) =>
         path === CREW
-          ? [...new Set([...files.keys()].map((file) => file.slice(CREW.length + 1).split("/")[0]))]
-              .filter((name): name is string => name?.endsWith(".slice") === true)
+          ? [
+              ...new Set(
+                [...files.keys()].map((file) => file.slice(CREW.length + 1).split("/")[0]),
+              ),
+            ].filter((name): name is string => name?.endsWith(".slice") === true)
           : [],
     },
     now: () => clock.now,
@@ -168,7 +171,10 @@ describe("the crew's memory watch", () => {
       started: 0,
     };
     const ended: CrewProgram = { ...hog, unit: "infinitary-task-fxheld-0b1c2d3e", program: "make" };
-    const { memory, files, clock, kept } = watch([hog, ended], ["infinitary-task-fxheld-a1b2c3d4.scope"]);
+    const { memory, files, clock, kept } = watch(
+      [hog, ended],
+      ["infinitary-task-fxheld-a1b2c3d4.scope"],
+    );
     const task = `${CREW}/infinitary-crew-fxheld.slice`;
     files.set(`${CREW}/memory.events`, events(1484));
     files.set(`${task}/memory.events`, events(0));

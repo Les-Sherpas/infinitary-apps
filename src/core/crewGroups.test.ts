@@ -156,7 +156,9 @@ describe("starting the groups", () => {
       why: "no-user-systemd",
     });
     expect(
-      await off(ubuntuVm({ files: { [`/sys/fs/cgroup${MANAGER}/cgroup.subtree_control`]: "cpu pids\n" } })),
+      await off(
+        ubuntuVm({ files: { [`/sys/fs/cgroup${MANAGER}/cgroup.subtree_control`]: "cpu pids\n" } }),
+      ),
     ).toEqual({ kind: "off", why: "memory-not-delegated" });
     expect(await off(ubuntuVm({ refuse: ["systemd-run"] }))).toEqual({
       kind: "off",
@@ -166,7 +168,10 @@ describe("starting the groups", () => {
       kind: "off",
       why: "slice-refused",
     });
-    expect(await off(ubuntuVm({ refuse: ["probe"] }))).toEqual({ kind: "off", why: "scope-refused" });
+    expect(await off(ubuntuVm({ refuse: ["probe"] }))).toEqual({
+      kind: "off",
+      why: "scope-refused",
+    });
     expect(crewCeilingBytes()).toBeUndefined();
     expect(inTaskGroup("795ec4ec", "pnpm test", "/bin/sh", ["-c", "pnpm test"])).toBeUndefined();
   });

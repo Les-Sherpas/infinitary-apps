@@ -3,10 +3,10 @@ import { FIRSTMATE_SESSION_ID } from "@shared/observe";
 import type { ComputerResourcesView, ResourceObservation } from "@shared/resources";
 import { expect, it } from "vitest";
 import { freshDatabase } from "../../../tests/helpers/database";
+import type { TypedWake } from "../orchestrator/wakes";
 import { InboxStore } from "../storage/inboxStore";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
-import type { TypedWake } from "../orchestrator/wakes";
 import { attachComputerNotices } from "./computerNotices";
 
 // #480, INF-11789's plan, part 2: when the kernel holds a task's programs at
