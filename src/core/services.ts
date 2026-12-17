@@ -63,7 +63,7 @@ import { startHomeCrew } from "./orchestrator/homeCrew";
 import { startHomeFirstmate } from "./orchestrator/homeFirstmate";
 import { LocalOrchestratorService } from "./orchestrator/localOrchestrator";
 import { OfferAnswers } from "./orchestrator/offerAnswers";
-import { Ticker, tickPeriodFor } from "./orchestrator/ticker";
+import { printSlowPass, Ticker, tickPeriodFor } from "./orchestrator/ticker";
 import type { TypedWake } from "./orchestrator/wakes";
 import { initOverflowDir } from "./overflow";
 import { appPathsFor } from "./paths";
@@ -319,8 +319,6 @@ export async function createServices(
   // shorten its period, so a journey waiting on a pass need not wait out
   // the minute; a packaged build always ticks at the design's.
   let holdUpdates = (): (() => void) => () => {};
-  const measurePass = (name: string, durationMs: number) =>
-    console.info(`[ticker] ${name}: ${durationMs.toFixed(3)} ms synchronous`);
   // The freeze recorder times each pass and the work it sets off as steps
   // (docs/freeze-recorder.md, "The minute pass's steps").
   const passSteps = new PassSteps();
@@ -329,7 +327,7 @@ export async function createServices(
     periodMs: tickPeriodFor(host.app.packaged, process.env),
     betweenPasses: () => new Promise((resolve) => setImmediate(resolve)),
     sweep: () => holdUpdates(),
-    measured: measurePass,
+    measured: printSlowPass,
     steps: passSteps,
   });
   // The one task writer (task-system P0): records, keys, timeline. The
@@ -1036,7 +1034,7 @@ export async function createServices(
     tasks,
     taskProtocol,
     broadcastEvent,
-    measurePass,
+    measurePass: printSlowPass,
     step,
     passSteps,
     eventSeam,

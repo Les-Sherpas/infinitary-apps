@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "ticker-slow-pass-lines",
+      "kind": "fix",
+      "area": "other",
+      "title": "Fewer pauses while your computer's disk is busy",
+      "body": "Once a minute the app wrote about 36 lines about its own timing to its log file. While the disk was busy or nearly full, those writes could stop the app answering clicks and keys for up to a few seconds. It now writes a line only for a step that ran slowly.",
+      "noPicture": "The fix changes how often the app writes to its log, not how any view looks.",
+      "noDocsSite": "No docs site page describes the app's log file.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
