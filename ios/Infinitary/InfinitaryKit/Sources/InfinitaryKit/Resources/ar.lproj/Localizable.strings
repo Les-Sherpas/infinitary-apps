@@ -1999,6 +1999,9 @@
 "feedPersonalized" = "نائب القبطان · خصّص: %1$@";
 "feedProblem" = "مشكلة: %1$@";
 "feedProblemFirstMateTold" = "حدث خطأ - أُبلغ نائب القبطان";
+"feedProblemNamedFirstMateTold" = "%1$@ - أُبلغ نائب القبطان";
+"feedProblemRetriedOnItsOwn" = "%1$@ - يعيد التطبيق المحاولة تلقائيًا";
+"feedProblemRetryStopped" = "%1$@ - توقف التطبيق عن إعادة المحاولة، ونائب القبطان يختار ما يفعله";
 "feedProblemUnnamed" = "حدث خطأ";
 "feedProgramParts" = "اكتمل %1$@/%3$@ من الأجزاء · %2$@";
 "feedProgramPartsStopped" = "اكتمل %1$@/%4$@ من الأجزاء · توقف %2$@ · %3$@";

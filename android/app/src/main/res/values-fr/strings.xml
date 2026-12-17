@@ -2407,6 +2407,9 @@
     <string name="feedPersonalized">Second · personnalisé : %1$s</string>
     <string name="feedProblem">Problème : %1$s</string>
     <string name="feedProblemFirstMateTold">un problème est survenu – votre second est prévenu</string>
+    <string name="feedProblemNamedFirstMateTold">%1$s – votre second est prévenu</string>
+    <string name="feedProblemRetriedOnItsOwn">%1$s – l’app réessaie automatiquement</string>
+    <string name="feedProblemRetryStopped">%1$s – l’app a cessé de réessayer, et votre second choisit quoi faire</string>
     <string name="feedProblemUnnamed">un problème est survenu</string>
     <string name="feedProgramParts">%1$s/%3$s parties terminées · %2$s</string>
     <string name="feedProgramPartsStopped">%1$s/%4$s parties terminées · %2$s arrêtées · %3$s</string>

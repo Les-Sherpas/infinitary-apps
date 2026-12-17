@@ -1999,6 +1999,9 @@
 "feedPersonalized" = "一等航海士 · パーソナライズ：%1$@";
 "feedProblem" = "問題：%1$@";
 "feedProblemFirstMateTold" = "問題が発生しました - 一等航海士に伝えました";
+"feedProblemNamedFirstMateTold" = "%1$@ - 一等航海士に伝えました";
+"feedProblemRetriedOnItsOwn" = "%1$@ - アプリが自動的にもう一度試します";
+"feedProblemRetryStopped" = "%1$@ - アプリは再試行をやめました。一等航海士が対応を決めています";
 "feedProblemUnnamed" = "問題が発生しました";
 "feedProgramParts" = "%1$@/%3$@ パート完了 · %2$@";
 "feedProgramPartsStopped" = "%1$@/%4$@ パート完了 · %2$@件停止 · %3$@";

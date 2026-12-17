@@ -2650,6 +2650,9 @@
     <string name="feedPersonalized">نائب القبطان · خصّص: %1$s</string>
     <string name="feedProblem">مشكلة: %1$s</string>
     <string name="feedProblemFirstMateTold">حدث خطأ - أُبلغ نائب القبطان</string>
+    <string name="feedProblemNamedFirstMateTold">%1$s - أُبلغ نائب القبطان</string>
+    <string name="feedProblemRetriedOnItsOwn">%1$s - يعيد التطبيق المحاولة تلقائيًا</string>
+    <string name="feedProblemRetryStopped">%1$s - توقف التطبيق عن إعادة المحاولة، ونائب القبطان يختار ما يفعله</string>
     <string name="feedProblemUnnamed">حدث خطأ</string>
     <string name="feedProgramParts">اكتمل %1$s/%3$s من الأجزاء · %2$s</string>
     <string name="feedProgramPartsStopped">اكتمل %1$s/%4$s من الأجزاء · توقف %2$s · %3$s</string>

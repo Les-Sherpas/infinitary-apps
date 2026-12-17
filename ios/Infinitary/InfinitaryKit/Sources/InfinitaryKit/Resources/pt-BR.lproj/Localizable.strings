@@ -1999,6 +1999,9 @@
 "feedPersonalized" = "Imediato · personalizou: %1$@";
 "feedProblem" = "Problema: %1$@";
 "feedProblemFirstMateTold" = "algo deu errado - seu imediato foi avisado";
+"feedProblemNamedFirstMateTold" = "%1$@ - seu imediato foi avisado";
+"feedProblemRetriedOnItsOwn" = "%1$@ - o app tenta de novo sozinho";
+"feedProblemRetryStopped" = "%1$@ - o app parou de tentar de novo, e seu imediato está escolhendo o que fazer";
 "feedProblemUnnamed" = "algo deu errado";
 "feedProgramParts" = "%1$@/%3$@ partes concluídas · %2$@";
 "feedProgramPartsStopped" = "%1$@/%4$@ partes concluídas · %2$@ paradas · %3$@";

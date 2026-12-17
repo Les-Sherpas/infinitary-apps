@@ -2488,6 +2488,9 @@
     <string name="feedPersonalized">Старпом · персонализация: %1$s</string>
     <string name="feedProblem">Проблема: %1$s</string>
     <string name="feedProblemFirstMateTold">что-то пошло не так — ваш старпом в курсе</string>
+    <string name="feedProblemNamedFirstMateTold">%1$s — ваш старпом в курсе</string>
+    <string name="feedProblemRetriedOnItsOwn">%1$s — приложение повторит попытку само</string>
+    <string name="feedProblemRetryStopped">%1$s — приложение больше не повторяет попытки, и ваш старпом решает, что делать</string>
     <string name="feedProblemUnnamed">что-то пошло не так</string>
     <string name="feedProgramParts">Готово частей: %1$s/%3$s · %2$s</string>
     <string name="feedProgramPartsStopped">Готово частей: %1$s/%4$s · остановлено: %2$s · %3$s</string>

@@ -1999,6 +1999,9 @@
 "feedPersonalized" = "Старпом · персонализация: %1$@";
 "feedProblem" = "Проблема: %1$@";
 "feedProblemFirstMateTold" = "что-то пошло не так — ваш старпом в курсе";
+"feedProblemNamedFirstMateTold" = "%1$@ — ваш старпом в курсе";
+"feedProblemRetriedOnItsOwn" = "%1$@ — приложение повторит попытку само";
+"feedProblemRetryStopped" = "%1$@ — приложение больше не повторяет попытки, и ваш старпом решает, что делать";
 "feedProblemUnnamed" = "что-то пошло не так";
 "feedProgramParts" = "Готово частей: %1$@/%3$@ · %2$@";
 "feedProgramPartsStopped" = "Готово частей: %1$@/%4$@ · остановлено: %2$@ · %3$@";

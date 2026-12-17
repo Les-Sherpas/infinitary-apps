@@ -1999,6 +1999,9 @@
 "feedPersonalized" = "大副 · 已个性化：%1$@";
 "feedProblem" = "问题：%1$@";
 "feedProblemFirstMateTold" = "出了点问题——已告知你的大副";
+"feedProblemNamedFirstMateTold" = "%1$@——已告知你的大副";
+"feedProblemRetriedOnItsOwn" = "%1$@——应用会自动重试";
+"feedProblemRetryStopped" = "%1$@——应用已停止重试，你的大副正在决定怎么做";
 "feedProblemUnnamed" = "出了点问题";
 "feedProgramParts" = "已完成 %1$@/%3$@ 个部分 · %2$@";
 "feedProgramPartsStopped" = "已完成 %1$@/%4$@ 个部分 · %2$@ 个已停止 · %3$@";

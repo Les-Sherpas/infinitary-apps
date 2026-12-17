@@ -1999,6 +1999,9 @@
 "feedPersonalized" = "Second · personnalisé : %1$@";
 "feedProblem" = "Problème : %1$@";
 "feedProblemFirstMateTold" = "un problème est survenu – votre second est prévenu";
+"feedProblemNamedFirstMateTold" = "%1$@ – votre second est prévenu";
+"feedProblemRetriedOnItsOwn" = "%1$@ – l’app réessaie automatiquement";
+"feedProblemRetryStopped" = "%1$@ – l’app a cessé de réessayer, et votre second choisit quoi faire";
 "feedProblemUnnamed" = "un problème est survenu";
 "feedProgramParts" = "%1$@/%3$@ parties terminées · %2$@";
 "feedProgramPartsStopped" = "%1$@/%4$@ parties terminées · %2$@ arrêtées · %3$@";

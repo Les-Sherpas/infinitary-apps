@@ -453,7 +453,7 @@ export function unretriedProblemSaid(
   // A named line keeps what happened and drops its ask in the same way.
   if (typeof line !== "string" || !TRY_AGAIN_ENDING.test(line)) return line;
   const what = line.replace(TRY_AGAIN_ENDING, "");
-  return crewmate ? `${what} - your first mate is told` : what;
+  return crewmate ? saidPart("feedProblemNamedFirstMateTold", { problem: what }) : what;
 }
 
 /** The honest retry's outage a failed row recorded (`TaskTurns.recordTurnFailure`'s `retry`). */
@@ -482,10 +482,10 @@ export function failureProblem(
   const typed = typedFailureOf(data ?? {});
   const retry = failureRetryOf(data?.retry);
   if (retry) {
-    const what = withoutTryAgain(crewProblem(error, typed));
-    return retry.stuck
-      ? `${what} - the app stopped retrying, and your first mate is choosing what to do`
-      : `${what} - the app tries again on its own`;
+    const problem = withoutTryAgain(crewProblem(error, typed));
+    return englishOf(
+      saidPart(retry.stuck ? "feedProblemRetryStopped" : "feedProblemRetriedOnItsOwn", { problem }),
+    );
   }
   const line = unretriedProblemSaid(error, typed, crewmate);
   return typeof line === "string" ? line : englishOf(line);

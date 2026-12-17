@@ -2245,6 +2245,9 @@
     <string name="feedPersonalized">Thuyền phó · đã cá nhân hóa: %1$s</string>
     <string name="feedProblem">Sự cố: %1$s</string>
     <string name="feedProblemFirstMateTold">đã có lỗi xảy ra - thuyền phó của bạn đã được báo</string>
+    <string name="feedProblemNamedFirstMateTold">%1$s - thuyền phó của bạn đã được báo</string>
+    <string name="feedProblemRetriedOnItsOwn">%1$s - ứng dụng sẽ tự thử lại</string>
+    <string name="feedProblemRetryStopped">%1$s - ứng dụng đã ngừng thử lại, và thuyền phó của bạn đang chọn cách xử lý</string>
     <string name="feedProblemUnnamed">đã có lỗi xảy ra</string>
     <string name="feedProgramParts">%1$s/%3$s phần xong · %2$s</string>
     <string name="feedProgramPartsStopped">%1$s/%4$s phần xong · %2$s đã dừng · %3$s</string>
