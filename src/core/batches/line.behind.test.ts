@@ -7,7 +7,8 @@ import {
 import { describe, expect, it } from "vitest";
 import { passed, REPO, setup } from "../../../tests/helpers/batchesHarness";
 import { batchPlaceAttempt } from "../orchestrator/batchPlaceAttempt";
-import { batchStatus, carried, enqueue, standing } from "./line";
+import { batchStatus, carried, enqueue, merged, standing } from "./line";
+import { lineBehind } from "./lineBehind";
 
 // Intent: part 2 of the approved plan for the Dec 11 stall, "say what an approved change in
 // line waits behind". INF-11625's kept merge was refused on its checks, so it had no change in
@@ -197,5 +198,100 @@ describe("a change in line names the task out of the line it waits behind", () =
     await home.pass();
     expect(home.members()).toEqual([third.taskId]);
     expect(notes()).toEqual([formedWithout, formedWithout]);
+  });
+
+  // Intent: INF-14929, filed from INF-14826. On Dec 17 batch #1876 merged INF-14677 and its task
+  // closed about six minutes later, when its kept merge read the receipt. A change in line built
+  // on such a task waits for that close, but the task is merged, not out of the line.
+  it("names no task a batch merged while that task has not closed, and still holds the change until it does", () => {
+    const member: BatchMember = { ...BASE, commit: "c".repeat(40) };
+    const carrying: BatchRecord = {
+      ...outOfLine(),
+      open: {
+        branch: "infinitary-batch/1876",
+        head: "d".repeat(40),
+        base: "e".repeat(40),
+        number: 1876,
+        members: [member],
+        since: 5_000,
+        pushed: 5_000,
+      },
+    };
+    const record = merged(carrying, new Map([[BASE.taskId, "6c497214fa".padEnd(40, "0")]]), 6_000);
+    expect(record.receipts).toMatchObject([{ taskId: BASE.taskId, head: BASE.head }]);
+    expect(standing(record, BUILT.taskId, BUILT.head)).toEqual({ state: "waiting", place: "line" });
+    expect(standing(record, STACKED.taskId, STACKED.head)).toEqual({
+      state: "waiting",
+      place: "line",
+    });
+    expect(wordsOf(record, BUILT)).toBe("Waiting for the batch check");
+    expect(wordsOf(record, STACKED)).toBe("Waiting for the batch check");
+    // The hold is unchanged: the line lets it go once that task closes.
+    expect(carried(record).map((change) => change.taskId)).toEqual([OTHER.taskId]);
+    const closed = (taskId: string) => taskId === BASE.taskId;
+    expect(carried(record, "none", closed).map((change) => change.taskId)).toEqual([
+      BUILT.taskId,
+      STACKED.taskId,
+      OTHER.taskId,
+    ]);
+  });
+
+  // The rule, from INF-14929's goal and docs/forge.md, "Batches of your own": walking a change's
+  // built-on tasks through the line, its place names a task exactly when the walk reaches a task
+  // that has not closed, has no change in the line or the open batch, and no batch merged.
+  it("bounded check (INF-14929): names the task it waits behind by the documented rule in every case", () => {
+    const places = ["line", "open", "out"] as const;
+    const receipts = ["none", "own", "other"] as const;
+    let cases = 0;
+    let receiptHid = 0;
+    for (const place of places)
+      for (const receipt of receipts)
+        for (const isClosed of [false, true])
+          for (const via of [false, true]) {
+            const change = via ? STACKED : BUILT;
+            const line = [BUILT, STACKED, ...(place === "line" ? [{ ...BASE, at: 5_000 }] : [])];
+            const record: BatchRecord = {
+              ...line.reduce(enqueue, EMPTY_BATCH_RECORD),
+              receipts:
+                receipt === "none"
+                  ? []
+                  : [
+                      {
+                        taskId: receipt === "own" ? BASE.taskId : OTHER.taskId,
+                        head: receipt === "own" ? "f".repeat(40) : OTHER.head,
+                        number: 1876,
+                        at: 4_500,
+                      },
+                    ],
+              ...(place === "open"
+                ? {
+                    open: {
+                      branch: "infinitary-batch/1922",
+                      head: "d".repeat(40),
+                      base: "e".repeat(40),
+                      members: [{ ...BASE, commit: "c".repeat(40) }],
+                      since: 5_000,
+                    },
+                  }
+                : {}),
+            };
+            const closed = (taskId: string) => isClosed && taskId === BASE.taskId;
+            const named = !isClosed && place === "out" && receipt !== "own";
+            const expected = named
+              ? { taskId: BASE.taskId, ...(via ? { via: [BUILT.taskId] } : {}) }
+              : undefined;
+            const label = JSON.stringify({ place, receipt, isClosed, via });
+            expect(lineBehind(record, change.taskId, closed), label).toEqual(expected);
+            expect(standing(record, change.taskId, change.head, closed), label).toEqual({
+              state: "waiting",
+              place: "line",
+              ...(expected ? { behind: expected } : {}),
+            });
+            cases += 1;
+            if (!isClosed && place === "out" && receipt === "own") receiptHid += 1;
+          }
+    expect(cases).toBe(36);
+    // The receipt alone keeps the name off: a direct change and one through the line.
+    expect(receiptHid).toBe(2);
   });
 });

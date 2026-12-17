@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "merged-base-not-waiting",
+      "kind": "fix",
+      "area": "firstmate",
+      "title": "A change built on just-merged work no longer reads as stuck behind it",
+      "body": "An approved change built on another change that a batch just merged no longer says it waits for that change as if it were out of line, and the Heartbeat no longer lists it as left behind. It goes with the next batch once the merged change's task closes.",
+      "noPicture": "This changes the batch check's words and what the first mate reads on each Heartbeat; no screen changes.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

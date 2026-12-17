@@ -285,7 +285,7 @@ function batchedProjects(host: StandingWorkHost): Map<string, BatchedProject> {
  * task's approved version (`after`) while that task is open waits in line
  * with no note (forge.md's "Batches of your own") until that task's change is
  * carried, so it is passed over only while that task has no change in the
- * line or the open batch (`lineBehind`): then no batch can carry it, as no
+ * line or the open batch and no batch merged its change (`lineBehind`): then no batch can carry it, as no
  * batch carried INF-11625's five dependents on Dec 11 (INF-12323), and its
  * row names that task (`behind`, by task id, the changes in line between
  * first).

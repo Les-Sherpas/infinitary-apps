@@ -1256,6 +1256,77 @@ describe("the standing list", () => {
       ]);
     });
 
+    // INF-14929, filed from INF-14826: a change in line built on INF-14677 waits for that task to
+    // close after batch #1876 merged it. Batch #1922 formed in those six minutes without it; the
+    // task it waits for is merged, not out of the line, so it is no row and names no task.
+    it("leaves out a change in line built on a task a batch merged while that task closes, and lists it behind that task while its merge stopped out of the line", () => {
+      const f = fixture();
+      const APPROVED = Date.UTC(2026, 11, 17, 7, 48, 56);
+      const BATCH_1876 = Date.UTC(2026, 11, 17, 8, 11, 51);
+      const BUILT_AT = Date.UTC(2026, 11, 17, 8, 40);
+      const MERGED = Date.UTC(2026, 11, 17, 16, 14, 27);
+      const BATCH_1922 = Date.UTC(2026, 11, 17, 16, 16, 5);
+      const V677 = "c80221eea5".padEnd(40, "0");
+      const LANDED = "6c497214fa".padEnd(40, "0");
+      f.at(APPROVED - T0);
+      approved(f, "inf-14677", approval(APPROVED, V677, { on: "queue", head: V677, at: APPROVED }));
+      const built = change("inf-14710", BUILT_AT, "inf-14677");
+      f.at(BUILT_AT - T0);
+      approved(
+        f,
+        "inf-14710",
+        approval(BUILT_AT, built.head, { on: "queue", head: built.head, at: BUILT_AT }),
+      );
+      const carrying: BatchRecord = {
+        line: [built],
+        receipts: [],
+        leftOut: [],
+        formed: BATCH_1876,
+        open: {
+          branch: "infinitary-batch/1876",
+          head: "a34f518b52".padEnd(40, "0"),
+          base: "65eabc65ae".padEnd(40, "0"),
+          number: 1876,
+          members: [{ ...change("inf-14677", APPROVED), head: V677, commit: V677 }],
+          since: BATCH_1876,
+        },
+      };
+      const next = {
+        branch: "infinitary-batch/1922",
+        head: "1922".padEnd(40, "0"),
+        base: "a34f518b52".padEnd(40, "0"),
+        number: 1922,
+        members: [{ ...change("inf-14700", APPROVED), commit: "b".repeat(40) }],
+        since: BATCH_1922,
+      };
+      const afterMerge = merged(carrying, new Map([["inf-14677", LANDED]]), MERGED);
+      f.projects.push({
+        id: PROJECT,
+        name: PROJECT,
+        batch: { ...afterMerge, formed: BATCH_1922, open: next },
+      });
+      f.at(BATCH_1922 - T0 + 2 * 60_000);
+      expect(afterMerge.line).toMatchObject([{ taskId: "inf-14710", after: "inf-14677" }]);
+      expect(f.read().rows).toEqual([]);
+
+      // Had batch #1876 never carried INF-14677, its merge stopped out of the line: no batch can
+      // carry the change built on it, so that change is a row naming INF-14677.
+      f.projects[0] = {
+        id: PROJECT,
+        name: PROJECT,
+        batch: { line: [built], receipts: [], leftOut: [], formed: BATCH_1922, open: next },
+      };
+      expect(f.read().rows).toMatchObject([
+        { kind: "passed-over", taskId: "inf-14677", place: "out-of-line" },
+        {
+          kind: "passed-over",
+          taskId: "inf-14710",
+          place: "line",
+          behind: { key: f.tasks.get("inf-14677")?.key },
+        },
+      ]);
+    });
+
     // The rule, from INF-14826's goal and docs/report-sort.md's passed-over row: a task is listed
     // as passed over exactly when its approved version, approved before the newest batch formed,
     // is in the line or out of it, that batch never carried it, and no batch merged its newest
