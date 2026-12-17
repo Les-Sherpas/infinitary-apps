@@ -176,6 +176,7 @@ describe("the signed channel workflow", () => {
       "read-mac-retry",
       "mac-retry",
       "linux",
+      "share-page",
       "windows",
       "phone",
       "release",
@@ -555,6 +556,7 @@ describe("the signed channel workflow", () => {
           windows: { result: "success" },
           phone: { result: "success" },
           release: { result: "success" },
+          "share-page": { result: "success" },
           update: { result: required === "true" ? "success" : "skipped" },
           upload: { result: "success" },
         };

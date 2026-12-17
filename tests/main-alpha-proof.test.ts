@@ -952,6 +952,7 @@ describe("automatic alpha workflow handoff (INF-2259)", () => {
       release: { result: "success" },
       zip: { result: "success" },
       update: { result: "success" },
+      "share-page": { result: "success" },
       upload: { result: "success" },
     };
     expect(workflowValue(job("verify").if!, { needs })).toBe(false);
@@ -963,6 +964,13 @@ describe("automatic alpha workflow handoff (INF-2259)", () => {
           workflowValue(job(name).if!, { needs: { ...needs, [failed]: { result: "failure" } } }),
           `${name} after a failed ${failed}`,
         ).toBe(false);
+    // The shared card page's bundle goes on the release's record with the rest, so the upload waits for it.
+    expect(
+      workflowValue(job("upload").if!, {
+        needs: { ...needs, "share-page": { result: "failure" } },
+      }),
+      "upload after a failed share-page",
+    ).toBe(false);
     // The zip job holds the update check's wait for every check, so the
     // update check starts from the signed zip (tests/release-workflows-verification.test.ts).
     for (const unfinished of ["failure", "cancelled"])
@@ -991,6 +999,7 @@ describe("automatic alpha workflow handoff (INF-2259)", () => {
       release: { result: "success" },
       zip: { result: "success" },
       update: { result: "success" },
+      "share-page": { result: "success" },
       upload: { result: "success" },
     };
     expect(workflowValue(job("verify").if!, { needs })).toBe(true);

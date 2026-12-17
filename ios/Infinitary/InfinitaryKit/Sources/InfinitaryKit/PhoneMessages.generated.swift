@@ -7230,6 +7230,99 @@ public enum PhoneMessages {
     public static func `settleMergingChange`(`change`: String) -> String { PhoneWords.format("settleMergingChange", [`change`]) }
     public static func `settleMergingChangeAfterTurn`(`change`: String) -> String { PhoneWords.format("settleMergingChangeAfterTurn", [`change`]) }
     public static func `settleProjectAddressChanged`() -> String { PhoneWords.format("settleProjectAddressChanged", []) }
+    public static func `shareAddNote`() -> String { PhoneWords.format("shareAddNote", []) }
+    public static func `shareAddNoteOnWords`() -> String { PhoneWords.format("shareAddNoteOnWords", []) }
+    public static func `shareAddYourName`() -> String { PhoneWords.format("shareAddYourName", []) }
+    public static func `shareAuthorNote`(`name`: String) -> String { PhoneWords.format("shareAuthorNote", [`name`]) }
+    public static func `shareCancel`() -> String { PhoneWords.format("shareCancel", []) }
+    public static func `shareClearAnchor`() -> String { PhoneWords.format("shareClearAnchor", []) }
+    public static func `shareClearAnchorLabel`() -> String { PhoneWords.format("shareClearAnchorLabel", []) }
+    public static func `shareClose`() -> String { PhoneWords.format("shareClose", []) }
+    public static func `shareCounted`() -> String { PhoneWords.format("shareCounted", []) }
+    public static func `shareCountedAsGuest`(`guest`: String) -> String { PhoneWords.format("shareCountedAsGuest", [`guest`]) }
+    public static func `shareCountedAsName`(`name`: String) -> String { PhoneWords.format("shareCountedAsName", [`name`]) }
+    public static func `shareDamagedHeading`() -> String { PhoneWords.format("shareDamagedHeading", []) }
+    public static func `shareDamagedSaid`() -> String { PhoneWords.format("shareDamagedSaid", []) }
+    public static func `shareDecided`(`name`: String) -> String { PhoneWords.format("shareDecided", [`name`]) }
+    public static func `shareDecidedSaid`(`name`: String, `said`: String) -> String { PhoneWords.format("shareDecidedSaid", [`name`, `said`]) }
+    public static func `shareDecidesNote`(`name`: String) -> String { PhoneWords.format("shareDecidesNote", [`name`]) }
+    public static func `shareDelete`() -> String { PhoneWords.format("shareDelete", []) }
+    public static func `shareEarlierVersion`() -> String { PhoneWords.format("shareEarlierVersion", []) }
+    public static func `shareEndedHeading`() -> String { PhoneWords.format("shareEndedHeading", []) }
+    public static func `shareEndedSaid`() -> String { PhoneWords.format("shareEndedSaid", []) }
+    public static func `shareFull`() -> String { PhoneWords.format("shareFull", []) }
+    public static func `shareGuest`(`guest`: String) -> String { PhoneWords.format("shareGuest", [`guest`]) }
+    public static func `shareIncompleteHeading`() -> String { PhoneWords.format("shareIncompleteHeading", []) }
+    public static func `shareIncompleteSaid`() -> String { PhoneWords.format("shareIncompleteSaid", []) }
+    public static func `shareLinkHeading`() -> String { PhoneWords.format("shareLinkHeading", []) }
+    public static func `shareLinkRefusedHeading`() -> String { PhoneWords.format("shareLinkRefusedHeading", []) }
+    public static func `shareLinkRefusedSaid`() -> String { PhoneWords.format("shareLinkRefusedSaid", []) }
+    public static func `shareLinkSaid`(`name`: String) -> String { PhoneWords.format("shareLinkSaid", [`name`]) }
+    public static func `shareLiveBusy`() -> String { PhoneWords.format("shareLiveBusy", []) }
+    public static func `shareLiveDay`() -> String { PhoneWords.format("shareLiveDay", []) }
+    public static func `shareLiveIdle`() -> String { PhoneWords.format("shareLiveIdle", []) }
+    public static func `shareLiveLost`() -> String { PhoneWords.format("shareLiveLost", []) }
+    public static func `shareLiveRefused`() -> String { PhoneWords.format("shareLiveRefused", []) }
+    public static func `shareLiveTooFast`() -> String { PhoneWords.format("shareLiveTooFast", []) }
+    public static func `shareMadeWith`() -> String { PhoneWords.format("shareMadeWith", []) }
+    public static func `shareNameLabel`() -> String { PhoneWords.format("shareNameLabel", []) }
+    public static func `shareNamePlaceholder`() -> String { PhoneWords.format("shareNamePlaceholder", []) }
+    public static func `shareNameUnchecked`(`name`: String) -> String { PhoneWords.format("shareNameUnchecked", [`name`]) }
+    public static func `shareNoNotes`() -> String { PhoneWords.format("shareNoNotes", []) }
+    public static func `shareNotSent`() -> String { PhoneWords.format("shareNotSent", []) }
+    public static func `shareNoteLabel`() -> String { PhoneWords.format("shareNoteLabel", []) }
+    public static func `shareNotePlaceholder`() -> String { PhoneWords.format("shareNotePlaceholder", []) }
+    public static func `shareNotesFull`() -> String { PhoneWords.format("shareNotesFull", []) }
+    public static func `shareNotesHeading`() -> String { PhoneWords.format("shareNotesHeading", []) }
+    public static func `shareNotesTab`(`count`: Int) -> String { PhoneWords.format("shareNotesTab", [`count`]) }
+    public static func `shareOpenLink`() -> String { PhoneWords.format("shareOpenLink", []) }
+    public static func `sharePausedHeading`() -> String { PhoneWords.format("sharePausedHeading", []) }
+    public static func `sharePausedSaid`() -> String { PhoneWords.format("sharePausedSaid", []) }
+    public static func `sharePicture`() -> String { PhoneWords.format("sharePicture", []) }
+    public static func `sharePlaceIn`(`excerpt`: String) -> String { PhoneWords.format("sharePlaceIn", [`excerpt`]) }
+    public static func `sharePointAt`() -> String { PhoneWords.format("sharePointAt", []) }
+    public static func `sharePointing`() -> String { PhoneWords.format("sharePointing", []) }
+    public static func `sharePost`() -> String { PhoneWords.format("sharePost", []) }
+    public static func `shareQuestionsFull`() -> String { PhoneWords.format("shareQuestionsFull", []) }
+    public static func `shareReasonCopyright`() -> String { PhoneWords.format("shareReasonCopyright", []) }
+    public static func `shareReasonHarmful`() -> String { PhoneWords.format("shareReasonHarmful", []) }
+    public static func `shareReasonMalware`() -> String { PhoneWords.format("shareReasonMalware", []) }
+    public static func `shareReasonOther`() -> String { PhoneWords.format("shareReasonOther", []) }
+    public static func `shareReasonPrivate`() -> String { PhoneWords.format("shareReasonPrivate", []) }
+    public static func `shareReasonScam`() -> String { PhoneWords.format("shareReasonScam", []) }
+    public static func `shareReconnect`() -> String { PhoneWords.format("shareReconnect", []) }
+    public static func `shareReply`() -> String { PhoneWords.format("shareReply", []) }
+    public static func `shareReplyingTo`(`name`: String) -> String { PhoneWords.format("shareReplyingTo", [`name`]) }
+    public static func `shareReport`() -> String { PhoneWords.format("shareReport", []) }
+    public static func `shareReportFailed`() -> String { PhoneWords.format("shareReportFailed", []) }
+    public static func `shareReportHeading`() -> String { PhoneWords.format("shareReportHeading", []) }
+    public static func `shareReportQuestion`() -> String { PhoneWords.format("shareReportQuestion", []) }
+    public static func `shareReportSaid`() -> String { PhoneWords.format("shareReportSaid", []) }
+    public static func `shareReportSend`() -> String { PhoneWords.format("shareReportSend", []) }
+    public static func `shareReportTaken`() -> String { PhoneWords.format("shareReportTaken", []) }
+    public static func `shareSayWhy`() -> String { PhoneWords.format("shareSayWhy", []) }
+    public static func `shareSharedBy`(`name`: String) -> String { PhoneWords.format("shareSharedBy", [`name`]) }
+    public static func `shareSharedCard`() -> String { PhoneWords.format("shareSharedCard", []) }
+    public static func `shareTakeItBack`() -> String { PhoneWords.format("shareTakeItBack", []) }
+    public static func `shareTheAuthor`() -> String { PhoneWords.format("shareTheAuthor", []) }
+    public static func `shareTooFast`() -> String { PhoneWords.format("shareTooFast", []) }
+    public static func `shareTryAgain`() -> String { PhoneWords.format("shareTryAgain", []) }
+    public static func `shareUnavailableHeading`() -> String { PhoneWords.format("shareUnavailableHeading", []) }
+    public static func `shareUnavailableSaid`() -> String { PhoneWords.format("shareUnavailableSaid", []) }
+    public static func `shareUncontainedAsk`() -> String { PhoneWords.format("shareUncontainedAsk", []) }
+    public static func `shareUncontainedAskName`(`name`: String) -> String { PhoneWords.format("shareUncontainedAskName", [`name`]) }
+    public static func `shareUncontainedHeading`() -> String { PhoneWords.format("shareUncontainedHeading", []) }
+    public static func `shareUncontainedSaid`() -> String { PhoneWords.format("shareUncontainedSaid", []) }
+    public static func `shareUpdated`(`name`: String) -> String { PhoneWords.format("shareUpdated", [`name`]) }
+    public static func `shareVerifyAgain`() -> String { PhoneWords.format("shareVerifyAgain", []) }
+    public static func `shareVerifyFailed`() -> String { PhoneWords.format("shareVerifyFailed", []) }
+    public static func `shareVerifyHeading`() -> String { PhoneWords.format("shareVerifyHeading", []) }
+    public static func `shareVerifySaid`() -> String { PhoneWords.format("shareVerifySaid", []) }
+    public static func `shareVotesClosed`(`count`: Int) -> String { PhoneWords.format("shareVotesClosed", [`count`]) }
+    public static func `shareVotesNone`() -> String { PhoneWords.format("shareVotesNone", []) }
+    public static func `shareVotesSoFar`(`count`: Int) -> String { PhoneWords.format("shareVotesSoFar", [`count`]) }
+    public static func `shareVotingClosed`() -> String { PhoneWords.format("shareVotingClosed", []) }
+    public static func `shareWhatWouldYouDo`() -> String { PhoneWords.format("shareWhatWouldYouDo", []) }
     public static func `shellAmbientPlay`() -> String { PhoneWords.format("shellAmbientPlay", []) }
     public static func `shellAmbientQuiet`() -> String { PhoneWords.format("shellAmbientQuiet", []) }
     public static func `shellAmbientStop`() -> String { PhoneWords.format("shellAmbientStop", []) }
@@ -15141,6 +15234,99 @@ extension PhoneWords {
         "settleMergingChange": ["change"],
         "settleMergingChangeAfterTurn": ["change"],
         "settleProjectAddressChanged": [],
+        "shareAddNote": [],
+        "shareAddNoteOnWords": [],
+        "shareAddYourName": [],
+        "shareAuthorNote": ["name"],
+        "shareCancel": [],
+        "shareClearAnchor": [],
+        "shareClearAnchorLabel": [],
+        "shareClose": [],
+        "shareCounted": [],
+        "shareCountedAsGuest": ["guest"],
+        "shareCountedAsName": ["name"],
+        "shareDamagedHeading": [],
+        "shareDamagedSaid": [],
+        "shareDecided": ["name"],
+        "shareDecidedSaid": ["name", "said"],
+        "shareDecidesNote": ["name"],
+        "shareDelete": [],
+        "shareEarlierVersion": [],
+        "shareEndedHeading": [],
+        "shareEndedSaid": [],
+        "shareFull": [],
+        "shareGuest": ["guest"],
+        "shareIncompleteHeading": [],
+        "shareIncompleteSaid": [],
+        "shareLinkHeading": [],
+        "shareLinkRefusedHeading": [],
+        "shareLinkRefusedSaid": [],
+        "shareLinkSaid": ["name"],
+        "shareLiveBusy": [],
+        "shareLiveDay": [],
+        "shareLiveIdle": [],
+        "shareLiveLost": [],
+        "shareLiveRefused": [],
+        "shareLiveTooFast": [],
+        "shareMadeWith": [],
+        "shareNameLabel": [],
+        "shareNamePlaceholder": [],
+        "shareNameUnchecked": ["name"],
+        "shareNoNotes": [],
+        "shareNotSent": [],
+        "shareNoteLabel": [],
+        "shareNotePlaceholder": [],
+        "shareNotesFull": [],
+        "shareNotesHeading": [],
+        "shareNotesTab": ["count"],
+        "shareOpenLink": [],
+        "sharePausedHeading": [],
+        "sharePausedSaid": [],
+        "sharePicture": [],
+        "sharePlaceIn": ["excerpt"],
+        "sharePointAt": [],
+        "sharePointing": [],
+        "sharePost": [],
+        "shareQuestionsFull": [],
+        "shareReasonCopyright": [],
+        "shareReasonHarmful": [],
+        "shareReasonMalware": [],
+        "shareReasonOther": [],
+        "shareReasonPrivate": [],
+        "shareReasonScam": [],
+        "shareReconnect": [],
+        "shareReply": [],
+        "shareReplyingTo": ["name"],
+        "shareReport": [],
+        "shareReportFailed": [],
+        "shareReportHeading": [],
+        "shareReportQuestion": [],
+        "shareReportSaid": [],
+        "shareReportSend": [],
+        "shareReportTaken": [],
+        "shareSayWhy": [],
+        "shareSharedBy": ["name"],
+        "shareSharedCard": [],
+        "shareTakeItBack": [],
+        "shareTheAuthor": [],
+        "shareTooFast": [],
+        "shareTryAgain": [],
+        "shareUnavailableHeading": [],
+        "shareUnavailableSaid": [],
+        "shareUncontainedAsk": [],
+        "shareUncontainedAskName": ["name"],
+        "shareUncontainedHeading": [],
+        "shareUncontainedSaid": [],
+        "shareUpdated": ["name"],
+        "shareVerifyAgain": [],
+        "shareVerifyFailed": [],
+        "shareVerifyHeading": [],
+        "shareVerifySaid": [],
+        "shareVotesClosed": ["count"],
+        "shareVotesNone": [],
+        "shareVotesSoFar": ["count"],
+        "shareVotingClosed": [],
+        "shareWhatWouldYouDo": [],
         "shellAmbientPlay": [],
         "shellAmbientQuiet": [],
         "shellAmbientStop": [],
@@ -16078,6 +16264,9 @@ extension PhoneWords {
         "settingsUsageCostPointTooFew": "count",
         "settingsUsageWrappedRoom": "count",
         "settingsUsageWrappedRoomOrbit": "count",
+        "shareNotesTab": "count",
+        "shareVotesClosed": "count",
+        "shareVotesSoFar": "count",
         "shellGateFreshCheckLine": "count",
         "shellProjectMoreCount": "count",
         "taskLeftoversEvidenceAnd": "count",

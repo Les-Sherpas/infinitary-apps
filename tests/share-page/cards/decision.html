@@ -1,0 +1,30 @@
+<p>In Safari's engine, WebKit, a shared card's own script can still send packets to another site, so the planned warning page would stop every iPhone from opening a link.</p>
+<p>This touches privacy: a card's author could learn the network address of each person who opens it, the way a tracking picture does. The card cannot reach the link's key, names or note words, which stay outside the frame. People would notice the fix you pick: either cards lose their playable parts in Safari and on iPhones, or those browsers cannot open links at all.</p>
+
+<figure aria-label="What a framed card reached in each browser engine">
+<svg viewBox="0 0 750 170" width="100%" role="img">
+  <text x="0" y="20" fill="var(--fg-3)" font-family="var(--font-mono)" font-size="11">ENGINE</text>
+  <text x="250" y="20" fill="var(--fg-3)" font-family="var(--font-mono)" font-size="11">ABOUT 40 WAYS OUT TRIED: FETCH, PICTURES, FONTS, FRAMES, FORMS, POPUPS, NAVIGATION, WEBRTC</text>
+  <line x1="0" y1="32" x2="750" y2="32" stroke="var(--line-1)"/>
+  <text x="0" y="62" fill="var(--fg-1)">Chromium (Chrome, Edge, Android)</text>
+  <rect x="250" y="48" width="230" height="22" rx="4" fill="var(--ok-dim)"/>
+  <text x="262" y="64" fill="var(--ok)">Nothing reached another site</text>
+  <text x="0" y="102" fill="var(--fg-1)">WebKit (Safari, every iPhone)</text>
+  <rect x="250" y="88" width="420" height="22" rx="4" fill="var(--warn-dim)"/>
+  <text x="262" y="104" fill="var(--warn)" font-size="14">WebRTC sent 2 packets to a server the card named</text>
+  <text x="0" y="142" fill="var(--fg-1)">Firefox</text>
+  <rect x="250" y="128" width="300" height="22" rx="4" fill="var(--bg-3)"/>
+  <text x="262" y="144" fill="var(--fg-2)">Not yet run: it cannot start here</text>
+</svg>
+<figcaption>Everything else was blocked in both engines tried. Firefox runs on GitHub's Linux machines once the tests exist.</figcaption>
+</figure>
+
+<p>I recommend drawing without the card's scripts. Words, pictures, drawings, votes and notes still work there, since the page draws votes with its own script. Cards are written to read fully without their scripts, so only playable previews and moving figures stop. The warning page keeps every card whole where it opens, but no iPhone and no Mac Safari can open a link.</p>
+
+<details>
+<summary>How I tested it, and what I build meanwhile</summary>
+<p>A local page framed a card from a second address with the plan's rules: scripts on, no network, storage, forms, popups or downloads. The card tried fetch, beacons, sockets, workers, pictures, styles, fonts, media, frames, forms, popups, downloads, navigating itself and the page, and WebRTC through STUN and TURN servers it named. A collector server and a UDP listener counted what arrived.</p>
+<p>WebKit sent a TURN request to the listener. A real TURN server answers with a challenge, and the next request carries a user name the card chose, so this path can carry words out, not only the address.</p>
+<p>No page setting closes this: no browser rule covers WebRTC, and a card can take a fresh WebRTC from a blank frame of its own.</p>
+<p>Meanwhile I keep building the page, both fallbacks' switch, votes, notes and the tests. Your answer decides which fallback ships. The probe and its transcript are in my evidence folder as <span class="inf-mono">probe-first-run.mjs</span> and <span class="inf-mono">probe-first-run.txt</span>.</p>
+</details>

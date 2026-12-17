@@ -241,6 +241,20 @@ A frame a body's script makes inside the body gets an opaque origin of its own, 
 Calls use no WebRTC: the window captures the microphone with `getUserMedia` and the core carries the audio over its own sockets (`docs/live-voice.md`, "Audio"), so the setting leaves them as they are.
 `tests/e2e/card-containment.spec.ts` shows a card whose script asks a local stand-in STUN and TURN server (`tests/e2e/stunStandIn.ts`) over UDP and TCP: no UDP reaches the stand-in, and the TCP request carrying the card's user name is the desktop residual above.
 
+## Cards shared as links
+
+A card shared as a link draws on a public web page for anyone with the link (`docs/card-links.md`), so its frame faces every browser rather than the app's own Chromium.
+The page builds the card's document with the same `buildFrameDocument`, bridge and card stylesheet, under `shareFrameCsp`: `default-src 'none'`, typefaces and pictures as `data:` addresses only, `base-uri` and `form-action` refused, and scripts only by hash.
+The document runs in an opaque `sandbox="allow-scripts"` frame loaded from a second address, which writes the document its parent hands it and serves nothing else; the page's own `frame-src` names only that first page, so a card that navigates its frame elsewhere is refused, and its `allow` attribute refuses every permission-gated feature.
+The page outside the frame holds the link's key, the viewer's key, names and every typed word; the frame hears only bridge messages and vote state with no names, its typing fields are read-only, and every bridge request is refused.
+
+A card's own scripts never run there: a card that carries any shows a warning page instead.
+`tests/share-page/containment.spec.ts` measures each engine with the card's scripts on: the frame's policy stops every request, but Chromium and WebKit both let a sandboxed page with no network open a WebRTC connection to a STUN or TURN server the card names, which can carry what it read; no policy directive covers WebRTC, and a frame of the card's own gives it a fresh `RTCPeerConnection`.
+So the page draws only cards without scripts of their own, and runs only the app's own scripts in them.
+Link presses ask first and show the whole address, and only https addresses open, never one on the viewer's own computer, in a new window with no opener or referrer.
+The page takes every `<link>`, `noscript` and `template` element out of the card's markup, cleans `srcdoc` documents the same way and refuses a card stylesheet holding `</style`, since a preconnect or DNS hint connects outside every content policy (WebKit opens the connection in the test), and serves the frame with `X-DNS-Prefetch-Control: off` and `Connection-Allowlist: ()`.
+The bot check's script, a third party's, runs in its own frame (`check.html`) at the card frame's address, never in the page whose address holds the key; it hears nothing from the page and answers only to the page's address.
+
 ## The frame realm (one plugin vehicle, Phase A item 4)
 
 The captain's A1a, reviewed here as the plan requires: a panel the captain ADDED from elsewhere - someone else's code, the first the app runs - is drawn in a sandboxed frame that loads React, the JSX runtime, the design library and a small runtime from the shell, and reaches its data only through the host.

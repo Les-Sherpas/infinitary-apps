@@ -295,6 +295,7 @@ describe("release.yml stops the cut at its first failed job", () => {
             "zip",
             "update",
             "signed-installer",
+            "share-page",
             "upload",
           ].map((id) => [id, pass]),
         ),

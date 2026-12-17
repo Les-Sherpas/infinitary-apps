@@ -70,7 +70,8 @@ describe("the signed channel workflow", () => {
       "update",
       "signed-installer",
     ];
-    expect(upload.needs).toEqual(before);
+    // INF-14511's goal: the release adds the shared card page's archive to its record, so the upload waits for it.
+    expect(upload.needs).toEqual([...before, "share-page"]);
     expect(publish.needs).toEqual([...before, "upload"]);
     // INF-4243's pick, "on every alpha", and INF-6684's piece 1, Windows on
     // stable: the release's Windows installer check must pass before
@@ -79,7 +80,9 @@ describe("the signed channel workflow", () => {
     const ready = (channel: string, windows: string) => ({
       needs: {
         resolve: { result: "success", outputs: { channel, verify_required: "false" } },
-        ...Object.fromEntries(["notes", "linux", "phone", "release"].map((name) => [name, passed])),
+        ...Object.fromEntries(
+          ["notes", "linux", "phone", "release", "share-page"].map((name) => [name, passed]),
+        ),
         verify: { result: "skipped" },
         update: { result: "skipped" },
         upload: passed,
@@ -92,6 +95,13 @@ describe("the signed channel workflow", () => {
         expect(workflowValue(job.if ?? "", ready(channel, "failure"))).toBe(false);
         expect(workflowValue(job.if ?? "", ready(channel, "skipped"))).toBe(false);
       }
+    }
+    // Nothing uploads unless the shared card page's archive was built.
+    for (const result of ["failure", "cancelled", "skipped"]) {
+      const { needs } = ready("alpha", "success");
+      expect(
+        workflowValue(upload.if ?? "", { needs: { ...needs, "share-page": { result } } }),
+      ).toBe(false);
     }
     const affected = ready("alpha", "success");
     Object.assign(affected.needs.resolve.outputs, { installer_source: "merged release source" });
@@ -116,6 +126,7 @@ describe("the signed channel workflow", () => {
       linux: { result: "success" },
       windows: { result: "success" },
       phone: { result: "success" },
+      "share-page": { result: "success" },
     });
     for (const result of ["success", "failure", "cancelled", "skipped"]) {
       for (const cancelled of [false, true]) {
@@ -799,6 +810,9 @@ describe("the signed channel workflow", () => {
       writeFileSync(join(download, windowsName), options.windows ?? windowsBytes);
       writeFileSync(join(download, windowsZipName), options.windowsZip ?? windowsZipBytes);
       writeFileSync(join(download, "SHA256SUMS"), `${windowsSums}\n`);
+      const sharePage = join(temp, "share-page-release");
+      mkdirSync(sharePage);
+      writeFileSync(join(sharePage, `share-page-${produced.resolve.version}.tar.gz`), bytes);
       const tooling = join(temp, "workflow-tooling");
       const checkout = uploadSteps.find((candidate) => candidate.with?.path === ".release-tooling");
       for (const pattern of String(checkout?.with?.["sparse-checkout"]).trim().split("\n"))
@@ -954,7 +968,11 @@ describe("the signed channel workflow", () => {
         [windowsZipName]: _windowsZip,
         ...tapFiles
       } = files;
-      expect(held(releaseFiles(places, recordRepository, tag))).toEqual(files);
+      // The record alone also keeps the shared card page's archive (docs/card-links.md, "The page's bundle").
+      expect(held(releaseFiles(places, recordRepository, tag))).toEqual({
+        ...files,
+        [`share-page-${version}.tar.gz`]: shaOf(bytes),
+      });
       expect(held(releaseFiles(places, tapRepository, tapTag))).toEqual(tapFiles);
       expect(held(releaseFiles(places, oldTapRepository, oldTapTag))).toEqual(tapFiles);
       const stored = cloudflare(consumed);
