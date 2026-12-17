@@ -2242,6 +2242,8 @@
     <string name="feedNoted">Đã ghi nhận: %1$s</string>
     <string name="feedPersonalized">Thuyền phó · đã cá nhân hóa: %1$s</string>
     <string name="feedProblem">Sự cố: %1$s</string>
+    <string name="feedProblemFirstMateTold">đã có lỗi xảy ra - thuyền phó của bạn đã được báo</string>
+    <string name="feedProblemUnnamed">đã có lỗi xảy ra</string>
     <string name="feedProgramParts">%1$s/%3$s phần xong · %2$s</string>
     <string name="feedProgramPartsStopped">%1$s/%4$s phần xong · %2$s đã dừng · %3$s</string>
     <string name="feedProjectCloned">%2$sDự án %1$s · đã clone</string>
@@ -2264,6 +2266,9 @@
     <string name="feedResetRemovalRemoved">%1$s đang ngoài tầm với khi Infinitary được đặt lại. Máy tính đã quay lại và những gì Infinitary thiết lập trên đó đã được gỡ bỏ.</string>
     <string name="feedResetRemovalStayed">%1$s vẫn ngoài tầm với suốt 30 ngày sau khi Infinitary được đặt lại. Những gì Infinitary thiết lập trên đó vẫn còn cho đến khi bạn tự xóa ở đó.</string>
     <string name="feedReviewBlocked">Không thể hoàn tất rà soát</string>
+    <string name="feedReviewBranchHasCommit">nhánh của nó chứa một commit khác nên không thể chuyển sang phiên bản mới hơn của người xây dựng - thuyền phó của bạn đã được báo</string>
+    <string name="feedReviewCopyHasCommits">bản sao làm việc của nó có commit riêng nên không thể chuyển sang phiên bản mới hơn của người xây dựng - thuyền phó của bạn đã được báo</string>
+    <string name="feedReviewCopyHasEdits">bản sao làm việc của nó có chỉnh sửa chưa commit nên không thể chuyển sang phiên bản mới hơn của người xây dựng - thuyền phó của bạn đã được báo</string>
     <string name="feedReviewFindings">Rà soát phát hiện những điểm cần sửa</string>
     <string name="feedReviewPassed">Đã qua rà soát</string>
     <string name="feedReviewPassedRisk">Đã qua rà soát, rủi ro %1$s</string>

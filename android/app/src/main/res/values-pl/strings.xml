@@ -2485,6 +2485,8 @@
     <string name="feedNoted">Odnotowano: %1$s</string>
     <string name="feedPersonalized">Pierwszy oficer · spersonalizowano: %1$s</string>
     <string name="feedProblem">Problem: %1$s</string>
+    <string name="feedProblemFirstMateTold">coś poszło nie tak – twój pierwszy oficer już wie</string>
+    <string name="feedProblemUnnamed">coś poszło nie tak</string>
     <string name="feedProgramParts">Ukończone części: %1$s/%3$s · %2$s</string>
     <string name="feedProgramPartsStopped">Ukończone części: %1$s/%4$s · zatrzymane: %2$s · %3$s</string>
     <string name="feedProjectCloned">%2$sProjekt %1$s · sklonowano</string>
@@ -2510,6 +2512,9 @@
     <string name="feedResetRemovalRemoved">Komputer %1$s był poza zasięgiem, gdy resetowano Infinitary. Wrócił, a to, co Infinitary na nim skonfigurowało, zostało usunięte.</string>
     <string name="feedResetRemovalStayed">Komputer %1$s pozostawał poza zasięgiem przez 30 dni po zresetowaniu Infinitary. To, co Infinitary na nim skonfigurowało, zostaje tam, dopóki nie usuniesz tego na miejscu.</string>
     <string name="feedReviewBlocked">Recenzji nie udało się ukończyć</string>
+    <string name="feedReviewBranchHasCommit">jej gałąź zawiera inny commit, więc nie mogła przejść do nowszej wersji autora zmiany – twój pierwszy oficer już wie</string>
+    <string name="feedReviewCopyHasCommits">jej kopia robocza ma własne commity, więc nie mogła przejść do nowszej wersji autora zmiany – twój pierwszy oficer już wie</string>
+    <string name="feedReviewCopyHasEdits">jej kopia robocza ma zmiany bez commita, więc nie mogła przejść do nowszej wersji autora zmiany – twój pierwszy oficer już wie</string>
     <string name="feedReviewFindings">Recenzja znalazła rzeczy do poprawy</string>
     <string name="feedReviewPassed">Recenzja zaliczona</string>
     <string name="feedReviewPassedRisk">Recenzja zaliczona, ryzyko: %1$s</string>

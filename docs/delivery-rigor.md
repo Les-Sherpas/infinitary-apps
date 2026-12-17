@@ -352,7 +352,8 @@ The host never infers a stop from a wait on the captain and keeps no round count
    A repair's assessment takes only a named model, never a wait, since waiting would end the merge approval it serves.
    The builder's computer supplies the committed head, the checklist and the change reading; an unavailable computer refuses the review rather than falling back to a stale home branch.
    A computer on an older contract supplies no reading, so a pass from it does not carry.
-   Before a re-review turn, the host refreshes the clean review copy to the new assigned commit; edits or unexpected commits refuse the refresh without losing work.
+   Before a re-review turn, the host refreshes the clean review copy to the new assigned commit, in the folder the review's record keeps, such as one a hand-over left where it was (`docs/devices.md`, "The work already there").
+   Edits or unexpected commits refuse the refresh without losing work, and the review's Activity line names which one and says the first mate is told.
    A reviewer whose first turn ended with no report, such as after a provider failure, keeps its first commit only while that is still the builder's newest; its next turn takes a newer one like any re-review turn (INF-3141).
    The answer to a review ask names the commit assigned, and says when the builder holds edits not yet committed, which the review does not see; Review carefully's timeline line names the commit too, and the merge card's version when the two differ.
    Guidance during a review waits for the next turn, and the verdict records the commit assigned to that turn, not a later builder head.

@@ -2485,6 +2485,8 @@
     <string name="feedNoted">Заметка: %1$s</string>
     <string name="feedPersonalized">Старпом · персонализация: %1$s</string>
     <string name="feedProblem">Проблема: %1$s</string>
+    <string name="feedProblemFirstMateTold">что-то пошло не так — ваш старпом в курсе</string>
+    <string name="feedProblemUnnamed">что-то пошло не так</string>
     <string name="feedProgramParts">Готово частей: %1$s/%3$s · %2$s</string>
     <string name="feedProgramPartsStopped">Готово частей: %1$s/%4$s · остановлено: %2$s · %3$s</string>
     <string name="feedProjectCloned">%2$sПроект %1$s · клонирован</string>
@@ -2510,6 +2512,9 @@
     <string name="feedResetRemovalRemoved">Компьютер %1$s был вне досягаемости, когда Infinitary сбросили. Теперь он вернулся, и то, что Infinitary там настроил, удалено.</string>
     <string name="feedResetRemovalStayed">Компьютер %1$s оставался вне досягаемости 30 дней после сброса Infinitary. То, что Infinitary там настроил, останется, пока вы не удалите это там.</string>
     <string name="feedReviewBlocked">Ревью не удалось завершить</string>
+    <string name="feedReviewBranchHasCommit">в его ветке другой коммит, поэтому оно не смогло перейти на более новую версию автора изменения — ваш старпом в курсе</string>
+    <string name="feedReviewCopyHasCommits">в его рабочей копии есть собственные коммиты, поэтому оно не смогло перейти на более новую версию автора изменения — ваш старпом в курсе</string>
+    <string name="feedReviewCopyHasEdits">в его рабочей копии есть незакоммиченные правки, поэтому оно не смогло перейти на более новую версию автора изменения — ваш старпом в курсе</string>
     <string name="feedReviewFindings">Ревью нашло, что исправить</string>
     <string name="feedReviewPassed">Прошла ревью</string>
     <string name="feedReviewPassedRisk">Прошла ревью, риск %1$s</string>

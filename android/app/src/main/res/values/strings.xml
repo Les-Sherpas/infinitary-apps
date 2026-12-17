@@ -2323,6 +2323,8 @@
     <string name="feedNoted">Noted: %1$s</string>
     <string name="feedPersonalized">First mate · personalized: %1$s</string>
     <string name="feedProblem">Problem: %1$s</string>
+    <string name="feedProblemFirstMateTold">something went wrong - your first mate is told</string>
+    <string name="feedProblemUnnamed">something went wrong</string>
     <string name="feedProgramParts">%1$s/%3$s parts done · %2$s</string>
     <string name="feedProgramPartsStopped">%1$s/%4$s parts done · %2$s stopped · %3$s</string>
     <string name="feedProjectCloned">%2$sProject %1$s · cloned</string>
@@ -2346,6 +2348,9 @@
     <string name="feedResetRemovalRemoved">%1$s was out of reach when Infinitary was reset. It is back, and what Infinitary set up there is removed.</string>
     <string name="feedResetRemovalStayed">%1$s stayed out of reach for 30 days after Infinitary was reset. What Infinitary set up there stays until you delete it there.</string>
     <string name="feedReviewBlocked">The review could not finish</string>
+    <string name="feedReviewBranchHasCommit">its branch holds another commit, so it could not move to the builder\'s newer version - your first mate is told</string>
+    <string name="feedReviewCopyHasCommits">its working copy has commits of its own, so it could not move to the builder\'s newer version - your first mate is told</string>
+    <string name="feedReviewCopyHasEdits">its working copy has edits not committed yet, so it could not move to the builder\'s newer version - your first mate is told</string>
     <string name="feedReviewFindings">The review found things to fix</string>
     <string name="feedReviewPassed">Passed its review</string>
     <string name="feedReviewPassedRisk">Passed its review, %1$s risk</string>

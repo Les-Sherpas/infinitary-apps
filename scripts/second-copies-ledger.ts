@@ -498,6 +498,7 @@ export const LEDGER: Ledger = {
         "src/core/orchestrator/intakeReviews.ts": [stands("one record", FOLDER_RECORD, 1)],
         "src/core/orchestrator/reportIntake.ts": [stands("one record", FOLDER_RECORD, 3)],
         "src/core/orchestrator/repositoryMoves.ts": [stands("one record", FOLDER_RECORD, 4)],
+        "src/core/orchestrator/reviewReads.ts": [stands("one record", FOLDER_RECORD, 1)],
         "src/core/orchestrator/settleService.ts": [merges("copy-shape", 1)],
         "src/core/orchestrator/startSettle.ts": [merges("copy-shape", 1)],
         "src/core/orchestrator/starts.ts": [stands("one record", FOLDER_RECORD, 1)],

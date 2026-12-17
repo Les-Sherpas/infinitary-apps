@@ -76529,6 +76529,72 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Problem: ${problem}`;
   }
+  function feedProblemFirstMateTold() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حدث خطأ - أُبلغ نائب القبطان`;
+      case "de":
+        return `etwas ist schiefgelaufen – dein erster Offizier ist informiert`;
+      case "es":
+        return `algo salió mal: tu primer oficial ya lo sabe`;
+      case "fr":
+        return `un problème est survenu – votre second est prévenu`;
+      case "ja":
+        return `問題が発生しました - 一等航海士に伝えました`;
+      case "ko":
+        return `문제가 생겼어요. 일등항해사에게 알렸어요`;
+      case "pl":
+        return `coś poszło nie tak – twój pierwszy oficer już wie`;
+      case "pt-BR":
+        return `algo deu errado - seu imediato foi avisado`;
+      case "ru":
+        return `что-то пошло не так — ваш старпом в курсе`;
+      case "vi":
+        return `đã có lỗi xảy ra - thuyền phó của bạn đã được báo`;
+      case "zh-Hans":
+        return `出了点问题——已告知你的大副`;
+      case "zh-Hant":
+        return `出了點問題，已告知你的大副`;
+      case "en-XA":
+        return `[šöɱéţĥîñĝ ŵéñţ ŵŕöñĝ - ýöûŕ ƒîŕšţ ɱáţé îš ţöļð ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮something went wrong - your first mate is told‬`;
+    }
+    return `something went wrong - your first mate is told`;
+  }
+  function feedProblemUnnamed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حدث خطأ`;
+      case "de":
+        return `etwas ist schiefgelaufen`;
+      case "es":
+        return `algo salió mal`;
+      case "fr":
+        return `un problème est survenu`;
+      case "ja":
+        return `問題が発生しました`;
+      case "ko":
+        return `문제가 생겼어요`;
+      case "pl":
+        return `coś poszło nie tak`;
+      case "pt-BR":
+        return `algo deu errado`;
+      case "ru":
+        return `что-то пошло не так`;
+      case "vi":
+        return `đã có lỗi xảy ra`;
+      case "zh-Hans":
+        return `出了点问题`;
+      case "zh-Hant":
+        return `出了點問題`;
+      case "en-XA":
+        return `[šöɱéţĥîñĝ ŵéñţ ŵŕöñĝ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮something went wrong‬`;
+    }
+    return `something went wrong`;
+  }
   function feedProgramParts(input2) {
     const done = input2.done;
     const title = input2.title;
@@ -77309,6 +77375,105 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮The review could not finish‬`;
     }
     return `The review could not finish`;
+  }
+  function feedReviewBranchHasCommit() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فرعها يحمل إيداعًا آخر، فتعذّر نقلها إلى أحدث نسخة لدى من بنى التغيير - أُبلغ نائب القبطان`;
+      case "de":
+        return `sein Branch enthält einen anderen Commit, daher konnte es nicht zur neueren Version des Erstellers wechseln – dein erster Offizier ist informiert`;
+      case "es":
+        return `su rama tiene otra confirmación, así que no pudo pasar a la versión más reciente de quien construyó el cambio: tu primer oficial ya lo sabe`;
+      case "fr":
+        return `sa branche contient un autre commit, elle n’a donc pas pu passer à la version plus récente du constructeur – votre second est prévenu`;
+      case "ja":
+        return `ブランチに別のコミットがあるため、ビルダーの新しいバージョンに移れませんでした - 一等航海士に伝えました`;
+      case "ko":
+        return `분기에 다른 커밋이 있어서 빌더의 새 버전으로 옮기지 못했어요. 일등항해사에게 알렸어요`;
+      case "pl":
+        return `jej gałąź zawiera inny commit, więc nie mogła przejść do nowszej wersji autora zmiany – twój pierwszy oficer już wie`;
+      case "pt-BR":
+        return `o branch dela tem outro commit, então ela não pôde passar para a versão mais recente de quem construiu a mudança - seu imediato foi avisado`;
+      case "ru":
+        return `в его ветке другой коммит, поэтому оно не смогло перейти на более новую версию автора изменения — ваш старпом в курсе`;
+      case "vi":
+        return `nhánh của nó chứa một commit khác nên không thể chuyển sang phiên bản mới hơn của người xây dựng - thuyền phó của bạn đã được báo`;
+      case "zh-Hans":
+        return `它的分支上有另一个提交，所以无法切换到构建者的新版本——已告知你的大副`;
+      case "zh-Hant":
+        return `它的分支上有另一個提交，所以無法切換到建置者的新版本，已告知你的大副`;
+      case "en-XA":
+        return `[îţš ƀŕáñçĥ ĥöļðš áñöţĥéŕ çöɱɱîţ, šö îţ çöûļð ñöţ ɱöṽé ţö ţĥé ƀûîļðéŕ'š ñéŵéŕ ṽéŕšîöñ - ýöûŕ ƒîŕšţ ɱáţé îš ţöļð ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮its branch holds another commit, so it could not move to the builder's newer version - your first mate is told‬`;
+    }
+    return `its branch holds another commit, so it could not move to the builder's newer version - your first mate is told`;
+  }
+  function feedReviewCopyHasCommits() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نسخة العمل فيها إيداعات خاصة بها، فتعذّر نقلها إلى أحدث نسخة لدى من بنى التغيير - أُبلغ نائب القبطان`;
+      case "de":
+        return `seine Arbeitskopie hat eigene Commits, daher konnte es nicht zur neueren Version des Erstellers wechseln – dein erster Offizier ist informiert`;
+      case "es":
+        return `su copia de trabajo tiene confirmaciones propias, así que no pudo pasar a la versión más reciente de quien construyó el cambio: tu primer oficial ya lo sabe`;
+      case "fr":
+        return `sa copie de travail contient ses propres commits, elle n’a donc pas pu passer à la version plus récente du constructeur – votre second est prévenu`;
+      case "ja":
+        return `作業コピーに独自のコミットがあるため、ビルダーの新しいバージョンに移れませんでした - 一等航海士に伝えました`;
+      case "ko":
+        return `작업 사본에 자체 커밋이 있어서 빌더의 새 버전으로 옮기지 못했어요. 일등항해사에게 알렸어요`;
+      case "pl":
+        return `jej kopia robocza ma własne commity, więc nie mogła przejść do nowszej wersji autora zmiany – twój pierwszy oficer już wie`;
+      case "pt-BR":
+        return `a cópia de trabalho dela tem commits próprios, então ela não pôde passar para a versão mais recente de quem construiu a mudança - seu imediato foi avisado`;
+      case "ru":
+        return `в его рабочей копии есть собственные коммиты, поэтому оно не смогло перейти на более новую версию автора изменения — ваш старпом в курсе`;
+      case "vi":
+        return `bản sao làm việc của nó có commit riêng nên không thể chuyển sang phiên bản mới hơn của người xây dựng - thuyền phó của bạn đã được báo`;
+      case "zh-Hans":
+        return `它的工作副本里有自己的提交，所以无法切换到构建者的新版本——已告知你的大副`;
+      case "zh-Hant":
+        return `它的工作副本裡有自己的提交，所以無法切換到建置者的新版本，已告知你的大副`;
+      case "en-XA":
+        return `[îţš ŵöŕķîñĝ çöþý ĥáš çöɱɱîţš öƒ îţš öŵñ, šö îţ çöûļð ñöţ ɱöṽé ţö ţĥé ƀûîļðéŕ'š ñéŵéŕ ṽéŕšîöñ - ýöûŕ ƒîŕšţ ɱáţé îš ţöļð ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮its working copy has commits of its own, so it could not move to the builder's newer version - your first mate is told‬`;
+    }
+    return `its working copy has commits of its own, so it could not move to the builder's newer version - your first mate is told`;
+  }
+  function feedReviewCopyHasEdits() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نسخة العمل فيها تعديلات غير مودَعة، فتعذّر نقلها إلى أحدث نسخة لدى من بنى التغيير - أُبلغ نائب القبطان`;
+      case "de":
+        return `seine Arbeitskopie hat Änderungen ohne Commit, daher konnte es nicht zur neueren Version des Erstellers wechseln – dein erster Offizier ist informiert`;
+      case "es":
+        return `su copia de trabajo tiene cambios sin confirmar, así que no pudo pasar a la versión más reciente de quien construyó el cambio: tu primer oficial ya lo sabe`;
+      case "fr":
+        return `sa copie de travail contient des modifications sans commit, elle n’a donc pas pu passer à la version plus récente du constructeur – votre second est prévenu`;
+      case "ja":
+        return `作業コピーにまだコミットしていない編集があるため、ビルダーの新しいバージョンに移れませんでした - 一等航海士に伝えました`;
+      case "ko":
+        return `작업 사본에 아직 커밋하지 않은 편집이 있어서 빌더의 새 버전으로 옮기지 못했어요. 일등항해사에게 알렸어요`;
+      case "pl":
+        return `jej kopia robocza ma zmiany bez commita, więc nie mogła przejść do nowszej wersji autora zmiany – twój pierwszy oficer już wie`;
+      case "pt-BR":
+        return `a cópia de trabalho dela tem edições sem commit, então ela não pôde passar para a versão mais recente de quem construiu a mudança - seu imediato foi avisado`;
+      case "ru":
+        return `в его рабочей копии есть незакоммиченные правки, поэтому оно не смогло перейти на более новую версию автора изменения — ваш старпом в курсе`;
+      case "vi":
+        return `bản sao làm việc của nó có chỉnh sửa chưa commit nên không thể chuyển sang phiên bản mới hơn của người xây dựng - thuyền phó của bạn đã được báo`;
+      case "zh-Hans":
+        return `它的工作副本里有尚未提交的编辑，所以无法切换到构建者的新版本——已告知你的大副`;
+      case "zh-Hant":
+        return `它的工作副本裡有尚未提交的編輯，所以無法切換到建置者的新版本，已告知你的大副`;
+      case "en-XA":
+        return `[îţš ŵöŕķîñĝ çöþý ĥáš éðîţš ñöţ çöɱɱîţţéð ýéţ, šö îţ çöûļð ñöţ ɱöṽé ţö ţĥé ƀûîļðéŕ'š ñéŵéŕ ṽéŕšîöñ - ýöûŕ ƒîŕšţ ɱáţé îš ţöļð ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮its working copy has edits not committed yet, so it could not move to the builder's newer version - your first mate is told‬`;
+    }
+    return `its working copy has edits not committed yet, so it could not move to the builder's newer version - your first mate is told`;
   }
   function feedReviewFindings() {
     switch (currentLanguage()) {
@@ -243865,6 +244030,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     feedNoted,
     feedPersonalized,
     feedProblem,
+    feedProblemFirstMateTold,
+    feedProblemUnnamed,
     feedProgramParts,
     feedProgramPartsStopped,
     feedProjectCloned,
@@ -243885,6 +244052,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     feedResetRemovalRemoved,
     feedResetRemovalStayed,
     feedReviewBlocked,
+    feedReviewBranchHasCommit,
+    feedReviewCopyHasCommits,
+    feedReviewCopyHasEdits,
     feedReviewFindings,
     feedReviewPassed,
     feedReviewPassedRisk,
@@ -250398,6 +250568,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "feedNoted": ["text"],
     "feedPersonalized": ["text"],
     "feedProblem": ["problem"],
+    "feedProblemFirstMateTold": [],
+    "feedProblemUnnamed": [],
     "feedProgramParts": ["done", "title", "total"],
     "feedProgramPartsStopped": ["done", "stopped", "title", "total"],
     "feedProjectCloned": ["name", "who"],
@@ -250418,6 +250590,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "feedResetRemovalRemoved": ["name"],
     "feedResetRemovalStayed": ["name"],
     "feedReviewBlocked": [],
+    "feedReviewBranchHasCommit": [],
+    "feedReviewCopyHasCommits": [],
+    "feedReviewCopyHasEdits": [],
     "feedReviewFindings": [],
     "feedReviewPassed": [],
     "feedReviewPassedRisk": ["risk"],
@@ -270357,9 +270532,24 @@ ${FRAME_KEYBOARD_SCRIPT}
       line: /* @__PURE__ */ saidPart("settleBranchOpenElsewhere")
     }
   ];
+  const REVIEW_COPY_RULES = [
+    {
+      test: (error2) => /The working copy has edits; nothing was replaced\./.test(error2),
+      line: /* @__PURE__ */ saidPart("feedReviewCopyHasEdits")
+    },
+    {
+      test: (error2) => /The working copy has other commits; nothing was replaced\./.test(error2),
+      line: /* @__PURE__ */ saidPart("feedReviewCopyHasCommits")
+    },
+    {
+      test: (error2) => /The task's branch holds another commit; nothing was replaced\./.test(error2),
+      line: /* @__PURE__ */ saidPart("feedReviewBranchHasCommit")
+    }
+  ];
   const CONVERSATION_FULL_LINE = "the conversation grew too long for the model - try again";
   const RULES = [
     ...GIT_RULES,
+    ...REVIEW_COPY_RULES,
     {
       test: (error2) => isAuthFailureMessage(error2) || error2.includes("No signed-in model"),
       line: SIGN_IN_LINE,
