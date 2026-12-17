@@ -11,7 +11,8 @@ import { coversEarlier, WORK_FAILED_RESULT, WORK_SLOW_RESULT } from "../prompts/
  * says it once and never starts an earlier request again.
  */
 
-export type WorkResult = { id: string; result: string; speak: boolean };
+/** One request's result; `askId` is the message it opened, when one opened. */
+export type WorkResult = { id: string; askId?: string; result: string; speak: boolean };
 
 type Request = { id: string; askId?: string; order: number; open: boolean };
 
@@ -91,7 +92,12 @@ export class CallBridge {
     for (const request of requests) request.open = false;
     return requests.map((request, index) => {
       const newest = index === requests.length - 1;
-      return { id: request.id, result: newest ? text : coversEarlier(text), speak: newest };
+      return {
+        id: request.id,
+        ...(request.askId ? { askId: request.askId } : {}),
+        result: newest ? text : coversEarlier(text),
+        speak: newest,
+      };
     });
   }
 }

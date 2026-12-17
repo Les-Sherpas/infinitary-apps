@@ -32,7 +32,7 @@ async function opensAVoice(build: { packaged: boolean; version: string }): Promi
         throw new Error("this voice opens no session");
       },
     },
-    firstMate: { converse: async () => {} },
+    firstMate: { converse: async () => {}, spokenOnCall: () => {} },
     card: () => undefined,
     onEvent: () => () => {},
     recordUsage: () => {},

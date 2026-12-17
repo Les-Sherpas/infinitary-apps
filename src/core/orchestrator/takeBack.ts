@@ -118,7 +118,8 @@ function facts(tasks: TaskService, askId: string, replacement?: string) {
   const ask = tasks.capture.getAsk(askId);
   if (!ask) return undefined;
   const caused = ask.deliveryFacts.entries.flatMap((entry) => {
-    if (entry.outcome !== "action" || entry.kind === "reaction") return [];
+    if (entry.outcome !== "action" || entry.kind === "reaction" || entry.kind === "spoken")
+      return [];
     const task = entry.ref ? tasks.get(entry.ref) : undefined;
     return [
       {
