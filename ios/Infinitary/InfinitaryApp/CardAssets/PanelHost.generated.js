@@ -121878,35 +121878,35 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function secretsApprovalNever() {
     switch (currentLanguage()) {
       case "ar":
-        return `السماح لا يوافق أبدًا على إجراء منفصل، مثل النشر أو إرسال شيء.`;
+        return `السماح يوافق على هذا التشغيل، وعلى الاختبار الذي يسمّيه سبب فرد الطاقم إن سمّى اختبارًا؛ ولا يوافق أبدًا على أي شيء آخر، مثل النشر أو إرسال شيء.`;
       case "de":
-        return `Erlauben bestätigt nie eine eigene Handlung, etwa ein Deployment oder das Senden von etwas.`;
+        return `Erlauben bestätigt diesen Lauf und, wenn der Grund eines Crewmitglieds einen Test nennt, diesen Test; nie etwas anderes, etwa ein Deployment oder das Senden von etwas.`;
       case "es":
-        return `Permitir nunca aprueba una acción aparte, como desplegar o enviar algo.`;
+        return `Permitir aprueba esta ejecución y, cuando el motivo de un tripulante nombra una prueba, esa prueba; nunca nada más, como desplegar o enviar algo.`;
       case "fr":
-        return `Autoriser n’approuve jamais une action distincte, comme déployer ou envoyer quelque chose.`;
+        return `Autoriser approuve cette exécution et, quand la raison d’un équipier nomme un test, ce test ; jamais rien d’autre, comme déployer ou envoyer quelque chose.`;
       case "ja":
-        return `許可しても、デプロイや送信などの別の操作が承認されることはありません。`;
+        return `許可すると、この実行と、乗組員の理由がテストを挙げている場合はそのテストが承認されます。デプロイや送信など、それ以外が承認されることはありません。`;
       case "ko":
-        return `허용해도 배포나 무언가를 보내는 것 같은 별도의 행동은 승인되지 않아요.`;
+        return `허용하면 이 실행과, 선원의 이유가 테스트를 밝힌 경우 그 테스트가 승인돼요. 배포나 무언가를 보내는 것 같은 다른 것은 절대 승인되지 않아요.`;
       case "pl":
-        return `Zezwolenie nigdy nie zatwierdza osobnego działania, takiego jak wdrożenie czy wysłanie czegoś.`;
+        return `Zezwolenie zatwierdza to uruchomienie oraz, gdy powód członka załogi nazywa test, ten test; nigdy nic innego, takiego jak wdrożenie czy wysłanie czegoś.`;
       case "pt-BR":
-        return `Permitir nunca aprova uma ação separada, como implantar ou enviar algo.`;
+        return `Permitir aprova esta execução e, quando o motivo de um tripulante nomeia um teste, esse teste; nunca mais nada, como implantar ou enviar algo.`;
       case "ru":
-        return `Разрешение никогда не одобряет отдельное действие, например развёртывание или отправку чего-либо.`;
+        return `Разрешение одобряет этот запуск и, если причина члена экипажа называет проверку, эту проверку; никогда ничего другого, например развёртывание или отправку чего-либо.`;
       case "vi":
-        return `Việc cho phép không bao giờ duyệt một hành động riêng biệt, như triển khai hay gửi dữ liệu.`;
+        return `Việc cho phép duyệt lần chạy này và, khi lý do của thủy thủ nêu một bài kiểm tra, bài kiểm tra đó; không bao giờ duyệt điều gì khác, như triển khai hay gửi dữ liệu.`;
       case "zh-Hans":
-        return `允许从不批准另外的操作，例如部署或发送内容。`;
+        return `允许会批准这次运行，以及船员理由中点名的测试（如有）；从不批准其他任何操作，例如部署或发送内容。`;
       case "zh-Hant":
-        return `允許從不核准另外的動作，例如部署或傳送內容。`;
+        return `允許會核准這次執行，以及船員理由中點名的測試（如有）；從不核准其他任何動作，例如部署或傳送內容。`;
       case "en-XA":
-        return `[Åļļöŵîñĝ ñéṽéŕ áþþŕöṽéš á šéþáŕáţé áçţîöñ, šûçĥ áš ðéþļöýîñĝ öŕ šéñðîñĝ šöɱéţĥîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Åļļöŵîñĝ áþþŕöṽéš ţĥîš ŕûñ áñð, ŵĥéñ á çŕéŵɱáţé'š ŕéášöñ ñáɱéš á ţéšţ, ţĥáţ ţéšţ; ñéṽéŕ áñýţĥîñĝ éļšé, šûçĥ áš ðéþļöýîñĝ öŕ šéñðîñĝ šöɱéţĥîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Allowing never approves a separate action, such as deploying or sending something.‬`;
+        return `‮Allowing approves this run and, when a crewmate's reason names a test, that test; never anything else, such as deploying or sending something.‬`;
     }
-    return `Allowing never approves a separate action, such as deploying or sending something.`;
+    return `Allowing approves this run and, when a crewmate's reason names a test, that test; never anything else, such as deploying or sending something.`;
   }
   function secretsApprovalNotKept() {
     switch (currentLanguage()) {
