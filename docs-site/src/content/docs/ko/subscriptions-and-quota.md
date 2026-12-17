@@ -9,7 +9,7 @@ source:
   "#more-than-one-claude-subscription":
     "038426480d37ea99"
   "#your-google-ai-plan-through-antigravity":
-    "26a6912e8ab3262d"
+    "a07c13bd659ada50"
   "#read-your-plans-allowance":
     "1ec09ec4907e7315"
   "#claude-code-access-through-a-hub":
@@ -138,6 +138,7 @@ Antigravity CLI가 아직 로그인되어 있지 않으면 **Google로 로그인
 Infinitary는 로그인한 직후, 시작할 때, 몇 시간마다, 그리고 설정에서 **인텔리전스**를 열 때 메시지를 보내지 않고 요금제가 제공하는 모델을 Antigravity에 물어보므로, Google이 요금제에 추가한 모델이 저절로 나타나요.
 Antigravity의 Orchestrator 모델은 플래너, 실행기, 추론 수준을 Antigravity 자체 설정이 고르고 Infinitary는 이를 고르거나 보여 줄 수 없어서 제외돼요.
 요금제가 제공하는 Claude 모델은 **모델**의 **사용 안 함**에서 시작하므로, 직접 하나를 수준에 배치하기 전까지 선원이 요금제의 Claude 사용 한도를 쓰지 않아요.
+**모델** 보드에서 각 Antigravity 모델의 추론 메뉴에는 Antigravity가 그 모델에 제공하는 수준이 **매우 높음**과 **최대**까지 포함해 나와요. 수준을 제공하지 않는 모델은 **모델 기본값**으로 보여 줘요.
 사용량은 크루가 작업하는 동안 5분마다, 그리고 **인텔리전스**를 열거나 **새로 고침**을 누를 때 읽어요.
 Google은 모델 그룹마다 주간 사용 한도를 따로 두기 때문에, 행에는 Gemini 모델용 측정기 하나와 Claude 및 GPT 모델용 측정기 하나가 보여요.
 한 그룹의 한도를 다 쓰면 그 그룹의 모델을 쓰는 선원만 다시 채워질 때까지 일시 중지되고, 다른 그룹은 계속 일해요.
