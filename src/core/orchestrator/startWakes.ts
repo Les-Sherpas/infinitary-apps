@@ -157,6 +157,8 @@ export type StartFacts =
       panel?: string;
       /** The saved plan this build stands on, while its declared chain is unfiled. */
       savedPlan?: WakeKeyedTask;
+      /** Automatic followed a direction's hours when this was asked (`readsHours`). */
+      automaticReadsHours?: true;
     }
   | {
       /**
@@ -176,6 +178,8 @@ export type StartFacts =
        * restores this row (`HostOps.stillReady`).
        */
       waits?: string[];
+      /** As captain-start's. */
+      automaticReadsHours?: true;
     }
   | {
       /**
@@ -481,6 +485,18 @@ function leftOutReasonWords(reason: LeftOutReason, name: string, system?: Device
   }
 }
 
+/**
+ * Served only while Automatic reads the standing directions with the local
+ * time and who uses each computer (`readsHours`): a pinned computer would
+ * stop it following them, and while it does not read them, only the first
+ * mate applies them.
+ */
+const automaticFollows = (facts: { automaticReadsHours?: true }): string =>
+  facts.automaticReadsHours
+    ? // i18n-exempt: a wake served to the first mate's model
+      " A direction about which computer runs it, or at which hours, needs no runs_on from you while it is automatic, which follows it."
+    : "";
+
 const failedAgain = (facts: { again?: true }): string =>
   // i18n-exempt: a wake served to the first mate's model
   facts.again ? " again, for the same reason as its last failed start" : "";
@@ -539,11 +555,11 @@ export const START_WORDS: KindWords<StartFacts> = {
       ? // i18n-exempt: a wake served to the first mate's model
         `[fm-op] the captain pressed Start on task ${facts.task.id} ${facts.task.key} "${facts.task.title}", the saved build of plan ${facts.savedPlan.key} "${facts.savedPlan.title}", whose card declared parts. It shows Starting and waits for you. Their Start approves that plan as Approve and build would have: call ${seatTool("update_task")} start_plan on ${facts.savedPlan.key}, with changes for any words the captain sent when saving, and no start_now; start_plan files the plan's parts in place of ${facts.task.key}.`
       : facts.move === "start"
-        ? `[fm-op] the captain pressed Start on task ${facts.task.id} ${facts.task.key} "${facts.task.title}". It shows Starting and waits for you. Apply every standing direction that bears on it with ${seatTool("update_task")} (delivery, care, model, runs_on; merging only when the merge decision use is off), passing direction with each direction's id, then ${seatTool("update_task")} start_now. Never decline their Start; if no direction applies, just start_now.`
-        : `[fm-op] the captain queued task ${facts.task.id} ${facts.task.key} "${facts.task.title}". Apply every standing direction that bears on it with ${seatTool("update_task")} (delivery, care, model, runs_on; merging only when the merge decision use is off), passing direction with each direction's id. Do not start it: the host starts it when its wait ends.`,
+        ? `[fm-op] the captain pressed Start on task ${facts.task.id} ${facts.task.key} "${facts.task.title}". It shows Starting and waits for you. Apply every standing direction that bears on it with ${seatTool("update_task")} (delivery, care, model, runs_on; merging only when the merge decision use is off), passing direction with each direction's id, then ${seatTool("update_task")} start_now.${automaticFollows(facts)} Never decline their Start; if no direction applies, just start_now.`
+        : `[fm-op] the captain queued task ${facts.task.id} ${facts.task.key} "${facts.task.title}". Apply every standing direction that bears on it with ${seatTool("update_task")} (delivery, care, model, runs_on; merging only when the merge decision use is off), passing direction with each direction's id.${automaticFollows(facts)} Do not start it: the host starts it when its wait ends.`,
   "ready-start": (facts) =>
     // i18n-exempt: a wake served to the first mate's model
-    `[fm-op] queued task ${facts.task.id} ${facts.task.key} "${facts.task.title}" is ready to start for the first time. It shows Starting and waits for you. Apply every standing direction that bears on it with ${seatTool("update_task")} (delivery, care, model, runs_on; merging only when the merge decision use is off), passing direction with each direction's id, then ${seatTool("update_task")} start_now. Hold it only when a direction says when such work starts: ${seatTool("update_task")} start_policy on-request with that reason, or link it to the task it waits on. If no direction applies, just start_now; a turn that does neither starts it as it is.`,
+    `[fm-op] queued task ${facts.task.id} ${facts.task.key} "${facts.task.title}" is ready to start for the first time. It shows Starting and waits for you. Apply every standing direction that bears on it with ${seatTool("update_task")} (delivery, care, model, runs_on; merging only when the merge decision use is off), passing direction with each direction's id, then ${seatTool("update_task")} start_now.${automaticFollows(facts)} ${facts.automaticReadsHours ? "Otherwise hold" : "Hold"} it only when a direction says when such work starts: ${seatTool("update_task")} start_policy on-request with that reason, or link it to the task it waits on. If no direction applies, just start_now; a turn that does neither starts it as it is.`,
   "firstmate-task-handed": (facts) =>
     // i18n-exempt: a wake served to the first mate's model
     `[fm-op] ${facts.by === "captain" ? `the captain pressed Start on task ${facts.task.id} ${facts.task.key} "${facts.task.title}", which is assigned to you` : `task ${facts.task.id} ${facts.task.key} "${facts.task.title}", assigned to you, is ready: nothing it waits for is still open`}. It is yours now and no crewmate starts on it. Its goal: ${facts.goal} ${seatWords(FIRSTMATE_TASK_CLOSE_WORDS)}`,

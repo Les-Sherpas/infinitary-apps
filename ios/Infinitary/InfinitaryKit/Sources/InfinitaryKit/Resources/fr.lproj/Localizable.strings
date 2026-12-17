@@ -3855,8 +3855,13 @@
 "phoneWorkspaceShow" = "Afficher";
 "phoneWorkspaceTabs" = "Onglets";
 "placeAs" = "sous l’utilisateur %1$@";
+"placeDirectedAwayWait" = "En attente du retour de %1$@, comme le dit votre consigne permanente : « %2$@ ». Le travail existant reste là où il a commencé.";
+"placeDirectedChose" = "Automatique a choisi %1$@, selon votre consigne permanente « %2$@ ».";
+"placeDirectedHoldWait" = "En attente que votre consigne permanente laisse %1$@ la prendre : « %2$@ ». Le travail existant reste là où il a commencé.";
+"placeDirectedRoomWait" = "En attente de place sur %1$@, comme le dit votre consigne permanente : « %2$@ ». Le travail existant reste là où il a commencé.";
 "placeHeldRoomWait" = "En attente de place réservée à d’autres tâches qui démarrent. Le travail existant reste là où il a commencé.";
 "placeHere" = "ici";
+"placeHoldWait" = "En attente que vos consignes permanentes laissent %1$@ la prendre. Le travail existant reste là où il a commencé.";
 "placeModelWait" = "En attente d’un ordinateur avec un modèle capable de prendre cette tâche. Le travail existant reste là où il a commencé.";
 "placeNamedModelWait" = "En attente d’un ordinateur dont les connexions donnent accès à %1$@, le modèle que vous avez demandé. Le travail existant reste là où il a commencé.";
 "placeOn" = "sur %1$@";
@@ -4993,6 +4998,9 @@
 "settingsDevicesCopyCommandFailed" = "Impossible de copier la commande. Sélectionnez-la et copiez-la vous-même.";
 "settingsDevicesCopyLastSwitch" = "%1$@ n’aurait plus rien à faire, donc il garde sa copie. Retirez-le plutôt.";
 "settingsDevicesCopyLinkFailed" = "Impossible de copier le lien. Sélectionnez-le et copiez-le vous-même.";
+"settingsDevicesDirectedAvoid" = "Votre consigne tient le travail à l’écart de cet ordinateur : « %1$@ »";
+"settingsDevicesDirectedNotNow" = "Votre consigne tient le nouveau travail à l’écart de cet ordinateur pour l’instant : « %1$@ »";
+"settingsDevicesDirectedUse" = "Votre consigne envoie le travail ici : « %1$@ »";
 "settingsDevicesDone" = "Terminé";
 "settingsDevicesExpiredCommand" = "La commande a expiré avant qu’un ordinateur l’utilise.";
 "settingsDevicesExpiredComputerReady" = "Créez-en un nouveau quand l’autre ordinateur est prêt.";

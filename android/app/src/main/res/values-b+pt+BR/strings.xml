@@ -4608,8 +4608,13 @@
     <string name="phoneWorkspaceShow">Mostrar</string>
     <string name="phoneWorkspaceTabs">Abas</string>
     <string name="placeAs">como %1$s</string>
+    <string name="placeDirectedAwayWait">Aguardando %1$s voltar, como diz sua diretriz permanente: “%2$s”. O trabalho existente fica onde começou.</string>
+    <string name="placeDirectedChose">O Automático escolheu %1$s, seguindo sua diretriz permanente “%2$s”.</string>
+    <string name="placeDirectedHoldWait">Aguardando sua diretriz permanente deixar %1$s assumir: “%2$s”. O trabalho existente fica onde começou.</string>
+    <string name="placeDirectedRoomWait">Aguardando espaço em %1$s, como diz sua diretriz permanente: “%2$s”. O trabalho existente fica onde começou.</string>
     <string name="placeHeldRoomWait">Aguardando espaço reservado para outras tarefas que estão começando. O trabalho existente fica onde começou.</string>
     <string name="placeHere">aqui</string>
+    <string name="placeHoldWait">Aguardando suas diretrizes permanentes deixarem %1$s assumir. O trabalho existente fica onde começou.</string>
     <string name="placeModelWait">Aguardando um computador com um modelo que possa assumir esta tarefa. O trabalho existente fica onde começou.</string>
     <string name="placeNamedModelWait">Aguardando um computador cujos logins ofereçam %1$s, o modelo que você pediu. O trabalho existente fica onde começou.</string>
     <string name="placeOn">em %1$s</string>
@@ -6006,6 +6011,9 @@
     <string name="settingsDevicesCopyCommandFailed">Não foi possível copiar o comando. Selecione e copie você mesmo.</string>
     <string name="settingsDevicesCopyLastSwitch">%1$s ficaria sem nada para fazer, então mantém sua cópia. Remova-o em vez disso.</string>
     <string name="settingsDevicesCopyLinkFailed">Não foi possível copiar o link. Selecione e copie você mesmo.</string>
+    <string name="settingsDevicesDirectedAvoid">Sua diretriz mantém o trabalho fora deste computador: “%1$s”</string>
+    <string name="settingsDevicesDirectedNotNow">Sua diretriz mantém o trabalho novo fora deste computador por enquanto: “%1$s”</string>
+    <string name="settingsDevicesDirectedUse">Sua diretriz envia trabalho para cá: “%1$s”</string>
     <string name="settingsDevicesDone">Concluído</string>
     <string name="settingsDevicesExpiredCommand">O comando expirou antes de algum computador usá-lo.</string>
     <string name="settingsDevicesExpiredComputerReady">Crie um novo quando o outro computador estiver pronto.</string>

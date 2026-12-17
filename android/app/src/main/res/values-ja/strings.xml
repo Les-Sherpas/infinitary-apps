@@ -4308,8 +4308,13 @@
     <string name="phoneWorkspaceShow">表示</string>
     <string name="phoneWorkspaceTabs">タブ</string>
     <string name="placeAs">\u0020%1$s として</string>
+    <string name="placeDirectedAwayWait">方針どおり %1$s が戻るのを待っています:「%2$s」。既存の作業は始まった場所に残ります。</string>
+    <string name="placeDirectedChose">自動は方針「%2$s」に従って %1$s を選びました。</string>
+    <string name="placeDirectedHoldWait">方針で %1$s が引き受けられるようになるまで待っています:「%2$s」。既存の作業は始まった場所に残ります。</string>
+    <string name="placeDirectedRoomWait">方針どおり %1$s の余裕を待っています:「%2$s」。既存の作業は始まった場所に残ります。</string>
     <string name="placeHeldRoomWait">開始中のほかのタスクのために確保された余裕を待っています。既存の作業は始まった場所に残ります。</string>
     <string name="placeHere">ここで</string>
+    <string name="placeHoldWait">方針で %1$s が引き受けられるようになるまで待っています。既存の作業は始まった場所に残ります。</string>
     <string name="placeModelWait">このタスクを引き受けられるモデルがあるコンピューターを待っています。既存の作業は始まった場所に残ります。</string>
     <string name="placeNamedModelWait">頼んだモデル %1$s をサインインで使えるコンピューターを待っています。既存の作業は始まった場所に残ります。</string>
     <string name="placeOn">\u0020%1$s で</string>
@@ -5602,6 +5607,9 @@
     <string name="settingsDevicesCopyCommandFailed">コマンドをコピーできませんでした。選択して自分でコピーしてください。</string>
     <string name="settingsDevicesCopyLastSwitch">%1$s にはできることがなくなるため、コピーはそのまま残ります。代わりに削除してください。</string>
     <string name="settingsDevicesCopyLinkFailed">リンクをコピーできませんでした。選択して自分でコピーしてください。</string>
+    <string name="settingsDevicesDirectedAvoid">方針により作業をここに送りません:「%1$s」</string>
+    <string name="settingsDevicesDirectedNotNow">方針により今は新しい作業をここに送りません:「%1$s」</string>
+    <string name="settingsDevicesDirectedUse">方針により作業をここに送ります:「%1$s」</string>
     <string name="settingsDevicesDone">完了</string>
     <string name="settingsDevicesExpiredCommand">どのコンピューターにも使われないまま、コマンドの期限が切れました。</string>
     <string name="settingsDevicesExpiredComputerReady">相手のコンピューターの準備ができたら、新しく作成してください。</string>

@@ -1,0 +1,18 @@
+{
+  "entries": [
+    {
+      "id": "automatic-follows-direction-hours",
+      "kind": "feature",
+      "area": "devices",
+      "title": "Automatic follows the hours in your standing directions",
+      "body": "A standing direction can now say which computer takes work and when, such as \"use the MacBook only from 2 to 8 AM\" or \"not while I am using it\". For a project that runs on Automatic, a new task waits for a computer's hours, even when it is your only computer, and starts there once the direction allows it. Start now still starts a task at once. Settings → Devices quotes the direction on each computer's row, and the task's Activity says which direction it followed.",
+      "picture": {
+        "dark": "automatic-follows-direction-hours-dark.webp",
+        "light": "automatic-follows-direction-hours-light.webp",
+        "alt": "Settings, Devices with a computer's row quoting a standing direction that keeps new work off it for now"
+      },
+      "docsSite": ["your-other-computers"],
+      "provenance": { "origin": "change" }
+    }
+  ]
+}

@@ -130,6 +130,8 @@ export type FirstmateAgentOptions = {
    * available; omitted reads as placed (tests).
    */
   routingRung?: () => RoutingRung;
+  /** Whether Automatic follows a direction's hours now (`readsHours`); omitted reads as it does (tests). */
+  automaticReadsHours?: () => boolean;
   /**
    * Whether a model reads pictures, from its loaded description; undefined
    * when no description is loaded, which counts as reading them, the rule

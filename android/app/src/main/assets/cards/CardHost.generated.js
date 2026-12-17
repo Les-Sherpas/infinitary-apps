@@ -101754,6 +101754,146 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `as ${user}`;
   }
+  function placeDirectedAwayWait(input2) {
+    const computer = input2.computer;
+    const direction = input2.direction;
+    switch (currentLanguage()) {
+      case "ar":
+        return `في انتظار عودة ${computer} كما يقول توجيهك الدائم: «${direction}». يبقى العمل الحالي حيث بدأ.`;
+      case "de":
+        return `Wartet, bis ${computer} zurück ist, wie deine dauerhafte Vorgabe sagt: „${direction}“. Bestehende Arbeit bleibt, wo sie begonnen hat.`;
+      case "es":
+        return `Esperando a que ${computer} vuelva, como dice tu directriz permanente: «${direction}». El trabajo existente se queda donde empezó.`;
+      case "fr":
+        return `En attente du retour de ${computer}, comme le dit votre consigne permanente : « ${direction} ». Le travail existant reste là où il a commencé.`;
+      case "ja":
+        return `方針どおり ${computer} が戻るのを待っています:「${direction}」。既存の作業は始まった場所に残ります。`;
+      case "ko":
+        return `지침에 따라 ${computer}이(가) 돌아오기를 기다리는 중이에요: “${direction}”. 기존 작업은 시작한 곳에 그대로 있어요.`;
+      case "pl":
+        return `Oczekiwanie na powrót komputera ${computer}, zgodnie z twoją stałą wytyczną: „${direction}”. Rozpoczęta praca zostaje tam, gdzie się zaczęła.`;
+      case "pt-BR":
+        return `Aguardando ${computer} voltar, como diz sua diretriz permanente: “${direction}”. O trabalho existente fica onde começou.`;
+      case "ru":
+        return `Ожидание возвращения компьютера ${computer}, как сказано в вашем постоянном указании: «${direction}». Уже начатая работа остаётся там, где началась.`;
+      case "vi":
+        return `Đang chờ ${computer} quay lại, theo chỉ dẫn cố định của bạn: “${direction}”. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.`;
+      case "zh-Hans":
+        return `按你的长期指引等待 ${computer} 回来：“${direction}”。已有的工作留在开始的地方。`;
+      case "zh-Hant":
+        return `依照你的長期指引等待 ${computer} 回來：「${direction}」。現有的工作留在開始的地方。`;
+      case "en-XA":
+        return `[Ŵáîţîñĝ ƒöŕ ${computer} ţö çöɱé ƀáçķ, áš ýöûŕ šţáñðîñĝ ðîŕéçţîöñ šáýš: “${direction}”. Éẋîšţîñĝ ŵöŕķ šţáýš ŵĥéŕé îţ šţáŕţéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting for ‬${computer}‮ to come back, as your standing direction says: “‬${direction}‮”. Existing work stays where it started.‬`;
+    }
+    return `Waiting for ${computer} to come back, as your standing direction says: “${direction}”. Existing work stays where it started.`;
+  }
+  function placeDirectedChose(input2) {
+    const computer = input2.computer;
+    const direction = input2.direction;
+    switch (currentLanguage()) {
+      case "ar":
+        return `اختار التلقائي ${computer} اتباعًا لتوجيهك الدائم: «${direction}».`;
+      case "de":
+        return `Automatisch hat ${computer} gewählt, nach deiner dauerhaften Vorgabe „${direction}“.`;
+      case "es":
+        return `Automático eligió ${computer}, siguiendo tu directriz permanente «${direction}».`;
+      case "fr":
+        return `Automatique a choisi ${computer}, selon votre consigne permanente « ${direction} ».`;
+      case "ja":
+        return `自動は方針「${direction}」に従って ${computer} を選びました。`;
+      case "ko":
+        return `자동이 지침 “${direction}”에 따라 ${computer}을(를) 골랐어요.`;
+      case "pl":
+        return `Automatycznie wybrano ${computer} zgodnie z twoją stałą wytyczną „${direction}”.`;
+      case "pt-BR":
+        return `O Automático escolheu ${computer}, seguindo sua diretriz permanente “${direction}”.`;
+      case "ru":
+        return `Автоматически выбран ${computer} по вашему постоянному указанию: «${direction}».`;
+      case "vi":
+        return `Tự động đã chọn ${computer}, theo chỉ dẫn cố định của bạn “${direction}”.`;
+      case "zh-Hans":
+        return `自动按照你的长期指引“${direction}”选择了 ${computer}。`;
+      case "zh-Hant":
+        return `自動依照你的長期指引「${direction}」選擇了 ${computer}。`;
+      case "en-XA":
+        return `[Åûţöɱáţîç çĥöšé ${computer}, ƒöļļöŵîñĝ ýöûŕ šţáñðîñĝ ðîŕéçţîöñ “${direction}”. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Automatic chose ‬${computer}‮, following your standing direction “‬${direction}‮”.‬`;
+    }
+    return `Automatic chose ${computer}, following your standing direction “${direction}”.`;
+  }
+  function placeDirectedHoldWait(input2) {
+    const computer = input2.computer;
+    const direction = input2.direction;
+    switch (currentLanguage()) {
+      case "ar":
+        return `في الانتظار حتى يسمح توجيهك الدائم لـ ${computer} بتولّيها: «${direction}». يبقى العمل الحالي حيث بدأ.`;
+      case "de":
+        return `Wartet, bis deine dauerhafte Vorgabe ${computer} die Aufgabe erlaubt: „${direction}“. Bestehende Arbeit bleibt, wo sie begonnen hat.`;
+      case "es":
+        return `Esperando a que tu directriz permanente deje que ${computer} la tome: «${direction}». El trabajo existente se queda donde empezó.`;
+      case "fr":
+        return `En attente que votre consigne permanente laisse ${computer} la prendre : « ${direction} ». Le travail existant reste là où il a commencé.`;
+      case "ja":
+        return `方針で ${computer} が引き受けられるようになるまで待っています:「${direction}」。既存の作業は始まった場所に残ります。`;
+      case "ko":
+        return `지침이 ${computer}에서 작업을 맡도록 허락할 때까지 기다리는 중이에요: “${direction}”. 기존 작업은 시작한 곳에 그대로 있어요.`;
+      case "pl":
+        return `Oczekiwanie, aż twoja stała wytyczna pozwoli komputerowi ${computer} je przejąć: „${direction}”. Rozpoczęta praca zostaje tam, gdzie się zaczęła.`;
+      case "pt-BR":
+        return `Aguardando sua diretriz permanente deixar ${computer} assumir: “${direction}”. O trabalho existente fica onde começou.`;
+      case "ru":
+        return `Ожидание, пока ваше постоянное указание не позволит компьютеру ${computer} взять задачу: «${direction}». Уже начатая работа остаётся там, где началась.`;
+      case "vi":
+        return `Đang chờ đến khi chỉ dẫn cố định của bạn cho phép ${computer} nhận việc: “${direction}”. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.`;
+      case "zh-Hans":
+        return `等待你的长期指引允许 ${computer} 接手：“${direction}”。已有的工作留在开始的地方。`;
+      case "zh-Hant":
+        return `等待你的長期指引允許 ${computer} 接手：「${direction}」。現有的工作留在開始的地方。`;
+      case "en-XA":
+        return `[Ŵáîţîñĝ ûñţîļ ýöûŕ šţáñðîñĝ ðîŕéçţîöñ ļéţš ${computer} ţáķé îţ: “${direction}”. Éẋîšţîñĝ ŵöŕķ šţáýš ŵĥéŕé îţ šţáŕţéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting until your standing direction lets ‬${computer}‮ take it: “‬${direction}‮”. Existing work stays where it started.‬`;
+    }
+    return `Waiting until your standing direction lets ${computer} take it: “${direction}”. Existing work stays where it started.`;
+  }
+  function placeDirectedRoomWait(input2) {
+    const computer = input2.computer;
+    const direction = input2.direction;
+    switch (currentLanguage()) {
+      case "ar":
+        return `في انتظار سعة على ${computer} كما يقول توجيهك الدائم: «${direction}». يبقى العمل الحالي حيث بدأ.`;
+      case "de":
+        return `Wartet auf Platz auf ${computer}, wie deine dauerhafte Vorgabe sagt: „${direction}“. Bestehende Arbeit bleibt, wo sie begonnen hat.`;
+      case "es":
+        return `Esperando espacio en ${computer}, como dice tu directriz permanente: «${direction}». El trabajo existente se queda donde empezó.`;
+      case "fr":
+        return `En attente de place sur ${computer}, comme le dit votre consigne permanente : « ${direction} ». Le travail existant reste là où il a commencé.`;
+      case "ja":
+        return `方針どおり ${computer} の余裕を待っています:「${direction}」。既存の作業は始まった場所に残ります。`;
+      case "ko":
+        return `지침에 따라 ${computer}에 여유가 생기기를 기다리는 중이에요: “${direction}”. 기존 작업은 시작한 곳에 그대로 있어요.`;
+      case "pl":
+        return `Oczekiwanie na miejsce na komputerze ${computer}, zgodnie z twoją stałą wytyczną: „${direction}”. Rozpoczęta praca zostaje tam, gdzie się zaczęła.`;
+      case "pt-BR":
+        return `Aguardando espaço em ${computer}, como diz sua diretriz permanente: “${direction}”. O trabalho existente fica onde começou.`;
+      case "ru":
+        return `Ожидание места на компьютере ${computer}, как сказано в вашем постоянном указании: «${direction}». Уже начатая работа остаётся там, где началась.`;
+      case "vi":
+        return `Đang chờ chỗ trên ${computer}, theo chỉ dẫn cố định của bạn: “${direction}”. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.`;
+      case "zh-Hans":
+        return `按你的长期指引等待 ${computer} 上的空间：“${direction}”。已有的工作留在开始的地方。`;
+      case "zh-Hant":
+        return `依照你的長期指引等待 ${computer} 上的空間：「${direction}」。現有的工作留在開始的地方。`;
+      case "en-XA":
+        return `[Ŵáîţîñĝ ƒöŕ ŕööɱ öñ ${computer}, áš ýöûŕ šţáñðîñĝ ðîŕéçţîöñ šáýš: “${direction}”. Éẋîšţîñĝ ŵöŕķ šţáýš ŵĥéŕé îţ šţáŕţéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting for room on ‬${computer}‮, as your standing direction says: “‬${direction}‮”. Existing work stays where it started.‬`;
+    }
+    return `Waiting for room on ${computer}, as your standing direction says: “${direction}”. Existing work stays where it started.`;
+  }
   function placeHeldRoomWait() {
     switch (currentLanguage()) {
       case "ar":
@@ -101819,6 +101959,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮here‬`;
     }
     return `here`;
+  }
+  function placeHoldWait(input2) {
+    const computer = input2.computer;
+    switch (currentLanguage()) {
+      case "ar":
+        return `في الانتظار حتى تسمح توجيهاتك الدائمة لـ ${computer} بتولّيها. يبقى العمل الحالي حيث بدأ.`;
+      case "de":
+        return `Wartet, bis deine dauerhaften Vorgaben ${computer} die Aufgabe erlauben. Bestehende Arbeit bleibt, wo sie begonnen hat.`;
+      case "es":
+        return `Esperando a que tus directrices permanentes dejen que ${computer} la tome. El trabajo existente se queda donde empezó.`;
+      case "fr":
+        return `En attente que vos consignes permanentes laissent ${computer} la prendre. Le travail existant reste là où il a commencé.`;
+      case "ja":
+        return `方針で ${computer} が引き受けられるようになるまで待っています。既存の作業は始まった場所に残ります。`;
+      case "ko":
+        return `지침이 ${computer}에서 작업을 맡도록 허락할 때까지 기다리는 중이에요. 기존 작업은 시작한 곳에 그대로 있어요.`;
+      case "pl":
+        return `Oczekiwanie, aż twoje stałe wytyczne pozwolą komputerowi ${computer} je przejąć. Rozpoczęta praca zostaje tam, gdzie się zaczęła.`;
+      case "pt-BR":
+        return `Aguardando suas diretrizes permanentes deixarem ${computer} assumir. O trabalho existente fica onde começou.`;
+      case "ru":
+        return `Ожидание, пока ваши постоянные указания не позволят компьютеру ${computer} взять задачу. Уже начатая работа остаётся там, где началась.`;
+      case "vi":
+        return `Đang chờ đến khi các chỉ dẫn cố định của bạn cho phép ${computer} nhận việc. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.`;
+      case "zh-Hans":
+        return `等待你的长期指引允许 ${computer} 接手。已有的工作留在开始的地方。`;
+      case "zh-Hant":
+        return `等待你的長期指引允許 ${computer} 接手。現有的工作留在開始的地方。`;
+      case "en-XA":
+        return `[Ŵáîţîñĝ ûñţîļ ýöûŕ šţáñðîñĝ ðîŕéçţîöñš ļéţ ${computer} ţáķé îţ. Éẋîšţîñĝ ŵöŕķ šţáýš ŵĥéŕé îţ šţáŕţéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting until your standing directions let ‬${computer}‮ take it. Existing work stays where it started.‬`;
+    }
+    return `Waiting until your standing directions let ${computer} take it. Existing work stays where it started.`;
   }
   function placeModelWait() {
     switch (currentLanguage()) {
@@ -146051,6 +146225,108 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Could not copy the link. Select it and copy it yourself.‬`;
     }
     return `Could not copy the link. Select it and copy it yourself.`;
+  }
+  function settingsDevicesDirectedAvoid(input2) {
+    const direction = input2.direction;
+    switch (currentLanguage()) {
+      case "ar":
+        return `توجيهك يُبعد العمل عنه: «${direction}»`;
+      case "de":
+        return `Deine Vorgabe hält Arbeit davon fern: „${direction}“`;
+      case "es":
+        return `Tu directriz mantiene el trabajo fuera de esta computadora: «${direction}»`;
+      case "fr":
+        return `Votre consigne tient le travail à l’écart de cet ordinateur : « ${direction} »`;
+      case "ja":
+        return `方針により作業をここに送りません:「${direction}」`;
+      case "ko":
+        return `지침에 따라 작업을 여기로 보내지 않아요: “${direction}”`;
+      case "pl":
+        return `Twoja wytyczna trzyma pracę z dala od niego: „${direction}”`;
+      case "pt-BR":
+        return `Sua diretriz mantém o trabalho fora deste computador: “${direction}”`;
+      case "ru":
+        return `Ваше указание не допускает сюда работу: «${direction}»`;
+      case "vi":
+        return `Chỉ dẫn của bạn giữ việc tránh xa máy này: “${direction}”`;
+      case "zh-Hans":
+        return `你的指引不让工作到这里：“${direction}”`;
+      case "zh-Hant":
+        return `你的指引不讓工作到這裡：「${direction}」`;
+      case "en-XA":
+        return `[Ýöûŕ ðîŕéçţîöñ ķééþš ŵöŕķ öƒƒ îţ: “${direction}” ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your direction keeps work off it: “‬${direction}‮”‬`;
+    }
+    return `Your direction keeps work off it: “${direction}”`;
+  }
+  function settingsDevicesDirectedNotNow(input2) {
+    const direction = input2.direction;
+    switch (currentLanguage()) {
+      case "ar":
+        return `توجيهك يُبعد العمل الجديد عنه حاليًا: «${direction}»`;
+      case "de":
+        return `Deine Vorgabe hält neue Arbeit vorerst davon fern: „${direction}“`;
+      case "es":
+        return `Tu directriz mantiene el trabajo nuevo fuera de esta computadora por ahora: «${direction}»`;
+      case "fr":
+        return `Votre consigne tient le nouveau travail à l’écart de cet ordinateur pour l’instant : « ${direction} »`;
+      case "ja":
+        return `方針により今は新しい作業をここに送りません:「${direction}」`;
+      case "ko":
+        return `지침에 따라 지금은 새 작업을 여기로 보내지 않아요: “${direction}”`;
+      case "pl":
+        return `Twoja wytyczna na razie trzyma nową pracę z dala od niego: „${direction}”`;
+      case "pt-BR":
+        return `Sua diretriz mantém o trabalho novo fora deste computador por enquanto: “${direction}”`;
+      case "ru":
+        return `Ваше указание пока не допускает сюда новую работу: «${direction}»`;
+      case "vi":
+        return `Chỉ dẫn của bạn tạm thời giữ việc mới tránh xa máy này: “${direction}”`;
+      case "zh-Hans":
+        return `你的指引暂时不让新工作到这里：“${direction}”`;
+      case "zh-Hant":
+        return `你的指引暫時不讓新工作到這裡：「${direction}」`;
+      case "en-XA":
+        return `[Ýöûŕ ðîŕéçţîöñ ķééþš ñéŵ ŵöŕķ öƒƒ îţ ƒöŕ ñöŵ: “${direction}” ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your direction keeps new work off it for now: “‬${direction}‮”‬`;
+    }
+    return `Your direction keeps new work off it for now: “${direction}”`;
+  }
+  function settingsDevicesDirectedUse(input2) {
+    const direction = input2.direction;
+    switch (currentLanguage()) {
+      case "ar":
+        return `توجيهك يرسل العمل إلى هنا: «${direction}»`;
+      case "de":
+        return `Deine Vorgabe schickt Arbeit hierher: „${direction}“`;
+      case "es":
+        return `Tu directriz envía trabajo aquí: «${direction}»`;
+      case "fr":
+        return `Votre consigne envoie le travail ici : « ${direction} »`;
+      case "ja":
+        return `方針により作業をここに送ります:「${direction}」`;
+      case "ko":
+        return `지침에 따라 작업을 여기로 보내요: “${direction}”`;
+      case "pl":
+        return `Twoja wytyczna kieruje tu pracę: „${direction}”`;
+      case "pt-BR":
+        return `Sua diretriz envia trabalho para cá: “${direction}”`;
+      case "ru":
+        return `Ваше указание отправляет работу сюда: «${direction}»`;
+      case "vi":
+        return `Chỉ dẫn của bạn gửi việc đến đây: “${direction}”`;
+      case "zh-Hans":
+        return `你的指引把工作发到这里：“${direction}”`;
+      case "zh-Hant":
+        return `你的指引把工作送到這裡：「${direction}」`;
+      case "en-XA":
+        return `[Ýöûŕ ðîŕéçţîöñ šéñðš ŵöŕķ ĥéŕé: “${direction}” ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your direction sends work here: “‬${direction}‮”‬`;
+    }
+    return `Your direction sends work here: “${direction}”`;
   }
   function settingsDevicesDone() {
     switch (currentLanguage()) {
@@ -244590,8 +244866,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     pastedFileRemove,
     pastedFileRemoveNamed,
     placeAs,
+    placeDirectedAwayWait,
+    placeDirectedChose,
+    placeDirectedHoldWait,
+    placeDirectedRoomWait,
     placeHeldRoomWait,
     placeHere,
+    placeHoldWait,
     placeModelWait,
     placeNamedModelWait,
     placeOn,
@@ -245780,6 +246061,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsDevicesCopyCommandFailed,
     settingsDevicesCopyLastSwitch,
     settingsDevicesCopyLinkFailed,
+    settingsDevicesDirectedAvoid,
+    settingsDevicesDirectedNotNow,
+    settingsDevicesDirectedUse,
     settingsDevicesDone,
     settingsDevicesExpiredCommand,
     settingsDevicesExpiredComputerReady,
@@ -251130,8 +251414,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "pastedFileRemove": ["lines"],
     "pastedFileRemoveNamed": ["name"],
     "placeAs": ["user"],
+    "placeDirectedAwayWait": ["computer", "direction"],
+    "placeDirectedChose": ["computer", "direction"],
+    "placeDirectedHoldWait": ["computer", "direction"],
+    "placeDirectedRoomWait": ["computer", "direction"],
     "placeHeldRoomWait": [],
     "placeHere": [],
+    "placeHoldWait": ["computer"],
     "placeModelWait": [],
     "placeNamedModelWait": ["model"],
     "placeOn": ["computer"],
@@ -252320,6 +252609,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsDevicesCopyCommandFailed": [],
     "settingsDevicesCopyLastSwitch": ["device"],
     "settingsDevicesCopyLinkFailed": [],
+    "settingsDevicesDirectedAvoid": ["direction"],
+    "settingsDevicesDirectedNotNow": ["direction"],
+    "settingsDevicesDirectedUse": ["direction"],
     "settingsDevicesDone": [],
     "settingsDevicesExpiredCommand": [],
     "settingsDevicesExpiredComputerReady": [],
@@ -256775,6 +257067,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     repeat: boolean()
   });
   const TYPING_CONTROL_SELECTOR = 'textarea, select, [role="textbox"], [data-keyboard-typing], [data-keyboard-recorder], input:not([type="checkbox" i], [type="radio" i], [type="range" i], [type="button" i], [type="submit" i], [type="reset" i], [type="image" i], [type="color" i], [type="file" i], [type="hidden" i])';
+  const directionChangeTextSchema = string().min(1).max(4e3);
   const QUERY_MAX = 200;
   const scopeSchema = string().min(1).max(64);
   const entryIdSchema = string().regex(/^[cf]-[a-z0-9]{6}$/);
@@ -256991,7 +257284,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     unavailableSchema$1
   ]);
   const directionChangeIdSchema = string().regex(/^(d:)?[a-z0-9][a-z0-9-]{0,63}$/);
-  const directionChangeTextSchema = string().min(1).max(4e3);
   const directionChangeReasonSchema = string().min(1).max(400);
   const directionChangeRevisionSchema = number().int().positive().optional();
   const directionChangeUntilSchema = strictObject({ task: string().trim().min(1).max(64), key: string().min(1).optional() }).nullable().optional();
@@ -272056,7 +272348,14 @@ ${startersHtml()}`;
     processes: processResourcesSchema.optional(),
     disk: diskResourcesSchema.optional(),
     /** macOS system daemon only; absent elsewhere or when its reading is unavailable. */
-    fseventsd: fseventsdReadingSchema.optional()
+    fseventsd: fseventsdReadingSchema.optional(),
+    /**
+     * Whether someone is using this computer now: its screen lit and unlocked,
+     * no screen saver, and touched within the last five minutes. Only a Mac or
+     * a Windows PC says it; absent on Linux, an isolated run and an older
+     * computer, where nobody can tell (`computer-directions-hours.md`).
+     */
+    someoneUsing: boolean().optional()
   });
   discriminatedUnion("status", [
     sampledResourceObservationSchema,
@@ -273616,6 +273915,11 @@ ${startersHtml()}`;
     memoryBytes: number().int().nonnegative()
   });
   const modelSchema = object({ provider: string().max(256), id: string().max(256) });
+  strictObject({
+    computerId: string().nullable(),
+    says: _enum(["use", "avoid", "not-now"]),
+    direction: directionChangeTextSchema
+  });
   const placementSnapshotSchema = object({
     version: literal(1),
     at: number(),
@@ -273635,7 +273939,11 @@ ${startersHtml()}`;
      * person's standing directions (`src/core/placed/computerChoice.ts`), with
      * the model that answered. Absent when the ordinary rules chose.
      */
-    picked: object({ source: string().max(256).optional() }).optional(),
+    picked: object({
+      source: string().max(256).optional(),
+      /** The standing direction that decided, on one line (`directionQuote`). */
+      direction: directionChangeTextSchema.optional()
+    }).optional(),
     demand: demandSchema,
     model: modelSchema,
     acceptedFallback: boolean(),

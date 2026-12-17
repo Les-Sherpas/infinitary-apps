@@ -338,6 +338,7 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
     runs: () => loadLine.snapshot().runs,
   });
   const resources = new ResourceSampler({
+    ...(options.someoneUsing ? { someoneUsing: options.someoneUsing } : {}),
     ...(options.resourceMemory
       ? { memory: () => options.resourceMemory?.({ lineHoldsRun: () => loadLine.active }) ?? null }
       : {}),

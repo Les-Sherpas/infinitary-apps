@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { directionChangeTextSchema } from "./directionText";
 
 /**
  * The knowledge browser's reads (docs/knowledge.md, "The browser"): what
@@ -338,7 +339,6 @@ export type KnowledgeDirectionRead = z.infer<typeof knowledgeDirectionReadSchema
  * captain's words the first mate cited and the host checked.
  */
 const directionChangeIdSchema = z.string().regex(/^(d:)?[a-z0-9][a-z0-9-]{0,63}$/);
-const directionChangeTextSchema = z.string().min(1).max(4000);
 const directionChangeReasonSchema = z.string().min(1).max(400);
 const directionChangeRevisionSchema = z.number().int().positive().optional();
 /**

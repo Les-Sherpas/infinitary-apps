@@ -24,6 +24,7 @@ import { nativeStandbyLock } from "./host/nativeSecrets";
 import { createSetAsideProcessSpawner } from "./host/setAsideProcess";
 import { createTaskBrowserHost } from "./host/taskBrowser";
 import { startOwnDisplay, xvfbFailedWords } from "./ownDisplay";
+import { choosePresenceReading } from "./presence";
 import { followProcessesGone } from "./processesGone";
 import { openWindowOnReopen } from "./runReopen";
 import { onStopSignals } from "./stopSignals";
@@ -219,6 +220,8 @@ export function runWorkMode(args: readonly string[], mainDir: string): void {
     watchRunStop(place.dataDir, new Date(), () => stop());
 
   const isolated = !app.isPackaged && Boolean(settingFrom(process.env, "HELPER_DATA_DIR")?.trim());
+  // A run a test isolated reads nobody's presence, as an isolated app does.
+  choosePresenceReading(isolated);
   const standbyLock = isolated
     ? undefined
     : nativeStandbyLock({

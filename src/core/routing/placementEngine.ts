@@ -181,11 +181,12 @@ export function evaluatePlacement(input: {
    * The decision model's pick among the computers that can run the task
    * (`src/core/placed/computerChoice.ts`). `start` starts there on its own
    * best model even when it is busy, as naming it does; `wait` starts
-   * there once it has room, and waits while it is busy or out of reach.
-   * A pick any other check refuses is no longer possible: the ordinary
-   * rules choose.
+   * there once it has room, and waits while it is busy or out of reach;
+   * `hold` waits whatever its room, since the person's directions keep the
+   * task off every computer now. A start or wait pick any other check
+   * refuses is no longer possible: the ordinary rules choose.
    */
-  pick?: { computerId: string | null; mode: "start" | "wait" };
+  pick?: { computerId: string | null; mode: "start" | "wait" | "hold" };
 }): PlacementDecision {
   const { requirements } = input;
   const groups = new Map<string, PlacementDemand>();
@@ -372,9 +373,12 @@ export function pickable(evaluation: Pick<PlacementEvaluation, "rejections">): b
 /** How a pick decides now, from the picked computer's own checks; undefined when it no longer can. */
 function pickOutcome(
   evaluations: readonly PlacementEvaluation[],
-  pick: { computerId: string | null; mode: "start" | "wait" } | undefined,
+  pick: { computerId: string | null; mode: "start" | "wait" | "hold" } | undefined,
 ): "start" | "wait" | undefined {
   if (!pick) return undefined;
+  // A hold never starts anything, even once the computer it names is gone:
+  // the next comparison asks again or reads the answer against what is left.
+  if (pick.mode === "hold") return "wait";
   const row = evaluations.find((candidate) => candidate.computerId === pick.computerId);
   if (!row) return undefined;
   if (pick.mode === "start") return pickable(row) ? "start" : undefined;

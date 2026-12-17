@@ -28,6 +28,7 @@ import { sshMustBeOn } from "../devices/NearbyList";
 import { useHereAs } from "../devices/useFirstMatePlace";
 import { abilitiesLead, DeviceAbilities, type FirstMateSwitches } from "./DeviceAbilities";
 import { TailscaleWayRow } from "./DevicesLinks";
+import { DirectedLine } from "./DirectedLine";
 import type { CarryAsk, DevicesTabViewProps } from "./devicesState";
 import {
   addingWords,
@@ -105,6 +106,7 @@ export function DeviceRow({
   homePlace,
   askAbility,
   onAbilityAsked,
+  directions,
 }: DevicesTabViewProps & {
   device: DeviceView;
   /** A card's button arrived to turn this switch off: its question opens on the row. */
@@ -332,6 +334,7 @@ export function DeviceRow({
             {here(versions)}
           </span>
         )}
+        {works && <DirectedLine directions={directions} computerId={device.id} />}
         {standby && !firstMate && <StandbyLine view={standby} now={now} />}
         {approvesSecretUses(device) && <PhoneApprovals paired={device.id} name={label} />}
       </div>

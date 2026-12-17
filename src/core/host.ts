@@ -840,6 +840,12 @@ export type HostCapabilities = {
    */
   readonly resourceMemory?: (gate?: ResourceMemoryGate) => Promise<ResourceMemory | null>;
   /**
+   * Whether someone is using this computer now: no away reason holds and the
+   * keyboard or mouse was touched in the last five minutes. Undefined, or
+   * absent, where the system cannot tell: Linux and an isolated run.
+   */
+  readonly someoneUsing?: () => boolean | undefined;
+  /**
    * This process's physical footprint in bytes, compressed and swapped memory
    * included (docs/freeze-recorder.md, "The memory reading"); absent or null
    * is unknown, never zero.

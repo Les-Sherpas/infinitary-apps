@@ -3855,8 +3855,13 @@
 "phoneWorkspaceShow" = "Pokaż";
 "phoneWorkspaceTabs" = "Zakładki";
 "placeAs" = "jako %1$@";
+"placeDirectedAwayWait" = "Oczekiwanie na powrót komputera %1$@, zgodnie z twoją stałą wytyczną: „%2$@”. Rozpoczęta praca zostaje tam, gdzie się zaczęła.";
+"placeDirectedChose" = "Automatycznie wybrano %1$@ zgodnie z twoją stałą wytyczną „%2$@”.";
+"placeDirectedHoldWait" = "Oczekiwanie, aż twoja stała wytyczna pozwoli komputerowi %1$@ je przejąć: „%2$@”. Rozpoczęta praca zostaje tam, gdzie się zaczęła.";
+"placeDirectedRoomWait" = "Oczekiwanie na miejsce na komputerze %1$@, zgodnie z twoją stałą wytyczną: „%2$@”. Rozpoczęta praca zostaje tam, gdzie się zaczęła.";
 "placeHeldRoomWait" = "Oczekiwanie na miejsce zarezerwowane dla innych uruchamianych zadań. Rozpoczęta praca zostaje tam, gdzie się zaczęła.";
 "placeHere" = "tutaj";
+"placeHoldWait" = "Oczekiwanie, aż twoje stałe wytyczne pozwolą komputerowi %1$@ je przejąć. Rozpoczęta praca zostaje tam, gdzie się zaczęła.";
 "placeModelWait" = "Oczekiwanie na komputer z modelem, który może przejąć to zadanie. Rozpoczęta praca zostaje tam, gdzie się zaczęła.";
 "placeNamedModelWait" = "Oczekiwanie na komputer, którego logowania obsługują model %1$@, o który prosisz. Rozpoczęta praca zostaje tam, gdzie się zaczęła.";
 "placeOn" = "na komputerze %1$@";
@@ -4993,6 +4998,9 @@
 "settingsDevicesCopyCommandFailed" = "Nie udało się skopiować polecenia. Zaznacz je i skopiuj samodzielnie.";
 "settingsDevicesCopyLastSwitch" = "Urządzenie %1$@ nie miałoby już nic do zrobienia, więc zachowuje swoją kopię. Zamiast tego je usuń.";
 "settingsDevicesCopyLinkFailed" = "Nie udało się skopiować linku. Zaznacz go i skopiuj samodzielnie.";
+"settingsDevicesDirectedAvoid" = "Twoja wytyczna trzyma pracę z dala od niego: „%1$@”";
+"settingsDevicesDirectedNotNow" = "Twoja wytyczna na razie trzyma nową pracę z dala od niego: „%1$@”";
+"settingsDevicesDirectedUse" = "Twoja wytyczna kieruje tu pracę: „%1$@”";
 "settingsDevicesDone" = "Gotowe";
 "settingsDevicesExpiredCommand" = "Polecenie wygasło, zanim użył go jakikolwiek komputer.";
 "settingsDevicesExpiredComputerReady" = "Utwórz nowe, gdy drugi komputer będzie gotowy.";

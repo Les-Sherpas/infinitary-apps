@@ -200,7 +200,7 @@ export type DevicesCrew = {
 export async function startHomeDevices(options: {
   /** This computer's own name (`ownComputerName`), which a name chosen for it in Devices replaces. */
   ownName: string;
-  host: Pick<HostCapabilities, "app" | "resourceMemory" | "diskDiscovery">;
+  host: Pick<HostCapabilities, "app" | "resourceMemory" | "someoneUsing" | "diskDiscovery">;
   paths: Pick<
     AppPaths,
     "userData" | "devicesDir" | "phoneDoorDir" | "crewmatesDir" | "worktreesDir"
@@ -257,6 +257,7 @@ export async function startHomeDevices(options: {
   const computerResources = new ComputerResources({
     work: workDevices,
     local: new ResourceSampler({
+      ...(host.someoneUsing ? { someoneUsing: host.someoneUsing } : {}),
       ...(host.resourceMemory
         ? { memory: () => host.resourceMemory?.({ lineHoldsRun: () => loadLine.active }) ?? null }
         : {}),

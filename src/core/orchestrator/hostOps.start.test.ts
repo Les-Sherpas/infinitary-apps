@@ -31,8 +31,8 @@ fakeCrewTimersEachTest();
 
 describe("the task graph (R1)", () => {
   describe("a Start goes through the Firstmate first", () => {
-    const hooked = (cannot?: string) => {
-      const ctx = setup(fakeCrewmate());
+    const hooked = (cannot?: string, automaticReadsHours?: () => boolean) => {
+      const ctx = setup(fakeCrewmate(), automaticReadsHours ? { automaticReadsHours } : {});
       ctx.supervisor.setFirstmateHooks({
         notifyOp: (wake, origin, ref) =>
           ctx.inbox.enqueueWake(FIRSTMATE_RECIPIENT, wake, origin, ref),
@@ -66,6 +66,17 @@ describe("the task graph (R1)", () => {
       expect(tasks.get(task.id)).toMatchObject({ status: "active", startPolicy: "on-request" });
       expect(tasks.starts.startAttemptOf(task.id)).toBeUndefined();
       expect(tasks.taskCardClicksSince(0).map(({ op }) => op)).toEqual(["start-task"]);
+    });
+
+    it("tells the Firstmate to leave a direction's hours to Automatic only while Automatic reads them", async () => {
+      const asked = async (reads: boolean) => {
+        const { supervisor, inbox, task } = hooked(undefined, () => reads);
+        supervisor.hostOps.runTaskOp(task.id, "start-task");
+        await tick();
+        return inbox.allFor(FIRSTMATE_RECIPIENT)[0]?.facts;
+      };
+      expect(await asked(true)).toMatchObject({ kind: "captain-start", automaticReadsHours: true });
+      expect(await asked(false)).not.toHaveProperty("automaticReadsHours");
     });
 
     it("starts at once, and says why, when the Firstmate's seat cannot answer", async () => {

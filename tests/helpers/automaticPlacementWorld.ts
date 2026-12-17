@@ -1,13 +1,15 @@
 import { HERE } from "@shared/deviceNames";
 import type { DeviceView } from "@shared/devices";
-import { AUTOMATIC_COMPUTER, type PlacementFacts } from "@shared/placement";
+import { AUTOMATIC_COMPUTER, PLACEMENT_FACTS_SINCE, type PlacementFacts } from "@shared/placement";
 import type { RepoView } from "@shared/repos";
 import type { ResourceObservation } from "@shared/resources";
 import type { WorkShape } from "@shared/routingPolicy";
 import type Database from "better-sqlite3";
 import { AutomaticPlacement } from "../../src/core/placed/automaticPlacement";
+import type { ComputerAnswer, ComputerPick } from "../../src/core/placed/computerChoice";
 import { ComputerResourceFeed } from "../../src/core/placed/computerResourceFeed";
 import { ComputerResources } from "../../src/core/placed/computerResources";
+import { memoryUsedBytes } from "../../src/core/placed/memoryUsed";
 import type { WorkDevices } from "../../src/core/placed/workDevices";
 import type { RoutePreview, Router } from "../../src/core/routing/router";
 import { seedTask } from "../../src/core/tasks/seedTask";
@@ -176,4 +178,64 @@ export function world(
       feed.dispose();
     },
   };
+}
+
+type Chooser = NonNullable<ConstructorParameters<typeof AutomaticPlacement>[0]["chooser"]>;
+/** A chooser whose pick may answer a bare pick, read as one that depends on neither the clock nor presence. */
+export type PickChooser = Omit<Chooser, "pick"> & {
+  pick(...args: Parameters<Chooser["pick"]>): Promise<ComputerAnswer | ComputerPick | undefined>;
+};
+/**
+ * A world with this computer and the Mac mini, both fresh with room, whose
+ * chooser answers each pick as `given` says.
+ */
+export function pickWorld(
+  given: PickChooser | undefined,
+  more: Partial<ConstructorParameters<typeof AutomaticPlacement>[0]> = {},
+) {
+  const chooser: Chooser | undefined = given && {
+    ...given,
+    pick: async (...args) => {
+      const answer = await given.pick(...args);
+      return answer && "depends" in answer
+        ? answer
+        : { pick: answer, depends: { clock: false, someone: false } };
+    },
+  };
+  const observation = reading(1);
+  if (observation.status !== "sampled") throw new Error("The captured reading is missing.");
+  const resource = {
+    status: "fresh" as const,
+    observation,
+    ageMs: 0,
+    memoryUsedBytes: memoryUsedBytes(observation.memory),
+  };
+  const work = {
+    onWorkDevice: () => () => {},
+    inReach: () => true,
+    version: () => ({ contract: PLACEMENT_FACTS_SINCE }),
+    ask: async () => ({
+      ...facts,
+      physicalComputerId: "b".repeat(64),
+      signIns: { providers: [], accounts: [], quota: null, served: [] },
+    }),
+  } as unknown as WorkDevices;
+  return world(undefined, {
+    devices: () => [macMini],
+    work,
+    homeName: () => "Kun's MacBook Pro",
+    ...(chooser ? { chooser } : {}),
+    resources: {
+      onSample: () => () => {},
+      readCurrent: async () => {},
+      snapshot: () => ({
+        computers: [
+          { computerId: null, reading: resource },
+          { computerId: macMini.id, reading: resource },
+        ],
+      }),
+      sampledAt: () => undefined,
+    } as unknown as ComputerResourceFeed,
+    ...more,
+  });
 }

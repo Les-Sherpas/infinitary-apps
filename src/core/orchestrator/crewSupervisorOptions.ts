@@ -326,6 +326,8 @@ export type CrewSupervisorOptions = {
     input: import("../storage/taskSelection").TaskSelectionInput,
   ) => Promise<import("../storage/taskSelection").TaskSelection>;
   automaticPlacement?: AutomaticPlacement;
+  /** Whether Automatic follows a direction's hours now (`readsHours`); omitted reads as not. */
+  automaticReadsHours?: () => boolean;
   /**
    * Starts the process a program's script runs in (docs/programs.md).
    * Absent, a program is refused when it is filed.

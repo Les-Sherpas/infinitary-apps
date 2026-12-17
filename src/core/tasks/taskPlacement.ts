@@ -10,6 +10,7 @@ import {
   type PlacementSnapshot,
   type PlacementWait,
   placementReason,
+  placementReasonSaid,
   placementSnapshotSchema,
   UNCOMPARED_WAIT,
 } from "@shared/placement";
@@ -534,13 +535,14 @@ export class TaskPlacement {
           : {}),
         updatedAt: this.writer.now(),
       });
+      const reasonSaid = placementReasonSaid(snapshot);
       this.writer.addEvent({
         taskId: id,
         at: this.writer.now(),
         actor: "host",
         kind: "note",
         text: placementReason(snapshot),
-        data: { news: true },
+        data: { news: true, ...(reasonSaid ? { said: reasonSaid } : {}) },
         feed: true,
       });
       return placement;

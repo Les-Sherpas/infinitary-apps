@@ -15725,6 +15725,9 @@
                                 "compressedBytes",
                                 "cpuPercent"
                               ]
+                            },
+                            "someoneUsing": {
+                              "type": "boolean"
                             }
                           },
                           "required": [
@@ -15980,6 +15983,51 @@
         "required": [
           "computers"
         ]
+      }
+    },
+    "inf:computers:directions": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "computerId": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "says": {
+              "type": "string",
+              "enum": [
+                "use",
+                "avoid",
+                "not-now"
+              ]
+            },
+            "direction": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4000
+            }
+          },
+          "required": [
+            "computerId",
+            "says",
+            "direction"
+          ]
+        }
       }
     },
     "inf:devices:list": {
@@ -87807,6 +87855,11 @@
                   "source": {
                     "type": "string",
                     "maxLength": 256
+                  },
+                  "direction": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4000
                   }
                 }
               },
@@ -88640,6 +88693,9 @@
                                     "compressedBytes",
                                     "cpuPercent"
                                   ]
+                                },
+                                "someoneUsing": {
+                                  "type": "boolean"
                                 }
                               },
                               "required": [
@@ -179486,6 +179542,9 @@
                                 "compressedBytes",
                                 "cpuPercent"
                               ]
+                            },
+                            "someoneUsing": {
+                              "type": "boolean"
                             }
                           },
                           "required": [
@@ -203213,6 +203272,9 @@
                     "compressedBytes",
                     "cpuPercent"
                   ]
+                },
+                "someoneUsing": {
+                  "type": "boolean"
                 }
               },
               "required": [

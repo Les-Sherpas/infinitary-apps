@@ -3855,8 +3855,13 @@
 "phoneWorkspaceShow" = "Anzeigen";
 "phoneWorkspaceTabs" = "Tabs";
 "placeAs" = "als %1$@";
+"placeDirectedAwayWait" = "Wartet, bis %1$@ zurück ist, wie deine dauerhafte Vorgabe sagt: „%2$@“. Bestehende Arbeit bleibt, wo sie begonnen hat.";
+"placeDirectedChose" = "Automatisch hat %1$@ gewählt, nach deiner dauerhaften Vorgabe „%2$@“.";
+"placeDirectedHoldWait" = "Wartet, bis deine dauerhafte Vorgabe %1$@ die Aufgabe erlaubt: „%2$@“. Bestehende Arbeit bleibt, wo sie begonnen hat.";
+"placeDirectedRoomWait" = "Wartet auf Platz auf %1$@, wie deine dauerhafte Vorgabe sagt: „%2$@“. Bestehende Arbeit bleibt, wo sie begonnen hat.";
 "placeHeldRoomWait" = "Wartet auf Platz, der für andere startende Aufgaben reserviert ist. Bestehende Arbeit bleibt, wo sie begonnen hat.";
 "placeHere" = "hier";
+"placeHoldWait" = "Wartet, bis deine dauerhaften Vorgaben %1$@ die Aufgabe erlauben. Bestehende Arbeit bleibt, wo sie begonnen hat.";
 "placeModelWait" = "Wartet auf einen Computer mit einem Modell, das diese Aufgabe übernehmen kann. Bestehende Arbeit bleibt, wo sie begonnen hat.";
 "placeNamedModelWait" = "Wartet auf einen Computer, dessen Anmeldungen %1$@ anbieten – das Modell, um das du gebeten hast. Bestehende Arbeit bleibt, wo sie begonnen hat.";
 "placeOn" = "auf %1$@";
@@ -4993,6 +4998,9 @@
 "settingsDevicesCopyCommandFailed" = "Der Befehl konnte nicht kopiert werden. Markier ihn und kopier ihn selbst.";
 "settingsDevicesCopyLastSwitch" = "%1$@ hätte nichts mehr zu tun, deshalb behält er seine Kopie. Entferne ihn stattdessen.";
 "settingsDevicesCopyLinkFailed" = "Der Link konnte nicht kopiert werden. Markier ihn und kopier ihn selbst.";
+"settingsDevicesDirectedAvoid" = "Deine Vorgabe hält Arbeit davon fern: „%1$@“";
+"settingsDevicesDirectedNotNow" = "Deine Vorgabe hält neue Arbeit vorerst davon fern: „%1$@“";
+"settingsDevicesDirectedUse" = "Deine Vorgabe schickt Arbeit hierher: „%1$@“";
 "settingsDevicesDone" = "Fertig";
 "settingsDevicesExpiredCommand" = "Der Befehl ist abgelaufen, bevor ein Computer ihn genutzt hat.";
 "settingsDevicesExpiredComputerReady" = "Erstell einen neuen, wenn der andere Computer bereit ist.";

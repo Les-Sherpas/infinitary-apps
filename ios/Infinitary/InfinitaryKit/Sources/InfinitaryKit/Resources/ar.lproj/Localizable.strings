@@ -3855,8 +3855,13 @@
 "phoneWorkspaceShow" = "عرض";
 "phoneWorkspaceTabs" = "علامات التبويب";
 "placeAs" = "باسم %1$@";
+"placeDirectedAwayWait" = "في انتظار عودة %1$@ كما يقول توجيهك الدائم: «%2$@». يبقى العمل الحالي حيث بدأ.";
+"placeDirectedChose" = "اختار التلقائي %1$@ اتباعًا لتوجيهك الدائم: «%2$@».";
+"placeDirectedHoldWait" = "في الانتظار حتى يسمح توجيهك الدائم لـ %1$@ بتولّيها: «%2$@». يبقى العمل الحالي حيث بدأ.";
+"placeDirectedRoomWait" = "في انتظار سعة على %1$@ كما يقول توجيهك الدائم: «%2$@». يبقى العمل الحالي حيث بدأ.";
 "placeHeldRoomWait" = "في انتظار سعة محجوزة لمهام أخرى تبدأ الآن. يبقى العمل الحالي حيث بدأ.";
 "placeHere" = "هنا";
+"placeHoldWait" = "في الانتظار حتى تسمح توجيهاتك الدائمة لـ %1$@ بتولّيها. يبقى العمل الحالي حيث بدأ.";
 "placeModelWait" = "في انتظار حاسوب فيه نموذج يستطيع تولّي هذه المهمة. يبقى العمل الحالي حيث بدأ.";
 "placeNamedModelWait" = "في انتظار حاسوب تتيح عمليات تسجيل الدخول فيه %1$@، النموذج الذي طلبته. يبقى العمل الحالي حيث بدأ.";
 "placeOn" = "على %1$@";
@@ -4993,6 +4998,9 @@
 "settingsDevicesCopyCommandFailed" = "تعذّر نسخ الأمر. حدّده وانسخه بنفسك.";
 "settingsDevicesCopyLastSwitch" = "لن يبقى لـ %1$@ ما يفعله، لذا يحتفظ بنسخته. أزِله بدلًا من ذلك.";
 "settingsDevicesCopyLinkFailed" = "تعذّر نسخ الرابط. حدّده وانسخه بنفسك.";
+"settingsDevicesDirectedAvoid" = "توجيهك يُبعد العمل عنه: «%1$@»";
+"settingsDevicesDirectedNotNow" = "توجيهك يُبعد العمل الجديد عنه حاليًا: «%1$@»";
+"settingsDevicesDirectedUse" = "توجيهك يرسل العمل إلى هنا: «%1$@»";
 "settingsDevicesDone" = "تم";
 "settingsDevicesExpiredCommand" = "انتهت صلاحية الأمر قبل أن يستخدمه أي حاسوب.";
 "settingsDevicesExpiredComputerReady" = "أنشئ واحدًا جديدًا عندما يكون الحاسوب الآخر جاهزًا.";
