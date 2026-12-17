@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "problem-line-says-who-is-told",
+      "kind": "fix",
+      "area": "tasks",
+      "title": "A task's Problem line in Activity says your first mate is told instead of asking you to try again",
+      "body": "When a crewmate's turn hits a problem the app does not retry by itself, Activity now says your first mate is told, as it already does for a task that failed. A crewmate whose conversation grew too long for its model says it goes on in a new conversation, however the provider worded the error.",
+      "picture": {
+        "dark": "problem-line-says-who-is-told-dark.webp",
+        "light": "problem-line-says-who-is-told-light.webp",
+        "alt": "Activity with a task's hover box: Problem: something went wrong - your first mate is told"
+      },
+      "noDocsSite": "The docs site does not quote a task's Problem line in Activity.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

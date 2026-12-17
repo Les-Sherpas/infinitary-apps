@@ -13,7 +13,6 @@ import {
   claudeAccessRefusedText,
 } from "@shared/claudeAccess";
 import { NEEDS_REAUTH_CONSEQUENCE } from "@shared/credentialHealth";
-import { PLAIN_PROBLEM_FALLBACK } from "@shared/plainProblem";
 import { CLAUDE_PROVIDER_ID, COPILOT_PROVIDER_ID } from "@shared/providers";
 import { describe, expect, it, vi } from "vitest";
 import {
@@ -782,7 +781,9 @@ describe("CrewSupervisor", () => {
         { class: "no_headroom", resetsAt: 1_800_000_000_000 },
         "Problem: your plan's allowance ran out - it comes back when it resets",
       ],
-      [{ class: "refused" }, `Problem: ${PLAIN_PROBLEM_FALLBACK}`],
+      // INF-14709: a refusal stands on its account, whose wake tells the first
+      // mate once (`AccountHolds.checkCutOffs`), so nobody is asked to try again.
+      [{ class: "refused" }, "Problem: something went wrong - your first mate is told"],
     ] as const) {
       await supervisor.steer.steerCrewmate(taskId, "again");
       await tick();
