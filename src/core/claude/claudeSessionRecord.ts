@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import type { ServedMessage, ServedState } from "../orchestrator/seat";
 import type { SessionClock } from "../session/bounds";
 import type { PersonalResourceDigests } from "../session/personalResources";
-import type { ContractStamp } from "../session/session";
+import type { ContractStamp, SessionRenewal } from "../session/session";
 import type {
   SessionRecordEntry,
   SessionRecordStore,
@@ -146,16 +146,27 @@ export class ClaudeSessionRecord {
     stamp: ContractStamp | undefined,
     instructionsSha: string | undefined,
     tookPrompt: boolean,
-  ): ("prompt" | "instructions")[] | undefined {
+  ): Omit<SessionRenewal, "from"> | undefined {
     if (!stamp || (!tookPrompt && this.clientTranscript(sessionId) === null)) return undefined;
     const started = this.startedUnder(sessionId);
-    if (!started) return ["prompt"];
+    if (!started) return { changed: ["prompt"] };
     const changed: ("prompt" | "instructions")[] = [];
-    if (started.prompt_sha !== stamp.promptSha || toolsChanged(started, stamp)) {
-      changed.push("prompt");
-    }
+    const words = started.prompt_sha !== stamp.promptSha;
+    const tools = toolsChanged(started, stamp);
+    if (words || tools) changed.push("prompt");
     if (started.instructions_sha !== instructionsSha) changed.push("instructions");
-    return changed.length > 0 ? changed : undefined;
+    if (changed.length === 0) return undefined;
+    if (!words && !tools) return { changed };
+    // Whether it was an update is known only when both builds are.
+    const known = started.build !== undefined && stamp.build !== undefined;
+    return {
+      changed,
+      parts: {
+        ...(known ? { update: started.build !== stamp.build } : {}),
+        ...(tools ? { tools: true as const } : {}),
+        ...(words ? { words: true as const } : {}),
+      },
+    };
   }
 
   personalAtStart(sessionId: string): PersonalResourceDigests | undefined {
@@ -178,7 +189,8 @@ export class ClaudeSessionRecord {
       recorded.prompt_sha === stamp.promptSha &&
       recorded.tools_sha === stamp.toolsSha &&
       recorded.instructions_sha === instructionsSha &&
-      JSON.stringify(recorded.tool_shas) === JSON.stringify(stamp.tools)
+      JSON.stringify(recorded.tool_shas) === JSON.stringify(stamp.tools) &&
+      recorded.build === stamp.build
     ) {
       return;
     }
@@ -190,6 +202,7 @@ export class ClaudeSessionRecord {
       ...(instructionsSha ? { instructions_sha: instructionsSha } : {}),
       tools_sha: stamp.toolsSha,
       ...(stamp.tools ? { tool_shas: { ...stamp.tools } } : {}),
+      ...(stamp.build ? { build: stamp.build } : {}),
     });
   }
 

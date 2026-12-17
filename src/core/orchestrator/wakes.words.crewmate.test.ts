@@ -1250,7 +1250,7 @@ const CASES: WordsCases<CrewmateOtherWakeKind> = {
       wake: {
         facts: {
           kind: "conversation-restart",
-          restart: { from: "s-77", changed: ["prompt"] },
+          restart: { from: "s-77", changed: ["prompt"], parts: { update: true, words: true } },
           taskKey: "INF-2696",
           brief: "Bring wakes.ts under 2,000 lines.",
           earlier: "crewmates/479823ee/s-77.jsonl",

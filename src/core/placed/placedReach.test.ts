@@ -41,6 +41,7 @@ import { QUIET_CARD_MS } from "../orchestrator/crewWatch";
 import { RESTART_REPLAY_NOTE, renderWake } from "../orchestrator/wakes";
 import { crewmatePlacedDir } from "../paths";
 import { CREWMATE_TOOLS } from "../pi/crewmateTaskTools";
+import { crewmateComputersNote } from "../pi/piResources";
 import { answeredReadText } from "../session/openReads";
 import { createOrgTelemetry } from "../usageReport/createOrgTelemetry";
 import type { OrgTelemetry } from "../usageReport/orgTelemetry";
@@ -530,8 +531,12 @@ describe("a task that runs on a computer that runs work", () => {
         // continuation-cut.md: the restart cut the turn the crewmate carried
         // on by itself, as the home's own quit cuts one, so the home ends it
         // with no failure and carries the crewmate on.
+        // Its computer reopened, so the conversation there may have started
+        // over or folded: the computers paragraph rides the turn again.
         await claude.receivedInput(
-          renderWake({ facts: { kind: "turn-resumed", stopped: "quit" } }),
+          `${renderWake({ facts: { kind: "turn-resumed", stopped: "quit" } })}\n\n${crewmateComputersNote(
+            { here: "Builder", workers: [{ name: "Builder", sameComputer: true }] },
+          )}`,
         );
         await expect
           .poll(() => home.tasks.get(taskId)?.outcome)
@@ -645,7 +650,12 @@ describe("a task that runs on a computer that runs work", () => {
         // for the new instructions, and the home heard it.
         await expect.poll(() => opens.length).toBeGreaterThan(1);
         await expect.poll(() => home.tasks.get(taskId)?.sessionFile).not.toBe(earlier);
-        const renewal = { from: earlier, changed: ["prompt" as const] };
+        // Only the words moved: the restart names that, never an update it cannot show.
+        const renewal = {
+          from: earlier,
+          changed: ["prompt" as const],
+          parts: { words: true as const },
+        };
         expect(
           home.tasks
             .timeline(taskId)

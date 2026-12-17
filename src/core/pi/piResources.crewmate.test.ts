@@ -22,6 +22,7 @@ import {
   type CrewmateProcedureFacts,
   crewApprovalNote,
   crewmateBackendNote,
+  crewmateComputersNote,
   RIGOR_SAFETY,
 } from "./piResources";
 
@@ -303,17 +304,8 @@ describe("buildCrewmateSystemPrompt (contract v2.0: policy only, one note per ba
     // The captain on INF-992: "make sure crewmates are aware of the machines
     // the user has, and would escalate to first mate when the task requires
     // touching another machine".
-    const prompt = (computers?: Parameters<typeof buildCrewmateSystemPrompt>[7]) =>
-      buildCrewmateSystemPrompt(
-        "claude",
-        undefined,
-        undefined,
-        undefined,
-        false,
-        undefined,
-        undefined,
-        computers,
-      );
+    // The paragraph rides the crewmate's turns (`computersNoteFor`).
+    const prompt = crewmateComputersNote;
     const mini = { name: "Kun's Mac mini" };
     const atHome = prompt({ workers: [mini] });
     expect(atHome).toContain(
@@ -331,22 +323,20 @@ describe("buildCrewmateSystemPrompt (contract v2.0: policy only, one note per ba
     // The session audit's finding 5: a card that needs the captain at one of
     // them says which one they are using now, and a click from another stops a wait.
     expect(atHome).toContain(CAPTAIN_PLACE_RULE);
-    expect(prompt()).not.toContain(CAPTAIN_PLACE_RULE);
     expect(prompt({ here: mini.name, workers: [mini] })).toContain(
       "This task runs on Kun's Mac mini, so a project folder's path names nothing on Kun's Mac mini.",
     );
     expect(prompt({ workers: [{ name: "Builder", sameComputer: true }] })).toContain(
       "Builder, another user on the computer where your first mate lives, which runs work.",
     );
-    // With one computer there is no other to know of.
-    expect(prompt({ workers: [] })).not.toContain("The captain's computers");
-    expect(prompt()).not.toContain("The captain's computers");
   });
 
-  it("names the files command in the computers paragraph once its shell has it (INF-2468)", () => {
-    // The captain on INF-2468: "isn't this fundamentally about a file
-    // transport protocol between infinitary connected machines?"
-    const prompt = (files: boolean) =>
+  it("keeps the captain's computers out of the stamped prompt (INF-13309 finding 6)", () => {
+    // The session audit's finding 6: a computer joining changed every crew
+    // prompt, so 45 tasks started over 61 times on Dec 13. The list now
+    // rides a turn, so the prompt a Claude conversation is stamped with
+    // is the same whatever computers are listed.
+    const prompt = (computers?: Parameters<typeof buildCrewmateSystemPrompt>[7]) =>
       buildCrewmateSystemPrompt(
         "claude",
         undefined,
@@ -355,12 +345,25 @@ describe("buildCrewmateSystemPrompt (contract v2.0: policy only, one note per ba
         false,
         undefined,
         undefined,
-        {
-          here: "Kun's Mac mini",
-          workers: [{ name: "Kun's Mac mini" }],
-          ...(files ? { files } : {}),
-        },
+        computers,
       );
+    const one = prompt({ workers: [{ name: "Kun's Mac mini" }] });
+    expect(one).not.toContain("The captain's computers");
+    expect(one).not.toContain(CAPTAIN_PLACE_RULE);
+    expect(
+      prompt({ workers: [{ name: "Kun's Mac mini" }, { name: "Kun's MacBook Pro (2)" }] }),
+    ).toBe(one);
+  });
+
+  it("names the files command in the computers paragraph once its shell has it (INF-2468)", () => {
+    // The captain on INF-2468: "isn't this fundamentally about a file
+    // transport protocol between infinitary connected machines?"
+    const prompt = (files: boolean) =>
+      crewmateComputersNote({
+        here: "Kun's Mac mini",
+        workers: [{ name: "Kun's Mac mini" }],
+        ...(files ? { files } : {}),
+      });
     const reaching = prompt(true);
     expect(reaching).toContain(
       "To read a file on another of these computers, copy it with infinitary-files-axi in your shell: `ls <computer>:<folder>` lists a folder, `get <computer>:<path>` copies one file into your hand-over folder and prints its path, and the bare command names each computer.",
@@ -387,8 +390,14 @@ describe("buildCrewmateSystemPrompt (contract v2.0: policy only, one note per ba
     // The captain on INF-3757: "whenever we hand a file to the captain, we should
     // make sure it's always on the captain's current computer"; an older work
     // computer's emit_card has no files, so its crewmate keeps the old way.
-    const prompt = (cardFiles?: false) =>
-      buildCrewmateSystemPrompt(
+    // What it reads: its prompt, and the computers paragraph its turns carry.
+    const prompt = (cardFiles?: false) => {
+      const computers = {
+        here: "Kun's Mac mini",
+        workers: [{ name: "Kun's Mac mini" }],
+        ...(cardFiles === false ? { cardFiles } : {}),
+      };
+      return `${buildCrewmateSystemPrompt(
         "claude",
         undefined,
         undefined,
@@ -396,12 +405,9 @@ describe("buildCrewmateSystemPrompt (contract v2.0: policy only, one note per ba
         false,
         undefined,
         "/work/tasks/t1/temp",
-        {
-          here: "Kun's Mac mini",
-          workers: [{ name: "Kun's Mac mini" }],
-          ...(cardFiles === false ? { cardFiles } : {}),
-        },
-      );
+        computers,
+      )}\n\n${crewmateComputersNote(computers)}`;
+    };
     const current = prompt();
     expect(current).toContain(
       "A file for the captain to open, edit, attach or send rides your card's files, which the captain saves on the computer in use: never name its path for the captain",

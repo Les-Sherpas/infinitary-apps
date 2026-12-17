@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "crew-keep-conversation-computers",
+      "kind": "fix",
+      "area": "crewmates",
+      "title": "Crewmates keep their conversation when your computers change",
+      "body": "Adding, removing or renaming one of your computers no longer makes every crewmate start a new conversation and reread its earlier work. Each crewmate gets the new list of your computers with its next message. When a crewmate does start over, it is told the real reason, and hears that the app was updated only when it was.",
+      "noPicture": "This changes what crewmates are told and when they start over, not how any view looks.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

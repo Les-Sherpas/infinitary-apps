@@ -2,6 +2,7 @@ import { CONNECTION_MAX_FRAME_BYTES } from "@shared/connection";
 import { FIRST_REQUEST_ID, orderFrameBytes, shortestChannel } from "../connection/orderFrame";
 import { renderDirections } from "../knowledge/directions";
 import { capWithOverflow } from "../overflow";
+import { CREWMATE_NO_OTHER_COMPUTERS, crewmateComputersNote } from "../pi/piResources";
 import { promptOrderArgs } from "../placed/placedSession";
 import { SESSION_COMPACTION, summaryCompaction } from "../session/compaction";
 import type { SessionCompaction } from "../session/session";
@@ -41,6 +42,8 @@ export type PromptParts = {
   laneIds: readonly number[];
   ids: readonly number[];
   directions?: string;
+  /** The captain's computers, whole, when the conversation does not hold the current list. */
+  computers?: string;
   assignment?: string;
   /**
    * Whether the conversation already holds this pending-requests snapshot, named by its requests'
@@ -68,6 +71,7 @@ export function composePrompt(
   // told now, so its answerer does not answer it twice ("Shared cards").
   for (const answered of answeredWhileQueued(core, parts.laneIds)) served += `\n\n${answered}`;
   if (parts.directions) served += `\n\n${parts.directions}`;
+  if (parts.computers) served += `\n\n${parts.computers}`;
   // A request already in this prompt's guidance is served there once.
   // Only other pending requests need the recovery-context snapshot.
   const requests = core.facts
@@ -166,6 +170,7 @@ export function candidateFrameBytes(
       laneIds: [id],
       ids,
       directions: directionsFor(core, taskId, task),
+      computers: computersNoteFor(core, taskId, task),
       assignment: task?.servedAssignment,
     },
     true,
@@ -249,6 +254,40 @@ export function directionsFor(
     block,
     core.facts.foldsHeard(taskId),
   )
+    ? block
+    : undefined;
+}
+
+/**
+ * The paragraph naming the captain's computers (`crewmateComputersNote`), as
+ * a turn of `task` carries it: whole, and only when its conversation does
+ * not hold the current list - its first turn, a new conversation, a fold, a
+ * copy it never read, or a computer added, removed or renamed. The list
+ * stays out of the stamped system prompt, so a change to it reaches a
+ * running conversation as this message instead of starting it over, on
+ * every model alike. A conversation told of other computers hears when none
+ * is listed any more. A task with no open conversation is weighed with the
+ * files command, the longer paragraph.
+ */
+export function computersNoteFor(
+  core: CrewCore,
+  taskId: string,
+  task: TaskRuntime | undefined,
+): string | undefined {
+  const { computers } = core.placement.computersFor(core.facts.machineOf(taskId));
+  const conversation = task?.session?.sessionId;
+  const held = task?.heldComputers;
+  const block =
+    computers && computers.workers.length > 0
+      ? crewmateComputersNote({
+          ...computers,
+          ...((task?.copiesFiles ?? !task?.session) ? { files: true } : {}),
+        })
+      : held?.read === true && held.conversation === conversation
+        ? CREWMATE_NO_OTHER_COMPUTERS
+        : undefined;
+  if (!block) return undefined;
+  return servesDirections(held, conversation, block, core.facts.foldsHeard(taskId))
     ? block
     : undefined;
 }

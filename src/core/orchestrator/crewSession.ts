@@ -3,6 +3,7 @@ import { isAbsolute } from "node:path";
 import type { ApprovalMode } from "@shared/approvalMode";
 import { HERE } from "@shared/deviceNames";
 import { type CrewSearch, crewSearchFor } from "@shared/providers";
+import type { SourceIdentity } from "@shared/selfSource";
 import { ROUTED_SEARCH } from "@shared/webSearch";
 import {
   appCommandsNote,
@@ -34,6 +35,7 @@ import {
   ANTIGRAVITY_TOKEN,
   type ContractStamp,
   LOCAL_MACHINE_ID,
+  type RenewalParts,
   type SessionBackend,
   type SessionBinding,
   type SessionRenewal,
@@ -197,6 +199,18 @@ export function crewmateResume(
   return CLAUDE_SESSION_ID.test(token) ? { backend: "claude", sessionId: token } : undefined;
 }
 
+/**
+ * Whether its shell has the files command, which its computers paragraph
+ * names: it rides the same channel, here or there (docs/files.md).
+ */
+export function crewmateCopiesFiles(
+  spec: Pick<CrewmateSpec, "files" | "shell" | "machineId">,
+): boolean {
+  return (
+    spec.files !== undefined && (spec.shell !== undefined || spec.machineId !== LOCAL_MACHINE_ID)
+  );
+}
+
 /** What the task record keeps to reopen a crewmate's conversation. */
 export function crewmateResumeToken(resume: SessionResume | undefined): string | undefined {
   if (!resume) return undefined;
@@ -222,13 +236,32 @@ export const CREWMATE_CONTRACT_VERSION = "crewmate";
 export function crewmateContractStamp(
   instructions: string,
   tools: readonly BoundTool[],
+  build?: string,
 ): ContractStamp {
   return {
     version: CREWMATE_CONTRACT_VERSION,
     promptSha: createHash("sha256").update(instructions).digest("hex"),
     toolsSha: toolsFingerprint(tools),
     tools: toolFingerprints(tools),
+    ...(build ? { build } : {}),
   };
+}
+
+/**
+ * The app builds that wrote a crewmate's prompt and tools
+ * (`ContractStamp.build`): the computer it runs on, then, on a computer
+ * that runs work, the home whose instructions it serves. Unknown when any
+ * of them is, so a renewal never names an update it cannot show.
+ */
+export function crewmateBuild(...builds: (SourceIdentity | undefined)[]): string | undefined {
+  const named = builds.map((build) =>
+    build && (build.version !== null || build.commit !== null)
+      ? `${build.version ?? ""}@${build.commit ?? ""}`
+      : undefined,
+  );
+  return named.length > 0 && named.every((name) => name !== undefined)
+    ? named.join(" ")
+    : undefined;
 }
 
 /**
@@ -283,9 +316,27 @@ export type CrewmateRestart =
 /** The task timeline's line for a renewed conversation: what changed, and that the earlier one is kept. */
 export function crewmateRenewedNote(renewal: SessionRenewal): string {
   const changed = renewal.changed.includes("prompt")
-    ? "the instructions and tools its earlier one started under changed with an update"
+    ? promptChangeWords(renewal.parts, "its earlier one started under")
     : `${HERE.this}'s own instructions and skills changed since its earlier one began`;
   return `it moved to a new conversation, because ${changed}; the earlier one is kept`;
+}
+
+/**
+ * Why the prompt a conversation started under no longer stands, from the
+ * typed parts its record compared (`RenewalParts`): an update only when the
+ * builds differ, and "without an app update" only when both are known to be
+ * the same; otherwise the tools or words that moved, with no cause claimed.
+ */
+function promptChangeWords(parts: RenewalParts | undefined, since: string): string {
+  if (parts?.update) return `the app was updated, and the instructions and tools ${since} changed`;
+  // "Without an app update" only where both builds are known to be the same.
+  const same = parts?.update === false ? " without an app update" : "";
+  if (parts?.tools && parts.words) return `the tools and instructions ${since} changed${same}`;
+  if (parts?.tools)
+    return `the tools ${since} changed${same}: a tool came, went or is described differently`;
+  if (parts?.words)
+    return `the instructions ${since} changed${same}${same ? ", with a setting or a fact of the task such as its delivery or rigor" : ""}`;
+  return `the instructions and tools ${since} changed`;
 }
 
 /**
@@ -331,7 +382,7 @@ export function crewmateRestartText(input: {
                     : restart.changed === "computer"
                       ? `your task moved to ${restart.to}, where your working copy, your evidence, your card bodies and your handed files were moved with it, in the folders your instructions name now. Paths in your earlier messages and your brief name the folders on the computer it left, so use the ones your instructions name now.`
                       : restart.changed.includes("prompt")
-                        ? `the app was updated, and the instructions and tools you started this task under changed. ${kept}`
+                        ? `${promptChangeWords(restart.parts, "you started this task under")}. ${kept}`
                         : `${HERE.this}'s own instructions and skills changed since your earlier conversation began. ${kept}`;
   return [
     `Your conversation has restarted: ${why} Your earlier conversation is not in this one.`,
@@ -437,10 +488,7 @@ function servedCrewmateSpec(
         (spec.shell !== undefined || spec.machineId !== LOCAL_MACHINE_ID),
       spec.procedure,
       spec.fenced ? undefined : spec.tempDir,
-      // Its files command rides the same channel, here or there (docs/files.md).
-      spec.computers &&
-        spec.files !== undefined &&
-        (spec.shell !== undefined || spec.machineId !== LOCAL_MACHINE_ID)
+      spec.computers && crewmateCopiesFiles(spec)
         ? { ...spec.computers, files: true }
         : spec.computers,
       // Its integrations' command rides the same channel, here or there.
@@ -523,7 +571,13 @@ function servedCrewmateSpec(
         ...(resume ? { resume } : {}),
         ...(spec.reattach ? { reattach: true } : {}),
         ...(spec.fresh ? { fresh: true } : {}),
-        stamp: crewmateContractStamp(instructions, tools),
+        stamp: crewmateContractStamp(
+          instructions,
+          tools,
+          spec.machineId === LOCAL_MACHINE_ID && spec.source
+            ? crewmateBuild(sourceIdentity(spec.source))
+            : undefined,
+        ),
       },
     },
     // Crew turns are long by design: no time bound, the provider's retries.

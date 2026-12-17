@@ -585,7 +585,11 @@ describe("the Claude seat's attachment", () => {
     });
     const session = await s.factory(spec({ resume: { backend: "claude", sessionId: recorded } }));
     expect(session.sessionId).not.toBe(recorded);
-    expect(session.takeRenewal()).toEqual({ from: recorded, changed: ["prompt"] });
+    expect(session.takeRenewal()).toEqual({
+      from: recorded,
+      changed: ["prompt"],
+      parts: { tools: true },
+    });
     await session.prompt("hello");
     expect(s.harness().options.resume).toBeUndefined();
     expect(s.harness().options.sessionId).toBe(session.sessionId);

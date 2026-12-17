@@ -47,6 +47,7 @@ import type { InterruptSource, MoveTarget, TaskRuntime } from "./crewRuntime";
 import {
   type CrewmateRestart,
   type CrewmateSpec,
+  crewmateCopiesFiles,
   crewmateProcedureFor,
   crewmateRenewedNote,
   crewmateResumeToken,
@@ -239,6 +240,8 @@ export class CrewSessions {
     }
     const approvalMode = openUnderApproval(this.core, task, crewmate.machineId)?.mode;
     const served = approvalMode ? { ...briefed, approvalMode } : briefed;
+    // Its computers paragraph rides its turns, which name the files command only where it has it.
+    task.copiesFiles = crewmateCopiesFiles(served);
     const spec = this.core.options.sessionSpec
       ? this.core.options.sessionSpec(served, binding)
       : crewmateSessionSpec(this.core.options.paths, served, binding);
@@ -366,7 +369,13 @@ export class CrewSessions {
     if (renewal) {
       this.core.options.tasks.note(task.id, crewmateRenewedNote(renewal), {
         news: false,
-        data: { conversation: { from: renewal.from, changed: [...renewal.changed] } },
+        data: {
+          conversation: {
+            from: renewal.from,
+            changed: [...renewal.changed],
+            ...(renewal.parts ? { parts: { ...renewal.parts } } : {}),
+          },
+        },
       });
     } else if (unopenable) {
       this.core.options.tasks.note(
