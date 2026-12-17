@@ -245,6 +245,25 @@ it("delivers a steady-low warning after the only work root disappears", async ()
   expect(watch.observe(absent, [], 32_000, 3, processes).volumes).toEqual([]);
 });
 
+it("reads a journey's stand-in free space on a real volume, never this computer's own", async () => {
+  // A nearly full Mac's Disk low line split a journey's counted download lines (devices.spec.ts).
+  const root = scratchDir("infinitary-disk-stand-in-");
+  const roots = [{ path: root, location: { kind: "app-data" as const } }];
+  const watch = new DiskWatch({
+    roots,
+    tasks: () => [],
+    discovery: await realMounts([root]),
+    freeBytes: 214_748_364_800,
+  });
+  const space = await watch.space([]);
+  expect(space.volumes).toHaveLength(1);
+  expect(space.volumes[0]?.freeBytes).toBe(214_748_364_800);
+  const processes = { processes: [], owners: new Map<number, string>() };
+  const [volume] = watch.observe(space, [], 0, 1, processes).volumes;
+  expect(volume?.freeBytes).toBe(214_748_364_800);
+  expect(volume?.state).not.toBe("low");
+});
+
 it("retains five minutes of rates and its cleanup selector across two roots on one filesystem", async () => {
   // INF-7973: history belongs to the filesystem; cleanup approval belongs to the original root.
   const root = scratchDir("infinitary-disk-root-switch-");

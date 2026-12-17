@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "journey-disk-free-stand-in",
+      "reason": "Journeys stand in every disk's free space so a nearly full test computer's Disk low line no longer splits the download lines they count; a packaged app reads none of it, so nothing a person sees changes."
+    }
+  ]
+}
