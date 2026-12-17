@@ -383,7 +383,16 @@ private fun CardRow(
         val index = up?.let(ids::indexOf) ?: -1
         if (index >= 0 && index != pager.currentPage) { pager.requestScrollToPage(index); departing = true }
     }
-    SideEffect { before.ids = ids; before.shown = stage.getOrNull(pager.currentPage)?.id; before.alone = alone }
+    // The card shown is the one on the page the pager last measured as its current page, found by its key. The pager moves
+    // its current page to its card's new place only at its next measure, so the composition that first has a changed row
+    // reads the old place, where another card or none now stands; had it recorded that, a row replaced before the next
+    // composition would lose the card shown, and its first new card would not come up. A departure's own turn names the
+    // card coming up, which the pager has not measured yet.
+    SideEffect {
+        val measured = pager.layoutInfo.visiblePagesInfo.firstOrNull { it.index == pager.currentPage }?.key
+        val held = stage.firstOrNull { !departing && pageKey(it) == measured }
+        before.ids = ids; before.shown = (held ?: stage.getOrNull(pager.currentPage))?.id; before.alone = alone
+    }
     val current = stage.getOrNull(pager.currentPage)
     fun showNew() {
         val press = walk.press(stage, current, isNew) ?: return
