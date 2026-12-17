@@ -343,6 +343,13 @@ export const secretsViewSchema = z.strictObject({
    */
   setup: z.enum(["no-keyring", "no-store"]).optional(),
   /**
+   * That a protected write whose outcome is unknown stopped Secrets until
+   * Infinitary restarts (docs/secrets.md, "Protected rules"): unlocking
+   * cannot bring it back, so Settings names only the restart. Absent
+   * otherwise, or from an older home.
+   */
+  restart: z.literal(true).optional(),
+  /**
    * Whether Unlock and Set up keyring here take the keyring password typed
    * in a window on another computer (docs/secrets.md, "From a window on
    * another computer"): a Linux store that is GNOME Keyring, while storage
@@ -1154,6 +1161,17 @@ export function secretsListed(names: readonly string[]): string {
   if (names.length === 1) return `the ${names[0]} secret`;
   const last = names.at(-1);
   return `the ${names.slice(0, -1).join(", ")} and ${last} secrets`;
+}
+
+/**
+ * What Settings says once a protected write whose outcome is unknown stopped
+ * Secrets (`restart` on the view): only restarting Infinitary, on the first
+ * mate's computer named as `there` when the window is on another one.
+ */
+export function secretsRestartWords(there: string | null): string {
+  return there === null
+    ? m.settingsSecretsRestartToUse()
+    : m.settingsSecretsRestartToUseThere({ mac: there });
 }
 
 /**

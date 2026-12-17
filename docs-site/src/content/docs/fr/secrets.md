@@ -27,7 +27,7 @@ source:
   "#when-your-computer-cannot-confirm-you":
     "12f606c592455d0d"
   "#when-secrets-cannot-open":
-    "8afb7d7f8c1f1271"
+    "025f8851bf317a6a"
   "#signed-in-sites":
     "3555cb855578838e"
   "#when-your-first-mate-moves":
@@ -252,6 +252,9 @@ Pour configurer un appareil qui approuve, utilisez un Mac, un PC Windows ou un o
 
 Si le stockage de secrets de votre ordinateur est verrouillé, Secrets affiche **Stockage verrouillé**, avec **Déverrouiller ou revérifier**.
 Les demandes attendent jusqu’à son ouverture.
+
+Si Secrets n’a pas pu confirmer qu’un enregistrement a été gardé, il s’arrête jusqu’à ce que vous redémarriez Infinitary : les Réglages vous demandent de redémarrer et ne proposent pas **Déverrouiller ou revérifier**, car déverrouiller ne le rétablit pas.
+Après le redémarrage, Secrets garde l’enregistrement seulement si votre stockage de secrets l’a accepté.
 
 Sous Linux, si le stockage des secrets n'a pas encore de trousseau, Secrets affiche **Aucun trousseau**, avec **Configurer le trousseau** : votre système demande, sur l'ordinateur Linux lui-même, le mot de passe du nouveau trousseau ; choisissez votre mot de passe de session pour que le trousseau s'ouvre à chaque connexion.
 Si aucun stockage des secrets n'est lancé, Secrets affiche **Aucun stockage des secrets** : installez GNOME Keyring, ou activez le stockage des secrets dans KWallet ou KeePassXC, puis appuyez sur **Vérifier à nouveau**.

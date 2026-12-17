@@ -2122,6 +2122,8 @@
   "settingsSecretsRemovalMacBusy": "This removal did not start. Finish the open Secrets question on {mac}, then try again.",
   "settingsSecretsRemovalOnMac": "Open Settings → Secrets on {mac} to confirm this removal.",
   "settingsSecretsRemovalStartsHere": "Start a removal from its row here, then confirm it in Settings → Secrets on {mac}.",
+  "settingsSecretsRestartToUse": "Secrets stopped because it could not confirm a save. Restart Infinitary to use your secrets again.",
+  "settingsSecretsRestartToUseThere": "Secrets stopped because it could not confirm a save. Restart Infinitary on {mac} to use your secrets again.",
   "settingsSecretsRestoreNote": "Restoring replaces stored values and clears saved decisions, phone approvals and temporary access. History stays, and it never allows a use.",
   "settingsSecretsRowOfferSays": "Copy value on its row puts the value on the clipboard of the computer where your first mate lives, once that computer confirms it is you, and clears it {seconds} seconds later. What you do there stays yours.",
   "settingsSecretsRowOfferTitle": "Open {secret} in Secrets",

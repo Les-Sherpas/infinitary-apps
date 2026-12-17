@@ -7779,6 +7779,8 @@
     <string name="settingsSecretsRemovalMacBusy">To usunięcie się nie rozpoczęło. Dokończ otwarte pytanie Sekretów na komputerze %1$s, a potem spróbuj ponownie.</string>
     <string name="settingsSecretsRemovalOnMac">Otwórz Ustawienia → Sekrety na komputerze %1$s, aby potwierdzić to usunięcie.</string>
     <string name="settingsSecretsRemovalStartsHere">Rozpocznij usuwanie tutaj, w wierszu sekretu, a potem potwierdź je w sekcji Ustawienia → Sekrety na komputerze %1$s.</string>
+    <string name="settingsSecretsRestartToUse">Sekrety zatrzymały się, bo nie mogły potwierdzić zapisu. Uruchom ponownie Infinitary, aby znów korzystać ze swoich sekretów.</string>
+    <string name="settingsSecretsRestartToUseThere">Sekrety zatrzymały się, bo nie mogły potwierdzić zapisu. Uruchom ponownie Infinitary na komputerze %1$s, aby znów korzystać ze swoich sekretów.</string>
     <string name="settingsSecretsRestoreNote">Przywrócenie zastępuje przechowywane wartości i czyści zapisane decyzje, zatwierdzenia z telefonu oraz dostęp tymczasowy. Historia zostaje, a ona nigdy nie zezwala na użycie.</string>
     <string name="settingsSecretsRowOfferSays">„Kopiuj wartość” w wierszu sekretu umieszcza wartość w schowku komputera, na którym działa twój pierwszy oficer, gdy tylko ten komputer potwierdzi, że to ty, i czyści schowek %1$s s później. To, co tam zrobisz, zależy od ciebie.</string>
     <string name="settingsSecretsRowOfferTitle">Otwórz sekret %1$s w Sekretach</string>

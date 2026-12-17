@@ -195694,6 +195694,73 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Start a removal from its row here, then confirm it in Settings → Secrets on ${mac}.`;
   }
+  function settingsSecretsRestartToUse() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `توقفت الأسرار لأنها لم تتمكن من تأكيد عملية حفظ. أعد تشغيل Infinitary لتستخدم أسرارك من جديد.`;
+      case "de":
+        return `Geheimnisse wurde angehalten, weil ein Speichern nicht bestätigt werden konnte. Starte Infinitary neu, um deine Geheimnisse wieder zu nutzen.`;
+      case "es":
+        return `Secretos se detuvo porque no pudo confirmar un guardado. Reinicia Infinitary para volver a usar tus secretos.`;
+      case "fr":
+        return `Secrets s’est arrêté, car il n’a pas pu confirmer un enregistrement. Redémarrez Infinitary pour utiliser de nouveau vos secrets.`;
+      case "ja":
+        return `保存を確認できなかったため、シークレットは停止しました。シークレットをもう一度使うには、Infinitary を再起動してください。`;
+      case "ko":
+        return `저장을 확인하지 못해 비밀 정보가 멈췄어요. 비밀 정보를 다시 쓰려면 Infinitary를 다시 시작하세요.`;
+      case "pl":
+        return `Sekrety zatrzymały się, bo nie mogły potwierdzić zapisu. Uruchom ponownie Infinitary, aby znów korzystać ze swoich sekretów.`;
+      case "pt-BR":
+        return `Segredos parou porque não conseguiu confirmar um salvamento. Reinicie o Infinitary para usar seus segredos de novo.`;
+      case "ru":
+        return `Секреты остановились, потому что не смогли подтвердить сохранение. Перезапустите Infinitary, чтобы снова пользоваться секретами.`;
+      case "vi":
+        return `Mục Bí mật đã dừng vì không xác nhận được một lần lưu. Hãy khởi động lại Infinitary để dùng lại các bí mật của bạn.`;
+      case "zh-Hans":
+        return `机密无法确认一次保存，因此已停止。重启 Infinitary 即可再次使用你的机密。`;
+      case "zh-Hant":
+        return `機密無法確認一次儲存，因此已停止。重新啟動 Infinitary 即可再次使用你的機密。`;
+      case "en-XA":
+        return `[Šéçŕéţš šţöþþéð ƀéçáûšé îţ çöûļð ñöţ çöñƒîŕɱ á šáṽé. Ŕéšţáŕţ Îñƒîñîţáŕý ţö ûšé ýöûŕ šéçŕéţš áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Secrets stopped because it could not confirm a save. Restart Infinitary to use your secrets again.‬`;
+    }
+    return `Secrets stopped because it could not confirm a save. Restart Infinitary to use your secrets again.`;
+  }
+  function settingsSecretsRestartToUseThere(input2) {
+    const mac = input2.mac;
+    switch (currentLanguage()) {
+      case "ar":
+        return `توقفت الأسرار لأنها لم تتمكن من تأكيد عملية حفظ. أعد تشغيل Infinitary على ${mac} لتستخدم أسرارك من جديد.`;
+      case "de":
+        return `Geheimnisse wurde angehalten, weil ein Speichern nicht bestätigt werden konnte. Starte Infinitary auf ${mac} neu, um deine Geheimnisse wieder zu nutzen.`;
+      case "es":
+        return `Secretos se detuvo porque no pudo confirmar un guardado. Reinicia Infinitary en ${mac} para volver a usar tus secretos.`;
+      case "fr":
+        return `Secrets s’est arrêté, car il n’a pas pu confirmer un enregistrement. Redémarrez Infinitary sur ${mac} pour utiliser de nouveau vos secrets.`;
+      case "ja":
+        return `保存を確認できなかったため、シークレットは停止しました。シークレットをもう一度使うには、${mac} で Infinitary を再起動してください。`;
+      case "ko":
+        return `저장을 확인하지 못해 비밀 정보가 멈췄어요. 비밀 정보를 다시 쓰려면 ${mac}에서 Infinitary를 다시 시작하세요.`;
+      case "pl":
+        return `Sekrety zatrzymały się, bo nie mogły potwierdzić zapisu. Uruchom ponownie Infinitary na komputerze ${mac}, aby znów korzystać ze swoich sekretów.`;
+      case "pt-BR":
+        return `Segredos parou porque não conseguiu confirmar um salvamento. Reinicie o Infinitary em ${mac} para usar seus segredos de novo.`;
+      case "ru":
+        return `Секреты остановились, потому что не смогли подтвердить сохранение. Перезапустите Infinitary на компьютере ${mac}, чтобы снова пользоваться секретами.`;
+      case "vi":
+        return `Mục Bí mật đã dừng vì không xác nhận được một lần lưu. Hãy khởi động lại Infinitary trên ${mac} để dùng lại các bí mật của bạn.`;
+      case "zh-Hans":
+        return `机密无法确认一次保存，因此已停止。在 ${mac} 上重启 Infinitary 即可再次使用你的机密。`;
+      case "zh-Hant":
+        return `機密無法確認一次儲存，因此已停止。在 ${mac} 上重新啟動 Infinitary 即可再次使用你的機密。`;
+      case "en-XA":
+        return `[Šéçŕéţš šţöþþéð ƀéçáûšé îţ çöûļð ñöţ çöñƒîŕɱ á šáṽé. Ŕéšţáŕţ Îñƒîñîţáŕý öñ ${mac} ţö ûšé ýöûŕ šéçŕéţš áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Secrets stopped because it could not confirm a save. Restart Infinitary on ‬${mac}‮ to use your secrets again.‬`;
+    }
+    return `Secrets stopped because it could not confirm a save. Restart Infinitary on ${mac} to use your secrets again.`;
+  }
   function settingsSecretsRestoreNote() {
     switch (currentLanguage()) {
       case "ar":
@@ -247330,6 +247397,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsSecretsRemovalMacBusy,
     settingsSecretsRemovalOnMac,
     settingsSecretsRemovalStartsHere,
+    settingsSecretsRestartToUse,
+    settingsSecretsRestartToUseThere,
     settingsSecretsRestoreNote,
     settingsSecretsRowOfferSays,
     settingsSecretsRowOfferTitle,
@@ -253868,6 +253937,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsSecretsRemovalMacBusy": ["mac"],
     "settingsSecretsRemovalOnMac": ["mac"],
     "settingsSecretsRemovalStartsHere": ["mac"],
+    "settingsSecretsRestartToUse": [],
+    "settingsSecretsRestartToUseThere": ["mac"],
     "settingsSecretsRestoreNote": [],
     "settingsSecretsRowOfferSays": ["seconds"],
     "settingsSecretsRowOfferTitle": ["secret"],

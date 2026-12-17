@@ -33,6 +33,7 @@ import {
   secretProgramName,
   secretsCrewOff,
   secretsNamedWords,
+  secretsRestartWords,
 } from "@shared/secrets";
 import type {
   PlacedSecretAskAnswer,
@@ -640,6 +641,7 @@ export class SecretsSettings {
       ...(desktop ? { desktop } : {}),
       ...(noPassword ? { noPassword: true as const } : {}),
       ...(setup ? { setup } : {}),
+      ...(owner.protected.needsRestart() ? { restart: true as const } : {}),
       ...((await keyringPasswordHere(this.options.keyringPassword, availability, setup))
         ? { keyringPassword: true }
         : {}),
@@ -863,6 +865,11 @@ export class SecretsSettings {
         break;
       case "unlock": {
         const there = this.options.homeName?.() ?? HOME.the;
+        // No store prompt reconciles a write whose outcome is unknown; only the next start does.
+        if (owner.protected.needsRestart()) {
+          this.message = secretsRestartWords(remote ? there : null);
+          break;
+        }
         if (action.password) {
           this.message = await openWithKeyringPassword(
             this.options.keyringPassword,

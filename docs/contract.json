@@ -125926,6 +125926,10 @@
               "no-store"
             ]
           },
+          "restart": {
+            "type": "boolean",
+            "const": true
+          },
           "keyringPassword": {
             "type": "boolean"
           },
@@ -126791,6 +126795,10 @@
               "no-keyring",
               "no-store"
             ]
+          },
+          "restart": {
+            "type": "boolean",
+            "const": true
           },
           "keyringPassword": {
             "type": "boolean"
@@ -128139,6 +128147,10 @@
               "no-keyring",
               "no-store"
             ]
+          },
+          "restart": {
+            "type": "boolean",
+            "const": true
           },
           "keyringPassword": {
             "type": "boolean"

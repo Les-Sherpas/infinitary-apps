@@ -7059,6 +7059,8 @@
     <string name="settingsSecretsRemovalMacBusy">移除未開始。請先回答 %1$s 上機密中開啟的問題，再試一次。</string>
     <string name="settingsSecretsRemovalOnMac">請在 %1$s 上開啟設定 → 機密，確認移除。</string>
     <string name="settingsSecretsRemovalStartsHere">在此處的對應列發起移除，再到 %1$s 上的「設定 → 機密」確認。</string>
+    <string name="settingsSecretsRestartToUse">機密無法確認一次儲存，因此已停止。重新啟動 Infinitary 即可再次使用你的機密。</string>
+    <string name="settingsSecretsRestartToUseThere">機密無法確認一次儲存，因此已停止。在 %1$s 上重新啟動 Infinitary 即可再次使用你的機密。</string>
     <string name="settingsSecretsRestoreNote">還原會取代儲存的值，並清除已儲存的決定、手機核准和暫時存取權。歷史紀錄會保留，但它絕不會允許任何使用。</string>
     <string name="settingsSecretsRowOfferSays">在其所在列按「複製值」，你的大副所在的電腦確認是你本人後，會把值放到那台電腦的剪貼簿上，並在 %1$s 秒後清除。你在那裡做的事仍由你自己決定。</string>
     <string name="settingsSecretsRowOfferTitle">在機密中開啟 %1$s</string>

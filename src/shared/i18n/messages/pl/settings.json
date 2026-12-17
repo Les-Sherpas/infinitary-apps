@@ -2214,6 +2214,8 @@
   "settingsSecretsRemovalMacBusy": "To usunięcie się nie rozpoczęło. Dokończ otwarte pytanie Sekretów na komputerze {mac}, a potem spróbuj ponownie.",
   "settingsSecretsRemovalOnMac": "Otwórz Ustawienia → Sekrety na komputerze {mac}, aby potwierdzić to usunięcie.",
   "settingsSecretsRemovalStartsHere": "Rozpocznij usuwanie tutaj, w wierszu sekretu, a potem potwierdź je w sekcji Ustawienia → Sekrety na komputerze {mac}.",
+  "settingsSecretsRestartToUse": "Sekrety zatrzymały się, bo nie mogły potwierdzić zapisu. Uruchom ponownie Infinitary, aby znów korzystać ze swoich sekretów.",
+  "settingsSecretsRestartToUseThere": "Sekrety zatrzymały się, bo nie mogły potwierdzić zapisu. Uruchom ponownie Infinitary na komputerze {mac}, aby znów korzystać ze swoich sekretów.",
   "settingsSecretsRestoreNote": "Przywrócenie zastępuje przechowywane wartości i czyści zapisane decyzje, zatwierdzenia z telefonu oraz dostęp tymczasowy. Historia zostaje, a ona nigdy nie zezwala na użycie.",
   "settingsSecretsRowOfferSays": "„Kopiuj wartość” w wierszu sekretu umieszcza wartość w schowku komputera, na którym działa twój pierwszy oficer, gdy tylko ten komputer potwierdzi, że to ty, i czyści schowek {seconds} s później. To, co tam zrobisz, zależy od ciebie.",
   "settingsSecretsRowOfferTitle": "Otwórz sekret {secret} w Sekretach",

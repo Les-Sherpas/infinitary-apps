@@ -211,6 +211,7 @@ Its check is keyed by the root, and its head (revision and digest) lives in cust
 A refused record makes the rules `tampered`, and every use answers unavailable until the captain restores a recovery backup or starts over ("Starting over"), each under fresh authentication.
 Saving needs a fresh local confirmation of that exact revision; it writes the next record, moves the head in custody, then renames, so an interruption leaves one record that matches the head.
 A rejected native write keeps its pending record and retires the live owner; reopening reconciles a matching head without repeating the write.
+Since no unlock reconciles that write, the owner says so (`needsRestart`), the Secrets view carries `restart`, and Settings names only restarting Infinitary, with no Unlock or check again; an Unlock sent anyway, such as from an older window, opens no prompt and answers with the same words.
 An old or absent head beside a pending record remains unavailable while the process that attempted its native write is still running, even after reopening the owner.
 A fresh process first reads custody: a matching pending head finishes the save, a readable old head keeps the last committed authority and discards the unconfirmed candidate, and an absent first head discards that candidate and initializes empty authority.
 Locked or unreadable custody discards nothing.

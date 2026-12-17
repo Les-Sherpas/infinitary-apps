@@ -27,6 +27,7 @@ import {
   secretEntryInputSchema,
   secretsCrewOff,
   secretsRecoveryCannotConfirm,
+  secretsRestartWords,
 } from "@shared/secrets";
 import {
   type FormEvent,
@@ -423,7 +424,7 @@ function SecretsPage() {
         <p role="status">{m.settingsSecretsReading()}</p>
       ) : (
         <>
-          {/* While storage is locked or unavailable, every message sits inside the notice under Unlock instead. */}
+          {/* While storage is locked or unavailable, every message sits inside the storage notice instead. */}
           {message && (canWrite || recoveryNeeded) && <p role="status">{message}</p>}
           {view.question?.handedOff && view.signedRemovalsHere && (
             <SecretQuestion question={view.question} answering={busy} onAnswer={answer} />
@@ -463,6 +464,17 @@ function SecretsPage() {
               <p className="fm-secrets-muted fm-secrets-consequence">
                 {SECRETS_RECOVERY_WORDS.startOverNote}
               </p>
+            </div>
+          ) : view.restart ? (
+            // Only Infinitary's next start reconciles the write that stopped Secrets, so no Unlock is offered.
+            <div className="fm-secrets-notice" data-secrets-restart="">
+              <p>{secretsRestartWords(there)}</p>
+              {/* Unlock sent from an older window answers with these same words. */}
+              {view.message && view.message !== secretsRestartWords(there) && (
+                <p role="status" className="fm-secrets-locked-said">
+                  {view.message}
+                </p>
+              )}
             </div>
           ) : (
             !canWrite &&
