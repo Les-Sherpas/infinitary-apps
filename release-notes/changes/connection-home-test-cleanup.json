@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "connection-home-test-cleanup",
+      "reason": "Test-only: the connection test helper and the GitHub stand-in server now close what each test opened when that test ends, in every file, so a later file's home heartbeats no longer outlive their test in a shared unit worker and land a timer on another test's fake clock, and its stand-in servers no longer stay listening."
+    }
+  ]
+}

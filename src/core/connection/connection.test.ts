@@ -15,8 +15,8 @@ import {
   ANOTHER_USER,
   answersAt,
   changed,
+  closeWhenTestEnds,
   home,
-  open,
   postPair,
 } from "../../../tests/helpers/connectionHome";
 import { pausedDevice } from "../../../tests/helpers/pausedDevice";
@@ -450,7 +450,7 @@ describe("the home's connection", () => {
       devices: seam,
       port: at.port,
     });
-    open.push(connection);
+    closeWhenTestEnds(connection);
     await connection.settled();
     await expect(connectClient(gone)).rejects.toThrow("refused: 401");
     await expect(connectClient(kept)).resolves.toMatchObject({ welcome: { catchUp: "reload" } });

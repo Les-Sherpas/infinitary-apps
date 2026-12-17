@@ -1,13 +1,13 @@
-import { createServer, type IncomingMessage, type Server } from "node:http";
+import { createServer, type IncomingMessage } from "node:http";
 import type { AddressInfo } from "node:net";
 import type { ForgeLocation } from "@core/forge";
 import { GitHubForge } from "@core/forge/providers/github/githubForge";
-import { afterEach } from "vitest";
+import { onTestFinished } from "vitest";
 
 /**
  * GitHub's API as a local server a test scripts by route, for the REST forge
  * (`GitHubForge`): real HTTP and real headers, with every request kept as
- * the server saw it. One server per test, closed when the test ends.
+ * the server saw it. Each server closes when the test that opened it ends.
  */
 
 export type Seen = {
@@ -22,13 +22,6 @@ export type Route = (seen: Seen) => {
   headers?: Record<string, string>;
 };
 
-let server: Server | undefined;
-
-afterEach(async () => {
-  await new Promise<void>((resolve) => (server ? server.close(() => resolve()) : resolve()));
-  server = undefined;
-});
-
 /**
  * A forge of `octo/meter` asking the server that answers `routes`, keyed
  * `METHOD /path`; a route it lacks answers 404 as GitHub does. `sleeps`
@@ -41,7 +34,7 @@ export async function stub(
   project?: Pick<ForgeLocation, "owner" | "name" | "source">,
 ) {
   const seen: Seen[] = [];
-  server = createServer((req, res) => {
+  const server = createServer((req, res) => {
     let raw = "";
     req.on("data", (chunk) => {
       raw += chunk;
@@ -64,9 +57,13 @@ export async function stub(
       res.end(answer.json === undefined ? "" : JSON.stringify(answer.json));
     });
   });
-  const listening = server;
-  await new Promise<void>((resolve) => listening.listen(0, "127.0.0.1", () => resolve()));
-  const { port } = listening.address() as AddressInfo;
+  // Closed by its own test, never by a hook added as this module loads: the
+  // unit project's workers share one module cache across files
+  // (`isolate: false`), so that hook would run only in the first file to load
+  // this helper, and a later file's servers would stay listening.
+  onTestFinished(() => new Promise<void>((resolve) => server.close(() => resolve())));
+  await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", () => resolve()));
+  const { port } = server.address() as AddressInfo;
   const base = `http://127.0.0.1:${port}`;
   const forge = new GitHubForge(
     {
