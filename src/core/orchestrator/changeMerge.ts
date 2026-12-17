@@ -40,6 +40,7 @@ import { wayToSend } from "../forge/mergeWays";
 import { currentChange, storyNumberOf } from "../storage/changeProjection";
 import type { QueueApprovalRemoval, TaskRecord } from "../storage/taskRecords";
 import { batchPlaceAttempt, heldInLine } from "./batchPlaceAttempt";
+import { branchCheckTarget } from "./branchCheckException";
 import type { ChangeChecks } from "./changeChecks";
 import {
   type ChangeContext,
@@ -683,16 +684,17 @@ export class ChangeMerge {
     const unpushed = await this.unpushedPast(taskId, guard.head, guard);
     if (unpushed) return unpushed;
     const unfinished = reading?.overall === "red" || reading?.overall === "pending";
+    const task = this.options.tasks.get(taskId);
     const passed =
       unfinished &&
       status.recorded &&
       checked !== undefined &&
       overridePasses(
-        this.options.tasks.get(taskId)?.delivery,
+        task?.delivery,
         "checks",
         checked.change.headSha,
         checked.change.number === undefined
-          ? undefined
+          ? branchCheckTarget(task, repo, checked.change.headSha, checked.change.branch)
           : (checked.forge.url(checked.change) ?? null),
       );
     if (!checked || (!passed && (!status.recorded || reading?.overall !== "green"))) {

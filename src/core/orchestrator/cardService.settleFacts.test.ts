@@ -45,7 +45,7 @@ describe("a merge card's facts", () => {
       `${SETTLE_FACTS_OPEN}<span>${tasks.get("t1")?.delivery?.ci ?? "pending"}</span></div>`;
     const cards = make(facts, undefined, {
       mergeLabel: () => label,
-      mergeAnyway: () => anyway,
+      mergeAnyway: () => (anyway ? MERGE_ANYWAY_ACTION : undefined),
     });
     const id = cards.emitCrewmateCard("t1", completion, "Fix the meter", "model");
     cards.closeOut({ kind: "crewmate", taskId: "t1" }, "report");
