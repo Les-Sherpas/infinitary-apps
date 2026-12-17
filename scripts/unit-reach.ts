@@ -42,6 +42,7 @@ export function directUnitReach(
   changed: readonly string[],
   files: readonly string[],
   root: string,
+  lockfilePatch = "",
 ): string[] {
   if (changed.length === 0) return [];
   const changedSet = new Set(changed);
@@ -50,7 +51,7 @@ export function directUnitReach(
     CONTRACT_DEPENDENCIES.some(
       ({ owns, readers, includeTests }) =>
         readers.includes(file) &&
-        (includeTests ? changed : [...subjects]).some((path) => owns(path, root)),
+        (includeTests ? changed : [...subjects]).some((path) => owns(path, root, lockfilePatch)),
     );
   if (subjects.size === 0) {
     return files.filter((file) => !changedSet.has(file) && matchesContract(file)).sort();
