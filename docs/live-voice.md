@@ -50,13 +50,13 @@ A pick is kept only after two things:
 ### The Gemini key
 
 The key is a Secrets entry of its own (consumer `live-voice`, `docs/secrets.md`), added through a write-only dialog; nothing reads it back.
-Secrets applies it to two requests to Google alone: the live model list, and a one-session token (`auth_tokens`) for each call and test call, which opens within two minutes and holds for at most thirty.
+Secrets applies it to two requests to Google alone: the live model list, and a one-session token (`auth_tokens`) for each session of a call or test call, which opens within two minutes and holds for at most thirty; a quiet call takes a fresh one each time it opens a session ("A quiet call").
 The session itself carries only that token, so the key never reaches the call or its address.
 
 ### How long a Gemini call lasts
 
 Google ends an audio session opened without context window compression at fifteen minutes, so each session opens with compression's sliding window (`openGeminiVoice`, `src/core/call/voiceSession.ts`): as its context fills, Google drops the oldest turns and the session goes on.
-A call still ends when its connection does, after about ten minutes on earlier Live models and about sixty on the newest, or when its token's thirty minutes run out, after which Google refuses what the call sends; nothing moves a call to a new connection.
+A session still ends when its connection does, after about ten minutes on earlier Live models and about sixty on the newest, or when its token's thirty minutes run out, after which Google refuses what the call sends; the call moves to a new session at Google's `goAway` notice and before the token runs out ("A quiet call").
 
 ### OpenAI
 
@@ -195,6 +195,47 @@ The window captures with Chromium's echo cancellation, noise suppression and gai
 Audio is only ever in memory: nothing writes it to disk (D-13).
 The main process allows the window's microphone during a call even with dictation off (`src/main/callsHere.ts`).
 
+### A quiet call
+
+Providers bill a session for the time it is open or the audio it is sent, silence included, so a call closes its session while nobody speaks and opens a new one when someone does (`openQuietVoice`, `src/core/call/quietSession.ts`).
+The call itself stays on: the person sees no change, and only the provider's session comes and goes.
+
+- **The detector.**
+  Silero VAD (`resources/silero-vad/`, MIT, shipped beside the app as `silero-vad/`) runs on ONNX Runtime on the first mate's computer and reads each piece of the person's audio (`SpeechDetector`, `src/core/call/speechDetector.ts`).
+  Speech starts at two windows of 32 ms in a row at 0.5 or more, since a fresh detector can read room noise that high once, and goes on while windows stay at 0.35 or more.
+  A computer that cannot load the model keeps every call's session open, as before: an Intel Mac, whose package carries only the Apple silicon build of ONNX Runtime (`docs/architecture.md` §8), is one.
+- **Closing.**
+  After `QUIET_MS` (30 s) with neither the person nor the voice speaking, the session closes, even while work runs.
+  Each provider keeps its own turn detection while a session is open.
+- **Reopening.**
+  While closed, the last `HOLD_MS` (0.5 s) of audio is held, which includes the start of the first word.
+  On speech a new session opens with the conversation carried over; the held audio, then everything said while it opens, goes to it in order through `OneStream`.
+  A first mate result or a typed message that arrives while closed opens the session first and is then spoken.
+  A session that cannot reopen ends the call with the failed line.
+- **The card in front** rides each new session's instructions, and mute works as before: muted audio is silence, which opens nothing.
+
+How each voice carries the conversation over, and when a long call moves to a new session (`voiceLimits`, `src/core/call/liveVoiceModels.ts`):
+
+| Voice | Carried over by | Moves before |
+| --- | --- | --- |
+| Grok Voice at xAI | `conversation_id` on the new address, with `resumption` on; past `resumeMs` (25 minutes closed, since xAI drops a conversation after 30 quiet ones) the recent turns are retold | 120 minutes |
+| Grok Voice through OpenRouter | Recent turns retold in the instructions; OpenRouter passes no resumption on | 30 minutes |
+| Gemini | The newest resumable `sessionResumption` handle, with a fresh one-session token; a refused or expired handle (past 50 minutes) is retold instead | the token's 30 minutes (`TOKEN_LIFE_MS`), and at each `goAway` |
+| GPT-Realtime | Recent turns as conversation items | 60 minutes |
+| GPT-Live | Recent turns as the `session.start` input, ending on the voice's turn | no limit named |
+| Nova Sonic | Recent turns after the system prompt | its own eight-minute move (above) |
+
+Retold turns are the newest 8 KB (`RETOLD_BYTES`), told as what was said so far, never as a reconnect.
+A voice moves in a quiet moment once `MOVE_LOOK_MS` (5 minutes) or less is left, and at `MOVE_BY_MS` (1 minute) whatever is being said, so a call that never goes quiet still moves in time.
+A provider keeps a turn only once it takes it: a realtime voice says so with `input_audio_buffer.committed`, and a turn followed by `TAKE_MS` (5 seconds) of quiet or by the voice's answer counts as taken for any voice.
+A quiet moment moves only once the turn was taken and the voice answered it, or `TAKE_MS` passed, so only an answer slower than that or a forced move can be cut off.
+A move before the turn is taken, at `MOVE_BY_MS` or a provider's notice that it will end the session, sends the new session the whole turn so far, from half a second before its first word, up to a minute of it.
+The old session closes before the new one opens, since Gemini refuses a handle a live session still holds.
+A result for a request the old session made is told to the new one in words (`tellEarlier`).
+`src/core/call/quietSession.test.ts` checks over every order of up to five events from speech, sound, a quiet moment, quiet, the provider taking the turn, the voice answering, openings, a provider's notice that it will end the session and results, with a time limit that forces moves, that the session taking a turn was sent every piece of it once and in order, that no later session gets a piece an earlier one took, that a session that took a turn stays open until its voice answers unless the take stretch passes or its limit, its end notice or a quiet stretch closes it (the check sets the take stretch out of reach), that each result reaches one session, and that nothing reaches a closed session.
+
+What it saves differs by voice: Grok Voice, Gemini, OpenRouter and GPT-Live bill an open session's time or its silent audio, so a quiet call stops costing; GPT-Realtime already bills no silence, so it saves little there, and Amazon does not say how Nova Sonic bills silence.
+
 ## The record and usage
 
 The person's spoken words reach the record as the messages the first mate answers, marked spoken; the first mate's replies are its own replies.
@@ -209,6 +250,7 @@ On the Live protocol it speaks only once audio reaches it, and answers that audi
 `NovaVoiceStandIn` (`src/core/call/novaVoiceStandIn.ts`) answers Nova's stream in AWS's own wire format, so the shipped AWS client signs and reads it.
 `GeminiVoiceStandIn` (`src/core/call/geminiVoiceStandIn.ts`) accepts a Gemini Live session and ends one opened without compression at Google's session length, which a test shortens.
 `INFINITARY_LIVE_VOICE_GROK_URL`, `INFINITARY_LIVE_VOICE_GEMINI_URL`, `INFINITARY_LIVE_VOICE_OPENAI_URL` and `INFINITARY_LIVE_VOICE_OPENROUTER_URL` (`src/core/standIns.ts`) point a development run or a journey at a stand-in, and `INFINITARY_BEDROCK_TEST_URL` points Nova's stream at one; the hermetic launcher points the first four at a closed port, so no call in a journey reaches a provider.
+`INFINITARY_LIVE_VOICE_QUIET_MS` sets how long a call stays quiet before its session closes, which the launcher pins to an hour so no quiet close lands between a journey's steps; the stand-in says a note of an earlier request's result without asking for work.
 The turns of the Grok sign-in a call journey seeds stay on this computer too (`INFINITARY_PROVIDER_ORIGIN`, `docs/e2e-contracts.md`).
 A stand-in proves what the app sends and does, never what a real voice model says.
 

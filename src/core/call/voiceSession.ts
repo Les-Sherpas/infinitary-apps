@@ -1,5 +1,10 @@
 import { WebSocket } from "ws";
-import { cardChangedNote, cardInstructions } from "../prompts/liveVoiceCall";
+import {
+  cardChangedNote,
+  cardInstructions,
+  earlierResultNote,
+  retoldInstructions,
+} from "../prompts/liveVoiceCall";
 
 /**
  * One live voice model's realtime session (docs/live-voice.md): it hears the
@@ -25,7 +30,40 @@ export type VoiceEvents = {
   usage(usage: VoiceUsage): void;
   /** The provider ended the session, or it failed. */
   closed(how: "provider-closed" | "failed", detail?: string): void;
+  /** The provider's handle on the conversation so far, which a new session can resume from. */
+  resumable?(handle: string): void;
+  /** The provider will end the session soon, as Gemini's GoAway says. */
+  ending?(): void;
+  /** The provider took the captain's turn into the conversation, as a realtime commit says. */
+  taken?(): void;
 };
+
+/** One side's words on the call, as a new session is told them. */
+export type Said = { role: "USER" | "ASSISTANT"; text: string };
+
+/**
+ * What a session opened partway through a call starts from (docs/live-voice.md,
+ * "A quiet call"): the provider's own handle on the conversation while it
+ * still holds one, otherwise what was said, told again; and the card in front.
+ */
+export type Carry = { resume?: string; said: readonly Said[]; card?: string };
+
+/** The conversation as a new session takes it: each side in turn, the person's words first, the newest that fit. */
+export function recentTurns(said: readonly Said[], limit: number): Said[] {
+  const turns: Said[] = [];
+  let bytes = 0;
+  for (const { role, text } of said.toReversed()) {
+    bytes += Buffer.byteLength(text) + 1;
+    if (bytes > limit) break;
+    const first = turns[0];
+    if (first?.role === role) first.text = `${text} ${first.text}`;
+    else turns.unshift({ role, text });
+  }
+  return turns[0]?.role === "ASSISTANT" ? turns.slice(1) : turns;
+}
+
+/** The most of the conversation a new session's instructions retell. */
+export const RETOLD_BYTES = 8_000;
 
 /** `reasoning` is thinking tokens, already included in `output`, as the usage record keeps them. */
 export type VoiceUsage = { input?: number; output?: number; reasoning?: number };
@@ -37,9 +75,10 @@ export type VoiceSession = {
   setCard(note: string | undefined): void;
   /** A work request's result; `speak` false adds it without a reply of its own. */
   sendResult(id: string, result: string, speak: boolean): void;
-  /** Typed words in place of speech, which the test call sends. */
   /** Typed words, which the voice answers. GPT-Live takes none once it runs (`VoiceSetup.typed`). */
   sendText?(text: string): void;
+  /** A result for a request an earlier session of the call asked, told in words. */
+  tellEarlier(request: string, result: string, speak: boolean): void;
   close(): void;
 };
 
@@ -150,6 +189,12 @@ export type RealtimeDialect = {
   inputRate: typeof VOICE_INPUT_RATE | 24_000;
   first(tool: Record<string, unknown>): Record<string, unknown>;
   later(tool: Record<string, unknown>): Record<string, unknown>;
+  /**
+   * How a new session is told what was said when it resumes nothing: as
+   * conversation items, or in its instructions for a voice that reads no
+   * item as context, as Grok does.
+   */
+  retell: "items" | "instructions";
 };
 
 /** The rate the window captures speech at, 16-bit mono. */
@@ -165,11 +210,22 @@ const grokSession = (tool: Record<string, unknown>) => ({
   tools: [tool],
 });
 
-/** Grok Voice, at xAI and through OpenRouter. */
+/** Grok Voice through OpenRouter, which passes no resumption on to xAI. */
 export const GROK_REALTIME: RealtimeDialect = {
   inputRate: VOICE_INPUT_RATE,
   first: grokSession,
   later: grokSession,
+  retell: "instructions",
+};
+
+/**
+ * Grok Voice at xAI, which keeps the conversation for a reconnect that names
+ * its id: each session opts in, and xAI drops it after 30 quiet minutes.
+ */
+export const XAI_REALTIME: RealtimeDialect = {
+  ...GROK_REALTIME,
+  first: (tool) => ({ ...grokSession(tool), resumption: { enabled: true } }),
+  later: (tool) => ({ ...grokSession(tool), resumption: { enabled: true } }),
 };
 
 /**
@@ -192,6 +248,7 @@ export const OPENAI_REALTIME: RealtimeDialect = {
     tools: [tool],
   }),
   later: () => ({ type: "realtime" }),
+  retell: "items",
 };
 
 /**
@@ -232,8 +289,15 @@ export async function openRealtimeVoice(input: {
   dialect: RealtimeDialect;
   setup: VoiceSetup;
   events: VoiceEvents;
+  /** What a session opened partway through the call starts from. */
+  carry?: Carry;
 }): Promise<VoiceSession> {
-  const { socket, dialect } = input;
+  const { socket, dialect, carry } = input;
+  const retold = carry && !carry.resume ? recentTurns(carry.said, RETOLD_BYTES) : [];
+  const instructions =
+    dialect.retell === "instructions"
+      ? retoldInstructions(input.setup.instructions, retold)
+      : input.setup.instructions;
   const tool = {
     type: "function",
     name: input.setup.tool.name,
@@ -249,6 +313,14 @@ export async function openRealtimeVoice(input: {
     session: { ...fields, instructions },
   });
   const faster = dialect.inputRate === VOICE_INPUT_RATE ? undefined : upsampler();
+  // xAI names the conversation as the socket opens, before the setup is accepted.
+  const onConversation = (data: unknown) => {
+    const message = parse(data);
+    const id = (message?.conversation as { id?: unknown } | undefined)?.id;
+    if (message?.type === "conversation.created" && typeof id === "string" && id)
+      input.events.resumable?.(id);
+  };
+  socket.on("message", onConversation);
   await untilReady(
     socket,
     (message) =>
@@ -257,8 +329,19 @@ export async function openRealtimeVoice(input: {
         : message.type === "error"
           ? new VoiceUnreachable(REFUSED_SETUP)
           : false,
-    () => socket.send(JSON.stringify(update(dialect.first(tool), input.setup.instructions))),
-  );
+    () =>
+      socket.send(
+        JSON.stringify(
+          update(
+            dialect.first(tool),
+            carry ? cardInstructions(instructions, carry.card) : instructions,
+          ),
+        ),
+      ),
+  ).catch((error: unknown) => {
+    socket.off("message", onConversation);
+    throw error;
+  });
   let responding = false;
   let lastAudio = 0;
   let wantResponse = false;
@@ -266,6 +349,23 @@ export async function openRealtimeVoice(input: {
   let closed = false;
   const send = (message: unknown) => {
     if (!closed && socket.readyState === WebSocket.OPEN) socket.send(JSON.stringify(message));
+  };
+  if (dialect.retell === "items")
+    for (const turn of retold)
+      send({
+        type: "conversation.item.create",
+        item: {
+          type: "message",
+          role: turn.role === "USER" ? "user" : "assistant",
+          content: [{ type: turn.role === "USER" ? "input_text" : "output_text", text: turn.text }],
+        },
+      });
+  const ask = (item: unknown, speak: boolean) => {
+    if (responding) queued.push(JSON.stringify(item));
+    else send(item);
+    if (!speak) return;
+    if (responding) wantResponse = true;
+    else send({ type: "response.create" });
   };
   socket.on("message", (data) => {
     const message = parse(data);
@@ -287,6 +387,9 @@ export async function openRealtimeVoice(input: {
       case "conversation.item.input_audio_transcription.completed":
         if (typeof message.transcript === "string" && message.transcript)
           input.events.heard(message.transcript);
+        break;
+      case "input_audio_buffer.committed":
+        input.events.taken?.();
         break;
       case "input_audio_buffer.speech_started":
         // The provider cuts its own response; what the window still plays is cut here.
@@ -345,18 +448,29 @@ export async function openRealtimeVoice(input: {
     },
     setCard(note) {
       // Grok reads no conversation item as context, so the card rides the instructions.
-      send(update(dialect.later(tool), cardInstructions(input.setup.instructions, note)));
+      send(update(dialect.later(tool), cardInstructions(instructions, note)));
     },
     sendResult(id, result, speak) {
-      const item = {
-        type: "conversation.item.create",
-        item: { type: "function_call_output", call_id: id, output: result },
-      };
-      if (responding) queued.push(JSON.stringify(item));
-      else send(item);
-      if (!speak) return;
-      if (responding) wantResponse = true;
-      else send({ type: "response.create" });
+      ask(
+        {
+          type: "conversation.item.create",
+          item: { type: "function_call_output", call_id: id, output: result },
+        },
+        speak,
+      );
+    },
+    tellEarlier(request, result, speak) {
+      ask(
+        {
+          type: "conversation.item.create",
+          item: {
+            type: "message",
+            role: "user",
+            content: [{ type: "input_text", text: earlierResultNote(request, result) }],
+          },
+        },
+        speak,
+      );
     },
     sendText(text) {
       send({
@@ -389,7 +503,18 @@ export async function openGeminiVoice(input: {
   setup: VoiceSetup;
   events: VoiceEvents;
   open?: OpenSocket;
+  /** What a session opened partway through the call starts from. */
+  carry?: Carry;
 }): Promise<VoiceSession> {
+  const { carry } = input;
+  const instructions = carry
+    ? cardInstructions(
+        carry.resume
+          ? input.setup.instructions
+          : retoldInstructions(input.setup.instructions, recentTurns(carry.said, RETOLD_BYTES)),
+        carry.card,
+      )
+    : input.setup.instructions;
   const socket = (input.open ?? openSocket)(
     `${input.url}?access_token=${encodeURIComponent(input.token)}`,
     {},
@@ -408,7 +533,7 @@ export async function openGeminiVoice(input: {
           setup: {
             model: `models/${input.model}`,
             generationConfig: { responseModalities: ["AUDIO"] },
-            systemInstruction: { parts: [{ text: input.setup.instructions }] },
+            systemInstruction: { parts: [{ text: instructions }] },
             tools: [
               {
                 functionDeclarations: [
@@ -432,6 +557,8 @@ export async function openGeminiVoice(input: {
             // Google ends an audio session without compression at 15 minutes;
             // with it, the oldest turns drop out as the context fills and the session runs on.
             contextWindowCompression: { slidingWindow: {} },
+            // Every session asks for handles, so a later one can resume the conversation.
+            sessionResumption: carry?.resume ? { handle: carry.resume } : {},
           },
         }),
       ),
@@ -469,6 +596,12 @@ export async function openGeminiVoice(input: {
           request: typeof typed.args?.request === "string" ? typed.args.request : "",
         });
     }
+    const resumption = message.sessionResumptionUpdate as
+      | { newHandle?: unknown; resumable?: unknown }
+      | undefined;
+    if (resumption?.resumable && typeof resumption.newHandle === "string" && resumption.newHandle)
+      input.events.resumable?.(resumption.newHandle);
+    if (message.goAway !== undefined) input.events.ending?.();
     const usage = message.usageMetadata as Record<string, unknown> | undefined;
     if (usage) {
       const prompt = count(usage.promptTokenCount);
@@ -537,6 +670,14 @@ export async function openGeminiVoice(input: {
     },
     sendText(text) {
       send({ clientContent: { turns: [{ role: "user", parts: [{ text }] }], turnComplete: true } });
+    },
+    tellEarlier(request, result, speak) {
+      send({
+        clientContent: {
+          turns: [{ role: "user", parts: [{ text: earlierResultNote(request, result) }] }],
+          turnComplete: speak,
+        },
+      });
     },
     close() {
       if (closed) return;

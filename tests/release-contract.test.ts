@@ -19,6 +19,7 @@ import { describe, expect, it, vi } from "vitest";
 import { buildFseventsdRestartHelper } from "../scripts/build-load-supervisor.ts";
 import { ARCHES, manifestEntry } from "../scripts/ensure-bundled-git.ts";
 import { SIGNING_TEAMS } from "../scripts/release-signing-team.ts";
+import { speechModelPath } from "../src/core/call/speechDetector";
 import { hostEnv } from "../src/core/hostEnv";
 import { BUNDLE_ID, HOMEPAGE, renderCask } from "../src/core/update/tapPublication";
 import {
@@ -398,6 +399,28 @@ describe("electron-builder configuration", () => {
       from: "packaging/generated/self-map.json",
       to: "self-map.json",
     });
+  });
+
+  /**
+   * A call closes a quiet session only where its speech detector loads
+   * (docs/live-voice.md, "A quiet call"), so the packaged app carries the
+   * model, with its license, where the core looks for it.
+   */
+  it("ships the speech detector's model and license where a packaged call looks", () => {
+    const entries = (parsed.extraResources as Array<{ from?: unknown; to?: unknown }>).map(
+      (entry) => ({ from: entry.from, to: entry.to }),
+    );
+    const resources = "/Resources";
+    const packaged = speechModelPath({ packaged: true, resourcesDir: resources, appDir: root });
+    const to = dirname(packaged).slice(resources.length + 1);
+    const entry = entries.find((one) => one.to === to);
+    expect(entry, `an extraResources entry must ship ${to}`).toBeDefined();
+    const from = join(root, String(entry?.from));
+    expect(statSync(join(from, "silero_vad.onnx")).size).toBe(2_327_524);
+    expect(readFileSync(join(from, "LICENSE"), "utf8")).toMatch(/MIT License/);
+    expect(speechModelPath({ packaged: false, resourcesDir: "", appDir: root })).toBe(
+      join(from, "silero_vad.onnx"),
+    );
   });
 
   /**

@@ -13,6 +13,8 @@ import { type CallFirstMate, Calls, type CallsOptions } from "./calls";
 import { callsOffered } from "./gate";
 import { GEMINI_API_URL, liveVoiceKeys } from "./liveVoiceKeys";
 import { LiveVoiceModels, type LiveVoiceModelsOptions } from "./liveVoiceModels";
+import { MOVE_BY_MS, MOVE_LOOK_MS } from "./quietSession";
+import { loadSpeechModel, type SpeechModel, speechModelPath } from "./speechDetector";
 
 /**
  * The live voice models list and calls, built at the home (docs/live-voice.md).
@@ -21,7 +23,7 @@ import { LiveVoiceModels, type LiveVoiceModelsOptions } from "./liveVoiceModels"
  * connection opens its own voices, so its key stays with its owner.
  */
 export function openHomeCalls(input: {
-  build: { packaged: boolean; version: string };
+  build: { packaged: boolean; version: string; resourcesDir: string; appDir: string };
   settings: SettingsStore;
   keys: IntegrationKeys;
   vault: Pick<AccountVault, "list" | "connectedSync" | "openAiVoiceAccounts" | "openAiVoiceSocket">;
@@ -35,6 +37,7 @@ export function openHomeCalls(input: {
   geminiUrl?: string;
   openRouterUrl?: string;
   bedrockUrl?: string;
+  quietMs?: number;
 }): { liveVoice: LiveVoiceModels; calls: Calls } {
   const geminiUrl = input.geminiUrl ?? GEMINI_API_URL;
   const keys = liveVoiceKeys({ secrets: input.keys, settings: input.settings, url: geminiUrl });
@@ -51,6 +54,8 @@ export function openHomeCalls(input: {
     if (binding.backend !== "pi") throw new Error("401 not a sign-in of this provider");
     return binding.runtime;
   };
+  // Loaded on the first call and kept: each call gets a detector of its own on it.
+  let speech: Promise<SpeechModel | undefined> | undefined;
   const liveVoice = new LiveVoiceModels({
     settings: input.settings,
     keys,
@@ -76,8 +81,15 @@ export function openHomeCalls(input: {
       ...(input.openRouterUrl ? { url: input.openRouterUrl } : {}),
     },
     ...(input.grokUrl ? { grokUrl: input.grokUrl } : {}),
+    ...(input.quietMs
+      ? { quietTimes: { quietMs: input.quietMs, moveLookMs: MOVE_LOOK_MS, moveByMs: MOVE_BY_MS } }
+      : {}),
     geminiUrl,
     recordUsage: input.recordUsage,
+    speech: async () => {
+      speech ??= loadSpeechModel(speechModelPath(input.build));
+      return (await speech)?.detector();
+    },
   });
   const calls = new Calls({
     offered: callsOffered(input.build),

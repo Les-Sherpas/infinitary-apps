@@ -122,6 +122,8 @@ export type StandIns = {
   liveVoiceGeminiUrl?: string;
   /** OpenAI's live voice address, as `ws://…/v1`, for a stand-in voice. */
   liveVoiceOpenAiUrl?: string;
+  /** How long a call stays quiet before its session closes, for a journey's own pace. */
+  liveVoiceQuietMs?: number;
   /** OpenRouter's realtime address, for a stand-in voice. */
   liveVoiceOpenRouterUrl?: string;
   openRouterDecisionsBaseUrl?: string;
@@ -160,6 +162,7 @@ export function readStandIns(
   const diskFreeGib = count(env, "DISK_FREE_GIB");
   const loopbackPort = count(env, "CONNECTION_LOOPBACK_PORT");
   const ownSshPort = count(env, "STAND_IN_OWN_SSH_PORT");
+  const liveVoiceQuietMs = count(env, "LIVE_VOICE_QUIET_MS");
   const addresses = (settingFrom(env, "STAND_IN_ADDRESSES")?.trim() ?? "")
     .split(",")
     .map((entry) => entry.trim())
@@ -218,6 +221,7 @@ export function readStandIns(
     liveVoiceGeminiUrl: text(env, "LIVE_VOICE_GEMINI_URL"),
     liveVoiceOpenAiUrl: text(env, "LIVE_VOICE_OPENAI_URL"),
     liveVoiceOpenRouterUrl: text(env, "LIVE_VOICE_OPENROUTER_URL"),
+    ...(liveVoiceQuietMs > 0 ? { liveVoiceQuietMs } : {}),
     openRouterDecisionsBaseUrl: text(env, "OPENROUTER_DECISIONS_BASE_URL"),
     openCodeGoDecisionsBaseUrl: text(env, "OPENCODE_GO_DECISIONS_BASE_URL"),
     releaseNotesDir: text(env, "RELEASE_NOTES_DIR"),
