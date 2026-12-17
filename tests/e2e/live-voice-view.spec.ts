@@ -10,11 +10,10 @@ import { type LaunchedApp, launchApp } from "./launch";
 import { focusOn, pressKey } from "./windowKeys";
 
 /**
- * A call with the first mate from another computer (docs/live-voice.md, "From
- * another computer"), from the approved call plan: the person's other
- * computers "start the same call with the home computer's first mate, using
- * the live voice model picked on the home computer", and "each view sends its
- * own card in front to the same call bridge". Two copies of the app joined
+ * A call with the first mate from a window on another computer
+ * (docs/live-voice.md, "A call" and "A call that ends by itself"): the call
+ * runs on the first mate's computer with the live voice model picked there,
+ * and the window that started it sends its own card in front. Two copies of the app joined
  * over the real paired connection: the voice opens from the first mate's
  * computer alone, hears this window and knows its card, its words reach this
  * window and not the first mate's own, a second call is refused while one is
