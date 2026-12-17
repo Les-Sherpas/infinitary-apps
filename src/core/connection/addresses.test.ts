@@ -1,6 +1,12 @@
 import type { NetworkInterfaceInfo } from "node:os";
 import { describe, expect, it } from "vitest";
-import { isThisMachine, LOOPBACK_ADDRESS, listenAddresses, onLocalNetwork } from "./addresses";
+import {
+  isThisMachine,
+  LOOPBACK_ADDRESS,
+  listenAddresses,
+  offeredAddresses,
+  onLocalNetwork,
+} from "./addresses";
 
 const own = (...addresses: string[]): NodeJS.Dict<NetworkInterfaceInfo[]> => ({
   en0: addresses.map((address) => ({
@@ -91,5 +97,35 @@ describe("whether an address is on the local network", () => {
   it("does not count loopback, a private network service's range, a public address or a name", () => {
     for (const address of ["127.0.0.1", "::1", "100.101.7.3", "8.8.8.8", "mini.local", ""])
       expect(onLocalNetwork(address), address).toBe(false);
+  });
+});
+
+const ipv4 = (address: string): NetworkInterfaceInfo[] => [
+  {
+    address,
+    netmask: "255.255.255.0",
+    family: "IPv4",
+    mac: "00:00:00:00:00:00",
+    internal: false,
+    cidr: `${address}/24`,
+  },
+];
+
+// A Mac home that starts a virtual machine through macOS's virtualization
+// network (Internet Sharing, vmnet, as `tart run` does) gains bridge100 with a
+// 192.168.64.x address. Offering it changed the home's addresses, which closed
+// every window and phone link and ended a live call.
+describe("the addresses a Mac home offers its devices", () => {
+  it("leaves out macOS's virtual machine bridges and keeps Thunderbolt Bridge", () => {
+    const interfaces = {
+      en0: ipv4("192.168.1.20"),
+      bridge0: ipv4("10.10.10.1"),
+      bridge100: ipv4("192.168.64.1"),
+      bridge101: ipv4("192.168.65.1"),
+    };
+    expect(offeredAddresses(interfaces)).toEqual([
+      { address: "192.168.1.20", network: "local" },
+      { address: "10.10.10.1", network: "local" },
+    ]);
   });
 });

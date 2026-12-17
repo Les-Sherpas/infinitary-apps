@@ -26,13 +26,16 @@ SHARED_RANGE.addSubnet("100.64.0.0", 10, "ipv4");
 /**
  * A network interface's place in the order a link offers addresses:
  * Ethernet and Wi-Fi first - a Mac's `en`, Linux's `en`, `eth` and `wl` -
- * then any other, and last the bridges Linux makes for containers and
- * virtual machines (Docker's `docker0` and `br-`, libvirt's `virbr`), whose
- * private addresses no other computer can reach.
+ * then any other, and last the bridges made for containers and virtual
+ * machines (Docker's `docker0` and `br-`, libvirt's `virbr`, and macOS's
+ * `bridge100` and up for Internet Sharing and its virtualization network),
+ * whose private addresses no other computer can reach. macOS's `bridge0` is
+ * Thunderbolt Bridge, a cable to another computer, so it stays offered.
  */
 function interfaceRank(name: string): number {
   if (/^(en|eth|wl)/.test(name)) return 0;
   if (/^(docker|br-|virbr|veth|lxc|lxd|podman|cni|flannel)/.test(name)) return 3;
+  if (/^bridge[1-9]\d{2,}$/.test(name)) return 3;
   return 1;
 }
 
@@ -66,7 +69,7 @@ export function listenAddresses(
   return [LOOPBACK_ADDRESS, chosen];
 }
 
-/** A Linux bridge for containers or virtual machines: no other computer reaches it. */
+/** A bridge for containers or virtual machines: no other computer reaches it. */
 export function isBridgeInterface(name: string): boolean {
   return interfaceRank(name) >= 3;
 }

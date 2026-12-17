@@ -612,7 +612,6 @@ describe("device pairing", () => {
     expect(pairing.addresses()).toEqual({
       addresses: [
         { address: "192.168.1.20", network: "local" },
-        { address: "192.168.64.1", network: "local" },
         { address: "100.101.7.3", network: "private" },
       ],
       chosen: null,
@@ -620,10 +619,8 @@ describe("device pairing", () => {
     });
     const carried = parsePairingLink(pairing.invite({ kind: "view" }).link);
     expect(carried.at).toBe(`192.168.1.20:${CONNECTION_PORT}`);
-    expect(carried.also).toEqual([
-      `192.168.64.1:${CONNECTION_PORT}`,
-      `100.101.7.3:${CONNECTION_PORT}`,
-    ]);
+    // macOS's virtual machine bridge is no address another device reaches.
+    expect(carried.also).toEqual([`100.101.7.3:${CONNECTION_PORT}`]);
     pairing.noteNetworkName("kuns-macbook-pro.local");
     const named = parsePairingLink(pairing.invite({ kind: "view" }).link);
     expect(named.at).toBe(`kuns-macbook-pro.local:${CONNECTION_PORT}`);
@@ -680,6 +677,14 @@ describe("device pairing", () => {
     look();
     look();
     expect(heard).toEqual([]);
+
+    // A virtual machine starting through macOS's virtualization network adds
+    // bridge100, which no other device reaches: no change, so no link closes.
+    interfaces = { en0: [iface("192.168.65.77")], bridge100: [iface("192.168.64.1")] };
+    look();
+    look();
+    expect(heard).toEqual([]);
+    interfaces = { en0: [iface("192.168.65.77")] };
 
     // A moment off the network while it changes Wi-Fi is no change.
     interfaces = {};

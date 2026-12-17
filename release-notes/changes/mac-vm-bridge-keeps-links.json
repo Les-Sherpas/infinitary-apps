@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "mac-vm-bridge-keeps-links",
+      "kind": "fix",
+      "area": "devices",
+      "title": "Starting a virtual machine on your Mac no longer disconnects your other computers and phones",
+      "body": "When a virtual machine started or stopped on the Mac that keeps your work, every window and phone connected to it lost its connection, and a voice call in progress ended without notice. The Mac now leaves the virtual machine's network out of the addresses it gives your devices, so they stay connected. A Thunderbolt Bridge cable to another computer is still offered.",
+      "noPicture": "No screen changes: windows and phones stay connected when a virtual machine starts.",
+      "noDocsSite": "The docs site does not list which network addresses the Mac offers its devices, so no page describes this.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
