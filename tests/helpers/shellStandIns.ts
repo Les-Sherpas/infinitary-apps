@@ -312,7 +312,7 @@ export function ownCore(): OwnCore {
       resetFarewells: { start: () => () => {}, resume: () => {} },
       settings: { getDictation: () => ({ enabled: true }) },
       quota: { onWindowFocus: vi.fn(), onResumed: vi.fn() },
-      personal: { framePanelDir: () => "/own/panels" },
+      personal: { framePanelDir: () => "/own/panels", windowFocused: vi.fn() },
       // What this program's window reads of its computer, for the phone (src/main/attendance.ts).
       someoneHere: new SomeoneHere(),
       // This Mac's own built-in Tailscale, which another computer's Settings -> Devices can switch.

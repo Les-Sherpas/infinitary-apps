@@ -937,6 +937,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     },
     "inf:own-window:focused": () => {
       services.quota.onWindowFocus();
+      services.personal.windowFocused();
       return { ok: true as const };
     },
     "inf:voice:primed": () => {

@@ -1475,12 +1475,15 @@ describe("the core, driven with no Electron in the process", () => {
   // Intent: the approved plan's "a core request that re-reads the grant and
   // reuses the first mate's request builder, run as the captain with the
   // panel named on the feed". Fixture: the look panel (tests/fixtures/panel-settings/look),
-  // saved into the workspace as a crewmate saves one.
+  // saved into the workspace as a crewmate saves one and read as the end of its
+  // turn reads the workspace: the folder watch's backup reads only for a few
+  // seconds after activity, so a save later in a slow run waits on the watch alone.
   it("runs a panel's change of a setting it was granted as the captain, naming the panel, and re-reads the grant each time", async () => {
     const folder = join(core.paths.personalWorkspaceDir, "look");
     cpSync(join(process.cwd(), "tests", "fixtures", "panel-settings", "look"), folder, {
       recursive: true,
     });
+    await core.services.personal.refresh();
     const granted = async () =>
       (await core.dispatch("inf:plugins:personal:list", [])).extensions.find(
         (extension) => extension.id === "look",
@@ -1541,6 +1544,7 @@ describe("the core, driven with no Electron in the process", () => {
       const manifest = JSON.parse(readFileSync(at, "utf8"));
       const project = ["theme", "window-size", "project-settings"];
       writeFileSync(at, JSON.stringify({ ...manifest, actions: project }));
+      await core.services.personal.refresh();
       await expect.poll(granted, { timeout: 30_000 }).toEqual(project);
       const repo = (await core.dispatch("inf:repos:list", []))[0];
       const elsewhere = join(core.paths.personalWorkspaceDir, "elsewhere");
@@ -1558,6 +1562,7 @@ describe("the core, driven with no Electron in the process", () => {
 
       // The grant taken out of the manifest: the next change is refused.
       writeFileSync(at, JSON.stringify({ ...manifest, actions: ["window-size"] }));
+      await core.services.personal.refresh();
       await expect.poll(granted, { timeout: 30_000 }).toEqual(["window-size"]);
       expect(
         (await core.dispatch("inf:plugins:settings:change", ["look", "theme", before])).ok,
