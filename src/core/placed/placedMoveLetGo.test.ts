@@ -5,7 +5,9 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   adoptHere,
   commit,
+  api,
   computerAccount,
+  gate,
   gitProject,
   MODEL,
   model,
@@ -46,12 +48,7 @@ placedWorldHooks({ now: () => Date.now(), reset: () => {} });
  * can speak during a move home, every one of them run on the real home and
  * computer.
  */
-type Step =
-  | "let-go"
-  | "pack"
-  | "unpack here"
-  | "after the commit"
-  | "after a move that did not finish";
+type Step = "pack" | "unpack here" | "after the commit" | "after a move that did not finish";
 
 async function movingHome(step: Step) {
   const project = await gitProject();
@@ -92,14 +89,6 @@ async function movingHome(step: Step) {
     atCrossing.push(crossing());
     await say();
   };
-  if (step === "let-go") {
-    const letGo = home.placed.letGoThere.bind(home.placed);
-    vi.spyOn(home.placed, "letGoThere").mockImplementation(async (...args) => {
-      const done = await letGo(...args);
-      await sayWhileCrossing();
-      return done;
-    });
-  }
   if (step === "pack") {
     const moveOut = home.placed.moveOut.bind(home.placed);
     vi.spyOn(home.placed, "moveOut").mockImplementation(async (...args) => {
@@ -133,7 +122,7 @@ describe("a task moving off a computer that runs work", () => {
     vi.restoreAllMocks();
   });
 
-  it.each<Step>(["let-go", "pack", "unpack here"])(
+  it.each<Step>(["pack", "unpack here"])(
     "moves home with its work when that computer says its client ended at the move's %s",
     async (step) => {
       const { home, tip, said, atCrossing } = await movingHome(step);
@@ -170,5 +159,43 @@ describe("a task moving off a computer that runs work", () => {
     await say();
     expect(said).toEqual(["taken"]);
     expect(home.tasks.get("t-let-go")?.deviceId).toBe(at.deviceId);
+  });
+  // INF-13309's care list for finding 4: "The hold may guard a real case, a turn still running
+  // there. The move waits for it and never cuts it."
+  it("waits for a turn still running on that computer, never cuts it, and moves once it ends", async () => {
+    const project = await gitProject();
+    const at = await world(() => project.forge(Buffer.from("")), {
+      runsHere: true,
+      signedInTo: [computerAccount("acct_placed_there", PROVIDER)],
+      served: [{ accountId: "acct_placed_there", models: [{ provider: PROVIDER, id: MODEL }] }],
+    });
+    const home = at.home();
+    const { repo } = await adoptHere(home.repos, project.home);
+    const turn = gate();
+    model([{ held: turn.held, text: "The footer is blue now." }]);
+    await at.start("t-in-turn", "Make the footer blue.", repo.id);
+    await expect.poll(() => api.openRequests()).toBe(1);
+
+    expect(
+      await home.supervisor.moves.requestComputerMove("t-in-turn", RUNS_ON_THIS_MAC, "captain"),
+    ).toMatchObject({ ok: true });
+    await home.supervisor.moves.driveComputerMoves();
+    expect(home.tasks.get("t-in-turn")?.deviceId).toBe(at.deviceId);
+    expect(home.tasks.get("t-in-turn")?.shape?.computer_move).toMatchObject({ phase: "waiting" });
+    expect(api.openRequests()).toBe(1);
+
+    turn.open();
+    await expect
+      .poll(
+        async () => {
+          await home.supervisor.moves.driveComputerMoves();
+          return home.tasks.get("t-in-turn")?.shape?.computer_move;
+        },
+        { timeout: 15_000 },
+      )
+      .toBeUndefined();
+    expect(home.tasks.get("t-in-turn")?.deviceId ?? null).toBeNull();
+    const lines = home.tasks.timeline("t-in-turn").map((event) => event.text);
+    expect(lines.filter((text) => text.includes("did not finish"))).toEqual([]);
   });
 });

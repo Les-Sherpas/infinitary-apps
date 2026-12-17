@@ -1350,9 +1350,6 @@ export class TaskMoves {
     const attempt = String(this.host.now());
     const pack = join(this.options.paths.crewmatesDir, taskId, "move", `move-${attempt}.pack`);
     let committed = false;
-    // The move stays waiting after the conversation here was let go: what
-    // waits on the lane goes once the work is no longer crossing.
-    let waitsThere = false;
     try {
       const runtime = this.host.runtime(taskId);
       if (runtime) {
@@ -1415,15 +1412,6 @@ export class TaskMoves {
           out = { head: manifest.head, branch: manifest.branch, repoDir: record.repoDir };
         } else {
           if (!machines?.moveOut) throw new Error("this Mac cannot reach that computer's work");
-          // That computer lets go of the conversation too before it packs:
-          // one in a turn, or carrying on by itself, keeps it, and the move
-          // waits for that turn's end as it waits for one this Mac follows.
-          if (machines.letGoThere && !(await machines.letGoThere(move.from, taskId))) {
-            this.options.tasks.placement.setComputerMove(taskId, move);
-            this.host.broadcastCrewCounts();
-            waitsThere = true;
-            return true;
-          }
           out = await machines.moveOut(move.from, taskId, attempt, pack, move.keep);
         }
       } catch (caught) {
@@ -1523,7 +1511,6 @@ export class TaskMoves {
       await rm(pack, { force: true }).catch(() => {});
       this.computerMoving.delete(taskId);
       this.host.broadcastCrewCounts();
-      if (waitsThere) this.host.deliverLane(taskId);
     }
     if (committed) {
       this.host.deliverLane(taskId);
