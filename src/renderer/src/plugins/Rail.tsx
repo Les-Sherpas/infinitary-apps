@@ -395,42 +395,56 @@ function PanelMount({
 }
 
 /**
+ * How long a page born again has to grow tall enough for its kept scroll
+ * place: one that draws shorter than it was never fits, and putting the
+ * place back much later would jump a body the person is reading.
+ */
+const KEPT_SCROLL_WAIT_MS = 5_000;
+
+/**
  * Brings a panel's body back to the scroll place it had when its page was
  * let go: the page born again draws from nothing, so the body is put back
  * once it is tall enough to hold that place, unless the person scrolls,
  * presses or types in the body first. A body laid out from its end
- * (`newestLast`) counts its place from the end, so the sign is kept.
+ * (`newestLast`) counts its place from the end, so the sign is kept. The
+ * body is observed only while a place waits to be put back.
  */
 function useKeptScroll(id: string, letGo: boolean, mounted: boolean): void {
   const place = useRef(0);
-  const pending = useRef<number | null>(null);
+  const [pending, setPending] = useState<number | null>(null);
   useEffect(() => {
-    if (letGo) pending.current = place.current;
+    if (letGo) setPending(place.current);
   }, [letGo]);
   useEffect(() => {
-    if (!mounted) return;
-    const section = document.querySelector<HTMLElement>(`[data-side-panel="${CSS.escape(id)}"]`);
+    if (!mounted || pending !== null) return;
+    const section = panelSection(id);
     if (!section) return;
-    const body = () => section.querySelector<HTMLElement>(":scope > [data-side-panel-body]");
-    const restore = () => {
-      const target = pending.current;
-      const element = body();
-      if (target === null || letGo || !element || element.hidden || section.hidden) return;
-      if (element.scrollHeight - element.clientHeight < Math.abs(target)) return;
-      element.scrollTop = target;
-      pending.current = null;
-    };
     const onScroll = (event: Event) => {
-      if (event.target !== body() || pending.current !== null) return;
+      if (event.target !== panelBody(section)) return;
       place.current = (event.target as HTMLElement).scrollTop;
     };
+    section.addEventListener("scroll", onScroll, { capture: true, passive: true });
+    return () => section.removeEventListener("scroll", onScroll, { capture: true });
+  }, [id, mounted, pending]);
+  useEffect(() => {
+    if (!mounted || letGo || pending === null) return;
+    const section = panelSection(id);
+    if (!section) return;
+    const done = () => setPending(null);
+    const restore = () => {
+      const element = panelBody(section);
+      if (!element || element.hidden || section.hidden) return;
+      if (element.scrollHeight - element.clientHeight < Math.abs(pending)) return;
+      element.scrollTop = pending;
+      done();
+    };
     const ownMove = (event: Event) => {
-      if (body()?.contains(event.target as Node)) pending.current = null;
+      if (panelBody(section)?.contains(event.target as Node)) done();
     };
     const resize = new ResizeObserver(restore);
     const observeBody = () => {
       resize.disconnect();
-      const element = body();
+      const element = panelBody(section);
       if (!element) return;
       resize.observe(element);
       for (const child of element.children) resize.observe(child);
@@ -447,27 +461,35 @@ function useKeptScroll(id: string, letGo: boolean, mounted: boolean): void {
     });
     observeBody();
     restore();
-    section.addEventListener("scroll", onScroll, { capture: true, passive: true });
+    const giveUp = window.setTimeout(done, KEPT_SCROLL_WAIT_MS);
     section.addEventListener("wheel", ownMove, { capture: true, passive: true });
     section.addEventListener("pointerdown", ownMove, { capture: true });
     section.addEventListener("keydown", ownMove, { capture: true });
     return () => {
+      window.clearTimeout(giveUp);
       resize.disconnect();
       mutations.disconnect();
-      section.removeEventListener("scroll", onScroll, { capture: true });
       section.removeEventListener("wheel", ownMove, { capture: true });
       section.removeEventListener("pointerdown", ownMove, { capture: true });
       section.removeEventListener("keydown", ownMove, { capture: true });
     };
-  }, [id, letGo, mounted]);
+  }, [id, letGo, mounted, pending]);
+}
+
+function panelSection(id: string): HTMLElement | null {
+  return document.querySelector<HTMLElement>(`[data-side-panel="${CSS.escape(id)}"]`);
+}
+
+function panelBody(section: HTMLElement): HTMLElement | null {
+  return section.querySelector<HTMLElement>(":scope > [data-side-panel-body]");
 }
 
 /**
  * A Tier-2 panel's template in the frame vehicle, inside the host's chrome
  * (docs/ui-plugins.md, phase 2). The mount lives as long as the panel has
- * something to show and is not let go; its data is pushed over the bridge from the reads the
- * plugin declared, and it raises no action: a template is display. A
- * `fill` panel's frame takes the body's height; a `content` panel's
+ * something to show and is not let go; its data is pushed over the bridge
+ * from the reads the plugin declared, and it raises no action: a template
+ * is display. A `fill` panel's frame takes the body's height; a `content` panel's
  * follows the document's own height as the bridge reports it, from zero,
  * rounded up to fit its viewport, with scrolling owned by the host.
  */

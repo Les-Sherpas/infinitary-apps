@@ -1322,7 +1322,8 @@ export type PanelRail = {
   /**
    * Keeps the panel's place for the next page of it, at most 4,096 bytes of JSON, held by the app's
    * window until it closes: a page born again after it was let go starts from it, so a person finds
-   * the panel as they left it. A later keep replaces it; it is never this page's state.
+   * the panel as they left it. A later keep replaces it; it is never this page's state. Where the
+   * place cannot be kept, such as on the phone, the keep is logged and settles.
    */
   keep: (value: StoreValue) => Promise<void>;
   /**

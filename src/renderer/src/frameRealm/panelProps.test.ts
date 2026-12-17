@@ -332,6 +332,18 @@ describe("pointing, moves, the view and the rail in the frame realm", () => {
     expect(bridge.api.action).toHaveBeenCalledWith("rail.keep", { stop: "row:t2" });
   });
 
+  // Review of the let-go change: the phone keeps no place and refuses a keep,
+  // and a panel that keeps without a catch must not leave a rejection there.
+  it("logs a keep the host refuses and settles it", async () => {
+    const bridge = fakeBridge();
+    const refusal = new Error("rail.keep is not an action this panel declared");
+    bridge.api.action.mockRejectedValueOnce(refusal);
+    const warned: unknown[][] = [];
+    const rail = frameRail({ collapsed: false }, bridge.api, (...args) => warned.push(args));
+    await expect(rail.keep({ stop: "row:t2" })).resolves.toBeUndefined();
+    expect(warned).toEqual([["rail.keep:", refusal]]);
+  });
+
   it("reads the keys its commands have now from view state, each naming its command, leaving out an entry with no drawn key", () => {
     expect(
       frameKeys({

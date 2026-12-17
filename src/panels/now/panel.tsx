@@ -191,9 +191,9 @@ export default function TasksPanel({ reads, point, view, asks, rail, tasks, stor
   // The stop focus was last on in the list: the list's one Tab stop.
   const [lastStop, setLastStop] = useState<string | null>(place.stop);
   useEffect(() => {
-    void rail
-      ?.keep(tasksPlaceValue({ expanded: [...expanded], searching, query, tag, stop: lastStop }))
-      .catch(() => {});
+    void rail?.keep(
+      tasksPlaceValue({ expanded: [...expanded], searching, query, tag, stop: lastStop }),
+    );
   }, [rail, expanded, searching, query, tag, lastStop]);
   // The row the pointer or the keyboard rests on. Edges light up; the stage does not slow.
   const [restedId, setRestedId] = useState<string | null>(null);

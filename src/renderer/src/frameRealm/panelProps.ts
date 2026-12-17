@@ -293,7 +293,15 @@ export function frameRail(
   return {
     collapsed,
     kept: (view?.kept ?? null) as StoreValue,
-    keep: (value) => bridge.action("rail.keep", value).then(() => undefined),
+    // The phone keeps no place and refuses the keep; a page has nothing to
+    // do about that, so the refusal is logged and the keep settles.
+    keep: (value) =>
+      bridge.action("rail.keep", value).then(
+        () => undefined,
+        (error: unknown) => {
+          warn("rail.keep:", error);
+        },
+      ),
     summarize: (parts) => {
       bridge
         .action("rail.summarize", parts)

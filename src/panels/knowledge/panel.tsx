@@ -20,7 +20,7 @@ export default function KnowledgePanel({ reads, cards, rail, asks }: PanelProps)
     typeof rail?.kept === "string" ? rail.kept : null,
   );
   useEffect(() => {
-    void rail?.keep(stop).catch(() => {});
+    void rail?.keep(stop);
   }, [rail, stop]);
   useEffect(() => reads.subscribe("knowledge.collections", setCollections), [reads]);
   useEffect(

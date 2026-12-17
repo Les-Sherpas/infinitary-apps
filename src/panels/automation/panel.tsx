@@ -55,7 +55,7 @@ export default function AutomationPanel({ reads, rail, asks, point }: PanelProps
     typeof rail?.kept === "string" ? rail.kept : null,
   );
   useEffect(() => {
-    void rail?.keep(stop).catch(() => {});
+    void rail?.keep(stop);
   }, [rail, stop]);
   const rootRef = useRef<HTMLDivElement>(null);
 
