@@ -80,6 +80,7 @@ import { assertNameFree, CONNECTION_REF, unknownName } from "./nameRefusals";
 import { keptOutsideKinds, legacyOutsideCalls } from "./outsideDataInventory";
 import { FIRSTMATE_READER } from "./outsideReads";
 import { PanelGrants } from "./panelGrants";
+import { panelReach } from "./panelReach";
 import { chooseAsks, placeAsks, placeAsksWords, reasonRefusal } from "./placeAsks";
 import { IntegrationPlaceKeeps } from "./placeKeeps";
 import {
@@ -994,110 +995,19 @@ Do not repeat this call; read ${name} to check what happened first.`
     this.grants.tieSaved(panels, this.rows());
   }
 
-  /**
-   * One panel's reach (docs/integrations.md, "Panels"): the connections its
-   * manifest names, with only the actions and events it names, the same
-   * answers every caller gets, and its calls under each action's own rule.
-   */
+  /** One panel's reach (`panelReach`, docs/integrations.md, "Panels"). */
   forPanel(panel: PanelCaller): PanelIntegrationsReach {
-    const caller: IntegrationCaller = { kind: "panel", panel };
-    const narrowed = (row: Row, rows: Row[]) => {
-      const use = this.grants.entryOf(panel, row, rows);
-      return use
-        ? { actions: new Set(use.actions ?? []), events: new Set(use.events ?? []) }
-        : undefined;
-    };
-    return {
-      list: () => {
-        const rows = this.rows();
-        return rows.flatMap((row) => {
-          const use = narrowed(row, rows);
-          if (!use) return [];
-          const entry = this.rosterEntry(row);
-          return [
-            {
-              ...entry,
-              actions: (entry.actions as { name: string }[]).filter((action) =>
-                use.actions.has(action.name),
-              ),
-              ...(entry.events
-                ? { events: (entry.events as string[]).filter((event) => use.events.has(event)) }
-                : {}),
-            },
-          ];
-        });
-      },
-      show: (name) => {
-        const rows = this.rows();
-        const row = this.grants.find(panel, name, rows);
-        if (!("connection" in row)) return row;
-        const unnamed = this.grants.refusal(panel, row, rows);
-        if (unnamed) return unnamed;
-        const use = narrowed(row, rows);
-        const shown = this.show(row.ref);
-        if (isIntegrationAnswer(shown) || !use) return shown;
-        const { keys: _keys, ...rest } = shown;
-        return {
-          ...rest,
-          actions: (shown.actions as { name: string }[]).filter((action) =>
-            use.actions.has(action.name),
-          ),
-          ...(shown.events
-            ? {
-                events: (shown.events as { name: string; listen?: string }[])
-                  .filter((event) => use.events.has(event.name))
-                  .map(({ listen: _listen, ...event }) => event),
-              }
-            : {}),
-        };
-      },
-      call: (name, action, input) => this.call(caller, name, action, input),
-      look: async (name, event, cursor) => {
-        const rows = this.rows();
-        const row = this.grants.find(panel, name, rows);
-        if (!("connection" in row)) return row;
-        const unnamed = this.grants.refusal(panel, row, rows, { event });
-        if (unnamed) return unnamed;
-        const read = (failure: string | null) =>
-          panel.reads?.(
-            {
-              kind: "event",
-              integration: row.connection.id,
-              place: this.names.rowName(row),
-              event,
-            },
-            failure,
-            (row.connection.events?.find((spec) => spec.name === event)?.every ?? 0) * 60_000,
-          );
-        try {
-          const look = await this.look(
-            row.connection.id,
-            event,
-            cursor,
-            undefined,
-            row.ref,
-            caller,
-          );
-          read(null);
-          return look;
-        } catch (error) {
-          // The app's own refusal - paused, removed, no such event - is no failed read.
-          if (!(error instanceof IntegrationRefusal))
-            read(this.redact(error instanceof Error ? error.message : String(error)));
-          return {
-            text: this.redact(error instanceof Error ? error.message : String(error)),
-            refused: "refused",
-          };
-        }
-      },
-      every: (name, event) => {
-        const rows = this.rows();
-        const row = this.grants.find(panel, name, rows);
-        if (!("connection" in row) || this.grants.refusal(panel, row, rows, { event }))
-          return undefined;
-        return row.connection.events?.find((spec) => spec.name === event)?.every;
-      },
-    };
+    return panelReach(panel, {
+      rows: () => this.rows(),
+      grants: this.grants,
+      rosterEntry: (row) => this.rosterEntry(row),
+      show: (name) => this.show(name),
+      call: (caller, name, action, input) => this.call(caller, name, action, input),
+      look: (row, event, cursor, caller) =>
+        this.look(row.connection.id, event, cursor, undefined, row.ref, caller),
+      rowName: (row) => this.names.rowName(row),
+      redact: (text) => this.redact(text),
+    });
   }
 
   private allowed(row: Row, spec: IntegrationActionSpec, reads = this.options.store.ruleReads()) {
