@@ -56,7 +56,7 @@ The session itself carries only that token, so the key never reaches the call or
 ### How long a Gemini call lasts
 
 Google ends an audio session opened without context window compression at fifteen minutes, so each session opens with compression's sliding window (`openGeminiVoice`, `src/core/call/voiceSession.ts`): as its context fills, Google drops the oldest turns and the session goes on.
-A call still ends when its connection does, after about ten minutes on earlier Live models and about sixty on the newest, or when its token's thirty minutes run out, after which Google refuses what the call sends; nothing moves a call to a new connection.
+A session still ends when its connection does, after about ten minutes on earlier Live models and about sixty on the newest, or when its token's thirty minutes run out, after which Google refuses what the call sends; the call moves to a new session at Google's `goAway` notice and before the token runs out ("A quiet call").
 
 ### OpenAI
 
