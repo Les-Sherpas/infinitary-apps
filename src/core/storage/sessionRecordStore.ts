@@ -1,5 +1,4 @@
 import {
-  appendFileSync,
   closeSync,
   existsSync,
   mkdirSync,
@@ -10,7 +9,14 @@ import {
 } from "node:fs";
 import { appendFile, open } from "node:fs/promises";
 import { join } from "node:path";
+import {
+  type SessionCopier,
+  type SessionMirrorOutcome,
+  sessionCopyThread,
+} from "./sessionCopyThread";
 import { sidecarPathOf } from "./sessionReader";
+
+export type { SessionMirrorOutcome } from "./sessionCopyThread";
 
 /**
  * A Claude-served rolling session's durable record (W1 S6): the app's own
@@ -28,6 +34,8 @@ import { sidecarPathOf } from "./sessionReader";
  * (AGENTS.md) therefore needs a copy the app owns. The session copies the
  * client's file here at every boundary (`mirror`): the copy is the client's
  * file, byte for byte, so it grows only by what the client appended since.
+ * The passes run on a thread of their own (`sessionCopyThread`), one at a
+ * time per copy, so the main thread never waits on the disk for them.
  * (The SDK's own session store is not used: resuming from it makes the SDK
  * read the person's Claude credential and copy it into a temporary config
  * dir, and the app never reads a provider token - docs/claude-client.md.)
@@ -66,19 +74,17 @@ export type SessionSidecarRecord =
       steers: SessionServedMessage[];
     };
 
-export type SessionMirrorOutcome =
-  /** The copy now holds the client's file up to this many bytes. */
-  | { kind: "copied"; bytes: number }
-  /** The client has no file for the session (yet, or any more); the copy is untouched. */
-  | { kind: "no-source" }
-  /** The client's file no longer extends the copy; the copy is left as it was. */
-  | { kind: "diverged" };
-
 /** A session id is a file name here, so only the client's own id shape is accepted. */
 const SESSION_ID = /^[A-Za-z0-9][A-Za-z0-9-]*$/;
 
-/** How much of the copy's tail a mirror pass compares before it extends it. */
-const PREFIX_CHECK_BYTES = 4096;
+/**
+ * A copy's passes: the one asked and not yet started, which every later ask
+ * joins, and the end of the last one asked.
+ */
+type CopyQueue = {
+  waiting: { source: string; outcome: Promise<SessionMirrorOutcome> } | undefined;
+  done: Promise<void>;
+};
 
 /**
  * A copy's entries, parsed once and extended as the copy grows: a rolling
@@ -106,8 +112,13 @@ export class SessionRecordStore {
   private readonly parsed = new Map<string, ParsedCopy>();
   /** Each copy's read in progress (`catchUp`), so two never parse the same lines. */
   private readonly reading = new Map<string, Promise<void>>();
+  /** Each copy's passes asked and not yet done. */
+  private readonly copies = new Map<string, CopyQueue>();
 
-  constructor(private readonly dir: string) {}
+  constructor(
+    private readonly dir: string,
+    private readonly copier: SessionCopier = sessionCopyThread(),
+  ) {}
 
   transcriptPath(sessionId: string): string {
     return join(this.dir, `${checked(sessionId)}.jsonl`);
@@ -128,30 +139,47 @@ export class SessionRecordStore {
    * file - the client only ever appends - so a file that no longer extends
    * it (rewritten, or a different session under the same id) is never
    * spliced in; the pass reports it and leaves the copy alone.
+   *
+   * It answers with a pass that started after the ask: an ask while one
+   * waits to start joins it, and an ask while one runs waits for the next,
+   * so a burst of asks costs at most two passes.
    */
-  mirror(sessionId: string, source: string | null): SessionMirrorOutcome {
-    if (!source || !existsSync(source)) return { kind: "no-source" };
+  mirror(sessionId: string, source: string | null): Promise<SessionMirrorOutcome> {
+    if (!source) return Promise.resolve({ kind: "no-source" });
     const target = this.transcriptPath(sessionId);
-    const copied = existsSync(target) ? statSync(target).size : 0;
-    const available = statSync(source).size;
-    if (available < copied) return { kind: "diverged" };
-    const fd = openSync(source, "r");
-    try {
-      if (copied > 0) {
-        const span = Math.min(copied, PREFIX_CHECK_BYTES);
-        if (!readAt(fd, copied - span, span).equals(readTail(target, copied, span))) {
-          return { kind: "diverged" };
-        }
-      }
-      if (available === copied) return { kind: "copied", bytes: copied };
-      const fresh = Buffer.alloc(available - copied);
-      readSync(fd, fresh, 0, fresh.length, copied);
-      mkdirSync(this.dir, { recursive: true });
-      appendFileSync(target, fresh);
-      return { kind: "copied", bytes: available };
-    } finally {
-      closeSync(fd);
+    const queue = this.copies.get(target) ?? { waiting: undefined, done: Promise.resolve() };
+    if (queue.waiting) {
+      // The newest source wins: a session moved to another login folder reads from there.
+      queue.waiting.source = source;
+      return queue.waiting.outcome;
     }
+    const outcome: Promise<SessionMirrorOutcome> = queue.done.then(() => {
+      queue.waiting = undefined;
+      return this.copier.pass(waiting.source, target);
+    });
+    const waiting: NonNullable<CopyQueue["waiting"]> = { source, outcome };
+    queue.waiting = waiting;
+    const done = outcome.then(
+      () => {},
+      () => {},
+    );
+    queue.done = done;
+    this.copies.set(target, queue);
+    void done.then(() => {
+      if (this.copies.get(target)?.done === done) this.copies.delete(target);
+    });
+    return outcome;
+  }
+
+  /**
+   * The same pass with the main thread waiting for it, after every pass
+   * asked before it: for the seat's turn close, which reads where its
+   * prompt landed at once (`servedState`). Throws when the pass outlasts
+   * `COPY_WAIT_MS`, and the copy is then read as it stands.
+   */
+  mirrorNow(sessionId: string, source: string | null): SessionMirrorOutcome {
+    if (!source) return { kind: "no-source" };
+    return this.copier.passWaiting(source, this.transcriptPath(sessionId));
   }
 
   entries(sessionId: string): readonly SessionRecordEntry[] {
@@ -299,8 +327,12 @@ export class SessionRecordStore {
     return existsSync(path) ? (readEntries(path) as unknown as SessionSidecarRecord[]) : [];
   }
 
+  /** Resolves once every stamp and copy pass asked so far is done. */
   async flushed(): Promise<void> {
-    await Promise.all([...this.tails.values()]);
+    await Promise.all([
+      ...this.tails.values(),
+      ...[...this.copies.values()].map((copy) => copy.done),
+    ]);
   }
 }
 
@@ -324,15 +356,6 @@ async function readRange(path: string, position: number, length: number): Promis
     return buffer.subarray(0, bytesRead);
   } finally {
     await file.close();
-  }
-}
-
-function readTail(path: string, size: number, span: number): Buffer {
-  const fd = openSync(path, "r");
-  try {
-    return readAt(fd, size - span, span);
-  } finally {
-    closeSync(fd);
   }
 }
 

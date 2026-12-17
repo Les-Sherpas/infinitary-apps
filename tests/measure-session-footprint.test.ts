@@ -475,7 +475,7 @@ describe("measure-session-footprint (task-system P5)", () => {
           },
         ]),
       );
-      store.mirror("seat", original);
+      await store.mirror("seat", original);
       await store.stamp("seat", {
         kind: "served",
         at: NOW,

@@ -144,20 +144,25 @@ export function scriptedClaudeQuery(script: ClaudeScript): {
   };
 }
 
-/** Every record store a scripted factory opened, until its stamps have landed. */
+/** Every record store a scripted factory opened, until its stamps and copies have landed. */
 const scriptedStores: SessionRecordStore[] = [];
 
-/** Every record a scripted factory's sessions stamped has landed: before a case's directories go. */
+/** Every stamp and copy pass a scripted factory's sessions asked has landed: before a case's directories go. */
 export async function scriptedRecordsFlushed(): Promise<void> {
   await Promise.all(scriptedStores.splice(0).map((store) => store.flushed()));
+}
+
+/** Every stamp and copy pass asked so far has landed, and the stores stay watched. */
+export async function scriptedRecordsLanded(): Promise<void> {
+  await Promise.all(scriptedStores.map((store) => store.flushed()));
 }
 
 /**
  * Claude's session factory over a scripted client, with a client that is
  * there, a host environment of the test's own and a clock that never ticks
  * unless the test brings one: nothing reaches the machine's real client.
- * Each record dir gets one store, as production keeps, and every stamp it
- * writes lands before `scriptedRecordsFlushed` resolves.
+ * Each record dir gets one store, as production keeps, and every stamp and
+ * copy pass it was asked lands before `scriptedRecordsFlushed` resolves.
  */
 export function scriptedClaudeFactory(
   deps: Pick<ClaudeSessionDeps, "configDir" | "query"> & Partial<ClaudeSessionDeps>,

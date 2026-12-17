@@ -454,7 +454,7 @@ describe("words from outside in saved conversations", () => {
       }),
     );
     const copies = new SessionRecordStore(crewmateSessionsDir(w.paths, "task-2"));
-    expect(copies.mirror(SESSION, transcript)).toMatchObject({ kind: "copied" });
+    expect(await copies.mirror(SESSION, transcript)).toMatchObject({ kind: "copied" });
 
     const rule = createScheduleTools({
       create: (spec, prompt, extra) =>
@@ -510,7 +510,7 @@ describe("words from outside in saved conversations", () => {
     // The app's copy was cleaned the same way, so it still extends the client's file.
     const copy = readFileSync(copies.transcriptPath(SESSION), "utf8");
     expect(copy).toBe(readFileSync(transcript, "utf8"));
-    expect(copies.mirror(SESSION, transcript)).toMatchObject({ kind: "copied" });
+    expect(await copies.mirror(SESSION, transcript)).toMatchObject({ kind: "copied" });
     const [after] = w.scheduler.history(saved.id);
     expect(after?.events?.[0]).toMatchObject({ id: run?.events?.[0]?.id });
     expect(after?.events?.[0]?.summary).toBe(NOTE);

@@ -8,6 +8,7 @@ import { CLAUDE_CLIENT_MISSING_TEXT, claudeClientOutdatedText } from "@shared/cl
 import { settingFrom } from "@shared/envSettings";
 import { returnsToLoopback } from "@shared/signIns";
 import { hostEnv, loginPathCapture } from "../hostEnv";
+import { unpackedAsarPath } from "../plainFs";
 import { hostPlatform, hostPlatformProfile } from "../platform";
 import { isDefaultClaudeConfigDir } from "./claudeQuota";
 
@@ -364,19 +365,6 @@ export function claudeClientIssueText(check: ClaudeClientCheck): string | undefi
   if (check.state === "missing") return CLAUDE_CLIENT_MISSING_TEXT;
   if (check.state === "outdated") return claudeClientOutdatedText(check.version, check.floor);
   return undefined;
-}
-
-/** A path segment that is an asar archive, plus the separator after it. */
-const ASAR_SEGMENT = /([^/\\]+\.asar)([/\\])/;
-
-/**
- * The same file as it really sits on disk, next to the archive rather than
- * inside it. electron-builder unpacks native trees to `<name>.asar.unpacked/`
- * for exactly this reason. No client ships in the archive any more (F14),
- * but an override may still name one, and the guard costs nothing.
- */
-export function unpackedAsarPath(path: string): string | undefined {
-  return ASAR_SEGMENT.test(path) ? path.replace(ASAR_SEGMENT, "$1.unpacked$2") : undefined;
 }
 
 /**

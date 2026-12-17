@@ -336,6 +336,25 @@ describe("electron-builder configuration", () => {
     ).toBe(true);
   });
 
+  /**
+   * The database thread (src/core/storage/sqliteThread.ts) requires
+   * better-sqlite3 by its unpacked path, its JS and its addon both, on every
+   * system, so the shared list names the whole package.
+   */
+  it("unpacks better-sqlite3 whole so the database thread can load it", () => {
+    const patterns = asarUnpackPatterns(parsed);
+    const matches = universalMinimatch();
+    for (const file of [
+      "node_modules/better-sqlite3/lib/index.js",
+      "node_modules/better-sqlite3/lib/methods/transaction.js",
+      "node_modules/better-sqlite3/prebuilds/darwin-arm64.node",
+    ])
+      expect(
+        patterns.some((glob) => matches(file, glob)),
+        `${file} must match asarUnpack`,
+      ).toBe(true);
+  });
+
   it("covers koffi's darwin addons so the universal merge can skip-lipo them", () => {
     const pattern = macX64ArchFiles(parsed);
     const matches = universalMinimatch();

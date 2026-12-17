@@ -20,7 +20,9 @@ A first activation checkpoints completed existing history without scanning it; l
 An incomplete or unavailable source supplies no positive repetition evidence.
 
 `SessionCompletionStore` owns the derived `completions.sqlite` adjunct in the task root, outside the copied session-record folder, including its source cursors, in-flight argument digests and pending compact observations.
-Each whole source line atomically commits its byte position, affected in-flight pairing and pending observation.
+Its database is on the database thread (`src/core/storage/sqliteThread.ts`), so no commit holds the main thread; the store keeps the adjunct's rows in memory, read once when it opens, and reads only those.
+Each scan commits every whole source line it read in one transaction, each line with its byte position, affected in-flight pairing and pending observation, and hands an observation on only once that transaction is kept.
+A failed write makes the store read the adjunct again before its next call; a source activated again in the same run starts where its first activation did, so a lost first checkpoint does not skip the lines written after it.
 A previously checkpointed source is rejected before content fingerprinting.
 A conversation's file name is its stable stream identity, so moving the task folder rebinds its location without recounting the kept recovery copy.
 If the existing deletion owner replaces a transcript, observation anchors at its new end and discards incomplete pairing, without replaying the rewritten content or inventing new completions.
@@ -45,7 +47,7 @@ Normal compaction, including Claude's compact summary, does not reset counts.
 
 The consumer accepts each stream's durable sequence in order, ignores redelivery and refuses gaps until the existing recovery path supplies them.
 Its transaction commits the processed sequence, affected operation row, notice identity and the inbox's once-named wake together.
-The work-side source acknowledges its pending observation only after its downstream owner has kept it.
+The work-side source acknowledges its pending observation only after its downstream owner has kept it, deleting its row in its next write or at close; a crash before then hands it on again, which the consumer ignores.
 A crash therefore retries the same notice identity without incrementing counts or rehashing pictures.
 This is logical notice deduplication through the existing inbox, not an exactly-once promise about model execution.
 
@@ -71,3 +73,4 @@ Observation retains no completed image buffers and imposes no approximate evicti
 Period retirement deletes the previous period's derived operation rows; session records and inbox semantics stay unchanged.
 
 The behavior and deterministic work checks live in `src/core/pi/repetition.contract.test.ts`, including actual read-tool picture results, both source dialects, interleaving, changed errors, guidance, compaction, ordering, duplicate delivery and crash/restart.
+`src/core/storage/sessionCompletionStore.test.ts` checks the adjunct's order with a crash or a failed write at every one of a conversation's writes and hand-ons, and every ordered pair of them.

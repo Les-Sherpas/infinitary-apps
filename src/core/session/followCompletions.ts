@@ -43,14 +43,14 @@ export async function followCompletions(
     // directories or indexes for a session that has not written anything.
     if (!store) {
       if (!existsSync(path) && !existsSync(journal)) return;
-      store = new SessionCompletionStore(journal, now);
-      store.activate(initial, baseline);
+      store = await SessionCompletionStore.open(journal, now);
+      await store.activate(initial, baseline);
     }
     if (recovering) {
-      store.recover(listener, dirname(path));
+      await store.recover(listener, dirname(path));
       recovering = false;
     }
-    store.scan(path, listener);
+    await store.scan(path, listener);
   };
   const safelyScan = async () => {
     try {

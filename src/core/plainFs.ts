@@ -19,3 +19,18 @@ const plain: typeof NodeFs = process.versions.electron
 export const { createReadStream, statSync } = plain;
 export const { chmod, cp, lstat, mkdir, readdir, readFile, readlink, rename, rm, utimes } =
   plain.promises;
+
+/** A path segment that is an asar archive, plus the separator after it. */
+const ASAR_SEGMENT = /([^/\\]+\.asar)([/\\])/;
+
+/**
+ * The same file as it really sits on disk, next to the archive rather than
+ * inside it, or undefined for a path outside any archive. electron-builder
+ * unpacks native trees to `<name>.asar.unpacked/` for exactly this reason:
+ * a program the app starts, or a native module a thread loads, cannot be
+ * read from inside the archive. No Claude client ships in the archive any
+ * more (F14), but an override may still name one, and the guard costs nothing.
+ */
+export function unpackedAsarPath(path: string): string | undefined {
+  return ASAR_SEGMENT.test(path) ? path.replace(ASAR_SEGMENT, "$1.unpacked$2") : undefined;
+}
