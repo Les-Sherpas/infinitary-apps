@@ -68,6 +68,8 @@ A note's words, and every name, are drawn as text, never as markup.
 ## The bot check, limits and Report
 
 Before a browser's first vote or note, and before a report, Cloudflare Turnstile checks that a person is there (`src/share-page/turnstile.ts`); its script loads only then, so a page that is only read loads nothing from anyone else.
+Turnstile runs in a frame of its own, `check.html` at the card frame's address, never in the page: its script can read the address of the page it runs in, and the page's address carries the link's key after `#`.
+The check frame's address carries only the page's language, it hears nothing from the page, and it sends the page only the check's token or that the check failed, to the page's address alone; its policy (`_headers`) lets it load and connect only to Turnstile.
 When the check fails, cannot load or has no site key, the page says nothing was sent; a note's words stay in its box until the service takes the note.
 The service holds every limit (docs/share-service.md there): the page says what each refusal means.
 Report sends the link's key and a reason, so the person who judges it can open the page; reports from three networks pause the link.
@@ -97,7 +99,7 @@ Every answer carries `X-Robots-Tag: noindex, nofollow, noarchive`, the page name
 
 ## The page's bundle
 
-`node scripts/build-share-page.ts` builds the page into one folder: `index.html` for `/c/*`, `frame.html` for the frame's address, `assets/`, `fonts/` and `_headers`, the headers each part is served with.
+`node scripts/build-share-page.ts` builds the page into one folder: `index.html` for `/c/*`, `frame.html` and `check.html` for the frame's address, `assets/`, `fonts/` and `_headers`, the headers each part is served with.
 With `--archive <folder> --version <version>` it also writes `share-page-<version>.tar.gz`, whose bytes depend only on the files, and `share-page-<version>.tar.gz.sha256`.
 The release workflow builds both at the release's version and attaches them to the release: the bundle and checksum the host of the page's two addresses, in the `infinitary-infra` repository, takes.
 
@@ -106,4 +108,6 @@ The release workflow builds both at the release's version and attaches them to t
 `pnpm exec playwright test --config playwright.share-page.config.ts` runs the page in Chromium, Firefox and WebKit at 390 and 1280 px.
 `share-page.yml` runs them on GitHub's hosted Linux for each pushed task branch and pull request that touches the page, its sealing, its frame or its words; Firefox starts only there.
 Its setup builds the page for local addresses, makes each saved card in `tests/share-page/cards/`, kept as the app saved it and left out of the linter (`plan-without-preview.html` is the saved plan card with its playable preview taken out, the shape of a plan card without one), into an envelope as the app does, and serves the page, the frame and a collector at three addresses (`tests/share-page/server.ts`).
-The tests run against a stand-in of the share service (`tests/share-page/standIn.ts`), which follows the service's rules for what a viewer sees; with `SHARE_SERVICE=http://localhost:8787` they run against the service itself under `wrangler dev`, which the stand-in's pause and report lists skip.
+The tests run against a stand-in of the share service (`tests/share-page/standIn.ts`), which follows the service's rules for what a viewer sees; with `SHARE_SERVICE=http://localhost:8787` they run against the service itself under `wrangler dev` (docs/share-service.md there), set up as that page says with `SHARE_OPERATOR_TOKEN` naming its operator token, so the Report test reads the operators' list; the pause test sends three reports, each naming a different network in `CF-Connecting-IP`.
+`tests/share-page/kept.spec.ts` makes every kind of request and message the page sends once, and checks that the link's key goes out only in a Report and that a typed name or note never reaches the card's frame.
+`tests/share-page/bundle.spec.ts` checks the release archive and the headers each part is served with.
