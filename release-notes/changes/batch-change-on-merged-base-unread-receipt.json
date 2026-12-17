@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "batch-change-on-merged-base-unread-receipt",
+      "kind": "fix",
+      "title": "A change built on a merged change joins a batch once brought up to date",
+      "body": "A change your crew built on another task's approved version could stay left out of every batch after that task merged, when the app had not recorded which commit on the main branch merged that task. Once its branch is brought up to date with the main branch, it now goes in the next batch with only its own commits.",
+      "area": "projects",
+      "noPicture": "Nothing on screen changes: the change now reaches a batch instead of staying left out.",
+      "noDocsSite": "No docs site page describes how a batch takes a change built on another change.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
