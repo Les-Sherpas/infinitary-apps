@@ -175,6 +175,37 @@ describe("FirstmateAgent taking back a message", () => {
     await finish(f);
   });
 
+  // The delivery record saves a listed call for the listed messages alone,
+  // so the gate counts the same ones and never refuses work the undo would
+  // not list.
+  it("lets a call through that lists only another message, and refuses a list naming the taken-back one", async () => {
+    const f = setup({ silent: true });
+    await f.agent.converse("start a task to delete the old logs");
+    const first = newest(f);
+    await f.agent.converse({ text: "also file the pagination bug" });
+    const second = newest(f);
+    expect(f.agent.takeBack(second.id)).toEqual({ outcome: "stopping" });
+    const listed = await createTask(f, { title: "Delete the old logs", ask_id: [first.id] });
+    expect(textOf(listed)).not.toContain("took back");
+    for (const ask_id of [[second.id], [first.id, second.id]]) {
+      const refused = await createTask(f, { title: "File the pagination bug", ask_id });
+      expect(textOf(refused), ask_id.join("+")).toContain(
+        `The captain took back message ${second.id}`,
+      );
+    }
+    const titles = f.tasks.list().map((task) => task.title);
+    expect(titles).toContain("Delete the old logs");
+    expect(titles).not.toContain("File the pagination bug");
+    const filed = f.tasks.list().find((task) => task.title === "Delete the old logs");
+    const refs = (id: string) =>
+      f.tasks.capture.getAsk(id)?.deliveryFacts.entries.map((entry) => entry.ref);
+    expect({ first: refs(first.id), second: refs(second.id) }).toEqual({
+      first: [filed?.id],
+      second: [],
+    });
+    await finish(f);
+  });
+
   it("asks the first mate once, after the turn, to undo what the message caused, by task key", async () => {
     const f = setup({ silent: true });
     await f.agent.converse("start a task to delete the old logs");

@@ -332,10 +332,10 @@ describe("a filing's one source", () => {
 // "" is saved in no captain message's delivery record": an action is saved
 // for the messages its ask_id names; for none when it gives ask_id "", or an
 // origin and no ask_id; and for every message the turn read only when it
-// names neither. The take-back gate counts a call for the same messages,
-// except a list-form ask_id, which INF-14119 owns. Checked in every
-// combination of three tools, up to two read messages, one run or one card
-// choice read, six ask_id forms and four origin forms.
+// names neither. The take-back gate counts a call for the same messages, a
+// list-form ask_id's included. Checked in every combination of three tools,
+// up to two read messages, one run or one card choice read, seven ask_id
+// forms and four origin forms.
 describe("the messages an action's delivery is saved for", () => {
   const run: TurnOrigin = {
     origin: { kind: "automation", ruleId: "91e2cfe0", name: "Outside intake", run: 1277 },
@@ -365,7 +365,15 @@ describe("the messages an action's delivery is saved for", () => {
       for (const name of ["emit_card", "create_task", "settle_task"])
         for (const read of [[], [first.id], [first.id, second.id]])
           for (const held of [[], [run], [click]])
-            for (const asks of ["omitted", "empty", "first", "second", "list", "both"] as const)
+            for (const asks of [
+              "omitted",
+              "empty",
+              "first",
+              "second",
+              "list",
+              "both",
+              "repeated",
+            ] as const)
               for (const origin of [undefined, "", "91e2cfe0#1277", "card-intake-plan"]) {
                 cases += 1;
                 sources = held;
@@ -393,6 +401,7 @@ describe("the messages an action's delivery is saved for", () => {
                   second: second.id,
                   list: [first.id],
                   both: [first.id, second.id],
+                  repeated: [first.id, first.id],
                 }[asks];
                 const params = {
                   ...(askId !== undefined ? { ask_id: askId } : {}),
@@ -407,19 +416,18 @@ describe("the messages an action's delivery is saved for", () => {
                 }
                 const label = `${name}, read ${read.length} message(s), held ${held.map(({ refs }) => refs[0]).join("+") || "nothing"}, ask_id ${asks}, origin ${origin}`;
                 if (credited === undefined) continue;
-                const named = Array.isArray(askId) ? askId : askId ? [askId] : [];
+                const named = Array.isArray(askId) ? [...new Set(askId)] : askId ? [askId] : [];
                 const expected =
                   named.length > 0 ? named : asks === "empty" || origin ? [] : [...readSet];
                 expect(credited, label).toEqual(expected);
-                if (!Array.isArray(askId))
-                  expect(creditedAsks(params, readSet), label).toEqual(credited);
+                expect(creditedAsks(params, readSet), label).toEqual(credited);
                 if (read.length === 0) continue;
                 if (named.length > 0) ran.named += 1;
                 else if (asks === "empty") ran.empty += 1;
                 else if (origin) ran.loneOrigin += 1;
                 else ran.omitted += 1;
               }
-      expect(cases).toBe(648);
+      expect(cases).toBe(756);
       // Each way of naming ran with a message read, and some calls were
       // refused, so neither the record nor the refusals went unchecked.
       for (const [way, count] of Object.entries(ran)) expect(count, way).toBeGreaterThan(0);

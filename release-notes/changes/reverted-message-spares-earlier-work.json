@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "reverted-message-spares-earlier-work",
+      "kind": "fix",
+      "area": "firstmate",
+      "title": "Reverting a message no longer blocks work for your earlier one",
+      "body": "When you send two messages and revert the second while your first mate is still working on them, it can now start or file the work your first message asked for. Before, some of that work could be refused as if it belonged to the message you reverted.",
+      "noPicture": "This changes which of the first mate's steps a reverted message refuses, not how any view looks.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
