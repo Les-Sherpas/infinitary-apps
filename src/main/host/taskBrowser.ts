@@ -39,6 +39,7 @@ import { readInstalledBrowserPolicy } from "./chrome/chromePolicy";
 import { findInstalledBrowser, ownBrowserArguments } from "./chrome/findChrome";
 import { installedEngineOrder, openInEngine } from "./engineChoice";
 import { systemClipboard } from "./pageClipboard";
+import { givePagePrompt } from "./pagePrompt";
 import {
   AskGrants,
   cookieUrl,
@@ -727,6 +728,7 @@ async function drivePage(
     protocolMessage(shared, state, method, params, sessionId || undefined);
   });
   await prepareProtocolPage(shared, state);
+  await givePagePrompt(shared.sendTo);
 
   let lastStatus: number | undefined;
   const watchAgain = (): void => {

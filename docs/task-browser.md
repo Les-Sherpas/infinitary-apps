@@ -975,6 +975,9 @@ The host makes each page (`src/main/host/taskBrowser.ts`, behind `HostTaskBrowse
 - A page's alert or confirm puts nothing on the desktop, and only the protocol's answer reaches the page ("A page's dialog").
   Electron's own answer is a box attached to the page's window, which a Mac shows to hold it and every system disables under it, and the box stays after the protocol has answered, so the host removes Electron's own handler from each page (`leaveDialogsToProtocol`).
   Chromium tells the protocol of a dialog before Electron, in the same call, so a dialog the protocol did not hear, such as one a second page raises before its protocol is enabled, is answered Cancel at once rather than left waiting for nobody.
+- A page's `prompt` raises a dialog as an alert's does, and returns the captain's words, or nothing on Cancel ("A page's dialog").
+  Electron replaces the main frame's `prompt` with one that throws, in the page's world and its own, so the host gives each new document a `prompt` of its own after Electron's (`givePagePrompt`, `src/main/host/pagePrompt.ts`).
+  It calls Chromium's own `prompt` in a world the protocol makes, which Electron leaves alone, through an event the page dispatches and that world hears in the same call, so the page's script stays stopped on the dialog; the event's name is new for each page.
 - Every page and frame believes it is in front (`Emulation.setFocusEmulationEnabled`), since its hidden window never is: a site that waits until it is looked at, or reads the clipboard only in front, works as it does in a person's browser.
 - Every page uses an ordinary Chrome user agent, without Infinitary's name and version or Electron's token; reloading and navigating keep it.
   The host sets it on each page through Electron, and makes it Electron's fallback (`app.userAgentFallback`) when the task browser is made, before any page opens.
