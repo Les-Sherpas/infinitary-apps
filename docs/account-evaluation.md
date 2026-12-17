@@ -307,13 +307,15 @@ Its cases are conversations as the client folded them, each in its own folder.
 A cut case is the person's own conversation: keep its folder, and any quote from it, out of the repository.
 
 `run` folds each case with `/compact` under the first mate's Claude prompt, handing the fold each `--variant`'s instructions as the seat hands its own; `none` is the client's default summary.
-`recorded` adds each cut case's real summary as the variant `recorded`: a manual fold writes a shorter summary than the conversation's own automatic one, so compare variants with each other and read `recorded` for the size the first mate's conversations reach.
+`recorded` adds each cut case's real summary as the variant `recorded`: a manual fold of the default writes a shorter summary that keeps far fewer asks than the conversation's own automatic one, so the manual default overstates a variant's gain.
+Judge a variant against `recorded` on the cut cases, the summaries the first mate really had, and against the manual default only to compare words under the same conditions.
 `score` counts each summary's tokens and has the model judge it against the case's labels, reporting each variant on the tuning and held-out cases:
 
 - `askKept`: open asks the summary still carries as open, quoted or reworded.
 - `askVerbatim`: open asks kept in the captain's words, nine in ten of the ask's four-word runs found in the summary.
 - `promiseKept` and `inFlightKept`: promises still owed and work in flight the summary names.
 - `closedShownOpen`: answered or replaced asks the summary shows as still open, where lower is better.
+- `asksOpen`: precision, recall, F1 and accuracy of which asks the summary shows as open, the open and closed asks together.
 - `medianTokens`, `maxTokens` and `withinSize`, the share at or under 7,000 tokens.
 - `codeOrFiles`: summaries with a fenced block or a filled "Files and Code Sections" section.
 - `medianCopied`: the share of six-word runs copied from the carried summary; `medianKeys`: task keys named.

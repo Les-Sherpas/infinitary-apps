@@ -160,6 +160,18 @@ export type CaseScore = {
 
 const share = (hits: number, total: number) => (total === 0 ? undefined : hits / total);
 
+/** How well a summary tells open asks from closed ones: an open ask it carries is a true positive. */
+function asksOpen(asks: Judgment["asks"], closed: Judgment["closed"]) {
+  const kept = asks.filter((a) => a !== "missing").length;
+  const wrong = closed.filter((c) => c === "shown-open").length;
+  return {
+    precision: share(kept, kept + wrong),
+    recall: share(kept, asks.length),
+    f1: share(2 * kept, kept + wrong + asks.length),
+    accuracy: share(kept + closed.length - wrong, asks.length + closed.length),
+  };
+}
+
 /** Each measure across a variant's cases, pooled over items so a case with more labels weighs more. */
 export function aggregate(scores: CaseScore[]) {
   const all = <T>(pick: (score: CaseScore) => T[]) => scores.flatMap(pick);
@@ -180,6 +192,7 @@ export function aggregate(scores: CaseScore[]) {
     promiseKept: share(promises.filter((p) => p === "kept").length, promises.length),
     inFlightKept: share(inFlight.filter((p) => p === "kept").length, inFlight.length),
     closedShownOpen: share(closed.filter((c) => c === "shown-open").length, closed.length),
+    asksOpen: asksOpen(asks, closed),
     medianTokens: median(tokens),
     maxTokens: tokens.length ? Math.max(...tokens) : undefined,
     withinSize: share(tokens.filter((t) => t <= 7000).length, tokens.length),
