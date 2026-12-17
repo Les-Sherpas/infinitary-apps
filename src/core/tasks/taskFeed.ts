@@ -127,9 +127,11 @@ export function taskFeedLine(record: FeedSubject, event: TaskEvent): FeedLine | 
       const retry = retryOf(data.retry);
       // Only the honest retry tries again, and its line says so; any other
       // failure, fatal or not, in words no rule names says who hears it.
+      // Only a crewmate's turn or merge leaves its task alive after a failure,
+      // and a later return to the queue clears the assignee, never who heard it.
       const problem = retry
         ? crewProblemSaid(error, typed)
-        : unretriedProblemSaid(error, typed, Boolean(record.assignee));
+        : unretriedProblemSaid(error, typed, !fatal || Boolean(record.assignee));
       const words = typeof problem === "string" ? problem : englishOf(problem);
       // A custom connection's refused request keeps the server's own reason
       // beside its words (docs/custom-api.md, "P1: guarded transport"): the

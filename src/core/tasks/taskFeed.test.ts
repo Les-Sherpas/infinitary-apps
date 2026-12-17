@@ -135,6 +135,14 @@ describe("task feed updates", () => {
     );
   });
 
+  // INF-14709: a task that goes back to the queue loses its assignee, but the first
+  // mate still heard the failure its crewmate's turn left.
+  it("keeps naming the first mate on a Problem line once its task went back to the queue", () => {
+    expect(
+      taskFeedLine({ ...record, assignee: null }, event("failed", { fatal: false }))?.text,
+    ).toBe("Problem: something went wrong - your first mate is told");
+  });
+
   it("keeps built-in-place and unassigned close updates without a title", () => {
     expect(
       taskFeedLine(
