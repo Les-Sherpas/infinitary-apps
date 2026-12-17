@@ -15,7 +15,7 @@ source:
   "#stable-or-alpha":
     "0f0cd436ad84740e"
   "#your-other-computers-and-your-phone":
-    "25f753e1ca7bb333"
+    "ae414cd61de183b3"
   "#remove-infinitary":
     "6659f0c5d2ba7679"
   "#what-deletes-your-saved-work":
@@ -103,7 +103,7 @@ Si la instalación no puede terminar, no cambia nada y el trabajo de tu tripulac
 
 ## Estable o alfa {#stable-or-alpha}
 
-Configuración → **General** tiene una fila **Canal de actualización** en **Versión** en una copia de Mac de la página de descargas, en Windows y en Linux desde el paquete .deb o .rpm o una AppImage.
+Configuración → **General** tiene una fila **Canal de actualizaciones** en **Versión** en una copia de Mac de la página de descargas, en Windows y en Linux desde el paquete .deb o .rpm o una AppImage.
 **Estable** sigue las versiones publicadas, y **Alfa** incluye versiones tempranas.
 Cambiar de canal nunca instala una versión más antigua: en una alfa más nueva que la última estable, **Estable** espera a la siguiente estable.
 Una copia de Homebrew, Arch, Omarchy o NixOS sigue el canal que instaló su paquete.
@@ -127,11 +127,15 @@ Una copia de Homebrew ejecuta su actualización de Homebrew en cuanto Homebrew o
 En un PC con Windows, el trabajo guarda su propia copia de Infinitary, aparte de la app instalada, desde su primera actualización; después, la app de ese PC ejecuta su instalador y ese trabajo sigue en marcha.
 Cuando esa app no puede actualizarse por sí sola, como una copia de un paquete .deb o .rpm, que pide una contraseña, su fila y una tarjeta dicen qué hacer ahí.
 
-Desde una computadora que controla a tu primer oficial, también puedes actualizar la computadora donde vive tu primer oficial.
-Configuración → **General** tiene una fila para Infinitary en esa computadora.
-Cuando esa computadora tiene una actualización lista, presiona **Actualizar** seguido de su nombre.
-Infinitary pregunta primero: nombra el trabajo en curso que termina antes del reinicio, y dice que alguien tiene que estar en esa computadora si la nueva versión no se inicia.
+En una computadora que controla a tu primer oficial, las actualizaciones empiezan en la computadora donde vive tu primer oficial, ya que todas las demás computadoras siguen luego su versión.
+Al final de Configuración → **General**, el área de actualizaciones empieza con la fila de esa computadora, etiquetada **Primer oficial**: su versión, en qué punto está su actualización y cuándo buscó por última vez.
+**Buscar actualizaciones** a su lado busca ahora para esa computadora, igual que **Buscar actualizaciones** en la búsqueda de comandos, **Buscar actualizaciones…** en el menú Infinitary y el botón redondo arriba a la derecha.
+Cuando tiene una actualización lista, presiona **Actualizar** seguido de su nombre.
+Infinitary vuelve a mirar y luego pregunta primero: nombra la versión, las computadoras que la siguen, el trabajo en curso que termina antes del reinicio, y dice que alguien tiene que estar en esa computadora si la nueva versión no se inicia.
 Mientras se guarda ese trabajo, **Actualizar más tarde** deja la actualización para después.
+Debajo, una fila por cada una de tus otras computadoras muestra su versión y cuánto ha avanzado en seguirla; la computadora en la que estás lleva la etiqueta **Esta computadora**, y una computadora que necesita que estés ahí ofrece **Abrir Dispositivos**.
+En la computadora en la que estás, **Canal de actualizaciones** fija el canal de la computadora donde vive tu primer oficial, que todas las demás computadoras siguen.
+La computadora en la que estás nunca ofrece ni instala una versión más nueva que la de la computadora donde vive tu primer oficial.
 Tu teléfono también puede iniciar esa actualización, después de preguntarte primero.
 Consulta [Tus otras computadoras](/es/your-other-computers/) y [iPhone y iPad](/es/iphone-and-ipad/).
 

@@ -85,6 +85,7 @@ describe("the first mate's computer's update, as a paired view sees it", () => {
       waitingFor: [],
       stops: { tasks: ["Fix the flaky test"], jobs: 2 },
       problem: null,
+      channelChoice: false,
     });
   });
 
@@ -163,6 +164,36 @@ describe("the first mate's computer's update, as a paired view sees it", () => {
   });
 });
 
+// INF-14651's plan, the captain's "the first mate update flow ... doesn't even
+// allow manual checking for update": a window controlling this computer
+// checks its release source now and changes its channel, as its own rows do.
+describe("checking and choosing the channel of the first mate's computer from a view", () => {
+  it("reads the release source now and says when it last answered", async () => {
+    const mac = updater(macStatus({ checkedAt: 1_000 }));
+    const checkNow = vi.fn(async () => {
+      mac.move({ checkedAt: 2_000, latestVersion: "0.7.2-alpha.600" });
+      return mac.updates.getStatus();
+    });
+    const home = createHomeUpdates({ updates: { ...mac.updates, checkNow }, stops });
+    expect(await home.check()).toMatchObject({ offered: "0.7.2-alpha.600", checkedAt: 2_000 });
+    expect(checkNow).toHaveBeenCalledTimes(1);
+  });
+
+  it("changes the channel only where its own Update channel row offers the choice", async () => {
+    const mac = updater(macStatus({ channelChoice: true }));
+    const setChannel = vi.fn(async (next: "stable" | "alpha") => {
+      mac.move({ channel: next });
+      return mac.updates.getStatus();
+    });
+    const home = createHomeUpdates({ updates: { ...mac.updates, setChannel }, stops });
+    expect(await home.channel("stable")).toMatchObject({ channel: "stable", channelChoice: true });
+    expect(setChannel).toHaveBeenCalledWith("stable");
+    mac.move({ channelChoice: false });
+    expect(await home.channel("alpha")).toMatchObject({ channel: "stable", channelChoice: false });
+    expect(setChannel).toHaveBeenCalledTimes(1);
+  });
+});
+
 // INF-12012 (INF-12006's approved allowed-once route, part C): a Linux package
 // whose update asks for a password names the one line that ends that, and
 // once it stands its Update works from any app open elsewhere.
@@ -192,14 +223,17 @@ describe("a Mac whose first mate a command started", () => {
     let open = false;
     const ask = vi.fn(
       async (
-        _step: "status" | "install" | "later",
+        _step: "status" | "install" | "later" | "check",
         _from?: string,
         _options?: UpdateInstallOptions,
       ) => macStatus(),
     );
+    const channel = vi.fn(async (next: "stable" | "alpha") => macStatus({ channel: next }));
     const window: UpdatingWindow = {
       open: () => open,
       ask,
+      channel,
+      checks: () => true,
       start: vi.fn(() => {
         if (comes) setTimeout(() => (open = true), 5);
       }),
@@ -216,6 +250,40 @@ describe("a Mac whose first mate a command started", () => {
     await vi.waitFor(() => expect(ask).toHaveBeenCalledWith("install", "the phone"));
     // The first mate never installs the copy itself: only the window does.
     expect(mac.install).not.toHaveBeenCalled();
+  });
+
+  // The window installs from its own reading of the releases and the channel, so INF-14651's check
+  // and channel change reach it, never only the first mate's own updater.
+  it("has its open window check and follow the channel, and itself once a window from before is open", async () => {
+    const mac = updater(macStatus({ checkedAt: 1_000, channelChoice: true }));
+    const checkNow = vi.fn(async () => macStatus({ checkedAt: 3_000 }));
+    const setChannel = vi.fn(async () => macStatus());
+    let shown = macStatus({ checkedAt: 1_000, channelChoice: true });
+    let answers = true;
+    const window: UpdatingWindow = {
+      open: () => true,
+      ask: async (step) => {
+        if (step === "check") shown = { ...shown, checkedAt: 2_000 };
+        return shown;
+      },
+      channel: async (next) => {
+        shown = { ...shown, channel: next };
+        return shown;
+      },
+      checks: () => answers,
+    };
+    const home = createHomeUpdates({
+      updates: { ...mac.updates, checkNow, setChannel },
+      window,
+      stops,
+    });
+    expect((await home.check()).checkedAt).toBe(2_000);
+    expect(checkNow).not.toHaveBeenCalled();
+    expect(await home.channel("stable")).toMatchObject({ channel: "stable", channelChoice: true });
+    answers = false;
+    expect(await home.check()).toMatchObject({ checkedAt: 3_000, channelChoice: false });
+    expect((await home.channel("alpha")).channel).toBe("stable");
+    expect(setChannel).toHaveBeenCalledTimes(1);
   });
 
   it("says the update did not start when the window never opens", async () => {

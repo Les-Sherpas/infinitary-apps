@@ -5,7 +5,7 @@ source:
   "#the-sections":
     "08a7ecd211af637e"
   "#general":
-    "afebfe4d9750ce5e"
+    "4d08e39a17869528"
   "#appearance":
     "501de18110f14488"
   "#fonts":
@@ -100,6 +100,7 @@ description: 설정의 각 항목에 무엇이 있는지 알려 주고, 일반�
   [컴퓨터 밖으로 나가는 것](/ko/what-leaves-your-computer/#diagnostics-the-one-switch-that-sends-to-us)을 보세요.
 - **버전**은 쓰고 있는 버전을 알려 주고, 보여 줬던 릴리스 노트를 다시 열어요.
   그 아래에서 Infinitary가 최신 상태인지 알려 주고, **업데이트 확인** 같은 버튼이 있어요.
+  일등항해사를 다루는 컴퓨터에서는 업데이트 영역이 대신 일등항해사가 있는 컴퓨터로 시작하고, 그다음 그 버전을 따르는 각 컴퓨터가 이어져요.
   [Infinitary 업데이트와 제거](/ko/update-and-remove/)를 보세요.
 
 조직이 관리하는 컴퓨터에서는 일반에 **조직에서 설정함**도 있어요: 조직의 정책이 끄는 것과 각 설정이 어디서 오는지 보여 줘요.

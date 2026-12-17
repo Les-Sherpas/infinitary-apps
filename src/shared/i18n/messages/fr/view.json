@@ -35,6 +35,7 @@
   "viewLineControlOff": "ne peut pas être contrôlé d’ici",
   "viewModelCheckUpdateThere": "Mettez à jour Infinitary sur {mac} avant de rechercher de nouveaux modèles ici.",
   "viewOwnListOutOfReach": "{mac} est hors de portée. Réessayez une fois qu’il est de retour.",
+  "viewOwnUpdatePastHome": "Cet ordinateur suit l’ordinateur du second, qui exécute {version}. Mettez d’abord à jour cet ordinateur-là.",
   "viewPillControlOff": "Cet ordinateur prend du travail pour votre second sur {name}. Il ne peut pas le contrôler. Pour le contrôler d’ici, activez Peut contrôler votre second pour cet ordinateur dans Réglages → Appareils sur {name}.",
   "viewPillNewer": "{name} utilise une version plus récente d’Infinitary. Mettez Infinitary à jour sur cet ordinateur pour apporter des modifications.",
   "viewPillNewerHears": "{name} a un Infinitary plus récent. Votre second entend toujours vos messages, et les boutons reviennent une fois Infinitary mis à jour sur cet ordinateur.",

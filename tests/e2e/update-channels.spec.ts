@@ -12,6 +12,7 @@ import {
   upgradeCommandFor,
 } from "../../src/core/update/updateChannels";
 import { pillWords } from "../../src/renderer/src/devices/viewWords";
+import * as m from "../../src/shared/i18n/messages.generated";
 import { PROTOCOL_MAJORS_BEHIND, PROTOCOL_VERSION } from "../../src/shared/ipc";
 import type { UpdateChannel, UpdateStatus } from "../../src/shared/update";
 import {
@@ -35,7 +36,7 @@ import { pressKey, runFromSearch } from "./windowKeys";
  * upgrade command names. Each journey runs the real app against a stand-in
  * of the public tap whose targets come from the producer the release
  * writer uses (`buildUpdateTarget`). An app controlling Firstmate on
- * another Mac is offered its own update the same way (docs/view.md).
+ * another Mac follows that Mac's version and chooses its channel (docs/view.md).
  */
 
 const artifacts = () => test.info().outputPath("update-channels");
@@ -208,21 +209,28 @@ test("an alpha installation is offered alpha.10 over alpha.2 with the alpha cask
   });
 });
 
-test("a Mac controlling a newer Firstmate on another Mac is offered its own update", async () => {
+// INF-14651's plan, the captain's "updating the first mate instance is the happy path": this
+// computer follows the first mate's computer and offers no update of its own, so one that cannot
+// catch up by itself says why in the notice, across the version split that leaves it reading only.
+test("a Mac controlling a newer Firstmate on another Mac says it cannot catch up by itself", async () => {
   tap = await startTap();
-  tap.reply.targets = published({ alpha: target("0.1.30-alpha.5") });
-  // The Mac where Firstmate lives runs the newest alpha, on a contract major
-  // that broke views, beyond the window this Mac's own contract is answered in (docs/contract.md).
+  // The Mac where Firstmate lives runs this build's own version, the newest published: its device
+  // list keeps what an app says of catching up with that version alone, and takes no stand-in.
+  const { version } = JSON.parse(readFileSync("package.json", "utf8")) as { version: string };
+  tap.reply.targets = published({ stable: target(version) });
+  // It speaks a contract major that broke views, beyond the window this Mac's own contract is
+  // answered in (docs/contract.md).
   const newerMajor = Number(PROTOCOL_VERSION.split(".")[0]) + PROTOCOL_MAJORS_BEHIND + 1;
   const pro = await launchApp({
     withMockProvider: true,
     env: {
       ...tap.env,
       INFINITARY_DEVICE_NAME: "MacBook Pro",
-      INFINITARY_UPDATE_CURRENT_VERSION: "0.1.30-alpha.5",
       INFINITARY_CONTRACT_VERSION: `${newerMajor}.0.0`,
       // A major that broke views moves the floor to itself (docs/contract.md).
       INFINITARY_VIEW_FLOOR: `${newerMajor}`,
+      // A major folds the names before it in, so its home lists none of them.
+      INFINITARY_CONTRACT_CHANGES_WITHOUT: "home-update,home-update-check,app-follows-home",
     },
   });
   let air: LaunchedApp | undefined;
@@ -232,7 +240,7 @@ test("a Mac controlling a newer Firstmate on another Mac is offered its own upda
       env: {
         ...tap.env,
         INFINITARY_DEVICE_NAME: "MacBook Air",
-        INFINITARY_UPDATE_CURRENT_VERSION: "0.1.28-alpha.3",
+        INFINITARY_UPDATE_CURRENT_VERSION: "0.0.1",
       },
     });
     await recordOpenedPages(air);
@@ -265,13 +273,14 @@ test("a Mac controlling a newer Firstmate on another Mac is offered its own upda
       )
       .toBe(words);
     await expect(promptInput(air.page)).toHaveValue("");
-    await expectOffer(air, {
-      version: "0.1.30-alpha.5",
-      installed: "0.1.28-alpha.3",
-      channel: "alpha",
-      picture: "view-newer-there",
-    });
-    await expectNoOffer(pro.page, { currentVersion: "0.1.30-alpha.5", channel: "alpha" });
+    await air.page.getByRole("button", { name: m.shellUpdateAvailable({ version }) }).click();
+    const notice = air.page.locator("[data-home-update-notice]");
+    await expect(notice).toContainText("MacBook Air");
+    await expect(notice).toContainText(
+      `${m.settingsHomeFollowerCannot()} ${m.devicesAppWhyInstallation({ version })}`,
+    );
+    await regionShot(notice, `${artifacts()}/view-newer-there.png`);
+    await expectNoOffer(pro.page, { currentVersion: version });
   } finally {
     await air?.close();
     await pro.close();
@@ -412,10 +421,10 @@ test("a deb copy on an old alpha chooses Stable in Settings and is offered the s
     .toMatchObject({ channel: "stable", latestVersion: "0.8.13" });
 });
 
-// INF-8407: the reported PC was a window controlling Infinitary on another
-// computer. Its Update channel row belongs to its own copy: the choice saves
-// in its own data folder and leaves the computer it controls alone.
-test("a deb window controlling another computer chooses its own channel", async () => {
+// INF-8407: the reported PC was a window controlling Infinitary on another computer, and could
+// not choose Stable there. INF-14651's plan, which the captain approved: every computer follows
+// the first mate's computer, so that window's Update channel row sets that computer's channel.
+test("a window controlling another computer chooses that computer's channel", async () => {
   test.skip(process.platform !== "linux", "a deb copy is a Linux installation");
   tap = await startTap();
   tap.reply.builds = {
@@ -425,10 +434,15 @@ test("a deb window controlling another computer chooses its own channel", async 
       channels: { stable: debBuild("0.8.13"), alpha: debBuild("0.8.14-alpha.106") },
     },
   };
+  const installed = {
+    ...tap.env,
+    INFINITARY_UPDATE_CURRENT_VERSION: "0.8.9-alpha.42",
+    INFINITARY_UPDATE_LINUX_PACKAGE: "deb",
+  };
   const homeData = scratchDir("fm-update-view-home-");
   const home = await launchApp({
     userDataDir: homeData,
-    env: { ...tap.env, INFINITARY_DEVICE_NAME: "Home computer" },
+    env: { ...installed, INFINITARY_DEVICE_NAME: "Home computer" },
   });
   let view: LaunchedApp | undefined;
   try {
@@ -438,12 +452,7 @@ test("a deb window controlling another computer chooses its own channel", async 
     const viewData = scratchDir("fm-update-view-");
     view = await launchApp({
       userDataDir: viewData,
-      env: {
-        ...tap.env,
-        INFINITARY_DEVICE_NAME: "Linux PC",
-        INFINITARY_UPDATE_CURRENT_VERSION: "0.8.9-alpha.42",
-        INFINITARY_UPDATE_LINUX_PACKAGE: "deb",
-      },
+      env: { ...installed, INFINITARY_DEVICE_NAME: "Linux PC" },
     });
     // Joining starts the window over, so its answer may never return to this page.
     await view.page.evaluate((link) => {
@@ -455,27 +464,23 @@ test("a deb window controlling another computer chooses its own channel", async 
     );
     const { app, page } = view;
     await runFromSearch(app, page, "updates.check");
-    const versionRow = page.locator('[data-setting="version"]');
-    await expect(versionRow.locator("[data-update-line]")).toContainText(
-      UPDATE_NOTICES.available("0.8.14-alpha.106"),
-    );
+    const row = page.locator('[data-setting="update-channel"]');
+    await expect(row).toContainText(m.settingsUpdateChannelFollowsHome({ name: "Home computer" }));
     const choice = page.getByRole("radiogroup", { name: UPDATE_WORDS.channel });
     await pressKey(choice.getByRole("radio", { name: "Alpha", exact: true }), "ArrowLeft");
     await expect(choice.getByRole("radio", { name: "Stable", exact: true })).toBeChecked();
-    await expect(versionRow.locator("[data-update-line]")).toContainText(
-      UPDATE_NOTICES.available("0.8.13"),
-    );
-    expect(JSON.parse(readFileSync(join(viewData, UPDATE_CHANNEL_MARKER), "utf8"))).toEqual({
+    await expect
+      .poll(() => updateStatus(home.page))
+      .toMatchObject({ channel: "stable", latestVersion: "0.8.13" });
+    expect(JSON.parse(readFileSync(join(homeData, UPDATE_CHANNEL_MARKER), "utf8"))).toEqual({
       schemaVersion: 1,
       channel: "stable",
     });
-    expect(existsSync(join(homeData, UPDATE_CHANNEL_MARKER))).toBe(false);
-    if (test.info().repeatEachIndex === 0 && test.info().retry === 0) {
-      await regionShot(
-        page.locator('[data-setting="update-channel"]'),
-        `${test.info().outputPath("evidence")}/view-update-channel.png`,
-      );
-    }
+    // This computer's own copy keeps the channel it had.
+    expect(existsSync(join(viewData, UPDATE_CHANNEL_MARKER))).toBe(false);
+    expect(await updateStatus(page)).toMatchObject({ channel: "alpha" });
+    if (test.info().repeatEachIndex === 0 && test.info().retry === 0)
+      await regionShot(row, `${test.info().outputPath("evidence")}/view-update-channel.png`);
   } finally {
     await view?.close();
     await home.close();

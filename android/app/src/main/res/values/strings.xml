@@ -6197,6 +6197,58 @@
     <string name="settingsGeneralYourPanels">Your panels</string>
     <string name="settingsGeneralYourPanelsOn">The panels your first mate built for you and the ones you added. Off takes them all down until you turn them back on.</string>
     <string name="settingsGeneralYourPanelsSafeMode">Turned off after the app closed twice just after starting. Turn them back on when you are ready.</string>
+    <string name="settingsHomeFollowerAfter">Follows by itself after %1$s.</string>
+    <string name="settingsHomeFollowerAfterHere">Follows by itself after this computer.</string>
+    <string name="settingsHomeFollowerAsks">Waits for you to update it in Devices.</string>
+    <string name="settingsHomeFollowerAway">Catches up the next time it connects.</string>
+    <string name="settingsHomeFollowerBehind">Catching up to %1$s by itself.</string>
+    <string name="settingsHomeFollowerByHand">Update it in Devices after %1$s.</string>
+    <string name="settingsHomeFollowerByHandHere">Update it in Devices after this computer.</string>
+    <string name="settingsHomeFollowerCannot">Cannot catch up by itself.</string>
+    <string name="settingsHomeFollowerFailed">Could not get %1$s.</string>
+    <string name="settingsHomeFollowerGetting">Getting %3$s to match %1$s, %2$s%%.</string>
+    <string name="settingsHomeFollowerGettingHere">Getting %2$s to match this computer, %1$s%%.</string>
+    <string name="settingsHomeFollowerNewer">Runs a newer version than %1$s. Update %1$s to match.</string>
+    <string name="settingsHomeFollowerNewerHere">Runs a newer version than this computer. Update this computer to match.</string>
+    <string name="settingsHomeFollowerOpenDevices">Open Devices</string>
+    <string name="settingsHomeFollowerOutOfReach">Follows %1$s once it is back in reach.</string>
+    <string name="settingsHomeFollowerRestart">Restart %1$s</string>
+    <string name="settingsHomeFollowerRestarting">Restarting on %1$s.</string>
+    <string name="settingsHomeFollowerSame">Same version.</string>
+    <string name="settingsHomeFollowerWaiting">Has %1$s and restarts on it once nobody uses it.</string>
+    <string name="settingsHomeFollowerWaitingHere">Has %1$s and restarts on it once you leave it.</string>
+    <string name="settingsHomeUpdateCheckFailed">Updates could not be checked on %1$s.</string>
+    <string name="settingsHomeUpdateChecksLater">Checking from here works once %1$s runs a newer Infinitary.</string>
+    <plurals name="settingsHomeUpdateConfirmFollowers">
+        <item quantity="one">%2$s follows by itself after.</item>
+        <item quantity="other">%2$s follow by themselves after.</item>
+    </plurals>
+    <string name="settingsHomeUpdateFirstMate">First mate</string>
+    <string name="settingsHomeUpdateFollowers">Computers that follow %1$s</string>
+    <string name="settingsHomeUpdateFollowersHere">Computers that follow this computer</string>
+    <string name="settingsHomeUpdateOutOfReach">%1$s is out of reach, so its update cannot be read.</string>
+    <string name="settingsHomeUpdateOwnCheck">Version %2$s is available, from %1$s\'s own check every 4 hours.</string>
+    <string name="settingsHomeUpdateSavesThere">Update saves running work there first.</string>
+    <plurals name="settingsHomeUpdateStopsJobCount">
+        <item quantity="one">%1$s job</item>
+        <item quantity="other">%1$s jobs</item>
+    </plurals>
+    <plurals name="settingsHomeUpdateStopsJobs">
+        <item quantity="one">%1$s background job stops at the restart.</item>
+        <item quantity="other">%1$s background jobs stop at the restart.</item>
+    </plurals>
+    <string name="settingsHomeUpdateStopsJobsLabel">Background jobs</string>
+    <string name="settingsHomeUpdateStopsList">What stops</string>
+    <plurals name="settingsHomeUpdateStopsTasks">
+        <item quantity="one">%1$s running task finishes what it is running, for up to %2$s minutes, then carries on after the restart.</item>
+        <item quantity="other">%1$s running tasks finish what they are running, for up to %2$s minutes, then carry on after the restart.</item>
+    </plurals>
+    <string name="settingsHomeUpdateStopsTasksLabel">Running tasks</string>
+    <string name="settingsHomeUpdateThisComputer">This computer</string>
+    <plurals name="settingsHomeUpdateWaitingCount">
+        <item quantity="one">Waiting for %1$s running task to finish what it is running.</item>
+        <item quantity="other">Waiting for %1$s running tasks to finish what they are running.</item>
+    </plurals>
     <string name="settingsHooks">Hooks</string>
     <string name="settingsHooksAfter">After a call</string>
     <string name="settingsHooksBefore">Before a call</string>
@@ -7485,8 +7537,12 @@
     <string name="settingsTwoHomes">Another computer also says it runs your first mate, after a takeover of its own.</string>
     <string name="settingsTwoHomesNamed">%1$s also says it runs your first mate, after a takeover of its own.</string>
     <string name="settingsTwoHomesStay">This computer stays with %1$s. Keep one in Settings → Devices on either of them; the other then stops running your first mate and keeps a copy.</string>
+    <string name="settingsUpdateChannelAbout">Stable follows published releases. Alpha includes early releases. Changing channels never installs an older version.</string>
     <string name="settingsUpdateChannelCask">This copy follows the Homebrew cask %1$s.</string>
     <string name="settingsUpdateChannelCommand">To update this copy, run</string>
+    <string name="settingsUpdateChannelFollowsHere">Every computer follows this computer\'s version.</string>
+    <string name="settingsUpdateChannelFollowsHome">Every computer follows %1$s\'s version.</string>
+    <string name="settingsUpdateChannelSetThere">%1$s\'s update channel is set at that computer.</string>
     <string name="settingsUsageAttributionRecorded">Some records are from before models were kept apart: they name the model recorded then, and older Claude totals can include other models.</string>
     <string name="settingsUsageAttributionRequested">Named by the model the app asked for; the provider did not say which model answered.</string>
     <string name="settingsUsageAttributionServed">Named by the provider that answered.</string>
@@ -8491,6 +8547,7 @@
     <string name="viewLineControlOff">cannot be controlled from here</string>
     <string name="viewModelCheckUpdateThere">Update Infinitary on %1$s before checking for new models here.</string>
     <string name="viewOwnListOutOfReach">%1$s is out of reach. Try again once it is back.</string>
+    <string name="viewOwnUpdatePastHome">This computer follows the first mate\'s computer, which runs %1$s. Update that computer first.</string>
     <string name="viewPillControlOff">This computer takes work for your first mate on %1$s. It cannot control it. To control it from here, turn on Can control your first mate for this computer in Settings → Devices on %1$s.</string>
     <string name="viewPillNewer">%1$s has a newer Infinitary. Update Infinitary on this computer to make changes.</string>
     <string name="viewPillNewerHears">%1$s has a newer Infinitary. Your first mate still hears your messages, and buttons come back once Infinitary on this computer is updated.</string>

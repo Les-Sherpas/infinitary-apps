@@ -35,6 +35,7 @@
   "viewLineControlOff": "cannot be controlled from here",
   "viewModelCheckUpdateThere": "Update Infinitary on {mac} before checking for new models here.",
   "viewOwnListOutOfReach": "{mac} is out of reach. Try again once it is back.",
+  "viewOwnUpdatePastHome": "This computer follows the first mate's computer, which runs {version}. Update that computer first.",
   "viewPillControlOff": "This computer takes work for your first mate on {name}. It cannot control it. To control it from here, turn on Can control your first mate for this computer in Settings → Devices on {name}.",
   "viewPillNewer": "{name} has a newer Infinitary. Update Infinitary on this computer to make changes.",
   "viewPillNewerHears": "{name} has a newer Infinitary. Your first mate still hears your messages, and buttons come back once Infinitary on this computer is updated.",

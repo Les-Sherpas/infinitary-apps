@@ -38,7 +38,8 @@ import { boardOnScreen } from "../plugins/reads/appExecutor";
 import { offersReader, openReaderSheet } from "../settings/AllowanceReaderSheet";
 import { budgetSheetField, offersBudget, openBudgetSheet } from "../settings/BudgetSheet";
 import { startFirstmateMove } from "../settings/firstmateMove";
-import { HOME_UPDATE_ROW } from "../settings/HomeUpdateRow";
+import { HOME_UPDATE_CHECK, HOME_UPDATE_ROW } from "../settings/HomeUpdateRow";
+import { homeNoticeParts } from "../settings/homeUpdateWords";
 import { checkModels, offersModelCheck } from "../settings/modelChecks";
 import { startSecretsMove } from "../settings/secretsMove";
 import { signInsInSecrets } from "../settings/WebsiteSignInsSection";
@@ -48,6 +49,7 @@ import { commandRefusal, FIND_A_TASK, type WindowFacts } from "./commandRefusals
 import { callRefusal, mainMessageRefusal } from "./composer";
 import { landLostFocus, typingWhereFocusRested } from "./focusLanding";
 import { available, modalOpen } from "./focusRecovery";
+import { checkHomeUpdate, homeLeads, useHomeUpdateState } from "./homeUpdateState";
 import { noteNativeFocusPress, pressesSoFar } from "./presses";
 import { type CommandVia, pressForCommand } from "./pressInput";
 import { projectFocus } from "./projectFocus";
@@ -575,7 +577,13 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
     void updateLater();
   },
   // Settings → General, with focus on Check for updates, which it presses.
+  // On a window that controls another, the first mate's computer's release source is the one read.
   "updates.check": () => {
+    if (homeLeads(useShellStore.getState().thisMac)) {
+      openSettingsAt("general", HOME_UPDATE_CHECK);
+      void checkHomeUpdate();
+      return;
+    }
     openSettingsAt("general", UPDATE_CHECK);
     void checkForUpdates();
   },
@@ -869,8 +877,22 @@ function windowFacts(s: ShellState): WindowFacts {
       const id = shownEntry(useShellStore.getState())?.id;
       return !!id && (editTagsButton(id) !== null || shownTaskTaggable());
     })(),
-    updateAvailable: useUpdateState.getState().status?.updateAvailable ?? false,
-    checksUpdates: checksUpdates(useUpdateState.getState().status),
+    ...(() => {
+      const thisMac = useShellStore.getState().thisMac;
+      // A window that controls another acts on the first mate's computer's update.
+      if (!homeLeads(thisMac))
+        return {
+          updateAvailable: useUpdateState.getState().status?.updateAvailable ?? false,
+          checksUpdates: checksUpdates(useUpdateState.getState().status),
+        };
+      const inReach = thisMac.contact === "in-reach";
+      const notice = homeNoticeParts(useHomeUpdateState.getState().update, inReach);
+      return {
+        updateAvailable: notice.home || notice.here !== null,
+        checksUpdates: inReach,
+        ...(inReach ? {} : { updateAway: thisMac.name }),
+      };
+    })(),
     savingForUpdate: savingForUpdate(useUpdateState.getState().status),
     computers: {
       page: crewOrbit().page,

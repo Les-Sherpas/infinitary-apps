@@ -35,6 +35,7 @@
   "viewLineControlOff": "không điều khiển được từ đây",
   "viewModelCheckUpdateThere": "Cập nhật Infinitary trên {mac} trước khi kiểm tra mô hình mới ở đây.",
   "viewOwnListOutOfReach": "{mac} đang ngoài tầm với. Hãy thử lại khi máy trở lại.",
+  "viewOwnUpdatePastHome": "Máy tính này theo máy tính của thuyền phó, máy đó đang chạy {version}. Hãy cập nhật máy tính đó trước.",
   "viewPillControlOff": "Máy tính này nhận công việc cho thuyền phó của bạn trên {name}. Máy không điều khiển được thuyền phó. Để điều khiển từ đây, hãy bật Có thể điều khiển thuyền phó của bạn cho máy tính này trong Cài đặt → Thiết bị trên {name}.",
   "viewPillNewer": "{name} đang chạy bản Infinitary mới hơn. Hãy cập nhật Infinitary trên máy tính này để thực hiện thay đổi.",
   "viewPillNewerHears": "{name} đang chạy bản Infinitary mới hơn. Thuyền phó của bạn vẫn nhận được tin nhắn, và các nút sẽ hiện lại sau khi bạn cập nhật Infinitary trên máy tính này.",

@@ -72172,6 +72172,28 @@
                 "type": "integer",
                 "minimum": 0,
                 "maximum": 9007199254740991
+              },
+              "jobsBy": {
+                "maxItems": 200,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "task": {
+                      "type": "string",
+                      "maxLength": 400
+                    },
+                    "jobs": {
+                      "type": "integer",
+                      "exclusiveMinimum": 0,
+                      "maximum": 9007199254740991
+                    }
+                  },
+                  "required": [
+                    "task",
+                    "jobs"
+                  ]
+                }
               }
             },
             "required": [
@@ -72208,6 +72230,62 @@
           },
           "passwordLine": {
             "type": "string"
+          },
+          "checkedAt": {
+            "type": "number"
+          },
+          "channelChoice": {
+            "type": "boolean"
+          },
+          "followers": {
+            "maxItems": 64,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "step": {
+                  "type": "string",
+                  "maxLength": 32
+                },
+                "percent": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "problem": {
+                  "type": "string",
+                  "maxLength": 600
+                },
+                "asker": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "byHand": {
+                  "type": "boolean",
+                  "const": true
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "step"
+              ]
+            }
           }
         },
         "required": [
@@ -72291,6 +72369,28 @@
                 "type": "integer",
                 "minimum": 0,
                 "maximum": 9007199254740991
+              },
+              "jobsBy": {
+                "maxItems": 200,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "task": {
+                      "type": "string",
+                      "maxLength": 400
+                    },
+                    "jobs": {
+                      "type": "integer",
+                      "exclusiveMinimum": 0,
+                      "maximum": 9007199254740991
+                    }
+                  },
+                  "required": [
+                    "task",
+                    "jobs"
+                  ]
+                }
               }
             },
             "required": [
@@ -72327,6 +72427,62 @@
           },
           "passwordLine": {
             "type": "string"
+          },
+          "checkedAt": {
+            "type": "number"
+          },
+          "channelChoice": {
+            "type": "boolean"
+          },
+          "followers": {
+            "maxItems": 64,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "step": {
+                  "type": "string",
+                  "maxLength": 32
+                },
+                "percent": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "problem": {
+                  "type": "string",
+                  "maxLength": 600
+                },
+                "asker": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "byHand": {
+                  "type": "boolean",
+                  "const": true
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "step"
+              ]
+            }
           }
         },
         "required": [
@@ -72394,6 +72550,28 @@
                 "type": "integer",
                 "minimum": 0,
                 "maximum": 9007199254740991
+              },
+              "jobsBy": {
+                "maxItems": 200,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "task": {
+                      "type": "string",
+                      "maxLength": 400
+                    },
+                    "jobs": {
+                      "type": "integer",
+                      "exclusiveMinimum": 0,
+                      "maximum": 9007199254740991
+                    }
+                  },
+                  "required": [
+                    "task",
+                    "jobs"
+                  ]
+                }
               }
             },
             "required": [
@@ -72430,6 +72608,434 @@
           },
           "passwordLine": {
             "type": "string"
+          },
+          "checkedAt": {
+            "type": "number"
+          },
+          "channelChoice": {
+            "type": "boolean"
+          },
+          "followers": {
+            "maxItems": 64,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "step": {
+                  "type": "string",
+                  "maxLength": 32
+                },
+                "percent": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "problem": {
+                  "type": "string",
+                  "maxLength": 600
+                },
+                "asker": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "byHand": {
+                  "type": "boolean",
+                  "const": true
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "step"
+              ]
+            }
+          }
+        },
+        "required": [
+          "version",
+          "channel",
+          "offered",
+          "step",
+          "waitingFor",
+          "stops",
+          "problem"
+        ]
+      }
+    },
+    "inf:home-update:check": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "string"
+          },
+          "channel": {
+            "type": "string"
+          },
+          "offered": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "step": {
+            "type": "string"
+          },
+          "percent": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "waitingFor": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "stops": {
+            "type": "object",
+            "properties": {
+              "tasks": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "jobs": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "jobsBy": {
+                "maxItems": 200,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "task": {
+                      "type": "string",
+                      "maxLength": 400
+                    },
+                    "jobs": {
+                      "type": "integer",
+                      "exclusiveMinimum": 0,
+                      "maximum": 9007199254740991
+                    }
+                  },
+                  "required": [
+                    "task",
+                    "jobs"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "tasks",
+              "jobs"
+            ]
+          },
+          "problem": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "until": {
+            "type": "number"
+          },
+          "letGo": {
+            "type": "object",
+            "properties": {
+              "tasks": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "tasks"
+            ]
+          },
+          "passwordLine": {
+            "type": "string"
+          },
+          "checkedAt": {
+            "type": "number"
+          },
+          "channelChoice": {
+            "type": "boolean"
+          },
+          "followers": {
+            "maxItems": 64,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "step": {
+                  "type": "string",
+                  "maxLength": 32
+                },
+                "percent": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "problem": {
+                  "type": "string",
+                  "maxLength": 600
+                },
+                "asker": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "byHand": {
+                  "type": "boolean",
+                  "const": true
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "step"
+              ]
+            }
+          }
+        },
+        "required": [
+          "version",
+          "channel",
+          "offered",
+          "step",
+          "waitingFor",
+          "stops",
+          "problem"
+        ]
+      }
+    },
+    "inf:home-update:channel": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string",
+            "enum": [
+              "stable",
+              "alpha"
+            ]
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "string"
+          },
+          "channel": {
+            "type": "string"
+          },
+          "offered": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "step": {
+            "type": "string"
+          },
+          "percent": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "waitingFor": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "stops": {
+            "type": "object",
+            "properties": {
+              "tasks": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "jobs": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "jobsBy": {
+                "maxItems": 200,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "task": {
+                      "type": "string",
+                      "maxLength": 400
+                    },
+                    "jobs": {
+                      "type": "integer",
+                      "exclusiveMinimum": 0,
+                      "maximum": 9007199254740991
+                    }
+                  },
+                  "required": [
+                    "task",
+                    "jobs"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "tasks",
+              "jobs"
+            ]
+          },
+          "problem": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "until": {
+            "type": "number"
+          },
+          "letGo": {
+            "type": "object",
+            "properties": {
+              "tasks": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "tasks"
+            ]
+          },
+          "passwordLine": {
+            "type": "string"
+          },
+          "checkedAt": {
+            "type": "number"
+          },
+          "channelChoice": {
+            "type": "boolean"
+          },
+          "followers": {
+            "maxItems": 64,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "step": {
+                  "type": "string",
+                  "maxLength": 32
+                },
+                "percent": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "problem": {
+                  "type": "string",
+                  "maxLength": 600
+                },
+                "asker": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "byHand": {
+                  "type": "boolean",
+                  "const": true
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "step"
+              ]
+            }
           }
         },
         "required": [
@@ -182910,7 +183516,16 @@
                     "enum": [
                       "status",
                       "install",
-                      "later"
+                      "later",
+                      "check",
+                      "channel"
+                    ]
+                  },
+                  "channel": {
+                    "type": "string",
+                    "enum": [
+                      "stable",
+                      "alpha"
                     ]
                   },
                   "from": {

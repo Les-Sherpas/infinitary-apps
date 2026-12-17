@@ -35,6 +35,7 @@
   "viewLineControlOff": "여기서 조작할 수 없음",
   "viewModelCheckUpdateThere": "여기서 새 모델을 확인하려면 {mac}의 Infinitary를 업데이트하세요.",
   "viewOwnListOutOfReach": "{mac}에 연락이 닿지 않습니다. 다시 연락이 닿으면 다시 시도하세요.",
+  "viewOwnUpdatePastHome": "이 컴퓨터는 {version}을(를) 실행하는 일등항해사의 컴퓨터를 따라가요. 그 컴퓨터를 먼저 업데이트하세요.",
   "viewPillControlOff": "이 컴퓨터는 {name}의 일등항해사를 위해 작업을 맡아요. 조작은 할 수 없어요. 여기서 조작하려면 {name}의 설정 → 기기에서 이 컴퓨터의 일등항해사를 조작할 수 있음을 켜세요.",
   "viewPillNewer": "{name}에서 더 최신 버전의 Infinitary를 사용하고 있습니다. 변경하려면 이 컴퓨터의 Infinitary를 업데이트하세요.",
   "viewPillNewerHears": "{name}의 Infinitary가 더 새로워요. 일등항해사는 계속 메시지를 듣고 있고, 이 컴퓨터의 Infinitary를 업데이트하면 버튼이 돌아와요.",

@@ -153,6 +153,13 @@ export const thisMacSchema = z.discriminatedUnion("role", [
      */
     homeUpdates: z.literal(true).optional(),
     /**
+     * The first mate there also checks for updates and changes its update
+     * channel when this Mac asks (`inf:home-update:check` and `:channel`,
+     * the `home-update-check` contract change), so its update row offers
+     * Check for updates and the Update channel row sets that computer's channel.
+     */
+    homeUpdateChecks: z.literal(true).optional(),
+    /**
      * The first mate's computer resets itself when this Mac's Reset
      * Infinitary row asks (`inf:home-reset:start`, the `home-reset` contract
      * change), so Settings → General offers that row (docs/reset.md).

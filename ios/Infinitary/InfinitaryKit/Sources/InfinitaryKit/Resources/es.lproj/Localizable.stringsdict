@@ -3855,6 +3855,96 @@
       <string>%1$ld tareas eliminadas.</string>
     </dict>
   </dict>
+  <key>settingsHomeUpdateConfirmFollowers</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%2$@ la sigue después por sí sola.</string>
+      <key>many</key>
+      <string>%2$@ la siguen después por sí solas.</string>
+      <key>other</key>
+      <string>%2$@ la siguen después por sí solas.</string>
+    </dict>
+  </dict>
+  <key>settingsHomeUpdateStopsJobCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld trabajo</string>
+      <key>many</key>
+      <string>%1$ld de trabajos</string>
+      <key>other</key>
+      <string>%1$ld trabajos</string>
+    </dict>
+  </dict>
+  <key>settingsHomeUpdateStopsJobs</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld trabajo en segundo plano se detiene al reiniciar.</string>
+      <key>many</key>
+      <string>%1$ld de trabajos en segundo plano se detienen al reiniciar.</string>
+      <key>other</key>
+      <string>%1$ld trabajos en segundo plano se detienen al reiniciar.</string>
+    </dict>
+  </dict>
+  <key>settingsHomeUpdateStopsTasks</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld tarea en curso tiene hasta %2$@ minutos para terminar lo que está ejecutando y sigue después del reinicio.</string>
+      <key>many</key>
+      <string>%1$ld de tareas en curso tienen hasta %2$@ minutos para terminar lo que están ejecutando y siguen después del reinicio.</string>
+      <key>other</key>
+      <string>%1$ld tareas en curso tienen hasta %2$@ minutos para terminar lo que están ejecutando y siguen después del reinicio.</string>
+    </dict>
+  </dict>
+  <key>settingsHomeUpdateWaitingCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Esperando a que %1$ld tarea en curso termine lo que está ejecutando.</string>
+      <key>many</key>
+      <string>Esperando a que %1$ld de tareas en curso terminen lo que están ejecutando.</string>
+      <key>other</key>
+      <string>Esperando a que %1$ld tareas en curso terminen lo que están ejecutando.</string>
+    </dict>
+  </dict>
   <key>settingsIntegrationsActionCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

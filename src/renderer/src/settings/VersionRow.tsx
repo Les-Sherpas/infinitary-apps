@@ -3,11 +3,14 @@ import * as m from "@shared/i18n/messages.generated";
 import { type ReleaseNotesView, type ShownReleaseNote, versionName } from "@shared/releaseTracking";
 import type React from "react";
 import { useEffect, useId, useRef, useState } from "react";
+import { readHomeUpdate, useFollowersMoving, useHomeUpdateState } from "../app/homeUpdateState";
 import { showReleaseNote } from "../app/shellCommands";
 import { useShellStore } from "../app/store";
 import { useUpdateState } from "../app/updateState";
 import { Button } from "../design";
 import { focusWithRing } from "../design/focus";
+import { isView } from "../devices/viewWords";
+import { HomeFollowers } from "./HomeUpdateRow";
 import { SettingRow } from "./settingRows";
 import { UpdateRowControl, UpdateRowLine } from "./UpdateCheck";
 import "./version.css";
@@ -77,13 +80,40 @@ function NoteRow({
 }
 
 export function VersionRow() {
+  const home = useShellStore((s) => !isView(s.thisMac));
   return (
     <VersionRowView
       releaseNotes={useShellStore((s) => s.releaseNotes)}
       running={useUpdateState((s) => s.status?.currentVersion ?? null)}
-      update={{ line: <UpdateRowLine />, control: <UpdateRowControl /> }}
+      update={{
+        line: (
+          <>
+            <UpdateRowLine />
+            {home && <FollowersHere />}
+          </>
+        ),
+        control: <UpdateRowControl />,
+      }}
     />
   );
+}
+
+/**
+ * On the first mate's own window, every computer that follows this
+ * computer's version, as a window controlling it lists them (INF-14651's
+ * plan); nothing while none is paired.
+ */
+function FollowersHere() {
+  const update = useHomeUpdateState((s) => s.update);
+  // Its rows say what follows this computer's own update, so they read again as that moves too.
+  const own = useUpdateState((s) => `${s.status?.phase} ${s.status?.latestVersion}`);
+  useFollowersMoving();
+  // biome-ignore lint/correctness/useExhaustiveDependencies: own is what moved, not what is read.
+  useEffect(() => {
+    void readHomeUpdate();
+  }, [own]);
+  if (!update) return null;
+  return <HomeFollowers update={update} name={null} inReach />;
 }
 
 /**

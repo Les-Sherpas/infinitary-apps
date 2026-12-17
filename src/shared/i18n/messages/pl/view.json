@@ -35,6 +35,7 @@
   "viewLineControlOff": "nie można nim sterować stąd",
   "viewModelCheckUpdateThere": "Zaktualizuj Infinitary na komputerze {mac}, zanim sprawdzisz tutaj, czy są nowe modele.",
   "viewOwnListOutOfReach": "Komputer {mac} jest poza zasięgiem. Spróbuj ponownie, gdy wróci.",
+  "viewOwnUpdatePastHome": "Ten komputer podąża za komputerem pierwszego oficera, na którym działa wersja {version}. Najpierw zaktualizuj tamten komputer.",
   "viewPillControlOff": "Ten komputer przyjmuje pracę dla twojego pierwszego oficera na komputerze {name}. Nie może nim sterować. Aby sterować nim stąd, włącz dla tego komputera „Może sterować twoim pierwszym oficerem” w sekcji Ustawienia → Urządzenia na komputerze {name}.",
   "viewPillNewer": "Na komputerze {name} jest nowsza wersja Infinitary. Zaktualizuj Infinitary na tym komputerze, aby wprowadzać zmiany.",
   "viewPillNewerHears": "Na komputerze {name} jest nowsza wersja Infinitary. Twój pierwszy oficer nadal odbiera twoje wiadomości, a przyciski wrócą po aktualizacji Infinitary na tym komputerze.",

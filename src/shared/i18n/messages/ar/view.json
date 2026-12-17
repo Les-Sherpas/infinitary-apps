@@ -35,6 +35,7 @@
   "viewLineControlOff": "لا يمكن التحكم فيه من هنا",
   "viewModelCheckUpdateThere": "حدّث Infinitary على {mac} قبل التحقق من نماذج جديدة هنا.",
   "viewOwnListOutOfReach": "{mac} خارج المتناول. حاول مرة أخرى عند عودته.",
+  "viewOwnUpdatePastHome": "يتبع هذا الحاسوب حاسوب نائب القبطان، الذي يشغّل {version}. حدِّث ذلك الحاسوب أولًا.",
   "viewPillControlOff": "يأخذ هذا الحاسوب العمل لنائب القبطان على {name}، لكنه لا يستطيع التحكم فيه. للتحكم فيه من هنا، فعّل يمكنه التحكم في نائب القبطان لهذا الحاسوب من الإعدادات ← الأجهزة على {name}.",
   "viewPillNewer": "يستخدم {name} إصدارًا أحدث من Infinitary. حدّث Infinitary على هذا الكمبيوتر لإجراء تغييرات.",
   "viewPillNewerHears": "لدى {name} إصدار أحدث من Infinitary. لا يزال نائب القبطان يسمع رسائلك، وستعود الأزرار بعد تحديث Infinitary على هذا الحاسوب.",

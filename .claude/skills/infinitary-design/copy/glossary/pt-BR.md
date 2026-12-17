@@ -244,6 +244,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | Use on (an account's setting) | Usar em | Which projects an account may serve; “Todos os projetos” or “Projetos escolhidos”. |
 | Use this client for an AI-powered agent (Google Cloud's checkbox) | “Use this client for an AI-powered agent” | Google's console shows its own translation, which the app cannot check, so the label stays English in quotes. |
 | user (another user account on this computer) | usuário | "as {user}" is "como {user}", as in "Rodando como outro usuário". |
+| version (replaces SHA, hash) | versão | Feminine, and a bare {version} takes the article: "a {version}", "uma versão mais nova". |
 | waiting on others (sub-line under Working) | aguardando outras pessoas | |
 | web search (Settings > Intelligence list) | pesquisa na web | Exa Free keeps its own name. |
 | where the project lives | onde o projeto fica | "o host do projeto" where the English says the project's host. |

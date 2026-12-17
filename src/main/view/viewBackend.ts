@@ -53,7 +53,7 @@ import {
 import { HERE, HOME } from "@shared/deviceNames";
 import { type DeviceFold, splitDialAddress, type ThisMac } from "@shared/devices";
 import { replayedPointing } from "@shared/events";
-import { HOME_UPDATE_STATUS, homeUpdateSchema } from "@shared/homeUpdate";
+import { HOME_UPDATE_CHECKS, HOME_UPDATE_STATUS, homeUpdateSchema } from "@shared/homeUpdate";
 import * as m from "@shared/i18n/messages.generated";
 import {
   type CoreInvokeChannel,
@@ -102,6 +102,7 @@ import { homeCardReads } from "./homeCardReads";
 import { signInRequestForHome } from "./legacySignInChannels";
 import { MacApprover } from "./macApprover";
 import { namedHere, namedHereError } from "./namedHere";
+import { answerOwnApp, OWN_APP } from "./ownApp";
 import { PairedClipboard } from "./pairedClipboard";
 import { panelReadArgsFor } from "./panelReadNames";
 import { projectsListedFrom } from "./projectsListed";
@@ -221,17 +222,6 @@ function withoutDrafts(payload: unknown): unknown {
   const { drafts: _drafts, ...shown } = snapshot.data;
   return shown;
 }
-
-/** Channels about the app installed on this Mac: its update notice and release page. */
-export const OWN_APP = new Set<CoreInvokeChannel>([
-  "inf:update:status",
-  "inf:update:check",
-  "inf:update:channel",
-  "inf:update:open-release",
-  "inf:update:install",
-  "inf:update:later",
-  "inf:update:password-free-off",
-]);
 
 /** The pictures and project fonts this run has shown, by name, up to this many bytes; a name never changes its bytes. */
 const PICTURE_CACHE_BYTES = 64 * 1024 * 1024;
@@ -436,8 +426,6 @@ function macAuthentication(host: MacApproverHost | undefined) {
   return host && "authentication" in host ? host.authentication : undefined;
 }
 
-/** An app that follows its home's version and tells it each step (`app-follows-home.md`). */
-const APP_FOLLOWS = contractChange(APP_FOLLOWS_HOME);
 const POLICY_LOCKED_VALUES = contractChange("policy-locked-values");
 const HOME_FIRST = contractChange(APP_FOLLOW_HOME_FIRST);
 
@@ -497,6 +485,8 @@ export class ViewBackend {
   private workThere: { inReach: boolean; workSetup?: DeviceWorkSetup } | null = null;
   /** This app catching up with the other Mac's version (docs/view.md, "Following the home's version"). */
   private readonly follows: AppFollowsHome;
+  /** The version the first mate's computer last said it runs, kept while it is out of reach. */
+  private homeSaid: string | null = null;
   /** The window shows another first mate (`ViewBackendOptions.background`). */
   private background: boolean;
 
@@ -561,7 +551,8 @@ export class ViewBackend {
       updates: options.updates,
       homeVersion: () => this.homeAppVersion(),
       tell: (report) => {
-        if (this.disposed || !listsChange(this.link.state().homeChanges, APP_FOLLOWS)) return;
+        const { homeVersion, homeChanges } = this.link.state();
+        if (this.disposed || !homeAnswersUpdate(homeVersion, homeChanges, APP_FOLLOWS_HOME)) return;
         this.link.invoke("inf:devices:app-follow", [report]).catch((error: unknown) => {
           console.warn(
             `[view] could not tell the other Mac how this app catches up: ${String(error)}`,
@@ -844,6 +835,9 @@ export class ViewBackend {
         : {}),
       ...(homeAnswersUpdate(state.homeVersion, state.homeChanges)
         ? { homeUpdates: true as const }
+        : {}),
+      ...(homeAnswersUpdate(state.homeVersion, state.homeChanges, HOME_UPDATE_CHECKS)
+        ? { homeUpdateChecks: true as const }
         : {}),
       ...(listsChange(state.homeChanges, HOME_RESET) ? { homeResets: true as const } : {}),
       ...(listsChange(state.homeChanges, PICTURE_SETS) ? { pictureSets: true as const } : {}),
@@ -1296,7 +1290,20 @@ export class ViewBackend {
     const state = this.link.state();
     if (!homeAnswersUpdate(state.homeVersion, state.homeChanges)) return null;
     const parsed = homeUpdateSchema.safeParse(await this.link.invoke(HOME_UPDATE_STATUS, []));
+    if (parsed.success) this.homeSaid = parsed.data.version;
     return parsed.success ? parsed.data.version : null;
+  }
+
+  /**
+   * The version the first mate's computer runs, read now, or the last one it
+   * said while it is out of reach: this copy never goes past it.
+   */
+  private async homeVersionSaid(): Promise<string | null> {
+    try {
+      return (await this.homeAppVersion()) ?? this.homeSaid;
+    } catch {
+      return this.homeSaid;
+    }
   }
 
   /**
@@ -1488,7 +1495,10 @@ export class ViewBackend {
    * there asks this Mac to update, and this is where it finds how.
    */
   private ownApp(channel: CoreInvokeChannel, rawArgs: unknown[]): Promise<unknown> {
-    return answerOwnApp(this.options.updates, channel, rawArgs);
+    return answerOwnApp(this.options.updates, channel, rawArgs, {
+      version: () => this.homeVersionSaid(),
+      follow: () => this.follows.askedNow(),
+    });
   }
 
   /**
@@ -1681,40 +1691,6 @@ export function answerOwnLook(
       const [layout] = parseInvokeRequest("inf:settings:layout:set", rawArgs);
       return look.setLayout(layout);
     }
-    default:
-      throw new Error(`${channel} is not ${HERE.this}'s own.`);
-  }
-}
-
-export async function answerOwnApp(
-  updates: UpdateChecker,
-  channel: CoreInvokeChannel,
-  rawArgs: unknown[],
-): Promise<unknown> {
-  switch (channel) {
-    case "inf:update:channel": {
-      const [next] = parseInvokeRequest("inf:update:channel", rawArgs);
-      if (!updates.setChannel)
-        throw new Error("This installation does not support changing its update channel here.");
-      return updates.setChannel(next);
-    }
-    case "inf:update:status":
-      return updates.getStatus();
-    case "inf:update:check":
-      return updates.checkNow();
-    case "inf:update:open-release":
-      await updates.openReleasePage();
-      return { ok: true };
-    case "inf:update:install": {
-      // An Update now from an older view waits as Update does: the checker reads only the yes to
-      // updates with no password, which this computer's own window alone gives.
-      const [options] = parseInvokeRequest("inf:update:install", rawArgs);
-      return updates.install(options);
-    }
-    case "inf:update:later":
-      return updates.later?.() ?? updates.getStatus();
-    case "inf:update:password-free-off":
-      return updates.passwordFreeOff?.() ?? updates.getStatus();
     default:
       throw new Error(`${channel} is not ${HERE.this}'s own.`);
   }

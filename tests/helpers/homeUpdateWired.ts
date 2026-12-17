@@ -26,6 +26,7 @@ export function wiredHomeUpdates() {
   const asked: WindowAsk[] = [];
   const ownWindow = {
     open: () => true,
+    checksUpdates: () => true,
     ask: async (request: WindowAsk) => {
       asked.push(request);
       return { kind: "update" as const, status };
@@ -35,8 +36,8 @@ export function wiredHomeUpdates() {
     services: {
       updateChecker: { getStatus: async () => status },
       supervisor: { updates: { wouldStopHere: () => ["Fix the footer"] } },
-      jobs: { runningCount: () => 0 },
-      devices: { list: () => [] },
+      jobs: { runningCount: () => 0, runningByOwner: () => new Map() },
+      computers: { list: () => [] },
     },
     host: { macUpdates: {} },
     emit: () => {},

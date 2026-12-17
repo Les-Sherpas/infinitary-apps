@@ -5551,6 +5551,43 @@ settingsGeneralTasksPurged	count	count
 settingsGeneralYourPanels		
 settingsGeneralYourPanelsOn		
 settingsGeneralYourPanelsSafeMode		
+settingsHomeFollowerAfter	name	
+settingsHomeFollowerAfterHere		
+settingsHomeFollowerAsks		
+settingsHomeFollowerAway		
+settingsHomeFollowerBehind	version	
+settingsHomeFollowerByHand	name	
+settingsHomeFollowerByHandHere		
+settingsHomeFollowerCannot		
+settingsHomeFollowerFailed	version	
+settingsHomeFollowerGetting	name,percent,version	
+settingsHomeFollowerGettingHere	percent,version	
+settingsHomeFollowerNewer	name	
+settingsHomeFollowerNewerHere		
+settingsHomeFollowerOpenDevices		
+settingsHomeFollowerOutOfReach	name	
+settingsHomeFollowerRestart	name	
+settingsHomeFollowerRestarting	version	
+settingsHomeFollowerSame		
+settingsHomeFollowerWaiting	version	
+settingsHomeFollowerWaitingHere	version	
+settingsHomeUpdateCheckFailed	name	
+settingsHomeUpdateChecksLater	name	
+settingsHomeUpdateConfirmFollowers	count,names	count
+settingsHomeUpdateFirstMate		
+settingsHomeUpdateFollowers	name	
+settingsHomeUpdateFollowersHere		
+settingsHomeUpdateOutOfReach	name	
+settingsHomeUpdateOwnCheck	name,version	
+settingsHomeUpdateSavesThere		
+settingsHomeUpdateStopsJobCount	count	count
+settingsHomeUpdateStopsJobs	count	count
+settingsHomeUpdateStopsJobsLabel		
+settingsHomeUpdateStopsList		
+settingsHomeUpdateStopsTasks	count,minutes	count
+settingsHomeUpdateStopsTasksLabel		
+settingsHomeUpdateThisComputer		
+settingsHomeUpdateWaitingCount	count	count
 settingsHooks		
 settingsHooksAfter		
 settingsHooksBefore		
@@ -6761,8 +6798,12 @@ settingsTakeOverTaking
 settingsTwoHomes		
 settingsTwoHomesNamed	other	
 settingsTwoHomesStay	name	
+settingsUpdateChannelAbout		
 settingsUpdateChannelCask	cask	
 settingsUpdateChannelCommand		
+settingsUpdateChannelFollowsHere		
+settingsUpdateChannelFollowsHome	name	
+settingsUpdateChannelSetThere	name	
 settingsUsageAttributionRecorded		
 settingsUsageAttributionRequested		
 settingsUsageAttributionServed		
@@ -7698,6 +7739,7 @@ viewHomeUpdateWaitingFor	tasks
 viewLineControlOff		
 viewModelCheckUpdateThere	mac	
 viewOwnListOutOfReach	mac	
+viewOwnUpdatePastHome	version	
 viewPillControlOff	name	
 viewPillNewer	name	
 viewPillNewerHears	name	

@@ -5,7 +5,7 @@ source:
   "#the-sections":
     "08a7ecd211af637e"
   "#general":
-    "afebfe4d9750ce5e"
+    "4d08e39a17869528"
   "#appearance":
     "501de18110f14488"
   "#fonts":
@@ -95,6 +95,7 @@ Siehe [Deine anderen Computer](/de/your-other-computers/).
   Siehe [Was deinen Computer verlässt](/de/what-leaves-your-computer/#diagnostics-the-one-switch-that-sends-to-us).
 - **Version** nennt die Version, die du nutzt, und öffnet jede Release-Note, die dir gezeigt wurde, noch einmal.
   Darunter sagt Infinitary, ob du auf dem neuesten Stand bist, mit einer Schaltfläche wie **Nach Updates suchen**.
+  Auf einem Computer, der deinen ersten Offizier steuert, beginnt der Update-Bereich stattdessen mit dem Computer, auf dem dein erster Offizier lebt, und zeigt danach jeden Computer, der seiner Version folgt.
   Siehe [Infinitary aktualisieren und entfernen](/de/update-and-remove/).
 
 Auf einem Computer, den deine Organisation verwaltet, zeigt Allgemein außerdem **Von deiner Organisation festgelegt**: was ihre Richtlinie ausschaltet und woher jede Einstellung kommt.

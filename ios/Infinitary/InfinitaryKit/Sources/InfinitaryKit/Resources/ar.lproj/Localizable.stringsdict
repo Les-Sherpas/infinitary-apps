@@ -5139,6 +5139,126 @@
       <string>مُحيت %1$ld مهمة.</string>
     </dict>
   </dict>
+  <key>settingsHomeUpdateConfirmFollowers</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>ثم تتبعه %2$@ من تلقاء نفسها.</string>
+      <key>one</key>
+      <string>ثم يتبعه %2$@ من تلقاء نفسه.</string>
+      <key>two</key>
+      <string>ثم يتبعه %2$@ من تلقاء نفسيهما.</string>
+      <key>few</key>
+      <string>ثم تتبعه %2$@ من تلقاء نفسها.</string>
+      <key>many</key>
+      <string>ثم تتبعه %2$@ من تلقاء نفسها.</string>
+      <key>other</key>
+      <string>ثم تتبعه %2$@ من تلقاء نفسها.</string>
+    </dict>
+  </dict>
+  <key>settingsHomeUpdateStopsJobCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>%1$ld مهمة</string>
+      <key>one</key>
+      <string>%1$ld مهمة</string>
+      <key>two</key>
+      <string>%1$ld مهمتان</string>
+      <key>few</key>
+      <string>%1$ld مهام</string>
+      <key>many</key>
+      <string>%1$ld مهمةً</string>
+      <key>other</key>
+      <string>%1$ld مهمة</string>
+    </dict>
+  </dict>
+  <key>settingsHomeUpdateStopsJobs</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>%1$ld مهمة في الخلفية تتوقف عند إعادة التشغيل.</string>
+      <key>one</key>
+      <string>%1$ld مهمة في الخلفية تتوقف عند إعادة التشغيل.</string>
+      <key>two</key>
+      <string>%1$ld مهمتان في الخلفية تتوقفان عند إعادة التشغيل.</string>
+      <key>few</key>
+      <string>%1$ld مهام في الخلفية تتوقف عند إعادة التشغيل.</string>
+      <key>many</key>
+      <string>%1$ld مهمةً في الخلفية تتوقف عند إعادة التشغيل.</string>
+      <key>other</key>
+      <string>%1$ld مهمة في الخلفية تتوقف عند إعادة التشغيل.</string>
+    </dict>
+  </dict>
+  <key>settingsHomeUpdateStopsTasks</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>%1$ld مهمة جارية تُنهي ما تعمل عليه، لمدة أقصاها %2$@ د، ثم تستمر بعد إعادة التشغيل.</string>
+      <key>one</key>
+      <string>%1$ld مهمة جارية تُنهي ما تعمل عليه، لمدة أقصاها %2$@ د، ثم تستمر بعد إعادة التشغيل.</string>
+      <key>two</key>
+      <string>%1$ld مهمتان جاريتان تُنهيان ما تعملان عليه، لمدة أقصاها %2$@ د، ثم تستمران بعد إعادة التشغيل.</string>
+      <key>few</key>
+      <string>%1$ld مهام جارية تُنهي ما تعمل عليه، لمدة أقصاها %2$@ د، ثم تستمر بعد إعادة التشغيل.</string>
+      <key>many</key>
+      <string>%1$ld مهمةً جاريةً تُنهي ما تعمل عليه، لمدة أقصاها %2$@ د، ثم تستمر بعد إعادة التشغيل.</string>
+      <key>other</key>
+      <string>%1$ld مهمة جارية تُنهي ما تعمل عليه، لمدة أقصاها %2$@ د، ثم تستمر بعد إعادة التشغيل.</string>
+    </dict>
+  </dict>
+  <key>settingsHomeUpdateWaitingCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>في انتظار أن تُنهي %1$ld مهمة جارية ما تعمل عليه.</string>
+      <key>one</key>
+      <string>في انتظار أن تُنهي %1$ld مهمة جارية ما تعمل عليه.</string>
+      <key>two</key>
+      <string>في انتظار أن تُنهي %1$ld مهمتان جاريتان ما تعملان عليه.</string>
+      <key>few</key>
+      <string>في انتظار أن تُنهي %1$ld مهام جارية ما تعمل عليه.</string>
+      <key>many</key>
+      <string>في انتظار أن تُنهي %1$ld مهمةً جاريةً ما تعمل عليه.</string>
+      <key>other</key>
+      <string>في انتظار أن تُنهي %1$ld مهمة جارية ما تعمل عليه.</string>
+    </dict>
+  </dict>
   <key>settingsIntegrationsActionCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

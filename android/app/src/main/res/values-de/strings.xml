@@ -6197,6 +6197,58 @@
     <string name="settingsGeneralYourPanels">Deine Panels</string>
     <string name="settingsGeneralYourPanelsOn">Die Panels, die dein erster Offizier für dich gebaut hat, und die, die du hinzugefügt hast. Aus blendet sie alle aus, bis du sie wieder einschaltest.</string>
     <string name="settingsGeneralYourPanelsSafeMode">Ausgeschaltet, weil die App zweimal direkt nach dem Start geschlossen wurde. Schalte sie wieder ein, wenn du so weit bist.</string>
+    <string name="settingsHomeFollowerAfter">Folgt %1$s danach von selbst.</string>
+    <string name="settingsHomeFollowerAfterHere">Folgt diesem Computer danach von selbst.</string>
+    <string name="settingsHomeFollowerAsks">Wartet, bis du ihn unter Geräte aktualisierst.</string>
+    <string name="settingsHomeFollowerAway">Zieht nach, sobald er sich das nächste Mal verbindet.</string>
+    <string name="settingsHomeFollowerBehind">Zieht von selbst auf %1$s nach.</string>
+    <string name="settingsHomeFollowerByHand">Aktualisiere ihn nach %1$s unter Geräte.</string>
+    <string name="settingsHomeFollowerByHandHere">Aktualisiere ihn nach diesem Computer unter Geräte.</string>
+    <string name="settingsHomeFollowerCannot">Kann nicht von selbst nachziehen.</string>
+    <string name="settingsHomeFollowerFailed">%1$s konnte nicht geladen werden.</string>
+    <string name="settingsHomeFollowerGetting">Lädt %3$s, passend zu %1$s: %2$s %%.</string>
+    <string name="settingsHomeFollowerGettingHere">Lädt %2$s, passend zu diesem Computer: %1$s %%.</string>
+    <string name="settingsHomeFollowerNewer">Führt eine neuere Version aus als %1$s. Aktualisiere %1$s, damit sie übereinstimmen.</string>
+    <string name="settingsHomeFollowerNewerHere">Führt eine neuere Version aus als dieser Computer. Aktualisiere diesen Computer, damit sie übereinstimmen.</string>
+    <string name="settingsHomeFollowerOpenDevices">Geräte öffnen</string>
+    <string name="settingsHomeFollowerOutOfReach">Folgt %1$s, sobald er wieder in Reichweite ist.</string>
+    <string name="settingsHomeFollowerRestart">%1$s neu starten</string>
+    <string name="settingsHomeFollowerRestarting">Startet mit %1$s neu.</string>
+    <string name="settingsHomeFollowerSame">Gleiche Version.</string>
+    <string name="settingsHomeFollowerWaiting">Hat %1$s und startet damit neu, sobald niemand ihn benutzt.</string>
+    <string name="settingsHomeFollowerWaitingHere">Hat %1$s und startet damit neu, sobald du ihn nicht mehr benutzt.</string>
+    <string name="settingsHomeUpdateCheckFailed">Auf %1$s konnte nicht nach Updates gesucht werden.</string>
+    <string name="settingsHomeUpdateChecksLater">Die Suche von hier aus funktioniert, sobald %1$s ein neueres Infinitary ausführt.</string>
+    <plurals name="settingsHomeUpdateConfirmFollowers">
+        <item quantity="one">%2$s folgt danach von selbst.</item>
+        <item quantity="other">%2$s folgen danach von selbst.</item>
+    </plurals>
+    <string name="settingsHomeUpdateFirstMate">Erster Offizier</string>
+    <string name="settingsHomeUpdateFollowers">Computer, die %1$s folgen</string>
+    <string name="settingsHomeUpdateFollowersHere">Computer, die diesem Computer folgen</string>
+    <string name="settingsHomeUpdateOutOfReach">%1$s ist außer Reichweite, daher lässt sich sein Update nicht lesen.</string>
+    <string name="settingsHomeUpdateOwnCheck">Version %2$s ist verfügbar – %1$s sucht selbst alle 4 Stunden nach Updates.</string>
+    <string name="settingsHomeUpdateSavesThere">Aktualisieren sichert dort zuerst laufende Arbeit.</string>
+    <plurals name="settingsHomeUpdateStopsJobCount">
+        <item quantity="one">%1$s Job</item>
+        <item quantity="other">%1$s Jobs</item>
+    </plurals>
+    <plurals name="settingsHomeUpdateStopsJobs">
+        <item quantity="one">%1$s Hintergrundjob endet beim Neustart.</item>
+        <item quantity="other">%1$s Hintergrundjobs enden beim Neustart.</item>
+    </plurals>
+    <string name="settingsHomeUpdateStopsJobsLabel">Hintergrundjobs</string>
+    <string name="settingsHomeUpdateStopsList">Was endet</string>
+    <plurals name="settingsHomeUpdateStopsTasks">
+        <item quantity="one">%1$s laufende Aufgabe hat bis zu %2$s Minuten, um zu beenden, was sie gerade ausführt, und macht nach dem Neustart weiter.</item>
+        <item quantity="other">%1$s laufende Aufgaben haben bis zu %2$s Minuten, um zu beenden, was sie gerade ausführen, und machen nach dem Neustart weiter.</item>
+    </plurals>
+    <string name="settingsHomeUpdateStopsTasksLabel">Laufende Aufgaben</string>
+    <string name="settingsHomeUpdateThisComputer">Dieser Computer</string>
+    <plurals name="settingsHomeUpdateWaitingCount">
+        <item quantity="one">Warte darauf, dass %1$s laufende Aufgabe beendet, was sie gerade ausführt.</item>
+        <item quantity="other">Warte darauf, dass %1$s laufende Aufgaben beenden, was sie gerade ausführen.</item>
+    </plurals>
     <string name="settingsHooks">Hooks</string>
     <string name="settingsHooksAfter">Nach einem Aufruf</string>
     <string name="settingsHooksBefore">Vor einem Aufruf</string>
@@ -7485,8 +7537,12 @@
     <string name="settingsTwoHomes">Ein anderer Computer sagt nach einer eigenen Übernahme ebenfalls, er führe deinen ersten Offizier aus.</string>
     <string name="settingsTwoHomesNamed">%1$s sagt nach einer eigenen Übernahme ebenfalls, er führe deinen ersten Offizier aus.</string>
     <string name="settingsTwoHomesStay">Dieser Computer bleibt bei %1$s. Behalte einen unter Einstellungen → Geräte auf einem der beiden; der andere führt deinen ersten Offizier dann nicht mehr aus und behält eine Kopie.</string>
+    <string name="settingsUpdateChannelAbout">Stable folgt veröffentlichten Versionen. Alpha bekommt auch frühe Versionen. Ein Wechsel des Kanals installiert nie eine ältere Version.</string>
     <string name="settingsUpdateChannelCask">Diese Kopie folgt dem Homebrew-Cask %1$s.</string>
     <string name="settingsUpdateChannelCommand">Um diese Kopie zu aktualisieren, führe aus:</string>
+    <string name="settingsUpdateChannelFollowsHere">Jeder Computer folgt der Version dieses Computers.</string>
+    <string name="settingsUpdateChannelFollowsHome">Jeder Computer folgt der Version von %1$s.</string>
+    <string name="settingsUpdateChannelSetThere">Der Update-Kanal von %1$s wird dort am Computer selbst festgelegt.</string>
     <string name="settingsUsageAttributionRecorded">Manche Einträge stammen aus der Zeit, bevor Modelle getrennt erfasst wurden: Sie nennen das damals erfasste Modell, und ältere Claude-Summen können andere Modelle enthalten.</string>
     <string name="settingsUsageAttributionRequested">Benannt nach dem Modell, das die App angefragt hat; der Anbieter hat nicht gesagt, welches Modell geantwortet hat.</string>
     <string name="settingsUsageAttributionServed">Benannt vom Anbieter, der geantwortet hat.</string>
@@ -8491,6 +8547,7 @@
     <string name="viewLineControlOff">kann von hier nicht gesteuert werden</string>
     <string name="viewModelCheckUpdateThere">Aktualisiere Infinitary auf %1$s, bevor du hier nach neuen Modellen suchst.</string>
     <string name="viewOwnListOutOfReach">%1$s ist außer Reichweite. Versuche es erneut, sobald er wieder erreichbar ist.</string>
+    <string name="viewOwnUpdatePastHome">Dieser Computer folgt dem Computer des ersten Offiziers, auf dem %1$s läuft. Aktualisiere zuerst den Computer des ersten Offiziers.</string>
     <string name="viewPillControlOff">Dieser Computer übernimmt Arbeit für deinen ersten Offizier auf %1$s. Er kann ihn nicht steuern. Um ihn von hier zu steuern, schalte auf %1$s unter Einstellungen → Geräte für diesen Computer Kann deinen ersten Offizier steuern ein.</string>
     <string name="viewPillNewer">Auf %1$s läuft eine neuere Version von Infinitary. Aktualisiere Infinitary auf diesem Computer, um Änderungen vorzunehmen.</string>
     <string name="viewPillNewerHears">%1$s hat ein neueres Infinitary. Dein erster Offizier hört deine Nachrichten weiterhin, und die Schaltflächen kommen zurück, sobald Infinitary auf diesem Computer aktualisiert ist.</string>

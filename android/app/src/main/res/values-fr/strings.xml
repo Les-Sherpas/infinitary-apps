@@ -6411,6 +6411,63 @@
     <string name="settingsGeneralYourPanels">Vos panneaux</string>
     <string name="settingsGeneralYourPanelsOn">Les panneaux que votre second a créés pour vous et ceux que vous avez ajoutés. Désactivé, ils sont tous retirés jusqu’à ce que vous les réactiviez.</string>
     <string name="settingsGeneralYourPanelsSafeMode">Désactivés car l’app s’est fermée deux fois juste après son démarrage. Réactivez-les quand vous le souhaitez.</string>
+    <string name="settingsHomeFollowerAfter">Suit de lui-même après %1$s.</string>
+    <string name="settingsHomeFollowerAfterHere">Suit de lui-même après cet ordinateur.</string>
+    <string name="settingsHomeFollowerAsks">Attend que vous le mettiez à jour dans Appareils.</string>
+    <string name="settingsHomeFollowerAway">Se met à jour à sa prochaine connexion.</string>
+    <string name="settingsHomeFollowerBehind">Passe à %1$s de lui-même.</string>
+    <string name="settingsHomeFollowerByHand">Mettez-le à jour dans Appareils après %1$s.</string>
+    <string name="settingsHomeFollowerByHandHere">Mettez-le à jour dans Appareils après cet ordinateur.</string>
+    <string name="settingsHomeFollowerCannot">Ne peut pas se mettre à jour de lui-même.</string>
+    <string name="settingsHomeFollowerFailed">Impossible d’obtenir %1$s.</string>
+    <string name="settingsHomeFollowerGetting">Récupère %3$s pour suivre %1$s : %2$s %%.</string>
+    <string name="settingsHomeFollowerGettingHere">Récupère %2$s pour suivre cet ordinateur : %1$s %%.</string>
+    <string name="settingsHomeFollowerNewer">Exécute une version plus récente que %1$s. Mettez à jour %1$s pour qu’ils correspondent.</string>
+    <string name="settingsHomeFollowerNewerHere">Exécute une version plus récente que cet ordinateur. Mettez à jour cet ordinateur pour qu’ils correspondent.</string>
+    <string name="settingsHomeFollowerOpenDevices">Ouvrir Appareils</string>
+    <string name="settingsHomeFollowerOutOfReach">Suivra %1$s dès qu’il sera de nouveau à portée.</string>
+    <string name="settingsHomeFollowerRestart">Redémarrer %1$s</string>
+    <string name="settingsHomeFollowerRestarting">Redémarre sur %1$s.</string>
+    <string name="settingsHomeFollowerSame">Même version.</string>
+    <string name="settingsHomeFollowerWaiting">A %1$s et redémarre dessus dès que personne ne l’utilise.</string>
+    <string name="settingsHomeFollowerWaitingHere">A %1$s et redémarre dessus dès que vous le quittez.</string>
+    <string name="settingsHomeUpdateCheckFailed">Impossible de rechercher les mises à jour sur %1$s.</string>
+    <string name="settingsHomeUpdateChecksLater">La recherche depuis ici fonctionnera dès que %1$s exécutera un Infinitary plus récent.</string>
+    <plurals name="settingsHomeUpdateConfirmFollowers">
+        <item quantity="one">%2$s suit ensuite de lui-même.</item>
+        <item quantity="many">%2$s suivent ensuite d’eux-mêmes.</item>
+        <item quantity="other">%2$s suivent ensuite d’eux-mêmes.</item>
+    </plurals>
+    <string name="settingsHomeUpdateFirstMate">Second</string>
+    <string name="settingsHomeUpdateFollowers">Ordinateurs qui suivent %1$s</string>
+    <string name="settingsHomeUpdateFollowersHere">Ordinateurs qui suivent cet ordinateur</string>
+    <string name="settingsHomeUpdateOutOfReach">%1$s est hors de portée, sa mise à jour ne peut donc pas être lue.</string>
+    <string name="settingsHomeUpdateOwnCheck">La version %2$s est disponible, d’après la recherche que %1$s fait lui-même toutes les 4 heures.</string>
+    <string name="settingsHomeUpdateSavesThere">Mettre à jour enregistre d’abord le travail en cours là-bas.</string>
+    <plurals name="settingsHomeUpdateStopsJobCount">
+        <item quantity="one">%1$s programme</item>
+        <item quantity="many">%1$s programmes</item>
+        <item quantity="other">%1$s programmes</item>
+    </plurals>
+    <plurals name="settingsHomeUpdateStopsJobs">
+        <item quantity="one">%1$s programme en arrière-plan s’arrête au redémarrage.</item>
+        <item quantity="many">%1$s programmes en arrière-plan s’arrêtent au redémarrage.</item>
+        <item quantity="other">%1$s programmes en arrière-plan s’arrêtent au redémarrage.</item>
+    </plurals>
+    <string name="settingsHomeUpdateStopsJobsLabel">Programmes en arrière-plan</string>
+    <string name="settingsHomeUpdateStopsList">Ce qui s’arrête</string>
+    <plurals name="settingsHomeUpdateStopsTasks">
+        <item quantity="one">%1$s tâche en cours a jusqu’à %2$s minutes pour terminer ce qu’elle exécute, puis reprend après le redémarrage.</item>
+        <item quantity="many">%1$s tâches en cours ont jusqu’à %2$s minutes pour terminer ce qu’elles exécutent, puis reprennent après le redémarrage.</item>
+        <item quantity="other">%1$s tâches en cours ont jusqu’à %2$s minutes pour terminer ce qu’elles exécutent, puis reprennent après le redémarrage.</item>
+    </plurals>
+    <string name="settingsHomeUpdateStopsTasksLabel">Tâches en cours</string>
+    <string name="settingsHomeUpdateThisComputer">Cet ordinateur</string>
+    <plurals name="settingsHomeUpdateWaitingCount">
+        <item quantity="one">En attente que %1$s tâche en cours termine ce qu’elle exécute.</item>
+        <item quantity="many">En attente que %1$s tâches en cours terminent ce qu’elles exécutent.</item>
+        <item quantity="other">En attente que %1$s tâches en cours terminent ce qu’elles exécutent.</item>
+    </plurals>
     <string name="settingsHooks">Hooks</string>
     <string name="settingsHooksAfter">Après un appel</string>
     <string name="settingsHooksBefore">Avant un appel</string>
@@ -7725,8 +7782,12 @@
     <string name="settingsTwoHomes">Un autre ordinateur dit aussi faire tourner votre second, après avoir pris le relais lui-même.</string>
     <string name="settingsTwoHomesNamed">%1$s dit aussi faire tourner votre second, après avoir pris le relais lui-même.</string>
     <string name="settingsTwoHomesStay">Cet ordinateur reste avec %1$s. Gardez-en un dans Réglages → Appareils sur l’un ou l’autre ; l’autre cesse alors de faire tourner votre second et garde une copie.</string>
+    <string name="settingsUpdateChannelAbout">Stable suit les versions publiées. Alpha inclut aussi les versions précoces. Changer de canal n’installe jamais une version plus ancienne.</string>
     <string name="settingsUpdateChannelCask">Cette copie suit le cask Homebrew %1$s.</string>
     <string name="settingsUpdateChannelCommand">Pour mettre à jour cette copie, exécute</string>
+    <string name="settingsUpdateChannelFollowsHere">Chaque ordinateur suit la version de cet ordinateur.</string>
+    <string name="settingsUpdateChannelFollowsHome">Chaque ordinateur suit la version de %1$s.</string>
+    <string name="settingsUpdateChannelSetThere">Le canal de mise à jour de %1$s se règle sur cet ordinateur-là.</string>
     <string name="settingsUsageAttributionRecorded">Certaines entrées datent d’avant la séparation des modèles : elles nomment le modèle enregistré à l’époque, et les anciens totaux Claude peuvent inclure d’autres modèles.</string>
     <string name="settingsUsageAttributionRequested">Nommé d’après le modèle demandé par l’app ; le fournisseur n’a pas indiqué quel modèle a répondu.</string>
     <string name="settingsUsageAttributionServed">Nommé par le fournisseur qui a répondu.</string>
@@ -8754,6 +8815,7 @@
     <string name="viewLineControlOff">ne peut pas être contrôlé d’ici</string>
     <string name="viewModelCheckUpdateThere">Mettez à jour Infinitary sur %1$s avant de rechercher de nouveaux modèles ici.</string>
     <string name="viewOwnListOutOfReach">%1$s est hors de portée. Réessayez une fois qu’il est de retour.</string>
+    <string name="viewOwnUpdatePastHome">Cet ordinateur suit l’ordinateur du second, qui exécute %1$s. Mettez d’abord à jour cet ordinateur-là.</string>
     <string name="viewPillControlOff">Cet ordinateur prend du travail pour votre second sur %1$s. Il ne peut pas le contrôler. Pour le contrôler d’ici, activez Peut contrôler votre second pour cet ordinateur dans Réglages → Appareils sur %1$s.</string>
     <string name="viewPillNewer">%1$s utilise une version plus récente d’Infinitary. Mettez Infinitary à jour sur cet ordinateur pour apporter des modifications.</string>
     <string name="viewPillNewerHears">%1$s a un Infinitary plus récent. Votre second entend toujours vos messages, et les boutons reviennent une fois Infinitary mis à jour sur cet ordinateur.</string>

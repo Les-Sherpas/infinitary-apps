@@ -35,6 +35,7 @@
   "viewLineControlOff": "no se puede controlar desde aquí",
   "viewModelCheckUpdateThere": "Actualiza Infinitary en {mac} antes de buscar modelos nuevos aquí.",
   "viewOwnListOutOfReach": "{mac} está fuera de alcance. Vuelve a intentarlo cuando vuelva.",
+  "viewOwnUpdatePastHome": "Esta computadora sigue a la computadora del primer oficial, que ejecuta {version}. Actualiza primero esa computadora.",
   "viewPillControlOff": "Esta computadora acepta trabajo para tu primer oficial en {name}. No puede controlarlo. Para controlarlo desde aquí, activa Puede controlar a tu primer oficial para esta computadora en Configuración → Dispositivos en {name}.",
   "viewPillNewer": "{name} tiene una versión más reciente de Infinitary. Actualiza Infinitary en esta computadora para hacer cambios.",
   "viewPillNewerHears": "{name} tiene un Infinitary más reciente. Tu primer oficial sigue escuchando tus mensajes, y los botones vuelven cuando se actualice Infinitary en esta computadora.",

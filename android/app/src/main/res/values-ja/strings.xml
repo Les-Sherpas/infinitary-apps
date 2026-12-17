@@ -5983,6 +5983,53 @@
     <string name="settingsGeneralYourPanels">あなたのパネル</string>
     <string name="settingsGeneralYourPanelsOn">一等航海士があなたのために作ったパネルと、あなたが追加したパネルです。オフにすると、オンに戻すまですべて取り下げられます。</string>
     <string name="settingsGeneralYourPanelsSafeMode">起動直後にアプリが2回閉じたため、オフにしました。準備ができたらオンに戻してください。</string>
+    <string name="settingsHomeFollowerAfter">%1$s の後に自動で追従します。</string>
+    <string name="settingsHomeFollowerAfterHere">このコンピューターの後に自動で追従します。</string>
+    <string name="settingsHomeFollowerAsks">「デバイス」でアップデートされるのを待っています。</string>
+    <string name="settingsHomeFollowerAway">次に接続したときに追いつきます。</string>
+    <string name="settingsHomeFollowerBehind">%1$s へ自動でアップデート中です。</string>
+    <string name="settingsHomeFollowerByHand">%1$s の後に「デバイス」でアップデートしてください。</string>
+    <string name="settingsHomeFollowerByHandHere">このコンピューターの後に「デバイス」でアップデートしてください。</string>
+    <string name="settingsHomeFollowerCannot">自動では追いつけません。</string>
+    <string name="settingsHomeFollowerFailed">%1$s を取得できませんでした。</string>
+    <string name="settingsHomeFollowerGetting">%1$s に合わせて %3$s を取得中です：%2$s%%。</string>
+    <string name="settingsHomeFollowerGettingHere">このコンピューターに合わせて %2$s を取得中です：%1$s%%。</string>
+    <string name="settingsHomeFollowerNewer">%1$s より新しいバージョンを実行しています。%1$s をアップデートして合わせてください。</string>
+    <string name="settingsHomeFollowerNewerHere">このコンピューターより新しいバージョンを実行しています。このコンピューターをアップデートして合わせてください。</string>
+    <string name="settingsHomeFollowerOpenDevices">デバイスを開く</string>
+    <string name="settingsHomeFollowerOutOfReach">連絡がつくようになると %1$s に追従します。</string>
+    <string name="settingsHomeFollowerRestart">%1$s を再起動</string>
+    <string name="settingsHomeFollowerRestarting">%1$s で再起動しています。</string>
+    <string name="settingsHomeFollowerSame">同じバージョンです。</string>
+    <string name="settingsHomeFollowerWaiting">%1$s があり、誰も使っていないときに再起動します。</string>
+    <string name="settingsHomeFollowerWaitingHere">%1$s があり、このコンピューターを離れたときに再起動します。</string>
+    <string name="settingsHomeUpdateCheckFailed">%1$s でアップデートを確認できませんでした。</string>
+    <string name="settingsHomeUpdateChecksLater">%1$s が新しい Infinitary を実行すると、ここから確認できるようになります。</string>
+    <plurals name="settingsHomeUpdateConfirmFollowers">
+        <item quantity="other">%2$s はその後、自動で追従します。</item>
+    </plurals>
+    <string name="settingsHomeUpdateFirstMate">一等航海士</string>
+    <string name="settingsHomeUpdateFollowers">%1$s に追従するコンピューター</string>
+    <string name="settingsHomeUpdateFollowersHere">このコンピューターに追従するコンピューター</string>
+    <string name="settingsHomeUpdateOutOfReach">%1$s は連絡がつかないため、アップデートを読み取れません。</string>
+    <string name="settingsHomeUpdateOwnCheck">バージョン %2$s が利用可能です。%1$s が4時間ごとに自分で確認した結果です。</string>
+    <string name="settingsHomeUpdateSavesThere">アップデートすると、そこで実行中の作業を先に保存します。</string>
+    <plurals name="settingsHomeUpdateStopsJobCount">
+        <item quantity="other">%1$s件</item>
+    </plurals>
+    <plurals name="settingsHomeUpdateStopsJobs">
+        <item quantity="other">バックグラウンドジョブ%1$s件が再起動で停止します。</item>
+    </plurals>
+    <string name="settingsHomeUpdateStopsJobsLabel">バックグラウンドジョブ</string>
+    <string name="settingsHomeUpdateStopsList">停止するもの</string>
+    <plurals name="settingsHomeUpdateStopsTasks">
+        <item quantity="other">実行中のタスク%1$s件は、最大%2$s分かけて実行中の処理を終え、再起動後に続きから再開します。</item>
+    </plurals>
+    <string name="settingsHomeUpdateStopsTasksLabel">実行中のタスク</string>
+    <string name="settingsHomeUpdateThisComputer">このコンピューター</string>
+    <plurals name="settingsHomeUpdateWaitingCount">
+        <item quantity="other">実行中のタスク%1$s件が処理を終えるのを待っています。</item>
+    </plurals>
     <string name="settingsHooks">フック</string>
     <string name="settingsHooksAfter">呼び出しの後</string>
     <string name="settingsHooksBefore">呼び出しの前</string>
@@ -7245,8 +7292,12 @@
     <string name="settingsTwoHomes">別のコンピューターも、自分で引き継いだあと一等航海士を実行していると言っています。</string>
     <string name="settingsTwoHomesNamed">%1$s も、自分で引き継いだあと一等航海士を実行していると言っています。</string>
     <string name="settingsTwoHomesStay">このコンピューターは %1$s のままです。どちらかの 設定 → デバイス で一方を残してください。もう一方は一等航海士の実行をやめ、コピーを置きます。</string>
+    <string name="settingsUpdateChannelAbout">Stable は公開済みのリリースに従います。Alpha には早期リリースも含まれます。チャンネルを切り替えても、古いバージョンがインストールされることはありません。</string>
     <string name="settingsUpdateChannelCask">このコピーは Homebrew の cask %1$s に従います。</string>
     <string name="settingsUpdateChannelCommand">このコピーをアップデートするには、次を実行します:</string>
+    <string name="settingsUpdateChannelFollowsHere">すべてのコンピューターがこのコンピューターのバージョンに追従します。</string>
+    <string name="settingsUpdateChannelFollowsHome">すべてのコンピューターが %1$s のバージョンに追従します。</string>
+    <string name="settingsUpdateChannelSetThere">%1$s のアップデートチャンネルはそのコンピューターで設定します。</string>
     <string name="settingsUsageAttributionRecorded">一部の記録はモデルを分けて記録する前のものです。当時記録されたモデル名を示しており、古い Claude の合計には他のモデルが含まれることがあります。</string>
     <string name="settingsUsageAttributionRequested">アプリが要求したモデル名です。どのモデルが応答したかをプロバイダーは示していません。</string>
     <string name="settingsUsageAttributionServed">応答したプロバイダーが示したモデル名です。</string>
@@ -8228,6 +8279,7 @@
     <string name="viewLineControlOff">ここからは操作できません</string>
     <string name="viewModelCheckUpdateThere">ここで新しいモデルを確認するには、%1$s の Infinitary をアップデートしてください。</string>
     <string name="viewOwnListOutOfReach">%1$s と連絡がつきません。連絡がついたら、もう一度お試しください。</string>
+    <string name="viewOwnUpdatePastHome">このコンピューターは一等航海士のコンピューターに追従しており、そちらは %1$s を実行しています。先にそちらのコンピューターをアップデートしてください。</string>
     <string name="viewPillControlOff">このコンピューターは %1$s の一等航海士のために作業を引き受けています。操作はできません。ここから操作するには、%1$s の「設定 → デバイス」でこのコンピューターの「一等航海士を操作できる」をオンにしてください。</string>
     <string name="viewPillNewer">%1$s では新しいバージョンの Infinitary が使われています。変更するには、このコンピュータの Infinitary を更新してください。</string>
     <string name="viewPillNewerHears">%1$s の Infinitary のほうが新しいです。一等航海士はあなたのメッセージを引き続き受け取ります。このコンピューターの Infinitary を更新するとボタンが戻ります。</string>

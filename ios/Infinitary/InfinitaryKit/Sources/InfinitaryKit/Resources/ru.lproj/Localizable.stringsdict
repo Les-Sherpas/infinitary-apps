@@ -4283,6 +4283,106 @@
       <string>%1$ld задачи удалены безвозвратно.</string>
     </dict>
   </dict>
+  <key>settingsHomeUpdateConfirmFollowers</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Затем сам обновится компьютер %2$@.</string>
+      <key>few</key>
+      <string>Затем сами обновятся компьютеры %2$@.</string>
+      <key>many</key>
+      <string>Затем сами обновятся компьютеры %2$@.</string>
+      <key>other</key>
+      <string>Затем сами обновятся компьютеры %2$@.</string>
+    </dict>
+  </dict>
+  <key>settingsHomeUpdateStopsJobCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld задание</string>
+      <key>few</key>
+      <string>%1$ld задания</string>
+      <key>many</key>
+      <string>%1$ld заданий</string>
+      <key>other</key>
+      <string>%1$ld задания</string>
+    </dict>
+  </dict>
+  <key>settingsHomeUpdateStopsJobs</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld фоновое задание остановится при перезапуске.</string>
+      <key>few</key>
+      <string>%1$ld фоновых задания остановятся при перезапуске.</string>
+      <key>many</key>
+      <string>%1$ld фоновых заданий остановятся при перезапуске.</string>
+      <key>other</key>
+      <string>%1$ld фоновых задания остановятся при перезапуске.</string>
+    </dict>
+  </dict>
+  <key>settingsHomeUpdateStopsTasks</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld текущая задача получит до %2$@ мин, чтобы завершить то, что выполняет, а после перезапуска продолжится.</string>
+      <key>few</key>
+      <string>%1$ld текущие задачи получат до %2$@ мин, чтобы завершить то, что выполняют, а после перезапуска продолжатся.</string>
+      <key>many</key>
+      <string>%1$ld текущих задач получат до %2$@ мин, чтобы завершить то, что выполняют, а после перезапуска продолжатся.</string>
+      <key>other</key>
+      <string>%1$ld текущие задачи получат до %2$@ мин, чтобы завершить то, что выполняют, а после перезапуска продолжатся.</string>
+    </dict>
+  </dict>
+  <key>settingsHomeUpdateWaitingCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Ожидание, пока %1$ld текущая задача завершит то, что выполняет.</string>
+      <key>few</key>
+      <string>Ожидание, пока %1$ld текущие задачи завершат то, что выполняют.</string>
+      <key>many</key>
+      <string>Ожидание, пока %1$ld текущих задач завершат то, что выполняют.</string>
+      <key>other</key>
+      <string>Ожидание, пока %1$ld текущие задачи завершат то, что выполняют.</string>
+    </dict>
+  </dict>
   <key>settingsIntegrationsActionCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

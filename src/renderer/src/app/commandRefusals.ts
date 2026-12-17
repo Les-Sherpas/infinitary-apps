@@ -137,6 +137,8 @@ export type WindowFacts = {
   updateAvailable?: boolean;
   /** Check for updates is on the Version row (UpdateCheck.tsx). */
   checksUpdates?: boolean;
+  /** The first mate's computer these commands act on from here, by name, while it is out of reach. */
+  updateAway?: string;
   /** An update is saving the crew's work, so Update later can let it go. */
   savingForUpdate?: boolean;
   /**
@@ -523,13 +525,22 @@ const REFUSALS: Readonly<
   // On a Mac that controls another, its own arrangement (docs/view.md).
   "settings.panels": () => null,
   // From anywhere, Settings included: it goes home to the note.
-  "updates.show": (_s, facts) => (facts.updateAvailable ? null : m.refuseNoUpdateIsAvailable()),
+  "updates.show": (_s, facts) =>
+    facts.updateAvailable
+      ? null
+      : facts.updateAway
+        ? m.devicesRemoteOutOfReach({ name: facts.updateAway })
+        : m.refuseNoUpdateIsAvailable(),
   // Only while an update saves work: once the copy is replaced, it cannot wait.
   "updates.later": (_s, facts) =>
     facts.savingForUpdate ? null : m.refuseNoUpdateIsSavingWorkNow(),
   // From anywhere, Settings included: it goes to General and checks there.
   "updates.check": (_s, facts) =>
-    facts.checksUpdates ? null : m.refuseInfinitaryCouldNotConfirmHowThisCopy(),
+    facts.checksUpdates
+      ? null
+      : facts.updateAway
+        ? m.devicesRemoteOutOfReach({ name: facts.updateAway })
+        : m.refuseInfinitaryCouldNotConfirmHowThisCopy(),
   // From anywhere, Settings included: only where the first mate's computer answers its update from here.
   "updates.home": (s) =>
     isView(s.thisMac) && s.thisMac.homeUpdates ? null : m.refuseNoUpdateIsAvailable(),

@@ -744,6 +744,11 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
         install: (options) =>
           options ? invoke("inf:home-update:install", options) : invoke("inf:home-update:install"),
         later: () => invoke("inf:home-update:later"),
+        check: () => invoke("inf:home-update:check"),
+        setChannel: (channel) =>
+          readableRequest("inf:home-update:channel", () =>
+            invoke("inf:home-update:channel", channel),
+          ),
       },
     },
     releaseNotes: {

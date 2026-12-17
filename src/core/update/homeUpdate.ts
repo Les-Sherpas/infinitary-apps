@@ -1,6 +1,11 @@
-import { type HomeUpdate, type HomeUpdateStops, homeUpdateOf } from "@shared/homeUpdate";
+import {
+  type HomeFollower,
+  type HomeUpdate,
+  type HomeUpdateStops,
+  homeUpdateOf,
+} from "@shared/homeUpdate";
 import * as m from "@shared/i18n/messages.generated";
-import type { UpdateStatus } from "@shared/update";
+import type { UpdateChannel, UpdateStatus } from "@shared/update";
 import type { UpdateChecker } from "./updateChecker";
 
 /**
@@ -80,7 +85,11 @@ function movedOn(status: UpdateStatus): boolean {
 export type UpdatingWindow = {
   open: () => boolean;
   /** Asks the window one step of its own update; rejects when it is gone. */
-  ask: (step: "status" | "install" | "later", from?: string) => Promise<UpdateStatus>;
+  ask: (step: "status" | "install" | "later" | "check", from?: string) => Promise<UpdateStatus>;
+  /** Asks the window to follow another channel; rejects when it is gone or refuses. */
+  channel: (next: UpdateChannel) => Promise<UpdateStatus>;
+  /** Whether the open window answers a check and a channel change: one from before never does. */
+  checks: () => boolean;
   /** Opens the window beside the first mate, where this computer can. */
   start?: () => void;
 };
@@ -95,6 +104,8 @@ export type HomeUpdatesOptions = {
   window?: UpdatingWindow;
   /** What an update would stop here now. */
   stops: () => HomeUpdateStops;
+  /** Every computer that follows this computer's version, the asking view's own marked. */
+  followers?: (asker?: string) => HomeFollower[];
   /** Tells this computer's own window that a view started the update (`inf:update:asked`). */
   asked?: (from: string) => void;
   /** How long a window that was opened has to say it is here. */
@@ -114,9 +125,13 @@ const WINDOW_EVERY_MS = 500;
  * installer asks for a password says why and offers nothing from afar.
  */
 export function createHomeUpdates(options: HomeUpdatesOptions): {
-  status: () => Promise<HomeUpdate>;
+  status: (asker?: string) => Promise<HomeUpdate>;
   install: (from?: string) => Promise<HomeUpdate>;
   later: () => Promise<HomeUpdate>;
+  /** Reads the release source now, as this computer's own Check for updates does. */
+  check: (asker?: string) => Promise<HomeUpdate>;
+  /** Sets this computer's update channel, as its own Update channel row does. */
+  channel: (next: UpdateChannel, asker?: string) => Promise<HomeUpdate>;
   /** This first mate's own update status, naming the view that started one under way. */
   own: () => Promise<UpdateStatus>;
 } {
@@ -138,7 +153,10 @@ export function createHomeUpdates(options: HomeUpdatesOptions): {
     }
   };
 
-  const said = (status: UpdateStatus): HomeUpdate => {
+  /** The open window is from before it took a channel change, so none is made from afar. */
+  const windowTooOld = () => window?.open() === true && !window.checks();
+
+  const said = (status: UpdateStatus, asker?: string): HomeUpdate => {
     const install = status.install;
     const fromAfar = install !== undefined && !install.asksPassword;
     const at = homeUpdateOf(status, options.stops(), {
@@ -150,13 +168,19 @@ export function createHomeUpdates(options: HomeUpdatesOptions): {
       starting: starting !== null || asked.underWay(),
       problem,
     });
+    const followers = options.followers?.(asker);
     // One line run once at that computer lets it install with no password, and Update from here.
-    return install?.asksPassword === true && status.passwordFree?.on === false
-      ? { ...at, passwordLine: status.passwordFree.line }
-      : at;
+    return {
+      ...at,
+      ...(install?.asksPassword === true && status.passwordFree?.on === false
+        ? { passwordLine: status.passwordFree.line }
+        : {}),
+      ...(followers ? { followers } : {}),
+      ...(windowTooOld() ? { channelChoice: false } : {}),
+    };
   };
 
-  const status = async () => said(await read());
+  const status = async (asker?: string) => said(await read(), asker);
 
   /** Opens the window and waits for it to say it is here; false when it did not come. */
   const windowHere = async (target: UpdatingWindow): Promise<boolean> => {
@@ -211,5 +235,30 @@ export function createHomeUpdates(options: HomeUpdatesOptions): {
     return status();
   };
 
-  return { status, install, later, own: () => asked.status() };
+  // An open window installs the copy from its own reading of the releases and the channel, so it
+  // is the one asked: a check or a channel change made only here would leave it offering the old.
+  const check = async (asker?: string): Promise<HomeUpdate> => {
+    if (window?.open() && window.checks()) return said(await window.ask("check"), asker);
+    const checked = await options.updates.checkNow();
+    return window ? said(checked, asker) : status(asker);
+  };
+
+  const channel = async (next: UpdateChannel, asker?: string): Promise<HomeUpdate> => {
+    const current = await read();
+    // Only where this computer's own Update channel row offers the choice.
+    if (
+      current.channelChoice !== true ||
+      current.channelLock !== undefined ||
+      !options.updates.setChannel ||
+      windowTooOld()
+    )
+      return status(asker);
+    // The window first, since it refuses a change while it installs; then the updater here,
+    // which answers for this computer once the window closes.
+    if (window?.open()) await window.channel(next);
+    await options.updates.setChannel(next);
+    return status(asker);
+  };
+
+  return { status, install, later, check, channel, own: () => asked.status() };
 }

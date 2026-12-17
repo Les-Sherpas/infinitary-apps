@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import { HOME_UPDATE_CHECKS } from "@shared/homeUpdate";
 import {
   OWN_WINDOW_WORDS,
   type OwnWindowAnswer,
@@ -11,6 +12,8 @@ import type { HostPanelShot } from "./host";
 
 /** The window photographs a panel for its first mate (`window-panel-capture.md`). */
 const WINDOW_PANEL_CAPTURE = contractChange("window-panel-capture");
+/** The window checks for updates and changes the channel for its first mate (`home-update-check.md`). */
+const WINDOW_UPDATE_CHECK = contractChange(HOME_UPDATE_CHECKS);
 
 /**
  * How long the first mate waits for the window's answer to one panel
@@ -64,6 +67,11 @@ export class OwnWindow {
   /** Whether the open window answers the `capture-panel` ask: a window from before it never answers it. */
   takesPanelCaptures(): boolean {
     return listsChange(this.window?.changes, WINDOW_PANEL_CAPTURE);
+  }
+
+  /** Whether the open window answers an update's `check` and `channel` steps: a window from before never does. */
+  checksUpdates(): boolean {
+    return listsChange(this.window?.changes, WINDOW_UPDATE_CHECK);
   }
 
   /**

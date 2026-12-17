@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { CONNECTION_MAX_FRAME_BYTES } from "./connection";
-import { updateStatusSchema } from "./update";
+import { updateChannelSchema, updateStatusSchema } from "./update";
 
 /**
  * What a first mate a command started asks of this computer's window
@@ -19,10 +19,14 @@ export const ownWindowAskSchema = z.discriminatedUnion("kind", [
    * This computer's own update, asked from a paired view (`home-update.md`):
    * only a program in the person's session replaces the copy on a Mac, so
    * the window reads it, starts it for `from` (the view's name), or lets it go.
+   * It also checks the releases now and follows `channel`
+   * (`home-update-check.md`), since it installs from its own reading of both.
    */
   z.strictObject({
     kind: z.literal("update"),
-    step: z.enum(["status", "install", "later"]),
+    step: z.enum(["status", "install", "later", "check", "channel"]),
+    /** The channel to follow, sent with the `channel` step alone. */
+    channel: updateChannelSchema.optional(),
     from: z.string().min(1).max(200).optional(),
     /** Sent only by an older window, as its Update now; read as a plain install. */
     now: z.literal(true).optional(),

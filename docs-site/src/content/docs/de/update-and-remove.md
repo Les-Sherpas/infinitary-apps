@@ -15,7 +15,7 @@ source:
   "#stable-or-alpha":
     "0f0cd436ad84740e"
   "#your-other-computers-and-your-phone":
-    "25f753e1ca7bb333"
+    "ae414cd61de183b3"
   "#remove-infinitary":
     "6659f0c5d2ba7679"
   "#what-deletes-your-saved-work":
@@ -127,11 +127,15 @@ Eine Kopie von Homebrew führt ihr Homebrew-Upgrade aus, sobald Homebrew diese V
 Auf einem Windows-PC behält die Arbeit ab ihrem ersten Update eine eigene Kopie von Infinitary, getrennt von der installierten App; die App dort führt dann ihr Installationsprogramm aus, und diese Arbeit läuft weiter.
 Wenn sich diese App nicht von selbst aktualisieren kann, etwa eine Kopie aus einem .deb- oder .rpm-Paket, das nach einem Passwort fragt, sagen ihre Zeile und eine Karte, was dort zu tun ist.
 
-Von einem Computer aus, der deinen ersten Offizier steuert, kannst du auch den Computer aktualisieren, auf dem dein erster Offizier lebt.
-Einstellungen → **Allgemein** hat eine Zeile für Infinitary auf jenem Computer.
-Wenn jener Computer ein Update bereit hat, drück die Schaltfläche mit seinem Namen und **aktualisieren**.
-Infinitary fragt zuerst: Es nennt die laufende Arbeit, die vor dem Neustart fertig wird, und sagt, dass jemand an jenem Computer sein muss, falls die neue Version nicht startet.
+Auf einem Computer, der deinen ersten Offizier steuert, beginnen Updates auf dem Computer, auf dem dein erster Offizier lebt, denn jeder andere Computer folgt dann seiner Version.
+Am Ende von Einstellungen → **Allgemein** beginnt der Update-Bereich mit der Zeile jenes Computers, markiert mit **Erster Offizier**: seine Version, wo sein Update steht und wann er zuletzt gesucht hat.
+**Nach Updates suchen** daneben sucht jetzt für jenen Computer, ebenso **Nach Updates suchen** in der Befehlssuche, **Nach Updates suchen …** im Infinitary-Menü und die runde Schaltfläche oben rechts.
+Wenn er ein Update bereit hat, drück die Schaltfläche mit seinem Namen und **aktualisieren**.
+Infinitary schaut noch einmal nach und fragt dann zuerst: Es nennt die Version, die Computer, die ihm folgen, die laufende Arbeit, die vor dem Neustart fertig wird, und sagt, dass jemand an jenem Computer sein muss, falls die neue Version nicht startet.
 Während diese Arbeit gespeichert wird, verschiebt **Später aktualisieren** das Update.
+Darunter zeigt eine Zeile für jeden deiner anderen Computer seine Version und wie weit er gefolgt ist; der Computer, an dem du bist, ist mit **Dieser Computer** markiert, und ein Computer, der dich vor Ort braucht, bietet **Geräte öffnen** an.
+Auf dem Computer, an dem du bist, stellt **Update-Kanal** den Kanal des Computers ein, auf dem dein erster Offizier lebt und dem jeder andere Computer folgt.
+Der Computer, an dem du bist, bietet oder installiert nie eine neuere Version als die des Computers, auf dem dein erster Offizier lebt.
 Auch dein Telefon kann dieses Update starten, nachdem es dich zuerst gefragt hat.
 Siehe [Deine anderen Computer](/de/your-other-computers/) und [iPhone und iPad](/de/iphone-and-ipad/).
 
