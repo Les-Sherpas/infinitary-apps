@@ -1,5 +1,6 @@
 import { GPT_LIVE_MODEL, GROK_VOICE_MODEL, LIVE_VOICE_APPROVAL_VERSION } from "@shared/liveVoice";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { retoldInstructions } from "../prompts/liveVoiceCall";
 import { openInMemoryDatabase } from "../storage/db";
 import { SettingsStore } from "../storage/settingsStore";
 import { Calls } from "./calls";
@@ -118,6 +119,47 @@ describe("a quiet call", () => {
     }, "the spoken piece in the new session");
     // The quiet piece is held with the word, since both fit in half a second.
     expect(sent.slice(-2).map((m) => m.audio)).toEqual([piece(false), word]);
+    calls.end(started.callId);
+  });
+
+  it("tells a new session the person's turn before the voice's reply when the transcript comes after the reply", async () => {
+    // From a live GPT-Realtime call: the provider took the turn, the voice said
+    // "OK." and only then wrote out what the person had said. The new session
+    // was told the person's words alone, without the voice's reply.
+    const words: { who: string; text: string }[] = [];
+    const started = await calls.start(
+      {},
+      {
+        hear: (live) => {
+          if (live.kind === "words") words.push({ who: live.who, text: live.text });
+        },
+        onGone: () => {},
+      },
+    );
+    if (!started.started) throw new Error(`call did not start: ${started.reason}`);
+    const person = "My name is Robin and my favorite color is teal. Please just say okay.";
+    standIn.takesTurn("item_Ew8OrnhX4YI3Y5ISdwbAy");
+    standIn.say("OK.");
+    standIn.hears(person, "item_Ew8OrnhX4YI3Y5ISdwbAy");
+    await until(() => words.some((w) => w.who === "captain"), "the person's transcript");
+
+    calls.audio(started.callId, piece(false));
+    await until(() => standIn.closes === 1, "the quiet session closed");
+    calls.audio(started.callId, piece(true));
+    await until(() => standIn.urls[1], "a new session");
+    // The first session's setup comes before any audio; the new session's, after it.
+    const instructions = await until(() => {
+      const after = standIn.received.slice(
+        standIn.received.findIndex((m) => m.type === "input_audio_buffer.append"),
+      );
+      const update = after.find((m) => m.type === "session.update");
+      return (update?.session as { instructions?: string } | undefined)?.instructions;
+    }, "the new session's instructions");
+    const retold = retoldInstructions("", [
+      { role: "USER", text: person },
+      { role: "ASSISTANT", text: "OK." },
+    ]);
+    expect(instructions).toContain(`${retold.trim()}\n`);
     calls.end(started.callId);
   });
 });
