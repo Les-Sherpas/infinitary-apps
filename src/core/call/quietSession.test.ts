@@ -475,6 +475,6 @@ describe("every order of up to five events", () => {
       }
     // 9 + 81 + 729 + 6,561 + 59,049 orders.
     expect(cases).toBe(66_429);
-    // It ran in 37 s on a Mac with other work beside it; this leaves three times that.
-  }, 120_000);
+    // Five times its 37 s run on a loaded Mac, not yet measured on Linux (docs/test-cohorts.md, Budgets).
+  }, 185_000);
 });
