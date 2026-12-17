@@ -1,8 +1,9 @@
 import { cpSync, writeFileSync } from "node:fs";
 import { connect as netConnect } from "node:net";
 import { join } from "node:path";
-import { beforeAll, vi } from "vitest";
+import { afterAll, beforeAll, vi } from "vitest";
 import { startConnection } from "../../src/core/connection/connection";
+import { resetCrewGroups, startCrewGroups } from "../../src/core/crewGroups";
 import { absentKeychain, type HostCapabilities } from "../../src/core/host";
 import type { Core } from "../../src/core/index";
 import { forkChildProcess } from "../../src/core/sql/forkChildProcess";
@@ -25,6 +26,25 @@ let recordProcessEntry: string;
 beforeAll(async () => {
   recordProcessEntry = await bundleRecordProcess();
 }, 60_000);
+
+// The core starts the crew's memory groups once per process, against the
+// computer it runs on. On a Linux computer whose systemd holds them, that
+// start sets the ceiling of the computer's own crew slice, overwriting a
+// running app's, and the heavy-run line caps claims at a ceiling read from
+// the test process. Starting them first with a Mac's answer makes every boot
+// in the file keep it: no groups and no ceiling, on any computer.
+beforeAll(async () => {
+  resetCrewGroups();
+  await startCrewGroups({
+    platform: "darwin",
+    uid: 501,
+    env: {},
+    read: () => undefined,
+    exists: () => false,
+    run: async () => ({ ok: false, out: "" }),
+  });
+});
+afterAll(() => resetCrewGroups());
 
 type OpenedUrl = string;
 
