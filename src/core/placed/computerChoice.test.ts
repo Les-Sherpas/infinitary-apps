@@ -130,7 +130,7 @@ describe("the computer question", () => {
 });
 
 /**
- * INF-10678's signals, as INF-14679 extends them (cc17): per computer,
+ * INF-10678's signals, as INF-14679 and INF-14796 extend them (cc18): per computer,
  * whether it can run the task and what the directions say about running it
  * there now, by the local time and whether someone uses it; then which
  * direction decided and whether the answer depends on the clock or on
@@ -500,11 +500,11 @@ describe("the computer signals", () => {
       { ...input, computers: [macBook] },
       new AbortController().signal,
     );
-    expect(QUESTION_FOR).toEqual({ chat: "cc17", native: "cc13" });
+    expect(QUESTION_FOR).toEqual({ chat: "cc18", native: "cc13" });
     expect(asked).toEqual([
-      { together: true, versions: ["cc17"] },
+      { together: true, versions: ["cc18"] },
       { together: false, versions: ["cc13"] },
-      { together: true, versions: ["cc17"] },
+      { together: true, versions: ["cc18"] },
     ]);
   });
 
