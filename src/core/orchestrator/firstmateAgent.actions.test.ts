@@ -70,6 +70,8 @@ describe("FirstmateAgent", () => {
       // already gave (src/core/session/answerPages.ts), never a file.
       "read_more",
       "record_knowledge",
+      // INF-14711: it says an answer on a live call and reads nothing.
+      "say_on_call",
       "settle_task",
       "spawn_crewmate",
       "steer_crewmate",
