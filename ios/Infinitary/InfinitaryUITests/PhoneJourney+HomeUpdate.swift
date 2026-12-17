@@ -45,7 +45,9 @@ extension PhoneJourney {
             tapOnPhone(notNow, repeatDiscarded: false)
             XCTAssertTrue(confirm.waitForAbsence(timeout: 10), app.debugDescription)
         }
-        // The last round's answer stays: the phone read it as Update asked, so the check below gets no newer one.
+        // Each round's Update checked first and the test home answered with a newer checkedAt, so the row starts from a
+        // fresh fixture checked 3h ago, which the phone's reads reach before Check is pressed.
+        _ = try await home("home-update", body: homeUpdateFixture(tasks: 1, checkedAgo: 3 * 3600))
         computerDetails(repeatDiscarded: false)
         let status = app.staticTexts["home-update-status"]
         XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "label == %@", available), object: status, timeout: 20),
@@ -56,22 +58,33 @@ extension PhoneJourney {
         XCTAssertEqual(check.label, "Check for updates")
         picture("home-update-row")
         tapOnPhone(check, repeatDiscarded: false)
-        // The test home answers a check with the update it holds, so no newer answer came: the check failed.
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "label == %@", "Version 0.7.2-alpha.590 is available. Checked just now."),
+                                             object: status, timeout: 20), .completed, app.debugDescription)
+        let checked = try await home("home-update-state", method: "GET")
+        XCTAssertEqual((checked["asks"] as? [String] ?? []).filter { $0 != "inf:home-update:status" }, ["inf:home-update:check"], "\(checked)")
+        picture("home-update-checked")
+        // The release source cannot be reached: the check's answer keeps the checkedAt the phone read, so it failed.
+        _ = try await home("home-update", body: homeUpdateFixture(tasks: 1, checkedAgo: 3 * 3600, checkFails: true))
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "label == %@", available), object: status, timeout: 20),
+                       .completed, app.debugDescription)
+        tapOnPhone(check, repeatDiscarded: false)
         XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "label == %@",
                                                          "Updates could not be checked on Test Mac mini. Version 0.7.2-alpha.590 is still available."),
                                              object: status, timeout: 20), .completed, app.debugDescription)
         let asked = try await home("home-update-state", method: "GET")
         XCTAssertTrue((asked["asks"] as? [String] ?? []).contains("inf:home-update:check"), "\(asked)")
+        XCTAssertTrue(app.buttons["home-update"].exists, "A failed check keeps Update")
         picture("home-update-check-failed")
         closeComputerDetails(repeatDiscarded: false)
     }
 
     /// The computer's answer as src/shared/homeUpdate.ts shapes it: a newer version offered, `tasks` running tasks whose
     /// work finishes first, seven background jobs of two of them, and two computers that follow by themselves.
-    func homeUpdateFixture(tasks count: Int, checkedAgo seconds: Double) -> String {
+    /// `checkFails` marks the release source unreachable (tests/helpers/phoneHome.ts).
+    func homeUpdateFixture(tasks count: Int, checkedAgo seconds: Double, checkFails: Bool = false) -> String {
         let tasks = Array(Self.runningTasks.prefix(count))
         let jobsBy: [[String: Any]] = count == 0 ? [] : [["task": tasks[0], "jobs": 4]] + (count > 1 ? [["task": tasks[1], "jobs": 3]] : [])
-        let update: [String: Any] = [
+        var update: [String: Any] = [
             "version": "0.7.2-alpha.585", "channel": "alpha", "offered": "0.7.2-alpha.590", "step": "offered",
             "waitingFor": [], "problem": NSNull(),
             "stops": ["tasks": tasks, "jobs": jobsBy.reduce(0) { $0 + ($1["jobs"] as? Int ?? 0) }, "jobsBy": jobsBy],
@@ -81,6 +94,7 @@ extension PhoneJourney {
                 ["id": "device-studio", "name": "Studio PC", "step": "away"],
             ],
         ]
+        if checkFails { update["checkFails"] = true }
         let data = try! JSONSerialization.data(withJSONObject: update)
         return String(decoding: data, as: UTF8.self)
     }

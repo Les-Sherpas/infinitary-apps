@@ -580,6 +580,9 @@ export async function startPhoneHome(
   // updater with a newer version out; null answers from the core's own updater. Install moves it to
   // saving the crew's work and Update later back to offered; nothing is ever installed.
   let homeUpdate: HomeUpdate | null = null;
+  // A check reaches the release source and answers with a newer checkedAt, as the core's updater does; a control body
+  // marked `checkFails` stands in for an unreachable source, whose answer keeps the checkedAt the phone already read.
+  let homeUpdateCheckFails = false;
   const homeUpdateAsks: string[] = [];
   // The core's own id for the hero card (a first mate card's id is the core's, not the one asked for).
   let heroId = "";
@@ -664,6 +667,7 @@ export async function startPhoneHome(
             homeUpdate = { ...homeUpdate, step: "saving", waitingFor: homeUpdate.stops.tasks };
           if (channel === "inf:home-update:later" && homeUpdate.step === "saving")
             homeUpdate = { ...homeUpdate, step: "offered", waitingFor: [] };
+          if (channel === "inf:home-update:check" && !homeUpdateCheckFails) homeUpdate = { ...homeUpdate, checkedAt: Date.now() };
           return homeUpdate as Awaited<ReturnType<typeof core.dispatch<typeof channel>>>;
         }
         moveReach.heard(channel, args, actor);
@@ -2970,7 +2974,9 @@ export async function startPhoneHome(
         }
         case "POST home-update": {
           const said = await controlBody(request);
-          homeUpdate = said ? homeUpdateSchema.parse(JSON.parse(said)) : null;
+          const told = said ? JSON.parse(said) : null;
+          homeUpdate = told ? homeUpdateSchema.parse(told) : null;
+          homeUpdateCheckFails = told?.checkFails === true;
           homeUpdateAsks.length = 0;
           result = { ok: true };
           break;
