@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "vite-security-fix",
+      "reason": "Development tooling upgrade: the build and test toolchain moves to vite 7.3.8 to fix its open security alert in the development server; the built app is unchanged and nothing a person does in the app changes."
+    }
+  ]
+}
