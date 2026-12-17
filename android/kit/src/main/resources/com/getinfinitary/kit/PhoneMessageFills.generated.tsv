@@ -7224,6 +7224,99 @@ settleMergingAfterTurn
 settleMergingChange	change	
 settleMergingChangeAfterTurn	change	
 settleProjectAddressChanged		
+shareAddNote		
+shareAddNoteOnWords		
+shareAddYourName		
+shareAuthorNote	name	
+shareCancel		
+shareClearAnchor		
+shareClearAnchorLabel		
+shareClose		
+shareCounted		
+shareCountedAsGuest	guest	
+shareCountedAsName	name	
+shareDamagedHeading		
+shareDamagedSaid		
+shareDecided	name	
+shareDecidedSaid	name,said	
+shareDecidesNote	name	
+shareDelete		
+shareEarlierVersion		
+shareEndedHeading		
+shareEndedSaid		
+shareFull		
+shareGuest	guest	
+shareIncompleteHeading		
+shareIncompleteSaid		
+shareLinkHeading		
+shareLinkRefusedHeading		
+shareLinkRefusedSaid		
+shareLinkSaid	name	
+shareLiveBusy		
+shareLiveDay		
+shareLiveIdle		
+shareLiveLost		
+shareLiveRefused		
+shareLiveTooFast		
+shareMadeWith		
+shareNameLabel		
+shareNamePlaceholder		
+shareNameUnchecked	name	
+shareNoNotes		
+shareNotSent		
+shareNoteLabel		
+shareNotePlaceholder		
+shareNotesFull		
+shareNotesHeading		
+shareNotesTab	count	count
+shareOpenLink		
+sharePausedHeading		
+sharePausedSaid		
+sharePicture		
+sharePlaceIn	excerpt	
+sharePointAt		
+sharePointing		
+sharePost		
+shareQuestionsFull		
+shareReasonCopyright		
+shareReasonHarmful		
+shareReasonMalware		
+shareReasonOther		
+shareReasonPrivate		
+shareReasonScam		
+shareReconnect		
+shareReply		
+shareReplyingTo	name	
+shareReport		
+shareReportFailed		
+shareReportHeading		
+shareReportQuestion		
+shareReportSaid		
+shareReportSend		
+shareReportTaken		
+shareSayWhy		
+shareSharedBy	name	
+shareSharedCard		
+shareTakeItBack		
+shareTheAuthor		
+shareTooFast		
+shareTryAgain		
+shareUnavailableHeading		
+shareUnavailableSaid		
+shareUncontainedAsk		
+shareUncontainedAskName	name	
+shareUncontainedHeading		
+shareUncontainedSaid		
+shareUpdated	name	
+shareVerifyAgain		
+shareVerifyFailed		
+shareVerifyHeading		
+shareVerifySaid		
+shareVotesClosed	count	count
+shareVotesNone		
+shareVotesSoFar	count	count
+shareVotingClosed		
+shareWhatWouldYouDo		
 shellAmbientPlay		
 shellAmbientQuiet		
 shellAmbientStop		

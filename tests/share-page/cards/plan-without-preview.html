@@ -1,0 +1,73 @@
+<p>This plan starts a reading list the whole team shares: anyone adds a book, everyone votes on the next one, and the list keeps what the team read.</p>
+<p>It touches how people spend an hour a week, so it should be easy to join and easy to leave. Nothing changes for anyone until the first book is picked.</p>
+
+<h3>How it works</h3>
+<figure aria-label="How a book moves from suggested to read">
+<svg viewBox="0 0 750 120" width="100%" role="img">
+  <rect x="0" y="40" width="160" height="40" rx="6" fill="var(--bg-2)" stroke="var(--line-1)"/>
+  <text x="80" y="65" fill="var(--fg-1)" text-anchor="middle">Suggested</text>
+  <line x1="160" y1="60" x2="290" y2="60" stroke="var(--line-2)"/>
+  <rect x="290" y="40" width="160" height="40" rx="6" fill="var(--accent-dim)" stroke="var(--accent)"/>
+  <text x="370" y="65" fill="var(--fg-1)" text-anchor="middle" font-size="14">Voted next</text>
+  <line x1="450" y1="60" x2="580" y2="60" stroke="var(--line-2)"/>
+  <rect x="580" y="40" width="160" height="40" rx="6" fill="var(--ok-dim)" stroke="var(--ok)"/>
+  <text x="660" y="65" fill="var(--fg-1)" text-anchor="middle">Read</text>
+  <text x="225" y="30" fill="var(--fg-3)" font-family="var(--font-mono)" font-size="11" text-anchor="middle">MOST VOTES</text>
+  <text x="515" y="30" fill="var(--fg-3)" font-family="var(--font-mono)" font-size="11" text-anchor="middle">AFTER THE MEETING</text>
+</svg>
+<figcaption>A book moves on only when the team votes or meets.</figcaption>
+</figure>
+
+<table>
+<tr><th>Week</th><th>What happens</th><th>Who acts</th></tr>
+<tr><td>1</td><td>People suggest books</td><td>Anyone</td></tr>
+<tr><td>2</td><td>The team votes on the next one</td><td>Everyone</td></tr>
+<tr><td>3 to 6</td><td>Reading, then one meeting</td><td>Readers</td></tr>
+</table>
+
+<h3>Your decisions</h3>
+<fieldset>
+<legend>1. How often does the list pick a new book?</legend>
+<label><input type="radio" name="pace" value="monthly" required data-inf-recommended> Once a month</label>
+<label><input type="radio" name="pace" value="weekly" required> Every week</label>
+<label><input type="radio" name="pace" value="open" required> Whenever the last one is done</label>
+<label><input type="radio" name="pace" value="other" required data-inf-write-in> Something else</label>
+<table data-inf-tradeoff>
+<tr><th></th><th>Time to read</th><th>Momentum</th><th>Easy to plan</th></tr>
+<tr data-inf-option="monthly"><th>Monthly</th><td data-inf-level="high">four weeks a book</td><td data-inf-level="medium">one meeting a month</td><td data-inf-level="high">a fixed day</td></tr>
+<tr data-inf-option="weekly"><th>Weekly</th><td data-inf-level="low">short books only</td><td data-inf-level="high">something every week</td><td data-inf-level="medium">a fixed day</td></tr>
+<tr data-inf-option="open"><th>When done</th><td data-inf-level="high">as long as it takes</td><td data-inf-level="low">long gaps</td><td data-inf-level="low">no fixed day</td></tr>
+</table>
+<p>I pick the first. It gives up the weekly rhythm for books of any length.</p>
+</fieldset>
+
+<fieldset>
+<legend>2. Which kinds of book may people suggest?</legend>
+<label><input type="checkbox" name="kinds" value="fiction" data-inf-recommended> Fiction</label>
+<label><input type="checkbox" name="kinds" value="work" data-inf-recommended> Books about our work</label>
+<label><input type="checkbox" name="kinds" value="essays"> Essays and articles</label>
+<label><input type="checkbox" name="kinds" value="other" data-inf-write-in> Something else</label>
+<p>More kinds bring more people; fewer keep the meetings focused.</p>
+</fieldset>
+
+<fieldset>
+<legend>3. Where do people meet about a book?</legend>
+<label><input type="radio" name="meet" value="call" required data-inf-recommended> On a call</label>
+<p class="inf-muted">Everyone can join from anywhere. Talk is shorter.</p>
+<label><input type="radio" name="meet" value="room" required> In the big room</label>
+<p class="inf-muted">Longer talks. People away miss out.</p>
+<label><input type="radio" name="meet" value="other" required data-inf-write-in> Something else</label>
+<p>I pick the first. Notes from each meeting go on the list either way.</p>
+</fieldset>
+
+<details><summary>What the list keeps</summary>
+<p>Each book keeps who suggested it, its votes, the meeting's date and a line on what people thought. Nothing else is kept.</p>
+</details>
+
+<details><summary>Other ways I ruled out</summary>
+<ul>
+<li>A shared spreadsheet: no votes, and suggestions get lost in its rows.</li>
+<li>A chat channel alone: the list scrolls away within a week.</li>
+</ul>
+</details>
+<section class="inf-plan-parts" data-inf-plan-parts><div class="inf-plan-parts-k">When each part and step starts</div><ol class="inf-gantt-rows"><li data-inf-plan-part="list"><span class="inf-plan-part-n">1</span><div><strong>Start the reading list</strong><p>Starts when you approve this plan</p></div><span class="inf-gantt" aria-hidden="true"><i class="inf-gantt-bar" style="inset-inline-start: 0%; inline-size: calc(50% - 3px)"></i></span></li><li data-inf-plan-part="votes"><span class="inf-plan-part-n">2</span><div><strong>Vote on the next book</strong><p>Starts after part 1 merges</p></div><span class="inf-gantt" aria-hidden="true"><i class="inf-gantt-v inf-gantt-to" style="inset-inline-start: calc(50% - 2px)"></i><i class="inf-gantt-bar" style="inset-inline-start: 50%; inline-size: calc(50% - 3px)"></i></span></li></ol><p class="inf-gantt-note">Every bar is drawn the same length: the app knows the order parts start in, not how long one takes.</p></section>

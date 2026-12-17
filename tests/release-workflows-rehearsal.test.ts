@@ -443,6 +443,7 @@ describe("the signed channel workflow", () => {
       linux: { result: "success" },
       windows: { result: "success" },
       phone: { result: "success" },
+      "share-page": { result: "success" },
       // The signing job hands on what its visibility step chose.
       release: { result: "success", outputs: { direct: String(dryRun ? false : direct) } },
       update: { result: "success" },

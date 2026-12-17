@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <!-- Follows the page's light or dark: a frame whose scheme differs from its page's is drawn on an opaque backdrop. -->
+    <meta name="color-scheme" content="light dark">
+    <meta name="inf-page-origin" content="%INF_PAGE_ORIGIN%">
+    <meta name="inf-turnstile-script" content="%INF_TURNSTILE_SCRIPT%">
+    <meta name="inf-turnstile-site" content="%INF_TURNSTILE_SITE%">
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: transparent;
+      }
+      /* Turnstile's frame sits in a line of text: without this the line adds 4px and the check can scroll. */
+      #widget {
+        line-height: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="widget"></div>
+    <script>
+      // The bot check, alone at the frame's address (docs/card-links.md, "The bot check, limits and Report"): the
+      // page that holds the link's key never runs the check's script, and this page never sees the key, the card,
+      // names or notes. It hands its page only the token, or that the check failed.
+      (() => {
+        const read = (name) => document.querySelector(`meta[name="${name}"]`).content;
+        const tell = (message) => parent.postMessage({ infCheck: 1, ...message }, read("inf-page-origin"));
+        const site = read("inf-turnstile-site");
+        if (!site) return tell({ failed: true });
+        const language = new URLSearchParams(location.search).get("lang");
+        const tag = document.createElement("script");
+        tag.src = read("inf-turnstile-script");
+        tag.async = true;
+        tag.addEventListener("error", () => tell({ failed: true }));
+        tag.addEventListener("load", () => {
+          if (!window.turnstile) return tell({ failed: true });
+          window.turnstile.render(document.getElementById("widget"), {
+            sitekey: site,
+            callback: (token) => tell({ token }),
+            "error-callback": () => tell({ failed: true }),
+            "expired-callback": () => tell({ failed: true }),
+            theme: "auto",
+            language: /^[a-z]{2}(-[A-Za-z]{2,4})?$/.test(language ?? "") ? language : "auto",
+          });
+        });
+        document.head.append(tag);
+      })();
+    </script>
+  </body>
+</html>
