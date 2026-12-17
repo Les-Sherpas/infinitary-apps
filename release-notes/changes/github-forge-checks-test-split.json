@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "github-forge-checks-test-split",
+      "reason": "Internal: the GitHub forge's check-reading tests moved whole out of githubForge.test.ts into githubForge.checks.test.ts with the same suite and test names; nothing a person sees changes."
+    }
+  ]
+}
