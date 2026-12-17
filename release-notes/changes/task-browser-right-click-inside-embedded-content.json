@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "task-browser-right-click-inside-embedded-content",
+      "kind": "fix",
+      "area": "tasks",
+      "title": "A right click inside an embedded form or video in a task's browser opens Copy, Paste and Select All every time",
+      "body": "After you take control of a task's browser, a right click inside a part of the page that comes from another site, such as an embedded form or video, now opens Copy, Paste and Select All every time. Before, it could open nothing.",
+      "noPicture": "The menu looks as it did; what changes is that it opens on every right click inside such a part, which a still cannot show.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

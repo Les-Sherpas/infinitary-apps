@@ -1455,11 +1455,22 @@ export function protocolCommands(page: ProtocolPage, state: ProtocolState): Prot
         // input's answer does not wait for, and the page may run a command
         // sent beside the input before the input itself. A round trip on that
         // channel begun once the input's answer is in comes back behind it.
-        if (watched) await send("Runtime.evaluate", { expression: "0" }).catch(() => undefined);
-        const answer: HostBrowserInputAnswer = {};
-        if (input.kind === "pointer" && input.button === "right" && input.type === "up") {
-          if (copying.menu) answer.menu = true;
+        // A frame from another site tells on its own session's channel, in
+        // no order with the page's, and only a hit test of the host's own,
+        // which a turned or covered frame would defeat, could name the frame
+        // under the pointer. So a right click's release, the one answer that
+        // reads the menu, waits for a round trip with every such frame too.
+        const rightUp = input.kind === "pointer" && input.button === "right" && input.type === "up";
+        if (watched) {
+          const sessions = rightUp ? [undefined, ...frames.sessions()] : [undefined];
+          await Promise.all(
+            sessions.map((sessionId) =>
+              sendTo("Runtime.evaluate", { expression: "0" }, sessionId).catch(() => undefined),
+            ),
+          );
         }
+        const answer: HostBrowserInputAnswer = {};
+        if (rightUp && copying.menu) answer.menu = true;
         if (!carry || !watched) return answer;
         if (putBack) {
           const text = await copiedText(page.clipboard);
