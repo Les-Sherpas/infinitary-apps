@@ -562,8 +562,10 @@ dialog legend {
   min-height: 36px;
 }
 
+/* The size Turnstile draws its widget at. */
 .verify .widget {
-  min-height: 65px;
+  height: 65px;
+  border: 0;
 }
 
 dialog.viewer {

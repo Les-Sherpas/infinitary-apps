@@ -235,6 +235,18 @@ test("nothing runs off the side of a phone's width, even a long unbroken word", 
   expect(over).toBe(0);
 });
 
+/** Whether a frame shows no backdrop of its own: a blank patch inside its right edge matches the page beside it. */
+async function seamless(page: Page, frame: string): Promise<boolean> {
+  const box = await page.locator(frame).boundingBox();
+  if (!box) throw new Error(`${frame} has no box`);
+  const patch = (x: number) =>
+    page.screenshot({
+      clip: { x: Math.round(x), y: Math.round(box.y) + 2, width: 4, height: 4 },
+    });
+  const inside = await patch(box.x + box.width - 8);
+  return inside.equals(await patch(box.x + box.width + 4));
+}
+
 /** The page follows the viewer's light or dark setting, as the app follows its own. */
 test("the page and its card follow the viewer's light or dark setting", async ({ page }) => {
   const shared = await share(envelope(0));
@@ -245,33 +257,41 @@ test("the page and its card follow the viewer's light or dark setting", async ({
       ).map(Number);
       return (r + g + b) / 3;
     });
-  // A blank patch of the card's frame and the card beside it, at one height: the frame shows no backdrop of its own.
-  const patches = async () => {
-    const box = await page.locator(".card-body iframe").boundingBox();
-    if (!box) throw new Error("the card's frame has no box");
-    const patch = (x: number) =>
-      page.screenshot({
-        clip: { x: Math.round(x), y: Math.round(box.y) + 2, width: 4, height: 4 },
-      });
-    return [await patch(box.x + box.width - 8), await patch(box.x + box.width + 4)] as const;
-  };
-  const seamless = async () => {
-    const [inside, beside] = await patches();
-    return inside.equals(beside);
-  };
   await page.emulateMedia({ colorScheme: "light" });
   const frame = await open(page, shared.url);
   expect(await brightness()).toBeGreaterThan(200);
-  expect(await seamless()).toBe(true);
+  expect(await seamless(page, ".card-body iframe")).toBe(true);
   const lightText = await frame.locator("body").evaluate((body) => getComputedStyle(body).color);
   await page.emulateMedia({ colorScheme: "dark" });
   await expect.poll(brightness).toBeLessThan(60);
   await expect
     .poll(() => frame.locator("body").evaluate((body) => getComputedStyle(body).color))
     .not.toBe(lightText);
-  await expect.poll(seamless).toBe(true);
+  await expect.poll(() => seamless(page, ".card-body iframe")).toBe(true);
   await picture(page, "dark");
 });
+
+/** Finding F28: the bot check's frame shows only the check, with no block or border of its own in the dialog. */
+for (const colorScheme of ["light", "dark"] as const)
+  test(`the bot check sits in its dialog with no backdrop in ${colorScheme}`, async ({ page }) => {
+    // Turnstile's script draws a 300 by 65 frame in the line it is given; this one asks and never answers.
+    await page.context().route("**/turnstile-stand-in.js", (route) =>
+      route.fulfill({
+        contentType: "text/javascript",
+        body: `window.turnstile = { render: function (el) { el.innerHTML = '<iframe style="width: 300px; height: 65px; border: 0; visibility: hidden"></iframe>'; return "w"; } };`,
+      }),
+    );
+    const shared = await share(envelope(0));
+    await page.emulateMedia({ colorScheme });
+    const frame = await open(page, shared.url);
+    await (await option(frame, "pace", "monthly")).click();
+    const check = page.frameLocator(".verify .widget");
+    await expect(check.locator("#widget iframe")).toBeAttached();
+    const box = await page.locator(".verify .widget").boundingBox();
+    expect([box?.width, box?.height]).toEqual([300, 65]);
+    expect(await check.locator("html").evaluate((html) => html.scrollHeight)).toBe(65);
+    expect(await seamless(page, ".verify .widget")).toBe(true);
+  });
 
 /** Finding F7: a check that fails says so, and the vote it was for is not drawn as counted. */
 test("a failed bot check says so and counts nothing", async ({ page }) => {
