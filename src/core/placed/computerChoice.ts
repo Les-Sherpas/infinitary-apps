@@ -274,16 +274,18 @@ export function computerChoiceQuestions(
 export const QUESTION_FOR: {
   chat: QuestionVersion;
   native: QuestionVersion;
-} = { chat: "cc17", native: "cc13" };
+} = { chat: "cc18", native: "cc13" };
 
 /**
  * `cc17` (INF-14670's part directions-hours): the `cc16` signals read the
  * local time and whether someone is using each computer, answer not now for
  * a computer a direction allows only at other hours or while nobody uses it,
  * name the direction that decided, and say whether the answer depends on the
- * clock or on someone using a computer.
+ * clock or on someone using a computer. `cc18` (INF-14796) answers avoid for
+ * every computer but the one a plain "run X on Y" sends the work to: read as
+ * none, another computer with room would start the task while Y is busy.
  */
-export const SIGNALS_VERSION = "cc17";
+export const SIGNALS_VERSION = "cc18";
 
 /**
  * What the signals work out before answering: a chat model answering in one
@@ -352,13 +354,13 @@ export function signalQuestions(
         "Find the directions that say which computer runs work, or when, and the sentences in them that cover this task. Read task_delivers and task_title to see how they match, and project: a direction about another project's work does not cover this task.",
         "Read local_time and local_clock, the weekday and the 24-hour time, and each computer's line, which says whether someone is using it now. Work out whether local_clock falls inside the hours and days each direction gives: a range such as 9 PM to 7 AM runs past midnight, so 23:30 and 03:00 fall inside it and 14:00 does not.",
         `When a direction keeps work off ${name} at some hours or days, or while someone uses it, answer notnow when local_time or the line falls there, even where the direction also lets ${name} help when another computer is busy; outside those times answer as the rest of the direction says.`,
-        `Answer avoid only when the directions keep this task off ${name} at every time.`,
+        `Answer avoid only when the directions keep this task off ${name} at every time. A direction that sends this kind of work to another computer, such as "run all billing work on the Studio iMac", does keep it off ${name}, unless it also lets other computers take that work, at some hours or when that computer is busy, or only prefers that computer, with words such as prefer, first, usually or ideally.`,
         "A computer the directions allow, at this time, only when another computer is busy or cannot run the task counts as none.",
         "Directions about anything other than which computer runs work, or when, do not decide this.",
       ].join("\n"),
       criteria: {
         [DIRECTS.use]: `Standing directions suggest this task should be sent to ${name}.`,
-        [DIRECTS.avoid]: `Standing directions keep this task off ${name} at every time.`,
+        [DIRECTS.avoid]: `Standing directions keep this task off ${name} at every time, or send this kind of work to another computer and let no other computer take it.`,
         [DIRECTS.notNow]: `Standing directions keep this task off ${name} now, but allow it at other hours or days, or while nobody is using it.`,
         [DIRECTS.none]: `Standing directions do not specify whether this task should run on ${name} or not, or allow ${name} only when another computer is busy or cannot run it.`,
         [UNSURE]: "The facts given do not make the answer clear.",
