@@ -31,9 +31,18 @@ export const JUDGEABLE_DELIVERY: readonly AskDelivery[] = ["pending", "held", "r
  * What kind of action took effect: a card shown or revised, the first
  * mate's words written into a card's replies (its closing words, or a line
  * alone on someone else's card), work started, steered, stopped or settled,
- * a setting or operation recorded, a card closed, a reaction.
+ * a setting or operation recorded, a card closed, a reaction, or a reply
+ * the call bridge handed to a live voice session to speak (docs/live-voice.md,
+ * "The bridge").
  */
-export type DeliveryActionKind = "card" | "reply" | "work" | "record" | "close" | "reaction";
+export type DeliveryActionKind =
+  | "card"
+  | "reply"
+  | "work"
+  | "record"
+  | "close"
+  | "reaction"
+  | "spoken";
 
 /** Why a card was refused, when the refusal is typed. */
 export type DeliveryRefusal = "crewmate-owns" | "card-refused";
@@ -57,7 +66,15 @@ export type DeliveryNote = DeliveryEntry extends infer E
     : never
   : never;
 
-const ACTION_KINDS: readonly string[] = ["card", "reply", "work", "record", "close", "reaction"];
+const ACTION_KINDS: readonly string[] = [
+  "card",
+  "reply",
+  "work",
+  "record",
+  "close",
+  "reaction",
+  "spoken",
+];
 const REFUSALS: readonly string[] = ["crewmate-owns", "card-refused"];
 
 function entryOf(value: unknown): DeliveryEntry | undefined {

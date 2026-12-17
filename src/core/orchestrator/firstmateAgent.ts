@@ -539,6 +539,16 @@ export class FirstmateAgent {
   }
 
   /**
+   * A live call's voice was handed the reply to these spoken messages to say
+   * aloud (docs/live-voice.md, "The bridge"): that is their answer, saved as
+   * a fact before the turn that wrote it is judged, so no output-only retry
+   * follows a reply the captain already heard.
+   */
+  spokenOnCall(askIds: readonly string[]): void {
+    this.delivery.note({ outcome: "action", kind: "spoken", tool: "call" }, askIds);
+  }
+
+  /**
    * One user turn. Resolves once the turn is accepted, not completed.
    * `kept` is the copies of the turn's pictures a reply under a card already
    * made (`CardActions.replyToCard`), never anything a view sent.

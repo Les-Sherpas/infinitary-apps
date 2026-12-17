@@ -384,3 +384,40 @@ describe("the answer-delivery check across a restart", () => {
     ).toEqual(["plan", "size"]);
   });
 });
+
+/**
+ * INF-14711: the captain found the first mate "took too long to respond" on a
+ * call. A reply the call's voice was handed to speak counted as no answer, so
+ * an output-only retry ran after it and held the next spoken message 17.7 s.
+ */
+describe("a reply spoken on a call", () => {
+  const SPOKEN = { outcome: "action", kind: "spoken", tool: "call" } as const;
+
+  it("answers its spoken message, so no retry follows it", () => {
+    const f = fixture();
+    f.ask("m1", "what is on my board?");
+    const check = f.boot();
+    check.note(SPOKEN, ["m1"]);
+    check.endTurn({ asks: ["m1"], held: false, unread: [] });
+    expect(f.tasks.capture.getAsk("m1")?.delivery).toBe("covered");
+    expect(f.retryRows()).toEqual([]);
+    expect(f.tasks.capture.getAsk("m1")?.answeredAt).not.toBeNull();
+    expect(f.notices).toEqual([]);
+  });
+
+  it("still asks the first mate for what the message's work found once that work ends", () => {
+    const f = fixture();
+    seedTask(f.tasks, { id: "release", title: "Start the release", status: "running" });
+    f.ask("m1", "start the release");
+    f.tasks.capture.attachAsk("m1", "release", "tool:spawn_crewmate");
+    f.tasks.capture.closeAsk("m1", "closed");
+    const check = f.boot();
+    check.note(SPOKEN, ["m1"]);
+    check.endTurn({ asks: ["m1"], held: false, unread: [] });
+    expect(f.retryRows()).toEqual([]);
+
+    f.tasks.close("release", { status: "done", reason: "answered", actor: "host" });
+    f.boot().sweep();
+    expect(f.retryRows()).toEqual(["m1"]);
+  });
+});
