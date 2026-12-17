@@ -12,7 +12,7 @@ const SECRETS_USE_START = `Your task can request protected secret access: run \`
  */
 // i18n-exempt: served to the asking agent, which reads English
 const SECRETS_USE_RUN = `A protected run starts outside your shell, from private copies with only a few variables, so never put \`infinitary-load-axi\` or another Infinitary command inside it; run a heavy one without the load wrapper. `;
-const SECRETS_USE_END = `A waiting request releases your shell: end the turn, and its result resumes this task through its inbox. After an app restart, read its status before continuing; never repeat an unknown outcome. Listing or naming a reference grants no access, and approval to use a secret authorizes no external action beyond the check its request's reason named.`;
+const SECRETS_USE_END = `A waiting request releases your shell: end the turn, and its result resumes this task through its inbox. After an app restart, read its status before continuing; never repeat an unknown outcome. Listing or naming a reference grants no access, and approval to use a secret authorizes no external action; only the captain's Allow on a use's card also covers the check its request's reason named.`;
 
 /** Served only with the closed command facade, never because a task names a project or secret. */
 export const CREWMATE_SECRETS_LINE = `${SECRETS_USE_START}${SECRETS_USE_RUN}When the work needs a secret the captain has not kept, or one that stopped working, run \`${SECRETS_COMMAND} ask --help\`. ${SECRETS_USE_END}`;

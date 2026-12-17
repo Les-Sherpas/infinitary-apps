@@ -4881,7 +4881,7 @@
     </plurals>
     <string name="secretsApprovalNamedOne">機密 %1$s</string>
     <string name="secretsApprovalNamedTwo">機密 %1$s 和 %2$s</string>
-    <string name="secretsApprovalNever">允許從不核准另外的動作，例如部署或傳送內容。</string>
+    <string name="secretsApprovalNever">允許會核准這次執行，以及船員理由中點名的測試（如有）；從不核准其他任何動作，例如部署或傳送內容。</string>
     <string name="secretsApprovalNotKept">這次執行已允許，但因為你的決定在執行期間有變，已儲存的決定沒有保留。其他都沒有變。</string>
     <string name="secretsApprovalNotKeptLate">這次執行已允許，但因為執行過了太久才開始，已儲存的決定沒有保留。</string>
     <string name="secretsApprovalNotKeptLocked">這次執行已允許，但因為系統的機密儲存區已鎖定，已儲存的決定沒有保留。</string>

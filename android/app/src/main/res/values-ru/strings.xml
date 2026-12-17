@@ -5436,7 +5436,7 @@
     </plurals>
     <string name="secretsApprovalNamedOne">секрет %1$s</string>
     <string name="secretsApprovalNamedTwo">секреты %1$s и %2$s</string>
-    <string name="secretsApprovalNever">Разрешение никогда не одобряет отдельное действие, например развёртывание или отправку чего-либо.</string>
+    <string name="secretsApprovalNever">Разрешение одобряет этот запуск и, если причина члена экипажа называет проверку, эту проверку; никогда ничего другого, например развёртывание или отправку чего-либо.</string>
     <string name="secretsApprovalNotKept">Этот запуск разрешён, но решение не сохранено: ваши решения изменились, пока он выполнялся. Больше ничего не изменилось.</string>
     <string name="secretsApprovalNotKeptLate">Этот запуск разрешён, но решение не сохранено: запуск слишком долго не начинался.</string>
     <string name="secretsApprovalNotKeptLocked">Этот запуск разрешён, но решение не сохранено: системное хранилище секретов заблокировано.</string>

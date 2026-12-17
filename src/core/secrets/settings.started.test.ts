@@ -65,7 +65,7 @@ function fixture() {
     await controller.decide(effect.arg);
   };
   /** A deploy script that runs until `release` exists, or ends at once when `quick`. */
-  const deploy = async (quick = false) => {
+  const deploy = async (quick = false, reason = "Deploy the website to staging") => {
     await settings.put({
       ref: "website-staging",
       label: "Website deployment",
@@ -86,7 +86,7 @@ function fixture() {
     const run = (id: string, task = TASK, controller = settings) =>
       controller.commandFor({ task }).inject({
         id,
-        reason: "Deploy the website to staging",
+        reason,
         cwd,
         argv: ["/bin/sh", script],
         env: { DEPLOY_TOKEN: "website-staging" },
@@ -256,7 +256,8 @@ describe("a waiting crewmate hears its secret run start", () => {
 // task's allowance starts with no card. Bounded check: every answer the
 // one-use card offers here, each followed by the next run of the same program.
 describe("the Allow that starts a crew run is the check's consent too", () => {
-  const REASON = "Deploy the website to staging";
+  const REASON =
+    "Check the staging sign-in with the deploy token: no cost beyond the key; this yes lasts for the rest of this task";
   const answers = [
     { label: SECRETS_WORDS.once, starts: true, nextAsks: true },
     { label: SECRETS_WORDS.task, starts: true, nextAsks: false },
@@ -267,7 +268,7 @@ describe("the Allow that starts a crew run is the check's consent too", () => {
   for (const answer of answers)
     it(`${answer.label} ${answer.starts ? "hands over" : "gives no"} consent, and the next run gives none on its own`, async () => {
       const f = fixture();
-      const { run } = await f.deploy(true);
+      const { run } = await f.deploy(true, REASON);
       const first = await run("deploy-1");
       expect(first.state).toBe("waiting");
       const card = f.cards.findLast((one) => one.id === `card-secrets-use-${first.request}`);

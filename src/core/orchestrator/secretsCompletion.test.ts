@@ -228,7 +228,8 @@ describe("a Secrets Allow kept as the check's consent", () => {
     await tick();
     expect(h.tasks.get(taskId)?.delivery?.captainAllowances).toEqual([
       {
-        words: 'Allow on the Secrets card "Give the Gemini API key to node?"',
+        words:
+          'Allow on the Secrets card "Give the Gemini API key to node?": a yes only for the check its reason names, never a deploy, send or other action',
         covers: voice,
         card,
         at: expect.any(Number),

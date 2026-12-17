@@ -5251,7 +5251,7 @@
     </plurals>
     <string name="secretsApprovalNamedOne">le secret %1$s</string>
     <string name="secretsApprovalNamedTwo">les secrets %1$s et %2$s</string>
-    <string name="secretsApprovalNever">Autoriser n’approuve jamais une action distincte, comme déployer ou envoyer quelque chose.</string>
+    <string name="secretsApprovalNever">Autoriser approuve cette exécution et, quand la raison d’un équipier nomme un test, ce test ; jamais rien d’autre, comme déployer ou envoyer quelque chose.</string>
     <string name="secretsApprovalNotKept">Cette exécution a été autorisée, mais la décision enregistrée n’a pas été gardée, car vos décisions ont changé pendant qu’elle s’exécutait. Rien d’autre n’a changé.</string>
     <string name="secretsApprovalNotKeptLate">Cette exécution a été autorisée, mais la décision enregistrée n’a pas été gardée, car l’exécution a mis trop de temps à démarrer.</string>
     <string name="secretsApprovalNotKeptLocked">Cette exécution a été autorisée, mais la décision enregistrée n’a pas été gardée, car le coffre de secrets du système est verrouillé.</string>
