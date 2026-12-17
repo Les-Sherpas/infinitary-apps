@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "conflict-repair-short-commit-id",
+      "kind": "fix",
+      "area": "crewmates",
+      "title": "A change you approved merges after its crewmate brings it up to date",
+      "body": "When a crewmate brought a change you had approved up to date and named the new version by a shortened id, the merge could stop and wait, saying the new version was past your approval although it was the same version. The app now reads the whole id, so the merge goes ahead without asking you again.",
+      "noPicture": "This changes whether an approved merge goes ahead, not how any view looks.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
