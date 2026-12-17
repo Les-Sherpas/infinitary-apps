@@ -38,6 +38,7 @@ public enum PhoneContract {
     public static let homeUpdateChecks = "home-update-check"
     public static let homeUpdateSaveMinutes = 2
     public static let callsOffered = "calls-offered"
+    public static let liveVoiceSources = "live-voice-sources"
     public static let callLive = "inf:call:live"
     public static let callAudioInRate = 16000
     public static let callAudioOutRate = 24000

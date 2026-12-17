@@ -44,6 +44,7 @@ object PhoneContract {
     const val homeUpdateSaveMinutes = 2
     const val connectionPort = 47623
     const val callsOffered = "calls-offered"
+    const val liveVoiceSources = "live-voice-sources"
     const val callLive = "inf:call:live"
     const val callAudioInRate = 16000
     const val callAudioOutRate = 24000
