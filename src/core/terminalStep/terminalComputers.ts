@@ -32,9 +32,9 @@ export class TerminalComputerList {
 
 /**
  * Whether `mode` may finish the captain's action: their own confirmation
- * finishes manual steps it was presented for, a typed observation finishes
- * device versions, and a run the captain started with Return that exited 0
- * (`ran`) finishes terminal steps.
+ * finishes manual and terminal steps it was presented for, a typed
+ * observation finishes device versions, and a run the captain started with
+ * Return that exited 0 (`ran`) finishes terminal steps.
  */
 export function completionAllowed(
   action: CaptainAction,
@@ -48,6 +48,6 @@ export function completionAllowed(
   if (mode === "checked") return kinds.every((step) => step.completion.kind === "device-version");
   return (
     action.presentedGeneration === generation &&
-    kinds.every((step) => step.completion.kind === "manual")
+    kinds.every((step) => step.completion.kind === "manual" || step.completion.kind === "terminal")
   );
 }

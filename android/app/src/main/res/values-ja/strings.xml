@@ -1149,13 +1149,13 @@
     <string name="cardRequiredActionNothingMerged">%1$s はマージされずに閉じたため、その作業を含むタグはできません。</string>
     <string name="cardRequiredActionTagFound">タグ %1$s に、このステップが待っていた作業が含まれています。</string>
     <string name="cardRequiredActionTerminalClosed">何も実行されませんでした。Return キーを押す前にターミナルが閉じられました。</string>
-    <string name="cardRequiredActionTerminalCompletes">コマンドが終了ステータス 0 で終わると、このステップは完了します。</string>
+    <string name="cardRequiredActionTerminalCompletes">コマンドが終了ステータス 0 で終わるか、「自分で実行しました」を選ぶと、このステップは完了します。</string>
     <string name="cardRequiredActionTerminalDeclined">何も実行されませんでした。Return キーの前に別の文字が入力されました。</string>
     <string name="cardRequiredActionTerminalFolder">フォルダー %1$s で</string>
     <string name="cardRequiredActionTerminalFolderEdits">何も実行されませんでした。このステップのフォルダーに未コミットの変更があります。</string>
     <string name="cardRequiredActionTerminalFolderMissing">何も実行されませんでした。このステップのフォルダーが %1$s にありません。</string>
     <string name="cardRequiredActionTerminalFolderVersion">何も実行されませんでした。このステップのフォルダーが、ステップの指定とは別のバージョンです。</string>
-    <string name="cardRequiredActionTerminalIRanIt">実行しました</string>
+    <string name="cardRequiredActionTerminalIRanIt">自分で実行しました</string>
     <string name="cardRequiredActionTerminalNoTerminal">%1$s でターミナルが開きませんでした。コマンドをコピーして、そこで自分で実行してください。</string>
     <string name="cardRequiredActionTerminalOlder">%1$s の Infinitary は古く、このステップを開けません。アップデートするか、コマンドをコピーしてそこで実行してください。</string>
     <string name="cardRequiredActionTerminalOpen">このステップはすでに %1$s のターミナルで開いています。</string>

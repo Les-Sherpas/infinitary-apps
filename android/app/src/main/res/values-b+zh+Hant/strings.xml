@@ -1149,13 +1149,13 @@
     <string name="cardRequiredActionNothingMerged">%1$s 未合併就已關閉，因此不會有標籤包含它的工作。</string>
     <string name="cardRequiredActionTagFound">標籤 %1$s 已包含此步驟等待的工作。</string>
     <string name="cardRequiredActionTerminalClosed">什麼都沒有執行：在你按下 Return 鍵之前終端機已關閉。</string>
-    <string name="cardRequiredActionTerminalCompletes">指令以狀態 0 結束時，此步驟即完成。</string>
+    <string name="cardRequiredActionTerminalCompletes">指令以狀態 0 結束，或你選擇「我已自行執行」時，此步驟即完成。</string>
     <string name="cardRequiredActionTerminalDeclined">什麼都沒有執行：先輸入了 Return 鍵以外的內容。</string>
     <string name="cardRequiredActionTerminalFolder">在資料夾 %1$s 中</string>
     <string name="cardRequiredActionTerminalFolderEdits">什麼都沒有執行：此步驟的資料夾有未提交的變更。</string>
     <string name="cardRequiredActionTerminalFolderMissing">什麼都沒有執行：%1$s 上沒有此步驟的資料夾。</string>
     <string name="cardRequiredActionTerminalFolderVersion">什麼都沒有執行：此步驟的資料夾不在步驟指定的版本上。</string>
-    <string name="cardRequiredActionTerminalIRanIt">我已執行</string>
+    <string name="cardRequiredActionTerminalIRanIt">我已自行執行</string>
     <string name="cardRequiredActionTerminalNoTerminal">%1$s 上沒有開啟終端機。請複製這行指令，自己在那裡執行。</string>
     <string name="cardRequiredActionTerminalOlder">%1$s 上的 Infinitary 版本較舊，無法開啟此步驟。請更新它，或複製這行指令在那裡執行。</string>
     <string name="cardRequiredActionTerminalOpen">此步驟已在 %1$s 上的終端機中開啟。</string>

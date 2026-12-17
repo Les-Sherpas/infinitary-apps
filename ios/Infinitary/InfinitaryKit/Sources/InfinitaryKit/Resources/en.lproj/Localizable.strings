@@ -978,13 +978,13 @@
 "cardRequiredActionNothingMerged" = "%1$@ closed without merging, so no tag will hold its work.";
 "cardRequiredActionTagFound" = "%1$@ holds the work this step waited for.";
 "cardRequiredActionTerminalClosed" = "Nothing ran: the terminal closed before you pressed Return.";
-"cardRequiredActionTerminalCompletes" = "The step completes when the command exits with status 0.";
+"cardRequiredActionTerminalCompletes" = "The step completes when the command exits with status 0, or when you choose I ran it myself.";
 "cardRequiredActionTerminalDeclined" = "Nothing ran: something other than Return was typed first.";
 "cardRequiredActionTerminalFolder" = "In the folder %1$@";
 "cardRequiredActionTerminalFolderEdits" = "Nothing ran: the step's folder has uncommitted edits.";
 "cardRequiredActionTerminalFolderMissing" = "Nothing ran: the step's folder is not on %1$@.";
 "cardRequiredActionTerminalFolderVersion" = "Nothing ran: the step's folder is at another version than the step names.";
-"cardRequiredActionTerminalIRanIt" = "I ran it";
+"cardRequiredActionTerminalIRanIt" = "I ran it myself";
 "cardRequiredActionTerminalNoTerminal" = "No terminal opened on %1$@. Copy the command and run it there yourself.";
 "cardRequiredActionTerminalOlder" = "%1$@ runs an older Infinitary that cannot open this step. Update it, or copy the command and run it there.";
 "cardRequiredActionTerminalOpen" = "This step is already open in your terminal on %1$@.";

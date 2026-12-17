@@ -978,13 +978,13 @@
 "cardRequiredActionNothingMerged" = "%1$@ 작업이 병합되지 않고 닫혀서 그 작업을 포함할 태그는 없어요.";
 "cardRequiredActionTagFound" = "태그 %1$@에 이 단계가 기다리던 작업이 포함되어 있어요.";
 "cardRequiredActionTerminalClosed" = "아무것도 실행되지 않았어요. Return 키를 누르기 전에 터미널이 닫혔어요.";
-"cardRequiredActionTerminalCompletes" = "명령이 상태 0으로 끝나면 이 단계가 완료돼요.";
+"cardRequiredActionTerminalCompletes" = "명령이 상태 0으로 끝나거나 직접 실행했어요를 고르면 이 단계가 완료돼요.";
 "cardRequiredActionTerminalDeclined" = "아무것도 실행되지 않았어요. Return 키 대신 다른 입력이 먼저 들어왔어요.";
 "cardRequiredActionTerminalFolder" = "%1$@ 폴더에서";
 "cardRequiredActionTerminalFolderEdits" = "아무것도 실행되지 않았어요. 이 단계의 폴더에 커밋하지 않은 변경이 있어요.";
 "cardRequiredActionTerminalFolderMissing" = "아무것도 실행되지 않았어요. 이 단계의 폴더가 %1$@에 없어요.";
 "cardRequiredActionTerminalFolderVersion" = "아무것도 실행되지 않았어요. 이 단계의 폴더가 단계에 적힌 것과 다른 버전이에요.";
-"cardRequiredActionTerminalIRanIt" = "실행했어요";
+"cardRequiredActionTerminalIRanIt" = "직접 실행했어요";
 "cardRequiredActionTerminalNoTerminal" = "%1$@에서 터미널이 열리지 않았어요. 명령을 복사해서 거기서 직접 실행하세요.";
 "cardRequiredActionTerminalOlder" = "%1$@의 Infinitary는 이전 버전이라 이 단계를 열 수 없어요. 업데이트하거나 명령을 복사해서 거기서 실행하세요.";
 "cardRequiredActionTerminalOpen" = "이 단계는 이미 %1$@의 터미널에서 열려 있어요.";

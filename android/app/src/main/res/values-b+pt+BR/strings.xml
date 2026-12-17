@@ -1261,13 +1261,13 @@
     <string name="cardRequiredActionNothingMerged">%1$s foi fechada sem merge, então nenhuma tag vai conter o trabalho dela.</string>
     <string name="cardRequiredActionTagFound">A tag %1$s contém o trabalho que esta etapa esperava.</string>
     <string name="cardRequiredActionTerminalClosed">Nada foi executado: o terminal foi fechado antes de você pressionar Return.</string>
-    <string name="cardRequiredActionTerminalCompletes">A etapa é concluída quando o comando termina com status 0.</string>
+    <string name="cardRequiredActionTerminalCompletes">A etapa é concluída quando o comando termina com status 0, ou quando você escolhe Executei por conta própria.</string>
     <string name="cardRequiredActionTerminalDeclined">Nada foi executado: algo diferente de Return foi digitado antes.</string>
     <string name="cardRequiredActionTerminalFolder">Na pasta %1$s</string>
     <string name="cardRequiredActionTerminalFolderEdits">Nada foi executado: a pasta da etapa tem alterações não confirmadas.</string>
     <string name="cardRequiredActionTerminalFolderMissing">Nada foi executado: a pasta da etapa não está em %1$s.</string>
     <string name="cardRequiredActionTerminalFolderVersion">Nada foi executado: a pasta da etapa está em outra versão que não a indicada pela etapa.</string>
-    <string name="cardRequiredActionTerminalIRanIt">Eu executei</string>
+    <string name="cardRequiredActionTerminalIRanIt">Executei por conta própria</string>
     <string name="cardRequiredActionTerminalNoTerminal">Nenhum terminal foi aberto em %1$s. Copie o comando e execute-o lá você mesmo.</string>
     <string name="cardRequiredActionTerminalOlder">%1$s usa uma versão mais antiga do Infinitary que não consegue abrir esta etapa. Atualize-a, ou copie o comando e execute-o lá.</string>
     <string name="cardRequiredActionTerminalOpen">Esta etapa já está aberta no seu terminal em %1$s.</string>

@@ -1317,13 +1317,13 @@
     <string name="cardRequiredActionNothingMerged">Zadanie %1$s zamknięto bez scalenia, więc żaden tag nie obejmie jego pracy.</string>
     <string name="cardRequiredActionTagFound">Tag %1$s obejmuje pracę, na którą czekał ten krok.</string>
     <string name="cardRequiredActionTerminalClosed">Nic nie uruchomiono: terminal zamknięto przed naciśnięciem klawisza Return.</string>
-    <string name="cardRequiredActionTerminalCompletes">Krok zostaje ukończony, gdy polecenie zakończy się ze statusem 0.</string>
+    <string name="cardRequiredActionTerminalCompletes">Krok zostaje ukończony, gdy polecenie zakończy się ze statusem 0 albo gdy wybierzesz „Polecenie uruchomione samodzielnie”.</string>
     <string name="cardRequiredActionTerminalDeclined">Nic nie uruchomiono: najpierw wpisano coś innego niż Return.</string>
     <string name="cardRequiredActionTerminalFolder">W folderze %1$s</string>
     <string name="cardRequiredActionTerminalFolderEdits">Nic nie uruchomiono: w folderze kroku są zmiany niezapisane w commicie.</string>
     <string name="cardRequiredActionTerminalFolderMissing">Nic nie uruchomiono: folderu kroku nie ma na komputerze %1$s.</string>
     <string name="cardRequiredActionTerminalFolderVersion">Nic nie uruchomiono: folder kroku jest w innej wersji niż ta, którą wskazuje krok.</string>
-    <string name="cardRequiredActionTerminalIRanIt">Polecenie uruchomione</string>
+    <string name="cardRequiredActionTerminalIRanIt">Polecenie uruchomione samodzielnie</string>
     <string name="cardRequiredActionTerminalNoTerminal">Na komputerze %1$s nie otworzył się żaden terminal. Skopiuj polecenie i uruchom je tam samodzielnie.</string>
     <string name="cardRequiredActionTerminalOlder">Na komputerze %1$s działa starsza wersja Infinitary, która nie potrafi otworzyć tego kroku. Zaktualizuj ją albo skopiuj polecenie i uruchom je tam.</string>
     <string name="cardRequiredActionTerminalOpen">Ten krok jest już otwarty w twoim terminalu na komputerze %1$s.</string>

@@ -1,0 +1,18 @@
+{
+  "entries": [
+    {
+      "id": "step-ran-it-myself",
+      "kind": "improvement",
+      "area": "cards",
+      "title": "Finish a step that runs a command from any window",
+      "body": "A step that runs a command now offers I ran it myself in every window and on your phone. If you ran the command yourself, choose it and the step completes on your word, so the work waiting behind it carries on.",
+      "picture": {
+        "dark": "step-ran-it-myself-dark.webp",
+        "light": "step-ran-it-myself-light.webp",
+        "alt": "A step's card with the command, Run in Terminal and I ran it myself"
+      },
+      "docsSite": ["cards-and-decisions"],
+      "provenance": { "origin": "change" }
+    }
+  ]
+}

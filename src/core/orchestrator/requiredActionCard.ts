@@ -86,10 +86,31 @@ export function requiredActionCard(
   const first = requirements[0];
   if (!first) throw new Error("A required action has no requirements.");
   const e = escapeCardText;
-  const manual = requirements.every((entry) => entry.action.completion.kind === "manual");
   const ranCompletes = requirements.every((entry) => entry.action.completion.kind === "terminal");
+  // The captain's word finishes every step but one a device's version
+  // confirms, a command's step too (`completionAllowed`): someone who ran the
+  // command by hand, or in a window Run in Terminal skips, finishes it there.
+  const byHand = requirements.every((entry) => entry.action.completion.kind !== "device-version");
   const terminal = terminalOf(action);
   const site = crewBrowserSite(action);
+  const confirm = {
+    id: "confirm",
+    // One button for every step that carries a command, whichever completes it.
+    label: terminal
+      ? m.cardRequiredActionTerminalIRanIt()
+      : first.action.completion.kind === "manual"
+        ? first.action.completion.label
+        : "I completed it",
+    // Where its exit completes the step, Run in Terminal stays its default,
+    // and on a website step the crew's browser is.
+    variant: ranCompletes || site ? ("secondary" as const) : ("primary" as const),
+    ...(ranCompletes || site ? {} : { default: true }),
+    effect: {
+      kind: "host" as const,
+      op: "confirm-required-action" as const,
+      arg: `${taskId}:${action.generation}`,
+    },
+  };
   const ended = provenance?.waitEnded?.(taskId);
   const name = provenance?.computerName ?? ((id: string) => id);
   const files = stepFiles(action, provenance);
@@ -124,7 +145,7 @@ export function requiredActionCard(
       "<p>If this fails, paste the output below and choose It failed.</p>" +
       (ranCompletes
         ? saidMark(said("cardRequiredActionTerminalCompletes"), "p")
-        : manual
+        : byHand
           ? "<p>Your confirmation runs nothing.</p>"
           : "<p>Your first mate will check a fresh connection from its own computer. Opening Settings does not complete this action.</p>") +
       (terminal ? COPY_SCRIPT : ""),
@@ -151,6 +172,7 @@ export function requiredActionCard(
             },
           ]
         : []),
+      ...(ranCompletes ? [confirm] : []),
       // Each window drops it unless it stands in front of one of `on`
       // (`terminalStepPress`); the step's own press, not a confirmation.
       ...(terminal
@@ -174,23 +196,8 @@ export function requiredActionCard(
         : []),
       ...(ranCompletes
         ? []
-        : manual
-          ? [
-              {
-                id: "confirm",
-                label:
-                  first.action.completion.kind === "manual"
-                    ? first.action.completion.label
-                    : "I completed it",
-                ...(site ? {} : { default: true }),
-                variant: site ? ("secondary" as const) : ("primary" as const),
-                effect: {
-                  kind: "host" as const,
-                  op: "confirm-required-action" as const,
-                  arg: `${taskId}:${action.generation}`,
-                },
-              },
-            ]
+        : byHand
+          ? [confirm]
           : [
               {
                 id: "devices",

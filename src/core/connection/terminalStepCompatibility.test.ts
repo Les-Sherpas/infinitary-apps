@@ -51,7 +51,7 @@ describe("a terminal step as each window reads it", () => {
       {
         id: "rebuild",
         instructions: ["Press Run in Terminal.", COMMAND],
-        completion: { kind: "manual", label: "I ran it" },
+        completion: { kind: "manual", label: "I ran it myself" },
       },
     ]);
   });

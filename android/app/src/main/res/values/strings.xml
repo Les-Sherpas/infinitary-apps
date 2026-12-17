@@ -1205,13 +1205,13 @@
     <string name="cardRequiredActionNothingMerged">%1$s closed without merging, so no tag will hold its work.</string>
     <string name="cardRequiredActionTagFound">%1$s holds the work this step waited for.</string>
     <string name="cardRequiredActionTerminalClosed">Nothing ran: the terminal closed before you pressed Return.</string>
-    <string name="cardRequiredActionTerminalCompletes">The step completes when the command exits with status 0.</string>
+    <string name="cardRequiredActionTerminalCompletes">The step completes when the command exits with status 0, or when you choose I ran it myself.</string>
     <string name="cardRequiredActionTerminalDeclined">Nothing ran: something other than Return was typed first.</string>
     <string name="cardRequiredActionTerminalFolder">In the folder %1$s</string>
     <string name="cardRequiredActionTerminalFolderEdits">Nothing ran: the step\'s folder has uncommitted edits.</string>
     <string name="cardRequiredActionTerminalFolderMissing">Nothing ran: the step\'s folder is not on %1$s.</string>
     <string name="cardRequiredActionTerminalFolderVersion">Nothing ran: the step\'s folder is at another version than the step names.</string>
-    <string name="cardRequiredActionTerminalIRanIt">I ran it</string>
+    <string name="cardRequiredActionTerminalIRanIt">I ran it myself</string>
     <string name="cardRequiredActionTerminalNoTerminal">No terminal opened on %1$s. Copy the command and run it there yourself.</string>
     <string name="cardRequiredActionTerminalOlder">%1$s runs an older Infinitary that cannot open this step. Update it, or copy the command and run it there.</string>
     <string name="cardRequiredActionTerminalOpen">This step is already open in your terminal on %1$s.</string>
