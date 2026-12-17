@@ -42,8 +42,12 @@ describe("waiting for the completion follower", () => {
       const session = fakeSession({ recordPath: record });
       let opened = false;
       function recordPath(): string | undefined;
-      function recordPath(options: { refresh?: boolean }): string | Promise<string | undefined>;
-      function recordPath(): string | Promise<string | undefined> {
+      function recordPath(options: {
+        refresh?: boolean;
+      }): string | undefined | Promise<string | undefined>;
+      function recordPath(_options?: {
+        refresh?: boolean;
+      }): string | undefined | Promise<string | undefined> {
         // The follower's own open reads the path once before following.
         if (!opened) {
           opened = true;
