@@ -105,6 +105,32 @@ const endsAtFoot = () => {
   node.addEventListener("scrollend", heard);
   return () => ended;
 };
+/**
+ * Watches the list's own scroll writes made while it already stands at its
+ * foot, until the returned call, which gives them. Such a write moves
+ * nothing, yet cancels a smooth scroll still in flight and that scroll's
+ * `scrollend`: on a busy computer a jump's last frame came right after the
+ * one that brought the list within the follow's slack, the follow wrote the
+ * foot there, and the jump never ended at its foot (INF-14969).
+ */
+const writesAtFoot = () => {
+  const node = list();
+  const own = Object.getOwnPropertyDescriptor(Element.prototype, "scrollTop") as PropertyDescriptor;
+  const top = (): number => own.get?.call(node);
+  const writes: number[] = [];
+  Object.defineProperty(node, "scrollTop", {
+    configurable: true,
+    get: top,
+    set: (value: number) => {
+      if (node.scrollHeight - node.clientHeight - top() < 1) writes.push(value);
+      own.set?.call(node, value);
+    },
+  });
+  return () => {
+    Reflect.deleteProperty(node, "scrollTop");
+    return writes;
+  };
+};
 /** Where a message's top shows against the list's top, in pixels, once its entrance has settled. */
 const topInList = async (id: number) => {
   const line = list().querySelector(`[data-thread-message-id="${id}"]`);
@@ -137,6 +163,7 @@ test("a thread holds the place read above, counts what arrives below, and follow
   // Enter on it goes to the first new line - here the foot, since both fit - and leaves the keyboard in the list.
   const firstNew = 9;
   const entered = endsAtFoot();
+  const enterWrites = writesAtFoot();
   jump()?.focus();
   await userEvent.keyboard("{Enter}");
   await expect.poll(atFoot).toBe(true);
@@ -144,6 +171,7 @@ test("a thread holds the place read above, counts what arrives below, and follow
   expect(document.activeElement).toBe(list());
 
   await expect.poll(entered).toBe(true);
+  expect(enterWrites(), "no scroll write where the list stands at its foot").toEqual([]);
   list().scrollTop = 0;
   await expect.poll(() => jump()?.textContent).toBe(threadJumpWords(0));
   const pressed = endsAtFoot();

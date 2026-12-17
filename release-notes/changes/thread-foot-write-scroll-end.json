@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "thread-foot-write-scroll-end",
+      "reason": "A card thread's list no longer writes its scroll when it already stands at its foot. That write moved nothing but cancelled the jump down's smooth scroll in its last frame, and with it the scroll's end event, which nothing in the window listens for; the list still ends at its foot, so nothing a person sees changes."
+    }
+  ]
+}
