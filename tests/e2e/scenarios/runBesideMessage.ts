@@ -53,6 +53,21 @@ export const runBesideMessageFirstmate: Scenario =
     return { text: "Started the intake round." };
   };
 
+/**
+ * Whether a first mate request carries the result of the start naming the
+ * run. The row, its origin and the message's attachments are separate
+ * writes, and the start answers only after all three, so a reader in
+ * another process sees the round whole only from this request on.
+ */
+export const runStartAnswered = (body: string): boolean => {
+  const { user, results } = sinceLastUser(body);
+  return (
+    user.includes(RUN_BESIDE_MESSAGE.prompt) &&
+    user.includes(RUN_BESIDE_MESSAGE.words) &&
+    results.length >= 2
+  );
+};
+
 /** The round's crewmate ends its first turn at once. */
 export const runBesideMessageRound: Scenario =
   () =>

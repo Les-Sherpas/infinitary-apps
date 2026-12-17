@@ -13,6 +13,7 @@ import {
   RUN_BESIDE_MESSAGE,
   runBesideMessageFirstmate,
   runBesideMessageRound,
+  runStartAnswered,
 } from "./scenarios/runBesideMessage";
 
 /**
@@ -30,8 +31,9 @@ import {
  *   captain's words parked in the inbox as a busy first mate leaves them, and
  *   the rule's run fired after them through the scheduler's own tick, so the
  *   launch's first drain serves both in one turn.
- * - Completion signal: the round's saved origin and the message's attached
- *   tasks, read from the task record; the refusal in the first mate's next
+ * - Completion signal: the retried start's result in the first mate's next
+ *   request, after which the round's saved origin and the message's attached
+ *   tasks are read from the task record; the refusal in the first mate's
  *   request; the crewmate's brief, as the stand-in model received it.
  * - Platform prerequisites: none beyond the hermetic launcher.
  * - Shared resources: none; its own userData and HOME.
@@ -82,9 +84,10 @@ test("a rule's run read beside the captain's parked words keeps its round when t
   });
   try {
     const rounds = () => tasks.list().filter((task) => task.title === RUN_BESIDE_MESSAGE.title);
-    await expect.poll(() => rounds().length, { timeout: 90_000 }).toBe(1);
-    const [round] = rounds();
     const bodies = () => app.mockProvider?.requestBodies() ?? [];
+    await expect.poll(() => bodies().some(runStartAnswered), { timeout: 90_000 }).toBe(true);
+    expect(rounds()).toHaveLength(1);
+    const [round] = rounds();
     expect(bodies().some((body) => body.includes(REFUSED))).toBe(true);
     expect(tasks.capture.automationStart(round?.id ?? "")).toMatchObject({
       ruleId: rule.id,

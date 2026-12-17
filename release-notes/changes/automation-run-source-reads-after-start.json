@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "automation-run-source-reads-after-start",
+      "reason": "The automation run source journey reads the intake round's saved origin only after the first mate's start has answered, since the app saves the round's row and its origin in separate writes; it changes only how the app is checked."
+    }
+  ]
+}
