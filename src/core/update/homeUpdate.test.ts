@@ -223,14 +223,17 @@ describe("a Mac whose first mate a command started", () => {
     let open = false;
     const ask = vi.fn(
       async (
-        _step: "status" | "install" | "later",
+        _step: "status" | "install" | "later" | "check",
         _from?: string,
         _options?: UpdateInstallOptions,
       ) => macStatus(),
     );
+    const channel = vi.fn(async (next: "stable" | "alpha") => macStatus({ channel: next }));
     const window: UpdatingWindow = {
       open: () => open,
       ask,
+      channel,
+      checks: () => true,
       start: vi.fn(() => {
         if (comes) setTimeout(() => (open = true), 5);
       }),
@@ -247,6 +250,40 @@ describe("a Mac whose first mate a command started", () => {
     await vi.waitFor(() => expect(ask).toHaveBeenCalledWith("install", "the phone"));
     // The first mate never installs the copy itself: only the window does.
     expect(mac.install).not.toHaveBeenCalled();
+  });
+
+  // The window installs from its own reading of the releases and the channel, so INF-14651's check
+  // and channel change reach it, never only the first mate's own updater.
+  it("has its open window check and follow the channel, and itself once a window from before is open", async () => {
+    const mac = updater(macStatus({ checkedAt: 1_000, channelChoice: true }));
+    const checkNow = vi.fn(async () => macStatus({ checkedAt: 3_000 }));
+    const setChannel = vi.fn(async () => macStatus());
+    let shown = macStatus({ checkedAt: 1_000, channelChoice: true });
+    let answers = true;
+    const window: UpdatingWindow = {
+      open: () => true,
+      ask: async (step) => {
+        if (step === "check") shown = { ...shown, checkedAt: 2_000 };
+        return shown;
+      },
+      channel: async (next) => {
+        shown = { ...shown, channel: next };
+        return shown;
+      },
+      checks: () => answers,
+    };
+    const home = createHomeUpdates({
+      updates: { ...mac.updates, checkNow, setChannel },
+      window,
+      stops,
+    });
+    expect((await home.check()).checkedAt).toBe(2_000);
+    expect(checkNow).not.toHaveBeenCalled();
+    expect(await home.channel("stable")).toMatchObject({ channel: "stable", channelChoice: true });
+    answers = false;
+    expect(await home.check()).toMatchObject({ checkedAt: 3_000, channelChoice: false });
+    expect((await home.channel("alpha")).channel).toBe("stable");
+    expect(setChannel).toHaveBeenCalledTimes(1);
   });
 
   it("says the update did not start when the window never opens", async () => {

@@ -4,9 +4,9 @@ import { versionName } from "@shared/releaseTracking";
 import { UPDATE_WORDS } from "@shared/updateWords";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
-  catchUpHere,
   checkHomeUpdate,
   heardHomeUpdate,
+  installHomeVersion,
   readHomeUpdate,
   useHomeUpdateState,
 } from "../app/homeUpdateState";
@@ -433,7 +433,7 @@ export function HomeFollowers({
                 variant={said.button.action === "devices" ? "ghost" : "secondary"}
                 size="sm"
                 onClick={() =>
-                  said.button?.action === "devices" ? setDevices() : void catchUpHere()
+                  said.button?.action === "devices" ? setDevices() : void installHomeVersion()
                 }
               >
                 {said.button.label}

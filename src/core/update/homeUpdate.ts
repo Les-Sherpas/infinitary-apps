@@ -85,7 +85,11 @@ function movedOn(status: UpdateStatus): boolean {
 export type UpdatingWindow = {
   open: () => boolean;
   /** Asks the window one step of its own update; rejects when it is gone. */
-  ask: (step: "status" | "install" | "later", from?: string) => Promise<UpdateStatus>;
+  ask: (step: "status" | "install" | "later" | "check", from?: string) => Promise<UpdateStatus>;
+  /** Asks the window to follow another channel; rejects when it is gone or refuses. */
+  channel: (next: UpdateChannel) => Promise<UpdateStatus>;
+  /** Whether the open window answers a check and a channel change: one from before never does. */
+  checks: () => boolean;
   /** Opens the window beside the first mate, where this computer can. */
   start?: () => void;
 };
@@ -149,6 +153,9 @@ export function createHomeUpdates(options: HomeUpdatesOptions): {
     }
   };
 
+  /** The open window is from before it took a channel change, so none is made from afar. */
+  const windowTooOld = () => window?.open() === true && !window.checks();
+
   const said = (status: UpdateStatus, asker?: string): HomeUpdate => {
     const install = status.install;
     const fromAfar = install !== undefined && !install.asksPassword;
@@ -169,6 +176,7 @@ export function createHomeUpdates(options: HomeUpdatesOptions): {
         ? { passwordLine: status.passwordFree.line }
         : {}),
       ...(followers ? { followers } : {}),
+      ...(windowTooOld() ? { channelChoice: false } : {}),
     };
   };
 
@@ -227,23 +235,28 @@ export function createHomeUpdates(options: HomeUpdatesOptions): {
     return status();
   };
 
-  // Asked of the updater here, as this computer's own window asks it: a check
-  // or channel change under way at the window opened beside a command-started
-  // first mate reads the same installation and channel.
+  // An open window installs the copy from its own reading of the releases and the channel, so it
+  // is the one asked: a check or a channel change made only here would leave it offering the old.
   const check = async (asker?: string): Promise<HomeUpdate> => {
-    await options.updates.checkNow();
-    return status(asker);
+    if (window?.open() && window.checks()) return said(await window.ask("check"), asker);
+    const checked = await options.updates.checkNow();
+    return window ? said(checked, asker) : status(asker);
   };
 
   const channel = async (next: UpdateChannel, asker?: string): Promise<HomeUpdate> => {
     const current = await read();
     // Only where this computer's own Update channel row offers the choice.
     if (
-      current.channelChoice === true &&
-      current.channelLock === undefined &&
-      options.updates.setChannel
+      current.channelChoice !== true ||
+      current.channelLock !== undefined ||
+      !options.updates.setChannel ||
+      windowTooOld()
     )
-      await options.updates.setChannel(next);
+      return status(asker);
+    // The window first, since it refuses a change while it installs; then the updater here,
+    // which answers for this computer once the window closes.
+    if (window?.open()) await window.channel(next);
+    await options.updates.setChannel(next);
     return status(asker);
   };
 

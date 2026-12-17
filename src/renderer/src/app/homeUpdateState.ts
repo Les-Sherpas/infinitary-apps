@@ -68,7 +68,7 @@ export async function readHomeUpdate(): Promise<HomeUpdate | null> {
  * computer's exact version (`ownInstallUnderHome`). Asked here rather than of
  * the home, which refuses a window that may only read across a version split.
  */
-export async function catchUpHere(): Promise<void> {
+export async function installHomeVersion(): Promise<void> {
   await window.infinitary.update.install().catch(() => {});
   await readHomeUpdate();
 }

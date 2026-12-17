@@ -183392,7 +183392,16 @@
                     "enum": [
                       "status",
                       "install",
-                      "later"
+                      "later",
+                      "check",
+                      "channel"
+                    ]
+                  },
+                  "channel": {
+                    "type": "string",
+                    "enum": [
+                      "stable",
+                      "alpha"
                     ]
                   },
                   "from": {

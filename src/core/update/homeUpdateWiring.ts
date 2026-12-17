@@ -21,8 +21,11 @@ export function dispatcherHomeUpdates({ services, host, emit, ownWindow }: CoreD
       ? {
           window: {
             open: () => ownWindow.open(),
-            ask: async (step: "status" | "install" | "later", from?: string) =>
+            ask: async (step, from) =>
               (await ownWindow.ask({ kind: "update", step, ...(from ? { from } : {}) })).status,
+            channel: async (next) =>
+              (await ownWindow.ask({ kind: "update", step: "channel", channel: next })).status,
+            checks: () => ownWindow.checksUpdates(),
             ...(host.openOwnWindow ? { start: host.openOwnWindow } : {}),
           },
         }

@@ -26,6 +26,7 @@ export function wiredHomeUpdates() {
   const asked: WindowAsk[] = [];
   const ownWindow = {
     open: () => true,
+    checksUpdates: () => true,
     ask: async (request: WindowAsk) => {
       asked.push(request);
       return { kind: "update" as const, status };

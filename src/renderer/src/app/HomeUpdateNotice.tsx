@@ -1,3 +1,4 @@
+import { homeFollowersOf } from "@shared/homeFollowers";
 import * as m from "@shared/i18n/messages.generated";
 import type React from "react";
 import { useEffect, useRef } from "react";
@@ -15,9 +16,9 @@ import {
 } from "../settings/homeUpdateWords";
 import {
   askHomeUpdate,
-  catchUpHere,
   checkHomeUpdate,
   heardHomeUpdate,
+  installHomeVersion,
   readHomeUpdate,
   useHomeUpdateState,
 } from "./homeUpdateState";
@@ -54,6 +55,17 @@ export function HomeUpdateIndicator({ mac }: { mac: ViewMac }) {
     const interval = setInterval(() => void readHomeUpdate(), READ_EVERY_MS);
     return () => clearInterval(interval);
   }, [inReach]);
+
+  // A following computer's step, this one's above all, changes between the hourly reads.
+  useEffect(() => {
+    let before: string | null = null;
+    return window.infinitary.devices.onDevices((devices) => {
+      const followers = JSON.stringify(homeFollowersOf(devices));
+      if (followers === before) return;
+      before = followers;
+      void readHomeUpdate();
+    });
+  }, []);
 
   const view = update
     ? homeUpdateView(update, {
@@ -220,7 +232,7 @@ export function HomeUpdateIndicator({ mac }: { mac: ViewMac }) {
               </div>
               {hereSaid.button && hereSaid.button.action !== "devices" && (
                 <div style={{ display: "flex", justifyContent: "flex-end" }}>
-                  <Button variant="secondary" size="sm" onClick={() => void catchUpHere()}>
+                  <Button variant="secondary" size="sm" onClick={() => void installHomeVersion()}>
                     {hereSaid.button.label}
                   </Button>
                 </div>
