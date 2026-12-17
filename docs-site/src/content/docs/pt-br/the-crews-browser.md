@@ -3,7 +3,7 @@ source:
   start:
     "97a4321c6dc93ec5"
   "#a-tasks-own-browser":
-    "d4cc7135831250fe"
+    "3ee678d55900e96f"
   "#how-it-finds-pages":
     "07592330cd06580f"
   "#watch-it-work":
@@ -45,6 +45,7 @@ Se o computador de trabalho estiver desconectado quando o computador principal d
 O navegador roda no computador onde a tarefa roda e pertence só a essa tarefa.
 Ele começa vazio e sem login em nada, separado do seu próprio navegador, então nunca usa os logins, o histórico ou as senhas salvas do seu navegador.
 Quando o Google Chrome ou o Microsoft Edge está instalado nesse computador, o navegador da tarefa roda nele, separado da mesma forma; caso contrário, usa o do próprio Infinitary.
+O Google recusa o login em um navegador embutido em um app, então entrar no Google no navegador de uma tarefa precisa do Google Chrome nesse computador; sem ele, a linha abaixo do campo de endereço diz isso.
 Em um computador que sua organização gerencia, o administrador pode exigir o Chrome ou o Edge: então cada navegador começa com um perfil novo sob a política de navegador da organização e, se nenhum puder ser usado, o navegador não abre, e o tripulante e a aba Navegador dizem por quê.
 A janela dele continua minimizada, e as imagens que o tripulante tira da página nunca a trazem para a sua tela.
 Ela pode aparecer por um instante quando um site abre uma segunda página, e no Linux também quando o navegador abre.

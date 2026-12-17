@@ -685,6 +685,8 @@
 "cardBrowserEngineWouldNotStart" = "Ваша организация разрешает открывать браузер экипажа только в установленном Chrome или Edge, а %1$@ на компьютере, где выполняется эта задача, не запустился.";
 "cardBrowserFit" = "По размеру";
 "cardBrowserForward" = "Вперёд";
+"cardBrowserGoogleRefused" = "Google отклоняет вход в браузерах, встроенных в приложения. Если на компьютере браузера есть Google Chrome, браузеры задач используют его.";
+"cardBrowserGoogleRefusedHeld" = "Google отклоняет вход в браузерах, встроенных в приложения. Установите Google Chrome на компьютер браузера и верните управление.";
 "cardBrowserHandFailed" = "%1$@ сейчас не может передать браузер.";
 "cardBrowserHttpUpdate" = "Чтобы открывать сайты по http, нужно обновить Infinitary на компьютере, где работает этот браузер.";
 "cardBrowserManage" = "Управлять";

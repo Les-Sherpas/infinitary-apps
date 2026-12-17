@@ -685,6 +685,8 @@
 "cardBrowserEngineWouldNotStart" = "Tu organización solo permite abrir el navegador de la tripulación en un Chrome o Edge instalado, y %1$@ no se inició en la computadora que ejecuta esta tarea.";
 "cardBrowserFit" = "Ajustar";
 "cardBrowserForward" = "Adelante";
+"cardBrowserGoogleRefused" = "Google rechaza el inicio de sesión en navegadores integrados en apps. Con Google Chrome en la computadora del navegador, los navegadores de tareas lo usan.";
+"cardBrowserGoogleRefusedHeld" = "Google rechaza el inicio de sesión en navegadores integrados en apps. Instala Google Chrome en la computadora del navegador y devuelve el control.";
 "cardBrowserHandFailed" = "%1$@ no pudo ceder el navegador en este momento.";
 "cardBrowserHttpUpdate" = "Infinitary en la computadora donde se ejecuta este navegador necesita una actualización antes de poder abrir un sitio por http.";
 "cardBrowserManage" = "Administrar";
