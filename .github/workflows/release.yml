@@ -2531,7 +2531,8 @@ jobs:
             [[ -z "$WINDOWS" ]] || put record "$GITHUB_REPOSITORY" "$TAG_NAME" "$WINDOWS"
             [[ -z "$WINDOWS_ZIP" ]] || put record "$GITHUB_REPOSITORY" "$TAG_NAME" "$WINDOWS_ZIP"
             while IFS= read -r NAME; do put record "$GITHUB_REPOSITORY" "$TAG_NAME" "$LINUX/$NAME"; done < "$LINUX/assets.txt"
-            for SHARE in "$RUNNER_TEMP"/share-page-release/share-page-*; do put record "$GITHUB_REPOSITORY" "$TAG_NAME" "$SHARE"; done
+            # The shared card page's archive; its .sha256 is the sidecar put writes, the same line the build wrote.
+            put record "$GITHUB_REPOSITORY" "$TAG_NAME" "$RUNNER_TEMP/share-page-release/share-page-$VERSION.tar.gz"
           }
           cloudflare() {
             DIST_ZIP="$ZIP" DIST_DMG="$DMG" DIST_WINDOWS="$WINDOWS" DIST_WINDOWS_ZIP="$WINDOWS_ZIP" LINUX_DIRECTORY="$LINUX" node .release-tooling/scripts/publish-downloads.ts
