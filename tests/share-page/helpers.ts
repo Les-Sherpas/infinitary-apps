@@ -142,9 +142,25 @@ export async function reports(): Promise<KeptReport[]> {
   return ((await answer.json()) as { reports: KeptReport[] }).reports;
 }
 
+/**
+ * Goes to a share page address and waits until the page itself has loaded. Playwright's own load waits for every
+ * frame's too, and in Firefox it can miss the card frame's load once the frame writes the card's document over its
+ * shell, so page.goto waited forever on a page that had loaded. The page's own readyState is what a browser shows.
+ */
+export async function visit(page: Page, url: string): Promise<void> {
+  await page.goto(url, { waitUntil: "commit" });
+  await page.waitForFunction(() => document.readyState === "complete");
+}
+
+/** Reloads a share page the way {@link visit} goes to one. */
+export async function revisit(page: Page): Promise<void> {
+  await page.reload({ waitUntil: "commit" });
+  await page.waitForFunction(() => document.readyState === "complete");
+}
+
 /** Opens a link and waits for its card to draw in its frame. */
 export async function open(page: Page, url: string): Promise<FrameLocator> {
-  await page.goto(url);
+  await visit(page, url);
   await expect(page.locator(".card-body iframe")).toBeVisible();
   await expect(page.locator(".card-body")).not.toHaveAttribute("aria-busy", "true");
   return page.frameLocator(".card-body iframe");
