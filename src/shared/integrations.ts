@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { useOnSchema } from "./accountUseOn";
 import {
   hostOfServerIntegration,
   isServerIntegration,
@@ -462,9 +463,38 @@ export const integrationViewSchema = z
      * lines only where it is.
      */
     groupRules: z.array(integrationGroupEffectSchema).optional(),
+    /**
+     * The row takes Use on, so Settings offers it; a code host's row and a
+     * row from a home older than the `integration-use-on` change never do,
+     * and such a home refuses the setting.
+     */
+    takesUseOn: z.literal(true).optional(),
+    /**
+     * Use on (docs/integrations.md, "Use on"): the projects whose work may
+     * reach it, by id; absent is All projects. A code host's row never has
+     * one (`integrationTakesUseOn`). Absent from a home older than the
+     * `integration-use-on` change.
+     */
+    useOn: useOnSchema.optional(),
+    /**
+     * The app could not read which projects may use it, so it serves no
+     * work until Use on is saved again; absent otherwise.
+     */
+    useOnUnread: z.literal(true).optional(),
+    /** Another row reaches the same service (docs/integrations.md, "Several accounts"). */
+    several: z.literal(true).optional(),
   })
   .strict();
 export type IntegrationView = z.infer<typeof integrationViewSchema>;
+
+/**
+ * Whether a connection of this kind takes Use on: every kind but a code
+ * host's, whose sign-in is where its projects live, so a limit would cut a
+ * project off from its own repository (INF-14501's approved plan, part 4).
+ */
+export function integrationTakesUseOn(kind: IntegrationKind): boolean {
+  return kind !== "github" && !isServerIntegration(kind);
+}
 
 export const integrationsViewSchema = z
   .object({
@@ -623,6 +653,8 @@ export const integrationSettingsPatchSchema = z
     name: integrationNameSchema.nullable().optional(),
     paused: z.boolean().optional(),
     actions: z.record(integrationActionNameSchema, z.boolean()).optional(),
+    /** Use on: the projects whose work may reach it, or null for All projects. */
+    useOn: useOnSchema.nullable().optional(),
   })
   .strict();
 export type IntegrationSettingsPatch = z.infer<typeof integrationSettingsPatchSchema>;

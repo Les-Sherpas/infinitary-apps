@@ -1,6 +1,7 @@
 import { mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { isDeepStrictEqual } from "node:util";
+import { type UseOn, useOnSchema } from "@shared/accountUseOn";
 import {
   forgePlaceViewSchema,
   integrationGroupEffectSchema,
@@ -45,6 +46,11 @@ const groupRuleSchema = z.strictObject({
   known: z.array(z.string().min(1).max(48)),
 });
 export type IntegrationGroupRule = z.infer<typeof groupRuleSchema>;
+
+const USE_ON_FILE = "use-on.json";
+
+/** A connection's saved Use on: its projects, or `unread` (`useOn`). */
+export type SavedUseOn = UseOn | "unread";
 
 /**
  * One Always choice the app sent to a place's question for the captain
@@ -419,6 +425,37 @@ export class IntegrationSettingsStore {
 
   writeGroupRules(value: Record<string, IntegrationGroupRule>): void {
     this.writeFile(GROUP_RULES_FILE, value);
+  }
+
+  /**
+   * Use on (docs/integrations.md, "Use on"): each limited connection's
+   * projects, by connection reference; a connection it does not name is on
+   * All projects. A missing file names none; one that is there but
+   * unreadable answers undefined, and the service then serves no work on
+   * any connection that takes Use on, since a limit it held could be any.
+   * `unread` marks a connection whose limit was lost with an unreadable
+   * file and is not yet saved again, so it stays refused while another is
+   * saved.
+   */
+  readUseOn(): Record<string, SavedUseOn> | undefined {
+    let text: string;
+    try {
+      text = readFileSync(join(this.root, USE_ON_FILE), "utf8");
+    } catch (error) {
+      if (error instanceof Error && "code" in error && error.code === "ENOENT") return {};
+      return undefined;
+    }
+    try {
+      return z
+        .record(z.string().min(1).max(64), z.union([useOnSchema, z.literal("unread")]))
+        .parse(JSON.parse(text));
+    } catch {
+      return undefined;
+    }
+  }
+
+  writeUseOn(value: Record<string, SavedUseOn>): void {
+    this.writeFile(USE_ON_FILE, value);
   }
 
   /** Write whole, never readable by anyone else even mid-write. */

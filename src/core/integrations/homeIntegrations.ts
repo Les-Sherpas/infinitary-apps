@@ -275,6 +275,8 @@ export function startHomeIntegrations(options: {
       refusal: (taskId) => options.crew().sessions.outsideFileRefusal(taskId),
       save: (taskId, name, bytes) => options.crew().sessions.saveOutsideFile(taskId, name, bytes),
     },
+    // Use on reads a task's project (docs/integrations.md, "Use on").
+    projectOf: (taskId) => tasks.get(taskId)?.projectId ?? null,
     // An unsafe data reader's calls follow its own rule (docs/agents-reach.md).
     readers: {
       is: (taskId) => tasks.get(taskId)?.shape?.unsafe_data_reader === true,

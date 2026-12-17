@@ -91,6 +91,12 @@ export type ListenedEvent = {
   paused?: boolean;
   /** Why a filter's value could never match, refused when the rule is saved; undefined when it can. */
   checkFilter?: (filter: Record<string, string> | undefined) => string | undefined;
+  /**
+   * The connection's Use on, which the rule's project must be on
+   * (docs/integrations.md, "Use on"): absent while every project may use
+   * it, `unread` while the app cannot read it.
+   */
+  useOn?: readonly string[] | "unread";
 };
 
 /**
@@ -142,6 +148,8 @@ export type SchedulerEvents = {
     filter: Record<string, string> | undefined,
     connection: string,
     task?: string,
+    /** The rule's project, which the connection's Use on must list; a hold's rule reads its task's. */
+    project?: string | null,
   ): Promise<EventLook>;
 };
 
@@ -281,12 +289,35 @@ export type RuleChanges = {
   standingStarts?: AutomationStandingStarts;
 };
 
-/** Whether a rule looks at the event it found: the same connection, its integration not paused. */
+/**
+ * Whether a rule looks at the event it found: the same connection, its
+ * integration not paused, and a rule of its own (not a hold's) on a project
+ * the connection's Use on lists.
+ */
 function looksAt(
-  record: Pick<ScheduleRecord, "connection">,
+  record: Pick<ScheduleRecord, "connection" | "projectId" | "task">,
   listened: ListenedEvent | undefined,
 ): listened is ListenedEvent {
-  return !!listened && listened.connection === record.connection && !listened.paused;
+  return (
+    !!listened &&
+    listened.connection === record.connection &&
+    !listened.paused &&
+    (record.task !== undefined || letsUnderUseOn(listened, record.projectId ?? null))
+  );
+}
+
+/** Why a rule may not listen to a connection its Use on keeps from the rule's project. */
+function ruleWordsUnderUseOn(found: Pick<ListenedEvent, "name" | "useOn">): string {
+  // i18n-exempt: served to the first mate in English, as every refusal of a rule's save here
+  return found.useOn === "unread"
+    ? `The app could not read which projects may use ${found.name}, so no rule listens to it until the captain sets its Use on again in Settings → Integrations.`
+    : `${found.name}'s Use on lists only some projects, so a rule that listens to it needs one of them as its project. The captain changes Use on in Settings → Integrations.`;
+}
+
+/** Whether the connection's Use on lets a rule of `project` listen (docs/integrations.md, "Use on"). */
+function letsUnderUseOn(listened: Pick<ListenedEvent, "useOn">, project: string | null): boolean {
+  if (listened.useOn === undefined) return true;
+  return listened.useOn !== "unread" && project !== null && listened.useOn.includes(project);
 }
 
 /** One event across every rule listening to it, whatever each one filters. */
@@ -779,6 +810,7 @@ export class Scheduler {
         record.spec.filter,
         found.connection,
         record.task,
+        record.task ? undefined : (record.projectId ?? null),
       );
     } catch (error: unknown) {
       if (unchanged()) this.lookFailed(record, found, error);
@@ -1100,7 +1132,11 @@ export class Scheduler {
       standingStarts?: AutomationStandingStarts;
     } & SaysChange = {},
   ): ScheduleRecord {
-    const { spec, connection } = this.checkEvent(normalized(given));
+    // A hold's rule hands what arrived to its task, whose own project its look reads.
+    const { spec, connection } = this.checkEvent(
+      normalized(given),
+      options.task ? undefined : (projectId ?? null),
+    );
     const trimmed = prompt.trim();
     const now = this.now();
     validate(spec, trimmed, now);
@@ -1152,7 +1188,10 @@ export class Scheduler {
     const refusal = record.source && fileRuleRefusal(record, changes);
     if (refusal) throw new Error(refusal);
     const now = this.now();
-    const checked = changes.spec ? this.checkEvent(normalized(changes.spec)) : undefined;
+    const nextProject =
+      changes.projectId === undefined ? record.projectId : changes.projectId || undefined;
+    const project = record.task ? undefined : (nextProject ?? null);
+    const checked = changes.spec ? this.checkEvent(normalized(changes.spec), project) : undefined;
     const spec = checked?.spec ?? record.spec;
     // The rule keeps its connection unless the person pointed it at an
     // event again, so an edit never moves it onto a replacement unasked.
@@ -1165,8 +1204,10 @@ export class Scheduler {
       spec.kind !== "event"
         ? undefined
         : repointed || record.spec.kind !== "event"
-          ? (checked?.connection ?? this.checkEvent(spec).connection)
+          ? (checked?.connection ?? this.checkEvent(spec, project).connection)
           : record.connection;
+    // A rule kept on its connection is checked against its Use on too, so a move to another project is refused.
+    if (!checked && spec.kind === "event" && project !== undefined) this.checkEvent(spec, project);
     const prompt = (changes.prompt ?? record.prompt).trim();
     validate(spec, prompt, now);
     const name = changes.name === undefined ? record.name : changes.name.trim() || undefined;
@@ -1366,7 +1407,15 @@ export class Scheduler {
    * An event rule names an event something connected declares: kept by the
    * integration's id, found by its id or its name.
    */
-  checkEvent(spec: ScheduleSpec): { spec: ScheduleSpec; connection?: string } {
+  checkEvent(
+    spec: ScheduleSpec,
+    /**
+     * The rule's project, which the connection's Use on must list
+     * (docs/integrations.md, "Use on"); undefined skips that check, for a
+     * hold's rule, whose look reads its task's project.
+     */
+    project?: string | null,
+  ): { spec: ScheduleSpec; connection?: string } {
     if (spec.kind !== "event") return { spec };
     const found = this.options.events?.find(spec.integration, spec.event);
     if (!found) {
@@ -1376,6 +1425,8 @@ export class Scheduler {
         `${refused ?? `Nothing connected tells "${spec.event}" from "${spec.integration}".`} ${seatWords("The integrations tool")} lists each one's events.`,
       );
     }
+    if (project !== undefined && !letsUnderUseOn(found, project))
+      throw new Error(ruleWordsUnderUseOn(found));
     if (
       Object.keys(spec.filter ?? {}).some(
         (key) => !found.filters?.some((field) => field.name === key),

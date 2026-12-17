@@ -8,6 +8,7 @@ import { z } from "zod";
 import { refusalOf as commandDoorRefusal } from "../axi/commandDoor";
 import { askAhead } from "../integrations/askAhead";
 import { IntegrationsService } from "../integrations/service";
+import { IntegrationSettingsStore } from "../integrations/store";
 import { parseStory } from "../orchestrator/changePresentations";
 import { ReportIntake } from "../orchestrator/reportIntake";
 import { atVersion } from "../orchestrator/storyRevisions";
@@ -336,6 +337,8 @@ describe("reworded agent-facing schema refusal sites", () => {
       const service = new IntegrationsService({
         root: dir,
         providers: [],
+        // The service reads Use on from its store before it parses an action's input.
+        store: new IntegrationSettingsStore(dir),
       } as never);
       const row = {
         ref: "google/c-1",
