@@ -4,7 +4,7 @@ import type { MergeWait } from "../storage/taskRecordTypes";
 /**
  * The task a change in line waits behind when no batch can carry that task's work: the
  * change is built on its approved version (`after`), and that task has no change in the line
- * or the open batch and has not closed. `via` names the changes in line between them, each
+ * or the open batch, no batch merged its change, and it has not closed. `via` names the changes in line between them, each
  * built on the next; `wait` is that task's own kept merge wait, where one stands.
  */
 export type LineBehind = { taskId: string; via?: string[]; wait?: MergeWait };
@@ -14,7 +14,9 @@ export type LineBehind = { taskId: string; via?: string[]; wait?: MergeWait };
  * tasks through the line: `inTurn` holds a change until its built-on task's change is carried
  * or that task closed, so a built-on task with no change in the line or the open batch holds
  * it, and every change built on it, until that task's change comes back. Undefined while the
- * walk reaches a closed task, the open batch, or a loop (`lineLoops` names that).
+ * walk reaches a closed task, the open batch, a task a batch merged, or a loop (`lineLoops`
+ * names that). A merged task's receipt stands until its kept merge reads it and closes the task
+ * (INF-14929): that close releases the change, so the task is not out of the line meanwhile.
  */
 export function lineBehind(
   record: BatchRecord,
@@ -28,7 +30,10 @@ export function lineBehind(
     if (base === undefined || seen.has(base) || closed(base)) return undefined;
     if (record.open?.members.some((member) => member.taskId === base)) return undefined;
     const next = record.line.find((entry) => entry.taskId === base);
-    if (!next) return { taskId: base, ...(via.length ? { via } : {}) };
+    if (!next) {
+      if (record.receipts.some((receipt) => receipt.taskId === base)) return undefined;
+      return { taskId: base, ...(via.length ? { via } : {}) };
+    }
     via.push(base);
     seen.add(base);
     at = next;
