@@ -91,7 +91,9 @@ export function shareHeaders(options: SharePageOptions): string {
     "  X-Robots-Tag: noindex, nofollow, noarchive",
     "  Referrer-Policy: no-referrer",
     "  X-Content-Type-Options: nosniff",
-    "  Cross-Origin-Opener-Policy: same-origin",
+    // No Cross-Origin-Opener-Policy: it makes a first visit swap processes, and WebKit can drop the visit midway and
+    // leave the page blank (WebKit bug 325840). Every link here opens with noopener, and the page takes messages only
+    // from its own frames, so an opener gets a window it can only point elsewhere, as it can any link it opens.
     "/c/*",
     `  Content-Security-Policy: ${page}`,
     "  Cache-Control: no-store",

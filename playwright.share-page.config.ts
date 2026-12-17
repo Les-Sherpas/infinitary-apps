@@ -10,14 +10,6 @@ const widths = [
   { name: "desktop", viewport: { width: 1280, height: 900 } },
 ] as const;
 
-/**
- * The page is served with Cross-Origin-Opener-Policy: same-origin, so Firefox gives it a new browsing context. The
- * pinned Playwright's Firefox can then lose the message that the page opened, and page.goto never returns from a page
- * that did open (microsoft/playwright#42731, whose workaround this is). Playwright 1.64.0 fixes it, so an upgrade to
- * that or later drops this setting. The page keeps its header, and no test here reads what the header does.
- */
-const firefoxUserPrefs = { "browser.tabs.remote.useCrossOriginOpenerPolicy": false };
-
 export default defineConfig({
   testDir: "tests/share-page",
   testMatch: /\.spec\.ts$/,
@@ -33,11 +25,7 @@ export default defineConfig({
   projects: engines.flatMap((engine) =>
     widths.map((width) => ({
       name: `${engine}-${width.name}`,
-      use: {
-        browserName: engine,
-        viewport: width.viewport,
-        ...(engine === "firefox" ? { launchOptions: { firefoxUserPrefs } } : {}),
-      },
+      use: { browserName: engine, viewport: width.viewport },
     })),
   ),
 });
