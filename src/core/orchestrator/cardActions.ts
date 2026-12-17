@@ -553,7 +553,10 @@ export class CardActions {
     const chrome = source === "chrome" ? chromeValue(value) : undefined;
     const answers = chrome?.answers;
     const decisionTaskId = card.taskId ?? associated?.id;
-    if (source === "frame" && (chosen.effect || chosen.care || chosen.critique || chosen.sendDraft)) {
+    if (
+      source === "frame" &&
+      (chosen.effect || chosen.care || chosen.critique || chosen.sendDraft)
+    ) {
       throw new Error("This action is available only from the card controls.");
     }
     if (chosen.critique) return new PlanCritiques(this.core).press(card, anythingElseOf(answers));

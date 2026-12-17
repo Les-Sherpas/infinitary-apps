@@ -170,7 +170,8 @@ describe("separate merge consent after a review-only handoff", () => {
     const direction = {
       id: "d-meter-tests",
       revision: 5,
-      words: "In meter, a pull request that changes only tests merges on its own once all checks pass.",
+      words:
+        "In meter, a pull request that changes only tests merges on its own once all checks pass.",
     };
     const head = "b".repeat(40);
     const receipt = {

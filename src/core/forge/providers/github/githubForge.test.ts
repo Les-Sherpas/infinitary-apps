@@ -30,26 +30,6 @@ const PULL = {
 };
 
 describe("GitHubForge", () => {
-  it.each([
-    { status: 403, json: { message: "Resource not accessible by integration" } },
-    {
-      status: 200,
-      json: { data: { markPullRequestReadyForReview: null }, errors: [{ type: "FORBIDDEN" }] },
-    },
-  ])("identifies a definite review-only refusal at HTTP $status", async (answer) => {
-    const { forge } = await stub({
-      "GET /repos/octo/meter/pulls/23": () => ({
-        json: { ...PULL, node_id: "PR_fixture_23", state: "open", draft: true },
-      }),
-      "POST /graphql": () => answer,
-    });
-    await expect(
-      forge.markReady(
-        { number: PULL.number, url: PULL.html_url, headSha: PULL.head.sha, branch: PULL.head.ref },
-        () => {},
-      ),
-    ).rejects.toMatchObject({ outcome: "failed", failure: "permission" });
-  });
   it("INF-203 F5: marks only the reviewed draft ready through the forge's GraphQL request", async () => {
     let draft = true;
     const { forge, seen } = await stub({

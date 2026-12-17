@@ -17,6 +17,27 @@ const PULL = {
 };
 
 describe("GitHubForge in a project whose merges need a review", () => {
+  it.each([
+    { status: 403, json: { message: "Resource not accessible by integration" } },
+    {
+      status: 200,
+      json: { data: { markPullRequestReadyForReview: null }, errors: [{ type: "FORBIDDEN" }] },
+    },
+  ])("identifies a definite review-only refusal at HTTP $status", async (answer) => {
+    const { forge } = await stub({
+      "GET /repos/octo/meter/pulls/23": () => ({
+        json: { ...PULL, node_id: "PR_fixture_23", state: "open", draft: true },
+      }),
+      "POST /graphql": () => answer,
+    });
+    await expect(
+      forge.markReady(
+        { number: PULL.number, url: PULL.html_url, headSha: PULL.head.sha, branch: PULL.head.ref },
+        () => {},
+      ),
+    ).rejects.toMatchObject({ outcome: "failed", failure: "permission" });
+  });
+
   // INF-8759 piece 2: before the click, the merge card names who marking the
   // crew's draft ready would ask, "or says no one would be asked
   // automatically"; unknown never reads as no one.

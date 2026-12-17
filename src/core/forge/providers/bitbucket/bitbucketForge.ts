@@ -755,9 +755,7 @@ export class BitbucketForge implements Forge {
       base: request.destination?.branch?.name ?? "",
       ...(request.source?.branch?.name ? { branch: request.source.branch.name } : {}),
       ...(request.title ? { title: request.title } : {}),
-      ...(options?.recipients
-        ? { requestedReviewers: cloudReviewers(request.participants) }
-        : {}),
+      ...(options?.recipients ? { requestedReviewers: cloudReviewers(request.participants) } : {}),
       ...(headRepo ? { headRepo } : {}),
       readiness,
       ...(review ? { review } : {}),

@@ -319,7 +319,9 @@ export async function sendDraftOnly(
     // A lost response can still mean the reviewers were notified. Read, never replay.
   } finally {
     if (sent && h && !("said" in located)) {
-      const after = await located.forge.pull?.(h.number, { recipients: true }).catch(() => undefined);
+      const after = await located.forge
+        .pull?.(h.number, { recipients: true })
+        .catch(() => undefined);
       const same =
         after?.number === h.number &&
         sameRequestLink(after.url, h.url) &&
