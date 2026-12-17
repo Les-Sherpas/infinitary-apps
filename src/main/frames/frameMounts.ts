@@ -2,6 +2,7 @@ import { createHash, randomUUID } from "node:crypto";
 import { PANEL_BYTES_CAP, PANEL_FILE_CAP } from "@core/personal/panelGraph";
 import type { PanelFiles, PanelFilesRequest, PanelLibrary } from "@shared/personal/panelFiles";
 import { frameCsp, panelFrameCsp } from "@shared/plugins/containment";
+import { guardFrameScripts } from "@shared/plugins/frameBodyGuard";
 import {
   buildFrameDocument,
   buildPanelDocument,
@@ -24,8 +25,8 @@ import {
   frameLibUrl,
   isFrameLibPath,
 } from "@shared/plugins/frameLib";
+import { guardScript } from "@shared/plugins/frameWebRtc";
 import { panelCardViewModule } from "@shared/plugins/panelCards";
-import { ElementType, parseDocument } from "htmlparser2";
 
 /**
  * The live template mounts the shell serves (phase 1's frame vehicle,
@@ -41,14 +42,16 @@ import { ElementType, parseDocument } from "htmlparser2";
  * a host of its own so it gets a renderer process of its own. Each kind has
  * its own cap, so cards the agent emits can never crowd out the app's panels.
  *
- * The markup is served exactly as it arrived - there is no sanitizer since
- * the captain's 2026-09-15 decision. In a card mount, inline scripts stay
- * where their author put them, and this registry makes them run by hashing
- * every inline `<script>` that has no `src` into that mount's own CSP. In a
- * plugin template, scripts inside the markup remain unhashed and never run;
- * only its single `template.script` does. Everything else the document names
- * is refused by `default-src 'none'`: a `<script src>` left in the markup
- * never loads, and a script injected at run time has no hash.
+ * The markup is served as it arrived but for the WebRTC guard at the start
+ * of each script it runs - there is no sanitizer since the captain's
+ * 2026-09-15 decision. In a card mount, inline scripts stay where their
+ * author put them, and this registry makes them run by hashing each inline
+ * `<script>` that has no `src` and is not a data block, guard included, into
+ * that mount's own CSP (`guardFrameScripts`, docs/live-prototype-security.md,
+ * "WebRTC"). In a plugin template, scripts inside the markup remain unhashed
+ * and never run; only its single `template.script` does. Everything else the
+ * document names is refused by `default-src 'none'`: a `<script src>` left in
+ * the markup never loads, and a script injected at run time has no hash.
  *
  * Plain Node, no Electron: the registry is the testable half, the protocol
  * handler the thin Electron half. Bounded on purpose - a mount cap refuses
@@ -186,33 +189,6 @@ function heldPanelFiles(answer: NonNullable<PanelFiles>): Map<string, Uint8Array
   return files;
 }
 
-/**
- * The text of every inline `<script>` in a document's markup, in document
- * order. A script with `src` is skipped: it loads nothing under the frame
- * policy, so hashing its (usually empty) text would pin a source that can
- * never execute; an empty one is skipped for the same reason. After parsing,
- * line endings are normalized as the browser's HTML parser normalizes them,
- * so the CSP hash covers the script text the browser actually executes.
- */
-export function inlineScripts(html: string): string[] {
-  const found: string[] = [];
-  const walk = (nodes: ReturnType<typeof parseDocument>["children"]): void => {
-    for (const node of nodes) {
-      if (node.type === ElementType.Script) {
-        const text = node.children
-          .map((child) => ("data" in child ? child.data : ""))
-          .join("")
-          .replace(/\r\n?/g, "\n");
-        if (!("src" in node.attribs) && text.length > 0) found.push(text);
-        continue;
-      }
-      if ("children" in node) walk(node.children);
-    }
-  };
-  walk(parseDocument(html).children);
-  return found;
-}
-
 export class FrameMountRegistry {
   private readonly documents = new Map<string, HeldDocument>();
   /** Other versions' libraries, by version: one copy each, while a mount draws from it. */
@@ -255,17 +231,20 @@ export class FrameMountRegistry {
   mount(request: DocumentMountRequest): FrameMount {
     const kind: Kind = request.kind ?? "template";
     this.admit(kind);
-    const html = request.template.html;
-    // Every script this document may run: the ones a card's markup carries
-    // in place (WI-16), or the template's single trailing script for a plugin
-    // mount. Nothing else is pinned beside the bridge - the figure helper is
-    // gone, and a scripted body draws its own SVG.
+    let html = request.template.html;
+    // Every script this document may run, each opening with the frame's
+    // WebRTC guard: the ones a card's markup carries in place (WI-16), or the
+    // template's single trailing script for a plugin mount. Nothing else is
+    // pinned beside the bridge - the figure helper is gone, and a scripted
+    // body draws its own SVG.
     let templateScript: string | undefined;
     let scripts: string[];
     if (request.kind === "card") {
-      scripts = inlineScripts(html);
+      ({ html, scripts } = guardFrameScripts(html));
     } else {
-      templateScript = request.template.script;
+      templateScript = request.template.script
+        ? guardScript("classic", request.template.script)
+        : undefined;
       scripts = templateScript ? [templateScript] : [];
     }
     // One source per distinct script: two identical scripts share a hash.

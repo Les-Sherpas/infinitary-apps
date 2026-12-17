@@ -395,11 +395,12 @@ const frameStyle = (height: number | "100%"): React.CSSProperties => ({
  *
  * Two vehicles, one sandbox. A body without a script is data and rides
  * srcdoc, rebuilt when the body changes. A body carrying the agent's own
- * inline `<script>` (WI-16) is mounted: the host serves the same markup at a
- * card host of its own with each inline script's hash pinned into that
- * document's CSP, and the frame watchdog tears the frame down if a script
- * wedges it. A body drawing in a project's own font is mounted too, so the
- * font engine reads that file in a renderer process of its own.
+ * inline `<script>` (WI-16) is mounted: the host serves the markup, each
+ * inline script opened with the WebRTC guard, at a card host of its own with
+ * those scripts' hashes pinned into that document's CSP, and the frame
+ * watchdog tears the frame down if a script wedges it. A body drawing in a
+ * project's own font is mounted too, so the font engine reads that file in a
+ * renderer process of its own.
  */
 export function HtmlCardBody({ inset: chrome, lead, trail, ...saved }: BodyProps) {
   const navigation = useRevisionNavigation();
