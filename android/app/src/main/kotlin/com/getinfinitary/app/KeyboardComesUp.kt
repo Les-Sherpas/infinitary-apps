@@ -10,6 +10,8 @@ import androidx.compose.ui.platform.PlatformTextInputSession
 import androidx.core.view.SoftwareKeyboardControllerCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import java.util.concurrent.atomic.AtomicInteger
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -20,6 +22,14 @@ import kotlinx.coroutines.launch
  * brings it up.
  */
 private const val ASKED_AGAIN_MS = 700L
+
+private val looksToCome = AtomicInteger()
+
+/**
+ * How many fields' looks at their keyboard are still to come. A keyboard closed before its field's look comes back once,
+ * the cost INF-14080 took, so the keyboard journeys wait until none is to come before they close the keyboard themselves.
+ */
+internal fun keyboardLooksToCome(): Int = looksToCome.get()
 
 /** The software keyboard as a window's view reaches it. */
 internal interface SoftKeyboard {
@@ -54,12 +64,18 @@ internal fun KeyboardComesUp(keyboard: SoftKeyboard = SystemSoftKeyboard, conten
 /** Looks at each field's keyboard once, `ASKED_AGAIN_MS` after it asked, unless the field let go of its input before. */
 private class AsksAgain(private val keyboard: SoftKeyboard) : PlatformTextInputInterceptor {
     override suspend fun interceptStartInputMethod(request: PlatformTextInputMethodRequest, nextHandler: PlatformTextInputSession): Nothing = coroutineScope {
-        launch {
-            delay(ASKED_AGAIN_MS)
-            val view = nextHandler.view
-            if (!keyboard.up(view) && view.hasWindowFocus()) {
-                keyboard.hide(view)
-                keyboard.show(view)
+        // Started at once, so the look is counted before the field's input starts and uncounted however it ends.
+        launch(start = CoroutineStart.UNDISPATCHED) {
+            looksToCome.incrementAndGet()
+            try {
+                delay(ASKED_AGAIN_MS)
+                val view = nextHandler.view
+                if (!keyboard.up(view) && view.hasWindowFocus()) {
+                    keyboard.hide(view)
+                    keyboard.show(view)
+                }
+            } finally {
+                looksToCome.decrementAndGet()
             }
         }
         nextHandler.startInputMethod(request)

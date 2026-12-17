@@ -17,6 +17,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry
 import androidx.test.runner.lifecycle.Stage
 import androidx.test.uiautomator.By
+import com.getinfinitary.app.keyboardLooksToCome
 import org.junit.Assert.fail
 import kotlin.math.abs
 import kotlin.math.roundToInt
@@ -235,9 +236,13 @@ abstract class KeyboardJourney : CardBodyJourney() {
     /**
      * Android's Back, the system's own way to put the keyboard down, standing in for the iPhone's bar Done. A keyboard a
      * situation never raised, which its probe recorded, is left down: Back then would leave the screen.
+     *
+     * Back waits for the app's look at the field's keyboard (`KeyboardComesUp`): a keyboard closed before it comes back
+     * once, as the app means it to, and the wait for it to go down would then fail on the app's own choice.
      */
     protected fun dismissKeyboard() {
         if (waitForLookOrNull(2_000) { it.keyTop != null } == null) return
+        waitForLook("the app looked at the keyboard of the field that asked for it") { keyboardLooksToCome() == 0 }
         back()
         waitForLook("the keyboard went down") { it.keyTop == null }
     }
