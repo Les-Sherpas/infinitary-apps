@@ -456,11 +456,11 @@ extension PhoneJourney {
         try await pressPhoneKey("c", modifiers: [.command, .shift], in: app)
         XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "value == 'Browsing crew'"), object: scene, timeout: 10), .completed, app.debugDescription)
         XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "selected == NO"), object: chip, timeout: 10), .completed, "Crew browsing ends the photo's ring\n\(app.debugDescription)")
+        // The scene takes Return too, so an Escape after it ends browsing; a photo opened by Return would take that Escape
+        // instead. Waiting for no photo to appear would only spend the part's deadline.
         app.typeKey("\n", modifierFlags: [])
-        XCTAssertFalse(app.navigationBars[phoneWaitingPhotosTitle].waitForPresence(timeout: 2), "Return opens no photo while browsing\n\(app.debugDescription)")
-        XCTAssertEqual(scene.value as? String, "Browsing crew", "The scene kept the keys")
         try await pressKeyThroughHome("escape")
-        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "value != 'Browsing crew'"), object: scene, timeout: 10), .completed, "Escape reaches the scene\n\(app.debugDescription)")
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "value != 'Browsing crew'"), object: scene, timeout: 10), .completed, "Return opens no photo and Escape reaches the scene\n\(app.debugDescription)")
         tapOnPhone(app.buttons["photo-chip-remove"])
         XCTAssertTrue(chip.waitForAbsence(timeout: 10), app.debugDescription)
     }

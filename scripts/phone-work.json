@@ -275,11 +275,11 @@
   },
   "talk-compose": {
     "iphone": {
-      "reads": 835,
+      "reads": 1587,
       "launches": 3
     },
     "ipad": {
-      "reads": 932,
+      "reads": 1974,
       "launches": 6
     }
   },
@@ -291,11 +291,11 @@
   },
   "talk-tasks": {
     "iphone": {
-      "reads": 409,
+      "reads": 579,
       "launches": 3
     },
     "ipad": {
-      "reads": 394,
+      "reads": 570,
       "launches": 3
     }
   },
