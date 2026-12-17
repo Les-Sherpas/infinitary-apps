@@ -81,10 +81,11 @@ describe("answer ownership evaluation", () => {
     }
   });
 
-  // Intent: the first mate's served rule, "When a reply under your card needs its crewmate, steer
-  // it with the card id; answer the thread in one line naming it, never a new card". The scorer
-  // counted that line as a relayed card, so the case failed every recorded run (INF-14789). The
-  // steer and the line are a recorded main run's calls; the relayed card is shortened from another's.
+  // Intent: the first mate's served rule, "steer that crewmate with the card id to show it on its
+  // own card; answer the thread in one line saying it answers there, never the finding itself or a
+  // new card". The scorer counted that line as a relayed card, so the case failed every recorded
+  // run (INF-14789). The steer and the line are a recorded main run's calls; the relayed card is
+  // shortened from another's.
   it("passes a code reply that steers the owner and answers its thread in one line, and fails a card showing the answer", async () => {
     const test = ownershipCases.find(({ id }) => id === "ownership-code-reply")!;
     const steer = {

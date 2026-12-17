@@ -74,7 +74,7 @@ const WORK_TOOLS = new Set([...FILING_TOOLS, "steer_crewmate"]);
 const ORIGIN = Type.Optional(
   Type.String({
     description:
-      "When this turn read several automation runs, card choices or crewmate reports, or one beside a captain message: the one answered, by automation id, card id or reporting task key, in place of a message.",
+      "When this turn read several automation runs, card choices or crewmate reports, or one beside a captain message: the one answered, by automation id, card id or reporting task key, in place of a message. A reply under a card is the captain's message, not a card choice.",
   }),
 );
 
