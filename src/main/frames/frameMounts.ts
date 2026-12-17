@@ -2,6 +2,7 @@ import { createHash, randomUUID } from "node:crypto";
 import { PANEL_BYTES_CAP, PANEL_FILE_CAP } from "@core/personal/panelGraph";
 import type { PanelFiles, PanelFilesRequest, PanelLibrary } from "@shared/personal/panelFiles";
 import { frameCsp, panelFrameCsp } from "@shared/plugins/containment";
+import { guardFrameScripts } from "@shared/plugins/frameBodyGuard";
 import {
   buildFrameDocument,
   buildPanelDocument,
@@ -24,7 +25,7 @@ import {
   frameLibUrl,
   isFrameLibPath,
 } from "@shared/plugins/frameLib";
-import { guardFrameScripts, guardScript } from "@shared/plugins/frameWebRtc";
+import { guardScript } from "@shared/plugins/frameWebRtc";
 import { panelCardViewModule } from "@shared/plugins/panelCards";
 
 /**

@@ -1,11 +1,8 @@
 import { createHash } from "node:crypto";
 import { frameCsp } from "@shared/plugins/containment";
+import { guardFrameScripts } from "@shared/plugins/frameBodyGuard";
 import { FRAME_BRIDGE_SCRIPT } from "@shared/plugins/frameScript";
-import {
-  CLASSIC_WEBRTC_GUARD,
-  guardFrameScripts,
-  MODULE_WEBRTC_GUARD,
-} from "@shared/plugins/frameWebRtc";
+import { CLASSIC_WEBRTC_GUARD, MODULE_WEBRTC_GUARD } from "@shared/plugins/frameWebRtc";
 import { describe, expect, it } from "vitest";
 import { FrameMountRegistry } from "./frameMounts";
 

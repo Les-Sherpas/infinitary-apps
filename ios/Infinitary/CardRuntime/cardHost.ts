@@ -3,7 +3,7 @@ import { cardDataName, cardDataNames, demoSources, isReadableLogSource, logSourc
 import { ACTION_VALUE_MAX_BYTES, frameMessageSchema, frameRequestSchema, type FrameAnswers } from "../../../src/shared/plugins/bridge";
 import { FRAME_SANDBOX, frameCsp } from "../../../src/shared/plugins/containment";
 import { buildFrameDocument, type FrameTheme } from "../../../src/shared/plugins/frameDocument";
-import { guardFrameScripts } from "../../../src/shared/plugins/frameWebRtc";
+import { guardFrameScripts } from "../../../src/shared/plugins/frameBodyGuard";
 import { isSafeCardHref } from "../../../src/shared/linkify";
 import { taskKeysIn } from "../../../src/shared/taskKeys";
 import { cardBodyHtml, cardBodyMarkup, cardStylesheet, expandedStamp } from "../../../src/renderer/src/cards/prototypeSrcdoc";
@@ -324,7 +324,7 @@ window.phoneCard = {
     pointing = false;
     selectionAsked = false;
     // The Mac's card mount (frameMounts.ts): each script the body runs opens with the frame's WebRTC guard, and only
-    // those texts are pinned, never an event attribute or a data block (INF-14701, frameWebRtc.ts).
+    // those texts are pinned, never an event attribute or a data block (INF-14701, frameBodyGuard.ts).
     const body = guardFrameScripts(cardBodyMarkup(drawn, cardBodyHtml(shown) === shown && !cover ? marks : []).html);
     const hashes = await native({ type: "hash", scripts: body.scripts }) as string[];
     const document = buildFrameDocument({ csp: `${frameCsp(hashes)}; base-uri 'none'; form-action 'none'`,
