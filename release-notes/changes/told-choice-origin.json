@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "told-choice-origin",
+      "kind": "fix",
+      "area": "cards",
+      "title": "Work that comes from your choice on a crewmate's card now shows that choice, not another message",
+      "body": "When your choice on a crewmate's card leads your first mate to file new work, that work's cards now read \"You chose on\" that card. Before, work filed under a larger piece of work could quote the message you wrote for the larger piece instead.",
+      "noPicture": "The You chose on line looks as it always has; only which line such work shows is different.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

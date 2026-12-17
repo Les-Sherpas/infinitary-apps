@@ -216,6 +216,96 @@ describe("FirstmateAgent capture", () => {
     await tick();
   });
 
+  // INF-14715, the captain: "the "you asked" line is wrong here, right?" A
+  // turn woken by a notice heard of the captain's choice on INF-10103's
+  // crewmate card only in captain_resolutions, steered in after a fold, since
+  // the choice went to that crewmate. Its filing named the card as origin
+  // and was refused, the retry saved none, and the work's line quoted the
+  // message that started its group.
+  it("keeps a crewmate card's choice the turn was told of as the origin of work that names it", async () => {
+    const groupWords =
+      "the two big workstreams i just asked you to pin - there are no parents that group each of them?";
+    const card: Card = {
+      ...crewCard(
+        "card-sitting-result-public-place",
+        "sitting",
+        "Private benchmark sitting: Infinitary is first only on hello tokens",
+        "<p>Infinitary is first only on hello tokens.</p>",
+      ),
+      actions: [
+        { id: "later", label: "Decide later", variant: "secondary", declines: true },
+        { id: "send", label: "Send my choices", variant: "primary", default: true },
+      ],
+    };
+    const { agent, session, specs, tasks, supervisor, db } = setup({
+      seedTasks: [
+        { id: "group", title: "Lead every benchmark area", status: "idle" },
+        { id: "sitting", title: "Sit the private benchmark", parentId: "group", status: "idle" },
+      ],
+      seedCards: [card],
+    });
+    tasks.capture.openAsk({ id: "group-ask", text: groupWords });
+    tasks.capture.attachAsk("group-ask", "group", "tool:create_task");
+    tasks.capture.closeAsk("group-ask", "closed");
+    notifyProse(db, agent, "[fm-op] a heavy run found room and started.", "agent");
+    await drained(session, 1);
+    supervisor.cardActions.act(card.id, "send", "chrome", {
+      answers: [
+        {
+          name: "public",
+          values: ["wait"],
+          labels: [
+            "Not yet: fix relaunch, typing lag and memory, then sit again privately. Gets a stronger first showing; delays any public place.",
+          ],
+          changed: false,
+        },
+      ],
+    });
+    await tick();
+    session.emit({ type: "context_compacted", turn: "goes-on" });
+    await tick();
+    const told = decodeContext(session.steers.at(-1) ?? "").captain_resolutions as string[];
+    expect(told.some((line) => line.startsWith(`- card ${card.id} `))).toBe(true);
+    const createTask = toolsOf(specs).get("create_task");
+    const fixes = {
+      title: "Fix relaunch, typing lag and memory before the next sitting",
+      goal: "Relaunch, typing and memory are fixed, then the private sitting runs again.",
+      parent: "group",
+      basis: "sitting",
+    };
+    await expect(
+      createTask?.execute("unknown", { ...fixes, origin: "card-other" }),
+    ).rejects.toThrow(`This turn read ${card.id}; pass one of those as origin`);
+    await createTask?.execute("chose", { ...fixes, origin: card.id });
+    const filed = tasks.list().find((task) => task.title.startsWith("Fix relaunch"));
+    expect(tasks.capture.originAbout(filed?.id ?? "")).toMatchObject({
+      kind: "chose",
+      card: card.title,
+      choice: "Send my choices",
+    });
+    // The choice is never a filing's origin by default: work that names
+    // none keeps the message its group answers.
+    await createTask?.execute("part", {
+      title: "Pin the second workstream",
+      goal: "The second workstream has its own parent.",
+      parent: "group",
+    });
+    const part = tasks.list().find((task) => task.title === "Pin the second workstream");
+    expect(tasks.capture.originAbout(part?.id ?? "")).toMatchObject({ text: groupWords });
+    session.emitTurnEnd("Filed the fixes.");
+    session.resolveNextPrompt();
+    await tick();
+    // The next turn was not told of the choice, so it cannot name it.
+    notifyProse(db, agent, "[fm-op] the heavy run finished.", "agent");
+    await drained(session, 2);
+    await expect(
+      createTask?.execute("later", { ...fixes, title: "Sit again privately", origin: card.id }),
+    ).rejects.toThrow("this turn read none");
+    session.emitTurnEnd("Nothing to file.");
+    session.resolveNextPrompt();
+    await tick();
+  });
+
   // INF-6250's finding 5: at 3:00 AM one first mate turn read both nightly
   // automation runs and started both tasks naming neither, so neither task
   // kept its automation or its notes. A start that names none is refused.

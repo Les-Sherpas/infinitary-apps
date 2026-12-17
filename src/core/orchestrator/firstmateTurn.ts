@@ -3,6 +3,7 @@ import { type CutOff, isAuthFailureMessage } from "@shared/authFailure";
 import type { TurnFailureReason } from "@shared/diagnostics";
 import { isRunawayProviderError } from "@shared/plainProblem";
 import type { CaptainInputPlace } from "../devices/captainPlaces";
+import type { TurnOrigin } from "./askCapture";
 import type { ReplyFacts } from "./replyLine";
 import type { TagSuggestionFacts } from "./tagSuggestionNote";
 import type { HeldRead } from "./turnSources";
@@ -39,6 +40,13 @@ export type FirstmateTurn = {
    */
   sourcesRead: HeldRead[];
   /**
+   * The captain's card choices the running turn read in its context's
+   * `captain_resolutions`, such as a choice on a crewmate's card, which wakes
+   * that crewmate and never the first mate: an action may name one as the
+   * origin of work answering it, and none is ever the default (INF-14715).
+   */
+  toldChoices: TurnOrigin[];
+  /**
    * The Firstmate card this captain turn is about (phase 2). Set only for
    * an idle runTurn so closing prose can land in that card's thread.
    */
@@ -64,6 +72,7 @@ export function beginTurn(turn: FirstmateTurn): void {
     replyFacts: {},
     pendingReads: [],
     sourcesRead: [],
+    toldChoices: [],
     tools: [],
     cutOff: undefined,
     pausing: false,

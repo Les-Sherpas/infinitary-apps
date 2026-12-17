@@ -74,7 +74,7 @@ const WORK_TOOLS = new Set([...FILING_TOOLS, "steer_crewmate"]);
 const ORIGIN = Type.Optional(
   Type.String({
     description:
-      "When this turn read several automation runs, card choices or crewmate reports, or one beside a captain message: the one answered, by automation id, card id or reporting task key, in place of a message. A reply under a card is the captain's message, not a card choice.",
+      "When this turn read several automation runs, card choices or crewmate reports, or one beside a captain message: the one answered, by automation id, card id or reporting task key, in place of a message. A card choice captain_resolutions lists counts too, when this work answers it. A reply under a card is the captain's message, not a card choice.",
   }),
 );
 
@@ -253,7 +253,10 @@ export function withAskAttribution<Tool extends BoundTool>(
       }
       const runs = answered || !filing ? [] : capture.severalRuns();
       if (runs.length > 0) throw new Error(severalRunsRefusal(capture.runNames()));
-      if (!answered) throw new Error(unknownOriginRefusal(named, capture.readSourceNames()));
+      if (!answered)
+        throw new Error(
+          unknownOriginRefusal(named, [...capture.readSourceNames(), ...capture.toldChoiceNames()]),
+        );
       return capture.withAsk(askId, () => tool.run(input, signal), answered, declares, also);
     },
   } as unknown as AttributedTool<Tool>;
