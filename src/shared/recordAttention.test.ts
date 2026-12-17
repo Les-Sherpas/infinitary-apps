@@ -432,6 +432,27 @@ describe("the record's attention sentence", () => {
 
   // INF-5578 finding 4: the tile named where a line of waits stops while the
   // record named only the task waited on; the record says the same as the tile.
+  // INF-13309's finding 3: the bar's Could not start notice says a failed start's reason, so the attention sentence does not repeat it.
+  it("leaves a failed start's wait line to the bar's notice", () => {
+    const queueWait = {
+      line: "Could not start. No crewmate could start · since Sep 16, 7:00 AM",
+      since: now - 60_000,
+    };
+    expect(
+      say(
+        task({
+          status: "open",
+          startPolicy: "on-request",
+          startNotice: { reason: "No crewmate could start" },
+          queueWait,
+        }),
+      ),
+    ).toBeNull();
+    expect(say(task({ status: "open", startPolicy: "on-request", queueWait }))?.title).toBe(
+      queueWait.line,
+    );
+  });
+
   it("names where a lone task wait's line stops, keeping when the wait was recorded", () => {
     const waits: NonNullable<TaskDetail["waits"]> = [
       {

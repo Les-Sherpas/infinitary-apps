@@ -89,7 +89,6 @@
   "taskPostureReview": "Czeka na recenzję: {who}",
   "taskPostureReviewUnnamed": "Czeka na wymaganą recenzję",
   "taskPostureWaitingFor": "Czeka na: {who}",
-  "taskQueueWaitCouldNotStart": "Nie udało się uruchomić. {reason}",
   "taskQueueWaitCouldNotStartRetries": "Nie udało się uruchomić. {reason} Uruchomi się ponownie sama, gdy subskrypcja tam będzie miała zapas.",
   "taskQueueWaitEvent": "Czeka na: {event}",
   "taskQueueWaitFilingUnread": "Twój pierwszy oficer jeszcze się mu nie przyjrzał",

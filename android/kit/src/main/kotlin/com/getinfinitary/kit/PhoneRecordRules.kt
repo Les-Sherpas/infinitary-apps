@@ -144,7 +144,10 @@ object PhoneRecord {
      * Why a start could not begin, which the bar says above its buttons, as the Mac's says it between Drop task and Try
      * again; null when no start failed.
      */
-    fun startNotice(task: PhoneTask): String? = task.startNotice?.let { PhoneMessages.phoneRecordStartFailed(reason = it.reason) }
+    fun startNotice(task: PhoneTask): String? = task.startNotice?.let {
+        if (it.retries == true) PhoneMessages.taskQueueWaitCouldNotStartRetries(reason = it.reason)
+        else PhoneMessages.phoneRecordStartFailed(reason = it.reason)
+    }
 
     /** `plain` for a start in flight, `quiet` for every other reason. */
     fun reasonTone(reason: String): String = if (reason == checkingWords || reason == slowStartWords) "plain" else "quiet"
@@ -304,7 +307,8 @@ object PhoneRecord {
             danger = true
         } else if (parent != null) {
             title = parent.first; guidance = parent.second
-        } else if (task.queueWait != null) {
+        } else if (task.queueWait != null && task.startNotice == null) {
+            // A failed start's wait line repeats the bar's Could not start notice, which says it once.
             title = task.queueWait.line
             guidance = task.hold?.text ?: ""
             urgent = task.flags?.blocked == true

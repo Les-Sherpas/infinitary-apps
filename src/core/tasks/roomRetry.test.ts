@@ -178,10 +178,16 @@ describe("a failed start's wait line", () => {
       expect(f.protocol.detail("play").queueWait?.line.split(" · ")[0]).toBe(
         `Could not start. ${NO_SUBSCRIPTION} It starts again by itself once a subscription there has room.`,
       );
+      // The record's notice reads the same typed room (`recordStartOf`).
+      expect(f.protocol.detail("play").startNotice).toEqual({
+        reason: NO_SUBSCRIPTION,
+        retries: true,
+      });
       f.failed("other", null);
       expect(f.protocol.detail("other").queueWait?.line.split(" · ")[0]).toBe(
         `Could not start. ${NO_SUBSCRIPTION}`,
       );
+      expect(f.protocol.detail("other").startNotice).toEqual({ reason: NO_SUBSCRIPTION });
     } finally {
       f.dispose();
     }

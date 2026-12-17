@@ -29,6 +29,7 @@ type AttentionDetail = Pick<
   | "activity"
   | "problem"
   | "queueWait"
+  | "startNotice"
   | "hold"
   | "flags"
   | "blockedBy"
@@ -67,7 +68,8 @@ export function recordAttentionOf(task: AttentionDetail, now: number): RecordAtt
     danger = true;
   } else if (parent) {
     ({ title, guidance } = parent);
-  } else if (task.queueWait) {
+  } else if (task.queueWait && !task.startNotice) {
+    // A failed start's wait line repeats the bar's Could not start notice, which says it once.
     title = task.queueWait.line;
     guidance = task.hold?.text ?? "";
     urgent = task.flags.blocked;

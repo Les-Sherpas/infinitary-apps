@@ -8889,7 +8889,6 @@
     <string name="taskPostureReview">Ждёт ревью: %1$s</string>
     <string name="taskPostureReviewUnnamed">Ждёт обязательного ревью</string>
     <string name="taskPostureWaitingFor">Ждёт: %1$s</string>
-    <string name="taskQueueWaitCouldNotStart">Не удалось запустить. %1$s</string>
     <string name="taskQueueWaitCouldNotStartRetries">Не удалось запустить. %1$s Она запустится снова сама, когда у подписки там появится запас.</string>
     <string name="taskQueueWaitEvent">Ждёт события: %1$s</string>
     <string name="taskQueueWaitFilingUnread">Старпом ещё не посмотрел её</string>

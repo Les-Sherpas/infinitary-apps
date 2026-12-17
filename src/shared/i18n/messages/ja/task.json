@@ -83,7 +83,6 @@
   "taskPostureReview": "{who} のレビュー待ち",
   "taskPostureReviewUnnamed": "必須のレビュー待ち",
   "taskPostureWaitingFor": "{who} 待ち",
-  "taskQueueWaitCouldNotStart": "開始できませんでした。{reason}",
   "taskQueueWaitCouldNotStartRetries": "開始できませんでした。{reason} そこにあるサブスクリプションに余裕ができると、自動でもう一度開始します。",
   "taskQueueWaitEvent": "{event} を待っています",
   "taskQueueWaitFilingUnread": "一等航海士はまだ確認していません",

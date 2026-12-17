@@ -590,6 +590,10 @@
             "closedAt": null,
             "startNotice": {
               "reason": "No crewmate could start"
+            },
+            "queueWait": {
+              "line": "Could not start. No crewmate could start · since Nov 6, 8:10 AM",
+              "since": 1793981400000
             }
           },
           {
@@ -1585,7 +1589,8 @@
               },
               "mark": "backlog",
               "reason": "Could not start",
-              "home": "backlog"
+              "home": "backlog",
+              "wait": "Could not start. No crewmate could start · since Nov 6, 8:10 AM"
             },
             {
               "key": "INF-2910",
@@ -2267,6 +2272,10 @@
             "closedAt": null,
             "startNotice": {
               "reason": "No crewmate could start"
+            },
+            "queueWait": {
+              "line": "Could not start. No crewmate could start · since Nov 6, 8:10 AM",
+              "since": 1793981400000
             }
           },
           {
@@ -3258,7 +3267,8 @@
               },
               "mark": "backlog",
               "reason": "Could not start",
-              "home": "backlog"
+              "home": "backlog",
+              "wait": "Could not start. No crewmate could start · since Nov 6, 8:10 AM"
             },
             {
               "key": "INF-2910",
@@ -4659,6 +4669,10 @@
             "closedAt": null,
             "startNotice": {
               "reason": "No crewmate could start"
+            },
+            "queueWait": {
+              "line": "Could not start. No crewmate could start · since Nov 6, 8:10 AM",
+              "since": 1793981400000
             }
           },
           {
@@ -6229,6 +6243,10 @@
             "startNotice": {
               "reason": "No crewmate could start"
             },
+            "queueWait": {
+              "line": "Could not start. No crewmate could start · since Nov 6, 8:10 AM",
+              "since": 1793981400000
+            },
             "tags": [
               {
                 "id": "tag-bug",
@@ -7298,7 +7316,8 @@
               },
               "mark": "backlog",
               "reason": "Could not start",
-              "home": "backlog"
+              "home": "backlog",
+              "wait": "Could not start. No crewmate could start · since Nov 6, 8:10 AM"
             },
             {
               "key": "INF-2910",
@@ -8001,6 +8020,10 @@
             "closedAt": null,
             "startNotice": {
               "reason": "No crewmate could start"
+            },
+            "queueWait": {
+              "line": "Could not start. No crewmate could start · since Nov 6, 8:10 AM",
+              "since": 1793981400000
             },
             "tags": [
               {
@@ -8783,7 +8806,8 @@
               },
               "mark": "backlog",
               "reason": "Could not start",
-              "home": "backlog"
+              "home": "backlog",
+              "wait": "Could not start. No crewmate could start · since Nov 6, 8:10 AM"
             }
           ]
         }
@@ -9400,6 +9424,10 @@
             "closedAt": null,
             "startNotice": {
               "reason": "No crewmate could start"
+            },
+            "queueWait": {
+              "line": "Could not start. No crewmate could start · since Nov 6, 8:10 AM",
+              "since": 1793981400000
             },
             "tags": [
               {
@@ -11092,6 +11120,10 @@
             "startNotice": {
               "reason": "No crewmate could start"
             },
+            "queueWait": {
+              "line": "Could not start. No crewmate could start · since Nov 6, 8:10 AM",
+              "since": 1793981400000
+            },
             "tags": [
               {
                 "id": "tag-bug",
@@ -12609,6 +12641,10 @@
             "startNotice": {
               "reason": "No crewmate could start"
             },
+            "queueWait": {
+              "line": "Could not start. No crewmate could start · since Nov 6, 8:10 AM",
+              "since": 1793981400000
+            },
             "tags": [
               {
                 "id": "tag-bug",
@@ -13661,7 +13697,8 @@
               },
               "mark": "backlog",
               "reason": "Could not start",
-              "home": "backlog"
+              "home": "backlog",
+              "wait": "Could not start. No crewmate could start · since Nov 6, 8:10 AM"
             },
             {
               "key": "INF-2910",
@@ -14343,6 +14380,10 @@
             "closedAt": null,
             "startNotice": {
               "reason": "No crewmate could start"
+            },
+            "queueWait": {
+              "line": "Could not start. No crewmate could start · since Nov 6, 8:10 AM",
+              "since": 1793981400000
             }
           },
           {
@@ -15672,6 +15713,10 @@
             "closedAt": null,
             "startNotice": {
               "reason": "No crewmate could start"
+            },
+            "queueWait": {
+              "line": "Could not start. No crewmate could start · since Nov 6, 8:10 AM",
+              "since": 1793981400000
             }
           },
           {
@@ -17221,6 +17266,10 @@
             "startNotice": {
               "reason": "No crewmate could start"
             },
+            "queueWait": {
+              "line": "Could not start. No crewmate could start · since Nov 6, 8:10 AM",
+              "since": 1793981400000
+            },
             "tags": [
               {
                 "id": "tag-bug",
@@ -18574,6 +18623,10 @@
             "closedAt": null,
             "startNotice": {
               "reason": "No crewmate could start"
+            },
+            "queueWait": {
+              "line": "Could not start. No crewmate could start · since Nov 6, 8:10 AM",
+              "since": 1793981400000
             },
             "tags": [
               {

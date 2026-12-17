@@ -7326,7 +7326,6 @@
 "taskPostureReview" = "Attend la revue de %1$@";
 "taskPostureReviewUnnamed" = "Attend une revue requise";
 "taskPostureWaitingFor" = "Attend %1$@";
-"taskQueueWaitCouldNotStart" = "Démarrage impossible. %1$@";
 "taskQueueWaitCouldNotStartRetries" = "Démarrage impossible. %1$@ Elle redémarre d’elle-même dès qu’un abonnement y a de la marge.";
 "taskQueueWaitEvent" = "Attend %1$@";
 "taskQueueWaitFilingUnread" = "Votre second ne l’a pas encore examinée";

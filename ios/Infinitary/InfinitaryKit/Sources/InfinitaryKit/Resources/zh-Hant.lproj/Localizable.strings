@@ -7326,7 +7326,6 @@
 "taskPostureReview" = "正在等待 %1$@ 審查";
 "taskPostureReviewUnnamed" = "正在等待必要的審查";
 "taskPostureWaitingFor" = "正在等待 %1$@";
-"taskQueueWaitCouldNotStart" = "無法開始。%1$@";
 "taskQueueWaitCouldNotStartRetries" = "無法開始。%1$@ 那裡的訂閱方案有餘裕後，它會自動重新開始。";
 "taskQueueWaitEvent" = "正在等待 %1$@";
 "taskQueueWaitFilingUnread" = "你的大副還沒看過";

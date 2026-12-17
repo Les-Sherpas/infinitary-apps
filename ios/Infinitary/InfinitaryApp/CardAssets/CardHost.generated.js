@@ -230863,40 +230863,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Waiting for ${who}`;
   }
-  function taskQueueWaitCouldNotStart(input2) {
-    const reason = input2.reason;
-    switch (currentLanguage()) {
-      case "ar":
-        return `تعذّر البدء. ${reason}`;
-      case "de":
-        return `Konnte nicht starten. ${reason}`;
-      case "es":
-        return `No se pudo iniciar. ${reason}`;
-      case "fr":
-        return `Démarrage impossible. ${reason}`;
-      case "ja":
-        return `開始できませんでした。${reason}`;
-      case "ko":
-        return `시작하지 못했어요. ${reason}`;
-      case "pl":
-        return `Nie udało się uruchomić. ${reason}`;
-      case "pt-BR":
-        return `Não foi possível iniciar. ${reason}`;
-      case "ru":
-        return `Не удалось запустить. ${reason}`;
-      case "vi":
-        return `Không thể khởi chạy. ${reason}`;
-      case "zh-Hans":
-        return `无法开始。${reason}`;
-      case "zh-Hant":
-        return `無法開始。${reason}`;
-      case "en-XA":
-        return `[Çöûļð ñöţ šţáŕţ. ${reason} ~~~~~~]`;
-      case "ar-XB":
-        return `‮Could not start. ‬${reason}`;
-    }
-    return `Could not start. ${reason}`;
-  }
   function taskQueueWaitCouldNotStartRetries(input2) {
     const reason = input2.reason;
     switch (currentLanguage()) {
@@ -252398,7 +252364,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     taskPostureReview,
     taskPostureReviewUnnamed,
     taskPostureWaitingFor,
-    taskQueueWaitCouldNotStart,
     taskQueueWaitCouldNotStartRetries,
     taskQueueWaitEvent,
     taskQueueWaitFilingUnread,
@@ -259057,7 +259022,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "taskPostureReview": ["who"],
     "taskPostureReviewUnnamed": [],
     "taskPostureWaitingFor": ["who"],
-    "taskQueueWaitCouldNotStart": ["reason"],
     "taskQueueWaitCouldNotStartRetries": ["reason"],
     "taskQueueWaitEvent": ["event"],
     "taskQueueWaitFilingUnread": [],
@@ -282317,7 +282281,13 @@ ${startersHtml()}`;
     since: number()
   });
   const startNoticeSchema = object({
-    reason: string()
+    reason: string(),
+    /**
+     * The start failed for want of room where the task runs, so the app starts
+     * it again by itself once a subscription there has room
+     * (docs/task-graph.md, "A start that found no room").
+     */
+    retries: literal(true).optional()
   });
   const taskMoveAllowanceSchema = discriminatedUnion("ok", [
     object({ ok: literal(true) }),

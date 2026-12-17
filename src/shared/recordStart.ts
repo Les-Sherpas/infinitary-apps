@@ -26,9 +26,11 @@ export type RecordStartInput = Pick<
 export type RecordStart = { reason: string | null; inFlight: boolean; notice: string | null };
 
 export function recordStartOf(task: RecordStartInput, now: number): RecordStart {
-  const notice = task.startNotice
-    ? m.cardRecordCouldNotStart({ reason: task.startNotice.reason })
-    : null;
+  const notice = !task.startNotice
+    ? null
+    : task.startNotice.retries
+      ? m.taskQueueWaitCouldNotStartRetries({ reason: task.startNotice.reason })
+      : m.cardRecordCouldNotStart({ reason: task.startNotice.reason });
   const preparing = task.startAttempt?.phase === "preparing" || task.activity === "starting";
   const since = task.startAttempt?.since ?? (task.activity === "starting" ? task.startedAt : null);
   const checking = task.startAttempt?.phase === "checking";

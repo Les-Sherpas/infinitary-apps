@@ -7326,7 +7326,6 @@
 "taskPostureReview" = "Esperando la revisión de %1$@";
 "taskPostureReviewUnnamed" = "Esperando una revisión obligatoria";
 "taskPostureWaitingFor" = "Esperando a %1$@";
-"taskQueueWaitCouldNotStart" = "No se pudo iniciar. %1$@";
 "taskQueueWaitCouldNotStartRetries" = "No se pudo iniciar. %1$@ Se inicia de nuevo por sí sola cuando una suscripción allí tenga margen.";
 "taskQueueWaitEvent" = "Esperando %1$@";
 "taskQueueWaitFilingUnread" = "Tu primer oficial aún no la ha revisado";

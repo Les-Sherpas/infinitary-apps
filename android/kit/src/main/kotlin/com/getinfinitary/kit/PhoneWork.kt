@@ -296,10 +296,11 @@ data class PhoneTask(
      * Why a start could not begin, always the computer's own words, as its Activity line for the same failure is, so
      * `read` names that computer where it says this computer (`PhoneWords.line`).
      */
-    data class StartNotice(val reason: String) {
+    data class StartNotice(val reason: String, val retries: Boolean? = null) {
         companion object {
-            fun read(value: JsonElement, home: String? = null): StartNotice =
-                StartNotice(PhoneWords.line(PhoneFields.of(value).string("reason"), null, true, home))
+            fun read(value: JsonElement, home: String? = null): StartNotice = PhoneFields.of(value).let { n ->
+                StartNotice(PhoneWords.line(n.string("reason"), null, true, home), n.boolOr("retries"))
+            }
         }
     }
     data class Tag(val id: String, val name: String) {

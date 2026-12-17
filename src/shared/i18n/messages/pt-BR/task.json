@@ -87,7 +87,6 @@
   "taskPostureReview": "Aguardando a revisão de {who}",
   "taskPostureReviewUnnamed": "Aguardando uma revisão obrigatória",
   "taskPostureWaitingFor": "Aguardando {who}",
-  "taskQueueWaitCouldNotStart": "Não foi possível iniciar. {reason}",
   "taskQueueWaitCouldNotStartRetries": "Não foi possível iniciar. {reason} Ela inicia de novo sozinha quando uma assinatura lá tiver folga.",
   "taskQueueWaitEvent": "Aguardando {event}",
   "taskQueueWaitFilingUnread": "Seu imediato ainda não olhou",

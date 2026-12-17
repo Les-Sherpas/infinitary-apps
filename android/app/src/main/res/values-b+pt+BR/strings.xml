@@ -8629,7 +8629,6 @@
     <string name="taskPostureReview">Aguardando a revisão de %1$s</string>
     <string name="taskPostureReviewUnnamed">Aguardando uma revisão obrigatória</string>
     <string name="taskPostureWaitingFor">Aguardando %1$s</string>
-    <string name="taskQueueWaitCouldNotStart">Não foi possível iniciar. %1$s</string>
     <string name="taskQueueWaitCouldNotStartRetries">Não foi possível iniciar. %1$s Ela inicia de novo sozinha quando uma assinatura lá tiver folga.</string>
     <string name="taskQueueWaitEvent">Aguardando %1$s</string>
     <string name="taskQueueWaitFilingUnread">Seu imediato ainda não olhou</string>

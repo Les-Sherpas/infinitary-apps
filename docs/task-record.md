@@ -1054,10 +1054,10 @@ A tag-moment task with nothing merged, or with a wait still open or dropped, a w
 ## A task waiting to start
 
 Every open work row waiting to start carries `queueWait`, derived by `src/core/tasks/queueWait.ts` from its prerequisites, parts, gate, start policy and recorded placement wait.
-The desktop Tasks panel shows its dated line only in Queued, leaving Backlog compact; board list rows and native lists keep reading the wait fact.
+The desktop Tasks panel shows its dated line in Queued, and under any row whose start failed, so a Backlog row says why (`rowWaitLine`); otherwise Backlog stays compact, and board list rows and native lists keep reading the wait fact.
 Desktop kanban tiles and records reconcile the structured wait projection with their existing fields instead of repeating that line.
 The first mate reads the same line as `waiting` in `tasks` and `gate` in crew status.
-An on-request row waits for the first mate’s go; a ready row with no placement reading says it waits for a computer to start it, without claiming that a computer is busy.
+An on-request row waits for the first mate’s go, unless its start failed: then it names the failure's reason and, for a want of room, that it starts again by itself (docs/task-graph.md, "A start that found no room"); a ready row with no placement reading says it waits for a computer to start it, without claiming that a computer is busy.
 A crew filing (docs/task-graph.md, "The quiet ledger") says instead whether the first mate has looked at it: "Your first mate has not looked at it yet" before its verdict, "Waits for your Start" after, saved with its fact so the phone words it in its own language.
 Its row stays one line in Backlog; the hover summary shows the first mate's verdict whole under its project, the board tile names the same wait and adds the verdict as one dim line cut with an ellipsis, and the record keeps its why and verdict.
 Prerequisites name each task, including a dropped prerequisite that cannot clear the wait.

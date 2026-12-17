@@ -93,7 +93,6 @@
   "taskPostureReview": "بانتظار مراجعة {who}",
   "taskPostureReviewUnnamed": "بانتظار مراجعة مطلوبة",
   "taskPostureWaitingFor": "بانتظار {who}",
-  "taskQueueWaitCouldNotStart": "تعذّر البدء. {reason}",
   "taskQueueWaitCouldNotStartRetries": "تعذّر البدء. {reason} ستبدأ من تلقاء نفسها مجددًا حين يتسع اشتراك هناك لها.",
   "taskQueueWaitEvent": "بانتظار {event}",
   "taskQueueWaitFilingUnread": "لم يطّلع عليها نائب القبطان بعد",

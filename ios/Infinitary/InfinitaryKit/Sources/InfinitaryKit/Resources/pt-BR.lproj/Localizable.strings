@@ -7326,7 +7326,6 @@
 "taskPostureReview" = "Aguardando a revisão de %1$@";
 "taskPostureReviewUnnamed" = "Aguardando uma revisão obrigatória";
 "taskPostureWaitingFor" = "Aguardando %1$@";
-"taskQueueWaitCouldNotStart" = "Não foi possível iniciar. %1$@";
 "taskQueueWaitCouldNotStartRetries" = "Não foi possível iniciar. %1$@ Ela inicia de novo sozinha quando uma assinatura lá tiver folga.";
 "taskQueueWaitEvent" = "Aguardando %1$@";
 "taskQueueWaitFilingUnread" = "Seu imediato ainda não olhou";

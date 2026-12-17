@@ -83,7 +83,6 @@
   "taskPostureReview": "Đang chờ {who} rà soát",
   "taskPostureReviewUnnamed": "Đang chờ một lượt rà soát bắt buộc",
   "taskPostureWaitingFor": "Đang chờ {who}",
-  "taskQueueWaitCouldNotStart": "Không thể khởi chạy. {reason}",
   "taskQueueWaitCouldNotStartRetries": "Không thể khởi chạy. {reason} Nó tự khởi chạy lại khi một gói đăng ký ở đó còn hạn mức.",
   "taskQueueWaitEvent": "Đang chờ {event}",
   "taskQueueWaitFilingUnread": "Thuyền phó của bạn chưa xem qua",

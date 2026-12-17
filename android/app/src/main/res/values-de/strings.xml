@@ -8369,7 +8369,6 @@
     <string name="taskPostureReview">Wartet auf das Review von %1$s</string>
     <string name="taskPostureReviewUnnamed">Wartet auf ein erforderliches Review</string>
     <string name="taskPostureWaitingFor">Wartet auf %1$s</string>
-    <string name="taskQueueWaitCouldNotStart">Konnte nicht starten. %1$s</string>
     <string name="taskQueueWaitCouldNotStartRetries">Konnte nicht starten. %1$s Sie startet von selbst neu, sobald ein Abo dort Platz hat.</string>
     <string name="taskQueueWaitEvent">Wartet auf %1$s</string>
     <string name="taskQueueWaitFilingUnread">Dein erster Offizier hat sie sich noch nicht angesehen</string>

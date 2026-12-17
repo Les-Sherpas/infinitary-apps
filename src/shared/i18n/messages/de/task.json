@@ -85,7 +85,6 @@
   "taskPostureReview": "Wartet auf das Review von {who}",
   "taskPostureReviewUnnamed": "Wartet auf ein erforderliches Review",
   "taskPostureWaitingFor": "Wartet auf {who}",
-  "taskQueueWaitCouldNotStart": "Konnte nicht starten. {reason}",
   "taskQueueWaitCouldNotStartRetries": "Konnte nicht starten. {reason} Sie startet von selbst neu, sobald ein Abo dort Platz hat.",
   "taskQueueWaitEvent": "Wartet auf {event}",
   "taskQueueWaitFilingUnread": "Dein erster Offizier hat sie sich noch nicht angesehen",

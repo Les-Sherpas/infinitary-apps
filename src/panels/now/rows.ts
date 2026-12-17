@@ -124,6 +124,22 @@ export function startFailed(task: PanelTaskRow): boolean {
 }
 
 /**
+ * The dated wait line under a row: under a Queued row, a pinned one that would
+ * list there, and any row whose start failed, so a Backlog row says why too.
+ * The phones' fixture reads it, so both phone apps draw the same rows.
+ */
+export function rowWaitLine(
+  task: PanelTaskRow,
+  group: PanelGroup,
+  home: NowGroup | null | undefined,
+): string | undefined {
+  if (task.status !== "open" || !task.queueWait) return undefined;
+  return group === "queued" || home === "queued" || startFailed(task)
+    ? task.queueWait.line
+    : undefined;
+}
+
+/**
  * Backlog's order (INF-8181's plan, the captain's answer "First in
  * Backlog"): tasks whose start failed first, since someone already pressed
  * Start on them, then by priority, then oldest first.

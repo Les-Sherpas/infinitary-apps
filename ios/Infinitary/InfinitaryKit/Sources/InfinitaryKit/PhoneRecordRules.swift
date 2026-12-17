@@ -116,7 +116,10 @@ public enum PhoneRecord {
     /// Why a start could not begin, which the bar says above its buttons, as the Mac's says it between Drop task and
     /// Try again; nil when no start failed.
     public static func startNotice(_ task: PhoneTask) -> String? {
-        task.startNotice.map { PhoneMessages.phoneRecordStartFailed(reason: $0.reason) }
+        task.startNotice.map {
+            $0.retries == true ? PhoneMessages.taskQueueWaitCouldNotStartRetries(reason: $0.reason)
+                : PhoneMessages.phoneRecordStartFailed(reason: $0.reason)
+        }
     }
 
     /// `plain` for a start in flight, `quiet` for every other reason.
@@ -269,7 +272,8 @@ public enum PhoneRecord {
             danger = true
         } else if let parent = partsAttention(task) {
             (title, guidance) = parent
-        } else if let wait = task.queueWait {
+        } else if let wait = task.queueWait, task.startNotice == nil {
+            // A failed start's wait line repeats the bar's Could not start notice, which says it once.
             title = wait.line
             guidance = task.hold?.text ?? ""
             urgent = task.flags?.blocked == true

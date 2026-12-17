@@ -191,12 +191,12 @@ export function queueWaitOf(
     const at = failed.at ?? since;
     const wait = failed.room
       ? m.taskQueueWaitCouldNotStartRetries({ reason: failed.reason })
-      : m.taskQueueWaitCouldNotStart({ reason: failed.reason });
+      : m.cardRecordCouldNotStart({ reason: failed.reason });
     return {
       line: m.taskQueueWaitSince({ wait, since: sinceWords(at) }),
       said: failed.room
         ? saidPart("taskQueueWaitCouldNotStartRetries", { reason: failed.reason })
-        : saidPart("taskQueueWaitCouldNotStart", { reason: failed.reason }),
+        : saidPart("cardRecordCouldNotStart", { reason: failed.reason }),
       since: at,
     };
   }

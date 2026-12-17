@@ -135,7 +135,7 @@ public struct PhoneTask: Decodable, Identifiable, Sendable {
     /// (`taskViewSchema.partsStatus`): its status word follows them. Absent on every other task and from an older Mac.
     public let partsStatus: String?
     public let startNotice: StartNotice?
-    public struct StartNotice: Decodable, Sendable { public let reason: String }
+    public struct StartNotice: Decodable, Sendable { public let reason: String; public let retries: Bool? }
     public let waitingCardMerges: Bool?
     public let blockedSince: [String: Double]?
     public let model: String?

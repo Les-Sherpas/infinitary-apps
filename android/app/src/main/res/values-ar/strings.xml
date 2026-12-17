@@ -9409,7 +9409,6 @@
     <string name="taskPostureReview">بانتظار مراجعة %1$s</string>
     <string name="taskPostureReviewUnnamed">بانتظار مراجعة مطلوبة</string>
     <string name="taskPostureWaitingFor">بانتظار %1$s</string>
-    <string name="taskQueueWaitCouldNotStart">تعذّر البدء. %1$s</string>
     <string name="taskQueueWaitCouldNotStartRetries">تعذّر البدء. %1$s ستبدأ من تلقاء نفسها مجددًا حين يتسع اشتراك هناك لها.</string>
     <string name="taskQueueWaitEvent">بانتظار %1$s</string>
     <string name="taskQueueWaitFilingUnread">لم يطّلع عليها نائب القبطان بعد</string>
