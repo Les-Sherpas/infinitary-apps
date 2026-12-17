@@ -299,10 +299,10 @@ describe("the Claude seat's transcript copy", () => {
       expect(readFileSync(transcripts.transcriptPath(SESSION))).toEqual(readFileSync(source));
     });
 
-    it("brings the copy up at once when the caller waits, after the passes asked before it", () => {
+    it("brings the copy up at once when the caller waits, with another pass of the copy asked", async () => {
       const { transcripts, source } = setup();
       writeFileSync(source, line({ type: "user", uuid: "a" }));
-      void transcripts.mirror(SESSION, source);
+      const asked = transcripts.mirror(SESSION, source);
       appendFileSync(source, line({ type: "assistant", uuid: "b" }));
       expect(transcripts.mirrorNow(SESSION, source)).toEqual({
         kind: "copied",
@@ -312,6 +312,9 @@ describe("the Claude seat's transcript copy", () => {
         { type: "user", uuid: "a" },
         { type: "assistant", uuid: "b" },
       ]);
+      // The pass asked first finds the copy whole and adds nothing.
+      expect(await asked).toEqual({ kind: "copied", bytes: statSync(source).size });
+      expect(readFileSync(transcripts.transcriptPath(SESSION))).toEqual(readFileSync(source));
     });
 
     it("resolves flushed only once every pass asked has landed", async () => {
