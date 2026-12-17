@@ -1171,6 +1171,7 @@ Every project saved before it keeps null, which opens the crew's pull requests r
 A task's delivery may carry `reviewDraft`, the crew's draft pull request and the one time an approved merge marked it ready; an older build ignores it and reads that pull request as any draft, so its merge waits on `draft`.
 A task's `ownPublishedPull` identifies its own published request, branch and commit.
 Its `draftHandoff` records the draft round and whether a send was attempted or confirmed.
+An attempt holds its request across pushes; optional `earlierSends` keeps the request identities and rounds of sent drafts when a later draft replaces the record.
 A completion offer's `sendRound` permits only that send; its `afterDraft` binds a later merge offer and approval to the round that ended.
 The `sendDraft` card action carries the round, not a merge effect.
 These fields are optional: older records need no migration.

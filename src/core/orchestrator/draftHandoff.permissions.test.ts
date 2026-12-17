@@ -10,7 +10,7 @@ import { settleCardFacts } from "./settleCardFacts";
 import { renderWake } from "./wakes";
 
 // A send-only offer is never approval. Only the captain's later merge click may approve this version.
-function handoff({ draft = false, send = false, fresh = true } = {}) {
+function handoff({ draft = false, send = false, fresh = true, pushed = false } = {}) {
   const w = settleWorld();
   w.live.autonomy = true;
   const record = w.tasks.get(TASK)!;
@@ -21,12 +21,21 @@ function handoff({ draft = false, send = false, fresh = true } = {}) {
   const click = { cardId: "draft-card", offerId: "current", actionId: "merge" };
   seedDelivery(w.tasks, TASK, {
     prUrl: url,
-    draftHandoff: { ...destination, number: PR, head: HEAD, draft, url, round },
+    headSha: pushed ? "b".repeat(40) : HEAD,
+    draftHandoff: {
+      ...destination,
+      number: PR,
+      head: HEAD,
+      draft,
+      url,
+      round,
+      ...(!draft && !send ? { attempt: { offer: "review-only", confirmed: true } } : {}),
+    },
     completionOffers: [
       {
         ...click,
         destination,
-        headSha: HEAD,
+        headSha: pushed ? "b".repeat(40) : HEAD,
         prNumber: PR,
         at: 100,
         ...(send ? { sendRound: round } : fresh ? { afterDraft: round } : {}),
@@ -80,6 +89,42 @@ describe("separate merge consent after a review-only handoff", () => {
       expect(refusal?.text).toBe(
         "Sending a draft for review grants no merge approval. Its merge needs a separate decision.",
       );
+    },
+  );
+  // A push after a review-only send leaves this request waiting for a separate merge click.
+  it.each(["firstmate", "app"] as const)("still refuses %s after a push", (actor) => {
+    const { w, record } = handoff({ pushed: true });
+    expect(w.settle.mergeRefusal(record, "merge-pr", actor)?.refused).toBe("autonomy-off");
+  });
+  it.each(["autonomy", "words", "earlier offer", "earlier head", "fresh click"])(
+    "after a push, mints an approval only for the new merge click: %s",
+    (source) => {
+      const { w, click } = handoff({ pushed: true, fresh: source !== "earlier offer" });
+      if (source === "earlier head") {
+        const offers = w.tasks.get(TASK)!.delivery!.completionOffers!;
+        seedDelivery(w.tasks, TASK, {
+          completionOffers: offers.map((o) => ({ ...o, headSha: HEAD })),
+        });
+      }
+      w.approvals.authorizeMerge(
+        TASK,
+        click,
+        false,
+        undefined,
+        source === "autonomy"
+          ? { issuer: "autonomy" }
+          : source === "words"
+            ? { fromWords: true }
+            : {},
+      );
+      const approval = w.tasks.get(TASK)?.delivery?.mergeAuthorization;
+      if (source === "fresh click")
+        expect(approval).toMatchObject({
+          approvedHead: "b".repeat(40),
+          issuer: "captain",
+          afterDraft: "draft-1",
+        });
+      else expect(approval).toBeUndefined();
     },
   );
   it("excludes the send-only offer from approvable heads", () => {

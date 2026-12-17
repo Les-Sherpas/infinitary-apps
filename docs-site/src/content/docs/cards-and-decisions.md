@@ -253,6 +253,7 @@ When a project's merges need a review, its pull request opens as a draft, and th
 See [Your first task](/your-first-task/) for what each button does while the checks run or after they fail.
 
 If the task’s pull request already exists as a draft, **Send for review only** marks it ready without approving a merge, even when checks skip drafts.
+Even after another push, this pull request waits for you to click Merge on its current version.
 A reply naming a reviewer asks that person for review; it does not mark the draft ready.
 
 ## Critique a plan

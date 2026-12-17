@@ -49,7 +49,7 @@ import {
   projectOf,
 } from "./changeContext";
 import { UNPUSHED_COMMITS_KEPT, unpushedCommits } from "./checkedOutHead";
-import { currentHandoff } from "./draftHandoff";
+import { mergeHandoff } from "./draftHandoff";
 import {
   candidateHead,
   MERGE_CHECKS_HOLD_REASON,
@@ -353,13 +353,14 @@ export class ChangeMerge {
     if (handed) return handed;
     const draftHold = () => {
       const d = this.options.tasks.get(taskId)?.delivery;
-      const h = currentHandoff(d);
+      const h = mergeHandoff(d);
       if (!h || checked?.change.number !== h.number) return undefined;
       const approval = d?.mergeAuthorization;
       if (
         !h.draft &&
         approval?.status === "standing" &&
         approval.issuer === "captain" &&
+        approval.target.prNumber === h.number &&
         guard?.approval === approval.id &&
         approval.afterDraft === h.round
       )

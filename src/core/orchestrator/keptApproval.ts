@@ -16,7 +16,7 @@ import { TaskService } from "../tasks/taskService";
 import type { RepoRegistry } from "../workspace/repoRegistry";
 import { currentCarefulApproval, endCarefulApproval, recordCarefulApproval } from "./carefulRepair";
 import type { MergeGuard, PrOutcome } from "./changeMerge";
-import { currentHandoff } from "./draftHandoff";
+import { mergeHandoff } from "./draftHandoff";
 import {
   approvableOffer,
   candidateHead,
@@ -580,7 +580,8 @@ export class KeptApproval {
     const shown = record.delivery?.completionOffers?.find(
       (item) => item.cardId === approval.cardId && item.offerId === approval.offerId,
     );
-    const handoff = !review && currentHandoff(record.delivery);
+    const handoff =
+      !review && shown?.prNumber === record.delivery?.prNumber && mergeHandoff(record.delivery);
     if (
       !review &&
       (shown?.sendRound ||
@@ -588,6 +589,7 @@ export class KeptApproval {
           (handoff.draft ||
             declared.issuer === "autonomy" ||
             declared.fromWords ||
+            shown?.headSha !== record.delivery?.headSha ||
             shown?.afterDraft !== handoff.round)))
     )
       return undefined;

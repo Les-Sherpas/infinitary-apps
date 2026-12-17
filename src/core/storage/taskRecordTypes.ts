@@ -534,6 +534,8 @@ export type TaskDelivery = {
     url: string;
     draft: boolean;
     round: string;
+    /** Sent requests whose round was replaced, kept so a later push or re-draft cannot restore autonomy. */
+    earlierSends?: { number: number; url: string; round: string }[];
     /** A merge card already on offer when a refresh first discovered this draft. */
     existingOffer?: { cardId: string; offerId: string };
     asks?: import("@shared/pullReview").PullReviewer[];

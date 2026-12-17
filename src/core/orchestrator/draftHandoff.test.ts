@@ -264,6 +264,31 @@ describe("the task's untracked draft sends only for review", () => {
     expect(h.ready()).toHaveLength(1);
     expect(h.merges()).toEqual([]);
   });
+  it("holds a sent request after a push and restart, without holding another request", async () => {
+    const h = fixture();
+    await h.observe();
+    await h.service.sendDraftOnly(id, card, "first", h.delivery().draftHandoff!.round);
+    h.forge.change!.headSha = "fb90d90a";
+    const restarted = h.restart();
+    expect(await restarted.merges.merge(id)).toMatchObject({ ok: false, stop: "draft" });
+    expect(h.merges()).toEqual([]);
+    expect(h.ready()).toHaveLength(1);
+    h.forge.change = { ...h.forge.change!, number: 42, url: "https://github.com/x/y/pull/42" };
+    expect(await h.service.merges.merge(id)).toMatchObject({ ok: true });
+    expect(h.merges()).toEqual([`putIn ${h.forge.change.branch} fb90d90a`]);
+  });
+  it("keeps a prior send held if the request returns to draft and another push follows", async () => {
+    const h = fixture();
+    await h.observe();
+    await h.service.sendDraftOnly(id, card, "first", h.delivery().draftHandoff!.round);
+    h.forge.change!.draft = true;
+    await h.observe();
+    h.forge.change!.draft = false;
+    h.forge.change!.headSha = "fb90d90a";
+    expect(await h.restart().merges.merge(id)).toMatchObject({ ok: false, stop: "draft" });
+    expect(h.ready()).toHaveLength(1);
+    expect(h.merges()).toEqual([]);
+  });
   it("reports a concurrent push on readback without sending again or claiming the old commit went", async () => {
     const h = fixture();
     await h.observe();

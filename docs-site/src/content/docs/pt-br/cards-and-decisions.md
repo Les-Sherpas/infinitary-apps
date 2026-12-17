@@ -294,6 +294,7 @@ Quando as mesclagens de um projeto precisam de revisão, a solicitação de pull
 Veja [Sua primeira tarefa](/pt-br/your-first-task/) para saber o que cada botão faz enquanto as verificações rodam ou depois que elas falham.
 
 Se a solicitação de pull da tarefa já existe como rascunho, **Enviar apenas para revisão** a marca como pronta sem aprovar a mesclagem, mesmo quando as verificações ignoram rascunhos.
+Mesmo após outro push, essa solicitação de pull espera que você clique para mesclar a versão atual.
 Indicar alguém em uma resposta solicita a revisão dessa pessoa, mas não marca o rascunho como pronto.
 
 ## Pedir uma crítica de um plano {#critique-a-plan}

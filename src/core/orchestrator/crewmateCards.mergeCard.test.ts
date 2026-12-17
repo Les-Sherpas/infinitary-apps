@@ -245,6 +245,30 @@ describe("show_merge_card's card steps (INF-3717 piece 2)", () => {
     });
   });
 
+  it("binds the new merge offer to the sent draft after a push", async () => {
+    const at = await ready("green", true);
+    const url = "https://github.com/octo/meter/pull/7";
+    seedDelivery(at.tasks, at.taskId, {
+      prUrl: url,
+      draftHandoff: {
+        number: 7,
+        url,
+        origin: "https://github.com/octo/meter.git",
+        branch: at.tasks.get(at.taskId)!.branch,
+        head: PUSHED,
+        round: "review-only",
+        draft: false,
+        attempt: { offer: "send", confirmed: true },
+      },
+    });
+    expect(await at.call({ id: "merge-meter" })).toContain("Showed the merge card");
+    expect(at.tasks.get(at.taskId)?.delivery?.completionOffers?.at(-1)).toMatchObject({
+      prNumber: 7,
+      headSha: HEAD,
+      afterDraft: "review-only",
+    });
+  });
+
   it("stops at the checks while they run, recording no refused card", async () => {
     const at = await ready("pending");
     const answer = await at.call({ id: "merge-meter" });

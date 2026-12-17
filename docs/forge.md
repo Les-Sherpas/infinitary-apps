@@ -1281,7 +1281,8 @@ Activity names only the reviewers on the ready request, not the draft's predicte
 
 The send offer cannot mint a merge approval.
 Neither an existing approval nor autonomy can turn the review-only handoff into a merge.
-Merging the ready change needs a separate merge decision.
+The hold follows the sent pull request, not the sent commit: a push and passing checks do not release it.
+Only the captain’s separate merge click on an offer for the current version can approve it.
 
 ### Disclosing AI assistance
 

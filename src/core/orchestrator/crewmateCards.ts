@@ -75,7 +75,7 @@ import { allowsStop, standingAction, standingRefusal, standingStrip, yesStrip } 
 import { type CardChecksDeps, pendingCiGate } from "./crewmateCardChecks";
 import type { TaskRuntime } from "./crewRuntime";
 import type { CrewSupervisorOptions, FirstmateHooks } from "./crewSupervisorOptions";
-import { currentHandoff } from "./draftHandoff";
+import { currentHandoff, mergeHandoff } from "./draftHandoff";
 import {
   type CoveredFailure,
   coveredNextStep,
@@ -1395,16 +1395,19 @@ export class CrewmateCards {
         });
       return;
     }
-    const handoff = currentHandoff(record.delivery);
+    const handoff = mergeHandoff(record.delivery);
+    const draft = currentHandoff(record.delivery);
     this.host.keepOffer(taskId, offers, {
       ...(handoff &&
       !contribution &&
       baseline &&
-      handoff.head === head &&
+      record.delivery?.headSha === head &&
       handoff.number === prNumber
-        ? handoff.draft
-          ? { sendRound: handoff.round }
-          : { afterDraft: handoff.round }
+        ? draft?.draft
+          ? { sendRound: draft.round }
+          : !handoff.draft
+            ? { afterDraft: handoff.round }
+            : {}
         : {}),
       cardId,
       offerId,

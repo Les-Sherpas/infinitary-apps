@@ -15,17 +15,39 @@ import { mergesInOwnBatch, taskContributesUpstream } from "./workShape";
 
 type Handoff = NonNullable<TaskDelivery["draftHandoff"]>;
 
-export function currentHandoff(d: TaskDelivery | null | undefined): Handoff | undefined {
-  const h = d?.draftHandoff;
-  return h &&
+function requestMatches(d: TaskDelivery, h: Pick<Handoff, "number" | "url">): boolean {
+  return (
     !d.checkTarget &&
     d.reviewDraft?.number !== h.number &&
     d.validationReadiness?.number !== h.number &&
     d.prNumber === h.number &&
-    d.headSha === h.head &&
     sameRequestLink(d.prUrl, h.url)
-    ? h
-    : undefined;
+  );
+}
+
+export function currentHandoff(d: TaskDelivery | null | undefined): Handoff | undefined {
+  const h = d?.draftHandoff;
+  return h && h.head === d.headSha && requestMatches(d, h) ? h : undefined;
+}
+
+/** Only the send is commit-bound. A sent request keeps its merge hold across pushes. */
+export function mergeHandoff(
+  d: TaskDelivery | null | undefined,
+): Pick<Handoff, "round" | "number" | "draft"> | undefined {
+  const h = d?.draftHandoff;
+  if (!h) return undefined;
+  const earlier = h.earlierSends?.find((s) => requestMatches(d, s));
+  if (requestMatches(d, h) && (h.head === d.headSha || h.attempt || earlier)) return h;
+  return earlier && { ...earlier, draft: false };
+}
+
+function earlierSends(h: Handoff | undefined): Handoff["earlierSends"] {
+  if (!h) return undefined;
+  const prior = h.earlierSends ?? [];
+  const other = prior.filter((s) => s.number !== h.number || !sameRequestLink(s.url, h.url));
+  return h.attempt || prior.length !== other.length
+    ? [...other, { number: h.number, url: h.url, round: h.round }]
+    : h.earlierSends;
 }
 
 /** Undefined for a normal offer, null for a send-only offer that can no longer act. */
@@ -202,6 +224,7 @@ export function observeHandoff(context: ChangeContext, taskId: string, pull: For
       url: pull.url,
       draft: true,
       round: randomUUID(),
+      earlierSends: earlierSends(old),
       ...reviewers,
     },
   });

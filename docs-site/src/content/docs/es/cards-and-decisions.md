@@ -294,6 +294,7 @@ Cuando las fusiones de un proyecto necesitan revisión, su solicitud de incorpor
 Consulta [Tu primera tarea](/es/your-first-task/) para saber qué hace cada botón mientras las comprobaciones están en curso o después de que fallan.
 
 Si la solicitud de incorporación de cambios de la tarea ya existe como borrador, **Enviar solo para revisión** la marca como lista sin aprobar la fusión, incluso si las comprobaciones omiten los borradores.
+Aunque se envíen más cambios, la solicitud espera a que hagas clic para fusionar su versión actual.
 Nombrar a alguien en una respuesta le pide una revisión; no marca el borrador como listo.
 
 ## Criticar un plan {#critique-a-plan}

@@ -9,7 +9,7 @@ import { seatTool, seatWords } from "../axi/appToolWords";
 import { signInRefusal } from "../forge";
 import type { MergeAuthorization, TaskRecord } from "../storage/taskRecords";
 import type { SettleRefusal, SettleWay } from "../tasks/taskGraph";
-import { currentHandoff } from "./draftHandoff";
+import { mergeHandoff } from "./draftHandoff";
 import {
   candidateHead,
   KEPT_APPROVAL_WORDS,
@@ -204,7 +204,7 @@ export function mergeGate(
   scope?: { review?: string; head?: string; decision?: number | null },
 ): SettleRefusal | undefined {
   if (actor === "captain") return undefined;
-  if (!scope?.review && currentHandoff(record.delivery))
+  if (!scope?.review && mergeHandoff(record.delivery))
     return {
       refused: "autonomy-off",
       task: { id: record.id, key: record.key || record.id, title: record.title },
