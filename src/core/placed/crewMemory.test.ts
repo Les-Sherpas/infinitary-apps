@@ -13,6 +13,7 @@ const groups: CrewGroups = {
   crewFolder: CREW,
   systemdRun: "/usr/bin/systemd-run",
   runtimeDir: "/run/user/1000",
+  oomPolicy: true,
   totalBytes: 3_031_814_144,
   reserveBytes: 1_610_612_736,
   ceilingBytes: 1_421_201_408,
@@ -202,6 +203,44 @@ describe("the crew's memory watch", () => {
         ceilingBytes: 1_421_201_408,
         agoMs: 0,
       },
+    ]);
+  });
+
+  // The review's finding: the person's systemd keeps an emptied task slice and
+  // its oom_kill count until they log out, so after the app restarts a stop
+  // from before must not reach the task's freshly started programs.
+  it("tells no stop an emptied slice counted before the app restarted", async () => {
+    const programs: CrewProgram[] = [];
+    const { memory, files, clock, kept } = watch(programs);
+    const task = `${CREW}/infinitary-crew-fxagain.slice`;
+    // The app's first look after a restart: the slice is empty and counts one earlier stop.
+    files.set(`${CREW}/memory.events`, events(0));
+    files.set(`${task}/memory.events`, events(0, 1));
+    files.set(`${task}/memory.pressure`, pressure("0.00", 0));
+    files.set(`${task}/memory.current`, "0\n");
+    await memory.look();
+    // The task starts its coding client again.
+    const client: CrewProgram = {
+      owner: "fxagain",
+      program: "Claude Code",
+      unit: "infinitary-task-fxagain-0d1e2f3a",
+      started: clock.now,
+    };
+    programs.push(client);
+    const scope = `${task}/infinitary-task-fxagain-0d1e2f3a.scope`;
+    files.set(`${scope}/memory.events`, events(0));
+    files.set(`${scope}/memory.current`, "312475648\n");
+    files.set(`${task}/memory.current`, "312475648\n");
+    clock.now += 5_000;
+    await memory.look();
+    expect(kept).toEqual([]);
+    // A stop in this run is still news.
+    files.set(`${task}/memory.events`, events(0, 2));
+    files.set(`${scope}/memory.events`, events(0, 1));
+    clock.now += 5_000;
+    await memory.look();
+    expect(kept).toEqual([
+      expect.objectContaining({ taskId: "fxagain", kind: "stopped", program: "Claude Code" }),
     ]);
   });
 

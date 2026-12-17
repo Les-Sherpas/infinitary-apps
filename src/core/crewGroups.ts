@@ -12,7 +12,7 @@ import { hostPlatform } from "./platform";
  * plan, part 2). The app's own processes, and the first mate's model client, stay
  * in the app's group outside it.
  *
- *   infinitary.slice
+ *   infinitary.slice                 CPUWeight
  *   └ infinitary-crew.slice          CPUWeight, MemoryHigh, MemoryMax, MemorySwapMax
  *     └ infinitary-crew-<task>.slice  one per task, its programs' memory counted together
  *       └ infinitary-task-<task>-<n>.scope   one per program the app started
@@ -22,7 +22,8 @@ import { hostPlatform } from "./platform";
  * one memory ceiling: the computer's memory less a reserve for the app and the
  * desktop (`crewCeiling`). At 90% of it the kernel slows the crew's programs
  * rather than stopping one; only once that fails does it stop one, inside the
- * crew. A scope carries `OOMPolicy=continue`, so a stopped program leaves its
+ * crew. A scope carries `OOMPolicy=continue` where systemd takes it (253 and
+ * later; an older one already behaves so), so a stopped program leaves its
  * task's other programs running.
  *
  * Without a user systemd that delegates memory (a container, WSL without
@@ -32,6 +33,7 @@ import { hostPlatform } from "./platform";
  */
 
 export const CREW_SLICE = "infinitary-crew.slice";
+const CREW_PARENT_SLICE = "infinitary.slice";
 /** Below the default 100 every other user slice and service runs at. */
 export const CREW_CPU_WEIGHT = 20;
 const GIB = 1024 ** 3;
@@ -49,6 +51,12 @@ export const HIGH_SHARE = 0.9;
  * minutes before anything is stopped (#759's comment, about 12 minutes).
  */
 export const SWAP_SHARE = 1 / 8;
+/**
+ * The most of memory the app's own share of the reserve may claim, so a
+ * ceiling sized from a growing app never comes down far enough to stop every
+ * task program rather than one.
+ */
+export const APP_RESERVE_MAX_SHARE = 0.5;
 /** A reserve that grew by less than this leaves the slice as it is. */
 const RESERVE_STEP_BYTES = 64 * MIB;
 
@@ -65,11 +73,16 @@ export type CrewCeiling = {
  * The crew's ceiling on a computer with `totalBytes` of memory whose app has
  * measured `appPeakBytes` at most: the computer's memory less a reserve of the
  * larger of 1.5 GiB, a fifth of memory, or the app's peak with room for the
- * desktop beside it (INF-11789, the captain's "Hold them at a ceiling").
+ * desktop beside it, that last share never past half of memory (INF-11789,
+ * the captain's "Hold them at a ceiling").
  */
 export function crewCeiling(totalBytes: number, appPeakBytes = 0): CrewCeiling {
+  const appShare = Math.min(
+    appPeakBytes + DESKTOP_RESERVE_BYTES,
+    totalBytes * APP_RESERVE_MAX_SHARE,
+  );
   const reserveBytes = Math.ceil(
-    Math.max(RESERVE_FLOOR_BYTES, totalBytes * RESERVE_SHARE, appPeakBytes + DESKTOP_RESERVE_BYTES),
+    Math.max(RESERVE_FLOOR_BYTES, totalBytes * RESERVE_SHARE, appShare),
   );
   const ceilingBytes = Math.max(0, Math.floor(totalBytes - reserveBytes));
   return {
@@ -120,7 +133,7 @@ export type CrewGroups =
       kind: "on";
       /** The crew slice's folder in the cgroup file system. */
       crewFolder: string;
-      /** The app's own group's folder, whose peak sizes the reserve. */
+      /** The app's own group's folder, whose memory sizes the reserve. */
       appFolder?: string;
       systemdRun: string;
       runtimeDir: string;
@@ -198,6 +211,7 @@ export function startCrewGroups(host: CrewHost = localHost()): Promise<CrewGroup
 export function resetCrewGroups(groups: CrewGroups = { kind: "off", why: "not-linux" }): void {
   current = groups;
   starting = undefined;
+  appMost = 0;
 }
 
 const numberIn = (text: string | undefined): number | undefined => {
@@ -256,36 +270,67 @@ async function detect(host: CrewHost): Promise<CrewGroups> {
   if (totalBytes === undefined) return { kind: "off", why: "memory-not-delegated" };
   const app = ownCgroup(host);
   const appFolder = app ? join(CGROUP_ROOT, app) : undefined;
-  const ceiling = crewCeiling(totalBytes, appPeak(host, appFolder));
+  const ceiling = crewCeiling(totalBytes, appMemory(host, appFolder));
   const set = await host.run(
     "systemctl",
     ["--user", "set-property", "--runtime", CREW_SLICE, ...crewSliceProperties(ceiling)],
     env,
   );
-  if (!set.ok) return { kind: "off", why: "slice-refused" };
-  // One scope started and ended proves every later start can make one.
-  const probe = await host.run(
-    systemdRun,
-    [...scopeArgs(CREW_SLICE, "infinitary-probe"), "true"],
+  // Processor weight divides time only among siblings, and the crew slice is
+  // its parent's only child: the parent carries the weight beside the app's
+  // and the desktop's slices.
+  const parent = await host.run(
+    "systemctl",
+    ["--user", "set-property", "--runtime", CREW_PARENT_SLICE, `CPUWeight=${CREW_CPU_WEIGHT}`],
     env,
   );
+  if (!set.ok || !parent.ok) return { kind: "off", why: "slice-refused" };
+  // One scope started and ended proves every later start can make one. A
+  // systemd before 253 refuses OOMPolicy on a scope, and never stops a
+  // scope's other programs after one is stopped, so its scopes start without it.
+  let oomPolicy = true;
+  let probe = await host.run(
+    systemdRun,
+    [...scopeArgs(CREW_SLICE, "infinitary-probe", true), "true"],
+    env,
+  );
+  if (!probe.ok) {
+    oomPolicy = false;
+    probe = await host.run(
+      systemdRun,
+      [...scopeArgs(CREW_SLICE, "infinitary-probe", false), "true"],
+      env,
+    );
+  }
   if (!probe.ok) return { kind: "off", why: "scope-refused" };
   return {
     kind: "on",
-    crewFolder: join(CGROUP_ROOT, managerGroup, "infinitary.slice", CREW_SLICE),
+    crewFolder: join(CGROUP_ROOT, managerGroup, CREW_PARENT_SLICE, CREW_SLICE),
     ...(appFolder ? { appFolder } : {}),
     systemdRun,
     runtimeDir,
+    oomPolicy,
     ...ceiling,
   };
 }
 
-function appPeak(host: CrewHost, appFolder: string | undefined): number {
-  return appFolder ? (numberIn(host.read(join(appFolder, "memory.peak"))) ?? 0) : 0;
+let appMost = 0;
+
+/**
+ * The most anonymous memory the app's own group held at any read so far.
+ * Page cache from git and file reads in that group stays out: the kernel
+ * reclaims it, yet `memory.peak` keeps it, which would lower the ceiling for good.
+ */
+function appMemory(host: CrewHost, appFolder: string | undefined): number {
+  const anon = appFolder
+    ? host.read(join(appFolder, "memory.stat"))?.match(/^anon (\d+)$/m)?.[1]
+    : undefined;
+  appMost = Math.max(appMost, anon ? Number(anon) : 0);
+  return appMost;
 }
 
 /**
- * Sizes the reserve again from the app's peak so far: when the app has grown
+ * Sizes the reserve again from the app's most memory so far: when the app has grown
  * past what the reserve allowed for, the crew's ceiling comes down. Never
  * raises it. Answers the ceiling now in force.
  */
@@ -294,7 +339,7 @@ export async function refreshCrewCeiling(
 ): Promise<number | undefined> {
   const groups = current;
   if (groups.kind !== "on") return undefined;
-  const next = crewCeiling(groups.totalBytes, appPeak(host, groups.appFolder));
+  const next = crewCeiling(groups.totalBytes, appMemory(host, groups.appFolder));
   if (next.reserveBytes < groups.reserveBytes + RESERVE_STEP_BYTES) return groups.ceilingBytes;
   const set = await host.run(
     "systemctl",
@@ -305,7 +350,7 @@ export async function refreshCrewCeiling(
   return crewCeilingBytes();
 }
 
-function scopeArgs(slice: string, unit: string): string[] {
+function scopeArgs(slice: string, unit: string, oomPolicy: boolean): string[] {
   return [
     "--user",
     "--scope",
@@ -314,7 +359,7 @@ function scopeArgs(slice: string, unit: string): string[] {
     `--slice=${slice}`,
     `--unit=${unit}`,
     // A program the kernel stops leaves the rest of its scope running.
-    "--property=OOMPolicy=continue",
+    ...(oomPolicy ? ["--property=OOMPolicy=continue"] : []),
     "--",
   ];
 }
@@ -357,7 +402,12 @@ export function inTaskGroup(
   }
   launched.set(unit, { owner, program: program.slice(0, 200), unit, started: Date.now() });
   return {
-    args: [groups.systemdRun, ...scopeArgs(taskSlice(owner), unit), file, ...args],
+    args: [
+      groups.systemdRun,
+      ...scopeArgs(taskSlice(owner), unit, groups.oomPolicy),
+      file,
+      ...args,
+    ],
     runtimeDir: groups.runtimeDir,
   };
 }

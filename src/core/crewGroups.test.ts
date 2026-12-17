@@ -42,6 +42,9 @@ function ubuntuVm(changes: { files?: Record<string, string | undefined>; refuse?
       if (args.includes("show"))
         return refused("show") ? { ok: false, out: "" } : { ok: true, out: `${MANAGER}\n` };
       if (args.includes("set-property")) return { ok: !refused("set-property"), out: "" };
+      // systemd before 253 refuses OOMPolicy on a scope.
+      if (args.includes("--property=OOMPolicy=continue") && refused("OOMPolicy"))
+        return { ok: false, out: "" };
       return { ok: !refused("probe"), out: "" };
     },
   };
@@ -51,7 +54,7 @@ function ubuntuVm(changes: { files?: Record<string, string | undefined>; refuse?
 afterEach(() => resetCrewGroups());
 
 describe("the crew's ceiling", () => {
-  it("keeps the larger of 1.5 GiB, a fifth of memory, or the app's peak and 1 GiB", () => {
+  it("keeps the larger of 1.5 GiB, a fifth of memory, or the app's memory and 1 GiB", () => {
     // The VM's 2,960,756 kB less the 1.5 GiB floor.
     expect(crewCeiling(2_960_756 * 1024)).toEqual({
       totalBytes: 3_031_814_144,
@@ -64,15 +67,19 @@ describe("the crew's ceiling", () => {
     expect(crewCeiling(16 * GIB).ceilingBytes).toBe(13_743_895_347);
     // An app that has reached 3 GiB keeps 4 GiB.
     expect(crewCeiling(16 * GIB, 3 * GIB).ceilingBytes).toBe(12 * GIB);
+    // An app at 12 GiB keeps no more than half: the crew is held, never stopped whole.
+    expect(crewCeiling(16 * GIB, 12 * GIB).ceilingBytes).toBe(8 * GIB);
     // A computer with less than the floor gives the crew nothing.
     expect(crewCeiling(1 * GIB).ceilingBytes).toBe(0);
   });
 
   // Formal verification, bounded check: every memory size in 128 MiB steps up to
-  // 64 GiB, against every app peak in 256 MiB steps up to 8 GiB. The rule: the
+  // 64 GiB, against every app size in 256 MiB steps up to 8 GiB. The rule: the
   // crew's ceiling plus the reserve never passes the computer's memory, the
-  // reserve is at least 1.5 GiB, a fifth of memory and the app's peak with 1 GiB
-  // beside it, and the slowing point and swap sit at or under the ceiling.
+  // reserve is at least 1.5 GiB, a fifth of memory and the app's memory with
+  // 1 GiB beside it until that reaches half of memory, so a growing app never
+  // takes the crew below half of a computer past 3 GiB, and the slowing point
+  // and swap sit at or under the ceiling.
   it("never lets the ceiling and the reserve add up past the computer's memory", () => {
     let cases = 0;
     for (let total = 0; total <= 64 * GIB; total += GIB / 8) {
@@ -82,7 +89,8 @@ describe("the crew's ceiling", () => {
         const found = crewCeiling(total, peak);
         expect(found.reserveBytes, at).toBeGreaterThanOrEqual(1.5 * GIB);
         expect(found.reserveBytes, at).toBeGreaterThanOrEqual(total / 5);
-        expect(found.reserveBytes, at).toBeGreaterThanOrEqual(peak + GIB);
+        expect(found.reserveBytes, at).toBeGreaterThanOrEqual(Math.min(peak + GIB, total / 2));
+        if (total >= 3 * GIB) expect(found.ceilingBytes, at).toBeGreaterThanOrEqual(total / 2 - 1);
         expect(found.ceilingBytes, at).toBeGreaterThanOrEqual(0);
         expect(found.ceilingBytes + found.reserveBytes, at).toBeLessThanOrEqual(
           Math.max(total, found.reserveBytes),
@@ -122,6 +130,7 @@ describe("starting the groups", () => {
         "MemoryMax=1421201408",
         "MemorySwapMax=177650176",
       ],
+      ["systemctl", "--user", "set-property", "--runtime", "infinitary.slice", "CPUWeight=20"],
       [
         "/usr/bin/systemd-run",
         "--user",
@@ -176,21 +185,51 @@ describe("starting the groups", () => {
     expect(inTaskGroup("795ec4ec", "pnpm test", "/bin/sh", ["-c", "pnpm test"])).toBeUndefined();
   });
 
-  it("lowers the ceiling as the app's peak grows, and never raises it", async () => {
-    const appPeak = `/sys/fs/cgroup${MANAGER}/app.slice/infinitary.service/memory.peak`;
+  it("lowers the ceiling as the app's own memory grows, never for page cache, and never raises it", async () => {
+    const appStat = `/sys/fs/cgroup${MANAGER}/app.slice/infinitary.service/memory.stat`;
+    const stat = (anon: number, file: number) => `anon ${anon}\nfile ${file}\nkernel 52428800\n`;
     const { host, files, calls } = ubuntuVm({
-      files: { "/proc/meminfo": `MemTotal:       ${16 * 1024 * 1024} kB\n`, [appPeak]: `${GIB}\n` },
+      files: {
+        "/proc/meminfo": `MemTotal:       ${16 * 1024 * 1024} kB\n`,
+        [appStat]: stat(GIB, 0),
+      },
     });
     await startCrewGroups(host);
     expect(crewCeilingBytes()).toBe(13_743_895_347);
-    // 2.5 GiB of app with 1 GiB beside it passes the fifth's 3.2 GiB.
-    files[appPeak] = `${2.5 * GIB}\n`;
+    // 6 GiB of page cache from git work in the app's group leaves the ceiling as it is.
+    files[appStat] = stat(GIB, 6 * GIB);
+    const before = calls.length;
+    expect(await refreshCrewCeiling(host)).toBe(13_743_895_347);
+    expect(calls.length).toBe(before);
+    // 2.5 GiB of the app's own memory with 1 GiB beside it passes the fifth's 3.2 GiB.
+    files[appStat] = stat(2.5 * GIB, 6 * GIB);
     expect(await refreshCrewCeiling(host)).toBe(12.5 * GIB);
     expect(calls.at(-1)).toContain(`MemoryMax=${12.5 * GIB}`);
     const sets = calls.length;
-    files[appPeak] = `${GIB}\n`;
+    files[appStat] = stat(GIB, 0);
     expect(await refreshCrewCeiling(host)).toBe(12.5 * GIB);
     expect(calls.length).toBe(sets);
+  });
+
+  // The review's finding: systemd takes OOMPolicy on a scope only from 253, so
+  // Ubuntu 22.04 (249) and Debian 12 (252) refuse the first probe.
+  it("starts scopes without OOMPolicy where systemd refuses it on a scope", async () => {
+    const { host, calls } = ubuntuVm({ refuse: ["OOMPolicy"] });
+    expect(await startCrewGroups(host)).toMatchObject({ kind: "on", oomPolicy: false });
+    expect(calls.at(-1)).toEqual([
+      "/usr/bin/systemd-run",
+      "--user",
+      "--scope",
+      "--quiet",
+      "--collect",
+      "--slice=infinitary-crew.slice",
+      "--unit=infinitary-probe",
+      "--",
+      "true",
+    ]);
+    const started = inTaskGroup("795ec4ec", "pnpm test", "/bin/sh", ["-c", "pnpm test"]);
+    expect(started?.args).not.toContain("--property=OOMPolicy=continue");
+    expect(started?.args.slice(-4)).toEqual(["--", "/bin/sh", "-c", "pnpm test"]);
   });
 });
 

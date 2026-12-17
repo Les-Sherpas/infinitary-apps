@@ -97,6 +97,7 @@ describe("asTaskProgram", () => {
           "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/infinitary.slice/infinitary-crew.slice",
         systemdRun,
         runtimeDir: "/run/user/1000",
+        oomPolicy: true,
         ...crewCeiling(16 * 1024 ** 3),
       });
       return systemdRun;

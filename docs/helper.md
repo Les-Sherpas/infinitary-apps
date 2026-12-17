@@ -812,10 +812,10 @@ A Mac and Windows have no such killer, and start the same programs unchanged.
 On Linux where the person's own systemd runs and hands them the memory controller (`cgroup.subtree_control` of `user@<uid>.service` lists `memory`), each program the app starts for a task also starts in a group of its own: `systemd-run --user --scope` puts it in a scope for that program, inside its task's slice, inside one crew slice (#480; `crewGroups.ts`, `src/core/crewGroups.ts`).
 
 ```
-infinitary.slice
+infinitary.slice                          CPUWeight=20
 └ infinitary-crew.slice                   CPUWeight=20, MemoryHigh, MemoryMax, MemorySwapMax
   └ infinitary-crew-<task>.slice          one per task
-    └ infinitary-task-<task>-<n>.scope    one per program, OOMPolicy=continue
+    └ infinitary-task-<task>-<n>.scope    one per program, OOMPolicy=continue from systemd 253
 ```
 
 - **Which programs.**
@@ -823,10 +823,13 @@ infinitary.slice
   The app's own processes, the first mate's model client, git, installs and sign-in checks stay in the app's group.
   `systemd-run` makes the scope, moves itself into it and execs the program, so the program keeps its process number, signals, output and exit status.
 - **Processor.**
-  The crew slice runs at `CPUWeight=20` against the default 100 of the app and the person's other programs, Linux's counterpart of the Mac's below-the-UI clamp.
+  `infinitary.slice` runs at `CPUWeight=20` against the default 100 of its siblings, the app's own service and the desktop's session, Linux's counterpart of the Mac's below-the-UI clamp.
+  A weight divides processor time only among siblings, so it sits on `infinitary.slice`, whose one child is the crew slice, which carries the same weight.
 - **Memory ceiling.**
   The crew slice holds every task's programs together under one ceiling: the computer's memory, or a lower limit set above the person's systemd such as a container's, less a reserve for the app and the desktop.
-  The reserve is the largest of 1.5 GiB, a fifth of memory, and the app's own measured peak with 1 GiB beside it (`crewCeiling`); the app reads its peak again every minute and lowers the ceiling when the reserve grows by 64 MiB or more, and never raises it while it runs.
+  The reserve is the largest of 1.5 GiB, a fifth of memory, and the most anonymous memory the app's own group has held (`anon` in its `memory.stat`) with 1 GiB beside it, that last never past half of memory (`crewCeiling`).
+  Page cache from git and file reads in the app's group is left out: the kernel reclaims it, so it would lower the ceiling for nothing, and the half keeps a growing app from bringing the ceiling down far enough to stop every task program.
+  The app reads its memory again every minute and lowers the ceiling when the reserve grows by 64 MiB or more, and never raises it while it runs.
   `MemoryHigh` is 90% of the ceiling, where the kernel slows the crew's programs by reclaiming their memory rather than stopping one; `MemoryMax` is the ceiling, where the kernel stops one inside the crew only once holding fails; `MemorySwapMax` is an eighth of the ceiling, so a runaway cannot fill swap and stall the computer for minutes first.
   The heavy-run line never admits past the ceiling ([heavy-runs.md](heavy-runs.md), "Asking and running").
 - **Telling the crewmate.**
@@ -838,6 +841,7 @@ infinitary.slice
   Where it runs (Ubuntu's `systemd-oomd` package watches each user's systemd), a stop under memory pressure falls on a task program's scope, under the crew slice, rather than on the app's own service.
 - **Where it does not apply.**
   Without a user systemd (a container, WSL without systemd, a login with no user manager), without memory delegated to it, without `systemd-run`, or when systemd refuses the crew slice or a test scope at startup, every program starts as above with only its higher score, and the app logs which step was missing (`[crew-groups] off: <why>`).
+  A systemd before 253 (Ubuntu 22.04's 249, Debian 12's 252) refuses `OOMPolicy` on a scope, so there the scopes start without it; that systemd already leaves a scope's other programs running after the kernel stops one.
   A launch before that startup check finishes starts the same way.
   A journey's isolated resources skip the groups, so no journey touches a real systemd.
 

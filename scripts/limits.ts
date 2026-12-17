@@ -1425,6 +1425,11 @@ export const BASELINE: Record<string, Record<string, string>> = {
     SHAPE_MIN: "a shorter run reads as written unless a label is near or a known format names it",
     LABELLED_MIN: "a shorter run after a key's label reads as written unless a known format names it",
   },
+  // Half is a judgment: enough that a growing app never takes the crew's ceiling to nothing, so the
+  // kernel holds task programs rather than stopping them all (#480's "stop one only if holding fails").
+  "src/core/crewGroups.ts": {
+    APP_RESERVE_MAX_SHARE: "an app past half of memory still leaves the crew half; if memory then runs out, the kernel stops a task program first, at its higher score",
+  },
   "src/core/forge/projects.ts": {
     MAX_LISTED: "first 8 shown, hidden matches uncounted; a fuller name narrows it",
   },

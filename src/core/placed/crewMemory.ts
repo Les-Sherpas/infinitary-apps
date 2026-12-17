@@ -99,7 +99,9 @@ type TaskLook = { kills: number; stalled: number; memory: number };
 type Kept = CrewMemoryEvent & { at: number };
 
 export class CrewMemory {
-  private readonly tasks = new Map<string, TaskLook>();
+  /** Each task slice's last look, by its folder name, whether or not its task is known yet. */
+  private readonly slices = new Map<string, TaskLook>();
+  private looked = false;
   private readonly programs = new Map<string, { kills: number; memory: number }>();
   private crewHigh: number | undefined;
   private readonly heldUntil = new Map<string, number>();
@@ -187,18 +189,23 @@ export class CrewMemory {
     const crewHeld = this.crewHigh !== undefined && high > this.crewHigh;
     this.crewHigh = high;
     for (const name of this.files.folders(groups.crewFolder)) {
-      const owner = ownerOfSlice(name, this.owners);
-      if (owner === undefined) continue;
+      if (!name.endsWith(".slice")) continue;
       const folder = join(groups.crewFolder, name);
       const look: TaskLook = {
         kills: memoryEvent(read(join(folder, "memory.events")), "oom_kill"),
         stalled: stalledUs(read(join(folder, "memory.pressure"))),
         memory: wholeNumber(read(join(folder, "memory.current"))),
       };
-      const before = this.tasks.get(owner);
-      this.tasks.set(owner, look);
-      // A slice first seen after this watch began counts every stop it holds.
-      const kills = look.kills - (before?.kills ?? 0);
+      const before = this.slices.get(name);
+      this.slices.set(name, look);
+      // The person's systemd keeps an emptied task slice and its counts until
+      // they log out, so every slice is read from the first look on, its task
+      // known or not: what one held when this watch began, such as stops
+      // before the app restarted, is never news. A slice first seen later
+      // counts every stop it holds.
+      const owner = ownerOfSlice(name, this.owners);
+      if (owner === undefined) continue;
+      const kills = look.kills - (before?.kills ?? (this.looked ? 0 : look.kills));
       const own = launched.filter((program) => program.owner === owner);
       if (kills > 0) {
         const named =
@@ -241,6 +248,7 @@ export class CrewMemory {
         this.heldUntil.set(owner, now);
       }
     }
+    this.looked = true;
     // A program whose scope is gone has had its look; one that never had a
     // scope to read is forgotten once a look has passed since its start.
     const ended: { program: CrewProgram; memory: number }[] = [];
