@@ -175,7 +175,7 @@ A server you added earlier at such an address stays listed, held, until you remo
 The same limit applies to a sign-in page on that computer.
 
 Your organization can also allow only some MCP servers and block some of their tools.
-This covers Notion, Linear, Atlassian, Slack and Google too, which connect through MCP servers.
+This covers Notion, Linear, Atlassian, Slack, X and Google too, which connect through MCP servers.
 A server it does not allow cannot be added, and one you added earlier shows **Blocked by your organization** and does not start, keeping its keys and sign-in, until you remove it or your organization allows it.
 A blocked tool stays listed among its server's actions, marked **Blocked by your organization**, and the crew cannot call it.
 **Settings**, **General** then lists **MCP servers allowed** and **MCP tools blocked** under **Set by your organization**.
@@ -215,6 +215,33 @@ Searching and reading read, sending or scheduling a message and sharing a file s
 When Slack asks Infinitary to slow down, that action waits as long as Slack says before it runs again.
 To connect a second workspace, press **Slack** again and give its row another name.
 Your first mate can offer Slack on a card too: its **Open Integrations** opens this setup, and nothing starts until you press **Connect**.
+
+#### X
+
+**X**, beside **Slack**, connects X through an X app you make on X's developer console, since X lets an app like Infinitary in no other way.
+X charges each call to that developer account's pay-per-use credits, at X's own prices.
+
+1. Press **X**, which opens **Connect X through an app of your own**.
+2. Press **Open X's developer console**, sign in, and create an app used only for Infinitary, in the **Pay-per-use** package and the **Production** environment.
+3. In the app's sign-in settings, choose **Native App**, give it **Read and write** access, and set its callback address to `http://localhost:47613/callback`; **Copy** copies it.
+4. Buy credits on the console. X charges, for example, $0.005 to read a post, $0.015 to post and $0.20 to post with a link.
+5. Copy the app's **OAuth 2.0 Client ID** into the setup. A Native App has no Client Secret; enter one only for a confidential app.
+6. Press **Connect**, sign in to X in your browser with the account to connect, and press **Authorize app**.
+
+The X row shows the account's @handle.
+Your first mate and crew reach only these X actions: searching posts, reading a post, your mentions, and a person and their posts, which read; and posting and replying, which send.
+X's other tools stay off, direct messages among them: X encrypts them end to end, so your first mate could not read or send them.
+**Allow for this task** and **Always allow here** on a reply cover replies to that one post, and on a new post or an edit only that exact post.
+X lets you reply only to a post that mentions or quotes you.
+An account that posts without your click needs X's **Automated** label.
+X forbids training a foundation model on its posts; what your AI provider trains on is decided by that provider's own terms.
+The setup says these rules and X's prices before **Connect**.
+When your credits run out, the X row says so with **Open X's developer console**, and X's actions do nothing until you buy more.
+When X asks Infinitary to slow down, that action waits as long as X says before it runs again.
+What your first mate and crew read from X stays in their saved conversations for 30 days; the **Delete X content** row under **Data**, shown while an X row is there, deletes it sooner and leaves Google content alone, and removing an X row deletes it too.
+To connect another X account, press **X** again, keep **The app X uses** picked, and give its row another name.
+Removing an X row forgets its sign-in; X keeps your app's access until you remove it in X's connected apps, which the tab offers to open.
+Your first mate can offer X on a card too: its **Open Integrations** opens this setup, and nothing starts until you press **Connect**.
 
 #### A server that needs an app of your own
 

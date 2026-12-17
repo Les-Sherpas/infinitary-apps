@@ -78,7 +78,7 @@ export function startHomeIntegrations(options: {
   /** The crew, built after the integrations and read only once an ask comes. */
   crew: () => IntegrationsCrew;
   /** The delete of words from outside, built after the integrations (`IntegrationsServiceOptions.deleteOutside`). */
-  deleteOutside: () => Promise<unknown>;
+  deleteOutside: (label: string) => Promise<unknown>;
   /** This computer's administrator policy (docs/managed-policy.md): MCP servers run here, on the home. */
   policy: {
     home: Pick<ManagedPolicyOwner, "current" | "subscribe">;
@@ -110,6 +110,7 @@ export function startHomeIntegrations(options: {
   // a sign-in made with Infinitary's retired client cannot renew.
   const google = googleSetup({ packaged: host.app.packaged });
   const slackReach = host.app.packaged ? undefined : settingFrom(process.env, "SLACK_URL")?.trim();
+  const xReach = host.app.packaged ? undefined : settingFrom(process.env, "X_URL")?.trim();
   // A binding's own change reaches the service once it exists.
   let integrationsChanged: () => void = () => {};
   const outsideReads = new OutsideReads(paths.integrationsDir);
@@ -165,6 +166,7 @@ export function startHomeIntegrations(options: {
     mcpPolicy,
     // An unpackaged run may name a stand-in Slack, reached in Slack's place.
     ...(slackReach ? { slackReach } : {}),
+    ...(xReach ? { xReach } : {}),
   });
   options.policy.home.subscribe(() => {
     void mcpBinding.policyChanged();
@@ -260,7 +262,7 @@ export function startHomeIntegrations(options: {
       is: (taskId) => tasks.get(taskId)?.shape?.unsafe_data_reader === true,
       holds: (taskId, what) => tasks.delivery.markReaderHolds(taskId, what),
     },
-    deleteOutside: () => options.deleteOutside(),
+    deleteOutside: (label) => options.deleteOutside(label),
     // A decision model may place a call inside a job the captain allowed (INF-7339 piece 6).
     jobs: {
       models: () => options.decisions(),

@@ -2388,6 +2388,28 @@ integrationsSlackSetupStepConnect
 integrationsSlackSetupStepCopy		
 integrationsSlackSetupStepPage		
 integrationsSlackSetupTitle		
+integrationsXOfferBody	name	
+integrationsXOfferOpen		
+integrationsXOpenConnectedApps		
+integrationsXOutOfCredits		
+integrationsXRemoved		
+integrationsXSetupAnotherApp		
+integrationsXSetupClientId		
+integrationsXSetupClientSecret		
+integrationsXSetupLead		
+integrationsXSetupOpenPage		
+integrationsXSetupReuse	name	
+integrationsXSetupRules		
+integrationsXSetupSecretHint		
+integrationsXSetupStays		
+integrationsXSetupStepApp		
+integrationsXSetupStepConnect		
+integrationsXSetupStepCopy		
+integrationsXSetupStepCredits		
+integrationsXSetupStepPage		
+integrationsXSetupTitle		
+integrationsXSetupTraining		
+integrationsXSetupWhichApp		
 keptChecks		
 keptChecksFailed		
 keptConflict		
@@ -5861,6 +5883,7 @@ settingsOutsideDataDelete	what
 settingsOutsideDataDeleteButton		
 settingsOutsideDataDescription	computer,days,what	
 settingsOutsideDataGoogleContent		
+settingsOutsideDataXContent		
 settingsPanelsAppOnlyHides		
 settingsPanelsBottom		
 settingsPanelsCollapsed		
