@@ -216,6 +216,7 @@ A volume's first folder that vanishes, moves or stops answering has its volume's
 On a Mac, the floor pause below reads through the same reader, and a scan and a warning reading at the same moment share one reading.
 A volume is filling when both the five-minute and one-minute rates would fill it within two hours and at least 1 GiB disappeared in five minutes.
 A volume under 20 GiB is low even when it is steady.
+A development or end-to-end run can stand in every volume's free space with `INFINITARY_DISK_FREE_GIB`, which every journey sets to 200 (`docs/e2e-contracts.md`); a packaged build always reads its disks.
 A missing reading is unknown, not clear.
 Rate and diagnosis history follow the mounted filesystem when a different work folder supplies its reading; an undelivered warning keeps its original cleanup location.
 While filling or low and falling, the computer compares open regular files every 30 seconds and uses the same process owners as the memory reading.

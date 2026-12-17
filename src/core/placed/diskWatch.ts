@@ -16,6 +16,8 @@ export type DiskWatchOptions = {
   discovery?: DiskDiscovery | undefined;
   tasks: () => readonly DiskTaskFolders[];
   pauses?: DiskPauses;
+  /** A development run's stand-in free space for every volume (`StandIns.diskFreeBytes`). */
+  freeBytes?: number | undefined;
 };
 
 /** One computer's disk history; volume identities are scoped to this sampler lifetime. */
@@ -40,8 +42,19 @@ export class DiskWatch {
     this.reader = new DiskVolumeReader(options.discovery);
   }
 
-  space(tasks: readonly DiskTaskFolders[]): Promise<VolumeRead> {
-    return this.reader.read(diskPaths(this.options.roots, tasks));
+  async space(tasks: readonly DiskTaskFolders[]): Promise<VolumeRead> {
+    const read = await this.reader.read(diskPaths(this.options.roots, tasks));
+    const freeBytes = this.options.freeBytes;
+    if (freeBytes === undefined) return read;
+    // A reading never has more free than total space, as the probe refuses one that does.
+    return {
+      ...read,
+      volumes: read.volumes.map((volume) => ({
+        ...volume,
+        freeBytes,
+        totalBytes: Math.max(volume.totalBytes, freeBytes),
+      })),
+    };
   }
 
   acknowledge({ through, volumes, pauses }: DiskReceipt): void {
