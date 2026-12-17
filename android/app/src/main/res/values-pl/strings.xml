@@ -7834,7 +7834,11 @@
     <string name="settingsSubscriptionsMenuUseResets">Używaj zapisanych resetów samodzielnie</string>
     <string name="settingsSubscriptionsMenuUseResetsDetail">Tylko gdy praca czeka, a żadne konto nie ma miejsca</string>
     <string name="settingsSubscriptionsModelCheckBusy">Nie sprawdzono: to konto jest zajęte. Sprawdzi ponownie samo, później.</string>
+    <string name="settingsSubscriptionsModelCheckCannotRun">To konto oferuje też modele, których Infinitary nie potrafi jeszcze uruchomić: %1$s.</string>
+    <string name="settingsSubscriptionsModelCheckCatalog">Lista modeli, które Infinitary potrafi uruchomić, pochodzi z %1$s.</string>
+    <string name="settingsSubscriptionsModelCheckChatGpt">To konto oferuje też modele, które nigdy nie działają z kontem ChatGPT: %1$s.</string>
     <string name="settingsSubscriptionsModelCheckDone">Sprawdzono przed chwilą</string>
+    <string name="settingsSubscriptionsModelCheckDoneAsked">Sprawdzono przed chwilą jako Codex %1$s</string>
     <string name="settingsSubscriptionsModelCheckFailed">Sprawdzanie się nie powiodło. Ponowi się samo, później.</string>
     <string name="settingsSubscriptionsModelCheckMissing">Nie sprawdzono: %1$s nie jest zainstalowany na tym komputerze.</string>
     <string name="settingsSubscriptionsModelCheckNone">Dla tego konta nie ma nic do sprawdzenia.</string>

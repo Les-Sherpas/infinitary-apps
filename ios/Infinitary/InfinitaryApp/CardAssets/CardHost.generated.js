@@ -198418,6 +198418,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `このアカウントは、Infinitary がまだ実行できないモデルも提供しています: ${models}。`;
       case "ko":
         return `이 계정은 Infinitary가 아직 실행할 수 없는 모델도 제공합니다: ${models}.`;
+      case "pl":
+        return `To konto oferuje też modele, których Infinitary nie potrafi jeszcze uruchomić: ${models}.`;
       case "pt-BR":
         return `Esta conta também oferece modelos que o Infinitary ainda não pode usar: ${models}.`;
       case "ru":
@@ -198450,6 +198452,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `Infinitary が実行できるモデルの一覧は ${date2} 時点のものです。`;
       case "ko":
         return `Infinitary가 실행할 수 있는 모델 목록은 ${date2} 기준입니다.`;
+      case "pl":
+        return `Lista modeli, które Infinitary potrafi uruchomić, pochodzi z ${date2}.`;
       case "pt-BR":
         return `A lista de modelos que o Infinitary pode usar é de ${date2}.`;
       case "ru":
@@ -198482,6 +198486,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `このアカウントは、ChatGPT アカウントでは実行できないモデルも提供しています: ${models}。`;
       case "ko":
         return `이 계정은 ChatGPT 계정으로는 실행되지 않는 모델도 제공합니다: ${models}.`;
+      case "pl":
+        return `To konto oferuje też modele, które nigdy nie działają z kontem ChatGPT: ${models}.`;
       case "pt-BR":
         return `Esta conta também oferece modelos que nunca funcionam com uma conta do ChatGPT: ${models}.`;
       case "ru":
@@ -198547,6 +198553,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `たった今 Codex ${version2} として確認しました`;
       case "ko":
         return `방금 Codex ${version2}(으)로 확인함`;
+      case "pl":
+        return `Sprawdzono przed chwilą jako Codex ${version2}`;
       case "pt-BR":
         return `Verificado agora mesmo como Codex ${version2}`;
       case "ru":
