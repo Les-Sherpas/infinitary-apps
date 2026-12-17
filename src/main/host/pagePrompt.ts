@@ -35,6 +35,7 @@ export async function givePagePrompt(send: PromptSend): Promise<void> {
 
 /** In the protocol's world: raise Chromium's own prompt for the page. */
 function promptWorldScript(event: string): string {
+  // i18n-exempt: script source the page runs, never read by a person.
   return `(() => {
   const own = window.prompt;
   const apply = Reflect.apply;
@@ -55,6 +56,7 @@ function promptWorldScript(event: string): string {
  * or answer is empty.
  */
 function pagePromptScript(event: string): string {
+  // i18n-exempt: script source the page runs, never read by a person.
   return `(() => {
   const apply = Reflect.apply;
   const create = Document.prototype.createElement;
