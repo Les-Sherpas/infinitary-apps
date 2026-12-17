@@ -30,7 +30,12 @@ import type {
 // Keep reader failure recoverable at attachment points. Opening uses the SQL
 // process startup allowance; answering gets the same bounded wait before
 // optional placement charges are dropped and task searches report the failure.
-export const RECORD_READER_TIMEOUTS = { openMs: 10_000, answerMs: 10_000 };
+// The process goes after a minute with nothing to read, since most of its
+// memory is the code it loads and a process at rest held 40 to 55 MB; the
+// next read waits for a new one to open. A minute outlasts the gaps inside a
+// burst of reads (a filter typed, a turn's commands) and is shorter than the
+// five minutes between allowance readings.
+export const RECORD_READER_TIMEOUTS = { openMs: 10_000, answerMs: 10_000, idleMs: 60_000 };
 
 type Pending = {
   timer?: ReturnType<typeof setTimeout>;
@@ -39,7 +44,11 @@ type Pending = {
   reject: (error: Error) => void;
 };
 
-/** One read-only process, shared by concurrent starts and the agents' and window's searches; never a synchronous fallback. */
+/**
+ * One read-only process, shared by concurrent starts and the agents' and
+ * window's searches; never a synchronous fallback. It starts on the first
+ * read and goes once it has had nothing to answer for `idleMs`.
+ */
 export class RecordReader {
   private child: HostChildProcess | undefined;
   private ready = false;
@@ -49,6 +58,7 @@ export class RecordReader {
   private readonly queued: number[] = [];
   private scheduled: ReturnType<typeof setImmediate> | undefined;
   private opening: ReturnType<typeof setTimeout> | undefined;
+  private idle: ReturnType<typeof setTimeout> | undefined;
 
   constructor(
     private readonly spawner: HostChildSpawner | undefined,
@@ -134,6 +144,7 @@ export class RecordReader {
   }
 
   private fail(error: Error): void {
+    this.stopIdle();
     if (this.scheduled) clearImmediate(this.scheduled);
     this.scheduled = undefined;
     if (this.opening) clearTimeout(this.opening);
@@ -154,6 +165,7 @@ export class RecordReader {
     const spawner = this.spawner;
     if (this.disposed || !spawner)
       return Promise.reject(new Error("the record reader is unavailable"));
+    this.stopIdle();
     return new Promise((resolve, reject) => {
       const id = this.nextId++;
       this.pending.set(id, { request, resolve, reject });
@@ -181,6 +193,7 @@ export class RecordReader {
             this.pending.delete(message.id);
             if (message.type === "answer") pending?.resolve(message.answer);
             else pending?.reject(new Error(message.message));
+            if (!this.pending.size) this.startIdle();
           });
           child.onExit(() => {
             if (this.child === child) this.fail(new Error("the record reader stopped"));
@@ -197,6 +210,26 @@ export class RecordReader {
         this.fail(error instanceof Error ? error : new Error(String(error)));
       }
     });
+  }
+
+  private stopIdle(): void {
+    if (this.idle) clearTimeout(this.idle);
+    this.idle = undefined;
+  }
+
+  private startIdle(): void {
+    this.stopIdle();
+    this.idle = setTimeout(() => {
+      this.idle = undefined;
+      const child = this.child;
+      if (!child || this.pending.size) return;
+      // Detached first, so its exit is a let-go rather than a failure.
+      this.child = undefined;
+      this.ready = false;
+      child.kill();
+    }, this.timeouts.idleMs);
+    // A headless host's idle reader never keeps it running.
+    this.idle.unref?.();
   }
 
   private schedule(): void {

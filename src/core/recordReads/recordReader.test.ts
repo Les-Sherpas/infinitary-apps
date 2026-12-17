@@ -184,3 +184,62 @@ describe("record reader failure boundaries", () => {
     },
   );
 });
+
+// INF-14715's plan, part record-reads-lighter: the always-on record process
+// held about 55 MB at rest, so it goes when idle and starts on the next read.
+describe("the record reader's process at rest", () => {
+  it("lets its process go after the idle spell, keeps it while reads come, and starts one on the next read", async () => {
+    vi.useFakeTimers();
+    const peers: Peer[] = [];
+    const reader = new RecordReader(
+      {
+        spawn: () => {
+          const peer = new Peer();
+          peers.push(peer);
+          return peer;
+        },
+      },
+      "record.sqlite",
+    );
+    const answer = async (peer: Peer) => {
+      await vi.advanceTimersByTimeAsync(0);
+      const batch = peer.sent.findLast((message) => message.type === "batch");
+      if (batch?.type !== "batch") throw new Error("the reader sent no batch");
+      for (const read of batch.reads)
+        peer.emit({ type: "answer", id: read.id, answer: { nextRowid: null } });
+    };
+    try {
+      const first = reader.warmTable("tasks", 0, 100);
+      const [peer] = peers;
+      if (!peer) throw new Error("the first read started no process");
+      peer.emit({ type: "ready" });
+      await answer(peer);
+      expect(await first).toBeNull();
+
+      // A read just inside the spell keeps the same process and starts the spell again.
+      await vi.advanceTimersByTimeAsync(RECORD_READER_TIMEOUTS.idleMs - 1);
+      const second = reader.warmTable("tasks", 0, 100);
+      await answer(peer);
+      expect(await second).toBeNull();
+      await vi.advanceTimersByTimeAsync(RECORD_READER_TIMEOUTS.idleMs - 1);
+      expect(peer.kill).not.toHaveBeenCalled();
+      expect(peers).toHaveLength(1);
+
+      await vi.advanceTimersByTimeAsync(1);
+      expect(peer.kill).toHaveBeenCalledTimes(1);
+      expect(reader.available).toBe(true);
+
+      const third = reader.warmTable("tasks", 0, 100);
+      const next = peers[1];
+      if (!next) throw new Error("the read after the idle spell started no process");
+      expect(next.sent[0]).toEqual({ type: "open", path: "record.sqlite" });
+      next.emit({ type: "ready" });
+      await answer(next);
+      expect(await third).toBeNull();
+      expect(peers).toHaveLength(2);
+    } finally {
+      await reader.dispose();
+    }
+    expect(vi.getTimerCount()).toBe(0);
+  });
+});

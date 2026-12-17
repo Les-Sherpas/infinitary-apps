@@ -376,6 +376,7 @@ The process returns only per-reading window charges; task history never crosses 
 A later batch reads committed usage and routes again, with no timed cache, and the local scoring policy uses the same readings that produced its charges.
 Quota observations and price learning run in that process too, while `SettingsStore` remains the one writer of learned prices.
 Callers replay their current snapshots to seed a restarted reader; an equal replay in a running reader never repeats learning's usage queries.
+Each answer also carries what learning compares the next reading with, each account's last reading and each allowance window's cycle since its start (`PlacedLearning`), and the caller hands it to the next request, which a fresh reader takes up before its first reading, since the reader lets its process go between readings five minutes apart and a fresh one would otherwise start every cycle again and learn no price; a running reader keeps its own.
 Task starts, Automatic placement and moves share one ordered preparation, decision and commitment chain, so each new placement sees its predecessor’s committed charge.
 A review whose task row follows routing is created within that chain, including an independent repair assessment.
 Computer facts and session reopening stay outside that chain.

@@ -15,6 +15,7 @@ export class RecordReadEngine {
   private readonly observations = new Map<string, string>();
   private readonly usage: UsageStore;
   private readonly costLimits: CostLimitStore;
+  private tookUp = false;
 
   constructor(private readonly db: AppDatabase) {
     registerTaskSearch(db);
@@ -34,6 +35,10 @@ export class RecordReadEngine {
         for (const { request } of reads) {
           if (request.kind !== "placed") continue;
           this.prices = { ...request.input.prices, ...this.prices };
+          // Only a fresh reader takes up the caller's copy: a running one is
+          // ahead of any request already on its way.
+          if (!this.tookUp && request.input.learning) this.scores.takeUp(request.input.learning);
+          this.tookUp = true;
           for (const observation of request.input.observations) {
             // Callers replay current readings so a restarted reader can seed itself.
             // Equal replays must not repeat learning's usage queries per start.
@@ -78,6 +83,7 @@ export class RecordReadEngine {
             ? this.scores.preparedCharges(request.input.rows, data, request.input.source)
             : { work: [], samples: [], charges: {} },
           prices: this.prices,
+          learning: this.scores.learned(),
         };
       case "usageSummary":
         return this.usage.summary(request.input.query, {
