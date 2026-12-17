@@ -244,6 +244,29 @@ describe("the crew's memory watch", () => {
     ]);
   });
 
+  it("tells no earlier stop when the task's client started before the watch's first look", async () => {
+    const client: CrewProgram = {
+      owner: "fxfirst",
+      program: "Claude Code",
+      unit: "infinitary-task-fxfirst-4b5c6d7e",
+      started: 1_000_000,
+    };
+    const { memory, files, clock, kept } = watch([client]);
+    const task = `${CREW}/infinitary-crew-fxfirst.slice`;
+    const scope = `${task}/infinitary-task-fxfirst-4b5c6d7e.scope`;
+    // The slice counts one stop from before the restart; the client is new.
+    files.set(`${CREW}/memory.events`, events(0));
+    files.set(`${task}/memory.events`, events(0, 1));
+    files.set(`${task}/memory.pressure`, pressure("0.00", 0));
+    files.set(`${task}/memory.current`, "312475648\n");
+    files.set(`${scope}/memory.events`, events(0));
+    files.set(`${scope}/memory.current`, "312475648\n");
+    await memory.look();
+    clock.now += 5_000;
+    await memory.look();
+    expect(kept).toEqual([]);
+  });
+
   it("reads the units systemd-oomd stopped from the person's journal", () => {
     // `journalctl --user --output=json MESSAGE_ID=…` from the VM, fields trimmed.
     const journal = [
