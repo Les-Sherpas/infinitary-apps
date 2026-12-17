@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "quiet-voice-calls",
+      "kind": "improvement",
+      "area": "firstmate",
+      "title": "Alpha only: a call stops paying for silence",
+      "body": "In alpha builds, when nobody on a call has spoken for 30 seconds, the voice model's session closes, and it opens again as soon as you speak or your first mate has an answer, with the conversation carried over. The call itself stays on. Voices billed for open time or silent audio, such as Grok Voice and Gemini, cost nothing while you think. Stable releases do not have calls yet.",
+      "noPicture": "The call looks the same; only the voice model's session behind it closes and reopens.",
+      "noDocsSite": "Calls and Live voice are in alpha builds only; the docs site covers them once they are public.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

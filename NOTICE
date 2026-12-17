@@ -27,6 +27,12 @@ program the app runs; it is not linked into Infinitary. The binaries are
 shipped as that release built them, less the Git Credential Manager and
 git-lfs programs it also carries.
 
+This product bundles the Silero VAD speech detector model
+(https://github.com/snakers4/silero-vad, silero_vad.onnx from release v5.1.2,
+commit 6478567951ae5c9979ad7b234185b5515f4be7a1), Copyright (c) 2020-present
+Silero Team, licensed under the MIT License. Its license text ships beside the
+model under Contents/Resources/silero-vad/LICENSE.
+
 This product includes dugite (https://github.com/desktop/dugite),
 Copyright (c) 2016 GitHub and contributors, licensed under the MIT License.
 

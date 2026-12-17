@@ -180,7 +180,7 @@ The session factory is the seam a session placed on another computer opens throu
 | Agent runtime | `@earendil-works/pi-coding-agent` + `@earendil-works/pi-ai`, pinned minor, in-process in main |
 | IPC | contextBridge + typed channel map, zod 4 validated both directions |
 | DB | better-sqlite3 (WAL) |
-| Voice | `@huggingface/transformers` 4.x, whisper-large-v3-turbo (pinned HF revision) on WebGPU: `onnxruntime-node` in the voice helper process, onnxruntime-web in a window worker on an Intel Mac |
+| Voice | `@huggingface/transformers` 4.x, whisper-large-v3-turbo (pinned HF revision) on WebGPU: `onnxruntime-node` in the voice helper process, onnxruntime-web in a window worker on an Intel Mac; a call's speech detector, Silero VAD, on `onnxruntime-node` in the main process (`docs/live-voice.md`, "A quiet call") |
 | Quota | in-process first-party usage fetches with Infinitary-managed keys + routing engine |
 | Packaging | electron-builder ≥ 26.8.2, macOS universal, and Linux x64 packages (`docs/linux-packages.md`) |
 | Tailscale | Small Go helper (`tailscale-helper/`) on Tailscale's `tsnet` library (BSD-3-Clause, pinned `tailscale.com v1.106.4`), shipped outside `app.asar` beside bundled git with `ts_omit_logtail` |
@@ -412,6 +412,8 @@ Persistence:
   So the model's graphics work never runs on the GPU process's main thread, which composites and presents every window frame, and its memory stays out of the window and the GPU process.
   The window hands each prepared recording to the main process (`inf:voice:transcribe`), which passes it to the helper in a message; audio is only ever in memory (D-13), and the helper reads the weights from `userData/models/`, refuses the network, and writes nothing.
   Where the helper cannot run, the recognizer stays in a network-isolated renderer Web Worker on onnxruntime-web, single-threaded (WebGPU does the work); `inf:voice:recognizer` tells the window which.
+- **A call's speech detector** runs on the CPU in the main process, beside the core that holds the call (`src/core/call/speechDetector.ts`): Silero VAD is a 2 MB model that reads a 32 ms window in under a millisecond, uses no graphics card and loads no other weights, so it needs no process of its own.
+  Where `onnxruntime-node` cannot load, as on an Intel Mac, a call keeps its session open.
 - **Where speech runs** (Linux plan piece 4, FI3-1432): the main process decides once per run, at startup, from what the computer can do, never from which system it is (`recognizerPlaceFor` in `src/shared/voiceRecognizer.ts`).
   It first asks whether the computer has a graphics card its speech library can run on (`src/main/voice/graphicsCard.ts`).
   Every Mac has one (Metal); Linux reads the kernel's render nodes (`/sys/class/drm/renderD*`) and counts Intel's, AMD's and NVIDIA's drivers (`i915`, `xe`, `amdgpu`, `nvidia`, `nouveau`), never a virtual device or a processor standing in for a card.
@@ -441,7 +443,7 @@ Persistence:
   Off passes the key through, blocks capture and main-process media permission checks (read late), suppresses voice notices, and discards capture/pending transcription.
   The model and macOS permission remain; an in-flight download may finish.
 - **Build gotchas** (verified): vendor ORT's asyncify wasm/mjs locally; never inline the capture worklet, which the renderer build's no-inlining rule covers (§4); CSP allowances as in §4.
-  The voice helper's `onnxruntime-node` is a runtime dependency kept outside the archive (`asarUnpack`), one Apple silicon copy in both universal slices (`x64ArchFiles`), with its install script off; the main build stands a refusing stub in for transformers.js's image library (`src/main/voice/noSharp.ts`).
+  The `onnxruntime-node` the voice helper and a call's speech detector load is a runtime dependency kept outside the archive (`asarUnpack`), one Apple silicon copy in both universal slices (`x64ArchFiles`), with its install script off; the main build stands a refusing stub in for transformers.js's image library (`src/main/voice/noSharp.ts`).
 
 ## 9. Machines and other devices (decision D-11, amended 2026-10-03)
 
