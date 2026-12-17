@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "refused-merge-card-story-fixture",
+      "reason": "Test-only: the refused saved-story merge card test now saves its story revision, published and confirmed on its pull request, since the merge card reads its version from the story's readiness."
+    }
+  ]
+}

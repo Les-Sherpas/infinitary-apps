@@ -41,7 +41,7 @@ import {
 } from "../../../tests/helpers/crewHarness";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
-import { presentationCardBody } from "../forge";
+import { presentationCardBody, presentationContentHash, presentationMarkdown } from "../forge";
 import { EMIT_CARD_TOOL } from "../pi/cardTool";
 import { keepValidationEvidence, readKeptValidationEvidence } from "../pi/validationEvidence";
 import type { CrewMachines } from "../placed/crewMachines";
@@ -963,19 +963,55 @@ describe("a refused saved-story merge card", () => {
       // An earlier card's independent copy must survive this later refusal.
       const earlier = `${taskId}-${"c".repeat(32)}.mp4`;
       writeFileSync(join(dir, earlier), DEMO_RECORDING.bytes);
-      if (refusal !== "unpublished")
-        tasks.delivery.updateChangePresentation(taskId, () => ({
-          revisions: [],
-          receipts: [],
-          published: {
-            state: "confirmed",
-            revision: 1,
-            number: 1,
-            head: "5ca2d466ee21f9733827383f23df81f3874e0d10",
-            region: "story",
-            regionHash: createHash("sha256").update("story").digest("hex"),
+      if (refusal !== "unpublished") {
+        const head = "5ca2d466ee21f9733827383f23df81f3874e0d10";
+        const saved: ChangePresentation = {
+          version: 1,
+          taskId,
+          revision: 1,
+          destination: {
+            host: "github.com",
+            projectId: 1,
+            fullName: "octo/notes",
+            visibility: "private",
           },
+          title: "The story is ready",
+          base: head,
+          head,
+          why: ["The same story reaches everyone who reads the change."],
+          whatChanged: ["The change's story is shared as it was saved."],
+          before: ["Each reader saw another copy of the story."],
+          after: ["Every reader sees the saved story."],
+          views: [],
+          noPicture: "This shares a story, not a view.",
+          verification: ["The story test passed."],
+          risk: METER_RISK,
+          requiredActions: [],
+          unfinished: [],
+          projectText: "",
+          assets: [],
+          pictures: [],
+        };
+        // The merge card reads its version from the story's readiness, which
+        // needs the newest saved revision published and confirmed at that
+        // version (INF-14726).
+        const region = presentationMarkdown(saved, new Map(), "passed");
+        const published = {
+          state: "confirmed" as const,
+          revision: 1,
+          number: 1,
+          head,
+          region,
+          regionHash: createHash("sha256").update(region).digest("hex"),
+          contentHash: presentationContentHash(saved),
+        };
+        tasks.delivery.updateChangePresentation(taskId, () => ({
+          revisions: [saved],
+          receipts: [],
+          publication: published,
+          published,
         }));
+      }
       await expect(
         specs[0]?.onCard?.({
           title: "The story is ready",
