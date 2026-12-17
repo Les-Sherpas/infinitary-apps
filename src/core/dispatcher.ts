@@ -1091,9 +1091,8 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       return (await services.allowanceOpened?.()) ?? services.quota.latest() ?? null;
     },
 
-    "inf:models:check": async (accountId) => ({
-      outcome: (await services.checkModels?.(accountId)) ?? "none",
-    }),
+    "inf:models:check": async (accountId) =>
+      (await services.checkModels?.(accountId)) ?? { outcome: "none" },
 
     "inf:quota:models": () => services.quota.latestModels() ?? null,
 

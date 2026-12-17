@@ -9,6 +9,7 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { createOwnAccounts } from "../accounts/ownAccounts";
 import { servedLists, signInsReport } from "../computers/signInsReport";
 import { absentKeychain } from "../host";
+import { servedStartersFile } from "../models/servedStarters";
 import { PlacedAccounts } from "../placed/placedAccounts";
 import { startHomeQuota } from "../quota/homeQuota";
 import { openInMemoryDatabase } from "../storage/db";
@@ -67,6 +68,11 @@ async function computer(name: string, accountId: string, rail: "home" | "own") {
   writeFileSync(logPath, "");
   const own = createOwnAccounts({
     paths: { accountsDir },
+    servedStarters: {
+      store: () => servedStartersFile(join(dir, "served-starters.json")),
+      url: undefined,
+      starters: false,
+    },
     store: {
       packaged: false,
       claudeConfigDir: () => join(dir, "no-claude"),

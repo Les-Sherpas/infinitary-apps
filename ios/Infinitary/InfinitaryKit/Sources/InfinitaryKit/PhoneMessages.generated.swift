@@ -6779,7 +6779,11 @@ public enum PhoneMessages {
     public static func `settingsSubscriptionsMenuUseResets`() -> String { PhoneWords.format("settingsSubscriptionsMenuUseResets", []) }
     public static func `settingsSubscriptionsMenuUseResetsDetail`() -> String { PhoneWords.format("settingsSubscriptionsMenuUseResetsDetail", []) }
     public static func `settingsSubscriptionsModelCheckBusy`() -> String { PhoneWords.format("settingsSubscriptionsModelCheckBusy", []) }
+    public static func `settingsSubscriptionsModelCheckCannotRun`(`models`: String) -> String { PhoneWords.format("settingsSubscriptionsModelCheckCannotRun", [`models`]) }
+    public static func `settingsSubscriptionsModelCheckCatalog`(`date`: String) -> String { PhoneWords.format("settingsSubscriptionsModelCheckCatalog", [`date`]) }
+    public static func `settingsSubscriptionsModelCheckChatGpt`(`models`: String) -> String { PhoneWords.format("settingsSubscriptionsModelCheckChatGpt", [`models`]) }
     public static func `settingsSubscriptionsModelCheckDone`() -> String { PhoneWords.format("settingsSubscriptionsModelCheckDone", []) }
+    public static func `settingsSubscriptionsModelCheckDoneAsked`(`version`: String) -> String { PhoneWords.format("settingsSubscriptionsModelCheckDoneAsked", [`version`]) }
     public static func `settingsSubscriptionsModelCheckFailed`() -> String { PhoneWords.format("settingsSubscriptionsModelCheckFailed", []) }
     public static func `settingsSubscriptionsModelCheckMissing`(`provider`: String) -> String { PhoneWords.format("settingsSubscriptionsModelCheckMissing", [`provider`]) }
     public static func `settingsSubscriptionsModelCheckNone`() -> String { PhoneWords.format("settingsSubscriptionsModelCheckNone", []) }
@@ -14686,7 +14690,11 @@ extension PhoneWords {
         "settingsSubscriptionsMenuUseResets": [],
         "settingsSubscriptionsMenuUseResetsDetail": [],
         "settingsSubscriptionsModelCheckBusy": [],
+        "settingsSubscriptionsModelCheckCannotRun": ["models"],
+        "settingsSubscriptionsModelCheckCatalog": ["date"],
+        "settingsSubscriptionsModelCheckChatGpt": ["models"],
         "settingsSubscriptionsModelCheckDone": [],
+        "settingsSubscriptionsModelCheckDoneAsked": ["version"],
         "settingsSubscriptionsModelCheckFailed": [],
         "settingsSubscriptionsModelCheckMissing": ["provider"],
         "settingsSubscriptionsModelCheckNone": [],

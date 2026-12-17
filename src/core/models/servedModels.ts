@@ -24,7 +24,17 @@
 
 import { type CrewSpeed, SPEED_FRESH_MS } from "@shared/crewSpeed";
 
-export type ServedModel = { id: string; name?: string; speeds?: CrewSpeed[] };
+export type ServedModel = {
+  id: string;
+  name?: string;
+  speeds?: CrewSpeed[];
+  /**
+   * The provider's own picker leaves it out (a Codex row whose `visibility`
+   * is not `list`, such as an internal review model). It is still served and
+   * still filters, but a check never names it as a model the account offers.
+   */
+  hidden?: true;
+};
 
 export type CatalogReadFailure =
   | "timeout"
@@ -317,6 +327,7 @@ function dedupe(models: readonly ServedModel[]): ServedModel[] {
       id,
       ...(model.name?.trim() ? { name: cleanName(model.name) } : {}),
       ...(model.speeds ? { speeds: model.speeds } : {}),
+      ...(model.hidden ? { hidden: true as const } : {}),
     });
   }
   return out;

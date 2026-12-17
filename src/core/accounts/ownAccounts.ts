@@ -24,6 +24,11 @@ import {
   createAccountStore,
 } from "../models/accountStore";
 import { PlanWatch } from "../models/planWatch";
+import {
+  createServedStarters,
+  type ServedStartersReader,
+  type ServedStartersStore,
+} from "../models/servedStarters";
 import type { AppPaths } from "../paths";
 import type { AccountVault } from "../pi/accountVault";
 import { type AllowanceReaderRun, runAllowanceReader } from "../quota/allowanceReader";
@@ -71,6 +76,18 @@ export type OwnAccountsOptions = {
   now?: () => number;
   antigravity?: ConstructorParameters<typeof AntigravityHome>[0];
   clientVersion?: string;
+  /**
+   * The served starter list's reader (docs/model-lists.md, "The served
+   * starter list"), which moves the Codex client version this computer's
+   * Codex lists are asked as. `starters` says whether the served starting
+   * levels go in force here too: the home keeps them, a computer that runs
+   * work keeps none. `store` is read only from the first refresh on.
+   */
+  servedStarters: {
+    store: () => ServedStartersStore;
+    url: string | undefined;
+    starters: boolean;
+  };
 };
 
 /** This computer's Claude Code, which an account's allowance is read through. */
@@ -94,6 +111,8 @@ export type OwnClaude = {
 
 export type OwnAccounts = AccountStore & {
   antigravity: AntigravityHome;
+  /** Refreshed on each computer's own clock: the home's ticker, a work computer's timers. */
+  servedStarters: ServedStartersReader;
   health: CredentialHealthService;
   allowance: OwnAllowance;
 };
@@ -233,9 +252,19 @@ export function createOwnAccounts(options: OwnAccountsOptions): OwnAccounts {
     },
     now,
   });
+  const servedStarters = createServedStarters({
+    settings: {
+      getServedStarters: () => options.servedStarters.store().getServedStarters(),
+      setServedStarters: (saved) => options.servedStarters.store().setServedStarters(saved),
+    },
+    ...(options.servedStarters.url ? { url: options.servedStarters.url } : {}),
+    now,
+    starters: options.servedStarters.starters,
+  });
   return {
     ...store,
     antigravity,
+    servedStarters,
     health,
     allowance: ownAllowance(
       store,

@@ -10,6 +10,7 @@ import {
 } from "../../../tests/e2e/accountFixtures";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { absentKeychain } from "../host";
+import { servedStartersFile } from "../models/servedStarters";
 import { PiAccountBackend } from "../pi/piAccountBackend";
 import type { QuotaHttp } from "../quota/http";
 import { createOwnAccounts } from "./ownAccounts";
@@ -90,6 +91,11 @@ describe.each([
     });
     const own = createOwnAccounts({
       paths: { accountsDir: join(dataDir, "accounts") },
+      servedStarters: {
+        store: () => servedStartersFile(join(dataDir, "served-starters.json")),
+        url: undefined,
+        starters: false,
+      },
       store: {
         pi: new PiAccountBackend({
           modelsPath: join(dataDir, "pi-base", "models.json"),

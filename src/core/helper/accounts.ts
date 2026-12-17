@@ -16,6 +16,7 @@ import { defaultClaudeConfigDir } from "../claude/claudeQuota";
 import { servedLists } from "../computers/signInsReport";
 import { absentKeychain, type HostKeychain } from "../host";
 import { type AccountStoreOptions, CATALOG_REFRESH_EVERY_MS } from "../models/accountStore";
+import { servedStartersFile } from "../models/servedStarters";
 import { appPathsFor } from "../paths";
 import type { AccountVault } from "../pi/accountVault";
 import { PiAccountBackend } from "../pi/piAccountBackend";
@@ -197,6 +198,7 @@ export async function startComputerAccounts(
   // passwords locked - is said in the row at the home, in words for a
   // computer (`KEYCHAIN_VALUE_FAILURE_THERE`), and the next read tries
   // again: with no Retry here, a refusal is never held.
+  const startersFile = servedStartersFile(join(options.dataDir, "served-starters.json"));
   const own = createOwnAccounts({
     paths: { accountsDir },
     ...(options.clientVersion ? { clientVersion: options.clientVersion } : {}),
@@ -214,6 +216,13 @@ export async function startComputerAccounts(
       ...(options.log ? { log: options.log } : {}),
     },
     claude: { access: () => claude.access(), keychain, mayAsk: false },
+    // The served Codex client version reaches this computer's own Codex list
+    // reads as the home's do; the starting levels stay the home's.
+    servedStarters: {
+      store: () => startersFile,
+      url: readStandIns(options.packaged ?? false, process.env).startersUrl,
+      starters: false,
+    },
     now,
   });
   const {
@@ -225,6 +234,7 @@ export async function startComputerAccounts(
     health,
     allowance: sensor,
     antigravity,
+    servedStarters,
   } = own;
   const providers = () => providerViewsOf(vault, base, [claude, antigravity.backend]);
   const pushed = new PushedQuotaStore();
@@ -347,11 +357,14 @@ export async function startComputerAccounts(
   };
   let timers: NodeJS.Timeout[] = [];
   if (options.clock !== false) {
+    void servedStarters.refresh();
     timers = [
       setInterval(() => void readAntigravity("interval"), ALLOWANCE_EVERY_MS),
       setInterval(() => void health.tick().catch(() => undefined), 60_000),
       // As the home's own: a model published since reaches these lists too.
       setInterval(() => void refreshCatalogs(), CATALOG_REFRESH_EVERY_MS),
+      // Hourly, as the home's ticker asks: the reader itself asks the feed once a day.
+      setInterval(() => void servedStarters.refresh(), 60 * 60 * 1000),
     ];
     for (const timer of timers) timer.unref();
   }

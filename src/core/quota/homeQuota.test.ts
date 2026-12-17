@@ -11,6 +11,7 @@ import { CLAUDE_HAIKU_CATALOG_VERSION, type ClaudeModelRow } from "../claude/cla
 import { acquireSessionLease, resetStoreLeasesForTest } from "../claude/claudeStoreLease";
 import type { Computer } from "../computers/computers";
 import { absentKeychain } from "../host";
+import { servedStartersFile } from "../models/servedStarters";
 import { ActivityStore } from "../storage/activityStore";
 import { openInMemoryDatabase } from "../storage/db";
 import { limitingResetOf } from "./catalog";
@@ -80,6 +81,11 @@ async function heldHome(
   let onSettled = () => {};
   const store = createOwnAccounts({
     paths: { accountsDir: join(dir, "accounts") },
+    servedStarters: {
+      store: () => servedStartersFile(join(dir, "served-starters.json")),
+      url: undefined,
+      starters: false,
+    },
     store: {
       backends: [claude],
       packaged: false,
@@ -232,6 +238,11 @@ describe("the names a Claude sign-in goes by in the published views", () => {
     };
     const store = createOwnAccounts({
       paths: { accountsDir: join(dir, "accounts") },
+      servedStarters: {
+        store: () => servedStartersFile(join(dir, "served-starters.json")),
+        url: undefined,
+        starters: false,
+      },
       store: {
         backends: [claude],
         packaged: false,

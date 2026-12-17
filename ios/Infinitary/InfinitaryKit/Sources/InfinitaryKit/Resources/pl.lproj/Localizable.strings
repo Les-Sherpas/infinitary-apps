@@ -6531,7 +6531,11 @@
 "settingsSubscriptionsMenuUseResets" = "Używaj zapisanych resetów samodzielnie";
 "settingsSubscriptionsMenuUseResetsDetail" = "Tylko gdy praca czeka, a żadne konto nie ma miejsca";
 "settingsSubscriptionsModelCheckBusy" = "Nie sprawdzono: to konto jest zajęte. Sprawdzi ponownie samo, później.";
+"settingsSubscriptionsModelCheckCannotRun" = "To konto oferuje też modele, których Infinitary nie potrafi jeszcze uruchomić: %1$@.";
+"settingsSubscriptionsModelCheckCatalog" = "Lista modeli, które Infinitary potrafi uruchomić, pochodzi z %1$@.";
+"settingsSubscriptionsModelCheckChatGpt" = "To konto oferuje też modele, które nigdy nie działają z kontem ChatGPT: %1$@.";
 "settingsSubscriptionsModelCheckDone" = "Sprawdzono przed chwilą";
+"settingsSubscriptionsModelCheckDoneAsked" = "Sprawdzono przed chwilą jako Codex %1$@";
 "settingsSubscriptionsModelCheckFailed" = "Sprawdzanie się nie powiodło. Ponowi się samo, później.";
 "settingsSubscriptionsModelCheckMissing" = "Nie sprawdzono: %1$@ nie jest zainstalowany na tym komputerze.";
 "settingsSubscriptionsModelCheckNone" = "Dla tego konta nie ma nic do sprawdzenia.";

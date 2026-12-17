@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { CATALOG_REFRESH_EVERY_MS, createAccountStore } from "../models/accountStore";
+import { CODEX_MODELS_CLIENT_VERSION } from "../models/piAccountLists";
 import { appPathsFor } from "../paths";
 import { AccountVault } from "./accountVault";
 import { appPiAccountBackend } from "./appPiAccountBackend";
@@ -221,5 +222,62 @@ describe("Codex connected while the app keeps running", () => {
 
     expect(codexIds(store.vault)).toContain(PUBLISHED_LATER);
     expect(told.at(-1)).toContain(PUBLISHED_LATER);
+  }, 30_000);
+});
+
+/** Rows copied from Codex's own published model list, `visibility` kept. */
+const PUBLISHED_ROWS: { models: Record<string, unknown>[] } = JSON.parse(
+  readFileSync(join(__dirname, "..", "models", "fixtures", "codexCatalogVisibility.json"), "utf8"),
+);
+
+describe("Check for new models on a Codex account", () => {
+  afterEach(async () => {
+    await catalogRefreshesSettled();
+    vi.unstubAllGlobals();
+    vi.unstubAllEnvs();
+  });
+
+  // Intent: INF-12506's finding 1, which the captain chose to build: the
+  // check "answers the version asked as, the catalog's date and any offered
+  // model this version cannot run"; and the captain's answer on its review,
+  // "Name models Pi leaves out on purpose separately": GPT-5.5 never runs
+  // with a ChatGPT account, so no newer catalog brings it.
+  it("names an offered model the catalog lacks apart from GPT-5.5, and never a hidden row", async () => {
+    vi.stubEnv("PI_OFFLINE", undefined);
+    const astra = PUBLISHED_ROWS.models.find((row) => row.slug === "gpt-6.3-astra");
+    vi.stubGlobal(
+      "fetch",
+      standInNetwork(() => ({
+        catalog: JSON.stringify(REAL_CATALOG),
+        codexList: {
+          models: [
+            ...PUBLISHED_ROWS.models,
+            { ...astra, slug: PUBLISHED_LATER, display_name: "Published-later stand-in" },
+          ],
+        },
+      })),
+    );
+    const paths = appPathsFor(scratchDir("infinitary-codex-check-"));
+    const store = createAccountStore(paths, {
+      pi: appPiAccountBackend(paths.modelsPath, {}, () => {}),
+      packaged: false,
+      claudeConfigDir: () => join(paths.userData, "claude-config"),
+      rail: { protectedIds: () => [] },
+    });
+    await store.vault.warm();
+    const account = await store.vault.add("openai-codex", "oauth", deviceCodeSignIn);
+    await catalogRefreshesSettled();
+
+    const answer = await store.checkAccount(account.id);
+
+    expect(answer).toEqual({
+      outcome: "checked",
+      list: {
+        clientVersion: CODEX_MODELS_CLIENT_VERSION,
+        catalogAt: Date.parse(CATALOG_LAST_MODIFIED),
+        cannotRun: [{ id: PUBLISHED_LATER, name: "Published-later stand-in" }],
+        failsWithChatGpt: [{ id: "gpt-5.5", name: "GPT-5.5" }],
+      },
+    });
   }, 30_000);
 });

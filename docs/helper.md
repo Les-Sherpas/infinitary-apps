@@ -67,6 +67,7 @@ Until it is made, Infinitary's work is read where it is, in Firstmate 3000's fol
 | `claude-accounts/` | Each Claude account's records, which a removal begun outside the work's own run keeps for that run to sign out (below, "Removed"); `claude-login.json`, an earlier version's one record, moves in on the next run |
 | `forges/` | This computer's own sign-in where projects live, for its clones and pushes (below): one 0700 folder per host with its 0600 `sign-in.json`, and `health.log`, written by its `ForgeSignIns`, the same writer the home keeps its own in |
 | `pi-base/` | Pi's catalog, which says how each provider signs in; it holds no sign-in |
+| `served-starters.json` | The served starter list's last answer, of which only the Codex client version goes in force here (`docs/model-lists.md`, "The served starter list"), written by `servedStartersFile` (`src/core/models/servedStarters.ts`), its one writer |
 | `app/` | On another Mac, the copy of Infinitary its command got from the home, which the background starts |
 | `installed.json` | What Infinitary set up outside this folder: the background agent's label and file, and the copy in `app/` (below, "In the background") |
 | `automatic-startup.json` | The last Linux automatic-startup outcome, which an explicit worker reports on reconnect; kept separately so an older app can still read and remove its installed service |

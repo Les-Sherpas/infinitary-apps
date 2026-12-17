@@ -1,5 +1,6 @@
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { getBuiltinModelDataGeneratedAt } from "@earendil-works/pi-ai/providers/all";
 import { ACTIONS, type ActionName } from "@shared/actions";
 import { type OwnStyle, ownStyleId, type SavedOwnStyle } from "@shared/ambientOwn";
 import type { DeviceView } from "@shared/devices";
@@ -9,6 +10,7 @@ import { inLanguage } from "@shared/i18n/current";
 import { wordedLine } from "@shared/i18n/said";
 import type { IntegrationsView } from "@shared/integrations";
 import type { CoreInvokeChannel } from "@shared/ipc";
+import type { ModelCheck } from "@shared/modelCheck";
 import { knownPanels } from "@shared/panelArrangement";
 import type { Appearance, Layout } from "@shared/preferences";
 import type { SecretsView } from "@shared/secrets";
@@ -537,7 +539,15 @@ describe("the first mate's Settings actions, driven through the whole core", () 
     try {
       await core.dispatch("inf:accounts:rename", [account.id, "Grok work"]);
       const checked = await asked("models-check", { accountId: account.id });
-      expect(checked.reply.answer).toEqual({ outcome: "checked" });
+      // INF-12506's finding 1: a checked answer also names when the catalog
+      // Infinitary runs from was published; this account has no pi.dev
+      // overlay, so that is the date of the data Pi ships.
+      const shipped = getBuiltinModelDataGeneratedAt();
+      expect(shipped).toEqual(expect.any(Number));
+      expect(checked.reply.answer).toEqual({
+        outcome: "checked",
+        catalogAt: new Date(shipped ?? 0).toISOString(),
+      });
       expect(checked.lines).toEqual(["checked Grok work for new models: checked"]);
 
       await core.dispatch("inf:accounts:set-enabled", [account.id, false]);
@@ -546,6 +556,36 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       expect(paused.lines).toEqual([]);
     } finally {
       await core.dispatch("inf:accounts:remove", [account.id]);
+    }
+  });
+
+  // INF-12506's finding 1 and the review choice to name models Pi leaves out
+  // on purpose apart, "in the row and in the first mate's answer": a Codex
+  // check's answer carries the version asked as, the catalog's date and
+  // both lists of offered models, by id.
+  it("answers a Codex check with the version asked as, the catalog's date and both model lists", async () => {
+    const codexCheck: ModelCheck = {
+      outcome: "checked",
+      list: {
+        clientVersion: "0.178.0",
+        catalogAt: Date.UTC(2026, 11, 11, 9, 30),
+        cannotRun: [{ id: "gpt-6.3-astra", name: "GPT-6.3-Astra" }],
+        failsWithChatGpt: [{ id: "gpt-5.5", name: "GPT-5.5" }],
+      },
+    };
+    const check = vi.spyOn(core.services, "checkModels").mockResolvedValue(codexCheck);
+    try {
+      const checked = await asked("models-check", { accountId: "codex-work" });
+      expect(check).toHaveBeenCalledWith("codex-work");
+      expect(checked.reply.answer).toEqual({
+        outcome: "checked",
+        clientVersion: "0.178.0",
+        catalogAt: "2026-12-11T09:30:00.000Z",
+        cannotRun: ["gpt-6.3-astra"],
+        failsWithChatGpt: ["gpt-5.5"],
+      });
+    } finally {
+      check.mockRestore();
     }
   });
 
