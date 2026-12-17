@@ -42,7 +42,7 @@ test("a minified main chunk keeps its names and stays Latin-1", async () => {
   });
   const built = join(outDir, "entry.mjs");
   const text = readFileSync(built, "utf8");
-  expect(text).not.toMatch(/[^\u0000-ÿ]/);
+  expect(text).not.toMatch(/[\u0100-\uffff]/);
   expect(text).not.toContain("describedRecorderText");
 
   const chunk = (await import(pathToFileURL(built).href)) as {
