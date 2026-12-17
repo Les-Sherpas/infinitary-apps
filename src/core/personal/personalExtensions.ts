@@ -99,10 +99,14 @@ import { seedPersonalWorkspace } from "./workspace";
  *   edited server module is disposed and loaded again, a removed
  *   directory is unmounted, a refused import is recorded against the
  *   extension with the offending path named and its panel stays absent.
- *   The watcher is `fs.watch` plus a short poll of extension source
- *   mtimes, because a recursive watch can drop an event under load and a
- *   missed save would leave the old panel drawing. A rescan that did not
- *   change the snapshot is silent - the renderer already has it;
+ *   The watcher is `fs.watch`. macOS can lose its event: libuv restarts
+ *   the process's one FSEvents stream whenever any folder watch opens or
+ *   closes, and ignores the kernel's dropped-event flags. A missed save
+ *   would leave the old panel drawing, so for a few seconds after each
+ *   sign of activity (the watch opening, a folder event, a crewmate's
+ *   write) the source mtimes are read again on a short clock, and once
+ *   more when a window comes to the front. At rest no clock runs. A rescan
+ *   that did not change the snapshot is silent - the renderer already has it;
  * - the renderer mounts from ONE snapshot (`inf:plugins:personal`): every
  *   extension with its title, placement, the compiled panel URL and
  *   version, what its server exports (after clamping), whether its
@@ -214,6 +218,8 @@ type Loaded = {
 
 const DEBOUNCE_MS = 150;
 const POLL_MS = 500;
+/** How long the workspace is read again after the last sign of activity. */
+const SETTLE_MS = 5_000;
 /** Why a `server.ts` written for the store that answered at once does not run. */
 export function olderServerApiLine(id: string): string {
   return (
@@ -245,6 +251,8 @@ export class PersonalExtensions {
   private watcher: FSWatcher | null = null;
   private debounce: ReturnType<typeof setTimeout> | null = null;
   private poll: ReturnType<typeof setInterval> | null = null;
+  private settle: ReturnType<typeof setInterval> | null = null;
+  private settleUntil = 0;
   private lastFingerprint = "";
   /** Bumped on every enable/disable so an in-flight reconcile cannot push over the switch. */
   private generation = 0;
@@ -497,6 +505,16 @@ export class PersonalExtensions {
    */
   wrote(taskId: string, path: string): void {
     this.liveBuilds.wrote(taskId, path);
+    this.lookAgain();
+  }
+
+  /**
+   * A window of the app came to the front: a save whose folder event was
+   * lost while the workspace was at rest, such as a hand edit, shows now.
+   */
+  windowFocused(): void {
+    if (!this.watcher) return;
+    void this.pollWorkspace();
   }
 
   lint(id?: string): Promise<string> {
@@ -913,6 +931,8 @@ export class PersonalExtensions {
     this.debounce = null;
     if (this.poll) clearInterval(this.poll);
     this.poll = null;
+    if (this.settle) clearInterval(this.settle);
+    this.settle = null;
   }
 
   private startWatching(): void {
@@ -926,11 +946,14 @@ export class PersonalExtensions {
       this.watcher = watch(dir, { recursive: true }, (_event, name) => {
         if (typeof name === "string" && name.split(/[\\/]/)[0] === ".git") return;
         this.scheduleRefresh();
+        this.lookAgain();
       });
       this.watcher.on("error", (error) => {
         this.log(`personal workspace: watcher stopped: ${errorText(error)}`);
         this.pollWithoutWatch();
       });
+      // A save just after the watch opens is not reported.
+      this.lookAgain();
     } catch (error) {
       this.log(
         `personal workspace: cannot watch ${this.options.workspaceDir}: ${errorText(error)}`,
@@ -944,9 +967,29 @@ export class PersonalExtensions {
     this.watcher?.close();
     this.watcher = null;
     const pollMs = this.options.pollMs ?? POLL_MS;
+    if (this.settle) clearInterval(this.settle);
+    this.settle = null;
     if (this.poll || pollMs <= 0 || this.disposed) return;
     this.poll = setInterval(() => void this.pollWorkspace(), pollMs);
     this.poll.unref?.();
+  }
+
+  // The clock that backs the watch up runs only until SETTLE_MS after the
+  // last sign of activity, so a workspace at rest wakes nothing.
+  private lookAgain(): void {
+    const pollMs = this.options.pollMs ?? POLL_MS;
+    if (!this.watcher || this.poll || pollMs <= 0 || this.disposed) return;
+    this.settleUntil = Date.now() + (this.options.settleMs ?? SETTLE_MS);
+    if (this.settle) return;
+    this.settle = setInterval(() => {
+      if (Date.now() < this.settleUntil) {
+        void this.pollWorkspace();
+        return;
+      }
+      if (this.settle) clearInterval(this.settle);
+      this.settle = null;
+    }, pollMs);
+    this.settle.unref?.();
   }
 
   private scheduleRefresh(): void {
@@ -962,6 +1005,7 @@ export class PersonalExtensions {
     if (!this.enabled || this.disposed) return;
     const fingerprint = await this.workspaceFingerprint();
     if (fingerprint === this.lastFingerprint) return;
+    this.lookAgain();
     void this.refresh();
   }
 

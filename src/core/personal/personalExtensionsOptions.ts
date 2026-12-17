@@ -30,10 +30,13 @@ export type PersonalExtensionsOptions = {
   watch?: boolean;
   /**
    * Scan of extension sources on a clock while the workspace cannot be
-   * watched, so a save still hot-reloads there. 0 disables it. Off when
-   * `watch` is false.
+   * watched, and for `settleMs` after each sign of activity while it can,
+   * so a save whose folder event is lost still hot-reloads. 0 disables it.
+   * Off when `watch` is false.
    */
   pollMs?: number;
+  /** How long after the last sign of activity the `pollMs` clock runs while the watch holds. */
+  settleMs?: number;
   /**
    * The host-owned switch (Step 5). False starts the service inert: no
    * seed, no scan, no compile, no server module, and an empty snapshot.
