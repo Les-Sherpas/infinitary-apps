@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
+import type { ProcessReading } from "./processResources";
 import {
-  groupsFromJobs,
   imagesFromSystemInformation,
+  setGroupsFromJobs,
   vmmemWslResidentBytes,
   type WindowsImage,
 } from "./windowsProcesses";
@@ -10,27 +11,79 @@ import {
 // app made that holds it (INF-4253). Numbers are shaped like the Windows live
 // proof's: a crewmate shell 15884 led a job, and a heavy run it started, led by
 // 16020, leads a job made later inside it, which also holds the run's 16100.
+const SHELL_BIRTH = "win:134077411306182311";
+const RUN_BIRTH = "win:134077411952230017";
+const births = new Map([
+  [15884, SHELL_BIRTH],
+  [16020, RUN_BIRTH],
+]);
+
+function grouped(lists: Map<number, number[]>): Record<number, Partial<ProcessReading>> {
+  const rows: ProcessReading[] = [15884, 16020, 16100, 17000].map((pid) => ({
+    pid,
+    parent: 0,
+    group: 0,
+    started: `win:${pid}`,
+    residentBytes: 0,
+  }));
+  setGroupsFromJobs(rows, lists, (leader) => births.get(leader));
+  return Object.fromEntries(
+    rows.map(({ pid, group, groupStarted, outerGroups }) => [
+      pid,
+      { group, ...(groupStarted ? { groupStarted } : {}), ...(outerGroups ? { outerGroups } : {}) },
+    ]),
+  );
+}
+
 describe("each Windows program's group from the app's jobs", () => {
   it("puts a heavy run's programs in the run's job, inside its shell's", () => {
-    const groups = groupsFromJobs(
-      new Map([
-        [15884, [15884, 16020, 16100]],
-        [16020, [16020, 16100]],
-      ]),
-    );
-    expect(Object.fromEntries(groups)).toEqual({ 15884: 15884, 16020: 16020, 16100: 16020 });
+    expect(
+      grouped(
+        new Map([
+          [15884, [15884, 16020, 16100]],
+          [16020, [16020, 16100]],
+        ]),
+      ),
+    ).toEqual({
+      15884: { group: 15884, groupStarted: SHELL_BIRTH },
+      16020: {
+        group: 16020,
+        groupStarted: RUN_BIRTH,
+        outerGroups: [{ group: 15884, started: SHELL_BIRTH }],
+      },
+      16100: {
+        group: 16020,
+        groupStarted: RUN_BIRTH,
+        outerGroups: [{ group: 15884, started: SHELL_BIRTH }],
+      },
+      17000: { group: 0 },
+    });
   });
 
   it("gives the later job a tie, once the shell that led the outer one has ended", () => {
     // The shell ended and the jobs now list the same programs; the run's job,
     // made later, is the inner one, so the run's line still finds its group.
-    const groups = groupsFromJobs(
-      new Map([
-        [15884, [16020, 16100]],
-        [16020, [16020, 16100]],
-      ]),
-    );
-    expect(Object.fromEntries(groups)).toEqual({ 16020: 16020, 16100: 16020 });
+    expect(
+      grouped(
+        new Map([
+          [15884, [16020, 16100]],
+          [16020, [16020, 16100]],
+        ]),
+      ),
+    ).toEqual({
+      15884: { group: 0 },
+      16020: {
+        group: 16020,
+        groupStarted: RUN_BIRTH,
+        outerGroups: [{ group: 15884, started: SHELL_BIRTH }],
+      },
+      16100: {
+        group: 16020,
+        groupStarted: RUN_BIRTH,
+        outerGroups: [{ group: 15884, started: SHELL_BIRTH }],
+      },
+      17000: { group: 0 },
+    });
   });
 });
 

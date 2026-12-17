@@ -21,6 +21,13 @@ export type ProcessReading = {
    * group's own identity, whichever program holds the leader's number now.
    */
   groupStarted?: string;
+  /**
+   * On Windows, each larger job the app keeps that holds the program too,
+   * from the innermost out, by its leader and the birth the app kept for that
+   * leader: a job the app makes for a program already in a job is made inside
+   * it, as a heavy run's is inside its crewmate shell's, and no program leaves either.
+   */
+  outerGroups?: { group: number; started: string }[];
   started: string;
   /** Wall-clock birth, at the stamp's whole-second precision or finer; absent when unreadable. */
   bornMs?: number;
