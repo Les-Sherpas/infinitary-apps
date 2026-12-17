@@ -451,6 +451,7 @@ A file whose slowest test fits the 5 s default under the rule carries none.
 | `src/core/batches/combine.held.test.ts` | real git against a bare host, at the run's own priority | 10 s (Mac slowest 1.64 s) |
 | `src/core/batches/combine.generated.test.ts` | real git against a bare host, at the run's own priority | 15 s (Mac slowest 2.6 s) |
 | `src/core/batches/settledTree.bounded.test.ts` | real git in a scratch repository: every case of the rule that a merge settles a clash only in files both sides mark generated, up to two files, at the run's own priority | 70 s (Mac two-file half 13.7 s) |
+| `src/core/batches/combine.mergedBase.bounded.test.ts` | real git against a bare host: every branch start of a change built on a merged change against every receipt state, on two landings with and without a later change, at the run's own priority | 40 s per landing (Mac slowest 7.6 s) |
 | `src/core/batches/combine.outside.test.ts` | real git against a bare host holding an outside pull request's ref, at the run's own priority | 10 s (Mac slowest 1.07 s) |
 | `src/core/batches/combine.credit.test.ts` | real git against a bare host, at the run's own priority | 10 s (Mac slowest 1.77 s) |
 | `src/core/batches/practice.test.ts` | real git against a bare host, at the run's own priority | 10 s (Mac slowest 1.55 s) |

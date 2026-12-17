@@ -93,8 +93,10 @@ export type CombineInput = {
    * and each it pushed), and `landed`, the default branch's commit that
    * landed its work, where the merge's receipt names it. A branch that holds
    * none of `versions` nor the merged one, and holds `landed`, was brought up
-   * to date with the default branch and goes as a change of its own. Absent,
-   * such a branch is left out as built on an earlier version.
+   * to date with the default branch and goes as a change of its own; where
+   * `landed` is undefined or cannot be read, a default branch commit it holds
+   * that already holds the merged version stands in for it. Absent, such a
+   * branch is left out as built on an earlier version.
    */
   mergedBase?: (change: BatchChange) => MergedBase | undefined;
   /**
@@ -233,7 +235,7 @@ export const LEFT_OUT_WORDS = {
     `the parent merged separately at ${landed}; fetch ${branch} and bring only the commits after ${old} onto the fetched branch work goes into, then check and push the rebuilt change`,
   // i18n-exempt: served to the crewmate as a left-out reason
   baseUnread: (head: string) =>
-    `it does not build on ${head}, the approved version of the change it was built on that merged, and the commit that merged that change cannot be read here, so the batch cannot tell your branch's own work from that change's; bring your branch onto ${head} and show a new version`,
+    `it does not build on ${head}, the approved version of the change it was built on that merged, the commit that merged that change cannot be read here, and no commit your branch holds of the branch work goes into holds that version, so the batch cannot tell your branch's own work from that change's; bring only your branch's own commits onto the branch work goes into as it is now, or your branch onto ${head}, and show a new version`,
 } as const;
 
 /**
@@ -326,7 +328,9 @@ export async function combine(input: CombineInput): Promise<Combined> {
     // Built on another task's approved version: where it holds the version carried ahead of it
     // or merged, only its own difference from that version goes, since the default branch may
     // hold that task's work as a rewritten commit later commits changed (INF-6854).
-    let based = builtOn ? await baseOf(input, change, builtOn, !ahead) : undefined;
+    let based = builtOn
+      ? await baseOf(input, change, builtOn, !ahead, input.defaultTip ?? base)
+      : undefined;
     let stackFrom: string | undefined;
     if (
       based === "behind" &&
@@ -785,16 +789,20 @@ export type MergedBase = { versions: readonly string[]; landed: string | undefin
  * `builtOn`, the version of that task carried ahead of it or merged: `own`,
  * its branch holds it, so its own difference from it goes; `whole`, that task
  * merged (`merged`), the branch holds none of its other versions and holds
- * the commit that landed it (`CombineInput.mergedBase`), so it was brought up
- * to date with the default branch and goes whole; `behind`, built on an earlier version;
- * `unread`, built on no version of it, with no commit that landed it this clone can read,
- * so nothing proves the branch holds only its own work.
+ * the commit that landed it (`CombineInput.mergedBase`), or with none to read
+ * a default branch commit that holds `builtOn` (`landedUnder`), so it was
+ * brought up to date with the default branch and goes whole; `behind`, built
+ * on an earlier version; `unread`, built on no version of it, with no commit
+ * that landed it this clone can read and no default branch commit it holds
+ * that holds `builtOn`, so nothing proves the branch holds only its own work.
  */
 async function baseOf(
   input: CombineInput,
   change: BatchChange,
   builtOn: string,
   merged: boolean,
+  /** The default branch's version as this combine read it. */
+  tip: string,
 ): Promise<"own" | "whole" | "behind" | "unread"> {
   if (await contains(input.repoDir, change.head, builtOn, !!input.probe)) return "own";
   const known = merged ? input.mergedBase?.(change) : undefined;
@@ -802,11 +810,42 @@ async function baseOf(
   for (const version of known.versions)
     if (await contains(input.repoDir, change.head, version, !!input.probe)) return "behind";
   // Holding no version of that task proves nothing alone: a branch brought up to date holds the
-  // commit that landed its work, so going whole needs that commit read and held.
-  if (!known.landed || !(await readable(input.repoDir, known.landed))) return "unread";
-  return (await contains(input.repoDir, change.head, known.landed, !!input.probe))
-    ? "whole"
-    : "behind";
+  // commit that landed its work, so going whole needs that commit held.
+  if (known.landed && (await readable(input.repoDir, known.landed)))
+    return (await contains(input.repoDir, change.head, known.landed, !!input.probe))
+      ? "whole"
+      : "behind";
+  return (await landedUnder(input.repoDir, change.head, builtOn, tip)) ? "whole" : "unread";
+}
+
+/**
+ * Whether `head` holds a commit of the default branch at `tip` that already
+ * holds `version`'s work, read when the merge's receipt names no commit that
+ * landed it or this clone cannot read that commit. That work
+ * landed on the first-parent line `head` shares with the default branch,
+ * after `version`'s own base, so the first commit there that holds it is the
+ * one that landed it. Each commit is read in turn, not only the newest
+ * shared one: a later commit that changed the same lines no longer holds
+ * that version, though the branch is up to date with it.
+ */
+async function landedUnder(
+  repoDir: string,
+  head: string,
+  version: string,
+  tip: string,
+): Promise<boolean> {
+  const shared = await git(repoDir, ["merge-base", head, tip]).catch(unread);
+  const from = shared && (await git(repoDir, ["merge-base", version, shared]).catch(unread));
+  if (!shared || !from) return false;
+  const line = await git(repoDir, [
+    "rev-list",
+    "--first-parent",
+    "--reverse",
+    `${from}..${shared}`,
+  ]);
+  for (const commit of line.split("\n").filter(Boolean))
+    if (await holds(repoDir, commit, version)) return true;
+  return false;
 }
 
 function behindWords(based: "behind" | "unread", builtOn: string): string {
