@@ -1,3 +1,4 @@
+import { speedOffersLine } from "@shared/providers";
 import {
   FIRSTMATE_FIGURES_GUIDE,
   FIRSTMATE_OUTSIDE_ACTIONS_GUIDE,
@@ -45,9 +46,24 @@ const OUTSIDE_ACTIONS_FIELDS = [
   "A step for the captain takes the same waits while its card waits, never a timed hold: update_task side_effect with moment tag (moment_tag when given) holds its card until a matching tag holds its blocked_by's merged work, and the card names that tag, or comes back at once naming work that never merged; update_task hold with on_event holds its card until that event comes. A plan or merge card's step takes at_merge true, moment tag with moment_tag, or waits_for, and one waiting on work names one of them; filing it sets that wait.",
 ].join(" ");
 
-/** The start_plan changes field's shape, which the update_task parameter leaves here; read when a plan's approval calls start_plan. */
+/**
+ * What a task's model, crew speed, Decision cards and cost limit take, which
+ * update_task and spawn_crewmate's shape leave here, and what move_task waits
+ * for and keeps; read when the captain names one for work, or asks to switch
+ * its model or computer.
+ */
+const TASK_SETTINGS_GUIDE = [
+  "When the user names a model, pass override_model_id (start_now starts it): it keeps its key and links; never drop it to spawn a replacement. When their words keep started work going on another model, named or described (stronger, cheaper, another provider), override_model_id switches it in place, keeping its cards; with none named, pick from models_by_intelligence_bucket.",
+  'override_model_id, on spawn_crewmate\'s shape or update_task: the user-named model, as a key from models_by_intelligence_bucket or app_state read models.offered, provider-qualified if the provider matters. Map their everyday name ("Neon") to that key; when no placed model fits, read the off models first. Two names that fit equally: ask on a card.',
+  `update_task crew_speed: First mate/Decisions stay Standard. Unavailable: explained Standard, same model/account. Offers: ${speedOffersLine(true)}.`,
+  "update_task decision_cards: ask waits for them; recommend waits with its crewmate's recommended answers picked; choose takes its crewmate's default action and recommended answers at once and shows a note; project follows the project's.",
+  "update_task cost_limit: Number in estimated dollars for task and descendants; none means unlimited; follow inherits nearest answer above, then project, then app.",
+  "move_task's safe pause: its crewmate's turn and running commands finish first, and a heavy run still waiting in its computer's line leaves it, for its crewmate to run again there, unless the task's own review is open, which may need those runs. A moved task keeps its key, branch, uncommitted work, files and record, and continues in a new conversation there on the same model. cancel stops a move before crossing starts. Files git ignores stay behind and go with the old copy unless keep names them.",
+].join("\n");
+
+/** What update_task's start_plan does and its changes field's shape, which the parameter leaves here; read when a plan's approval calls start_plan. */
 const START_PLAN_CHANGES =
-  "update_task start_plan changes is your reading of words sent with the approval, each {id of a declared part (the plan's plan_parts in a tasks key read) or step, drop?: true, include?: true for a part or step whose when the answers missed, title? with short_title? (a new title without one drops the old), goal?, repo?, kind?: what it delivers, as the card's kinds, needs?: replaces its needs, waits_for?: replaces its outside event, null for none}, omitted when they change nothing; careful names part ids for Careful only when the captain's words differ from the card's careful answer.";
+  "update_task start_plan, on an approved plan's key, files every part and step its card declared, with each link, in one write, and answers each key and when it starts; a second call files nothing new. Its changes field is your reading of words sent with the approval, each {id of a declared part (the plan's plan_parts in a tasks key read) or step, drop?: true, include?: true for a part or step whose when the answers missed, title? with short_title? (a new title without one drops the old), goal?, repo?, kind?: what it delivers, as the card's kinds, needs?: replaces its needs, waits_for?: replaces its outside event, null for none}, omitted when they change nothing; careful names part ids for Careful only when the captain's words differ from the card's careful answer.";
 
 export const FIRSTMATE_GUIDES = {
   plans: FIRSTMATE_PLANS_GUIDE,
@@ -58,6 +74,7 @@ export const FIRSTMATE_GUIDES = {
   questions: FIRSTMATE_QUESTIONS_GUIDE,
   figures: FIRSTMATE_FIGURES_GUIDE,
   delivery: DELIVERY_GUIDE,
+  "task-settings": TASK_SETTINGS_GUIDE,
   "outside-actions": `${FIRSTMATE_OUTSIDE_ACTIONS_GUIDE}\n${OUTSIDE_ACTIONS_FIELDS}`,
 } as const satisfies Record<string, string>;
 
