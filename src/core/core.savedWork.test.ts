@@ -1,4 +1,12 @@
-import { mkdirSync, readdirSync, readFileSync, rmSync, utimesSync, writeFileSync } from "node:fs";
+import {
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  utimesSync,
+  writeFileSync,
+} from "node:fs";
 import { join } from "node:path";
 import { afterEach, expect, it, vi } from "vitest";
 import { fakeHost, quotaFixture } from "../../tests/helpers/bootedCore";
@@ -175,6 +183,21 @@ const gitStarts = (trace: string): string[][] =>
     .filter((line) => line.includes('"event":"start"'))
     .map((line) => (JSON.parse(line) as { argv: string[] }).argv);
 
+/**
+ * The lock files git holds in `repo` while it cleans up there: its gc's, and
+ * its maintenance's around any gc that maintenance starts.
+ */
+const cleaningUp = async (repo: string): Promise<string[]> =>
+  (
+    await git(repo, [
+      "rev-parse",
+      "--path-format=absolute",
+      ...["--git-path", "gc.pid", "--git-path", "objects/maintenance.lock"],
+    ])
+  )
+    .split("\n")
+    .filter((lock) => existsSync(lock));
+
 // INF-13489: a launch fetches and fast-forwards a project's folder and commits
 // files of its own, git cleans up after each, and a cleanup deletes what no ref
 // named for two weeks. The launch starts none until the saves are named again.
@@ -197,6 +220,11 @@ it("names a moved project's old saves before any cleanup its launch would start"
     ["gc.autoPackLimit", "1"],
     // Git 2.54's default one drops old history on a schedule of its own.
     ["maintenance.strategy", "gc"],
+    // Git's own cleanup after a command the app runs here, such as the
+    // launch's fast-forward, stays inside that command: one that detaches
+    // drops its maintenance lock (git 2.53) before its gc takes `gc.pid`, so
+    // for a moment no lock says a gc is about to start (INF-14733).
+    ["gc.autoDetach", "false"],
   ] as const)
     await git(shop, ["config", name, value]);
   await git(shop, ["symbolic-ref", "refs/remotes/origin/HEAD", "refs/remotes/origin/main"]);
@@ -246,6 +274,14 @@ it("names a moved project's old saves before any cleanup its launch would start"
     },
     { timeout: 20_000, interval: 250 },
   );
+  // One pack is the cleanup's repack done, not the cleanup: it keeps its lock
+  // through the prune after, and the test's own gc refuses to start beside it
+  // (INF-14733). Nothing from here adds a pack, so a cleanup that starts later
+  // finds nothing to do and takes no lock the gc needs.
+  await vi.waitFor(async () => expect(await cleaningUp(shop)).toEqual([]), {
+    timeout: 20_000,
+    interval: 50,
+  });
   expect(await git(shop, ["log", "-1", "--format=%s", ref])).toBe("save 0");
   await git(shop, ["gc", "--quiet"]);
 });

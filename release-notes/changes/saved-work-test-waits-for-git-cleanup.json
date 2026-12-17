@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "saved-work-test-waits-for-git-cleanup",
+      "reason": "The test that checks a moved project's saves are named before any cleanup now waits for git's cleanup in that project to end before running its own git gc, which refused to start beside one still pruning; it changes only how the project is checked."
+    }
+  ]
+}
