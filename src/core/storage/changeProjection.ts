@@ -590,9 +590,11 @@ function receiptOf(
       ...(closing?.closedReason ? { reason: closing.closedReason } : {}),
       ...(head ? { head } : {}),
       ...(sha ? { sha } : {}),
+      ...(sha && finished?.landedFrom ? { from: finished.landedFrom } : {}),
       // The app's own merge under autonomy is not the captain's (INF-2744).
       ...((authorization?.receipt && authorization.issuer === "captain") ||
-      reviewed?.by === "captain"
+      reviewed?.by === "captain" ||
+      (sha && finished?.landedBy === "captain")
         ? { by: "captain" as const }
         : {}),
       // A merge that kept its task open has no merging close: the reading

@@ -684,8 +684,20 @@ export type TaskDelivery = {
    * of the same change waits for its own merge.
    */
   landedHead?: string;
-  /** The resulting merge, not the proposed branch head. */
+  /** The resulting merge, not the proposed branch head: for a local land, the commit it left its branch at. */
   mergedSha?: string;
+  /**
+   * The commit a local land's branch stood at before it: the land brought
+   * in every commit from here to `mergedSha` (`LocalLanding`).
+   */
+  landedFrom?: string;
+  /**
+   * Set when the captain's own merge card click sent a local land, so the
+   * project's file changes it brought take effect without Apply
+   * (docs/project-files.md, "Which text runs"). The app's land under
+   * autonomy or a direction, and the first mate's, leave it out.
+   */
+  landedBy?: "captain";
   /** Receipt of a merge this app sent under a direction. Evidence only; never read by the merge gate. */
   mergedByDirection?: DirectionApproval;
   /**

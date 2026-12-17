@@ -17,6 +17,7 @@ import { TaskService } from "../tasks/taskService";
 import { type MergeGuard, mergedNote, mergedReceipt, type PrOutcome } from "./changeMerge";
 import { afterMergeWords } from "./deliveryWakes";
 import type { KeptApproval } from "./keptApproval";
+import { landClickedByCaptain, localLandFacts } from "./localLandReceipt";
 import {
   candidateHead,
   closingApprovalOn,
@@ -325,7 +326,7 @@ export class SettleService {
         story?.squash && story.head === storyHead
           ? { ...story.squash, head: story.head }
           : undefined;
-      const { mode, into } = await this.host.workspace.landTaskWork(
+      const { mode, into, landed } = await this.host.workspace.landTaskWork(
         {
           taskId,
           cwd: record.worktreeDir,
@@ -340,6 +341,10 @@ export class SettleService {
           mergedByDirection: direction,
           landedHead: direction.head,
         });
+      const receipt = localLandFacts(
+        landed,
+        landClickedByCaptain(actor, direction, record.pendingSettle),
+      );
       this.host.broadcastEvent({ type: "task_landed", taskId, title: record.title, mode });
       // A question still open on the task keeps it open past the merge (INF-2525).
       const stillOpen = await this.stillOpen(record, undefined, after);
@@ -349,6 +354,7 @@ export class SettleService {
         this.host.tasks.delivery.recordChangeEvidence(taskId, {
           landedMode: mode,
           ...(storyHead ? { landedHead: storyHead } : {}),
+          ...receipt,
           ciAt: this.host.now(),
         });
         const continued = {
@@ -364,7 +370,11 @@ export class SettleService {
         status: "done",
         reason: "landed",
         actor: closeActor(actor),
-        delivery: { landedMode: mode, ...(storyHead ? { landedHead: storyHead } : {}) },
+        delivery: {
+          landedMode: mode,
+          ...(storyHead ? { landedHead: storyHead } : {}),
+          ...receipt,
+        },
       });
       // Landing releases any queued row waiting on this task (R1).
       void this.host.sweepGates(this.host.now());
