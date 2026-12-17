@@ -454,6 +454,7 @@ export async function createServices(
   let onCardsChanged: () => void = () => {};
   let onCardPlaced: (card: import("@shared/cards").Card) => void = () => {};
   let onCaptainTurnAccepted: () => void = () => {};
+  let sayOnCall: (askId: string, words: string) => boolean = () => false;
   const placedWork = new PlacedWorkScores(
     db,
     settings,
@@ -1214,6 +1215,7 @@ export async function createServices(
     ticker,
     settings,
     onCaptainTurnAccepted: () => onCaptainTurnAccepted(),
+    sayOnCall: (askId, words) => sayOnCall(askId, words),
     forges,
     integrations,
     secrets,
@@ -1271,6 +1273,7 @@ export async function createServices(
     ...(standIns.liveVoiceOpenRouterUrl ? { openRouterUrl: standIns.liveVoiceOpenRouterUrl } : {}),
     ...(standIns.bedrockUrl ? { bedrockUrl: standIns.bedrockUrl } : {}),
   });
+  sayOnCall = (askId, words) => calls.say(askId, words);
   homeDevices.cardAdds.attach((wake) => firstmate.notifyOp(wake, "agent"));
   const terminalStepsUse = { homeName, tasks, supervisor, devices, workDevices, standIns };
   startTerminalSteps({ ...terminalStepsUse, tell: (wake) => firstmate.notifyOp(wake, "agent") });

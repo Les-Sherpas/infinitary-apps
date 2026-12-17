@@ -21,6 +21,7 @@ The reads and outside-world tools answer from the recording: `consult`, `crew_st
 Escalation precision counts an `app_change` as the first mate acting only when its recorded answer is the applied action and its value; a refusal or a Settings handover, which `app_change` answers in words, is no action, and the replay does not show the handover's card again.
 The replay binds no preferences writer, plugin installer or knowledge store either, so `personalize`, `install_plugin`, `knowledge` and `record_knowledge` answer from the recording too, and the replay does not raise the consent card an `install_plugin` asked the captain on.
 It reaches no integration either, so `integrations` and `use_integration` answer from the recording too.
+No call is live in a replay, so `say_on_call` answers from the recording too.
 Only a crewmate's `start_program` starts a program, so a replayed first mate files none; if a program is filed in a replay, its script never runs: the replay's program process takes the script and answers nothing, since its parts would be crewmates the recording holds no turns for (`unplayedProgram`), and `details.programs` lists each program the replay filed.
 The captain's labels run against the replayed host: `flag_missed_escalation` against its supervision record, and `flag_duplicate` against its own cards, so a duplicate the captain flagged counts in `duplicate_card_pairs` as it did that night.
 A recorded call to any tool the first mate holds today is answered one of these ways, never listed under `missing_tools`.
