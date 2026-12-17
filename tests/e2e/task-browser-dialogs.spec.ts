@@ -14,6 +14,7 @@ import {
   clickOnPage,
   closeSite,
   pageSays,
+  pageWindow,
   stopTaskBrowsers,
   browserView as view,
 } from "./taskBrowser";
@@ -24,11 +25,15 @@ import {
  * Intent: INF-14662, where a site's Next opened a confirm the browser
  * answered Cancel, so the captain holding the page could not go on to pay;
  * the dialog is now shown to the captain to accept or cancel, by keys too.
+ * And INF-14698, where the built-in engine also opened a box of Electron's
+ * own for the same alert or confirm on the page's computer, which showed the
+ * page's hidden window on a Mac and stayed after the captain's answer.
  *
  * The promised result: the captain's press on the page's Next shows its
  * confirm over the page, Enter is OK and the page goes on, Escape is Cancel
  * and the page stays, an alert shows OK alone, and Return control answers a
- * dialog still waiting Cancel. The data is one page this Mac serves on a
+ * dialog still waiting Cancel; through all of it the page's window stays
+ * hidden with no box attached to it. The data is one page this Mac serves on a
  * loopback port; the completion signal is the page's own words, read only
  * once no dialog holds it, since a page a dialog holds runs no script. It
  * needs no Mac and shares nothing but the hermetic launcher's throwaway home.
@@ -38,6 +43,9 @@ import {
 
 const CONFIRM =
   "Are you sure you have reviewed all information? Select OK to continue to payment, or Cancel to stay on this page.";
+
+/** The page's window as nothing of the system's touched it: hidden, with no box attached. */
+const HIDDEN_ALONE = { visible: false, enabled: true };
 
 const PAGE = `<!doctype html><html><head><title>Registration preview</title>
 <style>body{font:40px sans-serif;padding:24px}button{font:inherit;margin:6px}</style></head><body>
@@ -111,11 +119,15 @@ test("a page's dialog shows the captain holding the page, who answers it by keys
       await clickOnPage(app, page, task.id, url, "next");
       await expect(dialog).toHaveAttribute("data-browser-dialog", "confirm");
       await expect(dialog.locator("[data-browser-dialog-message]")).toHaveText(CONFIRM);
+      // Electron's own box would be attached by now, in the same call that
+      // told the core of the dialog, and a Mac shows the window to hold it.
+      expect(await pageWindow(app, url)).toEqual(HIDDEN_ALONE);
       // Focus came from the page to OK, so the key answers it.
       await expect(dialog.getByRole("button", { name: m.cardBrowserDialogOk() })).toBeFocused();
       await page.keyboard.press("Enter");
       await expect(dialog).toHaveCount(0);
       await expect.poll(() => pageSays(app, url, "said")).toBe("Confirmed: continuing to payment");
+      expect(await pageWindow(app, url)).toEqual(HIDDEN_ALONE);
     });
 
     await test.step("Escape is Cancel, and the page stays", async () => {
@@ -124,6 +136,7 @@ test("a page's dialog shows the captain holding the page, who answers it by keys
       await page.keyboard.press("Escape");
       await expect(dialog).toHaveCount(0);
       await expect.poll(() => pageSays(app, url, "said")).toBe("Not confirmed: the page stays");
+      expect(await pageWindow(app, url)).toEqual(HIDDEN_ALONE);
       // Focus went back to the page, which takes the captain's keys again.
       await expect(shown.locator("[data-browser-page]")).toBeFocused();
     });
@@ -134,9 +147,11 @@ test("a page's dialog shows the captain holding the page, who answers it by keys
       await expect(dialog.getByRole("button", { name: m.cardBrowserDialogCancel() })).toHaveCount(
         0,
       );
+      expect(await pageWindow(app, url)).toEqual(HIDDEN_ALONE);
       await dialog.getByRole("button", { name: m.cardBrowserDialogOk() }).click();
       await expect(dialog).toHaveCount(0);
       await expect.poll(() => pageSays(app, url, "said")).toBe("Alert closed");
+      expect(await pageWindow(app, url)).toEqual(HIDDEN_ALONE);
     });
 
     await test.step("Return control answers a waiting dialog Cancel", async () => {
@@ -149,6 +164,7 @@ test("a page's dialog shows the captain holding the page, who answers it by keys
       await expect(shown).not.toHaveAttribute("data-browser-state", "captain");
       await expect(dialog).toHaveCount(0);
       await expect.poll(() => pageSays(app, url, "said")).toBe("Not confirmed: the page stays");
+      expect(await pageWindow(app, url)).toEqual(HIDDEN_ALONE);
     });
   } finally {
     await stopTaskBrowsers(page);
