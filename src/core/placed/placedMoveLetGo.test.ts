@@ -182,16 +182,16 @@ describe("a task moving off a computer that runs work", () => {
     await expect.poll(() => home.tasks.get("t-ran-out")?.activity).toBe("idle");
     const tip = await commit(at.folders("t-ran-out").work, "feat: a blue footer");
 
-    const switched: Array<{ crossing: boolean; ok: boolean }> = [];
+    const switched: Array<{ crossing: boolean; ok: boolean; refused: string }> = [];
     const moveOut = home.placed.moveOut.bind(home.placed);
     vi.spyOn(home.placed, "moveOut").mockImplementation(async (...args) => {
       const crossing = home.supervisor.moves.isCrossing("t-ran-out");
-      const { ok } = await home.supervisor.moves.switchAccount(
+      const { ok, said } = await home.supervisor.moves.switchAccount(
         "t-ran-out",
         accountKeyOn(at.deviceId, "acct_with_room"),
         { fromLabel: "acct_ran_out" },
       );
-      switched.push({ crossing, ok });
+      switched.push({ crossing, ok, refused: said.m });
       return moveOut(...args);
     });
     expect(
@@ -201,7 +201,7 @@ describe("a task moving off a computer that runs work", () => {
       .poll(() => home.tasks.get("t-ran-out")?.shape?.computer_move, { timeout: 15_000 })
       .toBeUndefined();
 
-    expect(switched).toEqual([{ crossing: true, ok: false }]);
+    expect(switched).toEqual([{ crossing: true, ok: false, refused: "crewmateSwitchMoving" }]);
     expect(home.tasks.get("t-ran-out")?.deviceId ?? null).toBeNull();
     const here = home.tasks.get("t-ran-out")?.worktreeDir ?? "";
     expect(await git(here, ["rev-parse", "HEAD"])).toBe(tip);
