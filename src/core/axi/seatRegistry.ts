@@ -1,5 +1,7 @@
 import {
+  APP_TOOL_COMMANDS,
   type AppToolCommandDef,
+  type AppToolVerbDef,
   appCommandForTool,
   appToolTable,
   CARD_AXI_COMMAND,
@@ -21,44 +23,149 @@ export const APP_AXI_COMMAND = "infinitary-app-axi";
 export const PROJECT_AXI_COMMAND = "infinitary-project-axi";
 
 /**
+ * A verb's tool, alone or with the optional fields its call template shows
+ * (`AppToolVerbDef`'s `shows` and `showsWhenNeeded`) and the field rules under it
+ * (`rulesUnder`): field names and a rule's opening words, never words of its own.
+ */
+type SeatVerb =
+  | string
+  | {
+      readonly tool: string;
+      readonly shows?: readonly string[];
+      readonly showsWhenNeeded?: readonly string[];
+      readonly rulesUnder?: readonly SeatRule[];
+    };
+
+/**
+ * A rule under a seat verb's template names its field: the seat's line already carries the tool's
+ * whole description, so a rule from it, as the crew's emit names, would be said twice.
+ */
+type SeatRule = { readonly field: string; readonly opens: string };
+
+type SeatVerbTool<S> = S extends string ? S : S extends { readonly tool: infer T } ? T : never;
+
+/**
+ * A verb as both seats' template code reads it. A verb a crewmate holds too, the same command,
+ * verb and tool, shows what the crew's template shows as well as the seat's own, so a choice made
+ * for the crew's template is made once. Its rules are the seat's own (`SeatRule`).
+ */
+function seatVerb<T extends string>(command: string, verb: string, given: SeatVerb) {
+  const own = typeof given === "string" ? { tool: given } : given;
+  const crew: AppToolVerbDef | undefined = (
+    APP_TOOL_COMMANDS.find((def) => def.command === command)?.verbs as
+      | readonly AppToolVerbDef[]
+      | undefined
+  )?.find((entry) => entry.verb === verb && entry.tool === own.tool);
+  const shows = [...new Set([...(crew?.shows ?? []), ...(own.shows ?? [])])];
+  const showsWhenNeeded = [
+    ...new Set([...(crew?.showsWhenNeeded ?? []), ...(own.showsWhenNeeded ?? [])]),
+  ].filter((field) => !shows.includes(field));
+  const rulesUnder = own.rulesUnder ?? [];
+  return {
+    verb,
+    tool: own.tool as T,
+    does: verb,
+    ...(shows.length > 0 ? { shows } : {}),
+    ...(showsWhenNeeded.length > 0 ? { showsWhenNeeded } : {}),
+    ...(rulesUnder.length > 0 ? { rulesUnder } : {}),
+  };
+}
+
+/**
  * A command and the tool each of its verbs runs. A verb has no words of its
  * own: what a tool is for, and when and how to call it, is said once, in the
  * tool's own description and fields, which the typed tool, the prompt's list
  * and the command's help all serve (`seatCommands.ts`). A second wording here
  * would be heard only by a first mate on commands.
  */
-function seatCommand<const V extends Readonly<Record<string, string>>>(command: string, verbs: V) {
+function seatCommand<const V extends Readonly<Record<string, SeatVerb>>>(
+  command: string,
+  verbs: V,
+) {
   const names = Object.keys(verbs);
   return {
     command,
     // i18n-exempt: served to the first mate in English
     description: `Verbs: ${names.join(", ")}.`,
-    verbs: names.map((verb) => ({ verb, tool: verbs[verb] as V[keyof V], does: verb })),
+    verbs: names.map((verb) =>
+      seatVerb<SeatVerbTool<V[keyof V]>>(command, verb, verbs[verb] as SeatVerb),
+    ),
   } as const satisfies AppToolCommandDef;
 }
 
+/**
+ * The first mate's own template choices are the optional fields most of its calls sent in a round
+ * of its evaluations at commands, where each first call followed a whole help read: shown when
+ * nearly every call sent it, in brackets when a call sends it only as it applies. Its rules under
+ * a template are the field rules whose absence its calls were refused for once that read was gone:
+ * an action without an id, a title or short title past its limit, a free constraint with no text
+ * and queued work with no blocked_by. Update shows the title that makes an unstarted task an
+ * approved plan's piece: shown only its start fields, a first mate filed a new first piece beside
+ * the plan's waiting build where, after update's help, it retitled that build. Shown its start
+ * policy too, it queued the build with --start-now and no blocked_by, which is refused.
+ */
+// i18n-exempt: a description's opening words that find its rule, never shown to a person
+const TITLE_RULES: readonly SeatRule[] = [
+  { field: "title", opens: "Sentence-case title saying" },
+  { field: "short_title", opens: "Its name in at most" },
+];
+// i18n-exempt: a description's opening words that find its rule, never shown to a person
+const BRIEF_RULES: readonly SeatRule[] = [
+  ...TITLE_RULES,
+  { field: "constraints", opens: "text: Required when kind is free" },
+];
+const BLOCKED_BY_RULE: SeatRule = { field: "blocked_by", opens: "Required for when-ready" };
+
 export const SEAT_COMMANDS = [
   seatCommand(CARD_AXI_COMMAND, {
-    emit: "emit_card",
+    emit: {
+      tool: "emit_card",
+      shows: ["body", "id"],
+      showsWhenNeeded: [
+        "reply",
+        "answering",
+        "answers_message",
+        "signs_off",
+        "task_id",
+        "related",
+        "ask_id",
+      ],
+      // i18n-exempt: a description's opening words that find its rule, never shown to a person
+      rulesUnder: [{ field: "actions", opens: "Action buttons: id" }],
+    },
     close: "close_card",
     "flag-duplicate": "flag_duplicate",
   }),
   seatCommand(CREW_AXI_COMMAND, {
-    spawn: "spawn_crewmate",
+    spawn: {
+      tool: "spawn_crewmate",
+      shows: ["short_title", "user_words", "constraints", "shape"],
+      showsWhenNeeded: ["repo_id", "personal_ui"],
+      rulesUnder: BRIEF_RULES,
+    },
     steer: "steer_crewmate",
     interrupt: "interrupt_crewmate",
-    status: "crew_status",
+    status: { tool: "crew_status", showsWhenNeeded: ["task_id"] },
     log: "supervision_log",
     "flag-missed": "flag_missed_escalation",
   }),
   seatCommand(TASK_AXI_COMMAND, {
     tasks: "tasks",
-    create: "create_task",
-    update: "update_task",
+    create: {
+      tool: "create_task",
+      shows: ["short_title", "user_words", "start_policy"],
+      showsWhenNeeded: ["parent", "basis", "kind", "blocked_by", "constraints", "captain_stop"],
+      rulesUnder: [...BRIEF_RULES, BLOCKED_BY_RULE],
+    },
+    update: {
+      tool: "update_task",
+      showsWhenNeeded: ["start_now", "start_plan", "title", "short_title"],
+      rulesUnder: TITLE_RULES,
+    },
     link: "link_tasks",
     move: "move_task",
-    settle: "settle_task",
-    "open-work": "open_work",
+    settle: { tool: "settle_task", shows: ["why"], showsWhenNeeded: ["closing_sentence"] },
+    "open-work": { tool: "open_work", showsWhenNeeded: ["index"] },
   }),
   seatCommand(KNOWLEDGE_AXI_COMMAND, {
     search: "knowledge",

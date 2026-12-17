@@ -15,11 +15,14 @@ import { createProjectReadTools } from "../pi/projectReadTools";
 import { validateToolArgs } from "../session/toolArgs";
 import type { BoundTool } from "../session/tools";
 import { fieldToFlag, fieldToKebab, type JsonSchema } from "./appToolCommands";
+import type { AppToolVerbDef } from "./appToolRegistry";
+import { APP_COMMANDS_HELP_LINE } from "./appToolSwitch";
 import {
   SeatCommandRefusal,
   type SeatCommandStep,
   seatCommandsNote,
   seatCommandTool,
+  seatToolSpec,
 } from "./seatCommands";
 import { SEAT_COMMANDS } from "./seatRegistry";
 
@@ -94,10 +97,9 @@ describe("the first mate's commands", () => {
     let wordForWord = 0;
     for (const { words, tool: name } of VERBS) {
       const tool = held.find((candidate) => candidate.name === name) as BoundTool;
-      const opening = `- ${name}: \`${words}\` - `;
-      const line = listed.find((candidate) => candidate.startsWith(opening));
+      const line = listed.find((candidate) => candidate.startsWith(`- ${name}: \`${words}`));
       expect(line, words).toBeDefined();
-      const whole = (line as string).slice(opening.length);
+      const whole = (line as string).slice((line as string).indexOf("` - ") + "` - ".length);
       const help = decode((await run(`${words} --help --full`)).text) as { description: string };
       expect(whole, words).toBe(help.description);
       const added = ADDED[name] ?? "";
@@ -111,6 +113,126 @@ describe("the first mate's commands", () => {
       wordForWord++;
     }
     expect(wordForWord).toBeGreaterThan(10);
+  });
+
+  // Intent: INF-14311's card, where the captain chose to give the first mate the crew's call
+  // templates so that a command's first use in a conversation no longer costs a help read. A line
+  // copied from a verb's template, each placeholder filled with a value its field takes, must run
+  // that verb's tool with those fields; a seat with no file access is offered no file form.
+  it("give each verb a call template a first call can be copied from without reading help", async () => {
+    const { held, ran, run } = await recording();
+    const note = seatCommandsNote(held);
+    expect(note).not.toContain("@file");
+    expect(note).not.toContain("--help --full`: it gives");
+    expect(note).toContain(APP_COMMANDS_HELP_LINE);
+    const rng = mulberry32(0x1457_4001);
+    for (const { words, tool: name } of VERBS) {
+      const tool = held.find((candidate) => candidate.name === name) as BoundTool;
+      const line = note.split("\n").find((candidate) => candidate.startsWith(`- ${name}: \``));
+      const template = (line ?? "").slice(`- ${name}: \``.length, (line ?? "").indexOf("` - "));
+      expect(template === words || template.startsWith(`${words} `), `${name}: ${template}`).toBe(
+        true,
+      );
+      const slots = templateSlots(template.slice(words.length));
+      const schema = tool.parameters as unknown as JsonSchema & {
+        properties: Record<string, JsonSchema>;
+        required?: string[];
+      };
+      const fieldOf = (flag: string): { field: string; key?: string } => {
+        for (const [field, fieldSchema] of Object.entries(schema.properties)) {
+          if (fieldToFlag(field) === flag || `${fieldToFlag(field)}-json` === flag)
+            return { field };
+          const keys = Object.keys(fieldSchema.properties ?? {});
+          const key = keys.find((name) => `${fieldToFlag(field)}-${fieldToKebab(name)}` === flag);
+          if (key) return { field, key };
+        }
+        return { field: "" };
+      };
+      const named: Named[] = slots.map((slot) => ({ ...slot, ...fieldOf(slot.flag) }));
+      expect(
+        named.filter(({ field }) => !field).map(({ flag }) => flag),
+        template,
+      ).toEqual([]);
+      for (const field of schema.required ?? [])
+        expect(
+          named.map((slot) => slot.field),
+          template,
+        ).toContain(field);
+      for (let i = 0; i < 6; i++) {
+        const call = filledCall(tool, schema, named, rng);
+        ran.length = 0;
+        const written = writeFromTemplate(words, named, call);
+        await run(written);
+        expect(ran, written).toEqual([{ tool: name, params: call }]);
+      }
+    }
+  });
+
+  // Intent: the same card's answer. A first mate copying templates with no help read had calls
+  // refused for an action without an id, a title or short title past its limit, a free constraint
+  // with no text and queued work with no blocked_by, rules each field's own description gives; the
+  // verb names them to sit under its line, after the flag they are for, since "Required for
+  // when-ready" alone did not say whose.
+  it("serve each field rule a verb names whole, after its flag, on its own line under that verb's template", async () => {
+    const held = await firstmateTools();
+    const lines = seatCommandsNote(held).split("\n");
+    const named = SEAT_COMMANDS.flatMap((def) =>
+      def.verbs.flatMap((entry: AppToolVerbDef) =>
+        (entry.rulesUnder ?? []).map(({ field, opens }) => ({
+          field: field ?? "",
+          opens,
+          tool: entry.tool,
+        })),
+      ),
+    );
+    const flags: Record<string, string> = {
+      "emit_card.actions": "--actions",
+      "spawn_crewmate.title": "--title",
+      "spawn_crewmate.short_title": "--short-title",
+      "create_task.title": "--title",
+      "create_task.short_title": "--short-title",
+      // A list's whole value, such as the rule's [], goes in its JSON form.
+      "create_task.blocked_by": "--blocked-by-json",
+      "spawn_crewmate.constraints": "--constraints-json",
+      "create_task.constraints": "--constraints-json",
+      "update_task.title": "--title",
+      "update_task.short_title": "--short-title",
+    };
+    expect(named.map(({ tool, field }) => `${tool}.${field}`)).toEqual(
+      expect.arrayContaining(Object.keys(flags)),
+    );
+    for (const { tool, field, opens } of named) {
+      const at = lines.findIndex((line) => line.startsWith(`- ${tool}: \``));
+      const end = lines.findIndex((line, index) => index > at && !line.startsWith("  "));
+      const under = lines.slice(at + 1, end).map((line) => line.slice(2));
+      const line = under.find(
+        (candidate) => /^--[a-z-]+: /.test(candidate) && candidate.includes(`: ${opens}`),
+      );
+      const flag = line?.slice(0, line.indexOf(": "));
+      const rule = line?.slice(line.indexOf(": ") + 2);
+      // The flag is the field's, and one its verb's template offers, a list's in its JSON form.
+      expect(flag, `${tool}.${field}`).toBe(flags[`${tool}.${field}`] ?? flag);
+      const offered = [flag, flag?.replace(/-json$/, "")].filter((each) =>
+        lines[at]?.includes(`${each} `),
+      );
+      expect(offered, `${tool}.${field} in ${lines[at]}`).not.toEqual([]);
+      // A field may point at another tool's, as spawn's short title points at create's; the line
+      // gives the rule its help gives, written out whole.
+      const byName = new Map(held.map((candidate) => [candidate.name, candidate]));
+      const spec = seatToolSpec(byName.get(tool) as BoundTool, byName).parameters as {
+        properties: Record<string, { description: string }>;
+      };
+      const description = spec.properties[field]?.description ?? "";
+      expect(rule, `${tool}.${field} under ${lines[at]}`).toBeDefined();
+      // Whole: the line runs to its sentence's end, which the description's next sentence or its
+      // own end follows, never an abbreviation's stop such as e.g.'s.
+      const after = description.slice(description.indexOf(rule ?? "\0") + (rule ?? "").length);
+      expect(description, `${tool}.${field}`).toContain(rule);
+      // A sentence's stop, or the description's own end, as the last line of a grouped field's.
+      if (after !== "") expect(rule, `${tool}.${field}`).toMatch(/[.!?]$/);
+      expect(rule, `${tool}.${field}`).not.toMatch(/\b[a-z]\.[a-z]\.$/i);
+      expect(after, `${tool}.${field}: ${rule}`).toMatch(/^(\s|$)/);
+    }
   });
 
   // A typed tool's field may point at another tool's, which the first mate reads beside it; a
@@ -211,6 +333,81 @@ describe("the first mate's commands", () => {
       }
     }
   });
+
+  /** A flag and its placeholder, or none for a switch shown bare, which sets its field true. */
+  type Slot = { flag: string; placeholder?: string };
+
+  /** A slot's field, and for a small object's flag per field, the key within it. */
+  type Named = Slot & { field: string; key?: string };
+
+  /** Each flag a template shows, in order, with the placeholder after it; brackets dropped. */
+  function templateSlots(flags: string): Slot[] {
+    const slots: Slot[] = [];
+    const slot = /\[?(--[a-z][a-z0-9-]*)(?: ("<[^"]*>"|<.*?>))?(?=\]? --|\]?$|\]? \[)/g;
+    for (const match of flags.matchAll(slot))
+      slots.push({ flag: match[1] as string, ...(match[2] ? { placeholder: match[2] } : {}) });
+    expect(slots.map(({ flag }) => flag).join(" "), flags).toBe(
+      (flags.match(/(?<=^|[\s[])--[a-z][a-z0-9-]*/g) ?? []).join(" "),
+    );
+    return slots;
+  }
+
+  /** A list of plain values, which a plain flag writes one item at a time. */
+  const itemsOneByOne = (value: unknown, flag: string): value is unknown[] =>
+    Array.isArray(value) &&
+    !flag.endsWith("-json") &&
+    value.every((item) => item === null || typeof item !== "object");
+
+  /** A call the tool's own schema takes, holding exactly the template's fields: a list one item per flag. */
+  function filledCall(
+    tool: BoundTool,
+    schema: { properties: Record<string, JsonSchema> },
+    slots: readonly Named[],
+    rng: () => number,
+  ): Record<string, unknown> {
+    for (let attempt = 0; attempt < 500; attempt++) {
+      const call: Record<string, unknown> = {};
+      for (const { field, key, placeholder } of slots) {
+        const fieldSchema = schema.properties[field] as JsonSchema;
+        if (key) {
+          const keys = (fieldSchema.properties ?? {}) as Record<string, JsonSchema>;
+          const object = (call[field] ?? {}) as Record<string, unknown>;
+          object[key] = generateForSchema(keys[key] as JsonSchema, rng);
+          call[field] = object;
+        } else call[field] ??= placeholder ? generateForSchema(fieldSchema, rng) : true;
+      }
+      const fits = slots.every(({ field, flag, key }) => {
+        const value = key ? (call[field] as Record<string, unknown>)[key] : call[field];
+        const times = slots.filter((slot) => slot.field === field && slot.key === key).length;
+        if (itemsOneByOne(value, flag)) return value.length === times;
+        return times === 1 && !String(value).startsWith("--");
+      });
+      const dashed = Object.values(call)
+        .flat()
+        .some((value) => String(value).startsWith("--"));
+      if (fits && !dashed && validateToolArgs(tool, structuredClone(call)).ok) return call;
+    }
+    throw new Error(`no call fits ${tool.name}'s template ${slots.map(({ flag }) => flag)}`);
+  }
+
+  /** The line a first mate writes by putting `call`'s values in the template's places. */
+  function writeFromTemplate(
+    words: string,
+    slots: readonly Named[],
+    call: Record<string, unknown>,
+  ): string {
+    const seen = new Map<string, number>();
+    const parts = slots.map(({ flag, field, key, placeholder }) => {
+      if (!placeholder) return flag;
+      const nth = seen.get(field) ?? 0;
+      seen.set(field, nth + 1);
+      const whole = key ? (call[field] as Record<string, unknown>)[key] : call[field];
+      const value = itemsOneByOne(whole, flag) ? whole[nth] : whole;
+      const text = typeof value === "object" ? JSON.stringify(value) : String(value);
+      return `${flag} ${bashQuote(text)}`;
+    });
+    return [words, ...parts].join(" ");
+  }
 
   /** `arg` in a form the tool's description teaches, or with no quotes where it needs none. */
   function quoted(arg: string, rng: () => number): string {
