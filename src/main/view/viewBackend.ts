@@ -90,7 +90,7 @@ import {
 } from "@shared/workSetup";
 import type { MacApproverHost } from "../../core/secrets/approverKey";
 import type { SecretClipboard } from "../../core/secrets/clipboard";
-import { callsHere } from "../callsHere";
+import { CallsOverLink } from "../callsHere";
 import { BrowserWatches, isBrowserWatchChannel } from "./browserWatches";
 import { skippedAnswersFor } from "./cardAnswerSkipped";
 import { noteWordsUnheard, pressInputFor } from "./cardPressInput";
@@ -486,6 +486,7 @@ export class ViewBackend {
    * watch per task, asked again whenever this connection is welcomed again.
    */
   private readonly browsers: BrowserWatches;
+  private readonly calls: CallsOverLink;
   /** The sign-in there whose return this computer waits for, and its listener while it has one. */
   private signInReturn: { id: string; caught: boolean; server: Server | null } | null = null;
   /** Take over from the copy this Mac keeps, while the first mate is out of reach. */
@@ -572,6 +573,7 @@ export class ViewBackend {
       hearsPolicy: () => listsChange(this.link.state().homeChanges, POLICY_LOCKED_VALUES),
       hearsHomeFirst: () => listsChange(this.link.state().homeChanges, HOME_FIRST),
     });
+    this.calls = new CallsOverLink((live) => options.broadcast("inf:call:live", live));
     const open = options.link ?? ((linkOptions) => new HomeLink(linkOptions));
     this.link = open({
       grant: options.record.grant,
@@ -665,10 +667,7 @@ export class ViewBackend {
       onLive: (channel, payload) => {
         if (channel === "inf:browser:frame") this.browsers.show(payload);
         // A call's state and speech: the window that started it plays it, by its call's id.
-        if (channel === "inf:call:live") {
-          callsHere.heard(payload);
-          options.broadcast("inf:call:live", payload);
-        }
+        if (channel === "inf:call:live") this.calls.heard(payload);
         // The first mate's computer is going to sleep: Take over says so.
         if (channel === HOME_GOODBYE_LIVE) this.taking?.heardGoodbye();
         // Update app on this app's row there: catch up now, and start again once no words are left unsent.
@@ -755,7 +754,10 @@ export class ViewBackend {
         }
       },
       // Catching up with the other Mac's version ends with the connection it read it on.
-      onDropped: () => this.follows.lost(),
+      onDropped: () => {
+        this.calls.dropped();
+        this.follows.lost();
+      },
       onReplayed: () => {
         if (!this.replaying) return;
         this.replaying = false;
@@ -1214,6 +1216,7 @@ export class ViewBackend {
     this.follows.dispose(!this.background);
     this.notices.stop();
     this.browsers.clear();
+    this.calls.dropped();
     this.signInReturn?.server?.close();
     this.signInReturn = null;
     this.link.close();
