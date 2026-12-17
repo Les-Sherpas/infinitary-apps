@@ -4,8 +4,8 @@ import { RUNS_ON_THIS_MAC } from "@shared/repos";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   adoptHere,
-  commit,
   api,
+  commit,
   computerAccount,
   gate,
   gitProject,
