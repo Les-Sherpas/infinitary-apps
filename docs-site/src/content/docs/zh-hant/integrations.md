@@ -3,7 +3,7 @@ source:
   start:
     "3d136546609fb933"
   "#where-integrations-live":
-    "d14ffdb898f6a1da"
+    "911a6a012d9f42d2"
   "#github-gitlab-github-enterprise-and-bitbucket":
     "236e8b2d97cc0ee8"
   "#google-gmail-calendar-drive-docs-and-sheets":
@@ -12,6 +12,8 @@ source:
     "85b4183bd4e027f3"
   "#several-accounts-of-one-service":
     "250c340851467e32"
+  "#use-on":
+    "36eb2dec03f1f83f"
   "#on-a-computer-your-organization-manages":
     "42b4d37d4e547cc9"
   "#a-server-that-asks-you-to-sign-in":
@@ -62,6 +64,7 @@ description: 連結 GitHub、GitLab、Bitbucket、Google 和 MCP 伺服器，讓
 每一列最後的選單有：
 
 - **已暫停**：開關打開時，誰都無法使用它。
+- **用於**：哪些專案的工作可以使用它（見[用於](#use-on)）。
 - **立即檢查**：檢查連線是否仍然正常。
 - **編輯命令**，適用於本機 MCP 伺服器。
 - **登出並移除**，MCP 伺服器則是 **移除**。
@@ -208,6 +211,16 @@ Infinitary 會保留已儲存的金鑰、檢查新程式的動作，並在新程
 只寫了服務名稱的請求（例如 Notion）會被拒絕而不是猜測；當你的話沒有說清用哪個帳號時，他們會在傳送或變更任何內容之前先問你。
 當服務說明是誰登入時，核准卡片會寫明將由哪個帳號執行。
 目前 GitHub 和 Google 各只接受一個帳號。
+
+### 用於 {#use-on}
+
+**連線**中的每個連線都可以服務所有專案，或只服務你選的專案。
+在它那一列的選單中選擇**用於**，再選**所有專案**或**選定的專案**；受限的列會列出它的專案。
+當你連結某個服務的第二個帳號時，Infinitary 會詢問一次新帳號服務哪些專案。
+在未選專案中工作的船員看不到這個連線，無論你之前允許過什麼，它的呼叫都會被拒絕。
+大副自己的請求，以及不屬於任何專案的自動化，只能使用設為**所有專案**的連線，所以受限連線上的自動化需要屬於它的某個專案。
+設定 → **專案**中每個專案的頁面會列出它的工作可以使用的受限連線。
+GitHub、GitLab、GitHub Enterprise 和 Bitbucket 始終服務所有專案，面板保留你在它自己的卡片上允許的內容。
 
 ### 在你的組織管理的電腦上 {#on-a-computer-your-organization-manages}
 

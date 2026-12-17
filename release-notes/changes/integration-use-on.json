@@ -1,0 +1,23 @@
+{
+  "entries": [
+    {
+      "id": "integration-use-on",
+      "kind": "feature",
+      "title": "Choose which projects can use each connected account",
+      "body": "Each connection in Settings → Integrations, Connections now has Use on in its menu, as AI accounts do: All projects, or only the projects you pick. Work in any other project is refused before any rule or approval is read, and the refusal names Use on and where to change it. Work tied to no project, your first mate's own chat included, reaches only connections on All projects. Each project's page lists the limited connections its work may use. GitHub and the other code hosts take no Use on, so a project always reaches where it lives, and connections saved before stay on All projects.",
+      "area": "settings",
+      "picture": {
+        "dark": "integration-use-on-dark.webp",
+        "light": "integration-use-on-light.webp",
+        "alt": "Settings, Integrations, Connections with Notes and Work notes connected; Work notes shows 1 project and its Use on question is open, with Selected projects chosen and only acme-api ticked"
+      },
+      "docsSite": [
+        "integrations"
+      ],
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

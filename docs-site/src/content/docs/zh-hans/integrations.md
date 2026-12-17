@@ -3,7 +3,7 @@ source:
   start:
     "3d136546609fb933"
   "#where-integrations-live":
-    "d14ffdb898f6a1da"
+    "911a6a012d9f42d2"
   "#github-gitlab-github-enterprise-and-bitbucket":
     "236e8b2d97cc0ee8"
   "#google-gmail-calendar-drive-docs-and-sheets":
@@ -12,6 +12,8 @@ source:
     "85b4183bd4e027f3"
   "#several-accounts-of-one-service":
     "250c340851467e32"
+  "#use-on":
+    "36eb2dec03f1f83f"
   "#on-a-computer-your-organization-manages":
     "42b4d37d4e547cc9"
   "#a-server-that-asks-you-to-sign-in":
@@ -62,6 +64,7 @@ description: 连接 GitHub、GitLab、Bitbucket、Google 和 MCP 服务器，让
 行末的菜单包含：
 
 - “**已暂停**”：开关打开时，谁都无法访问它。
+- “**用于**”：哪些项目的工作可以访问它（见[用于](#use-on)）。
 - “**立即检查**”，用于检查连接是否仍然可用。
 - “**编辑命令**”，仅适用于本地 MCP 服务器。
 - “**退出登录并移除**”，MCP 服务器则为“**移除**”。
@@ -208,6 +211,16 @@ Infinitary 会保留已保存的密钥，检查新程序的操作，并在新程
 只写了服务名的请求（例如 Notion）会被拒绝而不是猜测；当你的话没有说清用哪个账户时，他们会在发送或更改任何内容之前先问你。
 当服务说明是谁登录时，批准卡片会写明将由哪个账户执行。
 目前 GitHub 和 Google 各只接受一个账户。
+
+### 用于 {#use-on}
+
+“**连接**”中的每个连接都可以服务所有项目，或只服务你选的项目。
+在它那一行的菜单中选择“**用于**”，再选“**所有项目**”或“**选定的项目**”；受限的行会列出它的项目。
+当你连接某个服务的第二个账户时，Infinitary 会询问一次新账户服务哪些项目。
+在未选项目中工作的船员看不到这个连接，无论你之前允许过什么，它的调用都会被拒绝。
+大副自己的请求，以及不属于任何项目的自动化，只能访问设为“**所有项目**”的连接，所以受限连接上的自动化需要属于它的某个项目。
+设置 → “**项目**”中每个项目的页面会列出它的工作可以访问的受限连接。
+GitHub、GitLab、GitHub Enterprise 和 Bitbucket 始终服务所有项目，面板保留你在它自己的卡片上允许的内容。
 
 ### 在你的组织管理的电脑上 {#on-a-computer-your-organization-manages}
 
