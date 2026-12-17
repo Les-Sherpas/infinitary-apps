@@ -14,7 +14,7 @@ The words cost about 13 more tokens on the `required_actions` description, which
 
 Served sentences altered (`node scripts/served-sentences.ts`):
 
-1. tool emit_card · required_actions: "… which the card shows whole with Copy and Run in Terminal and which exit status 0 completes for completion terminal, …" now reads "… which the card shows whole with Copy, Run in Terminal and I ran it myself, which completes the step on the captain's word, as exit status 0 also does for completion terminal, …". Mark: kept, one button added.
+1. tool emit_card · required_actions, in both personas: "… which the card shows whole with Copy and Run in Terminal and which exit status 0 completes for completion terminal, …" now reads "… which the card shows whole with Copy, Run in Terminal and I ran it myself, which completes the step on the captain's word, as exit status 0 also does for completion terminal, …". Mark: kept, one button added.
 2. command infinitary-card-axi emit · --required-actions: the same sentence, served from the same description. Mark: kept, as 1.
 
 Added sentences: none.
