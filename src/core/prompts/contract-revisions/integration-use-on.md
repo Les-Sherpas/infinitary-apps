@@ -15,4 +15,4 @@ What the first mate is told changes only while a connection is limited, so with 
 - Saving an Automation rule, a hold's event or a put-off card's event on a limited connection with no project on its list is refused in words naming the setting, and a rule the limit leaves waiting says why in its `stopped`.
   Its home is `Scheduler.checkEvent` and `Scheduler.stopped` (`src/core/orchestrator/scheduler.ts`).
 
-No sentence was removed or altered (`node scripts/served-sentences.ts --base 465aa0967d`).
+No served sentence was removed or altered.
