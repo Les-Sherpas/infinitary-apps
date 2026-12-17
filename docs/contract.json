@@ -55624,6 +55624,10 @@
                   "type": "string",
                   "minLength": 1,
                   "maxLength": 64
+                },
+                "outOfCredits": {
+                  "type": "boolean",
+                  "const": true
                 }
               },
               "required": [
@@ -56364,6 +56368,10 @@
                   "type": "string",
                   "minLength": 1,
                   "maxLength": 64
+                },
+                "outOfCredits": {
+                  "type": "boolean",
+                  "const": true
                 }
               },
               "required": [
@@ -57062,6 +57070,10 @@
                   "type": "string",
                   "minLength": 1,
                   "maxLength": 64
+                },
+                "outOfCredits": {
+                  "type": "boolean",
+                  "const": true
                 }
               },
               "required": [
@@ -58095,6 +58107,10 @@
                   "type": "string",
                   "minLength": 1,
                   "maxLength": 64
+                },
+                "outOfCredits": {
+                  "type": "boolean",
+                  "const": true
                 }
               },
               "required": [
@@ -58781,6 +58797,10 @@
                   "type": "string",
                   "minLength": 1,
                   "maxLength": 64
+                },
+                "outOfCredits": {
+                  "type": "boolean",
+                  "const": true
                 }
               },
               "required": [
@@ -59483,6 +59503,10 @@
                   "type": "string",
                   "minLength": 1,
                   "maxLength": 64
+                },
+                "outOfCredits": {
+                  "type": "boolean",
+                  "const": true
                 }
               },
               "required": [
@@ -60183,6 +60207,10 @@
                   "type": "string",
                   "minLength": 1,
                   "maxLength": 64
+                },
+                "outOfCredits": {
+                  "type": "boolean",
+                  "const": true
                 }
               },
               "required": [
@@ -60476,23 +60504,40 @@
                 "maxLength": 64
               },
               "app": {
-                "type": "object",
-                "properties": {
-                  "clientId": {
-                    "type": "string",
-                    "minLength": 1,
-                    "maxLength": 1024
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "clientId": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 1024
+                      },
+                      "clientSecret": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 4096
+                      }
+                    },
+                    "required": [
+                      "clientId"
+                    ],
+                    "additionalProperties": false
                   },
-                  "clientSecret": {
-                    "type": "string",
-                    "minLength": 1,
-                    "maxLength": 4096
+                  {
+                    "type": "object",
+                    "properties": {
+                      "keptFrom": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9-]{0,47}$"
+                      }
+                    },
+                    "required": [
+                      "keptFrom"
+                    ],
+                    "additionalProperties": false
                   }
-                },
-                "required": [
-                  "clientId"
-                ],
-                "additionalProperties": false
+                ]
               }
             },
             "required": [
@@ -60929,6 +60974,10 @@
                       "type": "string",
                       "minLength": 1,
                       "maxLength": 64
+                    },
+                    "outOfCredits": {
+                      "type": "boolean",
+                      "const": true
                     }
                   },
                   "required": [
@@ -61621,6 +61670,10 @@
                   "type": "string",
                   "minLength": 1,
                   "maxLength": 64
+                },
+                "outOfCredits": {
+                  "type": "boolean",
+                  "const": true
                 }
               },
               "required": [
@@ -62316,6 +62369,10 @@
                   "type": "string",
                   "minLength": 1,
                   "maxLength": 64
+                },
+                "outOfCredits": {
+                  "type": "boolean",
+                  "const": true
                 }
               },
               "required": [
@@ -63031,6 +63088,10 @@
                       "type": "string",
                       "minLength": 1,
                       "maxLength": 64
+                    },
+                    "outOfCredits": {
+                      "type": "boolean",
+                      "const": true
                     }
                   },
                   "required": [
@@ -63782,6 +63843,10 @@
                   "type": "string",
                   "minLength": 1,
                   "maxLength": 64
+                },
+                "outOfCredits": {
+                  "type": "boolean",
+                  "const": true
                 }
               },
               "required": [
@@ -64461,6 +64526,10 @@
                   "type": "string",
                   "minLength": 1,
                   "maxLength": 64
+                },
+                "outOfCredits": {
+                  "type": "boolean",
+                  "const": true
                 }
               },
               "required": [
@@ -176966,6 +177035,10 @@
                   "type": "string",
                   "minLength": 1,
                   "maxLength": 64
+                },
+                "outOfCredits": {
+                  "type": "boolean",
+                  "const": true
                 }
               },
               "required": [
