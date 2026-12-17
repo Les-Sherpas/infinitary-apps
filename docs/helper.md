@@ -1994,6 +1994,7 @@ A branch whose name the transfer order does not take, such as `release/1.2`, cro
 A source whose working copy is on another computer is refused at filing while it is open or running, as on the home; one that has closed there with its work not yet home is filed, and its start waits until `PlacedCopies.retire` has saved that work here, which then runs the ready sweep (`docs/task-record.md`, "A typed result and where a working copy starts").
 The work computer removes these private refs when it retires the destination working copy.
 Missing files and refused transfers fail dispatch rather than handing the crewmate paths or refs it cannot read; a computer that went out of reach meanwhile puts the start back in line (above, "Waiting").
+A starting ref the home lacks, such as a closed task's kept ref, fails the start with words naming the destination computer, the task whose work it is and the ref, missing on this computer (`PlacedCopies.sourceRef`).
 A computer that does not support the source-file and source-ref orders must be updated before taking work that needs them.
 
 ## Crew speed on the executing computer

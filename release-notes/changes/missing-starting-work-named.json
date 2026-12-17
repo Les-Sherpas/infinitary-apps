@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "missing-starting-work-named",
+      "kind": "fix",
+      "area": "tasks",
+      "title": "A task that cannot start for missing saved work says whose work is missing",
+      "body": "When a task starts on another computer from work an earlier task saved, and that saved work is missing from the computer where your first mate lives, the task's Could not start line now names the earlier task and its saved work, and says it is missing there. Before, it said only that the starting work could not be bundled, without saying what was missing or whose it was.",
+      "noPicture": "The task's Could not start line looks the same; only the reason it gives is more specific.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
