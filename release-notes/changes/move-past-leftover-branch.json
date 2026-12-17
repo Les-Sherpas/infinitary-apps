@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "move-past-leftover-branch",
+      "kind": "fix",
+      "area": "tasks",
+      "title": "Moving a started task to another computer no longer stops at its own branch",
+      "body": "Moving a started task to a computer that runs work could stop with \"The branch … is taken. Give this task another branch name.\" when that computer had already fetched the task's pushed branch, and the task stayed where it was. The move now finishes on the task's own branch there. A branch of that name there that holds commits the task does not have is still never replaced: the move says so and leaves it as it was.",
+      "noPicture": "No view changes: moves that stopped on the task's own branch now finish.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

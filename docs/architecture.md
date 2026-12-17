@@ -361,6 +361,7 @@ The filing tool refuses invalid Git names and the names reserved for batches (`i
 At start, the allocator refuses a written name that is already taken, conflicts with an existing ref, or names the branch work goes into.
 It explains the refusal instead of rewriting the name.
 A computer that runs work makes the branch the home names, or answers the copy it already made on the branch it marks as the task's, and one from before names were sent makes `fm/task-<id>`; the home saves the branch the computer answers as the task's branch (`docs/helper.md`, "Its working copies").
+A started task that moves to another computer keeps its branch's name there, where a remote-tracking copy of it never makes the name taken (`docs/helper.md`, "Moving a started task").
 A task started before names came from the task keeps its `fm/task-<id>` branch.
 
 Persistence:

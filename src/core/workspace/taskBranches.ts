@@ -1,5 +1,5 @@
 import { BATCH_BRANCH_PREFIX } from "@shared/batches";
-import { defaultBranchName } from "./changeReading";
+import { defaultBranchName, isAncestor } from "./changeReading";
 import { git } from "./git";
 
 /**
@@ -109,6 +109,14 @@ export type TaskBranchStem = ({ name: string } | { stem: string }) & {
   savedByAnother: (branch: string) => boolean;
 };
 
+/**
+ * A started task's own branch, arriving where the task moves with its work
+ * at an exact commit (docs/helper.md, "Moving a started task"). The name is
+ * already the task's, so it is never chosen again there; a branch of that
+ * name there is weighed by `takeLeftoverBranch`.
+ */
+export type MovingTaskBranch = { moving: string };
+
 /** A placed working copy receives the home's final name; older orders carry the task ID's branch. */
 function taskBranchRequest(
   named: string | TaskBranchStem | undefined,
@@ -125,21 +133,57 @@ function taskBranchRequest(
 export async function branchForWorktree(
   repoDir: string,
   taskId: string,
-  named: string | TaskBranchStem | undefined,
+  named: string | TaskBranchStem | MovingTaskBranch | undefined,
   targets: (string | null | undefined)[],
 ) {
   const owned = await markedTaskBranch(repoDir, taskId);
   if (owned) return { branch: owned, mayExist: true };
-  const request = taskBranchRequest(named, taskId);
+  const request =
+    typeof named === "object" && "moving" in named ? named : taskBranchRequest(named, taskId);
   if (!request) return { branch: defaultTaskBranch(taskId), mayExist: true };
-  if (
-    "name" in request &&
-    (targets.includes(request.name) || request.name === (await defaultBranchName(repoDir)))
-  )
-    throw new Error(
-      `${request.name} is the branch work goes into. Give this task another branch name.`,
-    );
+  const exact = "moving" in request ? request.moving : "name" in request ? request.name : null;
+  if (exact && (targets.includes(exact) || exact === (await defaultBranchName(repoDir))))
+    throw new Error(`${exact} is the branch work goes into. Give this task another branch name.`);
+  // A remote-tracking copy of a moving task's branch, as another task's
+  // fetch here leaves one, is that same branch; a branch of its name here is
+  // weighed where the working copy is made (`takeLeftoverBranch`).
+  if ("moving" in request) return { branch: request.moving, mayExist: true };
   return { branch: await unusedTaskBranch({ taskId, repoDir, ...request }), mayExist: false };
+}
+
+/**
+ * Makes `branch`, already in `repoDir` under a moving task's own name, the
+ * task's at `head`, the commit its work arrives at: only when it belongs to
+ * no other task, is checked out in no working copy and holds no commit
+ * `head` lacks, so moving it loses nothing. Otherwise throws in words and
+ * leaves it as it was.
+ */
+export async function takeLeftoverBranch(
+  repoDir: string,
+  taskId: string,
+  branch: string,
+  head: string,
+): Promise<void> {
+  const ref = `refs/heads/${branch}`;
+  const owner = await taskOfBranch(repoDir, branch);
+  if (owner && owner !== taskId)
+    throw new Error(
+      `The branch ${branch} where this task moves belongs to another task, so the move left it as it was. The task moves there once that branch is gone.`,
+    );
+  const copies = await git(repoDir, ["worktree", "list", "--porcelain"]);
+  // i18n-exempt: Git’s porcelain output uses the literal field name branch in every locale.
+  if (copies.split("\n").includes(`branch ${ref}`))
+    throw new Error(
+      `The branch ${branch} is checked out in another working copy where this task moves, so the move left it as it was. The task moves there once no working copy there has it checked out.`,
+    );
+  const old = await git(repoDir, ["rev-parse", "--verify", `${ref}^{commit}`]);
+  if (old === head) return;
+  if (!(await isAncestor(repoDir, old, head)))
+    throw new Error(
+      `The branch ${branch} where this task moves holds commits this task does not have, so the move left it as it was. The task moves there once that branch is gone or holds only commits the task has.`,
+    );
+  // The old value makes git refuse a branch that changed since it was read.
+  await git(repoDir, ["update-ref", ref, head, old]);
 }
 
 /**

@@ -847,7 +847,7 @@ export class WorkingCopies {
             repoDir,
             { headSha: head },
             remote,
-            branch,
+            { moving: branch },
           )
         ).cwd;
       }

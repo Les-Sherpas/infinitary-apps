@@ -1623,6 +1623,8 @@ Nothing moves work on its own, to balance load or to fail over.
   A clean submodule is checked out again on the receiving side at the commit that left, or the unpack fails there.
   Unpacking writes nothing through a link already on the receiving side, the working copy and the task's folders themselves included, and reads and writes each file a piece at a time.
   A computer that runs work packs on `inf:working-copy:move-out`, and its pack comes here through `inf:working-copy:read` with the ref `move`; a computer that takes the task gets the bundle and the pack as source files and makes its working copy on `inf:working-copy:move-in`, on the branch the move named (`PlacedCopies.moveOut`, `moveIn`).
+  That name is already the task's, so a remote-tracking copy of it there, as another task's fetch leaves one, never makes it taken (`MovingTaskBranch`, `src/core/workspace/taskBranches.ts`).
+  A branch of that name already there becomes the task's at the moved commit only when it belongs to no other task, is checked out in no working copy and holds no commit the moved work lacks, so nothing it holds is lost (`takeLeftoverBranch`); otherwise the move does not finish, says which, and leaves that branch as it was.
   The side that unpacks checks each part's digest and then the restored index and working tree against the trees the packing side read, so what arrives is what left.
   A pack that cannot be made changes nothing: the move waits again and says why.
 - **One commit.**
@@ -1641,6 +1643,7 @@ Nothing moves work on its own, to balance load or to fail over.
 - **A move that does not finish.**
   A failure before the commit, or a quit while the work crossed, ends the move: the task stays where it was with its work and conversation, and its timeline and the feed say why ("its move to Mac mini did not finish: …").
   What the move made on the destination is removed (phase `undoing`), tried again while that computer is out of reach, and the lane's held work goes on where the task runs.
+  A task branch there with no folder beside it stays, since it may hold work that never moved, such as a branch the move refused to replace; the leftover rule saves its unmerged work here before it goes (above, "Leftovers").
 
 ### Moving a task off a computer that is out of reach
 

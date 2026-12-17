@@ -1343,7 +1343,9 @@ export class PlacedCopies {
    * closed for good, what it holds kept there as one commit only so the
    * copy can be removed, the copy removed, then the task's folder there.
    * Nothing of it comes here: the work it holds is the work that moved.
-   * Throws while that computer is out of reach or a step fails.
+   * A task branch there with no folder beside it stays for the leftover
+   * rule (`retireLeftover`). Throws while that computer is out of reach or
+   * a step fails.
    */
   retireMoved(deviceId: string, taskId: string): Promise<void> {
     return this.serial(taskId, async () => {
@@ -1351,7 +1353,10 @@ export class PlacedCopies {
         throw new Error(`${this.options.deviceName(deviceId)} is out of reach.`);
       await this.options.closeThere(deviceId, taskId, `move-close:${taskId}:${this.options.now()}`);
       const status = await this.ask(deviceId, "inf:working-copy:status", [{ task: taskId }]);
-      if (status.present) {
+      // A branch with no folder may hold work that never moved, such as a
+      // leftover a move refused to replace (`takeLeftoverBranch`): the
+      // leftover rule saves its unmerged work here before it goes.
+      if (status.present && status.folder !== null) {
         const stamp = this.options.now();
         const { kept } = await this.ask(deviceId, "inf:working-copy:keep", [
           { orderId: `move-keep:${taskId}:${stamp}`, task: taskId },
