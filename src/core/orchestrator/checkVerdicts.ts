@@ -57,6 +57,20 @@ function stillFails(
   return reading.complete === false || Boolean(reading.problem);
 }
 
+/** A checks exception cannot pass failures missing from these rows, even in an older saved reading. */
+export function namedFailedChecks(delivery: {
+  ci?: string;
+  headSha?: string;
+  ciRepair?: CheckRepairLedger;
+  checks?: CheckSnapshot;
+}): string[] {
+  const { ci, headSha, ciRepair } = delivery;
+  if (ci !== "red" || !headSha || !ciRepair) return [];
+  return (ciRepair.failures.find((reading) => reading.headSha === headSha)?.checks ?? []).filter(
+    (check) => check !== BATCH_CHECK && stillFails(delivery, headSha, check),
+  );
+}
+
 /**
  * The rows under a merge card's status line, one per failed check: the
  * crewmate's verdict first, then the check's name in mono on the same line,
@@ -77,15 +91,12 @@ export function checkVerdicts(
   },
   now: number,
 ): string {
-  const { ci, headSha, ciRepair, mainChecks } = delivery;
-  if (ci !== "red" || !headSha || !ciRepair) return "";
-  const failed = (
-    ciRepair.failures.find((reading) => reading.headSha === headSha)?.checks ?? []
-  ).filter((check) => check !== BATCH_CHECK && stillFails(delivery, headSha, check));
+  const { headSha, ciRepair, mainChecks } = delivery;
+  const failed = namedFailedChecks(delivery);
   const onMain = new Set(checksFailingOnMain(delivery));
   return failed
     .map((check) => {
-      const diagnosis = ciRepair.diagnoses.findLast(
+      const diagnosis = ciRepair?.diagnoses.findLast(
         (d) => d.headSha === headSha && d.check === check,
       );
       const main = onMain.has(check) ? mainChecks : undefined;

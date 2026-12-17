@@ -8,12 +8,13 @@ import {
   failedBatch,
   noCheckRan,
 } from "@shared/checkSnapshot";
-import { overridePasses, softHoldWords } from "@shared/holds";
+import { softHoldWords } from "@shared/holds";
 import { offersReviewDraft } from "@shared/pullReview";
 import { opensPullRequest } from "@shared/repos";
 import { CHECK_WORDS } from "@shared/vocabulary";
 import { appTool } from "../axi/appToolWords";
 import { CardRefusedError } from "../session/tools";
+import { currentChecksPassed } from "./branchCheckException";
 import type { CrewmateCardsHost } from "./crewmateCards";
 import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
 import { manualHoldWords } from "./deliveryWakes";
@@ -65,13 +66,12 @@ export function pendingCiGate(
     if (read.overall === "green" || read.overall === "merged") return "checked" as const;
     // The captain's override on the checks lets the card go up at the
     // version it covers; the merge reads the same record.
-    const delivery = deps.options.tasks.get(taskId)?.delivery;
+    const record = deps.options.tasks.get(taskId);
+    const delivery = record?.delivery;
     if (
-      overridePasses(
-        delivery,
-        "checks",
-        delivery?.headSha,
-        delivery?.prNumber === undefined ? undefined : (delivery.prUrl ?? null),
+      currentChecksPassed(
+        record,
+        record?.repoId ? deps.options.repos.get(record.repoId) : undefined,
       )
     )
       return "checked" as const;

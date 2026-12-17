@@ -640,7 +640,7 @@ export class CardActions {
     }
     const exception =
       chosen.passes === "checks" && source === "chrome"
-        ? this.merges.checkExceptionTarget(card)
+        ? this.merges.exceptionFromClick(card, actionId)
         : undefined;
     if (chosen.passes === "checks" && source === "chrome" && !exception)
       throw new CardChoiceUnavailableError("action-changed");

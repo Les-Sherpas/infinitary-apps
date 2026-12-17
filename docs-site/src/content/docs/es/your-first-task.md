@@ -11,7 +11,7 @@ source:
   "#4-the-merge-card":
     "e2cebaa298c2fa5b"
   "#5-merge-it":
-    "98f0599c4138f531"
+    "4535876858be7b50"
   "#6-after-the-merge":
     "77229c584df7e6f0"
   "#merging-without-asking":
@@ -88,6 +88,9 @@ Si las comprobaciones todavía están en curso, el botón dice **Fusionar cuando
 Haz clic en él, e Infinitary fusiona en cuanto se superen.
 Si las comprobaciones fallaron, el botón dice **Fusionar tras corregir los errores**.
 Haz clic en él, e Infinitary fusiona cuando los errores estén corregidos y se superen las comprobaciones.
+
+Si el cambio va a entrar en un lote, **Fusionar de todos modos** te permite aceptar las comprobaciones fallidas que aparecen en la tarjeta solo para esa versión de la rama.
+El lote sigue ejecutando sus propias comprobaciones.
 
 Para pedir un cambio en su lugar, escribe en el campo de la tarjeta, que dice «¿algo que agregar?», y presiona **Conversar**.
 El tripulante responde en un hilo junto a la tarjeta, y actualiza la tarjeta cuando ha terminado.

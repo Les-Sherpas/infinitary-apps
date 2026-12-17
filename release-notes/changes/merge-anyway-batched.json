@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "merge-anyway-batched",
+      "kind": "improvement",
+      "area": "projects",
+      "title": "Accept failed branch checks before a change joins a batch",
+      "body": "Merge anyway on a batched change’s card accepts the named failed checks for that version of the branch. Merge after fixing errors still waits for a fix. The batch runs its own checks either way.",
+      "picture": {
+        "dark": "merge-anyway-batched-dark.webp",
+        "light": "merge-anyway-batched-light.webp",
+        "alt": "The card lists unit-tests under Checks failed. Its buttons include Merge anyway and Merge after fixing errors."
+      },
+      "docsSite": ["your-first-task"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
