@@ -7,30 +7,39 @@ import type { ProcessReading } from "./processResources";
  * (docs/helper.md, "A task's machines"). A booted iOS or iPadOS simulator's
  * memory sits in the hundreds of programs its `launchd_sim` starts, not in
  * `launchd_sim` itself, so a tie that named only the launcher would leave the
- * simulator counted as no task's. A machine program another owner already
- * holds is left out, since that owner's tree counts it; a walk that meets an
- * owned program stops there, since that owner's tree is not the machine's.
+ * simulator counted as no task's. A machine another owner holds is left out,
+ * since it is not that tie's; one an owner that ties it holds, such as an
+ * emulator started from its task's shell, is kept, so it is still named. A
+ * program joins a machine only when it has no owner or the machine's, and a
+ * walk stops at a program another owner holds, since that tree is not the
+ * machine's.
  */
 export function machineMembers(
   rows: readonly ProcessReading[],
   owners: ReadonlyMap<number, string>,
-  machinePids: Iterable<number>,
+  machines: ReadonlyMap<number, readonly string[]>,
 ): Map<number, number> {
-  const machines = new Set([...machinePids].filter((pid) => !owners.has(pid)));
-  const members = new Map([...machines].map((pid) => [pid, pid] as const));
-  if (machines.size === 0) return members;
+  const listed = new Map<number, string | undefined>();
+  for (const [pid, taskIds] of machines) {
+    const owner = owners.get(pid);
+    if (owner === undefined || taskIds.includes(owner)) listed.set(pid, owner);
+  }
+  const members = new Map([...listed.keys()].map((pid) => [pid, pid] as const));
+  if (listed.size === 0) return members;
   const byPid = new Map(rows.map((row) => [row.pid, row]));
   for (const row of rows) {
-    if (owners.has(row.pid) || members.has(row.pid)) continue;
+    if (members.has(row.pid)) continue;
+    const own = owners.get(row.pid);
     const seen = new Set<number>([row.pid]);
     let parent = byPid.get(row.parent);
     while (parent && parent.pid > 1 && !seen.has(parent.pid)) {
       seen.add(parent.pid);
-      if (machines.has(parent.pid)) {
-        members.set(row.pid, parent.pid);
+      if (listed.has(parent.pid)) {
+        if (own === undefined || own === listed.get(parent.pid)) members.set(row.pid, parent.pid);
         break;
       }
-      if (owners.has(parent.pid)) break;
+      const above = owners.get(parent.pid);
+      if (above !== undefined && above !== own) break;
       parent = byPid.get(parent.parent);
     }
   }
@@ -51,7 +60,7 @@ export function machineHoldings(
   const members = machineMembers(
     rows,
     owners,
-    holdings.map((holding) => holding.pid),
+    new Map(holdings.map((holding) => [holding.pid, holding.taskIds])),
   );
   const byMachine = new Map(holdings.map((holding) => [holding.pid, holding]));
   const widened = new Map(owners);
@@ -61,7 +70,7 @@ export function machineHoldings(
     const holding = machine === undefined ? undefined : byMachine.get(machine);
     if (!holding || machine === undefined) continue;
     const [taskId, ...others] = holding.taskIds;
-    if (taskId && others.length === 0) widened.set(row.pid, taskId);
+    if (taskId && others.length === 0 && !owners.has(row.pid)) widened.set(row.pid, taskId);
     const size = sizes.get(machine) ?? { processCount: 0, residentBytes: 0 };
     size.processCount++;
     size.residentBytes += row.residentBytes;

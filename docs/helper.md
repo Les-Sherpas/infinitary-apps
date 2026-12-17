@@ -796,7 +796,7 @@ An Android emulator is its QEMU program, named by the `<name>.avd` folder that h
 A machine exactly one open task ties counts as that task's.
 So are the programs a tied machine started that no other owner holds (`src/core/placed/machineTrees.ts`): a simulator's memory sits in the hundreds of programs its `launchd_sim` starts.
 One that two or more tasks tie is shared and counts as no task's, as a program several tasks use does; one that none ties, such as Docker Desktop's single machine or the container tool's image builder, stays in everything else.
-The process reading lists each machine one or more tasks tie under `machines`: its runtime (`ios-simulator`, `android-avd`, `lima` and so on, or `machine` when no runtime's folder names it), its name in that folder, the tasks that tie it, and the programs and resident memory of its tree, so a memory warning names what each task holds and what several share.
+The process reading lists each machine one or more tasks tie under `machines`, including one a tying task's own tree or folder already holds, such as an emulator started from its shell: its runtime (`ios-simulator`, `android-avd`, `lima` and so on, or `machine` when no runtime's folder names it), its name in that folder, the tasks that tie it, and the programs and resident memory of its tree, so a memory warning names what each task holds and what several share.
 A registered root, group or folder decides first, and the ties count only in the memory reading: a disk reading's writers, and the disk floor's pauses, never count a machine by them.
 Windows reads no machines: WSL 2 runs every distribution in one machine they share, and Hyper-V runs its machines in the system account's worker programs, whose files this user cannot list.
 

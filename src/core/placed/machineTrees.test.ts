@@ -135,4 +135,47 @@ describe("a task's simulators and emulators", () => {
       { pid: 4242, kind: "android-avd", name: "f170631d-pixel", taskIds: ["f170631d"] },
     ]);
   });
+
+  // INF-14917: an emulator a crewmate starts from its shell stays in its
+  // task's tree, so it counts already; the warning must still name it.
+  it("lists an emulator its own task's tree holds by kind, name and size, and leaves its owners alone", () => {
+    const shell = 60411;
+    const qemu: ProcessReading = {
+      pid: 60420,
+      parent: shell,
+      group: 60411,
+      started: "Wed Dec 16 22:04:10 2026",
+      cpuMs: 0,
+      residentBytes: 3_912_220 * 1024,
+    };
+    const crashpad: ProcessReading = {
+      pid: 60427,
+      parent: qemu.pid,
+      group: 60411,
+      started: "Wed Dec 16 22:04:12 2026",
+      cpuMs: 0,
+      residentBytes: 4_816 * 1024,
+    };
+    const owners = new Map([
+      [qemu.pid, "f170631d"],
+      [crashpad.pid, "f170631d"],
+    ]);
+    const holding: MachineHolding = {
+      pid: qemu.pid,
+      kind: "android-avd",
+      name: "f170631d-pixel",
+      taskIds: ["f170631d"],
+    };
+    const { owners: after, machines } = machineHoldings([qemu, crashpad], owners, [holding]);
+    expect(machines).toEqual([
+      {
+        kind: "android-avd",
+        name: "f170631d-pixel",
+        taskIds: ["f170631d"],
+        processCount: 2,
+        residentBytes: (3_912_220 + 4_816) * 1024,
+      },
+    ]);
+    expect(after).toEqual(owners);
+  });
 });
