@@ -1,12 +1,13 @@
 import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
-import type {
-  FrameVoteQuestion,
-  FrameVoteQuestionState,
-  FrameVoteState,
+import {
+  type FrameVoteQuestion,
+  type FrameVoteQuestionState,
+  type FrameVoteState,
+  VOTE_QUESTIONS_MAX,
 } from "@shared/plugins/frameVoteScript";
 import type { ShareKeys } from "@shared/share/sealing";
-import { SHARED_QUESTIONS_MAX, type VoteSubject, voteDigests } from "@shared/share/sharedCard";
+import { type VoteSubject, voteDigests } from "@shared/share/sharedCard";
 
 /**
  * Votes on a shared card (docs/card-links.md, "Votes"): which digest each option and button votes under, what the
@@ -43,7 +44,7 @@ export async function voteBook(
     const options = new Map<string, Ballot>();
     for (const option of question.options) {
       // A question that takes several answers votes each tick on its own, so each tick counts toward the bound.
-      if (digested >= SHARED_QUESTIONS_MAX) break;
+      if (digested >= VOTE_QUESTIONS_MAX) break;
       const subject: VoteSubject = {
         kind: question.many ? "tick" : "one",
         name: question.name,
@@ -74,8 +75,17 @@ export function pressed(
   return mine === ballot.o ? { t: "unvote", q: ballot.q } : { t: "vote", q: ballot.q, o: ballot.o };
 }
 
-/** How many votes a question holds, and how many each of its options does when this browser may see them. */
-type Counted = { total: number; shown: boolean; counts: Map<string, number>; mine: Set<string> };
+/**
+ * How many votes a question holds, and how many each of its options does when this browser may see them: `known` when
+ * the service sent the split, which it does only to a browser that voted on the question.
+ */
+type Counted = {
+  total: number;
+  shown: boolean;
+  known: boolean;
+  counts: Map<string, number>;
+  mine: Set<string>;
+};
 
 function counted(
   ballots: readonly Ballot[],
@@ -87,7 +97,8 @@ function counted(
   let total = 0;
   let shown = false;
   if (many) {
-    // Each tick is its own question to the service: the group shows its split once this browser ticked any of it.
+    // Each tick is its own question to the service, so each tick's total is its own count: the group shows its split
+    // once this browser ticked any of it.
     for (const ballot of ballots) {
       const tally = tallies.get(ballot.q);
       const value = ballot.subject.kind === "tick" ? ballot.subject.value : "";
@@ -101,11 +112,11 @@ function counted(
       } else counts.set(value, tally.total);
       total += counts.get(value) ?? 0;
     }
-    return { total, shown, counts, mine };
+    return { total, shown, known: true, counts, mine };
   }
   const tally = ballots[0] ? tallies.get(ballots[0].q) : undefined;
-  if (!tally) return { total: 0, shown: false, counts, mine };
-  if (!("counts" in tally)) return { total: tally.total, shown: false, counts, mine };
+  if (!tally) return { total: 0, shown: false, known: false, counts, mine };
+  if (!("counts" in tally)) return { total: tally.total, shown: false, known: false, counts, mine };
   for (const ballot of ballots) {
     const value = ballot.subject.kind === "button" ? ballot.subject.id : ballot.subject.value;
     const count = tally.counts[ballot.o] ?? 0;
@@ -113,13 +124,18 @@ function counted(
     total += count;
     if (tally.mine === ballot.o) mine.add(value);
   }
-  return { total, shown: mine.size > 0, counts, mine };
+  return { total, shown: mine.size > 0, known: true, counts, mine };
 }
 
 /** Who this browser is counted as: the name it typed, else its guest number. */
 export type Counter = { name?: string; guest?: number };
 
-function counterWords(counter: Counter): string {
+/**
+ * The line under a vote. In the card's frame it never names who: names stay on the page outside the frame, which
+ * hears only counts and where to draw them (docs/card-links.md, "What the frame hears").
+ */
+function counterWords(counter: Counter, inFrame: boolean): string {
+  if (inFrame) return m.shareCounted();
   if (counter.name) return m.shareCountedAsName({ name: counter.name });
   if (counter.guest !== undefined)
     return m.shareCountedAsGuest({ guest: formatNumber(counter.guest) });
@@ -131,11 +147,12 @@ function questionLine(
   count: Counted,
   closed: boolean,
   counter: Counter,
+  inFrame: boolean,
 ): Pick<FrameVoteQuestionState, "line" | "acts"> {
   if (closed) return { line: m.shareVotesClosed({ count: count.total }), acts: [] };
   if (count.mine.size > 0)
     return {
-      line: counterWords(counter),
+      line: counterWords(counter, inFrame),
       acts: [
         ...(counter.name ? [] : [{ act: "name" as const, label: m.shareAddYourName() }]),
         { act: "why" as const, label: m.shareSayWhy() },
@@ -157,8 +174,8 @@ export function voteState(
   for (const [name, options] of book.options) {
     const many = book.many.get(name) === true;
     const count = counted([...options.values()], tallies, many);
-    // Once voting closed, everyone sees how it ended.
-    const shown = count.shown || (closed && count.total > 0);
+    // Once voting closed, the split shows wherever the service sent it; a browser that never voted gets only the total.
+    const shown = count.shown || (closed && count.known && count.total > 0);
     const countWords: Record<string, string> = {};
     for (const [value, n] of count.counts) countWords[value] = formatNumber(n);
     questions[name] = {
@@ -166,7 +183,7 @@ export function voteState(
       counts: Object.fromEntries(count.counts),
       countWords,
       mine: [...count.mine],
-      ...questionLine(count, closed, counter),
+      ...questionLine(count, closed, counter, true),
     };
   }
   return { infVotes: 1, type: "state", readOnly: false, closed, questions };
@@ -186,11 +203,11 @@ export function buttonState(
   acts: FrameVoteQuestionState["acts"];
 } {
   const count = counted([...book.buttons.values()], tallies, false);
-  const shown = count.shown || (closed && count.total > 0);
+  const shown = count.shown || (closed && count.known && count.total > 0);
   return {
     shown,
     counts: count.counts,
     mine: [...count.mine][0],
-    ...questionLine(count, closed, counter),
+    ...questionLine(count, closed, counter, false),
   };
 }

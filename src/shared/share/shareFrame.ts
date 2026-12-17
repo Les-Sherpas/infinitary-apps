@@ -9,7 +9,10 @@ import { FRAME_BRIDGE_SHA256 } from "../plugins/frameScript";
 /** The frame's first page, which writes the card's document it is handed and nothing else. */
 export const FRAME_SHELL_PATH = "/frame.html";
 
-/** The card document's policy; `scriptHashes` are the vote script's and, where they run, the card's own. */
+/** The bot check's page at the frame's address, so the check's script never runs beside the link's key. */
+export const CHECK_SHELL_PATH = "/check.html";
+
+/** The card document's policy; `scriptHashes` are the app's own scripts beside the bridge, never the card's. */
 export function shareFrameCsp(scriptHashes: readonly string[]): string {
   const scripts = [FRAME_BRIDGE_SHA256, ...scriptHashes].map((hash) => `'${hash}'`).join(" ");
   // i18n-exempt: a content security policy, read by the browser and never shown as words

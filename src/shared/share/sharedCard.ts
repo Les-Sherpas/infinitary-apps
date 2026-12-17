@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { frameAnnotationTargetSchema } from "../plugins/bridge";
+import { VOTE_QUESTIONS_MAX } from "../plugins/frameVoteScript";
 import { type ShareKeys, voteDigest } from "./sealing";
 
 /**
@@ -18,10 +19,6 @@ export const SHARED_CARD_MAX_BYTES = 25 * 1024 * 1024;
 export const SHARED_NOTE_MAX = 2_000;
 /** The longest name a person may type for themselves. */
 export const SHARED_NAME_MAX = 60;
-/** The longest question name or option value the page digests; longer ones are not voted on. */
-export const SHARED_VOTE_WORD_MAX = 200;
-/** The most questions one card offers votes on, the share service's own bound. */
-export const SHARED_QUESTIONS_MAX = 200;
 
 /**
  * The link the page was opened with: its id and key, or why it cannot open. A link pasted without its part after `#`
@@ -60,7 +57,7 @@ export const sharedCardSchema = z.strictObject({
   /** The card's buttons, which the page offers as "What would you do?"; never anything that acts. */
   buttons: z
     .array(z.strictObject({ id: z.string().min(1).max(64), label: z.string().min(1).max(120) }))
-    .max(SHARED_QUESTIONS_MAX),
+    .max(VOTE_QUESTIONS_MAX),
 });
 export type SharedCard = z.infer<typeof sharedCardSchema>;
 

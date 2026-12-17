@@ -9055,7 +9055,6 @@
     <string name="sharePausedHeading">هذه الصفحة متوقفة مؤقتًا</string>
     <string name="sharePausedSaid">أبلغ عنها أشخاص، لذا هي مخفية إلى أن يراجعها أحد.</string>
     <string name="sharePicture">صورة</string>
-    <string name="sharePlaceHint">اسحب فوق الصورة لترك ملاحظة على موضع واحد.</string>
     <string name="sharePlaceIn">موضع في: %1$s</string>
     <string name="sharePointAt">الإشارة إلى</string>
     <string name="sharePointing">الإشارة: اختر جزءًا</string>
@@ -9086,8 +9085,10 @@
     <string name="shareTryAgain">إعادة المحاولة</string>
     <string name="shareUnavailableHeading">لا يمكن عرض هذه البطاقة الآن</string>
     <string name="shareUnavailableSaid">خدمة المشاركة لا تستجيب. أعد المحاولة بعد بضع دقائق.</string>
+    <string name="shareUncontainedAsk">اطلب من الشخص الذي شاركها أن يشاركها معك بطريقة أخرى.</string>
+    <string name="shareUncontainedAskName">اطلب من %1$s أن يشاركها معك بطريقة أخرى.</string>
     <string name="shareUncontainedHeading">لا يمكن عرض هذه البطاقة على الويب</string>
-    <string name="shareUncontainedSaid">تشغّل هذه البطاقة نصوصًا برمجية خاصة بها، ولا يستطيع أي متصفح منعها من إرسال ما تقرؤه إلى موقع آخر.</string>
+    <string name="shareUncontainedSaid">تحمل هذه البطاقة نصوصًا برمجية خاصة بها، ولا يستطيع أي متصفح ويب منعها من إرسال ما تقرؤه إلى موقع آخر، لذا لا يُحمَّل منها شيء هنا.</string>
     <string name="shareUpdated">حدّث %1$s هذه البطاقة. بدأ التصويت على الخيارات التي تغيرت من جديد.</string>
     <string name="shareVerifyAgain">تحقق مرة أخرى من أنك إنسان، ثم أعد المحاولة.</string>
     <string name="shareVerifyFailed">لم يُجتز التحقق، لذا لم يُرسَل شيء.</string>

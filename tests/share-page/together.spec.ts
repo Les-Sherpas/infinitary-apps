@@ -15,7 +15,7 @@ test("two browsers vote and write at once and see each other", async ({ browser 
   const under = (frame: typeof a) => frame.locator("[data-inf-vote-under]").first();
 
   await (await option(a, "sealed", "all")).click();
-  await expect(under(a)).toContainText("Counted as Guest 1.");
+  await expect(under(a)).toContainText("Your vote counts.");
   // The second browser has not voted: a count, never the split.
   await expect(under(b)).toHaveText("1 vote so far. Vote to see how it went.");
   await expect(b.locator("[data-inf-vote-count]")).toHaveCount(0);
@@ -30,7 +30,7 @@ test("two browsers vote and write at once and see each other", async ({ browser 
       await first.getByRole("button", { name: "Post" }).click();
     })(),
   ]);
-  await expect(under(b)).toContainText("Counted as Guest 2.");
+  await expect(under(b)).toContainText("Your vote counts.");
   // Both now see the split: one each.
   await expect(a.locator("[data-inf-vote-count]")).toHaveText(["1", "1", "0", "0"]);
   await expect(b.locator("[data-inf-vote-count]")).toHaveText(["1", "1", "0", "0"]);

@@ -7279,7 +7279,6 @@ public enum PhoneMessages {
     public static func `sharePausedHeading`() -> String { PhoneWords.format("sharePausedHeading", []) }
     public static func `sharePausedSaid`() -> String { PhoneWords.format("sharePausedSaid", []) }
     public static func `sharePicture`() -> String { PhoneWords.format("sharePicture", []) }
-    public static func `sharePlaceHint`() -> String { PhoneWords.format("sharePlaceHint", []) }
     public static func `sharePlaceIn`(`excerpt`: String) -> String { PhoneWords.format("sharePlaceIn", [`excerpt`]) }
     public static func `sharePointAt`() -> String { PhoneWords.format("sharePointAt", []) }
     public static func `sharePointing`() -> String { PhoneWords.format("sharePointing", []) }
@@ -7310,6 +7309,8 @@ public enum PhoneMessages {
     public static func `shareTryAgain`() -> String { PhoneWords.format("shareTryAgain", []) }
     public static func `shareUnavailableHeading`() -> String { PhoneWords.format("shareUnavailableHeading", []) }
     public static func `shareUnavailableSaid`() -> String { PhoneWords.format("shareUnavailableSaid", []) }
+    public static func `shareUncontainedAsk`() -> String { PhoneWords.format("shareUncontainedAsk", []) }
+    public static func `shareUncontainedAskName`(`name`: String) -> String { PhoneWords.format("shareUncontainedAskName", [`name`]) }
     public static func `shareUncontainedHeading`() -> String { PhoneWords.format("shareUncontainedHeading", []) }
     public static func `shareUncontainedSaid`() -> String { PhoneWords.format("shareUncontainedSaid", []) }
     public static func `shareUpdated`(`name`: String) -> String { PhoneWords.format("shareUpdated", [`name`]) }
@@ -15282,7 +15283,6 @@ extension PhoneWords {
         "sharePausedHeading": [],
         "sharePausedSaid": [],
         "sharePicture": [],
-        "sharePlaceHint": [],
         "sharePlaceIn": ["excerpt"],
         "sharePointAt": [],
         "sharePointing": [],
@@ -15313,6 +15313,8 @@ extension PhoneWords {
         "shareTryAgain": [],
         "shareUnavailableHeading": [],
         "shareUnavailableSaid": [],
+        "shareUncontainedAsk": [],
+        "shareUncontainedAskName": ["name"],
         "shareUncontainedHeading": [],
         "shareUncontainedSaid": [],
         "shareUpdated": ["name"],

@@ -219952,39 +219952,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Picture`;
   }
-  function sharePlaceHint() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `اسحب فوق الصورة لترك ملاحظة على موضع واحد.`;
-      case "de":
-        return `Zieh über das Bild, um eine Notiz zu einer Stelle zu hinterlassen.`;
-      case "es":
-        return `Arrastra sobre la imagen para dejar una nota en un lugar.`;
-      case "fr":
-        return `Faites glisser sur l’image pour laisser une note à un endroit.`;
-      case "ja":
-        return `画像の上をドラッグすると、1か所にメモを残せます。`;
-      case "ko":
-        return `이미지 위를 드래그해 한 곳에 메모를 남기세요.`;
-      case "pl":
-        return `Przeciągnij po obrazie, aby dodać uwagę do jednego miejsca.`;
-      case "pt-BR":
-        return `Arraste sobre a imagem para deixar uma nota em um lugar.`;
-      case "ru":
-        return `Проведите по изображению, чтобы оставить пометку к одному месту.`;
-      case "vi":
-        return `Kéo trên ảnh để để lại ghi chú tại một vị trí.`;
-      case "zh-Hans":
-        return `在图片上拖动，为某个位置留下批注。`;
-      case "zh-Hant":
-        return `在圖片上拖曳，為某個位置留下筆記。`;
-      case "en-XA":
-        return `[Ðŕáĝ öṽéŕ ţĥé þîçţûŕé ţö ļéáṽé á ñöţé öñ öñé þļáçé. ~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Drag over the picture to leave a note on one place.‬`;
-    }
-    return `Drag over the picture to leave a note on one place.`;
-  }
   function sharePlaceIn(input2) {
     const excerpt = input2.excerpt;
     switch (currentLanguage()) {
@@ -220978,6 +220945,73 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Sharing is not answering. Try again in a few minutes.`;
   }
+  function shareUncontainedAsk() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اطلب من الشخص الذي شاركها أن يشاركها معك بطريقة أخرى.`;
+      case "de":
+        return `Bitte die Person, die sie geteilt hat, sie dir auf anderem Weg zu teilen.`;
+      case "es":
+        return `Pide a la persona que la compartió que te la comparta de otra forma.`;
+      case "fr":
+        return `Demandez à la personne qui l’a partagée de vous la partager autrement.`;
+      case "ja":
+        return `共有した人に別の方法で共有してもらってください。`;
+      case "ko":
+        return `공유한 사람에게 다른 방법으로 공유해 달라고 요청하세요.`;
+      case "pl":
+        return `Poproś osobę, która ją udostępniła, o udostępnienie jej w inny sposób.`;
+      case "pt-BR":
+        return `Peça à pessoa que compartilhou que compartilhe com você de outra forma.`;
+      case "ru":
+        return `Попросите человека, который ею поделился, поделиться другим способом.`;
+      case "vi":
+        return `Hãy nhờ người đã chia sẻ gửi cho bạn theo cách khác.`;
+      case "zh-Hans":
+        return `请让分享它的人用其他方式与你分享。`;
+      case "zh-Hant":
+        return `請讓分享它的人用其他方式與你分享。`;
+      case "en-XA":
+        return `[Åšķ ţĥé þéŕšöñ ŵĥö šĥáŕéð îţ ţö šĥáŕé îţ ŵîţĥ ýöû áñöţĥéŕ ŵáý. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Ask the person who shared it to share it with you another way.‬`;
+    }
+    return `Ask the person who shared it to share it with you another way.`;
+  }
+  function shareUncontainedAskName(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `اطلب من ${name} أن يشاركها معك بطريقة أخرى.`;
+      case "de":
+        return `Bitte ${name}, sie dir auf anderem Weg zu teilen.`;
+      case "es":
+        return `Pide a ${name} que te la comparta de otra forma.`;
+      case "fr":
+        return `Demandez à ${name} de vous la partager autrement.`;
+      case "ja":
+        return `${name} に別の方法で共有してもらってください。`;
+      case "ko":
+        return `${name}님에게 다른 방법으로 공유해 달라고 요청하세요.`;
+      case "pl":
+        return `Poproś osobę ${name} o udostępnienie jej w inny sposób.`;
+      case "pt-BR":
+        return `Peça a ${name} que compartilhe com você de outra forma.`;
+      case "ru":
+        return `Попросите ${name} поделиться ею с вами другим способом.`;
+      case "vi":
+        return `Hãy nhờ ${name} chia sẻ với bạn theo cách khác.`;
+      case "zh-Hans":
+        return `请让 ${name} 用其他方式与你分享。`;
+      case "zh-Hant":
+        return `請讓 ${name} 用其他方式與你分享。`;
+      case "en-XA":
+        return `[Åšķ ${name} ţö šĥáŕé îţ ŵîţĥ ýöû áñöţĥéŕ ŵáý. ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Ask ‬${name}‮ to share it with you another way.‬`;
+    }
+    return `Ask ${name} to share it with you another way.`;
+  }
   function shareUncontainedHeading() {
     switch (currentLanguage()) {
       case "ar":
@@ -221014,35 +221048,35 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function shareUncontainedSaid() {
     switch (currentLanguage()) {
       case "ar":
-        return `تشغّل هذه البطاقة نصوصًا برمجية خاصة بها، ولا يستطيع أي متصفح منعها من إرسال ما تقرؤه إلى موقع آخر.`;
+        return `تحمل هذه البطاقة نصوصًا برمجية خاصة بها، ولا يستطيع أي متصفح ويب منعها من إرسال ما تقرؤه إلى موقع آخر، لذا لا يُحمَّل منها شيء هنا.`;
       case "de":
-        return `Diese Karte führt eigene Skripte aus, und kein Webbrowser kann sie daran hindern, das, was sie lesen, an eine andere Website zu senden.`;
+        return `Diese Karte enthält eigene Skripte, und kein Webbrowser kann sie daran hindern, das, was sie lesen, an eine andere Website zu senden. Deshalb wird hier nichts davon geladen.`;
       case "es":
-        return `Esta tarjeta ejecuta scripts propios, y ningún navegador puede impedir que envíen lo que leen a otro sitio.`;
+        return `Esta tarjeta lleva sus propios scripts, y ningún navegador puede impedir que envíen lo que leen a otro sitio, así que aquí no se carga nada de ella.`;
       case "fr":
-        return `Cette carte exécute ses propres scripts, et aucun navigateur ne peut les empêcher d’envoyer ce qu’ils lisent à un autre site.`;
+        return `Cette carte contient ses propres scripts, et aucun navigateur ne peut les empêcher d’envoyer ce qu’ils lisent à un autre site : rien d’elle ne se charge ici.`;
       case "ja":
-        return `このカードは独自のスクリプトを実行します。どのウェブブラウザでも、スクリプトが読み取った内容を別のサイトに送信するのを防げません。`;
+        return `このカードには独自のスクリプトが含まれており、どのウェブブラウザでも、スクリプトが読み取った内容を別のサイトに送信するのを防げません。そのため、ここでは何も読み込みません。`;
       case "ko":
-        return `이 카드는 자체 스크립트를 실행하는데, 어떤 웹 브라우저도 스크립트가 읽은 내용을 다른 사이트로 보내지 못하게 막을 수 없어요.`;
+        return `이 카드에는 자체 스크립트가 들어 있고, 어떤 웹 브라우저도 스크립트가 읽은 내용을 다른 사이트로 보내는 것을 막을 수 없어 여기서는 아무것도 불러오지 않습니다.`;
       case "pl":
-        return `Ta karta uruchamia własne skrypty, a żadna przeglądarka nie potrafi powstrzymać ich przed wysyłaniem tego, co odczytają, do innej witryny.`;
+        return `Ta karta zawiera własne skrypty, a żadna przeglądarka nie może powstrzymać ich przed wysłaniem tego, co odczytają, do innej witryny, więc nic z niej nie wczytuje się tutaj.`;
       case "pt-BR":
-        return `Este cartão executa scripts próprios, e nenhum navegador consegue impedir que eles enviem o que leem para outro site.`;
+        return `Este cartão traz scripts próprios, e nenhum navegador consegue impedir que eles enviem o que leem para outro site, então nada dele é carregado aqui.`;
       case "ru":
-        return `Эта карточка запускает собственные скрипты, и ни один браузер не может запретить им отправлять то, что они читают, на другой сайт.`;
+        return `Эта карточка содержит собственные скрипты, и ни один браузер не может помешать им отправить прочитанное на другой сайт, поэтому здесь ничего из неё не загружается.`;
       case "vi":
-        return `Thẻ này chạy script riêng, và không trình duyệt web nào có thể ngăn chúng gửi những gì chúng đọc được sang một trang web khác.`;
+        return `Thẻ này chứa script riêng, và không trình duyệt nào ngăn được script gửi những gì nó đọc sang trang khác, nên ở đây không tải gì từ thẻ.`;
       case "zh-Hans":
-        return `这张卡片会运行自身的脚本，任何网页浏览器都无法阻止这些脚本把读取到的内容发送到其他网站。`;
+        return `这张卡片带有自己的脚本，任何网页浏览器都无法阻止脚本把读到的内容发送到其他网站，因此这里不会加载其中任何内容。`;
       case "zh-Hant":
-        return `這張卡片會執行自己的指令碼，任何網頁瀏覽器都無法阻止這些指令碼把讀到的內容送到其他網站。`;
+        return `這張卡片帶有自己的指令碼，任何網頁瀏覽器都無法阻止指令碼把讀到的內容傳送到其他網站，因此這裡不會載入其中任何內容。`;
       case "en-XA":
-        return `[Ţĥîš çáŕð ŕûñš šçŕîþţš öƒ îţš öŵñ, áñð ñö ŵéƀ ƀŕöŵšéŕ çáñ ķééþ ţĥéɱ ƒŕöɱ šéñðîñĝ ŵĥáţ ţĥéý ŕéáð ţö áñöţĥéŕ šîţé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš çáŕð çáŕŕîéš šçŕîþţš öƒ îţš öŵñ, áñð ñö ŵéƀ ƀŕöŵšéŕ çáñ ķééþ ţĥéɱ ƒŕöɱ šéñðîñĝ ŵĥáţ ţĥéý ŕéáð ţö áñöţĥéŕ šîţé, šö ñöţĥîñĝ öƒ îţ ļöáðš ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This card runs scripts of its own, and no web browser can keep them from sending what they read to another site.‬`;
+        return `‮This card carries scripts of its own, and no web browser can keep them from sending what they read to another site, so nothing of it loads here.‬`;
     }
-    return `This card runs scripts of its own, and no web browser can keep them from sending what they read to another site.`;
+    return `This card carries scripts of its own, and no web browser can keep them from sending what they read to another site, so nothing of it loads here.`;
   }
   function shareUpdated(input2) {
     const name = input2.name;
@@ -251585,7 +251619,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     sharePausedHeading,
     sharePausedSaid,
     sharePicture,
-    sharePlaceHint,
     sharePlaceIn,
     sharePointAt,
     sharePointing,
@@ -251616,6 +251649,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     shareTryAgain,
     shareUnavailableHeading,
     shareUnavailableSaid,
+    shareUncontainedAsk,
+    shareUncontainedAskName,
     shareUncontainedHeading,
     shareUncontainedSaid,
     shareUpdated,
@@ -258229,7 +258264,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "sharePausedHeading": [],
     "sharePausedSaid": [],
     "sharePicture": [],
-    "sharePlaceHint": [],
     "sharePlaceIn": ["excerpt"],
     "sharePointAt": [],
     "sharePointing": [],
@@ -258260,6 +258294,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "shareTryAgain": [],
     "shareUnavailableHeading": [],
     "shareUnavailableSaid": [],
+    "shareUncontainedAsk": [],
+    "shareUncontainedAskName": ["name"],
     "shareUncontainedHeading": [],
     "shareUncontainedSaid": [],
     "shareUpdated": ["name"],

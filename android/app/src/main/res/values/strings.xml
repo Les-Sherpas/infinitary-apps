@@ -8039,7 +8039,6 @@
     <string name="sharePausedHeading">This page is paused</string>
     <string name="sharePausedSaid">People reported it, so it is hidden until someone looks at it.</string>
     <string name="sharePicture">Picture</string>
-    <string name="sharePlaceHint">Drag over the picture to leave a note on one place.</string>
     <string name="sharePlaceIn">A place in: %1$s</string>
     <string name="sharePointAt">Point at</string>
     <string name="sharePointing">Pointing: pick a part</string>
@@ -8070,8 +8069,10 @@
     <string name="shareTryAgain">Try again</string>
     <string name="shareUnavailableHeading">This card cannot be shown now</string>
     <string name="shareUnavailableSaid">Sharing is not answering. Try again in a few minutes.</string>
+    <string name="shareUncontainedAsk">Ask the person who shared it to share it with you another way.</string>
+    <string name="shareUncontainedAskName">Ask %1$s to share it with you another way.</string>
     <string name="shareUncontainedHeading">This card cannot be shown on the web</string>
-    <string name="shareUncontainedSaid">This card runs scripts of its own, and no web browser can keep them from sending what they read to another site.</string>
+    <string name="shareUncontainedSaid">This card carries scripts of its own, and no web browser can keep them from sending what they read to another site, so nothing of it loads here.</string>
     <string name="shareUpdated">%1$s updated this card. Votes on changed options started again.</string>
     <string name="shareVerifyAgain">Check again that you are a person, then try once more.</string>
     <string name="shareVerifyFailed">The check did not pass, so nothing was sent.</string>

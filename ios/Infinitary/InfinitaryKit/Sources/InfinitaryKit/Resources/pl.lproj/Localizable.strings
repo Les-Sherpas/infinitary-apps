@@ -7020,7 +7020,6 @@
 "sharePausedHeading" = "Ta strona jest wstrzymana";
 "sharePausedSaid" = "Została zgłoszona, więc jest ukryta, dopóki ktoś jej nie sprawdzi.";
 "sharePicture" = "Obraz";
-"sharePlaceHint" = "Przeciągnij po obrazie, aby dodać uwagę do jednego miejsca.";
 "sharePlaceIn" = "Miejsce w: %1$@";
 "sharePointAt" = "Wskaż";
 "sharePointing" = "Wskazywanie: wybierz część";
@@ -7051,8 +7050,10 @@
 "shareTryAgain" = "Spróbuj ponownie";
 "shareUnavailableHeading" = "Nie można teraz pokazać tej karty";
 "shareUnavailableSaid" = "Udostępnianie nie odpowiada. Spróbuj ponownie za kilka minut.";
+"shareUncontainedAsk" = "Poproś osobę, która ją udostępniła, o udostępnienie jej w inny sposób.";
+"shareUncontainedAskName" = "Poproś osobę %1$@ o udostępnienie jej w inny sposób.";
 "shareUncontainedHeading" = "Nie można pokazać tej karty w internecie";
-"shareUncontainedSaid" = "Ta karta uruchamia własne skrypty, a żadna przeglądarka nie potrafi powstrzymać ich przed wysyłaniem tego, co odczytają, do innej witryny.";
+"shareUncontainedSaid" = "Ta karta zawiera własne skrypty, a żadna przeglądarka nie może powstrzymać ich przed wysłaniem tego, co odczytają, do innej witryny, więc nic z niej nie wczytuje się tutaj.";
 "shareUpdated" = "%1$@: karta zaktualizowana. Głosowanie nad zmienionymi opcjami zaczęło się od nowa.";
 "shareVerifyAgain" = "Potwierdź jeszcze raz, że jesteś człowiekiem, i spróbuj ponownie.";
 "shareVerifyFailed" = "Weryfikacja się nie powiodła, więc nic nie zostało wysłane.";

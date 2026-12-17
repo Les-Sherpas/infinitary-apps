@@ -25,8 +25,8 @@ export const SHARE_FRAME_ORIGIN = "https://share-frame.getinfinitary.com";
 export const TURNSTILE_SCRIPT = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
 /**
  * The Turnstile widget's site key for the published page. Empty until the widget is made for the page's address
- * (docs/share-service.md, "Turnstile and the two secrets"); with none, the page asks for no check and the service
- * refuses votes, notes and reports.
+ * (docs/share-service.md, "Turnstile and the two secrets"); with none, the check fails at once and the page says
+ * nothing was sent, so no vote, note or report goes out.
  */
 export const TURNSTILE_SITE = "";
 
@@ -51,13 +51,13 @@ export function shareHeaders(options: SharePageOptions): string {
   const turnstile = originOf(options.turnstileScript);
   const page = [
     "default-src 'none'",
-    `script-src 'self' ${turnstile}`,
+    "script-src 'self'",
     "style-src 'self' 'unsafe-inline'",
     "font-src 'self'",
     "img-src 'self' data: blob:",
     `connect-src 'self' ${service} ${live}`,
     // Only the frame's first page: a card that navigates its frame anywhere else is refused by this page's policy.
-    `frame-src ${options.frameOrigin}/frame.html ${turnstile}`,
+    `frame-src ${options.frameOrigin}/frame.html ${options.frameOrigin}/check.html`,
     "base-uri 'none'",
     "form-action 'none'",
     "frame-ancestors 'none'",
@@ -74,6 +74,18 @@ export function shareHeaders(options: SharePageOptions): string {
     "form-action 'none'",
     `frame-ancestors ${options.pageOrigin}`,
   ].join("; ");
+  // The bot check alone, at the frame's address: Turnstile's script and frames, and nothing of the page's.
+  const check = [
+    "default-src 'none'",
+    `script-src 'unsafe-inline' ${turnstile}`,
+    `frame-src ${turnstile}`,
+    `connect-src ${turnstile}`,
+    `img-src ${turnstile} data:`,
+    "style-src 'unsafe-inline'",
+    "base-uri 'none'",
+    "form-action 'none'",
+    `frame-ancestors ${options.pageOrigin}`,
+  ].join("; ");
   return [
     "/*",
     "  X-Robots-Tag: noindex, nofollow, noarchive",
@@ -86,6 +98,11 @@ export function shareHeaders(options: SharePageOptions): string {
     "/frame.html",
     `  Content-Security-Policy: ${frame}`,
     "  Cross-Origin-Resource-Policy: same-origin",
+    // A resource hint's connection is outside every policy above; the page also takes hints out of the card.
+    "  X-DNS-Prefetch-Control: off",
+    "  Connection-Allowlist: ()",
+    "/check.html",
+    `  Content-Security-Policy: ${check}`,
     "/assets/*",
     "  Cache-Control: public, max-age=31536000, immutable",
     "/fonts/*",
@@ -94,9 +111,10 @@ export function shareHeaders(options: SharePageOptions): string {
   ].join("\n");
 }
 
-/** Writes the page's addresses into its two pages, where the page reads them. */
+/** Writes the page's addresses into its pages, where they read them. */
 function addresses(options: SharePageOptions): Plugin {
   const values: Record<string, string> = {
+    INF_PAGE_ORIGIN: options.pageOrigin,
     INF_SERVICE: options.service,
     INF_FRAME_ORIGIN: options.frameOrigin,
     INF_TURNSTILE_SCRIPT: options.turnstileScript,
@@ -132,7 +150,13 @@ export async function buildSharePage(options: SharePageOptions): Promise<void> {
       target: ["chrome111", "edge111", "firefox114", "safari16.4"],
       modulePreload: false,
       reportCompressedSize: false,
-      rollupOptions: { input: { index: join(root, "index.html"), frame: join(root, "frame.html") } },
+      rollupOptions: {
+        input: {
+          index: join(root, "index.html"),
+          frame: join(root, "frame.html"),
+          check: join(root, "check.html"),
+        },
+      },
     },
   });
   // The card's frame carries the typefaces inside its document; the page reads them from here to put them there.

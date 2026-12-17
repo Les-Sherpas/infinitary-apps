@@ -7020,7 +7020,6 @@
 "sharePausedHeading" = "Trang này đang tạm dừng";
 "sharePausedSaid" = "Đã có người báo cáo trang này nên trang bị ẩn cho đến khi có người xem xét.";
 "sharePicture" = "Ảnh";
-"sharePlaceHint" = "Kéo trên ảnh để để lại ghi chú tại một vị trí.";
 "sharePlaceIn" = "Một vị trí trong: %1$@";
 "sharePointAt" = "Chỉ vào";
 "sharePointing" = "Đang chỉ: chọn một phần";
@@ -7051,8 +7050,10 @@
 "shareTryAgain" = "Thử lại";
 "shareUnavailableHeading" = "Hiện không thể hiển thị thẻ này";
 "shareUnavailableSaid" = "Dịch vụ chia sẻ không phản hồi. Hãy thử lại sau vài phút.";
+"shareUncontainedAsk" = "Hãy nhờ người đã chia sẻ gửi cho bạn theo cách khác.";
+"shareUncontainedAskName" = "Hãy nhờ %1$@ chia sẻ với bạn theo cách khác.";
 "shareUncontainedHeading" = "Không thể hiển thị thẻ này trên web";
-"shareUncontainedSaid" = "Thẻ này chạy script riêng, và không trình duyệt web nào có thể ngăn chúng gửi những gì chúng đọc được sang một trang web khác.";
+"shareUncontainedSaid" = "Thẻ này chứa script riêng, và không trình duyệt nào ngăn được script gửi những gì nó đọc sang trang khác, nên ở đây không tải gì từ thẻ.";
 "shareUpdated" = "%1$@ đã cập nhật thẻ này. Bình chọn cho các lựa chọn đã thay đổi được bắt đầu lại.";
 "shareVerifyAgain" = "Hãy xác nhận lại rằng bạn là người, rồi thử thêm một lần nữa.";
 "shareVerifyFailed" = "Bước kiểm tra không thành công nên chưa có gì được gửi.";

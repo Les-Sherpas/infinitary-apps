@@ -2,10 +2,10 @@ import { setCurrentLanguage } from "@shared/i18n/current";
 import { formatNumber, formatTime } from "@shared/i18n/format";
 import { resolveLanguage, textDirection } from "@shared/i18n/languages";
 import * as m from "@shared/i18n/messages.generated";
-import { isSafeCardHref } from "@shared/linkify";
 import type { FrameAnnotationTarget, FramePicture } from "@shared/plugins/bridge";
 import type { FrameTheme } from "@shared/plugins/frameDocument";
 import type { FrameVoteMessage } from "@shared/plugins/frameVoteScript";
+import { cardCarriesScripts } from "@shared/share/cardScripts";
 import {
   fromBase64url,
   type ShareKeys,
@@ -61,8 +61,6 @@ import "./page.css";
 const config = {
   service: meta("inf-service") || location.origin,
   frameOrigin: meta("inf-frame-origin"),
-  turnstileScript: meta("inf-turnstile-script"),
-  turnstileSite: meta("inf-turnstile-site"),
 };
 
 function meta(name: string): string {
@@ -124,12 +122,21 @@ function statePage(heading: string, said: string, ...more: Child[]): void {
   );
 }
 
-function gonePage(gone: CardGone | "damaged" | "incomplete" | "uncontained"): void {
+/** `author` is the name the sharer typed, when the page opened their card and they gave one. */
+function gonePage(
+  gone: CardGone | "damaged" | "incomplete" | "uncontained",
+  author?: string,
+): void {
   if (gone === "ended") statePage(m.shareEndedHeading(), m.shareEndedSaid());
   else if (gone === "paused") statePage(m.sharePausedHeading(), m.sharePausedSaid());
   else if (gone === "incomplete") statePage(m.shareIncompleteHeading(), m.shareIncompleteSaid());
   else if (gone === "damaged") statePage(m.shareDamagedHeading(), m.shareDamagedSaid());
-  else if (gone === "uncontained") statePage(m.shareUncontainedHeading(), m.shareUncontainedSaid());
+  else if (gone === "uncontained")
+    statePage(
+      m.shareUncontainedHeading(),
+      m.shareUncontainedSaid(),
+      el("p", {}, author ? m.shareUncontainedAskName({ name: author }) : m.shareUncontainedAsk()),
+    );
   else
     statePage(
       m.shareUnavailableHeading(),
@@ -199,6 +206,10 @@ class SharedPage {
     m.sharePointAt(),
   );
   private viewing: { pictures: FramePicture[]; index: number } | undefined;
+  private hearing: Promise<void> = Promise.resolve();
+  /** The sealed note this browser sent and the service has not yet sent back; its words stay until it does. */
+  private posting: string | undefined;
+  private parsed: { html: string; document: Document } | undefined;
 
   constructor(
     private readonly id: string,
@@ -216,7 +227,7 @@ class SharedPage {
   async start(): Promise<void> {
     document.title = this.card.title;
     this.drawShell();
-    await this.openFrame();
+    if (!(await this.openFrame())) return;
     this.connect();
     light.addEventListener("change", () => {
       document.documentElement.dataset.theme = theme();
@@ -298,12 +309,13 @@ class SharedPage {
     });
   }
 
-  private async openFrame(): Promise<void> {
+  /** Draws the card in its frame; false when the card cannot be shown here and the page became the warning. */
+  private async openFrame(): Promise<boolean> {
     // No engine keeps a framed card's own scripts from reaching another computer (WebRTC gets out of every sandbox
     // and policy; docs/card-links.md), so a card that carries any is not drawn here at all.
-    if (/<script[\s>/]/i.test(this.card.html)) {
-      gonePage("uncontained");
-      throw new Error("uncontained");
+    if (cardCarriesScripts(this.card.html)) {
+      this.gone("uncontained");
+      return false;
     }
     this.frame?.close();
     this.frame = await CardFrame.open({
@@ -323,13 +335,17 @@ class SharedPage {
     });
     this.cardBox.setAttribute("aria-busy", "true");
     this.cardBox.replaceChildren(this.frame.element);
+    return true;
   }
 
   private connect(): void {
     this.live = new Live(
       liveAddress(config.service, this.id),
       this.viewer,
-      (message) => void this.heard(message),
+      (message) => {
+        // One message at a time: a note arriving while the welcome still opens its notes must land after it.
+        this.hearing = this.hearing.then(() => this.heard(message)).catch(() => undefined);
+      },
       (end) => this.ended(end),
     );
   }
@@ -356,6 +372,7 @@ class SharedPage {
         break;
       }
       case "note": {
+        if (message.note.mine && message.note.sealed === this.posting) this.posted();
         const note = await openNote(this.keys, message.note);
         if (!note) break;
         this.notes.set(note.id, note);
@@ -403,6 +420,7 @@ class SharedPage {
   }
 
   private refused(error: string): void {
+    this.posting = undefined;
     if (error === "verify-failed" || error === "not-configured") {
       this.verifying = false;
       this.waiting = [];
@@ -421,9 +439,16 @@ class SharedPage {
     this.drawVotes();
   }
 
+  /** The page gives way to a whole-page state: its live connection closes with it. */
+  private gone(why: Parameters<typeof gonePage>[0]): void {
+    this.live?.close();
+    this.live = undefined;
+    gonePage(why, this.card.author);
+  }
+
   private ended(end: LiveEnd): void {
     if (end === "ended" || end === "paused") {
-      gonePage(end);
+      this.gone(end);
       return;
     }
     const words: Record<Exclude<LiveEnd, "ended" | "paused">, string> = {
@@ -449,16 +474,16 @@ class SharedPage {
   /** The author updated the card: the page draws the new version, its votes matched by question name and option. */
   private async newVersion(version: number, live: boolean): Promise<void> {
     const read = await readCard(config.service, this.id);
-    if ("gone" in read) return gonePage(read.gone);
+    if ("gone" in read) return this.gone(read.gone);
     const card = await openCard(this.keys, read.sealed);
-    if (!card) return gonePage("damaged");
+    if (!card) return this.gone("damaged");
     this.card = card;
     this.version = read.version;
     this.draft = {};
     document.title = card.title;
     const title = document.getElementById("card-title");
     if (title) title.textContent = card.title;
-    await this.openFrame();
+    if (!(await this.openFrame())) return;
     this.drawAll();
     if (live || version !== this.version) this.showBanner(m.shareUpdated({ name: this.author }));
   }
@@ -539,19 +564,20 @@ class SharedPage {
     if (this.verifying) return;
     this.verifying = true;
     void askTurnstile(
-      config.turnstileScript,
-      config.turnstileSite,
+      config.frameOrigin,
       m.shareVerifyHeading(),
       m.shareVerifySaid(),
       m.shareCancel(),
-    ).then((token) => {
-      if (!token) {
+    ).then((check) => {
+      if (!("token" in check)) {
         this.verifying = false;
         this.waiting = [];
+        this.posting = undefined;
+        if (check.failed) this.say(m.shareVerifyFailed());
         this.drawVotes();
         return;
       }
-      this.live?.send({ t: "verify", token });
+      this.live?.send({ t: "verify", token: check.token });
     });
   }
 
@@ -626,8 +652,15 @@ class SharedPage {
   // Notes
 
   private partText(start: number): string | undefined {
-    const parsed = new DOMParser().parseFromString(this.card.html, "text/html");
-    return parsed.querySelector(`[data-inf-target="${start}"]`)?.textContent ?? undefined;
+    // A card can be large, so it is parsed once per version, not once for each note that asks.
+    if (this.parsed?.html !== this.card.html)
+      this.parsed = {
+        html: this.card.html,
+        document: new DOMParser().parseFromString(this.card.html, "text/html"),
+      };
+    return (
+      this.parsed.document.querySelector(`[data-inf-target="${start}"]`)?.textContent ?? undefined
+    );
   }
 
   private drawNotes(): void {
@@ -690,7 +723,7 @@ class SharedPage {
         el("p", { class: "words" }, note.note.text),
       );
       const actions = el("div", { class: "note-actions" });
-      if (!reply && !earlier && !this.closed)
+      if (!reply && !earlier)
         actions.append(button(m.shareReply(), () => this.replyTo(note), { class: "link" }));
       if (note.mine)
         actions.append(
@@ -743,7 +776,6 @@ class SharedPage {
   private async post(): Promise<void> {
     const text = this.text.value.trim();
     if (!text) return this.text.focus();
-    if (this.closed) return this.say(m.shareVotingClosed());
     keepViewerName(this.name.value);
     const name = viewerName();
     const note: SharedNote = {
@@ -754,7 +786,13 @@ class SharedPage {
       version: this.version,
     };
     const sealed = await sealJson(this.keys.note, note);
+    this.posting = sealed;
     this.send({ t: "note", sealed, ...(this.draft.parent ? { parent: this.draft.parent } : {}) });
+  }
+
+  /** The service took this browser's note: only now do its words and place leave the box. */
+  private posted(): void {
+    this.posting = undefined;
     this.text.value = "";
     this.draft = {};
     this.frame?.annotate({ mode: false, queued: [], clear: true });
@@ -823,7 +861,8 @@ class SharedPage {
 
   private askLink(href: string): void {
     if (document.querySelector("dialog[open]")) return;
-    const safe = isSafeCardHref(href);
+    // A stranger's card on a public page opens only https addresses, never one on the viewer's own computer.
+    const safe = isHttps(href);
     const dialog = el(
       "dialog",
       { class: "ask", "aria-labelledby": "link-heading" },
@@ -868,7 +907,7 @@ class SharedPage {
     const hint = el(
       "p",
       { class: "muted small" },
-      picture.part === undefined ? "" : m.sharePlaceHint(),
+      picture.part === undefined ? "" : m.cardNoteMarkHintBox(),
     );
     const dialog = el(
       "dialog",
@@ -907,52 +946,49 @@ class SharedPage {
       }
     };
     image.addEventListener("load", drawMarks);
-    if (picture.part !== undefined && !this.closed) {
-      // A drag over the picture marks a place on it, in the picture's own pixels, and starts a note there.
-      let from: { x: number; y: number } | undefined;
+    if (picture.part !== undefined) {
+      const part = picture.part;
+      // A place is a box in the picture's own pixels; it is drawn and moved in the picture's shown pixels.
       const box = el("span", { class: "mark drawing", hidden: true });
       marks.append(box);
-      stage.addEventListener("pointerdown", (event) => {
-        const rect = image.getBoundingClientRect();
-        from = { x: event.clientX - rect.left, y: event.clientY - rect.top };
-        stage.setPointerCapture(event.pointerId);
-        event.preventDefault();
-      });
-      stage.addEventListener("pointermove", (event) => {
-        if (!from) return;
-        const rect = image.getBoundingClientRect();
-        const x = Math.max(0, Math.min(rect.width, event.clientX - rect.left));
-        const y = Math.max(0, Math.min(rect.height, event.clientY - rect.top));
+      let shown: { x: number; y: number; width: number; height: number } | undefined;
+      const drawBox = () => {
+        if (!shown) return;
         box.hidden = false;
-        box.style.cssText = `left:${Math.min(x, from.x)}px;top:${Math.min(y, from.y)}px;width:${Math.abs(x - from.x)}px;height:${Math.abs(y - from.y)}px`;
-      });
-      stage.addEventListener("pointerup", (event) => {
-        if (!from) return;
-        const rect = image.getBoundingClientRect();
-        const x = Math.max(0, Math.min(rect.width, event.clientX - rect.left));
-        const y = Math.max(0, Math.min(rect.height, event.clientY - rect.top));
+        box.style.cssText = `left:${shown.x}px;top:${shown.y}px;width:${shown.width}px;height:${shown.height}px`;
+      };
+      const fit = (next: { x: number; y: number; width: number; height: number }) => {
+        const width = Math.max(4, Math.min(image.clientWidth, next.width));
+        const height = Math.max(4, Math.min(image.clientHeight, next.height));
+        shown = {
+          x: Math.max(0, Math.min(image.clientWidth - width, next.x)),
+          y: Math.max(0, Math.min(image.clientHeight - height, next.y)),
+          width,
+          height,
+        };
+        drawBox();
+      };
+      // A press on a spot, without a drag, marks a small box around it, as the app's own notes do.
+      const spot = (x: number, y: number) => {
+        const side = Math.max(24, Math.round(Math.min(image.clientWidth, image.clientHeight) / 8));
+        fit({ x: x - side / 2, y: y - side / 2, width: side, height: side });
+      };
+      const place = () => {
+        if (!shown) return;
         const s = scale();
-        const width = Math.abs(x - from.x) / s;
-        const height = Math.abs(y - from.y) / s;
-        const start = from;
-        from = undefined;
-        if (width < 4 || height < 4 || picture.part === undefined) {
-          box.hidden = true;
-          return;
-        }
         this.draft = {
           at: {
-            start: picture.part,
+            start: part,
             kind: "picture",
             excerpt: (picture.alt || picture.where || m.sharePicture()).slice(0, 240),
           },
           place: {
             ...(picture.of ? { picture: picture.of } : {}),
             box: {
-              x: Math.round(Math.min(x, start.x) / s),
-              y: Math.round(Math.min(y, start.y) / s),
-              width: Math.round(width),
-              height: Math.round(height),
+              x: Math.round(shown.x / s),
+              y: Math.round(shown.y / s),
+              width: Math.max(1, Math.round(shown.width / s)),
+              height: Math.max(1, Math.round(shown.height / s)),
             },
           },
         };
@@ -960,6 +996,69 @@ class SharedPage {
         this.openSheet(true);
         this.drawNotes();
         this.text.focus();
+      };
+      let from: { x: number; y: number } | undefined;
+      const at = (event: PointerEvent) => {
+        const rect = image.getBoundingClientRect();
+        return {
+          x: Math.max(0, Math.min(rect.width, event.clientX - rect.left)),
+          y: Math.max(0, Math.min(rect.height, event.clientY - rect.top)),
+        };
+      };
+      stage.addEventListener("pointerdown", (event) => {
+        from = at(event);
+        stage.setPointerCapture(event.pointerId);
+        event.preventDefault();
+      });
+      stage.addEventListener("pointermove", (event) => {
+        if (!from) return;
+        const { x, y } = at(event);
+        shown = {
+          x: Math.min(x, from.x),
+          y: Math.min(y, from.y),
+          width: Math.abs(x - from.x),
+          height: Math.abs(y - from.y),
+        };
+        drawBox();
+      });
+      stage.addEventListener("pointerup", (event) => {
+        if (!from) return;
+        const start = from;
+        from = undefined;
+        const { x, y } = at(event);
+        if (Math.abs(x - start.x) < 4 || Math.abs(y - start.y) < 4) spot(x, y);
+        else
+          fit({
+            x: Math.min(x, start.x),
+            y: Math.min(y, start.y),
+            width: Math.abs(x - start.x),
+            height: Math.abs(y - start.y),
+          });
+        place();
+      });
+      // From the keyboard: the arrows move a box, Shift with them sizes it, and Enter writes the note there.
+      stage.tabIndex = 0;
+      stage.setAttribute("role", "application");
+      stage.setAttribute("aria-label", m.cardNoteMarkHintBox());
+      stage.addEventListener("keydown", (event) => {
+        const step = event.altKey ? 1 : 10;
+        const move: Record<string, [number, number]> = {
+          ArrowLeft: [-step, 0],
+          ArrowRight: [step, 0],
+          ArrowUp: [0, -step],
+          ArrowDown: [0, step],
+        };
+        const by = move[event.key];
+        if (by) {
+          event.preventDefault();
+          if (!shown) spot(image.clientWidth / 2, image.clientHeight / 2);
+          else if (event.shiftKey)
+            fit({ ...shown, width: shown.width + by[0], height: shown.height + by[1] });
+          else fit({ ...shown, x: shown.x + by[0], y: shown.y + by[1] });
+        } else if (event.key === "Enter" && shown) {
+          event.preventDefault();
+          place();
+        }
       });
     }
     document.body.append(dialog);
@@ -1017,19 +1116,21 @@ class SharedPage {
       send.disabled = true;
       dialog.close();
       void askTurnstile(
-        config.turnstileScript,
-        config.turnstileSite,
+        config.frameOrigin,
         m.shareVerifyHeading(),
         m.shareVerifySaid(),
         m.shareCancel(),
-      ).then(async (token) => {
-        if (!token) return;
+      ).then(async (check) => {
+        if (!("token" in check)) {
+          if (check.failed) this.say(m.shareVerifyFailed());
+          return;
+        }
         const taken = await report(
           config.service,
           this.id,
           this.linkKey,
           reason as ReportReason,
-          token,
+          check.token,
         );
         this.say(taken ? m.shareReportTaken() : m.shareReportFailed());
       });
@@ -1037,6 +1138,14 @@ class SharedPage {
     dialog.addEventListener("close", () => dialog.remove());
     document.body.append(dialog);
     dialog.showModal();
+  }
+}
+
+function isHttps(href: string): boolean {
+  try {
+    return new URL(href).protocol === "https:";
+  } catch {
+    return false;
   }
 }
 
@@ -1068,7 +1177,7 @@ async function boot(): Promise<void> {
   const card = await openCard(keys, read.sealed);
   if (!card) return gonePage("damaged");
   const page = new SharedPage(link.id, link.key, keys, card, read.version, viewerKey(link.id));
-  await page.start().catch(() => undefined);
+  await page.start();
 }
 
 void boot();

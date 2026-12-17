@@ -8293,7 +8293,6 @@
     <string name="sharePausedHeading">Esta página está en pausa</string>
     <string name="sharePausedSaid">Se denunció, así que está oculta hasta que alguien la revise.</string>
     <string name="sharePicture">Imagen</string>
-    <string name="sharePlaceHint">Arrastra sobre la imagen para dejar una nota en un lugar.</string>
     <string name="sharePlaceIn">Un lugar en: %1$s</string>
     <string name="sharePointAt">Señalar</string>
     <string name="sharePointing">Señalando: elige una parte</string>
@@ -8324,8 +8323,10 @@
     <string name="shareTryAgain">Reintentar</string>
     <string name="shareUnavailableHeading">Esta tarjeta no se puede mostrar ahora</string>
     <string name="shareUnavailableSaid">El servicio para compartir no responde. Vuelve a intentarlo en unos minutos.</string>
+    <string name="shareUncontainedAsk">Pide a la persona que la compartió que te la comparta de otra forma.</string>
+    <string name="shareUncontainedAskName">Pide a %1$s que te la comparta de otra forma.</string>
     <string name="shareUncontainedHeading">Esta tarjeta no se puede mostrar en la web</string>
-    <string name="shareUncontainedSaid">Esta tarjeta ejecuta scripts propios, y ningún navegador puede impedir que envíen lo que leen a otro sitio.</string>
+    <string name="shareUncontainedSaid">Esta tarjeta lleva sus propios scripts, y ningún navegador puede impedir que envíen lo que leen a otro sitio, así que aquí no se carga nada de ella.</string>
     <string name="shareUpdated">%1$s actualizó esta tarjeta. La votación de las opciones cambiadas empezó de nuevo.</string>
     <string name="shareVerifyAgain">Vuelve a comprobar que eres una persona y luego inténtalo otra vez.</string>
     <string name="shareVerifyFailed">La comprobación no se superó, así que no se envió nada.</string>

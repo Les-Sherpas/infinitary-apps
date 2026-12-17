@@ -8547,7 +8547,6 @@
     <string name="sharePausedHeading">Эта страница приостановлена</string>
     <string name="sharePausedSaid">На неё пожаловались, поэтому она скрыта, пока её не проверят.</string>
     <string name="sharePicture">Изображение</string>
-    <string name="sharePlaceHint">Проведите по изображению, чтобы оставить пометку к одному месту.</string>
     <string name="sharePlaceIn">Место в: %1$s</string>
     <string name="sharePointAt">Указать</string>
     <string name="sharePointing">Указание: выберите часть</string>
@@ -8578,8 +8577,10 @@
     <string name="shareTryAgain">Повторить</string>
     <string name="shareUnavailableHeading">Сейчас эту карточку нельзя показать</string>
     <string name="shareUnavailableSaid">Сервис общего доступа не отвечает. Повторите попытку через несколько минут.</string>
+    <string name="shareUncontainedAsk">Попросите человека, который ею поделился, поделиться другим способом.</string>
+    <string name="shareUncontainedAskName">Попросите %1$s поделиться ею с вами другим способом.</string>
     <string name="shareUncontainedHeading">Эту карточку нельзя показать в интернете</string>
-    <string name="shareUncontainedSaid">Эта карточка запускает собственные скрипты, и ни один браузер не может запретить им отправлять то, что они читают, на другой сайт.</string>
+    <string name="shareUncontainedSaid">Эта карточка содержит собственные скрипты, и ни один браузер не может помешать им отправить прочитанное на другой сайт, поэтому здесь ничего из неё не загружается.</string>
     <string name="shareUpdated">%1$s: карточка обновлена. Голосование по изменённым вариантам началось заново.</string>
     <string name="shareVerifyAgain">Ещё раз подтвердите, что вы человек, и попробуйте снова.</string>
     <string name="shareVerifyFailed">Проверка не пройдена, поэтому ничего не отправлено.</string>

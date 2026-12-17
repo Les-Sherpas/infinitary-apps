@@ -245,12 +245,13 @@ Calls use no WebRTC: the window captures the microphone with `getUserMedia` and 
 A card shared as a link draws on a public web page for anyone with the link (`docs/card-links.md`), so its frame faces every browser rather than the app's own Chromium.
 The page builds the card's document with the same `buildFrameDocument`, bridge and card stylesheet, under `shareFrameCsp`: `default-src 'none'`, typefaces and pictures as `data:` addresses only, `base-uri` and `form-action` refused, and scripts only by hash.
 The document runs in an opaque `sandbox="allow-scripts"` frame loaded from a second address, which writes the document its parent hands it and serves nothing else; the page's own `frame-src` names only that first page, so a card that navigates its frame elsewhere is refused, and its `allow` attribute refuses every permission-gated feature.
-The page outside the frame holds the link's key, the viewer's key, names and every typed word; the frame hears only bridge messages and vote state, its typing fields are read-only, and every bridge request is refused.
+The page outside the frame holds the link's key, the viewer's key, names and every typed word; the frame hears only bridge messages and vote state with no names, its typing fields are read-only, and every bridge request is refused.
 
 A card's own scripts never run there: a card that carries any shows a warning page instead.
 `tests/share-page/containment.spec.ts` measures each engine with the card's scripts on: the frame's policy stops every request, but Chromium and WebKit both let a sandboxed page with no network open a WebRTC connection to a STUN or TURN server the card names, which can carry what it read; no policy directive covers WebRTC, and a frame of the card's own gives it a fresh `RTCPeerConnection`.
 So the page draws only cards without scripts of their own, and runs only the app's own scripts in them.
-Link presses ask first and show the whole address, and only `isSafeCardHref` addresses open, in a new window with no opener or referrer.
+Link presses ask first and show the whole address, and only https addresses open, never one on the viewer's own computer, in a new window with no opener or referrer.
+The page takes every `<link>` out of the card's markup, since a preconnect or DNS hint connects outside every content policy, and serves the frame with `X-DNS-Prefetch-Control: off` and `Connection-Allowlist: ()`.
 
 ## The frame realm (one plugin vehicle, Phase A item 4)
 

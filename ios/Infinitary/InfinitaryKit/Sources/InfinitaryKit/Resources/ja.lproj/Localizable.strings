@@ -7020,7 +7020,6 @@
 "sharePausedHeading" = "このページは一時停止中です";
 "sharePausedSaid" = "報告があったため、確認されるまで非表示になっています。";
 "sharePicture" = "画像";
-"sharePlaceHint" = "画像の上をドラッグすると、1か所にメモを残せます。";
 "sharePlaceIn" = "次の中の位置：%1$@";
 "sharePointAt" = "指し示す";
 "sharePointing" = "指し示し中：部分を選んでください";
@@ -7051,8 +7050,10 @@
 "shareTryAgain" = "再試行";
 "shareUnavailableHeading" = "このカードは今は表示できません";
 "shareUnavailableSaid" = "共有サービスが応答していません。数分後にもう一度お試しください。";
+"shareUncontainedAsk" = "共有した人に別の方法で共有してもらってください。";
+"shareUncontainedAskName" = "%1$@ に別の方法で共有してもらってください。";
 "shareUncontainedHeading" = "このカードはウェブでは表示できません";
-"shareUncontainedSaid" = "このカードは独自のスクリプトを実行します。どのウェブブラウザでも、スクリプトが読み取った内容を別のサイトに送信するのを防げません。";
+"shareUncontainedSaid" = "このカードには独自のスクリプトが含まれており、どのウェブブラウザでも、スクリプトが読み取った内容を別のサイトに送信するのを防げません。そのため、ここでは何も読み込みません。";
 "shareUpdated" = "%1$@ がこのカードを更新しました。変更された選択肢の投票はやり直しになりました。";
 "shareVerifyAgain" = "人であることをもう一度確認してから、再度お試しください。";
 "shareVerifyFailed" = "確認に通らなかったため、何も送信されていません。";

@@ -9,31 +9,28 @@ import { z } from "zod";
 /** Why a card cannot be shown, as the service answers it. */
 export type CardGone = "ended" | "paused" | "unavailable";
 
-export type CardRead =
-  | { sealed: Uint8Array; version: number; expires: number }
-  | { gone: CardGone };
+export type CardRead = { sealed: Uint8Array; version: number } | { gone: CardGone };
 
 /** Reads the sealed card. `base` is the service's address, the page's own in production. */
 export async function readCard(base: string, id: string): Promise<CardRead> {
   let answer: Response;
+  let sealed: Uint8Array;
   try {
     answer = await fetch(`${base}/v1/links/${encodeURIComponent(id)}/card`, {
       cache: "no-store",
       credentials: "omit",
     });
+    if (answer.status === 404 || answer.status === 410) return { gone: "ended" };
+    if (answer.status === 423) return { gone: "paused" };
+    if (!answer.ok) return { gone: "unavailable" };
+    sealed = new Uint8Array(await answer.arrayBuffer());
   } catch {
     return { gone: "unavailable" };
   }
-  if (answer.status === 404 || answer.status === 410) return { gone: "ended" };
-  if (answer.status === 423) return { gone: "paused" };
-  if (!answer.ok) return { gone: "unavailable" };
   const version = Number(answer.headers.get("Share-Version"));
-  // When the link ends, in milliseconds since 1970.
-  const expires = Number(answer.headers.get("Share-Expires"));
-  const sealed = new Uint8Array(await answer.arrayBuffer());
   if (!Number.isInteger(version) || version < 1 || sealed.length === 0)
     return { gone: "unavailable" };
-  return { sealed, version, expires: Number.isFinite(expires) ? expires : 0 };
+  return { sealed, version };
 }
 
 export const REPORT_REASONS = [
@@ -69,6 +66,12 @@ export async function report(
     return false;
   }
 }
+
+/**
+ * The longest live message the page reads, in characters: the service's welcome at its largest, 500 notes each sealed
+ * in at most 12,288 characters, with room for votes on 200 questions and the decision.
+ */
+const LIVE_MESSAGE_CHARS = 500 * 12_288 + 2 * 1024 * 1024;
 
 const digest = z.string().regex(/^[A-Za-z0-9_-]{43}$/);
 const sealedText = z.string().min(1).max(16_384);
@@ -108,6 +111,7 @@ export const liveMessageSchema = z.union([
     guest: guest.optional(),
     verified: z.boolean().optional(),
     version: z.number().int().positive(),
+    // Sent by the service and not drawn: the page shows no end date.
     expires: z.number().nonnegative().optional(),
     closed: z.boolean().optional(),
     decision: sealedText.optional(),
@@ -207,7 +211,7 @@ export class Live {
       this.ping = setInterval(() => this.send({ t: "ping" }), 30_000);
     });
     this.socket.addEventListener("message", (event) => {
-      if (typeof event.data !== "string" || event.data.length > 4 * 1024 * 1024) return;
+      if (typeof event.data !== "string" || event.data.length > LIVE_MESSAGE_CHARS) return;
       let value: unknown;
       try {
         value = JSON.parse(event.data);

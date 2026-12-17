@@ -8293,7 +8293,6 @@
     <string name="sharePausedHeading">Cette page est en pause</string>
     <string name="sharePausedSaid">Elle a été signalée, elle reste donc masquée jusqu’à ce que quelqu’un l’examine.</string>
     <string name="sharePicture">Image</string>
-    <string name="sharePlaceHint">Faites glisser sur l’image pour laisser une note à un endroit.</string>
     <string name="sharePlaceIn">Un endroit dans : %1$s</string>
     <string name="sharePointAt">Désigner</string>
     <string name="sharePointing">Désignation : choisissez une partie</string>
@@ -8324,8 +8323,10 @@
     <string name="shareTryAgain">Réessayer</string>
     <string name="shareUnavailableHeading">Impossible d’afficher cette carte pour le moment</string>
     <string name="shareUnavailableSaid">Le partage ne répond pas. Réessayez dans quelques minutes.</string>
+    <string name="shareUncontainedAsk">Demandez à la personne qui l’a partagée de vous la partager autrement.</string>
+    <string name="shareUncontainedAskName">Demandez à %1$s de vous la partager autrement.</string>
     <string name="shareUncontainedHeading">Impossible d’afficher cette carte sur le web</string>
-    <string name="shareUncontainedSaid">Cette carte exécute ses propres scripts, et aucun navigateur ne peut les empêcher d’envoyer ce qu’ils lisent à un autre site.</string>
+    <string name="shareUncontainedSaid">Cette carte contient ses propres scripts, et aucun navigateur ne peut les empêcher d’envoyer ce qu’ils lisent à un autre site : rien d’elle ne se charge ici.</string>
     <string name="shareUpdated">%1$s a mis à jour cette carte. Le vote sur les options modifiées a recommencé.</string>
     <string name="shareVerifyAgain">Vérifiez de nouveau que vous êtes une personne, puis réessayez.</string>
     <string name="shareVerifyFailed">La vérification a échoué, rien n’a donc été envoyé.</string>

@@ -52,12 +52,19 @@ describe("votes on a shared card", () => {
       shown: true,
       counts: { all: 2, title: 1 },
       mine: ["all"],
-      line: "Counted as Guest 6.",
+      line: "Your vote counts.",
     });
     expect(state.acts.map((act) => act.act)).toEqual(["name", "why", "unvote"]);
+    // The plan: names stay on the page; the card's frame hears only counts and marks. The page's own line names who.
     expect(voteState(votes, tallies, false, { name: "Ada", guest: 6 }).questions.sealed!.line).toBe(
-      "Counted as Ada.",
+      "Your vote counts.",
     );
+    const approve = votes.buttons.get("approve")!;
+    const foot = new Map<string, Tally>([
+      [approve.q, { counts: { [approve.o]: 1 }, mine: approve.o }],
+    ]);
+    expect(buttonState(votes, foot, false, { guest: 6 }).line).toBe("Counted as Guest 6.");
+    expect(buttonState(votes, foot, false, { name: "Ada", guest: 6 }).line).toBe("Counted as Ada.");
   });
 
   it("takes a vote back when its own option is pressed again, and moves it when another is", async () => {
@@ -82,12 +89,25 @@ describe("votes on a shared card", () => {
     expect(state).toMatchObject({ shown: true, counts: { desk: 4, phone: 2 }, mine: ["desk"] });
   });
 
-  it("shows everyone how it ended once voting closed", async () => {
+  it("after voting closes, shows the split where the service sent it and only the total where it did not", async () => {
     const votes = await book();
     const approve = votes.buttons.get("approve")!;
-    const tallies = new Map<string, Tally>([[approve.q, { total: 5 }]]);
+    const all = votes.options.get("sealed")!.get("all")!;
+    const title = votes.options.get("sealed")!.get("title")!;
+    const tallies = new Map<string, Tally>([
+      [approve.q, { total: 5 }],
+      [all.q, { counts: { [all.o]: 2, [title.o]: 1 }, mine: title.o }],
+    ]);
     const foot = buttonState(votes, tallies, true, {});
-    expect(foot.line).toBe("5 votes. Voting is closed.");
-    expect(foot.acts).toEqual([]);
+    expect(foot).toMatchObject({ shown: false, line: "5 votes. Voting is closed.", acts: [] });
+    expect(foot.counts.size).toBe(0);
+    const sealed = voteState(votes, tallies, true, {}).questions.sealed!;
+    expect(sealed).toMatchObject({
+      shown: true,
+      counts: { all: 2, title: 1 },
+      mine: ["title"],
+      line: "3 votes. Voting is closed.",
+      acts: [],
+    });
   });
 });

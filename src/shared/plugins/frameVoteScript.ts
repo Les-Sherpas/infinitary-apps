@@ -15,32 +15,45 @@ import { z } from "zod";
  * nothing of its own; a press changes nothing until the host's next `state` says so. Words a person types never come
  * into the frame: the script makes every typing field read-only, and the host takes notes outside.
  */
+/** The most questions one card offers votes on: the share service keeps votes on no more. */
+export const VOTE_QUESTIONS_MAX = 200;
+/** The most options of one question the script offers votes on. */
+export const VOTE_OPTIONS_MAX = 64;
+/** The longest question name, option value or option words a vote message carries. */
+export const VOTE_WORD_MAX = 200;
+
 export const FRAME_VOTE_SCRIPT = `(function () {
-  var VERSION = 1;
+  var VERSION = 1, QUESTIONS = ${VOTE_QUESTIONS_MAX}, OPTIONS = ${VOTE_OPTIONS_MAX}, WORD = ${VOTE_WORD_MAX};
   var state = null;
   var questions = [];
   var TYPED = 'input:not([type]),input[type=text],input[type=search],input[type=email],input[type=url],input[type=tel],input[type=number],input[type=password],input[type=date],input[type=time],input[type=datetime-local],input[type=month],input[type=week],textarea,[contenteditable]:not([contenteditable=false])';
   function post(message) { message.infVotes = VERSION; parent.postMessage(message, '*'); }
-  function words(el) { return (el.textContent || '').replace(/\\s+/g, ' ').trim().slice(0, 200); }
+  function words(el) { return (el.textContent || '').replace(/\\s+/g, ' ').trim().slice(0, WORD); }
   function rowOf(control) { return control.closest('label') || control.parentElement; }
+  // Past the bounds the host checks, the script leaves a question or option out rather than send a message the host
+  // refuses whole, so the rest of the card still votes.
   function find() {
     var groups = {}, order = [];
     Array.prototype.forEach.call(document.querySelectorAll('input[type=radio][name],input[type=checkbox][name]'), function (control) {
       var name = control.name;
-      if (!name || name.length > 200 || (control.value || 'on').length > 200) return;
+      if (!name || name.length > WORD || (control.value || 'on').length > WORD) return;
       var group = groups[name];
-      if (!group) { group = groups[name] = { name: name, many: control.type === 'checkbox', options: [], controls: [] }; order.push(group); }
+      if (!group) {
+        if (order.length >= QUESTIONS) return;
+        group = groups[name] = { name: name, many: control.type === 'checkbox', options: [], controls: [] }; order.push(group);
+      }
+      if (group.options.length >= OPTIONS) return;
       group.controls.push(control);
       group.options.push({ value: control.value || 'on', label: words(rowOf(control)) });
     });
     Array.prototype.forEach.call(document.querySelectorAll('select[name]'), function (select) {
-      if (!select.name || select.name.length > 200 || groups[select.name]) return;
+      if (!select.name || select.name.length > WORD || groups[select.name] || order.length >= QUESTIONS) return;
       var group = groups[select.name] = { name: select.name, many: select.multiple, options: [], controls: [], select: select };
       order.push(group);
       var list = document.createElement('div');
       list.setAttribute('data-inf-vote-list', '');
       Array.prototype.forEach.call(select.options, function (option) {
-        if (!option.value || option.value.length > 200) return;
+        if (!option.value || option.value.length > WORD || group.options.length >= OPTIONS) return;
         var row = document.createElement('button');
         row.type = 'button';
         row.setAttribute('data-inf-vote-option', option.value);
@@ -185,6 +198,7 @@ export const FRAME_VOTE_SCRIPT = `(function () {
     '[data-inf-vote-mine]{outline:1px solid var(--accent);outline-offset:2px;border-radius:var(--radius-s)}' +
     '[data-inf-vote-under]{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-1) var(--space-3);margin-block:var(--space-1) var(--space-3);font-size:var(--text-sm);color:var(--fg-3)}' +
     '[data-inf-vote-under] button{border:0;background:none;padding:0;min-height:24px;color:var(--accent);font:inherit;cursor:pointer}' +
+    '@media (pointer:coarse){[data-inf-vote-under] button{min-height:44px}}' +
     '[data-inf-vote-under] button:hover{text-decoration:underline}' +
     '[data-inf-vote-list]{display:grid;gap:var(--space-1)}' +
     '[data-inf-vote-list] button{display:flex;align-items:center;min-height:44px;text-align:start;padding:var(--space-1) var(--space-3);border:1px solid var(--line-1);border-radius:var(--radius-m);background:var(--bg-1);color:var(--fg-1);font:inherit;cursor:pointer}' +
@@ -195,7 +209,7 @@ export const FRAME_VOTE_SCRIPT = `(function () {
 })();`;
 
 /** The words a vote message may carry: an option's label is the words of its row, cut where the script cuts them. */
-const voteWordSchema = z.string().max(200);
+const voteWordSchema = z.string().max(VOTE_WORD_MAX);
 
 /** What the vote script tells its host; the host checks each before it acts. */
 export const frameVoteMessageSchema = z.discriminatedUnion("type", [
@@ -209,10 +223,10 @@ export const frameVoteMessageSchema = z.discriminatedUnion("type", [
           many: z.boolean(),
           options: z
             .array(z.strictObject({ value: voteWordSchema.min(1), label: voteWordSchema }))
-            .max(64),
+            .max(VOTE_OPTIONS_MAX),
         }),
       )
-      .max(200),
+      .max(VOTE_QUESTIONS_MAX),
   }),
   z.strictObject({
     infVotes: z.literal(1),

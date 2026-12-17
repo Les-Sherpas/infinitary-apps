@@ -53,7 +53,8 @@ test("a vote counts at once, shows the split only after voting, and can be taken
   // The bot check passes in the stand-in, and the vote lands.
   await expect(frame.locator("[data-inf-vote-mine]")).toHaveCount(1);
   await expect(frame.locator("[data-inf-vote-count]").first()).toBeVisible();
-  await expect(frame.locator("[data-inf-vote-under]").first()).toContainText("Counted as Guest 1.");
+  // Names stay on the page: the line in the card's frame never says who.
+  await expect(frame.locator("[data-inf-vote-under]").first()).toContainText("Your vote counts.");
   await picture(page, "voted");
   // Say why starts a note on the question itself.
   await frame.getByRole("button", { name: "Say why" }).first().click();

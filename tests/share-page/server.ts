@@ -24,7 +24,7 @@ export const SHARE_TEST = {
   page: "http://localhost:7311",
   frame: "http://127.0.0.1:7312",
   collector: "http://localhost:7313",
-  turnstileScript: "http://localhost:7311/turnstile-stand-in.js",
+  turnstileScript: "http://127.0.0.1:7312/turnstile-stand-in.js",
 } as const;
 
 const TYPES: Record<string, string> = {
@@ -136,11 +136,6 @@ export async function startShareServers(bundle: string, service?: string): Promi
       response.end(JSON.stringify(standIn.reports));
       return;
     }
-    if (path === "/turnstile-stand-in.js") {
-      response.writeHead(200, { "Content-Type": TYPES[".js"] ?? "" });
-      response.end(STAND_IN_TURNSTILE_SCRIPT);
-      return;
-    }
     if (path.startsWith("/c/")) return serveFile(bundle, "index.html", response, rules, path);
     serveFile(bundle, path, response, rules);
   });
@@ -169,6 +164,12 @@ export async function startShareServers(bundle: string, service?: string): Promi
   const frame = createServer((request, response) => {
     const path = new URL(request.url ?? "/", SHARE_TEST.frame).pathname;
     if (path === "/frame.html") return serveFile(bundle, "frame.html", response, rules);
+    if (path === "/check.html") return serveFile(bundle, "check.html", response, rules);
+    if (path === "/turnstile-stand-in.js") {
+      response.writeHead(200, { "Content-Type": TYPES[".js"] ?? "" });
+      response.end(STAND_IN_TURNSTILE_SCRIPT);
+      return;
+    }
     // Anything else the frame's address is asked for is a card trying to load it.
     hits.push({ kind: "http", what: `frame ${request.method} ${request.url}` });
     response.writeHead(404);

@@ -8547,7 +8547,6 @@
     <string name="sharePausedHeading">Ta strona jest wstrzymana</string>
     <string name="sharePausedSaid">Została zgłoszona, więc jest ukryta, dopóki ktoś jej nie sprawdzi.</string>
     <string name="sharePicture">Obraz</string>
-    <string name="sharePlaceHint">Przeciągnij po obrazie, aby dodać uwagę do jednego miejsca.</string>
     <string name="sharePlaceIn">Miejsce w: %1$s</string>
     <string name="sharePointAt">Wskaż</string>
     <string name="sharePointing">Wskazywanie: wybierz część</string>
@@ -8578,8 +8577,10 @@
     <string name="shareTryAgain">Spróbuj ponownie</string>
     <string name="shareUnavailableHeading">Nie można teraz pokazać tej karty</string>
     <string name="shareUnavailableSaid">Udostępnianie nie odpowiada. Spróbuj ponownie za kilka minut.</string>
+    <string name="shareUncontainedAsk">Poproś osobę, która ją udostępniła, o udostępnienie jej w inny sposób.</string>
+    <string name="shareUncontainedAskName">Poproś osobę %1$s o udostępnienie jej w inny sposób.</string>
     <string name="shareUncontainedHeading">Nie można pokazać tej karty w internecie</string>
-    <string name="shareUncontainedSaid">Ta karta uruchamia własne skrypty, a żadna przeglądarka nie potrafi powstrzymać ich przed wysyłaniem tego, co odczytają, do innej witryny.</string>
+    <string name="shareUncontainedSaid">Ta karta zawiera własne skrypty, a żadna przeglądarka nie może powstrzymać ich przed wysłaniem tego, co odczytają, do innej witryny, więc nic z niej nie wczytuje się tutaj.</string>
     <string name="shareUpdated">%1$s: karta zaktualizowana. Głosowanie nad zmienionymi opcjami zaczęło się od nowa.</string>
     <string name="shareVerifyAgain">Potwierdź jeszcze raz, że jesteś człowiekiem, i spróbuj ponownie.</string>
     <string name="shareVerifyFailed">Weryfikacja się nie powiodła, więc nic nie zostało wysłane.</string>

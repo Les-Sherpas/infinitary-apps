@@ -7020,7 +7020,6 @@
 "sharePausedHeading" = "Diese Seite ist pausiert";
 "sharePausedSaid" = "Sie wurde gemeldet und ist deshalb ausgeblendet, bis jemand sie sich ansieht.";
 "sharePicture" = "Bild";
-"sharePlaceHint" = "Zieh über das Bild, um eine Notiz zu einer Stelle zu hinterlassen.";
 "sharePlaceIn" = "Eine Stelle in: %1$@";
 "sharePointAt" = "Zeigen auf";
 "sharePointing" = "Zeigen: Wähl einen Teil";
@@ -7051,8 +7050,10 @@
 "shareTryAgain" = "Erneut versuchen";
 "shareUnavailableHeading" = "Diese Karte kann gerade nicht angezeigt werden";
 "shareUnavailableSaid" = "Das Teilen antwortet nicht. Versuch es in ein paar Minuten noch einmal.";
+"shareUncontainedAsk" = "Bitte die Person, die sie geteilt hat, sie dir auf anderem Weg zu teilen.";
+"shareUncontainedAskName" = "Bitte %1$@, sie dir auf anderem Weg zu teilen.";
 "shareUncontainedHeading" = "Diese Karte kann im Web nicht angezeigt werden";
-"shareUncontainedSaid" = "Diese Karte führt eigene Skripte aus, und kein Webbrowser kann sie daran hindern, das, was sie lesen, an eine andere Website zu senden.";
+"shareUncontainedSaid" = "Diese Karte enthält eigene Skripte, und kein Webbrowser kann sie daran hindern, das, was sie lesen, an eine andere Website zu senden. Deshalb wird hier nichts davon geladen.";
 "shareUpdated" = "%1$@ hat diese Karte aktualisiert. Die Abstimmung über geänderte Optionen hat neu begonnen.";
 "shareVerifyAgain" = "Bestätige noch einmal, dass du ein Mensch bist, und versuch es dann erneut.";
 "shareVerifyFailed" = "Die Prüfung ist fehlgeschlagen, deshalb wurde nichts gesendet.";

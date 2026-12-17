@@ -7020,7 +7020,6 @@
 "sharePausedHeading" = "Cette page est en pause";
 "sharePausedSaid" = "Elle a été signalée, elle reste donc masquée jusqu’à ce que quelqu’un l’examine.";
 "sharePicture" = "Image";
-"sharePlaceHint" = "Faites glisser sur l’image pour laisser une note à un endroit.";
 "sharePlaceIn" = "Un endroit dans : %1$@";
 "sharePointAt" = "Désigner";
 "sharePointing" = "Désignation : choisissez une partie";
@@ -7051,8 +7050,10 @@
 "shareTryAgain" = "Réessayer";
 "shareUnavailableHeading" = "Impossible d’afficher cette carte pour le moment";
 "shareUnavailableSaid" = "Le partage ne répond pas. Réessayez dans quelques minutes.";
+"shareUncontainedAsk" = "Demandez à la personne qui l’a partagée de vous la partager autrement.";
+"shareUncontainedAskName" = "Demandez à %1$@ de vous la partager autrement.";
 "shareUncontainedHeading" = "Impossible d’afficher cette carte sur le web";
-"shareUncontainedSaid" = "Cette carte exécute ses propres scripts, et aucun navigateur ne peut les empêcher d’envoyer ce qu’ils lisent à un autre site.";
+"shareUncontainedSaid" = "Cette carte contient ses propres scripts, et aucun navigateur ne peut les empêcher d’envoyer ce qu’ils lisent à un autre site : rien d’elle ne se charge ici.";
 "shareUpdated" = "%1$@ a mis à jour cette carte. Le vote sur les options modifiées a recommencé.";
 "shareVerifyAgain" = "Vérifiez de nouveau que vous êtes une personne, puis réessayez.";
 "shareVerifyFailed" = "La vérification a échoué, rien n’a donc été envoyé.";

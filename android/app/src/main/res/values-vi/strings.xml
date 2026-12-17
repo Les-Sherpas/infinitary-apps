@@ -7785,7 +7785,6 @@
     <string name="sharePausedHeading">Trang này đang tạm dừng</string>
     <string name="sharePausedSaid">Đã có người báo cáo trang này nên trang bị ẩn cho đến khi có người xem xét.</string>
     <string name="sharePicture">Ảnh</string>
-    <string name="sharePlaceHint">Kéo trên ảnh để để lại ghi chú tại một vị trí.</string>
     <string name="sharePlaceIn">Một vị trí trong: %1$s</string>
     <string name="sharePointAt">Chỉ vào</string>
     <string name="sharePointing">Đang chỉ: chọn một phần</string>
@@ -7816,8 +7815,10 @@
     <string name="shareTryAgain">Thử lại</string>
     <string name="shareUnavailableHeading">Hiện không thể hiển thị thẻ này</string>
     <string name="shareUnavailableSaid">Dịch vụ chia sẻ không phản hồi. Hãy thử lại sau vài phút.</string>
+    <string name="shareUncontainedAsk">Hãy nhờ người đã chia sẻ gửi cho bạn theo cách khác.</string>
+    <string name="shareUncontainedAskName">Hãy nhờ %1$s chia sẻ với bạn theo cách khác.</string>
     <string name="shareUncontainedHeading">Không thể hiển thị thẻ này trên web</string>
-    <string name="shareUncontainedSaid">Thẻ này chạy script riêng, và không trình duyệt web nào có thể ngăn chúng gửi những gì chúng đọc được sang một trang web khác.</string>
+    <string name="shareUncontainedSaid">Thẻ này chứa script riêng, và không trình duyệt nào ngăn được script gửi những gì nó đọc sang trang khác, nên ở đây không tải gì từ thẻ.</string>
     <string name="shareUpdated">%1$s đã cập nhật thẻ này. Bình chọn cho các lựa chọn đã thay đổi được bắt đầu lại.</string>
     <string name="shareVerifyAgain">Hãy xác nhận lại rằng bạn là người, rồi thử thêm một lần nữa.</string>
     <string name="shareVerifyFailed">Bước kiểm tra không thành công nên chưa có gì được gửi.</string>

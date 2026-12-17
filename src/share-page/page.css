@@ -629,3 +629,13 @@ dialog.viewer {
     transition: none;
   }
 }
+
+/* A finger needs 44 px to land on what it means to press (the plan's phone browsers). */
+@media (pointer: coarse) {
+  button,
+  button.link,
+  .reason,
+  .composer input {
+    min-height: 44px;
+  }
+}

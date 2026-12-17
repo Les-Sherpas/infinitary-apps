@@ -155,6 +155,19 @@ export class CardFrame {
     window.addEventListener("message", this.listener);
   }
 
+  /**
+   * The card's markup without its `<link>` elements. A preconnect or DNS hint opens a connection that no content
+   * policy governs, and every other kind of link the frame's policy refuses anyway.
+   */
+  static withoutLinks(html: string): string {
+    const template = window.document.createElement("template");
+    template.innerHTML = html;
+    const links = template.content.querySelectorAll("link");
+    if (links.length === 0) return html;
+    for (const link of links) link.remove();
+    return template.innerHTML;
+  }
+
   /** Builds the card's document and a frame that will write it. */
   static async open(options: CardFrameOptions): Promise<CardFrame> {
     const { card } = options;
@@ -165,7 +178,7 @@ export class CardFrame {
       theme: options.theme,
       title: card.title,
       style: await withFontsInside(card.style, options.fontBase),
-      html: card.html,
+      html: CardFrame.withoutLinks(card.html),
       script: FRAME_VOTE_SCRIPT,
       language: card.language,
     });

@@ -7785,7 +7785,6 @@
     <string name="sharePausedHeading">このページは一時停止中です</string>
     <string name="sharePausedSaid">報告があったため、確認されるまで非表示になっています。</string>
     <string name="sharePicture">画像</string>
-    <string name="sharePlaceHint">画像の上をドラッグすると、1か所にメモを残せます。</string>
     <string name="sharePlaceIn">次の中の位置：%1$s</string>
     <string name="sharePointAt">指し示す</string>
     <string name="sharePointing">指し示し中：部分を選んでください</string>
@@ -7816,8 +7815,10 @@
     <string name="shareTryAgain">再試行</string>
     <string name="shareUnavailableHeading">このカードは今は表示できません</string>
     <string name="shareUnavailableSaid">共有サービスが応答していません。数分後にもう一度お試しください。</string>
+    <string name="shareUncontainedAsk">共有した人に別の方法で共有してもらってください。</string>
+    <string name="shareUncontainedAskName">%1$s に別の方法で共有してもらってください。</string>
     <string name="shareUncontainedHeading">このカードはウェブでは表示できません</string>
-    <string name="shareUncontainedSaid">このカードは独自のスクリプトを実行します。どのウェブブラウザでも、スクリプトが読み取った内容を別のサイトに送信するのを防げません。</string>
+    <string name="shareUncontainedSaid">このカードには独自のスクリプトが含まれており、どのウェブブラウザでも、スクリプトが読み取った内容を別のサイトに送信するのを防げません。そのため、ここでは何も読み込みません。</string>
     <string name="shareUpdated">%1$s がこのカードを更新しました。変更された選択肢の投票はやり直しになりました。</string>
     <string name="shareVerifyAgain">人であることをもう一度確認してから、再度お試しください。</string>
     <string name="shareVerifyFailed">確認に通らなかったため、何も送信されていません。</string>
