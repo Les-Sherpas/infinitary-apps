@@ -255,7 +255,7 @@ export async function sendDraftOnly(
   try {
     if (!h || "said" in located || !located.forge.pull || !located.forge.markReady) return;
     const { forge } = located;
-    const change = await forge.changeFor(h.branch);
+    const change = await forge.changeFor(h.branch, { number: h.number });
     const pull = await located.forge.pull(h.number);
     if (
       pull.number === h.number &&
@@ -319,7 +319,7 @@ export async function sendDraftOnly(
     // A lost response can still mean the reviewers were notified. Read, never replay.
   } finally {
     if (sent && h && !("said" in located)) {
-      const after = await located.forge.pull?.(h.number, "read-recipients").catch(() => undefined);
+      const after = await located.forge.pull?.(h.number, { recipients: true }).catch(() => undefined);
       const same =
         after?.number === h.number &&
         sameRequestLink(after.url, h.url) &&

@@ -245,30 +245,6 @@ describe("show_merge_card's card steps (INF-3717 piece 2)", () => {
     });
   });
 
-  it("binds the new merge offer to the sent draft after a push", async () => {
-    const at = await ready("green", true);
-    const url = "https://github.com/octo/meter/pull/7";
-    seedDelivery(at.tasks, at.taskId, {
-      prUrl: url,
-      draftHandoff: {
-        number: 7,
-        url,
-        origin: "https://github.com/octo/meter.git",
-        branch: at.tasks.get(at.taskId)!.branch,
-        head: PUSHED,
-        round: "review-only",
-        draft: false,
-        attempt: { offer: "send", confirmed: true },
-      },
-    });
-    expect(await at.call({ id: "merge-meter" })).toContain("Showed the merge card");
-    expect(at.tasks.get(at.taskId)?.delivery?.completionOffers?.at(-1)).toMatchObject({
-      prNumber: 7,
-      headSha: HEAD,
-      afterDraft: "review-only",
-    });
-  });
-
   it("stops at the checks while they run, recording no refused card", async () => {
     const at = await ready("pending");
     const answer = await at.call({ id: "merge-meter" });
@@ -1211,8 +1187,7 @@ describe("a merge the app took under a direction when the directions change", ()
     heard: { from: "turn" as const },
     scope: "meter",
   };
-  /** A merge card the app took under `tests`, with the answers the merge question gives from then on. */
-  const taken = async (later: string[]) => {
+  const offerUnderDirection = async (later: string[], sentThenPushed = false) => {
     const directions = [tests];
     const answers = ["merge:d:d-meter-tests", ...later];
     const decide = vi.fn<EventScreenModels["decide"]>(async (_caller, _state, questions) => {
@@ -1242,7 +1217,23 @@ describe("a merge the app took under a direction when the directions change", ()
           ],
         }) as unknown as ComputerCopiesSide,
     });
-    await at.call({ id: "merge-meter" });
+    if (sentThenPushed) {
+      const url = "https://github.com/octo/meter/pull/7";
+      seedDelivery(at.tasks, at.taskId, {
+        prUrl: url,
+        draftHandoff: {
+          number: 7,
+          url,
+          origin: "https://github.com/octo/meter.git",
+          branch: at.tasks.get(at.taskId)!.branch,
+          head: PUSHED,
+          round: "review-only",
+          draft: false,
+          attempt: { offer: "send", confirmed: true },
+        },
+      });
+    }
+    const answer = await at.call({ id: "merge-meter" });
     await tick();
     const approval = () => at.tasks.get(at.taskId)?.delivery?.mergeAuthorization;
     const activity = () =>
@@ -1250,11 +1241,28 @@ describe("a merge the app took under a direction when the directions change", ()
         .timeline(at.taskId)
         .filter((event) => event.data?.mergeDecision !== undefined)
         .map((event) => event.text);
-    return { at, directions, decide, approval, activity };
+    return { at, directions, decide, approval, activity, answer };
   };
 
+  it("offers the pushed version to the captain without asking a covering merge direction", async () => {
+    const { at, decide, activity, approval, answer } = await offerUnderDirection([], true);
+    expect(answer).toContain("Showed the merge card");
+    expect(decide).not.toHaveBeenCalled();
+    expect(activity()).toEqual([]);
+    expect(approval()).toBeUndefined();
+    const card = at.cards().find((entry) => entry.title === "The meter reads true");
+    expect(card?.actions.some((action) => action.effect?.kind === "merge")).toBe(true);
+    expect(at.tasks.get(at.taskId)?.delivery?.completionOffers?.at(-1)).toMatchObject({
+      prNumber: 7,
+      headSha: HEAD,
+      afterDraft: "review-only",
+    });
+  });
+
   it("asks again at the same version once a direction is added, and the approval stands on the new answer", async () => {
-    const { at, directions, decide, approval, activity } = await taken(["merge:d:d-meter-tests"]);
+    const { at, directions, decide, approval, activity } = await offerUnderDirection([
+      "merge:d:d-meter-tests",
+    ]);
     const first = approval();
     expect(first).toMatchObject({ status: "standing", issuer: "direction" });
     await endTurn(at.crewmate, at.taskId);
@@ -1273,7 +1281,7 @@ describe("a merge the app took under a direction when the directions change", ()
   });
 
   it("ends the approval naming the added direction and the new answer when asking again cannot tell", async () => {
-    const { at, directions, decide, approval } = await taken(["unsure"]);
+    const { at, directions, decide, approval } = await offerUnderDirection(["unsure"]);
     await endTurn(at.crewmate, at.taskId);
     directions.push(sweep);
     await at.supervisor.settling.kept.runMergeAuthorization(at.taskId);

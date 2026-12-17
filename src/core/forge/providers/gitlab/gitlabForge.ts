@@ -13,6 +13,7 @@ import {
   ForgeError,
   type ForgeLocation,
   type ForgePull,
+  type ForgePullOptions,
   type ForgeReadiness,
   ForgeWriteError,
   isFullCommitId,
@@ -597,7 +598,7 @@ export class GitLabForge implements Forge {
     return ready;
   }
 
-  async pull(number: number, options?: { description: true } | "read-recipients"): Promise<ForgePull> {
+  async pull(number: number, options?: ForgePullOptions): Promise<ForgePull> {
     const request = await this.mergeRequest(number);
     const merged = request.state === "merged";
     const mergedSha = request.merge_commit_sha ?? request.squash_commit_sha;
@@ -623,7 +624,7 @@ export class GitLabForge implements Forge {
     const review = read && asks ? { ...read, asks, asksEligible: true as const } : read;
     return {
       number: request.iid,
-      ...(options === "read-recipients"
+      ...(options?.recipients
         ? {
             requestedReviewers: request.reviewers?.flatMap((user) =>
               user.username ? [{ name: user.username }] : [],
@@ -640,7 +641,7 @@ export class GitLabForge implements Forge {
       base: request.target_branch,
       ...(request.source_branch ? { branch: request.source_branch } : {}),
       ...(request.title ? { title: request.title } : {}),
-      ...(options !== "read-recipients" && options?.description ? { description: request.description ?? "" } : {}),
+      ...(options?.description ? { description: request.description ?? "" } : {}),
       ...(request.source_project_id !== undefined && request.target_project_id !== undefined
         ? {
             headRepo: sameProject(request)

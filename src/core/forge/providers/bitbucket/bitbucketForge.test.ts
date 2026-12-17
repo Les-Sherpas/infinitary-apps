@@ -255,7 +255,7 @@ describe("a Bitbucket Cloud pull request", () => {
           }),
         ...commits(HEAD),
       });
-      expect((await forge.pull(7, "read-recipients")).requestedReviewers).toEqual([
+      expect((await forge.pull(7, { recipients: true })).requestedReviewers).toEqual([
         { name: "alice" },
       ]);
     });

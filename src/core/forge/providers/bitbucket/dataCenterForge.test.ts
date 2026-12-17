@@ -507,7 +507,7 @@ describe("Bitbucket Data Center pull requests", () => {
           ),
         [`GET ${REPO}/pull-requests/7/merge`]: () => Response.json({ canMerge: true, vetoes: [] }),
       });
-      expect((await forgeWith(fetcher).pull(7, "read-recipients")).requestedReviewers).toEqual([
+      expect((await forgeWith(fetcher).pull(7, { recipients: true })).requestedReviewers).toEqual([
         { name: "alice" },
       ]);
     });

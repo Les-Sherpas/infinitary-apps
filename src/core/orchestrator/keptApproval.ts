@@ -587,7 +587,7 @@ export class KeptApproval {
       (shown?.sendRound ||
         (handoff &&
           (handoff.draft ||
-            declared.issuer === "autonomy" ||
+            declared.issuer !== undefined ||
             declared.fromWords ||
             shown?.headSha !== record.delivery?.headSha ||
             shown?.afterDraft !== handoff.round)))

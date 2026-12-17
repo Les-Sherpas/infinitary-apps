@@ -17,6 +17,7 @@ import {
   type ForgeLocation,
   type ForgePull,
   type ForgePullComment,
+  type ForgePullOptions,
   type ForgeReadiness,
   ForgeWriteError,
   isFullCommitId,
@@ -632,7 +633,7 @@ export class DataCenterForge implements Forge {
     return ready;
   }
 
-  async pull(number: number, reviewers?: "read-recipients"): Promise<ForgePull> {
+  async pull(number: number, options?: ForgePullOptions): Promise<ForgePull> {
     const request = await this.pullRequest(number);
     // Only a state Data Center names is a reading: an answer with none is unreadable, never closed.
     if (!request.state || !PULL_REQUEST_STATES.has(request.state))
@@ -662,7 +663,7 @@ export class DataCenterForge implements Forge {
       ...(change.url ? { url: change.url } : {}),
       state: open ? "open" : "closed",
       merged,
-      ...(reviewers === "read-recipients"
+      ...(options?.recipients
         ? { requestedReviewers: dataCenterReviewers(request.reviewers) }
         : {}),
       ...(merged && typeof mergedSha === "string" && isFullCommitId(mergedSha)

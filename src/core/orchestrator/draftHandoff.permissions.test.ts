@@ -10,8 +10,11 @@ import { settleCardFacts } from "./settleCardFacts";
 import { renderWake } from "./wakes";
 
 // A send-only offer is never approval. Only the captain's later merge click may approve this version.
-function handoff({ draft = false, send = false, fresh = true, pushed = false } = {}) {
-  const w = settleWorld();
+function handoff(
+  { draft = false, send = false, fresh = true, pushed = false } = {},
+  options: Parameters<typeof settleWorld>[0] = {},
+) {
+  const w = settleWorld(options);
   w.live.autonomy = true;
   const record = w.tasks.get(TASK)!;
   const repo = w.repos.get(record.repoId!)!;
@@ -163,6 +166,30 @@ describe("separate merge consent after a review-only handoff", () => {
       else expect(approval).toBeUndefined();
     },
   );
+  it("does not mint a merge approval under a current direction for a sent and pushed request", () => {
+    const direction = {
+      id: "d-meter-tests",
+      revision: 5,
+      words: "In meter, a pull request that changes only tests merges on its own once all checks pass.",
+    };
+    const head = "b".repeat(40);
+    const receipt = {
+      head,
+      row: 1,
+      version: "merge1",
+      stateSha: head,
+      contextSha: head,
+      choice: `merge:d:${direction.id}`,
+      direction,
+    };
+    const { w, click } = handoff({ pushed: true }, { mergeDecision: () => receipt });
+    const grant = {
+      issuer: "direction" as const,
+      direction: { ...direction, head, row: receipt.row, cardId: click.cardId },
+    };
+    w.approvals.authorizeMerge(TASK, click, false, undefined, grant);
+    expect(w.tasks.get(TASK)?.delivery?.mergeAuthorization).toBeUndefined();
+  });
   it("excludes the send-only offer from approvable heads", () => {
     const { repo, click, record } = handoff({ send: true });
     expect(approvableOffer(record, repo, "direct-pr", click)).toBeUndefined();

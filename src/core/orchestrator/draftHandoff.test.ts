@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { FakeForge, insertTask, setup } from "../../../tests/helpers/prCiHarness";
-import { type ForgeChange, type ForgePull, ForgeWriteError } from "../forge";
+import { type ForgeChange, type ForgePull, ForgeWriteError, type WhichChange } from "../forge";
+import { whichOf } from "../forge/forge";
 import { TaskService } from "../tasks/taskService";
 import { seedProject } from "../workspace/seedProject";
 import { createChangeDelivery } from "./changeDelivery";
@@ -15,6 +16,14 @@ class DraftForge extends FakeForge {
   headRepo = "x/y";
   afterDispatch?: () => void;
   asks?: { name: string }[];
+  otherOpen?: ForgeChange;
+  override async changeFor(branch: string, which?: WhichChange) {
+    const change = await super.changeFor(branch);
+    if (!this.otherOpen || !change) return change;
+    return (
+      whichOf([this.otherOpen, change], which, ({ number, base }) => ({ number, base })) ?? null
+    );
+  }
   async pull(): Promise<ForgePull> {
     this.calls.push("pull by number");
     const change = this.change!;
@@ -116,6 +125,23 @@ describe("the task's untracked draft sends only for review", () => {
     h.offer("second");
     await h.service.sendDraftOnly(id, card, "second", h.delivery().draftHandoff!.round);
     expect(h.ready()).toHaveLength(2);
+    expect(h.merges()).toEqual([]);
+  });
+  it("sends the offered request when its branch also has a newer request onto another base", async () => {
+    const h = fixture();
+    const offered = h.forge.change!;
+    offered.base = "main";
+    h.forge.otherOpen = {
+      ...offered,
+      number: 24,
+      url: "https://github.com/x/y/pull/24",
+      base: "staging",
+    };
+    await h.observe();
+    await h.service.sendDraftOnly(id, card, "first", h.delivery().draftHandoff!.round);
+    expect(h.ready()).toHaveLength(1);
+    expect(h.forge.change).toMatchObject({ number: 23, draft: false });
+    expect(h.delivery().draftHandoff?.attempt).toEqual({ offer: "first", confirmed: true });
     expect(h.merges()).toEqual([]);
   });
   it("does not repeat an unanswered dispatch after restart even while it still reads draft", async () => {

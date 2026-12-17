@@ -139,9 +139,8 @@ export function pendingCiGate(
       noCheckRan(reading.items) &&
       !reading.absenceDeclared &&
       !reading.problem;
-    // The crew's review draft whose checks skip drafts (docs/forge.md, "A
-    // project whose merges need a review"): the click marks it ready, its
-    // checks start then, and the kept merge waits on them as on the review.
+    // A skipped draft check permits the readiness decision, not a green check
+    // reading. Only a tracked draft can also keep a merge approval at that click.
     if (empty && (offersReviewDraft(delivery) || currentHandoff(delivery)?.draft))
       return "draft" as const;
     throw new CardRefusedError(

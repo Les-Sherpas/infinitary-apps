@@ -193,6 +193,8 @@ export type ForgePullComment = import("@shared/pullComments").PullCommentFact & 
 /** One of the app's own comments on a pull request, with its words: an id to rewrite or delete it by. */
 export type ForgeComment = { id: number; body: string };
 
+export type ForgePullOptions = { description?: true; recipients?: true };
+
 /** One pull request (a merge request on GitLab) read by its number, whatever its state (FI3-304). */
 export type ForgePull = {
   url?: string;
@@ -671,7 +673,7 @@ export interface Forge {
    * now: the pinned read a kept merge approval runs on. Absent on a kind
    * with no pull requests.
    */
-  pull?(number: number, options?: { description: true } | "read-recipients"): Promise<ForgePull>;
+  pull?(number: number, options?: ForgePullOptions): Promise<ForgePull>;
   /**
    * The pull request's comments, line comments and reviews changed at or
    * after `since` (the host's own time), or every one without it (docs/forge.md,

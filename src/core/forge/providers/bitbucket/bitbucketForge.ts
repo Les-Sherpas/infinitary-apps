@@ -19,6 +19,7 @@ import {
   type ForgeLocation,
   ForgeMergeUnconfirmed,
   type ForgePull,
+  type ForgePullOptions,
   type ForgeReadiness,
   ForgeWriteError,
   isFullCommitId,
@@ -711,7 +712,7 @@ export class BitbucketForge implements Forge {
     return ready;
   }
 
-  async pull(number: number, reviewers?: "read-recipients"): Promise<ForgePull> {
+  async pull(number: number, options?: ForgePullOptions): Promise<ForgePull> {
     const request = await this.pullRequest(number);
     // Only a state Bitbucket names is a reading: an answer with none, or one
     // this app does not know, is unreadable, never closed, so it settles no
@@ -754,7 +755,7 @@ export class BitbucketForge implements Forge {
       base: request.destination?.branch?.name ?? "",
       ...(request.source?.branch?.name ? { branch: request.source.branch.name } : {}),
       ...(request.title ? { title: request.title } : {}),
-      ...(reviewers === "read-recipients"
+      ...(options?.recipients
         ? { requestedReviewers: cloudReviewers(request.participants) }
         : {}),
       ...(headRepo ? { headRepo } : {}),

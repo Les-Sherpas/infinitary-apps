@@ -1186,6 +1186,7 @@ export class CrewmateCards {
         !declaredMerge ||
         !owner?.enabled() ||
         declaredMerge.asksFirst ||
+        (!declaredMerge.review && mergeHandoff(current.delivery)) ||
         mergeHold(current.delivery) ||
         (declaredMerge.review && this.mergeReviewOf(task.id, declaredMerge.review)?.skips) ||
         this.options.tasks.policiesOf(current)?.autonomy.source !== "project"

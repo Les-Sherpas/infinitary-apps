@@ -1,0 +1,17 @@
+{
+  "draftOnlyAsks": "Po kliknięciu prośba o recenzję trafi do: {who}.",
+  "draftOnlyButton": "Wyślij tylko do recenzji",
+  "draftOnlyDenied": "Serwer nie zezwolił na wysłanie tej wersji roboczej do recenzji.",
+  "draftOnlyEligible": "Nikt nie otrzyma prośby automatycznie. Uprawnieni do zatwierdzenia: {who}.",
+  "draftOnlyMergeHold": "Wysłanie wersji roboczej do recenzji nie oznacza zgody na scalenie. Scalenie wymaga osobnej decyzji.",
+  "draftOnlyMissing": "Serwer nie znalazł wersji roboczej.",
+  "draftOnlyMoved": "Podczas oznaczania zmiany jako gotowej pojawiła się nowa wersja. Recenzenci mogą zobaczyć nowszą wersję. Nie udzielono zgody na scalenie.",
+  "draftOnlyNotSent": "Wersja robocza zmieniła się lub nie udało się jej sprawdzić. Nie wysłano prośby o oznaczenie jej jako gotowej.",
+  "draftOnlyOfferEnded": "Ta karta nie dotyczy już niewysłanej wersji roboczej. Po sprawdzeniu bieżącego pull requestu załoga może pokazać nową kartę.",
+  "draftOnlyRecipientsUnknown": "Serwer nie wskazał, kto otrzyma prośbę o recenzję.",
+  "draftOnlyRefused": "Serwer odrzucił prośbę o wysłanie wersji roboczej do recenzji.",
+  "draftOnlySignIn": "Serwer nie zaakceptował logowania. Nie wysłano wersji roboczej do recenzji.",
+  "draftOnlyUnavailable": "Tymczasowy błąd serwera uniemożliwił wysłanie wersji roboczej do recenzji.",
+  "draftOnlyUnknown": "Aplikacja nie mogła potwierdzić, że wersję roboczą oznaczono jako gotową. Nie wyśle prośby ponownie.",
+  "draftOnlyUnsupported": "Serwer nie obsługuje wysyłania tej wersji roboczej do recenzji."
+}

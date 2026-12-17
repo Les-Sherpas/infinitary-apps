@@ -28,6 +28,7 @@ import {
   type ForgeProject,
   type ForgePull,
   type ForgePullComment,
+  type ForgePullOptions,
   type ForgeReadiness,
   type ForgeRuleset,
   type ForgeSkipMerge,
@@ -985,7 +986,7 @@ export class GitHubForge implements Forge {
     return { ...changeOf(pull, change.branch), draft: false };
   }
 
-  async pull(number: number, options?: { description: true } | "read-recipients"): Promise<ForgePull> {
+  async pull(number: number, options?: ForgePullOptions): Promise<ForgePull> {
     const pull = (await this.request("GET", `${this.repoPath()}/pulls/${number}`)) as PullStateJson;
     const merged = pull.merged === true;
     const headRepo = pull.head.repo?.full_name;
@@ -998,7 +999,7 @@ export class GitHubForge implements Forge {
     // (docs/forge.md, "A project whose merges need a review").
     const read =
       open &&
-      (options === "read-recipients" ||
+      (options?.recipients ||
         readiness === "blocked" ||
         readiness === "behind" ||
         readiness === "draft")
@@ -1011,7 +1012,7 @@ export class GitHubForge implements Forge {
     const review = read && asks ? { ...read, asks } : read;
     return {
       number: pull.number,
-      ...(options === "read-recipients" ? { requestedReviewers: read?.waitsOn } : {}),
+      ...(options?.recipients ? { requestedReviewers: read?.waitsOn } : {}),
       url: pull.html_url,
       state: pull.state === "open" ? "open" : "closed",
       merged,
@@ -1021,7 +1022,7 @@ export class GitHubForge implements Forge {
       base: pull.base.ref,
       ...(pull.head.ref ? { branch: pull.head.ref } : {}),
       ...(pull.title ? { title: pull.title } : {}),
-      ...(options !== "read-recipients" && options?.description ? { description: pull.body ?? "" } : {}),
+      ...(options?.description ? { description: pull.body ?? "" } : {}),
       ...(headRepo ? { headRepo } : {}),
       ...(pull.head.repo?.id !== undefined ? { headRepoId: pull.head.repo.id } : {}),
       readiness,

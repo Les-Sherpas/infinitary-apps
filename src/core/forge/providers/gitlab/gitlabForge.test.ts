@@ -55,7 +55,7 @@ describe("GitLabForge", () => {
         }),
       ),
     );
-    expect((await forge.pull(4, "read-recipients")).requestedReviewers).toEqual([
+    expect((await forge.pull(4, { recipients: true })).requestedReviewers).toEqual([
       { name: "alice" },
     ]);
   });
