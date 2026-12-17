@@ -5757,6 +5757,7 @@
     <string name="settingsAutomationFilterSlackThread">Ветка (ссылка на сообщение Slack)</string>
     <string name="settingsAutomationFilterTaggedTag">Шаблон имени тега, например ^v[0-9]</string>
     <string name="settingsAutomationFilterTaggedTasks">Задачи (одна или несколько, через запятую)</string>
+    <string name="settingsAutomationFilterXFrom">От кого (имя пользователя в X, например @handle, пусто — от любого)</string>
     <string name="settingsAutomationFirstMateGets">Ваш старпом получит</string>
     <string name="settingsAutomationFri">Пт</string>
     <string name="settingsAutomationFriday">Пятница</string>

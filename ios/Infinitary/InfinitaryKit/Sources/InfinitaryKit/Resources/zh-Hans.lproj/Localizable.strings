@@ -4578,6 +4578,7 @@
 "settingsAutomationFilterSlackThread" = "帖子（Slack 消息链接）";
 "settingsAutomationFilterTaggedTag" = "标签名称模式，例如 ^v[0-9]";
 "settingsAutomationFilterTaggedTasks" = "任务（一个或多个，用逗号分隔）";
+"settingsAutomationFilterXFrom" = "来自（X 用户名，例如 @handle，留空表示任何人）";
 "settingsAutomationFirstMateGets" = "你的大副会收到";
 "settingsAutomationFri" = "周五";
 "settingsAutomationFriday" = "星期五";

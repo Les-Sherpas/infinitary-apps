@@ -5561,6 +5561,7 @@
     <string name="settingsAutomationFilterSlackThread">Conversa encadeada (um link de mensagem do Slack)</string>
     <string name="settingsAutomationFilterTaggedTag">Padrão do nome da tag, como ^v[0-9]</string>
     <string name="settingsAutomationFilterTaggedTasks">Tarefas (uma ou mais, separadas por vírgulas)</string>
+    <string name="settingsAutomationFilterXFrom">De (um usuário do X, como @handle, vazio para qualquer pessoa)</string>
     <string name="settingsAutomationFirstMateGets">Seu imediato recebe</string>
     <string name="settingsAutomationFri">Sex</string>
     <string name="settingsAutomationFriday">Sexta-feira</string>

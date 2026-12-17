@@ -4578,6 +4578,7 @@
 "settingsAutomationFilterSlackThread" = "スレッド（Slack のメッセージリンク）";
 "settingsAutomationFilterTaggedTag" = "タグ名のパターン（例：^v[0-9]）";
 "settingsAutomationFilterTaggedTasks" = "タスク（1 つ以上をカンマ区切りで）";
+"settingsAutomationFilterXFrom" = "送信者（X のハンドル。例: @handle。空なら誰でも）";
 "settingsAutomationFirstMateGets" = "一等航海士が受け取る内容";
 "settingsAutomationFri" = "金";
 "settingsAutomationFriday" = "金曜日";

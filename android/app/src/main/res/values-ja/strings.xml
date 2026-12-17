@@ -5169,6 +5169,7 @@
     <string name="settingsAutomationFilterSlackThread">スレッド（Slack のメッセージリンク）</string>
     <string name="settingsAutomationFilterTaggedTag">タグ名のパターン（例：^v[0-9]）</string>
     <string name="settingsAutomationFilterTaggedTasks">タスク（1 つ以上をカンマ区切りで）</string>
+    <string name="settingsAutomationFilterXFrom">送信者（X のハンドル。例: @handle。空なら誰でも）</string>
     <string name="settingsAutomationFirstMateGets">一等航海士が受け取る内容</string>
     <string name="settingsAutomationFri">金</string>
     <string name="settingsAutomationFriday">金曜日</string>

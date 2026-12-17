@@ -6149,6 +6149,7 @@
     <string name="settingsAutomationFilterSlackThread">السلسلة (رابط رسالة على Slack)</string>
     <string name="settingsAutomationFilterTaggedTag">نمط اسم الوسم، مثل ^v[0-9]</string>
     <string name="settingsAutomationFilterTaggedTasks">المهام (واحدة أو أكثر، مفصولة بفواصل)</string>
+    <string name="settingsAutomationFilterXFrom">من (اسم مستخدم على X، مثل @handle، فارغ لأي شخص)</string>
     <string name="settingsAutomationFirstMateGets">ما يتلقاه نائب القبطان</string>
     <string name="settingsAutomationFri">جمعة</string>
     <string name="settingsAutomationFriday">الجمعة</string>

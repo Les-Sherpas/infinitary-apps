@@ -5169,6 +5169,7 @@
     <string name="settingsAutomationFilterSlackThread">스레드(Slack 메시지 링크)</string>
     <string name="settingsAutomationFilterTaggedTag">태그 이름 패턴(예: ^v[0-9])</string>
     <string name="settingsAutomationFilterTaggedTasks">작업(하나 이상, 쉼표로 구분)</string>
+    <string name="settingsAutomationFilterXFrom">보낸 사람(@handle 같은 X 핸들, 비우면 누구나)</string>
     <string name="settingsAutomationFirstMateGets">일등항해사가 받는 것</string>
     <string name="settingsAutomationFri">금</string>
     <string name="settingsAutomationFriday">금요일</string>

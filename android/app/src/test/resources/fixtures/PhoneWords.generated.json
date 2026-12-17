@@ -3778,6 +3778,7 @@
   {"said":{"m":"settingsAutomationFilterSlackThread"},"words":"Thread (a Slack message link)"},
   {"said":{"m":"settingsAutomationFilterTaggedTag"},"words":"Tag name pattern, such as ^v[0-9]"},
   {"said":{"m":"settingsAutomationFilterTaggedTasks"},"words":"Tasks (one or more, separated by commas)"},
+  {"said":{"m":"settingsAutomationFilterXFrom"},"words":"From (an X handle, such as @handle, empty for anyone)"},
   {"said":{"m":"settingsAutomationFirstMateGets"},"words":"Your first mate gets"},
   {"said":{"m":"settingsAutomationFri"},"words":"Fri"},
   {"said":{"m":"settingsAutomationFriday"},"words":"Friday"},

@@ -4578,6 +4578,7 @@
 "settingsAutomationFilterSlackThread" = "Ветка (ссылка на сообщение Slack)";
 "settingsAutomationFilterTaggedTag" = "Шаблон имени тега, например ^v[0-9]";
 "settingsAutomationFilterTaggedTasks" = "Задачи (одна или несколько, через запятую)";
+"settingsAutomationFilterXFrom" = "От кого (имя пользователя в X, например @handle, пусто — от любого)";
 "settingsAutomationFirstMateGets" = "Ваш старпом получит";
 "settingsAutomationFri" = "Пт";
 "settingsAutomationFriday" = "Пятница";

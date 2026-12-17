@@ -5169,6 +5169,7 @@
     <string name="settingsAutomationFilterSlackThread">討論串（Slack 訊息連結）</string>
     <string name="settingsAutomationFilterTaggedTag">標籤名稱模式，例如 ^v[0-9]</string>
     <string name="settingsAutomationFilterTaggedTasks">任務（一個或多個，以逗號分隔）</string>
+    <string name="settingsAutomationFilterXFrom">來自（X 使用者名稱，例如 @handle，留空表示任何人）</string>
     <string name="settingsAutomationFirstMateGets">你的大副會收到</string>
     <string name="settingsAutomationFri">週五</string>
     <string name="settingsAutomationFriday">星期五</string>
