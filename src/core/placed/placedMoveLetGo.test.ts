@@ -180,7 +180,9 @@ describe("a task moving off a computer that runs work", () => {
     model([{ text: "Started on the footer." }]);
     await at.start("t-ran-out", "Make the footer blue.", repo.id);
     await expect.poll(() => home.tasks.get("t-ran-out")?.activity).toBe("idle");
-    const tip = await commit(at.folders("t-ran-out").work, "feat: a blue footer");
+    const there = at.folders("t-ran-out").work;
+    writeFileSync(join(there, "footer.html"), "<footer>blue</footer>\n");
+    const tip = await commit(there, "feat: a blue footer");
 
     const switched: Array<{ crossing: boolean; ok: boolean; refused: string }> = [];
     const moveOut = home.placed.moveOut.bind(home.placed);

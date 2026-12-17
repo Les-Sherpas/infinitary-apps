@@ -77,6 +77,8 @@ export async function switchTaskAccount(
   const record = options.tasks.get(taskId);
   if (record?.status !== "active") return { ok: false, said: said("crewmateSwitchNotRunning") };
   const task = `${record.key || record.id} "${record.title}"`;
+  // First, before any reading of where it runs: those readings are of the computer it leaves.
+  if (deps.crossing(taskId)) return { ok: false, said: said("crewmateSwitchMoving", { task }) };
   const machine = host.machineOf(taskId);
   const there = parseAccountKey(accountId);
   if (machine !== (there?.deviceId ?? LOCAL_MACHINE_ID))
@@ -89,8 +91,7 @@ export async function switchTaskAccount(
     return { ok: false, said: said("crewmateSwitchNotForProject", { task }) };
   const routed = options.router?.servedChoice(taskId);
   if (!routed) return { ok: false, said: said("crewmateSwitchNoModel", { task }) };
-  if (moving.has(taskId) || deps.crossing(taskId))
-    return { ok: false, said: said("crewmateSwitchMoving", { task }) };
+  if (moving.has(taskId)) return { ok: false, said: said("crewmateSwitchMoving", { task }) };
   const runtime = host.runtime(taskId);
   if (runtime?.turn.busy) {
     if (ranOut?.queueIfBusy) {
