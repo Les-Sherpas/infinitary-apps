@@ -86,6 +86,7 @@ let models: LiveVoiceModels;
 let usage: { taskId: string; accountId?: string; model: { provider: string; id: string } }[];
 let listeners: ((event: FmEvent) => void)[];
 let asked: Converse[];
+let spokenAnswers: string[][];
 let calls: Calls;
 let heard: CallLive[];
 let gone: (() => void) | undefined;
@@ -119,6 +120,7 @@ beforeEach(async () => {
   usage = [];
   listeners = [];
   asked = [];
+  spokenAnswers = [];
   heard = [];
   gone = undefined;
   models = new LiveVoiceModels({
@@ -144,6 +146,7 @@ beforeEach(async () => {
         asked.push(turn);
         turn.onAsk(`ask-${++asks}`);
       },
+      spokenOnCall: (askIds) => spokenAnswers.push([...askIds]),
     },
     card: (id) => CARDS.get(id),
     onEvent: (hear) => {
@@ -254,11 +257,37 @@ describe("a call", () => {
     calls.end(callId);
   });
 
+  // INF-14711: a reply counted as no answer once spoken, so a retry turn held the next request.
+  it("counts a reply handed to the live voice as the answer to every message it answers", async () => {
+    const callId = await startCall();
+    standIn.askForWork("What waits for me?");
+    await until(() => asked[0], "the first request reaching the first mate");
+    standIn.askForWork("And on the PC?");
+    await until(() => asked[1], "the second request reaching the first mate");
+    broadcast({ type: "user_turn", text: "What waits for me?", spoken: true, askId: "ask-1" });
+    broadcast({ type: "user_turn", text: "And on the PC?", spoken: true, askId: "ask-2" });
+
+    broadcast({ type: "firstmate_reply", text: "Two cards wait; the PC is idle.", askId: "ask-2" });
+    expect(spokenAnswers).toEqual([["ask-1", "ask-2"]]);
+    calls.end(callId);
+  });
+
+  it("counts no answer for a reply that comes after the window's link to the call dropped", async () => {
+    await startCall();
+    standIn.askForWork("What waits for me?");
+    await until(() => asked[0], "the request reaching the first mate");
+    broadcast({ type: "user_turn", text: "What waits for me?", spoken: true, askId: "ask-1" });
+
+    gone?.();
+    broadcast({ type: "firstmate_reply", text: "Two cards wait for you.", askId: "ask-1" });
+    expect(spokenAnswers).toEqual([]);
+  });
+
   it("answers a request at once when nothing reached the first mate", async () => {
     calls = new Calls({
       offered: true,
       voices: models,
-      firstMate: { converse: async () => {} },
+      firstMate: { converse: async () => {}, spokenOnCall: () => {} },
       card: (id) => CARDS.get(id),
       onEvent: () => () => {},
       recordUsage: () => {},
@@ -290,6 +319,7 @@ describe("a call", () => {
           // The first message stays with the first mate; the second fails to send.
           return sends === 1 ? new Promise(() => {}) : Promise.reject(new Error("send failed"));
         },
+        spokenOnCall: () => {},
       },
       card: (id) => CARDS.get(id),
       onEvent: () => () => {},

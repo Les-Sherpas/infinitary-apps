@@ -396,6 +396,12 @@ export class AskEnding {
       ),
     );
     if (reacted) return { kind: "accepted", cardId: null };
+    // A reply a live call spoke to the captain answers a message whose own
+    // work never ran. Once work ran, the spoken words were only its start,
+    // so the first mate is still asked for what that work found.
+    const spoken = entries.some((entry) => entry.outcome === "action" && entry.kind === "spoken");
+    if (spoken && !this.ownWork(thread).some((task) => task.startedAt !== null))
+      return { kind: "accepted", cardId: null };
     return { kind: "missing" };
   }
 
@@ -584,7 +590,10 @@ export class AskEnding {
       .filter(
         (entry) =>
           entry.outcome === "action" &&
-          (entry.kind === "card" || entry.kind === "reply" || entry.kind === "reaction"),
+          (entry.kind === "card" ||
+            entry.kind === "reply" ||
+            entry.kind === "reaction" ||
+            entry.kind === "spoken"),
       );
     capture.carryThread(ask.id, {
       work,
