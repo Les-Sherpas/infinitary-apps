@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "record-reads-lighter",
+      "kind": "improvement",
+      "area": "other",
+      "title": "Infinitary uses less memory while it waits",
+      "body": "Infinitary searches your task history and adds up usage in a helper of its own, so typing and clicks never wait on those reads. That helper now closes after a quiet minute instead of staying open, so an app left alone uses 40 to 55 MB less memory. The first search or usage figure after a quiet spell can take a fraction of a second longer while the helper opens again.",
+      "noPicture": "No screen changes: the memory shows in Activity Monitor, not in the app.",
+      "noDocsSite": "The docs site does not describe the app's helper processes or its memory use.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

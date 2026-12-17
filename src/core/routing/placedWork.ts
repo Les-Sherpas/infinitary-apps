@@ -86,8 +86,21 @@ export type PlacedWorkRead = {
   now: number;
   observations: { source: string; snapshot: QuotaSnapshotView }[];
   prices: Record<string, number>;
+  /** The learning the last answer carried, for a reader started again to take up. */
+  learning?: PlacedLearning;
 };
-export type PlacedWorkAnswer = { data: PlacedWorkData; prices: Record<string, number> };
+export type PlacedWorkAnswer = {
+  data: PlacedWorkData;
+  prices: Record<string, number>;
+  learning: PlacedLearning;
+};
+/**
+ * The readings and allowance cycles price learning compares each new reading
+ * with. The record reader keeps them while it runs and hands them back with
+ * every answer, since it lets its process go when idle and a fresh one would
+ * otherwise start each cycle again from the latest reading and learn nothing.
+ */
+export type PlacedLearning = { readings: [string, Reading][]; cycles: [string, Cycle][] };
 
 type UsageTotals = { logged: number | null; metered: number | null };
 type PlacedCharge = Omit<ChargeFact, "baseSpendPriority">;
@@ -106,6 +119,7 @@ export class PlacedWorkScores {
   /** The work snapshot owns these reads, never a later routing evaluation. */
   private readonly evaluations = new WeakMap<PlacedWorkData, Evaluation>();
   private readonly observations = new Map<string, QuotaSnapshotView>();
+  private learning: PlacedLearning | undefined;
   constructor(
     private readonly db: AppDatabase,
     private readonly settings: Pick<SettingsStore, "getAllowancePrices" | "setAllowancePrices">,
@@ -258,6 +272,7 @@ export class PlacedWorkScores {
         ...(source !== undefined ? { source } : {}),
         observations,
         prices,
+        ...(this.learning ? { learning: this.learning } : {}),
       });
     } catch (error) {
       // A charge is optional; a failed reader must not stop work or read history here.
@@ -266,7 +281,20 @@ export class PlacedWorkScores {
     }
     if (JSON.stringify(answer.prices) !== JSON.stringify(this.settings.getAllowancePrices()))
       this.settings.setAllowancePrices(answer.prices);
+    this.learning = answer.learning;
     return { ...answer.data, readings: rows };
+  }
+
+  /** The reader's side: what it has learned, for its answer to carry. */
+  learned(): PlacedLearning {
+    return { readings: [...this.readings], cycles: [...this.cycles] };
+  }
+
+  /** The reader's side, before its first observation: takes up what an earlier reader learned. */
+  takeUp(learning: PlacedLearning): void {
+    if (this.readings.size || this.cycles.size) return;
+    for (const [key, reading] of learning.readings) this.readings.set(key, reading);
+    for (const [key, cycle] of learning.cycles) this.cycles.set(key, cycle);
   }
 
   /** Score all requested readings against the same batch's work, inside the reader. */

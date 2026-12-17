@@ -15,7 +15,7 @@ import { SettingsStore } from "../storage/settingsStore";
 import { FIRSTMATE_USAGE_TASK_ID, UsageStore } from "../storage/usageStore";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
-import { RecordReader } from "./recordReader";
+import { RECORD_READER_TIMEOUTS, RecordReader } from "./recordReader";
 
 let entry: string;
 beforeAll(async () => {
@@ -393,6 +393,52 @@ describe("finding A: the actual background record reader", () => {
         db.close();
       }
     });
+  });
+
+  // INF-14715's plan, part record-reads-lighter: the process goes when idle,
+  // and allowance readings come five minutes apart, so each would otherwise
+  // reach a fresh process that starts the cycle again and never learns a price.
+  it("learns an allowance price across a reading that reaches a process started again after the idle spell", async () => {
+    const dir = scratchDir("infinitary-record-idle-");
+    const db = openDatabase(dir);
+    const reader = new RecordReader(forkChildProcess(entry), join(dir, "firstmate.db"), {
+      ...RECORD_READER_TIMEOUTS,
+      idleMs: 50,
+    });
+    const gone = (pid: number) => {
+      try {
+        process.kill(pid, 0);
+        return false;
+      } catch {
+        return true;
+      }
+    };
+    try {
+      const settings = new SettingsStore(db);
+      const scores = new PlacedWorkScores(db, settings, (input) => reader.placed(input));
+      scores.observe("mini", snapshot(AT - 1000, [row("grok", "mini-grok", 22)]));
+      await scores.prepare([], AT - 1000);
+      const first = reader.pid;
+      if (!first) throw new Error("the first reading started no process");
+      await expect.poll(() => reader.pid === undefined && gone(first)).toBe(true);
+
+      new UsageStore(db).record({
+        taskId: FIRSTMATE_USAGE_TASK_ID,
+        accountId: "mini-grok",
+        model: GROK,
+        usage: { cost: 60, costSource: "listed-prices" },
+        at: AT - 500,
+      });
+      scores.observe("mini", snapshot(AT, [row("grok", "mini-grok", 19)]));
+      await scores.prepare([], AT);
+      expect(reader.pid).toBeDefined();
+      expect(reader.pid).not.toBe(first);
+      // Three points dropped over $60 since the first reading.
+      expect(Object.values(settings.getAllowancePrices())).toEqual([3 / 60]);
+    } finally {
+      await reader.dispose();
+      db.close();
+    }
   });
 
   it("rejects pending reads on shutdown instead of running them on the parent's thread", async () => {

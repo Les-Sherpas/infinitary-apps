@@ -194,3 +194,82 @@ describe("finding A: one placement snapshot per batch, matching task rows only",
     }
   });
 });
+
+// INF-14715's plan, part record-reads-lighter: the record process goes when
+// idle and a fresh one starts on the next read, so whether it was let go
+// between two allowance readings must never change the prices learned.
+describe("price learning across a record process let go and started again", () => {
+  const PERCENTS = [22, 20, 19, 30] as const;
+  const READINGS = 4;
+  const SPENT = 20;
+
+  it("learns the same prices whatever readings come and wherever the process starts again between them (every sequence of 4 readings from 22, 20, 19 and 30 percent, every restart point)", async () => {
+    const db = freshDatabase();
+    try {
+      const usage = new UsageStore(db);
+      for (let reading = 1; reading < READINGS; reading++)
+        usage.record({
+          taskId: "firstmate",
+          accountId: "mini-grok",
+          model: GROK,
+          usage: { cost: SPENT, costSource: "listed-prices" },
+          at: AT + reading * 1000 - 500,
+        });
+      const learn = async (percents: number[], restarts: number) => {
+        let prices: Record<string, number> = {};
+        let engine = new RecordReadEngine(db);
+        const scores = new PlacedWorkScores(
+          db,
+          {
+            getAllowancePrices: () => ({ ...prices }),
+            setAllowancePrices: (next) => {
+              prices = { ...next };
+            },
+          },
+          async (input) => {
+            const [answer] = engine.batch([{ id: 0, request: { kind: "placed", input } }]);
+            if (answer?.type !== "answer") throw new Error("the engine refused a placement read");
+            return answer.answer as PlacedWorkAnswer;
+          },
+        );
+        for (const [index, percent] of percents.entries()) {
+          if (index > 0 && restarts & (1 << (index - 1))) engine = new RecordReadEngine(db);
+          const at = AT + index * 1000;
+          scores.observe("mini", snapshot(at, [row("grok", "mini-grok", percent)]));
+          await scores.prepare([], at);
+        }
+        return prices;
+      };
+      let cases = 0;
+      let learned = 0;
+      const sequences: number[][] = [[]];
+      for (let length = 0; length < READINGS; length++)
+        sequences.splice(
+          0,
+          sequences.length,
+          ...sequences.flatMap((sequence) => PERCENTS.map((percent) => [...sequence, percent])),
+        );
+      for (const percents of sequences) {
+        const unbroken = await learn(percents, 0);
+        if (Object.keys(unbroken).length) learned++;
+        for (let restarts = 1; restarts < 1 << (READINGS - 1); restarts++) {
+          expect({ percents, restarts, prices: await learn(percents, restarts) }).toEqual({
+            percents,
+            restarts,
+            prices: unbroken,
+          });
+          cases++;
+        }
+      }
+      expect(cases).toBe(PERCENTS.length ** READINGS * ((1 << (READINGS - 1)) - 1));
+      expect(learned).toBeGreaterThan(0);
+      // Not vacuous: 22 down to 19 is three points, over the $20 spent before
+      // each of the three later readings.
+      expect(await learn([22, 19, 19, 19], 0)).toEqual({
+        [JSON.stringify(["grok", "weekly"])]: 3 / (3 * SPENT),
+      });
+    } finally {
+      db.close();
+    }
+  });
+});
