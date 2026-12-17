@@ -5279,6 +5279,7 @@ settingsDevicesAwakeBattery
 settingsDevicesAwakeCannot		
 settingsDevicesAwakeKeeps		
 settingsDevicesAwakeKeepsDirection	direction	
+settingsDevicesAwakeSleeps		
 settingsDevicesAwakeSleepsDirection	direction	
 settingsDevicesBringingWork		
 settingsDevicesBringingWorkOf	projects	
