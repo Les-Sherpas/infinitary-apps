@@ -6,7 +6,6 @@ import * as m from "../../src/shared/i18n/messages.generated";
 import type { CallLive } from "../../src/shared/liveVoice";
 import { seedGrokVoicePicked } from "../helpers/liveVoiceHome";
 import { scratchDir } from "../helpers/scratchDirs";
-import { voiceSettled } from "./dictation";
 import { type LaunchedApp, launchApp } from "./launch";
 import { focusOn, pressKey } from "./windowKeys";
 
@@ -106,8 +105,8 @@ test("another computer holds the same call with its own card, and loses it with 
     const row = box.locator("[data-call-row]");
     const callId =
       await test.step("the Call button opens the call from here, on this window's card", async () => {
-        await voiceSettled(air.page);
         const call = box.getByRole("button", { name: m.uiCallStart() });
+        await expect(call).toBeVisible();
         await focusOn(call);
         await pressKey(call, "Enter");
         await expect(row).toHaveAttribute("data-call-row", "live");
