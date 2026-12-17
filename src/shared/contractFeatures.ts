@@ -1,4 +1,9 @@
-import { HOME_UPDATE, HOME_UPDATE_INSTALL, HOME_UPDATE_LATER } from "./homeUpdate";
+import {
+  HOME_UPDATE,
+  HOME_UPDATE_CHECK,
+  HOME_UPDATE_INSTALL,
+  HOME_UPDATE_LATER,
+} from "./homeUpdate";
 import { PROTOCOL_MAJORS_BEHIND, PROTOCOL_VERSION, VIEW_FLOOR } from "./ipc";
 import { RESOURCE_OBSERVATIONS_SINCE } from "./resources";
 import { updateInstallOptionsSchema } from "./update";
@@ -60,6 +65,10 @@ export const READ_ONLY_ASKS: Readonly<Record<string, (args: readonly unknown[]) 
     args.length === 0 ||
     (args.length === 1 && updateInstallOptionsSchema.safeParse(args[0]).success),
   [HOME_UPDATE_LATER]: (args) => args.length === 0,
+  // Reading the home's release source now changes nothing there, and a split
+  // is when the captain most needs to know what Update would install
+  // (`home-update-check.md`). Its channel stays refused while reading.
+  [HOME_UPDATE_CHECK]: (args) => args.length === 0,
 };
 
 /**

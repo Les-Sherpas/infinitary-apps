@@ -709,7 +709,10 @@ export function GeneralTab() {
         {remote && thisMac.homeUpdates ? (
           <>
             <HomeUpdateRow mac={thisMac} checks={thisMac.homeUpdateChecks === true} />
-            <HomeChannelRow mac={thisMac} changes={thisMac.homeUpdateChecks === true} />
+            <HomeChannelRow
+              mac={thisMac}
+              changes={thisMac.homeUpdateChecks === true && thisMac.readOnly === null}
+            />
             {/* A first mate's computer from before followers were named: this
                 computer's own row says how it follows, never past that computer. */}
             {thisMac.homeUpdateChecks !== true && <VersionRow />}

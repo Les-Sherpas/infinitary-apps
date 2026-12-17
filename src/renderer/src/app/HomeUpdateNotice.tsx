@@ -55,7 +55,14 @@ export function HomeUpdateIndicator({ mac }: { mac: ViewMac }) {
   }, [inReach]);
 
   const view = update
-    ? homeUpdateView(update, { name: mac.name, inReach, checks: true, checking, checkFailed, now })
+    ? homeUpdateView(update, {
+        name: mac.name,
+        inReach,
+        checks: mac.homeUpdateChecks === true,
+        checking,
+        checkFailed,
+        now,
+      })
     : null;
   const homeWaits =
     update !== null &&
