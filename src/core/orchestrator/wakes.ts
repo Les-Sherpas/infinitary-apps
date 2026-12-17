@@ -30,7 +30,7 @@ import { isFeedbackRequest } from "@shared/feedback";
 import { ridingAndMore } from "@shared/pictureSets";
 import { SERVED_WORDS_MARK, type ServedOrigin, typedWords } from "@shared/servedFrame";
 import type { Through } from "@shared/through";
-import { type AppToolWordsMode, appTool } from "../axi/appToolWords";
+import { type AppToolWordsMode, appTool, seatTool } from "../axi/appToolWords";
 import type { CaptainInputPlace } from "../devices/captainPlaces";
 import { FROM_THE_COMMAND } from "../integrations/commandWords";
 import type { InboxRow, WAKE_ENVELOPE_VERSION } from "../storage/inboxStore";
@@ -84,11 +84,13 @@ export const CAPTAIN_WORDS_FROM_THE_COMMAND = `Sent ${FROM_THE_COMMAND}.`;
 
 /**
  * The line under words the captain spoke on a call (docs/live-voice.md):
- * the call's voice speaks the reply aloud as the first mate, and an action
- * the core keeps for the captain's own typed words still needs them.
+ * the call's voice speaks the reply aloud as the first mate, the first mate
+ * answers before other work and may say it mid-turn (`say_on_call`), and an
+ * action the core keeps for the captain's own typed words still needs them.
  */
-export const SPOKEN_ON_A_CALL_NOTE =
-  "Spoken on a call with the captain, as a transcript of their speech: your reply's words are spoken aloud to them in your voice. Act on these words as the captain's message, except an action that needs their own typed words, which you ask for on a card. Answer every spoken message since your last reply in one or two short sentences for the ear, with no list, link or markup; anything longer, or a choice, goes on a card the captain can see.";
+export function spokenOnACallNote(): string {
+  return `Spoken on a call with the captain, as a transcript of their speech: your reply's words are spoken aloud to them in your voice. Act on these words as the captain's message, except an action that needs their own typed words, which you ask for on a card. Answer them before any other work in this turn: once you have the answer, say it with ${seatTool("say_on_call")}, then do the rest; without it, only your closing words are spoken, after the whole turn. Answer every spoken message since your last reply in one or two short sentences for the ear, with no list, link or markup; anything longer, or a choice, goes on a card the captain can see.`;
+}
 
 /**
  * The line under the captain's words when their first word is `/feedback`
@@ -366,7 +368,7 @@ const CARRIER_WORDS: KindWords<CarrierFacts> = {
   "captain-turn": (facts) =>
     `[user]\n${typedWords(facts.words)}${facts.imagesDropped ? `\n\n${ATTACHMENTS_DROPPED_NOTE}` : ""}${
       facts.through ? `\n\n(${CAPTAIN_WORDS_FROM_THE_COMMAND})` : ""
-    }${facts.spoken ? `\n\n(${SPOKEN_ON_A_CALL_NOTE})` : ""}${isFeedbackRequest(facts.words) ? `\n\n${FEEDBACK_REQUEST_NOTE}` : ""}${
+    }${facts.spoken ? `\n\n(${spokenOnACallNote()})` : ""}${isFeedbackRequest(facts.words) ? `\n\n${FEEDBACK_REQUEST_NOTE}` : ""}${
       facts.tagSuggestion ? `\n\n${tagSuggestionNote(facts.tagSuggestion)}` : ""
     }${
       (facts.attachments?.length ?? 0) > TURN_IMAGES_MAX

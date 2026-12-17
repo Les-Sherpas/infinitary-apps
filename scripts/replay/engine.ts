@@ -283,7 +283,8 @@ export type SessionReport = {
  * installer or knowledge store either: `personalize`, `install_plugin` and
  * the knowledge pair answer as recorded too, and so does the integrations
  * pair, which reaches GitHub through the captain's sign-in. `check_pr_ci` is
- * retired and answers as recorded for the same reason.
+ * retired and answers as recorded for the same reason. No call is live in a
+ * replay, so `say_on_call` answers as recorded too.
  */
 const RECORDED_ANSWER_TOOLS = new Set([
   "crew_status",
@@ -304,6 +305,7 @@ const RECORDED_ANSWER_TOOLS = new Set([
   "integrations",
   "use_integration",
   "ask_secret",
+  "say_on_call",
 ]);
 
 /** The first mate's emote tool, retired when its emote became a mark in its words. */

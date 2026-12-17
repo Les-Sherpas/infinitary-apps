@@ -283,6 +283,46 @@ describe("a call", () => {
     expect(spokenAnswers).toEqual([]);
   });
 
+  // INF-14711: the captain chose "Let the first mate speak mid-turn, told to answer first".
+  it("speaks an answer said before the first mate's turn ends once, and not the turn's closing line again", async () => {
+    const callId = await startCall();
+    const first = standIn.askForWork("What waits for me?");
+    await until(() => asked[0], "the request reaching the first mate");
+    broadcast({ type: "user_turn", text: "What waits for me?", spoken: true, askId: "ask-1" });
+
+    expect(calls.say("ask-1", "Two cards wait for you.")).toBe(true);
+    broadcast({
+      type: "firstmate_reply",
+      text: "Answered and steered the footer fix.",
+      askId: "ask-1",
+    });
+    expect(calls.say("ask-1", "Two cards wait for you.")).toBe(false);
+    expect(spokenAnswers).toEqual([["ask-1"]]);
+
+    // A later request's reply marks where every earlier send has arrived.
+    const second = standIn.askForWork("And on the PC?");
+    await until(() => asked[1], "the second request reaching the first mate");
+    broadcast({ type: "user_turn", text: "And on the PC?", spoken: true, askId: "ask-2" });
+    broadcast({ type: "firstmate_reply", text: "The PC is idle.", askId: "ask-2" });
+    const outputs = () =>
+      standIn.received.flatMap((message) =>
+        message.type === "conversation.item.create" &&
+        (message.item as { type: string }).type === "function_call_output"
+          ? [message.item]
+          : [],
+      );
+    await until(() => outputs().length === 2, "both requests' results");
+    expect(outputs()).toEqual([
+      { type: "function_call_output", call_id: first, output: "Two cards wait for you." },
+      { type: "function_call_output", call_id: second, output: "The PC is idle." },
+    ]);
+    calls.end(callId);
+  });
+
+  it("says nothing for words the first mate said with no call on", () => {
+    expect(calls.say("ask-1", "Two cards wait for you.")).toBe(false);
+  });
+
   it("answers a request at once when nothing reached the first mate", async () => {
     calls = new Calls({
       offered: true,

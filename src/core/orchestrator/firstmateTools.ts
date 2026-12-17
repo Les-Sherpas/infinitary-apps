@@ -14,6 +14,7 @@ import {
   RECORD_KNOWLEDGE_TOOL,
 } from "../knowledge/knowledgeTools";
 import { createAppTools } from "../pi/appTools";
+import { createSayOnCallTool } from "../pi/callTool";
 import { lintFirstmateCard, steerNotAnswerRefusal } from "../pi/cardLint";
 import {
   createCloseCardTool,
@@ -66,6 +67,7 @@ import { ownCardLineWords } from "./cardMutationText";
 import { escapeCardText } from "./cardText";
 import type { DecisionCapture } from "./decisionCapture";
 import { refuseStepDone } from "./doneClose";
+import { withoutEmoteMarks } from "./emoteMarks";
 import { premiumCanServe } from "./firstmateModelPick";
 import { type FirstmateTaskToolsHost, firstmateTaskTools } from "./firstmateTaskTools";
 import { keepInLine, type LineKeepDirection } from "./lineKeep";
@@ -944,6 +946,14 @@ export function buildFirstmateTools(
           }),
         )
       : []),
+    // The newest message the turn read stands for every spoken one before it,
+    // as the reply line's message does (docs/live-voice.md, "The bridge").
+    createSayOnCallTool((words) => {
+      const askId = [...host.turn.read].at(-1);
+      return askId && host.options.sayOnCall?.(askId, withoutEmoteMarks(words))
+        ? "said"
+        : "no-call";
+    }),
     createCorrectionTool(async (request) =>
       host.options.correctionCase
         ? host.options.correctionCase(request)

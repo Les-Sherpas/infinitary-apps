@@ -186,6 +186,12 @@ export type FirstmateAgentOptions = {
   /** Synchronous acceptance witness; applies to main input and card-thread turns alike. */
   onCaptainTurnAccepted?: () => void;
   correctionCase?: (request: CorrectionCaseRequest) => Promise<unknown>;
+  /**
+   * Hands the first mate's words to a live call as the reply beside message
+   * `askId` (`Calls.say`); whether a spoken request took them. Late-bound:
+   * calls are built after the first mate.
+   */
+  sayOnCall?: (askId: string, words: string) => boolean;
   /** The Firstmate agent's packaged source tree, named for delegated source tasks. */
   selfSourceDir: string;
   selfSourceFacts?: () => import("../selfSource/resolve").SelfSourceFacts;

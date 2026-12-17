@@ -72,6 +72,7 @@ export function startHomeFirstmate({
   ticker,
   settings,
   onCaptainTurnAccepted,
+  sayOnCall,
   forges,
   integrations,
   secrets,
@@ -128,6 +129,8 @@ export function startHomeFirstmate({
   settings: SettingsStore;
   /** Late-bound: the first launch is built after the first mate. */
   onCaptainTurnAccepted: () => void;
+  /** Late-bound: calls are built after the first mate (`Calls.say`). */
+  sayOnCall: (askId: string, words: string) => boolean;
   forges: Pick<HomeForges, "access">;
   integrations: IntegrationsService;
   secrets: Pick<SecretsSettings, "firstMateAsks">;
@@ -201,6 +204,7 @@ export function startHomeFirstmate({
     now: ticker.now,
     settings,
     onCaptainTurnAccepted: () => onCaptainTurnAccepted(),
+    sayOnCall: (askId, words) => sayOnCall(askId, words),
     forges: forges.access,
     integrations,
     secretAsks: secrets.firstMateAsks(),
