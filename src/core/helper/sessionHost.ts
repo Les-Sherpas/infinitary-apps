@@ -212,6 +212,10 @@ type Held = OutboxTask & {
   chain: Promise<unknown>;
   /** Settles once the prompt's turn running here has ended and its end is written. */
   turnOver: Promise<void> | undefined;
+  /** Writes the end of a turn waiting for its completions now (`endAfterCompletions`). */
+  endPending?: () => void;
+  /** A stop is ending its running turn as interrupted (`interruptAfterCompletions`). */
+  interrupting?: true;
   settledPrompt?: { orderId: string; unread: boolean };
   /** The working copy's orders being done now, by id: one asked again waits for the same. */
   copying: Map<string, Promise<unknown>>;
@@ -299,7 +303,10 @@ export class SessionHost {
       stopped: () => this.stopped,
       busy: (held) => conversationBusy(this.facts(held)),
       writeOut: (held) => this.outbox.writeOut(held),
-      flushed: (held) => this.outbox.flushed(held),
+      flushed: (held) => {
+        held.endPending?.();
+        return this.outbox.flushed(held);
+      },
       log: (line) => this.log(line),
       updateReturnMs: options.updateReturnMs,
     });
@@ -448,12 +455,8 @@ export class SessionHost {
     this.updates.close();
     const sessions: ModelSession[] = [];
     for (const held of this.held.values()) {
-      if (held.state.running) {
-        this.interruptNumberedTurn(held);
-      }
+      await this.interruptAfterCompletions(held);
       this.interruptContinuation(held);
-      await held.following?.();
-      held.following = null;
       // The client's background tasks end with it: their rows say this stop
       // killed them, for the next start to tell.
       this.jobEnds.clientStopping(held.task);
@@ -475,6 +478,7 @@ export class SessionHost {
     if (channel === "inf:session:roster") return this.roster() as WorkOrderResponse<C>;
     if (channel === WORK_SAVE_ORDER) {
       if (!this.homeTakesAntigravity()) checkAntigravitySave(this.held.values());
+      for (const held of this.held.values()) held.endPending?.();
       return this.updates.saveForUpdate() as Promise<WorkOrderResponse<C>>;
     }
     if (channel === WORK_RELEASE_ORDER)
@@ -508,6 +512,7 @@ export class SessionHost {
     const held = this.hold(fields.task);
     // A new order is news from the home: what it refused before goes again.
     held.refused = false;
+    held.endPending?.();
     const run = held.chain.then(async () => {
       try {
         return await this.act(held, channel, request);
@@ -1015,6 +1020,7 @@ export class SessionHost {
         held.following = await followCompletions(
           session,
           (event) => {
+            if (event.type !== "tool_observation") held.endPending?.();
             // Work was admitted on this home's major, which includes folds:
             // its crewmate's directions go again.
             if (event.type === "context_compacted") {
@@ -1254,26 +1260,50 @@ export class SessionHost {
       join && session.promptOrJoin
         ? session.promptOrJoin(text, images, orderId)
         : session.prompt(text, images, orderId);
-    // The turn's end waits for the completions its turn wrote, which go on
-    // only once the database thread keeps them: the home hears them before
-    // the end, and an update's save reads that end as the turn's last event.
     held.turnOver = prompting.then(
-      async (read) => {
-        await held.following?.caughtUp();
-        this.ended(held, turn, "done", undefined, undefined, read === "unread" || undefined);
-      },
-      async (error: unknown) => {
-        await held.following?.caughtUp();
-        this.ended(
-          held,
-          turn,
-          "failed",
-          messageOf(error),
-          error instanceof StoppedBeforeStartError || undefined,
-        );
-      },
+      (read) =>
+        this.endAfterCompletions(held, () =>
+          this.ended(held, turn, "done", undefined, undefined, read === "unread" || undefined),
+        ),
+      (error: unknown) =>
+        this.endAfterCompletions(held, () =>
+          this.ended(
+            held,
+            turn,
+            "failed",
+            messageOf(error),
+            error instanceof StoppedBeforeStartError || undefined,
+          ),
+        ),
     );
     return { turn };
+  }
+
+  /**
+   * A turn's end goes after the completions its turn wrote, which the
+   * follower hands on only once its database thread keeps them
+   * (`Following.caughtUp`), so the home hears them first and an update's
+   * save reads the end as the turn's last event. It also goes before
+   * anything else of the task: an order, an event or a flush for the home
+   * writes it at once, and a stop here after the follower's last pass, so
+   * nothing overtakes it.
+   */
+  private endAfterCompletions(held: Held, end: () => void): Promise<void> {
+    if (held.interrupting) return Promise.resolve();
+    const following = held.following;
+    if (!following) {
+      end();
+      return Promise.resolve();
+    }
+    let ended = false;
+    const pending = () => {
+      if (ended) return;
+      ended = true;
+      if (held.endPending === pending) held.endPending = undefined;
+      end();
+    };
+    held.endPending = pending;
+    return following.caughtUp().then(pending);
   }
 
   private ended(
@@ -1336,7 +1366,26 @@ export class SessionHost {
     this.updates.homeAsked();
   }
 
+  /**
+   * A stop ends the running turn as interrupted after the completions it
+   * wrote: the follower's last pass hands them on first, settling an end
+   * already waiting for them, and a prompt that settles meanwhile leaves its
+   * turn to this end (`endAfterCompletions`).
+   */
+  private async interruptAfterCompletions(held: Held): Promise<void> {
+    const following = held.following;
+    held.following = null;
+    held.interrupting = true;
+    try {
+      await following?.();
+    } finally {
+      held.interrupting = undefined;
+    }
+    this.interruptNumberedTurn(held);
+  }
+
   private interruptNumberedTurn(held: Held, unexpected?: true): void {
+    held.endPending?.();
     const running = held.state.running;
     if (!running) return;
     held.state = { ...held.state, running: undefined };
@@ -1354,11 +1403,9 @@ export class SessionHost {
   private async closeTask(held: Held): Promise<void> {
     if (held.state.closed) return;
     if (held.opening) await held.opening.catch(() => undefined);
-    this.interruptNumberedTurn(held);
+    await this.interruptAfterCompletions(held);
     held.state = { ...held.state, closed: true };
     this.outbox.writeOut(held);
-    await held.following?.();
-    held.following = null;
     const session = held.session;
     held.session = null;
     this.options.killJobs?.(held.task);
@@ -1643,6 +1690,7 @@ export class SessionHost {
   }
 
   private record(held: Held, event: SessionEvent | PlacedEvent): void {
+    if (event.type !== "tool_observation") held.endPending?.();
     this.outbox.record(held, event);
     // Every turn's start and end is recorded, a crewmate's own continuation
     // included, so this is where staying awake hears them.
