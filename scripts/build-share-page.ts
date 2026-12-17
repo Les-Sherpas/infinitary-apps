@@ -149,6 +149,9 @@ export async function buildSharePage(options: SharePageOptions): Promise<void> {
       emptyOutDir: true,
       target: ["chrome111", "edge111", "firefox114", "safari16.4"],
       modulePreload: false,
+      // Every asset stays a file of its own: the page's policy reads fonts only from its own address (font-src 'self'),
+      // so a small typeface inlined as a data: address would be refused.
+      assetsInlineLimit: 0,
       reportCompressedSize: false,
       rollupOptions: {
         input: {

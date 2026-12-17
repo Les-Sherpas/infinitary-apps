@@ -41,6 +41,20 @@ test("a saved plan card draws whole, with its questions and buttons", async ({ p
   await picture(page, "plan");
 });
 
+test("every typeface the page names loads under its own policy", async ({ page }) => {
+  // The card drawn as the app draws it: the page's own letters, Cyrillic among them, come in the app's typefaces.
+  // A typeface the build carries as a data: address is refused by the page's font-src 'self' and falls back.
+  await open(page, (await share(envelope(0))).url);
+  const refused = await page.evaluate(async () => {
+    const faces = [...document.fonts];
+    const results = await Promise.allSettled(faces.map((face) => face.load()));
+    return faces
+      .filter((_, index) => results[index]?.status === "rejected")
+      .map((face) => `${face.family} ${face.style} ${face.unicodeRange}`);
+  });
+  expect(refused).toEqual([]);
+});
+
 test("a vote counts at once, shows the split only after voting, and can be taken back", async ({
   page,
 }) => {
