@@ -1,7 +1,6 @@
 import { builtinModules } from "node:module";
 import { relative, resolve } from "node:path";
-import type { OutputChunk, RollupOutput } from "rollup";
-import { build } from "vite";
+import { build, type Rollup } from "vite";
 import { expect, test, vi } from "vitest";
 
 /**
@@ -36,7 +35,7 @@ const CORE_ROOTS = [
 
 const builtins = new Set([...builtinModules, ...builtinModules.map((name) => `node:${name}`)]);
 
-async function mainChunks(): Promise<OutputChunk[]> {
+async function mainChunks(): Promise<Rollup.OutputChunk[]> {
   const output = (await build({
     configFile: false,
     logLevel: "silent",
@@ -69,16 +68,16 @@ async function mainChunks(): Promise<OutputChunk[]> {
         output: { format: "es" },
       },
     },
-  })) as RollupOutput;
-  return output.output.filter((item): item is OutputChunk => item.type === "chunk");
+  })) as Rollup.RollupOutput;
+  return output.output.filter((item): item is Rollup.OutputChunk => item.type === "chunk");
 }
 
 /** Every module in the chunks a chunk loads before any dynamic import: itself and its static imports, all the way down. */
-function staticModules(chunks: OutputChunk[], entry: OutputChunk): Set<string> {
+function staticModules(chunks: Rollup.OutputChunk[], entry: Rollup.OutputChunk): Set<string> {
   const byName = new Map(chunks.map((chunk) => [chunk.fileName, chunk]));
   const seen = new Set<string>();
   const modules = new Set<string>();
-  const visit = (chunk: OutputChunk) => {
+  const visit = (chunk: Rollup.OutputChunk) => {
     if (seen.has(chunk.fileName)) return;
     seen.add(chunk.fileName);
     for (const id of chunk.moduleIds) modules.add(relative(repo, id));
