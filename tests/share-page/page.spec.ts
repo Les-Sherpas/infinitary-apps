@@ -245,15 +245,31 @@ test("the page and its card follow the viewer's light or dark setting", async ({
       ).map(Number);
       return (r + g + b) / 3;
     });
+  // A blank patch of the card's frame and the card beside it, at one height: the frame shows no backdrop of its own.
+  const patches = async () => {
+    const box = await page.locator(".card-body iframe").boundingBox();
+    if (!box) throw new Error("the card's frame has no box");
+    const patch = (x: number) =>
+      page.screenshot({
+        clip: { x: Math.round(x), y: Math.round(box.y) + 2, width: 4, height: 4 },
+      });
+    return [await patch(box.x + box.width - 8), await patch(box.x + box.width + 4)] as const;
+  };
+  const seamless = async () => {
+    const [inside, beside] = await patches();
+    return inside.equals(beside);
+  };
   await page.emulateMedia({ colorScheme: "light" });
   const frame = await open(page, shared.url);
   expect(await brightness()).toBeGreaterThan(200);
+  expect(await seamless()).toBe(true);
   const lightText = await frame.locator("body").evaluate((body) => getComputedStyle(body).color);
   await page.emulateMedia({ colorScheme: "dark" });
   await expect.poll(brightness).toBeLessThan(60);
   await expect
     .poll(() => frame.locator("body").evaluate((body) => getComputedStyle(body).color))
     .not.toBe(lightText);
+  await expect.poll(seamless).toBe(true);
   await picture(page, "dark");
 });
 

@@ -175,7 +175,6 @@ button.link:hover {
   height: 48px;
   border: 0;
   background: transparent;
-  color-scheme: normal;
 }
 
 .card-body[aria-busy="true"] {
