@@ -1,6 +1,7 @@
 # Computer cleanup
 
 On a warning or critical resource-pressure notice, or a line-blocked notice that a finished task’s run still counts as running while others wait, ask the captain on one card whether to start a read-only cleanup look on the reporting computer, using their plan’s allowance; start nothing before their yes.
+For a memory warning, that is the warning's one card: the look's offer sits beside the notice's offer to ask an idle task to shut down what it holds.
 When the notice carries what finished tasks left there, the card may name those recorded items and say a look may find more.
 Neither the memory-pressure nor line-blocked notice authorizes killing, pausing, slowing or moving running work; steer future work instead.
 Each memory warning has one ID, and the app tells it once; offer at most one card per warning ID, and reuse an offer or look that is open in the task record and cards.

@@ -4,6 +4,8 @@ import { setTimeout as wait } from "node:timers/promises";
 import type { DiskObservation, DiskReceipt } from "@shared/diskResources";
 import {
   type FseventsdReading,
+  type MachineShare,
+  type ProcessResources,
   RESOURCE_MAX_SAMPLE_MS,
   RESOURCE_SAMPLE_MS,
   type ResourceMemory,
@@ -18,7 +20,8 @@ import type { DiskTaskFolders } from "./diskFolders";
 import type { VolumeRead } from "./diskVolumes";
 import { DiskWatch, type DiskWatchOptions } from "./diskWatch";
 import { readMachinePrograms } from "./machinePrograms";
-import { machineOwners } from "./machineTies";
+import { tiedMachines } from "./machineTies";
+import { machineHoldings } from "./machineTrees";
 import {
   ProcessAttribution,
   type ProcessPass,
@@ -204,13 +207,15 @@ export class ResourceSampler {
    * ever stops a machine by this tie.
    */
   private async withMachines(
+    rows: readonly ProcessReading[],
     owners: Map<number, string>,
     diskTasks: readonly DiskTaskFolders[],
     names?: ReadonlyMap<number, string>,
-  ): Promise<Map<number, string>> {
-    if (diskTasks.length === 0) return owners;
+  ): Promise<{ owners: Map<number, string>; machines: MachineShare[] }> {
+    const none = { owners, machines: [] };
+    if (diskTasks.length === 0) return none;
     const machines = await (this.options.machines ?? readMachinePrograms)(names).catch(() => null);
-    if (!machines?.size) return owners;
+    if (!machines?.size) return none;
     const tasks = await Promise.all(
       diskTasks.map(async ({ taskId, key, root, work, temp }) => ({
         taskId,
@@ -219,11 +224,9 @@ export class ResourceSampler {
         stops: readStops(root).stops.map((stop) => stop.command),
       })),
     );
-    const tied = machineOwners(machines, tasks);
-    if (tied.size === 0) return owners;
-    const merged = new Map(owners);
-    for (const [pid, taskId] of tied) if (!merged.has(pid)) merged.set(pid, taskId);
-    return merged;
+    const tied = tiedMachines(machines, tasks);
+    if (tied.length === 0) return none;
+    return machineHoldings(rows, owners, tied);
   }
 
   private diskTasks(): readonly DiskTaskFolders[] {
@@ -344,16 +347,18 @@ export class ResourceSampler {
             await this.folderOwners(lastProcesses, diskTasks, lastPass?.folders),
           )
         : new Map<number, string>();
-      const processes =
+      const memoryOwners =
         firstProcesses && lastProcesses
-          ? processResources(
-              firstProcesses,
-              lastProcesses,
-              await this.withMachines(diskAndProcessOwners, diskTasks, lastPass?.names),
-              processMs,
-              firstAt,
-            )
-          : { status: "unknown" as const };
+          ? await this.withMachines(lastProcesses, diskAndProcessOwners, diskTasks, lastPass?.names)
+          : undefined;
+      const sampled =
+        firstProcesses && lastProcesses && memoryOwners
+          ? processResources(firstProcesses, lastProcesses, memoryOwners.owners, processMs, firstAt)
+          : undefined;
+      const processes: ProcessResources =
+        sampled?.status === "sampled" && memoryOwners?.machines.length
+          ? { ...sampled, machines: memoryOwners.machines }
+          : (sampled ?? { status: "unknown" as const });
       const memory = await this.options.memory();
       if (!memory || !validResourceMemory(memory)) return unknown("unavailable");
       const space = this.diskReading;
