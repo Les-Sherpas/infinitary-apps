@@ -182,6 +182,7 @@ export const SEAT_COMMANDS = [
     integrations: "integrations",
     "use-integration": "use_integration",
     "ask-secret": "ask_secret",
+    "say-on-call": "say_on_call",
     correction: "correction_case",
   }),
   // Reads of a project's folder, which only a first mate on commands holds (`projectReadTools.ts`).

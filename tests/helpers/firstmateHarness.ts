@@ -340,6 +340,8 @@ export function setup(
     lineRun?: ConstructorParameters<typeof CrewSupervisor>[0]["lineRun"];
     failCreate?: string;
     onCaptainTurnAccepted?: () => void;
+    /** A live call's hook for the first mate's words said before its turn ends (`Calls.say`). */
+    sayOnCall?: ConstructorParameters<typeof FirstmateAgent>[0]["sayOnCall"];
     onTurnSettled?: ConstructorParameters<typeof FirstmateAgent>[0]["onTurnSettled"];
     availableModels?: () => { provider: string; id: string }[];
     quotaModels?: () => ModelsCatalogView | undefined;
@@ -534,6 +536,7 @@ export function setup(
         : {}),
       recordUsage: (input) => usages.push(input),
       ...(options.noteCutOff ? { noteCutOff: options.noteCutOff } : {}),
+      ...(options.sayOnCall ? { sayOnCall: options.sayOnCall } : {}),
       coalesceMs: options.coalesceMs ?? 0,
       ...(options.now ? { now: options.now } : {}),
       ...(options.flagship ? { flagship: options.flagship(settings) } : {}),

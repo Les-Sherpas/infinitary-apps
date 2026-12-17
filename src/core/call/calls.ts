@@ -155,6 +155,21 @@ export class Calls {
     call.opened?.session.setCard(this.note(cardId));
   }
 
+  /**
+   * The first mate's answer said before its turn ends (docs/live-voice.md,
+   * "Speaking before the turn ends"), beside the newest message its turn
+   * read. It takes the reply line's own path, so it answers the same
+   * requests and counts the same way; the line at the turn's end then finds
+   * them answered and is not spoken again. Whether any request took it.
+   */
+  say(askId: string, words: string): boolean {
+    const call = this.call;
+    if (!call || call.ended || !call.opened) return false;
+    const open = call.bridge.open;
+    this.heard(call, { type: "firstmate_reply", text: words, askId });
+    return call.bridge.open < open;
+  }
+
   end(callId: string, reason: CallEnd = "hung-up"): void {
     const call = this.current(callId);
     if (call) this.finish(call, reason);
