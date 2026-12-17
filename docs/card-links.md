@@ -25,7 +25,9 @@ It runs in an `<iframe sandbox="allow-scripts">` loaded from a second address, `
 The page builds that document with the app's own `buildFrameDocument` and bridge, so the card draws exactly as in the app, under the policy `shareFrameCsp` (`src/shared/share/shareFrame.ts`): nothing loads from anywhere, typefaces and pictures ride inside the document as `data:` addresses, and only the scripts it names by hash run.
 The frame's own policy (`_headers`, written by `scripts/build-share-page.ts`) is the outer bound, and the page's policy lets the frame show only `frame.html`, so a card that navigates its frame anywhere else is refused.
 The sandbox gives the card no storage, forms, popups or downloads, and the `allow` attribute refuses every browser feature it could ask for.
-A resource hint such as `<link rel="preconnect">` opens a connection that no content policy governs, so the page takes every `<link>` out of the card's markup before framing it, and `frame.html` is served with `X-DNS-Prefetch-Control: off` and `Connection-Allowlist: ()`.
+A resource hint such as `<link rel="preconnect">` opens a connection that no content policy governs, so the page takes every `<link>` out of the card's markup before framing it, with the places that hide one from that search yet give one to the frame: `noscript` and `template` elements, which draw nothing in a frame that never runs the card's scripts, and `srcdoc` documents, cleaned the same way.
+A card stylesheet holding `</style` is refused, since it would let markup past that cleaning.
+`frame.html` is served with `X-DNS-Prefetch-Control: off` and `Connection-Allowlist: ()`.
 
 The page holds the key, the viewer's key, names and the note box.
 The frame hears only the bridge's messages and the vote state: counts, words to draw and where notes point.
@@ -101,13 +103,13 @@ Every answer carries `X-Robots-Tag: noindex, nofollow, noarchive`, the page name
 
 `node scripts/build-share-page.ts` builds the page into one folder: `index.html` for `/c/*`, `frame.html` and `check.html` for the frame's address, `assets/`, `fonts/` and `_headers`, the headers each part is served with.
 With `--archive <folder> --version <version>` it also writes `share-page-<version>.tar.gz`, whose bytes depend only on the files, and `share-page-<version>.tar.gz.sha256`.
-The release workflow builds both at the release's version and attaches them to the release: the bundle and checksum the host of the page's two addresses, in the `infinitary-infra` repository, takes.
+The release workflow builds both at the release's version, and its upload job puts the archive on the release's record, where its `.sha256` beside it carries the same line: the bundle and checksum the host of the page's two addresses, in the `infinitary-infra` repository, takes.
 
 ## Testing the page
 
 `pnpm exec playwright test --config playwright.share-page.config.ts` runs the page in Chromium, Firefox and WebKit at 390 and 1280 px.
 `share-page.yml` runs them on GitHub's hosted Linux for each pushed task branch and pull request that touches the page, its sealing, its frame or its words; Firefox starts only there.
-Its setup builds the page for local addresses, makes each saved card in `tests/share-page/cards/`, kept as the app saved it and left out of the linter (`plan-without-preview.html` is the saved plan card with its playable preview taken out, the shape of a plan card without one), into an envelope as the app does, and serves the page, the frame and a collector at three addresses (`tests/share-page/server.ts`).
+Its setup builds the page for local addresses, makes each card in `tests/share-page/cards/`, left out of the linter, into an envelope as the app does: `decision.html` is kept as the app saved it, and `plan.html` and `plan-without-preview.html` are written for the tests in a plan card's shape, with and without a playable preview, and serves the page, the frame and a collector at three addresses (`tests/share-page/server.ts`).
 The tests run against a stand-in of the share service (`tests/share-page/standIn.ts`), which follows the service's rules for what a viewer sees; with `SHARE_SERVICE=http://localhost:8787` they run against the service itself under `wrangler dev` (docs/share-service.md there), set up as that page says with `SHARE_OPERATOR_TOKEN` naming its operator token, so the Report test reads the operators' list; the pause test sends three reports, each naming a different network in `CF-Connecting-IP`.
 `tests/share-page/kept.spec.ts` makes every kind of request and message the page sends once, and checks that the link's key goes out only in a Report and that a typed name or note never reaches the card's frame.
 `tests/share-page/bundle.spec.ts` checks the release archive and the headers each part is served with.

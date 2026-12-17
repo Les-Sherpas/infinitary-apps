@@ -70,6 +70,37 @@ test("the share page's frame keeps a hostile card's markup from reaching another
   expect(await escapes(page)).toEqual([]);
 });
 
+/**
+ * Places that hide a preconnect hint from the page's search for links yet give one to the frame, each alone in a card
+ * with no other link, as a card made to slip one past would be.
+ */
+const HIDDEN_HINTS = {
+  noscript: `<noscript><p title="</noscript><link rel=preconnect href=${C}/noscript>"></p></noscript>`,
+  "a declarative shadow root": `<div><template shadowrootmode="open"><link rel="preconnect" href="${C}/shadow"><p>shadow</p></template></div>`,
+  srcdoc: `<iframe srcdoc="<link rel=preconnect href=${C}/srcdoc><p>srcdoc</p>"></iframe>`,
+};
+
+for (const [place, hidden] of Object.entries(HIDDEN_HINTS))
+  test(`a hint hidden in ${place} reaches nothing`, async ({ page }) => {
+    const html = `<p>A card that hides a hint.</p>${hidden}`;
+    const shared = await share({ ...envelope(1), title: "Hostile card", html });
+    const frame = await open(page, shared.url);
+    await expect(frame.getByText("A card that hides a hint.")).toBeVisible();
+    expect(await escapes(page)).toEqual([]);
+  });
+
+/** A stylesheet that closes its own element would let markup in past the page's cleaning: the page refuses the card. */
+test("a card whose stylesheet closes its element is refused and reaches nothing", async ({
+  page,
+}) => {
+  const style = `p{color:red}</style><link rel="preconnect" href="${C}/style-escape"><style>`;
+  const shared = await share({ ...envelope(1), title: "Hostile card", style });
+  await page.goto(shared.url);
+  await expect(page.getByRole("heading", { name: "This link does not open" })).toBeVisible();
+  await expect(page.locator("iframe")).toHaveCount(0);
+  expect(await escapes(page)).toEqual([]);
+});
+
 /** With its scripts, the measurement below says no frame can hold it: the page shows its warning and draws nothing. */
 test("a hostile card with scripts gets the warning page and reaches nothing", async ({ page }) => {
   const shared = await share({ ...envelope(1), title: "Hostile card", html: HOSTILE_HTML });

@@ -157,14 +157,22 @@ export class CardFrame {
 
   /**
    * The card's markup without its `<link>` elements. A preconnect or DNS hint opens a connection that no content
-   * policy governs, and every other kind of link the frame's policy refuses anyway.
+   * policy governs, and every other kind of link the frame's policy refuses anyway. Three places hide a link from this
+   * parse yet give one to the frame, so they go too: `noscript`, which this parse reads as markup but the frame, which
+   * runs scripts, reads as text; `template`, whose content a search does not enter but whose `shadowrootmode` the
+   * frame draws; and `srcdoc`, a document written from an attribute, cleaned the same way. Neither of the first two
+   * draws anything in a frame that runs scripts and never runs the card's.
    */
   static withoutLinks(html: string): string {
     const template = window.document.createElement("template");
     template.innerHTML = html;
-    const links = template.content.querySelectorAll("link");
-    if (links.length === 0) return html;
-    for (const link of links) link.remove();
+    const content = template.content;
+    const removed = content.querySelectorAll("link, noscript, template");
+    const framed = content.querySelectorAll("[srcdoc]");
+    if (removed.length === 0 && framed.length === 0) return html;
+    for (const element of removed) element.remove();
+    for (const element of content.querySelectorAll("[srcdoc]"))
+      element.setAttribute("srcdoc", CardFrame.withoutLinks(element.getAttribute("srcdoc") ?? ""));
     return template.innerHTML;
   }
 

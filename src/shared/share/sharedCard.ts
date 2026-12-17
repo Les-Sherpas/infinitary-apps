@@ -53,7 +53,11 @@ export const sharedCardSchema = z.strictObject({
   /** The body's markup as the frame draws it (`cardBodyMarkup`), pictures carried inside it as `data:` addresses. */
   html: z.string().max(SHARED_CARD_MAX_BYTES),
   /** The card stylesheet when it was shared (`cardStylesheet`). */
-  style: z.string().max(4 * 1024 * 1024),
+  style: z
+    .string()
+    .max(4 * 1024 * 1024)
+    // Written raw inside the frame's <style>: a closing tag would let the rest in as markup the page never cleaned.
+    .refine((style) => !/<\/style/i.test(style), "a </style> tag"),
   /** The card's buttons, which the page offers as "What would you do?"; never anything that acts. */
   buttons: z
     .array(z.strictObject({ id: z.string().min(1).max(64), label: z.string().min(1).max(120) }))

@@ -251,7 +251,7 @@ A card's own scripts never run there: a card that carries any shows a warning pa
 `tests/share-page/containment.spec.ts` measures each engine with the card's scripts on: the frame's policy stops every request, but Chromium and WebKit both let a sandboxed page with no network open a WebRTC connection to a STUN or TURN server the card names, which can carry what it read; no policy directive covers WebRTC, and a frame of the card's own gives it a fresh `RTCPeerConnection`.
 So the page draws only cards without scripts of their own, and runs only the app's own scripts in them.
 Link presses ask first and show the whole address, and only https addresses open, never one on the viewer's own computer, in a new window with no opener or referrer.
-The page takes every `<link>` out of the card's markup, since a preconnect or DNS hint connects outside every content policy (WebKit opens the connection in the test), and serves the frame with `X-DNS-Prefetch-Control: off` and `Connection-Allowlist: ()`.
+The page takes every `<link>`, `noscript` and `template` element out of the card's markup, cleans `srcdoc` documents the same way and refuses a card stylesheet holding `</style`, since a preconnect or DNS hint connects outside every content policy (WebKit opens the connection in the test), and serves the frame with `X-DNS-Prefetch-Control: off` and `Connection-Allowlist: ()`.
 The bot check's script, a third party's, runs in its own frame (`check.html`) at the card frame's address, never in the page whose address holds the key; it hears nothing from the page and answers only to the page's address.
 
 ## The frame realm (one plugin vehicle, Phase A item 4)
