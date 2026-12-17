@@ -1,5 +1,6 @@
 import type { AddressInfo } from "node:net";
 import { type WebSocket, WebSocketServer } from "ws";
+import { earlierResultNote } from "../prompts/liveVoiceCall";
 
 /**
  * A stand-in for the providers' realtime addresses (docs/live-voice.md,
@@ -12,6 +13,8 @@ import { type WebSocket, WebSocketServer } from "ws";
 
 /** The stand-in's fixed speech: a short tone, as 24 kHz 16-bit PCM. */
 const SPEECH = Buffer.alloc(4_800, 1).toString("base64");
+/** How a note of an earlier request's result opens, whatever the request. */
+const EARLIER_RESULT = earlierResultNote("\u0000", "").split("\u0000")[0] ?? "";
 const SILENCE = Buffer.alloc(4_800).toString("base64");
 
 export type StandInMessage = Record<string, unknown> & { type: string };
@@ -221,7 +224,9 @@ export class VoiceStandIn {
       | { type: string; content?: { text?: string }[]; output?: string }
       | undefined;
     if (last?.type === "message") {
-      if (!this.speaksWithoutWork) this.askForWork(last.content?.[0]?.text ?? "");
+      const text = last.content?.[0]?.text ?? "";
+      // An earlier request's result, told to a quiet call's next session, is the voice's to say.
+      if (!this.speaksWithoutWork && !text.startsWith(EARLIER_RESULT)) this.askForWork(text);
       this.speak([
         { type: "response.created" },
         { type: "response.output_audio.delta", delta: SPEECH },

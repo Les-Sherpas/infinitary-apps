@@ -13,6 +13,7 @@ import { type CallFirstMate, Calls, type CallsOptions } from "./calls";
 import { callsOffered } from "./gate";
 import { GEMINI_API_URL, liveVoiceKeys } from "./liveVoiceKeys";
 import { LiveVoiceModels, type LiveVoiceModelsOptions } from "./liveVoiceModels";
+import { MOVE_BY_MS, MOVE_LOOK_MS } from "./quietSession";
 import { loadSpeechModel, type SpeechModel, speechModelPath } from "./speechDetector";
 
 /**
@@ -36,6 +37,7 @@ export function openHomeCalls(input: {
   geminiUrl?: string;
   openRouterUrl?: string;
   bedrockUrl?: string;
+  quietMs?: number;
 }): { liveVoice: LiveVoiceModels; calls: Calls } {
   const geminiUrl = input.geminiUrl ?? GEMINI_API_URL;
   const keys = liveVoiceKeys({ secrets: input.keys, settings: input.settings, url: geminiUrl });
@@ -79,6 +81,9 @@ export function openHomeCalls(input: {
       ...(input.openRouterUrl ? { url: input.openRouterUrl } : {}),
     },
     ...(input.grokUrl ? { grokUrl: input.grokUrl } : {}),
+    ...(input.quietMs
+      ? { quietTimes: { quietMs: input.quietMs, moveLookMs: MOVE_LOOK_MS, moveByMs: MOVE_BY_MS } }
+      : {}),
     geminiUrl,
     recordUsage: input.recordUsage,
     speech: async () => {

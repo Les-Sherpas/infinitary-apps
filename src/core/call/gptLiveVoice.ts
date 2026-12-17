@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import { WebSocket } from "ws";
 import {
   ALREADY_UNDER_WAY,
@@ -195,7 +196,8 @@ export async function openGptLiveVoice(input: {
       // way, and the result would then take their place for good.
       const request = answered ? undefined : heard.take(captainEnd);
       if (request) {
-        const id = `missed-${missed.size + 1}`;
+        // Unique across the call: a quiet call's next session must not reuse one.
+        const id = `missed-${randomUUID()}`;
         missed.add(id);
         append("thinking", null, missedRequestNote(request));
         events.work({ id, request });
@@ -308,7 +310,7 @@ export async function openGptLiveVoice(input: {
     },
     tellEarlier(request, result, speak) {
       // No mark of this session asked it, so it goes in with none.
-      const id = `earlier-${missed.size + 1}`;
+      const id = `earlier-${randomUUID()}`;
       missed.add(id);
       results.push({
         id,

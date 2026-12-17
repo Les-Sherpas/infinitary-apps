@@ -555,6 +555,9 @@ export function hermeticEnv(input: {
     INFINITARY_LIVE_VOICE_GEMINI_URL: "http://127.0.0.1:9",
     INFINITARY_LIVE_VOICE_OPENAI_URL: "ws://127.0.0.1:9/v1",
     INFINITARY_LIVE_VOICE_OPENROUTER_URL: "ws://127.0.0.1:9/api/alpha/realtime",
+    // A journey's call waits on the window and the first mate, so a quiet
+    // close at the real 30 s could land between its steps; an hour never does.
+    INFINITARY_LIVE_VOICE_QUIET_MS: "3600000",
     // Only an explicit Chrome trial may use an installed browser.
     INFINITARY_TASK_BROWSER_ENGINE:
       process.env.INFINITARY_TASK_BROWSER_ENGINE === "chrome" ? "chrome" : "built-in",

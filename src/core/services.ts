@@ -1276,6 +1276,7 @@ export async function createServices(
     ...(standIns.liveVoiceGeminiUrl ? { geminiUrl: standIns.liveVoiceGeminiUrl } : {}),
     ...(standIns.liveVoiceOpenRouterUrl ? { openRouterUrl: standIns.liveVoiceOpenRouterUrl } : {}),
     ...(standIns.bedrockUrl ? { bedrockUrl: standIns.bedrockUrl } : {}),
+    ...(standIns.liveVoiceQuietMs ? { quietMs: standIns.liveVoiceQuietMs } : {}),
   });
   sayOnCall = (askId, words) => calls.say(askId, words);
   homeDevices.cardAdds.attach((wake) => firstmate.notifyOp(wake, "agent"));

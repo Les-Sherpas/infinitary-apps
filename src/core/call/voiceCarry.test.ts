@@ -163,11 +163,19 @@ describe("GPT-Realtime", () => {
   });
 
   it("tells a result an earlier session asked for in words, and asks for a reply", async () => {
+    const work: string[] = [];
+    let spoke = 0;
     session = await openRealtimeVoice({
       socket: openSocket(url, {}),
       dialect: OPENAI_REALTIME,
       setup: CALL_SETUP,
-      events: events(),
+      events: {
+        ...events(),
+        audio: () => {
+          spoke += 1;
+        },
+        work: (call) => work.push(call.request),
+      },
     });
     session.tellEarlier("start the fix", "I started the fix.", true);
     await vi.waitFor(() =>
@@ -178,6 +186,9 @@ describe("GPT-Realtime", () => {
     expect(told.role).toBe("user");
     expect(told.content[0]?.text).toContain('"start the fix"');
     expect(told.content[0]?.text).toContain("I started the fix.");
+    // The stand-in a journey calls says the result, as a voice does, and starts no work with it.
+    await vi.waitFor(() => expect(spoke).toBeGreaterThan(0));
+    expect(work).toEqual([]);
   });
 });
 
@@ -209,6 +220,42 @@ describe("GPT-Live", () => {
       },
     ]);
   });
+
+  it("names the request it catches itself apart from one the call's earlier session caught", async () => {
+    // The call's bridge drops a request whose id it already holds (calls.ts),
+    // and a quiet call opens one GPT-Live session after another.
+    const asked: { id: string; request: string }[] = [];
+    for (const request of ["How many tasks are open?", "What is the newest card?"]) {
+      let heard = "";
+      const opened = await openGptLiveVoice({
+        socket: openSocket(`${standIn.openAi}/live/sessions`, {}),
+        model: "gpt-live-1.1",
+        setup: CALL_SETUP,
+        events: {
+          ...events(),
+          heard: (text) => {
+            heard += text;
+          },
+          work: (call) => asked.push(call),
+        },
+      });
+      session = opened;
+      const start = asked.length;
+      standIn.askForWork("Start a fix for this one.");
+      await vi.waitFor(() => expect(asked).toHaveLength(start + 1), { timeout: 4_000 });
+      standIn.captainSays(request);
+      await vi.waitFor(() => expect(heard).toContain(request.slice(0, 8)), { timeout: 4_000 });
+      opened.sendResult(asked[start]?.id ?? "", "The fix is under way.", true);
+      await vi.waitFor(() => expect(asked).toHaveLength(start + 2), { timeout: 6_000 });
+      opened.close();
+    }
+    const caught = asked.filter((call) => call.request !== "Start a fix for this one.");
+    expect(caught.map((call) => call.request)).toEqual([
+      "How many tasks are open?",
+      "What is the newest card?",
+    ]);
+    expect(caught[0]?.id).not.toBe(caught[1]?.id);
+  }, 20_000);
 });
 
 describe("Gemini Live", () => {
