@@ -126,6 +126,20 @@ describe("the connection serves the core to paired devices", () => {
     };
   };
 
+  // A fixture panel saved into the workspace as a crewmate saves one, then read
+  // as the end of its turn reads the workspace. On a busy Mac the folder watch
+  // can miss the save, and nothing reads the folder again until the next save,
+  // so a test waiting on the watch alone waits out its limit. The watch has its
+  // own test in personalExtensions.test.ts.
+  const savePanel = async (id: string) => {
+    cpSync(
+      join(process.cwd(), "tests", "fixtures", "personal", id),
+      join(core.paths.personalWorkspaceDir, id),
+      { recursive: true },
+    );
+    await core.services.personal.refresh();
+  };
+
   it("listens once paired, numbers each push once for every device, and catches a dropped one up", async () => {
     await connection.settled();
     expect(connection.listening()).toEqual([]);
@@ -374,12 +388,7 @@ describe("the connection serves the core to paired devices", () => {
   it("answers a view a panel's built files as it answers its own window, and keeps only its own window's word on where one is drawn", async () => {
     const { grant } = await pairDevice("view", "Mac P");
     const view = await connectClient(grant);
-    // One of the fixture panels, saved into the workspace as a crewmate saves one.
-    cpSync(
-      join(process.cwd(), "tests", "fixtures", "personal", "shaky"),
-      join(core.paths.personalWorkspaceDir, "shaky"),
-      { recursive: true },
-    );
+    await savePanel("shaky");
     const listed = async () =>
       (await view.invoke("inf:plugins:personal:list", [])).extensions.find(
         (extension) => extension.id === "shaky",
@@ -435,11 +444,7 @@ describe("the connection serves the core to paired devices", () => {
           (extension) => extension.id === "open-items" && extension.frame,
         ),
     );
-    cpSync(
-      join(process.cwd(), "tests", "fixtures", "personal", "open-items"),
-      join(core.paths.personalWorkspaceDir, "open-items"),
-      { recursive: true },
-    );
+    await savePanel("open-items");
     await pushed;
     const listed = (await phone.invoke("inf:plugins:personal:list", [])).extensions.find(
       (extension) => extension.id === "open-items",
