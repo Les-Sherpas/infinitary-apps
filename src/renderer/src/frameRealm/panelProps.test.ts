@@ -337,7 +337,10 @@ describe("pointing, moves, the view and the rail in the frame realm", () => {
   it("logs a keep the host refuses and settles it", async () => {
     const bridge = fakeBridge();
     const refusal = new Error("rail.keep is not an action this panel declared");
-    bridge.api.action.mockRejectedValueOnce(refusal);
+    const action = vi.fn(async () => {
+      throw refusal;
+    });
+    (bridge.api as unknown as { action: typeof action }).action = action;
     const warned: unknown[][] = [];
     const rail = frameRail({ collapsed: false }, bridge.api, (...args) => warned.push(args));
     await expect(rail.keep({ stop: "row:t2" })).resolves.toBeUndefined();
