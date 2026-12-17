@@ -170,3 +170,28 @@ it("keeps each decision wait in its current owner without losing its recorded ti
   expect(recordAttentionWaits(paused)).toEqual([decision]);
   expect(taskWaitStatus(paused, taskStatusOf(paused), now).reason).toBe("");
 });
+
+// INF-13309's finding 3: a failed start's notice owns its Waiting for Start, so the status
+// beside the pill does not say it either, while a Backlog task with no notice still does.
+it("leaves a failed start's Waiting for Start to its notice in the record's status too", () => {
+  const backlog: TaskWait = {
+    id: "backlog",
+    kind: "backlog",
+    label: "Waiting for Start",
+    since: now - 60000,
+  };
+  const waiting = {
+    ...task,
+    status: "open" as const,
+    startPolicy: "on-request" as const,
+    workPosture: undefined,
+    blockedBy: [],
+    waits: [backlog],
+  };
+  const failed = { ...waiting, startNotice: { reason: "No crewmate could start" } };
+  expect(recordAttentionWaits(failed)).toEqual([]);
+  expect(taskWaitStatus(failed, taskStatusOf(failed), now).reason).not.toContain(
+    "Waiting for Start",
+  );
+  expect(recordAttentionWaits(waiting)).toEqual([backlog]);
+});

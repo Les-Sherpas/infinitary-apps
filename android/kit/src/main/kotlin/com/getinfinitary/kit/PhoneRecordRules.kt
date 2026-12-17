@@ -157,7 +157,7 @@ object PhoneRecord {
         val waits = task.waits
         if (waits.isNullOrEmpty() || reading.mark == "done" || reading.mark == "dropped") return reading
         val owned = attentionWaits(task).map { it.id }.toSet()
-        val remaining = waits.filter { !checksWait(it) && it.id !in owned }
+        val remaining = waits.filter { !checksWait(it) && it.id !in owned && !noticeOwns(it, task) }
         val reason = remaining.joinToString("; ") { wait ->
             val named = if (wait.kind == "decision" && reading.mark == "waiting" && reading.reason.isNotEmpty()) wait.copy(label = reading.reason) else wait
             waitText(named, now, zone)
@@ -175,9 +175,12 @@ object PhoneRecord {
 
     internal fun checksWait(wait: PhoneTask.Wait): Boolean = wait.kind == "checks" || wait.kind == "run"
 
+    /** `noticeOwns`: a failed start's Could not start notice owns its Waiting for Start wait, as on the Mac. */
+    internal fun noticeOwns(wait: PhoneTask.Wait, task: PhoneTask): Boolean = wait.kind == "backlog" && task.startNotice != null
+
     /** The waits the attention sentence says: all but checks, and a decision whose card is up, once the box shows. */
     fun attentionWaits(task: PhoneTask): List<PhoneTask.Wait> {
-        val waits = task.waits.orEmpty().filter { !checksWait(it) && (it.kind != "decision" || task.waitingCardId == null) }
+        val waits = task.waits.orEmpty().filter { !checksWait(it) && !noticeOwns(it, task) && (it.kind != "decision" || task.waitingCardId == null) }
         val box = task.hold != null || task.queueWait != null || task.blockedBy.isNotEmpty() || task.activity == "interrupted" ||
             waits.any { it.kind != "job" }
         return if (box) waits else emptyList()
