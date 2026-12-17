@@ -27012,6 +27012,72 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${number2} task browsers are already open on this computer. Stop one, then press the button again.`;
     }
   }
+  function cardBrowserGoogleRefused() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ترفض Google تسجيل الدخول في المتصفحات المدمجة في التطبيقات. حين يكون Google Chrome على حاسوب المتصفح، تستخدمه متصفحات المهام.`;
+      case "de":
+        return `Google lehnt die Anmeldung in Browsern ab, die in Apps eingebaut sind. Mit Google Chrome auf dem Computer des Browsers nutzen Aufgabenbrowser Chrome.`;
+      case "es":
+        return `Google rechaza el inicio de sesión en navegadores integrados en apps. Con Google Chrome en la computadora del navegador, los navegadores de tareas lo usan.`;
+      case "fr":
+        return `Google refuse la connexion dans les navigateurs intégrés aux apps. Avec Google Chrome sur l’ordinateur du navigateur, les navigateurs de tâche l’utilisent.`;
+      case "ja":
+        return `Google はアプリに組み込まれたブラウザーでのログインを拒否します。ブラウザーのコンピューターに Google Chrome があれば、タスクのブラウザーはそれを使います。`;
+      case "ko":
+        return `Google은 앱에 내장된 브라우저에서의 로그인을 거부해요. 브라우저 컴퓨터에 Google Chrome이 있으면 작업 브라우저가 Chrome을 써요.`;
+      case "pl":
+        return `Google odmawia logowania w przeglądarkach wbudowanych w aplikacje. Gdy na komputerze przeglądarki jest Google Chrome, przeglądarki zadań go używają.`;
+      case "pt-BR":
+        return `O Google recusa o login em navegadores embutidos em apps. Com o Google Chrome no computador do navegador, os navegadores de tarefa usam ele.`;
+      case "ru":
+        return `Google отклоняет вход в браузерах, встроенных в приложения. Если на компьютере браузера есть Google Chrome, браузеры задач используют его.`;
+      case "vi":
+        return `Google từ chối đăng nhập trong trình duyệt tích hợp vào ứng dụng. Khi máy tính chạy trình duyệt có Google Chrome, trình duyệt tác vụ sẽ dùng Chrome.`;
+      case "zh-Hans":
+        return `Google 拒绝在内置于应用的浏览器中登录。浏览器所在电脑装有 Google Chrome 时，任务浏览器会使用它。`;
+      case "zh-Hant":
+        return `Google 拒絕在內建於 App 的瀏覽器中登入。瀏覽器所在電腦裝有 Google Chrome 時，任務瀏覽器會使用它。`;
+      case "en-XA":
+        return `[Ĝööĝļé ŕéƒûšéš šîĝñ-îñ îñ ƀŕöŵšéŕš ƀûîļţ îñţö áþþš. Öñçé Ĝööĝļé Çĥŕöɱé îš öñ ţĥé ƀŕöŵšéŕ'š çöɱþûţéŕ, ţášķ ƀŕöŵšéŕš ûšé îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Google refuses sign-in in browsers built into apps. Once Google Chrome is on the browser's computer, task browsers use it.‬`;
+    }
+    return `Google refuses sign-in in browsers built into apps. Once Google Chrome is on the browser's computer, task browsers use it.`;
+  }
+  function cardBrowserGoogleRefusedHeld() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ترفض Google تسجيل الدخول في المتصفحات المدمجة في التطبيقات. ثبّت Google Chrome على حاسوب المتصفح، ثم أعد التحكم.`;
+      case "de":
+        return `Google lehnt die Anmeldung in Browsern ab, die in Apps eingebaut sind. Installiere Google Chrome auf dem Computer des Browsers und gib die Kontrolle zurück.`;
+      case "es":
+        return `Google rechaza el inicio de sesión en navegadores integrados en apps. Instala Google Chrome en la computadora del navegador y devuelve el control.`;
+      case "fr":
+        return `Google refuse la connexion dans les navigateurs intégrés aux apps. Installez Google Chrome sur l’ordinateur du navigateur, puis rendez le contrôle.`;
+      case "ja":
+        return `Google はアプリに組み込まれたブラウザーでのログインを拒否します。ブラウザーのコンピューターに Google Chrome をインストールしてから、操作を返してください。`;
+      case "ko":
+        return `Google은 앱에 내장된 브라우저에서의 로그인을 거부해요. 브라우저 컴퓨터에 Google Chrome을 설치한 뒤 제어를 돌려주세요.`;
+      case "pl":
+        return `Google odmawia logowania w przeglądarkach wbudowanych w aplikacje. Zainstaluj Google Chrome na komputerze przeglądarki, a potem oddaj sterowanie.`;
+      case "pt-BR":
+        return `O Google recusa o login em navegadores embutidos em apps. Instale o Google Chrome no computador do navegador e devolva o controle.`;
+      case "ru":
+        return `Google отклоняет вход в браузерах, встроенных в приложения. Установите Google Chrome на компьютер браузера и верните управление.`;
+      case "vi":
+        return `Google từ chối đăng nhập trong trình duyệt tích hợp vào ứng dụng. Hãy cài Google Chrome trên máy tính chạy trình duyệt, rồi trả lại quyền điều khiển.`;
+      case "zh-Hans":
+        return `Google 拒绝在内置于应用的浏览器中登录。请在浏览器所在电脑上安装 Google Chrome，然后交还控制。`;
+      case "zh-Hant":
+        return `Google 拒絕在內建於 App 的瀏覽器中登入。請在瀏覽器所在電腦上安裝 Google Chrome，然後交還控制。`;
+      case "en-XA":
+        return `[Ĝööĝļé ŕéƒûšéš šîĝñ-îñ îñ ƀŕöŵšéŕš ƀûîļţ îñţö áþþš. Îñšţáļļ Ĝööĝļé Çĥŕöɱé öñ ţĥé ƀŕöŵšéŕ'š çöɱþûţéŕ, ţĥéñ ŕéţûŕñ çöñţŕöļ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Google refuses sign-in in browsers built into apps. Install Google Chrome on the browser's computer, then return control.‬`;
+    }
+    return `Google refuses sign-in in browsers built into apps. Install Google Chrome on the browser's computer, then return control.`;
+  }
   function cardBrowserHandFailed(input2) {
     const place = input2.place;
     switch (currentLanguage()) {
@@ -246266,6 +246332,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardBrowserForward,
     cardBrowserFullOpen,
     cardBrowserFullPress,
+    cardBrowserGoogleRefused,
+    cardBrowserGoogleRefusedHeld,
     cardBrowserHandFailed,
     cardBrowserHttpUpdate,
     cardBrowserManage,
@@ -252911,6 +252979,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardBrowserForward": [],
     "cardBrowserFullOpen": ["count", "number"],
     "cardBrowserFullPress": ["count", "number"],
+    "cardBrowserGoogleRefused": [],
+    "cardBrowserGoogleRefusedHeld": [],
     "cardBrowserHandFailed": ["place"],
     "cardBrowserHttpUpdate": [],
     "cardBrowserManage": [],
@@ -281116,6 +281186,14 @@ ${startersHtml()}`;
        * read the fact (`browser-policy-rules.md`).
        */
       policyBlocked: literal(true).optional(),
+      /**
+       * The page is Google's refusal of a sign-in in a browser built into an
+       * app, and the browser runs the built-in engine (docs/task-browser.md,
+       * "Google's sign-in"): the view says why and that Google Chrome on the
+       * browser's computer lets task browsers sign in. Read off the page's
+       * address as it is now, so it goes once the page moves on.
+       */
+      googleRefused: literal(true).optional(),
       /**
        * The organization turned Open over http off on the browser's computer
        * (`disableBrowserHttpOverride`): the view never offers it.

@@ -799,6 +799,8 @@
     <plurals name="cardBrowserFullPress">
         <item quantity="other">このタスクを実行しているコンピューターでは、タスクのブラウザーがすでに%2$s個開いています。1つを停止してから、もう一度ボタンを押してください。</item>
     </plurals>
+    <string name="cardBrowserGoogleRefused">Google はアプリに組み込まれたブラウザーでのログインを拒否します。ブラウザーのコンピューターに Google Chrome があれば、タスクのブラウザーはそれを使います。</string>
+    <string name="cardBrowserGoogleRefusedHeld">Google はアプリに組み込まれたブラウザーでのログインを拒否します。ブラウザーのコンピューターに Google Chrome をインストールしてから、操作を返してください。</string>
     <string name="cardBrowserHandFailed">%1$s は今、ブラウザを引き渡せませんでした。</string>
     <string name="cardBrowserHttpUpdate">http でサイトを開くには、このブラウザが動いているコンピュータの Infinitary をアップデートする必要があります。</string>
     <string name="cardBrowserManage">管理</string>

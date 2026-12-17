@@ -910,6 +910,8 @@
         <item quantity="many">%2$s браузеров задач уже открыто на компьютере, где выполняется эта задача. Остановите один и снова нажмите кнопку.</item>
         <item quantity="other">%2$s браузеров задач уже открыто на компьютере, где выполняется эта задача. Остановите один и снова нажмите кнопку.</item>
     </plurals>
+    <string name="cardBrowserGoogleRefused">Google отклоняет вход в браузерах, встроенных в приложения. Если на компьютере браузера есть Google Chrome, браузеры задач используют его.</string>
+    <string name="cardBrowserGoogleRefusedHeld">Google отклоняет вход в браузерах, встроенных в приложения. Установите Google Chrome на компьютер браузера и верните управление.</string>
     <string name="cardBrowserHandFailed">%1$s сейчас не может передать браузер.</string>
     <string name="cardBrowserHttpUpdate">Чтобы открывать сайты по http, нужно обновить Infinitary на компьютере, где работает этот браузер.</string>
     <string name="cardBrowserManage">Управлять</string>

@@ -91202,6 +91202,10 @@
                     "type": "boolean",
                     "const": true
                   },
+                  "googleRefused": {
+                    "type": "boolean",
+                    "const": true
+                  },
                   "httpLocked": {
                     "type": "boolean",
                     "const": true
@@ -158825,6 +158829,10 @@
                             "type": "boolean",
                             "const": true
                           },
+                          "googleRefused": {
+                            "type": "boolean",
+                            "const": true
+                          },
                           "httpLocked": {
                             "type": "boolean",
                             "const": true
@@ -196738,6 +196746,10 @@
                             ]
                           },
                           "policyBlocked": {
+                            "type": "boolean",
+                            "const": true
+                          },
+                          "googleRefused": {
                             "type": "boolean",
                             "const": true
                           },

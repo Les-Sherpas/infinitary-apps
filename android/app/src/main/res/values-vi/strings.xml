@@ -799,6 +799,8 @@
     <plurals name="cardBrowserFullPress">
         <item quantity="other">Đã có %2$s trình duyệt tác vụ đang mở trên máy tính chạy tác vụ này. Hãy dừng một trình duyệt rồi bấm nút lại.</item>
     </plurals>
+    <string name="cardBrowserGoogleRefused">Google từ chối đăng nhập trong trình duyệt tích hợp vào ứng dụng. Khi máy tính chạy trình duyệt có Google Chrome, trình duyệt tác vụ sẽ dùng Chrome.</string>
+    <string name="cardBrowserGoogleRefusedHeld">Google từ chối đăng nhập trong trình duyệt tích hợp vào ứng dụng. Hãy cài Google Chrome trên máy tính chạy trình duyệt, rồi trả lại quyền điều khiển.</string>
     <string name="cardBrowserHandFailed">%1$s không thể bàn giao trình duyệt ngay lúc này.</string>
     <string name="cardBrowserHttpUpdate">Infinitary trên máy tính chạy trình duyệt này cần được cập nhật trước khi có thể mở trang qua http.</string>
     <string name="cardBrowserManage">Quản lý</string>
