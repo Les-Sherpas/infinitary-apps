@@ -6657,6 +6657,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Google's terms allow other apps to run Antigravity unchanged, for example as a subagent, which is how Infinitary uses it.`;
   }
+  function accountsAntigravityWarningClaude() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تبدأ نماذج Claude التي تقدّمها خطتك في «غير مستخدمة»، فلا يستهلك أفراد الطاقم حصة Claude في خطتك إلا بعد أن تضع أحدها في مستوى في الإعدادات.`;
+      case "de":
+        return `Die Claude-Modelle deines Tarifs starten unter „Nicht in Gebrauch“, deshalb verbrauchen Crewmitglieder das Claude-Kontingent deines Tarifs erst, wenn du eines in den Einstellungen einer Stufe zuordnest.`;
+      case "es":
+        return `Los modelos de Claude que ofrece tu plan empiezan en Sin usar, así que los tripulantes gastan la cuota de Claude de tu plan solo cuando colocas uno en un nivel en Configuración.`;
+      case "fr":
+        return `Les modèles Claude de votre forfait démarrent dans Inutilisés, donc les équipiers ne consomment le quota Claude de votre forfait qu’après que vous en placez un à un niveau dans Réglages.`;
+      case "ja":
+        return `プランで使える Claude のモデルは「未使用」から始まります。設定でいずれかをレベルに配置するまで、乗組員がプランの Claude の利用枠を使うことはありません。`;
+      case "ko":
+        return `요금제가 제공하는 Claude 모델은 '사용 안 함'에서 시작해요. 그래서 설정에서 하나를 수준에 배치하기 전까지 선원들은 요금제의 Claude 사용 한도를 쓰지 않아요.`;
+      case "pl":
+        return `Modele Claude z twojego planu zaczynają w grupie Nieużywane, więc członkowie załogi zużywają limit Claude z twojego planu dopiero, gdy umieścisz jeden z nich na poziomie w Ustawieniach.`;
+      case "pt-BR":
+        return `Os modelos do Claude que seu plano oferece começam em Sem uso, então os tripulantes só gastam a cota do Claude do seu plano depois que você coloca um deles em um nível em Ajustes.`;
+      case "ru":
+        return `Модели Claude из вашего тарифа изначально стоят в группе «Не используются», поэтому члены экипажа расходуют лимит Claude вашего тарифа, только когда вы поставите одну из них на уровень в Настройках.`;
+      case "vi":
+        return `Các mô hình Claude trong gói của bạn bắt đầu ở Không dùng, nên các thủy thủ chỉ dùng hạn mức Claude trong gói của bạn sau khi bạn xếp một mô hình vào một mức trong Cài đặt.`;
+      case "zh-Hans":
+        return `你的套餐提供的 Claude 模型一开始在“未使用”中，所以只有在你于设置中把其中一个放到某个级别后，船员才会消耗你套餐中的 Claude 额度。`;
+      case "zh-Hant":
+        return `你的方案提供的 Claude 模型一開始在「未使用」中，所以只有在你於設定中把其中一個放到某個等級後，船員才會花用你方案中的 Claude 額度。`;
+      case "en-XA":
+        return `[Çļáûðé ɱöðéļš ýöûŕ þļáñ öƒƒéŕš šţáŕţ îñ Ñöţ îñ ûšé, šö çŕéŵɱáţéš šþéñð ýöûŕ þļáñ'š Çļáûðé áļļöŵáñçé öñļý áƒţéŕ ýöû þļáçé öñé îñ á ļéṽéļ îñ Šéţţîñĝš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Claude models your plan offers start in Not in use, so crewmates spend your plan's Claude allowance only after you place one in a level in Settings.‬`;
+    }
+    return `Claude models your plan offers start in Not in use, so crewmates spend your plan's Claude allowance only after you place one in a level in Settings.`;
+  }
   function accountsAntigravityWarningCrewOnly() {
     switch (currentLanguage()) {
       case "ar":
@@ -6727,35 +6760,35 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const here = input.here;
     switch (currentLanguage()) {
       case "ar":
-        return `يعمل أفراد الطاقم على نماذج Gemini في خطتك، عبر Antigravity على ${here} وتسجيل دخولك إلى Google.`;
+        return `يعمل أفراد الطاقم على النماذج التي تقدّمها خطتك، ومنها نماذج Claude، عبر Antigravity على ${here} وتسجيل دخولك إلى Google.`;
       case "de":
-        return `Crewmitglieder arbeiten mit den Gemini-Modellen deines Tarifs, über Antigravity auf ${here} und deine eigene Google-Anmeldung.`;
+        return `Crewmitglieder arbeiten mit den Modellen, die dein Tarif anbietet, Claude-Modelle eingeschlossen, über Antigravity auf ${here} und deine eigene Google-Anmeldung.`;
       case "es":
-        return `Los tripulantes usan los modelos Gemini de tu plan, a través de Antigravity en ${here} y tu propio inicio de sesión de Google.`;
+        return `Los tripulantes usan los modelos que ofrece tu plan, incluidos los modelos de Claude, a través de Antigravity en ${here} y tu propio inicio de sesión de Google.`;
       case "fr":
-        return `Les équipiers utilisent les modèles Gemini de votre forfait, via Antigravity sur ${here} et votre propre connexion Google.`;
+        return `Les équipiers utilisent les modèles que propose votre forfait, modèles Claude compris, via Antigravity sur ${here} et votre propre connexion Google.`;
       case "ja":
-        return `乗組員は、${here} の Antigravity とあなた自身の Google サインインを通じて、プランの Gemini モデルで動きます。`;
+        return `乗組員は、${here} の Antigravity とあなた自身の Google サインインを通じて、Claude のモデルを含め、プランが提供するモデルで動きます。`;
       case "ko":
-        return `선원들은 ${here}의 Antigravity와 본인의 Google 로그인을 통해 요금제의 Gemini 모델로 일해요.`;
+        return `선원들은 ${here}의 Antigravity와 본인의 Google 로그인을 통해, Claude 모델을 포함해 요금제가 제공하는 모델로 일해요.`;
       case "pl":
-        return `Członkowie załogi działają na modelach Gemini z twojego planu, przez Antigravity na ${here} i twoje własne logowanie Google.`;
+        return `Członkowie załogi działają na modelach, które oferuje twój plan, w tym na modelach Claude, przez Antigravity na ${here} i twoje własne logowanie Google.`;
       case "pt-BR":
-        return `Os tripulantes usam os modelos Gemini do seu plano, pelo Antigravity em ${here} e com o seu próprio login do Google.`;
+        return `Os tripulantes usam os modelos que seu plano oferece, incluindo os modelos do Claude, pelo Antigravity em ${here} e com o seu próprio login do Google.`;
       case "ru":
-        return `Члены экипажа работают на моделях Gemini из вашего тарифа — через Antigravity на ${here} и ваш собственный вход в Google.`;
+        return `Члены экипажа работают на моделях, которые предлагает ваш тариф, включая модели Claude, — через Antigravity на ${here} и ваш собственный вход в Google.`;
       case "vi":
-        return `Các thủy thủ chạy trên các mô hình Gemini trong gói của bạn, thông qua Antigravity trên ${here} và tài khoản đăng nhập Google của chính bạn.`;
+        return `Các thủy thủ chạy trên các mô hình mà gói của bạn cung cấp, gồm cả các mô hình Claude, thông qua Antigravity trên ${here} và tài khoản đăng nhập Google của chính bạn.`;
       case "zh-Hans":
-        return `船员通过 ${here} 上的 Antigravity 和你自己的 Google 登录，使用你套餐中的 Gemini 模型。`;
+        return `船员通过 ${here} 上的 Antigravity 和你自己的 Google 登录，使用你套餐提供的模型，包括 Claude 模型。`;
       case "zh-Hant":
-        return `船員會透過 ${here} 上的 Antigravity 和你自己的 Google 登入，使用你方案中的 Gemini 模型。`;
+        return `船員會透過 ${here} 上的 Antigravity 和你自己的 Google 登入，使用你方案提供的模型，包括 Claude 模型。`;
       case "en-XA":
-        return `[Çŕéŵɱáţéš ŕûñ öñ ţĥé Ĝéɱîñî ɱöðéļš îñ ýöûŕ þļáñ, ţĥŕöûĝĥ Åñţîĝŕáṽîţý öñ ${here} áñð ýöûŕ öŵñ Ĝööĝļé šîĝñ-îñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Çŕéŵɱáţéš ŕûñ öñ ţĥé ɱöðéļš ýöûŕ þļáñ öƒƒéŕš, Çļáûðé ɱöðéļš îñçļûðéð, ţĥŕöûĝĥ Åñţîĝŕáṽîţý öñ ${here} áñð ýöûŕ öŵñ Ĝööĝļé šîĝñ-îñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Crewmates run on the Gemini models in your plan, through Antigravity on ‬${here}‮ and your own Google sign-in.‬`;
+        return `‮Crewmates run on the models your plan offers, Claude models included, through Antigravity on ‬${here}‮ and your own Google sign-in.‬`;
     }
-    return `Crewmates run on the Gemini models in your plan, through Antigravity on ${here} and your own Google sign-in.`;
+    return `Crewmates run on the models your plan offers, Claude models included, through Antigravity on ${here} and your own Google sign-in.`;
   }
   function accountsAntigravityWarningSignIn() {
     switch (currentLanguage()) {
@@ -21929,6 +21962,7 @@ ${events}` : prompt;
     sentencesAt(here = HERE.this) {
       return [
         accountsAntigravityWarningRuns({ here }),
+        accountsAntigravityWarningClaude(),
         accountsAntigravityWarningSignIn(),
         accountsAntigravityWarningAllowed(),
         accountsAntigravityWarningCrewOnly(),
@@ -25555,9 +25589,18 @@ ${events}` : prompt;
      * each model id, when the hold began and when it resets (epoch ms). A
      * computer that runs work tells its home this with its sign-ins, so a
      * task there on that model waits as one on the home's own accounts does.
-     * Absent when none stands.
+     * Absent when none stands. `limit` names the model group whose own spent
+     * limit holds the model, as the provider names it, when that and not
+     * usage credits is what is spent (`model-hold-limits.md`).
      */
-    modelHolds: array(object({ model: string(), since: number(), resetsAt: number() })).optional()
+    modelHolds: array(
+      object({
+        model: string(),
+        since: number(),
+        resetsAt: number(),
+        limit: string().optional()
+      })
+    ).optional()
   });
   function asksOwnFolderSignIn(account) {
     return asksOwnFolderSignInOn({
@@ -27473,7 +27516,9 @@ ${events}` : prompt;
     class: _enum(CUT_OFF_CLASSES),
     resetsAt: number().optional(),
     /** The model a refusal for usage credits held, where the plan's allowance did not (`docs/quota.md`, "A hold on one model"). */
-    model: string().min(1).optional()
+    model: string().min(1).optional(),
+    /** The model group whose own spent limit holds `model`, as the provider names it (`model-hold-limits.md`). */
+    limit: string().min(1).optional()
   });
   const taskStatusSchema = _enum(["completed", "cancelled", "failed"]);
   const feedRunSchema = object({ id: string(), withdrawn: boolean().optional() });

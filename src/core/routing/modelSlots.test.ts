@@ -161,6 +161,30 @@ describe("ModelSlots.reconcile - first activation only", () => {
     expect(at("gemini-4-carbon")).toEqual(["high"]);
   });
 
+  // The captain on #982: "don't put non-gemini models from antigravity into
+  // the difficulty buckets by default. they should remain unused."
+  it("seeds a Claude-offering Antigravity account with its Gemini rows only", () => {
+    const offered = [...ANTIGRAVITY_OFFERED, "claude-opus-5-5", "claude-sonnet-5-5"];
+    const { slots } = build([antigravity(offered)]);
+    slots.reconcile();
+    const at = (id: string) => slots.slotsOf({ provider: "google-antigravity", id });
+    expect(at("gemini-4-carbon")).toEqual(["high"]);
+    expect(at("claude-opus-5-5")).toEqual([]);
+    expect(at("claude-sonnet-5-5")).toEqual([]);
+    expect(slots.view().models.some((row) => row.id === "claude-opus-5-5")).toBe(true);
+  });
+
+  it("leaves Claude rows unplaced when an install that saw only Gemini is offered them", () => {
+    const { slots, setAccounts } = build([antigravity(ANTIGRAVITY_OFFERED)]);
+    slots.reconcile();
+    setAccounts([antigravity([...ANTIGRAVITY_OFFERED, "claude-opus-5-5", "claude-sonnet-5-5"])]);
+    slots.reconcile();
+    const at = (id: string) => slots.slotsOf({ provider: "google-antigravity", id });
+    expect(at("gemini-4-neon")).toEqual(["medium"]);
+    expect(at("claude-opus-5-5")).toEqual([]);
+    expect(at("claude-sonnet-5-5")).toEqual([]);
+  });
+
   // INF-9508: saved Orchestrator placements stay untouched on disk but unused.
   it("leaves a saved Orchestrator placement on disk untouched and unused", () => {
     const { slots, settings } = build([antigravity(ANTIGRAVITY_OFFERED)]);

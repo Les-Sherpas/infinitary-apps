@@ -1,5 +1,7 @@
 import { mkdirSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
+import { STARTER_SLOTS } from "@shared/modelSlots";
 import { describe, expect, it, vi } from "vitest";
 import { codingSpec } from "../../../tests/helpers/codingSession";
 import { crewmateToolDelegate } from "../../../tests/helpers/crewmateToolDelegate";
@@ -8,10 +10,12 @@ import { CREWMATE_TOOLS } from "../pi/crewmateTaskTools";
 import type { SessionEvent } from "../session/session";
 import { bindTools } from "../session/tools";
 import { readSession, sessionToolCalls } from "../storage/sessionReader";
+import type { OfferedModel } from "./acpReading";
 import { resolveAgyExecutable } from "./agyExecutable";
 import { ANTIGRAVITY_WORDS } from "./antigravitySession";
 import { createAntigravitySessionFactory } from "./session";
 import { agyServedTool, agyTokens } from "./toolBudget";
+import { familyOf } from "./usageReport";
 
 /**
  * Intent: issue #324 and the captain's words on INF-9197, "we should make it
@@ -30,9 +34,21 @@ import { agyServedTool, agyTokens } from "./toolBudget";
  * answers through a stand-in, so nothing reaches the person's cards,
  * tasks or project host. It never starts a sign-in: a signed-out program
  * fails with the signed-out words.
+ *
+ * With `INFINITARY_ANTIGRAVITY_LIVE_FAMILY` set, such as `claude`, the turn
+ * runs on a model of that family the sign-in offers, as #982 asks of a
+ * Claude crewmate; a sign-in that offers none fails naming what it offers.
+ *
+ * With `INFINITARY_ANTIGRAVITY_LIVE_ACCOUNT_DIR` set to an app account's
+ * Antigravity folder (`accounts/google-antigravity/<id>/home/.gemini`), the
+ * turn runs on that account's sign-in the way the app runs a crewmate on it,
+ * in a crew folder of its own linked to the account's token, so the person
+ * signs in from the app alone.
  */
 
 const LIVE = process.env.INFINITARY_ANTIGRAVITY_TOOLS_LIVE === "1";
+const FAMILY = process.env.INFINITARY_ANTIGRAVITY_LIVE_FAMILY;
+const ACCOUNT_DIR = process.env.INFINITARY_ANTIGRAVITY_LIVE_ACCOUNT_DIR;
 
 // A cold program start, a model choice and one turn with two tool calls.
 vi.setConfig({ testTimeout: 300_000 });
@@ -47,11 +63,16 @@ describe.runIf(LIVE)("Antigravity on this computer's own sign-in", () => {
       .map((tool) => ({ name: tool.name, tokens: agyTokens(agyServedTool(tool)) }))
       .sort((a, b) => b.tokens - a.tokens || (a.name < b.name ? -1 : 1))[0]?.name;
     expect(largest).toBeTruthy();
+    let offered: readonly OfferedModel[] = [];
     const factory = createAntigravitySessionFactory({
       clientVersion: "0.0.0-live",
       launch: (env) => {
         const command = resolveAgyExecutable(env);
         return command ? { command, args: ["acp"] } : undefined;
+      },
+      ...(ACCOUNT_DIR ? { accountFolder: () => ACCOUNT_DIR } : {}),
+      onOffered: (_accountId, models) => {
+        offered = models;
       },
     });
     const spec = codingSpec({
@@ -61,7 +82,31 @@ describe.runIf(LIVE)("Antigravity on this computer's own sign-in", () => {
       tools,
       recordDir: join(home, "record"),
     });
-    const session = await factory.open(spec);
+    let model: OfferedModel | undefined;
+    if (FAMILY) {
+      // Opening a conversation sends no prompt, so asking what the sign-in offers spends nothing.
+      const probe = await factory.open(spec);
+      probe.dispose();
+      await probe.closed();
+      model = offered.find((each) => familyOf(each) === FAMILY);
+      expect(model, `offered: ${offered.map((each) => each.id).join(", ")}`).toBeDefined();
+      // The levels a sign-in starts with name this family's models by id, so
+      // the sign-in must offer each of them under that id.
+      const starters = Object.keys(STARTER_SLOTS[ANTIGRAVITY_PROVIDER_ID] ?? {}).filter(
+        (id) => familyOf({ id }) === FAMILY,
+      );
+      expect(
+        starters.filter((id) => !offered.some((each) => each.id === id)),
+        `offered: ${offered.map((each) => each.id).join(", ")}`,
+      ).toEqual([]);
+    }
+    const session = await factory.open(
+      model ? { ...spec, model: { provider: ANTIGRAVITY_PROVIDER_ID, id: model.id } } : spec,
+    );
+    if (model) expect(session.modelRef()?.id).toBe(model.id);
+    // The run's transcript names what the sign-in offered and the model the turn ran on.
+    console.log(`offered: ${offered.map((each) => each.id).join(", ")}`);
+    console.log(`turn model: ${session.modelRef()?.id}`);
     const events: SessionEvent[] = [];
     session.subscribe((event) => events.push(event));
     try {

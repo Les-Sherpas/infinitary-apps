@@ -81,10 +81,18 @@ export function heldReadingNote(heldReadingAt: number, nowMs: number): string {
  * catalog model? Conservative on purpose: the slug's normalized tokens must
  * appear contiguously inside the model id's ("fable" in claude-fable-5;
  * "opus" in claude-opus-4-5). A vendor codename that matches nothing falls
- * back to the account-wide scope rather than a guessed narrowing.
+ * back to the account-wide scope rather than a guessed narrowing. A slug
+ * of several families joined by "+" (an Antigravity group's limit,
+ * `groupWindowId`, "claude+gpt") applies when any one of them does.
  */
 export function scopeAppliesToModel(scope: string, modelId: string): boolean {
-  const slug = scope.replace(/^model:/, "");
+  return scope
+    .replace(/^model:/, "")
+    .split("+")
+    .some((slug) => slugAppliesToModel(slug, modelId));
+}
+
+function slugAppliesToModel(slug: string, modelId: string): boolean {
   const tokens = (value: string) =>
     value.toLowerCase().replace(/[._:]/g, "-").split("-").filter(Boolean);
   const slugTokens = tokens(slug);
@@ -124,7 +132,14 @@ export function limitingResetOf(
   const row = routingRow(provider, nowMs);
   if (!row) return undefined;
   const scope = modelScope(row, nowMs, modelId);
-  if (!scope) return undefined;
+  return scope ? scopeResetOf(row, scope, nowMs) : undefined;
+}
+
+function scopeResetOf(
+  row: QuotaProviderView,
+  scope: ScopeSignals,
+  nowMs: number,
+): number | undefined {
   if (scope.effectivePercentRemaining !== undefined && scope.effectivePercentRemaining <= 0) {
     const bounds = new Set(scope.boundedBy);
     let latest: number | undefined;
@@ -143,6 +158,34 @@ export function limitingResetOf(
     return latest;
   }
   return row.windows.find((window) => window.id === scope.limitingWindowId)?.resetsAtMs;
+}
+
+/**
+ * The room left in each model group of an account whose every limit names
+ * its models (Antigravity's usage report), for a reader that has no
+ * account-wide number to show: empty when an account-wide bound exists.
+ * `group` is the window's model slug, families joined by "+".
+ */
+export function modelGroupRooms(
+  provider: QuotaProviderView,
+  nowMs: number,
+): { group: string; percent: number; resetsAtMs?: number }[] {
+  const row = routingRow(provider, nowMs);
+  if (!row) return [];
+  const view = providerScopes(row, nowMs);
+  if (view.allModels) return [];
+  return view.scopes.flatMap((scope) => {
+    const percent = scope.effectivePercentRemaining;
+    if (!scope.scope.startsWith("model:") || percent === undefined) return [];
+    const resetsAtMs = scopeResetOf(row, scope, nowMs);
+    return [
+      {
+        group: scope.scope.slice("model:".length),
+        percent,
+        ...(resetsAtMs !== undefined ? { resetsAtMs } : {}),
+      },
+    ];
+  });
 }
 
 /**
