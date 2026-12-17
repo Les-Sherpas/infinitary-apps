@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "first-mate-call-templates",
+      "reason": "Changes only what the first mate is told in alpha builds, where its tools are commands: each command's line gives a call template, as the crew's do, with the field rules a first call needs under it, so a first use no longer starts with a help read. Two field descriptions say \"such as\" in place of \"e.g.\", with the same meaning. No view changes."
+    }
+  ]
+}
