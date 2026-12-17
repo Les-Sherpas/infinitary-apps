@@ -1412,6 +1412,11 @@ The reading carries the place as one more check, named `infinitary/queue` (`BATC
 A merge card shows it apart from the change's own checks (INF-3208): its Checks state counts only the change's own checks, and its Batch check state says the place in one word, linked to the batch's pull request (`batchCheck`, `src/core/orchestrator/settleCardFacts.ts`).
 Every other summary of the reading - the task's row and record, the feed's checks line, the reading the first mate is told and the phone's task facts - counts that check apart while the change waits for its batch: it reads `waiting for its batch` ahead of the change's own counts, never as a check running, its dot is idle once nothing of the change's own still runs, and the checks' time stops at the change's own checks (`checkSnapshotSummary`, `src/shared/checkSnapshot.ts`; `checksSpanOf`, `src/shared/checksSpan.ts`).
 A batch that failed or is held says its own words in the open under the status line.
+A task’s own pushed branch can enter the batch with failed branch checks when the captain chooses **Merge anyway** on its completion card.
+The check names appear under Checks.
+The exception covers only those failures on that branch at that project address and commit; another commit needs a new click.
+Ordinary merge approval waits for the branch checks to pass.
+The batch pull request runs its own checks as usual.
 Merge anyway never stands beside a failed batch check, since no checks override passes a batch.
 
 `Batches` (`src/core/batches/batches.ts`) is the one writer of a project's line and its one open batch, kept on the project's row (`RepoRegistry.recordBatch`) and shown as `batch` on the project's view.

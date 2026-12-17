@@ -292,7 +292,13 @@ function ownFacts(delivery: TaskDelivery, branch: string): TaskDelivery {
     delete own.mainChecks;
   }
   const override = delivery.override as SlotOverride | undefined;
-  if (override) {
+  const branchChecks = delivery.override?.branchChecks;
+  if (branchChecks && delivery.override) {
+    if (own.prNumber === undefined && branchChecks.branch === branch) {
+      const { branchChecks: _binding, ...saved } = delivery.override;
+      own.override = { ...saved, head: branchChecks.head };
+    } else delete own.override;
+  } else if (override) {
     const version = override.until !== "task" && override.head !== undefined;
     const foreign =
       override.prNumber !== undefined

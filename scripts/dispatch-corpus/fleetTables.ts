@@ -418,12 +418,13 @@ function recordedOverrideFrom(
   const holds = overrideHoldsFrom(row.data_json);
   if (!holds) return undefined;
   const override = (JSON.parse(row.data_json ?? "null") as { override: JsonRecord }).override;
+  const head = (override.branchChecks as { head?: unknown } | null)?.head ?? override.head;
   return {
     at: row.at,
     actor: row.actor,
     holds,
     until: override.until === "version" || override.until === "task" ? override.until : null,
-    head: typeof override.head === "string" ? override.head : null,
+    head: typeof head === "string" ? head : null,
     mergeClick: override.mergeClick === true,
     direction: directionOf(override.direction),
     replaces: replaced ? { at: replaced.at, holds: replaced.holds } : null,

@@ -1,7 +1,6 @@
 import { BATCH_CHECK, type BatchSendBackFact, batchKindOf } from "@shared/batches";
 import {
   type Card,
-  MERGE_ANYWAY_ACTION,
   MERGE_HELD_MARK,
   mergeEffectOf,
   SETTLE_FACT_VALUE_CLASS,
@@ -98,7 +97,7 @@ export type SettleFactsReading = {
   othersOpen: () => boolean;
   /** The words a settle card's merge reads now, when the host names it; undefined leaves it. */
   mergeLabel?: (card: Card) => string | undefined;
-  mergeAnyway?: (card: Card) => boolean;
+  mergeAnyway?: (card: Card) => string | undefined;
   /**
    * Why a merge card no longer shows its task's current change
    * (`MergeBehind`): null while it shows it, undefined when the card has
@@ -255,15 +254,15 @@ export function settleCardFacts(card: Card, read: SettleFactsReading): Card {
   // Merge anyway follows the record like the merge's words: it stands
   // beside the merge while the host offers it, and goes when it does not.
   const anyway = (card: Card): Card => {
-    const offered = card.actions.some((action) => action.passes === "checks");
-    const wanted = card.actions.some(merges) && read.mergeAnyway?.(card) === true;
-    if (offered === wanted) return card;
-    if (!wanted)
-      return { ...card, actions: card.actions.filter((action) => action.passes !== "checks") };
-    const at = card.actions.findIndex(merges);
-    const beside = card.actions[at];
+    const offered = card.actions.find((action) => action.passes === "checks");
+    const wanted = card.actions.some(merges) ? read.mergeAnyway?.(card) : undefined;
+    if (offered?.id === wanted) return card;
+    const actions = card.actions.filter((action) => action.passes !== "checks");
+    if (!wanted) return { ...card, actions };
+    const at = actions.findIndex(merges);
+    const beside = actions[at];
     const action: Card["actions"][number] = {
-      id: MERGE_ANYWAY_ACTION,
+      id: wanted,
       label: MERGE_ANYWAY_WORDS,
       variant: "secondary",
       effect: (beside && mergeEffectOf(beside)) ?? { kind: "merge", after: "close" },
@@ -271,7 +270,7 @@ export function settleCardFacts(card: Card, read: SettleFactsReading): Card {
     };
     return {
       ...card,
-      actions: [...card.actions.slice(0, at), action, ...card.actions.slice(at)],
+      actions: [...actions.slice(0, at), action, ...actions.slice(at)],
     };
   };
   const facts = withMergeClosesLine(
