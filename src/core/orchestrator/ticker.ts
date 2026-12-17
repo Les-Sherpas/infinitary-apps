@@ -24,6 +24,7 @@
  */
 
 import { settingFrom } from "@shared/envSettings";
+import { FREEZE_THRESHOLD_MS } from "../freeze/freezeRecorder";
 import type { PassSteps } from "../freeze/passSteps";
 
 /** Reads the current time in epoch milliseconds. */
@@ -51,6 +52,19 @@ export function tickPeriodFor(
   if (packaged) return TICK_PERIOD_MS;
   const named = Number(settingFrom(env, "TICK_PERIOD_MS")?.trim() || Number.NaN);
   return Number.isInteger(named) && named >= 1 && named <= TICK_PERIOD_MS ? named : TICK_PERIOD_MS;
+}
+
+/**
+ * Prints a pass's synchronous time on the app's output once it reaches the
+ * freeze recorder's line, and nothing for a faster pass. On a Mac the
+ * background's output is a file (`run.log`), which Node writes synchronously
+ * on the main thread, so a line for each of the minute's thirty-odd steps held
+ * the main thread whenever the disk was busy. An alpha build keeps every
+ * step's time, fast ones included, in the freeze recorder's pass record.
+ */
+export function printSlowPass(name: string, durationMs: number): void {
+  if (durationMs < FREEZE_THRESHOLD_MS) return;
+  console.info(`[ticker] ${name}: ${durationMs.toFixed(3)} ms synchronous`);
 }
 
 type Registration = {

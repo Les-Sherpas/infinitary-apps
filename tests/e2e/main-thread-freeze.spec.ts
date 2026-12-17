@@ -54,7 +54,7 @@ import { typeInto } from "./windowKeys";
  * readings (captainSizedRecord.ts), plus the reported nine-start burst and
  * one local-only project whose change merges with a required action.
  * Completion signals: every start and first report, retained window input,
- * and the minute passes the app reports on its own output.
+ * and the minute passes the pass record holds.
  * Prerequisites: none beyond a built app;
  * the recorder works the same on Linux and the Mac. Shared resources: none.
  */
@@ -179,14 +179,11 @@ test("the main thread never spends 250 ms of its own processor time at once on a
     scenarios: [freezeMerge()],
     env: { ...SHORT_TICK, INFINITARY_FREEZE_RECORDER: "1" },
   });
-  // Each pass reports its synchronous run on the app's own output
-  // (docs/architecture.md, "[ticker] <name>"); the idle ladder runs on every one.
-  let passes = 0;
+  // A pass whose synchronous run reaches the freeze line names itself on the
+  // app's own output (docs/architecture.md, "[ticker] <name>").
   const slowPasses: string[] = [];
   app.app.process().stdout?.on("data", (chunk) => {
-    const text = String(chunk);
-    passes += text.split("[ticker] idle-ladder:").length - 1;
-    for (const [pass] of text.matchAll(/\[ticker\] \S+: \d{3,}\.\d+ ms synchronous/g))
+    for (const [pass] of String(chunk).matchAll(/\[ticker\] \S+: \d{3,}\.\d+ ms synchronous/g))
       slowPasses.push(pass);
   });
   try {
@@ -317,9 +314,10 @@ test("the main thread never spends 250 ms of its own processor time at once on a
     await input.click();
     await typeInto(input, "How is the history coming along", { delay: 20 });
     step("in the minute passes");
-    const after = passes;
+    // The pass record holds a line for each pass once the next one starts.
+    const after = readPasses(passRecordPath).length;
     await expect
-      .poll(() => passes - after, { timeout: 120_000 })
+      .poll(() => readPasses(passRecordPath).length - after, { timeout: 120_000 })
       .toBeGreaterThanOrEqual(MINUTE_PASSES);
 
     let incidents = readFreezes(recordPath);

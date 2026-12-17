@@ -24,6 +24,7 @@ import { JobStore } from "./storage/jobStore";
 import { FIRSTMATE_USAGE_TASK_ID, UsageStore } from "./storage/usageStore";
 import { seedTask } from "./tasks/seedTask";
 import { TaskService } from "./tasks/taskService";
+import { PRESENTATION_WAIT_MS } from "./tasks/workPresentation";
 
 // The core boots real git and is not about the utility-QoS clamp, so what
 // the product spawns runs at this run's own priority (tests/helpers/unclampedQos.ts).
@@ -398,8 +399,8 @@ describe("the app wiring's own answers, through the booted core", () => {
 describe("the core's stop", () => {
   // The bug this guards: the core's stop left the presentation pass live, so a write landing
   // after a quit - a background job's exit, or a closed task's temporary-folder sweep finishing,
-  // whose note is written below - ran a pass whose timing line reached a test worker that had
-  // already closed, and failed that test file with every test passed.
+  // whose note is written below - ran a timed refresh over the stopped core. The stop also ends
+  // the ticker's interval, so that refresh is the one timed pass a write can still start.
   it("runs no timed pass for a task written after the core stopped", async () => {
     process.env.PI_OFFLINE = "1";
     const userDataDir = scratchDir("infinitary-core-stop-");
@@ -412,24 +413,22 @@ describe("the core's stop", () => {
     });
     db.close();
     const stopped = await startCore(fakeHost(userDataDir).host);
-    const info = vi.spyOn(console, "info");
     try {
       await stopped.dispose();
       await new Promise((resolve) => setImmediate(resolve));
-      info.mockClear();
+      const refreshes = vi
+        .spyOn(stopped.services.taskProtocol, "refreshPresentation")
+        .mockReturnValue(false);
       const reason = "its computer is out of reach";
       stopped.services.tasks.note("closed-task", `temporary files kept: ${reason}`, {
         news: false,
         data: { tempPending: reason },
       });
-      await new Promise((resolve) => setImmediate(resolve));
-      // Every pass the host times prints one `[ticker]` line (tests/e2e/main-thread-freeze.spec.ts reads them).
-      const passes = info.mock.calls
-        .map(([line]) => String(line))
-        .filter((line) => line.startsWith("[ticker] "));
-      expect(passes).toEqual([]);
+      // Node runs timers of one length in the order they were set, so this one, set after the
+      // note, fires after any refresh the note asked for.
+      await new Promise((resolve) => setTimeout(resolve, PRESENTATION_WAIT_MS));
+      expect(refreshes).not.toHaveBeenCalled();
     } finally {
-      info.mockRestore();
       await stopped.services.workspace.poolSettled();
       await stopped.services.workspace.deletionsSettled();
       await catalogRefreshesSettled();
