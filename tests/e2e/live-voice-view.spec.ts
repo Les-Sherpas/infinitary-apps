@@ -104,21 +104,22 @@ test("another computer holds the same call with its own card, and loses it with 
 
     const box = air.page.locator("[data-prompt-dock]");
     const row = box.locator("[data-call-row]");
-    const callId = await test.step("the Call button opens the call from here, on this window's card", async () => {
-      await voiceSettled(air.page);
-      const call = box.getByRole("button", { name: m.uiCallStart() });
-      await focusOn(call);
-      await pressKey(call, "Enter");
-      await expect(row).toHaveAttribute("data-call-row", "live");
-      expect(voice.urls).toHaveLength(1);
-      await expect
-        .poll(() => Object.values(CARDS).some((title) => voice.instructions()?.includes(title)))
-        .toBe(true);
-      expect(await microphoneOpens(air.page)).toBe(true);
-      const live = (await heard(air.page)).find((one) => one.kind === "state");
-      if (!live) throw new Error("No call state reached this window");
-      return live.callId;
-    });
+    const callId =
+      await test.step("the Call button opens the call from here, on this window's card", async () => {
+        await voiceSettled(air.page);
+        const call = box.getByRole("button", { name: m.uiCallStart() });
+        await focusOn(call);
+        await pressKey(call, "Enter");
+        await expect(row).toHaveAttribute("data-call-row", "live");
+        expect(voice.urls).toHaveLength(1);
+        await expect
+          .poll(() => Object.values(CARDS).some((title) => voice.instructions()?.includes(title)))
+          .toBe(true);
+        expect(await microphoneOpens(air.page)).toBe(true);
+        const live = (await heard(air.page)).find((one) => one.kind === "state");
+        if (!live) throw new Error("No call state reached this window");
+        return live.callId;
+      });
 
     await test.step("speech, words and the card in front pass between this window and the voice", async () => {
       await air.page.evaluate(([id, pcm]) => window.infinitary.voice.callAudio(id, pcm), [
