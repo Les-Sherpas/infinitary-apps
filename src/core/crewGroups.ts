@@ -137,6 +137,8 @@ export type CrewGroups =
       appFolder?: string;
       systemdRun: string;
       runtimeDir: string;
+      /** Whether systemd takes OOMPolicy on a scope; before version 253 it refuses. */
+      oomPolicy: boolean;
     } & CrewCeiling)
   | { kind: "off"; why: CrewGroupsOff };
 
