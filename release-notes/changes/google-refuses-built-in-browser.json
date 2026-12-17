@@ -1,0 +1,23 @@
+{
+  "entries": [
+    {
+      "id": "google-refuses-built-in-browser",
+      "kind": "fix",
+      "area": "crewmates",
+      "title": "A task's browser says why Google refused your sign-in",
+      "body": "Google refuses to sign you in to a browser built into an app, and a task's browser is one when Google Chrome is not on its computer. When Google shows its \"Couldn't sign you in\" page there, the line under the address field now says why and that installing Google Chrome on that computer fixes it, and the crewmate stops asking you to sign in again in that browser.",
+      "picture": {
+        "dark": "google-refuses-built-in-browser-dark.webp",
+        "light": "google-refuses-built-in-browser-light.webp",
+        "alt": "A task's Browser tab while you have control, on Google's Couldn't sign you in page: the line under the address field says Google refuses sign-in in browsers built into apps, and to install Google Chrome on the browser's computer, then return control"
+      },
+      "docsSite": [
+        "the-crews-browser"
+      ],
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

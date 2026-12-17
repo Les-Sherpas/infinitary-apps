@@ -352,6 +352,14 @@ export const taskBrowserFactSchema = z.discriminatedUnion("state", [
      */
     policyBlocked: z.literal(true).optional(),
     /**
+     * The page is Google's refusal of a sign-in in a browser built into an
+     * app, and the browser runs the built-in engine (docs/task-browser.md,
+     * "Google's sign-in"): the view says why and that Google Chrome on the
+     * browser's computer lets task browsers sign in. Read off the page's
+     * address as it is now, so it goes once the page moves on.
+     */
+    googleRefused: z.literal(true).optional(),
+    /**
      * The organization turned Open over http off on the browser's computer
      * (`disableBrowserHttpOverride`): the view never offers it.
      */
@@ -815,6 +823,17 @@ export function blockedWords(
         ? m.cardBrowserBlockedInsecureHeld({ site })
         : m.cardBrowserBlockedInsecure({ site });
   }
+}
+
+/**
+ * The view's line while its page is Google's refusal of a sign-in in the
+ * built-in engine (docs/task-browser.md, "Google's sign-in"): why, and that
+ * Google Chrome on the browser's computer is the way, which takes the
+ * captain's return while he holds the page, since only a browser opened
+ * afterwards uses it.
+ */
+export function googleRefusedWords(driver: TaskBrowserDriver): string {
+  return driver === "captain" ? m.cardBrowserGoogleRefusedHeld() : m.cardBrowserGoogleRefused();
 }
 
 /**

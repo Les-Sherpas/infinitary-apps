@@ -137,6 +137,8 @@
     "many": "{number} przeglądarek zadań jest już otwartych na tym komputerze. Zatrzymaj jedną z nich, a potem naciśnij przycisk ponownie.",
     "other": "{number} przeglądarek zadań jest już otwartych na tym komputerze. Zatrzymaj jedną z nich, a potem naciśnij przycisk ponownie."
   },
+  "cardBrowserGoogleRefused": "Google odmawia logowania w przeglądarkach wbudowanych w aplikacje. Gdy na komputerze przeglądarki jest Google Chrome, przeglądarki zadań go używają.",
+  "cardBrowserGoogleRefusedHeld": "Google odmawia logowania w przeglądarkach wbudowanych w aplikacje. Zainstaluj Google Chrome na komputerze przeglądarki, a potem oddaj sterowanie.",
   "cardBrowserHandFailed": "{place} nie może teraz przekazać przeglądarki.",
   "cardBrowserHttpUpdate": "Infinitary na komputerze, na którym działa ta przeglądarka, wymaga aktualizacji, zanim będzie mogło otworzyć stronę przez http.",
   "cardBrowserManage": "Zarządzaj",

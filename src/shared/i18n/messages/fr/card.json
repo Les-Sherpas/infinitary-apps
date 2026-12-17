@@ -130,6 +130,8 @@
     "many": "{number} navigateurs de tâche sont déjà ouverts sur l’ordinateur qui exécute cette tâche. Arrêtez-en un, puis appuyez de nouveau sur le bouton.",
     "other": "{number} navigateurs de tâche sont déjà ouverts sur l’ordinateur qui exécute cette tâche. Arrêtez-en un, puis appuyez de nouveau sur le bouton."
   },
+  "cardBrowserGoogleRefused": "Google refuse la connexion dans les navigateurs intégrés aux apps. Avec Google Chrome sur l’ordinateur du navigateur, les navigateurs de tâche l’utilisent.",
+  "cardBrowserGoogleRefusedHeld": "Google refuse la connexion dans les navigateurs intégrés aux apps. Installez Google Chrome sur l’ordinateur du navigateur, puis rendez le contrôle.",
   "cardBrowserHandFailed": "{place} n’a pas pu céder le navigateur pour l’instant.",
   "cardBrowserHttpUpdate": "Infinitary sur l’ordinateur où tourne ce navigateur doit être mis à jour avant de pouvoir ouvrir un site en http.",
   "cardBrowserManage": "Gérer",

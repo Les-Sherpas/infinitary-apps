@@ -685,6 +685,8 @@
 "cardBrowserEngineWouldNotStart" = "Votre organisation n’autorise le navigateur de l’équipage que dans un Chrome ou un Edge installé, et %1$@ n’a pas démarré sur l’ordinateur qui exécute cette tâche.";
 "cardBrowserFit" = "Ajuster";
 "cardBrowserForward" = "Suivant";
+"cardBrowserGoogleRefused" = "Google refuse la connexion dans les navigateurs intégrés aux apps. Avec Google Chrome sur l’ordinateur du navigateur, les navigateurs de tâche l’utilisent.";
+"cardBrowserGoogleRefusedHeld" = "Google refuse la connexion dans les navigateurs intégrés aux apps. Installez Google Chrome sur l’ordinateur du navigateur, puis rendez le contrôle.";
 "cardBrowserHandFailed" = "%1$@ n’a pas pu céder le navigateur pour l’instant.";
 "cardBrowserHttpUpdate" = "Infinitary sur l’ordinateur où tourne ce navigateur doit être mis à jour avant de pouvoir ouvrir un site en http.";
 "cardBrowserManage" = "Gérer";

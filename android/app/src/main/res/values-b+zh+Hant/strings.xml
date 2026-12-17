@@ -799,6 +799,8 @@
     <plurals name="cardBrowserFullPress">
         <item quantity="other">執行這項任務的電腦上已經開啟了 %2$s 個任務瀏覽器。請先停止一個，再按一次按鈕。</item>
     </plurals>
+    <string name="cardBrowserGoogleRefused">Google 拒絕在內建於 App 的瀏覽器中登入。瀏覽器所在電腦裝有 Google Chrome 時，任務瀏覽器會使用它。</string>
+    <string name="cardBrowserGoogleRefusedHeld">Google 拒絕在內建於 App 的瀏覽器中登入。請在瀏覽器所在電腦上安裝 Google Chrome，然後交還控制。</string>
     <string name="cardBrowserHandFailed">%1$s 現在無法交出瀏覽器。</string>
     <string name="cardBrowserHttpUpdate">執行這個瀏覽器的電腦上的 Infinitary 需要更新，才能透過 http 開啟網站。</string>
     <string name="cardBrowserManage">管理</string>
