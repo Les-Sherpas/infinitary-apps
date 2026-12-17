@@ -1,5 +1,7 @@
 import { expect, it } from "vitest";
-import { upsampler } from "./voiceSession";
+import { CALL_SETUP } from "../prompts/liveVoiceCall";
+import { GeminiVoiceStandIn } from "./geminiVoiceStandIn";
+import { openGeminiVoice, upsampler, type VoiceEvents } from "./voiceSession";
 
 /**
  * INF-13679: OpenAI's voices take speech at 24 kHz and the window sends it
@@ -31,5 +33,50 @@ it("turns 16 kHz speech into the same 24 kHz speech however it is cut", () => {
     }
     const made = Buffer.concat(heard);
     expect([...new Int16Array(made.buffer, made.byteOffset, made.length / 2)]).toEqual(expected);
+  }
+});
+
+/**
+ * INF-14723: Google ends a Gemini Live audio session at 15 minutes unless it
+ * was opened with context window compression, so a call stopped there. The
+ * stand-in keeps that limit, shortened to a third of a second.
+ */
+it("keeps a Gemini call going past the length Google ends an uncompressed audio session at", async () => {
+  const standIn = new GeminiVoiceStandIn();
+  standIn.sessionMs = 300;
+  const url = await standIn.start();
+  const closed: string[] = [];
+  const quiet = () => {};
+  const events: VoiceEvents = {
+    audio: quiet,
+    cut: quiet,
+    heard: quiet,
+    said: quiet,
+    work: quiet,
+    usage: quiet,
+    closed: (how) => closed.push(how),
+  };
+  const session = await openGeminiVoice({
+    url,
+    model: "gemini-live-1",
+    token: "one-session-token",
+    setup: CALL_SETUP,
+    events,
+  });
+  try {
+    // A tenth of a second of a steady tone each tenth of a second, as the window sends speech, for three times the limit.
+    const speech = Buffer.alloc(3_200);
+    for (let i = 0; i < speech.length; i += 2) speech.writeInt16LE(900, i);
+    for (let piece = 0; piece < 9; piece += 1) {
+      session.sendAudio(speech);
+      await new Promise((resolve) => setTimeout(resolve, 100));
+    }
+    expect(closed).toEqual([]);
+    expect(standIn.sessions).toHaveLength(1);
+    expect(standIn.sessions[0]?.closed).toBeUndefined();
+    expect(standIn.sessions[0]?.heard).toBe(9);
+  } finally {
+    session.close();
+    await standIn.stop();
   }
 });
