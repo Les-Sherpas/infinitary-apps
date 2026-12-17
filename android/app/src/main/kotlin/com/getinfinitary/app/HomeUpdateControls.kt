@@ -1,11 +1,18 @@
 package com.getinfinitary.app
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -18,22 +25,27 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import com.getinfinitary.kit.PhoneFormats
 import com.getinfinitary.kit.PhoneHomeUpdate
 import com.getinfinitary.kit.PhoneMessages
 import com.getinfinitary.kit.PhoneReach
 import com.getinfinitary.kit.PhoneSession
 import kotlinx.coroutines.CancellationException
+import java.text.NumberFormat
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 /**
  * The computer's own update, seen and started from the phone, the iPhone's `PhoneHomeUpdateControls` (docs/android.md,
  * "Updating the computer"). The line under the message box shows while the versions differ or an update moves or
- * failed; the computer's page in Settings always shows the row. Update asks first, naming the work that finishes before the restart.
+ * failed; the computer's page in Settings always shows the row, with Check for updates beside Update where the computer
+ * answers it. Update asks first, naming the work that finishes before the restart.
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -48,6 +60,8 @@ fun HomeUpdateControls(session: PhoneSession, row: Boolean = false) {
     val reach by session.reach.collectAsState()
     val access by session.access.collectAsState()
     val mac by session.mac.collectAsState()
+    val checking by session.homeUpdateChecking.collectAsState()
+    val checkFailed by session.homeUpdateCheckFailed.collectAsState()
     var confirming by remember { mutableStateOf(false) }
     var busy by remember { mutableStateOf(false) }
     var problem by remember { mutableStateOf<String?>(null) }
@@ -73,17 +87,31 @@ fun HomeUpdateControls(session: PhoneSession, row: Boolean = false) {
         }
     }
 
-    // The confirmation names what the restart stops now, so Update reads the computer again first.
-    val arm = { press({ session.readHomeUpdate() }) { if (problem == null && session.homeUpdate.value?.offersUpdate == true) confirming = true } }
+    // The confirmation names the version it installs and what the restart stops now, so Update checks the computer's
+    // release source again first where it answers a check, and reads it again where it does not.
+    val arm = {
+        press({
+            if (session.homeUpdateChecks) session.checkHomeUpdate()
+            session.readHomeUpdate()
+        }) { if (problem == null && session.homeUpdate.value?.offersUpdate == true) confirming = true }
+    }
+    // Check for updates sits on the row beside Update while nothing moves; out of reach it waits, unpressable.
+    val offersCheck = row && session.homeUpdateChecks && update?.underWay == false
 
     val buttons: @Composable () -> Unit = {
         val shown = update
-        if (!restarting && shown != null && (shown.offersUpdate || shown.offersLater)) {
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(PhoneTheme.space2)) {
+        if (!restarting && shown != null && (shown.offersUpdate || shown.offersLater || offersCheck)) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(PhoneTheme.space2), verticalArrangement = Arrangement.spacedBy(PhoneTheme.space2)) {
+                if (offersCheck) {
+                    PhoneButton(
+                        if (checking) PhoneMessages.`phoneHomeUpdateChecking`() else PhoneMessages.`phoneHomeUpdateCheck`(),
+                        enabled = !busy && !checking && reach == PhoneReach.InReach, tag = "home-update-check",
+                    ) { scope.launch { session.checkHomeUpdate() } }
+                }
                 if (shown.offersUpdate) {
                     PhoneButton(
                         if (shown.step == "failed") PhoneMessages.`viewHomeUpdateTryAgain`() else PhoneMessages.`viewHomeUpdateButton`(`name` = name),
-                        enabled = !busy, tag = "home-update", onClick = arm,
+                        primary = row, enabled = !busy && !checking, tag = "home-update", onClick = arm,
                     )
                 }
                 if (shown.offersLater) {
@@ -100,7 +128,8 @@ fun HomeUpdateControls(session: PhoneSession, row: Boolean = false) {
         Column(verticalArrangement = Arrangement.spacedBy(PhoneTheme.space2)) {
             Text(PhoneMessages.`viewHomeUpdateRow`(`name` = name), style = PhoneFonts.headline, color = palette.text, modifier = Modifier.semantics { heading() })
             Text(
-                (if (restarting) line else null) ?: update?.status(name) ?: "", style = PhoneFonts.callout, color = palette.secondary,
+                (if (restarting) line else null)
+                    ?: update?.status(name, session.homeUpdateChecks, System.currentTimeMillis().toDouble(), checkFailed) ?: "", style = PhoneFonts.callout, color = palette.secondary,
                 modifier = Modifier.testTag("home-update-status"),
             )
             buttons()
@@ -116,20 +145,15 @@ fun HomeUpdateControls(session: PhoneSession, row: Boolean = false) {
     }
 
     if (confirming) {
-        val shown = update
+        val confirm = (update ?: return).confirm(name)
         AlertDialog(
             modifier = Modifier.semantics { testTagsAsResourceId = true },
             onDismissRequest = { confirming = false },
             containerColor = palette.panel,
             title = {
-                Text(
-                    PhoneMessages.`viewHomeUpdateConfirmTitle`(`name` = name, `version` = shown?.offered ?: shown?.version ?: ""),
-                    style = PhoneFonts.headline, color = palette.text,
-                )
+                Text(confirm.title, style = PhoneFonts.headline, color = palette.text, modifier = Modifier.testTag("home-update-confirm-title"))
             },
-            text = {
-                Text((shown?.confirmLines(name) ?: emptyList()).joinToString("\n"), style = PhoneFonts.callout, color = palette.secondary)
-            },
+            text = { HomeUpdateConfirmBody(confirm) },
             dismissButton = { PhoneButton(PhoneMessages.`viewHomeUpdateNotNow`(), tag = "home-update-not-now") { confirming = false } },
             confirmButton = {
                 PhoneButton(PhoneMessages.`viewHomeUpdateButton`(`name` = name), primary = true, tag = "home-update-confirm") {
@@ -138,5 +162,74 @@ fun HomeUpdateControls(session: PhoneSession, row: Boolean = false) {
                 }
             },
         )
+    }
+}
+
+/** The most the names take before they scroll inside their box. */
+private val STOPS_LIST_HEIGHT = 200.dp
+
+/**
+ * The confirmation Update asks (the captain: "this gigantic text blob is bad UX that needs improvement"): open lines that
+ * say only how many tasks finish first, how many background jobs stop, the computers that follow and that nothing undoes
+ * it from afar; the names wait closed under What stops, in a box of capped height, so the two buttons always sit right
+ * under the question.
+ */
+@Composable
+private fun HomeUpdateConfirmBody(confirm: PhoneHomeUpdate.Confirm) {
+    val palette = LocalPalette.current
+    var open by remember { mutableStateOf(false) }
+    Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(PhoneTheme.space3)) {
+        Column(verticalArrangement = Arrangement.spacedBy(PhoneTheme.space2)) {
+            confirm.lines.forEach { line ->
+                Row(Modifier.semantics(mergeDescendants = true) {}.testTag("home-update-stops-line"), horizontalArrangement = Arrangement.spacedBy(PhoneTheme.space2)) {
+                    Text("•", style = PhoneFonts.callout, color = palette.secondary)
+                    Text(line, style = PhoneFonts.callout, color = palette.secondary)
+                }
+            }
+        }
+        if (confirm.listed > 0) {
+            val label = PhoneMessages.`settingsHomeUpdateStopsList`() + " (" + NumberFormat.getIntegerInstance(PhoneFormats.locale).format(confirm.listed) + ")"
+            Row(
+                Modifier.fillMaxWidth().heightIn(min = 44.dp)
+                    .clickable(role = Role.Button) { open = !open }
+                    .testTag("home-update-stops-toggle"),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(PhoneTheme.space2),
+            ) {
+                Text(label, style = PhoneFonts.callout, color = palette.text, modifier = Modifier.weight(1f))
+                Icon(if (open) PhoneIcons.chevronUp else PhoneIcons.chevronDown, contentDescription = null, tint = palette.secondary, modifier = Modifier.size(18.dp))
+            }
+            if (open) {
+                Column(
+                    Modifier.fillMaxWidth().heightIn(max = STOPS_LIST_HEIGHT).verticalScroll(rememberScrollState()).testTag("home-update-stops-list"),
+                    verticalArrangement = Arrangement.spacedBy(PhoneTheme.space3),
+                ) {
+                    if (confirm.tasks.isNotEmpty()) {
+                        StopsSection(PhoneMessages.`settingsHomeUpdateStopsTasksLabel`()) {
+                            confirm.tasks.forEach { Text(it, style = PhoneFonts.callout, color = palette.secondary) }
+                        }
+                    }
+                    if (confirm.jobsBy.isNotEmpty()) {
+                        StopsSection(PhoneMessages.`settingsHomeUpdateStopsJobsLabel`()) {
+                            confirm.jobsBy.forEach { owner ->
+                                Row(horizontalArrangement = Arrangement.spacedBy(PhoneTheme.space3)) {
+                                    Text(owner.task, style = PhoneFonts.callout, color = palette.secondary, modifier = Modifier.weight(1f))
+                                    Text(PhoneMessages.`settingsHomeUpdateStopsJobCount`(`count` = owner.jobs), style = PhoneFonts.micro, color = palette.warning)
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun StopsSection(title: String, rows: @Composable () -> Unit) {
+    val palette = LocalPalette.current
+    Column(verticalArrangement = Arrangement.spacedBy(PhoneTheme.space2 / 2)) {
+        Text(title.uppercase(PhoneFormats.locale), style = PhoneFonts.micro, color = palette.muted, modifier = Modifier.semantics { heading() })
+        rows()
     }
 }

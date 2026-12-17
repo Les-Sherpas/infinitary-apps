@@ -993,9 +993,12 @@ Notifications, the badge, the Mac's own focus and the computer groups are unchan
 ### Updating the computer
 
 The phone sees and starts the computer's own update through the same requests as a Mac that controls it (`docs/view.md`, "Updating the first mate's computer"), where the computer's welcome lists `home-update` or speaks a later major (`homeUpdates`).
-The computer's page in Settings shows Infinitary on the computer under its computers, with where its update stands and Update or Update later (`PhoneHomeUpdateControls`, `PhoneHomeUpdateViews.swift`).
-The line under the message box shows the same while the versions differ, an update moves or the last one failed: "Mac mini has 0.7.2-alpha.590 ready." with Update Mac mini, then Saving work on Mac mini with Update later, Restarting, and Resuming work (`PhoneHomeUpdate`, `PhoneHomeUpdate.swift`).
-Update asks first in a confirmation naming the running work that finishes before the restart, how many background jobs stop, and that it cannot be undone from the phone if the new version does not start.
+The computer's page in Settings shows Infinitary on the computer under its computers, with where its update stands, Update as the main button and Update later (`PhoneHomeUpdateControls`, `PhoneHomeUpdateViews.swift`).
+Where the computer's welcome lists `home-update-check` or speaks a later major (`homeUpdateChecks`), Check for updates sits beside Update and asks the computer to read its release source now (`inf:home-update:check`); a computer too old to answer shows no Check, and the row says where the version came from and that checking from here works once that computer is updated.
+The line under the message box shows the same words while the versions differ, an update moves or the last one failed: "Version 0.7.2-alpha.590 is available.
+Checked 3h ago." with Update Mac mini, then Saving work on Mac mini with Update later, Restarting, and Resuming work (`PhoneHomeUpdate`, `PhoneHomeUpdate.swift`).
+A check whose answer carries no newer `checkedAt` than the one before failed: the line says updates could not be checked on that computer and the version known before is still available, and Update still installs it.
+Update checks first where the computer answers a check, then asks in a sheet as tall as its content: the open lines say only how many running tasks finish first, how many background jobs stop, the computers that follow by themselves after, and that it cannot be undone from the phone if the new version does not start; the task and job names wait under What stops, closed, in a box at most 200 points tall, so the two buttons always sit under them.
 While it moves the phone reads again every few seconds; a computer silent for a few minutes after it began restarting says someone needs to check it at the computer.
 A refused or unconfirmed press says so on the line and is never repeated on its own.
 

@@ -32,11 +32,22 @@ internal class PhoneSessionHomeUpdate(
     private var homeRestartTimer: Job? = null
     private val _homeUpdateLine = MutableStateFlow<String?>(null)
     val homeUpdateLine: StateFlow<String?> = _homeUpdateLine.asStateFlow()
+    /**
+     * INF-14651's plan, part 2: the computer answers Check for updates (`home-update-check`), which reads its release
+     * source now; [homeUpdateChecking] while a pressed check reads there, and [homeUpdateCheckFailed] once one did not
+     * reach that source, until an answer from it comes, keeping the version known before.
+     */
+    var homeUpdateChecks = false; private set
+    private val _homeUpdateChecking = MutableStateFlow(false)
+    val homeUpdateChecking: StateFlow<Boolean> = _homeUpdateChecking.asStateFlow()
+    private val _homeUpdateCheckFailed = MutableStateFlow(false)
+    val homeUpdateCheckFailed: StateFlow<Boolean> = _homeUpdateCheckFailed.asStateFlow()
     private val _homeUpdatePolls = MutableStateFlow(false)
     val homeUpdatePolls: StateFlow<Boolean> = _homeUpdatePolls.asStateFlow()
 
     fun welcomed(protocolVersion: String?, changes: Set<String>) {
         homeUpdates = PhoneHomeUpdate.supported(protocolVersion, changes)
+        homeUpdateChecks = homeUpdates && PhoneHomeUpdate.checks(protocolVersion, changes)
         if (!homeUpdates) _homeUpdate.value = null
     }
 
@@ -70,7 +81,7 @@ internal class PhoneSessionHomeUpdate(
             _homeNotBack.value -> PhoneMessages.`viewHomeUpdateNotBack`(`name` = name)
             _homeRestarting.value -> PhoneMessages.`viewHomeUpdateRestarting`(`name` = name)
             !homeUpdates || contact != PhoneReach.InReach -> null
-            else -> _homeUpdate.value?.line(name)
+            else -> _homeUpdate.value?.line(name, homeUpdateChecks, System.currentTimeMillis().toDouble(), _homeUpdateCheckFailed.value)
         }
         _homeUpdatePolls.value = homeUpdates && contact == PhoneReach.InReach &&
             (_homeUpdate.value?.underWay == true || sessionAccess() != "full")
@@ -78,8 +89,32 @@ internal class PhoneSessionHomeUpdate(
 
     suspend fun readHomeUpdate() {
         if (!homeUpdates) return
-        _homeUpdate.value = PhoneHomeUpdate.read(ask(PhoneRequest.`homeUpdate`))
+        keep(PhoneHomeUpdate.read(ask(PhoneRequest.`homeUpdate`)))
+    }
+
+    /** Keeps an answer; one whose release source answered since ends what a failed check said. */
+    private fun keep(next: PhoneHomeUpdate) {
+        if (PhoneHomeUpdate.answered(next, _homeUpdate.value?.checkedAt)) _homeUpdateCheckFailed.value = false
+        _homeUpdate.value = next
         refreshHomeUpdateLine()
+    }
+
+    /**
+     * Check for updates: the computer reads its release source now. A check whose answer is no newer than the one
+     * before, or that is not answered, failed, and the version known before stays offered.
+     */
+    suspend fun checkHomeUpdate() {
+        if (!homeUpdateChecks || _homeUpdateChecking.value) return
+        val before = _homeUpdate.value?.checkedAt
+        _homeUpdateChecking.value = true
+        _homeUpdateCheckFailed.value = false
+        try {
+            runCatching { PhoneHomeUpdate.read(ask(PhoneRequest.`homeUpdateCheck`)) }.getOrNull()?.let { _homeUpdate.value = it }
+        } finally {
+            _homeUpdateChecking.value = false
+            _homeUpdateCheckFailed.value = !PhoneHomeUpdate.answered(_homeUpdate.value, before)
+            refreshHomeUpdateLine()
+        }
     }
 
     suspend fun installHomeUpdate() {

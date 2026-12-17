@@ -15,7 +15,7 @@ source:
   "#stable-or-alpha":
     "0f0cd436ad84740e"
   "#your-other-computers-and-your-phone":
-    "ae414cd61de183b3"
+    "e3ab4e6eccfaba41"
   "#remove-infinitary":
     "6659f0c5d2ba7679"
   "#what-deletes-your-saved-work":
@@ -136,7 +136,7 @@ Trong khi công việc đó được lưu, **Cập nhật sau** cho phép bỏ q
 Bên dưới, mỗi máy tính khác của bạn có một hàng cho biết phiên bản và mức độ đã theo kịp; máy tính bạn đang dùng được gắn nhãn **Máy tính này**, và máy tính cần bạn có mặt tại đó sẽ có **Mở Thiết bị**.
 Trên máy tính bạn đang dùng, **Kênh cập nhật** đặt kênh của máy tính nơi thuyền phó của bạn ở, kênh mà mọi máy tính khác đều theo.
 Máy tính bạn đang dùng không bao giờ đề xuất hay cài đặt phiên bản mới hơn phiên bản trên máy tính nơi thuyền phó của bạn ở.
-Điện thoại của bạn cũng có thể bắt đầu bản cập nhật đó, sau khi hỏi bạn trước.
+Điện thoại của bạn cũng có thể kiểm tra bản cập nhật đó và bắt đầu nó, sau khi hỏi bạn trước.
 Xem [Các máy tính khác của bạn](/vi/your-other-computers/) và [iPhone và iPad](/vi/iphone-and-ipad/).
 
 ## Gỡ bỏ Infinitary {#remove-infinitary}

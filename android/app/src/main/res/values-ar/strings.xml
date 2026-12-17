@@ -4261,6 +4261,12 @@
     <string name="phoneGoogleSignedInAs">تم تسجيل الدخول باسم %1$s على %2$s.</string>
     <string name="phoneGoogleWithoutDriveDetail">لا يشمل تسجيل دخولك إلى Google على %1$s كلًّا من Drive والمستندات وجداول البيانات. يواصل Gmail والتقويم العمل. لإضافتها، سجّل الدخول مجددًا واضغط Select all في صفحة Google.</string>
     <string name="phoneHideKeyboard">إخفاء لوحة المفاتيح</string>
+    <string name="phoneHomeUpdateAvailable">الإصدار %1$s متاح.</string>
+    <string name="phoneHomeUpdateCheck">التحقق من وجود تحديثات</string>
+    <string name="phoneHomeUpdateChecked">تم التحقق قبل %1$s.</string>
+    <string name="phoneHomeUpdateCheckedNow">تم التحقق الآن.</string>
+    <string name="phoneHomeUpdateChecking">جارٍ التحقق…</string>
+    <string name="phoneHomeUpdateStillAvailable">لا يزال الإصدار %1$s متاحًا.</string>
     <string name="phoneIdentityNotKept">تعذّرت قراءة هوية هذا الهاتف أو حفظها. افتح قفل هاتفك وحاول مجددًا.</string>
     <string name="phoneIdentityUnreadable">تعذّرت قراءة هوية هذا الهاتف.</string>
     <string name="phoneJoinAddressLine">حاسوب فُعّل فيه تسجيل الدخول عن بُعد، مثل kun@studio.</string>

@@ -15,7 +15,7 @@ source:
   "#stable-or-alpha":
     "0f0cd436ad84740e"
   "#your-other-computers-and-your-phone":
-    "ae414cd61de183b3"
+    "e3ab4e6eccfaba41"
   "#remove-infinitary":
     "6659f0c5d2ba7679"
   "#what-deletes-your-saved-work":
@@ -136,7 +136,7 @@ Infinitary가 한 번 더 확인한 다음 먼저 물어봐요: 버전, 그 컴�
 그 아래에는 다른 컴퓨터마다 한 줄씩 버전과 얼마나 따라왔는지가 보이고, 지금 쓰는 컴퓨터에는 **이 컴퓨터** 태그가 붙고, 그곳에 사람이 있어야 하는 컴퓨터에는 **기기 열기**가 있어요.
 지금 쓰는 컴퓨터에서 **업데이트 채널**은 일등항해사가 있는 컴퓨터의 채널을 정하고, 다른 모든 컴퓨터는 그 채널을 따라요.
 지금 쓰는 컴퓨터는 일등항해사가 있는 컴퓨터보다 새 버전을 제안하거나 설치하지 않아요.
-휴대폰에서도 먼저 물어본 다음 그 업데이트를 시작할 수 있어요.
+휴대폰에서도 그 업데이트를 확인하고, 먼저 물어본 다음 시작할 수 있어요.
 [다른 컴퓨터](/ko/your-other-computers/)와 [iPhone과 iPad](/ko/iphone-and-ipad/)를 보세요.
 
 ## Infinitary 제거하기 {#remove-infinitary}

@@ -3382,6 +3382,12 @@ phoneGoogleSignedIn	computer
 phoneGoogleSignedInAs	account,computer	
 phoneGoogleWithoutDriveDetail	computer	
 phoneHideKeyboard		
+phoneHomeUpdateAvailable	version	
+phoneHomeUpdateCheck		
+phoneHomeUpdateChecked	age	
+phoneHomeUpdateCheckedNow		
+phoneHomeUpdateChecking		
+phoneHomeUpdateStillAvailable	version	
 phoneIdentityNotKept		
 phoneIdentityUnreadable		
 phoneJoinAddressLine		

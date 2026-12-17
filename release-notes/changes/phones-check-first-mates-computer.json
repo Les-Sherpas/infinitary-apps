@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "phones-check-first-mates-computer",
+      "kind": "improvement",
+      "title": "Check for updates from your phone",
+      "body": "On your iPhone, iPad or Android phone, the computer's page in Settings now has Check for updates beside Update, and says when that computer last checked, such as Version 0.7.2-alpha.590 is available. Checked 3h ago. A check that cannot reach the update source keeps the version already found. Update's question now says how many tasks and background jobs it stops and which computers follow, with the names in a list you can open.",
+      "area": "updates",
+      "picture": {
+        "dark": "phones-check-first-mates-computer-dark.webp",
+        "light": "phones-check-first-mates-computer-light.webp",
+        "alt": "An Android phone's computer page in Settings: Infinitary on Studio, Version 0.7.2-alpha.590 is available. Checked 3h ago., with Check for updates beside Update Studio"
+      },
+      "docsSite": ["update-and-remove"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

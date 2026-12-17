@@ -3886,6 +3886,12 @@
     <string name="phoneGoogleSignedInAs">Login feito como %1$s em %2$s.</string>
     <string name="phoneGoogleWithoutDriveDetail">Seu login do Google em %1$s deixa de fora o Drive, o Documentos e o Planilhas. O Gmail e a Agenda continuam funcionando. Para adicioná-los, faça login de novo e toque em Select all na página do Google.</string>
     <string name="phoneHideKeyboard">Ocultar teclado</string>
+    <string name="phoneHomeUpdateAvailable">A versão %1$s está disponível.</string>
+    <string name="phoneHomeUpdateCheck">Verificar atualizações</string>
+    <string name="phoneHomeUpdateChecked">Verificado há %1$s.</string>
+    <string name="phoneHomeUpdateCheckedNow">Verificado agora mesmo.</string>
+    <string name="phoneHomeUpdateChecking">Verificando…</string>
+    <string name="phoneHomeUpdateStillAvailable">A versão %1$s continua disponível.</string>
     <string name="phoneIdentityNotKept">Não foi possível ler nem guardar a identidade deste celular. Desbloqueie o celular e tente de novo.</string>
     <string name="phoneIdentityUnreadable">Não foi possível ler a identidade deste celular.</string>
     <string name="phoneJoinAddressLine">Um computador com a Sessão Remota ativada, como kun@studio.</string>

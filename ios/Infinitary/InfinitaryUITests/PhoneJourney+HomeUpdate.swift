@@ -1,0 +1,98 @@
+import XCTest
+
+/// The talk-drafts part's steps on the first mate's computer's update (scripts/phone-test-plan.ts).
+extension PhoneJourney {
+    /// INF-14651's plan, part 2 (docs/ios.md, "Updating the computer"): the line under the message box and the
+    /// computer's row say "Version … is available. Checked 3h ago.", Check for updates sits beside Update and asks the
+    /// computer, a failed check keeps the known update, and Update confirms with counts in the open and the names in a
+    /// closed list (the captain: "this gigantic text blob is bad UX that needs improvement"), with 0, 1, 3 and 25 running tasks.
+    func homeUpdateChecks() async throws {
+        let available = "Version 0.7.2-alpha.590 is available. Checked 3h ago."
+        _ = try await home("home-update", body: homeUpdateFixture(tasks: 1, checkedAgo: 3 * 3600))
+        let line = app.staticTexts["home-update-line"]
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "label == %@", available), object: line, timeout: 20),
+                       .completed, app.debugDescription)
+        XCTAssertFalse(app.buttons["home-update-check"].exists, "Check for updates stays on the computer's row")
+        picture("home-update-line")
+        for count in [0, 1, 3, 25] {
+            _ = try await home("home-update", body: homeUpdateFixture(tasks: count, checkedAgo: 3 * 3600))
+            let update = app.buttons["home-update"]
+            XCTAssertTrue(update.waitForPresence(timeout: 20), app.debugDescription)
+            waitForSteadyTarget(update)
+            tapOnPhone(update, repeatDiscarded: false)
+            let confirm = app.buttons["home-update-confirm"].firstMatch
+            XCTAssertTrue(confirm.waitForPresence(timeout: 10), app.debugDescription)
+            XCTAssertEqual(app.staticTexts["home-update-confirm-title"].label, "Update Test Mac mini to 0.7.2-alpha.590?")
+            let lines = app.descendants(matching: .any).matching(identifier: "home-update-stops-line").allElementsBoundByIndex.map(\.label)
+            XCTAssertEqual(lines.first.map { $0.replacingOccurrences(of: "•, ", with: "").replacingOccurrences(of: "• ", with: "") },
+                           count == 0 ? "No crewmate is running work there now."
+                               : count == 1 ? "1 running task finishes what it is running, for up to 2 minutes, then carries on after the restart."
+                               : "\(count) running tasks finish what they are running, for up to 2 minutes, then carry on after the restart.",
+                           lines.joined(separator: " | "))
+            XCTAssertTrue(lines.contains { $0.hasSuffix("MacBook Pro and Studio PC follow by themselves after.") }, lines.joined(separator: " | "))
+            XCTAssertEqual(lines.count, count == 0 ? 3 : 4, lines.joined(separator: " | "))
+            XCTAssertEqual(app.buttons["home-update-stops-toggle"].exists, count > 0, app.debugDescription)
+            picture("home-update-confirm-\(count)")
+            if count == 25 {
+                tapOnPhone(app.buttons["home-update-stops-toggle"], repeatDiscarded: false)
+                let list = app.descendants(matching: .any)["home-update-stops-list"]
+                XCTAssertTrue(list.waitForPresence(timeout: 10), app.debugDescription)
+                XCTAssertLessThanOrEqual(list.frame.height, 201, "The names scroll inside a box of capped height")
+                XCTAssertTrue(confirm.isHittable, "The buttons stay right under the list")
+                picture("home-update-confirm-25-open")
+            }
+            let notNow = app.buttons["home-update-not-now"]
+            tapOnPhone(notNow, repeatDiscarded: false)
+            XCTAssertTrue(confirm.waitForAbsence(timeout: 10), app.debugDescription)
+        }
+        // The last round's answer stays: the phone read it as Update asked, so the check below gets no newer one.
+        computerDetails(repeatDiscarded: false)
+        let status = app.staticTexts["home-update-status"]
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "label == %@", available), object: status, timeout: 20),
+                       .completed, app.debugDescription)
+        for _ in 0..<6 where !status.isHittable { app.swipeUp() }
+        let check = app.buttons["home-update-check"]
+        XCTAssertTrue(check.waitForPresence(timeout: 10), app.debugDescription)
+        XCTAssertEqual(check.label, "Check for updates")
+        picture("home-update-row")
+        tapOnPhone(check, repeatDiscarded: false)
+        // The test home answers a check with the update it holds, so no newer answer came: the check failed.
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "label == %@",
+                                                         "Updates could not be checked on Test Mac mini. Version 0.7.2-alpha.590 is still available."),
+                                             object: status, timeout: 20), .completed, app.debugDescription)
+        let asked = try await home("home-update-state", method: "GET")
+        XCTAssertTrue((asked["asks"] as? [String] ?? []).contains("inf:home-update:check"), "\(asked)")
+        picture("home-update-check-failed")
+        closeComputerDetails(repeatDiscarded: false)
+    }
+
+    /// The computer's answer as src/shared/homeUpdate.ts shapes it: a newer version offered, `tasks` running tasks whose
+    /// work finishes first, seven background jobs of two of them, and two computers that follow by themselves.
+    func homeUpdateFixture(tasks count: Int, checkedAgo seconds: Double) -> String {
+        let tasks = Array(Self.runningTasks.prefix(count))
+        let jobsBy: [[String: Any]] = count == 0 ? [] : [["task": tasks[0], "jobs": 4]] + (count > 1 ? [["task": tasks[1], "jobs": 3]] : [])
+        let update: [String: Any] = [
+            "version": "0.7.2-alpha.585", "channel": "alpha", "offered": "0.7.2-alpha.590", "step": "offered",
+            "waitingFor": [], "problem": NSNull(),
+            "stops": ["tasks": tasks, "jobs": jobsBy.reduce(0) { $0 + ($1["jobs"] as? Int ?? 0) }, "jobsBy": jobsBy],
+            "checkedAt": ((Date().timeIntervalSince1970 - seconds) * 1000).rounded(),
+            "followers": [
+                ["id": "device-macbook", "name": "MacBook Pro", "step": "same"],
+                ["id": "device-studio", "name": "Studio PC", "step": "away"],
+            ],
+        ]
+        let data = try! JSONSerialization.data(withJSONObject: update)
+        return String(decoding: data, as: UTF8.self)
+    }
+
+    /// Running tasks' titles as a busy first mate's computer lists them: two long ones, then short ones, since the test
+    /// home takes a control request of at most 1024 bytes (tests/helpers/phoneControlBody.ts) and 25 titles must fit.
+    static let runningTasks = [
+        "Add in-app reporting for generated content on phones",
+        "Repo rule: a private benchmark sitting on the builds, all tests",
+        "Fix the footer", "Plan the release", "Tidy the docs", "Sort the inbox", "Fix sign-in", "Trim the logs",
+        "Name the batch", "Read the board", "Check the PC", "Move the card", "Test the phone", "Draw the chart",
+        "Fix the menu", "Keep the draft", "Pick a theme", "Fix the badge", "Load the feed", "Wire the alert",
+        "Bump the deps", "Fix the caret", "Seal the push", "Ship alpha 590", "Add a tab",
+    ]
+}

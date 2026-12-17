@@ -3258,6 +3258,12 @@
 "phoneGoogleSignedInAs" = "Connecté en tant que %1$@ sur %2$@.";
 "phoneGoogleWithoutDriveDetail" = "Votre connexion Google sur %1$@ laisse de côté Drive, Docs et Sheets. Gmail et Agenda continuent de fonctionner. Pour les ajouter, reconnectez-vous et appuyez sur Select all sur la page de Google.";
 "phoneHideKeyboard" = "Masquer le clavier";
+"phoneHomeUpdateAvailable" = "La version %1$@ est disponible.";
+"phoneHomeUpdateCheck" = "Rechercher les mises à jour";
+"phoneHomeUpdateChecked" = "Vérifié il y a %1$@.";
+"phoneHomeUpdateCheckedNow" = "Vérifié à l’instant.";
+"phoneHomeUpdateChecking" = "Vérification…";
+"phoneHomeUpdateStillAvailable" = "La version %1$@ est toujours disponible.";
 "phoneIdentityNotKept" = "Impossible de lire ou de conserver l’identité de ce téléphone. Déverrouillez votre téléphone et réessayez.";
 "phoneIdentityUnreadable" = "Impossible de lire l’identité de ce téléphone.";
 "phoneJoinAddressLine" = "Un ordinateur où Session à distance est activée, comme kun@studio.";

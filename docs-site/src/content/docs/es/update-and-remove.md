@@ -15,7 +15,7 @@ source:
   "#stable-or-alpha":
     "0f0cd436ad84740e"
   "#your-other-computers-and-your-phone":
-    "ae414cd61de183b3"
+    "e3ab4e6eccfaba41"
   "#remove-infinitary":
     "6659f0c5d2ba7679"
   "#what-deletes-your-saved-work":
@@ -136,7 +136,7 @@ Mientras se guarda ese trabajo, **Actualizar más tarde** deja la actualización
 Debajo, una fila por cada una de tus otras computadoras muestra su versión y cuánto ha avanzado en seguirla; la computadora en la que estás lleva la etiqueta **Esta computadora**, y una computadora que necesita que estés ahí ofrece **Abrir Dispositivos**.
 En la computadora en la que estás, **Canal de actualizaciones** fija el canal de la computadora donde vive tu primer oficial, que todas las demás computadoras siguen.
 La computadora en la que estás nunca ofrece ni instala una versión más nueva que la de la computadora donde vive tu primer oficial.
-Tu teléfono también puede iniciar esa actualización, después de preguntarte primero.
+Tu teléfono también puede buscar esa actualización e iniciarla, después de preguntarte primero.
 Consulta [Tus otras computadoras](/es/your-other-computers/) y [iPhone y iPad](/es/iphone-and-ipad/).
 
 ## Quitar Infinitary {#remove-infinitary}

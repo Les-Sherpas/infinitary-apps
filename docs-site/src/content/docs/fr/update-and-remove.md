@@ -15,7 +15,7 @@ source:
   "#stable-or-alpha":
     "0f0cd436ad84740e"
   "#your-other-computers-and-your-phone":
-    "ae414cd61de183b3"
+    "e3ab4e6eccfaba41"
   "#remove-infinitary":
     "6659f0c5d2ba7679"
   "#what-deletes-your-saved-work":
@@ -136,7 +136,7 @@ Pendant que ce travail s’enregistre, **Mettre à jour plus tard** laisse la mi
 En dessous, une ligne pour chacun de vos autres ordinateurs montre sa version et où il en est pour la suivre ; l’ordinateur devant lequel vous êtes est marqué **Cet ordinateur**, et un ordinateur qui a besoin de vous sur place propose **Ouvrir Appareils**.
 Sur l’ordinateur devant lequel vous êtes, **Canal de mise à jour** règle le canal de l’ordinateur où vit votre second, que suit chaque autre ordinateur.
 L’ordinateur devant lequel vous êtes ne propose ni n’installe jamais une version plus récente que celle de l’ordinateur où vit votre second.
-Votre téléphone peut aussi lancer cette mise à jour, après vous avoir demandé d’abord.
+Votre téléphone peut aussi rechercher cette mise à jour et la lancer, après vous avoir demandé d’abord.
 Voir [Vos autres ordinateurs](/fr/your-other-computers/) et [iPhone et iPad](/fr/iphone-and-ipad/).
 
 ## Supprimer Infinitary {#remove-infinitary}

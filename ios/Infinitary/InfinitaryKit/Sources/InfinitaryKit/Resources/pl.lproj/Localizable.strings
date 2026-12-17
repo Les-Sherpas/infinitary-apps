@@ -3258,6 +3258,12 @@
 "phoneGoogleSignedInAs" = "Zalogowano jako %1$@ na komputerze %2$@.";
 "phoneGoogleWithoutDriveDetail" = "Twoje logowanie Google na komputerze %1$@ nie obejmuje Dysku, Dokumentów ani Arkuszy. Gmail i Kalendarz działają dalej. Aby je dodać, zaloguj się ponownie i na stronie Google naciśnij „Zaznacz wszystko”.";
 "phoneHideKeyboard" = "Ukryj klawiaturę";
+"phoneHomeUpdateAvailable" = "Dostępna jest wersja %1$@.";
+"phoneHomeUpdateCheck" = "Sprawdź aktualizacje";
+"phoneHomeUpdateChecked" = "Sprawdzono %1$@ temu.";
+"phoneHomeUpdateCheckedNow" = "Sprawdzono przed chwilą.";
+"phoneHomeUpdateChecking" = "Sprawdzanie…";
+"phoneHomeUpdateStillAvailable" = "Wersja %1$@ jest nadal dostępna.";
 "phoneIdentityNotKept" = "Nie udało się odczytać ani zachować tożsamości tego telefonu. Odblokuj telefon i spróbuj ponownie.";
 "phoneIdentityUnreadable" = "Nie udało się odczytać tożsamości tego telefonu.";
 "phoneJoinAddressLine" = "Komputer z włączonym „Zdalnym logowaniem”, w postaci kun@studio.";

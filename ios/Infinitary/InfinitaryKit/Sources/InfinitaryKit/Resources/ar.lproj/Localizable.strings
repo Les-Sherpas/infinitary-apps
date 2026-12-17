@@ -3258,6 +3258,12 @@
 "phoneGoogleSignedInAs" = "تم تسجيل الدخول باسم %1$@ على %2$@.";
 "phoneGoogleWithoutDriveDetail" = "لا يشمل تسجيل دخولك إلى Google على %1$@ كلًّا من Drive والمستندات وجداول البيانات. يواصل Gmail والتقويم العمل. لإضافتها، سجّل الدخول مجددًا واضغط Select all في صفحة Google.";
 "phoneHideKeyboard" = "إخفاء لوحة المفاتيح";
+"phoneHomeUpdateAvailable" = "الإصدار %1$@ متاح.";
+"phoneHomeUpdateCheck" = "التحقق من وجود تحديثات";
+"phoneHomeUpdateChecked" = "تم التحقق قبل %1$@.";
+"phoneHomeUpdateCheckedNow" = "تم التحقق الآن.";
+"phoneHomeUpdateChecking" = "جارٍ التحقق…";
+"phoneHomeUpdateStillAvailable" = "لا يزال الإصدار %1$@ متاحًا.";
 "phoneIdentityNotKept" = "تعذّرت قراءة هوية هذا الهاتف أو حفظها. افتح قفل هاتفك وحاول مجددًا.";
 "phoneIdentityUnreadable" = "تعذّرت قراءة هوية هذا الهاتف.";
 "phoneJoinAddressLine" = "حاسوب فُعّل فيه تسجيل الدخول عن بُعد، مثل kun@studio.";

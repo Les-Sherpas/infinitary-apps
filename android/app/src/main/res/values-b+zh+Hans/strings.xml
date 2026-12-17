@@ -3636,6 +3636,12 @@
     <string name="phoneGoogleSignedInAs">已在 %2$s 上以 %1$s 登录。</string>
     <string name="phoneGoogleWithoutDriveDetail">你在 %1$s 上的 Google 登录未包含云端硬盘、文档和表格。Gmail 和日历照常可用。要添加它们，请重新登录，并在 Google 的页面上按 Select all。</string>
     <string name="phoneHideKeyboard">隐藏键盘</string>
+    <string name="phoneHomeUpdateAvailable">版本 %1$s 可用。</string>
+    <string name="phoneHomeUpdateCheck">检查更新</string>
+    <string name="phoneHomeUpdateChecked">%1$s前已检查。</string>
+    <string name="phoneHomeUpdateCheckedNow">刚刚已检查。</string>
+    <string name="phoneHomeUpdateChecking">正在检查…</string>
+    <string name="phoneHomeUpdateStillAvailable">版本 %1$s 仍然可用。</string>
     <string name="phoneIdentityNotKept">无法读取或保存这台手机的身份信息。请解锁手机后再试一次。</string>
     <string name="phoneIdentityUnreadable">无法读取这台手机的身份信息。</string>
     <string name="phoneJoinAddressLine">一台开启了“远程登录”的电脑，例如 kun@studio。</string>

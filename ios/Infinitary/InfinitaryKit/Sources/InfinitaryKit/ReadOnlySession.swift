@@ -217,6 +217,12 @@ import Observation
     /// implied by the major that folded it in; `homeUpdate` is its last answer (docs/ios.md, "Updating the computer").
     public private(set) var homeUpdates = false
     public private(set) var homeUpdate: PhoneHomeUpdate?
+    /// INF-14651's plan, part 2: the computer answers Check for updates (`home-update-check`), which reads its release
+    /// source now; `homeUpdateChecking` while a pressed check reads there, and `homeUpdateCheckFailed` once one did not
+    /// reach that source, until an answer from it comes, keeping the version known before.
+    public private(set) var homeUpdateChecks = false
+    public private(set) var homeUpdateChecking = false
+    public private(set) var homeUpdateCheckFailed = false
     /// INF-6888's part 3: the person's own color themes as the computer last worked them out, read from a computer whose
     /// welcome lists `own-themes-worked` and again whenever its look changes; a computer without it leaves the list
     /// this phone last read from it (`PhoneOwnThemes`), which the app's appearance keeps.
@@ -232,7 +238,8 @@ import Observation
         if homeNotBack { return PhoneMessages.viewHomeUpdateNotBack(name: mac.name) }
         if homeRestartingSince != nil { return PhoneMessages.viewHomeUpdateRestarting(name: mac.name) }
         guard homeUpdates, contact == "in-reach" else { return nil }
-        return homeUpdate?.line(name: mac.name)
+        return homeUpdate?.line(name: mac.name, checks: homeUpdateChecks, now: Date().timeIntervalSince1970 * 1000,
+                                checkFailed: homeUpdateCheckFailed)
     }
     /// The phone reads the update again every few seconds only while it moves on by itself, or while the versions
     /// differ, when bringing the computer up to date is the way back to changes.
@@ -444,7 +451,25 @@ import Observation
 
     public func readHomeUpdate() async throws {
         guard homeUpdates else { return }
-        homeUpdate = try await request(.homeUpdate, as: PhoneHomeUpdate.self)
+        keepHomeUpdate(try await request(.homeUpdate, as: PhoneHomeUpdate.self))
+    }
+
+    /// Keeps an answer; one whose release source answered since ends what a failed check said.
+    private func keepHomeUpdate(_ next: PhoneHomeUpdate) {
+        if PhoneHomeUpdate.answered(next, since: homeUpdate?.checkedAt) { homeUpdateCheckFailed = false }
+        homeUpdate = next
+    }
+
+    /// Check for updates: the computer reads its release source now. A check whose answer is no newer than the one
+    /// before, or that is not answered, failed, and the version known before stays offered.
+    public func checkHomeUpdate() async {
+        guard homeUpdateChecks, !homeUpdateChecking else { return }
+        let before = homeUpdate?.checkedAt
+        homeUpdateChecking = true
+        homeUpdateCheckFailed = false
+        if let answer = try? await request(.homeUpdateCheck, as: PhoneHomeUpdate.self) { homeUpdate = answer }
+        homeUpdateChecking = false
+        homeUpdateCheckFailed = !PhoneHomeUpdate.answered(homeUpdate, since: before)
     }
 
     /// Update: the computer saves its crew's work and installs the offered version, as its own Version row does.
@@ -1340,6 +1365,8 @@ import Observation
             if catchUp == "reload" { resyncOnReach = true }
             homeUpdates = PhoneHomeUpdate.supported(homeVersion: frame["protocolVersion"] as? String,
                                                     changes: homeChanges)
+            homeUpdateChecks = homeUpdates && PhoneHomeUpdate.checks(homeVersion: frame["protocolVersion"] as? String,
+                                                                     changes: homeChanges)
             if !homeUpdates { homeUpdate = nil }
             homeHearsWhileReading = folded
                 || homeChanges.contains(PhoneContract.messagesWhileReading)

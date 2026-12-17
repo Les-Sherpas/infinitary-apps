@@ -3258,6 +3258,12 @@
 "phoneGoogleSignedInAs" = "Signed in as %1$@ on %2$@.";
 "phoneGoogleWithoutDriveDetail" = "Your Google sign-in on %1$@ leaves out Drive, Docs and Sheets. Gmail and Calendar keep working. To add them, sign in again and press Select all on Google's page.";
 "phoneHideKeyboard" = "Hide keyboard";
+"phoneHomeUpdateAvailable" = "Version %1$@ is available.";
+"phoneHomeUpdateCheck" = "Check for updates";
+"phoneHomeUpdateChecked" = "Checked %1$@ ago.";
+"phoneHomeUpdateCheckedNow" = "Checked just now.";
+"phoneHomeUpdateChecking" = "Checking…";
+"phoneHomeUpdateStillAvailable" = "Version %1$@ is still available.";
 "phoneIdentityNotKept" = "Could not read or keep this phone’s identity. Unlock your phone and try again.";
 "phoneIdentityUnreadable" = "Could not read this phone’s identity.";
 "phoneJoinAddressLine" = "A computer with Remote Login on, as kun@studio.";
