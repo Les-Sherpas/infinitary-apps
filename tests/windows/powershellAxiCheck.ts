@@ -2,7 +2,7 @@ import { type ChildProcess, spawn } from "node:child_process";
 import { once } from "node:events";
 import { existsSync, writeFileSync } from "node:fs";
 import { createServer as createHttpsServer } from "node:https";
-import type { AddressInfo } from "node:net";
+import { type AddressInfo, createServer as createNetServer, type Socket } from "node:net";
 import { join } from "node:path";
 import type { ResourceObservation } from "@shared/resources";
 import { AxiChannel } from "../../src/core/axi/channel";
@@ -12,9 +12,10 @@ import { createKeyIdentity } from "../../src/core/devices/identity";
 import type { CoreDispatch } from "../../src/core/dispatcher";
 import { hostEnv, withTaskShell } from "../../src/core/hostEnv";
 import { LoadLine } from "../../src/core/placed/loadLine";
-import { readProcesses } from "../../src/core/placed/processResources";
+import { type CallerReading, loopbackCaller } from "../../src/core/placed/loopbackCaller";
+import { descendsFrom, readProcesses } from "../../src/core/placed/processResources";
 import { ShellGroups } from "../../src/core/placed/shellGroups";
-import { windowsJobs } from "../../src/core/placed/windowsProcesses";
+import { readWindowsLoopbackOwners, windowsJobs } from "../../src/core/placed/windowsProcesses";
 import { forkChildProcess } from "../../src/core/sql/forkChildProcess";
 import { bundleAxiProcess } from "../helpers/axiProcessBundle";
 import { scratchDir } from "../helpers/scratchDirs";
@@ -34,7 +35,13 @@ export type PowerShellAxiReport = {
     askAheadRows: unknown;
     malformedJsonStatus: number;
     chainedMetaStatus: number;
-    heavyRun: { pid: number; exitCode: number | null; loadGroup: number; crewShellJobs: number[] };
+    heavyRun: {
+      pid: number;
+      exitCode: number | null;
+      loadGroup: number;
+      crewShellJobs: number[];
+      caller: HeavyRunCaller;
+    };
     cancelledRun: { listing: string; cancel: string; exitCode: number | null; ended: string };
   }>;
 };
@@ -69,6 +76,42 @@ const ADMIT_READING: ResourceObservation = {
     fileBackedBytes: 6_852_624 * 1024,
   },
 };
+
+/**
+ * What the loopback caller check reads of a running heavy run's payload:
+ * the programs holding the connection's client end, the answer with the
+ * command door's own inputs, and the answer with no app above any program,
+ * beside the two facts that cannot make it the crew's on their own here:
+ * whether its own job is a crewmate shell's, and whether this process,
+ * standing in for the app, is above it.
+ */
+type HeavyRunCaller = {
+  owners: number[] | null;
+  asTheDoorAsks: CallerReading;
+  descentRuledOut: CallerReading;
+  ownGroupIsCrewShell: boolean;
+  descendsFromApp: boolean | undefined;
+};
+
+/** A loopback server for one connection, and that connection once a program makes it. */
+async function acceptOne(): Promise<{ port: number; socket: Promise<Socket>; close: () => void }> {
+  let accepted: (socket: Socket) => void = () => {};
+  const socket = new Promise<Socket>((resolve) => {
+    accepted = resolve;
+  });
+  const server = createNetServer((connection) => {
+    // The payload's exit resets its connection; that is not a failure.
+    connection.on("error", () => {});
+    accepted(connection);
+  });
+  server.listen(0, "127.0.0.1");
+  await once(server, "listening");
+  return {
+    port: (server.address() as AddressInfo).port,
+    socket,
+    close: () => server.close(),
+  };
+}
 
 type PsResult = { status: number | null; stdout: string; stderr: string };
 
@@ -225,6 +268,64 @@ async function cancelOwnRun(
     child.stdin?.end("finish\n");
     await ended;
   }
+}
+
+/** Whether the app's job led by `leader` is the one a crewmate shell claimed, born when the claim says. */
+function claimedShellJob(leader: number, shellGroups: ShellGroups): boolean {
+  const claimed = shellGroups.of(leader)?.started;
+  return claimed !== undefined && claimed === windowsJobs.started(leader);
+}
+
+/**
+ * Reads a running heavy run's payload (`pid`, in the run's own job
+ * `loadGroup`) through the loopback caller check while it holds a connection
+ * to this process, and fails unless it reads as the crew's: with the command
+ * door's own inputs, and with no app above any program, which leaves only the
+ * crewmate shell's job around the run's own to answer.
+ */
+async function heavyRunCaller(
+  shell: string,
+  pid: number,
+  loadGroup: number,
+  connection: Promise<Socket>,
+  shellGroups: ShellGroups,
+): Promise<HeavyRunCaller> {
+  let timer: NodeJS.Timeout | undefined;
+  const socket = await Promise.race([
+    connection,
+    new Promise<never>((_, reject) => {
+      timer = setTimeout(
+        () => reject(new Error(`${shell} payload ${pid} never connected`)),
+        30_000,
+      );
+    }),
+  ]).finally(() => clearTimeout(timer));
+  const ends = { clientPort: socket.remotePort ?? 0, serverPort: socket.localPort ?? 0 };
+  const shells = (group: number) => shellGroups.of(group);
+  const byPid = new Map(((await readProcesses()) ?? []).map((row) => [row.pid, row]));
+  const caller: HeavyRunCaller = {
+    owners: readWindowsLoopbackOwners(ends),
+    // This process started PowerShell, as the app starts a crewmate's shell.
+    asTheDoorAsks: await loopbackCaller(ends, { shells }),
+    // System (4) is above no program a shell starts.
+    descentRuledOut: await loopbackCaller(ends, { appPid: 4, shells }),
+    // A shell claim outlives its shell while the task is open, and Windows soon gives its
+    // number to another program, so only the birth tells the run's job from a claimed shell's.
+    ownGroupIsCrewShell: claimedShellJob(loadGroup, shellGroups),
+    descendsFromApp: descendsFrom(pid, process.pid, byPid),
+  };
+  const crew = JSON.stringify({ status: "checked", crew: true });
+  if (
+    JSON.stringify(caller.owners) !== JSON.stringify([pid]) ||
+    // Its own job must be the run's, or this would not read through the shell's job around it.
+    caller.ownGroupIsCrewShell ||
+    JSON.stringify(caller.asTheDoorAsks) !== crew ||
+    JSON.stringify(caller.descentRuledOut) !== crew
+  )
+    throw new Error(
+      `${shell} heavy run payload did not read as the crew's from its run's own job: ${JSON.stringify({ pid, loadGroup, ...caller })}`,
+    );
+  return caller;
 }
 
 /**
@@ -557,11 +658,13 @@ export async function verifyPowerShellTaskCommands(options: {
       }
 
       // 4. Heavy run via infinitary-load-axi lands in its claimed crew-shell
-      // Windows job and its nested load job, then releases cleanly on exit.
+      // Windows job and its nested load job, reads as the crew's to the
+      // loopback caller check while it runs, then releases cleanly on exit.
+      const listener = await acceptOne();
       const payload = join(dir, `payload-${ps.name.replace(/\W+/g, "")}.js`);
       writeFileSync(
         payload,
-        `process.stdout.write(String(process.pid)+'\\n');process.stdin.resume();process.stdin.on('data',d=>{if(String(d).includes('finish'))process.exit(7)});`,
+        `const s=require('node:net').connect(${listener.port},'127.0.0.1',()=>process.stdout.write(String(process.pid)+'\\n'));s.on('error',()=>{});process.stdin.resume();process.stdin.on('data',d=>{if(String(d).includes('finish'))process.exit(7)});`,
       );
       const child = spawn(
         ps.exe,
@@ -607,7 +710,9 @@ export async function verifyPowerShellTaskCommands(options: {
         const crewShellJobs = [...(members?.entries() ?? [])]
           .filter(
             ([jobLeader, pids]) =>
-              pids.includes(pid) && shellGroups.of(jobLeader)?.owner === "ps-task",
+              pids.includes(pid) &&
+              shellGroups.of(jobLeader)?.owner === "ps-task" &&
+              claimedShellJob(jobLeader, shellGroups),
           )
           .map(([jobLeader]) => jobLeader);
         if (crewShellJobs.length === 0) {
@@ -625,6 +730,7 @@ export async function verifyPowerShellTaskCommands(options: {
             `${ps.name} payload ${pid} is not inside any claimed crew-shell job (self=${process.pid}, chain=${chain.join("->")}, members=${JSON.stringify([...(members?.entries() ?? [])])})`,
           );
         }
+        const caller = await heavyRunCaller(ps.name, pid, loadGroup, listener.socket, shellGroups);
         child.stdin?.end("finish\n");
         const exitCode = await ended;
         if (exitCode !== 7) {
@@ -649,12 +755,13 @@ export async function verifyPowerShellTaskCommands(options: {
           askAheadRows: receivedAskAhead[0],
           malformedJsonStatus: badJson.status,
           chainedMetaStatus: chained.status,
-          heavyRun: { pid, exitCode, loadGroup, crewShellJobs },
+          heavyRun: { pid, exitCode, loadGroup, crewShellJobs, caller },
           cancelledRun,
         });
       } finally {
         child.stdin?.end("finish\n");
         await ended;
+        listener.close();
       }
     }
     return report;
