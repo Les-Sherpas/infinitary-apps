@@ -121,6 +121,7 @@ const COMMANDS: Record<string, AxiCommand<SecretsConnection>> = {
     description:
       "Check one exact program operation before asking: the same checks inject makes. Asks no one, records nothing and runs nothing.",
     flags: { "--env": "value" },
+    parse: { programAfterDash: true },
     run: async (args, connection) => {
       let env: unknown;
       try {
@@ -138,6 +139,7 @@ const COMMANDS: Record<string, AxiCommand<SecretsConnection>> = {
     description:
       "Request one exact program operation. Values go only to the approved recipient, not this shell. Approval is separate.",
     flags: { "--env": "value", "--reason": "value", "--id": "value" },
+    parse: { programAfterDash: true },
     run: async (args, connection) => {
       let env: unknown;
       try {

@@ -69,9 +69,27 @@ export const SECRETS_CHECK_WORDS = {
   /** Beside an inject that answered unavailable because no allow can be carried out here. */
   // i18n-exempt: served to the asking agent, which reads English
   cannotConfirm: `Nothing was asked: ${CANNOT_CONFIRM}, so this run cannot be allowed. ${REPORT_IT}`,
-  /** Beside an inject that answered unavailable: no card was raised. */
-  refused: `Nothing was asked: this request did not pass its checks. Run \`${SECRETS_COMMAND} check\` with the same --env and program to see which one, then inject again with a new --id.`,
+  /**
+   * Beside an inject that answered unavailable while the same run's check
+   * passes now: an earlier request spent its --id, or Secrets could not
+   * answer when it was asked.
+   */
+  // i18n-exempt: served to the asking agent, which reads English
+  passesNow:
+    "Nothing was asked: this request did not pass its checks when it was asked, but the same run passes them now. Inject it again with a new --id.",
 } as const;
+
+/**
+ * Beside an inject that answered unavailable, the check that failed as the
+ * same run's check names it (docs/secrets.md, "The crew's pre-check").
+ */
+export function refusedWords(problem: UseCheckProblem): string {
+  const words = SECRETS_CHECK_WORDS.problem[problem];
+  // These two already say nothing was asked, and a new --id changes neither.
+  if (problem === "unavailable" || problem === "confirmation") return words;
+  // i18n-exempt: served to the asking agent, which reads English
+  return `Nothing was asked: this request did not pass its checks. ${words} Then inject again with a new --id.`;
+}
 
 // i18n-exempt: served to the asking agent, which reads English
 const KEEP_FILES =

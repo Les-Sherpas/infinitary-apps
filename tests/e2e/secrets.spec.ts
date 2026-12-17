@@ -6,7 +6,11 @@ import { expect, test } from "@playwright/test";
 import { decode } from "@toon-format/toon";
 import { hostEnv } from "../../src/core/hostEnv";
 import { runWords } from "../../src/core/secrets/approvalCard";
-import { SECRETS_CHECK_WORDS, SECRETS_FILES_WORDS } from "../../src/core/secrets/commandWords";
+import {
+  refusedWords,
+  SECRETS_CHECK_WORDS,
+  SECRETS_FILES_WORDS,
+} from "../../src/core/secrets/commandWords";
 import { ProtectedSecrets } from "../../src/core/secrets/protected";
 import { SECRETS_COMMAND, type UseCheck, type UseReceipt } from "../../src/core/secrets/requests";
 import * as m from "../../src/shared/i18n/messages.generated";
@@ -124,7 +128,8 @@ test("secure entry and an exact command meet at the app's trusted approval", asy
     ]);
     expect(refused).toMatchObject({
       receipt: { state: "unavailable" },
-      help: SECRETS_CHECK_WORDS.refused,
+      check: { problem: "program" },
+      help: refusedWords("program"),
     });
     // The check names the program by its real path: on Linux /bin/sh is a link to dash.
     const shPath = realpathSync("/bin/sh");

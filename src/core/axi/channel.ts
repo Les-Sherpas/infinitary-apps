@@ -42,6 +42,7 @@ import type { SecretBringRequest } from "../secrets/bring";
 import {
   checkWords,
   receiptWords,
+  refusedWords,
   SECRET_ASK_WORDS,
   SECRET_BRING_WORDS,
   SECRETS_CHECK_WORDS,
@@ -1256,15 +1257,16 @@ export class AxiChannel {
             ...(cwd ? { cwd } : {}),
           });
           if (receipt.state !== "unavailable") return receiptAnswer(receipt);
-          // A request that failed a check raised no card; the pre-check names
-          // which, unless no allow could be carried out where Secrets is kept.
-          return {
-            receipt,
-            help:
-              receipt.reason === "confirmation"
-                ? SECRETS_CHECK_WORDS.cannotConfirm
-                : SECRETS_CHECK_WORDS.refused,
-          };
+          if (receipt.reason === "confirmation")
+            return { receipt, help: SECRETS_CHECK_WORDS.cannotConfirm };
+          // A request that failed a check raised no card. The same run's check,
+          // from the same folder, names which one, so the asker is not sent to
+          // guess at check's arguments (#791).
+          const { argv, env } = message.input as Injection;
+          const check = await secrets.check({ argv, env, ...(cwd ? { cwd } : {}) });
+          return "problem" in check
+            ? { receipt, check, help: refusedWords(check.problem) }
+            : { receipt, help: SECRETS_CHECK_WORDS.passesNow };
         }
         case "secrets.bring": {
           if (!secrets.bring) return { unavailable: true, help: SECRET_BRING_WORDS.notHere };

@@ -186,21 +186,129 @@ describe("the Secrets command's disposable operation proof", () => {
     expect((await run(["check", "--env", '{"NODE_OPTIONS":"s1"}', "--", "/bin/sh"])).exitCode).toBe(
       2,
     );
-    const refused = await run([
+    // #791: an inject that failed its checks names the failed one itself, by
+    // the same run's check, instead of sending the crew to run check.
+    const inject = (id: string, program: string) =>
+      run([
+        "inject",
+        "--env",
+        '{"SERVICE_TOKEN":"s1"}',
+        "--reason",
+        "Check staging",
+        "--id",
+        id,
+        "--",
+        program,
+      ]);
+    const refused = await inject("staging-1", "./missing.sh");
+    expect(refused.exitCode).toBe(0);
+    expect(decode(refused.stdout)).toEqual({
+      receipt: { request: expect.any(String), state: "unavailable" },
+      check: { problem: "program" },
+      help: `Nothing was asked: this request did not pass its checks. ${SECRETS_CHECK_WORDS.problem.program} Then inject again with a new --id.`,
+    });
+    // This owner's prepare refuses every request naming nothing, so a run that
+    // passes its check now still answered unavailable when it was asked.
+    expect(decode((await inject("staging-2", "/bin/sh")).stdout)).toEqual({
+      receipt: { request: expect.any(String), state: "unavailable" },
+      help: SECRETS_CHECK_WORDS.passesNow,
+    });
+    expect(checked.slice(2)).toEqual([
+      { env: { SERVICE_TOKEN: "s1" }, argv: ["./missing.sh"], cwd: process.cwd() },
+      { env: { SERVICE_TOKEN: "s1" }, argv: ["/bin/sh"], cwd: process.cwd() },
+    ]);
+  });
+
+  // Intent: outside report #791: a multi-word --reason that lost its quotes, in
+  // Git Bash or through Windows PowerShell 5.1's .cmd launcher, left a word as
+  // the program and inject answered a bare unavailable. Words before --, and a
+  // missing --, refuse naming the first stray word, and nothing reaches Secrets.
+  it("refuses a word before -- or a missing --, naming it, before Secrets hears anything", async () => {
+    const channel = await openChannel();
+    const reached: string[][] = [];
+    const owner = new SecretRequests({
+      list: async () => [{ ref: "s1", label: "Disposable staging", version: "1" }],
+      authenticate: async () => false,
+      check: async (input) => {
+        reached.push(input.argv);
+        return { decision: "ask", program: "/bin/sh", files: [], folder: input.cwd ?? "" };
+      },
+      prepare: async (input) => {
+        reached.push(input.argv);
+        return undefined;
+      },
+    });
+    const grant = channel.grant("stray-words", { secrets: owner });
+    const run = (args: string[]) => shell(grant, args, {}, SECRETS_COMMAND);
+    const env = '{"SERVICE_TOKEN":"s1"}';
+    const refusal = async (args: string[]) => {
+      const answer = await run(args);
+      expect(answer.exitCode).toBe(2);
+      return decode(answer.stdout) as { error: string; code: string; help: string[] };
+    };
+    const lostQuotes = await refusal([
       "inject",
       "--env",
-      '{"SERVICE_TOKEN":"s1"}',
+      env,
       "--reason",
-      "Check staging",
+      "Deploy",
+      "the",
+      "website",
       "--id",
-      "staging-1",
+      "deploy-2",
       "--",
-      "./missing.sh",
+      "/bin/sh",
+      "deploy.sh",
     ]);
-    expect(decode(refused.stdout)).toMatchObject({
-      receipt: { state: "unavailable" },
-      help: SECRETS_CHECK_WORDS.refused,
-    });
+    expect(lostQuotes.code).toBe("VALIDATION_ERROR");
+    expect(lostQuotes.error).toBe(
+      'Stray word before --: "the". Only flags and their values go before --.',
+    );
+    expect(lostQuotes.help[0]).toContain("'Deploy the website'");
+    // Windows PowerShell 5.1 hands 'Deploy "the website" now' to the .cmd
+    // launcher as two words (src/core/axi/windowsLauncher.integration.test.ts).
+    expect(
+      (
+        await refusal([
+          "inject",
+          "--env",
+          env,
+          "--reason",
+          "Deploy the",
+          "website now",
+          "--id",
+          "deploy-9",
+          "--",
+          "/bin/sh",
+          "deploy.sh",
+        ])
+      ).error,
+    ).toBe('Stray word before --: "website now". Only flags and their values go before --.');
+    expect(
+      (await refusal(["check", "--env", env, "the", "website", "--", "/bin/sh", "deploy.sh"]))
+        .error,
+    ).toBe('Stray word before --: "the". Only flags and their values go before --.');
+    const noDash = [
+      "--env",
+      env,
+      "--reason",
+      "Deploy the website",
+      "--id",
+      "deploy-4",
+      "/bin/sh",
+      "deploy.sh",
+    ];
+    expect((await refusal(["inject", ...noDash])).error).toBe(
+      'Missing -- before "/bin/sh": the program and its arguments go after --.',
+    );
+    expect((await refusal(["check", "--env", env, "/bin/sh", "deploy.sh"])).error).toBe(
+      'Missing -- before "/bin/sh": the program and its arguments go after --.',
+    );
+    expect((await refusal(["check", "--env", env, "--"])).error).toBe(
+      "No program: name the program and its arguments after --.",
+    );
+    expect(reached).toEqual([]);
+    expect(owner.receipts()).toEqual([]);
   });
 
   // Intent: INF-4239, direction A: a crewmate asks by name, place and reason,

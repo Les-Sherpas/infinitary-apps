@@ -48,6 +48,8 @@ A request may name a slash-rooted folder or a fully qualified Windows drive path
 `status <request>` reads a receipt and never executes again, or a bring's or an ask's state by the id it was made with; an id the task never used answers `unknown` with words saying so, never a bare `unavailable` (`SECRETS_STATUS_WORDS`, `commandWords.ts`).
 `cancel <request>` withdraws unused authority.
 `check --env '<references>' -- <program> [args...]` is the crew's pre-check (see "The crew's pre-check").
+Both take the program and its arguments only after `--`: a word before `--`, a missing `--` or no program refuses with exit 2 before anything reaches Secrets, naming the first stray word and saying to quote a value with spaces as one word (`programAfterDash`, `src/core/axi/cli.ts`).
+A multi-word `--reason` that lost its quotes, in Git Bash or through Windows PowerShell 5.1's `.cmd` launcher, which splits a value at a double quote inside it, would otherwise leave its second word as the program.
 Help and version use the ordinary runtime; unknown flags and unsupported commands refuse.
 `ask` asks the captain to keep a secret by name, place and reason ("Asking to keep a secret").
 There is no `get`, `approve`, raw-output mode or session-wide environment export.
@@ -62,7 +64,8 @@ It answers the first failed check as a typed `problem` (`secret`, `folder`, `var
 An unknown and a hidden secret answer alike, and an answer names no value.
 It journals, approves, keeps and runs nothing, and removes the private copies it made while checking.
 The channel adds the host's words for the answer (`SECRETS_CHECK_WORDS`, `commandWords.ts`): what failed and what to change, or whether asking raises a card, runs at once under a saved decision or the task's allowance, or is refused under a saved Never.
-An `inject` that failed its checks still raises no card and answers `unavailable`, now with words that say so and point to `check`; its intent stays spent, so the next request takes a new `--id`.
+An `inject` that failed its checks still raises no card and answers `unavailable`, and the channel then runs `check` on the same run from the same folder and answers the failed check beside the receipt: its typed `check` and the words for it (`refusedWords`, `commandWords.ts`), or, when the run passes its checks by then, words that say so (`SECRETS_CHECK_WORDS.passesNow`).
+Its intent stays spent, so the next request takes a new `--id`.
 The older `inf:secrets:rehearse` request evaluates the same way for Settings, which no longer calls it; it goes with the contract's next major.
 
 ## Native custody
