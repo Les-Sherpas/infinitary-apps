@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "connection-panel-tests-rescan",
+      "reason": "Two connection tests read the personal workspace again after saving a fixture panel instead of waiting for a folder event a busy Mac can lose; only the tests change."
+    }
+  ]
+}
