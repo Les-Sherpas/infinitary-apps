@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "android-session-dial-move-reach-split",
+      "reason": "The Android phone session's dial rounds and its side of a move's reach check, with the address Try it keeps, move to their own files, so nothing anyone sees changes."
+    }
+  ]
+}
