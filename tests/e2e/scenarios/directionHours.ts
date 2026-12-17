@@ -7,7 +7,7 @@ import type { Scenario } from "../mockProvider";
 export const DIRECTION_HOURS_MARKER = "runs only in its hours";
 
 /**
- * The computer question's signals (`cc17`, `src/core/placed/computerChoice.ts`),
+ * The computer question's signals (`cc18`, `src/core/placed/computerChoice.ts`),
  * asked in one call, answered as a decision model reading a direction that
  * allows the computers only at other hours would: each computer can run
  * the task, the directions say not now for each, the first direction

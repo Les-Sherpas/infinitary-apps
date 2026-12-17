@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "busy-pinned-computer-waits",
+      "kind": "fix",
+      "area": "devices",
+      "title": "Work you send to one computer waits for it when it is busy",
+      "body": "With a standing direction such as \"Run all billing work on the Studio iMac\", a new task for a project on Automatic often started on another computer whenever the Studio iMac was busy. It now waits for the Studio iMac. A direction that only prefers a computer, such as \"try the Studio iMac first\" or \"use whatever is free when it is busy\", still lets another computer take the task.",
+      "noPicture": "No view changes: the task shows the same wait it shows for any busy computer.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

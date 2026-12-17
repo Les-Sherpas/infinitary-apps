@@ -28,7 +28,7 @@
  * Jev is asked with no threshold, so each row keeps the option it leaned
  * to and its confidence, and the scorer applies the catalog's threshold.
  *
- * `--question cc13` scores the two questions and `--question cc17` the
+ * `--question cc13` scores the two questions and `--question cc18` the
  * signals; without it, the version the app asks this answerer
  * (`QUESTION_FOR`). Each version gets the facts the app sends it, and the
  * signals go in one call, as the app asks them. The signals read the
@@ -74,7 +74,7 @@ const USAGE = `Usage: score-computer-choice --cases <file> [options]
   --model <id>          the model answering (the fallback with --decision-model)
   --models <file>       a Pi models.json, for a provider other than Claude
   --decision-model jev  score Jev, reading TYPESAFE_API_KEY for this run only
-  --question <version>  cc13 (two questions) or cc17 (signals); default the app's
+  --question <version>  cc13 (two questions) or cc18 (signals); default the app's
   --concurrency <n>     questions asked at once (default 4)
   --out <file>          write the report as JSON
   --help`;
@@ -173,7 +173,7 @@ async function main(): Promise<number> {
     );
     return 2;
   }
-  if (args.question && args.question !== "cc13" && args.question !== "cc17") {
+  if (args.question && args.question !== "cc13" && args.question !== "cc18") {
     process.stderr.write(`Unknown question ${args.question}\n`);
     return 2;
   }
@@ -201,7 +201,7 @@ async function main(): Promise<number> {
       "/src/core/placed/computerChoice.ts",
     );
     const version: import("../src/core/placed/computerChoice.ts").QuestionVersion =
-      args.question === "cc13" || args.question === "cc17"
+      args.question === "cc13" || args.question === "cc18"
         ? args.question
         : nativeKey
           ? choice.QUESTION_FOR.native
