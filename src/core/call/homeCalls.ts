@@ -82,7 +82,10 @@ export function openHomeCalls(input: {
   const calls = new Calls({
     offered: callsOffered(input.build),
     voices: liveVoice,
-    firstMate: { converse: (turn) => input.firstMate().converse(turn) },
+    firstMate: {
+      converse: (turn) => input.firstMate().converse(turn),
+      spokenOnCall: (askIds) => input.firstMate().spokenOnCall(askIds),
+    },
     card: input.card,
     onEvent: input.onEvent,
     recordUsage: input.recordUsage,

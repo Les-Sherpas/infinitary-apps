@@ -170,6 +170,9 @@ It still passes the holds an ask passes, such as the card-question hold, and the
 - A request still open after `WORK_WAIT_MS` is answered with the slow result, which says the answer will come in the conversation, where the first mate's later reply lands.
 - A failed first mate turn answers every open request with the failed result.
 
+A reply handed to the live session is the answer to each spoken message it answered (`FirstmateAgent.spokenOnCall`, `docs/task-capture.md` "Answer delivery"), saved before the turn that wrote it is judged, so no output-only retry runs after words the person already heard.
+A reply that reaches no live session saves nothing, so its message keeps its retry and notice.
+
 `src/core/call/callBridge.test.ts` checks this over every order of two requests and their replies, failures and waits up to five events.
 
 ### Audio
