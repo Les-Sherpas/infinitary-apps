@@ -174,6 +174,17 @@ describe("ModelSlots.reconcile - first activation only", () => {
     expect(slots.view().models.some((row) => row.id === "claude-opus-5-5")).toBe(true);
   });
 
+  it("leaves Claude rows unplaced when an install that saw only Gemini is offered them", () => {
+    const { slots, setAccounts } = build([antigravity(ANTIGRAVITY_OFFERED)]);
+    slots.reconcile();
+    setAccounts([antigravity([...ANTIGRAVITY_OFFERED, "claude-opus-5-5", "claude-sonnet-5-5"])]);
+    slots.reconcile();
+    const at = (id: string) => slots.slotsOf({ provider: "google-antigravity", id });
+    expect(at("gemini-4-neon")).toEqual(["medium"]);
+    expect(at("claude-opus-5-5")).toEqual([]);
+    expect(at("claude-sonnet-5-5")).toEqual([]);
+  });
+
   // INF-9508: saved Orchestrator placements stay untouched on disk but unused.
   it("leaves a saved Orchestrator placement on disk untouched and unused", () => {
     const { slots, settings } = build([antigravity(ANTIGRAVITY_OFFERED)]);
