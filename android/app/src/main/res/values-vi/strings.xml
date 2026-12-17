@@ -8109,6 +8109,8 @@
     <string name="taskPostureReview">Đang chờ %1$s rà soát</string>
     <string name="taskPostureReviewUnnamed">Đang chờ một lượt rà soát bắt buộc</string>
     <string name="taskPostureWaitingFor">Đang chờ %1$s</string>
+    <string name="taskQueueWaitCouldNotStart">Không thể khởi chạy. %1$s</string>
+    <string name="taskQueueWaitCouldNotStartRetries">Không thể khởi chạy. %1$s Nó tự khởi chạy lại khi một gói đăng ký ở đó còn hạn mức.</string>
     <string name="taskQueueWaitEvent">Đang chờ %1$s</string>
     <string name="taskQueueWaitFilingUnread">Thuyền phó của bạn chưa xem qua</string>
     <string name="taskQueueWaitFilingYours">Đang chờ bạn nhấn Bắt đầu</string>
@@ -8119,6 +8121,7 @@
     <string name="taskRecordCrashHeldGuidance">Có thể chính lượt này đã làm ứng dụng dừng, nên ứng dụng ngừng chạy lượt đó và giữ lại tin nhắn. Thuyền phó của bạn đang chọn giữa việc định hướng, khởi động lại trong một cuộc trò chuyện mới hoặc chuyển sang mô hình khác.</string>
     <string name="taskRecordCrashHeldNote">Đang giữ lại thay vì tiếp tục, vì ứng dụng đã dừng bất ngờ hai lần trong lượt của tác vụ.</string>
     <string name="taskRecordCrewRefusedNote">Thuyền phó của bạn đọc báo cáo của tác vụ này là %1$s từ chối tài khoản của nó. Tài khoản đó không nhận công việc mới của thủy thủ đoàn, và công việc đang có trên đó sẽ chờ, cho đến khi bạn tiếp tục nó.</string>
+    <string name="taskRecordHoldEnded">Lệnh giữ của bạn đã kết thúc khi %1$s đóng. Thuyền phó của bạn sẽ hỏi có nên khởi chạy nó không.</string>
     <string name="taskRecordLeftBacklogHeldFirstmate">Thuyền phó của bạn đã bắt đầu lại tác vụ này từ kho chờ. Ứng dụng đã dừng bất ngờ hai lần trong lượt của tác vụ, nên lượt đó vẫn được giữ lại cho đến khi thuyền phó của bạn định hướng, khởi động lại hoặc chuyển nó.</string>
     <string name="taskRecordLeftBacklogHeldYou">Bạn đã bắt đầu lại tác vụ này từ kho chờ. Ứng dụng đã dừng bất ngờ hai lần trong lượt của tác vụ, nên lượt đó vẫn được giữ lại cho đến khi thuyền phó của bạn định hướng, khởi động lại hoặc chuyển nó.</string>
     <string name="taskRecordRenewedBoth">Tác vụ đã chuyển sang cuộc trò chuyện mới vì các chỉ dẫn và công cụ có từ khi cuộc trò chuyện trước bắt đầu đã thay đổi. Cuộc trò chuyện trước vẫn được giữ lại.</string>
@@ -8126,6 +8129,7 @@
     <string name="taskRecordRenewedPersonal">Tác vụ đã chuyển sang cuộc trò chuyện mới vì chỉ dẫn và kỹ năng chung có từ khi cuộc trò chuyện trước bắt đầu đã thay đổi. Cuộc trò chuyện trước vẫn được giữ lại.</string>
     <string name="taskRecordRenewedTools">Tác vụ đã chuyển sang cuộc trò chuyện mới vì các công cụ có từ khi cuộc trò chuyện trước bắt đầu đã thay đổi. Cuộc trò chuyện trước vẫn được giữ lại.</string>
     <string name="taskRecordRenewedUpdate">Tác vụ đã chuyển sang cuộc trò chuyện mới vì ứng dụng đã được cập nhật. Cuộc trò chuyện trước vẫn được giữ lại.</string>
+    <string name="taskRecordStartAgainRoom">Tự khởi chạy lại: một gói đăng ký nơi nó chạy giờ đã còn hạn mức</string>
     <string name="taskStartWaitsTag">Chưa thể khởi chạy %1$s: tác vụ sẽ khởi chạy khi một tag của dự án chứa tất cả công việc đã gộp mà nó đang chờ.</string>
     <string name="taskStartWithFirstmate">%1$s đã ở chỗ thuyền phó của bạn: thuyền phó tự thực hiện bằng các công cụ của mình, nên không có thủy thủ nào khởi chạy nó.</string>
     <string name="taskStatusComputerCatchingUp">Đang cập nhật phần đã lỡ từ %2$s: %1$s</string>

@@ -97,6 +97,7 @@ export type FirstmateWakeKind =
   | "steps-moment-unsaid"
   | "moments-unsaid"
   | "dead-gate"
+  | "captain-hold-ended"
   | "nothing-merged"
   | "plan-unfiled"
   | "plan-parts-wait"

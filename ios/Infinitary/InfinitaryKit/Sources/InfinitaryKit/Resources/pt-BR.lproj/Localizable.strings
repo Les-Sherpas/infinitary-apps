@@ -7326,6 +7326,8 @@
 "taskPostureReview" = "Aguardando a revisão de %1$@";
 "taskPostureReviewUnnamed" = "Aguardando uma revisão obrigatória";
 "taskPostureWaitingFor" = "Aguardando %1$@";
+"taskQueueWaitCouldNotStart" = "Não foi possível iniciar. %1$@";
+"taskQueueWaitCouldNotStartRetries" = "Não foi possível iniciar. %1$@ Ela inicia de novo sozinha quando uma assinatura lá tiver folga.";
 "taskQueueWaitEvent" = "Aguardando %1$@";
 "taskQueueWaitFilingUnread" = "Seu imediato ainda não olhou";
 "taskQueueWaitFilingYours" = "Aguarda você pressionar Iniciar";
@@ -7336,6 +7338,7 @@
 "taskRecordCrashHeldGuidance" = "Talvez a vez dela seja o que derrubou o app, então o app parou de executá-la e guarda a mensagem. Seu imediato está escolhendo se vai orientá-la, reiniciá-la em uma conversa nova ou movê-la para outro modelo.";
 "taskRecordCrashHeldNote" = "Retida em vez de continuar, porque o app parou de forma inesperada duas vezes durante a vez dela.";
 "taskRecordCrewRefusedNote" = "Seu imediato leu o relatório desta tarefa como uma recusa da conta pelo %1$@. Essa conta não recebe trabalho novo da tripulação, e o que já está nela espera, até você retomá-la.";
+"taskRecordHoldEnded" = "Sua pausa terminou quando %1$@ fechou. Seu imediato pergunta se deve iniciá-la.";
 "taskRecordLeftBacklogHeldFirstmate" = "Seu imediato iniciou esta tarefa de novo a partir do seu backlog. O app parou de forma inesperada duas vezes durante a vez dela, então a vez continua retida até seu imediato orientá-la, reiniciá-la ou movê-la.";
 "taskRecordLeftBacklogHeldYou" = "Você iniciou esta tarefa de novo a partir do seu backlog. O app parou de forma inesperada duas vezes durante a vez dela, então a vez continua retida até seu imediato orientá-la, reiniciá-la ou movê-la.";
 "taskRecordRenewedBoth" = "Ela passou para uma nova conversa porque as instruções e as ferramentas com que a anterior começou mudaram. A anterior foi mantida.";
@@ -7343,6 +7346,7 @@
 "taskRecordRenewedPersonal" = "Ela passou para uma nova conversa porque as instruções e habilidades globais com que a anterior começou mudaram. A anterior foi mantida.";
 "taskRecordRenewedTools" = "Ela passou para uma nova conversa porque as ferramentas com que a anterior começou mudaram. A anterior foi mantida.";
 "taskRecordRenewedUpdate" = "Ela passou para uma nova conversa porque o app foi atualizado. A anterior foi mantida.";
+"taskRecordStartAgainRoom" = "Iniciando de novo sozinha: uma assinatura onde ela roda tem folga agora";
 "taskStartWaitsTag" = "Ainda não é possível iniciar %1$@: ela começa quando uma das tags do projeto contém todo o trabalho mesclado que ela aguarda.";
 "taskStartWithFirstmate" = "%1$@ já está com seu imediato: ele faz o trabalho com as próprias ferramentas, então nenhum tripulante a inicia.";
 "taskStatusComputerCatchingUp" = "Recuperando o atraso desde %2$@: %1$@";

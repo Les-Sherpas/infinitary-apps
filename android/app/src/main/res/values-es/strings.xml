@@ -8629,6 +8629,8 @@
     <string name="taskPostureReview">Esperando la revisión de %1$s</string>
     <string name="taskPostureReviewUnnamed">Esperando una revisión obligatoria</string>
     <string name="taskPostureWaitingFor">Esperando a %1$s</string>
+    <string name="taskQueueWaitCouldNotStart">No se pudo iniciar. %1$s</string>
+    <string name="taskQueueWaitCouldNotStartRetries">No se pudo iniciar. %1$s Se inicia de nuevo por sí sola cuando una suscripción allí tenga margen.</string>
     <string name="taskQueueWaitEvent">Esperando %1$s</string>
     <string name="taskQueueWaitFilingUnread">Tu primer oficial aún no la ha revisado</string>
     <string name="taskQueueWaitFilingYours">Espera a que pulses Iniciar</string>
@@ -8639,6 +8641,7 @@
     <string name="taskRecordCrashHeldGuidance">Puede que su turno sea lo que tumbó la app, así que la app dejó de ejecutarlo y conserva su mensaje. Tu primer oficial está decidiendo si guiarla, reiniciarla en una conversación nueva o moverla a otro modelo.</string>
     <string name="taskRecordCrashHeldNote">Retenida en lugar de continuar, porque la app se cerró de forma inesperada dos veces durante su turno.</string>
     <string name="taskRecordCrewRefusedNote">Tu primer oficial interpretó el informe de esta tarea como un rechazo de su cuenta por parte de %1$s. Esa cuenta no recibe trabajo nuevo de la tripulación, y el que ya está en ella espera, hasta que la reanudes.</string>
+    <string name="taskRecordHoldEnded">Tu pausa terminó al cerrarse %1$s. Tu primer oficial te pregunta si iniciarla.</string>
     <string name="taskRecordLeftBacklogHeldFirstmate">Tu primer oficial inició esta tarea de nuevo desde tus pendientes. La app se cerró de forma inesperada dos veces durante su turno, así que el turno sigue retenido hasta que tu primer oficial lo guíe, lo reinicie o lo mueva.</string>
     <string name="taskRecordLeftBacklogHeldYou">Iniciaste esta tarea de nuevo desde tus pendientes. La app se cerró de forma inesperada dos veces durante su turno, así que el turno sigue retenido hasta que tu primer oficial lo guíe, lo reinicie o lo mueva.</string>
     <string name="taskRecordRenewedBoth">Pasó a una conversación nueva porque cambiaron las instrucciones y las herramientas con las que empezó la anterior. La anterior se conserva.</string>
@@ -8646,6 +8649,7 @@
     <string name="taskRecordRenewedPersonal">Pasó a una conversación nueva porque cambiaron las instrucciones y habilidades globales con las que empezó la anterior. La anterior se conserva.</string>
     <string name="taskRecordRenewedTools">Pasó a una conversación nueva porque cambiaron las herramientas con las que empezó la anterior. La anterior se conserva.</string>
     <string name="taskRecordRenewedUpdate">Pasó a una conversación nueva porque la app se actualizó. La anterior se conserva.</string>
+    <string name="taskRecordStartAgainRoom">Se inicia de nuevo por sí sola: una suscripción donde se ejecuta ya tiene margen</string>
     <string name="taskStartWaitsTag">Todavía no se puede iniciar %1$s: se inicia cuando uno de los tags de su proyecto contiene todo el trabajo fusionado que espera.</string>
     <string name="taskStartWithFirstmate">%1$s ya está con tu primer oficial: hace el trabajo con sus propias herramientas, así que ningún tripulante la inicia.</string>
     <string name="taskStatusComputerCatchingUp">Poniéndose al día desde %2$s: %1$s</string>

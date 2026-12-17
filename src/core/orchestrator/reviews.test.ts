@@ -795,7 +795,11 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
         gate: null,
         startPolicy: "on-request",
         parentId: taskId,
-        startNotice: JSON.stringify({ reason: "Claude is not signed in here." }),
+      });
+      // A failed start's notice keeps its reason and when it failed, and names no room for an untyped reason.
+      expect(JSON.parse(tasks.get(review.taskId)?.startNotice ?? "null")).toEqual({
+        reason: "Claude is not signed in here.",
+        at: expect.any(Number),
       });
       expect(workspace.removeTaskWorktree).not.toHaveBeenCalled();
       expect(ops.filter((line) => line.includes(`task ${review.taskId} `))).toEqual([

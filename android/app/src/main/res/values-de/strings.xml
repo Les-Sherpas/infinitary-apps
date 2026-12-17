@@ -8369,6 +8369,8 @@
     <string name="taskPostureReview">Wartet auf das Review von %1$s</string>
     <string name="taskPostureReviewUnnamed">Wartet auf ein erforderliches Review</string>
     <string name="taskPostureWaitingFor">Wartet auf %1$s</string>
+    <string name="taskQueueWaitCouldNotStart">Konnte nicht starten. %1$s</string>
+    <string name="taskQueueWaitCouldNotStartRetries">Konnte nicht starten. %1$s Sie startet von selbst neu, sobald ein Abo dort Platz hat.</string>
     <string name="taskQueueWaitEvent">Wartet auf %1$s</string>
     <string name="taskQueueWaitFilingUnread">Dein erster Offizier hat sie sich noch nicht angesehen</string>
     <string name="taskQueueWaitFilingYours">Wartet auf dein Starten</string>
@@ -8379,6 +8381,7 @@
     <string name="taskRecordCrashHeldGuidance">Vielleicht hat genau dieser Zug die App zum Absturz gebracht, deshalb führt die App ihn nicht mehr aus und behält seine Nachricht. Dein erster Offizier entscheidet, ob er sie lenkt, in einem neuen Gespräch neu startet oder zu einem anderen Modell verschiebt.</string>
     <string name="taskRecordCrashHeldNote">Angehalten statt fortgesetzt, weil die App während ihres Zugs zweimal unerwartet beendet wurde.</string>
     <string name="taskRecordCrewRefusedNote">Dein erster Offizier hat den Bericht dieser Aufgabe als Ablehnung ihres Kontos durch %1$s gelesen. Dieses Konto übernimmt keine neue Crew-Arbeit, und Crew-Arbeit, die schon darauf läuft, wartet, bis du es fortsetzt.</string>
+    <string name="taskRecordHoldEnded">Sie wird nicht mehr zurückgehalten, seit %1$s geschlossen ist. Dein erster Offizier fragt dich, ob sie starten soll.</string>
     <string name="taskRecordLeftBacklogHeldFirstmate">Dein erster Offizier hat diese Aufgabe wieder aus dem Backlog gestartet. Die App wurde während ihres Zugs zweimal unerwartet beendet, deshalb bleibt der Zug angehalten, bis dein erster Offizier ihn lenkt, neu startet oder verschiebt.</string>
     <string name="taskRecordLeftBacklogHeldYou">Du hast diese Aufgabe wieder aus dem Backlog gestartet. Die App wurde während ihres Zugs zweimal unerwartet beendet, deshalb bleibt der Zug angehalten, bis dein erster Offizier ihn lenkt, neu startet oder verschiebt.</string>
     <string name="taskRecordRenewedBoth">Sie läuft in einem neuen Gespräch weiter, weil sich die Anweisungen und Werkzeuge geändert haben, mit denen das frühere begann. Das frühere bleibt erhalten.</string>
@@ -8386,6 +8389,7 @@
     <string name="taskRecordRenewedPersonal">Sie läuft in einem neuen Gespräch weiter, weil sich die globalen Anweisungen und Skills geändert haben, mit denen das frühere begann. Das frühere bleibt erhalten.</string>
     <string name="taskRecordRenewedTools">Sie läuft in einem neuen Gespräch weiter, weil sich die Werkzeuge geändert haben, mit denen das frühere begann. Das frühere bleibt erhalten.</string>
     <string name="taskRecordRenewedUpdate">Sie läuft in einem neuen Gespräch weiter, weil die App aktualisiert wurde. Das frühere bleibt erhalten.</string>
+    <string name="taskRecordStartAgainRoom">Startet von selbst neu: Ein Abo dort, wo sie läuft, hat jetzt Platz</string>
     <string name="taskStartWaitsTag">%1$s kann noch nicht starten: Sie startet, sobald eines der Tags ihres Projekts die gesamte zusammengeführte Arbeit enthält, auf die sie wartet.</string>
     <string name="taskStartWithFirstmate">%1$s liegt schon bei deinem ersten Offizier: Er erledigt sie mit seinen eigenen Werkzeugen, daher startet sie kein Crewmitglied.</string>
     <string name="taskStatusComputerCatchingUp">Holt Verpasstes seit %2$s nach: %1$s</string>

@@ -3,7 +3,7 @@ source:
   start:
     "806201a37b5f0720"
   "#where-a-task-stands":
-    "efaed21c967abc09"
+    "defd451ae580806b"
   "#the-mark-beside-each-task":
     "ebf508fa38b04a21"
   "#the-task-board":
@@ -57,6 +57,9 @@ Tareas, a la derecha de la ventana, enumera tus tareas según en qué punto est�
 
 Una fila puede agregar una palabra después de su título, como «bloqueada», «retenida», «comprobaciones» o «no pudo iniciarse».
 Una tarea que no pudo iniciarse ofrece **Volver a intentar**.
+Su fila dice por qué.
+Si el ordenador donde se ejecuta no tenía una suscripción con margen, se inicia de nuevo por sí sola cuando una allí tenga margen.
+Una tarea que pediste dejar esperando detrás de otra vuelve a tu primer oficial, que te pregunta por ella, cuando esa otra se cierra.
 
 Haz clic en una fila para abrir la tarea.
 Si una tarjeta de ella te espera, esa tarjeta pasa primero al frente.

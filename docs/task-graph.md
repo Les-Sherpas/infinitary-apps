@@ -83,6 +83,27 @@ While the first mate's own open decision asks the captain about the task, or the
 A turn that read the wake and neither started nor held the task starts it as it is, and so does a first mate that cannot answer, a turn that failed or broke, or a lost row; the Activity note that stands in for the go says "started without applying your standing directions" and why, and shows in the record's Activity.
 Reviews and repair assessments follow their builder, a program's parts follow their program, and a task that already started, already had a go or saved a wait for room before goes were recorded asks nothing.
 
+## A start that found no room
+
+A start that could not begin goes back on request with Could not start and its reason (`StartReturn` `failed`, `TaskStarts.returnStart`), and its wait line says that reason in place of the go it waits for (`queueWaitOf`), on its row in every group and in the first mate's task reads.
+When the reason is a typed want of room where the task runs - a computer holding no sign-in that can take the work (`NoModel`), or a spent allowance (`SpentStart`) - its notice keeps that room: the computer, the reset the allowance named, and the room the app last tried (`StartRoom`, `src/core/tasks/roomRetry.ts`), and its wait line says it starts again by itself once a subscription there has room.
+Every allowance reading for that computer - this Mac's quota refresh, or a computer that runs work sending its sign-ins - weighs those tasks before a spent allowance's group (`RoomRetries`, `CrewStarts.allowanceRead`): where a start would now route there (`TaskPlacement.ladderChoice`), the task is queued on the go it already had, one line says it starts again by itself, and the ready sweep starts it (`TaskStarts.retryForRoom`).
+The rule is `roomRetryDue`, weighed inside the write against the record as it stands:
+
+- only a failure with a typed room on that computer starts again; any other reason waits for a Start and says why;
+- only while its failure's own line is the newest line that stopped or started it, so the captain's stop, the first mate's, a Start, a queue or a drop since then leaves it alone;
+- only on a go someone already gave (`hadGo`), and never while a start of it is under way;
+- once per room: the model a start would take and the reset the failure named, so a retry that fails again for the same room waits for a new one instead of looping.
+
+A retry that fails again reaches the first mate as any queued start's failure does (`queued-start-failed`), and a spent allowance's group lists only the stopped tasks still on request, so it never tells the first mate to start one the app already queued.
+
+## A hold behind another task
+
+A hold the captain chose behind other work is a `blocks` link from that work and `update_task` `captain_stop` on the held task (the first mate's guide, "Hold").
+When the last task it waits on closes, after the stop was recorded, the stop ends (`TaskStarts.endCaptainHold`): one line on the held task's timeline says so and keeps its start policy, which makes it the newest stop line, so the task no longer reads as stopped by the captain.
+The first mate hears it once (`captain-hold-ended`, `HoldsBehind`, `src/core/orchestrator/holdsBehind.ts`) and asks the captain on a card whether to start it, unless their words already said to start it once that work closed; nothing starts it by itself.
+The check runs on each close, and once at launch for a close while the app was not running.
+
 ## A part that starts at approval
 
 On batched pull requests a part that waits on another part starts when that part is approved to merge, instead of when it merges.

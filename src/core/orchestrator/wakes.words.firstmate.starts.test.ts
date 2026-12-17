@@ -682,6 +682,37 @@ const CASES: WordsCases<FirstmateStartWakeKind> = {
         '[fm-op] queued task b9299a73 INF-2697 "Tell issue #78 how it ended" waits on INF-2696 "Restructure the wakes file", which was dropped, so its wait can never end; the dead edge is blocks INF-2696 -> INF-2697. INF-2697 is a side-effect task: read the outside work items guide before you change its waits.',
     },
   ],
+  "captain-hold-ended": [
+    {
+      // INF-13309 finding 3: the captain's "Start INF-11509, keep INF-9708 waiting" held
+      // INF-9708 with no end; a hold behind a task now ends when that task closes.
+      name: "one task it waited on",
+      wake: {
+        facts: {
+          kind: "captain-hold-ended",
+          task: { id: "b9299a73", key: "INF-9708", title: "Move the AXI tools" },
+          behind: [{ id: "c41f0b2e", key: "INF-11509", title: "Rerun the gate", closed: "merged" }],
+        },
+      },
+      words:
+        '[fm-op] task INF-9708 "Move the AXI tools" waited on the captain\'s word behind INF-11509 "Rerun the gate" (merged), which has closed, so the app ended that hold. Ask the captain on a card naming INF-9708 in task_id whether to start it now, unless their words already said to start it once that work closed: then update_task start_now. If they say to keep it waiting, record that with update_task captain_stop true.',
+    },
+    {
+      name: "several tasks it waited on",
+      wake: {
+        facts: {
+          kind: "captain-hold-ended",
+          task: { id: "b9299a73", key: "INF-9708", title: "Move the AXI tools" },
+          behind: [
+            { id: "c41f0b2e", key: "INF-11509", title: "Rerun the gate", closed: "merged" },
+            { id: "d52a1c3f", key: "INF-11510", title: "Read the gate", closed: "answered" },
+          ],
+        },
+      },
+      words:
+        '[fm-op] task INF-9708 "Move the AXI tools" waited on the captain\'s word behind INF-11509 "Rerun the gate" (merged), INF-11510 "Read the gate" (answered), which have all closed, so the app ended that hold. Ask the captain on a card naming INF-9708 in task_id whether to start it now, unless their words already said to start it once that work closed: then update_task start_now. If they say to keep it waiting, record that with update_task captain_stop true.',
+    },
+  ],
   "nothing-merged": [
     {
       // INF-7198's plan, part 3: a side-effect task whose every wait closed with nothing merged.

@@ -9409,6 +9409,8 @@
     <string name="taskPostureReview">بانتظار مراجعة %1$s</string>
     <string name="taskPostureReviewUnnamed">بانتظار مراجعة مطلوبة</string>
     <string name="taskPostureWaitingFor">بانتظار %1$s</string>
+    <string name="taskQueueWaitCouldNotStart">تعذّر البدء. %1$s</string>
+    <string name="taskQueueWaitCouldNotStartRetries">تعذّر البدء. %1$s ستبدأ من تلقاء نفسها مجددًا حين يتسع اشتراك هناك لها.</string>
     <string name="taskQueueWaitEvent">بانتظار %1$s</string>
     <string name="taskQueueWaitFilingUnread">لم يطّلع عليها نائب القبطان بعد</string>
     <string name="taskQueueWaitFilingYours">تنتظر أن تضغط على بدء</string>
@@ -9419,6 +9421,7 @@
     <string name="taskRecordCrashHeldGuidance">قد يكون دورها هو ما أوقف التطبيق، لذا توقّف التطبيق عن تشغيله ويحتفظ برسالتها. يختار نائب القبطان الآن بين توجيهها أو إعادة تشغيلها في محادثة جديدة أو نقلها إلى نموذج آخر.</string>
     <string name="taskRecordCrashHeldNote">موقوفة ولم تُستأنف، لأن التطبيق توقّف فجأة مرتين أثناء دورها.</string>
     <string name="taskRecordCrewRefusedNote">قرأ نائب القبطان تقرير هذه المهمة على أنه رفض من %1$s لحسابها. لن يبدأ أي عمل جديد للطاقم على ذلك الحساب، وسينتظر عمل الطاقم الجاري عليه، حتى تستأنفه.</string>
+    <string name="taskRecordHoldEnded">انتهى إيقافك بعد إغلاق %1$s. سيسألك نائب القبطان هل يبدأها.</string>
     <string name="taskRecordLeftBacklogHeldFirstmate">بدأ نائب القبطان هذه المهمة مجددًا من مهامك المؤجلة. توقّف التطبيق فجأة مرتين أثناء دورها، لذا يبقى الدور موقوفًا حتى يوجّهه نائب القبطان أو يعيد تشغيله أو ينقله.</string>
     <string name="taskRecordLeftBacklogHeldYou">بدأتَ هذه المهمة مجددًا من مهامك المؤجلة. توقّف التطبيق فجأة مرتين أثناء دورها، لذا يبقى الدور موقوفًا حتى يوجّهه نائب القبطان أو يعيد تشغيله أو ينقله.</string>
     <string name="taskRecordRenewedBoth">انتقلت إلى محادثة جديدة لأن التعليمات والأدوات التي بدأت بها المحادثة السابقة تغيّرت. المحادثة السابقة محفوظة.</string>
@@ -9426,6 +9429,7 @@
     <string name="taskRecordRenewedPersonal">انتقلت إلى محادثة جديدة لأن التعليمات والمهارات العامة التي بدأت بها المحادثة السابقة تغيّرت. المحادثة السابقة محفوظة.</string>
     <string name="taskRecordRenewedTools">انتقلت إلى محادثة جديدة لأن الأدوات التي بدأت بها المحادثة السابقة تغيّرت. المحادثة السابقة محفوظة.</string>
     <string name="taskRecordRenewedUpdate">انتقلت إلى محادثة جديدة لأن التطبيق حُدّث. المحادثة السابقة محفوظة.</string>
+    <string name="taskRecordStartAgainRoom">تبدأ من تلقاء نفسها مجددًا: صار لدى اشتراك حيث تعمل متسع لها الآن</string>
     <string name="taskStartWaitsTag">لا يمكن بدء %1$s بعد: تبدأ حين يحمل أحد وسوم مشروعها كل العمل المدمج الذي تنتظره.</string>
     <string name="taskStartWithFirstmate">%1$s لدى نائب القبطان الآن: يعمل عليها بأدواته، فلا يبدؤها أي فرد من الطاقم.</string>
     <string name="taskStatusComputerCatchingUp">اللحاق بما فات منذ %2$s: %1$s</string>

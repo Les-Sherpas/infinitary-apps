@@ -47,6 +47,7 @@ import { DirectionsUntilTask } from "./directionsUntilTask";
 import { FirstmateAgent, type FirstmateAgentOptions } from "./firstmateAgent";
 import { readFirstmateEffort } from "./firstmateEffort";
 import type { Flagship } from "./flagship";
+import { HoldsBehind } from "./holdsBehind";
 import type { Scheduler } from "./scheduler";
 import type { Ticker } from "./ticker";
 
@@ -318,5 +319,11 @@ export function startHomeFirstmate({
   });
   untilTask.watch(tasks);
   untilTask.settle();
+  const holdsBehind = new HoldsBehind({
+    tasks,
+    notify: (wake) => firstmate.notifyOp(wake, "agent"),
+  });
+  holdsBehind.watch(tasks);
+  holdsBehind.settle();
   return firstmate;
 }
