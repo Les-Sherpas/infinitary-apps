@@ -1,0 +1,18 @@
+{
+  "entries": [
+    {
+      "id": "light-button-hover-contrast",
+      "kind": "fix",
+      "area": "settings",
+      "title": "Main buttons stay readable under your pointer in Light",
+      "body": "When you rest your pointer on a main button, such as Approve on a card, its words now stay as easy to read as when the pointer is away, in the Light theme, in built-in themes such as One Dark, Dracula and Tokyo Night, and in themes you made. Before, the button's fill turned dark enough that its dark words were hard to read. The button still changes shade, so you can tell which one you are about to press.",
+      "picture": {
+        "dark": "light-button-hover-contrast-dark.webp",
+        "light": "light-button-hover-contrast-light.webp",
+        "alt": "A card's footer with the pointer resting on its main button, whose dark words read clearly on a blue fill"
+      },
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

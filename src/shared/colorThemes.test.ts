@@ -227,6 +227,7 @@ describe("the built-in themes", () => {
         expect(on(t[state], t["--bg-2"])).toBeGreaterThanOrEqual(3);
       }
       expect(on(t["--on-accent"], t["--accent"])).toBeGreaterThanOrEqual(4.5);
+      expect(on(t["--on-accent"], t["--accent-hover"])).toBeGreaterThanOrEqual(4.5);
       const apart = (a: string, b: string) => colorDistance(t[a] ?? "", t[b] ?? "");
       expect(apart("--accent", "--hot")).toBeGreaterThanOrEqual(0.12);
       expect(apart("--accent", "--danger")).toBeGreaterThanOrEqual(0.12);
