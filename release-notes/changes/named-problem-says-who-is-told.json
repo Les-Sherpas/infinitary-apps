@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "named-problem-says-who-is-told",
+      "kind": "fix",
+      "area": "tasks",
+      "title": "A task's failure says your first mate is told instead of asking you to try again, wherever it shows",
+      "body": "When a crewmate hits a problem the app does not retry by itself, such as not reaching its provider, Activity, the task's record and the card for a stalled task now say your first mate is told. A problem the app retries says it tries again on its own.",
+      "picture": {
+        "dark": "named-problem-says-who-is-told-dark.webp",
+        "light": "named-problem-says-who-is-told-light.webp",
+        "alt": "Activity with a task's hover box: Problem: could not reach the provider - your first mate is told"
+      },
+      "noDocsSite": "The docs site does not quote a task's failure lines.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

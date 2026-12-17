@@ -43,6 +43,17 @@ describe("task feed updates", () => {
     // INF-14709: a failure on a task that lives on, which the honest retry did not
     // take, tells the first mate too, so it never asks anyone to try again.
     ["failed", { fatal: false }, "Problem: something went wrong - your first mate is told"],
+    // INF-14931: a named line the honest retry did not take says who heard it too.
+    [
+      "failed",
+      { fatal: false, error: "Connection error." },
+      "Problem: could not reach the provider - your first mate is told",
+    ],
+    [
+      "failed",
+      { error: "429 Too Many Requests" },
+      "Failed: the provider asked to slow down - your first mate is told",
+    ],
     ["landed", null, "Merged"],
     ["merged", null, "Merged"],
     // INF-1845: the merge's own line, the change and where it went in.
@@ -133,6 +144,10 @@ describe("task feed updates", () => {
     expect(taskFeedLine({ ...record, assignee: null }, event("failed"))?.text).toBe(
       "Failed: something went wrong",
     );
+    // INF-14931: a named line too, which keeps what happened and drops its ask.
+    expect(
+      taskFeedLine({ ...record, assignee: null }, event("failed", { error: "fetch failed" }))?.text,
+    ).toBe("Failed: could not reach the provider");
   });
 
   // INF-14709: a task that goes back to the queue loses its assignee, but the first
