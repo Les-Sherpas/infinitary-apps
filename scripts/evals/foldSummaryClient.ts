@@ -7,7 +7,8 @@ import { createSdkMcpServer, type Options, query, tool } from "@anthropic-ai/cla
  * One fold summary written by the installed Claude client, the way the first
  * mate's own conversation folds: the client resumes a conversation from its
  * transcript and summarizes it with its own summary prompt, under the system
- * prompt it is handed. Only `/compact` is sent; the client builds the summary
+ * prompt it is handed. Only `/compact` is sent, or one short message under a
+ * window the conversation already fills (`automatic`); the client builds the summary
  * request itself, so the evaluation measures the client's prompt and ours
  * together, never a copy of either.
  *
@@ -22,6 +23,8 @@ export type ClientSummaryInput = {
   lines: TranscriptLine[];
   /** What is sent after the transcript: `/compact` for a fold, or a question for the labeler. */
   prompt?: string;
+  /** Fold as the app's conversations do: the client's own automatic fold, at the next message. */
+  automatic?: boolean;
   systemPrompt: string;
   /** The session's own hooks, as the seat passes them: its fold's instructions ride a PreCompact hook. */
   hooks?: Options["hooks"];
@@ -85,6 +88,25 @@ function toolStandIns(lines: TranscriptLine[]) {
   );
 }
 
+/** The tokens the conversation's last answer read and wrote, which the client's automatic fold goes by. */
+function conversationTokens(lines: TranscriptLine[]): number {
+  const usage = lines
+    .map((line) => (line.message as { usage?: Record<string, unknown> } | undefined)?.usage)
+    .findLast((entry) => entry !== undefined);
+  const count = (key: string) => Number(usage?.[key] ?? 0);
+  return (
+    count("input_tokens") +
+    count("cache_read_input_tokens") +
+    count("cache_creation_input_tokens") +
+    count("output_tokens")
+  );
+}
+
+/** A window whose summary point lies 15,000 tokens under the conversation; the client takes its answer room and 13,000 buffer off it. */
+function fullWindow(lines: TranscriptLine[]): number {
+  return conversationTokens(lines) - 15_000 + 8192 + 13_000;
+}
+
 export async function summarizeOnClient(input: ClientSummaryInput): Promise<ClientSummary> {
   const sessionId = randomUUID();
   const folder = join(input.configDir, "projects", projectFolderName(input.cwd));
@@ -100,7 +122,7 @@ export async function summarizeOnClient(input: ClientSummaryInput): Promise<Clie
   let answer: string | undefined;
   try {
     const run = query({
-      prompt: input.prompt ?? "/compact",
+      prompt: input.prompt ?? (input.automatic ? "Reply with the word Aye and nothing else." : "/compact"),
       options: {
         abortController: abort,
         ...(input.lines.length > 0 ? { resume: sessionId } : {}),
@@ -116,7 +138,9 @@ export async function summarizeOnClient(input: ClientSummaryInput): Promise<Clie
         tools: [],
         // The first mate's operational turns, which most folds fall in, run at low effort.
         effort: "low",
-        settings: { autoCompactEnabled: false },
+        settings: input.automatic
+          ? { autoCompactEnabled: true, autoCompactWindow: fullWindow(input.lines) }
+          : { autoCompactEnabled: false },
         ...(input.hooks ? { hooks: input.hooks } : {}),
         permissionMode: "bypassPermissions",
         allowDangerouslySkipPermissions: true,
@@ -134,6 +158,10 @@ export async function summarizeOnClient(input: ClientSummaryInput): Promise<Clie
     }
   } finally {
     clearTimeout(timer);
+  }
+  if (input.automatic && boundary?.trigger !== "auto") {
+    rmSync(file, { force: true });
+    throw new Error("The client did not fold the conversation on its own.");
   }
   if (input.lines.length === 0) {
     rmSync(file, { force: true });

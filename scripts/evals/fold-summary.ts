@@ -26,9 +26,11 @@ const usage = `Fold summary evaluation (docs/account-evaluation.md, "Fold summar
       write labels.json for each case without one, by asking the model over the case's conversation
   run --cases DIR --out DIR --variant NAME=FILE|NAME=none [--variant ...] --config-dir DIR
       [--model M] [--split tune|holdout|all] [--concurrency 3] [--max-input-tokens 100000000]
+      [--automatic]
       fold each case's conversation on the installed Claude client under the first mate's Claude
       prompt, handing the fold each variant's summary instructions as the seat hands its own
-      (none: the client's default alone)
+      (none: the client's default alone); --automatic lets the client fold on its own, as the
+      first mate's conversation does, in place of /compact
   recorded --cases DIR --out DIR
       write each cut case's own summary, the one the first mate's conversation got when it folded,
       as the variant "recorded": the production baseline, since a manual fold writes a shorter one
@@ -57,6 +59,7 @@ const { values, positionals } = parseArgs({
     concurrency: { type: "string", default: "3" },
     "max-input-tokens": { type: "string", default: "100000000" },
     only: { type: "string" },
+    automatic: { type: "boolean", default: false },
     help: { type: "boolean", default: false },
   },
 });
@@ -182,12 +185,14 @@ async function client() {
   );
   const executable = cli.resolveClaudeExecutable();
   if (!executable) throw new Error("No installed Claude client was found.");
-  const env = {
+  const env: NodeJS.ProcessEnv = {
     ...cli.claudeEnvFor(undefined, resolve(configDir)),
     ...options.CLAUDE_SEAT_ENV,
     // The first mate's per-reply allowance, which its fold's summary call shares.
     CLAUDE_CODE_MAX_OUTPUT_TOKENS: "8192",
   };
+  // A shell inside another Claude session carries that session's own window, which overrides the one set here.
+  delete env.CLAUDE_CODE_AUTO_COMPACT_WINDOW;
   const cwd = join(homedir(), ".infinitary-fold-summary-eval");
   mkdirSync(cwd, { recursive: true });
   return {
@@ -288,6 +293,7 @@ async function run(dir: string, out: string) {
         lines: item.lines,
         systemPrompt: c.prompt,
         hooks: c.hooks(variant.text),
+        automatic: values.automatic ?? false,
         model: values.model ?? "claude-opus-5-5",
         configDir: c.configDir,
         cwd: c.cwd,

@@ -307,8 +307,9 @@ Its cases are conversations as the client folded them, each in its own folder.
 A cut case is the person's own conversation: keep its folder, and any quote from it, out of the repository.
 
 `run` folds each case with `/compact` under the first mate's Claude prompt, handing the fold each `--variant`'s instructions as the seat hands its own; `none` is the client's default summary.
-`recorded` adds each cut case's real summary as the variant `recorded`: a manual fold of the default writes a shorter summary that keeps far fewer asks than the conversation's own automatic one, so the manual default overstates a variant's gain.
-Judge a variant against `recorded` on the cut cases, the summaries the first mate really had, and against the manual default only to compare words under the same conditions.
+`--automatic` lets the client fold the conversation on its own instead, as it does in the app; a conversation it does not fold fails its case.
+`recorded` adds each cut case's real summary as the variant `recorded`: a manual fold of the default writes a shorter summary that keeps far fewer asks than an automatic one, so the manual default overstates a variant's gain.
+Tune with manual folds, then judge a variant on automatic folds against `recorded` and the automatic default.
 `score` counts each summary's tokens and has the model judge it against the case's labels, reporting each variant on the tuning and held-out cases:
 
 - `askKept`: open asks the summary still carries as open, quoted or reworded.

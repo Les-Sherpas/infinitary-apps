@@ -446,7 +446,7 @@ The client writes each fold's summary itself, with a nine-section prompt built f
 The first mate's seat carries its own summary instructions (`FIRSTMATE_SUMMARY_INSTRUCTIONS`, `src/core/prompts/firstmateSummary.ts`) as `summaryInstructions` on its session spec, and a Claude session hands them to each fold through a `PreCompact` hook's `systemMessage` (`claudeSummaryInstructions`).
 The client adds that text to the end of its summary prompt under "Additional Instructions", on the automatic fold as on `/compact`.
 The summary call also carries the session's system prompt, but a model folding a conversation near 300,000 tokens follows the prompt's nine sections over instructions that only the system prompt holds, so the seat's instructions ride the hook.
-They keep the captain's live asks in the captain's words, promises, work in flight and the captain's rulings, under 6,000 tokens, and leave task state to the complete context, the open-work read and the task record.
+They keep the captain's live asks in the captain's words, promises and waiting steps, work in flight and the captain's rulings, in up to 6,000 tokens, and leave task state to the complete context, the open-work read and the task record.
 Crewmates keep the client's default summary, and Pi writes its own.
 `claudeFirstmateSummary.integration.test.ts` drives the real boxed client through the seat to an automatic fold and finds the instructions at its prompt's end; the words were tuned on the fold summary evaluation (`docs/account-evaluation.md`, "Fold summary evaluation").
 
