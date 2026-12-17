@@ -48,7 +48,7 @@ describe("the first mate's own record, cards and places on a computer that contr
   const there = (channel: CoreInvokeChannel, answer: unknown) =>
     namedHere(channel, answer, () => "MacBook Pro");
 
-  it("names its computer in a task's own lines, readings and problem", () => {
+  it("names its computer in a task's own lines, readings, problem and why its start could not begin", () => {
     const record = there("inf:tasks:detail", ownRecord()) as TaskDetail;
     expect(
       record.activityLog.map((row) => [
@@ -64,6 +64,12 @@ describe("the first mate's own record, cards and places on a computer that contr
       [CAPTAIN.text, undefined],
     ]);
     expect(record.problem).toBe("something it needed is missing on MacBook Pro");
+    // INF-14767: the Could not start bar's reason, which the host wrote from the same failure as
+    // its own Activity line, names the first mate's computer and keeps the work computer's name.
+    expect(record.startNotice).toEqual({
+      reason:
+        "Mac Studio cannot get INF-10918's work: its starting ref refs/infinitary/kept/525d77ca is missing on MacBook Pro.",
+    });
 
     // The readings the record's Activity draws in place of its lines: its own note names it,
     // while the brief it served, which quotes the captain, and a crewmate's line stay.

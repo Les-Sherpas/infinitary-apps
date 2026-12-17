@@ -394,7 +394,7 @@ The first mate's core writes its own computer as this computer (`HERE`, `src/sha
   A pull request a line links moves with the words before it.
   The record's Activity draws a line's timeline reading in its place (`timeline`, `src/core/tasks/taskTimeline.ts`), so each reading the same writers wrote is named the same way: its summary, its whole text and its retained details (`speaksAsFirstMatesComputer`, `src/shared/tasks.ts`).
   The brief and a turn's decision are kept exactly as served and stay as written.
-  The record's newest problem (`plainProblem`) is named too.
+  The record's newest problem (`plainProblem`) is named too, and so is why its start could not begin (`startNotice`), which the host writes from the same failure as its own Activity line.
 - A card the first mate's computer writes itself (`author: "host"`): its title and body, in `inf:cards:list`, `inf:cards:show`, the past card reads and the `inf:cards` push, before the view's notifications read it.
   The body is markup, so the name goes in escaped, and the change bars' marks move with the words before them (`namedCard`, `src/shared/namedCards.ts`).
   A phone gets the same cards named by the first mate's computer itself, which names them before it answers or pushes them on the phone's connection (`phoneNamed`, `src/core/connection/phoneNamed.ts`), and the push that tells a phone of a new card names it before sealing it (`cardNotifiers`' `homeName`, `docs/phone-push.md`).

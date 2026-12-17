@@ -171,7 +171,7 @@ fun TaskRecord(session: PhoneSession, id: String, focus: ProjectFocus, onClose: 
 
     suspend fun refresh(crewmate: Boolean) {
         try {
-            val next = PhoneTask.read(session.readDetail(opened))
+            val next = PhoneTask.read(session.readDetail(opened), session.mac.value.name)
             detail = next; readProblem = null
             if (crewmate && next.startedAt != null) {
                 try {

@@ -1,0 +1,20 @@
+{
+  "entries": [
+    {
+      "id": "start-reason-names-the-computer",
+      "kind": "fix",
+      "area": "tasks",
+      "title": "A task's Could not start line names the computer where your first mate lives",
+      "body": "In a window on another computer and on the phone, a task's Could not start line now names the computer where your first mate lives wherever its reason said this computer, as the task's Activity lines already did. Before, it said this computer, which read as the computer in your hand. On Android, a task's Activity lines in its record now name that computer too, as they already did on iPhone.",
+      "picture": {
+        "dark": "start-reason-names-the-computer-dark.webp",
+        "light": "start-reason-names-the-computer-light.webp",
+        "alt": "A task's record in a window on another computer: its Could not start line ends missing on MacBook Pro, naming the computer where the first mate lives, between Drop task and Try again"
+      },
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

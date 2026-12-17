@@ -2,6 +2,7 @@ import { firstmatePauseCard } from "@core/orchestrator/hostCards";
 import { openInMemoryDatabase } from "@core/storage/db";
 import { condenseActivity } from "@core/tasks/recordActivity";
 import { seedTask } from "@core/tasks/seedTask";
+import { TaskProtocol } from "@core/tasks/taskProtocol";
 import { TaskService } from "@core/tasks/taskService";
 import { TaskTimeline } from "@core/tasks/taskTimeline";
 import type { Card, PastCard } from "@shared/cards";
@@ -115,7 +116,10 @@ export function pastUpdateCard(): PastCard {
 }
 
 /** A task's record as the first mate's core reads it: its own words, a crewmate's and the captain's. */
-export function ownRecord(): Pick<TaskDetail, "activityLog" | "timeline" | "problem"> {
+export function ownRecord(): Pick<
+  TaskDetail,
+  "activityLog" | "timeline" | "problem" | "startNotice"
+> {
   let id = 0;
   const event = (
     kind: TaskEventView["kind"],
@@ -148,7 +152,32 @@ export function ownRecord(): Pick<TaskDetail, "activityLog" | "timeline" | "prob
     ),
     timeline: ownTimeline(),
     problem: plainProblem("spawn git ENOENT"),
+    startNotice: ownStartNotice(),
   };
+}
+
+/**
+ * Why a start could not begin, in the words of the start failure that found
+ * the starting ref missing (`PlacedCopies.sourceRef`, INF-13491): the
+ * computer that runs work by its name, and the first mate's computer as
+ * this computer.
+ */
+const MISSING_REF = `Mac Studio cannot get INF-10918's work: its starting ref refs/infinitary/kept/525d77ca is missing on ${HERE.this}.`;
+function ownStartNotice(): TaskDetail["startNotice"] {
+  const db = openInMemoryDatabase();
+  const tasks = new TaskService({ db, strict: true });
+  seedTask(tasks, { id: "harbour", title: "Chart the harbour", status: "running" });
+  tasks.starts.returnStart("harbour", { kind: "failed", reason: MISSING_REF });
+  const protocol = new TaskProtocol({
+    tasks,
+    repos: { get: () => undefined },
+    cards: { listOpen: () => [], snapshot: () => [] },
+    broadcastEvent: () => {},
+    emit: () => {},
+  });
+  const notice = protocol.detail("harbour").startNotice;
+  db.close();
+  return notice;
 }
 
 /**
