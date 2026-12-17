@@ -1,7 +1,7 @@
 import type { IntegrationPlaceKeep, IntegrationSettingsStore } from "./store";
 
 /**
- * The rule files one view of the connections' actions reads, each at most
+ * The rule files a view of one connection's actions reads, each at most
  * once however many actions it draws: an MCP server can list hundreds, and
  * reading and parsing every file again for each action held the app's main
  * thread past the freeze line on each Settings rule click. A view is built

@@ -78,7 +78,6 @@ import {
   READER_WORDS,
   type ReaderRule,
 } from "./readerReach";
-import { RuleReads } from "./ruleReads";
 import { type PlacedCall, placedLine, screenCall, stillHeld } from "./screenCall";
 import {
   type IntegrationListen,
@@ -186,9 +185,8 @@ export class IntegrationsService {
   view(): IntegrationsView {
     const rows = this.rows();
     const connected = new Set(rows.map((row) => row.binding.kind));
-    const reads = new RuleReads(this.options.store);
     return {
-      integrations: rows.map((row) => this.viewOf(row, reads)),
+      integrations: rows.map((row) => this.viewOf(row)),
       addable: this.options.bindings
         .filter((binding) => binding.many || !connected.has(binding.kind))
         .map((binding) => ({
@@ -1080,9 +1078,8 @@ Do not repeat this call; read ${name} to check what happened first.`
     };
   }
 
-  private allowed(row: Row, spec: IntegrationActionSpec, reads?: RuleReads): boolean {
-    const rules = reads ?? this.options.store;
-    return this.yeses.ruleAllows(row.ref, spec, rules) || placeAsks(rules, row, spec);
+  private allowed(row: Row, spec: IntegrationActionSpec, reads = this.options.store.ruleReads()) {
+    return this.yeses.ruleAllows(row.ref, spec, reads) || placeAsks(reads, row, spec);
   }
 
   private grant(row: Row, spec: IntegrationActionSpec, allowed: boolean): IntegrationsView {
@@ -1683,7 +1680,7 @@ Do not repeat this call; read ${name} to check what happened first.`
     return rows;
   }
 
-  private viewOf(row: Row, reads = new RuleReads(this.options.store)): IntegrationView {
+  private viewOf(row: Row, reads = this.options.store.ruleReads()): IntegrationView {
     return {
       id: row.connection.id,
       kind: row.binding.kind,
