@@ -71,15 +71,21 @@ const SECRET_USE_CONFIRMATION = contractChange("secret-use-confirmation");
 const SECRET_TASK_YES_ELSEWHERE = contractChange("secret-task-yes-elsewhere");
 /** A receipt's count of removed files, and an in-place pre-check (`secret-run-files.md`). */
 const SECRET_RUN_FILES = contractChange("secret-run-files");
+/** Allow for this task's first run starts in place there too (`secret-first-run-in-place.md`). */
+const SECRET_FIRST_RUN_IN_PLACE = contractChange("secret-first-run-in-place");
 
 /**
  * A task's uses as `machine` reads them: the typed confirmation refusal only
  * where that computer listed `secret-use-confirmation`, `forOlderComputer`'s
  * answer otherwise; and the computer marked `inPlace`, so its runs can be
  * allowed for their task, only where it listed `secret-task-yes-elsewhere`;
- * and where a run's files go only where it listed `secret-run-files`.
+ * and where a run's files go only where it listed `secret-run-files`; and
+ * that a taken use starts in place only where it listed
+ * `secret-first-run-in-place`.
  */
-export function usesForComputer<T extends Pick<SecretUsesElsewhere, "use">>(
+export function usesForComputer<
+  T extends Pick<SecretUsesElsewhere, "use"> & Partial<Pick<SecretUsesElsewhere, "take">>,
+>(
   uses: T,
   machine: string,
   machines?: { listsChange?(machine: string, change: ContractChangeName): boolean },
@@ -87,7 +93,9 @@ export function usesForComputer<T extends Pick<SecretUsesElsewhere, "use">>(
   const inPlace = machines?.listsChange?.(machine, SECRET_TASK_YES_ELSEWHERE) === true;
   const confirmation = machines?.listsChange?.(machine, SECRET_USE_CONFIRMATION) === true;
   const runFiles = machines?.listsChange?.(machine, SECRET_RUN_FILES) === true;
-  if (!inPlace && confirmation && runFiles) return uses;
+  const firstInPlace = machines?.listsChange?.(machine, SECRET_FIRST_RUN_IN_PLACE) === true;
+  if (!inPlace && confirmation && runFiles && firstInPlace) return uses;
+  const take = uses.take;
   return {
     ...uses,
     use: async (computer, input) => {
@@ -95,6 +103,21 @@ export function usesForComputer<T extends Pick<SecretUsesElsewhere, "use">>(
       const read = confirmation ? answer : forOlderComputer(answer);
       return runFiles ? read : withoutRunFiles(read);
     },
+    // An older computer's strict schema refuses the field: it starts the run as bound.
+    ...(take && !firstInPlace
+      ? {
+          take: async (
+            computer: Parameters<SecretUsesElsewhere["take"]>[0],
+            request: string,
+            call: string,
+          ) => {
+            const answer = await take(computer, request, call);
+            if (!("values" in answer)) return answer;
+            const { inPlace: _inPlace, ...values } = answer;
+            return values;
+          },
+        }
+      : {}),
   };
 }
 

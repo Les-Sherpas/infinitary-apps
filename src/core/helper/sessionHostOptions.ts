@@ -26,6 +26,8 @@ export type SessionHostOptions = {
    * lists the home's catalog alone.
    */
   secretRunsDir?: string;
+  /** Infinitary's own command folders here, which a protected run may never name (`task-command`). */
+  commandFolders?: string[];
   /** Asks the home one work request; asked again after every drop until it answers. */
   ask: (channel: WorkInvokeChannel, args: unknown, signal?: AbortSignal) => Promise<unknown>;
   factories: Partial<SessionFactories>;

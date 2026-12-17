@@ -300,6 +300,40 @@ describe("Allow for this task", () => {
     ]);
   });
 
+  // Intent: INF-7917's approved plan, part 1, the captain's choice "Allow
+  // for this task in place, and native programs where they are": the run on
+  // the card starts where it is too, so a script that loads a file beside it
+  // works the first time, and the check says so before the card.
+  it("runs the card's own run where it is once Allow for this task is pressed, and the check says it will", async () => {
+    const f = fixture();
+    await f.put("release-key");
+    const w = await work();
+    const argv = ["/bin/sh", w.script("check.sh"), "--first"];
+    expect(
+      await f.settings
+        .commandFor({ task: TASK })
+        .check({ cwd: w.cwd, argv, env: { KEY: "release-key" } }),
+    ).toMatchObject({ decision: "ask", copies: ["files"], firstInPlace: true });
+    const first = await run(f, w, "check", argv);
+    await f.click(SECRETS_WORDS.task);
+    await f.settled(first.request);
+    expect(await f.state(first.request)).toBe("completed");
+    expect(await w.ran()).toEqual(["--first"]);
+  });
+
+  // Intent: the same plan's threat model: the run started in place is the one
+  // the card showed, so a script changed after the card starts nothing.
+  it("starts nothing when the script changed between its card and Allow for this task", async () => {
+    const f = fixture();
+    await f.put("release-key");
+    const w = await work();
+    const first = await run(f, w, "check", ["/bin/sh", w.script("check.sh"), "--first"]);
+    await writeFile(w.script("check.sh"), `echo changed >> "${join(w.cwd, "ran")}"\n`);
+    await f.click(SECRETS_WORDS.task);
+    expect(await f.state(first.request)).toBe("invalidated");
+    expect(await w.ran()).toEqual([""]);
+  });
+
   it("asks again for another program, another secret or another task", async () => {
     const f = fixture();
     await f.put("release-key");

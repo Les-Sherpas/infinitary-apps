@@ -253,6 +253,8 @@ export type ComputerBrowserParts = Pick<
 export async function startConversations(options: {
   source?: import("../selfSource/resolve").SelfSourceReader;
   dataDir: string;
+  /** Infinitary's own command folders here, which a protected run may never name. */
+  commandFolders?: string[];
   /**
    * The run's own task folders' writer, whose open tasks the resource sample
    * reads, so a close saved here leaves that list.
@@ -394,6 +396,7 @@ export async function startConversations(options: {
     commitName: (cwd, taskId) =>
       sessionCommitName(cwd, { taskId }, (host) => forgeStore.commitIdentity(host)),
     secretRunsDir,
+    ...(options.commandFolders ? { commandFolders: options.commandFolders } : {}),
     personal: new PersonalCopy(join(options.dataDir, "personal")),
     ...(options.source ? { source: options.source } : {}),
     ask: options.ask,

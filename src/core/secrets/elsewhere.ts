@@ -189,7 +189,8 @@ export class SecretUsesElsewhere {
         return { state: "unavailable" };
       // The work route asks a cut-off call again under its own id: that call receives the same values.
       const given = this.handoffs.take(request, call);
-      if ("values" in given) return given;
+      if ("values" in given)
+        return owner.protected.startsInPlace(request) ? { ...given, inPlace: true } : given;
       if (given.none === "taken") return { state: "taken" };
       if (given.none === "changed") return { state: "invalidated" };
       const status = owner.requests.status(request);

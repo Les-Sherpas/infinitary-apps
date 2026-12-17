@@ -3,7 +3,7 @@ import { chmod, copyFile, mkdir, readFile, realpath, rm, writeFile } from "node:
 import { basename, join } from "node:path";
 import type { Card } from "@shared/cards";
 import { SECRET_APPROVAL_CARD_WORDS, SECRETS_WORDS, type SecretEntryInput } from "@shared/secrets";
-import { placedSecretUseAnswerSchema } from "@shared/workSecrets";
+import { placedSecretTakeAnswerSchema, placedSecretUseAnswerSchema } from "@shared/workSecrets";
 import { describe, expect, it, vi } from "vitest";
 import { disposableCustody } from "../../../tests/helpers/disposableCustody";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
@@ -125,6 +125,10 @@ function workComputer(
     older?: boolean;
     /** Lists no `secret-run-files`, as a computer on an older build. */
     withoutRunFiles?: boolean;
+    /** Lists no `secret-first-run-in-place`, as a computer on an older build. */
+    withoutFirstInPlace?: boolean;
+    /** Each take answer as it crosses the work route, before that computer parses it. */
+    taken?: unknown[];
     /** False where the home lists no `secret-run-files`, so it refuses a count. */
     homeReadsRunFiles?: boolean;
     /** Each result this computer reports, as it crosses the work route. */
@@ -141,10 +145,14 @@ function workComputer(
   const listed = CONTRACT_CHANGES.names.filter(
     (name) =>
       (!older || name !== "secret-task-yes-elsewhere") &&
-      (!options.withoutRunFiles || name !== "secret-run-files"),
+      (!options.withoutRunFiles || name !== "secret-run-files") &&
+      (!options.withoutFirstInPlace || name !== "secret-first-run-in-place"),
   );
   const uses = usesForComputer(
-    { use: (placed, input) => h.settings.elsewhere({ task, computer: placed }, input) },
+    {
+      use: (placed, input) => h.settings.elsewhere({ task, computer: placed }, input),
+      take: (placed, request, call) => h.settings.take({ task, computer: placed }, request, call),
+    },
     computer.id,
     { listsChange: (_machine, change) => listsChange(listed, change) },
   );
@@ -159,14 +167,17 @@ function workComputer(
           await options.beforeInPlace?.();
         return placedSecretUseAnswerSchema.parse(answer);
       },
-      take: (request) => {
+      take: async (request) => {
         calls += 1;
-        return h.settings.take(context, request, `take-${calls}`);
+        const answer = await uses.take(context.computer, request, `take-${calls}`);
+        options.taken?.push(structuredClone(answer));
+        return placedSecretTakeAnswerSchema.parse(answer);
       },
     },
     runsDir: scratchDir("secrets-task-yes-runs-"),
     environment: () => ({ PATH: "/usr/bin:/bin" }),
     ...(options.homeReadsRunFiles === false ? {} : { takesFilesRemoved: () => true }),
+    takesFirstInPlace: () => !options.withoutFirstInPlace,
   });
 }
 
@@ -247,6 +258,49 @@ describe("Allow for this task on a computer that runs work", () => {
       expect(view.allowances).toMatchObject([
         { program: SH, secrets: ["deploy-key"], task: "Deploy the site", computer: "Build Mac" },
       ]);
+    },
+  );
+
+  // Intent: INF-7917's approved plan, part 1, the captain's choice "Allow for
+  // this task in place, and native programs where they are": the run on the
+  // card starts where it is there too, so a script that loads a file beside
+  // it works the first time; a computer without the change never hears of it
+  // and starts that run from its private copies.
+  it(
+    "starts the card's own run where it is there, and an older computer from its copies",
+    BUDGET,
+    async () => {
+      const h = home();
+      await h.settings.put(secret("deploy-key", "Deploy key"));
+      const f = await folder();
+      const taken: unknown[] = [];
+      const there = workComputer(h, BUILD_MAC, TASK, { taken });
+      const { cwd, argv, env } = f.use("first", ["/bin/sh", "check.sh", "--first"]);
+      expect(await there.check({ cwd, argv, env })).toMatchObject({
+        decision: "ask",
+        copies: ["files"],
+        firstInPlace: true,
+      });
+      const asked = await there.inject(f.use("first", ["/bin/sh", "check.sh", "--first"]));
+      await h.click(SECRETS_WORDS.task);
+      await h.settled(asked.request);
+      expect(taken).toMatchObject([{ inPlace: true }]);
+      expect(await f.ran()).toEqual(["check --first"]);
+
+      const olderTaken: unknown[] = [];
+      const older = workComputer(h, LINUX_BOX, TASK, {
+        withoutFirstInPlace: true,
+        taken: olderTaken,
+      });
+      expect(await older.check({ cwd, argv, env })).not.toHaveProperty("firstInPlace");
+      const old = await older.inject(f.use("older", ["/bin/sh", "check.sh", "--older"]));
+      await h.click(SECRETS_WORDS.task);
+      await h.settled(old.request);
+      // From its copy check.sh finds no lib/ beside it, so it exits 1.
+      expect(await older.status(old.request)).toMatchObject({ exitCode: 1 });
+      expect(olderTaken).toHaveLength(1);
+      expect(olderTaken[0]).not.toHaveProperty("inPlace");
+      expect(await f.ran()).toEqual(["check --first"]);
     },
   );
 
@@ -476,7 +530,9 @@ describe("Allow for this task on a computer that runs work", () => {
           });
           const first = await there.inject(run);
           expect(first).toMatchObject({ state: "waiting", privateCopy: true });
-          await h.click(SECRETS_WORDS.task);
+          // Only this time runs it from its private copy; Allow for this task
+          // would start it where it is (INF-7917's plan, part 1).
+          await h.click(SECRETS_WORDS.once);
           await h.settled(first.request);
           const counted = computerReads && homeReads;
           const receipt = await there.status(first.request);
@@ -489,6 +545,9 @@ describe("Allow for this task on a computer that runs work", () => {
           expect(JSON.stringify(asked).includes("filesRemoved")).toBe(homeReads);
           expect(JSON.stringify(answers).includes("filesRemoved")).toBe(counted);
 
+          const allowed = await there.inject({ ...run, id: "allowed" });
+          await h.click(SECRETS_WORDS.task);
+          await h.settled(allowed.request);
           // The allowance now covers the run, which starts in place.
           const covered = await there.check({ cwd, argv, env });
           expect(covered).toMatchObject({ decision: "allow" });

@@ -83,6 +83,8 @@ const presentPerson: FreshAuthentication = {
 const environment = () =>
   hostEnv({
     INFINITARY_AXI_CHANNEL: "/Users/captain/Library/Application Support/infinitary/axi/task.key",
+    // Set where hostEnv finds the app's git tree; named here so every computer reads one.
+    INFINITARY_GIT_DIR: "/Applications/Infinitary.app/Contents/Resources/git",
     AWS_SECRET_ACCESS_KEY: "inherited-invented-aws-key",
   });
 
@@ -326,9 +328,11 @@ describe("protected Secrets owner", () => {
     const names = readFileSync(join(cwd, "received-names"), "utf8").trim().split("\n");
     expect(names).toContain("STAGING_DEPLOY_TOKEN");
     expect(names).toContain("PATH");
+    // Of the app's own variables only its git folder reaches the run, so the
+    // app's git works there (INF-7917's plan, part 1); never the task channel.
     expect(
       names.filter((name) => name.startsWith("INFINITARY_") || name.startsWith("GIT_")),
-    ).toEqual([]);
+    ).toEqual(["INFINITARY_GIT_DIR"]);
     expect(names).not.toContain("AWS_SECRET_ACCESS_KEY");
 
     expect(readdirSync(join(dir, "runs"))).toEqual([]);
@@ -636,6 +640,8 @@ describe("protected Secrets owner", () => {
       files: [join(cwd, "scripts", "deploy-staging.sh")],
       folder: cwd,
       privateCopy: true,
+      // INF-7917's plan, part 1: the check names each part that runs from a copy.
+      copies: ["files"],
     });
     // Each failed check is named; an unknown secret and a hidden one answer alike.
     const failed = await Promise.all([
@@ -660,6 +666,28 @@ describe("protected Secrets owner", () => {
     await allow(backend, deploy(cwd));
     expect(await requests.check(run(deploy(cwd)))).toMatchObject({ decision: "allow" });
     expect(backend.history()).toEqual([]);
+  });
+
+  // Intent: INF-7917's approved plan, part 1: check and inject refuse
+  // Infinitary's own task commands, such as the load wrapper, with the typed
+  // problem `task-command`, and inject raises no card for one.
+  it("refuses a run naming Infinitary's own task commands, in check and inject alike", async () => {
+    const cwd = project();
+    const axiBin = join(realpathSync(scratchDir("secrets-app-")), "axi-bin");
+    mkdirSync(axiBin);
+    const wrapper = join(axiBin, "infinitary-load-axi");
+    writeFileSync(wrapper, '#!/bin/sh\nexec "$@"\n');
+    chmodSync(wrapper, 0o755);
+    const { backend, requests } = await owner({ commandFolders: () => [axiBin] });
+    const heavy = {
+      ...deploy(cwd),
+      argv: [wrapper, "run", "--", "/bin/sh", "scripts/deploy-staging.sh"],
+    };
+    expect(await requests.check(heavy)).toEqual({ problem: "task-command" });
+    expect((await requests.inject(heavy)).state).toBe("unavailable");
+    expect(requests.receipts().filter((receipt) => receipt.state === "waiting")).toEqual([]);
+    expect(backend.history()).toEqual([]);
+    expect(existsSync(join(cwd, "runs.log"))).toBe(false);
   });
 
   it("answers an unknown reference, a hidden one and a mapping onto a base variable alike", async () => {

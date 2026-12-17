@@ -126,20 +126,25 @@ const FINGERPRINT_SHOWN = 12;
  * the program, its interpreter and each file argument by real path, how each
  * is bound and its fingerprint; the arguments, the working folder, which
  * variable gets which secret, where output goes, and what is not checked.
+ * `checkedAgain` names the files that run in place although the person could
+ * change them (`PreparedRecipient.checkedAgain`).
  */
 export function checkedFacts(
   facts: RecipientFacts,
   secrets: readonly { ref: string; label: string; environment?: string }[],
   computer?: string,
+  checkedAgain: readonly string[] = [],
 ): { name: string; value: string }[] {
   const words = SECRET_CHECKED_WORDS;
   const print = (sha256: string) => `${words.fingerprint} ${sha256.slice(0, FINGERPRINT_SHOWN)}`;
   // A Windows path (a drive letter) names a program that runs in place
-  // whether or not the person could change it, wherever the card is read.
+  // whether or not the person could change it, wherever the card is read. A
+  // computer that runs work sends no word of which in-place files the person
+  // could change there, and every one is checked again before it starts.
   const placement = (file: { path: string; copied: boolean }) =>
     file.copied
       ? words.copied
-      : WINDOWS_PATH.test(file.path)
+      : computer || WINDOWS_PATH.test(file.path) || checkedAgain.includes(file.path)
         ? words.inPlaceWindows
         : words.inPlace;
   const bound = (file: { path: string; sha256: string; copied: boolean }) =>

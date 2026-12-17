@@ -1,7 +1,12 @@
 import { createHash, randomUUID } from "node:crypto";
 import type { SecretAskAnswer, SecretAskInput, SecretAskStatus } from "./asks";
 import { type BrokeredUse, brokerInputDigest, validBrokeredUse } from "./brokers";
-import { keepsHostVariable, type LaunchResult, type RecipientFacts } from "./recipient";
+import {
+  type CopiedSlot,
+  keepsHostVariable,
+  type LaunchResult,
+  type RecipientFacts,
+} from "./recipient";
 
 /** Metadata only. Values never cross this contract. Task labels are not authority (INF-1093). */
 /** One listed secret: metadata only, with the captain's environment label when it has one. */
@@ -52,10 +57,11 @@ export type UseCheckInput = Pick<Injection, "argv" | "env" | "cwd">;
  * Which check a run failed, as a typed fact (docs/secrets.md, "The crew's
  * pre-check"): a named secret the crew cannot use, the working folder, a
  * variable a recipient cannot receive a secret in, the program, the
- * interpreter its `#!` line names, protection that cannot answer now, or a
- * run that would need the captain's card on a computer where no allow can be
- * carried out (`confirmation`, docs/secrets.md, "On a computer that cannot
- * confirm you").
+ * interpreter its `#!` line names, one of Infinitary's own task commands
+ * named as the program, its interpreter or a file argument (`task-command`),
+ * protection that cannot answer now, or a run that would need the captain's
+ * card on a computer where no allow can be carried out (`confirmation`,
+ * docs/secrets.md, "On a computer that cannot confirm you").
  */
 export type UseCheckProblem =
   | "secret"
@@ -63,6 +69,7 @@ export type UseCheckProblem =
   | "variable"
   | "program"
   | "interpreter"
+  | "task-command"
   | "unavailable"
   | "confirmation";
 /**
@@ -71,7 +78,9 @@ export type UseCheckProblem =
  * working folder - and the saved decision it meets, so the crew knows whether
  * asking raises a card, runs at once or is refused. `privateCopy` says the
  * script or a file argument would run from a private copy, which a run its
- * task's allowance covers does not. Never a value.
+ * task's allowance covers does not; `copies` names each part that would, and
+ * `firstInPlace` that Allow for this task on its card starts it where it is
+ * instead. Never a value.
  */
 export type UseCheck =
   | { problem: UseCheckProblem }
@@ -82,6 +91,8 @@ export type UseCheck =
       files: string[];
       folder: string;
       privateCopy?: true;
+      copies?: CopiedSlot[];
+      firstInPlace?: true;
     };
 /**
  * A computer that runs work, where a use's program runs instead of here

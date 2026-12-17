@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "protected-run-check-copies",
+      "kind": "fix",
+      "area": "crewmates",
+      "title": "Protected runs fail less often after you approve them",
+      "body": "A program that needs the libraries beside it, such as Homebrew's Node, now runs where it is and is checked again right before it starts, instead of stopping at once. Allow for this task now runs that first run where it is too, so a script that loads files beside it works. A crewmate's check now refuses a run that names one of Infinitary's own task commands before any card, and it says what a run from a private copy leaves out. The app's git now works inside a protected run.",
+      "picture": {
+        "dark": "protected-run-check-copies-dark.webp",
+        "light": "protected-run-check-copies-light.webp",
+        "alt": "A secret's approval card says the node program runs where it is and is checked again right before it starts"
+      },
+      "noDocsSite": "The Secrets page describes the buttons and the checked list without saying where a program runs, and what it says stays true.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

@@ -126,7 +126,15 @@ export type PlacedSecretUseAnswer = z.infer<typeof placedSecretUseAnswerSchema>;
  * when an earlier ask already took them).
  */
 export const placedSecretTakeAnswerSchema = z.union([
-  z.strictObject({ values: z.record(z.string(), z.string()) }),
+  z.strictObject({
+    values: z.record(z.string(), z.string()),
+    /**
+     * The captain allowed it for its task on its card: bind it again in place
+     * and start it where it is (docs/secrets.md, "Allow for this task"), only
+     * to a computer listing `secret-first-run-in-place`.
+     */
+    inPlace: z.literal(true).optional(),
+  }),
   z.strictObject({ state: z.union([secretStateSchema, z.literal("taken")]) }),
 ]);
 export type PlacedSecretTakeAnswer = z.infer<typeof placedSecretTakeAnswerSchema>;
