@@ -80,6 +80,7 @@ describe("a refused line weighed by the envelope its computer's link gives an or
     await vi.waitFor(() => expect(frames).toHaveLength(1));
     const probe = rowOf("Probe.");
     await readFrame(h, h.taskId, h.crewmate, frames[0], probe.id, "id:u2");
+    h.rename();
     h.crewmate.finishPrompt();
     await tick();
     declareMergeGuidance(

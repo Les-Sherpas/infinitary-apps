@@ -7,14 +7,15 @@
 import { createHash } from "node:crypto";
 import { channelIn, OWN_SPELLING, type Spelling } from "@shared/codeNames";
 import { CONNECTION_MAX_FRAME_BYTES, invokeArgs } from "@shared/connection";
-import { expect, onTestFinished, vi } from "vitest";
+import { signInPlace } from "@shared/signIns";
+import { expect } from "vitest";
 import { CLAUDE_CONTROL_PROFILE } from "../../src/core/claude/claudeQueryCore";
 import {
   FIRST_REQUEST_ID,
   frameRoom,
   OrderTooLongError,
 } from "../../src/core/connection/orderFrame";
-import { TaskPlacement } from "../../src/core/orchestrator/taskPlacement";
+import { crewmateComputersNote } from "../../src/core/pi/piResources";
 import { PlacedSession, type PlacedSessionLink } from "../../src/core/placed/placedSession";
 import { SESSION_COMPACTION } from "../../src/core/session/compaction";
 import type { SessionCompaction } from "../../src/core/session/session";
@@ -208,24 +209,36 @@ export async function readFrame(
 }
 
 export const MINI = "mini-device";
+const MINI_NAME = "Studio Mac mini";
+/** As long as the name it takes, so a frame measured under either name holds for both. */
+const MINI_FIRST_NAME = "Office Mac mini";
+
+/** The bytes the paragraph naming the captain's computers adds to a prompt of a crewmate on `MINI`. */
+export const COMPUTERS_BYTES =
+  Buffer.byteLength(
+    JSON.stringify(
+      `\n\n${crewmateComputersNote({ here: MINI_NAME, workers: [{ name: MINI_NAME }], cardFiles: false })}`,
+    ),
+  ) - 2;
 
 /**
  * A crewmate in its first turn, on a supervisor whose computer that runs work answers `fields`. The
  * computer tells the app each time a conversation folds, as a current one does, so an order carries
- * no fold line until a fold is heard (`crewFolds.ts`), and no supervisor here, a restarted one
- * included, serves the captain's computers paragraph, which rides a turn until its conversation
- * holds the list (`computersNoteFor`), so a frame's bytes are the lines' own.
+ * no fold line until a fold is heard (`crewFolds.ts`). The first prompt there carries the paragraph
+ * naming the captain's computers (`computersNoteFor`), which a read of it lets later prompts leave
+ * out; after `rename` every prompt carries it again, in as many bytes, until one is read.
  */
 export async function running(
   fields: Parameters<typeof workComputer>[2] = {},
   crewmate = fakeCrewmate(),
   extras: SetupExtras = {},
 ) {
-  const listless = vi.spyOn(TaskPlacement.prototype, "computersFor").mockReturnValue({});
-  onTestFinished(() => listless.mockRestore());
+  let name = MINI_FIRST_NAME;
   const h = setup(crewmate, {
     ...extras,
-    machines: workComputer(MINI, "Studio Mac mini", {
+    machines: workComputer(MINI, MINI_NAME, {
+      nameOf: () => name,
+      placeOf: () => signInPlace({ name, onThisMac: false }),
       frameRoom: linkRoom(crewmate),
       reportsFolds: () => true,
       ...fields,
@@ -236,7 +249,10 @@ export async function running(
     intent: intentOf("make the meter count every press"),
   });
   await tick();
-  return { ...h, crewmate, taskId };
+  const rename = () => {
+    name = MINI_NAME;
+  };
+  return { ...h, crewmate, taskId, rename };
 }
 
 export function sha256(text: string): string {

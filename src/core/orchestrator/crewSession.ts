@@ -512,9 +512,7 @@ function servedCrewmateSpec(
         (spec.shell !== undefined || spec.machineId !== LOCAL_MACHINE_ID),
       spec.procedure,
       spec.fenced ? undefined : spec.tempDir,
-      spec.computers && crewmateCopiesFiles(spec)
-        ? { ...spec.computers, files: true }
-        : spec.computers,
+      spec.computers,
       // Its integrations' command rides the same channel, here or there.
       spec.integrations !== undefined &&
         (spec.shell !== undefined || spec.machineId !== LOCAL_MACHINE_ID),

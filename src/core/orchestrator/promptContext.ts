@@ -5,7 +5,7 @@ import { capWithOverflow } from "../overflow";
 import { CREWMATE_NO_OTHER_COMPUTERS, crewmateComputersNote } from "../pi/piResources";
 import { promptOrderArgs } from "../placed/placedSession";
 import { SESSION_COMPACTION, summaryCompaction } from "../session/compaction";
-import type { SessionCompaction } from "../session/session";
+import { LOCAL_MACHINE_ID, type SessionCompaction } from "../session/session";
 import { INBOX_ATTEMPT_MAX } from "../storage/inboxStore";
 import type { CrewCore } from "./crewCore";
 import { servesDirections } from "./crewDirections";
@@ -99,15 +99,15 @@ export type Remark = { mark: number; scope?: string };
  * and spelling of the channel included, whether or not a conversation is open there
  * (`CrewMachines.frameRoom`), or in the shortest envelope any link gives while none reaches it.
  * Other orders can grow the id before this one goes, so one it lets through can still be refused
- * there unsent. A running turn that takes steers
- * takes the row as a native steer, its line alone (`CrewWatch.sweepTaskLane`); otherwise the next
- * prompt carries it, with a started task in the backlog's lead, a renewed conversation's reason, a
- * report the last turn kept, a fold still to tell, the directions, the other pending requests, the
- * review assignment and the home's summary rule. Read without claiming, telling or writing
- * anything. A task with no open conversation is weighed as its reopen serves it: the directions
- * again, and the fold its record still holds untold (`CrewSessions.foldToTellOnOpen`); a review
- * assignment counts as last served. `bare` weighs the shortest order any route makes of the line
- * on any link: a steer under the shortest id in the shortest spelling (`shortestChannel`).
+ * there unsent. A running turn that takes steers takes the row as a native steer, its line alone
+ * (`CrewWatch.sweepTaskLane`); otherwise the next prompt carries it, with a started task in the
+ * backlog's lead, a renewed conversation's reason, a report the last turn kept, a fold still to
+ * tell, the directions, the captain's computers, the other pending requests, the review assignment
+ * and the home's summary rule. Read without claiming, telling or writing anything. A task with no
+ * open conversation is weighed as its reopen serves it: the directions and the computers again, and
+ * the fold its record still holds untold (`CrewSessions.foldToTellOnOpen`); a review assignment
+ * counts as last served. `bare` weighs the shortest order any route makes of the line on any link:
+ * a steer under the shortest id in the shortest spelling (`shortestChannel`).
  */
 export function candidateFrameBytes(
   core: CrewCore,
@@ -258,6 +258,14 @@ export function directionsFor(
     : undefined;
 }
 
+/** Whether an open on `machine` now would give its crewmate the files command (`CrewToolHooks`). */
+function offersFiles(core: CrewCore, machine: string): boolean {
+  return (
+    core.options.files !== undefined &&
+    (machine === LOCAL_MACHINE_ID || core.options.machines?.takesFiles?.(machine) === true)
+  );
+}
+
 /**
  * The paragraph naming the captain's computers (`crewmateComputersNote`), as
  * a turn of `task` carries it: whole, and only when its conversation does
@@ -266,22 +274,24 @@ export function directionsFor(
  * stays out of the stamped system prompt, so a change to it reaches a
  * running conversation as this message instead of starting it over, on
  * every model alike. A conversation told of other computers hears when none
- * is listed any more. A task with no open conversation is weighed with the
- * files command, the longer paragraph.
+ * is listed any more. The paragraph names the files command as the task's
+ * newest open found it; a task not opened since the app started is weighed
+ * as its computer offers the command now.
  */
 export function computersNoteFor(
   core: CrewCore,
   taskId: string,
   task: TaskRuntime | undefined,
 ): string | undefined {
-  const { computers } = core.placement.computersFor(core.facts.machineOf(taskId));
+  const machine = core.facts.machineOf(taskId);
+  const { computers } = core.placement.computersFor(machine);
   const conversation = task?.session?.sessionId;
   const held = task?.heldComputers;
   const block =
     computers && computers.workers.length > 0
       ? crewmateComputersNote({
           ...computers,
-          ...((task?.copiesFiles ?? !task?.session) ? { files: true } : {}),
+          ...((task?.copiesFiles ?? offersFiles(core, machine)) ? { files: true } : {}),
         })
       : held?.read === true && held.conversation === conversation
         ? CREWMATE_NO_OTHER_COMPUTERS
