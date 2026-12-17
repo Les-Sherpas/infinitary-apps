@@ -276983,6 +276983,7 @@ details[open]::details-content {
   /* accent — ice cyan, the Firstmate's light */
   --accent: #7fdcff;
   --accent-strong: #38aae6;
+  --accent-hover: #38aae6; /* an accent-filled control under the pointer; --on-accent reads at least 4.5:1 on it */
   --accent-dim: rgba(127, 220, 255, 0.14);
   --accent-glow: rgba(127, 220, 255, 0.35);
   --on-accent: #05070d; /* words and marks on an accent-filled control */
@@ -277031,6 +277032,7 @@ details[open]::details-content {
   --fg-3: #6c7891;
   --accent: #0e8fd0;
   --accent-strong: #0a72a8;
+  --accent-hover: #0c80bc; /* halfway to --accent-strong: --accent-strong itself leaves --on-accent at 3.8:1 */
   --accent-dim: rgba(14, 143, 208, 0.1);
   --accent-glow: rgba(14, 143, 208, 0.25);
   --on-accent: #05070d;
@@ -277658,6 +277660,7 @@ svg { ${pinned} }
     { name: "--fg-3", dark: "#7a86a0", light: "#6c7891" },
     { name: "--accent", dark: "#7fdcff", light: "#0e8fd0" },
     { name: "--accent-strong", dark: "#38aae6", light: "#0a72a8" },
+    { name: "--accent-hover", dark: "#38aae6", light: "#0c80bc" },
     { name: "--accent-dim", dark: "rgba(127, 220, 255, 0.14)", light: "rgba(14, 143, 208, 0.1)" },
     { name: "--accent-glow", dark: "rgba(127, 220, 255, 0.35)", light: "rgba(14, 143, 208, 0.25)" },
     { name: "--on-accent", dark: "#05070d", light: "#05070d" },
@@ -277995,6 +277998,12 @@ svg { ${pinned} }
     const onAccent = dark && contrast(bg0, accent) >= contrast("#ffffff", accent) ? bg0 : contrast("#ffffff", accent) >= contrast(SHIPPED_ON_ACCENT, accent) ? "#ffffff" : SHIPPED_ON_ACCENT;
     if (contrast(onAccent, accent) < FLOORS.onAccent)
       moved.push(`button words on accent reach only ${contrast(onAccent, accent).toFixed(1)}:1`);
+    const accentHover = lift(
+      accentStrong,
+      onAccent,
+      FLOORS.onAccent,
+      luminance(onAccent) < luminance(accentStrong)
+    ).color;
     const line2 = fromLch(dark ? { L: 0.777, C: 0.113, H: hue } : { L: 0.323, C: 0.076, H: hue });
     const idle = fromLch({ L: dark ? 0.519 : 0.672, C: 0.04, H: hue });
     const slotLow = fromLch({ L: dark ? 0.663 : 0.672, C: 0.034, H: hue });
@@ -278029,6 +278038,7 @@ svg { ${pinned} }
       "--fg-3": fg3,
       "--accent": accent,
       "--accent-strong": accentStrong,
+      "--accent-hover": accentHover,
       "--accent-dim": rgba(accent, dim),
       "--accent-glow": rgba(accent, dark ? 0.35 : 0.25),
       "--ok": accent,

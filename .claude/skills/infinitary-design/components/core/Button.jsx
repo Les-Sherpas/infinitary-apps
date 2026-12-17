@@ -13,7 +13,7 @@ const sizes={sm:{padding:"6px 12px",fontSize:"var(--text-sm)"},md:{padding:"9px 
 export function Button({variant="primary",size="md",disabled,pending,pendingLabel="Working...",off,note,icon,children,style,onClick,...rest}){
   const [hover,setHover]=React.useState(false);
   const unavailable=disabled||pending;
-  const hoverStyle=hover&&!unavailable&&!off?(variant==="primary"?{background:"var(--accent-strong)"}:variant==="danger"?{background:"var(--danger-dim)"}:{background:"var(--bg-3)",color:"var(--fg-1)"}):{};
+  const hoverStyle=hover&&!unavailable&&!off?(variant==="primary"?{background:"var(--accent-hover)"}:variant==="danger"?{background:"var(--danger-dim)"}:{background:"var(--bg-3)",color:"var(--fg-1)"}):{};
   return <button disabled={unavailable} aria-busy={pending||undefined} aria-disabled={off||undefined} aria-description={note} onClick={off?undefined:onClick} onMouseEnter={()=>setHover(true)} onMouseLeave={()=>setHover(false)}
     style={{...base,...variants[variant],...sizes[size],...(unavailable||off?{opacity:0.4,cursor:"default"}:{}),...hoverStyle,...style,...(pending?{transition:"none"}:{})}} {...rest}>
     {icon}{pending===undefined?children:<span style={{display:"grid"}}>
