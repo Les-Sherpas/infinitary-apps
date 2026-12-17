@@ -68,6 +68,8 @@ export const MAC_UNIT_FILES = [
   "tests/local-codesign.test.ts",
   "tests/release-contract.test.ts",
   "tests/cask-consumers.test.ts",
+  // ditto: the installed check's byte-tampered copy, made beside the kept signed copies.
+  "tests/installer-tampered-copy.test.ts",
   // LaunchServices and Apple's compiler: the app's own executables.
   "tests/mac-app-launcher.test.ts",
   // ImageIO's conversion of the App Store's pictures (scripts/app-store-opaque.swift).

@@ -868,6 +868,7 @@ It builds real release binaries at ordered fixture versions, notarizes them, and
 Each version builds into its own folder and is sent to Apple as soon as it passes the signed check; its notarization, Gatekeeper check, kept zip and disk image finish in the background while the next version builds (`scripts/build-installer-fixtures.sh`).
 The step waits for every version's finishing and fails, naming the versions, when any one failed.
 The invalid-signature copy is not built or uploaded: the installed check makes it from the next alpha's zip after checking that zip's recorded digest, adds one byte to its `app.asar` and records the new zip's own digest (`scripts/installer-tampered-copy.ts`).
+It and that digest go into the local feed's own folder, beside links to the signed copies, so the signed copies' folder the build job keeps stays exactly as built and passes a reuse's inventory check.
 The packager's automatic notarization is disabled: `scripts/installer-notarize.ts`, the guarded entry to the release's `scripts/notarize.ts`, submits each app and disk image once, saves its submission ID and artifact digest, and reads that same submission until Apple accepts or rejects it.
 The upload streams normal output and saves the assigned ID before the upload finishes; JSON output would withhold it until the command ends.
 Uploads use the enclosing workflow's time limit, not the two-minute deadline for status and ticket commands.
@@ -935,6 +936,7 @@ The normal release call supplies no declaration and still builds fresh copies.
 Preparing this route does not itself authorize a verification run, new signing or publication.
 
 `scripts/installer-reuse.ts` checks the clean checkout and exact declared differences, then reads the original run, artifact and successful build through the job's read-only GitHub access.
+The original run is a `verify.yml` installer request or an alpha's `release.yml` run, and its build is the one job named as that workflow calls `mac-installer.yml` (the signed installer checks or the publication gate), whatever started it.
 The artifact must belong to that run and workflow version and have been created during the original build job, whose signing step passed; that job's own installed check, which is why it kept the copies, may have failed.
 The selected artifact ID and SHA-256 are explicit, and an expired, missing or changed artifact fails rather than silently starting a build.
 The download streams to disk, matches GitHub's byte count and the declared archive digest, and forwards no GitHub sign-in header to the download host.

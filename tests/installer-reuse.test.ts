@@ -3,12 +3,14 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, it, vi } from "vitest";
+import { TRIGGERS } from "../scripts/ci-job-names.mjs";
 import {
   checkReuseMetadata,
   checkReuseTree,
   type InstallerReusePlan,
   installerReusePlan,
   reuseInstallerFixtures,
+  SIGNED_BUILD_JOBS,
   SIGNED_BUILD_STEP,
 } from "../scripts/installer-reuse";
 import { hostEnv } from "../src/core/hostEnv";
@@ -39,6 +41,7 @@ function records(plan = recordedPlan, size = 3463146283) {
     run: {
       id: plan.runId,
       head_sha: plan.sourceHead,
+      path: ".github/workflows/verify.yml",
       status: "completed",
       conclusion: "failure",
       run_attempt: 1,
@@ -113,6 +116,145 @@ function checkedInBuild(signed: "success" | "failure") {
 it("accepts copies a build job kept after its own installed check failed", () => {
   const { run, artifact, jobs } = checkedInBuild("success");
   expect(checkReuseMetadata(recordedPlan, run, artifact, jobs).build.id).toBe(jobs[0]?.id);
+});
+
+// INF-8488: an alpha's publication gate in release.yml calls the same build
+// job, which keeps its copies when its own installed check fails. These are
+// alpha run 47006533527's records as GitHub gave them, with run 47020547564's
+// reuse request, which they refused. The artifact's own record has expired:
+// its id, digest and size are the build job's log's, its time the upload's start.
+const alphaPlan: InstallerReusePlan = {
+  runId: 47006533527,
+  artifactId: 15676314598,
+  artifactSha256: "0fb16e0b6876f2b3dcba3a43f0b669212d8f831df8deec5632f6a1472d991038",
+  sourceHead: "73fa2013e06fc2e6e81e70009e9dfa0524e7e0e0",
+  checkHead: "3a94580c3789b9e29f8fa6fbc4a69956f124b0f6",
+  changedPaths: [
+    "docs/alpha.md",
+    "release-notes/changes/installer-check-shallow-core-tap.json",
+    "scripts/installer-homebrew.ts",
+    "tests/cask-consumers.test.ts",
+  ],
+  sameApplication: true,
+  applicability:
+    "Only the installed check's Homebrew preparation, its test, its documentation and a release-notes exclusion differ; none of them is packaged into the app, so the signed copies built at the source commit are the same application.",
+};
+function alphaRecords() {
+  return {
+    run: {
+      id: alphaPlan.runId,
+      head_sha: alphaPlan.sourceHead,
+      path: ".github/workflows/release.yml",
+      status: "completed",
+      conclusion: "failure",
+      run_attempt: 1,
+    },
+    artifact: {
+      id: alphaPlan.artifactId,
+      name: "signed-installer-fixtures",
+      expired: false,
+      digest: `sha256:${alphaPlan.artifactSha256}`,
+      size_in_bytes: 3302655141,
+      created_at: "2026-12-03T01:49:48Z",
+      workflow_run: { id: alphaPlan.runId, head_sha: alphaPlan.sourceHead },
+    },
+    build: {
+      id: 143914733654,
+      run_attempt: 1,
+      name: "Automatic alpha · Signed installer publication gate / Automatic alpha · Build signed test copies (Mac)",
+      head_sha: alphaPlan.sourceHead,
+      status: "completed",
+      conclusion: "failure",
+      started_at: "2026-12-03T00:54:22Z",
+      completed_at: "2026-12-03T02:02:26Z",
+      steps: [
+        { name: SIGNED_BUILD_STEP, conclusion: "success" },
+        {
+          name: "Verify native updates without Homebrew, then signed cask updates",
+          conclusion: "failure",
+        },
+        { name: "Keep the signed copies for a reuse", conclusion: "success" },
+      ],
+    },
+  };
+}
+
+it("accepts the copies a failed alpha's publication gate kept", () => {
+  const { run, artifact, build } = alphaRecords();
+  // What main.yml's run 110 dispatched alpha run 47006533527 with.
+  const named = runJobNames("release.yml", {
+    github: {
+      event_name: "workflow_dispatch",
+      repository: "infinitary-labs/infinitary-apps",
+      ref: "refs/heads/main",
+      sha: alphaPlan.sourceHead,
+    },
+    inputs: {
+      channel: "alpha",
+      candidate: alphaPlan.sourceHead,
+      main_run: "47006469338",
+      main_run_number: "110",
+    },
+    needs: {
+      resolve: { result: "success", outputs: { installer_source: alphaPlan.sourceHead } },
+      // windows.yml's build, whose output lists the rounds its check runs.
+      build: { result: "success", outputs: { rounds: "[1]", round_count: "1", checks: "[]" } },
+    },
+  }).find((name) => name.endsWith("Build signed test copies (Mac)"));
+  expect(named).toBe(build.name);
+  expect(checkReuseMetadata(alphaPlan, run, artifact, [build]).build.id).toBe(build.id);
+});
+
+// INF-8488's rule, bounded: a reuse accepts the copies of exactly one build
+// job, named as the run's own workflow calls mac-installer.yml (verify.yml's
+// installer request or release.yml's publication gate), under any trigger.
+// Every trigger; verify.yml, release.yml and a workflow that calls neither;
+// every set of up to two jobs from both callers' builds, verify.yml's build
+// by its name before the trigger-first rename, and a job of the gate's call
+// that builds nothing.
+it("accepts only one build of the run's own workflow, under every trigger", () => {
+  const { run, artifact, build } = alphaRecords();
+  const verify = ".github/workflows/verify.yml";
+  const release = ".github/workflows/release.yml";
+  expect([...SIGNED_BUILD_JOBS.keys()].sort()).toEqual([release, verify]);
+  for (const trigger of TRIGGERS) {
+    const jobs = [
+      {
+        name: `${trigger} · Signed installer checks / ${trigger} · Build signed test copies (Mac)`,
+        producer: verify,
+      },
+      {
+        name: "Verify signed installer and updater / Build signed verification copies",
+        producer: verify,
+      },
+      {
+        name: `${trigger} · Signed installer publication gate / ${trigger} · Build signed test copies (Mac)`,
+        producer: release,
+      },
+      {
+        name: `${trigger} · Signed installer publication gate / ${trigger} · Install and update (Mac; Apple silicon)`,
+        producer: null,
+      },
+    ];
+    const sets = [[], ...jobs.map((job) => [job])];
+    jobs.forEach((first, at) => {
+      for (const second of jobs.slice(at)) sets.push([first, second]);
+    });
+    for (const path of [verify, release, ".github/workflows/main.yml"])
+      for (const set of sets) {
+        const listed = set.map((job, index) => ({
+          ...build,
+          id: build.id + index,
+          name: job.name,
+        }));
+        const check = () => checkReuseMetadata(alphaPlan, { ...run, path }, artifact, listed);
+        const own = set.filter((job) => job.producer === path);
+        const at = `${path}: ${JSON.stringify(set.map((job) => job.name))}`;
+        if (own.length === 1) expect(check().build.name, at).toBe(own[0]?.name);
+        else if (path.endsWith("main.yml")) expect(check, at).toThrow("neither");
+        else expect(check, at).toThrow("exactly once");
+      }
+  }
 });
 
 it.each([

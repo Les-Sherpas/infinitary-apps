@@ -101,6 +101,21 @@ export function checkReuseTree(
 // mac-installer.yml's build job's step that signs, notarizes and verifies the copies.
 export const SIGNED_BUILD_STEP = "Build and notarize the verification copies without publishing";
 
+// The job that builds and keeps the signed copies, under each workflow that
+// calls mac-installer.yml, by the name it had before the trigger-first rename
+// (scripts/ci-job-names.mjs): verify.yml's installer request, and an alpha's
+// publication gate in release.yml. A Map, so no inherited key reads as a producer.
+export const SIGNED_BUILD_JOBS: ReadonlyMap<string, string> = new Map([
+  [
+    ".github/workflows/verify.yml",
+    "Verify signed installer and updater / Build signed verification copies",
+  ],
+  [
+    ".github/workflows/release.yml",
+    "Signed installer publication gate / Build signed verification copies",
+  ],
+]);
+
 export function checkReuseMetadata(
   plan: InstallerReusePlan,
   runValue: unknown,
@@ -111,6 +126,7 @@ export function checkReuseMetadata(
     .object({
       id: z.number(),
       head_sha: commit,
+      path: z.string(),
       status: z.string(),
       run_attempt: z.number().int().positive(),
     })
@@ -167,12 +183,12 @@ export function checkReuseMetadata(
     run.head_sha,
     "The artifact's workflow version differs",
   );
-  const builds = jobs.filter(
-    // Read by the name it had before the trigger-first rename (scripts/ci-job-names.mjs).
-    (job) =>
-      legacyJobName(job.name) ===
-      "Verify signed installer and updater / Build signed verification copies",
+  const buildName = SIGNED_BUILD_JOBS.get(run.path);
+  assert(
+    buildName,
+    "The original run is neither a verify.yml installer request nor a release's publication gate",
   );
+  const builds = jobs.filter((job) => legacyJobName(job.name) === buildName);
   assert.equal(builds.length, 1, "The original signed build must be identified exactly once");
   const build = builds[0];
   assert(build, "The original signed build is missing");
@@ -396,6 +412,7 @@ export async function reuseInstallerFixtures(options: ReuseOptions): Promise<voi
         {
           ...plan,
           repository,
+          workflow: metadata.run.path,
           workflowHead: metadata.run.head_sha,
           originalAttempt: metadata.build.run_attempt,
           readRunAttempt: metadata.run.run_attempt,

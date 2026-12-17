@@ -755,6 +755,7 @@
         "!tests/wsl-evidence.test.ts",
         "!tests/wsl-over-ssh.test.ts",
         "!tests/installer-reuse.test.ts",
+        "!tests/installer-tampered-copy.test.ts",
         "!tests/e2e-contract-lint.test.ts",
         "!tests/e2e-lanes.test.ts",
         "!tests/failure-annotations.test.ts",

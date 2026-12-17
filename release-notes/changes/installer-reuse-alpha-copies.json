@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "installer-reuse-alpha-copies",
+      "reason": "Release checks only: a repair of a failed alpha's signed installer check can now reuse the signed copies that alpha kept, because the reuse check recognizes an alpha's build job and the installed check no longer adds its tampered copy to the kept folder; the app is unchanged."
+    }
+  ]
+}

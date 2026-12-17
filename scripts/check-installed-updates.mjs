@@ -34,9 +34,10 @@ mkdirSync(evidence, { recursive: true });
 const versions = JSON.parse(readFileSync(join(fixtures, "versions.json"), "utf8"));
 const source = JSON.parse(readFileSync("packaging/release-source.json", "utf8"));
 const ownership = JSON.parse(readFileSync("packaging/mac-installation.json", "utf8"));
-// The byte-tampered copy the "signature" download serves is made here, not uploaded.
+// The byte-tampered copy the "signature" download serves is made here, not uploaded,
+// into the feed's own folder: the signed copies' folder stays as built for a reuse.
 checkpoint("Making the byte-tampered copy from the next alpha's verified zip");
-await makeTamperedCopy(fixtures, versions.alphaAfter, work);
+const feedFiles = await makeTamperedCopy(fixtures, versions.alphaAfter, work);
 const { env: appEnv, launch: launchValues } = installerAppEnvironment(home, process.env);
 assert.notEqual(spawnSync("/usr/bin/which", ["brew"], { env: appEnv }).status, 0);
 function run(command, args, options = {}) {
@@ -251,7 +252,7 @@ try {
   }
   feed({});
   const serverLog = openSync(join(evidence, "feed-server.log"), "a");
-  server = spawn("/usr/bin/sudo", ["-E", process.execPath, "scripts/installer-feed-server.mjs", fixtures, control, certificate, key], { env: installerServerEnvironment(appEnv, process.env), stdio: ["ignore", serverLog, serverLog] });
+  server = spawn("/usr/bin/sudo", ["-E", process.execPath, "scripts/installer-feed-server.mjs", feedFiles, control, certificate, key], { env: installerServerEnvironment(appEnv, process.env), stdio: ["ignore", serverLog, serverLog] });
   closeSync(serverLog);
   await expect.poll(() => existsSync(`${control}.ready`), { timeout: 20_000 }).toBe(true);
 
