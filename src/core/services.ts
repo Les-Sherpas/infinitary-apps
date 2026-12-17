@@ -456,6 +456,7 @@ export async function createServices(
   const crewLive = new CrewLiveText();
   let scheduleWorkPresentation: (trigger?: string) => void = () => {};
   let crewCountsPass: () => void = () => {};
+  let awakeBackgroundMoved: () => void = () => {};
   // Every event broadcast passes one seam (eventSeam.ts).
   const eventSeam = createEventSeam({ tasks, activity, sharing, crewLive, emit });
   const broadcastEvent = eventSeam.broadcastEvent;
@@ -496,7 +497,10 @@ export async function createServices(
     rows: jobRows,
     onExit: (exit) => jobEnds.exited(exit),
     now: ticker.now,
-    onChange: () => scheduleWorkPresentation("jobs"),
+    onChange: () => {
+      scheduleWorkPresentation("jobs");
+      awakeBackgroundMoved();
+    },
     shellGroups,
   });
   // A refresh can un-bench a quota-benched Firstmate; wired after creation.
@@ -1042,7 +1046,11 @@ export async function createServices(
     quota,
     broadcastEvent,
     scheduleWorkPresentation: () => scheduleWorkPresentation("crew"),
-    crewCountsPass: () => crewCountsPass(),
+    // A crewmate's client, or the computer running it, counts its background work through this.
+    crewCountsPass: () => {
+      crewCountsPass();
+      awakeBackgroundMoved();
+    },
     notifier,
     cardDrafts,
     emit,
@@ -1168,6 +1176,8 @@ export async function createServices(
   const awake = startHomeAwake({
     host,
     tasks,
+    jobs,
+    crew: supervisor.facts,
     models: decisions,
     directions: knowledge.directions,
     work: workDevices,
@@ -1178,6 +1188,7 @@ export async function createServices(
     },
     changed: () => awakeComputers?.refresh(),
   });
+  awakeBackgroundMoved = awake.backgroundMoved;
   const { computers, setup: deviceSetup } = homeDevices.attachCrew({
     supervisor,
     placed,
