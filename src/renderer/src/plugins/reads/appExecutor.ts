@@ -113,6 +113,8 @@ const PUSHES: Record<Exclude<CorePushChannel, "inf:event">, ReadApi["onPush"]> =
   "inf:settings:dictation": (_channel, listener) =>
     window.infinitary.settings.onDictation(listener),
   "inf:sharing": (_channel, listener) => window.infinitary.settings.onSharing(listener),
+  // Cards shared as links: no read names it; Settings and the Share panel subscribe directly.
+  "inf:card-links": (_channel, listener) => window.infinitary.cardLinks.onChange(listener),
   // The release notes the app showed: no read names it; the shell store subscribes directly.
   "inf:release-notes": (_channel, listener) => window.infinitary.releaseNotes.onChange(listener),
   // The sign-ins where projects live (git integration PR 1.2): the Projects

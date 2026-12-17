@@ -1008,6 +1008,10 @@
   "settingsGeneralResetKeep": "全部保留",
   "settingsGeneralResetKeeps": "你自己資料夾中的專案會保留所有檔案和提交。如果只想清除任務，請使用「清除任務資料」。",
   "settingsGeneralResetKeptFiles": "已關閉任務保留的工作檔案（{size}）也會刪除。",
+  "settingsGeneralResetOpenLinks": {
+    "plural": "count",
+    "other": "{count} 個分享卡片的連結會先結束。"
+  },
   "settingsGeneralResetOpenTasks": {
     "plural": "count",
     "other": "{count} 項進行中的任務會停止。"
@@ -1543,6 +1547,8 @@
   "settingsPolicyBrowserHttp": "未加密 http 網站",
   "settingsPolicyBrowserHttpOff": "關閉。網站沒有透過 https 回應時，任務瀏覽器不會提供透過未加密 http 開啟它。",
   "settingsPolicyBrowserOff": "已關閉。船員不會在自己的瀏覽器中開啟任何網頁。",
+  "settingsPolicyCardSharing": "卡片連結",
+  "settingsPolicyCardSharingOff": "已關閉。任何人都無法以連結分享卡片。",
   "settingsPolicyDiagnostics": "診斷",
   "settingsPolicyDiagnosticsOff": "已關閉。Infinitary 不會從這台電腦或與它配對的手機傳送診斷。",
   "settingsPolicyFrom": "來自{sources}",
@@ -2103,6 +2109,10 @@
   "settingsSharingAskContribute": "貢獻",
   "settingsSharingAskNotNow": "暫時不要",
   "settingsSharingAskTitle": "要幫助下一個模型學習嗎？",
+  "settingsSharingCardLinkUntil": "至 {date}",
+  "settingsSharingCardLinks": "卡片連結",
+  "settingsSharingCardLinksDescription": "你以連結分享的卡片。拿到連結的人在連結結束前都能看到對應的卡片。",
+  "settingsSharingCardLinksNone": "沒有開放中的連結。",
   "settingsSharingCatalog": "診斷可能傳送的所有內容",
   "settingsSharingCatalogNote": "每個事件還會附上程式版本和安裝 ID，除此之外什麼都沒有：沒有你寫的文字、沒有名稱、沒有路徑。",
   "settingsSharingContribution": "貢獻",

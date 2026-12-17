@@ -12,6 +12,8 @@ source:
     "0b427edae1f8b233"
   "#your-other-computers-and-your-phone":
     "e58b76ef31690fec"
+  "#a-card-you-share-as-a-link":
+    "fc7f22cd1efd2588"
   "#integrations-you-connect":
     "dd7b886dec3befd4"
   "#decision-models-you-turn-on":
@@ -85,6 +87,15 @@ Cài đặt → **Thiết bị** cho biết cách chúng tìm thấy máy đó.
 Thông tin đăng nhập bạn nhập cho một máy tính khác được gửi đến máy tính đó một lần.
 Máy tính nơi thuyền phó của bạn ở không giữ bản sao nào.
 Xem [Các máy tính khác của bạn](/vi/your-other-computers/).
+
+## Thẻ bạn chia sẻ dưới dạng liên kết {#a-card-you-share-as-a-link}
+
+Khi bạn nhấn **Tạo liên kết** hoặc **Cập nhật liên kết** trong bảng Chia sẻ của một thẻ, thẻ đó được gửi đến dịch vụ chia sẻ của chúng tôi, được niêm phong trên máy tính của bạn bằng một khóa là một phần của liên kết, nên chúng tôi không đọc được.
+Nó chỉ mang những gì bảng đã cho bạn thấy: những gì bạn đã ẩn vẫn bị ẩn, còn chuỗi trao đổi, tác vụ và tệp đính kèm ở lại trên máy tính của bạn.
+Các phiếu và ghi chú trên trang được niêm phong theo cùng cách.
+**Kết thúc liên kết** xóa tất cả.
+Trước khi bạn chia sẻ, menu **⋯** của thẻ chỉ hỏi dịch vụ chia sẻ xem nó có nhận liên kết không, mà không mang theo gì của thẻ.
+Xem [Chia sẻ thẻ dưới dạng liên kết](/vi/share-a-card/).
 
 ## Các tích hợp bạn kết nối {#integrations-you-connect}
 

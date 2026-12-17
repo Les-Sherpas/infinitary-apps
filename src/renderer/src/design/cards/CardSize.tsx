@@ -47,6 +47,11 @@ export type CardSize = {
   "aria-keyshortcuts"?: string | undefined;
   /** The command it runs, while that has a key, for the key reminder (`useCommandKeys`). */
   "data-key-command"?: AnyCommandId | undefined;
+  /**
+   * The card's ⋯ menu, drawn first in its corner after Point at: Share, on a card that can be shared
+   * (docs/card-links.md, "The Share panel"). Absent on every other entry.
+   */
+  menu?: React.ReactNode;
 };
 
 export const CardSizeContext = createContext<CardSize | null>(null);
@@ -165,6 +170,7 @@ export function CardCorner({
       }}
     >
       {lead}
+      {size?.menu}
       <CardFindButton />
       <CardSizeToggle />
       <IconButton

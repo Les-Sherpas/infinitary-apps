@@ -92,6 +92,17 @@ export class CardResolutions {
     this.directionRetention = retains;
   }
 
+  private answeredListener: ((card: Card, said: string | undefined) => void) | undefined;
+
+  /**
+   * Hears each card the captain or its author answered, with the chosen button's words when the answer was a choice:
+   * its card links close voting (docs/card-links.md, "Update, decide and end"). A withdrawal and a put-off answer
+   * nothing, so it hears neither.
+   */
+  setAnsweredListener(listener?: (card: Card, said: string | undefined) => void): void {
+    this.answeredListener = listener;
+  }
+
   record(
     card: Card,
     resolved: CardResolved,
@@ -102,6 +113,9 @@ export class CardResolutions {
   ): boolean {
     const tasks = this.host.tasks;
     const { how, action } = resolved;
+    const chosen = how === "chose" ? card.actions.find((entry) => entry.id === action) : undefined;
+    if (!withdrawsAsk(how) && chosen?.until === undefined)
+      this.answeredListener?.(card, chosen?.label);
     const event = {
       cardId: card.id,
       title: card.title,

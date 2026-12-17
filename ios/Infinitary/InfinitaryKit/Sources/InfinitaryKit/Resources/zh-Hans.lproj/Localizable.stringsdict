@@ -885,6 +885,34 @@
       <string>%1$@ 有 %2$ld 次已保存的重置可以立即使用，用来恢复额度。</string>
     </dict>
   </dict>
+  <key>cardShareDayCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>%1$ld 天</string>
+    </dict>
+  </dict>
+  <key>cardShareDetailCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>%1$ld 次</string>
+    </dict>
+  </dict>
   <key>cardSkipStripExempt</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -2969,6 +2997,20 @@
       <string>ld</string>
       <key>other</key>
       <string>改为“%2$@”会立即永久删除 %1$ld 个任务保留的文件。</string>
+    </dict>
+  </dict>
+  <key>settingsGeneralResetOpenLinks</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>%1$ld 个分享卡片的链接会先结束。</string>
     </dict>
   </dict>
   <key>settingsGeneralResetOpenTasks</key>

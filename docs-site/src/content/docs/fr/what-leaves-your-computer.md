@@ -12,6 +12,8 @@ source:
     "0b427edae1f8b233"
   "#your-other-computers-and-your-phone":
     "e58b76ef31690fec"
+  "#a-card-you-share-as-a-link":
+    "fc7f22cd1efd2588"
   "#integrations-you-connect":
     "dd7b886dec3befd4"
   "#decision-models-you-turn-on":
@@ -85,6 +87,15 @@ Réglages → **Appareils** indique comment ils le trouvent.
 Une connexion que vous saisissez pour un autre ordinateur va une fois à cet ordinateur.
 L’ordinateur où vit votre second n’en garde aucune copie.
 Voir [Vos autres ordinateurs](/fr/your-other-computers/).
+
+## Une carte que vous partagez sous forme de lien {#a-card-you-share-as-a-link}
+
+Quand vous appuyez sur **Créer le lien** ou **Mettre à jour le lien** dans le panneau de partage d’une carte, cette carte part vers notre service de partage, scellée sur votre ordinateur avec une clé qui fait partie du lien, si bien que nous ne pouvons pas la lire.
+Elle ne transporte que ce que le panneau vous a montré : ce que vous avez masqué reste masqué, et le fil, la tâche et les fichiers joints restent sur votre ordinateur.
+Les votes et les notes sur la page sont scellés de la même façon.
+**Mettre fin au lien** supprime le tout.
+Avant que vous partagiez, le menu **⋯** d’une carte demande seulement au service de partage s’il accepte des liens, sans rien transporter de la carte.
+Voir [Partager une carte sous forme de lien](/fr/share-a-card/).
 
 ## Les intégrations que vous connectez {#integrations-you-connect}
 

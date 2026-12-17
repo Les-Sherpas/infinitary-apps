@@ -68,6 +68,8 @@
   "commandCardsQuestionWords": "결정, 선택, 옵션, 답, 이동",
   "commandCardsSelectWords": "카드에서 단어 선택",
   "commandCardsSelectWordsWords": "비주얼, vim, 선택, 강조, 복사, 주석",
+  "commandCardsShare": "카드를 링크로 공유",
+  "commandCardsShareWords": "링크, 웹, 게시, url, 보내기",
   "commandCardsShowActivity": "활동 보기",
   "commandCardsShowActivityWords": "작업, 기록, 탭, 타임라인, 내역",
   "commandCardsShowBrowser": "브라우저 보기",

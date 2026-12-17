@@ -1062,6 +1062,13 @@
   "settingsGeneralResetKeep": "Оставить всё как есть",
   "settingsGeneralResetKeeps": "Проекты в ваших собственных папках сохранят все файлы и коммиты. Чтобы очистить только задачи, используйте «Безвозвратно удалить данные задач».",
   "settingsGeneralResetKeptFiles": "Хранимые рабочие файлы закрытых задач ({size}) тоже будут удалены.",
+  "settingsGeneralResetOpenLinks": {
+    "plural": "count",
+    "one": "Сначала будет закрыта {count} ссылка на общую карточку.",
+    "few": "Сначала будут закрыты {count} ссылки на общие карточки.",
+    "many": "Сначала будут закрыты {count} ссылок на общие карточки.",
+    "other": "Сначала будут закрыты {count} ссылки на общие карточки."
+  },
   "settingsGeneralResetOpenTasks": {
     "plural": "count",
     "one": "{count} открытая задача будет остановлена.",
@@ -1639,6 +1646,8 @@
   "settingsPolicyBrowserHttp": "Сайты по незашифрованному http",
   "settingsPolicyBrowserHttpOff": "Выключено. Если сайт не отвечает по https, браузер задачи не предлагает открыть его по незашифрованному http.",
   "settingsPolicyBrowserOff": "Отключены. Экипаж не открывает веб-страницы в собственном браузере.",
+  "settingsPolicyCardSharing": "Ссылки на карточки",
+  "settingsPolicyCardSharingOff": "Отключены. Никто не может поделиться карточкой по ссылке.",
   "settingsPolicyDiagnostics": "Диагностика",
   "settingsPolicyDiagnosticsOff": "Отключена. Infinitary не отправляет диагностику с этого компьютера и связанных с ним телефонов.",
   "settingsPolicyFrom": "Источник: {sources}",
@@ -2241,6 +2250,10 @@
   "settingsSharingAskContribute": "Внести вклад",
   "settingsSharingAskNotNow": "Не сейчас",
   "settingsSharingAskTitle": "Помочь следующей модели учиться?",
+  "settingsSharingCardLinkUntil": "До {date}",
+  "settingsSharingCardLinks": "Ссылки на карточки",
+  "settingsSharingCardLinksDescription": "Карточки, которыми вы поделились по ссылке. Любой, у кого есть ссылка, видит её карточку, пока ссылка не закрыта.",
+  "settingsSharingCardLinksNone": "Открытых ссылок нет.",
   "settingsSharingCatalog": "Всё, что может отправлять «Диагностика»",
   "settingsSharingCatalogNote": "Каждое событие также содержит версию приложения и идентификатор установки — и больше ничего: ни вашего текста, ни имён, ни путей.",
   "settingsSharingContribution": "Вклад",

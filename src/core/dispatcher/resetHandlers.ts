@@ -61,6 +61,15 @@ export function resetDeps(services: CoreServices): ResetPrepareDeps {
   // dispatcher over services that carry no paths reads nothing yet.
   const dataDir = () => services.paths.userData;
   return {
+    // Absent from services built without them, as some tests build them.
+    ...(services.cardLinks
+      ? {
+          cardLinks: {
+            openCount: () => services.cardLinks.openCount(),
+            endAll: () => services.cardLinks.endAll(),
+          },
+        }
+      : {}),
     devices: () => services.computers.list(),
     removeDevice: (id) => services.devices.remove(id),
     // A computer none of whose connections is up now cannot hear its removal:

@@ -19,7 +19,9 @@ Two switches on Settings → General → Sharing are the only switches that send
 
 Whatever the switches say, the update check an installed copy already makes carries a yes/no active mark ("The update check's active mark" below), and the section says so in a line under them.
 The one other thing that reaches a service of ours is a card notification for a paired phone that turned them on, sealed under that phone's key so we cannot read it, through the push relay (`docs/phone-push.md`, and the draft terms' section 2).
-That relay is the one service of ours a person's work passes through, and it cannot open what it forwards.
+A card the person shares as a link leaves only on their press of Create link or Update link, sealed under the link's own key so we cannot read it, to the share service, and ending the link deletes it (`docs/card-links.md`, "Sharing from the app").
+Before that press, a card's menu asks the share service only whether it takes links, carrying nothing of the card, and only as the menu opens.
+Those two are the services of ours a person's work passes through, and neither can open what it keeps or forwards.
 When built-in Tailscale is turned on in Settings → Devices (off by default), Tailscale's log upload stays off (`ts_omit_logtail`), while Tailscale's coordination server learns the device's name, addresses and online times.
 A `/feedback` report is not a switch: the person reads it whole and publishes it themselves, as a public issue on Infinitary's own project (`docs/feedback.md`).
 A phone's Report is not a switch either: the person sends one report of a model's words, as typed facts and never the words ("A report of a model's words" below).

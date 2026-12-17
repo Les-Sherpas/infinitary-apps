@@ -1,0 +1,297 @@
+import { createHash } from "node:crypto";
+import { cardBodyMarkup, escapeHtml } from "@shared/cardBodyMarkup";
+import type { PrivateDetail, ShareChoices, ShareLook } from "@shared/cardLinks";
+import {
+  CARD_PICTURE_HOST,
+  CARD_TYPEFACE_HOST,
+  parseCardPictureFileName,
+  parseCardTypefaceFileName,
+} from "@shared/cardPictures";
+import type { Card } from "@shared/cards";
+import { APP_FRAME_SCHEME } from "@shared/csp";
+import { wordSaidBody } from "@shared/i18n/said";
+import { VOTE_QUESTIONS_MAX } from "@shared/plugins/frameVoteScript";
+import { cardCarriesScripts } from "@shared/share/cardScripts";
+import type { SharedCard } from "@shared/share/sharedCard";
+import { ElementType, parseDocument } from "htmlparser2";
+import { withoutMetadata } from "./pictureMetadata";
+import { detailsIn, hideIn, type PrivateDetailFinder } from "./privateDetails";
+
+/**
+ * The copy of a card that leaves as a link (docs/card-links.md, "The copy"): the body's markup as the card frame draws
+ * it, every private detail the author did not show and every word they chose hidden, pictures carried inside it without
+ * their metadata - or left out - and nothing that names a file, a task or a place on this computer. The same walk makes
+ * the Share panel's preview, which keeps the pictures at the app's own addresses for the window to draw.
+ */
+
+type Node = {
+  type: string;
+  name?: string;
+  data?: string;
+  attribs?: Record<string, string>;
+  children?: Node[];
+  parent?: Node | null;
+  startIndex?: number | null;
+  endIndex?: number | null;
+};
+
+/** Reads a card's kept file by the task that owns it and its minted name; undefined when it is not there. */
+export type CardFileReader = (taskId: string, fileName: string) => Buffer | undefined;
+
+type Edit = { start: number; end: number; text: string };
+
+const FRAME_PREFIX = `${APP_FRAME_SCHEME}://`;
+const PICTURE_PREFIX = `${FRAME_PREFIX}${CARD_PICTURE_HOST}/`;
+const TYPEFACE_ADDRESS = new RegExp(
+  `${APP_FRAME_SCHEME}://${CARD_TYPEFACE_HOST}/([A-Za-z0-9_.-]+)`,
+  "g",
+);
+/**
+ * Any other address at the app's own scheme in a style or script - a recording, a sound, a data file or a log, which
+ * stay on this computer - but the design system's typefaces, which the page carries itself.
+ */
+const FRAME_ADDRESS = new RegExp(`${APP_FRAME_SCHEME}://(?!fonts/)[^\\s"')]*`, "g");
+
+function attributeText(value: string): string {
+  return value.replaceAll("&", "&amp;").replaceAll('"', "&quot;");
+}
+
+/** Where an element's opening tag ends in the markup: past its `>`, outside any quoted value. */
+function openingTagEnd(html: string, start: number): number {
+  let quote: string | undefined;
+  for (let at = start + 1; at < html.length; at++) {
+    const character = html[at];
+    if (quote) {
+      if (character === quote) quote = undefined;
+    } else if (character === '"' || character === "'") quote = character;
+    else if (character === ">") return at + 1;
+  }
+  return html.length;
+}
+
+function dataAddress(contentType: string, bytes: Buffer): string {
+  return `data:${contentType};base64,${bytes.toString("base64")}`;
+}
+
+export type CopyFacts = {
+  /** The copy as the page opens it. */
+  shared: SharedCard;
+  /** The copy's markup with pictures at the app's addresses, for the panel's preview. */
+  previewHtml: string;
+  details: PrivateDetail[];
+  pictures: { file: string; alt: string; leftOut: boolean }[];
+  files: string[];
+  recordings: boolean;
+  scripts: boolean;
+  /** The choices with any shown detail the card no longer holds dropped. */
+  choices: ShareChoices;
+};
+
+export type CopyOptions = {
+  card: Card;
+  look: ShareLook;
+  choices: ShareChoices;
+  finder: PrivateDetailFinder;
+  readFile: CardFileReader;
+};
+
+/** Every text a detail may hide in: the title, the buttons, each text and each attribute but a `data:` address. */
+function textsOf(card: Card, nodes: readonly Node[]): string[] {
+  const texts = [card.title, ...card.actions.map((action) => action.label)];
+  const walk = (list: readonly Node[]) => {
+    for (const node of list) {
+      if (node.type === ElementType.Text && node.data) texts.push(node.data);
+      for (const value of Object.values(node.attribs ?? {}))
+        if (!value.startsWith("data:") && !value.startsWith(FRAME_PREFIX)) texts.push(value);
+      walk(node.children ?? []);
+    }
+  };
+  walk(nodes);
+  return texts;
+}
+
+/** The card's markup as its frame draws it, with the words the captain's own language put in it. */
+function framedMarkup(card: Card): string {
+  return cardBodyMarkup(wordSaidBody(card.body).body).html;
+}
+
+export function cardCopy(options: CopyOptions): CopyFacts {
+  const { card, look, choices, finder, readFile } = options;
+  const html = framedMarkup(card);
+  const root = parseDocument(html, {
+    withStartIndices: true,
+    withEndIndices: true,
+    decodeEntities: true,
+  });
+  const nodes = root.children as Node[];
+  const shown = new Set(choices.show);
+  const leftOut = new Set(choices.leaveOut);
+  const details = detailsIn(finder, textsOf(card, nodes), shown);
+  const known = new Set(details.map((detail) => detail.id));
+  const kept: ShareChoices = {
+    ...choices,
+    show: choices.show.filter((id) => known.has(id)),
+  };
+  const hide = (text: string) => hideIn(finder, text, shown, choices.hide);
+  const pictures: CopyFacts["pictures"] = [];
+  const shared: Edit[] = [];
+  const preview: Edit[] = [];
+  const both = (edit: Edit) => {
+    shared.push(edit);
+    preview.push(edit);
+  };
+
+  const pictureAddress = (file: string): string | undefined => {
+    const parsed = parseCardPictureFileName(file);
+    if (!parsed) return undefined;
+    const bytes = readFile(parsed.taskId, parsed.fileName);
+    const clean = bytes ? withoutMetadata(bytes, parsed.contentType) : undefined;
+    return clean ? dataAddress(parsed.contentType, clean) : undefined;
+  };
+  const typefaces = (text: string) =>
+    text.replace(TYPEFACE_ADDRESS, (_whole, name: string) => {
+      const parsed = parseCardTypefaceFileName(name);
+      const bytes = parsed ? readFile(parsed.taskId, parsed.fileName) : undefined;
+      return parsed && bytes ? dataAddress(parsed.contentType, bytes) : "";
+    });
+
+  const walk = (list: readonly Node[]) => {
+    for (const node of list) {
+      const start = node.startIndex ?? 0;
+      const end = (node.endIndex ?? start) + 1;
+      if (node.type === ElementType.Comment) {
+        both({ start, end, text: "" });
+        continue;
+      }
+      if (node.type === ElementType.Text) {
+        const raw = html.slice(start, end);
+        const inRawText =
+          node.parent?.type === ElementType.Script || node.parent?.type === ElementType.Style;
+        if (inRawText) {
+          const hidden = hide(raw);
+          const forShare = typefaces(hidden).replace(FRAME_ADDRESS, "");
+          if (forShare !== raw) shared.push({ start, end, text: forShare });
+          if (hidden !== raw) preview.push({ start, end, text: hidden });
+        } else {
+          const data = node.data ?? "";
+          const hidden = hide(data);
+          if (hidden !== data) both({ start, end, text: escapeHtml(hidden) });
+        }
+        continue;
+      }
+      const attribs = node.attribs;
+      if (attribs) {
+        const tag = node.name?.toLowerCase();
+        const src = attribs.src ?? "";
+        if (tag === "img" && src.startsWith(PICTURE_PREFIX)) {
+          const file = src.slice(PICTURE_PREFIX.length);
+          const out = leftOut.has(file);
+          pictures.push({ file, alt: hide(attribs.alt ?? ""), leftOut: out });
+          const inlined = out ? undefined : pictureAddress(file);
+          if (!inlined) {
+            both({ start, end, text: "" });
+            continue;
+          }
+          const tagEnd = openingTagEnd(html, start);
+          const raw = html.slice(start, tagEnd);
+          shared.push({
+            start,
+            end: tagEnd,
+            text: openingTag(html, start, tagEnd, node, hide, inlined) ?? raw,
+          });
+          preview.push({
+            start,
+            end: tagEnd,
+            text: openingTag(html, start, tagEnd, node, hide, src) ?? raw,
+          });
+        } else {
+          const tagEnd = openingTagEnd(html, start);
+          const rebuilt = openingTag(html, start, tagEnd, node, hide);
+          if (rebuilt !== undefined) both({ start, end: tagEnd, text: rebuilt });
+        }
+      }
+      walk(node.children ?? []);
+    }
+  };
+  walk(nodes);
+
+  const sharedHtml = applied(html, shared);
+  const title = hide(card.title).slice(0, 300) || "•";
+  const buttons = card.actions
+    .map((action) => ({ id: action.id.slice(0, 64), label: hide(action.label).slice(0, 120) }))
+    .filter((button) => button.id && button.label)
+    .slice(0, VOTE_QUESTIONS_MAX);
+  const name = choices.name?.trim();
+  return {
+    shared: {
+      format: "infinitary-shared-card",
+      version: 1,
+      title,
+      ...(name ? { author: name } : {}),
+      language: look.language,
+      width: card.width ?? "wide",
+      html: sharedHtml,
+      style: look.style,
+      buttons,
+    },
+    previewHtml: applied(html, preview),
+    details,
+    pictures,
+    files: (card.files ?? []).map((file) => file.name),
+    recordings:
+      Boolean(card.pictures?.some((picture) => picture.demo)) ||
+      /data-inf-(?:demo|sound)/.test(card.body),
+    scripts: cardCarriesScripts(sharedHtml),
+    choices: kept,
+  };
+}
+
+/**
+ * The element's opening tag rebuilt with each attribute hidden where it must be and every other app address emptied,
+ * or undefined when nothing in it changes; `src` replaces a picture's address.
+ */
+function openingTag(
+  html: string,
+  start: number,
+  end: number,
+  node: Node,
+  hide: (text: string) => string,
+  src?: string,
+): string | undefined {
+  let changed = src !== undefined;
+  const parts: string[] = [];
+  for (const [name, value] of Object.entries(node.attribs ?? {})) {
+    let next = value;
+    if (name === "src" && src !== undefined) next = src;
+    else if (value.startsWith(FRAME_PREFIX)) next = "";
+    else if (!value.startsWith("data:")) next = hide(value);
+    if (next !== value) changed = true;
+    parts.push(`${name}="${attributeText(next)}"`);
+  }
+  if (!changed) return undefined;
+  const raw = html.slice(start, end);
+  const tagName = /^<([^\s/>]+)/.exec(raw)?.[1] ?? node.name ?? "span";
+  const closes = /\/\s*>$/.test(raw) ? " /" : "";
+  return `<${tagName}${parts.length ? ` ${parts.join(" ")}` : ""}${closes}>`;
+}
+
+function applied(html: string, edits: readonly Edit[]): string {
+  let out = html;
+  for (const edit of [...edits].sort((a, b) => b.start - a.start))
+    out = out.slice(0, edit.start) + edit.text + out.slice(edit.end);
+  return out;
+}
+
+/** A digest of what a card shows, which tells whether the card changed since its copy was shared. */
+export function cardDigest(card: Pick<Card, "title" | "body" | "actions" | "pictures">): string {
+  return createHash("sha256")
+    .update(
+      JSON.stringify([
+        card.title,
+        card.body,
+        card.actions.map((action) => [action.id, action.label]),
+        (card.pictures ?? []).map((picture) => picture.id),
+      ]),
+    )
+    .digest("base64url");
+}

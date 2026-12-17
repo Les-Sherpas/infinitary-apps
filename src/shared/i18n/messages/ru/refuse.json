@@ -51,6 +51,7 @@
   "refuseTheseAreTheLastProjects": "Это последние проекты",
   "refuseThisCardAsksNoQuestions": "В этой карточке нет вопросов",
   "refuseThisCardCannotBeFound": "Искать текст можно в карточке, прошлой карточке или журнале задачи",
+  "refuseThisCardCannotBeShared": "Этой карточкой нельзя поделиться",
   "refuseThisCardHasNoBodyToSelect": "В этой карточке нет текста, в котором можно выделить слова",
   "refuseThisCardHasNoButtons": "В этой карточке нет кнопок",
   "refuseThisCardHasNoChangeLinks": "В этой карточке нет ссылок на изменения",

@@ -343,6 +343,11 @@
       "group": "The app's upkeep"
     },
     {
+      "name": "cardLinks",
+      "path": "src/core/cardLinks",
+      "about": "Cards shared as links: the Share panel's copy, sealing, the first mate's fingerprint and the open links"
+    },
+    {
       "name": "usageReport",
       "path": "src/core/usageReport",
       "about": "Infinitary's own usage report, one format per destination, and the errors and heartbeat an administrator's managed setup gets",
@@ -430,6 +435,10 @@
     {
       "name": "policy addresses",
       "about": "The HTTPS address an organization's administrator serves its signed policy from"
+    },
+    {
+      "name": "share service",
+      "about": "Infinitary's service that keeps sealed shared cards and relays their votes and notes"
     }
   ],
   "links": [
@@ -2897,6 +2906,51 @@
       "from": "releaseNotes",
       "to": "shared",
       "why": "compares versions and reads release tracking words"
+    },
+    {
+      "from": "cardLinks",
+      "to": "share service",
+      "why": "sends a sealed card on Create link and Update link, closes voting and ends links"
+    },
+    {
+      "from": "cardLinks",
+      "to": "shared",
+      "why": "reads the shared card's shape, sealing and which cards may be shared"
+    },
+    {
+      "from": "cardLinks",
+      "to": "storage",
+      "why": "keeps open links and the fingerprint in the first mate's database"
+    },
+    {
+      "from": "cardLinks",
+      "to": "tasks",
+      "why": "reads a card's task to find its pictures"
+    },
+    {
+      "from": "cardLinks",
+      "to": "orchestrator",
+      "why": "reads whether a task keeps a consent on a card"
+    },
+    {
+      "from": "cardLinks",
+      "to": "policy",
+      "why": "reads whether the administrator turned sharing off"
+    },
+    {
+      "from": "storage",
+      "to": "cardLinks",
+      "why": "runs its tables' migration"
+    },
+    {
+      "from": "dispatcher",
+      "to": "cardLinks",
+      "why": "answers the Share panel and Settings, and ends links on a purge"
+    },
+    {
+      "from": "reset",
+      "to": "cardLinks",
+      "why": "ends every open link before a reset"
     }
   ],
   "machines": [
@@ -3814,6 +3868,32 @@
           "to": "asked",
           "why": "the device asks again",
           "by": "policy"
+        }
+      ]
+    },
+    {
+      "name": "a card link",
+      "in": "cardLinks",
+      "about": "One card shared as a link, from Create link until it ends",
+      "states": ["open", "decided", "ended"],
+      "moves": [
+        {
+          "from": "open",
+          "to": "decided",
+          "why": "the author answers the card, which closes voting",
+          "by": "orchestrator"
+        },
+        {
+          "from": "open",
+          "to": "ended",
+          "why": "End link, a reset, a purge of its card, or its days pass",
+          "by": "cardLinks"
+        },
+        {
+          "from": "decided",
+          "to": "ended",
+          "why": "End link, a reset, a purge of its card, or its days pass",
+          "by": "cardLinks"
         }
       ]
     }

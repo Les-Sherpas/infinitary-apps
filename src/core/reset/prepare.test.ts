@@ -98,6 +98,20 @@ describe("the first mate's side of a reset", () => {
     expect(steps).toContain("remove integration github");
   });
 
+  // INF-14427's plan: Reset Infinitary ends every open card link first, and its question says how many.
+  it("ends the open card links before anything else, while their owner keys are kept, and counts them for the question", async () => {
+    const { steps, deps: d } = deps();
+    const cardLinks = {
+      openCount: () => 2,
+      endAll: async () => {
+        steps.push("end card links");
+      },
+    };
+    expect(resetScope({ ...d, cardLinks })).toEqual({ tasks: 2, links: 2 });
+    await prepareReset({ ...d, cardLinks });
+    expect(steps[0]).toBe("end card links");
+  });
+
   it("signs out the built-in Tailscale device when enabled", async () => {
     const { steps, deps: d } = deps();
     expect(

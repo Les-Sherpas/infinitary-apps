@@ -68,6 +68,8 @@
   "commandCardsQuestionWords": "quyết định, chọn, tùy chọn, trả lời, nhảy tới",
   "commandCardsSelectWords": "Chọn từ trong thẻ",
   "commandCardsSelectWordsWords": "visual, vim, chọn, tô sáng, sao chép, chú thích",
+  "commandCardsShare": "Chia sẻ thẻ dưới dạng liên kết",
+  "commandCardsShareWords": "liên kết, web, xuất bản, url, gửi",
   "commandCardsShowActivity": "Hiện Hoạt động",
   "commandCardsShowActivityWords": "tác vụ, hồ sơ, tab, thẻ mục, dòng thời gian, lịch sử",
   "commandCardsShowBrowser": "Hiện Trình duyệt",

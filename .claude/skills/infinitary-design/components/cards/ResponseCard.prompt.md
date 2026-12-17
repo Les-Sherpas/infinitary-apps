@@ -318,6 +318,11 @@ It shows wherever the card's field does: on a card alone, with its thread open b
 A request docked beside a task's browser page draws no corner, and Point at sits alone at its head's top right.
 A card with a secret's masked fields has no field under them until its thread opens, and Point at with it.
 
+**The card menu.**
+A card a person could share carries a ⋯ menu after Point at and before the magnifying glass: a 28 px `RowMenu` kebab labelled `Card menu`.
+It reads its items only as it opens: `Reading…` dim while it asks, then `Share…`, which opens the Share panel (`SharePanel.prompt.md`), and `Copy link` when the card has an open link.
+While the share service takes no links it holds one dim line, `Sharing links is closed for now`, in place of Share; a held view, a card the app raised and a card whose button signs in, pays, opens a secret or grants a consent draw no menu (`docs/card-links.md`, "Which cards offer Share").
+
 **Find in this card.**
 A card, a past card, a task's record and its Crewmate tab carry a magnifying glass just before Maximize: an `IconButton` with the app's search icon (Lucide `search`), labelled `Find in this card`, with its installed key hint (default ⌘F); a panel's card and a task's Browser tab carry none; the conversation carries one, which finds words in the rounds it has read.
 Pressed, or on ⌘F, the head's meta line, the task's key and the model chip give their place to a find field: the search icon, the words, a count such as `2 of 7` or `No matches` in `--font-mono` at `--text-xs`, then Previous (Lucide `chevron-up`), Next (`chevron-down`) and Close (`x`) as 26 px icon buttons with their key hints.

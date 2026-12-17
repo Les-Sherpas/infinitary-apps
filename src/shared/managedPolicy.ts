@@ -95,6 +95,7 @@ export const POLICY_KEY_RULES = {
   requireLocalApproval: { kind: "switch" },
   restrictLoopbackMcp: { kind: "switch" },
   disableDiagnostics: { kind: "switch" },
+  disableCardSharing: { kind: "switch" },
   disableUsageConnection: { kind: "switch" },
   disablePersonalResources: { kind: "switch" },
   disableClaudePluginSkills: { kind: "switch" },
@@ -840,6 +841,8 @@ export function policyKeyTitle(key: ManagedPolicyKey): string {
       return m.settingsPolicyLoopbackMcp();
     case "disableDiagnostics":
       return m.settingsPolicyDiagnostics();
+    case "disableCardSharing":
+      return m.settingsPolicyCardSharing();
     case "disableUsageConnection":
       return m.settingsPolicyUsageConnection();
     case "disablePersonalResources":

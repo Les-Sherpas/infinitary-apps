@@ -1137,6 +1137,42 @@
       <string>%1$@ tiene %2$ld restablecimientos guardados que puedes usar ahora para renovar su asignación.</string>
     </dict>
   </dict>
+  <key>cardShareDayCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld día</string>
+      <key>many</key>
+      <string>%1$ld de días</string>
+      <key>other</key>
+      <string>%1$ld días</string>
+    </dict>
+  </dict>
+  <key>cardShareDetailCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld vez</string>
+      <key>many</key>
+      <string>%1$ld de veces</string>
+      <key>other</key>
+      <string>%1$ld veces</string>
+    </dict>
+  </dict>
   <key>cardSkipStripExempt</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -3817,6 +3853,24 @@
       <string>%2$@ elimina ahora, para siempre, los archivos conservados de %1$ld de tareas.</string>
       <key>other</key>
       <string>%2$@ elimina ahora, para siempre, los archivos conservados de %1$ld tareas.</string>
+    </dict>
+  </dict>
+  <key>settingsGeneralResetOpenLinks</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Primero termina %1$ld enlace de tarjeta compartida.</string>
+      <key>many</key>
+      <string>Primero terminan %1$ld de enlaces de tarjetas compartidas.</string>
+      <key>other</key>
+      <string>Primero terminan %1$ld enlaces de tarjetas compartidas.</string>
     </dict>
   </dict>
   <key>settingsGeneralResetOpenTasks</key>

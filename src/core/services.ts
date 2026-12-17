@@ -14,6 +14,7 @@ import { recoverAtBoot, tellFirstmateJobEnd } from "./bootRecovery";
 import { startHomeBrowsers } from "./browser/homeBrowsers";
 import { openTaskChannel } from "./browser/homeTaskBrowsers";
 import { openHomeCalls } from "./call/homeCalls";
+import { startHomeCardLinks } from "./cardLinks/homeCardLinks";
 import { readClaudeWorkSettings, resolvePlacedClaudePolicyFixture } from "./claude/claudeAccess";
 import { ClaudeAuthBackend } from "./claude/claudeAuth";
 import { primeClaudeExecutable } from "./claude/claudeCli";
@@ -1281,6 +1282,23 @@ export async function createServices(
   });
   sayOnCall = (askId, words) => calls.say(askId, words);
   homeDevices.cardAdds.attach((wake) => firstmate.notifyOp(wake, "agent"));
+  // Cards shared as links (docs/card-links.md): built, sealed and sent here, whichever window asked.
+  const cardLinks = startHomeCardLinks({
+    db,
+    paths,
+    emit,
+    policy,
+    tasks,
+    card: (cardId) => cardStore.get(cardId),
+    homeKey: () => devices.identity().key,
+    computerNames: () => [
+      homeName(),
+      sourceComputer,
+      ...devices.list().map((device) => device.name),
+    ],
+    ...(standIns.shareServiceUrl ? { serviceAddress: standIns.shareServiceUrl } : {}),
+  });
+  supervisor.cards.setAnsweredListener((card, said) => void cardLinks.answered(card.id, said));
   const terminalStepsUse = { homeName, tasks, supervisor, devices, workDevices, standIns };
   startTerminalSteps({ ...terminalStepsUse, tell: (wake) => firstmate.notifyOp(wake, "agent") });
   const observeFseventsd = startHomeFseventsd({
@@ -1650,6 +1668,7 @@ export async function createServices(
       taskProvider: (taskId) => newestProvider(tasks.archive.recordedSessions(taskId)),
       firstmateProvider: () => firstmate.modelRef()?.provider ?? null,
     }),
+    cardLinks,
     activity,
     knowledge,
     updateChecker,

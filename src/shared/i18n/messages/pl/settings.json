@@ -1062,6 +1062,13 @@
   "settingsGeneralResetKeep": "Zachowaj wszystko",
   "settingsGeneralResetKeeps": "Projekty w twoich własnych folderach zachowują wszystkie pliki i commity. Aby wyczyścić tylko zadania, użyj opcji „Usuń trwale dane zadań”.",
   "settingsGeneralResetKeptFiles": "Zachowane pliki robocze zamkniętych zadań, {size}, też zostaną usunięte.",
+  "settingsGeneralResetOpenLinks": {
+    "plural": "count",
+    "one": "Najpierw zostanie zakończony {count} link do udostępnionej karty.",
+    "few": "Najpierw zostaną zakończone {count} linki do udostępnionych kart.",
+    "many": "Najpierw zostanie zakończonych {count} linków do udostępnionych kart.",
+    "other": "Najpierw zostanie zakończone {count} linku do udostępnionych kart."
+  },
   "settingsGeneralResetOpenTasks": {
     "plural": "count",
     "one": "{count} otwarte zadanie zostanie zatrzymane.",
@@ -1639,6 +1646,8 @@
   "settingsPolicyBrowserHttp": "Strony przez zwykłe http",
   "settingsPolicyBrowserHttpOff": "Wyłączone. Gdy strona nie odpowiada przez https, przeglądarka zadania nie proponuje otwarcia jej przez zwykłe http.",
   "settingsPolicyBrowserOff": "Wyłączone. Załoga nie otwiera żadnej strony internetowej we własnej przeglądarce.",
+  "settingsPolicyCardSharing": "Linki do kart",
+  "settingsPolicyCardSharingOff": "Wyłączone. Nikt nie może udostępnić karty jako linku.",
   "settingsPolicyDiagnostics": "Diagnostyka",
   "settingsPolicyDiagnosticsOff": "Wyłączone. Infinitary nie wysyła żadnych danych diagnostycznych z tego komputera ani ze sparowanych z nim telefonów.",
   "settingsPolicyFrom": "Źródło: {sources}",
@@ -2241,6 +2250,10 @@
   "settingsSharingAskContribute": "Wnieś wkład",
   "settingsSharingAskNotNow": "Nie teraz",
   "settingsSharingAskTitle": "Pomóc następnemu modelowi w nauce?",
+  "settingsSharingCardLinkUntil": "Do {date}",
+  "settingsSharingCardLinks": "Linki do kart",
+  "settingsSharingCardLinksDescription": "Karty udostępnione jako linki. Każdy, kto ma link, widzi jego kartę, dopóki link nie zostanie zakończony.",
+  "settingsSharingCardLinksNone": "Brak otwartych linków.",
   "settingsSharingCatalog": "Wszystko, co może wysyłać Diagnostyka",
   "settingsSharingCatalogNote": "Każde zdarzenie zawiera też wersję aplikacji i identyfikator instalacji, i nic więcej: żadnego napisanego przez ciebie tekstu, żadnych nazw, żadnych ścieżek.",
   "settingsSharingContribution": "Wkład",

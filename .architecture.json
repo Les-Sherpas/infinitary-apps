@@ -407,6 +407,11 @@
       "from": "share page",
       "to": "share service",
       "why": "reads the sealed card, live votes and notes, reports"
+    },
+    {
+      "from": "core",
+      "to": "share service",
+      "why": "sends a card the person shares as a link, sealed, and ends its link"
     }
   ]
 }

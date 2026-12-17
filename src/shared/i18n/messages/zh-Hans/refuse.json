@@ -51,6 +51,7 @@
   "refuseTheseAreTheLastProjects": "这已是最后一组项目",
   "refuseThisCardAsksNoQuestions": "这张卡片没有提问",
   "refuseThisCardCannotBeFound": "只能在卡片、过去的卡片或任务记录中查找文字",
+  "refuseThisCardCannotBeShared": "这张卡片无法分享",
   "refuseThisCardHasNoBodyToSelect": "此卡片没有可选择文字的正文",
   "refuseThisCardHasNoButtons": "这张卡片没有按钮",
   "refuseThisCardHasNoChangeLinks": "这张卡片没有改动链接",

@@ -1026,6 +1026,11 @@
   "settingsGeneralResetKeep": "Keep everything",
   "settingsGeneralResetKeeps": "Projects in your own folders keep every file and commit. To clear tasks only, use Purge task data.",
   "settingsGeneralResetKeptFiles": "Kept working files of closed tasks, {size}, go too.",
+  "settingsGeneralResetOpenLinks": {
+    "plural": "count",
+    "one": "{count} shared card link ends first.",
+    "other": "{count} shared card links end first."
+  },
   "settingsGeneralResetOpenTasks": {
     "plural": "count",
     "one": "{count} open task stops.",
@@ -1575,6 +1580,8 @@
   "settingsPolicyBrowserHttp": "Websites over plain http",
   "settingsPolicyBrowserHttpOff": "Off. When a website does not answer over https, a task browser does not offer to open it over plain http.",
   "settingsPolicyBrowserOff": "Off. The crew opens no web page in a browser of its own.",
+  "settingsPolicyCardSharing": "Card links",
+  "settingsPolicyCardSharingOff": "Off. Nobody can share a card as a link.",
   "settingsPolicyDiagnostics": "Diagnostics",
   "settingsPolicyDiagnosticsOff": "Off. Infinitary sends no Diagnostics from this computer or the phones paired with it.",
   "settingsPolicyFrom": "From {sources}",
@@ -2149,6 +2156,10 @@
   "settingsSharingAskContribute": "Contribute",
   "settingsSharingAskNotNow": "Not now",
   "settingsSharingAskTitle": "Help the next model learn?",
+  "settingsSharingCardLinkUntil": "Until {date}",
+  "settingsSharingCardLinks": "Card links",
+  "settingsSharingCardLinksDescription": "Cards you shared as links. Whoever has a link can see its card until it ends.",
+  "settingsSharingCardLinksNone": "No open links.",
   "settingsSharingCatalog": "Everything Diagnostics can send",
   "settingsSharingCatalogNote": "Each event also carries the app version and the install ID, and nothing else: no text you wrote, no names, no paths.",
   "settingsSharingContribution": "Contribution",

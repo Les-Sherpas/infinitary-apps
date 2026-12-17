@@ -197,6 +197,8 @@ export const VIEW_PUSHES: ReadonlySet<PushChannel> = new Set<PushChannel>([
   "inf:forges",
   "inf:integrations",
   "inf:sharing",
+  // Settings -> Sharing lists the first mate's card links.
+  "inf:card-links",
   "inf:devices",
   "inf:devices:addresses",
   "inf:devices:tailscale",

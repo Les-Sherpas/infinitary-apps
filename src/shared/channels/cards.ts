@@ -9,6 +9,15 @@ import {
   savedCardFilesSchema,
   taskFileRefSchema,
 } from "../cardFiles";
+import {
+  cardLinkEndResultSchema,
+  cardLinkResultSchema,
+  cardLinksViewSchema,
+  cardShareStateSchema,
+  shareChoicesSchema,
+  shareLookSchema,
+  sharePreviewResultSchema,
+} from "../cardLinks";
 import { cardNotesSchema } from "../cardNotes";
 import {
   CARD_DATA_TYPE,
@@ -416,5 +425,59 @@ export const cardChannels = {
       z.boolean().optional(),
     ]),
     response: cardThreadSchema,
+  },
+  // Cards shared as links (docs/card-links.md, "Sharing from the app"): the first mate's computer builds, seals and
+  // sends the copy, whichever window asked. Only create and update send any part of a card; every write pushes the
+  // whole view back as `inf:card-links`.
+  "inf:card-links:get": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: cardLinksViewSchema,
+  },
+  // Whether a card's menu offers Share, and the card's open link; it may ask the share service whether it is open.
+  "inf:card-links:card": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([z.string().min(1).max(128)]),
+    response: cardShareStateSchema,
+  },
+  // Null choices start from the card's open link's saved ones, or from none hidden by hand and the longest days.
+  "inf:card-links:preview": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([z.string().min(1).max(128), shareChoicesSchema.nullable(), shareLookSchema]),
+    response: sharePreviewResultSchema,
+  },
+  "inf:card-links:create": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([z.string().min(1).max(128), shareChoicesSchema, shareLookSchema]),
+    response: cardLinkResultSchema,
+  },
+  "inf:card-links:update": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([z.string().min(1).max(64), shareChoicesSchema, shareLookSchema]),
+    response: cardLinkResultSchema,
+  },
+  "inf:card-links:end": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([z.string().min(1).max(64)]),
+    response: cardLinkEndResultSchema,
+  },
+  "inf:card-links:show-decision": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([z.string().min(1).max(64), z.boolean()]),
+    response: cardLinkResultSchema,
   },
 } as const satisfies Record<string, ChannelDeclaration>;

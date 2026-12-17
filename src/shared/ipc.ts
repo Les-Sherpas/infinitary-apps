@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { cardDraftSchema } from "./cardDrafts";
+import { cardLinksViewSchema } from "./cardLinks";
 import { cardOverlaySchema } from "./cardOverlay";
 import { cardsSnapshotSchema, cardThreadSchema } from "./cards";
 import { activityChannels } from "./channels/activity";
@@ -425,6 +426,8 @@ export const pushContract = {
   "inf:shell:preferences": { payload: shellPreferencesSchema, surface: "core" },
   // The two switches, whole, after every write (roadmap 1.4).
   "inf:sharing": { payload: sharingViewSchema, surface: "core" },
+  // Cards shared as links and the allowance, whole, after every change (docs/card-links.md).
+  "inf:card-links": { payload: cardLinksViewSchema, surface: "core" },
   // The release notes the app showed, whole, after a new one is shown.
   "inf:release-notes": { payload: releaseNotesViewSchema, surface: "core" },
   // The sign-ins where projects live, whole, after every change (PR 1.2).

@@ -20357,6 +20357,9 @@
                         "disableDiagnostics": {
                           "type": "boolean"
                         },
+                        "disableCardSharing": {
+                          "type": "boolean"
+                        },
                         "disableUsageConnection": {
                           "type": "boolean"
                         },
@@ -20634,6 +20637,9 @@
                           "type": "boolean"
                         },
                         "disableDiagnostics": {
+                          "type": "boolean"
+                        },
+                        "disableCardSharing": {
                           "type": "boolean"
                         },
                         "disableUsageConnection": {
@@ -20931,6 +20937,10 @@
                     "type": "boolean"
                   },
                   "disableDiagnostics": {
+                    "default": false,
+                    "type": "boolean"
+                  },
+                  "disableCardSharing": {
                     "default": false,
                     "type": "boolean"
                   },
@@ -46000,6 +46010,1127 @@
         "required": [
           "cardId",
           "messages"
+        ]
+      }
+    },
+    "inf:card-links:get": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "disabled": {
+            "type": "boolean"
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "cardId": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "createdAt": {
+                  "type": "number"
+                },
+                "updatedAt": {
+                  "type": "number"
+                },
+                "expiresAt": {
+                  "type": "number"
+                },
+                "version": {
+                  "type": "integer",
+                  "exclusiveMinimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "changed": {
+                  "type": "boolean"
+                },
+                "decided": {
+                  "type": "boolean"
+                },
+                "showDecision": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "cardId",
+                "title",
+                "url",
+                "createdAt",
+                "updatedAt",
+                "expiresAt",
+                "version",
+                "changed",
+                "decided",
+                "showDecision"
+              ]
+            }
+          },
+          "allowance": {
+            "type": "object",
+            "properties": {
+              "inUse": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "links": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "days": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "grows": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "inUse",
+              "links",
+              "days"
+            ]
+          }
+        },
+        "required": [
+          "disabled",
+          "links",
+          "allowance"
+        ]
+      }
+    },
+    "inf:card-links:card": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "shareable": {
+            "type": "boolean"
+          },
+          "closed": {
+            "type": "boolean"
+          },
+          "link": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "cardId": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512
+              },
+              "createdAt": {
+                "type": "number"
+              },
+              "updatedAt": {
+                "type": "number"
+              },
+              "expiresAt": {
+                "type": "number"
+              },
+              "version": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "changed": {
+                "type": "boolean"
+              },
+              "decided": {
+                "type": "boolean"
+              },
+              "showDecision": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "id",
+              "cardId",
+              "title",
+              "url",
+              "createdAt",
+              "updatedAt",
+              "expiresAt",
+              "version",
+              "changed",
+              "decided",
+              "showDecision"
+            ]
+          }
+        },
+        "required": [
+          "shareable",
+          "closed"
+        ]
+      }
+    },
+    "inf:card-links:preview": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "show": {
+                    "maxItems": 512,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64
+                    }
+                  },
+                  "hide": {
+                    "maxItems": 50,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 200
+                    }
+                  },
+                  "leaveOut": {
+                    "maxItems": 256,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    }
+                  },
+                  "name": {
+                    "type": "string",
+                    "maxLength": 60
+                  },
+                  "days": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 30
+                  }
+                },
+                "required": [
+                  "show",
+                  "hide",
+                  "leaveOut",
+                  "days"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "style": {
+                "type": "string",
+                "maxLength": 4194304
+              },
+              "language": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 35
+              }
+            },
+            "required": [
+              "style",
+              "language"
+            ],
+            "additionalProperties": false
+          }
+        ],
+        "items": false,
+        "minItems": 3,
+        "maxItems": 3
+      },
+      "response": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "ok": {
+                "type": "boolean",
+                "const": true
+              },
+              "preview": {
+                "type": "object",
+                "properties": {
+                  "cardId": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "html": {
+                    "type": "string"
+                  },
+                  "scripts": {
+                    "type": "boolean"
+                  },
+                  "details": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 64
+                        },
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "path",
+                            "computer",
+                            "email",
+                            "address",
+                            "key"
+                          ]
+                        },
+                        "text": {
+                          "type": "string",
+                          "maxLength": 400
+                        },
+                        "count": {
+                          "type": "integer",
+                          "exclusiveMinimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "shown": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "kind",
+                        "count",
+                        "shown"
+                      ]
+                    }
+                  },
+                  "pictures": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "file": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 128
+                        },
+                        "alt": {
+                          "type": "string",
+                          "maxLength": 2000
+                        },
+                        "leftOut": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "file",
+                        "alt",
+                        "leftOut"
+                      ]
+                    }
+                  },
+                  "files": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "recordings": {
+                    "type": "boolean"
+                  },
+                  "choices": {
+                    "type": "object",
+                    "properties": {
+                      "show": {
+                        "maxItems": 512,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 64
+                        }
+                      },
+                      "hide": {
+                        "maxItems": 50,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 200
+                        }
+                      },
+                      "leaveOut": {
+                        "maxItems": 256,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 128
+                        }
+                      },
+                      "name": {
+                        "type": "string",
+                        "maxLength": 60
+                      },
+                      "days": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 30
+                      }
+                    },
+                    "required": [
+                      "show",
+                      "hide",
+                      "leaveOut",
+                      "days"
+                    ]
+                  },
+                  "allowance": {
+                    "type": "object",
+                    "properties": {
+                      "inUse": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "links": {
+                        "type": "integer",
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "days": {
+                        "type": "integer",
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "grows": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "inUse",
+                      "links",
+                      "days"
+                    ]
+                  },
+                  "link": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64
+                      },
+                      "cardId": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "url": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 512
+                      },
+                      "createdAt": {
+                        "type": "number"
+                      },
+                      "updatedAt": {
+                        "type": "number"
+                      },
+                      "expiresAt": {
+                        "type": "number"
+                      },
+                      "version": {
+                        "type": "integer",
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "changed": {
+                        "type": "boolean"
+                      },
+                      "decided": {
+                        "type": "boolean"
+                      },
+                      "showDecision": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "cardId",
+                      "title",
+                      "url",
+                      "createdAt",
+                      "updatedAt",
+                      "expiresAt",
+                      "version",
+                      "changed",
+                      "decided",
+                      "showDecision"
+                    ]
+                  }
+                },
+                "required": [
+                  "cardId",
+                  "title",
+                  "html",
+                  "scripts",
+                  "details",
+                  "pictures",
+                  "files",
+                  "recordings",
+                  "choices",
+                  "allowance"
+                ]
+              }
+            },
+            "required": [
+              "ok",
+              "preview"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "ok": {
+                "type": "boolean",
+                "const": false
+              },
+              "refusal": {
+                "type": "string",
+                "enum": [
+                  "disabled",
+                  "closed",
+                  "not-shareable",
+                  "too-big",
+                  "open-links",
+                  "too-many",
+                  "unavailable",
+                  "unreachable",
+                  "gone"
+                ]
+              }
+            },
+            "required": [
+              "ok",
+              "refusal"
+            ]
+          }
+        ]
+      }
+    },
+    "inf:card-links:create": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          {
+            "type": "object",
+            "properties": {
+              "show": {
+                "maxItems": 512,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                }
+              },
+              "hide": {
+                "maxItems": 50,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                }
+              },
+              "leaveOut": {
+                "maxItems": 256,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                }
+              },
+              "name": {
+                "type": "string",
+                "maxLength": 60
+              },
+              "days": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 30
+              }
+            },
+            "required": [
+              "show",
+              "hide",
+              "leaveOut",
+              "days"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "style": {
+                "type": "string",
+                "maxLength": 4194304
+              },
+              "language": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 35
+              }
+            },
+            "required": [
+              "style",
+              "language"
+            ],
+            "additionalProperties": false
+          }
+        ],
+        "items": false,
+        "minItems": 3,
+        "maxItems": 3
+      },
+      "response": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "ok": {
+                "type": "boolean",
+                "const": true
+              },
+              "link": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "cardId": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "url": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512
+                  },
+                  "createdAt": {
+                    "type": "number"
+                  },
+                  "updatedAt": {
+                    "type": "number"
+                  },
+                  "expiresAt": {
+                    "type": "number"
+                  },
+                  "version": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "changed": {
+                    "type": "boolean"
+                  },
+                  "decided": {
+                    "type": "boolean"
+                  },
+                  "showDecision": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "id",
+                  "cardId",
+                  "title",
+                  "url",
+                  "createdAt",
+                  "updatedAt",
+                  "expiresAt",
+                  "version",
+                  "changed",
+                  "decided",
+                  "showDecision"
+                ]
+              }
+            },
+            "required": [
+              "ok",
+              "link"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "ok": {
+                "type": "boolean",
+                "const": false
+              },
+              "refusal": {
+                "type": "string",
+                "enum": [
+                  "disabled",
+                  "closed",
+                  "not-shareable",
+                  "too-big",
+                  "open-links",
+                  "too-many",
+                  "unavailable",
+                  "unreachable",
+                  "gone"
+                ]
+              }
+            },
+            "required": [
+              "ok",
+              "refusal"
+            ]
+          }
+        ]
+      }
+    },
+    "inf:card-links:update": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          {
+            "type": "object",
+            "properties": {
+              "show": {
+                "maxItems": 512,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                }
+              },
+              "hide": {
+                "maxItems": 50,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                }
+              },
+              "leaveOut": {
+                "maxItems": 256,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                }
+              },
+              "name": {
+                "type": "string",
+                "maxLength": 60
+              },
+              "days": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 30
+              }
+            },
+            "required": [
+              "show",
+              "hide",
+              "leaveOut",
+              "days"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "style": {
+                "type": "string",
+                "maxLength": 4194304
+              },
+              "language": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 35
+              }
+            },
+            "required": [
+              "style",
+              "language"
+            ],
+            "additionalProperties": false
+          }
+        ],
+        "items": false,
+        "minItems": 3,
+        "maxItems": 3
+      },
+      "response": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "ok": {
+                "type": "boolean",
+                "const": true
+              },
+              "link": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "cardId": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "url": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512
+                  },
+                  "createdAt": {
+                    "type": "number"
+                  },
+                  "updatedAt": {
+                    "type": "number"
+                  },
+                  "expiresAt": {
+                    "type": "number"
+                  },
+                  "version": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "changed": {
+                    "type": "boolean"
+                  },
+                  "decided": {
+                    "type": "boolean"
+                  },
+                  "showDecision": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "id",
+                  "cardId",
+                  "title",
+                  "url",
+                  "createdAt",
+                  "updatedAt",
+                  "expiresAt",
+                  "version",
+                  "changed",
+                  "decided",
+                  "showDecision"
+                ]
+              }
+            },
+            "required": [
+              "ok",
+              "link"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "ok": {
+                "type": "boolean",
+                "const": false
+              },
+              "refusal": {
+                "type": "string",
+                "enum": [
+                  "disabled",
+                  "closed",
+                  "not-shareable",
+                  "too-big",
+                  "open-links",
+                  "too-many",
+                  "unavailable",
+                  "unreachable",
+                  "gone"
+                ]
+              }
+            },
+            "required": [
+              "ok",
+              "refusal"
+            ]
+          }
+        ]
+      }
+    },
+    "inf:card-links:end": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "ok": {
+                "type": "boolean",
+                "const": true
+              }
+            },
+            "required": [
+              "ok"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "ok": {
+                "type": "boolean",
+                "const": false
+              },
+              "refusal": {
+                "type": "string",
+                "enum": [
+                  "disabled",
+                  "closed",
+                  "not-shareable",
+                  "too-big",
+                  "open-links",
+                  "too-many",
+                  "unavailable",
+                  "unreachable",
+                  "gone"
+                ]
+              }
+            },
+            "required": [
+              "ok",
+              "refusal"
+            ]
+          }
+        ]
+      }
+    },
+    "inf:card-links:show-decision": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          {
+            "type": "boolean"
+          }
+        ],
+        "items": false,
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "response": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "ok": {
+                "type": "boolean",
+                "const": true
+              },
+              "link": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "cardId": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "url": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512
+                  },
+                  "createdAt": {
+                    "type": "number"
+                  },
+                  "updatedAt": {
+                    "type": "number"
+                  },
+                  "expiresAt": {
+                    "type": "number"
+                  },
+                  "version": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "changed": {
+                    "type": "boolean"
+                  },
+                  "decided": {
+                    "type": "boolean"
+                  },
+                  "showDecision": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "id",
+                  "cardId",
+                  "title",
+                  "url",
+                  "createdAt",
+                  "updatedAt",
+                  "expiresAt",
+                  "version",
+                  "changed",
+                  "decided",
+                  "showDecision"
+                ]
+              }
+            },
+            "required": [
+              "ok",
+              "link"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "ok": {
+                "type": "boolean",
+                "const": false
+              },
+              "refusal": {
+                "type": "string",
+                "enum": [
+                  "disabled",
+                  "closed",
+                  "not-shareable",
+                  "too-big",
+                  "open-links",
+                  "too-many",
+                  "unavailable",
+                  "unreachable",
+                  "gone"
+                ]
+              }
+            },
+            "required": [
+              "ok",
+              "refusal"
+            ]
+          }
         ]
       }
     },
@@ -73396,6 +74527,11 @@
             "type": "integer",
             "minimum": 0,
             "maximum": 9007199254740991
+          },
+          "links": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
           }
         },
         "required": [
@@ -98959,6 +100095,9 @@
                     "disableDiagnostics": {
                       "type": "boolean"
                     },
+                    "disableCardSharing": {
+                      "type": "boolean"
+                    },
                     "disableUsageConnection": {
                       "type": "boolean"
                     },
@@ -99237,6 +100376,9 @@
                       "type": "boolean"
                     },
                     "disableDiagnostics": {
+                      "type": "boolean"
+                    },
+                    "disableCardSharing": {
                       "type": "boolean"
                     },
                     "disableUsageConnection": {
@@ -99538,6 +100680,10 @@
                 "default": false,
                 "type": "boolean"
               },
+              "disableCardSharing": {
+                "default": false,
+                "type": "boolean"
+              },
               "disableUsageConnection": {
                 "default": false,
                 "type": "boolean"
@@ -99812,6 +100958,7 @@
               "requireLocalApproval",
               "restrictLoopbackMcp",
               "disableDiagnostics",
+              "disableCardSharing",
               "disableUsageConnection",
               "disablePersonalResources",
               "disableClaudePluginSkills",
@@ -177540,6 +178687,109 @@
         ]
       }
     },
+    "inf:card-links": {
+      "payload": {
+        "type": "object",
+        "properties": {
+          "disabled": {
+            "type": "boolean"
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "cardId": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "createdAt": {
+                  "type": "number"
+                },
+                "updatedAt": {
+                  "type": "number"
+                },
+                "expiresAt": {
+                  "type": "number"
+                },
+                "version": {
+                  "type": "integer",
+                  "exclusiveMinimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "changed": {
+                  "type": "boolean"
+                },
+                "decided": {
+                  "type": "boolean"
+                },
+                "showDecision": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "cardId",
+                "title",
+                "url",
+                "createdAt",
+                "updatedAt",
+                "expiresAt",
+                "version",
+                "changed",
+                "decided",
+                "showDecision"
+              ]
+            }
+          },
+          "allowance": {
+            "type": "object",
+            "properties": {
+              "inUse": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "links": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "days": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "grows": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "inUse",
+              "links",
+              "days"
+            ]
+          }
+        },
+        "required": [
+          "disabled",
+          "links",
+          "allowance"
+        ]
+      }
+    },
     "inf:release-notes": {
       "payload": {
         "type": "object",
@@ -180372,6 +181622,9 @@
                     "disableDiagnostics": {
                       "type": "boolean"
                     },
+                    "disableCardSharing": {
+                      "type": "boolean"
+                    },
                     "disableUsageConnection": {
                       "type": "boolean"
                     },
@@ -180650,6 +181903,9 @@
                       "type": "boolean"
                     },
                     "disableDiagnostics": {
+                      "type": "boolean"
+                    },
+                    "disableCardSharing": {
                       "type": "boolean"
                     },
                     "disableUsageConnection": {
@@ -180951,6 +182207,10 @@
                 "default": false,
                 "type": "boolean"
               },
+              "disableCardSharing": {
+                "default": false,
+                "type": "boolean"
+              },
               "disableUsageConnection": {
                 "default": false,
                 "type": "boolean"
@@ -181225,6 +182485,7 @@
               "requireLocalApproval",
               "restrictLoopbackMcp",
               "disableDiagnostics",
+              "disableCardSharing",
               "disableUsageConnection",
               "disablePersonalResources",
               "disableClaudePluginSkills",

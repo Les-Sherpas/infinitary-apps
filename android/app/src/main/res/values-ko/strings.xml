@@ -1220,6 +1220,69 @@
         <item quantity="other">%1$s에 지금 사용할 수 있는 저장된 재설정이 %2$s개 있어 한도를 다시 채울 수 있어요.</item>
     </plurals>
     <string name="cardSavedResetsOpenPage">%1$s에서 사용량 페이지 열기</string>
+    <string name="cardShareAllowance">무료 링크 %2$s개 중 %1$s개 사용 중이에요.</string>
+    <string name="cardShareChanged">공유한 뒤 카드가 바뀌었어요. “링크 업데이트”를 누르면 이 버전을 보내요.</string>
+    <string name="cardShareClose">닫기</string>
+    <string name="cardShareClosed">지금은 링크 공유가 닫혀 있어요</string>
+    <string name="cardShareCopied">복사됨</string>
+    <string name="cardShareCopyLink">링크 복사</string>
+    <string name="cardShareCreate">링크 만들기</string>
+    <plurals name="cardShareDayCount">
+        <item quantity="other">%1$s일</item>
+    </plurals>
+    <string name="cardShareDays">링크 유지 기간</string>
+    <plurals name="cardShareDetailCount">
+        <item quantity="other">%1$s번</item>
+    </plurals>
+    <string name="cardShareDetailShow">페이지에 %1$s 보이기</string>
+    <string name="cardShareDetailsHeading">찾은 개인 정보</string>
+    <string name="cardShareDetailsLead">각 항목은 보이게 하기 전까지 페이지에서 가려져요.</string>
+    <string name="cardShareDetailsNone">찾은 항목이 없어요.</string>
+    <string name="cardShareEnd">링크 종료</string>
+    <string name="cardShareFirstWeek">첫 주에는 링크가 최대 %1$s일 유지되고 %4$s개까지 열어 둘 수 있어요. 그 후에는 최대 %2$s일짜리 링크를 %3$s개까지 열 수 있어요.</string>
+    <string name="cardShareFirstWeekGrows">%1$s까지는 링크가 최대 %2$s일 유지되고 %5$s개까지 열어 둘 수 있어요. 그 후에는 최대 %3$s일짜리 링크를 %4$s개까지 열 수 있어요.</string>
+    <string name="cardShareHideHeading">가릴 단어</string>
+    <string name="cardShareHideLead">페이지에서 단어를 선택하고 “선택한 단어 가리기”를 누르거나, 직접 입력하세요. 단어가 나오는 모든 곳에서 가려져요.</string>
+    <string name="cardShareHideSelection">선택한 단어 가리기</string>
+    <string name="cardShareHideWords">가릴 단어를 입력하고 Return 키를 누르세요</string>
+    <string name="cardShareKeyNeverShown">키와 토큰은 절대 보이지 않아요.</string>
+    <string name="cardShareKindAddress">네트워크 주소</string>
+    <string name="cardShareKindComputer">컴퓨터 이름</string>
+    <string name="cardShareKindEmail">이메일 주소</string>
+    <string name="cardShareKindKey">키 또는 토큰</string>
+    <string name="cardShareKindPath">파일 경로</string>
+    <string name="cardShareLead">링크가 있는 사람은 누구나 아래 페이지를 볼 수 있어요. “링크 만들기”를 누르기 전에는 아무것도 보내지 않아요.</string>
+    <string name="cardShareLinkUntil">%1$s까지 열려 있어요.</string>
+    <string name="cardShareMenu">카드 메뉴</string>
+    <string name="cardShareName">페이지에 보일 이름</string>
+    <string name="cardShareNameLead">선택 사항이에요. 카드 옆에 보여요.</string>
+    <string name="cardShareNotOffered">이 카드는 공유할 수 없어요</string>
+    <string name="cardShareOpen">공유…</string>
+    <string name="cardSharePictureLeaveOut">빼기</string>
+    <string name="cardSharePictureNumber">이미지 %1$s</string>
+    <string name="cardSharePicturesHeading">이미지</string>
+    <string name="cardSharePicturesLead">이미지 속 글자는 찾지 못하니, 개인적인 내용이 담긴 이미지는 빼 주세요. 이미지의 숨은 메타데이터는 지워져요.</string>
+    <string name="cardSharePreview">다른 사람이 보는 페이지</string>
+    <string name="cardShareReading">읽는 중…</string>
+    <string name="cardShareRefusedClosed">지금은 링크 공유가 닫혀 있어요. 아무것도 보내지 않았어요.</string>
+    <string name="cardShareRefusedDisabled">조직에서 카드 링크 공유를 껐어요.</string>
+    <string name="cardShareRefusedGone">이 링크는 이미 종료됐어요.</string>
+    <string name="cardShareRefusedNotShareable">이 카드는 공유할 수 없어요. 로그인, 결제, 비밀 정보 열기, 동의 요청을 하는 카드는 여기에만 있어요.</string>
+    <string name="cardShareRefusedOpenLinks">무료 링크를 모두 쓰고 있어요. 다른 카드를 공유하려면 설정의 공유에서 링크 하나를 종료하세요.</string>
+    <string name="cardShareRefusedTooBig">이 카드는 너무 커서 공유할 수 없어요. 이미지를 하나 빼고 다시 시도하세요.</string>
+    <string name="cardShareRefusedTooMany">최근에 링크를 너무 많이 만들었어요. 나중에 다시 시도하세요.</string>
+    <string name="cardShareRefusedUnavailable">공유 서비스가 받지 않았어요. 나중에 다시 시도하세요.</string>
+    <string name="cardShareRefusedUnreachable">공유 서비스에 연결하지 못했어요. 아무것도 보내지 않았어요.</string>
+    <string name="cardShareScripts">이 카드는 스크립트를 실행해서, 링크에는 카드 대신 경고 페이지만 보여요.</string>
+    <string name="cardShareShowDecision">내 결정 보이기</string>
+    <string name="cardShareShowDecisionLead">꺼 두면 페이지에는 결정했다는 사실만 보여요. 한 번 보인 결정은 계속 보여요.</string>
+    <string name="cardShareStays">스레드, 이전 버전, 작업, 프로젝트와 모델, 그리고 내 답변.</string>
+    <string name="cardShareStaysFiles">첨부 파일. 페이지에는 이름만 보여요: %1$s</string>
+    <string name="cardShareStaysHeading">보내지 않는 것</string>
+    <string name="cardShareStaysRecordings">녹화와 소리. 페이지에는 정지 이미지만 보여요.</string>
+    <string name="cardShareTitle">이 카드를 링크로 공유</string>
+    <string name="cardShareUnhide">다시 보이기</string>
+    <string name="cardShareUpdate">링크 업데이트</string>
     <string name="cardSignInAgainNotNow">나중에</string>
     <string name="cardSinceSeenApproved">이전 버전을 승인함 · %1$s</string>
     <string name="cardSinceSeenChose">“%1$s”을(를) 고름 · %2$s</string>
@@ -1386,6 +1449,8 @@
     <string name="commandCardsQuestionWords">결정, 선택, 옵션, 답, 이동</string>
     <string name="commandCardsSelectWords">카드에서 단어 선택</string>
     <string name="commandCardsSelectWordsWords">비주얼, vim, 선택, 강조, 복사, 주석</string>
+    <string name="commandCardsShare">카드를 링크로 공유</string>
+    <string name="commandCardsShareWords">링크, 웹, 게시, url, 보내기</string>
     <string name="commandCardsShowActivity">활동 보기</string>
     <string name="commandCardsShowActivityWords">작업, 기록, 탭, 타임라인, 내역</string>
     <string name="commandCardsShowBrowser">브라우저 보기</string>
@@ -4783,6 +4848,7 @@
     <string name="refuseTheseAreTheLastProjects">마지막 프로젝트들이에요</string>
     <string name="refuseThisCardAsksNoQuestions">이 카드에는 질문이 없어요</string>
     <string name="refuseThisCardCannotBeFound">단어는 카드, 지난 카드, 작업 기록에서 찾을 수 있어요</string>
+    <string name="refuseThisCardCannotBeShared">이 카드는 공유할 수 없어요</string>
     <string name="refuseThisCardHasNoBodyToSelect">이 카드에는 단어를 선택할 본문이 없어요</string>
     <string name="refuseThisCardHasNoButtons">이 카드에는 버튼이 없어요</string>
     <string name="refuseThisCardHasNoChangeLinks">이 카드에는 변경 링크가 없어요</string>
@@ -6035,6 +6101,9 @@
     <string name="settingsGeneralResetKeep">모두 유지</string>
     <string name="settingsGeneralResetKeeps">내 폴더에 있는 프로젝트는 모든 파일과 커밋이 그대로 남아요. 작업만 지우려면 작업 데이터 완전 삭제를 사용하세요.</string>
     <string name="settingsGeneralResetKeptFiles">끝난 작업의 보관한 작업 파일(%1$s)도 함께 삭제돼요.</string>
+    <plurals name="settingsGeneralResetOpenLinks">
+        <item quantity="other">공유한 카드 링크 %1$s개가 먼저 종료돼요.</item>
+    </plurals>
     <plurals name="settingsGeneralResetOpenTasks">
         <item quantity="other">진행 중인 작업 %1$s개가 멈춰요.</item>
     </plurals>
@@ -6556,6 +6625,8 @@
     <string name="settingsPolicyBrowserHttp">암호화되지 않은 http 웹사이트</string>
     <string name="settingsPolicyBrowserHttpOff">꺼짐. 웹사이트가 https로 응답하지 않으면 작업 브라우저는 암호화되지 않은 http로 열겠다고 제안하지 않아요.</string>
     <string name="settingsPolicyBrowserOff">꺼짐. 크루는 자체 브라우저로 웹 페이지를 열지 않아요.</string>
+    <string name="settingsPolicyCardSharing">카드 링크</string>
+    <string name="settingsPolicyCardSharingOff">꺼짐. 아무도 카드를 링크로 공유할 수 없어요.</string>
     <string name="settingsPolicyDiagnostics">진단</string>
     <string name="settingsPolicyDiagnosticsOff">꺼짐. Infinitary는 이 컴퓨터와 연결된 휴대폰에서 진단을 보내지 않아요.</string>
     <string name="settingsPolicyFrom">%1$s에서</string>
@@ -7102,6 +7173,10 @@
     <string name="settingsSharingAskContribute">기여하기</string>
     <string name="settingsSharingAskNotNow">나중에</string>
     <string name="settingsSharingAskTitle">다음 모델이 배우도록 도와줄까요?</string>
+    <string name="settingsSharingCardLinkUntil">%1$s까지</string>
+    <string name="settingsSharingCardLinks">카드 링크</string>
+    <string name="settingsSharingCardLinksDescription">링크로 공유한 카드예요. 링크가 있는 사람은 링크가 종료될 때까지 카드를 볼 수 있어요.</string>
+    <string name="settingsSharingCardLinksNone">열린 링크가 없어요.</string>
     <string name="settingsSharingCatalog">진단이 보낼 수 있는 모든 것</string>
     <string name="settingsSharingCatalogNote">각 이벤트에는 앱 버전과 설치 ID도 함께 담기고, 그 밖에는 아무것도 없어요: 직접 쓴 글도, 이름도, 경로도 없어요.</string>
     <string name="settingsSharingContribution">기여</string>

@@ -1008,6 +1008,10 @@
   "settingsGeneralResetKeep": "Giữ lại mọi thứ",
   "settingsGeneralResetKeeps": "Các dự án trong thư mục riêng của bạn vẫn giữ nguyên mọi tệp và commit. Để chỉ xóa tác vụ, hãy dùng Xóa sạch dữ liệu tác vụ.",
   "settingsGeneralResetKeptFiles": "Các tệp làm việc đã giữ của những tác vụ đã đóng, {size}, cũng sẽ bị xóa.",
+  "settingsGeneralResetOpenLinks": {
+    "plural": "count",
+    "other": "{count} liên kết thẻ đã chia sẻ sẽ kết thúc trước."
+  },
   "settingsGeneralResetOpenTasks": {
     "plural": "count",
     "other": "{count} tác vụ đang mở sẽ dừng."
@@ -1543,6 +1547,8 @@
   "settingsPolicyBrowserHttp": "Trang web qua http không mã hóa",
   "settingsPolicyBrowserHttpOff": "Tắt. Khi một trang web không trả lời qua https, trình duyệt tác vụ không đề nghị mở nó qua http không mã hóa.",
   "settingsPolicyBrowserOff": "Tắt. Thủy thủ đoàn không mở trang web nào trong trình duyệt riêng.",
+  "settingsPolicyCardSharing": "Liên kết thẻ",
+  "settingsPolicyCardSharingOff": "Tắt. Không ai có thể chia sẻ thẻ dưới dạng liên kết.",
   "settingsPolicyDiagnostics": "Chẩn đoán",
   "settingsPolicyDiagnosticsOff": "Tắt. Infinitary không gửi chẩn đoán từ máy tính này hay các điện thoại đã ghép nối với nó.",
   "settingsPolicyFrom": "Từ {sources}",
@@ -2103,6 +2109,10 @@
   "settingsSharingAskContribute": "Đóng góp",
   "settingsSharingAskNotNow": "Để sau",
   "settingsSharingAskTitle": "Giúp mô hình tiếp theo học hỏi?",
+  "settingsSharingCardLinkUntil": "Đến {date}",
+  "settingsSharingCardLinks": "Liên kết thẻ",
+  "settingsSharingCardLinksDescription": "Các thẻ bạn đã chia sẻ dưới dạng liên kết. Ai có liên kết cũng xem được thẻ đó cho đến khi liên kết kết thúc.",
+  "settingsSharingCardLinksNone": "Không có liên kết nào đang mở.",
   "settingsSharingCatalog": "Mọi thứ Chẩn đoán có thể gửi",
   "settingsSharingCatalogNote": "Mỗi sự kiện chỉ kèm theo phiên bản ứng dụng và mã cài đặt, không có gì khác: không có văn bản bạn viết, không tên, không đường dẫn.",
   "settingsSharingContribution": "Đóng góp",

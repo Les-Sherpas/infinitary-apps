@@ -1,4 +1,5 @@
 import { cardCornerOf } from "@shared/cardLeave";
+import { cardShareable } from "@shared/cardLinks";
 import { placeKey } from "@shared/cardNotes";
 import { isDrawingSource, withDrawingFaces } from "@shared/cardPictures";
 import { cardTakesReplies } from "@shared/cards";
@@ -34,6 +35,8 @@ import { usePastCard } from "../../cards/PastCard";
 import type { ExpandRequest } from "../../cards/PrototypeBody";
 import { setDemoSounding, stopAnyCardSound } from "../../cards/playingSound";
 import { scrollCardBody } from "../../cards/SurfaceReveal";
+import { CardShareMenu } from "../../cards/share/CardShareMenu";
+import { useCardSharingOff } from "../../cards/share/cardLinksView";
 import {
   markStage,
   type PreparedDrawing,
@@ -214,6 +217,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
   const nextKeys = useCommandKeys("cards.next");
   const newKeys = useCommandKeys("cards.next-new");
   const maximizeKeys = useCommandKeys("cards.maximize");
+  const sharingOff = useCardSharingOff();
   const minimizeKeys = useCommandKeys("cards.minimize");
   const minimizeAllKeys = useCommandKeys("cards.minimize-all");
   const findKeys = useCommandKeys("cards.find");
@@ -1102,9 +1106,14 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
     corner: cardCornerOf("window-panel"),
     minimize: { run: closeConversation },
   };
+  // Share in the card's own menu (docs/card-links.md, "The Share panel"): only a card a person could share, never a
+  // held view, and never while the administrator turned sharing off.
+  const shareOffered =
+    card !== undefined && !isHeldEntry(card) && !sharingOff && cardShareable(card, false);
   const cardSize: CardSize | null = cardId
     ? {
         maximized,
+        ...(shareOffered ? { menu: <CardShareMenu key={cardId} cardId={cardId} /> } : {}),
         corner: isHeldEntry(card)
           ? cardCornerOf(card.recordTaskId ? "record" : "window-panel")
           : (card.corner ?? cardCornerOf("note")),

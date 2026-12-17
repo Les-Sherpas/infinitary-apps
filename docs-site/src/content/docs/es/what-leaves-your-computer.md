@@ -12,6 +12,8 @@ source:
     "0b427edae1f8b233"
   "#your-other-computers-and-your-phone":
     "e58b76ef31690fec"
+  "#a-card-you-share-as-a-link":
+    "fc7f22cd1efd2588"
   "#integrations-you-connect":
     "dd7b886dec3befd4"
   "#decision-models-you-turn-on":
@@ -85,6 +87,15 @@ Configuración → **Dispositivos** dice cómo la encuentran.
 Un inicio de sesión que escribes para otra computadora va a esa computadora una vez.
 La computadora donde vive tu primer oficial no guarda ninguna copia.
 Consulta [Tus otras computadoras](/es/your-other-computers/).
+
+## Una tarjeta que compartes como enlace {#a-card-you-share-as-a-link}
+
+Cuando presionas **Crear enlace** o **Actualizar enlace** en el panel para compartir de una tarjeta, esa tarjeta sale hacia nuestro servicio para compartir, sellada en tu computadora con una clave que forma parte del enlace, así que no podemos leerla.
+Solo lleva lo que te mostró el panel: lo que ocultaste sigue oculto, y el hilo, la tarea y los archivos adjuntos se quedan en tu computadora.
+Los votos y las notas de la página se sellan del mismo modo.
+**Terminar enlace** lo borra todo.
+Antes de que compartas, el menú **⋯** de una tarjeta solo pregunta al servicio para compartir si acepta enlaces, sin llevar nada de la tarjeta.
+Consulta [Compartir una tarjeta como enlace](/es/share-a-card/).
 
 ## Las integraciones que conectas {#integrations-you-connect}
 

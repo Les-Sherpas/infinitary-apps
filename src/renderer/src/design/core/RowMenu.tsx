@@ -34,6 +34,8 @@ export type RowMenuProps = {
   "aria-keyshortcuts"?: string | undefined;
   /** That command, for the key reminder a mouse click on the trigger shows; pass it with the key. */
   "data-key-command"?: string | undefined;
+  /** Hears the menu open and close, for a menu that reads its items as it opens (a card's Share). */
+  onOpenChange?: (open: boolean) => void;
 };
 
 /** Space between the kebab and the panel. */
@@ -78,8 +80,14 @@ export function RowMenu({
   keys,
   "aria-keyshortcuts": ariaKeys,
   "data-key-command": keyCommand,
+  onOpenChange,
 }: RowMenuProps) {
   const [open, setOpen] = useState(false);
+  const opening = useRef(onOpenChange);
+  opening.current = onOpenChange;
+  useEffect(() => {
+    opening.current?.(open);
+  }, [open]);
   const [anchor, setAnchor] = useState<{ top: number; right: number } | null>(null);
   const wrap = useRef<HTMLSpanElement>(null);
   const menu = useRef<HTMLDivElement>(null);

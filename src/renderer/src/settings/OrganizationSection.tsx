@@ -135,6 +135,7 @@ export const keyWords = (
     limits: true,
   },
   disableDiagnostics: { title: m.settingsPolicyDiagnostics, off: m.settingsPolicyDiagnosticsOff },
+  disableCardSharing: { title: m.settingsPolicyCardSharing, off: m.settingsPolicyCardSharingOff },
   disableUsageConnection: {
     title: m.settingsPolicyUsageConnection,
     off: m.settingsPolicyUsageConnectionOff,

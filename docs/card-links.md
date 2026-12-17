@@ -1,10 +1,10 @@
-# Cards shared as links: the web page
+# Cards shared as links
 
 A card shared as a link opens on the web at `https://share.getinfinitary.com/c/<id>#<key>`.
 Whoever has the link sees the card drawn as the app draws it, votes on its options and buttons, and leaves notes on its words, parts and pictures, live with everyone else on the link.
 There are no accounts and no permissions: the link is the access.
-This page owns the web page; the share service that keeps the sealed card, votes and notes lives in the `infinitary-infra` repository (its `docs/share-service.md` is the contract the page follows).
-The page is `src/share-page/`; what it shares with the app is `src/shared/share/` and `src/shared/plugins/frameVoteScript.ts`.
+This page owns the web page and the app's side, where a card is shared from; the share service that keeps the sealed card, votes and notes lives in the `infinitary-infra` repository (its `docs/share-service.md` is the contract the page follows).
+The page is `src/share-page/`, the app's side `src/core/cardLinks/` and `src/renderer/src/cards/share/`; what the page shares with the app is `src/shared/share/` and `src/shared/plugins/frameVoteScript.ts`.
 
 ## Sealed in the browser
 
@@ -92,6 +92,72 @@ Report sends the link's key and a reason, so the person who judges it can open t
 | Decided | The author decided | Voting closed, and what was decided if shown |
 
 A live connection the service closes for a limit says which limit, and Reconnect where reconnecting helps.
+
+## Sharing from the app
+
+Share sits in a card's ⋯ menu, beside find and maximize in its corner, and the `cards.share` command, chosen by name, does the same for the shown card.
+Either opens the Share panel; only the panel's Create link, and Update link on a card already shared, send any part of a card.
+The first mate's computer builds and seals the copy and talks to the share service (`CardLinks`, `src/core/cardLinks/cardLinks.ts`), whichever window asked; a window on another computer sends only the card's id, the author's choices and the card stylesheet it draws with.
+Sends go one at a time, so two windows pressing at once make one link.
+
+### Which cards offer Share
+
+A card offers Share unless the app raised it, or a button of it signs in, pays, opens a secret or grants a consent: a write request, a sign-in or private-site opening, a browser hand-off, a required action, a consent its task keeps on it, or a host step in `UNSHAREABLE_HOST_OPS` (`cardShareable`, `src/shared/cardLinks.ts`).
+Share is hidden while the administrator's `disableCardSharing` is on (docs/managed-policy.md) and while the share service says it takes no links.
+The menu asks the service whether it is open only as it opens, at most once in ten minutes (`GET /v1/status`, which carries nothing of the card), so a person who never opens a card's menu sends nothing.
+
+### The Share panel
+
+The panel shows, top to bottom:
+
+1. The finished page: the copy's markup under the card stylesheet, in a frame that runs no script.
+   A card that carries scripts of its own says first that the web shows only the warning page ("Where a card's own scripts run"), by the page's own test, `cardCarriesScripts`.
+2. Words to hide: words selected in the page and pressed Hide selected words, or typed, hidden everywhere they appear as `•••••`.
+3. Private details found, each hidden until the author shows it: file paths, the names of the first mate's computers and of their user, email addresses and network addresses.
+   Keys and tokens are found by the formats the app knows (`KEY_FORMATS`, `src/core/keyFormats.ts`) and are never shown.
+4. Pictures, each of which can be left out; text inside a picture is not found, and the panel says so.
+5. The name people see, optional and never checked.
+6. What is never sent: the thread, earlier versions, the task, project and model, the author's answer, attached files, which the page names only, and recordings and sounds, whose still picture the page shows.
+7. How long the link lasts, and the free links in use; in the first week, the smaller allowance and when it grows.
+
+Each choice builds the preview again; none sends.
+After Create link the panel offers Copy link, Update link, End link and Show what I decide.
+
+### The copy
+
+`cardCopy` (`src/core/cardLinks/cardCopy.ts`) walks the body's markup as the card frame draws it (`cardBodyMarkup` of the worded body) and changes only what must not leave:
+
+- Comments are dropped; every text, attribute and the title has private details and hidden words replaced.
+- A picture the card keeps is carried inside the copy as a `data:` address, re-encoded without its hidden metadata (`withoutMetadata`, `src/core/cardLinks/pictureMetadata.ts`: EXIF, XMP, text chunks and comments go; colour profiles stay), or removed when left out.
+- Every other address at the app's own scheme - a recording, a sound, a data file, a log - is emptied; the design system's typefaces are carried inside the copy.
+- Live data is not read again: the copy is the markup as it stands when shared.
+
+The envelope is checked against `sharedCardSchema` and sealed with a new 32-byte link key before it leaves.
+
+### The first mate's fingerprint
+
+The service limits links per sharer by a fingerprint, never by an account.
+On the first share the app derives it one way, HKDF-SHA256 over the private half of the home's identity key (`devices/home-key.pem`, made then if missing, opening no connection), and keeps it in `firstmate.db` (`src/core/cardLinks/fingerprint.ts`).
+The saved one wins; a missing one is derived again, so losing either the key or the saved fingerprint alone never changes it.
+
+### The allowance
+
+Free sharing allows 10 open links of up to 30 days; in the first week after the first link, 3 links of up to 7 days (`CARD_LINK_ALLOWANCE`, `CARD_LINK_FIRST_WEEK`).
+The service holds the limits; the app mirrors them from its own record to show them before Create link, since the service offers no read of a sharer's allowance.
+
+### Update, decide and end
+
+Update link seals the card's present version under the same key and replaces the copy; the page says it was updated.
+When the author answers the card, the app tells the service that the card was decided, which closes voting; with Show what I decide on, it also sends the label of the choice, sealed under the decision key.
+Turning the switch on after deciding sends the decision then; the service keeps a shown decision, so turning it off later does not take it back from the page.
+End link deletes the copy, votes and notes from the service; a link the service already ended counts as ended.
+
+### Open links
+
+Settings → General lists every open link under Card links, below Sharing, with Copy link and End link.
+Reset Infinitary ends every open link first, and its question says how many; a link the service cannot be reached to end lasts until its days pass.
+Purge task data ends the links of the cards it removes.
+The links, their owner keys and link keys are kept in `firstmate.db` (docs/saved-data-compatibility.md, "Card links"); a link past its days is forgotten.
 
 ## Words
 

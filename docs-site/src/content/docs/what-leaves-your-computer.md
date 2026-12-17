@@ -51,6 +51,15 @@ A sign-in you type for another computer goes to that computer once.
 The computer where your first mate lives keeps no copy.
 See [Your other computers](/your-other-computers/).
 
+## A card you share as a link
+
+When you press **Create link** or **Update link** in a card's Share panel, that card leaves for our share service, sealed on your computer with a key that is part of the link, so we cannot read it.
+It carries only what the panel showed you: what you hid stays hidden, and the thread, the task and attached files stay on your computer.
+Votes and notes on the page are sealed the same way.
+**End link** deletes it all.
+Before you share, a card's **⋯** menu asks the share service only whether it takes links, carrying nothing of the card.
+See [Share a card as a link](/share-a-card/).
+
 ## Integrations you connect
 
 An integration you connect in Settings → **Integrations**, such as Google, is reached with its own sign-in, which stays on the computer you signed in on.

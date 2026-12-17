@@ -1,0 +1,20 @@
+# Share panel
+
+The modal a card's Share opens (`src/renderer/src/cards/share/SharePanel.tsx`, `docs/card-links.md`, "The Share panel"), drawn over the whole window as `ConsentDialog` is: a `--bg-2` box with a `--line-2` hairline, `--radius-l`, `--shadow-2` and `--space-5` padding over a blurred `--bg-0` wash, up to nine `--space-9` wide and scrolling inside when taller than the window.
+
+Top to bottom, each section's heading at `--text-sm` weight 500 `--fg-1` and its sentences at `--text-sm --fg-3`:
+
+1. The title "Share this card as a link" at `--text-md` weight 500, and under it that whoever has the link can see the page and nothing is sent until Create link.
+2. For a card that runs scripts, one line in `--warn` saying the link shows only a warning page.
+3. The page people see: the copy in a frame with a `--line-1` hairline and `--radius-m`, its title above the body, as tall as the page up to half the window's height, scrolling inside past it, with `--space-3` around the page.
+4. Words to hide: Hide selected words (secondary) beside a field for typed words, which Return adds; each hidden word below in `--font-mono` with a ghost Show again.
+5. Private details found: each a row of its kind and count, its words in `--font-mono`, and a Switch that shows it on the page; a key or token says it is never shown and has no switch.
+6. Pictures, when the card has any: the line that text inside a picture is not found, then each picture by its alt text with a Leave out switch.
+7. Your name on the page, an optional field.
+8. Never sent: the thread, versions, task, project, model and answer, then attached files by name and recordings when there are any.
+9. Link lasts, a select of days the allowance allows, before a link exists; the free links in use, and in the first week the smaller allowance and when it grows.
+10. Once a link exists: its address in `--font-mono`, until when it is open and whether the card changed since, and the Show what I decide switch with its line.
+11. A refusal, when one came, in `--danger` as an alert.
+12. The buttons at the end: Close (ghost), then Create link (primary) before a link exists; after it, End link (danger), Update link (secondary) and Copy link (primary), which reads Copied once pressed.
+
+Focus starts on the first control, Tab stays inside, and Escape closes the panel having sent nothing.

@@ -12,6 +12,8 @@ source:
     "0b427edae1f8b233"
   "#your-other-computers-and-your-phone":
     "e58b76ef31690fec"
+  "#a-card-you-share-as-a-link":
+    "fc7f22cd1efd2588"
   "#integrations-you-connect":
     "dd7b886dec3befd4"
   "#decision-models-you-turn-on":
@@ -85,6 +87,15 @@ Einstellungen → **Geräte** sagt, wie sie ihn finden.
 Eine Anmeldung, die du für einen anderen Computer eintippst, geht einmal an diesen Computer.
 Der Computer, auf dem dein erster Offizier lebt, behält keine Kopie.
 Siehe [Deine anderen Computer](/de/your-other-computers/).
+
+## Eine Karte, die du als Link teilst {#a-card-you-share-as-a-link}
+
+Wenn du im Teilen-Fenster einer Karte auf **Link erstellen** oder **Link aktualisieren** drückst, geht diese Karte an unseren Teilen-Dienst, auf deinem Computer versiegelt mit einem Schlüssel, der Teil des Links ist, sodass wir sie nicht lesen können.
+Sie trägt nur, was dir das Fenster gezeigt hat: Was du ausgeblendet hast, bleibt ausgeblendet, und der Verlauf, die Aufgabe und angehängte Dateien bleiben auf deinem Computer.
+Stimmen und Notizen auf der Seite werden genauso versiegelt.
+**Link beenden** löscht alles.
+Bevor du teilst, fragt das Menü **⋯** einer Karte den Teilen-Dienst nur, ob er Links annimmt, und trägt nichts von der Karte.
+Siehe [Eine Karte als Link teilen](/de/share-a-card/).
 
 ## Integrationen, die du verbindest {#integrations-you-connect}
 

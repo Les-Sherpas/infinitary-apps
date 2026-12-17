@@ -68,6 +68,8 @@
   "commandCardsQuestionWords": "decyzja, wybór, opcja, odpowiedź, skocz",
   "commandCardsSelectWords": "Zaznacz słowa w karcie",
   "commandCardsSelectWordsWords": "visual, vim, zaznacz, podświetl, kopiuj, adnotacja",
+  "commandCardsShare": "Udostępnij kartę jako link",
+  "commandCardsShareWords": "link, sieć, web, opublikuj, url, wyślij",
   "commandCardsShowActivity": "Pokaż Aktywność",
   "commandCardsShowActivityWords": "zadanie, dziennik, zakładka, oś czasu, historia",
   "commandCardsShowBrowser": "Pokaż Przeglądarkę",

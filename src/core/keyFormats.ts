@@ -1,8 +1,8 @@
 /**
  * Key formats a service issues, each recognizable by its own prefix or
- * frame: the one owner both the diagnostics redaction
- * (`observe/redact.ts`) and a signed-in task browser
- * (docs/task-browser.md, "A signed-in page") read. An explicit list, never
+ * frame: the one owner the diagnostics redaction (`observe/redact.ts`), a
+ * signed-in task browser (docs/task-browser.md, "A signed-in page") and a
+ * shared card's private details (docs/card-links.md, "The Share panel") read. An explicit list, never
  * a completeness claim: a key in a format not here is not found, and adding
  * a format is a decision of its own each time (docs/secrets.md).
  *
