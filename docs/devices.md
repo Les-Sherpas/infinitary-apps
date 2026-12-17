@@ -372,7 +372,8 @@ The window applies that ask's answer only when no push of the list has arrived s
 Every run of dns-sd also ends by itself (`-t`): a browse after 75 seconds, when another starts if the list is still looked for, and a name lookup after five, when that Mac is left off.
 A Mac the last browse announced stays two seconds for the next one to announce it again, so the list does not blink.
 So an Infinitary that stopped without a word leaves nothing listening for long.
-A development run may stand in its own program with `INFINITARY_DNS_SD`; a packaged app ignores it, and every end-to-end launch sets one that finds nothing, so a test never listens on the Mac's own network.
+A development run may stand in its own program with `INFINITARY_DNS_SD`; a packaged app ignores it, and every end-to-end launch and every unit run (`tests/helpers/vitestGlobalSetup.ts`) sets one that finds nothing unless the test names its own, so a test never listens or announces on the Mac's own network.
+A test that boots a packaged core, which reads no stand-in, replaces macOS's own program with a stand-in of its own (`src/core/core.boot.test.ts`).
 
 ### Announcing to devices
 
@@ -2458,6 +2459,8 @@ A link that expires with nothing paired stops the listener.
 - `src/core/core.connection.test.ts`, "the connection serves the core to paired devices": the real core makes the links through its own requests, devices that know only the wire join and use it, the first mate can only offer the host's cards, the feed names who joined, and nothing saved holds a link.
 - `src/core/core.connection.test.ts`, "words typed on a paired Mac are the captain's own words": a view joined over the real connection asks the real first mate, in its input, to remove a project and, under a first mate card, to move the projects folder, and both changes are made.
 - `src/core/core.connection.test.ts`, "a development run keeps the connection to loopback at its own port": with the stand-in, a link names `127.0.0.1` at its port, a device joins there and the connection listens nowhere else, wired as the app wires it; a packaged build ignores it.
+- `src/core/core.connection.test.ts`, "a core a unit test boots announces only to the run's own dns-sd stand-in": a core with an open link announces itself at its own port through the stand-in in the unit run's own folder, never macOS's own `dns-sd`.
+- `src/core/core.boot.test.ts`, "every build offers every device channel and card, packaged or not": on a Mac, a packaged core's link announces itself through the file's own stand-in, never macOS's own `dns-sd`.
 - `src/core/devices/pairing.test.ts` also holds Stop it, the joined callback and the address choice; `src/core/orchestrator/firstmateAgent.handoffs.test.ts` the cards the host files; `src/renderer/src/settings/DevicesTab.test.tsx` the tab's words and states.
 - `src/core/core.connection.test.ts`, "says in Devices while a Mac that controls this Firstmate is connected": the real core and connection, wired as the shell wires them, list and push a view in reach and controlling while connected, and out of reach since it went, kept by pairing.
 - `tests/e2e/devices-links.spec.ts`: the captain asks the first mate to connect a Mac, clicks Make a link on its card, a device joins with the link from the tab, its row says it controls this first mate until it goes, Remove cuts it off, and no card, feed line, record or saved file holds the link.

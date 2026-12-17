@@ -8,7 +8,7 @@ import {
   rmSync,
   writeFileSync,
 } from "node:fs";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { HandoverOffer } from "@shared/actions";
 import type { Card } from "@shared/cards";
@@ -53,6 +53,7 @@ import {
   STAND_IN_CLIENT_SECRET,
   startGoogleStandIn,
 } from "../../tests/helpers/googleStandIn";
+import { RUN_ROOT_ENV } from "../../tests/helpers/runScratchFolders";
 import { scratchDir } from "../../tests/helpers/scratchDirs";
 import type { BrowserViewer } from "./browser/browserViews";
 import { startConnection } from "./connection/connection";
@@ -1337,6 +1338,48 @@ describe("a development run keeps the connection to loopback at its own port", (
     const { port, booted } = await boot(true);
     expect(booted.services.devices.port).toBe(CONNECTION_PORT);
     expect(booted.services.devices.port).not.toBe(port);
+  }, 60_000);
+});
+
+/**
+ * INF-8869's finding from INF-14373: a unit run set no INFINITARY_DNS_SD, so a
+ * core with an open link announced itself with macOS's own /usr/bin/dns-sd on
+ * the network the run's computer is on, and one such announcement outlived the
+ * run. Every unit run now hands its cores a stand-in (tests/helpers/vitestGlobalSetup.ts).
+ */
+describe("a core a unit test boots announces only to the run's own dns-sd stand-in", () => {
+  let userDataDir: string;
+  let core: Core | undefined;
+
+  afterEach(async () => {
+    core?.dispose();
+    core = undefined;
+    await catalogRefreshesSettled();
+    rmSync(userDataDir, { recursive: true, force: true });
+    delete process.env.INFINITARY_CONNECTION_LOOPBACK_PORT;
+  });
+
+  it("an open link's announcement runs the stand-in in the run's own folder", async () => {
+    userDataDir = scratchDir("infinitary-core-announce-");
+    const port = await claimedPort();
+    process.env.PI_OFFLINE = "1";
+    process.env.INFINITARY_CONNECTION_LOOPBACK_PORT = String(port);
+    core = await startCore(fakeHost(userDataDir).host);
+    await core.dispatch("inf:devices:invite", [{ kind: "mac" }]);
+    const dnsSd = process.env.INFINITARY_DNS_SD;
+    expect(dnsSd, "the unit run names no dns-sd stand-in").toBeDefined();
+    expect(dnsSd?.startsWith(`${process.env[RUN_ROOT_ENV]}/`)).toBe(true);
+    // The stand-in writes each run's arguments beside itself (tests/helpers/dnsSdStandIn.ts);
+    // other test files share it, so this core's run is the one at its own port.
+    const args = join(dirname(dnsSd ?? ""), "args");
+    const announced = (line: string) => /^-R .+ _infinitary\._tcp local\. (\d+)$/.exec(line)?.[1];
+    await vi.waitFor(
+      () =>
+        expect(
+          (existsSync(args) ? readFileSync(args, "utf8") : "").split("\n").map(announced),
+        ).toContain(String(port)),
+      { timeout: 10_000, interval: 50 },
+    );
   }, 60_000);
 });
 

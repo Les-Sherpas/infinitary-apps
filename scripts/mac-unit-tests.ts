@@ -63,6 +63,8 @@ export const MAC_UNIT_FILES = [
   "src/core/policy/policySamples.plist.integration.test.ts",
   // The real shell's Mac app-folder lookup (Linux uses AppImage paths).
   "src/core/devices/farSystems.test.ts",
+  // A packaged core's choice of macOS's own dns-sd to announce a link (Linux uses Avahi).
+  "src/core/core.boot.test.ts",
   "tests/starve-check.test.ts",
   // Signing stand-ins, bundle tools and real Homebrew (where installed).
   "tests/local-codesign.test.ts",

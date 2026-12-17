@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "unit-runs-stand-in-dns-sd",
+      "reason": "Test-only: every unit run hands the cores its tests boot a dns-sd stand-in, so a test never announces on the network of the computer running it."
+    }
+  ]
+}

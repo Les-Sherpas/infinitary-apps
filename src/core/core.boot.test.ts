@@ -1,7 +1,7 @@
 import { X509Certificate } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import type { IncomingMessage } from "node:http";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { CONNECTION_PORT } from "@shared/connection";
 import { parsePairingLink } from "@shared/devices";
 import { currentLanguage, setCurrentLanguage } from "@shared/i18n/current";
@@ -27,6 +27,7 @@ import {
 import { scratchDir } from "../../tests/helpers/scratchDirs";
 import { PrivateSites } from "./browser/privateSites";
 import { WebSignIns } from "./browser/webSignIns";
+import { SYSTEM_DNS_SD } from "./devices/dnsSd";
 import { createKeyIdentity } from "./devices/identity";
 import { RemoteLoginRefusedError } from "./devices/remoteLogin";
 import { JOINING_FILE, JOINING_STEPS_FILE, JoinHeldError } from "./homeMove/joinHere";
@@ -57,6 +58,15 @@ import { WorkspaceService } from "./workspace/workspaceService";
 vi.mock("./utilityQos", async (importOriginal) =>
   (await import("../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
+
+// A packaged core reads no stand-in (src/core/standIns.ts), so with a link open
+// it announces itself with macOS's own dns-sd on the network of the computer
+// running the tests; here that program is a stand-in of this file's own
+// (tests/helpers/dnsSdStandIn.ts).
+vi.mock("./devices/dnsSd", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("./devices/dnsSd")>()),
+  SYSTEM_DNS_SD: (await import("../../tests/helpers/dnsSdStandIn")).standInDnsSd([]),
+}));
 
 /**
  * What the whole core does at boot, by build and by what an earlier run
@@ -351,11 +361,24 @@ describe("the dev-only local orchestrator (roadmap 1.7)", () => {
       // another computer; an installed release sends the Firstmate published
       // for that computer's system (docs/devices.md, "Firstmate for another
       // system"). A command adds only a computer that runs work.
-      if (packaged)
+      if (packaged) {
         await expect(
           booted.dispatch("inf:devices:invite", [{ kind: "mac", command: "another-mac" }]),
         ).resolves.toMatchObject({ kind: "mac", command: { for: "another-mac" } });
-      else
+        // INF-14705: this link's announcement ran the stand-in, never macOS's own dns-sd.
+        // Only a Mac's packaged core picks that program, so this file is on the Mac lane's
+        // list (scripts/mac-unit-tests.ts).
+        if (process.platform === "darwin") {
+          const args = join(dirname(SYSTEM_DNS_SD), "args");
+          await vi.waitFor(
+            () =>
+              expect(existsSync(args) ? readFileSync(args, "utf8") : "").toMatch(
+                new RegExp(`^-R .+ _infinitary\\._tcp local\\. ${CONNECTION_PORT}$`, "m"),
+              ),
+            { timeout: 10_000, interval: 50 },
+          );
+        }
+      } else
         await expect(
           booted.dispatch("inf:devices:invite", [{ kind: "mac", command: "another-mac" }]),
         ).rejects.toThrow("cannot send itself to another computer");
