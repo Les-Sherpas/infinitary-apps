@@ -38,6 +38,7 @@ import {
   type YesRow,
 } from "../yeses/integrationYeses";
 import { type ActionCover, cover, type OutsideCaller } from "../yeses/outsideYeses";
+import { markShared, SEVERAL_WORDS, sharedServiceRefusal } from "./accounts";
 import { APP_EVENTS, appEventSource } from "./appEvents";
 import { AHEAD_WORDS, type AheadAnswer, askAhead } from "./askAhead";
 import type { IntegrationAskSent, IntegrationAskTaken } from "./askStore";
@@ -193,7 +194,7 @@ export class IntegrationsService {
     return {
       integrations: rows.map((row) => this.viewOf(row)),
       addable: this.options.bindings
-        .filter((binding) => binding.many || !connected.has(binding.kind))
+        .filter((binding) => !binding.one || !connected.has(binding.kind))
         .map((binding) => ({
           kind: binding.kind,
           name: INTEGRATION_KIND_NAMES[binding.kind],
@@ -226,11 +227,12 @@ export class IntegrationsService {
   rosterLine(): string | undefined {
     const rows = this.rows();
     if (rows.length === 0) return undefined;
-    return rows
+    const line = rows
       .map((row) => {
         const view = this.viewOf(row);
         const facts = [
           view.account ? `signed in as ${view.account}` : undefined,
+          row.shared ? `connection ${row.ref}` : undefined,
           view.paused ? "paused" : undefined,
           heldFacts(view).heldWhy,
           view.renamed ? integrationRenameWords(view.renamed) : undefined,
@@ -239,6 +241,7 @@ export class IntegrationsService {
         return facts.length > 0 ? `${view.name} (${facts.join(", ")})` : view.name;
       })
       .join("; ");
+    return rows.some((row) => row.shared) ? `${line}. ${SEVERAL_WORDS}` : line;
   }
 
   /**
@@ -267,6 +270,7 @@ export class IntegrationsService {
       kind: view.kind,
       ...(view.renamed ? { renamed: view.renamed } : {}),
       ...(view.account ? { account: view.account } : {}),
+      ...(row.shared ? { several: SEVERAL_WORDS } : {}),
       ...(view.asker ? { asks: placeAsksWords(view.asker) } : {}),
       health: view.health,
       ...(view.paused ? { paused: true } : {}),
@@ -305,6 +309,7 @@ export class IntegrationsService {
       kind: view.kind,
       ...(view.renamed ? { renamed: view.renamed } : {}),
       ...(view.account ? { account: view.account } : {}),
+      ...(row.shared ? { several: SEVERAL_WORDS } : {}),
       health: view.health,
       ...(view.paused ? { paused: true } : {}),
       ...heldFacts(view),
@@ -961,6 +966,7 @@ Do not repeat this call; read ${name} to check what happened first.`
       integration: row.connection.id,
       connection: row.ref,
       name,
+      ...(row.shared && row.connection.account ? { account: row.connection.account } : {}),
       spec,
       input,
       reader,
@@ -1689,6 +1695,7 @@ Do not repeat this call; read ${name} to check what happened first.`
           ref: "",
         })),
       );
+    markShared(rows);
     this.names.repairNames(rows, settings);
     const away = reconcileRows(this.options.store, rows);
     this.yeses.prune(rows.map(yesRow), away);
@@ -1751,6 +1758,8 @@ Do not repeat this call; read ${name} to check what happened first.`
         refused: "invalid",
       };
     }
+    const shared = sharedServiceRefusal(wanted, rows, this.names);
+    if (shared) return shared;
     const key = this.names.nameKey(wanted);
     const matches = rows.filter(
       (row) => row.connection.id === key || this.names.nameKey(this.names.rowName(row)) === key,
