@@ -1128,8 +1128,8 @@ export class SessionHost {
     const token = held.session ? crewmateResumeToken(held.session.resume()) : undefined;
     const claude = this.options.claudeConfigDirs?.();
     const files = conversationFiles(
-      { dir: folders.sessions, ...(token ? { token } : {}), cwd: folders.work },
-      claude ? new ClaudeFiles(claude, true) : undefined,
+      { dir: folders.sessions, ...(token ? { token } : {}) },
+      claude ? await ClaudeFiles.list(claude) : undefined,
     );
     const due: DueFile[] = [];
     const kept = keptWrites();

@@ -70,12 +70,22 @@ afterEach(async () => {
   for (const run of cleanup.splice(0).reverse()) await run();
 });
 
-async function world() {
+async function world(options: { logins?: number } = {}) {
   const google: GoogleStandIn = await startGoogleStandIn();
   cleanup.push(() => google.close());
   const root = scratchDir("fm-outside-");
   const paths = appPathsFor(join(root, "userData"));
   const claudeConfigDir = join(root, "claude");
+  // Each Claude account the app signed in keeps a login folder of its own (docs/claude-client.md).
+  const claudeConfigDirs = [
+    claudeConfigDir,
+    ...Array.from({ length: (options.logins ?? 1) - 1 }, (_, n) =>
+      join(root, `.claude-infinitary-${n + 1}`),
+    ),
+  ];
+  const firstmateClaudeSessions: string[] = [];
+  /** How many times a pass asked where the Claude client's files are, to list them. */
+  const listings = { count: 0 };
   const db = openInMemoryDatabase();
   cleanup.push(() => {
     db.close();
@@ -191,8 +201,11 @@ async function world() {
       { label: X_DATA_FENCE, days: X_DATA_KEPT_DAYS, what: X_CONTENT },
     ],
     legacy: () => service.legacyCalls(),
-    claudeConfigDirs: () => [claudeConfigDir],
-    firstmateClaudeSessions: () => [],
+    claudeConfigDirs: () => {
+      listings.count += 1;
+      return claudeConfigDirs;
+    },
+    firstmateClaudeSessions: () => firstmateClaudeSessions,
     conversations: {
       busy: (reader) => busy.has(reader),
       release: async (reader) => {
@@ -290,6 +303,10 @@ async function world() {
     google,
     paths,
     claudeConfigDir,
+    claudeConfigDirs,
+    firstmateClaudeSessions,
+    listings,
+    root,
     claudeWork,
     tasks,
     clock,
@@ -634,5 +651,99 @@ describe("words from outside in saved conversations", () => {
     await w.saved.sweep();
     expect(readFileSync(firstmateFile, "utf8")).not.toContain(LENA.subject);
     expect(readFileSync(firstmateFile, "utf8")).toContain(NOTE);
+  });
+
+  // INF-14728: the hourly pass froze the app for 8 to 20 s. For each of the
+  // first mate's Claude sessions it searched every project folder of every
+  // login folder on the main thread; a first mate keeps about a hundred
+  // sessions, and each crewmate run leaves a project folder.
+  it("keep the app answering while the hourly pass looks through many Claude login folders for the first mate's sessions", async () => {
+    const w = await world({ logins: 3 });
+    const read = await w.service.call(
+      { kind: "firstmate" },
+      "Google",
+      "read_message",
+      { id: w.google.deliver(LENA) },
+      CALL_REASON,
+    );
+    const hex = (n: number) => n.toString(16).padStart(8, "0");
+    const uuid = (n: number) => `${hex(n)}-1ae0-4fc3-b4e1-3c8a17807411`;
+    // Each crewmate run leaves a project folder with its transcript in each login folder it used.
+    for (const [login, configDir] of w.claudeConfigDirs.entries())
+      for (let run = 0; run < 2_000; run += 1) {
+        const dir = join(
+          configDir,
+          "projects",
+          encodeClaudeProjectDir(join(w.root, "worktrees", hex(run))),
+        );
+        mkdirSync(dir, { recursive: true });
+        writeFileSync(join(dir, `${uuid(100_000 * (login + 1) + run)}.jsonl`), "{}\n");
+      }
+    // The first mate's sessions: most left no copy any login folder still holds,
+    // and the one that read Lena's message sits in a crewmate's project folder of another account.
+    w.firstmateClaudeSessions.push(...Array.from({ length: 60 }, (_, n) => uuid(n)));
+    const firstmateSession = uuid(60);
+    w.firstmateClaudeSessions.push(firstmateSession);
+    const transcript = join(
+      w.claudeConfigDirs[1] ?? "",
+      "projects",
+      encodeClaudeProjectDir(join(w.root, "worktrees", hex(1_234))),
+      `${firstmateSession}.jsonl`,
+    );
+    w.append(
+      transcript,
+      JSON.stringify({
+        type: "user",
+        message: {
+          role: "user",
+          content: [
+            { tool_use_id: "toolu_01", type: "tool_result", content: read.text, is_error: false },
+          ],
+        },
+        uuid: "20a0d61d-9631-49d0-aff2-69f6f2579bd7",
+        timestamp: new Date(w.clock.now).toISOString(),
+        sessionId: firstmateSession,
+      }),
+    );
+
+    w.clock.now += 31 * DAY;
+    // The freeze watchdog's own measure: the longest the main thread went without a turn.
+    let longest = 0;
+    let last = performance.now();
+    const beat = setInterval(() => {
+      const now = performance.now();
+      longest = Math.max(longest, now - last);
+      last = now;
+    }, 10);
+    try {
+      last = performance.now();
+      await w.saved.sweep();
+      longest = Math.max(longest, performance.now() - last);
+    } finally {
+      clearInterval(beat);
+    }
+
+    expect(readFileSync(transcript, "utf8")).not.toContain(LENA.subject);
+    expect(readFileSync(transcript, "utf8")).toContain(NOTE);
+    expect(longest).toBeLessThan(1_000);
+  }, 60_000);
+
+  // INF-14728: a busy first mate is visited again each minute, so the pass
+  // asks whether its conversation is working before it lists anything.
+  it("list no Claude login folder for a conversation still working", async () => {
+    const w = await world();
+    await w.service.call(
+      { kind: "firstmate" },
+      "Google",
+      "read_message",
+      { id: w.google.deliver(LENA) },
+      CALL_REASON,
+    );
+    w.busy.add(FIRSTMATE_READER);
+    w.clock.now += 31 * DAY;
+    await w.saved.sweep();
+
+    expect(w.listings.count).toBe(0);
+    expect(w.reads.due(w.clock.now)).toContain(FIRSTMATE_READER);
   });
 });
