@@ -320,6 +320,23 @@ let phoneWaitingPhotosTitle = "Pictures not sent yet"
     XCTAssertTrue(bar.waitForAbsence(timeout: 10), app.debugDescription)
 }
 
+extension PhoneJourney {
+    /// The same plan's keys, for each box that takes photos: Tab leaves the box's field for its first photo, Return opens
+    /// it, and Escape closes the viewer with every photo kept and the first one still ringed.
+    /// Xcode emits the physical Return for LF and nothing for the Return constant, as PhoneKeys says.
+    func openPhoneWaitingPhotoByKeys(_ field: XCUIElement, chip: String) async throws {
+        let chips = app.buttons.matching(identifier: chip)
+        let waiting = chips.count
+        focusForPhoneTyping(field, in: app)
+        app.typeKey("\t", modifierFlags: [])
+        app.typeKey("\n", modifierFlags: [])
+        expectPhoneWaitingPhotos(app: app)
+        try await pressKeyThroughHome("escape")
+        XCTAssertTrue(app.navigationBars[phoneWaitingPhotosTitle].waitForAbsence(timeout: 10), "Escape closes the viewer\n\(app.debugDescription)")
+        XCTAssertEqual(chips.count, waiting, "Escape keeps the photos")
+    }
+}
+
 /// INF-5608 piece 2: a library photo added to a card's field, through its photo menu's Choose photos; its chip appears
 /// once Photos handed the bytes over, as the message box's does.
 @MainActor func addPhoneCardPhoto(app: XCUIApplication) {

@@ -14,13 +14,17 @@ struct PhonePhotoLook: Equatable {
 /// A box's photos waiting to be sent, in one row that scrolls sideways: the message box, a card's field and a task's steer
 /// box draw the same one. A tap on a photo opens it (`waitingPhotoViewer`); only the cross on its corner removes it.
 /// From a keyboard, Tab in the box's field rings the first photo (`tabReachesPhotos`), Tab and the arrows move the ring,
-/// Return or Space opens the ringed photo, and Tab past the last one or Escape goes back to the field.
+/// Return or Space opens the ringed photo, and Tab past the last one or Escape goes back to the field. The ring goes as
+/// soon as any field takes the keys, so at most one box has one.
 struct PhonePhotoChips: View {
     @Binding var photos: [PhonePhoto]
     @Binding var look: PhonePhotoLook
     let identifier: String
     /// The box's field holds the focus, so the ring never takes the keys from it.
     let typing: Bool
+    /// The box is the one shown: a card beside it, a card's other side and a message box under a maximized card keep
+    /// their rows mounted, and only the shown one's may hold the ring and the keys.
+    var here = true
     let focusField: () -> Void
     @Environment(PhoneMessageContext.self) private var messageContext
 
@@ -39,8 +43,9 @@ struct PhonePhotoChips: View {
             .onChange(of: look.ring) { _, ring in if let ring { scroller.scrollTo(ring) } }
         }
         .background {
-            PhoneBrowsingKeys(active: look.ring != nil && look.open == nil && !look.covered && !typing, returnOpens: true,
-                              keys: [.left, .right, .next, .open, .stop], yieldsToPresentations: true) { key in
+            PhoneBrowsingKeys(active: here && look.ring != nil && look.open == nil && !look.covered && !typing, returnOpens: true,
+                              keys: [.left, .right, .next, .open, .stop], yieldsToPresentations: true,
+                              onLost: { look.ring = nil }) { key in
                 switch key {
                 case .left: step(-1)
                 case .right: step(1)
@@ -52,6 +57,7 @@ struct PhonePhotoChips: View {
             }.frame(width: 0, height: 0).accessibilityHidden(true)
         }
         .onChange(of: typing) { _, typing in if typing { look.ring = nil } }
+        .onChange(of: here) { _, here in if !here { look.ring = nil } }
         .onChange(of: look.ring != nil) { _, ringed in messageContext.waitingPhotosTakeKeys = ringed }
         .onDisappear { if look.ring != nil { look.ring = nil; messageContext.waitingPhotosTakeKeys = false } }
     }

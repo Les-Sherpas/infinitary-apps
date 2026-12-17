@@ -201,7 +201,8 @@ extension PhoneCardPane {
                                  onRemove: { note in notes.removeAll { PhoneCardNotes.same($0, note) } }, failures: noteFailures)
             }
             if !photos.isEmpty {
-                PhonePhotoChips(photos: $photos, look: $look, identifier: "reply-photo-chip", typing: replyFocus != nil) { replyFocus = side }
+                PhonePhotoChips(photos: $photos, look: $look, identifier: "reply-photo-chip", typing: replyFocus != nil,
+                                here: shown && visible && showsBack == (side == .back)) { replyFocus = side }
             }
             HStack(alignment: .bottom, spacing: 0) {
                 // INF-3296's phone piece: Point at, at the field's leading edge as on the Mac; while it is on, a tap on a

@@ -16,6 +16,8 @@ struct MessageComposer: View {
     @FocusState private var focused: Bool
     @Environment(\.verticalSizeClass) private var verticalSize
     @Environment(\.scenePhase) private var phase
+    /// Off while the box waits hidden, as under a maximized card (`phoneWaits`).
+    @Environment(\.isEnabled) private var enabled
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     /// The card mark on a card round: 14 points at the default text size, growing with the strip's words.
     @ScaledMetric(relativeTo: .subheadline) private var cardMarkSize: CGFloat = 14
@@ -96,7 +98,7 @@ struct MessageComposer: View {
             // AnyLayout moves the same controls; neither rotation nor a tab creates a second draft.
             draftLayout {
                 if !photos.isEmpty {
-                    PhonePhotoChips(photos: $photos, look: $look, identifier: "photo-chip", typing: focused) { focused = true }
+                    PhonePhotoChips(photos: $photos, look: $look, identifier: "photo-chip", typing: focused, here: enabled) { focused = true }
                         .frame(maxWidth: compact ? PhonePhotoChips.pair : .infinity)
                 }
                 // INF-1517, the captain's pick from ChatGPT's input: 48 points tall, the photo glyph 16 points in,

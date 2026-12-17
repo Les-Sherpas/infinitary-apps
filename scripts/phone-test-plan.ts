@@ -205,8 +205,8 @@ export const PHONE_PARTS = [
   { name: "tailscale", test: "testTailscaleInApp", photos: false, keys: true },
   // The Crewmate tab's steer box takes a library photo (the plan to hand a whole set of pictures to a running task,
   // part 4), so the part that steers a task runs with the parts that choose one.
-  { name: "talk-tasks", test: "testTasksAndSteer", photos: true, devices: ["ipad"], why: "turned, Home's stage and Tasks sit beside the wide layout's sidebar, and the strip comes back from nowhere upright" },
-  { name: "cards-carried", test: "testCardChoiceCarries", photos: true },
+  { name: "talk-tasks", test: "testTasksAndSteer", photos: true, keys: true, devices: ["ipad"], why: "turned, Home's stage and Tasks sit beside the wide layout's sidebar, and the strip comes back from nowhere upright" },
+  { name: "cards-carried", test: "testCardChoiceCarries", photos: true, keys: true },
   { name: "talk-compose", test: "testComposeAndSend", photos: true, keys: true, devices: ["ipad"], why: "the composer turned beside the wide layout's sidebar, and the iPad's own photo picker" },
   // The last part runs every test no other part names: the app-hosted tests and any new one that
   // needs no fresh app, since its simulator already holds the character journey's join.
