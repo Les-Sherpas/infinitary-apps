@@ -2,8 +2,11 @@ import { randomUUID } from "node:crypto";
 import type { ConnectNova, NovaEvent } from "../pi/bedrockVoice";
 import { cardChangedNote, cardInstructions, earlierResultNote } from "../prompts/liveVoiceCall";
 import {
+  type Carry,
   count,
   parse,
+  recentTurns,
+  type Said,
   VOICE_INPUT_RATE,
   VOICE_SETUP_MS,
   type VoiceEvents,
@@ -75,20 +78,9 @@ export class OneStream<Stream, Piece> {
   }
 }
 
-type Said = { role: "USER" | "ASSISTANT"; text: string };
-
 /** The conversation as a new stream takes it: each side in turn, the person's words first, the newest that fit. */
 export function novaHistory(said: readonly Said[], limit = HISTORY_BYTES): Said[] {
-  const turns: Said[] = [];
-  let bytes = 0;
-  for (const { role, text } of said.toReversed()) {
-    bytes += Buffer.byteLength(text) + 1;
-    if (bytes > limit) break;
-    const first = turns[0];
-    if (first?.role === role) first.text = `${text} ${first.text}`;
-    else turns.unshift({ role, text });
-  }
-  return turns[0]?.role === "ASSISTANT" ? turns.slice(1) : turns;
+  return recentTurns(said, limit);
 }
 
 type Piece =
@@ -257,12 +249,14 @@ export async function openNovaVoice(input: {
   setup: VoiceSetup;
   events: VoiceEvents;
   times?: NovaTimes;
+  /** What a stream opened partway through the call starts from; Nova resumes nothing, so it is told. */
+  carry?: Carry;
 }): Promise<VoiceSession> {
-  const { setup, events } = input;
+  const { setup, events, carry } = input;
   const times = input.times ?? { moveMs: NOVA_MOVE_MS, moveByMs: NOVA_MOVE_BY_MS };
-  const said: Said[] = [];
+  const said: Said[] = [...(carry?.said ?? [])];
   const requests = new Map<string, string>();
-  let note: string | undefined;
+  let note: string | undefined = carry?.card;
   let closed = false;
   let openedAt = Date.now();
   let lastSpeech = 0;
@@ -340,7 +334,9 @@ export async function openNovaVoice(input: {
     }
   };
 
-  const first = new NovaStream(setup, setup.instructions, []);
+  const first = carry
+    ? new NovaStream(setup, cardInstructions(setup.instructions, note), novaHistory(said))
+    : new NovaStream(setup, setup.instructions, []);
   const line = new OneStream<NovaStream, Piece>(first, (stream, piece) => stream.put(piece));
 
   /** Moves the call to a new stream; while it opens, speech and results wait, so none is lost or said twice. */
@@ -410,6 +406,10 @@ export async function openNovaVoice(input: {
     },
     sendText(text) {
       if (!closed) line.send({ kind: "text", text, reply: true });
+    },
+    tellEarlier(request, result, speak) {
+      // An id no stream of this session asked, so the result is told in words.
+      if (!closed) line.send({ kind: "result", id: "", request, result, reply: speak });
     },
     close() {
       if (closed) return;

@@ -195,6 +195,44 @@ The window captures with Chromium's echo cancellation, noise suppression and gai
 Audio is only ever in memory: nothing writes it to disk (D-13).
 The main process allows the window's microphone during a call even with dictation off (`src/main/callsHere.ts`).
 
+### A quiet call
+
+Providers bill a session for the time it is open or the audio it is sent, silence included, so a call closes its session while nobody speaks and opens a new one when someone does (`openQuietVoice`, `src/core/call/quietSession.ts`).
+The call itself stays on: the person sees no change, and only the provider's session comes and goes.
+
+- **The detector.**
+  Silero VAD (`resources/silero-vad/`, MIT, shipped beside the app as `silero-vad/`) runs on ONNX Runtime on the first mate's computer and reads each piece of the person's audio (`SpeechDetector`, `src/core/call/speechDetector.ts`).
+  Speech starts at two windows of 32 ms in a row at 0.5 or more, since a fresh detector can read room noise that high once, and goes on while windows stay at 0.35 or more.
+  A computer that cannot load the model keeps every call's session open, as before: an Intel Mac, whose package carries only the Apple silicon build of ONNX Runtime (`docs/architecture.md` §8), is one.
+- **Closing.**
+  After `QUIET_MS` (30 s) with neither the person nor the voice speaking, the session closes, even while work runs.
+  Each provider keeps its own turn detection while a session is open.
+- **Reopening.**
+  While closed, the last `HOLD_MS` (0.5 s) of audio is held, which includes the start of the first word.
+  On speech a new session opens with the conversation carried over; the held audio, then everything said while it opens, goes to it in order through `OneStream`.
+  A first mate result or a typed message that arrives while closed opens the session first and is then spoken.
+  A session that cannot reopen ends the call with the failed line.
+- **The card in front** rides each new session's instructions, and mute works as before: muted audio is silence, which opens nothing.
+
+How each voice carries the conversation over, and when a long call moves to a new session (`voiceLimits`, `src/core/call/liveVoiceModels.ts`):
+
+| Voice | Carried over by | Moves before |
+| --- | --- | --- |
+| Grok Voice at xAI | `conversation_id` on the new address, with `resumption` on; past `resumeMs` (25 minutes closed, since xAI drops a conversation after 30 quiet ones) the recent turns are retold | 120 minutes |
+| Grok Voice through OpenRouter | Recent turns retold in the instructions; OpenRouter passes no resumption on | 30 minutes |
+| Gemini | The newest resumable `sessionResumption` handle, with a fresh one-session token; a refused or expired handle (past 50 minutes) is retold instead | the token's 30 minutes (`TOKEN_LIFE_MS`), and at each `goAway` |
+| GPT-Realtime | Recent turns as conversation items | 60 minutes |
+| GPT-Live | Recent turns as the `session.start` input, ending on the voice's turn | no limit named |
+| Nova Sonic | Recent turns after the system prompt | its own eight-minute move (above) |
+
+Retold turns are the newest 8 KB (`RETOLD_BYTES`), told as what was said so far, never as a reconnect.
+A voice moves in a quiet moment once `MOVE_LOOK_MS` (5 minutes) or less is left, and at `MOVE_BY_MS` (1 minute) whatever is being said, so a call that never goes quiet still moves in time.
+The old session closes before the new one opens, since Gemini refuses a handle a live session still holds.
+A result for a request the old session made is told to the new one in words (`tellEarlier`).
+`src/core/call/quietSession.test.ts` checks over every order of up to five events from speech, sound, quiet, openings, results and card changes that every piece reaches exactly one session in the order it was said, and that each result is spoken once on the session that is open.
+
+What it saves differs by voice: Grok Voice, Gemini, OpenRouter and GPT-Live bill an open session's time or its silent audio, so a quiet call stops costing; GPT-Realtime already bills no silence, so it saves little there, and Amazon does not say how Nova Sonic bills silence.
+
 ## The record and usage
 
 The person's spoken words reach the record as the messages the first mate answers, marked spoken; the first mate's replies are its own replies.

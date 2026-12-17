@@ -1,0 +1,149 @@
+import { GPT_LIVE_MODEL, GROK_VOICE_MODEL, LIVE_VOICE_APPROVAL_VERSION } from "@shared/liveVoice";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { openInMemoryDatabase } from "../storage/db";
+import { SettingsStore } from "../storage/settingsStore";
+import { Calls } from "./calls";
+import type { LiveVoiceKeys } from "./liveVoiceKeys";
+import { LiveVoiceModels, voiceLimits } from "./liveVoiceModels";
+import type { SpeechDetector } from "./speechDetector";
+import { VoiceStandIn } from "./voiceStandIn";
+
+/**
+ * INF-14725, from the captain's words: "when the user is not talking at all,
+ * we pause the stream to avoid cost", and "it should cover all voice models in
+ * the same way". These run the real call service, the quiet layer and the Grok
+ * Voice adapter against a stand-in for xAI's realtime address; the detector is
+ * a stand-in that hears speech in pieces whose first byte is 1
+ * (`speechDetector.test.ts` owns what the real one hears).
+ */
+
+const NO_GEMINI_KEY: LiveVoiceKeys = {
+  has: () => false,
+  available: () => true,
+  set: async () => {},
+  remove: async () => {},
+  models: async () => ({ ok: false, why: "no-key" }),
+  token: async () => ({ ok: false, why: "no-key" }),
+};
+
+const detector: SpeechDetector = { hears: async (pcm) => pcm[0] === 1 };
+
+const piece = (speech: boolean) => {
+  const pcm = Buffer.alloc(4_800);
+  pcm[0] = speech ? 1 : 0;
+  pcm[1] = 7;
+  return pcm.toString("base64");
+};
+
+let standIn: VoiceStandIn;
+let calls: Calls;
+let settings: SettingsStore;
+
+async function until<T>(read: () => T | undefined, what: string): Promise<T> {
+  for (let tries = 0; tries < 400; tries += 1) {
+    const value = read();
+    if (value !== undefined && value !== false) return value;
+    await new Promise((resolve) => setImmediate(resolve));
+    await new Promise((resolve) => setTimeout(resolve, 5));
+  }
+  throw new Error(`never saw ${what}`);
+}
+
+beforeEach(async () => {
+  standIn = new VoiceStandIn();
+  const url = await standIn.start();
+  settings = new SettingsStore(openInMemoryDatabase());
+  const models = new LiveVoiceModels({
+    settings,
+    keys: NO_GEMINI_KEY,
+    grokAccounts: () => [{ id: "grok-personal", enabled: true, kind: "subscription_oauth" }],
+    bindGrok: async () => ({
+      isUsingOAuth: () => true,
+      getAuth: async () => ({ auth: { apiKey: "grok-sign-in-token" } }),
+    }),
+    grokUrl: url,
+    bedrock: {
+      accounts: () => [],
+      place: async () => undefined,
+      connect: () => () => Promise.reject(new Error("no Bedrock account")),
+    },
+    openAi: { accounts: () => [], socket: () => Promise.reject(new Error("no OpenAI key")) },
+    openRouter: { accounts: () => [], key: async () => undefined },
+    geminiUrl: "http://127.0.0.1:9",
+    recordUsage: () => {},
+    speech: async () => detector,
+    quietTimes: { quietMs: 300, moveLookMs: 0, moveByMs: 0 },
+  });
+  calls = new Calls({
+    offered: true,
+    voices: models,
+    firstMate: { converse: async (turn) => turn.onAsk("ask-1") },
+    card: () => undefined,
+    onEvent: () => () => {},
+    recordUsage: () => {},
+  });
+  settings.setLiveVoice({
+    version: 1,
+    pick: { source: "xai", model: GROK_VOICE_MODEL },
+    approvals: { xai: LIVE_VOICE_APPROVAL_VERSION },
+  });
+});
+
+afterEach(async () => {
+  await standIn.stop();
+});
+
+describe("a quiet call", () => {
+  it("closes Grok's session while nobody speaks and reopens xAI's conversation on speech", async () => {
+    standIn.conversationId = "conv-grok-1";
+    const started = await calls.start({}, { hear: () => {}, onGone: () => {} });
+    if (!started.started) throw new Error(`call did not start: ${started.reason}`);
+    expect(standIn.urls).toEqual([`/v1/realtime?model=${GROK_VOICE_MODEL}`]);
+
+    calls.audio(started.callId, piece(false));
+    await until(() => standIn.closes === 1, "the quiet session closed");
+    expect(calls.live).toBe(true);
+    expect(standIn.urls).toHaveLength(1);
+
+    const word = piece(true);
+    calls.audio(started.callId, word);
+    await until(() => standIn.urls[1], "a new session");
+    expect(standIn.urls[1]).toBe(
+      `/v1/realtime?model=${GROK_VOICE_MODEL}&conversation_id=conv-grok-1`,
+    );
+    const sent = await until(() => {
+      const appends = standIn.received.filter((m) => m.type === "input_audio_buffer.append");
+      const last = appends.at(-1)?.audio;
+      return last === word ? appends : undefined;
+    }, "the spoken piece in the new session");
+    // The quiet piece is held with the word, since both fit in half a second.
+    expect(sent.slice(-2).map((m) => m.audio)).toEqual([piece(false), word]);
+    calls.end(started.callId);
+  });
+});
+
+describe("each voice's session limits", () => {
+  it("move each voice before the limit its provider's docs give", () => {
+    // xAI: sessions last 120 minutes; a conversation drops after 30 quiet ones.
+    expect(voiceLimits({ source: "xai", model: GROK_VOICE_MODEL })).toEqual({
+      sessionMs: 7_200_000,
+      resumeMs: 1_500_000,
+    });
+    // OpenRouter: 30-minute sessions with no resumption.
+    expect(voiceLimits({ source: "openrouter", model: "x-ai/grok-voice" })).toEqual({
+      sessionMs: 1_800_000,
+    });
+    // GPT-Realtime: 60-minute sessions; GPT-Live names none.
+    expect(voiceLimits({ source: "openai", model: "gpt-realtime" })).toEqual({
+      sessionMs: 3_600_000,
+    });
+    expect(voiceLimits({ source: "openai", model: GPT_LIVE_MODEL })).toEqual({});
+    // Gemini: the app's one-session token lasts 30 minutes; a handle an hour or two.
+    expect(voiceLimits({ source: "gemini", model: "gemini-live" })).toEqual({
+      sessionMs: 1_800_000,
+      resumeMs: 3_000_000,
+    });
+    // Nova moves its own stream inside its 8-minute connection limit.
+    expect(voiceLimits({ source: "bedrock", model: "amazon.nova-sonic-v1:0" })).toEqual({});
+  });
+});

@@ -1,0 +1,313 @@
+import { OneStream } from "./novaVoice";
+import type { SpeechDetector } from "./speechDetector";
+import {
+  type Carry,
+  type Said,
+  VOICE_INPUT_RATE,
+  type VoiceEvents,
+  type VoiceSession,
+} from "./voiceSession";
+
+/**
+ * A call that pays for no silence (docs/live-voice.md, "A quiet call"): its
+ * provider session closes once nobody has spoken for `QUIET_MS`, and a new one
+ * opens when the person speaks or a result comes. The new session starts from
+ * the conversation so far, by whatever means its provider keeps (`Carry`).
+ * Speech heard while closed waits, from `HOLD_MS` before the first word, and
+ * goes to the new session in order with everything said while it opens
+ * (`OneStream`). The same move renews a session before its provider's limit.
+ * The call sees one session throughout.
+ */
+
+/** How long nobody speaks before the session closes. */
+export const QUIET_MS = 30_000;
+/** How much speech before the first word heard is kept for the new session. */
+export const HOLD_MS = 500;
+/** How long before a session's limit a quiet moment is looked for, to move to a new one. */
+export const MOVE_LOOK_MS = 5 * 60_000;
+/** How long before a session's limit it moves whatever is being said. */
+export const MOVE_BY_MS = 60_000;
+/** How long both sides stay silent for a moment to count as quiet. */
+const MOMENT_MS = 1_200;
+/** How often the session's clock is read. */
+const TICK_MS = 200;
+/** The most of the conversation kept for a new session; each provider tells less. */
+const SAID_BYTES = 40_000;
+/** The voice's speech is 24 kHz 16-bit mono: bytes a millisecond. */
+const VOICE_BYTES_MS = 48;
+const HOLD_BYTES = (VOICE_INPUT_RATE * 2 * HOLD_MS) / 1_000;
+
+/** What one voice allows a session, from its provider's own pages. */
+export type VoiceLimits = {
+  /** How long one session may stay open. */
+  sessionMs?: number;
+  /** How long after a session closes its handle still resumes the conversation. */
+  resumeMs?: number;
+};
+
+export type QuietTimes = { quietMs: number; moveLookMs: number; moveByMs: number };
+
+/** Opens one session of the call, from what the last one left; `carry` is absent for the first. */
+export type OpenVoice = (carry: Carry | undefined, events: VoiceEvents) => Promise<VoiceSession>;
+
+type Piece =
+  | { kind: "audio"; pcm: Buffer }
+  | { kind: "result"; id: string; result: string; speak: boolean }
+  | { kind: "earlier"; request: string; result: string; speak: boolean }
+  | { kind: "card"; note: string | undefined }
+  | { kind: "text"; text: string };
+
+/**
+ * Adds one side's words to what was said, joining a side's pieces into one
+ * turn. A transcript's pieces carry their own spaces; whole sentences, as Nova
+ * and the person's finished words come, get one between them.
+ */
+function addSaid(said: Said[], role: Said["role"], text: string): void {
+  const last = said.at(-1);
+  if (last?.role === role) {
+    const spaced = /\s$/.test(last.text) || /^\s/.test(text);
+    const whole = role === "USER" || /[.!?,]$/.test(last.text);
+    last.text += spaced || !whole ? text : ` ${text}`;
+  } else said.push({ role, text: text.trimStart() });
+  let bytes = said.reduce((sum, turn) => sum + Buffer.byteLength(turn.text), 0);
+  while (bytes > SAID_BYTES && said.length > 1)
+    bytes -= Buffer.byteLength(said.shift()?.text ?? "");
+}
+
+export async function openQuietVoice(input: {
+  open: OpenVoice;
+  limits: VoiceLimits;
+  detector: SpeechDetector;
+  events: VoiceEvents;
+  times?: QuietTimes;
+}): Promise<VoiceSession> {
+  const { events, limits, detector } = input;
+  const times = input.times ?? {
+    quietMs: QUIET_MS,
+    moveLookMs: MOVE_LOOK_MS,
+    moveByMs: MOVE_BY_MS,
+  };
+  const said: Said[] = [];
+  /** Which session asked each request, and in what words. */
+  const asked = new Map<string, { session: number; request: string }>();
+  const sessions = new WeakMap<VoiceSession, number>();
+  let note: string | undefined;
+  let resume: string | undefined;
+  let phase: "open" | "closed" | "opening" = "opening";
+  let current = 0;
+  let session: VoiceSession | undefined;
+  let openedAt = 0;
+  let closedAt = 0;
+  let active = 0;
+  let voiceUntil = 0;
+  let ending = false;
+  let done = false;
+  let held: Buffer[] = [];
+  let heldBytes = 0;
+
+  const put = (to: VoiceSession | undefined, piece: Piece) => {
+    if (!to) return;
+    if (piece.kind === "audio") to.sendAudio(piece.pcm);
+    else if (piece.kind === "card") to.setCard(piece.note);
+    else if (piece.kind === "text") to.sendText?.(piece.text);
+    else if (piece.kind === "earlier") to.tellEarlier(piece.request, piece.result, piece.speak);
+    else {
+      const from = asked.get(piece.id);
+      if (from && from.session === sessions.get(to))
+        to.sendResult(piece.id, piece.result, piece.speak);
+      else to.tellEarlier(from?.request ?? "", piece.result, piece.speak);
+    }
+  };
+  const line = new OneStream<VoiceSession | undefined, Piece>(undefined, put);
+  line.hold();
+
+  const finish = (how: "provider-closed" | "failed", detail?: string) => {
+    if (done) return;
+    done = true;
+    clearInterval(tick);
+    session?.close();
+    events.closed(how, detail);
+  };
+
+  /** The events of one session; a session the call has left says nothing more to it. */
+  const eventsOf = (number: number): VoiceEvents => {
+    const live = () => !done && number === current && phase === "open";
+    return {
+      audio: (pcm) => {
+        if (!live()) return;
+        const now = Date.now();
+        voiceUntil = Math.max(voiceUntil, now) + pcm.length / VOICE_BYTES_MS;
+        events.audio(pcm);
+      },
+      cut: () => {
+        if (live()) events.cut();
+      },
+      heard: (text) => {
+        if (!live()) return;
+        active = Date.now();
+        addSaid(said, "USER", text);
+        events.heard(text);
+      },
+      said: (text) => {
+        if (!live()) return;
+        addSaid(said, "ASSISTANT", text);
+        events.said(text);
+      },
+      work: (call) => {
+        if (!live()) return;
+        asked.set(call.id, { session: number, request: call.request });
+        events.work(call);
+      },
+      // A session that is closing still reports what it cost.
+      usage: (usage) => events.usage(usage),
+      closed: (how, detail) => {
+        if (live()) finish(how, detail);
+      },
+      resumable: (handle) => {
+        if (number === current) resume = handle;
+      },
+      ending: () => {
+        if (number === current) ending = true;
+      },
+    };
+  };
+
+  const opening = async (carry: Carry | undefined): Promise<VoiceSession> => {
+    const number = ++current;
+    resume = carry?.resume;
+    ending = false;
+    let opened: VoiceSession;
+    try {
+      opened = await input.open(carry, eventsOf(number));
+    } catch (error) {
+      // A handle the provider no longer holds: the conversation is told instead.
+      if (!carry?.resume) throw error;
+      const retold = { ...carry };
+      delete retold.resume;
+      return opening(retold);
+    }
+    sessions.set(opened, number);
+    return opened;
+  };
+
+  /** Opens the next session; meanwhile what is said and sent waits, and then goes to it in order. */
+  const reopen = () => {
+    if (done || phase !== "closed") return;
+    phase = "opening";
+    line.hold();
+    for (const pcm of held) line.send({ kind: "audio", pcm });
+    held = [];
+    heldBytes = 0;
+    const stillResumes =
+      resume !== undefined &&
+      limits.resumeMs !== undefined &&
+      Date.now() - closedAt < limits.resumeMs;
+    const carry: Carry = {
+      said: [...said],
+      ...(note !== undefined ? { card: note } : {}),
+      ...(stillResumes ? { resume } : {}),
+    };
+    void opening(carry).then(
+      (next) => {
+        if (done) {
+          next.close();
+          return;
+        }
+        session = next;
+        phase = "open";
+        openedAt = active = Date.now();
+        line.release(next);
+      },
+      (error: unknown) => finish("failed", error instanceof Error ? error.message : ""),
+    );
+  };
+
+  /** Closes the session; the call goes on with none until someone speaks or a result comes. */
+  const sleep = () => {
+    if (phase !== "open") return;
+    phase = "closed";
+    closedAt = Date.now();
+    session?.close();
+    session = undefined;
+  };
+
+  const tick = setInterval(() => {
+    if (done || phase !== "open") return;
+    const now = Date.now();
+    const last = Math.max(active, voiceUntil);
+    if (now - last >= times.quietMs) {
+      sleep();
+      return;
+    }
+    if (limits.sessionMs === undefined && !ending) return;
+    const left = (limits.sessionMs ?? Number.POSITIVE_INFINITY) - (now - openedAt);
+    const quietMoment = now - last >= MOMENT_MS;
+    if (ending || left <= times.moveByMs || (left <= times.moveLookMs && quietMoment)) {
+      sleep();
+      reopen();
+    }
+  }, TICK_MS);
+
+  try {
+    session = await opening(undefined);
+  } catch (error) {
+    done = true;
+    clearInterval(tick);
+    throw error;
+  }
+  phase = "open";
+  openedAt = active = Date.now();
+  line.release(session);
+
+  return {
+    sendAudio(pcm) {
+      if (done) return;
+      if (phase === "closed") {
+        held.push(pcm);
+        heldBytes += pcm.length;
+        while (held.length > 1 && heldBytes - (held[0]?.length ?? 0) >= HOLD_BYTES)
+          heldBytes -= held.shift()?.length ?? 0;
+      } else line.send({ kind: "audio", pcm });
+      void detector.hears(pcm).then(
+        (speech) => {
+          if (!speech || done) return;
+          active = Date.now();
+          reopen();
+        },
+        // A detector that fails hears speech, so nothing said is left waiting.
+        () => {
+          active = Date.now();
+          reopen();
+        },
+      );
+    },
+    setCard(next) {
+      note = next;
+      if (phase !== "closed") line.send({ kind: "card", note: next });
+    },
+    sendResult(id, result, speak) {
+      if (done) return;
+      active = Date.now();
+      reopen();
+      line.send({ kind: "result", id, result, speak });
+    },
+    sendText(text) {
+      if (done) return;
+      active = Date.now();
+      reopen();
+      line.send({ kind: "text", text });
+    },
+    tellEarlier(request, result, speak) {
+      if (done) return;
+      active = Date.now();
+      reopen();
+      line.send({ kind: "earlier", request, result, speak });
+    },
+    close() {
+      if (done) return;
+      done = true;
+      clearInterval(tick);
+      session?.close();
+    },
+  };
+}

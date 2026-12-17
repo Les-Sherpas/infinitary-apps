@@ -90,6 +90,10 @@ extraResources:
   - from: vendor/load-bin
     to: load-bin
     filter: [infinitary-load-supervisor, infinitary-fseventsd-restart]
+  # The speech detector a call uses to close a quiet session and reopen it
+  # on speech (docs/live-voice.md, "A quiet call"), with its MIT license.
+  - from: resources/silero-vad
+    to: silero-vad
   - from: packaging/app-update.yml
     to: app-update.yml
   - from: packaging/generated/self-source

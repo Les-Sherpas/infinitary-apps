@@ -1,0 +1,372 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { type OpenVoice, openQuietVoice, type QuietTimes, type VoiceLimits } from "./quietSession";
+import type { SpeechDetector } from "./speechDetector";
+import type { Carry, VoiceEvents, VoiceSession } from "./voiceSession";
+
+/**
+ * The captain's ask (INF-14717, option B, for every voice): "when the user is
+ * not talking at all, we pause the stream to avoid cost". A call's session
+ * closes after a quiet stretch and reopens on speech or a result, carrying the
+ * conversation, and moves to a new session before its provider's limit.
+ *
+ * The detector here hears speech in the pieces a test marks as speech, so
+ * these tests read the layer's order of events; whether real speech is heard
+ * is `speechDetector.test.ts`'s.
+ */
+
+const TIMES: QuietTimes = { quietMs: 5_000, moveLookMs: 3_000, moveByMs: 1_000 };
+/** The layer reads its clock five times a second. */
+const TICK = 200;
+
+/** A piece of 100 ms of 16 kHz speech or room sound, carrying its number. */
+function piece(n: number, speech: boolean): Buffer {
+  const pcm = Buffer.alloc(3_200);
+  pcm.writeInt16LE(n, 0);
+  pcm.writeInt16LE(speech ? 1 : 0, 2);
+  return pcm;
+}
+
+const detector: SpeechDetector = { hears: async (pcm) => pcm.readInt16LE(2) === 1 };
+
+class FakeSession implements VoiceSession {
+  readonly got: string[] = [];
+  closed = false;
+  late = false;
+  constructor(
+    readonly carry: Carry | undefined,
+    readonly events: VoiceEvents,
+  ) {}
+  private take(what: string) {
+    if (this.closed) this.late = true;
+    this.got.push(what);
+  }
+  sendAudio(pcm: Buffer) {
+    this.take(`audio ${pcm.readInt16LE(0)}`);
+  }
+  setCard(note: string | undefined) {
+    this.take(`card ${note}`);
+  }
+  sendResult(id: string, result: string, speak: boolean) {
+    this.take(`result ${id} ${result} ${speak}`);
+  }
+  tellEarlier(request: string, result: string, speak: boolean) {
+    this.take(`earlier "${request}" ${result} ${speak}`);
+  }
+  close() {
+    this.closed = true;
+  }
+}
+
+type Harness = {
+  session: VoiceSession;
+  sessions: FakeSession[];
+  /** Opens still waiting on the provider; `settle` lets the first through. */
+  waiting: { settle(ok: boolean): void }[];
+  heard: string[];
+};
+
+async function harness(
+  options: {
+    limits?: VoiceLimits;
+    manual?: boolean;
+    refuse?: (carry: Carry | undefined) => boolean;
+  } = {},
+): Promise<Harness> {
+  const sessions: FakeSession[] = [];
+  const waiting: Harness["waiting"] = [];
+  const heard: string[] = [];
+  let first = true;
+  const open: OpenVoice = (carry, events) =>
+    new Promise((resolve, reject) => {
+      const made = new FakeSession(carry, events);
+      const settle = (ok: boolean) => {
+        if (!ok || options.refuse?.(carry)) {
+          reject(new Error("refused"));
+          return;
+        }
+        sessions.push(made);
+        resolve(made);
+      };
+      if (first || !options.manual) settle(true);
+      else waiting.push({ settle });
+      first = false;
+    });
+  const events: VoiceEvents = {
+    audio: () => {},
+    cut: () => {},
+    heard: () => {},
+    said: () => {},
+    work: () => {},
+    usage: () => {},
+    closed: (how) => heard.push(`closed ${how}`),
+  };
+  const session = await openQuietVoice({
+    open,
+    limits: options.limits ?? {},
+    detector,
+    events,
+    times: TIMES,
+  });
+  return { session, sessions, waiting, heard };
+}
+
+const audioOf = (session: FakeSession | undefined) =>
+  (session?.got ?? [])
+    .filter((what) => what.startsWith("audio"))
+    .map((what) => Number(what.slice(6)));
+
+beforeEach(() => {
+  vi.useFakeTimers();
+});
+
+afterEach(() => {
+  vi.useRealTimers();
+});
+
+describe("a quiet call", () => {
+  it("closes its session once nobody has spoken for the quiet stretch, and sends nothing while closed", async () => {
+    const { session, sessions } = await harness();
+    session.sendAudio(piece(1, true));
+    await vi.advanceTimersByTimeAsync(TIMES.quietMs - TICK);
+    expect(sessions[0]?.closed).toBe(false);
+    await vi.advanceTimersByTimeAsync(2 * TICK);
+    expect(sessions[0]?.closed).toBe(true);
+    for (let n = 2; n <= 4; n++) session.sendAudio(piece(n, false));
+    await vi.advanceTimersByTimeAsync(TICK);
+    expect(sessions).toHaveLength(1);
+    expect(audioOf(sessions[0])).toEqual([1]);
+    expect(sessions[0]?.late).toBe(false);
+  });
+
+  it("stays open while the voice speaks", async () => {
+    const { session, sessions } = await harness();
+    // Two seconds of the voice's 24 kHz speech, which plays on after it arrives.
+    sessions[0]?.events.audio(Buffer.alloc(2 * 48_000));
+    await vi.advanceTimersByTimeAsync(TIMES.quietMs + TICK);
+    expect(sessions[0]?.closed).toBe(false);
+    await vi.advanceTimersByTimeAsync(2_000);
+    expect(sessions[0]?.closed).toBe(true);
+    session.close();
+  });
+
+  it("reopens on speech with the last half second first, then everything said while it opens, in order", async () => {
+    const { session, sessions, waiting } = await harness({ manual: true });
+    await vi.advanceTimersByTimeAsync(TIMES.quietMs + TICK);
+    for (let n = 1; n <= 10; n++) session.sendAudio(piece(n, false));
+    session.sendAudio(piece(11, true));
+    await vi.advanceTimersByTimeAsync(0);
+    session.sendAudio(piece(12, true));
+    session.sendAudio(piece(13, false));
+    expect(waiting).toHaveLength(1);
+    waiting[0]?.settle(true);
+    await vi.advanceTimersByTimeAsync(0);
+    session.sendAudio(piece(14, true));
+    // Five pieces are half a second: the four before the first word, and the word's own.
+    expect(audioOf(sessions[1])).toEqual([7, 8, 9, 10, 11, 12, 13, 14]);
+  });
+
+  it("opens the next session from what was said, the card in front and the provider's handle", async () => {
+    const { session, sessions } = await harness({ limits: { resumeMs: 5_000 } });
+    const first = sessions[0];
+    first?.events.resumable?.("conv-1");
+    first?.events.heard("What is on the board?");
+    first?.events.said("Two cards ");
+    first?.events.said("wait on you.");
+    session.setCard('Title: "Release notes".');
+    await vi.advanceTimersByTimeAsync(TIMES.quietMs + TICK);
+    session.setCard('Title: "Merge the fix".');
+    session.sendAudio(piece(1, true));
+    await vi.advanceTimersByTimeAsync(0);
+    expect(sessions[1]?.carry).toEqual({
+      resume: "conv-1",
+      card: 'Title: "Merge the fix".',
+      said: [
+        { role: "USER", text: "What is on the board?" },
+        { role: "ASSISTANT", text: "Two cards wait on you." },
+      ],
+    });
+  });
+
+  it("tells the conversation again once the provider's handle has expired", async () => {
+    const { session, sessions } = await harness({ limits: { resumeMs: 5_000 } });
+    sessions[0]?.events.resumable?.("conv-1");
+    await vi.advanceTimersByTimeAsync(TIMES.quietMs + TICK + 5_000);
+    session.sendAudio(piece(1, true));
+    await vi.advanceTimersByTimeAsync(0);
+    expect(sessions[1]?.carry?.resume).toBeUndefined();
+  });
+
+  it("tells the conversation again when the provider refuses its handle", async () => {
+    const { session, sessions } = await harness({
+      limits: { resumeMs: 5_000 },
+      refuse: (carry) => carry?.resume !== undefined,
+    });
+    sessions[0]?.events.resumable?.("conv-1");
+    await vi.advanceTimersByTimeAsync(TIMES.quietMs + TICK);
+    session.sendAudio(piece(1, true));
+    await vi.advanceTimersByTimeAsync(0);
+    expect(sessions).toHaveLength(2);
+    expect(sessions[1]?.carry?.resume).toBeUndefined();
+    expect(audioOf(sessions[1])).toEqual([1]);
+  });
+
+  it("reopens for a result that comes while closed, and tells it in words to the session that did not ask", async () => {
+    const { session, sessions } = await harness();
+    sessions[0]?.events.work({ id: "call-1", request: "start the fix" });
+    await vi.advanceTimersByTimeAsync(TIMES.quietMs + TICK);
+    expect(sessions[0]?.closed).toBe(true);
+    session.sendResult("call-1", "I started the fix.", true);
+    await vi.advanceTimersByTimeAsync(0);
+    expect(sessions[1]?.got).toEqual(['earlier "start the fix" I started the fix. true']);
+    sessions[1]?.events.work({ id: "call-2", request: "show it" });
+    session.sendResult("call-2", "It is on screen.", true);
+    expect(sessions[1]?.got.at(-1)).toBe("result call-2 It is on screen. true");
+  });
+
+  it("ends the call when the provider closes the session, and not when the call closed it", async () => {
+    const quiet = await harness();
+    await vi.advanceTimersByTimeAsync(TIMES.quietMs + TICK);
+    quiet.sessions[0]?.events.closed("provider-closed");
+    expect(quiet.heard).toEqual([]);
+    const dropped = await harness();
+    dropped.sessions[0]?.events.closed("provider-closed");
+    expect(dropped.heard).toEqual(["closed provider-closed"]);
+  });
+
+  it("ends the call when a session cannot reopen", async () => {
+    const { session, waiting, heard } = await harness({ manual: true });
+    await vi.advanceTimersByTimeAsync(TIMES.quietMs + TICK);
+    session.sendAudio(piece(1, true));
+    await vi.advanceTimersByTimeAsync(0);
+    waiting[0]?.settle(false);
+    await vi.advanceTimersByTimeAsync(0);
+    expect(heard).toEqual(["closed failed"]);
+  });
+});
+
+describe("a session near its provider's limit", () => {
+  const limits = { sessionMs: 10_000 };
+  /** Keeps the person speaking every 100 ms for `ms`. */
+  async function talk(session: VoiceSession, from: number, ms: number): Promise<number> {
+    let n = from;
+    for (let at = 0; at < ms; at += 100) {
+      session.sendAudio(piece(n++, true));
+      await vi.advanceTimersByTimeAsync(100);
+    }
+    return n;
+  }
+
+  it("moves to a new session in a quiet moment once the limit is near", async () => {
+    const { session, sessions } = await harness({ limits });
+    let n = await talk(session, 1, 6_900);
+    expect(sessions).toHaveLength(1);
+    // Speech goes on into the look window, then a pause longer than a moment.
+    n = await talk(session, n, 300);
+    await vi.advanceTimersByTimeAsync(1_200 + TICK);
+    expect(sessions[0]?.closed).toBe(true);
+    expect(sessions).toHaveLength(2);
+    session.sendAudio(piece(n, true));
+    expect(audioOf(sessions[1])).toEqual([n]);
+  });
+
+  it("moves whatever is being said once the limit is close, losing nothing", async () => {
+    const { session, sessions } = await harness({ limits });
+    const n = await talk(session, 1, 9_400);
+    expect(sessions).toHaveLength(2);
+    expect([...audioOf(sessions[0]), ...audioOf(sessions[1])]).toEqual(
+      Array.from({ length: n - 1 }, (_, i) => i + 1),
+    );
+  });
+
+  it("moves at once when the provider says it will end the session", async () => {
+    const { sessions } = await harness();
+    sessions[0]?.events.ending?.();
+    await vi.advanceTimersByTimeAsync(TICK);
+    expect(sessions[0]?.closed).toBe(true);
+    expect(sessions).toHaveLength(2);
+  });
+});
+
+/**
+ * The rules, from the plan the captain approved ("hold the last 0.5 s and
+ * everything said during the reconnect, and send it in order"; "a first mate
+ * answer that comes while closed reopens the session first"):
+ * 1. Every piece of the person's speech reaches exactly one session, in the
+ *    order it was said, and so does every piece said after it before the call
+ *    next goes quiet.
+ * 2. Every first mate result reaches exactly one session, once.
+ * 3. Nothing reaches a session after the call closed it.
+ * Every order of up to five events, from speech, room sound, a quiet stretch,
+ * a provider opening the next session, a result and a new card, runs on the
+ * real layer.
+ */
+describe("every order of up to five events", () => {
+  const EVENTS = ["speech", "sound", "quiet", "opens", "result", "card"] as const;
+  type Event = (typeof EVENTS)[number];
+
+  function* orders(length: number): Generator<Event[]> {
+    if (length === 0) {
+      yield [];
+      return;
+    }
+    for (const rest of orders(length - 1)) for (const event of EVENTS) yield [...rest, event];
+  }
+
+  async function run(order: readonly Event[]): Promise<string | undefined> {
+    const { session, sessions, waiting } = await harness({ manual: true });
+    for (const id of ["w1", "w2", "w3", "w4", "w5"])
+      sessions[0]?.events.work({ id, request: `request ${id}` });
+    let n = 0;
+    let results = 0;
+    const mustReach = new Set<number>();
+    let speaking = false;
+    for (const event of order) {
+      if (event === "speech" || event === "sound") {
+        n += 1;
+        if (event === "speech") speaking = true;
+        if (speaking) mustReach.add(n);
+        session.sendAudio(piece(n, event === "speech"));
+      } else if (event === "quiet") {
+        speaking = false;
+        await vi.advanceTimersByTimeAsync(TIMES.quietMs + TICK);
+      } else if (event === "opens") waiting.shift()?.settle(true);
+      else if (event === "result") {
+        results += 1;
+        session.sendResult(`w${results}`, `result ${results}`, true);
+      } else session.setCard(`card ${n}`);
+      await vi.advanceTimersByTimeAsync(0);
+    }
+    while (waiting.length > 0) {
+      waiting.shift()?.settle(true);
+      await vi.advanceTimersByTimeAsync(0);
+    }
+    session.close();
+    const reached = sessions.flatMap(audioOf);
+    for (const [i, value] of reached.entries())
+      if (i > 0 && value <= (reached[i - 1] ?? 0))
+        return `speech out of order or twice: ${reached}`;
+    for (const value of mustReach)
+      if (!reached.includes(value)) return `piece ${value} never reached a session: ${reached}`;
+    const told = sessions.flatMap((one) =>
+      one.got.filter((what) => what.startsWith("result") || what.startsWith("earlier")),
+    );
+    for (let r = 1; r <= results; r++) {
+      const times = told.filter((what) => what.includes(`result ${r} `)).length;
+      if (times !== 1) return `result ${r} reached ${times} sessions: ${told}`;
+    }
+    if (sessions.some((one) => one.late)) return "a closed session was sent something";
+    return undefined;
+  }
+
+  it("keeps every rule", async () => {
+    let cases = 0;
+    for (let length = 1; length <= 5; length++)
+      for (const order of orders(length)) {
+        const broken = await run(order);
+        cases += 1;
+        if (broken) throw new Error(`${order.join(", ")}: ${broken}`);
+      }
+    // 6 + 36 + 216 + 1,296 + 7,776 orders.
+    expect(cases).toBe(9_330);
+  }, 60_000);
+});

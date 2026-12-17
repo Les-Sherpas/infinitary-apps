@@ -43,6 +43,8 @@ export class VoiceStandIn {
   silentOpenings = 0;
   /** Reports each reply's tokens; Grok reports every one as zero. */
   countsTokens = true;
+  /** Names each session's conversation as it opens, as xAI does for session resumption. */
+  conversationId: string | undefined;
 
   async start(): Promise<string> {
     const server = new WebSocketServer({
@@ -63,6 +65,13 @@ export class VoiceStandIn {
       socket.on("close", () => {
         this.closes += 1;
       });
+      if (this.conversationId)
+        socket.send(
+          JSON.stringify({
+            type: "conversation.created",
+            conversation: { id: this.conversationId, object: "realtime.conversation" },
+          }),
+        );
     });
     this.port = (server.address() as AddressInfo).port;
     return `ws://127.0.0.1:${this.port}/v1/realtime`;

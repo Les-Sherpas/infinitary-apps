@@ -24,7 +24,8 @@ export const GEMINI_API_URL = "https://generativelanguage.googleapis.com";
 
 /** A token opens its session within two minutes and holds it for at most thirty. */
 const NEW_SESSION_MS = 2 * 60_000;
-const TOKEN_LIFE_MS = 30 * 60_000;
+/** How long a one-session token holds; a call moves to a new session before then. */
+export const TOKEN_LIFE_MS = 30 * 60_000;
 
 /** The largest answer read from Google: a model list runs to tens of kilobytes. */
 const MAX_REPLY_BYTES = 2 * 1024 * 1024;

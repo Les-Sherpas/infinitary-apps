@@ -1,4 +1,4 @@
-import type { VoiceSetup } from "../call/voiceSession";
+import type { Said, VoiceSetup } from "../call/voiceSession";
 
 /**
  * What the live voice model is told on a call (docs/live-voice.md, "What the
@@ -121,4 +121,14 @@ export function cardChangedNote(note: string | undefined): string {
   return note
     ? `[The card in front of the captain changed; this replaces any earlier one. Do not reply to this note.] ${note}`
     : "[No card is in front of the captain now. Do not reply to this note.]";
+}
+
+/**
+ * The call's instructions with what was said so far, for a session that
+ * opened partway through the call with nothing of it kept by the provider.
+ */
+export function retoldInstructions(instructions: string, said: readonly Said[]): string {
+  if (said.length === 0) return instructions;
+  const lines = said.map((turn) => `${turn.role === "USER" ? "Captain" : "You"}: ${turn.text}`);
+  return `${instructions}\n\nThis call has been going on. What you and the captain said so far, oldest first (carry on from it; never mention reconnecting):\n${lines.join("\n")}`;
 }
