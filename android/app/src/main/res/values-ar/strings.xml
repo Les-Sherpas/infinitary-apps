@@ -5036,8 +5036,13 @@
     <string name="phoneWorkspaceShow">عرض</string>
     <string name="phoneWorkspaceTabs">علامات التبويب</string>
     <string name="placeAs">باسم %1$s</string>
+    <string name="placeDirectedAwayWait">في انتظار عودة %1$s كما يقول توجيهك الدائم: «%2$s». يبقى العمل الحالي حيث بدأ.</string>
+    <string name="placeDirectedChose">اختار التلقائي %1$s اتباعًا لتوجيهك الدائم: «%2$s».</string>
+    <string name="placeDirectedHoldWait">في الانتظار حتى يسمح توجيهك الدائم لـ %1$s بتولّيها: «%2$s». يبقى العمل الحالي حيث بدأ.</string>
+    <string name="placeDirectedRoomWait">في انتظار سعة على %1$s كما يقول توجيهك الدائم: «%2$s». يبقى العمل الحالي حيث بدأ.</string>
     <string name="placeHeldRoomWait">في انتظار سعة محجوزة لمهام أخرى تبدأ الآن. يبقى العمل الحالي حيث بدأ.</string>
     <string name="placeHere">هنا</string>
+    <string name="placeHoldWait">في الانتظار حتى تسمح توجيهاتك الدائمة لـ %1$s بتولّيها. يبقى العمل الحالي حيث بدأ.</string>
     <string name="placeModelWait">في انتظار حاسوب فيه نموذج يستطيع تولّي هذه المهمة. يبقى العمل الحالي حيث بدأ.</string>
     <string name="placeNamedModelWait">في انتظار حاسوب تتيح عمليات تسجيل الدخول فيه %1$s، النموذج الذي طلبته. يبقى العمل الحالي حيث بدأ.</string>
     <string name="placeOn">على %1$s</string>
@@ -6590,6 +6595,9 @@
     <string name="settingsDevicesCopyCommandFailed">تعذّر نسخ الأمر. حدّده وانسخه بنفسك.</string>
     <string name="settingsDevicesCopyLastSwitch">لن يبقى لـ %1$s ما يفعله، لذا يحتفظ بنسخته. أزِله بدلًا من ذلك.</string>
     <string name="settingsDevicesCopyLinkFailed">تعذّر نسخ الرابط. حدّده وانسخه بنفسك.</string>
+    <string name="settingsDevicesDirectedAvoid">توجيهك يُبعد العمل عنه: «%1$s»</string>
+    <string name="settingsDevicesDirectedNotNow">توجيهك يُبعد العمل الجديد عنه حاليًا: «%1$s»</string>
+    <string name="settingsDevicesDirectedUse">توجيهك يرسل العمل إلى هنا: «%1$s»</string>
     <string name="settingsDevicesDone">تم</string>
     <string name="settingsDevicesExpiredCommand">انتهت صلاحية الأمر قبل أن يستخدمه أي حاسوب.</string>
     <string name="settingsDevicesExpiredComputerReady">أنشئ واحدًا جديدًا عندما يكون الحاسوب الآخر جاهزًا.</string>

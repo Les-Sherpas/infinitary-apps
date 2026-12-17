@@ -3833,8 +3833,13 @@
 "phoneWorkspaceShow" = "表示";
 "phoneWorkspaceTabs" = "タブ";
 "placeAs" = " %1$@ として";
+"placeDirectedAwayWait" = "方針どおり %1$@ が戻るのを待っています:「%2$@」。既存の作業は始まった場所に残ります。";
+"placeDirectedChose" = "自動は方針「%2$@」に従って %1$@ を選びました。";
+"placeDirectedHoldWait" = "方針で %1$@ が引き受けられるようになるまで待っています:「%2$@」。既存の作業は始まった場所に残ります。";
+"placeDirectedRoomWait" = "方針どおり %1$@ の余裕を待っています:「%2$@」。既存の作業は始まった場所に残ります。";
 "placeHeldRoomWait" = "開始中のほかのタスクのために確保された余裕を待っています。既存の作業は始まった場所に残ります。";
 "placeHere" = "ここで";
+"placeHoldWait" = "方針で %1$@ が引き受けられるようになるまで待っています。既存の作業は始まった場所に残ります。";
 "placeModelWait" = "このタスクを引き受けられるモデルがあるコンピューターを待っています。既存の作業は始まった場所に残ります。";
 "placeNamedModelWait" = "頼んだモデル %1$@ をサインインで使えるコンピューターを待っています。既存の作業は始まった場所に残ります。";
 "placeOn" = " %1$@ で";
@@ -4971,6 +4976,9 @@
 "settingsDevicesCopyCommandFailed" = "コマンドをコピーできませんでした。選択して自分でコピーしてください。";
 "settingsDevicesCopyLastSwitch" = "%1$@ にはできることがなくなるため、コピーはそのまま残ります。代わりに削除してください。";
 "settingsDevicesCopyLinkFailed" = "リンクをコピーできませんでした。選択して自分でコピーしてください。";
+"settingsDevicesDirectedAvoid" = "方針により作業をここに送りません:「%1$@」";
+"settingsDevicesDirectedNotNow" = "方針により今は新しい作業をここに送りません:「%1$@」";
+"settingsDevicesDirectedUse" = "方針により作業をここに送ります:「%1$@」";
 "settingsDevicesDone" = "完了";
 "settingsDevicesExpiredCommand" = "どのコンピューターにも使われないまま、コマンドの期限が切れました。";
 "settingsDevicesExpiredComputerReady" = "相手のコンピューターの準備ができたら、新しく作成してください。";

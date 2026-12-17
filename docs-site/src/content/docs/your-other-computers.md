@@ -143,6 +143,13 @@ Then give it a project.
 In Settings → **Projects**, open a project and set **Runs on**: **Automatic**, **This computer**, which is the computer where your first mate lives, or one of **Your computers**.
 While that computer is out of reach, the project's tasks wait, and never run on the computer where your first mate lives instead.
 
+With **Automatic**, your standing directions can say which computer takes work, and when, such as "use the MacBook only from 2 to 8 AM" or "not while I am using it".
+Automatic reads them against your local time and whether someone is using each computer, and a task waits for a computer's hours when a direction keeps new work off it for now.
+A Linux computer cannot tell whether someone is using it.
+A task you start with **Start now** starts anyway.
+Settings → **Devices** quotes the direction on each computer's row, and the task's **Activity** says which direction it followed.
+When a direction asks for something about your computers that nothing can follow, such as how many tasks one takes, your first mate tells you.
+
 A computer can also run work as another user on the computer where your first mate lives.
 Press **+ Running as another user** to make its command.
 

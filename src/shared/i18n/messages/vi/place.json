@@ -1,7 +1,12 @@
 {
   "placeAs": "dưới tên người dùng {user}",
+  "placeDirectedAwayWait": "Đang chờ {computer} quay lại, theo chỉ dẫn cố định của bạn: “{direction}”. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.",
+  "placeDirectedChose": "Tự động đã chọn {computer}, theo chỉ dẫn cố định của bạn “{direction}”.",
+  "placeDirectedHoldWait": "Đang chờ đến khi chỉ dẫn cố định của bạn cho phép {computer} nhận việc: “{direction}”. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.",
+  "placeDirectedRoomWait": "Đang chờ chỗ trên {computer}, theo chỉ dẫn cố định của bạn: “{direction}”. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.",
   "placeHeldRoomWait": "Đang chờ chỗ đang được giữ cho các tác vụ khác đang bắt đầu. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.",
   "placeHere": "tại đây",
+  "placeHoldWait": "Đang chờ đến khi các chỉ dẫn cố định của bạn cho phép {computer} nhận việc. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.",
   "placeModelWait": "Đang chờ một máy tính có mô hình nhận được tác vụ này. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.",
   "placeNamedModelWait": "Đang chờ một máy tính có đăng nhập dùng được {model}, mô hình bạn đã yêu cầu. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.",
   "placeOn": "trên {computer}",

@@ -22,9 +22,11 @@ import {
   type DecisionRun,
   failedAnswer,
   parseOption,
+  parseTogether,
   questionVersion,
   renderAdapterInstruction,
   renderAdapterState,
+  renderTogetherInstruction,
 } from "./decisionModel";
 import { EVENT_SCREEN_QUESTION } from "./eventScreen";
 
@@ -100,6 +102,32 @@ describe("rendering a question the consumer did not pin", () => {
 
   it("serves pinned state text verbatim instead", () => {
     expect(renderAdapterState({ facts: { a: "one" }, adapterText: "[work]\na" })).toBe("[work]\na");
+  });
+});
+
+/**
+ * INF-14679: the computer question's signals have the model work out the
+ * hours in lines of its own before answering; the answers read as before.
+ */
+describe("a set asked together with working lines first", () => {
+  const set = { door: WITH_ABSTAIN, window: WITH_ABSTAIN };
+
+  it("asks for the working first, then one line per question", () => {
+    const served = renderTogetherInstruction(set, "say which way each one faces.");
+    expect(served).toContain(
+      'First write a few short lines, each starting "working:", in which you say which way each one faces. Then write exactly 2 more lines',
+    );
+    expect(renderTogetherInstruction(set)).toContain("Reply with exactly 2 lines and nothing else");
+  });
+
+  it("reads the answers and passes over the working", () => {
+    const reply = [
+      "working: the door faces the hall, so left.",
+      "working: window: left looked likely, but it is away from the hall.",
+      "door: left",
+      "window: right",
+    ].join("\n");
+    expect(parseTogether(reply, set)).toEqual({ door: "left", window: "right" });
   });
 });
 

@@ -3833,8 +3833,13 @@
 "phoneWorkspaceShow" = "显示";
 "phoneWorkspaceTabs" = "标签页";
 "placeAs" = "以 %1$@ 身份";
+"placeDirectedAwayWait" = "按你的长期指引等待 %1$@ 回来：“%2$@”。已有的工作留在开始的地方。";
+"placeDirectedChose" = "自动按照你的长期指引“%2$@”选择了 %1$@。";
+"placeDirectedHoldWait" = "等待你的长期指引允许 %1$@ 接手：“%2$@”。已有的工作留在开始的地方。";
+"placeDirectedRoomWait" = "按你的长期指引等待 %1$@ 上的空间：“%2$@”。已有的工作留在开始的地方。";
 "placeHeldRoomWait" = "等待为其他正在开始的任务预留的空间。已有的工作留在开始的地方。";
 "placeHere" = "在这里";
+"placeHoldWait" = "等待你的长期指引允许 %1$@ 接手。已有的工作留在开始的地方。";
 "placeModelWait" = "等待一台有模型能接手此任务的电脑。已有的工作留在开始的地方。";
 "placeNamedModelWait" = "等待一台登录可提供 %1$@（你要求的模型）的电脑。已有的工作留在开始的地方。";
 "placeOn" = "在 %1$@ 上";
@@ -4971,6 +4976,9 @@
 "settingsDevicesCopyCommandFailed" = "无法复制命令。请选中后自行复制。";
 "settingsDevicesCopyLastSwitch" = "%1$@ 将无事可做，所以会保留它的副本。请改为移除它。";
 "settingsDevicesCopyLinkFailed" = "无法复制链接。请选中后自行复制。";
+"settingsDevicesDirectedAvoid" = "你的指引不让工作到这里：“%1$@”";
+"settingsDevicesDirectedNotNow" = "你的指引暂时不让新工作到这里：“%1$@”";
+"settingsDevicesDirectedUse" = "你的指引把工作发到这里：“%1$@”";
 "settingsDevicesDone" = "完成";
 "settingsDevicesExpiredCommand" = "命令在任何电脑使用前就已过期。";
 "settingsDevicesExpiredComputerReady" = "另一台电脑准备好后再生成一个新的。";

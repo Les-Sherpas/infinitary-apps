@@ -17,7 +17,7 @@ source:
   "#add-a-computer-that-only-takes-work":
     "5984b9c3f468ad3f"
   "#a-computer-that-runs-work":
-    "2c794a85692c30a0"
+    "4d15d2c5c879f1e9"
   "#disk-space-on-a-computer-that-runs-work":
     "3f75e051c41b4c21"
   "#move-a-task-to-another-computer":
@@ -181,6 +181,13 @@ Depois dê um projeto a ele.
 
 Em Ajustes → **Projetos**, abra um projeto e defina **Roda em**: **Automático**, **Este computador**, que é o computador onde seu imediato mora, ou um de **Seus computadores**.
 Enquanto aquele computador estiver fora de alcance, as tarefas do projeto esperam, e nunca rodam no computador onde seu imediato mora no lugar dele.
+
+Com **Automático**, suas diretrizes permanentes podem dizer qual computador pega trabalho, e quando, como “use o MacBook só das 2 às 8 da manhã” ou “não enquanto eu estiver usando”.
+O Automático as compara com o seu horário local e com se alguém está usando cada computador, e uma tarefa espera o horário de um computador quando uma diretriz mantém trabalho novo fora dele por enquanto.
+Um computador com Linux não consegue saber se alguém está usando ele.
+Uma tarefa que você começa com **Começar agora** começa mesmo assim.
+Ajustes → **Dispositivos** cita a diretriz na linha de cada computador, e a **Atividade** da tarefa diz qual diretriz ela seguiu.
+Quando uma diretriz pede algo sobre seus computadores que nada consegue seguir, como quantas tarefas um deles pega, seu imediato avisa você.
 
 Um computador também pode rodar trabalho como outro usuário no computador onde seu imediato mora.
 Pressione **+ Rodando como outro usuário** para criar o comando dele.

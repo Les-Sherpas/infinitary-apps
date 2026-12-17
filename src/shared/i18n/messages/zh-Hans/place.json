@@ -1,7 +1,12 @@
 {
   "placeAs": "以 {user} 身份",
+  "placeDirectedAwayWait": "按你的长期指引等待 {computer} 回来：“{direction}”。已有的工作留在开始的地方。",
+  "placeDirectedChose": "自动按照你的长期指引“{direction}”选择了 {computer}。",
+  "placeDirectedHoldWait": "等待你的长期指引允许 {computer} 接手：“{direction}”。已有的工作留在开始的地方。",
+  "placeDirectedRoomWait": "按你的长期指引等待 {computer} 上的空间：“{direction}”。已有的工作留在开始的地方。",
   "placeHeldRoomWait": "等待为其他正在开始的任务预留的空间。已有的工作留在开始的地方。",
   "placeHere": "在这里",
+  "placeHoldWait": "等待你的长期指引允许 {computer} 接手。已有的工作留在开始的地方。",
   "placeModelWait": "等待一台有模型能接手此任务的电脑。已有的工作留在开始的地方。",
   "placeNamedModelWait": "等待一台登录可提供 {model}（你要求的模型）的电脑。已有的工作留在开始的地方。",
   "placeOn": "在 {computer} 上",

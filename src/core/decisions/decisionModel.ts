@@ -289,7 +289,10 @@ export function renderAdapterInstruction(question: DecisionQuestion): string {
  * (`DecisionCaller.together`): each question as it would be served alone,
  * under its own id, then one reply format for all of them.
  */
-export function renderTogetherInstruction(questions: Record<string, DecisionQuestion>): string {
+export function renderTogetherInstruction(
+  questions: Record<string, DecisionQuestion>,
+  working?: string,
+): string {
   const ids = Object.keys(questions);
   // i18n-exempt: an instruction served to the decision model, not shown to a person
   const lines = [
@@ -299,9 +302,13 @@ export function renderTogetherInstruction(questions: Record<string, DecisionQues
     lines.push("", `[question ${id}]`, renderAdapterInstruction(question));
   }
   // i18n-exempt: an instruction served to the decision model, not shown to a person
+  const example = `"${ids[0]}: ${adapterOptions(questions[ids[0] as string] as DecisionQuestion)[0]}"`;
+  // i18n-exempt: an instruction served to the decision model, not shown to a person
   lines.push(
     "",
-    `Reply with exactly ${ids.length} lines and nothing else, one per question in the order asked, each written as the question's id, a colon and your answer, such as "${ids[0]}: ${adapterOptions(questions[ids[0] as string] as DecisionQuestion)[0]}".`,
+    working
+      ? `First write a few short lines, each starting "working:", in which you ${working} Then write exactly ${ids.length} more lines and nothing else, one per question in the order asked, each written as the question's id, a colon and your answer, such as ${example}.`
+      : `Reply with exactly ${ids.length} lines and nothing else, one per question in the order asked, each written as the question's id, a colon and your answer, such as ${example}.`,
   );
   return lines.join("\n");
 }
@@ -422,7 +429,7 @@ export class AdaptedDecisionModel implements DecisionModel {
     questions: Record<string, DecisionQuestion>,
     signal: AbortSignal,
   ): Promise<DecisionRun> {
-    const instruction = renderTogetherInstruction(questions);
+    const instruction = renderTogetherInstruction(questions, caller.working);
     const named = parseDecisionOffering(this.options.offering?.() ?? "auto");
     const turn = await this.turns.turn({
       attribution: caller.taskId ?? caller.purpose,

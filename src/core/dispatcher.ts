@@ -588,6 +588,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
 
     "inf:computers:resources": () => services.computerResourceFeed.read(),
     "inf:computers:presence": () => computerPresenceOf(services.computers.list()),
+    "inf:computers:directions": () => services.computerDirections(),
 
     // Devices and pairing (docs/devices.md): the link goes back to this
     // Mac's own window only; the catalog keeps making one the captain's.

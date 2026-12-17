@@ -4436,8 +4436,13 @@
     <string name="phoneWorkspaceShow">Anzeigen</string>
     <string name="phoneWorkspaceTabs">Tabs</string>
     <string name="placeAs">als %1$s</string>
+    <string name="placeDirectedAwayWait">Wartet, bis %1$s zurück ist, wie deine dauerhafte Vorgabe sagt: „%2$s“. Bestehende Arbeit bleibt, wo sie begonnen hat.</string>
+    <string name="placeDirectedChose">Automatisch hat %1$s gewählt, nach deiner dauerhaften Vorgabe „%2$s“.</string>
+    <string name="placeDirectedHoldWait">Wartet, bis deine dauerhafte Vorgabe %1$s die Aufgabe erlaubt: „%2$s“. Bestehende Arbeit bleibt, wo sie begonnen hat.</string>
+    <string name="placeDirectedRoomWait">Wartet auf Platz auf %1$s, wie deine dauerhafte Vorgabe sagt: „%2$s“. Bestehende Arbeit bleibt, wo sie begonnen hat.</string>
     <string name="placeHeldRoomWait">Wartet auf Platz, der für andere startende Aufgaben reserviert ist. Bestehende Arbeit bleibt, wo sie begonnen hat.</string>
     <string name="placeHere">hier</string>
+    <string name="placeHoldWait">Wartet, bis deine dauerhaften Vorgaben %1$s die Aufgabe erlauben. Bestehende Arbeit bleibt, wo sie begonnen hat.</string>
     <string name="placeModelWait">Wartet auf einen Computer mit einem Modell, das diese Aufgabe übernehmen kann. Bestehende Arbeit bleibt, wo sie begonnen hat.</string>
     <string name="placeNamedModelWait">Wartet auf einen Computer, dessen Anmeldungen %1$s anbieten – das Modell, um das du gebeten hast. Bestehende Arbeit bleibt, wo sie begonnen hat.</string>
     <string name="placeOn">auf %1$s</string>
@@ -5782,6 +5787,9 @@
     <string name="settingsDevicesCopyCommandFailed">Der Befehl konnte nicht kopiert werden. Markier ihn und kopier ihn selbst.</string>
     <string name="settingsDevicesCopyLastSwitch">%1$s hätte nichts mehr zu tun, deshalb behält er seine Kopie. Entferne ihn stattdessen.</string>
     <string name="settingsDevicesCopyLinkFailed">Der Link konnte nicht kopiert werden. Markier ihn und kopier ihn selbst.</string>
+    <string name="settingsDevicesDirectedAvoid">Deine Vorgabe hält Arbeit davon fern: „%1$s“</string>
+    <string name="settingsDevicesDirectedNotNow">Deine Vorgabe hält neue Arbeit vorerst davon fern: „%1$s“</string>
+    <string name="settingsDevicesDirectedUse">Deine Vorgabe schickt Arbeit hierher: „%1$s“</string>
     <string name="settingsDevicesDone">Fertig</string>
     <string name="settingsDevicesExpiredCommand">Der Befehl ist abgelaufen, bevor ein Computer ihn genutzt hat.</string>
     <string name="settingsDevicesExpiredComputerReady">Erstell einen neuen, wenn der andere Computer bereit ist.</string>

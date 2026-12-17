@@ -3833,8 +3833,13 @@
 "phoneWorkspaceShow" = "Mostrar";
 "phoneWorkspaceTabs" = "Abas";
 "placeAs" = "como %1$@";
+"placeDirectedAwayWait" = "Aguardando %1$@ voltar, como diz sua diretriz permanente: “%2$@”. O trabalho existente fica onde começou.";
+"placeDirectedChose" = "O Automático escolheu %1$@, seguindo sua diretriz permanente “%2$@”.";
+"placeDirectedHoldWait" = "Aguardando sua diretriz permanente deixar %1$@ assumir: “%2$@”. O trabalho existente fica onde começou.";
+"placeDirectedRoomWait" = "Aguardando espaço em %1$@, como diz sua diretriz permanente: “%2$@”. O trabalho existente fica onde começou.";
 "placeHeldRoomWait" = "Aguardando espaço reservado para outras tarefas que estão começando. O trabalho existente fica onde começou.";
 "placeHere" = "aqui";
+"placeHoldWait" = "Aguardando suas diretrizes permanentes deixarem %1$@ assumir. O trabalho existente fica onde começou.";
 "placeModelWait" = "Aguardando um computador com um modelo que possa assumir esta tarefa. O trabalho existente fica onde começou.";
 "placeNamedModelWait" = "Aguardando um computador cujos logins ofereçam %1$@, o modelo que você pediu. O trabalho existente fica onde começou.";
 "placeOn" = "em %1$@";
@@ -4971,6 +4976,9 @@
 "settingsDevicesCopyCommandFailed" = "Não foi possível copiar o comando. Selecione e copie você mesmo.";
 "settingsDevicesCopyLastSwitch" = "%1$@ ficaria sem nada para fazer, então mantém sua cópia. Remova-o em vez disso.";
 "settingsDevicesCopyLinkFailed" = "Não foi possível copiar o link. Selecione e copie você mesmo.";
+"settingsDevicesDirectedAvoid" = "Sua diretriz mantém o trabalho fora deste computador: “%1$@”";
+"settingsDevicesDirectedNotNow" = "Sua diretriz mantém o trabalho novo fora deste computador por enquanto: “%1$@”";
+"settingsDevicesDirectedUse" = "Sua diretriz envia trabalho para cá: “%1$@”";
 "settingsDevicesDone" = "Concluído";
 "settingsDevicesExpiredCommand" = "O comando expirou antes de algum computador usá-lo.";
 "settingsDevicesExpiredComputerReady" = "Crie um novo quando o outro computador estiver pronto.";

@@ -22,6 +22,7 @@ import {
   ledger,
   macMini,
   opus,
+  pickWorld,
   reading,
   world,
 } from "../../../tests/helpers/automaticPlacementWorld";
@@ -34,7 +35,6 @@ import { ForgeSignInStore, ForgeSignIns } from "../forge";
 import type { RoutePreview, Router } from "../routing/router";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
-import type { AutomaticPlacement } from "./automaticPlacement";
 import { type ComputerChoiceComputer, computerAskKey } from "./computerChoice";
 import { ComputerResourceFeed } from "./computerResourceFeed";
 import { ComputerResources } from "./computerResources";
@@ -1153,48 +1153,6 @@ describe("Automatic starts beside their direct answered basis", () => {
  * the task; with it off, or unsure, the ordinary rules choose.
  */
 describe("Automatic asks the decision model which computer starts a new task", () => {
-  function pickWorld(
-    chooser: ConstructorParameters<typeof AutomaticPlacement>[0]["chooser"],
-    more: Partial<ConstructorParameters<typeof AutomaticPlacement>[0]> = {},
-  ) {
-    const observation = reading(1);
-    if (observation.status !== "sampled") throw new Error("The captured reading is missing.");
-    const resource = {
-      status: "fresh" as const,
-      observation,
-      ageMs: 0,
-      memoryUsedBytes: memoryUsedBytes(observation.memory),
-    };
-    const work = {
-      onWorkDevice: () => () => {},
-      inReach: () => true,
-      version: () => ({ contract: PLACEMENT_FACTS_SINCE }),
-      ask: async () => ({
-        ...facts,
-        physicalComputerId: "b".repeat(64),
-        signIns: { providers: [], accounts: [], quota: null, served: [] },
-      }),
-    } as unknown as WorkDevices;
-    return world(undefined, {
-      devices: () => [macMini],
-      work,
-      homeName: () => "Kun's MacBook Pro",
-      ...(chooser ? { chooser } : {}),
-      resources: {
-        onSample: () => () => {},
-        readCurrent: async () => {},
-        snapshot: () => ({
-          computers: [
-            { computerId: null, reading: resource },
-            { computerId: macMini.id, reading: resource },
-          ],
-        }),
-        sampledAt: () => undefined,
-      } as unknown as ComputerResourceFeed,
-      ...more,
-    });
-  }
-
   it("starts on the picked computer, handing it both computers, and says why", async () => {
     const asked: unknown[] = [];
     const w = pickWorld({

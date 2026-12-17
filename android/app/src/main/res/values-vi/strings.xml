@@ -4286,8 +4286,13 @@
     <string name="phoneWorkspaceShow">Hiển thị</string>
     <string name="phoneWorkspaceTabs">Thẻ mục</string>
     <string name="placeAs">dưới tên người dùng %1$s</string>
+    <string name="placeDirectedAwayWait">Đang chờ %1$s quay lại, theo chỉ dẫn cố định của bạn: “%2$s”. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.</string>
+    <string name="placeDirectedChose">Tự động đã chọn %1$s, theo chỉ dẫn cố định của bạn “%2$s”.</string>
+    <string name="placeDirectedHoldWait">Đang chờ đến khi chỉ dẫn cố định của bạn cho phép %1$s nhận việc: “%2$s”. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.</string>
+    <string name="placeDirectedRoomWait">Đang chờ chỗ trên %1$s, theo chỉ dẫn cố định của bạn: “%2$s”. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.</string>
     <string name="placeHeldRoomWait">Đang chờ chỗ đang được giữ cho các tác vụ khác đang bắt đầu. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.</string>
     <string name="placeHere">tại đây</string>
+    <string name="placeHoldWait">Đang chờ đến khi các chỉ dẫn cố định của bạn cho phép %1$s nhận việc. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.</string>
     <string name="placeModelWait">Đang chờ một máy tính có mô hình nhận được tác vụ này. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.</string>
     <string name="placeNamedModelWait">Đang chờ một máy tính có đăng nhập dùng được %1$s, mô hình bạn đã yêu cầu. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.</string>
     <string name="placeOn">trên %1$s</string>
@@ -5580,6 +5585,9 @@
     <string name="settingsDevicesCopyCommandFailed">Không thể sao chép lệnh. Hãy chọn và tự sao chép.</string>
     <string name="settingsDevicesCopyLastSwitch">%1$s sẽ không còn việc gì để làm, nên vẫn giữ bản sao. Hãy gỡ bỏ nó thay vào đó.</string>
     <string name="settingsDevicesCopyLinkFailed">Không thể sao chép liên kết. Hãy chọn và tự sao chép.</string>
+    <string name="settingsDevicesDirectedAvoid">Chỉ dẫn của bạn giữ việc tránh xa máy này: “%1$s”</string>
+    <string name="settingsDevicesDirectedNotNow">Chỉ dẫn của bạn tạm thời giữ việc mới tránh xa máy này: “%1$s”</string>
+    <string name="settingsDevicesDirectedUse">Chỉ dẫn của bạn gửi việc đến đây: “%1$s”</string>
     <string name="settingsDevicesDone">Xong</string>
     <string name="settingsDevicesExpiredCommand">Lệnh đã hết hạn trước khi máy tính nào kịp dùng.</string>
     <string name="settingsDevicesExpiredComputerReady">Hãy tạo một lệnh mới khi máy tính kia đã sẵn sàng.</string>

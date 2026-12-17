@@ -1,7 +1,12 @@
 {
   "placeAs": "jako {user}",
+  "placeDirectedAwayWait": "Oczekiwanie na powrót komputera {computer}, zgodnie z twoją stałą wytyczną: „{direction}”. Rozpoczęta praca zostaje tam, gdzie się zaczęła.",
+  "placeDirectedChose": "Automatycznie wybrano {computer} zgodnie z twoją stałą wytyczną „{direction}”.",
+  "placeDirectedHoldWait": "Oczekiwanie, aż twoja stała wytyczna pozwoli komputerowi {computer} je przejąć: „{direction}”. Rozpoczęta praca zostaje tam, gdzie się zaczęła.",
+  "placeDirectedRoomWait": "Oczekiwanie na miejsce na komputerze {computer}, zgodnie z twoją stałą wytyczną: „{direction}”. Rozpoczęta praca zostaje tam, gdzie się zaczęła.",
   "placeHeldRoomWait": "Oczekiwanie na miejsce zarezerwowane dla innych uruchamianych zadań. Rozpoczęta praca zostaje tam, gdzie się zaczęła.",
   "placeHere": "tutaj",
+  "placeHoldWait": "Oczekiwanie, aż twoje stałe wytyczne pozwolą komputerowi {computer} je przejąć. Rozpoczęta praca zostaje tam, gdzie się zaczęła.",
   "placeModelWait": "Oczekiwanie na komputer z modelem, który może przejąć to zadanie. Rozpoczęta praca zostaje tam, gdzie się zaczęła.",
   "placeNamedModelWait": "Oczekiwanie na komputer, którego logowania obsługują model {model}, o który prosisz. Rozpoczęta praca zostaje tam, gdzie się zaczęła.",
   "placeOn": "na komputerze {computer}",

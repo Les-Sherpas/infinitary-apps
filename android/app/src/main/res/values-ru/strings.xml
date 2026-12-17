@@ -4736,8 +4736,13 @@
     <string name="phoneWorkspaceShow">Показать</string>
     <string name="phoneWorkspaceTabs">Вкладки</string>
     <string name="placeAs">как %1$s</string>
+    <string name="placeDirectedAwayWait">Ожидание возвращения компьютера %1$s, как сказано в вашем постоянном указании: «%2$s». Уже начатая работа остаётся там, где началась.</string>
+    <string name="placeDirectedChose">Автоматически выбран %1$s по вашему постоянному указанию: «%2$s».</string>
+    <string name="placeDirectedHoldWait">Ожидание, пока ваше постоянное указание не позволит компьютеру %1$s взять задачу: «%2$s». Уже начатая работа остаётся там, где началась.</string>
+    <string name="placeDirectedRoomWait">Ожидание места на компьютере %1$s, как сказано в вашем постоянном указании: «%2$s». Уже начатая работа остаётся там, где началась.</string>
     <string name="placeHeldRoomWait">Ожидание места, отложенного для других запускающихся задач. Уже начатая работа остаётся там, где началась.</string>
     <string name="placeHere">здесь</string>
+    <string name="placeHoldWait">Ожидание, пока ваши постоянные указания не позволят компьютеру %1$s взять задачу. Уже начатая работа остаётся там, где началась.</string>
     <string name="placeModelWait">Ожидание компьютера с моделью, которая может взять эту задачу. Уже начатая работа остаётся там, где началась.</string>
     <string name="placeNamedModelWait">Ожидание компьютера, где входы дают доступ к модели %1$s, которую вы запросили. Уже начатая работа остаётся там, где началась.</string>
     <string name="placeOn">на компьютере %1$s</string>
@@ -6186,6 +6191,9 @@
     <string name="settingsDevicesCopyCommandFailed">Не удалось скопировать команду. Выделите её и скопируйте сами.</string>
     <string name="settingsDevicesCopyLastSwitch">У компьютера %1$s не останется никаких дел, поэтому он сохраняет копию. Вместо этого удалите его.</string>
     <string name="settingsDevicesCopyLinkFailed">Не удалось скопировать ссылку. Выделите её и скопируйте сами.</string>
+    <string name="settingsDevicesDirectedAvoid">Ваше указание не допускает сюда работу: «%1$s»</string>
+    <string name="settingsDevicesDirectedNotNow">Ваше указание пока не допускает сюда новую работу: «%1$s»</string>
+    <string name="settingsDevicesDirectedUse">Ваше указание отправляет работу сюда: «%1$s»</string>
     <string name="settingsDevicesDone">Готово</string>
     <string name="settingsDevicesExpiredCommand">Срок команды истёк раньше, чем ею воспользовался какой-либо компьютер.</string>
     <string name="settingsDevicesExpiredComputerReady">Создайте новую, когда другой компьютер будет готов.</string>

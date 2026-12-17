@@ -3833,8 +3833,13 @@
 "phoneWorkspaceShow" = "Hiển thị";
 "phoneWorkspaceTabs" = "Thẻ mục";
 "placeAs" = "dưới tên người dùng %1$@";
+"placeDirectedAwayWait" = "Đang chờ %1$@ quay lại, theo chỉ dẫn cố định của bạn: “%2$@”. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.";
+"placeDirectedChose" = "Tự động đã chọn %1$@, theo chỉ dẫn cố định của bạn “%2$@”.";
+"placeDirectedHoldWait" = "Đang chờ đến khi chỉ dẫn cố định của bạn cho phép %1$@ nhận việc: “%2$@”. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.";
+"placeDirectedRoomWait" = "Đang chờ chỗ trên %1$@, theo chỉ dẫn cố định của bạn: “%2$@”. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.";
 "placeHeldRoomWait" = "Đang chờ chỗ đang được giữ cho các tác vụ khác đang bắt đầu. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.";
 "placeHere" = "tại đây";
+"placeHoldWait" = "Đang chờ đến khi các chỉ dẫn cố định của bạn cho phép %1$@ nhận việc. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.";
 "placeModelWait" = "Đang chờ một máy tính có mô hình nhận được tác vụ này. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.";
 "placeNamedModelWait" = "Đang chờ một máy tính có đăng nhập dùng được %1$@, mô hình bạn đã yêu cầu. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.";
 "placeOn" = "trên %1$@";
@@ -4971,6 +4976,9 @@
 "settingsDevicesCopyCommandFailed" = "Không thể sao chép lệnh. Hãy chọn và tự sao chép.";
 "settingsDevicesCopyLastSwitch" = "%1$@ sẽ không còn việc gì để làm, nên vẫn giữ bản sao. Hãy gỡ bỏ nó thay vào đó.";
 "settingsDevicesCopyLinkFailed" = "Không thể sao chép liên kết. Hãy chọn và tự sao chép.";
+"settingsDevicesDirectedAvoid" = "Chỉ dẫn của bạn giữ việc tránh xa máy này: “%1$@”";
+"settingsDevicesDirectedNotNow" = "Chỉ dẫn của bạn tạm thời giữ việc mới tránh xa máy này: “%1$@”";
+"settingsDevicesDirectedUse" = "Chỉ dẫn của bạn gửi việc đến đây: “%1$@”";
 "settingsDevicesDone" = "Xong";
 "settingsDevicesExpiredCommand" = "Lệnh đã hết hạn trước khi máy tính nào kịp dùng.";
 "settingsDevicesExpiredComputerReady" = "Hãy tạo một lệnh mới khi máy tính kia đã sẵn sàng.";

@@ -3988,8 +3988,13 @@ public enum PhoneMessages {
     public static func `phoneWorkspaceShow`() -> String { PhoneWords.format("phoneWorkspaceShow", []) }
     public static func `phoneWorkspaceTabs`() -> String { PhoneWords.format("phoneWorkspaceTabs", []) }
     public static func `placeAs`(`user`: String) -> String { PhoneWords.format("placeAs", [`user`]) }
+    public static func `placeDirectedAwayWait`(`computer`: String, `direction`: String) -> String { PhoneWords.format("placeDirectedAwayWait", [`computer`, `direction`]) }
+    public static func `placeDirectedChose`(`computer`: String, `direction`: String) -> String { PhoneWords.format("placeDirectedChose", [`computer`, `direction`]) }
+    public static func `placeDirectedHoldWait`(`computer`: String, `direction`: String) -> String { PhoneWords.format("placeDirectedHoldWait", [`computer`, `direction`]) }
+    public static func `placeDirectedRoomWait`(`computer`: String, `direction`: String) -> String { PhoneWords.format("placeDirectedRoomWait", [`computer`, `direction`]) }
     public static func `placeHeldRoomWait`() -> String { PhoneWords.format("placeHeldRoomWait", []) }
     public static func `placeHere`() -> String { PhoneWords.format("placeHere", []) }
+    public static func `placeHoldWait`(`computer`: String) -> String { PhoneWords.format("placeHoldWait", [`computer`]) }
     public static func `placeModelWait`() -> String { PhoneWords.format("placeModelWait", []) }
     public static func `placeNamedModelWait`(`model`: String) -> String { PhoneWords.format("placeNamedModelWait", [`model`]) }
     public static func `placeOn`(`computer`: String) -> String { PhoneWords.format("placeOn", [`computer`]) }
@@ -5178,6 +5183,9 @@ public enum PhoneMessages {
     public static func `settingsDevicesCopyCommandFailed`() -> String { PhoneWords.format("settingsDevicesCopyCommandFailed", []) }
     public static func `settingsDevicesCopyLastSwitch`(`device`: String) -> String { PhoneWords.format("settingsDevicesCopyLastSwitch", [`device`]) }
     public static func `settingsDevicesCopyLinkFailed`() -> String { PhoneWords.format("settingsDevicesCopyLinkFailed", []) }
+    public static func `settingsDevicesDirectedAvoid`(`direction`: String) -> String { PhoneWords.format("settingsDevicesDirectedAvoid", [`direction`]) }
+    public static func `settingsDevicesDirectedNotNow`(`direction`: String) -> String { PhoneWords.format("settingsDevicesDirectedNotNow", [`direction`]) }
+    public static func `settingsDevicesDirectedUse`(`direction`: String) -> String { PhoneWords.format("settingsDevicesDirectedUse", [`direction`]) }
     public static func `settingsDevicesDone`() -> String { PhoneWords.format("settingsDevicesDone", []) }
     public static func `settingsDevicesExpiredCommand`() -> String { PhoneWords.format("settingsDevicesExpiredCommand", []) }
     public static func `settingsDevicesExpiredComputerReady`() -> String { PhoneWords.format("settingsDevicesExpiredComputerReady", []) }
@@ -11822,8 +11830,13 @@ extension PhoneWords {
         "phoneWorkspaceShow": [],
         "phoneWorkspaceTabs": [],
         "placeAs": ["user"],
+        "placeDirectedAwayWait": ["computer", "direction"],
+        "placeDirectedChose": ["computer", "direction"],
+        "placeDirectedHoldWait": ["computer", "direction"],
+        "placeDirectedRoomWait": ["computer", "direction"],
         "placeHeldRoomWait": [],
         "placeHere": [],
+        "placeHoldWait": ["computer"],
         "placeModelWait": [],
         "placeNamedModelWait": ["model"],
         "placeOn": ["computer"],
@@ -13012,6 +13025,9 @@ extension PhoneWords {
         "settingsDevicesCopyCommandFailed": [],
         "settingsDevicesCopyLastSwitch": ["device"],
         "settingsDevicesCopyLinkFailed": [],
+        "settingsDevicesDirectedAvoid": ["direction"],
+        "settingsDevicesDirectedNotNow": ["direction"],
+        "settingsDevicesDirectedUse": ["direction"],
         "settingsDevicesDone": [],
         "settingsDevicesExpiredCommand": [],
         "settingsDevicesExpiredComputerReady": [],

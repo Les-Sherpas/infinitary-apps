@@ -4286,8 +4286,13 @@
     <string name="phoneWorkspaceShow">显示</string>
     <string name="phoneWorkspaceTabs">标签页</string>
     <string name="placeAs">以 %1$s 身份</string>
+    <string name="placeDirectedAwayWait">按你的长期指引等待 %1$s 回来：“%2$s”。已有的工作留在开始的地方。</string>
+    <string name="placeDirectedChose">自动按照你的长期指引“%2$s”选择了 %1$s。</string>
+    <string name="placeDirectedHoldWait">等待你的长期指引允许 %1$s 接手：“%2$s”。已有的工作留在开始的地方。</string>
+    <string name="placeDirectedRoomWait">按你的长期指引等待 %1$s 上的空间：“%2$s”。已有的工作留在开始的地方。</string>
     <string name="placeHeldRoomWait">等待为其他正在开始的任务预留的空间。已有的工作留在开始的地方。</string>
     <string name="placeHere">在这里</string>
+    <string name="placeHoldWait">等待你的长期指引允许 %1$s 接手。已有的工作留在开始的地方。</string>
     <string name="placeModelWait">等待一台有模型能接手此任务的电脑。已有的工作留在开始的地方。</string>
     <string name="placeNamedModelWait">等待一台登录可提供 %1$s（你要求的模型）的电脑。已有的工作留在开始的地方。</string>
     <string name="placeOn">在 %1$s 上</string>
@@ -5580,6 +5585,9 @@
     <string name="settingsDevicesCopyCommandFailed">无法复制命令。请选中后自行复制。</string>
     <string name="settingsDevicesCopyLastSwitch">%1$s 将无事可做，所以会保留它的副本。请改为移除它。</string>
     <string name="settingsDevicesCopyLinkFailed">无法复制链接。请选中后自行复制。</string>
+    <string name="settingsDevicesDirectedAvoid">你的指引不让工作到这里：“%1$s”</string>
+    <string name="settingsDevicesDirectedNotNow">你的指引暂时不让新工作到这里：“%1$s”</string>
+    <string name="settingsDevicesDirectedUse">你的指引把工作发到这里：“%1$s”</string>
     <string name="settingsDevicesDone">完成</string>
     <string name="settingsDevicesExpiredCommand">命令在任何电脑使用前就已过期。</string>
     <string name="settingsDevicesExpiredComputerReady">另一台电脑准备好后再生成一个新的。</string>

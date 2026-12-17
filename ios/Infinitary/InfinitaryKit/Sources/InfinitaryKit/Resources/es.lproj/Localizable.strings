@@ -3833,8 +3833,13 @@
 "phoneWorkspaceShow" = "Mostrar";
 "phoneWorkspaceTabs" = "Pestañas";
 "placeAs" = "como %1$@";
+"placeDirectedAwayWait" = "Esperando a que %1$@ vuelva, como dice tu directriz permanente: «%2$@». El trabajo existente se queda donde empezó.";
+"placeDirectedChose" = "Automático eligió %1$@, siguiendo tu directriz permanente «%2$@».";
+"placeDirectedHoldWait" = "Esperando a que tu directriz permanente deje que %1$@ la tome: «%2$@». El trabajo existente se queda donde empezó.";
+"placeDirectedRoomWait" = "Esperando espacio en %1$@, como dice tu directriz permanente: «%2$@». El trabajo existente se queda donde empezó.";
 "placeHeldRoomWait" = "Esperando espacio reservado para otras tareas que están empezando. El trabajo existente se queda donde empezó.";
 "placeHere" = "aquí";
+"placeHoldWait" = "Esperando a que tus directrices permanentes dejen que %1$@ la tome. El trabajo existente se queda donde empezó.";
 "placeModelWait" = "Esperando una computadora con un modelo que pueda encargarse de esta tarea. El trabajo existente se queda donde empezó.";
 "placeNamedModelWait" = "Esperando una computadora cuyos inicios de sesión ofrezcan %1$@, el modelo que pediste. El trabajo existente se queda donde empezó.";
 "placeOn" = "en %1$@";
@@ -4971,6 +4976,9 @@
 "settingsDevicesCopyCommandFailed" = "No se pudo copiar el comando. Selecciónalo y cópialo tú.";
 "settingsDevicesCopyLastSwitch" = "%1$@ se quedaría sin nada que hacer, así que conserva su copia. Quítalo en su lugar.";
 "settingsDevicesCopyLinkFailed" = "No se pudo copiar el enlace. Selecciónalo y cópialo tú.";
+"settingsDevicesDirectedAvoid" = "Tu directriz mantiene el trabajo fuera de esta computadora: «%1$@»";
+"settingsDevicesDirectedNotNow" = "Tu directriz mantiene el trabajo nuevo fuera de esta computadora por ahora: «%1$@»";
+"settingsDevicesDirectedUse" = "Tu directriz envía trabajo aquí: «%1$@»";
 "settingsDevicesDone" = "Hecho";
 "settingsDevicesExpiredCommand" = "El comando caducó antes de que alguna computadora lo usara.";
 "settingsDevicesExpiredComputerReady" = "Crea uno nuevo cuando la otra computadora esté lista.";

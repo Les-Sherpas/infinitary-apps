@@ -8,7 +8,8 @@ import {
   deviceSystemSchema,
   servedAwayWord,
 } from "./devices";
-import { englishOf, type SaidPart, saidPart, saidPartSchema } from "./i18n/said";
+import { directionChangeTextSchema } from "./directionText";
+import { englishOf, type Said, type SaidPart, said, saidPart, saidPartSchema } from "./i18n/said";
 import { computerResourceReadingSchema, RESOURCE_READ_TIMEOUT_MS } from "./resources";
 import { computerSignInsSchema } from "./signIns";
 
@@ -161,6 +162,42 @@ const demandSchema = z.object({
   memoryBytes: z.number().int().nonnegative(),
 });
 const modelSchema = z.object({ provider: z.string().max(256), id: z.string().max(256) });
+
+/** How many characters of a direction a line quotes; the list of directions holds the whole text. */
+const DIRECTION_QUOTE_CHARS = 160;
+
+/**
+ * A standing direction as a wait, Details, Activity and a Devices row quote
+ * it: on one line, less one closing full stop, which the line's own sentence
+ * supplies. A direction can run to a page, so a longer one is quoted by its
+ * opening, cut after a whole word where its language spaces words.
+ */
+export function directionQuote(direction: string): string {
+  const line = direction
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/(?<!\.)[.。]$/, "");
+  const characters = [...line];
+  if (characters.length <= DIRECTION_QUOTE_CHARS) return line;
+  const opening = characters.slice(0, DIRECTION_QUOTE_CHARS - 1).join("");
+  const space = opening.lastIndexOf(" ");
+  const whole = space > opening.length - 40 ? opening.slice(0, space) : opening;
+  return `${whole.replace(/[\s,;:，、；：]+$/, "")}…`;
+}
+
+/**
+ * What the newest computer answer naming a standing direction said of one
+ * computer, for its Settings -> Devices row (docs/helper.md, "Which computer
+ * a new task starts on"): use it, avoid it, or not now. `computerId` null is
+ * the home computer.
+ */
+export const computerDirectedSchema = z.strictObject({
+  computerId: z.string().nullable(),
+  says: z.enum(["use", "avoid", "not-now"]),
+  direction: directionChangeTextSchema,
+});
+export type ComputerDirected = z.infer<typeof computerDirectedSchema>;
+
 /** One bounded historical explanation, saved at commitment, never read as fresh capacity. */
 export const placementSnapshotSchema = z.object({
   version: z.literal(1),
@@ -183,7 +220,13 @@ export const placementSnapshotSchema = z.object({
    * person's standing directions (`src/core/placed/computerChoice.ts`), with
    * the model that answered. Absent when the ordinary rules chose.
    */
-  picked: z.object({ source: z.string().max(256).optional() }).optional(),
+  picked: z
+    .object({
+      source: z.string().max(256).optional(),
+      /** The standing direction that decided, on one line (`directionQuote`). */
+      direction: directionChangeTextSchema.optional(),
+    })
+    .optional(),
   demand: demandSchema,
   model: modelSchema,
   acceptedFallback: z.boolean(),
@@ -236,9 +279,26 @@ export const committedPlacementSchema = z.object({
 });
 export type CommittedPlacement = z.infer<typeof committedPlacementSchema>;
 
+/**
+ * The commitment's reason as a saved fact (docs/i18n.md, "Saved facts"),
+ * where it has one: a pick that names the standing direction that decided.
+ */
+export function placementReasonSaid(
+  snapshot: Pick<PlacementSnapshot, "computerName" | "picked">,
+): Said | undefined {
+  return snapshot.picked?.direction
+    ? said("placeDirectedChose", {
+        computer: snapshot.computerName,
+        direction: snapshot.picked.direction,
+      })
+    : undefined;
+}
+
 export function placementReason(
   snapshot: Pick<PlacementSnapshot, "computerName" | "basis" | "picked">,
 ): string {
+  const fact = placementReasonSaid(snapshot);
+  if (fact) return englishOf(fact);
   if (snapshot.picked)
     return `Automatic chose ${snapshot.computerName}: the decision model picked it, reading your standing directions${snapshot.picked.source ? ` (answered by ${snapshot.picked.source})` : ""}.`;
   const beside = snapshot.basis
@@ -299,12 +359,37 @@ export function placementSourceHomeWait(task: string, computer: string): Placeme
 export const HELD_ROOM_WAIT = waitSaid("room", saidPart("placeHeldRoomWait"));
 /**
  * The wait for the computer the decision model picked from the captain's
- * standing directions: for it to come back in reach, or for room on it.
+ * standing directions: for it to come back in reach, or for room on it,
+ * quoting the direction that decided when the answer named one.
  */
-export function placementPickedWait(computer: string, away: boolean): PlacementWait {
+export function placementPickedWait(
+  computer: string,
+  away: boolean,
+  direction?: string,
+): PlacementWait {
+  if (direction) {
+    const quoted = directionQuote(direction);
+    return away
+      ? waitSaid("other", saidPart("placeDirectedAwayWait", { computer, direction: quoted }))
+      : waitSaid("room", saidPart("placeDirectedRoomWait", { computer, direction: quoted }));
+  }
   return away
     ? waitSaid("other", saidPart("placePickedAwayWait", { computer }))
     : waitSaid("room", saidPart("placePickedRoomWait", { computer }));
+}
+
+/**
+ * The wait of a task the standing directions keep off every computer now,
+ * such as outside the hours they give: it waits for `computer` whatever its
+ * room, quoting the direction that decided when the answer named one.
+ */
+export function placementDirectedHoldWait(computer: string, direction?: string): PlacementWait {
+  return direction
+    ? waitSaid(
+        "other",
+        saidPart("placeDirectedHoldWait", { computer, direction: directionQuote(direction) }),
+      )
+    : waitSaid("other", saidPart("placeHoldWait", { computer }));
 }
 
 /**

@@ -4736,8 +4736,13 @@
     <string name="phoneWorkspaceShow">Pokaż</string>
     <string name="phoneWorkspaceTabs">Zakładki</string>
     <string name="placeAs">jako %1$s</string>
+    <string name="placeDirectedAwayWait">Oczekiwanie na powrót komputera %1$s, zgodnie z twoją stałą wytyczną: „%2$s”. Rozpoczęta praca zostaje tam, gdzie się zaczęła.</string>
+    <string name="placeDirectedChose">Automatycznie wybrano %1$s zgodnie z twoją stałą wytyczną „%2$s”.</string>
+    <string name="placeDirectedHoldWait">Oczekiwanie, aż twoja stała wytyczna pozwoli komputerowi %1$s je przejąć: „%2$s”. Rozpoczęta praca zostaje tam, gdzie się zaczęła.</string>
+    <string name="placeDirectedRoomWait">Oczekiwanie na miejsce na komputerze %1$s, zgodnie z twoją stałą wytyczną: „%2$s”. Rozpoczęta praca zostaje tam, gdzie się zaczęła.</string>
     <string name="placeHeldRoomWait">Oczekiwanie na miejsce zarezerwowane dla innych uruchamianych zadań. Rozpoczęta praca zostaje tam, gdzie się zaczęła.</string>
     <string name="placeHere">tutaj</string>
+    <string name="placeHoldWait">Oczekiwanie, aż twoje stałe wytyczne pozwolą komputerowi %1$s je przejąć. Rozpoczęta praca zostaje tam, gdzie się zaczęła.</string>
     <string name="placeModelWait">Oczekiwanie na komputer z modelem, który może przejąć to zadanie. Rozpoczęta praca zostaje tam, gdzie się zaczęła.</string>
     <string name="placeNamedModelWait">Oczekiwanie na komputer, którego logowania obsługują model %1$s, o który prosisz. Rozpoczęta praca zostaje tam, gdzie się zaczęła.</string>
     <string name="placeOn">na komputerze %1$s</string>
@@ -6186,6 +6191,9 @@
     <string name="settingsDevicesCopyCommandFailed">Nie udało się skopiować polecenia. Zaznacz je i skopiuj samodzielnie.</string>
     <string name="settingsDevicesCopyLastSwitch">Urządzenie %1$s nie miałoby już nic do zrobienia, więc zachowuje swoją kopię. Zamiast tego je usuń.</string>
     <string name="settingsDevicesCopyLinkFailed">Nie udało się skopiować linku. Zaznacz go i skopiuj samodzielnie.</string>
+    <string name="settingsDevicesDirectedAvoid">Twoja wytyczna trzyma pracę z dala od niego: „%1$s”</string>
+    <string name="settingsDevicesDirectedNotNow">Twoja wytyczna na razie trzyma nową pracę z dala od niego: „%1$s”</string>
+    <string name="settingsDevicesDirectedUse">Twoja wytyczna kieruje tu pracę: „%1$s”</string>
     <string name="settingsDevicesDone">Gotowe</string>
     <string name="settingsDevicesExpiredCommand">Polecenie wygasło, zanim użył go jakikolwiek komputer.</string>
     <string name="settingsDevicesExpiredComputerReady">Utwórz nowe, gdy drugi komputer będzie gotowy.</string>

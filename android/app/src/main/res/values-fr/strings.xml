@@ -4586,8 +4586,13 @@
     <string name="phoneWorkspaceShow">Afficher</string>
     <string name="phoneWorkspaceTabs">Onglets</string>
     <string name="placeAs">sous l’utilisateur %1$s</string>
+    <string name="placeDirectedAwayWait">En attente du retour de %1$s, comme le dit votre consigne permanente : « %2$s ». Le travail existant reste là où il a commencé.</string>
+    <string name="placeDirectedChose">Automatique a choisi %1$s, selon votre consigne permanente « %2$s ».</string>
+    <string name="placeDirectedHoldWait">En attente que votre consigne permanente laisse %1$s la prendre : « %2$s ». Le travail existant reste là où il a commencé.</string>
+    <string name="placeDirectedRoomWait">En attente de place sur %1$s, comme le dit votre consigne permanente : « %2$s ». Le travail existant reste là où il a commencé.</string>
     <string name="placeHeldRoomWait">En attente de place réservée à d’autres tâches qui démarrent. Le travail existant reste là où il a commencé.</string>
     <string name="placeHere">ici</string>
+    <string name="placeHoldWait">En attente que vos consignes permanentes laissent %1$s la prendre. Le travail existant reste là où il a commencé.</string>
     <string name="placeModelWait">En attente d’un ordinateur avec un modèle capable de prendre cette tâche. Le travail existant reste là où il a commencé.</string>
     <string name="placeNamedModelWait">En attente d’un ordinateur dont les connexions donnent accès à %1$s, le modèle que vous avez demandé. Le travail existant reste là où il a commencé.</string>
     <string name="placeOn">sur %1$s</string>
@@ -5984,6 +5989,9 @@
     <string name="settingsDevicesCopyCommandFailed">Impossible de copier la commande. Sélectionnez-la et copiez-la vous-même.</string>
     <string name="settingsDevicesCopyLastSwitch">%1$s n’aurait plus rien à faire, donc il garde sa copie. Retirez-le plutôt.</string>
     <string name="settingsDevicesCopyLinkFailed">Impossible de copier le lien. Sélectionnez-le et copiez-le vous-même.</string>
+    <string name="settingsDevicesDirectedAvoid">Votre consigne tient le travail à l’écart de cet ordinateur : « %1$s »</string>
+    <string name="settingsDevicesDirectedNotNow">Votre consigne tient le nouveau travail à l’écart de cet ordinateur pour l’instant : « %1$s »</string>
+    <string name="settingsDevicesDirectedUse">Votre consigne envoie le travail ici : « %1$s »</string>
     <string name="settingsDevicesDone">Terminé</string>
     <string name="settingsDevicesExpiredCommand">La commande a expiré avant qu’un ordinateur l’utilise.</string>
     <string name="settingsDevicesExpiredComputerReady">Créez-en un nouveau quand l’autre ordinateur est prêt.</string>
