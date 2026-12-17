@@ -143,6 +143,9 @@ A task-board delta folds onto the board the app holds, as the Mac’s `applyTask
 A welcome that replays is caught up in one step (INF-2773, the captain's pick "keep what they showed, then change once when the catch-up is read"): while the phone reads the replayed pushes, they update its own copies of the cards, board and threads and its held busy state, presence and work count, and the screens keep what they showed.
 The screens change once, at the last replayed push or when the connection ends first, and live pushes after it show one by one as before.
 A run of replayed board deltas is applied with one sort at that point (`PhoneBoard.applying(run:)`), giving the board that applying them one at a time gives.
+While a board read is out at that point, the board keeps what it showed until the read answers, and then changes once (INF-14775): a replayed delta that spans the version the phone's board was read at cannot fold onto it and reads the board whole, as does a read still out when the connection ended, and the board the catch-up held is short of the computer's.
+The Android app needs no step of its own: its board is a `StateFlow`, which passes over the unchanged board the catch-up held, so the read's answer is its one change (`PhoneSessionTest`).
+`PhoneCatchUpTests` reads the phone's board between two pushes (`board-task-added`, `board-read-answered`), returns after the held push goes out as one delta, and checks the board changes once.
 A change the captain made that waits on the computer still sees every replayed snapshot, so it settles as it would one push at a time.
 Cards that left while away are read into Past, and the new-card notice goes to the newest card that arrived while away and is still up, as before.
 The panels' pages hear the replayed pushes at that same point, all of them in order in one call ("Panels").

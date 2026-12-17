@@ -2,14 +2,15 @@ import type { Core } from "@core/index";
 import { seedTask } from "@core/tasks/seedTask";
 
 /**
- * What the test home lends the catch-up check's steps: its board task numbers, its away cards, its wait, and a way to
- * let go the task board's pushes held with the phone's board read (`hold-board-read`).
+ * What the test home lends the catch-up check's steps: its board task numbers, its away cards, its wait, and ways to
+ * let go the phone's held board read (`hold-board-read`) and the task board's pushes held with it, each on its own.
  */
 export type CatchUpHome = {
   nextBoardTask: () => number;
   awayCards: string[];
   until: (predicate: () => boolean) => Promise<void>;
   letBoardPushesGo: () => void;
+  letBoardReadGo: () => void;
 };
 
 /** The catch-up check's commands on the test home (`PhoneCatchUpTests`); undefined for any other command. */
@@ -30,6 +31,13 @@ export function phoneCatchUpCommands(core: Core, home: CatchUpHome) {
         case "POST board-task-pushed":
           home.letBoardPushesGo();
           return boardTaskPushed(core, home);
+        // INF-14775: a change whose push stays held, then the held read answered alone, so the phone's board is read
+        // at a version between two pushes.
+        case "POST board-task-added":
+          return { id: addBoardTask(core, home.nextBoardTask()) };
+        case "POST board-read-answered":
+          home.letBoardReadGo();
+          return { ok: true };
         default:
           return undefined;
       }
@@ -138,15 +146,19 @@ async function boardTaskPushed(core: Core, home: CatchUpHome) {
     if (rows.some((row) => row.id === id)) channel ??= pushed;
   });
   try {
-    seedTask(core.services.tasks, {
-      id,
-      title: `Chart the harbour's ${n}th mooring`,
-      status: "queued",
-      startPolicy: "on-request",
-    });
+    addBoardTask(core, n);
     await home.until(() => channel !== undefined);
   } finally {
     stopWatching();
   }
   return { id, channel };
+}
+
+function addBoardTask(core: Core, n: number): string {
+  return seedTask(core.services.tasks, {
+    id: `phone-board-${n}`,
+    title: `Chart the harbour's ${n}th mooring`,
+    status: "queued",
+    startPolicy: "on-request",
+  }).id;
 }

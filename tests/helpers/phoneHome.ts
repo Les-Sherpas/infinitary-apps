@@ -756,6 +756,7 @@ export async function startPhoneHome(
     awayCards,
     until,
     letBoardPushesGo: () => boardHold?.pushes?.(),
+    letBoardReadGo: () => boardHold?.released.resolve(),
   });
   const ssh = phoneSshControls(root, userData);
   const control = createServer(async (request, response) => {
