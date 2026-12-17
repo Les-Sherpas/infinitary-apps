@@ -2,7 +2,12 @@ import { realpathSync } from "node:fs";
 import { chmod, copyFile, mkdir, readFile, realpath, rm, writeFile } from "node:fs/promises";
 import { basename, join } from "node:path";
 import type { Card } from "@shared/cards";
-import { SECRET_APPROVAL_CARD_WORDS, SECRETS_WORDS, type SecretEntryInput } from "@shared/secrets";
+import {
+  SECRET_APPROVAL_CARD_WORDS,
+  SECRET_CHECKED_WORDS,
+  SECRETS_WORDS,
+  type SecretEntryInput,
+} from "@shared/secrets";
 import { placedSecretTakeAnswerSchema, placedSecretUseAnswerSchema } from "@shared/workSecrets";
 import { describe, expect, it, vi } from "vitest";
 import { disposableCustody } from "../../../tests/helpers/disposableCustody";
@@ -623,6 +628,7 @@ describe("Allow for this task on a computer that runs work", () => {
       const body = h.cards.at(-1)?.body ?? "";
       expect(body).toContain(SECRET_APPROVAL_CARD_WORDS.alwaysOn(BUILD_MAC.label));
       expect(body).not.toContain(SECRET_APPROVAL_CARD_WORDS.alwaysProject);
+      expect(body).toContain(SECRET_CHECKED_WORDS.inPlaceWindows);
     },
   );
 
@@ -655,4 +661,18 @@ describe("Allow for this task on a computer that runs work", () => {
       expect(check).not.toHaveProperty("firstInPlace");
     },
   );
+
+  // Intent: main's words for a file nothing the person runs can change stay
+  // on a run there; only a changeable file run in place is checked again.
+  it("says nothing the person runs can change /bin/sh on a run there", BUDGET, async () => {
+    const h = home();
+    await h.settings.put(secret("deploy-key", "Deploy key"));
+    const there = workComputer(h, BUILD_MAC);
+    const f = await folder();
+    const asked = await there.inject(f.use("shell", ["/bin/sh", "upload.sh"]));
+    expect(asked.state).toBe("waiting");
+    const body = h.cards.at(-1)?.body ?? "";
+    expect(body).toContain(SECRET_CHECKED_WORDS.inPlace);
+    expect(body).not.toContain(SECRET_CHECKED_WORDS.inPlaceWindows);
+  });
 });
