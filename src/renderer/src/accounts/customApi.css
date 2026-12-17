@@ -419,6 +419,11 @@
   display: flex;
   gap: var(--space-1);
 }
+/* One Use action per computer in reach: unwrapped, the row would widen the card's one grid
+   column past its border and push Edit, Disconnect and the model status out of sight. */
+.fm-custom-acts[data-custom-use-there] {
+  flex-wrap: wrap;
+}
 .fm-custom-lrow {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(120px, max-content) 110px;

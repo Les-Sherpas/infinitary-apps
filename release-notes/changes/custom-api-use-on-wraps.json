@@ -1,0 +1,20 @@
+{
+  "entries": [
+    {
+      "id": "custom-api-use-on-wraps",
+      "kind": "fix",
+      "area": "subscriptions",
+      "title": "A custom connection's Use buttons for each computer fit inside its box",
+      "body": "In Settings, Intelligence, a custom connection offers one Use button for each of your other computers that does not use it yet. With many computers, those buttons now wrap onto more lines inside the connection's box. Before, they stayed on one line that ran past the box, so Edit, Disconnect and the model's status were cut off and Settings scrolled sideways, sooner in languages with longer words such as Simplified Chinese.",
+      "picture": {
+        "dark": "custom-api-use-on-wraps-dark.png",
+        "light": "custom-api-use-on-wraps-light.png",
+        "alt": "A custom connection in Settings, Intelligence, under the Connection file row, at the smallest window: Edit, Pause, Use on, Budget and Disconnect, the model's Ready status and First mate choice all inside its box, with eight Use on buttons, one per computer, wrapped onto three lines."
+      },
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}
