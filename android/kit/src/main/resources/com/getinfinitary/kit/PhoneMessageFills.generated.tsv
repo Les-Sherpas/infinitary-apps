@@ -714,6 +714,8 @@ cardBrowserFit
 cardBrowserForward		
 cardBrowserFullOpen	count,number	count
 cardBrowserFullPress	count,number	count
+cardBrowserGoogleRefused		
+cardBrowserGoogleRefusedHeld		
 cardBrowserHandFailed	place	
 cardBrowserHttpUpdate		
 cardBrowserManage		

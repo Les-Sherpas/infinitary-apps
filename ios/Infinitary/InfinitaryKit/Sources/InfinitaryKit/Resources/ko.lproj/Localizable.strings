@@ -678,6 +678,8 @@
 "cardBrowserEngineWouldNotStart" = "조직 설정에 따라 크루의 브라우저는 설치된 Chrome이나 Edge에서만 열 수 있는데, 이 작업을 실행하는 컴퓨터에서 %1$@이(가) 시작되지 않았어요.";
 "cardBrowserFit" = "맞춤";
 "cardBrowserForward" = "앞으로";
+"cardBrowserGoogleRefused" = "Google은 앱에 내장된 브라우저에서의 로그인을 거부해요. 브라우저 컴퓨터에 Google Chrome이 있으면 작업 브라우저가 Chrome을 써요.";
+"cardBrowserGoogleRefusedHeld" = "Google은 앱에 내장된 브라우저에서의 로그인을 거부해요. 브라우저 컴퓨터에 Google Chrome을 설치한 뒤 제어를 돌려주세요.";
 "cardBrowserHandFailed" = "%1$@에서 지금 브라우저를 넘겨줄 수 없었어요.";
 "cardBrowserHttpUpdate" = "http로 사이트를 열려면 이 브라우저가 실행 중인 컴퓨터의 Infinitary를 업데이트해야 해요.";
 "cardBrowserManage" = "관리";

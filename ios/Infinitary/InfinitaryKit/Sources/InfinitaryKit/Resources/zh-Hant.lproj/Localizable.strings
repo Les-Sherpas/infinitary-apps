@@ -678,6 +678,8 @@
 "cardBrowserEngineWouldNotStart" = "你的組織只允許在已安裝的 Chrome 或 Edge 中開啟船員的瀏覽器，而執行這項任務的電腦上的 %1$@ 沒有啟動。";
 "cardBrowserFit" = "符合大小";
 "cardBrowserForward" = "下一頁";
+"cardBrowserGoogleRefused" = "Google 拒絕在內建於 App 的瀏覽器中登入。瀏覽器所在電腦裝有 Google Chrome 時，任務瀏覽器會使用它。";
+"cardBrowserGoogleRefusedHeld" = "Google 拒絕在內建於 App 的瀏覽器中登入。請在瀏覽器所在電腦上安裝 Google Chrome，然後交還控制。";
 "cardBrowserHandFailed" = "%1$@ 現在無法交出瀏覽器。";
 "cardBrowserHttpUpdate" = "執行這個瀏覽器的電腦上的 Infinitary 需要更新，才能透過 http 開啟網站。";
 "cardBrowserManage" = "管理";

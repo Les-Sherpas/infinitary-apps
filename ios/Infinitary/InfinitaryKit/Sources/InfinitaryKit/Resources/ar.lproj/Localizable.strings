@@ -678,6 +678,8 @@
 "cardBrowserEngineWouldNotStart" = "لا تسمح مؤسستك بفتح متصفح الطاقم إلا في Chrome أو Edge مثبّت، و%1$@ لم يبدأ على الحاسوب الذي يشغّل هذه المهمة.";
 "cardBrowserFit" = "ملاءمة";
 "cardBrowserForward" = "تقدّم";
+"cardBrowserGoogleRefused" = "ترفض Google تسجيل الدخول في المتصفحات المدمجة في التطبيقات. حين يكون Google Chrome على حاسوب المتصفح، تستخدمه متصفحات المهام.";
+"cardBrowserGoogleRefusedHeld" = "ترفض Google تسجيل الدخول في المتصفحات المدمجة في التطبيقات. ثبّت Google Chrome على حاسوب المتصفح، ثم أعد التحكم.";
 "cardBrowserHandFailed" = "تعذّر على %1$@ تسليم المتصفح الآن.";
 "cardBrowserHttpUpdate" = "يحتاج Infinitary على الكمبيوتر الذي يعمل عليه هذا المتصفح إلى تحديث قبل أن يتمكن من فتح موقع عبر http.";
 "cardBrowserManage" = "إدارة";

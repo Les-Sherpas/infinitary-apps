@@ -1013,6 +1013,17 @@ It uses its installed browser identity and does not suppress its automation indi
 - The page commands both engines share - the outline, input at a point, a list's option, the pictures and the picture stream, the in-page dropdown rule and the protocol messages the core hears - live in one module (`src/main/host/pageProtocol.ts`).
 - Chrome's protocol has no way to pick a client certificate, so Chrome asks in its own window, where nobody answers.
 
+### Google's sign-in
+
+Google refuses a sign-in from a browser built into an app, at the address step, with its own page "Couldn't sign you in: This browser or app may not be secure" (`/v3/signin/rejected` on accounts.google.com).
+It refuses the built-in engine there, whatever the page's identity says, and accepts the installed Google Chrome.
+The built-in engine never poses as Google Chrome: Google's rule is against embedded browsers, and sites see the engine that runs the page.
+So a Google sign-in in a task browser needs Google Chrome on the computer the browser runs on.
+
+While a page rests on that refusal and the browser's first page runs the built-in engine (`onGoogleRefusal`, `src/core/browser/googleRefusal.ts`), its fact carries `googleRefused` (`browser-google-refused` in `src/shared/contract-changes/`), and the view's line under the row says Google refuses browsers built into apps and that task browsers use Google Chrome once it is on the browser's computer; while the captain holds the page, it says to install Chrome there and return control.
+The crewmate's first look after the return says the same in its words: asking the captain again in this browser cannot help, its report names installing or updating Chrome, and once Chrome is there a stopped and reopened browser uses it.
+An installed engine on that page shows no line, since nothing has shown Google refusing one.
+
 ### The person's own browser on a Mac
 
 On a Mac, the installed engine's Chrome or Edge is the person's own app run from its own bundle, so macOS counts it as that browser running (outside request #1044). macOS sends a running copy of a browser the Dock click on its icon and every link another app opens in it, to the copy that started first, so while the person's own copy is not running, or started after it, the engine's copy gets them. macOS lets no other program change how it counts a running app, so the engine hands each on to the person's own copy instead (`ownBrowser`, `src/main/host/chrome/chromeEngine.ts`):

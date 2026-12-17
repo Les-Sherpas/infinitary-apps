@@ -57,6 +57,7 @@ import { checkOpenable, decidePageRequest, headersOf, originKey, pageBlock } fro
 import { PageDiagnostics } from "./diagnostics";
 import { captainEngineRefusal } from "./engineRefusal";
 import { saveDownload } from "./evidenceFiles";
+import { onGoogleRefusal } from "./googleRefusal";
 import { RefBook } from "./outline";
 import { PageActions } from "./pageActions";
 import { PageEvents } from "./pageEvents";
@@ -458,6 +459,9 @@ export class TaskBrowsers {
           }
         : {}),
       ...this.blockOf(browser),
+      ...(onGoogleRefusal(addressOf(browser, browser.current), browser.pages[0]?.page.engine)
+        ? { googleRefused: true as const }
+        : {}),
       ...(this.rules().httpLocked ? { httpLocked: true as const } : {}),
       session: this.session,
       generation: browser.generation,

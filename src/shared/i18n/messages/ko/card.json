@@ -109,6 +109,8 @@
     "plural": "count",
     "other": "이 작업을 실행하는 컴퓨터에 작업 브라우저가 이미 {number}개 열려 있어요. 하나를 중지한 뒤 버튼을 다시 눌러 주세요."
   },
+  "cardBrowserGoogleRefused": "Google은 앱에 내장된 브라우저에서의 로그인을 거부해요. 브라우저 컴퓨터에 Google Chrome이 있으면 작업 브라우저가 Chrome을 써요.",
+  "cardBrowserGoogleRefusedHeld": "Google은 앱에 내장된 브라우저에서의 로그인을 거부해요. 브라우저 컴퓨터에 Google Chrome을 설치한 뒤 제어를 돌려주세요.",
   "cardBrowserHandFailed": "{place}에서 지금 브라우저를 넘겨줄 수 없었어요.",
   "cardBrowserHttpUpdate": "http로 사이트를 열려면 이 브라우저가 실행 중인 컴퓨터의 Infinitary를 업데이트해야 해요.",
   "cardBrowserManage": "관리",

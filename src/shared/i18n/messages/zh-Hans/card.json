@@ -109,6 +109,8 @@
     "plural": "count",
     "other": "运行此任务的电脑上已经打开了 {number} 个任务浏览器。请先停止一个，再按一次按钮。"
   },
+  "cardBrowserGoogleRefused": "Google 拒绝在内置于应用的浏览器中登录。浏览器所在电脑装有 Google Chrome 时，任务浏览器会使用它。",
+  "cardBrowserGoogleRefusedHeld": "Google 拒绝在内置于应用的浏览器中登录。请在浏览器所在电脑上安装 Google Chrome，然后交还控制。",
   "cardBrowserHandFailed": "{place} 暂时无法交出浏览器。",
   "cardBrowserHttpUpdate": "运行这个浏览器的电脑上的 Infinitary 需要更新，才能通过 http 打开网站。",
   "cardBrowserManage": "管理",

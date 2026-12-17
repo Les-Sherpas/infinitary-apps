@@ -3,7 +3,7 @@ source:
   start:
     "97a4321c6dc93ec5"
   "#a-tasks-own-browser":
-    "d4cc7135831250fe"
+    "3ee678d55900e96f"
   "#how-it-finds-pages":
     "07592330cd06580f"
   "#watch-it-work":
@@ -45,6 +45,7 @@ Nếu máy tính làm việc mất kết nối khi máy tính chính tắt trìn
 Trình duyệt chạy trên máy tính nơi tác vụ chạy, và thuộc về riêng tác vụ đó.
 Nó bắt đầu trống và chưa đăng nhập vào đâu cả, tách biệt với trình duyệt của bạn, nên không bao giờ dùng các đăng nhập, lịch sử hay mật khẩu đã lưu của trình duyệt của bạn.
 Khi Google Chrome hoặc Microsoft Edge được cài trên máy tính đó, trình duyệt của tác vụ chạy trong đó, cũng tách biệt như vậy; nếu không, nó dùng trình duyệt riêng của Infinitary.
+Google từ chối đăng nhập trong trình duyệt tích hợp vào ứng dụng, nên muốn đăng nhập Google trong trình duyệt của tác vụ thì máy tính đó cần có Google Chrome; nếu không có, dòng bên dưới ô địa chỉ sẽ cho biết.
 Trên máy tính do tổ chức của bạn quản lý, quản trị viên có thể yêu cầu dùng Chrome hoặc Edge: khi đó mỗi trình duyệt khởi động với một hồ sơ mới theo chính sách trình duyệt của tổ chức, và nếu không dùng được cái nào, trình duyệt không mở, đồng thời thủy thủ và thẻ Trình duyệt cho biết lý do.
 Cửa sổ của nó luôn được thu nhỏ, và việc thủy thủ chụp ảnh trang không bao giờ đưa nó lên màn hình của bạn.
 Nó có thể hiện ra trong chốc lát khi một trang web mở trang thứ hai, và trên Linux cũng vậy khi trình duyệt mở ra.

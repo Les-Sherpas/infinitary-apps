@@ -612,6 +612,8 @@
   {"said":{"m":"cardBrowserFullPress","a":{"count":1,"number":"‹number›"}},"words":"One task browser is already open on this computer. Stop it, then press the button again."},
   {"said":{"m":"cardBrowserFullPress","a":{"count":2,"number":"‹number›"}},"words":"‹number› task browsers are already open on this computer. Stop one, then press the button again."},
   {"said":{"m":"cardBrowserFullPress","a":{"count":1234,"number":"‹number›"}},"words":"‹number› task browsers are already open on this computer. Stop one, then press the button again."},
+  {"said":{"m":"cardBrowserGoogleRefused"},"words":"Google refuses sign-in in browsers built into apps. Once Google Chrome is on the browser's computer, task browsers use it."},
+  {"said":{"m":"cardBrowserGoogleRefusedHeld"},"words":"Google refuses sign-in in browsers built into apps. Install Google Chrome on the browser's computer, then return control."},
   {"said":{"m":"cardBrowserHandFailed","a":{"place":"‹place›"}},"words":"‹place› could not hand the browser over right now."},
   {"said":{"m":"cardBrowserHttpUpdate"},"words":"Infinitary on the computer this browser runs on needs an update before it can open a site over http."},
   {"said":{"m":"cardBrowserManage"},"words":"Manage"},

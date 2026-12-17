@@ -829,6 +829,8 @@
         <item quantity="one">Ein Aufgabenbrowser ist bereits auf dem Computer geöffnet, auf dem diese Aufgabe läuft. Stoppe ihn und drücke dann die Schaltfläche erneut.</item>
         <item quantity="other">%2$s Aufgabenbrowser sind bereits auf dem Computer geöffnet, auf dem diese Aufgabe läuft. Stoppe einen und drücke dann die Schaltfläche erneut.</item>
     </plurals>
+    <string name="cardBrowserGoogleRefused">Google lehnt die Anmeldung in Browsern ab, die in Apps eingebaut sind. Mit Google Chrome auf dem Computer des Browsers nutzen Aufgabenbrowser Chrome.</string>
+    <string name="cardBrowserGoogleRefusedHeld">Google lehnt die Anmeldung in Browsern ab, die in Apps eingebaut sind. Installiere Google Chrome auf dem Computer des Browsers und gib die Kontrolle zurück.</string>
     <string name="cardBrowserHandFailed">%1$s konnte den Browser gerade nicht übergeben.</string>
     <string name="cardBrowserHttpUpdate">Infinitary auf dem Computer, auf dem dieser Browser läuft, braucht ein Update, bevor es eine Seite über http öffnen kann.</string>
     <string name="cardBrowserManage">Verwalten</string>

@@ -829,6 +829,8 @@
         <item quantity="one">One task browser is already open on this computer. Stop it, then press the button again.</item>
         <item quantity="other">%2$s task browsers are already open on this computer. Stop one, then press the button again.</item>
     </plurals>
+    <string name="cardBrowserGoogleRefused">Google refuses sign-in in browsers built into apps. Once Google Chrome is on the browser\'s computer, task browsers use it.</string>
+    <string name="cardBrowserGoogleRefusedHeld">Google refuses sign-in in browsers built into apps. Install Google Chrome on the browser\'s computer, then return control.</string>
     <string name="cardBrowserHandFailed">%1$s could not hand the browser over right now.</string>
     <string name="cardBrowserHttpUpdate">Infinitary on the computer this browser runs on needs an update before it can open a site over http.</string>
     <string name="cardBrowserManage">Manage</string>

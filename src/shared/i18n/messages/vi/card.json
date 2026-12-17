@@ -109,6 +109,8 @@
     "plural": "count",
     "other": "Đã có {number} trình duyệt tác vụ đang mở trên máy tính chạy tác vụ này. Hãy dừng một trình duyệt rồi bấm nút lại."
   },
+  "cardBrowserGoogleRefused": "Google từ chối đăng nhập trong trình duyệt tích hợp vào ứng dụng. Khi máy tính chạy trình duyệt có Google Chrome, trình duyệt tác vụ sẽ dùng Chrome.",
+  "cardBrowserGoogleRefusedHeld": "Google từ chối đăng nhập trong trình duyệt tích hợp vào ứng dụng. Hãy cài Google Chrome trên máy tính chạy trình duyệt, rồi trả lại quyền điều khiển.",
   "cardBrowserHandFailed": "{place} không thể bàn giao trình duyệt ngay lúc này.",
   "cardBrowserHttpUpdate": "Infinitary trên máy tính chạy trình duyệt này cần được cập nhật trước khi có thể mở trang qua http.",
   "cardBrowserManage": "Quản lý",
