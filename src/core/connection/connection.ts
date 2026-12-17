@@ -87,14 +87,15 @@ import {
 } from "./cardCompatibility";
 import { describeCatchUp, watchCatchUp } from "./catchUpLog";
 import type { Client, Listening, Run } from "./connectionState";
-import type {
-  ConnectionOptions,
-  HomeConnection,
-  PairedDevice,
-  RunningDeviceVersion,
-  ViewDeviceContact,
-  WorkDeviceContact,
-  WorkDeviceVersion,
+import {
+  type ConnectionOptions,
+  type HomeConnection,
+  LOCAL_CLIENT,
+  type PairedDevice,
+  type RunningDeviceVersion,
+  type ViewDeviceContact,
+  type WorkDeviceContact,
+  type WorkDeviceVersion,
 } from "./connectionTypes";
 import { CONTRACT_CHANGES, changeLists, contractChange, listsChange } from "./contractChanges";
 import * as controlOff from "./controlOff";
@@ -171,7 +172,7 @@ export type {
   WorkDeviceContact,
   WorkDeviceVersion,
 } from "./connectionTypes";
-
+export { LOCAL_CLIENT } from "./connectionTypes";
 export type { HomeSource } from "./homeSource";
 
 /** The push the computers' readings ride (`COMPUTER_READINGS_LIVE`). */
@@ -185,11 +186,6 @@ const READINGS_CHANNEL = "inf:computers:resources";
  */
 const DRAFTS_CHANNEL = "inf:cards:draft";
 
-/**
- * Who a client the local door admitted is (docs/connection.md, "The local
- * door"): no device on the list, never told to pairing, always a view.
- */
-export const LOCAL_CLIENT = "local";
 const LOCAL_DEVICE: PairedDevice = { id: LOCAL_CLIENT, kind: "view" };
 
 /** Each local door connection's two loopback ports, which name the program at its other end. */

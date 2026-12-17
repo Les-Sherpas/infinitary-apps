@@ -24,6 +24,9 @@ import { AxiError } from "axi-sdk-js";
 import { INBOX_COMMAND, INFINITARY_COMMAND } from "../integrations/commandWords";
 import type { AxiArguments, AxiCommand, TaskAxiCli } from "./cli";
 import type { CaptainOp, CaptainOpInput, CaptainReply, InboxOp, InboxOpInput } from "./protocol";
+import { SKILL_TEXT } from "./skillText";
+
+export { SKILL_TEXT };
 
 /**
  * `infinitary-axi`, Infinitary from your terminal (docs/axi-commands.md,
@@ -1259,14 +1262,6 @@ async function api(
     throw error;
   }
 }
-
-/** The skill `setup` writes: a pointer at the command, nothing more (the captain's pick). */
-export const SKILL_TEXT = `---
-name: ${C}
-description: Use Infinitary from the terminal as the person - what waits on them, their cards, tasks, crew, allowance, projects, automation and knowledge; their words to their first mate, a card's buttons and a task's own buttons; and notes. Use when asked about Infinitary, its tasks or its cards.
----
-Run \`${C}\` first: it shows what waits on the person and the next commands. \`${C} --help\` lists every command, and \`${C} <command> --help\` explains one.
-`;
 
 const SETUP_USAGE = "setup [skill] [--check] [--dir <skills folder>]";
 
