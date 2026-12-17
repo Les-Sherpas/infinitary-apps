@@ -3,6 +3,7 @@ import * as m from "@shared/i18n/messages.generated";
 import type { LeftoversReport } from "@shared/leftoverPrograms";
 import { leftoversKept } from "@shared/leftoverPrograms";
 import type { ComputerResourcesView, FseventsdReading, ProcessResources } from "@shared/resources";
+import type { TaskActivity, TaskStatus } from "@shared/tasks";
 import { FSEVENTSD_NOTICE_BYTES, taskResourceWords } from "@shared/resources";
 import type { TypedWake } from "../orchestrator/wakes";
 import type { LeftBehindFacts } from "./leftBehindNotices";
@@ -72,6 +73,8 @@ export class ResourcePressure {
   constructor(
     private readonly options: {
       taskKey: (id: string) => string;
+      /** A task's status and its crewmate's activity, read when the warning opens. */
+      task?: (id: string) => { status: TaskStatus; activity: TaskActivity | null } | undefined;
       leftovers?: (computerId: string | null) => PressureLeftover[];
       /** What finished tasks left on the computer now, which the notice carries when it names anything. */
       leftBehind?: (computerId: string | null) => Promise<LeftBehindFacts | undefined>;
@@ -124,7 +127,7 @@ export class ResourcePressure {
 
   observe(view: ComputerResourcesView): void {
     const now = this.now();
-    for (const { computerId, label, reading } of view.computers) {
+    for (const { computerId, label, reading, load } of view.computers) {
       // A missing or stale reading is never a normal one.
       if (reading.status !== "fresh") continue;
       const pressure = reading.observation.memory.memoryPressure;
@@ -151,7 +154,14 @@ export class ResourcePressure {
         open.lastPressureAt = now;
         if (!criticalHeld || open.critical) continue;
         open.critical = true;
-        this.tell(computerId, label, reading.observation, open, `${open.id}${CRITICAL_SUFFIX}`);
+        this.tell(
+          computerId,
+          label,
+          reading.observation,
+          waitingInLine(load),
+          open,
+          `${open.id}${CRITICAL_SUFFIX}`,
+        );
         continue;
       }
       if (!criticalHeld && now - stretch.since < MEMORY_WARNING_HOLD_MS) continue;
@@ -162,7 +172,7 @@ export class ResourcePressure {
         lastPressureAt: now,
       };
       this.warnings.set(computerId, warning);
-      this.tell(computerId, label, reading.observation, warning, warning.id);
+      this.tell(computerId, label, reading.observation, waitingInLine(load), warning, warning.id);
     }
   }
 
@@ -195,6 +205,7 @@ export class ResourcePressure {
       ComputerResourcesView["computers"][number]["reading"],
       { status: "fresh" }
     >["observation"],
+    waiting: ReadonlySet<string>,
     warning: Warning,
     once: string,
   ): void {
@@ -203,7 +214,17 @@ export class ResourcePressure {
     const processes = observation.processes;
     const tasks =
       processes?.status === "sampled"
-        ? processes.tasks.map((task) => ({ ...task, key: this.options.taskKey(task.taskId) }))
+        ? processes.tasks.map((task) => {
+            const state = pressureTaskState(
+              waiting.has(task.taskId),
+              this.options.task?.(task.taskId),
+            );
+            return {
+              ...task,
+              key: this.options.taskKey(task.taskId),
+              ...(state ? { state } : {}),
+            };
+          })
         : [];
     const recordedLeftovers = this.options.leftovers?.(computerId) ?? [];
     const other = processes?.status === "sampled" ? processes.other : undefined;
@@ -260,6 +281,30 @@ export class ResourcePressure {
   }
 }
 
+/**
+ * What a task holding memory is doing, so the first mate can offer to ask an
+ * idle one to shut down what it holds until needed (INF-13309 finding 2).
+ * A heavy run waiting in the computer's line reads as waiting in line even
+ * while its crewmate's turn runs, since that turn is blocked on the line.
+ */
+export type PressureTaskState = "working" | "idle" | "waiting-in-line";
+
+/** Undefined for a task the record does not know or that has closed: its use is a leftover, not a holding. */
+export function pressureTaskState(
+  waitingInLine: boolean,
+  task: { status: TaskStatus; activity: TaskActivity | null } | undefined,
+): PressureTaskState | undefined {
+  if (!task || task.status === "done" || task.status === "dropped") return undefined;
+  if (waitingInLine) return "waiting-in-line";
+  return task.activity === "running" || task.activity === "starting" ? "working" : "idle";
+}
+
+/** Tasks with a heavy run waiting in a fresh reading of the computer's line. */
+function waitingInLine(load: ComputerResourcesView["computers"][number]["load"]): Set<string> {
+  if (load?.status !== "fresh") return new Set();
+  return new Set(load.runs.filter((run) => run.state === "waiting").map((run) => run.taskId));
+}
+
 /** The name a warning's end goes out once under. */
 function clearOnce(id: string): string {
   return `${MEMORY_CLEAR_PREFIX}${id.slice(MEMORY_WARNING_PREFIX.length)}`;
@@ -313,4 +358,4 @@ type ProcessShare = Extract<ProcessResources, { status: "sampled" }>["other"];
 export type PressureTaskShare = Extract<
   ProcessResources,
   { status: "sampled" }
->["tasks"][number] & { key: string };
+>["tasks"][number] & { key: string; state?: PressureTaskState };

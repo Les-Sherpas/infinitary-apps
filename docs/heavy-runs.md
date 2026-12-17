@@ -166,6 +166,9 @@ The line names unresolved leftovers recorded at finished tasks' closes on that c
 If macOS reports that fseventsd exceeds 1 GB, the line names that measured footprint in place of the generic unlinked-program attribution, while retaining any recorded leftovers or measured open-task share.
 The wake keeps every measured task share separate from the recorded close outcomes.
 It also carries what finished tasks left on that computer, when the list names anything (`docs/leftover-programs.md`, "What a close leaves").
+Each task share carries its state when the task is open: `waiting-in-line` while a heavy run of it waits in that computer's line, else `working` while its crewmate's turn runs or starts, else `idle` (`pressureTaskState`).
+The warning's wake tells the first mate that its one card names each task's holding and state, and may offer, for an idle task, one press that asks that task with `steer_crewmate` to shut down what it holds, such as a simulator, emulator or virtual machine, until it needs it again.
+The crewmate decides whether shutting down costs more than it frees; the app stops nothing, and a working or waiting task is never asked this way.
 When a finished task's run still counts as running in a computer's line while another run waits there, the first mate hears it once for that run (`line-blocked`, `LineBlocked` in `src/core/placed/leftBehindNotices.ts`), with the same list; this reads the line facts the resource feed already carries and stops nothing.
 It tells only once that computer's own list names the run, which it does only after the task's close has finished its own cleanup there; a list that cannot be read, or a computer without the list, tells nothing.
 A fresh line reading with a run still waiting after 30 minutes queues a first-mate wake (`line-wait`).

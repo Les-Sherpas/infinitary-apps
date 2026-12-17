@@ -611,3 +611,66 @@ describe("a memory warning waits for sustained pressure", () => {
     expect(checked).toBe(262_144);
   });
 });
+
+// INF-13309 finding 2, the captain's "Start" pick: the warning names each
+// task's holding and whether it is working, idle or waiting in line, so an
+// idle task can be asked to shut down what it holds. The Dec 16 12:57 AM
+// warning named INF-14056, the iPhone and iPad photo task, idle at 2.8 GB.
+describe("a memory warning names each task's state", () => {
+  const GB = 1024 ** 3;
+  it("reads idle, working and waiting in line from the record and the computer's line", () => {
+    const wakes: TypedWake[] = [];
+    const clock = { now: 0 };
+    const records = {
+      "photo-task": { key: "INF-14056", status: "active", activity: "idle" },
+      "android-a": { key: "INF-14076", status: "active", activity: "running" },
+      "android-b": { key: "INF-13697", status: "active", activity: "running" },
+      closed: { key: "INF-6476", status: "done", activity: null },
+    } as const;
+    const pressure = new ResourcePressure({
+      taskKey: (id) => records[id as keyof typeof records]?.key ?? id,
+      task: (id) => records[id as keyof typeof records],
+      now: () => clock.now,
+      notify: (wake) => wakes.push(wake),
+      activity: () => {},
+    });
+    const shares = [
+      { taskId: "photo-task", processCount: 40, residentBytes: Math.round(2.8 * GB) },
+      { taskId: "android-a", processCount: 12, residentBytes: Math.round(1.1 * GB) },
+      { taskId: "android-b", processCount: 9, residentBytes: Math.round(0.9 * GB) },
+      { taskId: "closed", processCount: 4, residentBytes: 95 * 1024 ** 2 },
+    ];
+    const reading = () => {
+      const base = view("warning", 1, shares, "Kun's Mac mini");
+      const computer = base.computers[0]!;
+      return {
+        computers: [
+          {
+            ...computer,
+            load: {
+              status: "fresh" as const,
+              runs: [
+                {
+                  id: "6f1b5c1e-2f4f-4a3e-9d55-6f0b6f1c2a11",
+                  taskId: "android-b",
+                  demand: { cpu: 4, memoryBytes: 8 * GB },
+                  state: "waiting" as const,
+                  ahead: 0,
+                },
+              ],
+            },
+          },
+        ],
+      };
+    };
+    hold(pressure, clock, reading);
+    expect(wakes).toHaveLength(1);
+    const tasks = (wakes[0]?.facts as { tasks: { key: string; state?: string }[] }).tasks;
+    expect(tasks.map(({ key, state }) => [key, state])).toEqual([
+      ["INF-14056", "idle"],
+      ["INF-14076", "working"],
+      ["INF-13697", "waiting-in-line"],
+      ["INF-6476", undefined],
+    ]);
+  });
+});
