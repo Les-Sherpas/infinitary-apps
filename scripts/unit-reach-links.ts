@@ -1261,13 +1261,15 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<{
     owns: (path) => path.startsWith("src/core/"),
     readers: ["src/core/core.capture.test.ts"],
   },
-  // The owners split out of services.ts (INF-10972) are imported by it alone,
-  // so the tests that boot the core through src/core/index.ts lie three hops
-  // away: these are the tests a change to services.ts itself reaches, less
-  // core.capture.test.ts, which the row above already gives every core file.
+  // The tests that boot the core import src/core/index.ts, a hub over
+  // TWO_HOP_IMPORTER_CAP, so they reach services.ts only through this row; the
+  // owners split out of services.ts (INF-10972) are imported by it alone and
+  // lie a hop further. These are the tests a change to services.ts reaches,
+  // less core.capture.test.ts, which the row above already gives every core file.
   {
     owns: (path) =>
       [
+        "src/core/services.ts",
         "src/core/accounts/homeAccountCards.ts",
         "src/core/accounts/homeAccountUpkeep.ts",
         "src/core/browser/homeBrowsers.ts",
@@ -1289,6 +1291,7 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<{
       "src/core/core.boot.projectFiles.test.ts",
       "src/core/core.boot.test.ts",
       "src/core/core.computersReadingsName.test.ts",
+      "src/core/core.connection.outputReport.test.ts",
       "src/core/core.connection.phonePush.test.ts",
       "src/core/core.connection.test.ts",
       "src/core/core.contract.test.ts",
