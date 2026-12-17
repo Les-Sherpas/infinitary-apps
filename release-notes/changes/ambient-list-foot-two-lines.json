@@ -1,0 +1,18 @@
+{
+  "entries": [
+    {
+      "id": "ambient-list-foot-two-lines",
+      "kind": "fix",
+      "area": "settings",
+      "title": "The sound button's style list ends a long line cleanly",
+      "body": "At the foot of the sound button's style list, a style's line that runs long now stops after two whole lines, ending in an ellipsis. The tops of a third line's letters no longer show above Describe your own.",
+      "picture": {
+        "dark": "ambient-list-foot-two-lines-dark.webp",
+        "light": "ambient-list-foot-two-lines-light.webp",
+        "alt": "The foot of the sound button's style list under the Island styles: the line for Infinitary in two whole lines ending in an ellipsis, then Describe your own"
+      },
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
