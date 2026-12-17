@@ -23,8 +23,9 @@ import { CARD_SIZES } from "./cardGeometry";
  * srcdoc under the document this builds, whose CSP pins the bridge alone -
  * so a `<script>` that arrived some other way still cannot run. A body that
  * carries its own inline script takes the mount path instead
- * (`PrototypeBody.tsx`), where the host hashes each script and serves the
- * markup unchanged but for the change bars (`src/main/frames/frameMounts.ts`).
+ * (`PrototypeBody.tsx`), where the host opens each script with the WebRTC
+ * guard, hashes it, and serves the markup otherwise unchanged but for the
+ * change bars (`src/main/frames/frameMounts.ts`).
  * So does a body that draws in a project's own font, so the font engine
  * reads a file the app did not make in a renderer process of its own; the
  * srcdoc document's policy admits only the design system's typefaces, so a

@@ -23,6 +23,7 @@ import { FRAME_PICTURE_SCRIPT } from "./framePictureScript";
 import { FRAME_PRESS_SCRIPT } from "./framePressScript";
 import { FRAME_SOUND_SCRIPT } from "./frameSoundScript";
 import { FRAME_VISUAL_SCRIPT } from "./frameVisualScript";
+import { CLASSIC_WEBRTC_GUARD } from "./frameWebRtc";
 import { READ_VALUE_DECODER } from "./readTransfer";
 
 /**
@@ -199,9 +200,13 @@ import { READ_VALUE_DECODER } from "./readTransfer";
  * change with it - `src/main/security/frameBridgeHash.test.ts` pins the pair.
  * The fragments spliced in (./frame*Script.ts) are part of that text, so a
  * change to any of them moves the hash too.
+ *
+ * It opens with the frame's WebRTC guard (./frameWebRtc.ts), so a frame's
+ * realm has no `RTCPeerConnection` from its first script on, and a frame a
+ * body makes and runs the bridge in loses it there as well.
  */
 
-export const FRAME_BRIDGE_SCRIPT = `(function () {
+export const FRAME_BRIDGE_SCRIPT = `${CLASSIC_WEBRTC_GUARD}(function () {
   var VERSION = ${FRAME_BRIDGE_VERSION};
   var LABEL_MAX = ${CARD_QUESTION_LABEL_MAX};
   var QUESTIONS_MAX_BYTES = ${CARD_QUESTIONS_MAX_BYTES};
@@ -1003,4 +1008,4 @@ ${FRAME_KEYBOARD_SCRIPT}
  * to the script moves it: re-pin it in the same change, or
  * frameBridgeHash.test.ts fails and every frame's CSP blocks the script.
  */
-export const FRAME_BRIDGE_SHA256 = "sha256-z0vyij5KB+8kgy09Hl2asTAvMtSSxUOlAPspNRba844=";
+export const FRAME_BRIDGE_SHA256 = "sha256-3izK+1mS6RwoJILah23pSzmPb+GGygtACMANSfAz3BE=";

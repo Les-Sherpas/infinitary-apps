@@ -1,0 +1,22 @@
+{
+  "entries": [
+    {
+      "id": "card-frame-keeps-body-drag",
+      "kind": "fix",
+      "area": "cards",
+      "title": "A card's own slider keeps its drag on iPhone and iPad when the card holds a frame",
+      "body": "On your iPhone and iPad, a drag that starts on a card's own slider, drawing or sideways list now moves it even when the card shows a frame inside itself. Before, that drag could turn to the next card instead.",
+      "noPicture": "The card looks the same; a drag on its own controls moves them instead of turning to the next card.",
+      "noDocsSite": "The iPhone and iPad page says Home shows one card at a time and a swipe turns to the next; it does not describe drags on a card's own controls, which now behave the same whether or not the card holds a frame.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": [
+    {
+      "id": "card-script-webrtc-guard",
+      "reason": "Security hardening: a card's or panel's own script can no longer make a WebRTC connection on the desktop, iPhone, iPad or Android, so it reaches no STUN or TURN server over TCP or UDP. No card, panel or call uses WebRTC, so nothing a person sees changes."
+    }
+  ]
+}
