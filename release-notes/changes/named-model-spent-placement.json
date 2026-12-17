@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "named-model-spent-placement",
+      "kind": "fix",
+      "area": "devices",
+      "title": "A task with a model you named no longer starts where that model's allowance is used up",
+      "body": "When you name a model for a task, Automatic now passes over a computer whose allowance for that model is used up and starts the task on one that still has room for it. Before, it could pick the used-up computer, and the task stopped within seconds. When no computer has room for the model, the task waits for it instead of starting on another model. An account set to keep going on credits still counts as having room.",
+      "noPicture": "No screen changes: this changes which computer a task starts on, not how any view looks.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
