@@ -12,6 +12,7 @@ import { mockModelsJson } from "../../tests/e2e/mockModels";
 import { type MockProviderServer, startMockProvider } from "../../tests/e2e/mockProvider";
 import { latestContext } from "../../tests/e2e/providerRequest";
 import { fakeHost, quotaFixture, waitFor } from "../../tests/helpers/bootedCore";
+import { followCrewWatches } from "../../tests/helpers/crewWatches";
 import { scratchDir } from "../../tests/helpers/scratchDirs";
 import { interruptedJobNote } from "./bootRecovery";
 import { createKeyIdentity } from "./devices/identity";
@@ -433,6 +434,30 @@ describe("the core's stop", () => {
       await stopped.services.workspace.deletionsSettled();
       await catalogRefreshesSettled();
       delete process.env.INFINITARY_QUOTA_FIXTURE_DIR;
+      rmSync(userDataDir, { recursive: true, force: true });
+      rmSync(quotaDir, { recursive: true, force: true });
+    }
+  }, 60_000);
+
+  // INF-15013: the home's crew memory watch looks every five seconds until it
+  // is stopped, so the core's stop ends it with the rest of the home.
+  it("stops the home's crew memory watch", async () => {
+    vi.stubEnv("PI_OFFLINE", "1");
+    const userDataDir = scratchDir("infinitary-core-crew-watch-");
+    const quotaDir = quotaFixture("infinitary-core-crew-watch-quota-");
+    const watches = followCrewWatches();
+    const core = await startCore(fakeHost(userDataDir).host);
+    try {
+      expect(watches.started()).toBe(1);
+      expect(watches.running()).toBe(1);
+      await core.dispose();
+      expect(watches.running()).toBe(0);
+    } finally {
+      await core.services.workspace.poolSettled();
+      await core.services.workspace.deletionsSettled();
+      await catalogRefreshesSettled();
+      delete process.env.INFINITARY_QUOTA_FIXTURE_DIR;
+      vi.unstubAllEnvs();
       rmSync(userDataDir, { recursive: true, force: true });
       rmSync(quotaDir, { recursive: true, force: true });
     }

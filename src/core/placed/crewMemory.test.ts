@@ -1,6 +1,6 @@
-import { describe, expect, it } from "vitest";
-import type { CrewGroups, CrewProgram } from "../crewGroups";
-import { CrewMemory, HELD_QUIET_MS, oomdStoppedUnits } from "./crewMemory";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import { type CrewGroups, type CrewProgram, resetCrewGroups, startCrewGroups } from "../crewGroups";
+import { CrewMemory, HELD_QUIET_MS, oomdStoppedUnits, startCrewWatch } from "./crewMemory";
 
 // #480, INF-11789's plan, part 2: when a task's group counts the kernel stopping
 // a program, or the crew is held at its ceiling, the app tells that task's
@@ -275,5 +275,42 @@ describe("the crew's memory watch", () => {
       '{"MESSAGE":"infinitary-task-fxst',
     ].join("\n");
     expect(oomdStoppedUnits(journal)).toEqual(["infinitary-task-fxheld-a1b2c3d4.scope"]);
+  });
+});
+
+describe("the crew's memory watch for one run", () => {
+  // `startCrewWatch` starts the crew's groups against the computer the tests
+  // run on, which on a Linux runner would set its own crew slice's ceiling.
+  // Started first with a Mac's answer, they stay off; the reset keeps that
+  // answer from a later file in the same worker.
+  beforeAll(async () => {
+    resetCrewGroups();
+    await startCrewGroups({
+      platform: "darwin",
+      uid: 501,
+      env: {},
+      read: () => undefined,
+      exists: () => false,
+      run: async () => ({ ok: false, out: "" }),
+    });
+  });
+  afterAll(() => resetCrewGroups());
+
+  // INF-15013: the run that starts a watch stops it as it ends, so the watch's
+  // timer never outlives that run.
+  it("looks every five seconds until its run stops it, and never after", () => {
+    vi.useFakeTimers();
+    const looks = vi.spyOn(CrewMemory.prototype, "look");
+    try {
+      const watch = startCrewWatch({});
+      vi.advanceTimersByTime(10_000);
+      expect(looks).toHaveBeenCalledTimes(2);
+      watch.stop();
+      vi.advanceTimersByTime(15_000);
+      expect(looks).toHaveBeenCalledTimes(2);
+    } finally {
+      looks.mockRestore();
+      vi.useRealTimers();
+    }
   });
 });
