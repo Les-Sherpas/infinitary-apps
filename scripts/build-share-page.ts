@@ -24,11 +24,11 @@ export const SHARE_PAGE_ORIGIN = "https://share.getinfinitary.com";
 export const SHARE_FRAME_ORIGIN = "https://share-frame.getinfinitary.com";
 export const TURNSTILE_SCRIPT = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
 /**
- * The Turnstile widget's site key for the published page. Empty until the widget is made for the page's address
- * (docs/share-service.md, "Turnstile and the two secrets"); with none, the check fails at once and the page says
- * nothing was sent, so no vote, note or report goes out.
+ * The public site key of the Turnstile widget made for `SHARE_FRAME_ORIGIN`'s host alone, where `check.html` runs it
+ * (docs/card-links.md, "The bot check, limits and Report"). Cloudflare refuses the widget on any other host, so a
+ * build for other addresses passes its own key. The widget's secret key is kept only by the share service, never here.
  */
-export const TURNSTILE_SITE = "";
+export const TURNSTILE_SITE = "0x4AAAAAAG0qJH7x1JTiMl-k";
 
 export type SharePageOptions = {
   out: string;
