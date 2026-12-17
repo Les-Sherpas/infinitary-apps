@@ -744,9 +744,11 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
 
   accountOf(machine: string, taskId: string): string | undefined {
     const placed = this.placed.get(taskId);
-    const listed = this.devices.get(machine)?.roster?.tasks.get(taskId);
+    const roster = this.devices.get(machine)?.roster;
+    const listed = roster?.tasks.get(taskId);
     const accountId =
       (placed && heldSession(placed)?.servingAccount()) ??
+      (roster && placed?.deviceId === machine ? placed.letGoAccount : undefined) ??
       listed?.state?.accountId ??
       listed?.accountId;
     return accountId ? accountKey(machine, accountId) : undefined;
@@ -992,6 +994,8 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
       const placed = this.load(entry.task, device.id);
       const earlier = this.rosterFindsEarlier(placed, entry.seq);
       if (earlier) this.takeCount(placed, entry.seq, entry.seq);
+      // Its row names the account that computer holds now, newer than one a let-go left here.
+      placed.letGoAccount = undefined;
       const session = heldSession(placed);
       // That computer restarted: the conversation this Mac holds opens there
       // again, and a Secrets program it started there tells nothing more.
