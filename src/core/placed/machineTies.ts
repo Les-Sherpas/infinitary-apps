@@ -107,17 +107,50 @@ export function tieMachine(
   return { status: "none" };
 }
 
+/** The runtime and name of the machine whose own folder one of `files` lies in; a bare machine when none does. */
+export function machineIdentity(
+  files: readonly string[],
+  places: readonly MachineFolder[] = MACHINE_FOLDERS,
+): { kind: string; name?: string } {
+  for (const file of files)
+    for (const { kind, parent } of places) {
+      const name = parent.exec(file)?.[1];
+      if (name && name !== "." && name !== "..") return { kind, name };
+    }
+  return { kind: "machine" };
+}
+
+/**
+ * A machine program some open task ties: its runtime, its name where its
+ * folder gives one, and the tasks that tie it. One task means it counts as
+ * that task's; two or more mean it is shared and counts as no task's.
+ */
+export type MachineHolding = { pid: number; kind: string; name?: string; taskIds: string[] };
+
+/** Each machine program one or more open tasks tie; unclaimed ones are left out. */
+export function tiedMachines(
+  machines: ReadonlyMap<number, readonly string[]>,
+  tasks: readonly TaskTies[],
+  places: readonly MachineFolder[] = MACHINE_FOLDERS,
+): MachineHolding[] {
+  if (tasks.length === 0) return [];
+  return [...machines].flatMap(([pid, files]) => {
+    const tie = tieMachine(files, tasks, places);
+    if (tie.status === "none") return [];
+    const taskIds = tie.status === "task" ? [tie.taskId] : tie.taskIds;
+    return [{ pid, ...machineIdentity(files, places), taskIds }];
+  });
+}
+
 /** Each machine program's number and the task it counts as; shared and unclaimed ones are left out. */
 export function machineOwners(
   machines: ReadonlyMap<number, readonly string[]>,
   tasks: readonly TaskTies[],
   places: readonly MachineFolder[] = MACHINE_FOLDERS,
 ): Map<number, string> {
-  const owners = new Map<number, string>();
-  if (tasks.length === 0) return owners;
-  for (const [pid, files] of machines) {
-    const tie = tieMachine(files, tasks, places);
-    if (tie.status === "task") owners.set(pid, tie.taskId);
-  }
-  return owners;
+  return new Map(
+    tiedMachines(machines, tasks, places).flatMap(({ pid, taskIds: [taskId, ...rest] }) =>
+      taskId && rest.length === 0 ? [[pid, taskId] as const] : [],
+    ),
+  );
 }

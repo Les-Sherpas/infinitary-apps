@@ -1302,6 +1302,7 @@ export async function createServices(
     steerMemory: (taskId, wake) => supervisor.steer.crewMemory(taskId, wake),
     inbox,
     observeDaemon: observeFseventsd,
+    workPosture: (record) => supervisor.postures.workPosture(record),
     onHomeMac: (id) => homeDevices.pairing.onThisMac(id),
     broadcast: broadcastEvent,
   });

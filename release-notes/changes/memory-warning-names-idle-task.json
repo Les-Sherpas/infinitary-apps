@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "memory-warning-names-idle-task",
+      "kind": "improvement",
+      "area": "firstmate",
+      "title": "Memory warnings count a task's simulators and emulators and offer to ask an idle task to free them",
+      "body": "An iPhone or iPad simulator or Android emulator a task started now counts against that task in the memory warning and its Use row, when its files lie in the task's folders, the task's registered stop names it, or its name holds the task's code. Before, it counted as programs not linked to open tasks. A memory warning's card now names each task's machines by type and size, shared ones as shared, and whether the task is working, idle or waiting in line. For an idle task, it offers one press asking the task to shut down what it holds until needed; its crewmate decides, and nothing is stopped.",
+      "noPicture": "No layout changes: the machine's memory moves from programs not linked to open tasks to the task that started it, and your first mate writes the warning card in its own words.",
+      "noDocsSite": "No docs site page describes memory warnings; the card explains the offer where it appears.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

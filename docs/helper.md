@@ -762,8 +762,8 @@ Each process contributes once; a nested explicit root owns its subtree.
 A process outside those trees belongs to the open task whose working copy or temporary folder it, or the nearest process above it, works in (`src/core/placed/workingFolders.ts`), so a test program a task's shell left behind, reparented out of its tree, still counts as that task's.
 A registered root or group decides before any folder does.
 The working folders come from `lsof -d cwd` on a Mac, read only when a task here is open, and on Linux from `/proc/<pid>/cwd` in the process table's own pass (below); they never cross the connection, and an unreadable listing attributes nothing by folder.
-A container or virtual machine a task started runs under the system's own launcher, outside every task's tree, and counts as that task's as "A task's machines" says.
-Every other process, including simulators started by launchd, remains in everything else.
+A container, virtual machine, iOS or iPadOS simulator or Android emulator a task started runs under the system's own launcher, outside every task's tree, and counts as that task's as "A task's machines" says.
+Every other process remains in everything else.
 Processor use comes from cumulative process-time deltas across the sample, not macOS’s lifetime-average percentage.
 A process missing from the first reading, or reborn under the same number, counts all its processor time when its birth stamp is not earlier than the first reading's wall-clock time, since all that work happened inside the window; the comparison allows the whole second a Mac's `lstart` stamp truncates.
 Wait loops start new processes in most two-second windows, so without this the whole task's figure went blank in most readings.
@@ -791,8 +791,12 @@ One open task ties a machine when one of three facts holds (`src/core/placed/mac
 - **Its name.**
   That name holds the task's key, where the computer knows it, or its code, as a whole word.
 
+A booted iOS or iPadOS simulator is its `launchd_sim`, named by the device's identifier in the `com.apple.CoreSimulator.SimDevice.<identifier>` folder it holds files in, so a stop such as `xcrun simctl shutdown <identifier>` ties it.
+An Android emulator is its QEMU program, named by the `<name>.avd` folder that holds its disks.
 A machine exactly one open task ties counts as that task's.
+So are the programs a tied machine started that no other owner holds (`src/core/placed/machineTrees.ts`): a simulator's memory sits in the hundreds of programs its `launchd_sim` starts.
 One that two or more tasks tie is shared and counts as no task's, as a program several tasks use does; one that none ties, such as Docker Desktop's single machine or the container tool's image builder, stays in everything else.
+The process reading lists each machine one or more tasks tie under `machines`, including one a tying task's own tree or folder already holds, such as an emulator started from its shell: its runtime (`ios-simulator`, `android-avd`, `lima` and so on, or `machine` when no runtime's folder names it), its name in that folder, the tasks that tie it, and the programs and resident memory of its tree, so a memory warning names what each task holds and what several share.
 A registered root, group or folder decides first, and the ties count only in the memory reading: a disk reading's writers, and the disk floor's pauses, never count a machine by them.
 Windows reads no machines: WSL 2 runs every distribution in one machine they share, and Hyper-V runs its machines in the system account's worker programs, whose files this user cannot list.
 

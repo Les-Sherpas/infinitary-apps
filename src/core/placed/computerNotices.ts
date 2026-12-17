@@ -3,12 +3,14 @@ import type { FmEvent } from "@shared/events";
 import { said, saidLine } from "@shared/i18n/said";
 import { RUNS_ON_THIS_MAC } from "@shared/repos";
 import { type ComputerResourcesView, FSEVENTSD_NOTICE_BYTES } from "@shared/resources";
+import type { WorkPosture } from "@shared/workPosture";
 import type { CardService } from "../orchestrator/cardService";
 import type { ComputerMoveEligibility } from "../orchestrator/computerMoveEligibility";
 import { keptOn } from "../orchestrator/lineKeep";
 import type { TaskMoves } from "../orchestrator/taskMoves";
 import type { TypedWake } from "../orchestrator/wakes";
 import type { InboxStore } from "../storage/inboxStore";
+import type { TaskRecord } from "../storage/taskRecords";
 import type { LeftBehindHere } from "../tasks/leftBehind";
 import type { TaskService } from "../tasks/taskService";
 import type { ComputerResources } from "./computerResources";
@@ -54,6 +56,8 @@ export function attachComputerNotices(
     inbox: Pick<InboxStore, "wokenNames" | "recordOnce" | "woken">;
     broadcast: (event: FmEvent) => void;
     observeDaemon?: (view: ComputerResourcesView) => void;
+    /** A task's work posture, so a memory warning reads a background job as working. */
+    workPosture?: (record: TaskRecord) => WorkPosture;
     onHomeMac?: (computerId: string) => boolean;
   },
 ): void {
@@ -69,6 +73,12 @@ export function attachComputerNotices(
   });
   const resourcePressure = new ResourcePressure({
     taskKey: (id) => tasks.resolve(id)?.key ?? id,
+    task: (id) => {
+      const record = tasks.get(id);
+      if (!record) return undefined;
+      const posture = options.workPosture?.(record);
+      return { status: record.status, activity: record.activity, ...(posture ? { posture } : {}) };
+    },
     leftovers: (computerId) => recordedPressureLeftovers(tasks, computerId),
     leftBehind,
     notify: options.notify,
