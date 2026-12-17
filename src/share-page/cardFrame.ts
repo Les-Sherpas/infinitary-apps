@@ -75,14 +75,14 @@ function fontData(file: string, fontBase: string): Promise<string | undefined> {
   return pending;
 }
 
+/** Passes the clean may take before markup that keeps changing is refused as damaged; real cards settle in two. */
+const CLEAN_PASSES = 4;
+
 /**
  * The card's stylesheet with its typefaces carried inside it: the app names them at its own frame scheme, which a
  * browser cannot reach, so each becomes this page's copy as a `data:` address. A typeface the page has no copy of is
  * dropped, and the text falls back to the next face its stack names.
  */
-/** Passes the clean may take before markup that keeps changing is refused as damaged; real cards settle in two. */
-const CLEAN_PASSES = 4;
-
 export async function withFontsInside(style: string, fontBase: string): Promise<string> {
   const files = [
     ...new Set(Array.from(style.matchAll(FONT_URL), (match) => match[1] ?? "")),

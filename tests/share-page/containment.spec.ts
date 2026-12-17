@@ -79,7 +79,7 @@ const HIDDEN_HINTS = {
   "a declarative shadow root": `<div><template shadowrootmode="open"><link rel="preconnect" href="${C}/shadow"><p>shadow</p></template></div>`,
   srcdoc: `<iframe srcdoc="<link rel=preconnect href=${C}/srcdoc><p>srcdoc</p>"></iframe>`,
   // Review finding F1 at b3d5dc3: once written out, the second form is dropped and the link leaves its style. The
-  // empty noscript makes the page clean, and so write the markup out, at all.
+  // empty noscript keeps this failing against a clean that writes out only markup it changed.
   "markup that parses again into another tree": `<noscript></noscript><form><math><mtext></form><form><mglyph><style></math><link rel=preconnect href=${C}/mutation></style>`,
 };
 

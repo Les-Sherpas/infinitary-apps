@@ -309,7 +309,10 @@ class SharedPage {
     });
   }
 
-  /** Draws the card in its frame; false when the card cannot be shown here and the page became the warning. */
+  /**
+   * Draws the card in its frame; false when the card cannot be shown here and the page became the warning or the
+   * damaged-link page.
+   */
   private async openFrame(): Promise<boolean> {
     // No engine keeps a framed card's own scripts from reaching another computer (WebRTC gets out of every sandbox
     // and policy; docs/card-links.md), so a card that carries any is not drawn here at all.
