@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "move-catalogs-large-catalog",
+      "reason": "The catalog move script used by contributors to bring an old change up to date now reads a language's catalog past 1 MiB, and fails loudly instead of dropping that language's words; it is a developer script, so nothing a person sees in the app changes."
+    }
+  ]
+}

@@ -35,16 +35,33 @@ import {
 
 type Messages = Record<string, unknown>;
 
+/**
+ * A language's catalog from before the move can pass execFileSync's 1 MiB
+ * default output, as Russian's does, and a read cut short there fails, so
+ * git's output gets the scripts' usual 64 MiB.
+ */
 const git = (root: string, args: string[], input?: string) =>
-  execFileSync("git", args, { cwd: root, encoding: "utf8", input, stdio: ["pipe", "pipe", "pipe"] });
+  execFileSync("git", args, {
+    cwd: root,
+    encoding: "utf8",
+    input,
+    maxBuffer: 64 * 1024 * 1024,
+    stdio: ["pipe", "pipe", "pipe"],
+  });
 
-/** A file's text at one stage of a stopped merge: 1 the common base, 2 ours, 3 theirs; undefined where that side has none. */
+/**
+ * A file's text at one stage of a stopped merge: 1 the common base, 2 ours,
+ * 3 theirs; undefined where that side has none. The stages are read from the
+ * index first, so a read that fails throws instead of passing for a side with
+ * no file, which would drop that language's change without a word.
+ */
 function staged(root: string, path: string, stage: 1 | 2 | 3): string | undefined {
-  try {
-    return git(root, ["show", `:${stage}:${path}`]);
-  } catch {
-    return undefined;
-  }
+  // Each line is "<mode> <blob> <stage>\t<path>".
+  const blob = git(root, ["ls-files", "--stage", "--", path])
+    .split("\n")
+    .map((line) => line.split("\t")[0]?.split(" ") ?? [])
+    .find((fields) => fields[2] === String(stage))?.[1];
+  return blob === undefined ? undefined : git(root, ["cat-file", "blob", blob]);
 }
 
 /** Whether the stop is a rebase's, where the change being replayed is theirs; in a merge into the change it is ours. */
