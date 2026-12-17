@@ -204,6 +204,7 @@ A file whose slowest test fits the 5 s default under the rule carries none.
 | `tests/wording-change-command.test.ts` | real git and node: the wording script run on a throwaway project, from a base commit and from an uncommitted edit | 5 s default |
 | `src/core/workspace/changeLines.test.ts` | real git: a change rebuilt on a batch, at the run's own priority | 5 s default |
 | `src/core/workspace/workspaceService.test.ts` | real git, at the run's own priority | 15 s |
+| `src/core/workspace/movingTaskBranch.test.ts` | real git: every state of a moving task's branch where it arrives, 50 cases in one repository, at the run's own priority | 55 s for the bounded check (Mac fastest 10.5 s) |
 | `src/core/workspace/managedCheckoutRefresh.test.ts` | real git: a project's folder brought up to date from a bare origin after a merge and at app start, and a fetch that a lock, a missing origin or a slow one stops, at the run's own priority | 15 s |
 | `src/core/workspace/savedWorkRefs.bounded.test.ts` | real git in scratch projects: every state of one saved-work ref and every pair of the main ones, four lanes at once, and a cleanup stopped before each of its steps by a stand-in for git's own programs, at the run's own priority | 30 s (Mac pairs fastest of five 2.6 s, the cleanup's steps 2.3 s) |
 | `src/core/workspace/clone.test.ts` | real git: the one clone of a project from a bare repository on disk, at the run's own priority | 5 s default (Mac whole file 1.4 s) |
@@ -258,6 +259,7 @@ A file whose slowest test fits the 5 s default under the rule carries none.
 | `src/core/placed/olderComputerWaits.test.ts` | real git on both sides of a placed task's working copy, at the run's own priority: orders a computer refuses until it is updated | 20 s |
 | `src/core/placed/placedRunsOn.test.ts` | real git on both sides of a placed task's working copy, at the run's own priority | 10 s |
 | `src/core/placed/placedComputers.test.ts` | real git on both sides of a placed task's working copy, at the run's own priority | 10 s |
+| `src/core/placed/placedMoveLeftoverBranch.test.ts` | real git on both sides of a started task's move to a computer whose clone fetched its branch, at the run's own priority | 20 s (Mac fastest of the slowest case 3.3 s) |
 | `src/core/placed/placedPersonal.test.ts` | real git on both sides of a placed task's working copy, at the run's own priority: the home's personal set kept on the computer by the app's own triggers | 10 s |
 | `src/core/placed/placedAccounts.test.ts` | real git for each side's workspace of a placed task, at the run's own priority | 5 s default |
 | `src/core/placed/placedCutOff.test.ts` | real git for each side's workspace of a placed task whose sign-in there is cut off, at the run's own priority | 10 s |

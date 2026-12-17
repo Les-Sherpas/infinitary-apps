@@ -52,9 +52,11 @@ import { PNPM_NOT_FOUND, type PnpmCommand, pnpmCommand } from "./pnpmCommand";
 import { readBranchHead, readSince } from "./reviewRevision";
 import {
   branchForWorktree,
+  type MovingTaskBranch,
   markTaskBranch,
   nameTaskBranch,
   type TaskBranchStem,
+  takeLeftoverBranch,
   taskBranches,
   taskOfBranch,
 } from "./taskBranches";
@@ -705,9 +707,10 @@ export class WorkspaceService {
 
   /**
    * Creates the task's worktree on the branch the repository already marks
-   * as the task's, else on `named` - the name its record holds, or one made
-   * now from a stem (`taskBranchName`), `fm/task-<id>` when none - marked
-   * as the task's, starting at the
+   * as the task's, else on `named` - the name its record holds, one made
+   * now from a stem (`taskBranchName`), a moving task's own branch
+   * (`MovingTaskBranch`), `fm/task-<id>` when none - marked as the task's,
+   * starting at the
    * dispatch base (`dispatchBase`). A warm tree from the pool is taken when
    * one is idle for the repository - moved to the task's path and switched
    * to the new branch, its dependency tree intact - and a new one is added
@@ -725,7 +728,7 @@ export class WorkspaceService {
     repoDir?: string,
     startAt?: DispatchBase | { headSha: string; previousHead?: string; copy?: string },
     remote?: { origin: string; pushOrigin?: string },
-    named?: string | TaskBranchStem,
+    named?: string | TaskBranchStem | MovingTaskBranch,
     fromBranch?: string,
   ): Promise<TaskWorkspace> {
     const started = Date.now();
@@ -766,6 +769,8 @@ export class WorkspaceService {
     const existing = await branchExists(repo, branch);
     if (existing && !mayExist)
       throw new Error(`The branch ${branch} is taken. Give this task another branch name.`);
+    if (existing && at && typeof named === "object" && "moving" in named)
+      await takeLeftoverBranch(repo, taskId, branch, at.headSha);
     const existingHead = existing ? await this.branchHead(repo, branch) : null;
     if (at && existing && existingHead !== at.headSha)
       throw new Error("The task's branch holds another commit; nothing was replaced.");
