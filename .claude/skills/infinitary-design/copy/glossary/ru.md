@@ -120,6 +120,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | gate (what work passes before it merges) | контроль | Kept apart from "проверки" and "ревью". |
 | General (Settings section) | Основные | As macOS Russian names its General settings. |
 | Group Policy (Windows) | групповая политика | Windows' own Russian word. |
+| guest (an anonymous viewer of a shared card) | гость | "Гость 3". |
 | harness (the program the crew runs in, which enforces its rules) | среда выполнения | "Infinitary — собственная среда выполнения". |
 | header (a request header) | заголовок | In the custom API form, the usage reporting form, Settings → General's organization rows for the crew's browser and the administrator guide. |
 | heartbeat (a computer's regular report to the collector) | пульс | As Azure Monitor's Russian names it. |
@@ -147,6 +148,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | Leave (a device) | Покинуть | A line says what happened without a past-tense gender: "{name} больше нет среди ваших устройств". |
 | let go (an update given up) | прервано | "Обновление прервано", "обновление прервётся". |
 | level (premium / high / medium / low) | уровень | Settings → Models places; "model slots" is "уровни моделей", never "слоты". |
+| link (a shared card's web link) | ссылка | |
 | live validation | проверка вживую | Trying the change for real; kept apart from "проверки". |
 | live voice / live voice model | живой голос / модель живого голоса | Settings → Intelligence's section for speech-to-speech models such as Grok Voice and Gemini Live. |
 | log (a check's kept output) | лог | "Журнал" already names the task's record. |
@@ -220,6 +222,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | repair (the task repairing a held batch) | починка | Feminine ("починка"); "{key} чинит его" for the task at work; the change it makes stays "исправление". |
 | report | отчёт, сообщить | |
 | report (flag a model's words, the phone's Report) | пожаловаться, жалоба | «Пожаловаться на карточку», «Отправить жалобу». Not a crewmate's report (отчёт). |
+| report (of a shared page, to Infinitary) | пожаловаться, жалоба | "Пожаловаться на страницу"; kept apart from "отчёт", a crewmate's report. |
 | repository (one of a project's) | репозиторий | Masculine, plural "репозитории"; "Добавить репозиторий", "2 репозитория". Names one of a project's repositories; what work belongs to stays "проект". |
 | reset (Infinitary on this computer) | сбросить | Settings → General's row that deletes everything the app keeps on this computer; apart from "удалить безвозвратно", which clears tasks only. |
 | retire / Retired (a knowledge entry) | отозвать / Отозвано | |
@@ -278,6 +281,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | Use this client for an AI-powered agent (Google Cloud's checkbox) | «Use this client for an AI-powered agent» | Google's console shows its own translation, which the app cannot check, so the label stays English in quotes. |
 | user (another user account on this computer) | пользователь | "как {user}"; "Работает как {user}" for running as that user. |
 | version (replaces SHA, hash) | версия | |
+| vote (on a shared card's options) | голос, голосование | "голоса", "голосов"; to vote is "проголосовать". |
 | waiting on others (sub-line under Working) | ждёт других | |
 | Waiting on you (board lane) | Ждёт вас | |
 | web search (Settings > Intelligence list) | веб-поиск | Exa Free keeps its own name. |

@@ -5063,6 +5063,66 @@
       <string>Styl %2$@ pokazuje %1$ld liczby, a szczytowa wielkość załogi zawsze jest pierwsza. Naciśnij jedną z nich na obrazie, aby ją zmienić.</string>
     </dict>
   </dict>
+  <key>shareNotesTab</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Uwagi · %1$ld</string>
+      <key>few</key>
+      <string>Uwagi · %1$ld</string>
+      <key>many</key>
+      <string>Uwagi · %1$ld</string>
+      <key>other</key>
+      <string>Uwagi · %1$ld</string>
+    </dict>
+  </dict>
+  <key>shareVotesClosed</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld głos. Głosowanie jest zamknięte.</string>
+      <key>few</key>
+      <string>%1$ld głosy. Głosowanie jest zamknięte.</string>
+      <key>many</key>
+      <string>%1$ld głosów. Głosowanie jest zamknięte.</string>
+      <key>other</key>
+      <string>%1$ld głosu. Głosowanie jest zamknięte.</string>
+    </dict>
+  </dict>
+  <key>shareVotesSoFar</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Dotąd %1$ld głos. Zagłosuj, aby zobaczyć wynik.</string>
+      <key>few</key>
+      <string>Dotąd %1$ld głosy. Zagłosuj, aby zobaczyć, jak się rozkładają.</string>
+      <key>many</key>
+      <string>Dotąd %1$ld głosów. Zagłosuj, aby zobaczyć, jak się rozkładają.</string>
+      <key>other</key>
+      <string>Dotąd %1$ld głosu. Zagłosuj, aby zobaczyć, jak się rozkładają.</string>
+    </dict>
+  </dict>
   <key>shellGateFreshCheckLine</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

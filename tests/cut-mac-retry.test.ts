@@ -80,9 +80,17 @@ describe("an alpha cut's retry of a hosted Mac lane GitHub never placed", () => 
                   outputs: { verify_required: "true", main_journeys: reused, installer_source: "" },
                 },
                 ...Object.fromEntries(
-                  ["notes", "linux", "windows", "phone", "release", "zip", "update", "upload"].map(
-                    (each) => [each, pass],
-                  ),
+                  [
+                    "notes",
+                    "linux",
+                    "windows",
+                    "phone",
+                    "release",
+                    "zip",
+                    "update",
+                    "share-page",
+                    "upload",
+                  ].map((each) => [each, pass]),
                 ),
                 verify: { result: verify },
                 "mac-retry": { result: retried },

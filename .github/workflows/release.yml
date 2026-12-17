@@ -872,6 +872,63 @@ jobs:
       hosted: true
       release_runner: ${{ needs.resolve.outputs.dry_run == 'false' && vars.RELEASE_LINUX_PACKAGES_RUNNER || '' }}
 
+  # The page a shared card's link opens (docs/card-links.md), built from the
+  # release's source commit as one versioned archive with its sha256. The
+  # upload job attaches both to the release's record, so the share service
+  # pins the page by version and checksum. The build is repeatable, so a
+  # retried upload finds the same bytes.
+  share-page:
+    name: ${{ format('{0} · Shared card page', needs.resolve.outputs.trigger) }}
+    needs: resolve
+    if: ${{ needs.resolve.outputs.skip != 'true' }}
+    # A release's Linux jobs run on GitHub's hosted machines (docs/testing.md, "A release's hosted machines").
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    # The cut's stop enters this job's own group with cancel-in-progress once
+    # one of the cut's jobs failed; nothing else enters it.
+    concurrency:
+      group: ${{ format('batch-stop-{0}-{1}-share-page', github.run_id, github.run_attempt) }}
+    permissions:
+      contents: read
+    env:
+      VERSION: ${{ needs.resolve.outputs.version }}
+    steps:
+      - id: checkout
+        name: Checkout the source commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        continue-on-error: true
+        with: &share-page-checkout
+          ref: ${{ needs.resolve.outputs.source_commit }}
+          persist-credentials: false
+      - name: Wait until GitHub takes the job's token
+        if: ${{ !cancelled() && steps.checkout.outcome == 'failure' }}
+        env:
+          TOKEN: ${{ github.token }}
+        run: *wait-for-token
+      - name: Checkout the source commit again
+        if: ${{ !cancelled() && steps.checkout.outcome == 'failure' }}
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with: *share-page-checkout
+      - uses: ./.github/actions/pnpm
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+          cache: pnpm
+      - uses: ./.github/actions/node-headers
+      - uses: ./.github/actions/electron-download
+      - run: pnpm install --frozen-lockfile
+        # Scope Node headers to this install, never to Electron rebuilds.
+        env:
+          NPM_PACKAGE_CONFIG_NODE_GYP_NODEDIR: ${{ env.INFINITARY_NODE_HEADERS }}
+      - name: Build the shared card page
+        run: node scripts/build-share-page.ts --out "$RUNNER_TEMP/share-page" --archive "$RUNNER_TEMP/share-page-release" --version "$VERSION"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: share-page
+          path: ${{ runner.temp }}/share-page-release/
+          if-no-files-found: error
+          retention-days: 7
+
   # The Windows installer of every alpha and stable (docs/windows.md; the
   # captain's picks on INF-4243, "on every alpha", and INF-6684, Windows on
   # stable marked experimental): built at the release's version from its one
@@ -1907,6 +1964,7 @@ jobs:
           - mac-installer-build
           - zip
           - mac-update
+          - share-page
     concurrency:
       group: ${{ format('batch-stop-{0}-{1}-{2}', github.run_id, github.run_attempt, matrix.job) }}
       cancel-in-progress: true
@@ -1940,8 +1998,8 @@ jobs:
   upload:
     environment: desktop-release
     name: ${{ format(inputs.dry_run && '{0} · Preview uploads; upload nothing' || '{0} · Upload every download', needs.resolve.outputs.trigger) }}
-    needs: [resolve, notes, verify, mac-retry, linux, windows, phone, release, update, signed-installer]
-    if: ${{ always() && !cancelled() && needs.resolve.result == 'success' && (needs.resolve.outputs.installer_source == '' || needs.signed-installer.result == 'success') && needs.notes.result == 'success' && needs.linux.result == 'success' && needs.windows.result == 'success' && needs.phone.result == 'success' && needs.release.result == 'success' && ((needs.resolve.outputs.verify_required == 'true' && (needs.verify.result == 'success' || needs.mac-retry.result == 'success' || (needs.resolve.outputs.main_journeys == 'true' && needs.verify.result == 'skipped')) && needs.update.result == 'success') || (needs.resolve.outputs.verify_required == 'false' && needs.verify.result == 'skipped' && needs.update.result == 'skipped')) }}
+    needs: [resolve, notes, verify, mac-retry, linux, windows, phone, release, update, signed-installer, share-page]
+    if: ${{ always() && !cancelled() && needs.resolve.result == 'success' && needs.share-page.result == 'success' && (needs.resolve.outputs.installer_source == '' || needs.signed-installer.result == 'success') && needs.notes.result == 'success' && needs.linux.result == 'success' && needs.windows.result == 'success' && needs.phone.result == 'success' && needs.release.result == 'success' && ((needs.resolve.outputs.verify_required == 'true' && (needs.verify.result == 'success' || needs.mac-retry.result == 'success' || (needs.resolve.outputs.main_journeys == 'true' && needs.verify.result == 'skipped')) && needs.update.result == 'success') || (needs.resolve.outputs.verify_required == 'false' && needs.verify.result == 'skipped' && needs.update.result == 'skipped')) }}
     # A release's Linux jobs run on GitHub's hosted machines (docs/testing.md, "A release's hosted machines").
     runs-on: ubuntu-24.04
     # Run 129's Cloudflare upload took ~22 min for ~1.8 GB; ARM64 adds ~700 MB.
@@ -2207,6 +2265,12 @@ jobs:
           console.log(`${byName[zipName]}  ${zipName}`);
           JS
 
+      - name: Fetch the shared card page
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: share-page
+          path: ${{ runner.temp }}/share-page-release
+
       # The release's Linux files as they publish (docs/alpha.md "Builds by
       # system and chip"): the x64 and arm64 Ubuntu packages, Fedora packages
       # and AppImages, each channel's Arch recipe and Nix package rendered from
@@ -2467,6 +2531,7 @@ jobs:
             [[ -z "$WINDOWS" ]] || put record "$GITHUB_REPOSITORY" "$TAG_NAME" "$WINDOWS"
             [[ -z "$WINDOWS_ZIP" ]] || put record "$GITHUB_REPOSITORY" "$TAG_NAME" "$WINDOWS_ZIP"
             while IFS= read -r NAME; do put record "$GITHUB_REPOSITORY" "$TAG_NAME" "$LINUX/$NAME"; done < "$LINUX/assets.txt"
+            for SHARE in "$RUNNER_TEMP"/share-page-release/share-page-*; do put record "$GITHUB_REPOSITORY" "$TAG_NAME" "$SHARE"; done
           }
           cloudflare() {
             DIST_ZIP="$ZIP" DIST_DMG="$DMG" DIST_WINDOWS="$WINDOWS" DIST_WINDOWS_ZIP="$WINDOWS_ZIP" LINUX_DIRECTORY="$LINUX" node .release-tooling/scripts/publish-downloads.ts

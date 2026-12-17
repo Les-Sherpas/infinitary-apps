@@ -439,6 +439,13 @@ const SCENARIOS: { file: string; trigger: string; scenario: Scenario }[] = [
     scenario: { github: { event_name: "pull_request" } },
   },
   { file: "docs-site.yml", trigger: "Branch push", scenario: { github: { event_name: "push" } } },
+  // The shared card page's browser tests (docs/card-links.md, "Testing the page").
+  {
+    file: "share-page.yml",
+    trigger: "Pull request",
+    scenario: { github: { event_name: "pull_request" } },
+  },
+  { file: "share-page.yml", trigger: "Branch push", scenario: { github: { event_name: "push" } } },
   // The docs site's publish run (docs/docs-site.md, "Publishing"), on main
   // by the operator it is limited to.
   {

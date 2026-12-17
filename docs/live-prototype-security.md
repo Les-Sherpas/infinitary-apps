@@ -240,6 +240,17 @@ The web view setting of Lockdown Mode on iOS turns WebRTC off only together with
 A frame a body's script makes inside the body gets an opaque origin of its own, so the body's script cannot reach into it for that frame's `RTCPeerConnection`, and the window's setting holds for that frame as for the body.
 Calls use no WebRTC: the window captures the microphone with `getUserMedia` and the core carries the audio over its own sockets (`docs/live-voice.md`, "Audio"), so the setting leaves them as they are.
 `tests/e2e/card-containment.spec.ts` shows a card whose script asks a local stand-in STUN and TURN server (`tests/e2e/stunStandIn.ts`) over UDP and TCP: no UDP reaches the stand-in, and the TCP request carrying the card's user name is the desktop residual above.
+## Cards shared as links
+
+A card shared as a link draws on a public web page for anyone with the link (`docs/card-links.md`), so its frame faces every browser rather than the app's own Chromium.
+The page builds the card's document with the same `buildFrameDocument`, bridge and card stylesheet, under `shareFrameCsp`: `default-src 'none'`, typefaces and pictures as `data:` addresses only, `base-uri` and `form-action` refused, and scripts only by hash.
+The document runs in an opaque `sandbox="allow-scripts"` frame loaded from a second address, which writes the document its parent hands it and serves nothing else; the page's own `frame-src` names only that first page, so a card that navigates its frame elsewhere is refused, and its `allow` attribute refuses every permission-gated feature.
+The page outside the frame holds the link's key, the viewer's key, names and every typed word; the frame hears only bridge messages and vote state, its typing fields are read-only, and every bridge request is refused.
+
+A card's own scripts never run there.
+`tests/share-page/containment.spec.ts` measures each engine with the card's scripts on: the frame's policy stops every request, but Chromium and WebKit both let a sandboxed page with no network open a WebRTC connection to a STUN or TURN server the card names, which can carry what it read; no policy directive covers WebRTC, and a frame of the card's own gives it a fresh `RTCPeerConnection`.
+So the page draws the card with only the app's own scripts.
+Link presses ask first and show the whole address, and only `isSafeCardHref` addresses open, in a new window with no opener or referrer.
 
 ## The frame realm (one plugin vehicle, Phase A item 4)
 

@@ -120,6 +120,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | gate (what work passes before it merges) | bramka | Kept apart from "kontrole" and "recenzja". |
 | General (Settings section) | Ogólne | As macOS Polish names its General settings. |
 | Group Policy (Windows) | zasady grupy | Windows' own Polish word. |
+| guest (an anonymous viewer of a shared card) | gość | "Gość 3". |
 | harness (the program the crew runs in, which enforces its rules) | środowisko uruchomieniowe | "Infinitary to własne środowisko uruchomieniowe". |
 | header (a request header) | nagłówek | In the custom API form, the usage reporting form and Settings → General's organization rows for the crew's browser. |
 | heartbeat (a computer's regular report to the collector) | puls | As Azure Monitor's Polish names it. |
@@ -147,6 +148,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | Leave (a device) | Opuść | A line says what happened without a past-tense gender: "{name} nie ma już wśród twoich urządzeń". |
 | let go (an update given up) | przerwano | "Aktualizację przerwano", "aktualizacja zostanie przerwana". |
 | level (premium / high / medium / low) | poziom | Settings → Models places; "model slots" is "poziomy modeli", never "sloty". |
+| link (a shared card's web link) | link | |
 | live validation | sprawdzenie na żywo | Trying the change for real; kept apart from "kontrole". |
 | live voice / live voice model | głos na żywo / model głosu na żywo | Settings → Intelligence's section for speech-to-speech models such as Grok Voice and Gemini Live. |
 | log (a check's kept output) | log | "Dziennik" already names the task's record. |
@@ -281,6 +283,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | Use this client for an AI-powered agent (Google Cloud's checkbox) | „Use this client for an AI-powered agent” | Google's console shows its own translation, which the app cannot check, so the label stays English in quotes. |
 | user (another user account on this computer) | użytkownik | "jako {user}"; "Działa jako {user}" for running as that user. |
 | version (replaces SHA, hash) | wersja | |
+| vote (on a shared card's options) | głos, głosowanie | "głosy", "głosów"; to vote is "zagłosować". |
 | waiting on others (sub-line under Working) | czeka na innych | |
 | Waiting on you (board lane) | Czeka na ciebie | |
 | web search (Settings > Intelligence list) | wyszukiwanie w sieci | Exa Free keeps its own name. |

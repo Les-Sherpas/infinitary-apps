@@ -6075,6 +6075,78 @@
       <string>عدد الأرقام في %2$@: %1$ld، وذروة الطاقم في المقدمة دائمًا. اضغط رقمًا على الصورة لتغييره.</string>
     </dict>
   </dict>
+  <key>shareNotesTab</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>الملاحظات · %1$ld</string>
+      <key>one</key>
+      <string>الملاحظات · %1$ld</string>
+      <key>two</key>
+      <string>الملاحظات · %1$ld</string>
+      <key>few</key>
+      <string>الملاحظات · %1$ld</string>
+      <key>many</key>
+      <string>الملاحظات · %1$ld</string>
+      <key>other</key>
+      <string>الملاحظات · %1$ld</string>
+    </dict>
+  </dict>
+  <key>shareVotesClosed</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>%1$ld صوت. التصويت مغلق.</string>
+      <key>one</key>
+      <string>%1$ld صوت. التصويت مغلق.</string>
+      <key>two</key>
+      <string>%1$ld صوتان. التصويت مغلق.</string>
+      <key>few</key>
+      <string>%1$ld أصوات. التصويت مغلق.</string>
+      <key>many</key>
+      <string>%1$ld صوتًا. التصويت مغلق.</string>
+      <key>other</key>
+      <string>%1$ld صوت. التصويت مغلق.</string>
+    </dict>
+  </dict>
+  <key>shareVotesSoFar</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>%1$ld صوت حتى الآن. صوّت لترى النتيجة.</string>
+      <key>one</key>
+      <string>%1$ld صوت حتى الآن. صوّت لترى النتيجة.</string>
+      <key>two</key>
+      <string>%1$ld صوتان حتى الآن. صوّت لترى كيف توزعت.</string>
+      <key>few</key>
+      <string>%1$ld أصوات حتى الآن. صوّت لترى كيف توزعت.</string>
+      <key>many</key>
+      <string>%1$ld صوتًا حتى الآن. صوّت لترى كيف توزعت.</string>
+      <key>other</key>
+      <string>%1$ld صوت حتى الآن. صوّت لترى كيف توزعت.</string>
+    </dict>
+  </dict>
   <key>shellGateFreshCheckLine</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

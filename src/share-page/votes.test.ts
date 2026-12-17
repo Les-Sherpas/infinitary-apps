@@ -1,0 +1,93 @@
+import { describe, expect, it } from "vitest";
+import { newShareKey, shareKeys } from "@shared/share/sealing";
+import { buttonState, pressed, type Tally, voteBook, voteState } from "./votes";
+
+// The captain's answer "votes_shown=after" on INF-14427: someone who has not voted on a question sees how many voted,
+// never how they split; once they vote they see the split. "A vote is one press on an option and counts at once.
+// Pressing again takes it back. On a question that takes several answers, each tick is a vote." (the plan's spec)
+
+const questions = [
+  {
+    name: "sealed",
+    many: false,
+    options: [
+      { value: "all", label: "All" },
+      { value: "title", label: "Title" },
+    ],
+  },
+  {
+    name: "places",
+    many: true,
+    options: [
+      { value: "desk", label: "Desk" },
+      { value: "phone", label: "Phone" },
+    ],
+  },
+];
+const buttons = [{ id: "approve" }, { id: "revise" }];
+
+async function book() {
+  return voteBook(await shareKeys(newShareKey()), questions, buttons);
+}
+
+describe("votes on a shared card", () => {
+  it("shows only how many voted until this browser votes", async () => {
+    const votes = await book();
+    const sealed = votes.options.get("sealed")!;
+    const tallies = new Map<string, Tally>([[sealed.get("all")!.q, { total: 3 }]]);
+    const state = voteState(votes, tallies, false, { guest: 6 }).questions.sealed!;
+    expect(state.shown).toBe(false);
+    expect(state.line).toBe("3 votes so far. Vote to see how they split.");
+  });
+
+  it("shows the split and who it counted once this browser voted", async () => {
+    const votes = await book();
+    const all = votes.options.get("sealed")!.get("all")!;
+    const title = votes.options.get("sealed")!.get("title")!;
+    const tallies = new Map<string, Tally>([
+      [all.q, { counts: { [all.o]: 2, [title.o]: 1 }, mine: all.o }],
+    ]);
+    const state = voteState(votes, tallies, false, { guest: 6 }).questions.sealed!;
+    expect(state).toMatchObject({
+      shown: true,
+      counts: { all: 2, title: 1 },
+      mine: ["all"],
+      line: "Counted as Guest 6.",
+    });
+    expect(state.acts.map((act) => act.act)).toEqual(["name", "why", "unvote"]);
+    expect(voteState(votes, tallies, false, { name: "Ada", guest: 6 }).questions.sealed!.line).toBe(
+      "Counted as Ada.",
+    );
+  });
+
+  it("takes a vote back when its own option is pressed again, and moves it when another is", async () => {
+    const votes = await book();
+    const all = votes.options.get("sealed")!.get("all")!;
+    const title = votes.options.get("sealed")!.get("title")!;
+    const tallies = new Map<string, Tally>([[all.q, { counts: { [all.o]: 1 }, mine: all.o }]]);
+    expect(pressed(votes, tallies, all)).toEqual({ t: "unvote", q: all.q });
+    expect(pressed(votes, tallies, title)).toEqual({ t: "vote", q: title.q, o: title.o });
+  });
+
+  it("counts each tick of a several-answer question as its own vote", async () => {
+    const votes = await book();
+    const desk = votes.options.get("places")!.get("desk")!;
+    const phone = votes.options.get("places")!.get("phone")!;
+    expect(desk.q).not.toBe(phone.q);
+    const tallies = new Map<string, Tally>([
+      [desk.q, { counts: { [desk.o]: 4 }, mine: desk.o }],
+      [phone.q, { total: 2 }],
+    ]);
+    const state = voteState(votes, tallies, false, {}).questions.places!;
+    expect(state).toMatchObject({ shown: true, counts: { desk: 4, phone: 2 }, mine: ["desk"] });
+  });
+
+  it("shows everyone how it ended once voting closed", async () => {
+    const votes = await book();
+    const approve = votes.buttons.get("approve")!;
+    const tallies = new Map<string, Tally>([[approve.q, { total: 5 }]]);
+    const foot = buttonState(votes, tallies, true, {});
+    expect(foot.line).toBe("5 votes. Voting is closed.");
+    expect(foot.acts).toEqual([]);
+  });
+});
