@@ -6304,6 +6304,8 @@
 "settingsSecretsRemovalMacBusy" = "A remoção não começou. Responda à pergunta aberta em Segredos em %1$@ e tente novamente.";
 "settingsSecretsRemovalOnMac" = "Abra Ajustes → Segredos em %1$@ para confirmar a remoção.";
 "settingsSecretsRemovalStartsHere" = "Inicie a remoção pela linha correspondente aqui e confirme em Ajustes → Segredos no %1$@.";
+"settingsSecretsRestartToUse" = "Segredos parou porque não conseguiu confirmar um salvamento. Reinicie o Infinitary para usar seus segredos de novo.";
+"settingsSecretsRestartToUseThere" = "Segredos parou porque não conseguiu confirmar um salvamento. Reinicie o Infinitary em %1$@ para usar seus segredos de novo.";
 "settingsSecretsRestoreNote" = "Restaurar substitui os valores guardados e apaga as decisões salvas, as aprovações pelo celular e os acessos temporários. O histórico continua, e ele nunca permite um uso.";
 "settingsSecretsRowOfferSays" = "Copiar valor, na linha dele, coloca o valor na área de transferência do computador onde vive seu imediato assim que esse computador confirma que é você, e o limpa %1$@ segundos depois. O que você faz lá continua sendo só seu.";
 "settingsSecretsRowOfferTitle" = "Abrir %1$@ em Segredos";

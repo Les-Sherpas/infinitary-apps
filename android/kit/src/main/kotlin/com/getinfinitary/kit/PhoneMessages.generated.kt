@@ -6544,6 +6544,8 @@ object PhoneMessages {
     fun `settingsSecretsRemovalMacBusy`(`mac`: String): String = PhoneWords.format("settingsSecretsRemovalMacBusy", listOf(`mac`))
     fun `settingsSecretsRemovalOnMac`(`mac`: String): String = PhoneWords.format("settingsSecretsRemovalOnMac", listOf(`mac`))
     fun `settingsSecretsRemovalStartsHere`(`mac`: String): String = PhoneWords.format("settingsSecretsRemovalStartsHere", listOf(`mac`))
+    fun `settingsSecretsRestartToUse`(): String = PhoneWords.format("settingsSecretsRestartToUse", listOf())
+    fun `settingsSecretsRestartToUseThere`(`mac`: String): String = PhoneWords.format("settingsSecretsRestartToUseThere", listOf(`mac`))
     fun `settingsSecretsRestoreNote`(): String = PhoneWords.format("settingsSecretsRestoreNote", listOf())
     fun `settingsSecretsRowOfferSays`(`seconds`: String): String = PhoneWords.format("settingsSecretsRowOfferSays", listOf(`seconds`))
     fun `settingsSecretsRowOfferTitle`(`secret`: String): String = PhoneWords.format("settingsSecretsRowOfferTitle", listOf(`secret`))

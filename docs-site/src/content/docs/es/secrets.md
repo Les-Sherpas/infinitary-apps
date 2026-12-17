@@ -27,7 +27,7 @@ source:
   "#when-your-computer-cannot-confirm-you":
     "12f606c592455d0d"
   "#when-secrets-cannot-open":
-    "8afb7d7f8c1f1271"
+    "025f8851bf317a6a"
   "#signed-in-sites":
     "3555cb855578838e"
   "#when-your-first-mate-moves":
@@ -252,6 +252,9 @@ Para configurar un dispositivo que aprueba, usa una Mac, una PC con Windows o un
 
 Si el almacén de secretos de tu computadora está bloqueado, Secretos muestra **Almacenamiento bloqueado**, con **Desbloquear o volver a revisar**.
 Las peticiones siguen esperando hasta que se abra.
+
+Si Secretos no pudo confirmar si un guardado se conservó, se detiene hasta que reinicies Infinitary: Ajustes te pide reiniciar y no ofrece **Desbloquear o volver a revisar**, porque desbloquear no lo recupera.
+Tras el reinicio, Secretos conserva el guardado solo si tu almacén de secretos lo aceptó.
 
 En Linux, si el almacén de secretos aún no tiene llavero, Secretos muestra **Sin llavero**, con **Configurar llavero**: tu sistema te pide, en el propio ordenador Linux, la contraseña del nuevo llavero; elige tu contraseña de inicio de sesión para que el llavero se abra cada vez que inicies sesión.
 Si no hay ningún almacén de secretos en marcha, Secretos muestra **Sin almacén de secretos**: instala GNOME Keyring, o activa el almacén de secretos en KWallet o KeePassXC, y pulsa **Comprobar de nuevo**.

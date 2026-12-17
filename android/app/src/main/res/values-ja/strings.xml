@@ -7012,6 +7012,8 @@
     <string name="settingsSecretsRemovalMacBusy">削除は開始されませんでした。%1$s のシークレットで開いている質問に答えてから、もう一度試してください。</string>
     <string name="settingsSecretsRemovalOnMac">%1$s の設定 → シークレットを開いて、削除を確認してください。</string>
     <string name="settingsSecretsRemovalStartsHere">ここで対象の行から削除を開始し、%1$s の「設定」→「シークレット」で確認してください。</string>
+    <string name="settingsSecretsRestartToUse">保存を確認できなかったため、シークレットは停止しました。シークレットをもう一度使うには、Infinitary を再起動してください。</string>
+    <string name="settingsSecretsRestartToUseThere">保存を確認できなかったため、シークレットは停止しました。シークレットをもう一度使うには、%1$s で Infinitary を再起動してください。</string>
     <string name="settingsSecretsRestoreNote">復元すると、保存された値が置き換えられ、保存済みの判断、スマートフォンでの承認、一時的なアクセスが消去されます。履歴は残りますが、履歴によって使用が許可されることはありません。</string>
     <string name="settingsSecretsRowOfferSays">行の「値をコピー」は、一等航海士がいるコンピュータがあなた本人であることを確認すると値をそのコンピュータのクリップボードに置き、%1$s 秒後に消去します。そこでの操作はあなただけのものです。</string>
     <string name="settingsSecretsRowOfferTitle">シークレットで %1$s を開く</string>

@@ -220,6 +220,9 @@ To set up an approving device, use a Mac, Windows PC or Linux computer that cont
 If your computer's secret store is locked, Secrets shows **Storage locked**, with **Unlock or check again**.
 Requests keep waiting until it opens.
 
+If Secrets could not confirm whether a save was kept, it stops until you restart Infinitary: Settings says to restart and offers no **Unlock or check again**, since unlocking cannot bring it back.
+After the restart, Secrets keeps the save only if your secret store took it.
+
 On Linux, a secret store with no keyring yet shows **No keyring**, with **Set up keyring**: your system asks, on the Linux computer itself, for the new keyring's password; choose your login password so the keyring opens each time you log in.
 With no secret store running, Secrets shows **No secret store**: install GNOME Keyring, or turn on the secret store in KWallet or KeePassXC, then press **Check again**.
 A card asking you to add a secret shows the same step in place of **Save secret**.

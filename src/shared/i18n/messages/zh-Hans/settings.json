@@ -2024,6 +2024,8 @@
   "settingsSecretsRemovalMacBusy": "移除未开始。请先回答 {mac} 上机密中打开的问题，再重试。",
   "settingsSecretsRemovalOnMac": "请在 {mac} 上打开设置 → 机密，确认移除。",
   "settingsSecretsRemovalStartsHere": "在此处的对应行发起移除，再到 {mac} 上的“设置 → 机密”确认。",
+  "settingsSecretsRestartToUse": "机密无法确认一次保存，因此已停止。重启 Infinitary 即可再次使用你的机密。",
+  "settingsSecretsRestartToUseThere": "机密无法确认一次保存，因此已停止。在 {mac} 上重启 Infinitary 即可再次使用你的机密。",
   "settingsSecretsRestoreNote": "恢复会替换已存储的值，并清除已保存的决定、手机批准和临时访问权限。历史记录会保留，但它永远不会允许任何使用。",
   "settingsSecretsRowOfferSays": "在其所在行点按“复制值”，你的大副所在的电脑确认是你本人后，会把值放到那台电脑的剪贴板上，并在 {seconds} 秒后清除。你在那里做的事仍由你自己决定。",
   "settingsSecretsRowOfferTitle": "在机密中打开 {secret}",

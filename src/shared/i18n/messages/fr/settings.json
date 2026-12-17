@@ -2106,6 +2106,8 @@
   "settingsSecretsRemovalMacBusy": "Le retrait n’a pas commencé. Répondez à la question ouverte dans Secrets sur {mac}, puis réessayez.",
   "settingsSecretsRemovalOnMac": "Ouvrez Réglages → Secrets sur {mac} pour confirmer le retrait.",
   "settingsSecretsRemovalStartsHere": "Démarrez le retrait depuis sa ligne ici, puis confirmez-le dans Réglages → Secrets sur {mac}.",
+  "settingsSecretsRestartToUse": "Secrets s’est arrêté, car il n’a pas pu confirmer un enregistrement. Redémarrez Infinitary pour utiliser de nouveau vos secrets.",
+  "settingsSecretsRestartToUseThere": "Secrets s’est arrêté, car il n’a pas pu confirmer un enregistrement. Redémarrez Infinitary sur {mac} pour utiliser de nouveau vos secrets.",
   "settingsSecretsRestoreNote": "La restauration remplace les valeurs stockées et efface les décisions enregistrées, les approbations par téléphone et les accès temporaires. L’historique reste, et il n’autorise jamais une utilisation.",
   "settingsSecretsRowOfferSays": "Copier la valeur, sur sa ligne, met la valeur dans le presse-papiers de l’ordinateur où vit votre second dès que cet ordinateur confirme que c’est vous, et l’efface {seconds} secondes plus tard. Ce que vous y faites reste à vous.",
   "settingsSecretsRowOfferTitle": "Ouvrir {secret} dans Secrets",

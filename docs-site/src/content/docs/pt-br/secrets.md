@@ -27,7 +27,7 @@ source:
   "#when-your-computer-cannot-confirm-you":
     "12f606c592455d0d"
   "#when-secrets-cannot-open":
-    "8afb7d7f8c1f1271"
+    "025f8851bf317a6a"
   "#signed-in-sites":
     "3555cb855578838e"
   "#when-your-first-mate-moves":
@@ -252,6 +252,9 @@ Para configurar um dispositivo que aprova, use um Mac, PC com Windows ou computa
 
 Se o cofre de segredos do seu computador estiver bloqueado, Segredos mostra **Armazenamento bloqueado**, com **Desbloquear ou verificar de novo**.
 Os pedidos continuam aguardando até ele abrir.
+
+Se Segredos não conseguiu confirmar se um salvamento foi mantido, ele para até você reiniciar o Infinitary: os Ajustes pedem que você reinicie e não oferecem **Desbloquear ou verificar de novo**, porque desbloquear não o traz de volta.
+Depois de reiniciar, Segredos mantém o salvamento só se o seu cofre de segredos o aceitou.
 
 No Linux, se o armazenamento de segredos ainda não tem chaveiro, Segredos mostra **Sem chaveiro**, com **Configurar chaveiro**: o sistema pede, no próprio computador Linux, a senha do novo chaveiro; escolha sua senha de login para que o chaveiro abra sempre que você entrar.
 Sem nenhum armazenamento de segredos em execução, Segredos mostra **Sem armazenamento de segredos**: instale o GNOME Keyring, ou ative o armazenamento de segredos no KWallet ou no KeePassXC, e pressione **Verificar de novo**.

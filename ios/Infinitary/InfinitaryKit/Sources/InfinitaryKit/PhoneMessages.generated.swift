@@ -6544,6 +6544,8 @@ public enum PhoneMessages {
     public static func `settingsSecretsRemovalMacBusy`(`mac`: String) -> String { PhoneWords.format("settingsSecretsRemovalMacBusy", [`mac`]) }
     public static func `settingsSecretsRemovalOnMac`(`mac`: String) -> String { PhoneWords.format("settingsSecretsRemovalOnMac", [`mac`]) }
     public static func `settingsSecretsRemovalStartsHere`(`mac`: String) -> String { PhoneWords.format("settingsSecretsRemovalStartsHere", [`mac`]) }
+    public static func `settingsSecretsRestartToUse`() -> String { PhoneWords.format("settingsSecretsRestartToUse", []) }
+    public static func `settingsSecretsRestartToUseThere`(`mac`: String) -> String { PhoneWords.format("settingsSecretsRestartToUseThere", [`mac`]) }
     public static func `settingsSecretsRestoreNote`() -> String { PhoneWords.format("settingsSecretsRestoreNote", []) }
     public static func `settingsSecretsRowOfferSays`(`seconds`: String) -> String { PhoneWords.format("settingsSecretsRowOfferSays", [`seconds`]) }
     public static func `settingsSecretsRowOfferTitle`(`secret`: String) -> String { PhoneWords.format("settingsSecretsRowOfferTitle", [`secret`]) }
@@ -14399,6 +14401,8 @@ extension PhoneWords {
         "settingsSecretsRemovalMacBusy": ["mac"],
         "settingsSecretsRemovalOnMac": ["mac"],
         "settingsSecretsRemovalStartsHere": ["mac"],
+        "settingsSecretsRestartToUse": [],
+        "settingsSecretsRestartToUseThere": ["mac"],
         "settingsSecretsRestoreNote": [],
         "settingsSecretsRowOfferSays": ["seconds"],
         "settingsSecretsRowOfferTitle": ["secret"],

@@ -1,5 +1,6 @@
 import { readFile, realpath, writeFile } from "node:fs/promises";
 import { join } from "node:path";
+import * as m from "@shared/i18n/messages.generated";
 import {
   SECRET_APPROVAL_CARD_WORDS,
   SECRETS_WORDS,
@@ -99,6 +100,31 @@ describe("Always allow whose decision could not be saved", () => {
     await h.completed([use.request]);
     expect((await h.f.settings.view()).availability).toBe("unavailable");
     expect((await h.run("other-task", "--staging")).state).toBe("unavailable");
+  });
+
+  // Intent: once that write has stopped Secrets, Settings stops offering
+  // Unlock or check again, which cannot bring it back in this process, and
+  // names only restarting Infinitary.
+  it("marks the view for a restart after a save that threw, and Unlock answers only with the restart", async () => {
+    const h = await home();
+    const use = await h.run("deploy-task", "--staging");
+    h.fail("throws");
+    await h.f.click(SECRETS_WORDS.always);
+    await h.completed([use.request]);
+    expect((await h.f.settings.view()).restart).toBe(true);
+    const after = await h.f.settings.action({ kind: "unlock" });
+    expect(after.message).toBe(m.settingsSecretsRestartToUse());
+    expect(after.restart).toBe(true);
+    expect(after.availability).toBe("unavailable");
+  });
+
+  it("does not mark the view for a restart when the store answered locked", async () => {
+    const h = await home();
+    const use = await h.run("deploy-task", "--staging");
+    h.fail("locked");
+    await h.f.click(SECRETS_WORDS.always);
+    await h.completed([use.request]);
+    expect((await h.f.settings.view()).restart).toBeUndefined();
   });
 
   it.each(["locked", "throws"] as const)(

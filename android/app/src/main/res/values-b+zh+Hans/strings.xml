@@ -7012,6 +7012,8 @@
     <string name="settingsSecretsRemovalMacBusy">移除未开始。请先回答 %1$s 上机密中打开的问题，再重试。</string>
     <string name="settingsSecretsRemovalOnMac">请在 %1$s 上打开设置 → 机密，确认移除。</string>
     <string name="settingsSecretsRemovalStartsHere">在此处的对应行发起移除，再到 %1$s 上的“设置 → 机密”确认。</string>
+    <string name="settingsSecretsRestartToUse">机密无法确认一次保存，因此已停止。重启 Infinitary 即可再次使用你的机密。</string>
+    <string name="settingsSecretsRestartToUseThere">机密无法确认一次保存，因此已停止。在 %1$s 上重启 Infinitary 即可再次使用你的机密。</string>
     <string name="settingsSecretsRestoreNote">恢复会替换已存储的值，并清除已保存的决定、手机批准和临时访问权限。历史记录会保留，但它永远不会允许任何使用。</string>
     <string name="settingsSecretsRowOfferSays">在其所在行点按“复制值”，你的大副所在的电脑确认是你本人后，会把值放到那台电脑的剪贴板上，并在 %1$s 秒后清除。你在那里做的事仍由你自己决定。</string>
     <string name="settingsSecretsRowOfferTitle">在机密中打开 %1$s</string>

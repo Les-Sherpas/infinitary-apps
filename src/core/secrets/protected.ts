@@ -196,6 +196,8 @@ export class ProtectedSecrets implements SecretsBackend {
   private mutation: Promise<unknown> = Promise.resolve();
   private recovering = false;
   private retired = false;
+  /** A native authority write threw, so only the next start can read whether it took. */
+  private unsettled = false;
   private readonly sealing: RecoverySealing;
 
   private constructor(
@@ -914,6 +916,15 @@ export class ProtectedSecrets implements SecretsBackend {
     }
   }
 
+  /**
+   * Whether a native authority write whose outcome is unknown retired this
+   * owner (docs/secrets.md, "Protected rules"): unlocking cannot bring it
+   * back, and only Infinitary's next start reconciles the write.
+   */
+  needsRestart(): boolean {
+    return this.unsettled;
+  }
+
   /** Report a lock or a replaced root without opening a new owner or changing system locking. */
   async status(): Promise<SecretsAvailability> {
     if (this.recovering || this.retired) return "unavailable";
@@ -1130,6 +1141,7 @@ export class ProtectedSecrets implements SecretsBackend {
       } catch (error) {
         // The native head may have moved; reopening must reconcile the pending record.
         this.retired = true;
+        this.unsettled = true;
         this.endReadAccess();
         this.taskUses.end();
         throw error;
