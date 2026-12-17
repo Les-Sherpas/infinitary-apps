@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "android-journey-timeouts",
+      "reason": "On Android, Home's card row could open on the second of several new cards when the stack shrank and was replaced before the row drew again; it now brings up the first. The keyboard journeys also wait for the app's keyboard look before closing the keyboard. No Android build is released to anyone yet, so nobody using Infinitary can see it."
+    }
+  ]
+}
