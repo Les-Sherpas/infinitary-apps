@@ -1170,7 +1170,7 @@ describe("landTaskWork (forge-agnostic local landing)", () => {
     writeFileSync(join(task.cwd, "feature.txt"), "done\n");
     await git(task.cwd, ["add", "-A"]);
     await git(task.cwd, ["commit", "-m", "feat: land me"]);
-    await git(task.cwd, ["commit", "--allow-empty", "-m", "feat: and me"]);
+    await git(task.cwd, ["commit", "--allow-empty", "-m", "feat: land me too"]);
     const head = await git(task.cwd, ["rev-parse", "HEAD"]);
 
     const result = await workspace.landTaskWork(task);
@@ -1179,7 +1179,9 @@ describe("landTaskWork (forge-agnostic local landing)", () => {
       into: "main",
       landed: { sha: head, from: before },
     });
-    expect(await git(task.repoDir, ["log", "--oneline", "-1"])).toContain("feat: land me");
+    expect(await git(task.repoDir, ["log", "--format=%s", `${before}..main`])).toBe(
+      "feat: land me too\nfeat: land me",
+    );
 
     await workspace.removeTaskWorktree(task);
     expect(existsSync(task.cwd)).toBe(false);
