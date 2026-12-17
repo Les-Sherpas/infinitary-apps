@@ -1,7 +1,12 @@
 {
   "placeAs": "como {user}",
+  "placeDirectedAwayWait": "Esperando a que {computer} vuelva, como dice tu directriz permanente: «{direction}». El trabajo existente se queda donde empezó.",
+  "placeDirectedChose": "Automático eligió {computer}, siguiendo tu directriz permanente «{direction}».",
+  "placeDirectedHoldWait": "Esperando a que tu directriz permanente deje que {computer} la tome: «{direction}». El trabajo existente se queda donde empezó.",
+  "placeDirectedRoomWait": "Esperando espacio en {computer}, como dice tu directriz permanente: «{direction}». El trabajo existente se queda donde empezó.",
   "placeHeldRoomWait": "Esperando espacio reservado para otras tareas que están empezando. El trabajo existente se queda donde empezó.",
   "placeHere": "aquí",
+  "placeHoldWait": "Esperando a que tus directrices permanentes dejen que {computer} la tome. El trabajo existente se queda donde empezó.",
   "placeModelWait": "Esperando una computadora con un modelo que pueda encargarse de esta tarea. El trabajo existente se queda donde empezó.",
   "placeNamedModelWait": "Esperando una computadora cuyos inicios de sesión ofrezcan {model}, el modelo que pediste. El trabajo existente se queda donde empezó.",
   "placeOn": "en {computer}",

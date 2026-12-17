@@ -17,7 +17,7 @@ source:
   "#add-a-computer-that-only-takes-work":
     "5984b9c3f468ad3f"
   "#a-computer-that-runs-work":
-    "2c794a85692c30a0"
+    "4d15d2c5c879f1e9"
   "#disk-space-on-a-computer-that-runs-work":
     "3f75e051c41b4c21"
   "#move-a-task-to-another-computer":
@@ -181,6 +181,13 @@ Sau đó giao cho nó một dự án.
 
 Trong Cài đặt → **Dự án**, mở một dự án và đặt **Chạy trên**: **Tự động**, **Máy tính này**, tức là máy tính nơi thuyền phó của bạn sống, hoặc một trong **Máy tính của bạn**.
 Khi máy tính đó ở ngoài tầm với, các tác vụ của dự án sẽ chờ, và không bao giờ chạy trên máy tính nơi thuyền phó của bạn sống thay thế.
+
+Với **Tự động**, các chỉ dẫn cố định của bạn có thể nói máy tính nào nhận công việc, và khi nào, chẳng hạn “chỉ dùng MacBook từ 2 đến 8 giờ sáng” hoặc “đừng dùng khi tôi đang dùng nó”.
+Tự động đối chiếu chúng với giờ địa phương của bạn và việc có ai đang dùng từng máy tính hay không, và một tác vụ sẽ chờ đến khung giờ của một máy tính khi một chỉ dẫn tạm thời không cho công việc mới chạy trên máy đó.
+Máy tính Linux không biết được có ai đang dùng nó hay không.
+Một tác vụ bạn bắt đầu bằng **Bắt đầu ngay** vẫn bắt đầu.
+Cài đặt → **Thiết bị** trích dẫn chỉ dẫn trên hàng của từng máy tính, và **Hoạt động** của tác vụ cho biết nó đã theo chỉ dẫn nào.
+Khi một chỉ dẫn yêu cầu điều gì đó về các máy tính của bạn mà không gì có thể làm theo, chẳng hạn một máy nhận bao nhiêu tác vụ, thuyền phó của bạn sẽ cho bạn biết.
 
 Một máy tính cũng có thể chạy công việc dưới tên một người dùng khác trên máy tính nơi thuyền phó của bạn sống.
 Nhấn **+ Chạy dưới tên người dùng khác** để tạo lệnh của nó.

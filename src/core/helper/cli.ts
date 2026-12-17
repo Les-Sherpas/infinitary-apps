@@ -96,7 +96,7 @@ export type CliContext = Pick<
   HostCapabilities,
   "mediaProbe" | "typefaceProbe" | "resourceMemory" | "diskDiscovery" | "setAsideProcess"
 > &
-  Partial<Pick<HostCapabilities, "keychain" | "processesGone">> & {
+  Partial<Pick<HostCapabilities, "keychain" | "processesGone" | "someoneUsing">> & {
     /** The desktop notification that asks for the yes at this computer (docs/managed-policy.md, "A yes on this computer"). */
     notifications?: Pick<HostCapabilities["notifications"], "ask">;
     source?: import("../selfSource/resolve").SelfSourceReader;
@@ -763,6 +763,7 @@ async function runCommand(
         ...(context.mediaProbe ? { mediaProbe: context.mediaProbe } : {}),
         ...(context.typefaceProbe ? { typefaceProbe: context.typefaceProbe } : {}),
         ...(context.resourceMemory ? { resourceMemory: context.resourceMemory } : {}),
+        ...(context.someoneUsing ? { someoneUsing: context.someoneUsing } : {}),
         ...(context.browser
           ? { browser: { ...context.browser, ...browserLookup(place.packaged) } }
           : {}),

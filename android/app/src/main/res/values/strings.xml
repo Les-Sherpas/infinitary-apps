@@ -4458,8 +4458,13 @@
     <string name="phoneWorkspaceShow">Show</string>
     <string name="phoneWorkspaceTabs">Tabs</string>
     <string name="placeAs">as %1$s</string>
+    <string name="placeDirectedAwayWait">Waiting for %1$s to come back, as your standing direction says: “%2$s”. Existing work stays where it started.</string>
+    <string name="placeDirectedChose">Automatic chose %1$s, following your standing direction “%2$s”.</string>
+    <string name="placeDirectedHoldWait">Waiting until your standing direction lets %1$s take it: “%2$s”. Existing work stays where it started.</string>
+    <string name="placeDirectedRoomWait">Waiting for room on %1$s, as your standing direction says: “%2$s”. Existing work stays where it started.</string>
     <string name="placeHeldRoomWait">Waiting for room set aside for other tasks that are starting. Existing work stays where it started.</string>
     <string name="placeHere">here</string>
+    <string name="placeHoldWait">Waiting until your standing directions let %1$s take it. Existing work stays where it started.</string>
     <string name="placeModelWait">Waiting for a computer with a model that can take this task. Existing work stays where it started.</string>
     <string name="placeNamedModelWait">Waiting for a computer whose sign-ins serve %1$s, the model you asked for. Existing work stays where it started.</string>
     <string name="placeOn">on %1$s</string>
@@ -5804,6 +5809,9 @@
     <string name="settingsDevicesCopyCommandFailed">Could not copy the command. Select it and copy it yourself.</string>
     <string name="settingsDevicesCopyLastSwitch">%1$s would have nothing left to do, so it keeps its copy. Remove it instead.</string>
     <string name="settingsDevicesCopyLinkFailed">Could not copy the link. Select it and copy it yourself.</string>
+    <string name="settingsDevicesDirectedAvoid">Your direction keeps work off it: “%1$s”</string>
+    <string name="settingsDevicesDirectedNotNow">Your direction keeps new work off it for now: “%1$s”</string>
+    <string name="settingsDevicesDirectedUse">Your direction sends work here: “%1$s”</string>
     <string name="settingsDevicesDone">Done</string>
     <string name="settingsDevicesExpiredCommand">The command expired before any computer used it.</string>
     <string name="settingsDevicesExpiredComputerReady">Make a new one when the other computer is ready.</string>

@@ -137,6 +137,13 @@ const sampledResourceObservationSchema = z.object({
   disk: diskResourcesSchema.optional(),
   /** macOS system daemon only; absent elsewhere or when its reading is unavailable. */
   fseventsd: fseventsdReadingSchema.optional(),
+  /**
+   * Whether someone is using this computer now: its screen lit and unlocked,
+   * no screen saver, and touched within the last five minutes. Only a Mac or
+   * a Windows PC says it; absent on Linux, an isolated run and an older
+   * computer, where nobody can tell (`computer-directions-hours.md`).
+   */
+  someoneUsing: z.boolean().optional(),
 });
 export const resourceObservationSchema = z.discriminatedUnion("status", [
   sampledResourceObservationSchema,

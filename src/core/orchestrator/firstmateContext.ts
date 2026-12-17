@@ -175,6 +175,14 @@ const CARD_FILES_RULE =
   "A report handing files meant for the captain goes back to its crewmate to put on its card's files, which the captain saves on the computer in use; never start a task to copy them.";
 
 /**
+ * Served under the standing directions only while Automatic does not read
+ * hours (`readsHours`): then the first mate alone applies such a direction.
+ */
+const AUTOMATIC_READS_NO_HOURS =
+  // i18n-exempt: served to the first mate model, not shown to a person
+  "Automatic reads no hours in these directions now, so apply one about where or when work runs yourself: update_task runs_on for where, start_policy on-request for when.";
+
+/**
  * One open card under its task in the context block (WI-12): id, kind, who
  * emitted it, title, the first 200 characters of its visible text, and the
  * choices it offers - enough to revise it or tell it apart, never the whole body.
@@ -763,17 +771,20 @@ export class FirstmateContext {
         : undefined);
     const filterLine = this.projectFilterLine(filter);
     const captainAt = this.captainAtLine(captainPlace, this.now());
-    const directions = this.options.knowledge
-      ? renderDirections(
-          // The first mate reads every standing direction whoever's words
-          // the turn carries: reading one grants nothing.
-          this.options.knowledge.directions.standing({
-            kind: "firstmate",
-            origin: "agent",
-            canCreate: false,
-          }),
-        )
-      : undefined;
+    // The first mate reads every standing direction whoever's words the turn
+    // carries: reading one grants nothing.
+    const standing = this.options.knowledge?.directions.standing({
+      kind: "firstmate",
+      origin: "agent",
+      canCreate: false,
+    });
+    const readsNoHours =
+      standing !== undefined &&
+      standing.length > 0 &&
+      this.options.automaticReadsHours?.() === false;
+    const directions =
+      standing &&
+      [renderDirections(standing), ...(readsNoHours ? [AUTOMATIC_READS_NO_HOURS] : [])].join("\n");
     const surfaces = this.renderSurfaces();
     const integrations = this.options.integrations?.rosterLine();
     const captainResolutions = this.renderCaptainResolutions(Date.now());

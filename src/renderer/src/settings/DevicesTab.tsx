@@ -20,6 +20,7 @@ import { switches } from "@shared/firstMates";
 import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import { NEARBY_OFF, NEARBY_RENEW_MS, type NearbyMacsView } from "@shared/nearbyMacs";
+import type { ComputerDirected } from "@shared/placement";
 import {
   allowedRemoteKinds,
   type RemoteKind,
@@ -67,6 +68,7 @@ import {
   WaysSection,
 } from "./DevicesLinks";
 import { DeviceTopology } from "./DeviceTopology";
+import { DirectedLine } from "./DirectedLine";
 import { readTailnets } from "./deviceTailnet";
 import { FirstMatesSection } from "./FirstMatesSection";
 import { HomeMoveQuestion, useHomeMove } from "./HomeMove";
@@ -336,6 +338,11 @@ function HomeDevicesTab({
   /** The "could not reach" refusal in `problem`, with what it was about: that line goes when the computer answers again. */
   const [problemAbout, setProblemAbout] = useState<ReachRefusal | null>(null);
   const [now, setNow] = useState(() => Date.now());
+  const [directions, setDirections] = useState<ComputerDirected[]>([]);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: each tick reads again, so a line that held only for a quarter hour goes.
+  useEffect(() => {
+    void window.infinitary.devices.directions().then(setDirections, () => undefined);
+  }, [now]);
   const { panel, show, clear } = usePanel();
   // The joined note says "no sign-ins yet" until that Mac has one, even if the
   // sign-in event was missed while this tab was closed.
@@ -1112,6 +1119,7 @@ function HomeDevicesTab({
       selection={selected}
       onSelect={setSelected}
       devices={devices}
+      directions={directions}
       signIns={signIns}
       addresses={addresses}
       panel={shown}
@@ -1438,6 +1446,7 @@ export function DevicesTabView(
         <span className="fm-devices-text">
           <span className="fm-devices-name">{home}</span>
           <span className="fm-devices-detail">{thisFacts(fromAView, ownNames)}</span>
+          <DirectedLine directions={props.directions} computerId={null} />
         </span>
         {ownNames && (
           <RowMenu

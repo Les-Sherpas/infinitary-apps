@@ -1,7 +1,12 @@
 {
   "placeAs": "{user}(으)로",
+  "placeDirectedAwayWait": "지침에 따라 {computer}이(가) 돌아오기를 기다리는 중이에요: “{direction}”. 기존 작업은 시작한 곳에 그대로 있어요.",
+  "placeDirectedChose": "자동이 지침 “{direction}”에 따라 {computer}을(를) 골랐어요.",
+  "placeDirectedHoldWait": "지침이 {computer}에서 작업을 맡도록 허락할 때까지 기다리는 중이에요: “{direction}”. 기존 작업은 시작한 곳에 그대로 있어요.",
+  "placeDirectedRoomWait": "지침에 따라 {computer}에 여유가 생기기를 기다리는 중이에요: “{direction}”. 기존 작업은 시작한 곳에 그대로 있어요.",
   "placeHeldRoomWait": "시작 중인 다른 작업을 위해 확보된 여유를 기다리는 중이에요. 기존 작업은 시작한 곳에 그대로 있어요.",
   "placeHere": "여기에서",
+  "placeHoldWait": "지침이 {computer}에서 작업을 맡도록 허락할 때까지 기다리는 중이에요. 기존 작업은 시작한 곳에 그대로 있어요.",
   "placeModelWait": "이 작업을 맡을 수 있는 모델이 있는 컴퓨터를 기다리는 중이에요. 기존 작업은 시작한 곳에 그대로 있어요.",
   "placeNamedModelWait": "요청한 모델 {model}을(를) 로그인으로 쓸 수 있는 컴퓨터를 기다리는 중이에요. 기존 작업은 시작한 곳에 그대로 있어요.",
   "placeOn": "{computer}에서",

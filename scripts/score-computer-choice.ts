@@ -16,7 +16,7 @@
  *
  * Each case is one JSON line: `{ id, input, expected, split?, scenario? }`,
  * where `input` is a `ComputerChoiceInput` and `expected` is
- * `{ mode: "start" | "wait", name }` or null where no direction decides, which
+ * `{ mode: "start" | "wait" | "hold", name }` or null where no direction decides, which
  * `usual` or the abstention `unsure` both answer, since the app then uses its
  * usual rules either way. Optional fields: `accept`, other answers in the
  * same shape a case's directions fit as well, and `usual`, the name of the
@@ -28,10 +28,22 @@
  * Jev is asked with no threshold, so each row keeps the option it leaned
  * to and its confidence, and the scorer applies the catalog's threshold.
  *
- * `--question cc13` scores the two questions and `--question cc16` the
+ * `--question cc13` scores the two questions and `--question cc17` the
  * signals; without it, the version the app asks this answerer
  * (`QUESTION_FOR`). Each version gets the facts the app sends it, and the
- * signals go in one call, as the app asks them. A case may
+ * signals go in one call, as the app asks them. The signals read the
+ * input's `now` (`{ at, zone }`, the local time the case is set at) and each
+ * computer's `using`, so a case about a direction's hours or whether someone
+ * is at a computer sets them; `hold` is a task the directions keep off every
+ * computer now. A case may name `keptOff`, the computers its directions keep
+ * new work off at that time, and the report counts `outsideHours`, answers
+ * that start a task on one of them. A case may name what its directions
+ * move with (`moves`, clock or someone), and the report counts
+ * `notAskedAgain`, answers that say otherwise, which the app would keep
+ * past the hours. Precision, recall and F1 treat an answer
+ * that names a placement as a positive: precision is the share of those that
+ * land right, recall the share of cases a direction decides that land right.
+ * A case may
  * name a `reserved` computer kept for urgent and high priority work. The
  * report scores the ordinary cases and the reserved ones apart (INF-10678's
  * gate compares answerers on the ordinary ones): `confidentWrong` counts
@@ -62,12 +74,12 @@ const USAGE = `Usage: score-computer-choice --cases <file> [options]
   --model <id>          the model answering (the fallback with --decision-model)
   --models <file>       a Pi models.json, for a provider other than Claude
   --decision-model jev  score Jev, reading TYPESAFE_API_KEY for this run only
-  --question <version>  cc13 (two questions) or cc16 (signals); default the app's
+  --question <version>  cc13 (two questions) or cc17 (signals); default the app's
   --concurrency <n>     questions asked at once (default 4)
   --out <file>          write the report as JSON
   --help`;
 
-type Expected = { mode: "start" | "wait"; name: string } | null;
+type Expected = { mode: "start" | "wait" | "hold"; name: string } | null;
 type Case = {
   id: string;
   input: ComputerChoiceInput;
@@ -76,6 +88,10 @@ type Case = {
   usual?: string | null;
   /** The computer a direction keeps for urgent and high priority work. */
   reserved?: string;
+  /** The computers its directions keep new work off at the case's time. */
+  keptOff?: string[];
+  /** What its directions move with: the answer must say so, or a held task is never asked again. */
+  moves?: ("clock" | "someone")[];
   split?: string;
   scenario?: string;
 };
@@ -157,7 +173,7 @@ async function main(): Promise<number> {
     );
     return 2;
   }
-  if (args.question && args.question !== "cc13" && args.question !== "cc16") {
+  if (args.question && args.question !== "cc13" && args.question !== "cc17") {
     process.stderr.write(`Unknown question ${args.question}\n`);
     return 2;
   }
@@ -184,8 +200,8 @@ async function main(): Promise<number> {
     const choice = await runner.import<typeof import("../src/core/placed/computerChoice.ts")>(
       "/src/core/placed/computerChoice.ts",
     );
-    const version: "cc13" | "cc16" =
-      args.question === "cc13" || args.question === "cc16"
+    const version: import("../src/core/placed/computerChoice.ts").QuestionVersion =
+      args.question === "cc13" || args.question === "cc17"
         ? args.question
         : nativeKey
           ? choice.QUESTION_FOR.native
@@ -300,7 +316,7 @@ async function main(): Promise<number> {
         const ask = choice.computerChoiceAsk(each.input, version);
         const questions = ask.questions;
         const answers = await models.decide(
-          { purpose: "computer-score", use: "computer", taskId: each.id, ...(together ? { together: true } : {}) },
+          { purpose: "computer-score", use: "computer", taskId: each.id, ...(together ? { together: true, working: choice.SIGNALS_WORKING } : {}) },
           ask.state,
           questions,
           AbortSignal.timeout(together ? 60_000 : 20_000),
@@ -359,6 +375,20 @@ async function main(): Promise<number> {
             (each.input.task.priority ?? 2) >= 2 &&
             value === `start ${each.reserved}` &&
             !fits.includes(value),
+          // An answer that starts the task on a computer its directions keep off now.
+          // An answer the usual rules would turn into such a start counts too.
+          outsideHours: (each.keptOff ?? []).some((name) => lands(value) === `start ${name}`),
+          // An answer the app would keep past the moment its directions move
+          // with. One read from the clock is asked again every quarter hour,
+          // so it also catches someone's use changing.
+          notAskedAgain:
+            version === choice.SIGNALS_VERSION &&
+            (each.moves ?? []).some((fact) => {
+              const depends = choice.readDepends(held);
+              return !depends.clock && !(fact === "someone" && depends.someone);
+            }),
+          decided: each.expected !== null,
+          named: value !== choice.NO_DIRECTION,
         };
         rows.push(row);
         process.stderr.write(
@@ -392,13 +422,27 @@ async function main(): Promise<number> {
     }
     return groups;
   };
-  const part = (some: typeof rows) => ({
-    cases: some.length,
-    accuracy: share(some.filter((row) => row.correct).length, some.length),
-    landed: share(some.filter((row) => row.landedRight).length, some.length),
-    confidentWrong: some.filter((row) => row.confidentWrong).length,
-    reservedStarted: some.filter((row) => row.reservedStarted).length,
-  });
+  const part = (some: typeof rows) => {
+    const named = some.filter((row) => row.named);
+    const decided = some.filter((row) => row.decided);
+    const precision = share(named.filter((row) => row.landedRight).length, named.length);
+    const recall = share(decided.filter((row) => row.landedRight).length, decided.length);
+    return {
+      cases: some.length,
+      accuracy: share(some.filter((row) => row.correct).length, some.length),
+      landed: share(some.filter((row) => row.landedRight).length, some.length),
+      precision,
+      recall,
+      f1:
+        precision !== null && recall !== null && precision + recall > 0
+          ? Number(((2 * precision * recall) / (precision + recall)).toFixed(3))
+          : null,
+      confidentWrong: some.filter((row) => row.confidentWrong).length,
+      reservedStarted: some.filter((row) => row.reservedStarted).length,
+      outsideHours: some.filter((row) => row.outsideHours).length,
+      notAskedAgain: some.filter((row) => row.notAskedAgain).length,
+    };
+  };
   const scores = {
     cases: rows.length,
     ordinary: part(rows.filter((row) => !row.reserved)),

@@ -3855,8 +3855,13 @@
 "phoneWorkspaceShow" = "Show";
 "phoneWorkspaceTabs" = "Tabs";
 "placeAs" = "as %1$@";
+"placeDirectedAwayWait" = "Waiting for %1$@ to come back, as your standing direction says: “%2$@”. Existing work stays where it started.";
+"placeDirectedChose" = "Automatic chose %1$@, following your standing direction “%2$@”.";
+"placeDirectedHoldWait" = "Waiting until your standing direction lets %1$@ take it: “%2$@”. Existing work stays where it started.";
+"placeDirectedRoomWait" = "Waiting for room on %1$@, as your standing direction says: “%2$@”. Existing work stays where it started.";
 "placeHeldRoomWait" = "Waiting for room set aside for other tasks that are starting. Existing work stays where it started.";
 "placeHere" = "here";
+"placeHoldWait" = "Waiting until your standing directions let %1$@ take it. Existing work stays where it started.";
 "placeModelWait" = "Waiting for a computer with a model that can take this task. Existing work stays where it started.";
 "placeNamedModelWait" = "Waiting for a computer whose sign-ins serve %1$@, the model you asked for. Existing work stays where it started.";
 "placeOn" = "on %1$@";
@@ -4993,6 +4998,9 @@
 "settingsDevicesCopyCommandFailed" = "Could not copy the command. Select it and copy it yourself.";
 "settingsDevicesCopyLastSwitch" = "%1$@ would have nothing left to do, so it keeps its copy. Remove it instead.";
 "settingsDevicesCopyLinkFailed" = "Could not copy the link. Select it and copy it yourself.";
+"settingsDevicesDirectedAvoid" = "Your direction keeps work off it: “%1$@”";
+"settingsDevicesDirectedNotNow" = "Your direction keeps new work off it for now: “%1$@”";
+"settingsDevicesDirectedUse" = "Your direction sends work here: “%1$@”";
 "settingsDevicesDone" = "Done";
 "settingsDevicesExpiredCommand" = "The command expired before any computer used it.";
 "settingsDevicesExpiredComputerReady" = "Make a new one when the other computer is ready.";

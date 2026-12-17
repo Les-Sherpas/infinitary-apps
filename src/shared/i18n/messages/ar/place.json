@@ -1,7 +1,12 @@
 {
   "placeAs": "باسم {user}",
+  "placeDirectedAwayWait": "في انتظار عودة {computer} كما يقول توجيهك الدائم: «{direction}». يبقى العمل الحالي حيث بدأ.",
+  "placeDirectedChose": "اختار التلقائي {computer} اتباعًا لتوجيهك الدائم: «{direction}».",
+  "placeDirectedHoldWait": "في الانتظار حتى يسمح توجيهك الدائم لـ {computer} بتولّيها: «{direction}». يبقى العمل الحالي حيث بدأ.",
+  "placeDirectedRoomWait": "في انتظار سعة على {computer} كما يقول توجيهك الدائم: «{direction}». يبقى العمل الحالي حيث بدأ.",
   "placeHeldRoomWait": "في انتظار سعة محجوزة لمهام أخرى تبدأ الآن. يبقى العمل الحالي حيث بدأ.",
   "placeHere": "هنا",
+  "placeHoldWait": "في الانتظار حتى تسمح توجيهاتك الدائمة لـ {computer} بتولّيها. يبقى العمل الحالي حيث بدأ.",
   "placeModelWait": "في انتظار حاسوب فيه نموذج يستطيع تولّي هذه المهمة. يبقى العمل الحالي حيث بدأ.",
   "placeNamedModelWait": "في انتظار حاسوب تتيح عمليات تسجيل الدخول فيه {model}، النموذج الذي طلبته. يبقى العمل الحالي حيث بدأ.",
   "placeOn": "على {computer}",

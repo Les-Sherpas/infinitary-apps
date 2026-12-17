@@ -6,12 +6,14 @@ import { type ComputerReach, type DeviceView, deviceLabel, deviceTakesWork } fro
 import { forgeOf, forgePlace, type KnownForgeHost } from "@shared/forge";
 import { namesOffering, offeringKey } from "@shared/modelSlots";
 import {
+  directionQuote,
   PLACEMENT_FACT_MAX_AGE_MS,
   PLACEMENT_FACTS_ORDER,
   PLACEMENT_FACTS_SINCE,
   type PlacementFacts,
   type PlacementSnapshot,
   type PlacementWait,
+  placementDirectedHoldWait,
   placementFactsAnswerSchema,
   placementNamedModelWait,
   placementPickedWait,
@@ -20,7 +22,7 @@ import {
   publishedSystems,
 } from "@shared/placement";
 import type { RepoView } from "@shared/repos";
-import { RESOURCE_READ_TIMEOUT_MS } from "@shared/resources";
+import { type ComputerResourceReading, RESOURCE_READ_TIMEOUT_MS } from "@shared/resources";
 import type { WorkShape } from "@shared/routingPolicy";
 import type { ComputerForges, ComputerSignIns } from "@shared/signIns";
 import { type AccountSelectors, choiceThere } from "../computers/accountChoice";
@@ -43,7 +45,13 @@ import {
 import type { RouteResult, Router } from "../routing/router";
 import type { TaskRecord } from "../storage/taskRecords";
 import type { TaskService } from "../tasks/taskService";
-import type { ComputerChoiceComputer, ComputerPick } from "./computerChoice";
+import {
+  type ComputerAnswer,
+  type ComputerAnswerDepends,
+  type ComputerChoiceComputer,
+  type ComputerPick,
+  quarterHourOf,
+} from "./computerChoice";
 import type { ComputerResourceFeed } from "./computerResourceFeed";
 import { withoutSignIn } from "./placedCopies";
 import { readPlacementFacts } from "./placementFacts";
@@ -115,11 +123,23 @@ export class AutomaticPlacement {
   /**
    * The decision model's answer for each task waiting to start, with what it
    * was asked about: the computers in reach, the task's priority and the
-   * directions that apply (`computerAskKey`). Asked again only when one of
-   * those changes. Undefined is unsure or no answer. A signals answer is
-   * read again against each computer's room on every pass (`reread`).
+   * directions that apply (`computerAskKey`), and, only for an answer that
+   * depends on them, the local quarter hour and who was using each computer.
+   * Asked again only when one of those changes. Undefined is unsure or no
+   * answer. A signals answer is read again against each computer's room on
+   * every pass (`reread`).
    */
-  private readonly picks = new Map<string, { asked: string; pick: ComputerPick | undefined }>();
+  private readonly picks = new Map<
+    string,
+    {
+      asked: string;
+      pick: ComputerPick | undefined;
+      depends: ComputerAnswerDepends;
+      direction?: string;
+      quarter: number;
+      using: string;
+    }
+  >();
   /**
    * The computers whose person said Not now to a task's start
    * (docs/managed-policy.md, "A yes on this computer"), by task: Automatic
@@ -153,6 +173,8 @@ export class AutomaticPlacement {
       selectors: () => Pick<AccountSelectors, "over">;
       /** The resource receiver's clock: a witness is compared with when its samples began. */
       now?: () => number;
+      /** The wall clock a kept answer's quarter hour is read from; absent, `Date.now`. */
+      clock?: () => number;
       /** Evidence that the conversation is running, including one reconciled after restart. */
       running: (task: TaskRecord) => boolean;
       localFacts?: typeof readPlacementFacts;
@@ -179,12 +201,14 @@ export class AutomaticPlacement {
         allowed(): boolean;
         /** What the answer depends on besides reach (`computerAskKey`); absent, reach alone. */
         askKey?(record: TaskRecord, repo: RepoView): string;
+        /** Whether a task only one computer can run is asked too; absent, never. */
+        alone?(repo: RepoView): boolean;
         pick(
           record: TaskRecord,
           repo: RepoView,
           shape: WorkShape,
           computers: ComputerChoiceComputer[],
-        ): Promise<ComputerPick | undefined>;
+        ): Promise<ComputerAnswer>;
       };
     },
   ) {
@@ -240,7 +264,16 @@ export class AutomaticPlacement {
     repo: RepoView,
     prompt: string,
     shape: WorkShape,
-    options: { ignoreAsk?: boolean; images?: boolean } = {},
+    options: {
+      ignoreAsk?: boolean;
+      images?: boolean;
+      /**
+       * The captain started it with Start now: it starts as it did before
+       * directions could keep a task off every computer, never held for
+       * their hours, and an only computer is not asked about.
+       */
+      captainStart?: boolean;
+    } = {},
   ): Promise<AutomaticChoice | AutomaticWait | undefined> {
     const needs = options.images ? { images: true } : {};
     const existing = this.options.tasks.get(record.id)?.placement;
@@ -393,6 +426,17 @@ export class AutomaticPlacement {
       .join("\n")
       .concat(`\n#${allowed ? (this.options.chooser?.askKey?.(record, repo) ?? "") : ""}`);
     const saved = this.picks.get(record.id);
+    const quarter = quarterHourOf(this.options.clock?.() ?? Date.now());
+    // An answer that depends on the clock is asked again once its quarter
+    // hour ends, and one that depends on who uses a computer once that
+    // changed and its quarter hour ended: at most once a quarter hour.
+    const current =
+      saved !== undefined &&
+      saved.asked === asked &&
+      (saved.quarter === quarter ||
+        (!saved.depends.clock &&
+          (!saved.depends.someone || saved.using === this.usingNow(computers))));
+    const reading = { captainStart: options.captainStart === true };
     let ask: ComputerChoiceComputer[] | undefined;
     const result = await this.options.router.inOrder(async () => {
       const routingOptions = await Promise.all(
@@ -448,15 +492,20 @@ export class AutomaticPlacement {
       });
       // With the use off, no kept answer counts: today's rules choose alone.
       const kept = saved?.asked === asked && allowed ? saved.pick : undefined;
-      const pick = kept?.reread
-        ? kept.reread(this.choices(record, requirements, computers, candidates))
+      const keptPick = kept?.reread
+        ? kept.reread(this.choices(record, requirements, computers, candidates), reading)
         : kept;
+      // A captain's Start now is never held for the directions' hours.
+      const pick = keptPick?.mode === "hold" && reading.captainStart ? undefined : keptPick;
       // Ask once per task, and again only when what it was asked about
-      // changed, while two or more computers can run it. A committed task is
-      // never asked about.
-      if (!existing && saved?.asked !== asked && allowed) {
+      // changed, or its quarter hour or who uses a computer for an answer
+      // that depends on them, while two or more computers can run it; one
+      // computer too while a direction applies, unless the captain started
+      // it. A committed task is never asked about.
+      if (!existing && !current && allowed) {
         const choices = this.choices(record, requirements, computers, candidates);
-        if (choices.length >= 2) {
+        const alone = !reading.captainStart && (this.options.chooser?.alone?.(repo) ?? false);
+        if (choices.length >= (alone ? 1 : 2)) {
           ask = choices;
           return undefined;
         }
@@ -522,8 +571,12 @@ export class AutomaticPlacement {
         if (!chosen && decision.picked === "wait" && pick) {
           const away =
             !this.options.work.inReach(pick.computerId ?? "") && pick.computerId !== null;
+          const direction = saved?.direction;
           wait = {
-            wait: placementPickedWait(nameOf(pick.computerId), away),
+            wait:
+              pick.mode === "hold"
+                ? placementDirectedHoldWait(nameOf(pick.computerId), direction)
+                : placementPickedWait(nameOf(pick.computerId), away, direction),
             ...(leftOut.length ? { leftOut } : {}),
           };
           return undefined;
@@ -607,7 +660,12 @@ export class AutomaticPlacement {
               }
             : {}),
           ...(decision.picked === "start" && pick
-            ? { picked: { ...(pick.source ? { source: pick.source } : {}) } }
+            ? {
+                picked: {
+                  ...(pick.source ? { source: pick.source } : {}),
+                  ...(saved?.direction ? { direction: directionQuote(saved.direction) } : {}),
+                },
+              }
             : {}),
           demand: requirements.demand,
           model,
@@ -675,12 +733,28 @@ export class AutomaticPlacement {
     if (ask && this.options.chooser) {
       // Asked outside the routing order, so a slow answer holds no other start.
       const answer = await this.options.chooser.pick(record, repo, shape, ask);
-      this.picks.set(record.id, { asked, pick: answer });
+      this.picks.set(record.id, {
+        asked,
+        pick: answer.pick,
+        depends: answer.depends,
+        ...(answer.direction ? { direction: answer.direction } : {}),
+        quarter,
+        using: this.usingNow(computers),
+      });
       // The readings are read again: a pick is checked against fresh facts.
       return this.choose(record, repo, prompt, shape, options);
     }
     if (result && "computerId" in result) this.picks.delete(record.id);
     return result;
+  }
+
+  /** Whether someone uses each computer now, by its fresh reading, as one comparable text. */
+  private usingNow(computers: readonly { computerId: string | null }[]): string {
+    const live = this.options.resources.snapshot().computers;
+    return computers
+      .map(({ computerId }) => `${computerId ?? ""}=${usingOf(live, computerId) ?? "?"}`)
+      .sort()
+      .join(",");
   }
 
   /**
@@ -711,6 +785,10 @@ export class AutomaticPlacement {
     });
     const current = this.options.tasks.get(record.id);
     const continued = current ? this.continuedOn(current) : undefined;
+    const live = this.options.resources.snapshot().computers;
+    const using = new Map(
+      computers.map(({ computerId }) => [computerId, usingOf(live, computerId)]),
+    );
     return decision.candidates.flatMap((row, index): ComputerChoiceComputer[] => {
       const computer = computers[index];
       if (!computer) return [];
@@ -720,6 +798,9 @@ export class AutomaticPlacement {
           row.computerId === null ? (this.options.homeName?.() ?? computer.name) : computer.name,
         here: row.computerId === null,
         continued: continued !== undefined && continued.computerId === row.computerId,
+        ...(using.get(row.computerId) !== undefined
+          ? { using: using.get(row.computerId) as boolean }
+          : {}),
       };
       if (pickable(row)) {
         const busy = row.rejections.some((each) => each === "cpu-busy" || each === "memory-busy");
@@ -983,4 +1064,13 @@ export class AutomaticPlacement {
   private now(): number {
     return this.options.now?.() ?? performance.now();
   }
+}
+
+/** Whether someone uses a computer now, by its fresh reading; undefined where it cannot tell. */
+function usingOf(
+  live: readonly { computerId: string | null; reading: ComputerResourceReading }[],
+  computerId: string | null,
+): boolean | undefined {
+  const reading = live.find((row) => row.computerId === computerId)?.reading;
+  return reading?.status === "fresh" ? reading.observation.someoneUsing : undefined;
 }

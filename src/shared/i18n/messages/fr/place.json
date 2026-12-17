@@ -1,7 +1,12 @@
 {
   "placeAs": "sous l’utilisateur {user}",
+  "placeDirectedAwayWait": "En attente du retour de {computer}, comme le dit votre consigne permanente : « {direction} ». Le travail existant reste là où il a commencé.",
+  "placeDirectedChose": "Automatique a choisi {computer}, selon votre consigne permanente « {direction} ».",
+  "placeDirectedHoldWait": "En attente que votre consigne permanente laisse {computer} la prendre : « {direction} ». Le travail existant reste là où il a commencé.",
+  "placeDirectedRoomWait": "En attente de place sur {computer}, comme le dit votre consigne permanente : « {direction} ». Le travail existant reste là où il a commencé.",
   "placeHeldRoomWait": "En attente de place réservée à d’autres tâches qui démarrent. Le travail existant reste là où il a commencé.",
   "placeHere": "ici",
+  "placeHoldWait": "En attente que vos consignes permanentes laissent {computer} la prendre. Le travail existant reste là où il a commencé.",
   "placeModelWait": "En attente d’un ordinateur avec un modèle capable de prendre cette tâche. Le travail existant reste là où il a commencé.",
   "placeNamedModelWait": "En attente d’un ordinateur dont les connexions donnent accès à {model}, le modèle que vous avez demandé. Le travail existant reste là où il a commencé.",
   "placeOn": "sur {computer}",

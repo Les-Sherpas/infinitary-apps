@@ -1,7 +1,12 @@
 {
   "placeAs": "como {user}",
+  "placeDirectedAwayWait": "Aguardando {computer} voltar, como diz sua diretriz permanente: “{direction}”. O trabalho existente fica onde começou.",
+  "placeDirectedChose": "O Automático escolheu {computer}, seguindo sua diretriz permanente “{direction}”.",
+  "placeDirectedHoldWait": "Aguardando sua diretriz permanente deixar {computer} assumir: “{direction}”. O trabalho existente fica onde começou.",
+  "placeDirectedRoomWait": "Aguardando espaço em {computer}, como diz sua diretriz permanente: “{direction}”. O trabalho existente fica onde começou.",
   "placeHeldRoomWait": "Aguardando espaço reservado para outras tarefas que estão começando. O trabalho existente fica onde começou.",
   "placeHere": "aqui",
+  "placeHoldWait": "Aguardando suas diretrizes permanentes deixarem {computer} assumir. O trabalho existente fica onde começou.",
   "placeModelWait": "Aguardando um computador com um modelo que possa assumir esta tarefa. O trabalho existente fica onde começou.",
   "placeNamedModelWait": "Aguardando um computador cujos logins ofereçam {model}, o modelo que você pediu. O trabalho existente fica onde começou.",
   "placeOn": "em {computer}",

@@ -1,3 +1,4 @@
+import type { ComputerDirected } from "@shared/placement";
 import type { ComputerSignIns } from "@shared/signIns";
 import type { HomeDevices } from "../devices/homeDevices";
 import type { ForgeSignIns } from "../forge/signIns";
@@ -52,8 +53,9 @@ export function startHomeAutomaticPlacement({
   homeName: () => string;
   decisions: Parameters<typeof computerChooser>[0];
   knowledge: Pick<ReturnType<typeof startHomeKnowledge>, "directions">;
-}): AutomaticPlacement {
-  return new AutomaticPlacement({
+}): { placement: AutomaticPlacement; directed: () => ComputerDirected[] } {
+  const chooser = computerChooser(decisions, knowledge.directions);
+  const placement = new AutomaticPlacement({
     takesNoWorkUntilUpdated: homeDevices.takesNoWorkUntilUpdated,
     reachOf: homeDevices.reachOf,
     updatingOf: homeDevices.updatingOf,
@@ -73,6 +75,7 @@ export function startHomeAutomaticPlacement({
     forgeSignIns: () => forgeSignIns.view().signIns,
     knownForgeHosts: () => forgeSignIns.knownHosts(),
     homeName,
-    chooser: computerChooser(decisions, knowledge.directions),
+    chooser,
   });
+  return { placement, directed: chooser.directed };
 }

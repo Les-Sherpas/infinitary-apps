@@ -6,10 +6,13 @@ import type {
   DecisionState,
 } from "@shared/decisions";
 import type { DecisionUseId } from "@shared/decisionUses";
+import { servedDateTime } from "@shared/i18n/format";
+import { type ComputerDirected, directionQuote } from "@shared/placement";
 import type { RepoView } from "@shared/repos";
 import type { Deliverable, WorkShape } from "@shared/routingPolicy";
 import type { StandingDirections } from "../knowledge/directions";
 import { deliverableFor } from "../orchestrator/intentBrief";
+import { formatServedLocalTime, localTimeZoneName, timeZoneFact } from "../prompts/timeZone";
 import type { TaskRecord } from "../storage/taskRecords";
 
 /**
@@ -50,6 +53,12 @@ export type ComputerChoiceComputer = {
   bestModel?: boolean;
   /** The plan or task this one continues ran here. */
   continued: boolean;
+  /**
+   * Whether someone is using it now, as its own reading says (a Mac or a
+   * Windows PC); absent where it cannot tell, such as on Linux or an older
+   * computer.
+   */
+  using?: boolean;
 };
 
 export type ComputerChoiceTask = {
@@ -68,11 +77,20 @@ export type ComputerChoiceInput = {
   /** The standing directions that apply to the task's project, everywhere ones included, each whole. */
   directions: readonly string[];
   computers: readonly ComputerChoiceComputer[];
+  /** The wall clock and the person's time zone the signals read; absent, no time is sent. */
+  now?: { at: number; zone: string };
 };
+
+/** What the directions said of one computer, as the Devices row quotes it. */
+export type DirectedSays = ComputerDirected["says"];
 
 export type ComputerPick = {
   computerId: string | null;
-  mode: "start" | "wait";
+  /**
+   * `start` starts there, `wait` waits for room there, and `hold` waits
+   * whatever its room: the directions keep the task off every computer now.
+   */
+  mode: "start" | "wait" | "hold";
   /** Who answered, for the record. */
   source?: string;
   /**
@@ -81,7 +99,23 @@ export type ComputerPick = {
    * frees up or fills without asking the model again; a change in which
    * computers are in reach asks again.
    */
-  reread?: (computers: readonly ComputerChoiceComputer[]) => ComputerPick | undefined;
+  reread?: (
+    computers: readonly ComputerChoiceComputer[],
+    reading?: PickReading,
+  ) => ComputerPick | undefined;
+};
+
+/**
+ * One asking's whole answer: the pick, or undefined where the usual rules
+ * choose; what it depends on, so a kept answer is asked again as the clock
+ * or presence moves; and the direction that decided, whole.
+ */
+export type ComputerAnswer = {
+  pick: ComputerPick | undefined;
+  depends: ComputerAnswerDepends;
+  direction?: string;
+  /** What the directions said of each computer, for its Devices row. */
+  directed?: { computerId: string | null; says: DirectedSays }[];
 };
 
 /**
@@ -228,29 +262,59 @@ export function computerChoiceQuestions(
 
 /**
  * Which question version each answerer gets, from the scored gate (INF-10678,
- * docs/decision-models.md, "Scoring it"): an answerer gets `cc16` only when,
- * on the held-out cases, it lands at least as many tasks right as `cc13` with
- * no more confident wrong picks, and keeps normal work off a reserved
- * computer. Claude Haiku 5.5 passed with the questions asked in one call;
- * Jev did not, so native answerers keep `cc13`.
+ * docs/decision-models.md, "Scoring it"): an answerer gets the signals only
+ * when, on the held-out cases, it lands at least as many tasks right as
+ * `cc13` with no more confident wrong picks, keeps normal work off a reserved
+ * computer, and lands at least 95% of the hour and presence cases right with
+ * no task started outside its hours. Claude Haiku 5.5 passes only with the
+ * questions asked in one call after working out the hours in lines of its
+ * own (`SIGNALS_WORKING`). Jev does not pass, so native answerers keep
+ * `cc13`, which reads no time.
  */
 export const QUESTION_FOR: {
   chat: QuestionVersion;
   native: QuestionVersion;
-} = { chat: "cc16", native: "cc13" };
-
-export const SIGNALS_VERSION = "cc16";
-
-const CAN = { yes: "yes", no: "no" } as const;
-const DIRECTS = { use: "use", avoid: "avoid", none: "none" } as const;
+} = { chat: "cc17", native: "cc13" };
 
 /**
- * `cc16`: two questions per computer - can it run this task, from the task's
- * own words, and what do the standing directions say about running it there -
- * which the host combines with each computer's room.
+ * `cc17` (INF-14670's part directions-hours): the `cc16` signals read the
+ * local time and whether someone is using each computer, answer not now for
+ * a computer a direction allows only at other hours or while nobody uses it,
+ * name the direction that decided, and say whether the answer depends on the
+ * clock or on someone using a computer.
+ */
+export const SIGNALS_VERSION = "cc17";
+
+/**
+ * What the signals work out before answering: a chat model answering in one
+ * word each misreads ranges past midnight and weekdays too often, and
+ * starting work outside a direction's hours is the costly miss.
+ */
+// i18n-exempt: served only to the decision model, never shown to a person
+export const SIGNALS_WORKING =
+  "name each standing direction that says which computer runs work or when, say whether local_clock falls inside the hours and days it gives and whether each computer it names is in use, and what that means for each computer now.";
+
+const CAN = { yes: "yes", only: "only", no: "no" } as const;
+const DIRECTS = { use: "use", avoid: "avoid", notNow: "notnow", none: "none" } as const;
+/** What a signals answer depends on besides the task and the directions. */
+const DEPENDS = { clock: "clock", someone: "someone", both: "both", neither: "neither" } as const;
+
+/** The option naming the `index`th direction sent: `directiona`, `directionb` and on. */
+function directionOption(index: number): string {
+  return `direction${letters(index)}`;
+}
+
+/**
+ * The signals: two questions per computer - can it run this task, from the
+ * task's own words, and what do the standing directions say about running
+ * it there now - which the host combines with each computer's room, then
+ * which direction decided and whether the answers depend on the time or on
+ * someone using a computer. `directions` is how many directions the facts
+ * list, each named by its option.
  */
 export function signalQuestions(
   computers: readonly ComputerChoiceComputer[],
+  directions = 0,
 ): Record<string, DecisionQuestion> {
   const names = shortNames(computers);
   const out: Record<string, DecisionQuestion> = {};
@@ -265,11 +329,14 @@ export function signalQuestions(
         "An app runs a person's AI tasks on one of their computers. A new task is about to start.",
         `Answer whether ${name} is capable of running this task, from the task's own words alone.`,
         "Decide whether the task can run there by looking at whether the task requires a specific OS, architecture, or capability, and whether the task requires files or secrets or direct interactions from the user on a certain computer.",
-        "Answer no too when its words say to run it on a different computer.",
-        "Standing directions, and whether a computer is busy or out of reach, do not matter here.",
+        "Most tasks can run on any of the person's computers: answer yes unless the task's own words rule this one out.",
+        `Answer only when the task's own words need ${name} itself: they say to run it on ${name}, or work with files, settings, logs or programs on it. Being the only computer listed is no reason to answer only.`,
+        "Answer no only when its words say to run it on a different computer, or need a system or capability this one lacks.",
+        "Standing directions, the time, and whether a computer is busy, in use or out of reach do not matter here.",
       ].join("\n"),
       criteria: {
         [CAN.yes]: `${name} is capable of running this task.`,
+        [CAN.only]: `The task's own words need ${name} itself, so it must run there.`,
         [CAN.no]: `${name} is not capable of running this task.`,
         [UNSURE]: "From available information it's unclear whether the computer can run this task.",
       },
@@ -281,35 +348,91 @@ export function signalQuestions(
       version: SIGNALS_VERSION,
       instructions: [
         "An app runs a person's AI tasks on one of their computers. A new task is about to start.",
-        `Answer what the standing directions say about running this task on ${name}.`,
-        "Find the directions that say which computer runs work, and the sentences in them that cover this task. Read task_delivers and task_title to see how they match.",
-        "A computer the directions allow only when another computer is busy or cannot run the task counts as none, not avoid.",
-        "Directions about anything other than which computer runs work do not decide this.",
+        `Answer what the standing directions say about running this task on ${name} now.`,
+        "Find the directions that say which computer runs work, or when, and the sentences in them that cover this task. Read task_delivers and task_title to see how they match, and project: a direction about another project's work does not cover this task.",
+        "Read local_time and local_clock, the weekday and the 24-hour time, and each computer's line, which says whether someone is using it now. Work out whether local_clock falls inside the hours and days each direction gives: a range such as 9 PM to 7 AM runs past midnight, so 23:30 and 03:00 fall inside it and 14:00 does not.",
+        `When a direction keeps work off ${name} at some hours or days, or while someone uses it, answer notnow when local_time or the line falls there, even where the direction also lets ${name} help when another computer is busy; outside those times answer as the rest of the direction says.`,
+        `Answer avoid only when the directions keep this task off ${name} at every time.`,
+        "A computer the directions allow, at this time, only when another computer is busy or cannot run the task counts as none.",
+        "Directions about anything other than which computer runs work, or when, do not decide this.",
       ].join("\n"),
       criteria: {
         [DIRECTS.use]: `Standing directions suggest this task should be sent to ${name}.`,
-        [DIRECTS.avoid]: `Standing directions suggest we should not use ${name} for this task.`,
+        [DIRECTS.avoid]: `Standing directions keep this task off ${name} at every time.`,
+        [DIRECTS.notNow]: `Standing directions keep this task off ${name} now, but allow it at other hours or days, or while nobody is using it.`,
         [DIRECTS.none]: `Standing directions do not specify whether this task should run on ${name} or not, or allow ${name} only when another computer is busy or cannot run it.`,
         [UNSURE]: "The facts given do not make the answer clear.",
       },
       abstain: UNSURE,
     };
   });
+  // i18n-exempt: served only to the decision model, never shown to a person
+  out.because = {
+    type: "choice",
+    version: SIGNALS_VERSION,
+    instructions: [
+      "An app runs a person's AI tasks on one of their computers. A new task is about to start.",
+      "Name the one standing direction that most decides which computer this task may run on now, or when. Each direction in standing_directions starts with its name.",
+      "Answer none when no direction says which computer runs this kind of work, or when.",
+    ].join("\n"),
+    criteria: {
+      ...Object.fromEntries(
+        Array.from({ length: directions }, (_, index) => [
+          directionOption(index),
+          `The direction named ${directionOption(index)} decides it.`,
+        ]),
+      ),
+      none: "No direction says which computer runs this kind of work, or when.",
+      [UNSURE]: "The facts given do not make the answer clear.",
+    },
+    abstain: UNSURE,
+  };
+  // i18n-exempt: served only to the decision model, never shown to a person
+  out.when = {
+    type: "choice",
+    version: SIGNALS_VERSION,
+    instructions: [
+      "An app runs a person's AI tasks on one of their computers. A new task is about to start, or waits to start.",
+      "Answer whether what the standing directions say about where this task may run would change with the time of day or the day of the week, with whether someone is using a computer, with both, or with neither.",
+    ].join("\n"),
+    criteria: {
+      [DEPENDS.clock]:
+        "A direction that covers this task names hours, days or a time of day, and nothing about someone using a computer.",
+      [DEPENDS.someone]:
+        "A direction that covers this task depends on whether someone is using a computer, and none names hours or days.",
+      [DEPENDS.both]: "Directions that cover this task depend on both.",
+      [DEPENDS.neither]:
+        "No direction that covers this task depends on the time or on someone using a computer.",
+      [UNSURE]: "The facts given do not make the answer clear.",
+    },
+    abstain: UNSURE,
+  };
   return out;
 }
 
+/** Whether a signals answer is asked again as the clock moves or as presence changes. */
+export type ComputerAnswerDepends = { clock: boolean; someone: boolean };
+
+/** Reading a pick again: a captain's Start now treats not now as avoid, as before hours existed. */
+export type PickReading = { captainStart?: boolean };
+
 /**
- * The pick from the three signals. A computer answered no to "can it run
- * this task" is out, and so is one answered avoid, each unless none would be
- * left. Among the rest, each set keeps to computers serving the best model
- * when any does: a computer answered use with room starts the task (the one
- * the task continues, else the most room); else another with room; else the
- * task waits for a use computer, else for one of the rest. With no computer out and none answered use, the usual
- * rules choose.
+ * The pick from the signals. A computer the task's own words need (`only`)
+ * takes it whatever the directions say. Otherwise a computer answered no to
+ * "can it run this task" is out, unless none would be left; among the rest,
+ * one answered avoid or not now is out. When that leaves none, the task
+ * waits for a not now computer (a hold, whatever its room), unless the
+ * captain started it, and otherwise the avoided ones come back. Among those
+ * left, each set keeps to computers serving the best model when any does: a
+ * computer answered use with room starts the task (the one the task
+ * continues, else the most room); else another with room; else the task
+ * waits for a use computer, else for one of the rest. With no computer out
+ * and none answered use, the usual rules choose.
  */
 export function readSignalPick(
   computers: readonly ComputerChoiceComputer[],
   answers: Record<string, DecisionAnswer | undefined>,
+  reading: PickReading = {},
 ): ComputerPick | undefined {
   const names = shortNames(computers);
   const value = (key: string) => {
@@ -321,22 +444,29 @@ export function readSignalPick(
     can: value(`can${names[index] as string}`),
     says: value(`dir${names[index] as string}`),
   }));
-  const capable = rows.filter((row) => row.can !== CAN.no);
-  const able = capable.length ? capable : rows;
-  const allowed = able.filter((row) => row.says !== DIRECTS.avoid);
-  const pool = allowed.length ? allowed : able;
-  if (pool.length === rows.length && !pool.some((row) => row.says === DIRECTS.use))
-    return undefined;
   const source = Object.values(answers).find((answer) => answer?.source)?.source;
-  const at = (computer: ComputerChoiceComputer, mode: "start" | "wait"): ComputerPick => ({
+  const at = (computer: ComputerChoiceComputer, mode: ComputerPick["mode"]): ComputerPick => ({
     computerId: computer.computerId,
     mode,
     ...(source ? { source } : {}),
   });
-  const best = (list: typeof pool) => {
+  const best = (list: typeof rows) => {
     const models = list.filter((row) => row.computer.bestModel !== false);
     return models.length ? models : list;
   };
+  const needed = rows.filter((row) => row.can === CAN.only);
+  const capable = rows.filter((row) => row.can !== CAN.no);
+  const able = capable.length ? capable : rows;
+  const allowed = able.filter((row) => row.says !== DIRECTS.avoid && row.says !== DIRECTS.notNow);
+  const later = able.filter((row) => row.says === DIRECTS.notNow);
+  if (!needed.length && !allowed.length && later.length && !reading.captainStart) {
+    const waitFor =
+      best(later.filter((row) => row.computer.status !== "away"))[0] ?? best(later)[0];
+    return waitFor ? at(waitFor.computer, "hold") : undefined;
+  }
+  const pool = needed.length ? needed : allowed.length ? allowed : able;
+  if (pool.length === rows.length && !pool.some((row) => row.says === DIRECTS.use))
+    return undefined;
   const withRoom = (list: typeof pool) => list.filter((row) => row.computer.status === "room");
   const most = (list: typeof pool) => {
     const continued = list.filter((row) => row.computer.continued);
@@ -356,6 +486,63 @@ export function readSignalPick(
   return waitFor ? at(waitFor.computer, "wait") : undefined;
 }
 
+/**
+ * What the signals depend on: what the `when` answer says, unsure or no
+ * answer being neither, and the clock too once any computer is answered not
+ * now. Such an answer holds only for now, so kept as fixed it would hold a
+ * task past its hours for good.
+ */
+export function readDepends(
+  answers: Record<string, DecisionAnswer | undefined>,
+): ComputerAnswerDepends {
+  const when = answers.when;
+  const value = when?.outcome === "answered" ? when.value : undefined;
+  const notNow = Object.entries(answers).some(
+    ([id, answer]) =>
+      id.startsWith("dir") && answer?.outcome === "answered" && answer.value === DIRECTS.notNow,
+  );
+  return {
+    clock: notNow || value === DEPENDS.clock || value === DEPENDS.both,
+    someone: value === DEPENDS.someone || value === DEPENDS.both,
+  };
+}
+
+/** The direction the `because` answer names, whole, from the ones the facts listed. */
+export function readBecause(
+  answers: Record<string, DecisionAnswer | undefined>,
+  sent: readonly string[],
+): string | undefined {
+  const because = answers.because;
+  if (because?.outcome !== "answered") return undefined;
+  const at = sent.findIndex((_, index) => directionOption(index) === because.value);
+  return at >= 0 ? sent[at] : undefined;
+}
+
+/**
+ * What the directions said of each computer, as the signals answered it:
+ * use, avoid or not now. A computer they say nothing of, or one the task's
+ * own words need, is left out.
+ */
+export function readDirected(
+  computers: readonly ComputerChoiceComputer[],
+  answers: Record<string, DecisionAnswer | undefined>,
+): { computerId: string | null; says: DirectedSays }[] {
+  const names = shortNames(computers);
+  return computers.flatMap(
+    (computer, index): { computerId: string | null; says: DirectedSays }[] => {
+      const can = answers[`can${names[index] as string}`];
+      if (can?.outcome === "answered" && can.value === CAN.only) return [];
+      const said = answers[`dir${names[index] as string}`];
+      const says = said?.outcome === "answered" ? said.value : undefined;
+      return says === DIRECTS.use || says === DIRECTS.avoid
+        ? [{ computerId: computer.computerId, says }]
+        : says === DIRECTS.notNow
+          ? [{ computerId: computer.computerId, says: "not-now" as const }]
+          : [];
+    },
+  );
+}
+
 /** One computer as a question reads it. */
 // i18n-exempt: served only to the decision model, never shown to a person
 function computerLine(computer: ComputerChoiceComputer, version: QuestionVersion): string {
@@ -363,7 +550,15 @@ function computerLine(computer: ComputerChoiceComputer, version: QuestionVersion
     ? "this computer, the one Infinitary's window runs on"
     : "another computer of the person's";
   // The signals read room themselves, so their questions see no room or load.
-  if (version === SIGNALS_VERSION) return `${computer.name} (${where})`;
+  // i18n-exempt: served only to the decision model, never shown to a person
+  if (version === SIGNALS_VERSION)
+    return `${computer.name} (${where}); ${
+      computer.using === undefined
+        ? "whether someone is using it now is unknown"
+        : computer.using
+          ? "someone is using it now"
+          : "nobody is using it now"
+    }`;
   const status =
     computer.status === "away"
       ? "out of reach now"
@@ -384,6 +579,25 @@ const PRIORITY_WORDS = ["urgent (P0)", "high (P1)", "normal (P2)", "low (P3)"] a
 /** A task's priority as the question reads it; a number outside 0..3 is the nearest end. */
 export function priorityWords(priority: number): string {
   return PRIORITY_WORDS[Math.min(3, Math.max(0, Math.round(priority)))] as string;
+}
+
+/**
+ * The weekday and the 24-hour clock at `at` in `zone`, such as "Wednesday
+ * 23:30": a model compares a range that runs past midnight, such as 9 PM to
+ * 7 AM, more surely against a 24-hour time than against "11:30 PM".
+ */
+function clockFact(at: number, zone: string): string {
+  try {
+    return servedDateTime(at, {
+      timeZone: zone,
+      weekday: "long",
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23",
+    }).replace(",", "");
+  } catch {
+    return new Date(at).toISOString().slice(11, 16);
+  }
 }
 
 export function directionsThatFit(directions: readonly string[]): {
@@ -418,8 +632,22 @@ export function computerChoiceState(
         ? { task_priority: priorityWords(input.task.priority) }
         : {}),
       project: input.task.project,
-      standing_directions: kept.length ? kept.map((text) => `- ${text}`).join("\n") : "None.",
+      // The signals name the direction that decided, so each carries its option's name.
+      standing_directions: kept.length
+        ? kept
+            .map((text, index) =>
+              version === SIGNALS_VERSION ? `- ${directionOption(index)}: ${text}` : `- ${text}`,
+            )
+            .join("\n")
+        : "None.",
       ...(leftOut ? { directions_left_out: leftOut } : {}),
+      ...(version === SIGNALS_VERSION && input.now
+        ? {
+            local_time: formatServedLocalTime(input.now.at, input.now.zone),
+            local_clock: clockFact(input.now.at, input.now.zone),
+            time_zone: timeZoneFact(input.now.at, input.now.zone),
+          }
+        : {}),
       ...Object.fromEntries(
         input.computers.map((computer, index) => [
           `computer_${index + 1}`,
@@ -475,18 +703,35 @@ export type ComputerChoiceModels = {
   active?(): { readonly native: boolean };
 };
 
+function versionFor(models: Pick<ComputerChoiceModels, "active">): QuestionVersion {
+  return models.active?.().native ? QUESTION_FOR.native : QUESTION_FOR.chat;
+}
+
+/**
+ * Whether Automatic follows the hours in a standing direction now: the
+ * computer use on, with an answerer that is given the signals, the only
+ * version that reads the time. The first mate is told to leave such a
+ * direction to Automatic only then.
+ */
+export function readsHours(models: Pick<ComputerChoiceModels, "active" | "allowsUse">): boolean {
+  return models.allowsUse("computer") && versionFor(models) === SIGNALS_VERSION;
+}
+
 /**
  * Asks the question once. The service bounds the call and never throws, so
- * any failure is no pick, and the ordinary rules choose.
+ * any failure is no pick, and the ordinary rules choose. Only the signals
+ * are asked about one computer, since only they can keep a task off it now.
  */
 export async function askComputerChoice(
   models: ComputerChoiceModels,
   taskId: string,
   input: ComputerChoiceInput,
   signal: AbortSignal,
-): Promise<ComputerPick | undefined> {
-  if (input.computers.length < 2 || !models.allowsUse("computer")) return undefined;
-  const version = models.active?.().native ? QUESTION_FOR.native : QUESTION_FOR.chat;
+): Promise<ComputerAnswer> {
+  const none: ComputerAnswer = { pick: undefined, depends: { clock: false, someone: false } };
+  if (input.computers.length < 1 || !models.allowsUse("computer")) return none;
+  const version = versionFor(models);
+  if (version !== SIGNALS_VERSION && input.computers.length < 2) return none;
   const ask = computerChoiceAsk(input, version);
   const answers = await models.decide(
     {
@@ -495,14 +740,22 @@ export async function askComputerChoice(
       taskId,
       // A chat model answering each signal in its own call contradicted
       // itself across them; asked in one call it passed the gate.
-      ...(version === SIGNALS_VERSION ? { together: true } : {}),
+      ...(version === SIGNALS_VERSION ? { together: true, working: SIGNALS_WORKING } : {}),
     },
     ask.state,
     ask.questions,
     signal,
   );
   const pick = ask.read(answers);
-  if (version !== SIGNALS_VERSION || !pick) return pick;
+  if (version !== SIGNALS_VERSION) return { ...none, pick };
+  const direction = readBecause(answers, directionsThatFit(input.directions).kept);
+  const answer: ComputerAnswer = {
+    pick: undefined,
+    depends: readDepends(answers),
+    ...(direction ? { direction } : {}),
+    directed: readDirected(input.computers, answers),
+  };
+  if (!pick) return answer;
   // Answers are keyed by each computer's short name, which depends on the
   // whole list, so they move to a fresh list by computer id.
   const names = shortNames(input.computers);
@@ -510,17 +763,20 @@ export async function askComputerChoice(
     input.computers.map((computer, index) => [computer.computerId, names[index]]),
   );
   return {
-    ...pick,
-    reread: (computers) => {
-      const now = shortNames(computers);
-      const moved: Record<string, DecisionAnswer | undefined> = {};
-      computers.forEach((computer, index) => {
-        const was = asked.get(computer.computerId);
-        if (was === undefined) return;
-        moved[`can${now[index] as string}`] = answers[`can${was}`];
-        moved[`dir${now[index] as string}`] = answers[`dir${was}`];
-      });
-      return readSignalPick(computers, moved);
+    ...answer,
+    pick: {
+      ...pick,
+      reread: (computers, reading) => {
+        const now = shortNames(computers);
+        const moved: Record<string, DecisionAnswer | undefined> = {};
+        computers.forEach((computer, index) => {
+          const was = asked.get(computer.computerId);
+          if (was === undefined) return;
+          moved[`can${now[index] as string}`] = answers[`can${was}`];
+          moved[`dir${now[index] as string}`] = answers[`dir${was}`];
+        });
+        return readSignalPick(computers, moved, reading);
+      },
     },
   };
 }
@@ -543,7 +799,7 @@ export function computerChoiceAsk(
     return {
       version,
       state,
-      questions: signalQuestions(input.computers),
+      questions: signalQuestions(input.computers, directionsThatFit(input.directions).kept.length),
       read: (answers) => readSignalPick(input.computers, answers),
     };
   return {
@@ -555,9 +811,9 @@ export function computerChoiceAsk(
 }
 
 /**
- * What a kept answer was asked about besides reach: the task's priority and
- * the standing directions that apply, so raising a waiting task's priority or
- * saving a direction asks again on the next pass.
+ * What a kept answer was asked about besides reach, the clock and presence:
+ * the task's priority and the standing directions that apply, so raising a
+ * waiting task's priority or saving a direction asks again on the next pass.
  */
 export function computerAskKey(priority: number, directions: readonly string[]): string {
   const hash = createHash("sha256");
@@ -566,43 +822,91 @@ export function computerAskKey(priority: number, directions: readonly string[]):
 }
 
 /**
+ * The local quarter hour `at` falls in, as a number that changes once every
+ * quarter hour. Every time zone in use is a whole number of quarter hours
+ * from UTC (Nepal's +05:45 and Eucla's +08:45 included), so UTC's quarter
+ * hours are the person's own whatever their zone.
+ */
+export function quarterHourOf(at: number): number {
+  return Math.floor(at / 900_000);
+}
+
+/**
  * The computer question as Automatic placement reaches it: whether its use
- * is on, and the pick for one task among the computers that can run it.
+ * is on, and the answer for one task among the computers that can run it.
+ * It also keeps, per computer, what the newest answer naming a direction
+ * said of it (`directed`), for its Settings -> Devices row.
  */
 export function computerChooser(
   models: ComputerChoiceModels,
   /** The standing directions that apply to a project's work, each whole. */
   directions: Pick<StandingDirections, "applying">,
+  clock: { now(): number; zone(): string } = { now: Date.now, zone: localTimeZoneName },
 ) {
+  const said = new Map<
+    string | null,
+    { says: DirectedSays; direction: string; quarter?: number; repoId: string }
+  >();
   return {
     allowed: () => models.allowsUse("computer"),
+    /** Whether a task with one computer is asked: only while some direction applies to its project. */
+    alone: (repo: RepoView): boolean => directions.applying(repo.id).length > 0,
     askKey: (record: TaskRecord, repo: RepoView): string =>
       computerAskKey(
         record.priority,
         directions.applying(repo.id).map((row) => row.text),
       ),
-    pick: (
+    pick: async (
       record: TaskRecord,
       repo: RepoView,
       shape: WorkShape,
       computers: ComputerChoiceComputer[],
-    ): Promise<ComputerPick | undefined> =>
-      askComputerChoice(
+    ): Promise<ComputerAnswer> => {
+      const at = clock.now();
+      const input: ComputerChoiceInput = {
+        task: {
+          title: record.title,
+          goal: record.intent?.goal ?? record.prompt,
+          delivers: shape.deliverable ?? deliverableFor(record.intent ?? undefined, shape.kind),
+          ...(shape.kind && shape.kind !== "unclear" ? { kind: shape.kind } : {}),
+          project: repo.name,
+          priority: record.priority,
+        },
+        directions: directions.applying(repo.id).map((row) => row.text),
+        computers,
+        now: { at, zone: clock.zone() },
+      };
+      const answer = await askComputerChoice(
         models,
         record.id,
-        {
-          task: {
-            title: record.title,
-            goal: record.intent?.goal ?? record.prompt,
-            delivers: shape.deliverable ?? deliverableFor(record.intent ?? undefined, shape.kind),
-            ...(shape.kind && shape.kind !== "unclear" ? { kind: shape.kind } : {}),
-            project: repo.name,
-            priority: record.priority,
-          },
-          directions: directions.applying(repo.id).map((row) => row.text),
-          computers,
-        },
+        input,
         new AbortController().signal,
-      ),
+      );
+      if (answer.direction)
+        for (const row of answer.directed ?? [])
+          said.set(row.computerId, {
+            says: row.says,
+            direction: answer.direction,
+            ...(answer.depends.clock || answer.depends.someone
+              ? { quarter: quarterHourOf(at) }
+              : {}),
+            repoId: repo.id,
+          });
+      return answer;
+    },
+    /**
+     * Each computer's newest line while it still holds: its direction still
+     * applies word for word, and one that depends on the clock or on who uses
+     * a computer only in the quarter hour it was answered.
+     */
+    directed: (): ComputerDirected[] => {
+      const quarter = quarterHourOf(clock.now());
+      return [...said].flatMap(([computerId, line]) =>
+        (line.quarter === undefined || line.quarter === quarter) &&
+        directions.applying(line.repoId).some((row) => row.text === line.direction)
+          ? [{ computerId, says: line.says, direction: directionQuote(line.direction) }]
+          : [],
+      );
+    },
   };
 }

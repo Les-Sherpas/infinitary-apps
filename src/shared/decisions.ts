@@ -161,6 +161,12 @@ export type DecisionCaller = {
    * question, as every existing use does.
    */
   together?: boolean;
+  /**
+   * With `together`, what the model works out in lines of its own before
+   * its answers, each starting "working:", such as whether a time falls in
+   * a range; the answers are read as before and the working is not kept.
+   */
+  working?: string;
 };
 
 /**

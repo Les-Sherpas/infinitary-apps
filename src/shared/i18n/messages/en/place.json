@@ -1,7 +1,12 @@
 {
   "placeAs": "as {user}",
+  "placeDirectedAwayWait": "Waiting for {computer} to come back, as your standing direction says: “{direction}”. Existing work stays where it started.",
+  "placeDirectedChose": "Automatic chose {computer}, following your standing direction “{direction}”.",
+  "placeDirectedHoldWait": "Waiting until your standing direction lets {computer} take it: “{direction}”. Existing work stays where it started.",
+  "placeDirectedRoomWait": "Waiting for room on {computer}, as your standing direction says: “{direction}”. Existing work stays where it started.",
   "placeHeldRoomWait": "Waiting for room set aside for other tasks that are starting. Existing work stays where it started.",
   "placeHere": "here",
+  "placeHoldWait": "Waiting until your standing directions let {computer} take it. Existing work stays where it started.",
   "placeModelWait": "Waiting for a computer with a model that can take this task. Existing work stays where it started.",
   "placeNamedModelWait": "Waiting for a computer whose sign-ins serve {model}, the model you asked for. Existing work stays where it started.",
   "placeOn": "on {computer}",
