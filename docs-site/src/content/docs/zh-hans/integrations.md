@@ -25,7 +25,7 @@ source:
   "#a-crewmate-that-reads-words-anyone-can-write":
     "0e9db82c221cf93e"
   "#what-an-integration-can-tell":
-    "6291c4b87bb99d59"
+    "bd61cabcca4cb06f"
   "#the-infinitary-command":
     "0b08355cc6ce93f7"
   "#private-sites":
