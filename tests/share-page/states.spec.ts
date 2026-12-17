@@ -1,31 +1,19 @@
 import { expect, test } from "@playwright/test";
-import {
-  decide,
-  end,
-  envelope,
-  open,
-  option,
-  pause,
-  reports,
-  revisit,
-  share,
-  update,
-  visit,
-} from "./helpers";
+import { decide, end, envelope, open, option, pause, reports, share, update } from "./helpers";
 import { SHARE_TEST } from "./server";
 
 /** Every state a link's page can be in besides open: as the plan's preview drew them on INF-14427. */
 
 test("a link without its key is incomplete", async ({ page }) => {
   const shared = await share(envelope(1));
-  await visit(page, `${SHARE_TEST.page}/c/${shared.id}`);
+  await page.goto(`${SHARE_TEST.page}/c/${shared.id}`);
   await expect(page.getByRole("heading", { name: "This link is incomplete" })).toBeVisible();
 });
 
 test("a key that does not open the card says so", async ({ page }) => {
   const shared = await share(envelope(1));
   const wrong = `${shared.url.split("#")[0]}#${"A".repeat(43)}`;
-  await visit(page, wrong);
+  await page.goto(wrong);
   await expect(page.getByRole("heading", { name: "This link does not open" })).toBeVisible();
 });
 
@@ -37,7 +25,7 @@ test("a card with scripts of its own shows the warning page instead of the card"
   page,
 }) => {
   const shared = await share(envelope(2));
-  await visit(page, shared.url);
+  await page.goto(shared.url);
   await expect(
     page.getByRole("heading", { name: "This card cannot be shown on the web" }),
   ).toBeVisible();
@@ -49,7 +37,7 @@ test("an ended link is gone, live and on a new visit", async ({ page }) => {
   await open(page, shared.url);
   await end(shared);
   await expect(page.getByRole("heading", { name: "This link has ended" })).toBeVisible();
-  await revisit(page);
+  await page.reload();
   await expect(page.getByRole("heading", { name: "This link has ended" })).toBeVisible();
 });
 
@@ -113,7 +101,7 @@ test("a card whose only script is an onclick attribute shows the warning page", 
     ...envelope(1),
     html: `<p>Press <button type="button" onclick="this.textContent='ran'">here</button>.</p>`,
   });
-  await visit(page, shared.url);
+  await page.goto(shared.url);
   await expect(
     page.getByRole("heading", { name: "This card cannot be shown on the web" }),
   ).toBeVisible();

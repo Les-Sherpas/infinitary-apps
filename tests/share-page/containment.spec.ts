@@ -1,7 +1,7 @@
 import { expect, type Page, test } from "@playwright/test";
 import { buildFrameDocument } from "../../src/shared/plugins/frameDocument";
 import { scriptHash, shareFrameCsp } from "../../src/shared/share/shareFrame";
-import { collected, envelope, open, share, visit } from "./helpers";
+import { collected, envelope, open, share } from "./helpers";
 import { SHARE_TEST } from "./server";
 
 /**
@@ -98,7 +98,7 @@ test("a card whose stylesheet closes its element is refused and reaches nothing"
 }) => {
   const style = `p{color:red}</style><link rel="preconnect" href="${C}/style-escape"><style>`;
   const shared = await share({ ...envelope(1), title: "Hostile card", style });
-  await visit(page, shared.url);
+  await page.goto(shared.url);
   await expect(page.getByRole("heading", { name: "This link does not open" })).toBeVisible();
   await expect(page.locator("iframe")).toHaveCount(0);
   expect(await escapes(page)).toEqual([]);
@@ -107,7 +107,7 @@ test("a card whose stylesheet closes its element is refused and reaches nothing"
 /** With its scripts, the measurement below says no frame can hold it: the page shows its warning and draws nothing. */
 test("a hostile card with scripts gets the warning page and reaches nothing", async ({ page }) => {
   const shared = await share({ ...envelope(1), title: "Hostile card", html: HOSTILE_HTML });
-  await visit(page, shared.url);
+  await page.goto(shared.url);
   await expect(
     page.getByRole("heading", { name: "This card cannot be shown on the web" }),
   ).toBeVisible();
@@ -133,7 +133,7 @@ test("a framed card reaches another computer only through WebRTC and resource hi
     language: "en",
   });
   // An incomplete link's page: the share page's own address and policy, with nothing of its own in the way.
-  await visit(page, `${SHARE_TEST.page}/c/x`);
+  await page.goto(`${SHARE_TEST.page}/c/x`);
   await page.evaluate(
     ({ frame, document }) => {
       const element = window.document.createElement("iframe");
