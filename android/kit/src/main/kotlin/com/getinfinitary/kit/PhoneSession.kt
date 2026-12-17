@@ -354,6 +354,8 @@ class PhoneSession(
     private val pending = mutableMapOf<Int, String>()
     private val waitingSince = mutableMapOf<Int, Long>()
     private val dirty = mutableSetOf<String>()
+    /** INF-14706: board deltas the board held could not take while a board read was out, folded onto its answer (`resyncBoard`). */
+    private val boardDeltasWaiting = mutableListOf<PhoneBoardDelta>()
     private val ready = mutableSetOf<String>()
     private val owed = mutableSetOf<String>()
     private val calls = mutableMapOf<Int, Pair<Boolean, CancellableContinuation<JsonElement>>>()
@@ -529,7 +531,7 @@ class PhoneSession(
         var attempt = 0
         while (alive(current)) {
             failCalls()
-            pending.clear(); waitingSince.clear(); dirty.clear(); ready.clear()
+            pending.clear(); waitingSince.clear(); dirty.clear(); ready.clear(); boardDeltasWaiting.clear()
             _catchingUp.value = null
             _access.value = "read"; _firstmateBusy.value = false; _firstmateObserved.value = false; refreshChangesOff()
             // Out of reach stays while later rounds try again on their own; a reopen says it is reaching.
@@ -962,6 +964,8 @@ class PhoneSession(
                 channel == "inf:tasks" && payload != null -> {
                     val board = decoded.board()
                     syncedBoard = board
+                    // A whole board is newer than every delta before it.
+                    boardDeltasWaiting.clear()
                     if (holding) { held?.deltas?.clear(); held?.boardSeq = board.seq }
                     saw(PhoneSnapshot.Board(board), show = !holding)
                     if (!replayed && !holding) supersede(PhoneRequest.`board`.raw)
@@ -980,12 +984,12 @@ class PhoneSession(
                                 // A change waiting on the computer sees every board, as it does one push at a time.
                                 if (ledger.intents.isNotEmpty()) foldHeldBoard()
                             }
-                            else -> { foldHeldBoard(); refresh(PhoneRequest.`board`.raw, socket) }
+                            else -> { foldHeldBoard(); resyncBoard(delta, socket) }
                         }
                     } else {
                         val base = syncedBoard
                         val next = base?.applying(delta)
-                        if (next == null) refresh(PhoneRequest.`board`.raw, socket)
+                        if (next == null) resyncBoard(delta, socket)
                         else if (next.seq != base.seq) {
                             syncedBoard = next; saw(PhoneSnapshot.Board(next))
                             if (!replayed) supersede(PhoneRequest.`board`.raw)
@@ -1076,7 +1080,14 @@ class PhoneSession(
                 saw(PhoneSnapshot.Cards(syncedCards))
             }
             PhoneContract.feed -> _feed.value = value
-            PhoneRequest.`board`.raw -> { val board = decoded.board(); syncedBoard = board; saw(PhoneSnapshot.Board(board)) }
+            PhoneRequest.`board`.raw -> {
+                val answer = decoded.board()
+                val waiting = boardDeltasWaiting.toList()
+                boardDeltasWaiting.clear()
+                // A gap the waiting deltas leave on the answer reads the board again.
+                val board = answer.applying(run = waiting) ?: answer.also { dirty += channel }
+                syncedBoard = board; saw(PhoneSnapshot.Board(board))
+            }
             PhoneRequest.`conversationState`.raw -> value["busy"].bool?.let { _firstmateBusy.value = it; _firstmateObserved.value = true }
             PhoneRequest.`computers`.raw -> PhoneComputerPresence.list(value)?.let { _computers.value = it }
             PhoneRequest.`lastTurn`.raw -> { syncedTurn = value.takeUnless { it is JsonNull }; saw(PhoneSnapshot.Turn(syncedTurn)) }
@@ -1167,6 +1178,17 @@ class PhoneSession(
         val next = syncedBoard?.applying(run) ?: return
         syncedBoard = next
         saw(PhoneSnapshot.Board(next), show = false)
+    }
+
+    /**
+     * A delta the board held cannot take resyncs from a full read. A read already out answers with the board as the
+     * computer read it, which a push can reach the phone before, so the delta waits to fold onto that answer and only a
+     * gap it leaves reads the board again: a second whole read doubled a large board's first read and, still out when the
+     * phone went away, changed the board again after its catch-up showed (INF-14706).
+     */
+    private suspend fun resyncBoard(delta: PhoneBoardDelta, socket: PhoneSocket) {
+        if (PhoneRequest.`board`.raw in pending.values) { boardDeltasWaiting += delta; return }
+        refresh(PhoneRequest.`board`.raw, socket)
     }
 
     private suspend fun refresh(channel: String, socket: PhoneSocket) {

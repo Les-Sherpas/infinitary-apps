@@ -8,13 +8,20 @@ import XCTest
 /// from while the phone was away stays silent (docs/ios.md, the crew scene), and a live one after the catch-up plays.
 /// Runs against the disposable real-core home, as `PhoneReopenTests` does.
 @MainActor final class PhoneCatchUpTests: XCTestCase {
-    private func home(_ command: String) async throws -> [String: Any] {
+    private func home(_ command: String, method: String = "POST") async throws -> [String: Any] {
         let control = try XCTUnwrap(ProcessInfo.processInfo.environment["PHONE_TEST_HOME"])
         var request = URLRequest(url: try XCTUnwrap(URL(string: control + "/" + command)))
-        request.httpMethod = "POST"
+        request.httpMethod = method
         let (data, response) = try await URLSession.shared.data(for: request)
         XCTAssertEqual((response as? HTTPURLResponse)?.statusCode, 200, String(decoding: data, as: UTF8.self))
         return try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any])
+    }
+
+    /// The board reads the home has taken from every phone, counted as each arrives.
+    private func boardReads() async throws -> Int {
+        let state = try await home("routing-state", method: "GET")
+        let readings = try XCTUnwrap(state["readings"] as? [String: Any])
+        return try XCTUnwrap(readings["boards"] as? Int)
     }
 
     private func until(_ what: String, _ done: () -> Bool) async throws {
@@ -118,6 +125,54 @@ import XCTest
         _ = try await home("emote")
         try await until("the live reaction") { emotes == ["ponder"] }
         _ = try await home("away-cleanup")
+        _ = try await home("remove")
+    }
+
+    /// INF-14706: the catch-up above once changed the iPad's board twice. A task change pushed while the phone's first
+    /// board read was out asked for the whole board again, and that second read, still out when the connection closed,
+    /// was sent again at the return and answered after the catch-up showed. A change that reaches the phone before its
+    /// board read answers is already in that answer, so it folds onto it and the phone reads the board once.
+    func testATaskChangeWhileTheBoardIsReadReadsTheBoardOnce() async throws {
+        #if !targetEnvironment(simulator)
+        throw PhoneError.refused("This check requires a disposable simulator.")
+        #endif
+        _ = try await home("remove")
+        let invitation = try await home("link")
+        let link = try JoinLink(XCTUnwrap(invitation["link"] as? String))
+        let phone = try PhoneIdentity.loadOrCreate()
+        let transport = PinnedTransport(pin: link.pin, phone: phone, purpose: .pairing)
+        let mac = try await transport.pair(link, name: "Board-once test phone")
+        transport.close()
+        // A board push goes whole first and after rows vanish, which `remove` can make happen; once one has gone, the
+        // next task change goes as a delta.
+        _ = try await home("board-task-pushed")
+        _ = try await home("hold-board-read")
+        // The held answer goes out even when this check fails, so it holds nothing up for the checks after it.
+        addTeardownBlock {
+            guard let control = ProcessInfo.processInfo.environment["PHONE_TEST_HOME"],
+                  let url = URL(string: control + "/release-board-read") else { return }
+            var request = URLRequest(url: url)
+            request.httpMethod = "POST"
+            _ = try? await URLSession.shared.data(for: request)
+        }
+        let readsBefore = try await boardReads()
+        let session = ReadOnlySession(mac: mac, phone: phone)
+        session.start()
+        defer { session.stop() }
+        _ = try await home("board-read-held")
+        let changed = try await home("board-task-pushed")
+        XCTAssertEqual(changed["channel"] as? String, "inf:tasks:delta", "The change reached the phone as a delta while its board read was out")
+        let id = try XCTUnwrap(changed["id"] as? String)
+        _ = try await home("release-board-read")
+        try await until("the board with the change made while it was read") { session.board?.tasks.contains { $0.id == id } == true }
+        // The phone handles what it hears in order, so once it shows a change pushed after the board's answer, any read
+        // that answer asked for has gone out; the computer answers in the order asked, so a later read's answer follows it.
+        let pushedLater = try await home("board-task-pushed")
+        let later = try XCTUnwrap(pushedLater["id"] as? String)
+        try await until("a change pushed after the board's answer") { session.board?.tasks.contains { $0.id == later } == true }
+        _ = try await session.read(.past, [.string("no-such-board-once-card")])
+        let readsAfter = try await boardReads()
+        XCTAssertEqual(readsAfter - readsBefore, 1, "The phone read the board once, with the change made while it was read folded onto the answer")
         _ = try await home("remove")
     }
 

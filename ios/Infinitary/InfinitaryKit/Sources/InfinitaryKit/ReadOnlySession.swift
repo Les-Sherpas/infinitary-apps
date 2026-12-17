@@ -335,6 +335,9 @@ import Observation
     @ObservationIgnored private var nextID = 0
     @ObservationIgnored private var pending: [Int: String] = [:]
     @ObservationIgnored private var dirty = Set<String>()
+    /// INF-14706: board deltas the board held could not take while a board read was out. The read answers with the
+    /// board as the computer read it, and they fold onto it there (`resyncBoard`).
+    @ObservationIgnored private var boardDeltasWaiting: [PhoneBoardDelta] = []
     @ObservationIgnored private var ready = Set<String>()
     @ObservationIgnored private var discoveries: [String] = []
     @ObservationIgnored private var refused = 0
@@ -1119,7 +1122,7 @@ import Observation
         var attempt = 0
         while alive(current) {
             failCalls()
-            pending.removeAll(); waitingSince.removeAll(); dirty.removeAll(); ready.removeAll()
+            pending.removeAll(); waitingSince.removeAll(); dirty.removeAll(); ready.removeAll(); boardDeltasWaiting = []
             catchingUp = nil
             access = "read"; firstmateBusy = false; firstmateObserved = false; firstmateFolding = false
             // Out of reach stays while later rounds try again on their own; a reopen says it is reaching.
@@ -1393,6 +1396,8 @@ import Observation
                 if holding { held?.computers = try decoded.computers() } else { computers = try decoded.computers() }
                 supersede(PhoneRequest.computers.rawValue)
             }
+            // A whole board is newer than every delta before it.
+            if frame["channel"] as? String == "inf:tasks", frame["payload"] != nil { boardDeltasWaiting = [] }
             if holding, frame["channel"] as? String == "inf:tasks", frame["payload"] != nil {
                 syncedBoard = try decoded.board()
                 held?.deltas = []; held?.boardSeq = syncedBoard!.seq; held?.work = true
@@ -1415,14 +1420,14 @@ import Observation
                     if !ledger.intents.isEmpty { foldHeldBoard() }
                 } else {
                     foldHeldBoard()
-                    try await refresh(PhoneRequest.board.rawValue, on: socket)
+                    try await resyncBoard(after: delta, on: socket)
                 }
             } else if frame["channel"] as? String == "inf:tasks:delta", frame["payload"] != nil {
                 let delta = try decoded.delta()
                 if let held = syncedBoard, let next = held.applying(delta) {
                     if next.seq != held.seq { syncedBoard = next; saw(.board(next), replayed: replayed); if !replayed { supersede(PhoneRequest.board.rawValue) }; workRevision += 1 }
                 } else {
-                    try await refresh(PhoneRequest.board.rawValue, on: socket)
+                    try await resyncBoard(after: delta, on: socket)
                 }
             }
             if frame["channel"] as? String == "inf:event", let event = frame["payload"] as? [String: Any], let type = event["type"] as? String {
@@ -1515,7 +1520,12 @@ import Observation
             switch channel {
             case PhoneContract.cards: syncedCards = try decoded.cards(); observeCards(syncedCards); saw(.cards(syncedCards))
             case PhoneContract.feed: activity = try decoded.feed()
-            case PhoneRequest.board.rawValue: syncedBoard = try decoded.board(); saw(.board(syncedBoard!)); workRevision += 1
+            case PhoneRequest.board.rawValue:
+                let answer = try decoded.board(), waiting = boardDeltasWaiting
+                boardDeltasWaiting = []
+                // A gap the waiting deltas leave on the answer reads the board again.
+                if let next = answer.applying(run: waiting) { syncedBoard = next } else { syncedBoard = answer; dirty.insert(channel) }
+                saw(.board(syncedBoard!)); workRevision += 1
             case PhoneRequest.conversationState.rawValue: firstmateBusy = try decoded.conversation().busy; firstmateObserved = true
             case PhoneRequest.computers.rawValue: computers = try decoded.computers()
             case PhoneRequest.lastTurn.rawValue: syncedTurn = try decoded.lastTurn(); saw(.turn(syncedTurn))
@@ -1626,6 +1636,15 @@ import Observation
         for argument in usageWaiting.handOver(as: usage) {
             Task { _ = try? await self.invoke(PhoneDiagnosticEvent.request, changes: true, args: [argument]) }
         }
+    }
+
+    /// A delta the board held cannot take resyncs from a full read. A read already out answers with the board as the
+    /// computer read it, which a push can reach the phone before, so the delta waits to fold onto that answer and only a
+    /// gap it leaves reads the board again: a second whole read doubled a large board's first read and, still out when
+    /// the phone went away, changed the board again after its catch-up showed (INF-14706).
+    private func resyncBoard(after delta: PhoneBoardDelta, on socket: any PhoneSocket) async throws {
+        guard !pending.values.contains(PhoneRequest.board.rawValue) else { boardDeltasWaiting.append(delta); return }
+        try await refresh(PhoneRequest.board.rawValue, on: socket)
     }
 
     private func refresh(_ channel: String, on socket: any PhoneSocket) async throws {

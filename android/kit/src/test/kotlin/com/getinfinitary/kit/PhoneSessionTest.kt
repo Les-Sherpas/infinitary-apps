@@ -147,6 +147,58 @@ class PhoneSessionTest {
         assertEquals(listOf("c-buoys", "c-tide"), h.session.cards.value.map { it.id })
     }
 
+    /**
+     * INF-14706: a task change can reach the phone while its first board read is out, ahead of that read's answer, which
+     * holds the board as the computer read it, older or newer than the change. Whatever the order, the phone ends with
+     * the computer's newest board and reads the board again only when the answer holds a version between two changes one
+     * push brought, which no delta folds onto. Every way the computer's four newest versions go out in pushes, every
+     * version the answer holds and every point among the pushes it arrives at.
+     */
+    @Test fun aChangeWhileTheBoardIsReadFoldsOntoItsAnswerAndReadsItAgainOnlyPastAGap() {
+        val newest = 4
+        val project = mapOf("id" to "proj-harbour", "name" to "Harbour")
+        fun task(version: Int) = mapOf(
+            "id" to "t-mooring-$version", "key" to "INF-${20 + version}", "projectId" to "proj-harbour", "parentId" to null,
+            "kind" to "work", "title" to "Chart the harbour's mooring $version", "status" to "queued",
+            "createdAt" to 1_793_000_000_000 + version, "startPolicy" to "on-request", "blockedBy" to emptyList<Any>(),
+            "waitingCardId" to null,
+        )
+        fun board(version: Int) = mapOf("seq" to version, "tasks" to (1..version).map(::task), "projects" to listOf(project))
+        for (ends in 0 until (1 shl (newest - 1))) {
+            // The versions the pushes end at: version v ends one when bit v-1 is set, and the newest always does.
+            val pushes = (1 until newest).filter { ends and (1 shl (it - 1)) != 0 } + newest
+            for (answered in 0..newest) for (before in 0..pushes.size) runTest {
+                val case = "pushes ending at $pushes, the answer at version $answered after ${before} of them"
+                val h = harness()
+                val computer = h.computer()
+                h.session.start()
+                runCurrent()
+                h.welcome(computer, 0, "reload")
+                val boardReads = { computer.invokes.filter { it["channel"].text == PhoneRequest.`board`.raw } }
+                // The computer answers in the order asked: the small reads first, the board, asked last, still out.
+                for (read in computer.invokes.map { it["channel"].text!! }.toSet() - PhoneRequest.`board`.raw) computer.answer(only = read)
+                fun push(index: Int) = computer.frame(
+                    "t" to "push", "seq" to index + 1, "channel" to "inf:tasks:delta", "payload" to mapOf(
+                        "baseSeq" to (pushes.getOrNull(index - 1) ?: 0), "seq" to pushes[index],
+                        "upserts" to ((pushes.getOrNull(index - 1) ?: 0) + 1..pushes[index]).map(::task), "removed" to emptyList<Any>(),
+                        "projects" to listOf(project), "links" to mapOf("added" to emptyList<Any>(), "removed" to emptyList<Any>()),
+                    ),
+                )
+                for (index in 0 until before) push(index)
+                computer.frame("t" to "result", "id" to boardReads().single()["id"].whole, "ok" to true, "value" to board(answered))
+                for (index in before until pushes.size) push(index)
+                runCurrent()
+                // A read again is answered with the computer's newest board.
+                for (read in boardReads().drop(1)) computer.frame("t" to "result", "id" to read["id"].whole, "ok" to true, "value" to board(newest))
+                runCurrent()
+                assertEquals(case, newest, h.session.taskBoard.value?.seq)
+                assertEquals(case, (1..newest).map { "t-mooring-$it" }, h.session.taskBoard.value?.tasks?.map { it.id })
+                val onAPush = answered == 0 || answered in pushes
+                assertEquals(case, if (onAPush) 1 else 2, boardReads().size)
+            }
+        }
+    }
+
     @Test fun twoRefusalsAsAPhoneTheComputerNoLongerListsMeanRemoved() = runTest {
         val h = harness()
         var removed = false

@@ -137,7 +137,7 @@ The app says it is in reach, in the words **Live**, once its small first reads a
 The task board is asked last and fills in Tasks and the crew scene when it arrives (INF-3750): the computer answers in the order asked, and on a large record the board outweighs every other first read together, so asking it first held In reach on a weak link for several times as long.
 Tasks says nothing in place of an empty list until the board is read.
 `PhoneCatchUpTests` holds the computer's answer to the board read (`hold-board-read`) and checks the phone is in reach with no board, then shows the board once the answer is sent.
-The test home holds the task board's pushes with the answer: its board is small, so each push goes whole and would bring the board first, where a large record's pushes go as differences that a phone with no board cannot apply.
+The test home holds the task board's pushes with the answer, since a push goes whole first and after rows vanish, and a whole push would bring the board first.
 A card or task-board push supplies the new snapshot directly and supersedes any older initial read still in flight.
 A task-board delta folds onto the board the app holds, as the Mac’s `applyTaskBoardDelta` does (`PhoneBoard.applying`), because a full read of a large board on every task change stalled the crew scene on the main thread (INF-1854).
 A welcome that replays is caught up in one step (INF-2773, the captain's pick "keep what they showed, then change once when the catch-up is read"): while the phone reads the replayed pushes, they update its own copies of the cards, board and threads and its held busy state, presence and work count, and the screens keep what they showed.
@@ -153,6 +153,8 @@ While a page of the computer's panels hears its pushes, a push it hears, the boa
 A read waits on the connection from the greeting until the connection ends, also while earlier frames are still being read, because URLSession keeps the computer's close code only for a read already waiting when the close arrives: a send after the close with no read waiting fails the connection without its code (INF-6476).
 A payload that cannot decode fails only where the session reads it, as decoding in place did.
 Only a delta whose base is not the board held requests a coalesced full board, the published resynchronization path.
+While a board read is out, such a delta waits and folds onto that read's answer, which a push can reach the phone ahead of, and only a gap it leaves there reads the board again (INF-14706), so a large board is not read twice at the start, and no second read still out when the connection ends changes the board again after the next catch-up shows.
+`PhoneCatchUpTests` pushes a task change while the phone's first board read is held (`board-task-pushed`) and checks the phone reads the board once.
 Only a closed list of non-streaming events that can change the feed requests a coalesced feed refresh; assistant and thinking deltas cause no reads.
 The feed owner exports `FEED_EVENT_TYPES`, with its authoring switch checked exhaustively against that list, and the contract generator derives the Swift `FeedChange` enum from it.
 A gap in numbering drops the cursor and reconnects rather than silently losing updates.

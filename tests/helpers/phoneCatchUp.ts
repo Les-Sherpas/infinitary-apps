@@ -1,12 +1,41 @@
 import type { Core } from "@core/index";
 import { seedTask } from "@core/tasks/seedTask";
 
-/** What the test home lends the catch-up check's steps: its board task numbers, its away cards and its wait. */
+/**
+ * What the test home lends the catch-up check's steps: its board task numbers, its away cards, its wait, and a way to
+ * let go the task board's pushes held with the phone's board read (`hold-board-read`).
+ */
 export type CatchUpHome = {
   nextBoardTask: () => number;
   awayCards: string[];
   until: (predicate: () => boolean) => Promise<void>;
+  letBoardPushesGo: () => void;
 };
+
+/** The catch-up check's commands on the test home (`PhoneCatchUpTests`); undefined for any other command. */
+export function phoneCatchUpCommands(core: Core, home: CatchUpHome) {
+  const opened: string[] = [];
+  return {
+    async command(command: string): Promise<unknown> {
+      switch (command) {
+        case "POST catch-up-board":
+          return openCatchUpBoard(core, opened);
+        case "POST away-traffic":
+          return awayTraffic(core, home);
+        case "POST away-cleanup":
+          for (const card of home.awayCards.splice(0))
+            core.services.supervisor.closeCard(card, { kind: "firstmate" }, "Catch-up test");
+          closeCatchUpBoard(core, opened);
+          return { ok: true };
+        case "POST board-task-pushed":
+          home.letBoardPushesGo();
+          return boardTaskPushed(core, home);
+        default:
+          return undefined;
+      }
+    },
+  };
+}
 
 const bytes = (value: unknown) => Buffer.byteLength(JSON.stringify(value) ?? "null");
 
@@ -88,4 +117,36 @@ export async function awayTraffic(core: Core, home: CatchUpHome) {
   }
   core.events.emit("inf:event", { type: "firstmate_emote", emote: "salute" });
   return { ids, cards };
+}
+
+/**
+ * The test home's `board-task-pushed` (INF-14706, `PhoneCatchUpTests`): lets go the pushes held with a held board read,
+ * adds one queued task and answers once its change is pushed, naming the channel it went on. With the read held, the
+ * change reaches the phone before the read answers, as one does while a large board's first read is still out.
+ */
+async function boardTaskPushed(core: Core, home: CatchUpHome) {
+  const n = home.nextBoardTask();
+  const id = `phone-board-${n}`;
+  let channel: string | undefined;
+  const stopWatching = core.events.subscribe((pushed, payload) => {
+    const rows =
+      pushed === "inf:tasks:delta"
+        ? (payload as { upserts: { id: string }[] }).upserts
+        : pushed === "inf:tasks"
+          ? (payload as { tasks: { id: string }[] }).tasks
+          : [];
+    if (rows.some((row) => row.id === id)) channel ??= pushed;
+  });
+  try {
+    seedTask(core.services.tasks, {
+      id,
+      title: `Chart the harbour's ${n}th mooring`,
+      status: "queued",
+      startPolicy: "on-request",
+    });
+    await home.until(() => channel !== undefined);
+  } finally {
+    stopWatching();
+  }
+  return { id, channel };
 }
