@@ -24,9 +24,9 @@ import { taskOfBranch } from "../workspace/taskBranches";
 // not have is never overwritten or deleted: the move refuses and says so. Both sides are
 // real here: the home, the computer, and git on each.
 
-// Integration budget (docs/test-cohorts.md, "Budgets"): real git on both sides, as
-// placedWorkingCopies.test.ts, whose budget this takes.
-vi.setConfig({ testTimeout: 25_000 });
+// Integration budget (docs/test-cohorts.md, "Budgets"): real git on both sides
+// (Mac fastest of the slowest case 3.3 s).
+vi.setConfig({ testTimeout: 20_000 });
 
 // As placedWorkingCopies.test.ts: git here runs at this run's own priority, since this file
 // is about a placed task's move, not the utility-QoS clamp (tests/helpers/unclampedQos.ts).

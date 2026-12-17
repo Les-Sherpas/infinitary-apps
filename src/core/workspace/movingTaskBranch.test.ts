@@ -7,8 +7,8 @@ import { git } from "./git";
 import { taskOfBranch } from "./taskBranches";
 
 // Integration budget (docs/test-cohorts.md, "Budgets"): real git, every case
-// of the bound below one after another in one repository.
-vi.setConfig({ testTimeout: 60_000 });
+// of the bound below one after another in one repository (Mac fastest 10.5 s).
+vi.setConfig({ testTimeout: 55_000 });
 
 // This file chains real git and is not about the utility-QoS clamp, so what
 // the product spawns runs at this run's own priority (tests/helpers/unclampedQos.ts).
