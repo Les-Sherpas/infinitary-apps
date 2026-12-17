@@ -99961,7 +99961,8 @@
             "type": "string",
             "enum": [
               "computer",
-              "project"
+              "project",
+              "none"
             ]
           },
           "cardView": {
@@ -112820,7 +112821,8 @@
                 "type": "string",
                 "enum": [
                   "computer",
-                  "project"
+                  "project",
+                  "none"
                 ]
               },
               "cardView": {
@@ -114817,7 +114819,8 @@
             "type": "string",
             "enum": [
               "computer",
-              "project"
+              "project",
+              "none"
             ]
           },
           "cardView": {
@@ -116651,7 +116654,8 @@
             "type": "string",
             "enum": [
               "computer",
-              "project"
+              "project",
+              "none"
             ]
           }
         },
@@ -116673,7 +116677,8 @@
                 "type": "string",
                 "enum": [
                   "computer",
-                  "project"
+                  "project",
+                  "none"
                 ]
               }
             },
@@ -116694,7 +116699,8 @@
             "type": "string",
             "enum": [
               "computer",
-              "project"
+              "project",
+              "none"
             ]
           }
         },
@@ -117466,7 +117472,8 @@
                 "type": "string",
                 "enum": [
                   "computer",
-                  "project"
+                  "project",
+                  "none"
                 ]
               },
               "cardView": {
@@ -174361,7 +174368,8 @@
                 "type": "string",
                 "enum": [
                   "computer",
-                  "project"
+                  "project",
+                  "none"
                 ]
               },
               "cardView": {
