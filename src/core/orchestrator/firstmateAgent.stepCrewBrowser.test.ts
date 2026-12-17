@@ -57,6 +57,12 @@ describe("a step on a website", () => {
       "I upgraded it",
       "Decline",
     ]);
+    // INF-14766 finding 2, which the captain chose to start: on a step that
+    // names a site the crew's browser is the default, and the step's own done
+    // button stays beside it for a step the captain already did.
+    expect(card.actions.filter((action) => action.default).map((action) => action.label)).toEqual([
+      "Do it in the crew's browser",
+    ]);
     f.supervisor.cardActions.act(card.id, "crew-browser", "chrome");
     await drained(f.session, 1);
     expect(f.supervisor.cards.thread(card.id).messages.at(-1)).toMatchObject({
@@ -75,7 +81,7 @@ describe("a step on a website", () => {
     await closeFixture(f);
   });
 
-  it("is offered on no step that names no website", async () => {
+  it("is offered on no step that names no website, whose done button stays the default", async () => {
     const f = setup();
     const { card } = stepCard(f, PURCHASE);
     expect(card.actions.map((action) => action.id)).toEqual([
@@ -83,6 +89,9 @@ describe("a step on a website", () => {
       "failed",
       "confirm",
       "app-decline",
+    ]);
+    expect(card.actions.filter((action) => action.default).map((action) => action.id)).toEqual([
+      "confirm",
     ]);
     const about = decodeContext(f.agent.buildContextBlock(undefined, undefined, card.id)).about;
     expect(about).not.toContain("in a task's browser");

@@ -138,13 +138,16 @@ export function requiredActionCard(
       { id: "failed", label: "It failed", variant: "secondary" },
       // Like It failed, a choice with no effect: it reaches the first mate in
       // the card's thread, which starts the task that does the step
-      // (docs/required-actions.md, "A step on a website").
+      // (docs/required-actions.md, "A step on a website"). It is the default,
+      // since website work is the crew's; the done button stays for a step
+      // the captain already did.
       ...(site
         ? [
             {
               id: REQUIRED_ACTION_CREW_BROWSER,
               label: site.label,
-              variant: "secondary" as const,
+              default: true,
+              variant: "primary" as const,
             },
           ]
         : []),
@@ -179,8 +182,8 @@ export function requiredActionCard(
                   first.action.completion.kind === "manual"
                     ? first.action.completion.label
                     : "I completed it",
-                default: true,
-                variant: "primary" as const,
+                ...(site ? {} : { default: true }),
+                variant: site ? ("secondary" as const) : ("primary" as const),
                 effect: {
                   kind: "host" as const,
                   op: "confirm-required-action" as const,
