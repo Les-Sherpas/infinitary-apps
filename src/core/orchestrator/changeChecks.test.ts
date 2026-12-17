@@ -48,8 +48,9 @@ vi.mock("../utilityQos", async (importOriginal) =>
  * and the timestamped record the host's
  * settle-facts strip renders (contract v2.0) - read through the forge seam
  * (git integration PR 1.1), so a fake forge stands where the project lives.
- * GitHub over its REST API is `githubForge.test.ts`; a plain
- * Git host against real repositories is `plainGit.test.ts`.
+ * GitHub over its REST API is `githubForge.test.ts`, its check reading
+ * `githubForge.checks.test.ts`; a plain Git host against real repositories
+ * is `plainGit.test.ts`.
  */
 describe("ChangeChecks", () => {
   it("merges a deliberately no-CI project after positive absence and crew readiness (captain F3)", async () => {
