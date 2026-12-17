@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { sameRequestLink } from "@shared/forge";
 import { changeRequestHost, serverFactsAt } from "@shared/forgeKinds";
+import { softHoldWords } from "@shared/holds";
 import { formatList } from "@shared/i18n/format";
 import { englishOf, type Said, said } from "@shared/i18n/said";
 import { storyAtOrigin } from "@shared/presentationDestination";
@@ -39,6 +40,10 @@ export function mergeHandoff(
   const earlier = h.earlierSends?.find((s) => requestMatches(d, s));
   if (requestMatches(d, h) && (h.head === d.headSha || h.attempt || earlier)) return h;
   return earlier && { ...earlier, draft: false };
+}
+
+export function draftMergeHoldWords(): string {
+  return `${englishOf(said("draftOnlyMergeHold"))} ${softHoldWords("draft-review-only", "firstmate")}`;
 }
 
 function earlierSends(h: Handoff | undefined): Handoff["earlierSends"] {

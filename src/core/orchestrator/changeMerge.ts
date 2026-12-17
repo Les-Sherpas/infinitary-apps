@@ -49,7 +49,7 @@ import {
   projectOf,
 } from "./changeContext";
 import { UNPUSHED_COMMITS_KEPT, unpushedCommits } from "./checkedOutHead";
-import { mergeHandoff } from "./draftHandoff";
+import { draftMergeHoldWords, mergeHandoff } from "./draftHandoff";
 import {
   candidateHead,
   MERGE_CHECKS_HOLD_REASON,
@@ -365,7 +365,7 @@ export class ChangeMerge {
         approval.afterDraft === h.round
       )
         return undefined;
-      return englishOf(said("draftOnlyMergeHold"));
+      return draftMergeHoldWords();
     };
     const heldDraft = draftHold();
     if (heldDraft) return { ok: false, stop: "draft", text: heldDraft };

@@ -87,10 +87,41 @@ describe("separate merge consent after a review-only handoff", () => {
       await loadLanguage("fr");
       const refusal = inLanguage("fr", () => w.settle.mergeRefusal(record, "merge-pr", actor));
       expect(refusal?.text).toBe(
-        "Sending a draft for review grants no merge approval. Its merge needs a separate decision.",
+        "Sending a draft for review grants no merge approval. Its merge needs a separate decision. " +
+          "Soft hold draft-review-only: it passes when the captain clicks Merge on this pull request’s current merge card; neither words nor an override pass it.",
       );
     },
   );
+  it("points the first mate to the current merge click, not the earlier offer after a push", () => {
+    const { w, record, click } = handoff();
+    w.cards.put({
+      id: click.cardId,
+      taskId: TASK,
+      author: "crewmate",
+      title: "Merge the meter fix",
+      body: "<p>The meter reads on time.</p>",
+      meta: "",
+      status: "ready",
+      priority: 30,
+      createdAt: 100,
+      actions: [
+        {
+          id: click.actionId,
+          label: "Merge the pull request",
+          effect: { kind: "merge", after: "close" },
+        },
+      ],
+    });
+    const current = w.cards.get(click.cardId)!;
+    const [offered] = record.delivery!.completionOffers!;
+    seedDelivery(w.tasks, TASK, { completionOffers: [{ ...offered!, offerId: current.offerId! }] });
+    const ways = () => w.settle.mergeRefusal(w.tasks.get(TASK)!, "merge-pr", "firstmate")?.ways;
+    expect(ways()).toEqual([
+      { label: "Merge the pull request", card: { id: current.id, action: click.actionId } },
+    ]);
+    w.tasks.delivery.recordChangeEvidence(TASK, { headSha: "b".repeat(40) });
+    expect(ways()).toEqual([]);
+  });
   // A push after a review-only send leaves this request waiting for a separate merge click.
   it.each(["firstmate", "app"] as const)("still refuses %s after a push", (actor) => {
     const { w, record } = handoff({ pushed: true });

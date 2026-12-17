@@ -103,6 +103,13 @@ export const HOLDS = {
     name: "the kept write",
     way: "the captain clicks the button that sends it, or github_write names as its allowance a yes that still stands and covers it: a direction the task's crew is served, heard from the captain, by its d: id, a card on the task's Already allowed list, or standing for the captain's standing override",
   },
+  // i18n-exempt: the merge refusal is served to agents in English
+  "draft-review-only": {
+    level: "soft",
+    restsOn: "consent",
+    name: "the review-only merge hold",
+    way: "the captain clicks Merge on this pull request’s current merge card; neither words nor an override pass it",
+  },
   "host-rules": {
     level: "fixed",
     restsOn: "outside fact",

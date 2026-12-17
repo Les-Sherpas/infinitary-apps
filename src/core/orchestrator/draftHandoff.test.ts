@@ -270,7 +270,13 @@ describe("the task's untracked draft sends only for review", () => {
     await h.service.sendDraftOnly(id, card, "first", h.delivery().draftHandoff!.round);
     h.forge.change!.headSha = "fb90d90a";
     const restarted = h.restart();
-    expect(await restarted.merges.merge(id)).toMatchObject({ ok: false, stop: "draft" });
+    expect(await restarted.merges.merge(id)).toMatchObject({
+      ok: false,
+      stop: "draft",
+      text: expect.stringContaining(
+        "Soft hold draft-review-only: it passes when the captain clicks Merge on this pull request’s current merge card",
+      ),
+    });
     expect(h.merges()).toEqual([]);
     expect(h.ready()).toHaveLength(1);
     h.forge.change = { ...h.forge.change!, number: 42, url: "https://github.com/x/y/pull/42" };

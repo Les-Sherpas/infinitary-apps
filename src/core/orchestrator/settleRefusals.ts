@@ -2,15 +2,15 @@ import { HERE } from "@shared/deviceNames";
 import { fixedHoldWords, overridePasses, softHoldWords } from "@shared/holds";
 import { inLanguage } from "@shared/i18n/current";
 import { SOURCE_LANGUAGE } from "@shared/i18n/languages";
-import { englishOf, said } from "@shared/i18n/said";
 import { opensPullRequest } from "@shared/repos";
 import { MERGE_WORDS, mergeWordsFor } from "@shared/vocabulary";
 import { seatTool, seatWords } from "../axi/appToolWords";
 import { signInRefusal } from "../forge";
 import type { MergeAuthorization, TaskRecord } from "../storage/taskRecords";
 import type { SettleRefusal, SettleWay } from "../tasks/taskGraph";
-import { mergeHandoff } from "./draftHandoff";
+import { draftMergeHoldWords, mergeHandoff } from "./draftHandoff";
 import {
+  approvableOffer,
   candidateHead,
   KEPT_APPROVAL_WORDS,
   mergeHold,
@@ -204,14 +204,35 @@ export function mergeGate(
   scope?: { review?: string; head?: string; decision?: number | null },
 ): SettleRefusal | undefined {
   if (actor === "captain") return undefined;
-  if (!scope?.review && mergeHandoff(record.delivery))
+  const handoff = !scope?.review && mergeHandoff(record.delivery);
+  if (handoff) {
+    const open = !handoff.draft && host.cards.openMergeAction(record.id, { review: undefined });
+    const card = open && !open.held && host.cards.get(open.cardId);
+    // The card can outlive the offer the merge approval writer would accept.
+    const offer =
+      card &&
+      approvableOffer(
+        record,
+        record.repoId ? host.repos.get(record.repoId) : undefined,
+        host.taskDelivery(record.id),
+        { cardId: card.id, offerId: card.offerId },
+      )?.baseline;
+    const current =
+      offer &&
+      offer.afterDraft === handoff.round &&
+      offer.headSha === record.delivery?.headSha &&
+      offer.prNumber === handoff.number;
     return {
       refused: "autonomy-off",
       task: { id: record.id, key: record.key || record.id, title: record.title },
       tasks: [],
-      ways: [],
-      text: englishOf(said("draftOnlyMergeHold")),
+      ways:
+        current && open
+          ? [{ label: open.label, card: { id: open.cardId, action: open.actionId } }]
+          : [],
+      text: draftMergeHoldWords(),
     };
+  }
   // His own words to the first mate are his consent too: an override on
   // asking first lets the first mate's merge through.
   if (
