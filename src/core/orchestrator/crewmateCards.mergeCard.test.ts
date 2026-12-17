@@ -1257,3 +1257,90 @@ describe("a merge the app took under a direction when the directions change", ()
     });
   });
 });
+
+/**
+ * Formal verification, a bounded check (INF-14726): a saved-story merge card goes up only
+ * when the newest story revision is bound at the version the change is at - published and
+ * confirmed on its pull request, or, with nothing published, confirmed on its pushed branch -
+ * whatever older binding the story record keeps beside it. A batched change opened later as
+ * a pull request of its own kept its confirmation on the pushed branch beside its
+ * publication, and every merge card call was refused. Each case is one combination of the
+ * record's confirmation on the pushed branch, its publication and the change's version.
+ */
+describe("which story binding lets a saved-story merge card up (INF-14726)", () => {
+  /** The version an older story revision was bound at. */
+  const EARLIER = "ab0b7e9c3f5d2e8a1b4c6d9e0f2a3b5c7d8e9f01";
+  const bound = (story: ChangePresentation, state: "confirmed" | "sending" = "confirmed") => {
+    const region = presentationMarkdown(story, new Map(), "passed");
+    return {
+      revision: story.revision,
+      head: story.head,
+      state,
+      region,
+      regionHash: createHash("sha256").update(region).digest("hex"),
+      contentHash: presentationContentHash(story),
+      number: 7,
+    };
+  };
+  const completions = ["none", "newest", "older"] as const;
+  const publications = ["none", "newest", "older", "newest still sending"] as const;
+  const versions = ["the story's", "moved past it"] as const;
+  const cases = completions.flatMap((completion) =>
+    publications.flatMap((publication) =>
+      versions.map((version) => ({
+        completion,
+        publication,
+        version,
+        shows:
+          version === "the story's" &&
+          (publication === "newest" || (publication === "none" && completion === "newest")),
+      })),
+    ),
+  );
+
+  it.each(cases)(
+    "confirmed on the branch: $completion, published: $publication, change at $version - shows $shows",
+    async ({ completion, publication, version, shows }) => {
+      const at = await ready();
+      at.publish(2, HEAD);
+      const newest = at.tasks.delivery.changePresentation(at.taskId)?.revisions.at(-1);
+      if (!newest) throw new Error("No story revision 2");
+      const older = { ...newest, revision: 1, head: EARLIER };
+      at.tasks.delivery.updateChangePresentation(at.taskId, () => ({
+        revisions: [older, newest],
+        receipts: [],
+        ...(completion === "none"
+          ? {}
+          : {
+              completion: {
+                revision: completion === "newest" ? 2 : 1,
+                head: completion === "newest" ? HEAD : EARLIER,
+                contentHash: presentationContentHash(completion === "newest" ? newest : older),
+              },
+            }),
+        ...(publication === "newest"
+          ? { publication: bound(newest), published: bound(newest) }
+          : {}),
+        ...(publication === "older" ? { publication: bound(older), published: bound(older) } : {}),
+        ...(publication === "newest still sending"
+          ? { publication: bound(newest, "sending"), published: bound(older) }
+          : {}),
+      }));
+      seedDelivery(at.tasks, at.taskId, { headSha: version === "the story's" ? HEAD : PUSHED });
+      const answer = await at.call(
+        { id: "merge-meter" },
+        { did: [], ready: { revision: 2, title: "The meter reads true", head: HEAD } },
+      );
+      await tick();
+      const card = at.cards().find((entry) => entry.title === "The meter reads true");
+      if (shows) {
+        expect(answer).toContain("Showed the merge card from story revision 2");
+        expect(merges(card)).toHaveLength(1);
+      } else {
+        expect(answer).not.toContain("Showed the merge card");
+        expect(answer).toContain("Missing (card):");
+        expect(card).toBeUndefined();
+      }
+    },
+  );
+});

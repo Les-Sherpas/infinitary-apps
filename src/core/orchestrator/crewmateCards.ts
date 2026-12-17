@@ -615,8 +615,13 @@ export class CrewmateCards {
               : []),
           ];
           if (differs.length) throw new Error(savedStoryRefusal(differs));
-          const ledger = this.options.tasks.get(task.id)?.delivery?.presentation;
-          const head = ledger?.completion?.head ?? ledger?.published?.head;
+          // The version is the one `publish` checks the story against again:
+          // a story confirmed on its pushed branch and later published on a
+          // pull request keeps that older confirmation beside its publication
+          // (INF-14726).
+          const head = readyPresentation(
+            this.options.tasks.get(task.id)?.delivery?.presentation,
+          )?.head;
           if (!head)
             throw new Error(
               "The current story has not been published or completed for this destination.",

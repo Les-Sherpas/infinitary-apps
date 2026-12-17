@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
-import { BatchHostForge } from "../../../tests/helpers/batchHost";
+import { OwnPullHost } from "../../../tests/helpers/batchHost";
 import { BRANCH, HEAD, home, STORY, TASK } from "../../../tests/helpers/ownBatchChangeHome";
-import { ForgeError, type ForgePull, presentationCommitMessage } from "../forge";
+import { ForgeError, presentationCommitMessage } from "../forge";
 import { BATCH_OPEN_WORDS } from "./changePublication";
 import { MERGE_CARD_WORDS } from "./mergeCardSteps";
 
@@ -18,52 +18,9 @@ import { MERGE_CARD_WORDS } from "./mergeCardSteps";
 /** The number GitHub gave the change's own pull request. */
 const OWN = 906;
 
-/** The host, where the change's own pull request is opened on its pushed branch. */
-class OwnPullHost extends BatchHostForge {
-  own?: { title: string; body: string; state: "open" | "closed"; merged: boolean };
-
-  private ownChange() {
-    const own = this.own as NonNullable<OwnPullHost["own"]>;
-    return {
-      number: OWN,
-      url: `https://github.com/acme/meter/pull/${OWN}`,
-      branch: BRANCH,
-      headSha: this.pushed ?? "",
-      title: own.title,
-      body: own.body,
-    };
-  }
-  override async changeFor(branch: string) {
-    if (branch !== BRANCH || this.own?.state !== "open") return super.changeFor(branch);
-    this.calls.push(`changeFor ${branch}`);
-    return this.ownChange();
-  }
-  override async openChange(input: { branch: string; title: string; body: string }) {
-    if (input.branch !== BRANCH) return super.openChange(input);
-    this.calls.push(`openChange ${input.branch} ${input.title}`);
-    this.own = { title: input.title, body: input.body, state: "open", merged: false };
-    return this.ownChange();
-  }
-  override async pull(number: number): Promise<ForgePull> {
-    if (number !== OWN || !this.own) return super.pull(number);
-    this.calls.push(`pull ${number}`);
-    return {
-      number,
-      state: this.own.state,
-      merged: this.own.merged,
-      headSha: this.pushed ?? "",
-      base: "main",
-      branch: BRANCH,
-      headRepo: "acme/meter",
-      title: this.own.title,
-      readiness: "computing",
-    };
-  }
-}
-
 /** A change whose story open_change published on a pull request of its own, as a base asks. */
 async function publishedOnItsOwn() {
-  const forge = new OwnPullHost(HEAD);
+  const forge = new OwnPullHost(HEAD, BRANCH, OWN);
   const at = home({ forge });
   at.prepare();
   const said = await at.service.publication.open(TASK, {
