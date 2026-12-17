@@ -6405,6 +6405,7 @@
 "settingsSubscriptionsModelCheckBusy" = "Not checked: this account is busy. It checks again on its own later.";
 "settingsSubscriptionsModelCheckCannotRun" = "This account also offers models Infinitary can't run yet: %1$@.";
 "settingsSubscriptionsModelCheckCatalog" = "Infinitary's list of models it can run dates from %1$@.";
+"settingsSubscriptionsModelCheckChatGpt" = "This account also offers models that never run with a ChatGPT account: %1$@.";
 "settingsSubscriptionsModelCheckDone" = "Checked just now";
 "settingsSubscriptionsModelCheckDoneAsked" = "Checked just now as Codex %1$@";
 "settingsSubscriptionsModelCheckFailed" = "The check failed. It tries again on its own later.";

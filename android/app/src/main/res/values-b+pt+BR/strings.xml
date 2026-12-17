@@ -7598,6 +7598,7 @@
     <string name="settingsSubscriptionsModelCheckBusy">Não verificado: esta conta está ocupada. A verificação será repetida sozinha mais tarde.</string>
     <string name="settingsSubscriptionsModelCheckCannotRun">Esta conta também oferece modelos que o Infinitary ainda não pode usar: %1$s.</string>
     <string name="settingsSubscriptionsModelCheckCatalog">A lista de modelos que o Infinitary pode usar é de %1$s.</string>
+    <string name="settingsSubscriptionsModelCheckChatGpt">Esta conta também oferece modelos que nunca funcionam com uma conta do ChatGPT: %1$s.</string>
     <string name="settingsSubscriptionsModelCheckDone">Verificado agora mesmo</string>
     <string name="settingsSubscriptionsModelCheckDoneAsked">Verificado agora mesmo como Codex %1$s</string>
     <string name="settingsSubscriptionsModelCheckFailed">A verificação falhou. Ela será repetida sozinha mais tarde.</string>

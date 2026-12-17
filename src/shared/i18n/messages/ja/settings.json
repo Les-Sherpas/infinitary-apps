@@ -2214,6 +2214,7 @@
   "settingsSubscriptionsModelCheckBusy": "確認できませんでした: このアカウントは使用中です。後で自動的にもう一度確認します。",
   "settingsSubscriptionsModelCheckCannotRun": "このアカウントは、Infinitary がまだ実行できないモデルも提供しています: {models}。",
   "settingsSubscriptionsModelCheckCatalog": "Infinitary が実行できるモデルの一覧は {date} 時点のものです。",
+  "settingsSubscriptionsModelCheckChatGpt": "このアカウントは、ChatGPT アカウントでは実行できないモデルも提供しています: {models}。",
   "settingsSubscriptionsModelCheckDone": "たった今確認しました",
   "settingsSubscriptionsModelCheckDoneAsked": "たった今 Codex {version} として確認しました",
   "settingsSubscriptionsModelCheckFailed": "確認に失敗しました。後で自動的にもう一度確認します。",

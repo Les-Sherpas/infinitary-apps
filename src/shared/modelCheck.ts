@@ -37,13 +37,20 @@ export type ModelCheckOutcome = (typeof MODEL_CHECK_OUTCOMES)[number];
  *   since Codex leaves out every model a newer client needs;
  * - `catalogAt`: when the model catalog Infinitary runs from was published,
  *   since a model it does not define cannot run, however the account offers it;
- * - `cannotRun`: models the account's own list offers that this catalog
- *   does not define, present only when that list was read.
+ * - `cannotRun`: models a Codex account's own list offers that this
+ *   catalog does not define, present only when that list was read;
+ * - `failsWithChatGpt`: models a Codex account's list offers that the
+ *   catalog leaves out on purpose, since they always fail for a ChatGPT
+ *   account, so a newer catalog will not bring them.
  */
 export const modelCheckListSchema = z.object({
   clientVersion: z.string().max(40).optional(),
   catalogAt: z.number().optional(),
   cannotRun: z
+    .array(z.object({ id: z.string().max(200), name: z.string().max(200).optional() }))
+    .max(200)
+    .optional(),
+  failsWithChatGpt: z
     .array(z.object({ id: z.string().max(200), name: z.string().max(200).optional() }))
     .max(200)
     .optional(),

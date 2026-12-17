@@ -19,7 +19,7 @@ source:
   "#choose-which-account-does-what":
     "1a1ef5874691e74d"
   "#new-models":
-    "3ea6a11ce25fb668"
+    "90a694ffbd954c35"
   "#crew-speed":
     "5ecb43eed8fed359"
   "#when-an-allowance-runs-out":
@@ -226,8 +226,8 @@ Infinitary は各アカウントのモデルを、起動時、約 4 時間ごと
 Amazon Bedrock とカスタム API の接続は、この方法では確認しません。
 1 つのアカウントをすぐに確認するには、その **⋯** メニューを開いて **新しいモデルを確認** を選びます。
 利用枠は使わず、行には **たった今確認しました** か、確認できなかった理由が表示されます。
-Codex のアカウントでは、Infinitary が問い合わせた Codex のバージョンが行に表示されます。
-Codex または Grok のアカウントでは、Infinitary が実行できるモデルの一覧の日付と、アカウントが提供していても Infinitary がまだ実行できないモデルも表示されます。
+Codex または Grok のアカウントでは、Infinitary が実行できるモデルの一覧の日付も行に表示されます。
+Codex のアカウントでは、Infinitary が問い合わせた Codex のバージョン、アカウントが提供していても Infinitary がまだ実行できないモデル、ChatGPT アカウントでは実行できないモデル（GPT-5.5 など）も表示されます。
 
 ## 乗組員の速度 {#crew-speed}
 

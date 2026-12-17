@@ -19,7 +19,7 @@ source:
   "#choose-which-account-does-what":
     "1a1ef5874691e74d"
   "#new-models":
-    "3ea6a11ce25fb668"
+    "90a694ffbd954c35"
   "#crew-speed":
     "5ecb43eed8fed359"
   "#when-an-allowance-runs-out":
@@ -225,8 +225,8 @@ Eine Prüfung sendet keinen Prompt und verbraucht daher nichts von deinem Kontin
 Amazon Bedrock und Verbindungen über eine eigene API werden so nicht geprüft.
 Um ein Konto sofort zu prüfen, öffne sein Menü **⋯** und wähle **Nach neuen Modellen suchen**.
 Das verbraucht kein Kontingent, und die Zeile sagt danach **Gerade geprüft** oder warum die Prüfung nicht laufen konnte.
-Bei einem Codex-Konto nennt die Zeile die Codex-Version, als die Infinitary gefragt hat.
-Bei einem Codex- oder Grok-Konto nennt sie außerdem das Datum von Infinitarys Liste der Modelle, die es ausführen kann, und jedes Modell, das dein Konto anbietet und Infinitary noch nicht ausführen kann.
+Bei einem Codex- oder Grok-Konto nennt die Zeile außerdem das Datum von Infinitarys Liste der Modelle, die es ausführen kann.
+Bei einem Codex-Konto nennt sie die Codex-Version, als die Infinitary gefragt hat, jedes Modell, das dein Konto anbietet und Infinitary noch nicht ausführen kann, und jedes, das mit einem ChatGPT-Konto nie läuft, etwa GPT-5.5.
 
 ## Crew-Tempo {#crew-speed}
 

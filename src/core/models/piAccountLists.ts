@@ -73,6 +73,18 @@ export function codexClientVersion(): string {
     : CODEX_MODELS_CLIENT_VERSION;
 }
 
+/**
+ * Codex models Pi's Codex catalog leaves out on purpose, because Pi reports
+ * they always fail for a ChatGPT account (docs/model-lists.md, beside the
+ * line that names them). A Codex list still offers them, so a models check
+ * names them apart from a model a newer catalog may bring. Review this list
+ * with each Pi SDK update.
+ */
+export const CODEX_CHATGPT_UNSUPPORTED: ReadonlySet<string> = new Set([
+  "gpt-5.5",
+  "gpt-5.3-codex-spark",
+]);
+
 export const CODEX_MODELS_URL = "https://chatgpt.com/backend-api/codex/models";
 export const GROK_MODELS_URL = "https://api.x.ai/v1/models";
 

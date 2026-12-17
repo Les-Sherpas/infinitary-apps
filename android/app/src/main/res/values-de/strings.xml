@@ -7360,6 +7360,7 @@
     <string name="settingsSubscriptionsModelCheckBusy">Nicht geprüft: Dieses Konto ist gerade beschäftigt. Die Prüfung wird später automatisch wiederholt.</string>
     <string name="settingsSubscriptionsModelCheckCannotRun">Dieses Konto bietet auch Modelle an, die Infinitary noch nicht ausführen kann: %1$s.</string>
     <string name="settingsSubscriptionsModelCheckCatalog">Infinitarys Liste der Modelle, die es ausführen kann, stammt vom %1$s.</string>
+    <string name="settingsSubscriptionsModelCheckChatGpt">Dieses Konto bietet auch Modelle an, die mit einem ChatGPT-Konto nie laufen: %1$s.</string>
     <string name="settingsSubscriptionsModelCheckDone">Gerade geprüft</string>
     <string name="settingsSubscriptionsModelCheckDoneAsked">Gerade als Codex %1$s geprüft</string>
     <string name="settingsSubscriptionsModelCheckFailed">Die Prüfung ist fehlgeschlagen. Sie wird später automatisch wiederholt.</string>

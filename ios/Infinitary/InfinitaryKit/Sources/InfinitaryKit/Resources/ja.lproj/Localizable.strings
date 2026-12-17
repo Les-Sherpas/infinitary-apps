@@ -6405,6 +6405,7 @@
 "settingsSubscriptionsModelCheckBusy" = "確認できませんでした: このアカウントは使用中です。後で自動的にもう一度確認します。";
 "settingsSubscriptionsModelCheckCannotRun" = "このアカウントは、Infinitary がまだ実行できないモデルも提供しています: %1$@。";
 "settingsSubscriptionsModelCheckCatalog" = "Infinitary が実行できるモデルの一覧は %1$@ 時点のものです。";
+"settingsSubscriptionsModelCheckChatGpt" = "このアカウントは、ChatGPT アカウントでは実行できないモデルも提供しています: %1$@。";
 "settingsSubscriptionsModelCheckDone" = "たった今確認しました";
 "settingsSubscriptionsModelCheckDoneAsked" = "たった今 Codex %1$@ として確認しました";
 "settingsSubscriptionsModelCheckFailed" = "確認に失敗しました。後で自動的にもう一度確認します。";

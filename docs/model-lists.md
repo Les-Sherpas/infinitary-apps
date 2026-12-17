@@ -102,7 +102,7 @@ So the shipped list request is Codex client version 0.177.3, at or above every s
 The served starter list may raise it with no release, never lower it ("The served starter list").
 The account-list safety rail still applies if a particular account does not serve a starter.
 Pi bundles GPT-6.1 Terra in its Codex catalog, so Terra starts in medium in place of GPT-6.1 Sol, which keeps high (captain, 2026-11-02: "it should replace 6.1 sol in the default medium bucket").
-Pi's Codex catalog leaves out GPT-5.5 and GPT-5.3 Codex Spark, which Pi reports always fail for ChatGPT accounts.
+Pi's Codex catalog leaves out GPT-5.5 and GPT-5.3 Codex Spark, which Pi reports always fail for ChatGPT accounts; `CODEX_CHATGPT_UNSUPPORTED` names them for the models check, and changes when a Pi update changes which models it leaves out.
 Saved slot choices, including GPT-6 Sol, are preserved rather than silently reassigned on upgrade.
 The session adapter discards `AgentSession.steer()`'s queue disposition after awaiting the call.
 
@@ -152,9 +152,12 @@ The answer is one of a closed set (`ModelCheckOutcome`, `src/shared/modelCheck.t
 A checked Pi account's answer also says what can hold a model back (`ModelCheck.list`, INF-12506's finding 1), and the row says each on a line of its own:
 - the Codex client version Codex's list was asked as, on the main line: "Checked just now as Codex 0.178.0";
 - when the catalog Infinitary runs from was published: the pi.dev overlay's Last-Modified where it is newer than the data Pi ships, else that data's date (`PiAccountBackend.catalogDate`, which reads Pi's catalog store for the account);
-- for an account with its own list (Codex, Grok), each model the list offers that the catalog does not define, by its name; a Codex row whose `visibility` is not `list`, such as an internal review model, is never named (`ServedModel.hidden`).
+- for a Codex account, each model its list offers that the catalog does not define, by its name; a row whose `visibility` is not `list`, such as an internal review model, is never named (`ServedModel.hidden`);
+- apart from those, each offered model Pi's Codex catalog leaves out on purpose because it always fails for a ChatGPT account (`CODEX_CHATGPT_UNSUPPORTED` in `src/core/models/piAccountLists.ts`, the two models named under "Where "served" comes from"), said as never running with a ChatGPT account, since no newer catalog brings it.
 
-The first mate's `models-check` answer carries the same three facts, and its served line asks it to name the one that holds a missing model back.
+A Grok check names no offered model: xAI's list holds every model a key may use, image and video models included, so a model it names that Pi's chat catalog lacks is not one Infinitary is missing.
+
+The first mate's `models-check` answer carries the same facts, and its served line asks it to name the one that holds a missing model back.
 Neither a busy nor a failed check needs a second press, and the row says it runs again on its own: a busy read is deferred and starts again at the next allowance reading (`ServedModels.retryDeferred`), and a failed or too slow one waits for the schedule above, the next catalog pass or an opening of Settings → Intelligence once its gap has passed.
 A development run's `INFINITARY_PI_CATALOG_URL` (`src/core/standIns.ts`) points every Pi runtime's catalog at a stand-in pi.dev, so a press's catalog request can be checked live without reaching pi.dev; `accountStore.test.ts` checks the press through the real Pi backend against such a stand-in.
 Bedrock, custom connections and a paused account offer no item (`checksModelsFree`): Bedrock's check sends a request per model that AWS may bill, and a custom connection's listing sends the person's key to their server, so both stay on their own Sign in again and Fetch from server.

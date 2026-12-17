@@ -2302,6 +2302,7 @@
   "settingsSubscriptionsModelCheckBusy": "No comprobado: esta cuenta está ocupada. La comprobación se repetirá sola más tarde.",
   "settingsSubscriptionsModelCheckCannotRun": "Esta cuenta también ofrece modelos que Infinitary aún no puede usar: {models}.",
   "settingsSubscriptionsModelCheckCatalog": "La lista de modelos que Infinitary puede usar es del {date}.",
+  "settingsSubscriptionsModelCheckChatGpt": "Esta cuenta también ofrece modelos que nunca funcionan con una cuenta de ChatGPT: {models}.",
   "settingsSubscriptionsModelCheckDone": "Comprobado ahora mismo",
   "settingsSubscriptionsModelCheckDoneAsked": "Comprobado ahora mismo como Codex {version}",
   "settingsSubscriptionsModelCheckFailed": "La comprobación falló. Se repetirá sola más tarde.",

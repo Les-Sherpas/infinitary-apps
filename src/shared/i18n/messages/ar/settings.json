@@ -2434,6 +2434,7 @@
   "settingsSubscriptionsModelCheckBusy": "لم يتم التحقق: هذا الحساب مشغول. سيُعاد التحقق تلقائيًا لاحقًا.",
   "settingsSubscriptionsModelCheckCannotRun": "يقدّم هذا الحساب أيضًا نماذج لا يستطيع Infinitary تشغيلها بعد: {models}.",
   "settingsSubscriptionsModelCheckCatalog": "قائمة النماذج التي يستطيع Infinitary تشغيلها مؤرخة في {date}.",
+  "settingsSubscriptionsModelCheckChatGpt": "يقدّم هذا الحساب أيضًا نماذج لا تعمل أبدًا مع حساب ChatGPT: {models}.",
   "settingsSubscriptionsModelCheckDone": "تم التحقق الآن",
   "settingsSubscriptionsModelCheckDoneAsked": "تم التحقق الآن بصفته Codex {version}",
   "settingsSubscriptionsModelCheckFailed": "فشل التحقق. سيُعاد تلقائيًا لاحقًا.",

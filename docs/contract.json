@@ -65580,6 +65580,26 @@
                     "id"
                   ]
                 }
+              },
+              "failsWithChatGpt": {
+                "maxItems": 200,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "maxLength": 200
+                    },
+                    "name": {
+                      "type": "string",
+                      "maxLength": 200
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
               }
             }
           }

@@ -435,21 +435,20 @@ describe("Check for new models on a Pi account", () => {
   });
 
   // Intent: INF-12506's finding 1, which the captain chose to build: "a
-  // models check answers ... the catalog's date and any offered model this
-  // version cannot run".
-  it("answers when the catalog was published and each offered model it cannot run", async () => {
+  // models check answers ... the catalog's date"; and the captain's answer
+  // on its review, "Name unrunnable models for Codex accounts only": xAI's
+  // list names image and video models too, such as grok-imagine-image-2.0,
+  // which Pi's chat catalog never defines.
+  it("answers a Grok check with the catalog's date and names no offered model", async () => {
     const store = await grokStore();
     store.catalog.lastModified = "Wed, 01 Jan 2031 00:00:00 GMT";
-    store.onlyListed.push("grok-99-preview");
+    store.onlyListed.push("grok-imagine-image-2.0", "grok-99-preview");
 
     const answer = await store.checkAccount(store.accountId);
 
     expect(answer).toEqual({
       outcome: "checked",
-      list: {
-        catalogAt: Date.parse("2031-01-01T00:00:00Z"),
-        cannotRun: [{ id: "grok-99-preview" }],
-      },
+      list: { catalogAt: Date.parse("2031-01-01T00:00:00Z") },
     });
   });
 

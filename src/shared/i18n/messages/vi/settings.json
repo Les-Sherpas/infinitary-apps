@@ -2214,6 +2214,7 @@
   "settingsSubscriptionsModelCheckBusy": "Chưa kiểm tra: tài khoản này đang bận. Ứng dụng sẽ tự kiểm tra lại sau.",
   "settingsSubscriptionsModelCheckCannotRun": "Tài khoản này còn cung cấp các mô hình Infinitary chưa chạy được: {models}.",
   "settingsSubscriptionsModelCheckCatalog": "Danh sách mô hình Infinitary có thể chạy được cập nhật ngày {date}.",
+  "settingsSubscriptionsModelCheckChatGpt": "Tài khoản này còn cung cấp các mô hình không bao giờ chạy được với tài khoản ChatGPT: {models}.",
   "settingsSubscriptionsModelCheckDone": "Vừa kiểm tra xong",
   "settingsSubscriptionsModelCheckDoneAsked": "Vừa kiểm tra xong với tư cách Codex {version}",
   "settingsSubscriptionsModelCheckFailed": "Kiểm tra không thành công. Ứng dụng sẽ tự thử lại sau.",

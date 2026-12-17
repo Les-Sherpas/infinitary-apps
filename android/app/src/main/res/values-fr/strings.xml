@@ -7598,6 +7598,7 @@
     <string name="settingsSubscriptionsModelCheckBusy">Non vérifié : ce compte est occupé. La vérification sera relancée automatiquement plus tard.</string>
     <string name="settingsSubscriptionsModelCheckCannotRun">Ce compte propose aussi des modèles qu’Infinitary ne peut pas encore utiliser : %1$s.</string>
     <string name="settingsSubscriptionsModelCheckCatalog">La liste des modèles qu’Infinitary peut utiliser date du %1$s.</string>
+    <string name="settingsSubscriptionsModelCheckChatGpt">Ce compte propose aussi des modèles qui ne fonctionnent jamais avec un compte ChatGPT : %1$s.</string>
     <string name="settingsSubscriptionsModelCheckDone">Vérifié à l’instant</string>
     <string name="settingsSubscriptionsModelCheckDoneAsked">Vérifié à l’instant en tant que Codex %1$s</string>
     <string name="settingsSubscriptionsModelCheckFailed">La vérification a échoué. Elle sera relancée automatiquement plus tard.</string>

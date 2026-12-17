@@ -2346,6 +2346,7 @@
   "settingsSubscriptionsModelCheckBusy": "Не проверено: этот аккаунт занят. Позже он проверит снова сам.",
   "settingsSubscriptionsModelCheckCannotRun": "Этот аккаунт также предлагает модели, которые Infinitary пока не может запускать: {models}.",
   "settingsSubscriptionsModelCheckCatalog": "Список моделей, которые Infinitary может запускать, от {date}.",
+  "settingsSubscriptionsModelCheckChatGpt": "Этот аккаунт также предлагает модели, которые никогда не работают с аккаунтом ChatGPT: {models}.",
   "settingsSubscriptionsModelCheckDone": "Проверено только что",
   "settingsSubscriptionsModelCheckDoneAsked": "Проверено только что как Codex {version}",
   "settingsSubscriptionsModelCheckFailed": "Проверка не удалась. Позже она повторится сама.",

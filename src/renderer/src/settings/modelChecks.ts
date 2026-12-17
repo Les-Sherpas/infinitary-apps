@@ -65,8 +65,8 @@ export function checkLineText(outcome: ModelCheckOutcome, providerName: string):
 /**
  * What a checked read found about why a model may be missing, one line
  * each: the Codex version the list was asked as rides the main line, and
- * the catalog's date and any model the account offers that Infinitary
- * cannot run yet follow it.
+ * the catalog's date, any model the account offers that Infinitary cannot
+ * run yet, and any it offers that never runs with a ChatGPT account follow it.
  */
 export function checkedLines(list: ModelCheckList | undefined): {
   text: string;
@@ -87,6 +87,13 @@ export function checkedLines(list: ModelCheckList | undefined): {
       ? [
           m.settingsSubscriptionsModelCheckCannotRun({
             models: formatList(list.cannotRun.map((model) => model.name ?? model.id)),
+          }),
+        ]
+      : []),
+    ...(list?.failsWithChatGpt?.length
+      ? [
+          m.settingsSubscriptionsModelCheckChatGpt({
+            models: formatList(list.failsWithChatGpt.map((model) => model.name ?? model.id)),
           }),
         ]
       : []),

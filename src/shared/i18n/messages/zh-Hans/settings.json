@@ -2214,6 +2214,7 @@
   "settingsSubscriptionsModelCheckBusy": "未检查：此账户正忙。稍后会自动重新检查。",
   "settingsSubscriptionsModelCheckCannotRun": "此账户还提供 Infinitary 暂时无法运行的模型：{models}。",
   "settingsSubscriptionsModelCheckCatalog": "Infinitary 可运行的模型列表日期为 {date}。",
+  "settingsSubscriptionsModelCheckChatGpt": "此账户还提供使用 ChatGPT 账户时无法运行的模型：{models}。",
   "settingsSubscriptionsModelCheckDone": "刚刚已检查",
   "settingsSubscriptionsModelCheckDoneAsked": "刚刚以 Codex {version} 检查",
   "settingsSubscriptionsModelCheckFailed": "检查失败。稍后会自动重试。",

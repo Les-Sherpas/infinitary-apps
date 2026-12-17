@@ -13,7 +13,13 @@ import { PI_CATALOG_WINDOW_MS } from "../pi/modelRuntime";
 import { PiAccountBackend } from "../pi/piAccountBackend";
 import type { QuotaHttp } from "../quota/http";
 import { claudeListReader } from "./clientLists";
-import { codexClientVersion, codexListReader, grokListReader, railVerdict } from "./piAccountLists";
+import {
+  CODEX_CHATGPT_UNSUPPORTED,
+  codexClientVersion,
+  codexListReader,
+  grokListReader,
+  railVerdict,
+} from "./piAccountLists";
 import {
   type CatalogAccount,
   type CatalogReadSettled,
@@ -270,22 +276,29 @@ export function createAccountStore(
     return ownLists.reads(account.providerId) ? ownLists.refresh(accountId) : "ok";
   };
   // What a checked Pi account's read found about a missing model: the
-  // version Codex's list was asked as, when the catalog was published, and
-  // each model the account's own list offers that the catalog lacks.
+  // version Codex's list was asked as, when the catalog was published, and,
+  // for Codex alone, each model its list offers that the catalog lacks.
+  // Only Codex's list is gated by the version asked as; xAI's list names
+  // every kind of model a key may use, pictures and video included, so a
+  // Grok account gets the date alone.
   const checkedList = async (accountId: string, providerId: string): Promise<ModelCheckList> => {
     const catalogAt = await vault.piCatalogDate(accountId).catch(() => undefined);
-    const read = ownLists.reads(providerId) ? ownLists.read(accountId) : undefined;
+    if (providerId !== CODEX_PROVIDER_ID) return catalogAt !== undefined ? { catalogAt } : {};
+    const read = ownLists.read(accountId);
     const catalog = read ? new Set(vault.piCatalogIds(accountId) ?? []) : undefined;
-    const cannotRun =
+    const offered =
       read && catalog && catalog.size > 0
         ? read.models
             .filter((model) => !model.hidden && !catalog.has(model.id))
             .map((model) => ({ id: model.id, ...(model.name ? { name: model.name } : {}) }))
         : undefined;
+    const failsWithChatGpt = offered?.filter((model) => CODEX_CHATGPT_UNSUPPORTED.has(model.id));
+    const cannotRun = offered?.filter((model) => !CODEX_CHATGPT_UNSUPPORTED.has(model.id));
     return {
-      ...(providerId === CODEX_PROVIDER_ID ? { clientVersion: codexClientVersion() } : {}),
+      clientVersion: codexClientVersion(),
       ...(catalogAt !== undefined ? { catalogAt } : {}),
       ...(cannotRun ? { cannotRun } : {}),
+      ...(failsWithChatGpt?.length ? { failsWithChatGpt } : {}),
     };
   };
   const checkAccount = async (accountId: string): Promise<ModelCheck> => {

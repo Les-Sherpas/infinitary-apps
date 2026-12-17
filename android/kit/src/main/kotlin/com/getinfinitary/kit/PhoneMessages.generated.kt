@@ -6648,6 +6648,7 @@ object PhoneMessages {
     fun `settingsSubscriptionsModelCheckBusy`(): String = PhoneWords.format("settingsSubscriptionsModelCheckBusy", listOf())
     fun `settingsSubscriptionsModelCheckCannotRun`(`models`: String): String = PhoneWords.format("settingsSubscriptionsModelCheckCannotRun", listOf(`models`))
     fun `settingsSubscriptionsModelCheckCatalog`(`date`: String): String = PhoneWords.format("settingsSubscriptionsModelCheckCatalog", listOf(`date`))
+    fun `settingsSubscriptionsModelCheckChatGpt`(`models`: String): String = PhoneWords.format("settingsSubscriptionsModelCheckChatGpt", listOf(`models`))
     fun `settingsSubscriptionsModelCheckDone`(): String = PhoneWords.format("settingsSubscriptionsModelCheckDone", listOf())
     fun `settingsSubscriptionsModelCheckDoneAsked`(`version`: String): String = PhoneWords.format("settingsSubscriptionsModelCheckDoneAsked", listOf(`version`))
     fun `settingsSubscriptionsModelCheckFailed`(): String = PhoneWords.format("settingsSubscriptionsModelCheckFailed", listOf())

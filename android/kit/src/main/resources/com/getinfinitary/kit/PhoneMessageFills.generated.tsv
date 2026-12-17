@@ -6642,6 +6642,7 @@ settingsSubscriptionsMenuUseResetsDetail
 settingsSubscriptionsModelCheckBusy		
 settingsSubscriptionsModelCheckCannotRun	models	
 settingsSubscriptionsModelCheckCatalog	date	
+settingsSubscriptionsModelCheckChatGpt	models	
 settingsSubscriptionsModelCheckDone		
 settingsSubscriptionsModelCheckDoneAsked	version	
 settingsSubscriptionsModelCheckFailed		

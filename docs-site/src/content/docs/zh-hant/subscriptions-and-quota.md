@@ -19,7 +19,7 @@ source:
   "#choose-which-account-does-what":
     "1a1ef5874691e74d"
   "#new-models":
-    "3ea6a11ce25fb668"
+    "90a694ffbd954c35"
   "#crew-speed":
     "5ecb43eed8fed359"
   "#when-an-allowance-runs-out":
@@ -225,8 +225,8 @@ Infinitary 會在啟動時、大約每四小時、你的方案變更後不久，
 Amazon Bedrock 與自訂 API 連線不會這樣檢查。
 要立即檢查某個帳號，打開它的 **⋯** 選單並選擇 **檢查新模型**。
 這不佔用額度，之後該列會顯示 **剛剛已檢查**，或說明無法檢查的原因。
-對於 Codex 帳號，該列會顯示 Infinitary 詢問時使用的 Codex 版本。
-對於 Codex 或 Grok 帳號，它還會顯示 Infinitary 可執行的模型列表的日期，並列出你的帳號提供但 Infinitary 暫時無法執行的模型。
+對於 Codex 或 Grok 帳號，該列還會顯示 Infinitary 可執行的模型列表的日期。
+對於 Codex 帳號，它會顯示 Infinitary 詢問時使用的 Codex 版本，列出你的帳號提供但 Infinitary 暫時無法執行的模型，以及使用 ChatGPT 帳號時始終無法執行的模型，例如 GPT-5.5。
 
 ## 船員速度 {#crew-speed}
 

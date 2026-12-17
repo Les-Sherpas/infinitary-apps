@@ -5,7 +5,7 @@ Codex's list leaves out a model whose lowest client version is above the one Inf
 
 What the first mate is now told, in the `models-check` line `app_state` serves under `intelligence`:
 
-- A checked answer may carry `clientVersion` (the Codex client version the list was asked as), `catalogAt` (when the model catalog Infinitary runs from was published) and `cannotRun` (models the account offers that this catalog cannot run yet).
+- A checked answer may carry `clientVersion` (the Codex client version the list was asked as), `catalogAt` (when the model catalog Infinitary runs from was published), `cannotRun` (models a Codex account offers that this catalog cannot run yet) and `failsWithChatGpt` (models a Codex account offers that never run with a ChatGPT account, so no newer catalog brings them).
 - When a model is missing, name the one of these that holds it back; if none does, say the account's list does not offer it.
 
 The line's one home is that catalog line. The fixed context does not change: the catalog is read through `app_state`.

@@ -87,8 +87,10 @@ describe("the line a check leaves under its row", () => {
 
   // Intent: INF-12506's finding 1, which the captain chose to build: the
   // check "answers the version asked as, the catalog's date and any offered
-  // model this version cannot run", shown in Settings → Intelligence.
-  it("names the Codex version asked as, the catalog's date and each offered model it cannot run", async () => {
+  // model this version cannot run", shown in Settings → Intelligence; and
+  // the captain's answer on its review, "Name models Pi leaves out on
+  // purpose separately".
+  it("names the Codex version asked as, the catalog's date, each offered model it cannot run and each that never runs with ChatGPT", async () => {
     setComputerLocale("en-US");
     const codex = { id: "acct_codex", providerId: CODEX_PROVIDER_ID };
     const pressed = checkModels(codex);
@@ -97,7 +99,8 @@ describe("the line a check leaves under its row", () => {
       list: {
         clientVersion: "0.178.0",
         catalogAt: Date.parse("2026-12-11T12:00:00Z"),
-        cannotRun: [{ id: "gpt-5.5", name: "GPT-5.5" }, { id: "gpt-7-preview" }],
+        cannotRun: [{ id: "gpt-6.3-astra", name: "GPT-6.3-Astra" }, { id: "gpt-7-preview" }],
+        failsWithChatGpt: [{ id: "gpt-5.5", name: "GPT-5.5" }],
       },
     });
     await pressed;
@@ -107,7 +110,8 @@ describe("the line a check leaves under its row", () => {
       text: "Checked just now as Codex 0.178.0",
       details: [
         "Infinitary's list of models it can run dates from Dec 11, 2026.",
-        "This account also offers models Infinitary can't run yet: GPT-5.5 and gpt-7-preview.",
+        "This account also offers models Infinitary can't run yet: GPT-6.3-Astra and gpt-7-preview.",
+        "This account also offers models that never run with a ChatGPT account: GPT-5.5.",
       ],
     });
     setComputerLocale(null);

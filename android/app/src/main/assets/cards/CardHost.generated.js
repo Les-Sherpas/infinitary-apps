@@ -198467,6 +198467,38 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Infinitary's list of models it can run dates from ${date2}.`;
   }
+  function settingsSubscriptionsModelCheckChatGpt(input2) {
+    const models = input2.models;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يقدّم هذا الحساب أيضًا نماذج لا تعمل أبدًا مع حساب ChatGPT: ${models}.`;
+      case "de":
+        return `Dieses Konto bietet auch Modelle an, die mit einem ChatGPT-Konto nie laufen: ${models}.`;
+      case "es":
+        return `Esta cuenta también ofrece modelos que nunca funcionan con una cuenta de ChatGPT: ${models}.`;
+      case "fr":
+        return `Ce compte propose aussi des modèles qui ne fonctionnent jamais avec un compte ChatGPT : ${models}.`;
+      case "ja":
+        return `このアカウントは、ChatGPT アカウントでは実行できないモデルも提供しています: ${models}。`;
+      case "ko":
+        return `이 계정은 ChatGPT 계정으로는 실행되지 않는 모델도 제공합니다: ${models}.`;
+      case "pt-BR":
+        return `Esta conta também oferece modelos que nunca funcionam com uma conta do ChatGPT: ${models}.`;
+      case "ru":
+        return `Этот аккаунт также предлагает модели, которые никогда не работают с аккаунтом ChatGPT: ${models}.`;
+      case "vi":
+        return `Tài khoản này còn cung cấp các mô hình không bao giờ chạy được với tài khoản ChatGPT: ${models}.`;
+      case "zh-Hans":
+        return `此账户还提供使用 ChatGPT 账户时无法运行的模型：${models}。`;
+      case "zh-Hant":
+        return `此帳號還提供使用 ChatGPT 帳號時無法執行的模型：${models}。`;
+      case "en-XA":
+        return `[Ţĥîš áççöûñţ áļšö öƒƒéŕš ɱöðéļš ţĥáţ ñéṽéŕ ŕûñ ŵîţĥ á ÇĥáţĜÞŢ áççöûñţ: ${models}. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This account also offers models that never run with a ChatGPT account: ‬${models}‮.‬`;
+    }
+    return `This account also offers models that never run with a ChatGPT account: ${models}.`;
+  }
   function settingsSubscriptionsModelCheckDone() {
     switch (currentLanguage()) {
       case "ar":
@@ -243547,6 +243579,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsSubscriptionsModelCheckBusy,
     settingsSubscriptionsModelCheckCannotRun,
     settingsSubscriptionsModelCheckCatalog,
+    settingsSubscriptionsModelCheckChatGpt,
     settingsSubscriptionsModelCheckDone,
     settingsSubscriptionsModelCheckDoneAsked,
     settingsSubscriptionsModelCheckFailed,
@@ -249989,6 +250022,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsSubscriptionsModelCheckBusy": [],
     "settingsSubscriptionsModelCheckCannotRun": ["models"],
     "settingsSubscriptionsModelCheckCatalog": ["date"],
+    "settingsSubscriptionsModelCheckChatGpt": ["models"],
     "settingsSubscriptionsModelCheckDone": [],
     "settingsSubscriptionsModelCheckDoneAsked": ["version"],
     "settingsSubscriptionsModelCheckFailed": [],
