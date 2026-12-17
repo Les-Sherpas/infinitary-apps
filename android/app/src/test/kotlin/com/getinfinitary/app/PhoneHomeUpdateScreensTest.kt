@@ -115,9 +115,10 @@ class PhoneHomeUpdateScreensTest : PhoneScreenFixture() {
         compose.onNodeWithTag("home-update-stops-toggle").assertTextEquals("Running tasks (3)").performClick()
         compose.onNodeWithTag("home-update-stops-list").assertIsDisplayed()
         compose.onNodeWithText(RUNNING_TASKS[0]).assertExists()
-        compose.onNodeWithTag("settings-sheet").performScrollToNode(hasTestTag("home-update-later"))
-        compose.onNodeWithTag("home-update-later").assertIsDisplayed()
         picture("home-update-saving-row-open")
+        val list = compose.onNodeWithTag("home-update-stops-list").fetchSemanticsNode().boundsInRoot
+        val later = compose.onNodeWithTag("home-update-later").fetchSemanticsNode().boundsInRoot
+        assertTrue("Update later sits under the open list", later.top >= list.bottom)
     }
 
     @Test fun confirmationWithNoRunningTask() {
