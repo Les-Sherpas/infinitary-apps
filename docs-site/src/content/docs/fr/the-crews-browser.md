@@ -3,7 +3,7 @@ source:
   start:
     "97a4321c6dc93ec5"
   "#a-tasks-own-browser":
-    "d4cc7135831250fe"
+    "3ee678d55900e96f"
   "#how-it-finds-pages":
     "07592330cd06580f"
   "#watch-it-work":
@@ -45,6 +45,7 @@ Si l’ordinateur de travail est déconnecté quand l’ordinateur principal dé
 Le navigateur s’exécute sur l’ordinateur où s’exécute la tâche, et appartient à cette seule tâche.
 Il démarre vide et déconnecté de tout, séparé de votre propre navigateur, si bien qu’il n’utilise jamais les connexions, l’historique ni les mots de passe enregistrés de votre navigateur.
 Quand Google Chrome ou Microsoft Edge est installé sur cet ordinateur, le navigateur de la tâche s’exécute dedans, séparé de la même façon ; sinon, il utilise celui d’Infinitary.
+Google refuse la connexion dans un navigateur intégré à une app : une connexion à Google dans le navigateur d’une tâche demande donc Google Chrome sur cet ordinateur ; sans lui, la ligne sous le champ d’adresse le dit.
 Sur un ordinateur géré par votre organisation, son administrateur peut imposer Chrome ou Edge : chaque navigateur démarre alors avec un profil neuf, sous la stratégie de navigateur de l’organisation, et si aucun n’est utilisable, le navigateur ne s’ouvre pas, et l’équipier et l’onglet Navigateur disent pourquoi.
 Sa fenêtre reste réduite, et les images que l’équipier prend de la page ne l’amènent jamais sur votre écran.
 Elle peut apparaître un instant quand un site ouvre une deuxième page, et sous Linux aussi quand le navigateur s’ouvre.

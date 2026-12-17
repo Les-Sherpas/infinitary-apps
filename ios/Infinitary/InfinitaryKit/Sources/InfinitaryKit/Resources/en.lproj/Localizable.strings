@@ -685,6 +685,8 @@
 "cardBrowserEngineWouldNotStart" = "Your organization lets the crew's browser open only in an installed Chrome or Edge, and %1$@ on the computer that runs this task did not start.";
 "cardBrowserFit" = "Fit";
 "cardBrowserForward" = "Forward";
+"cardBrowserGoogleRefused" = "Google refuses sign-in in browsers built into apps. Once Google Chrome is on the browser's computer, task browsers use it.";
+"cardBrowserGoogleRefusedHeld" = "Google refuses sign-in in browsers built into apps. Install Google Chrome on the browser's computer, then return control.";
 "cardBrowserHandFailed" = "%1$@ could not hand the browser over right now.";
 "cardBrowserHttpUpdate" = "Infinitary on the computer this browser runs on needs an update before it can open a site over http.";
 "cardBrowserManage" = "Manage";

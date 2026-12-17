@@ -10,6 +10,7 @@ import {
   browserDriverOf,
   CLOSE_PAGE_LABEL,
   canOpenAgain,
+  googleRefusedWords,
   heldHttpOffer,
   NOT_NOW_LABEL,
   notSecureAddress,
@@ -885,10 +886,14 @@ export function TaskBrowserView({
       : fact?.state === "open" && fact.blocked
         ? blockedWords(fact.site, fact.blocked, driver)
         : undefined;
+  // Google's own refusal of a sign-in in the built-in engine: the line says why and what helps.
+  const googleRefused =
+    fact?.state === "open" && fact.googleRefused ? googleRefusedWords(driver) : undefined;
   const noticeWords =
     addressRefusal?.text ??
     unanswered ??
     blocked ??
+    googleRefused ??
     (standing === "same" ? undefined : STALE_ATTACHMENT_WORDS[standing]);
   // A request docks beside the page it asked about, never beside another,
   // and only while that page is the captain's; any other card docks beside
@@ -930,7 +935,15 @@ export function TaskBrowserView({
     noticeWords === undefined ? null : (
       <div
         data-browser-notice={
-          addressRefusal ? "address" : unanswered ? "unanswered" : blocked ? "blocked" : standing
+          addressRefusal
+            ? "address"
+            : unanswered
+              ? "unanswered"
+              : blocked
+                ? "blocked"
+                : googleRefused
+                  ? "google-refused"
+                  : standing
         }
         ref={httpUrl === undefined ? noticeFit.ref : undefined}
         title={httpUrl === undefined ? noticeFit.title : undefined}

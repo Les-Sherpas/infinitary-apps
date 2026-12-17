@@ -123,6 +123,8 @@
     "one": "One task browser is already open on this computer. Stop it, then press the button again.",
     "other": "{number} task browsers are already open on this computer. Stop one, then press the button again."
   },
+  "cardBrowserGoogleRefused": "Google refuses sign-in in browsers built into apps. Once Google Chrome is on the browser's computer, task browsers use it.",
+  "cardBrowserGoogleRefusedHeld": "Google refuses sign-in in browsers built into apps. Install Google Chrome on the browser's computer, then return control.",
   "cardBrowserHandFailed": "{place} could not hand the browser over right now.",
   "cardBrowserHttpUpdate": "Infinitary on the computer this browser runs on needs an update before it can open a site over http.",
   "cardBrowserManage": "Manage",

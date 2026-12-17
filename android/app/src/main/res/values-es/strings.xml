@@ -873,6 +873,8 @@
         <item quantity="many">Ya hay %2$s navegadores de tarea abiertos en la computadora que ejecuta esta tarea. Detén uno y vuelve a pulsar el botón.</item>
         <item quantity="other">Ya hay %2$s navegadores de tarea abiertos en la computadora que ejecuta esta tarea. Detén uno y vuelve a pulsar el botón.</item>
     </plurals>
+    <string name="cardBrowserGoogleRefused">Google rechaza el inicio de sesión en navegadores integrados en apps. Con Google Chrome en la computadora del navegador, los navegadores de tareas lo usan.</string>
+    <string name="cardBrowserGoogleRefusedHeld">Google rechaza el inicio de sesión en navegadores integrados en apps. Instala Google Chrome en la computadora del navegador y devuelve el control.</string>
     <string name="cardBrowserHandFailed">%1$s no pudo ceder el navegador en este momento.</string>
     <string name="cardBrowserHttpUpdate">Infinitary en la computadora donde se ejecuta este navegador necesita una actualización antes de poder abrir un sitio por http.</string>
     <string name="cardBrowserManage">Administrar</string>

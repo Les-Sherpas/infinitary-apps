@@ -873,6 +873,8 @@
         <item quantity="many">Já há %2$s navegadores de tarefa abertos no computador que executa esta tarefa. Pare um e pressione o botão de novo.</item>
         <item quantity="other">Já há %2$s navegadores de tarefa abertos no computador que executa esta tarefa. Pare um e pressione o botão de novo.</item>
     </plurals>
+    <string name="cardBrowserGoogleRefused">O Google recusa o login em navegadores embutidos em apps. Com o Google Chrome no computador do navegador, os navegadores de tarefa usam ele.</string>
+    <string name="cardBrowserGoogleRefusedHeld">O Google recusa o login em navegadores embutidos em apps. Instale o Google Chrome no computador do navegador e devolva o controle.</string>
     <string name="cardBrowserHandFailed">%1$s não conseguiu passar o navegador agora.</string>
     <string name="cardBrowserHttpUpdate">O Infinitary no computador em que este navegador roda precisa de uma atualização antes de poder abrir um site por http.</string>
     <string name="cardBrowserManage">Gerenciar</string>

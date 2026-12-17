@@ -910,6 +910,8 @@
         <item quantity="many">%2$s przeglądarek zadań jest już otwartych na tym komputerze. Zatrzymaj jedną z nich, a potem naciśnij przycisk ponownie.</item>
         <item quantity="other">%2$s przeglądarek zadań jest już otwartych na tym komputerze. Zatrzymaj jedną z nich, a potem naciśnij przycisk ponownie.</item>
     </plurals>
+    <string name="cardBrowserGoogleRefused">Google odmawia logowania w przeglądarkach wbudowanych w aplikacje. Gdy na komputerze przeglądarki jest Google Chrome, przeglądarki zadań go używają.</string>
+    <string name="cardBrowserGoogleRefusedHeld">Google odmawia logowania w przeglądarkach wbudowanych w aplikacje. Zainstaluj Google Chrome na komputerze przeglądarki, a potem oddaj sterowanie.</string>
     <string name="cardBrowserHandFailed">%1$s nie może teraz przekazać przeglądarki.</string>
     <string name="cardBrowserHttpUpdate">Infinitary na komputerze, na którym działa ta przeglądarka, wymaga aktualizacji, zanim będzie mogło otworzyć stronę przez http.</string>
     <string name="cardBrowserManage">Zarządzaj</string>

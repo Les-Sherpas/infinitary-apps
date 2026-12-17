@@ -685,6 +685,8 @@
 "cardBrowserEngineWouldNotStart" = "組織の設定により、クルーのブラウザーはインストール済みの Chrome か Edge でしか開けませんが、このタスクを実行しているコンピューターで %1$@ が起動しませんでした。";
 "cardBrowserFit" = "合わせる";
 "cardBrowserForward" = "進む";
+"cardBrowserGoogleRefused" = "Google はアプリに組み込まれたブラウザーでのログインを拒否します。ブラウザーのコンピューターに Google Chrome があれば、タスクのブラウザーはそれを使います。";
+"cardBrowserGoogleRefusedHeld" = "Google はアプリに組み込まれたブラウザーでのログインを拒否します。ブラウザーのコンピューターに Google Chrome をインストールしてから、操作を返してください。";
 "cardBrowserHandFailed" = "%1$@ は今、ブラウザを引き渡せませんでした。";
 "cardBrowserHttpUpdate" = "http でサイトを開くには、このブラウザが動いているコンピュータの Infinitary をアップデートする必要があります。";
 "cardBrowserManage" = "管理";
