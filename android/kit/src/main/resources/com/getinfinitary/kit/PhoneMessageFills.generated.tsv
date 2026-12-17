@@ -2042,6 +2042,8 @@ feedContainerFinished
 feedContainerStopped		
 feedCrewMemoryHeld	program	
 feedCrewMemoryHeldAny		
+feedCrewMemoryRefused	program	
+feedCrewMemoryRefusedAny		
 feedCrewMemoryStopped	program	
 feedCrewMemoryStoppedAny		
 feedDeliveryBatched		
