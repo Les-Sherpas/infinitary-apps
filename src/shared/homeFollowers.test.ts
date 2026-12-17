@@ -76,6 +76,15 @@ describe("the computers that follow the first mate's computer", () => {
     ]);
   });
 
+  // The plan's preview shows a computer that needs a person as one that never follows by itself.
+  it("marks a computer on the same version whose system package a person updates", () => {
+    const { otherVersion: _other, ...box } = ubuntu;
+    const matched: DeviceView = { ...box, workVersion: "0.8.20-alpha.211" };
+    expect(homeFollowersOf([matched])).toEqual([
+      { id: "box", name: "Ubuntu box", version: "0.8.20-alpha.211", step: "same", byHand: true },
+    ]);
+  });
+
   it("says a computer out of reach catches up later and one that is ahead runs newer", () => {
     const away: DeviceView = {
       id: "air",

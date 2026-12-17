@@ -7036,6 +7036,8 @@
     <string name="settingsHomeFollowerAsks">ينتظر أن تحدّثه في الأجهزة.</string>
     <string name="settingsHomeFollowerAway">يلحق في المرة القادمة التي يتصل فيها.</string>
     <string name="settingsHomeFollowerBehind">يلحق بالنسخة %1$s من تلقاء نفسه.</string>
+    <string name="settingsHomeFollowerByHand">حدّثه في الأجهزة بعد %1$s.</string>
+    <string name="settingsHomeFollowerByHandHere">حدّثه في الأجهزة بعد هذا الحاسوب.</string>
     <string name="settingsHomeFollowerCannot">لا يستطيع اللحاق من تلقاء نفسه.</string>
     <string name="settingsHomeFollowerFailed">تعذّر الحصول على %1$s.</string>
     <string name="settingsHomeFollowerGetting">جارٍ الحصول على %3$s ليطابق %1$s، %2$s٪.</string>

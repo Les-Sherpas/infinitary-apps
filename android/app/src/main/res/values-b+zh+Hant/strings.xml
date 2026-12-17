@@ -5966,6 +5966,8 @@
     <string name="settingsHomeFollowerAsks">等你在裝置中更新它。</string>
     <string name="settingsHomeFollowerAway">下次連線時跟上。</string>
     <string name="settingsHomeFollowerBehind">正在自動跟上 %1$s。</string>
+    <string name="settingsHomeFollowerByHand">在 %1$s 之後，請在裝置中更新它。</string>
+    <string name="settingsHomeFollowerByHandHere">在這台電腦之後，請在裝置中更新它。</string>
     <string name="settingsHomeFollowerCannot">無法自動跟上。</string>
     <string name="settingsHomeFollowerFailed">無法取得 %1$s。</string>
     <string name="settingsHomeFollowerGetting">正在取得 %3$s 以與 %1$s 一致，%2$s%%。</string>

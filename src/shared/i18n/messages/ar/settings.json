@@ -1124,6 +1124,8 @@
   "settingsHomeFollowerAsks": "ينتظر أن تحدّثه في الأجهزة.",
   "settingsHomeFollowerAway": "يلحق في المرة القادمة التي يتصل فيها.",
   "settingsHomeFollowerBehind": "يلحق بالنسخة {version} من تلقاء نفسه.",
+  "settingsHomeFollowerByHand": "حدّثه في الأجهزة بعد {name}.",
+  "settingsHomeFollowerByHandHere": "حدّثه في الأجهزة بعد هذا الحاسوب.",
   "settingsHomeFollowerCannot": "لا يستطيع اللحاق من تلقاء نفسه.",
   "settingsHomeFollowerFailed": "تعذّر الحصول على {version}.",
   "settingsHomeFollowerGetting": "جارٍ الحصول على {version} ليطابق {name}، {percent}٪.",

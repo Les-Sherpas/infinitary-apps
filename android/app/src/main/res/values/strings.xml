@@ -6180,6 +6180,8 @@
     <string name="settingsHomeFollowerAsks">Waits for you to update it in Devices.</string>
     <string name="settingsHomeFollowerAway">Catches up the next time it connects.</string>
     <string name="settingsHomeFollowerBehind">Catching up to %1$s by itself.</string>
+    <string name="settingsHomeFollowerByHand">Update it in Devices after %1$s.</string>
+    <string name="settingsHomeFollowerByHandHere">Update it in Devices after this computer.</string>
     <string name="settingsHomeFollowerCannot">Cannot catch up by itself.</string>
     <string name="settingsHomeFollowerFailed">Could not get %1$s.</string>
     <string name="settingsHomeFollowerGetting">Getting %3$s to match %1$s, %2$s%%.</string>

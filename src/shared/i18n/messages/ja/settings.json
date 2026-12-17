@@ -1024,6 +1024,8 @@
   "settingsHomeFollowerAsks": "「デバイス」でアップデートされるのを待っています。",
   "settingsHomeFollowerAway": "次に接続したときに追いつきます。",
   "settingsHomeFollowerBehind": "{version} へ自動でアップデート中です。",
+  "settingsHomeFollowerByHand": "{name} の後に「デバイス」でアップデートしてください。",
+  "settingsHomeFollowerByHandHere": "このコンピューターの後に「デバイス」でアップデートしてください。",
   "settingsHomeFollowerCannot": "自動では追いつけません。",
   "settingsHomeFollowerFailed": "{version} を取得できませんでした。",
   "settingsHomeFollowerGetting": "{name} に合わせて {version} を取得中です：{percent}%。",

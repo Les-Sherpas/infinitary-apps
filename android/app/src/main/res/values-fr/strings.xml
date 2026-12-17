@@ -6394,6 +6394,8 @@
     <string name="settingsHomeFollowerAsks">Attend que vous le mettiez à jour dans Appareils.</string>
     <string name="settingsHomeFollowerAway">Se met à jour à sa prochaine connexion.</string>
     <string name="settingsHomeFollowerBehind">Passe à %1$s de lui-même.</string>
+    <string name="settingsHomeFollowerByHand">Mettez-le à jour dans Appareils après %1$s.</string>
+    <string name="settingsHomeFollowerByHandHere">Mettez-le à jour dans Appareils après cet ordinateur.</string>
     <string name="settingsHomeFollowerCannot">Ne peut pas se mettre à jour de lui-même.</string>
     <string name="settingsHomeFollowerFailed">Impossible d’obtenir %1$s.</string>
     <string name="settingsHomeFollowerGetting">Récupère %3$s pour suivre %1$s : %2$s %%.</string>

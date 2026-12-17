@@ -64,6 +64,8 @@ export const homeFollowerSchema = z.object({
   problem: z.string().max(600).optional(),
   /** The view that asked: its own computer, which its window names as this computer. */
   asker: z.literal(true).optional(),
+  /** On the home's version, and a person updates it in Settings → Devices once the home moves on. */
+  byHand: z.literal(true).optional(),
 });
 export type HomeFollower = z.infer<typeof homeFollowerSchema>;
 

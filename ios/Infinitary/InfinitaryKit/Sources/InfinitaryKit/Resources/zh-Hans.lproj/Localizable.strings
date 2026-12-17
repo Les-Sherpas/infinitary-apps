@@ -5321,6 +5321,8 @@
 "settingsHomeFollowerAsks" = "等你在设备中更新它。";
 "settingsHomeFollowerAway" = "下次连接时跟上。";
 "settingsHomeFollowerBehind" = "正在自动跟上 %1$@。";
+"settingsHomeFollowerByHand" = "在 %1$@ 之后，请在设备中更新它。";
+"settingsHomeFollowerByHandHere" = "在这台电脑之后，请在设备中更新它。";
 "settingsHomeFollowerCannot" = "无法自动跟上。";
 "settingsHomeFollowerFailed" = "未能获取 %1$@。";
 "settingsHomeFollowerGetting" = "正在获取 %3$@ 以与 %1$@ 一致，%2$@%%。";

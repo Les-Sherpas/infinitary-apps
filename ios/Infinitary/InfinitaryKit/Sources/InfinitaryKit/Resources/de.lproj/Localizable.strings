@@ -5321,6 +5321,8 @@
 "settingsHomeFollowerAsks" = "Wartet, bis du ihn unter Geräte aktualisierst.";
 "settingsHomeFollowerAway" = "Zieht nach, sobald er sich das nächste Mal verbindet.";
 "settingsHomeFollowerBehind" = "Zieht von selbst auf %1$@ nach.";
+"settingsHomeFollowerByHand" = "Aktualisiere ihn nach %1$@ unter Geräte.";
+"settingsHomeFollowerByHandHere" = "Aktualisiere ihn nach diesem Computer unter Geräte.";
 "settingsHomeFollowerCannot" = "Kann nicht von selbst nachziehen.";
 "settingsHomeFollowerFailed" = "%1$@ konnte nicht geladen werden.";
 "settingsHomeFollowerGetting" = "Lädt %3$@, passend zu %1$@: %2$@ %%.";

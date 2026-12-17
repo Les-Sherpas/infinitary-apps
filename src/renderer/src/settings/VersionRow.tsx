@@ -3,7 +3,7 @@ import * as m from "@shared/i18n/messages.generated";
 import { type ReleaseNotesView, type ShownReleaseNote, versionName } from "@shared/releaseTracking";
 import type React from "react";
 import { useEffect, useId, useRef, useState } from "react";
-import { readHomeUpdate, useHomeUpdateState } from "../app/homeUpdateState";
+import { readHomeUpdate, useFollowersMoving, useHomeUpdateState } from "../app/homeUpdateState";
 import { showReleaseNote } from "../app/shellCommands";
 import { useShellStore } from "../app/store";
 import { useUpdateState } from "../app/updateState";
@@ -105,9 +105,13 @@ export function VersionRow() {
  */
 function FollowersHere() {
   const update = useHomeUpdateState((s) => s.update);
+  // Its rows say what follows this computer's own update, so they read again as that moves too.
+  const own = useUpdateState((s) => `${s.status?.phase} ${s.status?.latestVersion}`);
+  useFollowersMoving();
+  // biome-ignore lint/correctness/useExhaustiveDependencies: own is what moved, not what is read.
   useEffect(() => {
     void readHomeUpdate();
-  }, []);
+  }, [own]);
   if (!update) return null;
   return <HomeFollowers update={update} name={null} inReach />;
 }

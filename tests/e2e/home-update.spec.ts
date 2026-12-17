@@ -68,6 +68,8 @@ async function armFromView(view: LaunchedApp, shots: string): Promise<Locator> {
   const row = view.page.locator("[data-home-update]");
   await expect(row).toHaveAttribute("data-home-update", "offered");
   await expect(row).toContainText(m.settingsHomeUpdateFirstMate());
+  // The plan keeps the command working: its focus rests on Update, past Check for updates.
+  await untilFocused(row.getByRole("button", { name: m.viewHomeUpdateButton({ name: HOME }) }));
   await expect(row.locator("[data-home-update-line]")).toContainText(
     UPDATE_NOTICES.available(OFFERED),
   );

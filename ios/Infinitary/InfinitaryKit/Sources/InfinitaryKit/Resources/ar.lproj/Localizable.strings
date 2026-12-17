@@ -5321,6 +5321,8 @@
 "settingsHomeFollowerAsks" = "ينتظر أن تحدّثه في الأجهزة.";
 "settingsHomeFollowerAway" = "يلحق في المرة القادمة التي يتصل فيها.";
 "settingsHomeFollowerBehind" = "يلحق بالنسخة %1$@ من تلقاء نفسه.";
+"settingsHomeFollowerByHand" = "حدّثه في الأجهزة بعد %1$@.";
+"settingsHomeFollowerByHandHere" = "حدّثه في الأجهزة بعد هذا الحاسوب.";
 "settingsHomeFollowerCannot" = "لا يستطيع اللحاق من تلقاء نفسه.";
 "settingsHomeFollowerFailed" = "تعذّر الحصول على %1$@.";
 "settingsHomeFollowerGetting" = "جارٍ الحصول على %3$@ ليطابق %1$@، %2$@٪.";

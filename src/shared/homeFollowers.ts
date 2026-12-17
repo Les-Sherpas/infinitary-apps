@@ -28,10 +28,12 @@ export function homeFollowersOf(devices: readonly DeviceView[], asker?: string):
 function followerOf(device: DeviceView): HomeFollower | null {
   const base = { id: device.id, name: deviceLabel(device) };
   const app = device.appVersion;
+  // A system package waits for a click there however its version compares (`deviceUpdatesItself`).
+  const byHand = device.systemPackage ? { byHand: true as const } : {};
   // The app open there controls this computer now: what it said of catching up leads.
   if (app) {
     const version = app.app ? { version: app.app } : {};
-    if (app.same) return { ...base, ...version, step: "same" };
+    if (app.same) return { ...base, ...version, step: "same", ...byHand };
     if (app.than === "newer") return { ...base, ...version, step: "newer" };
     const follow = app.follow;
     if (follow?.step === "getting")
@@ -76,7 +78,7 @@ function followerOf(device: DeviceView): HomeFollower | null {
         : "asks",
     };
   }
-  if (device.workVersion) return { ...base, version: device.workVersion, step: "same" };
+  if (device.workVersion) return { ...base, version: device.workVersion, step: "same", ...byHand };
   // A computer that controls this one with no app open now, or runs work out of reach,
   // catches up the next time it connects.
   if (device.inReach !== true) return { ...base, step: "away" };

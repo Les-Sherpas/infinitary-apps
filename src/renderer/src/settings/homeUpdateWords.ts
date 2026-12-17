@@ -84,6 +84,12 @@ export function homeUpdateLine(update: HomeUpdate, name: string): string {
 /** Whose background jobs the restart would stop, as the hidden list names them. */
 export type HomeUpdateJobsBy = { task: string; jobs: number }[];
 
+/** The steps from which a computer gets the home's next version with nobody at it. */
+const FOLLOWS_BY_ITSELF = ["same", "behind", "getting", "waiting", "restarting", "away"];
+
+const followsByItself = (follower: HomeFollower) =>
+  FOLLOWS_BY_ITSELF.includes(follower.step) && follower.byHand !== true;
+
 /**
  * What Update confirms against: the open lines stay short however much runs
  * there - how many tasks finish what they are running first, how many
@@ -110,10 +116,8 @@ export function homeUpdateConfirm(
   ];
   if (update.stops.jobs > 0)
     lines.push(m.settingsHomeUpdateStopsJobs({ count: update.stops.jobs }));
-  // Every computer that follows by itself does so after; one that needs a person is named in its own row.
-  const follow = (update.followers ?? [])
-    .filter((follower) => follower.step !== "asks" && follower.step !== "newer")
-    .map((follower) => follower.name);
+  // One that needs a person says so in its own row instead.
+  const follow = (update.followers ?? []).filter(followsByItself).map((follower) => follower.name);
   if (follow.length > 0)
     lines.push(
       m.settingsHomeUpdateConfirmFollowers({
@@ -280,13 +284,21 @@ export function homeFollowerView(
     return { line: m.settingsHomeFollowerOutOfReach({ name }), tone: "idle", button: null };
   switch (follower.step) {
     case "same":
-      return homeUpdateOffersUpdate(update) || homeUpdateUnderWay(update)
+      if (!homeUpdateOffersUpdate(update) && !homeUpdateUnderWay(update))
+        return { line: m.settingsHomeFollowerSame(), tone: "ok", button: null };
+      return follower.byHand
         ? {
+            line: here
+              ? m.settingsHomeFollowerByHandHere()
+              : m.settingsHomeFollowerByHand({ name }),
+            tone: "warn",
+            button: { label: m.settingsHomeFollowerOpenDevices(), action: "devices" },
+          }
+        : {
             line: here ? m.settingsHomeFollowerAfterHere() : m.settingsHomeFollowerAfter({ name }),
             tone: "idle",
             button: null,
-          }
-        : { line: m.settingsHomeFollowerSame(), tone: "ok", button: null };
+          };
     case "behind":
       return { line: m.settingsHomeFollowerBehind({ version }), tone: "ok", button: null };
     case "getting":
@@ -353,6 +365,19 @@ export function homeFollowerView(
 export function hereNeedsYou(update: HomeUpdate | null): HomeFollower | null {
   const here = update?.followers?.find((follower) => follower.asker);
   return here && ["waiting", "failed", "cannot"].includes(here.step) ? here : null;
+}
+
+/** Whether the top-right notice shows anything: that computer's update, or this computer's own step that needs the person. */
+export function homeNoticeParts(
+  update: HomeUpdate | null,
+  inReach: boolean,
+): { home: boolean; here: HomeFollower | null } {
+  if (!update || !inReach) return { home: false, here: null };
+  return {
+    home:
+      homeUpdateOffersUpdate(update) || homeUpdateUnderWay(update) || update.step === "elsewhere",
+    here: hereNeedsYou(update),
+  };
 }
 
 /** A channel the home names, read as one this version knows; null for another. */

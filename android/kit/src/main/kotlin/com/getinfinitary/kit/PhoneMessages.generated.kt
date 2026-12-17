@@ -5540,6 +5540,8 @@ object PhoneMessages {
     fun `settingsHomeFollowerAsks`(): String = PhoneWords.format("settingsHomeFollowerAsks", listOf())
     fun `settingsHomeFollowerAway`(): String = PhoneWords.format("settingsHomeFollowerAway", listOf())
     fun `settingsHomeFollowerBehind`(`version`: String): String = PhoneWords.format("settingsHomeFollowerBehind", listOf(`version`))
+    fun `settingsHomeFollowerByHand`(`name`: String): String = PhoneWords.format("settingsHomeFollowerByHand", listOf(`name`))
+    fun `settingsHomeFollowerByHandHere`(): String = PhoneWords.format("settingsHomeFollowerByHandHere", listOf())
     fun `settingsHomeFollowerCannot`(): String = PhoneWords.format("settingsHomeFollowerCannot", listOf())
     fun `settingsHomeFollowerFailed`(`version`: String): String = PhoneWords.format("settingsHomeFollowerFailed", listOf(`version`))
     fun `settingsHomeFollowerGetting`(`name`: String, `percent`: String, `version`: String): String = PhoneWords.format("settingsHomeFollowerGetting", listOf(`name`, `percent`, `version`))

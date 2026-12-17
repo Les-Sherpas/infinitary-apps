@@ -1084,6 +1084,8 @@
   "settingsHomeFollowerAsks": "Czeka, aż zaktualizujesz go w Urządzeniach.",
   "settingsHomeFollowerAway": "Nadrobi przy następnym połączeniu.",
   "settingsHomeFollowerBehind": "Sam aktualizuje się do wersji {version}.",
+  "settingsHomeFollowerByHand": "Zaktualizuj go w Urządzeniach po komputerze {name}.",
+  "settingsHomeFollowerByHandHere": "Zaktualizuj go w Urządzeniach po tym komputerze.",
   "settingsHomeFollowerCannot": "Nie może zaktualizować się sam.",
   "settingsHomeFollowerFailed": "Nie udało się pobrać wersji {version}.",
   "settingsHomeFollowerGetting": "Pobiera wersję {version}, aby zgadzać się z komputerem {name}: {percent}%.",

@@ -1,4 +1,3 @@
-import { homeFollowersOf } from "@shared/homeFollowers";
 import * as m from "@shared/i18n/messages.generated";
 import type React from "react";
 import { useEffect, useRef } from "react";
@@ -8,10 +7,9 @@ import { focusWithRing } from "../design/focus";
 import { usePopoverPresence } from "../design/motion";
 import type { ViewMac } from "../devices/viewWords";
 import {
-  hereNeedsYou,
   homeChannelName,
   homeFollowerView,
-  homeUpdateUnderWay,
+  homeNoticeParts,
   homeUpdateView,
 } from "../settings/homeUpdateWords";
 import {
@@ -20,6 +18,7 @@ import {
   heardHomeUpdate,
   installHomeVersion,
   readHomeUpdate,
+  useFollowersMoving,
   useHomeUpdateState,
 } from "./homeUpdateState";
 import { useCommandKeys } from "./keyHints";
@@ -56,16 +55,7 @@ export function HomeUpdateIndicator({ mac }: { mac: ViewMac }) {
     return () => clearInterval(interval);
   }, [inReach]);
 
-  // A following computer's step, this one's above all, changes between the hourly reads.
-  useEffect(() => {
-    let before: string | null = null;
-    return window.infinitary.devices.onDevices((devices) => {
-      const followers = JSON.stringify(homeFollowersOf(devices));
-      if (followers === before) return;
-      before = followers;
-      void readHomeUpdate();
-    });
-  }, []);
+  useFollowersMoving();
 
   const view = update
     ? homeUpdateView(update, {
@@ -77,11 +67,7 @@ export function HomeUpdateIndicator({ mac }: { mac: ViewMac }) {
         now,
       })
     : null;
-  const homeWaits =
-    update !== null &&
-    inReach &&
-    (view?.primary !== null || homeUpdateUnderWay(update) || update.step === "elsewhere");
-  const here = inReach ? hereNeedsYou(update) : null;
+  const { home: homeWaits, here } = homeNoticeParts(update, inReach);
   const shown = homeWaits || here !== null;
 
   useEffect(() => {

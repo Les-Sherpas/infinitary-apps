@@ -5321,6 +5321,8 @@
 "settingsHomeFollowerAsks" = "Chờ bạn cập nhật trong Thiết bị.";
 "settingsHomeFollowerAway" = "Sẽ cập nhật theo vào lần kết nối tới.";
 "settingsHomeFollowerBehind" = "Đang tự cập nhật lên %1$@.";
+"settingsHomeFollowerByHand" = "Cập nhật máy đó trong Thiết bị sau %1$@.";
+"settingsHomeFollowerByHandHere" = "Cập nhật máy đó trong Thiết bị sau máy tính này.";
 "settingsHomeFollowerCannot" = "Không thể tự cập nhật theo.";
 "settingsHomeFollowerFailed" = "Không tải được %1$@.";
 "settingsHomeFollowerGetting" = "Đang tải %3$@ để khớp với %1$@, %2$@%%.";

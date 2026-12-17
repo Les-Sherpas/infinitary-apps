@@ -1084,6 +1084,8 @@
   "settingsHomeFollowerAsks": "Ждёт, пока вы обновите его в Устройствах.",
   "settingsHomeFollowerAway": "Подтянется при следующем подключении.",
   "settingsHomeFollowerBehind": "Сам подтягивается до версии {version}.",
+  "settingsHomeFollowerByHand": "Обновите его в Устройствах после компьютера {name}.",
+  "settingsHomeFollowerByHandHere": "Обновите его в Устройствах после этого компьютера.",
   "settingsHomeFollowerCannot": "Не может подтянуться сам.",
   "settingsHomeFollowerFailed": "Не удалось получить версию {version}.",
   "settingsHomeFollowerGetting": "Получает версию {version}, как на компьютере {name}: {percent} %.",

@@ -39,7 +39,7 @@ import { offersReader, openReaderSheet } from "../settings/AllowanceReaderSheet"
 import { budgetSheetField, offersBudget, openBudgetSheet } from "../settings/BudgetSheet";
 import { startFirstmateMove } from "../settings/firstmateMove";
 import { HOME_UPDATE_CHECK, HOME_UPDATE_ROW } from "../settings/HomeUpdateRow";
-import { homeUpdateOffersUpdate } from "../settings/homeUpdateWords";
+import { homeNoticeParts } from "../settings/homeUpdateWords";
 import { checkModels, offersModelCheck } from "../settings/modelChecks";
 import { startSecretsMove } from "../settings/secretsMove";
 import { signInsInSecrets } from "../settings/WebsiteSignInsSection";
@@ -885,9 +885,12 @@ function windowFacts(s: ShellState): WindowFacts {
           updateAvailable: useUpdateState.getState().status?.updateAvailable ?? false,
           checksUpdates: checksUpdates(useUpdateState.getState().status),
         };
+      const inReach = thisMac.contact === "in-reach";
+      const notice = homeNoticeParts(useHomeUpdateState.getState().update, inReach);
       return {
-        updateAvailable: homeUpdateOffersUpdate(useHomeUpdateState.getState().update),
-        checksUpdates: thisMac.contact === "in-reach",
+        updateAvailable: notice.home || notice.here !== null,
+        checksUpdates: inReach,
+        ...(inReach ? {} : { updateAway: thisMac.name }),
       };
     })(),
     savingForUpdate: savingForUpdate(useUpdateState.getState().status),

@@ -363,6 +363,7 @@ A computer that says its policy from an earlier version names none of these keys
 `updateChannel` locks the channel of the computer whose copy updates, read from that computer's own policy (`lockedChannel`, `src/core/update/channelLock.ts`); the person's saved choice stays saved for when no policy locks it.
 
 - A direct Mac copy, a Windows PC and a Linux copy read only the locked channel's releases, and the Update channel row in Settings > General shows its value and sources in place of Stable and Alpha.
+  On a window that controls a first mate's computer whose update it leads (`home-update-check`), that row is about the first mate's computer instead: it shows that computer's channel, and where a policy locks it there, says it is set at that computer (`HomeChannelRow`, `docs/view.md`, "Updating the first mate's computer").
   Changing the channel, from Settings or the first mate's settings actions, is refused with `PolicyLocked`.
   A copy on an alpha locked to Stable is offered nothing older: it waits for the next stable newer than itself.
   A lock that changes lets go of what the last channel found, as a person's change would, unless an update is already being installed.

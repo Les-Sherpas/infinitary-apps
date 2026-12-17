@@ -1064,6 +1064,8 @@
   "settingsHomeFollowerAsks": "Espera você atualizá-lo em Dispositivos.",
   "settingsHomeFollowerAway": "Acompanha na próxima vez que se conectar.",
   "settingsHomeFollowerBehind": "Atualizando sozinho para a {version}.",
+  "settingsHomeFollowerByHand": "Atualize-o em Dispositivos depois de {name}.",
+  "settingsHomeFollowerByHandHere": "Atualize-o em Dispositivos depois deste computador.",
   "settingsHomeFollowerCannot": "Não consegue se atualizar sozinho.",
   "settingsHomeFollowerFailed": "Não foi possível obter a {version}.",
   "settingsHomeFollowerGetting": "Obtendo a {version} para igualar {name}: {percent}%.",

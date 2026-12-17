@@ -5321,6 +5321,8 @@
 "settingsHomeFollowerAsks" = "Espera a que la actualices en Dispositivos.";
 "settingsHomeFollowerAway" = "Se pondrá al día la próxima vez que se conecte.";
 "settingsHomeFollowerBehind" = "Poniéndose al día con %1$@ por sí sola.";
+"settingsHomeFollowerByHand" = "Actualízala en Dispositivos después de %1$@.";
+"settingsHomeFollowerByHandHere" = "Actualízala en Dispositivos después de esta computadora.";
 "settingsHomeFollowerCannot" = "No puede ponerse al día por sí sola.";
 "settingsHomeFollowerFailed" = "No pudo obtener %1$@.";
 "settingsHomeFollowerGetting" = "Obteniendo %3$@ para igualar a %1$@: %2$@ %%.";

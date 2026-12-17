@@ -5540,6 +5540,8 @@ public enum PhoneMessages {
     public static func `settingsHomeFollowerAsks`() -> String { PhoneWords.format("settingsHomeFollowerAsks", []) }
     public static func `settingsHomeFollowerAway`() -> String { PhoneWords.format("settingsHomeFollowerAway", []) }
     public static func `settingsHomeFollowerBehind`(`version`: String) -> String { PhoneWords.format("settingsHomeFollowerBehind", [`version`]) }
+    public static func `settingsHomeFollowerByHand`(`name`: String) -> String { PhoneWords.format("settingsHomeFollowerByHand", [`name`]) }
+    public static func `settingsHomeFollowerByHandHere`() -> String { PhoneWords.format("settingsHomeFollowerByHandHere", []) }
     public static func `settingsHomeFollowerCannot`() -> String { PhoneWords.format("settingsHomeFollowerCannot", []) }
     public static func `settingsHomeFollowerFailed`(`version`: String) -> String { PhoneWords.format("settingsHomeFollowerFailed", [`version`]) }
     public static func `settingsHomeFollowerGetting`(`name`: String, `percent`: String, `version`: String) -> String { PhoneWords.format("settingsHomeFollowerGetting", [`name`, `percent`, `version`]) }
@@ -13359,6 +13361,8 @@ extension PhoneWords {
         "settingsHomeFollowerAsks": [],
         "settingsHomeFollowerAway": [],
         "settingsHomeFollowerBehind": ["version"],
+        "settingsHomeFollowerByHand": ["name"],
+        "settingsHomeFollowerByHandHere": [],
         "settingsHomeFollowerCannot": [],
         "settingsHomeFollowerFailed": ["version"],
         "settingsHomeFollowerGetting": ["name", "percent", "version"],

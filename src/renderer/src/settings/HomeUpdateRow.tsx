@@ -32,8 +32,9 @@ const READ_EVERY_MS = 3_000;
 /** How long a home restarting for its update has to answer before the row says it has not come back. */
 const BACK_WITHIN_MS = 3 * 60_000;
 
-/** The row's hook, which command search's Update the first mate's computer focuses. */
-export const HOME_UPDATE_ROW = "[data-home-update] button:not([disabled])";
+/** What command search's Update the first mate's computer focuses: Update, or the row's first button while there is none. */
+export const HOME_UPDATE_ROW =
+  "[data-home-update-primary]:not([disabled]), [data-home-update]:not(:has([data-home-update-primary])) button:not([disabled])";
 /** Its Check for updates, which the Check for updates command presses on a window that controls another. */
 export const HOME_UPDATE_CHECK = "[data-home-update-check]";
 
@@ -212,6 +213,7 @@ export function HomeUpdateRow({ mac, checks }: { mac: ViewMac; checks: boolean }
           <Button
             variant={primary.action === "later" ? "secondary" : "primary"}
             size="sm"
+            data-home-update-primary=""
             pending={busy}
             onClick={() =>
               void (primary.action === "later"

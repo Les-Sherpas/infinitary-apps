@@ -1044,6 +1044,8 @@
   "settingsHomeFollowerAsks": "Wartet, bis du ihn unter Geräte aktualisierst.",
   "settingsHomeFollowerAway": "Zieht nach, sobald er sich das nächste Mal verbindet.",
   "settingsHomeFollowerBehind": "Zieht von selbst auf {version} nach.",
+  "settingsHomeFollowerByHand": "Aktualisiere ihn nach {name} unter Geräte.",
+  "settingsHomeFollowerByHandHere": "Aktualisiere ihn nach diesem Computer unter Geräte.",
   "settingsHomeFollowerCannot": "Kann nicht von selbst nachziehen.",
   "settingsHomeFollowerFailed": "{version} konnte nicht geladen werden.",
   "settingsHomeFollowerGetting": "Lädt {version}, passend zu {name}: {percent} %.",

@@ -5534,6 +5534,8 @@ settingsHomeFollowerAfterHere
 settingsHomeFollowerAsks		
 settingsHomeFollowerAway		
 settingsHomeFollowerBehind	version	
+settingsHomeFollowerByHand	name	
+settingsHomeFollowerByHandHere		
 settingsHomeFollowerCannot		
 settingsHomeFollowerFailed	version	
 settingsHomeFollowerGetting	name,percent,version	

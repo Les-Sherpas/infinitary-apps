@@ -1024,6 +1024,8 @@
   "settingsHomeFollowerAsks": "기기에서 업데이트해 주기를 기다려요.",
   "settingsHomeFollowerAway": "다음에 연결되면 따라잡아요.",
   "settingsHomeFollowerBehind": "{version}(으)로 스스로 따라잡는 중이에요.",
+  "settingsHomeFollowerByHand": "{name} 다음에 기기에서 업데이트해 주세요.",
+  "settingsHomeFollowerByHandHere": "이 컴퓨터 다음에 기기에서 업데이트해 주세요.",
   "settingsHomeFollowerCannot": "스스로 따라잡을 수 없어요.",
   "settingsHomeFollowerFailed": "{version}을(를) 받지 못했어요.",
   "settingsHomeFollowerGetting": "{name}에 맞추려고 {version}을(를) 받는 중이에요: {percent}%.",

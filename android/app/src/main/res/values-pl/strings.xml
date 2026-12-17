@@ -6608,6 +6608,8 @@
     <string name="settingsHomeFollowerAsks">Czeka, aż zaktualizujesz go w Urządzeniach.</string>
     <string name="settingsHomeFollowerAway">Nadrobi przy następnym połączeniu.</string>
     <string name="settingsHomeFollowerBehind">Sam aktualizuje się do wersji %1$s.</string>
+    <string name="settingsHomeFollowerByHand">Zaktualizuj go w Urządzeniach po komputerze %1$s.</string>
+    <string name="settingsHomeFollowerByHandHere">Zaktualizuj go w Urządzeniach po tym komputerze.</string>
     <string name="settingsHomeFollowerCannot">Nie może zaktualizować się sam.</string>
     <string name="settingsHomeFollowerFailed">Nie udało się pobrać wersji %1$s.</string>
     <string name="settingsHomeFollowerGetting">Pobiera wersję %3$s, aby zgadzać się z komputerem %1$s: %2$s%%.</string>

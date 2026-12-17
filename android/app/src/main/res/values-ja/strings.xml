@@ -5966,6 +5966,8 @@
     <string name="settingsHomeFollowerAsks">「デバイス」でアップデートされるのを待っています。</string>
     <string name="settingsHomeFollowerAway">次に接続したときに追いつきます。</string>
     <string name="settingsHomeFollowerBehind">%1$s へ自動でアップデート中です。</string>
+    <string name="settingsHomeFollowerByHand">%1$s の後に「デバイス」でアップデートしてください。</string>
+    <string name="settingsHomeFollowerByHandHere">このコンピューターの後に「デバイス」でアップデートしてください。</string>
     <string name="settingsHomeFollowerCannot">自動では追いつけません。</string>
     <string name="settingsHomeFollowerFailed">%1$s を取得できませんでした。</string>
     <string name="settingsHomeFollowerGetting">%1$s に合わせて %3$s を取得中です：%2$s%%。</string>

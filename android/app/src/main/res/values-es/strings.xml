@@ -6394,6 +6394,8 @@
     <string name="settingsHomeFollowerAsks">Espera a que la actualices en Dispositivos.</string>
     <string name="settingsHomeFollowerAway">Se pondrá al día la próxima vez que se conecte.</string>
     <string name="settingsHomeFollowerBehind">Poniéndose al día con %1$s por sí sola.</string>
+    <string name="settingsHomeFollowerByHand">Actualízala en Dispositivos después de %1$s.</string>
+    <string name="settingsHomeFollowerByHandHere">Actualízala en Dispositivos después de esta computadora.</string>
     <string name="settingsHomeFollowerCannot">No puede ponerse al día por sí sola.</string>
     <string name="settingsHomeFollowerFailed">No pudo obtener %1$s.</string>
     <string name="settingsHomeFollowerGetting">Obteniendo %3$s para igualar a %1$s: %2$s %%.</string>

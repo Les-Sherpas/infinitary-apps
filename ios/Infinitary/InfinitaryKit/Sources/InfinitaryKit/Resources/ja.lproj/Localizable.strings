@@ -5321,6 +5321,8 @@
 "settingsHomeFollowerAsks" = "「デバイス」でアップデートされるのを待っています。";
 "settingsHomeFollowerAway" = "次に接続したときに追いつきます。";
 "settingsHomeFollowerBehind" = "%1$@ へ自動でアップデート中です。";
+"settingsHomeFollowerByHand" = "%1$@ の後に「デバイス」でアップデートしてください。";
+"settingsHomeFollowerByHandHere" = "このコンピューターの後に「デバイス」でアップデートしてください。";
 "settingsHomeFollowerCannot" = "自動では追いつけません。";
 "settingsHomeFollowerFailed" = "%1$@ を取得できませんでした。";
 "settingsHomeFollowerGetting" = "%1$@ に合わせて %3$@ を取得中です：%2$@%%。";

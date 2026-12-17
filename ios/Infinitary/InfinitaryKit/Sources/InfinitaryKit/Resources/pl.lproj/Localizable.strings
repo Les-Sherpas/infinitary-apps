@@ -5321,6 +5321,8 @@
 "settingsHomeFollowerAsks" = "Czeka, aż zaktualizujesz go w Urządzeniach.";
 "settingsHomeFollowerAway" = "Nadrobi przy następnym połączeniu.";
 "settingsHomeFollowerBehind" = "Sam aktualizuje się do wersji %1$@.";
+"settingsHomeFollowerByHand" = "Zaktualizuj go w Urządzeniach po komputerze %1$@.";
+"settingsHomeFollowerByHandHere" = "Zaktualizuj go w Urządzeniach po tym komputerze.";
 "settingsHomeFollowerCannot" = "Nie może zaktualizować się sam.";
 "settingsHomeFollowerFailed" = "Nie udało się pobrać wersji %1$@.";
 "settingsHomeFollowerGetting" = "Pobiera wersję %3$@, aby zgadzać się z komputerem %1$@: %2$@%%.";

@@ -2,6 +2,7 @@ import type { HomeUpdate } from "@shared/homeUpdate";
 import { describe, expect, it } from "vitest";
 import {
   homeFollowerView,
+  homeNoticeParts,
   homeUpdateAboutToRestart,
   homeUpdateConfirm,
   homeUpdateLine,
@@ -78,6 +79,26 @@ describe("the first mate's computer's update row", () => {
       "If the new version does not start, someone needs to be at Mac mini. It cannot be undone from here.",
     ]);
     expect(idle.list).toBeNull();
+  });
+
+  // The plan's preview leaves a computer that needs a person out of what follows by itself.
+  it("names only the computers that follow by themselves as following after", () => {
+    const steps = ["same", "behind", "getting", "waiting", "restarting", "away"];
+    const person = ["asks", "cannot", "failed", "newer"];
+    const named = (step: string) => ({ id: step, name: `${step} computer`, step });
+    const lines = homeUpdateConfirm(
+      {
+        ...OFFERED,
+        followers: [
+          ...[...steps, ...person].map(named),
+          { id: "box", name: "Ubuntu box", step: "same", byHand: true },
+        ],
+      },
+      "Mac mini",
+    ).lines;
+    expect(lines).toContain(
+      "same computer, behind computer, getting computer, waiting computer, restarting computer and away computer follow by themselves after.",
+    );
   });
 
   it("follows the update as it saves work and restarts, and shows the version for a step it does not know", () => {
@@ -202,6 +223,13 @@ describe("the first mate's computer's row, leading the update area", () => {
     expect(
       view({ ...air, step: "same" }, { ...CHECKED, step: "current", offered: null }).line,
     ).toBe("Same version.");
+    const byHand = { ...air, step: "same", byHand: true as const };
+    expect(view(byHand)).toEqual({
+      line: "Update it in Devices after Mac mini.",
+      tone: "warn",
+      button: { label: "Open Devices", action: "devices" },
+    });
+    expect(view(byHand, { ...CHECKED, step: "current", offered: null }).line).toBe("Same version.");
     expect(view({ ...air, step: "getting", percent: 42.6 })).toEqual({
       line: "Getting 0.7.2-alpha.585 to match Mac mini, 42%.",
       tone: "ok",
@@ -228,5 +256,15 @@ describe("the first mate's computer's row, leading the update area", () => {
       homeFollowerView({ ...air, step: "getting" }, CHECKED, { name: "Mac mini", inReach: false })
         .line,
     ).toBe("Follows Mac mini once it is back in reach.");
+  });
+
+  it("shows the notice for that computer's update or this computer's own step, and nothing out of reach", () => {
+    const air = { id: "air", name: "MacBook Air", asker: true as const };
+    const current: HomeUpdate = { ...CHECKED, step: "current", offered: null };
+    const waits = { ...current, followers: [{ ...air, step: "waiting" }] };
+    expect(homeNoticeParts(waits, true)).toEqual({ home: false, here: waits.followers[0] });
+    expect(homeNoticeParts({ ...CHECKED, step: "downloading" }, true).home).toBe(true);
+    expect(homeNoticeParts(current, true)).toEqual({ home: false, here: null });
+    expect(homeNoticeParts(CHECKED, false)).toEqual({ home: false, here: null });
   });
 });

@@ -5966,6 +5966,8 @@
     <string name="settingsHomeFollowerAsks">Chờ bạn cập nhật trong Thiết bị.</string>
     <string name="settingsHomeFollowerAway">Sẽ cập nhật theo vào lần kết nối tới.</string>
     <string name="settingsHomeFollowerBehind">Đang tự cập nhật lên %1$s.</string>
+    <string name="settingsHomeFollowerByHand">Cập nhật máy đó trong Thiết bị sau %1$s.</string>
+    <string name="settingsHomeFollowerByHandHere">Cập nhật máy đó trong Thiết bị sau máy tính này.</string>
     <string name="settingsHomeFollowerCannot">Không thể tự cập nhật theo.</string>
     <string name="settingsHomeFollowerFailed">Không tải được %1$s.</string>
     <string name="settingsHomeFollowerGetting">Đang tải %3$s để khớp với %1$s, %2$s%%.</string>

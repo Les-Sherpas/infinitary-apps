@@ -1,6 +1,8 @@
+import { homeFollowersOf } from "@shared/homeFollowers";
 import type { HomeUpdate } from "@shared/homeUpdate";
 import type { ThisMac } from "@shared/thisMac";
 import type { UpdateChannel } from "@shared/update";
+import { useEffect } from "react";
 import { create } from "zustand";
 import { isView, type ViewMac } from "../devices/viewWords";
 
@@ -50,16 +52,41 @@ export function askHomeUpdate(): void {
 let reading = 0;
 let pressed: Promise<void> | null = null;
 
+/** The source answered after `before`, the last answer known then. */
+const answeredSince = (update: HomeUpdate | null, before: number | undefined): boolean =>
+  update?.checkedAt !== undefined && (before === undefined || update.checkedAt > before);
+
+/** Keeps a reading; one whose source answered since ends what a failed check said. */
+function keep(update: HomeUpdate): void {
+  useHomeUpdateState.setState((state) => ({
+    update,
+    ...(answeredSince(update, state.update?.checkedAt) ? { checkFailed: false } : {}),
+  }));
+}
+
 /** Reads that computer's update; an unanswered read keeps what was known and answers null. */
 export async function readHomeUpdate(): Promise<HomeUpdate | null> {
   const own = ++reading;
   try {
     const update = await window.infinitary.update.home.status();
-    if (own === reading) useHomeUpdateState.setState({ update });
+    if (own === reading) keep(update);
     return update;
   } catch {
     return null;
   }
+}
+
+/** Reads again whenever the Devices list says a following computer moved on, for as long as the caller is drawn. */
+export function useFollowersMoving(): void {
+  useEffect(() => {
+    let before: string | null = null;
+    return window.infinitary.devices.onDevices((devices) => {
+      const followers = JSON.stringify(homeFollowersOf(devices));
+      if (followers === before) return;
+      before = followers;
+      void readHomeUpdate();
+    });
+  }, []);
 }
 
 /**
@@ -76,7 +103,7 @@ export async function installHomeVersion(): Promise<void> {
 /** Keeps a reading the row got from a press, such as Update or Update later. */
 export function heardHomeUpdate(update: HomeUpdate): void {
   reading++;
-  useHomeUpdateState.setState({ update });
+  keep(update);
 }
 
 /**
@@ -93,14 +120,16 @@ export function checkHomeUpdate(): Promise<void> {
     const own = ++reading;
     try {
       const update = await window.infinitary.update.home.check();
-      const failed =
-        update.checkedAt === undefined || (before !== undefined && update.checkedAt <= before);
-      if (own === reading) useHomeUpdateState.setState({ update, checkFailed: failed });
+      if (own === reading) keep(update);
     } catch {
-      if (own === reading) useHomeUpdateState.setState({ checkFailed: true });
+      // Unanswered: what was known stays, and the line below says the check failed.
     } finally {
       pressed = null;
-      useHomeUpdateState.setState({ checking: false });
+      // A reading that overtook this check may already hold the answer it asked for.
+      useHomeUpdateState.setState((state) => ({
+        checking: false,
+        checkFailed: !answeredSince(state.update, before),
+      }));
     }
   })();
   return pressed;
@@ -112,7 +141,8 @@ export async function chooseHomeChannel(channel: UpdateChannel): Promise<void> {
   reading++;
   try {
     const update = await window.infinitary.update.home.setChannel(channel);
-    useHomeUpdateState.setState({ update, channelBusy: false });
+    keep(update);
+    useHomeUpdateState.setState({ channelBusy: false });
   } catch (caught) {
     useHomeUpdateState.setState({
       channelBusy: false,

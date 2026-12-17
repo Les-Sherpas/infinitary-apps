@@ -6608,6 +6608,8 @@
     <string name="settingsHomeFollowerAsks">Ждёт, пока вы обновите его в Устройствах.</string>
     <string name="settingsHomeFollowerAway">Подтянется при следующем подключении.</string>
     <string name="settingsHomeFollowerBehind">Сам подтягивается до версии %1$s.</string>
+    <string name="settingsHomeFollowerByHand">Обновите его в Устройствах после компьютера %1$s.</string>
+    <string name="settingsHomeFollowerByHandHere">Обновите его в Устройствах после этого компьютера.</string>
     <string name="settingsHomeFollowerCannot">Не может подтянуться сам.</string>
     <string name="settingsHomeFollowerFailed">Не удалось получить версию %1$s.</string>
     <string name="settingsHomeFollowerGetting">Получает версию %3$s, как на компьютере %1$s: %2$s %%.</string>

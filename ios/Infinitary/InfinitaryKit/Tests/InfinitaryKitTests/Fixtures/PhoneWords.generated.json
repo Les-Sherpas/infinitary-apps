@@ -4622,6 +4622,8 @@
   {"said":{"m":"settingsHomeFollowerAsks"},"words":"Waits for you to update it in Devices."},
   {"said":{"m":"settingsHomeFollowerAway"},"words":"Catches up the next time it connects."},
   {"said":{"m":"settingsHomeFollowerBehind","a":{"version":"‹version›"}},"words":"Catching up to ‹version› by itself."},
+  {"said":{"m":"settingsHomeFollowerByHand","a":{"name":"‹name›"}},"words":"Update it in Devices after ‹name›."},
+  {"said":{"m":"settingsHomeFollowerByHandHere"},"words":"Update it in Devices after this computer."},
   {"said":{"m":"settingsHomeFollowerCannot"},"words":"Cannot catch up by itself."},
   {"said":{"m":"settingsHomeFollowerFailed","a":{"version":"‹version›"}},"words":"Could not get ‹version›."},
   {"said":{"m":"settingsHomeFollowerGetting","a":{"name":"‹name›","percent":"‹percent›","version":"‹version›"}},"words":"Getting ‹version› to match ‹name›, ‹percent›%."},

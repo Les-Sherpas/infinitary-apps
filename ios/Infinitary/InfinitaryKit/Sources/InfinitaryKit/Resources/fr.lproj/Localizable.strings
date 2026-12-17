@@ -5321,6 +5321,8 @@
 "settingsHomeFollowerAsks" = "Attend que vous le mettiez à jour dans Appareils.";
 "settingsHomeFollowerAway" = "Se met à jour à sa prochaine connexion.";
 "settingsHomeFollowerBehind" = "Passe à %1$@ de lui-même.";
+"settingsHomeFollowerByHand" = "Mettez-le à jour dans Appareils après %1$@.";
+"settingsHomeFollowerByHandHere" = "Mettez-le à jour dans Appareils après cet ordinateur.";
 "settingsHomeFollowerCannot" = "Ne peut pas se mettre à jour de lui-même.";
 "settingsHomeFollowerFailed" = "Impossible d’obtenir %1$@.";
 "settingsHomeFollowerGetting" = "Récupère %3$@ pour suivre %1$@ : %2$@ %%.";

@@ -335,6 +335,14 @@ describe("why a window command cannot run now", () => {
     expect(commandRefusal("updates.home", HOME, CLEAR)).toBe("No update is available");
   });
 
+  // INF-14651's plan: these commands act on the first mate's computer, so their refusal names it.
+  it("says the first mate's computer is out of reach where its update cannot be checked or shown", () => {
+    const away = { ...CLEAR, checksUpdates: false, updateAvailable: false, updateAway: "Mac mini" };
+    for (const command of ["updates.check", "updates.show"] as const)
+      expect(commandRefusal(command, HOME, away)).toBe("Mac mini is out of reach");
+    expect(commandRefusal("updates.show", HOME, CLEAR)).toBe("No update is available");
+  });
+
   it("INF-1879: the new Done control preserves the existing recording focus guard", () => {
     const answer = { ...CLEAR, answerDoneReady: true };
     expect(commandRefusal("focus.card-actions", HOME, answer)).toBeNull();

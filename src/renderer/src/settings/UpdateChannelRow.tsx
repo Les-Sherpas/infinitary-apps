@@ -2,7 +2,7 @@ import * as m from "@shared/i18n/messages.generated";
 import type { UpdateChannel } from "@shared/update";
 import { UPDATE_CHANNEL_NAMES, UPDATE_WORDS } from "@shared/updateWords";
 import { useEffect } from "react";
-import { chooseHomeChannel, readHomeUpdate, useHomeUpdateState } from "../app/homeUpdateState";
+import { chooseHomeChannel, useHomeUpdateState } from "../app/homeUpdateState";
 import {
   channelLocked,
   chooseUpdateChannel,
@@ -30,15 +30,12 @@ const LOCK_DETAIL = {
 } as const;
 
 /**
- * Whether other computers follow this computer's version now, read from its
- * own update status's followers: the row then says every computer follows it.
+ * Whether other computers follow this computer's version now, from the
+ * reading the Version row above keeps: the row then says every computer
+ * follows it.
  */
-function useFollowedHere(): boolean {
-  useEffect(() => {
-    void readHomeUpdate();
-  }, []);
-  return useHomeUpdateState((state) => (state.update?.followers?.length ?? 0) > 0);
-}
+const useFollowedHere = (): boolean =>
+  useHomeUpdateState((state) => (state.update?.followers?.length ?? 0) > 0);
 
 export function UpdateChannelRow() {
   const state = useUpdateState();

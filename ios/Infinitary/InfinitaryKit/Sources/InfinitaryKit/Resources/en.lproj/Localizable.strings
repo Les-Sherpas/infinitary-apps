@@ -5321,6 +5321,8 @@
 "settingsHomeFollowerAsks" = "Waits for you to update it in Devices.";
 "settingsHomeFollowerAway" = "Catches up the next time it connects.";
 "settingsHomeFollowerBehind" = "Catching up to %1$@ by itself.";
+"settingsHomeFollowerByHand" = "Update it in Devices after %1$@.";
+"settingsHomeFollowerByHandHere" = "Update it in Devices after this computer.";
 "settingsHomeFollowerCannot" = "Cannot catch up by itself.";
 "settingsHomeFollowerFailed" = "Could not get %1$@.";
 "settingsHomeFollowerGetting" = "Getting %3$@ to match %1$@, %2$@%%.";

@@ -6180,6 +6180,8 @@
     <string name="settingsHomeFollowerAsks">Wartet, bis du ihn unter Geräte aktualisierst.</string>
     <string name="settingsHomeFollowerAway">Zieht nach, sobald er sich das nächste Mal verbindet.</string>
     <string name="settingsHomeFollowerBehind">Zieht von selbst auf %1$s nach.</string>
+    <string name="settingsHomeFollowerByHand">Aktualisiere ihn nach %1$s unter Geräte.</string>
+    <string name="settingsHomeFollowerByHandHere">Aktualisiere ihn nach diesem Computer unter Geräte.</string>
     <string name="settingsHomeFollowerCannot">Kann nicht von selbst nachziehen.</string>
     <string name="settingsHomeFollowerFailed">%1$s konnte nicht geladen werden.</string>
     <string name="settingsHomeFollowerGetting">Lädt %3$s, passend zu %1$s: %2$s %%.</string>

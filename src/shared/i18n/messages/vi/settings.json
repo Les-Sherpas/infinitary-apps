@@ -1024,6 +1024,8 @@
   "settingsHomeFollowerAsks": "Chờ bạn cập nhật trong Thiết bị.",
   "settingsHomeFollowerAway": "Sẽ cập nhật theo vào lần kết nối tới.",
   "settingsHomeFollowerBehind": "Đang tự cập nhật lên {version}.",
+  "settingsHomeFollowerByHand": "Cập nhật máy đó trong Thiết bị sau {name}.",
+  "settingsHomeFollowerByHandHere": "Cập nhật máy đó trong Thiết bị sau máy tính này.",
   "settingsHomeFollowerCannot": "Không thể tự cập nhật theo.",
   "settingsHomeFollowerFailed": "Không tải được {version}.",
   "settingsHomeFollowerGetting": "Đang tải {version} để khớp với {name}, {percent}%.",

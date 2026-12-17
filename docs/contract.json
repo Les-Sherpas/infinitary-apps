@@ -72205,6 +72205,10 @@
                 "asker": {
                   "type": "boolean",
                   "const": true
+                },
+                "byHand": {
+                  "type": "boolean",
+                  "const": true
                 }
               },
               "required": [
@@ -72398,6 +72402,10 @@
                 "asker": {
                   "type": "boolean",
                   "const": true
+                },
+                "byHand": {
+                  "type": "boolean",
+                  "const": true
                 }
               },
               "required": [
@@ -72575,6 +72583,10 @@
                 "asker": {
                   "type": "boolean",
                   "const": true
+                },
+                "byHand": {
+                  "type": "boolean",
+                  "const": true
                 }
               },
               "required": [
@@ -72750,6 +72762,10 @@
                   "maxLength": 600
                 },
                 "asker": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "byHand": {
                   "type": "boolean",
                   "const": true
                 }
@@ -72937,6 +72953,10 @@
                   "maxLength": 600
                 },
                 "asker": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "byHand": {
                   "type": "boolean",
                   "const": true
                 }

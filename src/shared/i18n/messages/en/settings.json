@@ -1044,6 +1044,8 @@
   "settingsHomeFollowerAsks": "Waits for you to update it in Devices.",
   "settingsHomeFollowerAway": "Catches up the next time it connects.",
   "settingsHomeFollowerBehind": "Catching up to {version} by itself.",
+  "settingsHomeFollowerByHand": "Update it in Devices after {name}.",
+  "settingsHomeFollowerByHandHere": "Update it in Devices after this computer.",
   "settingsHomeFollowerCannot": "Cannot catch up by itself.",
   "settingsHomeFollowerFailed": "Could not get {version}.",
   "settingsHomeFollowerGetting": "Getting {version} to match {name}, {percent}%.",

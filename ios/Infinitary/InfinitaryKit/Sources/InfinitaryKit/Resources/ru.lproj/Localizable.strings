@@ -5321,6 +5321,8 @@
 "settingsHomeFollowerAsks" = "Ждёт, пока вы обновите его в Устройствах.";
 "settingsHomeFollowerAway" = "Подтянется при следующем подключении.";
 "settingsHomeFollowerBehind" = "Сам подтягивается до версии %1$@.";
+"settingsHomeFollowerByHand" = "Обновите его в Устройствах после компьютера %1$@.";
+"settingsHomeFollowerByHandHere" = "Обновите его в Устройствах после этого компьютера.";
 "settingsHomeFollowerCannot" = "Не может подтянуться сам.";
 "settingsHomeFollowerFailed" = "Не удалось получить версию %1$@.";
 "settingsHomeFollowerGetting" = "Получает версию %3$@, как на компьютере %1$@: %2$@ %%.";
