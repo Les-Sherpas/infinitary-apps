@@ -101,7 +101,7 @@ The card-derived captain-contact path (`card_resolved` plus the card's declared 
 ## 4. The contract stamp and a Claude-served record
 
 **The stamp is the role's; the backend only writes it.**
-A rolling session's spec may carry a `ContractStamp` - `{version, promptSha, toolsSha, tools?}` on `shape.record.stamp` (`src/core/session/session.ts`).
+A rolling session's spec may carry a `ContractStamp` - `{version, promptSha, toolsSha, tools?, build?}` on `shape.record.stamp` (`src/core/session/session.ts`).
 The seat preset sets one (`firstmateContractStamp` in `src/core/orchestrator/seat.ts`: `FIRSTMATE_CONTRACT_VERSION`, the served system prompt's sha, the tool surface's sha, and `tools`, each tool's own sha), so a Claude-served seat starts over when an update reworded, added or removed a tool (`docs/claude-client.md`).
 The crewmate preset sets one too (`crewmateContractStamp` in `src/core/orchestrator/crewSession.ts`: the version `crewmate`, the sha of the prompt exactly as served, the tool surface's sha, `tools`, each tool's own sha, and `build`, the app builds that wrote them when known), so a Claude crewmate's conversation starts over when an upgrade changed what it was started under (`docs/claude-client.md`).
 The backend adds `instructions_sha` when captain-served instructions are on the session (`docs/sequences.md`) and writes the stamp in its own dialect, again whenever any field changes, never when it is the session's newest one already:
@@ -111,12 +111,12 @@ The backend adds `instructions_sha` when captain-served instructions are on the 
 - **Claude**: a `contract` line in the record's sidecar, the same fields (below).
 
 A Pi crewmate's session writes no `fm-contract` entry: Pi serves the current prompt on every request, so nothing compares it.
-A Claude-served seat's and a Claude crewmate's sidecar hold their `contract` lines, with `tool_shas`, beside their `served` ones; Pi's `fm-contract` entry names no `tool_shas`, since Pi serves each tool's current description on every request.
+A Claude-served seat's and a Claude crewmate's sidecar hold their `contract` lines, with `tool_shas`, beside their `served` ones, and a Claude crewmate's also name its `build`; Pi's `fm-contract` entry names neither, since Pi serves each tool's current description on every request.
 
 A Claude-served session has no Pi JSONL.
 Its record is the app's copy of the client's own transcript in the spec's record dir - the seat's `userData/firstmate/claude/<sessionId>.jsonl`, a crewmate's `crewmates/<taskId>/sessions/<sessionId>.jsonl` (`SessionRecordStore`, `src/core/storage/sessionRecordStore.ts`; copied at each idle boundary, reattach and client exit, and on each host tick while the client is attached) - and beside it a sidecar, `<sessionId>.served.jsonl`, one JSON line per stamp:
 
-- `{kind: "contract", at, version, prompt_sha, instructions_sha?, tools_sha, tool_shas?}` - written at attach and at each instructions change, only when it differs from the session's newest one (the `fm-contract` entry's job); `tool_shas` when the stamp names each tool's sha.
+- `{kind: "contract", at, version, prompt_sha, instructions_sha?, tools_sha, tool_shas?, build?}` - written at attach and at each instructions change, only when it differs from the session's newest one (the `fm-contract` entry's job); `tool_shas` when the stamp names each tool's sha, and `build` when it names the app builds, so a conversation that starts over says whether the app was updated (`docs/claude-client.md`).
 - `{kind: "served", at, prompt: {textSha256, uuid} | null, steers: [{textSha256, uuid}]}` - written as each prompt settles, with the uuid the client acknowledged each message by.
   The client's transcript records the prompt as its own entry under that uuid and a steer folded into a running turn as an `attachment` (`queued_command`) whose `source_uuid` is that uuid, so a reader joins the two whenever the copy holds them.
 
