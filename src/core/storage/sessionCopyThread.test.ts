@@ -15,9 +15,9 @@
  * closed, and a closed session asks no pass.
  *
  * A bounded check on the pass the thread runs: every placement of one or
- * two of those events before any of the pass's file calls, from four
- * starting copies whose passage lies further back than the pass's tail
- * compare reaches.
+ * two of those events before any of the pass's file calls, from three
+ * starts - no copy yet, a copy behind and a copy already whole - whose
+ * passage lies further back than the pass's tail compare reaches.
  */
 import * as fs from "node:fs";
 import { join } from "node:path";
