@@ -127044,10 +127044,6 @@
                         "signal": {
                           "type": "string",
                           "pattern": "^SIG[A-Z0-9]{2,12}$"
-                        },
-                        "copied": {
-                          "type": "boolean",
-                          "const": true
                         }
                       },
                       "required": [
@@ -127200,10 +127196,6 @@
                         "signal": {
                           "type": "string",
                           "pattern": "^SIG[A-Z0-9]{2,12}$"
-                        },
-                        "copied": {
-                          "type": "boolean",
-                          "const": true
                         }
                       },
                       "required": [
@@ -128042,10 +128034,6 @@
                         "signal": {
                           "type": "string",
                           "pattern": "^SIG[A-Z0-9]{2,12}$"
-                        },
-                        "copied": {
-                          "type": "boolean",
-                          "const": true
                         }
                       },
                       "required": [
@@ -128198,10 +128186,6 @@
                         "signal": {
                           "type": "string",
                           "pattern": "^SIG[A-Z0-9]{2,12}$"
-                        },
-                        "copied": {
-                          "type": "boolean",
-                          "const": true
                         }
                       },
                       "required": [
@@ -129522,10 +129506,6 @@
                         "signal": {
                           "type": "string",
                           "pattern": "^SIG[A-Z0-9]{2,12}$"
-                        },
-                        "copied": {
-                          "type": "boolean",
-                          "const": true
                         }
                       },
                       "required": [
@@ -129678,10 +129658,6 @@
                         "signal": {
                           "type": "string",
                           "pattern": "^SIG[A-Z0-9]{2,12}$"
-                        },
-                        "copied": {
-                          "type": "boolean",
-                          "const": true
                         }
                       },
                       "required": [
@@ -154491,10 +154467,6 @@
                                       "signal": {
                                         "type": "string",
                                         "pattern": "^SIG[A-Z0-9]{2,12}$"
-                                      },
-                                      "copied": {
-                                        "type": "boolean",
-                                        "const": true
                                       }
                                     },
                                     "required": [
@@ -154575,10 +154547,6 @@
                                       "signal": {
                                         "type": "string",
                                         "pattern": "^SIG[A-Z0-9]{2,12}$"
-                                      },
-                                      "copied": {
-                                        "type": "boolean",
-                                        "const": true
                                       }
                                     },
                                     "required": [
@@ -154801,10 +154769,6 @@
                               "signal": {
                                 "type": "string",
                                 "pattern": "^SIG[A-Z0-9]{2,12}$"
-                              },
-                              "copied": {
-                                "type": "boolean",
-                                "const": true
                               }
                             },
                             "required": [
