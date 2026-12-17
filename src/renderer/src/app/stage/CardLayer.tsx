@@ -1106,14 +1106,19 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
     corner: cardCornerOf("window-panel"),
     minimize: { run: closeConversation },
   };
-  // Share in the card's own menu (docs/card-links.md, "The Share panel"): only a card a person could share, never a
-  // held view, and never while the administrator turned sharing off.
-  const shareOffered =
-    card !== undefined && !isHeldEntry(card) && !sharingOff && cardShareable(card, false);
+  // Share in the card's own menu (docs/card-links.md, "The Share panel"): an open card a person could share, or a past
+  // card, which the first mate's computer judges from its kept card as the menu opens since a past card's buttons
+  // reach the window without their effects; never another held view, and never while the administrator turned
+  // sharing off.
+  const shareCardId =
+    card?.pastCardId ??
+    (card !== undefined && !isHeldEntry(card) && cardShareable(card, false) ? card.id : undefined);
   const cardSize: CardSize | null = cardId
     ? {
         maximized,
-        ...(shareOffered ? { menu: <CardShareMenu key={cardId} cardId={cardId} /> } : {}),
+        ...(shareCardId && !sharingOff
+          ? { menu: <CardShareMenu key={shareCardId} cardId={shareCardId} /> }
+          : {}),
         corner: isHeldEntry(card)
           ? cardCornerOf(card.recordTaskId ? "record" : "window-panel")
           : (card.corner ?? cardCornerOf("note")),

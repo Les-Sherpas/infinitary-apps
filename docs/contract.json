@@ -46289,6 +46289,10 @@
                 "type": "string",
                 "minLength": 2,
                 "maxLength": 35
+              },
+              "seen": {
+                "type": "string",
+                "maxLength": 64
               }
             },
             "required": [
@@ -46316,6 +46320,10 @@
                 "properties": {
                   "cardId": {
                     "type": "string"
+                  },
+                  "digest": {
+                    "type": "string",
+                    "maxLength": 64
                   },
                   "title": {
                     "type": "string"
@@ -46536,6 +46544,7 @@
                 },
                 "required": [
                   "cardId",
+                  "digest",
                   "title",
                   "html",
                   "scripts",
@@ -46571,7 +46580,8 @@
                   "too-many",
                   "unavailable",
                   "unreachable",
-                  "gone"
+                  "gone",
+                  "changed"
                 ]
               }
             },
@@ -46653,6 +46663,10 @@
                 "type": "string",
                 "minLength": 2,
                 "maxLength": 35
+              },
+              "seen": {
+                "type": "string",
+                "maxLength": 64
               }
             },
             "required": [
@@ -46756,7 +46770,8 @@
                   "too-many",
                   "unavailable",
                   "unreachable",
-                  "gone"
+                  "gone",
+                  "changed"
                 ]
               }
             },
@@ -46838,6 +46853,10 @@
                 "type": "string",
                 "minLength": 2,
                 "maxLength": 35
+              },
+              "seen": {
+                "type": "string",
+                "maxLength": 64
               }
             },
             "required": [
@@ -46941,7 +46960,8 @@
                   "too-many",
                   "unavailable",
                   "unreachable",
-                  "gone"
+                  "gone",
+                  "changed"
                 ]
               }
             },
@@ -47001,7 +47021,8 @@
                   "too-many",
                   "unavailable",
                   "unreachable",
-                  "gone"
+                  "gone",
+                  "changed"
                 ]
               }
             },
@@ -47122,7 +47143,8 @@
                   "too-many",
                   "unavailable",
                   "unreachable",
-                  "gone"
+                  "gone",
+                  "changed"
                 ]
               }
             },

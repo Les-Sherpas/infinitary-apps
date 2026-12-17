@@ -29,6 +29,7 @@ export function startHomeCardLinks(options: {
   policy: Pick<ManagedPolicyOwner, "current" | "subscribe">;
   tasks: Pick<TaskService, "get">;
   card: (cardId: string) => Card | undefined;
+  answeredWith: (cardId: string) => { said?: string } | undefined;
   homeKey: () => string;
   computerNames: () => string[];
   /** A stand-in share service's address, read only in an unpackaged build (`standIns.ts`). */
@@ -38,6 +39,7 @@ export function startHomeCardLinks(options: {
     store: new CardLinkStore(options.db),
     client: new ShareServiceClient(options.serviceAddress ?? SHARE_SERVICE_ADDRESS, fetch),
     card: options.card,
+    answeredWith: options.answeredWith,
     consentOn: (card) => {
       const record = card.taskId ? options.tasks.get(card.taskId) : undefined;
       const { allowance, validationDecision } = cardConsents(record?.delivery, card.id);

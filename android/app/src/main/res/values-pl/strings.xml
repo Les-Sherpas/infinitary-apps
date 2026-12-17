@@ -1459,6 +1459,7 @@
     <string name="cardSharePicturesLead">Tekst wewnątrz obrazu nie jest wykrywany, więc pomiń obraz, który pokazuje coś prywatnego. Obrazy tracą ukryte metadane.</string>
     <string name="cardSharePreview">Strona, którą zobaczą inni</string>
     <string name="cardShareReading">Odczytywanie…</string>
+    <string name="cardShareRefusedChanged">Karta zmieniła się, gdy ten panel był otwarty. Sprawdź stronę powyżej i naciśnij ponownie.</string>
     <string name="cardShareRefusedClosed">Udostępnianie linków jest na razie wstrzymane. Nic nie zostało wysłane.</string>
     <string name="cardShareRefusedDisabled">Twoja organizacja wyłączyła udostępnianie kart jako linków.</string>
     <string name="cardShareRefusedGone">Ten link został już zakończony.</string>

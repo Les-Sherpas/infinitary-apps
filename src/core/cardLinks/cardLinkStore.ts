@@ -23,7 +23,8 @@ export function addCardLinks(db: AppDatabase): void {
       expires_at INTEGER NOT NULL,
       version INTEGER NOT NULL,
       show_decision INTEGER NOT NULL DEFAULT 0,
-      decided TEXT
+      decided TEXT,
+      decide_pending INTEGER NOT NULL DEFAULT 0
     );
     CREATE INDEX IF NOT EXISTS card_links_card ON card_links (card_id);
     CREATE TABLE IF NOT EXISTS card_link_fingerprint (
@@ -51,6 +52,8 @@ export type CardLinkRow = {
   showDecision: boolean;
   /** What the author chose, once they answered the card; voting is closed from then. */
   decided: string | null;
+  /** The service has not yet heard that the author decided, so the next call to it tells it again. */
+  decidePending: boolean;
 };
 
 type Row = {
@@ -67,6 +70,7 @@ type Row = {
   version: number;
   show_decision: number;
   decided: string | null;
+  decide_pending: number;
 };
 
 function fromRow(row: Row): CardLinkRow {
@@ -85,6 +89,7 @@ function fromRow(row: Row): CardLinkRow {
     version: row.version,
     showDecision: row.show_decision === 1,
     decided: row.decided,
+    decidePending: row.decide_pending === 1,
   };
 }
 
@@ -120,8 +125,8 @@ export class CardLinkStore {
     prepared(
       this.db,
       `INSERT INTO card_links (id, card_id, owner, link_key, title, choices_json, shared_digest, created_at,
-         updated_at, expires_at, version, show_decision, decided)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+         updated_at, expires_at, version, show_decision, decided, decide_pending)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     ).run(
       link.id,
       link.cardId,
@@ -136,6 +141,7 @@ export class CardLinkStore {
       link.version,
       link.showDecision ? 1 : 0,
       link.decided,
+      link.decidePending ? 1 : 0,
     );
   }
 
@@ -164,9 +170,18 @@ export class CardLinkStore {
     );
   }
 
+  /** The author answered the card; the decision is owed to the service until `decisionTold`. */
   decided(id: string, said: string): void {
     // i18n-exempt: SQL, never shown to a person
-    prepared(this.db, "UPDATE card_links SET decided = ? WHERE id = ?").run(said, id);
+    prepared(this.db, "UPDATE card_links SET decided = ?, decide_pending = 1 WHERE id = ?").run(
+      said,
+      id,
+    );
+  }
+
+  decisionTold(id: string): void {
+    // i18n-exempt: SQL, never shown to a person
+    prepared(this.db, "UPDATE card_links SET decide_pending = 0 WHERE id = ?").run(id);
   }
 
   showDecision(id: string, on: boolean): void {

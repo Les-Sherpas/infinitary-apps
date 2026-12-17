@@ -1264,6 +1264,7 @@
     <string name="cardSharePicturesLead">画像内の文字は検出されないため、個人的な内容が写った画像は除外してください。画像の隠れたメタデータは削除されます。</string>
     <string name="cardSharePreview">相手に表示されるページ</string>
     <string name="cardShareReading">読み込み中…</string>
+    <string name="cardShareRefusedChanged">このパネルを開いている間にカードが変わりました。上のページを確認してから、もう一度押してください。</string>
     <string name="cardShareRefusedClosed">リンクでの共有は現在受け付けていません。何も送信されていません。</string>
     <string name="cardShareRefusedDisabled">組織がカードのリンク共有をオフにしています。</string>
     <string name="cardShareRefusedGone">このリンクはすでに終了しています。</string>

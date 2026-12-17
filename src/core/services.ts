@@ -1290,6 +1290,13 @@ export async function createServices(
     policy,
     tasks,
     card: (cardId) => cardStore.get(cardId),
+    answeredWith: (cardId) => {
+      const action = cardStore.chosenAction(cardId);
+      if (action === undefined) return undefined;
+      const id = action.replace(/^host:/, "");
+      const said = cardStore.get(cardId)?.actions.find((one) => one.id === id)?.label;
+      return said ? { said } : {};
+    },
     homeKey: () => devices.identity().key,
     computerNames: () => [
       homeName(),

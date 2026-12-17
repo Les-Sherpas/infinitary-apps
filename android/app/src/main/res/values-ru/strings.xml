@@ -1459,6 +1459,7 @@
     <string name="cardSharePicturesLead">Текст внутри изображения не распознаётся, поэтому исключите изображение, на котором видно что-то личное. Изображения теряют скрытые метаданные.</string>
     <string name="cardSharePreview">Страница, которую увидят другие</string>
     <string name="cardShareReading">Чтение…</string>
+    <string name="cardShareRefusedChanged">Карточка изменилась, пока эта панель была открыта. Проверьте страницу выше и нажмите ещё раз.</string>
     <string name="cardShareRefusedClosed">Делиться ссылками пока нельзя. Ничего не отправлено.</string>
     <string name="cardShareRefusedDisabled">Ваша организация отключила возможность делиться карточками по ссылке.</string>
     <string name="cardShareRefusedGone">Эта ссылка уже закрыта.</string>

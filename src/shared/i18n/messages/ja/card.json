@@ -609,6 +609,7 @@
   "cardSharePicturesLead": "画像内の文字は検出されないため、個人的な内容が写った画像は除外してください。画像の隠れたメタデータは削除されます。",
   "cardSharePreview": "相手に表示されるページ",
   "cardShareReading": "読み込み中…",
+  "cardShareRefusedChanged": "このパネルを開いている間にカードが変わりました。上のページを確認してから、もう一度押してください。",
   "cardShareRefusedClosed": "リンクでの共有は現在受け付けていません。何も送信されていません。",
   "cardShareRefusedDisabled": "組織がカードのリンク共有をオフにしています。",
   "cardShareRefusedGone": "このリンクはすでに終了しています。",

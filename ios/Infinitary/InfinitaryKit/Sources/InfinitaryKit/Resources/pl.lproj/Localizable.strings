@@ -1066,6 +1066,7 @@
 "cardSharePicturesLead" = "Tekst wewnątrz obrazu nie jest wykrywany, więc pomiń obraz, który pokazuje coś prywatnego. Obrazy tracą ukryte metadane.";
 "cardSharePreview" = "Strona, którą zobaczą inni";
 "cardShareReading" = "Odczytywanie…";
+"cardShareRefusedChanged" = "Karta zmieniła się, gdy ten panel był otwarty. Sprawdź stronę powyżej i naciśnij ponownie.";
 "cardShareRefusedClosed" = "Udostępnianie linków jest na razie wstrzymane. Nic nie zostało wysłane.";
 "cardShareRefusedDisabled" = "Twoja organizacja wyłączyła udostępnianie kart jako linków.";
 "cardShareRefusedGone" = "Ten link został już zakończony.";

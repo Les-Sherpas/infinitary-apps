@@ -1394,6 +1394,7 @@
     <string name="cardSharePicturesLead">El texto dentro de una imagen no se detecta, así que excluye cualquier imagen que muestre algo privado. Las imágenes pierden sus metadatos ocultos.</string>
     <string name="cardSharePreview">La página que ven los demás</string>
     <string name="cardShareReading">Leyendo…</string>
+    <string name="cardShareRefusedChanged">La tarjeta cambió mientras este panel estaba abierto. Revisa la página de arriba y vuelve a pulsar.</string>
     <string name="cardShareRefusedClosed">Compartir enlaces está cerrado por ahora. No se envió nada.</string>
     <string name="cardShareRefusedDisabled">Tu organización desactivó compartir tarjetas como enlaces.</string>
     <string name="cardShareRefusedGone">Este enlace ya terminó.</string>

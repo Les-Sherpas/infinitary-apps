@@ -1136,6 +1136,7 @@ object PhoneMessages {
     fun `cardSharePicturesLead`(): String = PhoneWords.format("cardSharePicturesLead", listOf())
     fun `cardSharePreview`(): String = PhoneWords.format("cardSharePreview", listOf())
     fun `cardShareReading`(): String = PhoneWords.format("cardShareReading", listOf())
+    fun `cardShareRefusedChanged`(): String = PhoneWords.format("cardShareRefusedChanged", listOf())
     fun `cardShareRefusedClosed`(): String = PhoneWords.format("cardShareRefusedClosed", listOf())
     fun `cardShareRefusedDisabled`(): String = PhoneWords.format("cardShareRefusedDisabled", listOf())
     fun `cardShareRefusedGone`(): String = PhoneWords.format("cardShareRefusedGone", listOf())

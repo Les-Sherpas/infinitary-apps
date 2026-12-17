@@ -21,6 +21,8 @@ import { commandSearch, pressWindowKey, runFromSearch } from "./windowKeys";
 const DECISION = "Checkout rounds tax twice";
 const SCRIPTED = "Pick a chart for the weekly totals";
 const RAISED = "Allow the shop's spending for today";
+const ANSWERED = "Shipping labels print twice";
+const ANSWER = "Print one label per parcel";
 const PATH = "/Users/sam/Projects/print-shop/src/cart/checkout.ts";
 const KEY = "sk-ant-api03-Qm9vN2xT8pX4rW1cZ6yH3kJ5vB0nF7gD9sA2eU4iO6tL8qR1wE3yT5uI7oP9aS-AAAA";
 const CLIENT = "Northwind";
@@ -56,7 +58,10 @@ async function shareService(): Promise<{
   };
 }
 
-/** A crewmate's decision with a path, a pasted key and a client's name; a card carrying a script; one the app raised. */
+/**
+ * A crewmate's decision with a path, a pasted key and a client's name; a card carrying a script; one the app raised;
+ * and a decision already answered, which the stage shows as a past card.
+ */
 function seedCards(userDataDir: string): void {
   const db = openDatabase(userDataDir);
   try {
@@ -107,6 +112,21 @@ function seedCards(userDataDir: string): void {
       createdAt: at - 2000,
       actions: [{ id: "ok", label: "Got it", variant: "primary", default: true }],
     });
+    cards.upsert({
+      id: "card-ship",
+      author: "crewmate",
+      meta: "crewmate",
+      priority: 30,
+      title: ANSWERED,
+      body: "<p>Each parcel gets two labels when the order has a gift note.</p><p>One label per parcel, or keep both?</p>",
+      status: "ready",
+      createdAt: at - 86_400_000,
+      actions: [
+        { id: "both", label: "Keep both labels", variant: "secondary" },
+        { id: "one", label: ANSWER, variant: "primary", default: true },
+      ],
+    });
+    cards.resolve("card-ship", "one");
   } finally {
     db.close();
   }
@@ -263,6 +283,26 @@ test("Share opens the panel from the card's menu and the command, and Create lin
       await panel(page).getByRole("button", { name: m.cardShareClose(), exact: true }).click();
     });
 
+    await test.step("a past card offers Share, and its page opens with voting already closed", async () => {
+      await page.evaluate(() => window.infinitary.cards.showPast("card-ship"));
+      await expect(page.locator('[data-past-card="card-ship"]')).toBeVisible();
+      await stageAtRest(page);
+      await openCardMenu(page);
+      await page.getByRole("menuitem", { name: m.cardShareOpen() }).click();
+      await expect(panel(page).locator("[data-share-preview]")).toBeVisible();
+      const before = copies(service.sent).length;
+      await panel(page).locator("[data-share-create]").click();
+      const shared = (await panel(page).locator("[data-share-link-url]").textContent()) ?? "";
+      expect(copies(service.sent)).toHaveLength(before + 1);
+      const id = new URL(shared).pathname.split("/").at(-1);
+      expect(service.sent).toContainEqual({ method: "POST", path: `/v1/links/${id}/decide` });
+      expect((await served(service.address, shared)).card?.title).toBe(ANSWERED);
+      await panel(page).locator("[data-share-end]").click();
+      await expect(panel(page).locator("[data-share-create]")).toBeVisible();
+      await panel(page).getByRole("button", { name: m.cardShareClose(), exact: true }).click();
+      await page.keyboard.press("Escape");
+    });
+
     await test.step("a card the app raised has no Share", async () => {
       await showCard(page, RAISED);
       await stageAtRest(page);
@@ -298,6 +338,16 @@ test("Share is hidden while the service is closed and under the administrator's 
       await expect(page.getByRole("menuitem", { name: m.cardShareClosed() })).toBeDisabled();
       await expect(page.getByRole("menuitem", { name: m.cardShareOpen() })).toHaveCount(0);
       await page.keyboard.press("Escape");
+      // The Share command asks the same and opens nothing. The window's requests are answered in order, so once a
+      // later read of the card's state answers, the command's own answer has arrived and been acted on.
+      await runFromSearch(first.app, page, "cards.share");
+      expect(await page.evaluate(() => window.infinitary.cardLinks.card("card-tax"))).toMatchObject(
+        {
+          shareable: false,
+          closed: true,
+        },
+      );
+      await expect(panel(page)).toHaveCount(0);
     });
   } finally {
     await first.close();

@@ -644,6 +644,7 @@
   "cardSharePicturesLead": "Text in einem Bild wird nicht gefunden, lass also jedes Bild weg, das etwas Privates zeigt. Bilder verlieren ihre versteckten Metadaten.",
   "cardSharePreview": "Die Seite, die andere sehen",
   "cardShareReading": "Wird gelesen …",
+  "cardShareRefusedChanged": "Die Karte hat sich geändert, während dieses Feld offen war. Prüfe die Seite oben und drücke dann erneut.",
   "cardShareRefusedClosed": "Das Teilen per Link ist gerade geschlossen. Es wurde nichts gesendet.",
   "cardShareRefusedDisabled": "Deine Organisation hat das Teilen von Karten als Link ausgeschaltet.",
   "cardShareRefusedGone": "Dieser Link ist bereits beendet.",

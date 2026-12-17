@@ -95,7 +95,7 @@ A live connection the service closes for a limit says which limit, and Reconnect
 
 ## Sharing from the app
 
-Share sits in a card's ⋯ menu, beside find and maximize in its corner, and the `cards.share` command, chosen by name, does the same for the shown card.
+Share sits in a card's ⋯ menu, beside find and maximize in its corner, on open and past cards alike, and the `cards.share` command, chosen by name, does the same for the shown card; it opens nothing while the share service takes no links.
 Either opens the Share panel; only the panel's Create link, and Update link on a card already shared, send any part of a card.
 The first mate's computer builds and seals the copy and talks to the share service (`CardLinks`, `src/core/cardLinks/cardLinks.ts`), whichever window asked; a window on another computer sends only the card's id, the author's choices and the card stylesheet it draws with.
 Sends go one at a time, so two windows pressing at once make one link.
@@ -103,7 +103,8 @@ Sends go one at a time, so two windows pressing at once make one link.
 ### Which cards offer Share
 
 A card offers Share unless the app raised it, or a button of it signs in, pays, opens a secret or grants a consent: a write request, a sign-in or private-site opening, a browser hand-off, a required action, a consent its task keeps on it, or a host step in `UNSHAREABLE_HOST_OPS` (`cardShareable`, `src/shared/cardLinks.ts`).
-Share is hidden while the administrator's `disableCardSharing` is on (docs/managed-policy.md) and while the share service says it takes no links.
+The menu is hidden while the administrator's `disableCardSharing` is on (docs/managed-policy.md); while the share service says it takes no links, the menu holds one disabled row saying so in place of Share.
+A past card's buttons reach the window without their effects, so the first mate's computer judges a past card from its kept card as the menu opens.
 The menu asks the service whether it is open only as it opens, at most once in ten minutes (`GET /v1/status`, which carries nothing of the card), so a person who never opens a card's menu sends nothing.
 
 ### The Share panel
@@ -121,15 +122,18 @@ The panel shows, top to bottom:
 7. How long the link lasts, and the free links in use; in the first week, the smaller allowance and when it grows.
 
 Each choice builds the preview again; none sends.
-After Create link the panel offers Copy link, Update link, End link and Show what I decide.
+The preview carries the card's version it was built from, and each press sends it back: a card revised while the panel was open is refused as changed, sending nothing, and the panel draws the page again.
+After Create link the panel offers Copy link, End link, Show what I decide, and Update link once the card was revised or a choice changed.
 
 ### The copy
 
 `cardCopy` (`src/core/cardLinks/cardCopy.ts`) walks the body's markup as the card frame draws it (`cardBodyMarkup` of the worded body) and changes only what must not leave:
 
 - Comments are dropped; every text, attribute and the title has private details and hidden words replaced.
-- A picture the card keeps is carried inside the copy as a `data:` address, re-encoded without its hidden metadata (`withoutMetadata`, `src/core/cardLinks/pictureMetadata.ts`: EXIF, XMP, text chunks and comments go; colour profiles stay), or removed when left out.
-- Every other address at the app's own scheme - a recording, a sound, a data file, a log - is emptied; the design system's typefaces are carried inside the copy.
+- A picture the card keeps, or one its markup already carries as a `data:` address, is carried inside the copy as a `data:` address without its hidden metadata (`withoutMetadata`, `src/core/cardLinks/pictureMetadata.ts`), or removed when left out.
+  Its parts are copied, never decoded: EXIF, XMP, text chunks, comments and anything after the picture's own end, such as a phone's second image or motion-photo video, go; colour profiles stay, and of the EXIF only the orientation, written fresh, so a phone photo stands as it does in the app.
+  A picture in a format the app cannot clean is removed.
+- Every other address at the app's own scheme - a recording, a sound, a data file, a log - is emptied, whole or inside a style; the page serves the design system's typefaces from its own `fonts` path.
 - Live data is not read again: the copy is the markup as it stands when shared.
 
 The envelope is checked against `sharedCardSchema` and sealed with a new 32-byte link key before it leaves.
@@ -143,12 +147,14 @@ The saved one wins; a missing one is derived again, so losing either the key or 
 ### The allowance
 
 Free sharing allows 10 open links of up to 30 days; in the first week after the first link, 3 links of up to 7 days (`CARD_LINK_ALLOWANCE`, `CARD_LINK_FIRST_WEEK`).
-The service holds the limits; the app mirrors them from its own record to show them before Create link, since the service offers no read of a sharer's allowance.
+The service holds the limits and offers no read of a sharer's allowance, so the app keeps a copy: it shows it, and Create link refuses on the app's own count of open links before asking the service, which refuses past its own limits too.
 
 ### Update, decide and end
 
 Update link seals the card's present version under the same key and replaces the copy; the page says it was updated.
-When the author answers the card, the app tells the service that the card was decided, which closes voting; with Show what I decide on, it also sends the label of the choice, sealed under the decision key.
+When the author answers the card, the app tells the service that the card was decided, which closes voting; with Show what I decide on, it also sends the label of the choice, with the link's hidden words and private details hidden as in its copy, sealed under the decision key.
+A link made for a card already answered closes voting from the start.
+A decision the service could not take is kept and told again on the next call that reaches it.
 Turning the switch on after deciding sends the decision then; the service keeps a shown decision, so turning it off later does not take it back from the page.
 End link deletes the copy, votes and notes from the service; a link the service already ended counts as ended.
 

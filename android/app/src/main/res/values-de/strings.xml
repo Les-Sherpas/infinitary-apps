@@ -1329,6 +1329,7 @@
     <string name="cardSharePicturesLead">Text in einem Bild wird nicht gefunden, lass also jedes Bild weg, das etwas Privates zeigt. Bilder verlieren ihre versteckten Metadaten.</string>
     <string name="cardSharePreview">Die Seite, die andere sehen</string>
     <string name="cardShareReading">Wird gelesen …</string>
+    <string name="cardShareRefusedChanged">Die Karte hat sich geändert, während dieses Feld offen war. Prüfe die Seite oben und drücke dann erneut.</string>
     <string name="cardShareRefusedClosed">Das Teilen per Link ist gerade geschlossen. Es wurde nichts gesendet.</string>
     <string name="cardShareRefusedDisabled">Deine Organisation hat das Teilen von Karten als Link ausgeschaltet.</string>
     <string name="cardShareRefusedGone">Dieser Link ist bereits beendet.</string>

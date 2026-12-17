@@ -19,8 +19,7 @@ import {
 } from "../cards/cardVisual";
 import { CARD_BUTTONS } from "../cards/footerLift";
 import { askQuestionStep } from "../cards/questionEvent";
-import { SHOWN_CARD_SHARE } from "../cards/share/CardShareMenu";
-import { useSharePanel } from "../cards/share/sharePanelStore";
+import { SHOWN_CARD_SHARE, shareShownCard } from "../cards/share/CardShareMenu";
 import {
   isRecordView,
   shownTaskTabs,
@@ -504,10 +503,7 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
   "cards.decline": (via) =>
     toShownPart(declineButton, (button) => pressForCommand(button, "cards.decline", via)),
   "cards.maximize": () => onShownCard((stage) => stage.toggleSize()),
-  "cards.share": () => {
-    const id = shownEntry(useShellStore.getState())?.id;
-    if (id && document.querySelector(SHOWN_CARD_SHARE)) useSharePanel.getState().open(id);
-  },
+  "cards.share": () => shareShownCard(),
   "cards.find": () => openCardFind(false),
   "cards.find-next": () => stepCardFind(1),
   "cards.find-previous": () => stepCardFind(-1),

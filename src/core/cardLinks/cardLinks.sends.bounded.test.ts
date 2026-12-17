@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { CardLinksView, ShareChoices, ShareLook } from "@shared/cardLinks";
 import { type Card, cardSchema } from "@shared/cards";
+import { fromBase64url, shareKeys, unsealJson } from "@shared/share/sealing";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { ShareStandIn } from "../../../tests/share-page/standIn";
 import { loadOrCreateHomeIdentity } from "../devices/identity";
@@ -18,7 +19,8 @@ import { ShareServiceClient } from "./shareService";
  * pressed Create link or Update link. Bounded check: every sequence of up to three of the app's eleven card-link doors,
  * run against the share service's stand-in over real HTTP, records each request and the door it came from; a request
  * that carries a copy - making a link or replacing its card - comes only from Create link or Update link, and every
- * other door sends at most whether sharing is open, a decision, or an end.
+ * other door sends at most whether sharing is open, a decision, or an end. A decision the page is told holds no word
+ * the author hid, though the chosen label names one.
  */
 
 type Door =
@@ -65,10 +67,21 @@ const CARD: Card = cardSchema.parse({
   createdAt: Date.parse("2026-12-10T18:00:00Z"),
   taskId: "9e2a781e",
 });
-const CHOICES: ShareChoices = { show: [], hide: ["WebKit"], leaveOut: [], days: 7, name: "Sam" };
+const HIDDEN_WORD = "WebKit";
+const CHOICES: ShareChoices = { show: [], hide: [HIDDEN_WORD], leaveOut: [], days: 7, name: "Sam" };
+/** The label the author chose, naming the word they hid. */
+const SAID = "Keep the WebKit warning page";
 const LOOK: ShareLook = { style: "body { margin: 0; color: var(--fg-1); }", language: "en" };
 
-type Sent = { door: Door; method: string; path: string; bytes: number };
+type Sent = {
+  door: Door;
+  method: string;
+  path: string;
+  bytes: number;
+  decision?: string;
+  /** The decision as the page opens it, with the link's key as kept when it was sent. */
+  said?: string;
+};
 
 let server: Server;
 let address: string;
@@ -105,12 +118,33 @@ async function run(doors: readonly Door[]): Promise<Sent[]> {
   const sent: Sent[] = [];
   let door: Door = "view";
   let gone = false;
+  let answered = false;
   const fetcher: typeof fetch = async (input, init) => {
     const url = new URL(String(input));
     const body = init?.body;
     const bytes =
       body instanceof Uint8Array ? body.byteLength : typeof body === "string" ? body.length : 0;
-    sent.push({ door, method: init?.method ?? "GET", path: url.pathname, bytes });
+    const decision =
+      typeof body === "string" && url.pathname.endsWith("/decide")
+        ? (JSON.parse(body) as { decision?: string }).decision
+        : undefined;
+    const linkKey = fromBase64url(store.get(url.pathname.split("/")[3] ?? "")?.linkKey ?? "");
+    const said =
+      decision && linkKey
+        ? (
+            (await unsealJson((await shareKeys(linkKey)).decision, decision)) as {
+              said?: string;
+            } | null
+          )?.said
+        : undefined;
+    sent.push({
+      door,
+      method: init?.method ?? "GET",
+      path: url.pathname,
+      bytes,
+      ...(decision ? { decision } : {}),
+      ...(said !== undefined ? { said } : {}),
+    });
     return fetch(input, init);
   };
   const store = new CardLinkStore(db);
@@ -118,6 +152,7 @@ async function run(doors: readonly Door[]): Promise<Sent[]> {
     store,
     client: new ShareServiceClient(address, fetcher),
     card: (id) => (id === CARD.id && !gone ? CARD : undefined),
+    answeredWith: (id) => (id === CARD.id && answered ? { said: SAID } : undefined),
     consentOn: () => false,
     disabled: () => false,
     homeKey: () => loadOrCreateHomeIdentity(keys).key,
@@ -127,18 +162,25 @@ async function run(doors: readonly Door[]): Promise<Sent[]> {
     emit: (_view: CardLinksView) => {},
   });
   const linkId = () => store.forCard(CARD.id, Date.now())?.id ?? "AAAAAAAAAAAAAAAAAAAAAA";
+  // The Share panel sends the card's version its preview showed with each press.
+  const seen = (): ShareLook => {
+    const preview = links.preview(CARD.id, CHOICES, LOOK);
+    return preview.ok ? { ...LOOK, seen: preview.preview.digest } : LOOK;
+  };
   for (const next of doors) {
     door = next;
     if (next === "view") links.view();
     else if (next === "card") await links.cardState(CARD.id);
     else if (next === "preview") links.preview(CARD.id, CHOICES, LOOK);
-    else if (next === "create") await links.create(CARD.id, CHOICES, LOOK);
-    else if (next === "update") await links.update(linkId(), CHOICES, LOOK);
+    else if (next === "create") await links.create(CARD.id, CHOICES, seen());
+    else if (next === "update") await links.update(linkId(), CHOICES, seen());
     else if (next === "end") await links.end(linkId());
     else if (next === "show-on") await links.showDecision(linkId(), true);
     else if (next === "show-off") await links.showDecision(linkId(), false);
-    else if (next === "answer") await links.answered(CARD.id, "Keep the warning page");
-    else if (next === "end-all") await links.endAll();
+    else if (next === "answer") {
+      answered = true;
+      await links.answered(CARD.id, SAID);
+    } else if (next === "end-all") await links.endAll();
     else {
       gone = true;
       await links.endWhereCardGone();
@@ -162,6 +204,7 @@ describe("what the app sends to the share service", () => {
   it("sends a card only from Create link or Update link, in every sequence of up to three doors", async () => {
     let checked = 0;
     let copies = 0;
+    let decisions = 0;
     for (let length = 1; length <= LONGEST; length++) {
       for (const doors of sequences(length)) {
         for (const request of await run(doors)) {
@@ -171,6 +214,11 @@ describe("what the app sends to the share service", () => {
             expect(["create", "update"], where).toContain(request.door);
             expect(request.bytes, where).toBeGreaterThan(0);
           } else expect(carriesNoCard(request), where).toBe(true);
+          if (request.decision) {
+            decisions += 1;
+            expect(request.said, where).toBeDefined();
+            expect(request.said, where).not.toContain(HIDDEN_WORD);
+          }
         }
         checked += 1;
       }
@@ -178,5 +226,6 @@ describe("what the app sends to the share service", () => {
     // 11 + 11² + 11³ sequences, counted so a narrowed loop fails; and copies did leave, so the check saw sends.
     expect(checked).toBe(11 + 121 + 1331);
     expect(copies).toBeGreaterThan(0);
+    expect(decisions).toBeGreaterThan(0);
   }, 240_000);
 });

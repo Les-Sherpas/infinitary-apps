@@ -1066,6 +1066,7 @@
 "cardSharePicturesLead" = "El texto dentro de una imagen no se detecta, así que excluye cualquier imagen que muestre algo privado. Las imágenes pierden sus metadatos ocultos.";
 "cardSharePreview" = "La página que ven los demás";
 "cardShareReading" = "Leyendo…";
+"cardShareRefusedChanged" = "La tarjeta cambió mientras este panel estaba abierto. Revisa la página de arriba y vuelve a pulsar.";
 "cardShareRefusedClosed" = "Compartir enlaces está cerrado por ahora. No se envió nada.";
 "cardShareRefusedDisabled" = "Tu organización desactivó compartir tarjetas como enlaces.";
 "cardShareRefusedGone" = "Este enlace ya terminó.";

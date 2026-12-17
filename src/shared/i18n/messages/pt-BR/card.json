@@ -679,6 +679,7 @@
   "cardSharePicturesLead": "Texto dentro de uma imagem não é encontrado, então deixe de fora qualquer imagem que mostre algo privado. As imagens perdem seus metadados ocultos.",
   "cardSharePreview": "A página que as pessoas veem",
   "cardShareReading": "Lendo…",
+  "cardShareRefusedChanged": "O cartão mudou enquanto este painel estava aberto. Confira a página acima e pressione de novo.",
   "cardShareRefusedClosed": "O compartilhamento por link está fechado por enquanto. Nada foi enviado.",
   "cardShareRefusedDisabled": "Sua organização desativou o compartilhamento de cartões como links.",
   "cardShareRefusedGone": "Este link já foi encerrado.",

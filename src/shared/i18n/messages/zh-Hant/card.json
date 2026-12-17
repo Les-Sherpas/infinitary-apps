@@ -609,6 +609,7 @@
   "cardSharePicturesLead": "圖片中的文字無法被找到，所以請排除顯示了私人內容的圖片。圖片會去掉其中隱藏的中繼資料。",
   "cardSharePreview": "別人看到的頁面",
   "cardShareReading": "讀取中…",
+  "cardShareRefusedChanged": "此面板開啟期間卡片已變更。請檢查上方的頁面，然後再按一次。",
   "cardShareRefusedClosed": "連結分享暫時關閉。沒有送出任何內容。",
   "cardShareRefusedDisabled": "你的組織已關閉以連結分享卡片。",
   "cardShareRefusedGone": "這個連結已經結束。",

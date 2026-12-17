@@ -46,6 +46,7 @@ const REFUSAL_WORDS: Record<CardLinkRefusal, () => string> = {
   unavailable: m.cardShareRefusedUnavailable,
   unreachable: m.cardShareRefusedUnreachable,
   gone: m.cardShareRefusedGone,
+  changed: m.cardShareRefusedChanged,
 };
 
 const QUIET: React.CSSProperties = {
@@ -71,8 +72,8 @@ const SELECT: React.CSSProperties = {
   padding: "var(--space-1) var(--space-2)",
 };
 
-function look(): ShareLook {
-  return { style: cardStylesheet(), language: currentLanguage() };
+function look(seen?: string): ShareLook {
+  return { style: cardStylesheet(), language: currentLanguage(), ...(seen ? { seen } : {}) };
 }
 
 /** The window's one Share panel, open while `useSharePanel` names a card. */
@@ -99,6 +100,8 @@ export function SharePanel({ cardId, onClose }: { cardId: string; onClose: () =>
   const [refusal, setRefusal] = useState<CardLinkRefusal | null>(null);
   const [busy, setBusy] = useState<"create" | "update" | "end" | "decision" | null>(null);
   const [copied, setCopied] = useState(false);
+  /** A choice changed since the link's copy was sent, so Update link has something to send. */
+  const [dirty, setDirty] = useState(false);
   const [word, setWord] = useState("");
   const selected = useRef("");
   useModalKeys(root, onClose);
@@ -126,7 +129,15 @@ export function SharePanel({ cardId, onClose }: { cardId: string; onClose: () =>
     if (!choices) return;
     const merged = { ...choices, ...next };
     setChoices(merged);
+    if (link) setDirty(true);
     build(merged);
+  };
+
+  // A card revised while the panel was open: the app refused to send what the author has not seen, so the page is
+  // drawn again from the card as it is now.
+  const refused = (answer: CardLinkRefusal) => {
+    setRefusal(answer);
+    if (answer === "changed") build(choices);
   };
 
   const hide = (text: string) => {
@@ -141,9 +152,11 @@ export function SharePanel({ cardId, onClose }: { cardId: string; onClose: () =>
     setBusy("create");
     setRefusal(null);
     try {
-      const made = await window.infinitary.cardLinks.create(cardId, choices, look());
-      if (made.ok) setLink(made.link);
-      else setRefusal(made.refusal);
+      const made = await window.infinitary.cardLinks.create(cardId, choices, look(preview?.digest));
+      if (made.ok) {
+        setLink(made.link);
+        setDirty(false);
+      } else refused(made.refusal);
     } catch {
       setRefusal("unavailable");
     } finally {
@@ -156,10 +169,16 @@ export function SharePanel({ cardId, onClose }: { cardId: string; onClose: () =>
     setBusy("update");
     setRefusal(null);
     try {
-      const sent = await window.infinitary.cardLinks.update(link.id, choices, look());
-      if (sent.ok) setLink(sent.link);
-      else {
-        setRefusal(sent.refusal);
+      const sent = await window.infinitary.cardLinks.update(
+        link.id,
+        choices,
+        look(preview?.digest),
+      );
+      if (sent.ok) {
+        setLink(sent.link);
+        setDirty(false);
+      } else {
+        refused(sent.refusal);
         if (sent.refusal === "gone") setLink(null);
       }
     } catch {
@@ -541,7 +560,7 @@ export function SharePanel({ cardId, onClose }: { cardId: string; onClose: () =>
                 size="sm"
                 data-share-update=""
                 pending={busy === "update"}
-                disabled={busy !== null || !preview}
+                disabled={busy !== null || !preview || !(link.changed || dirty)}
                 onClick={() => void update()}
               >
                 {m.cardShareUpdate()}

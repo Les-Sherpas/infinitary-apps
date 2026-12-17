@@ -4,13 +4,28 @@ import { useState } from "react";
 import { RowMenu, type RowMenuItem } from "../../design/core/RowMenu";
 import { useSharePanel } from "./sharePanelStore";
 
-/** The shown card offers Share: its corner draws this menu (`cards.share`). */
+/** The shown card's menu, which names the card it shares (`cards.share`). */
 export const SHOWN_CARD_SHARE = '[data-stage-entry="shown"] [data-card-share]';
 
 /**
+ * Opens the Share panel for the card the shown card's menu names, once the first mate's computer says the card offers
+ * Share now; the `cards.share` command's run, so it opens nothing while the service is closed.
+ */
+export function shareShownCard(): void {
+  const cardId = document.querySelector<HTMLElement>(SHOWN_CARD_SHARE)?.dataset.cardShare;
+  if (!cardId) return;
+  void window.infinitary.cardLinks.card(cardId).then(
+    (state) => {
+      if (state.shareable) useSharePanel.getState().open(cardId);
+    },
+    () => {},
+  );
+}
+
+/**
  * A card's ⋯ menu (docs/card-links.md, "The Share panel"). It reads whether the card offers Share only as it opens,
- * so a card shown and never shared asks the share service nothing; Share is hidden while the service is closed, and
- * a card with an open link offers Copy link beside it.
+ * so a card shown and never shared asks the share service nothing. While the service is closed the menu holds one
+ * disabled row saying so in place of Share, and a card with an open link offers Copy link beside Share.
  */
 export function CardShareMenu({ cardId }: { cardId: string }) {
   const [state, setState] = useState<CardShareState | "reading" | "failed">("reading");
@@ -43,7 +58,7 @@ export function CardShareMenu({ cardId }: { cardId: string }) {
                 : []),
             ];
   return (
-    <span data-card-share="" style={{ display: "contents" }}>
+    <span data-card-share={cardId} style={{ display: "contents" }}>
       <RowMenu label={m.cardShareMenu()} items={items} size={28} onOpenChange={read} />
     </span>
   );

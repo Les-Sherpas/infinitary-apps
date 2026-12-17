@@ -1264,6 +1264,7 @@
     <string name="cardSharePicturesLead">이미지 속 글자는 찾지 못하니, 개인적인 내용이 담긴 이미지는 빼 주세요. 이미지의 숨은 메타데이터는 지워져요.</string>
     <string name="cardSharePreview">다른 사람이 보는 페이지</string>
     <string name="cardShareReading">읽는 중…</string>
+    <string name="cardShareRefusedChanged">이 패널이 열려 있는 동안 카드가 바뀌었습니다. 위의 페이지를 확인한 뒤 다시 누르세요.</string>
     <string name="cardShareRefusedClosed">지금은 링크 공유가 닫혀 있어요. 아무것도 보내지 않았어요.</string>
     <string name="cardShareRefusedDisabled">조직에서 카드 링크 공유를 껐어요.</string>
     <string name="cardShareRefusedGone">이 링크는 이미 종료됐어요.</string>

@@ -1066,6 +1066,7 @@
 "cardSharePicturesLead" = "Chữ bên trong ảnh không được tìm thấy, nên hãy bỏ ra ảnh nào cho thấy điều riêng tư. Ảnh sẽ mất siêu dữ liệu ẩn.";
 "cardSharePreview" = "Trang mọi người sẽ thấy";
 "cardShareReading" = "Đang đọc…";
+"cardShareRefusedChanged" = "Thẻ đã thay đổi khi bảng này đang mở. Hãy xem lại trang ở trên rồi nhấn lần nữa.";
 "cardShareRefusedClosed" = "Hiện tạm đóng việc chia sẻ liên kết. Chưa có gì được gửi.";
 "cardShareRefusedDisabled" = "Tổ chức của bạn đã tắt việc chia sẻ thẻ dưới dạng liên kết.";
 "cardShareRefusedGone" = "Liên kết này đã kết thúc.";

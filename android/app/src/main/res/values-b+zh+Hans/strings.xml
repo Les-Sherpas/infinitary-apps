@@ -1264,6 +1264,7 @@
     <string name="cardSharePicturesLead">图片中的文字无法被找到，所以请排除显示了私人内容的图片。图片会去掉其中隐藏的元数据。</string>
     <string name="cardSharePreview">别人看到的页面</string>
     <string name="cardShareReading">正在读取…</string>
+    <string name="cardShareRefusedChanged">此面板打开期间卡片已更改。请检查上方的页面，然后再按一次。</string>
     <string name="cardShareRefusedClosed">链接分享暂时关闭。没有发送任何内容。</string>
     <string name="cardShareRefusedDisabled">你的组织已关闭以链接分享卡片。</string>
     <string name="cardShareRefusedGone">这个链接已经结束。</string>

@@ -1264,6 +1264,7 @@
     <string name="cardSharePicturesLead">Chữ bên trong ảnh không được tìm thấy, nên hãy bỏ ra ảnh nào cho thấy điều riêng tư. Ảnh sẽ mất siêu dữ liệu ẩn.</string>
     <string name="cardSharePreview">Trang mọi người sẽ thấy</string>
     <string name="cardShareReading">Đang đọc…</string>
+    <string name="cardShareRefusedChanged">Thẻ đã thay đổi khi bảng này đang mở. Hãy xem lại trang ở trên rồi nhấn lần nữa.</string>
     <string name="cardShareRefusedClosed">Hiện tạm đóng việc chia sẻ liên kết. Chưa có gì được gửi.</string>
     <string name="cardShareRefusedDisabled">Tổ chức của bạn đã tắt việc chia sẻ thẻ dưới dạng liên kết.</string>
     <string name="cardShareRefusedGone">Liên kết này đã kết thúc.</string>

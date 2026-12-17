@@ -1394,6 +1394,7 @@
     <string name="cardSharePicturesLead">Le texte contenu dans une image n’est pas détecté, alors excluez toute image qui montre quelque chose de privé. Les images perdent leurs métadonnées cachées.</string>
     <string name="cardSharePreview">La page que les gens voient</string>
     <string name="cardShareReading">Lecture…</string>
+    <string name="cardShareRefusedChanged">La carte a changé pendant que ce panneau était ouvert. Vérifiez la page ci-dessus, puis appuyez de nouveau.</string>
     <string name="cardShareRefusedClosed">Le partage par lien est fermé pour le moment. Rien n’a été envoyé.</string>
     <string name="cardShareRefusedDisabled">Votre organisation a désactivé le partage de cartes sous forme de liens.</string>
     <string name="cardShareRefusedGone">Ce lien a déjà pris fin.</string>

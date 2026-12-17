@@ -1136,6 +1136,7 @@ public enum PhoneMessages {
     public static func `cardSharePicturesLead`() -> String { PhoneWords.format("cardSharePicturesLead", []) }
     public static func `cardSharePreview`() -> String { PhoneWords.format("cardSharePreview", []) }
     public static func `cardShareReading`() -> String { PhoneWords.format("cardShareReading", []) }
+    public static func `cardShareRefusedChanged`() -> String { PhoneWords.format("cardShareRefusedChanged", []) }
     public static func `cardShareRefusedClosed`() -> String { PhoneWords.format("cardShareRefusedClosed", []) }
     public static func `cardShareRefusedDisabled`() -> String { PhoneWords.format("cardShareRefusedDisabled", []) }
     public static func `cardShareRefusedGone`() -> String { PhoneWords.format("cardShareRefusedGone", []) }
@@ -9228,6 +9229,7 @@ extension PhoneWords {
         "cardSharePicturesLead": [],
         "cardSharePreview": [],
         "cardShareReading": [],
+        "cardShareRefusedChanged": [],
         "cardShareRefusedClosed": [],
         "cardShareRefusedDisabled": [],
         "cardShareRefusedGone": [],

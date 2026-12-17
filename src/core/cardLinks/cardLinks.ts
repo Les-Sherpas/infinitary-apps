@@ -26,7 +26,7 @@ import { SHARED_CARD_MAX_BYTES, sharedCardSchema } from "@shared/share/sharedCar
 import { type CardFileReader, cardCopy, cardDigest } from "./cardCopy";
 import type { CardLinkRow, CardLinkStore } from "./cardLinkStore";
 import { shareFingerprint } from "./fingerprint";
-import { PrivateDetailFinder } from "./privateDetails";
+import { hideIn, PrivateDetailFinder } from "./privateDetails";
 import type { ShareServiceClient } from "./shareService";
 
 /**
@@ -44,6 +44,8 @@ export type CardLinksDeps = {
   client: ShareServiceClient;
   /** A card, open or answered, by its id. */
   card: (cardId: string) => Card | undefined;
+  /** How an answered card was answered: the chosen label when the answer was one; undefined while it is open. */
+  answeredWith: (cardId: string) => { said?: string } | undefined;
   /** Whether the card's task keeps a consent on it outside its buttons (`cardConsents`). */
   consentOn: (card: Card) => boolean;
   /** The administrator turned card sharing off (`disableCardSharing`). */
@@ -64,8 +66,16 @@ export class CardLinks {
 
   constructor(private readonly deps: CardLinksDeps) {}
 
+  /**
+   * Each press runs after the one before. A decision the service has not heard yet (`decidePending`) is told first, so
+   * a page whose voting should have closed hears it on the next call that reaches the service.
+   */
   private serial<T>(work: () => Promise<T>): Promise<T> {
-    const next = this.queue.then(work, work);
+    const run = async () => {
+      await this.tellDecisions();
+      return work();
+    };
+    const next = this.queue.then(run, run);
     this.queue = next.catch(() => undefined);
     return next;
   }
@@ -166,6 +176,7 @@ export class CardLinks {
       ok: true,
       preview: {
         cardId,
+        digest: cardDigest(card),
         title: copy.shared.title,
         html: copy.previewHtml,
         scripts: copy.scripts,
@@ -208,6 +219,7 @@ export class CardLinks {
       const now = this.deps.now();
       const existing = this.deps.store.forCard(cardId, now);
       if (existing) return { ok: true, link: this.viewOf(existing) };
+      if (look.seen !== cardDigest(card)) return { ok: false, refusal: "changed" };
       if (!(await this.open())) return { ok: false, refusal: "closed" };
       const allowance = this.allowance();
       if (allowance.inUse >= allowance.links) return { ok: false, refusal: "open-links" };
@@ -236,11 +248,19 @@ export class CardLinks {
         version: 1,
         showDecision: false,
         decided: null,
+        decidePending: false,
       };
       this.deps.store.add(row);
       this.deps.store.firstLinkMade(at);
+      // A past card shared after it was answered: its page closes voting from the start.
+      const answered = this.deps.answeredWith(cardId);
+      if (answered) {
+        this.deps.store.decided(row.id, answered.said?.trim() ?? "");
+        await this.tellDecisions();
+      }
       this.changed();
-      return { ok: true, link: this.viewOf(row) };
+      const kept = this.deps.store.get(row.id);
+      return { ok: true, link: this.viewOf(kept ?? row) };
     });
   }
 
@@ -252,6 +272,7 @@ export class CardLinks {
       const card = this.deps.card(row.cardId);
       const refusal = this.refusalBefore(card);
       if (refusal || !card) return { ok: false, refusal: refusal ?? "not-shareable" };
+      if (look.seen !== cardDigest(card)) return { ok: false, refusal: "changed" };
       const linkKey = fromBase64url(row.linkKey);
       if (!linkKey) return { ok: false, refusal: "gone" };
       const keptDays = { ...choices, days: row.choices.days };
@@ -292,12 +313,28 @@ export class CardLinks {
     });
   }
 
-  /** The decision a link's page shows when the author chose to show it: sealed under the link's decision key. */
+  /**
+   * The decision a link's page shows when the author chose to show it: the chosen label with the link's hidden words
+   * and private details hidden as in its copy, sealed under the link's decision key.
+   */
   private async decisionFor(row: CardLinkRow): Promise<string | undefined> {
     if (!row.showDecision || !row.decided) return undefined;
     const linkKey = fromBase64url(row.linkKey);
     if (!linkKey) return undefined;
-    return sealJson((await shareKeys(linkKey)).decision, { said: row.decided.slice(0, 500) });
+    const finder = new PrivateDetailFinder(this.deps.computerNames());
+    const said = hideIn(finder, row.decided, new Set(row.choices.show), row.choices.hide);
+    return sealJson((await shareKeys(linkKey)).decision, { said: said.slice(0, 500) });
+  }
+
+  /** Tells the service each decision it has not heard; one it refuses or cannot take stays owed for the next call. */
+  private async tellDecisions(): Promise<void> {
+    for (const row of this.deps.store.open(this.deps.now())) {
+      if (!row.decidePending) continue;
+      const decision = row.decided ? await this.decisionFor(row) : undefined;
+      const told = await this.deps.client.decide(row.id, row.owner, decision);
+      if (told.ok) this.deps.store.decisionTold(row.id);
+      else if (told.refusal === "gone") this.deps.store.remove(row.id);
+    }
   }
 
   /**
@@ -328,15 +365,11 @@ export class CardLinks {
    * what they chose when the switch is on. `said` is the label of the choice, when the answer was one.
    */
   answered(cardId: string, said: string | undefined): Promise<void> {
-    const rows = this.deps.store.open(this.deps.now()).filter((row) => row.cardId === cardId);
-    if (rows.length === 0) return Promise.resolve();
+    if (!this.deps.store.forCard(cardId, this.deps.now())) return Promise.resolve();
     return this.serial(async () => {
-      for (const row of rows) {
-        const decided = said?.trim() ?? "";
-        this.deps.store.decided(row.id, decided);
-        const decision = said ? await this.decisionFor({ ...row, decided }) : undefined;
-        await this.deps.client.decide(row.id, row.owner, decision);
-      }
+      for (const row of this.deps.store.open(this.deps.now()))
+        if (row.cardId === cardId) this.deps.store.decided(row.id, said?.trim() ?? "");
+      await this.tellDecisions();
       this.changed();
     });
   }

@@ -1329,6 +1329,7 @@
     <string name="cardSharePicturesLead">Text inside a picture is not found, so leave out a picture that shows something private. Pictures lose their hidden metadata.</string>
     <string name="cardSharePreview">The page people see</string>
     <string name="cardShareReading">Reading…</string>
+    <string name="cardShareRefusedChanged">The card changed while this panel was open. Check the page above, then press again.</string>
     <string name="cardShareRefusedClosed">Sharing links is closed for now. Nothing was sent.</string>
     <string name="cardShareRefusedDisabled">Your organization turned off sharing cards as links.</string>
     <string name="cardShareRefusedGone">This link already ended.</string>

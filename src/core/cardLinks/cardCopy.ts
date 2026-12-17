@@ -73,6 +73,28 @@ function dataAddress(contentType: string, bytes: Buffer): string {
   return `data:${contentType};base64,${bytes.toString("base64")}`;
 }
 
+const DATA_IMAGE = /^data:(image\/[a-z0-9.+-]+)(?:;[^,;]*)*;base64,([A-Za-z0-9+/=\s]*)$/i;
+
+/**
+ * A picture the card's markup already carries as a `data:` address, without its metadata as a file picture is; an
+ * empty address when it is not a whole picture in a format `withoutMetadata` reads. Any other `data:` address is kept.
+ */
+function cleanDataAddress(value: string): string {
+  if (!/^data:image\//i.test(value)) return value;
+  const match = DATA_IMAGE.exec(value);
+  const contentType = match?.[1]?.toLowerCase();
+  const clean =
+    match && contentType
+      ? withoutMetadata(Buffer.from(match[2] ?? "", "base64"), contentType)
+      : undefined;
+  return clean && contentType ? dataAddress(contentType, clean) : "";
+}
+
+/** How the panel names a picture the markup carries inline, the same in every preview of it. */
+function inlinePictureName(address: string): string {
+  return `inline-${createHash("sha256").update(address).digest("hex").slice(0, 16)}`;
+}
+
 export type CopyFacts = {
   /** The copy as the page opens it. */
   shared: SharedCard;
@@ -183,11 +205,12 @@ export function cardCopy(options: CopyOptions): CopyFacts {
       if (attribs) {
         const tag = node.name?.toLowerCase();
         const src = attribs.src ?? "";
-        if (tag === "img" && src.startsWith(PICTURE_PREFIX)) {
-          const file = src.slice(PICTURE_PREFIX.length);
+        const inline = tag === "img" && src.startsWith("data:image/");
+        if (tag === "img" && (inline || src.startsWith(PICTURE_PREFIX))) {
+          const file = inline ? inlinePictureName(src) : src.slice(PICTURE_PREFIX.length);
           const out = leftOut.has(file);
           pictures.push({ file, alt: hide(attribs.alt ?? ""), leftOut: out });
-          const inlined = out ? undefined : pictureAddress(file);
+          const inlined = out ? undefined : inline ? cleanDataAddress(src) : pictureAddress(file);
           if (!inlined) {
             both({ start, end, text: "" });
             continue;
@@ -202,7 +225,7 @@ export function cardCopy(options: CopyOptions): CopyFacts {
           preview.push({
             start,
             end: tagEnd,
-            text: openingTag(html, start, tagEnd, node, hide, src) ?? raw,
+            text: openingTag(html, start, tagEnd, node, hide, inline ? inlined : src) ?? raw,
           });
         } else {
           const tagEnd = openingTagEnd(html, start);
@@ -247,8 +270,9 @@ export function cardCopy(options: CopyOptions): CopyFacts {
 }
 
 /**
- * The element's opening tag rebuilt with each attribute hidden where it must be and every other app address emptied,
- * or undefined when nothing in it changes; `src` replaces a picture's address.
+ * The element's opening tag rebuilt with each attribute hidden where it must be, every other app address emptied -
+ * a whole value or one inside it, such as a style's url() - and each picture at a `data:` address without its
+ * metadata, or undefined when nothing in it changes; `src` replaces a picture's address.
  */
 function openingTag(
   html: string,
@@ -264,7 +288,8 @@ function openingTag(
     let next = value;
     if (name === "src" && src !== undefined) next = src;
     else if (value.startsWith(FRAME_PREFIX)) next = "";
-    else if (!value.startsWith("data:")) next = hide(value);
+    else if (value.startsWith("data:")) next = cleanDataAddress(value);
+    else next = hide(value).replace(FRAME_ADDRESS, "");
     if (next !== value) changed = true;
     parts.push(`${name}="${attributeText(next)}"`);
   }

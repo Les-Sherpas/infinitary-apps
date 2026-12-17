@@ -1112,6 +1112,7 @@
   {"said":{"m":"cardSharePicturesLead"},"words":"Text inside a picture is not found, so leave out a picture that shows something private. Pictures lose their hidden metadata."},
   {"said":{"m":"cardSharePreview"},"words":"The page people see"},
   {"said":{"m":"cardShareReading"},"words":"Reading…"},
+  {"said":{"m":"cardShareRefusedChanged"},"words":"The card changed while this panel was open. Check the page above, then press again."},
   {"said":{"m":"cardShareRefusedClosed"},"words":"Sharing links is closed for now. Nothing was sent."},
   {"said":{"m":"cardShareRefusedDisabled"},"words":"Your organization turned off sharing cards as links."},
   {"said":{"m":"cardShareRefusedGone"},"words":"This link already ended."},

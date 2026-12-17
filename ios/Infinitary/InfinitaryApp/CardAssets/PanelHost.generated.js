@@ -43376,6 +43376,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Reading…`;
   }
+  function cardShareRefusedChanged() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تغيّرت البطاقة بينما كانت هذه اللوحة مفتوحة. راجع الصفحة أعلاه، ثم اضغط مرة أخرى.`;
+      case "de":
+        return `Die Karte hat sich geändert, während dieses Feld offen war. Prüfe die Seite oben und drücke dann erneut.`;
+      case "es":
+        return `La tarjeta cambió mientras este panel estaba abierto. Revisa la página de arriba y vuelve a pulsar.`;
+      case "fr":
+        return `La carte a changé pendant que ce panneau était ouvert. Vérifiez la page ci-dessus, puis appuyez de nouveau.`;
+      case "ja":
+        return `このパネルを開いている間にカードが変わりました。上のページを確認してから、もう一度押してください。`;
+      case "ko":
+        return `이 패널이 열려 있는 동안 카드가 바뀌었습니다. 위의 페이지를 확인한 뒤 다시 누르세요.`;
+      case "pl":
+        return `Karta zmieniła się, gdy ten panel był otwarty. Sprawdź stronę powyżej i naciśnij ponownie.`;
+      case "pt-BR":
+        return `O cartão mudou enquanto este painel estava aberto. Confira a página acima e pressione de novo.`;
+      case "ru":
+        return `Карточка изменилась, пока эта панель была открыта. Проверьте страницу выше и нажмите ещё раз.`;
+      case "vi":
+        return `Thẻ đã thay đổi khi bảng này đang mở. Hãy xem lại trang ở trên rồi nhấn lần nữa.`;
+      case "zh-Hans":
+        return `此面板打开期间卡片已更改。请检查上方的页面，然后再按一次。`;
+      case "zh-Hant":
+        return `此面板開啟期間卡片已變更。請檢查上方的頁面，然後再按一次。`;
+      case "en-XA":
+        return `[Ţĥé çáŕð çĥáñĝéð ŵĥîļé ţĥîš þáñéļ ŵáš öþéñ. Çĥéçķ ţĥé þáĝé áƀöṽé, ţĥéñ þŕéšš áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The card changed while this panel was open. Check the page above, then press again.‬`;
+    }
+    return `The card changed while this panel was open. Check the page above, then press again.`;
+  }
   function cardShareRefusedClosed() {
     switch (currentLanguage()) {
       case "ar":
@@ -249900,6 +249933,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardSharePicturesLead,
     cardSharePreview,
     cardShareReading,
+    cardShareRefusedChanged,
     cardShareRefusedClosed,
     cardShareRefusedDisabled,
     cardShareRefusedGone,
@@ -256627,6 +256661,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardSharePicturesLead": [],
     "cardSharePreview": [],
     "cardShareReading": [],
+    "cardShareRefusedChanged": [],
     "cardShareRefusedClosed": [],
     "cardShareRefusedDisabled": [],
     "cardShareRefusedGone": [],

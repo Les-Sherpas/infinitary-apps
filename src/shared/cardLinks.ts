@@ -11,8 +11,8 @@ import { SHARED_NAME_MAX } from "./share/sharedCard";
 /**
  * The free allowance, as the share service's limits table holds it (the infinitary-infra repository's
  * `infra/share/limits.mjs`): open links at once and the most days one lasts, and the smaller allowance a first mate has
- * for the week after its first link. The service has no read for it, so the app keeps this copy to show it; the
- * service's own refusal still decides.
+ * for the week after its first link. The service has no read for it, so the app keeps this copy: it shows it, and
+ * Create link refuses on its own count of open links before asking the service, which refuses past its own limits too.
  */
 export const CARD_LINK_ALLOWANCE = { links: 10, days: 30 } as const;
 export const CARD_LINK_FIRST_WEEK = { links: 3, days: 7, lengthMs: 7 * 86_400_000 } as const;
@@ -41,7 +41,8 @@ export const SHARE_STYLE_MAX = 4 * 1024 * 1024;
 
 /**
  * What the window sends beside the choices: the card stylesheet it draws cards with (`cardStylesheet`), so the copy
- * looks as the card does in the app, and the language its words are in.
+ * looks as the card does in the app, the language its words are in, and the card's version its preview showed
+ * (`SharePreview.digest`), so a card revised while the panel was open is never sent unseen.
  */
 export const shareLookSchema = z.strictObject({
   style: z
@@ -50,6 +51,7 @@ export const shareLookSchema = z.strictObject({
     // Written raw inside the frame's <style>, as `sharedCardSchema` refuses.
     .refine((style) => !/<\/style/i.test(style)),
   language: z.string().min(2).max(35),
+  seen: z.string().max(64).optional(),
 });
 export type ShareLook = z.infer<typeof shareLookSchema>;
 
@@ -143,12 +145,16 @@ export const CARD_LINK_REFUSALS = [
   "unreachable",
   /** The link already ended. */
   "gone",
+  /** The card changed since the panel's preview was drawn, so the author has not seen what would leave. */
+  "changed",
 ] as const;
 export type CardLinkRefusal = (typeof CARD_LINK_REFUSALS)[number];
 
 /** What the Share panel draws: the finished page and everything it decides from. */
 export const sharePreviewSchema = z.strictObject({
   cardId: z.string(),
+  /** The card's version this preview was built from (`cardDigest`). */
+  digest: z.string().max(64),
   /** The title the page shows, with what the author hid hidden. */
   title: z.string(),
   /** The copy's markup as the page draws it, pictures still named by the app's own addresses for the preview. */

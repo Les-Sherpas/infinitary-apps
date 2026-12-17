@@ -17,18 +17,33 @@ const SEGMENT = `[${LETTER}_.@+%-]+`;
 // A segment may hold single spaces ("Application Support") only when another segment follows it, so a path at the
 // end of a sentence never takes the words after it.
 const INNER = `/${SEGMENT}(?: ${SEGMENT})*(?=/)`;
+/** A path never ends on the period or comma that ends its sentence. */
+const NO_SENTENCE_END = "(?<![.,;:!?])";
 const PATHS = [
   // A path from the root, of two segments at least, or from the home folder; never one inside an address.
-  new RegExp(`(?<![${LETTER}_:/.~%-])(?:~(?:${INNER})*/${SEGMENT}|(?:${INNER})+/${SEGMENT})`, "gu"),
-  /\bfile:\/\/\/?[^\s"'<>]+/gu,
-  /\b[A-Za-z]:\\(?:[^\\\s"'<>|:*?]+\\)*[^\\\s"'<>|:*?]*/gu,
+  new RegExp(
+    `(?<![${LETTER}_:/.~%-])(?:~(?:${INNER})*/${SEGMENT}|(?:${INNER})+/${SEGMENT})${NO_SENTENCE_END}`,
+    "gu",
+  ),
+  new RegExp(`\\bfile:\\/\\/\\/?[^\\s"'<>]+${NO_SENTENCE_END}`, "gu"),
+  new RegExp(
+    String.raw`\b[A-Za-z]:\\(?:[^\\\s"'<>|:*?]+\\)*[^\\\s"'<>|:*?]*${NO_SENTENCE_END}`,
+    "gu",
+  ),
 ];
 const EMAIL = new RegExp(String.raw`[${LETTER}._%+-]+@[${LETTER}.-]+\.\p{L}{2,}`, "gu");
 const OCTET = String.raw`(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)`;
+// An IPv6 address stands apart from words: no letter, digit or underscore touches it, so code such as `std::fs` or a
+// style rule's `a::before` is never one.
+const V6_BEFORE = String.raw`(?<![\p{L}\p{N}_:])`;
+const V6_AFTER = String.raw`(?![\p{L}\p{N}_:])`;
 const ADDRESSES = [
   new RegExp(String.raw`(?<![\d.])${OCTET}(?:\.${OCTET}){3}(?![\d.]*\d)`, "gu"),
-  /(?<![0-9A-Fa-f:])(?:[0-9A-Fa-f]{1,4}:){7}[0-9A-Fa-f]{1,4}(?![0-9A-Fa-f:])/gu,
-  /(?<![0-9A-Fa-f:])[0-9A-Fa-f]{1,4}(?::[0-9A-Fa-f]{1,4})*::(?:[0-9A-Fa-f]{1,4}(?::[0-9A-Fa-f]{1,4})*)?(?![0-9A-Fa-f:])/gu,
+  new RegExp(String.raw`${V6_BEFORE}(?:[0-9A-Fa-f]{1,4}:){7}[0-9A-Fa-f]{1,4}${V6_AFTER}`, "gu"),
+  new RegExp(
+    String.raw`${V6_BEFORE}[0-9A-Fa-f]{1,4}(?::[0-9A-Fa-f]{1,4})*::(?:[0-9A-Fa-f]{1,4}(?::[0-9A-Fa-f]{1,4})*)?${V6_AFTER}`,
+    "gu",
+  ),
   new RegExp(
     String.raw`\b[${LETTER}-]+(?:\.[${LETTER}-]+)*\.(?:local|lan|internal|home\.arpa)\b`,
     "gu",

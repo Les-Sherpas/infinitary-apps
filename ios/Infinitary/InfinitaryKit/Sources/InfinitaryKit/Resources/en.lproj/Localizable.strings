@@ -1066,6 +1066,7 @@
 "cardSharePicturesLead" = "Text inside a picture is not found, so leave out a picture that shows something private. Pictures lose their hidden metadata.";
 "cardSharePreview" = "The page people see";
 "cardShareReading" = "Reading…";
+"cardShareRefusedChanged" = "The card changed while this panel was open. Check the page above, then press again.";
 "cardShareRefusedClosed" = "Sharing links is closed for now. Nothing was sent.";
 "cardShareRefusedDisabled" = "Your organization turned off sharing cards as links.";
 "cardShareRefusedGone" = "This link already ended.";
