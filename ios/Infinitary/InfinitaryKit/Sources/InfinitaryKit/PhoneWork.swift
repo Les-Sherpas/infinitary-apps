@@ -706,6 +706,18 @@ extension PhoneTask.Place {
     }
 }
 
+extension PhoneTask.StartNotice {
+    private enum Keys: String, CodingKey { case reason }
+
+    /// Why a start could not begin is always the computer's own words, as its Activity line for the same failure is,
+    /// so it names that computer where it says this computer (`PhoneWords.line`).
+    public init(from decoder: Decoder) throws {
+        let notice = try decoder.container(keyedBy: Keys.self)
+        self.init(reason: PhoneWords.line(try notice.decode(String.self, forKey: .reason), said: nil, here: true,
+                                          home: decoder.userInfo[.phoneHome] as? String))
+    }
+}
+
 extension PhoneTask.ActivityRow {
     private enum Keys: String, CodingKey { case id, at, kind, text, from, actions, folded, said, saidHere }
 
