@@ -297,16 +297,13 @@ export function pageWindow(
   siteUrl: string,
 ): Promise<{ visible: boolean; enabled: boolean } | null> {
   return readInMain(() =>
-    app.evaluate(
-      ({ BrowserWindow, webContents }, wanted) => {
-        const contents = webContents
-          .getAllWebContents()
-          .find((candidate) => candidate.getURL().startsWith(wanted));
-        const win = contents ? BrowserWindow.fromWebContents(contents) : null;
-        return win ? { visible: win.isVisible(), enabled: win.isEnabled() } : null;
-      },
-      siteUrl,
-    ),
+    app.evaluate(({ BrowserWindow, webContents }, wanted) => {
+      const contents = webContents
+        .getAllWebContents()
+        .find((candidate) => candidate.getURL().startsWith(wanted));
+      const win = contents ? BrowserWindow.fromWebContents(contents) : null;
+      return win ? { visible: win.isVisible(), enabled: win.isEnabled() } : null;
+    }, siteUrl),
   );
 }
 
