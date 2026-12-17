@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { join } from "node:path";
 import type { BrowserCommandContext } from "vitest/node";
-import { chromiumLaunchOptions } from "./browserChromiumTemp";
+import { commandChromiumOptions } from "./browserChromiumTemp";
 import type { GuardCopyCase, GuardCopyReading } from "./browserProvided";
 
 /**
@@ -31,7 +31,7 @@ export async function pageGuardCopies(
   >(join(context.project.config.root, "src/main/host/pageHold.ts"));
   const kind = context.page.context().browser()?.browserType();
   if (!kind) throw new Error("The test's page has no browser to launch another of its kind from");
-  const browser = await kind.launch(chromiumLaunchOptions({ headless: true }));
+  const browser = await kind.launch(commandChromiumOptions({ headless: true }));
   try {
     const own = await browser.newContext();
     await own.grantPermissions(["clipboard-read", "clipboard-write"], { origin: SITE_ORIGIN });

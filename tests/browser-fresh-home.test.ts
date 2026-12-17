@@ -1,10 +1,13 @@
 import { chmodSync, existsSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { delimiter, dirname, join } from "node:path";
+import { chromium } from "@playwright/test";
 import { CLAUDE_CHIP_INSTALL_NOTE, CLAUDE_CLIENT_MISSING_TEXT } from "@shared/claudeClient";
 import type { InvokeResponse } from "@shared/ipc";
 import { afterEach, expect, test, vi } from "vitest";
 import { resolveClaudeExecutable } from "../src/core/claude/claudeCli";
 import { defaultClaudeConfigDir } from "../src/core/claude/claudeQuota";
+import { CHROMIUM_TEMP, commandChromiumOptions } from "./helpers/browserChromiumTemp";
 import { readHome } from "./helpers/browserFreshHome";
 import type { FreshHomeAnswers } from "./helpers/browserProvided";
 import { scratchDir } from "./helpers/scratchDirs";
@@ -78,3 +81,25 @@ test("a seeded home's core finds no Claude Code or Claude login of this computer
   expect(process.env.INFINITARY_CLAUDE_CLI).toBe(testClient);
   expect(defaultClaudeConfigDir()).toBe(testClaudeDir);
 });
+
+// A browser run whose every test passed failed on Linux naming a seeded
+// home's throwaway home folder as left behind: the page guard's Chromium,
+// started while that home booted, took the boot's HOME and wrote its font
+// cache there after the boot had removed the folder. A launch after the boot
+// stands for a start that outlasts it. A boot and a Chromium start: its
+// fastest Linux run took 1.46 s, so its budget is 10 s (docs/test-cohorts.md,
+// "Budgets").
+test("a Chromium a browser command starts during a seeded home's boot keeps out of that boot's home folder", async () => {
+  const seen: { bootHome?: string; options?: { headless: boolean; env: Record<string, string> } } =
+    {};
+
+  await readHome(() => {
+    seen.bootHome = process.env.HOME;
+    seen.options = commandChromiumOptions({ headless: true });
+  });
+
+  expect(seen.options?.env.HOME).toBe(join(tmpdir(), CHROMIUM_TEMP));
+  const browser = await chromium.launch(seen.options);
+  await browser.close();
+  expect(existsSync(seen.bootHome ?? "")).toBe(false);
+}, 10_000);

@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "browser-command-chromium-home",
+      "reason": "Test-only: a Chromium that a browser test command starts gets a home folder of its own, so a browser test run no longer fails on a seeded home's throwaway home folder that Chromium's font cache made again; nothing in the app changes."
+    }
+  ]
+}
