@@ -9,6 +9,7 @@ import { feedLineFrom } from "@shared/feed";
 import { inLanguage } from "@shared/i18n/current";
 import { wordedLine } from "@shared/i18n/said";
 import type { IntegrationsView } from "@shared/integrations";
+import type { ModelCheck } from "@shared/modelCheck";
 import type { CoreInvokeChannel } from "@shared/ipc";
 import { knownPanels } from "@shared/panelArrangement";
 import type { Appearance, Layout } from "@shared/preferences";
@@ -543,6 +544,36 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       expect(paused.lines).toEqual([]);
     } finally {
       await core.dispatch("inf:accounts:remove", [account.id]);
+    }
+  });
+
+  // INF-12506's finding 1 and the review choice to name models Pi leaves out
+  // on purpose apart, "in the row and in the first mate's answer": a Codex
+  // check's answer carries the version asked as, the catalog's date and
+  // both lists of offered models, by id.
+  it("answers a Codex check with the version asked as, the catalog's date and both model lists", async () => {
+    const codexCheck: ModelCheck = {
+      outcome: "checked",
+      list: {
+        clientVersion: "0.178.0",
+        catalogAt: Date.UTC(2026, 11, 11, 9, 30),
+        cannotRun: [{ id: "gpt-6.3-astra", name: "GPT-6.3-Astra" }],
+        failsWithChatGpt: [{ id: "gpt-5.5", name: "GPT-5.5" }],
+      },
+    };
+    const check = vi.spyOn(core.services, "checkModels").mockResolvedValue(codexCheck);
+    try {
+      const checked = await asked("models-check", { accountId: "codex-work" });
+      expect(check).toHaveBeenCalledWith("codex-work");
+      expect(checked.reply.answer).toEqual({
+        outcome: "checked",
+        clientVersion: "0.178.0",
+        catalogAt: "2026-12-11T09:30:00.000Z",
+        cannotRun: ["gpt-6.3-astra"],
+        failsWithChatGpt: ["gpt-5.5"],
+      });
+    } finally {
+      check.mockRestore();
     }
   });
 
