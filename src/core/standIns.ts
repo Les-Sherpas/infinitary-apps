@@ -18,6 +18,12 @@ export type StandIns = {
   isolatedResources?: boolean;
   fseventsdFixture?: string;
   fseventsdFixturePrompt?: boolean;
+  /**
+   * The free space every disk volume reads, in bytes, in place of its own, so a
+   * journey on a nearly full computer never sees a disk warning it did not ask
+   * for (docs/heavy-runs.md, "A disk filling").
+   */
+  diskFreeBytes?: number;
   /** The window a launch has to survive before safe mode counts it (`LaunchWatch`). */
   earlyLaunchMs?: number;
   /** The grace between the durable inbox's delivery attempts. */
@@ -151,6 +157,7 @@ export function readStandIns(
   const earlyLaunchMs = count(env, "EARLY_LAUNCH_MS");
   const inboxGraceMs = count(env, "INBOX_GRACE_MS");
   const homeMoveOfferMs = count(env, "HOME_MOVE_OFFER_MS");
+  const diskFreeGib = count(env, "DISK_FREE_GIB");
   const loopbackPort = count(env, "CONNECTION_LOOPBACK_PORT");
   const ownSshPort = count(env, "STAND_IN_OWN_SSH_PORT");
   const addresses = (settingFrom(env, "STAND_IN_ADDRESSES")?.trim() ?? "")
@@ -178,6 +185,9 @@ export function readStandIns(
     managedClaudeSettings: text(env, "MANAGED_CLAUDE_SETTINGS_FIXTURE"),
     policyDir: text(env, "MANAGED_POLICY_DIR"),
     ...(isolatedResources ? { isolatedResources } : {}),
+    ...(Number.isFinite(diskFreeGib) && diskFreeGib > 0
+      ? { diskFreeBytes: diskFreeGib * 1024 ** 3 }
+      : {}),
     ...(fseventsdFixture ? { fseventsdFixture } : {}),
     ...(settingFrom(env, "FSEVENTSD_FIXTURE_PROMPT") === "1"
       ? { fseventsdFixturePrompt: true }
