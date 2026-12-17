@@ -1,0 +1,20 @@
+{
+  "entries": [
+    {
+      "id": "task-browser-page-prompt",
+      "kind": "fix",
+      "area": "tasks",
+      "title": "A page that asks you to type an answer now asks you in a task's browser",
+      "body": "When a task's browser used Infinitary's own browser, on a computer without Google Chrome or Microsoft Edge, a page that asked for a typed answer failed at once, so the page could not go on. Now, while you have control, the question waits over the page in the task's browser with the page's suggested answer filled in, and the page gets what you type, or nothing on Cancel. While the crewmate drives, it is answered Cancel, as a page's other questions are.",
+      "picture": {
+        "dark": "task-browser-page-prompt-dark.webp",
+        "light": "task-browser-page-prompt-light.webp",
+        "alt": "A task's browser under the captain's control: the page's question Name this draft waits over the page, its answer field holding Spring registration, with Cancel and OK"
+      },
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}
