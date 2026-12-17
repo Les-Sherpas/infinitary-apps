@@ -3,7 +3,7 @@ source:
   start:
     "996347c04e756ac3"
   "#what-you-can-turn-off":
-    "4bb3c12c24754c83"
+    "aee144d2a9279662"
   "#allow-only-some-kinds-of-remote-connection":
     "b459c032b5882e9b"
   "#ask-the-person-before-another-device-drives-a-computer":
@@ -89,12 +89,11 @@ Cada ajuste es un interruptor: `true` desactiva su parte, y `false`, o dejarlo f
 | `disableBrowser` | El navegador de la tripulación. Ninguna tarea abre una página web en un navegador propio, y una tarea no tiene la pestaña **Navegador**. Un navegador ya abierto se cierra. |
 | `disableRemoteAccess` | Toda conexión desde o hacia otro dispositivo. Los teléfonos, las tabletas y las demás computadoras no pueden vincularse ni conectarse, y se detienen el Tailscale integrado, las conexiones por SSH, las copias del primer oficial guardadas en otra computadora y las notificaciones al teléfono. Solo la ventana y la línea de comandos de la computadora administrada llegan a su primer oficial. |
 | `disableDiagnostics` | Los Diagnósticos. Infinitary no guarda ni envía Diagnósticos desde la computadora administrada ni desde los teléfonos vinculados a ella, y olvida su ID de instalación y los eventos que esperan para enviarse. |
-| `disableCardSharing` | Compartir tarjetas como enlaces. Ninguna tarjeta ofrece **Compartir**, y los enlaces abiertos siguen listados en Configuración para copiarlos o terminarlos. |
 | `disableUsageConnection` | Los informes de uso propios de la persona. No se puede agregar ni editar ninguna conexión de informes en Configuración, y una ya guardada no envía nada, mientras **Quitar** se sigue ofreciendo. Una configuración de informes de la empresa en los ajustes administrados de Claude Code no es esta conexión y sigue informando. |
 
 Cada computadora lee su propia directiva.
 Cuando una tarea se ejecuta en otra de las computadoras de la persona, sigue la más estricta de las directivas de las dos computadoras, así que una directiva en la computadora donde vive el primer oficial también rige el trabajo que envía a otro lugar.
-Los Diagnósticos, la conexión de informes de uso y las tarjetas compartidas solo envían desde la computadora donde vive el primer oficial, así que `disableDiagnostics`, `disableUsageConnection` y `disableCardSharing` se aplican ahí.
+Los Diagnósticos y la conexión de informes de uso solo envían desde la computadora donde vive el primer oficial, así que `disableDiagnostics` y `disableUsageConnection` se aplican ahí.
 
 Una versión de Infinitary que no conoce una clave la muestra en Configuración y no desactiva nada por ella.
 

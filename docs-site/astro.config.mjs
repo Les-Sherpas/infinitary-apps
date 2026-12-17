@@ -232,7 +232,6 @@ export default defineConfig({
             { slug: "tasks-and-crewmates" },
             { slug: "the-crews-browser" },
             { slug: "cards-and-decisions" },
-            { slug: "share-a-card" },
             { slug: "projects" },
             { slug: "project-files" },
             { slug: "integrations" },

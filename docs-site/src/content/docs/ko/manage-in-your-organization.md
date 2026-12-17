@@ -3,7 +3,7 @@ source:
   start:
     "996347c04e756ac3"
   "#what-you-can-turn-off":
-    "4bb3c12c24754c83"
+    "aee144d2a9279662"
   "#allow-only-some-kinds-of-remote-connection":
     "b459c032b5882e9b"
   "#ask-the-person-before-another-device-drives-a-computer":
@@ -89,12 +89,11 @@ description: 관리자용. 관리하는 컴퓨터에서 선원들의 브라우�
 | `disableBrowser` | 선원들의 브라우저. 어떤 작업도 자체 브라우저로 웹 페이지를 열지 않고, 작업에 **브라우저** 탭이 없어요. 이미 열린 브라우저는 닫혀요. |
 | `disableRemoteAccess` | 다른 기기와 주고받는 모든 연결. 휴대폰, 태블릿, 다른 컴퓨터는 페어링하거나 연결할 수 없고, 내장 Tailscale, SSH 연결, 다른 컴퓨터에 둔 일등항해사의 사본, 휴대폰 알림이 멈춰요. 관리되는 컴퓨터 자체의 창과 명령줄만 일등항해사에게 닿아요. |
 | `disableDiagnostics` | 진단. Infinitary는 관리되는 컴퓨터와 페어링된 휴대폰에서 진단을 보관하지도 보내지도 않고, 설치 ID와 전송을 기다리는 이벤트를 잊어요. |
-| `disableCardSharing` | 카드를 링크로 공유하기. 어떤 카드도 **공유**를 제공하지 않고, 열린 링크는 복사하거나 끝낼 수 있도록 설정에 계속 나와요. |
 | `disableUsageConnection` | 그 사람이 직접 설정하는 사용량 보고. 설정에서 보고 연결을 추가하거나 편집할 수 없고, 이미 저장된 연결은 아무것도 보내지 않지만, **제거**는 계속 제공돼요. Claude Code 관리형 설정에 있는 회사의 보고 설정은 이 연결이 아니며 계속 보고해요. |
 
 각 컴퓨터는 자기 정책을 읽어요.
 작업이 그 사람의 다른 컴퓨터에서 실행되면 두 컴퓨터의 정책 중 더 엄격한 쪽을 따르므로, 일등항해사가 있는 컴퓨터의 정책은 거기서 다른 곳으로 보내는 작업에도 적용돼요.
-진단, 사용량 보고 연결, 공유한 카드는 일등항해사가 있는 컴퓨터에서만 보내므로, `disableDiagnostics`, `disableUsageConnection`, `disableCardSharing`은 그 컴퓨터에 적용돼요.
+진단과 사용량 보고 연결은 일등항해사가 있는 컴퓨터에서만 보내므로, `disableDiagnostics`와 `disableUsageConnection`은 그 컴퓨터에 적용돼요.
 
 키를 모르는 버전의 Infinitary는 그 키를 설정에 표시하고, 그 키에 대해서는 아무것도 끄지 않아요.
 

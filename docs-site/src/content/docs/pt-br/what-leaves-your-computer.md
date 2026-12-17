@@ -12,8 +12,6 @@ source:
     "0b427edae1f8b233"
   "#your-other-computers-and-your-phone":
     "e58b76ef31690fec"
-  "#a-card-you-share-as-a-link":
-    "fc7f22cd1efd2588"
   "#integrations-you-connect":
     "dd7b886dec3befd4"
   "#decision-models-you-turn-on":
@@ -87,15 +85,6 @@ Ajustes → **Dispositivos** diz como eles o encontram.
 Um login que você digita para outro computador vai para esse computador uma vez.
 O computador onde seu imediato mora não guarda nenhuma cópia.
 Veja [Seus outros computadores](/pt-br/your-other-computers/).
-
-## Um cartão que você compartilha como link {#a-card-you-share-as-a-link}
-
-Quando você pressiona **Criar link** ou **Atualizar link** no painel de compartilhamento de um cartão, esse cartão sai para o nosso serviço de compartilhamento, lacrado no seu computador com uma chave que faz parte do link, então não podemos lê-lo.
-Ele leva só o que o painel mostrou a você: o que você ocultou continua oculto, e a conversa, a tarefa e os arquivos anexados ficam no seu computador.
-Os votos e as notas na página são lacrados do mesmo jeito.
-**Encerrar link** apaga tudo isso.
-Antes de você compartilhar, o menu **⋯** de um cartão só pergunta ao serviço de compartilhamento se ele aceita links, sem levar nada do cartão.
-Veja [Compartilhar um cartão como link](/pt-br/share-a-card/).
 
 ## Integrações que você conecta {#integrations-you-connect}
 

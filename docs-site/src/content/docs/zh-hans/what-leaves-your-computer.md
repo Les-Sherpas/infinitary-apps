@@ -12,8 +12,6 @@ source:
     "0b427edae1f8b233"
   "#your-other-computers-and-your-phone":
     "e58b76ef31690fec"
-  "#a-card-you-share-as-a-link":
-    "fc7f22cd1efd2588"
   "#integrations-you-connect":
     "dd7b886dec3befd4"
   "#decision-models-you-turn-on":
@@ -87,15 +85,6 @@ Infinitary 在你的电脑上运行，使用的是你已有的订阅。
 你为另一台电脑输入的登录信息只会发送给那台电脑一次。
 大副所在的电脑不保留任何副本。
 请参阅[你的其他电脑](/zh-hans/your-other-computers/)。
-
-## 你以链接分享的卡片 {#a-card-you-share-as-a-link}
-
-当你在卡片的分享面板中按下“**创建链接**”或“**更新链接**”时，这张卡片会发送到我们的分享服务；它在你的电脑上用链接中的一把密钥密封，所以我们无法读取。
-它只包含面板向你展示的内容：你隐藏的内容保持隐藏，讨论、任务和附件留在你的电脑上。
-页面上的投票和批注也以同样的方式密封。
-“**结束链接**”会删除这一切。
-在你分享之前，卡片的“**⋯**”菜单只会询问分享服务是否接受链接，不携带卡片的任何内容。
-请参阅[以链接分享卡片](/zh-hans/share-a-card/)。
 
 ## 你连接的集成 {#integrations-you-connect}
 

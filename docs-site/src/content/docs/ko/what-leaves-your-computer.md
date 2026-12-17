@@ -12,8 +12,6 @@ source:
     "0b427edae1f8b233"
   "#your-other-computers-and-your-phone":
     "e58b76ef31690fec"
-  "#a-card-you-share-as-a-link":
-    "fc7f22cd1efd2588"
   "#integrations-you-connect":
     "dd7b886dec3befd4"
   "#decision-models-you-turn-on":
@@ -87,16 +85,6 @@ Codex나 Claude로 하는 검색은 내 요금제를 통해 OpenAI나 Anthropic�
 다른 컴퓨터를 위해 입력한 로그인 정보는 그 컴퓨터로 한 번 가요.
 일등항해사가 있는 컴퓨터는 사본을 남기지 않아요.
 [다른 컴퓨터](/ko/your-other-computers/)를 보세요.
-
-## 링크로 공유한 카드 {#a-card-you-share-as-a-link}
-
-카드의 공유 패널에서 **링크 만들기**나 **링크 업데이트**를 누르면, 그 카드는 링크의 일부인 키로 컴퓨터에서 봉인된 채 저희 공유 서비스로 가므로 저희는 읽을 수 없어요.
-패널에 보여 준 것만 담겨요.
-가린 것은 가려진 채로 남고, 스레드, 작업, 첨부 파일은 컴퓨터에 남아요.
-페이지의 투표와 메모도 같은 방식으로 봉인돼요.
-**링크 종료**는 그 모두를 지워요.
-공유하기 전에는 카드의 **⋯** 메뉴가 공유 서비스에 링크를 받는지만 묻고, 카드의 내용은 아무것도 담지 않아요.
-[카드를 링크로 공유하기](/ko/share-a-card/)를 보세요.
 
 ## 연결한 연동 {#integrations-you-connect}
 

@@ -1,19 +1,9 @@
 {
-  "entries": [
+  "entries": [],
+  "exclusions": [
     {
       "id": "share-a-card-as-a-link",
-      "kind": "feature",
-      "area": "cards",
-      "title": "Share a card as a link",
-      "body": "Choose Share in a card's menu to send it as a web page that anyone with the link can read, vote on and leave notes on, on a computer or a phone. The Share panel shows the finished page first, hides private details such as file paths and keys, and lets you hide words or leave out a picture. Nothing leaves until you press Create link, and the card is sealed so we cannot read it. Update link sends a newer version, End link deletes it, and Settings lists your open links. Sharing is free for now, up to 10 open links of 30 days.",
-      "picture": {
-        "dark": "share-a-card-as-a-link-dark.webp",
-        "light": "share-a-card-as-a-link-light.webp",
-        "alt": "A card's Share panel: the page people will see, the private details found and hidden, and the Create link button"
-      },
-      "docsSite": ["share-a-card", "what-leaves-your-computer", "manage-in-your-organization"],
-      "provenance": { "origin": "change" }
+      "reason": "Share in a card's menu, the Share panel and Settings' list of open links are built here, but the share service takes no links until sharing opens, so the menu shows only that sharing is closed; the note and the help pages come with the change that opens sharing."
     }
-  ],
-  "exclusions": []
+  ]
 }
