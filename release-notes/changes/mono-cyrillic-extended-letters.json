@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "mono-cyrillic-extended-letters",
+      "kind": "fix",
+      "area": "other",
+      "title": "Ө and Ү now match the letters around them in fixed-width text",
+      "body": "In fixed-width text, such as code, file names and keys, the Cyrillic letters Ө, ө, Ү and ү used in Mongolian, Kazakh and other languages now draw in the same typeface as the letters beside them. Before, the app drew those four letters in a different typeface.",
+      "noPicture": "The four letters keep their size and spacing, and the change in their shape is too small to show in a picture.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
