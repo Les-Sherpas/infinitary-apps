@@ -395,8 +395,8 @@ function approvedStack() {
   }).head;
   run(at.work, "push", "origin", `${movedBase}:refs/heads/main`);
   run(at.work, "checkout", "--quiet", "-B", parent.branch, parent.head);
-  /** The parent's repair onto the moved default branch, accepted under its kept approval. */
-  const repaired = (moved: string) => {
+  /** The parent's repair onto the moved default branch, declared under its kept approval. */
+  const declare = (moved: string) =>
     seedDelivery(tasks, parent.taskId, {
       headSha: moved,
       mergeAuthorization: {
@@ -416,6 +416,8 @@ function approvedStack() {
         ],
       },
     });
+  /** The repaired parent put back in line ahead of its child, as the kept merge puts it. */
+  const enqueue = (moved: string) => {
     const current = {
       ...parent,
       head: moved,
@@ -424,7 +426,50 @@ function approvedStack() {
     put([current, admitted]);
     return current;
   };
-  return { at, db, tasks, repo, base, parent, child, pa, admitted, movedBase, repaired };
+  return { at, db, tasks, repo, base, parent, child, pa, admitted, movedBase, declare, enqueue };
+}
+
+/**
+ * Replays one order of steps on real repositories and the real record: the parent's crewmate
+ * rebases onto the moved default branch (R), pushes (P) or commits past its rebased version
+ * without pushing (X); the check watch reads the version pushed (C) or the working copy (U); the
+ * repair is declared (D); the parent is put back in line (E); the batch combines (K).
+ */
+async function replay(order: string) {
+  const world = approvedStack();
+  const { at, tasks, parent, admitted, movedBase } = world;
+  let rebased = "";
+  let current: BatchChange | undefined;
+  let members: string[] = [];
+  for (const step of order) {
+    if (step === "R") {
+      run(at.work, "rebase", "--quiet", movedBase);
+      rebased = run(at.work, "rev-parse", "HEAD");
+    } else if (step === "P")
+      run(at.work, "push", "--quiet", "--force", "origin", `HEAD:refs/heads/${parent.branch}`);
+    else if (step === "X") {
+      write(at.work, "src/parser.test.ts", "export const zoned = true;\n");
+      run(at.work, "add", "-A");
+      run(at.work, "commit", "--quiet", "-m", "test: read a zoned date");
+    } else if (step === "C")
+      seedDelivery(tasks, parent.taskId, { headSha: run(at.bare, "rev-parse", parent.branch) });
+    else if (step === "U") await recordUnpushed(tasks, parent.taskId);
+    else if (step === "D") world.declare(rebased);
+    else if (step === "E") current = world.enqueue(rebased);
+    else if (step === "K") {
+      const result = await combine({
+        repoDir: at.home,
+        defaultBranch: "main",
+        changes: world.repo().batch?.line ?? [],
+        at: AT,
+        stackReplay: (c, p) => stackReplayFor(tasks, world.repo(), c, p),
+      });
+      members = result.members.map((c) => c.head);
+    } else throw new Error(`No step ${step}`);
+  }
+  const carry = current && stackReplayFor(tasks, world.repo(), admitted, current);
+  world.db.close();
+  return { world, rebased, current, carry, members };
 }
 
 /** Every order of the steps in `a` with the steps in `b`, each keeping its own order. */
@@ -438,41 +483,32 @@ function interleavings(a: string, b: string): string[] {
 
 // Intent: a batch carries an approved child unchanged through its parent's pure rebase
 // (follow-base.spec.ts, "three approved parts merge without rewriting the child on a pure parent
-// rebase"), wherever the check watch's read after the parent's turn falls between that rebase
-// and its push. Bound: every order of the crewmate's rebase (R) and push (P) with one read, of
-// the version pushed (C) and then of the working copy (U); the forge's reading of the pushed
-// version is read from the bare repository where the project lives.
-it.each(interleavings("RP", "CU"))(
-  "carries the child whatever the parent's check read meets: %s",
-  async (order) => {
-    const world = approvedStack();
-    const { at, tasks, parent, child, pa, admitted, movedBase } = world;
-    for (const step of order) {
-      if (step === "R") run(at.work, "rebase", "--quiet", movedBase);
-      else if (step === "P")
-        run(at.work, "push", "--quiet", "--force", "origin", `HEAD:refs/heads/${parent.branch}`);
-      else if (step === "C")
-        seedDelivery(tasks, parent.taskId, { headSha: run(at.bare, "rev-parse", parent.branch) });
-      else await recordUnpushed(tasks, parent.taskId);
-    }
-    const moved = run(at.work, "rev-parse", "HEAD");
-    const current = world.repaired(moved);
-    expect(current.admission).toEqual({ approval: pa.id, base: movedBase });
-    expect(stackReplayFor(tasks, world.repo(), admitted, current)?.original).toEqual({
-      head: parent.head,
-      base: world.base,
-    });
-    const result = await combine({
-      repoDir: at.home,
-      defaultBranch: "main",
-      changes: world.repo().batch?.line ?? [],
-      at: AT,
-      stackReplay: (c, p) => stackReplayFor(tasks, world.repo(), c, p),
-    });
-    expect(result.members.map((c) => c.head)).toEqual([moved, child.head]);
-    world.db.close();
-  },
-);
+// rebase"), and holds it while a reading of the parent's working copy taken against the version
+// in line names a commit past it (docs/forge.md, "Batches of your own"). Bound: every
+// order of the rebase and push with one read, then orders with two reads, reads around the
+// declaration and one commit never pushed. A spec check of both rules up to three reads and that
+// commit found RCPUDEK breaking the carry under the check before this one, which refused any
+// reading, and RPCDEXUK breaking the hold with the check dropped; both are here.
+it.each([
+  ...interleavings("RP", "CU").map((order) => [`${order}DEK`, "carried"] as const),
+  ["RPDEK", "carried"],
+  ["RCUPCUDEK", "carried"],
+  ["RCPDUEK", "carried"],
+  ["RPDCUEK", "carried"],
+  ["RCUPDECUK", "carried"],
+  ["RPCDEXUK", "held"],
+  ["RCUPDEXCUK", "held"],
+] as const)("%s: the approved child is %s", async (order, outcome) => {
+  const { world, rebased, current, carry, members } = await replay(order);
+  expect(current?.admission).toEqual({ approval: world.pa.id, base: world.movedBase });
+  if (outcome === "carried") {
+    expect(carry?.original).toEqual({ head: world.parent.head, base: world.base });
+    expect(members).toEqual([rebased, world.child.head]);
+  } else {
+    expect(carry).toBeUndefined();
+    expect(members).toEqual([rebased]);
+  }
+});
 
 // Intent: a commit past the parent's repaired version that was never pushed would be left out of
 // the batch, so the working copy's reading against that version holds the stack.
@@ -482,7 +518,8 @@ it("holds the stack while the parent's working copy holds a commit past its repa
   run(at.work, "rebase", "--quiet", movedBase);
   run(at.work, "push", "--quiet", "--force", "origin", `HEAD:refs/heads/${parent.branch}`);
   const moved = run(at.work, "rev-parse", "HEAD");
-  const current = world.repaired(moved);
+  world.declare(moved);
+  const current = world.enqueue(moved);
   write(at.work, "src/parser.test.ts", "export const zoned = true;\n");
   run(at.work, "add", "-A");
   run(at.work, "commit", "--quiet", "-m", "test: read a zoned date");
@@ -494,6 +531,6 @@ it("holds the stack while the parent's working copy holds a commit past its repa
     commits: [local],
   });
   expect(stackReplayFor(tasks, world.repo(), admitted, current)).toBeUndefined();
-  expect(world.repaired(moved).admission).toBeUndefined();
+  expect(world.enqueue(moved).admission).toBeUndefined();
   world.db.close();
 });
