@@ -39,6 +39,12 @@ export type RequestsReach = {
   settleSaid(placed: Placed): Promise<boolean>;
   /** Asks an owed open again at a turn's end (`PlacedSessions.reopenIfOwed`). */
   reopenIfOwed(placed: Placed): void;
+  /**
+   * A batch from `first` that does not follow on from a place no event was
+   * taken at since it was read or taken up: the place moves to just before
+   * the batch when it is an earlier conversation's (`PlacedSessions.recount`).
+   */
+  recount(placed: Placed, first: number, wholly: boolean): Promise<void>;
 };
 
 export class PlacedRequests {
@@ -162,7 +168,12 @@ export class PlacedRequests {
     const placed = this.reach.load(asked.task, deviceId);
     if (channel === "inf:work:events") {
       const { events } = request as InvokeRequest<"inf:work:events">[0];
-      const run = placed.chain.then(() => this.events(placed, events));
+      placed.batches += 1;
+      const run = placed.chain
+        .then(() => this.events(placed, events))
+        .finally(() => {
+          placed.batches -= 1;
+        });
       placed.chain = run.catch(() => undefined);
       return run as Promise<InvokeResponse<C>>;
     }
@@ -249,6 +260,13 @@ export class PlacedRequests {
     placed: Placed,
     records: readonly PlacedEventRecord[],
   ): Promise<{ through: number; kept: number }> {
+    const first = records[0]?.seq;
+    if (first !== undefined && first !== placed.through + 1 && placed.placeFrom !== "events")
+      await this.reach.recount(
+        placed,
+        first,
+        !records.some((record) => record.seq > placed.through),
+      );
     if (!records.some((record) => record.seq > placed.through))
       return { through: placed.through, kept: placed.kept };
     const session = await this.live(placed);
@@ -279,8 +297,16 @@ export class PlacedRequests {
         // A continuation still needs its final tail, even when its client exited.
         if (type !== "continuation_ended") placed.record.cancelLive();
       }
+      if (type === "tool_observation" && placed.observationsLost)
+        this.options.tasks.resumeObservations(placed.task, event.stream, event.sequence);
       await session.take(event);
       placed.through = record.seq;
+      if (placed.placeFrom === "count") placed.ledger.keepCounted(false);
+      placed.placeFrom = "events";
+      if (type === "tool_observation" && placed.observationsLost) {
+        placed.observationsLost = false;
+        placed.ledger.keepObservationsLost(false);
+      }
       await this.reach.settleSaid(placed);
       if (type === "turn_ended" || type === "continuation_ended") this.reach.reopenIfOwed(placed);
       if (
