@@ -3588,6 +3588,35 @@ phoneRecordWhy
 phoneRecordWhyFiled		
 phoneRecordWhyNoPlan		
 phoneRecordYouSaid		
+phoneReportCard		
+phoneReportFactCard		
+phoneReportFactCrewmate		
+phoneReportFactDevice	computer	
+phoneReportFactFirstmate		
+phoneReportFactModel	model	
+phoneReportFactModelCustom		
+phoneReportFactModelUnknown		
+phoneReportFactReason		
+phoneReportFactReply		
+phoneReportFailed		
+phoneReportLead		
+phoneReportMore		
+phoneReportNever		
+phoneReportNeverHeading		
+phoneReportNowhere	computer	
+phoneReportOff	computer	
+phoneReportOffensive		
+phoneReportOther		
+phoneReportOutOfReach	computer	
+phoneReportReply		
+phoneReportSample		
+phoneReportSend		
+phoneReportSent		
+phoneReportSexual		
+phoneReportUpdate	computer	
+phoneReportViolent		
+phoneReportWhatGoes		
+phoneReportWhy		
 phoneReviewBlocked		
 phoneReviewFindings		
 phoneReviewWithRisk	risk,words	
@@ -6505,6 +6534,7 @@ settingsSharingDiagnosticsSent	destination,summary
 settingsSharingDiagnosticsSentTitle		
 settingsSharingDiagnosticsWaiting		
 settingsSharingEventIosSceneLevel		
+settingsSharingEventOutputReported		
 settingsSharingHeading		
 settingsSharingInstallId		
 settingsSharingInstallIdNote	place	
@@ -6514,6 +6544,9 @@ settingsSharingPrivacyPolicy
 settingsSharingReading		
 settingsSharingRecordsWaiting		
 settingsSharingRecordsWaitingNewest	shown,total	
+settingsSharingReportAppCard		
+settingsSharingReportNoCard		
+settingsSharingReportOnlyPhone		
 settingsSharingTerms		
 settingsSharingUpdateCheck		
 settingsSharingWhatWouldLeave	place	
