@@ -437,6 +437,15 @@ export function workOutTheme(seed: ThemeSeed): WorkedOutTheme {
   // i18n-exempt: a theme author's report, never in the window
   if (contrast(onAccent, accent) < FLOORS.onAccent)
     moved.push(`button words on accent reach only ${contrast(onAccent, accent).toFixed(1)}:1`);
+  // A hovered accent fill: the strong accent, moved in lightness away from its
+  // words until they hold their floor, since the strong accent alone can drop
+  // dark words below it. Not listed in `moved`: it is no color the person gave.
+  const accentHover = lift(
+    accentStrong,
+    onAccent,
+    FLOORS.onAccent,
+    luminance(onAccent) < luminance(accentStrong),
+  ).color;
   const line = fromLch(dark ? { L: 0.777, C: 0.113, H: hue } : { L: 0.323, C: 0.076, H: hue });
   const idle = fromLch({ L: dark ? 0.519 : 0.672, C: 0.04, H: hue });
   const slotLow = fromLch({ L: dark ? 0.663 : 0.672, C: 0.034, H: hue });
@@ -475,6 +484,7 @@ export function workOutTheme(seed: ThemeSeed): WorkedOutTheme {
     "--fg-3": fg3,
     "--accent": accent,
     "--accent-strong": accentStrong,
+    "--accent-hover": accentHover,
     "--accent-dim": rgba(accent, dim),
     "--accent-glow": rgba(accent, dark ? 0.35 : 0.25),
     "--ok": accent,
