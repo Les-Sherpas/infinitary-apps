@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "task-browser-no-stray-dialog-box",
+      "kind": "fix",
+      "area": "tasks",
+      "title": "A page's alert or confirm no longer opens a stray box on the computer running a task's browser",
+      "body": "When a task's browser uses Infinitary's own browser, on a computer without Google Chrome or Microsoft Edge, a page's alert or confirm also opened a small box of its own on that computer's screen. On a Mac it showed the page's window beside it, and both stayed after the dialog was answered. Now nothing opens there: while you have control, the dialog waits for your answer over the page in the task's browser, and while the crewmate drives it is answered Cancel.",
+      "noPicture": "The fix removes a box that opened outside Infinitary's window; nothing new appears to show.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
