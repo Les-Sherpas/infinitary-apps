@@ -80,7 +80,7 @@ export async function decide(shared: Shared, said?: string): Promise<void> {
     headers: { "Content-Type": "application/json", Authorization: `Bearer ${shared.owner}` },
     body: JSON.stringify(decision ? { decision } : {}),
   });
-  expect(answer.status).toBe(200);
+  expect(answer.status).toBe(204);
 }
 
 /** The author ended the link. */
@@ -171,9 +171,11 @@ export async function notes(page: Page): Promise<Locator> {
 
 /**
  * What a person presses to pick an option: its mark when the question is drawn as a tradeoff chart, which hides the
- * option rows, and otherwise its row.
+ * option rows, and otherwise its row. It waits for the vote line a person sees under each question, drawn once the
+ * page has its questions: a press before then picks nothing on the page.
  */
 export async function option(frame: FrameLocator, name: string, value: string): Promise<Locator> {
+  await expect(frame.locator("[data-inf-vote-under]").first()).toBeVisible();
   const control = `input[name="${name}"][value="${value}"]`;
   const mark = frame.locator(`fieldset:has(${control}) [data-inf-tradeoff-pick="${value}"]`);
   return (await mark.count()) ? mark : frame.locator("label", { has: frame.locator(control) });

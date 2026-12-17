@@ -163,7 +163,7 @@ export class ShareStandIn {
       link.closed = true;
       if (decision) link.decision = decision;
       this.broadcast(link, () => ({ t: "closed", ...(decision ? { decision } : {}) }));
-      return send(response, 200, {});
+      return send(response, 204);
     }
     if (method === "DELETE" && rest.length === 0) {
       this.links.delete(linkId);
