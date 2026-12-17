@@ -16592,6 +16592,34 @@
               "required": [
                 "state"
               ]
+            },
+            "awake": {
+              "type": "object",
+              "properties": {
+                "keeps": {
+                  "type": "boolean"
+                },
+                "power": {
+                  "type": "string",
+                  "enum": [
+                    "plugged",
+                    "battery"
+                  ]
+                },
+                "can": {
+                  "type": "boolean"
+                },
+                "direction": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                }
+              },
+              "required": [
+                "keeps",
+                "power",
+                "can"
+              ]
             }
           },
           "required": [
@@ -17275,6 +17303,34 @@
                 },
                 "required": [
                   "state"
+                ]
+              },
+              "awake": {
+                "type": "object",
+                "properties": {
+                  "keeps": {
+                    "type": "boolean"
+                  },
+                  "power": {
+                    "type": "string",
+                    "enum": [
+                      "plugged",
+                      "battery"
+                    ]
+                  },
+                  "can": {
+                    "type": "boolean"
+                  },
+                  "direction": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 500
+                  }
+                },
+                "required": [
+                  "keeps",
+                  "power",
+                  "can"
                 ]
               }
             },
@@ -18428,6 +18484,34 @@
                 },
                 "required": [
                   "state"
+                ]
+              },
+              "awake": {
+                "type": "object",
+                "properties": {
+                  "keeps": {
+                    "type": "boolean"
+                  },
+                  "power": {
+                    "type": "string",
+                    "enum": [
+                      "plugged",
+                      "battery"
+                    ]
+                  },
+                  "can": {
+                    "type": "boolean"
+                  },
+                  "direction": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 500
+                  }
+                },
+                "required": [
+                  "keeps",
+                  "power",
+                  "can"
                 ]
               }
             },
@@ -19779,6 +19863,34 @@
             "minLength": 1,
             "maxLength": 64,
             "pattern": "^[^\\p{Cc}\\p{Cf}\\p{Zl}\\p{Zp}]+$"
+          },
+          "awake": {
+            "type": "object",
+            "properties": {
+              "keeps": {
+                "type": "boolean"
+              },
+              "power": {
+                "type": "string",
+                "enum": [
+                  "plugged",
+                  "battery"
+                ]
+              },
+              "can": {
+                "type": "boolean"
+              },
+              "direction": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              }
+            },
+            "required": [
+              "keeps",
+              "power",
+              "can"
+            ]
           }
         },
         "required": [
@@ -21916,6 +22028,34 @@
             "required": [
               "state"
             ]
+          },
+          "awake": {
+            "type": "object",
+            "properties": {
+              "keeps": {
+                "type": "boolean"
+              },
+              "power": {
+                "type": "string",
+                "enum": [
+                  "plugged",
+                  "battery"
+                ]
+              },
+              "can": {
+                "type": "boolean"
+              },
+              "direction": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              }
+            },
+            "required": [
+              "keeps",
+              "power",
+              "can"
+            ]
           }
         },
         "required": [
@@ -22577,6 +22717,34 @@
             "required": [
               "state"
             ]
+          },
+          "awake": {
+            "type": "object",
+            "properties": {
+              "keeps": {
+                "type": "boolean"
+              },
+              "power": {
+                "type": "string",
+                "enum": [
+                  "plugged",
+                  "battery"
+                ]
+              },
+              "can": {
+                "type": "boolean"
+              },
+              "direction": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              }
+            },
+            "required": [
+              "keeps",
+              "power",
+              "can"
+            ]
           }
         },
         "required": [
@@ -23151,6 +23319,34 @@
             },
             "required": [
               "state"
+            ]
+          },
+          "awake": {
+            "type": "object",
+            "properties": {
+              "keeps": {
+                "type": "boolean"
+              },
+              "power": {
+                "type": "string",
+                "enum": [
+                  "plugged",
+                  "battery"
+                ]
+              },
+              "can": {
+                "type": "boolean"
+              },
+              "direction": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              }
+            },
+            "required": [
+              "keeps",
+              "power",
+              "can"
             ]
           }
         },
@@ -24080,6 +24276,34 @@
                 },
                 "required": [
                   "state"
+                ]
+              },
+              "awake": {
+                "type": "object",
+                "properties": {
+                  "keeps": {
+                    "type": "boolean"
+                  },
+                  "power": {
+                    "type": "string",
+                    "enum": [
+                      "plugged",
+                      "battery"
+                    ]
+                  },
+                  "can": {
+                    "type": "boolean"
+                  },
+                  "direction": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 500
+                  }
+                },
+                "required": [
+                  "keeps",
+                  "power",
+                  "can"
                 ]
               }
             },
@@ -180449,6 +180673,34 @@
               "required": [
                 "state"
               ]
+            },
+            "awake": {
+              "type": "object",
+              "properties": {
+                "keeps": {
+                  "type": "boolean"
+                },
+                "power": {
+                  "type": "string",
+                  "enum": [
+                    "plugged",
+                    "battery"
+                  ]
+                },
+                "can": {
+                  "type": "boolean"
+                },
+                "direction": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                }
+              },
+              "required": [
+                "keeps",
+                "power",
+                "can"
+              ]
             }
           },
           "required": [
@@ -203698,6 +203950,67 @@
             "tasks",
             "removed"
           ]
+        }
+      },
+      "inf:computer:awake": {
+        "effect": "change",
+        "request": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "object",
+              "properties": {
+                "plugged": {
+                  "type": "string",
+                  "enum": [
+                    "keep",
+                    "sleep",
+                    "usual"
+                  ]
+                },
+                "battery": {
+                  "type": "string",
+                  "enum": [
+                    "keep",
+                    "sleep",
+                    "usual"
+                  ]
+                },
+                "direction": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                }
+              },
+              "required": [
+                "plugged",
+                "battery"
+              ]
+            }
+          ],
+          "items": false,
+          "minItems": 1,
+          "maxItems": 1
+        },
+        "response": {
+          "type": "object",
+          "properties": {
+            "power": {
+              "type": "string",
+              "enum": [
+                "plugged",
+                "battery"
+              ]
+            },
+            "can": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "power",
+            "can"
+          ],
+          "additionalProperties": false
         }
       },
       "inf:computer:disk": {
