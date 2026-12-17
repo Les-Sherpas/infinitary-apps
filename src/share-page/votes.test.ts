@@ -109,5 +109,8 @@ describe("votes on a shared card", () => {
       line: "3 votes. Voting is closed.",
       acts: [],
     });
+    // A question this browser never voted on: the service sends only its total, so no split shows, not zeros.
+    const unvoted = voteState(votes, new Map([[all.q, { total: 3 }]]), true, {}).questions.sealed!;
+    expect(unvoted).toMatchObject({ shown: false, line: "3 votes. Voting is closed.", acts: [] });
   });
 });
