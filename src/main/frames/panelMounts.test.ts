@@ -7,6 +7,7 @@ import {
   type PanelMountRequest,
 } from "@shared/plugins/frameDocument";
 import { FRAME_BRIDGE_SCRIPT, FRAME_BRIDGE_SHA256 } from "@shared/plugins/frameScript";
+import { MODULE_WEBRTC_GUARD } from "@shared/plugins/frameWebRtc";
 import { describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { bytesHash, FrameMountRegistry, type PanelSources, scriptHash } from "./frameMounts";
@@ -146,17 +147,20 @@ describe("a panel mount", () => {
     const body = served?.body ?? "";
     const { text, map } = importMapOf(body);
     // Every lib file by its baked pin, and the mount's own modules by the
-    // hashes of the bytes read now - nothing else, and no non-module file.
+    // hashes of the bytes read now, each opening with the frame's WebRTC
+    // guard (INF-14701) - nothing else, and no non-module file.
     expect(map.integrity).toEqual({
       "app-frame://lib/boot.mjs": libPins["boot.mjs"],
       "app-frame://lib/react.mjs": libPins["react.mjs"],
       "app-frame://lib/chunks/react-a.mjs": libPins["chunks/react-a.mjs"],
       "app-frame://lib/builtin/activity/panel.mjs": libPins["builtin/activity/panel.mjs"],
       "app-frame://panel-p1/panel.mjs": bytesHash(
-        new TextEncoder().encode("import './lib/rows.mjs'; export default () => null;"),
+        new TextEncoder().encode(
+          `${MODULE_WEBRTC_GUARD}import './lib/rows.mjs'; export default () => null;`,
+        ),
       ),
       "app-frame://panel-p1/lib/rows.mjs": bytesHash(
-        new TextEncoder().encode("export const rows = [];"),
+        new TextEncoder().encode(`${MODULE_WEBRTC_GUARD}export const rows = [];`),
       ),
     });
     // The policy runs the bridge and this import map by hash, and modules
@@ -409,7 +413,7 @@ describe("a panel mount", () => {
       [`app-frame://${FIRST_MATE_LIB_HOST}/chunks/react-b.mjs`]: pin("chunks/react-b.mjs"),
       "app-frame://panel-x1/panel.mjs": bytesHash(
         new TextEncoder().encode(
-          "import R from 'app-frame://lib/react.mjs'; export default () => R;",
+          `${MODULE_WEBRTC_GUARD}import R from 'app-frame://lib/react.mjs'; export default () => R;`,
         ),
       ),
     });
@@ -571,7 +575,7 @@ describe("the frame scheme's panel and lib hosts", () => {
     expect(document.headers.get("content-security-policy")).toBe(mounts.panelDocument("one")?.csp);
     const module = await answerFrameRequest("app-frame://panel-one/panel.mjs", hosts(mounts), read);
     expect(module.status).toBe(200);
-    expect(await module.text()).toBe("export default 1;");
+    expect(await module.text()).toBe(`${MODULE_WEBRTC_GUARD}export default 1;`);
     for (const url of [
       "app-frame://panel-two/panel.mjs",
       "app-frame://panel-one/other.mjs",
