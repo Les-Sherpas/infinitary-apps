@@ -201,6 +201,8 @@ Non-negotiable baseline (enforced by a startup assertion in dev builds):
   The one other surface is a task browser's hidden page (below).
 - **CSP** via `onHeadersReceived` + meta fallback: `default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: app-frame:; font-src 'self' app-frame:; connect-src 'self' app-model:; media-src 'self' app-frame://media; worker-src 'self' blob:; frame-src 'self' app-frame:` (frame-src for sandboxed card bodies, §11, and for the plugin frame documents the shell serves, §18; img-src for the verified card pictures it serves, card pictures phase 2; media-src for the verified demo recordings the picture viewer plays, docs/card-authoring.md "Demo recordings").
   The wasm/worker/model allowances exist solely for the voice stack; `app-frame:` is the shell's own frame scheme, served in-process (`src/main/frames/`), never a network origin.
+  The renderer build emits every asset as a file and inlines none as a `data:` address (`assetsInlineLimit: 0` in `electron.vite.config.ts`), since only img-src admits `data:`: an inlined typeface, script or fetched file is refused in the packaged window, while the dev server serves files and never shows it.
+  `tests/e2e/phase0-guardrails.spec.ts` loads every typeface the built window names and fails on a refused one.
 - **Card bodies** (decision D-9) render agent-authored HTML VERBATIM inside `<iframe sandbox="allow-scripts">` - never `allow-same-origin`, no network beyond `data:` images, and only hash-pinned scripts execute (the bridge and a card's own inline scripts on the mount path).
   There is no sanitizer and no body profile since the captain's decision of 2026-09-15: the sandbox, the CSP and the host's bridge validation are the boundary, and an effect-bearing action is never declared to a body's frame, so a card script cannot settle a task (`docs/live-prototype-security.md`).
   No frame policy covers WebRTC, so every web contents the app creates sets `disable_non_proxied_udp`: a body's script sends no WebRTC UDP, and TURN over TCP is the one WebRTC path left (`docs/live-prototype-security.md`, "WebRTC").
@@ -438,7 +440,7 @@ Persistence:
   The core stores `{ enabled, key }` under `dictation`, default on.
   Off passes the key through, blocks capture and main-process media permission checks (read late), suppresses voice notices, and discards capture/pending transcription.
   The model and macOS permission remain; an in-flight download may finish.
-- **Build gotchas** (verified): vendor ORT's asyncify wasm/mjs locally; never inline the capture worklet; CSP allowances as in §4.
+- **Build gotchas** (verified): vendor ORT's asyncify wasm/mjs locally; never inline the capture worklet, which the renderer build's no-inlining rule covers (§4); CSP allowances as in §4.
   The voice helper's `onnxruntime-node` is a runtime dependency kept outside the archive (`asarUnpack`), one Apple silicon copy in both universal slices (`x64ArchFiles`), with its install script off; the main build stands a refusing stub in for transformers.js's image library (`src/main/voice/noSharp.ts`).
 
 ## 9. Machines and other devices (decision D-11, amended 2026-10-03)

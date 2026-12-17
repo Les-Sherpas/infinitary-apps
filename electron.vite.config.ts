@@ -156,12 +156,13 @@ export default defineConfig({
     },
     build: {
       outDir: "out/renderer",
-      // Keep the audio capture worklet a real emitted file rather than an
-      // inlined data: URL: audioWorklet.addModule() must load it from
-      // 'self', and a data: URL is blocked by the packaged renderer's
-      // script-src CSP (a verified gotcha).
-      assetsInlineLimit: (filePath: string) =>
-        filePath.includes("captureWorklet") ? false : undefined,
+      // Keep every asset a real emitted file, never an inlined data: URL:
+      // the packaged renderer's CSP refuses data: for scripts, fonts and
+      // fetches, so the audio capture worklet would not load and a typeface
+      // under Vite's 4 KiB default, such as a 2 KB JetBrains Mono subset,
+      // would fall back to another face. The dev server serves files, so
+      // only a built window shows this.
+      assetsInlineLimit: 0,
       rollupOptions: {
         input: resolve(__dirname, "src/renderer/index.html"),
       },
