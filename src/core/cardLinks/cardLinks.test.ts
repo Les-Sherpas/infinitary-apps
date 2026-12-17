@@ -379,4 +379,38 @@ describe("cards shared as links", () => {
     expect(updated.ok).toBe(true);
     expect(String((await served(link.url)).card?.html ?? "")).not.toContain("data:image");
   });
+
+  it("lists each data: picture once wherever the markup uses it, a poster's too, so each can be left out", async () => {
+    const photo = `data:image/jpeg;base64,${PHONE_PHOTO.toString("base64")}`;
+    const screenshot = `data:image/png;base64,${readFileSync(
+      join(import.meta.dirname, "../../../tests/fixtures/pictures/screenshot-with-exif.png"),
+    ).toString("base64")}`;
+    const base = card("card-clip", "The clip's poster is the wrong frame");
+    const cards = new Map([
+      [
+        "card-clip",
+        {
+          ...base,
+          body: `<img alt="Banner photo" src="${photo}"><div style="background: url(${photo})">Cropped</div>
+<video controls poster="${screenshot}"></video>`,
+        },
+      ],
+    ]);
+    const { links: shared } = links(cards);
+    const preview = shared.preview("card-clip", CHOICES, LOOK);
+    if (!preview.ok) throw new Error(`preview refused: ${preview.refusal}`);
+    const [banner, poster] = preview.preview.pictures;
+    expect(preview.preview.pictures).toHaveLength(2);
+    expect(banner?.alt).toBe("Banner photo");
+    expect(poster?.alt).toBe("");
+
+    const leaveOut = { ...CHOICES, leaveOut: [poster?.file ?? ""] };
+    const link = await created(shared, "card-clip");
+    const updated = await shared.update(link.id, leaveOut, seenLook(shared, "card-clip", leaveOut));
+    expect(updated.ok).toBe(true);
+    const html = String((await served(link.url)).card?.html ?? "");
+    expect(html).toContain('poster=""');
+    expect(html).not.toContain("data:image/png");
+    expect(html).toContain("data:image/jpeg");
+  });
 });

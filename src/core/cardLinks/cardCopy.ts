@@ -189,17 +189,17 @@ export function cardCopy(options: CopyOptions): CopyFacts {
     preview.push(edit);
   };
 
-  const listed = new Set<string>();
-  /** A `data:` picture inside a style, listed once under Pictures and cleaned, or emptied when left out. */
-  const dataPicture = (address: string): string => {
-    const file = inlinePictureName(address);
+  /** Lists a picture once under Pictures, however many places use it, and says whether it is left out. */
+  const listPicture = (file: string, alt: string): boolean => {
     const out = leftOut.has(file);
-    if (!listed.has(file)) {
-      listed.add(file);
-      pictures.push({ file, alt: "", leftOut: out });
-    }
-    return out ? "" : cleanDataAddress(address);
+    const known = pictures.find((picture) => picture.file === file);
+    if (!known) pictures.push({ file, alt, leftOut: out });
+    else if (!known.alt) known.alt = alt;
+    return out;
   };
+  /** A picture the markup carries as a `data:` address, listed and cleaned, or emptied when left out. */
+  const dataPicture = (address: string): string =>
+    listPicture(inlinePictureName(address), "") ? "" : cleanDataAddress(address);
   const hideText = (text: string) => aroundDataPictures(text, hide, dataPicture);
 
   const pictureAddress = (file: string): string | undefined => {
@@ -247,8 +247,7 @@ export function cardCopy(options: CopyOptions): CopyFacts {
         const inline = tag === "img" && src.startsWith("data:image/");
         if (tag === "img" && (inline || src.startsWith(PICTURE_PREFIX))) {
           const file = inline ? inlinePictureName(src) : src.slice(PICTURE_PREFIX.length);
-          const out = leftOut.has(file);
-          pictures.push({ file, alt: hide(attribs.alt ?? ""), leftOut: out });
+          const out = listPicture(file, hide(attribs.alt ?? ""));
           const inlined = out ? undefined : inline ? cleanDataAddress(src) : pictureAddress(file);
           if (!inlined) {
             both({ start, end, text: "" });
@@ -259,16 +258,25 @@ export function cardCopy(options: CopyOptions): CopyFacts {
           shared.push({
             start,
             end: tagEnd,
-            text: openingTag(html, start, tagEnd, node, hideText, inlined) ?? raw,
+            text: openingTag(html, start, tagEnd, node, hideText, dataPicture, inlined) ?? raw,
           });
           preview.push({
             start,
             end: tagEnd,
-            text: openingTag(html, start, tagEnd, node, hideText, inline ? inlined : src) ?? raw,
+            text:
+              openingTag(
+                html,
+                start,
+                tagEnd,
+                node,
+                hideText,
+                dataPicture,
+                inline ? inlined : src,
+              ) ?? raw,
           });
         } else {
           const tagEnd = openingTagEnd(html, start);
-          const rebuilt = openingTag(html, start, tagEnd, node, hideText);
+          const rebuilt = openingTag(html, start, tagEnd, node, hideText, dataPicture);
           if (rebuilt !== undefined) both({ start, end: tagEnd, text: rebuilt });
         }
       }
@@ -311,7 +319,7 @@ export function cardCopy(options: CopyOptions): CopyFacts {
 /**
  * The element's opening tag rebuilt with each attribute hidden where it must be, every other app address emptied -
  * a whole value or one inside it, such as a style's url() - and each picture at a `data:` address without its
- * metadata, or undefined when nothing in it changes; `src` replaces a picture's address.
+ * metadata through `picture`, or undefined when nothing in it changes; `src` replaces a picture's address.
  */
 function openingTag(
   html: string,
@@ -319,6 +327,7 @@ function openingTag(
   end: number,
   node: Node,
   hide: (text: string) => string,
+  picture: (address: string) => string,
   src?: string,
 ): string | undefined {
   let changed = src !== undefined;
@@ -327,7 +336,8 @@ function openingTag(
     let next = value;
     if (name === "src" && src !== undefined) next = src;
     else if (value.startsWith(FRAME_PREFIX)) next = "";
-    else if (value.startsWith("data:")) next = cleanDataAddress(value);
+    else if (value.startsWith("data:"))
+      next = /^data:image\//i.test(value) ? picture(value) : value;
     else next = hide(value).replace(FRAME_ADDRESS, "");
     if (next !== value) changed = true;
     parts.push(`${name}="${attributeText(next)}"`);
