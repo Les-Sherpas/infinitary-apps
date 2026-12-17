@@ -214,19 +214,23 @@ test("an alpha installation is offered alpha.10 over alpha.2 with the alpha cask
 // catch up by itself says why in the notice, across the version split that leaves it reading only.
 test("a Mac controlling a newer Firstmate on another Mac says it cannot catch up by itself", async () => {
   tap = await startTap();
-  tap.reply.targets = published({ alpha: target("0.1.30-alpha.5") });
-  // The Mac where Firstmate lives runs the newest alpha, on a contract major
-  // that broke views, beyond the window this Mac's own contract is answered in (docs/contract.md).
+  // The Mac where Firstmate lives runs this build's own version, the newest published: its device
+  // list keeps what an app says of catching up with that version alone, and takes no stand-in.
+  const { version } = JSON.parse(readFileSync("package.json", "utf8")) as { version: string };
+  tap.reply.targets = published({ stable: target(version) });
+  // It speaks a contract major that broke views, beyond the window this Mac's own contract is
+  // answered in (docs/contract.md).
   const newerMajor = Number(PROTOCOL_VERSION.split(".")[0]) + PROTOCOL_MAJORS_BEHIND + 1;
   const pro = await launchApp({
     withMockProvider: true,
     env: {
       ...tap.env,
       INFINITARY_DEVICE_NAME: "MacBook Pro",
-      INFINITARY_UPDATE_CURRENT_VERSION: "0.1.30-alpha.5",
       INFINITARY_CONTRACT_VERSION: `${newerMajor}.0.0`,
       // A major that broke views moves the floor to itself (docs/contract.md).
       INFINITARY_VIEW_FLOOR: `${newerMajor}`,
+      // A major folds the names before it in, so its home lists none of them.
+      INFINITARY_CONTRACT_CHANGES_WITHOUT: "home-update,home-update-check,app-follows-home",
     },
   });
   let air: LaunchedApp | undefined;
@@ -236,7 +240,7 @@ test("a Mac controlling a newer Firstmate on another Mac says it cannot catch up
       env: {
         ...tap.env,
         INFINITARY_DEVICE_NAME: "MacBook Air",
-        INFINITARY_UPDATE_CURRENT_VERSION: "0.1.28-alpha.3",
+        INFINITARY_UPDATE_CURRENT_VERSION: "0.0.1",
       },
     });
     await recordOpenedPages(air);
@@ -269,16 +273,14 @@ test("a Mac controlling a newer Firstmate on another Mac says it cannot catch up
       )
       .toBe(words);
     await expect(promptInput(air.page)).toHaveValue("");
-    await air.page
-      .getByRole("button", { name: m.shellUpdateAvailable({ version: "0.1.30-alpha.5" }) })
-      .click();
+    await air.page.getByRole("button", { name: m.shellUpdateAvailable({ version }) }).click();
     const notice = air.page.locator("[data-home-update-notice]");
     await expect(notice).toContainText("MacBook Air");
     await expect(notice).toContainText(
-      `${m.settingsHomeFollowerCannot()} ${m.devicesAppWhyInstallation({ version: "0.1.30-alpha.5" })}`,
+      `${m.settingsHomeFollowerCannot()} ${m.devicesAppWhyInstallation({ version })}`,
     );
     await regionShot(notice, `${artifacts()}/view-newer-there.png`);
-    await expectNoOffer(pro.page, { currentVersion: "0.1.30-alpha.5", channel: "alpha" });
+    await expectNoOffer(pro.page, { currentVersion: version });
   } finally {
     await air?.close();
     await pro.close();

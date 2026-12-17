@@ -112,8 +112,6 @@ import { OWN_LOOK, settingsNowWithLook } from "./windowLook";
 
 /** A reset of the first mate's computer asked from here (`home-reset.md`, docs/reset.md). */
 const HOME_RESET = contractChange("home-reset");
-/** A check and a channel change of the first mate's computer's update from here (`home-update-check.md`). */
-const HOME_UPDATE_CHECK_CHANGE = contractChange(HOME_UPDATE_CHECKS);
 /** The first mate takes a whole set of pictures in one message (docs/composer.md, "Paste and limits"). */
 const PICTURE_SETS = contractChange("message-picture-sets");
 /** The first mate takes any attached file up to 25 MB together in one message (docs/composer.md, "Files"). */
@@ -427,8 +425,6 @@ function macAuthentication(host: MacApproverHost | undefined) {
   return host && "authentication" in host ? host.authentication : undefined;
 }
 
-/** An app that follows its home's version and tells it each step (`app-follows-home.md`). */
-const APP_FOLLOWS = contractChange(APP_FOLLOWS_HOME);
 const POLICY_LOCKED_VALUES = contractChange("policy-locked-values");
 const HOME_FIRST = contractChange(APP_FOLLOW_HOME_FIRST);
 
@@ -554,7 +550,8 @@ export class ViewBackend {
       updates: options.updates,
       homeVersion: () => this.homeAppVersion(),
       tell: (report) => {
-        if (this.disposed || !listsChange(this.link.state().homeChanges, APP_FOLLOWS)) return;
+        const { homeVersion, homeChanges } = this.link.state();
+        if (this.disposed || !homeAnswersUpdate(homeVersion, homeChanges, APP_FOLLOWS_HOME)) return;
         this.link.invoke("inf:devices:app-follow", [report]).catch((error: unknown) => {
           console.warn(
             `[view] could not tell the other Mac how this app catches up: ${String(error)}`,
@@ -838,7 +835,7 @@ export class ViewBackend {
       ...(homeAnswersUpdate(state.homeVersion, state.homeChanges)
         ? { homeUpdates: true as const }
         : {}),
-      ...(listsChange(state.homeChanges, HOME_UPDATE_CHECK_CHANGE)
+      ...(homeAnswersUpdate(state.homeVersion, state.homeChanges, HOME_UPDATE_CHECKS)
         ? { homeUpdateChecks: true as const }
         : {}),
       ...(listsChange(state.homeChanges, HOME_RESET) ? { homeResets: true as const } : {}),

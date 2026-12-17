@@ -1,7 +1,8 @@
-import { appFollowReportSchema } from "./appFollow";
+import { type APP_FOLLOWS_HOME, appFollowReportSchema } from "./appFollow";
 import {
   HOME_UPDATE,
   HOME_UPDATE_CHECK,
+  type HOME_UPDATE_CHECKS,
   HOME_UPDATE_INSTALL,
   HOME_UPDATE_LATER,
 } from "./homeUpdate";
@@ -79,7 +80,7 @@ export const READ_ONLY_ASKS: Readonly<Record<string, (args: readonly unknown[]) 
 
 /**
  * The first major whose every home answers the update requests whether its
- * welcome lists `home-update` or not: the major that folds the name in.
+ * welcome lists their names or not: the major that folds the names in.
  * A major removes every name (`src/shared/contract-changes/README.md`), so a
  * view reads an older home by the name and a home from here on by its number,
  * typed once and never moved, as a feature asked across majors is.
@@ -87,15 +88,23 @@ export const READ_ONLY_ASKS: Readonly<Record<string, (args: readonly unknown[]) 
 export const HOME_UPDATE_FOLDED = 17;
 
 /**
- * Whether a home answers the update requests (`src/shared/homeUpdate.ts`):
- * its welcome lists `home-update`, or it speaks the major that folded the
- * name in or a later one.
+ * The additions a view still asks of a home while a version split leaves it
+ * reading only: the home's update, a check of its release source, and this
+ * app's own word on catching up.
+ */
+type UpdateAcrossASplit = typeof HOME_UPDATE | typeof HOME_UPDATE_CHECKS | typeof APP_FOLLOWS_HOME;
+
+/**
+ * Whether a home answers the update requests of one addition
+ * (`src/shared/homeUpdate.ts`, `src/shared/appFollow.ts`): its welcome lists
+ * the name, or it speaks the major that folded the name in or a later one.
  */
 export function homeAnswersUpdate(
   homeVersion: string | null | undefined,
   homeChanges: readonly string[] | null | undefined,
+  name: UpdateAcrossASplit = HOME_UPDATE,
 ): boolean {
-  if (homeChanges?.includes(HOME_UPDATE)) return true;
+  if (homeChanges?.includes(name)) return true;
   if (!homeVersion) return false;
   return majorOf(homeVersion) >= HOME_UPDATE_FOLDED;
 }
