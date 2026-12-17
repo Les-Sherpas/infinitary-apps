@@ -145,7 +145,10 @@ function noticeOwns(wait: TaskWait, task: { startNotice?: unknown }): boolean {
   return wait.kind === "backlog" && Boolean(task.startNotice);
 }
 
-/** The record's existing attention box owns everything except checks and a lone job check-back. */
+/**
+ * The record's existing attention box owns everything except checks, a lone
+ * job check-back and a failed start's Waiting for Start, which its notice owns.
+ */
 export function recordAttentionWaits(task: {
   waits?: readonly TaskWait[];
   blockedBy?: readonly string[];

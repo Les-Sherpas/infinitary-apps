@@ -44,6 +44,20 @@ export function savedStartNotice(raw: string | null | undefined): SavedStartNoti
 }
 
 /**
+ * The saved notice without its room, for a stop that ends the retry: its
+ * words then promise no start the app will not make (`roomRetryDue` refuses
+ * once a newer stop line exists). Unchanged when no room was saved.
+ */
+export function noticeWithoutRoom(raw: string | null | undefined): string | null {
+  const saved = savedStartNotice(raw);
+  if (!saved?.room) return raw ?? null;
+  return JSON.stringify({
+    reason: saved.reason,
+    ...(saved.at === undefined ? {} : { at: saved.at }),
+  });
+}
+
+/**
  * One room: the model a start would now take there, and the reset the
  * failure named. A spent allowance that comes back at a later reset is a new
  * room even on the same model; the same reading twice is not.

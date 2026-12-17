@@ -91,7 +91,7 @@ Every allowance reading for that computer - this Mac's quota refresh, or a compu
 The rule is `roomRetryDue`, weighed inside the write against the record as it stands:
 
 - only a failure with a typed room on that computer starts again; any other reason waits for a Start and says why;
-- only while its failure's own line is the newest line that stopped or started it, so the captain's stop, the first mate's, a Start, a queue or a drop since then leaves it alone;
+- only while its failure's own line is the newest line that stopped or started it, so the captain's stop, the first mate's, a Start, a queue or a drop since then leaves it alone; the captain's stop, and the end of a hold behind other work, also drop the saved room, so its row and record no longer say it starts again by itself (`noticeWithoutRoom`);
 - only on a go someone already gave (`hadGo`), and never while a start of it is under way;
 - once per room: the model a start would take and the reset the failure named, so a retry that fails again for the same room waits for a new one instead of looping.
 

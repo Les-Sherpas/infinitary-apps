@@ -178,7 +178,10 @@ object PhoneRecord {
     /** `noticeOwns`: a failed start's Could not start notice owns its Waiting for Start wait, as on the Mac. */
     internal fun noticeOwns(wait: PhoneTask.Wait, task: PhoneTask): Boolean = wait.kind == "backlog" && task.startNotice != null
 
-    /** The waits the attention sentence says: all but checks, and a decision whose card is up, once the box shows. */
+    /**
+     * The waits the attention sentence says: all but checks, a decision whose card is up, and a failed start's Waiting
+     * for Start, which its notice owns, once the box shows.
+     */
     fun attentionWaits(task: PhoneTask): List<PhoneTask.Wait> {
         val waits = task.waits.orEmpty().filter { !checksWait(it) && !noticeOwns(it, task) && (it.kind != "decision" || task.waitingCardId == null) }
         val box = task.hold != null || task.queueWait != null || task.blockedBy.isNotEmpty() || task.activity == "interrupted" ||

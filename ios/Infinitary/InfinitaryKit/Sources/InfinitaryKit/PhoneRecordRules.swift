@@ -150,12 +150,13 @@ public enum PhoneRecord {
 
     static func checksWait(_ wait: PhoneTask.Wait) -> Bool { wait.kind == "checks" || wait.kind == "run" }
 
-    /// The waits the attention sentence says: all but checks, and a decision whose card is up, once the box shows.
     /// `noticeOwns`: a failed start's Could not start notice owns its Waiting for Start wait, as on the Mac.
     static func noticeOwns(_ wait: PhoneTask.Wait, _ task: PhoneTask) -> Bool {
         wait.kind == "backlog" && task.startNotice != nil
     }
 
+    /// The waits the attention sentence says: all but checks, a decision whose card is up, and a failed start's
+    /// Waiting for Start, which its notice owns, once the box shows.
     public static func attentionWaits(_ task: PhoneTask) -> [PhoneTask.Wait] {
         let waits = (task.waits ?? []).filter { !checksWait($0) && !noticeOwns($0, task) && ($0.kind != "decision" || task.waitingCardId == nil) }
         let box = task.hold != nil || task.queueWait != nil || !task.blockedBy.isEmpty || task.activity == "interrupted"

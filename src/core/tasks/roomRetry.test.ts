@@ -192,6 +192,21 @@ describe("a failed start's wait line", () => {
       f.dispose();
     }
   });
+
+  // The plan's care list: "A task you stopped never starts by itself", so its words promise no start either.
+  it("promises no start by itself once the captain stopped it", () => {
+    const f = fixture();
+    try {
+      f.failed("stopped");
+      f.tasks.starts.declareCaptainStop("stopped", "firstmate");
+      expect(f.protocol.detail("stopped").queueWait?.line.split(" · ")[0]).toBe(
+        `Could not start. ${NO_SUBSCRIPTION}`,
+      );
+      expect(f.protocol.detail("stopped").startNotice).toEqual({ reason: NO_SUBSCRIPTION });
+    } finally {
+      f.dispose();
+    }
+  });
 });
 
 describe("a failed start starts again once its computer has room", () => {

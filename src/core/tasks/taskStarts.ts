@@ -32,7 +32,13 @@ import {
 import { type CrewStop, crewStopSchema, isUnstartedWork } from "@shared/tasks";
 import type { TaskEventActor } from "../storage/taskEventStore";
 import type { TaskGate, TaskRecord } from "../storage/taskRecords";
-import { roomRetryDue, type SavedStartNotice, type StartRoom, triedBefore } from "./roomRetry";
+import {
+  noticeWithoutRoom,
+  roomRetryDue,
+  type SavedStartNotice,
+  type StartRoom,
+  triedBefore,
+} from "./roomRetry";
 import { START_AGAIN_KEY, TaskGraphRefusal } from "./taskGraph";
 import { TaskService } from "./taskService";
 import { keyOrId, type TaskWriter } from "./taskWriter";
@@ -422,7 +428,10 @@ export class TaskStarts {
         if (!waits) return { ok: false, text: captainStopRefusal(keyOrId(record)) };
         if (this.stoppedByCaptain(record)) return { ok: true, changed: false };
         const at = this.writer.now();
-        this.writer.patch(id, { updatedAt: at });
+        this.writer.patch(id, {
+          startNotice: noticeWithoutRoom(record.startNotice),
+          updatedAt: at,
+        });
         this.writer.addEvent({
           taskId: id,
           at,
@@ -503,7 +512,7 @@ export class TaskStarts {
       const line = saidLine(
         said("taskRecordHoldEnded", { tasks: behind.map((task) => keyOrId(task)).join(", ") }),
       );
-      this.writer.patch(id, { updatedAt: at });
+      this.writer.patch(id, { startNotice: noticeWithoutRoom(record.startNotice), updatedAt: at });
       this.writer.addEvent({
         taskId: id,
         at,
