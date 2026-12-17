@@ -776,9 +776,9 @@ it("reads a placed Claude record's own files once per check however many calls i
 /**
  * What the home reads from disk over one step of a placed Claude turn that
  * already ended `calls` calls: from the step's events arriving, through the
- * live copy of the record they start, to the check after it. Each read is
- * told by its kind and where it reads, with paths under the home's own folder
- * and the record's staged skills named by what they are.
+ * live copy of the record they start, to the check after it. Only reads in
+ * the home's own folder count, each told by its kind and where in that folder
+ * it reads, with the record's staged skills named by what they are.
  */
 async function homeReadsOverOneStep(calls: number) {
   let now = 0;
@@ -814,22 +814,24 @@ async function homeReadsOverOneStep(calls: number) {
     { recursive: true },
   );
   const recordDir = crewmateSessionsDir(paths, CREWMATE_TASK);
-  // The computer's own reads, and its client's, are its own work, not the home's.
-  const theirs = [world.computerDir, inner.clientDir];
+  // The computer runs in this process too, and its reads are its own work:
+  // its folders, its client's, and on a Linux runner its crew memory watch's
+  // cgroup files, read on a real-time timer that a step can land on.
+  const inHome = (path: string) =>
+    path === paths.userData || path.startsWith(`${paths.userData}${sep}`);
   let sessionId = "";
   const where = (path: string) => {
     const named = sessionId ? path.replaceAll(sessionId, "<session>") : path;
     if (named.startsWith(join(recordDir, "staged"))) return "record:staged";
     if (named.startsWith(recordDir)) return `record${named.slice(recordDir.length)}`;
-    if (named.startsWith(paths.userData)) return `home${named.slice(paths.userData.length)}`;
-    return named;
+    return `home${named.slice(paths.userData.length)}`;
   };
   // Over the step: each read by its kind and place, the bytes the reads took, and the bytes copied home.
   let reads: Record<string, number> | undefined;
   let bytesRead = 0;
   let bytesCopied = 0;
   fsReads.listen = (kind, path, took) => {
-    if (!reads || theirs.some((dir) => path.startsWith(dir))) return;
+    if (!reads || !inHome(path)) return;
     const key = `${kind} ${where(path)}`;
     reads[key] = (reads[key] ?? 0) + 1;
     bytesRead += took ?? 0;
