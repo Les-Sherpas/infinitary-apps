@@ -407,10 +407,10 @@ export async function startSshServer(
     // before the remote command, which the home quoted word by word.
     const prefix = remote.map(([name, value]) => `${name}=${shellWord(value)}`).join(" ");
     const program = join(dir, `ssh-${made}`);
+    const script = `${program}.cjs`;
     writeFileSync(
-      program,
+      script,
       [
-        `#!${process.execPath}`,
         'const { spawn, spawnSync } = require("node:child_process");',
         'const { appendFileSync } = require("node:fs");',
         `const PASSWORD = ${JSON.stringify(options.password ?? null)};`,
@@ -452,6 +452,13 @@ export async function startSshServer(
         "child.on('exit', (code) => { process.exitCode = code ?? 255; });",
         "",
       ].join("\n"),
+    );
+    // The kernel ends a #! line's program at its first space, and Node may be
+    // kept under a folder whose name holds one, such as Application Support:
+    // the shell starts it by its quoted path instead.
+    writeFileSync(
+      program,
+      `#!/bin/sh\nexec ${shellWord(process.execPath)} ${shellWord(script)} "$@"\n`,
     );
     chmodSync(program, 0o755);
     return { program, args: [] };

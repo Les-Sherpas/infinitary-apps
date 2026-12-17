@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "ssh-stand-in-node-path-space",
+      "reason": "Internal: the tests' stand-in for a person's ssh starts Node through /bin/sh by its quoted path, so the Remote Login tests run where Node is kept under a folder whose name has a space; nothing in the app changes."
+    }
+  ]
+}
