@@ -466,8 +466,9 @@ export type CrewMachines = {
   retireMoved?(machine: string, taskId: string): Promise<void>;
   /**
    * A moved task's conversation starts over where it runs now: what this Mac
-   * kept of its conversation on the computer it left - the newest event, the
-   * callbacks answered - is set aside, so the new one's numbers start fresh.
+   * kept of an earlier conversation on a computer that runs work - the newest
+   * event, the callbacks answered - is set aside, so the new one's numbers
+   * start fresh. Called at every move, one off this Mac included.
    */
   forgetExecution?(taskId: string): void;
   /**

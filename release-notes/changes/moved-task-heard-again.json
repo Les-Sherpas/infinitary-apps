@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "moved-task-heard-again",
+      "kind": "fix",
+      "area": "tasks",
+      "title": "A task moved to another computer no longer goes silent there",
+      "body": "A task moved to one of your other computers could stop showing its work: its turn ran and ended there, but nothing of it appeared, and your messages to it waited. This happened when your first mate's computer still kept the task's place from an earlier conversation. That place is now set aside at every move. A task already stuck this way catches up by itself after the update, and its waiting messages go again.",
+      "noPicture": "Nothing new on screen: a moved task's steps and replies show again as any task's do.",
+      "noDocsSite": "The docs site already says a started task can move to another computer that runs work and carries on there; this fix makes that hold.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

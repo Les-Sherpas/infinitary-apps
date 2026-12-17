@@ -32,6 +32,7 @@ import {
 } from "../session/session";
 import type { CrewmateToolDelegate } from "../session/tools";
 import { UseOnRefusal } from "./crewMachines";
+import { nextMark } from "./placedState";
 
 /**
  * The home's stand-in for a crewmate's conversation held on a computer that
@@ -152,9 +153,12 @@ export class PlacedSession implements ModelSession {
   /**
    * The turn the computer runs now, whether this session started it, and
    * whether its start event was taken here yet (`seen`); a prompt's answer
-   * can name its turn before that event arrives.
+   * can name its turn before that event arrives, and `answered` is when it
+   * came (`nextMark`).
    */
-  private running: { turn: number; orderId: string; adopted: boolean; seen: boolean } | undefined;
+  private running:
+    | { turn: number; orderId: string; adopted: boolean; seen: boolean; answered?: number }
+    | undefined;
   /** A client continuation, or a replayed report whose prompt's start is before the kept checkpoint. */
   private continuing: "client" | "report" | undefined;
   /** The newest turn that ended there. */
@@ -279,7 +283,8 @@ export class PlacedSession implements ModelSession {
             resolve(undefined);
             return;
           }
-          if (!this.running) this.running = { turn, orderId, adopted: false, seen: false };
+          if (!this.running)
+            this.running = { turn, orderId, adopted: false, seen: false, answered: nextMark() };
         },
         (error: unknown) => {
           if (this.prompts.get(orderId) !== asked) return;
@@ -562,11 +567,18 @@ export class PlacedSession implements ModelSession {
    * holds as running there, which began by an event taken here, ended out of
    * sight. It ends as interrupted. A prompt not started there yet is left to
    * its own answer.
+   *
+   * An answer that found the home's place an earlier conversation's says
+   * when it was asked (`askedAfter`): the events of a turn whose prompt was
+   * answered before then may have been taken as that place's and dropped
+   * (INF-14979), so that turn ended out of sight too.
    */
-  async endedThere(): Promise<void> {
+  async endedThere(askedAfter?: number): Promise<void> {
     const running = this.running;
     const continuing = this.continuing;
-    if (running?.seen) {
+    const answeredBefore =
+      askedAfter !== undefined && running?.answered !== undefined && running.answered < askedAfter;
+    if (running?.seen || answeredBefore) {
       await this.ended(
         { type: "turn_ended", turn: running.turn, outcome: "interrupted", undelivered: [] },
         true,

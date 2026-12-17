@@ -24,6 +24,8 @@ export type OutboxTask = {
   flushes: Flush[];
   /** Its folder was removed (`inf:session:remove`): nothing of it is written again. */
   removed: boolean;
+  /** The home said it has more of its events than are counted here, logged once (INF-14979). */
+  homePast?: true;
 };
 
 type OutboxHost = {
@@ -125,6 +127,15 @@ export class SessionHostOutbox {
           // what it has (INF-151).
           if (held.removed || this.host.stopped()) return;
           const answer = placedEventsAnswerSchema.parse(raw);
+          // The home's place is of an earlier conversation: it heals once it
+          // reads this count (`PlacedSessions.takeCount`), and the line says so here.
+          if (answer.through > held.state.seq && !held.homePast) {
+            held.homePast = true;
+            this.host.log(
+              // i18n-exempt: a line of this computer's log, read by developers, never shown in the window
+              `the home says it has ${held.task}'s events through ${answer.through}, past the ${held.state.seq} counted here`,
+            );
+          }
           held.through = Math.min(answer.through, held.state.seq);
           const kept = Math.min(answer.kept, held.state.seq);
           if (kept > held.state.kept) {

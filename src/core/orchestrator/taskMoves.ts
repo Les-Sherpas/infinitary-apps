@@ -1456,7 +1456,10 @@ export class TaskMoves {
         cwd = copy.cwd;
         branch = copy.branch || out.branch;
       }
-      if (move.from !== RUNS_ON_THIS_MAC) machines?.forgetExecution?.(taskId);
+      // Its conversation starts over wherever it lands: a place kept here of
+      // an earlier one is set aside on a move off this Mac too, such as one
+      // a home move's hand-over left (INF-14979).
+      machines?.forgetExecution?.(taskId);
       const who = whoAsked(move.by);
       const fromName = this.computerName(move.from);
       this.options.tasks.placement.commitComputerMove(taskId, {

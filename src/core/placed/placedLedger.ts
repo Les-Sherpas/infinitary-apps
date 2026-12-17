@@ -52,6 +52,9 @@ const callLineSchema = z.object({
 
 export type BrowserRevocation = { device: string; token: string; pageUnknown?: true };
 
+/** The files that count one conversation's events (`setAside`). */
+const COUNTED_FILES = ["state.json", "calls.jsonl", "begun.jsonl"] as const;
+
 export class PlacedLedger {
   /** `calls.jsonl` by call id, read once at first use. */
   private calls: Map<string, CallLine> | undefined;
@@ -89,6 +92,24 @@ export class PlacedLedger {
   }
 
   /**
+   * Sets what it counted of an earlier conversation aside into `to` - its
+   * place, and the answers and changes kept under it, whose `after` numbers
+   * that conversation's events - so a restart here reads none of it. The
+   * answers and changes already kept stay in memory, so a callback asked
+   * again in this run is still answered once. The marks about the
+   * conversation held there now, such as `refused`, stay.
+   */
+  setAside(to: string): void {
+    this.read();
+    this.readBegun();
+    mkdirSync(to, { recursive: true });
+    for (const name of COUNTED_FILES) {
+      const from = join(this.dir, name);
+      if (existsSync(from)) renameSync(from, join(to, name));
+    }
+  }
+
+  /**
    * Marks, or clears, that the conversation held there was refused words
    * here (`PlacedSessions.refuseHeld`): kept across this Mac's restarts, so
    * the next open there opens anew instead of reattaching to it.
@@ -106,6 +127,46 @@ export class PlacedLedger {
   /** Whether the conversation held there was refused words here (`keepRefused`). */
   refused(): boolean {
     return existsSync(join(this.dir, "refused"));
+  }
+
+  /**
+   * Marks, or clears, that the place was taken up from that computer's count
+   * and no event was taken since (`PlacedSessions.takeCount`): kept across
+   * this Mac's restarts, so a batch sent again then is taken, not skipped.
+   */
+  keepCounted(counted: boolean): void {
+    const file = join(this.dir, "counted");
+    if (!counted) {
+      rmSync(file, { force: true });
+      return;
+    }
+    mkdirSync(this.dir, { recursive: true });
+    writeFileSync(file, "");
+  }
+
+  /** Whether the place was taken up from that computer's count, with nothing taken since (`keepCounted`). */
+  counted(): boolean {
+    return existsSync(join(this.dir, "counted"));
+  }
+
+  /**
+   * Marks, or clears, that the completions counted before the place was
+   * taken up from that computer's count were lost (`PlacedSessions.takeCount`):
+   * kept across this Mac's restarts until the next completion is taken.
+   */
+  keepObservationsLost(lost: boolean): void {
+    const file = join(this.dir, "observations-lost");
+    if (!lost) {
+      rmSync(file, { force: true });
+      return;
+    }
+    mkdirSync(this.dir, { recursive: true });
+    writeFileSync(file, "");
+  }
+
+  /** Whether completions were lost before the next one taken (`keepObservationsLost`). */
+  observationsLost(): boolean {
+    return existsSync(join(this.dir, "observations-lost"));
   }
 
   /** A confirmed fresh shell sent without a browser; invalidated before dispatch can replace its grant. */
@@ -174,14 +235,9 @@ export class PlacedLedger {
   /** Synced before a non-repeatable change; a cut answer must never repeat its effect. */
   begin(channel: WorkInvokeChannel, request: Record<string, unknown>): void {
     if (invokeContract[channel].effect !== "change" || requestRepeatsSafely(channel)) return;
-    this.begun ??= new Set(
-      this.begunLog.read((value) => {
-        const parsed = z.string().safeParse(value);
-        return parsed.success ? parsed.data : undefined;
-      }),
-    );
+    const begun = this.readBegun();
     const callId = request.callId as string;
-    if (this.begun.has(callId)) {
+    if (begun.has(callId)) {
       const [action, result] = CHANGE_RECOVERY[channel] ?? [
         "updating this task",
         "the change may already be recorded",
@@ -192,7 +248,17 @@ export class PlacedLedger {
     }
     // Synced before the change: a mark a crash cut short was never synced, so no effect followed it.
     this.begunLog.append([callId]);
-    this.begun.add(callId);
+    begun.add(callId);
+  }
+
+  private readBegun(): Set<string> {
+    this.begun ??= new Set(
+      this.begunLog.read((value) => {
+        const parsed = z.string().safeParse(value);
+        return parsed.success ? parsed.data : undefined;
+      }),
+    );
+    return this.begun;
   }
 
   private read(): Map<string, CallLine> {
