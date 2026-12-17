@@ -227,7 +227,8 @@ class GoogleJourney : Journey() {
         assertTrue("The question names the computer and the version", exists(By.text("Update Test Mac mini to 0.7.2-alpha.590?")))
         assertTrue(
             "The question counts the running work that finishes first, its names closed under What stops",
-            exists(By.textContains("1 running task finishes what it is running")) && exists(By.res("home-update-stops-toggle")),
+            exists(By.textContains("1 running task finishes what it is running")) && exists(By.res("home-update-stops-toggle")) &&
+                !exists(By.res("home-update-stops-list")) && !exists(By.textContains("Check the phone connection")),
         )
         picture("home-update-confirm")
         tap(By.res("home-update-confirm"))
