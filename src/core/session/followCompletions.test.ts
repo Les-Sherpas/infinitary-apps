@@ -11,11 +11,12 @@
  * its record refresh, the first thing a pass awaits, which the check holds
  * until a step finishes it.
  */
-import { writeFileSync } from "node:fs";
+import { appendFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { fakeSession } from "../../../tests/helpers/fakeSession";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { sqliteThread } from "../storage/sqliteThread";
 import { followCompletions } from "./followCompletions";
 
 const BOUND = 6;
@@ -117,5 +118,94 @@ describe("waiting for the completion follower", () => {
       checked += 1;
     }
     expect(checked).toBe((3 ** (BOUND + 1) - 1) / 2);
+  });
+});
+
+/**
+ * INF-14958's review: a work computer's session host closes its sessions,
+ * writes a stopped turn's end and closes its outboxes after the follower's
+ * stop, and the stop ends in the journal's last write, which a full disk
+ * or a restarted database thread can refuse. The stop and the wait still
+ * settle, since the journal hands the facts that write left on again when
+ * it next opens (docs/tool-repetition.md).
+ */
+describe("stopping the completion follower", () => {
+  /** A Read the Claude client wrote, its call and its result. */
+  const read = (callId: string, file: string, at: string) =>
+    `${JSON.stringify({
+      type: "assistant",
+      uuid: `a-${callId}`,
+      timestamp: `${at}.000Z`,
+      message: {
+        role: "assistant",
+        content: [{ type: "tool_use", id: callId, name: "Read", input: { file_path: file } }],
+      },
+    })}\n${JSON.stringify({
+      type: "user",
+      uuid: `r-${callId}`,
+      timestamp: `${at}.500Z`,
+      message: {
+        role: "user",
+        content: [
+          {
+            type: "tool_result",
+            tool_use_id: callId,
+            content: "export function Footer() { return <footer>12 rivets</footer>; }",
+            is_error: false,
+          },
+        ],
+      },
+    })}\n`;
+
+  it("settles its stop when the journal's last write is refused", async () => {
+    const dir = scratchDir("infinitary-follow-close-refused-");
+    const record = join(dir, "5b0c7a52-3d4e-4f60-8a71-92b3c4d5e6f7.jsonl");
+    writeFileSync(record, "");
+    const session = fakeSession({ recordPath: record });
+    const handed: string[] = [];
+    const following = await followCompletions(
+      session,
+      (event) => {
+        if (event.type === "tool_observation" && event.fact.kind === "completed")
+          handed.push(event.fact.callId);
+      },
+      Date.now,
+      true,
+      join(dir, "c.sqlite"),
+    );
+    appendFileSync(record, read("toolu_c1", "src/footer.tsx", "2026-11-02T17:14:00"));
+    session.emit({
+      type: "tool_end",
+      taskId: "task",
+      callId: "toolu_c1",
+      toolName: "Read",
+      isError: false,
+    });
+    await following.caughtUp();
+    expect(handed).toEqual(["toolu_c1"]);
+    // Lines that land as the turn is stopped, with no event after them: the
+    // stop's last pass keeps and hands them on, and the close's write, which
+    // acknowledges them, finds the disk full.
+    appendFileSync(record, read("toolu_c2", "src/header.tsx", "2026-11-02T17:14:02"));
+    const thread = sqliteThread();
+    const write = thread.write.bind(thread);
+    const refused = vi
+      .spyOn(thread, "write")
+      .mockImplementationOnce(write)
+      .mockRejectedValue(new Error("database or disk is full"));
+    const logged = vi.spyOn(console, "error").mockImplementation(() => {});
+    try {
+      await expect(following()).resolves.toBeUndefined();
+      await expect(following.caughtUp()).resolves.toBeUndefined();
+      expect(handed).toEqual(["toolu_c1", "toolu_c2"]);
+      expect(refused).toHaveBeenCalledTimes(2);
+      expect(logged).toHaveBeenCalledWith(
+        "[session] completion observation waits for recovery",
+        expect.any(Error),
+      );
+    } finally {
+      refused.mockRestore();
+      logged.mockRestore();
+    }
   });
 });

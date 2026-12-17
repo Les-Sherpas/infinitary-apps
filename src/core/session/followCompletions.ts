@@ -57,11 +57,13 @@ export async function followCompletions(
     }
     await store.scan(path, listener);
   };
+  const waitsForRecovery = (error: unknown) =>
+    console.error("[session] completion observation waits for recovery", error);
   const safelyScan = async () => {
     try {
       await scan();
     } catch (error) {
-      console.error("[session] completion observation waits for recovery", error);
+      waitsForRecovery(error);
     }
   };
   const drain = async () => {
@@ -93,8 +95,13 @@ export async function followCompletions(
     unsubscribe();
     stopped = true;
     // Finish the in-flight refresh and one last pass before closing its index.
-    // The owner awaits this before deleting a task or closing its database.
-    closing = running.then(safelyScan).finally(() => store?.close());
+    // The owner awaits this before deleting a task or closing its database,
+    // so a close whose last write failed still settles it: the facts that
+    // write left unacknowledged are handed on again when the journal opens.
+    closing = running
+      .then(safelyScan)
+      .finally(() => store?.close())
+      .catch(waitsForRecovery);
     return closing;
   };
   return Object.assign(stop, {
