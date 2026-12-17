@@ -96,8 +96,9 @@ export class ReportSorting {
     // the newest version (REVIEW_HANDOFF_NEXT.fix). On Dec 10 a rebuild's
     // reviewer read 6 versions while every builder report named a
     // check-back, and 27 of its 42 rounds read no new code.
+    const runs = this.noteWorkRuns(task, declared, turn.closingText === true);
     const open = builder !== undefined && this.core.openReviewOf(builder.id) !== undefined;
-    const hands = open && this.answers(task.id, declared, turn.closingText === true);
+    const hands = open && !runs;
     if (builder && open && !hands) {
       const held = this.core.reviews.answerReturn(builder, false);
       if (held === "held" || held === "backlog") returned = held;
@@ -141,6 +142,20 @@ export class ReportSorting {
     this.core.options.tasks.readProjection(() =>
       this.sortReportInProjection(task, report, turn, declared, returned),
     );
+  }
+
+  /**
+   * Keeps on the runtime whether the newest report says its work still
+   * runs (`TaskRuntime.workRuns`), and returns it: at its report call,
+   * which is never closing text, and again at its turn's end.
+   */
+  noteWorkRuns(
+    task: TaskRuntime,
+    declared: ReportDeclaration | undefined,
+    closingText: boolean,
+  ): boolean {
+    task.workRuns = !this.answers(task.id, declared, closingText);
+    return task.workRuns;
   }
 
   /**

@@ -2,6 +2,7 @@ import { execFileSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
+import { carefulReviewStatus } from "../../src/core/orchestrator/carefulReview";
 import { REVIEW_BRIEF_OPENING } from "../../src/core/orchestrator/intentBrief";
 import { carefulUnreviewedText } from "../../src/core/orchestrator/reportWakes";
 import { FIRSTMATE_PERSONA } from "../../src/core/pi/piResources";
@@ -38,7 +39,8 @@ import {
  * naming a check-back beside an ask, and a turn's closing words while a
  * background job runs each start no review; the next plain report wakes the
  * first mate to start it at the newest commit, and the review it starts
- * reads that version.
+ * reads that version. The builder's crew status the first mate reads says
+ * the same (INF-11989): never that the review waits until that plain report.
  *
  * Stand-ins: the models (the mock provider scripts the builder, the first
  * mate and the reviewer, `scenarios/carefulCheckBack.ts`) and GitHub, which
@@ -51,6 +53,10 @@ const CAREFUL_RULE = "rule:careful-unreviewed";
 const startNow = (head: string) => carefulUnreviewedText({ head });
 /** The wake's line telling it to start none while the builder is not done with `head`. */
 const holdBack = (head: string) => carefulUnreviewedText({ head, held: true });
+/** The builder's crew status while its Careful review waits at `head`. */
+const reviewWaits = (head: string) => carefulReviewStatus({ head });
+/** The same status while its newest report says its work still runs. */
+const reviewNotDue = (head: string) => carefulReviewStatus({ head }, undefined, true);
 
 function git(dir: string, ...args: string[]): string {
   return execFileSync("git", ["-C", dir, ...args], { encoding: "utf8" }).trim();
@@ -111,12 +117,16 @@ async function sortedReport(taskId: string, words: string, head?: string) {
   return rows();
 }
 
-/** Every segment of every turn the first mate's model was served. */
-function servedToFirstmate(): string[] {
+/** Each turn the first mate's model was served, as its segments. */
+function firstmateTurns(): string[][] {
   return (launched.mockProvider?.requestBodies() ?? [])
     .filter((body) => body.includes(FIRSTMATE_PERSONA))
-    .flatMap((body) => latestServedTurn(body)?.segments ?? [])
-    .map((segment) => segment.body);
+    .map((body) => (latestServedTurn(body)?.segments ?? []).map((segment) => segment.body));
+}
+
+/** Every segment of every turn the first mate's model was served. */
+function servedToFirstmate(): string[] {
+  return firstmateTurns().flat();
 }
 
 test.beforeAll(async () => {
@@ -198,6 +208,13 @@ test("a Careful builder's reports while its work runs start no review; its next 
         ),
       )
       .toBe(true);
+    // The context those wakes came with names the builder's review as not due yet.
+    const asked = firstmateTurns()
+      .filter((turn) => turn.some((segment) => segment.includes(ASK_STEP.ask)))
+      .flat();
+    expect(
+      asked.some((segment) => [first, second].some((head) => segment.includes(reviewNotDue(head)))),
+    ).toBe(true);
     expect(await reviewsOf(builder.id)).toEqual([]);
 
     // 4. Another commit, then closing words while the builder's background
@@ -230,11 +247,15 @@ test("a Careful builder's reports while its work runs start no review; its next 
       .toBe(true);
 
     // The first mate was asked to start the review at the newest commit and
-    // never at the three before it, and one review stands.
+    // never at the three before it, by a wake or its crew status, and one
+    // review stands.
     const served = servedToFirstmate();
     expect(served.some((segment) => segment.includes(startNow(last)))).toBe(true);
-    for (const earlier of [first, second, third])
+    expect(served.some((segment) => segment.includes(reviewWaits(last)))).toBe(true);
+    for (const earlier of [first, second, third]) {
       expect(served.filter((segment) => segment.includes(startNow(earlier)))).toEqual([]);
+      expect(served.filter((segment) => segment.includes(reviewWaits(earlier)))).toEqual([]);
+    }
     expect(await reviewsOf(builder.id)).toHaveLength(1);
     await expect(reportLine(page, builder.key).first()).toBeVisible();
     await page.screenshot({ path: test.info().outputPath("evidence/careful-check-back.png") });

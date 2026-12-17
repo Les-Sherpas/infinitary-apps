@@ -43,6 +43,12 @@ const LATEST = "e7b2d94f1a6c3085d2e9b7a4c1f60d38e5b2a917";
 const START_NOW = "start its review with review_of at that version";
 const HELD =
   "Start no review now: the builder's next report without a check-back wakes you to start it.";
+// The builder's crew status line while its Careful review is owed at `head`.
+const waitingStatus = (head: string) =>
+  `waiting for its Careful review: committed at ${head.slice(0, 7)}, no review open and no pass covering it`;
+// The same line while its newest report says its work still runs (INF-11989).
+const heldStatus = (head: string) =>
+  `not ready for its Careful review yet: committed at ${head.slice(0, 7)}, no review open and no pass covering it, but its newest report named a check-back or closed a turn while its work still ran, so its builder is not done with that version; start no review now: its next report without a check-back wakes you to start it`;
 
 /** A plain report call, one naming a check-back (with needs_firstmate), or a turn's closing words. */
 type Report = "call" | "checkBack" | "checkBackAsk" | "closing";
@@ -79,9 +85,14 @@ describe("Careful work committed with no review open", () => {
       await onReport(REPORT, "Committed, ready for its Careful review", {});
       await endTurn(crewmate, taskId);
     };
+    const review = () => h.supervisor.facts.crewStatus(taskId)[0]?.review;
     // The first report ends the turn the commission started; each later one needs its own.
     let inTurn = true;
-    /** One turn of the builder's, ending in a report of the given kind. */
+    /**
+     * One turn of the builder's, ending in a report of the given kind; it
+     * returns the crew status read after its report call counted, before
+     * its turn ended.
+     */
     const reports = async (kind: Report, text: string) => {
       if (!inTurn) {
         const turns = crewmate.promptCalls.length;
@@ -97,14 +108,15 @@ describe("Careful work committed with no review open", () => {
           checkBack: { minutes: 20, waitingFor: "the meter suite" },
           ...(kind === "checkBackAsk" ? { needsFirstmate: text } : {}),
         });
+      const midTurn = review();
       // Closing words are the turn's own text, with no report call.
       job.running = kind === "closing";
       await endTurn(crewmate, taskId, text);
       job.running = false;
+      return midTurn;
     };
     const lastSort = () => h.sorts.filter((sort) => sort.taskId === taskId).at(-1);
     const wake = () => h.ops.filter((line) => line.includes(`reported on task ${taskId}`)).at(-1);
-    const review = () => h.supervisor.facts.crewStatus(taskId)[0]?.review;
     // A review the first mate started whose start was refused, as the host's start leaves it.
     const refusedReview = () => {
       seedTask(h.tasks, {
@@ -126,9 +138,7 @@ describe("Careful work committed with no review open", () => {
     await b.report();
     expect(b.lastSort()).toMatchObject({ rule: "careful-unreviewed", verdict: "captain" });
     expect(b.wake()).toContain(carefulUnreviewedText({ head }));
-    expect(b.review()).toBe(
-      `waiting for its Careful review: committed at ${head.slice(0, 7)}, no review open and no pass covering it`,
-    );
+    expect(b.review()).toBe(waitingStatus(head));
   });
 
   it("says nothing of it before the branch holds a commit of its own", async () => {
@@ -256,6 +266,9 @@ describe("Careful work committed with no review open", () => {
   // check-back, never on one naming a check-back, with or without
   // needs_firstmate, or on a turn's closing words while a job runs; a
   // check-back report that still wakes it says to start no review now.
+  // INF-11989: the builder's crew status asks for that review on the same
+  // reports, from the moment each report call counts, and otherwise says to
+  // start none yet, until the next report.
   // Bounded: every order of up to four steps over a new commit, a
   // check-back report, one that also asks the first mate to act, closing
   // words while a job runs and a plain report, so a new commit can fall
@@ -269,21 +282,30 @@ describe("Careful work committed with no review open", () => {
   const runs = [1, 2, 3, 4].flatMap((length) => orders(length));
   const heads = [HEAD, NEWER, NEWEST, LATEST];
 
-  it(`wakes the first mate to start the review only on a report without a check-back (${runs.length} orders)`, async () => {
+  it(`wakes the first mate to start the review only on a report without a check-back, as its crew status says (${runs.length} orders)`, async () => {
     for (const sequence of runs) {
       const b = await builder();
       let head: string | undefined;
       let commits = 0;
+      // The version the newest report call read, and whether the newest report said its work still runs.
+      let read: string | undefined;
+      let still = false;
+      const status = () => (read ? (still ? heldStatus(read) : waitingStatus(read)) : undefined);
       for (const [index, step] of sequence.entries()) {
         const label = `${sequence.join(",")} @${index}`;
         if (step === "commit") {
           head = b.commit(heads[commits++]);
+          expect(b.review(), label).toBe(status());
           continue;
         }
         const sorts = b.h.sorts.length;
         const ops = b.h.ops.length;
         const text = `${step} ${index}: the meter fix, as it stands.`;
-        await b.reports(step, text);
+        if (step !== "closing") read = head;
+        still = step !== "call";
+        const midTurn = await b.reports(step, text);
+        if (step !== "closing") expect(midTurn, `${label} mid-turn`).toBe(status());
+        expect(b.review(), label).toBe(status());
         const woke = b.h.ops.slice(ops).filter((line) => line.includes(text));
         const careful = b.h.sorts
           .slice(sorts)
@@ -351,5 +373,19 @@ describe("Careful work committed with no review open", () => {
     expect(b.wake()).toContain("waits for an independent reader");
     expect(b.wake()).toContain(START_NOW);
     expect(b.wake()).not.toContain(HELD);
+    expect(b.review()).toBe(waitingStatus(HEAD));
+  });
+
+  // INF-11989: the refused review is named on the held line too, to start
+  // once the builder's next report without a check-back wakes the first mate.
+  it("names a review whose start was refused on the crew status while a check-back runs", async () => {
+    const b = await builder();
+    b.commit();
+    const key = b.refusedReview();
+    await b.reports("checkBack", "The meter suite still runs; I look again in 20 minutes.");
+    expect(b.lastSort()?.rule).not.toBe("careful-unreviewed");
+    expect(b.review()).toBe(
+      `not ready for its Careful review yet: committed at ${HEAD.slice(0, 7)}, no pass covering it, and its review ${key} could not start (${SPENT}), but its newest report named a check-back or closed a turn while its work still ran, so its builder is not done with that version; start no review now: its next report without a check-back wakes you to start it, and then start ${key}, whose start was refused, rather than filing another review`,
+    );
   });
 });

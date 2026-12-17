@@ -257,6 +257,16 @@ export type TaskRuntime = {
    * restart forgets it until the next report.
    */
   committed?: CommittedVersion;
+  /**
+   * Its newest report said its work still runs (`workStillRuns`): it named
+   * a check-back, or it was a turn's closing text while a row 3 witness
+   * moved (`ReportSorting.noteWorkRuns`). Set when a report call counts,
+   * before any relay wakes the first mate, and again at the turn's end, so
+   * the crew status names a Careful review owed at `committed` as not due
+   * until a report without either, as row 0e reads it (INF-11989). Kept in
+   * memory only, like `committed`.
+   */
+  workRuns?: boolean;
   /** The typed review this turn's report recorded (INF-1875): a reviewer's verdict, read at the turn's end. */
   turnReview?: Extract<KeptValidationInput, { kind: "review" }>;
   /** The phase owner carries input from preparation through its one exit. */

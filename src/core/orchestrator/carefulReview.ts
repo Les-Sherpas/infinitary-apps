@@ -76,6 +76,27 @@ function startNoticeReason(raw: string | null | undefined): string | undefined {
   }
 }
 
+/**
+ * The builder's crew status line for Careful work that owes its review.
+ * `held` says its newest report said its work still runs (row 0e's
+ * exception, `TaskRuntime.workRuns`): the line then says to start no
+ * review yet, as that report's wake does (`carefulUnreviewedText`).
+ */
+export function carefulReviewStatus(
+  owed: CarefulReviewOwed,
+  unstarted?: UnstartedReview,
+  held?: boolean,
+): string {
+  const head = owed.head.slice(0, 7);
+  // i18n-exempt: crew status served to the first mate, stays English
+  if (held)
+    return `not ready for its Careful review yet: committed at ${head}, ${unstarted ? `no pass covering it, and its review ${unstarted.key} could not start (${unstarted.reason})` : "no review open and no pass covering it"}, but its newest report named a check-back or closed a turn while its work still ran, so its builder is not done with that version; start no review now: its next report without a check-back wakes you to start it${unstarted ? `, and then start ${unstarted.key}, whose start was refused, rather than filing another review` : ""}`;
+  // i18n-exempt: crew status served to the first mate, stays English
+  return unstarted
+    ? `waiting for its Careful review: committed at ${head}, no pass covering it, and ${unstartedReviewWords(unstarted)}`
+    : `waiting for its Careful review: committed at ${head}, no review open and no pass covering it`;
+}
+
 /** What the first mate is told of a refused review, in a wake or its crew line. */
 export function unstartedReviewWords(review: UnstartedReview): string {
   // i18n-exempt: served to the first mate, stays English

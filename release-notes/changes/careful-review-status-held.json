@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "careful-review-status-held",
+      "reason": "The crew status line served only to the first mate now agrees with the report wake that a Careful review is not due while the builder's newest report says its work still runs; the note careful-review-starts-when-ready already tells people the review starts once the builder says the change is ready."
+    }
+  ]
+}

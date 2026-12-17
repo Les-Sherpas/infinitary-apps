@@ -622,6 +622,7 @@ export class CrewTurns {
         .recordValidationReport(task, text, summary, declared, responseText)
         .then((receipt) => {
           this.core.cards.closeOut({ kind: "crewmate", taskId: task.id }, "report");
+          this.sorting.noteWorkRuns(task, task.explicitDeclared, false);
           this.relayNow(task);
           return receipt;
         });
@@ -636,6 +637,8 @@ export class CrewTurns {
     // the stage now. A card the captain already had waits for the turn's
     // end, so it comes back once, with the crewmate's last word (INF-926).
     this.core.cards.closeOut({ kind: "crewmate", taskId: task.id }, "report");
+    // Before the relay, whose wake the first mate may read beside the crew status.
+    this.sorting.noteWorkRuns(task, task.explicitDeclared, false);
     this.relayNow(task);
     return receipt;
   }
