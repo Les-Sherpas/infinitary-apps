@@ -188,6 +188,7 @@ export class FirstmateAgent {
     pendingReads: [],
     read: new Set<string>(),
     sourcesRead: [],
+    toldChoices: [],
     tools: [],
     pausing: false,
   };
@@ -299,7 +300,9 @@ export class FirstmateAgent {
   constructor(private readonly options: FirstmateAgentOptions) {
     const now = options.now;
     this.now = now ? () => now() : () => Date.now();
-    this.context = new FirstmateContext(options, this.now);
+    this.context = new FirstmateContext(options, this.now, (told) =>
+      this.turn.toldChoices.push(...told),
+    );
     this.sourceRead = new SourceFactsRead(options.selfSourceFactsAsync, options.selfSourceStamp);
     this.seat = new FirstmateSeat(options, {
       running: () => this.running,
@@ -323,6 +326,7 @@ export class FirstmateAgent {
         }
       },
       () => this.turn.sourcesRead.flatMap((read) => (read.turnOrigin ? [read.turnOrigin] : [])),
+      () => this.turn.toldChoices,
     );
     this.delivery = new AnswerDeliveryCheck({
       tasks: options.tasks,
@@ -1229,6 +1233,8 @@ export class FirstmateAgent {
     const held = named?.messages.filter((id) => messages.includes(id)) ?? [];
     if (held.length > 0) return messageAuthority(this.wordsOf(held), this.anySpoken(held));
     if (named?.origin) {
+      // A choice the turn was only told of in captain_resolutions names where
+      // the work began and gives no authority: its line says it is no request.
       const read = reads.find((entry) => entry.turnOrigin === named.origin);
       return read ? sourceAuthority(read.source) : NO_AUTHORITY;
     }

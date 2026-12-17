@@ -51,6 +51,7 @@ import { standingDependencyWaits } from "../tasks/dependencyWaits";
 import { FIRSTMATE_TASK_CLOSE_WORDS, liveFirstmateTasks } from "../tasks/firstmateTasks";
 import { type TaskCardClick, TaskService } from "../tasks/taskService";
 import { waitedTaskWords } from "../tasks/taskWaits";
+import type { TurnOrigin } from "./askCapture";
 import { cardEmitter } from "./cardEmit";
 import { firstmateSettleRefusal, firstmateSignOffRefusal } from "./cardSignOff";
 import type { ThreadOwed } from "./cardThreads";
@@ -72,6 +73,7 @@ import {
 import { crewBrowserSite } from "./requiredActionCard";
 import { ageText } from "./savedPlan";
 import { scheduleText } from "./scheduler";
+import { choiceOrigin } from "./turnOrigins";
 
 /** The open messages the context block lists, newest first; open_work reads them all. */
 export const OPEN_ASKS_LISTED = 12;
@@ -245,6 +247,8 @@ export class FirstmateContext {
   constructor(
     private readonly options: FirstmateAgentOptions,
     private readonly now: () => number,
+    /** Hears the card choices a read context listed in `captain_resolutions`. */
+    private readonly onChoicesRead: (told: readonly TurnOrigin[]) => void = () => {},
   ) {}
 
   /**
@@ -294,6 +298,7 @@ export class FirstmateContext {
       ...parts.turn,
     });
     this.delivery.offer(body, rendered.offer, () => {
+      this.onChoicesRead(parts.told);
       this.resolutionsSeenThrough = Math.max(this.resolutionsSeenThrough, builtAt);
       this.threadsSeenThrough = Math.max(this.threadsSeenThrough, builtAt);
       if (recovery && this.foldRecovery === recovery) this.foldRecovery = undefined;
@@ -308,8 +313,9 @@ export class FirstmateContext {
    * buttons (FI3-695). None wakes anybody on its own, so the next turn is
    * told - bounded to the newest few inside a few hours, with a count of the
    * rest. Card lines cover tasks and the Firstmate's own task-less cards.
+   * `told` is each listed choice as the origin work answering it may name.
    */
-  private renderCaptainResolutions(now: number): string[] {
+  private renderCaptainResolutions(now: number): { lines: string[]; told: TurnOrigin[] } {
     const since = Math.max(this.resolutionsSeenThrough + 1, now - RESOLVED_CONTEXT_WINDOW_MS);
     // Every resolution counts, but only the lines shown read a card's words:
     // read whole for each, a busy few hours' cards held the main thread for
@@ -320,25 +326,38 @@ export class FirstmateContext {
       .filter(({ cardId, taskId }) => taskId !== undefined || cardId.startsWith("card-fm-"))
       .map((head) => ({
         at: head.resolvedAt,
-        lines: () => {
+        shown: (): { lines: string[]; told?: TurnOrigin } => {
           const resolution = cards.resolutionOf(head.cardId);
-          return resolution ? this.cardResolutionLines(resolution, now) : [];
+          if (!resolution) return { lines: [] };
+          const origin = choiceOrigin(resolution);
+          return {
+            lines: this.cardResolutionLines(resolution, now),
+            ...(origin ? { told: { origin, refs: [head.cardId] } } : {}),
+          };
         },
       }));
     const clickLines = this.options.tasks.taskCardClicksSince(since).map((click) => ({
       at: click.at,
-      lines: () => [this.taskCardClickLine(click, now)],
+      shown: (): { lines: string[]; told?: TurnOrigin } => ({
+        lines: [this.taskCardClickLine(click, now)],
+      }),
     }));
     const entries = [...cardLines, ...clickLines].sort((a, b) => b.at - a.at);
-    if (entries.length === 0) return [];
+    if (entries.length === 0) return { lines: [], told: [] };
     const rest = entries.length - RESOLVED_CONTEXT_LIMIT;
-    return [
-      `what the captain did outside this conversation since your last turn (already done; not a request; a card line summarizes the choice and submitted answers; ${seatTool("tasks")} by key carries the full saved report and closing offer):`,
-      ...entries.slice(0, RESOLVED_CONTEXT_LIMIT).flatMap((entry) => entry.lines()),
-      ...(rest > 0
-        ? [`- and ${rest} more, older; each task's record holds them (${seatTool("tasks")} by key)`]
-        : []),
-    ];
+    const shown = entries.slice(0, RESOLVED_CONTEXT_LIMIT).map((entry) => entry.shown());
+    return {
+      lines: [
+        `what the captain did outside this conversation since your last turn (already done; not a request; a card line summarizes the choice and submitted answers; ${seatTool("tasks")} by key carries the full saved report and closing offer):`,
+        ...shown.flatMap((entry) => entry.lines),
+        ...(rest > 0
+          ? [
+              `- and ${rest} more, older; each task's record holds them (${seatTool("tasks")} by key)`,
+            ]
+          : []),
+      ],
+      told: shown.flatMap((entry) => (entry.told ? [entry.told] : [])),
+    };
   }
 
   private cardResolutionLines(
@@ -660,7 +679,11 @@ export class FirstmateContext {
     filter?: ProjectFilter,
     sourceFacts?: SelfSourceFacts,
     captainPlace?: CaptainInputPlace,
-  ): { saved: Record<string, ContextSection>; turn: Record<string, unknown> } {
+  ): {
+    saved: Record<string, ContextSection>;
+    turn: Record<string, unknown>;
+    told: TurnOrigin[];
+  } {
     const repos = this.options.repos.list();
     const schedules = this.options.scheduler?.list() ?? [];
     const outcomes = this.options.supervisionLog?.(5) ?? [];
@@ -787,7 +810,7 @@ export class FirstmateContext {
       [renderDirections(standing), ...(readsNoHours ? [AUTOMATIC_READS_NO_HOURS] : [])].join("\n");
     const surfaces = this.renderSurfaces();
     const integrations = this.options.integrations?.rosterLine();
-    const captainResolutions = this.renderCaptainResolutions(Date.now());
+    const { lines: captainResolutions, told } = this.renderCaptainResolutions(Date.now());
     const threadActivity = this.renderThreadActivity(Date.now());
     const firstRun = this.options.settings.getFirstRun();
     const introductionId = firstRun.welcomeCardId;
@@ -926,7 +949,7 @@ export class FirstmateContext {
       ...(filterLine ? { project_filter: filterLine } : {}),
       ...(captainAt ? { captain_at: captainAt } : {}),
     };
-    return { saved, turn };
+    return { saved, turn, told };
   }
 
   /**

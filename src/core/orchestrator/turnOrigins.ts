@@ -1,6 +1,7 @@
 import { anythingElseOf } from "@shared/cards";
+import type { CardResolution } from "../storage/cardStore";
 import type { InboxRow } from "../storage/inboxStore";
-import { type AutomationOrigin, runSelector } from "../tasks/taskOrigin";
+import { type AutomationOrigin, runSelector, type SavedOrigin } from "../tasks/taskOrigin";
 import type { TurnOrigin } from "./askCapture";
 
 /**
@@ -92,4 +93,28 @@ export function turnOriginOf(
 function runRefs(run: AutomationOrigin): string[] {
   const exact = runSelector(run);
   return exact === run.ruleId ? [run.ruleId] : [run.ruleId, exact];
+}
+
+/**
+ * The captain's choice a resolved card records, as the origin work filed
+ * from it keeps (docs/card-authoring.md, "The You asked line"): the card, the
+ * button's words and what they wrote with it. A dismissal, a declining
+ * choice or the app's own choice under Decision cards is no choice of the
+ * captain's and gives none.
+ */
+export function choiceOrigin(resolution: CardResolution | undefined): SavedOrigin | undefined {
+  if (!resolution || resolution.by === "host") return undefined;
+  const actions = resolution.offer?.actions ?? resolution.card.actions;
+  const action = actions.find((entry) => entry.id === resolution.action);
+  if (!action || action.declines) return undefined;
+  const written = anythingElseOf(resolution.answers);
+  const files = resolution.carried?.keptFiles;
+  return {
+    kind: "chose",
+    cardId: resolution.card.id,
+    card: resolution.card.title,
+    choice: action.label,
+    ...(written ? { written } : {}),
+    ...(files?.length ? { keptFiles: files } : {}),
+  };
 }
