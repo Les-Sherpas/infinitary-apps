@@ -6989,6 +6989,8 @@
     <string name="settingsSecretsRemovalMacBusy">Yêu cầu gỡ bỏ này chưa bắt đầu. Hãy hoàn tất câu hỏi Bí mật đang mở trên %1$s, rồi thử lại.</string>
     <string name="settingsSecretsRemovalOnMac">Mở Cài đặt → Bí mật trên %1$s để xác nhận việc gỡ bỏ này.</string>
     <string name="settingsSecretsRemovalStartsHere">Bắt đầu gỡ bỏ từ dòng của mục tại đây, rồi xác nhận trong Cài đặt → Bí mật trên %1$s.</string>
+    <string name="settingsSecretsRestartToUse">Mục Bí mật đã dừng vì không xác nhận được một lần lưu. Hãy khởi động lại Infinitary để dùng lại các bí mật của bạn.</string>
+    <string name="settingsSecretsRestartToUseThere">Mục Bí mật đã dừng vì không xác nhận được một lần lưu. Hãy khởi động lại Infinitary trên %1$s để dùng lại các bí mật của bạn.</string>
     <string name="settingsSecretsRestoreNote">Khôi phục sẽ thay thế các giá trị đã lưu và xóa các quyết định đã lưu, lượt duyệt trên điện thoại và quyền truy cập tạm thời. Lịch sử vẫn giữ lại và không bao giờ cấp quyền sử dụng.</string>
     <string name="settingsSecretsRowOfferSays">Sao chép giá trị trên dòng sẽ đưa giá trị vào bộ nhớ tạm của máy tính nơi thuyền phó ở, sau khi máy tính đó xác nhận đó là bạn, và xóa khỏi bộ nhớ tạm sau %1$s giây. Bạn làm gì với nó ở đó là việc của riêng bạn.</string>
     <string name="settingsSecretsRowOfferTitle">Mở %1$s trong Bí mật</string>

@@ -5637,6 +5637,8 @@
   {"said":{"m":"settingsSecretsRemovalMacBusy","a":{"mac":"‹mac›"}},"words":"This removal did not start. Finish the open Secrets question on ‹mac›, then try again."},
   {"said":{"m":"settingsSecretsRemovalOnMac","a":{"mac":"‹mac›"}},"words":"Open Settings → Secrets on ‹mac› to confirm this removal."},
   {"said":{"m":"settingsSecretsRemovalStartsHere","a":{"mac":"‹mac›"}},"words":"Start a removal from its row here, then confirm it in Settings → Secrets on ‹mac›."},
+  {"said":{"m":"settingsSecretsRestartToUse"},"words":"Secrets stopped because it could not confirm a save. Restart Infinitary to use your secrets again."},
+  {"said":{"m":"settingsSecretsRestartToUseThere","a":{"mac":"‹mac›"}},"words":"Secrets stopped because it could not confirm a save. Restart Infinitary on ‹mac› to use your secrets again."},
   {"said":{"m":"settingsSecretsRestoreNote"},"words":"Restoring replaces stored values and clears saved decisions, phone approvals and temporary access. History stays, and it never allows a use."},
   {"said":{"m":"settingsSecretsRowOfferSays","a":{"seconds":"‹seconds›"}},"words":"Copy value on its row puts the value on the clipboard of the computer where your first mate lives, once that computer confirms it is you, and clears it ‹seconds› seconds later. What you do there stays yours."},
   {"said":{"m":"settingsSecretsRowOfferTitle","a":{"secret":"‹secret›"}},"words":"Open ‹secret› in Secrets"},

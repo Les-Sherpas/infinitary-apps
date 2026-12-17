@@ -6989,6 +6989,8 @@
     <string name="settingsSecretsRemovalMacBusy">제거가 시작되지 않았어요. %1$s에서 열린 비밀 정보 질문에 답한 뒤 다시 시도하세요.</string>
     <string name="settingsSecretsRemovalOnMac">제거를 확인하려면 %1$s에서 설정 → 비밀 정보를 여세요.</string>
     <string name="settingsSecretsRemovalStartsHere">여기에서 해당 행의 제거를 시작한 뒤 %1$s의 설정 → 비밀 정보에서 확인하세요.</string>
+    <string name="settingsSecretsRestartToUse">저장을 확인하지 못해 비밀 정보가 멈췄어요. 비밀 정보를 다시 쓰려면 Infinitary를 다시 시작하세요.</string>
+    <string name="settingsSecretsRestartToUseThere">저장을 확인하지 못해 비밀 정보가 멈췄어요. 비밀 정보를 다시 쓰려면 %1$s에서 Infinitary를 다시 시작하세요.</string>
     <string name="settingsSecretsRestoreNote">복원하면 저장된 값이 바뀌고, 저장된 결정, 휴대폰 승인, 임시 접근이 지워져요. 기록은 남지만, 기록으로 사용이 허용되지는 않아요.</string>
     <string name="settingsSecretsRowOfferSays">행의 값 복사는 일등항해사가 있는 컴퓨터가 본인임을 확인하면 값을 그 컴퓨터의 클립보드에 넣고, %1$s초 뒤에 지웁니다. 그곳에서 하는 일은 직접 하는 일로 남습니다.</string>
     <string name="settingsSecretsRowOfferTitle">비밀 정보에서 %1$s 열기</string>

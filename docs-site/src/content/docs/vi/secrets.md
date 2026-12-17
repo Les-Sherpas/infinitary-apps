@@ -27,7 +27,7 @@ source:
   "#when-your-computer-cannot-confirm-you":
     "12f606c592455d0d"
   "#when-secrets-cannot-open":
-    "8afb7d7f8c1f1271"
+    "025f8851bf317a6a"
   "#signed-in-sites":
     "3555cb855578838e"
   "#when-your-first-mate-moves":
@@ -252,6 +252,9 @@ Sau đó **Hoạt động** ghi tên máy tính đã xác nhận.
 
 Nếu kho bí mật của máy tính đang bị khóa, Bí mật hiển thị **Kho lưu trữ đang khóa**, với **Mở khóa hoặc kiểm tra lại**.
 Các yêu cầu tiếp tục chờ cho đến khi kho mở.
+
+Nếu Bí mật không xác nhận được một lần lưu có được giữ lại hay không, nó sẽ dừng cho đến khi bạn khởi động lại Infinitary: Cài đặt nhắc bạn khởi động lại và không hiển thị **Mở khóa hoặc kiểm tra lại**, vì mở khóa không đưa nó trở lại.
+Sau khi khởi động lại, Bí mật chỉ giữ lần lưu đó nếu kho bí mật của bạn đã nhận nó.
 
 Trên Linux, một kho bí mật chưa có chuỗi khóa sẽ hiển thị **Không có chuỗi khóa**, với **Thiết lập chuỗi khóa**: hệ thống của bạn hỏi mật khẩu cho chuỗi khóa mới, ngay trên máy tính Linux đó; hãy chọn mật khẩu đăng nhập của bạn để chuỗi khóa tự mở mỗi khi bạn đăng nhập.
 Khi không có kho bí mật nào đang chạy, Bí mật hiển thị **Không có kho bí mật**: hãy cài đặt GNOME Keyring, hoặc bật kho bí mật trong KWallet hoặc KeePassXC, rồi nhấn **Kiểm tra lại**.

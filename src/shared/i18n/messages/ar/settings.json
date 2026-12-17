@@ -2228,6 +2228,8 @@
   "settingsSecretsRemovalMacBusy": "لم تبدأ الإزالة. أجب عن السؤال المفتوح في الأسرار على {mac}، ثم حاول مجددًا.",
   "settingsSecretsRemovalOnMac": "افتح الإعدادات ← الأسرار على {mac} لتأكيد الإزالة.",
   "settingsSecretsRemovalStartsHere": "ابدأ الإزالة من صفّها هنا، ثم أكّدها في الإعدادات ← الأسرار على {mac}.",
+  "settingsSecretsRestartToUse": "توقفت الأسرار لأنها لم تتمكن من تأكيد عملية حفظ. أعد تشغيل Infinitary لتستخدم أسرارك من جديد.",
+  "settingsSecretsRestartToUseThere": "توقفت الأسرار لأنها لم تتمكن من تأكيد عملية حفظ. أعد تشغيل Infinitary على {mac} لتستخدم أسرارك من جديد.",
   "settingsSecretsRestoreNote": "الاستعادة تستبدل القيم المخزّنة وتمسح القرارات المحفوظة وموافقات الهاتف والوصول المؤقت. يبقى السجل، ولا يسمح أبدًا بأي استخدام.",
   "settingsSecretsRowOfferSays": "«نسخ القيمة» في صفه يضع القيمة في حافظة الحاسوب الذي يعمل عليه نائب القبطان بعد أن يتأكد ذلك الحاسوب من أنك أنت، ويمسحها بعد {seconds} ثانية. ما تفعله هناك يبقى قرارك.",
   "settingsSecretsRowOfferTitle": "فتح {secret} في الأسرار",

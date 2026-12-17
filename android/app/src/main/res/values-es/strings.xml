@@ -7459,6 +7459,8 @@
     <string name="settingsSecretsRemovalMacBusy">La eliminación no comenzó. Responde la pregunta abierta en Secretos en %1$s y vuelve a intentarlo.</string>
     <string name="settingsSecretsRemovalOnMac">Abre Configuración → Secretos en %1$s para confirmar la eliminación.</string>
     <string name="settingsSecretsRemovalStartsHere">Inicia la eliminación desde su fila aquí y confírmala en Ajustes → Secretos en %1$s.</string>
+    <string name="settingsSecretsRestartToUse">Secretos se detuvo porque no pudo confirmar un guardado. Reinicia Infinitary para volver a usar tus secretos.</string>
+    <string name="settingsSecretsRestartToUseThere">Secretos se detuvo porque no pudo confirmar un guardado. Reinicia Infinitary en %1$s para volver a usar tus secretos.</string>
     <string name="settingsSecretsRestoreNote">Restaurar reemplaza los valores guardados y borra las decisiones guardadas, las aprobaciones desde el teléfono y los accesos temporales. El historial se conserva y nunca permite un uso.</string>
     <string name="settingsSecretsRowOfferSays">Copiar valor en su fila pone el valor en el portapapeles de la computadora donde vive tu primer oficial cuando esa computadora confirma que eres tú, y lo borra %1$s segundos después. Lo que hagas allí es solo tuyo.</string>
     <string name="settingsSecretsRowOfferTitle">Abrir %1$s en Secretos</string>

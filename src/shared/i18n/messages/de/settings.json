@@ -2064,6 +2064,8 @@
   "settingsSecretsRemovalMacBusy": "Das Entfernen wurde nicht gestartet. Beantworte zuerst die offene Frage in Geheimnisse auf {mac}.",
   "settingsSecretsRemovalOnMac": "Öffne Einstellungen → Geheimnisse auf {mac}, um das Entfernen zu bestätigen.",
   "settingsSecretsRemovalStartsHere": "Starte das Entfernen hier in der Zeile und bestätige es auf {mac} unter Einstellungen → Geheimnisse.",
+  "settingsSecretsRestartToUse": "Geheimnisse wurde angehalten, weil ein Speichern nicht bestätigt werden konnte. Starte Infinitary neu, um deine Geheimnisse wieder zu nutzen.",
+  "settingsSecretsRestartToUseThere": "Geheimnisse wurde angehalten, weil ein Speichern nicht bestätigt werden konnte. Starte Infinitary auf {mac} neu, um deine Geheimnisse wieder zu nutzen.",
   "settingsSecretsRestoreNote": "Wiederherstellen ersetzt die gespeicherten Werte und löscht gespeicherte Entscheidungen, Freigaben per Telefon und befristeten Zugriff. Der Verlauf bleibt und erlaubt nie eine Nutzung.",
   "settingsSecretsRowOfferSays": "„Wert kopieren“ in seiner Zeile legt den Wert in die Zwischenablage des Computers, auf dem dein erster Offizier lebt, sobald dieser Computer bestätigt, dass du es bist, und entfernt ihn {seconds} Sekunden später. Was du dort tust, bleibt deine Sache.",
   "settingsSecretsRowOfferTitle": "{secret} in Geheimnisse öffnen",
