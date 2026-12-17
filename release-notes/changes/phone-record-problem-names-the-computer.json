@@ -1,0 +1,16 @@
+{
+  "entries": [
+    {
+      "id": "phone-record-problem-names-the-computer",
+      "kind": "fix",
+      "area": "tasks",
+      "title": "A failed task's problem on the phone names the computer where your first mate lives",
+      "body": "On iPhone, iPad and Android, a failed or interrupted task's record now names the computer where your first mate lives wherever its problem said this computer, as a window on another computer already did. Before, it said this computer, which read as the phone in your hand.",
+      "noPicture": "Only a few words change in a failed task's record on the phone, and no phone journey reaches a failed task whose problem says this computer to photograph it.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}
