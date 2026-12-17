@@ -19,6 +19,15 @@ import {
 } from "./diskVolumes";
 import { diskPaths } from "./diskWatch";
 
+// The reader takes its deadlines from node:timers, which Vitest's fake clock does not reach.
+// Forwarding them to the global timers changes nothing while those run on real time, and lets a
+// case that fakes setTimeout hold a round's deadline.
+vi.mock("node:timers", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("node:timers")>()),
+  setTimeout: (...args: Parameters<typeof setTimeout>) => globalThis.setTimeout(...args),
+  clearTimeout: (timer: Parameters<typeof clearTimeout>[0]) => globalThis.clearTimeout(timer),
+}));
+
 /**
  * INF-9323's approved plan, part disk-once-per-volume: free space is read once per volume, a
  * missing folder is remembered, and between 30-second rechecks only a folder not yet placed on a
@@ -124,6 +133,11 @@ describe("reading free space once per volume", () => {
 
   // INF-10094: a known volume is read again on one kept thread, so a round at rest starts none.
   it("40 open tasks on one volume start no discovery after the first round and one read a round", async () => {
+    // Each round's deadline is held too, so every round waits for its own reads. On real time a busy
+    // runner's late answers cross rounds: a discovery answering past the first round's deadline
+    // serves the next round, which then reads nothing itself, and a late read leaves its round
+    // incomplete.
+    vi.useFakeTimers({ toFake: ["performance", "setTimeout", "clearTimeout"] });
     const home = scratchDir("infinitary-disk-once-");
     const roots: DiskPath[] = [{ path: home, location: { kind: "app-data" } }];
     const paths = diskPaths(roots, taskTree(home, 40, ["root", "temp", "evidence", "work"]));
@@ -131,7 +145,6 @@ describe("reading free space once per volume", () => {
     const discovery = countedDiscovery();
     const reader = new DiskVolumeReader(discovery.discover);
     await reader.read(paths);
-    await discovery.settled();
     expect(discovery.batches).toEqual([paths.map(({ path }) => path)]);
     // A discovery slower than its round's budget, as on a busy runner, answers after that round
     // returned, and the next round takes its fresh answers in place of a read of its own. That
@@ -141,16 +154,16 @@ describe("reading free space once per volume", () => {
     const sent = vi.spyOn(Worker.prototype, "postMessage");
     try {
       for (let round = 0; round < 5; round++) {
-        const reading = await settledRound(reader, paths);
-        expect(reading.volumes).toEqual([
-          expect.objectContaining({ location: { kind: "app-data" } }),
-        ]);
+        // The sampler's next round, two seconds on.
         vi.advanceTimersByTime(2_000);
+        const reading = await reader.read(paths);
+        expect(reading).toEqual({
+          incomplete: false,
+          volumes: [expect.objectContaining({ location: { kind: "app-data" } })],
+        });
       }
-      const reads = sent.mock.calls.length;
-      expect(reads).toBeGreaterThanOrEqual(5);
-      // One read per round for the one volume; a late answer can take one more round.
-      expect(reads).toBeLessThanOrEqual(10);
+      // One read per round for the one volume.
+      expect(sent).toHaveBeenCalledTimes(5);
       // The kept thread starts once in the process; an earlier case may have started it.
       expect(threads.take()).toBeLessThanOrEqual(1);
     } finally {

@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "disk-one-read-a-round-deadline",
+      "reason": "Test-only repair: the one-read-a-round disk case holds each round's deadline on the test clock, so a discovery that answers late on a busy runner no longer leaves its answers for the first counted round; no app behavior changes."
+    }
+  ]
+}
