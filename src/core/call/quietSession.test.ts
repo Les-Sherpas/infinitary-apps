@@ -32,6 +32,8 @@ class FakeSession implements VoiceSession {
   readonly got: string[] = [];
   closed = false;
   late = false;
+  openedAt = 0;
+  closedAt = 0;
   constructor(
     readonly carry: Carry | undefined,
     readonly events: VoiceEvents,
@@ -54,6 +56,7 @@ class FakeSession implements VoiceSession {
   }
   close() {
     this.closed = true;
+    this.closedAt = Date.now();
   }
 }
 
@@ -85,6 +88,7 @@ async function harness(
           reject(new Error("refused"));
           return;
         }
+        made.openedAt = Date.now();
         sessions.push(made);
         resolve(made);
       };
@@ -257,16 +261,19 @@ describe("a session near its provider's limit", () => {
     return n;
   }
 
-  it("moves to a new session in a quiet moment once the limit is near and the provider took the turn", async () => {
-    const { session, sessions } = await harness({ limits });
-    let n = await talk(session, 1, 6_900);
-    expect(sessions).toHaveLength(1);
-    // Speech goes on into the look window, then a pause longer than a moment.
-    n = await talk(session, n, 300);
-    await vi.advanceTimersByTimeAsync(1_200 + TICK);
-    expect(sessions).toHaveLength(1);
+  it("moves to a new session in a quiet moment only once the voice answered the turn its provider took", async () => {
+    // A turn ends here only when the provider takes it or the voice answers.
+    const times = { ...TIMES, takeMs: 60_000 };
+    const { session, sessions } = await harness({ limits, times });
+    const n = await talk(session, 1, 6_000);
+    await vi.advanceTimersByTimeAsync(600);
     sessions[0]?.events.taken?.();
-    await vi.advanceTimersByTimeAsync(TICK);
+    // From 7 s the look window is open, and a moment has passed.
+    await vi.advanceTimersByTimeAsync(800);
+    expect(sessions).toHaveLength(1);
+    // 100 ms of the voice's 24 kHz answer, then a moment of quiet before 9 s.
+    sessions[0]?.events.audio(Buffer.alloc(4_800));
+    await vi.advanceTimersByTimeAsync(1_200 + TICK);
     expect(sessions[0]?.closed).toBe(true);
     expect(sessions).toHaveLength(2);
     session.sendAudio(piece(n, true));
@@ -324,17 +331,29 @@ describe("a session near its provider's limit", () => {
  *    session has been sent every piece of the turn, in the order it was said;
  *    no session gets a piece twice, and no later session gets a piece of a
  *    turn an earlier one took.
- * 2. Every first mate result reaches exactly one session, once.
- * 3. Nothing reaches a session after the call closed it.
+ * 2. A session whose provider took a turn stays open until its voice
+ *    answers, unless its limit, its end notice or a quiet stretch closes it.
+ * 3. Every first mate result reaches exactly one session, once.
+ * 4. Nothing reaches a session after the call closed it.
  * Every order of up to five events runs on the real layer, from speech, room
- * sound, a moment's pause, a quiet stretch, the provider taking the turn, a
- * provider opening the next session, the provider saying it will end the
+ * sound, a moment's pause, a quiet stretch, the provider taking the turn, the
+ * voice answering, a provider opening the next session, the provider saying it will end the
  * session, and a result, on a session whose limit is always near: a pause
  * may move it in a quiet moment and three pauses reach the point where it
  * moves whatever is being said.
  */
 describe("every order of up to five events", () => {
-  const EVENTS = ["speech", "sound", "moment", "quiet", "taken", "opens", "ends", "result"] as const;
+  const EVENTS = [
+    "speech",
+    "sound",
+    "moment",
+    "quiet",
+    "taken",
+    "answer",
+    "opens",
+    "ends",
+    "result",
+  ] as const;
   type Event = (typeof EVENTS)[number];
   /** A turn here ends only when a provider takes it, never by the clock alone. */
   const times: QuietTimes = { ...TIMES, takeMs: 60_000 };
@@ -358,6 +377,9 @@ describe("every order of up to five events", () => {
     let turn: number[] = [];
     /** Which session took each piece. */
     const takenBy = new Map<number, number>();
+    /** The session whose provider took a turn its voice has not answered. */
+    let owed: number | undefined;
+    const ended = new Set<number>();
     /** The provider of the open session takes the turn, if a session is open. */
     const take = (): string | undefined => {
       const on = sessions.length - 1;
@@ -368,6 +390,7 @@ describe("every order of up to five events", () => {
       if (missing.length > 0) return `session ${on + 1} took turn ${turn} without ${missing}`;
       for (const value of turn) takenBy.set(value, on);
       open.events.taken?.();
+      owed = on;
       turn = [];
       return undefined;
     };
@@ -383,8 +406,18 @@ describe("every order of up to five events", () => {
         broken = take();
         await vi.advanceTimersByTimeAsync(TIMES.quietMs + TICK);
       } else if (event === "taken") broken = take();
-      else if (event === "opens") waiting.shift()?.settle(true);
+      else if (event === "answer") {
+        const open = sessions.at(-1);
+        if (open && !open.closed) {
+          // A voice answers a turn only after its provider took it.
+          broken = take();
+          // 100 ms of the voice's 24 kHz speech.
+          open.events.audio(Buffer.alloc(4_800));
+          if (owed === sessions.length - 1) owed = undefined;
+        }
+      } else if (event === "opens") waiting.shift()?.settle(true);
       else if (event === "ends") {
+        ended.add(sessions.length - 1);
         sessions.at(-1)?.events.ending?.();
         await vi.advanceTimersByTimeAsync(TICK);
       } else {
@@ -393,6 +426,15 @@ describe("every order of up to five events", () => {
       }
       if (broken) return broken;
       await vi.advanceTimersByTimeAsync(0);
+      const left = owed === undefined ? undefined : sessions[owed];
+      if (owed !== undefined && left?.closed) {
+        const forced =
+          event === "quiet" ||
+          ended.has(owed) ||
+          left.closedAt - left.openedAt >= limits.sessionMs - TIMES.moveByMs;
+        if (!forced) return `session ${owed + 1} closed before its voice answered the turn it took`;
+        owed = undefined;
+      }
     }
     while (waiting.length > 0) {
       waiting.shift()?.settle(true);
@@ -430,7 +472,7 @@ describe("every order of up to five events", () => {
         cases += 1;
         if (broken) throw new Error(`${order.join(", ")}: ${broken}`);
       }
-    // 8 + 64 + 512 + 4,096 + 32,768 orders.
-    expect(cases).toBe(37_448);
-  }, 300_000);
+    // 9 + 81 + 729 + 6,561 + 59,049 orders.
+    expect(cases).toBe(66_429);
+  }, 600_000);
 });

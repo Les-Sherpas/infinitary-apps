@@ -18,8 +18,8 @@ import {
  * (`OneStream`). The same move renews a session before its provider's limit.
  * A provider keeps the person's turn only once it takes it, after the speech
  * stops, so a move before then sends the new session the whole turn; a quiet
- * moment moves only once the turn was taken. The call sees one session
- * throughout.
+ * moment moves only once the turn was taken and answered. The call sees one
+ * session throughout.
  */
 
 /** How long nobody speaks before the session closes. */
@@ -137,9 +137,15 @@ export async function openQuietVoice(input: {
   let turnSpeaks = false;
   /** When the detector last heard the person. */
   let spokeAt = 0;
+  /**
+   * The provider took a turn its voice has not answered yet; a session closed
+   * now would lose the answer, and a realtime transcript can follow it.
+   */
+  let answerOwed = false;
   const endTurn = () => {
     turn = [];
     turnSpeaks = false;
+    answerOwed = false;
   };
 
   const put = (to: VoiceSession | undefined, piece: Piece) => {
@@ -199,7 +205,9 @@ export async function openQuietVoice(input: {
         events.work(call);
       },
       taken: () => {
-        if (live()) endTurn();
+        if (!live()) return;
+        endTurn();
+        answerOwed = true;
       },
       // A session that is closing still reports what it cost.
       usage: (usage) => events.usage(usage),
@@ -270,6 +278,7 @@ export async function openQuietVoice(input: {
     if (phase !== "open") return;
     phase = "closed";
     closedAt = Date.now();
+    answerOwed = false;
     session?.close();
     session = undefined;
   };
@@ -286,7 +295,7 @@ export async function openQuietVoice(input: {
     }
     if (limits.sessionMs === undefined && !ending) return;
     const left = (limits.sessionMs ?? Number.POSITIVE_INFINITY) - (now - openedAt);
-    const quietMoment = now - last >= MOMENT_MS && !turnSpeaks;
+    const quietMoment = now - last >= MOMENT_MS && !turnSpeaks && !answerOwed;
     if (ending || left <= times.moveByMs || (left <= times.moveLookMs && quietMoment)) {
       const speaking = turnSpeaks ? turn : [];
       sleep();
