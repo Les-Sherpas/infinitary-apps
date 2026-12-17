@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "trim-agent-memory",
+      "reason": "Shortens repository instructions and moves details to their owning pages without changing the app."
+    }
+  ]
+}

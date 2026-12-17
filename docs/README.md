@@ -4,6 +4,8 @@ This folder is how Infinitary is built, checked and decided, for crewmates and c
 
 One line per page under `docs/`, saying what the page owns.
 Each page holds how the project works now, in the present tense; `primitives/README.md` lists the reusable contracts these pages compose.
+Keep records of what happened, such as runs, measurements, incidents, status, executed plans, evidence and prototypes, in the change’s Verified section or the task’s report, never in a commit.
+Git history keeps how a rule got there.
 Markdown in `docs/`, `primitives/` and the design skill is one sentence per line, so two edits to different sentences of a paragraph merge (`node scripts/reflow-docs.ts --write`).
 `pnpm check` runs `node scripts/agent-memory.ts`, which refuses a page this index does not list and a listed page that does not exist.
 
