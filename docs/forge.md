@@ -1473,6 +1473,8 @@ A declared repair is reset with the former batch: its declaration, the versions 
 A move noticed after a combine's reads or during its push leaves its result unsaved, and nothing is pushed to the former address once the move is seen.
 An in-project child already approved on another task's exact head can follow a newer head of that same standing approval without rewriting its branch.
 The original boundary comes from the child's approval and the parent's admission, not an earlier push, a similar path list or a shared ancestor alone.
+Neither approval carries a stack while a reading of its working copy names commits past the version in line that were never pushed.
+A reading taken against that version holds the approval (`ownApproval` in `stackApproval.ts`); one taken against an earlier pushed version, such as a read between the parent's rebase and the read of its push, does not, and the kept merge's fresh read of the working copy keeps such a change out of the line (`unpushedPast` in `changeMerge.ts`).
 Git must reproduce each newer parent tree by replaying its own change between verified bases; missing provenance, a moved branch or an unreadable object cannot establish a carry.
 The combine then applies only the child's difference from its original parent to the accumulated tip and uses that boundary for credit and conflict attribution.
 Practice uses the same operation, including members already in the open batch; a real conflict with an intervening change names a version that carries it.
