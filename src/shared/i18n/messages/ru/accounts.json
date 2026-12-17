@@ -38,7 +38,7 @@
   "accountsAntigravityTurnLimit": "Antigravity остановил ход, достигнув собственного ограничения ({reason}).",
   "accountsAntigravityTurnLimitUnknown": "причина не указана",
   "accountsAntigravityWarningAllowed": "Условия Google разрешают другим приложениям запускать Antigravity без изменений, например как субагента, — именно так его использует Infinitary.",
-  "accountsAntigravityWarningClaude": "Если ваш тариф включает Claude, Claude Opus изначально стоит как модель для сложных задач, а Claude Sonnet — для обычных, поэтому члены экипажа расходуют лимит Claude вашего тарифа с момента входа, пока вы не измените их уровни в Настройках.",
+  "accountsAntigravityWarningClaude": "Модели Claude из вашего тарифа изначально стоят в группе «Не используются», поэтому члены экипажа расходуют лимит Claude вашего тарифа, только когда вы поставите одну из них на уровень в Настройках.",
   "accountsAntigravityWarningCrewOnly": "На Antigravity работают только члены экипажа, каждый получает задачу целиком, как разрешает ответ Google в его трекере задач. Старпом работает на другой подписке.",
   "accountsAntigravityWarningFaq": "В FAQ Google сказано то же, что и в его условиях.",
   "accountsAntigravityWarningRuns": "Члены экипажа работают на моделях, которые предлагает ваш тариф, включая модели Claude, — через Antigravity на {here} и ваш собственный вход в Google.",

@@ -41,7 +41,7 @@
     <string name="accountsAntigravityTurnLimit">O Antigravity parou o turno no próprio limite (%1$s).</string>
     <string name="accountsAntigravityTurnLimitUnknown">nenhum motivo informado</string>
     <string name="accountsAntigravityWarningAllowed">Os termos do Google permitem que outros apps executem o Antigravity sem modificações, por exemplo como subagente, que é como o Infinitary o usa.</string>
-    <string name="accountsAntigravityWarningClaude">Quando seu plano oferece o Claude, o Claude Opus começa como modelo para tarefas difíceis e o Claude Sonnet para tarefas normais, então os tripulantes gastam a cota do Claude do seu plano desde o login até você mudar os níveis deles em Ajustes.</string>
+    <string name="accountsAntigravityWarningClaude">Os modelos do Claude que seu plano oferece começam em Sem uso, então os tripulantes só gastam a cota do Claude do seu plano depois que você coloca um deles em um nível em Ajustes.</string>
     <string name="accountsAntigravityWarningCrewOnly">Só os tripulantes rodam no Antigravity, cada um com uma tarefa inteira, como a resposta do Google no rastreador de problemas dele permite. Seu imediato roda em outra assinatura.</string>
     <string name="accountsAntigravityWarningFaq">As perguntas frequentes do Google dizem o mesmo que os termos.</string>
     <string name="accountsAntigravityWarningRuns">Os tripulantes usam os modelos que seu plano oferece, incluindo os modelos do Claude, pelo Antigravity em %1$s e com o seu próprio login do Google.</string>

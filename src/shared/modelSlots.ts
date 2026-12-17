@@ -184,14 +184,13 @@ export const STARTER_SLOTS: StarterMap = {
   // Antigravity's Gemini 4 models start one per crewmate level (captain,
   // INF-9032: "hydrogen on simple, neon on normal, carbon on hard"). A
   // plan that offers only Hydrogen seeds only that row; the Orchestrator
-  // models are never offered. The Claude models a paid Google AI plan
-  // offers start beside them (captain, #982's plan: "Opus 5.5 in Hard and
-  // Sonnet 5.5 in Normal from sign-in").
+  // models are never offered. The Claude and GPT models a paid Google AI
+  // plan offers start in no level, so a person's crew spends that group's
+  // limit only once they place one (captain, #982: "default assignments
+  // from antigravity should be just the gemini models").
   "google-antigravity": {
     "gemini-4-carbon": ["high"],
-    "claude-opus-5-5": ["high"],
     "gemini-4-neon": ["medium"],
-    "claude-sonnet-5-5": ["medium"],
     "gemini-4-hydrogen": ["low"],
   },
   // OpenCode Go starts each model where the captain already placed it

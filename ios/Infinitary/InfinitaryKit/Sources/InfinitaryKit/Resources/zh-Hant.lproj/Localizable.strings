@@ -38,7 +38,7 @@
 "accountsAntigravityTurnLimit" = "Antigravity 在自身限制處停止了這一輪（%1$@）。";
 "accountsAntigravityTurnLimitUnknown" = "未提供原因";
 "accountsAntigravityWarningAllowed" = "Google 的條款允許其他 App 原樣執行 Antigravity，例如作為子代理，Infinitary 就是這樣使用它。";
-"accountsAntigravityWarningClaude" = "當你的方案提供 Claude 時，Claude Opus 一開始是困難任務的模型，Claude Sonnet 是一般任務的模型，所以從登入起船員就會消耗你方案中的 Claude 額度，直到你在設定中變更它們的等級。";
+"accountsAntigravityWarningClaude" = "你的方案提供的 Claude 模型一開始在「未使用」中，所以只有在你於設定中把其中一個放到某個等級後，船員才會花用你方案中的 Claude 額度。";
 "accountsAntigravityWarningCrewOnly" = "Antigravity 上只執行船員，每位船員接手一整項任務，這是 Google 在其問題追蹤器中的回覆所允許的。你的大副在另一個訂閱方案上執行。";
 "accountsAntigravityWarningFaq" = "Google 的常見問題與其條款說法一致。";
 "accountsAntigravityWarningRuns" = "船員會透過 %1$@ 上的 Antigravity 和你自己的 Google 登入，使用你方案提供的模型，包括 Claude 模型。";

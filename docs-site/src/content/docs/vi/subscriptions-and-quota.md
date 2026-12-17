@@ -9,7 +9,7 @@ source:
   "#more-than-one-claude-subscription":
     "038426480d37ea99"
   "#your-google-ai-plan-through-antigravity":
-    "8123fd7738f6ec2e"
+    "26a6912e8ab3262d"
   "#read-your-plans-allowance":
     "1ec09ec4907e7315"
   "#claude-code-access-through-a-hub":
@@ -137,8 +137,7 @@ Hãy dừng mọi công việc trên Antigravity ở máy tính đó trước, v
 Nếu bạn đã kết nối nhiều hơn một tài khoản Antigravity trên một máy tính, Infinitary giữ tài khoản đang hoạt động, gỡ các tài khoản khác, xóa các đăng nhập Antigravity mà nó từng lưu và một thẻ sẽ báo điều đó.
 Infinitary hỏi Antigravity xem gói của bạn cung cấp những mô hình nào ngay sau khi bạn đăng nhập, khi khởi động, vài giờ một lần và khi bạn mở **Trí tuệ** trong Cài đặt, mà không gửi tin nhắn nào, nên mô hình Google thêm vào gói của bạn sẽ tự xuất hiện.
 Các mô hình Orchestrator của Antigravity không được đưa vào, vì chính cài đặt của Antigravity chọn mô hình lập kế hoạch, mô hình thực thi và mức suy luận của chúng, còn Infinitary không thể chọn cũng không thể hiển thị những thứ đó.
-Khi gói của bạn có Claude, Claude Opus bắt đầu ở **Khó** và Claude Sonnet ở **Thường**, nên các thủy thủ dùng hạn mức Claude trong gói của bạn ngay từ lúc bạn đăng nhập, trước khi bạn tự xếp một mô hình.
-Để thủy thủ đoàn không dùng Claude, hãy chuyển các hàng đó sang **Không dùng** trong **Mô hình**.
+Các mô hình Claude trong gói của bạn bắt đầu ở **Không dùng** trong **Mô hình**, nên thủy thủ đoàn chỉ dùng hạn mức Claude trong gói của bạn sau khi bạn tự xếp một mô hình vào một mức.
 Hạn mức của nó được đọc mỗi năm phút khi đội của bạn làm việc trên đó, và khi bạn mở **Trí tuệ** hoặc nhấn **Làm mới**.
 Google cho mỗi nhóm mô hình một hạn mức hằng tuần riêng, nên hàng hiển thị một đồng hồ cho các mô hình Gemini và một đồng hồ cho các mô hình Claude và GPT.
 Khi một nhóm hết hạn mức, chỉ những thủy thủ đang dùng mô hình của nhóm đó tạm dừng cho đến khi hạn mức được đặt lại, còn nhóm kia vẫn tiếp tục làm việc.

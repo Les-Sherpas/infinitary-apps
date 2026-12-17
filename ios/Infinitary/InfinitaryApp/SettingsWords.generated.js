@@ -6660,35 +6660,35 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function accountsAntigravityWarningClaude() {
     switch (currentLanguage()) {
       case "ar":
-        return `عندما تقدّم خطتك Claude، يبدأ Claude Opus نموذجًا للمهام الصعبة وClaude Sonnet نموذجًا للمهام العادية، لذا يستهلك أفراد الطاقم حصة Claude في خطتك منذ تسجيل الدخول إلى أن تغيّر مستوياتهما في الإعدادات.`;
+        return `تبدأ نماذج Claude التي تقدّمها خطتك في «غير مستخدمة»، فلا يستهلك أفراد الطاقم حصة Claude في خطتك إلا بعد أن تضع أحدها في مستوى في الإعدادات.`;
       case "de":
-        return `Wenn dein Tarif Claude enthält, startet Claude Opus als Modell für schwierige Aufgaben und Claude Sonnet für normale Aufgaben, deshalb verbrauchen Crewmitglieder ab der Anmeldung das Claude-Kontingent deines Tarifs, bis du ihre Stufen in den Einstellungen änderst.`;
+        return `Die Claude-Modelle deines Tarifs starten unter „Nicht in Gebrauch“, deshalb verbrauchen Crewmitglieder das Claude-Kontingent deines Tarifs erst, wenn du eines in den Einstellungen einer Stufe zuordnest.`;
       case "es":
-        return `Cuando tu plan ofrece Claude, Claude Opus empieza como modelo para tareas difíciles y Claude Sonnet para tareas normales, así que los tripulantes gastan la cuota de Claude de tu plan desde el inicio de sesión hasta que cambies sus niveles en Configuración.`;
+        return `Los modelos de Claude que ofrece tu plan empiezan en Sin usar, así que los tripulantes gastan la cuota de Claude de tu plan solo cuando colocas uno en un nivel en Configuración.`;
       case "fr":
-        return `Lorsque votre forfait propose Claude, Claude Opus démarre comme modèle pour les tâches difficiles et Claude Sonnet pour les tâches normales, donc les équipiers consomment le quota Claude de votre forfait dès la connexion, jusqu’à ce que vous changiez leurs niveaux dans Réglages.`;
+        return `Les modèles Claude de votre forfait démarrent dans Inutilisés, donc les équipiers ne consomment le quota Claude de votre forfait qu’après que vous en placez un à un niveau dans Réglages.`;
       case "ja":
-        return `プランで Claude が使える場合、Claude Opus は難しいタスク用モデル、Claude Sonnet は通常のタスク用モデルとして始まります。そのため、設定でこれらのレベルを変えるまで、乗組員はサインインした時点からプランの Claude の利用枠を使います。`;
+        return `プランで使える Claude のモデルは「未使用」から始まります。設定でいずれかをレベルに配置するまで、乗組員がプランの Claude の利用枠を使うことはありません。`;
       case "ko":
-        return `요금제에서 Claude를 제공하면 Claude Opus는 어려운 작업용 모델로, Claude Sonnet은 일반 작업용 모델로 시작해요. 그래서 설정에서 수준을 바꿀 때까지 선원들은 로그인한 순간부터 요금제의 Claude 사용 한도를 써요.`;
+        return `요금제가 제공하는 Claude 모델은 '사용 안 함'에서 시작해요. 그래서 설정에서 하나를 수준에 배치하기 전까지 선원들은 요금제의 Claude 사용 한도를 쓰지 않아요.`;
       case "pl":
-        return `Gdy twój plan oferuje Claude, Claude Opus zaczyna jako model do trudnych zadań, a Claude Sonnet do zwykłych zadań, więc członkowie załogi zużywają limit Claude z twojego planu od zalogowania, dopóki nie zmienisz ich poziomów w Ustawieniach.`;
+        return `Modele Claude z twojego planu zaczynają w grupie Nieużywane, więc członkowie załogi zużywają limit Claude z twojego planu dopiero, gdy umieścisz jeden z nich na poziomie w Ustawieniach.`;
       case "pt-BR":
-        return `Quando seu plano oferece o Claude, o Claude Opus começa como modelo para tarefas difíceis e o Claude Sonnet para tarefas normais, então os tripulantes gastam a cota do Claude do seu plano desde o login até você mudar os níveis deles em Ajustes.`;
+        return `Os modelos do Claude que seu plano oferece começam em Sem uso, então os tripulantes só gastam a cota do Claude do seu plano depois que você coloca um deles em um nível em Ajustes.`;
       case "ru":
-        return `Если ваш тариф включает Claude, Claude Opus изначально стоит как модель для сложных задач, а Claude Sonnet — для обычных, поэтому члены экипажа расходуют лимит Claude вашего тарифа с момента входа, пока вы не измените их уровни в Настройках.`;
+        return `Модели Claude из вашего тарифа изначально стоят в группе «Не используются», поэтому члены экипажа расходуют лимит Claude вашего тарифа, только когда вы поставите одну из них на уровень в Настройках.`;
       case "vi":
-        return `Khi gói của bạn có Claude, Claude Opus bắt đầu là mô hình cho tác vụ khó và Claude Sonnet cho tác vụ thường, nên các thủy thủ dùng hạn mức Claude trong gói của bạn ngay từ khi đăng nhập cho đến khi bạn đổi mức của chúng trong Cài đặt.`;
+        return `Các mô hình Claude trong gói của bạn bắt đầu ở Không dùng, nên các thủy thủ chỉ dùng hạn mức Claude trong gói của bạn sau khi bạn xếp một mô hình vào một mức trong Cài đặt.`;
       case "zh-Hans":
-        return `当你的套餐提供 Claude 时，Claude Opus 一开始是困难任务的模型，Claude Sonnet 是普通任务的模型，所以从登录起船员就会消耗你套餐中的 Claude 额度，直到你在设置中更改它们的级别。`;
+        return `你的套餐提供的 Claude 模型一开始在“未使用”中，所以只有在你于设置中把其中一个放到某个级别后，船员才会消耗你套餐中的 Claude 额度。`;
       case "zh-Hant":
-        return `當你的方案提供 Claude 時，Claude Opus 一開始是困難任務的模型，Claude Sonnet 是一般任務的模型，所以從登入起船員就會消耗你方案中的 Claude 額度，直到你在設定中變更它們的等級。`;
+        return `你的方案提供的 Claude 模型一開始在「未使用」中，所以只有在你於設定中把其中一個放到某個等級後，船員才會花用你方案中的 Claude 額度。`;
       case "en-XA":
-        return `[Ŵĥéñ ýöûŕ þļáñ öƒƒéŕš Çļáûðé, Çļáûðé Öþûš šţáŕţš áš á ɱöðéļ ƒöŕ ĥáŕð ţášķš áñð Çļáûðé Šöññéţ ƒöŕ ñöŕɱáļ ţášķš, šö çŕéŵɱáţéš šþéñð ýöûŕ þļáñ'š Çļáûðé áļļöŵáñçé ƒŕöɱ šîĝñ-îñ ûñţîļ ýöû çĥáñĝé ţĥéîŕ ļéṽéļš îñ Šéţţîñĝš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Çļáûðé ɱöðéļš ýöûŕ þļáñ öƒƒéŕš šţáŕţ îñ Ñöţ îñ ûšé, šö çŕéŵɱáţéš šþéñð ýöûŕ þļáñ'š Çļáûðé áļļöŵáñçé öñļý áƒţéŕ ýöû þļáçé öñé îñ á ļéṽéļ îñ Šéţţîñĝš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮When your plan offers Claude, Claude Opus starts as a model for hard tasks and Claude Sonnet for normal tasks, so crewmates spend your plan's Claude allowance from sign-in until you change their levels in Settings.‬`;
+        return `‮Claude models your plan offers start in Not in use, so crewmates spend your plan's Claude allowance only after you place one in a level in Settings.‬`;
     }
-    return `When your plan offers Claude, Claude Opus starts as a model for hard tasks and Claude Sonnet for normal tasks, so crewmates spend your plan's Claude allowance from sign-in until you change their levels in Settings.`;
+    return `Claude models your plan offers start in Not in use, so crewmates spend your plan's Claude allowance only after you place one in a level in Settings.`;
   }
   function accountsAntigravityWarningCrewOnly() {
     switch (currentLanguage()) {

@@ -41,7 +41,7 @@
     <string name="accountsAntigravityTurnLimit">Antigravity が独自の上限でターンを止めました（%1$s）。</string>
     <string name="accountsAntigravityTurnLimitUnknown">理由なし</string>
     <string name="accountsAntigravityWarningAllowed">Google の規約では、ほかのアプリが Antigravity を改変せずに動かすこと（たとえばサブエージェントとして）が認められています。Infinitary はその方法で使います。</string>
-    <string name="accountsAntigravityWarningClaude">プランで Claude が使える場合、Claude Opus は難しいタスク用モデル、Claude Sonnet は通常のタスク用モデルとして始まります。そのため、設定でこれらのレベルを変えるまで、乗組員はサインインした時点からプランの Claude の利用枠を使います。</string>
+    <string name="accountsAntigravityWarningClaude">プランで使える Claude のモデルは「未使用」から始まります。設定でいずれかをレベルに配置するまで、乗組員がプランの Claude の利用枠を使うことはありません。</string>
     <string name="accountsAntigravityWarningCrewOnly">Antigravity で動くのは乗組員だけで、それぞれにタスク全体を渡します。これは Google が課題トラッカーでの返答で認めている使い方です。一等航海士は別のサブスクリプションで動きます。</string>
     <string name="accountsAntigravityWarningFaq">Google の FAQ にも、規約と同じことが書かれています。</string>
     <string name="accountsAntigravityWarningRuns">乗組員は、%1$s の Antigravity とあなた自身の Google サインインを通じて、Claude のモデルを含め、プランが提供するモデルで動きます。</string>

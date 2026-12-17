@@ -38,7 +38,7 @@
   "accountsAntigravityTurnLimit": "Antigravity가 자체 한도에서 차례를 멈췄어요({reason}).",
   "accountsAntigravityTurnLimitUnknown": "이유 없음",
   "accountsAntigravityWarningAllowed": "Google 약관은 다른 앱이 Antigravity를 수정하지 않고 실행하는 것을 허용해요. 예를 들어 하위 에이전트로 쓰는 방식이고, Infinitary가 이렇게 사용해요.",
-  "accountsAntigravityWarningClaude": "요금제에서 Claude를 제공하면 Claude Opus는 어려운 작업용 모델로, Claude Sonnet은 일반 작업용 모델로 시작해요. 그래서 설정에서 수준을 바꿀 때까지 선원들은 로그인한 순간부터 요금제의 Claude 사용 한도를 써요.",
+  "accountsAntigravityWarningClaude": "요금제가 제공하는 Claude 모델은 '사용 안 함'에서 시작해요. 그래서 설정에서 하나를 수준에 배치하기 전까지 선원들은 요금제의 Claude 사용 한도를 쓰지 않아요.",
   "accountsAntigravityWarningCrewOnly": "Antigravity에서는 선원만 실행되고, 각 선원에게 작업 전체를 맡겨요. Google이 이슈 트래커 답변에서 허용한 방식이에요. 일등항해사는 다른 구독에서 실행돼요.",
   "accountsAntigravityWarningFaq": "Google FAQ에도 약관과 같은 내용이 적혀 있어요.",
   "accountsAntigravityWarningRuns": "선원들은 {here}의 Antigravity와 본인의 Google 로그인을 통해, Claude 모델을 포함해 요금제가 제공하는 모델로 일해요.",

@@ -38,7 +38,7 @@
   "accountsAntigravityTurnLimit": "أوقف Antigravity الدور عند حدّه الخاص ({reason}).",
   "accountsAntigravityTurnLimitUnknown": "بلا سبب مذكور",
   "accountsAntigravityWarningAllowed": "تسمح شروط Google للتطبيقات الأخرى بتشغيل Antigravity دون تعديل، مثلًا كوكيل فرعي، وهكذا يستخدمه Infinitary.",
-  "accountsAntigravityWarningClaude": "عندما تقدّم خطتك Claude، يبدأ Claude Opus نموذجًا للمهام الصعبة وClaude Sonnet نموذجًا للمهام العادية، لذا يستهلك أفراد الطاقم حصة Claude في خطتك منذ تسجيل الدخول إلى أن تغيّر مستوياتهما في الإعدادات.",
+  "accountsAntigravityWarningClaude": "تبدأ نماذج Claude التي تقدّمها خطتك في «غير مستخدمة»، فلا يستهلك أفراد الطاقم حصة Claude في خطتك إلا بعد أن تضع أحدها في مستوى في الإعدادات.",
   "accountsAntigravityWarningCrewOnly": "يعمل على Antigravity أفراد الطاقم فقط، ويُسلَّم كل منهم مهمة كاملة، كما يسمح ردّ Google على متتبّع المشكلات الخاص به. يعمل نائب القبطان على اشتراك آخر.",
   "accountsAntigravityWarningFaq": "تقول الأسئلة الشائعة من Google الشيء نفسه الذي تقوله شروطها.",
   "accountsAntigravityWarningRuns": "يعمل أفراد الطاقم على النماذج التي تقدّمها خطتك، ومنها نماذج Claude، عبر Antigravity على {here} وتسجيل دخولك إلى Google.",

@@ -86,8 +86,7 @@ Stop any Antigravity work on that computer first, since a running Antigravity CL
 If you had connected more than one Antigravity account on a computer, Infinitary keeps the active one, removes the others, deletes the Antigravity sign-ins it had saved, and a card says so.
 Infinitary asks Antigravity which models your plan offers right after you sign in, when it starts, every few hours and when you open **Intelligence** in Settings, without sending a message, so a model Google adds to your plan shows up on its own.
 Antigravity's Orchestrator models are left out, because Antigravity's own settings choose their planner, executor and thinking levels, and Infinitary can neither choose nor show them.
-When your plan offers Claude, Claude Opus starts in **Hard** and Claude Sonnet in **Normal**, so your crewmates spend your plan's Claude allowance from the moment you sign in, before you place a model yourself.
-To keep your crew off Claude, move those rows to **Not in use** in **Models**.
+Claude models your plan offers start under **Not in use** in **Models**, so your crew spends your plan's Claude allowance only after you place one in a level yourself.
 Its allowance is read every five minutes while your crew works on it, and when you open **Intelligence** or press **Refresh**.
 Google gives each group of models its own weekly limit, so the row shows one meter for the Gemini models and one for the Claude and GPT models.
 When one group runs out, only the crewmates on that group's models pause until it resets, and the other group keeps working.

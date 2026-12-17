@@ -41,7 +41,7 @@
     <string name="accountsAntigravityTurnLimit">Antigravity zatrzymało turę na własnym limicie (%1$s).</string>
     <string name="accountsAntigravityTurnLimitUnknown">nie podano powodu</string>
     <string name="accountsAntigravityWarningAllowed">Warunki Google pozwalają innym aplikacjom uruchamiać Antigravity bez zmian, na przykład jako podagenta, i właśnie tak używa go Infinitary.</string>
-    <string name="accountsAntigravityWarningClaude">Gdy twój plan oferuje Claude, Claude Opus zaczyna jako model do trudnych zadań, a Claude Sonnet do zwykłych zadań, więc członkowie załogi zużywają limit Claude z twojego planu od zalogowania, dopóki nie zmienisz ich poziomów w Ustawieniach.</string>
+    <string name="accountsAntigravityWarningClaude">Modele Claude z twojego planu zaczynają w grupie Nieużywane, więc członkowie załogi zużywają limit Claude z twojego planu dopiero, gdy umieścisz jeden z nich na poziomie w Ustawieniach.</string>
     <string name="accountsAntigravityWarningCrewOnly">Na Antigravity działają tylko członkowie załogi, z których każdy dostaje całe zadanie, na co pozwala odpowiedź Google w jego rejestrze zgłoszeń. Twój pierwszy oficer działa na innej subskrypcji.</string>
     <string name="accountsAntigravityWarningFaq">FAQ Google mówi to samo co jego warunki.</string>
     <string name="accountsAntigravityWarningRuns">Członkowie załogi działają na modelach, które oferuje twój plan, w tym na modelach Claude, przez Antigravity na %1$s i twoje własne logowanie Google.</string>

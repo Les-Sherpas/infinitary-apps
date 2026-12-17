@@ -41,7 +41,7 @@
     <string name="accountsAntigravityTurnLimit">Antigravity a arrêté le tour à sa propre limite (%1$s).</string>
     <string name="accountsAntigravityTurnLimitUnknown">aucune raison donnée</string>
     <string name="accountsAntigravityWarningAllowed">Les conditions de Google autorisent d’autres apps à exécuter Antigravity sans le modifier, par exemple comme sous-agent, et c’est ainsi qu’Infinitary l’utilise.</string>
-    <string name="accountsAntigravityWarningClaude">Lorsque votre forfait propose Claude, Claude Opus démarre comme modèle pour les tâches difficiles et Claude Sonnet pour les tâches normales, donc les équipiers consomment le quota Claude de votre forfait dès la connexion, jusqu’à ce que vous changiez leurs niveaux dans Réglages.</string>
+    <string name="accountsAntigravityWarningClaude">Les modèles Claude de votre forfait démarrent dans Inutilisés, donc les équipiers ne consomment le quota Claude de votre forfait qu’après que vous en placez un à un niveau dans Réglages.</string>
     <string name="accountsAntigravityWarningCrewOnly">Seuls les équipiers tournent sur Antigravity, chacun avec une tâche entière, comme le permet la réponse de Google dans son suivi des tickets. Votre second tourne sur un autre abonnement.</string>
     <string name="accountsAntigravityWarningFaq">La FAQ de Google dit la même chose que ses conditions.</string>
     <string name="accountsAntigravityWarningRuns">Les équipiers utilisent les modèles que propose votre forfait, modèles Claude compris, via Antigravity sur %1$s et votre propre connexion Google.</string>

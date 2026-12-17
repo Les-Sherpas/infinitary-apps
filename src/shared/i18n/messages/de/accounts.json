@@ -38,7 +38,7 @@
   "accountsAntigravityTurnLimit": "Antigravity hat den Durchgang an seiner eigenen Grenze beendet ({reason}).",
   "accountsAntigravityTurnLimitUnknown": "ohne Angabe eines Grundes",
   "accountsAntigravityWarningAllowed": "Googles Bedingungen erlauben anderen Apps, Antigravity unverändert auszuführen, etwa als Subagent – so nutzt Infinitary es.",
-  "accountsAntigravityWarningClaude": "Wenn dein Tarif Claude enthält, startet Claude Opus als Modell für schwierige Aufgaben und Claude Sonnet für normale Aufgaben, deshalb verbrauchen Crewmitglieder ab der Anmeldung das Claude-Kontingent deines Tarifs, bis du ihre Stufen in den Einstellungen änderst.",
+  "accountsAntigravityWarningClaude": "Die Claude-Modelle deines Tarifs starten unter „Nicht in Gebrauch“, deshalb verbrauchen Crewmitglieder das Claude-Kontingent deines Tarifs erst, wenn du eines in den Einstellungen einer Stufe zuordnest.",
   "accountsAntigravityWarningCrewOnly": "Auf Antigravity laufen nur Crewmitglieder, jedes mit einer ganzen Aufgabe, wie es Googles Antwort in seinem Issue-Tracker erlaubt. Dein erster Offizier läuft auf einem anderen Abo.",
   "accountsAntigravityWarningFaq": "Googles FAQ sagt dasselbe wie seine Bedingungen.",
   "accountsAntigravityWarningRuns": "Crewmitglieder arbeiten mit den Modellen, die dein Tarif anbietet, Claude-Modelle eingeschlossen, über Antigravity auf {here} und deine eigene Google-Anmeldung.",

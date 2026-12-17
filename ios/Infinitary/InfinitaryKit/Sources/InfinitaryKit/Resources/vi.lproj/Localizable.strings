@@ -38,7 +38,7 @@
 "accountsAntigravityTurnLimit" = "Antigravity đã dừng lượt chạy theo giới hạn riêng của nó (%1$@).";
 "accountsAntigravityTurnLimitUnknown" = "không có lý do cụ thể";
 "accountsAntigravityWarningAllowed" = "Điều khoản của Google cho phép các ứng dụng khác chạy nguyên bản Antigravity, ví dụ như làm tác nhân phụ, đó là cách Infinitary sử dụng nó.";
-"accountsAntigravityWarningClaude" = "Khi gói của bạn có Claude, Claude Opus bắt đầu là mô hình cho tác vụ khó và Claude Sonnet cho tác vụ thường, nên các thủy thủ dùng hạn mức Claude trong gói của bạn ngay từ khi đăng nhập cho đến khi bạn đổi mức của chúng trong Cài đặt.";
+"accountsAntigravityWarningClaude" = "Các mô hình Claude trong gói của bạn bắt đầu ở Không dùng, nên các thủy thủ chỉ dùng hạn mức Claude trong gói của bạn sau khi bạn xếp một mô hình vào một mức trong Cài đặt.";
 "accountsAntigravityWarningCrewOnly" = "Chỉ các thủy thủ chạy trên Antigravity, mỗi người nhận trọn một nhiệm vụ, đúng như câu trả lời của Google trên trình theo dõi vấn đề của họ cho phép. Thuyền phó của bạn chạy trên một gói đăng ký khác.";
 "accountsAntigravityWarningFaq" = "Câu hỏi thường gặp của Google cũng nêu giống như điều khoản.";
 "accountsAntigravityWarningRuns" = "Các thủy thủ chạy trên các mô hình mà gói của bạn cung cấp, gồm cả các mô hình Claude, thông qua Antigravity trên %1$@ và tài khoản đăng nhập Google của chính bạn.";

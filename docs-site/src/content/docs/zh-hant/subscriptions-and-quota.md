@@ -9,7 +9,7 @@ source:
   "#more-than-one-claude-subscription":
     "038426480d37ea99"
   "#your-google-ai-plan-through-antigravity":
-    "8123fd7738f6ec2e"
+    "26a6912e8ab3262d"
   "#read-your-plans-allowance":
     "1ec09ec4907e7315"
   "#claude-code-access-through-a-hub":
@@ -137,8 +137,7 @@ Infinitary 在每台電腦上使用 Antigravity CLI 已登入的 Google 帳號�
 如果你在一台電腦上連接過多個 Antigravity 帳號，Infinitary 會保留目前使用的那個，移除其他帳號，刪除它先前儲存的 Antigravity 登入，並用一張卡片告訴你。
 Infinitary 會在你登入後、啟動時、每隔幾小時以及你在設定中開啟 **智慧** 時詢問 Antigravity 你的方案提供哪些模型，不傳送任何訊息，因此 Google 新增到你方案中的模型會自動出現。
 Antigravity 的 Orchestrator 模型不包含在內，因為它們的規劃模型、執行模型和推理強度由 Antigravity 自己的設定選擇，Infinitary 既不能選擇，也無法顯示。
-如果你的方案提供 Claude，Claude Opus 一開始在 **困難**，Claude Sonnet 在 **普通**，因此從你登入那一刻起，在你自己放置模型之前，你的船員就會花用方案裡的 Claude 額度。
-如果不想讓船員使用 Claude，請在 **模型** 中把這些列移到 **未使用**。
+你的方案提供的 Claude 模型一開始在 **模型** 的 **未使用** 中，因此只有在你自己把其中一個放到某個等級後，船員才會花用方案裡的 Claude 額度。
 它的額度在你的船員使用它時每五分鐘讀取一次，你開啟 **智慧** 或按 **重新整理** 時也會讀取。
 Google 為每組模型分別設定每週額度，因此該列會為 Gemini 模型顯示一個量表，為 Claude 和 GPT 模型顯示另一個。
 當一組額度用完時，只有使用該組模型的船員會暫停，直到它重設，另一組則繼續工作。

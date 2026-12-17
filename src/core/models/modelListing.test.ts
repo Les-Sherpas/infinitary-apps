@@ -190,9 +190,10 @@ describe("what a live check fails on", () => {
 
   // The models Infinitary serves from a Google AI plan's Antigravity offer
   // (INF-8670, with Orchestrators hidden per INF-9508); the three Gemini 4
-  // starters follow the captain's words on INF-9032, and the two Claude
-  // starters the captain's pick on #982: Opus 5.5 in Hard, Sonnet 5.5 in Normal.
-  it("passes Antigravity's offer with its Gemini 4 and Claude starters", () => {
+  // starters follow the captain's words on INF-9032, and the Claude models
+  // list in no level (captain, #982: "default assignments from antigravity
+  // should be just the gemini models").
+  it("passes Antigravity's offer with its Gemini 4 starters and lists its Claude rows", () => {
     const served = [
       "gemini-4-neon",
       "gemini-4-carbon",

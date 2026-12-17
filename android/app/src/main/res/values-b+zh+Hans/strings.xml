@@ -41,7 +41,7 @@
     <string name="accountsAntigravityTurnLimit">Antigravity 在自身限制处停止了本轮（%1$s）。</string>
     <string name="accountsAntigravityTurnLimitUnknown">未给出原因</string>
     <string name="accountsAntigravityWarningAllowed">Google 的条款允许其他应用原样运行 Antigravity，例如作为子代理，Infinitary 就是这样使用它的。</string>
-    <string name="accountsAntigravityWarningClaude">当你的套餐提供 Claude 时，Claude Opus 一开始是困难任务的模型，Claude Sonnet 是普通任务的模型，所以从登录起船员就会消耗你套餐中的 Claude 额度，直到你在设置中更改它们的级别。</string>
+    <string name="accountsAntigravityWarningClaude">你的套餐提供的 Claude 模型一开始在“未使用”中，所以只有在你于设置中把其中一个放到某个级别后，船员才会消耗你套餐中的 Claude 额度。</string>
     <string name="accountsAntigravityWarningCrewOnly">Antigravity 上只运行船员，每位船员接手一整项任务，这是 Google 在其问题跟踪器中的回复所允许的。你的大副在另一个订阅上运行。</string>
     <string name="accountsAntigravityWarningFaq">Google 的常见问题与其条款说法一致。</string>
     <string name="accountsAntigravityWarningRuns">船员通过 %1$s 上的 Antigravity 和你自己的 Google 登录，使用你套餐提供的模型，包括 Claude 模型。</string>

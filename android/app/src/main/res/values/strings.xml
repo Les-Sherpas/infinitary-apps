@@ -41,7 +41,7 @@
     <string name="accountsAntigravityTurnLimit">Antigravity stopped the turn at its own limit (%1$s).</string>
     <string name="accountsAntigravityTurnLimitUnknown">no reason given</string>
     <string name="accountsAntigravityWarningAllowed">Google\'s terms allow other apps to run Antigravity unchanged, for example as a subagent, which is how Infinitary uses it.</string>
-    <string name="accountsAntigravityWarningClaude">When your plan offers Claude, Claude Opus starts as a model for hard tasks and Claude Sonnet for normal tasks, so crewmates spend your plan\'s Claude allowance from sign-in until you change their levels in Settings.</string>
+    <string name="accountsAntigravityWarningClaude">Claude models your plan offers start in Not in use, so crewmates spend your plan\'s Claude allowance only after you place one in a level in Settings.</string>
     <string name="accountsAntigravityWarningCrewOnly">Only crewmates run on Antigravity, each handed a whole task, as Google\'s reply on its issue tracker allows. Your first mate runs on another subscription.</string>
     <string name="accountsAntigravityWarningFaq">Google\'s FAQ says the same as its terms.</string>
     <string name="accountsAntigravityWarningRuns">Crewmates run on the models your plan offers, Claude models included, through Antigravity on %1$s and your own Google sign-in.</string>
