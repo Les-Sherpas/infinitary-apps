@@ -289,7 +289,7 @@ When nothing placed is available, the line says which fallback automatic routing
 The `models.offered` read (`app_state`, `src/core/pi/appReads.ts`) lists those models over `ModelSlots.view()`: key, name, provider, and computer when not this one, narrowed by an optional text to the rows holding each of its words, a hundred rows at most.
 A provider can offer hundreds of models by name, so the list carries the count and the read carries the rows.
 
-Turning the captain's everyday name ("Neon") into a key is the first mate's judgment, never the host's: `override_model_id`'s rule says to pass a key from the list or the read, to read the off models when no placed model fits, and to ask on a card when two names fit equally.
+Turning the captain's everyday name ("Neon") into a key is the first mate's judgment, never the host's: the rule for `override_model_id`, in the first mate's task-settings guide, says to pass a key from the list or the read, to read the off models when no placed model fits, and to ask on a card when two names fit equally.
 The router still matches a named model only by its exact id or key, and a named model never falls back.
 When a task waits for a named model that no computer serves, the `named-model-wait` wake tells the first mate to set the key and start the task without asking when the waiting name is an everyday name that fits one placed model in the model list better than any other, or, when no placed model fits, one off model in the read better than any other, so a placed model wins as it does for `override_model_id`.
 Otherwise, as when the waiting name is itself a model's key, two models fit it equally or none does, the wake asks the captain, as the rule for `override_model_id` does.

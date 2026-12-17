@@ -417,7 +417,7 @@ const LEDGER: { rule: string; home: Home; says: string }[] = [
   },
   {
     rule: "a model named for a task, filed or started, keeps that task (INF-849)",
-    home: { tool: "update_task" },
+    home: { guide: "task-settings" },
     says: "When the user names a model, pass override_model_id (start_now starts it): it keeps its key and links; never drop it to spawn a replacement.",
   },
   {
