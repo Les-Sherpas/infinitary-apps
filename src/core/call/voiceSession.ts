@@ -429,6 +429,9 @@ export async function openGeminiVoice(input: {
             ],
             inputAudioTranscription: {},
             outputAudioTranscription: {},
+            // Google ends an audio session without compression at 15 minutes;
+            // with it, the oldest turns drop out as the context fills and the session runs on.
+            contextWindowCompression: { slidingWindow: {} },
           },
         }),
       ),
