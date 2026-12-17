@@ -154,10 +154,10 @@ class PhoneHomeUpdateTest {
 
     /** Update, Update later and Check for updates, with no arguments, are the changes a reading-only phone sends beside plain words. */
     @Test fun sendsTheUpdateAsksWhileReading() {
-        assertTrue(PhoneSession.homeUpdateAsk(PhoneRequest.`homeUpdateInstall`.raw, emptyList()))
-        assertTrue(PhoneSession.homeUpdateAsk(PhoneRequest.`homeUpdateLater`.raw, emptyList()))
-        assertTrue(PhoneSession.homeUpdateAsk(PhoneRequest.`homeUpdateCheck`.raw, emptyList()))
-        assertFalse(PhoneSession.homeUpdateAsk(PhoneRequest.`homeUpdateInstall`.raw, listOf(kotlinx.serialization.json.JsonPrimitive("0.7.2-alpha.590"))))
-        assertFalse(PhoneSession.homeUpdateAsk(PhoneRequest.`homeUpdate`.raw, emptyList()))
+        assertTrue(PhoneSessionHomeUpdate.ask(PhoneRequest.`homeUpdateInstall`.raw, emptyList()))
+        assertTrue(PhoneSessionHomeUpdate.ask(PhoneRequest.`homeUpdateLater`.raw, emptyList()))
+        assertTrue(PhoneSessionHomeUpdate.ask(PhoneRequest.`homeUpdateCheck`.raw, emptyList()))
+        assertFalse(PhoneSessionHomeUpdate.ask(PhoneRequest.`homeUpdateInstall`.raw, listOf(kotlinx.serialization.json.JsonPrimitive("0.7.2-alpha.590"))))
+        assertFalse(PhoneSessionHomeUpdate.ask(PhoneRequest.`homeUpdate`.raw, emptyList()))
     }
 }

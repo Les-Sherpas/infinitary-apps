@@ -128,4 +128,13 @@ internal class PhoneSessionHomeUpdate(
         _homeUpdate.value = PhoneHomeUpdate.read(ask(PhoneRequest.`homeUpdateLater`))
         refreshHomeUpdateLine()
     }
+
+    companion object {
+        /**
+         * Update, Update later and Check for updates of the computer's own update, with no arguments: the other changes a
+         * reading-only phone sends, the shape the computer's `READ_ONLY_ASKS` lets through (src/shared/contractFeatures.ts).
+         */
+        fun ask(channel: String, args: List<JsonElement>): Boolean =
+            args.isEmpty() && channel in listOf(PhoneRequest.`homeUpdateInstall`.raw, PhoneRequest.`homeUpdateLater`.raw, PhoneRequest.`homeUpdateCheck`.raw)
+    }
 }

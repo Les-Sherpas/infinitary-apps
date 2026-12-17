@@ -308,7 +308,6 @@ class PhoneSession(
      */
     val homeUpdates: Boolean get() = update.homeUpdates
     val homeUpdate: StateFlow<PhoneHomeUpdate?> = update.homeUpdate
-    /** The computer answers Check for updates (`home-update-check`); see [PhoneSessionHomeUpdate.homeUpdateChecks]. */
     val homeUpdateChecks: Boolean get() = update.homeUpdateChecks
     val homeUpdateChecking: StateFlow<Boolean> = update.homeUpdateChecking
     val homeUpdateCheckFailed: StateFlow<Boolean> = update.homeUpdateCheckFailed
@@ -1633,7 +1632,7 @@ class PhoneSession(
     private suspend fun invoke(channel: String, changes: Boolean, args: List<JsonElement>, waits: Boolean = true): JsonElement {
         val socket = socket
         if (contact != PhoneReach.InReach || socket == null || removed) throw PhoneError.Unavailable
-        if (changes && !(messagesWhileReading && plainWords(channel, args)) && !(homeUpdates && homeUpdateAsk(channel, args))) {
+        if (changes && !(messagesWhileReading && plainWords(channel, args)) && !(homeUpdates && PhoneSessionHomeUpdate.ask(channel, args))) {
             changeRefusal?.let { throw PhoneError.Refused(it) }
         }
         nextId += 1
@@ -1791,14 +1790,6 @@ class PhoneSession(
             // A phone that lists it is asked to dial a move's addresses before the move.
             PhoneContract.homeMoveReachPhone,
         )
-
-        /**
-         * Update, Update later and Check for updates of the computer's own update, with no arguments: the other changes a reading-only phone
-         * sends, the shape the computer's `READ_ONLY_ASKS` lets through (src/shared/contractFeatures.ts).
-         */
-        internal fun homeUpdateAsk(channel: String, args: List<JsonElement>): Boolean =
-            args.isEmpty() && (channel == PhoneRequest.`homeUpdateInstall`.raw || channel == PhoneRequest.`homeUpdateLater`.raw ||
-                channel == PhoneRequest.`homeUpdateCheck`.raw)
 
         /** Plain words to the first mate, the one change a computer that hears them takes from a phone reading only. */
         internal fun plainWords(channel: String, args: List<JsonElement>): Boolean {
