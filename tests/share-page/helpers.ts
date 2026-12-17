@@ -25,6 +25,21 @@ export type Shared = { id: string; key: string; owner: string; url: string };
 /** An app's install fingerprint: 32 random bytes, so each test's links count apart. */
 const fingerprint = base64url(newShareKey());
 
+/**
+ * Who shares a link. The service itself allows a new install three open links and a network five new installs a day
+ * (docs/share-service.md there, "Limits"), far fewer than the suite shares, so against it each link comes from a
+ * new install on its own network in 198.18.0.0/15, the range kept for tests, which `wrangler dev` reads from
+ * `CF-Connecting-IP` as it does for `pause`.
+ */
+function sharer(): Record<string, string> {
+  if (!process.env.SHARE_SERVICE) return { "Share-Fingerprint": fingerprint };
+  const [a = 0, b = 0, c = 0] = newShareKey();
+  return {
+    "Share-Fingerprint": base64url(newShareKey()),
+    "CF-Connecting-IP": `198.${18 + (a & 1)}.${b}.${c}`,
+  };
+}
+
 /** Shares a card as the app does: sealed with a new link key, sent to the service, opened at `/c/<id>#<key>`. */
 export async function share(card: SharedCard): Promise<Shared> {
   const linkKey = newShareKey();
@@ -32,7 +47,7 @@ export async function share(card: SharedCard): Promise<Shared> {
   const sealed = await seal(keys.card, new TextEncoder().encode(JSON.stringify(card)));
   const answer = await fetch(`${SHARE_TEST.page}/v1/links`, {
     method: "POST",
-    headers: { "Content-Type": "application/octet-stream", "Share-Fingerprint": fingerprint },
+    headers: { "Content-Type": "application/octet-stream", ...sharer() },
     body: sealed,
   });
   expect(answer.status, await answer.clone().text()).toBe(201);
