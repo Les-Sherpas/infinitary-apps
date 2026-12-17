@@ -108,7 +108,7 @@ export const HOLDS = {
     level: "soft",
     restsOn: "consent",
     name: "the review-only merge hold",
-    way: "the captain clicks Merge on this pull request’s current merge card; neither words nor an override pass it",
+    way: "the captain chooses Send for review only if this pull request is still a draft, then clicks Merge on its current merge card; neither words nor an override pass it",
   },
   "host-rules": {
     level: "fixed",

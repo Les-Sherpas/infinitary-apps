@@ -80,15 +80,20 @@ describe("separate merge consent after a review-only handoff", () => {
     expect(words).toContain("The captain requested review only, not a merge.");
     expect(words).toContain("Merging needs a separate decision.");
   });
-  it.each(["firstmate", "app"] as const)(
-    "holds a merge by %s and explains it in English",
-    async (actor) => {
-      const { w, record } = handoff();
+  it.each([
+    ["firstmate", true],
+    ["firstmate", false],
+    ["app", true],
+    ["app", false],
+  ] as const)(
+    "explains the separate clicks in English for %s (still a draft: %s)",
+    async (actor, draft) => {
+      const { w, record } = handoff({ draft });
       await loadLanguage("fr");
       const refusal = inLanguage("fr", () => w.settle.mergeRefusal(record, "merge-pr", actor));
       expect(refusal?.text).toBe(
         "Sending a draft for review grants no merge approval. Its merge needs a separate decision. " +
-          "Soft hold draft-review-only: it passes when the captain clicks Merge on this pull request’s current merge card; neither words nor an override pass it.",
+          "Soft hold draft-review-only: it passes when the captain chooses Send for review only if this pull request is still a draft, then clicks Merge on its current merge card; neither words nor an override pass it.",
       );
     },
   );
