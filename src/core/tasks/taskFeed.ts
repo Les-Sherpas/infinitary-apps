@@ -4,9 +4,9 @@ import { englishOf, type Said, said, saidLine, saidPart, saidSchema } from "@sha
 import { slotSchema } from "@shared/modelSlots";
 import {
   crewProblemSaid,
-  failedTaskProblemSaid,
   retriedProblemLine,
   typedFailureOf,
+  unretriedProblemSaid,
 } from "@shared/plainProblem";
 import { droppedSaid } from "../orchestrator/settleWords";
 import type { ActivityStore } from "../storage/activityStore";
@@ -124,11 +124,15 @@ export function taskFeedLine(record: FeedSubject, event: TaskEvent): FeedLine | 
       const fatal = data.fatal !== false;
       const error = text(data.error) ?? event.text;
       const typed = typedFailureOf(data);
-      const problem = fatal
-        ? failedTaskProblemSaid(error, typed, Boolean(record.assignee))
-        : crewProblemSaid(error, typed);
-      const words = typeof problem === "string" ? problem : englishOf(problem);
       const retry = retryOf(data.retry);
+      // Only the honest retry tries again, and its line says so; any other
+      // failure, fatal or not, in words no rule names says who hears it.
+      // Only a crewmate's turn or merge leaves its task alive after a failure,
+      // and a later return to the queue clears the assignee, never who heard it.
+      const problem = retry
+        ? crewProblemSaid(error, typed)
+        : unretriedProblemSaid(error, typed, !fatal || Boolean(record.assignee));
+      const words = typeof problem === "string" ? problem : englishOf(problem);
       // A custom connection's refused request keeps the server's own reason
       // beside its words (docs/custom-api.md, "P1: guarded transport"): the
       // line closes with it, so a person reads what the server objected to.

@@ -105,6 +105,12 @@ export type TypedFailure = {
   refused?: { category?: string };
   /** A Claude Code policy left the client in neither permission bypass nor auto mode (docs/claude-client.md, "A policy that turns bypass off"). */
   bypassWithheld?: true;
+  /**
+   * The turn failed on the model's context limit (`turn_failed`'s
+   * `contextOverflow`): its crewmate goes on in a new conversation, whatever
+   * words the provider used.
+   */
+  contextOverflow?: true;
 };
 
 const PROVIDER_REFUSED_LINE = "the provider refused the crewmate's request";
@@ -410,6 +416,9 @@ export function crewProblemSaid(
   error: string | undefined,
   typed?: TypedFailure,
 ): string | SaidPart {
+  // Many providers word the limit in ways no rule below names (Pi's
+  // `isContextOverflow` reads dozens), and a 400 beside them would read as a refusal.
+  if (typed?.contextOverflow) return CREW_CONVERSATION_FULL_LINE;
   if (typed?.refused && !typed.cutOff && !typed.bypassWithheld) return PROVIDER_REFUSED_LINE;
   const line = plainProblemSaid(error, typed);
   if (line === CONVERSATION_FULL_LINE) return CREW_CONVERSATION_FULL_LINE;
@@ -422,13 +431,15 @@ export function crewProblemSaid(
 }
 
 /**
- * The line of a failure that closed its task, which leaves nothing to try
- * again: a shape no rule names says so without asking for another try. A
- * crewmate's close tells the first mate (`CrewSessions.finish`); a program
- * has no crewmate, and its end goes to the task waiting on it or to the
- * first mate (`ProgramRunner`), so its line names neither.
+ * The line of a failure the app does not try again on its own, which leaves
+ * nobody anything to try again: a shape no rule names says who hears it
+ * instead. A crewmate's task that closed, or that lives on after a turn the
+ * honest retry did not take, tells the first mate (`CrewSessions.finish`,
+ * `CrewTurns.turnComplete`); a program has no crewmate, and its end goes to
+ * the task waiting on it or to the first mate (`ProgramRunner`), so its
+ * line names neither.
  */
-export function failedTaskProblemSaid(
+export function unretriedProblemSaid(
   error: string | undefined,
   typed: TypedFailure | undefined,
   crewmate: boolean,
@@ -503,6 +514,11 @@ export function typedFailureOf(
   data: Record<string, unknown> | null | undefined,
 ): TypedFailure | undefined {
   if (data?.failureSignals !== "typed") return undefined;
+  const typed = typedClassOf(data);
+  return data.contextOverflow === true ? { ...typed, contextOverflow: true } : typed;
+}
+
+function typedClassOf(data: Record<string, unknown>): TypedFailure {
   if (data.bypassWithheld === true) return { bypassWithheld: true };
   const refused = refusedOf(data.refused);
   const cutOff = data.cutOff;
