@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "wording-change-keeps-source-spaces",
+      "reason": "Repo rule tooling: the script that shows this repository's reworded rules on its own plan and merge cards now keeps each side's exact words, spaces and line breaks; nothing in the app changes."
+    }
+  ]
+}

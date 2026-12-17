@@ -5,8 +5,11 @@ export type Passage = { path: string; oldStart: number; newStart: number; before
 export const TITLE: string;
 /** The story's own bound on a section's pull request lines. */
 export const TEXT_LINES_MAX: number;
-/** The reworded passages in `git diff --word-diff=porcelain` output. */
-export function parsePorcelain(diff: string): Passage[];
+/**
+ * The reworded passages in `git diff --word-diff=porcelain` output, each
+ * side's lines read exactly from `plain`, the same diff without --word-diff.
+ */
+export function parsePorcelain(diff: string, plain: string): Passage[];
 /** The passages between two versions of the named paths; with no base, HEAD against the working copy. */
 export function wordingChange(options: { cwd: string; base?: string; head?: string; paths: readonly string[] }): Passage[];
 /** The card's section body: Before and After columns, one row per passage. */

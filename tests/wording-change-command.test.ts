@@ -66,4 +66,48 @@ describe("the command", () => {
     expect(merge.text).toEqual(plan.text);
     expect(readFileSync(mergeBody, "utf8")).toBe(readFileSync(planBody, "utf8"));
   });
+
+  it("shows each side's own words and spaces where a word is dropped or a line is broken in several", () => {
+    home = mkdtempSync(join(tmpdir(), "wording-change-"));
+    const repo = join(home, "repo");
+    git(home, "init", "-q", repo);
+    const dropped =
+      "Name a temporary branch tmp/ plus a few hyphenated lowercase words by default.";
+    const sentence = "One sentence that the new version breaks across several lines, with care.";
+    writeFileSync(join(repo, "AGENTS.md"), `# Rules\n\n${dropped}\n\n${sentence}\n`);
+    git(repo, "add", ".");
+    git(repo, "commit", "-qm", "old");
+    const base = git(repo, "rev-parse", "HEAD");
+    const broken = [
+      "One sentence that the new version",
+      "breaks  across several",
+      "lines, with more care.",
+    ];
+    writeFileSync(
+      join(repo, "AGENTS.md"),
+      `# Rules\n\nName a temporary branch tmp/ plus a few lowercase words by default.\n\n${broken.join("\n")}\n`,
+    );
+    git(repo, "commit", "-qam", "new");
+
+    const body = join(home, "merge.html");
+    const merge = JSON.parse(
+      execFileSync(process.execPath, [script, "--base", base, "--out", body, "--", "AGENTS.md"], {
+        cwd: repo,
+        encoding: "utf8",
+      }),
+    );
+    expect(merge.text).toEqual([
+      "```diff",
+      "@@ AGENTS.md line 3 @@",
+      `-${dropped}`,
+      "+Name a temporary branch tmp/ plus a few lowercase words by default.",
+      "@@ AGENTS.md line 5 @@",
+      `-${sentence}`,
+      ...broken.map((line) => `+${line}`),
+      "```",
+    ]);
+    const card = readFileSync(body, "utf8");
+    expect(card).toMatch(/a few <del style="[^"]*">hyphenated<\/del> lowercase/);
+    expect(card).toContain(`>${sentence}</p>`);
+  });
 });

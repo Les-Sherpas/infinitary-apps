@@ -12,9 +12,9 @@
  * prints the story section, `{title, place, body, text}`, as JSON: place
  * before-after, body the written file, text the pull request's lines.
  *
- * The marks come from `git diff --word-diff=porcelain`, never from the
- * author: removed words are struck through on --danger-dim and added words
- * sit on --ok-dim.
+ * The marks come from `git diff --word-diff=porcelain` and each side's
+ * wording from the same diff's lines, never from the author: removed words
+ * are struck through on --danger-dim and added words sit on --ok-dim.
  */
 
 import { execFileSync } from "node:child_process";
@@ -28,58 +28,114 @@ export const TITLE = "Old and new wording";
 export const TEXT_LINES_MAX = 20;
 
 /**
- * The reworded passages in git's porcelain word diff: one per hunk, each side
- * a list of lines, each line a list of `{text, changed}` runs.
+ * The hunks of a unified diff: each one's path, the numbers in its header and
+ * its lines as git printed them, prefix included.
  */
-export function parsePorcelain(diff) {
-  // Git leaves the space on both sides of words only one side has, so the
-  // other side would read two spaces where its words close up.
-  const after = (runs, text) =>
-    runs.length > 0 && /\s$/.test(runs[runs.length - 1].text) ? text.replace(/^\s+/, "") : text;
-  const passages = [];
+function hunksOf(diff) {
+  const hunks = [];
   let path;
-  let passage;
-  let oldRuns = [];
-  let newRuns = [];
-  // A side holds the line only when it has a word on it: porcelain prints the
-  // `~` line end for a line only one side has, and leaves the whitespace
-  // between words in context runs both sides share.
-  const endLine = () => {
-    if (oldRuns.some((run) => run.text.trim() !== "")) passage.before.push(oldRuns);
-    if (newRuns.some((run) => run.text.trim() !== "")) passage.after.push(newRuns);
-    oldRuns = [];
-    newRuns = [];
-  };
+  let hunk;
   for (const line of diff.split("\n")) {
     if (line.startsWith("diff --git ")) {
       path = undefined;
-      passage = undefined;
-    } else if (!passage && line.startsWith("--- a/")) {
+      hunk = undefined;
+    } else if (!hunk && line.startsWith("--- a/")) {
       path = line.slice(6);
-    } else if (!passage && line.startsWith("+++ b/")) {
+    } else if (!hunk && line.startsWith("+++ b/")) {
       path = line.slice(6);
     } else if (line.startsWith("@@ ")) {
       const header = /^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@/.exec(line);
       if (!header || path === undefined) throw new Error(`unreadable hunk: ${line}`);
-      passage = {
-        path,
-        oldStart: Number(header[1]),
-        newStart: Number(header[3]),
-        before: [],
-        after: [],
-      };
-      passages.push(passage);
-    } else if (passage && line === "~") {
-      endLine();
-    } else if (passage && line.length > 0) {
-      const text = line.slice(1);
-      if (line[0] === " ") {
-        oldRuns.push({ text: after(oldRuns, text), changed: false });
-        newRuns.push({ text: after(newRuns, text), changed: false });
-      } else if (line[0] === "-") oldRuns.push({ text, changed: true });
-      else if (line[0] === "+") newRuns.push({ text, changed: true });
+      hunk = { path, header: header[0], oldStart: Number(header[1]), newStart: Number(header[3]), lines: [] };
+      hunks.push(hunk);
+    } else if (hunk && line.length > 0) {
+      hunk.lines.push(line);
     }
   }
+  return hunks;
+}
+
+const space = (char) => /\s/.test(char);
+
+/**
+ * One side's lines, exactly as its file holds them, split into runs: the
+ * words of `pieces` marked changed (`sign` lines of the word diff) sit in
+ * changed runs, and a space is changed only between two words of one changed
+ * piece, so the space beside a mark stays outside it.
+ */
+function markLines(lines, pieces, sign, where) {
+  const owner = lines.map((line) => new Array(line.length));
+  let row = 0;
+  let column = 0;
+  const nextWordChar = () => {
+    while (row < lines.length && (column >= lines[row].length || space(lines[row][column]))) {
+      if (column >= lines[row].length) {
+        row += 1;
+        column = 0;
+      } else column += 1;
+    }
+  };
+  pieces.forEach((piece, index) => {
+    for (let at = 1; at < piece.length; at += 1) {
+      if (space(piece[at])) continue;
+      nextWordChar();
+      if (row >= lines.length || lines[row][column] !== piece[at]) {
+        throw new Error(`the word diff of ${where} does not match its lines`);
+      }
+      owner[row][column] = { index, changed: piece[0] === sign };
+      column += 1;
+    }
+  });
+  nextWordChar();
+  if (row < lines.length) throw new Error(`the word diff of ${where} does not match its lines`);
+  return lines
+    .map((line, row) => {
+      const runs = [];
+      for (let at = 0; at < line.length; at += 1) {
+        let changed = owner[row][at]?.changed ?? false;
+        if (!owner[row][at]) {
+          const before = owner[row].findLast((each, index) => each && index < at);
+          const after = owner[row].find((each, index) => each && index > at);
+          changed = Boolean(before?.changed && after && before.index === after.index);
+        }
+        const last = runs[runs.length - 1];
+        if (last && last.changed === changed) last.text += line[at];
+        else runs.push({ text: line[at], changed });
+      }
+      return runs;
+    })
+    // A blank line holds no wording to compare.
+    .filter((runs) => runs.some((run) => run.text.trim() !== ""));
+}
+
+/**
+ * The reworded passages: one per hunk, each side a list of lines, each line a
+ * list of `{text, changed}` runs. `diff` is git's porcelain word diff, which
+ * says which words changed, and `plain` the same diff without --word-diff,
+ * which gives each side's lines exactly. Porcelain alone cannot: between
+ * shared words it prints only the new side's spaces and line breaks, so a
+ * word run only the old side has loses the space before it, and an old line
+ * the new side breaks in several would be split in its places.
+ */
+export function parsePorcelain(diff, plain) {
+  const words = hunksOf(diff);
+  const exact = hunksOf(plain);
+  if (words.length !== exact.length) throw new Error("the word diff and the line diff hold different hunks");
+  const passages = words.map((hunk, index) => {
+    const lines = exact[index];
+    if (lines.path !== hunk.path || lines.header !== hunk.header) {
+      throw new Error(`the line diff has ${lines.path} ${lines.header} where the word diff has ${hunk.path} ${hunk.header}`);
+    }
+    const side = (sign) => lines.lines.filter((line) => line[0] === sign).map((line) => line.slice(1));
+    const where = `${hunk.path} ${hunk.header}`;
+    return {
+      path: hunk.path,
+      oldStart: hunk.oldStart,
+      newStart: hunk.newStart,
+      before: markLines(side("-"), hunk.lines.filter((line) => line[0] === " " || line[0] === "-"), "-", where),
+      after: markLines(side("+"), hunk.lines.filter((line) => line[0] === " " || line[0] === "+"), "+", where),
+    };
+  });
   return passages.filter((each) => each.before.length > 0 || each.after.length > 0);
 }
 
@@ -87,24 +143,29 @@ export function parsePorcelain(diff) {
 export function wordingChange({ cwd, base, head = "HEAD", paths }) {
   if (paths.length === 0) throw new Error("name the rule files to compare after --");
   const versions = base ? [base, head] : ["HEAD"];
-  const diff = execFileSync(
-    "git",
-    [
-      "-c",
-      "core.quotepath=false",
-      "diff",
-      "--no-color",
-      "--no-ext-diff",
-      "--no-renames",
-      "--unified=0",
-      "--word-diff=porcelain",
-      ...versions,
-      "--",
-      ...paths,
-    ],
-    { cwd, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 },
-  );
-  return parsePorcelain(diff);
+  const diff = (...options) =>
+    execFileSync(
+      "git",
+      [
+        "-c",
+        "core.quotepath=false",
+        "diff",
+        "--no-color",
+        "--no-ext-diff",
+        "--no-renames",
+        "--unified=0",
+        ...options,
+        ...versions,
+        "--",
+        ...paths,
+      ],
+      { cwd, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 },
+    );
+  // Words are runs of non-space, as git splits them by default. Naming the
+  // regex keeps a diff.wordRegex setting or a diff driver's own from counting
+  // other characters as the space between words, which the lines would then
+  // not match.
+  return parsePorcelain(diff("--word-diff=porcelain", "--word-diff-regex=[^[:space:]]+"), diff());
 }
 
 const escape = (text) =>
