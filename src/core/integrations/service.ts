@@ -249,13 +249,14 @@ export class IntegrationsService {
   rosterLine(): string | undefined {
     const rows = this.rows();
     if (rows.length === 0) return undefined;
+    const views = rows.map((row) => this.viewOf(row));
     const line = rows
-      .map((row) => {
-        const view = this.viewOf(row);
+      .map((row, index) => {
+        const view = views[index] as IntegrationView;
         const facts = [
           view.account ? `signed in as ${view.account}` : undefined,
           row.shared ? `connection ${row.ref}` : undefined,
-          view.useOn || view.useOnUnread ? USE_ON_ROSTER_WORDS : undefined,
+          view.useOn || view.useOnUnread ? "limited by Use on" : undefined,
           view.paused ? "paused" : undefined,
           heldFacts(view).heldWhy,
           view.renamed ? integrationRenameWords(view.renamed) : undefined,
@@ -264,7 +265,11 @@ export class IntegrationsService {
         return facts.length > 0 ? `${view.name} (${facts.join(", ")})` : view.name;
       })
       .join("; ");
-    return rows.some((row) => row.shared) ? `${line}. ${SEVERAL_WORDS}` : line;
+    const notes = [
+      rows.some((row) => row.shared) ? SEVERAL_WORDS : undefined,
+      views.some((view) => view.useOn || view.useOnUnread) ? USE_ON_ROSTER_WORDS : undefined,
+    ].filter(Boolean);
+    return notes.length > 0 ? `${line}. ${notes.join(" ")}` : line;
   }
 
   /**
@@ -572,7 +577,9 @@ export class IntegrationsService {
   > {
     const rows = this.rows();
     let row =
-      caller.kind === "panel" ? this.grants.find(caller.panel, name, rows) : this.find(name, rows);
+      caller.kind === "panel"
+        ? this.grants.find(caller.panel, name, rows)
+        : this.find(name, rows, false, caller);
     if (!("connection" in row)) return row;
     if (caller.kind === "panel") {
       const unnamed = this.grants.refusal(caller.panel, row, rows, { action });
@@ -599,7 +606,7 @@ export class IntegrationsService {
       this.panelRead(caller, row, this.names.rowName(row), action, text);
       return { text, refused: "refused" };
     }
-    row = this.find(name);
+    row = this.find(name, undefined, false, caller);
     if (!("connection" in row)) return row;
     if (row.ref !== ref) return { text: m.integrationsMcpEditChanged(), refused: "refused" };
     const limited = this.useOn.refused(caller, row);
@@ -749,6 +756,16 @@ export class IntegrationsService {
     if (ask.once && choice !== "once") return done({ kind: "refused", why: MODE_WORDS.onlyOnce });
     let row = this.rows().find((entry) => entry.connection.id === ask.integration);
     if (!row) return done({ kind: "refused", why: `${ask.place} is no longer connected` });
+    const caller: IntegrationCaller =
+      ask.by === "firstmate"
+        ? { kind: "firstmate" }
+        : ask.by === "panel" && ask.panel
+          ? // The captain's click runs exactly what was kept, as the panel that asked it.
+            { kind: "panel", panel: { key: ask.panel.key, title: ask.panel.title, uses: [] } }
+          : { kind: "task", taskId };
+    // Before the place starts, and again after, so a limit saved meanwhile holds.
+    const early = this.useOn.refused(caller, row);
+    if (early) return done({ kind: "refused", why: early.text });
     try {
       await row.binding.prepare?.(row.connection.id);
     } catch (error) {
@@ -781,13 +798,6 @@ export class IntegrationsService {
     const parsed = spec.input.safeParse(JSON.parse(ask.input));
     if (!parsed.success)
       return done({ kind: "refused", why: `its input no longer fits ${view.name}'s ${spec.name}` });
-    const caller: IntegrationCaller =
-      ask.by === "firstmate"
-        ? { kind: "firstmate" }
-        : ask.by === "panel" && ask.panel
-          ? // The captain's click runs exactly what was kept, as the panel that asked it.
-            { kind: "panel", panel: { key: ask.panel.key, title: ask.panel.title, uses: [] } }
-          : { kind: "task", taskId };
     // Before the click keeps any yes, so a limit saved while the ask waited holds.
     const outside = this.useOn.refused(caller, row);
     if (outside) return done({ kind: "refused", why: outside.text });
@@ -1099,7 +1109,7 @@ Do not repeat this call; read ${name} to check what happened first.`
     caller: IntegrationCaller,
     name: string,
   ): Record<string, unknown> | IntegrationAnswer {
-    const row = this.find(name);
+    const row = this.find(name, undefined, false, caller);
     if ("connection" in row) {
       const outside = this.useOn.refused(caller, row);
       if (outside) return outside;
@@ -1137,7 +1147,7 @@ Do not repeat this call; read ${name} to check what happened first.`
   forReader(taskId: string): TaskIntegrations {
     const caller: IntegrationCaller = { kind: "task", taskId };
     const reach = (name: string): Row | IntegrationAnswer => {
-      const row = this.find(name);
+      const row = this.find(name, undefined, false, caller);
       if ("connection" in row && READER_REFUSED_KINDS.has(row.binding.kind))
         return { text: READER_WORDS.forge, refused: "refused" };
       if ("connection" in row) return this.useOn.refused(caller, row) ?? row;
@@ -1738,8 +1748,17 @@ Do not repeat this call; read ${name} to check what happened first.`
    * refused, never looked up again as a name. Anything else is a name or an
    * id in any case, reaching a row only when exactly one answers to it.
    */
-  /** `pinning` sets the service-name refusal aside for a saved panel's grants (`PanelGrants.tieSaved`). */
-  private find(name: string, rows: Row[] = this.rows(), pinning = false): Row | IntegrationAnswer {
+  /**
+   * `pinning` sets the service-name refusal aside for a saved panel's grants
+   * (`PanelGrants.tieSaved`); a `caller` keeps every refusal here to the
+   * connections whose Use on lets it reach them.
+   */
+  private find(
+    name: string,
+    rows: Row[] = this.rows(),
+    pinning = false,
+    caller?: IntegrationCaller,
+  ): Row | IntegrationAnswer {
     const wanted = name.trim();
     if (CONNECTION_REF.test(wanted)) {
       const row = rows.find((entry) => entry.ref === wanted);
@@ -1749,17 +1768,20 @@ Do not repeat this call; read ${name} to check what happened first.`
         refused: "invalid",
       };
     }
-    const shared = pinning ? undefined : sharedServiceRefusal(wanted, rows, this.names);
+    const reaches = (row: Row) => !caller || !this.useOn.refused(caller, row);
+    const shared = pinning ? undefined : sharedServiceRefusal(wanted, rows, this.names, reaches);
     if (shared) return shared;
     const key = this.names.nameKey(wanted);
     const matches = rows.filter(
       (row) => row.connection.id === key || this.names.nameKey(this.names.rowName(row)) === key,
     );
     const [only, ...more] = matches;
-    if (!only) return unknownName(this.names, name, rows);
-    if (more.length === 0) return only;
+    if (!only) return unknownName(this.names, name, rows.filter(reaches));
+    const meant = matches.filter(reaches);
+    // With none in reach, the caller's own Use on check refuses the first.
+    if (more.length === 0 || meant.length === 0) return only;
     return {
-      text: `"${wanted}" could mean ${matches.map((row) => `${this.viewOf(row).name} (connection ${row.ref})`).join(" or ")}. Use one's connection.`,
+      text: `"${wanted}" could mean ${meant.map((row) => `${this.viewOf(row).name} (connection ${row.ref})`).join(" or ")}. Use one's connection.`,
       refused: "invalid",
     };
   }

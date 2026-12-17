@@ -429,7 +429,7 @@ export class IntegrationSettingsStore {
 
   /**
    * Use on (docs/integrations.md, "Use on"): each limited connection's
-   * projects, by connection reference; a connection it does not name is on
+   * projects, by connection id; a connection it does not name is on
    * All projects. A missing file names none; one that is there but
    * unreadable answers undefined, and the service then serves no work on
    * any connection that takes Use on, since a limit it held could be any.

@@ -308,7 +308,7 @@ export function waitThroughAutomation(
       options: { card: string },
     ): ScheduleRecord;
     cancel(id: string): boolean;
-    checkEvent(spec: ScheduleSpec): unknown;
+    checkEvent(spec: ScheduleSpec, project?: string | null): unknown;
     lookNow(integration: string): void;
     placed(id: string): Promise<boolean>;
   },
@@ -318,7 +318,8 @@ export function waitThroughAutomation(
     create: (spec, prompt, card) =>
       scheduler.create(spec, prompt, true, undefined, undefined, { card }),
     cancel: (id) => void scheduler.cancel(id),
-    checkEvent: (spec) => scheduler.checkEvent(spec),
+    // The click's rule has no project, so a connection Use on limits is refused at the card's emit, not the click.
+    checkEvent: (spec) => scheduler.checkEvent(spec, null),
     placed: (id) => scheduler.placed(id),
   });
   lookOnClose(tasks, scheduler);

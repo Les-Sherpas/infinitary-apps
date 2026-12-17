@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import { usedOn } from "@shared/accountUseOn";
 import {
   type AutomationEventItem,
   type AutomationStandingStarts,
@@ -316,8 +317,7 @@ function ruleWordsUnderUseOn(found: Pick<ListenedEvent, "name" | "useOn">): stri
 
 /** Whether the connection's Use on lets a rule of `project` listen (docs/integrations.md, "Use on"). */
 function letsUnderUseOn(listened: Pick<ListenedEvent, "useOn">, project: string | null): boolean {
-  if (listened.useOn === undefined) return true;
-  return listened.useOn !== "unread" && project !== null && listened.useOn.includes(project);
+  return listened.useOn !== "unread" && usedOn(listened.useOn, project);
 }
 
 /** One event across every rule listening to it, whatever each one filters. */
@@ -1206,8 +1206,15 @@ export class Scheduler {
         : repointed || record.spec.kind !== "event"
           ? (checked?.connection ?? this.checkEvent(spec, project).connection)
           : record.connection;
-    // A rule kept on its connection is checked against its Use on too, so a move to another project is refused.
-    if (!checked && spec.kind === "event" && project !== undefined) this.checkEvent(spec, project);
+    // A move to another project is checked against the kept connection's Use on; any other edit is not, so a
+    // From now on tick still lands on a rule the limit leaves waiting.
+    if (
+      !checked &&
+      spec.kind === "event" &&
+      project !== undefined &&
+      nextProject !== record.projectId
+    )
+      this.checkEvent(spec, project);
     const prompt = (changes.prompt ?? record.prompt).trim();
     validate(spec, prompt, now);
     const name = changes.name === undefined ? record.name : changes.name.trim() || undefined;
@@ -1482,17 +1489,22 @@ export class Scheduler {
   /**
    * Why an event rule waits though its integration's id is connected
    * (docs/automation.md, "Events"): the id stands for another connection
-   * now, or the rule was saved before the app could tell. Undefined for a
-   * rule that listens, a schedule, or an integration not connected now.
+   * now, the rule was saved before the app could tell, or the connection's
+   * Use on leaves the rule's project out. Undefined for a rule that listens,
+   * a schedule, or an integration not connected now.
    */
   stopped(
-    record: Pick<ScheduleRecord, "spec" | "connection">,
+    record: Pick<ScheduleRecord, "spec" | "connection" | "projectId" | "task">,
     events: EventFinder | undefined = this.options.events,
   ): string | undefined {
     const spec = record.spec;
     if (spec.kind !== "event") return undefined;
     const found = events?.find(spec.integration, spec.event);
-    if (!found || found.connection === record.connection) return undefined;
+    if (!found) return undefined;
+    if (found.connection === record.connection)
+      return record.task !== undefined || letsUnderUseOn(found, record.projectId ?? null)
+        ? undefined
+        : ruleWordsUnderUseOn(found);
     return record.connection === undefined
       ? "It was saved before the app could tell one connection from another, so it waits until its integration is picked again."
       : "Its integration was removed or replaced, so it waits until its integration is picked again.";

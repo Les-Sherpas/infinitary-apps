@@ -490,10 +490,12 @@ export type IntegrationView = z.infer<typeof integrationViewSchema>;
 /**
  * Whether a connection of this kind takes Use on: every kind but a code
  * host's, whose sign-in is where its projects live, so a limit would cut a
- * project off from its own repository (INF-14501's approved plan, part 4).
+ * project off from its own repository, and the inbox, whose rule has no
+ * project and which the plan leaves untouched (INF-14501's approved plan,
+ * part 4).
  */
 export function integrationTakesUseOn(kind: IntegrationKind): boolean {
-  return kind !== "github" && !isServerIntegration(kind);
+  return kind !== "github" && kind !== "inbox" && !isServerIntegration(kind);
 }
 
 export const integrationsViewSchema = z

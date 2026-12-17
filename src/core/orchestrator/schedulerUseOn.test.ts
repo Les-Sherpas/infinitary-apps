@@ -3,9 +3,12 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { IntegrationSettingsStore, IntegrationsService, standInIntegration } from "../integrations";
+import { CardStore } from "../storage/cardStore";
 import { openInMemoryDatabase } from "../storage/db";
 import { FIRSTMATE_RECIPIENT, InboxStore } from "../storage/inboxStore";
 import { ScheduleStore } from "../storage/scheduleStore";
+import { TaskService } from "../tasks/taskService";
+import { PutOffs, waitThroughAutomation } from "./putOffs";
 import { Scheduler } from "./scheduler";
 import { integrationEvents, withTaskEvents } from "./taskEvents";
 
@@ -54,7 +57,8 @@ function setup() {
       project,
     );
   const delivered = () => inbox.allFor(FIRSTMATE_RECIPIENT).length;
-  return { scheduler, limit, arrive, tick, rule, delivered };
+  const tasks = new TaskService({ db, strict: true, now: () => now });
+  return { scheduler, limit, arrive, tick, rule, delivered, db, tasks, now: () => now };
 }
 
 describe("an Automation rule on a connection limited by Use on", () => {
@@ -69,16 +73,21 @@ describe("an Automation rule on a connection limited by Use on", () => {
   });
 
   it("reads nothing once the limit leaves its project out, and reads again once it is back", async () => {
-    const { limit, arrive, tick, rule, delivered } = setup();
-    rule("home-site");
+    const { scheduler, limit, arrive, tick, rule, delivered } = setup();
+    const saved = rule("home-site");
     await tick();
     limit(["acme-api"]);
     arrive("m1", "From Ada: Release notes ready");
     await tick();
     expect(delivered()).toBe(0);
+    // docs/automation.md, "Events": Settings and the rule's stopped say why a rule waits.
+    expect(scheduler.stopped(scheduler.rule(saved.id))).toBe(
+      "Stand-in's Use on lists only some projects, so a rule that listens to it needs one of them as its project. The captain changes Use on in Settings → Integrations.",
+    );
     limit(null);
     await tick();
     expect(delivered()).toBe(1);
+    expect(scheduler.stopped(scheduler.rule(saved.id))).toBeUndefined();
   });
 
   it("refuses moving a rule to a project off the list", () => {
@@ -87,5 +96,25 @@ describe("an Automation rule on a connection limited by Use on", () => {
     limit(["acme-api"]);
     expect(() => scheduler.update(saved.id, { projectId: "home-site" })).toThrow("Use on");
     expect(() => scheduler.update(saved.id, { projectId: "" })).toThrow("Use on");
+  });
+
+  it("keeps a From now on tick on a rule the limit leaves waiting", () => {
+    const { scheduler, limit, rule } = setup();
+    const saved = rule("home-site");
+    limit(["acme-api"]);
+    const updated = scheduler.update(saved.id, { standingStarts: { reproduce: "start" } });
+    expect(updated.standingStarts).toEqual({ reproduce: "start" });
+  });
+
+  it("refuses a put-off card's wait on a limited connection when the card is emitted, since its rule has no project", () => {
+    const { scheduler, limit, db, tasks, now } = setup();
+    const putOffs = new PutOffs({ now, tasks, cardStore: new CardStore(db), raise: () => {} });
+    waitThroughAutomation(putOffs, scheduler, tasks);
+    const until = { kind: "event" as const, integration: "Stand-in", event: "item_arrived" };
+    expect(() => putOffs.check(until)).not.toThrow();
+    limit(["acme-api"]);
+    expect(() => putOffs.check(until)).toThrow(
+      "Stand-in's Use on lists only some projects, so a rule that listens to it needs one of them as its project.",
+    );
   });
 });

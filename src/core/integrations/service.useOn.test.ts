@@ -1,9 +1,12 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { SLACK_MCP_ADDRESS } from "@shared/slack";
+import type { IntegrationAsk } from "@shared/writeAsk";
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import type { IntegrationActionSpec, IntegrationBinding } from "./binding";
+import { replaceCommand } from "./connectionRows";
 import { mcpService } from "./providers/mcp/runs";
 import { IntegrationsService } from "./service";
 import { IntegrationSettingsStore } from "./store";
@@ -24,13 +27,13 @@ const READ: IntegrationActionSpec = {
   input: z.strictObject({ title: z.string() }),
 };
 
-function notesBinding(names: string[]): IntegrationBinding & { names: string[] } {
+function notesBinding(names: string[], address?: string): IntegrationBinding & { names: string[] } {
   const binding = {
     names,
     kind: "mcp" as const,
     connections: () =>
       binding.names.map((name, index) => {
-        const runs = `https://notes-${index + 1}.example/mcp`;
+        const runs = address ?? `https://notes-${index + 1}.example/mcp`;
         return {
           id: `mcp-notes-${index + 1}`,
           name,
@@ -59,11 +62,23 @@ const githubBinding: IntegrationBinding = {
   call: async () => ({ text: "Read." }),
 };
 
-function setup(names = ["Notes", "Work notes"]) {
-  const root = scratchDir("infinitary-use-on-service-");
-  const notes = notesBinding(names);
+const inboxBinding: IntegrationBinding = {
+  kind: "inbox",
+  one: { why: "The inbox is this computer's own door for notes." },
+  connections: () => [{ id: "inbox", account: null, health: "ok" as const, actions: [READ] }],
+  check: async () => {},
+  remove: () => {},
+  call: async () => ({ text: "Read." }),
+};
+
+function setup(
+  names = ["Notes", "Work notes"],
+  root = scratchDir("infinitary-use-on-service-"),
+  address?: string,
+) {
+  const notes = notesBinding(names, address);
   const service = new IntegrationsService({
-    bindings: [notes, githubBinding],
+    bindings: [notes, githubBinding, inboxBinding],
     store: new IntegrationSettingsStore(root),
     projectOf: (taskId) => (taskId === "t-acme" ? "acme-api" : "home-site"),
   });
@@ -97,13 +112,29 @@ describe("Use on for a connection", () => {
     );
   });
 
-  it("shows a saved limit, and a save of All projects forgets it", () => {
+  it("takes none on the inbox, whose rule belongs to no project", () => {
+    // INF-14501's approved plan, part 4: the inbox stays untouched.
+    const { service } = setup();
+    const inbox = service.view().integrations.find((entry) => entry.kind === "inbox");
+    expect(inbox?.takesUseOn).toBeUndefined();
+    expect(() => service.configure(inbox?.id ?? "", { useOn: ["acme-api"] })).toThrow(
+      "takes no Use on: its rule belongs to no project, so a limit would stop it.",
+    );
+  });
+
+  it("shows a saved limit, and a save of All projects forgets it", async () => {
     const { service, row } = setup();
     service.configure(row("Work notes").id, { useOn: ["acme-api", "acme-api", "home-site"] });
     expect(row("Work notes").useOn).toEqual(["acme-api", "home-site"]);
     expect(row("Notes").useOn).toBeUndefined();
     service.configure(row("Work notes").id, { useOn: null });
     expect(row("Work notes").useOn).toBeUndefined();
+    expect(row("Work notes").useOnUnread).toBeUndefined();
+    service.setRule(row("Work notes").id, "read_note", true);
+    const answer = await service
+      .forTask("t-elsewhere")
+      .call("Work notes", "read_note", { title: "Release checklist" });
+    expect(answer.text).toBe("Release checklist: three items left.");
   });
 
   it("names a limited connection to the first mate with its note", () => {
@@ -112,7 +143,101 @@ describe("Use on for a connection", () => {
     const entries = service.roster();
     expect(entries.find((entry) => entry.name === "Work notes")?.useOn).toBe(USE_ON_ROSTER_WORDS);
     expect(entries.find((entry) => entry.name === "Notes")?.useOn).toBeUndefined();
-    expect(service.rosterLine()).toContain(USE_ON_ROSTER_WORDS);
+    const line = service.rosterLine() ?? "";
+    expect(line).toContain("Work notes (limited by Use on)");
+    expect(line.split(USE_ON_ROSTER_WORDS)).toHaveLength(2);
+  });
+
+  it("keeps a limit through Edit command and an unreadable connections record, which give the row a new reference", async () => {
+    const replacements: Record<string, (root: string, id: string) => void> = {
+      "Edit command": (root, id) => {
+        const store = new IntegrationSettingsStore(root);
+        const ref = store.connections()[id]?.ref ?? "";
+        const connection = {
+          id,
+          name: "Work notes",
+          runs: "https://notes-2.example/mcp",
+          account: null,
+          health: "ok" as const,
+          actions: [READ],
+        };
+        replaceCommand(store, { connection, ref }, () => {});
+      },
+      "an unreadable connections record": (root) =>
+        writeFileSync(join(root, "connections.json"), "{ not json"),
+    };
+    for (const [how, replace] of Object.entries(replacements)) {
+      const { root, service, row } = setup();
+      const id = row("Work notes").id;
+      service.configure(id, { useOn: ["acme-api"] });
+      service.setRule(id, "read_note", true);
+      replace(root, id);
+      const after = setup(undefined, root);
+      expect(after.row("Work notes").useOn, how).toEqual(["acme-api"]);
+      const refused = await after.service
+        .forTask("t-home")
+        .call("Work notes", "read_note", { title: "Release checklist" });
+      expect(refused.text, how).toContain("Work notes's Use on leaves out this task's project");
+    }
+  });
+
+  it("lists only the connections a task may reach when it names their shared service", async () => {
+    const { service, row } = setup(["Slack", "Slack Harbour"], undefined, SLACK_MCP_ADDRESS);
+    service.configure(row("Slack Harbour").id, { useOn: ["acme-api"] });
+    const home = await service.forTask("t-home").call("Slack", "read_note", { title: "Rehearsal" });
+    expect(home.text).toContain(
+      '"Slack" names a service, and the app never picks a connection by it.',
+    );
+    expect(home.text).not.toContain("Slack Harbour");
+    const acme = await service.forTask("t-acme").call("Slack", "read_note", { title: "Rehearsal" });
+    expect(acme.text).toContain('"Slack" names a service with 2 connections');
+    expect(acme.text).toContain("Slack Harbour");
+  });
+
+  it("names no connection a task may not reach when its name matches nothing", async () => {
+    // INF-14501's approved plan, part 4: the crew's roster leaves out accounts its project may not use.
+    const { service, row } = setup();
+    service.configure(row("Work notes").id, { useOn: ["acme-api"] });
+    const home = await service.forTask("t-home").call("Calendar", "read_note", { title: "Today" });
+    expect(home.text).toMatch(/Connected: .*\bNotes\b/);
+    expect(home.text).not.toContain("Work notes");
+    const acme = await service.forTask("t-acme").call("Calendar", "read_note", { title: "Today" });
+    expect(acme.text).toContain("Work notes");
+  });
+
+  it("starts nothing when the captain clicks an ask kept before the limit", async () => {
+    // docs/integrations.md, "Use on": checked before any rule, yes or start of the place, on a kept ask too.
+    const { root, notes } = setup();
+    const started: string[] = [];
+    notes.prepare = async (id: string) => {
+      started.push(id);
+    };
+    const kept: IntegrationAsk[] = [];
+    const service = new IntegrationsService({
+      bindings: [notes],
+      store: new IntegrationSettingsStore(root),
+      asks: {
+        keep: () => undefined,
+        take: () => ({ refused: "not kept" }),
+        record: () => {},
+        keepForFirstmate: (ask) => {
+          kept.push(ask);
+          return `integration-ask-${ask.id}`;
+        },
+      },
+    });
+    const id = service.view().integrations.find((entry) => entry.name === "Work notes")?.id ?? "";
+    const input = { title: "Release checklist" };
+    await service.call({ kind: "firstmate" }, "Work notes", "read_note", input, "Sam asked");
+    expect(kept).toHaveLength(1);
+    started.length = 0;
+    service.configure(id, { useOn: ["acme-api"] });
+    const sent = await service.sendTaken("host-row", { ask: kept[0] as IntegrationAsk }, "once");
+    expect(sent.outcome).toMatchObject({
+      kind: "refused",
+      why: expect.stringContaining("Work notes's Use on lists only some projects"),
+    });
+    expect(started).toEqual([]);
   });
 
   it("keeps every other connection refused after an unreadable file, until each is saved again", async () => {

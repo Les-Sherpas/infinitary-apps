@@ -28,7 +28,10 @@ A connection the app renamed to avoid a GitHub name clash carries one quiet expl
 It says "Renamed from “GitHub” to keep it distinct from your GitHub connection." and stays across restarts until the person chooses a name themselves.
 A refused sign-in carries one small primary "Sign in again", as a forge row does.
 A GitHub sign-in the person took from GitHub CLI reads "GitHub · octo" over "clones and pushes · through GitHub CLI · 2 actions"; when GitHub CLI no longer holds a sign-in its `--danger` line reads "Sign in to GitHub CLI again, then Check now." and the small primary is "Check now", since the app never runs GitHub CLI's own sign-in.
-Its `RowMenu` holds the setting "Paused" as a switch (detail "Nobody reaches it until you resume it"; `RowMenu.prompt.md`, "Settings"), then behind a separator "Check now", and, behind another, "Sign out and remove" (danger).
+Its `RowMenu` holds the setting "Paused" as a switch (detail "Nobody reaches it until you resume it"; `RowMenu.prompt.md`, "Settings"), then "Use on" on every row but a code host's, the inbox's and a server's (`integrationTakesUseOn`), then behind a separator "Check now", and, behind another, "Sign out and remove" (danger).
+Use on is an AI account's item (`components/core/ProjectsPicker.prompt.md`): its detail reads "All projects" or the count of projects ("2 projects"), and "Couldn't be read. Choose again" while the app cannot read the saved setting; pressing it opens the projects picker in place under the row, legend "Use Notes on", and Save, Cancel or Escape puts the focus back where it was.
+A row on Selected projects carries the picker's quiet tag after its health words ("2 projects", naming them on rest); a row on All projects carries none.
+When a connection is added for a service that already has one, its picker opens once under the new row, as a new AI account's one question does, and it stays on All projects unless the person saves.
 With nothing connected at all, Connections holds one quiet line, "Nothing connected yet.", never a warning.
 Open, the row is followed by its actions, indented to the name: each a row of its label in `--text-sm --fg-1`, an outline `Badge` with what it does ("reads", "changes", "sends"), its rule in mono `--fg-3` ("Allowed", "Asks you", "Off"), and a `Switch` whose name is "<label> on".
 After the actions come what it can tell, on the same grid: the label ("A resource changed") and an outline `Badge` "tells", with no rule and no switch.
@@ -95,7 +98,8 @@ The tab closes with its Data section, under the Private sites box: the Settings 
 While the inbox is kept, a second row of the same shape follows, "Delete Infinitary Inbox notes", described "Removes every note your scripts sent and the inbox's key, and turns the inbox off."
 It shows whether or not Google is connected, since removing Google deletes none of what the agents read, and is absent where the build keeps no such content; the words are `SAVED_OUTSIDE_DATA_WORDS` in `src/shared/savedOutsideData.ts`.
 A card's sign-in landing scrolls the row in its computer's group into view, or that group's foot for a host with no row yet, and marks it with `--accent-dim` and a 2px `--accent` leading edge as a landed Subscriptions row is marked.
-Settings -> Projects holds no sign-in and no pointer here: every sign-in where projects live is in this tab.
+Settings -> Projects holds no sign-in here: every sign-in where projects live is in this tab.
+A project's page lists, read only, the connections limited by Use on that its work may reach (`components/projects/ProjectPage.prompt.md`); the setting changes only from the connection's row.
 
 GitLab and GitHub Enterprise each draw one row per signed-in host, named GitLab for gitlab.com and by address for a server.
 Their rows use the same health, action switches and menu as GitHub, with two actions, Read and Change.

@@ -70,14 +70,15 @@ An ask kept on such a row carries the account (`IntegrationAsk.account`), and it
 
 Each connection of a kind that takes it has Use on, the projects whose work may reach it, as each AI account has (`docs/subscriptions-tab.md`, "Use on"; INF-14501's approved plan, part 4): All projects, the default and what every connection saved before it keeps, or Selected projects.
 The one rule is `usedOn` (`src/shared/accountUseOn.ts`): a task reaches a limited connection only when its project is on the list, and work tied to no project, the first mate's own chat included, reaches only connections on All projects (`servedUnderUseOn`, `src/core/integrations/useOn.ts`).
-The service keeps it by connection reference in `userData/integrations/use-on.json`, apart from `settings.json`, which older builds read strictly, so a replaced connection starts on All projects as its approvals start empty, and a removed one's entry goes with it.
+The service keeps it by connection id in `userData/integrations/use-on.json`, as it keeps a connection's pause and action switches, apart from `settings.json`, which older builds read strictly: Edit command, a new sign-in on the same row and a connections record read afresh keep the limit, and a removed connection's entry goes with it.
 While that file exists but cannot be read, no caller but a panel reaches a connection that takes Use on, since the limit it held could be any, and its row says so until the captain saves its Use on again; that save writes the file afresh and marks every other such connection `unread`, so each stays refused until it is saved too.
 
 The service checks Use on before any rule, yes or start of the place, on every door: a call, a show, a kept ask the captain clicks (even one kept before the limit was saved), a task's ask-ahead row and an event's look, so no Always allow, Allow for this task, place or kept ask lets work outside the list reach it.
 Its refusal names the connection, says Use on leaves the caller out and says the captain changes it in Settings -> Integrations; nothing runs and no ask is kept.
-A crewmate's list and a reader's leave out every connection its project may not use, and its show is refused; the first mate's roster still names a limited connection, with words saying its own calls and rules with no project on its list are refused.
-An Automation rule on a limited connection needs a project on its list: saving one with no project or another project is refused, and a rule whose connection is limited later reads no events until it moves into a listed project or the connection is set back; a rule that holds a task looks through that task's project.
-A code host's connection - GitHub, GitLab, GitHub Enterprise, Bitbucket - takes no Use on (`integrationTakesUseOn`, `src/shared/integrations.ts`), so no project is cut off from where its code lives, and the service refuses the setting on one.
+A crewmate's list and a reader's leave out every connection its project may not use, its show is refused, and a refusal of a name that is unknown, unclear or a shared service's own lists only the connections it may reach; the first mate's roster still names a limited connection, marked limited by Use on, and its line ends once with words saying work in a listed project reaches it and other work, the first mate's own chat and a rule with no project included, is refused.
+An Automation rule on a limited connection needs a project on its list: saving one with no project or another project, or moving one to such a project, is refused, while any other edit, such as a From now on tick, still lands; a rule whose connection is limited later reads no events, and its `stopped` says why, until it moves into a listed project or the connection is set back.
+A hold's or an unstarted task's event is checked against its task's project when the wait is saved, and a put-off card's event, whose rule has no project, when the card is emitted.
+A code host's connection - GitHub, GitLab, GitHub Enterprise, Bitbucket - takes no Use on (`integrationTakesUseOn`, `src/shared/integrations.ts`), so no project is cut off from where its code lives, nor does the inbox, whose rule belongs to no project; the service refuses the setting on either.
 A panel keeps its own Allow ("How a panel reaches them") and is never refused by Use on.
 
 Settings offers Use on in each connection row's menu, after Paused, with the projects picker AI accounts use, and the row's line shows how many projects it serves while it is limited.
@@ -349,7 +350,7 @@ Every page of the tool and resource lists is kept, without a total-action row cu
 Existing tools keep their action names and approval rules when the list grows; new actions start by asking.
 The list is read again each time the program starts, and Check now starts it again.
 The menu at the end of a local server’s row offers Edit command, which checks the new program and lists its actions before replacing the old command.
-The connection keeps its row ID, name, pause state, action switches and saved keys; a new value for a variable goes to Secrets and replaces its earlier key.
+The connection keeps its row ID, name, pause state, action switches, Use on and saved keys; a new value for a variable goes to Secrets and replaces its earlier key.
 A successful edit rotates the connection authority reference, which ends the old program's Always allow grants, place and task allowances, and waiting approvals, even on an older build.
 A Settings draft and a queued first mate edit are tied to the saved command and its key assignments when the request was prepared.
 Event rules and holds cannot follow a replacement without permission.

@@ -943,6 +943,13 @@ An MCP tool its server marks destructive is named in `integrations/mcp-destructi
 The mark joins what an action's Always allow is bound to, as the read-only mark is, so a tool's grant ends when its server marks it destructive or drops the mark; the first listing on this build marks such tools, so each one allowed before asks once again.
 A damaged or missing mark file marks no tool until the server's next listing, which marks them again, so such a tool's Always allow is forgotten and it asks once.
 
+## A connection's Use on
+
+A connection's Use on lives in its own file, `integrations/use-on.json` (0600), keyed by connection id beside `settings.json`, which older builds read strictly, so no other file changes shape and no migration runs (`docs/integrations.md`, "Use on").
+A connection it does not name is on All projects, so every connection saved before the setting keeps serving every project.
+An older build never reads the file: after a downgrade, a limited connection serves every project there, its rules and yeses included, until this build is back and reads the file again.
+This build reads a file that is there but cannot be parsed as serving no work on any connection that takes Use on, never as All projects, and the first save writes it afresh with every other such connection marked `unread`.
+
 ## Read a resource's fixed description
 
 An MCP server's `read_resource` grant in `action-approvals.json` and a task's allowance bind its description, which named the server's resource addresses before and is now one fixed sentence (`docs/integrations.md`, "MCP servers").

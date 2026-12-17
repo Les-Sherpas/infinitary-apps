@@ -37,7 +37,8 @@ export type HoldRuleScheduler = {
     options: { task: string },
   ): ScheduleRecord;
   cancel(id: string): boolean;
-  checkEvent(spec: ScheduleSpec): unknown;
+  /** `project`, when given, is the one the connection's Use on must list (`Scheduler.checkEvent`). */
+  checkEvent(spec: ScheduleSpec, project?: string | null): unknown;
   /** The rules that end a hold: one task's, or every task's. */
   linked(taskId?: string): ScheduleRecord[];
   /** Once the rule's first look answered: whether it holds its place in its event. */
@@ -205,7 +206,7 @@ export class HoldRules {
     // An unstarted part waiting for its outside event watches for the event named, with no time.
     const part = this.host.tasks.get(taskId);
     if (hold.onEvent && part && eventStartWait(part)) {
-      const refusal = this.eventRefusal(hold.onEvent);
+      const refusal = this.eventRefusal(hold.onEvent, part.projectId ?? null);
       return refusal
         ? { ok: false, text: refusal }
         : this.watchStart(taskId, hold.onEvent, hold.reason);
@@ -221,7 +222,7 @@ export class HoldRules {
       !part.gate &&
       (part.shape?.side_effect || this.host.tasks.graph.waitingOn(part.id).some(isSideEffectWait))
     ) {
-      const refusal = this.eventRefusal(hold.onEvent);
+      const refusal = this.eventRefusal(hold.onEvent, part.projectId ?? null);
       if (refusal) return { ok: false, text: refusal };
       const why = cutText(hold.reason.trim(), 120);
       // i18n-exempt: an English timeline note, as a hold's own lines are
@@ -235,7 +236,8 @@ export class HoldRules {
     // A step for the captain takes the same wait, which holds its card
     // instead of a start (docs/required-actions.md, "A step's waits").
     if (hold.onEvent && part && waitingStep(part)) {
-      const refusal = this.eventRefusal(hold.onEvent) ?? stepHoldRefusal(hold.reason);
+      const refusal =
+        this.eventRefusal(hold.onEvent, part.projectId ?? null) ?? stepHoldRefusal(hold.reason);
       if (refusal) return { ok: false, text: refusal };
       this.awaitEvent(part, hold.reason);
       return this.watchStart(taskId, hold.onEvent, hold.reason);
@@ -260,7 +262,8 @@ export class HoldRules {
     if (refusal) return { ok: false, text: refusal };
     const spec = eventSpec(hold.onEvent);
     try {
-      rules.checkEvent(spec);
+      // The rule's look reads the task's project, so a Use on that leaves it out is refused here in its own words.
+      rules.checkEvent(spec, this.host.tasks.get(taskId)?.projectId ?? null);
     } catch (caught) {
       return { ok: false, text: caught instanceof Error ? caught.message : String(caught) };
     }
@@ -379,12 +382,14 @@ export class HoldRules {
   /**
    * Why Automation cannot watch for an event, checked as a rule's event is,
    * or undefined: a plan card's part that waits for it is refused with this.
+   * `project` is the waiting task's; left out while no task is filed, when
+   * the rule's own look reads Use on and a refusal there counts as a failed look.
    */
-  eventRefusal(event: HoldEvent): string | undefined {
+  eventRefusal(event: HoldEvent, project?: string | null): string | undefined {
     // i18n-exempt: a card refusal served to the planner, not shown to a person
     if (!this.rules) return "Automation is not running, so nothing could watch for it.";
     try {
-      this.rules.checkEvent(eventSpec(event));
+      this.rules.checkEvent(eventSpec(event), project);
       return undefined;
     } catch (caught) {
       return caught instanceof Error ? caught.message : String(caught);

@@ -9,7 +9,8 @@ import type { IntegrationSettingsStore, SavedUseOn } from "./store";
 /**
  * Use on for a connection (docs/integrations.md, "Use on"; INF-14501's
  * approved plan, part 4): the projects whose work may reach it, kept by
- * connection reference in `use-on.json`. Absent is All projects, as on every
+ * connection id in `use-on.json`, as its pause and action switches are, so a
+ * new command or sign-in on the same row keeps its limit. Absent is All projects, as on every
  * connection saved before the setting; a list is Selected projects. The one
  * rule is `usedOn` (`src/shared/accountUseOn.ts`), the same one AI accounts
  * follow.
@@ -67,16 +68,20 @@ export function refusalUnderUseOn(
     text: unread
       ? `Not run: the app could not read which projects may use ${name}, so it serves no work until the captain sets its Use on again in Settings → Integrations.`
       : caller === null
-        ? `Not run: ${name}'s Use on lists only some projects, and work tied to no project, your own chat included, reaches only connections on All projects. The captain changes Use on in Settings → Integrations.`
+        ? `Not run: ${name}'s Use on lists only some projects, and work tied to no project, such as the first mate's own chat or a task with no project, reaches only connections on All projects. The captain changes Use on in Settings → Integrations.`
         : `Not run: ${name}'s Use on leaves out this task's project, so no rule or approval lets this task reach it. The captain changes Use on in Settings → Integrations.`,
     refused: "refused",
   };
 }
 
-/** The roster's words on a connection limited by Use on, for the first mate, who reaches it not at all. */
+/**
+ * The roster's words on a connection limited by Use on, which the first
+ * mate and a crewmate in a listed project both read: said once in the first
+ * mate's roster line, and on each limited row's entry.
+ */
 export const USE_ON_ROSTER_WORDS =
-  // i18n-exempt: words served to the first mate, which stay English
-  "Use on lists only some projects: their crewmates reach it, and your own calls and rules with no project on its list are refused.";
+  // i18n-exempt: words served to the first mate and the crew, which stay English
+  "A connection limited by Use on lists only some projects: work in one of them reaches it, and other work, the first mate's own chat and a rule with no project included, is refused.";
 
 /**
  * Use on as the integrations service reads and saves it, one connection at a
@@ -95,7 +100,7 @@ export class ConnectionUseOnGate {
   /** The connection's Use on as saved now (`IntegrationSettingsStore.readUseOn`). */
   of(row: Row): ConnectionUseOn {
     const all = this.options.store.readUseOn();
-    return all === undefined ? "unread" : all[row.ref];
+    return all === undefined ? "unread" : all[row.connection.id];
   }
 
   /**
@@ -130,7 +135,7 @@ export class ConnectionUseOnGate {
 
   /**
    * Save a connection's Use on: null is All projects. A code host's
-   * connection takes none. While the saved record cannot be read, saving
+   * connection and the inbox take none. While the saved record cannot be read, saving
    * starts it again with every other connection that takes Use on marked
    * `unread`, so each stays refused until it is saved too.
    */
@@ -138,7 +143,9 @@ export class ConnectionUseOnGate {
     if (!integrationTakesUseOn(row.binding.kind))
       throw new IntegrationRefusal(
         // i18n-exempt: a refusal the first mate reads, which stays English
-        `${this.options.rowName(row)} is where projects live, so every project on it keeps reaching it; it takes no Use on.`,
+        row.binding.kind === "inbox"
+          ? `${this.options.rowName(row)} takes no Use on: its rule belongs to no project, so a limit would stop it.`
+          : `${this.options.rowName(row)} is where projects live, so every project on it keeps reaching it; it takes no Use on.`,
       );
     const all: Record<string, SavedUseOn> =
       this.options.store.readUseOn() ??
@@ -146,19 +153,19 @@ export class ConnectionUseOnGate {
         this.options
           .rows()
           .filter((other) => integrationTakesUseOn(other.binding.kind))
-          .map((other) => [other.ref, "unread" as const]),
+          .map((other) => [other.connection.id, "unread" as const]),
       );
     const saved = savedUseOn(projects);
-    if (saved) all[row.ref] = saved;
-    else delete all[row.ref];
+    if (saved) all[row.connection.id] = saved;
+    else delete all[row.connection.id];
     this.options.store.writeUseOn(all);
   }
 
   /** A removed connection's Use on goes with it; one added later is on All projects until set. */
   forget(row: Row): void {
     const useOn = this.options.store.readUseOn();
-    if (!useOn?.[row.ref]) return;
-    delete useOn[row.ref];
+    if (!useOn?.[row.connection.id]) return;
+    delete useOn[row.connection.id];
     this.options.store.writeUseOn(useOn);
   }
 }

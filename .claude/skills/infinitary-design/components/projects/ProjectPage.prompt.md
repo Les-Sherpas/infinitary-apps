@@ -47,6 +47,10 @@ After adding, the new repository's tab is chosen and focused, and the panel says
 **A newly added project.**
 A project added from Add project opens its page, with Add project's confirmation ("Added launch-site.", "Started git in it", "already added") in the panel, since the form is no longer in view.
 
+**Integrations.**
+Once any connection is limited by Use on, the Project box ends with a read-only Integrations row after its Accounts row: its description says these are the limited connections this project's work may reach and that Use on changes in Settings → Integrations, and its detail at `--text-sm` `--fg-1` lists their names ("Work notes"), or says "None. Its work reaches only connections on All projects."
+With every connection on All projects the row is absent.
+
 **The personal workspace.**
 Its page has Back, the heading and one box with its read-only rows, and no Project box or Repositories panel, since it takes no repository.
 

@@ -1,7 +1,6 @@
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
-import { refusalUnderUseOn } from "../../src/core/integrations/useOn";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { SAMPLE_NOTES } from "../helpers/mcpStandIn";
 import { scratchDir } from "../helpers/scratchDirs";
@@ -148,7 +147,9 @@ test("a connection limited to one project refuses another project's crewmate, na
   await test.step("a crewmate in home-site is refused in words naming Use on", async () => {
     const report = await commission(page, `${MCP_NOTES_PROMPT_MARKER} in ${LEFT_OUT}`);
     console.info(`[use-on refused report]\n${report}`);
-    expect(report).toContain(refusalUnderUseOn(MCP_NOTES_NAME, leftOut.id, false).text);
+    expect(report).toContain(
+      "Not run: Notes's Use on leaves out this task's project, so no rule or approval lets this task reach it. The captain changes Use on in Settings → Integrations.",
+    );
     for (const note of SAMPLE_NOTES) expect(report).not.toContain(note);
   });
 
