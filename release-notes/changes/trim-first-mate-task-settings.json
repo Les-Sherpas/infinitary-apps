@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "trim-first-mate-task-settings",
+      "reason": "Moves the first mate's rules for a model, crew speed, Decision cards and cost limit the captain names into a guide it reads at that moment, and drops tool text that repeats a guide or wake, to bring its served prompt back under its budget; nothing a person sees changes."
+    }
+  ]
+}
