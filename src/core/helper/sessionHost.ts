@@ -68,7 +68,7 @@ import {
   keepsClient,
   type Told,
 } from "../session/conversationRules";
-import { followCompletions } from "../session/followCompletions";
+import { type Following, followCompletions } from "../session/followCompletions";
 import { OpenReads } from "../session/openReads";
 import type { PersonalVersion } from "../session/personalSet";
 import {
@@ -206,7 +206,7 @@ type Held = OutboxTask & {
   /** The renewal a conversation let go of for the home to open again carries into that open (`holdReopen`). */
   heldRenewal?: SessionRenewal;
   opening: Promise<void> | null;
-  unsubscribe: (() => Promise<void>) | null;
+  following: Following | null;
   readonly orders: Map<string, unknown>;
   /** Orders run one at a time per task. */
   chain: Promise<unknown>;
@@ -452,8 +452,8 @@ export class SessionHost {
         this.interruptNumberedTurn(held);
       }
       this.interruptContinuation(held);
-      await held.unsubscribe?.();
-      held.unsubscribe = null;
+      await held.following?.();
+      held.following = null;
       // The client's background tasks end with it: their rows say this stop
       // killed them, for the next start to tell.
       this.jobEnds.clientStopping(held.task);
@@ -1012,7 +1012,7 @@ export class SessionHost {
         this.outbox.writeOut(held);
         held.renewal = session.takeRenewal() ?? held.heldRenewal;
         held.heldRenewal = undefined;
-        held.unsubscribe = await followCompletions(
+        held.following = await followCompletions(
           session,
           (event) => {
             // Work was admitted on this home's major, which includes folds:
@@ -1203,8 +1203,8 @@ export class SessionHost {
   }
 
   private async releaseConversation(held: Held): Promise<void> {
-    await held.unsubscribe?.();
-    held.unsubscribe = null;
+    await held.following?.();
+    held.following = null;
     // A carried-on turn the home was told of ends with the session, after
     // this stopped listening: the home hears that end from here.
     this.interruptContinuation(held);
@@ -1254,17 +1254,24 @@ export class SessionHost {
       join && session.promptOrJoin
         ? session.promptOrJoin(text, images, orderId)
         : session.prompt(text, images, orderId);
+    // The turn's end waits for the completions its turn wrote, which go on
+    // only once the database thread keeps them: the home hears them before
+    // the end, and an update's save reads that end as the turn's last event.
     held.turnOver = prompting.then(
-      (read) =>
-        this.ended(held, turn, "done", undefined, undefined, read === "unread" || undefined),
-      (error: unknown) =>
+      async (read) => {
+        await held.following?.caughtUp();
+        this.ended(held, turn, "done", undefined, undefined, read === "unread" || undefined);
+      },
+      async (error: unknown) => {
+        await held.following?.caughtUp();
         this.ended(
           held,
           turn,
           "failed",
           messageOf(error),
           error instanceof StoppedBeforeStartError || undefined,
-        ),
+        );
+      },
     );
     return { turn };
   }
@@ -1350,8 +1357,8 @@ export class SessionHost {
     this.interruptNumberedTurn(held);
     held.state = { ...held.state, closed: true };
     this.outbox.writeOut(held);
-    await held.unsubscribe?.();
-    held.unsubscribe = null;
+    await held.following?.();
+    held.following = null;
     const session = held.session;
     held.session = null;
     this.options.killJobs?.(held.task);
@@ -1615,7 +1622,7 @@ export class SessionHost {
       account: undefined,
       renewal: undefined,
       opening: null,
-      unsubscribe: null,
+      following: null,
       orders: tasks.orders(task),
       outbox,
       unwritten: [],

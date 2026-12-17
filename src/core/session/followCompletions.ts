@@ -5,6 +5,17 @@ import { sessionCompleteOffset } from "../storage/sessionReader";
 import type { ModelSession, SessionEvent } from "./session";
 
 /**
+ * Stops following, after one last pass over the source. `caughtUp` settles
+ * once a pass begun after it was called has handed on what it found: a
+ * pass's completions go on only after the database thread keeps them, so
+ * an owner that must hear a turn's completions before its end waits for it.
+ */
+export type Following = (() => Promise<void>) & { caughtUp(): Promise<void> };
+
+const notFollowing = (unsubscribe: () => void): Following =>
+  Object.assign(async () => unsubscribe(), { caughtUp: async () => {} });
+
+/**
  * Observe the complete durable source on the computer running the session,
  * never the display events or a remote copy. Pi persists after its display
  * notification, so one microtask reads that appended suffix. Claude refreshes
@@ -16,16 +27,10 @@ export async function followCompletions(
   now: () => number,
   local = true,
   journalPath?: string,
-): Promise<() => Promise<void>> {
-  if (!local) {
-    const unsubscribe = session.subscribe(listener);
-    return async () => unsubscribe();
-  }
+): Promise<Following> {
+  if (!local) return notFollowing(session.subscribe(listener));
   const initial = await session.recordPath({ refresh: true });
-  if (!initial) {
-    const unsubscribe = session.subscribe(listener);
-    return async () => unsubscribe();
-  }
+  if (!initial) return notFollowing(session.subscribe(listener));
   const baseline = sessionCompleteOffset(initial);
   const journal = journalPath ?? join(dirname(initial), "completions.sqlite");
   let store: SessionCompletionStore | undefined;
@@ -83,7 +88,7 @@ export async function followCompletions(
     if (event.type !== "assistant_delta" && event.type !== "thinking_delta") schedule();
   });
   schedule();
-  return () => {
+  const stop = () => {
     if (closing) return closing;
     unsubscribe();
     stopped = true;
@@ -92,4 +97,12 @@ export async function followCompletions(
     closing = running.then(safelyScan).finally(() => store?.close());
     return closing;
   };
+  return Object.assign(stop, {
+    caughtUp: () => {
+      // A pass already running may have read the source before its newest
+      // lines: asking again makes the drain run one more after it.
+      schedule();
+      return closing ?? running;
+    },
+  });
 }
