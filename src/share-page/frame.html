@@ -14,9 +14,7 @@
           document.write(data.document);
           document.close();
         });
-        // Asked only once this shell has loaded: Firefox can leave the frame's load, and so the page's, pending
-        // forever when document.open() replaces a document its parser is still reading.
-        addEventListener("load", function () { parent.postMessage({ infShell: 1 }, "*"); }, { once: true });
+        parent.postMessage({ infShell: 1 }, "*");
       })();
     </script>
   </head>
