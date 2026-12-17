@@ -65,11 +65,12 @@ Remove under them takes away the theme worn, on every computer, and Describe you
   A theme that misses one lists it in `faults`, and a built-in theme has none.
 - **Words on the accent.**
   `--on-accent` is the color of words on an accent-filled control, such as a primary button or an on switch: a dark theme's own background when it reads best, else white or Dark's void, at least 4.5:1.
-  Dark and Light keep their own `--on-accent` in `colors.css`.
+  `--accent-hover` is that control's fill under the pointer: `--accent-strong`, moved in lightness away from the words until they read at least 4.5:1 on it too, wherever they do on `--accent`.
+  Dark and Light keep their own `--on-accent` and `--accent-hover` in `colors.css`.
 - **The wash.**
   `--material-tint` is the theme's background, so the Mac's wash shows it at the strength the person chose.
 
-`src/shared/colorThemes.test.ts` holds each built-in theme to typed values and to every floor and distance.
+`src/shared/colorThemes.test.ts` holds each built-in theme to typed values and to every floor and distance, and `src/shared/colorThemes.property.test.ts` holds the hover fill's floor over seeded themes of any six colors.
 
 ## Where the choice lives
 

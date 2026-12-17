@@ -4,6 +4,7 @@ The standard action button; primary is an ice-cyan fill with dark text, everythi
 <Button variant="ghost">Not now</Button>
 ```
 Variants: primary / secondary (hairline) / ghost / danger (outline).
+Under the pointer a primary fills `--accent-hover`, on which its `--on-accent` words still read at least 4.5:1; never `--accent-strong`, which drops Light's dark words below that (`docs/themes.md`, "Words on the accent").
 Sizes sm/md/lg.
 Sentence case labels, never uppercase.
 
