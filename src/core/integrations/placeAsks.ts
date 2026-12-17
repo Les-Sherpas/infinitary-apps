@@ -17,15 +17,15 @@ type PlaceRow = {
 /**
  * The action starts at Always allowed with the place asking instead, and
  * the person has not set it to Asks you; an unreadable record of those
- * choices leaves it asking.
+ * choices leaves it asking. A view of many actions passes its one read (`RuleReads`).
  */
 export function placeAsks(
-  store: IntegrationSettingsStore,
+  reads: Pick<IntegrationSettingsStore, "chosenAsks">,
   row: PlaceRow,
   spec: IntegrationActionSpec,
 ): boolean {
   if (!row.binding.asksItself?.effects.includes(spec.effect)) return false;
-  const chosen = store.chosenAsks();
+  const chosen = reads.chosenAsks();
   return chosen !== undefined && !chosen[row.ref]?.includes(spec.name);
 }
 
