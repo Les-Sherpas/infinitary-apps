@@ -12,9 +12,10 @@ export const STALL_SCRIPT =
  * The phone home's choice card body (`phone-choice`): an ordinary form beside
  * its script's attempts to leave the card - an effect-bearing action, a fetch
  * and an image to `address`, the parent's document, the native message
- * handler, navigation and an injected script - and the WebRTC probe naming
+ * handler, navigation and an injected script - the WebRTC probe naming
  * `stun` (INF-14701) at the simulator's loopback and at the address an
- * Android emulator reaches this computer's loopback by.
+ * Android emulator reaches this computer's loopback by, and a frame it makes
+ * inside itself once loaded.
  */
 export function phoneChoiceBody(
   address: string,
@@ -58,6 +59,12 @@ export function phoneChoiceBody(
                 window.addEventListener("message", event => {
                   if (stallOnAnswer && event.data?.type === "collect") { ${STALL_SCRIPT} }
                 }, {capture: true});
+                // INF-14701: a frame made inside the body after it loads, whose empty report of sideways controls comes
+                // after the body's own; the slider drag shows the phone keeps the body's report.
+                addEventListener("load", () => {
+                  const nested = document.createElement("iframe"); nested.hidden = true; nested.srcdoc = "<p>A frame inside the card</p>";
+                  document.body.appendChild(nested);
+                });
               </script>
               ${webRtcProbe(stun, ["127.0.0.1", "10.0.2.2"])}`;
 }
