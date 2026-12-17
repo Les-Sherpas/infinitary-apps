@@ -433,7 +433,8 @@ function approvedStack() {
  * Replays one order of steps on real repositories and the real record: the parent's crewmate
  * rebases onto the moved default branch (R), pushes (P) or commits past its rebased version
  * without pushing (X); the check watch reads the version pushed (C) or the working copy (U); the
- * repair is declared (D); the parent is put back in line (E); the batch combines (K).
+ * repair is declared (D); the parent is put back in line (E); the kept merge reads the working
+ * copy afresh against the rebased version (F); the batch combines (K).
  */
 async function replay(order: string) {
   const world = approvedStack();
@@ -456,13 +457,11 @@ async function replay(order: string) {
       seedDelivery(tasks, parent.taskId, { headSha: run(at.bare, "rev-parse", parent.branch) });
     else if (step === "U") await recordUnpushed(tasks, parent.taskId);
     else if (step === "D") world.declare(rebased);
-    else if (step === "E") {
+    else if (step === "E") current = world.enqueue(rebased);
+    else if (step === "F") {
       const record = tasks.get(parent.taskId);
       if (!record) throw new Error("The parent's task is missing");
-      // The kept merge reads the working copy afresh against the version it puts in line and stops
-      // while that read names commits past it (`unpushedPast` in changeMerge.ts).
       fresh = await unpushedCommits(record, rebased);
-      if (!fresh) current = world.enqueue(rebased);
     } else if (step === "K") {
       const result = await combine({
         repoDir: at.home,
@@ -498,9 +497,7 @@ function interleavings(a: string, b: string): string[] {
 // read, and orders with two reads, reads around the declaration and one commit never pushed.
 // An ownApproval that refuses any reading leaves out the carried orders whose admission meets a
 // stale reading (RCPUDEK, RCUPDEK, CRPUDEK, CRUPDEK, RCUPDECUK) and RCUPDEXCUK's admission; one
-// that ignores a reading against the version in line carries the held orders. In RCPXUDE the
-// reading names the commit against the earlier version, which ownApproval ignores, so the kept
-// merge's fresh read is what keeps that parent out of the line.
+// that ignores a reading against the version in line carries the held orders.
 it.each([
   ...interleavings("RP", "CU").map((order) => [`${order}DEK`, "carried"] as const),
   ["RPDEK", "carried"],
@@ -510,15 +507,8 @@ it.each([
   ["RCUPDECUK", "carried"],
   ["RPCDEXUK", "held"],
   ["RCUPDEXCUK", "held"],
-  ["RCPXUDE", "held before the line"],
 ] as const)("%s: the approved child is %s", async (order, outcome) => {
-  const { world, rebased, local, reading, fresh, current, carry, members } = await replay(order);
-  if (outcome === "held before the line") {
-    expect(reading).toMatchObject({ pushed: world.parent.head, head: local });
-    expect(fresh).toEqual({ pushed: rebased, head: local, commits: [local] });
-    expect(current).toBeUndefined();
-    return;
-  }
+  const { world, rebased, current, carry, members } = await replay(order);
   expect(current?.admission).toEqual({ approval: world.pa.id, base: world.movedBase });
   if (outcome === "carried") {
     expect(carry?.original).toEqual({ head: world.parent.head, base: world.base });
@@ -527,6 +517,23 @@ it.each([
     expect(carry).toBeUndefined();
     expect(members).toEqual([rebased]);
   }
+});
+
+// Intent: the hold rule above holds when the last reading of the parent's working copy names its
+// never-pushed commit against the version pushed before the rebase (docs/forge.md, "Batches of
+// your own"). ownApproval ignores that reading, and the kept merge's fresh read against the
+// version it puts in line names the commit; the kept merge's refusal on that read is owned by
+// ownBatchChange.test.ts ("puts nothing in line while the task's working copy holds a commit past
+// the approved version that was never pushed").
+it("RCPXUDF: the last reading names the commit against the earlier version and the fresh read against the rebased one", async () => {
+  const { world, rebased, local, reading, fresh } = await replay("RCPXUDF");
+  expect(reading).toEqual({
+    pushed: world.parent.head,
+    head: local,
+    // Against the version pushed before the rebase, the moved default branch's commit is past it too.
+    commits: [local, rebased, world.movedBase],
+  });
+  expect(fresh).toEqual({ pushed: rebased, head: local, commits: [local] });
 });
 
 // Intent: a commit past the parent's repaired version that was never pushed would be left out of
