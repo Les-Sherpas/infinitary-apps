@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "git-cleanup-test-waits",
+      "reason": "Changes only one integration test file: each git cleanup test now ends after every cleanup it started, so a cleanup still writing in a throwaway project cannot leave that folder behind for the run's leftover scan."
+    }
+  ]
+}
