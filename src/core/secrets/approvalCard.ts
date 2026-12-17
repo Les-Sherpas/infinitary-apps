@@ -138,13 +138,11 @@ export function checkedFacts(
   const words = SECRET_CHECKED_WORDS;
   const print = (sha256: string) => `${words.fingerprint} ${sha256.slice(0, FINGERPRINT_SHOWN)}`;
   // A Windows path (a drive letter) names a program that runs in place
-  // whether or not the person could change it, wherever the card is read. A
-  // computer that runs work sends no word of which in-place files the person
-  // could change there, and every one is checked again before it starts.
+  // whether or not the person could change it, wherever the card is read.
   const placement = (file: { path: string; copied: boolean }) =>
     file.copied
       ? words.copied
-      : computer || WINDOWS_PATH.test(file.path) || checkedAgain.includes(file.path)
+      : WINDOWS_PATH.test(file.path) || checkedAgain.includes(file.path)
         ? words.inPlaceWindows
         : words.inPlace;
   const bound = (file: { path: string; sha256: string; copied: boolean }) =>

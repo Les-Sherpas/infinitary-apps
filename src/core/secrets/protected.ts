@@ -464,6 +464,7 @@ export class ProtectedSecrets implements SecretsBackend {
     const recipient: PreparedRecipient = {
       facts,
       ...elsewhereOperations(use.computer.id, facts, place, use.checkedAgain),
+      ...(use.checkedAgain?.length ? { checkedAgain: [...use.checkedAgain] } : {}),
       // That computer checks its bound files again right before the start.
       check: async () => true,
       launch: async (values, _base, authorized, launched) =>
@@ -508,6 +509,7 @@ export class ProtectedSecrets implements SecretsBackend {
     const recipient: PreparedRecipient = {
       facts,
       ...elsewhereOperations(use.computer.id, facts, undefined, use.checkedAgain),
+      ...(use.checkedAgain?.length ? { checkedAgain: [...use.checkedAgain] } : {}),
       // That computer checks its bound files again right before the start.
       check: async () => true,
       launch: async (values, _base, authorized, launched) =>

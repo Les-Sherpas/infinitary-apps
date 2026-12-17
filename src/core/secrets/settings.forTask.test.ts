@@ -1,5 +1,5 @@
 import { realpathSync } from "node:fs";
-import { mkdir, readFile, realpath, writeFile } from "node:fs/promises";
+import { chmod, copyFile, mkdir, readFile, realpath, writeFile } from "node:fs/promises";
 import { basename, join } from "node:path";
 import type { Card } from "@shared/cards";
 import { SECRET_APPROVAL_CARD_WORDS, SECRETS_WORDS } from "@shared/secrets";
@@ -332,6 +332,52 @@ describe("Allow for this task", () => {
     await f.click(SECRETS_WORDS.task);
     expect(await f.state(first.request)).toBe("invalidated");
     expect(await w.ran()).toEqual([""]);
+  });
+
+  // Intent: the same plan's choice "native programs where they are" leaves
+  // the card's Always allow line as it was: a native program outside any
+  // project runs where it is, and its card still says "from any task".
+  it.runIf(process.platform !== "win32")(
+    "says from any task on the card of a native program outside a project",
+    async () => {
+      const f = fixture();
+      await f.put("release-key");
+      const w = await work();
+      const tool = join(w.cwd, "tool");
+      await copyFile("/usr/bin/true", tool);
+      await chmod(tool, 0o755);
+      const asked = await run(f, w, "native", [tool, "--release"]);
+      expect(asked.state).toBe("waiting");
+      const body = f.cards.at(-1)?.body ?? "";
+      expect(body).toContain(SECRET_APPROVAL_CARD_WORDS.always);
+      expect(body).not.toContain(SECRET_APPROVAL_CARD_WORDS.alwaysProject);
+    },
+  );
+
+  // Intent: the check says the first run starts in place only when its card
+  // offers Allow for this task, which a run a saved Ask rule matches lacks.
+  it("says nothing of a first run in place when a saved Ask rule matches the run", async () => {
+    const f = fixture();
+    await f.put("release-key");
+    const w = await work();
+    const owner = await f.settings.ready();
+    if (!owner) throw new Error("Secrets did not open.");
+    const proposal = owner.protected.proposeAuthority({
+      rules: [{ id: "ask-release", effect: "ask", secret: "release-key" }],
+      devices: owner.protected.authority()?.devices ?? [],
+    });
+    if (!proposal) throw new Error("No proposal.");
+    const proof = await owner.protected.confirmAuthority(
+      proposal.digest,
+      Date.now() + SECRET_REQUEST_LIFETIME_MS,
+      "Save the Ask rule",
+    );
+    expect(await owner.protected.saveAuthority(proposal.authority, proof)).toBe("stored");
+    const check = await f.settings
+      .commandFor({ task: TASK })
+      .check({ cwd: w.cwd, argv: ["/bin/sh", w.script("check.sh")], env: { KEY: "release-key" } });
+    expect(check).toMatchObject({ decision: "ask", copies: ["files"] });
+    expect(check).not.toHaveProperty("firstInPlace");
   });
 
   it("asks again for another program, another secret or another task", async () => {

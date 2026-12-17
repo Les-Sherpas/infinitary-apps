@@ -133,8 +133,6 @@ function workComputer(
     taken?: unknown[];
     /** False where the home lists no `secret-run-files`, so it refuses a count. */
     homeReadsRunFiles?: boolean;
-    /** False where the home lists no `secret-first-run-in-place`, so it refuses `checkedAgain`. */
-    homeReadsCheckedAgain?: boolean;
     /** Each result this computer reports, as it crosses the work route. */
     asked?: unknown[];
     /** Each answer as it crosses the work route, before that computer parses it. */
@@ -181,7 +179,7 @@ function workComputer(
     runsDir: scratchDir("secrets-task-yes-runs-"),
     environment: () => ({ PATH: "/usr/bin:/bin" }),
     ...(options.homeReadsRunFiles === false ? {} : { takesFilesRemoved: () => true }),
-    ...(options.homeReadsCheckedAgain === false ? {} : { takesCheckedAgain: () => true }),
+    takesCheckedAgain: () => true,
   });
 }
 
@@ -604,6 +602,57 @@ describe("Allow for this task on a computer that runs work", () => {
 
       const refused = await there.inject(f.use("after-never", [tool, "--release"]));
       expect(refused.state).toBe("denied");
+    },
+  );
+
+  // Intent: the plan's choice "native programs where they are" leaves the
+  // card's Always allow line as it was there: "This exact run on <computer>".
+  it.runIf(process.platform !== "win32")(
+    "says on that computer on the card of a native program there outside a project",
+    BUDGET,
+    async () => {
+      const h = home();
+      await h.settings.put(secret("deploy-key", "Deploy key"));
+      const there = workComputer(h, BUILD_MAC);
+      const f = await folder();
+      const tool = join(f.cwd, "tool");
+      await copyFile("/usr/bin/true", tool);
+      await chmod(tool, 0o755);
+      const asked = await there.inject(f.use("native", [tool, "--release"]));
+      expect(asked.state).toBe("waiting");
+      const body = h.cards.at(-1)?.body ?? "";
+      expect(body).toContain(SECRET_APPROVAL_CARD_WORDS.alwaysOn(BUILD_MAC.label));
+      expect(body).not.toContain(SECRET_APPROVAL_CARD_WORDS.alwaysProject);
+    },
+  );
+
+  // Intent: the check there says the first run starts in place only when the
+  // home's card offers Allow for this task, which a saved Ask rule's lacks.
+  it(
+    "says nothing of a first run in place there when a saved Ask rule matches the run",
+    BUDGET,
+    async () => {
+      const h = home();
+      await h.settings.put(secret("deploy-key", "Deploy key"));
+      const there = workComputer(h, BUILD_MAC);
+      const f = await folder();
+      const owner = await h.settings.ready();
+      if (!owner) throw new Error("Secrets did not open.");
+      const proposal = owner.protected.proposeAuthority({
+        rules: [{ id: "ask-deploy", effect: "ask", secret: "deploy-key" }],
+        devices: owner.protected.authority()?.devices ?? [],
+      });
+      if (!proposal) throw new Error("No proposal.");
+      const proof = await owner.protected.confirmAuthority(
+        proposal.digest,
+        Date.now() + SECRET_REQUEST_LIFETIME_MS,
+        "Save the Ask rule",
+      );
+      expect(await owner.protected.saveAuthority(proposal.authority, proof)).toBe("stored");
+      const { cwd, argv, env } = f.use("check", ["/bin/sh", "check.sh"]);
+      const check = await there.check({ cwd, argv, env });
+      expect(check).toMatchObject({ decision: "ask", copies: ["files"] });
+      expect(check).not.toHaveProperty("firstInPlace");
     },
   );
 });
