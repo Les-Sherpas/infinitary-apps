@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "crew-findings-on-crew-cards",
+      "kind": "fix",
+      "area": "firstmate",
+      "title": "A crewmate shows its own finding when you ask about it under your first mate's card",
+      "body": "When a question you reply under your first mate's card is answered by what a crewmate found, your first mate now asks that crewmate to show it on its own card, and says in the thread which crewmate answers there. Before, your first mate sometimes gave the finding as its own answer, and the crewmate that found it never showed you its evidence.",
+      "noPicture": "This changes who answers a reply, not how any view looks.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
