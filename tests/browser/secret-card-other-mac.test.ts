@@ -1,5 +1,9 @@
+import { FRAME_BRIDGE_VERSION } from "@shared/plugins/bridge";
+import { frameCsp } from "@shared/plugins/containment";
+import { buildFrameDocument } from "@shared/plugins/frameDocument";
 import { expect, test } from "vitest";
 import { commands } from "vitest/browser";
+import { cardStylesheet } from "../../src/renderer/src/cards/prototypeSrcdoc";
 import type { SecretsView } from "../../src/shared/secrets";
 import type { SecretUseCard } from "../helpers/browserProvided";
 
@@ -47,4 +51,67 @@ test("another Mac's window shows only the allow lines it offers", async () => {
   expect(all).toHaveLength(3);
   expect(await shownLines("once")).toEqual(all.slice(0, 1));
   expect(await shownLines("none")).toEqual([]);
+});
+
+/** Draws the card's body in a card frame named `name`, with the card stylesheet a window gives it. */
+async function framed(name: string, offers?: "once" | "none"): Promise<void> {
+  const frame = document.createElement("iframe");
+  frame.name = name;
+  frame.setAttribute("sandbox", "allow-scripts");
+  frame.style.cssText = "width:750px;height:900px;border:0";
+  addEventListener("message", (event) => {
+    const data = event.data as { type?: string; document?: string };
+    if (event.source !== frame.contentWindow || data.type !== "ready") return;
+    frame.contentWindow?.postMessage(
+      { fm: FRAME_BRIDGE_VERSION, type: "initialize", document: data.document },
+      "*",
+    );
+  });
+  frame.srcdoc = buildFrameDocument({
+    csp: frameCsp([]),
+    theme: "dark",
+    style: cardStylesheet(),
+    html: await commands.secretUseCardBody(card, offers),
+  });
+  document.body.append(frame);
+}
+
+/**
+ * How far under Everything that was checked, folded or open, the next part
+ * the card draws starts, in px: the allow list, or the fine print where
+ * every allow line is left out.
+ */
+function gapUnderChecked(name: string, open: boolean): Promise<number> {
+  return commands.evaluateInFrame(
+    name,
+    ((open: boolean) => {
+      const checked = document.querySelector<HTMLDetailsElement>(".secret-request details");
+      if (!checked) return Number.NaN;
+      checked.open = open;
+      const next = [
+        ...document.querySelectorAll<HTMLElement>(
+          ".secret-request > dl.inf-asks-buttons, .secret-request > p.inf-muted",
+        ),
+      ].find((part) => part.getClientRects().length > 0);
+      if (!next) return Number.NaN;
+      return next.getBoundingClientRect().top - checked.getBoundingClientRect().bottom;
+    }).toString(),
+    open,
+  ) as Promise<number>;
+}
+
+// A window that offers no allow leaves the list out, and with it the space
+// the list kept above the fine print: the fine print starts where the list
+// would have, so it never touches the disclosure above it.
+test("another Mac's window that offers no allow keeps the gap under Everything that was checked", async () => {
+  document.body.replaceChildren();
+  await framed("every-allow");
+  await framed("one-allow", "once");
+  await framed("no-allow", "none");
+  await expect.poll(() => gapUnderChecked("every-allow", false)).toBeGreaterThan(0);
+  const gap = await gapUnderChecked("every-allow", false);
+
+  await expect.poll(() => gapUnderChecked("one-allow", false)).toBe(gap);
+  await expect.poll(() => gapUnderChecked("no-allow", false)).toBe(gap);
+  await expect.poll(() => gapUnderChecked("no-allow", true)).toBe(gap);
 });
