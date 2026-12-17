@@ -371,8 +371,12 @@ struct PhoneBrowsingKeys: UIViewRepresentable {
     /// A section list opens with Return too; scene browsing keeps its existing Space-only activation.
     var returnOpens = false
     var keys = Key.allCases
+    /// Steps aside for what is presented above the owner's own screen, so an owner inside a sheet keeps its keys there.
     var yieldsToPresentations = false
     var yieldsToTextInput = false
+    /// For an owner the person started and can leave for any field: something else took the keys while it was active, and
+    /// it takes them back only once it was inactive in between.
+    var onLost: (() -> Void)?
     /// Return alone, for a list where Space and Return do different things, as a bring card's tick rows do; in place of
     /// `returnOpens`.
     var onReturn: (() -> Void)?
@@ -388,6 +392,7 @@ struct PhoneBrowsingKeys: UIViewRepresentable {
         view.keys = keys
         view.yieldsToPresentations = yieldsToPresentations
         view.yieldsToTextInput = yieldsToTextInput
+        view.onLost = onLost
         view.active = active
         view.sync()
     }
@@ -398,7 +403,9 @@ struct PhoneBrowsingKeys: UIViewRepresentable {
 
     final class Responder: UIView {
         var handle: (Key) -> Void = { _ in }
-        var active = false
+        var active = false { didSet { if !active { lost = false } } }
+        private var lost = false
+        var onLost: (() -> Void)?
         var returnOpens = false
         var onReturn: (() -> Void)?
         var onZoom: ((ZoomKey) -> Void)?
@@ -406,11 +413,19 @@ struct PhoneBrowsingKeys: UIViewRepresentable {
         var yieldsToPresentations = false
         var yieldsToTextInput = false
         private var takesKeys: Bool {
-            guard active else { return false }
+            guard active, !lost else { return false }
             if yieldsToTextInput, let window, Self.hasTextFirstResponder(window) { return false }
             guard yieldsToPresentations else { return true }
-            guard let window, window.isKeyWindow, let root = window.rootViewController else { return false }
-            return !Self.hasPresentation(root)
+            guard let window, window.isKeyWindow, let screen else { return false }
+            return !Self.hasPresentation(screen)
+        }
+        /// The window's root, or the root of the sheet or cover this view is in.
+        private var screen: UIViewController? {
+            var next: UIResponder? = self
+            while let at = next, !(at is UIViewController) { next = at.next }
+            var controller = next as? UIViewController
+            while let parent = controller?.parent { controller = parent }
+            return controller
         }
         private static func hasTextFirstResponder(_ view: UIView) -> Bool {
             if view.isFirstResponder, view is UITextInput { return true }
@@ -423,6 +438,26 @@ struct PhoneBrowsingKeys: UIViewRepresentable {
         // UIKit can restore the active responder after a sheet; sync still never claims it behind one.
         override var canBecomeFirstResponder: Bool { active }
         override func didMoveToWindow() { super.didMoveToWindow(); sync() }
+        private static weak var holder: Responder?
+        override func becomeFirstResponder() -> Bool {
+            let holds = super.becomeFirstResponder()
+            if holds { Self.holder = self }
+            return holds
+        }
+        override func resignFirstResponder() -> Bool {
+            let left = super.resignFirstResponder()
+            if left, active, let onLost {
+                lost = true
+                // A field can take the keys inside a SwiftUI update, which may not change state. When another of these owners
+                // has them instead, it is this one drawn anew elsewhere or a sheet's, after which this one takes them back;
+                // an owner on the same screen, such as crew browsing, must turn this one inactive itself.
+                DispatchQueue.main.async { [weak self] in
+                    guard let self else { return }
+                    if window != nil, Self.holder?.isFirstResponder != true { onLost() } else { lost = false }
+                }
+            }
+            return left
+        }
         func sync() {
             if takesKeys, window != nil, !isFirstResponder { becomeFirstResponder() }
             else if !active, isFirstResponder { resignFirstResponder() }
