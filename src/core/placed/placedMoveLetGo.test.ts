@@ -176,13 +176,17 @@ describe("a task moving off a computer that runs work", () => {
     await at.start("t-in-turn", "Make the footer blue.", repo.id);
     await expect.poll(() => api.openRequests()).toBe(1);
 
+    const moveOut = vi.spyOn(home.placed, "moveOut");
     expect(
       await home.supervisor.moves.requestComputerMove("t-in-turn", RUNS_ON_THIS_MAC, "captain"),
     ).toMatchObject({ ok: true });
-    await home.supervisor.moves.driveComputerMoves();
+    // One whole pass of the move, awaited to its end, while the turn still runs there.
+    await home.supervisor.moves.runComputerMove("t-in-turn");
+    await expect.poll(() => home.supervisor.moves.isCrossing("t-in-turn")).toBe(false);
     expect(home.tasks.get("t-in-turn")?.deviceId).toBe(at.deviceId);
     // This Mac waits for the turn itself: it never asks that computer to pack mid-turn, so the
     // waiting move carries no pack refusal.
+    expect(moveOut).not.toHaveBeenCalled();
     const waiting = home.tasks.get("t-in-turn")?.shape?.computer_move;
     expect(waiting).toMatchObject({ phase: "waiting" });
     expect(waiting?.problem).toBeUndefined();
