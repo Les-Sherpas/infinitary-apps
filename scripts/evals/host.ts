@@ -123,6 +123,9 @@ const CHANGE_KINDS: readonly string[] = KINDS_BY_DELIVERABLE.change;
 // INF-104 F4: a refused fixture choice must not hang no-cost preparation.
 export const ACCEPTANCE_WAIT_MS = 10_000;
 
+/** The first mate's own open card a case's `firstmateThread` puts the captain's reply under. */
+export const FIRSTMATE_THREAD_CARD = "evaluation-risk-chart";
+
 export async function approvalHost(
   test: ApprovalCase,
   dir: string,
@@ -303,7 +306,7 @@ export async function approvalHost(
   }
   let threadContext = "";
   if (test.firstmateThread) {
-    const id = "evaluation-risk-chart";
+    const id = FIRSTMATE_THREAD_CARD;
     cards.upsert({
       id,
       author: "firstmate",

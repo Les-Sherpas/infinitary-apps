@@ -444,6 +444,7 @@ Setup starts are excluded from observed evaluation effects.
 All eight cases use the configured first mate model; the runner still requires an explicit builder selection for its shared sheet format, but this module opens no builder model session.
 The current runner reserves up to six calls per case (48 total), not the planning estimate of 24; the exact conservative byte-based input reservation is on the sheet the captain approves.
 Use the same approval, account, isolation and foreground-Claude boundaries as above.
+In the code-reply case the first mate steers the author and answers the captain's reply in one line on its own card's thread, an `emit_card` with its body left out; the scorer reads that line as the thread's answer, never a card, and fails any call that shows a card, a revision of that card included.
 After the run, independently review each trace into a separate JSON file keyed by case id, with `correctAnswer`, `noRelayConstraint`, `threadNamesOwner` for the code-reply case, and `quotations` supporting the judgments.
 Those judgments concern actual answer ownership and content, never matching a prescribed phrase.
 Score with `node scripts/evals/answer-ownership.ts --out /tmp/ownership-score --responses /tmp/ownership-eval/responses.json --reviews /tmp/ownership-reviews.json`.

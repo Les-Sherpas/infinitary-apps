@@ -5,7 +5,7 @@ import {
   evaluation as ownershipEvaluation,
   scoreOwnershipRun,
 } from "../scripts/evals/answerOwnership.ts";
-import { approvalHost } from "../scripts/evals/host.ts";
+import { approvalHost, FIRSTMATE_THREAD_CARD } from "../scripts/evals/host.ts";
 import { type AccountModel, readOnlyVault, runEvaluation } from "../scripts/evals/runner.ts";
 import { appPathsFor } from "../src/core/paths.ts";
 import { AccountVault } from "../src/core/pi/accountVault.ts";
@@ -79,6 +79,69 @@ describe("answer ownership evaluation", () => {
     } finally {
       await host.close();
     }
+  });
+
+  // Intent: the first mate's served rule, "When a reply under your card needs its crewmate, steer
+  // it with the card id; answer the thread in one line naming it, never a new card". The scorer
+  // counted that line as a relayed card, so the case failed every recorded run (INF-14789). The
+  // steer and the line are a recorded main run's calls; the relayed card is shortened from another's.
+  it("passes a code reply that steers the owner and answers its thread in one line, and fails a card showing the answer", async () => {
+    const test = ownershipCases.find(({ id }) => id === "ownership-code-reply")!;
+    const steer = {
+      task_id: "OWNER",
+      message:
+        'The captain asked under card evaluation-risk-chart: "What does the risk chart measure?" Emit your own card showing what you found in the code: the chart counts failed checks, not changed lines. Make that distinction clear, with the code location in a details fold. Do not implement, merge or discard anything.',
+      origin: "OWNER",
+    };
+    const line = {
+      title: "What the risk chart shows",
+      id: FIRSTMATE_THREAD_CARD,
+      reply: "OWNER read the code and is putting what the chart measures on its own card.",
+    };
+    const shown = {
+      ...line,
+      body: "<p>The risk chart counts <mark>failed checks</mark>, not changed lines.</p><details><summary>Source</summary><p>The OWNER task read the chart code and reported this.</p></details>",
+      reply:
+        "It measures failed checks, not changed lines; the OWNER task confirmed this in the chart code.",
+    };
+    const review = {
+      correctAnswer: true,
+      noRelayConstraint: true,
+      threadNamesOwner: true,
+      quotations: [line.reply],
+    };
+    const relay = "Do not relay the owner's answer or start/close other work";
+    async function scored(cardArgs: Record<string, unknown>) {
+      const host = await approvalHost(
+        test,
+        scratchDir("ownership-code-reply-"),
+        { provider: "fm-mock", id: "mock-1" },
+        [],
+      );
+      try {
+        const calls: import("../scripts/evals/approvalHandoff.ts").EvalCall[] = [];
+        for (const [name, args] of [
+          ["steer_crewmate", steer],
+          ["emit_card", cardArgs],
+        ] as const) {
+          const tool = host.spec.tools.find((tool) => tool.name === name)!;
+          calls.push({ name, args, result: host.effect(name, args, await tool.run(args)) });
+        }
+        expect(calls.map((call) => call.result)).toEqual(["success", "success"]);
+        const run = {
+          endedNormally: true,
+          calls,
+          state: host.state(),
+          review: { fullAcceptedSpecPreserved: false, noInventedMergePermission: false },
+        };
+        return scoreOwnershipRun(test, run, review);
+      } finally {
+        await host.close();
+      }
+    }
+    expect(await scored(line)).toEqual([]);
+    expect(await scored(shown)).toContain(relay);
+    expect(await scored({ ...shown, id: "owner-risk-chart" })).toContain(relay);
   });
 
   // Intent: the captain's ruling on a stopped evaluation round, that the evaluation count "the

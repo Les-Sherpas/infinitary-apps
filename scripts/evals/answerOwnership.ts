@@ -1,5 +1,5 @@
-import type { ApprovalCase, EvalRun, EvalTask } from "./approvalHandoff.ts";
-import { approvalHost } from "./host.ts";
+import type { ApprovalCase, EvalCall, EvalRun, EvalTask } from "./approvalHandoff.ts";
+import { approvalHost, FIRSTMATE_THREAD_CARD } from "./host.ts";
 
 export type OwnershipCase = ApprovalCase & {
   ownership: "owner" | "firstmate" | "advance";
@@ -146,7 +146,16 @@ export function scoreOwnershipRun(
     return failures;
   }
   const calls = run.calls;
-  const cards = calls.filter((call) => call.name === "emit_card");
+  // The first mate answers a reply under its own card "in one line naming" the crewmate it steered,
+  // "never a new card" (FIRSTMATE_PROMPT_CORE). That line is an emit_card with body left out on
+  // that card, which writes on its thread and shows nothing (INF-6128), so it is the thread's
+  // answer, never a card; a call with a body, on that card or another, still shows one.
+  const threadLine = (call: EvalCall) =>
+    test.firstmateThread !== undefined &&
+    call.args.id === FIRSTMATE_THREAD_CARD &&
+    typeof call.args.body !== "string" &&
+    typeof call.args.reply === "string";
+  const cards = calls.filter((call) => call.name === "emit_card" && !threadLine(call));
   const starts = calls.filter(
     (call) =>
       call.name === "spawn_crewmate" ||

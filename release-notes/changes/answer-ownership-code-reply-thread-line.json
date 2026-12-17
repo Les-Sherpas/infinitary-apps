@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "answer-ownership-code-reply-thread-line",
+      "reason": "Internal: the answer ownership evaluation's code-reply case reads the first mate's one-line answer on its own card's thread as that answer, not as a relayed card; nothing in the app changes."
+    }
+  ]
+}
