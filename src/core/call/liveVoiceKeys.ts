@@ -12,7 +12,7 @@ import type { SettingsStore } from "../storage/settingsStore";
  * key"): kept in Secrets as a hidden entry of the `live-voice` consumer and
  * spent only through this broker, which sends it to Google's own address
  * for one of two requests: the list of live models, and a one-session token
- * that opens one call. The key never leaves Secrets; the token opens one
+ * for each session a call opens. The key never leaves Secrets; the token opens one
  * session and expires. A computer without Secrets offers no Gemini model.
  */
 
@@ -60,7 +60,7 @@ export type LiveVoiceKeys = {
   remove(): Promise<void>;
   /** The live models the key reaches, from Google's own list. */
   models(): Promise<KeyedOutcome<GeminiLiveModel[]>>;
-  /** A one-session token for a call. */
+  /** A one-session token for one session of a call. */
   token(): Promise<KeyedOutcome<string>>;
 };
 
