@@ -424,16 +424,23 @@ function screensSlept(app: ElectronApplication) {
 
 /**
  * The system's idle time as the app reads it from now on: untouched for ten
- * minutes and counting, or someone back at the computer touching it every
- * few seconds.
+ * minutes and counting, or touched once just now by someone back at the
+ * computer. Each reading counts in `idleReadings`.
  */
 function idleTime(app: ElectronApplication, someoneBack: boolean) {
   return app.evaluate(({ powerMonitor }, back) => {
     const since = Date.now();
-    powerMonitor.getSystemIdleTime = back
-      ? () => Math.floor(((Date.now() - since) % 3_000) / 1_000)
-      : () => 600 + Math.floor((Date.now() - since) / 1_000);
+    const counted = globalThis as unknown as { idleReadings?: number };
+    powerMonitor.getSystemIdleTime = () => {
+      counted.idleReadings = (counted.idleReadings ?? 0) + 1;
+      const seconds = Math.floor((Date.now() - since) / 1_000);
+      return back ? seconds : 600 + seconds;
+    };
   }, someoneBack);
+}
+
+function idleReadings(app: ElectronApplication) {
+  return app.evaluate(() => (globalThis as unknown as { idleReadings?: number }).idleReadings ?? 0);
 }
 
 // INF-5528's answer and the captain's choice ("As the default, with a switch
@@ -506,6 +513,13 @@ test("ambient music plays again at a touch or an unlock after a screen wake the 
     await idleTime(app, false);
     await screensSlept(app);
     await expect.poll(() => player(page)).toBe("away");
+    // The app counts a touch only between two of its idle readings since the
+    // screens slept, the first READ_TOUCH_EVERY_MS after them
+    // (src/main/presenceWatch.ts), so a touch before that reading is never
+    // seen. Nothing else reads the idle time while nobody is here, so the
+    // person comes back once the app read them gone.
+    const readings = await idleReadings(app);
+    await expect.poll(() => idleReadings(app)).toBeGreaterThan(readings);
     await idleTime(app, true);
     await expect.poll(() => player(page)).toBe("playing");
 
