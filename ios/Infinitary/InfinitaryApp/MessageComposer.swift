@@ -98,7 +98,8 @@ struct MessageComposer: View {
             // AnyLayout moves the same controls; neither rotation nor a tab creates a second draft.
             draftLayout {
                 if !photos.isEmpty {
-                    PhonePhotoChips(photos: $photos, look: $look, identifier: "photo-chip", typing: focused, here: enabled) { focused = true }
+                    PhonePhotoChips(photos: $photos, look: $look, identifier: "photo-chip", typing: focused,
+                                    here: enabled && messageContext.cardsVisible) { focused = true }
                         .frame(maxWidth: compact ? PhonePhotoChips.pair : .infinity)
                 }
                 // INF-1517, the captain's pick from ChatGPT's input: 48 points tall, the photo glyph 16 points in,

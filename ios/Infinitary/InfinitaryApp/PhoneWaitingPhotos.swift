@@ -22,11 +22,10 @@ struct PhonePhotoChips: View {
     let identifier: String
     /// The box's field holds the focus, so the ring never takes the keys from it.
     let typing: Bool
-    /// The box is the one shown: a card beside it, a card's other side and a message box under a maximized card keep
-    /// their rows mounted, and only the shown one's may hold the ring and the keys.
+    /// The box is the one shown: a card beside it, a card's other side and a message box under a maximized card or behind
+    /// another tab keep their rows mounted, and only the shown one's may hold the ring and the keys.
     var here = true
     let focusField: () -> Void
-    @Environment(PhoneMessageContext.self) private var messageContext
 
     private static let side: CGFloat = 44
     private static let target: CGFloat = 28
@@ -58,8 +57,6 @@ struct PhonePhotoChips: View {
         }
         .onChange(of: typing) { _, typing in if typing { look.ring = nil } }
         .onChange(of: here) { _, here in if !here { look.ring = nil } }
-        .onChange(of: look.ring != nil) { _, ringed in messageContext.waitingPhotosTakeKeys = ringed }
-        .onDisappear { if look.ring != nil { look.ring = nil; messageContext.waitingPhotosTakeKeys = false } }
     }
 
     private func chip(_ photo: PhonePhoto) -> some View {
@@ -110,8 +107,9 @@ extension View {
         }
     }
 
-    /// The viewer a box's waiting photo opens in. It hangs from the box, not its row of photos, which leaves with the last
-    /// photo and is built again as the device turns.
+    /// The viewer a box's waiting photo opens in, and the box's claim on the keys while one is ringed. Both hang from the
+    /// box, not its row of photos, which leaves with the last photo and is built again as the device turns or a card lays
+    /// out anew once its field lets the keyboard go.
     func waitingPhotoViewer(_ photos: Binding<[PhonePhoto]>, _ look: Binding<PhonePhotoLook>, session: ReadOnlySession,
                             focusField: @escaping () -> Void) -> some View {
         onChange(of: look.wrappedValue.open) { _, open in if open != nil { look.wrappedValue.covered = true } }
@@ -132,6 +130,18 @@ extension View {
             }) {
             PhoneWaitingPhotoViewer(photos: photos, look: look, session: session)
         }
+        .onChange(of: photos.wrappedValue.isEmpty) { _, empty in if empty { look.wrappedValue.ring = nil } }
+        .modifier(PhonePhotoRingClaim(ringed: look.wrappedValue.ring != nil))
+    }
+}
+
+private struct PhonePhotoRingClaim: ViewModifier {
+    let ringed: Bool
+    @Environment(PhoneMessageContext.self) private var messageContext
+    func body(content: Content) -> some View {
+        content
+            .onChange(of: ringed) { _, ringed in messageContext.waitingPhotosTakeKeys = ringed }
+            .onDisappear { if ringed { messageContext.waitingPhotosTakeKeys = false } }
     }
 }
 

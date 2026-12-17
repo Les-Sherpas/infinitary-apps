@@ -434,12 +434,22 @@ struct PhoneBrowsingKeys: UIViewRepresentable {
         // UIKit can restore the active responder after a sheet; sync still never claims it behind one.
         override var canBecomeFirstResponder: Bool { active }
         override func didMoveToWindow() { super.didMoveToWindow(); sync() }
+        private static weak var holder: Responder?
+        override func becomeFirstResponder() -> Bool {
+            let holds = super.becomeFirstResponder()
+            if holds { Self.holder = self }
+            return holds
+        }
         override func resignFirstResponder() -> Bool {
             let left = super.resignFirstResponder()
             if left, active, let onLost {
                 lost = true
-                // A field can take the keys inside a SwiftUI update, which may not change state.
-                DispatchQueue.main.async { onLost() }
+                // A field can take the keys inside a SwiftUI update, which may not change state. Another owner of these keys
+                // is no field: it is this one drawn anew elsewhere, or a sheet's, after which this one takes them back.
+                DispatchQueue.main.async { [weak self] in
+                    guard let self else { return }
+                    if window != nil, Self.holder?.isFirstResponder != true { onLost() } else { lost = false }
+                }
             }
             return left
         }
