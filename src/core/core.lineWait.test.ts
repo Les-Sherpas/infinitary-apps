@@ -11,6 +11,7 @@ import { startMockProvider } from "../../tests/e2e/mockProvider";
 import { latestServedTurn } from "../../tests/e2e/providerRequest";
 import { fakeHost, waitFor } from "../../tests/helpers/bootedCore";
 import { scratchDir } from "../../tests/helpers/scratchDirs";
+import { resetCrewGroups, startCrewGroups } from "./crewGroups";
 import { type Core, startCore } from "./index";
 import { catalogRefreshesSettled } from "./pi/modelRuntime";
 import * as processResources from "./placed/processResources";
@@ -20,7 +21,8 @@ import { FIRSTMATE_RECIPIENT, InboxStore } from "./storage/inboxStore";
 import { seedTask } from "./tasks/seedTask";
 
 // INF-7916 part 2: use the home feed, persisted inbox, real first-mate
-// delivery and supervisor; stand in for system sampling, peer transport and the model.
+// delivery and supervisor; stand in for system sampling, the crew's memory
+// groups, peer transport and the model.
 it("serves one heavy-run wait and bounds the same hold by join time after admission", async () => {
   const dir = scratchDir("home-line-wait-");
   const provider = await startMockProvider();
@@ -33,6 +35,20 @@ it("serves one heavy-run wait and bounds the same hold by join time after admiss
   const groupSpy = vi
     .spyOn(process, "kill")
     .mockImplementation((pid, signal) => (pid === -119 && signal === 0 ? true : kill(pid, signal)));
+  // Where the computer's own systemd holds task programs in groups, the line caps
+  // every claim at the crew's ceiling read from that computer, which can sit under
+  // this test's 8 GiB claim (docs/heavy-runs.md). The core starts the groups once
+  // per process, so this start, made before both boots, is the one they keep: no
+  // groups and no ceiling, as on a Mac, whatever computer runs the test.
+  resetCrewGroups();
+  await startCrewGroups({
+    platform: "darwin",
+    uid: 501,
+    env: {},
+    read: () => undefined,
+    exists: () => false,
+    run: async () => ({ ok: false, out: "" }),
+  });
   const off = process.env.PI_OFFLINE;
   process.env.PI_OFFLINE = "1";
   mkdirSync(join(dir, "auth"), { recursive: true });
@@ -252,6 +268,7 @@ it("serves one heavy-run wait and bounds the same hold by join time after admiss
     groupSpy.mockRestore();
     processSpy.mockRestore();
     clockSpy.mockRestore();
+    resetCrewGroups();
     if (off === undefined) delete process.env.PI_OFFLINE;
     else process.env.PI_OFFLINE = off;
   }
