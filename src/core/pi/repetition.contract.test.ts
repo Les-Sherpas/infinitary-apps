@@ -747,7 +747,7 @@ describe("incremental completed-operation repetition", () => {
     }
     session.recordPath = recordPath;
     const seen: ToolObservation[] = [];
-    const stop = await followCompletions(
+    const following = await followCompletions(
       session,
       (event) => {
         if (event.type === "tool_observation") seen.push(event);
@@ -777,11 +777,13 @@ describe("incremental completed-operation repetition", () => {
         toolName: "read",
         isError: false,
       });
-      await nextTask();
+      // The pass that event started hands its observation on only once the
+      // completion journal's thread keeps it.
+      await following.caughtUp();
       expect(reads).toBe(opened + 1);
       expect(seen.map((observation) => observation.source)).toEqual(["source.jsonl:read-end"]);
     } finally {
-      await stop();
+      await following();
     }
   });
 
