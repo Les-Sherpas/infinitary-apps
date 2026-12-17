@@ -2017,7 +2017,7 @@ A choice saved in `devices/address.json` is read no more.
 Pairing follows this Mac's network while the connection runs (`PairingAddresses.followNetwork`, `src/core/devices/pairingAddresses.ts`), which the shell starts beside the connection.
 Nothing tells the app when an address comes or goes, so pairing looks at this Mac's own private addresses every five seconds, on the background's rest clock (`docs/architecture.md`, "The rest clock"), and tells its listeners once a change has held for two looks in a row.
 A moment off the network while this Mac changes Wi-Fi is no change.
-The connection then listens on the addresses this Mac has now, in a new listening run (`docs/connection.md`).
+The connection then listens on the addresses this Mac has now, and closes only the links of devices that came in on an address that went away (`docs/connection.md`).
 Settings -> Devices is sent where devices find this Mac, whole, each time it reads differently (`inf:devices:addresses`), so its rows follow with the tab open.
 The list then says a computer still looks for this Mac at its old address, per address (above, "Finding the home again").
 A development run may keep the connection to loopback at a port of its own with `INFINITARY_CONNECTION_LOOPBACK_PORT`: pairing then sees no private address, so a link names `127.0.0.1` at that port and the connection listens there alone; a packaged app ignores it.
