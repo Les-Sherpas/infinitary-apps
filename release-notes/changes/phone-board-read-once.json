@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "phone-board-read-once",
+      "kind": "fix",
+      "area": "tasks",
+      "title": "Your phone reads Tasks once when a task changes while it connects",
+      "body": "When a task changed while your iPhone, iPad or Android phone was still reading Tasks from your computer, it read the whole list a second time. On a large list that took longer, and when you came back to the app later, Tasks could redraw once more after it had caught up. The phone now adds the change to the list it is reading and reads it again only when a change is missing.",
+      "noPicture": "Tasks shows the same rows before and after; only how many times the phone reads them changes, which a still picture does not show.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

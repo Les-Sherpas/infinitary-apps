@@ -65,7 +65,7 @@ import { phoneBackgroundWaits } from "./phoneBackgroundWaits";
 import { keepHarbourCardFiles } from "./phoneCardFiles";
 import { phoneCardReadControls } from "./phoneCardReads";
 import { carriedHeard, raiseCarriedCard, showCarriedPast } from "./phoneCarried";
-import { awayTraffic, closeCatchUpBoard, openCatchUpBoard } from "./phoneCatchUp";
+import { phoneCatchUpCommands } from "./phoneCatchUp";
 import { controlBody } from "./phoneControlBody";
 import { clearPhoneCards, phoneCrewCardCommand, raiseGoogleQuestionCard } from "./phoneCrewCards";
 import { phoneGoogleControls, startPhoneGoogle } from "./phoneGoogle";
@@ -751,7 +751,12 @@ export async function startPhoneHome(
   let boardTasks = 0;
   const awayCards: string[] = [];
   const heavyCards = phoneHeavyCards(core, { awayCards, until });
-  const catchUpBoard: string[] = [];
+  const catchUp = phoneCatchUpCommands(core, {
+    nextBoardTask: () => ++boardTasks,
+    awayCards,
+    until,
+    letBoardPushesGo: () => boardHold?.pushes?.(),
+  });
   const ssh = phoneSshControls(root, userData);
   const control = createServer(async (request, response) => {
     const [_, supplied, command] = (request.url ?? "").split("/");
@@ -2889,20 +2894,8 @@ export async function startPhoneHome(
           result = { id: added.id };
           break;
         }
-        case "POST catch-up-board":
-          result = await openCatchUpBoard(core, catchUpBoard);
-          break;
-        case "POST away-traffic":
-          result = await awayTraffic(core, { nextBoardTask: () => ++boardTasks, awayCards, until });
-          break;
         case "POST emote":
           core.events.emit("inf:event", { type: "firstmate_emote", emote: "ponder" });
-          result = { ok: true };
-          break;
-        case "POST away-cleanup":
-          for (const card of awayCards.splice(0))
-            core.services.supervisor.closeCard(card, { kind: "firstmate" }, "Catch-up test");
-          closeCatchUpBoard(core, catchUpBoard);
           result = { ok: true };
           break;
         case "POST empty-cards":
@@ -3230,11 +3223,12 @@ export async function startPhoneHome(
           result = { ok: true, before: { ...readings } };
           await removeEveryDevice(core, await controlBody(request));
           break;
-        // The stand-in Google (tests/helpers/phoneGoogle.ts) answers first; the heavy cards, the appearance commands, the take-over, the brings, a computer that cannot confirm, the secret uses, the project filter, the tasks-rest part, the run card, the launch pictures, the panels' runbook, app panel and press controls and the new cards answer every other request.
+        // The stand-in Google (tests/helpers/phoneGoogle.ts) answers first; the heavy cards, the catch-up commands, the appearance commands, the take-over, the brings, a computer that cannot confirm, the secret uses, the project filter, the tasks-rest part, the run card, the launch pictures, the panels' runbook, app panel and press controls and the new cards answer every other request.
         default:
           result = await phoneCrewCardCommand(core, `${request.method} ${command}`);
           result ??= await moveReach.command(`${request.method} ${command}`);
           result ??= await heavyCards.command(`${request.method} ${command}`);
+          result ??= await catchUp.command(`${request.method} ${command}`);
           result ??= await ssh.command(`${request.method} ${command}`, request);
           result ??=
             (await google.answer(`${request.method} ${command}`)) ??
