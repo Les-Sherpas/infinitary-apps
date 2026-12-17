@@ -1,5 +1,5 @@
 import { createHash, randomUUID } from "node:crypto";
-import type { SecretUseFailure } from "@shared/secrets";
+import type { SecretUseFailure } from "@shared/secretUseFailure";
 import type { SecretAskAnswer, SecretAskInput, SecretAskStatus } from "./asks";
 import { type BrokeredUse, brokerInputDigest, validBrokeredUse } from "./brokers";
 import {

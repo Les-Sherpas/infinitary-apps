@@ -1,5 +1,5 @@
 import { join } from "node:path";
-import { secretUseFailureSchema } from "@shared/secrets";
+import { secretUseFailureSchema } from "@shared/secretUseFailure";
 import { describe, expect, it } from "vitest";
 import { failureOf, NO_CHANNEL_CODE, NO_CHANNEL_LEADS } from "./useFailure";
 

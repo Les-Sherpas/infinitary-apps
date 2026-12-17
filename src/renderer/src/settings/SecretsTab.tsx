@@ -25,11 +25,11 @@ import {
   type SecretEntryInput,
   type SecretsView,
   secretEntryInputSchema,
-  secretFailureWords,
   secretsCrewOff,
   secretsRecoveryCannotConfirm,
   secretsRestartWords,
 } from "@shared/secrets";
+import { secretFailureWords } from "@shared/secretUseFailure";
 import {
   type FormEvent,
   useCallback,

@@ -1,7 +1,7 @@
 import type { FileHandle } from "node:fs/promises";
 import { lstat } from "node:fs/promises";
 import { dirname, isAbsolute, relative, resolve, sep } from "node:path";
-import type { SecretUseFailure } from "@shared/secrets";
+import type { SecretUseFailure } from "@shared/secretUseFailure";
 
 /**
  * How much of a failed run's error output Infinitary reads to work out its

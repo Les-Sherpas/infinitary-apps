@@ -2,6 +2,7 @@ import { z } from "zod";
 import { HERE } from "./deviceNames.ts";
 import { formatList, formatNumber } from "./i18n/format.ts";
 import * as m from "./i18n/messages.generated.ts";
+import { secretUseFailureSchema } from "./secretUseFailure.ts";
 
 export const secretRefSchema = z.string().regex(/^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/);
 export const secretRuleSchema = z.strictObject({
@@ -36,23 +37,6 @@ export const SECRET_STATE_WORDS: Record<z.infer<typeof secretStateSchema>, strin
   unavailable: "Unavailable",
   unknown: "Outcome unknown",
 };
-/** The Use history's words for why a run failed (docs/secrets.md, "Why a run failed"). */
-export function secretFailureWords(failure: SecretUseFailure): string {
-  switch (failure.reason) {
-    case "not-started":
-      return m.settingsSecretsFailedNotStarted();
-    case "signal":
-      return m.settingsSecretsFailedSignal({ signal: failure.signal });
-    case "task-command":
-      return m.settingsSecretsFailedTaskCommand();
-    case "missing-beside":
-      return m.settingsSecretsFailedMissingBeside();
-    case "read-only-copy":
-      return m.settingsSecretsFailedReadOnlyCopy();
-    case "names-copy":
-      return m.settingsSecretsFailedNamesCopy();
-  }
-}
 /** An app service that keeps hidden entries of its own outside Integrations (docs/secrets.md, "App sign-ins"). */
 export const secretConsumerSchema = z.enum([
   "usage-report",
@@ -105,28 +89,6 @@ export const secretMetadataSchema = z.strictObject({
    */
   unnamed: z.literal(true).optional(),
 });
-/**
- * Why a protected run failed, from a closed list Infinitary works out itself
- * (docs/secrets.md, "Why a run failed"): the system refused to start it
- * (`not-started`, with its error code), a signal ended it, or its error output held a
- * string only Infinitary knows - its own task command's no-channel lines, a
- * missing file beside the run's private copy, a file argument's read-only
- * copy with exit 126, or the private copy itself. Never output text.
- */
-export const secretUseFailureSchema = z.union([
-  z.strictObject({
-    reason: z.literal("not-started"),
-    code: z.enum(["ENOENT", "EACCES", "ENOEXEC", "other"]),
-  }),
-  z.strictObject({
-    reason: z.literal("signal"),
-    signal: z.string().regex(/^SIG[A-Z0-9]{2,12}$/),
-  }),
-  z.strictObject({
-    reason: z.enum(["task-command", "missing-beside", "read-only-copy", "names-copy"]),
-  }),
-]);
-export type SecretUseFailure = z.infer<typeof secretUseFailureSchema>;
 export const secretUseSchema = z.strictObject({
   request: z.string(),
   state: secretStateSchema,

@@ -1,7 +1,8 @@
 import { randomUUID } from "node:crypto";
 import { open, readdir, readFile, rename, rm, stat } from "node:fs/promises";
 import { basename, dirname, join } from "node:path";
-import { secretHistorySchema, secretUseFailureSchema } from "@shared/secrets";
+import { secretHistorySchema } from "@shared/secrets";
+import { secretUseFailureSchema } from "@shared/secretUseFailure";
 import { z } from "zod";
 import type { RuleEffect } from "./authority";
 import { canonical, type RootKeys, syncDirectory, writePrivateFile } from "./custody";

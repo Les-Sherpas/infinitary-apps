@@ -27,7 +27,7 @@ import {
   sep,
   win32,
 } from "node:path";
-import type { SecretUseFailure } from "@shared/secrets";
+import type { SecretUseFailure } from "@shared/secretUseFailure";
 import { hostPlatform } from "../platform";
 import { windowsGit } from "../windowsGit";
 import { readRunOutput, type SourceOutput } from "./bringOutput";

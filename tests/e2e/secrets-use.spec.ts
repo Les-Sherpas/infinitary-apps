@@ -11,8 +11,8 @@ import {
   SECRET_DEVICE_WORDS,
   SECRET_STATE_WORDS,
   SECRETS_WORDS,
-  secretFailureWords,
 } from "../../src/shared/secrets";
+import { secretFailureWords } from "../../src/shared/secretUseFailure";
 import { connectClient } from "../helpers/connectionClient";
 import { scratchDir } from "../helpers/scratchDirs";
 import { selectDevice } from "./deviceFixtures";

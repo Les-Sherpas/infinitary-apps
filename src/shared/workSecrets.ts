@@ -1,5 +1,6 @@
 import { z } from "zod";
-import { secretStateSchema, secretUseFailureSchema } from "./secrets";
+import { secretStateSchema } from "./secrets";
+import { secretUseFailureSchema } from "./secretUseFailure";
 
 /**
  * The shapes a computer that runs work and its home exchange for a task's
