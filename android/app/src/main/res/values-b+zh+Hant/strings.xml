@@ -7808,7 +7808,6 @@
     <string name="shareReportSend">送出檢舉</string>
     <string name="shareReportTaken">謝謝。你的檢舉已送出。</string>
     <string name="shareSayWhy">說明原因</string>
-    <string name="shareScriptsOff">這個頁面顯示卡片時不執行卡片自己的指令碼，所以會動的部分會保持靜止。</string>
     <string name="shareSharedBy">由 %1$s 分享</string>
     <string name="shareSharedCard">一張分享的卡片</string>
     <string name="shareTakeItBack">收回</string>

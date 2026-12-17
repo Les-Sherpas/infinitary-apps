@@ -7808,7 +7808,6 @@
     <string name="shareReportSend">신고 보내기</string>
     <string name="shareReportTaken">감사해요. 신고를 보냈어요.</string>
     <string name="shareSayWhy">이유 적기</string>
-    <string name="shareScriptsOff">이 페이지는 카드 자체 스크립트 없이 카드를 보여 줘서 움직이는 부분이 멈춰 있어요.</string>
     <string name="shareSharedBy">%1$s 님이 공유함</string>
     <string name="shareSharedCard">공유된 카드</string>
     <string name="shareTakeItBack">되돌리기</string>

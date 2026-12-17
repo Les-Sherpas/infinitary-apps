@@ -35,9 +35,8 @@ A request a card's script makes through the bridge is refused.
 
 `tests/share-page/containment.spec.ts` measures, in Chromium, Firefox and WebKit, whether a framed card with its scripts on can reach another site.
 The frame's policy stops every request a script makes, but every engine lets the card open a WebRTC connection, which can carry what the card read to a server it names, and no page policy closes it.
-So the page never runs a card's own scripts: the card draws without them, and a line under it says its moving parts stay still.
+So a card that carries scripts of its own is never drawn on the page: the page shows only a warning that the card cannot be shown on the web and why.
 The app's own scripts - the bridge and the vote script - run everywhere.
-The page's `inf-uncontained` setting can show a warning page instead, for a card that carries scripts.
 
 ## Votes
 
@@ -101,5 +100,5 @@ The release workflow builds both at the release's version and attaches them to t
 
 `pnpm exec playwright test --config playwright.share-page.config.ts` runs the page in Chromium, Firefox and WebKit at 390 and 1280 px.
 `share-page.yml` runs them on GitHub's hosted Linux for each pushed task branch and pull request that touches the page, its sealing, its frame or its words; Firefox starts only there.
-Its setup builds the page for local addresses, makes each saved card in `tests/share-page/cards/`, kept as the app saved it and left out of the linter, into an envelope as the app does, and serves the page, the frame and a collector at three addresses (`tests/share-page/server.ts`).
+Its setup builds the page for local addresses, makes each saved card in `tests/share-page/cards/`, kept as the app saved it and left out of the linter (`plan-without-preview.html` is the saved plan card with its playable preview taken out, the shape of a plan card without one), into an envelope as the app does, and serves the page, the frame and a collector at three addresses (`tests/share-page/server.ts`).
 The tests run against a stand-in of the share service (`tests/share-page/standIn.ts`), which follows the service's rules for what a viewer sees; with `SHARE_SERVICE=http://localhost:8787` they run against the service itself under `wrangler dev`, which the stand-in's pause and report lists skip.

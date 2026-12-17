@@ -17,6 +17,21 @@ test("a key that does not open the card says so", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "This link does not open" })).toBeVisible();
 });
 
+/**
+ * The captain's pick on INF-14511's question: no engine keeps a framed card's scripts from reaching another computer,
+ * so a card carrying any shows the warning page, never the card. The saved plan card carries its playable preview.
+ */
+test("a card with scripts of its own shows the warning page instead of the card", async ({
+  page,
+}) => {
+  const shared = await share(envelopes()[2]!);
+  await page.goto(shared.url);
+  await expect(
+    page.getByRole("heading", { name: "This card cannot be shown on the web" }),
+  ).toBeVisible();
+  await expect(page.locator("iframe")).toHaveCount(0);
+});
+
 test("an ended link is gone, live and on a new visit", async ({ page }) => {
   const shared = await share(envelopes()[1]!);
   await open(page, shared.url);

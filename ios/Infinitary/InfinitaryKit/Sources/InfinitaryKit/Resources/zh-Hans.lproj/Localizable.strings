@@ -7043,7 +7043,6 @@
 "shareReportSend" = "发送举报";
 "shareReportTaken" = "谢谢。你的举报已发送。";
 "shareSayWhy" = "说明原因";
-"shareScriptsOff" = "这个页面显示卡片时不运行卡片自身的脚本，所以会动的部分会保持静止。";
 "shareSharedBy" = "由 %1$@ 分享";
 "shareSharedCard" = "一张分享的卡片";
 "shareTakeItBack" = "撤回";

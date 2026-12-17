@@ -7808,7 +7808,6 @@
     <string name="shareReportSend">Gửi báo cáo</string>
     <string name="shareReportTaken">Cảm ơn bạn. Báo cáo đã được gửi.</string>
     <string name="shareSayWhy">Cho biết lý do</string>
-    <string name="shareScriptsOff">Trang này hiển thị thẻ mà không chạy script riêng của thẻ, nên các phần chuyển động sẽ đứng yên.</string>
     <string name="shareSharedBy">Do %1$s chia sẻ</string>
     <string name="shareSharedCard">Một thẻ được chia sẻ</string>
     <string name="shareTakeItBack">Rút lại</string>

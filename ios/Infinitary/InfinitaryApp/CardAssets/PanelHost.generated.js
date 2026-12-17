@@ -220949,39 +220949,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Say why`;
   }
-  function shareScriptsOff() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `تعرض هذه الصفحة البطاقة دون نصوصها البرمجية الخاصة، لذا تبقى أجزاؤها المتحركة ثابتة.`;
-      case "de":
-        return `Diese Seite zeigt die Karte ohne ihre eigenen Skripte, daher bleiben ihre beweglichen Teile stehen.`;
-      case "es":
-        return `Esta página muestra la tarjeta sin sus propios scripts, así que sus partes móviles se quedan quietas.`;
-      case "fr":
-        return `Cette page affiche la carte sans ses propres scripts, ses éléments animés restent donc immobiles.`;
-      case "ja":
-        return `このページはカード独自のスクリプトなしでカードを表示するため、動く部分は止まったままです。`;
-      case "ko":
-        return `이 페이지는 카드 자체 스크립트 없이 카드를 보여 줘서 움직이는 부분이 멈춰 있어요.`;
-      case "pl":
-        return `Ta strona pokazuje kartę bez jej własnych skryptów, więc ruchome elementy pozostają nieruchome.`;
-      case "pt-BR":
-        return `Esta página mostra o cartão sem os scripts dele, então as partes animadas ficam paradas.`;
-      case "ru":
-        return `Эта страница показывает карточку без её собственных скриптов, поэтому её подвижные части остаются на месте.`;
-      case "vi":
-        return `Trang này hiển thị thẻ mà không chạy script riêng của thẻ, nên các phần chuyển động sẽ đứng yên.`;
-      case "zh-Hans":
-        return `这个页面显示卡片时不运行卡片自身的脚本，所以会动的部分会保持静止。`;
-      case "zh-Hant":
-        return `這個頁面顯示卡片時不執行卡片自己的指令碼，所以會動的部分會保持靜止。`;
-      case "en-XA":
-        return `[Ţĥîš þáĝé šĥöŵš ţĥé çáŕð ŵîţĥöûţ îţš öŵñ šçŕîþţš, šö îţš ɱöṽîñĝ þáŕţš šţáý šţîļļ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮This page shows the card without its own scripts, so its moving parts stay still.‬`;
-    }
-    return `This page shows the card without its own scripts, so its moving parts stay still.`;
-  }
   function shareSharedBy(input2) {
     const name = input2.name;
     switch (currentLanguage()) {
@@ -251877,7 +251844,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     shareReportSend,
     shareReportTaken,
     shareSayWhy,
-    shareScriptsOff,
     shareSharedBy,
     shareSharedCard,
     shareTakeItBack,
@@ -258522,7 +258488,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "shareReportSend": [],
     "shareReportTaken": [],
     "shareSayWhy": [],
-    "shareScriptsOff": [],
     "shareSharedBy": ["name"],
     "shareSharedCard": [],
     "shareTakeItBack": [],

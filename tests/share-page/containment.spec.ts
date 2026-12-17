@@ -58,20 +58,32 @@ test.beforeEach(async () => {
   await collected();
 });
 
-test("the share page's frame keeps a hostile card from reaching another site", async ({ page }) => {
-  const card = { ...envelopes()[1]!, title: "Hostile card", html: HOSTILE_HTML };
-  const shared = await share(card);
+/** The same card with its scripts left out: everything its markup alone tries to load stays in. */
+test("the share page's frame keeps a hostile card's markup from reaching another site", async ({
+  page,
+}) => {
+  const html = HOSTILE_HTML.replace(/<script[\s\S]*?<\/script>/g, "");
+  const shared = await share({ ...envelopes()[1]!, title: "Hostile card", html });
   const frame = await open(page, shared.url);
   await expect(frame.getByText("A card that tries to reach another site.")).toBeVisible();
-  // The card's own script never runs: the measurement below shows WebRTC gets out of every engine's frame.
-  await expect(frame.locator("#alive")).toHaveCount(0);
+  expect(await escapes(page)).toEqual([]);
+});
+
+/** With its scripts, the measurement below says no frame can hold it: the page shows its warning and draws nothing. */
+test("a hostile card with scripts gets the warning page and reaches nothing", async ({ page }) => {
+  const shared = await share({ ...envelopes()[1]!, title: "Hostile card", html: HOSTILE_HTML });
+  await page.goto(shared.url);
+  await expect(
+    page.getByRole("heading", { name: "This card cannot be shown on the web" }),
+  ).toBeVisible();
+  await expect(page.locator("iframe")).toHaveCount(0);
   expect(await escapes(page)).toEqual([]);
 });
 
 /**
  * The measurement the page's rule rests on: the frame exactly as the page makes it, with the card's scripts on. Its
  * policy stops every request a script makes, so what still arrives comes only over WebRTC, which no page policy
- * covers in any engine; that is why the page never runs a card's scripts. A request arriving here would mean the
+ * covers in any engine; that is why the page draws no card that carries scripts. A request arriving here would mean the
  * frame's policy itself broke.
  */
 test("a framed card's script reaches another computer only through WebRTC", async ({ page }) => {
@@ -107,9 +119,13 @@ test("a framed card's script reaches another computer only through WebRTC", asyn
 test("the collector hears a card that is not framed", async ({ page }) => {
   await page.goto(`${C}/`);
   await page.evaluate(
+    // The script's form submit navigates this page; started after the evaluate returns, it cannot destroy the
+    // evaluate's own context mid-call.
     ({ html, script }) => {
-      document.body.innerHTML = html;
-      new Function(script)();
+      setTimeout(() => {
+        document.body.innerHTML = html;
+        new Function(script)();
+      });
     },
     {
       html: HOSTILE_HTML.replace(/<script>[\s\S]*<\/script>/, ""),

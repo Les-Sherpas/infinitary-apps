@@ -7808,7 +7808,6 @@
     <string name="shareReportSend">報告を送信</string>
     <string name="shareReportTaken">ありがとうございます。報告を送信しました。</string>
     <string name="shareSayWhy">理由を書く</string>
-    <string name="shareScriptsOff">このページはカード独自のスクリプトなしでカードを表示するため、動く部分は止まったままです。</string>
     <string name="shareSharedBy">%1$s が共有</string>
     <string name="shareSharedCard">共有されたカード</string>
     <string name="shareTakeItBack">取り消す</string>

@@ -8570,7 +8570,6 @@
     <string name="shareReportSend">Отправить жалобу</string>
     <string name="shareReportTaken">Спасибо. Жалоба отправлена.</string>
     <string name="shareSayWhy">Объясните почему</string>
-    <string name="shareScriptsOff">Эта страница показывает карточку без её собственных скриптов, поэтому её подвижные части остаются на месте.</string>
     <string name="shareSharedBy">Поделился: %1$s</string>
     <string name="shareSharedCard">Общая карточка</string>
     <string name="shareTakeItBack">Отозвать</string>

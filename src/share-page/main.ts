@@ -63,12 +63,6 @@ const config = {
   frameOrigin: meta("inf-frame-origin"),
   turnstileScript: meta("inf-turnstile-script"),
   turnstileSite: meta("inf-turnstile-site"),
-  /**
-   * What a card with its own scripts gets, since no engine keeps them from reaching another computer: the card drawn
-   * without them, or a page saying it cannot be shown here.
-   */
-  uncontained:
-    meta("inf-uncontained") === "warning" ? ("warning" as const) : ("no-scripts" as const),
 };
 
 function meta(name: string): string {
@@ -305,8 +299,9 @@ class SharedPage {
   }
 
   private async openFrame(): Promise<void> {
-    const scripted = /<script[\s>/]/i.test(this.card.html);
-    if (scripted && config.uncontained === "warning") {
+    // No engine keeps a framed card's own scripts from reaching another computer (WebRTC gets out of every sandbox
+    // and policy; docs/card-links.md), so a card that carries any is not drawn here at all.
+    if (/<script[\s>/]/i.test(this.card.html)) {
       gonePage("uncontained");
       throw new Error("uncontained");
     }
@@ -327,12 +322,7 @@ class SharedPage {
       },
     });
     this.cardBox.setAttribute("aria-busy", "true");
-    if (scripted)
-      this.cardBox.replaceChildren(
-        this.frame.element,
-        el("p", { class: "muted small" }, m.shareScriptsOff()),
-      );
-    else this.cardBox.replaceChildren(this.frame.element);
+    this.cardBox.replaceChildren(this.frame.element);
   }
 
   private connect(): void {

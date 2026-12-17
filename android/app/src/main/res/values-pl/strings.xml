@@ -8570,7 +8570,6 @@
     <string name="shareReportSend">Wyślij zgłoszenie</string>
     <string name="shareReportTaken">Dziękujemy. Zgłoszenie zostało wysłane.</string>
     <string name="shareSayWhy">Napisz, dlaczego</string>
-    <string name="shareScriptsOff">Ta strona pokazuje kartę bez jej własnych skryptów, więc ruchome elementy pozostają nieruchome.</string>
     <string name="shareSharedBy">Udostępnia: %1$s</string>
     <string name="shareSharedCard">Udostępniona karta</string>
     <string name="shareTakeItBack">Wycofaj</string>

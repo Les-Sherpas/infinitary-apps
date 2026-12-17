@@ -31,7 +31,6 @@ export default async function setup(): Promise<() => Promise<void>> {
     service: "",
     turnstileScript: SHARE_TEST.turnstileScript,
     turnstileSite: "stand-in-site",
-    uncontained: "no-scripts",
   });
   const cards = JSON.parse(
     readFileSync(join(import.meta.dirname, "cards/cards.json"), "utf8"),

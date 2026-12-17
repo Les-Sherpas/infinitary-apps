@@ -7302,7 +7302,6 @@ public enum PhoneMessages {
     public static func `shareReportSend`() -> String { PhoneWords.format("shareReportSend", []) }
     public static func `shareReportTaken`() -> String { PhoneWords.format("shareReportTaken", []) }
     public static func `shareSayWhy`() -> String { PhoneWords.format("shareSayWhy", []) }
-    public static func `shareScriptsOff`() -> String { PhoneWords.format("shareScriptsOff", []) }
     public static func `shareSharedBy`(`name`: String) -> String { PhoneWords.format("shareSharedBy", [`name`]) }
     public static func `shareSharedCard`() -> String { PhoneWords.format("shareSharedCard", []) }
     public static func `shareTakeItBack`() -> String { PhoneWords.format("shareTakeItBack", []) }
@@ -15306,7 +15305,6 @@ extension PhoneWords {
         "shareReportSend": [],
         "shareReportTaken": [],
         "shareSayWhy": [],
-        "shareScriptsOff": [],
         "shareSharedBy": ["name"],
         "shareSharedCard": [],
         "shareTakeItBack": [],

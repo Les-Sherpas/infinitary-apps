@@ -8062,7 +8062,6 @@
     <string name="shareReportSend">Send report</string>
     <string name="shareReportTaken">Thanks. Your report was sent.</string>
     <string name="shareSayWhy">Say why</string>
-    <string name="shareScriptsOff">This page shows the card without its own scripts, so its moving parts stay still.</string>
     <string name="shareSharedBy">Shared by %1$s</string>
     <string name="shareSharedCard">A shared card</string>
     <string name="shareTakeItBack">Take it back</string>

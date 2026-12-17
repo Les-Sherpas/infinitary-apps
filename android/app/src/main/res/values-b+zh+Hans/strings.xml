@@ -7808,7 +7808,6 @@
     <string name="shareReportSend">发送举报</string>
     <string name="shareReportTaken">谢谢。你的举报已发送。</string>
     <string name="shareSayWhy">说明原因</string>
-    <string name="shareScriptsOff">这个页面显示卡片时不运行卡片自身的脚本，所以会动的部分会保持静止。</string>
     <string name="shareSharedBy">由 %1$s 分享</string>
     <string name="shareSharedCard">一张分享的卡片</string>
     <string name="shareTakeItBack">撤回</string>

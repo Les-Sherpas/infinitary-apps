@@ -6475,7 +6475,6 @@
   {"said":{"m":"shareReportSend"},"words":"Send report"},
   {"said":{"m":"shareReportTaken"},"words":"Thanks. Your report was sent."},
   {"said":{"m":"shareSayWhy"},"words":"Say why"},
-  {"said":{"m":"shareScriptsOff"},"words":"This page shows the card without its own scripts, so its moving parts stay still."},
   {"said":{"m":"shareSharedBy","a":{"name":"‹name›"}},"words":"Shared by ‹name›"},
   {"said":{"m":"shareSharedCard"},"words":"A shared card"},
   {"said":{"m":"shareTakeItBack"},"words":"Take it back"},

@@ -7043,7 +7043,6 @@
 "shareReportSend" = "送出檢舉";
 "shareReportTaken" = "謝謝。你的檢舉已送出。";
 "shareSayWhy" = "說明原因";
-"shareScriptsOff" = "這個頁面顯示卡片時不執行卡片自己的指令碼，所以會動的部分會保持靜止。";
 "shareSharedBy" = "由 %1$@ 分享";
 "shareSharedCard" = "一張分享的卡片";
 "shareTakeItBack" = "收回";

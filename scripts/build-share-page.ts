@@ -14,7 +14,7 @@ import { REPO_ROOT } from "./moduleRunner.ts";
  * repository serves.
  *
  *   node scripts/build-share-page.ts --out <folder> [--archive <folder> --version <version>] [--page-origin ...] [--frame-origin ...]
- *     [--service ...] [--turnstile-script ...] [--turnstile-site ...] [--uncontained no-scripts|warning]
+ *     [--service ...] [--turnstile-script ...] [--turnstile-site ...]
  *
  * Without options it builds the published page's addresses. A test build names its own local addresses.
  */
@@ -38,7 +38,6 @@ export type SharePageOptions = {
   service: string;
   turnstileScript: string;
   turnstileSite: string;
-  uncontained: "no-scripts" | "warning";
 };
 
 function originOf(address: string): string {
@@ -102,7 +101,6 @@ function addresses(options: SharePageOptions): Plugin {
     INF_FRAME_ORIGIN: options.frameOrigin,
     INF_TURNSTILE_SCRIPT: options.turnstileScript,
     INF_TURNSTILE_SITE: options.turnstileSite,
-    INF_UNCONTAINED: options.uncontained,
   };
   return {
     name: "share-page-addresses",
@@ -203,11 +201,8 @@ if (import.meta.main) {
       service: { type: "string", default: "" },
       "turnstile-script": { type: "string", default: TURNSTILE_SCRIPT },
       "turnstile-site": { type: "string", default: TURNSTILE_SITE },
-      uncontained: { type: "string", default: "no-scripts" },
     },
   });
-  if (values.uncontained !== "no-scripts" && values.uncontained !== "warning")
-    throw new Error("--uncontained is no-scripts or warning");
   const options: SharePageOptions = {
     out: values.out,
     pageOrigin: originOf(values["page-origin"]),
@@ -215,7 +210,6 @@ if (import.meta.main) {
     service: values.service,
     turnstileScript: values["turnstile-script"],
     turnstileSite: values["turnstile-site"],
-    uncontained: values.uncontained,
   };
   await buildSharePage(options);
   console.log(`Built the share page in ${relative(process.cwd(), options.out) || "."}`);

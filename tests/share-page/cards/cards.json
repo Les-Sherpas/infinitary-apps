@@ -1,6 +1,6 @@
 [
   {
-    "file": "plan.html",
+    "file": "plan-without-preview.html",
     "title": "Plan: a reading list the team shares",
     "author": "Sam",
     "width": "full",
@@ -16,6 +16,16 @@
     "buttons": [
       { "id": "no-scripts", "label": "Draw without its scripts there" },
       { "id": "warning", "label": "Show the warning page there" }
+    ]
+  },
+  {
+    "file": "plan.html",
+    "title": "Plan: a reading list the team shares",
+    "author": "Sam",
+    "width": "full",
+    "buttons": [
+      { "id": "approve", "label": "Approve and build" },
+      { "id": "revise", "label": "Revise the plan" }
     ]
   }
 ]

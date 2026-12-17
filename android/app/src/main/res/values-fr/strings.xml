@@ -8316,7 +8316,6 @@
     <string name="shareReportSend">Envoyer le signalement</string>
     <string name="shareReportTaken">Merci. Votre signalement a été envoyé.</string>
     <string name="shareSayWhy">Dites pourquoi</string>
-    <string name="shareScriptsOff">Cette page affiche la carte sans ses propres scripts, ses éléments animés restent donc immobiles.</string>
     <string name="shareSharedBy">Partagée par %1$s</string>
     <string name="shareSharedCard">Une carte partagée</string>
     <string name="shareTakeItBack">Reprendre</string>
