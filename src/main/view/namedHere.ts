@@ -25,7 +25,7 @@ import type { TimelineContentKind, TimelineReading } from "@shared/timeline";
  *   captain's or a crewmate's words;
  * - in a task's record, each Activity line it marks the same way, each
  *   reading of its timeline the host, its own steering or the first mate
- *   wrote, and its newest problem;
+ *   wrote, its newest problem, and why its start could not begin;
  * - each card it wrote itself (`author: "host"`): its title and body, in
  *   every answer and push a card rides;
  * - a refusal it answers, in the shapes the contract's refusals take: the
@@ -92,8 +92,10 @@ function namedLine(line: FeedLine, name: () => string): FeedLine {
  * each Activity line it marks (`saidHere`), folded ones included, with the
  * pull request a line links moved with its words; each timeline reading
  * that writer wrote, which the record's Activity draws in place of its line
- * (`namedReading`); and its newest problem (`plainProblem`). The brief, the
- * crewmate's words and the captain's stay as written.
+ * (`namedReading`); its newest problem (`plainProblem`); and why its start
+ * could not begin (`startNotice`), which the host wrote from the same failure
+ * as its own Activity line. The brief, the crewmate's words and the
+ * captain's stay as written.
  */
 function namedDetail(answer: unknown, name: () => string): unknown {
   if (!answer || typeof answer !== "object" || !Array.isArray((answer as TaskDetail).activityLog))
@@ -112,6 +114,9 @@ function namedDetail(answer: unknown, name: () => string): unknown {
       ? { timeline: detail.timeline.map((reading) => namedReading(reading, words)) }
       : {}),
     problem: detail.problem === null ? null : hereAs(detail.problem, words),
+    ...(detail.startNotice
+      ? { startNotice: { ...detail.startNotice, reason: hereAs(detail.startNotice.reason, words) } }
+      : {}),
   };
 }
 

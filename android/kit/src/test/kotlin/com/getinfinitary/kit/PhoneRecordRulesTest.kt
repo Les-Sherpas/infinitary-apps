@@ -112,6 +112,18 @@ class PhoneRecordRulesTest {
         assertEquals("Working, 40m", PhoneTaskTime.laneRead(working))
     }
 
+    /**
+     * INF-14767: why a start could not begin is the computer's own words, as its Activity line for the same failure is,
+     * so the record's bar names the computer the phone shows where the reason says this computer. The board's row and
+     * the record's own read both read it with that computer's name (`PhoneTask.read`'s `home`).
+     */
+    @Test fun theBarNamesTheComputerWhereWhyItCouldNotStartSaysThisComputer() {
+        val row = recorded["cases"].list.first { it["name"].text == "could not start" }["row"] as JsonObject
+        fun missing(on: String) = "Mac Studio cannot get INF-10918's work: its starting ref refs/infinitary/kept/525d77ca is missing on $on."
+        val sent = JsonObject(row + (json(mapOf("startNotice" to mapOf("reason" to missing("this computer")))) as JsonObject))
+        assertEquals("Could not start. ${missing("MacBook Pro")}", PhoneRecord.startNotice(PhoneTask.read(sent, "MacBook Pro")))
+    }
+
     /** A time the phone cannot read leaves out the Timeline tab and keeps the record; a lane it does not know is left out. */
     @Test fun aTimeThePhoneCannotReadLeavesOutOnlyTheTab() {
         val row = recorded["cases"].list.first { it["name"].text == "working, its time read" }["row"] as JsonObject
