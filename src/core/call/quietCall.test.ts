@@ -77,7 +77,7 @@ beforeEach(async () => {
   calls = new Calls({
     offered: true,
     voices: models,
-    firstMate: { converse: async (turn) => turn.onAsk("ask-1") },
+    firstMate: { converse: async (turn) => turn.onAsk("ask-1"), spokenOnCall: () => {} },
     card: () => undefined,
     onEvent: () => () => {},
     recordUsage: () => {},
