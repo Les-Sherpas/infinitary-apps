@@ -423,7 +423,7 @@ const LEDGER: { rule: string; home: Home; says: string }[] = [
   },
   {
     rule: "a model named for a task, filed or started, keeps that task (INF-849)",
-    home: { tool: "update_task" },
+    home: { guide: "task-settings" },
     says: "When the user names a model, pass override_model_id (start_now starts it): it keeps its key and links; never drop it to spawn a replacement.",
   },
   {
@@ -865,6 +865,28 @@ const LEDGER: { rule: string; home: Home; says: string }[] = [
     rule: "the plan is skipped only for one nameable place, no changed rule and a result checkable by looking",
     home: "sequences",
     says: "Skip the plan only when you can name one place the change touches, no rule, state transition, or meaning changes, and the result is checkable by looking.",
+  },
+  // The trim after the outside-action moments moved a task's named settings and what
+  // move_task waits for and keeps into the task-settings guide.
+  {
+    rule: "the captain's words moving started work to another model switch it in place, keeping its cards",
+    home: { guide: "task-settings" },
+    says: "When their words keep started work going on another model, named or described (stronger, cheaper, another provider), override_model_id switches it in place, keeping its cards",
+  },
+  {
+    rule: "Decision cards set to choose act at once on the crewmate's default and recommended answers",
+    home: { guide: "task-settings" },
+    says: "choose takes its crewmate's default action and recommended answers at once and shows a note",
+  },
+  {
+    rule: "a moved task keeps its key, branch, uncommitted work, files and record",
+    home: { guide: "task-settings" },
+    says: "A moved task keeps its key, branch, uncommitted work, files and record, and continues in a new conversation there on the same model.",
+  },
+  {
+    rule: "files git ignores go with the old copy unless keep names them",
+    home: { guide: "task-settings" },
+    says: "Files git ignores stay behind and go with the old copy unless keep names them.",
   },
 ];
 
