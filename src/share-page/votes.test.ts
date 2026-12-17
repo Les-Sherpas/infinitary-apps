@@ -1,5 +1,5 @@
-import { describe, expect, it } from "vitest";
 import { newShareKey, shareKeys } from "@shared/share/sealing";
+import { describe, expect, it } from "vitest";
 import { buttonState, pressed, type Tally, voteBook, voteState } from "./votes";
 
 // The captain's answer "votes_shown=after" on INF-14427: someone who has not voted on a question sees how many voted,

@@ -13,6 +13,7 @@ const NONCE_BYTES = 12;
 /** AES-GCM's tag in bytes, written after the ciphertext. */
 const TAG_BYTES = 16;
 /** The salt every derivation uses: a version, so a later scheme derives different keys from the same link key. */
+// i18n-exempt: key derivation bytes, never shown as words
 const DERIVATION_SALT = "infinitary share v1";
 
 const encoder = new TextEncoder();

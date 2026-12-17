@@ -218473,6 +218473,3353 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The project address changed. Show a new merge card.`;
   }
+  function shareAddNote() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إضافة ملاحظة`;
+      case "de":
+        return `Notiz hinzufügen`;
+      case "es":
+        return `Añadir una nota`;
+      case "fr":
+        return `Ajouter une note`;
+      case "ja":
+        return `メモを追加`;
+      case "ko":
+        return `메모 추가`;
+      case "pl":
+        return `Dodaj uwagę`;
+      case "pt-BR":
+        return `Adicionar uma nota`;
+      case "ru":
+        return `Добавить пометку`;
+      case "vi":
+        return `Thêm ghi chú`;
+      case "zh-Hans":
+        return `添加批注`;
+      case "zh-Hant":
+        return `新增筆記`;
+      case "en-XA":
+        return `[Åðð á ñöţé ~~~~]`;
+      case "ar-XB":
+        return `‮Add a note‬`;
+    }
+    return `Add a note`;
+  }
+  function shareAddNoteOnWords() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إضافة ملاحظة`;
+      case "de":
+        return `Notiz hinzufügen`;
+      case "es":
+        return `Añadir una nota`;
+      case "fr":
+        return `Ajouter une note`;
+      case "ja":
+        return `メモを追加`;
+      case "ko":
+        return `메모 추가`;
+      case "pl":
+        return `Dodaj uwagę`;
+      case "pt-BR":
+        return `Adicionar uma nota`;
+      case "ru":
+        return `Добавить пометку`;
+      case "vi":
+        return `Thêm ghi chú`;
+      case "zh-Hans":
+        return `添加批注`;
+      case "zh-Hant":
+        return `新增筆記`;
+      case "en-XA":
+        return `[Åðð á ñöţé ~~~~]`;
+      case "ar-XB":
+        return `‮Add a note‬`;
+    }
+    return `Add a note`;
+  }
+  function shareAddYourName() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إضافة اسمك`;
+      case "de":
+        return `Deinen Namen hinzufügen`;
+      case "es":
+        return `Añade tu nombre`;
+      case "fr":
+        return `Ajouter votre nom`;
+      case "ja":
+        return `名前を追加`;
+      case "ko":
+        return `이름 추가`;
+      case "pl":
+        return `Dodaj swoje imię`;
+      case "pt-BR":
+        return `Adicione seu nome`;
+      case "ru":
+        return `Добавить своё имя`;
+      case "vi":
+        return `Thêm tên của bạn`;
+      case "zh-Hans":
+        return `添加你的名字`;
+      case "zh-Hant":
+        return `加上你的名字`;
+      case "en-XA":
+        return `[Åðð ýöûŕ ñáɱé ~~~~~]`;
+      case "ar-XB":
+        return `‮Add your name‬`;
+    }
+    return `Add your name`;
+  }
+  function shareAuthorNote(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${name} (شارك هذه البطاقة)`;
+      case "de":
+        return `${name} (hat diese Karte geteilt)`;
+      case "es":
+        return `${name} (compartió esta tarjeta)`;
+      case "fr":
+        return `${name} (a partagé cette carte)`;
+      case "ja":
+        return `${name}（このカードを共有した人）`;
+      case "ko":
+        return `${name} (이 카드를 공유한 사람)`;
+      case "pl":
+        return `${name} (udostępnia tę kartę)`;
+      case "pt-BR":
+        return `${name} (compartilhou este cartão)`;
+      case "ru":
+        return `${name} (поделился этой карточкой)`;
+      case "vi":
+        return `${name} (người chia sẻ thẻ này)`;
+      case "zh-Hans":
+        return `${name}（分享了这张卡片）`;
+      case "zh-Hant":
+        return `${name}（分享了這張卡片）`;
+      case "en-XA":
+        return `[${name} (šĥáŕéð ţĥîš çáŕð) ~~~~~~~]`;
+      case "ar-XB":
+        return `${name}‮ (shared this card)‬`;
+    }
+    return `${name} (shared this card)`;
+  }
+  function shareCancel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إلغاء`;
+      case "de":
+        return `Abbrechen`;
+      case "es":
+        return `Cancelar`;
+      case "fr":
+        return `Annuler`;
+      case "ja":
+        return `キャンセル`;
+      case "ko":
+        return `취소`;
+      case "pl":
+        return `Anuluj`;
+      case "pt-BR":
+        return `Cancelar`;
+      case "ru":
+        return `Отменить`;
+      case "vi":
+        return `Hủy`;
+      case "zh-Hans":
+        return `取消`;
+      case "zh-Hant":
+        return `取消`;
+      case "en-XA":
+        return `[Çáñçéļ ~~]`;
+      case "ar-XB":
+        return `‮Cancel‬`;
+    }
+    return `Cancel`;
+  }
+  function shareClearAnchor() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إزالة`;
+      case "de":
+        return `Entfernen`;
+      case "es":
+        return `Quitar`;
+      case "fr":
+        return `Retirer`;
+      case "ja":
+        return `外す`;
+      case "ko":
+        return `제거`;
+      case "pl":
+        return `Usuń`;
+      case "pt-BR":
+        return `Remover`;
+      case "ru":
+        return `Убрать`;
+      case "vi":
+        return `Gỡ`;
+      case "zh-Hans":
+        return `移除`;
+      case "zh-Hant":
+        return `移除`;
+      case "en-XA":
+        return `[Ŕéɱöṽé ~~]`;
+      case "ar-XB":
+        return `‮Remove‬`;
+    }
+    return `Remove`;
+  }
+  function shareClearAnchorLabel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إيقاف إشارة هذه الملاحظة إليه`;
+      case "de":
+        return `Diese Notiz nicht mehr darauf zeigen lassen`;
+      case "es":
+        return `Dejar de señalarlo con esta nota`;
+      case "fr":
+        return `Ne plus le désigner avec cette note`;
+      case "ja":
+        return `このメモで指し示すのをやめる`;
+      case "ko":
+        return `이 메모로 가리키지 않기`;
+      case "pl":
+        return `Przestań to wskazywać tą uwagą`;
+      case "pt-BR":
+        return `Parar de apontar esta nota para isso`;
+      case "ru":
+        return `Больше не указывать на это пометкой`;
+      case "vi":
+        return `Ngừng để ghi chú này chỉ vào đó`;
+      case "zh-Hans":
+        return `让这条批注不再指向它`;
+      case "zh-Hant":
+        return `讓這則筆記不再指向它`;
+      case "en-XA":
+        return `[Šţöþ þöîñţîñĝ ţĥîš ñöţé áţ îţ ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Stop pointing this note at it‬`;
+    }
+    return `Stop pointing this note at it`;
+  }
+  function shareClose() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إغلاق`;
+      case "de":
+        return `Schließen`;
+      case "es":
+        return `Cerrar`;
+      case "fr":
+        return `Fermer`;
+      case "ja":
+        return `閉じる`;
+      case "ko":
+        return `닫기`;
+      case "pl":
+        return `Zamknij`;
+      case "pt-BR":
+        return `Fechar`;
+      case "ru":
+        return `Закрыть`;
+      case "vi":
+        return `Đóng`;
+      case "zh-Hans":
+        return `关闭`;
+      case "zh-Hant":
+        return `關閉`;
+      case "en-XA":
+        return `[Çļöšé ~~]`;
+      case "ar-XB":
+        return `‮Close‬`;
+    }
+    return `Close`;
+  }
+  function shareCounted() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `صوتك محسوب.`;
+      case "de":
+        return `Deine Stimme zählt.`;
+      case "es":
+        return `Tu voto cuenta.`;
+      case "fr":
+        return `Votre vote compte.`;
+      case "ja":
+        return `あなたの票は数えられています。`;
+      case "ko":
+        return `내 투표가 반영돼요.`;
+      case "pl":
+        return `Twój głos się liczy.`;
+      case "pt-BR":
+        return `Seu voto conta.`;
+      case "ru":
+        return `Ваш голос учтён.`;
+      case "vi":
+        return `Phiếu của bạn đã được tính.`;
+      case "zh-Hans":
+        return `你的投票已计入。`;
+      case "zh-Hant":
+        return `你的投票已計入。`;
+      case "en-XA":
+        return `[Ýöûŕ ṽöţé çöûñţš. ~~~~~~]`;
+      case "ar-XB":
+        return `‮Your vote counts.‬`;
+    }
+    return `Your vote counts.`;
+  }
+  function shareCountedAsGuest(input2) {
+    const guest = input2.guest;
+    switch (currentLanguage()) {
+      case "ar":
+        return `حُسب صوتك باسم الزائر ${guest}.`;
+      case "de":
+        return `Gezählt als Gast ${guest}.`;
+      case "es":
+        return `Contado como Invitado ${guest}.`;
+      case "fr":
+        return `Compté comme Invité ${guest}.`;
+      case "ja":
+        return `ゲスト ${guest} として数えられています。`;
+      case "ko":
+        return `게스트 ${guest}(으)로 집계됐어요.`;
+      case "pl":
+        return `Policzono jako Gość ${guest}.`;
+      case "pt-BR":
+        return `Contado como Convidado ${guest}.`;
+      case "ru":
+        return `Учтён как Гость ${guest}.`;
+      case "vi":
+        return `Đã tính là Khách ${guest}.`;
+      case "zh-Hans":
+        return `已计为访客 ${guest}。`;
+      case "zh-Hant":
+        return `已計為訪客 ${guest}。`;
+      case "en-XA":
+        return `[Çöûñţéð áš Ĝûéšţ ${guest}. ~~~~~~]`;
+      case "ar-XB":
+        return `‮Counted as Guest ‬${guest}‮.‬`;
+    }
+    return `Counted as Guest ${guest}.`;
+  }
+  function shareCountedAsName(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `حُسب صوتك باسم ${name}.`;
+      case "de":
+        return `Gezählt als ${name}.`;
+      case "es":
+        return `Contado como ${name}.`;
+      case "fr":
+        return `Compté comme ${name}.`;
+      case "ja":
+        return `${name} として数えられています。`;
+      case "ko":
+        return `${name}(으)로 집계됐어요.`;
+      case "pl":
+        return `Policzono jako ${name}.`;
+      case "pt-BR":
+        return `Contado como ${name}.`;
+      case "ru":
+        return `Учтён как ${name}.`;
+      case "vi":
+        return `Đã tính là ${name}.`;
+      case "zh-Hans":
+        return `已计为 ${name}。`;
+      case "zh-Hant":
+        return `已計為 ${name}。`;
+      case "en-XA":
+        return `[Çöûñţéð áš ${name}. ~~~~]`;
+      case "ar-XB":
+        return `‮Counted as ‬${name}‮.‬`;
+    }
+    return `Counted as ${name}.`;
+  }
+  function shareDamagedHeading() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هذا الرابط لا يُفتح`;
+      case "de":
+        return `Dieser Link öffnet sich nicht`;
+      case "es":
+        return `Este enlace no se abre`;
+      case "fr":
+        return `Ce lien ne s’ouvre pas`;
+      case "ja":
+        return `このリンクは開けません`;
+      case "ko":
+        return `이 링크는 열리지 않아요`;
+      case "pl":
+        return `Ten link się nie otwiera`;
+      case "pt-BR":
+        return `Este link não abre`;
+      case "ru":
+        return `Эта ссылка не открывается`;
+      case "vi":
+        return `Liên kết này không mở được`;
+      case "zh-Hans":
+        return `这个链接打不开`;
+      case "zh-Hant":
+        return `這個連結無法開啟`;
+      case "en-XA":
+        return `[Ţĥîš ļîñķ ðöéš ñöţ öþéñ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This link does not open‬`;
+    }
+    return `This link does not open`;
+  }
+  function shareDamagedSaid() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مفتاحه لا يطابق البطاقة. اطلب من مرسله الرابط كاملًا مرة أخرى.`;
+      case "de":
+        return `Sein Schlüssel passt nicht zur Karte. Bitte die Person, die ihn geschickt hat, noch einmal um den ganzen Link.`;
+      case "es":
+        return `Su clave no coincide con la tarjeta. Pide de nuevo el enlace completo a quien te lo envió.`;
+      case "fr":
+        return `Sa clé ne correspond pas à la carte. Redemandez le lien complet à la personne qui vous l’a envoyé.`;
+      case "ja":
+        return `リンクのキーがカードと一致しません。送ってくれた人に、リンク全体をもう一度送ってもらってください。`;
+      case "ko":
+        return `링크의 키가 카드와 맞지 않아요. 보낸 사람에게 전체 링크를 다시 요청하세요.`;
+      case "pl":
+        return `Jego klucz nie pasuje do karty. Poproś osobę, która go wysłała, o cały link jeszcze raz.`;
+      case "pt-BR":
+        return `A chave dele não corresponde ao cartão. Peça o link completo de novo a quem o enviou.`;
+      case "ru":
+        return `Её ключ не подходит к карточке. Попросите того, кто её прислал, отправить всю ссылку ещё раз.`;
+      case "vi":
+        return `Khóa của liên kết không khớp với thẻ. Hãy nhờ người đã gửi gửi lại toàn bộ liên kết.`;
+      case "zh-Hans":
+        return `它的密钥与卡片不匹配。请让发送者重新发来完整的链接。`;
+      case "zh-Hant":
+        return `它的金鑰與卡片不符。請傳送者再傳一次完整的連結。`;
+      case "en-XA":
+        return `[Îţš ķéý ðöéš ñöţ ɱáţçĥ ţĥé çáŕð. Åšķ ŵĥöéṽéŕ šéñţ îţ ƒöŕ ţĥé ŵĥöļé ļîñķ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Its key does not match the card. Ask whoever sent it for the whole link again.‬`;
+    }
+    return `Its key does not match the card. Ask whoever sent it for the whole link again.`;
+  }
+  function shareDecided(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `اتخذ ${name} القرار. التصويت مغلق.`;
+      case "de":
+        return `${name} hat entschieden. Die Abstimmung ist geschlossen.`;
+      case "es":
+        return `${name} ya decidió. La votación está cerrada.`;
+      case "fr":
+        return `${name} a décidé. Le vote est clos.`;
+      case "ja":
+        return `${name} が決定しました。投票は締め切られています。`;
+      case "ko":
+        return `${name} 님이 결정했어요. 투표가 마감됐어요.`;
+      case "pl":
+        return `${name}: decyzja zapadła. Głosowanie jest zamknięte.`;
+      case "pt-BR":
+        return `${name} decidiu. A votação está encerrada.`;
+      case "ru":
+        return `${name}: решение принято. Голосование закрыто.`;
+      case "vi":
+        return `${name} đã quyết định. Bình chọn đã đóng.`;
+      case "zh-Hans":
+        return `${name} 已做出决定。投票已结束。`;
+      case "zh-Hant":
+        return `${name} 已做出決定。投票已截止。`;
+      case "en-XA":
+        return `[${name} ĥáš ðéçîðéð. Ṽöţîñĝ îš çļöšéð. ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${name}‮ has decided. Voting is closed.‬`;
+    }
+    return `${name} has decided. Voting is closed.`;
+  }
+  function shareDecidedSaid(input2) {
+    const name = input2.name;
+    const said = input2.said;
+    switch (currentLanguage()) {
+      case "ar":
+        return `اتخذ ${name} القرار: ${said}. التصويت مغلق.`;
+      case "de":
+        return `${name} hat entschieden: ${said}. Die Abstimmung ist geschlossen.`;
+      case "es":
+        return `${name} ya decidió: ${said}. La votación está cerrada.`;
+      case "fr":
+        return `${name} a décidé : ${said}. Le vote est clos.`;
+      case "ja":
+        return `${name} が決定しました：${said}。投票は締め切られています。`;
+      case "ko":
+        return `${name} 님이 결정했어요: ${said}. 투표가 마감됐어요.`;
+      case "pl":
+        return `${name}: decyzja zapadła – ${said}. Głosowanie jest zamknięte.`;
+      case "pt-BR":
+        return `${name} decidiu: ${said}. A votação está encerrada.`;
+      case "ru":
+        return `${name}: решение принято — ${said}. Голосование закрыто.`;
+      case "vi":
+        return `${name} đã quyết định: ${said}. Bình chọn đã đóng.`;
+      case "zh-Hans":
+        return `${name} 已做出决定：${said}。投票已结束。`;
+      case "zh-Hant":
+        return `${name} 已做出決定：${said}。投票已截止。`;
+      case "en-XA":
+        return `[${name} ĥáš ðéçîðéð: ${said}. Ṽöţîñĝ îš çļöšéð. ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${name}‮ has decided: ‬${said}‮. Voting is closed.‬`;
+    }
+    return `${name} has decided: ${said}. Voting is closed.`;
+  }
+  function shareDecidesNote(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `القرار لـ ${name}. الأصوات والملاحظات للاستئناس فقط.`;
+      case "de":
+        return `${name} entscheidet. Stimmen und Notizen dienen nur als Hinweis.`;
+      case "es":
+        return `${name} decide. Los votos y las notas solo sirven de orientación.`;
+      case "fr":
+        return `${name} décide. Les votes et les notes ne servent qu’à éclairer.`;
+      case "ja":
+        return `決めるのは ${name} です。投票とメモは参考情報です。`;
+      case "ko":
+        return `결정은 ${name} 님이 해요. 투표와 메모는 참고용이에요.`;
+      case "pl":
+        return `Decyzję podejmuje ${name}. Głosy i uwagi są tylko wskazówką.`;
+      case "pt-BR":
+        return `${name} decide. Votos e notas servem só como referência.`;
+      case "ru":
+        return `Решает ${name}. Голоса и пометки служат лишь подсказкой.`;
+      case "vi":
+        return `${name} là người quyết định. Phiếu và ghi chú chỉ để tham khảo.`;
+      case "zh-Hans":
+        return `由 ${name} 决定。投票和批注仅供参考。`;
+      case "zh-Hant":
+        return `由 ${name} 決定。投票和筆記僅供參考。`;
+      case "en-XA":
+        return `[${name} ðéçîðéš. Ṽöţéš áñð ñöţéš öñļý îñƒöŕɱ. ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${name}‮ decides. Votes and notes only inform.‬`;
+    }
+    return `${name} decides. Votes and notes only inform.`;
+  }
+  function shareDelete() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حذف`;
+      case "de":
+        return `Löschen`;
+      case "es":
+        return `Eliminar`;
+      case "fr":
+        return `Supprimer`;
+      case "ja":
+        return `削除`;
+      case "ko":
+        return `삭제`;
+      case "pl":
+        return `Usuń`;
+      case "pt-BR":
+        return `Excluir`;
+      case "ru":
+        return `Удалить`;
+      case "vi":
+        return `Xóa`;
+      case "zh-Hans":
+        return `删除`;
+      case "zh-Hant":
+        return `刪除`;
+      case "en-XA":
+        return `[Ðéļéţé ~~]`;
+      case "ar-XB":
+        return `‮Delete‬`;
+    }
+    return `Delete`;
+  }
+  function shareEarlierVersion() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `على إصدار سابق`;
+      case "de":
+        return `Zu einer früheren Version`;
+      case "es":
+        return `En una versión anterior`;
+      case "fr":
+        return `Sur une version précédente`;
+      case "ja":
+        return `以前のバージョンに対して`;
+      case "ko":
+        return `이전 버전 기준`;
+      case "pl":
+        return `Do wcześniejszej wersji`;
+      case "pt-BR":
+        return `Em uma versão anterior`;
+      case "ru":
+        return `К прежней версии`;
+      case "vi":
+        return `Trên một phiên bản trước`;
+      case "zh-Hans":
+        return `针对较早的版本`;
+      case "zh-Hant":
+        return `針對較早的版本`;
+      case "en-XA":
+        return `[Öñ áñ éáŕļîéŕ ṽéŕšîöñ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮On an earlier version‬`;
+    }
+    return `On an earlier version`;
+  }
+  function shareEndedHeading() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `انتهى هذا الرابط`;
+      case "de":
+        return `Dieser Link gilt nicht mehr`;
+      case "es":
+        return `Este enlace ya no está activo`;
+      case "fr":
+        return `Ce lien n’est plus actif`;
+      case "ja":
+        return `このリンクは終了しました`;
+      case "ko":
+        return `이 링크는 종료됐어요`;
+      case "pl":
+        return `Ten link już nie działa`;
+      case "pt-BR":
+        return `Este link foi encerrado`;
+      case "ru":
+        return `Эта ссылка больше не действует`;
+      case "vi":
+        return `Liên kết này đã kết thúc`;
+      case "zh-Hans":
+        return `这个链接已失效`;
+      case "zh-Hant":
+        return `這個連結已失效`;
+      case "en-XA":
+        return `[Ţĥîš ļîñķ ĥáš éñðéð ~~~~~~~]`;
+      case "ar-XB":
+        return `‮This link has ended‬`;
+    }
+    return `This link has ended`;
+  }
+  function shareEndedSaid() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حُذفت بطاقته وأصواته وملاحظاته.`;
+      case "de":
+        return `Seine Karte, Stimmen und Notizen wurden gelöscht.`;
+      case "es":
+        return `Su tarjeta, sus votos y sus notas se eliminaron.`;
+      case "fr":
+        return `Sa carte, ses votes et ses notes ont été supprimés.`;
+      case "ja":
+        return `カード、投票、メモは削除されました。`;
+      case "ko":
+        return `카드와 투표, 메모가 삭제됐어요.`;
+      case "pl":
+        return `Jego karta, głosy i uwagi zostały usunięte.`;
+      case "pt-BR":
+        return `O cartão, os votos e as notas dele foram excluídos.`;
+      case "ru":
+        return `Её карточка, голоса и пометки удалены.`;
+      case "vi":
+        return `Thẻ, phiếu và ghi chú của liên kết này đã bị xóa.`;
+      case "zh-Hans":
+        return `它的卡片、投票和批注已被删除。`;
+      case "zh-Hant":
+        return `它的卡片、投票和筆記都已刪除。`;
+      case "en-XA":
+        return `[Îţš çáŕð, ṽöţéš áñð ñöţéš ŵéŕé ðéļéţéð. ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Its card, votes and notes were deleted.‬`;
+    }
+    return `Its card, votes and notes were deleted.`;
+  }
+  function shareFull() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بلغت هذه البطاقة الحد الأقصى من المشاركين. لا يزال بإمكانك قراءتها.`;
+      case "de":
+        return `Diese Karte hat so viele Personen, wie sie aufnehmen kann. Lesen kannst du sie weiterhin.`;
+      case "es":
+        return `Esta tarjeta ya tiene todas las personas que admite. Aún puedes leerla.`;
+      case "fr":
+        return `Cette carte accueille déjà autant de personnes que possible. Vous pouvez toujours la lire.`;
+      case "ja":
+        return `このカードは参加できる人数に達しています。読むことはできます。`;
+      case "ko":
+        return `이 카드는 참여할 수 있는 인원이 다 찼어요. 읽기는 계속할 수 있어요.`;
+      case "pl":
+        return `Ta karta ma już tyle osób, ile może przyjąć. Nadal możesz ją czytać.`;
+      case "pt-BR":
+        return `Este cartão já tem todas as pessoas que comporta. Você ainda pode lê-lo.`;
+      case "ru":
+        return `В этой карточке уже столько участников, сколько она вмещает. Читать её по-прежнему можно.`;
+      case "vi":
+        return `Thẻ này đã đủ số người có thể tham gia. Bạn vẫn có thể đọc thẻ.`;
+      case "zh-Hans":
+        return `这张卡片的参与人数已满。你仍然可以阅读。`;
+      case "zh-Hant":
+        return `這張卡片的參與人數已滿。你仍然可以閱讀。`;
+      case "en-XA":
+        return `[Ţĥîš çáŕð ĥáš áš ɱáñý þéöþļé áš îţ ţáķéš. Ýöû çáñ šţîļļ ŕéáð îţ. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This card has as many people as it takes. You can still read it.‬`;
+    }
+    return `This card has as many people as it takes. You can still read it.`;
+  }
+  function shareGuest(input2) {
+    const guest = input2.guest;
+    switch (currentLanguage()) {
+      case "ar":
+        return `الزائر ${guest}`;
+      case "de":
+        return `Gast ${guest}`;
+      case "es":
+        return `Invitado ${guest}`;
+      case "fr":
+        return `Invité ${guest}`;
+      case "ja":
+        return `ゲスト ${guest}`;
+      case "ko":
+        return `게스트 ${guest}`;
+      case "pl":
+        return `Gość ${guest}`;
+      case "pt-BR":
+        return `Convidado ${guest}`;
+      case "ru":
+        return `Гость ${guest}`;
+      case "vi":
+        return `Khách ${guest}`;
+      case "zh-Hans":
+        return `访客 ${guest}`;
+      case "zh-Hant":
+        return `訪客 ${guest}`;
+      case "en-XA":
+        return `[Ĝûéšţ ${guest} ~~]`;
+      case "ar-XB":
+        return `‮Guest ‬${guest}`;
+    }
+    return `Guest ${guest}`;
+  }
+  function shareIncompleteHeading() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هذا الرابط غير مكتمل`;
+      case "de":
+        return `Dieser Link ist unvollständig`;
+      case "es":
+        return `Este enlace está incompleto`;
+      case "fr":
+        return `Ce lien est incomplet`;
+      case "ja":
+        return `このリンクは不完全です`;
+      case "ko":
+        return `이 링크는 완전하지 않아요`;
+      case "pl":
+        return `Ten link jest niepełny`;
+      case "pt-BR":
+        return `Este link está incompleto`;
+      case "ru":
+        return `Эта ссылка неполная`;
+      case "vi":
+        return `Liên kết này chưa đầy đủ`;
+      case "zh-Hans":
+        return `这个链接不完整`;
+      case "zh-Hant":
+        return `這個連結不完整`;
+      case "en-XA":
+        return `[Ţĥîš ļîñķ îš îñçöɱþļéţé ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This link is incomplete‬`;
+    }
+    return `This link is incomplete`;
+  }
+  function shareIncompleteSaid() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ضاع جزء منه عند نسخه. اطلب من مرسله الرابط كاملًا، بما في ذلك كل ما يأتي بعد #.`;
+      case "de":
+        return `Beim Kopieren ist ein Teil verloren gegangen. Bitte die Person, die ihn geschickt hat, um den ganzen Link – mit allem nach dem #.`;
+      case "es":
+        return `Una parte se perdió al copiarlo. Pide el enlace completo a quien te lo envió, incluido todo lo que va después de #.`;
+      case "fr":
+        return `Une partie s’est perdue lors de la copie. Demandez le lien complet à la personne qui vous l’a envoyé, y compris tout ce qui suit le #.`;
+      case "ja":
+        return `コピーしたときに一部が失われました。送ってくれた人に、# 以降もすべて含むリンク全体を送ってもらってください。`;
+      case "ko":
+        return `복사할 때 일부가 빠졌어요. 보낸 사람에게 # 뒤의 내용까지 포함한 전체 링크를 요청하세요.`;
+      case "pl":
+        return `Część zginęła podczas kopiowania. Poproś osobę, która go wysłała, o cały link, łącznie ze wszystkim po znaku #.`;
+      case "pt-BR":
+        return `Uma parte se perdeu quando ele foi copiado. Peça o link completo a quem o enviou, incluindo tudo depois do #.`;
+      case "ru":
+        return `При копировании часть потерялась. Попросите того, кто её прислал, отправить всю ссылку, включая всё после #.`;
+      case "vi":
+        return `Một phần đã bị mất khi sao chép. Hãy nhờ người đã gửi gửi lại toàn bộ liên kết, kể cả mọi thứ sau dấu #.`;
+      case "zh-Hans":
+        return `复制时丢失了一部分。请让发送者发来完整的链接，包括 # 之后的全部内容。`;
+      case "zh-Hant":
+        return `複製時少了一部分。請傳送者傳來完整的連結，包含 # 之後的所有內容。`;
+      case "en-XA":
+        return `[Þáŕţ öƒ îţ ŵáš ļöšţ ŵĥéñ îţ ŵáš çöþîéð. Åšķ ŵĥöéṽéŕ šéñţ îţ ƒöŕ ţĥé ŵĥöļé ļîñķ, îñçļûðîñĝ éṽéŕýţĥîñĝ áƒţéŕ #. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Part of it was lost when it was copied. Ask whoever sent it for the whole link, including everything after #.‬`;
+    }
+    return `Part of it was lost when it was copied. Ask whoever sent it for the whole link, including everything after #.`;
+  }
+  function shareLinkHeading() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فتح هذا العنوان؟`;
+      case "de":
+        return `Diese Adresse öffnen?`;
+      case "es":
+        return `¿Abrir esta dirección?`;
+      case "fr":
+        return `Ouvrir cette adresse ?`;
+      case "ja":
+        return `このアドレスを開きますか？`;
+      case "ko":
+        return `이 주소를 열까요?`;
+      case "pl":
+        return `Otworzyć ten adres?`;
+      case "pt-BR":
+        return `Abrir este endereço?`;
+      case "ru":
+        return `Открыть этот адрес?`;
+      case "vi":
+        return `Mở địa chỉ này?`;
+      case "zh-Hans":
+        return `打开这个地址？`;
+      case "zh-Hant":
+        return `要開啟這個網址嗎？`;
+      case "en-XA":
+        return `[Öþéñ ţĥîš áððŕéšš? ~~~~~~]`;
+      case "ar-XB":
+        return `‮Open this address?‬`;
+    }
+    return `Open this address?`;
+  }
+  function shareLinkRefusedHeading() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يمكن فتح هذا العنوان`;
+      case "de":
+        return `Diese Adresse lässt sich nicht öffnen`;
+      case "es":
+        return `No se puede abrir esta dirección`;
+      case "fr":
+        return `Impossible d’ouvrir cette adresse`;
+      case "ja":
+        return `このアドレスは開けません`;
+      case "ko":
+        return `이 주소는 열 수 없어요`;
+      case "pl":
+        return `Nie można otworzyć tego adresu`;
+      case "pt-BR":
+        return `Não é possível abrir este endereço`;
+      case "ru":
+        return `Этот адрес нельзя открыть`;
+      case "vi":
+        return `Không thể mở địa chỉ này`;
+      case "zh-Hans":
+        return `无法打开这个地址`;
+      case "zh-Hant":
+        return `無法開啟這個網址`;
+      case "en-XA":
+        return `[Ţĥîš áððŕéšš çáññöţ ƀé öþéñéð ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This address cannot be opened‬`;
+    }
+    return `This address cannot be opened`;
+  }
+  function shareLinkRefusedSaid() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا تُفتح من بطاقة مشتركة إلا عناوين الويب التي تبدأ بـ https.`;
+      case "de":
+        return `Aus einer geteilten Karte öffnen sich nur Webadressen, die mit https beginnen.`;
+      case "es":
+        return `Desde una tarjeta compartida solo se abren direcciones web que empiezan por https.`;
+      case "fr":
+        return `Seules les adresses web qui commencent par https s’ouvrent depuis une carte partagée.`;
+      case "ja":
+        return `共有されたカードから開けるのは、https で始まるウェブアドレスだけです。`;
+      case "ko":
+        return `공유된 카드에서는 https로 시작하는 웹 주소만 열려요.`;
+      case "pl":
+        return `Z udostępnionej karty otwierają się tylko adresy internetowe zaczynające się od https.`;
+      case "pt-BR":
+        return `Só endereços da web que começam com https abrem a partir de um cartão compartilhado.`;
+      case "ru":
+        return `Из общей карточки открываются только веб-адреса, которые начинаются с https.`;
+      case "vi":
+        return `Chỉ những địa chỉ web bắt đầu bằng https mới mở được từ một thẻ được chia sẻ.`;
+      case "zh-Hans":
+        return `从分享的卡片中只能打开以 https 开头的网址。`;
+      case "zh-Hant":
+        return `從分享的卡片只能開啟以 https 開頭的網址。`;
+      case "en-XA":
+        return `[Öñļý ŵéƀ áððŕéššéš ţĥáţ šţáŕţ ŵîţĥ ĥţţþš öþéñ ƒŕöɱ á šĥáŕéð çáŕð. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Only web addresses that start with https open from a shared card.‬`;
+    }
+    return `Only web addresses that start with https open from a shared card.`;
+  }
+  function shareLinkSaid(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تشير البطاقة إلى هنا. كتب ${name} هذا الرابط، ولم يتحقق أحد من وجهته.`;
+      case "de":
+        return `Die Karte verlinkt hierher. ${name} hat das geschrieben, und niemand hat geprüft, wohin es führt.`;
+      case "es":
+        return `La tarjeta enlaza aquí. Lo escribió ${name} y nadie comprobó adónde lleva.`;
+      case "fr":
+        return `La carte renvoie ici. ${name} l’a écrit, et personne n’a vérifié où cela mène.`;
+      case "ja":
+        return `カードのリンク先はここです。${name} が書いたもので、行き先は誰も確認していません。`;
+      case "ko":
+        return `카드가 이 주소로 연결돼요. ${name} 님이 작성했고, 어디로 가는지 아무도 확인하지 않았어요.`;
+      case "pl":
+        return `Karta prowadzi tutaj. Ten link pochodzi od: ${name}. Nikt nie sprawdził, dokąd prowadzi.`;
+      case "pt-BR":
+        return `O cartão leva para cá. ${name} escreveu isso, e ninguém verificou para onde vai.`;
+      case "ru":
+        return `Карточка ведёт сюда. Ссылку добавил ${name}, и никто не проверял, куда она ведёт.`;
+      case "vi":
+        return `Thẻ dẫn đến đây. ${name} đã viết liên kết này và chưa ai kiểm tra nó dẫn đến đâu.`;
+      case "zh-Hans":
+        return `卡片链接到这里。这是 ${name} 写的，没有人核实过它通向哪里。`;
+      case "zh-Hant":
+        return `卡片連結到這裡。這是 ${name} 寫的，沒有人查證過它會通往哪裡。`;
+      case "en-XA":
+        return `[Ţĥé çáŕð ļîñķš ĥéŕé. ${name} ŵŕöţé îţ, áñð ñöƀöðý çĥéçķéð ŵĥéŕé îţ ĝöéš. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The card links here. ‬${name}‮ wrote it, and nobody checked where it goes.‬`;
+    }
+    return `The card links here. ${name} wrote it, and nobody checked where it goes.`;
+  }
+  function shareLiveBusy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `صفحات كثيرة جدًا تفتح هذا الرابط. أعد المحاولة بعد قليل.`;
+      case "de":
+        return `Zu viele Seiten haben diesen Link geöffnet. Versuch es bald noch einmal.`;
+      case "es":
+        return `Hay demasiadas páginas con este enlace abierto. Vuelve a intentarlo pronto.`;
+      case "fr":
+        return `Trop de pages ont ce lien ouvert. Réessayez bientôt.`;
+      case "ja":
+        return `このリンクを開いているページが多すぎます。少したってからもう一度お試しください。`;
+      case "ko":
+        return `이 링크를 연 페이지가 너무 많아요. 잠시 후 다시 시도하세요.`;
+      case "pl":
+        return `Zbyt wiele stron ma otwarty ten link. Spróbuj ponownie za chwilę.`;
+      case "pt-BR":
+        return `Páginas demais estão com este link aberto. Tente de novo em breve.`;
+      case "ru":
+        return `Эту ссылку открыло слишком много страниц. Повторите попытку чуть позже.`;
+      case "vi":
+        return `Có quá nhiều trang đang mở liên kết này. Hãy thử lại sau ít phút.`;
+      case "zh-Hans":
+        return `打开这个链接的页面太多了。请稍后再试。`;
+      case "zh-Hant":
+        return `開啟這個連結的頁面太多了。請稍後再試。`;
+      case "en-XA":
+        return `[Ţöö ɱáñý þáĝéš ĥáṽé ţĥîš ļîñķ öþéñ. Ţŕý áĝáîñ šööñ. ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Too many pages have this link open. Try again soon.‬`;
+    }
+    return `Too many pages have this link open. Try again soon.`;
+  }
+  function shareLiveDay() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أرسل هذا المتصفح أقصى ما يسمح به يوم واحد. ستظهر الأصوات والملاحظات مجددًا غدًا.`;
+      case "de":
+        return `Dieser Browser hat so viel gesendet, wie ein Tag erlaubt. Stimmen und Notizen erscheinen morgen wieder.`;
+      case "es":
+        return `Este navegador envió todo lo que permite un día. Los votos y las notas volverán a mostrarse mañana.`;
+      case "fr":
+        return `Ce navigateur a envoyé autant qu’une journée le permet. Les votes et les notes s’afficheront de nouveau demain.`;
+      case "ja":
+        return `このブラウザは1日に送れる量を送り終えました。投票とメモは明日また表示されます。`;
+      case "ko":
+        return `이 브라우저가 하루에 보낼 수 있는 양을 다 보냈어요. 투표와 메모는 내일 다시 표시돼요.`;
+      case "pl":
+        return `Ta przeglądarka wysłała tyle, ile pozwala jeden dzień. Głosy i uwagi pojawią się znowu jutro.`;
+      case "pt-BR":
+        return `Este navegador enviou o máximo que um dia permite. Votos e notas voltam a aparecer amanhã.`;
+      case "ru":
+        return `Этот браузер отправил столько, сколько разрешено за день. Голоса и пометки снова появятся завтра.`;
+      case "vi":
+        return `Trình duyệt này đã gửi hết mức cho phép trong một ngày. Phiếu và ghi chú sẽ hiện lại vào ngày mai.`;
+      case "zh-Hans":
+        return `这个浏览器已达到一天允许发送的上限。投票和批注明天会再次显示。`;
+      case "zh-Hant":
+        return `這個瀏覽器已達到一天允許送出的上限。投票和筆記明天會再次顯示。`;
+      case "en-XA":
+        return `[Ţĥîš ƀŕöŵšéŕ šéñţ áš ɱûçĥ áš öñé ðáý áļļöŵš. Ṽöţéš áñð ñöţéš šĥöŵ áĝáîñ ţöɱöŕŕöŵ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This browser sent as much as one day allows. Votes and notes show again tomorrow.‬`;
+    }
+    return `This browser sent as much as one day allows. Votes and notes show again tomorrow.`;
+  }
+  function shareLiveIdle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بقيت هذه الصفحة خاملة، لذا توقف ظهور الأصوات والملاحظات الجديدة.`;
+      case "de":
+        return `Diese Seite war eine Weile ruhig, deshalb erscheinen keine neuen Stimmen und Notizen mehr.`;
+      case "es":
+        return `Esta página estuvo inactiva, así que los nuevos votos y notas dejaron de mostrarse.`;
+      case "fr":
+        return `Cette page est restée inactive, les nouveaux votes et notes ne s’affichent donc plus.`;
+      case "ja":
+        return `このページがしばらく操作されなかったため、新しい投票とメモが表示されなくなりました。`;
+      case "ko":
+        return `이 페이지에 한동안 활동이 없어서 새 투표와 메모가 더 이상 표시되지 않아요.`;
+      case "pl":
+        return `Ta strona była bezczynna, więc nowe głosy i uwagi przestały się pojawiać.`;
+      case "pt-BR":
+        return `Esta página ficou inativa, então novos votos e notas pararam de aparecer.`;
+      case "ru":
+        return `Страница долго была неактивна, поэтому новые голоса и пометки перестали появляться.`;
+      case "vi":
+        return `Trang này đã không hoạt động một lúc nên phiếu và ghi chú mới không còn hiện.`;
+      case "zh-Hans":
+        return `这个页面闲置了一段时间，所以新的投票和批注不再显示。`;
+      case "zh-Hant":
+        return `這個頁面閒置了一段時間，所以新的投票和筆記不再顯示。`;
+      case "en-XA":
+        return `[Ţĥîš þáĝé ŵéñţ ǫûîéţ, šö ñéŵ ṽöţéš áñð ñöţéš šţöþþéð šĥöŵîñĝ. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This page went quiet, so new votes and notes stopped showing.‬`;
+    }
+    return `This page went quiet, so new votes and notes stopped showing.`;
+  }
+  function shareLiveLost() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `انقطع الاتصال، لذا لا تظهر الأصوات والملاحظات الجديدة.`;
+      case "de":
+        return `Die Verbindung ist abgebrochen, deshalb erscheinen keine neuen Stimmen und Notizen.`;
+      case "es":
+        return `Se perdió la conexión, así que los nuevos votos y notas no se muestran.`;
+      case "fr":
+        return `La connexion a été coupée, les nouveaux votes et notes ne s’affichent donc pas.`;
+      case "ja":
+        return `接続が切れたため、新しい投票とメモが表示されていません。`;
+      case "ko":
+        return `연결이 끊겨서 새 투표와 메모가 표시되지 않아요.`;
+      case "pl":
+        return `Połączenie zostało przerwane, więc nowe głosy i uwagi się nie pojawiają.`;
+      case "pt-BR":
+        return `A conexão caiu, então novos votos e notas não estão aparecendo.`;
+      case "ru":
+        return `Соединение прервалось, поэтому новые голоса и пометки не появляются.`;
+      case "vi":
+        return `Kết nối đã bị ngắt nên phiếu và ghi chú mới không hiện.`;
+      case "zh-Hans":
+        return `连接已断开，所以新的投票和批注没有显示。`;
+      case "zh-Hant":
+        return `連線中斷了，所以新的投票和筆記沒有顯示。`;
+      case "en-XA":
+        return `[Ţĥé çöññéçţîöñ ðŕöþþéð, šö ñéŵ ṽöţéš áñð ñöţéš áŕé ñöţ šĥöŵîñĝ. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The connection dropped, so new votes and notes are not showing.‬`;
+    }
+    return `The connection dropped, so new votes and notes are not showing.`;
+  }
+  function shareLiveRefused() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أرسل هذا المتصفح الكثير مما رُفض، لذا أُغلق الاتصال.`;
+      case "de":
+        return `Dieser Browser hat zu viel gesendet, das abgelehnt wurde, deshalb wurde die Verbindung geschlossen.`;
+      case "es":
+        return `Este navegador envió demasiadas cosas que se rechazaron, así que la conexión se cerró.`;
+      case "fr":
+        return `Ce navigateur a envoyé trop d’éléments refusés, la connexion a donc été fermée.`;
+      case "ja":
+        return `このブラウザが拒否される内容を送りすぎたため、接続が閉じられました。`;
+      case "ko":
+        return `이 브라우저가 거부된 내용을 너무 많이 보내서 연결이 닫혔어요.`;
+      case "pl":
+        return `Ta przeglądarka wysłała zbyt wiele odrzuconych danych, więc połączenie zostało zamknięte.`;
+      case "pt-BR":
+        return `Este navegador enviou coisas demais que foram recusadas, então a conexão foi fechada.`;
+      case "ru":
+        return `Этот браузер отправил слишком много отклонённых данных, поэтому соединение закрыто.`;
+      case "vi":
+        return `Trình duyệt này đã gửi quá nhiều nội dung bị từ chối nên kết nối đã đóng.`;
+      case "zh-Hans":
+        return `这个浏览器发送了太多被拒绝的内容，所以连接已关闭。`;
+      case "zh-Hant":
+        return `這個瀏覽器送出太多被拒絕的內容，所以連線已關閉。`;
+      case "en-XA":
+        return `[Ţĥîš ƀŕöŵšéŕ šéñţ ţöö ɱûçĥ ţĥáţ ŵáš ŕéƒûšéð, šö ţĥé çöññéçţîöñ çļöšéð. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This browser sent too much that was refused, so the connection closed.‬`;
+    }
+    return `This browser sent too much that was refused, so the connection closed.`;
+  }
+  function shareLiveTooFast() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أرسلت هذه الصفحة الكثير بسرعة كبيرة، لذا أُغلق الاتصال.`;
+      case "de":
+        return `Diese Seite hat zu viel zu schnell gesendet, deshalb wurde die Verbindung geschlossen.`;
+      case "es":
+        return `Esta página envió demasiado en muy poco tiempo, así que la conexión se cerró.`;
+      case "fr":
+        return `Cette page a envoyé trop de choses trop vite, la connexion a donc été fermée.`;
+      case "ja":
+        return `このページが短時間に送りすぎたため、接続が閉じられました。`;
+      case "ko":
+        return `이 페이지가 너무 짧은 시간에 너무 많이 보내서 연결이 닫혔어요.`;
+      case "pl":
+        return `Ta strona wysłała za dużo w zbyt krótkim czasie, więc połączenie zostało zamknięte.`;
+      case "pt-BR":
+        return `Esta página enviou coisas demais rápido demais, então a conexão foi fechada.`;
+      case "ru":
+        return `Эта страница отправила слишком много слишком быстро, поэтому соединение закрыто.`;
+      case "vi":
+        return `Trang này đã gửi quá nhiều trong thời gian quá ngắn nên kết nối đã đóng.`;
+      case "zh-Hans":
+        return `这个页面发送得太多太快，所以连接已关闭。`;
+      case "zh-Hant":
+        return `這個頁面送出得太多太快，所以連線已關閉。`;
+      case "en-XA":
+        return `[Ţĥîš þáĝé šéñţ ţöö ɱûçĥ ţöö ǫûîçķļý, šö ţĥé çöññéçţîöñ çļöšéð. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This page sent too much too quickly, so the connection closed.‬`;
+    }
+    return `This page sent too much too quickly, so the connection closed.`;
+  }
+  function shareMadeWith() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `صُنع باستخدام Infinitary`;
+      case "de":
+        return `Erstellt mit Infinitary`;
+      case "es":
+        return `Hecho con Infinitary`;
+      case "fr":
+        return `Créé avec Infinitary`;
+      case "ja":
+        return `Infinitary で作成`;
+      case "ko":
+        return `Infinitary로 만듦`;
+      case "pl":
+        return `Utworzono w Infinitary`;
+      case "pt-BR":
+        return `Feito com Infinitary`;
+      case "ru":
+        return `Сделано в Infinitary`;
+      case "vi":
+        return `Tạo bằng Infinitary`;
+      case "zh-Hans":
+        return `使用 Infinitary 制作`;
+      case "zh-Hant":
+        return `使用 Infinitary 製作`;
+      case "en-XA":
+        return `[Ṁáðé ŵîţĥ Îñƒîñîţáŕý ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Made with Infinitary‬`;
+    }
+    return `Made with Infinitary`;
+  }
+  function shareNameLabel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اسمك`;
+      case "de":
+        return `Dein Name`;
+      case "es":
+        return `Tu nombre`;
+      case "fr":
+        return `Votre nom`;
+      case "ja":
+        return `名前`;
+      case "ko":
+        return `이름`;
+      case "pl":
+        return `Twoje imię`;
+      case "pt-BR":
+        return `Seu nome`;
+      case "ru":
+        return `Ваше имя`;
+      case "vi":
+        return `Tên của bạn`;
+      case "zh-Hans":
+        return `你的名字`;
+      case "zh-Hant":
+        return `你的名字`;
+      case "en-XA":
+        return `[Ýöûŕ ñáɱé ~~~]`;
+      case "ar-XB":
+        return `‮Your name‬`;
+    }
+    return `Your name`;
+  }
+  function shareNamePlaceholder() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اسمك (اختياري)`;
+      case "de":
+        return `Dein Name (optional)`;
+      case "es":
+        return `Tu nombre (opcional)`;
+      case "fr":
+        return `Votre nom (facultatif)`;
+      case "ja":
+        return `名前（任意）`;
+      case "ko":
+        return `이름(선택 사항)`;
+      case "pl":
+        return `Twoje imię (opcjonalnie)`;
+      case "pt-BR":
+        return `Seu nome (opcional)`;
+      case "ru":
+        return `Ваше имя (необязательно)`;
+      case "vi":
+        return `Tên của bạn (không bắt buộc)`;
+      case "zh-Hans":
+        return `你的名字（可选）`;
+      case "zh-Hant":
+        return `你的名字（選填）`;
+      case "en-XA":
+        return `[Ýöûŕ ñáɱé (öþţîöñáļ) ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your name (optional)‬`;
+    }
+    return `Your name (optional)`;
+  }
+  function shareNameUnchecked(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${name} (لم يُتحقق من الاسم)`;
+      case "de":
+        return `${name} (Name nicht geprüft)`;
+      case "es":
+        return `${name} (nombre sin comprobar)`;
+      case "fr":
+        return `${name} (nom non vérifié)`;
+      case "ja":
+        return `${name}（名前は未確認）`;
+      case "ko":
+        return `${name} (이름 확인 안 됨)`;
+      case "pl":
+        return `${name} (imię niesprawdzone)`;
+      case "pt-BR":
+        return `${name} (nome não verificado)`;
+      case "ru":
+        return `${name} (имя не проверено)`;
+      case "vi":
+        return `${name} (tên chưa được kiểm tra)`;
+      case "zh-Hans":
+        return `${name}（名字未经核实）`;
+      case "zh-Hant":
+        return `${name}（名字未經查證）`;
+      case "en-XA":
+        return `[${name} (ñáɱé ñöţ çĥéçķéð) ~~~~~~~]`;
+      case "ar-XB":
+        return `${name}‮ (name not checked)‬`;
+    }
+    return `${name} (name not checked)`;
+  }
+  function shareNoNotes() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا ملاحظات بعد. حدد كلمات في البطاقة أو أشر إلى جزء منها لترك ملاحظة.`;
+      case "de":
+        return `Noch keine Notizen. Markiere Wörter in der Karte oder zeig auf einen Teil, um eine zu hinterlassen.`;
+      case "es":
+        return `Aún no hay notas. Selecciona palabras de la tarjeta o señala una parte para dejar una.`;
+      case "fr":
+        return `Aucune note pour l’instant. Sélectionnez des mots dans la carte ou désignez une partie pour en laisser une.`;
+      case "ja":
+        return `メモはまだありません。カード内の語句を選ぶか、部分を指し示してメモを残してください。`;
+      case "ko":
+        return `아직 메모가 없어요. 카드에서 단어를 선택하거나 한 부분을 가리켜 메모를 남기세요.`;
+      case "pl":
+        return `Nie ma jeszcze uwag. Zaznacz słowa w karcie albo wskaż jej część, aby dodać uwagę.`;
+      case "pt-BR":
+        return `Ainda não há notas. Selecione palavras no cartão ou aponte para uma parte para deixar uma.`;
+      case "ru":
+        return `Пометок пока нет. Выделите слова в карточке или укажите на её часть, чтобы оставить пометку.`;
+      case "vi":
+        return `Chưa có ghi chú. Chọn chữ trong thẻ hoặc chỉ vào một phần để để lại ghi chú.`;
+      case "zh-Hans":
+        return `还没有批注。选中卡片中的文字或指向某个部分，即可留下批注。`;
+      case "zh-Hant":
+        return `還沒有筆記。選取卡片中的文字或指向某個部分，就能留下筆記。`;
+      case "en-XA":
+        return `[Ñö ñöţéš ýéţ. Šéļéçţ ŵöŕðš îñ ţĥé çáŕð öŕ þöîñţ áţ á þáŕţ ţö ļéáṽé öñé. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮No notes yet. Select words in the card or point at a part to leave one.‬`;
+    }
+    return `No notes yet. Select words in the card or point at a part to leave one.`;
+  }
+  function shareNotSent() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يُرسَل ذلك. أعد المحاولة بعد دقيقة.`;
+      case "de":
+        return `Das hat nicht geklappt. Versuch es in einer Minute noch einmal.`;
+      case "es":
+        return `No se pudo enviar. Vuelve a intentarlo en un minuto.`;
+      case "fr":
+        return `L’envoi n’a pas abouti. Réessayez dans une minute.`;
+      case "ja":
+        return `送信できませんでした。1分後にもう一度お試しください。`;
+      case "ko":
+        return `보내지 못했어요. 1분 후 다시 시도하세요.`;
+      case "pl":
+        return `Nie udało się wysłać. Spróbuj ponownie za minutę.`;
+      case "pt-BR":
+        return `Não deu certo. Tente de novo em um minuto.`;
+      case "ru":
+        return `Не получилось отправить. Повторите попытку через минуту.`;
+      case "vi":
+        return `Chưa gửi được. Hãy thử lại sau một phút.`;
+      case "zh-Hans":
+        return `没有发送成功。请一分钟后再试。`;
+      case "zh-Hant":
+        return `沒有送出成功。請一分鐘後再試。`;
+      case "en-XA":
+        return `[Ţĥáţ ðîð ñöţ ĝö ţĥŕöûĝĥ. Ţŕý áĝáîñ îñ á ɱîñûţé. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮That did not go through. Try again in a minute.‬`;
+    }
+    return `That did not go through. Try again in a minute.`;
+  }
+  function shareNoteLabel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ملاحظتك`;
+      case "de":
+        return `Deine Notiz`;
+      case "es":
+        return `Tu nota`;
+      case "fr":
+        return `Votre note`;
+      case "ja":
+        return `メモ`;
+      case "ko":
+        return `메모`;
+      case "pl":
+        return `Twoja uwaga`;
+      case "pt-BR":
+        return `Sua nota`;
+      case "ru":
+        return `Ваша пометка`;
+      case "vi":
+        return `Ghi chú của bạn`;
+      case "zh-Hans":
+        return `你的批注`;
+      case "zh-Hant":
+        return `你的筆記`;
+      case "en-XA":
+        return `[Ýöûŕ ñöţé ~~~]`;
+      case "ar-XB":
+        return `‮Your note‬`;
+    }
+    return `Your note`;
+  }
+  function shareNotePlaceholder() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ملاحظتك. يراها كل من لديه الرابط.`;
+      case "de":
+        return `Deine Notiz. Alle mit dem Link sehen sie.`;
+      case "es":
+        return `Tu nota. La ve cualquiera que tenga el enlace.`;
+      case "fr":
+        return `Votre note. Toute personne qui a le lien la voit.`;
+      case "ja":
+        return `メモ。リンクを知っている全員に表示されます。`;
+      case "ko":
+        return `메모를 입력하세요. 링크가 있는 모든 사람이 볼 수 있어요.`;
+      case "pl":
+        return `Twoja uwaga. Widzi ją każdy, kto ma link.`;
+      case "pt-BR":
+        return `Sua nota. Todos com o link podem vê-la.`;
+      case "ru":
+        return `Ваша пометка. Её увидят все, у кого есть ссылка.`;
+      case "vi":
+        return `Ghi chú của bạn. Mọi người có liên kết đều thấy.`;
+      case "zh-Hans":
+        return `你的批注。所有拥有链接的人都能看到。`;
+      case "zh-Hant":
+        return `你的筆記。所有擁有連結的人都看得到。`;
+      case "en-XA":
+        return `[Ýöûŕ ñöţé. Éṽéŕýöñé ŵîţĥ ţĥé ļîñķ šééš îţ. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your note. Everyone with the link sees it.‬`;
+    }
+    return `Your note. Everyone with the link sees it.`;
+  }
+  function shareNotesFull() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بلغت هذه البطاقة الحد الأقصى من الملاحظات.`;
+      case "de":
+        return `Diese Karte fasst so viele Notizen, wie sie kann.`;
+      case "es":
+        return `Esta tarjeta ya tiene todas las notas que admite.`;
+      case "fr":
+        return `Cette carte contient déjà autant de notes que possible.`;
+      case "ja":
+        return `このカードに残せるメモは上限に達しています。`;
+      case "ko":
+        return `이 카드에 남길 수 있는 메모가 다 찼어요.`;
+      case "pl":
+        return `Ta karta mieści już tyle uwag, ile może.`;
+      case "pt-BR":
+        return `Este cartão já tem todas as notas que comporta.`;
+      case "ru":
+        return `В этой карточке уже столько пометок, сколько она вмещает.`;
+      case "vi":
+        return `Thẻ này đã chứa tối đa số ghi chú.`;
+      case "zh-Hans":
+        return `这张卡片的批注已达上限。`;
+      case "zh-Hant":
+        return `這張卡片的筆記已達上限。`;
+      case "en-XA":
+        return `[Ţĥîš çáŕð ĥöļðš áš ɱáñý ñöţéš áš îţ çáñ. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This card holds as many notes as it can.‬`;
+    }
+    return `This card holds as many notes as it can.`;
+  }
+  function shareNotesHeading() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الملاحظات`;
+      case "de":
+        return `Notizen`;
+      case "es":
+        return `Notas`;
+      case "fr":
+        return `Notes`;
+      case "ja":
+        return `メモ`;
+      case "ko":
+        return `메모`;
+      case "pl":
+        return `Uwagi`;
+      case "pt-BR":
+        return `Notas`;
+      case "ru":
+        return `Пометки`;
+      case "vi":
+        return `Ghi chú`;
+      case "zh-Hans":
+        return `批注`;
+      case "zh-Hant":
+        return `筆記`;
+      case "en-XA":
+        return `[Ñöţéš ~~]`;
+      case "ar-XB":
+        return `‮Notes‬`;
+    }
+    return `Notes`;
+  }
+  function shareNotesTab(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `الملاحظات · ${count}`;
+          case "one":
+            return `الملاحظات · ${count}`;
+          case "two":
+            return `الملاحظات · ${count}`;
+          case "few":
+            return `الملاحظات · ${count}`;
+          case "many":
+            return `الملاحظات · ${count}`;
+          default:
+            return `الملاحظات · ${count}`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Notizen · ${count}`;
+          default:
+            return `Notizen · ${count}`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Notas · ${count}`;
+          case "many":
+            return `Notas · ${count}`;
+          default:
+            return `Notas · ${count}`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Notes · ${count}`;
+          case "many":
+            return `Notes · ${count}`;
+          default:
+            return `Notes · ${count}`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `メモ · ${count}`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `메모 · ${count}`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Uwagi · ${count}`;
+          case "few":
+            return `Uwagi · ${count}`;
+          case "many":
+            return `Uwagi · ${count}`;
+          default:
+            return `Uwagi · ${count}`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Notas · ${count}`;
+          case "many":
+            return `Notas · ${count}`;
+          default:
+            return `Notas · ${count}`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Пометки · ${count}`;
+          case "few":
+            return `Пометки · ${count}`;
+          case "many":
+            return `Пометки · ${count}`;
+          default:
+            return `Пометки · ${count}`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `Ghi chú · ${count}`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `批注 · ${count}`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `筆記 · ${count}`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[Ñöţéš · ${count} ~~~]`;
+          default:
+            return `[Ñöţéš · ${count} ~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `‮Notes · ‬${count}`;
+          default:
+            return `‮Notes · ‬${count}`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `Notes · ${count}`;
+      default:
+        return `Notes · ${count}`;
+    }
+  }
+  function shareOpenLink() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فتح`;
+      case "de":
+        return `Öffnen`;
+      case "es":
+        return `Abrir`;
+      case "fr":
+        return `Ouvrir`;
+      case "ja":
+        return `開く`;
+      case "ko":
+        return `열기`;
+      case "pl":
+        return `Otwórz`;
+      case "pt-BR":
+        return `Abrir`;
+      case "ru":
+        return `Открыть`;
+      case "vi":
+        return `Mở`;
+      case "zh-Hans":
+        return `打开`;
+      case "zh-Hant":
+        return `開啟`;
+      case "en-XA":
+        return `[Öþéñ ~~]`;
+      case "ar-XB":
+        return `‮Open‬`;
+    }
+    return `Open`;
+  }
+  function sharePausedHeading() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هذه الصفحة متوقفة مؤقتًا`;
+      case "de":
+        return `Diese Seite ist pausiert`;
+      case "es":
+        return `Esta página está en pausa`;
+      case "fr":
+        return `Cette page est en pause`;
+      case "ja":
+        return `このページは一時停止中です`;
+      case "ko":
+        return `이 페이지는 일시 중지됐어요`;
+      case "pl":
+        return `Ta strona jest wstrzymana`;
+      case "pt-BR":
+        return `Esta página está pausada`;
+      case "ru":
+        return `Эта страница приостановлена`;
+      case "vi":
+        return `Trang này đang tạm dừng`;
+      case "zh-Hans":
+        return `这个页面已暂停`;
+      case "zh-Hant":
+        return `這個頁面已暫停`;
+      case "en-XA":
+        return `[Ţĥîš þáĝé îš þáûšéð ~~~~~~~]`;
+      case "ar-XB":
+        return `‮This page is paused‬`;
+    }
+    return `This page is paused`;
+  }
+  function sharePausedSaid() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أبلغ عنها أشخاص، لذا هي مخفية إلى أن يراجعها أحد.`;
+      case "de":
+        return `Sie wurde gemeldet und ist deshalb ausgeblendet, bis jemand sie sich ansieht.`;
+      case "es":
+        return `Se denunció, así que está oculta hasta que alguien la revise.`;
+      case "fr":
+        return `Elle a été signalée, elle reste donc masquée jusqu’à ce que quelqu’un l’examine.`;
+      case "ja":
+        return `報告があったため、確認されるまで非表示になっています。`;
+      case "ko":
+        return `신고가 접수되어 누군가 확인할 때까지 숨겨져 있어요.`;
+      case "pl":
+        return `Została zgłoszona, więc jest ukryta, dopóki ktoś jej nie sprawdzi.`;
+      case "pt-BR":
+        return `Ela foi denunciada, então fica oculta até alguém analisá-la.`;
+      case "ru":
+        return `На неё пожаловались, поэтому она скрыта, пока её не проверят.`;
+      case "vi":
+        return `Đã có người báo cáo trang này nên trang bị ẩn cho đến khi có người xem xét.`;
+      case "zh-Hans":
+        return `有人举报了它，所以在有人查看之前它会被隐藏。`;
+      case "zh-Hant":
+        return `有人檢舉了它，所以在有人查看之前會先隱藏。`;
+      case "en-XA":
+        return `[Þéöþļé ŕéþöŕţéð îţ, šö îţ îš ĥîððéñ ûñţîļ šöɱéöñé ļööķš áţ îţ. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮People reported it, so it is hidden until someone looks at it.‬`;
+    }
+    return `People reported it, so it is hidden until someone looks at it.`;
+  }
+  function sharePicture() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `صورة`;
+      case "de":
+        return `Bild`;
+      case "es":
+        return `Imagen`;
+      case "fr":
+        return `Image`;
+      case "ja":
+        return `画像`;
+      case "ko":
+        return `이미지`;
+      case "pl":
+        return `Obraz`;
+      case "pt-BR":
+        return `Imagem`;
+      case "ru":
+        return `Изображение`;
+      case "vi":
+        return `Ảnh`;
+      case "zh-Hans":
+        return `图片`;
+      case "zh-Hant":
+        return `圖片`;
+      case "en-XA":
+        return `[Þîçţûŕé ~~~]`;
+      case "ar-XB":
+        return `‮Picture‬`;
+    }
+    return `Picture`;
+  }
+  function sharePlaceHint() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اسحب فوق الصورة لترك ملاحظة على موضع واحد.`;
+      case "de":
+        return `Zieh über das Bild, um eine Notiz zu einer Stelle zu hinterlassen.`;
+      case "es":
+        return `Arrastra sobre la imagen para dejar una nota en un lugar.`;
+      case "fr":
+        return `Faites glisser sur l’image pour laisser une note à un endroit.`;
+      case "ja":
+        return `画像の上をドラッグすると、1か所にメモを残せます。`;
+      case "ko":
+        return `이미지 위를 드래그해 한 곳에 메모를 남기세요.`;
+      case "pl":
+        return `Przeciągnij po obrazie, aby dodać uwagę do jednego miejsca.`;
+      case "pt-BR":
+        return `Arraste sobre a imagem para deixar uma nota em um lugar.`;
+      case "ru":
+        return `Проведите по изображению, чтобы оставить пометку к одному месту.`;
+      case "vi":
+        return `Kéo trên ảnh để để lại ghi chú tại một vị trí.`;
+      case "zh-Hans":
+        return `在图片上拖动，为某个位置留下批注。`;
+      case "zh-Hant":
+        return `在圖片上拖曳，為某個位置留下筆記。`;
+      case "en-XA":
+        return `[Ðŕáĝ öṽéŕ ţĥé þîçţûŕé ţö ļéáṽé á ñöţé öñ öñé þļáçé. ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Drag over the picture to leave a note on one place.‬`;
+    }
+    return `Drag over the picture to leave a note on one place.`;
+  }
+  function sharePlaceIn(input2) {
+    const excerpt = input2.excerpt;
+    switch (currentLanguage()) {
+      case "ar":
+        return `موضع في: ${excerpt}`;
+      case "de":
+        return `Eine Stelle in: ${excerpt}`;
+      case "es":
+        return `Un lugar en: ${excerpt}`;
+      case "fr":
+        return `Un endroit dans : ${excerpt}`;
+      case "ja":
+        return `次の中の位置：${excerpt}`;
+      case "ko":
+        return `위치: ${excerpt}`;
+      case "pl":
+        return `Miejsce w: ${excerpt}`;
+      case "pt-BR":
+        return `Um lugar em: ${excerpt}`;
+      case "ru":
+        return `Место в: ${excerpt}`;
+      case "vi":
+        return `Một vị trí trong: ${excerpt}`;
+      case "zh-Hans":
+        return `所在位置：${excerpt}`;
+      case "zh-Hant":
+        return `所在位置：${excerpt}`;
+      case "en-XA":
+        return `[Å þļáçé îñ: ${excerpt} ~~~~]`;
+      case "ar-XB":
+        return `‮A place in: ‬${excerpt}`;
+    }
+    return `A place in: ${excerpt}`;
+  }
+  function sharePointAt() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الإشارة إلى`;
+      case "de":
+        return `Zeigen auf`;
+      case "es":
+        return `Señalar`;
+      case "fr":
+        return `Désigner`;
+      case "ja":
+        return `指し示す`;
+      case "ko":
+        return `가리키기`;
+      case "pl":
+        return `Wskaż`;
+      case "pt-BR":
+        return `Apontar para`;
+      case "ru":
+        return `Указать`;
+      case "vi":
+        return `Chỉ vào`;
+      case "zh-Hans":
+        return `指向`;
+      case "zh-Hant":
+        return `指向`;
+      case "en-XA":
+        return `[Þöîñţ áţ ~~~]`;
+      case "ar-XB":
+        return `‮Point at‬`;
+    }
+    return `Point at`;
+  }
+  function sharePointing() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الإشارة: اختر جزءًا`;
+      case "de":
+        return `Zeigen: Wähl einen Teil`;
+      case "es":
+        return `Señalando: elige una parte`;
+      case "fr":
+        return `Désignation : choisissez une partie`;
+      case "ja":
+        return `指し示し中：部分を選んでください`;
+      case "ko":
+        return `가리키는 중: 부분을 선택하세요`;
+      case "pl":
+        return `Wskazywanie: wybierz część`;
+      case "pt-BR":
+        return `Apontando: escolha uma parte`;
+      case "ru":
+        return `Указание: выберите часть`;
+      case "vi":
+        return `Đang chỉ: chọn một phần`;
+      case "zh-Hans":
+        return `指向中：选择一个部分`;
+      case "zh-Hant":
+        return `指向中：選擇一個部分`;
+      case "en-XA":
+        return `[Þöîñţîñĝ: þîçķ á þáŕţ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Pointing: pick a part‬`;
+    }
+    return `Pointing: pick a part`;
+  }
+  function sharePost() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نشر`;
+      case "de":
+        return `Senden`;
+      case "es":
+        return `Publicar`;
+      case "fr":
+        return `Publier`;
+      case "ja":
+        return `投稿`;
+      case "ko":
+        return `게시`;
+      case "pl":
+        return `Opublikuj`;
+      case "pt-BR":
+        return `Publicar`;
+      case "ru":
+        return `Опубликовать`;
+      case "vi":
+        return `Đăng`;
+      case "zh-Hans":
+        return `发布`;
+      case "zh-Hant":
+        return `發布`;
+      case "en-XA":
+        return `[Þöšţ ~~]`;
+      case "ar-XB":
+        return `‮Post‬`;
+    }
+    return `Post`;
+  }
+  function shareQuestionsFull() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا تقبل هذه البطاقة أصواتًا على أسئلة أخرى.`;
+      case "de":
+        return `Diese Karte nimmt zu weiteren Fragen keine Stimmen an.`;
+      case "es":
+        return `Esta tarjeta no admite votos en más preguntas.`;
+      case "fr":
+        return `Cette carte n’accepte pas de votes sur d’autres questions.`;
+      case "ja":
+        return `このカードでは、これ以上の質問への投票は受け付けていません。`;
+      case "ko":
+        return `이 카드는 더 이상의 질문에 대한 투표를 받지 않아요.`;
+      case "pl":
+        return `Ta karta nie przyjmuje głosów w kolejnych pytaniach.`;
+      case "pt-BR":
+        return `Este cartão não aceita votos em mais perguntas.`;
+      case "ru":
+        return `Эта карточка не принимает голоса по новым вопросам.`;
+      case "vi":
+        return `Thẻ này không nhận phiếu cho thêm câu hỏi nào.`;
+      case "zh-Hans":
+        return `这张卡片不再接受更多问题的投票。`;
+      case "zh-Hant":
+        return `這張卡片不再接受更多問題的投票。`;
+      case "en-XA":
+        return `[Ţĥîš çáŕð ţáķéš ñö ṽöţéš öñ ɱöŕé ǫûéšţîöñš. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This card takes no votes on more questions.‬`;
+    }
+    return `This card takes no votes on more questions.`;
+  }
+  function shareReasonCopyright() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تنسخ عمل شخص آخر`;
+      case "de":
+        return `Sie kopiert die Arbeit anderer`;
+      case "es":
+        return `Copia el trabajo de otra persona`;
+      case "fr":
+        return `Elle copie le travail de quelqu’un`;
+      case "ja":
+        return `他人の作品をコピーしている`;
+      case "ko":
+        return `다른 사람의 저작물을 복제함`;
+      case "pl":
+        return `Kopiuje czyjąś pracę`;
+      case "pt-BR":
+        return `Copia o trabalho de outra pessoa`;
+      case "ru":
+        return `Копирует чужую работу`;
+      case "vi":
+        return `Sao chép tác phẩm của người khác`;
+      case "zh-Hans":
+        return `抄袭他人的作品`;
+      case "zh-Hant":
+        return `抄襲他人的作品`;
+      case "en-XA":
+        return `[Îţ çöþîéš šöɱéöñé'š ŵöŕķ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮It copies someone's work‬`;
+    }
+    return `It copies someone's work`;
+  }
+  function shareReasonHarmful() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تحض على الكراهية أو العنف أو تسبب الأذى`;
+      case "de":
+        return `Sie ist hasserfüllt, gewalttätig oder schädlich`;
+      case "es":
+        return `Incita al odio, es violenta o dañina`;
+      case "fr":
+        return `Elle est haineuse, violente ou dangereuse`;
+      case "ja":
+        return `憎悪、暴力、または有害な内容を含む`;
+      case "ko":
+        return `혐오, 폭력 또는 유해한 내용임`;
+      case "pl":
+        return `Szerzy nienawiść, przemoc lub szkodzi`;
+      case "pt-BR":
+        return `Tem ódio, violência ou é prejudicial`;
+      case "ru":
+        return `Разжигает ненависть, содержит насилие или вредна`;
+      case "vi":
+        return `Có nội dung thù ghét, bạo lực hoặc gây hại`;
+      case "zh-Hans":
+        return `含有仇恨、暴力或有害内容`;
+      case "zh-Hant":
+        return `含有仇恨、暴力或有害內容`;
+      case "en-XA":
+        return `[Îţ îš ĥáţéƒûļ, ṽîöļéñţ öŕ ĥáŕɱƒûļ ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮It is hateful, violent or harmful‬`;
+    }
+    return `It is hateful, violent or harmful`;
+  }
+  function shareReasonMalware() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تحاول تثبيت شيء ما`;
+      case "de":
+        return `Sie versucht, etwas zu installieren`;
+      case "es":
+        return `Intenta instalar algo`;
+      case "fr":
+        return `Elle essaie d’installer quelque chose`;
+      case "ja":
+        return `何かをインストールさせようとする`;
+      case "ko":
+        return `무언가를 설치하려고 함`;
+      case "pl":
+        return `Próbuje coś zainstalować`;
+      case "pt-BR":
+        return `Tenta instalar algo`;
+      case "ru":
+        return `Пытается что-то установить`;
+      case "vi":
+        return `Cố cài đặt thứ gì đó`;
+      case "zh-Hans":
+        return `试图安装某些东西`;
+      case "zh-Hant":
+        return `試圖安裝某些東西`;
+      case "en-XA":
+        return `[Îţ ţŕîéš ţö îñšţáļļ šöɱéţĥîñĝ ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮It tries to install something‬`;
+    }
+    return `It tries to install something`;
+  }
+  function shareReasonOther() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `شيء آخر`;
+      case "de":
+        return `Etwas anderes`;
+      case "es":
+        return `Otra cosa`;
+      case "fr":
+        return `Autre chose`;
+      case "ja":
+        return `その他`;
+      case "ko":
+        return `기타`;
+      case "pl":
+        return `Coś innego`;
+      case "pt-BR":
+        return `Outra coisa`;
+      case "ru":
+        return `Другое`;
+      case "vi":
+        return `Điều khác`;
+      case "zh-Hans":
+        return `其他`;
+      case "zh-Hant":
+        return `其他`;
+      case "en-XA":
+        return `[Šöɱéţĥîñĝ éļšé ~~~~~]`;
+      case "ar-XB":
+        return `‮Something else‬`;
+    }
+    return `Something else`;
+  }
+  function shareReasonPrivate() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعرض بيانات خاصة لشخص ما`;
+      case "de":
+        return `Sie zeigt private Daten einer Person`;
+      case "es":
+        return `Muestra datos privados de alguien`;
+      case "fr":
+        return `Elle montre des informations privées sur quelqu’un`;
+      case "ja":
+        return `他人の個人情報を表示している`;
+      case "ko":
+        return `다른 사람의 개인 정보를 보여 줌`;
+      case "pl":
+        return `Pokazuje czyjeś prywatne dane`;
+      case "pt-BR":
+        return `Mostra dados pessoais de alguém`;
+      case "ru":
+        return `Показывает чьи-то личные данные`;
+      case "vi":
+        return `Để lộ thông tin riêng tư của ai đó`;
+      case "zh-Hans":
+        return `展示了他人的隐私信息`;
+      case "zh-Hant":
+        return `公開了他人的隱私資料`;
+      case "en-XA":
+        return `[Îţ šĥöŵš šöɱéöñé'š þŕîṽáţé ðéţáîļš ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮It shows someone's private details‬`;
+    }
+    return `It shows someone's private details`;
+  }
+  function shareReasonScam() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `احتيال أو تطلب كلمات مرور`;
+      case "de":
+        return `Sie ist Betrug oder fragt nach Passwörtern`;
+      case "es":
+        return `Es una estafa o pide contraseñas`;
+      case "fr":
+        return `C’est une arnaque ou elle demande des mots de passe`;
+      case "ja":
+        return `詐欺である、またはパスワードを求めている`;
+      case "ko":
+        return `사기이거나 비밀번호를 요구함`;
+      case "pl":
+        return `To oszustwo lub prośba o hasła`;
+      case "pt-BR":
+        return `É um golpe ou pede senhas`;
+      case "ru":
+        return `Это мошенничество или запрос паролей`;
+      case "vi":
+        return `Là lừa đảo hoặc đòi mật khẩu`;
+      case "zh-Hans":
+        return `是诈骗或索要密码`;
+      case "zh-Hant":
+        return `是詐騙或要求提供密碼`;
+      case "en-XA":
+        return `[Îţ îš á šçáɱ öŕ ášķš ƒöŕ þáššŵöŕðš ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮It is a scam or asks for passwords‬`;
+    }
+    return `It is a scam or asks for passwords`;
+  }
+  function shareReconnect() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إعادة الاتصال`;
+      case "de":
+        return `Neu verbinden`;
+      case "es":
+        return `Volver a conectar`;
+      case "fr":
+        return `Se reconnecter`;
+      case "ja":
+        return `再接続`;
+      case "ko":
+        return `다시 연결`;
+      case "pl":
+        return `Połącz ponownie`;
+      case "pt-BR":
+        return `Reconectar`;
+      case "ru":
+        return `Переподключиться`;
+      case "vi":
+        return `Kết nối lại`;
+      case "zh-Hans":
+        return `重新连接`;
+      case "zh-Hant":
+        return `重新連線`;
+      case "en-XA":
+        return `[Ŕéçöññéçţ ~~~]`;
+      case "ar-XB":
+        return `‮Reconnect‬`;
+    }
+    return `Reconnect`;
+  }
+  function shareReply() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رد`;
+      case "de":
+        return `Antworten`;
+      case "es":
+        return `Responder`;
+      case "fr":
+        return `Répondre`;
+      case "ja":
+        return `返信`;
+      case "ko":
+        return `답장`;
+      case "pl":
+        return `Odpowiedz`;
+      case "pt-BR":
+        return `Responder`;
+      case "ru":
+        return `Ответить`;
+      case "vi":
+        return `Trả lời`;
+      case "zh-Hans":
+        return `回复`;
+      case "zh-Hant":
+        return `回覆`;
+      case "en-XA":
+        return `[Ŕéþļý ~~]`;
+      case "ar-XB":
+        return `‮Reply‬`;
+    }
+    return `Reply`;
+  }
+  function shareReplyingTo(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `رد على ${name}`;
+      case "de":
+        return `Antwort an ${name}`;
+      case "es":
+        return `Respuesta a ${name}`;
+      case "fr":
+        return `Réponse à ${name}`;
+      case "ja":
+        return `${name} への返信`;
+      case "ko":
+        return `${name} 님에게 답장 중`;
+      case "pl":
+        return `Odpowiedź dla: ${name}`;
+      case "pt-BR":
+        return `Respondendo a ${name}`;
+      case "ru":
+        return `Ответ для ${name}`;
+      case "vi":
+        return `Đang trả lời ${name}`;
+      case "zh-Hans":
+        return `回复 ${name}`;
+      case "zh-Hant":
+        return `回覆 ${name}`;
+      case "en-XA":
+        return `[Ŕéþļýîñĝ ţö ${name} ~~~~]`;
+      case "ar-XB":
+        return `‮Replying to ‬${name}`;
+    }
+    return `Replying to ${name}`;
+  }
+  function shareReport() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الإبلاغ عن هذه الصفحة`;
+      case "de":
+        return `Diese Seite melden`;
+      case "es":
+        return `Denunciar esta página`;
+      case "fr":
+        return `Signaler cette page`;
+      case "ja":
+        return `このページを報告`;
+      case "ko":
+        return `이 페이지 신고`;
+      case "pl":
+        return `Zgłoś tę stronę`;
+      case "pt-BR":
+        return `Denunciar esta página`;
+      case "ru":
+        return `Пожаловаться на страницу`;
+      case "vi":
+        return `Báo cáo trang này`;
+      case "zh-Hans":
+        return `举报此页面`;
+      case "zh-Hant":
+        return `檢舉這個頁面`;
+      case "en-XA":
+        return `[Ŕéþöŕţ ţĥîš þáĝé ~~~~~~]`;
+      case "ar-XB":
+        return `‮Report this page‬`;
+    }
+    return `Report this page`;
+  }
+  function shareReportFailed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يُرسَل البلاغ. أعد المحاولة بعد دقيقة.`;
+      case "de":
+        return `Die Meldung hat nicht geklappt. Versuch es in einer Minute noch einmal.`;
+      case "es":
+        return `La denuncia no se pudo enviar. Vuelve a intentarlo en un minuto.`;
+      case "fr":
+        return `Le signalement n’a pas abouti. Réessayez dans une minute.`;
+      case "ja":
+        return `報告を送信できませんでした。1分後にもう一度お試しください。`;
+      case "ko":
+        return `신고를 보내지 못했어요. 1분 후 다시 시도하세요.`;
+      case "pl":
+        return `Nie udało się wysłać zgłoszenia. Spróbuj ponownie za minutę.`;
+      case "pt-BR":
+        return `A denúncia não foi enviada. Tente de novo em um minuto.`;
+      case "ru":
+        return `Жалобу не удалось отправить. Повторите попытку через минуту.`;
+      case "vi":
+        return `Chưa gửi được báo cáo. Hãy thử lại sau một phút.`;
+      case "zh-Hans":
+        return `举报没有发送成功。请一分钟后再试。`;
+      case "zh-Hant":
+        return `檢舉沒有送出成功。請一分鐘後再試。`;
+      case "en-XA":
+        return `[Ţĥé ŕéþöŕţ ðîð ñöţ ĝö ţĥŕöûĝĥ. Ţŕý áĝáîñ îñ á ɱîñûţé. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The report did not go through. Try again in a minute.‬`;
+    }
+    return `The report did not go through. Try again in a minute.`;
+  }
+  function shareReportHeading() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الإبلاغ عن هذه الصفحة`;
+      case "de":
+        return `Diese Seite melden`;
+      case "es":
+        return `Denunciar esta página`;
+      case "fr":
+        return `Signaler cette page`;
+      case "ja":
+        return `このページを報告`;
+      case "ko":
+        return `이 페이지 신고`;
+      case "pl":
+        return `Zgłoś tę stronę`;
+      case "pt-BR":
+        return `Denunciar esta página`;
+      case "ru":
+        return `Пожаловаться на страницу`;
+      case "vi":
+        return `Báo cáo trang này`;
+      case "zh-Hans":
+        return `举报此页面`;
+      case "zh-Hant":
+        return `檢舉這個頁面`;
+      case "en-XA":
+        return `[Ŕéþöŕţ ţĥîš þáĝé ~~~~~~]`;
+      case "ar-XB":
+        return `‮Report this page‬`;
+    }
+    return `Report this page`;
+  }
+  function shareReportQuestion() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ما المشكلة فيها؟`;
+      case "de":
+        return `Was stimmt damit nicht?`;
+      case "es":
+        return `¿Qué problema tiene?`;
+      case "fr":
+        return `Quel est le problème ?`;
+      case "ja":
+        return `どのような問題がありますか？`;
+      case "ko":
+        return `어떤 문제가 있나요?`;
+      case "pl":
+        return `Co jest z nią nie tak?`;
+      case "pt-BR":
+        return `Qual é o problema?`;
+      case "ru":
+        return `Что с ней не так?`;
+      case "vi":
+        return `Trang này có vấn đề gì?`;
+      case "zh-Hans":
+        return `它有什么问题？`;
+      case "zh-Hant":
+        return `它有什麼問題？`;
+      case "en-XA":
+        return `[Ŵĥáţ îš ŵŕöñĝ ŵîţĥ îţ? ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮What is wrong with it?‬`;
+    }
+    return `What is wrong with it?`;
+  }
+  function shareReportSaid() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يقرأ شخص في Infinitary كل بلاغ. تبقى الصفحات التي أبلغ عنها عدة أشخاص مخفية حتى ذلك الحين.`;
+      case "de":
+        return `Bei Infinitary liest ein Mensch jede Meldung. Seiten, die mehrere Personen melden, bleiben bis dahin ausgeblendet.`;
+      case "es":
+        return `Una persona de Infinitary lee cada denuncia. Las páginas que denuncian varias personas quedan ocultas hasta entonces.`;
+      case "fr":
+        return `Une personne chez Infinitary lit chaque signalement. Les pages signalées par plusieurs personnes restent masquées d’ici là.`;
+      case "ja":
+        return `報告はすべて Infinitary の担当者が読みます。複数の人から報告されたページは、それまで非表示になります。`;
+      case "ko":
+        return `모든 신고는 Infinitary의 담당자가 직접 읽어요. 여러 사람이 신고한 페이지는 그때까지 숨겨져요.`;
+      case "pl":
+        return `Każde zgłoszenie czyta osoba z Infinitary. Strony zgłoszone przez kilka osób są do tego czasu ukryte.`;
+      case "pt-BR":
+        return `Uma pessoa da Infinitary lê cada denúncia. Páginas denunciadas por várias pessoas ficam ocultas até lá.`;
+      case "ru":
+        return `Каждую жалобу читает человек из Infinitary. Страницы, на которые пожаловались несколько человек, до этого скрыты.`;
+      case "vi":
+        return `Một người ở Infinitary đọc từng báo cáo. Trang bị nhiều người báo cáo sẽ bị ẩn cho đến lúc đó.`;
+      case "zh-Hans":
+        return `Infinitary 有专人阅读每一条举报。被多人举报的页面在此之前会被隐藏。`;
+      case "zh-Hant":
+        return `Infinitary 有專人閱讀每一則檢舉。被多人檢舉的頁面在那之前會先隱藏。`;
+      case "en-XA":
+        return `[Å þéŕšöñ áţ Îñƒîñîţáŕý ŕéáðš éáçĥ ŕéþöŕţ. Þáĝéš ŕéþöŕţéð ƀý šéṽéŕáļ þéöþļé áŕé ĥîððéñ ûñţîļ ţĥéñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A person at Infinitary reads each report. Pages reported by several people are hidden until then.‬`;
+    }
+    return `A person at Infinitary reads each report. Pages reported by several people are hidden until then.`;
+  }
+  function shareReportSend() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إرسال البلاغ`;
+      case "de":
+        return `Meldung senden`;
+      case "es":
+        return `Enviar denuncia`;
+      case "fr":
+        return `Envoyer le signalement`;
+      case "ja":
+        return `報告を送信`;
+      case "ko":
+        return `신고 보내기`;
+      case "pl":
+        return `Wyślij zgłoszenie`;
+      case "pt-BR":
+        return `Enviar denúncia`;
+      case "ru":
+        return `Отправить жалобу`;
+      case "vi":
+        return `Gửi báo cáo`;
+      case "zh-Hans":
+        return `发送举报`;
+      case "zh-Hant":
+        return `送出檢舉`;
+      case "en-XA":
+        return `[Šéñð ŕéþöŕţ ~~~~]`;
+      case "ar-XB":
+        return `‮Send report‬`;
+    }
+    return `Send report`;
+  }
+  function shareReportTaken() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `شكرًا. أُرسل بلاغك.`;
+      case "de":
+        return `Danke. Deine Meldung wurde gesendet.`;
+      case "es":
+        return `Gracias. Tu denuncia se envió.`;
+      case "fr":
+        return `Merci. Votre signalement a été envoyé.`;
+      case "ja":
+        return `ありがとうございます。報告を送信しました。`;
+      case "ko":
+        return `감사해요. 신고를 보냈어요.`;
+      case "pl":
+        return `Dziękujemy. Zgłoszenie zostało wysłane.`;
+      case "pt-BR":
+        return `Obrigado. Sua denúncia foi enviada.`;
+      case "ru":
+        return `Спасибо. Жалоба отправлена.`;
+      case "vi":
+        return `Cảm ơn bạn. Báo cáo đã được gửi.`;
+      case "zh-Hans":
+        return `谢谢。你的举报已发送。`;
+      case "zh-Hant":
+        return `謝謝。你的檢舉已送出。`;
+      case "en-XA":
+        return `[Ţĥáñķš. Ýöûŕ ŕéþöŕţ ŵáš šéñţ. ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Thanks. Your report was sent.‬`;
+    }
+    return `Thanks. Your report was sent.`;
+  }
+  function shareSayWhy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اذكر السبب`;
+      case "de":
+        return `Sag, warum`;
+      case "es":
+        return `Explica por qué`;
+      case "fr":
+        return `Dites pourquoi`;
+      case "ja":
+        return `理由を書く`;
+      case "ko":
+        return `이유 적기`;
+      case "pl":
+        return `Napisz, dlaczego`;
+      case "pt-BR":
+        return `Diga por quê`;
+      case "ru":
+        return `Объясните почему`;
+      case "vi":
+        return `Cho biết lý do`;
+      case "zh-Hans":
+        return `说明原因`;
+      case "zh-Hant":
+        return `說明原因`;
+      case "en-XA":
+        return `[Šáý ŵĥý ~~~]`;
+      case "ar-XB":
+        return `‮Say why‬`;
+    }
+    return `Say why`;
+  }
+  function shareScriptsOff() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعرض هذه الصفحة البطاقة دون نصوصها البرمجية الخاصة، لذا تبقى أجزاؤها المتحركة ثابتة.`;
+      case "de":
+        return `Diese Seite zeigt die Karte ohne ihre eigenen Skripte, daher bleiben ihre beweglichen Teile stehen.`;
+      case "es":
+        return `Esta página muestra la tarjeta sin sus propios scripts, así que sus partes móviles se quedan quietas.`;
+      case "fr":
+        return `Cette page affiche la carte sans ses propres scripts, ses éléments animés restent donc immobiles.`;
+      case "ja":
+        return `このページはカード独自のスクリプトなしでカードを表示するため、動く部分は止まったままです。`;
+      case "ko":
+        return `이 페이지는 카드 자체 스크립트 없이 카드를 보여 줘서 움직이는 부분이 멈춰 있어요.`;
+      case "pl":
+        return `Ta strona pokazuje kartę bez jej własnych skryptów, więc ruchome elementy pozostają nieruchome.`;
+      case "pt-BR":
+        return `Esta página mostra o cartão sem os scripts dele, então as partes animadas ficam paradas.`;
+      case "ru":
+        return `Эта страница показывает карточку без её собственных скриптов, поэтому её подвижные части остаются на месте.`;
+      case "vi":
+        return `Trang này hiển thị thẻ mà không chạy script riêng của thẻ, nên các phần chuyển động sẽ đứng yên.`;
+      case "zh-Hans":
+        return `这个页面显示卡片时不运行卡片自身的脚本，所以会动的部分会保持静止。`;
+      case "zh-Hant":
+        return `這個頁面顯示卡片時不執行卡片自己的指令碼，所以會動的部分會保持靜止。`;
+      case "en-XA":
+        return `[Ţĥîš þáĝé šĥöŵš ţĥé çáŕð ŵîţĥöûţ îţš öŵñ šçŕîþţš, šö îţš ɱöṽîñĝ þáŕţš šţáý šţîļļ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This page shows the card without its own scripts, so its moving parts stay still.‬`;
+    }
+    return `This page shows the card without its own scripts, so its moving parts stay still.`;
+  }
+  function shareSharedBy(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `شاركها ${name}`;
+      case "de":
+        return `Geteilt von ${name}`;
+      case "es":
+        return `Compartida por ${name}`;
+      case "fr":
+        return `Partagée par ${name}`;
+      case "ja":
+        return `${name} が共有`;
+      case "ko":
+        return `${name} 님이 공유함`;
+      case "pl":
+        return `Udostępnia: ${name}`;
+      case "pt-BR":
+        return `Compartilhado por ${name}`;
+      case "ru":
+        return `Поделился: ${name}`;
+      case "vi":
+        return `Do ${name} chia sẻ`;
+      case "zh-Hans":
+        return `由 ${name} 分享`;
+      case "zh-Hant":
+        return `由 ${name} 分享`;
+      case "en-XA":
+        return `[Šĥáŕéð ƀý ${name} ~~~~]`;
+      case "ar-XB":
+        return `‮Shared by ‬${name}`;
+    }
+    return `Shared by ${name}`;
+  }
+  function shareSharedCard() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بطاقة مشتركة`;
+      case "de":
+        return `Eine geteilte Karte`;
+      case "es":
+        return `Una tarjeta compartida`;
+      case "fr":
+        return `Une carte partagée`;
+      case "ja":
+        return `共有されたカード`;
+      case "ko":
+        return `공유된 카드`;
+      case "pl":
+        return `Udostępniona karta`;
+      case "pt-BR":
+        return `Um cartão compartilhado`;
+      case "ru":
+        return `Общая карточка`;
+      case "vi":
+        return `Một thẻ được chia sẻ`;
+      case "zh-Hans":
+        return `一张分享的卡片`;
+      case "zh-Hant":
+        return `一張分享的卡片`;
+      case "en-XA":
+        return `[Å šĥáŕéð çáŕð ~~~~~]`;
+      case "ar-XB":
+        return `‮A shared card‬`;
+    }
+    return `A shared card`;
+  }
+  function shareTakeItBack() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `التراجع عنه`;
+      case "de":
+        return `Zurücknehmen`;
+      case "es":
+        return `Retirarlo`;
+      case "fr":
+        return `Reprendre`;
+      case "ja":
+        return `取り消す`;
+      case "ko":
+        return `되돌리기`;
+      case "pl":
+        return `Wycofaj`;
+      case "pt-BR":
+        return `Desfazer`;
+      case "ru":
+        return `Отозвать`;
+      case "vi":
+        return `Rút lại`;
+      case "zh-Hans":
+        return `撤回`;
+      case "zh-Hant":
+        return `收回`;
+      case "en-XA":
+        return `[Ţáķé îţ ƀáçķ ~~~~]`;
+      case "ar-XB":
+        return `‮Take it back‬`;
+    }
+    return `Take it back`;
+  }
+  function shareTheAuthor() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الشخص الذي شاركها`;
+      case "de":
+        return `Die Person, die sie geteilt hat`;
+      case "es":
+        return `La persona que la compartió`;
+      case "fr":
+        return `La personne qui l’a partagée`;
+      case "ja":
+        return `共有した人`;
+      case "ko":
+        return `공유한 사람`;
+      case "pl":
+        return `Osoba, która ją udostępniła`;
+      case "pt-BR":
+        return `A pessoa que o compartilhou`;
+      case "ru":
+        return `Тот, кто поделился карточкой`;
+      case "vi":
+        return `Người đã chia sẻ thẻ`;
+      case "zh-Hans":
+        return `分享者`;
+      case "zh-Hant":
+        return `分享者`;
+      case "en-XA":
+        return `[Ţĥé þéŕšöñ ŵĥö šĥáŕéð îţ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The person who shared it‬`;
+    }
+    return `The person who shared it`;
+  }
+  function shareTooFast() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كان ذلك كثيرًا دفعة واحدة. انتظر دقيقة ثم أعد المحاولة.`;
+      case "de":
+        return `Das war viel auf einmal. Warte eine Minute und versuch es dann noch einmal.`;
+      case "es":
+        return `Fue mucho de una vez. Espera un minuto y vuelve a intentarlo.`;
+      case "fr":
+        return `C’était beaucoup d’un coup. Attendez une minute, puis réessayez.`;
+      case "ja":
+        return `一度に多くの操作がありました。1分待ってからもう一度お試しください。`;
+      case "ko":
+        return `한 번에 너무 많이 보냈어요. 1분 기다린 후 다시 시도하세요.`;
+      case "pl":
+        return `To było dużo naraz. Odczekaj minutę i spróbuj ponownie.`;
+      case "pt-BR":
+        return `Foi muita coisa de uma vez. Espere um minuto e tente de novo.`;
+      case "ru":
+        return `Слишком много за раз. Подождите минуту и повторите попытку.`;
+      case "vi":
+        return `Bạn đã gửi nhiều thứ cùng lúc. Hãy chờ một phút rồi thử lại.`;
+      case "zh-Hans":
+        return `一次提交太多了。请等一分钟再试。`;
+      case "zh-Hant":
+        return `一次送出太多了。請等一分鐘再試。`;
+      case "en-XA":
+        return `[Ţĥáţ ŵáš á ļöţ áţ öñçé. Ŵáîţ á ɱîñûţé, ţĥéñ ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮That was a lot at once. Wait a minute, then try again.‬`;
+    }
+    return `That was a lot at once. Wait a minute, then try again.`;
+  }
+  function shareTryAgain() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إعادة المحاولة`;
+      case "de":
+        return `Erneut versuchen`;
+      case "es":
+        return `Reintentar`;
+      case "fr":
+        return `Réessayer`;
+      case "ja":
+        return `再試行`;
+      case "ko":
+        return `다시 시도`;
+      case "pl":
+        return `Spróbuj ponownie`;
+      case "pt-BR":
+        return `Tentar de novo`;
+      case "ru":
+        return `Повторить`;
+      case "vi":
+        return `Thử lại`;
+      case "zh-Hans":
+        return `重试`;
+      case "zh-Hant":
+        return `再試一次`;
+      case "en-XA":
+        return `[Ţŕý áĝáîñ ~~~]`;
+      case "ar-XB":
+        return `‮Try again‬`;
+    }
+    return `Try again`;
+  }
+  function shareUnavailableHeading() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يمكن عرض هذه البطاقة الآن`;
+      case "de":
+        return `Diese Karte kann gerade nicht angezeigt werden`;
+      case "es":
+        return `Esta tarjeta no se puede mostrar ahora`;
+      case "fr":
+        return `Impossible d’afficher cette carte pour le moment`;
+      case "ja":
+        return `このカードは今は表示できません`;
+      case "ko":
+        return `지금은 이 카드를 표시할 수 없어요`;
+      case "pl":
+        return `Nie można teraz pokazać tej karty`;
+      case "pt-BR":
+        return `Não é possível mostrar este cartão agora`;
+      case "ru":
+        return `Сейчас эту карточку нельзя показать`;
+      case "vi":
+        return `Hiện không thể hiển thị thẻ này`;
+      case "zh-Hans":
+        return `现在无法显示这张卡片`;
+      case "zh-Hant":
+        return `目前無法顯示這張卡片`;
+      case "en-XA":
+        return `[Ţĥîš çáŕð çáññöţ ƀé šĥöŵñ ñöŵ ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This card cannot be shown now‬`;
+    }
+    return `This card cannot be shown now`;
+  }
+  function shareUnavailableSaid() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `خدمة المشاركة لا تستجيب. أعد المحاولة بعد بضع دقائق.`;
+      case "de":
+        return `Das Teilen antwortet nicht. Versuch es in ein paar Minuten noch einmal.`;
+      case "es":
+        return `El servicio para compartir no responde. Vuelve a intentarlo en unos minutos.`;
+      case "fr":
+        return `Le partage ne répond pas. Réessayez dans quelques minutes.`;
+      case "ja":
+        return `共有サービスが応答していません。数分後にもう一度お試しください。`;
+      case "ko":
+        return `공유 서비스가 응답하지 않아요. 몇 분 후 다시 시도하세요.`;
+      case "pl":
+        return `Udostępnianie nie odpowiada. Spróbuj ponownie za kilka minut.`;
+      case "pt-BR":
+        return `O compartilhamento não está respondendo. Tente de novo em alguns minutos.`;
+      case "ru":
+        return `Сервис общего доступа не отвечает. Повторите попытку через несколько минут.`;
+      case "vi":
+        return `Dịch vụ chia sẻ không phản hồi. Hãy thử lại sau vài phút.`;
+      case "zh-Hans":
+        return `分享服务没有响应。请过几分钟再试。`;
+      case "zh-Hant":
+        return `分享服務沒有回應。請過幾分鐘再試。`;
+      case "en-XA":
+        return `[Šĥáŕîñĝ îš ñöţ áñšŵéŕîñĝ. Ţŕý áĝáîñ îñ á ƒéŵ ɱîñûţéš. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Sharing is not answering. Try again in a few minutes.‬`;
+    }
+    return `Sharing is not answering. Try again in a few minutes.`;
+  }
+  function shareUncontainedHeading() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يمكن عرض هذه البطاقة على الويب`;
+      case "de":
+        return `Diese Karte kann im Web nicht angezeigt werden`;
+      case "es":
+        return `Esta tarjeta no se puede mostrar en la web`;
+      case "fr":
+        return `Impossible d’afficher cette carte sur le web`;
+      case "ja":
+        return `このカードはウェブでは表示できません`;
+      case "ko":
+        return `이 카드는 웹에서 표시할 수 없어요`;
+      case "pl":
+        return `Nie można pokazać tej karty w internecie`;
+      case "pt-BR":
+        return `Não é possível mostrar este cartão na web`;
+      case "ru":
+        return `Эту карточку нельзя показать в интернете`;
+      case "vi":
+        return `Không thể hiển thị thẻ này trên web`;
+      case "zh-Hans":
+        return `无法在网页上显示这张卡片`;
+      case "zh-Hant":
+        return `無法在網頁上顯示這張卡片`;
+      case "en-XA":
+        return `[Ţĥîš çáŕð çáññöţ ƀé šĥöŵñ öñ ţĥé ŵéƀ ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This card cannot be shown on the web‬`;
+    }
+    return `This card cannot be shown on the web`;
+  }
+  function shareUncontainedSaid() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تشغّل هذه البطاقة نصوصًا برمجية خاصة بها، ولا يستطيع أي متصفح منعها من إرسال ما تقرؤه إلى موقع آخر.`;
+      case "de":
+        return `Diese Karte führt eigene Skripte aus, und kein Webbrowser kann sie daran hindern, das, was sie lesen, an eine andere Website zu senden.`;
+      case "es":
+        return `Esta tarjeta ejecuta scripts propios, y ningún navegador puede impedir que envíen lo que leen a otro sitio.`;
+      case "fr":
+        return `Cette carte exécute ses propres scripts, et aucun navigateur ne peut les empêcher d’envoyer ce qu’ils lisent à un autre site.`;
+      case "ja":
+        return `このカードは独自のスクリプトを実行します。どのウェブブラウザでも、スクリプトが読み取った内容を別のサイトに送信するのを防げません。`;
+      case "ko":
+        return `이 카드는 자체 스크립트를 실행하는데, 어떤 웹 브라우저도 스크립트가 읽은 내용을 다른 사이트로 보내지 못하게 막을 수 없어요.`;
+      case "pl":
+        return `Ta karta uruchamia własne skrypty, a żadna przeglądarka nie potrafi powstrzymać ich przed wysyłaniem tego, co odczytają, do innej witryny.`;
+      case "pt-BR":
+        return `Este cartão executa scripts próprios, e nenhum navegador consegue impedir que eles enviem o que leem para outro site.`;
+      case "ru":
+        return `Эта карточка запускает собственные скрипты, и ни один браузер не может запретить им отправлять то, что они читают, на другой сайт.`;
+      case "vi":
+        return `Thẻ này chạy script riêng, và không trình duyệt web nào có thể ngăn chúng gửi những gì chúng đọc được sang một trang web khác.`;
+      case "zh-Hans":
+        return `这张卡片会运行自身的脚本，任何网页浏览器都无法阻止这些脚本把读取到的内容发送到其他网站。`;
+      case "zh-Hant":
+        return `這張卡片會執行自己的指令碼，任何網頁瀏覽器都無法阻止這些指令碼把讀到的內容送到其他網站。`;
+      case "en-XA":
+        return `[Ţĥîš çáŕð ŕûñš šçŕîþţš öƒ îţš öŵñ, áñð ñö ŵéƀ ƀŕöŵšéŕ çáñ ķééþ ţĥéɱ ƒŕöɱ šéñðîñĝ ŵĥáţ ţĥéý ŕéáð ţö áñöţĥéŕ šîţé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This card runs scripts of its own, and no web browser can keep them from sending what they read to another site.‬`;
+    }
+    return `This card runs scripts of its own, and no web browser can keep them from sending what they read to another site.`;
+  }
+  function shareUpdated(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `حدّث ${name} هذه البطاقة. بدأ التصويت على الخيارات التي تغيرت من جديد.`;
+      case "de":
+        return `${name} hat diese Karte aktualisiert. Die Abstimmung über geänderte Optionen hat neu begonnen.`;
+      case "es":
+        return `${name} actualizó esta tarjeta. La votación de las opciones cambiadas empezó de nuevo.`;
+      case "fr":
+        return `${name} a mis à jour cette carte. Le vote sur les options modifiées a recommencé.`;
+      case "ja":
+        return `${name} がこのカードを更新しました。変更された選択肢の投票はやり直しになりました。`;
+      case "ko":
+        return `${name} 님이 이 카드를 업데이트했어요. 바뀐 선택지의 투표는 처음부터 다시 시작됐어요.`;
+      case "pl":
+        return `${name}: karta zaktualizowana. Głosowanie nad zmienionymi opcjami zaczęło się od nowa.`;
+      case "pt-BR":
+        return `${name} atualizou este cartão. A votação nas opções alteradas recomeçou.`;
+      case "ru":
+        return `${name}: карточка обновлена. Голосование по изменённым вариантам началось заново.`;
+      case "vi":
+        return `${name} đã cập nhật thẻ này. Bình chọn cho các lựa chọn đã thay đổi được bắt đầu lại.`;
+      case "zh-Hans":
+        return `${name} 更新了这张卡片。已更改选项的投票重新开始。`;
+      case "zh-Hant":
+        return `${name} 更新了這張卡片。已變更選項的投票重新開始。`;
+      case "en-XA":
+        return `[${name} ûþðáţéð ţĥîš çáŕð. Ṽöţéš öñ çĥáñĝéð öþţîöñš šţáŕţéð áĝáîñ. ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${name}‮ updated this card. Votes on changed options started again.‬`;
+    }
+    return `${name} updated this card. Votes on changed options started again.`;
+  }
+  function shareVerifyAgain() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تحقق مرة أخرى من أنك إنسان، ثم أعد المحاولة.`;
+      case "de":
+        return `Bestätige noch einmal, dass du ein Mensch bist, und versuch es dann erneut.`;
+      case "es":
+        return `Vuelve a comprobar que eres una persona y luego inténtalo otra vez.`;
+      case "fr":
+        return `Vérifiez de nouveau que vous êtes une personne, puis réessayez.`;
+      case "ja":
+        return `人であることをもう一度確認してから、再度お試しください。`;
+      case "ko":
+        return `사람인지 다시 확인한 후 한 번 더 시도하세요.`;
+      case "pl":
+        return `Potwierdź jeszcze raz, że jesteś człowiekiem, i spróbuj ponownie.`;
+      case "pt-BR":
+        return `Confirme de novo que você é uma pessoa e tente mais uma vez.`;
+      case "ru":
+        return `Ещё раз подтвердите, что вы человек, и попробуйте снова.`;
+      case "vi":
+        return `Hãy xác nhận lại rằng bạn là người, rồi thử thêm một lần nữa.`;
+      case "zh-Hans":
+        return `请再次确认你是真人，然后再试一次。`;
+      case "zh-Hant":
+        return `請再次確認你是真人，然後再試一次。`;
+      case "en-XA":
+        return `[Çĥéçķ áĝáîñ ţĥáţ ýöû áŕé á þéŕšöñ, ţĥéñ ţŕý öñçé ɱöŕé. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Check again that you are a person, then try once more.‬`;
+    }
+    return `Check again that you are a person, then try once more.`;
+  }
+  function shareVerifyFailed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يُجتز التحقق، لذا لم يُرسَل شيء.`;
+      case "de":
+        return `Die Prüfung ist fehlgeschlagen, deshalb wurde nichts gesendet.`;
+      case "es":
+        return `La comprobación no se superó, así que no se envió nada.`;
+      case "fr":
+        return `La vérification a échoué, rien n’a donc été envoyé.`;
+      case "ja":
+        return `確認に通らなかったため、何も送信されていません。`;
+      case "ko":
+        return `확인을 통과하지 못해서 아무것도 보내지 않았어요.`;
+      case "pl":
+        return `Weryfikacja się nie powiodła, więc nic nie zostało wysłane.`;
+      case "pt-BR":
+        return `A verificação não passou, então nada foi enviado.`;
+      case "ru":
+        return `Проверка не пройдена, поэтому ничего не отправлено.`;
+      case "vi":
+        return `Bước kiểm tra không thành công nên chưa có gì được gửi.`;
+      case "zh-Hans":
+        return `验证未通过，所以没有发送任何内容。`;
+      case "zh-Hant":
+        return `驗證沒有通過，所以沒有送出任何內容。`;
+      case "en-XA":
+        return `[Ţĥé çĥéçķ ðîð ñöţ þášš, šö ñöţĥîñĝ ŵáš šéñţ. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The check did not pass, so nothing was sent.‬`;
+    }
+    return `The check did not pass, so nothing was sent.`;
+  }
+  function shareVerifyHeading() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تحقق سريع`;
+      case "de":
+        return `Eine kurze Prüfung`;
+      case "es":
+        return `Una comprobación rápida`;
+      case "fr":
+        return `Une vérification rapide`;
+      case "ja":
+        return `簡単な確認`;
+      case "ko":
+        return `간단한 확인`;
+      case "pl":
+        return `Szybka weryfikacja`;
+      case "pt-BR":
+        return `Uma verificação rápida`;
+      case "ru":
+        return `Короткая проверка`;
+      case "vi":
+        return `Một bước kiểm tra nhanh`;
+      case "zh-Hans":
+        return `快速验证一下`;
+      case "zh-Hant":
+        return `快速驗證`;
+      case "en-XA":
+        return `[Öñé ǫûîçķ çĥéçķ ~~~~~]`;
+      case "ar-XB":
+        return `‮One quick check‬`;
+    }
+    return `One quick check`;
+  }
+  function shareVerifySaid() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قبل أول صوت أو ملاحظة لك، يتحقق Cloudflare من أنك إنسان.`;
+      case "de":
+        return `Vor deiner ersten Stimme oder Notiz prüft Cloudflare, dass du ein Mensch bist.`;
+      case "es":
+        return `Antes de tu primer voto o nota, Cloudflare comprueba que eres una persona.`;
+      case "fr":
+        return `Avant votre premier vote ou votre première note, Cloudflare vérifie que vous êtes une personne.`;
+      case "ja":
+        return `最初の投票やメモの前に、Cloudflare があなたが人であることを確認します。`;
+      case "ko":
+        return `첫 투표나 메모 전에 Cloudflare가 사람인지 확인해요.`;
+      case "pl":
+        return `Przed pierwszym głosem lub uwagą Cloudflare sprawdza, czy jesteś człowiekiem.`;
+      case "pt-BR":
+        return `Antes do seu primeiro voto ou nota, a Cloudflare verifica se você é uma pessoa.`;
+      case "ru":
+        return `Перед вашим первым голосом или пометкой Cloudflare проверяет, что вы человек.`;
+      case "vi":
+        return `Trước phiếu hoặc ghi chú đầu tiên của bạn, Cloudflare kiểm tra xem bạn có phải là người không.`;
+      case "zh-Hans":
+        return `在你第一次投票或留下批注之前，Cloudflare 会确认你是真人。`;
+      case "zh-Hant":
+        return `在你第一次投票或留下筆記之前，Cloudflare 會確認你是真人。`;
+      case "en-XA":
+        return `[Ɓéƒöŕé ýöûŕ ƒîŕšţ ṽöţé öŕ ñöţé, Çļöûðƒļáŕé çĥéçķš ţĥáţ ýöû áŕé á þéŕšöñ. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Before your first vote or note, Cloudflare checks that you are a person.‬`;
+    }
+    return `Before your first vote or note, Cloudflare checks that you are a person.`;
+  }
+  function shareVotesClosed(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `${count} صوت. التصويت مغلق.`;
+          case "one":
+            return `${count} صوت. التصويت مغلق.`;
+          case "two":
+            return `${count} صوتان. التصويت مغلق.`;
+          case "few":
+            return `${count} أصوات. التصويت مغلق.`;
+          case "many":
+            return `${count} صوتًا. التصويت مغلق.`;
+          default:
+            return `${count} صوت. التصويت مغلق.`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} Stimme. Die Abstimmung ist geschlossen.`;
+          default:
+            return `${count} Stimmen. Die Abstimmung ist geschlossen.`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} voto. La votación está cerrada.`;
+          case "many":
+            return `${count} de votos. La votación está cerrada.`;
+          default:
+            return `${count} votos. La votación está cerrada.`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} vote. Le vote est clos.`;
+          case "many":
+            return `${count} votes. Le vote est clos.`;
+          default:
+            return `${count} votes. Le vote est clos.`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count}票。投票は締め切られています。`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count}표. 투표가 마감됐어요.`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} głos. Głosowanie jest zamknięte.`;
+          case "few":
+            return `${count} głosy. Głosowanie jest zamknięte.`;
+          case "many":
+            return `${count} głosów. Głosowanie jest zamknięte.`;
+          default:
+            return `${count} głosu. Głosowanie jest zamknięte.`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} voto. A votação está encerrada.`;
+          case "many":
+            return `${count} votos. A votação está encerrada.`;
+          default:
+            return `${count} votos. A votação está encerrada.`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} голос. Голосование закрыто.`;
+          case "few":
+            return `${count} голоса. Голосование закрыто.`;
+          case "many":
+            return `${count} голосов. Голосование закрыто.`;
+          default:
+            return `${count} голоса. Голосование закрыто.`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} phiếu. Bình chọn đã đóng.`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 票。投票已结束。`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 票。投票已截止。`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${count} ṽöţé. Ṽöţîñĝ îš çļöšéð. ~~~~~~~~]`;
+          default:
+            return `[${count} ṽöţéš. Ṽöţîñĝ îš çļöšéð. ~~~~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${count}‮ vote. Voting is closed.‬`;
+          default:
+            return `${count}‮ votes. Voting is closed.‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${count} vote. Voting is closed.`;
+      default:
+        return `${count} votes. Voting is closed.`;
+    }
+  }
+  function shareVotesNone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا أصوات بعد.`;
+      case "de":
+        return `Noch keine Stimmen.`;
+      case "es":
+        return `Aún no hay votos.`;
+      case "fr":
+        return `Aucun vote pour l’instant.`;
+      case "ja":
+        return `まだ投票はありません。`;
+      case "ko":
+        return `아직 투표가 없어요.`;
+      case "pl":
+        return `Nie ma jeszcze głosów.`;
+      case "pt-BR":
+        return `Ainda não há votos.`;
+      case "ru":
+        return `Голосов пока нет.`;
+      case "vi":
+        return `Chưa có phiếu nào.`;
+      case "zh-Hans":
+        return `还没有投票。`;
+      case "zh-Hant":
+        return `還沒有投票。`;
+      case "en-XA":
+        return `[Ñö ṽöţéš ýéţ. ~~~~~]`;
+      case "ar-XB":
+        return `‮No votes yet.‬`;
+    }
+    return `No votes yet.`;
+  }
+  function shareVotesSoFar(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `${count} صوت حتى الآن. صوّت لترى النتيجة.`;
+          case "one":
+            return `${count} صوت حتى الآن. صوّت لترى النتيجة.`;
+          case "two":
+            return `${count} صوتان حتى الآن. صوّت لترى كيف توزعت.`;
+          case "few":
+            return `${count} أصوات حتى الآن. صوّت لترى كيف توزعت.`;
+          case "many":
+            return `${count} صوتًا حتى الآن. صوّت لترى كيف توزعت.`;
+          default:
+            return `${count} صوت حتى الآن. صوّت لترى كيف توزعت.`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Bisher ${count} Stimme. Stimm ab, um das Ergebnis zu sehen.`;
+          default:
+            return `Bisher ${count} Stimmen. Stimm ab, um zu sehen, wie sie sich verteilen.`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} voto por ahora. Vota para ver el resultado.`;
+          case "many":
+            return `${count} de votos por ahora. Vota para ver cómo se reparten.`;
+          default:
+            return `${count} votos por ahora. Vota para ver cómo se reparten.`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} vote pour l’instant. Votez pour voir le résultat.`;
+          case "many":
+            return `${count} votes pour l’instant. Votez pour voir leur répartition.`;
+          default:
+            return `${count} votes pour l’instant. Votez pour voir leur répartition.`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `現在${count}票。投票すると結果を見られます。`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `지금까지 ${count}표. 투표하면 결과를 볼 수 있어요.`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Dotąd ${count} głos. Zagłosuj, aby zobaczyć wynik.`;
+          case "few":
+            return `Dotąd ${count} głosy. Zagłosuj, aby zobaczyć, jak się rozkładają.`;
+          case "many":
+            return `Dotąd ${count} głosów. Zagłosuj, aby zobaczyć, jak się rozkładają.`;
+          default:
+            return `Dotąd ${count} głosu. Zagłosuj, aby zobaczyć, jak się rozkładają.`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} voto até agora. Vote para ver o resultado.`;
+          case "many":
+            return `${count} votos até agora. Vote para ver como se dividiram.`;
+          default:
+            return `${count} votos até agora. Vote para ver como se dividiram.`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Пока ${count} голос. Проголосуйте, чтобы увидеть итог.`;
+          case "few":
+            return `Пока ${count} голоса. Проголосуйте, чтобы увидеть, как они разделились.`;
+          case "many":
+            return `Пока ${count} голосов. Проголосуйте, чтобы увидеть, как они разделились.`;
+          default:
+            return `Пока ${count} голоса. Проголосуйте, чтобы увидеть, как они разделились.`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `Đến nay có ${count} phiếu. Hãy bình chọn để xem kết quả.`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `目前 ${count} 票。投票后可查看结果。`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `目前 ${count} 票。投票後就能看到結果。`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${count} ṽöţé šö ƒáŕ. Ṽöţé ţö šéé ĥöŵ îţ ŵéñţ. ~~~~~~~~~~~~~]`;
+          default:
+            return `[${count} ṽöţéš šö ƒáŕ. Ṽöţé ţö šéé ĥöŵ ţĥéý šþļîţ. ~~~~~~~~~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${count}‮ vote so far. Vote to see how it went.‬`;
+          default:
+            return `${count}‮ votes so far. Vote to see how they split.‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${count} vote so far. Vote to see how it went.`;
+      default:
+        return `${count} votes so far. Vote to see how they split.`;
+    }
+  }
+  function shareVotingClosed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `التصويت مغلق.`;
+      case "de":
+        return `Die Abstimmung ist geschlossen.`;
+      case "es":
+        return `La votación está cerrada.`;
+      case "fr":
+        return `Le vote est clos.`;
+      case "ja":
+        return `投票は締め切られています。`;
+      case "ko":
+        return `투표가 마감됐어요.`;
+      case "pl":
+        return `Głosowanie jest zamknięte.`;
+      case "pt-BR":
+        return `A votação está encerrada.`;
+      case "ru":
+        return `Голосование закрыто.`;
+      case "vi":
+        return `Bình chọn đã đóng.`;
+      case "zh-Hans":
+        return `投票已结束。`;
+      case "zh-Hant":
+        return `投票已截止。`;
+      case "en-XA":
+        return `[Ṽöţîñĝ îš çļöšéð. ~~~~~~]`;
+      case "ar-XB":
+        return `‮Voting is closed.‬`;
+    }
+    return `Voting is closed.`;
+  }
+  function shareWhatWouldYouDo() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ماذا كنت ستفعل؟`;
+      case "de":
+        return `Was würdest du tun?`;
+      case "es":
+        return `¿Qué harías tú?`;
+      case "fr":
+        return `Que feriez-vous ?`;
+      case "ja":
+        return `あなたならどうしますか？`;
+      case "ko":
+        return `어떻게 할 건가요?`;
+      case "pl":
+        return `Co wybierasz?`;
+      case "pt-BR":
+        return `O que você faria?`;
+      case "ru":
+        return `Что бы вы сделали?`;
+      case "vi":
+        return `Bạn sẽ làm gì?`;
+      case "zh-Hans":
+        return `你会怎么做？`;
+      case "zh-Hant":
+        return `你會怎麼做？`;
+      case "en-XA":
+        return `[Ŵĥáţ ŵöûļð ýöû ðö? ~~~~~~]`;
+      case "ar-XB":
+        return `‮What would you do?‬`;
+    }
+    return `What would you do?`;
+  }
   function shellAmbientPlay() {
     switch (currentLanguage()) {
       case "ar":
@@ -248458,6 +251805,99 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settleMergingChange,
     settleMergingChangeAfterTurn,
     settleProjectAddressChanged,
+    shareAddNote,
+    shareAddNoteOnWords,
+    shareAddYourName,
+    shareAuthorNote,
+    shareCancel,
+    shareClearAnchor,
+    shareClearAnchorLabel,
+    shareClose,
+    shareCounted,
+    shareCountedAsGuest,
+    shareCountedAsName,
+    shareDamagedHeading,
+    shareDamagedSaid,
+    shareDecided,
+    shareDecidedSaid,
+    shareDecidesNote,
+    shareDelete,
+    shareEarlierVersion,
+    shareEndedHeading,
+    shareEndedSaid,
+    shareFull,
+    shareGuest,
+    shareIncompleteHeading,
+    shareIncompleteSaid,
+    shareLinkHeading,
+    shareLinkRefusedHeading,
+    shareLinkRefusedSaid,
+    shareLinkSaid,
+    shareLiveBusy,
+    shareLiveDay,
+    shareLiveIdle,
+    shareLiveLost,
+    shareLiveRefused,
+    shareLiveTooFast,
+    shareMadeWith,
+    shareNameLabel,
+    shareNamePlaceholder,
+    shareNameUnchecked,
+    shareNoNotes,
+    shareNotSent,
+    shareNoteLabel,
+    shareNotePlaceholder,
+    shareNotesFull,
+    shareNotesHeading,
+    shareNotesTab,
+    shareOpenLink,
+    sharePausedHeading,
+    sharePausedSaid,
+    sharePicture,
+    sharePlaceHint,
+    sharePlaceIn,
+    sharePointAt,
+    sharePointing,
+    sharePost,
+    shareQuestionsFull,
+    shareReasonCopyright,
+    shareReasonHarmful,
+    shareReasonMalware,
+    shareReasonOther,
+    shareReasonPrivate,
+    shareReasonScam,
+    shareReconnect,
+    shareReply,
+    shareReplyingTo,
+    shareReport,
+    shareReportFailed,
+    shareReportHeading,
+    shareReportQuestion,
+    shareReportSaid,
+    shareReportSend,
+    shareReportTaken,
+    shareSayWhy,
+    shareScriptsOff,
+    shareSharedBy,
+    shareSharedCard,
+    shareTakeItBack,
+    shareTheAuthor,
+    shareTooFast,
+    shareTryAgain,
+    shareUnavailableHeading,
+    shareUnavailableSaid,
+    shareUncontainedHeading,
+    shareUncontainedSaid,
+    shareUpdated,
+    shareVerifyAgain,
+    shareVerifyFailed,
+    shareVerifyHeading,
+    shareVerifySaid,
+    shareVotesClosed,
+    shareVotesNone,
+    shareVotesSoFar,
+    shareVotingClosed,
+    shareWhatWouldYouDo,
     shellAmbientPlay,
     shellAmbientQuiet,
     shellAmbientStop,
@@ -255010,6 +258450,99 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settleMergingChange": ["change"],
     "settleMergingChangeAfterTurn": ["change"],
     "settleProjectAddressChanged": [],
+    "shareAddNote": [],
+    "shareAddNoteOnWords": [],
+    "shareAddYourName": [],
+    "shareAuthorNote": ["name"],
+    "shareCancel": [],
+    "shareClearAnchor": [],
+    "shareClearAnchorLabel": [],
+    "shareClose": [],
+    "shareCounted": [],
+    "shareCountedAsGuest": ["guest"],
+    "shareCountedAsName": ["name"],
+    "shareDamagedHeading": [],
+    "shareDamagedSaid": [],
+    "shareDecided": ["name"],
+    "shareDecidedSaid": ["name", "said"],
+    "shareDecidesNote": ["name"],
+    "shareDelete": [],
+    "shareEarlierVersion": [],
+    "shareEndedHeading": [],
+    "shareEndedSaid": [],
+    "shareFull": [],
+    "shareGuest": ["guest"],
+    "shareIncompleteHeading": [],
+    "shareIncompleteSaid": [],
+    "shareLinkHeading": [],
+    "shareLinkRefusedHeading": [],
+    "shareLinkRefusedSaid": [],
+    "shareLinkSaid": ["name"],
+    "shareLiveBusy": [],
+    "shareLiveDay": [],
+    "shareLiveIdle": [],
+    "shareLiveLost": [],
+    "shareLiveRefused": [],
+    "shareLiveTooFast": [],
+    "shareMadeWith": [],
+    "shareNameLabel": [],
+    "shareNamePlaceholder": [],
+    "shareNameUnchecked": ["name"],
+    "shareNoNotes": [],
+    "shareNotSent": [],
+    "shareNoteLabel": [],
+    "shareNotePlaceholder": [],
+    "shareNotesFull": [],
+    "shareNotesHeading": [],
+    "shareNotesTab": ["count"],
+    "shareOpenLink": [],
+    "sharePausedHeading": [],
+    "sharePausedSaid": [],
+    "sharePicture": [],
+    "sharePlaceHint": [],
+    "sharePlaceIn": ["excerpt"],
+    "sharePointAt": [],
+    "sharePointing": [],
+    "sharePost": [],
+    "shareQuestionsFull": [],
+    "shareReasonCopyright": [],
+    "shareReasonHarmful": [],
+    "shareReasonMalware": [],
+    "shareReasonOther": [],
+    "shareReasonPrivate": [],
+    "shareReasonScam": [],
+    "shareReconnect": [],
+    "shareReply": [],
+    "shareReplyingTo": ["name"],
+    "shareReport": [],
+    "shareReportFailed": [],
+    "shareReportHeading": [],
+    "shareReportQuestion": [],
+    "shareReportSaid": [],
+    "shareReportSend": [],
+    "shareReportTaken": [],
+    "shareSayWhy": [],
+    "shareScriptsOff": [],
+    "shareSharedBy": ["name"],
+    "shareSharedCard": [],
+    "shareTakeItBack": [],
+    "shareTheAuthor": [],
+    "shareTooFast": [],
+    "shareTryAgain": [],
+    "shareUnavailableHeading": [],
+    "shareUnavailableSaid": [],
+    "shareUncontainedHeading": [],
+    "shareUncontainedSaid": [],
+    "shareUpdated": ["name"],
+    "shareVerifyAgain": [],
+    "shareVerifyFailed": [],
+    "shareVerifyHeading": [],
+    "shareVerifySaid": [],
+    "shareVotesClosed": ["count"],
+    "shareVotesNone": [],
+    "shareVotesSoFar": ["count"],
+    "shareVotingClosed": [],
+    "shareWhatWouldYouDo": [],
     "shellAmbientPlay": [],
     "shellAmbientQuiet": [],
     "shellAmbientStop": [],

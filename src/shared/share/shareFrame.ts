@@ -12,6 +12,7 @@ export const FRAME_SHELL_PATH = "/frame.html";
 /** The card document's policy; `scriptHashes` are the vote script's and, where they run, the card's own. */
 export function shareFrameCsp(scriptHashes: readonly string[]): string {
   const scripts = [FRAME_BRIDGE_SHA256, ...scriptHashes].map((hash) => `'${hash}'`).join(" ");
+  // i18n-exempt: a content security policy, read by the browser and never shown as words
   return [
     "default-src 'none'",
     "style-src 'unsafe-inline'",

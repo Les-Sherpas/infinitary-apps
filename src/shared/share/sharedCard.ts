@@ -14,7 +14,7 @@ const LINK_KEY = /^[A-Za-z0-9_-]{43}$/;
 
 /** The most a shared card's sealed bytes may be; the share service refuses more (docs/share-service.md, "Limits"). */
 export const SHARED_CARD_MAX_BYTES = 25 * 1024 * 1024;
-/** The longest note, in characters, as the plan says. */
+/** The longest note, in characters: written in any language's words, with a name and its place, it fits the share service's sealed note bound, and the page shows the service's refusal of anything past it. */
 export const SHARED_NOTE_MAX = 2_000;
 /** The longest name a person may type for themselves. */
 export const SHARED_NAME_MAX = 60;
@@ -22,8 +22,6 @@ export const SHARED_NAME_MAX = 60;
 export const SHARED_VOTE_WORD_MAX = 200;
 /** The most questions one card offers votes on, the share service's own bound. */
 export const SHARED_QUESTIONS_MAX = 200;
-/** The most buttons a card's foot carries into "What would you do?". */
-export const SHARED_BUTTONS_MAX = 8;
 
 /**
  * The link the page was opened with: its id and key, or why it cannot open. A link pasted without its part after `#`
@@ -62,7 +60,7 @@ export const sharedCardSchema = z.strictObject({
   /** The card's buttons, which the page offers as "What would you do?"; never anything that acts. */
   buttons: z
     .array(z.strictObject({ id: z.string().min(1).max(64), label: z.string().min(1).max(120) }))
-    .max(SHARED_BUTTONS_MAX),
+    .max(SHARED_QUESTIONS_MAX),
 });
 export type SharedCard = z.infer<typeof sharedCardSchema>;
 

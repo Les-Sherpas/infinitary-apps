@@ -1,9 +1,9 @@
-import { FRAME_SANDBOX } from "@shared/plugins/containment";
 import {
   type FrameAnnotationTarget,
   type FramePicture,
   frameMessageSchema,
 } from "@shared/plugins/bridge";
+import { FRAME_SANDBOX } from "@shared/plugins/containment";
 import { buildFrameDocument, type FrameTheme } from "@shared/plugins/frameDocument";
 import {
   FRAME_VOTE_SCRIPT,
@@ -11,8 +11,8 @@ import {
   type FrameVoteState,
   frameVoteMessageSchema,
 } from "@shared/plugins/frameVoteScript";
-import { FRAME_SHELL_PATH, scriptHash, shareFrameCsp } from "@shared/share/shareFrame";
 import type { SharedCard } from "@shared/share/sharedCard";
+import { FRAME_SHELL_PATH, scriptHash, shareFrameCsp } from "@shared/share/shareFrame";
 
 /**
  * The card in its frame (docs/card-links.md, "The card's frame"). The card is a stranger's page: it runs in an

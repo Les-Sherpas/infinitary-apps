@@ -1270,6 +1270,13 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       way: "none needed: a near-floor allowance still serves, after every one above it",
     },
   },
+  "src/shared/share/sharedCard.ts": {
+    SHARED_CARD_MAX_BYTES: outside("the share service refuses a larger sealed card; share a card with smaller pictures"),
+    SHARED_QUESTIONS_MAX: outside("the share service keeps votes on this many questions; later ones show no vote line"),
+    SHARED_NOTE_MAX: outside("a longer note would pass the share service's sealed note bound; the box stops there, so reply to go on"),
+    SHARED_NAME_MAX: outside("a longer name would pass the share service's sealed note bound beside a whole note; the box stops there"),
+    SHARED_VOTE_WORD_MAX: physical("a hostile card's question words are read in the page; a longer name or value shows no vote line"),
+  },
   "src/shared/plugins/bridge.ts": {
     ACTION_VALUE_MAX_BYTES: physical("refused with value_too_large naming the bound; send less"),
     FRAME_MAX_SUBSCRIPTIONS: physical("refused naming the bound; unsubscribe one first"),
