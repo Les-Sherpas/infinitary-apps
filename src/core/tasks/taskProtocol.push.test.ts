@@ -221,7 +221,8 @@ describe("the task protocol (task-system P3)", () => {
       { kind: "progress", text: "halfway", feed: false, key: "NIA-1" },
       {
         kind: "failed",
-        text: "Problem: could not reach the provider - try again",
+        // INF-14931: a failure the honest retry did not take tells the first mate.
+        text: "Problem: could not reach the provider - your first mate is told",
         feed: true,
         key: "NIA-1",
       },
