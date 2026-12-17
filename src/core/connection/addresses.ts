@@ -217,7 +217,7 @@ export function isLoopback(address: string, mappedIPv4 = true): boolean {
 }
 
 /** An address without brackets, with an IPv4 address mapped into IPv6 as itself. */
-function plainAddress(address: string): string {
+export function plainAddress(address: string): string {
   return address
     .toLowerCase()
     .replace(/^\[|\]$/g, "")
