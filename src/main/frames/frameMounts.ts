@@ -42,14 +42,16 @@ import { panelCardViewModule } from "@shared/plugins/panelCards";
  * a host of its own so it gets a renderer process of its own. Each kind has
  * its own cap, so cards the agent emits can never crowd out the app's panels.
  *
- * The markup is served exactly as it arrived - there is no sanitizer since
- * the captain's 2026-09-15 decision. In a card mount, inline scripts stay
- * where their author put them, and this registry makes them run by hashing
- * every inline `<script>` that has no `src` into that mount's own CSP. In a
- * plugin template, scripts inside the markup remain unhashed and never run;
- * only its single `template.script` does. Everything else the document names
- * is refused by `default-src 'none'`: a `<script src>` left in the markup
- * never loads, and a script injected at run time has no hash.
+ * The markup is served as it arrived but for the WebRTC guard at the start
+ * of each script it runs - there is no sanitizer since the captain's
+ * 2026-09-15 decision. In a card mount, inline scripts stay where their
+ * author put them, and this registry makes them run by hashing each inline
+ * `<script>` that has no `src` and is not a data block, guard included, into
+ * that mount's own CSP (`guardFrameScripts`, docs/live-prototype-security.md,
+ * "WebRTC"). In a plugin template, scripts inside the markup remain unhashed
+ * and never run; only its single `template.script` does. Everything else the
+ * document names is refused by `default-src 'none'`: a `<script src>` left in
+ * the markup never loads, and a script injected at run time has no hash.
  *
  * Plain Node, no Electron: the registry is the testable half, the protocol
  * handler the thin Electron half. Bounded on purpose - a mount cap refuses

@@ -108,7 +108,7 @@ describe("FrameMountRegistry", () => {
     expect(served?.csp).not.toContain(scriptHash(`${CLASSIC_WEBRTC_GUARD}${script}`));
   });
 
-  it("mounts a verbatim card body containing closing-body text", () => {
+  it("mounts a card body containing closing-body text, its script guarded", () => {
     const mounts = new FrameMountRegistry({ newId: () => "closing-body" });
     const html = '<p role="status">mounted</p><script>const sample = "</body>";</script>';
     mounts.mount({ ...request(), template: { html }, kind: "card" });

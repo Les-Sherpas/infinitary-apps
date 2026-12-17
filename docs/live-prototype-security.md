@@ -4,7 +4,7 @@ The checklist for the agent-authored-HTML surface (decision D-9).
 Re-run this review whenever `prototypeSrcdoc.ts`, `PrototypeBody.tsx`, the frame bridge (`src/shared/plugins/frameScript.ts` with the `frame*Script.ts` fragments it splices in, and its messages in `src/shared/plugins/bridge.ts`), the frame document builder (`src/shared/plugins/frameDocument.ts`), the frame scheme (`src/main/frames/`), the frame watchdog (`FrameController`), the frame realm's lib or runtime (`scripts/frame-lib.ts`, `src/renderer/src/frameRealm/`), the project-font check (`src/core/fontFormat.ts`, `src/core/pi/fontFaces.ts`, the font probe in `src/main/mediaProbe.ts`), the windows' WebRTC setting (`web-contents-created` in `src/main/app.ts`), the frames' WebRTC guard (`src/shared/plugins/frameWebRtc.ts`, and `src/shared/plugins/frameBodyGuard.ts` for a whole body), or the frame CSP changes.
 The sandbox token list, the focus policy and the frame CSP are one shared definition (`src/shared/plugins/containment.ts`, UI plugin system phases 0 and 1, `docs/ui-plugins.md`); a change there is a change here.
 Template mounts share the sandbox, CSP sources, bridge validation, and served-document vehicle.
-Their script contract differs: a plugin runs only its single `template.script`, while a card mount hash-pins each inline script in its markup.
+Their script contract differs: a plugin runs only its single `template.script`, while a card mount hash-pins each script its markup runs, each opening with the WebRTC guard.
 Card mounts also use a host and capacity pool of their own.
 
 The `live-prototype` card kind is retired; a working preview is now simply a decision whose body brings its own style sheet, canvas, or a script outside every figure (`docs/card-authoring.md`, "The preview is the decision").
@@ -48,7 +48,7 @@ What changed is where a script-bearing body is served, not what the frame may do
 
 - Vehicle.
   A body containing `<script>` is not rendered through srcdoc (it would inherit the app CSP, which admits no agent hash).
-  The host serves it as a mount instead, and the markup goes out UNCHANGED: the registry parses it once with htmlparser2, hashes every inline `<script>` that has no `src`, and pins those hashes into that mount's own CSP (`inlineScripts` in `src/main/frames/frameMounts.ts`).
+  The host serves it as a mount instead, and the markup goes out unchanged but for the WebRTC guard at the start of each script that runs: the registry parses it once with htmlparser2, writes the guard into every inline `<script>` that has no `src` and is not a data block, and pins the guarded texts' hashes into that mount's own CSP (`guardFrameScripts` in `src/shared/plugins/frameBodyGuard.ts`, served by `src/main/frames/frameMounts.ts`).
   A `<script src>` stays in the document and never loads - nothing hashed it and `default-src 'none'` refuses the fetch.
   On the srcdoc vehicle the policy pins the bridge alone, so a script that arrives there runs never.
 - Policy.
