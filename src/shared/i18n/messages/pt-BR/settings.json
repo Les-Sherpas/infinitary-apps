@@ -141,6 +141,7 @@
   "settingsAutomationFilterSlackThread": "Conversa encadeada (um link de mensagem do Slack)",
   "settingsAutomationFilterTaggedTag": "Padrão do nome da tag, como ^v[0-9]",
   "settingsAutomationFilterTaggedTasks": "Tarefas (uma ou mais, separadas por vírgulas)",
+  "settingsAutomationFilterXFrom": "De (um usuário do X, como @handle, vazio para qualquer pessoa)",
   "settingsAutomationFirstMateGets": "Seu imediato recebe",
   "settingsAutomationFri": "Sex",
   "settingsAutomationFriday": "Sexta-feira",

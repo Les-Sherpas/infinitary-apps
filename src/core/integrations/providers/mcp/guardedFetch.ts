@@ -189,6 +189,28 @@ export function guardedMcpFetch(
 }
 
 /**
+ * The fetch a known service's event looks reach its web API through
+ * (Slack's and X's): the guarded fetch of the API's address, held to the
+ * network class its row was added under, which refuses any address outside
+ * `base`, or one carrying a user name or password, before it is sent.
+ * `service` names the service in the refusal.
+ */
+export function heldApiFetch(
+  base: string,
+  network: CustomNetworkMode,
+  service: string,
+  resolve?: McpResolver,
+): McpFetch {
+  const guarded = guardedMcpFetch(holdMcpDestination(base, network), resolve);
+  return (input, init) => {
+    const url = new URL(typeof input === "string" ? input : input.href);
+    if (!url.href.startsWith(base) || url.username || url.password)
+      throw new McpAddressError(`Infinitary reaches only ${base} for ${service}'s events.`);
+    return guarded(url, init);
+  };
+}
+
+/**
  * The fetch a server's sign-in goes through (docs/integrations.md, "MCP
  * servers that sign in"): its documents, its registration, its token and
  * its revocation, at whatever address the server's documents name, since a

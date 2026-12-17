@@ -1,12 +1,6 @@
 import type { CustomNetworkMode } from "../../../pi/customApiPolicy";
 import type { IntegrationEventItem, IntegrationEventSpec, IntegrationLook } from "../../binding";
-import {
-  guardedMcpFetch,
-  holdMcpDestination,
-  McpAddressError,
-  type McpFetch,
-  type McpResolver,
-} from "./guardedFetch";
+import { heldApiFetch, type McpFetch, type McpResolver } from "./guardedFetch";
 import { retryAfterMs } from "./slack";
 
 /**
@@ -215,13 +209,8 @@ export function slackApiFetch(
   network: CustomNetworkMode,
   resolve?: McpResolver,
 ): McpFetch {
-  const guarded = guardedMcpFetch(holdMcpDestination(base, network), resolve);
-  return (input, init) => {
-    const url = new URL(typeof input === "string" ? input : input.href);
-    if (!url.href.startsWith(base) || url.username || url.password)
-      throw new McpAddressError(`Infinitary reaches only ${base} for Slack's events.`);
-    return guarded(url, init);
-  };
+  // i18n-exempt: a service's name
+  return heldApiFetch(base, network, "Slack", resolve);
 }
 
 /**

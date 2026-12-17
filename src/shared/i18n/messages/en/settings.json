@@ -139,6 +139,7 @@
   "settingsAutomationFilterSlackThread": "Thread (a Slack message link)",
   "settingsAutomationFilterTaggedTag": "Tag name pattern, such as ^v[0-9]",
   "settingsAutomationFilterTaggedTasks": "Tasks (one or more, separated by commas)",
+  "settingsAutomationFilterXFrom": "From (an X handle, such as @handle, empty for anyone)",
   "settingsAutomationFirstMateGets": "Your first mate gets",
   "settingsAutomationFri": "Fri",
   "settingsAutomationFriday": "Friday",
