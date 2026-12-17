@@ -21,7 +21,7 @@ import {
 import { gitRepo } from "../../../tests/helpers/crewHarnessGit";
 import { captainMergeCommits } from "../projectFiles/captainMerges";
 import { ChangeStore } from "../storage/changeStore";
-import type { SettleOutcome } from "./settleRefusals";
+import type { SettleOutcome } from "./settleHost";
 
 // Real git, not about the utility-QoS clamp (tests/helpers/unclampedQos.ts).
 vi.mock("../utilityQos", async (importOriginal) =>
