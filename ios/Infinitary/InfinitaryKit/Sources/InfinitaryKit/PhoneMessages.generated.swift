@@ -2082,6 +2082,8 @@ public enum PhoneMessages {
     public static func `feedNoted`(`text`: String) -> String { PhoneWords.format("feedNoted", [`text`]) }
     public static func `feedPersonalized`(`text`: String) -> String { PhoneWords.format("feedPersonalized", [`text`]) }
     public static func `feedProblem`(`problem`: String) -> String { PhoneWords.format("feedProblem", [`problem`]) }
+    public static func `feedProblemFirstMateTold`() -> String { PhoneWords.format("feedProblemFirstMateTold", []) }
+    public static func `feedProblemUnnamed`() -> String { PhoneWords.format("feedProblemUnnamed", []) }
     public static func `feedProgramParts`(`done`: String, `title`: String, `total`: String) -> String { PhoneWords.format("feedProgramParts", [`done`, `title`, `total`]) }
     public static func `feedProgramPartsStopped`(`done`: String, `stopped`: String, `title`: String, `total`: String) -> String { PhoneWords.format("feedProgramPartsStopped", [`done`, `stopped`, `title`, `total`]) }
     public static func `feedProjectCloned`(`name`: String, `who`: String) -> String { PhoneWords.format("feedProjectCloned", [`name`, `who`]) }
@@ -2102,6 +2104,9 @@ public enum PhoneMessages {
     public static func `feedResetRemovalRemoved`(`name`: String) -> String { PhoneWords.format("feedResetRemovalRemoved", [`name`]) }
     public static func `feedResetRemovalStayed`(`name`: String) -> String { PhoneWords.format("feedResetRemovalStayed", [`name`]) }
     public static func `feedReviewBlocked`() -> String { PhoneWords.format("feedReviewBlocked", []) }
+    public static func `feedReviewBranchHasCommit`() -> String { PhoneWords.format("feedReviewBranchHasCommit", []) }
+    public static func `feedReviewCopyHasCommits`() -> String { PhoneWords.format("feedReviewCopyHasCommits", []) }
+    public static func `feedReviewCopyHasEdits`() -> String { PhoneWords.format("feedReviewCopyHasEdits", []) }
     public static func `feedReviewFindings`() -> String { PhoneWords.format("feedReviewFindings", []) }
     public static func `feedReviewPassed`() -> String { PhoneWords.format("feedReviewPassed", []) }
     public static func `feedReviewPassedRisk`(`risk`: String) -> String { PhoneWords.format("feedReviewPassedRisk", [`risk`]) }
@@ -9909,6 +9914,8 @@ extension PhoneWords {
         "feedNoted": ["text"],
         "feedPersonalized": ["text"],
         "feedProblem": ["problem"],
+        "feedProblemFirstMateTold": [],
+        "feedProblemUnnamed": [],
         "feedProgramParts": ["done", "title", "total"],
         "feedProgramPartsStopped": ["done", "stopped", "title", "total"],
         "feedProjectCloned": ["name", "who"],
@@ -9929,6 +9936,9 @@ extension PhoneWords {
         "feedResetRemovalRemoved": ["name"],
         "feedResetRemovalStayed": ["name"],
         "feedReviewBlocked": [],
+        "feedReviewBranchHasCommit": [],
+        "feedReviewCopyHasCommits": [],
+        "feedReviewCopyHasEdits": [],
         "feedReviewFindings": [],
         "feedReviewPassed": [],
         "feedReviewPassedRisk": ["risk"],

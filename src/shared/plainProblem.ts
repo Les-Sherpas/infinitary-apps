@@ -187,6 +187,27 @@ const GIT_RULES: readonly Rule[] = [
   },
 ];
 
+/**
+ * The review refresh's own refusals (`WorkspaceService.createTaskWorktree`),
+ * keyed on the sentences it throws. Each ends the review's turn, which closes
+ * the task and tells the first mate (`CrewSessions.finish`), so none asks the
+ * person to try again.
+ */
+const REVIEW_COPY_RULES: readonly Rule[] = [
+  {
+    test: (error) => /The working copy has edits; nothing was replaced\./.test(error),
+    line: saidPart("feedReviewCopyHasEdits"),
+  },
+  {
+    test: (error) => /The working copy has other commits; nothing was replaced\./.test(error),
+    line: saidPart("feedReviewCopyHasCommits"),
+  },
+  {
+    test: (error) => /The task's branch holds another commit; nothing was replaced\./.test(error),
+    line: saidPart("feedReviewBranchHasCommit"),
+  },
+];
+
 /** The model's context limit, as the first mate's own failure reads it. */
 const CONVERSATION_FULL_LINE = "the conversation grew too long for the model - try again";
 
@@ -200,6 +221,7 @@ const CREW_CONVERSATION_FULL_LINE =
 
 const RULES: readonly Rule[] = [
   ...GIT_RULES,
+  ...REVIEW_COPY_RULES,
   {
     test: (error) => isAuthFailureMessage(error) || error.includes("No signed-in model"),
     line: SIGN_IN_LINE,
@@ -379,8 +401,17 @@ const MODEL_REFUSAL =
  * `plainProblem`'s words.
  */
 export function crewProblem(error: string | undefined, typed?: TypedFailure): string {
+  const line = crewProblemSaid(error, typed);
+  return typeof line === "string" ? line : englishOf(line);
+}
+
+/** `crewProblem`'s line, a catalog line still a fact, for a saved fact to fill a blank with. */
+export function crewProblemSaid(
+  error: string | undefined,
+  typed?: TypedFailure,
+): string | SaidPart {
   if (typed?.refused && !typed.cutOff && !typed.bypassWithheld) return PROVIDER_REFUSED_LINE;
-  const line = plainProblem(error, typed);
+  const line = plainProblemSaid(error, typed);
   if (line === CONVERSATION_FULL_LINE) return CREW_CONVERSATION_FULL_LINE;
   const raw = error ?? "";
   return line === PLAIN_PROBLEM_FALLBACK &&
@@ -388,6 +419,23 @@ export function crewProblem(error: string | undefined, typed?: TypedFailure): st
     (PROVIDER_REFUSAL.test(raw) || MODEL_REFUSAL.test(raw))
     ? PROVIDER_REFUSED_LINE
     : line;
+}
+
+/**
+ * The line of a failure that closed its task, which leaves nothing to try
+ * again: a shape no rule names says so without asking for another try. A
+ * crewmate's close tells the first mate (`CrewSessions.finish`); a program
+ * has no crewmate, and its end goes to the task waiting on it or to the
+ * first mate (`ProgramRunner`), so its line names neither.
+ */
+export function failedTaskProblemSaid(
+  error: string | undefined,
+  typed: TypedFailure | undefined,
+  crewmate: boolean,
+): string | SaidPart {
+  const line = crewProblemSaid(error, typed);
+  if (line !== PLAIN_PROBLEM_FALLBACK) return line;
+  return saidPart(crewmate ? "feedProblemFirstMateTold" : "feedProblemUnnamed");
 }
 
 /**

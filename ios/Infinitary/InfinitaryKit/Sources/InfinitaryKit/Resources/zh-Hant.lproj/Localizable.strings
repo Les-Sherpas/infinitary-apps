@@ -1996,6 +1996,8 @@
 "feedNoted" = "已記下：%1$@";
 "feedPersonalized" = "大副 · 已個人化：%1$@";
 "feedProblem" = "問題：%1$@";
+"feedProblemFirstMateTold" = "出了點問題，已告知你的大副";
+"feedProblemUnnamed" = "出了點問題";
 "feedProgramParts" = "已完成 %1$@/%3$@ 個部分 · %2$@";
 "feedProgramPartsStopped" = "已完成 %1$@/%4$@ 個部分 · %2$@ 個已停止 · %3$@";
 "feedProjectCloned" = "%2$@專案 %1$@ · 已複製";
@@ -2015,6 +2017,9 @@
 "feedResetRemovalRemoved" = "重設 Infinitary 時無法連線到 %1$@。它已恢復連線，Infinitary 在那裡設定的內容已移除。";
 "feedResetRemovalStayed" = "重設 Infinitary 後 30 天內一直無法連線到 %1$@。Infinitary 在那裡設定的內容會保留，直到你在那裡刪除。";
 "feedReviewBlocked" = "審查無法完成";
+"feedReviewBranchHasCommit" = "它的分支上有另一個提交，所以無法切換到建置者的新版本，已告知你的大副";
+"feedReviewCopyHasCommits" = "它的工作副本裡有自己的提交，所以無法切換到建置者的新版本，已告知你的大副";
+"feedReviewCopyHasEdits" = "它的工作副本裡有尚未提交的編輯，所以無法切換到建置者的新版本，已告知你的大副";
 "feedReviewFindings" = "審查發現需要修正的地方";
 "feedReviewPassed" = "已通過審查";
 "feedReviewPassedRisk" = "已通過審查，%1$@風險";

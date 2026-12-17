@@ -2242,6 +2242,8 @@
     <string name="feedNoted">メモ：%1$s</string>
     <string name="feedPersonalized">一等航海士 · パーソナライズ：%1$s</string>
     <string name="feedProblem">問題：%1$s</string>
+    <string name="feedProblemFirstMateTold">問題が発生しました - 一等航海士に伝えました</string>
+    <string name="feedProblemUnnamed">問題が発生しました</string>
     <string name="feedProgramParts">%1$s/%3$s パート完了 · %2$s</string>
     <string name="feedProgramPartsStopped">%1$s/%4$s パート完了 · %2$s件停止 · %3$s</string>
     <string name="feedProjectCloned">%2$sプロジェクト %1$s · クローン済み</string>
@@ -2264,6 +2266,9 @@
     <string name="feedResetRemovalRemoved">%1$s は Infinitary のリセット時に接続できませんでした。接続が戻り、Infinitary がそこで設定したものは削除されました。</string>
     <string name="feedResetRemovalStayed">%1$s は Infinitary のリセット後 30 日間接続できませんでした。Infinitary がそこで設定したものは、そこで削除するまで残ります。</string>
     <string name="feedReviewBlocked">レビューを完了できませんでした</string>
+    <string name="feedReviewBranchHasCommit">ブランチに別のコミットがあるため、ビルダーの新しいバージョンに移れませんでした - 一等航海士に伝えました</string>
+    <string name="feedReviewCopyHasCommits">作業コピーに独自のコミットがあるため、ビルダーの新しいバージョンに移れませんでした - 一等航海士に伝えました</string>
+    <string name="feedReviewCopyHasEdits">作業コピーにまだコミットしていない編集があるため、ビルダーの新しいバージョンに移れませんでした - 一等航海士に伝えました</string>
     <string name="feedReviewFindings">レビューで修正点が見つかりました</string>
     <string name="feedReviewPassed">レビューに合格</string>
     <string name="feedReviewPassedRisk">レビューに合格、リスク%1$s</string>

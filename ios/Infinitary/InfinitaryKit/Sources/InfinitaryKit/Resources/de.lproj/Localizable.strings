@@ -1996,6 +1996,8 @@
 "feedNoted" = "Notiert: %1$@";
 "feedPersonalized" = "Erster Offizier · personalisiert: %1$@";
 "feedProblem" = "Problem: %1$@";
+"feedProblemFirstMateTold" = "etwas ist schiefgelaufen – dein erster Offizier ist informiert";
+"feedProblemUnnamed" = "etwas ist schiefgelaufen";
 "feedProgramParts" = "%1$@/%3$@ Teile erledigt · %2$@";
 "feedProgramPartsStopped" = "%1$@/%4$@ Teile erledigt · %2$@ gestoppt · %3$@";
 "feedProjectCloned" = "%2$@Projekt %1$@ · geklont";
@@ -2015,6 +2017,9 @@
 "feedResetRemovalRemoved" = "%1$@ war nicht erreichbar, als Infinitary zurückgesetzt wurde. Es ist wieder da, und was Infinitary dort eingerichtet hat, ist entfernt.";
 "feedResetRemovalStayed" = "%1$@ blieb nach dem Zurücksetzen von Infinitary 30 Tage lang nicht erreichbar. Was Infinitary dort eingerichtet hat, bleibt, bis du es dort löschst.";
 "feedReviewBlocked" = "Das Review konnte nicht abgeschlossen werden";
+"feedReviewBranchHasCommit" = "sein Branch enthält einen anderen Commit, daher konnte es nicht zur neueren Version des Erstellers wechseln – dein erster Offizier ist informiert";
+"feedReviewCopyHasCommits" = "seine Arbeitskopie hat eigene Commits, daher konnte es nicht zur neueren Version des Erstellers wechseln – dein erster Offizier ist informiert";
+"feedReviewCopyHasEdits" = "seine Arbeitskopie hat Änderungen ohne Commit, daher konnte es nicht zur neueren Version des Erstellers wechseln – dein erster Offizier ist informiert";
 "feedReviewFindings" = "Das Review hat Punkte zum Beheben gefunden";
 "feedReviewPassed" = "Review bestanden";
 "feedReviewPassedRisk" = "Review bestanden, Risiko %1$@";

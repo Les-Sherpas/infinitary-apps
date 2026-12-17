@@ -1996,6 +1996,8 @@
 "feedNoted" = "Odnotowano: %1$@";
 "feedPersonalized" = "Pierwszy oficer · spersonalizowano: %1$@";
 "feedProblem" = "Problem: %1$@";
+"feedProblemFirstMateTold" = "coś poszło nie tak – twój pierwszy oficer już wie";
+"feedProblemUnnamed" = "coś poszło nie tak";
 "feedProgramParts" = "Ukończone części: %1$@/%3$@ · %2$@";
 "feedProgramPartsStopped" = "Ukończone części: %1$@/%4$@ · zatrzymane: %2$@ · %3$@";
 "feedProjectCloned" = "%2$@Projekt %1$@ · sklonowano";
@@ -2015,6 +2017,9 @@
 "feedResetRemovalRemoved" = "Komputer %1$@ był poza zasięgiem, gdy resetowano Infinitary. Wrócił, a to, co Infinitary na nim skonfigurowało, zostało usunięte.";
 "feedResetRemovalStayed" = "Komputer %1$@ pozostawał poza zasięgiem przez 30 dni po zresetowaniu Infinitary. To, co Infinitary na nim skonfigurowało, zostaje tam, dopóki nie usuniesz tego na miejscu.";
 "feedReviewBlocked" = "Recenzji nie udało się ukończyć";
+"feedReviewBranchHasCommit" = "jej gałąź zawiera inny commit, więc nie mogła przejść do nowszej wersji autora zmiany – twój pierwszy oficer już wie";
+"feedReviewCopyHasCommits" = "jej kopia robocza ma własne commity, więc nie mogła przejść do nowszej wersji autora zmiany – twój pierwszy oficer już wie";
+"feedReviewCopyHasEdits" = "jej kopia robocza ma zmiany bez commita, więc nie mogła przejść do nowszej wersji autora zmiany – twój pierwszy oficer już wie";
 "feedReviewFindings" = "Recenzja znalazła rzeczy do poprawy";
 "feedReviewPassed" = "Recenzja zaliczona";
 "feedReviewPassedRisk" = "Recenzja zaliczona, ryzyko: %1$@";

@@ -1996,6 +1996,8 @@
 "feedNoted" = "ملاحظة: %1$@";
 "feedPersonalized" = "نائب القبطان · خصّص: %1$@";
 "feedProblem" = "مشكلة: %1$@";
+"feedProblemFirstMateTold" = "حدث خطأ - أُبلغ نائب القبطان";
+"feedProblemUnnamed" = "حدث خطأ";
 "feedProgramParts" = "اكتمل %1$@/%3$@ من الأجزاء · %2$@";
 "feedProgramPartsStopped" = "اكتمل %1$@/%4$@ من الأجزاء · توقف %2$@ · %3$@";
 "feedProjectCloned" = "%2$@المشروع %1$@ · استُنسخ";
@@ -2015,6 +2017,9 @@
 "feedResetRemovalRemoved" = "كان %1$@ خارج النطاق عند إعادة تعيين Infinitary. لقد عاد، وأُزيل ما أعدّه Infinitary هناك.";
 "feedResetRemovalStayed" = "بقي %1$@ خارج النطاق لمدة 30 يومًا بعد إعادة تعيين Infinitary. يبقى ما أعدّه Infinitary هناك حتى تحذفه هناك.";
 "feedReviewBlocked" = "تعذّر إكمال المراجعة";
+"feedReviewBranchHasCommit" = "فرعها يحمل إيداعًا آخر، فتعذّر نقلها إلى أحدث نسخة لدى من بنى التغيير - أُبلغ نائب القبطان";
+"feedReviewCopyHasCommits" = "نسخة العمل فيها إيداعات خاصة بها، فتعذّر نقلها إلى أحدث نسخة لدى من بنى التغيير - أُبلغ نائب القبطان";
+"feedReviewCopyHasEdits" = "نسخة العمل فيها تعديلات غير مودَعة، فتعذّر نقلها إلى أحدث نسخة لدى من بنى التغيير - أُبلغ نائب القبطان";
 "feedReviewFindings" = "وجدت المراجعة أمورًا يجب إصلاحها";
 "feedReviewPassed" = "اجتازت المراجعة";
 "feedReviewPassedRisk" = "اجتازت المراجعة، والمخاطرة %1$@";

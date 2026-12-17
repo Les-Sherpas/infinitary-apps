@@ -38,7 +38,8 @@ describe("task feed updates", () => {
     ["dispatched", null, "Started"],
     ["report", null, "Reported: The update itself."],
     ["report", { summary: "The chosen headline." }, "Reported: The chosen headline."],
-    ["failed", null, "Failed: something went wrong - try again"],
+    // INF-14703: a crewmate's task that fails closes, so nobody is told to try again.
+    ["failed", null, "Failed: something went wrong - your first mate is told"],
     ["failed", { fatal: false }, "Problem: something went wrong - try again"],
     ["landed", null, "Merged"],
     ["merged", null, "Merged"],
@@ -122,6 +123,13 @@ describe("task feed updates", () => {
   it("keeps the update's own words, even when they name the task", () => {
     expect(taskFeedLine(record, event("report", { summary: record.title }))?.text).toBe(
       `Reported: ${record.title}`,
+    );
+  });
+
+  // INF-14703: a program's task has no crewmate; its failure goes to whoever started the program.
+  it("says only that a program's task failed, never who is told or to try again", () => {
+    expect(taskFeedLine({ ...record, assignee: null }, event("failed"))?.text).toBe(
+      "Failed: something went wrong",
     );
   });
 

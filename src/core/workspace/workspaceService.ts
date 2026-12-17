@@ -716,12 +716,14 @@ export class WorkspaceService {
    * or overlapping start never fails with "branch already exists". `startAt`
    * can name a seeded dispatch base (`SEEDED_REF`) for projectless work,
    * or an exact review commit. An existing review copy moves only from its
-   * previous assigned base, never over other commits or edits.
+   * previous assigned base, never over other commits or edits, in the folder
+   * its record keeps (`copy`): a hand-over leaves a copy where it was, outside
+   * this app's worktrees folder (docs/devices.md, "The work already there").
    */
   async createTaskWorktree(
     taskId: string,
     repoDir?: string,
-    startAt?: DispatchBase | { headSha: string; previousHead?: string },
+    startAt?: DispatchBase | { headSha: string; previousHead?: string; copy?: string },
     remote?: { origin: string; pushOrigin?: string },
     named?: string | TaskBranchStem,
     fromBranch?: string,
@@ -729,7 +731,7 @@ export class WorkspaceService {
     const started = Date.now();
     const at = startAt && "headSha" in startAt ? startAt : undefined;
     const repo = repoDir ?? (await this.ensureDefaultRepo());
-    const cwd = join(this.paths.worktreesDir, taskId);
+    const cwd = at?.copy || join(this.paths.worktreesDir, taskId);
     const { branch, mayExist } = await branchForWorktree(repo, taskId, named, [
       fromBranch,
       this.options.workingBranch?.(repo, taskId),

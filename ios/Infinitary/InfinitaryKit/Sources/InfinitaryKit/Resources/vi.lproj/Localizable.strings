@@ -1996,6 +1996,8 @@
 "feedNoted" = "Đã ghi nhận: %1$@";
 "feedPersonalized" = "Thuyền phó · đã cá nhân hóa: %1$@";
 "feedProblem" = "Sự cố: %1$@";
+"feedProblemFirstMateTold" = "đã có lỗi xảy ra - thuyền phó của bạn đã được báo";
+"feedProblemUnnamed" = "đã có lỗi xảy ra";
 "feedProgramParts" = "%1$@/%3$@ phần xong · %2$@";
 "feedProgramPartsStopped" = "%1$@/%4$@ phần xong · %2$@ đã dừng · %3$@";
 "feedProjectCloned" = "%2$@Dự án %1$@ · đã clone";
@@ -2015,6 +2017,9 @@
 "feedResetRemovalRemoved" = "%1$@ đang ngoài tầm với khi Infinitary được đặt lại. Máy tính đã quay lại và những gì Infinitary thiết lập trên đó đã được gỡ bỏ.";
 "feedResetRemovalStayed" = "%1$@ vẫn ngoài tầm với suốt 30 ngày sau khi Infinitary được đặt lại. Những gì Infinitary thiết lập trên đó vẫn còn cho đến khi bạn tự xóa ở đó.";
 "feedReviewBlocked" = "Không thể hoàn tất rà soát";
+"feedReviewBranchHasCommit" = "nhánh của nó chứa một commit khác nên không thể chuyển sang phiên bản mới hơn của người xây dựng - thuyền phó của bạn đã được báo";
+"feedReviewCopyHasCommits" = "bản sao làm việc của nó có commit riêng nên không thể chuyển sang phiên bản mới hơn của người xây dựng - thuyền phó của bạn đã được báo";
+"feedReviewCopyHasEdits" = "bản sao làm việc của nó có chỉnh sửa chưa commit nên không thể chuyển sang phiên bản mới hơn của người xây dựng - thuyền phó của bạn đã được báo";
 "feedReviewFindings" = "Rà soát phát hiện những điểm cần sửa";
 "feedReviewPassed" = "Đã qua rà soát";
 "feedReviewPassedRisk" = "Đã qua rà soát, rủi ro %1$@";
