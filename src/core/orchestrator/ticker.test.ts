@@ -1,5 +1,6 @@
-import { describe, expect, it } from "vitest";
-import { TICK_PERIOD_MS, Ticker, type TickerTimers, tickPeriodFor } from "./ticker";
+import { describe, expect, it, vi } from "vitest";
+import { FREEZE_THRESHOLD_MS } from "../freeze/freezeRecorder";
+import { printSlowPass, TICK_PERIOD_MS, Ticker, type TickerTimers, tickPeriodFor } from "./ticker";
 
 /** A stand-in for the one interval: records what was scheduled and fires it on demand. */
 function manualTimers() {
@@ -202,6 +203,28 @@ describe("tickPeriodFor (a shorter tick in test builds only)", () => {
   it("ignores a period that is not a shorter whole number of milliseconds", () => {
     for (const named of ["", "0", "-2000", "1.5", "2s", String(2 * TICK_PERIOD_MS)]) {
       expect(tickPeriodFor(false, { INFINITARY_TICK_PERIOD_MS: named })).toBe(TICK_PERIOD_MS);
+    }
+  });
+});
+
+// The background's output is a file Node writes on the main thread, and a line for every
+// step each minute held it on a busy disk: only a pass at the freeze line prints.
+describe("printSlowPass (the app's output names only a slow pass)", () => {
+  it("prints nothing for a pass under the freeze line and one line for a pass at or past it", () => {
+    const info = vi.spyOn(console, "info").mockImplementation(() => {});
+    try {
+      // Durations an installed app's log recorded for these steps.
+      printSlowPass("idle-ladder", 15.057);
+      printSlowPass("presentation-refresh", 8.886);
+      printSlowPass("check-watch", FREEZE_THRESHOLD_MS - 0.001);
+      printSlowPass("project-files", FREEZE_THRESHOLD_MS);
+      printSlowPass("claude-sessions", 91.021);
+      expect(info.mock.calls).toEqual([
+        [`[ticker] project-files: ${FREEZE_THRESHOLD_MS.toFixed(3)} ms synchronous`],
+        ["[ticker] claude-sessions: 91.021 ms synchronous"],
+      ]);
+    } finally {
+      info.mockRestore();
     }
   });
 });
