@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "slow-expression-search-test-awaits-answer",
+      "reason": "The project search's slow-expression unit test waits on the search's own answer once its time is up, instead of a fixed count of event-loop turns that a loaded runner's slower thread stop outlasted; it changes only how the project is checked."
+    }
+  ]
+}
