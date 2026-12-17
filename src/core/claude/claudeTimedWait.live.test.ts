@@ -7,10 +7,12 @@ import { fakeCrewmate, intentOf, setup } from "../../../tests/helpers/crewHarnes
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import { hostEnv } from "../hostEnv";
+import { IDLE_CLIENT_MS } from "../orchestrator/crewSessions";
 import { timedWaitOver } from "../orchestrator/jobWakes";
 import { quietLookDue } from "../orchestrator/quietLook";
 import { Ticker } from "../orchestrator/ticker";
 import { renderWake } from "../orchestrator/wakes";
+import { restClock } from "../restClock";
 import type { ModelSession, SessionEvent, SessionSpec } from "../session/session";
 import { UsageStore } from "../storage/usageStore";
 import { CrewActions } from "../tasks/crewActions";
@@ -44,8 +46,14 @@ import { createClaudeSessionFactory } from "./session";
 const LIVE = process.env.INFINITARY_CLAUDE_TIMED_WAIT_LIVE === "1";
 const OUT = process.env.INFINITARY_CLAUDE_TIMED_WAIT_OUT;
 const PUBLISH_MINUTES = 6;
-/** The idle-client job lets a client go after 5 minutes: a shorter wait never lets it go. */
+/** Below this the crewmate did not take the brief's "about 6 minutes" as its wait. */
 const SHORTEST_WAIT_MINUTES = 5;
+/**
+ * The idle-client job asks every 15 s once a client has waited a minute
+ * (`IDLE_CLIENT_MS`); the 5 s over that cover the host settling the turn
+ * after the client's last reply.
+ */
+const LET_GO_WITHIN_MS = [IDLE_CLIENT_MS, IDLE_CLIENT_MS + 15_000 + 5_000] as const;
 /** Past this the crewmate did not take the brief's "about 6 minutes" as its wait. */
 const LONGEST_WAIT_MINUTES = 15;
 /** The brief's turn and the sweep's steer; a third is a turn the probe did not ask for. */
@@ -177,7 +185,7 @@ describe.runIf(LIVE)("a Claude crewmate that waits for time, on this login", () 
       endedAt?: number;
     }[] = [];
     const refused: string[] = [];
-    let letGo: { at: number; before: number; after: number } | undefined;
+    let letGo: { asked: number; at: number; before: number; after: number } | undefined;
     /** Each reply the conversation held when its client was let go. */
     let beforeLetGo = new Set<string>();
     const release = () => join(cwd, "release.txt");
@@ -222,10 +230,11 @@ describe.runIf(LIVE)("a Claude crewmate that waits for time, on this login", () 
       };
       const detach = live.detach.bind(live);
       live.detach = async () => {
+        const asked = Date.now();
         const before = clientProcesses().length;
         await detach();
         if (letGo) return;
-        letGo = { at: Date.now(), before, after: clientProcesses().length };
+        letGo = { asked, at: Date.now(), before, after: clientProcesses().length };
         // Before the watchdog's next pass can steer: the baseline is the
         // conversation as it was let go, and the release is out while the
         // client is gone.
@@ -296,7 +305,7 @@ describe.runIf(LIVE)("a Claude crewmate that waits for time, on this login", () 
       );
       expect(running.length).toBeGreaterThan(0);
 
-      supervisor.watch.startWatchdog(ticker);
+      supervisor.watch.startWatchdog(ticker, restClock.every);
       const sessionId = session?.sessionId;
       const deadline = (back?.until ?? 0) + 5 * 60_000;
       const reported = () =>
@@ -309,7 +318,7 @@ describe.runIf(LIVE)("a Claude crewmate that waits for time, on this login", () 
       }
       supervisor.watch.stopWatchdog();
       log(
-        `let go: ${JSON.stringify(letGo && { ...letGo, afterCheckBackSet: letGo.at - (back?.at ?? 0) })}; ${beforeLetGo.size} replies before it`,
+        `let go: ${JSON.stringify(letGo && { ...letGo, afterCheckBackSet: letGo.at - (back?.at ?? 0), askedAfterTurnEnd: letGo.asked - (turns[0]?.endedAt ?? 0) })}; ${beforeLetGo.size} replies before it`,
       );
       log(
         `turns: ${JSON.stringify(turns.map(({ text, ...rest }) => ({ ...rest, text: text.slice(0, 200) })))}`,
@@ -327,6 +336,9 @@ describe.runIf(LIVE)("a Claude crewmate that waits for time, on this login", () 
       expect(requests).toBeLessThanOrEqual(MAX_TURNS * MODEL_TURNS_PER_PROMPT);
       expect(letGo?.before).toBeGreaterThan(0);
       expect(letGo?.after).toBe(0);
+      const askedAfter = (letGo?.asked ?? Infinity) - (turns[0]?.endedAt ?? 0);
+      expect(askedAfter).toBeGreaterThanOrEqual(LET_GO_WITHIN_MS[0]);
+      expect(askedAfter).toBeLessThanOrEqual(LET_GO_WITHIN_MS[1]);
       expect(turns[1]?.text).toContain(steer);
       expect(turns[1]?.at).toBeGreaterThanOrEqual(back?.until ?? Infinity);
       expect(turns[1]?.at).toBeGreaterThan(letGo?.at ?? Infinity);

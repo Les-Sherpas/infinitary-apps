@@ -10,6 +10,7 @@ import { crewmateJobEndWake, type JobExit } from "../jobs/jobManager";
 import { capWithOverflow } from "../overflow";
 import { errorText } from "../personal/errorText";
 import { NotOpenThere } from "../placed/crewMachines";
+import { ownInterval, type Repeat } from "../restClock";
 import type { Told } from "../session/conversationRules";
 import type { AnsweredRead } from "../session/openReads";
 import { LOCAL_MACHINE_ID } from "../session/session";
@@ -26,6 +27,7 @@ import { recordLocalTip, recordUnpushed } from "./checkedOutHead";
 import { CheckWatcher } from "./checkWatch";
 import type { CrewCore } from "./crewCore";
 import { inTaskWords, SUPERVISOR_STEER, type TaskRuntime } from "./crewRuntime";
+import { IDLE_CLIENT_LOOK_MS } from "./crewSessions";
 import { JOB_BOUND_MS } from "./idleLadder";
 import { retireLeftoverBranches } from "./leftoverBranches";
 import { MainCheckWatcher } from "./mainCheckWake";
@@ -81,7 +83,10 @@ function listSome(items: string[], limit = 5): string {
  * state through `CrewCore`.
  */
 export class CrewWatch {
-  /** The watchdog's registrations on the shared ticker, undone at dispose. */
+  /**
+   * The watchdog's registrations on the shared ticker and its idle-client
+   * look on the rest clock, undone at dispose.
+   */
   private watchdog: (() => void)[] | undefined;
   /** Ready sweeps running now, each until it ends (`sweepGates`). */
   private readonly sweeping = new Set<Promise<void>>();
@@ -156,7 +161,7 @@ export class CrewWatch {
       : undefined;
   }
 
-  /** The quit: the watchdog's registrations on the shared ticker are undone. */
+  /** The quit: the watchdog's registrations on the shared ticker and its idle-client look are undone. */
   stopWatchdog(): void {
     for (const unregister of this.watchdog ?? []) unregister();
     this.watchdog = undefined;
@@ -383,11 +388,12 @@ export class CrewWatch {
   }
 
   /**
-   * The shared tick (P4 + R1 + the inbox ladder) on the host's one ticker;
-   * start once from main. The order is the contract: the idle ladder's
+   * The shared tick (P4 + R1 + the inbox ladder) on the host's one ticker,
+   * and the idle-client look on `repeat` (the rest clock in the app); start
+   * once from main. The order is the contract: the idle ladder's
    * reconcile (with the job bound it reads) runs before the gate sweep.
    */
-  startWatchdog(ticker: Ticker): void {
+  startWatchdog(ticker: Ticker, repeat: Repeat = ownInterval): void {
     if (this.watchdog) return;
     this.watchdog = [
       ticker.register("quiet-turns", WATCHDOG_TICK_MS, (now) => this.checkQuietTasks(now)),
@@ -397,9 +403,10 @@ export class CrewWatch {
       ),
       ticker.register("gate-sweep", WATCHDOG_TICK_MS, (now) => this.sweepGates(now)),
       ticker.register("quiet-looks", WATCHDOG_TICK_MS, () => this.sendQuietLooks()),
-      ticker.register("idle-clients", WATCHDOG_TICK_MS, (now) =>
-        this.core.sessions.letGoIdleClients(now),
-      ),
+      // Off the ticker, whose passes run only once a minute: on the rest
+      // clock a waiting client goes within a quarter minute of its time. It
+      // reads the supervisor's clock, which stamped the turn's end it compares.
+      repeat(IDLE_CLIENT_LOOK_MS, () => this.core.sessions.letGoIdleClients(this.core.now())),
       ticker.register("in-place-folders", WATCHDOG_TICK_MS, () =>
         this.core.inPlaceWork.closeCurrentFolders(),
       ),
