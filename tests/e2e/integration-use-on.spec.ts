@@ -85,7 +85,9 @@ test("a connection limited to one project refuses another project's crewmate, na
       await window.infinitary.repos.setup({ kind: "init", name: leftOut });
       const added = await window.infinitary.integrations.addMcp({ name, runs });
       // Always allow: Use on must refuse even where the rule lets the call run.
-      await window.infinitary.integrations.rule(added.id, action, true);
+      // A local command's grant names the command it was shown, as Settings sends it.
+      const revision = added.view.integrations.find((row) => row.id === added.id)?.runsRevision;
+      await window.infinitary.integrations.rule(added.id, action, true, revision);
       return (await window.infinitary.projects.list()).map(({ id, name }) => ({ id, name }));
     },
     {
