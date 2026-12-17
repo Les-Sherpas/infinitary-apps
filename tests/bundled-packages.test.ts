@@ -10,6 +10,7 @@ import {
   LOCATED_RUNTIME,
   lookupPackage,
 } from "../scripts/bundled-packages.ts";
+import { minifyMainPlugin } from "../scripts/minify-main.ts";
 import { scratchDir } from "./helpers/scratchDirs.ts";
 
 /**
@@ -49,7 +50,9 @@ async function bundle(
     configFile: false,
     logLevel: "silent",
     root: dirnameOf(entry),
-    plugins: [bundledPackagesPlugin(appRoot)],
+    // Minified as the main build writes its chunks: the captain asked that
+    // minifying keep bundled packages' place lookups (INF-14715's plan).
+    plugins: [bundledPackagesPlugin(appRoot), minifyMainPlugin()],
     ssr: { noExternal: true, target: "node" },
     build: {
       ssr: entry,
