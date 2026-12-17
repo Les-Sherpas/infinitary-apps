@@ -287,6 +287,27 @@ export function windowCount(app: ElectronApplication): Promise<number> {
 }
 
 /**
+ * The built-in engine's hidden window of the task's page at an address, as
+ * Electron reads it: whether it shows on the desktop, and whether it is
+ * enabled, which it is not while a box of the system's is attached to it.
+ * Null where no such window holds the page, as on the Chrome engine.
+ */
+export function pageWindow(
+  app: ElectronApplication,
+  siteUrl: string,
+): Promise<{ visible: boolean; enabled: boolean } | null> {
+  return readInMain(() =>
+    app.evaluate(({ BrowserWindow, webContents }, wanted) => {
+      const contents = webContents
+        .getAllWebContents()
+        .find((candidate) => candidate.getURL().startsWith(wanted));
+      const win = contents ? BrowserWindow.fromWebContents(contents) : null;
+      return win ? { visible: win.isVisible(), enabled: win.isEnabled() } : null;
+    }, siteUrl),
+  );
+}
+
+/**
  * Stop every task browser the app runs, as the captain's Stop browser does:
  * a journey that opens browsers of its own makes room under the cap of four
  * its stand-in computer size runs (`INFINITARY_COMPUTER_SIZE` in launch.ts;
