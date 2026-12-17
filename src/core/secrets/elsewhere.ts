@@ -89,9 +89,12 @@ export class SecretUsesElsewhere {
     switch (input.op) {
       case "check": {
         const check = owner
-          ? await owner.requests.checkElsewhere(context.computer, input.facts as RecipientFacts, {
-              task: context.task,
-            })
+          ? await owner.requests.checkElsewhere(
+              context.computer,
+              input.facts as RecipientFacts,
+              { task: context.task },
+              input.checkedAgain,
+            )
           : ({ problem: "unavailable" } as const);
         // Where no allow can be carried out, a run only the captain's card could
         // allow is refused before any card (`forOlderComputer` keeps it
@@ -116,6 +119,7 @@ export class SecretUsesElsewhere {
             id: input.id,
             reason: input.reason,
             facts: input.facts as RecipientFacts,
+            ...(input.checkedAgain ? { checkedAgain: [...input.checkedAgain] } : {}),
             computer: { ...context.computer },
             hand: (request, values, authorized, launched) =>
               this.handoffs.hand(request, values, authorized, launched),
@@ -250,6 +254,17 @@ export function forOlderComputer(answer: PlacedSecretUseAnswer): PlacedSecretUse
     return { receipt };
   }
   return answer;
+}
+
+/**
+ * The same answer for a computer whose build lists no
+ * `secret-first-run-in-place`: its strict schema has no word that the card's
+ * Allow for this task starts the run where it is, which it would not.
+ */
+export function withoutFirstInPlace(answer: PlacedSecretUseAnswer): PlacedSecretUseAnswer {
+  if (!("check" in answer) || !("firstInPlace" in answer.check)) return answer;
+  const { firstInPlace: _firstInPlace, ...check } = answer.check;
+  return { check };
 }
 
 /**

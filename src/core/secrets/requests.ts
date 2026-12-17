@@ -117,6 +117,8 @@ export type ElsewhereUse = {
   id: string;
   reason: string;
   facts: RecipientFacts;
+  /** The programs and interpreters that computer runs in place although they could change (`PreparedRecipient.checkedAgain`). */
+  checkedAgain?: string[];
   computer: UseComputer;
   hand: (
     request: string,
@@ -132,7 +134,7 @@ export type ElsewhereUse = {
  */
 export type ElsewhereCheck =
   | { problem: "secret" | "unavailable" }
-  | { decision: "never" | "ask" | "allow"; inPlace?: true };
+  | { decision: "never" | "ask" | "allow"; inPlace?: true; firstInPlace?: true };
 
 export type EndedUseReceipt = UseReceipt & {
   state: Exclude<UseState, "waiting" | "executing">;
@@ -203,6 +205,7 @@ export interface SecretsBackend {
     computer: UseComputer,
     facts: RecipientFacts,
     asker?: UseAsker,
+    checkedAgain?: readonly string[],
   ): Promise<ElsewhereCheck>;
   /** A registered trusted adapter, not an arbitrary value getter. */
   prepareBrokered?(
@@ -405,14 +408,16 @@ export class SecretRequests {
     computer: UseComputer,
     facts: RecipientFacts,
     asker?: UseAsker,
+    checkedAgain: readonly string[] = [],
   ): Promise<ElsewhereCheck> {
     if (this.paused || !this.backend.checkElsewhere) return { problem: "unavailable" };
     try {
-      return asker
-        ? await this.backend.checkElsewhere({ ...computer }, structuredClone(facts), {
-            task: asker.task,
-          })
-        : await this.backend.checkElsewhere({ ...computer }, structuredClone(facts));
+      return await this.backend.checkElsewhere(
+        { ...computer },
+        structuredClone(facts),
+        asker ? { task: asker.task } : undefined,
+        [...checkedAgain],
+      );
     } catch {
       // Backend errors may contain values; never serialize their text.
       return { problem: "unavailable" };

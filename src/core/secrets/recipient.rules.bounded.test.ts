@@ -1,10 +1,12 @@
 import { chmodSync, mkdirSync, realpathSync, symlinkSync, writeFileSync } from "node:fs";
-import { basename, join, relative } from "node:path";
+import { basename, join, posix, relative } from "node:path";
 import { describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { canonical, sha256 } from "./custody";
 import {
   elsewhereOperations,
   operationKeys,
+  placedOperation,
   prepareRecipient,
   type RecipientFacts,
 } from "./recipient";
@@ -21,7 +23,10 @@ import {
  *    same, is never refused for that.
  * 2. A decision saved when a run's program or interpreter ran from a private
  *    copy keeps meeting the same run once it runs where it is: the run's keys
- *    hold every key the earlier version gave it, after its own.
+ *    are its own, then every key the earlier version gave it. A run whose
+ *    files stood where they were in that version too gets no other key. The
+ *    earlier keys are worked out here from each case's facts as that version
+ *    bound them.
  */
 
 const SEARCH = "/usr/bin:/bin";
@@ -92,24 +97,44 @@ describe.runIf(process.platform !== "win32")("rule 1: Infinitary's own task comm
   });
 });
 
-/** Every way a bound file stood: copied, in place, or a Windows program, which every version ran in place. */
-const EXECUTABLES = ["copied", "in-place", "windows"] as const;
-const INTERPRETERS = ["none", "copied", "in-place", "windows"] as const;
-const FILE = (where: string, kind: string, letter: string) => ({
-  path: kind === "windows" ? `C:\\Tools\\${where}.exe` : `/Users/ana/work/tools/${where}`,
-  sha256: letter.repeat(64),
-  copied: kind === "copied",
-});
+/**
+ * Every way a bound file stood: copied; in place although the person could
+ * change it (a native program), which the earlier version copied; in place
+ * because the person cannot change it; or a Windows program. The last two ran
+ * in place in every version.
+ */
+const EXECUTABLES = ["copied", "in-place", "fixed", "windows"] as const;
+const INTERPRETERS = ["none", "copied", "in-place", "fixed", "windows"] as const;
+type Kind = (typeof INTERPRETERS)[number];
+const PLACE = { root: "/Users/ana/work", project: "project-1" };
 
-/** The facts as the earlier version bound them: every file this user could change was copied. */
-function asEarlier(facts: RecipientFacts): RecipientFacts {
-  const copy = <T extends { path: string; copied: boolean }>(file: T): T =>
-    file.path.endsWith(".exe") ? file : { ...file, copied: true };
+/** One case's facts, as this version binds them or as the earlier version did. */
+function facts(executable: Kind, interpreter: Kind, earlier: boolean): RecipientFacts {
+  const file = (where: string, kind: Kind, letter: string) => ({
+    path: kind === "windows" ? `C:\\Tools\\${where}.exe` : `/Users/ana/work/tools/${where}`,
+    sha256: letter.repeat(64),
+    copied: kind === "copied" || (earlier && kind === "in-place"),
+  });
   return {
-    ...facts,
-    executable: copy(facts.executable),
-    ...(facts.interpreter ? { interpreter: copy(facts.interpreter) } : {}),
+    executable: file("node", executable, "a"),
+    ...(interpreter === "none" ? {} : { interpreter: file("python3", interpreter, "b") }),
+    argv: ["/Users/ana/work/project/build.js", "--release"],
+    inputs: [],
+    cwd: "/Users/ana/work/project",
+    env: { KEY: "release-key" },
+    delivery: "environment",
   };
+}
+
+/**
+ * The keys a version gave these facts: the project key first when the run
+ * names one (`placedOperation`, which this change leaves as it was), then the
+ * digest of the facts, bound to the computer when it runs on another one.
+ */
+function keysOf(one: RecipientFacts, project: boolean, there: boolean): string[] {
+  const bound = sha256(canonical(there ? { computer: "work-mac-1", facts: one } : one));
+  const placed = project ? placedOperation(one, { ...PLACE, named: PLACE.root }, posix) : undefined;
+  return placed ? [placed, bound] : [bound];
 }
 
 describe("rule 2: a saved decision keeps meeting the same run", () => {
@@ -119,29 +144,32 @@ describe("rule 2: a saved decision keeps meeting the same run", () => {
       for (const interpreter of INTERPRETERS)
         for (const project of [false, true])
           for (const there of [false, true]) {
-            const facts: RecipientFacts = {
-              executable: FILE("node", executable, "a"),
-              ...(interpreter === "none" ? {} : { interpreter: FILE("python3", interpreter, "b") }),
-              argv: ["/Users/ana/work/project/build.js", "--release"],
-              inputs: [],
-              cwd: "/Users/ana/work/project",
-              env: { KEY: "release-key" },
-              delivery: "environment",
-            };
-            const place = project ? { root: "/Users/ana/work", project: "project-1" } : undefined;
-            const keys = (one: RecipientFacts) =>
-              there
-                ? elsewhereOperations("work-mac-1", one, place)
-                : operationKeys(one, place ? { ...place, named: place.root } : undefined);
-            const now = keys(facts);
-            // A run whose every changeable file is copied binds as the earlier version did.
-            const earlier = keys(asEarlier(facts)).operations;
+            const now = facts(executable, interpreter, false);
+            // What the recipient reports: every changeable file it left in place, a Windows program too.
+            const checkedAgain = (
+              [
+                [now.executable, executable],
+                [now.interpreter, interpreter],
+              ] as const
+            ).flatMap(([file, kind]) =>
+              file && (kind === "in-place" || kind === "windows") ? [file.path] : [],
+            );
+            const keys = there
+              ? elsewhereOperations("work-mac-1", now, project ? PLACE : undefined, checkedAgain)
+              : operationKeys(
+                  now,
+                  project ? { ...PLACE, named: PLACE.root } : undefined,
+                  posix,
+                  checkedAgain,
+                );
+            const own = keysOf(now, project, there);
+            const moved = executable === "in-place" || interpreter === "in-place";
+            const earlier = moved
+              ? keysOf(facts(executable, interpreter, true), project, there)
+              : [];
             const id = `${executable}/${interpreter}/${project ? "project" : "none"}/${there ? "there" : "here"}`;
-            expect(now.operations[0], id).toBe(now.operation);
-            for (const key of earlier) expect(now.operations, id).toContain(key);
-            // Nothing moved in place: the keys are exactly the earlier ones.
-            if (JSON.stringify(asEarlier(facts)) === JSON.stringify(facts))
-              expect(now.operations, id).toEqual(earlier);
+            expect(keys.operation, id).toBe(own[0]);
+            expect(keys.operations, id).toEqual([...own, ...earlier]);
             cases += 1;
           }
     expect(cases).toBe(EXECUTABLES.length * INTERPRETERS.length * 2 * 2);

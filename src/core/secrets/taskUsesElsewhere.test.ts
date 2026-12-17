@@ -10,7 +10,9 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { CONTRACT_CHANGES, listsChange } from "../connection/contractChanges";
 import { SecretUsesThere } from "../helper/secretUses";
 import { usesForComputer } from "../orchestrator/crewToolHooks";
+import { canonical, sha256 } from "./custody";
 import { ProtectedSecrets } from "./protected";
+import type { RecipientFacts } from "./recipient";
 import { SECRET_REQUEST_LIFETIME_MS, type UseComputer } from "./requests";
 import { SecretsSettings } from "./settings";
 
@@ -131,6 +133,8 @@ function workComputer(
     taken?: unknown[];
     /** False where the home lists no `secret-run-files`, so it refuses a count. */
     homeReadsRunFiles?: boolean;
+    /** False where the home lists no `secret-first-run-in-place`, so it refuses `checkedAgain`. */
+    homeReadsCheckedAgain?: boolean;
     /** Each result this computer reports, as it crosses the work route. */
     asked?: unknown[];
     /** Each answer as it crosses the work route, before that computer parses it. */
@@ -177,7 +181,7 @@ function workComputer(
     runsDir: scratchDir("secrets-task-yes-runs-"),
     environment: () => ({ PATH: "/usr/bin:/bin" }),
     ...(options.homeReadsRunFiles === false ? {} : { takesFilesRemoved: () => true }),
-    takesFirstInPlace: () => !options.withoutFirstInPlace,
+    ...(options.homeReadsCheckedAgain === false ? {} : { takesCheckedAgain: () => true }),
   });
 }
 
@@ -555,4 +559,51 @@ describe("Allow for this task on a computer that runs work", () => {
           expect(await there.inject({ ...run, id: "in-place" })).not.toHaveProperty("privateCopy");
         },
       );
+
+  // A native program the person could change ran from a private copy before
+  // INF-14684 (the captain's choice: native programs run where they are). A
+  // Never saved for that run there names its earlier key, which the computer
+  // keeps meeting by naming the program it now runs in place.
+  it.runIf(process.platform !== "win32")(
+    "meets a Never saved when the native program there ran from a copy",
+    BUDGET,
+    async () => {
+      const h = home();
+      await h.settings.put(secret("deploy-key", "Deploy key"));
+      const asked: unknown[] = [];
+      const there = workComputer(h, BUILD_MAC, TASK, { asked });
+      const f = await folder();
+      const tool = join(f.cwd, "tool");
+      await copyFile("/usr/bin/true", tool);
+      await chmod(tool, 0o755);
+      const owner = await h.settings.ready();
+      if (!owner) throw new Error("Secrets did not open.");
+
+      const first = await there.inject(f.use("first", [tool, "--release"]));
+      expect(first.state).toBe("waiting");
+      const sent = asked.at(-1) as { facts: RecipientFacts; checkedAgain?: string[] };
+      expect(sent.checkedAgain).toEqual([sent.facts.executable.path]);
+      expect(sent.facts.executable.copied).toBe(false);
+      const earlier = sha256(
+        canonical({
+          computer: BUILD_MAC.id,
+          facts: { ...sent.facts, executable: { ...sent.facts.executable, copied: true } },
+        }),
+      );
+      const proposal = owner.protected.proposeAuthority({
+        rules: [{ id: "never-copied", effect: "never", secret: "deploy-key", operation: earlier }],
+        devices: owner.protected.authority()?.devices ?? [],
+      });
+      if (!proposal) throw new Error("No proposal.");
+      const proof = await owner.protected.confirmAuthority(
+        proposal.digest,
+        Date.now() + SECRET_REQUEST_LIFETIME_MS,
+        "Save the Never rule",
+      );
+      expect(await owner.protected.saveAuthority(proposal.authority, proof)).toBe("stored");
+
+      const refused = await there.inject(f.use("after-never", [tool, "--release"]));
+      expect(refused.state).toBe("denied");
+    },
+  );
 });

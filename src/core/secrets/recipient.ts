@@ -261,6 +261,8 @@ export type PreparedRecipient = {
    * the folder-bound key a decision saved before named, so it keeps matching.
    */
   operations: string[];
+  /** `operation` names the project (`operationKeys`), so a saved Always allow follows it. */
+  follows?: true;
   /**
    * The program or interpreter paths that run where they are although this
    * user could change them: a native program, checked again right before it
@@ -474,6 +476,8 @@ export async function prepareRecipient(
   const keys = operationKeys(
     facts,
     input.place && root ? { ...input.place, root, named: input.place.root } : undefined,
+    undefined,
+    checkedAgain,
   );
 
   return {
@@ -585,14 +589,20 @@ export function operationKeys(
   facts: RecipientFacts,
   place?: WorkingCopy & { named: string },
   rules: Pick<PlatformPath, "isAbsolute" | "relative" | "sep"> = { isAbsolute, relative, sep },
-): { operation: string; operations: string[] } {
+  checkedAgain: readonly string[] = [],
+): { operation: string; operations: string[]; follows?: true } {
   const keys = (one: RecipientFacts) => {
     const bound = sha256(canonical(one));
     const placed = placedOperation(one, place, rules);
     return placed ? [placed, bound] : [bound];
   };
   const [operation = "", ...rest] = keys(facts);
-  return { operation, operations: withEarlier([operation, ...rest], facts, keys) };
+  return {
+    operation,
+    operations: withEarlier([operation, ...rest], facts, checkedAgain, keys),
+    // Only a project key leads a second key of the run's own.
+    ...(rest.length > 0 ? { follows: true as const } : {}),
+  };
 }
 
 /**
@@ -600,34 +610,35 @@ export function operationKeys(
  * copied a program or interpreter that now runs in place (a native program,
  * `nativeProgram`), so a saved Never or Always allow keeps meeting it. The
  * file, its digest and every other fact are the same; only where it starts
- * moved. A file that never ran from a copy has no such decision to meet.
+ * moved. `checkedAgain` names those files, as the recipient that bound the
+ * run found them (`PreparedRecipient.checkedAgain`): a file the person
+ * cannot change, or a Windows program, always ran in place and has no such
+ * decision to meet.
  */
 function withEarlier(
   keys: string[],
   facts: RecipientFacts,
+  checkedAgain: readonly string[],
   of: (facts: RecipientFacts) => string[],
 ): string[] {
-  const earlier = copiedBefore(facts);
+  const earlier = copiedBefore(facts, checkedAgain);
   return earlier ? [...keys, ...of(earlier).filter((key) => !keys.includes(key))] : keys;
 }
 
-/**
- * The facts as a version that copied every program and interpreter this user
- * could change gave them: each one bound in place, other than a Windows
- * program, which always ran where it is, read as copied. None when nothing
- * changes.
- */
-function copiedBefore(facts: RecipientFacts): RecipientFacts | undefined {
+/** The facts with each program or interpreter in `checkedAgain` read as copied; none when nothing changes. */
+function copiedBefore(
+  facts: RecipientFacts,
+  checkedAgain: readonly string[],
+): RecipientFacts | undefined {
   const flip = <T extends Bound>(file: T): T =>
-    file.copied || WINDOWS_PROGRAM_PATH.test(file.path) ? file : { ...file, copied: true };
+    file.copied || !checkedAgain.includes(file.path) || windowsProgram(file.path)
+      ? file
+      : { ...file, copied: true };
   const executable = flip(facts.executable);
   const interpreter = facts.interpreter ? flip(facts.interpreter) : undefined;
   if (executable === facts.executable && interpreter === facts.interpreter) return undefined;
   return { ...facts, executable, ...(interpreter ? { interpreter } : {}) };
 }
-
-/** A Windows program's path, which every version ran where it is. */
-const WINDOWS_PROGRAM_PATH = /\.(?:exe|com)$/i;
 
 /**
  * The project key of a run whose facts name something inside `place`, by the
@@ -635,7 +646,7 @@ const WINDOWS_PROGRAM_PATH = /\.(?:exe|com)$/i;
  * The same key on every computer, so an identical placed run meets one
  * decision wherever it runs (INF-10598's plan, part 2, the captain's answer).
  */
-function placedOperation(
+export function placedOperation(
   facts: RecipientFacts,
   place: (WorkingCopy & { named: string }) | undefined,
   rules: Pick<PlatformPath, "isAbsolute" | "relative" | "sep">,
@@ -852,7 +863,8 @@ export function elsewhereOperations(
   computer: string,
   facts: RecipientFacts,
   place?: WorkingCopy,
-): { operation: string; operations: string[] } {
+  checkedAgain: readonly string[] = [],
+): { operation: string; operations: string[]; follows?: true } {
   const keys = (one: RecipientFacts) => {
     const there = sha256(canonical({ computer, facts: one }));
     const placed = place
@@ -865,5 +877,10 @@ export function elsewhereOperations(
     return placed ? [placed, there] : [there];
   };
   const [operation = "", ...rest] = keys(facts);
-  return { operation, operations: withEarlier([operation, ...rest], facts, keys) };
+  return {
+    operation,
+    operations: withEarlier([operation, ...rest], facts, checkedAgain, keys),
+    // Only a project key leads a second key of the run's own.
+    ...(rest.length > 0 ? { follows: true as const } : {}),
+  };
 }

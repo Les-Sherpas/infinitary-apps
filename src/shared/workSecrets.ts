@@ -50,6 +50,15 @@ export const secretRecipientFactsSchema = z.strictObject({
   delivery: z.literal("environment"),
 });
 
+/**
+ * The programs and interpreters among the facts that computer runs in place
+ * although the person could change them, a native program among them, which
+ * an earlier version ran from a copy; the home meets that earlier run's saved
+ * decisions too (`elsewhereOperations`). Sent only to a home listing
+ * `secret-first-run-in-place`.
+ */
+const checkedAgainSchema = z.array(z.string().min(1)).max(2).optional();
+
 /** A use's receipt as the home answers it there: its request and state, never a value. */
 export const placedSecretReceiptSchema = z.strictObject({
   request: z.string().min(1),
@@ -69,12 +78,17 @@ export const placedSecretReceiptSchema = z.strictObject({
  * and an end is taken once.
  */
 export const placedSecretUseInputSchema = z.discriminatedUnion("op", [
-  z.strictObject({ op: z.literal("check"), facts: secretRecipientFactsSchema }),
+  z.strictObject({
+    op: z.literal("check"),
+    facts: secretRecipientFactsSchema,
+    checkedAgain: checkedAgainSchema,
+  }),
   z.strictObject({
     op: z.literal("inject"),
     id: z.string().min(1),
     reason: z.string().min(1),
     facts: secretRecipientFactsSchema,
+    checkedAgain: checkedAgainSchema,
   }),
   z.strictObject({ op: z.literal("status"), request: z.string().min(1) }),
   z.strictObject({ op: z.literal("cancel"), request: z.string().min(1) }),
@@ -105,6 +119,11 @@ export const placedSecretUseAnswerSchema = z.union([
       z.strictObject({
         decision: z.enum(["never", "ask", "allow"]),
         inPlace: z.literal(true).optional(),
+        /**
+         * The card would offer Allow for this task, which starts the run where
+         * it is, only to a computer listing `secret-first-run-in-place`.
+         */
+        firstInPlace: z.literal(true).optional(),
       }),
     ]),
   }),

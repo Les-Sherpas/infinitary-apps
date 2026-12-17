@@ -57,11 +57,8 @@ export type SecretUsesThereOptions = {
   log?: (line: string) => void;
   /** Whether the home reads an end's count of removed files (`secret-run-files`); an older one refuses the field. */
   takesFilesRemoved?: () => boolean;
-  /**
-   * Whether the home starts a run its card allowed for its task where it is
-   * (`secret-first-run-in-place`), so the pre-check may say so.
-   */
-  takesFirstInPlace?: () => boolean;
+  /** Whether the home reads which files run in place although changeable (`secret-first-run-in-place`); an older one refuses the field. */
+  takesCheckedAgain?: () => boolean;
   /** Infinitary's own command folders here, which a protected run may never name (`task-command`). */
   commandFolders?: readonly string[];
   /**
@@ -213,7 +210,11 @@ export class SecretUsesThere implements SecretsCommand {
       if (!recipient) return { problem: "unavailable" };
       if ("refused" in recipient) return { problem: recipient.refused };
       const { facts } = recipient;
-      const answer = await this.options.home.use({ op: "check", facts });
+      const answer = await this.options.home.use({
+        op: "check",
+        facts,
+        ...this.checkedAgain(recipient),
+      });
       if (!("check" in answer)) return { problem: "unavailable" };
       if ("problem" in answer.check) return { problem: answer.check.problem };
       const copies = answer.check.inPlace ? [] : copiedSlots(facts);
@@ -229,11 +230,10 @@ export class SecretUsesThere implements SecretsCommand {
           ? { privateCopy: true as const }
           : {}),
         ...(copies.length > 0 ? { copies } : {}),
-        // Only a home that starts such a run in place here: its card offers
-        // Allow for this task for this computer's runs (`inPlace` in its uses).
-        ...(answer.check.decision === "ask" &&
-        copies.length > 0 &&
-        this.options.takesFirstInPlace?.() === true
+        // The home says its card offers Allow for this task, which starts the
+        // run where it is; in place, only a script and file arguments leave their copies.
+        ...(answer.check.firstInPlace &&
+        copies.some((slot) => slot === "script" || slot === "files")
           ? { firstInPlace: true as const }
           : {}),
       };
@@ -305,6 +305,7 @@ export class SecretUsesThere implements SecretsCommand {
         id: input.id,
         reason: input.reason,
         facts: recipient.facts,
+        ...this.checkedAgain(recipient),
       });
     } catch (error) {
       await recipient.dispose().catch(() => undefined);
@@ -329,6 +330,12 @@ export class SecretUsesThere implements SecretsCommand {
     return !inPlace && runsFromPrivateCopy(recipient.facts)
       ? { ...receipt, privateCopy: true }
       : receipt;
+  }
+
+  private checkedAgain(recipient: PreparedRecipient): { checkedAgain?: string[] } {
+    return recipient.checkedAgain?.length && this.options.takesCheckedAgain?.()
+      ? { checkedAgain: [...recipient.checkedAgain] }
+      : {};
   }
 
   /**

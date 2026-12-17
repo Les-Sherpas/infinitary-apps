@@ -35,7 +35,7 @@ import {
 } from "../paths";
 import type { PanelPlaceResult } from "../personal/personalExtensions";
 import { renderPlaceText } from "../pi/panelTools";
-import { forOlderComputer, withoutRunFiles } from "../secrets/elsewhere";
+import { forOlderComputer, withoutFirstInPlace, withoutRunFiles } from "../secrets/elsewhere";
 import { followCompletions } from "../session/followCompletions";
 import {
   type LimitedRequest,
@@ -80,8 +80,8 @@ const SECRET_FIRST_RUN_IN_PLACE = contractChange("secret-first-run-in-place");
  * answer otherwise; and the computer marked `inPlace`, so its runs can be
  * allowed for their task, only where it listed `secret-task-yes-elsewhere`;
  * and where a run's files go only where it listed `secret-run-files`; and
- * that a taken use starts in place only where it listed
- * `secret-first-run-in-place`.
+ * that a card's Allow for this task starts its run in place, in the check's
+ * answer and a taken use, only where it listed `secret-first-run-in-place`.
  */
 export function usesForComputer<
   T extends Pick<SecretUsesElsewhere, "use"> & Partial<Pick<SecretUsesElsewhere, "take">>,
@@ -101,7 +101,8 @@ export function usesForComputer<
     use: async (computer, input) => {
       const answer = await uses.use(inPlace ? { ...computer, inPlace: true } : computer, input);
       const read = confirmation ? answer : forOlderComputer(answer);
-      return runFiles ? read : withoutRunFiles(read);
+      const shaped = runFiles ? read : withoutRunFiles(read);
+      return firstInPlace ? shaped : withoutFirstInPlace(shaped);
     },
     // An older computer's strict schema refuses the field: it starts the run as bound.
     ...(take && !firstInPlace

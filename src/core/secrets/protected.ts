@@ -119,6 +119,8 @@ export type UseDescription = {
   operation: string;
   /** Every key a saved decision may name for this run (`PreparedRecipient.operations`). */
   operations: string[];
+  /** `operation` names the project, so a saved Always allow follows it (`PreparedRecipient.follows`). */
+  follows?: true;
   facts: RecipientFacts;
   /** The computer the program runs on, when it is not this one. */
   computer?: UseComputer;
@@ -461,7 +463,7 @@ export class ProtectedSecrets implements SecretsBackend {
     const place = asker ? this.options.placedCopy?.(asker.task, use.computer.id) : undefined;
     const recipient: PreparedRecipient = {
       facts,
-      ...elsewhereOperations(use.computer.id, facts, place),
+      ...elsewhereOperations(use.computer.id, facts, place, use.checkedAgain),
       // That computer checks its bound files again right before the start.
       check: async () => true,
       launch: async (values, _base, authorized, launched) =>
@@ -505,7 +507,7 @@ export class ProtectedSecrets implements SecretsBackend {
     const facts = structuredClone(use.facts);
     const recipient: PreparedRecipient = {
       facts,
-      ...elsewhereOperations(use.computer.id, facts, undefined),
+      ...elsewhereOperations(use.computer.id, facts, undefined, use.checkedAgain),
       // That computer checks its bound files again right before the start.
       check: async () => true,
       launch: async (values, _base, authorized, launched) =>
@@ -609,6 +611,7 @@ export class ProtectedSecrets implements SecretsBackend {
       request,
       operation: recipient.operation,
       operations: [...recipient.operations],
+      ...(recipient.follows ? { follows: true as const } : {}),
       facts: recipient.facts,
       ...(computer ? { computer: { id: computer.id, label: computer.label } } : {}),
       secrets: entries.map(preparedSecret),
@@ -1251,6 +1254,8 @@ export class ProtectedSecrets implements SecretsBackend {
       if (decision === "ask" && (await secretAllowsWhere(this)) === "nowhere")
         return { problem: "confirmation" };
       const copies = covered ? [] : copiedSlots(facts);
+      // Run in place, only a script and file arguments leave their copies.
+      const leavesCopies = copies.some((slot) => slot === "script" || slot === "files");
       return {
         decision,
         program: facts.executable.path,
@@ -1260,7 +1265,7 @@ export class ProtectedSecrets implements SecretsBackend {
         ...(!covered && runsFromPrivateCopy(facts) ? { privateCopy: true as const } : {}),
         ...(copies.length > 0 ? { copies } : {}),
         // Allow for this task on its card starts this run where it is.
-        ...(decision === "ask" && evaluated.matched.length === 0 && asker && copies.length > 0
+        ...(decision === "ask" && evaluated.matched.length === 0 && asker && leavesCopies
           ? { firstInPlace: true as const }
           : {}),
       };
@@ -1281,6 +1286,7 @@ export class ProtectedSecrets implements SecretsBackend {
     computer: UseComputer,
     facts: RecipientFacts,
     asker?: UseAsker,
+    checkedAgain: readonly string[] = [],
   ): Promise<ElsewhereCheck> {
     if (this.recovering || this.retired) return { problem: "unavailable" };
     const ready = this.ready;
@@ -1301,15 +1307,19 @@ export class ProtectedSecrets implements SecretsBackend {
       entries.push(entry);
     }
     const place = asker ? this.options.placedCopy?.(asker.task, computer.id) : undefined;
-    const { operations } = elsewhereOperations(computer.id, facts, place);
-    const decision = ready.authority.evaluate(refs, operations).effect;
+    const { operations } = elsewhereOperations(computer.id, facts, place, checkedAgain);
+    const evaluated = ready.authority.evaluate(refs, operations);
+    const decision = evaluated.effect;
     if (
       decision === "ask" &&
       computer.inPlace &&
       this.allowanceFor(ready, asker, entries, { facts, operations }, computer.id)
     )
       return { decision: "allow", inPlace: true };
-    return { decision };
+    // The card offers Allow for this task as `offerUse` decides it.
+    return decision === "ask" && evaluated.matched.length === 0 && asker && computer.inPlace
+      ? { decision, firstInPlace: true }
+      : { decision };
   }
 
   /**

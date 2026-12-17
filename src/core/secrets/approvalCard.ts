@@ -424,9 +424,7 @@ export function secretAskOf(
         cwd: script.facts.cwd,
         env: script.facts.env,
         ...(script.computer ? { computer: script.computer.label } : {}),
-        // A run's own key leads a second one only when it names the project
-        // (`operationKeys`, `elsewhereOperations`).
-        ...(script.operations.length > 1 ? { follows: true as const } : {}),
+        ...(script.follows ? { follows: true as const } : {}),
       },
     };
   const broker = owner.describeBrokered(request);

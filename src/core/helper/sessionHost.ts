@@ -162,7 +162,7 @@ const SECRET_ASK_STATUS = contractChange("secret-ask-status");
 const SECRET_BRING_USES_ELSEWHERE = contractChange("secret-bring-uses-elsewhere");
 /** A home that reads how many files a Secrets run left to be removed (`secret-run-files.md`). */
 const SECRET_RUN_FILES = contractChange("secret-run-files");
-/** Allow for this task's first run starts in place here too (`secret-first-run-in-place.md`). */
+/** A home that meets the earlier keys of a program run in place (`secret-first-run-in-place.md`). */
 const SECRET_FIRST_RUN_IN_PLACE = contractChange("secret-first-run-in-place");
 
 type Held = OutboxTask & {
@@ -1430,7 +1430,7 @@ export class SessionHost {
         ...(this.options.commandFolders ? { commandFolders: this.options.commandFolders } : {}),
         takesFilesRemoved: () =>
           listsChange(this.options.homeChanges?.() ?? null, SECRET_RUN_FILES),
-        takesFirstInPlace: () =>
+        takesCheckedAgain: () =>
           listsChange(this.options.homeChanges?.() ?? null, SECRET_FIRST_RUN_IN_PLACE),
         kept: {
           read: () => this.options.tasks.secretReceipts(held.task),
