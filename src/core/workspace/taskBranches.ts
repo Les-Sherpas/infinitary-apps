@@ -1,6 +1,6 @@
 import { BATCH_BRANCH_PREFIX } from "@shared/batches";
 import { defaultBranchName, isAncestor } from "./changeReading";
-import { git } from "./git";
+import { git, withWorktreeFiles } from "./git";
 
 /**
  * A task's branch (docs/architecture.md, "A task's branch"): how a new one
@@ -267,12 +267,17 @@ export async function markTaskBranch(
   branch: string,
   taskId: string,
 ): Promise<void> {
-  await git(repoDir, ["config", `branch.${branch}.${MARK}`, taskId]);
+  // Several tasks arriving at one home at once mark their branches together (#1587).
+  await withWorktreeFiles(repoDir, () =>
+    git(repoDir, ["config", `branch.${branch}.${MARK}`, taskId]),
+  );
 }
 
 /** Takes the task's mark off `branch`, which stays as an ordinary branch (`adoptTaskBranch`). */
 export async function unmarkTaskBranch(repoDir: string, branch: string): Promise<void> {
-  await git(repoDir, ["config", "--unset-all", `branch.${branch}.${MARK}`]);
+  await withWorktreeFiles(repoDir, () =>
+    git(repoDir, ["config", "--unset-all", `branch.${branch}.${MARK}`]),
+  );
 }
 
 /**
