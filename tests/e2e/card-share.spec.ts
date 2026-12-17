@@ -27,6 +27,8 @@ const PATH = "/Users/sam/Projects/print-shop/src/cart/checkout.ts";
 const KEY = "sk-ant-api03-Qm9vN2xT8pX4rW1cZ6yH3kJ5vB0nF7gD9sA2eU4iO6tL8qR1wE3yT5uI7oP9aS-AAAA";
 const CLIENT = "Northwind";
 const NAME = "Sam";
+/** Words the author selects in the preview to hide them. */
+const SELECTED = "staging key";
 
 type Sent = { method: string; path: string };
 
@@ -196,6 +198,35 @@ test("Share opens the panel from the card's menu and the command, and Create lin
         m.cardShareAllowance({ inUse: "0", links: "3" }),
       );
       await expect(panel(page).locator("[data-share-scripts]")).toHaveCount(0);
+      // The preview never shares the window's origin (D-9): its frame's bridge reports the selected words.
+      await expect(panel(page).locator("[data-share-preview]")).toHaveAttribute(
+        "sandbox",
+        "allow-scripts",
+      );
+      const preview = bodyIn(panel(page));
+      await preview
+        .locator("p")
+        .nth(1)
+        .evaluate((element, words) => {
+          const node = element.firstChild;
+          const start = (node?.textContent ?? "").indexOf(words);
+          if (!node || start < 0) throw new Error(`no "${words}" in the preview`);
+          const range = document.createRange();
+          range.setStart(node, start);
+          range.setEnd(node, start + words.length);
+          getSelection()?.removeAllRanges();
+          getSelection()?.addRange(range);
+        }, SELECTED);
+      await preview.locator("p").nth(1).dispatchEvent("pointerup");
+      await expect
+        .poll(async () => {
+          await panel(page).locator("[data-share-hide-selection]").click();
+          return panel(page).locator("[data-share-hidden-word]").count();
+        })
+        .toBe(1);
+      await expect(panel(page).locator("[data-share-hidden-word]")).toContainText(SELECTED);
+      await expect(bodyIn(panel(page)).locator("body")).not.toContainText(SELECTED);
+      expect(copies(service.sent)).toEqual([]);
       await panel(page).getByRole("button", { name: m.cardShareClose(), exact: true }).click();
       await expect(panel(page)).toHaveCount(0);
     });

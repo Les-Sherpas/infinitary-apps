@@ -111,9 +111,10 @@ The menu asks the service whether it is open only as it opens, at most once in t
 
 The panel shows, top to bottom:
 
-1. The finished page: the copy's markup under the card stylesheet, in a frame that runs no script.
+1. The finished page: the copy's markup under the card stylesheet, in a card frame (`sandbox="allow-scripts"`, never the window's origin, as decision D-9 in `docs/architecture.md` says) whose policy runs the frame's own bridge and none of the card's scripts.
    A card that carries scripts of its own says first that the web shows only the warning page ("Where a card's own scripts run"), by the page's own test, `cardCarriesScripts`.
 2. Words to hide: words selected in the page and pressed Hide selected words, or typed, hidden everywhere they appear as `•••••`.
+   The frame's bridge reports the selected words as it reports a note's words in the app (`annotate`), and the panel reads nothing else from the frame.
 3. Private details found, each hidden until the author shows it: file paths, the names of the first mate's computers and of their user, email addresses and network addresses.
    Keys and tokens are found by the formats the app knows (`KEY_FORMATS`, `src/core/keyFormats.ts`) and are never shown.
 4. Pictures, each of which can be left out; text inside a picture is not found, and the panel says so.

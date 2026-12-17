@@ -12,7 +12,8 @@ import {
 import { currentLanguage } from "@shared/i18n/current";
 import { formatDate, formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
-import { SRCDOC_FRAME_CSP } from "@shared/plugins/containment";
+import { FRAME_BRIDGE_VERSION, frameMessageSchema } from "@shared/plugins/bridge";
+import { FRAME_SANDBOX, SRCDOC_FRAME_CSP } from "@shared/plugins/containment";
 import { buildFrameDocument } from "@shared/plugins/frameDocument";
 import { SHARED_NAME_MAX } from "@shared/share/sharedCard";
 import type React from "react";
@@ -589,8 +590,9 @@ export function SharePanel({ cardId, onClose }: { cardId: string; onClose: () =>
 }
 
 /**
- * The finished page as the link shows it: the copy's markup under the card stylesheet, in a frame that runs no
- * script. It shares the window's origin, with scripts off, only so the panel can read what the author selected in it.
+ * The finished page as the link shows it: the copy's markup under the card stylesheet, in a card frame - scripts on
+ * for the frame's own bridge alone, never the window's origin (docs/architecture.md, D-9). The bridge reports the
+ * words the author selects as it does for a note in the app, and that report is all the panel reads from the frame.
  */
 function PreviewFrame({
   preview,
@@ -614,33 +616,47 @@ function PreviewFrame({
   const [height, setHeight] = useState<number | null>(null);
   /** The document the frame has drawn, so `data-frame-drawn` marks only the page now asked for. */
   const [drawn, setDrawn] = useState<string | null>(null);
-  const listen = () => {
-    const doc = frame.current?.contentDocument;
-    if (!doc) return;
-    setDrawn(srcdoc);
-    // The frame takes its page's height, up to the cap in its style, so a short card leaves no empty box. The
-    // document's own scroll height never reads below the frame's, so the page's wrapper is measured.
-    const page = doc.querySelector("[data-share-preview-page]");
-    const border = 2;
-    if (page)
-      setHeight(
-        Math.ceil(page.getBoundingClientRect().bottom + doc.documentElement.scrollTop) + border,
-      );
-    doc.addEventListener("selectionchange", () => {
-      const text = doc.getSelection()?.toString().trim() ?? "";
-      if (text) onSelection(text);
-    });
-  };
+  const selected = useRef(onSelection);
+  selected.current = onSelection;
+  useEffect(() => {
+    let documentId: string | undefined;
+    const send = (message: Record<string, unknown>) =>
+      frame.current?.contentWindow?.postMessage({ fm: FRAME_BRIDGE_VERSION, ...message }, "*");
+    const heard = (event: MessageEvent) => {
+      if (event.source === null || event.source !== frame.current?.contentWindow) return;
+      const parsed = frameMessageSchema.safeParse(event.data);
+      if (!parsed.success) return;
+      const message = parsed.data;
+      if (message.type === "ready") {
+        if (documentId || !message.document) return;
+        documentId = message.document;
+        send({ type: "initialize", document: documentId });
+        // Notes stay off; the bridge's selection report is what the panel takes, with no part lit.
+        send({ type: "annotation", document: documentId, mode: false, queued: [] });
+        return;
+      }
+      if (!documentId || ("document" in message && message.document !== documentId)) return;
+      if (message.type === "resize") {
+        const border = 2;
+        setHeight(Math.ceil(message.height) + border);
+        if (message.initialized) setDrawn(srcdoc);
+      } else if (message.type === "annotate" && message.target.span) {
+        const text = message.target.excerpt.trim();
+        if (text) selected.current(text);
+        send({ type: "annotation", document: documentId, mode: false, queued: [] });
+      }
+    };
+    window.addEventListener("message", heard);
+    return () => window.removeEventListener("message", heard);
+  }, [srcdoc]);
   return (
     <iframe
       ref={frame}
       title={m.cardSharePreview()}
       data-share-preview=""
       {...(drawn === srcdoc ? { "data-frame-drawn": "" } : {})}
-      // Scripts stay off: same origin lets the panel read the selection and nothing else.
-      sandbox="allow-same-origin"
+      sandbox={FRAME_SANDBOX}
       srcDoc={srcdoc}
-      onLoad={listen}
       style={{
         width: "100%",
         height: height ?? "min(50dvh, calc(6 * var(--space-9)))",
