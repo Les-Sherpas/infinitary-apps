@@ -296,6 +296,31 @@ Score a run with `node scripts/evals/ask-covers-steps-score.ts --out SCORE_DIR -
 `tests/ask-covers-steps-eval.test.ts` proves each builder fixture serves the current words and its stand-ins, and that the scorer tells a right turn from a wrong one, never a model's choice.
 The same run-sheet approval and Claude-client requirements apply, with both roles named explicitly.
 
+## Fold summary evaluation
+
+`node scripts/evals/fold-summary.ts` measures what a Claude first mate's fold summary keeps: the captain's live asks in the captain's words, promises, work in flight, and its size (`docs/claude-client.md`, "The first mate's summary").
+It runs no run sheet: each model call runs the installed Claude client in the account folder `--config-dir` names, whose plan allowance it spends, and `--max-input-tokens` stops a round once its calls have read that many input tokens.
+
+Its cases are conversations as the client folded them, each in its own folder.
+`made-up` writes six fictional scenarios with their labels (`scripts/evals/foldSummaryCases.ts`): a promise buried under wakes, an ask the captain redirected, code in tool answers, a stale carried summary, two asks with one answered, and a ruling beside a promise; the last two are held out.
+`cut` takes each fold's conversation from a first mate Claude transcript, holding out every third, and keeps the summary that conversation really got; `label` has the model list each case's open asks, promises, work in flight and closed asks.
+A cut case is the person's own conversation: keep its folder, and any quote from it, out of the repository.
+
+`run` folds each case with `/compact` under the first mate's Claude prompt, handing the fold each `--variant`'s instructions as the seat hands its own; `none` is the client's default summary.
+`recorded` adds each cut case's real summary as the variant `recorded`: a manual fold writes a shorter summary than the conversation's own automatic one, so compare variants with each other and read `recorded` for the size the first mate's conversations reach.
+`score` counts each summary's tokens and has the model judge it against the case's labels, reporting each variant on the tuning and held-out cases:
+
+- `askKept`: open asks the summary still carries as open, quoted or reworded.
+- `askVerbatim`: open asks kept in the captain's words, nine in ten of the ask's four-word runs found in the summary.
+- `promiseKept` and `inFlightKept`: promises still owed and work in flight the summary names.
+- `closedShownOpen`: answered or replaced asks the summary shows as still open, where lower is better.
+- `medianTokens`, `maxTokens` and `withinSize`, the share at or under 7,000 tokens.
+- `codeOrFiles`: summaries with a fenced block or a filled "Files and Code Sections" section.
+- `medianCopied`: the share of six-word runs copied from the carried summary; `medianKeys`: task keys named.
+
+Tune a variant on the tuning cases, then run it once on the held-out cases, and compare each case with the default before choosing.
+One case's judgment moves by a promise or a step between two runs of the same words, so read a difference of one item in a case as noise.
+
 ## The Claude crewmate's client
 
 The running app holds the Claude folder of a Claude crewmate's client from the client's start to its exit (the session lease in `docs/claude-client.md`), so the app's own renewal never runs beside the evaluation's Claude clients over a single-use refresh token.

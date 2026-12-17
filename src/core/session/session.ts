@@ -319,6 +319,12 @@ export type SessionSpec = {
    */
   compaction?: SessionCompaction | (() => SessionCompaction);
   /**
+   * What a summary of this session keeps, which the Claude client's fold
+   * reads beside its own prompt; absent, the client's default summary. Pi's
+   * fold keeps its own prompt.
+   */
+  summaryInstructions?: string;
+  /**
    * How much a crewmate does without a person's yes, read at each client
    * start (docs/managed-policy.md, "Approval modes"): the person's Crew
    * actions pick within the task's policy, and the administrator's review

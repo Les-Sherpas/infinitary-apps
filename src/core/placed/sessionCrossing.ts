@@ -109,6 +109,10 @@ export const PLACED_SPEC_FIELDS = {
   shape: { carries: ["resume", "reattach", "fresh"] },
   bounds: { carries: ["retries"] },
   compaction: { carries: ["compaction"] },
+  summaryInstructions: {
+    stays: "one-record",
+    why: "only the first mate's seat sets it, which the home alone holds; a crewmate's conversation keeps the client's default summary",
+  },
   approval: { carries: ["approval"] },
   actionGate: {
     stays: "owns",

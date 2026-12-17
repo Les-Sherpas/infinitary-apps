@@ -302,6 +302,8 @@ Each input the first mate is served opens with one context, and a context carrie
   A fold after the turn's last request steers nothing, since a steer would start a model request of its own; the next input carries the recovery.
   The recovery stays on each input until one carrying it is read, and its steer is never redelivered as the captain's words.
   `src/core/orchestrator/openWork.ts` reads the owners' saved records and changes nothing.
+- **The first mate on Claude writes its own fold summary.**
+  Its fold keeps what the complete context, the open-work read and the task record cannot give back: the captain's live asks quoted whole, its promises, its work in flight and the captain's rulings, under 6,000 tokens (`FIRSTMATE_SUMMARY_INSTRUCTIONS`; `docs/claude-client.md`, "The first mate's summary").
 - **A crewmate's fold sends it back to its record.**
   After a crewmate's conversation folds, its next turn's input says so ahead of the words that came after the fold, and tells it to read its brief, the captain's replies under its cards and its open cards from its task record with `tasks` before going on, naming where its whole conversation is saved (`crewFolds.ts`, `CrewSessions.foldToTell`).
   A task with a saved Progress list hears that list whole on the same line, since a summary may not keep it (`docs/task-record.md`, "The plan a crewmate reports").

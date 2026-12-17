@@ -385,6 +385,7 @@
         "!src/core/claude/claudeCli.test.ts",
         "!src/core/claude/claudeFirstmateSeat.live.test.ts",
         "!src/core/claude/claudeFirstmateSession.integration.test.ts",
+        "!src/core/claude/claudeFirstmateSummary.integration.test.ts",
         "!src/core/claude/claudeFolderMove.integration.test.ts",
         "!src/core/claude/claudeLoginProbe.test.ts",
         "!src/core/claude/claudeModelProbe.test.ts",
