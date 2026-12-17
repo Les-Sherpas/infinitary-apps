@@ -42,10 +42,12 @@ test("the style list's foot shows two whole lines of the default style's line an
 
   // Section: resting on the sound button, then on the style's name, drops the list.
   await userEvent.hover(page.elementLocator(control()?.querySelector("button") as HTMLElement));
+  // The closed pill is drawn at no opacity, which still reads as visible, and a
+  // hover on its name before it opens lands on the top bar and leaves the control.
+  await expect.poll(() => control()?.querySelector("[data-open]")).not.toBeNull();
   const name = page.getByRole("button", {
     name: m.shellAmbientStyleNamed({ name: m.settingsSoundStyleColdSleep() }),
   });
-  await expect.element(name).toBeVisible();
   await userEvent.hover(name);
   await expect.element(page.getByRole("menu", { name: m.settingsSoundStyle() })).toBeVisible();
   await expect.poll(() => foot()?.textContent).toBe(m.settingsSoundStyleColdSleepDescription());
