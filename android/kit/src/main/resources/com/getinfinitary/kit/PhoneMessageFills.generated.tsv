@@ -2059,6 +2059,21 @@ displayXvfbFix
 displayXvfbSaid	said	
 displayXvfbSilent		
 displayXvfbSlow		
+draftOnlyAsks	who	
+draftOnlyButton		
+draftOnlyDenied		
+draftOnlyEligible	who	
+draftOnlyMergeHold		
+draftOnlyMissing		
+draftOnlyMoved		
+draftOnlyNotSent		
+draftOnlyOfferEnded		
+draftOnlyRecipientsUnknown		
+draftOnlyRefused		
+draftOnlySignIn		
+draftOnlyUnavailable		
+draftOnlyUnknown		
+draftOnlyUnsupported		
 feedAddRefusedNowhere	title	
 feedAddRefusedSources	entries,title	
 feedAddRefusedUnreadable	title	

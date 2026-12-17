@@ -75840,6 +75840,503 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Xvfb was still starting when Infinitary stopped waiting for it.`;
   }
+  function draftOnlyAsks(input2) {
+    const who = input2.who;
+    switch (currentLanguage()) {
+      case "ar":
+        return `بنقرك تطلب المراجعة من ${who}.`;
+      case "de":
+        return `Dein Klick bittet ${who} um ein Review.`;
+      case "es":
+        return `Al pulsar, se pide una revisión a ${who}.`;
+      case "fr":
+        return `Votre clic demande une revue à ${who}.`;
+      case "ja":
+        return `クリックすると ${who} にレビューを依頼します。`;
+      case "ko":
+        return `누르면 ${who}에게 검토를 요청합니다.`;
+      case "pl":
+        return `Po kliknięciu prośba o recenzję trafi do: ${who}.`;
+      case "pt-BR":
+        return `Ao clicar, você pede uma revisão a ${who}.`;
+      case "ru":
+        return `При нажатии запрос на ревью получат: ${who}.`;
+      case "vi":
+        return `Khi bạn nhấn, ${who} sẽ nhận yêu cầu rà soát.`;
+      case "zh-Hans":
+        return `点击后会请 ${who} 审查。`;
+      case "zh-Hant":
+        return `按下後會請 ${who} 審查。`;
+      case "en-XA":
+        return `[Ýöûŕ çļîçķ ášķš ${who} ƒöŕ ŕéṽîéŵ. ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your click asks ‬${who}‮ for review.‬`;
+    }
+    return `Your click asks ${who} for review.`;
+  }
+  function draftOnlyButton() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إرسال للمراجعة فقط`;
+      case "de":
+        return `Nur zum Review senden`;
+      case "es":
+        return `Enviar solo para revisión`;
+      case "fr":
+        return `Envoyer en revue uniquement`;
+      case "ja":
+        return `レビューのみに送る`;
+      case "ko":
+        return `검토만 요청`;
+      case "pl":
+        return `Wyślij tylko do recenzji`;
+      case "pt-BR":
+        return `Enviar apenas para revisão`;
+      case "ru":
+        return `Отправить только на ревью`;
+      case "vi":
+        return `Chỉ gửi đi rà soát`;
+      case "zh-Hans":
+        return `仅发送审查`;
+      case "zh-Hant":
+        return `僅送交審查`;
+      case "en-XA":
+        return `[Šéñð ƒöŕ ŕéṽîéŵ öñļý ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Send for review only‬`;
+    }
+    return `Send for review only`;
+  }
+  function draftOnlyDenied() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رفض المضيف منح الإذن بإرسال هذه المسودة للمراجعة.`;
+      case "de":
+        return `Der Host hat die Berechtigung verweigert, diesen Entwurf zur Prüfung zu senden.`;
+      case "es":
+        return `El servidor denegó el permiso para enviar este borrador a revisión.`;
+      case "fr":
+        return `L’hébergeur a refusé l’autorisation d’envoyer ce brouillon en revue.`;
+      case "ja":
+        return `ホストがこの下書きをレビューに送信する権限を認めませんでした。`;
+      case "ko":
+        return `호스트가 이 초안을 검토 요청으로 보낼 권한을 거부했습니다.`;
+      case "pl":
+        return `Serwer nie zezwolił na wysłanie tej wersji roboczej do recenzji.`;
+      case "pt-BR":
+        return `O servidor negou a permissão para enviar este rascunho para revisão.`;
+      case "ru":
+        return `Сервер отказал в разрешении отправить этот черновик на проверку.`;
+      case "vi":
+        return `Máy chủ từ chối cấp quyền gửi bản nháp này để xét duyệt.`;
+      case "zh-Hans":
+        return `托管平台拒绝授予将此草稿送审的权限。`;
+      case "zh-Hant":
+        return `託管平台拒絕授予將此草稿送審的權限。`;
+      case "en-XA":
+        return `[Ţĥé ĥöšţ ðéñîéð þéŕɱîššîöñ ţö šéñð ţĥîš ðŕáƒţ ƒöŕ ŕéṽîéŵ. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The host denied permission to send this draft for review.‬`;
+    }
+    return `The host denied permission to send this draft for review.`;
+  }
+  function draftOnlyEligible(input2) {
+    const who = input2.who;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا توجد طلبات تلقائية. يمكن لـ ${who} الموافقة.`;
+      case "de":
+        return `Keine automatischen Anfragen. Zur Genehmigung berechtigt: ${who}.`;
+      case "es":
+        return `No hay solicitudes automáticas. Puede aprobar: ${who}.`;
+      case "fr":
+        return `Aucune demande automatique. Approbation possible par ${who}.`;
+      case "ja":
+        return `自動依頼はありません。承認できる人：${who}。`;
+      case "ko":
+        return `자동 요청은 없습니다. 승인 가능: ${who}.`;
+      case "pl":
+        return `Nikt nie otrzyma prośby automatycznie. Uprawnieni do zatwierdzenia: ${who}.`;
+      case "pt-BR":
+        return `Sem pedidos automáticos. Pode aprovar: ${who}.`;
+      case "ru":
+        return `Автоматических запросов нет. Могут одобрить: ${who}.`;
+      case "vi":
+        return `Không tự động gửi yêu cầu. Người có thể phê duyệt: ${who}.`;
+      case "zh-Hans":
+        return `不会自动请求审查。可批准者：${who}。`;
+      case "zh-Hant":
+        return `不會自動要求審查。可核准者：${who}。`;
+      case "en-XA":
+        return `[Ñö áûţöɱáţîç ŕéǫûéšţš. ${who} çáñ áþþŕöṽé. ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮No automatic requests. ‬${who}‮ can approve.‬`;
+    }
+    return `No automatic requests. ${who} can approve.`;
+  }
+  function draftOnlyMergeHold() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يمنح إرسال المسودة للمراجعة إذناً بالدمج. يتطلب دمجها قراراً منفصلاً.`;
+      case "de":
+        return `Das Senden eines Entwurfs zur Prüfung gibt den Merge nicht frei. Dafür ist eine eigene Entscheidung nötig.`;
+      case "es":
+        return `Enviar un borrador a revisión no autoriza su fusión. Fusionarlo requiere una decisión aparte.`;
+      case "fr":
+        return `Envoyer un brouillon en revue n’autorise pas sa fusion. La fusion nécessite une décision distincte.`;
+      case "ja":
+        return `下書きをレビューに送信してもマージは承認されません。マージには別の判断が必要です。`;
+      case "ko":
+        return `초안을 검토 요청으로 보내도 병합은 승인되지 않습니다. 병합은 별도로 결정해야 합니다.`;
+      case "pl":
+        return `Wysłanie wersji roboczej do recenzji nie oznacza zgody na scalenie. Scalenie wymaga osobnej decyzji.`;
+      case "pt-BR":
+        return `Enviar um rascunho para revisão não autoriza o merge. O merge exige uma decisão separada.`;
+      case "ru":
+        return `Отправка черновика на проверку не разрешает слияние. Для слияния нужно отдельное решение.`;
+      case "vi":
+        return `Gửi bản nháp để xét duyệt không cho phép hợp nhất. Việc hợp nhất cần một quyết định riêng.`;
+      case "zh-Hans":
+        return `将草稿送审并不表示同意合并。是否合并需要另行决定。`;
+      case "zh-Hant":
+        return `將草稿送審不表示同意合併。是否合併需要另行決定。`;
+      case "en-XA":
+        return `[Šéñðîñĝ á ðŕáƒţ ƒöŕ ŕéṽîéŵ ĝŕáñţš ñö ɱéŕĝé áþþŕöṽáļ. Îţš ɱéŕĝé ñééðš á šéþáŕáţé ðéçîšîöñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Sending a draft for review grants no merge approval. Its merge needs a separate decision.‬`;
+    }
+    return `Sending a draft for review grants no merge approval. Its merge needs a separate decision.`;
+  }
+  function draftOnlyMissing() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يعثر المضيف على المسودة.`;
+      case "de":
+        return `Der Host konnte den Entwurf nicht finden.`;
+      case "es":
+        return `El servidor no encontró el borrador.`;
+      case "fr":
+        return `L’hébergeur n’a pas trouvé le brouillon.`;
+      case "ja":
+        return `ホストで下書きが見つかりませんでした。`;
+      case "ko":
+        return `호스트에서 초안을 찾을 수 없습니다.`;
+      case "pl":
+        return `Serwer nie znalazł wersji roboczej.`;
+      case "pt-BR":
+        return `O servidor não encontrou o rascunho.`;
+      case "ru":
+        return `Сервер не нашёл черновик.`;
+      case "vi":
+        return `Máy chủ không tìm thấy bản nháp.`;
+      case "zh-Hans":
+        return `托管平台找不到此草稿。`;
+      case "zh-Hant":
+        return `託管平台找不到此草稿。`;
+      case "en-XA":
+        return `[Ţĥé ĥöšţ çöûļð ñöţ ƒîñð ţĥé ðŕáƒţ. ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The host could not find the draft.‬`;
+    }
+    return `The host could not find the draft.`;
+  }
+  function draftOnlyMoved() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تغيّر الإصدار أثناء الطلب. قد يرى المراجعون الإصدار الأحدث. لم يُعتمد أي دمج.`;
+      case "de":
+        return `Die Version hat sich beim Senden geändert. Die angefragten Personen sehen möglicherweise die neuere Version. Das Zusammenführen wurde nicht genehmigt.`;
+      case "es":
+        return `La versión cambió durante la solicitud. Los revisores podrían ver la versión más reciente. No se aprobó la fusión.`;
+      case "fr":
+        return `La version a changé pendant la demande. Les relecteurs peuvent voir la nouvelle version. Aucune fusion n’a été approuvée.`;
+      case "ja":
+        return `リクエスト中にバージョンが変わりました。レビュアーには新しいバージョンが表示される場合があります。マージは承認していません。`;
+      case "ko":
+        return `요청 중 버전이 변경되었습니다. 검토자에게 새 버전이 보일 수 있습니다. 병합은 승인되지 않았습니다.`;
+      case "pl":
+        return `Podczas oznaczania zmiany jako gotowej pojawiła się nowa wersja. Recenzenci mogą zobaczyć nowszą wersję. Nie udzielono zgody na scalenie.`;
+      case "pt-BR":
+        return `A versão mudou durante o pedido. Os revisores podem ver a versão mais recente. Nenhuma mesclagem foi aprovada.`;
+      case "ru":
+        return `Во время отправки версия изменилась. Ревьюеры могут увидеть новую версию. Слияние не разрешено.`;
+      case "vi":
+        return `Phiên bản đã thay đổi trong khi gửi yêu cầu. Người rà soát có thể thấy phiên bản mới hơn. Việc gộp chưa được phê duyệt.`;
+      case "zh-Hans":
+        return `发送就绪请求期间版本发生了变化。审查者可能会看到较新的版本。未批准合并。`;
+      case "zh-Hant":
+        return `送出就緒要求期間版本已變更。審查者可能會看到較新的版本。未核准合併。`;
+      case "en-XA":
+        return `[Ţĥé ṽéŕšîöñ çĥáñĝéð ðûŕîñĝ ţĥé ŕéáðý ŕéǫûéšţ. Ŕéṽîéŵéŕš ɱáý šéé ţĥé ñéŵéŕ ṽéŕšîöñ. Ñö ɱéŕĝé ŵáš áþþŕöṽéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The version changed during the ready request. Reviewers may see the newer version. No merge was approved.‬`;
+    }
+    return `The version changed during the ready request. Reviewers may see the newer version. No merge was approved.`;
+  }
+  function draftOnlyNotSent() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تغيّرت المسودة أو تعذّر التحقق منها. لم يُرسَل أي طلب.`;
+      case "de":
+        return `Der Entwurf hat sich geändert oder ließ sich nicht prüfen. Es wurde keine Anfrage gesendet.`;
+      case "es":
+        return `El borrador cambió o no se pudo comprobar. No se envió ninguna solicitud.`;
+      case "fr":
+        return `Le brouillon a changé ou sa vérification a échoué. Aucune demande n’a été envoyée.`;
+      case "ja":
+        return `ドラフトが変更されたか、確認できませんでした。リクエストは送信していません。`;
+      case "ko":
+        return `초안이 변경되었거나 확인할 수 없습니다. 요청을 보내지 않았습니다.`;
+      case "pl":
+        return `Wersja robocza zmieniła się lub nie udało się jej sprawdzić. Nie wysłano prośby o oznaczenie jej jako gotowej.`;
+      case "pt-BR":
+        return `O rascunho mudou ou não pôde ser verificado. Nenhum pedido foi enviado.`;
+      case "ru":
+        return `Черновик изменился или его не удалось проверить. Запрос не отправлен.`;
+      case "vi":
+        return `Bản nháp đã thay đổi hoặc không thể kiểm tra. Ứng dụng chưa gửi yêu cầu.`;
+      case "zh-Hans":
+        return `草稿已更改或无法核实。未发送就绪请求。`;
+      case "zh-Hant":
+        return `草稿已變更或無法確認。未送出就緒要求。`;
+      case "en-XA":
+        return `[Ţĥé ðŕáƒţ çĥáñĝéð öŕ çöûļð ñöţ ƀé çĥéçķéð. Ñö ŕéáðý ŕéǫûéšţ ŵáš šéñţ. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The draft changed or could not be checked. No ready request was sent.‬`;
+    }
+    return `The draft changed or could not be checked. No ready request was sent.`;
+  }
+  function draftOnlyOfferEnded() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يعد هذا العرض يطابق مسودة تنتظر الإرسال. يمكن للطاقم عرض بطاقة جديدة بعد التحقق من الطلب الحالي.`;
+      case "de":
+        return `Dieses Angebot passt zu keinem ungesendeten Entwurf mehr. Nach Prüfung der aktuellen Anfrage kann die Crew eine neue Karte zeigen.`;
+      case "es":
+        return `Esta opción ya no corresponde a un borrador pendiente de envío. El equipo podrá mostrar otra tarjeta tras comprobar la solicitud actual.`;
+      case "fr":
+        return `Cette proposition ne correspond plus à un brouillon à envoyer. L’équipage pourra présenter une nouvelle carte après avoir vérifié la demande actuelle.`;
+      case "ja":
+        return `この選択肢は未送信の下書きに対応していません。クルーは現在のリクエストを確認した後、新しいカードを表示できます。`;
+      case "ko":
+        return `이 선택지는 더 이상 보내지 않은 초안과 일치하지 않습니다. 크루가 현재 요청을 확인한 후 새 카드를 표시할 수 있습니다.`;
+      case "pl":
+        return `Ta karta nie dotyczy już niewysłanej wersji roboczej. Po sprawdzeniu bieżącego pull requestu załoga może pokazać nową kartę.`;
+      case "pt-BR":
+        return `Esta opção não corresponde mais a um rascunho a enviar. A equipe poderá mostrar outro cartão após verificar a solicitação atual.`;
+      case "ru":
+        return `Это предложение больше не соответствует неотправленному черновику. Команда сможет показать новую карточку после проверки текущего запроса.`;
+      case "vi":
+        return `Lựa chọn này không còn khớp với bản nháp chờ gửi. Đội có thể hiển thị thẻ mới sau khi kiểm tra yêu cầu hiện tại.`;
+      case "zh-Hans":
+        return `此选项已不再对应待送审的草稿。成员核实当前请求后即可显示新卡片。`;
+      case "zh-Hant":
+        return `此選項已不再對應待送審的草稿。成員核實目前的請求後即可顯示新卡片。`;
+      case "en-XA":
+        return `[Ţĥîš öƒƒéŕ ñö ļöñĝéŕ ɱáţçĥéš áñ ûñšéñţ ðŕáƒţ. Ţĥé çŕéŵ çáñ šĥöŵ á ñéŵ çáŕð áƒţéŕ ṽéŕîƒýîñĝ ţĥé çûŕŕéñţ ŕéǫûéšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This offer no longer matches an unsent draft. The crew can show a new card after verifying the current request.‬`;
+    }
+    return `This offer no longer matches an unsent draft. The crew can show a new card after verifying the current request.`;
+  }
+  function draftOnlyRecipientsUnknown() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يحدد المضيف مَن سيتلقى طلب المراجعة.`;
+      case "de":
+        return `Der Host hat nicht angegeben, wer gefragt würde.`;
+      case "es":
+        return `El servidor no indicó a quién se pediría la revisión.`;
+      case "fr":
+        return `L’hébergeur n’a pas indiqué qui serait sollicité.`;
+      case "ja":
+        return `依頼先をホストから確認できませんでした。`;
+      case "ko":
+        return `호스트가 검토 요청을 받을 사람을 알려주지 않았습니다.`;
+      case "pl":
+        return `Serwer nie wskazał, kto otrzyma prośbę o recenzję.`;
+      case "pt-BR":
+        return `O servidor não informou a quem seria pedida a revisão.`;
+      case "ru":
+        return `Сервер не указал, кому будет отправлен запрос.`;
+      case "vi":
+        return `Máy chủ không cho biết ai sẽ nhận yêu cầu.`;
+      case "zh-Hans":
+        return `托管平台未说明会向谁请求审查。`;
+      case "zh-Hant":
+        return `託管平台未說明會向誰要求審查。`;
+      case "en-XA":
+        return `[Ţĥé ĥöšţ ðîð ñöţ îðéñţîƒý ŵĥö ŵöûļð ƀé ášķéð. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The host did not identify who would be asked.‬`;
+    }
+    return `The host did not identify who would be asked.`;
+  }
+  function draftOnlyRefused() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رفض المضيف طلب إرسال المسودة للمراجعة.`;
+      case "de":
+        return `Der Host hat die Anfrage zur Prüfung des Entwurfs abgelehnt.`;
+      case "es":
+        return `El servidor rechazó la solicitud de enviar el borrador a revisión.`;
+      case "fr":
+        return `L’hébergeur a refusé la demande d’envoi du brouillon en revue.`;
+      case "ja":
+        return `下書きをレビューに送信するリクエストをホストが拒否しました。`;
+      case "ko":
+        return `호스트가 초안 검토 요청을 거부했습니다.`;
+      case "pl":
+        return `Serwer odrzucił prośbę o wysłanie wersji roboczej do recenzji.`;
+      case "pt-BR":
+        return `O servidor recusou a solicitação de enviar o rascunho para revisão.`;
+      case "ru":
+        return `Сервер отклонил запрос на отправку черновика на проверку.`;
+      case "vi":
+        return `Máy chủ từ chối yêu cầu gửi bản nháp để xét duyệt.`;
+      case "zh-Hans":
+        return `托管平台拒绝了草稿送审请求。`;
+      case "zh-Hant":
+        return `託管平台拒絕了草稿送審請求。`;
+      case "en-XA":
+        return `[Ţĥé ĥöšţ ŕéƒûšéð ţĥé ŕéǫûéšţ ţö šéñð ţĥé ðŕáƒţ ƒöŕ ŕéṽîéŵ. ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The host refused the request to send the draft for review.‬`;
+    }
+    return `The host refused the request to send the draft for review.`;
+  }
+  function draftOnlySignIn() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يقبل المضيف تسجيل الدخول. لم تُرسل المسودة للمراجعة.`;
+      case "de":
+        return `Der Host hat die Anmeldung nicht akzeptiert. Der Entwurf wurde nicht zur Prüfung gesendet.`;
+      case "es":
+        return `El servidor no aceptó el inicio de sesión. El borrador no se envió a revisión.`;
+      case "fr":
+        return `L’hébergeur n’a pas accepté la connexion. Le brouillon n’a pas été envoyé en revue.`;
+      case "ja":
+        return `ホストがサインインを受け付けませんでした。下書きはレビューに送信されていません。`;
+      case "ko":
+        return `호스트가 로그인을 허용하지 않았습니다. 초안은 검토 요청으로 보내지 않았습니다.`;
+      case "pl":
+        return `Serwer nie zaakceptował logowania. Nie wysłano wersji roboczej do recenzji.`;
+      case "pt-BR":
+        return `O servidor não aceitou o login. O rascunho não foi enviado para revisão.`;
+      case "ru":
+        return `Сервер не принял данные входа. Черновик не отправлен на проверку.`;
+      case "vi":
+        return `Máy chủ không chấp nhận thông tin đăng nhập. Bản nháp chưa được gửi để xét duyệt.`;
+      case "zh-Hans":
+        return `托管平台未接受此次登录。草稿未送审。`;
+      case "zh-Hant":
+        return `託管平台未接受此次登入。草稿未送審。`;
+      case "en-XA":
+        return `[Ţĥé ĥöšţ ðîð ñöţ áççéþţ ţĥé šîĝñ-îñ. Ţĥé ðŕáƒţ ŵáš ñöţ šéñţ ƒöŕ ŕéṽîéŵ. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The host did not accept the sign-in. The draft was not sent for review.‬`;
+    }
+    return `The host did not accept the sign-in. The draft was not sent for review.`;
+  }
+  function draftOnlyUnavailable() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `منع خطأ مؤقت لدى المضيف إرسال المسودة للمراجعة.`;
+      case "de":
+        return `Ein vorübergehender Fehler beim Host hat das Senden des Entwurfs zur Prüfung verhindert.`;
+      case "es":
+        return `Un error temporal del servidor impidió enviar el borrador a revisión.`;
+      case "fr":
+        return `Une erreur temporaire de l’hébergeur a empêché l’envoi du brouillon en revue.`;
+      case "ja":
+        return `ホストの一時的なエラーで下書きをレビューに送信できませんでした。`;
+      case "ko":
+        return `호스트의 일시적인 오류로 초안을 검토 요청으로 보내지 못했습니다.`;
+      case "pl":
+        return `Tymczasowy błąd serwera uniemożliwił wysłanie wersji roboczej do recenzji.`;
+      case "pt-BR":
+        return `Um erro temporário do servidor impediu o envio do rascunho para revisão.`;
+      case "ru":
+        return `Временная ошибка сервера помешала отправить черновик на проверку.`;
+      case "vi":
+        return `Lỗi tạm thời của máy chủ khiến bản nháp không thể gửi đi xét duyệt.`;
+      case "zh-Hans":
+        return `托管平台发生临时错误，草稿未能送审。`;
+      case "zh-Hant":
+        return `託管平台發生暫時性錯誤，草稿未能送審。`;
+      case "en-XA":
+        return `[Å ţéɱþöŕáŕý ĥöšţ éŕŕöŕ þŕéṽéñţéð šéñðîñĝ ţĥé ðŕáƒţ ƒöŕ ŕéṽîéŵ. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A temporary host error prevented sending the draft for review.‬`;
+    }
+    return `A temporary host error prevented sending the draft for review.`;
+  }
+  function draftOnlyUnknown() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يتمكن التطبيق من تأكيد جاهزية المسودة. لن يعيد إرسال الطلب.`;
+      case "de":
+        return `Die App konnte nicht bestätigen, dass der Entwurf zum Review bereit ist. Sie sendet die Anfrage nicht erneut.`;
+      case "es":
+        return `La aplicación no pudo confirmar que el borrador estuviera listo. No repetirá la solicitud.`;
+      case "fr":
+        return `L’application n’a pas pu confirmer que le brouillon était prêt. Elle ne renverra pas la demande.`;
+      case "ja":
+        return `ドラフトがレビュー可能になったか確認できませんでした。リクエストは再送しません。`;
+      case "ko":
+        return `초안이 검토 준비 상태인지 확인할 수 없습니다. 요청을 다시 보내지 않습니다.`;
+      case "pl":
+        return `Aplikacja nie mogła potwierdzić, że wersję roboczą oznaczono jako gotową. Nie wyśle prośby ponownie.`;
+      case "pt-BR":
+        return `O aplicativo não conseguiu confirmar se o rascunho ficou pronto. Não repetirá o pedido.`;
+      case "ru":
+        return `Приложению не удалось подтвердить готовность черновика. Запрос не будет отправлен повторно.`;
+      case "vi":
+        return `Ứng dụng không xác nhận được bản nháp đã sẵn sàng. Ứng dụng sẽ không gửi lại yêu cầu.`;
+      case "zh-Hans":
+        return `应用无法确认草稿已就绪，不会再次发送请求。`;
+      case "zh-Hant":
+        return `應用程式無法確認草稿已就緒，不會再次送出要求。`;
+      case "en-XA":
+        return `[Ţĥé áþþ çöûļð ñöţ çöñƒîŕɱ ţĥé ðŕáƒţ ƀéçáɱé ŕéáðý. Îţ ŵîļļ ñöţ šéñð ţĥé ŕéǫûéšţ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The app could not confirm the draft became ready. It will not send the request again.‬`;
+    }
+    return `The app could not confirm the draft became ready. It will not send the request again.`;
+  }
+  function draftOnlyUnsupported() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يدعم المضيف إرسال هذه المسودة للمراجعة.`;
+      case "de":
+        return `Der Host unterstützt das Senden dieses Entwurfs zur Prüfung nicht.`;
+      case "es":
+        return `El servidor no admite enviar este borrador a revisión.`;
+      case "fr":
+        return `L’hébergeur ne permet pas d’envoyer ce brouillon en revue.`;
+      case "ja":
+        return `このホストでは下書きをレビューに送信できません。`;
+      case "ko":
+        return `호스트가 이 초안의 검토 요청을 지원하지 않습니다.`;
+      case "pl":
+        return `Serwer nie obsługuje wysyłania tej wersji roboczej do recenzji.`;
+      case "pt-BR":
+        return `O servidor não permite enviar este rascunho para revisão.`;
+      case "ru":
+        return `Сервер не поддерживает отправку этого черновика на проверку.`;
+      case "vi":
+        return `Máy chủ không hỗ trợ gửi bản nháp này để xét duyệt.`;
+      case "zh-Hans":
+        return `托管平台不支持将此草稿送审。`;
+      case "zh-Hant":
+        return `託管平台不支援將此草稿送審。`;
+      case "en-XA":
+        return `[Ţĥé ĥöšţ ðöéš ñöţ šûþþöŕţ šéñðîñĝ ţĥîš ðŕáƒţ ƒöŕ ŕéṽîéŵ. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The host does not support sending this draft for review.‬`;
+    }
+    return `The host does not support sending this draft for review.`;
+  }
   function feedAddRefusedNowhere(input2) {
     const title = input2.title;
     switch (currentLanguage()) {
@@ -257306,6 +257803,21 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     displayXvfbSaid,
     displayXvfbSilent,
     displayXvfbSlow,
+    draftOnlyAsks,
+    draftOnlyButton,
+    draftOnlyDenied,
+    draftOnlyEligible,
+    draftOnlyMergeHold,
+    draftOnlyMissing,
+    draftOnlyMoved,
+    draftOnlyNotSent,
+    draftOnlyOfferEnded,
+    draftOnlyRecipientsUnknown,
+    draftOnlyRefused,
+    draftOnlySignIn,
+    draftOnlyUnavailable,
+    draftOnlyUnknown,
+    draftOnlyUnsupported,
     feedAddRefusedNowhere,
     feedAddRefusedSources,
     feedAddRefusedUnreadable,
@@ -264200,6 +264712,21 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "displayXvfbSaid": ["said"],
     "displayXvfbSilent": [],
     "displayXvfbSlow": [],
+    "draftOnlyAsks": ["who"],
+    "draftOnlyButton": [],
+    "draftOnlyDenied": [],
+    "draftOnlyEligible": ["who"],
+    "draftOnlyMergeHold": [],
+    "draftOnlyMissing": [],
+    "draftOnlyMoved": [],
+    "draftOnlyNotSent": [],
+    "draftOnlyOfferEnded": [],
+    "draftOnlyRecipientsUnknown": [],
+    "draftOnlyRefused": [],
+    "draftOnlySignIn": [],
+    "draftOnlyUnavailable": [],
+    "draftOnlyUnknown": [],
+    "draftOnlyUnsupported": [],
     "feedAddRefusedNowhere": ["title"],
     "feedAddRefusedSources": ["entries", "title"],
     "feedAddRefusedUnreadable": ["title"],
@@ -272654,6 +273181,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
      * it, and a body's script cannot press it.
      */
     critique: literal(true).optional(),
+    /** Only the host binds this send to a draft observation; it carries no merge effect. */
+    sendDraft: string().optional(),
     /** The choice says no to every other one (INF-3108); a decision with none gets `withAppDecline`'s. */
     declines: literal(true).optional(),
     /** A put-off ("Not until…", INF-3846 piece 3): the host keeps the card and raises it again (`./putOff`). */
@@ -285334,6 +285863,13 @@ ${FRAME_KEYBOARD_SCRIPT}
       restsOn: "consent",
       name: "the kept write",
       way: "the captain clicks the button that sends it, or github_write names as its allowance a yes that still stands and covers it: a direction the task's crew is served, heard from the captain, by its d: id, a card on the task's Already allowed list, or standing for the captain's standing override"
+    },
+    // i18n-exempt: the merge refusal is served to agents in English
+    "draft-review-only": {
+      level: "soft",
+      restsOn: "consent",
+      name: "the review-only merge hold",
+      way: "the captain chooses Send for review only if this pull request is still a draft, then clicks Merge on its current merge card; neither words nor an override pass it"
     },
     "host-rules": {
       level: "fixed",
