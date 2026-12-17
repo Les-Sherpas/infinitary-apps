@@ -9,10 +9,9 @@ import {
   utimesSync,
   writeFileSync,
 } from "node:fs";
-import { readFile, stat } from "node:fs/promises";
+import { readdir, readFile, stat } from "node:fs/promises";
 import { basename, dirname, extname, join } from "node:path";
 import { setImmediate as nextTurn } from "node:timers/promises";
-import { locateClaudeTranscript } from "../claude/claudeTranscript";
 import {
   CALL_HINTS,
   FENCE_HINT,
@@ -66,16 +65,16 @@ export function dueRule(kinds: readonly DueKind[]): ScrubRule {
  * computer keeps a Claude client's files.
  */
 export function conversationFiles(
-  conversation: { dir: string; token?: string; cwd: string },
+  conversation: { dir: string; token?: string },
   claude: ClaudeFiles | undefined,
 ): string[] {
-  const { dir, token, cwd } = conversation;
+  const { dir, token } = conversation;
   const files = textFilesUnder(dir);
   if (token?.endsWith(".jsonl") && !files.includes(token) && isFile(token)) files.push(token);
   if (!claude) return files;
   const ids = new Set(sessionIdsIn(dir));
   if (token && SESSION_ID.test(token)) ids.add(token);
-  for (const id of ids) files.push(...claude.filesOf(id, cwd));
+  for (const id of ids) files.push(...claude.filesOf(id));
   return files;
 }
 
@@ -84,46 +83,42 @@ export function conversationFiles(
  * beside it with the outputs too long for the transcript and its helpers'
  * own transcripts. Each Claude account may keep its sessions in a folder of
  * its own, and a conversation moved between accounts leaves a copy in each,
- * so every folder is searched and every copy found. A full pass lists the
- * client's folders once rather than searching them for each session.
+ * so every folder is searched and every copy found. A pass lists the
+ * client's folders once, a folder at a time with the main thread let go
+ * between reads, rather than searching them for each session: they run to
+ * thousands of project folders, and a first mate keeps a hundred sessions.
  */
 export class ClaudeFiles {
-  private index: Map<string, string[]> | undefined;
+  private constructor(private readonly index: ReadonlyMap<string, readonly string[]>) {}
 
-  constructor(
-    private readonly configDirs: readonly string[],
-    private readonly listAll: boolean,
-  ) {}
-
-  filesOf(sessionId: string, cwd: string): string[] {
-    return this.locate(sessionId, cwd).flatMap((transcript) => [
-      transcript,
-      ...textFilesUnder(join(dirname(transcript), sessionId)),
-    ]);
-  }
-
-  private locate(sessionId: string, cwd: string): string[] {
-    if (!this.listAll)
-      return this.configDirs.flatMap(
-        (configDir) => locateClaudeTranscript({ configDir, cwd, sessionId }) ?? [],
-      );
-    this.index ??= this.list();
-    return this.index.get(sessionId) ?? [];
-  }
-
-  private list(): Map<string, string[]> {
+  static async list(configDirs: readonly string[]): Promise<ClaudeFiles> {
     const index = new Map<string, string[]>();
-    for (const configDir of this.configDirs) {
+    for (const configDir of configDirs) {
       const projects = join(configDir, "projects");
-      for (const dir of entriesOf(projects)) {
-        for (const name of entriesOf(join(projects, dir))) {
+      for (const dir of await entriesAt(projects)) {
+        for (const name of await entriesAt(join(projects, dir))) {
           if (!name.endsWith(".jsonl")) continue;
           const id = name.slice(0, -".jsonl".length);
           index.set(id, [...(index.get(id) ?? []), join(projects, dir, name)]);
         }
       }
     }
-    return index;
+    return new ClaudeFiles(index);
+  }
+
+  filesOf(sessionId: string): string[] {
+    return (this.index.get(sessionId) ?? []).flatMap((transcript) => [
+      transcript,
+      ...textFilesUnder(join(dirname(transcript), sessionId)),
+    ]);
+  }
+}
+
+async function entriesAt(dir: string): Promise<string[]> {
+  try {
+    return await readdir(dir);
+  } catch {
+    return [];
   }
 }
 
