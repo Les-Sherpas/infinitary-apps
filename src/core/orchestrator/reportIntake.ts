@@ -45,6 +45,7 @@ import type { ReportDeclaration } from "../tasks/taskTurns";
 import { crewmateAnswerAsk } from "./answerDelivery";
 import type { AskEnding } from "./askEnding";
 import { cardEmitter, crewmateCardId } from "./cardEmit";
+import { lineWriterWords } from "./cardMutationText";
 import type { CardService } from "./cardService";
 import { checkedOutHead, otherCheckedOutBranch } from "./checkedOutHead";
 import type { TaskRuntime } from "./crewRuntime";
@@ -663,8 +664,9 @@ export class ReportIntake {
    * A response a card line carries (docs/card-threads.md, "Shared cards"):
    * its request is live, a request about a card names this card's current
    * lifecycle, and an answer names the captain message the request is
-   * about. An identity already saved is refused: a correction is a new one.
-   * Nothing is written here; a refusal changes nothing.
+   * about while no other line answers it; a refusal for that names the line
+   * that does. An identity already saved is refused: a correction is a new
+   * one. Nothing is written here; a refusal changes nothing.
    */
   checkCardResponse(
     response: CrewResponse,
@@ -688,10 +690,17 @@ export class ReportIntake {
       throw new Error(
         `request ${request.id} is about card ${request.card.id} in lifecycle ${request.card.lifecycle}; answer it there.`,
       );
-    if (parsed.status === "answered" && card.messageId !== request.card.messageId)
+    if (parsed.status === "answered" && card.messageId !== request.card.messageId) {
+      // A line naming a message another line already answers is kept as a
+      // comment, so it reaches here naming none; asking it to name the
+      // message would send it round again.
+      const answer = this.options.cardStore.answerTo(card.id, request.card.messageId);
       throw new Error(
-        `request ${request.id} asks about the captain's message ${request.card.messageId}; name it in answers_message.`,
+        answer
+          ? `request ${request.id} asks about the captain's message ${request.card.messageId}, which message ${answer.id} from ${lineWriterWords(answer)} already answers, so a line now is a comment and carries no answered response for it. Reply without response to add your line as a comment, and send this response in ${appTool("report")}'s responses.`
+          : `request ${request.id} asks about the captain's message ${request.card.messageId}; name it in answers_message.`,
       );
+    }
   }
 
   /**

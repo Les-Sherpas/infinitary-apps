@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "name-answered-message-refusal",
+      "reason": "Changes only the refusal a crewmate reads when its card reply carries an answered response for a captain message another line already answers: it names that line and what passes instead of asking for answers_message again; no person sees a result of it."
+    }
+  ]
+}

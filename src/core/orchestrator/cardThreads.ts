@@ -34,7 +34,7 @@ import type { EmittedCardInput } from "../session/tools";
 import { TaskService } from "../tasks/taskService";
 import { cardConsents } from "./automaticChoice";
 import { buildEmittedCard, cardEmitter, FIRSTMATE_CARD_PREFIX } from "./cardEmit";
-import { cardMutationText, heldLineWords } from "./cardMutationText";
+import { cardMutationText, heldLineWords, lineWriterWords } from "./cardMutationText";
 import { resolveRevisionTargets, revisionLinks } from "./cardNavigation";
 import {
   crewmateSettleRefusal,
@@ -1434,9 +1434,7 @@ export class CardThreads {
         ? {
             alreadyAnswered: {
               messageId: already.answersMessage ?? 0,
-              by:
-                already.contributor?.label ??
-                (already.who === "firstmate" ? "your first mate" : "the card's author"),
+              by: lineWriterWords(already),
               text: cutText(already.text.replace(/\s+/g, " "), 160),
             },
           }

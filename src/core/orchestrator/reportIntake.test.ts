@@ -151,6 +151,55 @@ describe("what a crewmate reports", () => {
     expect(h.inbox.savedResponse("r6")).toMatchObject({ requestId: again });
   });
 
+  it("names the line that already answers the captain's message when a card line's response would answer it again", async () => {
+    // A crewmate met the old refusal on an automation's run card: the first
+    // mate's line already answered the captain, and the refusal asked it to
+    // name in answers_message the message it had named.
+    const h = await builder();
+    const cardId = syncCardId(
+      h.card({
+        title: "Raise the threshold?",
+        body: "<p>Raise the meter's threshold to 8.</p><p>Decision 5 sets it.</p>",
+        actions: [
+          { id: "raise", label: "Raise it", default: true },
+          { id: "keep", label: "Keep it" },
+        ],
+      }) as string,
+    );
+    if (!cardId) throw new Error("the card did not go up");
+    h.supervisor.cardActions.replyToCard(cardId, "Why 8?");
+    await tick();
+    const captainLine = askedOn(h.supervisor, cardId);
+    if (captainLine === undefined) throw new Error("the captain's line is missing");
+    const first = h.supervisor.cards.replyAs(
+      { actor: "firstmate" },
+      { cardId, text: "8 is where the meter stops missing presses.", answersMessage: captainLine },
+    );
+    expect(first.answered).toBe(captainLine);
+    await h.supervisor.steer.steerCrewmate(h.taskId, "Say why 8 on the card.", "firstmate", {
+      response: { mode: "expected", card: { id: cardId, messageId: captainLine } },
+    });
+    const request = h.inbox.pendingResponses(h.taskId)[0];
+    if (!request) throw new Error("the steer asked for no response");
+    const response = { requestId: request.id, responseId: "why-8", status: "answered" as const };
+    const text = "8 is the press count the meter misses.";
+
+    const refusal = `request ${request.id} asks about the captain's message ${captainLine}, which message ${first.replyId} from your first mate already answers, so a line now is a comment and carries no answered response for it. Reply without response to add your line as a comment, and send this response in report's responses.`;
+    expect(h.reply({ cardId, text, answersMessage: captainLine, response })).toContain(refusal);
+    expect(h.reply({ cardId, text, response })).toContain(refusal);
+    expect(h.inbox.savedResponse("why-8")).toBeUndefined();
+    expect(h.cardStore.answerTo(cardId, captainLine)?.id).toBe(first.replyId);
+
+    // What the refusal names passes: the line as a comment, then the
+    // response in the report, while the first mate's line keeps the answer.
+    expect(h.reply({ cardId, text, answersMessage: captainLine })).toContain(
+      `added as a comment: your first mate had already answered the captain's message ${captainLine}`,
+    );
+    await h.report("Said why 8 on the card.", undefined, { responses: [response] });
+    expect(h.inbox.savedResponse("why-8")).toMatchObject({ requestId: request.id });
+    expect(h.cardStore.answerTo(cardId, captainLine)?.id).toBe(first.replyId);
+  });
+
   it("keeps the validation plan of local-only work, whose Careful review comes before the local merge", async () => {
     // The captain's choice on INF-7174: Careful on local-only work runs a
     // real review, so the careful-change skill's first record is kept there
