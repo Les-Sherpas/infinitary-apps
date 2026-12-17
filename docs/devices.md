@@ -2004,12 +2004,13 @@ The phone checks each candidate with a pinned non-mutating request before spendi
 The first stays `at`.
 The rest ride `also`, at most `PAIRING_LINK_ALSO_MAX` (eight) of them, since every installed reader, on a computer and on the phone, refuses a link with more.
 A Mac with more addresses than that offers the first nine in this order, and a device that joined hears every one in its welcome.
-Container bridges are left out.
+Container and virtual machine bridges are left out.
 The connection listens on loopback plus every one of those addresses, never a wildcard, a public address or a link-local address (`docs/connection.md`).
 The other computer tries each in order and keeps the one that answered, with the others beside it, refreshed from each welcome (above, "Finding the home again").
 The link in the command for another user on this Mac names `127.0.0.1` alone, since that user dials from this Mac itself.
 The addresses on offer are this Mac's own private IPv4 addresses right now (`offeredAddresses`, `src/core/connection/addresses.ts`): the local network's first, Wi-Fi and Ethernet before other interfaces, then the shared range a private network service hands out.
-A bridge Linux makes for containers or virtual machines (Docker's `docker0` and `br-`, libvirt's `virbr`) is left out, since no other computer reaches it.
+A bridge made for containers or virtual machines (Docker's `docker0` and `br-`, libvirt's `virbr`, and macOS's `bridge100` and up, which Internet Sharing and its virtualization network create) is left out, since no other computer reaches it and its coming and going would otherwise change this Mac's addresses and close every device's link.
+Thunderbolt Bridge, macOS's `bridge0`, is a cable to another computer, so its address stays offered.
 With no private address a link names `127.0.0.1`, which reaches only this Mac.
 Nothing offers a chosen address; addresses a window gave come after this Mac's own, and the connection never listens on them (above, "An address a window gave").
 `inf:devices:address:set` still answers, and still refuses an address that is not this Mac's own, and changes nothing.
