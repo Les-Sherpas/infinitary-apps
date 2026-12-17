@@ -2,7 +2,7 @@ import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { git } from "./git";
+import { APP_GIT_IDENTITY, git } from "./git";
 import { markTaskBranch, taskBranches, taskOfBranch, unmarkTaskBranch } from "./taskBranches";
 
 vi.mock("../utilityQos", async (importOriginal) =>
@@ -16,7 +16,7 @@ async function projectWithBranches(): Promise<string> {
   await git(repo, ["init", "--quiet", "--initial-branch=main"]);
   writeFileSync(join(repo, "README.md"), "# Garden planner\n");
   await git(repo, ["add", "README.md"]);
-  await git(repo, ["commit", "--quiet", "-m", "docs: add the readme"]);
+  await git(repo, [...APP_GIT_IDENTITY, "commit", "--quiet", "-m", "docs: add the readme"]);
   for (const task of TASKS) await git(repo, ["branch", `inf/plan-beds-${task}`]);
   return repo;
 }
