@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "page-scripts-latin1",
+      "reason": "Makes the build keep its rule that every script it writes is Latin-1, and fail when one is not. The window's own scripts hold about half the source they did, which no one notices beside the window's normal swings in memory."
+    }
+  ]
+}
