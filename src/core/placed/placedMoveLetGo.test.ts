@@ -1,7 +1,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { RUNS_ON_THIS_MAC } from "@shared/repos";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   adoptHere,
   commit,
@@ -14,6 +14,7 @@ import {
   world,
 } from "../../../tests/helpers/placedWorld";
 import { git } from "../workspace/git";
+import { WorkspaceService } from "../workspace/workspaceService";
 
 // Intent: INF-13309's finding 4, the captain's pick "Start a task now to build it": "A move
 // finishes once the crewmate's conversation on the old computer is let go, instead of failing
@@ -36,62 +37,140 @@ vi.mock("../utilityQos", async (importOriginal) =>
 
 placedWorldHooks({ now: () => Date.now(), reset: () => {} });
 
-describe("a task moving off a computer that runs work", () => {
-  it("moves home with its work when that computer says its client ended while the work crosses", async () => {
-    const project = await gitProject();
-    const at = await world(() => project.forge(Buffer.from("")), {
-      runsHere: true,
-      signedInTo: [computerAccount("acct_placed_there", PROVIDER)],
-      served: [{ accountId: "acct_placed_there", models: [{ provider: PROVIDER, id: MODEL }] }],
-    });
-    const home = at.home();
-    const { repo } = await adoptHere(home.repos, project.home);
-    model([{ text: "Started on the footer." }]);
-    await at.start("t-let-go", "Make the footer blue.", repo.id);
-    await expect.poll(() => home.tasks.get("t-let-go")?.activity).toBe("idle");
-    const there = at.folders("t-let-go").work;
-    writeFileSync(join(there, "footer.html"), "<footer>blue</footer>\n");
-    const tip = await commit(there, "feat: a blue footer");
+/**
+ * The rule (docs/helper.md, "The work crossing"): while a task's work crosses
+ * off a computer that runs work, nothing that computer sends reopens the
+ * task's conversation on it, at any step of the move; after a move that does
+ * not finish its next event is taken there again, and after the move commits
+ * it is refused. A bounded check: one case for each step where that computer
+ * can speak during a move home, every one of them run on the real home and
+ * computer.
+ */
+type Step =
+  | "let-go"
+  | "pack"
+  | "unpack here"
+  | "after the commit"
+  | "after a move that did not finish";
 
-    // As the computer packs, it sends the home the next event it numbers for the
-    // conversation the move let go: its client ended.
-    const numbered = () =>
-      (
-        JSON.parse(readFileSync(join(at.folders("t-let-go").root, "state.json"), "utf8")) as {
-          seq: number;
-        }
-      ).seq;
+async function movingHome(step: Step) {
+  const project = await gitProject();
+  const at = await world(() => project.forge(Buffer.from("")), {
+    runsHere: true,
+    signedInTo: [computerAccount("acct_placed_there", PROVIDER)],
+    served: [{ accountId: "acct_placed_there", models: [{ provider: PROVIDER, id: MODEL }] }],
+  });
+  const home = at.home();
+  const { repo } = await adoptHere(home.repos, project.home);
+  model([{ text: "Started on the footer." }]);
+  await at.start("t-let-go", "Make the footer blue.", repo.id);
+  await expect.poll(() => home.tasks.get("t-let-go")?.activity).toBe("idle");
+  const there = at.folders("t-let-go").work;
+  writeFileSync(join(there, "footer.html"), "<footer>blue</footer>\n");
+  const tip = await commit(there, "feat: a blue footer");
+  // The next event that computer numbers for the conversation the move let go: its client ended.
+  const numbered = () =>
+    (
+      JSON.parse(readFileSync(join(at.folders("t-let-go").root, "state.json"), "utf8")) as {
+        seq: number;
+      }
+    ).seq;
+  const said: Array<"taken" | string> = [];
+  const say = async (seq = numbered() + 1) =>
+    home.placed
+      .answer(at.deviceId, "inf:work:events", {
+        task: "t-let-go",
+        events: [{ seq, at: Date.now(), event: { type: "background_work_changed" } }],
+      })
+      .then(
+        () => said.push("taken"),
+        (caught: unknown) => said.push(caught instanceof Error ? caught.message : String(caught)),
+      );
+  const crossing = () => home.supervisor.moves.isCrossing("t-let-go");
+  const atCrossing: boolean[] = [];
+  const sayWhileCrossing = async () => {
+    atCrossing.push(crossing());
+    await say();
+  };
+  if (step === "let-go") {
+    const letGo = home.placed.letGoThere.bind(home.placed);
+    vi.spyOn(home.placed, "letGoThere").mockImplementation(async (...args) => {
+      const done = await letGo(...args);
+      await sayWhileCrossing();
+      return done;
+    });
+  }
+  if (step === "pack") {
     const moveOut = home.placed.moveOut.bind(home.placed);
-    const told: unknown[] = [];
     vi.spyOn(home.placed, "moveOut").mockImplementation(async (...args) => {
-      const seq = numbered() + 1;
-      await home.placed
-        .answer(at.deviceId, "inf:work:events", {
-          task: "t-let-go",
-          events: [{ seq, at: Date.now(), event: { type: "background_work_changed" } }],
-        })
-        .then(
-          () => told.push("taken"),
-          (caught: unknown) => told.push(caught),
-        );
+      await sayWhileCrossing();
       return moveOut(...args);
     });
+  }
+  const createTaskWorktree = WorkspaceService.prototype.createTaskWorktree;
+  if (step === "unpack here" || step === "after a move that did not finish")
+    vi.spyOn(WorkspaceService.prototype, "createTaskWorktree").mockImplementation(async function (
+      this: WorkspaceService,
+      ...args
+    ) {
+      if (step === "after a move that did not finish") throw new Error("this disk is full");
+      await sayWhileCrossing();
+      return createTaskWorktree.apply(this, args);
+    });
+  const afterCommit = numbered() + 1;
+  expect(
+    await home.supervisor.moves.requestComputerMove("t-let-go", RUNS_ON_THIS_MAC, "captain"),
+  ).toMatchObject({ ok: true });
+  await expect
+    .poll(() => home.tasks.get("t-let-go")?.shape?.computer_move, { timeout: 15_000 })
+    .toBeUndefined();
+  return { at, home, tip, said, say, atCrossing, afterCommit };
+}
 
-    expect(
-      await home.supervisor.moves.requestComputerMove("t-let-go", RUNS_ON_THIS_MAC, "captain"),
-    ).toMatchObject({ ok: true });
-    await expect
-      .poll(() => home.tasks.get("t-let-go")?.shape?.computer_move, { timeout: 15_000 })
-      .toBeUndefined();
+describe("a task moving off a computer that runs work", () => {
+  // The workspace spy is on the class every world here shares.
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
 
-    expect(told).toHaveLength(1);
+  it.each<Step>(["let-go", "pack", "unpack here"])(
+    "moves home with its work when that computer says its client ended at the move's %s",
+    async (step) => {
+      const { home, tip, said, atCrossing } = await movingHome(step);
+
+      // The step exists on this build only when this Mac asks that computer to let go first.
+      if (step === "let-go" && !home.placed.letGoThere) return;
+      expect(atCrossing).toEqual([true]);
+      expect(said).toEqual([expect.stringContaining("is moving off that computer")]);
+      expect(home.tasks.get("t-let-go")?.deviceId ?? null).toBeNull();
+      const here = home.tasks.get("t-let-go")?.worktreeDir ?? "";
+      expect(await git(here, ["rev-parse", "HEAD"])).toBe(tip);
+      const lines = home.tasks.timeline("t-let-go").map((event) => event.text);
+      expect(lines).toContain(
+        "the captain moved it from Mac mini to this computer; it keeps its key, branch, working copy and files",
+      );
+      expect(lines.filter((text) => text.includes("did not finish"))).toEqual([]);
+    },
+  );
+
+  it("refuses what that computer says after the move committed", async () => {
+    const { home, said, say, afterCommit } = await movingHome("after the commit");
+
     expect(home.tasks.get("t-let-go")?.deviceId ?? null).toBeNull();
-    const here = home.tasks.get("t-let-go")?.worktreeDir ?? "";
-    expect(await git(here, ["rev-parse", "HEAD"])).toBe(tip);
+    await say(afterCommit);
+    expect(said).toHaveLength(1);
+    expect(said[0]).not.toBe("taken");
+    expect(home.tasks.get("t-let-go")?.deviceId ?? null).toBeNull();
+  });
+
+  it("takes what that computer says again after a move that did not finish", async () => {
+    const { at, home, said, say } = await movingHome("after a move that did not finish");
+
+    expect(home.tasks.get("t-let-go")?.deviceId).toBe(at.deviceId);
     const lines = home.tasks.timeline("t-let-go").map((event) => event.text);
-    expect(lines).toContain(
-      "the captain moved it from Mac mini to this computer; it keeps its key, branch, working copy and files",
-    );
-    expect(lines.filter((text) => text.includes("did not finish"))).toEqual([]);
+    expect(lines.some((text) => text.includes("did not finish: this disk is full"))).toBe(true);
+    await say();
+    expect(said).toEqual(["taken"]);
+    expect(home.tasks.get("t-let-go")?.deviceId).toBe(at.deviceId);
   });
 });
