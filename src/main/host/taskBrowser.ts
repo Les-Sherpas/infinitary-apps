@@ -283,6 +283,34 @@ const PAGE_PREFERENCES = {
 } as const;
 
 /**
+ * Leave a page's alert and confirm to its protocol alone (docs/task-browser.md,
+ * "The page itself"). Electron answers each with a message box of its own,
+ * attached to the page's window: a Mac shows the hidden window to hold it,
+ * every system disables the window under it, and the box stays after the
+ * protocol's answer reached the page. Electron's handler listens on a private
+ * event, so the dialog journey, which checks that the page's window stays
+ * hidden, is what tells an Electron that renamed it.
+ *
+ * Chromium tells the protocol of a dialog before Electron, in the same call,
+ * so a dialog the protocol did not hear by then, such as one a second page
+ * raises before its protocol is enabled, would wait for nobody: it is
+ * answered Cancel at once. Returns what the protocol calls on hearing one.
+ */
+function leaveDialogsToProtocol(contents: WebContents): () => void {
+  let heard = false;
+  // Electron's typing lists only its public events.
+  const emitter = contents as unknown as NodeJS.EventEmitter;
+  emitter.removeAllListeners("-run-dialog");
+  emitter.on("-run-dialog", (_info: unknown, answer: (accept: boolean, text: string) => void) => {
+    if (!heard) answer(false, "");
+    heard = false;
+  });
+  return () => {
+    heard = true;
+  };
+}
+
+/**
  * Each page in the built-in engine's kept profile (`KEPT_PARTITION`), by its
  * contents' id: the browser it belongs to. Every browser opened in the
  * profile shares it; its hooks are set once and ask, for each request, the
@@ -668,6 +696,7 @@ async function drivePage(
     );
   });
 
+  const dialogHeard = leaveDialogsToProtocol(contents);
   const protocol = contents.debugger;
   protocol.attach("1.3");
   const shared: ProtocolPage = {
@@ -693,6 +722,8 @@ async function drivePage(
       void state.frames.onEvent(method, params, sessionId || undefined).catch(() => undefined);
       return;
     }
+    // A page leaving goes to Electron's own beforeunload handler instead.
+    if (method === "Page.javascriptDialogOpening" && params.type !== "beforeunload") dialogHeard();
     protocolMessage(shared, state, method, params, sessionId || undefined);
   });
   await prepareProtocolPage(shared, state);
