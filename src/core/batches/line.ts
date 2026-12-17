@@ -131,6 +131,18 @@ export type Standing =
   | { state: "refused"; reason: string; number?: number; url?: string | null };
 
 /**
+ * The receipt a merged batch left for a task's change at `head`, kept while the task is open
+ * (`pruned`): what that change's own merge reads first, and answers merged from (`standing`).
+ */
+export function receiptAt(
+  record: BatchRecord,
+  taskId: string,
+  head: string,
+): BatchReceipt | undefined {
+  return record.receipts.find((entry) => entry.taskId === taskId && entry.head === head);
+}
+
+/**
  * A change's place at `head`; undefined when the record holds none for that version.
  * `closed` says whether a task closed, merged or not; absent, none has.
  */
@@ -140,7 +152,7 @@ export function standing(
   head: string,
   closed: (taskId: string) => boolean = () => false,
 ): Standing | undefined {
-  const receipt = record.receipts.find((entry) => entry.taskId === taskId && entry.head === head);
+  const receipt = receiptAt(record, taskId, head);
   if (receipt) return { state: "merged", receipt };
   const request = {
     ...(record.open?.number !== undefined ? { number: record.open.number } : {}),
