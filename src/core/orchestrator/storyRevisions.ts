@@ -77,3 +77,25 @@ export function shownRevision(
     ? newest.revision
     : undefined;
 }
+
+/**
+ * The revisions a story ledger keeps when it is saved (docs/forge.md, "Saved
+ * change stories"): the newest, the last complete one and `clicked`, the one a
+ * merge approval's card showed, whose after-merge steps its merge files. Where
+ * the story has a publication, the last complete revision is the one published,
+ * or the opening one while its outcome is unknown, even beside an older
+ * confirmation on the pushed branch from before its pull request opened
+ * (INF-14959): `republishLocked` resumes from it. Otherwise it is the one
+ * confirmed on the pushed branch or kept locally.
+ */
+export function keptRevisions(
+  record: ChangePresentationRecord,
+  clicked: number | undefined,
+): ChangePresentation[] {
+  const newest = record.revisions.at(-1)?.revision;
+  const complete = (record.published ?? record.publication ?? record.completion)?.revision;
+  return record.revisions.filter(
+    (story) =>
+      story.revision === newest || story.revision === clicked || story.revision === complete,
+  );
+}

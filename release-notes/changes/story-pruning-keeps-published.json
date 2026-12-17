@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "story-pruning-keeps-published",
+      "kind": "fix",
+      "area": "projects",
+      "title": "A pull request's description catches up after an update stops partway",
+      "body": "When a change first waited for a batch and then got a pull request of its own, an update to that pull request's description that stopped partway could not be finished. Its merge card or your merge then waited until a crewmate published the story again. The update now finishes on the next try.",
+      "noPicture": "This changes which saved story the app keeps, not how any view looks.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

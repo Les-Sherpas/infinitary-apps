@@ -67,7 +67,7 @@ import { nativeAssets, receiptMatches, StoryAttachments } from "./storyAttachmen
 import { hostWords } from "./storyHostWords";
 import { offerStory, type StoryOffer } from "./storyOffer";
 import { checkRetained, hash, readAsset } from "./storyRetainedMedia";
-import { sameStoryWords, shownRevision } from "./storyRevisions";
+import { keptRevisions, sameStoryWords, shownRevision } from "./storyRevisions";
 import { filledSections, type RankedCardSection, unansweredAsk } from "./storySections";
 import { batchSquash, observedSquashSource, publishedSquash, squashReading } from "./storySquash";
 import { StoryValidation, withKeptEvidence } from "./storyValidation";
@@ -1318,11 +1318,6 @@ export class ChangePresentations {
     );
   }
 
-  /**
-   * Keep the latest draft, the last complete publication and the revision a
-   * merge approval's card showed (`clickedShownRevision`), whose after-merge
-   * steps its merge files, never an unbounded revision history.
-   */
   private async save(
     taskId: string,
     branch: string | undefined,
@@ -1336,19 +1331,7 @@ export class ChangePresentations {
       taskId,
       (record) => {
         const next = update(record);
-        const newest = next.revisions.at(-1)?.revision;
-        return {
-          ...next,
-          revisions: next.revisions.filter(
-            (story) =>
-              story.revision === newest ||
-              story.revision === clicked ||
-              story.revision ===
-                (next.completion?.revision ??
-                  next.published?.revision ??
-                  next.publication?.revision),
-          ),
-        };
+        return { ...next, revisions: keptRevisions(next, clicked) };
       },
       branch,
       at,
