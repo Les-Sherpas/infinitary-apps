@@ -5,6 +5,7 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertTextEquals
+import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
@@ -117,7 +118,8 @@ class PhoneHomeUpdateScreensTest : PhoneScreenFixture() {
         compose.onNodeWithText(RUNNING_TASKS[0]).assertExists()
         picture("home-update-saving-row-open")
         val list = compose.onNodeWithTag("home-update-stops-list").fetchSemanticsNode().boundsInRoot
-        val later = compose.onNodeWithTag("home-update-later").fetchSemanticsNode().boundsInRoot
+        // The line under the message box keeps its own Update later while the computer saves.
+        val later = compose.onNode(hasTestTag("home-update-later") and hasAnyAncestor(hasTestTag("settings-sheet"))).fetchSemanticsNode().boundsInRoot
         assertTrue("Update later sits under the open list", later.top >= list.bottom)
     }
 
