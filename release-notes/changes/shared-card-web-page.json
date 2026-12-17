@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "shared-card-web-page",
+      "reason": "The web page a shared card's link opens is built and checked here, and each release carries its bundle, but nobody can make a link until the app gains Share and sharing opens; the note comes with those changes."
+    }
+  ]
+}

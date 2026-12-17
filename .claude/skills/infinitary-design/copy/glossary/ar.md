@@ -111,6 +111,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | Got it (a note's button) | «فهمت» | |
 | graph | المخطط | |
 | Group Policy (Windows) | نهج المجموعة | Windows' own Arabic word; an organization's own policy stays سياسة. |
+| guest (an anonymous viewer of a shared card) | زائر | "الزائر 3"; masculine where grammar forces it. |
 | harness (the program the crew runs in, which enforces its rules) | بيئة التشغيل | "Infinitary بيئة تشغيل قائمة بذاتها". |
 | header (a request header) | ترويسة | Plural "ترويسات"; in the custom API form, the usage reporting form, Settings → General's organization rows for the crew's browser and the administrator guide. |
 | heartbeat (the metric a computer sends its collector) | نبضة | "نبضة دورية" where it first appears; plural "نبضات". |
@@ -136,6 +137,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | land, ship (never said) | دمج | |
 | Leave (a device) | مغادرة | "غادر {name}." in the feed. |
 | level (premium / high / medium / low) | مستوى | Plural "مستويات"; "model slots" is "مستويات النماذج", never a word for slot. |
+| link (a shared card's web link) | رابط | |
 | live validation | التحقق المباشر | Trying the change for real; kept apart from the checks. |
 | live voice / live voice model | الصوت المباشر / نموذج صوت مباشر | Settings → Intelligence's section for speech-to-speech models such as Grok Voice and Gemini Live. |
 | log (a check's kept output) | سجل التشغيل | Never "سجل" alone, which reads as the task's record ("سجل المهمة"). |
@@ -208,6 +210,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | repo (never said) | مشروع | The app's noun for what work belongs to stays مشروع. |
 | report | تقرير | |
 | report (flag a model's words, the phone's Report) | إبلاغ، بلاغ | "الإبلاغ عن هذه البطاقة", "إرسال البلاغ". Not a crewmate's report (تقرير). |
+| report (of a shared page, to Infinitary) | إبلاغ، بلاغ | The button "الإبلاغ عن هذه الصفحة"; the report sent is "بلاغ", kept apart from a crewmate's تقرير. |
 | repository (one of a project's) | مستودع | Plural مستودعات; "إضافة مستودع", "{count} مستودعات". Names one of a project's repositories, or the thing on GitHub. |
 | reset (Infinitary on this computer) | إعادة تعيين | Settings → General's row that deletes everything the app keeps on this computer; stronger than محو, which clears tasks only. |
 | review | المراجعة | |
@@ -262,6 +265,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | Use this client for an AI-powered agent (Google Cloud's checkbox) | «Use this client for an AI-powered agent» | Google's console shows its own translation, which the app cannot check, so the label stays English in quotes. |
 | user (another user account on this computer) | مستخدم | "as {user}" is "باسم {user}", as in "التشغيل باسم مستخدم آخر". |
 | version | نسخة | Said in place of SHA or head. |
+| vote (on a shared card's options) | صوت، التصويت | A vote is "صوت" (plural أصوات); voting is "التصويت". |
 | waiting on others (sub-line under Working) | بانتظار الآخرين | |
 | Waiting on you (board lane) | بانتظارك | |
 | web search (Settings > Intelligence list) | البحث على الويب | Exa Free keeps its own name. |

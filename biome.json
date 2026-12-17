@@ -16,7 +16,8 @@
       "!.claude",
       "!.lavish",
       "!src/core/runbooks/parts/map.js",
-      "!src/core/runbooks/parts/map.*.js"
+      "!src/core/runbooks/parts/map.*.js",
+      "!tests/share-page/cards"
     ]
   },
   "formatter": {

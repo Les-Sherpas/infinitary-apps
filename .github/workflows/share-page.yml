@@ -1,0 +1,82 @@
+name: share-page
+
+# The page a shared card's link opens (docs/card-links.md, "Testing the
+# page"): each pushed task branch and pull request that touches the page, its
+# sealing, its frame or its vote script builds the page for local addresses
+# and runs its browser tests in Chromium, Firefox and WebKit at a phone's and
+# a desktop's width, against a stand-in of the share service. Firefox starts
+# only on Linux, so this is where its containment measurement runs. It holds
+# no secret and publishes nothing.
+on:
+  push:
+    branches:
+      - "inf/**"
+      - "fm/task-*"
+    paths:
+      - "src/share-page/**"
+      - "src/shared/share/**"
+      - "src/shared/plugins/**"
+      - "src/shared/i18n/**"
+      - "src/shared/linkify.ts"
+      - "src/renderer/src/design/tokens/**"
+      - "src/renderer/src/design/assets/fonts/**"
+      - "tests/share-page/**"
+      - "scripts/build-share-page.ts"
+      - "playwright.share-page.config.ts"
+      - ".github/workflows/share-page.yml"
+  pull_request:
+    paths:
+      - "src/share-page/**"
+      - "src/shared/share/**"
+      - "src/shared/plugins/**"
+      - "src/shared/i18n/**"
+      - "src/shared/linkify.ts"
+      - "src/renderer/src/design/tokens/**"
+      - "src/renderer/src/design/assets/fonts/**"
+      - "tests/share-page/**"
+      - "scripts/build-share-page.ts"
+      - "playwright.share-page.config.ts"
+      - ".github/workflows/share-page.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: share-page-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Its name leads with what started it (scripts/ci-job-names.mjs).
+  browsers:
+    name: ${{ github.event_name == 'pull_request' && 'Pull request · Shared card page in three browsers (Linux)' || 'Branch push · Shared card page in three browsers (Linux)' }}
+    # Installing the browsers' system libraries needs sudo, which GitHub's
+    # hosted machines give and the project's own Linux machines do not.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/pnpm
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+          cache: pnpm
+      - uses: ./.github/actions/node-headers
+      - uses: ./.github/actions/electron-download
+      - run: pnpm install --frozen-lockfile
+        # Scope Node headers to this install, never to Electron rebuilds.
+        env:
+          NPM_PACKAGE_CONFIG_NODE_GYP_NODEDIR: ${{ env.INFINITARY_NODE_HEADERS }}
+      - name: Install the three browsers
+        run: pnpm exec playwright install --with-deps chromium firefox webkit
+      - name: Shared card page tests
+        run: pnpm exec playwright test --config playwright.share-page.config.ts
+      - if: ${{ failure() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: share-page-results
+          path: |
+            out/share-page-results/
+            out/share-page-report/
+          retention-days: 7

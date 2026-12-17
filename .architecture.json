@@ -13,6 +13,10 @@
     {
       "name": "Bundled files",
       "why": "Ships with the app for the crew and a crewmate's shell to read or run"
+    },
+    {
+      "name": "Web",
+      "why": "Runs in the browser of anyone with a shared card's link"
     }
   ],
   "parts": [
@@ -57,6 +61,12 @@
       "path": "tailscale-helper",
       "about": "Small Go tsnet program that joins Tailscale as this computer's own device and forwards raw streams",
       "group": "Desktop app"
+    },
+    {
+      "name": "share page",
+      "path": "src/share-page",
+      "about": "The page a shared card's link opens: unseals the card, frames it, and carries votes and notes",
+      "group": "Web"
     },
     {
       "name": "ios",
@@ -151,6 +161,10 @@
     {
       "name": "search services you add",
       "about": "Brave Search and Exa, reached with the person's own API key once they add them to Web search"
+    },
+    {
+      "name": "share service",
+      "about": "The service that keeps sealed shared cards and relays their votes and notes"
     }
   ],
   "links": [
@@ -383,6 +397,16 @@
       "from": "runbooks",
       "to": "renderer",
       "why": "the batches panel draws with the design library"
+    },
+    {
+      "from": "share page",
+      "to": "shared",
+      "why": "seals and unseals, builds the card's frame, words"
+    },
+    {
+      "from": "share page",
+      "to": "share service",
+      "why": "reads the sealed card, live votes and notes, reports"
     }
   ]
 }
