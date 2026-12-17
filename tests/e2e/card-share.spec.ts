@@ -338,16 +338,11 @@ test("Share is hidden while the service is closed and under the administrator's 
       await expect(page.getByRole("menuitem", { name: m.cardShareClosed() })).toBeDisabled();
       await expect(page.getByRole("menuitem", { name: m.cardShareOpen() })).toHaveCount(0);
       await page.keyboard.press("Escape");
-      // The Share command asks the same and opens nothing. The window's requests are answered in order, so once a
-      // later read of the card's state answers, the command's own answer has arrived and been acted on.
+      // The Share command asks the same, opens no panel and says why by opening the menu with its closed row.
       await runFromSearch(first.app, page, "cards.share");
-      expect(await page.evaluate(() => window.infinitary.cardLinks.card("card-tax"))).toMatchObject(
-        {
-          shareable: false,
-          closed: true,
-        },
-      );
+      await expect(page.getByRole("menuitem", { name: m.cardShareClosed() })).toBeDisabled();
       await expect(panel(page)).toHaveCount(0);
+      await page.keyboard.press("Escape");
     });
   } finally {
     await first.close();

@@ -90,6 +90,27 @@ function cleanDataAddress(value: string): string {
   return clean && contentType ? dataAddress(contentType, clean) : "";
 }
 
+/**
+ * A picture carried as a `data:` address inside a longer text - a style's `url()`, in a style attribute or style text.
+ * Its base64 is never text to search or hide: the private-detail patterns find paths inside it and would break it.
+ */
+const DATA_PICTURE = /data:image\/[a-z0-9.+-]+(?:;[^,;"')\s]*)*;base64,[A-Za-z0-9+/=]*/gi;
+
+/** The text with `other` applied around each `data:` picture in it and `picture` to each one. */
+function aroundDataPictures(
+  text: string,
+  other: (text: string) => string,
+  picture: (address: string) => string,
+): string {
+  let out = "";
+  let last = 0;
+  for (const match of text.matchAll(DATA_PICTURE)) {
+    out += other(text.slice(last, match.index)) + picture(match[0]);
+    last = match.index + match[0].length;
+  }
+  return out + other(text.slice(last));
+}
+
 /** How the panel names a picture the markup carries inline, the same in every preview of it. */
 function inlinePictureName(address: string): string {
   return `inline-${createHash("sha256").update(address).digest("hex").slice(0, 16)}`;
@@ -117,14 +138,19 @@ export type CopyOptions = {
   readFile: CardFileReader;
 };
 
-/** Every text a detail may hide in: the title, the buttons, each text and each attribute but a `data:` address. */
+/** Every text a detail may hide in: the title, the buttons, each text and each attribute, but no `data:` picture. */
 function textsOf(card: Card, nodes: readonly Node[]): string[] {
   const texts = [card.title, ...card.actions.map((action) => action.label)];
   const walk = (list: readonly Node[]) => {
     for (const node of list) {
-      if (node.type === ElementType.Text && node.data) texts.push(node.data);
+      if (node.type === ElementType.Text && node.data) {
+        const raw =
+          node.parent?.type === ElementType.Script || node.parent?.type === ElementType.Style;
+        texts.push(raw ? node.data.replace(DATA_PICTURE, " ") : node.data);
+      }
       for (const value of Object.values(node.attribs ?? {}))
-        if (!value.startsWith("data:") && !value.startsWith(FRAME_PREFIX)) texts.push(value);
+        if (!value.startsWith("data:") && !value.startsWith(FRAME_PREFIX))
+          texts.push(value.replace(DATA_PICTURE, " "));
       walk(node.children ?? []);
     }
   };
@@ -163,6 +189,19 @@ export function cardCopy(options: CopyOptions): CopyFacts {
     preview.push(edit);
   };
 
+  const listed = new Set<string>();
+  /** A `data:` picture inside a style, listed once under Pictures and cleaned, or emptied when left out. */
+  const dataPicture = (address: string): string => {
+    const file = inlinePictureName(address);
+    const out = leftOut.has(file);
+    if (!listed.has(file)) {
+      listed.add(file);
+      pictures.push({ file, alt: "", leftOut: out });
+    }
+    return out ? "" : cleanDataAddress(address);
+  };
+  const hideText = (text: string) => aroundDataPictures(text, hide, dataPicture);
+
   const pictureAddress = (file: string): string | undefined => {
     const parsed = parseCardPictureFileName(file);
     if (!parsed) return undefined;
@@ -190,7 +229,7 @@ export function cardCopy(options: CopyOptions): CopyFacts {
         const inRawText =
           node.parent?.type === ElementType.Script || node.parent?.type === ElementType.Style;
         if (inRawText) {
-          const hidden = hide(raw);
+          const hidden = hideText(raw);
           const forShare = typefaces(hidden).replace(FRAME_ADDRESS, "");
           if (forShare !== raw) shared.push({ start, end, text: forShare });
           if (hidden !== raw) preview.push({ start, end, text: hidden });
@@ -220,16 +259,16 @@ export function cardCopy(options: CopyOptions): CopyFacts {
           shared.push({
             start,
             end: tagEnd,
-            text: openingTag(html, start, tagEnd, node, hide, inlined) ?? raw,
+            text: openingTag(html, start, tagEnd, node, hideText, inlined) ?? raw,
           });
           preview.push({
             start,
             end: tagEnd,
-            text: openingTag(html, start, tagEnd, node, hide, inline ? inlined : src) ?? raw,
+            text: openingTag(html, start, tagEnd, node, hideText, inline ? inlined : src) ?? raw,
           });
         } else {
           const tagEnd = openingTagEnd(html, start);
-          const rebuilt = openingTag(html, start, tagEnd, node, hide);
+          const rebuilt = openingTag(html, start, tagEnd, node, hideText);
           if (rebuilt !== undefined) both({ start, end: tagEnd, text: rebuilt });
         }
       }

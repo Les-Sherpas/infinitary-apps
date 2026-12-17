@@ -8,18 +8,22 @@ import { useSharePanel } from "./sharePanelStore";
 export const SHOWN_CARD_SHARE = '[data-stage-entry="shown"] [data-card-share]';
 
 /**
- * Opens the Share panel for the card the shown card's menu names, once the first mate's computer says the card offers
- * Share now; the `cards.share` command's run, so it opens nothing while the service is closed.
+ * The `cards.share` command's run: opens the Share panel for the card the shown card's menu names once the first mate's
+ * computer says the card offers Share now, and otherwise opens that menu, whose disabled row says why - the service is
+ * closed, or the card offers no Share - since only this read knows it and command search cannot wait for it.
  */
 export function shareShownCard(): void {
-  const cardId = document.querySelector<HTMLElement>(SHOWN_CARD_SHARE)?.dataset.cardShare;
-  if (!cardId) return;
-  void window.infinitary.cardLinks.card(cardId).then(
-    (state) => {
-      if (state.shareable) useSharePanel.getState().open(cardId);
-    },
-    () => {},
-  );
+  const menu = document.querySelector<HTMLElement>(SHOWN_CARD_SHARE);
+  const cardId = menu?.dataset.cardShare;
+  if (!menu || !cardId) return;
+  const why = () => {
+    const trigger = menu.querySelector<HTMLElement>('[aria-haspopup="menu"]');
+    if (trigger && trigger.getAttribute("aria-expanded") !== "true") trigger.click();
+  };
+  void window.infinitary.cardLinks.card(cardId).then((state) => {
+    if (state.shareable) useSharePanel.getState().open(cardId);
+    else why();
+  }, why);
 }
 
 /**

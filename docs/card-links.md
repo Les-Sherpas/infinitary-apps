@@ -95,7 +95,7 @@ A live connection the service closes for a limit says which limit, and Reconnect
 
 ## Sharing from the app
 
-Share sits in a card's ⋯ menu, beside find and maximize in its corner, on open and past cards alike, and the `cards.share` command, chosen by name, does the same for the shown card; it opens nothing while the share service takes no links.
+Share sits in a card's ⋯ menu, beside find and maximize in its corner, on open and past cards alike, and the `cards.share` command, chosen by name, does the same for the shown card; when the share service takes no links, or the card offers no Share, it opens the card's menu instead, whose disabled row says why.
 Either opens the Share panel; only the panel's Create link, and Update link on a card already shared, send any part of a card.
 The first mate's computer builds and seals the copy and talks to the share service (`CardLinks`, `src/core/cardLinks/cardLinks.ts`), whichever window asked; a window on another computer sends only the card's id, the author's choices and the card stylesheet it draws with.
 Sends go one at a time, so two windows pressing at once make one link.
@@ -130,7 +130,7 @@ After Create link the panel offers Copy link, End link, Show what I decide, and 
 `cardCopy` (`src/core/cardLinks/cardCopy.ts`) walks the body's markup as the card frame draws it (`cardBodyMarkup` of the worded body) and changes only what must not leave:
 
 - Comments are dropped; every text, attribute and the title has private details and hidden words replaced.
-- A picture the card keeps, or one its markup already carries as a `data:` address, is carried inside the copy as a `data:` address without its hidden metadata (`withoutMetadata`, `src/core/cardLinks/pictureMetadata.ts`), or removed when left out.
+- A picture the card keeps, or one its markup already carries as a `data:` address - an image's address or a style's `url()` - is listed under Pictures and carried inside the copy as a `data:` address without its hidden metadata (`withoutMetadata`, `src/core/cardLinks/pictureMetadata.ts`), or removed when left out; its bytes are never searched for private details or hidden words.
   Its parts are copied, never decoded: EXIF, XMP, text chunks, comments and anything after the picture's own end, such as a phone's second image or motion-photo video, go; colour profiles stay, and of the EXIF only the orientation, written fresh, so a phone photo stands as it does in the app.
   A picture in a format the app cannot clean is removed.
 - Every other address at the app's own scheme - a recording, a sound, a data file, a log - is emptied, whole or inside a style; the page serves the design system's typefaces from its own `fonts` path.

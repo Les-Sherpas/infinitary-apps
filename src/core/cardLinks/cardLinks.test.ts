@@ -336,4 +336,47 @@ describe("cards shared as links", () => {
     expect(updated.ok).toBe(true);
     expect(String((await served(link.url)).card?.html ?? "")).not.toContain("<img");
   });
+
+  it("carries a picture a style holds as a data: address whole and without its metadata, listed once to leave out", async () => {
+    const photo = `data:image/jpeg;base64,${PHONE_PHOTO.toString("base64")}`;
+    const base = card("card-banner", "The banner photo is cropped");
+    const cards = new Map([
+      [
+        "card-banner",
+        {
+          ...base,
+          body: `<style>.banner { background-image: url("${photo}"); height: 80px; }</style>
+<div class="banner"></div><div style="background: url(${photo}) center / cover">The same photo, cropped</div>`,
+        },
+      ],
+    ]);
+    const { links: shared } = links(cards);
+    const preview = shared.preview("card-banner", CHOICES, LOOK);
+    if (!preview.ok) throw new Error(`preview refused: ${preview.refusal}`);
+    expect(preview.preview.details.filter((detail) => detail.kind === "path")).toEqual([]);
+    expect(preview.preview.pictures).toEqual([
+      { file: expect.stringMatching(/^inline-/), alt: "", leftOut: false },
+    ]);
+
+    const link = await created(shared, "card-banner");
+    const html = String((await served(link.url)).card?.html ?? "");
+    const carried = [...html.matchAll(/url\("?data:image\/jpeg;base64,([A-Za-z0-9+/=]+)"?\)/g)].map(
+      (match) => Buffer.from(match[1] ?? "", "base64"),
+    );
+    expect(carried).toHaveLength(2);
+    for (const bytes of carried) {
+      expect(bytes.subarray(0, 2).toString("hex")).toBe("ffd8");
+      expect(bytes.subarray(-2).toString("hex")).toBe("ffd9");
+      expect(bytes.includes(CAMERA)).toBe(false);
+    }
+
+    const leaveOut = { ...CHOICES, leaveOut: [preview.preview.pictures[0]?.file ?? ""] };
+    const updated = await shared.update(
+      link.id,
+      leaveOut,
+      seenLook(shared, "card-banner", leaveOut),
+    );
+    expect(updated.ok).toBe(true);
+    expect(String((await served(link.url)).card?.html ?? "")).not.toContain("data:image");
+  });
 });
