@@ -30,6 +30,13 @@ export type AccountSwitchDeps = {
   >;
   /** Tasks moving now (`TaskMoves.isMoving`), shared with every other move. */
   moving: Set<string>;
+  /**
+   * Whether the task's work is crossing to another computer now
+   * (`TaskMoves.isCrossing`). The move has let go of the conversation there,
+   * and opening it again on the new account would hold it on the computer the
+   * move leaves, so the move could not finish.
+   */
+  crossing(taskId: string): boolean;
   effortFor(
     record: TaskRecord,
     model: { provider: string; id: string },
@@ -82,7 +89,8 @@ export async function switchTaskAccount(
     return { ok: false, said: said("crewmateSwitchNotForProject", { task }) };
   const routed = options.router?.servedChoice(taskId);
   if (!routed) return { ok: false, said: said("crewmateSwitchNoModel", { task }) };
-  if (moving.has(taskId)) return { ok: false, said: said("crewmateSwitchMoving", { task }) };
+  if (moving.has(taskId) || deps.crossing(taskId))
+    return { ok: false, said: said("crewmateSwitchMoving", { task }) };
   const runtime = host.runtime(taskId);
   if (runtime?.turn.busy) {
     if (ranOut?.queueIfBusy) {

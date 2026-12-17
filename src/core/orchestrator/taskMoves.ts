@@ -823,7 +823,17 @@ export class TaskMoves {
     const providerName = this.providerName.bind(this);
     const servedThere = this.servedThere.bind(this);
     const moveToProvider = this.runMove.bind(this);
-    const deps = { options, host, moving, effortFor, providerName, servedThere, moveToProvider };
+    const crossing = (id: string) => this.isCrossing(id);
+    const deps = {
+      options,
+      host,
+      moving,
+      crossing,
+      effortFor,
+      providerName,
+      servedThere,
+      moveToProvider,
+    };
     return switchTaskAccount(deps, ...move);
   }
   runQueuedAccountSwitch(task: TaskRuntime, onFallback: () => void): boolean {

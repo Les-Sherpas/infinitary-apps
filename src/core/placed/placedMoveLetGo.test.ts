@@ -17,6 +17,7 @@ import {
 } from "../../../tests/helpers/placedWorld";
 import { git } from "../workspace/git";
 import { WorkspaceService } from "../workspace/workspaceService";
+import { accountKeyOn } from "./placedAccounts";
 
 // Intent: INF-13309's finding 4, the captain's pick "Start a task now to build it": "A move
 // finishes once the crewmate's conversation on the old computer is let go, instead of failing
@@ -160,6 +161,54 @@ describe("a task moving off a computer that runs work", () => {
     expect(said).toEqual(["taken"]);
     expect(home.tasks.get("t-let-go")?.deviceId).toBe(at.deviceId);
   });
+  // A move asked on a computer whose Claude account ran out failed with "still held here": once
+  // the move let the conversation go, the home's own run-out switch to another of that
+  // computer's accounts opened it there again (ClaudeRunoutMoves.sync, then switchTaskAccount).
+  it("refuses the run-out account switch while the work crosses, and moves home", async () => {
+    const project = await gitProject();
+    const accounts = ["acct_ran_out", "acct_with_room"];
+    const at = await world(() => project.forge(Buffer.from("")), {
+      runsHere: true,
+      signedInTo: accounts.map((id) => computerAccount(id, PROVIDER)),
+      served: accounts.map((accountId) => ({
+        accountId,
+        models: [{ provider: PROVIDER, id: MODEL }],
+      })),
+    });
+    const home = at.home();
+    const { repo } = await adoptHere(home.repos, project.home);
+    model([{ text: "Started on the footer." }]);
+    await at.start("t-ran-out", "Make the footer blue.", repo.id);
+    await expect.poll(() => home.tasks.get("t-ran-out")?.activity).toBe("idle");
+    const tip = await commit(at.folders("t-ran-out").work, "feat: a blue footer");
+
+    const switched: Array<{ crossing: boolean; ok: boolean }> = [];
+    const moveOut = home.placed.moveOut.bind(home.placed);
+    vi.spyOn(home.placed, "moveOut").mockImplementation(async (...args) => {
+      const crossing = home.supervisor.moves.isCrossing("t-ran-out");
+      const { ok } = await home.supervisor.moves.switchAccount(
+        "t-ran-out",
+        accountKeyOn(at.deviceId, "acct_with_room"),
+        { fromLabel: "acct_ran_out" },
+      );
+      switched.push({ crossing, ok });
+      return moveOut(...args);
+    });
+    expect(
+      await home.supervisor.moves.requestComputerMove("t-ran-out", RUNS_ON_THIS_MAC, "captain"),
+    ).toMatchObject({ ok: true });
+    await expect
+      .poll(() => home.tasks.get("t-ran-out")?.shape?.computer_move, { timeout: 15_000 })
+      .toBeUndefined();
+
+    expect(switched).toEqual([{ crossing: true, ok: false }]);
+    expect(home.tasks.get("t-ran-out")?.deviceId ?? null).toBeNull();
+    const here = home.tasks.get("t-ran-out")?.worktreeDir ?? "";
+    expect(await git(here, ["rev-parse", "HEAD"])).toBe(tip);
+    const lines = home.tasks.timeline("t-ran-out").map((event) => event.text);
+    expect(lines.filter((text) => text.includes("did not finish"))).toEqual([]);
+  });
+
   // INF-13309's care list for finding 4: "The hold may guard a real case, a turn still running
   // there. The move waits for it and never cuts it."
   it("waits for a turn still running on that computer, never cuts it, and moves once it ends", async () => {
