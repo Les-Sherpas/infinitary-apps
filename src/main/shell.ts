@@ -815,11 +815,13 @@ export class Shell {
   /**
    * The window was focused: a stale allowance reading is refreshed on the
    * Mac that holds it. That reading observes any login switched meanwhile.
+   * The personal workspace is read again for a save its folder watch missed.
    */
   windowFocused(): void {
     if (this.mode?.kind === "beside") this.mode.beside.focused();
     const core = this.core();
     core?.services.quota.onWindowFocus();
+    core?.services.personal.windowFocused();
   }
 
   /**

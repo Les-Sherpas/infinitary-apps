@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "panel-saves-missed-by-watch",
+      "kind": "fix",
+      "area": "other",
+      "title": "A panel you edit by hand now updates on its rail every time",
+      "body": "When you save a change to one of your panels' files yourself, the panel on its rail now shows the change even when macOS fails to report the save. Before, such a save could leave the old panel showing until the next save. Infinitary looks at your panels' files again for a few seconds after each save and when you switch back to its window, and stays idle otherwise.",
+      "noPicture": "No screen changes: the panel shows the saved version, as it already did when macOS reported the save.",
+      "noDocsSite": "The Panels page does not cover editing a panel's files by hand, and nothing it says changes.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
