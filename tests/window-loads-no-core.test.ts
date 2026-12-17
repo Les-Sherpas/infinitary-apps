@@ -4,25 +4,23 @@ import { build, type Rollup } from "vite";
 import { expect, test, vi } from "vitest";
 
 /**
- * A window beside a run, or viewing another computer's first mate, loads no
- * core code in its main process (INF-14715's plan, part window-no-core: the
- * window main process evaluated the whole core and never ran it, about 187 MB
- * of its 216 MB at rest). The core start alone loads that code, by dynamic
- * import (src/main/coreCode.ts). This builds the main entry with the app's
- * own bundler and reads which modules the chunks a start loads before any
- * dynamic import hold.
+ * A window beside a run, or viewing another computer's first mate, loads none
+ * of the core's start in its main process: the core's start alone loads it, by
+ * dynamic import (src/main/coreCode.ts). This builds the main entry with the
+ * app's own bundler and reads which modules the chunks a start loads before
+ * any dynamic import hold.
  */
 
 const repo = resolve(__dirname, "..");
 // The whole main graph through one Rollup build, with every package outside:
-// measured at 12.4 s on the Mac mini, budgeted at five times that.
-vi.setConfig({ testTimeout: 62_000 });
+// measured at 12.4 s on the Mac mini, budgeted at five times that, rounded up.
+vi.setConfig({ testTimeout: 65_000 });
 
 /**
  * The roots of the code only the core's start runs: its entry, the
  * composition root, the connection that serves devices, the task service and
  * the record. Each pulls in hundreds of modules, so any of them in the
- * window's static chunks means the core's code came back.
+ * window's static chunks means the core's start came back.
  */
 const CORE_ROOTS = [
   "src/core/index.ts",
@@ -72,8 +70,11 @@ async function mainChunks(): Promise<Rollup.OutputChunk[]> {
   return output.output.filter((item): item is Rollup.OutputChunk => item.type === "chunk");
 }
 
-/** Every module in the chunks a chunk loads before any dynamic import: itself and its static imports, all the way down. */
-function staticModules(chunks: Rollup.OutputChunk[], entry: Rollup.OutputChunk): Set<string> {
+/** Every module in the chunks the given chunks load before any dynamic import: themselves and their static imports, all the way down. */
+function staticModules(
+  chunks: Rollup.OutputChunk[],
+  ...entries: Rollup.OutputChunk[]
+): Set<string> {
   const byName = new Map(chunks.map((chunk) => [chunk.fileName, chunk]));
   const seen = new Set<string>();
   const modules = new Set<string>();
@@ -86,16 +87,21 @@ function staticModules(chunks: Rollup.OutputChunk[], entry: Rollup.OutputChunk):
       if (next) visit(next);
     }
   };
-  visit(entry);
+  for (const entry of entries) visit(entry);
   return modules;
 }
 
-test("the window's main process loads none of the core's code until the core starts", async () => {
+test("the window's main process loads none of the core's start until the core starts", async () => {
   const chunks = await mainChunks();
-  const app = chunks.find((chunk) => chunk.facadeModuleId === resolve(repo, "src/main/app.ts"));
+  const facade = (path: string) =>
+    chunks.find((chunk) => chunk.facadeModuleId === resolve(repo, path));
+  // A start evaluates the main entry's static chunks, then src/main/app.ts's.
+  const index = facade("src/main/index.ts");
+  const app = facade("src/main/app.ts");
+  expect(index, "src/main/index.ts is the main entry's chunk").toBeDefined();
   expect(app, "the main entry loads src/main/app.ts as a chunk of its own").toBeDefined();
-  if (!app) return;
-  const loaded = staticModules(chunks, app);
+  if (!index || !app) return;
+  const loaded = staticModules(chunks, index, app);
   expect(loaded.has("src/main/shell.ts")).toBe(true);
   expect(CORE_ROOTS.filter((root) => loaded.has(root))).toEqual([]);
 

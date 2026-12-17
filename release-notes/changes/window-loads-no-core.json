@@ -5,7 +5,7 @@
       "kind": "improvement",
       "area": "other",
       "title": "The window uses less memory",
-      "body": "When Infinitary's window opens beside your first mate running in the background, or shows another computer's first mate, its main process no longer loads the code that runs the first mate, so it uses much less memory.",
+      "body": "When Infinitary's window opens beside your first mate running in the background, or shows another computer's first mate, it no longer loads the code that runs the first mate, so it uses much less memory.",
       "noPicture": "Nothing changes on screen; Activity Monitor shows less memory for Infinitary's window.",
       "noDocsSite": "No docs site page says how much memory the app's window uses.",
       "provenance": { "origin": "change" }
