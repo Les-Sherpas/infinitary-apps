@@ -231,6 +231,7 @@ import XCTest
         let readsAfter = try await boardReads()
         XCTAssertEqual(readsAfter - readsBefore, 1, "The delta's gap read the board whole")
         XCTAssertEqual(shown.boards, 1, "The catch-up changed the shown board once, when the read answered")
+        _ = try await home("away-cleanup")
         _ = try await home("remove")
     }
 

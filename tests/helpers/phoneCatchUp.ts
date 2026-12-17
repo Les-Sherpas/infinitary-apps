@@ -58,16 +58,21 @@ export async function openCatchUpBoard(core: Core, opened: string[]) {
   const target = 4 * bytes(await core.dispatch("inf:cards:list", [])) + 64_000;
   const light = async () => bytes(await core.dispatch("inf:tasks:board", [{ closed: false }]));
   const rows = async () => (await core.dispatch("inf:tasks:board", [])).tasks.length;
+  // The pages an earlier call opened and `closeCatchUpBoard` closed stay in the record, so a later call starts past them.
+  let page = 0;
   while ((await light()) < target)
-    for (let i = 0; i < 25; i++)
+    for (let i = 0; i < 25; i++) {
+      do page += 1;
+      while (core.services.tasks.get(`phone-catch-up-board-${page}`));
       opened.push(
         seedTask(core.services.tasks, {
-          id: `phone-catch-up-board-${opened.length + 1}`,
-          title: `Log the harbour's tide marks and moorings for the season, page ${opened.length + 1}`,
+          id: `phone-catch-up-board-${page}`,
+          title: `Log the harbour's tide marks and moorings for the season, page ${page}`,
           status: "queued",
           startPolicy: "on-request",
         }).id,
       );
+    }
   return { tasks: opened.length, rows: await rows(), lightBytes: await light(), target };
 }
 
