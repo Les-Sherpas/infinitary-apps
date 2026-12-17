@@ -27534,6 +27534,9 @@
                                 },
                                 "resetsAt": {
                                   "type": "number"
+                                },
+                                "limit": {
+                                  "type": "string"
                                 }
                               },
                               "required": [
@@ -52117,6 +52120,9 @@
                   },
                   "resetsAt": {
                     "type": "number"
+                  },
+                  "limit": {
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -52346,6 +52352,9 @@
                     },
                     "resetsAt": {
                       "type": "number"
+                    },
+                    "limit": {
+                      "type": "string"
                     }
                   },
                   "required": [
@@ -52580,6 +52589,9 @@
                     },
                     "resetsAt": {
                       "type": "number"
+                    },
+                    "limit": {
+                      "type": "string"
                     }
                   },
                   "required": [
@@ -154778,6 +154790,10 @@
                                     "model": {
                                       "type": "string",
                                       "minLength": 1
+                                    },
+                                    "limit": {
+                                      "type": "string",
+                                      "minLength": 1
                                     }
                                   },
                                   "required": [
@@ -156934,6 +156950,10 @@
                                     "model": {
                                       "type": "string",
                                       "minLength": 1
+                                    },
+                                    "limit": {
+                                      "type": "string",
+                                      "minLength": 1
                                     }
                                   },
                                   "required": [
@@ -157101,6 +157121,10 @@
                                           "type": "number"
                                         },
                                         "model": {
+                                          "type": "string",
+                                          "minLength": 1
+                                        },
+                                        "limit": {
                                           "type": "string",
                                           "minLength": 1
                                         }
@@ -159436,6 +159460,9 @@
                           },
                           "resetsAt": {
                             "type": "number"
+                          },
+                          "limit": {
+                            "type": "string"
                           }
                         },
                         "required": [
@@ -161892,6 +161919,10 @@
                     "type": "number"
                   },
                   "model": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "limit": {
                     "type": "string",
                     "minLength": 1
                   }
@@ -180505,6 +180536,9 @@
                                 },
                                 "resetsAt": {
                                   "type": "number"
+                                },
+                                "limit": {
+                                  "type": "string"
                                 }
                               },
                               "required": [
@@ -183119,6 +183153,9 @@
                                 },
                                 "resetsAt": {
                                   "type": "number"
+                                },
+                                "limit": {
+                                  "type": "string"
                                 }
                               },
                               "required": [
@@ -188896,6 +188933,9 @@
                         },
                         "resetsAt": {
                           "type": "number"
+                        },
+                        "limit": {
+                          "type": "string"
                         }
                       },
                       "required": [
