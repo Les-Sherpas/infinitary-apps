@@ -47,6 +47,7 @@ import {
   writeAnthropicToolUse,
 } from "./anthropicDialect";
 import { claimedPort } from "./claimedPort";
+import { keepCrewGroupsOff } from "./crewGroupsOff";
 import { piStubRuntime } from "./piStubRuntime";
 import { type PlacedHome, startPlacedHome } from "./placedHome";
 import { stopPlacedWorld, stops } from "./placedWorldStops";
@@ -98,6 +99,7 @@ let clock: () => number = Date.now;
  */
 export function placedWorldHooks(file: { now: () => number; reset: () => void }): void {
   clock = file.now;
+  keepCrewGroupsOff();
   beforeAll(startPlacedModel);
   afterAll(stopPlacedModel);
   afterEach(async () => {
