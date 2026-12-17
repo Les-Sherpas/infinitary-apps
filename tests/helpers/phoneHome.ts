@@ -752,7 +752,7 @@ export async function startPhoneHome(
     nextBoardTask: () => ++boardTasks,
     awayCards,
     until,
-    letBoardPushesGo: () => boardHold?.pushes?.(),
+    heldBoard: () => boardHold,
   });
   const ssh = phoneSshControls(root, userData);
   // INF-14701: the STUN and TURN server the choice card's WebRTC probe names.

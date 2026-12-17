@@ -338,6 +338,10 @@ import Observation
     /// INF-14706: board deltas the board held could not take while a board read was out. The read answers with the
     /// board as the computer read it, and they fold onto it there (`resyncBoard`).
     @ObservationIgnored private var boardDeltasWaiting: [PhoneBoardDelta] = []
+    /// INF-14775: a catch-up shown while a board read is out keeps the board it showed until that read answers. A
+    /// replayed change with a gap before it, or a read still out when the connection ended, leaves the held board
+    /// short of the computer's, and showing it as well changed the board twice.
+    @ObservationIgnored private var boardAwaitsRead = false
     @ObservationIgnored private var ready = Set<String>()
     @ObservationIgnored private var discoveries: [String] = []
     @ObservationIgnored private var refused = 0
@@ -646,7 +650,7 @@ import Observation
 
     private func clearContent() {
         computers = []
-        held = nil
+        held = nil; boardAwaitsRead = false
         syncedCards = []; activity = []; syncedBoard = nil; syncedTurn = nil; notice = nil; firstmateBusy = false; firstmateObserved = false; firstmateFolding = false
         syncedThreads = [:]; pastCards = []; showCardID = nil; threadRevisions = [:]; seenCards = []
         stripPage = nil; stripReadAt = nil; stripFocus = nil; conversationReadable = true
@@ -772,7 +776,7 @@ import Observation
         switch snapshot {
         case .cards: cards = PhoneIntentFold.cards(syncedCards, ledger.intents)
         case .thread: threads = PhoneIntentFold.threads(syncedThreads, ledger.intents)
-        case .board: board = PhoneIntentFold.board(syncedBoard, ledger.intents)
+        case .board: if !boardAwaitsRead { board = PhoneIntentFold.board(syncedBoard, ledger.intents) }
         case .turn: lastTurn = PhoneIntentFold.lastTurn(syncedTurn, ledger.intents)
         case .task, .crew: break
         }
@@ -793,6 +797,7 @@ import Observation
         foldHeldBoard()
         guard let fold = held else { return }
         held = nil
+        boardAwaitsRead = pending.values.contains(PhoneRequest.board.rawValue)
         if fold.cardsChanged {
             let departed = fold.cards.filter { old in !syncedCards.contains { $0.id == old.id } }.map(\.id)
             for id in departed { Task { try? await self.readPast(id) } }
@@ -808,7 +813,7 @@ import Observation
     func refold() {
         cards = PhoneIntentFold.cards(syncedCards, ledger.intents)
         threads = PhoneIntentFold.threads(syncedThreads, ledger.intents)
-        board = PhoneIntentFold.board(syncedBoard, ledger.intents)
+        if !boardAwaitsRead { board = PhoneIntentFold.board(syncedBoard, ledger.intents) }
         lastTurn = PhoneIntentFold.lastTurn(syncedTurn, ledger.intents)
     }
 
@@ -1122,7 +1127,7 @@ import Observation
         var attempt = 0
         while alive(current) {
             failCalls()
-            pending.removeAll(); waitingSince.removeAll(); dirty.removeAll(); ready.removeAll(); boardDeltasWaiting = []
+            pending.removeAll(); waitingSince.removeAll(); dirty.removeAll(); ready.removeAll(); boardDeltasWaiting = []; boardAwaitsRead = false
             catchingUp = nil
             access = "read"; firstmateBusy = false; firstmateObserved = false; firstmateFolding = false
             // Out of reach stays while later rounds try again on their own; a reopen says it is reaching.
@@ -1403,7 +1408,7 @@ import Observation
                 held?.deltas = []; held?.boardSeq = syncedBoard!.seq; held?.work = true
                 saw(.board(syncedBoard!), replayed: true, show: false)
             } else if frame["channel"] as? String == "inf:tasks", frame["payload"] != nil {
-                syncedBoard = try decoded.board()
+                syncedBoard = try decoded.board(); boardAwaitsRead = false
                 saw(.board(syncedBoard!), replayed: replayed)
                 if !replayed { supersede(PhoneRequest.board.rawValue) }
                 workRevision += 1
@@ -1525,6 +1530,8 @@ import Observation
                 boardDeltasWaiting = []
                 // A gap the waiting deltas leave on the answer reads the board again.
                 if let next = answer.applying(run: waiting) { syncedBoard = next } else { syncedBoard = answer; dirty.insert(channel) }
+                // A gap the answer leaves keeps the catch-up's board for the read again.
+                if boardAwaitsRead { boardAwaitsRead = dirty.contains(channel) }
                 saw(.board(syncedBoard!)); workRevision += 1
             case PhoneRequest.conversationState.rawValue: firstmateBusy = try decoded.conversation().busy; firstmateObserved = true
             case PhoneRequest.computers.rawValue: computers = try decoded.computers()
@@ -1569,6 +1576,10 @@ import Observation
     private func supersede(_ channel: String) {
         if let id = pending.first(where: { $0.value == channel })?.key {
             pending.removeValue(forKey: id); waitingSince.removeValue(forKey: id)
+        }
+        // A push that supersedes the board read is the board that read would have brought.
+        if channel == PhoneRequest.board.rawValue, boardAwaitsRead {
+            boardAwaitsRead = false; board = PhoneIntentFold.board(syncedBoard, ledger.intents)
         }
         markReady(channel)
     }
