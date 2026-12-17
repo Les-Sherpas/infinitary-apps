@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "share-page-bot-check-key",
+      "reason": "Sets the shared card page's bot check site key in its build; the page is not served to anyone yet, so nothing a person sees changes, and the note for shared links comes with the change that opens sharing."
+    }
+  ]
+}

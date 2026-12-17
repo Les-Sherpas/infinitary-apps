@@ -73,6 +73,8 @@ A note's words, and every name, are drawn as text, never as markup.
 Before a browser's first vote or note, and before a report, Cloudflare Turnstile checks that a person is there (`src/share-page/turnstile.ts`); its script loads only then, so a page that is only read loads nothing from anyone else.
 Turnstile runs in a frame of its own, `check.html` at the card frame's address, never in the page: its script can read the address of the page it runs in, and the page's address carries the link's key after `#`.
 The check frame's address carries only the page's language, it hears nothing from the page, and it sends the page only the check's token or that the check failed, to the page's address alone; its policy (`_headers`) lets it load and connect only to Turnstile.
+The published page uses the Turnstile widget made for `share-frame.getinfinitary.com` alone, in managed mode; its public site key is `TURNSTILE_SITE` in `scripts/build-share-page.ts`, and its secret key is kept only by the share service and in Infinitary's Secrets as `share-turnstile-secret`, never in this repository.
+Cloudflare refuses that widget on any other address, so a build for other addresses passes its own key with `--turnstile-site`, such as Cloudflare's public test keys.
 When the check fails, cannot load or has no site key, the page says nothing was sent; a note's words stay in its box until the service takes the note.
 The service holds every limit (docs/share-service.md there): the page says what each refusal means.
 Report sends the link's key and a reason, so the person who judges it can open the page; reports from three networks pause the link.
