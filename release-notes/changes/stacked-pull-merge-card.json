@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "stacked-pull-merge-card",
+      "kind": "fix",
+      "area": "tasks",
+      "title": "Merge cards go up for a batched change later opened as its own pull request",
+      "body": "In a project that merges your approved changes together in one batch, a change readied for its batch and later opened as a pull request of its own could not put up its merge card: every try was refused, even with its story published on that pull request. The merge card now goes up once that story is published at the version checked.",
+      "noPicture": "The merge card looks as before; the fix lets it go up for such a change.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

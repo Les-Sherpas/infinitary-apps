@@ -163,6 +163,69 @@ export class BatchHostForge extends FakeForge {
   }
 }
 
+/**
+ * The same host where the change's crewmate also opened a pull request of the change's own
+ * on its pushed branch, as passing open_change a base does: `ownBranch` is the task's
+ * branch, `ownNumber` the number GitHub gave that pull request, and its base the branch
+ * the opening named, a stacked change's being the branch of the change under it.
+ */
+export class OwnPullHost extends BatchHostForge {
+  own?: { title: string; body: string; base: string; state: "open" | "closed"; merged: boolean };
+
+  constructor(
+    pushed: string | null,
+    readonly ownBranch: string,
+    readonly ownNumber: number,
+  ) {
+    super(pushed);
+  }
+
+  private ownChange(): ForgeChange {
+    const own = this.own as NonNullable<OwnPullHost["own"]>;
+    return {
+      number: this.ownNumber,
+      url: `https://github.com/acme/meter/pull/${this.ownNumber}`,
+      branch: this.ownBranch,
+      headSha: this.pushed ?? "",
+      title: own.title,
+      body: own.body,
+      base: own.base,
+    };
+  }
+  override async changeFor(branch: string) {
+    if (branch !== this.ownBranch || this.own?.state !== "open") return super.changeFor(branch);
+    this.calls.push(`changeFor ${branch}`);
+    return this.ownChange();
+  }
+  override async openChange(input: { branch: string; title: string; body: string; base?: string }) {
+    if (input.branch !== this.ownBranch) return super.openChange(input);
+    this.calls.push(`openChange ${input.branch} ${input.title}`);
+    this.own = {
+      title: input.title,
+      body: input.body,
+      base: input.base ?? "main",
+      state: "open",
+      merged: false,
+    };
+    return this.ownChange();
+  }
+  override async pull(number: number): Promise<ForgePull> {
+    if (number !== this.ownNumber || !this.own) return super.pull(number);
+    this.calls.push(`pull ${number}`);
+    return {
+      number,
+      state: this.own.state,
+      merged: this.own.merged,
+      headSha: this.pushed ?? "",
+      base: this.own.base,
+      branch: this.ownBranch,
+      headRepo: "acme/meter",
+      title: this.own.title,
+      readiness: "computing",
+    };
+  }
+}
+
 /** The combine, the push and the read of merged commits, written to the stand-in host. */
 export function standInGit(
   forge: BatchHostForge,
