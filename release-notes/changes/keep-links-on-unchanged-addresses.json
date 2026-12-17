@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "keep-links-on-unchanged-addresses",
+      "kind": "improvement",
+      "area": "devices",
+      "title": "Your other computers and phones stay connected when your first mate's computer gains or loses a network address",
+      "body": "When the computer that keeps your work gained or lost a network address, such as when a virtual machine or a VPN started, every window and phone connected to it lost its connection, and a voice call in progress ended. Now only a device that was connected through the address that went away reconnects; the rest stay connected. Resetting your first mate still disconnects every device, as before.",
+      "noPicture": "No screen changes: windows and phones stay connected when an address they do not use comes or goes.",
+      "noDocsSite": "The docs site does not describe when devices reconnect after a network change, so no page needs to change.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

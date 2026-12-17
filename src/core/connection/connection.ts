@@ -86,7 +86,7 @@ import {
   SENT_PICTURES,
 } from "./cardCompatibility";
 import { describeCatchUp, watchCatchUp } from "./catchUpLog";
-import type { Client, Run } from "./connectionState";
+import type { Client, Listening, Run } from "./connectionState";
 import type {
   ConnectionOptions,
   HomeConnection,
@@ -113,6 +113,7 @@ import {
   replayBytes,
   replayOf,
 } from "./journal";
+import { cameThrough, type Listened, listenChange } from "./listenChange";
 import { type OpenLocalDoor, openLocalDoor } from "./localDoor";
 import { FIRST_REQUEST_ID, OrderTooLongError } from "./orderFrame";
 import { answerPair } from "./pairRequest";
@@ -448,13 +449,13 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
           (client.takesWork || anyVersion) &&
           !client.closing,
       );
-  const listenList = (): { key: string; addresses: string[] } => {
+  const listenList = (): Listening => {
     const read = typeof options.address === "function" ? options.address() : options.address;
     const every = Array.isArray(read)
       ? listenOn(read)
       : listenAddresses(typeof read === "string" ? read : undefined);
     const addresses = networkOff() ? every.filter((address) => isLoopback(address)) : every;
-    return { key: addresses.join(" "), addresses };
+    return { key: addresses.join(" "), addresses, identity: "" };
   };
   // A name the welcome could not carry is no name: every device parses it.
   const homeName = (): string | undefined => {
@@ -474,7 +475,7 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
       await stop(closed ? CONNECTION_CLOSE.closing : CONNECTION_CLOSE.unpaired);
       return;
     }
-    let listed: { key: string; addresses: string[] } = { key: "", addresses: [] };
+    let listed: Listening = { key: "", addresses: [], identity: "" };
     if (paired) {
       try {
         listed = listenList();
@@ -487,12 +488,15 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
       }
     }
     // A new key to show is a new listening run too (`identityTag`).
-    if (paired) listed = { ...listed, key: `${listed.key}|${devices.identityTag?.() ?? ""}` };
+    if (paired) {
+      const identity = devices.identityTag?.() ?? "";
+      listed = { ...listed, key: `${listed.key}|${identity}`, identity };
+    }
     if (run && run.chosen !== listed.key) {
-      // A new set of addresses is a new listening run: devices come back and
-      // reload. With the local door, only the devices' listeners change.
-      if (local) await run.listen(listed);
-      else await stop(CONNECTION_CLOSE.closing);
+      // Only the devices' listeners change (`listenChange`). Without the local
+      // door, a run left listening nowhere is none.
+      await run.listen(listed);
+      if (!local && run.servers.length === 0) await stop(CONNECTION_CLOSE.closing);
     }
     if (!run) run = await start(listed);
     controlOff.cutWhatTheListRefuses(run?.clients ?? [], devices, cut, localYes);
@@ -540,7 +544,7 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
   });
   void reconcile();
 
-  async function start(listed: { key: string; addresses: string[] }): Promise<Run | null> {
+  async function start(listed: Listening): Promise<Run | null> {
     // The home's own key, read only once devices are listened for: pairing
     // writes nothing, not even that key, until the first link
     // (docs/devices.md). Without the local door it is read at once, as before.
@@ -1334,6 +1338,10 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
       judging = undefined;
     };
 
+    // The device listeners by the address each listens on, all at one port.
+    let held = new Map<string, NetServer>();
+    let heldPort = options.port ?? CONNECTION_PORT;
+    let listened: Listened | null = null;
     const started: Run = {
       servers: [],
       chosen: "",
@@ -1343,43 +1351,59 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
       detach,
       stopHeartbeat,
       listen: async (want) => {
-        const was = started.servers;
-        started.servers = [];
-        started.addresses = [];
+        const change = listenChange(listened, want);
+        const kept = new Map([...held].filter(([address]) => change.keep.includes(address)));
+        for (const [address, server] of held) if (!kept.has(address)) server.close();
+        const hadAny = held.size > 0;
+        held = kept;
+        listened = { addresses: change.keep, identity: want.identity };
+        const show = () => {
+          started.servers = [...held.values()];
+          started.addresses = [...held.keys()].map(
+            (address) => `${address.includes(":") ? `[${address}]` : address}:${heldPort}`,
+          );
+        };
+        show();
         started.chosen = want.key;
-        for (const server of was) server.close();
-        // A device listened for elsewhere comes back where it is listened for now.
-        if (was.length)
+        // A device that came in on an address still listened on stays; one
+        // listened for elsewhere comes back where it is listened for now.
+        if (hadAny)
           for (const client of clients)
-            if (!client.local) cut(client, CONNECTION_CLOSE.closing, "closing");
-        const servers: NetServer[] = [];
-        const bound: string[] = [];
-        let port = options.port ?? CONNECTION_PORT;
+            if (!client.local && !cameThrough(client.wire.localAddress, change.keep))
+              cut(client, CONNECTION_CLOSE.closing, "closing");
+        // Every listener shares one port, the one devices already dial.
+        if (held.size === 0) heldPort = options.port ?? CONNECTION_PORT;
+        const opened = new Map<string, NetServer>();
         const epoch = remoteEpoch;
         try {
           // Read again at each listen: the key `identityTag` names may have changed.
           homeIdentity = null;
-          for (const address of want.addresses) {
+          for (const address of change.open) {
             if (remoteOff() || epoch !== remoteEpoch) break;
-            const made = await bind(address, port, null, ownIdentity());
-            servers.push(made.server);
+            const made = await bind(address, heldPort, null, ownIdentity());
+            opened.set(address, made.server);
             if (remoteOff() || epoch !== remoteEpoch) {
-              for (const server of servers) server.close();
+              for (const server of opened.values()) server.close();
               started.chosen = "";
               return;
             }
-            port = made.port;
-            bound.push(`${address.includes(":") ? `[${address}]` : address}:${port}`);
+            heldPort = made.port;
           }
         } catch (error) {
-          for (const server of servers) server.close();
+          for (const server of opened.values()) server.close();
           // Tried again at the next change to what is paired.
           started.chosen = "";
           onProblem(`could not listen: ${(error as Error).message}`);
           return;
         }
-        started.servers = servers;
-        started.addresses = bound;
+        held = new Map(
+          want.addresses.flatMap((address) => {
+            const server = held.get(address) ?? opened.get(address);
+            return server ? [[address, server] as const] : [];
+          }),
+        );
+        listened = { addresses: [...held.keys()], identity: want.identity };
+        show();
       },
     };
     await started.listen(listed);
