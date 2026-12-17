@@ -10,7 +10,14 @@ import {
   SETUP_CARD_FIELDS,
   SETUP_CARD_WORDS,
 } from "@shared/projectSetup";
-import type { RepoSetupCheck, RepoSetupSpec, RepoView } from "@shared/repos";
+import {
+  BATCH_HOST_REFUSAL,
+  BATCHES_OFF_REFUSAL,
+  type RepoHost,
+  type RepoSetupCheck,
+  type RepoSetupSpec,
+  type RepoView,
+} from "@shared/repos";
 import { describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import type { CoreDispatch } from "../dispatcher";
@@ -1372,5 +1379,173 @@ describe("work-first single setup card", () => {
     expect(withoutWork.cards[0]?.title).toBe(SETUP_CARD_WORDS.title("plain-app"));
     expect(withoutWork.cards[0]?.body).not.toContain("data-setup-settings");
     expect(withoutWork.cards[0]?.actions[0]?.label).toBe(SETUP_CARD_WORDS.add);
+  });
+});
+
+/**
+ * The setup card's Where changes go row (docs/fleet.md, "Asking the first mate
+ * to add a project"): it offers the deliveries Settings would offer the
+ * project, so batched pull requests appear only where its host takes a batch
+ * pull request and a runbook offers them, which is exactly when a batched
+ * suggestion is accepted. A batched suggestion then arrives selected on the
+ * single and batch cards, and picking it again after another option saves it.
+ */
+describe("the setup card's Where changes go row", () => {
+  type RaisedCard = Omit<Card, "author" | "priority" | "status" | "createdAt">;
+  const github = { kind: "github", name: "github.com" } as const;
+
+  const proposer = (options: {
+    batchesOffered: boolean;
+    host?: RepoHost;
+    origin?: string | null;
+  }) => {
+    const cards: RaisedCard[] = [];
+    const setups = new ProjectSetups({
+      repos: {
+        check: async (spec) => {
+          const name = spec.kind === "clone" ? (spec.name ?? "meter") : "meter";
+          const origin =
+            options.origin === undefined ? `https://github.com/octo/${name}.git` : options.origin;
+          return { name, origin, host: options.host ?? (origin ? github : null), startsGit: false };
+        },
+        batchesOffered: () => options.batchesOffered,
+        list: () => [],
+      },
+      devices: () => [],
+      raiseCard: (card) => cards.push(card),
+      tell: () => undefined,
+      broadcast: () => undefined,
+      home: scratchDir("infinitary-setup-delivery-"),
+    });
+    return { setups, cards };
+  };
+
+  /** Each delivery radio named `field` in its order, with a trailing * on the checked one. */
+  const deliveryRadios = (body: string, field: string): string[] =>
+    [...body.matchAll(new RegExp(`name="${field}" value="([a-z-]+)"( checked)?`, "g"))].map(
+      (match) => `${match[1]}${match[2] ? "*" : ""}`,
+    );
+
+  it.each([
+    { work: "fix the login timeout", layout: "work-first" },
+    { work: undefined, layout: "open" },
+  ])("selects a batched suggestion on the $layout single card", async ({ work }) => {
+    const { setups, cards } = proposer({ batchesOffered: true });
+    await setups.propose({
+      kind: "clone",
+      origin: "https://github.com/octo/meter.git",
+      delivery: "queue-pr",
+      ...(work ? { work } : {}),
+    });
+    const body = cards[0]?.body ?? "";
+    expect(deliveryRadios(body, SETUP_CARD_FIELDS.delivery)).toEqual([
+      "direct-pr",
+      "queue-pr*",
+      "local-only",
+    ]);
+    expect(body).toContain("> Batched pull requests</label>");
+  });
+
+  it("selects a batched suggestion on each row of a batch card", async () => {
+    const { setups, cards } = proposer({ batchesOffered: true });
+    await setups.propose({
+      kind: "batch",
+      projects: [
+        { kind: "clone", origin: "https://github.com/octo/alpha.git", name: "alpha" },
+        {
+          kind: "clone",
+          origin: "https://github.com/octo/beta.git",
+          name: "beta",
+          delivery: "queue-pr",
+        },
+      ],
+    });
+    const body = cards[0]?.body ?? "";
+    const field = (name: string) =>
+      batchSetupField(
+        setupRowToken({ kind: "clone", origin: `https://github.com/octo/${name}.git`, name }),
+        SETUP_CARD_FIELDS.delivery,
+      );
+    expect(deliveryRadios(body, field("alpha"))).toEqual(["direct-pr*", "queue-pr", "local-only"]);
+    expect(deliveryRadios(body, field("beta"))).toEqual(["direct-pr", "queue-pr*", "local-only"]);
+  });
+
+  it.each([
+    {
+      why: "batched pull requests are off",
+      batchesOffered: false,
+      origin: undefined,
+      host: undefined,
+      offered: ["direct-pr*", "local-only"],
+      refusal: BATCHES_OFF_REFUSAL,
+    },
+    {
+      why: "its host takes no batch pull request",
+      batchesOffered: true,
+      origin: "https://git.example.com/octo/meter.git",
+      host: { kind: "git", name: "git.example.com" } as const,
+      offered: ["direct-pr*", "local-only"],
+      refusal: BATCH_HOST_REFUSAL,
+    },
+    {
+      why: "it is kept on this computer",
+      batchesOffered: true,
+      origin: null,
+      host: undefined,
+      offered: ["local-only*"],
+      refusal: "Use Local merge until it lives somewhere else.",
+    },
+  ])(
+    "leaves batched pull requests off when $why, as a batched suggestion is refused there",
+    async ({ batchesOffered, origin, host, offered, refusal }) => {
+      const { setups, cards } = proposer({ batchesOffered, origin, host });
+      await setups.propose({ kind: "init", name: "meter" });
+      expect(deliveryRadios(cards[0]?.body ?? "", SETUP_CARD_FIELDS.delivery)).toEqual(offered);
+      await expect(
+        setups.propose({ kind: "init", name: "meter", delivery: "queue-pr" }),
+      ).rejects.toThrow(refusal);
+      expect(cards).toHaveLength(1);
+    },
+  );
+
+  it("saves batched pull requests when the captain picks them on the card", async () => {
+    const { setups, cards } = proposer({ batchesOffered: true });
+    await setups.propose({ kind: "clone", origin: "https://github.com/octo/meter.git" });
+    const card = cards[0];
+    expect(deliveryRadios(card?.body ?? "", SETUP_CARD_FIELDS.delivery)).toEqual([
+      "direct-pr*",
+      "queue-pr",
+      "local-only",
+    ]);
+    const effect = card?.actions[0]?.effect;
+    if (effect?.kind !== "host") throw new Error("expected host effect");
+    const configured: Record<string, unknown>[] = [];
+    setups.bindDispatch((async (channel: string, args: unknown[]) => {
+      const repo: RepoView = {
+        id: "r-meter",
+        name: "meter",
+        path: "/tmp/meter",
+        origin: "https://github.com/octo/meter.git",
+        host: github,
+        kind: "project",
+        setupKind: "clone",
+        delivery: "direct-pr",
+        autonomy: false,
+        rigor: "standard",
+        runsOn: null,
+      };
+      if (channel === "inf:repos:setup") return { created: true, repo };
+      if (channel === "inf:repos:configure") {
+        const patch = args[1] as Record<string, unknown>;
+        configured.push(patch);
+        return { ...repo, ...patch };
+      }
+      if (channel === "inf:devices:runs-on") return repo;
+      throw new Error(`unexpected ${channel}`);
+    }) as CoreDispatch);
+    await setups.add(effect.arg, [
+      { name: SETUP_CARD_FIELDS.delivery, values: ["queue-pr"], changed: true },
+    ]);
+    expect(configured).toEqual([{ delivery: "queue-pr" }]);
   });
 });

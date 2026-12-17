@@ -288,6 +288,7 @@ export class ProjectSetups {
         offer,
         pending.map((entry) => entry.row),
         allComputers,
+        this.options.repos.batchesOffered(),
       ),
     );
     const alreadyPrefix =
@@ -386,7 +387,9 @@ export class ProjectSetups {
       ...(dropped ? { dropped: true as const } : {}),
     };
     const cardId = setupCardId(spec);
-    this.options.raiseCard(setupCard(cardId, offer, checked, computers));
+    this.options.raiseCard(
+      setupCard(cardId, offer, checked, computers, this.options.repos.batchesOffered()),
+    );
     const actionLabel = offer.work ? WORDS.start() : checked.project ? WORDS.addInto : WORDS.add;
     return {
       cardId,
@@ -874,9 +877,14 @@ function settingRows(
   offer: Pick<ProjectSetupOffer, "clone" | "proposed">,
   checked: CheckedProjectSetup,
   computers: readonly DeviceView[],
+  batchesOffered: boolean,
   fieldName: (field: SettingField) => string,
 ): string[] {
   const { proposed } = offer;
+  // The deliveries Settings would offer this project, which are exactly the
+  // suggestions `buildItemOffer` accepts, so a suggestion always arrives
+  // selected and stays pickable after the captain changes it.
+  const deliveries = deliveryChoices(checked.origin ? checked.host : undefined, batchesOffered);
   const landing = offer.clone
     ? radios(
         WORDS.landing,
@@ -906,8 +914,8 @@ function settingRows(
     radios(
       WORDS.delivery,
       fieldName(FIELDS.delivery),
-      (["direct-pr", "local-only"] as const)
-        .filter((value) => checked.origin || value === "local-only")
+      (["direct-pr", "queue-pr", "local-only"] as const)
+        .filter((value) => deliveries.includes(value))
         .map((value) => ({
           value,
           label: leading(PROJECT_DELIVERY_WORDS[value]),
@@ -975,12 +983,13 @@ export function setupCard(
   offer: ProjectSetupOffer,
   checked: CheckedProjectSetup,
   computers: readonly DeviceView[],
+  batchesOffered: boolean,
 ): Omit<Card, "author" | "priority" | "status" | "createdAt"> {
   const left = checked.leftFolder;
   const into = checked.project;
   const facts = setupFacts(offer, checked);
   const startsGit = checked.startsGit ? STARTS_GIT_NOTE : "";
-  const settings = settingRows(offer, checked, computers, (field) => field);
+  const settings = settingRows(offer, checked, computers, batchesOffered, (field) => field);
   const arg = JSON.stringify(offer);
   if (offer.work) {
     const titleSaid = workTitleSaid(offer, checked);
@@ -1072,6 +1081,7 @@ export function batchSetupCard(
   offer: ProjectSetupBatchOffer,
   rows: readonly BatchSetupRow[],
   computers: readonly DeviceView[],
+  batchesOffered: boolean,
 ): Omit<Card, "author" | "priority" | "status" | "createdAt"> {
   const titleSaid = said("projectsSetupBatchTitle", { count: rows.length });
   const addSaid = said("projectsSetupBatchAdd");
@@ -1083,7 +1093,7 @@ export function batchSetupCard(
       const source = rowSource(item, checked);
       const facts = setupFacts(item, checked);
       const startsGit = checked.startsGit ? STARTS_GIT_NOTE : "";
-      const settings = settingRows(item, checked, computers, (field) =>
+      const settings = settingRows(item, checked, computers, batchesOffered, (field) =>
         batchSetupField(item.token, field),
       );
       const suggestedValues = [

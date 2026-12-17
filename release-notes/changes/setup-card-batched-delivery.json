@@ -1,0 +1,18 @@
+{
+  "entries": [
+    {
+      "id": "setup-card-batched-delivery",
+      "kind": "fix",
+      "area": "projects",
+      "title": "Setup cards show batched pull requests when your first mate suggests them",
+      "body": "When your first mate suggests batched pull requests for a project, the setup card's Where changes go row now shows that choice picked. You can pick it again after trying another choice. Before, neither choice looked picked, though the project was still added with batched pull requests.",
+      "picture": {
+        "dark": "setup-card-batched-delivery-dark.webp",
+        "light": "setup-card-batched-delivery-light.webp",
+        "alt": "A setup card's opened settings with Batched pull requests picked under Where changes go, between Pull requests and Local merge"
+      },
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

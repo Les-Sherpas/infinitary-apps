@@ -50,11 +50,11 @@ The settings read as a project's settings in Settings → Projects read (`Projec
 In order, as the approved sketch drew them:
 1. "How it lands on this computer", only for a folder that also lives somewhere else: "Link the folder where it is" (selected) or "Clone a fresh copy into your projects folder".
 2. "Runs on", when the project has a remote: one select with "Automatic", "This computer", then "Your computers" and "As another user", as `devices/RunsOn.prompt.md` lists them.
-3. "Where changes go": "Pull requests" or "Local merge".
+3. "Where changes go": "Pull requests", "Batched pull requests" or "Local merge".
 4. "Ask before merging": "Asks first" or "Merges on its own".
 5. "Care": "Quick", "Default" or "Careful".
 
-A project kept only on this computer offers Local merge, not Pull requests.
+Where changes go offers what Settings would offer the project: a project kept only on this computer offers Local merge alone, and Batched pull requests shows only where the project's host takes a batch pull request and Batched pull requests is turned on in Runbooks, which is when the first mate may suggest it.
 Each arrives with the first mate's suggestion selected, or today's default where it suggested nothing: pull requests for a project with a remote and local merge otherwise, asks first, Default care, Automatic for a project with a remote and this computer otherwise.
 The rows are plain native radios and a select, so they work from the keyboard like any card question; the name is not edited on the card.
 
