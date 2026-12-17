@@ -83,7 +83,10 @@ function listSome(items: string[], limit = 5): string {
  * state through `CrewCore`.
  */
 export class CrewWatch {
-  /** The watchdog's registrations on the shared ticker, undone at dispose. */
+  /**
+   * The watchdog's registrations on the shared ticker and its idle-client
+   * look on the rest clock, undone at dispose.
+   */
   private watchdog: (() => void)[] | undefined;
   /** Ready sweeps running now, each until it ends (`sweepGates`). */
   private readonly sweeping = new Set<Promise<void>>();
@@ -158,7 +161,7 @@ export class CrewWatch {
       : undefined;
   }
 
-  /** The quit: the watchdog's registrations on the shared ticker are undone. */
+  /** The quit: the watchdog's registrations on the shared ticker and its idle-client look are undone. */
   stopWatchdog(): void {
     for (const unregister of this.watchdog ?? []) unregister();
     this.watchdog = undefined;
@@ -385,8 +388,9 @@ export class CrewWatch {
   }
 
   /**
-   * The shared tick (P4 + R1 + the inbox ladder) on the host's one ticker;
-   * start once from main. The order is the contract: the idle ladder's
+   * The shared tick (P4 + R1 + the inbox ladder) on the host's one ticker,
+   * and the idle-client look on `repeat` (the rest clock in the app); start
+   * once from main. The order is the contract: the idle ladder's
    * reconcile (with the job bound it reads) runs before the gate sweep.
    */
   startWatchdog(ticker: Ticker, repeat: Repeat = ownInterval): void {

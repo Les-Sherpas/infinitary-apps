@@ -90,11 +90,10 @@ function distinctFrom(token: string | undefined, from: string): boolean {
 /**
  * How long a Claude crewmate waits with nothing running before its client
  * process lets go (`letGoIdleClients`). Each waiting client holds about
- * 150 MB, so five finished crewmates held for 5 minutes added about 770 MB
- * to the app's memory under load; at one minute the next message more
- * often waits for a client start (most waits between turns are longer:
- * their median over 14 days was 5.3 minutes), and the provider's
- * hour-long cache outlasts it.
+ * 150 MB, which matters most when several finished crewmates wait at once;
+ * most waits between turns outlast a minute, so the next message usually
+ * waits for a client start, and the provider's hour-long cache outlasts
+ * the wait.
  */
 export const IDLE_CLIENT_MS = 60 * 1000;
 
