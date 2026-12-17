@@ -49,13 +49,14 @@ import {
 } from "../integrations";
 import type { JobExit } from "../jobs/jobManager";
 import {
+  crewmateBuild,
   crewmateContractStamp,
   crewmateResume,
   crewmateResumeToken,
 } from "../orchestrator/crewSession";
 import { crewmateToolsFor } from "../pi/crewmateTaskTools";
 import { sessionPolicy } from "../policy/sessionPolicy";
-import { sourceContext } from "../selfSource/resolve";
+import { sourceContext, sourceIdentity } from "../selfSource/resolve";
 import { serveAnswerFiles } from "../session/answerFiles";
 import { SESSION_COMPACTION } from "../session/compaction";
 import {
@@ -747,7 +748,10 @@ export class SessionHost {
       if (reattach) return undefined;
       throw new Error(m.commandHomeUpdate());
     }
-    const sourceFacts = sourceContext(await this.options.source?.(), spec.homeSource);
+    const localSource = await this.options.source?.();
+    const sourceFacts = sourceContext(localSource, spec.homeSource);
+    // This computer's build and the home's, which wrote the instructions (`crewmateBuild`).
+    const build = crewmateBuild(localSource && sourceIdentity(localSource), spec.homeSource);
     if (this.stopped) throw new Error("This computer is stopping.");
     held.speed = spec.speed === true;
     held.compaction = spec.compaction;
@@ -953,7 +957,7 @@ export class SessionHost {
             dir: folders.sessions,
             ...(resume ? { resume } : {}),
             // Stamped here, on the tools this computer serves.
-            stamp: crewmateContractStamp(instructions, tools),
+            stamp: crewmateContractStamp(instructions, tools, build),
           },
         },
         bounds: { request: { retries: spec.retries ?? CREWMATE_RETRIES } },

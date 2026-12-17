@@ -9418,6 +9418,10 @@
     <string name="taskRecordCrewRefusedNote">قرأ نائب القبطان تقرير هذه المهمة على أنه رفض من %1$s لحسابها. لن يبدأ أي عمل جديد للطاقم على ذلك الحساب، وسينتظر عمل الطاقم الجاري عليه، حتى تستأنفه.</string>
     <string name="taskRecordLeftBacklogHeldFirstmate">بدأ نائب القبطان هذه المهمة مجددًا من مهامك المؤجلة. توقّف التطبيق فجأة مرتين أثناء دورها، لذا يبقى الدور موقوفًا حتى يوجّهه نائب القبطان أو يعيد تشغيله أو ينقله.</string>
     <string name="taskRecordLeftBacklogHeldYou">بدأتَ هذه المهمة مجددًا من مهامك المؤجلة. توقّف التطبيق فجأة مرتين أثناء دورها، لذا يبقى الدور موقوفًا حتى يوجّهه نائب القبطان أو يعيد تشغيله أو ينقله.</string>
+    <string name="taskRecordRenewedBoth">انتقلت إلى محادثة جديدة لأن التعليمات والأدوات التي بدأت بها المحادثة السابقة تغيّرت. المحادثة السابقة محفوظة.</string>
+    <string name="taskRecordRenewedInstructions">انتقلت إلى محادثة جديدة لأن التعليمات التي بدأت بها المحادثة السابقة تغيّرت. المحادثة السابقة محفوظة.</string>
+    <string name="taskRecordRenewedTools">انتقلت إلى محادثة جديدة لأن الأدوات التي بدأت بها المحادثة السابقة تغيّرت. المحادثة السابقة محفوظة.</string>
+    <string name="taskRecordRenewedUpdate">انتقلت إلى محادثة جديدة لأن التطبيق حُدّث. المحادثة السابقة محفوظة.</string>
     <string name="taskStartWaitsTag">لا يمكن بدء %1$s بعد: تبدأ حين يحمل أحد وسوم مشروعها كل العمل المدمج الذي تنتظره.</string>
     <string name="taskStartWithFirstmate">%1$s لدى نائب القبطان الآن: يعمل عليها بأدواته، فلا يبدؤها أي فرد من الطاقم.</string>
     <string name="taskStatusComputerCatchingUp">اللحاق بما فات منذ %2$s: %1$s</string>

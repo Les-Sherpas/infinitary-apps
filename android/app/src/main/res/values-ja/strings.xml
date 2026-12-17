@@ -8118,6 +8118,10 @@
     <string name="taskRecordCrewRefusedNote">一等航海士はこのタスクの報告を %1$s によるアカウントの拒否と読み取りました。再開するまで、そのアカウントでは新しい乗組員の作業は始まらず、すでに動いている乗組員の作業も待機します。</string>
     <string name="taskRecordLeftBacklogHeldFirstmate">一等航海士がこのタスクをバックログから再開しました。このタスクのターン中にアプリが予期せず2回停止したため、一等航海士が指示を送るか、再開するか、移すまでターンは保留のままです。</string>
     <string name="taskRecordLeftBacklogHeldYou">このタスクをバックログから再開しました。このタスクのターン中にアプリが予期せず2回停止したため、一等航海士が指示を送るか、再開するか、移すまでターンは保留のままです。</string>
+    <string name="taskRecordRenewedBoth">以前の会話の開始時から指示とツールが変わったため、新しい会話に移りました。以前の会話は残っています。</string>
+    <string name="taskRecordRenewedInstructions">以前の会話の開始時から指示が変わったため、新しい会話に移りました。以前の会話は残っています。</string>
+    <string name="taskRecordRenewedTools">以前の会話の開始時からツールが変わったため、新しい会話に移りました。以前の会話は残っています。</string>
+    <string name="taskRecordRenewedUpdate">アプリがアップデートされたため、新しい会話に移りました。以前の会話は残っています。</string>
     <string name="taskStartWaitsTag">%1$s はまだ開始できません。待っているマージ済みの作業すべてをプロジェクトのいずれかのタグが含んだときに開始します。</string>
     <string name="taskStartWithFirstmate">%1$s はすでに一等航海士が担当しています。自分のツールで作業するので、クルーは開始しません。</string>
     <string name="taskStatusComputerCatchingUp">見逃した変更を %2$s から取り込み中：%1$s</string>

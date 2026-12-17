@@ -158,8 +158,13 @@ describe("each computer's installed source", () => {
       const binding = backend === "pi" ? fakeBinding() : { backend, accountId: "test-account" };
       const local = rolling(crewmateSessionSpec(paths, input, binding));
       expect(local.instructions.base).toContain(JSON.stringify(source));
+      // The stamp names the build that wrote it, so a restart says "updated" only when it moved (INF-13309 finding 6).
       expect(local.shape.record.stamp).toEqual(
-        crewmateContractStamp(local.instructions.base, local.tools),
+        crewmateContractStamp(
+          local.instructions.base,
+          local.tools,
+          `${installed.map.version}@${installed.map.commit}`,
+        ),
       );
       const placed = crewmateSessionSpec(paths, { ...input, machineId: "work-computer" }, binding);
       expect(placed.instructions.base).not.toContain(source.root);
@@ -284,8 +289,13 @@ describe("each computer's installed source", () => {
           JSON.stringify(readSelfSource(installed.location)),
         );
         expect(first.instructions.base).not.toContain(home.root);
+        // This computer's build, then the home's that wrote the instructions (INF-13309 finding 6).
         expect(first.shape.record.stamp).toEqual(
-          crewmateContractStamp(first.instructions.base, first.tools),
+          crewmateContractStamp(
+            first.instructions.base,
+            first.tools,
+            `${installed.map.version}@${installed.map.commit} ${home.map.version}@${home.map.commit}`,
+          ),
         );
         await open();
         expect(factory.specs).toHaveLength(1);
