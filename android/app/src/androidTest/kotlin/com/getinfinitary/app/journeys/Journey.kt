@@ -114,12 +114,40 @@ abstract class Journey {
         return out.toString()
     }
 
-    /** The app's own screen: launched fresh, from the launcher, with no earlier join (the runner uninstalls it). */
+    /**
+     * The app's own screen: launched fresh, from the launcher, with no earlier join (the runner uninstalls it). A launch
+     * clears the app's task, so a window the app already showed closes while the new one opens, and for a moment both
+     * are on the screen: a node found on the closing one goes stale once its activity is destroyed, a second later on a
+     * slow emulator, and a tap on it throws. So the launch returns only once each window it replaced is gone and the
+     * new one is resumed.
+     */
     protected fun launch() {
         val intent = instrumentation.targetContext.packageManager.getLaunchIntentForPackage(PACKAGE)!!
             .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK or Intent.FLAG_ACTIVITY_NEW_TASK)
+        val launched = intent.component!!.className
+        val replaced = openWindows(launched).keys
         instrumentation.targetContext.startActivity(intent)
+        val deadline = SystemClock.uptimeMillis() + LAUNCH_MS
+        while (true) {
+            val open = openWindows(launched)
+            if (replaced.none { it in open } && open.any { (window, stage) -> stage == Stage.RESUMED && window !in replaced }) break
+            if (SystemClock.uptimeMillis() >= deadline) fail("The app's new window never replaced the one it showed: $open")
+            SystemClock.sleep(100)
+        }
         assertTrue("The app never came forward", device.wait(Until.hasObject(By.pkg(PACKAGE).depth(0)), LAUNCH_MS))
+    }
+
+    /** Each activity named `name` the app has not destroyed, with its stage, read on the main thread that owns the monitor. */
+    private fun openWindows(name: String): Map<Activity, Stage> {
+        val open = mutableMapOf<Activity, Stage>()
+        instrumentation.runOnMainSync {
+            val monitor = ActivityLifecycleMonitorRegistry.getInstance()
+            for (stage in Stage.values()) {
+                if (stage == Stage.DESTROYED) continue
+                monitor.getActivitiesInStage(stage).filter { it.javaClass.name == name }.forEach { open[it] = stage }
+            }
+        }
+        return open
     }
 
     /** Brings the app back from the launcher as a person's tap on its icon does: the same window starts again. */

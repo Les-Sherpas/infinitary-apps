@@ -1,5 +1,6 @@
 package com.getinfinitary.app.journeys
 
+import android.graphics.Bitmap
 import android.graphics.Rect
 import android.os.SystemClock
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -101,7 +102,7 @@ class CardsMergeJourney : Journey() {
         reveal(By.text(fixture.getString("crewLead")).hasAncestor(By.res(page)), "the lead of the crew's steps")
         // The risk: seven dots at the card's head that open each dimension's words and the crewmate's why.
         CardNodes.toTop(device)
-        reveal(inCard(page, "card-risk"), "the card's risk dots").click()
+        pressable(page, "card-risk", "the card's risk dots").click()
         requireVisible(By.res("risk-blast").hasDescendant(By.textStartsWith(fixture.getString("blast"))), "the blast radius's words in the risk sheet")
         picture("merge-risk")
         tap(By.res("viewer-done"))
@@ -110,7 +111,7 @@ class CardsMergeJourney : Journey() {
 
         // The thread is on the card's back: the latest line at the face's foot turns the card over, and Card turns it
         // back to the face, which leaves the back undrawn.
-        reveal(inCard(page, "thread-cue"), "the thread's latest line on the card's face").click()
+        pressable(page, "thread-cue", "the thread's latest line on the card's face").click()
         requireVisible(By.res("card-back"), "the card's back")
         onTheBack(CREW_ANSWER, "the crewmate's answer on the thread")
         onTheBack(SURVEY_LINE, "the line another task's crewmate wrote on the thread")
@@ -548,17 +549,44 @@ class CardsMergeJourney : Journey() {
      * read again until it can be pressed and the card is scrolled toward it until its middle is back on the card. A
      * control pushed wholly past the scroller's foot reads with empty bounds, or not at all once Compose drops it, and
      * the choices sit last in the scroller, so the card scrolls down to it.
+     *
+     * It is answered only once it stands still: its bounds and its drawing the same on two readings in a row, a quarter
+     * second apart. A swipe leaves the card's scroller or the row's pager settling for a moment after the lift with no
+     * accessibility event (docs/android.md, "Home"), so `waitForIdle` returns while it settles, and the one settling
+     * takes a press that lands then as the stop of its settle: the control under it never hears the press. A card still
+     * moving past that moment draws the control elsewhere on the next reading, even where the bounds UiAutomator reads
+     * leave the motion out, as a stretch at the card's end does.
      */
     private fun pressable(page: String, tag: String, what: String): UiObject2 {
         reveal(inCard(page, tag), what)
-        return eventually("$what never became pressable on the card") {
-            onCard(inCard(page, tag).enabled(true))?.let { return@eventually it }
+        var last: Pair<Rect, Bitmap>? = null
+        return eventually("$what never stood still and pressable on the card") {
+            onCard(inCard(page, tag).enabled(true))?.let { control ->
+                val now = drawing(control)
+                val still = now != null && last?.let { it.first == now.first && it.second.sameAs(now.second) } == true
+                last = now
+                return@eventually control.takeIf { still }
+            }
+            last = null
             if (onCard(inCard(page, tag)) != null) return@eventually null
             val scroll = shownColumn()?.visibleBounds ?: return@eventually null
             val shown = device.findObject(inCard(page, tag))?.visibleBounds?.takeIf { !it.isEmpty }
             scrollCard(if (shown == null || shown.centerY() >= scroll.bottom) Direction.DOWN else Direction.UP)
             null
         }
+    }
+
+    /**
+     * Where `control` stands and what the screen draws there, once the app's main thread has caught up: a reading taken
+     * while that thread is held up shows the frame it last drew, so two such readings would agree while the card moves.
+     */
+    private fun drawing(control: UiObject2): Pair<Rect, Bitmap>? {
+        instrumentation.runOnMainSync {}
+        val bounds = control.visibleBounds
+        val shot = CardNodes.screen(instrumentation) ?: return null
+        val area = Rect(bounds)
+        if (!area.intersect(0, 0, shot.width, shot.height) || area.isEmpty) return null
+        return bounds to Bitmap.createBitmap(shot, area.left, area.top, area.width(), area.height())
     }
 
     private fun putAside(page: String, title: String) {

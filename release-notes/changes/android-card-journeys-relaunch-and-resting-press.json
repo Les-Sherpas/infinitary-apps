@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "android-card-journeys-relaunch-and-resting-press",
+      "reason": "The Android journeys' relaunch now waits until the window it replaced is gone and the new one is resumed, and the merge card journey presses a control on the card only once it stands still after a scroll, so neither journey reads a closing window or presses a card that is still settling from a swipe; it changes only how the Android app is checked."
+    }
+  ]
+}
