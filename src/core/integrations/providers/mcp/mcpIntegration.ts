@@ -62,7 +62,6 @@ import {
   listed,
   MCP_READ_RESOURCE,
   MCP_RESOURCE_EVENT,
-  type McpKnownService,
   offeredTools,
   resourceAnswer,
   savedLists,
@@ -81,6 +80,7 @@ import {
   STAYS_ON_LINE,
   serverFacts,
 } from "./runs";
+import { serviceEventLooks, serviceOf } from "./serviceEvents";
 import {
   expiryOf,
   type McpChallenge,
@@ -89,10 +89,8 @@ import {
   signInToServer,
 } from "./signIn";
 import { rateWaits, SLACK_ABOUT } from "./slack";
-import { isSlackEvent, slackApiReach, slackEventLooks } from "./slackEvents";
 import { type McpSavedServer, type McpSavedSignIn, McpServerStore, McpSignInStore } from "./store";
 import { X_ABOUT } from "./x";
-import { isXEvent, xApiReach, xEventLooks } from "./xEvents";
 import { X_KEPT, xAccountOf, xCredits } from "./xRow";
 
 /**
@@ -1250,32 +1248,15 @@ export function mcpIntegration(
     return moving;
   };
 
-  const { look: slackLook } = slackEventLooks(now, nameOf, signedOut, {
-    reach: slackApiReach(options.slackReach, networkOf, options.resolve),
-    auth: (id) => (signInOf(id) && serverOf(id).health !== "needs_reauth" ? authOf(id) : undefined),
-  });
-  const { look: xLook } = xEventLooks({
+  const serviceLook = serviceEventLooks(options, {
     now,
     name: nameOf,
-    account: (id) => signIns.find((entry) => entry.id === id)?.account,
     signedOut,
-    reach: xApiReach(options.xReach, networkOf, options.resolve),
+    network: networkOf,
+    account: (id) => signIns.find((entry) => entry.id === id)?.account,
     auth: (id) => (signInOf(id) && serverOf(id).health !== "needs_reauth" ? authOf(id) : undefined),
-    ranOut: (id) => credits.ranOut(id, nameOf(id)).text,
-    through: credits.through,
+    credits,
   });
-  /** The service a server's address is, when the binding knows it by that address. */
-  const serviceOf = (server: Pick<McpSavedServer, "runs">): McpKnownService | undefined => {
-    try {
-      const runs = parseRuns(server.runs);
-      if (runs.kind !== "address") return undefined;
-      return isSlackAddress(runs.url) ? "slack" : isXAddress(runs.url) ? "x" : undefined;
-    } catch {
-      return undefined;
-    }
-  };
-  const slackServer = (server: Pick<McpSavedServer, "runs">): boolean =>
-    serviceOf(server) === "slack";
 
   const connectionOf = (server: McpSavedServer): IntegrationConnection => ({
     id: server.id,
@@ -1629,8 +1610,8 @@ export function mcpIntegration(
 
     look: async (id, event, cursor, filter): Promise<IntegrationLook> => {
       const server = serverOf(id);
-      if (slackServer(server) && isSlackEvent(event)) return slackLook(id, event, cursor, filter);
-      if (serviceOf(server) === "x" && isXEvent(event)) return xLook(id, event, cursor, filter);
+      const told = serviceLook(server, id, event, cursor, filter);
+      if (told) return told;
       if (event !== MCP_RESOURCE_EVENT || !server.subscribe || server.resources.length === 0)
         throw new McpConnectError(`${server.name} tells of nothing called ${event}.`);
       const linked = await linkOf(id);
