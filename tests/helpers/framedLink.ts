@@ -7,13 +7,14 @@
 import { createHash } from "node:crypto";
 import { channelIn, OWN_SPELLING, type Spelling } from "@shared/codeNames";
 import { CONNECTION_MAX_FRAME_BYTES, invokeArgs } from "@shared/connection";
-import { expect } from "vitest";
+import { expect, onTestFinished, vi } from "vitest";
 import { CLAUDE_CONTROL_PROFILE } from "../../src/core/claude/claudeQueryCore";
 import {
   FIRST_REQUEST_ID,
   frameRoom,
   OrderTooLongError,
 } from "../../src/core/connection/orderFrame";
+import { TaskPlacement } from "../../src/core/orchestrator/taskPlacement";
 import { PlacedSession, type PlacedSessionLink } from "../../src/core/placed/placedSession";
 import { SESSION_COMPACTION } from "../../src/core/session/compaction";
 import type { SessionCompaction } from "../../src/core/session/session";
@@ -211,13 +212,17 @@ export const MINI = "mini-device";
 /**
  * A crewmate in its first turn, on a supervisor whose computer that runs work answers `fields`. The
  * computer tells the app each time a conversation folds, as a current one does, so an order carries
- * no fold line until a fold is heard (`crewFolds.ts`) and a frame's bytes are the lines' own.
+ * no fold line until a fold is heard (`crewFolds.ts`), and no supervisor here, a restarted one
+ * included, serves the captain's computers paragraph, which rides a turn until its conversation
+ * holds the list (`computersNoteFor`), so a frame's bytes are the lines' own.
  */
 export async function running(
   fields: Parameters<typeof workComputer>[2] = {},
   crewmate = fakeCrewmate(),
   extras: SetupExtras = {},
 ) {
+  const listless = vi.spyOn(TaskPlacement.prototype, "computersFor").mockReturnValue({});
+  onTestFinished(() => listless.mockRestore());
   const h = setup(crewmate, {
     ...extras,
     machines: workComputer(MINI, "Studio Mac mini", {
