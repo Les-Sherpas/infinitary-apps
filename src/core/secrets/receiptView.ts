@@ -21,7 +21,7 @@ export function receiptView(
     reason: script?.reason ?? broker?.reason ?? historical?.reason ?? "",
     recipient: script?.facts.executable.path ?? broker?.facts.label ?? historical?.program ?? "",
     facts: script
-      ? checkedFacts(script.facts, script.secrets, script.computer?.label)
+      ? checkedFacts(script.facts, script.secrets, script.computer?.label, script.checkedAgain)
       : broker
         ? brokerCheckedFacts(broker.facts, broker.secrets)
         : [],

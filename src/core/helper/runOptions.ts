@@ -80,6 +80,11 @@ export type StartHelperOptions = {
    */
   fseventsdHelper?: string;
   /**
+   * Infinitary's own command folders here (`appCommandFolders`), which a
+   * protected run may never name (docs/secrets.md, "The crew's pre-check").
+   */
+  commandFolders?: string[];
+  /**
    * This Mac's saved passwords, where Claude Code keeps its login: a Claude
    * sign-in looks there for the login already here, and its allowance is
    * read with it, only ever without asking (docs/helper.md, "Its own

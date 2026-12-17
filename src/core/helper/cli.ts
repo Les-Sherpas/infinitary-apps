@@ -35,6 +35,7 @@ import { readLocalYes } from "../policy/localYes";
 import { askDoor } from "../policy/localYesDoor";
 import { createManagedPolicy, type ManagedPolicyOwner } from "../policy/managedPolicy";
 import { POLICY_ADDRESS_FOLDER, policyUserAgent } from "../policy/policyAddress";
+import { appCommandFolders } from "../secrets/commandFolders";
 import type { StandbyLockHost } from "../standby/lock";
 import { readStandIns } from "../standIns";
 import { createClientTailscaleDialer, isTailscaleEnabledInDir } from "../tailscale/clientDialer";
@@ -758,6 +759,7 @@ async function runCommand(
         background: inBackground ? { context: inBackground, env: context.backgroundEnv } : null,
         ...(context.gitAskpass ? { gitAskpass: context.gitAskpass } : {}),
         ...(context.fseventsdHelper ? { fseventsdHelper: context.fseventsdHelper } : {}),
+        ...(context.appGit ? { commandFolders: appCommandFolders(context.appGit) } : {}),
         ...(context.keychain ? { keychain: context.keychain } : {}),
         ...(context.standbyLock ? { standbyLock: context.standbyLock } : {}),
         ...(context.mediaProbe ? { mediaProbe: context.mediaProbe } : {}),

@@ -115,6 +115,8 @@ export function startSecrets(options: {
   worktreesDir: string;
   /** A task's working copy on a computer that runs work, as that computer's roster names it. */
   placedCopyFolder?: (computer: string, task: string) => string | undefined;
+  /** Infinitary's own command folders here (`appCommandFolders`), which a crew use may never run. */
+  commandFolders?: readonly string[];
   beforeUse: () => Promise<void>;
   supervisor: SecretsSupervisor;
   tasks: Pick<TaskService, "get" | "onChange" | "listedTasks">;
@@ -151,6 +153,9 @@ export function startSecrets(options: {
               ...(options.approves ? { approves: options.approves } : {}),
               placedCopy: (task, computer) =>
                 placedCopyOf(tasks.get(task), computer, options.placedCopyFolder?.(computer, task)),
+              ...(options.commandFolders
+                ? { commandFolders: () => options.commandFolders ?? [] }
+                : {}),
               initialize,
             }),
           ...(host.unlock ? { unlock: host.unlock } : {}),

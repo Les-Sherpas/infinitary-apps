@@ -1471,17 +1471,18 @@ export const SECRET_CHECKED_WORDS = {
   outputValue: "Stays private. The crew hears only whether it finished and its exit code.",
   limit: "Not checked",
   limitValue: "Other files the program reads while it runs, and what it does with the secrets.",
-  /** A file this user could change runs from a copy taken when it was checked. */
-  copied: "runs from a private copy taken when it was checked",
+  /** A file this user could change runs from a copy taken when it was checked, without the files beside it. */
+  copied: "runs from a private copy taken when it was checked, without the files beside it",
   /** A file nothing this user runs can change runs where it is. */
   inPlace: "nothing you run can change it",
   /**
-   * A Windows program runs where it is, since it needs the files beside it,
-   * and is hashed again right before it starts (docs/secrets.md, "The recipient").
+   * A Windows or native program runs where it is, since it needs the files
+   * beside it, and is hashed again right before it starts (docs/secrets.md,
+   * "The recipient").
    */
   inPlaceWindows: "runs where it is and is checked again right before it starts",
-  /** An argument naming a file is always read from a copy. */
-  input: "read from a private copy taken when it was checked",
+  /** An argument naming a file is always read from a read-only copy. */
+  input: "read from a read-only private copy taken when it was checked",
   fingerprint: "fingerprint",
   destination: "Sends to",
   operation: "Request",

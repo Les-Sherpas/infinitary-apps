@@ -126,11 +126,14 @@ const FINGERPRINT_SHOWN = 12;
  * the program, its interpreter and each file argument by real path, how each
  * is bound and its fingerprint; the arguments, the working folder, which
  * variable gets which secret, where output goes, and what is not checked.
+ * `checkedAgain` names the files that run in place although the person could
+ * change them (`PreparedRecipient.checkedAgain`).
  */
 export function checkedFacts(
   facts: RecipientFacts,
   secrets: readonly { ref: string; label: string; environment?: string }[],
   computer?: string,
+  checkedAgain: readonly string[] = [],
 ): { name: string; value: string }[] {
   const words = SECRET_CHECKED_WORDS;
   const print = (sha256: string) => `${words.fingerprint} ${sha256.slice(0, FINGERPRINT_SHOWN)}`;
@@ -139,7 +142,7 @@ export function checkedFacts(
   const placement = (file: { path: string; copied: boolean }) =>
     file.copied
       ? words.copied
-      : WINDOWS_PATH.test(file.path)
+      : WINDOWS_PATH.test(file.path) || checkedAgain.includes(file.path)
         ? words.inPlaceWindows
         : words.inPlace;
   const bound = (file: { path: string; sha256: string; copied: boolean }) =>
@@ -419,9 +422,7 @@ export function secretAskOf(
         cwd: script.facts.cwd,
         env: script.facts.env,
         ...(script.computer ? { computer: script.computer.label } : {}),
-        // A run's own key leads a second one only when it names the project
-        // (`operationKeys`, `elsewhereOperations`).
-        ...(script.operations.length > 1 ? { follows: true as const } : {}),
+        ...(script.follows ? { follows: true as const } : {}),
       },
     };
   const broker = owner.describeBrokered(request);

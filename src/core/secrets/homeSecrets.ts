@@ -6,6 +6,7 @@ import type { CoreEventSink } from "../events";
 import type { HostCapabilities } from "../host";
 import type { AppPaths } from "../paths";
 import type { PlacedSessions } from "../placed/placedSessions";
+import { appCommandFolders } from "./commandFolders";
 import { SECRET_APPROVER_FROM_CONTROLLER, SIGNED_SECRET_REMOVALS } from "./fromAWindow";
 import { hostSecretsInstall, startSecrets } from "./wiring";
 
@@ -47,6 +48,7 @@ export function startHomeSecrets({
     install: hostSecretsInstall(host.app),
     userData: paths.userData,
     worktreesDir: paths.worktreesDir,
+    commandFolders: appCommandFolders(host.app),
     placedCopyFolder: (computer, task) => placed.copyFolder(computer, task),
     beforeUse: beforeAct,
     supervisor,

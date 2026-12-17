@@ -17,6 +17,7 @@ import {
   SECRET_ASK_WORDS,
   SECRET_BRING_WORDS,
   SECRETS_CHECK_WORDS,
+  SECRETS_COPY_WORDS,
   SECRETS_ELSEWHERE_HELP,
 } from "../secrets/commandWords";
 import { ProtectedSecrets } from "../secrets/protected";
@@ -175,7 +176,7 @@ describe("the Secrets command's disposable operation proof", () => {
     });
     expect(decode((await check("/bin/sh")).stdout)).toEqual({
       check: { decision: "ask", program: "/bin/sh", files: [], folder: process.cwd() },
-      help: SECRETS_CHECK_WORDS.decision.ask,
+      help: `${SECRETS_CHECK_WORDS.decision.ask} ${SECRETS_COPY_WORDS.environment}`,
     });
     expect(checked).toEqual([
       { env: { SERVICE_TOKEN: "s1" }, argv: ["./missing.sh"], cwd: process.cwd() },
