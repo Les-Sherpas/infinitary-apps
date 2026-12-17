@@ -2,9 +2,15 @@ import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import type { LeftoversReport } from "@shared/leftoverPrograms";
 import { leftoversKept } from "@shared/leftoverPrograms";
-import type { ComputerResourcesView, FseventsdReading, ProcessResources } from "@shared/resources";
+import type {
+  ComputerResourcesView,
+  FseventsdReading,
+  MachineShare,
+  ProcessResources,
+} from "@shared/resources";
 import { FSEVENTSD_NOTICE_BYTES, taskResourceWords } from "@shared/resources";
 import type { TaskActivity, TaskStatus } from "@shared/tasks";
+import type { WorkPosture } from "@shared/workPosture";
 import type { TypedWake } from "../orchestrator/wakes";
 import type { LeftBehindFacts } from "./leftBehindNotices";
 
@@ -73,8 +79,8 @@ export class ResourcePressure {
   constructor(
     private readonly options: {
       taskKey: (id: string) => string;
-      /** A task's status and its crewmate's activity, read when the warning opens. */
-      task?: (id: string) => { status: TaskStatus; activity: TaskActivity | null } | undefined;
+      /** A task's status, its crewmate's activity and its work posture, read when the warning opens. */
+      task?: (id: string) => PressureTaskFacts | undefined;
       leftovers?: (computerId: string | null) => PressureLeftover[];
       /** What finished tasks left on the computer now, which the notice carries when it names anything. */
       leftBehind?: (computerId: string | null) => Promise<LeftBehindFacts | undefined>;
@@ -158,7 +164,7 @@ export class ResourcePressure {
           computerId,
           label,
           reading.observation,
-          waitingInLine(load),
+          lineRuns(load),
           open,
           `${open.id}${CRITICAL_SUFFIX}`,
         );
@@ -172,7 +178,7 @@ export class ResourcePressure {
         lastPressureAt: now,
       };
       this.warnings.set(computerId, warning);
-      this.tell(computerId, label, reading.observation, waitingInLine(load), warning, warning.id);
+      this.tell(computerId, label, reading.observation, lineRuns(load), warning, warning.id);
     }
   }
 
@@ -205,7 +211,7 @@ export class ResourcePressure {
       ComputerResourcesView["computers"][number]["reading"],
       { status: "fresh" }
     >["observation"],
-    waiting: ReadonlySet<string>,
+    line: ReadonlyMap<string, LineRunState>,
     warning: Warning,
     once: string,
   ): void {
@@ -216,7 +222,7 @@ export class ResourcePressure {
       processes?.status === "sampled"
         ? processes.tasks.map((task) => {
             const state = pressureTaskState(
-              waiting.has(task.taskId),
+              line.get(task.taskId),
               this.options.task?.(task.taskId),
             );
             return {
@@ -225,6 +231,13 @@ export class ResourcePressure {
               ...(state ? { state } : {}),
             };
           })
+        : [];
+    const machines: PressureMachine[] =
+      processes?.status === "sampled"
+        ? (processes.machines ?? []).map(({ taskIds, ...machine }) => ({
+            ...machine,
+            taskKeys: taskIds.map((taskId) => this.options.taskKey(taskId)),
+          }))
         : [];
     const recordedLeftovers = this.options.leftovers?.(computerId) ?? [];
     const other = processes?.status === "sampled" ? processes.other : undefined;
@@ -239,6 +252,7 @@ export class ResourcePressure {
           pressure,
           warning: { id: warning.id, since: new Date(warning.since).toISOString() },
           tasks,
+          ...(machines.length ? { machines } : {}),
           ...(observation.fseventsd ? { fseventsd: observation.fseventsd } : {}),
           ...(recorded.length
             ? { recordedLeftovers: recorded, leftoverUse: "unknown" as const }
@@ -286,24 +300,53 @@ export class ResourcePressure {
  * idle one to shut down what it holds until needed (INF-13309 finding 2).
  * A heavy run waiting in the computer's line reads as waiting in line even
  * while its crewmate's turn runs, since that turn is blocked on the line.
+ * Work that outlives its crewmate's turn - a background job, or a heavy run
+ * running in the line - reads as working, so a simulator a running test uses
+ * is never offered for shutting down.
  */
 export type PressureTaskState = "working" | "idle" | "waiting-in-line";
 
+export type PressureTaskFacts = {
+  status: TaskStatus;
+  activity: TaskActivity | null;
+  posture?: WorkPosture;
+};
+
+type LineRunState = "waiting" | "running";
+
 /** Undefined for a task the record does not know or that has closed: its use is a leftover, not a holding. */
 export function pressureTaskState(
-  waitingInLine: boolean,
-  task: { status: TaskStatus; activity: TaskActivity | null } | undefined,
+  line: LineRunState | undefined,
+  task: PressureTaskFacts | undefined,
 ): PressureTaskState | undefined {
   if (!task || task.status === "done" || task.status === "dropped") return undefined;
-  if (waitingInLine) return "waiting-in-line";
-  return task.activity === "running" || task.activity === "starting" ? "working" : "idle";
+  if (line === "waiting") return "waiting-in-line";
+  if (line === "running") return "working";
+  if (task.activity === "running" || task.activity === "starting") return "working";
+  const posture = task.posture;
+  if (posture?.state === "active" && (posture.reason === "turn" || posture.reason === "job"))
+    return "working";
+  return "idle";
 }
 
-/** Tasks with a heavy run waiting in a fresh reading of the computer's line. */
-function waitingInLine(load: ComputerResourcesView["computers"][number]["load"]): Set<string> {
-  if (load?.status !== "fresh") return new Set();
-  return new Set(load.runs.filter((run) => run.state === "waiting").map((run) => run.taskId));
+/** Each task's heavy run in a fresh reading of the computer's line; a waiting run outranks a running one. */
+function lineRuns(
+  load: ComputerResourcesView["computers"][number]["load"],
+): Map<string, LineRunState> {
+  const runs = new Map<string, LineRunState>();
+  if (load?.status !== "fresh") return runs;
+  for (const run of load.runs) {
+    if (run.state === "waiting") runs.set(run.taskId, "waiting");
+    else if (run.state === "running" && !runs.has(run.taskId)) runs.set(run.taskId, "running");
+  }
+  return runs;
 }
+
+/**
+ * A machine open tasks tie, as the warning names it: its runtime, name and
+ * size, and the keys of the tasks that tie it; two or more keys mean shared.
+ */
+export type PressureMachine = Omit<MachineShare, "taskIds"> & { taskKeys: string[] };
 
 /** The name a warning's end goes out once under. */
 function clearOnce(id: string): string {

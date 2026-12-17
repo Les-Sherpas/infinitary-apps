@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import simulator from "../../../tests/fixtures/memory-warnings/booted-simulator.json";
 import { isMachineProgram } from "./machinePrograms";
-import { machineOwners } from "./machineTies";
-import { withMachineTrees } from "./machineTrees";
+import { type MachineHolding, machineOwners, tiedMachines } from "./machineTies";
+import { machineHoldings } from "./machineTrees";
 import { type ProcessReading, processResources } from "./processResources";
 
 // INF-13309 finding 2, the captain's "Start" pick: a task's simulator counts
@@ -18,6 +18,14 @@ const rows: ProcessReading[] = (simulator.rows as [number, number, number][]).ma
     residentBytes: kb * 1024,
   }),
 );
+const simulatorKb = (simulator.rows as [number, number, number][]).reduce(
+  (sum, [, , kb]) => sum + kb,
+  0,
+);
+const udid = "72C3D9BB-44D8-4C57-9B7F-82E4E3994DFF";
+const tiedTo = (...taskIds: string[]): MachineHolding[] => [
+  { pid: simulator.launcher, kind: "ios-simulator", name: udid, taskIds },
+];
 const crewShell: ProcessReading = {
   pid: 51234,
   parent: 1,
@@ -30,17 +38,9 @@ const crewShell: ProcessReading = {
 describe("a tied machine's programs count as its task's", () => {
   it("counts every program a tied simulator's launchd_sim started as the task's memory", () => {
     const owners = new Map([[crewShell.pid, "ac297dc0"]]);
-    const widened = withMachineTrees(
-      [...rows, crewShell],
-      owners,
-      new Map([[simulator.launcher, "ac297dc0"]]),
-    );
+    const { owners: widened } = machineHoldings([...rows, crewShell], owners, tiedTo("ac297dc0"));
     const resources = processResources(rows, [...rows, crewShell], widened, 1000);
     if (resources.status !== "sampled") throw new Error("not sampled");
-    const simulatorKb = (simulator.rows as [number, number, number][]).reduce(
-      (sum, [, , kb]) => sum + kb,
-      0,
-    );
     expect(resources.tasks).toEqual([
       expect.objectContaining({
         taskId: "ac297dc0",
@@ -58,11 +58,12 @@ describe("a tied machine's programs count as its task's", () => {
       [child.pid, "other-task"],
       [simulator.launcher, "launching-task"],
     ]);
-    const widened = withMachineTrees(rows, owners, new Map([[simulator.launcher, "ac297dc0"]]));
+    const { owners: widened, machines } = machineHoldings(rows, owners, tiedTo("ac297dc0"));
     expect(widened.get(child.pid)).toBe("other-task");
     expect(widened.get(simulator.launcher)).toBe("launching-task");
     expect(widened.get(sibling.pid)).toBeUndefined();
-    expect(withMachineTrees(rows, new Map(), new Map()).size).toBe(0);
+    expect(machines).toEqual([]);
+    expect(machineHoldings(rows, new Map(), []).owners.size).toBe(0);
   });
 });
 
@@ -76,10 +77,41 @@ describe("a task's simulators and emulators", () => {
       { taskId: "ac297dc0", prefixes: [], stops: [simulator.stop] },
       { taskId: "f170631d", key: "INF-14673", prefixes: [], stops: [] },
     ];
-    const tied = machineOwners(new Map([[simulator.launcher, simulator.launcherFiles]]), tasks);
-    expect([...tied]).toEqual([[simulator.launcher, "ac297dc0"]]);
-    const widened = withMachineTrees(rows, new Map(), tied);
+    const tied = tiedMachines(new Map([[simulator.launcher, simulator.launcherFiles]]), tasks);
+    expect(tied).toEqual(tiedTo("ac297dc0"));
+    const { owners: widened } = machineHoldings(rows, new Map(), tied);
     expect(new Set(rows.map((row) => widened.get(row.pid)))).toEqual(new Set(["ac297dc0"]));
+  });
+
+  // The captain's pick on INF-14917: the warning names each task's machines
+  // by kind and size, and a machine several tasks tie as shared.
+  it("lists a tied simulator by kind, device and size, and a shared one with every task, counted as no task's", () => {
+    const own = machineHoldings(rows, new Map(), tiedTo("ac297dc0"));
+    expect(own.machines).toEqual([
+      {
+        kind: "ios-simulator",
+        name: udid,
+        taskIds: ["ac297dc0"],
+        processCount: rows.length,
+        residentBytes: simulatorKb * 1024,
+      },
+    ]);
+    const tasks = [
+      { taskId: "ac297dc0", prefixes: [], stops: [simulator.stop] },
+      { taskId: "f170631d", prefixes: [], stops: [`xcrun simctl shutdown ${udid}`] },
+    ];
+    const both = tiedMachines(new Map([[simulator.launcher, simulator.launcherFiles]]), tasks);
+    const shared = machineHoldings(rows, new Map(), both);
+    expect(shared.owners.size).toBe(0);
+    expect(shared.machines).toEqual([
+      {
+        kind: "ios-simulator",
+        name: udid,
+        taskIds: ["ac297dc0", "f170631d"],
+        processCount: rows.length,
+        residentBytes: simulatorKb * 1024,
+      },
+    ]);
   });
 
   it("leaves a simulator no open task's stop names unclaimed", () => {
@@ -99,5 +131,8 @@ describe("a task's simulators and emulators", () => {
       { taskId: "ac297dc0", prefixes: [], stops: [simulator.stop] },
     ];
     expect([...machineOwners(new Map([[4242, files]]), tasks)]).toEqual([[4242, "f170631d"]]);
+    expect(tiedMachines(new Map([[4242, files]]), tasks)).toEqual([
+      { pid: 4242, kind: "android-avd", name: "f170631d-pixel", taskIds: ["f170631d"] },
+    ]);
   });
 });

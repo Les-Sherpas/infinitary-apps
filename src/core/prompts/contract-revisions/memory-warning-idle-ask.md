@@ -6,8 +6,9 @@ What changed in the `resource-pressure` wake (its one home):
 
 - An iOS or iPadOS simulator or Android emulator a task started counts as that task's, with the programs it started (docs/helper.md, "A task's machines").
 
-- Each entry in `tasks` may carry `state`: `working`, `idle` or `waiting-in-line`; a task with no state is closed or unknown.
-- On a memory warning, the one card names each task's holding and state, and may offer one press beside any other offer that asks an idle task to shut down what it holds, such as simulators, emulators or virtual machines, until it needs them again.
+- Each entry in `tasks` may carry `state`: `working` (its crewmate's turn, a background job or a heavy run of it runs), `idle` or `waiting-in-line`; a task with no state is closed or unknown.
+- The wake may carry `machines`: each machine open tasks tie, by kind, name, size and task keys; two or more keys mean shared.
+- On a memory warning, the one card names each task's holding (its memory, and its machines by kind and size, a shared one as shared, never a kind the facts do not list) and state, and may offer one press beside any other offer that asks an idle task to shut down what it holds, such as simulators, emulators or virtual machines, until it needs them again.
 - Only on that press does the first mate steer that task; its crewmate decides, and the first mate never asks a working or waiting task this way or stops its programs itself.
 
 Altered served sentence, in the resource-pressure wake:

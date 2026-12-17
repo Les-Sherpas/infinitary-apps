@@ -38,7 +38,11 @@ import { failingReadWords } from "../personal/panelReadWords";
 import type { DiskWarningVolume } from "../placed/diskWarning";
 import type { LeftBehindFacts, LineBlockedRun } from "../placed/leftBehindNotices";
 import { type LineWaitFacts, lineMoveCard, lineMoveOffers } from "../placed/lineWait";
-import type { PressureLeftover, PressureTaskShare } from "../placed/resourcePressure";
+import type {
+  PressureLeftover,
+  PressureMachine,
+  PressureTaskShare,
+} from "../placed/resourcePressure";
 import { type SentBackFacts, sentBackLine } from "./deliveryWakes";
 import { critiqueFindingsWords } from "./planCritiqueWords";
 import { readerSavedAnswer } from "./readerData";
@@ -85,6 +89,8 @@ export type NoticeFacts =
        */
       warning?: { id: string; since: string };
       tasks: PressureTaskShare[];
+      /** Machines open tasks tie, by runtime and size; one with two or more task keys is shared. */
+      machines?: PressureMachine[];
       /** Close outcomes only: neither liveness nor current memory use was measured. */
       recordedLeftovers?: PressureLeftover[];
       leftoverUse?: "unknown";
@@ -820,7 +826,7 @@ const FSEVENTSD_PRESSURE_WORDS =
 
 // i18n-exempt: typed operational guidance served to the first mate.
 const pressureIdleAskWords = () =>
-  ` Each task's state is working (its crewmate's turn runs), idle, or waiting-in-line (a heavy run of it waits for room); a task with no state is closed or unknown. That card names each task's holding and state. For an idle task's holding, the card may offer one press beside any other offer that asks that task to shut down what it holds, such as simulators, emulators or virtual machines, until it needs them again. Only on that press, ask it with ${seatTool("steer_crewmate")}: its crewmate decides whether shutting down now costs more than it frees. Never ask a working or waiting task this way, and never stop its programs yourself.`;
+  ` Each task's state is working (its crewmate's turn, a background job or a heavy run of it runs), idle, or waiting-in-line (a heavy run of it waits for room); a task with no state is closed or unknown. That card names each task's holding and state: its memory, and its machines from machines by kind and size, such as two iOS simulators at 23 GB; name a machine with two or more task keys as shared by those tasks, and name no kind of machine the facts do not list. For an idle task's holding, the card may offer one press beside any other offer that asks that task to shut down what it holds, such as simulators, emulators or virtual machines, until it needs them again. Only on that press, ask it with ${seatTool("steer_crewmate")}: its crewmate decides whether shutting down now costs more than it frees. Never ask a working or waiting task this way, and never stop its programs yourself.`;
 
 export const NOTICE_WORDS: KindWords<NoticeFacts> = {
   "kept-project-direction": (facts) =>
