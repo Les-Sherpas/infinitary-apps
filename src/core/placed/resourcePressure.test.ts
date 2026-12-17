@@ -641,12 +641,11 @@ describe("a memory warning names each task's state", () => {
       { taskId: "closed", processCount: 4, residentBytes: 95 * 1024 ** 2 },
     ];
     const reading = () => {
-      const base = view("warning", 1, shares, "Kun's Mac mini");
-      const computer = base.computers[0]!;
+      const [computer] = view("warning", 1, shares, "Kun's Mac mini").computers;
       return {
         computers: [
           {
-            ...computer,
+            ...(computer as NonNullable<typeof computer>),
             load: {
               status: "fresh" as const,
               runs: [
@@ -665,8 +664,9 @@ describe("a memory warning names each task's state", () => {
     };
     hold(pressure, clock, reading);
     expect(wakes).toHaveLength(1);
-    const tasks = (wakes[0]?.facts as { tasks: { key: string; state?: string }[] }).tasks;
-    expect(tasks.map(({ key, state }) => [key, state])).toEqual([
+    const [wake] = wakes;
+    const tasks = (wake?.facts as { tasks: { key: string; state?: string }[] } | undefined)?.tasks;
+    expect(tasks?.map(({ key, state }) => [key, state])).toEqual([
       ["INF-14056", "idle"],
       ["INF-14076", "working"],
       ["INF-13697", "waiting-in-line"],

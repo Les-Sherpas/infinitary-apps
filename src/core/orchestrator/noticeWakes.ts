@@ -819,7 +819,8 @@ const FSEVENTSD_PRESSURE_WORDS =
   " Name the measured fseventsd footprint separately from task and unattributed resident memory; these figures are not additive.";
 
 // i18n-exempt: typed operational guidance served to the first mate.
-const pressureIdleAskWords = () => ` Each task's state is working (its crewmate's turn runs), idle, or waiting-in-line (a heavy run of it waits for room); a task with no state is closed or unknown. That card names each task's holding and state. For an idle task's holding, the card may offer one press beside any other offer that asks that task to shut down what it holds, such as simulators, emulators or virtual machines, until it needs them again. Only on that press, ask it with ${seatTool("steer_crewmate")}: its crewmate decides whether shutting down now costs more than it frees. Never ask a working or waiting task this way, and never stop its programs yourself.`;
+const pressureIdleAskWords = () =>
+  ` Each task's state is working (its crewmate's turn runs), idle, or waiting-in-line (a heavy run of it waits for room); a task with no state is closed or unknown. That card names each task's holding and state. For an idle task's holding, the card may offer one press beside any other offer that asks that task to shut down what it holds, such as simulators, emulators or virtual machines, until it needs them again. Only on that press, ask it with ${seatTool("steer_crewmate")}: its crewmate decides whether shutting down now costs more than it frees. Never ask a working or waiting task this way, and never stop its programs yourself.`;
 
 export const NOTICE_WORDS: KindWords<NoticeFacts> = {
   "kept-project-direction": (facts) =>
