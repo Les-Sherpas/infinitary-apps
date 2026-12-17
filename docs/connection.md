@@ -34,7 +34,10 @@ With `allowRemoteAccess` it admits only the kinds the list allows ("Who gets in"
   It always listens on `127.0.0.1`.
   `listenOn` (`src/core/connection/addresses.ts`) adds each offered address, and `listenAddresses` admits one only when it is an address (never a name to resolve), private (`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, the shared `100.64.0.0/10` a private network service such as Tailscale hands out, IPv6 `fc00::/7`), and on one of this Mac's own interfaces right now.
   A wildcard, a public address and a link-local one are refused.
-  What a pairing link advertises is pairing's own value (`docs/devices.md`, "Where devices find this Mac"), read each time listening is reconciled; when the set changes, the connection stops and listens anew, so connected devices come back and reload.
+  What a pairing link advertises is pairing's own value (`docs/devices.md`, "Where devices find this Mac"), read each time listening is reconciled.
+  When the set changes, the connection keeps listening on each address that stays and opens the new ones at the same port (`listenChange`, `src/core/connection/listenChange.ts`).
+  A device that came in on an address that stays keeps its link, so a virtual machine's network coming or going drops no window, phone or call; one that came in on an address that went away is closed and comes back where the connection listens now.
+  A new key, when `identityTag()` names another, closes every device's link and listens on every address anew, since each listener showed the old key.
   Pairing follows this Mac's network and tells its listeners when an address moves, so the connection listens where this Mac is now rather than where it was.
 - **It says where it listens.**
   `listening()` answers each address it listens at as `host:port`, and `onListening` hears that answer each time it changes - a new listening run at another address, the first link or pairing, the last one gone; a new run at the same addresses says nothing.
@@ -397,6 +400,7 @@ The names are open strings: a client ignores one it does not know, and a newer h
 
 ## Tests
 
+- `src/core/connection/listenChange.test.ts`: which listeners stay, close and open when the addresses or the key change; `connection.keepLinks.test.ts`: a device on an address that stays keeps its link while another address comes and goes.
 - `src/core/connection/connection.test.ts`: admission, pairing, the numbering and catch-up, and where it listens said only when that changes, against a stand-in core, the real event bus and the real pairing; `connection.reach.test.ts`: which requests a view may ask; `connection.work.test.ts`: the work requests and the home's own requests to a computer that runs work, the versions it reports, and a view heard coming and going.
 - `src/core/connection/connection.weighing.test.ts`, "weighing each device's re-read by the shape it reads": a phone whose replay outweighs its light re-read reloads while a window replays, and a whole board pushed leaves the phone's weight alone.
 - `src/core/connection/localDoor.test.ts`, "the local door": its folder and files, its key admitting the captain with no device row and two clients at once, its refusals, no pairing on it, an earlier key refused, no pushes kept while nothing is paired, and its clients kept while devices' listeners restart.
