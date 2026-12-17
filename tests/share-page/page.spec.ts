@@ -23,8 +23,8 @@ test("a saved plan card draws whole, with its questions and buttons", async ({ p
   await expect(page.getByRole("heading", { level: 1, name: plan.title })).toBeVisible();
   await expect(page.getByText("Shared by Sam")).toBeVisible();
   // Its words, a tradeoff chart's option and a question's option, drawn by the app's own card sheet.
-  await expect(frame.getByText("1. How much of a shared card may our server read?")).toBeAttached();
-  await expect(frame.locator('input[type="radio"][name="sealed"]').first()).toBeAttached();
+  await expect(frame.getByText("1. How often does the list pick a new book?")).toBeAttached();
+  await expect(frame.locator('input[type="radio"][name="pace"]').first()).toBeAttached();
   await expect(page.getByRole("heading", { name: "What would you do?" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Approve and build" })).toBeVisible();
   await expect(page.getByText("Sam decides. Votes and notes only inform.")).toBeVisible();
@@ -47,9 +47,9 @@ test("a vote counts at once, shows the split only after voting, and can be taken
   const plan = envelopes()[0]!;
   const shared = await share(plan);
   const frame = await open(page, shared.url);
-  const sealedAll = await option(frame, "sealed", "all");
+  const monthly = await option(frame, "pace", "monthly");
   await expect(frame.locator("[data-inf-vote-under]").first()).toHaveText("No votes yet.");
-  await sealedAll.click();
+  await monthly.click();
   // The bot check passes in the stand-in, and the vote lands.
   await expect(frame.locator("[data-inf-vote-mine]")).toHaveCount(1);
   await expect(frame.locator("[data-inf-vote-count]").first()).toBeVisible();
@@ -59,7 +59,7 @@ test("a vote counts at once, shows the split only after voting, and can be taken
   // Say why starts a note on the question itself.
   await frame.getByRole("button", { name: "Say why" }).first().click();
   await expect(page.locator(".rail .anchor")).toContainText(
-    "1. How much of a shared card may our server read?",
+    "1. How often does the list pick a new book?",
   );
   if (phone(page)) await page.keyboard.press("Escape");
   await frame.getByRole("button", { name: "Take it back" }).click();

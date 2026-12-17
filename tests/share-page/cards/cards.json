@@ -5,8 +5,14 @@
     "author": "Sam",
     "width": "full",
     "buttons": [
-      { "id": "approve", "label": "Approve and build" },
-      { "id": "revise", "label": "Revise the plan" }
+      {
+        "id": "approve",
+        "label": "Approve and build"
+      },
+      {
+        "id": "revise",
+        "label": "Revise the plan"
+      }
     ]
   },
   {
@@ -14,8 +20,14 @@
     "title": "WebKit lets a shared card's script send packets out",
     "width": "wide",
     "buttons": [
-      { "id": "no-scripts", "label": "Draw without its scripts there" },
-      { "id": "warning", "label": "Show the warning page there" }
+      {
+        "id": "no-scripts",
+        "label": "Draw without its scripts there"
+      },
+      {
+        "id": "warning",
+        "label": "Show the warning page there"
+      }
     ]
   },
   {
@@ -24,8 +36,14 @@
     "author": "Sam",
     "width": "full",
     "buttons": [
-      { "id": "approve", "label": "Approve and build" },
-      { "id": "revise", "label": "Revise the plan" }
+      {
+        "id": "approve",
+        "label": "Approve and build"
+      },
+      {
+        "id": "revise",
+        "label": "Revise the plan"
+      }
     ]
   }
 ]

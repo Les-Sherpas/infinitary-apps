@@ -80,7 +80,7 @@ test("a decided card closes voting and shows what was decided", async ({ page })
     "Sam has decided: Approve and build. Voting is closed.",
   );
   await expect(page.getByRole("button", { name: /Approve and build/ })).toBeDisabled();
-  await (await option(frame, "sealed", "all")).click();
+  await (await option(frame, "pace", "monthly")).click();
   await expect(frame.locator("[data-inf-vote-mine]")).toHaveCount(0);
 });
 
