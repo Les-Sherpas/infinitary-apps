@@ -1,0 +1,76 @@
+import type { AddressInfo } from "node:net";
+import { type WebSocket, WebSocketServer } from "ws";
+
+/**
+ * A stand-in for Gemini Live's address (docs/live-voice.md, "Stand-ins"),
+ * for tests: it accepts a session and keeps the session length Google's
+ * session management page states. Like the other voice stand-ins it plays
+ * no model, so it proves what the app sends and does, never what a real
+ * voice says.
+ */
+
+/**
+ * How long Google lets an audio session without context window compression
+ * run (ai.google.dev/gemini-api/docs/live-session, "Session lifetime"). A
+ * test shortens it, never the app's.
+ */
+export const GEMINI_SESSION_MS = 15 * 60_000;
+
+/** The close code Google ends a session with past its length (the Live API reference's close codes). */
+const PAST_LENGTH = 1011;
+
+export type GeminiStandInSession = {
+  /** The setup the app opened it with. */
+  setup: Record<string, unknown>;
+  /** How many messages the app sent after its setup. */
+  heard: number;
+  /** The close code it ended with, once ended. */
+  closed?: number;
+};
+
+export class GeminiVoiceStandIn {
+  readonly sessions: GeminiStandInSession[] = [];
+  sessionMs = GEMINI_SESSION_MS;
+  private server: WebSocketServer | undefined;
+
+  async start(): Promise<string> {
+    const server = new WebSocketServer({ port: 0, host: "127.0.0.1" });
+    this.server = server;
+    await new Promise<void>((resolve) => server.once("listening", () => resolve()));
+    server.on("connection", (socket) => this.open(socket));
+    return `ws://127.0.0.1:${(server.address() as AddressInfo).port}`;
+  }
+
+  async stop(): Promise<void> {
+    for (const client of this.server?.clients ?? []) client.terminate();
+    await new Promise<void>((resolve) =>
+      this.server ? this.server.close(() => resolve()) : resolve(),
+    );
+  }
+
+  private open(socket: WebSocket): void {
+    let session: GeminiStandInSession | undefined;
+    let ends: NodeJS.Timeout | undefined;
+    socket.on("close", (code) => {
+      clearTimeout(ends);
+      if (session) session.closed = code;
+    });
+    socket.on("message", (data) => {
+      if (session) {
+        session.heard += 1;
+        return;
+      }
+      const message = JSON.parse(data.toString()) as { setup?: Record<string, unknown> };
+      if (!message.setup) return;
+      session = { setup: message.setup, heard: 0 };
+      this.sessions.push(session);
+      if (!message.setup.contextWindowCompression)
+        ends = setTimeout(
+          // i18n-exempt: Google's close reason, which the app never shows
+          () => socket.close(PAST_LENGTH, "Session exceeded maximum duration."),
+          this.sessionMs,
+        );
+      socket.send(JSON.stringify({ setupComplete: {} }));
+    });
+  }
+}
