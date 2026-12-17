@@ -13,6 +13,7 @@ import { freshDatabase } from "../../../tests/helpers/database";
 import { declareFirstmateSteps, RULE_STEP } from "../../../tests/helpers/firstmateStepStory";
 import { standingApproval } from "../../../tests/helpers/settleHarness";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
+import { merged } from "../batches/line";
 import { InboxStore } from "../storage/inboxStore";
 import type { MergeAuthorization, TaskDelivery } from "../storage/taskRecords";
 import { liveFirstmateTasks } from "../tasks/firstmateTasks";
@@ -1175,6 +1176,200 @@ describe("the standing list", () => {
         kind: "passed-over",
         place: "out-of-line",
       });
+    });
+
+    // Dec 17, in UTC: INF-14677 approved at 7:48 AM at c80221e, batch #1876 formed carrying it at
+    // 8:11 AM and merged it at 4:14 PM as 6c49721, and batch #1922 formed at 4:16 PM, before the
+    // task's kept merge read that receipt and closed the task at 4:20 PM (INF-14826).
+    it("leaves out a kept approval whose version merged with the batch before while its task closes, and lists one whose receipt names an older version", () => {
+      const f = fixture();
+      const APPROVED = Date.UTC(2026, 11, 17, 7, 48, 56);
+      const BATCH_1876 = Date.UTC(2026, 11, 17, 8, 11, 51);
+      const MERGED = Date.UTC(2026, 11, 17, 16, 14, 27);
+      const BATCH_1922 = Date.UTC(2026, 11, 17, 16, 16, 5);
+      const V677 = "c80221eea5".padEnd(40, "0");
+      const LANDED = "6c497214fa".padEnd(40, "0");
+      const member = (taskId: string, head: string) => ({
+        ...change(taskId, APPROVED),
+        head,
+        commit: head,
+      });
+      f.at(APPROVED - T0);
+      approved(f, "inf-14677", approval(APPROVED, V677, { on: "queue", head: V677, at: APPROVED }));
+      const carrying: BatchRecord = {
+        line: [],
+        receipts: [],
+        leftOut: [],
+        formed: BATCH_1876,
+        open: {
+          branch: "infinitary-batch/1876",
+          head: "a34f518b52".padEnd(40, "0"),
+          base: "65eabc65ae".padEnd(40, "0"),
+          number: 1876,
+          members: [member("inf-14677", V677)],
+          since: BATCH_1876,
+        },
+      };
+      const next = {
+        branch: "infinitary-batch/1922",
+        head: "1922".padEnd(40, "0"),
+        base: "a34f518b52".padEnd(40, "0"),
+        number: 1922,
+        members: [member("inf-14700", "b".repeat(40))],
+        since: BATCH_1922,
+      };
+      const afterMerge = merged(carrying, new Map([["inf-14677", LANDED]]), MERGED);
+      f.projects.push({
+        id: PROJECT,
+        name: PROJECT,
+        batch: { ...afterMerge, formed: BATCH_1922, open: next },
+      });
+      f.at(BATCH_1922 - T0 + 2 * 60_000);
+      expect(afterMerge.receipts).toMatchObject([
+        { taskId: "inf-14677", head: V677, number: 1876 },
+      ]);
+      expect(f.read().rows).toEqual([]);
+
+      // Had its merge continued the task instead, a newer version approved an hour later and
+      // stopped on its checks is out of the line when the next batch forms without it: the
+      // receipt the open task keeps names the older version, so that approval is a row.
+      const V2 = "d".repeat(40);
+      const APPROVED_V2 = MERGED + HOUR;
+      const LATER = APPROVED_V2 + HOUR;
+      f.at(APPROVED_V2 - T0);
+      seedDelivery(f.tasks, "inf-14677", {
+        headSha: V2,
+        mergeAuthorization: {
+          ...approval(APPROVED_V2, V2, { on: "checks", head: V2, at: APPROVED_V2 }),
+          target: { ...approval(APPROVED_V2, V2, undefined).target, branch: "inf/inf-14677" },
+        },
+      });
+      const { open: _ended, ...between } = f.projects[0]?.batch ?? afterMerge;
+      f.projects[0] = {
+        id: PROJECT,
+        name: PROJECT,
+        batch: { ...between, formed: LATER, open: { ...next, number: 1930, since: LATER } },
+      };
+      f.at(LATER - T0 + 2 * 60_000);
+      expect(f.read().rows).toMatchObject([
+        { kind: "passed-over", taskId: "inf-14677", place: "out-of-line", since: LATER },
+      ]);
+    });
+
+    // The rule, from INF-14826's goal and docs/report-sort.md's passed-over row: a task is listed
+    // as passed over exactly when its approved version, approved before the newest batch formed,
+    // is in the line or out of it, that batch never carried it, and no batch merged its newest
+    // approved version, the version its kept merge reads its receipt at.
+    it("bounded check (INF-14826): lists a passed-over row by the documented rule in every case, never for a newest approved version a batch merged", () => {
+      const FORMED = Date.UTC(2026, 11, 17, 16, 16, 5);
+      const APPROVED = "a".repeat(40);
+      const REPAIRED = "b".repeat(40);
+      const OLDER = "c".repeat(40);
+      const ID = "inf-14677";
+      const repair = {
+        fromHead: APPROVED,
+        toHead: REPAIRED,
+        newBase: "f".repeat(40),
+        impact: "none" as const,
+        changedPaths: [],
+        evidence: "The same change on the newer default branch.",
+        validation: "Ran the changed tests.",
+        generation: 1,
+        at: FORMED - 2 * HOUR,
+      };
+      const f = fixture();
+      approved(f, ID, approval(FORMED - DAY, APPROVED, undefined));
+      f.at(FORMED - T0 + 2 * 60_000);
+      let cases = 0;
+      let receiptHid = 0;
+      for (const repaired of [false, true])
+        for (const receipt of ["none", "own-newest", "own-older", "other-newest"] as const)
+          for (const place of ["out-of-line", "line", "open"] as const)
+            for (const before of [true, false])
+              for (const carried of [false, true])
+                for (const wait of ["queue", "checks"] as const) {
+                  // A change in the open batch is carried by it already.
+                  if (place === "open" && carried) continue;
+                  const newest = repaired ? REPAIRED : APPROVED;
+                  const at = before ? FORMED - HOUR : FORMED + 60_000;
+                  const kept = approval(at, APPROVED, { on: wait, head: newest, at });
+                  seedDelivery(f.tasks, ID, {
+                    headSha: newest,
+                    mergeAuthorization: {
+                      ...kept,
+                      target: { ...kept.target, branch: `inf/${ID}` },
+                      lineage: repaired ? [repair] : [],
+                    },
+                    checks: {
+                      headSha: newest,
+                      items: [{ name: "unit", state: "failure" }],
+                      complete: true,
+                      absenceDeclared: false,
+                    },
+                  });
+                  const mine = { ...change(ID, at), head: newest };
+                  const receiptAt = {
+                    none: undefined,
+                    "own-newest": { taskId: ID, head: newest },
+                    "own-older": { taskId: ID, head: repaired ? APPROVED : OLDER },
+                    "other-newest": { taskId: "other", head: newest },
+                  }[receipt];
+                  f.projects.splice(0, f.projects.length, {
+                    id: PROJECT,
+                    name: PROJECT,
+                    batch: {
+                      line: place === "line" ? [mine] : [],
+                      receipts: receiptAt
+                        ? [{ ...receiptAt, sha: "e".repeat(40), number: 1876, at: FORMED - 90_000 }]
+                        : [],
+                      leftOut: [],
+                      formed: FORMED,
+                      // Carried by the newest batch, which the captain's Stop closed, so its
+                      // changes came back; otherwise that batch is open without this one.
+                      ...(carried
+                        ? {
+                            finished: [
+                              {
+                                number: 1922,
+                                formed: FORMED,
+                                ended: FORMED + 30_000,
+                                outcome: "closed" as const,
+                                stopped: true as const,
+                                members: [
+                                  { taskId: "other", title: "other" },
+                                  { taskId: ID, title: ID },
+                                ],
+                                holds: 0,
+                              },
+                            ],
+                          }
+                        : {
+                            open: {
+                              branch: "infinitary-batch/1922",
+                              head: "9".repeat(40),
+                              base: "8".repeat(40),
+                              number: 1922,
+                              members: [
+                                { ...change("other", FORMED - HOUR), commit: "7".repeat(40) },
+                                ...(place === "open" ? [{ ...mine, commit: "6".repeat(40) }] : []),
+                              ],
+                              since: FORMED,
+                            },
+                          }),
+                    },
+                  });
+                  const newestMerged = receipt === "own-newest";
+                  const expected =
+                    !newestMerged && before && !carried && place !== "open" ? place : undefined;
+                  const row = f.read().rows.find((entry) => entry.taskId === ID);
+                  const label = JSON.stringify({ repaired, receipt, place, before, carried, wait });
+                  expect(row?.kind === "passed-over" ? row.place : undefined, label).toBe(expected);
+                  cases += 1;
+                  if (newestMerged && before && !carried && place !== "open") receiptHid += 1;
+                }
+      expect(cases).toBe(160);
+      // Each case the receipt alone keeps off: 2 repairs x 2 places x 2 waits.
+      expect(receiptHid).toBe(8);
     });
 
     it("leaves out a kept approval and a change in line approved after the newest batch formed, and the dependents once the front change is back in line", () => {

@@ -1,6 +1,7 @@
 import type { BatchChange, BatchRecord } from "@shared/batches";
 import { formatDurationShort } from "@shared/quotaSignals";
 import { encode } from "@toon-format/toon";
+import { receiptAt } from "../batches/line";
 import { lineBehind } from "../batches/lineBehind";
 import type { InboxStore } from "../storage/inboxStore";
 import type { TaskRecord } from "../storage/taskRecords";
@@ -10,7 +11,7 @@ import { keyOrId } from "../tasks/taskWriter";
 import { batchTakes } from "./batchMembership";
 import type { IdleLadder } from "./idleLadder";
 import { type KeptMergeStop, keptMergeStop } from "./keptMergeStop";
-import { keptMergeRests } from "./mergeAuthorization";
+import { candidateHead, keptMergeRests } from "./mergeAuthorization";
 import { startedBuilding } from "./nextMove";
 import { readerSavedLine, servedTaskTitle, withReaderDataReminder } from "./readerData";
 
@@ -279,7 +280,8 @@ function batchedProjects(host: StandingWorkHost): Map<string, BatchedProject> {
  * line while three batches formed without it, and the kept merge resting
  * there (`mergeInLine`) kept it off the idle row. A change approved after
  * that batch formed has not met a batch yet, and a change that batch carried
- * before it came back to the line is not passed over. One built on another
+ * before it came back to the line, or that a batch merged at its version
+ * (`receiptAt`), is not passed over. One built on another
  * task's approved version (`after`) while that task is open waits in line
  * with no note (forge.md's "Batches of your own") until that task's change is
  * carried, so it is passed over only while that task has no change in the
@@ -300,6 +302,7 @@ function passedOverChanges(
   for (const { name, record, formed, carried } of projects.values()) {
     for (const change of record.line) {
       if (change.at >= formed || carried.has(change.taskId)) continue;
+      if (receiptAt(record, change.taskId, change.head)) continue;
       if (change.after !== undefined && !closed(change.after)) {
         const behind = lineBehind(record, change.taskId, closed);
         if (!behind || restsOnChecks(host.tasks.get(behind.taskId)?.delivery)) continue;
@@ -330,8 +333,9 @@ function restsOnChecks(delivery: TaskRecord["delivery"] | undefined): boolean {
 /**
  * A kept approval a batch formed without while it had no change in the line
  * (INF-12323): the captain's approval stands on a batched project, the task
- * has no change in that project's line or open batch, and the project's
- * newest batch formed after the approval without carrying it. On Dec 11
+ * has no change in that project's line or open batch, no batch merged its
+ * newest approved version (`receiptAt`), and the project's newest batch
+ * formed after the approval without carrying it. On Dec 11
  * INF-11625's kept merge stopped on one cancelled check, out of the line,
  * and two batches formed without it while no row listed it.
  */
@@ -351,6 +355,9 @@ function outOfLine(
   const { record: batch } = project;
   if (batch.line.some((change) => change.taskId === record.id)) return;
   if (batch.open?.members.some((member) => member.taskId === record.id)) return;
+  // The next batch can form before the kept merge's next run reads this receipt and closes the
+  // task as merged (INF-14826).
+  if (receiptAt(batch, record.id, candidateHead(kept))) return;
   const stop = keptMergeStop(record.delivery);
   return {
     kind: "passed-over",
