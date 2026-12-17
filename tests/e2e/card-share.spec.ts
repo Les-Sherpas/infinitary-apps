@@ -29,6 +29,8 @@ const CLIENT = "Northwind";
 const NAME = "Sam";
 /** Words the author selects in the preview to hide them. */
 const SELECTED = "staging key";
+/** Words in the card's title, which the author selects and hides from the keyboard. */
+const TITLE_WORDS = "rounds tax";
 
 type Sent = { method: string; path: string };
 
@@ -226,6 +228,28 @@ test("Share opens the panel from the card's menu and the command, and Create lin
         .toBe(1);
       await expect(panel(page).locator("[data-share-hidden-word]")).toContainText(SELECTED);
       await expect(bodyIn(panel(page)).locator("body")).not.toContainText(SELECTED);
+      // Words in the title, which the card's markup marks as no part, and Tab moving on to Hide selected words.
+      const title = bodyIn(panel(page)).locator("[data-share-preview-title]");
+      await title.evaluate((element, words) => {
+        const node = element.firstChild;
+        const start = (node?.textContent ?? "").indexOf(words);
+        if (!node || start < 0) throw new Error(`no "${words}" in the preview's title`);
+        const range = document.createRange();
+        range.setStart(node, start);
+        range.setEnd(node, start + words.length);
+        getSelection()?.removeAllRanges();
+        getSelection()?.addRange(range);
+      }, TITLE_WORDS);
+      await title.dispatchEvent("keydown", { key: "Tab" });
+      await expect(panel(page).locator("[data-share-hide-selection]")).toBeFocused();
+      await page.keyboard.press("Enter");
+      await expect(panel(page).locator("[data-share-hidden-word]")).toHaveCount(2);
+      await expect(panel(page).locator("[data-share-hidden-word]").nth(1)).toContainText(
+        TITLE_WORDS,
+      );
+      await expect(bodyIn(panel(page)).locator("[data-share-preview-title]")).not.toContainText(
+        TITLE_WORDS,
+      );
       expect(copies(service.sent)).toEqual([]);
       await panel(page).getByRole("button", { name: m.cardShareClose(), exact: true }).click();
       await expect(panel(page)).toHaveCount(0);

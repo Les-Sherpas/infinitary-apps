@@ -105,6 +105,7 @@ export function SharePanel({ cardId, onClose }: { cardId: string; onClose: () =>
   const [dirty, setDirty] = useState(false);
   const [word, setWord] = useState("");
   const selected = useRef("");
+  const hideSelection = useRef<HTMLButtonElement>(null);
   useModalKeys(root, onClose);
 
   const build = useCallback(
@@ -284,8 +285,9 @@ export function SharePanel({ cardId, onClose }: { cardId: string; onClose: () =>
         {preview ? (
           <PreviewFrame
             preview={preview}
-            onSelection={(text) => {
+            onSelection={(text, focus) => {
               selected.current = text;
+              if (focus) hideSelection.current?.focus();
             }}
           />
         ) : refusal ? null : (
@@ -304,6 +306,7 @@ export function SharePanel({ cardId, onClose }: { cardId: string; onClose: () =>
                   variant="secondary"
                   size="sm"
                   data-share-hide-selection=""
+                  ref={hideSelection}
                   onClick={() => hide(selected.current)}
                 >
                   {m.cardShareHideSelection()}
@@ -599,7 +602,8 @@ function PreviewFrame({
   onSelection,
 }: {
   preview: SharePreview;
-  onSelection: (text: string) => void;
+  /** `focus`: the words were picked by Tab or Enter, which the bridge holds back, so the panel moves focus on. */
+  onSelection: (text: string, focus: boolean) => void;
 }) {
   const theme = useShellStore((s) => s.theme);
   const frame = useRef<HTMLIFrameElement>(null);
@@ -609,7 +613,7 @@ function PreviewFrame({
         csp: SRCDOC_FRAME_CSP,
         theme,
         style: cardStylesheet(),
-        html: `<div data-share-preview-page style="padding:var(--space-3);display:flow-root"><h1 data-share-preview-title style="font-size:var(--text-md);font-weight:500;margin:0 0 var(--space-3)">${escapeText(preview.title)}</h1>${preview.html}</div>`,
+        html: `<div data-share-preview-page data-inf-target="${PREVIEW_PAGE_PART}" style="padding:var(--space-3);display:flow-root"><h1 data-share-preview-title style="font-size:var(--text-md);font-weight:500;margin:0 0 var(--space-3)">${escapeText(preview.title)}</h1>${preview.html}</div>`,
       }),
     [preview.title, preview.html, theme],
   );
@@ -637,13 +641,17 @@ function PreviewFrame({
       }
       if (!documentId || ("document" in message && message.document !== documentId)) return;
       if (message.type === "resize") {
+        // A width of 0 is a layout before the frame's width reached it, as frameController skips (INF-4619).
+        if (message.width === 0) return;
         const border = 2;
         setHeight(Math.ceil(message.height) + border);
         if (message.initialized) setDrawn(srcdoc);
       } else if (message.type === "annotate" && message.target.span) {
         const text = message.target.excerpt.trim();
-        if (text) selected.current(text);
+        if (text) selected.current(text, message.focus);
         send({ type: "annotation", document: documentId, mode: false, queued: [] });
+      } else if (message.type === "selection-cleared") {
+        selected.current("", false);
       }
     };
     window.addEventListener("message", heard);
@@ -670,6 +678,13 @@ function PreviewFrame({
     />
   );
 }
+
+/**
+ * The bridge reports selected words only inside a marked part, and a plain-text card, a card past the marking limit
+ * and the preview's title have none, so the page's wrapper is one part around them all. Part numbers are offsets
+ * into the card's markup, so this one can never name a part the card's markup marks.
+ */
+const PREVIEW_PAGE_PART = Number.MAX_SAFE_INTEGER;
 
 function escapeText(text: string): string {
   return text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
