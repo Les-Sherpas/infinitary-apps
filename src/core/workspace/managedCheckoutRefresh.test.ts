@@ -283,6 +283,27 @@ describe("refreshManagedCheckout", () => {
       });
       expect(await workspace.folderDefaultBranch(local)).toBe("");
     });
+
+    /**
+     * INF-14995: a shared folder whose config said `core.bare=true` failed
+     * git status, and the merge's update said it had uncommitted edits, which
+     * it did not. A folder git status cannot read is refused as one git
+     * cannot read, with git's own line, and left as it is.
+     */
+    it("one whose git status fails, with git's line and never as edits", async () => {
+      const { workspace, local, merged } = await behindOrigin();
+      const head = await git(local, ["rev-parse", "HEAD"]);
+      await git(local, ["config", "core.bare", "true"]);
+      expect(await workspace.refreshManagedCheckout(local, merged)).toEqual({
+        refreshed: false,
+        cause: "unreadable",
+        branch: "main",
+        remote: merged,
+        status: { said: "fatal: this operation must be run in a work tree" },
+      });
+      expect(await git(local, ["rev-parse", "HEAD"])).toBe(head);
+      expect(await git(local, ["config", "--get", "core.bare"])).toBe("true");
+    });
   });
 
   /**
@@ -365,6 +386,14 @@ describe("refreshManagedCheckout", () => {
     it("changes nothing when where the project lives cannot be read", async () => {
       const { workspace, local, before } = await behind();
       await git(local, ["remote", "set-url", "origin", join(local, "nowhere.git")]);
+      expect(await workspace.refreshAtStart(local)).toEqual({ outcome: "unread" });
+      expect(await git(local, ["rev-parse", "HEAD"])).toBe(before);
+    });
+
+    // INF-14995: a folder git status cannot read is one that cannot be read, never one with edits.
+    it("changes nothing when git status cannot read the folder", async () => {
+      const { workspace, local, before } = await behind();
+      await git(local, ["config", "core.bare", "true"]);
       expect(await workspace.refreshAtStart(local)).toEqual({ outcome: "unread" });
       expect(await git(local, ["rev-parse", "HEAD"])).toBe(before);
     });

@@ -896,6 +896,7 @@ export class SettleService {
           ...(reach ? { reach } : {}),
           ...(refusal.remote ? { remote: refusal.remote } : {}),
           ...(refusal.fetch ? { fetch: refusal.fetch } : {}),
+          ...(refusal.status ? { status: refusal.status } : {}),
           ...(repair ? { repair: repair.record.id } : {}),
         },
       },

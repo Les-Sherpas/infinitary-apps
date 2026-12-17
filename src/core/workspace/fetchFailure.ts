@@ -1,4 +1,4 @@
-import type { FetchFailure } from "@shared/folderRefresh";
+import type { FetchFailure, StatusFailure } from "@shared/folderRefresh";
 import { keptText } from "../keptRecord";
 
 /** How long git's kept line may be: enough for a ref, a lock's path and git's reason. */
@@ -26,6 +26,27 @@ export function fetchFailureKind(caught: unknown): FetchFailure["kind"] {
  */
 export function fetchFailure(caught: unknown): FetchFailure {
   const kind = fetchFailureKind(caught);
+  const said = gitSaid(caught, kind === "other");
+  return said ? { kind, said } : { kind };
+}
+
+/**
+ * How `git status` failed on a project's folder (INF-14995), kept and served
+ * as a fetch's line is: git's own line, or why git could not start, with any
+ * sign-in in an address taken out.
+ */
+export function statusFailure(caught: unknown): StatusFailure {
+  const said = gitSaid(caught, true);
+  return said ? { said } : {};
+}
+
+/**
+ * Git's own first error line from a failure `runGitProcess` rejected with,
+ * cut to `SAID_CHARS` once any sign-in is taken out. With `ownWords`, the
+ * failure's own message stands in when git wrote nothing, as when git could
+ * not start.
+ */
+function gitSaid(caught: unknown, ownWords: boolean): string {
   const failure = caught as { stderr?: unknown; message?: unknown } | undefined;
   const lines = (text: unknown) =>
     (typeof text === "string" ? text : "")
@@ -33,15 +54,14 @@ export function fetchFailure(caught: unknown): FetchFailure {
       .map((line) => line.trim())
       .filter(Boolean);
   const stderr = lines(failure?.stderr);
-  // A git that ran and said nothing fails with "Command failed: <its command>", which says no more than the kind.
+  // A git that ran and said nothing fails with "Command failed: <its command>", which says nothing more.
   // i18n-exempt: Node's own words for a failed command, matched and never shown
   const own = lines(failure?.message).find((line) => !line.startsWith("Command failed:"));
   const line =
     stderr.find((each) => /^(fatal|error):/.test(each)) ??
     stderr[0] ??
-    (kind === "other" ? own : undefined);
-  const said = line ? keptText(withoutSignIn(line), SAID_CHARS) : "";
-  return said ? { kind, said } : { kind };
+    (ownWords ? own : undefined);
+  return line ? keptText(withoutSignIn(line), SAID_CHARS) : "";
 }
 
 /**

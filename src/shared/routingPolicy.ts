@@ -1,6 +1,11 @@
 import { z } from "zod";
 import { crewSpeedSchema } from "./crewSpeed";
-import { fetchFailureSchema, folderNoticedSchema, folderRefreshCauseSchema } from "./folderRefresh";
+import {
+  fetchFailureSchema,
+  folderNoticedSchema,
+  folderRefreshCauseSchema,
+  statusFailureSchema,
+} from "./folderRefresh";
 import {
   type IntelligenceBucket,
   intelligenceBucketSchema,
@@ -482,6 +487,8 @@ export const workShapeSchema = z.object({
         cause: folderRefreshCauseSchema,
         /** How the fetch failed, on `fetch-failed` (INF-14571); absent on a repair filed before it. */
         fetch: fetchFailureSchema.optional(),
+        /** How git status failed, on `unreadable` (INF-14995); absent on a repair filed before it. */
+        status: statusFailureSchema.optional(),
         /** The merged task whose refresh was refused, by key, or the task that found the folder. */
         after: z.string().optional(),
         /** What found the folder so (INF-572); absent on a repair a merge filed before it. */

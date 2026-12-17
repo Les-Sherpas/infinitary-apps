@@ -211,6 +211,49 @@ describe("a merge that leaves the project's folder behind (INF-549, real git)", 
   });
 
   /**
+   * INF-14995: a shared folder whose config said `core.bare=true` failed git
+   * status, and the merge's notice said it had uncommitted edits, which it
+   * did not. The notice says git could not read the folder, and the notice,
+   * the repair, its brief and the update a standing repair is told keep
+   * git's own line.
+   */
+  it("a merge whose folder git status cannot read says so, never edits, and keeps git's line", async () => {
+    const h = await behindAfterMerge();
+    rmSync(join(h.folder, "draft.txt"));
+    await run(h.folder, "config", "core.bare", "true");
+    h.ship("shipped1", "Ship the shop");
+
+    const reply = await h.supervisor.settling.settle.settleTask("shipped1", "merge-pr");
+
+    const said = "fatal: this operation must be run in a work tree";
+    expect(reply).toContain(
+      "Merged, but your project's folder was not brought up to date: git could not read it.",
+    );
+    expect(reply).not.toContain("edits");
+    const note = h.tasks.timeline("shipped1").find((event) => event.data?.folderRefresh);
+    expect(note?.data?.folderRefresh).toMatchObject({ cause: "unreadable", status: { said } });
+    const [repair] = repairOf(h.tasks, h.repo.id);
+    if (!repair) throw new Error("no repair task was filed");
+    expect(repair.shape?.in_place).toMatchObject({ cause: "unreadable", status: { said } });
+    await vi.waitFor(() => expect(h.crewmate.promptCalls).toHaveLength(1), REAL_GIT_WAIT);
+    expect(h.crewmate.promptCalls[0]).toContain(
+      `- How reading the folder failed: git status failed; git said: ${said}`,
+    );
+    h.crewmate.finishPrompt();
+    await vi.waitFor(() => expect(h.tasks.get(repair.id)?.activity).toBe("idle"), REAL_GIT_WAIT);
+
+    h.ship("shipped2", "Ship the shop again");
+    await h.supervisor.settling.settle.settleTask("shipped2", "merge-pr");
+    await vi.waitFor(() => expect(h.crewmate.promptCalls).toHaveLength(2), REAL_GIT_WAIT);
+    expect(h.crewmate.promptCalls[1]).toContain(
+      `could not bring the folder up to date either: git could not read it (git status failed; git said: ${said}).`,
+    );
+    h.crewmate.finishPrompt();
+    await vi.waitFor(() => expect(h.tasks.get(repair.id)?.activity).toBe("idle"), REAL_GIT_WAIT);
+    await h.supervisor.disposeAll();
+  });
+
+  /**
    * INF-14571: a batch settles its changes one by one, and each asked for its
    * own fetch of the same folder. Once the first brought the folder past the
    * batch, the next fetches nothing: here where the project lives is gone
