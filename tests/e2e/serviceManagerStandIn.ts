@@ -1,5 +1,4 @@
 import {
-  chmodSync,
   cpSync,
   existsSync,
   mkdirSync,
@@ -9,6 +8,7 @@ import {
   writeFileSync,
 } from "node:fs";
 import { join } from "node:path";
+import { writeNodeStandIn } from "../helpers/nodeStandIn";
 import { scratchDir } from "../helpers/scratchDirs";
 
 /**
@@ -334,14 +334,13 @@ export function serviceManagerStandIn(homeDir: string): ServiceManagerStandIn {
   const program = join(dir, process.platform === "linux" ? "systemctl" : "launchctl");
   const state = join(dir, "state");
   mkdirSync(state, { recursive: true });
-  writeFileSync(
+  writeNodeStandIn(
     program,
-    `#!${process.execPath}\n${PROGRAM.replace("__STATE__", JSON.stringify(state)).replaceAll(
+    PROGRAM.replace("__STATE__", JSON.stringify(state)).replaceAll(
       "__UNITS__",
       JSON.stringify(join(homeDir, ".config", "systemd", "user")),
-    )}`,
+    ),
   );
-  chmodSync(program, 0o755);
   const lines = (label: string, kind: "runs" | "exits") => {
     const file = join(state, `${label}.${kind}`);
     return existsSync(file) ? readFileSync(file, "utf8").split("\n").filter(Boolean) : [];

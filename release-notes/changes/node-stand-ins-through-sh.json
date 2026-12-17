@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "node-stand-ins-through-sh",
+      "reason": "Internal: every test stand-in written in Node starts through a /bin/sh launcher by Node's quoted path, so the tests run where Node is kept under a folder whose name has a space; nothing in the app changes."
+    }
+  ]
+}

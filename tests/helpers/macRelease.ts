@@ -8,6 +8,7 @@ import { basename, join } from "node:path";
 import { RELEASE_REQUIREMENT } from "../../src/core/devices/remoteDownload";
 import { BUILDS_FILE } from "../../src/core/update/releaseBuilds";
 import { buildDownloadUrl, publicTagFor } from "../../src/core/update/updateChannels";
+import { writeNodeStandIn } from "./nodeStandIn";
 import { scratchDir } from "./scratchDirs";
 
 /** INF-322: a real zip, SHA-256 and HTTPS release, with no public connection.
@@ -49,10 +50,9 @@ export async function macRelease(bundle: string, version = "0.13.0", paceMs = 0)
   const verifier = join(dir, "verify-release");
   // Appended to once a held verification starts, so a test may make it a `reachMark` first.
   const verificationReady = join(dir, "verification-ready");
-  writeFileSync(
+  writeNodeStandIn(
     verifier,
-    `#!${process.execPath}
-const fs = require('node:fs');
+    `const fs = require('node:fs');
 const args = process.argv.slice(2);
 fs.appendFileSync(${JSON.stringify(verification)}, JSON.stringify(args) + '\\n');
 const expected = ${JSON.stringify(["--verify", "--deep", "--strict", "-R", "=" + RELEASE_REQUIREMENT])};
@@ -62,7 +62,6 @@ if (fs.readFileSync(${JSON.stringify(signature)}, 'utf8') === 'hold') {
   const timer = setInterval(() => { if (fs.readFileSync(${JSON.stringify(signature)}, 'utf8') !== 'hold') { clearInterval(timer); finish(); } }, 10);
 } else finish();
 `,
-    { mode: 0o755 },
   );
   const zip = join(dir, "app.zip");
   execFileSync("/usr/bin/ditto", ["-c", "-k", "--keepParent", bundle, zip]);

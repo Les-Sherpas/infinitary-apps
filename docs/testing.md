@@ -496,6 +496,8 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
 - Test ports: a test that gives a home, a stand-in server or any other listener a loopback port takes it from `claimedPort` (`tests/helpers/claimedPort.ts`), in vitest and Playwright alike.
   A port found by listening on port 0 and closing again is free only for that moment: another worker can be handed the same one, and the home that listens second fails while its join reaches the other worker's home, refused as not that Mac (INF-698).
   A claimed port lies below every ephemeral range and stays claimed by its worker until the worker exits, so no other worker, run or port-0 listener on the computer takes it, and a home that quits can open again where it was.
+- Node stand-ins: a stand-in program written in Node starts through a `/bin/sh` launcher that names Node by its quoted path, as `writeNodeStandIn` (`tests/helpers/nodeStandIn.ts`) writes it, never through a `#!` line naming `process.execPath`.
+  The kernel ends a `#!` line's program at its first space, so that line fails with "bad interpreter" where Node is kept under a folder whose name holds one, such as `Application Support`.
 
 ## Downloads from GitHub's release server
 

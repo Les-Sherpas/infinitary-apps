@@ -6,6 +6,7 @@ import { PAIRING_LINK_PREFIX } from "@shared/devices";
 import { remoteLoginWords } from "@shared/remoteLogin";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { claimedPort } from "../../../tests/helpers/claimedPort";
+import { writeNodeStandIn } from "../../../tests/helpers/nodeStandIn";
 import {
   addChecked,
   closeEach,
@@ -522,13 +523,11 @@ it("stops and reaps packing when the receiving input fails early", async () => {
 // actual movement, not a heartbeat, renews the two-minute deadline.
 it("measures inactivity since real movement and preserves the stop reason despite SSH exit 255", async () => {
   const program = join(scratchDir("infinitary-idle-ssh-"), "ssh");
-  writeFileSync(
+  writeNodeStandIn(
     program,
-    `#!${process.execPath}
-process.on('SIGTERM', () => process.exit(255));
+    `process.on('SIGTERM', () => process.exit(255));
 require('node:readline').createInterface({ input: process.stdin }).on('line', line => console.log(line));
 `,
-    { mode: 0o755 },
   );
   vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
   let sink: import("node:stream").Writable | undefined;

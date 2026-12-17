@@ -1,5 +1,6 @@
-import { chmodSync, mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync } from "node:fs";
 import { join } from "node:path";
+import { writeNodeStandIn } from "./nodeStandIn";
 
 export type StandInTailscaleConfig = {
   /** Initial backendState emitted after start ("NeedsLogin" | "Running"). */
@@ -72,8 +73,7 @@ export function writeTailscaleStandIn(dir: string, config: StandInTailscaleConfi
     listenMap: config.listenMap ?? {},
   });
 
-  const source = `#!${process.execPath}
-import { existsSync, writeFileSync } from "node:fs";
+  const source = `import { existsSync, writeFileSync } from "node:fs";
 import { createConnection, createServer } from "node:net";
 import { createInterface } from "node:readline";
 
@@ -264,7 +264,6 @@ rl.on("line", (line) => {
 rl.on("close", shutdown);
 `;
 
-  writeFileSync(scriptPath, source, "utf8");
-  chmodSync(scriptPath, 0o755);
+  writeNodeStandIn(scriptPath, source);
   return scriptPath;
 }

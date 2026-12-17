@@ -6,6 +6,7 @@ import { deviceLabel } from "@shared/devices";
 import { remoteLoginWords } from "@shared/remoteLogin";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { macRelease } from "../../../tests/helpers/macRelease";
+import { writeNodeStandIn } from "../../../tests/helpers/nodeStandIn";
 import { reachMark } from "../../../tests/helpers/reachMark";
 import {
   addChecked,
@@ -317,10 +318,9 @@ describe.runIf(SSH_SERVER_AVAILABLE && process.platform === "darwin")(
       const home = scratchDir("infinitary-native-requirement-");
       const verifier = join(home, "verify-apple");
       const argsFile = join(home, "argv.json");
-      writeFileSync(
+      writeNodeStandIn(
         verifier,
-        `#!${process.execPath}
-const { spawnSync } = require('node:child_process');
+        `const { spawnSync } = require('node:child_process');
 const fs = require('node:fs');
 const args = process.argv.slice(2);
 fs.writeFileSync(${JSON.stringify(argsFile)}, JSON.stringify(args));
@@ -329,7 +329,6 @@ args[at] = args[at].replace(${JSON.stringify(RELEASE_REQUIREMENT)}, 'anchor appl
 const ran = spawnSync('/usr/bin/codesign', args, { stdio: 'inherit' });
 process.exit(ran.status ?? 1);
 `,
-        { mode: 0o755 },
       );
       const env = hostEnv({
         HOME: home,

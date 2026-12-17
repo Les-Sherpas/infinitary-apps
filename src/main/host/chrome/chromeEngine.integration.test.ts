@@ -23,6 +23,7 @@ import { type BrowserRules, NO_BROWSER_RULES } from "@shared/browserRules";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { chromiumTempEnv } from "../../../../tests/helpers/browserChromiumTemp";
 import { customApiCaFixture } from "../../../../tests/helpers/customApiCaFixture";
+import { writeNodeStandIn } from "../../../../tests/helpers/nodeStandIn";
 import {
   closeCollectors,
   collector,
@@ -1219,7 +1220,7 @@ require("node:fs").createReadStream(null, { fd: 3 }).on("data", (chunk) => {
   }
 });`
       : "process.exit(3);";
-    writeFileSync(path, `#!${process.execPath}\n${answer}\n`, { mode: 0o755 });
+    writeNodeStandIn(path, `${answer}\n`);
     return path;
   }
 
@@ -1254,10 +1255,9 @@ require("node:fs").createReadStream(null, { fd: 3 }).on("data", (chunk) => {
     const executable = join(dir, "chrome");
     const closed = join(dir, "closed");
     // Answers as a current Chrome, refuses to make a browser, and marks Browser.close.
-    writeFileSync(
+    writeNodeStandIn(
       executable,
-      `#!${process.execPath}
-const fs = require("node:fs");
+      `const fs = require("node:fs");
 const out = fs.createWriteStream(null, { fd: 4 });
 fs.createReadStream(null, { fd: 3 }).on("data", (chunk) => {
   for (const text of chunk.toString().split("\\0").filter(Boolean)) {
@@ -1273,7 +1273,6 @@ fs.createReadStream(null, { fd: 3 }).on("data", (chunk) => {
   }
 });
 `,
-      { mode: 0o755 },
     );
     const refusing = createChromeEngine({
       executable: () => executable,

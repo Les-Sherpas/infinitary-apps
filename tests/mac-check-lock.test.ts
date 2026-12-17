@@ -5,6 +5,7 @@ import { join, resolve } from "node:path";
 import { createInterface } from "node:readline";
 import { describe, expect, it } from "vitest";
 import { hostEnv } from "../src/core/hostEnv";
+import { writeNodeStandIn } from "./helpers/nodeStandIn";
 import { scratchDir } from "./helpers/scratchDirs";
 
 // INF-869: remove command admission after the tests tolerate heavy load.
@@ -18,8 +19,7 @@ function fixture() {
   const bin = join(root, "bin");
   mkdirSync(home);
   mkdirSync(bin);
-  const workload = `#!${process.execPath}
-if (process.env.CHECK_FAIL) process.exit(7);
+  const workload = `if (process.env.CHECK_FAIL) process.exit(7);
 if (require('node:path').basename(process.argv[1]) === 'pnpm' && process.argv[2] !== 'build') process.exit(0);
 console.log('args:' + JSON.stringify(process.argv.slice(2)));
 console.log('started:' + process.env.CHECK_NAME);
@@ -29,7 +29,7 @@ process.stdin.once('data', () => process.exit(0));
 process.stdin.once('end', () => process.exit(0));
 setInterval(() => {}, 60000);
 `;
-  for (const name of ["pnpm", "tart"]) writeFileSync(join(bin, name), workload, { mode: 0o755 });
+  for (const name of ["pnpm", "tart"]) writeNodeStandIn(join(bin, name), workload);
   writeFileSync(join(root, "workload"), workload);
   writeFileSync(
     join(bin, "sysctl"),

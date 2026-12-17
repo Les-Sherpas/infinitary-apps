@@ -11,6 +11,7 @@ import {
 import { homedir } from "node:os";
 import { isAbsolute, join, resolve } from "node:path";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
+import { writeNodeStandIn } from "../../../tests/helpers/nodeStandIn";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { ClaudeAuthBackend } from "./claudeAuth";
 import {
@@ -186,10 +187,9 @@ function recordingClient(effect: UsageEffect = "none") {
   const root = scratchDir("infinitary-renew-recording-");
   const log = join(root, "calls.jsonl");
   const executable = join(root, "claude-stand-in");
-  writeFileSync(
+  writeNodeStandIn(
     executable,
-    `#!${process.execPath}
-const fs = require('node:fs');
+    `const fs = require('node:fs');
 const path = require('node:path');
 const readline = require('node:readline');
 const args = process.argv.slice(2);
@@ -250,7 +250,6 @@ const close = () => {
 lines.on('close', close);
 process.on('SIGTERM', close);
 `,
-    { mode: 0o755 },
   );
   vi.stubEnv("INFINITARY_CLAUDE_CLI", executable);
   return () =>
