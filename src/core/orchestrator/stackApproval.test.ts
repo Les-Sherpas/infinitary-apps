@@ -1,7 +1,7 @@
 import { type BatchChange, EMPTY_BATCH_RECORD } from "@shared/batches";
 import { expect, it, vi } from "vitest";
 import { BatchHostForge } from "../../../tests/helpers/batchHost";
-import { AT, change, host, PARSER, run } from "../../../tests/helpers/combineHost";
+import { AT, change, host, PARSER, run, write } from "../../../tests/helpers/combineHost";
 import { standingApproval } from "../../../tests/helpers/settleHarness";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import { combine } from "../batches/combine";
@@ -11,6 +11,7 @@ import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
 import { RepoRegistry } from "../workspace/repoRegistry";
 import { seedProject } from "../workspace/seedProject";
+import { recordUnpushed } from "./checkedOutHead";
 import { DependencySteers } from "./idleDependencySteers";
 import { createOwnBatches } from "./ownBatches";
 import { admittedStack, originalStackBase, stackReplayFor } from "./stackApproval";
@@ -303,3 +304,192 @@ it.each(["unchanged", "changed", "clash"] as const)(
     db.close();
   },
 );
+
+/**
+ * An approved parent and the child approved on its exact head, both in line, the default branch
+ * moved under them, and the parent's working copy checked out at its approved head.
+ */
+function approvedStack() {
+  const at = host(),
+    db = openInMemoryDatabase(),
+    tasks = new TaskService({ db, strict: true });
+  const url = "https://github.com/acme/meter.git";
+  run(at.home, "config", `url.${at.bare}.insteadOf`, url);
+  const repos = new RepoRegistry(db, at.home);
+  const project = seedProject(db, {
+    id: "meter",
+    name: "Meter",
+    path: at.home,
+    origin: url,
+    delivery: "queue-pr",
+  });
+  const repo = () => repos.get(project.id)!;
+  const base = run(at.work, "rev-parse", "main");
+  const parent = change(at, PARSER);
+  const child = change(at, {
+    taskId: "csv",
+    title: "feat: export CSV",
+    files: { "src/csv.ts": "export const csv = true;\n" },
+    from: parent.head,
+    approvedAt: 3000,
+  });
+  seedTask(tasks, {
+    id: parent.taskId,
+    title: parent.title,
+    branch: parent.branch,
+    status: "completed",
+    repoDir: at.home,
+    repoId: project.id,
+    worktreeDir: at.work,
+  });
+  const later = seedTask(tasks, {
+    id: child.taskId,
+    title: child.title,
+    branch: child.branch,
+    status: "completed",
+    repoDir: at.home,
+    repoId: project.id,
+    shape: {
+      kind: "implement",
+      built_on: { task: parent.taskId, head: parent.head, branch: parent.branch },
+    },
+  });
+  const approval = (c: BatchChange) =>
+    standingApproval({
+      id: `approval-${c.taskId}`,
+      approvedHead: c.head,
+      target: {
+        repoId: project.id,
+        host: "github.com",
+        owner: "acme",
+        name: "meter",
+        delivery: "direct-pr",
+        method: "squash",
+        branch: c.branch,
+      },
+    });
+  const put = (line: BatchChange[]) =>
+    repos.recordBatch(project.id, { ...EMPTY_BATCH_RECORD, line, paused: { at: AT } });
+  const admission = (c: BatchChange, range: string) =>
+    admittedStack(tasks, tasks.get(c.taskId), repo(), c.branch, c.head, range);
+  const pa = approval(parent);
+  seedDelivery(tasks, parent.taskId, { headSha: parent.head, mergeAuthorization: pa });
+  put([{ ...parent, admission: admission(parent, base) }]);
+  const ca = { ...approval(child), stackBase: originalStackBase(tasks, later, repo(), child.head) };
+  seedDelivery(tasks, child.taskId, { headSha: child.head, mergeAuthorization: ca });
+  const admitted = {
+    ...child,
+    admission: admission(child, base),
+    base: parent.branch,
+    after: parent.taskId,
+  };
+  const movedBase = change(at, {
+    taskId: "dial",
+    title: "feat: add the dial",
+    files: { "src/dial.ts": "export const dial = true;\n" },
+    approvedAt: 1,
+  }).head;
+  run(at.work, "push", "origin", `${movedBase}:refs/heads/main`);
+  run(at.work, "checkout", "--quiet", "-B", parent.branch, parent.head);
+  /** The parent's repair onto the moved default branch, accepted under its kept approval. */
+  const repaired = (moved: string) => {
+    seedDelivery(tasks, parent.taskId, {
+      headSha: moved,
+      mergeAuthorization: {
+        ...pa,
+        lineage: [
+          {
+            fromHead: parent.head,
+            toHead: moved,
+            newBase: movedBase,
+            impact: "none",
+            changedPaths: [],
+            evidence: "Rebased the date parser.",
+            validation: "Checked the parser.",
+            generation: 1,
+            at: AT,
+          },
+        ],
+      },
+    });
+    const current = {
+      ...parent,
+      head: moved,
+      admission: admission({ ...parent, head: moved }, movedBase),
+    };
+    put([current, admitted]);
+    return current;
+  };
+  return { at, db, tasks, repo, base, parent, child, pa, admitted, movedBase, repaired };
+}
+
+/** Every order of the steps in `a` with the steps in `b`, each keeping its own order. */
+function interleavings(a: string, b: string): string[] {
+  if (!a || !b) return [a + b];
+  return [
+    ...interleavings(a.slice(1), b).map((rest) => a[0] + rest),
+    ...interleavings(a, b.slice(1)).map((rest) => b[0] + rest),
+  ];
+}
+
+// Intent: a batch carries an approved child unchanged through its parent's pure rebase
+// (follow-base.spec.ts, "three approved parts merge without rewriting the child on a pure parent
+// rebase"), wherever the check watch's read after the parent's turn falls between that rebase
+// and its push. Bound: every order of the crewmate's rebase (R) and push (P) with one read, of
+// the version pushed (C) and then of the working copy (U); the forge's reading of the pushed
+// version is read from the bare repository where the project lives.
+it.each(interleavings("RP", "CU"))(
+  "carries the child whatever the parent's check read meets: %s",
+  async (order) => {
+    const world = approvedStack();
+    const { at, tasks, parent, child, pa, admitted, movedBase } = world;
+    for (const step of order) {
+      if (step === "R") run(at.work, "rebase", "--quiet", movedBase);
+      else if (step === "P")
+        run(at.work, "push", "--quiet", "--force", "origin", `HEAD:refs/heads/${parent.branch}`);
+      else if (step === "C")
+        seedDelivery(tasks, parent.taskId, { headSha: run(at.bare, "rev-parse", parent.branch) });
+      else await recordUnpushed(tasks, parent.taskId);
+    }
+    const moved = run(at.work, "rev-parse", "HEAD");
+    const current = world.repaired(moved);
+    expect(current.admission).toEqual({ approval: pa.id, base: movedBase });
+    expect(stackReplayFor(tasks, world.repo(), admitted, current)?.original).toEqual({
+      head: parent.head,
+      base: world.base,
+    });
+    const result = await combine({
+      repoDir: at.home,
+      defaultBranch: "main",
+      changes: world.repo().batch!.line,
+      at: AT,
+      stackReplay: (c, p) => stackReplayFor(tasks, world.repo(), c, p),
+    });
+    expect(result.members.map((c) => c.head)).toEqual([moved, child.head]);
+    world.db.close();
+  },
+);
+
+// Intent: a commit past the parent's repaired version that was never pushed would be left out of
+// the batch, so the working copy's reading against that version holds the stack.
+it("holds the stack while the parent's working copy holds a commit past its repaired version", async () => {
+  const world = approvedStack();
+  const { at, tasks, parent, admitted, movedBase } = world;
+  run(at.work, "rebase", "--quiet", movedBase);
+  run(at.work, "push", "--quiet", "--force", "origin", `HEAD:refs/heads/${parent.branch}`);
+  const moved = run(at.work, "rev-parse", "HEAD");
+  const current = world.repaired(moved);
+  write(at.work, "src/parser.test.ts", "export const zoned = true;\n");
+  run(at.work, "add", "-A");
+  run(at.work, "commit", "--quiet", "-m", "test: read a zoned date");
+  const local = run(at.work, "rev-parse", "HEAD");
+  await recordUnpushed(tasks, parent.taskId);
+  expect(tasks.get(parent.taskId)?.delivery?.unpushed).toEqual({
+    pushed: moved,
+    head: local,
+    commits: [local],
+  });
+  expect(stackReplayFor(tasks, world.repo(), admitted, current)).toBeUndefined();
+  expect(world.repaired(moved).admission).toBeUndefined();
+  world.db.close();
+});

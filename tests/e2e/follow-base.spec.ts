@@ -22,6 +22,7 @@ import { hideRecord, openRecord, recordBar, recordBarButton, recordCard } from "
 import { readSavedData } from "./savedData";
 import {
   BRING_FIRST_UP_TO_DATE,
+  CHAIN,
   CHANGE_FIRST_WORK,
   type ChainPart,
   CLOSED_REPORT,
@@ -116,6 +117,11 @@ async function startChain(prefix: string, paused: boolean) {
     const saved = (id: string) =>
       readSavedData(userDataDir, (savedDb) => new TaskStore(savedDb).get(id));
     const builtOn = (id: string) => saved(id)?.shape?.built_on?.head;
+    const batch = () =>
+      readSavedData(
+        userDataDir,
+        (savedDb) => new RepoRegistry(savedDb, userDataDir).get("repo-meterlab")?.batch,
+      );
     /** The newest version the captain's kept approval of a part covers. */
     const approvedAt = (id: string) => {
       const approval = saved(id)?.delivery?.mergeAuthorization;
@@ -167,6 +173,7 @@ async function startChain(prefix: string, paused: boolean) {
       cardTitles,
       saved,
       builtOn,
+      batch,
       approvedAt,
       approve,
       heard,
@@ -182,10 +189,35 @@ async function startChain(prefix: string, paused: boolean) {
   }
 }
 
+/**
+ * A failed section keeps what the batch's carry of a part reads, beside its trace: the
+ * scratch record goes when the app closes, and the app's logs name neither.
+ */
+function keepCarryFacts(chain: Chain): void {
+  const parts = CHAIN.map((part) => {
+    const record = chain.saved(chain[part]);
+    return {
+      part,
+      task: chain[part],
+      builtOn: record?.shape?.built_on,
+      headSha: record?.delivery?.headSha,
+      unpushed: record?.delivery?.unpushed,
+      mergeAuthorization: record?.delivery?.mergeAuthorization,
+    };
+  });
+  writeFileSync(
+    test.info().outputPath("carry-facts.json"),
+    JSON.stringify({ batch: chain.batch(), parts }, null, 2),
+  );
+}
+
 async function onChain(prefix: string, section: (chain: Chain) => Promise<void>, paused = false) {
   const chain = await startChain(prefix, paused);
   try {
     await section(chain);
+  } catch (caught) {
+    keepCarryFacts(chain);
+    throw caught;
   } finally {
     await chain.launched.close();
     await chain.github.close();
@@ -334,12 +366,8 @@ test("three approved parts merge without rewriting the child on a pure parent re
         saved,
         heard,
         github,
+        batch,
       } = chain;
-      const batch = () =>
-        readSavedData(
-          chain.launched.userDataDir,
-          (db) => new RepoRegistry(db, chain.launched.userDataDir).get("repo-meterlab")?.batch,
-        );
       for (const part of ["first", "second", "third"] as const) {
         await expect.poll(cardTitles, { timeout: 120_000 }).toContain(chainTitle(part));
         await approve(part);
