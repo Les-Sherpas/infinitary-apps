@@ -316,7 +316,8 @@ export type CrewmateRestart =
 /** The task timeline's line for a renewed conversation: what changed, and that the earlier one is kept. */
 export function crewmateRenewedNote(renewal: SessionRenewal): string {
   const changed = renewal.changed.includes("prompt")
-    ? promptChangeWords(renewal.parts, "its earlier one started under")
+    ? // i18n-exempt: completes the served phrase promptChangeWords builds
+      promptChangeWords(renewal.parts, "its earlier one started under")
     : `${HERE.this}'s own instructions and skills changed since its earlier one began`;
   return `it moved to a new conversation, because ${changed}; the earlier one is kept`;
 }
@@ -328,14 +329,20 @@ export function crewmateRenewedNote(renewal: SessionRenewal): string {
  * the same; otherwise the tools or words that moved, with no cause claimed.
  */
 function promptChangeWords(parts: RenewalParts | undefined, since: string): string {
+  // i18n-exempt: served to the crewmate's restart turn and the timeline line the first mate reads
   if (parts?.update) return `the app was updated, and the instructions and tools ${since} changed`;
   // "Without an app update" only where both builds are known to be the same.
+  // i18n-exempt: served to the crewmate's restart turn and the timeline line the first mate reads
   const same = parts?.update === false ? " without an app update" : "";
+  // i18n-exempt: served to the crewmate's restart turn and the timeline line the first mate reads
   if (parts?.tools && parts.words) return `the tools and instructions ${since} changed${same}`;
+  // i18n-exempt: served to the crewmate's restart turn and the timeline line the first mate reads
   if (parts?.tools)
     return `the tools ${since} changed${same}: a tool came, went or is described differently`;
+  // i18n-exempt: served to the crewmate's restart turn and the timeline line the first mate reads
   if (parts?.words)
     return `the instructions ${since} changed${same}${same ? ", with a setting or a fact of the task such as its delivery or rigor" : ""}`;
+  // i18n-exempt: served to the crewmate's restart turn and the timeline line the first mate reads
   return `the instructions and tools ${since} changed`;
 }
 
@@ -382,7 +389,8 @@ export function crewmateRestartText(input: {
                     : restart.changed === "computer"
                       ? `your task moved to ${restart.to}, where your working copy, your evidence, your card bodies and your handed files were moved with it, in the folders your instructions name now. Paths in your earlier messages and your brief name the folders on the computer it left, so use the ones your instructions name now.`
                       : restart.changed.includes("prompt")
-                        ? `${promptChangeWords(restart.parts, "you started this task under")}. ${kept}`
+                        ? // i18n-exempt: served to the crewmate, never shown to a person
+                          `${promptChangeWords(restart.parts, "you started this task under")}. ${kept}`
                         : `${HERE.this}'s own instructions and skills changed since your earlier conversation began. ${kept}`;
   return [
     `Your conversation has restarted: ${why} Your earlier conversation is not in this one.`,

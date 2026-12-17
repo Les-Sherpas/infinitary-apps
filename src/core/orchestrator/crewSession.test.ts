@@ -325,8 +325,12 @@ it("names an update only when the builds differ, and otherwise what moved", () =
   expect(why()).toBe(
     "Your conversation has restarted: the instructions and tools you started this task under changed.",
   );
-  for (const parts of [{ update: false, words: true }, { tools: true }, undefined])
-    expect(why(parts)).not.toContain("updated");
+  const unclaimed: (RenewalParts | undefined)[] = [
+    { update: false, words: true },
+    { tools: true },
+    undefined,
+  ];
+  for (const parts of unclaimed) expect(why(parts)).not.toContain("updated");
 });
 
 // A user's report: GPT-6.x Sol crew sessions summarized near 483,600 tokens,
