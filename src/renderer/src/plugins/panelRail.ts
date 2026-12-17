@@ -14,11 +14,13 @@ import { z } from "zod";
  * A panel on its rail, from its own code (FI3-1014 piece 5; the captain's
  * answer on FI3-1014: "Its own code, in a page kept running while it is
  * collapsed"). A panel's page keeps running while its dock is collapsed,
- * so the panel says what it holds - `rail.summarize`, drawn by the app in
- * its header as its own chrome - and a panel whose presence is
- * `{ "code": true }` decides whether it shows at all (`rail.show`); off its
- * rail, its page runs on out of sight. Host-owned view state, a plain
- * external store like the rail's: the core never knows what a page said.
+ * until it is let go (docs/ui-plugins.md, "A panel let go"), so the panel
+ * says what it holds - `rail.summarize`, drawn by the app in its header as
+ * its own chrome - and a panel whose presence is `{ "code": true }` decides
+ * whether it shows at all (`rail.show`); off its rail, its page runs out of
+ * sight until it is let go, and `rail.keep` hands its next page its place.
+ * Host-owned view state, a plain external store like the rail's: the core
+ * never knows what a page said.
  */
 
 /** The ids a panel's frame speaks to its rail through (`inf.action`). */

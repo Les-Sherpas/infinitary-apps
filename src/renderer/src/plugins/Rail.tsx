@@ -46,7 +46,8 @@ import { SidePanelChrome } from "./SidePanelChrome";
  * That is the whole of "empty means invisible": no measurement, no flag, no
  * frame of chrome before the first data arrives. A panel whose own code
  * took it off its rail (piece 5), or one the window's project focus takes
- * off (docs/project-focus.md), stays in it, hidden, so its page runs on;
+ * off (docs/project-focus.md), stays in it, hidden, so its page runs on
+ * until it is let go;
  * a hidden panel is not a shown one, so it docks nothing. The left rail
  * opens with the create-your-own-panel slot while it shows (./CreatePanelSlot).
  */
@@ -271,18 +272,24 @@ function PanelMount({
   }, [focusAsked, panel.id]);
   // A panel that speaks for itself (piece 5): what it said it holds, and
   // whether its own code has it on its rail. Off it, the chrome stays in
-  // place, hidden, so its page runs on and comes back as it was.
+  // place, hidden, so its page runs on until it is let go and comes back
+  // as it was.
   const said = useRailSaid(panel.id);
   const speaks = panel.rail !== undefined;
   // Off for the window's project focus (docs/project-focus.md, "Panels and
-  // the focus"): the same out-of-sight place, so it keeps its page, its
-  // place, its collapse and the More pick, and comes back as it was.
+  // the focus"): the same out-of-sight place, so it keeps its page until
+  // it is let go, its place, its collapse and the More pick, and comes back
+  // as it was.
   const offForProject = offForFocus(useRailLayout(), panel.id, useHeldFocus());
   const offRail = (panel.rail?.decides === true && said.shown !== true) || offForProject;
   // Out of sight a minute in a window at rest, its page is let go and
-  // born again when it shows ("A panel let go", docs/ui-plugins.md).
+  // born again when it shows ("A panel let go", docs/ui-plugins.md). Only
+  // a body kept out of sight has a page to let go: a collapsed panel that
+  // does not speak has none.
+  const keepBody = speaks || folded || overflow;
   const outOfSight = collapsed || offRail || overflow;
-  const letGo = usePanelLetGo(panel.id, outOfSight && content !== null, resting);
+  const bodyHidden = outOfSight && (keepBody || !collapsed) && content !== null;
+  const letGo = usePanelLetGo(panel.id, bodyHidden, resting);
   useKeptScroll(panel.id, letGo, content !== null);
   const summary = collapsed && speaks ? said.summary : null;
   const toggle = () => {
@@ -356,7 +363,7 @@ function PanelMount({
       offRail={offRail}
       folded={folded}
       held={held}
-      keepBody={speaks || folded || overflow}
+      keepBody={keepBody}
       title={panel.title}
       attribution={panel.attribution}
       running={busy}
@@ -458,7 +465,7 @@ function useKeptScroll(id: string, letGo: boolean, mounted: boolean): void {
 /**
  * A Tier-2 panel's template in the frame vehicle, inside the host's chrome
  * (docs/ui-plugins.md, phase 2). The mount lives as long as the panel has
- * something to show; its data is pushed over the bridge from the reads the
+ * something to show and is not let go; its data is pushed over the bridge from the reads the
  * plugin declared, and it raises no action: a template is display. A
  * `fill` panel's frame takes the body's height; a `content` panel's
  * follows the document's own height as the bridge reports it, from zero,

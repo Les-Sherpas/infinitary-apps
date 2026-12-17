@@ -1,7 +1,8 @@
 import type { FmEvent } from "@shared/events";
 import type { FeedLine } from "@shared/feed";
+import type { PersonalStoreChange } from "@shared/personal/manifest";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { letGoTimer, watchReads } from "./panelLetGo";
+import { letGoTimer, watchReads, watchStore } from "./panelLetGo";
 import { COALESCE_MS, type ReadApi, ReadExecutor } from "./reads/executor";
 
 /**
@@ -99,11 +100,37 @@ describe("a panel out of sight in a window at rest", () => {
     panel.sight(true);
     panel.rest(true);
     time.advance(MINUTE);
+    time.advance(30_000);
     panel.wake();
     expect(seen).toEqual([true, false]);
     time.advance(MINUTE - 1);
     expect(seen).toEqual([true, false]);
     time.advance(1);
+    expect(seen).toEqual([true, false, true]);
+  });
+
+  // Review of the let-go change: a read that moves every few seconds (such
+  // as computers.resources) would otherwise restart its renderer every minute.
+  it("stays once what it reads wakes it within seconds of being let go", () => {
+    const { time, seen, panel } = timer();
+    panel.sight(true);
+    panel.rest(true);
+    time.advance(MINUTE);
+    time.advance(2_000);
+    panel.wake();
+    time.advance(10 * MINUTE);
+    expect(seen).toEqual([true, false]);
+  });
+
+  it("is let go again after a touch once a quick wake kept it", () => {
+    const { time, seen, panel } = timer();
+    panel.sight(true);
+    panel.rest(true);
+    time.advance(MINUTE);
+    panel.wake();
+    panel.rest(false);
+    panel.rest(true);
+    time.advance(MINUTE);
     expect(seen).toEqual([true, false, true]);
   });
 
@@ -116,6 +143,62 @@ describe("a panel out of sight in a window at rest", () => {
     expect(seen).toEqual([]);
     panel.resume();
     expect(seen).toEqual([true]);
+  });
+});
+
+/**
+ * The review's rule for the let-go timer (formal verification, bounded): a
+ * panel that shows, or any panel while the window is in use, is never let
+ * go, whatever order its sight, the window's rest, a read's wake, the
+ * timer's stop and resume and the clock's steps come in. Every sequence of
+ * up to five of these events runs on the real timer.
+ */
+describe("the let-go rule over every order of events", () => {
+  type Step = { name: string; run: (t: ReturnType<typeof timer>) => void };
+  const STEPS: Step[] = [
+    { name: "shows", run: (t) => t.panel.sight(false) },
+    { name: "hides", run: (t) => t.panel.sight(true) },
+    { name: "touched", run: (t) => t.panel.rest(false) },
+    { name: "rests", run: (t) => t.panel.rest(true) },
+    { name: "wake", run: (t) => t.panel.wake() },
+    { name: "stop", run: (t) => t.panel.stop() },
+    { name: "resume", run: (t) => t.panel.resume() },
+    { name: "+2s", run: (t) => t.time.advance(2_000) },
+    { name: "+30s", run: (t) => t.time.advance(30_000) },
+    { name: "+60s", run: (t) => t.time.advance(MINUTE) },
+  ];
+  const LENGTH = 5;
+
+  it(`holds for every sequence of up to ${LENGTH} events`, () => {
+    let sequences = 0;
+    const broken: string[] = [];
+    const walk = (prefix: number[]) => {
+      if (prefix.length > 0) {
+        sequences += 1;
+        const t = timer();
+        let outOfSight = false;
+        let resting = false;
+        for (const index of prefix) {
+          const step = STEPS[index];
+          if (!step) throw new Error(`no step ${index}`);
+          step.run(t);
+          if (step.name === "shows") outOfSight = false;
+          if (step.name === "hides") outOfSight = true;
+          if (step.name === "touched") resting = false;
+          if (step.name === "rests") resting = true;
+          const letGo = t.seen.at(-1) ?? false;
+          if (letGo && (!outOfSight || !resting)) {
+            broken.push(prefix.map((i) => STEPS[i]?.name).join(", "));
+            return;
+          }
+        }
+      }
+      if (prefix.length === LENGTH) return;
+      for (let index = 0; index < STEPS.length; index++) walk([...prefix, index]);
+    };
+    walk([]);
+    expect(broken.slice(0, 3)).toEqual([]);
+    expect(sequences).toBe(111_110);
   });
 });
 
@@ -224,5 +307,44 @@ describe("the reads of a page let go", () => {
       () => (woke += 1),
     );
     expect(woke).toBe(1);
+  });
+});
+
+/** A personal panel's store, as the window hears its changes (`inf:plugins:db`). */
+function storeChanges() {
+  const listeners = new Set<(change: PersonalStoreChange) => void>();
+  return {
+    onChange(listener: (change: PersonalStoreChange) => void) {
+      listeners.add(listener);
+      return () => void listeners.delete(listener);
+    },
+    write(change: PersonalStoreChange) {
+      for (const listener of [...listeners]) listener(change);
+    },
+  };
+}
+
+// Review of the let-go change: a panel's background task writes its store at
+// rest, and its collapsed header follows it.
+describe("the store of a page let go", () => {
+  it("wakes it once when its own slice changes, and not for a draft or another panel", () => {
+    const store = storeChanges();
+    let woke = 0;
+    watchStore(store.onChange, "standup", () => (woke += 1));
+    store.write({ extensionId: "standup", key: "items", draft: true });
+    store.write({ extensionId: "reading-list", key: "items" });
+    expect(woke).toBe(0);
+    store.write({ extensionId: "standup", key: "items" });
+    store.write({ extensionId: "standup", key: "summary" });
+    expect(woke).toBe(1);
+  });
+
+  it("stops hearing the store once the page is born again", () => {
+    const store = storeChanges();
+    let woke = 0;
+    const stop = watchStore(store.onChange, "standup", () => (woke += 1));
+    stop();
+    store.write({ extensionId: "standup", key: "items" });
+    expect(woke).toBe(0);
   });
 });

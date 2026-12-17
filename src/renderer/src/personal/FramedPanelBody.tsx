@@ -19,6 +19,7 @@ import {
   useSyncExternalStore,
 } from "react";
 import { usePanelKeys } from "../app/keyHints";
+import { pressesSoFar } from "../app/presses";
 import { useShellStore } from "../app/store";
 import type { PanelCardBodyProps, PanelSource } from "../plugins/contributions";
 import { FrameMount, PANEL_UNRESPONSIVE_LINE } from "../plugins/frames/FrameMount";
@@ -338,18 +339,22 @@ export function FramedPanelBody({ content }: { content: FramedPanelContent }) {
   // F6 into the panel: the window gave its frame focus; the count tells its
   // document to put focus where a person starts in it. A page born again
   // after it was let go may hear the ask before its document is born: the
-  // frame takes focus, and the count is pushed, once it is.
-  const focusWaiting = useRef(false);
+  // frame takes focus, and the count is pushed, once it is - unless the
+  // person pressed again meanwhile, whose press decides where focus goes
+  // (docs/keyboard.md, "Cards and frames").
+  const focusWaiting = useRef<number | null>(null);
   useEffect(() => {
     if (draft) return;
     return onPanelFocus(id, () => {
       if (born) setFocus((n) => n + 1);
-      else focusWaiting.current = true;
+      else focusWaiting.current = pressesSoFar();
     });
   }, [born, draft, id]);
   useEffect(() => {
-    if (!born || !focusWaiting.current) return;
-    focusWaiting.current = false;
+    if (!born || focusWaiting.current === null) return;
+    const asked = focusWaiting.current;
+    focusWaiting.current = null;
+    if (pressesSoFar() !== asked) return;
     focusFrame(frame());
     setFocus((n) => n + 1);
   }, [born, frame]);
@@ -385,7 +390,7 @@ export function FramedPanelBody({ content }: { content: FramedPanelContent }) {
           store,
           state,
           onBorn: () => setBorn(true),
-          ...(draft ? {} : { onEnd: (reads: LiveRead[]) => noteEndedReads(id, reads) }),
+          ...(draft ? {} : { onEnd: (reads: LiveRead[]) => noteEndedReads(id, reads, id) }),
           onUnresponsive: () => {
             notePanelStopped(drawn);
             if (source === "personal" && !draft) {

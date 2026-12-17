@@ -701,20 +701,23 @@ Every panel of the one shape keeps its body mounted while its dock is collapsed 
 A summary part may be an age instead of words, `{ since: ms }`: the header draws it in the feed's words (`feedRelativeAge`: now, 3m, 2h, 1d) and moves it each minute (`shortParts`, `useMinuteClock` in `Rail.tsx`), so Activity's collapsed line keeps its age current with no page to tick it.
 
 The rail docks only while it holds a shown panel (`[data-rail]:has(> [data-side-panel]:not([hidden]))` in `design/styles.css`), so a hidden panel takes no width.
-In a frame the three calls are actions (`PANEL_RAIL_ACTIONS`) and `collapsed` rides view state.
+In a frame the four calls are actions (`PANEL_RAIL_ACTIONS`), and `collapsed` and `kept` ride view state.
 
 ### A panel let go
 
 The captain's answer on the plan for less memory at rest: "Let it go after a minute: saves about 60 MB; reopening it waits for it to load".
-A side panel's page that is out of sight - collapsed or folded, off its rail by its own code or the project focus, or gathered into More - for a minute while the window is at rest (`useAtRest`, a minute with no pointer move, key, scroll, focus or press in a card's frame, as the stage's prepared card) is let go: `Rail.tsx` stops drawing its body, so its frame and its renderer process end, while its chrome and what its code last said stay (`usePanelLetGo`, `src/renderer/src/plugins/panelLetGo.ts`).
+A side panel's page that is out of sight with its body kept - collapsed or folded while it speaks for itself, off its rail by its own code or the project focus, or gathered into More - for a minute while the window is at rest (`useAtRest`, a minute with no pointer move, key, scroll, focus or press in a card's frame, as the stage's prepared card) is let go: `Rail.tsx` stops drawing its body, so its frame and its renderer process end, while its chrome and what its code last said stay (`usePanelLetGo`, `src/renderer/src/plugins/panelLetGo.ts`).
 Each panel that is born again keeps its own site and process (`docs/live-prototype-security.md`).
-The page is born again when the panel shows, when the window is touched, or when one of the reads the page held live would deliver a value other than the last it drew: as the frame ends, `FrameMountSpec.onEnd` hands the reads it held (`FrameSubscriptions.liveReads`), and the window watches them on the shared executor under the same grant until one moves (`watchReads`).
-So a new feed line still moves Activity's collapsed line, and Tasks still puts itself on its rail when a first task arrives, with nobody at the window; a page woken this way is let go again after another quiet minute.
+The page is born again when the panel shows, when the window is touched, when one of the reads the page held live would deliver a value other than the last it drew, or when its own store slice changes: as the frame ends, `FrameMountSpec.onEnd` hands the reads it held (`FrameSubscriptions.liveReads`) and the extension whose store it was bound to, and the window watches the reads on the shared executor under the same grant (`watchReads`) and the store's changes (`watchStore`) until one moves.
+What the window keeps for a let-go page goes when it is born again or the panel leaves the rail.
+So a new feed line still moves Activity's collapsed line, Tasks still puts itself on its rail when a first task arrives, and a personal panel's background task still moves its header, with nobody at the window; a page woken this way is let go again after another quiet minute.
+A page woken within ten seconds of being let go (`PANEL_RESTLESS_MS`) reads something that moves every few seconds, such as `computers.resources`, so it stays until the panel shows or the window is touched, rather than restart its renderer every minute.
+While a page is let go its own timers stop: an age in its header is an age part, which the window keeps current.
 A read that can no longer be watched wakes the page at once; a read that fails does not, since the page born again shows the failure once it is in sight.
 
 Reopening keeps what a person saw.
 The page starts from what the panel kept (`rail.kept`), and the rail puts its body back at the scroll place it had, once the page born again is tall enough, unless the person scrolls, presses or types in the body first (`useKeptScroll`).
-An F6 ask, or a header button's or command's press, that comes before the new page is born waits for it: the frame takes focus and the page hears the ask once it is born.
+An F6 ask, or a header button's or command's press, that comes before the new page is born waits for it: the frame takes focus and the page hears the ask once it is born, unless the person pressed another key or clicked meanwhile (`pressesSoFar`, docs/keyboard.md, "Cards and frames").
 Only the window lets a page go; the phone keeps a panel's page as it was, so it pushes no `kept` and its pages keep nothing.
 
 ### The panel library grows (piece 6)

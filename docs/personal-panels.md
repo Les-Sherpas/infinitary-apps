@@ -485,7 +485,7 @@ In the frame realm: a sandboxed frame at a host of its own, loading the app's ow
 | `tasks` | its moves, when its manifest asks | the moves the captain agreed to, the same way |
 | `settings` | `change` for the settings its manifest's `actions` names, while the captain's click or key is in the panel; this computer's own window only | the settings the captain agreed to, the same way |
 | `integrations` | `list`, `show`, `call` and `on` over the integrations its manifest names, each action under its rule in Settings | the integrations the captain agreed to, the same way |
-| `rail` (the panel itself) | whether it is collapsed, what it says it holds, and with `presence` `{ "code": true }` whether it shows and, off its rail, why | the same, its page running while collapsed or off its rail |
+| `rail` (the panel itself) | whether it is collapsed, what it last kept, what it says it holds, and with `presence` `{ "code": true }` whether it shows and, off its rail, why | the same, its page running while collapsed or off its rail until it is let go, and `keep` for its next page's `kept` |
 
 Nothing else is reachable, and the frame proves it rather than asks for it: no network (fetch, beacons, sockets, images or frames from a host), no `window.infinitary`, no parent page, no storage, no top-level navigation or popups, no `eval` or `new Function`, no module that is not its own or the lib's (`docs/live-prototype-security.md`, "The frame realm").
 A panel that wedges its event loop is torn down to a quiet line with a Retry; one that throws shows "This panel stopped drawing."

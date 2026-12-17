@@ -1637,7 +1637,7 @@ declare module "@infinitary/contracts" {
    * it shows or what it reads changes; \`kept\` hands the new page its place.
    */
   export type PanelRail = {
-    /** It is collapsed now: its page runs on, out of sight. */
+    /** It is collapsed now: its page runs on, out of sight, until it is let go. */
     collapsed: boolean;
     /**
      * What this panel last kept (\`keep\`) as this page was born, or null: its

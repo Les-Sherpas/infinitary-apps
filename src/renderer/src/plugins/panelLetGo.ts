@@ -1,3 +1,4 @@
+import type { PersonalStoreChange } from "@shared/personal/manifest";
 import { useEffect, useMemo, useState } from "react";
 import { type Clock, PREPARED_REST_MS, realClock } from "../app/stage/atRest";
 import type { LiveRead } from "./frames/frameSubscriptions";
@@ -9,18 +10,31 @@ import type { ReadExecutor } from "./reads/executor";
  * out of sight - collapsed, off its rail, or gathered into More - for a
  * minute while nobody touches the window is let go, which ends its renderer
  * process, as the stage lets its prepared card go. It is born again when it
- * shows, when the window is touched, or when a read its page held would
- * deliver something other than what it last drew, so what its header says
- * and whether it is on its rail stay its own code's.
+ * shows, when the window is touched, when a read its page held would
+ * deliver something other than what it last drew, or when its own store
+ * changes, so what its header says and whether it is on its rail stay its
+ * own code's.
  */
 export const PANEL_LET_GO_MS = PREPARED_REST_MS;
+
+/**
+ * A page its data wakes this soon after it was let go reads something that
+ * moves every few seconds (such as `computers.resources`): letting it go
+ * again would only restart its renderer every minute, so it stays until the
+ * window is touched or the panel shows.
+ */
+export const PANEL_RESTLESS_MS = 10_000;
 
 export type LetGoTimer = {
   /** Whether the panel is out of sight now; going out of sight starts its minute. */
   sight: (outOfSight: boolean) => void;
   /** Whether the window is at rest now. */
   rest: (resting: boolean) => void;
-  /** Something the page reads moved: it is born again and its minute starts over. */
+  /**
+   * Something the page reads moved: it is born again and its minute starts
+   * over, or, woken within `restlessMs` of being let go, it stays until the
+   * panel shows or the window is touched.
+   */
   wake: () => void;
   /** Stops its timer; `resume` arms it again from what it was last told. */
   stop: () => void;
@@ -36,15 +50,19 @@ export function letGoTimer(
   ms: number,
   onChange: (letGo: boolean) => void,
   clock: Clock = realClock,
+  restlessMs: number = PANEL_RESTLESS_MS,
 ): LetGoTimer {
   let outOfSight = false;
   let resting = false;
   let since = clock.now();
   let letGo = false;
+  let letGoAt = 0;
+  let restless = false;
   let timer: unknown;
   const set = (value: boolean) => {
     if (value === letGo) return;
     letGo = value;
+    if (value) letGoAt = clock.now();
     onChange(value);
   };
   const clear = () => {
@@ -54,7 +72,7 @@ export function letGoTimer(
   };
   const arm = () => {
     clear();
-    if (!outOfSight || !resting) return set(false);
+    if (!outOfSight || !resting || restless) return set(false);
     const wait = since + ms - clock.now();
     if (wait <= 0) return set(true);
     set(false);
@@ -68,14 +86,17 @@ export function letGoTimer(
       if (next === outOfSight) return;
       outOfSight = next;
       if (next) since = clock.now();
+      else restless = false;
       arm();
     },
     rest(next) {
       if (next === resting) return;
       resting = next;
+      if (!next) restless = false;
       arm();
     },
     wake() {
+      if (letGo && clock.now() - letGoAt < restlessMs) restless = true;
       since = clock.now();
       arm();
     },
@@ -84,12 +105,20 @@ export function letGoTimer(
   };
 }
 
-/** The reads each panel's page held live as it ended, by panel id. */
-const ended = new Map<string, LiveRead[]>();
+/**
+ * What each panel's page held as it ended, by panel id: its live reads and
+ * the extension whose store it was bound to. An entry lives only until the
+ * page is born again or the panel leaves the rail.
+ */
+const ended = new Map<string, { reads: readonly LiveRead[]; store: string | null }>();
 
-/** A panel's page ended, holding these reads live. */
-export function noteEndedReads(panel: string, reads: LiveRead[]): void {
-  ended.set(panel, reads);
+/** A panel's page ended, holding these reads live and bound to `store`'s slice, if any. */
+export function noteEndedReads(
+  panel: string,
+  reads: readonly LiveRead[],
+  store: string | null = null,
+): void {
+  ended.set(panel, { reads, store });
 }
 
 /**
@@ -111,7 +140,6 @@ export function watchReads(
   };
   const stops: (() => void)[] = [];
   for (const read of reads) {
-    const last = JSON.stringify(read.last);
     try {
       stops.push(
         executor.subscribe(
@@ -119,7 +147,11 @@ export function watchReads(
           read.args,
           {
             onValue: (value) => {
-              if (JSON.stringify(value) !== last) fire();
+              // Most pushes hand back what the page drew; identity settles
+              // them without serializing the board or the feed.
+              if (value !== read.last && JSON.stringify(value) !== JSON.stringify(read.last)) {
+                fire();
+              }
             },
             // A failing read draws its failure in the page once it shows; at
             // rest it would only bring the page back to fail again.
@@ -138,8 +170,25 @@ export function watchReads(
 }
 
 /**
+ * Watches an extension's store for a change to its panel's own slice (never
+ * its draft's), and calls `onChange` once at the first.
+ */
+export function watchStore(
+  changes: (listener: (change: PersonalStoreChange) => void) => () => void,
+  extensionId: string,
+  onChange: () => void,
+): () => void {
+  let fired = false;
+  return changes((change) => {
+    if (fired || change.extensionId !== extensionId || change.draft === true) return;
+    fired = true;
+    onChange();
+  });
+}
+
+/**
  * Whether `panel`'s page is let go now: out of sight for a minute while the
- * window is at rest, and nothing it reads has moved since.
+ * window is at rest, and nothing it reads or keeps has moved since.
  */
 export function usePanelLetGo(panel: string, outOfSight: boolean, resting: boolean): boolean {
   const [letGo, setLetGo] = useState(false);
@@ -150,11 +199,24 @@ export function usePanelLetGo(panel: string, outOfSight: boolean, resting: boole
   }, [timer]);
   useEffect(() => timer.sight(outOfSight), [timer, outOfSight]);
   useEffect(() => timer.rest(resting), [timer, resting]);
-  // The page has ended by now: its reads were noted as it unmounted, in
-  // the commit that let it go, before this effect runs.
+  // The page has ended by now: what it held was noted as it unmounted, in
+  // the commit that let it go, before this effect runs. Born again, the
+  // page notes afresh at its next end, so the entry goes.
   useEffect(() => {
-    if (!letGo) return;
-    return watchReads(appReadExecutor(), ended.get(panel) ?? [], () => timer.wake());
+    if (!letGo) {
+      ended.delete(panel);
+      return;
+    }
+    const page = ended.get(panel);
+    const stopReads = watchReads(appReadExecutor(), page?.reads ?? [], timer.wake);
+    const stopStore = page?.store
+      ? watchStore(window.infinitary.plugins.db.onChange, page.store, timer.wake)
+      : undefined;
+    return () => {
+      stopReads();
+      stopStore?.();
+    };
   }, [letGo, panel, timer]);
+  useEffect(() => () => void ended.delete(panel), [panel]);
   return letGo;
 }
