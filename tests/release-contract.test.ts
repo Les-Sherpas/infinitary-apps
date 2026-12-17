@@ -8,6 +8,7 @@ import {
   mkdirSync,
   readdirSync,
   readFileSync,
+  realpathSync,
   rmSync,
   statSync,
   writeFileSync,
@@ -18,6 +19,7 @@ import { describe, expect, it, vi } from "vitest";
 import { buildFseventsdRestartHelper } from "../scripts/build-load-supervisor.ts";
 import { ARCHES, manifestEntry } from "../scripts/ensure-bundled-git.ts";
 import { SIGNING_TEAMS } from "../scripts/release-signing-team.ts";
+import { hostEnv } from "../src/core/hostEnv";
 import { BUNDLE_ID, HOMEPAGE, renderCask } from "../src/core/update/tapPublication";
 import {
   buildUpdateTarget,
@@ -1359,27 +1361,88 @@ describe("the alpha (roadmap 1.2)", () => {
     // with no trailing punctuation riding into the link.
   });
 
-  const brew = (() => {
+  // `brew --repository` answers before Homebrew reads or writes anything of
+  // its own; `brew --version` already fills the checkout's git description cache.
+  const homebrew = (() => {
     try {
-      execFileSync("brew", ["--version"], { stdio: "ignore" });
-      return true;
+      return execFileSync("brew", ["--repository"], {
+        encoding: "utf8",
+        stdio: ["ignore", "pipe", "ignore"],
+      }).trim();
     } catch {
-      return false;
+      return null;
     }
   })();
 
-  it.skipIf(!brew)(
+  /**
+   * A Homebrew of its own, as tests/cask-consumers.test.ts makes one: a clone
+   * of the installed checkout (its objects borrowed read-only), copies of its
+   * vendored Ruby and gems, and a scratch HOME, cache, logs and temp.
+   * `brew style` turns on developer mode, removes the legacy analytics key and
+   * installs the style gems in the Homebrew that runs it (#1356), so that
+   * Homebrew is never the installed one.
+   */
+  function scratchHomebrew(installed: string, dir: string) {
+    const prefix = join(dir, "homebrew");
+    const home = join(dir, "home");
+    mkdirSync(home);
+    mkdirSync(join(dir, "tmp"));
+    // Nothing of the machine's own Homebrew, git or XDG configuration rides along.
+    const env: NodeJS.ProcessEnv = {};
+    for (const [key, value] of Object.entries(hostEnv())) {
+      if (!/^(HOMEBREW_|XDG_|GIT_)/.test(key)) env[key] = value;
+    }
+    Object.assign(env, {
+      HOME: home,
+      GIT_CONFIG_NOSYSTEM: "1",
+      HOMEBREW_CACHE: join(dir, "cache"),
+      HOMEBREW_LOGS: join(dir, "logs"),
+      HOMEBREW_TEMP: join(dir, "tmp"),
+      HOMEBREW_DEVELOPER: "1",
+      HOMEBREW_NO_AUTO_UPDATE: "1",
+      HOMEBREW_NO_ANALYTICS: "1",
+      HOMEBREW_NO_ENV_HINTS: "1",
+    });
+    execFileSync("git", ["clone", "--quiet", "--shared", installed, prefix], {
+      env,
+      stdio: ["ignore", "pipe", "pipe"],
+    });
+    for (const vendored of ["portable-ruby", "bundle"]) {
+      const from = join(installed, "Library", "Homebrew", "vendor", vendored);
+      // Style gems the installed Homebrew already has are reused; Homebrew
+      // fetches missing ones into the copy.
+      if (existsSync(from)) {
+        const to = join(prefix, "Library", "Homebrew", "vendor", vendored);
+        // Without verbatimSymlinks, cpSync rewrites portable Ruby's relative
+        // `current` link to point back into the installed Homebrew.
+        cpSync(from, to, {
+          recursive: true,
+          verbatimSymlinks: true,
+          mode: constants.COPYFILE_FICLONE,
+        });
+        // A read-only installed Homebrew gives read-only copies, which Homebrew's
+        // gem setup could not write and the scratch cleanup could not remove.
+        execFileSync("chmod", ["-R", "u+w", to]);
+      }
+    }
+    return { brew: join(prefix, "bin", "brew"), env };
+  }
+
+  it.skipIf(homebrew === null)(
     "passes Homebrew's own style cops (the real consumer's read of both casks)",
     () => {
+      const work = realpathSync(scratchDir("infinitary-cask-"));
       // Homebrew reads a file as a cask by its place under Casks/, as in the tap.
-      const dir = join(scratchDir("infinitary-cask-"), "Casks");
+      const dir = join(work, "Casks");
       mkdirSync(dir);
       const stable = join(dir, "infinitary.rb");
       const alpha = join(dir, "infinitary@alpha.rb");
       writeFileSync(stable, stableCask);
       writeFileSync(alpha, alphaCask);
+      const { brew, env } = scratchHomebrew(homebrew as string, work);
       expect(() =>
-        execFileSync("brew", ["style", "--except-cops=Cask/InstallSteps", stable, alpha], {
+        execFileSync(brew, ["style", "--except-cops=Cask/InstallSteps", stable, alpha], {
+          env,
           stdio: ["ignore", "pipe", "pipe"],
           timeout: 120_000,
         }),

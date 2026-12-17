@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "brew-style-test-scratch-homebrew",
+      "reason": "Test-only: the release contract's Homebrew style test runs a scratch clone of the installed Homebrew with its own HOME, so a local run no longer changes the developer's Homebrew; the app is unchanged."
+    }
+  ]
+}
