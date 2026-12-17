@@ -2999,6 +2999,76 @@
       <string>작업 %1$ld개를 완전히 삭제했어요.</string>
     </dict>
   </dict>
+  <key>settingsHomeUpdateConfirmFollowers</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>%2$@은(는) 그다음 스스로 따라가요.</string>
+    </dict>
+  </dict>
+  <key>settingsHomeUpdateStopsJobCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>%1$ld개</string>
+    </dict>
+  </dict>
+  <key>settingsHomeUpdateStopsJobs</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>백그라운드 작업 %1$ld개가 다시 시작할 때 멈춰요.</string>
+    </dict>
+  </dict>
+  <key>settingsHomeUpdateStopsTasks</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>실행 중인 작업 %1$ld개가 최대 %2$@분 동안 하던 일을 마치고, 다시 시작한 뒤 이어서 진행돼요.</string>
+    </dict>
+  </dict>
+  <key>settingsHomeUpdateWaitingCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>실행 중인 작업 %1$ld개가 하던 일을 마치기를 기다리고 있어요.</string>
+    </dict>
+  </dict>
   <key>settingsIntegrationsActionCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

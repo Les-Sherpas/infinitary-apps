@@ -5,7 +5,7 @@ source:
   "#the-sections":
     "08a7ecd211af637e"
   "#general":
-    "afebfe4d9750ce5e"
+    "4d08e39a17869528"
   "#appearance":
     "501de18110f14488"
   "#fonts":
@@ -95,6 +95,7 @@ description: 設定的每個部分裡有什麼；這裡說明「一般」和「�
   請看 [哪些東西會離開你的電腦](/zh-hant/what-leaves-your-computer/#diagnostics-the-one-switch-that-sends-to-us)。
 - **版本** 會寫出你執行的版本，並能再次打開你看過的每一份版本說明。
   在它底下，Infinitary 會說明你是否已經是最新版本，並附上像 **檢查更新** 這樣的按鈕。
+  在控制大副的電腦上，更新區域會改為先顯示大副所在的電腦，然後是跟隨它版本的每台電腦。
   請看 [更新與移除 Infinitary](/zh-hant/update-and-remove/)。
 
 在你的組織管理的電腦上，「一般」還會顯示 **由你的組織設定**：組織的原則關閉了什麼，以及每項設定來自哪裡。

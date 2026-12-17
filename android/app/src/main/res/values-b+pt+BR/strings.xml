@@ -6389,6 +6389,61 @@
     <string name="settingsGeneralYourPanels">Seus painéis</string>
     <string name="settingsGeneralYourPanelsOn">Os painéis que seu imediato criou para você e os que você adicionou. Desligado, todos saem até você ligá-los de novo.</string>
     <string name="settingsGeneralYourPanelsSafeMode">Desligados porque o app fechou duas vezes logo depois de abrir. Ligue-os de novo quando quiser.</string>
+    <string name="settingsHomeFollowerAfter">Acompanha sozinho depois de %1$s.</string>
+    <string name="settingsHomeFollowerAfterHere">Acompanha sozinho depois deste computador.</string>
+    <string name="settingsHomeFollowerAsks">Espera você atualizá-lo em Dispositivos.</string>
+    <string name="settingsHomeFollowerAway">Acompanha na próxima vez que se conectar.</string>
+    <string name="settingsHomeFollowerBehind">Atualizando sozinho para a %1$s.</string>
+    <string name="settingsHomeFollowerCannot">Não consegue se atualizar sozinho.</string>
+    <string name="settingsHomeFollowerFailed">Não foi possível obter a %1$s.</string>
+    <string name="settingsHomeFollowerGetting">Obtendo a %3$s para igualar %1$s: %2$s%%.</string>
+    <string name="settingsHomeFollowerGettingHere">Obtendo a %2$s para igualar este computador: %1$s%%.</string>
+    <string name="settingsHomeFollowerNewer">Executa uma versão mais nova que %1$s. Atualize %1$s para igualar.</string>
+    <string name="settingsHomeFollowerNewerHere">Executa uma versão mais nova que este computador. Atualize este computador para igualar.</string>
+    <string name="settingsHomeFollowerOpenDevices">Abrir Dispositivos</string>
+    <string name="settingsHomeFollowerOutOfReach">Acompanha %1$s quando voltar a estar ao alcance.</string>
+    <string name="settingsHomeFollowerRestart">Reiniciar %1$s</string>
+    <string name="settingsHomeFollowerRestarting">Reiniciando na %1$s.</string>
+    <string name="settingsHomeFollowerSame">Mesma versão.</string>
+    <string name="settingsHomeFollowerWaiting">Tem a %1$s e reinicia nela quando ninguém o estiver usando.</string>
+    <string name="settingsHomeFollowerWaitingHere">Tem a %1$s e reinicia nela quando você parar de usá-lo.</string>
+    <string name="settingsHomeUpdateCheckFailed">Não foi possível verificar atualizações em %1$s.</string>
+    <string name="settingsHomeUpdateChecksLater">Verificar daqui funciona quando %1$s executar um Infinitary mais novo.</string>
+    <plurals name="settingsHomeUpdateConfirmFollowers">
+        <item quantity="one">%2$s acompanha sozinho depois.</item>
+        <item quantity="many">%2$s acompanham sozinhos depois.</item>
+        <item quantity="other">%2$s acompanham sozinhos depois.</item>
+    </plurals>
+    <string name="settingsHomeUpdateFirstMate">Imediato</string>
+    <string name="settingsHomeUpdateFollowers">Computadores que acompanham %1$s</string>
+    <string name="settingsHomeUpdateFollowersHere">Computadores que acompanham este computador</string>
+    <string name="settingsHomeUpdateOutOfReach">%1$s está fora de alcance, então a atualização dele não pode ser lida.</string>
+    <string name="settingsHomeUpdateOwnCheck">A versão %2$s está disponível, pela verificação que %1$s faz sozinho a cada 4 horas.</string>
+    <string name="settingsHomeUpdateSavesThere">Atualizar salva primeiro o trabalho em andamento lá.</string>
+    <plurals name="settingsHomeUpdateStopsJobCount">
+        <item quantity="one">%1$s processo</item>
+        <item quantity="many">%1$s processos</item>
+        <item quantity="other">%1$s processos</item>
+    </plurals>
+    <plurals name="settingsHomeUpdateStopsJobs">
+        <item quantity="one">%1$s processo em segundo plano para no reinício.</item>
+        <item quantity="many">%1$s processos em segundo plano param no reinício.</item>
+        <item quantity="other">%1$s processos em segundo plano param no reinício.</item>
+    </plurals>
+    <string name="settingsHomeUpdateStopsJobsLabel">Processos em segundo plano</string>
+    <string name="settingsHomeUpdateStopsList">O que para</string>
+    <plurals name="settingsHomeUpdateStopsTasks">
+        <item quantity="one">%1$s tarefa em andamento tem até %2$s minutos para terminar o que está rodando e continua depois do reinício.</item>
+        <item quantity="many">%1$s tarefas em andamento têm até %2$s minutos para terminar o que estão rodando e continuam depois do reinício.</item>
+        <item quantity="other">%1$s tarefas em andamento têm até %2$s minutos para terminar o que estão rodando e continuam depois do reinício.</item>
+    </plurals>
+    <string name="settingsHomeUpdateStopsTasksLabel">Tarefas em andamento</string>
+    <string name="settingsHomeUpdateThisComputer">Este computador</string>
+    <plurals name="settingsHomeUpdateWaitingCount">
+        <item quantity="one">Esperando %1$s tarefa em andamento terminar o que está rodando.</item>
+        <item quantity="many">Esperando %1$s tarefas em andamento terminarem o que estão rodando.</item>
+        <item quantity="other">Esperando %1$s tarefas em andamento terminarem o que estão rodando.</item>
+    </plurals>
     <string name="settingsHooks">Hooks</string>
     <string name="settingsHooksAfter">Depois de uma chamada</string>
     <string name="settingsHooksBefore">Antes de uma chamada</string>
@@ -7702,8 +7757,12 @@
     <string name="settingsTwoHomes">Outro computador também diz que executa seu imediato, depois de assumir por conta própria.</string>
     <string name="settingsTwoHomesNamed">%1$s também diz que executa seu imediato, depois de assumir por conta própria.</string>
     <string name="settingsTwoHomesStay">Este computador fica com %1$s. Mantenha um em Ajustes → Dispositivos em qualquer um dos dois; o outro então deixa de executar seu imediato e mantém uma cópia.</string>
+    <string name="settingsUpdateChannelAbout">Stable acompanha as versões publicadas. Alpha inclui também as versões iniciais. Trocar de canal nunca instala uma versão mais antiga.</string>
     <string name="settingsUpdateChannelCask">Esta cópia segue o cask do Homebrew %1$s.</string>
     <string name="settingsUpdateChannelCommand">Para atualizar esta cópia, execute</string>
+    <string name="settingsUpdateChannelFollowsHere">Todos os computadores acompanham a versão deste computador.</string>
+    <string name="settingsUpdateChannelFollowsHome">Todos os computadores acompanham a versão de %1$s.</string>
+    <string name="settingsUpdateChannelSetThere">O canal de atualização de %1$s é definido naquele computador.</string>
     <string name="settingsUsageAttributionRecorded">Alguns registros são de antes de os modelos serem guardados separadamente: eles nomeiam o modelo registrado na época, e totais antigos do Claude podem incluir outros modelos.</string>
     <string name="settingsUsageAttributionRequested">Nomeado pelo modelo que o app pediu; o provedor não disse qual modelo respondeu.</string>
     <string name="settingsUsageAttributionServed">Nomeado pelo provedor que respondeu.</string>
@@ -8731,6 +8790,7 @@
     <string name="viewLineControlOff">não pode ser controlado daqui</string>
     <string name="viewModelCheckUpdateThere">Atualize o Infinitary em %1$s antes de verificar novos modelos aqui.</string>
     <string name="viewOwnListOutOfReach">%1$s está fora de alcance. Tente de novo quando ele voltar.</string>
+    <string name="viewOwnUpdatePastHome">Este computador acompanha o computador do imediato, que executa a %1$s. Atualize aquele computador primeiro.</string>
     <string name="viewPillControlOff">Este computador aceita trabalho para seu imediato em %1$s. Ele não pode controlá-lo. Para controlá-lo daqui, ative Pode controlar seu imediato para este computador em Ajustes → Dispositivos em %1$s.</string>
     <string name="viewPillNewer">%1$s tem uma versão mais recente do Infinitary. Atualize o Infinitary neste computador para fazer alterações.</string>
     <string name="viewPillNewerHears">%1$s tem um Infinitary mais novo. Seu imediato continua ouvindo suas mensagens, e os botões voltam quando o Infinitary deste computador for atualizado.</string>

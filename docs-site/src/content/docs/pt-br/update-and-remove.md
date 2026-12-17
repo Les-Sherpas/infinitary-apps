@@ -15,7 +15,7 @@ source:
   "#stable-or-alpha":
     "0f0cd436ad84740e"
   "#your-other-computers-and-your-phone":
-    "25f753e1ca7bb333"
+    "ae414cd61de183b3"
   "#remove-infinitary":
     "6659f0c5d2ba7679"
   "#what-deletes-your-saved-work":
@@ -127,11 +127,15 @@ Uma cópia do Homebrew executa a atualização do Homebrew assim que o Homebrew 
 Em um PC com Windows, o trabalho mantém a própria cópia do Infinitary, separada do app instalado, desde a primeira atualização; depois, o app nesse PC executa o instalador, e esse trabalho continua rodando.
 Quando esse app não consegue se atualizar sozinho, como uma cópia de um pacote .deb ou .rpm, que pede uma senha, a linha dele e um cartão dizem o que fazer lá.
 
-De um computador que controla o seu imediato, você também pode atualizar o computador onde fica o seu imediato.
-Ajustes → **Geral** tem uma linha para o Infinitary nesse computador.
-Quando esse computador tiver uma atualização pronta, aperte **Atualizar** seguido do nome dele.
-O Infinitary pergunta primeiro: ele nomeia o trabalho em andamento que termina antes do reinício e diz que alguém precisa estar nesse computador se a nova versão não iniciar.
+Em um computador que controla o seu imediato, as atualizações começam no computador onde fica o seu imediato, já que todos os outros computadores seguem depois a versão dele.
+No fim de Ajustes → **Geral**, a área de atualização começa com a linha desse computador, marcada **Imediato**: a versão dele, em que pé está a atualização e quando ele verificou pela última vez.
+**Verificar atualizações** ao lado verifica agora para esse computador, assim como **Verificar atualizações** na busca de comandos, **Verificar Atualizações…** no menu Infinitary e o botão redondo no canto superior direito.
+Quando ele tiver uma atualização pronta, aperte **Atualizar** seguido do nome dele.
+O Infinitary verifica mais uma vez e então pergunta primeiro: ele nomeia a versão, os computadores que o seguem, o trabalho em andamento que termina antes do reinício e diz que alguém precisa estar nesse computador se a nova versão não iniciar.
 Enquanto esse trabalho é salvo, **Atualizar mais tarde** deixa a atualização para depois.
+Abaixo dela, uma linha para cada um dos seus outros computadores mostra a versão dele e até onde ele já seguiu; o computador em que você está é marcado **Este computador**, e um computador que precisa de você lá oferece **Abrir Dispositivos**.
+No computador em que você está, **Canal de atualização** define o canal do computador onde fica o seu imediato, que todos os outros computadores seguem.
+O computador em que você está nunca oferece nem instala uma versão mais nova que a do computador onde fica o seu imediato.
 Seu celular também pode iniciar essa atualização, depois de perguntar a você primeiro.
 Veja [Seus outros computadores](/pt-br/your-other-computers/) e [iPhone e iPad](/pt-br/iphone-and-ipad/).
 

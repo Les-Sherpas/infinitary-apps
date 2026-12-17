@@ -5961,6 +5961,51 @@
     <string name="settingsGeneralYourPanels">Bảng của bạn</string>
     <string name="settingsGeneralYourPanelsOn">Các bảng thuyền phó đã xây dựng cho bạn và những bảng bạn tự thêm. Tắt sẽ hạ tất cả xuống cho đến khi bạn bật lại.</string>
     <string name="settingsGeneralYourPanelsSafeMode">Đã tự tắt sau khi ứng dụng đóng hai lần ngay sau khi khởi chạy. Hãy bật lại khi bạn sẵn sàng.</string>
+    <string name="settingsHomeFollowerAfter">Tự cập nhật theo sau %1$s.</string>
+    <string name="settingsHomeFollowerAfterHere">Tự cập nhật theo sau máy tính này.</string>
+    <string name="settingsHomeFollowerAsks">Chờ bạn cập nhật trong Thiết bị.</string>
+    <string name="settingsHomeFollowerAway">Sẽ cập nhật theo vào lần kết nối tới.</string>
+    <string name="settingsHomeFollowerBehind">Đang tự cập nhật lên %1$s.</string>
+    <string name="settingsHomeFollowerCannot">Không thể tự cập nhật theo.</string>
+    <string name="settingsHomeFollowerFailed">Không tải được %1$s.</string>
+    <string name="settingsHomeFollowerGetting">Đang tải %3$s để khớp với %1$s, %2$s%%.</string>
+    <string name="settingsHomeFollowerGettingHere">Đang tải %2$s để khớp với máy tính này, %1$s%%.</string>
+    <string name="settingsHomeFollowerNewer">Đang chạy phiên bản mới hơn %1$s. Hãy cập nhật %1$s để khớp.</string>
+    <string name="settingsHomeFollowerNewerHere">Đang chạy phiên bản mới hơn máy tính này. Hãy cập nhật máy tính này để khớp.</string>
+    <string name="settingsHomeFollowerOpenDevices">Mở Thiết bị</string>
+    <string name="settingsHomeFollowerOutOfReach">Sẽ theo %1$s khi trở lại trong tầm với.</string>
+    <string name="settingsHomeFollowerRestart">Khởi động lại %1$s</string>
+    <string name="settingsHomeFollowerRestarting">Đang khởi động lại với %1$s.</string>
+    <string name="settingsHomeFollowerSame">Cùng phiên bản.</string>
+    <string name="settingsHomeFollowerWaiting">Đã có %1$s và sẽ khởi động lại khi không còn ai sử dụng.</string>
+    <string name="settingsHomeFollowerWaitingHere">Đã có %1$s và sẽ khởi động lại khi bạn rời khỏi máy này.</string>
+    <string name="settingsHomeUpdateCheckFailed">Không kiểm tra được bản cập nhật trên %1$s.</string>
+    <string name="settingsHomeUpdateChecksLater">Có thể kiểm tra từ đây khi %1$s chạy Infinitary mới hơn.</string>
+    <plurals name="settingsHomeUpdateConfirmFollowers">
+        <item quantity="other">Sau đó %2$s sẽ tự cập nhật theo.</item>
+    </plurals>
+    <string name="settingsHomeUpdateFirstMate">Thuyền phó</string>
+    <string name="settingsHomeUpdateFollowers">Các máy tính theo %1$s</string>
+    <string name="settingsHomeUpdateFollowersHere">Các máy tính theo máy tính này</string>
+    <string name="settingsHomeUpdateOutOfReach">%1$s đang ngoài tầm với, nên không đọc được bản cập nhật của máy đó.</string>
+    <string name="settingsHomeUpdateOwnCheck">Đã có phiên bản %2$s, theo lần kiểm tra mà %1$s tự thực hiện mỗi 4 giờ.</string>
+    <string name="settingsHomeUpdateSavesThere">Cập nhật sẽ lưu công việc đang chạy ở đó trước.</string>
+    <plurals name="settingsHomeUpdateStopsJobCount">
+        <item quantity="other">%1$s công việc</item>
+    </plurals>
+    <plurals name="settingsHomeUpdateStopsJobs">
+        <item quantity="other">%1$s công việc chạy nền sẽ dừng khi khởi động lại.</item>
+    </plurals>
+    <string name="settingsHomeUpdateStopsJobsLabel">Công việc chạy nền</string>
+    <string name="settingsHomeUpdateStopsList">Những gì sẽ dừng</string>
+    <plurals name="settingsHomeUpdateStopsTasks">
+        <item quantity="other">%1$s tác vụ đang chạy có tối đa %2$s phút để hoàn tất phần đang chạy, rồi tiếp tục sau khi khởi động lại.</item>
+    </plurals>
+    <string name="settingsHomeUpdateStopsTasksLabel">Tác vụ đang chạy</string>
+    <string name="settingsHomeUpdateThisComputer">Máy tính này</string>
+    <plurals name="settingsHomeUpdateWaitingCount">
+        <item quantity="other">Đang chờ %1$s tác vụ đang chạy hoàn tất phần đang chạy.</item>
+    </plurals>
     <string name="settingsHooks">Hook</string>
     <string name="settingsHooksAfter">Sau lệnh gọi</string>
     <string name="settingsHooksBefore">Trước lệnh gọi</string>
@@ -7222,8 +7267,12 @@
     <string name="settingsTwoHomes">Một máy tính khác cũng nói rằng nó đang chạy thuyền phó của bạn sau một lần tiếp quản riêng.</string>
     <string name="settingsTwoHomesNamed">%1$s cũng nói rằng nó đang chạy thuyền phó của bạn sau một lần tiếp quản riêng.</string>
     <string name="settingsTwoHomesStay">Máy tính này vẫn đi theo %1$s. Hãy chọn giữ một máy trong Cài đặt → Thiết bị trên một trong hai máy; máy còn lại sẽ ngừng chạy thuyền phó và giữ một bản sao.</string>
+    <string name="settingsUpdateChannelAbout">Stable theo các bản phát hành chính thức. Alpha có cả các bản phát hành sớm. Đổi kênh không bao giờ cài phiên bản cũ hơn.</string>
     <string name="settingsUpdateChannelCask">Bản này theo cask Homebrew %1$s.</string>
     <string name="settingsUpdateChannelCommand">Để cập nhật bản này, hãy chạy</string>
+    <string name="settingsUpdateChannelFollowsHere">Mọi máy tính đều theo phiên bản của máy tính này.</string>
+    <string name="settingsUpdateChannelFollowsHome">Mọi máy tính đều theo phiên bản của %1$s.</string>
+    <string name="settingsUpdateChannelSetThere">Kênh cập nhật của %1$s được đặt trên chính máy tính đó.</string>
     <string name="settingsUsageAttributionRecorded">Một số mục ghi đến từ thời điểm các mô hình chưa được tách riêng: chúng ghi tên mô hình tại thời điểm đó, và tổng số cũ của Claude có thể bao gồm các mô hình khác.</string>
     <string name="settingsUsageAttributionRequested">Ghi theo tên mô hình ứng dụng yêu cầu; nhà cung cấp không cho biết mô hình nào đã trả lời.</string>
     <string name="settingsUsageAttributionServed">Ghi theo tên do nhà cung cấp đã trả lời báo về.</string>
@@ -8205,6 +8254,7 @@
     <string name="viewLineControlOff">không điều khiển được từ đây</string>
     <string name="viewModelCheckUpdateThere">Cập nhật Infinitary trên %1$s trước khi kiểm tra mô hình mới ở đây.</string>
     <string name="viewOwnListOutOfReach">%1$s đang ngoài tầm với. Hãy thử lại khi máy trở lại.</string>
+    <string name="viewOwnUpdatePastHome">Máy tính này theo máy tính của thuyền phó, máy đó đang chạy %1$s. Hãy cập nhật máy tính đó trước.</string>
     <string name="viewPillControlOff">Máy tính này nhận công việc cho thuyền phó của bạn trên %1$s. Máy không điều khiển được thuyền phó. Để điều khiển từ đây, hãy bật Có thể điều khiển thuyền phó của bạn cho máy tính này trong Cài đặt → Thiết bị trên %1$s.</string>
     <string name="viewPillNewer">%1$s đang chạy bản Infinitary mới hơn. Hãy cập nhật Infinitary trên máy tính này để thực hiện thay đổi.</string>
     <string name="viewPillNewerHears">%1$s đang chạy bản Infinitary mới hơn. Thuyền phó của bạn vẫn nhận được tin nhắn, và các nút sẽ hiện lại sau khi bạn cập nhật Infinitary trên máy tính này.</string>

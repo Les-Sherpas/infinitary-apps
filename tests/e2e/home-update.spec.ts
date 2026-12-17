@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { expect, type Locator, test } from "@playwright/test";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { PROTOCOL_VERSION } from "../../src/shared/ipc";
+import { UPDATE_NOTICES, UPDATE_STEP_WORDS } from "../../src/shared/updateWords";
 import { scratchDir } from "../helpers/scratchDirs";
 import { endCommands, run, runEnv } from "./commandRun";
 import { type LaunchedApp, launchApp } from "./launch";
@@ -55,18 +56,39 @@ async function viewJoining(home: LaunchedApp): Promise<LaunchedApp> {
   return view;
 }
 
-/** The view opens the row by command search and presses Update by keys, which asks first. */
+/**
+ * The view opens the row by command search, where the first mate's computer
+ * leads (INF-14651's plan): Check for updates reads that computer's release
+ * source now, and Update by keys asks first, naming the version and the
+ * computers that follow it.
+ */
 async function armFromView(view: LaunchedApp, shots: string): Promise<Locator> {
   await runFromSearch(view.app, view.page, "updates.home");
   const row = view.page.locator("[data-home-update]");
   await expect(row).toHaveAttribute("data-home-update", "offered");
-  await expect(row).toContainText(m.viewHomeUpdateOffered({ name: HOME, version: OFFERED }));
+  await expect(row).toContainText(m.settingsHomeUpdateFirstMate());
+  await expect(row.locator("[data-home-update-line]")).toContainText(
+    UPDATE_NOTICES.available(OFFERED),
+  );
+  await runFromSearch(view.app, view.page, "updates.check");
+  await expect(row.locator("[data-home-update-line]")).toContainText(
+    UPDATE_STEP_WORDS.checked("now"),
+  );
+  await expect(row.locator(`[data-home-follower-here]`)).toContainText(VIEW);
+  // The captain's pick on INF-14651 (others_shown=rows): each computer that
+  // follows shows its own step, here connected on the same version.
+  await expect(row.locator(`[data-home-follower-here]`)).toHaveAttribute(
+    "data-home-follower",
+    "same",
+  );
   await regionShot(row, test.info().outputPath(`${shots}-offered.png`));
   await pressKey(
     row.getByRole("button", { name: m.viewHomeUpdateButton({ name: HOME }) }),
     "Enter",
   );
   await untilFocused(row.locator("[data-home-update-confirm]"));
+  await expect(row).toContainText(m.viewHomeUpdateConfirmTitle({ name: HOME, version: OFFERED }));
+  await expect(row).toContainText(m.settingsHomeUpdateConfirmFollowers({ count: 1, names: VIEW }));
   await expect(row).toContainText(m.viewHomeUpdateConfirmNoUndo({ name: HOME }));
   return row;
 }

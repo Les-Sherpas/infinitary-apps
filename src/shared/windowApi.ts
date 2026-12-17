@@ -1185,6 +1185,10 @@ export type FirstmateApi = {
       status: () => Promise<HomeUpdate>;
       install: (options?: UpdateInstallOptions) => Promise<HomeUpdate>;
       later: () => Promise<HomeUpdate>;
+      /** Reads the first mate's computer's release source now (`home-update-check.md`). */
+      check: () => Promise<HomeUpdate>;
+      /** Sets the first mate's computer's update channel, which every computer follows. */
+      setChannel: (channel: UpdateChannel) => Promise<HomeUpdate>;
     };
   };
   /** The release notes the app showed (docs/release-notes.md "Reading a note again"). */

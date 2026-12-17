@@ -426,6 +426,14 @@ export class JobManager {
     return this.jobs.size;
   }
 
+  /** Each task with background commands running here now, by its id, and how many it runs. */
+  runningByOwner(): Map<string, number> {
+    const owners = new Map<string, number>();
+    for (const job of this.jobs.values())
+      owners.set(job.ownerId, (owners.get(job.ownerId) ?? 0) + 1);
+    return owners;
+  }
+
   hasRunningJobs(ownerId: string): boolean {
     for (const job of this.jobs.values()) {
       if (job.ownerId === ownerId) return true;

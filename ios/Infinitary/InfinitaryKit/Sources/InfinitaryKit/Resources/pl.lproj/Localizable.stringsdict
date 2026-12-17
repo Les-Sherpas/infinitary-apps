@@ -4283,6 +4283,106 @@
       <string>Usunięto trwale %1$ld zadania.</string>
     </dict>
   </dict>
+  <key>settingsHomeUpdateConfirmFollowers</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Potem komputer %2$@ zaktualizuje się sam.</string>
+      <key>few</key>
+      <string>Potem komputery %2$@ zaktualizują się same.</string>
+      <key>many</key>
+      <string>Potem komputery %2$@ zaktualizują się same.</string>
+      <key>other</key>
+      <string>Potem komputery %2$@ zaktualizują się same.</string>
+    </dict>
+  </dict>
+  <key>settingsHomeUpdateStopsJobCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld proces</string>
+      <key>few</key>
+      <string>%1$ld procesy</string>
+      <key>many</key>
+      <string>%1$ld procesów</string>
+      <key>other</key>
+      <string>%1$ld procesu</string>
+    </dict>
+  </dict>
+  <key>settingsHomeUpdateStopsJobs</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld proces w tle zatrzyma się przy ponownym uruchomieniu.</string>
+      <key>few</key>
+      <string>%1$ld procesy w tle zatrzymają się przy ponownym uruchomieniu.</string>
+      <key>many</key>
+      <string>%1$ld procesów w tle zatrzyma się przy ponownym uruchomieniu.</string>
+      <key>other</key>
+      <string>%1$ld procesu w tle zatrzyma się przy ponownym uruchomieniu.</string>
+    </dict>
+  </dict>
+  <key>settingsHomeUpdateStopsTasks</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld trwające zadanie ma do %2$@ min na dokończenie tego, co wykonuje, a po ponownym uruchomieniu zostanie wznowione.</string>
+      <key>few</key>
+      <string>%1$ld trwające zadania mają do %2$@ min na dokończenie tego, co wykonują, a po ponownym uruchomieniu zostaną wznowione.</string>
+      <key>many</key>
+      <string>%1$ld trwających zadań ma do %2$@ min na dokończenie tego, co wykonują, a po ponownym uruchomieniu zostanie wznowionych.</string>
+      <key>other</key>
+      <string>%1$ld trwającego zadania ma do %2$@ min na dokończenie tego, co wykonuje, a po ponownym uruchomieniu zostanie wznowione.</string>
+    </dict>
+  </dict>
+  <key>settingsHomeUpdateWaitingCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Oczekiwanie, aż %1$ld trwające zadanie skończy to, co wykonuje.</string>
+      <key>few</key>
+      <string>Oczekiwanie, aż %1$ld trwające zadania skończą to, co wykonują.</string>
+      <key>many</key>
+      <string>Oczekiwanie, aż %1$ld trwających zadań skończy to, co wykonują.</string>
+      <key>other</key>
+      <string>Oczekiwanie, aż %1$ld trwającego zadania skończy to, co wykonuje.</string>
+    </dict>
+  </dict>
   <key>settingsIntegrationsActionCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

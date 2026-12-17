@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "first-mates-computer-leads-updates",
+      "kind": "improvement",
+      "title": "Updates start at the first mate's computer",
+      "body": "On a computer that controls your first mate, Settings → General now opens its update area with the computer where your first mate lives, since every other computer follows its version. Check for updates beside Update checks that computer now, as do the update notice, command search and the app menu. Update names the version and the computers that follow it before it starts, and a row for each of your other computers shows its version and how far it has caught up. The Update channel there sets that computer's channel, and the computer you are at never offers a version newer than it.",
+      "area": "updates",
+      "picture": {
+        "dark": "first-mates-computer-leads-updates-dark.webp",
+        "light": "first-mates-computer-leads-updates-light.webp",
+        "alt": "Settings, General on a computer that controls Mac mini: the Mac mini row tagged First mate with Check for updates beside Update Mac mini, and this computer listed below as following it"
+      },
+      "docsSite": ["update-and-remove", "settings"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

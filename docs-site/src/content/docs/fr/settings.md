@@ -5,7 +5,7 @@ source:
   "#the-sections":
     "08a7ecd211af637e"
   "#general":
-    "afebfe4d9750ce5e"
+    "4d08e39a17869528"
   "#appearance":
     "501de18110f14488"
   "#fonts":
@@ -95,6 +95,7 @@ Voir [Vos autres ordinateurs](/fr/your-other-computers/).
   Voir [Ce qui quitte votre ordinateur](/fr/what-leaves-your-computer/#diagnostics-the-one-switch-that-sends-to-us).
 - **Version** nomme la version que vous utilisez, et rouvre chaque note de version qui vous a été montrée.
   En dessous, Infinitary indique si vous êtes à jour, avec un bouton comme **Rechercher les mises à jour**.
+  Sur un ordinateur qui pilote votre second, la zone de mise à jour s’ouvre plutôt sur l’ordinateur où vit votre second, puis sur chaque ordinateur qui suit sa version.
   Voir [Mettre à jour et supprimer Infinitary](/fr/update-and-remove/).
 
 Sur un ordinateur que gère votre organisation, Général affiche aussi **Défini par votre organisation** : ce que sa stratégie désactive, et d’où vient chaque réglage.

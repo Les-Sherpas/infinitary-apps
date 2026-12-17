@@ -5,7 +5,7 @@ source:
   "#the-sections":
     "08a7ecd211af637e"
   "#general":
-    "afebfe4d9750ce5e"
+    "4d08e39a17869528"
   "#appearance":
     "501de18110f14488"
   "#fonts":
@@ -95,6 +95,7 @@ Consulta [Tus otras computadoras](/es/your-other-computers/).
   Consulta [Lo que sale de tu computadora](/es/what-leaves-your-computer/#diagnostics-the-one-switch-that-sends-to-us).
 - **Versión** nombra la versión que usas, y vuelve a abrir cada nota de versión que se te mostró.
   Debajo, Infinitary dice si estás al día, con un botón como **Buscar actualizaciones**.
+  En una computadora que controla a tu primer oficial, la zona de actualización empieza en cambio por la computadora donde vive tu primer oficial, y luego por cada computadora que sigue su versión.
   Consulta [Actualizar y quitar Infinitary](/es/update-and-remove/).
 
 En una computadora que administra tu organización, General también muestra **Establecido por tu organización**: lo que su directiva desactiva y de dónde viene cada ajuste.

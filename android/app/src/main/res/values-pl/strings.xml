@@ -6603,6 +6603,66 @@
     <string name="settingsGeneralYourPanels">Twoje panele</string>
     <string name="settingsGeneralYourPanelsOn">Panele zbudowane dla ciebie przez pierwszego oficera oraz te dodane przez ciebie. Wyłączenie chowa je wszystkie, dopóki nie włączysz ich ponownie.</string>
     <string name="settingsGeneralYourPanelsSafeMode">Wyłączone, bo aplikacja dwa razy zamknęła się tuż po uruchomieniu. Włącz je ponownie, gdy uznasz, że to dobry moment.</string>
+    <string name="settingsHomeFollowerAfter">Sam podąża za komputerem %1$s, gdy ten się zaktualizuje.</string>
+    <string name="settingsHomeFollowerAfterHere">Sam podąża za tym komputerem, gdy ten się zaktualizuje.</string>
+    <string name="settingsHomeFollowerAsks">Czeka, aż zaktualizujesz go w Urządzeniach.</string>
+    <string name="settingsHomeFollowerAway">Nadrobi przy następnym połączeniu.</string>
+    <string name="settingsHomeFollowerBehind">Sam aktualizuje się do wersji %1$s.</string>
+    <string name="settingsHomeFollowerCannot">Nie może zaktualizować się sam.</string>
+    <string name="settingsHomeFollowerFailed">Nie udało się pobrać wersji %1$s.</string>
+    <string name="settingsHomeFollowerGetting">Pobiera wersję %3$s, aby zgadzać się z komputerem %1$s: %2$s%%.</string>
+    <string name="settingsHomeFollowerGettingHere">Pobiera wersję %2$s, aby zgadzać się z tym komputerem: %1$s%%.</string>
+    <string name="settingsHomeFollowerNewer">Ma nowszą wersję niż komputer %1$s. Zaktualizuj komputer %1$s, aby wersje się zgadzały.</string>
+    <string name="settingsHomeFollowerNewerHere">Ma nowszą wersję niż ten komputer. Zaktualizuj ten komputer, aby wersje się zgadzały.</string>
+    <string name="settingsHomeFollowerOpenDevices">Otwórz Urządzenia</string>
+    <string name="settingsHomeFollowerOutOfReach">Podąży za komputerem %1$s, gdy znów będzie w zasięgu.</string>
+    <string name="settingsHomeFollowerRestart">Uruchom ponownie komputer %1$s</string>
+    <string name="settingsHomeFollowerRestarting">Uruchamia się ponownie z wersją %1$s.</string>
+    <string name="settingsHomeFollowerSame">Ta sama wersja.</string>
+    <string name="settingsHomeFollowerWaiting">Ma wersję %1$s i uruchomi się z nią ponownie, gdy nikt nie będzie go używać.</string>
+    <string name="settingsHomeFollowerWaitingHere">Ma wersję %1$s i uruchomi się z nią ponownie, gdy przestaniesz go używać.</string>
+    <string name="settingsHomeUpdateCheckFailed">Nie udało się sprawdzić aktualizacji na komputerze %1$s.</string>
+    <string name="settingsHomeUpdateChecksLater">Sprawdzanie stąd zadziała, gdy na komputerze %1$s będzie działać nowsze Infinitary.</string>
+    <plurals name="settingsHomeUpdateConfirmFollowers">
+        <item quantity="one">Potem komputer %2$s zaktualizuje się sam.</item>
+        <item quantity="few">Potem komputery %2$s zaktualizują się same.</item>
+        <item quantity="many">Potem komputery %2$s zaktualizują się same.</item>
+        <item quantity="other">Potem komputery %2$s zaktualizują się same.</item>
+    </plurals>
+    <string name="settingsHomeUpdateFirstMate">Pierwszy oficer</string>
+    <string name="settingsHomeUpdateFollowers">Komputery, które podążają za komputerem %1$s</string>
+    <string name="settingsHomeUpdateFollowersHere">Komputery, które podążają za tym komputerem</string>
+    <string name="settingsHomeUpdateOutOfReach">Komputer %1$s jest poza zasięgiem, więc nie da się odczytać jego aktualizacji.</string>
+    <string name="settingsHomeUpdateOwnCheck">Dostępna jest wersja %2$s – według sprawdzania, które komputer %1$s wykonuje sam co 4 godziny.</string>
+    <string name="settingsHomeUpdateSavesThere">Aktualizacja najpierw zapisze tam trwającą pracę.</string>
+    <plurals name="settingsHomeUpdateStopsJobCount">
+        <item quantity="one">%1$s proces</item>
+        <item quantity="few">%1$s procesy</item>
+        <item quantity="many">%1$s procesów</item>
+        <item quantity="other">%1$s procesu</item>
+    </plurals>
+    <plurals name="settingsHomeUpdateStopsJobs">
+        <item quantity="one">%1$s proces w tle zatrzyma się przy ponownym uruchomieniu.</item>
+        <item quantity="few">%1$s procesy w tle zatrzymają się przy ponownym uruchomieniu.</item>
+        <item quantity="many">%1$s procesów w tle zatrzyma się przy ponownym uruchomieniu.</item>
+        <item quantity="other">%1$s procesu w tle zatrzyma się przy ponownym uruchomieniu.</item>
+    </plurals>
+    <string name="settingsHomeUpdateStopsJobsLabel">Procesy w tle</string>
+    <string name="settingsHomeUpdateStopsList">Co się zatrzyma</string>
+    <plurals name="settingsHomeUpdateStopsTasks">
+        <item quantity="one">%1$s trwające zadanie ma do %2$s min na dokończenie tego, co wykonuje, a po ponownym uruchomieniu zostanie wznowione.</item>
+        <item quantity="few">%1$s trwające zadania mają do %2$s min na dokończenie tego, co wykonują, a po ponownym uruchomieniu zostaną wznowione.</item>
+        <item quantity="many">%1$s trwających zadań ma do %2$s min na dokończenie tego, co wykonują, a po ponownym uruchomieniu zostanie wznowionych.</item>
+        <item quantity="other">%1$s trwającego zadania ma do %2$s min na dokończenie tego, co wykonuje, a po ponownym uruchomieniu zostanie wznowione.</item>
+    </plurals>
+    <string name="settingsHomeUpdateStopsTasksLabel">Trwające zadania</string>
+    <string name="settingsHomeUpdateThisComputer">Ten komputer</string>
+    <plurals name="settingsHomeUpdateWaitingCount">
+        <item quantity="one">Oczekiwanie, aż %1$s trwające zadanie skończy to, co wykonuje.</item>
+        <item quantity="few">Oczekiwanie, aż %1$s trwające zadania skończą to, co wykonują.</item>
+        <item quantity="many">Oczekiwanie, aż %1$s trwających zadań skończy to, co wykonują.</item>
+        <item quantity="other">Oczekiwanie, aż %1$s trwającego zadania skończy to, co wykonuje.</item>
+    </plurals>
     <string name="settingsHooks">Hooki</string>
     <string name="settingsHooksAfter">Po wywołaniu</string>
     <string name="settingsHooksBefore">Przed wywołaniem</string>
@@ -7942,8 +8002,12 @@
     <string name="settingsTwoHomes">Inny komputer też twierdzi, że działa na nim twój pierwszy oficer, po własnym przejęciu pracy.</string>
     <string name="settingsTwoHomesNamed">Komputer %1$s też twierdzi, że działa na nim twój pierwszy oficer, po własnym przejęciu pracy.</string>
     <string name="settingsTwoHomesStay">Ten komputer pozostaje przy komputerze %1$s. Zostaw jeden z nich w sekcji Ustawienia → Urządzenia na dowolnym z tych komputerów; drugi przestanie wtedy uruchamiać twojego pierwszego oficera i będzie przechowywać kopię.</string>
+    <string name="settingsUpdateChannelAbout">Stable podąża za opublikowanymi wydaniami. Alpha obejmuje także wczesne wydania. Zmiana kanału nigdy nie instaluje starszej wersji.</string>
     <string name="settingsUpdateChannelCask">Ta kopia jest aktualizowana przez Homebrew cask %1$s.</string>
     <string name="settingsUpdateChannelCommand">Aby zaktualizować tę kopię, uruchom</string>
+    <string name="settingsUpdateChannelFollowsHere">Każdy komputer podąża za wersją tego komputera.</string>
+    <string name="settingsUpdateChannelFollowsHome">Każdy komputer podąża za wersją komputera %1$s.</string>
+    <string name="settingsUpdateChannelSetThere">Kanał aktualizacji komputera %1$s ustawia się na tamtym komputerze.</string>
     <string name="settingsUsageAttributionRecorded">Część wpisów pochodzi z czasu, zanim modele zaczęto rozróżniać: podają model zapisany wtedy, a starsze sumy Claude mogą obejmować inne modele.</string>
     <string name="settingsUsageAttributionRequested">Nazwa według modelu, o który poprosiła aplikacja; dostawca nie podał, który model odpowiedział.</string>
     <string name="settingsUsageAttributionServed">Nazwa według dostawcy, który odpowiedział.</string>
@@ -8994,6 +9058,7 @@
     <string name="viewLineControlOff">nie można nim sterować stąd</string>
     <string name="viewModelCheckUpdateThere">Zaktualizuj Infinitary na komputerze %1$s, zanim sprawdzisz tutaj, czy są nowe modele.</string>
     <string name="viewOwnListOutOfReach">Komputer %1$s jest poza zasięgiem. Spróbuj ponownie, gdy wróci.</string>
+    <string name="viewOwnUpdatePastHome">Ten komputer podąża za komputerem pierwszego oficera, na którym działa wersja %1$s. Najpierw zaktualizuj tamten komputer.</string>
     <string name="viewPillControlOff">Ten komputer przyjmuje pracę dla twojego pierwszego oficera na komputerze %1$s. Nie może nim sterować. Aby sterować nim stąd, włącz dla tego komputera „Może sterować twoim pierwszym oficerem” w sekcji Ustawienia → Urządzenia na komputerze %1$s.</string>
     <string name="viewPillNewer">Na komputerze %1$s jest nowsza wersja Infinitary. Zaktualizuj Infinitary na tym komputerze, aby wprowadzać zmiany.</string>
     <string name="viewPillNewerHears">Na komputerze %1$s jest nowsza wersja Infinitary. Twój pierwszy oficer nadal odbiera twoje wiadomości, a przyciski wrócą po aktualizacji Infinitary na tym komputerze.</string>

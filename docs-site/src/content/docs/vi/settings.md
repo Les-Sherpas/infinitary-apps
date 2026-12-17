@@ -5,7 +5,7 @@ source:
   "#the-sections":
     "08a7ecd211af637e"
   "#general":
-    "afebfe4d9750ce5e"
+    "4d08e39a17869528"
   "#appearance":
     "501de18110f14488"
   "#fonts":
@@ -96,6 +96,7 @@ Xem [Các máy tính khác của bạn](/vi/your-other-computers/).
   Xem [Những gì rời khỏi máy tính của bạn](/vi/what-leaves-your-computer/#diagnostics-the-one-switch-that-sends-to-us).
 - **Phiên bản** nêu phiên bản bạn đang chạy, và mở lại từng ghi chú phát hành bạn đã được xem.
   Bên dưới, Infinitary cho biết bạn đã cập nhật mới nhất hay chưa, kèm một nút như **Kiểm tra bản cập nhật**.
+  Trên một máy tính điều khiển thuyền phó của bạn, khu vực cập nhật sẽ mở ra với máy tính nơi thuyền phó của bạn ở, rồi đến từng máy tính theo phiên bản của máy đó.
   Xem [Cập nhật và gỡ bỏ Infinitary](/vi/update-and-remove/).
 
 Trên máy tính do tổ chức của bạn quản lý, Chung cũng hiển thị **Do tổ chức của bạn đặt**: những gì chính sách của tổ chức tắt, và mỗi cài đặt đến từ đâu.

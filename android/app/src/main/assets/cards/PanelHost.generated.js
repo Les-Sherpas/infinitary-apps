@@ -159526,6 +159526,1623 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Turned off after the app closed twice just after starting. Turn them back on when you are ready.`;
   }
+  function settingsHomeFollowerAfter(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يتبع ${name} من تلقاء نفسه بعد تحديثه.`;
+      case "de":
+        return `Folgt ${name} danach von selbst.`;
+      case "es":
+        return `Sigue por sí sola después de ${name}.`;
+      case "fr":
+        return `Suit de lui-même après ${name}.`;
+      case "ja":
+        return `${name} の後に自動で追従します。`;
+      case "ko":
+        return `${name} 다음에 스스로 따라가요.`;
+      case "pl":
+        return `Sam podąża za komputerem ${name}, gdy ten się zaktualizuje.`;
+      case "pt-BR":
+        return `Acompanha sozinho depois de ${name}.`;
+      case "ru":
+        return `Сам обновится вслед за компьютером ${name}.`;
+      case "vi":
+        return `Tự cập nhật theo sau ${name}.`;
+      case "zh-Hans":
+        return `在 ${name} 之后自动跟上。`;
+      case "zh-Hant":
+        return `在 ${name} 之後自動跟上。`;
+      case "en-XA":
+        return `[Ƒöļļöŵš ƀý îţšéļƒ áƒţéŕ ${name}. ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Follows by itself after ‬${name}‮.‬`;
+    }
+    return `Follows by itself after ${name}.`;
+  }
+  function settingsHomeFollowerAfterHere() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يتبع هذا الحاسوب من تلقاء نفسه بعد تحديثه.`;
+      case "de":
+        return `Folgt diesem Computer danach von selbst.`;
+      case "es":
+        return `Sigue por sí sola después de esta computadora.`;
+      case "fr":
+        return `Suit de lui-même après cet ordinateur.`;
+      case "ja":
+        return `このコンピューターの後に自動で追従します。`;
+      case "ko":
+        return `이 컴퓨터 다음에 스스로 따라가요.`;
+      case "pl":
+        return `Sam podąża za tym komputerem, gdy ten się zaktualizuje.`;
+      case "pt-BR":
+        return `Acompanha sozinho depois deste computador.`;
+      case "ru":
+        return `Сам обновится вслед за этим компьютером.`;
+      case "vi":
+        return `Tự cập nhật theo sau máy tính này.`;
+      case "zh-Hans":
+        return `在这台电脑之后自动跟上。`;
+      case "zh-Hant":
+        return `在這台電腦之後自動跟上。`;
+      case "en-XA":
+        return `[Ƒöļļöŵš ƀý îţšéļƒ áƒţéŕ ţĥîš çöɱþûţéŕ. ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Follows by itself after this computer.‬`;
+    }
+    return `Follows by itself after this computer.`;
+  }
+  function settingsHomeFollowerAsks() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ينتظر أن تحدّثه في الأجهزة.`;
+      case "de":
+        return `Wartet, bis du ihn unter Geräte aktualisierst.`;
+      case "es":
+        return `Espera a que la actualices en Dispositivos.`;
+      case "fr":
+        return `Attend que vous le mettiez à jour dans Appareils.`;
+      case "ja":
+        return `「デバイス」でアップデートされるのを待っています。`;
+      case "ko":
+        return `기기에서 업데이트해 주기를 기다려요.`;
+      case "pl":
+        return `Czeka, aż zaktualizujesz go w Urządzeniach.`;
+      case "pt-BR":
+        return `Espera você atualizá-lo em Dispositivos.`;
+      case "ru":
+        return `Ждёт, пока вы обновите его в Устройствах.`;
+      case "vi":
+        return `Chờ bạn cập nhật trong Thiết bị.`;
+      case "zh-Hans":
+        return `等你在设备中更新它。`;
+      case "zh-Hant":
+        return `等你在裝置中更新它。`;
+      case "en-XA":
+        return `[Ŵáîţš ƒöŕ ýöû ţö ûþðáţé îţ îñ Ðéṽîçéš. ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waits for you to update it in Devices.‬`;
+    }
+    return `Waits for you to update it in Devices.`;
+  }
+  function settingsHomeFollowerAway() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يلحق في المرة القادمة التي يتصل فيها.`;
+      case "de":
+        return `Zieht nach, sobald er sich das nächste Mal verbindet.`;
+      case "es":
+        return `Se pondrá al día la próxima vez que se conecte.`;
+      case "fr":
+        return `Se met à jour à sa prochaine connexion.`;
+      case "ja":
+        return `次に接続したときに追いつきます。`;
+      case "ko":
+        return `다음에 연결되면 따라잡아요.`;
+      case "pl":
+        return `Nadrobi przy następnym połączeniu.`;
+      case "pt-BR":
+        return `Acompanha na próxima vez que se conectar.`;
+      case "ru":
+        return `Подтянется при следующем подключении.`;
+      case "vi":
+        return `Sẽ cập nhật theo vào lần kết nối tới.`;
+      case "zh-Hans":
+        return `下次连接时跟上。`;
+      case "zh-Hant":
+        return `下次連線時跟上。`;
+      case "en-XA":
+        return `[Çáţçĥéš ûþ ţĥé ñéẋţ ţîɱé îţ çöññéçţš. ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Catches up the next time it connects.‬`;
+    }
+    return `Catches up the next time it connects.`;
+  }
+  function settingsHomeFollowerBehind(input2) {
+    const version2 = input2.version;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يلحق بالنسخة ${version2} من تلقاء نفسه.`;
+      case "de":
+        return `Zieht von selbst auf ${version2} nach.`;
+      case "es":
+        return `Poniéndose al día con ${version2} por sí sola.`;
+      case "fr":
+        return `Passe à ${version2} de lui-même.`;
+      case "ja":
+        return `${version2} へ自動でアップデート中です。`;
+      case "ko":
+        return `${version2}(으)로 스스로 따라잡는 중이에요.`;
+      case "pl":
+        return `Sam aktualizuje się do wersji ${version2}.`;
+      case "pt-BR":
+        return `Atualizando sozinho para a ${version2}.`;
+      case "ru":
+        return `Сам подтягивается до версии ${version2}.`;
+      case "vi":
+        return `Đang tự cập nhật lên ${version2}.`;
+      case "zh-Hans":
+        return `正在自动跟上 ${version2}。`;
+      case "zh-Hant":
+        return `正在自動跟上 ${version2}。`;
+      case "en-XA":
+        return `[Çáţçĥîñĝ ûþ ţö ${version2} ƀý îţšéļƒ. ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Catching up to ‬${version2}‮ by itself.‬`;
+    }
+    return `Catching up to ${version2} by itself.`;
+  }
+  function settingsHomeFollowerCannot() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يستطيع اللحاق من تلقاء نفسه.`;
+      case "de":
+        return `Kann nicht von selbst nachziehen.`;
+      case "es":
+        return `No puede ponerse al día por sí sola.`;
+      case "fr":
+        return `Ne peut pas se mettre à jour de lui-même.`;
+      case "ja":
+        return `自動では追いつけません。`;
+      case "ko":
+        return `스스로 따라잡을 수 없어요.`;
+      case "pl":
+        return `Nie może zaktualizować się sam.`;
+      case "pt-BR":
+        return `Não consegue se atualizar sozinho.`;
+      case "ru":
+        return `Не может подтянуться сам.`;
+      case "vi":
+        return `Không thể tự cập nhật theo.`;
+      case "zh-Hans":
+        return `无法自动跟上。`;
+      case "zh-Hant":
+        return `無法自動跟上。`;
+      case "en-XA":
+        return `[Çáññöţ çáţçĥ ûþ ƀý îţšéļƒ. ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Cannot catch up by itself.‬`;
+    }
+    return `Cannot catch up by itself.`;
+  }
+  function settingsHomeFollowerFailed(input2) {
+    const version2 = input2.version;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر الحصول على ${version2}.`;
+      case "de":
+        return `${version2} konnte nicht geladen werden.`;
+      case "es":
+        return `No pudo obtener ${version2}.`;
+      case "fr":
+        return `Impossible d’obtenir ${version2}.`;
+      case "ja":
+        return `${version2} を取得できませんでした。`;
+      case "ko":
+        return `${version2}을(를) 받지 못했어요.`;
+      case "pl":
+        return `Nie udało się pobrać wersji ${version2}.`;
+      case "pt-BR":
+        return `Não foi possível obter a ${version2}.`;
+      case "ru":
+        return `Не удалось получить версию ${version2}.`;
+      case "vi":
+        return `Không tải được ${version2}.`;
+      case "zh-Hans":
+        return `未能获取 ${version2}。`;
+      case "zh-Hant":
+        return `無法取得 ${version2}。`;
+      case "en-XA":
+        return `[Çöûļð ñöţ ĝéţ ${version2}. ~~~~~]`;
+      case "ar-XB":
+        return `‮Could not get ‬${version2}‮.‬`;
+    }
+    return `Could not get ${version2}.`;
+  }
+  function settingsHomeFollowerGetting(input2) {
+    const name = input2.name;
+    const percent = input2.percent;
+    const version2 = input2.version;
+    switch (currentLanguage()) {
+      case "ar":
+        return `جارٍ الحصول على ${version2} ليطابق ${name}، ${percent}٪.`;
+      case "de":
+        return `Lädt ${version2}, passend zu ${name}: ${percent} %.`;
+      case "es":
+        return `Obteniendo ${version2} para igualar a ${name}: ${percent} %.`;
+      case "fr":
+        return `Récupère ${version2} pour suivre ${name} : ${percent} %.`;
+      case "ja":
+        return `${name} に合わせて ${version2} を取得中です：${percent}%。`;
+      case "ko":
+        return `${name}에 맞추려고 ${version2}을(를) 받는 중이에요: ${percent}%.`;
+      case "pl":
+        return `Pobiera wersję ${version2}, aby zgadzać się z komputerem ${name}: ${percent}%.`;
+      case "pt-BR":
+        return `Obtendo a ${version2} para igualar ${name}: ${percent}%.`;
+      case "ru":
+        return `Получает версию ${version2}, как на компьютере ${name}: ${percent} %.`;
+      case "vi":
+        return `Đang tải ${version2} để khớp với ${name}, ${percent}%.`;
+      case "zh-Hans":
+        return `正在获取 ${version2} 以与 ${name} 一致，${percent}%。`;
+      case "zh-Hant":
+        return `正在取得 ${version2} 以與 ${name} 一致，${percent}%。`;
+      case "en-XA":
+        return `[Ĝéţţîñĝ ${version2} ţö ɱáţçĥ ${name}, ${percent}%. ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Getting ‬${version2}‮ to match ‬${name}‮, ‬${percent}‮%.‬`;
+    }
+    return `Getting ${version2} to match ${name}, ${percent}%.`;
+  }
+  function settingsHomeFollowerGettingHere(input2) {
+    const percent = input2.percent;
+    const version2 = input2.version;
+    switch (currentLanguage()) {
+      case "ar":
+        return `جارٍ الحصول على ${version2} ليطابق هذا الحاسوب، ${percent}٪.`;
+      case "de":
+        return `Lädt ${version2}, passend zu diesem Computer: ${percent} %.`;
+      case "es":
+        return `Obteniendo ${version2} para igualar a esta computadora: ${percent} %.`;
+      case "fr":
+        return `Récupère ${version2} pour suivre cet ordinateur : ${percent} %.`;
+      case "ja":
+        return `このコンピューターに合わせて ${version2} を取得中です：${percent}%。`;
+      case "ko":
+        return `이 컴퓨터에 맞추려고 ${version2}을(를) 받는 중이에요: ${percent}%.`;
+      case "pl":
+        return `Pobiera wersję ${version2}, aby zgadzać się z tym komputerem: ${percent}%.`;
+      case "pt-BR":
+        return `Obtendo a ${version2} para igualar este computador: ${percent}%.`;
+      case "ru":
+        return `Получает версию ${version2}, как на этом компьютере: ${percent} %.`;
+      case "vi":
+        return `Đang tải ${version2} để khớp với máy tính này, ${percent}%.`;
+      case "zh-Hans":
+        return `正在获取 ${version2} 以与这台电脑一致，${percent}%。`;
+      case "zh-Hant":
+        return `正在取得 ${version2} 以與這台電腦一致，${percent}%。`;
+      case "en-XA":
+        return `[Ĝéţţîñĝ ${version2} ţö ɱáţçĥ ţĥîš çöɱþûţéŕ, ${percent}%. ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Getting ‬${version2}‮ to match this computer, ‬${percent}‮%.‬`;
+    }
+    return `Getting ${version2} to match this computer, ${percent}%.`;
+  }
+  function settingsHomeFollowerNewer(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يشغّل نسخة أحدث من ${name}. حدِّث ${name} ليتطابقا.`;
+      case "de":
+        return `Führt eine neuere Version aus als ${name}. Aktualisiere ${name}, damit sie übereinstimmen.`;
+      case "es":
+        return `Ejecuta una versión más nueva que ${name}. Actualiza ${name} para que coincidan.`;
+      case "fr":
+        return `Exécute une version plus récente que ${name}. Mettez à jour ${name} pour qu’ils correspondent.`;
+      case "ja":
+        return `${name} より新しいバージョンを実行しています。${name} をアップデートして合わせてください。`;
+      case "ko":
+        return `${name}보다 새 버전을 실행하고 있어요. ${name}을(를) 업데이트해서 맞추세요.`;
+      case "pl":
+        return `Ma nowszą wersję niż komputer ${name}. Zaktualizuj komputer ${name}, aby wersje się zgadzały.`;
+      case "pt-BR":
+        return `Executa uma versão mais nova que ${name}. Atualize ${name} para igualar.`;
+      case "ru":
+        return `Работает на более новой версии, чем компьютер ${name}. Обновите компьютер ${name}, чтобы версии совпали.`;
+      case "vi":
+        return `Đang chạy phiên bản mới hơn ${name}. Hãy cập nhật ${name} để khớp.`;
+      case "zh-Hans":
+        return `运行的版本比 ${name} 新。请更新 ${name}，使两者一致。`;
+      case "zh-Hant":
+        return `執行的版本比 ${name} 新。請更新 ${name}，讓兩者一致。`;
+      case "en-XA":
+        return `[Ŕûñš á ñéŵéŕ ṽéŕšîöñ ţĥáñ ${name}. Ûþðáţé ${name} ţö ɱáţçĥ. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Runs a newer version than ‬${name}‮. Update ‬${name}‮ to match.‬`;
+    }
+    return `Runs a newer version than ${name}. Update ${name} to match.`;
+  }
+  function settingsHomeFollowerNewerHere() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يشغّل نسخة أحدث من هذا الحاسوب. حدِّث هذا الحاسوب ليتطابقا.`;
+      case "de":
+        return `Führt eine neuere Version aus als dieser Computer. Aktualisiere diesen Computer, damit sie übereinstimmen.`;
+      case "es":
+        return `Ejecuta una versión más nueva que esta computadora. Actualiza esta computadora para que coincidan.`;
+      case "fr":
+        return `Exécute une version plus récente que cet ordinateur. Mettez à jour cet ordinateur pour qu’ils correspondent.`;
+      case "ja":
+        return `このコンピューターより新しいバージョンを実行しています。このコンピューターをアップデートして合わせてください。`;
+      case "ko":
+        return `이 컴퓨터보다 새 버전을 실행하고 있어요. 이 컴퓨터를 업데이트해서 맞추세요.`;
+      case "pl":
+        return `Ma nowszą wersję niż ten komputer. Zaktualizuj ten komputer, aby wersje się zgadzały.`;
+      case "pt-BR":
+        return `Executa uma versão mais nova que este computador. Atualize este computador para igualar.`;
+      case "ru":
+        return `Работает на более новой версии, чем этот компьютер. Обновите этот компьютер, чтобы версии совпали.`;
+      case "vi":
+        return `Đang chạy phiên bản mới hơn máy tính này. Hãy cập nhật máy tính này để khớp.`;
+      case "zh-Hans":
+        return `运行的版本比这台电脑新。请更新这台电脑，使两者一致。`;
+      case "zh-Hant":
+        return `執行的版本比這台電腦新。請更新這台電腦，讓兩者一致。`;
+      case "en-XA":
+        return `[Ŕûñš á ñéŵéŕ ṽéŕšîöñ ţĥáñ ţĥîš çöɱþûţéŕ. Ûþðáţé ţĥîš çöɱþûţéŕ ţö ɱáţçĥ. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Runs a newer version than this computer. Update this computer to match.‬`;
+    }
+    return `Runs a newer version than this computer. Update this computer to match.`;
+  }
+  function settingsHomeFollowerOpenDevices() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فتح الأجهزة`;
+      case "de":
+        return `Geräte öffnen`;
+      case "es":
+        return `Abrir Dispositivos`;
+      case "fr":
+        return `Ouvrir Appareils`;
+      case "ja":
+        return `デバイスを開く`;
+      case "ko":
+        return `기기 열기`;
+      case "pl":
+        return `Otwórz Urządzenia`;
+      case "pt-BR":
+        return `Abrir Dispositivos`;
+      case "ru":
+        return `Открыть Устройства`;
+      case "vi":
+        return `Mở Thiết bị`;
+      case "zh-Hans":
+        return `打开设备`;
+      case "zh-Hant":
+        return `開啟裝置`;
+      case "en-XA":
+        return `[Öþéñ Ðéṽîçéš ~~~~]`;
+      case "ar-XB":
+        return `‮Open Devices‬`;
+    }
+    return `Open Devices`;
+  }
+  function settingsHomeFollowerOutOfReach(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يتبع ${name} حين يعود إلى المتناول.`;
+      case "de":
+        return `Folgt ${name}, sobald er wieder in Reichweite ist.`;
+      case "es":
+        return `Seguirá a ${name} cuando vuelva a estar al alcance.`;
+      case "fr":
+        return `Suivra ${name} dès qu’il sera de nouveau à portée.`;
+      case "ja":
+        return `連絡がつくようになると ${name} に追従します。`;
+      case "ko":
+        return `다시 연락이 닿으면 ${name}을(를) 따라가요.`;
+      case "pl":
+        return `Podąży za komputerem ${name}, gdy znów będzie w zasięgu.`;
+      case "pt-BR":
+        return `Acompanha ${name} quando voltar a estar ao alcance.`;
+      case "ru":
+        return `Обновится вслед за компьютером ${name}, когда снова будет досягаем.`;
+      case "vi":
+        return `Sẽ theo ${name} khi trở lại trong tầm với.`;
+      case "zh-Hans":
+        return `重新联系上后跟随 ${name}。`;
+      case "zh-Hant":
+        return `重新連絡上後跟隨 ${name}。`;
+      case "en-XA":
+        return `[Ƒöļļöŵš ${name} öñçé îţ îš ƀáçķ îñ ŕéáçĥ. ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Follows ‬${name}‮ once it is back in reach.‬`;
+    }
+    return `Follows ${name} once it is back in reach.`;
+  }
+  function settingsHomeFollowerRestart(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `إعادة تشغيل ${name}`;
+      case "de":
+        return `${name} neu starten`;
+      case "es":
+        return `Reiniciar ${name}`;
+      case "fr":
+        return `Redémarrer ${name}`;
+      case "ja":
+        return `${name} を再起動`;
+      case "ko":
+        return `${name} 다시 시작`;
+      case "pl":
+        return `Uruchom ponownie komputer ${name}`;
+      case "pt-BR":
+        return `Reiniciar ${name}`;
+      case "ru":
+        return `Перезапустить компьютер ${name}`;
+      case "vi":
+        return `Khởi động lại ${name}`;
+      case "zh-Hans":
+        return `重启 ${name}`;
+      case "zh-Hant":
+        return `重新啟動 ${name}`;
+      case "en-XA":
+        return `[Ŕéšţáŕţ ${name} ~~~]`;
+      case "ar-XB":
+        return `‮Restart ‬${name}`;
+    }
+    return `Restart ${name}`;
+  }
+  function settingsHomeFollowerRestarting(input2) {
+    const version2 = input2.version;
+    switch (currentLanguage()) {
+      case "ar":
+        return `جارٍ إعادة التشغيل على ${version2}.`;
+      case "de":
+        return `Startet mit ${version2} neu.`;
+      case "es":
+        return `Reiniciando con ${version2}.`;
+      case "fr":
+        return `Redémarre sur ${version2}.`;
+      case "ja":
+        return `${version2} で再起動しています。`;
+      case "ko":
+        return `${version2}(으)로 다시 시작하는 중이에요.`;
+      case "pl":
+        return `Uruchamia się ponownie z wersją ${version2}.`;
+      case "pt-BR":
+        return `Reiniciando na ${version2}.`;
+      case "ru":
+        return `Перезапускается на версии ${version2}.`;
+      case "vi":
+        return `Đang khởi động lại với ${version2}.`;
+      case "zh-Hans":
+        return `正以 ${version2} 重新启动。`;
+      case "zh-Hant":
+        return `正以 ${version2} 重新啟動。`;
+      case "en-XA":
+        return `[Ŕéšţáŕţîñĝ öñ ${version2}. ~~~~~]`;
+      case "ar-XB":
+        return `‮Restarting on ‬${version2}‮.‬`;
+    }
+    return `Restarting on ${version2}.`;
+  }
+  function settingsHomeFollowerSame() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `النسخة نفسها.`;
+      case "de":
+        return `Gleiche Version.`;
+      case "es":
+        return `Misma versión.`;
+      case "fr":
+        return `Même version.`;
+      case "ja":
+        return `同じバージョンです。`;
+      case "ko":
+        return `같은 버전이에요.`;
+      case "pl":
+        return `Ta sama wersja.`;
+      case "pt-BR":
+        return `Mesma versão.`;
+      case "ru":
+        return `Та же версия.`;
+      case "vi":
+        return `Cùng phiên bản.`;
+      case "zh-Hans":
+        return `版本相同。`;
+      case "zh-Hant":
+        return `版本相同。`;
+      case "en-XA":
+        return `[Šáɱé ṽéŕšîöñ. ~~~~~]`;
+      case "ar-XB":
+        return `‮Same version.‬`;
+    }
+    return `Same version.`;
+  }
+  function settingsHomeFollowerWaiting(input2) {
+    const version2 = input2.version;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لديه ${version2}، ويُعاد تشغيله عليها حين لا يستخدمه أحد.`;
+      case "de":
+        return `Hat ${version2} und startet damit neu, sobald niemand ihn benutzt.`;
+      case "es":
+        return `Tiene ${version2} y se reinicia con ella cuando nadie la use.`;
+      case "fr":
+        return `A ${version2} et redémarre dessus dès que personne ne l’utilise.`;
+      case "ja":
+        return `${version2} があり、誰も使っていないときに再起動します。`;
+      case "ko":
+        return `${version2}이(가) 있고, 아무도 쓰지 않을 때 다시 시작해요.`;
+      case "pl":
+        return `Ma wersję ${version2} i uruchomi się z nią ponownie, gdy nikt nie będzie go używać.`;
+      case "pt-BR":
+        return `Tem a ${version2} e reinicia nela quando ninguém o estiver usando.`;
+      case "ru":
+        return `Подготовил версию ${version2} и перезапустится на ней, как только им никто не будет пользоваться.`;
+      case "vi":
+        return `Đã có ${version2} và sẽ khởi động lại khi không còn ai sử dụng.`;
+      case "zh-Hans":
+        return `已有 ${version2}，等没人使用时就会以它重新启动。`;
+      case "zh-Hant":
+        return `已有 ${version2}，等沒人使用時就會以它重新啟動。`;
+      case "en-XA":
+        return `[Ĥáš ${version2} áñð ŕéšţáŕţš öñ îţ öñçé ñöƀöðý ûšéš îţ. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Has ‬${version2}‮ and restarts on it once nobody uses it.‬`;
+    }
+    return `Has ${version2} and restarts on it once nobody uses it.`;
+  }
+  function settingsHomeFollowerWaitingHere(input2) {
+    const version2 = input2.version;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لديه ${version2}، ويُعاد تشغيله عليها حين تتركه.`;
+      case "de":
+        return `Hat ${version2} und startet damit neu, sobald du ihn nicht mehr benutzt.`;
+      case "es":
+        return `Tiene ${version2} y se reinicia con ella cuando dejes de usarla.`;
+      case "fr":
+        return `A ${version2} et redémarre dessus dès que vous le quittez.`;
+      case "ja":
+        return `${version2} があり、このコンピューターを離れたときに再起動します。`;
+      case "ko":
+        return `${version2}이(가) 있고, 이 컴퓨터를 떠나면 다시 시작해요.`;
+      case "pl":
+        return `Ma wersję ${version2} i uruchomi się z nią ponownie, gdy przestaniesz go używać.`;
+      case "pt-BR":
+        return `Tem a ${version2} e reinicia nela quando você parar de usá-lo.`;
+      case "ru":
+        return `Подготовил версию ${version2} и перезапустится на ней, как только вы перестанете им пользоваться.`;
+      case "vi":
+        return `Đã có ${version2} và sẽ khởi động lại khi bạn rời khỏi máy này.`;
+      case "zh-Hans":
+        return `已有 ${version2}，等你离开这台电脑时就会以它重新启动。`;
+      case "zh-Hant":
+        return `已有 ${version2}，等你離開這台電腦時就會以它重新啟動。`;
+      case "en-XA":
+        return `[Ĥáš ${version2} áñð ŕéšţáŕţš öñ îţ öñçé ýöû ļéáṽé îţ. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Has ‬${version2}‮ and restarts on it once you leave it.‬`;
+    }
+    return `Has ${version2} and restarts on it once you leave it.`;
+  }
+  function settingsHomeUpdateCheckFailed(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر التحقق من التحديثات على ${name}.`;
+      case "de":
+        return `Auf ${name} konnte nicht nach Updates gesucht werden.`;
+      case "es":
+        return `No se pudieron buscar actualizaciones en ${name}.`;
+      case "fr":
+        return `Impossible de rechercher les mises à jour sur ${name}.`;
+      case "ja":
+        return `${name} でアップデートを確認できませんでした。`;
+      case "ko":
+        return `${name}에서 업데이트를 확인하지 못했어요.`;
+      case "pl":
+        return `Nie udało się sprawdzić aktualizacji na komputerze ${name}.`;
+      case "pt-BR":
+        return `Não foi possível verificar atualizações em ${name}.`;
+      case "ru":
+        return `Не удалось проверить обновления на компьютере ${name}.`;
+      case "vi":
+        return `Không kiểm tra được bản cập nhật trên ${name}.`;
+      case "zh-Hans":
+        return `未能在 ${name} 上检查更新。`;
+      case "zh-Hant":
+        return `無法在 ${name} 上檢查更新。`;
+      case "en-XA":
+        return `[Ûþðáţéš çöûļð ñöţ ƀé çĥéçķéð öñ ${name}. ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Updates could not be checked on ‬${name}‮.‬`;
+    }
+    return `Updates could not be checked on ${name}.`;
+  }
+  function settingsHomeUpdateChecksLater(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يعمل التحقق من هنا حين يشغّل ${name} نسخة أحدث من Infinitary.`;
+      case "de":
+        return `Die Suche von hier aus funktioniert, sobald ${name} ein neueres Infinitary ausführt.`;
+      case "es":
+        return `Buscar desde aquí funcionará cuando ${name} ejecute un Infinitary más nuevo.`;
+      case "fr":
+        return `La recherche depuis ici fonctionnera dès que ${name} exécutera un Infinitary plus récent.`;
+      case "ja":
+        return `${name} が新しい Infinitary を実行すると、ここから確認できるようになります。`;
+      case "ko":
+        return `${name}이(가) 더 새로운 Infinitary를 실행하면 여기서 확인할 수 있어요.`;
+      case "pl":
+        return `Sprawdzanie stąd zadziała, gdy na komputerze ${name} będzie działać nowsze Infinitary.`;
+      case "pt-BR":
+        return `Verificar daqui funciona quando ${name} executar um Infinitary mais novo.`;
+      case "ru":
+        return `Проверка отсюда заработает, когда на компьютере ${name} будет более новый Infinitary.`;
+      case "vi":
+        return `Có thể kiểm tra từ đây khi ${name} chạy Infinitary mới hơn.`;
+      case "zh-Hans":
+        return `等 ${name} 运行更新的 Infinitary 后，就能从这里检查。`;
+      case "zh-Hant":
+        return `等 ${name} 執行較新的 Infinitary 後，就能從這裡檢查。`;
+      case "en-XA":
+        return `[Çĥéçķîñĝ ƒŕöɱ ĥéŕé ŵöŕķš öñçé ${name} ŕûñš á ñéŵéŕ Îñƒîñîţáŕý. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Checking from here works once ‬${name}‮ runs a newer Infinitary.‬`;
+    }
+    return `Checking from here works once ${name} runs a newer Infinitary.`;
+  }
+  function settingsHomeUpdateConfirmFollowers(input2) {
+    formatNumber(input2.count);
+    const names = input2.names;
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `ثم تتبعه ${names} من تلقاء نفسها.`;
+          case "one":
+            return `ثم يتبعه ${names} من تلقاء نفسه.`;
+          case "two":
+            return `ثم يتبعه ${names} من تلقاء نفسيهما.`;
+          case "few":
+            return `ثم تتبعه ${names} من تلقاء نفسها.`;
+          case "many":
+            return `ثم تتبعه ${names} من تلقاء نفسها.`;
+          default:
+            return `ثم تتبعه ${names} من تلقاء نفسها.`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${names} folgt danach von selbst.`;
+          default:
+            return `${names} folgen danach von selbst.`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${names} la sigue después por sí sola.`;
+          case "many":
+            return `${names} la siguen después por sí solas.`;
+          default:
+            return `${names} la siguen después por sí solas.`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${names} suit ensuite de lui-même.`;
+          case "many":
+            return `${names} suivent ensuite d’eux-mêmes.`;
+          default:
+            return `${names} suivent ensuite d’eux-mêmes.`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${names} はその後、自動で追従します。`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${names}은(는) 그다음 스스로 따라가요.`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Potem komputer ${names} zaktualizuje się sam.`;
+          case "few":
+            return `Potem komputery ${names} zaktualizują się same.`;
+          case "many":
+            return `Potem komputery ${names} zaktualizują się same.`;
+          default:
+            return `Potem komputery ${names} zaktualizują się same.`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${names} acompanha sozinho depois.`;
+          case "many":
+            return `${names} acompanham sozinhos depois.`;
+          default:
+            return `${names} acompanham sozinhos depois.`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Затем сам обновится компьютер ${names}.`;
+          case "few":
+            return `Затем сами обновятся компьютеры ${names}.`;
+          case "many":
+            return `Затем сами обновятся компьютеры ${names}.`;
+          default:
+            return `Затем сами обновятся компьютеры ${names}.`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `Sau đó ${names} sẽ tự cập nhật theo.`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${names} 随后会自动跟上。`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${names} 之後會自動跟上。`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${names} ƒöļļöŵš ƀý îţšéļƒ áƒţéŕ. ~~~~~~~~~]`;
+          default:
+            return `[${names} ƒöļļöŵ ƀý ţĥéɱšéļṽéš áƒţéŕ. ~~~~~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${names}‮ follows by itself after.‬`;
+          default:
+            return `${names}‮ follow by themselves after.‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${names} follows by itself after.`;
+      default:
+        return `${names} follow by themselves after.`;
+    }
+  }
+  function settingsHomeUpdateFirstMate() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نائب القبطان`;
+      case "de":
+        return `Erster Offizier`;
+      case "es":
+        return `Primer oficial`;
+      case "fr":
+        return `Second`;
+      case "ja":
+        return `一等航海士`;
+      case "ko":
+        return `일등항해사`;
+      case "pl":
+        return `Pierwszy oficer`;
+      case "pt-BR":
+        return `Imediato`;
+      case "ru":
+        return `Старпом`;
+      case "vi":
+        return `Thuyền phó`;
+      case "zh-Hans":
+        return `大副`;
+      case "zh-Hant":
+        return `大副`;
+      case "en-XA":
+        return `[Ƒîŕšţ ɱáţé ~~~~]`;
+      case "ar-XB":
+        return `‮First mate‬`;
+    }
+    return `First mate`;
+  }
+  function settingsHomeUpdateFollowers(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `الحواسيب التي تتبع ${name}`;
+      case "de":
+        return `Computer, die ${name} folgen`;
+      case "es":
+        return `Computadoras que siguen a ${name}`;
+      case "fr":
+        return `Ordinateurs qui suivent ${name}`;
+      case "ja":
+        return `${name} に追従するコンピューター`;
+      case "ko":
+        return `${name}을(를) 따라가는 컴퓨터`;
+      case "pl":
+        return `Komputery, które podążają za komputerem ${name}`;
+      case "pt-BR":
+        return `Computadores que acompanham ${name}`;
+      case "ru":
+        return `Компьютеры, которые следуют за компьютером ${name}`;
+      case "vi":
+        return `Các máy tính theo ${name}`;
+      case "zh-Hans":
+        return `跟随 ${name} 的电脑`;
+      case "zh-Hant":
+        return `跟隨 ${name} 的電腦`;
+      case "en-XA":
+        return `[Çöɱþûţéŕš ţĥáţ ƒöļļöŵ ${name} ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Computers that follow ‬${name}`;
+    }
+    return `Computers that follow ${name}`;
+  }
+  function settingsHomeUpdateFollowersHere() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الحواسيب التي تتبع هذا الحاسوب`;
+      case "de":
+        return `Computer, die diesem Computer folgen`;
+      case "es":
+        return `Computadoras que siguen a esta computadora`;
+      case "fr":
+        return `Ordinateurs qui suivent cet ordinateur`;
+      case "ja":
+        return `このコンピューターに追従するコンピューター`;
+      case "ko":
+        return `이 컴퓨터를 따라가는 컴퓨터`;
+      case "pl":
+        return `Komputery, które podążają za tym komputerem`;
+      case "pt-BR":
+        return `Computadores que acompanham este computador`;
+      case "ru":
+        return `Компьютеры, которые следуют за этим компьютером`;
+      case "vi":
+        return `Các máy tính theo máy tính này`;
+      case "zh-Hans":
+        return `跟随这台电脑的电脑`;
+      case "zh-Hant":
+        return `跟隨這台電腦的電腦`;
+      case "en-XA":
+        return `[Çöɱþûţéŕš ţĥáţ ƒöļļöŵ ţĥîš çöɱþûţéŕ ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Computers that follow this computer‬`;
+    }
+    return `Computers that follow this computer`;
+  }
+  function settingsHomeUpdateOutOfReach(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${name} خارج المتناول، لذا تتعذّر قراءة تحديثه.`;
+      case "de":
+        return `${name} ist außer Reichweite, daher lässt sich sein Update nicht lesen.`;
+      case "es":
+        return `${name} está fuera de alcance, así que no se puede leer su actualización.`;
+      case "fr":
+        return `${name} est hors de portée, sa mise à jour ne peut donc pas être lue.`;
+      case "ja":
+        return `${name} は連絡がつかないため、アップデートを読み取れません。`;
+      case "ko":
+        return `${name}에 연락이 닿지 않아 업데이트를 읽을 수 없어요.`;
+      case "pl":
+        return `Komputer ${name} jest poza zasięgiem, więc nie da się odczytać jego aktualizacji.`;
+      case "pt-BR":
+        return `${name} está fora de alcance, então a atualização dele não pode ser lida.`;
+      case "ru":
+        return `Компьютер ${name} вне досягаемости, поэтому его обновление не прочитать.`;
+      case "vi":
+        return `${name} đang ngoài tầm với, nên không đọc được bản cập nhật của máy đó.`;
+      case "zh-Hans":
+        return `${name} 无法联系，因此无法读取它的更新。`;
+      case "zh-Hant":
+        return `${name} 連絡不上，因此無法讀取它的更新。`;
+      case "en-XA":
+        return `[${name} îš öûţ öƒ ŕéáçĥ, šö îţš ûþðáţé çáññöţ ƀé ŕéáð. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${name}‮ is out of reach, so its update cannot be read.‬`;
+    }
+    return `${name} is out of reach, so its update cannot be read.`;
+  }
+  function settingsHomeUpdateOwnCheck(input2) {
+    const name = input2.name;
+    const version2 = input2.version;
+    switch (currentLanguage()) {
+      case "ar":
+        return `النسخة ${version2} متاحة، وفق تحقق ${name} بنفسه كل 4 ساعات.`;
+      case "de":
+        return `Version ${version2} ist verfügbar – ${name} sucht selbst alle 4 Stunden nach Updates.`;
+      case "es":
+        return `Hay disponible la versión ${version2}, según la búsqueda que ${name} hace por sí sola cada 4 horas.`;
+      case "fr":
+        return `La version ${version2} est disponible, d’après la recherche que ${name} fait lui-même toutes les 4 heures.`;
+      case "ja":
+        return `バージョン ${version2} が利用可能です。${name} が4時間ごとに自分で確認した結果です。`;
+      case "ko":
+        return `버전 ${version2}을(를) 사용할 수 있어요. ${name}이(가) 4시간마다 직접 확인한 결과예요.`;
+      case "pl":
+        return `Dostępna jest wersja ${version2} – według sprawdzania, które komputer ${name} wykonuje sam co 4 godziny.`;
+      case "pt-BR":
+        return `A versão ${version2} está disponível, pela verificação que ${name} faz sozinho a cada 4 horas.`;
+      case "ru":
+        return `Доступна версия ${version2}: компьютер ${name} сам проверяет обновления каждые 4 часа.`;
+      case "vi":
+        return `Đã có phiên bản ${version2}, theo lần kiểm tra mà ${name} tự thực hiện mỗi 4 giờ.`;
+      case "zh-Hans":
+        return `版本 ${version2} 可用，来自 ${name} 每 4 小时一次的自行检查。`;
+      case "zh-Hant":
+        return `版本 ${version2} 可用，來自 ${name} 每 4 小時一次的自行檢查。`;
+      case "en-XA":
+        return `[Ṽéŕšîöñ ${version2} îš áṽáîļáƀļé, ƒŕöɱ ${name}'š öŵñ çĥéçķ éṽéŕý 4 ĥöûŕš. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Version ‬${version2}‮ is available, from ‬${name}‮'s own check every 4 hours.‬`;
+    }
+    return `Version ${version2} is available, from ${name}'s own check every 4 hours.`;
+  }
+  function settingsHomeUpdateSavesThere() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يحفظ التحديث العمل الجاري هناك أولًا.`;
+      case "de":
+        return `Aktualisieren sichert dort zuerst laufende Arbeit.`;
+      case "es":
+        return `Actualizar guarda primero allí el trabajo en curso.`;
+      case "fr":
+        return `Mettre à jour enregistre d’abord le travail en cours là-bas.`;
+      case "ja":
+        return `アップデートすると、そこで実行中の作業を先に保存します。`;
+      case "ko":
+        return `업데이트하면 그곳에서 실행 중인 작업을 먼저 저장해요.`;
+      case "pl":
+        return `Aktualizacja najpierw zapisze tam trwającą pracę.`;
+      case "pt-BR":
+        return `Atualizar salva primeiro o trabalho em andamento lá.`;
+      case "ru":
+        return `Обновление сначала сохранит там текущую работу.`;
+      case "vi":
+        return `Cập nhật sẽ lưu công việc đang chạy ở đó trước.`;
+      case "zh-Hans":
+        return `更新会先在那里保存正在运行的工作。`;
+      case "zh-Hant":
+        return `更新會先在那裡儲存正在執行的工作。`;
+      case "en-XA":
+        return `[Ûþðáţé šáṽéš ŕûññîñĝ ŵöŕķ ţĥéŕé ƒîŕšţ. ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Update saves running work there first.‬`;
+    }
+    return `Update saves running work there first.`;
+  }
+  function settingsHomeUpdateStopsJobCount(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `${count} مهمة`;
+          case "one":
+            return `${count} مهمة`;
+          case "two":
+            return `${count} مهمتان`;
+          case "few":
+            return `${count} مهام`;
+          case "many":
+            return `${count} مهمةً`;
+          default:
+            return `${count} مهمة`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} Job`;
+          default:
+            return `${count} Jobs`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} trabajo`;
+          case "many":
+            return `${count} de trabajos`;
+          default:
+            return `${count} trabajos`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} programme`;
+          case "many":
+            return `${count} programmes`;
+          default:
+            return `${count} programmes`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count}件`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count}개`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} proces`;
+          case "few":
+            return `${count} procesy`;
+          case "many":
+            return `${count} procesów`;
+          default:
+            return `${count} procesu`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} processo`;
+          case "many":
+            return `${count} processos`;
+          default:
+            return `${count} processos`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} задание`;
+          case "few":
+            return `${count} задания`;
+          case "many":
+            return `${count} заданий`;
+          default:
+            return `${count} задания`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} công việc`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 个`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 項`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${count} ĵöƀ ~~]`;
+          default:
+            return `[${count} ĵöƀš ~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${count}‮ job‬`;
+          default:
+            return `${count}‮ jobs‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${count} job`;
+      default:
+        return `${count} jobs`;
+    }
+  }
+  function settingsHomeUpdateStopsJobs(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `${count} مهمة في الخلفية تتوقف عند إعادة التشغيل.`;
+          case "one":
+            return `${count} مهمة في الخلفية تتوقف عند إعادة التشغيل.`;
+          case "two":
+            return `${count} مهمتان في الخلفية تتوقفان عند إعادة التشغيل.`;
+          case "few":
+            return `${count} مهام في الخلفية تتوقف عند إعادة التشغيل.`;
+          case "many":
+            return `${count} مهمةً في الخلفية تتوقف عند إعادة التشغيل.`;
+          default:
+            return `${count} مهمة في الخلفية تتوقف عند إعادة التشغيل.`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} Hintergrundjob endet beim Neustart.`;
+          default:
+            return `${count} Hintergrundjobs enden beim Neustart.`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} trabajo en segundo plano se detiene al reiniciar.`;
+          case "many":
+            return `${count} de trabajos en segundo plano se detienen al reiniciar.`;
+          default:
+            return `${count} trabajos en segundo plano se detienen al reiniciar.`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} programme en arrière-plan s’arrête au redémarrage.`;
+          case "many":
+            return `${count} programmes en arrière-plan s’arrêtent au redémarrage.`;
+          default:
+            return `${count} programmes en arrière-plan s’arrêtent au redémarrage.`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `バックグラウンドジョブ${count}件が再起動で停止します。`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `백그라운드 작업 ${count}개가 다시 시작할 때 멈춰요.`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} proces w tle zatrzyma się przy ponownym uruchomieniu.`;
+          case "few":
+            return `${count} procesy w tle zatrzymają się przy ponownym uruchomieniu.`;
+          case "many":
+            return `${count} procesów w tle zatrzyma się przy ponownym uruchomieniu.`;
+          default:
+            return `${count} procesu w tle zatrzyma się przy ponownym uruchomieniu.`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} processo em segundo plano para no reinício.`;
+          case "many":
+            return `${count} processos em segundo plano param no reinício.`;
+          default:
+            return `${count} processos em segundo plano param no reinício.`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} фоновое задание остановится при перезапуске.`;
+          case "few":
+            return `${count} фоновых задания остановятся при перезапуске.`;
+          case "many":
+            return `${count} фоновых заданий остановятся при перезапуске.`;
+          default:
+            return `${count} фоновых задания остановятся при перезапуске.`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} công việc chạy nền sẽ dừng khi khởi động lại.`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 个后台任务会在重启时停止。`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 項背景工作會在重新啟動時停止。`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${count} ƀáçķĝŕöûñð ĵöƀ šţöþš áţ ţĥé ŕéšţáŕţ. ~~~~~~~~~~~~~]`;
+          default:
+            return `[${count} ƀáçķĝŕöûñð ĵöƀš šţöþ áţ ţĥé ŕéšţáŕţ. ~~~~~~~~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${count}‮ background job stops at the restart.‬`;
+          default:
+            return `${count}‮ background jobs stop at the restart.‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${count} background job stops at the restart.`;
+      default:
+        return `${count} background jobs stop at the restart.`;
+    }
+  }
+  function settingsHomeUpdateStopsJobsLabel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المهام في الخلفية`;
+      case "de":
+        return `Hintergrundjobs`;
+      case "es":
+        return `Trabajos en segundo plano`;
+      case "fr":
+        return `Programmes en arrière-plan`;
+      case "ja":
+        return `バックグラウンドジョブ`;
+      case "ko":
+        return `백그라운드 작업`;
+      case "pl":
+        return `Procesy w tle`;
+      case "pt-BR":
+        return `Processos em segundo plano`;
+      case "ru":
+        return `Фоновые задания`;
+      case "vi":
+        return `Công việc chạy nền`;
+      case "zh-Hans":
+        return `后台任务`;
+      case "zh-Hant":
+        return `背景工作`;
+      case "en-XA":
+        return `[Ɓáçķĝŕöûñð ĵöƀš ~~~~~]`;
+      case "ar-XB":
+        return `‮Background jobs‬`;
+    }
+    return `Background jobs`;
+  }
+  function settingsHomeUpdateStopsList() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ما يتوقف`;
+      case "de":
+        return `Was endet`;
+      case "es":
+        return `Lo que se detiene`;
+      case "fr":
+        return `Ce qui s’arrête`;
+      case "ja":
+        return `停止するもの`;
+      case "ko":
+        return `멈추는 것`;
+      case "pl":
+        return `Co się zatrzyma`;
+      case "pt-BR":
+        return `O que para`;
+      case "ru":
+        return `Что остановится`;
+      case "vi":
+        return `Những gì sẽ dừng`;
+      case "zh-Hans":
+        return `会停止的内容`;
+      case "zh-Hant":
+        return `會停止的項目`;
+      case "en-XA":
+        return `[Ŵĥáţ šţöþš ~~~~]`;
+      case "ar-XB":
+        return `‮What stops‬`;
+    }
+    return `What stops`;
+  }
+  function settingsHomeUpdateStopsTasks(input2) {
+    const count = formatNumber(input2.count);
+    const minutes = input2.minutes;
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `${count} مهمة جارية تُنهي ما تعمل عليه، لمدة أقصاها ${minutes} د، ثم تستمر بعد إعادة التشغيل.`;
+          case "one":
+            return `${count} مهمة جارية تُنهي ما تعمل عليه، لمدة أقصاها ${minutes} د، ثم تستمر بعد إعادة التشغيل.`;
+          case "two":
+            return `${count} مهمتان جاريتان تُنهيان ما تعملان عليه، لمدة أقصاها ${minutes} د، ثم تستمران بعد إعادة التشغيل.`;
+          case "few":
+            return `${count} مهام جارية تُنهي ما تعمل عليه، لمدة أقصاها ${minutes} د، ثم تستمر بعد إعادة التشغيل.`;
+          case "many":
+            return `${count} مهمةً جاريةً تُنهي ما تعمل عليه، لمدة أقصاها ${minutes} د، ثم تستمر بعد إعادة التشغيل.`;
+          default:
+            return `${count} مهمة جارية تُنهي ما تعمل عليه، لمدة أقصاها ${minutes} د، ثم تستمر بعد إعادة التشغيل.`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} laufende Aufgabe hat bis zu ${minutes} Minuten, um zu beenden, was sie gerade ausführt, und macht nach dem Neustart weiter.`;
+          default:
+            return `${count} laufende Aufgaben haben bis zu ${minutes} Minuten, um zu beenden, was sie gerade ausführen, und machen nach dem Neustart weiter.`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} tarea en curso tiene hasta ${minutes} minutos para terminar lo que está ejecutando y sigue después del reinicio.`;
+          case "many":
+            return `${count} de tareas en curso tienen hasta ${minutes} minutos para terminar lo que están ejecutando y siguen después del reinicio.`;
+          default:
+            return `${count} tareas en curso tienen hasta ${minutes} minutos para terminar lo que están ejecutando y siguen después del reinicio.`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} tâche en cours a jusqu’à ${minutes} minutes pour terminer ce qu’elle exécute, puis reprend après le redémarrage.`;
+          case "many":
+            return `${count} tâches en cours ont jusqu’à ${minutes} minutes pour terminer ce qu’elles exécutent, puis reprennent après le redémarrage.`;
+          default:
+            return `${count} tâches en cours ont jusqu’à ${minutes} minutes pour terminer ce qu’elles exécutent, puis reprennent après le redémarrage.`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `実行中のタスク${count}件は、最大${minutes}分かけて実行中の処理を終え、再起動後に続きから再開します。`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `실행 중인 작업 ${count}개가 최대 ${minutes}분 동안 하던 일을 마치고, 다시 시작한 뒤 이어서 진행돼요.`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} trwające zadanie ma do ${minutes} min na dokończenie tego, co wykonuje, a po ponownym uruchomieniu zostanie wznowione.`;
+          case "few":
+            return `${count} trwające zadania mają do ${minutes} min na dokończenie tego, co wykonują, a po ponownym uruchomieniu zostaną wznowione.`;
+          case "many":
+            return `${count} trwających zadań ma do ${minutes} min na dokończenie tego, co wykonują, a po ponownym uruchomieniu zostanie wznowionych.`;
+          default:
+            return `${count} trwającego zadania ma do ${minutes} min na dokończenie tego, co wykonuje, a po ponownym uruchomieniu zostanie wznowione.`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} tarefa em andamento tem até ${minutes} minutos para terminar o que está rodando e continua depois do reinício.`;
+          case "many":
+            return `${count} tarefas em andamento têm até ${minutes} minutos para terminar o que estão rodando e continuam depois do reinício.`;
+          default:
+            return `${count} tarefas em andamento têm até ${minutes} minutos para terminar o que estão rodando e continuam depois do reinício.`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} текущая задача получит до ${minutes} мин, чтобы завершить то, что выполняет, а после перезапуска продолжится.`;
+          case "few":
+            return `${count} текущие задачи получат до ${minutes} мин, чтобы завершить то, что выполняют, а после перезапуска продолжатся.`;
+          case "many":
+            return `${count} текущих задач получат до ${minutes} мин, чтобы завершить то, что выполняют, а после перезапуска продолжатся.`;
+          default:
+            return `${count} текущие задачи получат до ${minutes} мин, чтобы завершить то, что выполняют, а после перезапуска продолжатся.`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} tác vụ đang chạy có tối đa ${minutes} phút để hoàn tất phần đang chạy, rồi tiếp tục sau khi khởi động lại.`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 个正在运行的任务会用最多 ${minutes} 分钟完成正在运行的内容，并在重启后继续。`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 項正在執行的任務會用最多 ${minutes} 分鐘完成正在執行的內容，並在重新啟動後繼續。`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${count} ŕûññîñĝ ţášķ ƒîñîšĥéš ŵĥáţ îţ îš ŕûññîñĝ, ƒöŕ ûþ ţö ${minutes} ɱîñûţéš, ţĥéñ çáŕŕîéš öñ áƒţéŕ ţĥé ŕéšţáŕţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+          default:
+            return `[${count} ŕûññîñĝ ţášķš ƒîñîšĥ ŵĥáţ ţĥéý áŕé ŕûññîñĝ, ƒöŕ ûþ ţö ${minutes} ɱîñûţéš, ţĥéñ çáŕŕý öñ áƒţéŕ ţĥé ŕéšţáŕţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${count}‮ running task finishes what it is running, for up to ‬${minutes}‮ minutes, then carries on after the restart.‬`;
+          default:
+            return `${count}‮ running tasks finish what they are running, for up to ‬${minutes}‮ minutes, then carry on after the restart.‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${count} running task finishes what it is running, for up to ${minutes} minutes, then carries on after the restart.`;
+      default:
+        return `${count} running tasks finish what they are running, for up to ${minutes} minutes, then carry on after the restart.`;
+    }
+  }
+  function settingsHomeUpdateStopsTasksLabel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المهام الجارية`;
+      case "de":
+        return `Laufende Aufgaben`;
+      case "es":
+        return `Tareas en curso`;
+      case "fr":
+        return `Tâches en cours`;
+      case "ja":
+        return `実行中のタスク`;
+      case "ko":
+        return `실행 중인 작업`;
+      case "pl":
+        return `Trwające zadania`;
+      case "pt-BR":
+        return `Tarefas em andamento`;
+      case "ru":
+        return `Текущие задачи`;
+      case "vi":
+        return `Tác vụ đang chạy`;
+      case "zh-Hans":
+        return `正在运行的任务`;
+      case "zh-Hant":
+        return `正在執行的任務`;
+      case "en-XA":
+        return `[Ŕûññîñĝ ţášķš ~~~~~]`;
+      case "ar-XB":
+        return `‮Running tasks‬`;
+    }
+    return `Running tasks`;
+  }
+  function settingsHomeUpdateThisComputer() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هذا الحاسوب`;
+      case "de":
+        return `Dieser Computer`;
+      case "es":
+        return `Esta computadora`;
+      case "fr":
+        return `Cet ordinateur`;
+      case "ja":
+        return `このコンピューター`;
+      case "ko":
+        return `이 컴퓨터`;
+      case "pl":
+        return `Ten komputer`;
+      case "pt-BR":
+        return `Este computador`;
+      case "ru":
+        return `Этот компьютер`;
+      case "vi":
+        return `Máy tính này`;
+      case "zh-Hans":
+        return `这台电脑`;
+      case "zh-Hant":
+        return `這台電腦`;
+      case "en-XA":
+        return `[Ţĥîš çöɱþûţéŕ ~~~~~]`;
+      case "ar-XB":
+        return `‮This computer‬`;
+    }
+    return `This computer`;
+  }
+  function settingsHomeUpdateWaitingCount(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `في انتظار أن تُنهي ${count} مهمة جارية ما تعمل عليه.`;
+          case "one":
+            return `في انتظار أن تُنهي ${count} مهمة جارية ما تعمل عليه.`;
+          case "two":
+            return `في انتظار أن تُنهي ${count} مهمتان جاريتان ما تعملان عليه.`;
+          case "few":
+            return `في انتظار أن تُنهي ${count} مهام جارية ما تعمل عليه.`;
+          case "many":
+            return `في انتظار أن تُنهي ${count} مهمةً جاريةً ما تعمل عليه.`;
+          default:
+            return `في انتظار أن تُنهي ${count} مهمة جارية ما تعمل عليه.`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Warte darauf, dass ${count} laufende Aufgabe beendet, was sie gerade ausführt.`;
+          default:
+            return `Warte darauf, dass ${count} laufende Aufgaben beenden, was sie gerade ausführen.`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Esperando a que ${count} tarea en curso termine lo que está ejecutando.`;
+          case "many":
+            return `Esperando a que ${count} de tareas en curso terminen lo que están ejecutando.`;
+          default:
+            return `Esperando a que ${count} tareas en curso terminen lo que están ejecutando.`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `En attente que ${count} tâche en cours termine ce qu’elle exécute.`;
+          case "many":
+            return `En attente que ${count} tâches en cours terminent ce qu’elles exécutent.`;
+          default:
+            return `En attente que ${count} tâches en cours terminent ce qu’elles exécutent.`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `実行中のタスク${count}件が処理を終えるのを待っています。`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `실행 중인 작업 ${count}개가 하던 일을 마치기를 기다리고 있어요.`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Oczekiwanie, aż ${count} trwające zadanie skończy to, co wykonuje.`;
+          case "few":
+            return `Oczekiwanie, aż ${count} trwające zadania skończą to, co wykonują.`;
+          case "many":
+            return `Oczekiwanie, aż ${count} trwających zadań skończy to, co wykonują.`;
+          default:
+            return `Oczekiwanie, aż ${count} trwającego zadania skończy to, co wykonuje.`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Esperando ${count} tarefa em andamento terminar o que está rodando.`;
+          case "many":
+            return `Esperando ${count} tarefas em andamento terminarem o que estão rodando.`;
+          default:
+            return `Esperando ${count} tarefas em andamento terminarem o que estão rodando.`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Ожидание, пока ${count} текущая задача завершит то, что выполняет.`;
+          case "few":
+            return `Ожидание, пока ${count} текущие задачи завершат то, что выполняют.`;
+          case "many":
+            return `Ожидание, пока ${count} текущих задач завершат то, что выполняют.`;
+          default:
+            return `Ожидание, пока ${count} текущие задачи завершат то, что выполняют.`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `Đang chờ ${count} tác vụ đang chạy hoàn tất phần đang chạy.`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `正在等待 ${count} 个正在运行的任务完成正在运行的内容。`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `正在等待 ${count} 項正在執行的任務完成正在執行的內容。`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[Ŵáîţîñĝ ƒöŕ ${count} ŕûññîñĝ ţášķ ţö ƒîñîšĥ ŵĥáţ îţ îš ŕûññîñĝ. ~~~~~~~~~~~~~~~~~~~]`;
+          default:
+            return `[Ŵáîţîñĝ ƒöŕ ${count} ŕûññîñĝ ţášķš ţö ƒîñîšĥ ŵĥáţ ţĥéý áŕé ŕûññîñĝ. ~~~~~~~~~~~~~~~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `‮Waiting for ‬${count}‮ running task to finish what it is running.‬`;
+          default:
+            return `‮Waiting for ‬${count}‮ running tasks to finish what they are running.‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `Waiting for ${count} running task to finish what it is running.`;
+      default:
+        return `Waiting for ${count} running tasks to finish what they are running.`;
+    }
+  }
   function settingsHooks() {
     switch (currentLanguage()) {
       case "ar":
@@ -202087,6 +203704,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `This computer stays with ${name}. Keep one in Settings → Devices on either of them; the other then stops running your first mate and keeps a copy.`;
   }
+  function settingsUpdateChannelAbout() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يتبع Stable الإصدارات المنشورة. ويشمل Alpha الإصدارات المبكرة أيضًا. ولا يثبّت تغيير القناة نسخة أقدم أبدًا.`;
+      case "de":
+        return `Stable folgt veröffentlichten Versionen. Alpha bekommt auch frühe Versionen. Ein Wechsel des Kanals installiert nie eine ältere Version.`;
+      case "es":
+        return `Stable sigue las versiones publicadas. Alpha incluye también las versiones tempranas. Cambiar de canal nunca instala una versión anterior.`;
+      case "fr":
+        return `Stable suit les versions publiées. Alpha inclut aussi les versions précoces. Changer de canal n’installe jamais une version plus ancienne.`;
+      case "ja":
+        return `Stable は公開済みのリリースに従います。Alpha には早期リリースも含まれます。チャンネルを切り替えても、古いバージョンがインストールされることはありません。`;
+      case "ko":
+        return `Stable은 공개된 버전을 따라가요. Alpha에는 초기 버전도 포함돼요. 채널을 바꿔도 이전 버전이 설치되지는 않아요.`;
+      case "pl":
+        return `Stable podąża za opublikowanymi wydaniami. Alpha obejmuje także wczesne wydania. Zmiana kanału nigdy nie instaluje starszej wersji.`;
+      case "pt-BR":
+        return `Stable acompanha as versões publicadas. Alpha inclui também as versões iniciais. Trocar de canal nunca instala uma versão mais antiga.`;
+      case "ru":
+        return `Stable следует опубликованным версиям. Alpha включает и ранние версии. Смена канала никогда не устанавливает более старую версию.`;
+      case "vi":
+        return `Stable theo các bản phát hành chính thức. Alpha có cả các bản phát hành sớm. Đổi kênh không bao giờ cài phiên bản cũ hơn.`;
+      case "zh-Hans":
+        return `Stable 跟随已发布的版本。Alpha 还包括早期版本。切换渠道绝不会安装更旧的版本。`;
+      case "zh-Hant":
+        return `Stable 跟隨已發布的版本。Alpha 還包括早期版本。切換管道絕不會安裝更舊的版本。`;
+      case "en-XA":
+        return `[Šţáƀļé ƒöļļöŵš þûƀļîšĥéð ŕéļéášéš. Åļþĥá îñçļûðéš éáŕļý ŕéļéášéš. Çĥáñĝîñĝ çĥáññéļš ñéṽéŕ îñšţáļļš áñ öļðéŕ ṽéŕšîöñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Stable follows published releases. Alpha includes early releases. Changing channels never installs an older version.‬`;
+    }
+    return `Stable follows published releases. Alpha includes early releases. Changing channels never installs an older version.`;
+  }
   function settingsUpdateChannelCask(input2) {
     const cask = input2.cask;
     switch (currentLanguage()) {
@@ -202153,6 +203803,107 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮To update this copy, run‬`;
     }
     return `To update this copy, run`;
+  }
+  function settingsUpdateChannelFollowsHere() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يتبع كل حاسوب نسخة هذا الحاسوب.`;
+      case "de":
+        return `Jeder Computer folgt der Version dieses Computers.`;
+      case "es":
+        return `Todas las computadoras siguen la versión de esta computadora.`;
+      case "fr":
+        return `Chaque ordinateur suit la version de cet ordinateur.`;
+      case "ja":
+        return `すべてのコンピューターがこのコンピューターのバージョンに追従します。`;
+      case "ko":
+        return `모든 컴퓨터가 이 컴퓨터의 버전을 따라가요.`;
+      case "pl":
+        return `Każdy komputer podąża za wersją tego komputera.`;
+      case "pt-BR":
+        return `Todos os computadores acompanham a versão deste computador.`;
+      case "ru":
+        return `Каждый компьютер следует версии этого компьютера.`;
+      case "vi":
+        return `Mọi máy tính đều theo phiên bản của máy tính này.`;
+      case "zh-Hans":
+        return `每台电脑都跟随这台电脑的版本。`;
+      case "zh-Hant":
+        return `每台電腦都跟隨這台電腦的版本。`;
+      case "en-XA":
+        return `[Éṽéŕý çöɱþûţéŕ ƒöļļöŵš ţĥîš çöɱþûţéŕ'š ṽéŕšîöñ. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Every computer follows this computer's version.‬`;
+    }
+    return `Every computer follows this computer's version.`;
+  }
+  function settingsUpdateChannelFollowsHome(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يتبع كل حاسوب نسخة ${name}.`;
+      case "de":
+        return `Jeder Computer folgt der Version von ${name}.`;
+      case "es":
+        return `Todas las computadoras siguen la versión de ${name}.`;
+      case "fr":
+        return `Chaque ordinateur suit la version de ${name}.`;
+      case "ja":
+        return `すべてのコンピューターが ${name} のバージョンに追従します。`;
+      case "ko":
+        return `모든 컴퓨터가 ${name}의 버전을 따라가요.`;
+      case "pl":
+        return `Każdy komputer podąża za wersją komputera ${name}.`;
+      case "pt-BR":
+        return `Todos os computadores acompanham a versão de ${name}.`;
+      case "ru":
+        return `Каждый компьютер следует версии компьютера ${name}.`;
+      case "vi":
+        return `Mọi máy tính đều theo phiên bản của ${name}.`;
+      case "zh-Hans":
+        return `每台电脑都跟随 ${name} 的版本。`;
+      case "zh-Hant":
+        return `每台電腦都跟隨 ${name} 的版本。`;
+      case "en-XA":
+        return `[Éṽéŕý çöɱþûţéŕ ƒöļļöŵš ${name}'š ṽéŕšîöñ. ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Every computer follows ‬${name}‮'s version.‬`;
+    }
+    return `Every computer follows ${name}'s version.`;
+  }
+  function settingsUpdateChannelSetThere(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تُضبط قناة تحديث ${name} على ذلك الحاسوب نفسه.`;
+      case "de":
+        return `Der Update-Kanal von ${name} wird dort am Computer selbst festgelegt.`;
+      case "es":
+        return `El canal de actualizaciones de ${name} se elige en esa computadora.`;
+      case "fr":
+        return `Le canal de mise à jour de ${name} se règle sur cet ordinateur-là.`;
+      case "ja":
+        return `${name} のアップデートチャンネルはそのコンピューターで設定します。`;
+      case "ko":
+        return `${name}의 업데이트 채널은 그 컴퓨터에서 설정해요.`;
+      case "pl":
+        return `Kanał aktualizacji komputera ${name} ustawia się na tamtym komputerze.`;
+      case "pt-BR":
+        return `O canal de atualização de ${name} é definido naquele computador.`;
+      case "ru":
+        return `Канал обновлений компьютера ${name} задаётся на том компьютере.`;
+      case "vi":
+        return `Kênh cập nhật của ${name} được đặt trên chính máy tính đó.`;
+      case "zh-Hans":
+        return `${name} 的更新渠道在那台电脑上设置。`;
+      case "zh-Hant":
+        return `${name} 的更新管道在那台電腦上設定。`;
+      case "en-XA":
+        return `[${name}'š ûþðáţé çĥáññéļ îš šéţ áţ ţĥáţ çöɱþûţéŕ. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${name}‮'s update channel is set at that computer.‬`;
+    }
+    return `${name}'s update channel is set at that computer.`;
   }
   function settingsUsageAttributionRecorded() {
     switch (currentLanguage()) {
@@ -235377,6 +237128,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${mac} is out of reach. Try again once it is back.`;
   }
+  function viewOwnUpdatePastHome(input2) {
+    const version2 = input2.version;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يتبع هذا الحاسوب حاسوب نائب القبطان، الذي يشغّل ${version2}. حدِّث ذلك الحاسوب أولًا.`;
+      case "de":
+        return `Dieser Computer folgt dem Computer des ersten Offiziers, auf dem ${version2} läuft. Aktualisiere zuerst den Computer des ersten Offiziers.`;
+      case "es":
+        return `Esta computadora sigue a la computadora del primer oficial, que ejecuta ${version2}. Actualiza primero esa computadora.`;
+      case "fr":
+        return `Cet ordinateur suit l’ordinateur du second, qui exécute ${version2}. Mettez d’abord à jour cet ordinateur-là.`;
+      case "ja":
+        return `このコンピューターは一等航海士のコンピューターに追従しており、そちらは ${version2} を実行しています。先にそちらのコンピューターをアップデートしてください。`;
+      case "ko":
+        return `이 컴퓨터는 ${version2}을(를) 실행하는 일등항해사의 컴퓨터를 따라가요. 그 컴퓨터를 먼저 업데이트하세요.`;
+      case "pl":
+        return `Ten komputer podąża za komputerem pierwszego oficera, na którym działa wersja ${version2}. Najpierw zaktualizuj tamten komputer.`;
+      case "pt-BR":
+        return `Este computador acompanha o computador do imediato, que executa a ${version2}. Atualize aquele computador primeiro.`;
+      case "ru":
+        return `Этот компьютер следует за компьютером старпома, на котором работает версия ${version2}. Сначала обновите тот компьютер.`;
+      case "vi":
+        return `Máy tính này theo máy tính của thuyền phó, máy đó đang chạy ${version2}. Hãy cập nhật máy tính đó trước.`;
+      case "zh-Hans":
+        return `这台电脑跟随大副所在的电脑，那台电脑运行的是 ${version2}。请先更新那台电脑。`;
+      case "zh-Hant":
+        return `這台電腦跟隨大副所在的電腦，那台電腦執行的是 ${version2}。請先更新那台電腦。`;
+      case "en-XA":
+        return `[Ţĥîš çöɱþûţéŕ ƒöļļöŵš ţĥé ƒîŕšţ ɱáţé'š çöɱþûţéŕ, ŵĥîçĥ ŕûñš ${version2}. Ûþðáţé ţĥáţ çöɱþûţéŕ ƒîŕšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This computer follows the first mate's computer, which runs ‬${version2}‮. Update that computer first.‬`;
+    }
+    return `This computer follows the first mate's computer, which runs ${version2}. Update that computer first.`;
+  }
   function viewPillControlOff(input2) {
     const name = input2.name;
     switch (currentLanguage()) {
@@ -242907,6 +244692,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsGeneralYourPanels,
     settingsGeneralYourPanelsOn,
     settingsGeneralYourPanelsSafeMode,
+    settingsHomeFollowerAfter,
+    settingsHomeFollowerAfterHere,
+    settingsHomeFollowerAsks,
+    settingsHomeFollowerAway,
+    settingsHomeFollowerBehind,
+    settingsHomeFollowerCannot,
+    settingsHomeFollowerFailed,
+    settingsHomeFollowerGetting,
+    settingsHomeFollowerGettingHere,
+    settingsHomeFollowerNewer,
+    settingsHomeFollowerNewerHere,
+    settingsHomeFollowerOpenDevices,
+    settingsHomeFollowerOutOfReach,
+    settingsHomeFollowerRestart,
+    settingsHomeFollowerRestarting,
+    settingsHomeFollowerSame,
+    settingsHomeFollowerWaiting,
+    settingsHomeFollowerWaitingHere,
+    settingsHomeUpdateCheckFailed,
+    settingsHomeUpdateChecksLater,
+    settingsHomeUpdateConfirmFollowers,
+    settingsHomeUpdateFirstMate,
+    settingsHomeUpdateFollowers,
+    settingsHomeUpdateFollowersHere,
+    settingsHomeUpdateOutOfReach,
+    settingsHomeUpdateOwnCheck,
+    settingsHomeUpdateSavesThere,
+    settingsHomeUpdateStopsJobCount,
+    settingsHomeUpdateStopsJobs,
+    settingsHomeUpdateStopsJobsLabel,
+    settingsHomeUpdateStopsList,
+    settingsHomeUpdateStopsTasks,
+    settingsHomeUpdateStopsTasksLabel,
+    settingsHomeUpdateThisComputer,
+    settingsHomeUpdateWaitingCount,
     settingsHooks,
     settingsHooksAfter,
     settingsHooksBefore,
@@ -244116,8 +245936,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsTwoHomes,
     settingsTwoHomesNamed,
     settingsTwoHomesStay,
+    settingsUpdateChannelAbout,
     settingsUpdateChannelCask,
     settingsUpdateChannelCommand,
+    settingsUpdateChannelFollowsHere,
+    settingsUpdateChannelFollowsHome,
+    settingsUpdateChannelSetThere,
     settingsUsageAttributionRecorded,
     settingsUsageAttributionRequested,
     settingsUsageAttributionServed,
@@ -245053,6 +246877,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     viewLineControlOff,
     viewModelCheckUpdateThere,
     viewOwnListOutOfReach,
+    viewOwnUpdatePastHome,
     viewPillControlOff,
     viewPillNewer,
     viewPillNewerHears,
@@ -249356,6 +251181,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsGeneralYourPanels": [],
     "settingsGeneralYourPanelsOn": [],
     "settingsGeneralYourPanelsSafeMode": [],
+    "settingsHomeFollowerAfter": ["name"],
+    "settingsHomeFollowerAfterHere": [],
+    "settingsHomeFollowerAsks": [],
+    "settingsHomeFollowerAway": [],
+    "settingsHomeFollowerBehind": ["version"],
+    "settingsHomeFollowerCannot": [],
+    "settingsHomeFollowerFailed": ["version"],
+    "settingsHomeFollowerGetting": ["name", "percent", "version"],
+    "settingsHomeFollowerGettingHere": ["percent", "version"],
+    "settingsHomeFollowerNewer": ["name"],
+    "settingsHomeFollowerNewerHere": [],
+    "settingsHomeFollowerOpenDevices": [],
+    "settingsHomeFollowerOutOfReach": ["name"],
+    "settingsHomeFollowerRestart": ["name"],
+    "settingsHomeFollowerRestarting": ["version"],
+    "settingsHomeFollowerSame": [],
+    "settingsHomeFollowerWaiting": ["version"],
+    "settingsHomeFollowerWaitingHere": ["version"],
+    "settingsHomeUpdateCheckFailed": ["name"],
+    "settingsHomeUpdateChecksLater": ["name"],
+    "settingsHomeUpdateConfirmFollowers": ["count", "names"],
+    "settingsHomeUpdateFirstMate": [],
+    "settingsHomeUpdateFollowers": ["name"],
+    "settingsHomeUpdateFollowersHere": [],
+    "settingsHomeUpdateOutOfReach": ["name"],
+    "settingsHomeUpdateOwnCheck": ["name", "version"],
+    "settingsHomeUpdateSavesThere": [],
+    "settingsHomeUpdateStopsJobCount": ["count"],
+    "settingsHomeUpdateStopsJobs": ["count"],
+    "settingsHomeUpdateStopsJobsLabel": [],
+    "settingsHomeUpdateStopsList": [],
+    "settingsHomeUpdateStopsTasks": ["count", "minutes"],
+    "settingsHomeUpdateStopsTasksLabel": [],
+    "settingsHomeUpdateThisComputer": [],
+    "settingsHomeUpdateWaitingCount": ["count"],
     "settingsHooks": [],
     "settingsHooksAfter": [],
     "settingsHooksBefore": [],
@@ -250565,8 +252425,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsTwoHomes": [],
     "settingsTwoHomesNamed": ["other"],
     "settingsTwoHomesStay": ["name"],
+    "settingsUpdateChannelAbout": [],
     "settingsUpdateChannelCask": ["cask"],
     "settingsUpdateChannelCommand": [],
+    "settingsUpdateChannelFollowsHere": [],
+    "settingsUpdateChannelFollowsHome": ["name"],
+    "settingsUpdateChannelSetThere": ["name"],
     "settingsUsageAttributionRecorded": [],
     "settingsUsageAttributionRequested": [],
     "settingsUsageAttributionServed": [],
@@ -251502,6 +253366,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "viewLineControlOff": [],
     "viewModelCheckUpdateThere": ["mac"],
     "viewOwnListOutOfReach": ["mac"],
+    "viewOwnUpdatePastHome": ["version"],
     "viewPillControlOff": ["name"],
     "viewPillNewer": ["name"],
     "viewPillNewerHears": ["name"],
@@ -261710,6 +263575,13 @@ ${FRAME_KEYBOARD_SCRIPT}
        * mate's computer").
        */
       homeUpdates: literal(true).optional(),
+      /**
+       * The first mate there also checks for updates and changes its update
+       * channel when this Mac asks (`inf:home-update:check` and `:channel`,
+       * the `home-update-check` contract change), so its update row offers
+       * Check for updates and the Update channel row sets that computer's channel.
+       */
+      homeUpdateChecks: literal(true).optional(),
       /**
        * The first mate's computer resets itself when this Mac's Reset
        * Infinitary row asks (`inf:home-reset:start`, the `home-reset` contract

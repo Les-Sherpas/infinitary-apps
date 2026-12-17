@@ -35,6 +35,7 @@
   "viewLineControlOff": "ここからは操作できません",
   "viewModelCheckUpdateThere": "ここで新しいモデルを確認するには、{mac} の Infinitary をアップデートしてください。",
   "viewOwnListOutOfReach": "{mac} と連絡がつきません。連絡がついたら、もう一度お試しください。",
+  "viewOwnUpdatePastHome": "このコンピューターは一等航海士のコンピューターに追従しており、そちらは {version} を実行しています。先にそちらのコンピューターをアップデートしてください。",
   "viewPillControlOff": "このコンピューターは {name} の一等航海士のために作業を引き受けています。操作はできません。ここから操作するには、{name} の「設定 → デバイス」でこのコンピューターの「一等航海士を操作できる」をオンにしてください。",
   "viewPillNewer": "{name} では新しいバージョンの Infinitary が使われています。変更するには、このコンピュータの Infinitary を更新してください。",
   "viewPillNewerHears": "{name} の Infinitary のほうが新しいです。一等航海士はあなたのメッセージを引き続き受け取ります。このコンピューターの Infinitary を更新するとボタンが戻ります。",

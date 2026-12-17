@@ -52,7 +52,7 @@ import {
 import { HERE, HOME } from "@shared/deviceNames";
 import { type DeviceFold, splitDialAddress, type ThisMac } from "@shared/devices";
 import { replayedPointing } from "@shared/events";
-import { HOME_UPDATE_STATUS, homeUpdateSchema } from "@shared/homeUpdate";
+import { HOME_UPDATE_CHECKS, HOME_UPDATE_STATUS, homeUpdateSchema } from "@shared/homeUpdate";
 import * as m from "@shared/i18n/messages.generated";
 import {
   type CoreInvokeChannel,
@@ -101,6 +101,7 @@ import { homeCardReads } from "./homeCardReads";
 import { signInRequestForHome } from "./legacySignInChannels";
 import { MacApprover } from "./macApprover";
 import { namedHere, namedHereError } from "./namedHere";
+import { answerOwnApp, OWN_APP } from "./ownApp";
 import { PairedClipboard } from "./pairedClipboard";
 import { panelReadArgsFor } from "./panelReadNames";
 import { projectsListedFrom } from "./projectsListed";
@@ -111,6 +112,8 @@ import { OWN_LOOK, settingsNowWithLook } from "./windowLook";
 
 /** A reset of the first mate's computer asked from here (`home-reset.md`, docs/reset.md). */
 const HOME_RESET = contractChange("home-reset");
+/** A check and a channel change of the first mate's computer's update from here (`home-update-check.md`). */
+const HOME_UPDATE_CHECK_CHANGE = contractChange(HOME_UPDATE_CHECKS);
 /** The first mate takes a whole set of pictures in one message (docs/composer.md, "Paste and limits"). */
 const PICTURE_SETS = contractChange("message-picture-sets");
 /** The first mate takes any attached file up to 25 MB together in one message (docs/composer.md, "Files"). */
@@ -220,17 +223,6 @@ function withoutDrafts(payload: unknown): unknown {
   const { drafts: _drafts, ...shown } = snapshot.data;
   return shown;
 }
-
-/** Channels about the app installed on this Mac: its update notice and release page. */
-export const OWN_APP = new Set<CoreInvokeChannel>([
-  "inf:update:status",
-  "inf:update:check",
-  "inf:update:channel",
-  "inf:update:open-release",
-  "inf:update:install",
-  "inf:update:later",
-  "inf:update:password-free-off",
-]);
 
 /** The pictures and project fonts this run has shown, by name, up to this many bytes; a name never changes its bytes. */
 const PICTURE_CACHE_BYTES = 64 * 1024 * 1024;
@@ -496,6 +488,8 @@ export class ViewBackend {
   private workThere: { inReach: boolean; workSetup?: DeviceWorkSetup } | null = null;
   /** This app catching up with the other Mac's version (docs/view.md, "Following the home's version"). */
   private readonly follows: AppFollowsHome;
+  /** The version the first mate's computer last said it runs, kept while it is out of reach. */
+  private homeSaid: string | null = null;
   /** The window shows another first mate (`ViewBackendOptions.background`). */
   private background: boolean;
 
@@ -843,6 +837,9 @@ export class ViewBackend {
         : {}),
       ...(homeAnswersUpdate(state.homeVersion, state.homeChanges)
         ? { homeUpdates: true as const }
+        : {}),
+      ...(listsChange(state.homeChanges, HOME_UPDATE_CHECK_CHANGE)
+        ? { homeUpdateChecks: true as const }
         : {}),
       ...(listsChange(state.homeChanges, HOME_RESET) ? { homeResets: true as const } : {}),
       ...(listsChange(state.homeChanges, PICTURE_SETS) ? { pictureSets: true as const } : {}),
@@ -1294,7 +1291,20 @@ export class ViewBackend {
     const state = this.link.state();
     if (!homeAnswersUpdate(state.homeVersion, state.homeChanges)) return null;
     const parsed = homeUpdateSchema.safeParse(await this.link.invoke(HOME_UPDATE_STATUS, []));
+    if (parsed.success) this.homeSaid = parsed.data.version;
     return parsed.success ? parsed.data.version : null;
+  }
+
+  /**
+   * The version the first mate's computer runs, read now, or the last one it
+   * said while it is out of reach: this copy never goes past it.
+   */
+  private async homeVersionSaid(): Promise<string | null> {
+    try {
+      return (await this.homeAppVersion()) ?? this.homeSaid;
+    } catch {
+      return this.homeSaid;
+    }
   }
 
   /**
@@ -1486,7 +1496,10 @@ export class ViewBackend {
    * there asks this Mac to update, and this is where it finds how.
    */
   private ownApp(channel: CoreInvokeChannel, rawArgs: unknown[]): Promise<unknown> {
-    return answerOwnApp(this.options.updates, channel, rawArgs);
+    return answerOwnApp(this.options.updates, channel, rawArgs, {
+      version: () => this.homeVersionSaid(),
+      follow: () => this.follows.askedNow(),
+    });
   }
 
   /**
@@ -1679,40 +1692,6 @@ export function answerOwnLook(
       const [layout] = parseInvokeRequest("inf:settings:layout:set", rawArgs);
       return look.setLayout(layout);
     }
-    default:
-      throw new Error(`${channel} is not ${HERE.this}'s own.`);
-  }
-}
-
-export async function answerOwnApp(
-  updates: UpdateChecker,
-  channel: CoreInvokeChannel,
-  rawArgs: unknown[],
-): Promise<unknown> {
-  switch (channel) {
-    case "inf:update:channel": {
-      const [next] = parseInvokeRequest("inf:update:channel", rawArgs);
-      if (!updates.setChannel)
-        throw new Error("This installation does not support changing its update channel here.");
-      return updates.setChannel(next);
-    }
-    case "inf:update:status":
-      return updates.getStatus();
-    case "inf:update:check":
-      return updates.checkNow();
-    case "inf:update:open-release":
-      await updates.openReleasePage();
-      return { ok: true };
-    case "inf:update:install": {
-      // An Update now from an older view waits as Update does: the checker reads only the yes to
-      // updates with no password, which this computer's own window alone gives.
-      const [options] = parseInvokeRequest("inf:update:install", rawArgs);
-      return updates.install(options);
-    }
-    case "inf:update:later":
-      return updates.later?.() ?? updates.getStatus();
-    case "inf:update:password-free-off":
-      return updates.passwordFreeOff?.() ?? updates.getStatus();
     default:
       throw new Error(`${channel} is not ${HERE.this}'s own.`);
   }

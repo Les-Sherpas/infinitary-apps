@@ -5961,6 +5961,51 @@
     <string name="settingsGeneralYourPanels">你的面板</string>
     <string name="settingsGeneralYourPanelsOn">你的大副為你製作的面板，以及你加入的面板。關閉後會把它們全部撤下，直到你重新開啟。</string>
     <string name="settingsGeneralYourPanelsSafeMode">程式兩次在啟動後不久就關閉，所以已將它們關閉。準備好時再重新開啟。</string>
+    <string name="settingsHomeFollowerAfter">在 %1$s 之後自動跟上。</string>
+    <string name="settingsHomeFollowerAfterHere">在這台電腦之後自動跟上。</string>
+    <string name="settingsHomeFollowerAsks">等你在裝置中更新它。</string>
+    <string name="settingsHomeFollowerAway">下次連線時跟上。</string>
+    <string name="settingsHomeFollowerBehind">正在自動跟上 %1$s。</string>
+    <string name="settingsHomeFollowerCannot">無法自動跟上。</string>
+    <string name="settingsHomeFollowerFailed">無法取得 %1$s。</string>
+    <string name="settingsHomeFollowerGetting">正在取得 %3$s 以與 %1$s 一致，%2$s%%。</string>
+    <string name="settingsHomeFollowerGettingHere">正在取得 %2$s 以與這台電腦一致，%1$s%%。</string>
+    <string name="settingsHomeFollowerNewer">執行的版本比 %1$s 新。請更新 %1$s，讓兩者一致。</string>
+    <string name="settingsHomeFollowerNewerHere">執行的版本比這台電腦新。請更新這台電腦，讓兩者一致。</string>
+    <string name="settingsHomeFollowerOpenDevices">開啟裝置</string>
+    <string name="settingsHomeFollowerOutOfReach">重新連絡上後跟隨 %1$s。</string>
+    <string name="settingsHomeFollowerRestart">重新啟動 %1$s</string>
+    <string name="settingsHomeFollowerRestarting">正以 %1$s 重新啟動。</string>
+    <string name="settingsHomeFollowerSame">版本相同。</string>
+    <string name="settingsHomeFollowerWaiting">已有 %1$s，等沒人使用時就會以它重新啟動。</string>
+    <string name="settingsHomeFollowerWaitingHere">已有 %1$s，等你離開這台電腦時就會以它重新啟動。</string>
+    <string name="settingsHomeUpdateCheckFailed">無法在 %1$s 上檢查更新。</string>
+    <string name="settingsHomeUpdateChecksLater">等 %1$s 執行較新的 Infinitary 後，就能從這裡檢查。</string>
+    <plurals name="settingsHomeUpdateConfirmFollowers">
+        <item quantity="other">%2$s 之後會自動跟上。</item>
+    </plurals>
+    <string name="settingsHomeUpdateFirstMate">大副</string>
+    <string name="settingsHomeUpdateFollowers">跟隨 %1$s 的電腦</string>
+    <string name="settingsHomeUpdateFollowersHere">跟隨這台電腦的電腦</string>
+    <string name="settingsHomeUpdateOutOfReach">%1$s 連絡不上，因此無法讀取它的更新。</string>
+    <string name="settingsHomeUpdateOwnCheck">版本 %2$s 可用，來自 %1$s 每 4 小時一次的自行檢查。</string>
+    <string name="settingsHomeUpdateSavesThere">更新會先在那裡儲存正在執行的工作。</string>
+    <plurals name="settingsHomeUpdateStopsJobCount">
+        <item quantity="other">%1$s 項</item>
+    </plurals>
+    <plurals name="settingsHomeUpdateStopsJobs">
+        <item quantity="other">%1$s 項背景工作會在重新啟動時停止。</item>
+    </plurals>
+    <string name="settingsHomeUpdateStopsJobsLabel">背景工作</string>
+    <string name="settingsHomeUpdateStopsList">會停止的項目</string>
+    <plurals name="settingsHomeUpdateStopsTasks">
+        <item quantity="other">%1$s 項正在執行的任務會用最多 %2$s 分鐘完成正在執行的內容，並在重新啟動後繼續。</item>
+    </plurals>
+    <string name="settingsHomeUpdateStopsTasksLabel">正在執行的任務</string>
+    <string name="settingsHomeUpdateThisComputer">這台電腦</string>
+    <plurals name="settingsHomeUpdateWaitingCount">
+        <item quantity="other">正在等待 %1$s 項正在執行的任務完成正在執行的內容。</item>
+    </plurals>
     <string name="settingsHooks">Hook</string>
     <string name="settingsHooksAfter">呼叫後</string>
     <string name="settingsHooksBefore">呼叫前</string>
@@ -7222,8 +7267,12 @@
     <string name="settingsTwoHomes">另一台電腦在自己接手後，也說它在執行你的大副。</string>
     <string name="settingsTwoHomesNamed">%1$s 在自己接手後，也說它在執行你的大副。</string>
     <string name="settingsTwoHomesStay">這台電腦繼續跟隨 %1$s。請在任一台的 設定 → 裝置 中保留一個；另一個隨後會停止執行你的大副並保留一份副本。</string>
+    <string name="settingsUpdateChannelAbout">Stable 跟隨已發布的版本。Alpha 還包括早期版本。切換管道絕不會安裝更舊的版本。</string>
     <string name="settingsUpdateChannelCask">這份副本跟隨 Homebrew cask %1$s。</string>
     <string name="settingsUpdateChannelCommand">要更新這份副本，請執行</string>
+    <string name="settingsUpdateChannelFollowsHere">每台電腦都跟隨這台電腦的版本。</string>
+    <string name="settingsUpdateChannelFollowsHome">每台電腦都跟隨 %1$s 的版本。</string>
+    <string name="settingsUpdateChannelSetThere">%1$s 的更新管道在那台電腦上設定。</string>
     <string name="settingsUsageAttributionRecorded">部分紀錄早於模型分開記錄之前：它們寫的是當時記錄的模型，較早的 Claude 總計可能包含其他模型。</string>
     <string name="settingsUsageAttributionRequested">依程式要求的模型命名；供應商沒有說明是哪個模型回應的。</string>
     <string name="settingsUsageAttributionServed">由回應的供應商命名。</string>
@@ -8205,6 +8254,7 @@
     <string name="viewLineControlOff">無法從這裡控制</string>
     <string name="viewModelCheckUpdateThere">請先更新 %1$s 上的 Infinitary，再在這裡檢查新模型。</string>
     <string name="viewOwnListOutOfReach">%1$s 連絡不上。恢復連絡後請再試一次。</string>
+    <string name="viewOwnUpdatePastHome">這台電腦跟隨大副所在的電腦，那台電腦執行的是 %1$s。請先更新那台電腦。</string>
     <string name="viewPillControlOff">這部電腦為 %1$s 上的大副接工作，但不能控制它。要從這裡控制，請在 %1$s 的「設定 → 裝置」中為這部電腦開啟「可以控制你的大副」。</string>
     <string name="viewPillNewer">%1$s 上的 Infinitary 版本較新。請更新這部電腦上的 Infinitary 後再進行變更。</string>
     <string name="viewPillNewerHears">%1$s 上的 Infinitary 較新。你的大副仍能收到你的訊息，在這台電腦上更新 Infinitary 後按鈕就會回來。</string>

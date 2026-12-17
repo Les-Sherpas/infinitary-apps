@@ -1197,6 +1197,15 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       "the Ready list asks about the first local servers only and names no missing program for the rest; each still shows in Settings, Integrations",
     ),
   },
+  // Bounds on the home's update status, which every window that controls it checks against this schema.
+  "src/shared/homeUpdate.ts": {
+    HOME_FOLLOWERS_MAX: physical(
+      "the home names the first 64 computers that follow it; Settings → Devices lists every one",
+    ),
+    HOME_STOPS_MAX: physical(
+      "the home names whose jobs stop for the first 200 tasks; the count beside the list still says them all",
+    ),
+  },
   "src/shared/emotes.ts": {
     EMOTE_WORDS_MAX: record("refused in words naming 40; nothing shows; resend fewer words"),
   },

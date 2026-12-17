@@ -681,6 +681,8 @@ describe("ipc contract", () => {
       "inf:home-move:start",
       "inf:home-move:start-here",
       "inf:home-reset:start",
+      "inf:home-update:channel",
+      "inf:home-update:check",
       "inf:home-update:install",
       "inf:home-update:later",
       "inf:home-update:status",

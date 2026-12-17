@@ -3855,6 +3855,96 @@
       <string>%1$ld tâches effacées.</string>
     </dict>
   </dict>
+  <key>settingsHomeUpdateConfirmFollowers</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%2$@ suit ensuite de lui-même.</string>
+      <key>many</key>
+      <string>%2$@ suivent ensuite d’eux-mêmes.</string>
+      <key>other</key>
+      <string>%2$@ suivent ensuite d’eux-mêmes.</string>
+    </dict>
+  </dict>
+  <key>settingsHomeUpdateStopsJobCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld programme</string>
+      <key>many</key>
+      <string>%1$ld programmes</string>
+      <key>other</key>
+      <string>%1$ld programmes</string>
+    </dict>
+  </dict>
+  <key>settingsHomeUpdateStopsJobs</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld programme en arrière-plan s’arrête au redémarrage.</string>
+      <key>many</key>
+      <string>%1$ld programmes en arrière-plan s’arrêtent au redémarrage.</string>
+      <key>other</key>
+      <string>%1$ld programmes en arrière-plan s’arrêtent au redémarrage.</string>
+    </dict>
+  </dict>
+  <key>settingsHomeUpdateStopsTasks</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld tâche en cours a jusqu’à %2$@ minutes pour terminer ce qu’elle exécute, puis reprend après le redémarrage.</string>
+      <key>many</key>
+      <string>%1$ld tâches en cours ont jusqu’à %2$@ minutes pour terminer ce qu’elles exécutent, puis reprennent après le redémarrage.</string>
+      <key>other</key>
+      <string>%1$ld tâches en cours ont jusqu’à %2$@ minutes pour terminer ce qu’elles exécutent, puis reprennent après le redémarrage.</string>
+    </dict>
+  </dict>
+  <key>settingsHomeUpdateWaitingCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>En attente que %1$ld tâche en cours termine ce qu’elle exécute.</string>
+      <key>many</key>
+      <string>En attente que %1$ld tâches en cours terminent ce qu’elles exécutent.</string>
+      <key>other</key>
+      <string>En attente que %1$ld tâches en cours terminent ce qu’elles exécutent.</string>
+    </dict>
+  </dict>
   <key>settingsIntegrationsActionCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

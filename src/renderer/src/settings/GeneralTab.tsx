@@ -29,7 +29,7 @@ import { OrganizationSection } from "./OrganizationSection";
 import { ResetRow } from "./ResetRow";
 import { SharingSection } from "./SharingSection";
 import { ROW_GAP, SECTION_GAP, SectionLabel, SettingRow } from "./settingRows";
-import { UpdateChannelRow } from "./UpdateChannelRow";
+import { HomeChannelRow, UpdateChannelRow } from "./UpdateChannelRow";
 import { useSettingSave } from "./useSettingSave";
 import { VersionRow } from "./VersionRow";
 import { useSignInsInSecrets, WebsiteSignInsSection } from "./WebsiteSignInsSection";
@@ -704,10 +704,22 @@ export function GeneralTab() {
       {!signInsInSecrets && <WebsiteSignInsSection />}
       <LocalSeatSection />
       <div style={{ marginTop: SECTION_GAP, display: "grid", gap: ROW_GAP }}>
-        <VersionRow />
-        <UpdateChannelRow />
-        {/* The first mate's computer's own update, where it answers it from here. */}
-        {remote && thisMac.homeUpdates && <HomeUpdateRow mac={thisMac} />}
+        {/* On a computer that controls another, the first mate's computer's update
+            leads, and this computer only follows its version (INF-14651's plan). */}
+        {remote && thisMac.homeUpdates ? (
+          <>
+            <HomeUpdateRow mac={thisMac} checks={thisMac.homeUpdateChecks === true} />
+            <HomeChannelRow mac={thisMac} changes={thisMac.homeUpdateChecks === true} />
+            {/* A first mate's computer from before followers were named: this
+                computer's own row says how it follows, never past that computer. */}
+            {thisMac.homeUpdateChecks !== true && <VersionRow />}
+          </>
+        ) : (
+          <>
+            <VersionRow />
+            <UpdateChannelRow />
+          </>
+        )}
       </div>
     </div>
   );

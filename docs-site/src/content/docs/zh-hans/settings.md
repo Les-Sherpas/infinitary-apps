@@ -5,7 +5,7 @@ source:
   "#the-sections":
     "08a7ecd211af637e"
   "#general":
-    "afebfe4d9750ce5e"
+    "4d08e39a17869528"
   "#appearance":
     "501de18110f14488"
   "#fonts":
@@ -95,6 +95,7 @@ description: 设置的每个分区里有什么，其中“通用”和“外观�
   请参阅[哪些内容会离开你的电脑](/zh-hans/what-leaves-your-computer/#diagnostics-the-one-switch-that-sends-to-us)。
 - “**版本**”会写出你运行的版本，并可再次打开你看过的每一条发布说明。
   在它下面，Infinitary 会说明你是否已是最新版本，并带有一个按钮，例如“**检查更新**”。
+  在控制你的大副的电脑上，更新区域会改为先显示大副所在的电脑，然后是跟随它版本的每台电脑。
   请参阅[更新和移除 Infinitary](/zh-hans/update-and-remove/)。
 
 在你的组织管理的电脑上，“通用”还会显示“**由你的组织设置**”：组织的策略关闭了什么，以及每项设置来自哪里。

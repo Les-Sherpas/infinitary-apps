@@ -175,6 +175,15 @@ test("an app on another computer gets the first mate's computer's version by its
     await step(row, "waiting", m.devicesAppWaiting({ version }));
     // Ready, and nothing reaches the installer while the words wait there.
     expect(installed(installs)).toEqual([version]);
+    // INF-14651's plan: the first mate's computer's update names this app as a computer that
+    // follows it, at the same step, marked as the window that asked.
+    await expect
+      .poll(async () =>
+        (await view.page.evaluate(() => window.infinitary.update.home.status())).followers?.find(
+          (follower) => follower.asker,
+        ),
+      )
+      .toMatchObject({ name: VIEW, step: "waiting", version: OLDER });
     const update = row.getByRole("button", { name: m.devicesUpdateAppNamed({ device: VIEW }) });
     await expect(update).toHaveText(m.devicesUpdateApp());
     await regionShot(row, test.info().outputPath("waiting.png"));

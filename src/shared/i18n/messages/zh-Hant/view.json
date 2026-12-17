@@ -35,6 +35,7 @@
   "viewLineControlOff": "無法從這裡控制",
   "viewModelCheckUpdateThere": "請先更新 {mac} 上的 Infinitary，再在這裡檢查新模型。",
   "viewOwnListOutOfReach": "{mac} 連絡不上。恢復連絡後請再試一次。",
+  "viewOwnUpdatePastHome": "這台電腦跟隨大副所在的電腦，那台電腦執行的是 {version}。請先更新那台電腦。",
   "viewPillControlOff": "這部電腦為 {name} 上的大副接工作，但不能控制它。要從這裡控制，請在 {name} 的「設定 → 裝置」中為這部電腦開啟「可以控制你的大副」。",
   "viewPillNewer": "{name} 上的 Infinitary 版本較新。請更新這部電腦上的 Infinitary 後再進行變更。",
   "viewPillNewerHears": "{name} 上的 Infinitary 較新。你的大副仍能收到你的訊息，在這台電腦上更新 Infinitary 後按鈕就會回來。",

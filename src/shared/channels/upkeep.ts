@@ -162,6 +162,23 @@ export const upkeepChannels = {
     request: z.tuple([]),
     response: homeUpdateSchema,
   },
+  // A view leads with the first mate's computer's update (`home-update-check.md`):
+  // Check for updates reads that computer's release source now, and the
+  // Update channel row sets that computer's channel, which every computer follows.
+  "inf:home-update:check": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: homeUpdateSchema,
+  },
+  "inf:home-update:channel": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([updateChannelSchema]),
+    response: homeUpdateSchema,
+  },
   // The release notes the app showed, newest first, with the version running
   // now (docs/release-notes.md "Reading a note again"): what Settings lists
   // and what tells the window and the Help menu whether What's new can open one.

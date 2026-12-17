@@ -79,6 +79,7 @@ See [Your other computers](/your-other-computers/).
   See [What leaves your computer](/what-leaves-your-computer/#diagnostics-the-one-switch-that-sends-to-us).
 - **Version** names the version you run, and opens each release note you were shown again.
   Under it, Infinitary says whether you are up to date, with a button such as **Check for updates**.
+  On a computer that controls your first mate, the update area opens with the computer where your first mate lives instead, then each computer that follows its version.
   See [Update and remove Infinitary](/update-and-remove/).
 
 On a computer your organization manages, General also shows **Set by your organization**: what its policy turns off, and where each setting comes from.

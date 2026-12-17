@@ -5535,6 +5535,41 @@ public enum PhoneMessages {
     public static func `settingsGeneralYourPanels`() -> String { PhoneWords.format("settingsGeneralYourPanels", []) }
     public static func `settingsGeneralYourPanelsOn`() -> String { PhoneWords.format("settingsGeneralYourPanelsOn", []) }
     public static func `settingsGeneralYourPanelsSafeMode`() -> String { PhoneWords.format("settingsGeneralYourPanelsSafeMode", []) }
+    public static func `settingsHomeFollowerAfter`(`name`: String) -> String { PhoneWords.format("settingsHomeFollowerAfter", [`name`]) }
+    public static func `settingsHomeFollowerAfterHere`() -> String { PhoneWords.format("settingsHomeFollowerAfterHere", []) }
+    public static func `settingsHomeFollowerAsks`() -> String { PhoneWords.format("settingsHomeFollowerAsks", []) }
+    public static func `settingsHomeFollowerAway`() -> String { PhoneWords.format("settingsHomeFollowerAway", []) }
+    public static func `settingsHomeFollowerBehind`(`version`: String) -> String { PhoneWords.format("settingsHomeFollowerBehind", [`version`]) }
+    public static func `settingsHomeFollowerCannot`() -> String { PhoneWords.format("settingsHomeFollowerCannot", []) }
+    public static func `settingsHomeFollowerFailed`(`version`: String) -> String { PhoneWords.format("settingsHomeFollowerFailed", [`version`]) }
+    public static func `settingsHomeFollowerGetting`(`name`: String, `percent`: String, `version`: String) -> String { PhoneWords.format("settingsHomeFollowerGetting", [`name`, `percent`, `version`]) }
+    public static func `settingsHomeFollowerGettingHere`(`percent`: String, `version`: String) -> String { PhoneWords.format("settingsHomeFollowerGettingHere", [`percent`, `version`]) }
+    public static func `settingsHomeFollowerNewer`(`name`: String) -> String { PhoneWords.format("settingsHomeFollowerNewer", [`name`]) }
+    public static func `settingsHomeFollowerNewerHere`() -> String { PhoneWords.format("settingsHomeFollowerNewerHere", []) }
+    public static func `settingsHomeFollowerOpenDevices`() -> String { PhoneWords.format("settingsHomeFollowerOpenDevices", []) }
+    public static func `settingsHomeFollowerOutOfReach`(`name`: String) -> String { PhoneWords.format("settingsHomeFollowerOutOfReach", [`name`]) }
+    public static func `settingsHomeFollowerRestart`(`name`: String) -> String { PhoneWords.format("settingsHomeFollowerRestart", [`name`]) }
+    public static func `settingsHomeFollowerRestarting`(`version`: String) -> String { PhoneWords.format("settingsHomeFollowerRestarting", [`version`]) }
+    public static func `settingsHomeFollowerSame`() -> String { PhoneWords.format("settingsHomeFollowerSame", []) }
+    public static func `settingsHomeFollowerWaiting`(`version`: String) -> String { PhoneWords.format("settingsHomeFollowerWaiting", [`version`]) }
+    public static func `settingsHomeFollowerWaitingHere`(`version`: String) -> String { PhoneWords.format("settingsHomeFollowerWaitingHere", [`version`]) }
+    public static func `settingsHomeUpdateCheckFailed`(`name`: String) -> String { PhoneWords.format("settingsHomeUpdateCheckFailed", [`name`]) }
+    public static func `settingsHomeUpdateChecksLater`(`name`: String) -> String { PhoneWords.format("settingsHomeUpdateChecksLater", [`name`]) }
+    public static func `settingsHomeUpdateConfirmFollowers`(`count`: Int, `names`: String) -> String { PhoneWords.format("settingsHomeUpdateConfirmFollowers", [`count`, `names`]) }
+    public static func `settingsHomeUpdateFirstMate`() -> String { PhoneWords.format("settingsHomeUpdateFirstMate", []) }
+    public static func `settingsHomeUpdateFollowers`(`name`: String) -> String { PhoneWords.format("settingsHomeUpdateFollowers", [`name`]) }
+    public static func `settingsHomeUpdateFollowersHere`() -> String { PhoneWords.format("settingsHomeUpdateFollowersHere", []) }
+    public static func `settingsHomeUpdateOutOfReach`(`name`: String) -> String { PhoneWords.format("settingsHomeUpdateOutOfReach", [`name`]) }
+    public static func `settingsHomeUpdateOwnCheck`(`name`: String, `version`: String) -> String { PhoneWords.format("settingsHomeUpdateOwnCheck", [`name`, `version`]) }
+    public static func `settingsHomeUpdateSavesThere`() -> String { PhoneWords.format("settingsHomeUpdateSavesThere", []) }
+    public static func `settingsHomeUpdateStopsJobCount`(`count`: Int) -> String { PhoneWords.format("settingsHomeUpdateStopsJobCount", [`count`]) }
+    public static func `settingsHomeUpdateStopsJobs`(`count`: Int) -> String { PhoneWords.format("settingsHomeUpdateStopsJobs", [`count`]) }
+    public static func `settingsHomeUpdateStopsJobsLabel`() -> String { PhoneWords.format("settingsHomeUpdateStopsJobsLabel", []) }
+    public static func `settingsHomeUpdateStopsList`() -> String { PhoneWords.format("settingsHomeUpdateStopsList", []) }
+    public static func `settingsHomeUpdateStopsTasks`(`count`: Int, `minutes`: String) -> String { PhoneWords.format("settingsHomeUpdateStopsTasks", [`count`, `minutes`]) }
+    public static func `settingsHomeUpdateStopsTasksLabel`() -> String { PhoneWords.format("settingsHomeUpdateStopsTasksLabel", []) }
+    public static func `settingsHomeUpdateThisComputer`() -> String { PhoneWords.format("settingsHomeUpdateThisComputer", []) }
+    public static func `settingsHomeUpdateWaitingCount`(`count`: Int) -> String { PhoneWords.format("settingsHomeUpdateWaitingCount", [`count`]) }
     public static func `settingsHooks`() -> String { PhoneWords.format("settingsHooks", []) }
     public static func `settingsHooksAfter`() -> String { PhoneWords.format("settingsHooksAfter", []) }
     public static func `settingsHooksBefore`() -> String { PhoneWords.format("settingsHooksBefore", []) }
@@ -6744,8 +6779,12 @@ public enum PhoneMessages {
     public static func `settingsTwoHomes`() -> String { PhoneWords.format("settingsTwoHomes", []) }
     public static func `settingsTwoHomesNamed`(`other`: String) -> String { PhoneWords.format("settingsTwoHomesNamed", [`other`]) }
     public static func `settingsTwoHomesStay`(`name`: String) -> String { PhoneWords.format("settingsTwoHomesStay", [`name`]) }
+    public static func `settingsUpdateChannelAbout`() -> String { PhoneWords.format("settingsUpdateChannelAbout", []) }
     public static func `settingsUpdateChannelCask`(`cask`: String) -> String { PhoneWords.format("settingsUpdateChannelCask", [`cask`]) }
     public static func `settingsUpdateChannelCommand`() -> String { PhoneWords.format("settingsUpdateChannelCommand", []) }
+    public static func `settingsUpdateChannelFollowsHere`() -> String { PhoneWords.format("settingsUpdateChannelFollowsHere", []) }
+    public static func `settingsUpdateChannelFollowsHome`(`name`: String) -> String { PhoneWords.format("settingsUpdateChannelFollowsHome", [`name`]) }
+    public static func `settingsUpdateChannelSetThere`(`name`: String) -> String { PhoneWords.format("settingsUpdateChannelSetThere", [`name`]) }
     public static func `settingsUsageAttributionRecorded`() -> String { PhoneWords.format("settingsUsageAttributionRecorded", []) }
     public static func `settingsUsageAttributionRequested`() -> String { PhoneWords.format("settingsUsageAttributionRequested", []) }
     public static func `settingsUsageAttributionServed`() -> String { PhoneWords.format("settingsUsageAttributionServed", []) }
@@ -7681,6 +7720,7 @@ public enum PhoneMessages {
     public static func `viewLineControlOff`() -> String { PhoneWords.format("viewLineControlOff", []) }
     public static func `viewModelCheckUpdateThere`(`mac`: String) -> String { PhoneWords.format("viewModelCheckUpdateThere", [`mac`]) }
     public static func `viewOwnListOutOfReach`(`mac`: String) -> String { PhoneWords.format("viewOwnListOutOfReach", [`mac`]) }
+    public static func `viewOwnUpdatePastHome`(`version`: String) -> String { PhoneWords.format("viewOwnUpdatePastHome", [`version`]) }
     public static func `viewPillControlOff`(`name`: String) -> String { PhoneWords.format("viewPillControlOff", [`name`]) }
     public static func `viewPillNewer`(`name`: String) -> String { PhoneWords.format("viewPillNewer", [`name`]) }
     public static func `viewPillNewerHears`(`name`: String) -> String { PhoneWords.format("viewPillNewerHears", [`name`]) }
@@ -13314,6 +13354,41 @@ extension PhoneWords {
         "settingsGeneralYourPanels": [],
         "settingsGeneralYourPanelsOn": [],
         "settingsGeneralYourPanelsSafeMode": [],
+        "settingsHomeFollowerAfter": ["name"],
+        "settingsHomeFollowerAfterHere": [],
+        "settingsHomeFollowerAsks": [],
+        "settingsHomeFollowerAway": [],
+        "settingsHomeFollowerBehind": ["version"],
+        "settingsHomeFollowerCannot": [],
+        "settingsHomeFollowerFailed": ["version"],
+        "settingsHomeFollowerGetting": ["name", "percent", "version"],
+        "settingsHomeFollowerGettingHere": ["percent", "version"],
+        "settingsHomeFollowerNewer": ["name"],
+        "settingsHomeFollowerNewerHere": [],
+        "settingsHomeFollowerOpenDevices": [],
+        "settingsHomeFollowerOutOfReach": ["name"],
+        "settingsHomeFollowerRestart": ["name"],
+        "settingsHomeFollowerRestarting": ["version"],
+        "settingsHomeFollowerSame": [],
+        "settingsHomeFollowerWaiting": ["version"],
+        "settingsHomeFollowerWaitingHere": ["version"],
+        "settingsHomeUpdateCheckFailed": ["name"],
+        "settingsHomeUpdateChecksLater": ["name"],
+        "settingsHomeUpdateConfirmFollowers": ["count", "names"],
+        "settingsHomeUpdateFirstMate": [],
+        "settingsHomeUpdateFollowers": ["name"],
+        "settingsHomeUpdateFollowersHere": [],
+        "settingsHomeUpdateOutOfReach": ["name"],
+        "settingsHomeUpdateOwnCheck": ["name", "version"],
+        "settingsHomeUpdateSavesThere": [],
+        "settingsHomeUpdateStopsJobCount": ["count"],
+        "settingsHomeUpdateStopsJobs": ["count"],
+        "settingsHomeUpdateStopsJobsLabel": [],
+        "settingsHomeUpdateStopsList": [],
+        "settingsHomeUpdateStopsTasks": ["count", "minutes"],
+        "settingsHomeUpdateStopsTasksLabel": [],
+        "settingsHomeUpdateThisComputer": [],
+        "settingsHomeUpdateWaitingCount": ["count"],
         "settingsHooks": [],
         "settingsHooksAfter": [],
         "settingsHooksBefore": [],
@@ -14523,8 +14598,12 @@ extension PhoneWords {
         "settingsTwoHomes": [],
         "settingsTwoHomesNamed": ["other"],
         "settingsTwoHomesStay": ["name"],
+        "settingsUpdateChannelAbout": [],
         "settingsUpdateChannelCask": ["cask"],
         "settingsUpdateChannelCommand": [],
+        "settingsUpdateChannelFollowsHere": [],
+        "settingsUpdateChannelFollowsHome": ["name"],
+        "settingsUpdateChannelSetThere": ["name"],
         "settingsUsageAttributionRecorded": [],
         "settingsUsageAttributionRequested": [],
         "settingsUsageAttributionServed": [],
@@ -15460,6 +15539,7 @@ extension PhoneWords {
         "viewLineControlOff": [],
         "viewModelCheckUpdateThere": ["mac"],
         "viewOwnListOutOfReach": ["mac"],
+        "viewOwnUpdatePastHome": ["version"],
         "viewPillControlOff": ["name"],
         "viewPillNewer": ["name"],
         "viewPillNewerHears": ["name"],
@@ -15775,6 +15855,11 @@ extension PhoneWords {
         "settingsGeneralKeptFilesShorterQuestion": "count",
         "settingsGeneralResetOpenTasks": "count",
         "settingsGeneralTasksPurged": "count",
+        "settingsHomeUpdateConfirmFollowers": "count",
+        "settingsHomeUpdateStopsJobCount": "count",
+        "settingsHomeUpdateStopsJobs": "count",
+        "settingsHomeUpdateStopsTasks": "count",
+        "settingsHomeUpdateWaitingCount": "count",
         "settingsIntegrationsActionCount": "count",
         "settingsIntegrationsHomeLine": "count",
         "settingsPhoneAutomationActive": "count",

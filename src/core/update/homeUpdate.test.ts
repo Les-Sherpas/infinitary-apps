@@ -85,6 +85,7 @@ describe("the first mate's computer's update, as a paired view sees it", () => {
       waitingFor: [],
       stops: { tasks: ["Fix the flaky test"], jobs: 2 },
       problem: null,
+      channelChoice: false,
     });
   });
 
@@ -160,6 +161,36 @@ describe("the first mate's computer's update, as a paired view sees it", () => {
     expect(await home.status()).toMatchObject({ step: "offered", problem: null });
     await home.later();
     expect(mac.later).toHaveBeenCalledTimes(1);
+  });
+});
+
+// INF-14651's plan, the captain's "the first mate update flow ... doesn't even
+// allow manual checking for update": a window controlling this computer
+// checks its release source now and changes its channel, as its own rows do.
+describe("checking and choosing the channel of the first mate's computer from a view", () => {
+  it("reads the release source now and says when it last answered", async () => {
+    const mac = updater(macStatus({ checkedAt: 1_000 }));
+    const checkNow = vi.fn(async () => {
+      mac.move({ checkedAt: 2_000, latestVersion: "0.7.2-alpha.600" });
+      return mac.updates.getStatus();
+    });
+    const home = createHomeUpdates({ updates: { ...mac.updates, checkNow }, stops });
+    expect(await home.check()).toMatchObject({ offered: "0.7.2-alpha.600", checkedAt: 2_000 });
+    expect(checkNow).toHaveBeenCalledTimes(1);
+  });
+
+  it("changes the channel only where its own Update channel row offers the choice", async () => {
+    const mac = updater(macStatus({ channelChoice: true }));
+    const setChannel = vi.fn(async (next: "stable" | "alpha") => {
+      mac.move({ channel: next });
+      return mac.updates.getStatus();
+    });
+    const home = createHomeUpdates({ updates: { ...mac.updates, setChannel }, stops });
+    expect(await home.channel("stable")).toMatchObject({ channel: "stable", channelChoice: true });
+    expect(setChannel).toHaveBeenCalledWith("stable");
+    mac.move({ channelChoice: false });
+    expect(await home.channel("alpha")).toMatchObject({ channel: "stable", channelChoice: false });
+    expect(setChannel).toHaveBeenCalledTimes(1);
   });
 });
 
