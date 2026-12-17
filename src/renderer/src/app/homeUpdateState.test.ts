@@ -61,3 +61,32 @@ it("says a check failed when the row read the known update again while it was as
   await checking;
   expect(useHomeUpdateState.getState().checkFailed).toBe(true);
 });
+
+// The check command outside Settings opens the row, whose own read starts while the check is out.
+it("keeps a check's answer over the reads sent while it was asked", async () => {
+  let answer!: (update: HomeUpdate) => void;
+  home.check.mockReturnValue(
+    new Promise((resolve) => {
+      answer = resolve;
+    }),
+  );
+  const checking = checkHomeUpdate();
+  home.status.mockResolvedValue(KNOWN);
+  await readHomeUpdate();
+  let answerLate!: (update: HomeUpdate) => void;
+  home.status.mockReturnValue(
+    new Promise((resolve) => {
+      answerLate = resolve;
+    }),
+  );
+  const late = readHomeUpdate();
+  answer(ANSWERED_SINCE);
+  await checking;
+  answerLate(KNOWN);
+  await late;
+  expect(useHomeUpdateState.getState()).toMatchObject({
+    checkFailed: false,
+    checking: false,
+    update: { offered: "0.8.20-alpha.213", checkedAt: 1_796_000_060_000 },
+  });
+});

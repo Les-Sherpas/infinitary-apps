@@ -159693,6 +159693,73 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Catching up to ${version2} by itself.`;
   }
+  function settingsHomeFollowerByHand(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `حدّثه في الأجهزة بعد ${name}.`;
+      case "de":
+        return `Aktualisiere ihn nach ${name} unter Geräte.`;
+      case "es":
+        return `Actualízala en Dispositivos después de ${name}.`;
+      case "fr":
+        return `Mettez-le à jour dans Appareils après ${name}.`;
+      case "ja":
+        return `${name} の後に「デバイス」でアップデートしてください。`;
+      case "ko":
+        return `${name} 다음에 기기에서 업데이트해 주세요.`;
+      case "pl":
+        return `Zaktualizuj go w Urządzeniach po komputerze ${name}.`;
+      case "pt-BR":
+        return `Atualize-o em Dispositivos depois de ${name}.`;
+      case "ru":
+        return `Обновите его в Устройствах после компьютера ${name}.`;
+      case "vi":
+        return `Cập nhật máy đó trong Thiết bị sau ${name}.`;
+      case "zh-Hans":
+        return `在 ${name} 之后，请在设备中更新它。`;
+      case "zh-Hant":
+        return `在 ${name} 之後，請在裝置中更新它。`;
+      case "en-XA":
+        return `[Ûþðáţé îţ îñ Ðéṽîçéš áƒţéŕ ${name}. ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Update it in Devices after ‬${name}‮.‬`;
+    }
+    return `Update it in Devices after ${name}.`;
+  }
+  function settingsHomeFollowerByHandHere() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حدّثه في الأجهزة بعد هذا الحاسوب.`;
+      case "de":
+        return `Aktualisiere ihn nach diesem Computer unter Geräte.`;
+      case "es":
+        return `Actualízala en Dispositivos después de esta computadora.`;
+      case "fr":
+        return `Mettez-le à jour dans Appareils après cet ordinateur.`;
+      case "ja":
+        return `このコンピューターの後に「デバイス」でアップデートしてください。`;
+      case "ko":
+        return `이 컴퓨터 다음에 기기에서 업데이트해 주세요.`;
+      case "pl":
+        return `Zaktualizuj go w Urządzeniach po tym komputerze.`;
+      case "pt-BR":
+        return `Atualize-o em Dispositivos depois deste computador.`;
+      case "ru":
+        return `Обновите его в Устройствах после этого компьютера.`;
+      case "vi":
+        return `Cập nhật máy đó trong Thiết bị sau máy tính này.`;
+      case "zh-Hans":
+        return `在这台电脑之后，请在设备中更新它。`;
+      case "zh-Hant":
+        return `在這台電腦之後，請在裝置中更新它。`;
+      case "en-XA":
+        return `[Ûþðáţé îţ îñ Ðéṽîçéš áƒţéŕ ţĥîš çöɱþûţéŕ. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Update it in Devices after this computer.‬`;
+    }
+    return `Update it in Devices after this computer.`;
+  }
   function settingsHomeFollowerCannot() {
     switch (currentLanguage()) {
       case "ar":
@@ -244697,6 +244764,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsHomeFollowerAsks,
     settingsHomeFollowerAway,
     settingsHomeFollowerBehind,
+    settingsHomeFollowerByHand,
+    settingsHomeFollowerByHandHere,
     settingsHomeFollowerCannot,
     settingsHomeFollowerFailed,
     settingsHomeFollowerGetting,
@@ -251186,6 +251255,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsHomeFollowerAsks": [],
     "settingsHomeFollowerAway": [],
     "settingsHomeFollowerBehind": ["version"],
+    "settingsHomeFollowerByHand": ["name"],
+    "settingsHomeFollowerByHandHere": [],
     "settingsHomeFollowerCannot": [],
     "settingsHomeFollowerFailed": ["version"],
     "settingsHomeFollowerGetting": ["name", "percent", "version"],

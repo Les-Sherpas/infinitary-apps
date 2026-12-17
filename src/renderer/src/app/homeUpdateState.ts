@@ -100,7 +100,7 @@ export async function installHomeVersion(): Promise<void> {
   await readHomeUpdate();
 }
 
-/** Keeps a reading the row got from a press, such as Update or Update later. */
+/** Keeps the answer to a press, such as Update or a check: newer than any read still out, which is dropped. */
 export function heardHomeUpdate(update: HomeUpdate): void {
   reading++;
   keep(update);
@@ -117,15 +117,13 @@ export function checkHomeUpdate(): Promise<void> {
   const before = useHomeUpdateState.getState().update?.checkedAt;
   useHomeUpdateState.setState({ checking: true, checkFailed: false });
   pressed = (async () => {
-    const own = ++reading;
     try {
-      const update = await window.infinitary.update.home.check();
-      if (own === reading) keep(update);
+      heardHomeUpdate(await window.infinitary.update.home.check());
     } catch {
       // Unanswered: what was known stays, and the line below says the check failed.
     } finally {
       pressed = null;
-      // A reading that overtook this check may already hold the answer it asked for.
+      // An unanswered check may still have reached the source, as a reading since then says.
       useHomeUpdateState.setState((state) => ({
         checking: false,
         checkFailed: !answeredSince(state.update, before),
