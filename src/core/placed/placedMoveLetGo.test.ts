@@ -138,8 +138,6 @@ describe("a task moving off a computer that runs work", () => {
     async (step) => {
       const { home, tip, said, atCrossing } = await movingHome(step);
 
-      // The step exists on this build only when this Mac asks that computer to let go first.
-      if (step === "let-go" && !home.placed.letGoThere) return;
       expect(atCrossing).toEqual([true]);
       expect(said).toEqual([expect.stringContaining("is moving off that computer")]);
       expect(home.tasks.get("t-let-go")?.deviceId ?? null).toBeNull();
