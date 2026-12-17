@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "line-wait-test-crew-ceiling",
+      "reason": "Test-only: the heavy-run line-wait test starts the crew's memory groups itself with a Mac's answer, so a Linux computer's own crew ceiling no longer refuses its 8 GiB claim."
+    }
+  ]
+}
