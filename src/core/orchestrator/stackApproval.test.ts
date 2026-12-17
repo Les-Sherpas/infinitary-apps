@@ -11,7 +11,7 @@ import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
 import { RepoRegistry } from "../workspace/repoRegistry";
 import { seedProject } from "../workspace/seedProject";
-import { recordUnpushed } from "./checkedOutHead";
+import { recordUnpushed, unpushedCommits } from "./checkedOutHead";
 import { DependencySteers } from "./idleDependencySteers";
 import { createOwnBatches } from "./ownBatches";
 import { admittedStack, originalStackBase, stackReplayFor } from "./stackApproval";
@@ -440,6 +440,7 @@ async function replay(order: string) {
   const { at, tasks, parent, admitted, movedBase } = world;
   let rebased = "";
   let current: BatchChange | undefined;
+  let fresh: Awaited<ReturnType<typeof unpushedCommits>>;
   let members: string[] = [];
   for (const step of order) {
     if (step === "R") {
@@ -455,8 +456,14 @@ async function replay(order: string) {
       seedDelivery(tasks, parent.taskId, { headSha: run(at.bare, "rev-parse", parent.branch) });
     else if (step === "U") await recordUnpushed(tasks, parent.taskId);
     else if (step === "D") world.declare(rebased);
-    else if (step === "E") current = world.enqueue(rebased);
-    else if (step === "K") {
+    else if (step === "E") {
+      const record = tasks.get(parent.taskId);
+      if (!record) throw new Error("The parent's task is missing");
+      // The kept merge reads the working copy afresh against the version it puts in line and stops
+      // while that read names commits past it (`unpushedPast` in changeMerge.ts).
+      fresh = await unpushedCommits(record, rebased);
+      if (!fresh) current = world.enqueue(rebased);
+    } else if (step === "K") {
       const result = await combine({
         repoDir: at.home,
         defaultBranch: "main",
@@ -468,8 +475,10 @@ async function replay(order: string) {
     } else throw new Error(`No step ${step}`);
   }
   const carry = current && stackReplayFor(tasks, world.repo(), admitted, current);
+  const reading = tasks.get(parent.taskId)?.delivery?.unpushed;
+  const local = run(at.work, "rev-parse", "HEAD");
   world.db.close();
-  return { world, rebased, current, carry, members };
+  return { world, rebased, local, reading, fresh, current, carry, members };
 }
 
 /** Every order of the steps in `a` with the steps in `b`, each keeping its own order. */
@@ -483,12 +492,15 @@ function interleavings(a: string, b: string): string[] {
 
 // Intent: a batch carries an approved child unchanged through its parent's pure rebase
 // (follow-base.spec.ts, "three approved parts merge without rewriting the child on a pure parent
-// rebase"), and holds it while a reading of the parent's working copy taken against the version
-// in line names a commit past it (docs/forge.md, "Batches of your own"). Bound: every
-// order of the rebase and push with one read, then orders with two reads, reads around the
-// declaration and one commit never pushed. A spec check of both rules up to three reads and that
-// commit found RCPUDEK breaking the carry under the check before this one, which refused any
-// reading, and RPCDEXUK breaking the hold with the check dropped; both are here.
+// rebase"), and never carries it while a reading of the parent's working copy names a commit past
+// the version in line that was never pushed, whatever version that reading was taken against
+// (docs/forge.md, "Batches of your own"). Bound: every order of the rebase and push with one
+// read, and orders with two reads, reads around the declaration and one commit never pushed.
+// An ownApproval that refuses any reading leaves out the carried orders whose admission meets a
+// stale reading (RCPUDEK, RCUPDEK, CRPUDEK, CRUPDEK, RCUPDECUK) and RCUPDEXCUK's admission; one
+// that ignores a reading against the version in line carries the held orders. In RCPXUDE the
+// reading names the commit against the earlier version, which ownApproval ignores, so the kept
+// merge's fresh read is what keeps that parent out of the line.
 it.each([
   ...interleavings("RP", "CU").map((order) => [`${order}DEK`, "carried"] as const),
   ["RPDEK", "carried"],
@@ -498,8 +510,15 @@ it.each([
   ["RCUPDECUK", "carried"],
   ["RPCDEXUK", "held"],
   ["RCUPDEXCUK", "held"],
+  ["RCPXUDE", "held before the line"],
 ] as const)("%s: the approved child is %s", async (order, outcome) => {
-  const { world, rebased, current, carry, members } = await replay(order);
+  const { world, rebased, local, reading, fresh, current, carry, members } = await replay(order);
+  if (outcome === "held before the line") {
+    expect(reading).toMatchObject({ pushed: world.parent.head, head: local });
+    expect(fresh).toEqual({ pushed: rebased, head: local, commits: [local] });
+    expect(current).toBeUndefined();
+    return;
+  }
   expect(current?.admission).toEqual({ approval: world.pa.id, base: world.movedBase });
   if (outcome === "carried") {
     expect(carry?.original).toEqual({ head: world.parent.head, base: world.base });
