@@ -7111,6 +7111,7 @@
 "taskRecordLeftBacklogHeldYou" = "Iniciaste esta tarea de nuevo desde tus pendientes. La app se cerró de forma inesperada dos veces durante su turno, así que el turno sigue retenido hasta que tu primer oficial lo guíe, lo reinicie o lo mueva.";
 "taskRecordRenewedBoth" = "Pasó a una conversación nueva porque cambiaron las instrucciones y las herramientas con las que empezó la anterior. La anterior se conserva.";
 "taskRecordRenewedInstructions" = "Pasó a una conversación nueva porque cambiaron las instrucciones con las que empezó la anterior. La anterior se conserva.";
+"taskRecordRenewedPersonal" = "Pasó a una conversación nueva porque cambiaron las instrucciones y habilidades globales con las que empezó la anterior. La anterior se conserva.";
 "taskRecordRenewedTools" = "Pasó a una conversación nueva porque cambiaron las herramientas con las que empezó la anterior. La anterior se conserva.";
 "taskRecordRenewedUpdate" = "Pasó a una conversación nueva porque la app se actualizó. La anterior se conserva.";
 "taskStartWaitsTag" = "Todavía no se puede iniciar %1$@: se inicia cuando uno de los tags de su proyecto contiene todo el trabajo fusionado que espera.";

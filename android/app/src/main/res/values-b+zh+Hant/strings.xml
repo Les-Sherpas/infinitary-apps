@@ -7870,6 +7870,7 @@
     <string name="taskRecordLeftBacklogHeldYou">你從待辦清單中重新開始了這個任務。應用程式在它的回合中意外停止了兩次，所以這個回合會一直暫停，直到你的大副給它指引、重新開始它或移走它。</string>
     <string name="taskRecordRenewedBoth">它已轉到新的對話，因為之前的對話開始時所用的指示和工具有了變化。之前的對話已保留。</string>
     <string name="taskRecordRenewedInstructions">它已轉到新的對話，因為之前的對話開始時所用的指示有了變化。之前的對話已保留。</string>
+    <string name="taskRecordRenewedPersonal">它已轉到新的對話，因為之前的對話開始時所用的全域指示和技能有了變化。之前的對話已保留。</string>
     <string name="taskRecordRenewedTools">它已轉到新的對話，因為之前的對話開始時所用的工具有了變化。之前的對話已保留。</string>
     <string name="taskRecordRenewedUpdate">它已轉到新的對話，因為應用程式已更新。之前的對話已保留。</string>
     <string name="taskStartWaitsTag">暫時無法開始 %1$s：當其專案的某個標籤包含它所等待的全部已合併工作時，它才會開始。</string>

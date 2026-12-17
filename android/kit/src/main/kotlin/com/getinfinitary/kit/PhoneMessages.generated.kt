@@ -7368,6 +7368,7 @@ object PhoneMessages {
     fun `taskRecordLeftBacklogHeldYou`(): String = PhoneWords.format("taskRecordLeftBacklogHeldYou", listOf())
     fun `taskRecordRenewedBoth`(): String = PhoneWords.format("taskRecordRenewedBoth", listOf())
     fun `taskRecordRenewedInstructions`(): String = PhoneWords.format("taskRecordRenewedInstructions", listOf())
+    fun `taskRecordRenewedPersonal`(): String = PhoneWords.format("taskRecordRenewedPersonal", listOf())
     fun `taskRecordRenewedTools`(): String = PhoneWords.format("taskRecordRenewedTools", listOf())
     fun `taskRecordRenewedUpdate`(): String = PhoneWords.format("taskRecordRenewedUpdate", listOf())
     fun `taskStartWaitsTag`(`task`: String): String = PhoneWords.format("taskStartWaitsTag", listOf(`task`))
