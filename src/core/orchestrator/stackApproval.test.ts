@@ -323,7 +323,11 @@ function approvedStack() {
     origin: url,
     delivery: "queue-pr",
   });
-  const repo = () => repos.get(project.id)!;
+  const repo = () => {
+    const seeded = repos.get(project.id);
+    if (!seeded) throw new Error("The seeded project is missing from the registry");
+    return seeded;
+  };
   const base = run(at.work, "rev-parse", "main");
   const parent = change(at, PARSER);
   const child = change(at, {
@@ -461,7 +465,7 @@ it.each(interleavings("RP", "CU"))(
     const result = await combine({
       repoDir: at.home,
       defaultBranch: "main",
-      changes: world.repo().batch!.line,
+      changes: world.repo().batch?.line ?? [],
       at: AT,
       stackReplay: (c, p) => stackReplayFor(tasks, world.repo(), c, p),
     });
