@@ -152,6 +152,50 @@ describe("several first mates on one computer", () => {
     );
   });
 
+  // INF-9857: a panel's settings.current went whole to the shown first mate's link, which read
+  // the look lines from the look it keeps (MacBook Pro's Light at 125%), not the one the window draws.
+  it("reads a panel's look lines as the window draws them while another first mate is shown, and asks the shown one the rest", async () => {
+    const pro = await otherMac();
+    pro.stage.notifications = false;
+    const air = used();
+    // Its own first mate's look differs from MacBook Pro's and its panels are off, so each line
+    // shows whose look answered it.
+    const own: ShellPreferences = {
+      appearance: { ...DEFAULT_SHELL_PREFERENCES.appearance, size: 110, washStrength: 60 },
+      layout: DEFAULT_LAYOUT,
+      panels: { enabled: false, offReason: "captain" },
+    };
+    vi.spyOn(air.own.core.services.preferences, "get").mockReturnValue(own);
+    const answered = air.own.dispatch.getMockImplementation();
+    if (!answered) throw new Error("used() answers for its own first mate");
+    air.own.dispatch.mockImplementation(async (channel, ...rest) =>
+      channel === "inf:settings:appearance:get" ? own.appearance : answered(channel, ...rest),
+    );
+    await air.shell.start();
+    await air.shell.join(await pro.link("mac"));
+    await air.until(() => air.view().contact === "in-reach");
+    await air.until(() => air.pushes.some((push) => push.channel === "inf:shell:preferences"));
+
+    const read = await air.shell.dispatch("inf:settings:current", [
+      ["theme", "window-size", "window-wash", "panels-switch", "notifications"],
+    ]);
+    expect(read).toEqual({
+      theme: { theme: "dark" },
+      "window-size": { size: 110 },
+      "window-wash": { strength: 60 },
+      // The panels switch stays the shown first mate's, as the window draws it.
+      "panels-switch": { enabled: true },
+      notifications: { enabled: false },
+    });
+    const panelReads = () => pro.asked.filter((each) => each === "inf:settings:current").length;
+    expect(panelReads()).toBe(1);
+    // Look lines alone ask the shown first mate nothing.
+    expect(
+      await air.shell.dispatch("inf:settings:current", [["theme", "crew-model-names"]]),
+    ).toEqual({ theme: { theme: "dark" }, "crew-model-names": { visible: true } });
+    expect(panelReads()).toBe(1);
+  });
+
   it("says whether a join keeps the others, as the join then does: not at an untouched first launch, and once its own first mate was used", async () => {
     const fresh = shell();
     await fresh.shell.start();

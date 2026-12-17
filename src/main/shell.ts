@@ -27,7 +27,8 @@ import { runsWorkHere, ShellJoins } from "./shellJoin";
 import { SwitchablePreferences } from "./shellLooks";
 import type { BesideMode, HomeMode, ShellOptions, ViewMode } from "./shellOptions";
 import { ShellTailscale } from "./shellTailscale";
-import { VIEW_PUSHES, ViewBackend, WINDOW_LOOK } from "./view/viewBackend";
+import { VIEW_PUSHES, ViewBackend } from "./view/viewBackend";
+import { settingsNowWithLook, WINDOW_LOOK } from "./view/windowLook";
 import { sizeCommands } from "./windowSize";
 import { WorkGrant } from "./workGrant";
 
@@ -463,6 +464,13 @@ export class Shell {
     // Another first mate shown: its requests go over its link, but for this
     // computer's one look and the own list it shows, which its own first mate keeps.
     const shown = mode.kind === "view" ? null : mode.shown;
+    // A panel reads the look as the window draws it, and asks the shown one only the rest.
+    if (shown && channel === "inf:settings:current")
+      return (await settingsNowWithLook(
+        rawArgs,
+        (rest) => shown.view.dispatch("inf:settings:current", [rest], viewer),
+        (look) => this.dispatch(look, [], viewer),
+      )) as InvokeResponse<C>;
     if (shown && !WINDOW_LOOK.has(channel)) return shown.view.dispatch(channel, rawArgs, viewer);
     if (shown && channel === "inf:shell:preferences")
       return this.preferences.get() as InvokeResponse<C>;

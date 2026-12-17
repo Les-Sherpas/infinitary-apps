@@ -36,7 +36,6 @@ import {
 } from "@core/tailscale/privateNetwork";
 import { AppFollowsHome } from "@core/update/appFollowsHome";
 import type { UpdateChecker } from "@core/update/updateChecker";
-import { ACTIONS } from "@shared/actions";
 import {
   APP_FOLLOW_HOME_FIRST,
   APP_FOLLOWS_HOME,
@@ -68,8 +67,6 @@ import {
 } from "@shared/ipc";
 import { namedCards } from "@shared/namedCards";
 import { type OwnList, ownListJoinedSchema, ownListSchema } from "@shared/ownList";
-import type { PanelSettingName } from "@shared/panelSettingNames";
-import { panelSettingsNow } from "@shared/panelSettings";
 import { personalSnapshotSchema } from "@shared/personal/manifest";
 import { type ShellPreferences, shellPreferencesSchema } from "@shared/preferences";
 import type { SecretBringInput } from "@shared/secretBring";
@@ -110,6 +107,7 @@ import { projectsListedFrom } from "./projectsListed";
 import { ViewLook } from "./viewLook";
 import { ViewNotices } from "./viewNotices";
 import { type TakeOverOutcome, ViewTakeOver, viewTakeOverWords } from "./viewTakeOver";
+import { OWN_LOOK, settingsNowWithLook } from "./windowLook";
 
 /** A reset of the first mate's computer asked from here (`home-reset.md`, docs/reset.md). */
 const HOME_RESET = contractChange("home-reset");
@@ -222,27 +220,6 @@ function withoutDrafts(payload: unknown): unknown {
   const { drafts: _drafts, ...shown } = snapshot.data;
   return shown;
 }
-
-/** Channels answered from this Mac's own look. */
-export const OWN_LOOK = new Set<CoreInvokeChannel>([
-  "inf:shell:preferences",
-  "inf:settings:appearance:get",
-  "inf:settings:appearance:set",
-  "inf:settings:layout:get",
-  "inf:settings:layout:set",
-]);
-
-/**
- * What a window beside this computer's own first mate asks of that first mate
- * while it shows another: its look, and the list of own styles and themes
- * that look shows, so Remove acts on the list Settings lists
- * (docs/view.md, "Several first mates").
- */
-export const WINDOW_LOOK = new Set<CoreInvokeChannel>([
-  ...OWN_LOOK,
-  "inf:settings:own-list:get",
-  "inf:settings:own-list:remove",
-]);
 
 /** Channels about the app installed on this Mac: its update notice and release page. */
 export const OWN_APP = new Set<CoreInvokeChannel>([
@@ -941,7 +918,11 @@ export class ViewBackend {
     if (channel === "inf:settings:own-list:remove")
       return (await this.removeOwn(rawArgs)) as InvokeResponse<C>;
     if (channel === "inf:settings:current")
-      return (await this.settingsNow(rawArgs)) as InvokeResponse<C>;
+      return (await settingsNowWithLook(
+        rawArgs,
+        (there) => this.link.invoke("inf:settings:current", [there]),
+        (look) => this.ownLook(look, []),
+      )) as InvokeResponse<C>;
     if (OWN_APP.has(channel)) return (await this.ownApp(channel, rawArgs)) as InvokeResponse<C>;
     if (viewer && isBrowserWatchChannel(channel))
       return (await this.browsers.view(channel, rawArgs, viewer)) as InvokeResponse<C>;
@@ -1390,24 +1371,6 @@ export class ViewBackend {
   /** A first mate there that is known, from its welcome, not to have such an addition. */
   private homeLacks(name: FoldedInto16): boolean {
     return this.link.state().homeChanges !== null && !this.homeHas(name);
-  }
-
-  /**
-   * A panel's `settings.current` here: a line this Mac's own look holds
-   * (`OWN_LOOK`) is read from it, as this window shows it, and only the rest
-   * is asked of the other Mac.
-   */
-  private async settingsNow(rawArgs: unknown[]): Promise<unknown> {
-    const [names] = parseInvokeRequest("inf:settings:current", rawArgs);
-    const ownLine = (name: PanelSettingName) =>
-      OWN_LOOK.has(ACTIONS[name].current as CoreInvokeChannel);
-    const there = names.filter((name) => !ownLine(name));
-    const fromHome =
-      there.length > 0 ? ((await this.link.invoke("inf:settings:current", [there])) as object) : {};
-    const here = await panelSettingsNow(names.filter(ownLine), (name) =>
-      this.ownLook(ACTIONS[name].current as CoreInvokeChannel, []),
-    );
-    return { ...fromHome, ...here };
   }
 
   private async ownLook(channel: CoreInvokeChannel, rawArgs: unknown[]): Promise<unknown> {

@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "panel-look-beside-another-first-mate",
+      "kind": "fix",
+      "area": "devices",
+      "title": "Your panels show this computer's look while it shows another first mate",
+      "body": "While the window shows another computer's first mate beside this computer's own, a panel of yours that shows the theme, font, size, window wash, crew model names or music now shows the look the window draws. Before, it could show the other computer's look instead, such as a light theme at 125% while the window was dark at 100%.",
+      "noPicture": "Only the words a panel of your own writes change; no view of the app itself looks different.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
