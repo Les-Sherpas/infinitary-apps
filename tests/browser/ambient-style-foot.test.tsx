@@ -12,24 +12,34 @@ import { openSize, openWindow } from "./window";
  * lines of a style's line, and nothing of a third.
  */
 
-type Line = { top: number; bottom: number };
-
-/** The foot's text as laid out, one entry per line, clamped lines included. */
-function lines(foot: HTMLElement): Line[] {
+/** The top of each line the foot's text lays out, clamped lines included. */
+function lineTops(foot: HTMLElement): number[] {
   const range = document.createRange();
   range.selectNodeContents(foot);
-  const found: Line[] = [];
-  for (const rect of range.getClientRects()) {
-    const line = found.find((seen) => Math.abs(seen.top - rect.top) < 1);
-    if (line) line.bottom = Math.max(line.bottom, rect.bottom);
-    else found.push({ top: rect.top, bottom: rect.bottom });
-  }
-  return found.sort((a, b) => a.top - b.top);
+  const tops: number[] = [];
+  for (const rect of range.getClientRects())
+    if (!tops.some((top) => Math.abs(top - rect.top) < 1)) tops.push(rect.top);
+  return tops.sort((a, b) => a - b);
 }
 
-/** Where the foot stops drawing: the bottom of its padding box, which its overflow clips to. */
-function drawnBottom(foot: HTMLElement): number {
-  return foot.getBoundingClientRect().top + foot.clientTop + foot.clientHeight;
+/**
+ * Where the foot's third line starts, and where the foot stops drawing: its
+ * padding box, which its overflow clips to. A line's text box sits at the
+ * same place in every line but can reach past the line itself, as the font's
+ * own heights decide, so the third line starts two line pitches below the
+ * content box's top, where the first line starts.
+ */
+function footEdges(foot: HTMLElement) {
+  const tops = lineTops(foot);
+  const style = getComputedStyle(foot);
+  const box = foot.getBoundingClientRect();
+  const contentTop =
+    box.top + Number.parseFloat(style.borderTopWidth) + Number.parseFloat(style.paddingTop);
+  return {
+    lines: tops.length,
+    thirdStarts: contentTop + 2 * ((tops[1] ?? 0) - (tops[0] ?? 0)),
+    drawnBottom: box.bottom - Number.parseFloat(style.borderBottomWidth),
+  };
 }
 
 const foot = () => document.querySelector<HTMLElement>(".ambient-style-foot");
@@ -53,11 +63,11 @@ test("the style list's foot shows two whole lines of the default style's line an
   await expect.poll(() => foot()?.textContent).toBe(m.settingsSoundStyleColdSleepDescription());
 
   // Section: the line runs past two lines, so the clamp is what stops it.
-  const shown = foot() as HTMLElement;
-  const laid = lines(shown);
-  expect(laid.length, "lines the default style's line lays out").toBeGreaterThanOrEqual(3);
-  const [, second, third] = laid as [Line, Line, Line];
-  const bottom = drawnBottom(shown);
-  expect(second.bottom, "the second line ends inside the foot").toBeLessThanOrEqual(bottom);
-  expect(bottom, "the foot stops before the third line's letters").toBeLessThanOrEqual(third.top);
+  const edges = footEdges(foot() as HTMLElement);
+  expect(edges.lines, "lines the default style's line lays out").toBeGreaterThanOrEqual(3);
+  // Closer than a twentieth of a pixel: layout places boxes in 64ths of one.
+  expect(edges.drawnBottom, "the foot stops drawing where its third line starts").toBeCloseTo(
+    edges.thirdStarts,
+    1,
+  );
 });
