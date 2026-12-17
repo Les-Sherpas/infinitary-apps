@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "card-script-webrtc-guard",
+      "reason": "Security hardening: a card's or panel's own script can no longer make a WebRTC connection on the desktop, iPhone, iPad or Android, so it reaches no STUN or TURN server over TCP or UDP. No card, panel or call uses WebRTC, so nothing a person sees changes."
+    }
+  ]
+}
