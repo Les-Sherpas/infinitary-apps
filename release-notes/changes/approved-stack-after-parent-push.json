@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "approved-stack-after-parent-push",
+      "kind": "fix",
+      "area": "projects",
+      "title": "An approved change stays in its batch when the change under it is brought up to date",
+      "body": "When one approved change builds on another and the earlier change is brought up to date without changing its work, your batch now always keeps the later change and its approval. Before, the batch sometimes left the later change out and asked its crewmate to rebuild a change you had already approved.",
+      "noPicture": "Nothing on screen changes: the later change joins its batch instead of waiting for a rebuild.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

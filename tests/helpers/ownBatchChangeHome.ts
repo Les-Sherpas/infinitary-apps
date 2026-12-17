@@ -77,6 +77,8 @@ export function home(
     fixOnHeld?: boolean;
     /** The host, where a case needs one holding more than the pushed branch and the batch. */
     forge?: BatchHostForge;
+    /** The task's working copy, where a case reads its commits with git. */
+    worktreeDir?: string;
   } = {},
 ) {
   const head = where.head ?? HEAD;
@@ -107,7 +109,10 @@ export function home(
     origin: "https://github.com/acme/meter.git",
     delivery: "queue-pr",
   });
-  insertTask(at.tasks, { repoId: REPO });
+  insertTask(at.tasks, {
+    repoId: REPO,
+    ...(where.worktreeDir ? { worktreeDir: where.worktreeDir } : {}),
+  });
   at.readHead.mockImplementation(async () => forge.pushed ?? "");
   const git = standInGit(forge, conflicting);
   const batches: Batches = new Batches({

@@ -39,7 +39,10 @@ function ownApproval(task: TaskRecord, repo: RepoView, head: string) {
     task.repoId !== repo.id ||
     task.branch !== entry.target.branch ||
     task.status !== "active" ||
-    task.delivery?.unpushed ||
+    // Only a reading taken against `head` says the working copy holds commits past it. One
+    // taken against an earlier pushed version, such as a read between a rebase and the read
+    // of its push, says nothing about `head` and stands until the next read after a turn.
+    task.delivery?.unpushed?.pushed === head ||
     (!!task.delivery?.headSha && task.delivery.headSha !== head) ||
     !mergesInOwnBatch(task, repo) ||
     candidateHead(entry) !== head
