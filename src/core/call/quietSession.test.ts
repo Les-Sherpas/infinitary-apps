@@ -332,7 +332,8 @@ describe("a session near its provider's limit", () => {
  *    no session gets a piece twice, and no later session gets a piece of a
  *    turn an earlier one took.
  * 2. A session whose provider took a turn stays open until its voice
- *    answers, unless its limit, its end notice or a quiet stretch closes it.
+ *    answers, unless the take stretch passes (out of reach here) or its
+ *    limit, its end notice or a quiet stretch closes it.
  * 3. Every first mate result reaches exactly one session, once.
  * 4. Nothing reaches a session after the call closed it.
  * Every order of up to five events runs on the real layer, from speech, room
@@ -474,5 +475,6 @@ describe("every order of up to five events", () => {
       }
     // 9 + 81 + 729 + 6,561 + 59,049 orders.
     expect(cases).toBe(66_429);
-  }, 600_000);
+    // It ran in 37 s on a Mac with other work beside it; this leaves three times that.
+  }, 120_000);
 });
