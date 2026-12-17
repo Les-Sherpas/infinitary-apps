@@ -3489,6 +3489,7 @@ public enum PhoneMessages {
     public static func `phoneFormatMinutes`(`minutes`: String) -> String { PhoneWords.format("phoneFormatMinutes", [`minutes`]) }
     public static func `phoneFormatNow`() -> String { PhoneWords.format("phoneFormatNow", []) }
     public static func `phoneFormatUnderMinute`() -> String { PhoneWords.format("phoneFormatUnderMinute", []) }
+    public static func `phoneGoogleAddAccount`() -> String { PhoneWords.format("phoneGoogleAddAccount", []) }
     public static func `phoneGoogleInvite`(`computer`: String) -> String { PhoneWords.format("phoneGoogleInvite", [`computer`]) }
     public static func `phoneGoogleSetupStays`(`computer`: String) -> String { PhoneWords.format("phoneGoogleSetupStays", [`computer`]) }
     public static func `phoneGoogleSetupStepFile`() -> String { PhoneWords.format("phoneGoogleSetupStepFile", []) }
@@ -11688,6 +11689,7 @@ extension PhoneWords {
         "phoneFormatMinutes": ["minutes"],
         "phoneFormatNow": [],
         "phoneFormatUnderMinute": [],
+        "phoneGoogleAddAccount": [],
         "phoneGoogleInvite": ["computer"],
         "phoneGoogleSetupStays": ["computer"],
         "phoneGoogleSetupStepFile": [],
