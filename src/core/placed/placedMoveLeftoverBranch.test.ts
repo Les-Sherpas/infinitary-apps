@@ -129,7 +129,7 @@ describe("a started task moving to a computer that holds a copy of its branch", 
   });
 
   it("refuses a branch of the task's name there that holds a commit the task lacks, and leaves it and the task as they were", async () => {
-    const { at, home, here, branch, pushed, tip, fetching, clone, move, unfinished } =
+    const { home, here, branch, pushed, tip, fetching, clone, move, unfinished } =
       await pushedTaskHere();
     // The task's own branch left there with no folder, as a removal cut short leaves one,
     // holding a commit made there that never reached this computer.

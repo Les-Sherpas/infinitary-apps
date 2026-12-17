@@ -56,8 +56,8 @@ import {
   markTaskBranch,
   nameTaskBranch,
   type TaskBranchStem,
-  taskBranches,
   takeLeftoverBranch,
+  taskBranches,
   taskOfBranch,
 } from "./taskBranches";
 import {
