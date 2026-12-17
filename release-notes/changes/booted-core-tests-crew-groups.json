@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "booted-core-tests-crew-groups",
+      "reason": "Test-only: every test that boots a whole core starts the crew's memory groups with a Mac's answer, so on Linux no test sets the computer's own crew slice or reads its memory ceiling."
+    }
+  ]
+}
