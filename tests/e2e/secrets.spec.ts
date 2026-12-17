@@ -9,6 +9,7 @@ import { runWords } from "../../src/core/secrets/approvalCard";
 import {
   refusedWords,
   SECRETS_CHECK_WORDS,
+  SECRETS_COPY_WORDS,
   SECRETS_FILES_WORDS,
 } from "../../src/core/secrets/commandWords";
 import { ProtectedSecrets } from "../../src/core/secrets/protected";
@@ -140,8 +141,17 @@ test("secure entry and an exact command meet at the app's trusted approval", asy
         files: [join(cwd, "check.sh")],
         folder: cwd,
         privateCopy: true,
+        copies: ["files"],
+        firstInPlace: true,
       },
-      help: `${SECRETS_CHECK_WORDS.decision.ask} ${SECRETS_FILES_WORDS.check}`,
+      // INF-7917's plan, part 1: the check says what the copy and the short environment leave out.
+      help: [
+        SECRETS_CHECK_WORDS.decision.ask,
+        SECRETS_COPY_WORDS.slot.files,
+        SECRETS_COPY_WORDS.firstInPlace,
+        SECRETS_FILES_WORDS.check,
+        SECRETS_COPY_WORDS.environment,
+      ].join(" "),
     });
     const args = [
       "inject",

@@ -303,8 +303,8 @@ describe("Allow for this task on a computer that runs work", () => {
       const old = await older.inject(f.use("older", ["/bin/sh", "check.sh", "--older"]));
       await h.click(SECRETS_WORDS.task);
       await h.settled(old.request);
-      // From its copy check.sh finds no lib/ beside it, so it exits 1.
-      expect(await older.status(old.request)).toMatchObject({ exitCode: 1 });
+      // From its copy check.sh finds no lib/ beside it; bash then exits 1, dash 2.
+      expect((await older.status(old.request)).exitCode).toBeGreaterThan(0);
       expect(olderTaken).toHaveLength(1);
       expect(olderTaken[0]).not.toHaveProperty("inPlace");
       expect(await f.ran()).toEqual(["check --first"]);
