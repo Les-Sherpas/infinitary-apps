@@ -1,11 +1,14 @@
 import { expect, type Page, test } from "@playwright/test";
-import { GrokVoiceStandIn } from "../../src/core/call/grokVoiceStandIn";
+import { VoiceStandIn } from "../../src/core/call/voiceStandIn";
 import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
+import * as m from "../../src/shared/i18n/messages.generated";
 import type { CallLive } from "../../src/shared/liveVoice";
 import { seedGrokVoicePicked } from "../helpers/liveVoiceHome";
 import { scratchDir } from "../helpers/scratchDirs";
+import { voiceSettled } from "./dictation";
 import { type LaunchedApp, launchApp } from "./launch";
+import { focusOn, pressKey } from "./windowKeys";
 
 /**
  * A call with the first mate from another computer (docs/live-voice.md, "From
@@ -17,7 +20,9 @@ import { type LaunchedApp, launchApp } from "./launch";
  * computer alone, hears this window and knows its card, its words reach this
  * window and not the first mate's own, a second call is refused while one is
  * on, and a connection that drops ends the call at both ends with this
- * window's microphone no longer allowed.
+ * window's microphone no longer allowed and its line saying "The call
+ * dropped" (the captain's pick when a link drops mid-call: end the call and
+ * say so).
  *
  * The voice is the stand-in for xAI's realtime address, and the microphone
  * Chromium's fake device, under the app's own permission answer.
@@ -69,7 +74,7 @@ const microphoneOpens = (page: Page) =>
 
 test("another computer holds the same call with its own card, and loses it with the connection", async () => {
   test.setTimeout(180_000);
-  const voice = new GrokVoiceStandIn();
+  const voice = new VoiceStandIn();
   const url = await voice.start();
   const proDir = scratchDir("infinitary-call-home-");
   seedHome(proDir);
@@ -97,13 +102,22 @@ test("another computer holds the same call with its own card, and loses it with 
     await listen(pro.page);
     await listen(air.page);
 
-    const callId = await test.step("the call opens from here, on this window's card", async () => {
-      const started = await startCall(air.page, "harbour");
-      if (!started.started) throw new Error(`No call started: ${started.reason}`);
+    const box = air.page.locator("[data-prompt-dock]");
+    const row = box.locator("[data-call-row]");
+    const callId = await test.step("the Call button opens the call from here, on this window's card", async () => {
+      await voiceSettled(air.page);
+      const call = box.getByRole("button", { name: m.uiCallStart() });
+      await focusOn(call);
+      await pressKey(call, "Enter");
+      await expect(row).toHaveAttribute("data-call-row", "live");
       expect(voice.urls).toHaveLength(1);
-      await expect.poll(() => voice.instructions()).toContain(CARDS.harbour);
+      await expect
+        .poll(() => Object.values(CARDS).some((title) => voice.instructions()?.includes(title)))
+        .toBe(true);
       expect(await microphoneOpens(air.page)).toBe(true);
-      return started.callId;
+      const live = (await heard(air.page)).find((one) => one.kind === "state");
+      if (!live) throw new Error("No call state reached this window");
+      return live.callId;
     });
 
     await test.step("speech, words and the card in front pass between this window and the voice", async () => {
@@ -136,6 +150,11 @@ test("another computer holds the same call with its own card, and loses it with 
         .toContainEqual({ kind: "state", callId, state: "ended", ended: "listener-gone" });
       expect(await microphoneOpens(air.page)).toBe(false);
       await expect.poll(() => voice.closes).toBe(1);
+      const notice = air.page.locator('[data-call-notice="dropped"]');
+      await expect(notice).toContainText(m.shellCallDropped());
+      await expect(notice.getByRole("button", { name: m.shellCallAgain() })).toBeVisible();
+      await expect(row).toHaveCount(0);
+      await air.page.screenshot({ path: test.info().outputPath("call-dropped-joined.png") });
     });
   } finally {
     for (const app of opened.reverse()) await app.close();

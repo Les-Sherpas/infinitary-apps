@@ -7,7 +7,7 @@ import { seedAccountAuth, seedAccountRegistry, seedAccountStore } from "../e2e/a
  * A first mate's computer where a person signed in to Grok and picked Grok
  * Voice, as Settings leaves it after the approval screen and test call
  * (docs/live-voice.md, "Settings"): its session token is a made-up one, and
- * the voice itself is the test's `GrokVoiceStandIn`.
+ * the voice itself is the test's `VoiceStandIn`.
  */
 export function seedGrokVoicePicked(userDataDir: string): void {
   seedAccountStore(userDataDir, "xai", "acct-grok");
