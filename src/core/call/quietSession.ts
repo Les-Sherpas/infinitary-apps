@@ -16,7 +16,10 @@ import {
  * Speech heard while closed waits, from `HOLD_MS` before the first word, and
  * goes to the new session in order with everything said while it opens
  * (`OneStream`). The same move renews a session before its provider's limit.
- * The call sees one session throughout.
+ * A provider keeps the person's turn only once it takes it, after the speech
+ * stops, so a move before then sends the new session the whole turn; a quiet
+ * moment moves only once the turn was taken. The call sees one session
+ * throughout.
  */
 
 /** How long nobody speaks before the session closes. */
@@ -29,6 +32,12 @@ export const MOVE_LOOK_MS = 5 * 60_000;
 export const MOVE_BY_MS = 60_000;
 /** How long both sides stay silent for a moment to count as quiet. */
 const MOMENT_MS = 1_200;
+/**
+ * How long after the person stops speaking every provider has taken their
+ * turn, when it says nothing of it; the live runs saw 0.9 s at xAI and 1.9 s
+ * through OpenRouter.
+ */
+export const TAKE_MS = 5_000;
 /** How often the session's clock is read. */
 const TICK_MS = 200;
 /** The most of the conversation kept for a new session; each provider tells less. */
@@ -36,6 +45,15 @@ const SAID_BYTES = 40_000;
 /** The voice's speech is 24 kHz 16-bit mono: bytes a millisecond. */
 const VOICE_BYTES_MS = 48;
 const HOLD_BYTES = (VOICE_INPUT_RATE * 2 * HOLD_MS) / 1_000;
+/** The most of one turn a move sends again: a minute of speech. */
+const TURN_BYTES = VOICE_INPUT_RATE * 2 * 60;
+
+/** Keeps the newest pieces within `limit` bytes, always the newest one. */
+function trim(pieces: Buffer[], limit: number): void {
+  let bytes = pieces.reduce((sum, pcm) => sum + pcm.length, 0);
+  while (pieces.length > 1 && bytes - (pieces[0]?.length ?? 0) >= limit)
+    bytes -= pieces.shift()?.length ?? 0;
+}
 
 /** What one voice allows a session, from its provider's own pages. */
 export type VoiceLimits = {
@@ -45,7 +63,13 @@ export type VoiceLimits = {
   resumeMs?: number;
 };
 
-export type QuietTimes = { quietMs: number; moveLookMs: number; moveByMs: number };
+export type QuietTimes = {
+  quietMs: number;
+  moveLookMs: number;
+  moveByMs: number;
+  /** `TAKE_MS` when absent. */
+  takeMs?: number;
+};
 
 /** Opens one session of the call, from what the last one left; `carry` is absent for the first. */
 export type OpenVoice = (carry: Carry | undefined, events: VoiceEvents) => Promise<VoiceSession>;
@@ -103,7 +127,20 @@ export async function openQuietVoice(input: {
   let ending = false;
   let done = false;
   let held: Buffer[] = [];
-  let heldBytes = 0;
+  /**
+   * The person's turn the provider has not taken yet, as sent: from `HOLD_MS`
+   * before its first word until the provider takes it, the voice answers or
+   * `takeMs` passes with nobody speaking. A session closed before then keeps
+   * none of it.
+   */
+  let turn: Buffer[] = [];
+  let turnSpeaks = false;
+  /** When the detector last heard the person. */
+  let spokeAt = 0;
+  const endTurn = () => {
+    turn = [];
+    turnSpeaks = false;
+  };
 
   const put = (to: VoiceSession | undefined, piece: Piece) => {
     if (!to) return;
@@ -137,6 +174,9 @@ export async function openQuietVoice(input: {
         if (!live()) return;
         const now = Date.now();
         voiceUntil = Math.max(voiceUntil, now) + pcm.length / VOICE_BYTES_MS;
+        // A voice answering a turn that ended took it; one the person talks
+        // over is still talking while their new turn starts.
+        if (now - spokeAt >= HOLD_MS) endTurn();
         events.audio(pcm);
       },
       cut: () => {
@@ -157,6 +197,9 @@ export async function openQuietVoice(input: {
         if (!live()) return;
         asked.set(call.id, { session: number, request: call.request });
         events.work(call);
+      },
+      taken: () => {
+        if (live()) endTurn();
       },
       // A session that is closing still reports what it cost.
       usage: (usage) => events.usage(usage),
@@ -196,8 +239,8 @@ export async function openQuietVoice(input: {
     phase = "opening";
     line.hold();
     for (const pcm of held) line.send({ kind: "audio", pcm });
+    turn = held;
     held = [];
-    heldBytes = 0;
     const stillResumes =
       resume !== undefined &&
       limits.resumeMs !== undefined &&
@@ -235,15 +278,19 @@ export async function openQuietVoice(input: {
     if (done || phase !== "open") return;
     const now = Date.now();
     const last = Math.max(active, voiceUntil);
+    if (now - last >= (times.takeMs ?? TAKE_MS)) endTurn();
     if (now - last >= times.quietMs) {
+      endTurn();
       sleep();
       return;
     }
     if (limits.sessionMs === undefined && !ending) return;
     const left = (limits.sessionMs ?? Number.POSITIVE_INFINITY) - (now - openedAt);
-    const quietMoment = now - last >= MOMENT_MS;
+    const quietMoment = now - last >= MOMENT_MS && !turnSpeaks;
     if (ending || left <= times.moveByMs || (left <= times.moveLookMs && quietMoment)) {
+      const speaking = turnSpeaks ? turn : [];
       sleep();
+      held = speaking;
       reopen();
     }
   }, TICK_MS);
@@ -264,21 +311,23 @@ export async function openQuietVoice(input: {
       if (done) return;
       if (phase === "closed") {
         held.push(pcm);
-        heldBytes += pcm.length;
-        while (held.length > 1 && heldBytes - (held[0]?.length ?? 0) >= HOLD_BYTES)
-          heldBytes -= held.shift()?.length ?? 0;
-      } else line.send({ kind: "audio", pcm });
+        trim(held, HOLD_BYTES);
+      } else {
+        line.send({ kind: "audio", pcm });
+        turn.push(pcm);
+        trim(turn, turnSpeaks ? TURN_BYTES : HOLD_BYTES);
+      }
+      const heard = () => {
+        active = spokeAt = Date.now();
+        turnSpeaks = true;
+        reopen();
+      };
       void detector.hears(pcm).then(
         (speech) => {
-          if (!speech || done) return;
-          active = Date.now();
-          reopen();
+          if (speech && !done) heard();
         },
         // A detector that fails hears speech, so nothing said is left waiting.
-        () => {
-          active = Date.now();
-          reopen();
-        },
+        heard,
       );
     },
     setCard(next) {

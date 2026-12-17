@@ -34,6 +34,8 @@ export type VoiceEvents = {
   resumable?(handle: string): void;
   /** The provider will end the session soon, as Gemini's GoAway says. */
   ending?(): void;
+  /** The provider took the captain's turn into the conversation, as a realtime commit says. */
+  taken?(): void;
 };
 
 /** One side's words on the call, as a new session is told them. */
@@ -385,6 +387,9 @@ export async function openRealtimeVoice(input: {
       case "conversation.item.input_audio_transcription.completed":
         if (typeof message.transcript === "string" && message.transcript)
           input.events.heard(message.transcript);
+        break;
+      case "input_audio_buffer.committed":
+        input.events.taken?.();
         break;
       case "input_audio_buffer.speech_started":
         // The provider cuts its own response; what the window still plays is cut here.

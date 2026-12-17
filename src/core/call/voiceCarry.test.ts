@@ -41,6 +41,7 @@ let standIn: VoiceStandIn;
 let url: string;
 let handles: string[];
 let endings: number;
+let taken: number;
 
 const events = (): VoiceEvents => ({
   audio: () => {},
@@ -54,6 +55,9 @@ const events = (): VoiceEvents => ({
   ending: () => {
     endings += 1;
   },
+  taken: () => {
+    taken += 1;
+  },
 });
 
 beforeEach(async () => {
@@ -61,6 +65,7 @@ beforeEach(async () => {
   url = await standIn.start();
   handles = [];
   endings = 0;
+  taken = 0;
 });
 
 afterEach(async () => {
@@ -85,6 +90,18 @@ describe("Grok Voice at xAI", () => {
     });
     expect(handles).toEqual(["conv_001"]);
     expect(updates()[0]?.resumption).toEqual({ enabled: true });
+  });
+
+  // A move before the provider takes a turn sends the turn again (quietSession.ts).
+  it("says when xAI took the captain's turn into the conversation", async () => {
+    session = await openRealtimeVoice({
+      socket: openSocket(url, {}),
+      dialect: XAI_REALTIME,
+      setup: CALL_SETUP,
+      events: events(),
+    });
+    standIn.takesTurn();
+    await vi.waitFor(() => expect(taken).toBe(1));
   });
 
   it("tells a resumed session only the card, since xAI replays the conversation", async () => {

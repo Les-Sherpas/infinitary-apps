@@ -129,6 +129,11 @@ export class VoiceStandIn {
     ]);
   }
 
+  /** The provider took the captain's turn into the conversation. */
+  takesTurn(): void {
+    this.speak([{ type: "input_audio_buffer.committed" }]);
+  }
+
   /** The voice speaks these words, as audio with its transcript. */
   say(words: string): void {
     if (this.live) {
