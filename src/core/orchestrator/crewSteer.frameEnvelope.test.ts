@@ -120,12 +120,14 @@ describe("a refused line weighed by the envelope its computer's link gives an or
    * The home starting again over the same record: its crew opens `boot` for the task and reads
    * how the task's computer's link would frame an order from the link `through` last gave `boot`
    * (`CrewMachines.frameRoom`), none until one is given; the computer is in reach while `ready`
-   * says so. The first sweep sets the spent row aside.
+   * says so, and it offers the files command when `offersFiles`. The first sweep sets the spent
+   * row aside.
    */
   async function restart(
     h: Awaited<ReturnType<typeof setAsideCold>>["h"],
     boot: ReturnType<typeof fakeCrewmate>,
     ready: () => boolean = () => true,
+    offersFiles = false,
   ) {
     const opened = vi.fn(async () => boot);
     const factory = {
@@ -133,12 +135,17 @@ describe("a refused line weighed by the envelope its computer's link gives an or
       controlProfile: CLAUDE_CONTROL_PROFILE,
       open: opened,
     };
+    const unasked = async () => {
+      throw new Error("no crewmate here reads a file");
+    };
     const fresh = reboot(h, opened, {
+      files: { forTask: () => ({ computers: unasked, list: unasked, copy: unasked }) },
       machines: workComputer(MINI, "Studio Mac mini", {
         ready,
         frameRoom: linkRoom(boot),
         folders: () => ({ work: "/tmp/wt", sessions: "/tmp/sessions" }),
         reportsFolds: () => true,
+        takesFiles: () => offersFiles,
         factories: () => ({ claude: factory, pi: { ...factory, backend: "pi" as const } }),
       }),
     });
@@ -224,6 +231,29 @@ describe("a refused line weighed by the envelope its computer's link gives an or
     ).toBe(true);
     expect(outstandingGuidance(authorization())).toBeUndefined();
     await second.fresh.disposeAll();
+  });
+
+  // The review of INF-14671, F11: the paragraph naming the captain's computers is longer where the
+  // task's computer offers the files command. The same row at the same one-digit id fits to the
+  // byte where the command is not offered (the test above), so on a computer that offers it the row
+  // stays set aside, and the message that goes alone carries that longer paragraph.
+  it("weighs a set-aside relay with the files command the task's computer offers", async () => {
+    const { h, cold, authorization } = await setAsideCold();
+    const boot = fakeCrewmate();
+    const after: Frame[] = [];
+    through(boot, framedPlaced(h.taskId, after, { home: homeCount() }));
+    const { fresh, opened } = await restart(h, boot, () => true, true);
+    expect(opened).not.toHaveBeenCalled();
+    expect(fresh.settling.approvals.guardOf(h.taskId, authorization(), true).held?.()).toContain(
+      "too long for the order that would carry them now",
+    );
+    await fresh.steer.steerCrewmate(h.taskId, "Over to you.", "firstmate");
+    await vi.waitFor(() => expect(after).toHaveLength(1));
+    expect(after[0]?.text).toContain("Over to you.");
+    expect(after[0]?.text).toContain("copy it with infinitary-files-axi in your shell");
+    expect(after[0]?.text).not.toContain("Cold message.");
+    expect(h.inbox.get(cold.id)?.escalatedAt).not.toBeNull();
+    await fresh.disposeAll();
   });
 
   // While no link reaches the task's computer, it is out of reach and nothing measured says the
