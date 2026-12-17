@@ -278,18 +278,22 @@ export function frameKeys(state: unknown): PanelKeys {
 }
 
 /**
- * The panel on its rail: whether the host says it is collapsed, and its
- * two calls, which go to the host as actions; a refusal is logged, as a
- * call that cannot reach the host has nothing else to tell.
+ * The panel on its rail: whether the host says it is collapsed, what it
+ * kept as this page was born (`kept`), and its calls, which go to the host
+ * as actions; a refusal of a call that returns nothing is logged, as a call
+ * that cannot reach the host has nothing else to tell.
  */
 export function frameRail(
   state: unknown,
   bridge: FrameBridgeApi,
   warn: (...args: unknown[]) => void = (...args) => console.warn(...args),
 ): PanelRail {
-  const collapsed = (state as { collapsed?: unknown } | null)?.collapsed === true;
+  const view = state as { collapsed?: unknown; kept?: unknown } | null;
+  const collapsed = view?.collapsed === true;
   return {
     collapsed,
+    kept: (view?.kept ?? null) as StoreValue,
+    keep: (value) => bridge.action("rail.keep", value).then(() => undefined),
     summarize: (parts) => {
       bridge
         .action("rail.summarize", parts)

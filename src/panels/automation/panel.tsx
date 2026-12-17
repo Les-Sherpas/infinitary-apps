@@ -50,7 +50,13 @@ export default function AutomationPanel({ reads, rail, asks, point }: PanelProps
   const [rules, setRules] = useState<PanelAutomationRule[] | null>(null);
   const [unreadable, setUnreadable] = useState(false);
   const [kept, setKept] = useState<PanelKeptJob[]>([]);
-  const [stop, setStop] = useState<string | null>(null);
+  // The list's stop, kept for the page born again after this one is let go.
+  const [stop, setStop] = useState<string | null>(() =>
+    typeof rail?.kept === "string" ? rail.kept : null,
+  );
+  useEffect(() => {
+    void rail?.keep(stop).catch(() => {});
+  }, [rail, stop]);
   const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(

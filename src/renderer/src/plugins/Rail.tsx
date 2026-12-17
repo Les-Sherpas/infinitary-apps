@@ -3,6 +3,7 @@ import * as m from "@shared/i18n/messages.generated";
 import { offForFocus } from "@shared/panelProjects";
 import type { FrameTheme } from "@shared/plugins/frameDocument";
 import type { RailSide } from "@shared/plugins/manifest";
+import { feedRelativeAge } from "@shared/relativeAge";
 import {
   type KeyboardEvent as ReactKeyboardEvent,
   type PointerEvent as ReactPointerEvent,
@@ -14,6 +15,7 @@ import {
 } from "react";
 import { useHeldFocus } from "../app/projectFocus";
 import { FOOT_COUNT, HEADER_COUNT, HEADERS_ONLY } from "../app/promptFoot";
+import { useAtRest } from "../app/stage/atRest";
 import { RowMenu } from "../design/core/RowMenu";
 import { focusWithRing } from "../design/focus";
 import { hasShellPainted } from "../design/reveals";
@@ -25,8 +27,9 @@ import { PanelHeaderButtons } from "./PanelHeaderButtons";
 import { askToRemovePanel } from "./PanelRemoveBar";
 import { pushPanelFocus } from "./panelCards";
 import { pressPanel, promptRemoveZone, railTargets, railZones, shownOnRail } from "./panelDrag";
+import { noteEndedReads, usePanelLetGo } from "./panelLetGo";
 import { isPanelRemoveKey, PANEL_MOVE_KEYS, PANEL_REMOVE_KEYS, panelStepOf } from "./panelMoveKeys";
-import { panelRail, type RailSaid, summaryLine, useRailSaid } from "./panelRail";
+import { panelRail, type RailSaid, shortParts, summaryLine, useRailSaid } from "./panelRail";
 import { removablePanel } from "./panelRemoveQuestion";
 import { railFolds, useRailFolds } from "./railFolds";
 import { headersOnlyRoom, heldByLift, type RailRoom, railRoom } from "./railRoom";
@@ -163,6 +166,7 @@ export function Rail({
     };
   }, [panels, layout, side]);
   const hidden = panels.filter((panel) => room.hidden.has(panel.id));
+  const resting = useAtRest();
   return (
     <div data-rail={side} ref={root}>
       {side === "left" && <CreatePanelSlot />}
@@ -171,6 +175,7 @@ export function Rail({
           key={panel.id}
           panel={panel}
           theme={theme}
+          resting={resting}
           folded={room.folded.has(panel.id)}
           held={room.held?.has(panel.id) === true}
           overflow={room.hidden.has(panel.id)}
@@ -184,10 +189,7 @@ export function Rail({
             items={hidden.map((panel) => ({
               id: panel.id,
               label: panel.title,
-              detail: panelRail
-                .get(panel.id)
-                .summary?.map((part) => ("text" in part ? part.text : part.line))
-                .join(" · "),
+              detail: moreDetail(panelRail.get(panel.id).summary),
               onSelect: () => {
                 railStore.promote(panel.id, knownArrangedPanels(pluginHost.sidePanels.list()));
                 requestAnimationFrame(() =>
@@ -236,12 +238,15 @@ function focusPanelFrame(id: string): void {
 function PanelMount({
   panel,
   theme,
+  resting,
   folded,
   held,
   overflow,
 }: {
   panel: SidePanelContribution;
   theme: FrameTheme;
+  /** The window has gone a minute untouched (`useAtRest`). */
+  resting: boolean;
   folded: boolean;
   held: boolean;
   overflow: boolean;
@@ -274,6 +279,11 @@ function PanelMount({
   // place, its collapse and the More pick, and comes back as it was.
   const offForProject = offForFocus(useRailLayout(), panel.id, useHeldFocus());
   const offRail = (panel.rail?.decides === true && said.shown !== true) || offForProject;
+  // Out of sight a minute in a window at rest, its page is let go and
+  // born again when it shows ("A panel let go", docs/ui-plugins.md).
+  const outOfSight = collapsed || offRail || overflow;
+  const letGo = usePanelLetGo(panel.id, outOfSight && content !== null, resting);
+  useKeptScroll(panel.id, letGo, content !== null);
   const summary = collapsed && speaks ? said.summary : null;
   const toggle = () => {
     setReveal(true);
@@ -368,13 +378,81 @@ function PanelMount({
         ) : undefined
       }
     >
-      {panel.frame ? (
+      {letGo ? null : panel.frame ? (
         <TemplatePanelBody panel={panel} theme={theme} reveal={reveal} />
       ) : (
         panel.Body && <panel.Body content={content} />
       )}
     </SidePanelChrome>
   );
+}
+
+/**
+ * Brings a panel's body back to the scroll place it had when its page was
+ * let go: the page born again draws from nothing, so the body is put back
+ * once it is tall enough to hold that place, unless the person scrolls,
+ * presses or types in the body first. A body laid out from its end
+ * (`newestLast`) counts its place from the end, so the sign is kept.
+ */
+function useKeptScroll(id: string, letGo: boolean, mounted: boolean): void {
+  const place = useRef(0);
+  const pending = useRef<number | null>(null);
+  useEffect(() => {
+    if (letGo) pending.current = place.current;
+  }, [letGo]);
+  useEffect(() => {
+    if (!mounted) return;
+    const section = document.querySelector<HTMLElement>(`[data-side-panel="${CSS.escape(id)}"]`);
+    if (!section) return;
+    const body = () => section.querySelector<HTMLElement>(":scope > [data-side-panel-body]");
+    const restore = () => {
+      const target = pending.current;
+      const element = body();
+      if (target === null || letGo || !element || element.hidden || section.hidden) return;
+      if (element.scrollHeight - element.clientHeight < Math.abs(target)) return;
+      element.scrollTop = target;
+      pending.current = null;
+    };
+    const onScroll = (event: Event) => {
+      if (event.target !== body() || pending.current !== null) return;
+      place.current = (event.target as HTMLElement).scrollTop;
+    };
+    const ownMove = (event: Event) => {
+      if (body()?.contains(event.target as Node)) pending.current = null;
+    };
+    const resize = new ResizeObserver(restore);
+    const observeBody = () => {
+      resize.disconnect();
+      const element = body();
+      if (!element) return;
+      resize.observe(element);
+      for (const child of element.children) resize.observe(child);
+    };
+    const mutations = new MutationObserver(() => {
+      observeBody();
+      restore();
+    });
+    mutations.observe(section, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["hidden"],
+    });
+    observeBody();
+    restore();
+    section.addEventListener("scroll", onScroll, { capture: true, passive: true });
+    section.addEventListener("wheel", ownMove, { capture: true, passive: true });
+    section.addEventListener("pointerdown", ownMove, { capture: true });
+    section.addEventListener("keydown", ownMove, { capture: true });
+    return () => {
+      resize.disconnect();
+      mutations.disconnect();
+      section.removeEventListener("scroll", onScroll, { capture: true });
+      section.removeEventListener("wheel", ownMove, { capture: true });
+      section.removeEventListener("pointerdown", ownMove, { capture: true });
+      section.removeEventListener("keydown", ownMove, { capture: true });
+    };
+  }, [id, letGo, mounted]);
 }
 
 /**
@@ -407,6 +485,7 @@ function TemplatePanelBody({
         grant: pluginHost.grantOf(panel.pluginId),
         actions: [],
         onAction: () => undefined,
+        onEnd: (reads) => noteEndedReads(panel.id, reads),
       }}
       theme={theme}
       layout={panel.size === "fill" ? "fill" : "auto"}
@@ -434,7 +513,8 @@ function SaidSummary({
   onOpen: () => void;
 }) {
   const line = summaryLine(summary);
-  const parts = summary.flatMap((part) => ("text" in part ? [part] : []));
+  const now = useMinuteClock(summary.some((part) => "since" in part));
+  const parts = shortParts(summary, now);
   if (!line) return <SaidParts parts={parts} fit />;
   return (
     <>
@@ -456,6 +536,32 @@ function SaidSummary({
       )}
     </>
   );
+}
+
+/** A collapsed panel's summary in the More row's words: its line and short parts, in order. */
+function moreDetail(summary: RailSaid["summary"]): string | undefined {
+  if (!summary) return undefined;
+  const now = Date.now();
+  return summary
+    .map((part) =>
+      "line" in part ? part.line : "since" in part ? feedRelativeAge(part.since, now) : part.text,
+    )
+    .join(" · ");
+}
+
+/**
+ * The time a summary's ages are drawn at, a new value each minute while
+ * `ticks`, as the feed's own ages move: the page that said them may be let go.
+ */
+function useMinuteClock(ticks: boolean): number {
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    if (!ticks) return;
+    setNow(Date.now());
+    const timer = window.setInterval(() => setNow(Date.now()), 60_000);
+    return () => window.clearInterval(timer);
+  }, [ticks]);
+  return now;
 }
 
 /** Content panels may consume all of the rail height their siblings leave. */

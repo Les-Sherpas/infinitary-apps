@@ -19,6 +19,7 @@ import {
   useState,
 } from "react";
 import { Group, NONE, type StartPress } from "./group";
+import { tasksPlaceOf, tasksPlaceValue } from "./kept";
 import * as m from "./messages.generated";
 import { nowNavItems, nowNavMove, rovingKey, rowNavKey } from "./nav";
 import styles from "./panel.css";
@@ -159,20 +160,22 @@ export { Group } from "./group";
 
 export default function TasksPanel({ reads, point, view, asks, rail, tasks, store }: PanelProps) {
   const [board, setBoard] = useState<PanelTaskBoard | null>(null);
-  const [expanded, setExpanded] = useState<ReadonlySet<PanelGroup>>(() => new Set());
+  // Where this panel was left, as its page was born (./kept.ts).
+  const [place] = useState(() => tasksPlaceOf(rail?.kept ?? null));
+  const [expanded, setExpanded] = useState<ReadonlySet<PanelGroup>>(() => new Set(place.expanded));
   const [found, setFound] = useState<{ query: string; tasks: PanelTaskRow[] }>({
     query: "",
     tasks: [],
   });
-  const [query, setQuery] = useState("");
-  const [searching, setSearching] = useState(false);
+  const [query, setQuery] = useState(place.query);
+  const [searching, setSearching] = useState(place.searching);
   // The tasks the captain collapsed (INF-3823's plan): none at first, and a
   // collapsed task stays collapsed, kept in the panel's own store slice so a
   // restart finds it as it was.
   const [collapsed, setCollapsed] = useState<ReadonlySet<string>>(() => new Set());
   // The pressed tag (design skill NowPanel, "Tags"): the search's own, as
   // its words are, so closing the search lets go of it.
-  const [tag, setTag] = useState<TagFilter>(null);
+  const [tag, setTag] = useState<TagFilter>(place.tag);
   // How Tasks groups its tasks (Group tasks), the tag groups a press opened
   // and the priority groups open now, kept in the panel's own store slice;
   // tag groups start folded, and urgent and high start open (`openPriorityGroupsOf`).
@@ -186,7 +189,12 @@ export default function TasksPanel({ reads, point, view, asks, rail, tasks, stor
   const queryRef = useRef<HTMLInputElement>(null);
   const newestSeen = useRef(0);
   // The stop focus was last on in the list: the list's one Tab stop.
-  const [lastStop, setLastStop] = useState<string | null>(null);
+  const [lastStop, setLastStop] = useState<string | null>(place.stop);
+  useEffect(() => {
+    void rail
+      ?.keep(tasksPlaceValue({ expanded: [...expanded], searching, query, tag, stop: lastStop }))
+      .catch(() => {});
+  }, [rail, expanded, searching, query, tag, lastStop]);
   // The row the pointer or the keyboard rests on. Edges light up; the stage does not slow.
   const [restedId, setRestedId] = useState<string | null>(null);
   const [placed, setPlaced] = useState<ReadonlyMap<string, number>>(() => new Map());

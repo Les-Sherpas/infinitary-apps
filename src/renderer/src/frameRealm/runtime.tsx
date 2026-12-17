@@ -81,9 +81,9 @@ export async function bootPanel(
   // A mouse click on a control marked with one of its commands names that
   // command's key at the bottom of the window.
   followKeyClicks(doc, bridge);
-  // A card's page starts from the place the card kept, which rides the
-  // first view state the host pushes it.
-  if (config.card) await firstState(bridge);
+  // A page starts from the place its card or its panel kept, which rides
+  // the first view state the host pushes it as it is born.
+  await firstState(bridge);
   root.render(
     <FramePanel
       Panel={Panel as ComponentType<PanelProps>}
@@ -135,9 +135,13 @@ function FramePanel({
   const keysKey = JSON.stringify(frameKeys(state));
   const keys = useMemo(() => JSON.parse(keysKey) as PanelProps["keys"], [keysKey]);
   const collapsed = cardId === null && frameRail(state, bridge).collapsed;
+  // What the panel kept, as this page was born: a later keep is for the next page.
+  const [railKept] = useState(() =>
+    cardId === null ? frameRail(bridge.state, bridge).kept : null,
+  );
   const rail = useMemo(
-    () => (cardId === null ? frameRail({ collapsed }, bridge) : undefined),
-    [cardId, collapsed, bridge],
+    () => (cardId === null ? frameRail({ collapsed, kept: railKept }, bridge) : undefined),
+    [cardId, collapsed, railKept, bridge],
   );
   const onRail = cardId === null;
   return (

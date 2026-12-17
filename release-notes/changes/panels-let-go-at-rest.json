@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "panels-let-go-at-rest",
+      "kind": "improvement",
+      "area": "other",
+      "title": "Panels out of sight use less memory while you are away",
+      "body": "A side panel that is collapsed, or has nothing to show, now gives back its memory after you leave the window alone for a minute. Its header still shows what it holds, and still updates when something new arrives. When you open it again it loads for a moment and comes back as you left it, with the same groups or search open and the same scroll place.",
+      "noPicture": "The panels look the same; what changes is the memory they hold while out of sight.",
+      "noDocsSite": "The Panels page says how to collapse and expand a panel and that a collapsed one says what it holds; both stay true, and the brief load on reopening asks nothing of the reader.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

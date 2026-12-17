@@ -23,13 +23,13 @@ export const ACTIVITY_EVENTS = [
   "focus",
 ] as const;
 
-type Clock = {
+export type Clock = {
   now: () => number;
   setTimeout: (run: () => void, ms: number) => unknown;
   clearTimeout: (timer: unknown) => void;
 };
 
-const realClock: Clock = {
+export const realClock: Clock = {
   now: () => Date.now(),
   setTimeout: (run, ms) => setTimeout(run, ms),
   clearTimeout: (timer) => clearTimeout(timer as ReturnType<typeof setTimeout>),

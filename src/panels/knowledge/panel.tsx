@@ -15,7 +15,13 @@ export default function KnowledgePanel({ reads, cards, rail, asks }: PanelProps)
   const [collections, setCollections] = useState<PanelKnowledgeCollections | null>(null);
   const [directions, setDirections] = useState<PanelKnowledgeDirections | null>(null);
   const listRef = useRef<HTMLDivElement>(null);
-  const [stop, setStop] = useState<string | null>(null);
+  // The list's stop, kept for the page born again after this one is let go.
+  const [stop, setStop] = useState<string | null>(() =>
+    typeof rail?.kept === "string" ? rail.kept : null,
+  );
+  useEffect(() => {
+    void rail?.keep(stop).catch(() => {});
+  }, [rail, stop]);
   useEffect(() => reads.subscribe("knowledge.collections", setCollections), [reads]);
   useEffect(
     () => reads.subscribe("knowledge.directions", { scope: "all" }, setDirections),

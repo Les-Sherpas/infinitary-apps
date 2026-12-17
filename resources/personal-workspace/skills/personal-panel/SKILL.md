@@ -270,6 +270,14 @@ parts of at most 32 characters, `null` to clear) is drawn in its collapsed heade
 be a line instead, the newest thing it holds: `{ line: "merged", lead: "FI3-12", tone: "ok" }`
 (at most 500 characters, a lead of at most 32, a tone of info, ok, warn, danger or you) takes the
 title's place while it shows, rises in when its words change, and opens the panel on a click.
+A part may be an age, `{ since: line.at }` (milliseconds since 1970): the app draws it as now,
+3m, 2h or 1d and keeps it current, so never tick an age yourself.
+
+Out of sight for a minute while nobody touches the window, the panel's page may be let go and
+born again when it shows, when the window is touched, or when a read it held changes. Keep
+what a person would expect to find again with `rail.keep(value)` (JSON of at most 4,096 bytes,
+such as an open group, a search's words or the focused row) and start from `rail.kept`, read
+once as the page is born: `useState(() => rail?.kept ?? null)`.
 
 Whether it shows at all: `"presence": { "store": "items", "when": "nonEmpty" }` shows the
 panel only while that key holds something (not `null`, `""`, `[]` or `{}`);

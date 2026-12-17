@@ -680,7 +680,7 @@ The app panel list a phone reads (`appPanelViewSchema`) carries each app panel's
 ### A collapsed panel speaks for itself (piece 5)
 
 The captain chose "Its own code, in a page kept running while it is collapsed".
-Every panel of the one shape keeps its body mounted while its dock is collapsed (`SidePanelBinding.rail`, `SidePanelChrome` `keepBody`), so its page runs on, and `PanelProps.rail` (the panel itself, never a card view) carries `collapsed` and three calls (`panelRail.ts`):
+Every panel of the one shape keeps its body mounted while its dock is collapsed (`SidePanelBinding.rail`, `SidePanelChrome` `keepBody`), so its page runs on until it is let go ("A panel let go" below), and `PanelProps.rail` (the panel itself, never a card view) carries `collapsed`, `kept` and four calls (`panelRail.ts`):
 
 - `rail.summarize(parts | null)`: at most four parts of at most 32 characters, drawn by the app in the collapsed header as its own chrome (`[data-panel-summary]`), a `strong` part in the primary color as the Tasks panel's waiting count is.
   The header draws whole parts only, in order, and leaves out whole each part that does not fit with every part after it; an `onRest` part it never draws (`SaidParts.tsx`).
@@ -695,9 +695,27 @@ Every panel of the one shape keeps its body mounted while its dock is collapsed 
 - `rail.show(shown, why?)`: only a panel whose `presence` is `{ "code": true }` decides; it starts off its rail until it says `show(true)`, and off it, its section stays in the rail, `hidden`, its page running.
   Off its rail, `why` (at most 60 characters) is what command search says beside a command that would press into it, as the Tasks panel's "There are no tasks yet"; without one the app says the panel has nothing to show.
 - `rail.refuse(command, why | null)`: while `why` (at most 60 characters) is set, command search lists the panel's own command but says why it cannot run, as the Tasks panel's Filter tasks by tag says "Choose a project to see its tags"; null lets it run again.
+- `rail.keep(value)`: keeps the panel's place for its next page, at most 4,096 bytes of JSON (`PANEL_CARD_KEPT_MAX_BYTES`, as a card's), in the window's memory until the panel leaves (`panelRail.forget`); `rail.kept` is what it last kept as this page was born, pushed in the first view state the runtime waits for, as a card's is.
+  Tasks keeps its open groups, its search and words, the pressed tag and the list's stop (`src/panels/now/kept.ts`); Knowledge and Automation keep their list's stop.
+
+A summary part may be an age instead of words, `{ since: ms }`: the header draws it in the feed's words (`feedRelativeAge`: now, 3m, 2h, 1d) and moves it each minute (`shortParts`, `useMinuteClock` in `Rail.tsx`), so Activity's collapsed line keeps its age current with no page to tick it.
 
 The rail docks only while it holds a shown panel (`[data-rail]:has(> [data-side-panel]:not([hidden]))` in `design/styles.css`), so a hidden panel takes no width.
 In a frame the three calls are actions (`PANEL_RAIL_ACTIONS`) and `collapsed` rides view state.
+
+### A panel let go
+
+The captain's answer on the plan for less memory at rest: "Let it go after a minute: saves about 60 MB; reopening it waits for it to load".
+A side panel's page that is out of sight - collapsed or folded, off its rail by its own code or the project focus, or gathered into More - for a minute while the window is at rest (`useAtRest`, a minute with no pointer move, key, scroll, focus or press in a card's frame, as the stage's prepared card) is let go: `Rail.tsx` stops drawing its body, so its frame and its renderer process end, while its chrome and what its code last said stay (`usePanelLetGo`, `src/renderer/src/plugins/panelLetGo.ts`).
+Each panel that is born again keeps its own site and process (`docs/live-prototype-security.md`).
+The page is born again when the panel shows, when the window is touched, or when one of the reads the page held live would deliver a value other than the last it drew: as the frame ends, `FrameMountSpec.onEnd` hands the reads it held (`FrameSubscriptions.liveReads`), and the window watches them on the shared executor under the same grant until one moves (`watchReads`).
+So a new feed line still moves Activity's collapsed line, and Tasks still puts itself on its rail when a first task arrives, with nobody at the window; a page woken this way is let go again after another quiet minute.
+A read that can no longer be watched wakes the page at once; a read that fails does not, since the page born again shows the failure once it is in sight.
+
+Reopening keeps what a person saw.
+The page starts from what the panel kept (`rail.kept`), and the rail puts its body back at the scroll place it had, once the page born again is tall enough, unless the person scrolls, presses or types in the body first (`useKeptScroll`).
+An F6 ask, or a header button's or command's press, that comes before the new page is born waits for it: the frame takes focus and the page hears the ask once it is born.
+Only the window lets a page go; the phone keeps a panel's page as it was, so it pushes no `kept` and its pages keep nothing.
 
 ### The panel library grows (piece 6)
 

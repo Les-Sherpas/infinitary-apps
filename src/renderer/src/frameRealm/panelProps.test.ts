@@ -321,6 +321,17 @@ describe("pointing, moves, the view and the rail in the frame realm", () => {
     expect(bridge.api.action).toHaveBeenCalledWith("rail.show", true);
   });
 
+  // The approved plan for less memory at rest (part "panels-let-go"): a page
+  // let go is born again from the place its panel kept.
+  it("hands the rail page the place its panel kept, and sends a keep to the host", async () => {
+    const bridge = fakeBridge();
+    expect(frameRail({ collapsed: false }, bridge.api, () => {}).kept).toBeNull();
+    const rail = frameRail({ collapsed: false, kept: { stop: "row:t1" } }, bridge.api, () => {});
+    expect(rail.kept).toEqual({ stop: "row:t1" });
+    await rail.keep({ stop: "row:t2" });
+    expect(bridge.api.action).toHaveBeenCalledWith("rail.keep", { stop: "row:t2" });
+  });
+
   it("reads the keys its commands have now from view state, each naming its command, leaving out an entry with no drawn key", () => {
     expect(
       frameKeys({

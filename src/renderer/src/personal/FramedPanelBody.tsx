@@ -23,8 +23,10 @@ import { useShellStore } from "../app/store";
 import type { PanelCardBodyProps, PanelSource } from "../plugins/contributions";
 import { FrameMount, PANEL_UNRESPONSIVE_LINE } from "../plugins/frames/FrameMount";
 import { focusFrame } from "../plugins/frames/frameFocus";
+import type { LiveRead } from "../plugins/frames/frameSubscriptions";
 import { framePanelActions } from "../plugins/panelActions";
 import { onPanelAsk, onPanelFocus } from "../plugins/panelCards";
+import { noteEndedReads } from "../plugins/panelLetGo";
 import { usePanelView } from "../plugins/panelPoint";
 import { panelRail } from "../plugins/panelRail";
 import { viewPanelChanges } from "../plugins/panelSettings";
@@ -334,19 +336,33 @@ export function FramedPanelBody({ content }: { content: FramedPanelContent }) {
     });
   }, [born, draft, id, frame]);
   // F6 into the panel: the window gave its frame focus; the count tells its
-  // document to put focus where a person starts in it.
+  // document to put focus where a person starts in it. A page born again
+  // after it was let go may hear the ask before its document is born: the
+  // frame takes focus, and the count is pushed, once it is.
+  const focusWaiting = useRef(false);
   useEffect(() => {
-    if (!born || draft) return;
-    return onPanelFocus(id, () => setFocus((n) => n + 1));
+    if (draft) return;
+    return onPanelFocus(id, () => {
+      if (born) setFocus((n) => n + 1);
+      else focusWaiting.current = true;
+    });
   }, [born, draft, id]);
+  useEffect(() => {
+    if (!born || !focusWaiting.current) return;
+    focusWaiting.current = false;
+    focusFrame(frame());
+    setFocus((n) => n + 1);
+  }, [born, frame]);
   const view = usePanelView(content.reads.includes("tasks.board"));
   // A draft is never collapsed: there is nothing of the captain's to fold.
   const collapsed = usePanelCollapsed(id) && !draft;
   // The keys its commands have now; a draft's commands reach nothing, so it has none.
   const keys = usePanelKeys(draft ? null : id);
+  // Its place as this page is born (`rail.kept`): a later keep is for the next page.
+  const [kept] = useState(() => panelRail.kept(drawn));
   const state = useMemo(
-    () => ({ asks: asks.counts, askedBy: asks.via, focus, view, collapsed, keys }),
-    [asks, focus, view, collapsed, keys],
+    () => ({ asks: asks.counts, askedBy: asks.via, focus, view, collapsed, keys, kept }),
+    [asks, focus, view, collapsed, keys, kept],
   );
   return (
     <div
@@ -369,6 +385,7 @@ export function FramedPanelBody({ content }: { content: FramedPanelContent }) {
           store,
           state,
           onBorn: () => setBorn(true),
+          ...(draft ? {} : { onEnd: (reads: LiveRead[]) => noteEndedReads(id, reads) }),
           onUnresponsive: () => {
             notePanelStopped(drawn);
             if (source === "personal" && !draft) {
