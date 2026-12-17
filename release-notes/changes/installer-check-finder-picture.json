@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "installer-check-finder-picture",
+      "reason": "Release check only: the signed installer check finds the installer's Finder window through CoreGraphics instead of asking Finder, which waited on an automation consent no one answers on a virtual Mac, and once a picture cannot be taken it leaves Finder closed for the rest of the run instead of waiting ten seconds on every fresh copy; the app and its downloads are unchanged."
+    }
+  ]
+}

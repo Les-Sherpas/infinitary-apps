@@ -915,6 +915,9 @@ The build job validates each stapled ticket with Apple once; installed checks th
 They do not repeat Apple's online ticket lookup, which can lose its network on a hosted runner; a missing, changed or unreadable ticket fails and records both sides without a retry.
 Uninstalling without `--zap` and installing the direct copy must retain the saved task and draft and restore direct ownership and in-app channels.
 A real streaming turn through a local custom connection must stop before replacement, and its message must survive restart alongside a saved task and personal draft.
+The first fresh copy of each channel keeps a picture of the installer's Finder window, `installer-alpha.png` and `installer-stable.png` (`scripts/installer-picture.ts`).
+It checks screen recording access and finds the window through CoreGraphics, never through an Apple Event to Finder, which waits on an automation consent nobody answers in a virtual Mac; where the job may not record the screen, or one picture fails, the check records why and leaves Finder closed for the rest of the run.
+Finder draws the app's icon a moment after the window opens, so the picture is kept once the window has looked the same for two seconds, or after fifteen.
 Its observed transcript and pictures are artifacts; fixtures and signing material are not released.
 Hermetic UI journeys and unit tests do not substitute for this signed proof.
 
