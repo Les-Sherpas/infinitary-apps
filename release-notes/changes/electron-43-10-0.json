@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "electron-43-10-0",
+      "reason": "Library upgrade: Electron 43.10.0 backports Chromium and V8 security fixes, updates Node.js to 24.24.0 and restores missing Linux child-process crash reports without changing the app's interface."
+    }
+  ]
+}
