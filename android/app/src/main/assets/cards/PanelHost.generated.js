@@ -131717,6 +131717,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Tasks (one or more, separated by commas)`;
   }
+  function settingsAutomationFilterXFrom() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `من (اسم مستخدم على X، مثل @handle، فارغ لأي شخص)`;
+      case "de":
+        return `Von (ein X-Handle, etwa @handle, leer für alle)`;
+      case "es":
+        return `De (un usuario de X, como @handle, vacío para cualquiera)`;
+      case "fr":
+        return `De (un identifiant X, comme @handle, vide pour tout le monde)`;
+      case "ja":
+        return `送信者（X のハンドル。例: @handle。空なら誰でも）`;
+      case "ko":
+        return `보낸 사람(@handle 같은 X 핸들, 비우면 누구나)`;
+      case "pl":
+        return `Od (nazwa użytkownika w X, np. @handle, puste – ktokolwiek)`;
+      case "pt-BR":
+        return `De (um usuário do X, como @handle, vazio para qualquer pessoa)`;
+      case "ru":
+        return `От кого (имя пользователя в X, например @handle, пусто — от любого)`;
+      case "vi":
+        return `Từ (tên người dùng X, chẳng hạn @handle, để trống cho bất kỳ ai)`;
+      case "zh-Hans":
+        return `来自（X 用户名，例如 @handle，留空表示任何人）`;
+      case "zh-Hant":
+        return `來自（X 使用者名稱，例如 @handle，留空表示任何人）`;
+      case "en-XA":
+        return `[Ƒŕöɱ (áñ Ẋ ĥáñðļé, šûçĥ áš @ĥáñðļé, éɱþţý ƒöŕ áñýöñé) ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮From (an X handle, such as @handle, empty for anyone)‬`;
+    }
+    return `From (an X handle, such as @handle, empty for anyone)`;
+  }
   function settingsAutomationFirstMateGets() {
     switch (currentLanguage()) {
       case "ar":
@@ -246007,6 +246040,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsAutomationFilterSlackThread,
     settingsAutomationFilterTaggedTag,
     settingsAutomationFilterTaggedTasks,
+    settingsAutomationFilterXFrom,
     settingsAutomationFirstMateGets,
     settingsAutomationFri,
     settingsAutomationFriday,
@@ -252559,6 +252593,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsAutomationFilterSlackThread": [],
     "settingsAutomationFilterTaggedTag": [],
     "settingsAutomationFilterTaggedTasks": [],
+    "settingsAutomationFilterXFrom": [],
     "settingsAutomationFirstMateGets": [],
     "settingsAutomationFri": [],
     "settingsAutomationFriday": [],
