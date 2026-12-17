@@ -108,9 +108,16 @@ export class IntegrationYeses {
     return signatureHolds(spec, kept.signature) && kept.mark === this.ruleMark(ref, spec);
   }
 
-  /** The captain's Settings rule is Always allow for this action as it now reads. */
-  ruleAllows(ref: string, spec: IntegrationActionSpec): boolean {
-    return this.store.approvals()[ref]?.[spec.name] === actionSignature(spec);
+  /**
+   * The captain's Settings rule is Always allow for this action as it now
+   * reads; a view of many actions passes its one read of the rules (`RuleReads`).
+   */
+  ruleAllows(
+    ref: string,
+    spec: IntegrationActionSpec,
+    reads: Pick<IntegrationSettingsStore, "approvals"> = this.store,
+  ): boolean {
+    return reads.approvals()[ref]?.[spec.name] === actionSignature(spec);
   }
 
   /**
