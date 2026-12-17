@@ -163,8 +163,8 @@ export async function startShareServers(bundle: string, service?: string): Promi
   });
   const frame = createServer((request, response) => {
     const path = new URL(request.url ?? "/", SHARE_TEST.frame).pathname;
-    if (path === "/frame.html") return serveFile(bundle, "frame.html", response, rules);
-    if (path === "/check.html") return serveFile(bundle, "check.html", response, rules);
+    if (path === "/frame.html") return serveFile(bundle, "frame.html", response, rules, path);
+    if (path === "/check.html") return serveFile(bundle, "check.html", response, rules, path);
     if (path === "/turnstile-stand-in.js") {
       response.writeHead(200, { "Content-Type": TYPES[".js"] ?? "" });
       response.end(STAND_IN_TURNSTILE_SCRIPT);
