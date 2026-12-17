@@ -3,8 +3,8 @@ import * as m from "@shared/i18n/messages.generated";
 import type { LeftoversReport } from "@shared/leftoverPrograms";
 import { leftoversKept } from "@shared/leftoverPrograms";
 import type { ComputerResourcesView, FseventsdReading, ProcessResources } from "@shared/resources";
-import type { TaskActivity, TaskStatus } from "@shared/tasks";
 import { FSEVENTSD_NOTICE_BYTES, taskResourceWords } from "@shared/resources";
+import type { TaskActivity, TaskStatus } from "@shared/tasks";
 import type { TypedWake } from "../orchestrator/wakes";
 import type { LeftBehindFacts } from "./leftBehindNotices";
 

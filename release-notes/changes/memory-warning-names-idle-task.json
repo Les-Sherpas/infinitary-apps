@@ -4,8 +4,8 @@
       "id": "memory-warning-names-idle-task",
       "kind": "improvement",
       "area": "firstmate",
-      "title": "A memory warning names which tasks hold the memory and offers to ask an idle one to free it",
-      "body": "When a computer runs short of memory, your first mate's card now names what each task holds and whether it is working, idle or waiting in line. For an idle task, the card offers one press that asks that task to shut down what it holds, such as an iPhone simulator or Android emulator, until it needs it again. The task's crewmate decides whether to do it; nothing is stopped for it.",
+      "title": "Memory warnings count a task's simulators and emulators and offer to ask an idle task to free them",
+      "body": "An iPhone or iPad simulator or Android emulator a task started now counts against that task in the memory warning, when the task's registered stop names it or its name holds the task's code. Before, it counted as programs not linked to open tasks. When a computer runs short of memory, your first mate's card now names what each task holds and whether it is working, idle or waiting in line. For an idle task, the card offers one press that asks that task to shut down what it holds, such as an iPhone simulator or Android emulator, until it needs it again. The task's crewmate decides whether to do it; nothing is stopped for it.",
       "noPicture": "Your first mate writes the warning's card in its own words, so no fixed app screen changes.",
       "noDocsSite": "No docs site page describes memory warnings; the card explains the offer where it appears.",
       "provenance": { "origin": "change" }
