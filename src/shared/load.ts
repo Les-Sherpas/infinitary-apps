@@ -61,7 +61,37 @@ export const loadRunSchema = z.object({
   processesLeft: z.number().int().positive().optional(),
 });
 export type LoadRun = z.infer<typeof loadRunSchema>;
-export const loadSnapshotSchema = z.object({ runs: z.array(loadRunSchema) });
+const crewBytesSchema = z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER);
+/**
+ * The kernel held a task's programs at the crew's memory ceiling, or stopped
+ * one of them, on a Linux computer whose systemd groups task programs
+ * (`docs/helper.md`, "Task programs in groups of their own"; `load-crew-memory.md`).
+ */
+export const crewMemoryEventSchema = z.object({
+  /** Unique to this event on the computer that saw it, across its restarts. */
+  id: z.string().min(1).max(64),
+  taskId: z.string().min(1),
+  kind: z.enum(["held", "stopped"]),
+  /** The command or program the app started for the task, capped; absent when none could be named. */
+  program: z.string().max(200).optional(),
+  /** The stopped program's last measured memory, or the held task's programs' memory together. */
+  memoryBytes: crewBytesSchema,
+  ceilingBytes: crewBytesSchema,
+  /** Milliseconds since that computer saw it, on its own clock. */
+  agoMs: crewBytesSchema,
+});
+export type CrewMemoryEvent = z.infer<typeof crewMemoryEventSchema>;
+export const loadSnapshotSchema = z.object({
+  runs: z.array(loadRunSchema),
+  /**
+   * Where the computer holds task programs under the crew's memory ceiling:
+   * the ceiling and what its kernel did there in the last ten minutes. Absent
+   * elsewhere and from an older computer.
+   */
+  crew: z
+    .object({ ceilingBytes: crewBytesSchema, events: z.array(crewMemoryEventSchema).max(200) })
+    .optional(),
+});
 export type LoadSnapshot = z.infer<typeof loadSnapshotSchema>;
 /**
  * What tells one snapshot's runs from another's, leaving out each run's age,

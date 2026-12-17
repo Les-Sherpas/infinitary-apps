@@ -2274,6 +2274,10 @@
     <string name="feedComputerWorkOn">%1$s kann wieder Arbeit übernehmen.%2$s</string>
     <string name="feedContainerFinished">Erledigt: Alles darunter ist abgeschlossen</string>
     <string name="feedContainerStopped">Gestoppt: Nichts darunter wurde weitergeführt</string>
+    <string name="feedCrewMemoryHeld">%1$s verlangsamt: Speichergrenze erreicht</string>
+    <string name="feedCrewMemoryHeldAny">Programme dieser Aufgabe verlangsamt: Speichergrenze erreicht</string>
+    <string name="feedCrewMemoryStopped">Computer hat %1$s beendet: kein Arbeitsspeicher mehr</string>
+    <string name="feedCrewMemoryStoppedAny">Computer hat ein Programm beendet: kein Arbeitsspeicher mehr</string>
     <string name="feedDeliveryBatched">gebündelter Pull Request</string>
     <string name="feedDeliveryInPlace">direkt im Ordner gebaut</string>
     <string name="feedDeliveryLocal">lokal zusammengeführt</string>

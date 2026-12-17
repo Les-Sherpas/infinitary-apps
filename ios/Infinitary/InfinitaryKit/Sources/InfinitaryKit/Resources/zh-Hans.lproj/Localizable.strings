@@ -1947,6 +1947,10 @@
 "feedComputerWorkOn" = "%1$@ 可以重新接工作了。%2$@";
 "feedContainerFinished" = "完成：其下的所有任务都已结束";
 "feedContainerStopped" = "已停止：其下没有任何任务继续";
+"feedCrewMemoryHeld" = "已减慢 %1$@：达到内存上限";
+"feedCrewMemoryHeldAny" = "已减慢此任务的程序：达到内存上限";
+"feedCrewMemoryStopped" = "计算机已停止 %1$@：内存不足";
+"feedCrewMemoryStoppedAny" = "计算机已停止一个程序：内存不足";
 "feedDeliveryBatched" = "批量拉取请求";
 "feedDeliveryInPlace" = "就地构建";
 "feedDeliveryLocal" = "本地合并";

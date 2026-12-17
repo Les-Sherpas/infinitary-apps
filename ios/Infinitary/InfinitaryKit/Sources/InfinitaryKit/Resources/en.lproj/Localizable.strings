@@ -1947,6 +1947,10 @@
 "feedComputerWorkOn" = "%1$@ can take work again.%2$@";
 "feedContainerFinished" = "Done: everything under it is finished";
 "feedContainerStopped" = "Stopped: nothing under it went ahead";
+"feedCrewMemoryHeld" = "Slowed %1$@: memory limit reached";
+"feedCrewMemoryHeldAny" = "Slowed this task's programs: memory limit reached";
+"feedCrewMemoryStopped" = "Computer stopped %1$@: out of memory";
+"feedCrewMemoryStoppedAny" = "Computer stopped a program: out of memory";
 "feedDeliveryBatched" = "batched pull request";
 "feedDeliveryInPlace" = "built in place";
 "feedDeliveryLocal" = "merged locally";

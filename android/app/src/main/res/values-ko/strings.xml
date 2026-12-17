@@ -2193,6 +2193,10 @@
     <string name="feedComputerWorkOn">%1$s 컴퓨터가 다시 작업을 맡을 수 있어요.%2$s</string>
     <string name="feedContainerFinished">완료: 하위 작업이 모두 끝났어요</string>
     <string name="feedContainerStopped">중지: 하위 작업이 하나도 진행되지 않았어요</string>
+    <string name="feedCrewMemoryHeld">%1$s 속도 줄임: 메모리 한도 도달</string>
+    <string name="feedCrewMemoryHeldAny">이 작업의 프로그램 속도 줄임: 메모리 한도 도달</string>
+    <string name="feedCrewMemoryStopped">컴퓨터가 %1$s 중지: 메모리 부족</string>
+    <string name="feedCrewMemoryStoppedAny">컴퓨터가 프로그램 중지: 메모리 부족</string>
     <string name="feedDeliveryBatched">일괄 끌어오기 요청</string>
     <string name="feedDeliveryInPlace">그 자리에서 만듦</string>
     <string name="feedDeliveryLocal">로컬에서 병합</string>

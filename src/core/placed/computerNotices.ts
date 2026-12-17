@@ -15,6 +15,7 @@ import { type DiskComputerSample, DiskWarning } from "./diskWarning";
 import { finishedTask, LineBlocked, leftBehindReader } from "./leftBehindNotices";
 import { LineWait } from "./lineWait";
 import { recordedPressureLeftovers, resolveClearedLeftovers } from "./pressureLeftovers";
+import { type CrewMemoryFacts, CrewMemoryNotices } from "./crewMemoryNotices";
 import { QuietRun } from "./quietRun";
 import { ResourcePressure } from "./resourcePressure";
 import type { WorkDevices } from "./workDevices";
@@ -47,6 +48,8 @@ export function attachComputerNotices(
     notify: (wake: TypedWake) => unknown;
     /** Sends a task's crewmate a wake through the task's own lane. */
     steer: (taskId: string, wake: TypedWake) => unknown;
+    /** Tells a task's crewmate the kernel held or stopped its programs (`CrewMemoryNotices`). */
+    steerMemory?: (taskId: string, wake: TypedWake) => unknown;
     inbox: Pick<InboxStore, "wokenNames" | "recordOnce" | "woken">;
     broadcast: (event: FmEvent) => void;
     observeDaemon?: (view: ComputerResourcesView) => void;
@@ -163,6 +166,18 @@ export function attachComputerNotices(
     woken: (taskId, once) => inbox.woken(taskId, once),
     steer: options.steer,
   });
+  const steerMemory = options.steerMemory;
+  const crewMemory = steerMemory
+    ? new CrewMemoryNotices({
+        open: (id) => {
+          const status = tasks.get(id)?.status;
+          return status === "open" || status === "active";
+        },
+        recordOnce: (taskId, once) => inbox.recordOnce(taskId, once),
+        activity: (taskId, facts) => crewMemoryActivity(tasks, taskId, facts),
+        steer: steerMemory,
+      })
+    : undefined;
   const observe = (view: ComputerResourcesView): void => {
     const home = view.computers.find(({ computerId }) => computerId === null);
     const homeHasDaemon = home?.reading.status === "fresh" && home.reading.observation.fseventsd;
@@ -200,6 +215,7 @@ export function attachComputerNotices(
     lineBlocked.observe(view);
     lineWait.observe(view);
     quietRun.observe(view);
+    crewMemory?.observe(view);
     diskWarning.observe(view);
     for (const { computerId, label, reading } of view.computers)
       if (reading.status === "fresh" && reading.observation.disk)
@@ -213,4 +229,26 @@ export function attachComputerNotices(
     observePauses(sample.computerId, sample.label, sample.sample);
   });
   observe(now);
+}
+
+/** Writes a crew memory event's one Activity line on its task. */
+export function crewMemoryActivity(
+  tasks: Pick<TaskService, "note">,
+  taskId: string,
+  facts: CrewMemoryFacts,
+): void {
+  const line = saidLine(crewMemoryLine(facts));
+  tasks.note(taskId, line.text, { news: true, feed: true, data: { ...line, feedLine: true } });
+}
+
+/** A crew memory event's Activity line, naming the program where the computer could. */
+function crewMemoryLine(facts: CrewMemoryFacts) {
+  const { program } = facts;
+  if (facts.event === "held")
+    return program === undefined
+      ? said("feedCrewMemoryHeldAny")
+      : said("feedCrewMemoryHeld", { program });
+  return program === undefined
+    ? said("feedCrewMemoryStoppedAny")
+    : said("feedCrewMemoryStopped", { program });
 }

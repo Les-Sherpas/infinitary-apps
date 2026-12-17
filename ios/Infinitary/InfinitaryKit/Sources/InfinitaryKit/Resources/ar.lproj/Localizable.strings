@@ -1947,6 +1947,10 @@
 "feedComputerWorkOn" = "يمكن لـ %1$@ أخذ العمل مجددًا.%2$@";
 "feedContainerFinished" = "اكتملت: انتهى كل ما تحتها";
 "feedContainerStopped" = "توقفت: لم يمضِ شيء مما تحتها";
+"feedCrewMemoryHeld" = "تم إبطاء %1$@: بلغ حد الذاكرة";
+"feedCrewMemoryHeldAny" = "تم إبطاء برامج هذه المهمة: بلغ حد الذاكرة";
+"feedCrewMemoryStopped" = "أوقف الكمبيوتر %1$@: نفدت الذاكرة";
+"feedCrewMemoryStoppedAny" = "أوقف الكمبيوتر برنامجًا: نفدت الذاكرة";
 "feedDeliveryBatched" = "طلب سحب مجمّع";
 "feedDeliveryInPlace" = "بناء في المكان";
 "feedDeliveryLocal" = "دمج محلي";

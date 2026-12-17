@@ -2598,6 +2598,10 @@
     <string name="feedComputerWorkOn">يمكن لـ %1$s أخذ العمل مجددًا.%2$s</string>
     <string name="feedContainerFinished">اكتملت: انتهى كل ما تحتها</string>
     <string name="feedContainerStopped">توقفت: لم يمضِ شيء مما تحتها</string>
+    <string name="feedCrewMemoryHeld">تم إبطاء %1$s: بلغ حد الذاكرة</string>
+    <string name="feedCrewMemoryHeldAny">تم إبطاء برامج هذه المهمة: بلغ حد الذاكرة</string>
+    <string name="feedCrewMemoryStopped">أوقف الكمبيوتر %1$s: نفدت الذاكرة</string>
+    <string name="feedCrewMemoryStoppedAny">أوقف الكمبيوتر برنامجًا: نفدت الذاكرة</string>
     <string name="feedDeliveryBatched">طلب سحب مجمّع</string>
     <string name="feedDeliveryInPlace">بناء في المكان</string>
     <string name="feedDeliveryLocal">دمج محلي</string>

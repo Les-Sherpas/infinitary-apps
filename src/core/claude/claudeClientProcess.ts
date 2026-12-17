@@ -40,6 +40,10 @@ export class ClaudeClientExit {
   }
 }
 
+/** How a coding client is named when the system holds or stops it (`asTaskProgram`). */
+// i18n-exempt: a product name.
+const CLAUDE_CLIENT_LABEL = "Claude Code";
+
 /**
  * The hook: the executable, arguments, already-filtered environment and late
  * abort signal the SDK names, unchanged, on piped streams without a terminal.
@@ -56,7 +60,10 @@ export function claudeClientSpawn(input: {
   return (options) => {
     const command =
       input.owner !== undefined
-        ? asTaskProgram(options.command, options.args)
+        ? asTaskProgram(options.command, options.args, undefined, {
+            owner: input.owner,
+            label: CLAUDE_CLIENT_LABEL,
+          })
         : { file: options.command, args: options.args };
     const child = spawn(command.file, command.args, {
       cwd: options.cwd,

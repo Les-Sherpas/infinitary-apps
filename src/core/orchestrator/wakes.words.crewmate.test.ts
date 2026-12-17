@@ -975,6 +975,54 @@ const CASES: WordsCases<CrewmateOtherWakeKind> = {
         "Your heavy run 32bfca7f-d888-459c-89b7-fe6e0e183810 on This computer has used almost no processor for 11m while 1 other run waits in its line. It holds 4 processors and 8.00 GB declared. If its program is stuck or waiting on something that will not come, end it with `infinitary-load-axi cancel 32bfca7f-d888-459c-89b7-fe6e0e183810` and say so in your next report; if it is still making progress, leave it running. The app stopped nothing.",
     },
   ],
+  // #480 (INF-11789's plan, part 2): the lab VM's 2,960,756 kB of memory gives a
+  // 1,421,201,408-byte ceiling (less the 1.5 GiB reserve); a 400 MiB holder was stopped.
+  "crew-memory": [
+    {
+      name: "the system slows a task's programs at the ceiling",
+      wake: {
+        facts: {
+          kind: "crew-memory",
+          label: "Lab VM",
+          event: "held",
+          program: "exec python3 /home/admin/lab/hog.py 32",
+          memoryBytes: 1_279_081_267,
+          ceilingBytes: 1_421_201_408,
+        },
+      },
+      words:
+        "The system is slowing your task's programs on Lab VM: together they use 1.19 GB, at the 1.32 GB memory ceiling that every task's programs share there. The largest is `exec python3 /home/admin/lab/hog.py 32`. While they stay there the system slows them rather than stopping one, so they may seem stuck. If a program is running away, end it; if the work needs this much memory, run less at once or wait for other programs to end. The app stopped nothing.",
+    },
+    {
+      name: "the system stops a program it can name",
+      wake: {
+        facts: {
+          kind: "crew-memory",
+          label: "Lab VM",
+          event: "stopped",
+          program: "exec python3 /home/admin/lab/hold.py 400",
+          memoryBytes: 421_527_552,
+          ceilingBytes: 1_421_201_408,
+        },
+      },
+      words:
+        "The system stopped your program `exec python3 /home/admin/lab/hold.py 400` on Lab VM when memory ran out: it last used 0.39 GB, under the 1.32 GB memory ceiling that every task's programs share there. Your other programs and the app keep running, and whatever started it sees it killed by a signal (status 137 in a shell). Decide whether to run it again with less running beside it or with a smaller job, and say what you did in your next report. The app stopped nothing itself.",
+    },
+    {
+      name: "the system stops a program it cannot name",
+      wake: {
+        facts: {
+          kind: "crew-memory",
+          label: "This computer",
+          event: "stopped",
+          memoryBytes: 421_527_552,
+          ceilingBytes: 1_421_201_408,
+        },
+      },
+      words:
+        "The system stopped one of your programs on This computer when memory ran out: it last used 0.39 GB, under the 1.32 GB memory ceiling that every task's programs share there. Your other programs and the app keep running, and whatever started it sees it killed by a signal (status 137 in a shell). Decide whether to run it again with less running beside it or with a smaller job, and say what you did in your next report. The app stopped nothing itself.",
+    },
+  ],
   "turn-resumed": [
     {
       name: "after an update on a named computer",

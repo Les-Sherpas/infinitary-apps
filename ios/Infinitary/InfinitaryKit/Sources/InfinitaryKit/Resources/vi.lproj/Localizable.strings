@@ -1947,6 +1947,10 @@
 "feedComputerWorkOn" = "%1$@ có thể nhận công việc trở lại.%2$@";
 "feedContainerFinished" = "Xong: mọi mục bên dưới đã hoàn tất";
 "feedContainerStopped" = "Đã dừng: không có mục nào bên dưới tiếp tục";
+"feedCrewMemoryHeld" = "Đã làm chậm %1$@: chạm giới hạn bộ nhớ";
+"feedCrewMemoryHeldAny" = "Đã làm chậm các chương trình của tác vụ này: chạm giới hạn bộ nhớ";
+"feedCrewMemoryStopped" = "Máy tính đã dừng %1$@: hết bộ nhớ";
+"feedCrewMemoryStoppedAny" = "Máy tính đã dừng một chương trình: hết bộ nhớ";
 "feedDeliveryBatched" = "pull request theo lô";
 "feedDeliveryInPlace" = "xây dựng tại chỗ";
 "feedDeliveryLocal" = "gộp cục bộ";

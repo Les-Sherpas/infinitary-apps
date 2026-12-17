@@ -807,6 +807,34 @@ The run and work services carry `OOMPolicy=continue`, so systemd keeps the app r
 A run its own service started brings that service's file up to this version as it starts, so an install set up by an earlier version gets the setting too (`docs/run.md`, "Starting at boot").
 A Mac and Windows have no such killer, and start the same programs unchanged.
 
+### Task programs in groups of their own
+
+On Linux where the person's own systemd runs and hands them the memory controller (`cgroup.subtree_control` of `user@<uid>.service` lists `memory`), each program the app starts for a task also starts in a group of its own: `systemd-run --user --scope` puts it in a scope for that program, inside its task's slice, inside one crew slice (#480; `crewGroups.ts`, `src/core/crewGroups.ts`).
+
+```
+infinitary.slice
+└ infinitary-crew.slice                   CPUWeight=20, MemoryHigh, MemoryMax, MemorySwapMax
+  └ infinitary-crew-<task>.slice          one per task
+    └ infinitary-task-<task>-<n>.scope    one per program, OOMPolicy=continue
+```
+
+- **Which programs.** The same ones that start at score 500 above, through the same seam (`asTaskProgram`); the first mate's own shell commands go in a slice of their own.
+  The app's own processes, the first mate's model client, git, installs and sign-in checks stay in the app's group.
+  `systemd-run` makes the scope, moves itself into it and execs the program, so the program keeps its process number, signals, output and exit status.
+- **Processor.** The crew slice runs at `CPUWeight=20` against the default 100 of the app and the person's other programs, Linux's counterpart of the Mac's below-the-UI clamp.
+- **Memory ceiling.** The crew slice holds every task's programs together under one ceiling: the computer's memory, or a lower limit set above the person's systemd such as a container's, less a reserve for the app and the desktop.
+  The reserve is the largest of 1.5 GiB, a fifth of memory, and the app's own measured peak with 1 GiB beside it (`crewCeiling`); the app reads its peak again every minute and lowers the ceiling when the reserve grows by 64 MiB or more, and never raises it while it runs.
+  `MemoryHigh` is 90% of the ceiling, where the kernel slows the crew's programs by reclaiming their memory rather than stopping one; `MemoryMax` is the ceiling, where the kernel stops one inside the crew only once holding fails; `MemorySwapMax` is an eighth of the ceiling, so a runaway cannot fill swap and stall the computer for minutes first.
+  The heavy-run line never admits past the ceiling ([heavy-runs.md](heavy-runs.md), "Asking and running").
+- **Telling the crewmate.** The computer reads every task's group every five seconds (`CrewMemory`, `src/core/placed/crewMemory.ts`) and the load reading carries what it saw to the home (`load.crew`).
+  When a task's slice counts a new `oom_kill` in `memory.events`, or systemd-oomd stopped one of its scopes (one line in the person's journal, `MESSAGE_ID=d989611b15e44c9dbf31e3c81256e4ed`, since that stop counts nothing in `memory.events`), the task's crewmate hears that the system stopped a program, naming it, its memory and the ceiling.
+  When the crew slice counts new `high` events while a task's programs stalled on memory for half a second or more, the crewmate hears that the system is slowing its programs, once per stretch of holding.
+  Each writes one Activity line on the task (`CrewMemoryNotices`, `src/core/placed/crewMemoryNotices.ts`); the crewmate decides what to do, and the app stops, pauses and slows nothing itself.
+- **systemd-oomd.** Where it runs (Ubuntu's `systemd-oomd` package watches each user's systemd), a stop under memory pressure falls on a task program's scope, under the crew slice, rather than on the app's own service.
+- **Where it does not apply.** Without a user systemd (a container, WSL without systemd, a login with no user manager), without memory delegated to it, without `systemd-run`, or when systemd refuses the crew slice or a test scope at startup, every program starts as above with only its higher score, and the app logs which step was missing (`[crew-groups] off: <why>`).
+  A launch before that startup check finishes starts the same way.
+  A journey's isolated resources skip the groups, so no journey touches a real systemd.
+
 
 ## Holding a conversation
 

@@ -5,7 +5,7 @@ source:
   "#on-a-mac":
     "41e34bebe6aafab9"
   "#on-linux":
-    "fde4398c6d62f791"
+    "a4001792478fe924"
   "#on-windows":
     "58efc96df0345ded"
   "#on-iphone-and-ipad":
@@ -34,6 +34,10 @@ openSUSE demande confirmation avant d’installer un paquet sans signature : ins
 Pour Arch ou Omarchy, utilisez la recette de paquet Arch ; pour NixOS, utilisez la recette Nix.
 Sur les autres systèmes Linux x64 ou ARM64, téléchargez l’**AppImage**, autorisez son exécution comme programme dans les propriétés du fichier, puis ouvrez-la.
 Une AppImage ne permet pas à votre ordinateur de confirmer que c’est vous, donc les utilisations de secrets par votre équipage n’y peuvent être autorisées que depuis un téléphone, un Mac ou un PC Windows qui les approuve ; les paquets .deb, .rpm et Arch vous confirment sur l’ordinateur lui-même.
+
+Sous Linux avec systemd, Infinitary exécute les programmes de ton équipage dans un groupe à part, avec une priorité processeur plus basse que ton bureau et sous une limite de mémoire qui laisse de la place à l’app et à ton bureau.
+Quand leurs programmes atteignent cette limite, ton ordinateur les ralentit et n’en arrête un que si cela ne suffit pas ; l’équipier à qui appartenait le programme en est informé et décide quoi faire.
+Sans systemd, par exemple dans un conteneur, il n’y a pas de telle limite, et quand la mémoire s’épuise ton ordinateur arrête un des programmes de ton équipage avant Infinitary.
 
 ## Sous Windows {#on-windows}
 

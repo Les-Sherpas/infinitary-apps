@@ -15889,6 +15889,72 @@
                         ]
                       }
                     },
+                    "crew": {
+                      "type": "object",
+                      "properties": {
+                        "ceilingBytes": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "events": {
+                          "maxItems": 200,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 64
+                              },
+                              "taskId": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "kind": {
+                                "type": "string",
+                                "enum": [
+                                  "held",
+                                  "stopped"
+                                ]
+                              },
+                              "program": {
+                                "type": "string",
+                                "maxLength": 200
+                              },
+                              "memoryBytes": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              },
+                              "ceilingBytes": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              },
+                              "agoMs": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "taskId",
+                              "kind",
+                              "memoryBytes",
+                              "ceilingBytes",
+                              "agoMs"
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "ceilingBytes",
+                        "events"
+                      ]
+                    },
                     "status": {
                       "type": "string",
                       "enum": [
@@ -178469,6 +178535,72 @@
                         ]
                       }
                     },
+                    "crew": {
+                      "type": "object",
+                      "properties": {
+                        "ceilingBytes": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "events": {
+                          "maxItems": 200,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 64
+                              },
+                              "taskId": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "kind": {
+                                "type": "string",
+                                "enum": [
+                                  "held",
+                                  "stopped"
+                                ]
+                              },
+                              "program": {
+                                "type": "string",
+                                "maxLength": 200
+                              },
+                              "memoryBytes": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              },
+                              "ceilingBytes": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              },
+                              "agoMs": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "taskId",
+                              "kind",
+                              "memoryBytes",
+                              "ceilingBytes",
+                              "agoMs"
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "ceilingBytes",
+                        "events"
+                      ]
+                    },
                     "status": {
                       "type": "string",
                       "enum": [
@@ -200155,6 +200287,72 @@
                   "ahead"
                 ]
               }
+            },
+            "crew": {
+              "type": "object",
+              "properties": {
+                "ceilingBytes": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "events": {
+                  "maxItems": 200,
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64
+                      },
+                      "taskId": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "kind": {
+                        "type": "string",
+                        "enum": [
+                          "held",
+                          "stopped"
+                        ]
+                      },
+                      "program": {
+                        "type": "string",
+                        "maxLength": 200
+                      },
+                      "memoryBytes": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "ceilingBytes": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "agoMs": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "taskId",
+                      "kind",
+                      "memoryBytes",
+                      "ceilingBytes",
+                      "agoMs"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "ceilingBytes",
+                "events"
+              ]
             },
             "ended": {
               "type": "array",

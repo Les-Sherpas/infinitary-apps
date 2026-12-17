@@ -2355,6 +2355,10 @@
     <string name="feedComputerWorkOn">%1$s pode aceitar trabalho de novo.%2$s</string>
     <string name="feedContainerFinished">Concluída: tudo o que está dentro dela terminou</string>
     <string name="feedContainerStopped">Parada: nada dentro dela foi adiante</string>
+    <string name="feedCrewMemoryHeld">%1$s desacelerado: limite de memória atingido</string>
+    <string name="feedCrewMemoryHeldAny">Programas desta tarefa desacelerados: limite de memória atingido</string>
+    <string name="feedCrewMemoryStopped">O computador parou %1$s: memória esgotada</string>
+    <string name="feedCrewMemoryStoppedAny">O computador parou um programa: memória esgotada</string>
     <string name="feedDeliveryBatched">solicitação de pull em lote</string>
     <string name="feedDeliveryInPlace">feito no local</string>
     <string name="feedDeliveryLocal">mesclado localmente</string>

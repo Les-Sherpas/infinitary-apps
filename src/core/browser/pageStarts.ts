@@ -156,7 +156,10 @@ export class PageStarts {
       // killer on Linux, in a process group of its own, with the person's
       // environment and the folder the crewmate saved it in.
       const qos = atUtilityQos(sh, ["-c", start.command]);
-      const command = asTaskProgram(qos.file, qos.args, platform);
+      const command = asTaskProgram(qos.file, qos.args, platform, {
+        owner: taskId,
+        label: start.command,
+      });
       try {
         child = spawn(command.file, command.args, {
           cwd: start.folder,

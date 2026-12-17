@@ -1,7 +1,10 @@
 import { spawn, spawnSync } from "node:child_process";
-import { readFileSync } from "node:fs";
-import { beforeAll, describe, expect, it } from "vitest";
+import { chmodSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { belowTaskScore } from "../../tests/helpers/belowTaskScore";
+import { scratchDir } from "../../tests/helpers/scratchDirs";
+import { crewCeiling, resetCrewGroups } from "./crewGroups";
 import { asTaskProgram, TASK_OOM_SCORE_ADJ } from "./taskPrograms";
 
 // #480 (INF-11789's plan, part 1): on Linux every program the app starts for a task starts
@@ -74,4 +77,60 @@ describe("asTaskProgram", () => {
       expect(signal).toBe("SIGTERM");
     },
   );
+
+  // #480 (INF-11789's plan, part 2): where the groups are on, the program starts
+  // through systemd-run in its task's group. A stand-in systemd-run here drops
+  // its own words and execs the rest, as the real one does once the scope is
+  // made; the VM lab proves the real scope.
+  describe("in a task's group", () => {
+    afterEach(() => resetCrewGroups());
+    const groupsOn = () => {
+      const systemdRun = join(scratchDir("systemd-run-"), "systemd-run");
+      writeFileSync(systemdRun, '#!/bin/sh\nwhile [ "$1" != "--" ]; do shift; done\nshift\nexec "$@"\n');
+      chmodSync(systemdRun, 0o755);
+      resetCrewGroups({
+        kind: "on",
+        crewFolder: "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/infinitary.slice/infinitary-crew.slice",
+        systemdRun,
+        runtimeDir: "/run/user/1000",
+        ...crewCeiling(16 * 1024 ** 3),
+      });
+      return systemdRun;
+    };
+    const task = { owner: "795ec4ec", label: "pnpm test" };
+
+    it("leaves a program with no task out of the groups", () => {
+      groupsOn();
+      expect(asTaskProgram("git", ["status"], "linux").args).not.toContain("--user");
+    });
+
+    it.runIf(linux)("passes the program its arguments, output, exit status and the task score", () => {
+      groupsOn();
+      const words = ["two words", `it's "quoted"`, "$HOME", "*", "", "--"];
+      const command = asTaskProgram(
+        "/bin/sh",
+        ["-c", 'printf "%s|" "$@"; cat /proc/self/oom_score_adj; exit 3', "sh", ...words],
+        "linux",
+        task,
+      );
+      const run = spawnSync(command.file, command.args, { encoding: "utf8" });
+      expect(run.stdout).toBe(`two words|it's "quoted"|$HOME|*||--|500\n`);
+      expect(run.status).toBe(3);
+    });
+
+    it.runIf(linux)("gives systemd-run the person's runtime folder when the caller's environment lacks it", () => {
+      groupsOn();
+      const command = asTaskProgram("/bin/sh", ["-c", 'printf "%s" "$XDG_RUNTIME_DIR"'], "linux", task);
+      const { XDG_RUNTIME_DIR: _dropped, ...rest } = process.env;
+      expect(spawnSync(command.file, command.args, { encoding: "utf8", env: rest }).stdout).toBe(
+        "/run/user/1000",
+      );
+      expect(
+        spawnSync(command.file, command.args, {
+          encoding: "utf8",
+          env: { ...rest, XDG_RUNTIME_DIR: "/run/user/1001" },
+        }).stdout,
+      ).toBe("/run/user/1001");
+    });
+  });
 });

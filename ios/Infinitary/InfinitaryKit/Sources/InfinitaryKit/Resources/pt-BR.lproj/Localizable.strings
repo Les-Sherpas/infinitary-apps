@@ -1947,6 +1947,10 @@
 "feedComputerWorkOn" = "%1$@ pode aceitar trabalho de novo.%2$@";
 "feedContainerFinished" = "Concluída: tudo o que está dentro dela terminou";
 "feedContainerStopped" = "Parada: nada dentro dela foi adiante";
+"feedCrewMemoryHeld" = "%1$@ desacelerado: limite de memória atingido";
+"feedCrewMemoryHeldAny" = "Programas desta tarefa desacelerados: limite de memória atingido";
+"feedCrewMemoryStopped" = "O computador parou %1$@: memória esgotada";
+"feedCrewMemoryStoppedAny" = "O computador parou um programa: memória esgotada";
 "feedDeliveryBatched" = "solicitação de pull em lote";
 "feedDeliveryInPlace" = "feito no local";
 "feedDeliveryLocal" = "mesclado localmente";

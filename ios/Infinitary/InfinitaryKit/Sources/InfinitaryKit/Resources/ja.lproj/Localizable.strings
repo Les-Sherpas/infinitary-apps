@@ -1947,6 +1947,10 @@
 "feedComputerWorkOn" = "%1$@ が再び作業を引き受けられるようになりました。%2$@";
 "feedContainerFinished" = "完了：配下の作業はすべて終わりました";
 "feedContainerStopped" = "停止：配下の作業はどれも進みませんでした";
+"feedCrewMemoryHeld" = "%1$@ を減速：メモリの上限に達しました";
+"feedCrewMemoryHeldAny" = "このタスクのプログラムを減速：メモリの上限に達しました";
+"feedCrewMemoryStopped" = "コンピュータが %1$@ を停止：メモリ不足";
+"feedCrewMemoryStoppedAny" = "コンピュータがプログラムを停止：メモリ不足";
 "feedDeliveryBatched" = "一括プルリクエスト";
 "feedDeliveryInPlace" = "その場で作成";
 "feedDeliveryLocal" = "ローカルでマージ";

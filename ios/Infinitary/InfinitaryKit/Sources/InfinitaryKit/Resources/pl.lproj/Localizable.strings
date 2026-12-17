@@ -1947,6 +1947,10 @@
 "feedComputerWorkOn" = "Komputer %1$@ może znów przyjmować pracę.%2$@";
 "feedContainerFinished" = "Gotowe: wszystko pod nim ukończono";
 "feedContainerStopped" = "Zatrzymane: nic pod nim nie ruszyło dalej";
+"feedCrewMemoryHeld" = "Spowolniono %1$@: osiągnięto limit pamięci";
+"feedCrewMemoryHeldAny" = "Spowolniono programy tego zadania: osiągnięto limit pamięci";
+"feedCrewMemoryStopped" = "Komputer zatrzymał %1$@: brak pamięci";
+"feedCrewMemoryStoppedAny" = "Komputer zatrzymał program: brak pamięci";
 "feedDeliveryBatched" = "zbiorczy pull request";
 "feedDeliveryInPlace" = "zbudowane bezpośrednio w folderze";
 "feedDeliveryLocal" = "scalono lokalnie";
