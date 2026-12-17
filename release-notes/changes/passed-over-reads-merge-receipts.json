@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "passed-over-reads-merge-receipts",
+      "kind": "fix",
+      "area": "firstmate",
+      "title": "The Heartbeat no longer calls a change that just merged left behind",
+      "body": "With the Heartbeat on, an approved change that merged with one batch is no longer listed as left out when the next batch forms a moment later, before its task closes. Your first mate no longer wakes that change's crewmate to repair work that is already merged.",
+      "noPicture": "This changes what the first mate reads on each Heartbeat; no screen changes.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
