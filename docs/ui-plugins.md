@@ -716,8 +716,9 @@ While a page is let go its own timers stop: an age in its header is an age part,
 A read that can no longer be watched wakes the page at once; a read that fails does not, since the page born again shows the failure once it is in sight.
 
 Reopening keeps what a person saw.
-The page starts from what the panel kept (`rail.kept`), and the rail puts its body back at the scroll place it had, once the page born again is tall enough, unless the person scrolls, presses or types in the body first (`useKeptScroll`).
-An F6 ask, or a header button's or command's press, that comes before the new page is born waits for it: the frame takes focus and the page hears the ask once it is born, unless the person pressed another key or clicked meanwhile (`pressesSoFar`, docs/keyboard.md, "Cards and frames").
+The page starts from what the panel kept (`rail.kept`), and the rail puts its body back at the scroll place it had, once the page born again is tall enough, within five seconds of its body showing, unless the person scrolls, presses or types in the body first (`useKeptScroll`).
+An F6 ask, or a header button's or command's press, that comes before the new page is born waits for it: the frame takes focus and the page hears the ask once it is born.
+A waiting F6 ask gives way if the person pressed another key or clicked meanwhile (`pressesSoFar`, docs/keyboard.md, "Cards and frames"); a command's press does not, since the letters typed after Find a task are meant for the panel.
 Only the window lets a page go; the phone keeps a panel's page as it was, so it pushes no `kept` and its pages keep nothing.
 
 ### The panel library grows (piece 6)

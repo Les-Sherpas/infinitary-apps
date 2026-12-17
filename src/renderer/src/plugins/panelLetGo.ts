@@ -112,13 +112,20 @@ export function letGoTimer(
  */
 const ended = new Map<string, { reads: readonly LiveRead[]; store: string | null }>();
 
+/**
+ * The panels being let go now. The timer marks a panel before the commit
+ * that ends its page, so a page that ends for another reason - its panel
+ * collapsed with no body kept, or reloaded - leaves nothing behind.
+ */
+const lettingGo = new Set<string>();
+
 /** A panel's page ended, holding these reads live and bound to `store`'s slice, if any. */
 export function noteEndedReads(
   panel: string,
   reads: readonly LiveRead[],
   store: string | null = null,
 ): void {
-  ended.set(panel, { reads, store });
+  if (lettingGo.has(panel)) ended.set(panel, { reads, store });
 }
 
 /**
@@ -192,7 +199,15 @@ export function watchStore(
  */
 export function usePanelLetGo(panel: string, outOfSight: boolean, resting: boolean): boolean {
   const [letGo, setLetGo] = useState(false);
-  const timer = useMemo(() => letGoTimer(PANEL_LET_GO_MS, setLetGo), []);
+  const timer = useMemo(
+    () =>
+      letGoTimer(PANEL_LET_GO_MS, (next) => {
+        if (next) lettingGo.add(panel);
+        else lettingGo.delete(panel);
+        setLetGo(next);
+      }),
+    [panel],
+  );
   useEffect(() => {
     timer.resume();
     return timer.stop;
@@ -217,6 +232,12 @@ export function usePanelLetGo(panel: string, outOfSight: boolean, resting: boole
       stopStore?.();
     };
   }, [letGo, panel, timer]);
-  useEffect(() => () => void ended.delete(panel), [panel]);
+  useEffect(
+    () => () => {
+      ended.delete(panel);
+      lettingGo.delete(panel);
+    },
+    [panel],
+  );
   return letGo;
 }

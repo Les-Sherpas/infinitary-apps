@@ -395,8 +395,8 @@ function PanelMount({
 }
 
 /**
- * How long a page born again has to grow tall enough for its kept scroll
- * place: one that draws shorter than it was never fits, and putting the
+ * How long a page born again has, once its body shows, to grow tall enough
+ * for its kept scroll place: one that draws shorter than it was never fits, and putting the
  * place back much later would jump a body the person is reading.
  */
 const KEPT_SCROLL_WAIT_MS = 5_000;
@@ -431,9 +431,13 @@ function useKeptScroll(id: string, letGo: boolean, mounted: boolean): void {
     const section = panelSection(id);
     if (!section) return;
     const done = () => setPending(null);
+    // The wait starts when the body shows: a touch of the window brings a
+    // page back while its panel may still be collapsed or off its rail.
+    let giveUp: number | undefined;
     const restore = () => {
       const element = panelBody(section);
       if (!element || element.hidden || section.hidden) return;
+      giveUp ??= window.setTimeout(done, KEPT_SCROLL_WAIT_MS);
       if (element.scrollHeight - element.clientHeight < Math.abs(pending)) return;
       element.scrollTop = pending;
       done();
@@ -461,7 +465,6 @@ function useKeptScroll(id: string, letGo: boolean, mounted: boolean): void {
     });
     observeBody();
     restore();
-    const giveUp = window.setTimeout(done, KEPT_SCROLL_WAIT_MS);
     section.addEventListener("wheel", ownMove, { capture: true, passive: true });
     section.addEventListener("pointerdown", ownMove, { capture: true });
     section.addEventListener("keydown", ownMove, { capture: true });
