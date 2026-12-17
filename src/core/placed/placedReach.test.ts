@@ -660,7 +660,7 @@ describe("a task that runs on a computer that runs work", () => {
           home.tasks
             .timeline(taskId)
             .filter(
-              (event) => event.kind === "note" && event.text === crewmateRenewedNote(renewal),
+              (event) => event.kind === "note" && event.text === crewmateRenewedNote(renewal).text,
             ),
         ).toHaveLength(1);
         const asked = claude.served().length;

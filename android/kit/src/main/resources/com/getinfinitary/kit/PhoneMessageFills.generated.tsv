@@ -7360,6 +7360,10 @@ taskRecordCrashHeldNote
 taskRecordCrewRefusedNote	provider	
 taskRecordLeftBacklogHeldFirstmate		
 taskRecordLeftBacklogHeldYou		
+taskRecordRenewedBoth		
+taskRecordRenewedInstructions		
+taskRecordRenewedTools		
+taskRecordRenewedUpdate		
 taskStartWaitsTag	task	
 taskStartWithFirstmate	task	
 taskStatusComputerCatchingUp	computer,time	

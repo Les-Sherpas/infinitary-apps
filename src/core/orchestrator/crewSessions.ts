@@ -367,9 +367,11 @@ export class CrewSessions {
   ): void {
     const renewal = session.takeRenewal();
     if (renewal) {
-      this.core.options.tasks.note(task.id, crewmateRenewedNote(renewal), {
+      const line = crewmateRenewedNote(renewal);
+      this.core.options.tasks.note(task.id, line.text, {
         news: false,
         data: {
+          ...(line.said ? { said: line.said } : {}),
           conversation: {
             from: renewal.from,
             changed: [...renewal.changed],

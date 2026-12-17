@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { isAbsolute } from "node:path";
 import type { ApprovalMode } from "@shared/approvalMode";
 import { HERE } from "@shared/deviceNames";
+import { type Said, said, saidLine } from "@shared/i18n/said";
 import { type CrewSearch, crewSearchFor } from "@shared/providers";
 import type { SourceIdentity } from "@shared/selfSource";
 import { ROUTED_SEARCH } from "@shared/webSearch";
@@ -313,37 +314,52 @@ export type CrewmateRestart =
       joined?: true;
     };
 
-/** The task timeline's line for a renewed conversation: what changed, and that the earlier one is kept. */
-export function crewmateRenewedNote(renewal: SessionRenewal): string {
-  const changed = renewal.changed.includes("prompt")
-    ? // i18n-exempt: completes the served phrase promptChangeWords builds
-      promptChangeWords(renewal.parts, "its earlier one started under")
-    : `${HERE.this}'s own instructions and skills changed since its earlier one began`;
-  return `it moved to a new conversation, because ${changed}; the earlier one is kept`;
+/**
+ * The task timeline's line for a renewed conversation: what changed, and that
+ * the earlier one is kept. The task's Activity shows it, so a changed prompt is
+ * a saved fact the window words in its own language (docs/i18n.md, "Saved facts").
+ */
+export function crewmateRenewedNote(renewal: SessionRenewal): { text: string; said?: Said } {
+  if (renewal.changed.includes("prompt")) return saidLine(promptRenewedSaid(renewal.parts));
+  return {
+    text: `it moved to a new conversation, because ${HERE.this}'s own instructions and skills changed since its earlier one began; the earlier one is kept`,
+  };
+}
+
+function promptRenewedSaid(parts: RenewalParts | undefined): Said {
+  if (parts?.update) return said("taskRecordRenewedUpdate");
+  if (parts?.tools && !parts.words) return said("taskRecordRenewedTools");
+  if (parts?.words && !parts.tools) return said("taskRecordRenewedInstructions");
+  return said("taskRecordRenewedBoth");
 }
 
 /**
- * Why the prompt a conversation started under no longer stands, from the
- * typed parts its record compared (`RenewalParts`): an update only when the
- * builds differ, and "without an app update" only when both are known to be
- * the same; otherwise the tools or words that moved, with no cause claimed.
+ * Why the prompt a conversation started under no longer stands, as its
+ * crewmate is told, from the typed parts its record compared
+ * (`RenewalParts`): an update only when the builds differ, and "without an app
+ * update" only when both are known to be the same; otherwise the tools or
+ * words that moved, with no cause claimed.
  */
-function promptChangeWords(parts: RenewalParts | undefined, since: string): string {
-  // i18n-exempt: served to the crewmate's restart turn and the timeline line the first mate reads
-  if (parts?.update) return `the app was updated, and the instructions and tools ${since} changed`;
-  // "Without an app update" only where both builds are known to be the same.
-  // i18n-exempt: served to the crewmate's restart turn and the timeline line the first mate reads
-  const same = parts?.update === false ? " without an app update" : "";
-  // i18n-exempt: served to the crewmate's restart turn and the timeline line the first mate reads
-  if (parts?.tools && parts.words) return `the tools and instructions ${since} changed${same}`;
-  // i18n-exempt: served to the crewmate's restart turn and the timeline line the first mate reads
-  if (parts?.tools)
-    return `the tools ${since} changed${same}: a tool came, went or is described differently`;
-  // i18n-exempt: served to the crewmate's restart turn and the timeline line the first mate reads
-  if (parts?.words)
-    return `the instructions ${since} changed${same}${same ? ", with a setting or a fact of the task such as its delivery or rigor" : ""}`;
-  // i18n-exempt: served to the crewmate's restart turn and the timeline line the first mate reads
-  return `the instructions and tools ${since} changed`;
+function promptChangeWords(parts: RenewalParts | undefined): string {
+  const same = parts?.update === false;
+  // i18n-exempt: served to the crewmate, never shown to a person
+  const still = same ? " without an app update" : "";
+  // i18n-exempt: served to the crewmate, never shown to a person
+  const setting = same
+    ? ", with a setting or a fact of the task such as its delivery or rigor"
+    : "";
+  // i18n-exempt: served to the crewmate, never shown to a person
+  const words = {
+    update:
+      "the app was updated, and the instructions and tools you started this task under changed",
+    both: `the tools and instructions you started this task under changed${still}`,
+    tools: `the tools you started this task under changed${still}: a tool came, went or is described differently`,
+    instructions: `the instructions you started this task under changed${still}${setting}`,
+    unknown: "the instructions and tools you started this task under changed",
+  };
+  if (parts?.update) return words.update;
+  if (parts?.tools) return parts.words ? words.both : words.tools;
+  return parts?.words ? words.instructions : words.unknown;
 }
 
 /**
@@ -390,7 +406,7 @@ export function crewmateRestartText(input: {
                       ? `your task moved to ${restart.to}, where your working copy, your evidence, your card bodies and your handed files were moved with it, in the folders your instructions name now. Paths in your earlier messages and your brief name the folders on the computer it left, so use the ones your instructions name now.`
                       : restart.changed.includes("prompt")
                         ? // i18n-exempt: served to the crewmate, never shown to a person
-                          `${promptChangeWords(restart.parts, "you started this task under")}. ${kept}`
+                          `${promptChangeWords(restart.parts)}. ${kept}`
                         : `${HERE.this}'s own instructions and skills changed since your earlier conversation began. ${kept}`;
   return [
     `Your conversation has restarted: ${why} Your earlier conversation is not in this one.`,

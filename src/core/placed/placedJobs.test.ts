@@ -315,7 +315,9 @@ describe("a task that runs on a computer that runs work", () => {
     const moved = () =>
       home.tasks
         .timeline("t-renew")
-        .filter((event) => event.kind === "note" && event.text === crewmateRenewedNote(renewal));
+        .filter(
+          (event) => event.kind === "note" && event.text === crewmateRenewedNote(renewal).text,
+        );
     expect(moved()).toHaveLength(1);
     expect(moved()[0]?.data).toMatchObject({ conversation: renewal });
 
@@ -366,7 +368,9 @@ describe("a task that runs on a computer that runs work", () => {
     expect(
       after.tasks
         .timeline("t-renew")
-        .filter((event) => event.kind === "note" && event.text === crewmateRenewedNote(renewal)),
+        .filter(
+          (event) => event.kind === "note" && event.text === crewmateRenewedNote(renewal).text,
+        ),
     ).toHaveLength(1);
   });
 

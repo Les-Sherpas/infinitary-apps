@@ -43,6 +43,7 @@ import { LOCAL_MACHINE_ID, type RenewalParts, type SessionEvent } from "../sessi
 import {
   CREWMATE_PICTURES_LINE,
   crewmateContractStamp,
+  crewmateRenewedNote,
   crewmateRestartText,
   crewmateResume,
   crewmateResumeToken,
@@ -325,6 +326,17 @@ it("names an update only when the builds differ, and otherwise what moved", () =
   expect(why()).toBe(
     "Your conversation has restarted: the instructions and tools you started this task under changed.",
   );
+  // The task's Activity says the same to a person, as a fact each window words in its language.
+  const noted = (parts: RenewalParts) =>
+    crewmateRenewedNote({ from: "old", changed: ["prompt"], parts });
+  expect(noted({ update: true, tools: true })).toEqual({
+    text: "It moved to a new conversation, because the app was updated. The earlier one is kept.",
+    said: { m: "taskRecordRenewedUpdate" },
+  });
+  expect(noted({ update: false, tools: true })).toEqual({
+    text: "It moved to a new conversation, because the tools its earlier one started with changed. The earlier one is kept.",
+    said: { m: "taskRecordRenewedTools" },
+  });
   const unclaimed: (RenewalParts | undefined)[] = [
     { update: false, words: true },
     { tools: true },
