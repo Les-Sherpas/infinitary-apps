@@ -825,6 +825,7 @@ infinitary.slice                          CPUWeight=20
 - **Processor.**
   `infinitary.slice` runs at `CPUWeight=20` against the default 100 of its siblings, the app's own service and the desktop's session, Linux's counterpart of the Mac's below-the-UI clamp.
   A weight divides processor time only among siblings, so it sits on `infinitary.slice`, whose one child is the crew slice, which carries the same weight.
+  The weight acts only where the person's systemd is handed the `cpu` controller too; Ubuntu 22.04 hands it `memory` and `pids` alone, so there the memory ceiling holds and the weight does nothing.
 - **Memory ceiling.**
   The crew slice holds every task's programs together under one ceiling: the computer's memory, or a lower limit set above the person's systemd such as a container's, less a reserve for the app and the desktop.
   The reserve is the largest of 1.5 GiB, a fifth of memory, and the most anonymous memory the app's own group has held (`anon` in its `memory.stat`) with 1 GiB beside it, that last never past half of memory (`crewCeiling`).
