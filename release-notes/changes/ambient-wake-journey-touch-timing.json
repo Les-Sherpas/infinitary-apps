@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "ambient-wake-journey-touch-timing",
+      "reason": "Test-only: the Mac journey for a missed screen wake now has its stand-in person touch the computer once, after the app's first idle reading since the screens slept, so the touch is always seen within the journey's wait; the app is unchanged."
+    }
+  ]
+}
