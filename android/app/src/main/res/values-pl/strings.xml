@@ -5360,6 +5360,10 @@
     <string name="secretsApprovalNamedTwo">sekrety %1$s i %2$s</string>
     <string name="secretsApprovalNever">Zezwolenie nigdy nie zatwierdza osobnego działania, takiego jak wdrożenie czy wysłanie czegoś.</string>
     <string name="secretsApprovalNotKept">Na to uruchomienie zezwolono, ale zapisanej decyzji nie zachowano, ponieważ twoje decyzje zmieniły się w jego trakcie. Nic więcej się nie zmieniło.</string>
+    <string name="secretsApprovalNotKeptLate">Na to uruchomienie zezwolono, ale zapisanej decyzji nie zachowano, ponieważ uruchomienie zbyt długo się zaczynało.</string>
+    <string name="secretsApprovalNotKeptLocked">Na to uruchomienie zezwolono, ale zapisanej decyzji nie zachowano, ponieważ systemowy magazyn sekretów jest zablokowany.</string>
+    <string name="secretsApprovalNotKeptUnavailable">Na to uruchomienie zezwolono, ale zapisanej decyzji nie zachowano, ponieważ Sekrety nie mogły dotrzeć do swojego chronionego magazynu.</string>
+    <string name="secretsApprovalNotKeptUnconfirmed">Na to uruchomienie zezwolono, ale Sekrety nie mogły potwierdzić, czy zapisaną decyzję zachowano. Uruchom ponownie Infinitary, aby znów korzystać z Sekretów i sprawdzić, czy ją zachowano.</string>
     <string name="secretsApprovalOnce">To uruchomienie</string>
     <plurals name="secretsApprovalRead">
         <item quantity="one">Na twoim komputerze powtarza tylko ten dokładny odczyt, najwyżej %1$s raz. Możesz to zatrzymać w sekcji Ustawienia → Sekrety.</item>

@@ -5730,6 +5730,10 @@
     <string name="secretsApprovalNamedTwo">السرّين %1$s و%2$s</string>
     <string name="secretsApprovalNever">السماح لا يوافق أبدًا على إجراء منفصل، مثل النشر أو إرسال شيء.</string>
     <string name="secretsApprovalNotKept">سُمح بهذا التشغيل، لكن القرار المحفوظ لم يُحتفظ به لأن قراراتك تغيّرت أثناء التشغيل. لم يتغيّر شيء آخر.</string>
+    <string name="secretsApprovalNotKeptLate">سُمح بهذا التشغيل، لكن القرار المحفوظ لم يُحتفظ به لأن التشغيل استغرق وقتًا طويلًا قبل أن يبدأ.</string>
+    <string name="secretsApprovalNotKeptLocked">سُمح بهذا التشغيل، لكن القرار المحفوظ لم يُحتفظ به لأن مخزن الأسرار في النظام مقفل.</string>
+    <string name="secretsApprovalNotKeptUnavailable">سُمح بهذا التشغيل، لكن القرار المحفوظ لم يُحتفظ به لأن الأسرار لم تتمكن من الوصول إلى تخزينها المحمي.</string>
+    <string name="secretsApprovalNotKeptUnconfirmed">سُمح بهذا التشغيل، لكن الأسرار لم تتمكن من التأكد مما إذا كان القرار المحفوظ قد احتُفظ به. أعد تشغيل Infinitary لتستخدم الأسرار من جديد وترى هل احتُفظ به.</string>
     <string name="secretsApprovalOnce">هذا التشغيل</string>
     <plurals name="secretsApprovalRead">
         <item quantity="zero">على حاسوبك، يكرر هذه القراءة نفسها فقط، حتى %1$s مرة. يمكنك إيقافها في الإعدادات ← الأسرار.</item>

@@ -4247,6 +4247,10 @@
 "secretsApprovalNamedTwo" = "السرّين %1$@ و%2$@";
 "secretsApprovalNever" = "السماح لا يوافق أبدًا على إجراء منفصل، مثل النشر أو إرسال شيء.";
 "secretsApprovalNotKept" = "سُمح بهذا التشغيل، لكن القرار المحفوظ لم يُحتفظ به لأن قراراتك تغيّرت أثناء التشغيل. لم يتغيّر شيء آخر.";
+"secretsApprovalNotKeptLate" = "سُمح بهذا التشغيل، لكن القرار المحفوظ لم يُحتفظ به لأن التشغيل استغرق وقتًا طويلًا قبل أن يبدأ.";
+"secretsApprovalNotKeptLocked" = "سُمح بهذا التشغيل، لكن القرار المحفوظ لم يُحتفظ به لأن مخزن الأسرار في النظام مقفل.";
+"secretsApprovalNotKeptUnavailable" = "سُمح بهذا التشغيل، لكن القرار المحفوظ لم يُحتفظ به لأن الأسرار لم تتمكن من الوصول إلى تخزينها المحمي.";
+"secretsApprovalNotKeptUnconfirmed" = "سُمح بهذا التشغيل، لكن الأسرار لم تتمكن من التأكد مما إذا كان القرار المحفوظ قد احتُفظ به. أعد تشغيل Infinitary لتستخدم الأسرار من جديد وترى هل احتُفظ به.";
 "secretsApprovalOnce" = "هذا التشغيل";
 "secretsApprovalReason" = "سببه";
 "secretsApprovalReasonCrewmate" = "سبب فرد الطاقم";

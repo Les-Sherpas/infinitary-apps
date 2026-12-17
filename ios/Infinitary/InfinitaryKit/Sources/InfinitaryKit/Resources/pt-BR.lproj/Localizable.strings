@@ -4247,6 +4247,10 @@
 "secretsApprovalNamedTwo" = "os segredos %1$@ e %2$@";
 "secretsApprovalNever" = "Permitir nunca aprova uma ação separada, como implantar ou enviar algo.";
 "secretsApprovalNotKept" = "Esta execução foi permitida, mas a decisão salva não foi mantida porque suas decisões mudaram durante a execução. Nada mais mudou.";
+"secretsApprovalNotKeptLate" = "Esta execução foi permitida, mas a decisão salva não foi mantida porque a execução demorou demais para começar.";
+"secretsApprovalNotKeptLocked" = "Esta execução foi permitida, mas a decisão salva não foi mantida porque o armazenamento de segredos do sistema está bloqueado.";
+"secretsApprovalNotKeptUnavailable" = "Esta execução foi permitida, mas a decisão salva não foi mantida porque Segredos não conseguiu acessar seu armazenamento protegido.";
+"secretsApprovalNotKeptUnconfirmed" = "Esta execução foi permitida, mas Segredos não conseguiu confirmar se a decisão salva foi mantida. Reinicie o Infinitary para usar Segredos de novo e ver se ela foi mantida.";
 "secretsApprovalOnce" = "Esta execução";
 "secretsApprovalReason" = "O motivo";
 "secretsApprovalReasonCrewmate" = "Motivo do tripulante";

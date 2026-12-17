@@ -5360,6 +5360,10 @@
     <string name="secretsApprovalNamedTwo">секреты %1$s и %2$s</string>
     <string name="secretsApprovalNever">Разрешение никогда не одобряет отдельное действие, например развёртывание или отправку чего-либо.</string>
     <string name="secretsApprovalNotKept">Этот запуск разрешён, но решение не сохранено: ваши решения изменились, пока он выполнялся. Больше ничего не изменилось.</string>
+    <string name="secretsApprovalNotKeptLate">Этот запуск разрешён, но решение не сохранено: запуск слишком долго не начинался.</string>
+    <string name="secretsApprovalNotKeptLocked">Этот запуск разрешён, но решение не сохранено: системное хранилище секретов заблокировано.</string>
+    <string name="secretsApprovalNotKeptUnavailable">Этот запуск разрешён, но решение не сохранено: Секреты не смогли обратиться к своему защищённому хранилищу.</string>
+    <string name="secretsApprovalNotKeptUnconfirmed">Этот запуск разрешён, но Секреты не смогли подтвердить, сохранилось ли решение. Перезапустите Infinitary, чтобы снова пользоваться Секретами и увидеть, сохранилось ли оно.</string>
     <string name="secretsApprovalOnce">Этот запуск</string>
     <plurals name="secretsApprovalRead">
         <item quantity="one">На вашем компьютере повторяет только это чтение, до %1$s раза. Остановить его можно в разделе Настройки → Секреты.</item>

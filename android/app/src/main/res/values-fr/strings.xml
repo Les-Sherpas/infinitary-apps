@@ -5175,6 +5175,10 @@
     <string name="secretsApprovalNamedTwo">les secrets %1$s et %2$s</string>
     <string name="secretsApprovalNever">Autoriser n’approuve jamais une action distincte, comme déployer ou envoyer quelque chose.</string>
     <string name="secretsApprovalNotKept">Cette exécution a été autorisée, mais la décision enregistrée n’a pas été gardée, car vos décisions ont changé pendant qu’elle s’exécutait. Rien d’autre n’a changé.</string>
+    <string name="secretsApprovalNotKeptLate">Cette exécution a été autorisée, mais la décision enregistrée n’a pas été gardée, car l’exécution a mis trop de temps à démarrer.</string>
+    <string name="secretsApprovalNotKeptLocked">Cette exécution a été autorisée, mais la décision enregistrée n’a pas été gardée, car le coffre de secrets du système est verrouillé.</string>
+    <string name="secretsApprovalNotKeptUnavailable">Cette exécution a été autorisée, mais la décision enregistrée n’a pas été gardée, car Secrets n’a pas pu atteindre son stockage protégé.</string>
+    <string name="secretsApprovalNotKeptUnconfirmed">Cette exécution a été autorisée, mais Secrets n’a pas pu confirmer si la décision enregistrée a été gardée. Redémarrez Infinitary pour utiliser de nouveau Secrets et voir si elle l’a été.</string>
     <string name="secretsApprovalOnce">Cette exécution</string>
     <plurals name="secretsApprovalRead">
         <item quantity="one">Sur votre ordinateur, ne répète que cette lecture exacte, jusqu’à %1$s fois. Vous pouvez l’arrêter dans Réglages → Secrets.</item>

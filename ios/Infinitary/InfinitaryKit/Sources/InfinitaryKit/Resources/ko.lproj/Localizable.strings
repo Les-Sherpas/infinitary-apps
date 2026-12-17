@@ -4247,6 +4247,10 @@
 "secretsApprovalNamedTwo" = "비밀 정보 %1$@, %2$@";
 "secretsApprovalNever" = "허용해도 배포나 무언가를 보내는 것 같은 별도의 행동은 승인되지 않아요.";
 "secretsApprovalNotKept" = "이 실행은 허용됐지만, 실행 중에 결정이 바뀌어서 저장된 결정은 남기지 않았어요. 다른 것은 바뀌지 않았어요.";
+"secretsApprovalNotKeptLate" = "이 실행은 허용됐지만, 실행이 시작되기까지 너무 오래 걸려서 저장된 결정은 남기지 않았어요.";
+"secretsApprovalNotKeptLocked" = "이 실행은 허용됐지만, 시스템의 비밀 정보 저장소가 잠겨 있어서 저장된 결정은 남기지 않았어요.";
+"secretsApprovalNotKeptUnavailable" = "이 실행은 허용됐지만, 비밀 정보가 보호된 저장소에 접근하지 못해서 저장된 결정은 남기지 않았어요.";
+"secretsApprovalNotKeptUnconfirmed" = "이 실행은 허용됐지만, 비밀 정보가 저장된 결정이 남았는지 확인하지 못했어요. Infinitary를 다시 시작하면 비밀 정보를 다시 쓸 수 있고, 남았는지도 볼 수 있어요.";
 "secretsApprovalOnce" = "이번 실행";
 "secretsApprovalReason" = "이유";
 "secretsApprovalReasonCrewmate" = "선원의 이유";

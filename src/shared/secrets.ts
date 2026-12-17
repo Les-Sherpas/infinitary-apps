@@ -1157,6 +1157,23 @@ export function secretsListed(names: readonly string[]): string {
 }
 
 /**
+ * Why Always allow's decision was not saved after its run began: the
+ * decisions changed in between (`changed`), the system's store answered
+ * locked (`locked`) or could not be reached (`unavailable`), the confirmation
+ * ran out before the run started (`late`), or the write failed with its
+ * outcome unknown (`unconfirmed`).
+ */
+export type SecretDecisionNotKept = "changed" | "locked" | "unavailable" | "late" | "unconfirmed";
+
+const NOT_KEPT_WORDS: Record<SecretDecisionNotKept, () => string> = {
+  changed: () => m.secretsApprovalNotKept(),
+  locked: () => m.secretsApprovalNotKeptLocked(),
+  unavailable: () => m.secretsApprovalNotKeptUnavailable(),
+  late: () => m.secretsApprovalNotKeptLate(),
+  unconfirmed: () => m.secretsApprovalNotKeptUnconfirmed(),
+};
+
+/**
  * The approval card's own words (INF-1690's plan, piece 2): its title names the
  * secrets and who asks, its body says who asks, what runs and why, and its
  * answers include the two decisions a person can save.
@@ -1270,9 +1287,13 @@ export const SECRET_APPROVAL_CARD_WORDS = {
   get allowed() {
     return m.secretsApprovalAllowed();
   },
-  get notKept() {
-    return m.secretsApprovalNotKept();
-  },
+  /**
+   * Said once Always allow's run has begun and its decision was not saved
+   * (docs/secrets.md, "Saved decisions"). Only `changed` blames the
+   * person's decisions; after `unconfirmed` Secrets stays unavailable until
+   * Infinitary restarts, and the restart settles whether the save took.
+   */
+  notKept: (why: SecretDecisionNotKept) => NOT_KEPT_WORDS[why](),
   /** Said in a use card's thread when a click cannot go ahead. */
   get gone() {
     return m.secretsApprovalGone();

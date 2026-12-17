@@ -120075,6 +120075,138 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `This run was allowed, but the saved decision was not kept because your decisions changed while it ran. Nothing else changed.`;
   }
+  function secretsApprovalNotKeptLate() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `سُمح بهذا التشغيل، لكن القرار المحفوظ لم يُحتفظ به لأن التشغيل استغرق وقتًا طويلًا قبل أن يبدأ.`;
+      case "de":
+        return `Dieser Lauf wurde erlaubt, aber die gespeicherte Entscheidung wurde nicht behalten, weil der Lauf zu lange zum Starten gebraucht hat.`;
+      case "es":
+        return `Esta ejecución se permitió, pero la decisión guardada no se conservó porque la ejecución tardó demasiado en empezar.`;
+      case "fr":
+        return `Cette exécution a été autorisée, mais la décision enregistrée n’a pas été gardée, car l’exécution a mis trop de temps à démarrer.`;
+      case "ja":
+        return `この実行は許可されましたが、実行の開始に時間がかかりすぎたため、保存された判断は残しませんでした。`;
+      case "ko":
+        return `이 실행은 허용됐지만, 실행이 시작되기까지 너무 오래 걸려서 저장된 결정은 남기지 않았어요.`;
+      case "pl":
+        return `Na to uruchomienie zezwolono, ale zapisanej decyzji nie zachowano, ponieważ uruchomienie zbyt długo się zaczynało.`;
+      case "pt-BR":
+        return `Esta execução foi permitida, mas a decisão salva não foi mantida porque a execução demorou demais para começar.`;
+      case "ru":
+        return `Этот запуск разрешён, но решение не сохранено: запуск слишком долго не начинался.`;
+      case "vi":
+        return `Lần chạy này đã được cho phép, nhưng quyết định đã lưu không được giữ lại vì lần chạy mất quá lâu mới bắt đầu.`;
+      case "zh-Hans":
+        return `这次运行已允许，但由于运行过了太久才开始，已保存的决定没有保留。`;
+      case "zh-Hant":
+        return `這次執行已允許，但因為執行過了太久才開始，已儲存的決定沒有保留。`;
+      case "en-XA":
+        return `[Ţĥîš ŕûñ ŵáš áļļöŵéð, ƀûţ ţĥé šáṽéð ðéçîšîöñ ŵáš ñöţ ķéþţ ƀéçáûšé ţĥé ŕûñ ţööķ ţöö ļöñĝ ţö šţáŕţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This run was allowed, but the saved decision was not kept because the run took too long to start.‬`;
+    }
+    return `This run was allowed, but the saved decision was not kept because the run took too long to start.`;
+  }
+  function secretsApprovalNotKeptLocked() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `سُمح بهذا التشغيل، لكن القرار المحفوظ لم يُحتفظ به لأن مخزن الأسرار في النظام مقفل.`;
+      case "de":
+        return `Dieser Lauf wurde erlaubt, aber die gespeicherte Entscheidung wurde nicht behalten, weil der Geheimnisspeicher des Systems gesperrt ist.`;
+      case "es":
+        return `Esta ejecución se permitió, pero la decisión guardada no se conservó porque el almacén de secretos del sistema está bloqueado.`;
+      case "fr":
+        return `Cette exécution a été autorisée, mais la décision enregistrée n’a pas été gardée, car le coffre de secrets du système est verrouillé.`;
+      case "ja":
+        return `この実行は許可されましたが、システムのシークレット保管庫がロックされているため、保存された判断は残しませんでした。`;
+      case "ko":
+        return `이 실행은 허용됐지만, 시스템의 비밀 정보 저장소가 잠겨 있어서 저장된 결정은 남기지 않았어요.`;
+      case "pl":
+        return `Na to uruchomienie zezwolono, ale zapisanej decyzji nie zachowano, ponieważ systemowy magazyn sekretów jest zablokowany.`;
+      case "pt-BR":
+        return `Esta execução foi permitida, mas a decisão salva não foi mantida porque o armazenamento de segredos do sistema está bloqueado.`;
+      case "ru":
+        return `Этот запуск разрешён, но решение не сохранено: системное хранилище секретов заблокировано.`;
+      case "vi":
+        return `Lần chạy này đã được cho phép, nhưng quyết định đã lưu không được giữ lại vì kho bí mật của hệ thống đang bị khóa.`;
+      case "zh-Hans":
+        return `这次运行已允许，但由于系统的机密存储已锁定，已保存的决定没有保留。`;
+      case "zh-Hant":
+        return `這次執行已允許，但因為系統的機密儲存區已鎖定，已儲存的決定沒有保留。`;
+      case "en-XA":
+        return `[Ţĥîš ŕûñ ŵáš áļļöŵéð, ƀûţ ţĥé šáṽéð ðéçîšîöñ ŵáš ñöţ ķéþţ ƀéçáûšé ţĥé šýšţéɱ’š šéçŕéţ šţöŕé îš ļöçķéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This run was allowed, but the saved decision was not kept because the system’s secret store is locked.‬`;
+    }
+    return `This run was allowed, but the saved decision was not kept because the system’s secret store is locked.`;
+  }
+  function secretsApprovalNotKeptUnavailable() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `سُمح بهذا التشغيل، لكن القرار المحفوظ لم يُحتفظ به لأن الأسرار لم تتمكن من الوصول إلى تخزينها المحمي.`;
+      case "de":
+        return `Dieser Lauf wurde erlaubt, aber die gespeicherte Entscheidung wurde nicht behalten, weil Geheimnisse seinen geschützten Speicher nicht erreichen konnte.`;
+      case "es":
+        return `Esta ejecución se permitió, pero la decisión guardada no se conservó porque Secretos no pudo acceder a su almacenamiento protegido.`;
+      case "fr":
+        return `Cette exécution a été autorisée, mais la décision enregistrée n’a pas été gardée, car Secrets n’a pas pu atteindre son stockage protégé.`;
+      case "ja":
+        return `この実行は許可されましたが、シークレットが保護されたストレージにアクセスできなかったため、保存された判断は残しませんでした。`;
+      case "ko":
+        return `이 실행은 허용됐지만, 비밀 정보가 보호된 저장소에 접근하지 못해서 저장된 결정은 남기지 않았어요.`;
+      case "pl":
+        return `Na to uruchomienie zezwolono, ale zapisanej decyzji nie zachowano, ponieważ Sekrety nie mogły dotrzeć do swojego chronionego magazynu.`;
+      case "pt-BR":
+        return `Esta execução foi permitida, mas a decisão salva não foi mantida porque Segredos não conseguiu acessar seu armazenamento protegido.`;
+      case "ru":
+        return `Этот запуск разрешён, но решение не сохранено: Секреты не смогли обратиться к своему защищённому хранилищу.`;
+      case "vi":
+        return `Lần chạy này đã được cho phép, nhưng quyết định đã lưu không được giữ lại vì mục Bí mật không truy cập được kho lưu trữ được bảo vệ của nó.`;
+      case "zh-Hans":
+        return `这次运行已允许，但由于机密无法访问其受保护的存储，已保存的决定没有保留。`;
+      case "zh-Hant":
+        return `這次執行已允許，但因為機密無法存取其受保護的儲存空間，已儲存的決定沒有保留。`;
+      case "en-XA":
+        return `[Ţĥîš ŕûñ ŵáš áļļöŵéð, ƀûţ ţĥé šáṽéð ðéçîšîöñ ŵáš ñöţ ķéþţ ƀéçáûšé Šéçŕéţš çöûļð ñöţ ŕéáçĥ îţš þŕöţéçţéð šţöŕáĝé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This run was allowed, but the saved decision was not kept because Secrets could not reach its protected storage.‬`;
+    }
+    return `This run was allowed, but the saved decision was not kept because Secrets could not reach its protected storage.`;
+  }
+  function secretsApprovalNotKeptUnconfirmed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `سُمح بهذا التشغيل، لكن الأسرار لم تتمكن من التأكد مما إذا كان القرار المحفوظ قد احتُفظ به. أعد تشغيل Infinitary لتستخدم الأسرار من جديد وترى هل احتُفظ به.`;
+      case "de":
+        return `Dieser Lauf wurde erlaubt, aber Geheimnisse konnte nicht bestätigen, ob die gespeicherte Entscheidung behalten wurde. Starte Infinitary neu, um Geheimnisse wieder zu nutzen und zu sehen, ob sie behalten wurde.`;
+      case "es":
+        return `Esta ejecución se permitió, pero Secretos no pudo confirmar si la decisión guardada se conservó. Reinicia Infinitary para volver a usar Secretos y ver si se conservó.`;
+      case "fr":
+        return `Cette exécution a été autorisée, mais Secrets n’a pas pu confirmer si la décision enregistrée a été gardée. Redémarrez Infinitary pour utiliser de nouveau Secrets et voir si elle l’a été.`;
+      case "ja":
+        return `この実行は許可されましたが、保存された判断が残ったかどうかをシークレットで確認できませんでした。Infinitary を再起動すると、シークレットをもう一度使えるようになり、残ったかどうかも確認できます。`;
+      case "ko":
+        return `이 실행은 허용됐지만, 비밀 정보가 저장된 결정이 남았는지 확인하지 못했어요. Infinitary를 다시 시작하면 비밀 정보를 다시 쓸 수 있고, 남았는지도 볼 수 있어요.`;
+      case "pl":
+        return `Na to uruchomienie zezwolono, ale Sekrety nie mogły potwierdzić, czy zapisaną decyzję zachowano. Uruchom ponownie Infinitary, aby znów korzystać z Sekretów i sprawdzić, czy ją zachowano.`;
+      case "pt-BR":
+        return `Esta execução foi permitida, mas Segredos não conseguiu confirmar se a decisão salva foi mantida. Reinicie o Infinitary para usar Segredos de novo e ver se ela foi mantida.`;
+      case "ru":
+        return `Этот запуск разрешён, но Секреты не смогли подтвердить, сохранилось ли решение. Перезапустите Infinitary, чтобы снова пользоваться Секретами и увидеть, сохранилось ли оно.`;
+      case "vi":
+        return `Lần chạy này đã được cho phép, nhưng mục Bí mật không xác nhận được quyết định đã lưu có được giữ lại hay không. Hãy khởi động lại Infinitary để dùng lại mục Bí mật và xem quyết định đó có được giữ lại không.`;
+      case "zh-Hans":
+        return `这次运行已允许，但机密无法确认已保存的决定是否保留。重启 Infinitary 即可再次使用机密，并查看它是否保留。`;
+      case "zh-Hant":
+        return `這次執行已允許，但機密無法確認已儲存的決定是否保留。重新啟動 Infinitary 即可再次使用機密，並查看它是否保留。`;
+      case "en-XA":
+        return `[Ţĥîš ŕûñ ŵáš áļļöŵéð, ƀûţ Šéçŕéţš çöûļð ñöţ çöñƒîŕɱ ŵĥéţĥéŕ ţĥé šáṽéð ðéçîšîöñ ŵáš ķéþţ. Ŕéšţáŕţ Îñƒîñîţáŕý ţö ûšé Šéçŕéţš áĝáîñ áñð šéé ŵĥéţĥéŕ îţ ŵáš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This run was allowed, but Secrets could not confirm whether the saved decision was kept. Restart Infinitary to use Secrets again and see whether it was.‬`;
+    }
+    return `This run was allowed, but Secrets could not confirm whether the saved decision was kept. Restart Infinitary to use Secrets again and see whether it was.`;
+  }
   function secretsApprovalOnce() {
     switch (currentLanguage()) {
       case "ar":
@@ -241307,6 +241439,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     secretsApprovalNamedTwo,
     secretsApprovalNever,
     secretsApprovalNotKept,
+    secretsApprovalNotKeptLate,
+    secretsApprovalNotKeptLocked,
+    secretsApprovalNotKeptUnavailable,
+    secretsApprovalNotKeptUnconfirmed,
     secretsApprovalOnce,
     secretsApprovalRead,
     secretsApprovalReason,
@@ -247748,6 +247884,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "secretsApprovalNamedTwo": ["first", "second"],
     "secretsApprovalNever": [],
     "secretsApprovalNotKept": [],
+    "secretsApprovalNotKeptLate": [],
+    "secretsApprovalNotKeptLocked": [],
+    "secretsApprovalNotKeptUnavailable": [],
+    "secretsApprovalNotKeptUnconfirmed": [],
     "secretsApprovalOnce": [],
     "secretsApprovalRead": ["uses"],
     "secretsApprovalReason": [],

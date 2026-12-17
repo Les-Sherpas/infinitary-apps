@@ -1,0 +1,18 @@
+{
+  "entries": [
+    {
+      "id": "always-allow-says-why-not-kept",
+      "kind": "fix",
+      "area": "settings",
+      "title": "Secrets says why Always allow kept no decision",
+      "body": "When Always allow let a run go ahead but could not save its decision, Settings → Secrets said your decisions had changed, or that no access was granted though the run already had the secret. It now says the run was allowed and why nothing was saved: the system's secret store was locked or out of reach, or Secrets could not confirm the save and needs Infinitary restarted.",
+      "picture": {
+        "dark": "always-allow-says-why-not-kept-dark.png",
+        "light": "always-allow-says-why-not-kept-light.png",
+        "alt": "Settings, Secrets with storage locked, saying the run was allowed but its saved decision was not kept because the system's secret store is locked"
+      },
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

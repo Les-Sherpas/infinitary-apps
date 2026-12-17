@@ -4247,6 +4247,10 @@
 "secretsApprovalNamedTwo" = "機密 %1$@ 和 %2$@";
 "secretsApprovalNever" = "允許從不核准另外的動作，例如部署或傳送內容。";
 "secretsApprovalNotKept" = "這次執行已允許，但因為你的決定在執行期間有變，已儲存的決定沒有保留。其他都沒有變。";
+"secretsApprovalNotKeptLate" = "這次執行已允許，但因為執行過了太久才開始，已儲存的決定沒有保留。";
+"secretsApprovalNotKeptLocked" = "這次執行已允許，但因為系統的機密儲存區已鎖定，已儲存的決定沒有保留。";
+"secretsApprovalNotKeptUnavailable" = "這次執行已允許，但因為機密無法存取其受保護的儲存空間，已儲存的決定沒有保留。";
+"secretsApprovalNotKeptUnconfirmed" = "這次執行已允許，但機密無法確認已儲存的決定是否保留。重新啟動 Infinitary 即可再次使用機密，並查看它是否保留。";
 "secretsApprovalOnce" = "本次執行";
 "secretsApprovalReason" = "理由";
 "secretsApprovalReasonCrewmate" = "船員的理由";

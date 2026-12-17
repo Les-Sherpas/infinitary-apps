@@ -5175,6 +5175,10 @@
     <string name="secretsApprovalNamedTwo">os segredos %1$s e %2$s</string>
     <string name="secretsApprovalNever">Permitir nunca aprova uma ação separada, como implantar ou enviar algo.</string>
     <string name="secretsApprovalNotKept">Esta execução foi permitida, mas a decisão salva não foi mantida porque suas decisões mudaram durante a execução. Nada mais mudou.</string>
+    <string name="secretsApprovalNotKeptLate">Esta execução foi permitida, mas a decisão salva não foi mantida porque a execução demorou demais para começar.</string>
+    <string name="secretsApprovalNotKeptLocked">Esta execução foi permitida, mas a decisão salva não foi mantida porque o armazenamento de segredos do sistema está bloqueado.</string>
+    <string name="secretsApprovalNotKeptUnavailable">Esta execução foi permitida, mas a decisão salva não foi mantida porque Segredos não conseguiu acessar seu armazenamento protegido.</string>
+    <string name="secretsApprovalNotKeptUnconfirmed">Esta execução foi permitida, mas Segredos não conseguiu confirmar se a decisão salva foi mantida. Reinicie o Infinitary para usar Segredos de novo e ver se ela foi mantida.</string>
     <string name="secretsApprovalOnce">Esta execução</string>
     <plurals name="secretsApprovalRead">
         <item quantity="one">No seu computador, repete só esta leitura exata, até %1$s vez. Você pode pará-la em Ajustes → Segredos.</item>

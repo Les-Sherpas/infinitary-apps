@@ -4990,6 +4990,10 @@
     <string name="secretsApprovalNamedTwo">Die Geheimnisse %1$s und %2$s</string>
     <string name="secretsApprovalNever">Erlauben bestätigt nie eine eigene Handlung, etwa ein Deployment oder das Senden von etwas.</string>
     <string name="secretsApprovalNotKept">Dieser Lauf wurde erlaubt, aber die gespeicherte Entscheidung wurde nicht behalten, weil sich deine Entscheidungen während des Laufs geändert haben. Sonst hat sich nichts geändert.</string>
+    <string name="secretsApprovalNotKeptLate">Dieser Lauf wurde erlaubt, aber die gespeicherte Entscheidung wurde nicht behalten, weil der Lauf zu lange zum Starten gebraucht hat.</string>
+    <string name="secretsApprovalNotKeptLocked">Dieser Lauf wurde erlaubt, aber die gespeicherte Entscheidung wurde nicht behalten, weil der Geheimnisspeicher des Systems gesperrt ist.</string>
+    <string name="secretsApprovalNotKeptUnavailable">Dieser Lauf wurde erlaubt, aber die gespeicherte Entscheidung wurde nicht behalten, weil Geheimnisse seinen geschützten Speicher nicht erreichen konnte.</string>
+    <string name="secretsApprovalNotKeptUnconfirmed">Dieser Lauf wurde erlaubt, aber Geheimnisse konnte nicht bestätigen, ob die gespeicherte Entscheidung behalten wurde. Starte Infinitary neu, um Geheimnisse wieder zu nutzen und zu sehen, ob sie behalten wurde.</string>
     <string name="secretsApprovalOnce">Dieser Lauf</string>
     <plurals name="secretsApprovalRead">
         <item quantity="one">Wiederholt auf deinem Computer nur genau dieses Lesen, bis zu %1$s-mal. Du kannst es in Einstellungen → Geheimnisse beenden.</item>

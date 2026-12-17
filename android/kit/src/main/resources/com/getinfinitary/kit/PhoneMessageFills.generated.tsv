@@ -4431,6 +4431,10 @@ secretsApprovalNamedOne	name
 secretsApprovalNamedTwo	first,second	
 secretsApprovalNever		
 secretsApprovalNotKept		
+secretsApprovalNotKeptLate		
+secretsApprovalNotKeptLocked		
+secretsApprovalNotKeptUnavailable		
+secretsApprovalNotKeptUnconfirmed		
 secretsApprovalOnce		
 secretsApprovalRead	uses	uses
 secretsApprovalReason		

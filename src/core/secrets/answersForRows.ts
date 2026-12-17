@@ -6,7 +6,7 @@ import {
   type SecretUseAnswer,
   secretRowReading,
 } from "@shared/secrets";
-import { withoutKept } from "./answersForUse";
+import { saveDecision, withoutKept } from "./answersForUse";
 import {
   runWords,
   type SecretAllowsWhere,
@@ -163,15 +163,14 @@ export function answersForRows(context: {
         await owner.requests.approve(request, proofs.uses[i], "launched");
       for (const request of picked.unticked)
         if (owner.requests.status(request)?.state === "waiting") await owner.requests.deny(request);
-      if (proposal && proofs.authority) {
-        const started = ticked.every(
-          ({ request }) => owner.requests.status(request)?.state !== "waiting",
-        );
-        const saved = started
-          ? await owner.protected.saveAuthority(proposal.authority, proofs.authority)
-          : undefined;
-        context.say(saved === "stored" ? words.allowed : words.notKept);
-      }
+      // A ticked row still waiting saves nothing, since the decision would end
+      // it (above); the card comes back with that row.
+      if (
+        proposal &&
+        proofs.authority &&
+        ticked.every(({ request }) => owner.requests.status(request)?.state !== "waiting")
+      )
+        context.say(await saveDecision(owner.protected, proposal.authority, proofs.authority));
       await stillWaiting();
     };
   const deny = async () => {

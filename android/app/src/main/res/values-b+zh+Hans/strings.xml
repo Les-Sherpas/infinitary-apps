@@ -4805,6 +4805,10 @@
     <string name="secretsApprovalNamedTwo">机密 %1$s 和 %2$s</string>
     <string name="secretsApprovalNever">允许从不批准另外的操作，例如部署或发送内容。</string>
     <string name="secretsApprovalNotKept">这次运行已允许，但由于你的决定在运行期间有变，已保存的决定没有保留。其他都没有变。</string>
+    <string name="secretsApprovalNotKeptLate">这次运行已允许，但由于运行过了太久才开始，已保存的决定没有保留。</string>
+    <string name="secretsApprovalNotKeptLocked">这次运行已允许，但由于系统的机密存储已锁定，已保存的决定没有保留。</string>
+    <string name="secretsApprovalNotKeptUnavailable">这次运行已允许，但由于机密无法访问其受保护的存储，已保存的决定没有保留。</string>
+    <string name="secretsApprovalNotKeptUnconfirmed">这次运行已允许，但机密无法确认已保存的决定是否保留。重启 Infinitary 即可再次使用机密，并查看它是否保留。</string>
     <string name="secretsApprovalOnce">本次运行</string>
     <plurals name="secretsApprovalRead">
         <item quantity="other">在你的电脑上，只重复这一次完全相同的读取，最多 %1$s 次。你可以在设置 → 机密中停止。</item>

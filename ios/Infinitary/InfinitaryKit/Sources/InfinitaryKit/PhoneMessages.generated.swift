@@ -4437,6 +4437,10 @@ public enum PhoneMessages {
     public static func `secretsApprovalNamedTwo`(`first`: String, `second`: String) -> String { PhoneWords.format("secretsApprovalNamedTwo", [`first`, `second`]) }
     public static func `secretsApprovalNever`() -> String { PhoneWords.format("secretsApprovalNever", []) }
     public static func `secretsApprovalNotKept`() -> String { PhoneWords.format("secretsApprovalNotKept", []) }
+    public static func `secretsApprovalNotKeptLate`() -> String { PhoneWords.format("secretsApprovalNotKeptLate", []) }
+    public static func `secretsApprovalNotKeptLocked`() -> String { PhoneWords.format("secretsApprovalNotKeptLocked", []) }
+    public static func `secretsApprovalNotKeptUnavailable`() -> String { PhoneWords.format("secretsApprovalNotKeptUnavailable", []) }
+    public static func `secretsApprovalNotKeptUnconfirmed`() -> String { PhoneWords.format("secretsApprovalNotKeptUnconfirmed", []) }
     public static func `secretsApprovalOnce`() -> String { PhoneWords.format("secretsApprovalOnce", []) }
     public static func `secretsApprovalRead`(`uses`: Int) -> String { PhoneWords.format("secretsApprovalRead", [`uses`]) }
     public static func `secretsApprovalReason`() -> String { PhoneWords.format("secretsApprovalReason", []) }
@@ -12208,6 +12212,10 @@ extension PhoneWords {
         "secretsApprovalNamedTwo": ["first", "second"],
         "secretsApprovalNever": [],
         "secretsApprovalNotKept": [],
+        "secretsApprovalNotKeptLate": [],
+        "secretsApprovalNotKeptLocked": [],
+        "secretsApprovalNotKeptUnavailable": [],
+        "secretsApprovalNotKeptUnconfirmed": [],
         "secretsApprovalOnce": [],
         "secretsApprovalRead": ["uses"],
         "secretsApprovalReason": [],

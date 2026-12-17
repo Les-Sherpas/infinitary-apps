@@ -1,12 +1,17 @@
 import { randomUUID } from "node:crypto";
-import { SECRET_APPROVAL_CARD_WORDS, SECRETS_WORDS, type SecretUseAnswer } from "@shared/secrets";
+import {
+  SECRET_APPROVAL_CARD_WORDS,
+  SECRETS_WORDS,
+  type SecretDecisionNotKept,
+  type SecretUseAnswer,
+} from "@shared/secrets";
 import {
   runWords,
   type SecretAllowsWhere,
   type SecretAsk,
   secretStillWaiting,
 } from "./approvalCard";
-import type { Rule } from "./authority";
+import type { Authority, Rule } from "./authority";
 import type { ProtectedSecrets } from "./protected";
 import { SECRET_REQUEST_LIFETIME_MS, type SecretRequests } from "./requests";
 
@@ -112,8 +117,7 @@ export function answersForUse(context: {
       await stillWaiting();
       return;
     }
-    const saved = await owner.protected.saveAuthority(proposal.authority, proofs.authority);
-    context.say(saved === "stored" ? words.allowed : words.notKept);
+    context.say(await saveDecision(owner.protected, proposal.authority, proofs.authority));
   };
   const deny = async () => {
     await owner.requests.deny(request);
@@ -139,6 +143,33 @@ export function answersForUse(context: {
       ? allow(SECRETS_WORDS.task, () => confirm("task"), "allow-task")
       : []),
   ];
+}
+
+const NOT_KEPT: Record<
+  Exclude<Awaited<ReturnType<ProtectedSecrets["saveAuthority"]>>, "stored">,
+  SecretDecisionNotKept
+> = { invalid: "changed", locked: "locked", unavailable: "unavailable", refused: "late" };
+
+/**
+ * Saves Always allow's decision once its run has begun, and says how that went
+ * (docs/secrets.md, "Saved decisions"). The run already has its secrets, so
+ * no answer here may say that no access was granted. A write that throws has
+ * an unknown outcome: the owner has retired itself so the next start
+ * reconciles it, and this answers `unconfirmed` instead of letting the
+ * rejection reach the click's catch-all, which would say storage never opened.
+ */
+export async function saveDecision(
+  secrets: Pick<ProtectedSecrets, "saveAuthority">,
+  authority: Authority,
+  proof: unknown,
+): Promise<string> {
+  const words = SECRET_APPROVAL_CARD_WORDS;
+  try {
+    const saved = await secrets.saveAuthority(authority, proof);
+    return saved === "stored" ? words.allowed : words.notKept(NOT_KEPT[saved]);
+  } catch {
+    return words.notKept("unconfirmed");
+  }
 }
 
 /**

@@ -4247,6 +4247,10 @@
 "secretsApprovalNamedTwo" = "les secrets %1$@ et %2$@";
 "secretsApprovalNever" = "Autoriser n’approuve jamais une action distincte, comme déployer ou envoyer quelque chose.";
 "secretsApprovalNotKept" = "Cette exécution a été autorisée, mais la décision enregistrée n’a pas été gardée, car vos décisions ont changé pendant qu’elle s’exécutait. Rien d’autre n’a changé.";
+"secretsApprovalNotKeptLate" = "Cette exécution a été autorisée, mais la décision enregistrée n’a pas été gardée, car l’exécution a mis trop de temps à démarrer.";
+"secretsApprovalNotKeptLocked" = "Cette exécution a été autorisée, mais la décision enregistrée n’a pas été gardée, car le coffre de secrets du système est verrouillé.";
+"secretsApprovalNotKeptUnavailable" = "Cette exécution a été autorisée, mais la décision enregistrée n’a pas été gardée, car Secrets n’a pas pu atteindre son stockage protégé.";
+"secretsApprovalNotKeptUnconfirmed" = "Cette exécution a été autorisée, mais Secrets n’a pas pu confirmer si la décision enregistrée a été gardée. Redémarrez Infinitary pour utiliser de nouveau Secrets et voir si elle l’a été.";
 "secretsApprovalOnce" = "Cette exécution";
 "secretsApprovalReason" = "Sa raison";
 "secretsApprovalReasonCrewmate" = "Raison de l’équipier";

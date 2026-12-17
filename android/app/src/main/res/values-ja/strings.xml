@@ -4805,6 +4805,10 @@
     <string name="secretsApprovalNamedTwo">シークレット %1$s と %2$s</string>
     <string name="secretsApprovalNever">許可しても、デプロイや送信などの別の操作が承認されることはありません。</string>
     <string name="secretsApprovalNotKept">この実行は許可されましたが、実行中に判断が変わったため、保存された判断は残しませんでした。ほかは何も変わっていません。</string>
+    <string name="secretsApprovalNotKeptLate">この実行は許可されましたが、実行の開始に時間がかかりすぎたため、保存された判断は残しませんでした。</string>
+    <string name="secretsApprovalNotKeptLocked">この実行は許可されましたが、システムのシークレット保管庫がロックされているため、保存された判断は残しませんでした。</string>
+    <string name="secretsApprovalNotKeptUnavailable">この実行は許可されましたが、シークレットが保護されたストレージにアクセスできなかったため、保存された判断は残しませんでした。</string>
+    <string name="secretsApprovalNotKeptUnconfirmed">この実行は許可されましたが、保存された判断が残ったかどうかをシークレットで確認できませんでした。Infinitary を再起動すると、シークレットをもう一度使えるようになり、残ったかどうかも確認できます。</string>
     <string name="secretsApprovalOnce">今回の実行</string>
     <plurals name="secretsApprovalRead">
         <item quantity="other">このコンピューターで、この読み取りだけを最大 %1$s 回まで繰り返します。設定 → シークレットで止められます。</item>

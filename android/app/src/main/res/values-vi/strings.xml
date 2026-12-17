@@ -4805,6 +4805,10 @@
     <string name="secretsApprovalNamedTwo">hai bí mật %1$s và %2$s</string>
     <string name="secretsApprovalNever">Việc cho phép không bao giờ duyệt một hành động riêng biệt, như triển khai hay gửi dữ liệu.</string>
     <string name="secretsApprovalNotKept">Lần chạy này đã được cho phép, nhưng quyết định đã lưu không được giữ lại vì các quyết định của bạn đã thay đổi trong lúc chạy. Không có gì khác thay đổi.</string>
+    <string name="secretsApprovalNotKeptLate">Lần chạy này đã được cho phép, nhưng quyết định đã lưu không được giữ lại vì lần chạy mất quá lâu mới bắt đầu.</string>
+    <string name="secretsApprovalNotKeptLocked">Lần chạy này đã được cho phép, nhưng quyết định đã lưu không được giữ lại vì kho bí mật của hệ thống đang bị khóa.</string>
+    <string name="secretsApprovalNotKeptUnavailable">Lần chạy này đã được cho phép, nhưng quyết định đã lưu không được giữ lại vì mục Bí mật không truy cập được kho lưu trữ được bảo vệ của nó.</string>
+    <string name="secretsApprovalNotKeptUnconfirmed">Lần chạy này đã được cho phép, nhưng mục Bí mật không xác nhận được quyết định đã lưu có được giữ lại hay không. Hãy khởi động lại Infinitary để dùng lại mục Bí mật và xem quyết định đó có được giữ lại không.</string>
     <string name="secretsApprovalOnce">Lần chạy này</string>
     <plurals name="secretsApprovalRead">
         <item quantity="other">Trên máy tính của bạn, chỉ lặp lại đúng lần đọc này, tối đa %1$s lần. Bạn có thể dừng trong Cài đặt → Bí mật.</item>

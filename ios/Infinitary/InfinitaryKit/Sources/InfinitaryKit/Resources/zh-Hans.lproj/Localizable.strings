@@ -4247,6 +4247,10 @@
 "secretsApprovalNamedTwo" = "机密 %1$@ 和 %2$@";
 "secretsApprovalNever" = "允许从不批准另外的操作，例如部署或发送内容。";
 "secretsApprovalNotKept" = "这次运行已允许，但由于你的决定在运行期间有变，已保存的决定没有保留。其他都没有变。";
+"secretsApprovalNotKeptLate" = "这次运行已允许，但由于运行过了太久才开始，已保存的决定没有保留。";
+"secretsApprovalNotKeptLocked" = "这次运行已允许，但由于系统的机密存储已锁定，已保存的决定没有保留。";
+"secretsApprovalNotKeptUnavailable" = "这次运行已允许，但由于机密无法访问其受保护的存储，已保存的决定没有保留。";
+"secretsApprovalNotKeptUnconfirmed" = "这次运行已允许，但机密无法确认已保存的决定是否保留。重启 Infinitary 即可再次使用机密，并查看它是否保留。";
 "secretsApprovalOnce" = "本次运行";
 "secretsApprovalReason" = "理由";
 "secretsApprovalReasonCrewmate" = "船员的理由";
