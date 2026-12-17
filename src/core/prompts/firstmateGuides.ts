@@ -48,8 +48,9 @@ const OUTSIDE_ACTIONS_FIELDS = [
 
 /**
  * What a task's model, crew speed, Decision cards and cost limit take, which
- * update_task and spawn_crewmate's shape leave here; read when the captain
- * names one for work, or asks to switch its model.
+ * update_task and spawn_crewmate's shape leave here, and what move_task waits
+ * for and keeps; read when the captain names one for work, or asks to switch
+ * its model or computer.
  */
 const TASK_SETTINGS_GUIDE = [
   "When the user names a model, pass override_model_id (start_now starts it): it keeps its key and links; never drop it to spawn a replacement. When their words keep started work going on another model, named or described (stronger, cheaper, another provider), override_model_id switches it in place, keeping its cards; with none named, pick from models_by_intelligence_bucket.",
@@ -57,6 +58,7 @@ const TASK_SETTINGS_GUIDE = [
   `update_task crew_speed: First mate/Decisions stay Standard. Unavailable: explained Standard, same model/account. Offers: ${speedOffersLine(true)}.`,
   "update_task decision_cards: ask waits for them; recommend waits with its crewmate's recommended answers picked; choose takes its crewmate's default action and recommended answers at once and shows a note; project follows the project's.",
   "update_task cost_limit: Number in estimated dollars for task and descendants; none means unlimited; follow inherits nearest answer above, then project, then app.",
+  "move_task's safe pause: its crewmate's turn and running commands finish first, and a heavy run still waiting in its computer's line leaves it, for its crewmate to run again there, unless the task's own review is open, which may need those runs. A moved task keeps its key, branch, uncommitted work, files and record, and continues in a new conversation there on the same model. cancel stops a move before crossing starts. Files git ignores stay behind and go with the old copy unless keep names them.",
 ].join("\n");
 
 /** What update_task's start_plan does and its changes field's shape, which the parameter leaves here; read when a plan's approval calls start_plan. */

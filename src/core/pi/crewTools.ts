@@ -1081,12 +1081,8 @@ export function createCrewTools(delegate: CrewDelegate) {
     name: "move_task",
     label: "Move task",
     description:
-      "Moves started work to another work computer or this computer at a safe pause: " +
-      "its crewmate's turn and running commands finish first, and a heavy run still waiting in its " +
-      "computer's line leaves it, for its crewmate to run again there, unless the task's own review is open, which may need those runs. It keeps " +
-      "its key, branch, uncommitted work, files and record, and continues in a new conversation " +
-      "there on the same model. Only on the captain's ask, never to balance load. cancel stops a " +
-      "move before crossing starts. Files git ignores stay behind and go with the old copy unless keep names them. " +
+      "Moves started work to another work computer or this computer at a safe pause; what it waits for and keeps: the task-settings guide. " +
+      "Only on the captain's ask, never to balance load. " +
       "Off a computer out of reach it refuses, saying what stays behind; leave_behind, only once " +
       "the captain heard that and said yes, continues from the commit this computer holds.",
     parameters: Type.Object({
