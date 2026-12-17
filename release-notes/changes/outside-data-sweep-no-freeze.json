@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "outside-data-sweep-no-freeze",
+      "kind": "fix",
+      "area": "other",
+      "title": "The app no longer freezes for several seconds once an hour while it removes old Google content",
+      "body": "When Google content your first mate read 30 days ago comes due, the app removes it from saved conversations without freezing. Before, it could stop responding for 8 to 20 seconds while it searched Claude's folders for each conversation, more often the more tasks you had run.",
+      "noPicture": "No screen changes: the app stays responsive during the hourly removal.",
+      "noDocsSite": "The docs site already says Google content leaves saved conversations after 30 days; this fix changes how long that takes on the main thread, not what is removed or when.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
