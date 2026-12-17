@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "windows-heavy-run-crew-caller",
+      "reason": "On Windows, the infinitary-axi door's caller check now counts a program a crewmate starts through a heavy run as the crew's, as it already did on a Mac and Linux; crewmates never run that command, so nothing a person sees changes."
+    }
+  ]
+}

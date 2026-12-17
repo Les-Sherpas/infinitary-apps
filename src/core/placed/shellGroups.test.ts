@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { inCrewShell } from "./loopbackCaller";
 import { type ProcessReading, processesFromPs } from "./processResources";
 import { claimShellGroup, ShellGroups } from "./shellGroups";
+import { setGroupsFromJobs } from "./windowsProcesses";
 
 // The captain's choice on the command door's review (INF-3901): a program in a
 // crewmate shell's process group is the crew's until its task closes, so a
@@ -244,6 +245,58 @@ describe("a Claude crewmate's shell on Windows", () => {
     // A later job the app made under that number, for a program outside the crew.
     const later = inJob(WIN_SHELL, "win:134077412480001123", "win:134077412480001123");
     expect(inCrewShell(later, new Map([[WIN_SHELL, later]]), shells)).toBe(false);
+  });
+
+  it("keeps a heavy run's programs the crew's in the run's own job, made inside the shell's, while its task is open", async () => {
+    const open = new Set(["task-w"]);
+    const groups = new ShellGroups((owner) => open.has(owner));
+    await claimShellGroup(groups, "task-w", WIN_SHELL, {
+      appPid: WIN_APP,
+      platform: "win32",
+      read: async () => winRows(11208),
+      jobs: { lead: (_pid, started) => started },
+    });
+    const shells = (group: number) => groups.of(group);
+    // The shell started infinitary-load-axi run; Git Bash's exec made its
+    // wrapper 16020 a program with no parent, the line made it lead a job of
+    // its own inside the shell's, and its payload 16100 runs in that job.
+    const RUN = 16020;
+    const RUN_BIRTH = "win:134077411952230017";
+    const program = (pid: number): ProcessReading => ({
+      pid,
+      parent: pid === RUN ? 0 : RUN,
+      group: 0,
+      started: pid === RUN ? RUN_BIRTH : "win:134077411953110402",
+      residentBytes: 2e6,
+    });
+    const births = new Map([
+      [WIN_SHELL, WIN_SHELL_BIRTH],
+      [RUN, RUN_BIRTH],
+    ]);
+    const read = (shellBirth: string) => {
+      const rows = [program(RUN), program(16100)];
+      setGroupsFromJobs(
+        rows,
+        new Map([
+          [WIN_SHELL, [WIN_SHELL, RUN, 16100]],
+          [RUN, [RUN, 16100]],
+        ]),
+        (leader) => (leader === WIN_SHELL ? shellBirth : births.get(leader)),
+      );
+      return new Map(rows.map((row) => [row.pid, row]));
+    };
+    const byPid = read(WIN_SHELL_BIRTH);
+    // Its group is the run's, which no shell claimed, and nothing the app started is above it.
+    expect(row(byPid, 16100).group).toBe(RUN);
+    expect(shells(RUN)).toBeUndefined();
+    for (const pid of [RUN, 16100]) expect(inCrewShell(row(byPid, pid), byPid, shells)).toBe(true);
+
+    // A later job under the shell's number, for a program outside the crew.
+    const later = read("win:134077412480001123");
+    expect(inCrewShell(row(later, 16100), later, shells)).toBe(false);
+
+    open.delete("task-w");
+    expect(inCrewShell(row(byPid, 16100), byPid, shells)).toBe(false);
   });
 
   it("keeps nothing when the app did not start the program, or the job under its number still holds an earlier program", async () => {

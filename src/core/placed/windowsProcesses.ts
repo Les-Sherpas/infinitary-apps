@@ -209,21 +209,54 @@ export function loopbackOwnersFromTcpTable(buffer: Buffer, ends: LoopbackPorts):
 }
 
 /**
- * Each program's group from the jobs the app keeps (`lists`, each job's
- * leader with the programs in it). A job made inside another job lists in
- * both, so a program's group is the smallest job that lists it, as a
- * program in a heavy run inside a crewmate's shell is in the run's group;
- * of two jobs that list the same programs, the one made later (later in
- * `lists`) is the inner one. A program in none of them is in no group (0).
+ * Each program's jobs from the jobs the app keeps (`lists`, each job's
+ * leader with the programs in it), innermost first. A job made inside
+ * another job lists in both, so of two jobs that list a program the smaller
+ * is inside the larger, as a heavy run's job is inside the job of the
+ * crewmate shell that started it; of two jobs that list the same programs,
+ * the one made later (later in `lists`) is the inner one.
  */
-export function groupsFromJobs(lists: ReadonlyMap<number, readonly number[]>): Map<number, number> {
-  const groups = new Map<number, { leader: number; size: number }>();
-  for (const [leader, pids] of lists)
-    for (const pid of pids) {
-      const before = groups.get(pid);
-      if (!before || pids.length <= before.size) groups.set(pid, { leader, size: pids.length });
-    }
-  return new Map([...groups].map(([pid, { leader }]) => [pid, leader]));
+function jobsHolding(lists: ReadonlyMap<number, readonly number[]>): Map<number, number[]> {
+  const holding = new Map<number, { leader: number; size: number; made: number }[]>();
+  let made = 0;
+  for (const [leader, pids] of lists) {
+    made += 1;
+    for (const pid of pids)
+      holding.set(pid, [...(holding.get(pid) ?? []), { leader, size: pids.length, made }]);
+  }
+  return new Map(
+    [...holding].map(([pid, jobs]) => [
+      pid,
+      jobs.sort((a, b) => a.size - b.size || b.made - a.made).map(({ leader }) => leader),
+    ]),
+  );
+}
+
+/**
+ * Puts each program in the table (`rows`) in its group from the jobs the app
+ * keeps (`lists`, by leader, in the order made; `started`, the birth the app
+ * kept for each job's leader). A program's group is the leader of the
+ * innermost job that lists it, as a program in a heavy run inside a
+ * crewmate's shell is in the run's group, and 0 in none; each larger job
+ * that lists it too is one of its `outerGroups`.
+ */
+export function setGroupsFromJobs(
+  rows: ProcessReading[],
+  lists: ReadonlyMap<number, readonly number[]>,
+  started: (leader: number) => string | undefined,
+): void {
+  const holding = jobsHolding(lists);
+  for (const row of rows) {
+    const [group = 0, ...outer] = holding.get(row.pid) ?? [];
+    row.group = group;
+    const birth = group ? started(group) : undefined;
+    if (birth) row.groupStarted = birth;
+    const outerGroups = outer.flatMap((leader) => {
+      const birth = started(leader);
+      return birth ? [{ group: leader, started: birth }] : [];
+    });
+    if (outerGroups.length > 0) row.outerGroups = outerGroups;
+  }
 }
 
 /** The process numbers in a `JOBOBJECT_BASIC_PROCESS_ID_LIST`, or null when it did not fit. */
@@ -649,7 +682,7 @@ export class WindowsJobs {
             return undefined;
           }
           if (held) closeHandle(held.handle);
-          // Kept in the order made, which `groupsFromJobs` reads for nesting.
+          // Kept in the order made, which `setGroupsFromJobs` reads for nesting.
           this.jobs.delete(pid);
           this.jobs.set(pid, { handle: job, started: birth });
           joinStarted(job, pid);
@@ -764,11 +797,6 @@ export function readWindowsProcesses(jobs: WindowsJobs = windowsJobs): ProcessRe
   const lists = jobs.members();
   const rows = readWindowsTable();
   if (!rows || !lists) return null;
-  const groups = groupsFromJobs(lists);
-  for (const row of rows) {
-    row.group = groups.get(row.pid) ?? 0;
-    const started = row.group ? jobs.started(row.group) : undefined;
-    if (started) row.groupStarted = started;
-  }
+  setGroupsFromJobs(rows, lists, (leader) => jobs.started(leader));
   return rows;
 }
