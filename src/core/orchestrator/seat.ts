@@ -11,6 +11,7 @@ import {
   toolFingerprints,
   toolsFingerprint,
 } from "../pi/piResources";
+import { FIRSTMATE_SUMMARY_INSTRUCTIONS } from "../prompts/firstmateSummary";
 import { requestTimeoutErrorMessage, turnTimeoutErrorMessage } from "../session/bounds";
 import { SESSION_COMPACTION } from "../session/compaction";
 import {
@@ -363,6 +364,7 @@ export function seatSessionSpec(input: SeatSessionInput): SessionSpec {
       },
     },
     compaction: input.compaction ?? SESSION_COMPACTION,
+    summaryInstructions: FIRSTMATE_SUMMARY_INSTRUCTIONS,
     needs: { steer: "native" },
   };
 }

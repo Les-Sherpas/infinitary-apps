@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "firstmate-fold-summary",
+      "kind": "improvement",
+      "area": "firstmate",
+      "title": "The first mate on Claude summarizes long conversations around your open requests",
+      "body": "When a first mate on Claude summarizes the earlier part of a long conversation, the summary is now built around each request of yours that is still open, quoted as you wrote it, what the first mate promised to do and what it was in the middle of. It leaves out file contents and task details the first mate can read again.",
+      "noPicture": "No screen changes: the first mate's own summary of its conversation changes.",
+      "noDocsSite": "The docs site does not describe how the first mate summarizes its conversation, and nothing it says changes.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
