@@ -275,10 +275,12 @@ export class ClaudeRollingSession extends ClaudeQueryCore<SessionEvent> implemen
   recordPath(options: { refresh?: boolean }): string | Promise<string>;
   recordPath(options?: { refresh?: boolean }): string | Promise<string> {
     const path = this.config.store.transcriptPath(this.sessionId);
-    const pending = options?.refresh
-      ? this.record.bringUp(this.connection?.sessionId ?? this.id)
-      : undefined;
-    return pending ? pending.then(() => path) : path;
+    if (!options?.refresh) return path;
+    // A retired session's final copy is its last: a pass after it could
+    // run on the copy thread while the words-from-outside pass rewrites
+    // the copy, which it does only once the session is closed.
+    if (this.life === "retired") return this.retirement.promise.then(() => path);
+    return this.record.bringUp(this.connection?.sessionId ?? this.id).then(() => path);
   }
 
   isStreaming(): boolean {
@@ -627,12 +629,13 @@ export class ClaudeRollingSession extends ClaudeQueryCore<SessionEvent> implemen
    * (R2 provenance), read from the app's copy as it stands. The client
    * writes its transcript on its own schedule, so a location it has not
    * written yet is null here; the sidecar's served stamp keeps the ids to
-   * find it by once it has.
+   * find it by once it has. Its turn close reads it at once, so this copy
+   * pass is the one the main thread waits for.
    */
   servedState(): ServedState | undefined {
     const served = this.served;
     if (!served) return undefined;
-    this.record.mirror(this.id);
+    this.record.mirrorNow(this.id);
     return this.record.locate(this.sessionId, served);
   }
 
