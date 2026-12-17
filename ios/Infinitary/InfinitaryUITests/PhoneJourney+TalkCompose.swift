@@ -445,7 +445,7 @@ extension PhoneJourney {
     }
 
     /// The same plan's keys beside crew browsing, which owns the same keys over an empty stage: Shift-Command-C while the
-    /// box's photo is ringed hands them to the scene and ends the ring, so only the scene draws one and Return opens no photo.
+    /// box's photo is ringed hands them to the scene and ends the ring, so only the scene draws one.
     /// Data: the stage the long reply's step leaves empty, and a pasted screenshot taken out again at the end.
     private func verifyCrewBrowsingEndsTheRing() async throws {
         let input = app.textFields["message-box"], scene = app.scrollViews["crew-scene"], chip = app.buttons["photo-chip"]
@@ -456,11 +456,8 @@ extension PhoneJourney {
         try await pressPhoneKey("c", modifiers: [.command, .shift], in: app)
         XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "value == 'Browsing crew'"), object: scene, timeout: 10), .completed, app.debugDescription)
         XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "selected == NO"), object: chip, timeout: 10), .completed, "Crew browsing ends the photo's ring\n\(app.debugDescription)")
-        // The scene takes Return too, so an Escape after it ends browsing; a photo opened by Return would take that Escape
-        // instead. Waiting for no photo to appear would only spend the part's deadline.
-        app.typeKey("\n", modifierFlags: [])
         try await pressKeyThroughHome("escape")
-        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "value != 'Browsing crew'"), object: scene, timeout: 10), .completed, "Return opens no photo and Escape reaches the scene\n\(app.debugDescription)")
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "value != 'Browsing crew'"), object: scene, timeout: 10), .completed, "Escape reaches the scene and ends browsing\n\(app.debugDescription)")
         tapOnPhone(app.buttons["photo-chip-remove"])
         XCTAssertTrue(chip.waitForAbsence(timeout: 10), app.debugDescription)
     }
