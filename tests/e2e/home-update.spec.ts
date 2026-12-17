@@ -4,6 +4,7 @@ import { expect, type Locator, test } from "@playwright/test";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { PROTOCOL_VERSION } from "../../src/shared/ipc";
 import { UPDATE_NOTICES, UPDATE_STEP_WORDS } from "../../src/shared/updateWords";
+import { UPDATE_SAVE_LIMIT_MS } from "../../src/shared/workUpdate";
 import { scratchDir } from "../helpers/scratchDirs";
 import { endCommands, run, runEnv } from "./commandRun";
 import { type LaunchedApp, launchApp } from "./launch";
@@ -150,14 +151,28 @@ test("a Mac reading only starts the first mate's computer's own update, puts it 
     // Past the floor: the view reads only, and its pill names the side to update.
     await expect(view.page.locator("[data-view-pill]")).toHaveCount(1);
 
-    // Update names the running work, and the home saves it first: Update later lets it go.
+    // Update counts the running work in the open and names it in a closed list, the captain's
+    // "this gigantic text blob is bad UX", and the home saves it first: Update later lets it go.
     const row = await armFromView(view, "view");
-    await expect(row.locator("[data-home-update-stops]")).toContainText(HELD_CALL_MARKER);
+    await expect(row.locator("[data-home-update-stops]")).toContainText(
+      m.settingsHomeUpdateStopsTasks({
+        count: 1,
+        minutes: String(UPDATE_SAVE_LIMIT_MS / 60_000),
+      }),
+    );
+    await expect(row).not.toContainText(HELD_CALL_MARKER);
+    await pressKey(row.getByRole("button", { name: m.settingsHomeUpdateStopsList() }), "Enter");
+    await expect(row.locator("[data-home-update-stops-list]")).toContainText(HELD_CALL_MARKER);
     await regionShot(row, test.info().outputPath("view-confirm.png"));
-    await view.page.keyboard.press("Enter");
+    await pressKey(row.locator("[data-home-update-confirm]"), "Enter");
     await expect(row).toHaveAttribute("data-home-update", "saving");
     await expect(row).toContainText(m.viewHomeUpdateSaving({ name: HOME }));
-    await expect(row).toContainText(HELD_CALL_MARKER);
+    await expect(row).toContainText(m.settingsHomeUpdateWaitingCount({ count: 1 }));
+    await pressKey(
+      row.getByRole("button", { name: m.settingsHomeUpdateStopsTasksLabel() }),
+      "Enter",
+    );
+    await expect(row.locator("[data-home-update-stops-list]")).toContainText(HELD_CALL_MARKER);
     await regionShot(row, test.info().outputPath("view-saving.png"));
     await pressKey(row.getByRole("button", { name: m.viewHomeUpdateLater() }), "Enter");
     await expect(row).toHaveAttribute("data-home-update", "offered");

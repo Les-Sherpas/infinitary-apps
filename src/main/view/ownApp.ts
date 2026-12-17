@@ -70,9 +70,9 @@ export async function answerOwnApp(
       return updates.install(options);
     }
     case "inf:update:later":
-      return updates.later?.() ?? updates.getStatus();
+      return underHome(await (updates.later?.() ?? updates.getStatus()));
     case "inf:update:password-free-off":
-      return updates.passwordFreeOff?.() ?? updates.getStatus();
+      return underHome(await (updates.passwordFreeOff?.() ?? updates.getStatus()));
     default:
       throw new Error(`${channel} is not ${HERE.this}'s own.`);
   }

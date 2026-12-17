@@ -35,8 +35,8 @@ export function wiredHomeUpdates() {
     services: {
       updateChecker: { getStatus: async () => status },
       supervisor: { updates: { wouldStopHere: () => ["Fix the footer"] } },
-      jobs: { runningCount: () => 0 },
-      devices: { list: () => [] },
+      jobs: { runningCount: () => 0, runningByOwner: () => new Map() },
+      computers: { list: () => [] },
     },
     host: { macUpdates: {} },
     emit: () => {},

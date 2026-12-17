@@ -15,6 +15,7 @@ import {
 } from "../settings/homeUpdateWords";
 import {
   askHomeUpdate,
+  catchUpHere,
   checkHomeUpdate,
   heardHomeUpdate,
   readHomeUpdate,
@@ -219,16 +220,7 @@ export function HomeUpdateIndicator({ mac }: { mac: ViewMac }) {
               </div>
               {hereSaid.button && hereSaid.button.action !== "devices" && (
                 <div style={{ display: "flex", justifyContent: "flex-end" }}>
-                  <Button
-                    variant="secondary"
-                    size="sm"
-                    onClick={() =>
-                      void window.infinitary.devices.updateApp(here.id).then(
-                        () => void readHomeUpdate(),
-                        () => void readHomeUpdate(),
-                      )
-                    }
-                  >
+                  <Button variant="secondary" size="sm" onClick={() => void catchUpHere()}>
                     {hereSaid.button.label}
                   </Button>
                 </div>

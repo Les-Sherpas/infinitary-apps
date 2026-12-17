@@ -62,6 +62,17 @@ export async function readHomeUpdate(): Promise<HomeUpdate | null> {
   }
 }
 
+/**
+ * Restart and Try again on this computer's own row and notice: its own
+ * Update and restart, which on a window that controls another gets that
+ * computer's exact version (`ownInstallUnderHome`). Asked here rather than of
+ * the home, which refuses a window that may only read across a version split.
+ */
+export async function catchUpHere(): Promise<void> {
+  await window.infinitary.update.install().catch(() => {});
+  await readHomeUpdate();
+}
+
 /** Keeps a reading the row got from a press, such as Update or Update later. */
 export function heardHomeUpdate(update: HomeUpdate): void {
   reading++;

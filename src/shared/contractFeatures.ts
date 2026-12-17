@@ -1,3 +1,4 @@
+import { appFollowReportSchema } from "./appFollow";
 import {
   HOME_UPDATE,
   HOME_UPDATE_CHECK,
@@ -69,6 +70,11 @@ export const READ_ONLY_ASKS: Readonly<Record<string, (args: readonly unknown[]) 
   // is when the captain most needs to know what Update would install
   // (`home-update-check.md`). Its channel stays refused while reading.
   [HOME_UPDATE_CHECK]: (args) => args.length === 0,
+  // An older app's own word on catching up with the home (`app-follows-home.md`):
+  // refused across a split, an app that cannot catch up by itself would be
+  // listed as one that does, and nobody would be told to update it.
+  "inf:devices:app-follow": (args) =>
+    args.length === 1 && appFollowReportSchema.safeParse(args[0]).success,
 };
 
 /**

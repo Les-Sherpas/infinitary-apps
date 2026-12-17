@@ -1,4 +1,5 @@
 import type { UpdateChecker } from "@core/update/updateChecker";
+import type { CoreInvokeChannel } from "@shared/ipc";
 import type { UpdateStatus } from "@shared/update";
 import { expect, it } from "vitest";
 import { answerOwnApp } from "./ownApp";
@@ -25,6 +26,15 @@ const RELEASES = [
   "0.8.21-alpha.1",
   "0.9.0",
 ] as const;
+
+/** Every request of this copy's own update that answers with its status, which the window then shows. */
+const STATUS_ANSWERS = [
+  ["inf:update:status", []],
+  ["inf:update:check", []],
+  ["inf:update:channel", ["alpha"]],
+  ["inf:update:later", []],
+  ["inf:update:password-free-off", []],
+] as const satisfies readonly (readonly [CoreInvokeChannel, readonly unknown[]])[];
 
 const order = (version: string) => RELEASES.indexOf(version as (typeof RELEASES)[number]);
 
@@ -57,6 +67,8 @@ it("never offers or installs a version newer than the first mate's computer runs
             getStatus: async () => status,
             checkNow: async () => status,
             setChannel: async () => status,
+            later: async () => status,
+            passwordFreeOff: async () => status,
             openReleasePage: async () => {},
             install: async (options?: unknown) => {
               installs.push(options);
@@ -64,8 +76,8 @@ it("never offers or installs a version newer than the first mate's computer runs
             },
           } as unknown as UpdateChecker;
           const said = { version: async () => home, follow: () => void follows++ };
-          for (const channel of ["inf:update:status", "inf:update:check"] as const) {
-            const shown = (await answerOwnApp(updates, channel, [], said)) as UpdateStatus;
+          for (const [channel, args] of STATUS_ANSWERS) {
+            const shown = (await answerOwnApp(updates, channel, [...args], said)) as UpdateStatus;
             if (home !== null && shown.updateAvailable)
               expect(
                 order(shown.latestVersion ?? ""),

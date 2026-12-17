@@ -371,6 +371,14 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "consent",
     "The captain's own Update later of the first mate's computer from a paired phone or Mac; a model cannot choose it",
   ],
+  "inf:home-update:check": [
+    "consent",
+    "The captain's own Check for updates of the first mate's computer from another computer, the first step of its Update; a model cannot press it",
+  ],
+  "inf:home-update:channel": [
+    "consent",
+    "The captain's own Update channel choice for the first mate's computer from another computer, which every computer then follows; a model cannot choose it",
+  ],
   "inf:browser:sign-ins:automatic": [
     "consent",
     "The captain's separate grant or revocation of saved website account access; the first mate never changes it",

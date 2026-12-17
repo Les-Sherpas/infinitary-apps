@@ -84,7 +84,9 @@ export function UpdateChannelRow() {
       id="update-channel"
       title={UPDATE_WORDS.channel}
       description={
-        followedHere ? `${m.settingsUpdateChannelAbout()} ${m.settingsUpdateChannelFollowsHere()}` : m.settingsUpdateChannelAbout()
+        followedHere
+          ? `${m.settingsUpdateChannelAbout()} ${m.settingsUpdateChannelFollowsHere()}`
+          : m.settingsUpdateChannelAbout()
       }
       error={channelProblem}
       control={

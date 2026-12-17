@@ -4,6 +4,7 @@ import { versionName } from "@shared/releaseTracking";
 import { UPDATE_WORDS } from "@shared/updateWords";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
+  catchUpHere,
   checkHomeUpdate,
   heardHomeUpdate,
   readHomeUpdate,
@@ -432,12 +433,7 @@ export function HomeFollowers({
                 variant={said.button.action === "devices" ? "ghost" : "secondary"}
                 size="sm"
                 onClick={() =>
-                  said.button?.action === "devices"
-                    ? setDevices()
-                    : void window.infinitary.devices.updateApp(follower.id).then(
-                        () => void readHomeUpdate(),
-                        () => void readHomeUpdate(),
-                      )
+                  said.button?.action === "devices" ? setDevices() : void catchUpHere()
                 }
               >
                 {said.button.label}

@@ -1,3 +1,4 @@
+import type { AppFollowReport } from "@shared/appFollow";
 import {
   HOME_UPDATE,
   HOME_UPDATE_CHANNEL,
@@ -9,6 +10,9 @@ import {
 import { expect, it } from "vitest";
 import { connectClient } from "../../../tests/helpers/connectionClient";
 import { home } from "../../../tests/helpers/connectionHome";
+
+const FOLLOWS = "inf:devices:app-follow";
+const CANNOT: AppFollowReport = { version: "0.9.0", step: "cannot", reason: "package-manager" };
 
 // The home's own update across a version split (docs/view.md, "Updating the first mate's
 // computer"): the read-only gate lets a view's update requests through (`READ_ONLY_ASKS`).
@@ -44,9 +48,21 @@ it("lets a view reading only read, start and put off the home's update", async (
       await expect(device.invoke(channel, ["0.7.2-alpha.590"])).rejects.toThrow(
         "only reads from a home on 3.2.0 until it is updated",
       );
+    // An older app that cannot catch up by itself says so across the split, which its own
+    // update row in INF-14651's plan shows; nothing else rides that name.
+    await expect(device.invoke(FOLLOWS, [CANNOT])).rejects.toThrow("malformed request");
+    await expect(device.invoke(FOLLOWS, ["cannot"])).rejects.toThrow(
+      "only reads from a home on 3.2.0 until it is updated",
+    );
     // The window's own update request stays the home's, never a view's.
     await expect(device.invoke("inf:update:install", [])).rejects.toThrow();
   }
-  const update = [HOME_UPDATE_STATUS, HOME_UPDATE_INSTALL, HOME_UPDATE_LATER, HOME_UPDATE_CHECK];
+  const update = [
+    HOME_UPDATE_STATUS,
+    HOME_UPDATE_INSTALL,
+    HOME_UPDATE_LATER,
+    HOME_UPDATE_CHECK,
+    FOLLOWS,
+  ];
   expect(at.asked.map((ask) => ask.channel)).toEqual([...update, ...update]);
 });
