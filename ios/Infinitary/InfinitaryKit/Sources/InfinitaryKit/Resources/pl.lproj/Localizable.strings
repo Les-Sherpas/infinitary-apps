@@ -5698,6 +5698,7 @@
 "settingsIntegrationsThroughCli" = "przez GitHub CLI";
 "settingsIntegrationsTitle" = "Integracje";
 "settingsIntegrationsUnreachable" = "poza zasięgiem";
+"settingsIntegrationsUseOnUnread" = "Nie udało się odczytać. Wybierz ponownie";
 "settingsKeepHomeFailed" = "Twojemu pierwszemu oficerowi nie udało się zostawić jednego z nich. Spróbuj ponownie.";
 "settingsKeepHomeHere" = "Zostaw ten";
 "settingsKeepHomeLabel" = "Dwóch pierwszych oficerów";
@@ -6195,6 +6196,9 @@
 "settingsProjectsFolderSave" = "Zapisz";
 "settingsProjectsFolderUseDefault" = "Użyj domyślnego";
 "settingsProjectsGroupNameDescription" = "Twój projekt zachowuje prefiks zadań %1$@ i swoją historię. Każde repozytorium zachowuje własną nazwę.";
+"settingsProjectsIntegrations" = "Integracje";
+"settingsProjectsIntegrationsDescription" = "Połączenia ograniczone ustawieniem „Używaj w”, z których może korzystać praca w tym projekcie. Ustawienie „Używaj w” połączenia zmienisz w sekcji Ustawienia → Integracje.";
+"settingsProjectsIntegrationsNone" = "Brak. Praca w tym projekcie korzysta tylko z połączeń ustawionych na Wszystkie projekty.";
 "settingsProjectsIntro" = "Dodaj projekt tutaj lub poproś o to pierwszego oficera, a potem otwórz projekt, aby zmienić sposób jego działania. Wiersz pokazuje tylko to, co ustawiono inaczej niż w nowym projekcie, którego zmiany są proponowane jako pull requesty tam, gdzie się znajduje, który czeka na twoje słowo przed scaleniem, ma staranność „Standardowo” i działa na komputerze wybieranym automatycznie.";
 "settingsProjectsLabel" = "Projekty";
 "settingsProjectsMoveChoose" = "Wybierz projekt";

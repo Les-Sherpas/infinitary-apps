@@ -6605,6 +6605,7 @@
     <string name="settingsIntegrationsThroughCli">über GitHub CLI</string>
     <string name="settingsIntegrationsTitle">Integrationen</string>
     <string name="settingsIntegrationsUnreachable">nicht erreichbar</string>
+    <string name="settingsIntegrationsUseOnUnread">Konnte nicht gelesen werden. Neu wählen</string>
     <string name="settingsKeepHomeFailed">Dein erster Offizier konnte keinen behalten. Versuche es noch einmal.</string>
     <string name="settingsKeepHomeHere">Diesen behalten</string>
     <string name="settingsKeepHomeLabel">Zwei erste Offiziere</string>
@@ -7150,6 +7151,9 @@
     <string name="settingsProjectsFolderSave">Speichern</string>
     <string name="settingsProjectsFolderUseDefault">Standard verwenden</string>
     <string name="settingsProjectsGroupNameDescription">Dein Projekt behält sein Kürzel %1$s und seinen Verlauf. Jedes Repository behält seinen eigenen Namen.</string>
+    <string name="settingsProjectsIntegrations">Integrationen</string>
+    <string name="settingsProjectsIntegrationsDescription">Die durch „Verwenden für“ begrenzten Verbindungen, die die Arbeit dieses Projekts erreichen darf. „Verwenden für“ einer Verbindung änderst du unter Einstellungen → Integrationen.</string>
+    <string name="settingsProjectsIntegrationsNone">Keine. Seine Arbeit erreicht nur Verbindungen auf Alle Projekte.</string>
     <string name="settingsProjectsIntro">Füg hier ein Projekt hinzu oder frag deinen ersten Offizier, und öffne eines, um zu ändern, wie es arbeitet. Eine Zeile nennt nur, was anders eingestellt ist als bei einem neuen Projekt: Das wird als Pull Requests dort angeboten, wo es liegt, wartet vor dem Zusammenführen auf dein Wort, nutzt Sorgfalt Standard und läuft auf einem automatisch gewählten Computer.</string>
     <string name="settingsProjectsLabel">Projekte</string>
     <string name="settingsProjectsMoveChoose">Projekt wählen</string>

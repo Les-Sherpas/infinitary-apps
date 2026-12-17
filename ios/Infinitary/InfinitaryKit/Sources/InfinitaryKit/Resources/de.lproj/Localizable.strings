@@ -5698,6 +5698,7 @@
 "settingsIntegrationsThroughCli" = "über GitHub CLI";
 "settingsIntegrationsTitle" = "Integrationen";
 "settingsIntegrationsUnreachable" = "nicht erreichbar";
+"settingsIntegrationsUseOnUnread" = "Konnte nicht gelesen werden. Neu wählen";
 "settingsKeepHomeFailed" = "Dein erster Offizier konnte keinen behalten. Versuche es noch einmal.";
 "settingsKeepHomeHere" = "Diesen behalten";
 "settingsKeepHomeLabel" = "Zwei erste Offiziere";
@@ -6195,6 +6196,9 @@
 "settingsProjectsFolderSave" = "Speichern";
 "settingsProjectsFolderUseDefault" = "Standard verwenden";
 "settingsProjectsGroupNameDescription" = "Dein Projekt behält sein Kürzel %1$@ und seinen Verlauf. Jedes Repository behält seinen eigenen Namen.";
+"settingsProjectsIntegrations" = "Integrationen";
+"settingsProjectsIntegrationsDescription" = "Die durch „Verwenden für“ begrenzten Verbindungen, die die Arbeit dieses Projekts erreichen darf. „Verwenden für“ einer Verbindung änderst du unter Einstellungen → Integrationen.";
+"settingsProjectsIntegrationsNone" = "Keine. Seine Arbeit erreicht nur Verbindungen auf Alle Projekte.";
 "settingsProjectsIntro" = "Füg hier ein Projekt hinzu oder frag deinen ersten Offizier, und öffne eines, um zu ändern, wie es arbeitet. Eine Zeile nennt nur, was anders eingestellt ist als bei einem neuen Projekt: Das wird als Pull Requests dort angeboten, wo es liegt, wartet vor dem Zusammenführen auf dein Wort, nutzt Sorgfalt Standard und läuft auf einem automatisch gewählten Computer.";
 "settingsProjectsLabel" = "Projekte";
 "settingsProjectsMoveChoose" = "Projekt wählen";

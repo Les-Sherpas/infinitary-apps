@@ -5698,6 +5698,7 @@
 "settingsIntegrationsThroughCli" = "GitHub CLI를 통해";
 "settingsIntegrationsTitle" = "연동";
 "settingsIntegrationsUnreachable" = "연락이 닿지 않았음";
+"settingsIntegrationsUseOnUnread" = "읽을 수 없어요. 다시 고르세요";
 "settingsKeepHomeFailed" = "일등항해사가 하나를 남기지 못했어요. 다시 시도하세요.";
 "settingsKeepHomeHere" = "이쪽 남기기";
 "settingsKeepHomeLabel" = "일등항해사 둘";
@@ -6197,6 +6198,9 @@
 "settingsProjectsFolderSave" = "저장";
 "settingsProjectsFolderUseDefault" = "기본값 사용";
 "settingsProjectsGroupNameDescription" = "프로젝트는 작업 키 %1$@와 기록을 그대로 유지해요. 각 저장소는 자기 이름을 유지해요.";
+"settingsProjectsIntegrations" = "연동";
+"settingsProjectsIntegrationsDescription" = "사용 범위로 제한된 연결 중 이 프로젝트의 작업이 쓸 수 있는 연결입니다. 연결의 사용 범위는 설정 → 연동에서 바꿉니다.";
+"settingsProjectsIntegrationsNone" = "없습니다. 작업은 사용 범위가 모든 프로젝트인 연결만 쓸 수 있습니다.";
 "settingsProjectsIntro" = "여기서 프로젝트를 추가하거나 일등항해사에게 부탁하고, 프로젝트를 열어 작동 방식을 바꾸세요. 각 행에는 새 프로젝트와 다르게 설정된 것만 표시돼요. 새 프로젝트는 프로젝트가 있는 곳에 끌어오기 요청으로 올라가고, 병합 전에 선장님의 말을 기다리고, 기본 주의 수준을 쓰며, 자동으로 고른 컴퓨터에서 실행돼요.";
 "settingsProjectsLabel" = "프로젝트";
 "settingsProjectsMoveChoose" = "프로젝트 선택";

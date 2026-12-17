@@ -34,6 +34,7 @@ import { SLACK_NAME } from "@shared/slack";
 import { isXAddress, X_CONNECTED_APPS_PAGE, X_CONSOLE_PAGE, X_NAME } from "@shared/x";
 import { type FormEvent, memo, useCallback, useEffect, useId, useRef, useState } from "react";
 import { useCopyCode } from "../accounts/CopyCode";
+import { choicesForUseOn, UseOnPanel, useUseOnProjects } from "../accounts/UseOnPanel";
 import { useShellStore } from "../app/store";
 import { Badge, Button, Input, Switch } from "../design";
 import { focusWithRing } from "../design/focus";
@@ -128,6 +129,14 @@ export function IntegrationsTab() {
   const [forges, setForges] = useState<ForgesView>(NO_FORGES);
   const [loaded, setLoaded] = useState(false);
   const [open, setOpen] = useState<string | null>(null);
+  /**
+   * The row whose Use on picker is open (docs/integrations.md, "Use on"),
+   * and the row just added, whose picker opens once if its service already
+   * had a connection.
+   */
+  const [useOnOpen, setUseOnOpen] = useState<string | null>(null);
+  const [askUseOn, setAskUseOn] = useState<string | null>(null);
+  const useOnProjects = useUseOnProjects();
   const [editing, setEditing] = useState<{ id: string; trigger: HTMLButtonElement } | null>(null);
   const [starting, setStarting] = useState(false);
   const [adding, setAdding] = useState(false);
@@ -275,6 +284,7 @@ export function IntegrationsTab() {
           setView(next);
           setEditing(null);
           setOpen(id);
+          setAskUseOn(id);
         })
         .catch((caught: unknown) => {
           if (browserRun.current !== run) return;
@@ -441,7 +451,16 @@ export function IntegrationsTab() {
     setAdding(false);
     setEditing(null);
     setOpen(id);
+    setAskUseOn(id);
   };
+  // A second account of a service asks once where to use it, as a new AI account does.
+  useEffect(() => {
+    if (askUseOn === null) return;
+    const added = view.integrations.find((integration) => integration.id === askUseOn);
+    if (!added) return;
+    setAskUseOn(null);
+    if (added.several && added.takesUseOn) setUseOnOpen(added.id);
+  }, [askUseOn, view.integrations]);
   const formCancel = () => {
     setAdding(false);
     (slackSetup ? slackChip : xSetup ? xChip : addChip).current?.focus();
@@ -703,7 +722,30 @@ export function IntegrationsTab() {
               setXRemoved(true);
             change(() => window.infinitary.integrations.remove(integration.id));
           }}
+          useOn={
+            integration.takesUseOn
+              ? {
+                  projects: choicesForUseOn(useOnProjects, integration.useOn),
+                  onOpen: () => setUseOnOpen(integration.id),
+                }
+              : undefined
+          }
         />
+        {useOnOpen === integration.id && integration.takesUseOn && (
+          <UseOnPanel
+            account={integration.name}
+            useOn={integration.useOn}
+            offer={{
+              projects: choicesForUseOn(useOnProjects, integration.useOn),
+              // The write's own refusal rejects, so the picker stays open with its words.
+              onSave: (projects) =>
+                window.infinitary.integrations
+                  .configure(integration.id, { useOn: projects })
+                  .then(setView),
+            }}
+            onClose={() => setUseOnOpen(null)}
+          />
+        )}
         {integration.outOfCredits && (
           <p className="fm-integrations-renamed" data-integration-out-of-credits={integration.id}>
             {m.integrationsXOutOfCredits()}{" "}

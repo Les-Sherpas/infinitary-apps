@@ -5698,6 +5698,7 @@
 "settingsIntegrationsThroughCli" = "pelo GitHub CLI";
 "settingsIntegrationsTitle" = "Integrações";
 "settingsIntegrationsUnreachable" = "não foi possível contatar";
+"settingsIntegrationsUseOnUnread" = "Não foi possível ler. Escolha de novo";
 "settingsKeepHomeFailed" = "Seu imediato não conseguiu manter um. Tente de novo.";
 "settingsKeepHomeHere" = "Manter este";
 "settingsKeepHomeLabel" = "Dois imediatos";
@@ -6195,6 +6196,9 @@
 "settingsProjectsFolderSave" = "Salvar";
 "settingsProjectsFolderUseDefault" = "Usar a padrão";
 "settingsProjectsGroupNameDescription" = "Seu projeto mantém a chave %1$@ e o histórico. Cada repositório mantém o próprio nome.";
+"settingsProjectsIntegrations" = "Integrações";
+"settingsProjectsIntegrationsDescription" = "As conexões limitadas por “Usar em” que o trabalho deste projeto pode alcançar. Mude o “Usar em” de uma conexão em Ajustes → Integrações.";
+"settingsProjectsIntegrationsNone" = "Nenhuma. O trabalho só alcança conexões em Todos os projetos.";
 "settingsProjectsIntro" = "Adicione um projeto aqui ou peça ao seu imediato, e abra um para mudar como ele funciona. Uma linha mostra só o que está diferente de um projeto novo, que é oferecido como solicitações de pull onde fica, espera sua palavra antes de mesclar, usa o cuidado Padrão e roda em um computador escolhido automaticamente.";
 "settingsProjectsLabel" = "Projetos";
 "settingsProjectsMoveChoose" = "Escolha um projeto";

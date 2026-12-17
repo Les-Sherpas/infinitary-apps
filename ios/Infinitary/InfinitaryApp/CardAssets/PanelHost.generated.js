@@ -171920,6 +171920,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `could not reach it`;
   }
+  function settingsIntegrationsUseOnUnread() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّرت قراءته. اختر مجددًا`;
+      case "de":
+        return `Konnte nicht gelesen werden. Neu wählen`;
+      case "es":
+        return `No se pudo leer. Elige de nuevo`;
+      case "fr":
+        return `Lecture impossible. Choisissez à nouveau`;
+      case "ja":
+        return `読み取れませんでした。もう一度選んでください`;
+      case "ko":
+        return `읽을 수 없어요. 다시 고르세요`;
+      case "pl":
+        return `Nie udało się odczytać. Wybierz ponownie`;
+      case "pt-BR":
+        return `Não foi possível ler. Escolha de novo`;
+      case "ru":
+        return `Не удалось прочитать. Выберите снова`;
+      case "vi":
+        return `Không đọc được. Hãy chọn lại`;
+      case "zh-Hans":
+        return `无法读取。请重新选择`;
+      case "zh-Hant":
+        return `無法讀取。請重新選擇`;
+      case "en-XA":
+        return `[Çöûļðñ'ţ ƀé ŕéáð. Çĥööšé áĝáîñ ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Couldn't be read. Choose again‬`;
+    }
+    return `Couldn't be read. Choose again`;
+  }
   function settingsKeepHomeFailed() {
     switch (currentLanguage()) {
       case "ar":
@@ -189947,6 +189980,105 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Your project keeps its key ‬${key}‮ and its history. Each repository keeps its own name.‬`;
     }
     return `Your project keeps its key ${key} and its history. Each repository keeps its own name.`;
+  }
+  function settingsProjectsIntegrations() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `التكاملات`;
+      case "de":
+        return `Integrationen`;
+      case "es":
+        return `Integraciones`;
+      case "fr":
+        return `Intégrations`;
+      case "ja":
+        return `連携`;
+      case "ko":
+        return `연동`;
+      case "pl":
+        return `Integracje`;
+      case "pt-BR":
+        return `Integrações`;
+      case "ru":
+        return `Интеграции`;
+      case "vi":
+        return `Tích hợp`;
+      case "zh-Hans":
+        return `集成`;
+      case "zh-Hant":
+        return `整合`;
+      case "en-XA":
+        return `[Îñţéĝŕáţîöñš ~~~~]`;
+      case "ar-XB":
+        return `‮Integrations‬`;
+    }
+    return `Integrations`;
+  }
+  function settingsProjectsIntegrationsDescription() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الاتصالات المقيّدة بـ«الاستخدام في» التي يمكن أن يصل إليها عمل هذا المشروع. غيّر «الاستخدام في» لاتصال من الإعدادات ← التكاملات.`;
+      case "de":
+        return `Die durch „Verwenden für“ begrenzten Verbindungen, die die Arbeit dieses Projekts erreichen darf. „Verwenden für“ einer Verbindung änderst du unter Einstellungen → Integrationen.`;
+      case "es":
+        return `Las conexiones limitadas por «Usar en» a las que puede llegar el trabajo de este proyecto. Cambia el «Usar en» de una conexión en Configuración → Integraciones.`;
+      case "fr":
+        return `Les connexions limitées par « Utiliser pour » que le travail de ce projet peut atteindre. Modifiez le réglage « Utiliser pour » d’une connexion dans Réglages → Intégrations.`;
+      case "ja":
+        return `使用先で制限された接続のうち、このプロジェクトの作業が使えるものです。接続の使用先は 設定 → 連携 で変更します。`;
+      case "ko":
+        return `사용 범위로 제한된 연결 중 이 프로젝트의 작업이 쓸 수 있는 연결입니다. 연결의 사용 범위는 설정 → 연동에서 바꿉니다.`;
+      case "pl":
+        return `Połączenia ograniczone ustawieniem „Używaj w”, z których może korzystać praca w tym projekcie. Ustawienie „Używaj w” połączenia zmienisz w sekcji Ustawienia → Integracje.`;
+      case "pt-BR":
+        return `As conexões limitadas por “Usar em” que o trabalho deste projeto pode alcançar. Mude o “Usar em” de uma conexão em Ajustes → Integrações.`;
+      case "ru":
+        return `Подключения, ограниченные «Использовать в», к которым может обращаться работа этого проекта. Изменить «Использовать в» для подключения можно в разделе «Настройки → Интеграции».`;
+      case "vi":
+        return `Các kết nối bị giới hạn bởi mục Dùng cho mà công việc của dự án này có thể dùng. Đổi mục Dùng cho của một kết nối trong Cài đặt → Tích hợp.`;
+      case "zh-Hans":
+        return `受“用于”限制、此项目的工作可以使用的连接。在 设置 → 集成 中更改连接的“用于”。`;
+      case "zh-Hant":
+        return `受「用於」限制、這個專案的工作可以使用的連線。在 設定 → 整合 中變更連線的「用於」。`;
+      case "en-XA":
+        return `[Ţĥé çöññéçţîöñš ļîɱîţéð ƀý Ûšé öñ ţĥáţ ţĥîš þŕöĵéçţ'š ŵöŕķ ɱáý ŕéáçĥ. Çĥáñĝé á çöññéçţîöñ'š Ûšé öñ îñ Šéţţîñĝš → Îñţéĝŕáţîöñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The connections limited by Use on that this project's work may reach. Change a connection's Use on in Settings → Integrations.‬`;
+    }
+    return `The connections limited by Use on that this project's work may reach. Change a connection's Use on in Settings → Integrations.`;
+  }
+  function settingsProjectsIntegrationsNone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا شيء. لا يصل عمله إلا إلى الاتصالات المضبوطة على كل المشاريع.`;
+      case "de":
+        return `Keine. Seine Arbeit erreicht nur Verbindungen auf Alle Projekte.`;
+      case "es":
+        return `Ninguna. Su trabajo solo llega a conexiones en Todos los proyectos.`;
+      case "fr":
+        return `Aucune. Son travail n’atteint que les connexions sur Tous les projets.`;
+      case "ja":
+        return `ありません。作業が使えるのは、使用先がすべてのプロジェクトの接続だけです。`;
+      case "ko":
+        return `없습니다. 작업은 사용 범위가 모든 프로젝트인 연결만 쓸 수 있습니다.`;
+      case "pl":
+        return `Brak. Praca w tym projekcie korzysta tylko z połączeń ustawionych na Wszystkie projekty.`;
+      case "pt-BR":
+        return `Nenhuma. O trabalho só alcança conexões em Todos os projetos.`;
+      case "ru":
+        return `Нет. Работа проекта обращается только к подключениям с вариантом «Все проекты».`;
+      case "vi":
+        return `Không có. Công việc của dự án chỉ dùng được các kết nối đặt Tất cả dự án.`;
+      case "zh-Hans":
+        return `没有。它的工作只能使用“用于”为所有项目的连接。`;
+      case "zh-Hant":
+        return `沒有。它的工作只能使用「用於」為所有專案的連線。`;
+      case "en-XA":
+        return `[Ñöñé. Îţš ŵöŕķ ŕéáçĥéš öñļý çöññéçţîöñš öñ Åļļ þŕöĵéçţš. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮None. Its work reaches only connections on All projects.‬`;
+    }
+    return `None. Its work reaches only connections on All projects.`;
   }
   function settingsProjectsIntro() {
     switch (currentLanguage()) {
@@ -255850,6 +255982,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsIntegrationsThroughCli,
     settingsIntegrationsTitle,
     settingsIntegrationsUnreachable,
+    settingsIntegrationsUseOnUnread,
     settingsKeepHomeFailed,
     settingsKeepHomeHere,
     settingsKeepHomeLabel,
@@ -256359,6 +256492,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsProjectsFolderSave,
     settingsProjectsFolderUseDefault,
     settingsProjectsGroupNameDescription,
+    settingsProjectsIntegrations,
+    settingsProjectsIntegrationsDescription,
+    settingsProjectsIntegrationsNone,
     settingsProjectsIntro,
     settingsProjectsLabel,
     settingsProjectsMoveChoose,
@@ -262643,6 +262779,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsIntegrationsThroughCli": [],
     "settingsIntegrationsTitle": [],
     "settingsIntegrationsUnreachable": [],
+    "settingsIntegrationsUseOnUnread": [],
     "settingsKeepHomeFailed": [],
     "settingsKeepHomeHere": [],
     "settingsKeepHomeLabel": [],
@@ -263152,6 +263289,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsProjectsFolderSave": [],
     "settingsProjectsFolderUseDefault": [],
     "settingsProjectsGroupNameDescription": ["key"],
+    "settingsProjectsIntegrations": [],
+    "settingsProjectsIntegrationsDescription": [],
+    "settingsProjectsIntegrationsNone": [],
     "settingsProjectsIntro": [],
     "settingsProjectsLabel": [],
     "settingsProjectsMoveChoose": [],

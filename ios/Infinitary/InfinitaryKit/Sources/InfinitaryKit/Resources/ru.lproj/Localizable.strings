@@ -5698,6 +5698,7 @@
 "settingsIntegrationsThroughCli" = "через GitHub CLI";
 "settingsIntegrationsTitle" = "Интеграции";
 "settingsIntegrationsUnreachable" = "не удалось связаться";
+"settingsIntegrationsUseOnUnread" = "Не удалось прочитать. Выберите снова";
 "settingsKeepHomeFailed" = "Ваш старпом не смог выполнить выбор. Попробуйте снова.";
 "settingsKeepHomeHere" = "Оставить этот";
 "settingsKeepHomeLabel" = "Два старпома";
@@ -6195,6 +6196,9 @@
 "settingsProjectsFolderSave" = "Сохранить";
 "settingsProjectsFolderUseDefault" = "Использовать по умолчанию";
 "settingsProjectsGroupNameDescription" = "Ваш проект сохраняет префикс задач %1$@ и свою историю. Каждый репозиторий сохраняет своё имя.";
+"settingsProjectsIntegrations" = "Интеграции";
+"settingsProjectsIntegrationsDescription" = "Подключения, ограниченные «Использовать в», к которым может обращаться работа этого проекта. Изменить «Использовать в» для подключения можно в разделе «Настройки → Интеграции».";
+"settingsProjectsIntegrationsNone" = "Нет. Работа проекта обращается только к подключениям с вариантом «Все проекты».";
 "settingsProjectsIntro" = "Добавьте проект здесь или попросите об этом старпома. Откройте проект, чтобы изменить, как он работает. В строке проекта указано только то, что настроено иначе, чем у нового: изменения нового проекта предлагаются пул-реквестами там, где он размещён, ждут вашего слова перед слиянием, проверяются с тщательностью «Стандартно», а сам проект работает на автоматически выбранном компьютере.";
 "settingsProjectsLabel" = "Проекты";
 "settingsProjectsMoveChoose" = "Выберите проект";

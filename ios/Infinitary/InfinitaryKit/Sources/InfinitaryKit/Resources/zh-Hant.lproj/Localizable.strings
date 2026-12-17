@@ -5698,6 +5698,7 @@
 "settingsIntegrationsThroughCli" = "透過 GitHub CLI";
 "settingsIntegrationsTitle" = "整合";
 "settingsIntegrationsUnreachable" = "連不上它";
+"settingsIntegrationsUseOnUnread" = "無法讀取。請重新選擇";
 "settingsKeepHomeFailed" = "大副沒能保留其中一個。請再試一次。";
 "settingsKeepHomeHere" = "保留這個";
 "settingsKeepHomeLabel" = "兩個大副";
@@ -6195,6 +6196,9 @@
 "settingsProjectsFolderSave" = "儲存";
 "settingsProjectsFolderUseDefault" = "使用預設";
 "settingsProjectsGroupNameDescription" = "你的專案會保留它的任務編號前綴 %1$@ 和歷史。每個存放庫保留自己的名稱。";
+"settingsProjectsIntegrations" = "整合";
+"settingsProjectsIntegrationsDescription" = "受「用於」限制、這個專案的工作可以使用的連線。在 設定 → 整合 中變更連線的「用於」。";
+"settingsProjectsIntegrationsNone" = "沒有。它的工作只能使用「用於」為所有專案的連線。";
 "settingsProjectsIntro" = "在這裡加入專案或請你的大副加入，開啟專案就能更改它的運作方式。每一列只顯示和新專案不同的設定；新專案預設在專案所在處以 pull request 提出、合併前等你同意、使用預設謹慎度，並在自動選擇的電腦上執行。";
 "settingsProjectsLabel" = "專案";
 "settingsProjectsMoveChoose" = "選擇專案";

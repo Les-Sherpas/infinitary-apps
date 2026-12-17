@@ -8,6 +8,7 @@ import {
   type IntegrationView,
 } from "@shared/integrations";
 import { useRef } from "react";
+import { menuItemForUseOn, type UseOnProject, UseOnTag } from "../accounts/UseOnPanel";
 import { Badge, Button, RowMenu, StatusDot, type StatusDotTone } from "../design";
 import { forgeRowView } from "./ForgeSection";
 import { type GoogleClientState, googleNextWords } from "./GoogleClientSetup";
@@ -136,6 +137,7 @@ export function IntegrationRow({
   onPause,
   onRemove,
   onEditCommand,
+  useOn,
   place,
 }: {
   integration: IntegrationView;
@@ -156,6 +158,12 @@ export function IntegrationRow({
   onPause: (paused: boolean) => void;
   onRemove: () => void;
   onEditCommand?: ((trigger: HTMLButtonElement) => void) | undefined;
+  /**
+   * Use on (docs/integrations.md, "Use on"): the menu item opens the
+   * projects picker under the row, and a limited row shows its quiet tag.
+   * Absent on a code host's row, which takes none.
+   */
+  useOn?: { projects: readonly UseOnProject[]; onOpen: () => void } | undefined;
 }) {
   const row = integrationRowView(integration, way);
   const menu = useRef<HTMLSpanElement>(null);
@@ -235,6 +243,7 @@ export function IntegrationRow({
         ) : (
           <Badge tone="ok">{row.badge}</Badge>
         )}
+        {useOn && <UseOnTag useOn={integration.useOn} projects={useOn.projects} />}
         <span className="fm-forges-sub">{integrationRowSub(integration, way, place)}</span>
       </span>
       <span className="fm-forges-action">
@@ -282,6 +291,16 @@ export function IntegrationRow({
               detail: m.settingsIntegrationsPauseDetail(),
               onSelect: () => onPause(!integration.paused),
             },
+            ...(useOn && integration.takesUseOn
+              ? [
+                  integration.useOnUnread
+                    ? {
+                        ...menuItemForUseOn(undefined, useOn.onOpen),
+                        detail: m.settingsIntegrationsUseOnUnread(),
+                      }
+                    : menuItemForUseOn(integration.useOn, useOn.onOpen),
+                ]
+              : []),
             { separator: true },
             ...(integration.kind === "mcp" && integration.signIn
               ? [{ id: "sign-in", label: m.settingsIntegrationsSignInAgain(), onSelect: onSignIn }]

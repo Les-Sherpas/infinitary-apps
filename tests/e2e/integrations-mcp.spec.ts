@@ -209,8 +209,8 @@ test("an MCP server added from Settings by keys alone shows its own tools, and a
     await pressKey(trigger, "Enter");
     const item = page.getByRole("menu", { name: label }).getByRole("menuitem", { name: edit });
     await expect(item).toBeVisible();
-    await page.keyboard.press("ArrowDown");
-    await page.keyboard.press("ArrowDown");
+    // Paused, Use on and Check now come first (docs/integrations.md, "Settings -> Integrations").
+    for (let step = 0; step < 3; step++) await page.keyboard.press("ArrowDown");
     await expect(item).toBeFocused();
     await page.keyboard.press("Enter");
     const editor = tab.getByRole("form", { name: edit });

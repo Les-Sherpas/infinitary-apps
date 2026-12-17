@@ -6379,6 +6379,7 @@
     <string name="settingsIntegrationsThroughCli">qua GitHub CLI</string>
     <string name="settingsIntegrationsTitle">Tích hợp</string>
     <string name="settingsIntegrationsUnreachable">không thể liên lạc</string>
+    <string name="settingsIntegrationsUseOnUnread">Không đọc được. Hãy chọn lại</string>
     <string name="settingsKeepHomeFailed">Thuyền phó không thể giữ lại một bản. Hãy thử lại.</string>
     <string name="settingsKeepHomeHere">Giữ bản này</string>
     <string name="settingsKeepHomeLabel">Hai thuyền phó</string>
@@ -6912,6 +6913,9 @@
     <string name="settingsProjectsFolderSave">Lưu</string>
     <string name="settingsProjectsFolderUseDefault">Dùng mặc định</string>
     <string name="settingsProjectsGroupNameDescription">Dự án của bạn vẫn giữ mã %1$s và lịch sử của nó. Mỗi kho lưu trữ giữ nguyên tên riêng.</string>
+    <string name="settingsProjectsIntegrations">Tích hợp</string>
+    <string name="settingsProjectsIntegrationsDescription">Các kết nối bị giới hạn bởi mục Dùng cho mà công việc của dự án này có thể dùng. Đổi mục Dùng cho của một kết nối trong Cài đặt → Tích hợp.</string>
+    <string name="settingsProjectsIntegrationsNone">Không có. Công việc của dự án chỉ dùng được các kết nối đặt Tất cả dự án.</string>
     <string name="settingsProjectsIntro">Thêm dự án tại đây hoặc nhờ thuyền phó, và mở một dự án để chỉnh cách vận hành. Mỗi dòng chỉ nêu những điểm khác với dự án mới: mặc định dự án mới được đề xuất dưới dạng pull request tại nơi lưu trữ, chờ bạn đồng ý trước khi gộp, dùng Độ kỹ lưỡng Mặc định và chạy trên máy tính được chọn tự động.</string>
     <string name="settingsProjectsLabel">Dự án</string>
     <string name="settingsProjectsMoveChoose">Chọn một dự án</string>

@@ -7509,6 +7509,7 @@
     <string name="settingsIntegrationsThroughCli">عبر GitHub CLI</string>
     <string name="settingsIntegrationsTitle">التكاملات</string>
     <string name="settingsIntegrationsUnreachable">تعذّر الوصول إليه</string>
+    <string name="settingsIntegrationsUseOnUnread">تعذّرت قراءته. اختر مجددًا</string>
     <string name="settingsKeepHomeFailed">تعذّر على نائب القبطان الإبقاء على أحدهما. حاول مرة أخرى.</string>
     <string name="settingsKeepHomeHere">الإبقاء على هذا</string>
     <string name="settingsKeepHomeLabel">نائبا قبطان</string>
@@ -8102,6 +8103,9 @@
     <string name="settingsProjectsFolderSave">حفظ</string>
     <string name="settingsProjectsFolderUseDefault">استخدام الافتراضي</string>
     <string name="settingsProjectsGroupNameDescription">يحتفظ مشروعك برمزه %1$s وسجله. ويحتفظ كل مستودع باسمه.</string>
+    <string name="settingsProjectsIntegrations">التكاملات</string>
+    <string name="settingsProjectsIntegrationsDescription">الاتصالات المقيّدة بـ«الاستخدام في» التي يمكن أن يصل إليها عمل هذا المشروع. غيّر «الاستخدام في» لاتصال من الإعدادات ← التكاملات.</string>
+    <string name="settingsProjectsIntegrationsNone">لا شيء. لا يصل عمله إلا إلى الاتصالات المضبوطة على كل المشاريع.</string>
     <string name="settingsProjectsIntro">أضف مشروعًا هنا أو اطلب ذلك من نائب القبطان، وافتح مشروعًا لتغيير طريقة عمله. لا يذكر الصف إلا ما يختلف عن المشروع الجديد، الذي يُقدَّم كطلبات سحب حيث يُستضاف، وينتظر كلمتك قبل الدمج، ويأخذ العناية الافتراضية، ويعمل على حاسوب يُختار تلقائيًا.</string>
     <string name="settingsProjectsLabel">المشاريع</string>
     <string name="settingsProjectsMoveChoose">اختر مشروعًا</string>

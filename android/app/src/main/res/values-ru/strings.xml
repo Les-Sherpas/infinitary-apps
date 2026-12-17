@@ -7057,6 +7057,7 @@
     <string name="settingsIntegrationsThroughCli">через GitHub CLI</string>
     <string name="settingsIntegrationsTitle">Интеграции</string>
     <string name="settingsIntegrationsUnreachable">не удалось связаться</string>
+    <string name="settingsIntegrationsUseOnUnread">Не удалось прочитать. Выберите снова</string>
     <string name="settingsKeepHomeFailed">Ваш старпом не смог выполнить выбор. Попробуйте снова.</string>
     <string name="settingsKeepHomeHere">Оставить этот</string>
     <string name="settingsKeepHomeLabel">Два старпома</string>
@@ -7626,6 +7627,9 @@
     <string name="settingsProjectsFolderSave">Сохранить</string>
     <string name="settingsProjectsFolderUseDefault">Использовать по умолчанию</string>
     <string name="settingsProjectsGroupNameDescription">Ваш проект сохраняет префикс задач %1$s и свою историю. Каждый репозиторий сохраняет своё имя.</string>
+    <string name="settingsProjectsIntegrations">Интеграции</string>
+    <string name="settingsProjectsIntegrationsDescription">Подключения, ограниченные «Использовать в», к которым может обращаться работа этого проекта. Изменить «Использовать в» для подключения можно в разделе «Настройки → Интеграции».</string>
+    <string name="settingsProjectsIntegrationsNone">Нет. Работа проекта обращается только к подключениям с вариантом «Все проекты».</string>
     <string name="settingsProjectsIntro">Добавьте проект здесь или попросите об этом старпома. Откройте проект, чтобы изменить, как он работает. В строке проекта указано только то, что настроено иначе, чем у нового: изменения нового проекта предлагаются пул-реквестами там, где он размещён, ждут вашего слова перед слиянием, проверяются с тщательностью «Стандартно», а сам проект работает на автоматически выбранном компьютере.</string>
     <string name="settingsProjectsLabel">Проекты</string>
     <string name="settingsProjectsMoveChoose">Выберите проект</string>
