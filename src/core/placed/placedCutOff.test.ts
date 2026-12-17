@@ -9,6 +9,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { computerSelectors, homeAttachment } from "../../../tests/helpers/accountSelectors";
 import { startStubApi } from "../../../tests/helpers/anthropicDialect";
 import { claimedPort } from "../../../tests/helpers/claimedPort";
+import { keepCrewGroupsOff } from "../../../tests/helpers/crewGroupsOff";
 import { manualClock } from "../../../tests/helpers/manualClock";
 import { piStubRuntime } from "../../../tests/helpers/piStubRuntime";
 import { homeWorkspace } from "../../../tests/helpers/placedHome";
@@ -71,6 +72,8 @@ import { RepoRegistry } from "../workspace/repoRegistry";
 import { WorkspaceService } from "../workspace/workspaceService";
 import { PlacedSessions } from "./placedSessions";
 import { WorkDevices } from "./workDevices";
+
+keepCrewGroupsOff();
 
 /**
  * A task on a computer that runs work while that computer's own sign-in is
