@@ -8,6 +8,7 @@ import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
 import com.getinfinitary.kit.PhoneContract
@@ -91,6 +92,32 @@ class PhoneHomeUpdateScreensTest : PhoneScreenFixture() {
         compose.onNodeWithTag("home-update-line").assertTextEquals("Version 0.7.2-alpha.590 is available. Checked 3h ago.")
         compose.onNodeWithTag("home-update-check").assertDoesNotExist()
         picture("home-update-line-offered")
+    }
+
+    /**
+     * The captain's choice on the saving line (review of this change): while the computer saves work, the row and the
+     * line under the message box count the tasks it waits on, and the row keeps their names closed under Running tasks.
+     */
+    @Test fun whileSavingTheRowCountsTheTasksAndKeepsTheirNamesClosed() {
+        val saving = fixture(3, checkedAt = null).replace(""""step":"offered","waitingFor":[]""", """"step":"saving","waitingFor":${RUNNING_TASKS.take(3).joinToString(",", "[", "]") { PhoneJson.write(kotlinx.serialization.json.JsonPrimitive(it)) }}""")
+        val computer = StandInComputer(mapOf(PhoneRequest.`homeUpdate`.raw to PhoneJson.parse(saving)))
+        inReach(computer, changes = listOf(PhoneContract.homeUpdate))
+        until { computer.answer(); compose.onAllNodesWithTag("home-update-line").fetchSemanticsNodes().isNotEmpty() }
+        val counted = "Saving work on Studio. Waiting for 3 running tasks to finish what they are running."
+        compose.onNodeWithTag("home-update-line").assertTextEquals(counted)
+        picture("home-update-saving-line")
+        compose.onNodeWithTag("settings-button").performClick()
+        compose.onNodeWithTag("settings-computer").performClick()
+        until { computer.answer(); status() == counted }
+        compose.onNodeWithTag("settings-sheet").performScrollToNode(hasTestTag("home-update-later"))
+        compose.onNodeWithText(RUNNING_TASKS[0]).assertDoesNotExist()
+        picture("home-update-saving-row")
+        compose.onNodeWithTag("home-update-stops-toggle").assertTextEquals("Running tasks (3)").performClick()
+        compose.onNodeWithTag("home-update-stops-list").assertIsDisplayed()
+        compose.onNodeWithText(RUNNING_TASKS[0]).assertExists()
+        compose.onNodeWithTag("settings-sheet").performScrollToNode(hasTestTag("home-update-later"))
+        compose.onNodeWithTag("home-update-later").assertIsDisplayed()
+        picture("home-update-saving-row-open")
     }
 
     @Test fun confirmationWithNoRunningTask() {

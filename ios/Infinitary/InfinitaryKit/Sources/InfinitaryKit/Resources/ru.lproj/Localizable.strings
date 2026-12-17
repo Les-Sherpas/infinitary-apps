@@ -7541,7 +7541,6 @@
 "viewHomeUpdateSaving" = "Сохранение работы на компьютере %1$@.";
 "viewHomeUpdateStarting" = "Запуск обновления на компьютере %1$@.";
 "viewHomeUpdateTryAgain" = "Попробовать снова";
-"viewHomeUpdateWaitingFor" = "Ожидание, пока завершится текущая работа: %1$@.";
 "viewLineControlOff" = "отсюда управлять нельзя";
 "viewModelCheckUpdateThere" = "Обновите Infinitary на компьютере %1$@, чтобы проверять новые модели отсюда.";
 "viewOwnListOutOfReach" = "Компьютер %1$@ вне досягаемости. Попробуйте снова, когда он вернётся.";

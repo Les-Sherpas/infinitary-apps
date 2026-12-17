@@ -90,7 +90,7 @@ public struct PhoneHomeUpdate: Decodable, Equatable, Sendable {
         case "saving":
             let saving = PhoneMessages.viewHomeUpdateSaving(name: name)
             guard !waitingFor.isEmpty else { return saving }
-            return saving + " " + PhoneMessages.viewHomeUpdateWaitingFor(tasks: PhoneFormats.list(waitingFor))
+            return saving + " " + PhoneMessages.settingsHomeUpdateWaitingCount(count: waitingFor.count)
         case "restarting": return PhoneMessages.viewHomeUpdateRestarting(name: name)
         case "resuming": return PhoneMessages.viewHomeUpdateResuming(name: name)
         case "failed":

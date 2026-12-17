@@ -8884,7 +8884,6 @@
     <string name="viewHomeUpdateSaving">Salvando o trabalho em %1$s.</string>
     <string name="viewHomeUpdateStarting">Iniciando a atualização em %1$s.</string>
     <string name="viewHomeUpdateTryAgain">Tentar de novo</string>
-    <string name="viewHomeUpdateWaitingFor">Esperando %1$s terminar o que está rodando.</string>
     <string name="viewLineControlOff">não pode ser controlado daqui</string>
     <string name="viewModelCheckUpdateThere">Atualize o Infinitary em %1$s antes de verificar novos modelos aqui.</string>
     <string name="viewOwnListOutOfReach">%1$s está fora de alcance. Tente de novo quando ele voltar.</string>

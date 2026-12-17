@@ -4,7 +4,7 @@
       "id": "phones-check-first-mates-computer",
       "kind": "improvement",
       "title": "Check for updates from your phone",
-      "body": "On your iPhone, iPad or Android phone, the computer's page in Settings now has Check for updates beside Update, and says when that computer last checked, such as Version 0.7.2-alpha.590 is available. Checked 3h ago. A check that cannot reach the update source keeps the version already found. Update's question now says how many tasks and background jobs it stops and which computers follow, with the names in a list you can open.",
+      "body": "On your iPhone, iPad or Android phone, the computer's page in Settings now has Check for updates beside Update, and says when that computer last checked, such as Version 0.7.2-alpha.590 is available. Checked 3h ago. A check that cannot reach the update source keeps the version already found. Update's question now says how many tasks and background jobs it stops and which computers follow, with the names in a list you can open. While the computer saves its work, the phone counts the tasks it waits for and keeps their names in the same list.",
       "area": "updates",
       "picture": {
         "dark": "phones-check-first-mates-computer-dark.webp",

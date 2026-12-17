@@ -67,6 +67,9 @@ struct PhoneHomeUpdateControls: View {
             Text(PhoneMessages.viewHomeUpdateRow(name: name)).font(PhoneFont.headline)
             Text(rowStatus).font(PhoneFont.callout).foregroundStyle(PhoneTheme.secondary)
                 .accessibilityIdentifier("home-update-status")
+            if !restarting, let update, update.step == "saving", !update.waitingFor.isEmpty {
+                PhoneHomeUpdateNames(label: PhoneMessages.settingsHomeUpdateStopsTasksLabel(), tasks: update.waitingFor, jobsBy: [])
+            }
             buttons
         }
     }
@@ -142,12 +145,8 @@ private struct PhoneHomeUpdateConfirm: View {
     let name: String
     let notNow: () -> Void
     let update: () -> Void
-    @State private var listOpen = false
     /// The sheet takes its content's height, so the buttons sit right under the lines at every count.
     @State private var height: CGFloat = 320
-
-    /// The most the names take before they scroll inside their box.
-    private static let listHeight: CGFloat = 200
 
     var body: some View {
         ScrollView {
@@ -166,22 +165,7 @@ private struct PhoneHomeUpdateConfirm: View {
                     }
                 }
                 if confirm.listed > 0 {
-                    Button { listOpen.toggle() } label: {
-                        HStack(spacing: PhoneTheme.space2) {
-                            Text(verbatim: "\(PhoneMessages.settingsHomeUpdateStopsList()) (\(confirm.listed.formatted()))")
-                                .font(PhoneFont.callout).foregroundStyle(PhoneTheme.text)
-                            Spacer(minLength: 0)
-                            Image(systemName: listOpen ? "chevron.up" : "chevron.down")
-                                .font(PhoneFont.caption).foregroundStyle(PhoneTheme.secondary).accessibilityHidden(true)
-                        }
-                        .frame(minHeight: 44).contentShape(Rectangle())
-                    }
-                    .buttonStyle(.plain).accessibilityIdentifier("home-update-stops-toggle")
-                    if listOpen {
-                        ScrollView { names.padding(.trailing, PhoneTheme.space2) }
-                            .frame(maxHeight: Self.listHeight).fixedSize(horizontal: false, vertical: true)
-                            .accessibilityIdentifier("home-update-stops-list")
-                    }
+                    PhoneHomeUpdateNames(label: PhoneMessages.settingsHomeUpdateStopsList(), tasks: confirm.tasks, jobsBy: confirm.jobsBy)
                 }
                 PhoneChoiceRow {
                     Button(PhoneMessages.viewHomeUpdateNotNow(), action: notNow)
@@ -197,21 +181,53 @@ private struct PhoneHomeUpdateConfirm: View {
         }
         .presentationDetents([.height(height)]).presentationDragIndicator(.visible).phoneSheetSurface()
     }
+}
+
+/// Task names and whose background jobs stop, closed under a toggle that counts them (the captain: "this gigantic text
+/// blob is bad UX that needs improvement"): open, one row per name in a box of capped height, so what follows stays in
+/// reach. The confirmation lists what stops under What stops, and the computer's row what a save waits on.
+struct PhoneHomeUpdateNames: View {
+    let label: String
+    let tasks: [String]
+    let jobsBy: [PhoneHomeUpdate.JobsBy]
+    @State private var open = false
+
+    /// The most the names take before they scroll inside their box.
+    private static let listHeight: CGFloat = 200
+
+    var body: some View {
+        Button { open.toggle() } label: {
+            HStack(spacing: PhoneTheme.space2) {
+                Text(verbatim: "\(label) (\((tasks.count + jobsBy.count).formatted()))")
+                    .font(PhoneFont.callout).foregroundStyle(PhoneTheme.text)
+                Spacer(minLength: 0)
+                Image(systemName: open ? "chevron.up" : "chevron.down")
+                    .font(PhoneFont.caption).foregroundStyle(PhoneTheme.secondary).accessibilityHidden(true)
+            }
+            .frame(minHeight: 44).contentShape(Rectangle())
+        }
+        .buttonStyle(.plain).accessibilityIdentifier("home-update-stops-toggle")
+        if open {
+            ScrollView { names.padding(.trailing, PhoneTheme.space2) }
+                .frame(maxHeight: Self.listHeight).fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("home-update-stops-list")
+        }
+    }
 
     /// One row per running task, then whose background jobs stop, each with how many.
     private var names: some View {
         VStack(alignment: .leading, spacing: PhoneTheme.space3) {
-            if !confirm.tasks.isEmpty {
+            if !tasks.isEmpty {
                 section(PhoneMessages.settingsHomeUpdateStopsTasksLabel()) {
-                    ForEach(Array(confirm.tasks.enumerated()), id: \.offset) { _, task in
+                    ForEach(Array(tasks.enumerated()), id: \.offset) { _, task in
                         Text(task).font(PhoneFont.callout).foregroundStyle(PhoneTheme.secondary)
                             .fixedSize(horizontal: false, vertical: true).frame(maxWidth: .infinity, alignment: .leading)
                     }
                 }
             }
-            if !confirm.jobsBy.isEmpty {
+            if !jobsBy.isEmpty {
                 section(PhoneMessages.settingsHomeUpdateStopsJobsLabel()) {
-                    ForEach(Array(confirm.jobsBy.enumerated()), id: \.offset) { _, owner in
+                    ForEach(Array(jobsBy.enumerated()), id: \.offset) { _, owner in
                         HStack(alignment: .firstTextBaseline, spacing: PhoneTheme.space3) {
                             Text(owner.task).font(PhoneFont.callout).foregroundStyle(PhoneTheme.secondary)
                                 .fixedSize(horizontal: false, vertical: true).frame(maxWidth: .infinity, alignment: .leading)

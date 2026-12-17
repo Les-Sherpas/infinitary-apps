@@ -61,10 +61,11 @@ struct PhoneHomeUpdateTests {
         #expect(!elsewhere.offersUpdate)
         #expect(elsewhere.line(name: "Mac mini", checks: true, now: 0) == elsewhere.problem)
         let saving = PhoneHomeUpdate(version: "0.7.2-alpha.585", offered: "0.7.2-alpha.590", step: "saving",
-                                     waitingFor: ["Fix the footer"])
+                                     waitingFor: ["Fix the footer", "Plan the release"])
         #expect(saving.offersLater && !saving.offersUpdate && saving.aboutToRestart && saving.underWay)
+        // The captain's choice on the saving line: a count, with the names in a closed list on the computer's row.
         #expect(saving.line(name: "Mac mini", checks: true, now: 0)
-            == "Saving work on Mac mini. Waiting for Fix the footer to finish what is running.")
+            == "Saving work on Mac mini. Waiting for 2 running tasks to finish what they are running.")
     }
 
     /// The captain's "this gigantic text blob is bad UX": the open lines carry counts, the computers that follow and

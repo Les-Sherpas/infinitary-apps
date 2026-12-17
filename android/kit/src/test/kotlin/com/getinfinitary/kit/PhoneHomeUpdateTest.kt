@@ -90,9 +90,12 @@ class PhoneHomeUpdateTest {
         )
         assertFalse(elsewhere.offersUpdate)
         assertEquals(elsewhere.problem, elsewhere.line("Mac mini", checks = true, now = 0.0))
-        val saving = PhoneHomeUpdate(version = "0.7.2-alpha.585", offered = "0.7.2-alpha.590", step = "saving", waitingFor = listOf("Fix the footer"))
+        val saving = PhoneHomeUpdate(
+            version = "0.7.2-alpha.585", offered = "0.7.2-alpha.590", step = "saving", waitingFor = listOf("Fix the footer", "Plan the release"),
+        )
         assertTrue(saving.offersLater && !saving.offersUpdate && saving.aboutToRestart && saving.underWay)
-        assertEquals("Saving work on Mac mini. Waiting for Fix the footer to finish what is running.", saving.line("Mac mini", checks = true, now = 0.0))
+        // The captain's choice on the saving line: a count, with the names in a closed list on the computer's row.
+        assertEquals("Saving work on Mac mini. Waiting for 2 running tasks to finish what they are running.", saving.line("Mac mini", checks = true, now = 0.0))
     }
 
     /**
@@ -154,10 +157,10 @@ class PhoneHomeUpdateTest {
 
     /** Update, Update later and Check for updates, with no arguments, are the changes a reading-only phone sends beside plain words. */
     @Test fun sendsTheUpdateAsksWhileReading() {
-        assertTrue(PhoneSessionHomeUpdate.ask(PhoneRequest.`homeUpdateInstall`.raw, emptyList()))
-        assertTrue(PhoneSessionHomeUpdate.ask(PhoneRequest.`homeUpdateLater`.raw, emptyList()))
-        assertTrue(PhoneSessionHomeUpdate.ask(PhoneRequest.`homeUpdateCheck`.raw, emptyList()))
-        assertFalse(PhoneSessionHomeUpdate.ask(PhoneRequest.`homeUpdateInstall`.raw, listOf(kotlinx.serialization.json.JsonPrimitive("0.7.2-alpha.590"))))
-        assertFalse(PhoneSessionHomeUpdate.ask(PhoneRequest.`homeUpdate`.raw, emptyList()))
+        assertTrue(PhoneSessionHomeUpdate.homeUpdateAsk(PhoneRequest.`homeUpdateInstall`.raw, emptyList()))
+        assertTrue(PhoneSessionHomeUpdate.homeUpdateAsk(PhoneRequest.`homeUpdateLater`.raw, emptyList()))
+        assertTrue(PhoneSessionHomeUpdate.homeUpdateAsk(PhoneRequest.`homeUpdateCheck`.raw, emptyList()))
+        assertFalse(PhoneSessionHomeUpdate.homeUpdateAsk(PhoneRequest.`homeUpdateInstall`.raw, listOf(kotlinx.serialization.json.JsonPrimitive("0.7.2-alpha.590"))))
+        assertFalse(PhoneSessionHomeUpdate.homeUpdateAsk(PhoneRequest.`homeUpdate`.raw, emptyList()))
     }
 }

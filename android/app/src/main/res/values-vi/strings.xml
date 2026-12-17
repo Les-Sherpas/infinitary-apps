@@ -8348,7 +8348,6 @@
     <string name="viewHomeUpdateSaving">Đang lưu công việc trên %1$s.</string>
     <string name="viewHomeUpdateStarting">Đang bắt đầu cập nhật trên %1$s.</string>
     <string name="viewHomeUpdateTryAgain">Thử lại</string>
-    <string name="viewHomeUpdateWaitingFor">Đang chờ %1$s hoàn tất phần đang chạy.</string>
     <string name="viewLineControlOff">không điều khiển được từ đây</string>
     <string name="viewModelCheckUpdateThere">Cập nhật Infinitary trên %1$s trước khi kiểm tra mô hình mới ở đây.</string>
     <string name="viewOwnListOutOfReach">%1$s đang ngoài tầm với. Hãy thử lại khi máy trở lại.</string>

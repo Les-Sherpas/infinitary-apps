@@ -8348,7 +8348,6 @@
     <string name="viewHomeUpdateSaving">%1$s에서 작업을 저장하고 있어요.</string>
     <string name="viewHomeUpdateStarting">%1$s에서 업데이트를 시작하고 있어요.</string>
     <string name="viewHomeUpdateTryAgain">다시 시도</string>
-    <string name="viewHomeUpdateWaitingFor">%1$s이 실행 중인 일을 마치기를 기다리고 있어요.</string>
     <string name="viewLineControlOff">여기서 조작할 수 없음</string>
     <string name="viewModelCheckUpdateThere">여기서 새 모델을 확인하려면 %1$s의 Infinitary를 업데이트하세요.</string>
     <string name="viewOwnListOutOfReach">%1$s에 연락이 닿지 않습니다. 다시 연락이 닿으면 다시 시도하세요.</string>

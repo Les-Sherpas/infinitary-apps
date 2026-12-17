@@ -9688,7 +9688,6 @@
     <string name="viewHomeUpdateSaving">جارٍ حفظ العمل على %1$s.</string>
     <string name="viewHomeUpdateStarting">جارٍ بدء التحديث على %1$s.</string>
     <string name="viewHomeUpdateTryAgain">حاول مرة أخرى</string>
-    <string name="viewHomeUpdateWaitingFor">في انتظار أن تُنهي %1$s ما يعمل الآن.</string>
     <string name="viewLineControlOff">لا يمكن التحكم فيه من هنا</string>
     <string name="viewModelCheckUpdateThere">حدّث Infinitary على %1$s قبل التحقق من نماذج جديدة هنا.</string>
     <string name="viewOwnListOutOfReach">%1$s خارج المتناول. حاول مرة أخرى عند عودته.</string>

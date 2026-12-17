@@ -7023,7 +7023,6 @@
   {"said":{"m":"viewHomeUpdateSaving","a":{"name":"‹name›"}},"words":"Saving work on ‹name›."},
   {"said":{"m":"viewHomeUpdateStarting","a":{"name":"‹name›"}},"words":"Starting the update on ‹name›."},
   {"said":{"m":"viewHomeUpdateTryAgain"},"words":"Try again"},
-  {"said":{"m":"viewHomeUpdateWaitingFor","a":{"tasks":"‹tasks›"}},"words":"Waiting for ‹tasks› to finish what is running."},
   {"said":{"m":"viewLineControlOff"},"words":"cannot be controlled from here"},
   {"said":{"m":"viewModelCheckUpdateThere","a":{"mac":"‹mac›"}},"words":"Update Infinitary on ‹mac› before checking for new models here."},
   {"said":{"m":"viewOwnListOutOfReach","a":{"mac":"‹mac›"}},"words":"‹mac› is out of reach. Try again once it is back."},

@@ -7541,7 +7541,6 @@
 "viewHomeUpdateSaving" = "Đang lưu công việc trên %1$@.";
 "viewHomeUpdateStarting" = "Đang bắt đầu cập nhật trên %1$@.";
 "viewHomeUpdateTryAgain" = "Thử lại";
-"viewHomeUpdateWaitingFor" = "Đang chờ %1$@ hoàn tất phần đang chạy.";
 "viewLineControlOff" = "không điều khiển được từ đây";
 "viewModelCheckUpdateThere" = "Cập nhật Infinitary trên %1$@ trước khi kiểm tra mô hình mới ở đây.";
 "viewOwnListOutOfReach" = "%1$@ đang ngoài tầm với. Hãy thử lại khi máy trở lại.";

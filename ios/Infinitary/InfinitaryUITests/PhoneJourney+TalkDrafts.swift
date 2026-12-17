@@ -145,7 +145,8 @@ extension PhoneJourney {
         picture("home-update-confirm")
         waitForSteadyTarget(confirmUpdate)
         tapOnPhone(confirmUpdate, repeatDiscarded: false)
-        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "label BEGINSWITH %@", "Saving work on Test Mac mini."),
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "label == %@",
+                                                         "Saving work on Test Mac mini. Waiting for 1 running task to finish what it is running."),
                                              object: updateLine, timeout: 20), .completed, app.debugDescription)
         let updateLater = app.buttons["home-update-later"]
         XCTAssertTrue(updateLater.waitForPresence(timeout: 10), app.debugDescription)

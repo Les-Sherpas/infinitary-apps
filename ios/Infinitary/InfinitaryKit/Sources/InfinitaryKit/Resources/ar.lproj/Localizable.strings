@@ -7541,7 +7541,6 @@
 "viewHomeUpdateSaving" = "جارٍ حفظ العمل على %1$@.";
 "viewHomeUpdateStarting" = "جارٍ بدء التحديث على %1$@.";
 "viewHomeUpdateTryAgain" = "حاول مرة أخرى";
-"viewHomeUpdateWaitingFor" = "في انتظار أن تُنهي %1$@ ما يعمل الآن.";
 "viewLineControlOff" = "لا يمكن التحكم فيه من هنا";
 "viewModelCheckUpdateThere" = "حدّث Infinitary على %1$@ قبل التحقق من نماذج جديدة هنا.";
 "viewOwnListOutOfReach" = "%1$@ خارج المتناول. حاول مرة أخرى عند عودته.";

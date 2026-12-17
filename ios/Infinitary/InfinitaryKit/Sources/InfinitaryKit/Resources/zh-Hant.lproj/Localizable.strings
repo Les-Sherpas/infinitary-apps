@@ -7541,7 +7541,6 @@
 "viewHomeUpdateSaving" = "正在 %1$@ 上儲存工作。";
 "viewHomeUpdateStarting" = "正在 %1$@ 上開始更新。";
 "viewHomeUpdateTryAgain" = "再試一次";
-"viewHomeUpdateWaitingFor" = "正在等待 %1$@ 完成正在執行的內容。";
 "viewLineControlOff" = "無法從這裡控制";
 "viewModelCheckUpdateThere" = "請先更新 %1$@ 上的 Infinitary，再在這裡檢查新模型。";
 "viewOwnListOutOfReach" = "%1$@ 連絡不上。恢復連絡後請再試一次。";

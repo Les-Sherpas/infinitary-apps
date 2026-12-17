@@ -8348,7 +8348,6 @@
     <string name="viewHomeUpdateSaving">正在 %1$s 上儲存工作。</string>
     <string name="viewHomeUpdateStarting">正在 %1$s 上開始更新。</string>
     <string name="viewHomeUpdateTryAgain">再試一次</string>
-    <string name="viewHomeUpdateWaitingFor">正在等待 %1$s 完成正在執行的內容。</string>
     <string name="viewLineControlOff">無法從這裡控制</string>
     <string name="viewModelCheckUpdateThere">請先更新 %1$s 上的 Infinitary，再在這裡檢查新模型。</string>
     <string name="viewOwnListOutOfReach">%1$s 連絡不上。恢復連絡後請再試一次。</string>

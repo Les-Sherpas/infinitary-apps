@@ -75,18 +75,34 @@ extension PhoneJourney {
         XCTAssertTrue((asked["asks"] as? [String] ?? []).contains("inf:home-update:check"), "\(asked)")
         XCTAssertTrue(app.buttons["home-update"].exists, "A failed check keeps Update")
         picture("home-update-check-failed")
+        // The captain's choice on the saving line: while the computer saves work, the row counts the tasks it waits on
+        // and keeps their names closed under Running tasks.
+        _ = try await home("home-update", body: homeUpdateFixture(tasks: 3, checkedAgo: 3 * 3600, saving: true))
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "label == %@",
+                                                         "Saving work on Test Mac mini. Waiting for 3 running tasks to finish what they are running."),
+                                             object: status, timeout: 20), .completed, app.debugDescription)
+        let waiting = app.buttons["home-update-stops-toggle"]
+        XCTAssertTrue(waiting.waitForPresence(timeout: 10), app.debugDescription)
+        XCTAssertEqual(waiting.label, "Running tasks (3)")
+        XCTAssertFalse(app.staticTexts[Self.runningTasks[0]].exists, "The names wait closed")
+        picture("home-update-saving-row")
+        tapOnPhone(waiting, repeatDiscarded: false)
+        XCTAssertTrue(app.descendants(matching: .any)["home-update-stops-list"].waitForPresence(timeout: 10), app.debugDescription)
+        XCTAssertTrue(app.staticTexts[Self.runningTasks[0]].exists, app.debugDescription)
+        picture("home-update-saving-row-open")
         closeComputerDetails(repeatDiscarded: false)
     }
 
     /// The computer's answer as src/shared/homeUpdate.ts shapes it: a newer version offered, `tasks` running tasks whose
     /// work finishes first, seven background jobs of two of them, and two computers that follow by themselves.
     /// `checkFails` marks the release source unreachable (tests/helpers/phoneHome.ts).
-    func homeUpdateFixture(tasks count: Int, checkedAgo seconds: Double, checkFails: Bool = false) -> String {
+    /// `saving` puts the computer at saving its crew's work, waiting on those tasks.
+    func homeUpdateFixture(tasks count: Int, checkedAgo seconds: Double, checkFails: Bool = false, saving: Bool = false) -> String {
         let tasks = Array(Self.runningTasks.prefix(count))
         let jobsBy: [[String: Any]] = count == 0 ? [] : [["task": tasks[0], "jobs": 4]] + (count > 1 ? [["task": tasks[1], "jobs": 3]] : [])
         var update: [String: Any] = [
-            "version": "0.7.2-alpha.585", "channel": "alpha", "offered": "0.7.2-alpha.590", "step": "offered",
-            "waitingFor": [], "problem": NSNull(),
+            "version": "0.7.2-alpha.585", "channel": "alpha", "offered": "0.7.2-alpha.590", "step": saving ? "saving" : "offered",
+            "waitingFor": saving ? tasks : [], "problem": NSNull(),
             "stops": ["tasks": tasks, "jobs": jobsBy.reduce(0) { $0 + ($1["jobs"] as? Int ?? 0) }, "jobsBy": jobsBy],
             "checkedAt": ((Date().timeIntervalSince1970 - seconds) * 1000).rounded(),
             "followers": [

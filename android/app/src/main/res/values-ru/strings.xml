@@ -9152,7 +9152,6 @@
     <string name="viewHomeUpdateSaving">Сохранение работы на компьютере %1$s.</string>
     <string name="viewHomeUpdateStarting">Запуск обновления на компьютере %1$s.</string>
     <string name="viewHomeUpdateTryAgain">Попробовать снова</string>
-    <string name="viewHomeUpdateWaitingFor">Ожидание, пока завершится текущая работа: %1$s.</string>
     <string name="viewLineControlOff">отсюда управлять нельзя</string>
     <string name="viewModelCheckUpdateThere">Обновите Infinitary на компьютере %1$s, чтобы проверять новые модели отсюда.</string>
     <string name="viewOwnListOutOfReach">Компьютер %1$s вне досягаемости. Попробуйте снова, когда он вернётся.</string>

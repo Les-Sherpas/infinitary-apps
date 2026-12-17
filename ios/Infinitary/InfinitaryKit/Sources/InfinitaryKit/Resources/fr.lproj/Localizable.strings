@@ -7541,7 +7541,6 @@
 "viewHomeUpdateSaving" = "Enregistrement du travail sur %1$@.";
 "viewHomeUpdateStarting" = "Démarrage de la mise à jour sur %1$@.";
 "viewHomeUpdateTryAgain" = "Réessayer";
-"viewHomeUpdateWaitingFor" = "En attente que %1$@ termine ce qui est en cours.";
 "viewLineControlOff" = "ne peut pas être contrôlé d’ici";
 "viewModelCheckUpdateThere" = "Mettez à jour Infinitary sur %1$@ avant de rechercher de nouveaux modèles ici.";
 "viewOwnListOutOfReach" = "%1$@ est hors de portée. Réessayez une fois qu’il est de retour.";

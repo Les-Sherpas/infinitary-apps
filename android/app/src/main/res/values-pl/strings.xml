@@ -9152,7 +9152,6 @@
     <string name="viewHomeUpdateSaving">Zapisywanie pracy na komputerze %1$s.</string>
     <string name="viewHomeUpdateStarting">Uruchamianie aktualizacji na komputerze %1$s.</string>
     <string name="viewHomeUpdateTryAgain">Spróbuj ponownie</string>
-    <string name="viewHomeUpdateWaitingFor">Oczekiwanie, aż skończy się to, co jest uruchomione: %1$s.</string>
     <string name="viewLineControlOff">nie można nim sterować stąd</string>
     <string name="viewModelCheckUpdateThere">Zaktualizuj Infinitary na komputerze %1$s, zanim sprawdzisz tutaj, czy są nowe modele.</string>
     <string name="viewOwnListOutOfReach">Komputer %1$s jest poza zasięgiem. Spróbuj ponownie, gdy wróci.</string>

@@ -132,6 +132,10 @@ fun HomeUpdateControls(session: PhoneSession, row: Boolean = false) {
                     ?: update?.status(name, session.homeUpdateChecks, System.currentTimeMillis().toDouble(), checkFailed) ?: "", style = PhoneFonts.callout, color = palette.secondary,
                 modifier = Modifier.testTag("home-update-status"),
             )
+            val saving = update
+            if (!restarting && saving != null && saving.step == "saving" && saving.waitingFor.isNotEmpty()) {
+                HomeUpdateNames(PhoneMessages.`settingsHomeUpdateStopsTasksLabel`(), saving.waitingFor, emptyList())
+            }
             buttons()
         }
     } else if (line != null && (restarting || access != "full" || update?.underWay == true || update?.step == "failed")) {
@@ -177,7 +181,6 @@ private val STOPS_LIST_HEIGHT = 200.dp
 @Composable
 private fun HomeUpdateConfirmBody(confirm: PhoneHomeUpdate.Confirm) {
     val palette = LocalPalette.current
-    var open by remember { mutableStateOf(false) }
     Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(PhoneTheme.space3)) {
         Column(verticalArrangement = Arrangement.spacedBy(PhoneTheme.space2)) {
             confirm.lines.forEach { line ->
@@ -187,35 +190,47 @@ private fun HomeUpdateConfirmBody(confirm: PhoneHomeUpdate.Confirm) {
                 }
             }
         }
-        if (confirm.listed > 0) {
-            val label = PhoneMessages.`settingsHomeUpdateStopsList`() + " (" + NumberFormat.getIntegerInstance(PhoneFormats.locale).format(confirm.listed) + ")"
-            Row(
-                Modifier.fillMaxWidth().heightIn(min = 44.dp)
-                    .clickable(role = Role.Button) { open = !open }
-                    .testTag("home-update-stops-toggle"),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(PhoneTheme.space2),
+        if (confirm.listed > 0) HomeUpdateNames(PhoneMessages.`settingsHomeUpdateStopsList`(), confirm.tasks, confirm.jobsBy)
+    }
+}
+
+/**
+ * Task names and whose background jobs stop, closed under a toggle that counts them (the captain: "this gigantic text
+ * blob is bad UX that needs improvement"): open, one row per name in a box of capped height, so what follows stays in
+ * reach. The confirmation lists what stops under What stops, and the computer's row what a save waits on.
+ */
+@Composable
+private fun HomeUpdateNames(label: String, tasks: List<String>, jobsBy: List<PhoneHomeUpdate.JobsBy>) {
+    val palette = LocalPalette.current
+    var open by remember { mutableStateOf(false) }
+    Column(verticalArrangement = Arrangement.spacedBy(PhoneTheme.space2)) {
+        Row(
+            Modifier.fillMaxWidth().heightIn(min = 44.dp)
+                .clickable(role = Role.Button) { open = !open }
+                .testTag("home-update-stops-toggle"),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(PhoneTheme.space2),
+        ) {
+            val count = NumberFormat.getIntegerInstance(PhoneFormats.locale).format(tasks.size + jobsBy.size)
+            Text("$label ($count)", style = PhoneFonts.callout, color = palette.text, modifier = Modifier.weight(1f))
+            Icon(if (open) PhoneIcons.chevronUp else PhoneIcons.chevronDown, contentDescription = null, tint = palette.secondary, modifier = Modifier.size(18.dp))
+        }
+        if (open) {
+            Column(
+                Modifier.fillMaxWidth().heightIn(max = STOPS_LIST_HEIGHT).verticalScroll(rememberScrollState()).testTag("home-update-stops-list"),
+                verticalArrangement = Arrangement.spacedBy(PhoneTheme.space3),
             ) {
-                Text(label, style = PhoneFonts.callout, color = palette.text, modifier = Modifier.weight(1f))
-                Icon(if (open) PhoneIcons.chevronUp else PhoneIcons.chevronDown, contentDescription = null, tint = palette.secondary, modifier = Modifier.size(18.dp))
-            }
-            if (open) {
-                Column(
-                    Modifier.fillMaxWidth().heightIn(max = STOPS_LIST_HEIGHT).verticalScroll(rememberScrollState()).testTag("home-update-stops-list"),
-                    verticalArrangement = Arrangement.spacedBy(PhoneTheme.space3),
-                ) {
-                    if (confirm.tasks.isNotEmpty()) {
-                        StopsSection(PhoneMessages.`settingsHomeUpdateStopsTasksLabel`()) {
-                            confirm.tasks.forEach { Text(it, style = PhoneFonts.callout, color = palette.secondary) }
-                        }
+                if (tasks.isNotEmpty()) {
+                    StopsSection(PhoneMessages.`settingsHomeUpdateStopsTasksLabel`()) {
+                        tasks.forEach { Text(it, style = PhoneFonts.callout, color = palette.secondary) }
                     }
-                    if (confirm.jobsBy.isNotEmpty()) {
-                        StopsSection(PhoneMessages.`settingsHomeUpdateStopsJobsLabel`()) {
-                            confirm.jobsBy.forEach { owner ->
-                                Row(horizontalArrangement = Arrangement.spacedBy(PhoneTheme.space3)) {
-                                    Text(owner.task, style = PhoneFonts.callout, color = palette.secondary, modifier = Modifier.weight(1f))
-                                    Text(PhoneMessages.`settingsHomeUpdateStopsJobCount`(`count` = owner.jobs), style = PhoneFonts.micro, color = palette.warning)
-                                }
+                }
+                if (jobsBy.isNotEmpty()) {
+                    StopsSection(PhoneMessages.`settingsHomeUpdateStopsJobsLabel`()) {
+                        jobsBy.forEach { owner ->
+                            Row(horizontalArrangement = Arrangement.spacedBy(PhoneTheme.space3)) {
+                                Text(owner.task, style = PhoneFonts.callout, color = palette.secondary, modifier = Modifier.weight(1f))
+                                Text(PhoneMessages.`settingsHomeUpdateStopsJobCount`(`count` = owner.jobs), style = PhoneFonts.micro, color = palette.warning)
                             }
                         }
                     }

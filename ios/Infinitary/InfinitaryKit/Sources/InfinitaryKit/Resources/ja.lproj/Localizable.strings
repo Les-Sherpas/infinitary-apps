@@ -7541,7 +7541,6 @@
 "viewHomeUpdateSaving" = "%1$@ で作業を保存しています。";
 "viewHomeUpdateStarting" = "%1$@ でアップデートを開始しています。";
 "viewHomeUpdateTryAgain" = "もう一度試す";
-"viewHomeUpdateWaitingFor" = "%1$@ が実行中の処理を終えるのを待っています。";
 "viewLineControlOff" = "ここからは操作できません";
 "viewModelCheckUpdateThere" = "ここで新しいモデルを確認するには、%1$@ の Infinitary をアップデートしてください。";
 "viewOwnListOutOfReach" = "%1$@ と連絡がつきません。連絡がついたら、もう一度お試しください。";

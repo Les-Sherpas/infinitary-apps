@@ -8616,7 +8616,6 @@
     <string name="viewHomeUpdateSaving">Saving work on %1$s.</string>
     <string name="viewHomeUpdateStarting">Starting the update on %1$s.</string>
     <string name="viewHomeUpdateTryAgain">Try again</string>
-    <string name="viewHomeUpdateWaitingFor">Waiting for %1$s to finish what is running.</string>
     <string name="viewLineControlOff">cannot be controlled from here</string>
     <string name="viewModelCheckUpdateThere">Update Infinitary on %1$s before checking for new models here.</string>
     <string name="viewOwnListOutOfReach">%1$s is out of reach. Try again once it is back.</string>

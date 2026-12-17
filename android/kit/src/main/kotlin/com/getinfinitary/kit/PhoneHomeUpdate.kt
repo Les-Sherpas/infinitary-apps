@@ -80,7 +80,7 @@ data class PhoneHomeUpdate(
         "saving" -> {
             val saving = PhoneMessages.`viewHomeUpdateSaving`(`name` = name)
             if (waitingFor.isEmpty()) saving
-            else saving + " " + PhoneMessages.`viewHomeUpdateWaitingFor`(`tasks` = PhoneFormats.list(waitingFor))
+            else saving + " " + PhoneMessages.`settingsHomeUpdateWaitingCount`(`count` = waitingFor.size)
         }
         "restarting" -> PhoneMessages.`viewHomeUpdateRestarting`(`name` = name)
         "resuming" -> PhoneMessages.`viewHomeUpdateResuming`(`name` = name)

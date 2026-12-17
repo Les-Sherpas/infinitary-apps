@@ -7814,7 +7814,6 @@ object PhoneMessages {
     fun `viewHomeUpdateSaving`(`name`: String): String = PhoneWords.format("viewHomeUpdateSaving", listOf(`name`))
     fun `viewHomeUpdateStarting`(`name`: String): String = PhoneWords.format("viewHomeUpdateStarting", listOf(`name`))
     fun `viewHomeUpdateTryAgain`(): String = PhoneWords.format("viewHomeUpdateTryAgain", listOf())
-    fun `viewHomeUpdateWaitingFor`(`tasks`: String): String = PhoneWords.format("viewHomeUpdateWaitingFor", listOf(`tasks`))
     fun `viewLineControlOff`(): String = PhoneWords.format("viewLineControlOff", listOf())
     fun `viewModelCheckUpdateThere`(`mac`: String): String = PhoneWords.format("viewModelCheckUpdateThere", listOf(`mac`))
     fun `viewOwnListOutOfReach`(`mac`: String): String = PhoneWords.format("viewOwnListOutOfReach", listOf(`mac`))

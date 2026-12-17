@@ -7541,7 +7541,6 @@
 "viewHomeUpdateSaving" = "Zapisywanie pracy na komputerze %1$@.";
 "viewHomeUpdateStarting" = "Uruchamianie aktualizacji na komputerze %1$@.";
 "viewHomeUpdateTryAgain" = "Spróbuj ponownie";
-"viewHomeUpdateWaitingFor" = "Oczekiwanie, aż skończy się to, co jest uruchomione: %1$@.";
 "viewLineControlOff" = "nie można nim sterować stąd";
 "viewModelCheckUpdateThere" = "Zaktualizuj Infinitary na komputerze %1$@, zanim sprawdzisz tutaj, czy są nowe modele.";
 "viewOwnListOutOfReach" = "Komputer %1$@ jest poza zasięgiem. Spróbuj ponownie, gdy wróci.";

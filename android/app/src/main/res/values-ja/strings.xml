@@ -8348,7 +8348,6 @@
     <string name="viewHomeUpdateSaving">%1$s で作業を保存しています。</string>
     <string name="viewHomeUpdateStarting">%1$s でアップデートを開始しています。</string>
     <string name="viewHomeUpdateTryAgain">もう一度試す</string>
-    <string name="viewHomeUpdateWaitingFor">%1$s が実行中の処理を終えるのを待っています。</string>
     <string name="viewLineControlOff">ここからは操作できません</string>
     <string name="viewModelCheckUpdateThere">ここで新しいモデルを確認するには、%1$s の Infinitary をアップデートしてください。</string>
     <string name="viewOwnListOutOfReach">%1$s と連絡がつきません。連絡がついたら、もう一度お試しください。</string>
