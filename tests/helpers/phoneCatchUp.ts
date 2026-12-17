@@ -2,15 +2,14 @@ import type { Core } from "@core/index";
 import { seedTask } from "@core/tasks/seedTask";
 
 /**
- * What the test home lends the catch-up check's steps: its board task numbers, its away cards, its wait, and ways to
- * let go the phone's held board read (`hold-board-read`) and the task board's pushes held with it, each on its own.
+ * What the test home lends the catch-up check's steps: its board task numbers, its away cards, its wait, and the phone's
+ * held board read (`hold-board-read`), whose answer and the task board's pushes held with it each go on their own.
  */
 export type CatchUpHome = {
   nextBoardTask: () => number;
   awayCards: string[];
   until: (predicate: () => boolean) => Promise<void>;
-  letBoardPushesGo: () => void;
-  letBoardReadGo: () => void;
+  heldBoard: () => { released: { resolve: () => void }; pushes?: () => void } | undefined;
 };
 
 /** The catch-up check's commands on the test home (`PhoneCatchUpTests`); undefined for any other command. */
@@ -29,14 +28,14 @@ export function phoneCatchUpCommands(core: Core, home: CatchUpHome) {
           closeCatchUpBoard(core, opened);
           return { ok: true };
         case "POST board-task-pushed":
-          home.letBoardPushesGo();
+          home.heldBoard()?.pushes?.();
           return boardTaskPushed(core, home);
         // INF-14775: a change whose push stays held, then the held read answered alone, so the phone's board is read
         // at a version between two pushes.
         case "POST board-task-added":
           return { id: addBoardTask(core, home.nextBoardTask()) };
         case "POST board-read-answered":
-          home.letBoardReadGo();
+          home.heldBoard()?.released.resolve();
           return { ok: true };
         default:
           return undefined;
