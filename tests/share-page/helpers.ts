@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, type FrameLocator, type Locator, type Page } from "@playwright/test";
+import { REPO_ROOT } from "../../scripts/moduleRunner.ts";
 import { base64url, newShareKey, seal, sealJson, shareKeys } from "../../src/shared/share/sealing";
 import type { SharedCard } from "../../src/shared/share/sharedCard";
 import { SHARE_TEST } from "./server";
@@ -161,4 +162,16 @@ export async function option(frame: FrameLocator, name: string, value: string): 
   const control = `input[name="${name}"][value="${value}"]`;
   const mark = frame.locator(`fieldset:has(${control}) [data-inf-tradeoff-pick="${value}"]`);
   return (await mark.count()) ? mark : frame.locator("label", { has: frame.locator(control) });
+}
+
+/** The page's words in a language, read from the catalog the page draws them from. */
+export function catalog(language: string): (key: string) => string {
+  const words = JSON.parse(
+    readFileSync(join(REPO_ROOT, `src/shared/i18n/messages/${language}/share.json`), "utf8"),
+  ) as Record<string, unknown>;
+  return (key) => {
+    const word = words[key];
+    if (typeof word !== "string") throw new Error(`${language} has no plain ${key}`);
+    return word;
+  };
 }

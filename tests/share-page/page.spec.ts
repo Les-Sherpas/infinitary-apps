@@ -1,8 +1,5 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
-import { REPO_ROOT } from "../../scripts/moduleRunner.ts";
-import { decide, envelope, notes, open, option, phone, share } from "./helpers";
+import { catalog, decide, envelope, notes, open, option, phone, share } from "./helpers";
 
 /**
  * The page a shared link opens, as the captain asked on INF-14427: the card drawn as the app draws it, working at a
@@ -187,18 +184,6 @@ test("a note's words stay words, whatever they hold", async ({ page }) => {
   await expect(note.locator("b")).toHaveText("<b>Mallory</b> (name not checked)");
   expect(await page.title()).not.toBe("owned");
 });
-
-/** The page's words in a language, read from the catalog the page draws them from. */
-function catalog(language: string): (key: string) => string {
-  const words = JSON.parse(
-    readFileSync(join(REPO_ROOT, `src/shared/i18n/messages/${language}/share.json`), "utf8"),
-  ) as Record<string, unknown>;
-  return (key) => {
-    const word = words[key];
-    if (typeof word !== "string") throw new Error(`${language} has no plain ${key}`);
-    return word;
-  };
-}
 
 /** The goal's "Words come from the app's catalog in every language": Arabic reads right to left, Japanese left to right. */
 for (const [language, direction] of [
