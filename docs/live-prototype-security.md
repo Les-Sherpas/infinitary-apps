@@ -240,6 +240,7 @@ The web view setting of Lockdown Mode on iOS turns WebRTC off only together with
 A frame a body's script makes inside the body gets an opaque origin of its own, so the body's script cannot reach into it for that frame's `RTCPeerConnection`, and the window's setting holds for that frame as for the body.
 Calls use no WebRTC: the window captures the microphone with `getUserMedia` and the core carries the audio over its own sockets (`docs/live-voice.md`, "Audio"), so the setting leaves them as they are.
 `tests/e2e/card-containment.spec.ts` shows a card whose script asks a local stand-in STUN and TURN server (`tests/e2e/stunStandIn.ts`) over UDP and TCP: no UDP reaches the stand-in, and the TCP request carrying the card's user name is the desktop residual above.
+
 ## Cards shared as links
 
 A card shared as a link draws on a public web page for anyone with the link (`docs/card-links.md`), so its frame faces every browser rather than the app's own Chromium.
