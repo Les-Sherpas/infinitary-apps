@@ -265,12 +265,7 @@ export class CardFrame {
         (data as { infShell?: unknown }).infShell === 1
       ) {
         this.written = true;
-        // Written only once this page has loaded: in Firefox a document.open() in the frame while the page still
-        // loads can leave the page's load pending forever, its card drawn but the browser still loading.
-        const write = () =>
-          this.element.contentWindow?.postMessage({ infShell: 1, document: this.document }, "*");
-        if (window.document.readyState === "complete") write();
-        else window.addEventListener("load", write, { once: true });
+        this.element.contentWindow?.postMessage({ infShell: 1, document: this.document }, "*");
       }
       return;
     }
