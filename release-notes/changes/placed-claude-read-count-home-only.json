@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "placed-claude-read-count-home-only",
+      "reason": "Test-only: the placed Claude read-count test counts only reads in the home's own folder, so the work computer's crew memory watch reading cgroup files on a Linux runner no longer lands in its count."
+    }
+  ]
+}
