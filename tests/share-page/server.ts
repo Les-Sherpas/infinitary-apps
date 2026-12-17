@@ -94,7 +94,7 @@ function proxy(service: string, request: IncomingMessage, response: ServerRespon
   request.pipe(forwarded);
 }
 
-export type Hit = { kind: "http" | "udp"; what: string };
+export type Hit = { kind: "http" | "udp" | "tcp"; what: string };
 
 export type ShareServers = {
   standIn: ShareStandIn;
@@ -180,6 +180,8 @@ export async function startShareServers(bundle: string, service?: string): Promi
     response.writeHead(200, { "Access-Control-Allow-Origin": "*", "Content-Type": "text/plain" });
     response.end("collected");
   });
+  // A resource hint opens a connection and sends nothing over it, so the collector counts connections as well.
+  collector.on("connection", () => hits.push({ kind: "tcp", what: "tcp connect" }));
   collector.on("upgrade", (request, socket) => {
     hits.push({ kind: "http", what: `upgrade ${request.url}` });
     socket.destroy();

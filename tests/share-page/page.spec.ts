@@ -1,5 +1,8 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
-import { envelopes, notes, open, option, phone, share } from "./helpers";
+import { REPO_ROOT } from "../../scripts/moduleRunner.ts";
+import { decide, envelope, notes, open, option, phone, share } from "./helpers";
 
 /**
  * The page a shared link opens, as the captain asked on INF-14427: the card drawn as the app draws it, working at a
@@ -17,7 +20,7 @@ async function picture(page: Page, name: string): Promise<void> {
 }
 
 test("a saved plan card draws whole, with its questions and buttons", async ({ page }) => {
-  const plan = envelopes()[0]!;
+  const plan = envelope(0);
   const shared = await share(plan);
   const frame = await open(page, shared.url);
   await expect(page.getByRole("heading", { level: 1, name: plan.title })).toBeVisible();
@@ -44,7 +47,7 @@ test("a saved plan card draws whole, with its questions and buttons", async ({ p
 test("a vote counts at once, shows the split only after voting, and can be taken back", async ({
   page,
 }) => {
-  const plan = envelopes()[0]!;
+  const plan = envelope(0);
   const shared = await share(plan);
   const frame = await open(page, shared.url);
   const monthly = await option(frame, "pace", "monthly");
@@ -75,14 +78,15 @@ test("a vote counts at once, shows the split only after voting, and can be taken
 });
 
 test("a note on selected words shows in the notes and lights its words", async ({ page }) => {
-  const decision = envelopes()[1]!;
+  const decision = envelope(1);
   const shared = await share(decision);
   const frame = await open(page, shared.url);
   const words = frame.getByText("I recommend drawing without the card's scripts.", {
     exact: false,
   });
   // A person drags across the paragraph's first line; the frame reports the selection once the pointer lifts.
-  const box = (await words.boundingBox())!;
+  const box = await words.boundingBox();
+  if (!box) throw new Error("The paragraph is not drawn");
   await page.mouse.move(box.x + 2, box.y + 8);
   await page.mouse.down();
   await page.mouse.move(box.x + Math.min(box.width - 2, 260), box.y + 8, { steps: 8 });
@@ -114,7 +118,7 @@ test("a note on selected words shows in the notes and lights its words", async (
 });
 
 test("pointing at a part starts a note on it", async ({ page }) => {
-  const shared = await share(envelopes()[1]!);
+  const shared = await share(envelope(1));
   const frame = await open(page, shared.url);
   const rail = await notes(page);
   await rail.getByRole("button", { name: "Point at" }).click();
@@ -126,7 +130,7 @@ test("pointing at a part starts a note on it", async ({ page }) => {
 });
 
 test("a picture's place takes a note", async ({ page }) => {
-  const shared = await share(envelopes()[1]!);
+  const shared = await share(envelope(1));
   const frame = await open(page, shared.url);
   await frame.locator("figure svg").first().click();
   const viewer = page.locator("dialog.viewer");
@@ -147,7 +151,7 @@ test("a picture's place takes a note", async ({ page }) => {
 
 test("a link in the card asks first and shows its whole address", async ({ page }) => {
   const card = {
-    ...envelopes()[1]!,
+    ...envelope(1),
     html: '<p>Read <a href="https://example.com/a/long/path?with=query&and=more">the source</a>.</p>',
   };
   const shared = await share(card);
@@ -169,7 +173,7 @@ test("a link in the card asks first and shows its whole address", async ({ page 
 });
 
 test("a note's words stay words, whatever they hold", async ({ page }) => {
-  const shared = await share(envelopes()[1]!);
+  const shared = await share(envelope(1));
   await open(page, shared.url);
   await notes(page);
   const hostile = `<img src=x onerror="document.title='owned'"><script>document.title='owned'</script>`;
@@ -182,4 +186,165 @@ test("a note's words stay words, whatever they hold", async ({ page }) => {
   await expect(note.locator("img, script")).toHaveCount(0);
   await expect(note.locator("b")).toHaveText("<b>Mallory</b> (name not checked)");
   expect(await page.title()).not.toBe("owned");
+});
+
+/** The page's words in a language, read from the catalog the page draws them from. */
+function catalog(language: string): (key: string) => string {
+  const words = JSON.parse(
+    readFileSync(join(REPO_ROOT, `src/shared/i18n/messages/${language}/share.json`), "utf8"),
+  ) as Record<string, unknown>;
+  return (key) => {
+    const word = words[key];
+    if (typeof word !== "string") throw new Error(`${language} has no plain ${key}`);
+    return word;
+  };
+}
+
+/** The goal's "Words come from the app's catalog in every language": Arabic reads right to left, Japanese left to right. */
+for (const [language, direction] of [
+  ["ar", "rtl"],
+  ["ja", "ltr"],
+] as const) {
+  test(`the page speaks ${language} and reads ${direction}`, async ({ browser }) => {
+    const words = catalog(language);
+    const context = await browser.newContext({ locale: language });
+    const page = await context.newPage();
+    const shared = await share(envelope(0));
+    await open(page, shared.url);
+    await expect(page.locator("html")).toHaveAttribute("lang", language);
+    await expect(page.locator("html")).toHaveAttribute("dir", direction);
+    await expect(page.getByRole("button", { name: words("shareReport") })).toBeVisible();
+    await picture(page, `words-${language}`);
+    await context.close();
+  });
+}
+
+/** The captain's "responsive so work well on both desktop and mobile browsers": nothing runs off the side at 390 px. */
+test("nothing runs off the side of a phone's width, even a long unbroken word", async ({
+  page,
+}) => {
+  test.skip(!phone(page), "a phone's width");
+  const card = {
+    ...envelope(0),
+    title: `A title with ${"averylongunbrokenword".repeat(6)} in it`,
+  };
+  const shared = await share(card);
+  await open(page, shared.url);
+  const over = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  );
+  expect(over).toBe(0);
+});
+
+/** The page follows the viewer's light or dark setting, as the app follows its own. */
+test("the page and its card follow the viewer's light or dark setting", async ({ page }) => {
+  const shared = await share(envelope(0));
+  const brightness = async () =>
+    page.evaluate(() => {
+      const [r = 0, g = 0, b = 0] = (
+        getComputedStyle(document.body).backgroundColor.match(/\d+(\.\d+)?/g) ?? []
+      ).map(Number);
+      return (r + g + b) / 3;
+    });
+  await page.emulateMedia({ colorScheme: "light" });
+  const frame = await open(page, shared.url);
+  expect(await brightness()).toBeGreaterThan(200);
+  const lightText = await frame.locator("body").evaluate((body) => getComputedStyle(body).color);
+  await page.emulateMedia({ colorScheme: "dark" });
+  await expect.poll(brightness).toBeLessThan(60);
+  await expect
+    .poll(() => frame.locator("body").evaluate((body) => getComputedStyle(body).color))
+    .not.toBe(lightText);
+  await picture(page, "dark");
+});
+
+/** Finding F7: a check that fails says so, and the vote it was for is not drawn as counted. */
+test("a failed bot check says so and counts nothing", async ({ page }) => {
+  await page.context().route("**/turnstile-stand-in.js", (route) =>
+    route.fulfill({
+      contentType: "text/javascript",
+      body: `window.turnstile = { render: function (el, o) { setTimeout(function () { o["error-callback"](); }, 50); return "w"; }, remove: function () {} };`,
+    }),
+  );
+  const shared = await share(envelope(0));
+  const frame = await open(page, shared.url);
+  await (await option(frame, "pace", "monthly")).click();
+  await expect(page.locator(".toast")).toHaveText(catalog("en")("shareVerifyFailed"));
+  await expect(frame.locator("[data-inf-vote-mine]")).toHaveCount(0);
+});
+
+/** Finding F13: a note the service refuses keeps its words in the box, so nothing typed is lost. */
+test("a note the service refuses keeps its words and says why", async ({ page }) => {
+  await page.routeWebSocket(/\/v1\/links\/.*\/live/, (socket) => {
+    const service = socket.connectToServer();
+    socket.onMessage((message) => {
+      if (JSON.parse(String(message)).t === "note")
+        socket.send(JSON.stringify({ t: "error", error: "notes-full", for: "note" }));
+      else service.send(message);
+    });
+    service.onMessage((message) => socket.send(message));
+  });
+  const shared = await share(envelope(1));
+  await open(page, shared.url);
+  await notes(page);
+  const box = page.getByPlaceholder("Your note. Everyone with the link sees it.");
+  await box.fill("Words I would not want to type twice.");
+  await page.getByRole("button", { name: "Post" }).click();
+  await expect(page.locator(".toast")).toHaveText(catalog("en")("shareNotesFull"));
+  await expect(box).toHaveValue("Words I would not want to type twice.");
+  await expect(page.locator(".rail .note")).toHaveCount(0);
+});
+
+/** Finding F4: deciding closes voting, never the notes; they stay open until the link ends. */
+test("after the author decides, notes and replies still post", async ({ page }) => {
+  const shared = await share(envelope(0));
+  await open(page, shared.url);
+  await decide(shared);
+  await expect(page.locator(".banner")).toContainText("Voting is closed.");
+  const rail = await notes(page);
+  const box = page.getByPlaceholder("Your note. Everyone with the link sees it.");
+  await box.fill("Noted for next month.");
+  await page.getByRole("button", { name: "Post" }).click();
+  const note = rail.locator(".note").first();
+  await expect(note).toContainText("Noted for next month.");
+  await note.getByRole("button", { name: "Reply" }).click();
+  await box.fill("Same here.");
+  await page.getByRole("button", { name: "Post" }).click();
+  await expect(rail.locator(".note.reply")).toContainText("Same here.");
+});
+
+/** Finding F12 and AGENTS.md's "Every feature works from the keyboard": a picture's place is marked with keys alone. */
+test("a picture's place can be marked from the keyboard", async ({ page }) => {
+  const shared = await share(envelope(1));
+  const frame = await open(page, shared.url);
+  await frame.locator("figure svg").first().click();
+  const viewer = page.locator("dialog.viewer");
+  await expect(viewer).toBeVisible();
+  await viewer.getByRole("application").focus();
+  await page.keyboard.press("ArrowRight");
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("Shift+ArrowRight");
+  await page.keyboard.press("Enter");
+  await expect(page.locator(".rail .anchor")).toContainText("A place in:");
+});
+
+/**
+ * Finding F6: one question with more options than the vote script draws keeps its first 64, and every other question
+ * on the card still votes.
+ */
+test("a question with too many options leaves the rest of the card voting", async ({ page }) => {
+  const many = Array.from({ length: 65 }, (_, n) => `<option value="o${n}">Book ${n}</option>`);
+  const card = {
+    ...envelope(0),
+    html: `<fieldset><legend>Which book first?</legend><select name="book"><option value="">Choose</option>${many.join("")}</select></fieldset>
+<fieldset><legend>How often?</legend><label><input type="radio" name="pace" value="monthly"> Monthly</label><label><input type="radio" name="pace" value="weekly"> Weekly</label></fieldset>`,
+  };
+  const shared = await share(card);
+  const frame = await open(page, shared.url);
+  await frame.locator('label:has(input[value="weekly"])').click();
+  await expect(frame.locator("[data-inf-vote-mine]")).toHaveCount(1);
+  // The select is drawn as a list of its first 64 options, which vote as rows do.
+  await expect(frame.locator("[data-inf-vote-option]")).toHaveCount(64);
+  await frame.locator('[data-inf-vote-option="o3"]').click();
+  await expect(frame.locator("[data-inf-vote-mine]")).toHaveCount(2);
 });

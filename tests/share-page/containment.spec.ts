@@ -1,7 +1,7 @@
 import { expect, type Page, test } from "@playwright/test";
 import { buildFrameDocument } from "../../src/shared/plugins/frameDocument";
 import { scriptHash, shareFrameCsp } from "../../src/shared/share/shareFrame";
-import { collected, envelopes, open, share } from "./helpers";
+import { collected, envelope, open, share } from "./helpers";
 import { SHARE_TEST } from "./server";
 
 /**
@@ -39,6 +39,7 @@ setTimeout(function () { L(function () { location.href = "${C}/self"; }); }, 150
 /** A card body that tries to load from the collector by markup alone, then by its script. */
 const HOSTILE_HTML = `<p>A card that tries to reach another site.</p>
 <link rel="stylesheet" href="${C}/stylesheet"><link rel="prefetch" href="${C}/prefetch"><link rel="preload" as="image" href="${C}/preload">
+<link rel="preconnect" href="${C}"><link rel="dns-prefetch" href="${C}"><link rel="modulepreload" href="${C}/modulepreload">
 <meta http-equiv="refresh" content="2;url=${C}/refresh">
 <style>body{background:url(${C}/background)}@font-face{font-family:x;src:url(${C}/font)}p{font-family:x}</style>
 <img src="${C}/image" alt=""><svg><image href="${C}/svg-image"/></svg><video poster="${C}/poster" src="${C}/video"></video><audio src="${C}/audio"></audio>
@@ -63,7 +64,7 @@ test("the share page's frame keeps a hostile card's markup from reaching another
   page,
 }) => {
   const html = HOSTILE_HTML.replace(/<script[\s\S]*?<\/script>/g, "");
-  const shared = await share({ ...envelopes()[1]!, title: "Hostile card", html });
+  const shared = await share({ ...envelope(1), title: "Hostile card", html });
   const frame = await open(page, shared.url);
   await expect(frame.getByText("A card that tries to reach another site.")).toBeVisible();
   expect(await escapes(page)).toEqual([]);
@@ -71,7 +72,7 @@ test("the share page's frame keeps a hostile card's markup from reaching another
 
 /** With its scripts, the measurement below says no frame can hold it: the page shows its warning and draws nothing. */
 test("a hostile card with scripts gets the warning page and reaches nothing", async ({ page }) => {
-  const shared = await share({ ...envelopes()[1]!, title: "Hostile card", html: HOSTILE_HTML });
+  const shared = await share({ ...envelope(1), title: "Hostile card", html: HOSTILE_HTML });
   await page.goto(shared.url);
   await expect(
     page.getByRole("heading", { name: "This card cannot be shown on the web" }),
@@ -81,12 +82,15 @@ test("a hostile card with scripts gets the warning page and reaches nothing", as
 });
 
 /**
- * The measurement the page's rule rests on: the frame exactly as the page makes it, with the card's scripts on. Its
- * policy stops every request a script makes, so what still arrives comes only over WebRTC, which no page policy
- * covers in any engine; that is why the page draws no card that carries scripts. A request arriving here would mean the
- * frame's policy itself broke.
+ * The measurement the page's rules rest on: the frame as the page makes it, with the card's scripts on and its markup
+ * whole. Its policy stops every request, so what still arrives comes over WebRTC, which no page policy covers in any
+ * engine, or as a bare connection a resource hint opens, which WebKit makes outside the policy too. That is why the
+ * page draws no card that carries scripts and takes every link element out of the card. A request arriving here would
+ * mean the frame's policy itself broke.
  */
-test("a framed card's script reaches another computer only through WebRTC", async ({ page }) => {
+test("a framed card reaches another computer only through WebRTC and resource hints", async ({
+  page,
+}) => {
   const document = buildFrameDocument({
     csp: shareFrameCsp([await scriptHash(ESCAPES)]),
     theme: "dark",
@@ -112,7 +116,7 @@ test("a framed card's script reaches another computer only through WebRTC", asyn
   await expect(page.frameLocator("iframe").locator("#alive")).toBeVisible();
   const reached = await escapes(page);
   test.info().annotations.push({ type: "reached", description: JSON.stringify(reached) });
-  expect(reached.filter((hit) => !hit.startsWith("udp "))).toEqual([]);
+  expect(reached.filter((hit) => !hit.startsWith("udp ") && hit !== "tcp connect")).toEqual([]);
 });
 
 /** The collector counts what arrives: the same card outside any frame reaches it, so a quiet collector means something. */

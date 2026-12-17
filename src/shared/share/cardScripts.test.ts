@@ -55,7 +55,11 @@ function seeded(seed: number): () => number {
 describe("cardCarriesScripts", () => {
   it("tells every generated card with a script from one without, whatever surrounds it", () => {
     const random = seeded(14511);
-    const pick = <T>(list: readonly T[]): T => list[Math.floor(random() * list.length)]!;
+    const pick = <T>(list: readonly T[]): T => {
+      const chosen = list[Math.floor(random() * list.length)];
+      if (chosen === undefined) throw new Error("an empty list of pieces");
+      return chosen;
+    };
     for (let n = 0; n < 2_000; n += 1) {
       const parts = Array.from({ length: 1 + Math.floor(random() * 6) }, () => pick(PLAIN));
       const scripted = random() < 0.5;

@@ -5,10 +5,18 @@ import { base64url, newShareKey, seal, sealJson, shareKeys } from "../../src/sha
 import type { SharedCard } from "../../src/shared/share/sharedCard";
 import { SHARE_TEST } from "./server";
 import { SHARE_TEST_DIR } from "./setup";
+import { STAND_IN_TURNSTILE_TOKEN } from "./standIn";
 
 /** The saved cards' envelopes, as the setup made them, in `cards/cards.json`'s order. */
 export function envelopes(): SharedCard[] {
   return JSON.parse(readFileSync(join(SHARE_TEST_DIR, "envelopes.json"), "utf8")) as SharedCard[];
+}
+
+/** One saved card's envelope, by its place in `cards/cards.json`. */
+export function envelope(index: number): SharedCard {
+  const card = envelopes()[index];
+  if (!card) throw new Error(`cards.json has no card ${index}`);
+  return card;
 }
 
 export type Shared = { id: string; key: string; owner: string; url: string };
@@ -68,11 +76,54 @@ export async function end(shared: Shared): Promise<void> {
   expect(answer.status).toBe(204);
 }
 
-/** Pauses the link as three reports from three networks would (the stand-in only). */
+/**
+ * Pauses the link with three reports from three networks. The service reads a report's network from the address
+ * Cloudflare hands it, which `wrangler dev` takes from the request; the stand-in pauses on its own call.
+ */
 export async function pause(shared: Shared): Promise<void> {
-  expect(
-    (await fetch(`${SHARE_TEST.page}/stand-in/pause/${shared.id}`, { method: "POST" })).status,
-  ).toBe(204);
+  if (!process.env.SHARE_SERVICE) {
+    expect(
+      (await fetch(`${SHARE_TEST.page}/stand-in/pause/${shared.id}`, { method: "POST" })).status,
+    ).toBe(204);
+    return;
+  }
+  for (const network of ["192.0.2.1", "198.51.100.1", "203.0.113.1"]) {
+    const answer = await fetch(`${SHARE_TEST.page}/v1/links/${shared.id}/report`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "CF-Connecting-IP": network },
+      body: JSON.stringify({
+        key: shared.key,
+        reason: "scam",
+        turnstile: STAND_IN_TURNSTILE_TOKEN,
+      }),
+    });
+    expect(answer.status, await answer.clone().text()).toBe(202);
+  }
+}
+
+export type KeptReport = { link: string; key: string; reason: string };
+
+/**
+ * The reports kept for operators: the stand-in lists its own, and the service answers its operators' list to the
+ * token in SHARE_OPERATOR_TOKEN, which docs/card-links.md says how to set for a local run.
+ */
+export async function reports(): Promise<KeptReport[]> {
+  const service = process.env.SHARE_SERVICE;
+  if (!service) {
+    const kept = (await (await fetch(`${SHARE_TEST.page}/stand-in/reports`)).json()) as {
+      id: string;
+      key: string;
+      reason: string;
+    }[];
+    return kept.map(({ id, key, reason }) => ({ link: id, key, reason }));
+  }
+  const token = process.env.SHARE_OPERATOR_TOKEN;
+  if (!token) throw new Error("SHARE_OPERATOR_TOKEN names the local service's operator token");
+  const answer = await fetch(`${service}/v1/operator/reports`, {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  expect(answer.status).toBe(200);
+  return ((await answer.json()) as { reports: KeptReport[] }).reports;
 }
 
 /** Opens a link and waits for its card to draw in its frame. */
