@@ -26,7 +26,7 @@ A part of a program starts no program of its own: it says the need in its result
 The script runs in a fresh realm with only these names beyond the language: no require, files, network, timers, `Date.now()` or `Math.random()`.
 
 - `task(prompt, {label, schema, from, after, intelligence, model})` files one part and resolves to its answer: its checked result when `schema` (JSON Schema, object root) declared a result shape, its report text when not, or `null` when the part was dropped.
-  `label` names the part; `from` names an earlier part whose last commit its working copy starts at (`null`, none or `[]` starts at the default branch), or a list of two or more labels for a part that starts at the default branch and brings in each listed part's work as one commit of its own, leaving out one dropped or with nothing saved; `after` names earlier parts whose results it builds on, and every part `from` names is waited on too.
+  `label` names the part and is its title in the task list: a few words naming its work, never only a key or number; `from` names an earlier part whose last commit its working copy starts at (`null`, none or `[]` starts at the default branch), or a list of two or more labels for a part that starts at the default branch and brings in each listed part's work as one commit of its own, leaving out one dropped or with nothing saved; `after` names earlier parts whose results it builds on, and every part `from` names is waited on too.
   `intelligence` requests `low`, `medium`, `high` or `premium` for this part; with neither it nor `model`, the default routing chooses.
   `model` runs the part on a model by its id or `provider/model`, never beside `intelligence`: name one only when the captain's words named it, and a model placed at premium needs the captain's premium request.
   A name with a slash is read as `provider/model`, so an id that itself holds a slash, such as `google/gemini-3-pro-image`, needs its provider in front: `openrouter/google/gemini-3-pro-image`.
@@ -66,13 +66,13 @@ let stuck = false;
 for (let i = 1; i <= args.rounds; i++) {
   await phase("round " + i);
   const round = await task(args.goal + learned, {
-    label: "r" + i,
+    label: "Round " + i + ": " + args.title,
     from: last,
     intelligence: i === 1 || stuck ? "high" : "medium",
     schema: { type: "object", required: ["done", "learned"], properties: { done: { type: "boolean" }, stuck: { type: "boolean" }, learned: { type: "string" } } },
   });
   if (!round) break;
-  last = "r" + i;
+  last = "Round " + i + ": " + args.title;
   stuck = Boolean(round.stuck);
   learned = "\nThe last round learned: " + round.learned;
   if (round.done) break;

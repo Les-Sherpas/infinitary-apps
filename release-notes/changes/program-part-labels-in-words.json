@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "program-part-labels-in-words",
+      "kind": "improvement",
+      "area": "tasks",
+      "title": "A program's parts get titles that say what each one does",
+      "body": "When a crewmate splits work into a program, each part's title in your task list now names its work in a few words, such as \"Check the sign-in flow\", rather than a short code or a bare number.",
+      "noPicture": "No view changes: crewmates are now told how to word the titles the task list already shows.",
+      "noDocsSite": "The Runbooks page says only that a program files each part as a task of its own; it never described part titles.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
