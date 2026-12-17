@@ -628,6 +628,7 @@ export class TaskTurns {
           ...(typed?.access ? { access: typed.access } : {}),
           ...(typed?.refused ? { refused: typed.refused } : {}),
           ...(typed?.bypassWithheld ? { bypassWithheld: true } : {}),
+          ...(typed?.contextOverflow ? { contextOverflow: true } : {}),
           ...(serverReason ? { serverReason } : {}),
           ...(retry ? { retry, feedOnce: providerOutageFold(retry.since) } : {}),
         },

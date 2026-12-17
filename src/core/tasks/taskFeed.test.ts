@@ -40,7 +40,9 @@ describe("task feed updates", () => {
     ["report", { summary: "The chosen headline." }, "Reported: The chosen headline."],
     // INF-14703: a crewmate's task that fails closes, so nobody is told to try again.
     ["failed", null, "Failed: something went wrong - your first mate is told"],
-    ["failed", { fatal: false }, "Problem: something went wrong - try again"],
+    // INF-14709: a failure on a task that lives on, which the honest retry did not
+    // take, tells the first mate too, so it never asks anyone to try again.
+    ["failed", { fatal: false }, "Problem: something went wrong - your first mate is told"],
     ["landed", null, "Merged"],
     ["merged", null, "Merged"],
     // INF-1845: the merge's own line, the change and where it went in.

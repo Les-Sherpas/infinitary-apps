@@ -18,7 +18,9 @@ import {
   setup,
   tick,
 } from "../../../tests/helpers/crewHarness";
+import type { TaskRecord } from "../storage/taskRecords";
 import { legacyStateOf } from "../tasks/seedTask";
+import { taskFeedLine } from "../tasks/taskFeed";
 
 fakeCrewTimersEachTest();
 
@@ -26,8 +28,8 @@ fakeCrewTimersEachTest();
 const OVERFLOW = "This request exceeds the context window. Shorten it before trying again.";
 
 /** One turn ending as Pi ends it after its own overflow compact-and-retry failed. */
-async function overflow(crewmate: FakeCrewmate, taskId: string): Promise<void> {
-  crewmate.emit({ type: "turn_failed", taskId, error: OVERFLOW, contextOverflow: true });
+async function overflow(crewmate: FakeCrewmate, taskId: string, error = OVERFLOW): Promise<void> {
+  crewmate.emit({ type: "turn_failed", taskId, error, contextOverflow: true });
   crewmate.emit({ type: "turn_end", taskId });
   crewmate.finishPrompt();
   await tick();
@@ -109,4 +111,42 @@ it("stops retrying and tells the first mate when the fresh conversation overflow
   expect(told).toHaveLength(1);
   expect(told[0]).not.toMatch(/still failing at the provider/);
   expect(legacyStateOf(tasks.get(taskId))).toBe("idle");
+});
+
+// INF-14709: Activity says what happens next even when the provider words the
+// limit in a way no rule names, as xAI's does (Pi's `isContextOverflow` reads it).
+it("says the crewmate goes on in a new conversation, whatever words the provider used", async () => {
+  const words =
+    "This model's maximum prompt length is 131072 but the request contains 140213 tokens.";
+  const crewmate = fakeCrewmate();
+  const fresh = fakeCrewmate({
+    sessionId: "s2",
+    resume: { backend: "pi", sessionFile: "/tmp/s2.jsonl" },
+  });
+  const { supervisor, tasks } = setup(crewmate, { crewmates: [fresh] });
+  const { taskId } = await supervisor.intake.commission({
+    title: "Read the big logs",
+    intent: intentOf("read every log part and report"),
+  });
+  await vi.waitFor(() => expect(crewmate.promptCalls).toHaveLength(1));
+  await overflow(crewmate, taskId, words);
+  await vi.waitFor(() => expect(fresh.promptCalls).toHaveLength(1));
+  await overflow(fresh, taskId, words);
+
+  const record = tasks.get(taskId) as TaskRecord;
+  const lines = tasks
+    .timeline(taskId)
+    .filter((event) => event.kind === "failed")
+    .map((event) => [event.data?.error, taskFeedLine(record, event)?.text]);
+  // The first opens a fresh conversation now; the second leaves the next wake to open one.
+  expect(lines).toEqual([
+    [
+      words,
+      "Problem: the conversation grew too long for the model - it goes on in a new conversation",
+    ],
+    [
+      words,
+      "Problem: the conversation grew too long for the model - it goes on in a new conversation",
+    ],
+  ]);
 });

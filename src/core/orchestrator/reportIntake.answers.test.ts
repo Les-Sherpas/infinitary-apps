@@ -19,7 +19,10 @@ import {
   tick,
 } from "../../../tests/helpers/crewHarness";
 import { FIRSTMATE_RECIPIENT } from "../storage/inboxStore";
+import type { TaskEvent } from "../storage/taskEventStore";
+import type { TaskRecord } from "../storage/taskRecords";
 import { legacyStateOf, seedTask } from "../tasks/seedTask";
+import { taskFeedLine } from "../tasks/taskFeed";
 import type { CrewmateSpec } from "./crewSession";
 import { QUIET_CARD_MS } from "./crewWatch";
 import { PENDING_RESPONSES_END, PENDING_RESPONSES_OPENING } from "./reportWakes";
@@ -243,13 +246,16 @@ describe("the truthful report channel (interaction P0, WI-1)", () => {
 
     expect(events.some((event) => event.type === "task_report")).toBe(false);
     expect(tasks.get(taskId)?.outcome ?? null).toBeNull();
-    expect(
-      tasks
-        .timeline(taskId)
-        .some((event) => event.kind === "failed" && event.text.includes("report was set aside")),
-    ).toBe(true);
+    const failed = tasks
+      .timeline(taskId)
+      .filter((event) => event.kind === "failed" && event.text.includes("report was set aside"));
+    expect(failed).toHaveLength(1);
     const [wake] = wakes(taskId);
     expect(wake?.payload).toContain("failed: its report was set aside because");
+    // INF-14709: Activity says what the wake above did, never asking anyone to try again.
+    expect(taskFeedLine(tasks.get(taskId) as TaskRecord, failed[0] as TaskEvent)?.text).toBe(
+      "Problem: something went wrong - your first mate is told",
+    );
     expect(wake?.payload).toContain("still steerable");
     expect(wake?.payload).not.toContain("to=functions");
     // The brief it consumed reached the transcript: acked, not retried.

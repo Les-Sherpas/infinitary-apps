@@ -1106,6 +1106,9 @@ export class CrewTurns {
       // the feed line names the refusal the stuck count read.
       if (modelRefused) typed = { ...typed, refused: modelRefused };
       if (bypassWithheld) typed = { ...typed, bypassWithheld };
+      // So is the context limit: the line says the crewmate goes on in a new
+      // conversation, which a fresh one or the next wake opens, whatever the words.
+      if (overflowed) typed = { ...typed, contextOverflow: true };
       this.core.options.tasks.turns.recordTurnFailure(
         task.id,
         turnError,
