@@ -1,0 +1,18 @@
+{
+  "entries": [
+    {
+      "id": "website-step-crew-browser-default",
+      "kind": "improvement",
+      "area": "cards",
+      "title": "Website steps lead with the crew's browser",
+      "body": "A step card that names a website now makes Do it in the crew's browser its main button, so the crew does the work there and you only sign in, enter a code, pay or choose. The step's own button stays beside it for when you already did the step yourself. A step on no website keeps its own button as the main one.",
+      "picture": {
+        "dark": "website-step-crew-browser-default-dark.webp",
+        "light": "website-step-crew-browser-default-light.webp",
+        "alt": "A Cloudflare step card whose main button is Do it in the crew's browser, with Workers Paid is on beside it"
+      },
+      "docsSite": ["cards-and-decisions"],
+      "provenance": { "origin": "change" }
+    }
+  ]
+}

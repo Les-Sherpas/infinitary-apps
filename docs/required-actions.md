@@ -132,7 +132,9 @@ A computer running an older Infinitary cannot send a moment (`src/shared/contrac
 Work on a website is the crew's, done in a task's own browser (`docs/task-browser.md`); the served fleet-work text says so, and that the crew searches the captain's saved knowledge and projects before asking them for a fact (INF-10718, finding 2).
 A step still lands on a website when only the captain can finish it, such as a purchase.
 Its author names the website's host in the action's optional `site`, such as `dash.cloudflare.com` (`requiredActionSchema`).
-A step whose actions all complete by hand and that names a site gets "Do it in the crew's browser" on its card, between It failed and its completion button (`requiredActionCard`).
+A step whose actions all complete by hand and that names a site gets "Do it in the crew's browser" on its card as the card's default, with its completion button beside it for a step the captain already did (`requiredActionCard`).
+A step with no site keeps its completion button as the default.
+The phones draw the default the card marks, so they need no rule of their own.
 Like It failed, the choice has no effect of its own: it reaches the card's thread, completes nothing and offers the step again.
 The about line of that reply tells the first mate to start a crewmate task with the step's words, which asks the captain in its browser only for a sign-in, a code, a payment or a choice, and to drop the step with `replaced_by` naming that task, so the waits on the step move to it (`crewBrowserSite`, `firstmateContext.ts`).
 A step on no website, and one a device's version confirms, offers no such choice.
