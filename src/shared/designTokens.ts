@@ -27,6 +27,7 @@ export const COLOR_TOKENS: readonly ColorToken[] = [
   { name: "--fg-3", dark: "#7a86a0", light: "#6c7891" },
   { name: "--accent", dark: "#7fdcff", light: "#0e8fd0" },
   { name: "--accent-strong", dark: "#38aae6", light: "#0a72a8" },
+  { name: "--accent-hover", dark: "#38aae6", light: "#0c80bc" },
   { name: "--accent-dim", dark: "rgba(127, 220, 255, 0.14)", light: "rgba(14, 143, 208, 0.1)" },
   { name: "--accent-glow", dark: "rgba(127, 220, 255, 0.35)", light: "rgba(14, 143, 208, 0.25)" },
   { name: "--on-accent", dark: "#05070d", light: "#05070d" },
@@ -97,6 +98,7 @@ export const SHADOW_TOKENS: readonly ScaleToken[] = [
 export const ACCENT_TOKENS: readonly string[] = [
   "--accent",
   "--accent-strong",
+  "--accent-hover",
   "--accent-dim",
   "--accent-glow",
   "--hot",

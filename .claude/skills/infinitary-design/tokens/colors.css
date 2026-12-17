@@ -14,6 +14,7 @@
   /* accent — ice cyan, the Firstmate's light */
   --accent:#7fdcff;
   --accent-strong:#38aae6;
+  --accent-hover:#38aae6; /* an accent-filled control under the pointer; its words read at least 4.5:1 on it */
   --accent-dim:rgba(127,220,255,0.14);
   --accent-glow:rgba(127,220,255,0.35);
   /* semantic — two chromatic families only: ice cyan (calm) and ember (hot) */
@@ -61,6 +62,7 @@
   --fg-3:#6c7891;
   --accent:#0e8fd0;
   --accent-strong:#0a72a8;
+  --accent-hover:#0c80bc; /* halfway to --accent-strong, which leaves dark words at 3.8:1 */
   --accent-dim:rgba(14,143,208,0.10);
   --accent-glow:rgba(14,143,208,0.25);
   --ok:#0e8fd0;

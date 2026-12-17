@@ -160,7 +160,7 @@ export function Button({
   const hoverStyle: React.CSSProperties =
     hover && !unavailable && !off
       ? variant === "primary"
-        ? { background: "var(--accent-strong)" }
+        ? { background: "var(--accent-hover)" }
         : variant === "danger"
           ? { background: "var(--danger-dim)" }
           : { background: "var(--bg-3)", color: "var(--fg-1)" }
