@@ -999,8 +999,7 @@ export function MessageList({
   const scrolled = useCallback(() => {
     const node = listRef.current;
     if (!node) return;
-    if (atFoot.current && node.scrollTop >= measuredTop.current - 1)
-      node.scrollTop = node.scrollHeight;
+    if (atFoot.current && node.scrollTop >= measuredTop.current - 1) toFoot(node);
     measure();
   }, [measure]);
   // biome-ignore lint/correctness/useExhaustiveDependencies: a message or the tail is the trigger; `messages` is read as it stands then.
@@ -1012,7 +1011,7 @@ export function MessageList({
     const arrived = messages.slice(from);
     if (arrived.some((message) => message.who === "captain")) {
       // The captain's own reply: the foot, to watch the author take it up.
-      node.scrollTop = node.scrollHeight;
+      toFoot(node);
     } else if (!atFoot.current) {
       // Reading above: the list stays, and the jump down counts the arrivals.
       const [first] = arrived;
@@ -1027,10 +1026,9 @@ export function MessageList({
       // At the foot it follows, but new messages taller than the list open
       // at their first line, so they read down from their start.
       const start = arrived[0] ? topOf(node, arrived[0].id) : undefined;
-      node.scrollTop =
-        start !== undefined && node.scrollHeight - start > node.clientHeight
-          ? start
-          : node.scrollHeight;
+      if (start !== undefined && node.scrollHeight - start > node.clientHeight)
+        node.scrollTop = start;
+      else toFoot(node);
     }
     measure();
   }, [count, tail, pendingCount, measure]);
@@ -1041,7 +1039,7 @@ export function MessageList({
     const node = listRef.current;
     if (!node) return;
     const observer = new ResizeObserver(() => {
-      if (atFoot.current) node.scrollTop = node.scrollHeight;
+      if (atFoot.current) toFoot(node);
       measure();
     });
     observer.observe(node);
@@ -1115,6 +1113,18 @@ export function MessageList({
       )}
     </div>
   );
+}
+
+/**
+ * Takes the list to its foot, writing its scroll only when it stands short
+ * of it. A write that moves nothing still cancels a smooth scroll in flight,
+ * and with it that scroll's `scrollend`: the jump down's own scroll fires
+ * the list's scroll events, and on a busy computer its last frame can come
+ * right after the one that brought it within the follow's slack.
+ */
+function toFoot(list: HTMLElement) {
+  if (list.scrollHeight - list.clientHeight - list.scrollTop >= 1)
+    list.scrollTop = list.scrollHeight;
 }
 
 /**

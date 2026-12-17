@@ -534,6 +534,7 @@ It is a Tab stop and a command, "Go to the thread's new messages" (`cards.thread
 A press goes to the first new message, or to the foot when none came, at once under reduced motion, and a press by key leaves focus in the list, where the reading keys scroll on.
 It leaves as soon as the captain reaches the foot, however they get there.
 The phone's card back keeps the same rule, with the same words.
+In the window, following writes the list's scroll only when the list stands short of its foot: a write that moves nothing still cancels a smooth scroll in flight and its `scrollend`, so the jump's scroll ends with its `scrollend` even when a busy computer's last frame lands at the foot (`tests/browser/thread-place.test.tsx`).
 
 ## Ready decisions and choice admission
 
