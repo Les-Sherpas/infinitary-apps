@@ -181,7 +181,11 @@ describe("a task moving off a computer that runs work", () => {
     ).toMatchObject({ ok: true });
     await home.supervisor.moves.driveComputerMoves();
     expect(home.tasks.get("t-in-turn")?.deviceId).toBe(at.deviceId);
-    expect(home.tasks.get("t-in-turn")?.shape?.computer_move).toMatchObject({ phase: "waiting" });
+    // This Mac waits for the turn itself: it never asks that computer to pack mid-turn, so the
+    // waiting move carries no pack refusal.
+    const waiting = home.tasks.get("t-in-turn")?.shape?.computer_move;
+    expect(waiting).toMatchObject({ phase: "waiting" });
+    expect(waiting?.problem).toBeUndefined();
     expect(api.openRequests()).toBe(1);
 
     turn.open();
