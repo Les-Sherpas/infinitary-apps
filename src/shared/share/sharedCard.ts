@@ -57,7 +57,7 @@ export const sharedCardSchema = z.strictObject({
     .string()
     .max(4 * 1024 * 1024)
     // Written raw inside the frame's <style>: a closing tag would let the rest in as markup the page never cleaned.
-    .refine((style) => !/<\/style/i.test(style), "a </style> tag"),
+    .refine((style) => !/<\/style/i.test(style)),
   /** The card's buttons, which the page offers as "What would you do?"; never anything that acts. */
   buttons: z
     .array(z.strictObject({ id: z.string().min(1).max(64), label: z.string().min(1).max(120) }))

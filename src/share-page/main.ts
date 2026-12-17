@@ -318,7 +318,7 @@ class SharedPage {
       return false;
     }
     this.frame?.close();
-    this.frame = await CardFrame.open({
+    const frame = await CardFrame.open({
       card: this.card,
       theme: theme(),
       frameOrigin: config.frameOrigin,
@@ -333,8 +333,13 @@ class SharedPage {
         votes: (message) => void this.heardVotes(message),
       },
     });
+    if (!frame) {
+      this.gone("damaged");
+      return false;
+    }
+    this.frame = frame;
     this.cardBox.setAttribute("aria-busy", "true");
-    this.cardBox.replaceChildren(this.frame.element);
+    this.cardBox.replaceChildren(frame.element);
     return true;
   }
 

@@ -80,6 +80,9 @@ function fontData(file: string, fontBase: string): Promise<string | undefined> {
  * browser cannot reach, so each becomes this page's copy as a `data:` address. A typeface the page has no copy of is
  * dropped, and the text falls back to the next face its stack names.
  */
+/** Passes the clean may take before markup that keeps changing is refused as damaged; real cards settle in two. */
+const CLEAN_PASSES = 4;
+
 export async function withFontsInside(style: string, fontBase: string): Promise<string> {
   const files = [
     ...new Set(Array.from(style.matchAll(FONT_URL), (match) => match[1] ?? "")),
@@ -156,29 +159,44 @@ export class CardFrame {
   }
 
   /**
-   * The card's markup without its `<link>` elements. A preconnect or DNS hint opens a connection that no content
-   * policy governs, and every other kind of link the frame's policy refuses anyway. Three places hide a link from this
-   * parse yet give one to the frame, so they go too: `noscript`, which this parse reads as markup but the frame, which
-   * runs scripts, reads as text; `template`, whose content a search does not enter but whose `shadowrootmode` the
-   * frame draws; and `srcdoc`, a document written from an attribute, cleaned the same way. Neither of the first two
-   * draws anything in a frame that runs scripts and never runs the card's.
+   * The card's markup without its `<link>` elements, or undefined when it does not settle. A preconnect or DNS hint
+   * opens a connection that no content policy governs, and every other kind of link the frame's policy refuses anyway.
+   * Three places hide a link from a search yet give one to the frame, so they go too: `noscript`, which this parse
+   * reads as markup but the frame, which runs scripts, reads as text; `template`, whose content a search does not enter
+   * but whose `shadowrootmode` the frame draws; and `srcdoc`, a document written from an attribute, cleaned the same
+   * way. Neither of the first two draws anything in a frame that runs scripts and never runs the card's.
+   *
+   * Markup can parse into another tree once it is written out and read again (a form inside MathML is one known
+   * shape), so the clean repeats until a pass gives back exactly what it read: the frame then reads the same tree this
+   * parse searched. Each pass parses as a whole document, as the frame does; a template's fragment parse lets through
+   * nested forms that a document's parse drops.
    */
-  static withoutLinks(html: string): string {
-    const template = window.document.createElement("template");
-    template.innerHTML = html;
-    const content = template.content;
-    const removed = content.querySelectorAll("link, noscript, template");
-    const framed = content.querySelectorAll("[srcdoc]");
-    if (removed.length === 0 && framed.length === 0) return html;
-    for (const element of removed) element.remove();
-    for (const element of content.querySelectorAll("[srcdoc]"))
-      element.setAttribute("srcdoc", CardFrame.withoutLinks(element.getAttribute("srcdoc") ?? ""));
-    return template.innerHTML;
+  static withoutLinks(html: string): string | undefined {
+    let current = html;
+    for (let pass = 0; pass < CLEAN_PASSES; pass++) {
+      const next = CardFrame.cleanOnce(current);
+      if (next === current) return current;
+      current = next;
+    }
+    return undefined;
   }
 
-  /** Builds the card's document and a frame that will write it. */
-  static async open(options: CardFrameOptions): Promise<CardFrame> {
+  private static cleanOnce(html: string): string {
+    const { body } = new DOMParser().parseFromString(`<!doctype html><body>${html}`, "text/html");
+    for (const element of body.querySelectorAll("link, noscript, template")) element.remove();
+    for (const element of body.querySelectorAll("[srcdoc]")) {
+      const inner = CardFrame.withoutLinks(element.getAttribute("srcdoc") ?? "");
+      if (inner === undefined) element.removeAttribute("srcdoc");
+      else element.setAttribute("srcdoc", inner);
+    }
+    return body.innerHTML;
+  }
+
+  /** Builds the card's document and a frame that will write it; undefined when its markup does not settle. */
+  static async open(options: CardFrameOptions): Promise<CardFrame | undefined> {
     const { card } = options;
+    const html = CardFrame.withoutLinks(card.html);
+    if (html === undefined) return undefined;
     // The policy names only the app's own scripts, never the card's: in every engine measured a framed script can
     // still reach another computer through WebRTC (tests/share-page/containment.spec.ts).
     const document = buildFrameDocument({
@@ -186,7 +204,7 @@ export class CardFrame {
       theme: options.theme,
       title: card.title,
       style: await withFontsInside(card.style, options.fontBase),
-      html: CardFrame.withoutLinks(card.html),
+      html,
       script: FRAME_VOTE_SCRIPT,
       language: card.language,
     });

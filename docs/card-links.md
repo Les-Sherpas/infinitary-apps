@@ -26,6 +26,7 @@ The page builds that document with the app's own `buildFrameDocument` and bridge
 The frame's own policy (`_headers`, written by `scripts/build-share-page.ts`) is the outer bound, and the page's policy lets the frame show only `frame.html`, so a card that navigates its frame anywhere else is refused.
 The sandbox gives the card no storage, forms, popups or downloads, and the `allow` attribute refuses every browser feature it could ask for.
 A resource hint such as `<link rel="preconnect">` opens a connection that no content policy governs, so the page takes every `<link>` out of the card's markup before framing it, with the places that hide one from that search yet give one to the frame: `noscript` and `template` elements, which draw nothing in a frame that never runs the card's scripts, and `srcdoc` documents, cleaned the same way.
+Markup can parse into another tree once written out and read again, so the clean parses as a whole document, as the frame does, and repeats until a pass gives back exactly what it read; markup that has not settled after four passes opens the damaged-link page.
 A card stylesheet holding `</style` is refused, since it would let markup past that cleaning.
 `frame.html` is served with `X-DNS-Prefetch-Control: off` and `Connection-Allowlist: ()`.
 
