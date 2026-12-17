@@ -43,6 +43,26 @@ test("carries the exact section 4 CSP and enforces it against injected scripts",
   expect(inlineExecuted).toBe(false);
 });
 
+// The bug this guards: a face the build inlined as a data: address is refused
+// by font-src above, and its letters fall back to another typeface. Only the
+// built window shows it, since the dev server serves every face as a file.
+test("loads every typeface the window names under its own font policy", async () => {
+  const { page } = launched;
+  const faces = await page.evaluate(() =>
+    Promise.all(
+      [...document.fonts].map((face) => {
+        const name = `${face.family} ${face.style} ${face.unicodeRange}`;
+        return face.load().then(
+          () => ({ name, status: "loaded" }),
+          () => ({ name, status: "refused" }),
+        );
+      }),
+    ),
+  );
+  expect(faces.length).toBeGreaterThan(0);
+  expect(faces.filter((face) => face.status !== "loaded")).toEqual([]);
+});
+
 // Intent: the 40% default wash tints only a shown Mac window's material; a
 // hidden window and every other platform keep painting the opaque void.
 test("paints the opaque void under the 40% default wash in a window not marked translucent", async () => {
