@@ -756,7 +756,10 @@ describe("incremental completed-operation repetition", () => {
     );
     const nextTask = () => new Promise<void>((done) => setImmediate(done));
     try {
-      await nextTask();
+      // The opening pass waits on the journal's thread, and a pass a piece
+      // asked for meanwhile would fold into it unread: once it has finished,
+      // any pass a piece starts reads the record at once.
+      await following.caughtUp();
       const opened = reads;
       // A reply streams in pieces of a few characters, each in its own read.
       const guide = readFileSync("CONTRIBUTING.md", "utf8");
