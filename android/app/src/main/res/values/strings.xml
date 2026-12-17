@@ -2274,6 +2274,10 @@
     <string name="feedComputerWorkOn">%1$s can take work again.%2$s</string>
     <string name="feedContainerFinished">Done: everything under it is finished</string>
     <string name="feedContainerStopped">Stopped: nothing under it went ahead</string>
+    <string name="feedCrewMemoryHeld">Slowed %1$s: memory limit reached</string>
+    <string name="feedCrewMemoryHeldAny">Slowed this task\'s programs: memory limit reached</string>
+    <string name="feedCrewMemoryStopped">Computer stopped %1$s: out of memory</string>
+    <string name="feedCrewMemoryStoppedAny">Computer stopped a program: out of memory</string>
     <string name="feedDeliveryBatched">batched pull request</string>
     <string name="feedDeliveryInPlace">built in place</string>
     <string name="feedDeliveryLocal">merged locally</string>

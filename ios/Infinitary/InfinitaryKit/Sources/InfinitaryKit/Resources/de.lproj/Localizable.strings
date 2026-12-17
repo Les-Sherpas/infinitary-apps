@@ -1947,6 +1947,10 @@
 "feedComputerWorkOn" = "%1$@ kann wieder Arbeit übernehmen.%2$@";
 "feedContainerFinished" = "Erledigt: Alles darunter ist abgeschlossen";
 "feedContainerStopped" = "Gestoppt: Nichts darunter wurde weitergeführt";
+"feedCrewMemoryHeld" = "%1$@ verlangsamt: Speichergrenze erreicht";
+"feedCrewMemoryHeldAny" = "Programme dieser Aufgabe verlangsamt: Speichergrenze erreicht";
+"feedCrewMemoryStopped" = "Computer hat %1$@ beendet: kein Arbeitsspeicher mehr";
+"feedCrewMemoryStoppedAny" = "Computer hat ein Programm beendet: kein Arbeitsspeicher mehr";
 "feedDeliveryBatched" = "gebündelter Pull Request";
 "feedDeliveryInPlace" = "direkt im Ordner gebaut";
 "feedDeliveryLocal" = "lokal zusammengeführt";

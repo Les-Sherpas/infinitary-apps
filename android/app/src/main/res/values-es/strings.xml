@@ -2355,6 +2355,10 @@
     <string name="feedComputerWorkOn">%1$s puede volver a aceptar trabajo.%2$s</string>
     <string name="feedContainerFinished">Hecho: todo lo que contiene está terminado</string>
     <string name="feedContainerStopped">Detenida: nada de lo que contiene siguió adelante</string>
+    <string name="feedCrewMemoryHeld">%1$s ralentizado: límite de memoria alcanzado</string>
+    <string name="feedCrewMemoryHeldAny">Programas de esta tarea ralentizados: límite de memoria alcanzado</string>
+    <string name="feedCrewMemoryStopped">El equipo detuvo %1$s: sin memoria</string>
+    <string name="feedCrewMemoryStoppedAny">El equipo detuvo un programa: sin memoria</string>
     <string name="feedDeliveryBatched">solicitud de incorporación de cambios por lotes</string>
     <string name="feedDeliveryInPlace">construido en el lugar</string>
     <string name="feedDeliveryLocal">fusionado localmente</string>

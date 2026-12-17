@@ -47,6 +47,7 @@ import type { AppPaths } from "../paths";
 import { ComputerLoads, placedPriorities } from "../placed/computerLoads";
 import { ComputerResourceFeed } from "../placed/computerResourceFeed";
 import { ComputerResources } from "../placed/computerResources";
+import { startCrewWatch } from "../placed/crewMemory";
 import { diskPausesAt } from "../placed/diskPauses";
 import type { DiskComputerSample } from "../placed/diskWarning";
 import {
@@ -240,8 +241,12 @@ export async function startHomeDevices(options: {
   };
   // A move waiting for its safe pause takes the task's waiting runs out of
   // the line it leaves (docs/heavy-runs.md, "A task that moves").
+  // On Linux, task programs in groups under one memory ceiling (docs/helper.md).
+  const crewWatch = startCrewWatch({ isolated: standIns.isolatedResources === true });
   const loadLine = new LoadLine({
     stateFile: join(paths.userData, "load", "holds.json"),
+    crewCeiling: crewWatch.ceiling,
+    crew: crewWatch.crew,
     overridden: loadOverridden,
     moving: (taskId) => movingOffLine(tasks, RUNS_ON_THIS_MAC).includes(taskId),
     // Waiting runs start by their task's priority, then join time (docs/heavy-runs.md).

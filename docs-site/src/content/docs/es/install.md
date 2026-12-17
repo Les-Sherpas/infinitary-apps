@@ -5,7 +5,7 @@ source:
   "#on-a-mac":
     "41e34bebe6aafab9"
   "#on-linux":
-    "fde4398c6d62f791"
+    "a4001792478fe924"
   "#on-windows":
     "58efc96df0345ded"
   "#on-iphone-and-ipad":
@@ -34,6 +34,10 @@ openSUSE pregunta antes de instalar un paquete sin firma, así que allí instala
 Para Arch u Omarchy, usa la receta del paquete de Arch; para NixOS, usa la receta de Nix.
 En otros sistemas Linux x64 o ARM64, descarga la **AppImage**, permite que se ejecute como programa en las propiedades del archivo y luego ábrela.
 Una AppImage no permite que tu computadora confirme que eres tú, así que allí los usos de secretos de tu tripulación solo se pueden permitir desde un teléfono, Mac o PC con Windows que los apruebe; los paquetes .deb, .rpm y Arch te confirman en la propia computadora.
+
+En Linux con systemd, Infinitary ejecuta los programas de tu tripulación en un grupo propio, con menor prioridad de procesador que tu escritorio y bajo un límite de memoria que deja espacio para la app y tu escritorio.
+Cuando sus programas llegan a ese límite, tu computadora los ralentiza y solo detiene uno si eso no basta; el tripulante dueño del programa se entera y decide qué hacer.
+Sin systemd, como en un contenedor, no hay tal límite, y cuando se acaba la memoria tu computadora detiene uno de los programas de tu tripulación antes que Infinitary.
 
 ## En Windows {#on-windows}
 

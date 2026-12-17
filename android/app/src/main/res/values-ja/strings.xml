@@ -2193,6 +2193,10 @@
     <string name="feedComputerWorkOn">%1$s が再び作業を引き受けられるようになりました。%2$s</string>
     <string name="feedContainerFinished">完了：配下の作業はすべて終わりました</string>
     <string name="feedContainerStopped">停止：配下の作業はどれも進みませんでした</string>
+    <string name="feedCrewMemoryHeld">%1$s を減速：メモリの上限に達しました</string>
+    <string name="feedCrewMemoryHeldAny">このタスクのプログラムを減速：メモリの上限に達しました</string>
+    <string name="feedCrewMemoryStopped">コンピュータが %1$s を停止：メモリ不足</string>
+    <string name="feedCrewMemoryStoppedAny">コンピュータがプログラムを停止：メモリ不足</string>
     <string name="feedDeliveryBatched">一括プルリクエスト</string>
     <string name="feedDeliveryInPlace">その場で作成</string>
     <string name="feedDeliveryLocal">ローカルでマージ</string>

@@ -1290,6 +1290,7 @@ export async function createServices(
     work: workDevices,
     notify: (wake) => notifyFirstmate(wake, "scheduled"),
     steer: (taskId, wake) => supervisor.steer.heavyRunQuiet(taskId, wake),
+    steerMemory: (taskId, wake) => supervisor.steer.crewMemory(taskId, wake),
     inbox,
     observeDaemon: observeFseventsd,
     onHomeMac: (id) => homeDevices.pairing.onThisMac(id),

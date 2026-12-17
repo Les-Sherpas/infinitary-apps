@@ -5,7 +5,7 @@ source:
   "#on-a-mac":
     "41e34bebe6aafab9"
   "#on-linux":
-    "fde4398c6d62f791"
+    "a4001792478fe924"
   "#on-windows":
     "58efc96df0345ded"
   "#on-iphone-and-ipad":
@@ -34,6 +34,10 @@ openSUSE fragt nach, bevor es ein Paket ohne Signatur installiert, also installi
 Für Arch oder Omarchy nutz das Arch-Paketrezept; für NixOS das Nix-Rezept.
 Auf anderen x64- oder ARM64-Linux-Systemen lade das **AppImage** herunter, erlaube ihm in den Dateieigenschaften, als Programm zu laufen, und öffne es dann.
 Mit einem AppImage kann dein Computer nicht bestätigen, dass du es bist, deshalb lassen sich die Nutzungen deiner Crew dort nur von einem Telefon, Mac oder Windows-PC erlauben, das sie freigibt; die .deb-, .rpm- und Arch-Pakete bestätigen dich auf dem Computer selbst.
+
+Auf Linux mit systemd führt Infinitary die Programme deiner Crew in einer eigenen Gruppe aus, mit niedrigerer Prozessorpriorität als dein Desktop und unter einem Speicherlimit, das Platz für die App und deinen Desktop lässt.
+Erreichen ihre Programme dieses Limit, bremst dein Computer sie und beendet eines nur, wenn das nicht reicht; das Crewmitglied, dem das Programm gehörte, erfährt davon und entscheidet, was zu tun ist.
+Ohne systemd, etwa in einem Container, gibt es kein solches Limit, und wenn der Speicher ausgeht, beendet dein Computer eines der Programme deiner Crew vor Infinitary.
 
 ## Auf Windows {#on-windows}
 

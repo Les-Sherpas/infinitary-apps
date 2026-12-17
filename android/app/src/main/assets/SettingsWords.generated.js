@@ -24951,7 +24951,29 @@ ${events}` : prompt;
      */
     processesLeft: number().int().positive().optional()
   });
-  const loadSnapshotSchema = object({ runs: array(loadRunSchema) });
+  const crewBytesSchema = number().int().nonnegative().max(Number.MAX_SAFE_INTEGER);
+  const crewMemoryEventSchema = object({
+    /** Unique to this event on the computer that saw it, across its restarts. */
+    id: string().min(1).max(64),
+    taskId: string().min(1),
+    kind: _enum(["held", "stopped"]),
+    /** The command or program the app started for the task, capped; absent when none could be named. */
+    program: string().max(200).optional(),
+    /** The stopped program's last measured memory, or the held task's programs' memory together. */
+    memoryBytes: crewBytesSchema,
+    ceilingBytes: crewBytesSchema,
+    /** Milliseconds since that computer saw it, on its own clock. */
+    agoMs: crewBytesSchema
+  });
+  const loadSnapshotSchema = object({
+    runs: array(loadRunSchema),
+    /**
+     * Where the computer holds task programs under the crew's memory ceiling:
+     * the ceiling and what its kernel did there in the last ten minutes. Absent
+     * elsewhere and from an older computer.
+     */
+    crew: object({ ceilingBytes: crewBytesSchema, events: array(crewMemoryEventSchema).max(200) }).optional()
+  });
   const computerLoadReadingSchema = loadSnapshotSchema.extend({
     status: _enum(["fresh", "unknown"])
   });

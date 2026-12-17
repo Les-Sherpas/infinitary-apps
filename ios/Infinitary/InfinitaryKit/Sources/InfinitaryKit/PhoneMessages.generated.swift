@@ -2033,6 +2033,10 @@ public enum PhoneMessages {
     public static func `feedComputerWorkOn`(`name`: String, `where`: String) -> String { PhoneWords.format("feedComputerWorkOn", [`name`, `where`]) }
     public static func `feedContainerFinished`() -> String { PhoneWords.format("feedContainerFinished", []) }
     public static func `feedContainerStopped`() -> String { PhoneWords.format("feedContainerStopped", []) }
+    public static func `feedCrewMemoryHeld`(`program`: String) -> String { PhoneWords.format("feedCrewMemoryHeld", [`program`]) }
+    public static func `feedCrewMemoryHeldAny`() -> String { PhoneWords.format("feedCrewMemoryHeldAny", []) }
+    public static func `feedCrewMemoryStopped`(`program`: String) -> String { PhoneWords.format("feedCrewMemoryStopped", [`program`]) }
+    public static func `feedCrewMemoryStoppedAny`() -> String { PhoneWords.format("feedCrewMemoryStoppedAny", []) }
     public static func `feedDeliveryBatched`() -> String { PhoneWords.format("feedDeliveryBatched", []) }
     public static func `feedDeliveryInPlace`() -> String { PhoneWords.format("feedDeliveryInPlace", []) }
     public static func `feedDeliveryLocal`() -> String { PhoneWords.format("feedDeliveryLocal", []) }
@@ -9808,6 +9812,10 @@ extension PhoneWords {
         "feedComputerWorkOn": ["name", "where"],
         "feedContainerFinished": [],
         "feedContainerStopped": [],
+        "feedCrewMemoryHeld": ["program"],
+        "feedCrewMemoryHeldAny": [],
+        "feedCrewMemoryStopped": ["program"],
+        "feedCrewMemoryStoppedAny": [],
         "feedDeliveryBatched": [],
         "feedDeliveryInPlace": [],
         "feedDeliveryLocal": [],

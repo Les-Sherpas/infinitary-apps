@@ -1947,6 +1947,10 @@
 "feedComputerWorkOn" = "Компьютер %1$@ снова может брать задачи.%2$@";
 "feedContainerFinished" = "Готово: всё, что в неё входит, завершено";
 "feedContainerStopped" = "Остановлена: ничего из того, что в неё входит, не выполнено";
+"feedCrewMemoryHeld" = "%1$@ замедлена: достигнут предел памяти";
+"feedCrewMemoryHeldAny" = "Программы этой задачи замедлены: достигнут предел памяти";
+"feedCrewMemoryStopped" = "Компьютер остановил %1$@: закончилась память";
+"feedCrewMemoryStoppedAny" = "Компьютер остановил программу: закончилась память";
 "feedDeliveryBatched" = "пакетный пул-реквест";
 "feedDeliveryInPlace" = "собрано прямо в папке";
 "feedDeliveryLocal" = "слито локально";

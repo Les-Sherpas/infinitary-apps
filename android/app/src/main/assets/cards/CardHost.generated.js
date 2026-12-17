@@ -74642,6 +74642,140 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Stopped: nothing under it went ahead`;
   }
+  function feedCrewMemoryHeld(input2) {
+    const program2 = input2.program;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تم إبطاء ${program2}: بلغ حد الذاكرة`;
+      case "de":
+        return `${program2} verlangsamt: Speichergrenze erreicht`;
+      case "es":
+        return `${program2} ralentizado: límite de memoria alcanzado`;
+      case "fr":
+        return `${program2} ralenti : limite de mémoire atteinte`;
+      case "ja":
+        return `${program2} を減速：メモリの上限に達しました`;
+      case "ko":
+        return `${program2} 속도 줄임: 메모리 한도 도달`;
+      case "pl":
+        return `Spowolniono ${program2}: osiągnięto limit pamięci`;
+      case "pt-BR":
+        return `${program2} desacelerado: limite de memória atingido`;
+      case "ru":
+        return `${program2} замедлена: достигнут предел памяти`;
+      case "vi":
+        return `Đã làm chậm ${program2}: chạm giới hạn bộ nhớ`;
+      case "zh-Hans":
+        return `已减慢 ${program2}：达到内存上限`;
+      case "zh-Hant":
+        return `已減慢 ${program2}：達到記憶體上限`;
+      case "en-XA":
+        return `[Šļöŵéð ${program2}: ɱéɱöŕý ļîɱîţ ŕéáçĥéð ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Slowed ‬${program2}‮: memory limit reached‬`;
+    }
+    return `Slowed ${program2}: memory limit reached`;
+  }
+  function feedCrewMemoryHeldAny() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تم إبطاء برامج هذه المهمة: بلغ حد الذاكرة`;
+      case "de":
+        return `Programme dieser Aufgabe verlangsamt: Speichergrenze erreicht`;
+      case "es":
+        return `Programas de esta tarea ralentizados: límite de memoria alcanzado`;
+      case "fr":
+        return `Programmes de cette tâche ralentis : limite de mémoire atteinte`;
+      case "ja":
+        return `このタスクのプログラムを減速：メモリの上限に達しました`;
+      case "ko":
+        return `이 작업의 프로그램 속도 줄임: 메모리 한도 도달`;
+      case "pl":
+        return `Spowolniono programy tego zadania: osiągnięto limit pamięci`;
+      case "pt-BR":
+        return `Programas desta tarefa desacelerados: limite de memória atingido`;
+      case "ru":
+        return `Программы этой задачи замедлены: достигнут предел памяти`;
+      case "vi":
+        return `Đã làm chậm các chương trình của tác vụ này: chạm giới hạn bộ nhớ`;
+      case "zh-Hans":
+        return `已减慢此任务的程序：达到内存上限`;
+      case "zh-Hant":
+        return `已減慢此任務的程式：達到記憶體上限`;
+      case "en-XA":
+        return `[Šļöŵéð ţĥîš ţášķ'š þŕöĝŕáɱš: ɱéɱöŕý ļîɱîţ ŕéáçĥéð ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Slowed this task's programs: memory limit reached‬`;
+    }
+    return `Slowed this task's programs: memory limit reached`;
+  }
+  function feedCrewMemoryStopped(input2) {
+    const program2 = input2.program;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أوقف الكمبيوتر ${program2}: نفدت الذاكرة`;
+      case "de":
+        return `Computer hat ${program2} beendet: kein Arbeitsspeicher mehr`;
+      case "es":
+        return `El equipo detuvo ${program2}: sin memoria`;
+      case "fr":
+        return `L’ordinateur a arrêté ${program2} : mémoire épuisée`;
+      case "ja":
+        return `コンピュータが ${program2} を停止：メモリ不足`;
+      case "ko":
+        return `컴퓨터가 ${program2} 중지: 메모리 부족`;
+      case "pl":
+        return `Komputer zatrzymał ${program2}: brak pamięci`;
+      case "pt-BR":
+        return `O computador parou ${program2}: memória esgotada`;
+      case "ru":
+        return `Компьютер остановил ${program2}: закончилась память`;
+      case "vi":
+        return `Máy tính đã dừng ${program2}: hết bộ nhớ`;
+      case "zh-Hans":
+        return `计算机已停止 ${program2}：内存不足`;
+      case "zh-Hant":
+        return `電腦已停止 ${program2}：記憶體不足`;
+      case "en-XA":
+        return `[Çöɱþûţéŕ šţöþþéð ${program2}: öûţ öƒ ɱéɱöŕý ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Computer stopped ‬${program2}‮: out of memory‬`;
+    }
+    return `Computer stopped ${program2}: out of memory`;
+  }
+  function feedCrewMemoryStoppedAny() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أوقف الكمبيوتر برنامجًا: نفدت الذاكرة`;
+      case "de":
+        return `Computer hat ein Programm beendet: kein Arbeitsspeicher mehr`;
+      case "es":
+        return `El equipo detuvo un programa: sin memoria`;
+      case "fr":
+        return `L’ordinateur a arrêté un programme : mémoire épuisée`;
+      case "ja":
+        return `コンピュータがプログラムを停止：メモリ不足`;
+      case "ko":
+        return `컴퓨터가 프로그램 중지: 메모리 부족`;
+      case "pl":
+        return `Komputer zatrzymał program: brak pamięci`;
+      case "pt-BR":
+        return `O computador parou um programa: memória esgotada`;
+      case "ru":
+        return `Компьютер остановил программу: закончилась память`;
+      case "vi":
+        return `Máy tính đã dừng một chương trình: hết bộ nhớ`;
+      case "zh-Hans":
+        return `计算机已停止一个程序：内存不足`;
+      case "zh-Hant":
+        return `電腦已停止一個程式：記憶體不足`;
+      case "en-XA":
+        return `[Çöɱþûţéŕ šţöþþéð á þŕöĝŕáɱ: öûţ öƒ ɱéɱöŕý ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Computer stopped a program: out of memory‬`;
+    }
+    return `Computer stopped a program: out of memory`;
+  }
   function feedDeliveryBatched() {
     switch (currentLanguage()) {
       case "ar":
@@ -240205,6 +240339,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     feedComputerWorkOn,
     feedContainerFinished,
     feedContainerStopped,
+    feedCrewMemoryHeld,
+    feedCrewMemoryHeldAny,
+    feedCrewMemoryStopped,
+    feedCrewMemoryStoppedAny,
     feedDeliveryBatched,
     feedDeliveryInPlace,
     feedDeliveryLocal,
@@ -246650,6 +246788,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "feedComputerWorkOn": ["name", "where"],
     "feedContainerFinished": [],
     "feedContainerStopped": [],
+    "feedCrewMemoryHeld": ["program"],
+    "feedCrewMemoryHeldAny": [],
+    "feedCrewMemoryStopped": ["program"],
+    "feedCrewMemoryStoppedAny": [],
     "feedDeliveryBatched": [],
     "feedDeliveryInPlace": [],
     "feedDeliveryLocal": [],
@@ -267872,7 +268014,29 @@ ${startersHtml()}`;
      */
     processesLeft: number().int().positive().optional()
   });
-  const loadSnapshotSchema = object({ runs: array(loadRunSchema) });
+  const crewBytesSchema = number().int().nonnegative().max(Number.MAX_SAFE_INTEGER);
+  const crewMemoryEventSchema = object({
+    /** Unique to this event on the computer that saw it, across its restarts. */
+    id: string().min(1).max(64),
+    taskId: string().min(1),
+    kind: _enum(["held", "stopped"]),
+    /** The command or program the app started for the task, capped; absent when none could be named. */
+    program: string().max(200).optional(),
+    /** The stopped program's last measured memory, or the held task's programs' memory together. */
+    memoryBytes: crewBytesSchema,
+    ceilingBytes: crewBytesSchema,
+    /** Milliseconds since that computer saw it, on its own clock. */
+    agoMs: crewBytesSchema
+  });
+  const loadSnapshotSchema = object({
+    runs: array(loadRunSchema),
+    /**
+     * Where the computer holds task programs under the crew's memory ceiling:
+     * the ceiling and what its kernel did there in the last ten minutes. Absent
+     * elsewhere and from an older computer.
+     */
+    crew: object({ ceilingBytes: crewBytesSchema, events: array(crewMemoryEventSchema).max(200) }).optional()
+  });
   const computerLoadReadingSchema = loadSnapshotSchema.extend({
     status: _enum(["fresh", "unknown"])
   });

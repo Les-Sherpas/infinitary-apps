@@ -286,8 +286,12 @@ export class JobManager {
     const shell = ["-c", 'exec "$@" 2>&1', "sh", bash, "-c", input.command];
     const qos =
       this.options.belowUi === false ? { file: sh, args: shell } : atUtilityQos(sh, shell);
-    // On Linux the system's out-of-memory killer picks it before the app (../taskPrograms.ts).
-    const command = asTaskProgram(qos.file, qos.args, platform);
+    // On Linux the system's out-of-memory killer picks it before the app, and it
+    // runs in its task's group under the crew's ceiling (../taskPrograms.ts).
+    const command = asTaskProgram(qos.file, qos.args, platform, {
+      owner: input.ownerId,
+      label: input.command,
+    });
     const child = spawn(command.file, command.args, {
       cwd: input.cwd,
       env,

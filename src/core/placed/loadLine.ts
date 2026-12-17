@@ -334,6 +334,14 @@ export class LoadLine {
       step?: StepRunner;
       /** Sends a cancelled run's whole group a signal (`stopLoadGroup`). */
       stopGroup?: (group: number, signal: "SIGTERM" | "SIGKILL") => void;
+      /**
+       * On Linux where task programs run in groups, the crew's memory ceiling
+       * (`crewCeilingBytes`): the kernel holds every task program under it, so
+       * without a recorded override the line never reserves past it.
+       */
+      crewCeiling?: () => number | undefined;
+      /** What the kernel did in the crew's groups, which the line's answers carry (`CrewMemory.reading`). */
+      crew?: () => LoadSnapshot["crew"];
     },
   ) {
     try {
@@ -674,7 +682,13 @@ export class LoadLine {
           ...age(held),
         };
       }),
+      ...this.crewReading(),
     };
+  }
+
+  private crewReading(): Pick<LoadSnapshot, "crew"> {
+    const crew = this.options.crew?.();
+    return crew ? { crew } : {};
   }
 
   /** Stop observing only. Existing groups and their saved holds are untouched. */
@@ -830,7 +844,7 @@ export class LoadLine {
     const most = this.most();
     if (most !== undefined && demand.memoryBytes > most && !this.options.overridden?.(taskId))
       throw new Error(
-        `This run declares ${Math.ceil(demand.memoryBytes / MIB)} MiB of memory, more than this computer can ever give one run. Declare at most ${Math.floor(most / MIB)} MiB, its installed memory less the margin; nothing started.`,
+        `This run declares ${Math.ceil(demand.memoryBytes / MIB)} MiB of memory, more than this computer can ever give one run. Declare at most ${Math.floor(most / MIB)} MiB, ${most === this.options.crewCeiling?.() ? "the memory ceiling every task's programs share here" : "its installed memory less the margin"}; nothing started.`,
       );
     if (row.group !== row.pid && this.jobs()?.lead(row.pid, row.started) === row.started)
       row.group = row.pid;
@@ -1003,9 +1017,16 @@ export class LoadLine {
       : undefined;
   }
 
-  /** The most memory one run can ever get here: installed less the margin, from a fresh reading. */
+  /**
+   * The most memory one run can ever get here: installed less the margin, from a
+   * fresh reading, and never past the crew's ceiling where there is one.
+   */
   private most(): number | undefined {
-    return this.empty()?.memoryBytes;
+    const installed = this.empty()?.memoryBytes;
+    const ceiling = this.options.crewCeiling?.();
+    return installed === undefined || ceiling === undefined
+      ? installed
+      : Math.min(installed, ceiling);
   }
 
   /** What one run gets here with nothing else running, from a fresh reading. */
@@ -1084,6 +1105,8 @@ export class LoadLine {
     const remaining = this.capacity();
     const outside = this.outsideUsed();
     let running = 0;
+    // What the running runs hold together, each the larger of its declaration and its use.
+    let reserved = 0;
     if (remaining) {
       const unused = new Map<string, number>();
       for (const held of this.held) {
@@ -1100,6 +1123,7 @@ export class LoadLine {
         // An unmeasured group reserves its declaration with nothing added back.
         const resident = this.measuredMemory.get(held.id) ?? 0;
         remaining.memoryBytes += resident - Math.max(held.demand.memoryBytes, resident);
+        reserved += Math.max(held.demand.memoryBytes, resident);
         unused.set(held.id, Math.max(0, held.demand.memoryBytes - resident));
       }
       // Memory a run uses outside its group, such as a model server's or GPU-only buffers,
@@ -1115,6 +1139,10 @@ export class LoadLine {
         }
         remaining.memoryBytes += credited;
       }
+      // Every run's programs are the crew's, so together they never pass its ceiling.
+      const ceiling = this.options.crewCeiling?.();
+      if (ceiling !== undefined)
+        remaining.memoryBytes = Math.min(remaining.memoryBytes, ceiling - reserved);
     }
     // With nothing running, the front run's memory ask is judged against installed
     // memory less the same margin, not today's free reading (INF-2165 direction A).

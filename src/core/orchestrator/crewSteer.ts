@@ -188,6 +188,23 @@ export class CrewSteer {
   }
 
   /**
+   * The kernel held a task's programs at the crew's memory ceiling, or stopped
+   * one (docs/helper.md, "Task programs in groups of their own"): its crewmate
+   * hears once per event, which `CrewMemoryNotices` records before it steers.
+   */
+  crewMemory(taskId: string, wake: TypedWake): void {
+    this.core.options.tasks.turns.endIdle(taskId);
+    void this.steerInternal(taskId, wake, {
+      actor: "supervisor",
+      via: "supervision",
+      decision: null,
+      cardId: null,
+    }).catch(() => {
+      console.warn("[crew] A program memory steer not delivered.");
+    });
+  }
+
+  /**
    * A bring from another tool ended (docs/secrets.md, "Bringing secrets from
    * another tool"): its task's crewmate hears once, names, references and
    * outcomes, never a value.
@@ -1611,7 +1628,7 @@ export class CrewSteer {
     also: Pick<InterruptSource, "switching"> = {},
   ): Promise<CrewSendResult> {
     const task = this.core.tasks.get(taskId);
-    if (!task || !task.turn.busy) {
+    if (!task?.turn.busy) {
       return { ok: false, text: "Its turn is not running." };
     }
     try {

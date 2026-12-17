@@ -1,0 +1,21 @@
+{
+  "entries": [
+    {
+      "id": "linux-task-groups",
+      "kind": "improvement",
+      "area": "crewmates",
+      "title": "On Linux, your crew's programs stay under a memory limit",
+      "body": "On a Linux computer with systemd, Infinitary now runs your crew's programs in a group of their own, at a lower processor priority than your desktop and under a memory limit that leaves room for Infinitary and your desktop. When a crewmate's programs reach that limit, your computer slows them instead of freezing, and stops one only if that fails. The crewmate hears what happened and decides what to do, and the task's Activity says so. Without systemd, such as in a container, your crew's programs run as before.",
+      "picture": {
+        "dark": "linux-task-groups-dark.webp",
+        "light": "linux-task-groups-light.webp",
+        "alt": "A task's Activity with the lines Slowed pnpm vitest run --pool=forks: memory limit reached, and Computer stopped node scripts/build-index.js: out of memory"
+      },
+      "docsSite": ["install"],
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

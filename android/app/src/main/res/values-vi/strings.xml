@@ -2193,6 +2193,10 @@
     <string name="feedComputerWorkOn">%1$s có thể nhận công việc trở lại.%2$s</string>
     <string name="feedContainerFinished">Xong: mọi mục bên dưới đã hoàn tất</string>
     <string name="feedContainerStopped">Đã dừng: không có mục nào bên dưới tiếp tục</string>
+    <string name="feedCrewMemoryHeld">Đã làm chậm %1$s: chạm giới hạn bộ nhớ</string>
+    <string name="feedCrewMemoryHeldAny">Đã làm chậm các chương trình của tác vụ này: chạm giới hạn bộ nhớ</string>
+    <string name="feedCrewMemoryStopped">Máy tính đã dừng %1$s: hết bộ nhớ</string>
+    <string name="feedCrewMemoryStoppedAny">Máy tính đã dừng một chương trình: hết bộ nhớ</string>
     <string name="feedDeliveryBatched">pull request theo lô</string>
     <string name="feedDeliveryInPlace">xây dựng tại chỗ</string>
     <string name="feedDeliveryLocal">gộp cục bộ</string>

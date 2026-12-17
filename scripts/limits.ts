@@ -1396,6 +1396,21 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     WORDING_MARKS_MAX_PIECES: physical(
       "both wordings show whole and unmarked side by side; the captain reads them as written",
     ),
+  },  // On Linux every task program shares one memory ceiling below the computer's
+  // memory (docs/helper.md, "Task programs in groups of their own").
+  "src/core/crewGroups.ts": {
+    // The approved plan for #480 keeps at least 1.5 GiB back for the app and the desktop.
+    RESERVE_FLOOR_BYTES: record(
+      "task programs past the ceiling are slowed, and stopped one at a time only if slowing fails; their crewmate is told and runs less at once",
+    ),
+    MAX_LAUNCHED: physical(
+      "the oldest program's name is forgotten; a hold or stop in its task is still told, as one of its programs",
+    ),
+  },
+  "src/core/placed/crewMemory.ts": {
+    CREW_EVENTS_MAX: physical(
+      "the oldest events leave the reading; each was already told to its crewmate once",
+    ),
   },
 };
 
@@ -1409,6 +1424,11 @@ export const BASELINE: Record<string, Record<string, string>> = {
   "src/core/browser/keyShapes.ts": {
     SHAPE_MIN: "a shorter run reads as written unless a label is near or a known format names it",
     LABELLED_MIN: "a shorter run after a key's label reads as written unless a known format names it",
+  },
+  // Half is a judgment: enough that a growing app never takes the crew's ceiling to nothing, so the
+  // kernel holds task programs rather than stopping them all (#480's "stop one only if holding fails").
+  "src/core/crewGroups.ts": {
+    APP_RESERVE_MAX_SHARE: "an app past half of memory still leaves the crew half; if memory then runs out, the kernel stops a task program first, at its higher score",
   },
   "src/core/forge/projects.ts": {
     MAX_LISTED: "first 8 shown, hidden matches uncounted; a fuller name narrows it",

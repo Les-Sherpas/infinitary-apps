@@ -92,7 +92,9 @@ export async function runHook(
       };
       // Elsewhere the system shell is `/bin/sh -c`, as Node's `shell: true`
       // runs it, started first for Linux's out-of-memory killer (../taskPrograms.ts).
-      const command = windows ? undefined : asTaskProgram("/bin/sh", ["-c", line], platform);
+      const command = windows
+        ? undefined
+        : asTaskProgram("/bin/sh", ["-c", line], platform, { owner: context.owner, label: line });
       child = command
         ? spawn(command.file, command.args, options)
         : spawn(line, { ...options, shell: true });

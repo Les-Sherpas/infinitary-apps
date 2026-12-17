@@ -2436,6 +2436,10 @@
     <string name="feedComputerWorkOn">Komputer %1$s może znów przyjmować pracę.%2$s</string>
     <string name="feedContainerFinished">Gotowe: wszystko pod nim ukończono</string>
     <string name="feedContainerStopped">Zatrzymane: nic pod nim nie ruszyło dalej</string>
+    <string name="feedCrewMemoryHeld">Spowolniono %1$s: osiągnięto limit pamięci</string>
+    <string name="feedCrewMemoryHeldAny">Spowolniono programy tego zadania: osiągnięto limit pamięci</string>
+    <string name="feedCrewMemoryStopped">Komputer zatrzymał %1$s: brak pamięci</string>
+    <string name="feedCrewMemoryStoppedAny">Komputer zatrzymał program: brak pamięci</string>
     <string name="feedDeliveryBatched">zbiorczy pull request</string>
     <string name="feedDeliveryInPlace">zbudowane bezpośrednio w folderze</string>
     <string name="feedDeliveryLocal">scalono lokalnie</string>

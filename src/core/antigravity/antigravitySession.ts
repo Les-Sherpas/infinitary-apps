@@ -5,6 +5,7 @@ import type { ShellAuditBody } from "@shared/auditEvents";
 import type { CutOff } from "@shared/authFailure";
 import type { FmUsage } from "@shared/events";
 import * as m from "@shared/i18n/messages.generated";
+import { FIRSTMATE_SESSION_ID } from "@shared/observe";
 import { keepsOneAccount } from "@shared/providers";
 import type { Reasoning } from "@shared/reasoning";
 import { hostEnv, withTaskShell } from "../hostEnv";
@@ -113,6 +114,10 @@ export const ANTIGRAVITY_CONTROL_PROFILE: ControlProfile = {
  * conversation is the slowest of them. A turn's prompt has no such limit.
  */
 const OPEN_WAIT_MS = 120_000;
+
+/** How a crewmate's program is named when the system holds or stops it (`asTaskProgram`). */
+// i18n-exempt: a product name.
+const ANTIGRAVITY_PROGRAM_LABEL = "Antigravity";
 
 /** The provider an Antigravity-served model is named under. */
 export const ANTIGRAVITY_MODEL_PROVIDER = "google-antigravity";
@@ -554,6 +559,10 @@ export class AntigravitySession implements ModelSession {
         launch.command,
         launch.args,
         this.deps.platform ?? hostPlatform(),
+        // The first mate's own client stays in the app's group.
+        this.spec.owner === FIRSTMATE_SESSION_ID
+          ? undefined
+          : { owner: this.spec.owner, label: ANTIGRAVITY_PROGRAM_LABEL },
       );
       acp = new AcpConnection(
         { command: program.file, args: program.args, cwd: this.spec.cwd, env: launchEnv },

@@ -5,7 +5,7 @@ source:
   "#on-a-mac":
     "41e34bebe6aafab9"
   "#on-linux":
-    "fde4398c6d62f791"
+    "a4001792478fe924"
   "#on-windows":
     "58efc96df0345ded"
   "#on-iphone-and-ipad":
@@ -34,6 +34,10 @@ openSUSE hỏi lại trước khi cài một gói không có chữ ký, nên tr�
 Với Arch hoặc Omarchy, hãy dùng công thức gói Arch; với NixOS, hãy dùng công thức Nix.
 Trên các hệ thống Linux x64 hoặc ARM64 khác, hãy tải về **AppImage**, cho phép nó chạy như một chương trình trong phần thuộc tính tệp, rồi mở nó.
 AppImage không thể để máy tính của bạn xác nhận đó là bạn, nên việc thủy thủ đoàn dùng bí mật ở đó chỉ được cho phép từ một điện thoại, máy Mac hoặc PC Windows duyệt các yêu cầu đó; các gói .deb, .rpm và Arch xác nhận bạn ngay trên chính máy tính.
+
+Trên Linux có systemd, Infinitary chạy các chương trình của thủy thủ đoàn trong một nhóm riêng, với mức ưu tiên bộ xử lý thấp hơn màn hình làm việc của bạn và dưới một giới hạn bộ nhớ chừa chỗ cho ứng dụng và màn hình làm việc.
+Khi các chương trình chạm giới hạn đó, máy tính của bạn làm chậm chúng và chỉ dừng một chương trình nếu cách đó không đủ; thủy thủ sở hữu chương trình đó được báo và tự quyết định cần làm gì.
+Không có systemd, chẳng hạn trong một container, sẽ không có giới hạn này, và khi hết bộ nhớ máy tính của bạn dừng một chương trình của thủy thủ đoàn trước Infinitary.
 
 ## Trên Windows {#on-windows}
 

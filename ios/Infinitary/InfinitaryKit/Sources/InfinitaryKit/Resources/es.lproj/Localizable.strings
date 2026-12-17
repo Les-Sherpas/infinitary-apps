@@ -1947,6 +1947,10 @@
 "feedComputerWorkOn" = "%1$@ puede volver a aceptar trabajo.%2$@";
 "feedContainerFinished" = "Hecho: todo lo que contiene está terminado";
 "feedContainerStopped" = "Detenida: nada de lo que contiene siguió adelante";
+"feedCrewMemoryHeld" = "%1$@ ralentizado: límite de memoria alcanzado";
+"feedCrewMemoryHeldAny" = "Programas de esta tarea ralentizados: límite de memoria alcanzado";
+"feedCrewMemoryStopped" = "El equipo detuvo %1$@: sin memoria";
+"feedCrewMemoryStoppedAny" = "El equipo detuvo un programa: sin memoria";
 "feedDeliveryBatched" = "solicitud de incorporación de cambios por lotes";
 "feedDeliveryInPlace" = "construido en el lugar";
 "feedDeliveryLocal" = "fusionado localmente";

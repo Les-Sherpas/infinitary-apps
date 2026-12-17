@@ -2193,6 +2193,10 @@
     <string name="feedComputerWorkOn">%1$s 可以重新接工作了。%2$s</string>
     <string name="feedContainerFinished">完成：其下的所有任务都已结束</string>
     <string name="feedContainerStopped">已停止：其下没有任何任务继续</string>
+    <string name="feedCrewMemoryHeld">已减慢 %1$s：达到内存上限</string>
+    <string name="feedCrewMemoryHeldAny">已减慢此任务的程序：达到内存上限</string>
+    <string name="feedCrewMemoryStopped">计算机已停止 %1$s：内存不足</string>
+    <string name="feedCrewMemoryStoppedAny">计算机已停止一个程序：内存不足</string>
     <string name="feedDeliveryBatched">批量拉取请求</string>
     <string name="feedDeliveryInPlace">就地构建</string>
     <string name="feedDeliveryLocal">本地合并</string>
