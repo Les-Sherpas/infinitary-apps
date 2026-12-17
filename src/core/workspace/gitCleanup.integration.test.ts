@@ -19,6 +19,27 @@ vi.mock("../utilityQos", async (importOriginal) =>
 );
 
 /**
+ * Every cleanup the app was asked for, which it runs behind the fetch that asked
+ * (`cleanAfterFetch` in `git.ts`). A test ends only once all of them have ended:
+ * one still writing in its project as the scratch folders go can leave a folder
+ * behind for the run's leftover scan.
+ */
+const asked = vi.hoisted((): Promise<void>[] => []);
+
+vi.mock("./gitCleanup", async (importOriginal) => {
+  const { GitCleanups } = await importOriginal<typeof import("./gitCleanup")>();
+  return {
+    GitCleanups: class extends GitCleanups {
+      override ask(gitFolder: string): Promise<void> {
+        const asking = super.ask(gitFolder);
+        asked.push(asking);
+        return asking;
+      }
+    },
+  };
+});
+
+/**
  * Who runs git's automatic cleanup after a fetch the app makes, on real
  * repositories (INF-14073: a fetch starts none inside its time limit, the app
  * runs it itself, and one that fails is not repeated at every fetch). Git's
@@ -34,16 +55,31 @@ const FETCH = [
   "+refs/heads/main:refs/remotes/origin/main",
 ];
 let trace = "";
+let fetches = 0;
 
 beforeEach(() => {
   trace = join(scratchDir("infinitary-git-trace-"), "trace.json");
   vi.stubEnv("GIT_TRACE2_EVENT", trace);
 });
 
-afterEach(() => {
-  vi.unstubAllEnvs();
-  vi.restoreAllMocks();
+afterEach(async () => {
+  try {
+    // The app asks for a fetch's cleanup only once it has found the project's git folder.
+    await vi.waitFor(() => expect(asked).toHaveLength(fetches));
+    await Promise.all(asked);
+  } finally {
+    asked.length = 0;
+    fetches = 0;
+    vi.unstubAllEnvs();
+    vi.restoreAllMocks();
+  }
 });
+
+/** A fetch the app makes, which asks for a cleanup once it ends: every such fetch goes through here. */
+async function fetched(dir: string, options?: Parameters<typeof git>[2]): Promise<void> {
+  await git(dir, FETCH, options);
+  fetches += 1;
+}
 
 /** Git as a person runs it, outside the app, starting no cleanup and leaving no trace. */
 function byHand(dir: string, ...args: string[]): string {
@@ -102,7 +138,7 @@ const cleaned = (project: string) =>
 
 it("cleans up after a fetch, in a program the fetch did not start", async () => {
   const project = projectDueForCleanup();
-  await git(project, FETCH, { timeoutMs: 30_000 });
+  await fetched(project, { timeoutMs: 30_000 });
   await cleaned(project);
   expect(cleanups()).toEqual([{ project: join(project, ".git"), byTheFetch: false }]);
 });
@@ -110,7 +146,7 @@ it("cleans up after a fetch, in a program the fetch did not start", async () => 
 it("starts none where the repository or the fetch asks for none", async () => {
   const settled = projectDueForCleanup();
   byHand(settled, "config", "maintenance.auto", "false");
-  await git(settled, FETCH);
+  await fetched(settled);
   const handedOver = projectDueForCleanup();
   await git(handedOver, [
     "-c",
@@ -118,7 +154,7 @@ it("starts none where the repository or the fetch asks for none", async () => {
     ...FETCH.toSpliced(1, 0, "--no-auto-maintenance"),
   ]);
   const later = projectDueForCleanup();
-  await git(later, FETCH);
+  await fetched(later);
   await cleaned(later);
   expect(cleanups().map(({ project }) => project)).toEqual([join(later, ".git")]);
 });
@@ -130,7 +166,7 @@ it("starts none from any command while the cleanups are held", async () => {
   const commit = [...APP_GIT_IDENTITY, "commit", "--quiet", "--allow-empty", "-m"];
   const release = holdCleanups();
   onTestFinished(release);
-  await git(project, FETCH);
+  await fetched(project);
   await git(project, ["merge", "--quiet", "--ff-only", "refs/remotes/origin/main"]);
   await git(project, ["switch", "--quiet", "--create", "side"]);
   await git(project, [...commit, "beside"]);
@@ -138,7 +174,9 @@ it("starts none from any command while the cleanups are held", async () => {
   await git(project, [...APP_GIT_IDENTITY, "merge", "--quiet", "--no-ff", "-m", "both", "side"]);
   expect(cleanups()).toEqual([]);
   release();
-  await git(project, [...commit, "later"]);
+  // Git's own cleanup after a commit runs in the background unless told not to;
+  // told, as the app tells its own, it ends before the commit does.
+  await git(project, ["-c", "gc.autoDetach=false", ...commit, "later"]);
   expect(cleanups()).toHaveLength(1);
   await cleaned(project);
 });
@@ -152,12 +190,12 @@ it("does not start a cleanup that failed over at the next fetch, whichever worki
   mkdirSync(join(project, ".git/refs/remotes/pr"), { recursive: true });
   byHand(project, "update-ref", "--create-reflog", "refs/remotes/pr/320", "HEAD");
   writeFileSync(join(project, ".git/refs/remotes/pr/320.lock"), "");
-  await git(project, FETCH);
+  await fetched(project);
   await vi.waitFor(() => expect(said).toHaveBeenCalled(), { interval: 50 });
-  await git(project, FETCH);
-  await git(copy, FETCH);
+  await fetched(project);
+  await fetched(copy);
   const later = projectDueForCleanup();
-  await git(later, FETCH);
+  await fetched(later);
   await cleaned(later);
   expect(cleanups().map(({ project: folder }) => folder)).toEqual([
     join(project, ".git"),
@@ -189,14 +227,14 @@ it("removes an empty lock a stopped git left days ago, so the cleanup drops old 
   const lock = join(project, ".git", `${ref}.lock`);
   writeFileSync(lock, "");
   utimesSync(lock, daysAgo(3), daysAgo(3));
-  await git(project, FETCH);
+  await fetched(project);
   await vi.waitFor(() => expect(existsSync(lock)).toBe(false), { interval: 50 });
   expect(byHand(project, "rev-parse", ref)).toBe(newest);
   // The failed cleanup still packed the fetched objects, so the next one due is the one that drops history.
   byHand(join(dirname(project), "origin"), "commit", "--quiet", "--allow-empty", "-m", "fifth");
   await vi.waitFor(
     async () => {
-      await git(project, FETCH);
+      await fetched(project);
       expect(history()).toEqual([newest]);
     },
     { interval: 50 },
