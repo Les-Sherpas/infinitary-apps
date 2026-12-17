@@ -444,8 +444,9 @@ struct PhoneBrowsingKeys: UIViewRepresentable {
             let left = super.resignFirstResponder()
             if left, active, let onLost {
                 lost = true
-                // A field can take the keys inside a SwiftUI update, which may not change state. Another owner of these keys
-                // is no field: it is this one drawn anew elsewhere, or a sheet's, after which this one takes them back.
+                // A field can take the keys inside a SwiftUI update, which may not change state. When another of these owners
+                // has them instead, it is this one drawn anew elsewhere or a sheet's, after which this one takes them back;
+                // an owner on the same screen, such as crew browsing, must turn this one inactive itself.
                 DispatchQueue.main.async { [weak self] in
                     guard let self else { return }
                     if window != nil, Self.holder?.isFirstResponder != true { onLost() } else { lost = false }

@@ -26,6 +26,9 @@ struct PhonePhotoChips: View {
     /// another tab keep their rows mounted, and only the shown one's may hold the ring and the keys.
     var here = true
     let focusField: () -> Void
+    @Environment(PhoneMessageContext.self) private var messageContext
+    /// Crew browsing owns the same keys beside the message box or a record in the panel's place, so it ends a ring too.
+    private var mayRing: Bool { here && !messageContext.crewBrowsing }
 
     private static let side: CGFloat = 44
     private static let target: CGFloat = 28
@@ -42,7 +45,7 @@ struct PhonePhotoChips: View {
             .onChange(of: look.ring) { _, ring in if let ring { scroller.scrollTo(ring) } }
         }
         .background {
-            PhoneBrowsingKeys(active: here && look.ring != nil && look.open == nil && !look.covered && !typing, returnOpens: true,
+            PhoneBrowsingKeys(active: mayRing && look.ring != nil && look.open == nil && !look.covered && !typing, returnOpens: true,
                               keys: [.left, .right, .next, .open, .stop], yieldsToPresentations: true,
                               onLost: { look.ring = nil }) { key in
                 switch key {
@@ -56,7 +59,7 @@ struct PhonePhotoChips: View {
             }.frame(width: 0, height: 0).accessibilityHidden(true)
         }
         .onChange(of: typing) { _, typing in if typing { look.ring = nil } }
-        .onChange(of: here) { _, here in if !here { look.ring = nil } }
+        .onChange(of: mayRing) { _, may in if !may { look.ring = nil } }
     }
 
     private func chip(_ photo: PhonePhoto) -> some View {
@@ -71,6 +74,7 @@ struct PhonePhotoChips: View {
                 }
             }
             .accessibilityLabel(PhoneMessages.composerPictureOpen(name: PhonePhoto.name))
+            .accessibilityAddTraits(look.ring == photo.id ? .isSelected : [])
             .accessibilityIdentifier(identifier)
             .padding([.top, .trailing], Self.outset)
             Button {

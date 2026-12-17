@@ -400,7 +400,10 @@ extension PhoneJourney {
         // Before the saved-rounds fixture below adds its problem round, so the last turn is the ask just sent.
         if UIDevice.current.userInterfaceIdiom == .pad { try await pencilPlacement() }
         try await verifyLongReplyReading()
-        if UIDevice.current.userInterfaceIdiom == .pad { try await pencilSteadyThenOff() }
+        if UIDevice.current.userInterfaceIdiom == .pad {
+            try await verifyCrewBrowsingEndsTheRing()
+            try await pencilSteadyThenOff()
+        }
         try await verifyConversationCards()
         try await verifyTakeBack(try XCTUnwrap(fixture["takeBackWords"] as? String))
     }
@@ -439,6 +442,27 @@ extension PhoneJourney {
         try await pressKeyThroughHome("escape")
         XCTAssertTrue(app.navigationBars[phoneWaitingPhotosTitle].waitForAbsence(timeout: 10), app.debugDescription)
         XCTAssertEqual(input.value as? String, words, "The keys that open a photo type nothing")
+    }
+
+    /// The same plan's keys beside crew browsing, which owns the same keys over an empty stage: Shift-Command-C while the
+    /// box's photo is ringed hands them to the scene and ends the ring, so only the scene draws one and Return opens no photo.
+    /// Data: the stage the long reply's step leaves empty, and a pasted screenshot taken out again at the end.
+    private func verifyCrewBrowsingEndsTheRing() async throws {
+        let input = app.textFields["message-box"], scene = app.scrollViews["crew-scene"], chip = app.buttons["photo-chip"]
+        XCTAssertTrue(scene.waitForPresence(timeout: 10), app.debugDescription)
+        try await pastePhoneJourneyScreenshot(app: app, words: input.value as? String ?? "")
+        try await openPhoneWaitingPhotoByKeys(input, chip: "photo-chip")
+        XCTAssertTrue(chip.isSelected, "The photo is ringed\n\(app.debugDescription)")
+        try await pressPhoneKey("c", modifiers: [.command, .shift], in: app)
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "value == 'Browsing crew'"), object: scene, timeout: 10), .completed, app.debugDescription)
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "selected == NO"), object: chip, timeout: 10), .completed, "Crew browsing ends the photo's ring\n\(app.debugDescription)")
+        app.typeKey("\n", modifierFlags: [])
+        XCTAssertFalse(app.navigationBars[phoneWaitingPhotosTitle].waitForPresence(timeout: 2), "Return opens no photo while browsing\n\(app.debugDescription)")
+        XCTAssertEqual(scene.value as? String, "Browsing crew", "The scene kept the keys")
+        try await pressKeyThroughHome("escape")
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "value != 'Browsing crew'"), object: scene, timeout: 10), .completed, "Escape reaches the scene\n\(app.debugDescription)")
+        tapOnPhone(app.buttons["photo-chip-remove"])
+        XCTAssertTrue(chip.waitForAbsence(timeout: 10), app.debugDescription)
     }
 
     /// INF-6763's plan, part 3, and the captain's words on it ("use a "revert" icon or something like that"): a long press
