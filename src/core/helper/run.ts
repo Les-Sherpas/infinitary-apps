@@ -253,6 +253,7 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
     managedClaudeSettings: managedSettings,
     policyDir,
     isolatedResources,
+    diskFreeBytes,
     fseventsdFixture: fileEventsFixture,
     fseventsdFixturePrompt: fileEventsFixturePrompt,
     comingSoonRuns,
@@ -355,6 +356,7 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
     disk: {
       pauses: diskPausesAt(dataDir),
       discovery: options.diskDiscovery,
+      freeBytes: diskFreeBytes,
       roots: [
         { path: dirname(dataDir), location: { kind: "app-data" } },
         { path: dataDir, location: { kind: "helper-data" } },

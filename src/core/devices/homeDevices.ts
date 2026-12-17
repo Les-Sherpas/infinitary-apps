@@ -272,6 +272,7 @@ export async function startHomeDevices(options: {
       disk: {
         pauses: diskPausesAt(paths.userData),
         discovery: host.diskDiscovery,
+        freeBytes: standIns.diskFreeBytes,
         roots: [
           { path: paths.userData, location: { kind: "app-data" } },
           { path: paths.crewmatesDir, location: { kind: "task-area" } },

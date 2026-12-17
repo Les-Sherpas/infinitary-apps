@@ -571,6 +571,11 @@ export function hermeticEnv(input: {
     // the first mate, which with no signed-in model puts up a sign-in card
     // the journey never asked for. A spec names another level in `env`.
     INFINITARY_MEMORY_PRESSURE: "normal",
+    // Every disk's free space is the spec's 200 GiB, never this computer's
+    // own (docs/heavy-runs.md, "A disk filling"): a nearly full runner's Disk
+    // low line lands among the lines a journey counts in Activity. A spec
+    // names another amount in `env`.
+    INFINITARY_DISK_FREE_GIB: "200",
     // The computer's size is the common 16 GB, eight-processor one's, never
     // the runner's own (src/core/browser/browserLimit.ts): it runs four task
     // browsers, where a small runner would run one or two. A spec names
