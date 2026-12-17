@@ -84,11 +84,11 @@ extension PhoneJourney {
         let waiting = app.buttons["home-update-stops-toggle"]
         XCTAssertTrue(waiting.waitForPresence(timeout: 10), app.debugDescription)
         XCTAssertEqual(waiting.label, "Running tasks (3)")
-        XCTAssertFalse(app.staticTexts[Self.runningTasks[0]].exists, "The names wait closed")
+        XCTAssertFalse(app.staticTexts[Self.runningTasks()[0]].exists, "The names wait closed")
         picture("home-update-saving-row")
         tapOnPhone(waiting, repeatDiscarded: false)
         XCTAssertTrue(app.descendants(matching: .any)["home-update-stops-list"].waitForPresence(timeout: 10), app.debugDescription)
-        XCTAssertTrue(app.staticTexts[Self.runningTasks[0]].exists, app.debugDescription)
+        XCTAssertTrue(app.staticTexts[Self.runningTasks()[0]].exists, app.debugDescription)
         picture("home-update-saving-row-open")
         closeComputerDetails(repeatDiscarded: false)
     }
@@ -98,7 +98,7 @@ extension PhoneJourney {
     /// `checkFails` marks the release source unreachable (tests/helpers/phoneHome.ts).
     /// `saving` puts the computer at saving its crew's work, waiting on those tasks.
     func homeUpdateFixture(tasks count: Int, checkedAgo seconds: Double, checkFails: Bool = false, saving: Bool = false) -> String {
-        let tasks = Array(Self.runningTasks.prefix(count))
+        let tasks = Array(Self.runningTasks().prefix(count))
         let jobsBy: [[String: Any]] = count == 0 ? [] : [["task": tasks[0], "jobs": 4]] + (count > 1 ? [["task": tasks[1], "jobs": 3]] : [])
         var update: [String: Any] = [
             "version": "0.7.2-alpha.585", "channel": "alpha", "offered": "0.7.2-alpha.590", "step": saving ? "saving" : "offered",
@@ -117,12 +117,16 @@ extension PhoneJourney {
 
     /// Running tasks' titles as a busy first mate's computer lists them: two long ones, then short ones, since the test
     /// home takes a control request of at most 1024 bytes (tests/helpers/phoneControlBody.ts) and 25 titles must fit.
-    static let runningTasks = [
-        "Add in-app reporting for generated content on phones",
-        "Repo rule: a private benchmark sitting on the builds, all tests",
-        "Fix the footer", "Plan the release", "Tidy the docs", "Sort the inbox", "Fix sign-in", "Trim the logs",
-        "Name the batch", "Read the board", "Check the PC", "Move the card", "Test the phone", "Draw the chart",
-        "Fix the menu", "Keep the draft", "Pick a theme", "Fix the badge", "Load the feed", "Wire the alert",
-        "Bump the deps", "Fix the caret", "Seal the push", "Ship alpha 590", "Add a tab",
-    ]
+    /// A function, not a stored property: scripts/affected-phone.ts reads a stored property as global setup and then
+    /// selects every phone part for any wait helper edit.
+    static func runningTasks() -> [String] {
+        [
+            "Add in-app reporting for generated content on phones",
+            "Repo rule: a private benchmark sitting on the builds, all tests",
+            "Fix the footer", "Plan the release", "Tidy the docs", "Sort the inbox", "Fix sign-in", "Trim the logs",
+            "Name the batch", "Read the board", "Check the PC", "Move the card", "Test the phone", "Draw the chart",
+            "Fix the menu", "Keep the draft", "Pick a theme", "Fix the badge", "Load the feed", "Wire the alert",
+            "Bump the deps", "Fix the caret", "Seal the push", "Ship alpha 590", "Add a tab",
+        ]
+    }
 }
