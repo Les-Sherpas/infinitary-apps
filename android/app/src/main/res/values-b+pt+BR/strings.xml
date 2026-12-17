@@ -2404,6 +2404,8 @@
     <string name="feedNoted">Anotado: %1$s</string>
     <string name="feedPersonalized">Imediato · personalizou: %1$s</string>
     <string name="feedProblem">Problema: %1$s</string>
+    <string name="feedProblemFirstMateTold">algo deu errado - seu imediato foi avisado</string>
+    <string name="feedProblemUnnamed">algo deu errado</string>
     <string name="feedProgramParts">%1$s/%3$s partes concluídas · %2$s</string>
     <string name="feedProgramPartsStopped">%1$s/%4$s partes concluídas · %2$s paradas · %3$s</string>
     <string name="feedProjectCloned">%2$sProjeto %1$s · clonado</string>
@@ -2428,6 +2430,9 @@
     <string name="feedResetRemovalRemoved">%1$s estava fora de alcance quando o Infinitary foi redefinido. Ele voltou, e o que o Infinitary configurou lá foi removido.</string>
     <string name="feedResetRemovalStayed">%1$s ficou fora de alcance por 30 dias depois que o Infinitary foi redefinido. O que o Infinitary configurou lá continua até você apagar lá.</string>
     <string name="feedReviewBlocked">A revisão não pôde terminar</string>
+    <string name="feedReviewBranchHasCommit">o branch dela tem outro commit, então ela não pôde passar para a versão mais recente de quem construiu a mudança - seu imediato foi avisado</string>
+    <string name="feedReviewCopyHasCommits">a cópia de trabalho dela tem commits próprios, então ela não pôde passar para a versão mais recente de quem construiu a mudança - seu imediato foi avisado</string>
+    <string name="feedReviewCopyHasEdits">a cópia de trabalho dela tem edições sem commit, então ela não pôde passar para a versão mais recente de quem construiu a mudança - seu imediato foi avisado</string>
     <string name="feedReviewFindings">A revisão encontrou coisas a corrigir</string>
     <string name="feedReviewPassed">Passou na revisão</string>
     <string name="feedReviewPassedRisk">Passou na revisão, risco %1$s</string>

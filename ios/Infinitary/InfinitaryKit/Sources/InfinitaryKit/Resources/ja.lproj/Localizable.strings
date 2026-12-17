@@ -1996,6 +1996,8 @@
 "feedNoted" = "メモ：%1$@";
 "feedPersonalized" = "一等航海士 · パーソナライズ：%1$@";
 "feedProblem" = "問題：%1$@";
+"feedProblemFirstMateTold" = "問題が発生しました - 一等航海士に伝えました";
+"feedProblemUnnamed" = "問題が発生しました";
 "feedProgramParts" = "%1$@/%3$@ パート完了 · %2$@";
 "feedProgramPartsStopped" = "%1$@/%4$@ パート完了 · %2$@件停止 · %3$@";
 "feedProjectCloned" = "%2$@プロジェクト %1$@ · クローン済み";
@@ -2015,6 +2017,9 @@
 "feedResetRemovalRemoved" = "%1$@ は Infinitary のリセット時に接続できませんでした。接続が戻り、Infinitary がそこで設定したものは削除されました。";
 "feedResetRemovalStayed" = "%1$@ は Infinitary のリセット後 30 日間接続できませんでした。Infinitary がそこで設定したものは、そこで削除するまで残ります。";
 "feedReviewBlocked" = "レビューを完了できませんでした";
+"feedReviewBranchHasCommit" = "ブランチに別のコミットがあるため、ビルダーの新しいバージョンに移れませんでした - 一等航海士に伝えました";
+"feedReviewCopyHasCommits" = "作業コピーに独自のコミットがあるため、ビルダーの新しいバージョンに移れませんでした - 一等航海士に伝えました";
+"feedReviewCopyHasEdits" = "作業コピーにまだコミットしていない編集があるため、ビルダーの新しいバージョンに移れませんでした - 一等航海士に伝えました";
 "feedReviewFindings" = "レビューで修正点が見つかりました";
 "feedReviewPassed" = "レビューに合格";
 "feedReviewPassedRisk" = "レビューに合格、リスク%1$@";

@@ -815,7 +815,7 @@ describe("CrewSupervisor", () => {
       failureSignals: "typed",
     });
     expect(taskFeedLine(tasks.get(taskId) as TaskRecord, closed as TaskEvent)?.text).toBe(
-      `Failed: ${PLAIN_PROBLEM_FALLBACK}`,
+      "Failed: something went wrong - your first mate is told",
     );
   });
 });

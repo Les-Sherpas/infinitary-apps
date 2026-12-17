@@ -2242,6 +2242,8 @@
     <string name="feedNoted">기록함: %1$s</string>
     <string name="feedPersonalized">일등항해사 · 맞춤 설정: %1$s</string>
     <string name="feedProblem">문제: %1$s</string>
+    <string name="feedProblemFirstMateTold">문제가 생겼어요. 일등항해사에게 알렸어요</string>
+    <string name="feedProblemUnnamed">문제가 생겼어요</string>
     <string name="feedProgramParts">%1$s/%3$s개 부분 완료 · %2$s</string>
     <string name="feedProgramPartsStopped">%1$s/%4$s개 부분 완료 · %2$s개 중지 · %3$s</string>
     <string name="feedProjectCloned">%2$s프로젝트 %1$s · 복제됨</string>
@@ -2264,6 +2266,9 @@
     <string name="feedResetRemovalRemoved">Infinitary를 초기화할 때 %1$s 컴퓨터에 연결할 수 없었어요. 다시 연결되어 Infinitary가 그곳에 설정한 것을 삭제했어요.</string>
     <string name="feedResetRemovalStayed">Infinitary를 초기화한 뒤 30일 동안 %1$s 컴퓨터에 연결할 수 없었어요. Infinitary가 그곳에 설정한 것은 그곳에서 직접 삭제할 때까지 남아 있어요.</string>
     <string name="feedReviewBlocked">검토를 마치지 못했어요</string>
+    <string name="feedReviewBranchHasCommit">분기에 다른 커밋이 있어서 빌더의 새 버전으로 옮기지 못했어요. 일등항해사에게 알렸어요</string>
+    <string name="feedReviewCopyHasCommits">작업 사본에 자체 커밋이 있어서 빌더의 새 버전으로 옮기지 못했어요. 일등항해사에게 알렸어요</string>
+    <string name="feedReviewCopyHasEdits">작업 사본에 아직 커밋하지 않은 편집이 있어서 빌더의 새 버전으로 옮기지 못했어요. 일등항해사에게 알렸어요</string>
     <string name="feedReviewFindings">검토에서 고칠 점을 찾았어요</string>
     <string name="feedReviewPassed">검토 통과</string>
     <string name="feedReviewPassedRisk">검토 통과, 위험도 %1$s</string>

@@ -278,7 +278,7 @@ describe("the task protocol (task-system P3)", () => {
     expect(lines).toContain("Merged");
     expect(lines).toContain("Stopped");
     // The feed says what a failure means; the raw error stays on the record.
-    expect(lines).toContain("Failed: something went wrong - try again");
+    expect(lines).toContain("Failed: something went wrong - your first mate is told");
     expect(tasks.timeline("c").find((event) => event.kind === "failed")?.text).toBe("failed: boom");
     // The first mate's drop reads as its own sentence (INF-547: "Dropped: …",
     // the same sentence as its note).

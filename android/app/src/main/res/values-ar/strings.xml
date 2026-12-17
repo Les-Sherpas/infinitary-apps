@@ -2647,6 +2647,8 @@
     <string name="feedNoted">ملاحظة: %1$s</string>
     <string name="feedPersonalized">نائب القبطان · خصّص: %1$s</string>
     <string name="feedProblem">مشكلة: %1$s</string>
+    <string name="feedProblemFirstMateTold">حدث خطأ - أُبلغ نائب القبطان</string>
+    <string name="feedProblemUnnamed">حدث خطأ</string>
     <string name="feedProgramParts">اكتمل %1$s/%3$s من الأجزاء · %2$s</string>
     <string name="feedProgramPartsStopped">اكتمل %1$s/%4$s من الأجزاء · توقف %2$s · %3$s</string>
     <string name="feedProjectCloned">%2$sالمشروع %1$s · استُنسخ</string>
@@ -2674,6 +2676,9 @@
     <string name="feedResetRemovalRemoved">كان %1$s خارج النطاق عند إعادة تعيين Infinitary. لقد عاد، وأُزيل ما أعدّه Infinitary هناك.</string>
     <string name="feedResetRemovalStayed">بقي %1$s خارج النطاق لمدة 30 يومًا بعد إعادة تعيين Infinitary. يبقى ما أعدّه Infinitary هناك حتى تحذفه هناك.</string>
     <string name="feedReviewBlocked">تعذّر إكمال المراجعة</string>
+    <string name="feedReviewBranchHasCommit">فرعها يحمل إيداعًا آخر، فتعذّر نقلها إلى أحدث نسخة لدى من بنى التغيير - أُبلغ نائب القبطان</string>
+    <string name="feedReviewCopyHasCommits">نسخة العمل فيها إيداعات خاصة بها، فتعذّر نقلها إلى أحدث نسخة لدى من بنى التغيير - أُبلغ نائب القبطان</string>
+    <string name="feedReviewCopyHasEdits">نسخة العمل فيها تعديلات غير مودَعة، فتعذّر نقلها إلى أحدث نسخة لدى من بنى التغيير - أُبلغ نائب القبطان</string>
     <string name="feedReviewFindings">وجدت المراجعة أمورًا يجب إصلاحها</string>
     <string name="feedReviewPassed">اجتازت المراجعة</string>
     <string name="feedReviewPassedRisk">اجتازت المراجعة، والمخاطرة %1$s</string>

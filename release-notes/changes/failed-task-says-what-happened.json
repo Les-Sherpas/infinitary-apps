@@ -1,0 +1,29 @@
+{
+  "entries": [
+    {
+      "id": "review-follows-newer-commit-after-hand-over",
+      "kind": "fix",
+      "area": "crewmates",
+      "title": "A review keeps going when its builder commits again after a computer hand-over",
+      "body": "When your first mate took over another computer's work, a review whose builder then committed again could end as Failed. The review now finds its working copy where the hand-over left it, moves it to the builder's newer version and reads the new commits.",
+      "noPicture": "A review that moves on shows nothing new; it simply goes on to its next round instead of failing.",
+      "noDocsSite": "The docs site does not describe where a review's working copy lives or how it moves to a newer version.",
+      "provenance": { "origin": "change" }
+    },
+    {
+      "id": "failed-task-says-what-happened",
+      "kind": "fix",
+      "area": "tasks",
+      "title": "A failed task's Activity line says what happened instead of asking you to try again",
+      "body": "A crewmate's task that fails now says your first mate is told, since there is nothing for you to try. A review that could not move to its builder's newer version says why: edits not committed yet, commits of its own, or another commit on its branch.",
+      "picture": {
+        "dark": "failed-task-says-what-happened-dark.webp",
+        "light": "failed-task-says-what-happened-light.webp",
+        "alt": "Activity with a failed review's hover box: its branch holds another commit, so it could not move to the builder's newer version - your first mate is told"
+      },
+      "noDocsSite": "The docs site does not quote a failed task's Activity line.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

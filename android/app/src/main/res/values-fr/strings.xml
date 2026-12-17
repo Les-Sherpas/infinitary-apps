@@ -2404,6 +2404,8 @@
     <string name="feedNoted">Noté : %1$s</string>
     <string name="feedPersonalized">Second · personnalisé : %1$s</string>
     <string name="feedProblem">Problème : %1$s</string>
+    <string name="feedProblemFirstMateTold">un problème est survenu – votre second est prévenu</string>
+    <string name="feedProblemUnnamed">un problème est survenu</string>
     <string name="feedProgramParts">%1$s/%3$s parties terminées · %2$s</string>
     <string name="feedProgramPartsStopped">%1$s/%4$s parties terminées · %2$s arrêtées · %3$s</string>
     <string name="feedProjectCloned">%2$sProjet %1$s · cloné</string>
@@ -2428,6 +2430,9 @@
     <string name="feedResetRemovalRemoved">%1$s était hors de portée quand Infinitary a été réinitialisé. Il est revenu, et ce qu’Infinitary y avait installé est supprimé.</string>
     <string name="feedResetRemovalStayed">%1$s est resté hors de portée pendant les 30 jours qui ont suivi la réinitialisation d’Infinitary. Ce qu’Infinitary y a installé reste jusqu’à ce que tu le supprimes là-bas.</string>
     <string name="feedReviewBlocked">La revue n’a pas pu aboutir</string>
+    <string name="feedReviewBranchHasCommit">sa branche contient un autre commit, elle n’a donc pas pu passer à la version plus récente du constructeur – votre second est prévenu</string>
+    <string name="feedReviewCopyHasCommits">sa copie de travail contient ses propres commits, elle n’a donc pas pu passer à la version plus récente du constructeur – votre second est prévenu</string>
+    <string name="feedReviewCopyHasEdits">sa copie de travail contient des modifications sans commit, elle n’a donc pas pu passer à la version plus récente du constructeur – votre second est prévenu</string>
     <string name="feedReviewFindings">La revue a trouvé des points à corriger</string>
     <string name="feedReviewPassed">Revue réussie</string>
     <string name="feedReviewPassedRisk">Revue réussie, risque %1$s</string>

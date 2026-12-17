@@ -2323,6 +2323,8 @@
     <string name="feedNoted">Notiert: %1$s</string>
     <string name="feedPersonalized">Erster Offizier · personalisiert: %1$s</string>
     <string name="feedProblem">Problem: %1$s</string>
+    <string name="feedProblemFirstMateTold">etwas ist schiefgelaufen – dein erster Offizier ist informiert</string>
+    <string name="feedProblemUnnamed">etwas ist schiefgelaufen</string>
     <string name="feedProgramParts">%1$s/%3$s Teile erledigt · %2$s</string>
     <string name="feedProgramPartsStopped">%1$s/%4$s Teile erledigt · %2$s gestoppt · %3$s</string>
     <string name="feedProjectCloned">%2$sProjekt %1$s · geklont</string>
@@ -2346,6 +2348,9 @@
     <string name="feedResetRemovalRemoved">%1$s war nicht erreichbar, als Infinitary zurückgesetzt wurde. Es ist wieder da, und was Infinitary dort eingerichtet hat, ist entfernt.</string>
     <string name="feedResetRemovalStayed">%1$s blieb nach dem Zurücksetzen von Infinitary 30 Tage lang nicht erreichbar. Was Infinitary dort eingerichtet hat, bleibt, bis du es dort löschst.</string>
     <string name="feedReviewBlocked">Das Review konnte nicht abgeschlossen werden</string>
+    <string name="feedReviewBranchHasCommit">sein Branch enthält einen anderen Commit, daher konnte es nicht zur neueren Version des Erstellers wechseln – dein erster Offizier ist informiert</string>
+    <string name="feedReviewCopyHasCommits">seine Arbeitskopie hat eigene Commits, daher konnte es nicht zur neueren Version des Erstellers wechseln – dein erster Offizier ist informiert</string>
+    <string name="feedReviewCopyHasEdits">seine Arbeitskopie hat Änderungen ohne Commit, daher konnte es nicht zur neueren Version des Erstellers wechseln – dein erster Offizier ist informiert</string>
     <string name="feedReviewFindings">Das Review hat Punkte zum Beheben gefunden</string>
     <string name="feedReviewPassed">Review bestanden</string>
     <string name="feedReviewPassedRisk">Review bestanden, Risiko %1$s</string>

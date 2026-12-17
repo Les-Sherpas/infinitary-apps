@@ -2242,6 +2242,8 @@
     <string name="feedNoted">已记下：%1$s</string>
     <string name="feedPersonalized">大副 · 已个性化：%1$s</string>
     <string name="feedProblem">问题：%1$s</string>
+    <string name="feedProblemFirstMateTold">出了点问题——已告知你的大副</string>
+    <string name="feedProblemUnnamed">出了点问题</string>
     <string name="feedProgramParts">已完成 %1$s/%3$s 个部分 · %2$s</string>
     <string name="feedProgramPartsStopped">已完成 %1$s/%4$s 个部分 · %2$s 个已停止 · %3$s</string>
     <string name="feedProjectCloned">%2$s项目 %1$s · 已克隆</string>
@@ -2264,6 +2266,9 @@
     <string name="feedResetRemovalRemoved">重置 Infinitary 时无法连接 %1$s。它已恢复连接，Infinitary 在那里设置的内容已移除。</string>
     <string name="feedResetRemovalStayed">重置 Infinitary 后 30 天内一直无法连接 %1$s。Infinitary 在那里设置的内容会保留，直到你在那里删除。</string>
     <string name="feedReviewBlocked">审查未能完成</string>
+    <string name="feedReviewBranchHasCommit">它的分支上有另一个提交，所以无法切换到构建者的新版本——已告知你的大副</string>
+    <string name="feedReviewCopyHasCommits">它的工作副本里有自己的提交，所以无法切换到构建者的新版本——已告知你的大副</string>
+    <string name="feedReviewCopyHasEdits">它的工作副本里有尚未提交的编辑，所以无法切换到构建者的新版本——已告知你的大副</string>
     <string name="feedReviewFindings">审查发现了需要修复的地方</string>
     <string name="feedReviewPassed">已通过审查</string>
     <string name="feedReviewPassedRisk">已通过审查，风险%1$s</string>

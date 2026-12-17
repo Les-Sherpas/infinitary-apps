@@ -21,7 +21,9 @@ import {
 } from "../../../tests/helpers/crewHarness";
 import { gitRepo } from "../../../tests/helpers/crewHarnessGit";
 import { noSurfaceProof } from "../../../tests/helpers/liveValidation";
+import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
+import { taskFeedLine } from "../tasks/taskFeed";
 import type { CrewmateSpec } from "./crewSession";
 import { REVIEW_BRIEF_OPENING } from "./intentBrief";
 import { earlierPassText } from "./reportWakes";
@@ -698,6 +700,157 @@ describe("a review bound to the version it read (INF-3141)", () => {
       repo.dispose();
     }
   });
+
+  /**
+   * A builder with one commit its review read and reported on, the review's copy then moved to a
+   * folder of its own and recorded there, as the hand-over that takes a computer's work over leaves
+   * it (`takeOverHere`, docs/devices.md "The work already there").
+   */
+  async function handedOverReview() {
+    const builder = fakeCrewmate();
+    const reviewer = fakeCrewmate();
+    const env = setup(builder, { realWorkspace: true, crewmates: [reviewer] });
+    const repo = gitRepo();
+    const { repo: view } = await env.repos.setup({
+      kind: "adopt",
+      path: repo.dir,
+      name: repo.name,
+    });
+    env.repos.configure(view.id, { delivery: "direct-pr" });
+    const { taskId: builderId, started } = await env.supervisor.intake.commission({
+      title: "Fix the meter test",
+      intent: intentOf("fix it"),
+      repoId: view.id,
+    });
+    await started;
+    await tick();
+    const worktree = env.tasks.get(builderId)?.worktreeDir;
+    if (!worktree) throw new Error(`${builderId} has no working copy yet.`);
+    const git = (dir: string, ...args: string[]) =>
+      execFileSync(
+        "git",
+        ["-C", dir, "-c", "user.name=Test", "-c", "user.email=test@localhost", ...args],
+        { encoding: "utf8" },
+      ).trim();
+    const commit = (dir: string, message: string, files: Record<string, string>) => {
+      for (const [path, text] of Object.entries(files)) writeFileSync(join(dir, path), text);
+      git(dir, "add", "-A");
+      git(dir, "commit", "-q", "-m", message);
+      return git(dir, "rev-parse", "HEAD");
+    };
+    const first = commit(worktree, "fix: await the queue flush", {
+      "meter.test.ts": "await flush();\n",
+    });
+    await reportTurn(builder, builderId, "Intent: fix. Committed the flush.");
+    const { taskId: reviewId } = await env.supervisor.intake.commission({
+      title: "Review",
+      intent: intentOf("fix it"),
+      shape: { review_of: builderId },
+    });
+    await vi.waitFor(() => expect(reviewer.promptCalls[0]).toContain(`at head ${first}`));
+    reviewer.emit({
+      type: "input_read",
+      textSha256: createHash("sha256")
+        .update(reviewer.promptCalls[0] ?? "")
+        .digest("hex"),
+      ...(reviewer.promptOrders[0] ? { order: reviewer.promptOrders[0] } : {}),
+    });
+    await reportTurn(reviewer, reviewId, "Findings: the queue is never drained.");
+    const made = env.tasks.get(reviewId)?.worktreeDir;
+    if (!made) throw new Error(`${reviewId} has no working copy yet.`);
+    const kept = join(scratchDir("infinitary-handed-over-review-"), reviewId);
+    git(repo.dir, "worktree", "move", made, kept);
+    env.tasks.placement.takeOverHere(reviewId, { worktreeDir: kept });
+    /** The builder commits again and its review is woken to read it, as the builder's report does. */
+    const builderCommitsAgain = async () => {
+      const fixed = commit(worktree, "fix: drain the queue before the flush", {
+        "meter.test.ts": "await drain();\nawait flush();\n",
+      });
+      await env.supervisor.steer.steerCrewmate(reviewId, "The builder fixed the finding.");
+      await vi.waitFor(() =>
+        expect(
+          reviewer.promptCalls.length === 2 || env.tasks.get(reviewId)?.status === "dropped",
+        ).toBe(true),
+      );
+      return fixed;
+    };
+    return { ...env, repo, reviewer, reviewId, kept, first, git, commit, builderCommitsAgain };
+  }
+
+  // INF-12281 and INF-12284 ended failed, "The task's branch holds another commit; nothing was
+  // replaced.", when their builders committed again: the hand-over had left each review's copy in
+  // a folder of its own, and the refresh looked for it only in the app's worktrees folder.
+  it("moves a review copy a hand-over left in its own folder to the builder's newer commit", async () => {
+    const h = await handedOverReview();
+    try {
+      const fixed = await h.builderCommitsAgain();
+      expect(h.tasks.timeline(h.reviewId).find((event) => event.kind === "failed")).toBeUndefined();
+      expect(h.git(h.kept, "rev-parse", "HEAD")).toBe(fixed);
+      expect(h.tasks.get(h.reviewId)?.delivery?.headSha).toBe(fixed);
+      expect(h.reviewer.promptCalls[1]).toContain(
+        `Commits since ${h.first}, newest first:\n- ${fixed.slice(0, 12)} fix: drain the queue before the flush`,
+      );
+    } finally {
+      h.repo.dispose();
+    }
+  });
+
+  // The captain's ask on INF-12281's Activity line: a review that truly cannot move says what failed
+  // and what happens next, never "something went wrong - try again" (INF-14703).
+  it.each([
+    [
+      "edits not committed",
+      (h: Awaited<ReturnType<typeof handedOverReview>>) => {
+        writeFileSync(join(h.kept, "notes.md"), "The drain is missing.\n");
+        return () => expect(h.git(h.kept, "status", "--porcelain")).toBe("?? notes.md");
+      },
+      "Failed: its working copy has edits not committed yet, so it could not move to the builder's newer version - your first mate is told",
+      "The working copy has edits; nothing was replaced.",
+    ],
+    [
+      "a commit of its own",
+      (h: Awaited<ReturnType<typeof handedOverReview>>) => {
+        const own = h.commit(h.kept, "test: pin the drain", { "drain.test.ts": "drain();\n" });
+        return () => expect(h.git(h.kept, "rev-parse", "HEAD")).toBe(own);
+      },
+      "Failed: its working copy has commits of its own, so it could not move to the builder's newer version - your first mate is told",
+      "The working copy has other commits; nothing was replaced.",
+    ],
+    [
+      "its folder removed while its branch stays",
+      (h: Awaited<ReturnType<typeof handedOverReview>>) => {
+        const branch = h.tasks.get(h.reviewId)?.branch ?? "";
+        h.git(h.repo.dir, "worktree", "remove", h.kept);
+        return () => expect(h.git(h.repo.dir, "rev-parse", branch)).toBe(h.first);
+      },
+      "Failed: its branch holds another commit, so it could not move to the builder's newer version - your first mate is told",
+      "The task's branch holds another commit; nothing was replaced.",
+    ],
+  ])(
+    "keeps a review copy with %s, and its Activity line says why it could not move",
+    async (_case, leave, line, refusal) => {
+      const h = await handedOverReview();
+      try {
+        const stillThere = leave(h);
+        await h.builderCommitsAgain();
+        stillThere();
+        const failed = h.tasks.timeline(h.reviewId).find((event) => event.kind === "failed");
+        const record = h.tasks.get(h.reviewId);
+        if (!failed || !record) throw new Error("The review did not end failed.");
+        expect(taskFeedLine(record, failed)?.text).toBe(line);
+        // The line's "your first mate is told" holds: the close sends the first mate the refusal.
+        expect(
+          h.opWakes.flatMap(({ wake }) =>
+            wake.facts.kind === "task-failed" && wake.facts.task.id === h.reviewId
+              ? [wake.facts.error]
+              : [],
+          ),
+        ).toEqual([refusal]);
+      } finally {
+        h.repo.dispose();
+      }
+    },
+  );
 
   it("says a pass covers only an earlier version on the crew list, the builder's report and the merge card", async () => {
     const h = await commissioned();

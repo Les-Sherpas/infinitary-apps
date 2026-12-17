@@ -1996,6 +1996,8 @@
 "feedNoted" = "Anotado: %1$@";
 "feedPersonalized" = "Imediato · personalizou: %1$@";
 "feedProblem" = "Problema: %1$@";
+"feedProblemFirstMateTold" = "algo deu errado - seu imediato foi avisado";
+"feedProblemUnnamed" = "algo deu errado";
 "feedProgramParts" = "%1$@/%3$@ partes concluídas · %2$@";
 "feedProgramPartsStopped" = "%1$@/%4$@ partes concluídas · %2$@ paradas · %3$@";
 "feedProjectCloned" = "%2$@Projeto %1$@ · clonado";
@@ -2015,6 +2017,9 @@
 "feedResetRemovalRemoved" = "%1$@ estava fora de alcance quando o Infinitary foi redefinido. Ele voltou, e o que o Infinitary configurou lá foi removido.";
 "feedResetRemovalStayed" = "%1$@ ficou fora de alcance por 30 dias depois que o Infinitary foi redefinido. O que o Infinitary configurou lá continua até você apagar lá.";
 "feedReviewBlocked" = "A revisão não pôde terminar";
+"feedReviewBranchHasCommit" = "o branch dela tem outro commit, então ela não pôde passar para a versão mais recente de quem construiu a mudança - seu imediato foi avisado";
+"feedReviewCopyHasCommits" = "a cópia de trabalho dela tem commits próprios, então ela não pôde passar para a versão mais recente de quem construiu a mudança - seu imediato foi avisado";
+"feedReviewCopyHasEdits" = "a cópia de trabalho dela tem edições sem commit, então ela não pôde passar para a versão mais recente de quem construiu a mudança - seu imediato foi avisado";
 "feedReviewFindings" = "A revisão encontrou coisas a corrigir";
 "feedReviewPassed" = "Passou na revisão";
 "feedReviewPassedRisk" = "Passou na revisão, risco %1$@";

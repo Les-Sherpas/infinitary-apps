@@ -1996,6 +1996,8 @@
 "feedNoted" = "Noted: %1$@";
 "feedPersonalized" = "First mate · personalized: %1$@";
 "feedProblem" = "Problem: %1$@";
+"feedProblemFirstMateTold" = "something went wrong - your first mate is told";
+"feedProblemUnnamed" = "something went wrong";
 "feedProgramParts" = "%1$@/%3$@ parts done · %2$@";
 "feedProgramPartsStopped" = "%1$@/%4$@ parts done · %2$@ stopped · %3$@";
 "feedProjectCloned" = "%2$@Project %1$@ · cloned";
@@ -2015,6 +2017,9 @@
 "feedResetRemovalRemoved" = "%1$@ was out of reach when Infinitary was reset. It is back, and what Infinitary set up there is removed.";
 "feedResetRemovalStayed" = "%1$@ stayed out of reach for 30 days after Infinitary was reset. What Infinitary set up there stays until you delete it there.";
 "feedReviewBlocked" = "The review could not finish";
+"feedReviewBranchHasCommit" = "its branch holds another commit, so it could not move to the builder's newer version - your first mate is told";
+"feedReviewCopyHasCommits" = "its working copy has commits of its own, so it could not move to the builder's newer version - your first mate is told";
+"feedReviewCopyHasEdits" = "its working copy has edits not committed yet, so it could not move to the builder's newer version - your first mate is told";
 "feedReviewFindings" = "The review found things to fix";
 "feedReviewPassed" = "Passed its review";
 "feedReviewPassedRisk" = "Passed its review, %1$@ risk";
