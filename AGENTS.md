@@ -1,64 +1,63 @@
 # Project agent memory
 
-This file holds the captain's principles, the rules no check will stop you from breaking, and where the ground truth lives.
-How a feature behaves is in its code and its page under `docs/`.
+Keep principles, rules no check enforces, and pointers here; feature behavior lives in code and `docs/`.
 
 ## What this project is
 
-Infinitary is an Electron desktop app with an iPhone and iPad companion: a first mate and a crew of AI agents that work on the person's own computer and model subscriptions.
-The app needs no account of ours, and the person's work never passes through us readable (`docs/phone-push.md`, `docs/sharing.md`).
-Product vision and interaction model: `.claude/skills/infinitary-design/readme.md`.
+Infinitary is an Electron desktop app with iPhone, iPad and Android companions: a first mate and crew run on the person’s own computer and model subscriptions.
+No Infinitary account is needed, and the person’s work never passes through us readable (`docs/phone-push.md`, `docs/sharing.md`).
+Vision and interaction: `.claude/skills/infinitary-design/readme.md`.
 
 ## Principles (captain; the record is `docs/principles.md`)
 
-- **Hide the machinery.** A person meets the first mate and a few settings; the fewer concepts we expose, the better.
+- **Hide the machinery.** Expose as few concepts as possible beyond the first mate and settings.
 - **Subscriptions run through Pi**; Claude, Antigravity and Cursor (through Grok Build, crew only) are the three exceptions (`docs/principles.md`, `docs/antigravity-client.md`).
-- **The phone apps add no feature the desktop app lacks** unless the captain approves it first (`docs/ios.md`, `docs/android.md`). VoiceOver, TalkBack and other accessibility work there waits until the captain asks.
-- **Phone changes edit both apps together**, or the change story names which needs no edit and why (`docs/principles.md`).
-- **The center crew animation changes on the desktop, iOS and Android apps in the same change.**
+- **Phone-only features need the captain’s prior approval; phone accessibility work waits for the captain’s ask** (`docs/principles.md`).
+- **Phone changes edit both apps together**, or the story names which needs no edit and why (`docs/principles.md`).
+- **Change the center crew animation together on desktop, iOS and Android** (`docs/principles.md`).
 - **Every feature works from the keyboard** (`docs/keyboard.md`, "A new feature").
 - **Reuse the primitives you already have**: read `primitives/README.md` before adding behavior.
 - **Put ambiguous judgments in agent instructions.** Code is for closed, typed facts and never parses what a person meant.
-- **Build the agent's reach, never its verdicts.** The host hard-codes only a typed fact it holds, consent for an effect, or a physical limit, and its refusal carries what passes (`docs/delivery-rigor.md`, `docs/agents-reach.md`).
+- **Build the agent's reach, never its verdicts.** Hard-code only held typed facts, effect consent and physical limits; refusals say what passes (`docs/delivery-rigor.md`, `docs/agents-reach.md`).
 - **A test runs on the Mac only when it needs a Mac.**
 - **Integrations reach every surface the same way** (`docs/integrations.md`).
-- **A new feature works in every setup, and what every computer keeps is written once**; a setup stays out only for a named reason (`docs/principles.md`, `docs/helper.md`, "A new feature").
-- **The home computer updates first, only on a click; every other computer and app catches up to that version and never starts its own update** (`docs/principles.md`).
+- **Cover every setup or name the reason for excluding it; write rules about what every computer keeps once** (`docs/principles.md`, `docs/helper.md`, "A new feature").
+- **Only a click updates the home first; other computers and apps only catch up** (`docs/principles.md`).
 - **The captain decides and the fleet does the work** (`docs/required-actions.md`).
 
 ## Rules no check will stop you from breaking
 
-- **Signing.** Never package with the release `electron-builder.yml`, and leave `pnpm dev`, `pnpm codesign:local` and `pnpm package:mac` to the person: they sign with this Mac's real material (`docs/local-code-signing.md`, "In a crewmate's working copy").
-- **Sign-ins.** Never let a test or probe start a real Claude sign-in or boot into the real home folders; launch through `tests/e2e/launch.ts` (`docs/e2e-contracts.md`, `docs/claude-client.md`). Follow the [lab-copy safeguards](docs/testing.md#copying-a-real-record-for-a-lab-run) when using a copy of the real data folder.
-- **Tests.** Weakening, skipping or deleting a test that was there before the change waits for the captain's approval. Never run the full journey suite locally. Never call a test your change edited a flake.
-- **Pictures.** Photograph each changed view before the first edit and again after it, and show each reworded rule's old and new wording side by side (`docs/testing.md`, "Capturing pictures of a change").
-- **Architecture.** It is decided (`docs/architecture.md` §14): if reality contradicts a recorded decision, escalate with `needs-decision` instead of improvising.
-- **Vision.** `STRATEGY.md` holds the captain's approved vision, which says what a change should align with or resist: never change that file without the captain's deliberate ask or approval.
-- **Served text.** What the app serves to every user's first mate and crew, and what the host does on its own, speaks for every project, never for this repository's own setup (`docs/orchestrator-contract.md`, "What the served text may name").
+- **Signing.** Never package with release `electron-builder.yml`; leave `pnpm dev`, `pnpm codesign:local` and `pnpm package:mac` to the person (`docs/local-code-signing.md`, "In a crewmate's working copy").
+- **Sign-ins.** No real Claude sign-in or home folders in tests or probes; use `tests/e2e/launch.ts` (`docs/e2e-contracts.md`, `docs/claude-client.md`) and follow the [lab-copy safeguards](docs/testing.md#copying-a-real-record-for-a-lab-run).
+- **Tests.** Get the captain’s approval before weakening, skipping or deleting existing tests; never run the full journey suite locally or call an edited test a flake.
+- **Pictures.** Photograph changed views before the first edit and after; show old and new rule wording side by side (`docs/testing.md`, "Capturing pictures of a change").
+- **Architecture.** Escalate contradictions with recorded decisions as `needs-decision` (`docs/architecture.md` §14).
+- **Vision.** Align with `STRATEGY.md`; edit it only on the captain’s deliberate ask or approval.
+- **Served text.** Served text and automatic host behavior speak for every project, never this repository’s setup (`docs/orchestrator-contract.md`, "What the served text may name").
 - **Seams.** Every child process gets its environment from `hostEnv()`, every `ModelRuntime` comes from `src/core/pi/modelRuntime.ts` and every model session from a `SessionFactory`. Never spawn a path inside app.asar; never read `~/.pi`.
 - **Saved sessions and failures.** Nothing prunes a session (`docs/task-retention.md`). A provider-failed turn stays a `turn_failed` event, and `src/shared/authFailure.ts` alone classifies sign-in failures (`docs/firstmate-runaway-hardening.md`).
 - **Test rows.** Seed task rows through `seedTask`, never raw SQL (`docs/e2e-contracts.md`); a migration test that reverses a column a published view reads drops the views first (`docs/ui-plugins.md`).
-- **One writer.** Each store has one writer; find it on its page before writing to its files (`primitives/`, `docs/architecture.md`).
-- **Docs.** `docs/` holds how the project works now, in the present tense. A record of what happened (a run, a measurement, an incident, a status, an executed plan, evidence, a prototype) is never committed; it goes in the change's Verified section or the task's report, and git history keeps how a rule got there.
+- **One writer.** Find the store’s sole writer before writing (`primitives/`, `docs/architecture.md`).
+- **Docs.** Describe current behavior in present tense; keep records of work out of commits (`docs/README.md`).
 
 ## Every change
 
-1. UI follows the `infinitary-design` skill: consume its tokens, and extend the skill before inventing a rule.
-2. Every word a person reads follows the vocabulary and goes in the catalog in every catalog language in the same change (`docs/i18n.md`, "Translating"). Text served to a model stays English.
-3. A change a person notices adds a note under `release-notes/changes/`, and a feature, improvement or removal names the docs site page it updated or says why none needs to; internal work adds an exclusion with a reason (`docs/release-notes.md`).
-4. Regenerate a generated file with its script; never hand-edit one (`*.generated.ts`, the phone's message files, `docs/contract.json`, `CHANGELOG.md`).
+1. Use `infinitary-design` tokens and extend the skill before inventing rules.
+2. Put every user-facing word in the catalog in all languages, following the vocabulary (`docs/i18n.md`, "Translating"). Text served to a model stays English.
+3. Add a release note for visible work or a reasoned exclusion for internal work in `release-notes/changes/`; follow the docs-site coverage rules (`docs/release-notes.md`, "The ledger").
+4. Use the generator, never hand-edit generated files (`docs/testing.md`).
 5. Run `pnpm check:changed` bare (it takes its own load place) after the final file change and before every push; any later change makes that proof stale, and after a rebase that brings in only others' changes it re-checks only what the rebase changed, which is the push's proof (`docs/testing.md`, "After a rebase"); a declared conflict repair runs focused tests on the clashing files and its branch checks instead (`docs/testing.md`, "A conflict repair's gate").
 6. An edited test file needs three passing runs with no retries: unit files locally, journeys through the branch check's own journeys run at the final version, and phone parts through the requests in `docs/testing.md`, "What a task branch requests", made once at the final version.
 7. This project merges in batches: a change is a task's pushed branch with no pull request of its own (`docs/testing.md`, "The swept batch").
 8. Commit subjects are `type(scope): summary` (`CONTRIBUTING.md`). Final reports carry Intent, What changed, Verified, Risk, Not done (`docs/delivery-rigor.md`).
-9. When proposing changes (plans, merge cards, reports), label each piece plainly as a repo rule (only how we work in our own repositories) or an app change (exposed to all Infinitary users).
-   Work grown from an outside issue or pull request opens its reports, plans and merge cards with the outside request (`docs/outside-intake.md`, "The outside request first").
+9. Label each piece on plans, merge cards and reports: repo rule (our repositories only) or app change (all users).
+   Lead reports, plans and merge cards for outside issues or pull requests with the outside request (`docs/outside-intake.md`, "The outside request first").
 
 ## Where the ground truth lives
 
-`docs/README.md` lists every subsystem's page with a line on what it owns; `primitives/README.md` lists the reusable contracts.
+Find subsystem owners in `docs/README.md` and reusable contracts in `primitives/README.md`.
 
-| When the work touches | Read first |
+| Topic | Read first |
 | --- | --- |
 | Tests, CI, what a branch requests | `docs/testing.md`, `docs/test-cohorts.md` |
 | A journey or its stand-ins | `docs/e2e-contracts.md`; `docs/testing.md`, "A journey's own scenarios" |
@@ -77,7 +76,7 @@ Product vision and interaction model: `.claude/skills/infinitary-design/readme.m
 
 ## Maintaining this file
 
-A line belongs here only if it is a captain's principle, a pointer to ground truth, or a rule that costs something real before any check or page would stop the mistake.
-How a feature behaves, what a check enforces and what CI runs belong in the code, its page and the failing check's message: change those and leave this file alone.
-Say each thing once, in one sentence, and replace a line before adding one.
-Past 1,200 words a `main` run starts a trim task; `pnpm check` refuses past 1,500 (`docs/testing.md`, "The size check on AGENTS.md").
+Keep only the captain’s principles, pointers to ground truth and rules whose violation costs something before a check or page can help.
+Feature behavior and CI details belong in code, owner pages and check messages.
+Say each rule once in one sentence; replace before adding.
+Trim past 1,200 words; `pnpm check` refuses past 1,500 (`docs/testing.md`, "The size check on AGENTS.md").
