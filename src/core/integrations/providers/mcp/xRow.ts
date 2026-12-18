@@ -49,7 +49,7 @@ export function xCredits(changed: () => void) {
     has: (id: string) => out.has(id),
     forget: (id: string) => out.delete(id),
     ranOut,
-    /** X answered a request of the row's without a 402, such as a mention look: the mark clears. */
+    /** A request of the row's went through, such as a mention look: the mark clears. */
     through: (id: string) => {
       if (out.delete(id)) changed();
     },

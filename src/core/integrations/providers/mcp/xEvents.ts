@@ -338,7 +338,7 @@ function waitMs(headers: Headers, now: number): number {
 }
 
 /** One item: its id is the post's; its summary says who, which post, when and the link. */
-function xMentionItem(found: XMentionFound): IntegrationEventItem {
+export function xMentionItem(found: XMentionFound): IntegrationEventItem {
   // i18n-exempt: summary words served to the agents, which stay English
   const someone = found.author ? `The X user ${found.author}` : "Someone";
   const who = found.handle ? `@${found.handle} (${found.author})` : someone;
