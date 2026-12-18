@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "talk-drafts-send-stale-tap",
+      "reason": "Internal: the Android talk-drafts journey finds Send again when the message box draws it again between the find and the first send's tap; nothing a person sees changes."
+    }
+  ]
+}
