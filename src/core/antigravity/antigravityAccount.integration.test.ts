@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { ANTIGRAVITY_PROVIDER_ID, antigravityMissingText } from "@shared/antigravity";
 import type { AuthNotice, AuthPromptView } from "@shared/providers";
@@ -665,6 +665,51 @@ describe("reading the Antigravity allowance", () => {
 
     expect(read.status).toBe("unreadable");
     expect(agy.log()).toEqual([]);
+  });
+
+  // #1965 (Linux, agy 1.6.0) and #855 (a Mac, agy 1.5.30), reproduced by
+  // INF-15180: agy finds a unified sign-in only through the empty
+  // `.gemini/antigravity-unified-session` it writes in its home, so a read in
+  // a home of the app's own answered "Please sign in" and kept no reading
+  // while the program itself was signed in.
+  it("reads a unified sign-in on every system, and finds none once agy's home has no marker", async () => {
+    const report = readFileSync("tests/fixtures/antigravity/usage-report.json", "utf8");
+    const signedOut = readFileSync("tests/fixtures/antigravity/usage-signed-out.txt", "utf8");
+    expect(signedOut).toBe(
+      "Error: Please sign in to view account usage. Launch the CLI without arguments to sign in.\n",
+    );
+    for (const platform of ["linux", "darwin", "win32"] as const) {
+      const agy = program({ print: { stdout: report, exit: 0 }, unifiedSignIn: { platform } });
+      const person = scratchDir("infinitary-agy-person-");
+      const marker = join(person, ".gemini", "antigravity-unified-session");
+      mkdirSync(join(person, ".gemini"));
+      writeFileSync(marker, "");
+      const env =
+        platform === "win32"
+          ? { ...process.env, HOME: scratchDir("infinitary-agy-other-"), USERPROFILE: person }
+          : { ...process.env, HOME: person, USERPROFILE: undefined };
+      const readHome = join(scratchDir("infinitary-agy-account-"), "usage-home");
+
+      const signedIn = await readUsageReport({ launch: agy.launch([]), env, readHome, platform });
+
+      expect(signedIn, platform).toMatchObject({
+        status: "ok",
+        windows: [{ windowId: "model:gemini:7d" }, { windowId: "model:claude+gpt:7d" }],
+      });
+      // The read home's marker goes with it; the person's stays as it was.
+      expect(existsSync(readHome), platform).toBe(false);
+      expect(readFileSync(marker, "utf8"), platform).toBe("");
+
+      // agy signed out: it removes its marker, and the read stays signed out too.
+      rmSync(marker);
+      const after = await readUsageReport({ launch: agy.launch([]), env, readHome, platform });
+
+      expect(after, platform).toEqual({ status: "unreadable", detail: "sign-in check exit 1" });
+      expect(
+        agy.log().map((entry) => (entry.args as string[])[0]),
+        platform,
+      ).toEqual(["usage", "-p", "usage"]);
+    }
   });
 
   // The rule, from #716 and docs/antigravity-client.md: every allowance read
