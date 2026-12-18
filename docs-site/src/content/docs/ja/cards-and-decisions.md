@@ -19,7 +19,7 @@ source:
   "#the-reply-field-and-the-thread":
     "8861058583725f9d"
   "#pointing-at-part-of-a-card":
-    "59a116f170d01d5d"
+    "17ae29046cff3be6"
   "#pointing-at-a-picture":
     "fcd6ef23f15f740f"
   "#putting-a-card-aside":
@@ -29,7 +29,7 @@ source:
   "#when-a-card-no-longer-fits":
     "7933ab3dbe226270"
   "#finding-words-in-a-card":
-    "b8d71a7e044ef381"
+    "e60b2c150ee7b36d"
   "#links-in-a-card":
     "385e226415cbfc72"
   "#merge-cards":
@@ -166,7 +166,7 @@ Infinitary 自身が表示するカードでは、返信はそれを求めた乗
 
 カードのどの部分についての言葉なのかを伝えるには、その部分を指し示します。
 
-1. カード右上、虫めがねの前にあるポインターの **指し示す** を押すか、⇧⌘A （Linux と Windows では Ctrl+Shift+A ）を押します。
+1. カード右上、カードの **⋯** メニューの前にあるポインターの **指し示す** を押すか、⇧⌘A （Linux と Windows では Ctrl+Shift+A ）を押します。
 2. カードの一部をクリックするか、矢印キーで移動して Enter を押します。
 3. コメントを入力するか空のままにして、**保留にする** を押します。
 
@@ -238,7 +238,7 @@ Escape で選択からカーソルへ戻り、もう一度 Escape でカーソ�
 
 ## カード内の言葉を検索する {#finding-words-in-a-card}
 
-⌘F （Linux と Windows では Ctrl+F ）か、カード上部の虫眼鏡を押すと、表示中のカード内の言葉を検索できます。
+⌘F （Linux と Windows では Ctrl+F ）を押すか、カード上部の **⋯** メニューで **このカード内を検索** を選ぶと、表示中のカード内の言葉を検索できます。
 開いた欄に入力すると、入力に合わせて一致する箇所が強調されます。
 大文字と小文字、アクセント記号の違いは区別しません。
 「2 / 7」のような数が、今どの一致にいるかを示します。
