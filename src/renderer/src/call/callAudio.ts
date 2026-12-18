@@ -1,4 +1,9 @@
-import { CALL_AUDIO_IN_RATE, CALL_AUDIO_OUT_RATE } from "@shared/liveVoice";
+import {
+  CALL_AUDIO_IN_RATE,
+  CALL_AUDIO_OUT_RATE,
+  WAKE_HUM_GAIN,
+  WAKE_HUM_HZ,
+} from "@shared/liveVoice";
 import { loudness } from "../voice/callLevels";
 import captureWorkletUrl from "../voice/captureWorklet.js?url";
 
@@ -190,20 +195,6 @@ export class CallCapture {
     this.ctx = null;
   }
 }
-
-/**
- * The hum a call plays under the voice from the moment it is live until it
- * ends. Many USB speakers, sound adapters and headsets switch their
- * amplifier off in quiet stretches and take a quarter to half a second to
- * switch it on again, so the first word of each reply was lost on them.
- * The hum keeps the device on. At 30 Hz and 40 dB below full scale it sits
- * under what small speakers reproduce and under hearing at that level; on a
- * USB device that lost every word's start, it kept every word with no hum
- * heard. A hiss 80 dB down did not keep that device on.
- */
-export const WAKE_HUM_HZ = 30;
-/** -40 dBFS as a linear gain. */
-export const WAKE_HUM_GAIN = 0.01;
 
 /** The voice's speech, played in order as it comes, and cut when the captain talks over it. */
 export class CallPlayback {
