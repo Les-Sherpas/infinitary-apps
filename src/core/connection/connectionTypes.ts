@@ -20,6 +20,12 @@ import type { JournalLimits } from "./journal";
 import type { LocalDoorRun } from "./localDoor";
 
 /**
+ * Who a client the local door admitted is (docs/connection.md, "The local
+ * door"): no device on the list, never told to pairing, always a view.
+ */
+export const LOCAL_CLIENT = "local";
+
+/**
  * A device the pairing seam vouches for (docs/devices.md): a `mac` both
  * controls this Firstmate and runs work, a `view` only controls, a `work`
  * device only runs work. Each connection says which it is (`DeviceRole`).

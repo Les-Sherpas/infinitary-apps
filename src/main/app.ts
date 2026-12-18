@@ -16,9 +16,9 @@ import {
   startInBackground,
 } from "@core/helper/background";
 import { grantFollowed } from "@core/helper/fromWindow";
-import { JoinHeldError } from "@core/homeMove/joinHere";
+import { JoinHeldError } from "@core/homeMove/joinHeld";
 import { hostEnv, hostPath } from "@core/hostEnv";
-import { type Core, startCore } from "@core/index";
+import type { Core } from "@core/index";
 import { isAllowedOpenExternalUrl } from "@core/openExternal";
 import { appPathsFor } from "@core/paths";
 import { createManagedPolicy } from "@core/policy/managedPolicy";
@@ -30,7 +30,6 @@ import {
   SAVED_DATA_REFUSAL_TITLE,
   UnsupportedSavedDataError,
 } from "@core/storage/savedDataCompatibility";
-import { keepRecordBeforeSourceRun } from "@core/storage/sourceRunCopy";
 import { viewTailscale } from "@core/tailscale/privateNetwork";
 import { computerTrustSettled, trustComputerRootsInBackground } from "@core/trustedRoots";
 import { channelPolicyOf } from "@core/update/channelLock";
@@ -83,7 +82,6 @@ import { FrameMountRegistry } from "./frames/frameMounts";
 import { handleFrameProtocol } from "./frames/frameProtocol";
 import { handOverProfileDir, runHandOver } from "./handOver";
 import { handOverNames, handOverReach } from "./handOverReach";
-import { openHomeConnection } from "./homeConnection";
 import {
   createElectronHost,
   type ElectronHostOptions,
@@ -1055,6 +1053,8 @@ export async function startApp(
         const now = programIdentity(programPath);
         return programAtStart !== null && now !== null && now !== programAtStart;
       };
+      // Loaded by the core's start alone, so a window that starts no core never evaluates it.
+      let coreCode: typeof import("./coreCode") | undefined;
       const shell: Shell = new Shell({
         keyReminders: () => keyReminders,
         keySystem: desktop.keys,
@@ -1161,7 +1161,8 @@ export async function startApp(
           await devHold("RUN_START_HOLD");
           // The core's first request trusts this computer's certificates (above).
           await computerTrustSettled();
-          const core = await startCore(voiceHost, {
+          coreCode = await import("./coreCode");
+          const core = await coreCode.startCore(voiceHost, {
             policy,
             startedByCommand: windowless,
             // A run reads the stops asked of it once its saved data is accepted, before its first
@@ -1200,15 +1201,18 @@ export async function startApp(
         // for them only while a device is paired or a link to pair one is
         // open (docs/devices.md), and on its local door for as long as it
         // runs, windowed or started by a command.
-        startConnection: (core) =>
-          openHomeConnection(core, () => nameNow, {
+        startConnection: (core) => {
+          // The shell opens the connection only on a core startCore returned, so the code is loaded.
+          if (!coreCode) throw new Error("The connection opened before its core started.");
+          return coreCode.openHomeConnection(core, () => nameNow, {
             ...(life.ownRun ? { localDoorRun: life.ownRun } : {}),
             ...(standInContract ? { protocolVersion: standInContract } : {}),
             ...(Number.isInteger(standInViewFloor) ? { viewFloor: standInViewFloor } : {}),
             ...(changes ? { changes } : {}),
             ...(standInSpelling ? { speaks: standInSpelling } : {}),
             appVersion: app.getVersion(),
-          }),
+          });
+        },
         // The window here reaches its first mate through that door, as a
         // view of it (docs/view.md); a command's run has no window to.
         ...(windowless ? {} : { localDoor: (core: Core) => core.paths.localDoorDir }),
@@ -1317,6 +1321,8 @@ export async function startApp(
       // the command's first mate holds the record and this window opens none.
       if (sourceOnOwnData && !besideRun) {
         try {
+          // Loaded here alone: it opens the record, which a window beside a run never does.
+          const { keepRecordBeforeSourceRun } = await import("@core/storage/sourceRunCopy");
           const kept = keepRecordBeforeSourceRun(dataDir);
           if (kept)
             console.warn(
