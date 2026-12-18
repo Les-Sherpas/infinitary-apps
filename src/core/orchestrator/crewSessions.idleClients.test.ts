@@ -1,7 +1,8 @@
 /**
- * A waiting Claude crewmate's client lets go after 5 minutes with nothing
+ * A waiting Claude crewmate's client lets go after one minute with nothing
  * running, and its next message reattaches (the approved plan of INF-7775,
- * part A; docs/claude-client.md, "A waiting client lets go"). Each case
+ * part A, with the minute the captain picked in INF-14715's plan;
+ * docs/claude-client.md, "A waiting client lets go"). Each case
  * drives a real CrewSupervisor through the crew harness on the host's
  * clock, and reads what the scripted session was asked.
  */
@@ -13,6 +14,7 @@ import {
   intentOf,
 } from "../../../tests/helpers/crewHarness";
 import { idleLadderHarness, minutes, settle } from "../../../tests/helpers/idleLadderHarness";
+import type { Repeat } from "../restClock";
 import { Ticker } from "./ticker";
 
 fakeCrewTimersEachTest();
@@ -55,12 +57,12 @@ describe("a waiting Claude crewmate's client", () => {
     });
   }
 
-  it("lets go after 5 minutes waiting, once, and the next message reattaches it", async () => {
+  it("lets go after a minute waiting, once, and the next message reattaches it", async () => {
     const { supervisor, taskId, crewmate, tickAt } = await waiting();
 
-    await tickAt(minutes(5) - 1);
+    await tickAt(minutes(1) - 1);
     expect(crewmate.detaches).toBe(0);
-    await tickAt(minutes(5));
+    await tickAt(minutes(1));
     expect(crewmate.detaches).toBe(1);
     // The crewmate stays: only its client went.
     expect(supervisor.sessions.conversationHeld(taskId)).toBe(true);
@@ -73,14 +75,25 @@ describe("a waiting Claude crewmate's client", () => {
     expect(crewmate.disposed).toBe(false);
   });
 
-  it("is let go by the watchdog's own job once a minute", async () => {
+  it("is let go by the watchdog's own job, which asks every 15 seconds", async () => {
     const { supervisor, crewmate } = await waiting();
     const ticker = new Ticker({ now: () => clock.now });
-    supervisor.watch.startWatchdog(ticker);
+    const looks: { everyMs: number; run: () => void }[] = [];
+    const repeat: Repeat = (everyMs, run) => {
+      looks.push({ everyMs, run });
+      return () => undefined;
+    };
+    supervisor.watch.startWatchdog(ticker, repeat);
     const ended = clock.now;
     try {
-      clock.now = ended + minutes(5);
-      ticker.tick();
+      expect(looks.map((look) => look.everyMs)).toEqual([15_000]);
+      const [look] = looks;
+      clock.now = ended + minutes(1) - 1;
+      look?.run();
+      await settle();
+      expect(crewmate.detaches).toBe(0);
+      clock.now = ended + minutes(1);
+      look?.run();
       await settle();
       expect(crewmate.detaches).toBe(1);
     } finally {
@@ -105,10 +118,11 @@ describe("a waiting Claude crewmate's client", () => {
     clock.now = lastEvent + minutes(6);
     crewmate.finishPrompt();
     await settle();
-    harness.supervisor.sessions.letGoIdleClients(clock.now + minutes(1));
+    const turnEnded = clock.now;
+    harness.supervisor.sessions.letGoIdleClients(turnEnded + minutes(1) - 1);
     await settle();
     expect(crewmate.detaches).toBe(0);
-    harness.supervisor.sessions.letGoIdleClients(lastEvent + minutes(11));
+    harness.supervisor.sessions.letGoIdleClients(turnEnded + minutes(1));
     await settle();
     expect(crewmate.detaches).toBe(1);
   });
@@ -123,7 +137,7 @@ describe("a waiting Claude crewmate's client", () => {
 
   it("is let go again after the next turn's wait", async () => {
     const { supervisor, taskId, crewmate, tickAt } = await waiting();
-    await tickAt(minutes(5));
+    await tickAt(minutes(1));
     await supervisor.steer.steerCrewmate(taskId, "Count the port side too.");
     await settle();
     crewmate.emit({ type: "turn_end", taskId });
@@ -131,7 +145,7 @@ describe("a waiting Claude crewmate's client", () => {
     await settle();
     const ended = clock.now;
 
-    supervisor.sessions.letGoIdleClients(ended + minutes(5));
+    supervisor.sessions.letGoIdleClients(ended + minutes(1));
     await settle();
     expect(crewmate.detaches).toBe(2);
   });
@@ -186,10 +200,10 @@ describe("a waiting Claude crewmate's client", () => {
     Object.assign(crewmate, { letGoIdle });
     const { tickAt } = await waiting(crewmate);
 
-    await tickAt(minutes(5));
+    await tickAt(minutes(1));
     expect(letGoIdle).toHaveBeenCalledTimes(1);
     expect(crewmate.detaches).toBe(0);
-    await tickAt(minutes(6));
+    await tickAt(minutes(1) + 15_000);
     expect(letGoIdle).toHaveBeenCalledTimes(2);
   });
 });
