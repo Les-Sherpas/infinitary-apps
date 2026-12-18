@@ -1,7 +1,7 @@
 import type { AttachmentRef } from "@shared/attachments";
 import { cardAnswerLines } from "@shared/cardAnswerLines";
 import { ANYTHING_ELSE_MAX_CHARS, withAnythingElse } from "@shared/cardAnswers";
-import { ANSWER_DONE_LABEL } from "@shared/cardLeave";
+import { ANSWER_DONE_LABEL, SIGNED_OFF_ACTION_ID } from "@shared/cardLeave";
 import type { CardNote } from "@shared/cardNotes";
 import {
   CARD_REPLY_MAX_CHARS,
@@ -40,7 +40,6 @@ import {
   crewmateSettleRefusal,
   firstmateSettleRefusal,
   firstmateSignOffRefusal,
-  SIGNED_OFF_ACTION_ID,
   signOffRefusal,
 } from "./cardSignOff";
 import type { CardAuthorRef, CardServiceHost, CardStack } from "./cardStackTypes";

@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "signed-off-done-translated",
+      "kind": "fix",
+      "title": "A signed-off answer names Done in your language",
+      "body": "When Infinitary speaks a language other than English, an answer its crewmate or first mate signed off under your reply now names its Done in that language once it is past: on the past card's line and in its task's Cards list, on the Mac, iPhone, iPad and Android, each device in its own chosen language.",
+      "area": "cards",
+      "noPicture": "The past card and the Cards list keep their place and look; only the button's name changes to the chosen language.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

@@ -429,6 +429,7 @@ public enum PhonePastEnding {
         let label = switch (ending["actionId"].text, ending["label"].text) {
         case ("note-done"?, "Got it"?): PhoneMessages.`cardGotIt`()
         case ("note-done"?, "Done"?): PhoneMessages.`cardAnswerDone`()
+        case ("signed-off"?, "Done"?): PhoneMessages.`cardAnswerDone`()
         case (_, let saved?): saved
         default: PhoneMessages.`pastEndingAnOption`()
         }
