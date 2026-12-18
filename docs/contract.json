@@ -80381,6 +80381,10 @@
                   "properties": {
                     "reason": {
                       "type": "string"
+                    },
+                    "retries": {
+                      "type": "boolean",
+                      "const": true
                     }
                   },
                   "required": [
@@ -82798,6 +82802,10 @@
             "properties": {
               "reason": {
                 "type": "string"
+              },
+              "retries": {
+                "type": "boolean",
+                "const": true
               }
             },
             "required": [
@@ -85119,6 +85127,10 @@
                   "properties": {
                     "reason": {
                       "type": "string"
+                    },
+                    "retries": {
+                      "type": "boolean",
+                      "const": true
                     }
                   },
                   "required": [
@@ -87416,6 +87428,10 @@
                   "properties": {
                     "reason": {
                       "type": "string"
+                    },
+                    "retries": {
+                      "type": "boolean",
+                      "const": true
                     }
                   },
                   "required": [
@@ -94986,6 +95002,10 @@
               "properties": {
                 "reason": {
                   "type": "string"
+                },
+                "retries": {
+                  "type": "boolean",
+                  "const": true
                 }
               },
               "required": [
@@ -97305,6 +97325,10 @@
               "properties": {
                 "reason": {
                   "type": "string"
+                },
+                "retries": {
+                  "type": "boolean",
+                  "const": true
                 }
               },
               "required": [
@@ -170483,6 +170507,10 @@
                   "properties": {
                     "reason": {
                       "type": "string"
+                    },
+                    "retries": {
+                      "type": "boolean",
+                      "const": true
                     }
                   },
                   "required": [
@@ -172851,6 +172879,10 @@
                   "properties": {
                     "reason": {
                       "type": "string"
+                    },
+                    "retries": {
+                      "type": "boolean",
+                      "const": true
                     }
                   },
                   "required": [

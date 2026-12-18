@@ -8109,6 +8109,7 @@
     <string name="taskPostureReview">%1$s のレビュー待ち</string>
     <string name="taskPostureReviewUnnamed">必須のレビュー待ち</string>
     <string name="taskPostureWaitingFor">%1$s 待ち</string>
+    <string name="taskQueueWaitCouldNotStartRetries">開始できませんでした。%1$s そこにあるサブスクリプションに余裕ができると、自動でもう一度開始します。</string>
     <string name="taskQueueWaitEvent">%1$s を待っています</string>
     <string name="taskQueueWaitFilingUnread">一等航海士はまだ確認していません</string>
     <string name="taskQueueWaitFilingYours">あなたが開始を押すのを待っています</string>
@@ -8119,6 +8120,7 @@
     <string name="taskRecordCrashHeldGuidance">このターンがアプリを停止させた可能性があるため、アプリはターンの実行をやめ、メッセージを保持しています。一等航海士が、指示を送るか、新しい会話で再開するか、別のモデルに移すかを選んでいます。</string>
     <string name="taskRecordCrashHeldNote">このタスクのターン中にアプリが予期せず2回停止したため、続行せずに保留しています。</string>
     <string name="taskRecordCrewRefusedNote">一等航海士はこのタスクの報告を %1$s によるアカウントの拒否と読み取りました。再開するまで、そのアカウントでは新しい乗組員の作業は始まらず、すでに動いている乗組員の作業も待機します。</string>
+    <string name="taskRecordHoldEnded">%1$s が閉じたので、保留は終わりました。開始するかどうか一等航海士が確認します。</string>
     <string name="taskRecordLeftBacklogHeldFirstmate">一等航海士がこのタスクをバックログから再開しました。このタスクのターン中にアプリが予期せず2回停止したため、一等航海士が指示を送るか、再開するか、移すまでターンは保留のままです。</string>
     <string name="taskRecordLeftBacklogHeldYou">このタスクをバックログから再開しました。このタスクのターン中にアプリが予期せず2回停止したため、一等航海士が指示を送るか、再開するか、移すまでターンは保留のままです。</string>
     <string name="taskRecordRenewedBoth">以前の会話の開始時から指示とツールが変わったため、新しい会話に移りました。以前の会話は残っています。</string>
@@ -8126,6 +8128,7 @@
     <string name="taskRecordRenewedPersonal">以前の会話の開始時から全体の指示とスキルが変わったため、新しい会話に移りました。以前の会話は残っています。</string>
     <string name="taskRecordRenewedTools">以前の会話の開始時からツールが変わったため、新しい会話に移りました。以前の会話は残っています。</string>
     <string name="taskRecordRenewedUpdate">アプリがアップデートされたため、新しい会話に移りました。以前の会話は残っています。</string>
+    <string name="taskRecordStartAgainRoom">自動でもう一度開始します：実行先のサブスクリプションに余裕ができました</string>
     <string name="taskStartWaitsTag">%1$s はまだ開始できません。待っているマージ済みの作業すべてをプロジェクトのいずれかのタグが含んだときに開始します。</string>
     <string name="taskStartWithFirstmate">%1$s はすでに一等航海士が担当しています。自分のツールで作業するので、クルーは開始しません。</string>
     <string name="taskStatusComputerCatchingUp">見逃した変更を %2$s から取り込み中：%1$s</string>

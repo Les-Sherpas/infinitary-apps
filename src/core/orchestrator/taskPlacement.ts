@@ -251,12 +251,25 @@ export class TaskPlacement {
    * computer.
    */
   async routesOnLadder(deviceId: string, shape: WorkShape, taskId?: string): Promise<boolean> {
+    return (await this.ladderChoice(deviceId, shape, taskId)) !== undefined;
+  }
+
+  /**
+   * The model, as `provider/id`, that work of this shape would route to on
+   * its usual ladder where it runs now, by the same dry run as
+   * `routesOnLadder`; undefined when nothing would take it. A failed start's
+   * retry reads it as the room it would start on (`RoomRetries`).
+   */
+  async ladderChoice(
+    deviceId: string,
+    shape: WorkShape,
+    taskId?: string,
+  ): Promise<string | undefined> {
     const route = taskId === undefined ? {} : { taskId };
     const prepared = await this.prepared(deviceId === LOCAL_MACHINE_ID ? null : deviceId, route);
-    return (
-      prepared?.router.preview("", shape, { ...prepared.options, ...route }).result.choice !==
-      undefined
-    );
+    const choice = prepared?.router.preview("", shape, { ...prepared.options, ...route }).result
+      .choice;
+    return choice ? `${choice.provider}/${choice.id}` : undefined;
   }
 
   /**

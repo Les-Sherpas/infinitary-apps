@@ -3,7 +3,7 @@ source:
   start:
     "806201a37b5f0720"
   "#where-a-task-stands":
-    "efaed21c967abc09"
+    "defd451ae580806b"
   "#the-mark-beside-each-task":
     "ebf508fa38b04a21"
   "#the-task-board":
@@ -57,6 +57,9 @@ Tarefas, à direita da janela, lista suas tarefas conforme onde cada uma está:
 
 Uma linha pode trazer uma palavra depois do título, como “bloqueada”, “retida”, “verificações” ou “não iniciou”.
 Uma tarefa que não iniciou oferece **Tentar de novo**.
+A linha dela diz o porquê.
+Se o computador onde ela roda não tinha assinatura com folga, ela inicia de novo sozinha quando uma assinatura lá tiver folga.
+Uma tarefa que você pediu para esperar atrás de outra volta ao seu imediato, que pergunta a você sobre ela, quando essa outra fecha.
 
 Clique em uma linha para abrir a tarefa.
 Se um cartão dela estiver esperando por você, esse cartão aparece primeiro.

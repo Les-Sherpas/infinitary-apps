@@ -1,0 +1,21 @@
+{
+  "entries": [
+    {
+      "id": "failed-starts-say-why-and-retry",
+      "kind": "improvement",
+      "area": "crewmates",
+      "title": "Work that could not start says why, and starts once a subscription has room",
+      "body": "A task whose start failed now says why on its row, in Backlog too, beside Try again. When the computer it runs on had no subscription with room, the task starts again by itself once one there has room, on the yes it already had, and it never starts again after you stop it. A task you asked to keep waiting behind another task comes back to your first mate when that task closes, and your first mate asks you about it.",
+      "picture": {
+        "dark": "failed-starts-say-why-and-retry-dark.webp",
+        "light": "failed-starts-say-why-and-retry-light.webp",
+        "alt": "The task list's Backlog: a task marked could not start, with its reason and that it starts again by itself once a subscription there has room"
+      },
+      "docsSite": ["tasks-and-crewmates"],
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

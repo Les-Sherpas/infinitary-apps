@@ -1,11 +1,12 @@
 import { regionalLocale } from "@shared/i18n/current";
 import { dateTimeFormat, formatList } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
-import { wordSaid } from "@shared/i18n/said";
+import { saidPart, wordSaid } from "@shared/i18n/said";
 import { providerLabel } from "@shared/modelSlots";
 import { assignedToFirstmate } from "@shared/routingPolicy";
 import type { TaskView } from "@shared/tasks";
 import type { TaskRecord } from "../storage/taskRecords";
+import { savedStartNotice } from "./roomRetry";
 import { type CrewFilingState, crewFilingWaitWords, waitedTaskWords } from "./taskWaits";
 
 /**
@@ -183,6 +184,22 @@ export function queueWaitOf(
     ...blockers.map((task) => task.closedAt ?? record.createdAt),
     ...parts.map((part) => part.closedAt ?? record.createdAt),
   );
+  // A start that failed says why, and whether it starts again by itself,
+  // in place of the go it waits for (docs/task-graph.md, "A start that found no room").
+  const failed = savedStartNotice(record.startNotice);
+  if (failed && record.startPolicy === "on-request") {
+    const at = failed.at ?? since;
+    const wait = failed.room
+      ? m.taskQueueWaitCouldNotStartRetries({ reason: failed.reason })
+      : m.cardRecordCouldNotStart({ reason: failed.reason });
+    return {
+      line: m.taskQueueWaitSince({ wait, since: sinceWords(at) }),
+      said: failed.room
+        ? saidPart("taskQueueWaitCouldNotStartRetries", { reason: failed.reason })
+        : saidPart("cardRecordCouldNotStart", { reason: failed.reason }),
+      since: at,
+    };
+  }
   if (filing) {
     // Saved with its fact, so the phone words it in its own language (`PhoneTask.QueueWait`).
     return {

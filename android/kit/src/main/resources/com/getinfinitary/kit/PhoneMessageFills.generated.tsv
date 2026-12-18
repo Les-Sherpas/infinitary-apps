@@ -7585,6 +7585,7 @@ taskPosturePutOffWord
 taskPostureReview	who	
 taskPostureReviewUnnamed		
 taskPostureWaitingFor	who	
+taskQueueWaitCouldNotStartRetries	reason	
 taskQueueWaitEvent	event	
 taskQueueWaitFilingUnread		
 taskQueueWaitFilingYours		
@@ -7595,6 +7596,7 @@ taskQueueWaitTag	tasks
 taskRecordCrashHeldGuidance		
 taskRecordCrashHeldNote		
 taskRecordCrewRefusedNote	provider	
+taskRecordHoldEnded	tasks	
 taskRecordLeftBacklogHeldFirstmate		
 taskRecordLeftBacklogHeldYou		
 taskRecordRenewedBoth		
@@ -7602,6 +7604,7 @@ taskRecordRenewedInstructions
 taskRecordRenewedPersonal		
 taskRecordRenewedTools		
 taskRecordRenewedUpdate		
+taskRecordStartAgainRoom		
 taskStartWaitsTag	task	
 taskStartWithFirstmate	task	
 taskStatusComputerCatchingUp	computer,time	

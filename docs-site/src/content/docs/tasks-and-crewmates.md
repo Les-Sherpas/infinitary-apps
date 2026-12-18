@@ -24,6 +24,9 @@ Tasks, on the right of the window, lists your tasks by where they stand:
 
 A row may add a word after its title, such as "blocked", "held", "checks" or "could not start".
 A task that could not start offers **Try again**.
+Its row says why.
+When the computer it runs on had no subscription with room, it starts again by itself once one there has room.
+A task you asked to keep waiting behind another task comes back to your first mate, who asks you about it, once that task closes.
 
 Click a row to open the task.
 If a card on it waits for you, that card comes forward first.

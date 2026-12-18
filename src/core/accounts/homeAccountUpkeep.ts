@@ -89,7 +89,7 @@ export function startHomeAccountUpkeep({
       reconcileCutOffs: () => supervisor.reconcileCutOffs(),
       setupChanged: (deviceId) => deviceSetup.signInsChanged(deviceId),
       placementChanged: (deviceId) => supervisor.placement.deviceSignInsChanged(deviceId),
-      spentRead: (deviceId) => supervisor.starts.spent.allowanceRead(deviceId),
+      spentRead: (deviceId) => supervisor.starts.allowanceRead(deviceId),
       syncCards: () => {
         syncClaudeCards();
         syncSignInAgain();
@@ -119,8 +119,8 @@ export function startHomeAccountUpkeep({
         autoSavedResets.read();
         syncClaudeCards();
         firstmate.onQuotaRefreshed();
-        // A start this Mac's spent allowance stopped may route again.
-        void supervisor.starts.spent.allowanceRead(LOCAL_MACHINE_ID);
+        // A start that found no room here, or that this Mac's spent allowance stopped, may route again.
+        void supervisor.starts.allowanceRead(LOCAL_MACHINE_ID);
         // A refresh may clear a quota-reset gate (R1).
         void supervisor.watch.sweepGates(ticker.now());
         void reconcileActivation();

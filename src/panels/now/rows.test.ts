@@ -29,6 +29,7 @@ import {
   rowStartOf,
   rowsOf,
   rowTrailing,
+  rowWaitLine,
   summaryOf,
   tagChipsOf,
   tagGroupsOf,
@@ -1060,6 +1061,19 @@ describe("where a task that could not start lists (INF-8181)", () => {
     const rows = rowsOf(current, noFilter).get("backlog") ?? [];
     expect(foldedRowsOf("backlog", rows).map((row) => row.task.key)).toEqual(["FI3-4", "FI3-2"]);
     expect(foldedRowsOf("queued", rows)).toEqual([]);
+  });
+
+  // INF-13309's finding 3: a failed start says why on its row, in Backlog too.
+  it("says why under its row in Backlog, where a waiting row stays one line", () => {
+    const line = "Could not start. its working copy could not be made · since Nov 6, 8:10 AM";
+    const queueWait = { line, since: 0 };
+    expect(rowWaitLine(failed({ queueWait }), "backlog", "backlog")).toBe(line);
+    expect(rowWaitLine(failed({ queueWait }), "pinned", "backlog")).toBe(line);
+    expect(rowWaitLine(waits({ queueWait }), "backlog", "backlog")).toBeUndefined();
+    expect(rowWaitLine(waits({ queueWait }), "queued", "queued")).toBe(line);
+    expect(
+      rowWaitLine(failed({ queueWait, status: "done" }), "backlog", "backlog"),
+    ).toBeUndefined();
   });
 });
 

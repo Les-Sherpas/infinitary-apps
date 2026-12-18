@@ -65,6 +65,15 @@ describe("what the record says of a task's start", () => {
     });
   });
 
+  // INF-13309's finding 3: a start that failed for want of room says, once, that it starts again by itself.
+  it("says a start that failed for want of room starts again by itself", () => {
+    const reason =
+      "This Mac has no subscription of its own that can take this task now. Sign it in to one in Settings → Intelligence.";
+    expect(recordStartOf(task({ startNotice: { reason, retries: true } }), NOW).notice).toBe(
+      `Could not start. ${reason} It starts again by itself once a subscription there has room.`,
+    );
+  });
+
   it("words the notice and the start's reason in the process's language", () => {
     const failed = task({ startNotice: { reason: "its working copy could not be made" } });
     expect(inLanguage("de", () => recordStartOf(failed, NOW).notice)).toBe(

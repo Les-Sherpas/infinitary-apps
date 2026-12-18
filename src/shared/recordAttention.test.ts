@@ -430,8 +430,38 @@ describe("the record's attention sentence", () => {
     expect(waiting?.title).toContain("start time was due");
   });
 
+  // INF-13309's finding 3: the bar's Could not start notice says a failed start's reason, and that it
+  // starts again by itself, so the attention sentence says neither its wait line nor Waiting for Start.
+  it("leaves a failed start's wait line and Waiting for Start to the bar's notice", () => {
+    const queueWait = {
+      line: "Could not start. No crewmate could start · since Sep 16, 7:00 AM",
+      since: now - 60_000,
+    };
+    const waits: NonNullable<TaskDetail["waits"]> = [
+      { id: "backlog", kind: "backlog", label: "Waiting for Start", since: now - 60_000 },
+    ];
+    expect(
+      say(
+        task({
+          status: "open",
+          startPolicy: "on-request",
+          startNotice: { reason: "No crewmate could start", retries: true },
+          queueWait,
+          waits,
+        }),
+      ),
+    ).toBeNull();
+    expect(say(task({ status: "open", startPolicy: "on-request", queueWait }))?.title).toBe(
+      queueWait.line,
+    );
+    expect(say(task({ status: "open", startPolicy: "on-request", waits }))?.title).toContain(
+      "Waiting for Start",
+    );
+  });
+
   // INF-5578 finding 4: the tile named where a line of waits stops while the
   // record named only the task waited on; the record says the same as the tile.
+
   it("names where a lone task wait's line stops, keeping when the wait was recorded", () => {
     const waits: NonNullable<TaskDetail["waits"]> = [
       {
