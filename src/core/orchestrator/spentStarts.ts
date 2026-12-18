@@ -89,14 +89,31 @@ export function spentStartError(
 }
 
 /**
+ * A start that found no model among the sign-ins where it runs, with no
+ * allowance spent: the computer (`deviceId`, `LOCAL_MACHINE_ID` for this
+ * Mac) holds no sign-in that can take the work, so the start waits for one
+ * (`startRoomOf`).
+ */
+export class NoModel extends Error {
+  constructor(
+    message: string,
+    readonly deviceId: string,
+  ) {
+    super(message);
+  }
+}
+
+/**
  * Why a start on this Mac found no model: a spent allowance names itself
  * (`SpentStart`); otherwise the captain checks the accounts.
  */
 export function noModelHere(routed: RouteResult): Error {
   return (
     spentStartError(routed, LOCAL_MACHINE_ID, HERE.This, m.cardSpentStartHere()) ??
-    new Error(
+    // i18n-exempt: a start's failure, served to the first mate's model and kept as the reason
+    new NoModel(
       "No signed-in model can take this task now. Check your accounts and their allowance in Settings → Intelligence.",
+      LOCAL_MACHINE_ID,
     )
   );
 }
@@ -110,10 +127,35 @@ export function noModelHere(routed: RouteResult): Error {
 export function noModelThere(routed: RouteResult, deviceId: string, who = "That computer"): Error {
   return (
     spentStartError(routed, deviceId, who, who) ??
-    new Error(
+    // i18n-exempt: a start's failure, served to the first mate's model and kept as the reason
+    new NoModel(
       `${who} has no subscription of its own that can take this task now. Sign it in to one in Settings → Intelligence.`,
+      deviceId,
     )
   );
+}
+
+/**
+ * The room a failed start lacked, read from its typed failure, thrown as it
+ * is or carried as a `StartFailure`'s cause: a spent allowance, with its
+ * reset, or a computer with no sign-in that can take the work. Undefined for
+ * any other cause, which never starts again by itself
+ * (docs/task-graph.md, "A start that found no room").
+ */
+export function startRoomOf(caught: unknown): { device: string; resets?: number } | undefined {
+  const spent = spentStartOf(caught);
+  if (spent)
+    return {
+      device: spent.deviceId,
+      ...(spent.spent.resetsAt === undefined ? {} : { resets: spent.spent.resetsAt }),
+    };
+  const none =
+    caught instanceof NoModel
+      ? caught
+      : caught instanceof Error && caught.cause instanceof NoModel
+        ? caught.cause
+        : undefined;
+  return none ? { device: none.deviceId } : undefined;
 }
 
 /** The spent allowance a failed start ran into, whether thrown as it is or carried as a `StartFailure`'s cause. */
@@ -530,7 +572,10 @@ export class SpentStarts {
   private waiting(group: Group): WakeKeyedTask[] {
     return group.tasks.flatMap((taskId) => {
       const record = this.core.options.tasks.get(taskId);
-      return record?.status === "open" && !this.core.tasks.has(taskId)
+      // One the app queued to start again by itself (`RoomRetries`) waits for no one.
+      return record?.status === "open" &&
+        record.startPolicy === "on-request" &&
+        !this.core.tasks.has(taskId)
         ? [{ id: record.id, key: record.key || record.id, title: record.title }]
         : [];
     });

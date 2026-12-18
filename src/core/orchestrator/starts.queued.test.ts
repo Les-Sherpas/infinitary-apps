@@ -239,7 +239,11 @@ describe("the task graph (R1)", () => {
       status: "open",
       gate: null,
       startPolicy: "on-request",
-      startNotice: JSON.stringify({ reason: "Claude is not signed in here." }),
+    });
+    // A failed start's notice keeps its reason and when it failed, and names no room for an untyped reason.
+    expect(JSON.parse(tasks.get(handle.taskId)?.startNotice ?? "null")).toEqual({
+      reason: "Claude is not signed in here.",
+      at: expect.any(Number),
     });
     expect(workspace.removeTaskWorktree).not.toHaveBeenCalled();
     expect(ops).toContain(

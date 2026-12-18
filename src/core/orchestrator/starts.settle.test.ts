@@ -64,7 +64,11 @@ describe("a start that began no crewmate", () => {
       gate: null,
       startedAt: null,
       startPolicy: "on-request",
-      startNotice: JSON.stringify({ reason: BRANCH_TAKEN }),
+    });
+    // A failed start's notice keeps its reason and when it failed, and names no room for an untyped reason.
+    expect(JSON.parse(tasks.get(taskId)?.startNotice ?? "null")).toEqual({
+      reason: BRANCH_TAKEN,
+      at: expect.any(Number),
     });
     expect(movesOf(ctx, taskId)).toMatchObject({
       "start-task": { ok: true },

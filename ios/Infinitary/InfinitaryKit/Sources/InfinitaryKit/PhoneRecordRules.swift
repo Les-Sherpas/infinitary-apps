@@ -116,7 +116,10 @@ public enum PhoneRecord {
     /// Why a start could not begin, which the bar says above its buttons, as the Mac's says it between Drop task and
     /// Try again; nil when no start failed.
     public static func startNotice(_ task: PhoneTask) -> String? {
-        task.startNotice.map { PhoneMessages.phoneRecordStartFailed(reason: $0.reason) }
+        task.startNotice.map {
+            $0.retries == true ? PhoneMessages.taskQueueWaitCouldNotStartRetries(reason: $0.reason)
+                : PhoneMessages.phoneRecordStartFailed(reason: $0.reason)
+        }
     }
 
     /// `plain` for a start in flight, `quiet` for every other reason.
@@ -128,7 +131,7 @@ public enum PhoneRecord {
     static func waitStatus(_ task: PhoneTask, _ reading: PhoneTaskFacts.Status, now: Double, zone: TimeZone) -> PhoneTaskFacts.Status {
         guard let waits = task.waits, !waits.isEmpty, reading.mark != "done", reading.mark != "dropped" else { return reading }
         let owned = Set(attentionWaits(task).map(\.id))
-        let remaining = waits.filter { !checksWait($0) && !owned.contains($0.id) }
+        let remaining = waits.filter { !checksWait($0) && !owned.contains($0.id) && !noticeOwns($0, task) }
         let reason = remaining.map { wait in
             let named = wait.kind == "decision" && reading.mark == "waiting" && !reading.reason.isEmpty
                 ? PhoneTask.Wait(id: wait.id, kind: wait.kind, label: reading.reason, since: wait.since, next: wait.next) : wait
@@ -147,9 +150,15 @@ public enum PhoneRecord {
 
     static func checksWait(_ wait: PhoneTask.Wait) -> Bool { wait.kind == "checks" || wait.kind == "run" }
 
-    /// The waits the attention sentence says: all but checks, and a decision whose card is up, once the box shows.
+    /// `noticeOwns`: a failed start's Could not start notice owns its Waiting for Start wait, as on the Mac.
+    static func noticeOwns(_ wait: PhoneTask.Wait, _ task: PhoneTask) -> Bool {
+        wait.kind == "backlog" && task.startNotice != nil
+    }
+
+    /// The waits the attention sentence says: all but checks, a decision whose card is up, and a failed start's
+    /// Waiting for Start, which its notice owns, once the box shows.
     public static func attentionWaits(_ task: PhoneTask) -> [PhoneTask.Wait] {
-        let waits = (task.waits ?? []).filter { !checksWait($0) && ($0.kind != "decision" || task.waitingCardId == nil) }
+        let waits = (task.waits ?? []).filter { !checksWait($0) && !noticeOwns($0, task) && ($0.kind != "decision" || task.waitingCardId == nil) }
         let box = task.hold != nil || task.queueWait != nil || !task.blockedBy.isEmpty || task.activity == "interrupted"
             || waits.contains { $0.kind != "job" }
         return box ? waits : []
@@ -269,7 +278,8 @@ public enum PhoneRecord {
             danger = true
         } else if let parent = partsAttention(task) {
             (title, guidance) = parent
-        } else if let wait = task.queueWait {
+        } else if let wait = task.queueWait, task.startNotice == nil {
+            // A failed start's wait line repeats the bar's Could not start notice, which says it once.
             title = wait.line
             guidance = task.hold?.text ?? ""
             urgent = task.flags?.blocked == true

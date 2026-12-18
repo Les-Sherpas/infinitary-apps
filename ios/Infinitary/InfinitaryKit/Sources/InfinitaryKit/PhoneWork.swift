@@ -135,7 +135,7 @@ public struct PhoneTask: Decodable, Identifiable, Sendable {
     /// (`taskViewSchema.partsStatus`): its status word follows them. Absent on every other task and from an older Mac.
     public let partsStatus: String?
     public let startNotice: StartNotice?
-    public struct StartNotice: Decodable, Sendable { public let reason: String }
+    public struct StartNotice: Decodable, Sendable { public let reason: String; public let retries: Bool? }
     public let waitingCardMerges: Bool?
     public let blockedSince: [String: Double]?
     public let model: String?
@@ -709,14 +709,15 @@ extension PhoneTask.Place {
 }
 
 extension PhoneTask.StartNotice {
-    private enum Keys: String, CodingKey { case reason }
+    private enum Keys: String, CodingKey { case reason, retries }
 
     /// Why a start could not begin is always the computer's own words, as its Activity line for the same failure is,
     /// so it names that computer where it says this computer (`PhoneWords.line`).
     public init(from decoder: Decoder) throws {
         let notice = try decoder.container(keyedBy: Keys.self)
         self.init(reason: PhoneWords.line(try notice.decode(String.self, forKey: .reason), said: nil, here: true,
-                                          home: decoder.userInfo[.phoneHome] as? String))
+                                          home: decoder.userInfo[.phoneHome] as? String),
+                  retries: try notice.decodeIfPresent(Bool.self, forKey: .retries))
     }
 }
 

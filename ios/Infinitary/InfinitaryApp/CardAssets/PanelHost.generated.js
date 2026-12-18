@@ -231099,6 +231099,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Waiting for ${who}`;
   }
+  function taskQueueWaitCouldNotStartRetries(input2) {
+    const reason = input2.reason;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر البدء. ${reason} ستبدأ من تلقاء نفسها مجددًا حين يتسع اشتراك هناك لها.`;
+      case "de":
+        return `Konnte nicht starten. ${reason} Sie startet von selbst neu, sobald ein Abo dort Platz hat.`;
+      case "es":
+        return `No se pudo iniciar. ${reason} Se inicia de nuevo por sí sola cuando una suscripción allí tenga margen.`;
+      case "fr":
+        return `Démarrage impossible. ${reason} Elle redémarre d’elle-même dès qu’un abonnement y a de la marge.`;
+      case "ja":
+        return `開始できませんでした。${reason} そこにあるサブスクリプションに余裕ができると、自動でもう一度開始します。`;
+      case "ko":
+        return `시작하지 못했어요. ${reason} 그곳의 구독에 여유가 생기면 저절로 다시 시작해요.`;
+      case "pl":
+        return `Nie udało się uruchomić. ${reason} Uruchomi się ponownie sama, gdy subskrypcja tam będzie miała zapas.`;
+      case "pt-BR":
+        return `Não foi possível iniciar. ${reason} Ela inicia de novo sozinha quando uma assinatura lá tiver folga.`;
+      case "ru":
+        return `Не удалось запустить. ${reason} Она запустится снова сама, когда у подписки там появится запас.`;
+      case "vi":
+        return `Không thể khởi chạy. ${reason} Nó tự khởi chạy lại khi một gói đăng ký ở đó còn hạn mức.`;
+      case "zh-Hans":
+        return `无法开始。${reason} 那里的订阅有余量后，它会自动重新开始。`;
+      case "zh-Hant":
+        return `無法開始。${reason} 那裡的訂閱方案有餘裕後，它會自動重新開始。`;
+      case "en-XA":
+        return `[Çöûļð ñöţ šţáŕţ. ${reason} Îţ šţáŕţš áĝáîñ ƀý îţšéļƒ öñçé á šûƀšçŕîþţîöñ ţĥéŕé ĥáš ŕööɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Could not start. ‬${reason}‮ It starts again by itself once a subscription there has room.‬`;
+    }
+    return `Could not start. ${reason} It starts again by itself once a subscription there has room.`;
+  }
   function taskQueueWaitEvent(input2) {
     const event = input2.event;
     switch (currentLanguage()) {
@@ -231435,6 +231469,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Your first mate read this task's report as ${provider} refusing its account. That account takes no new crew work, and crew work already on it waits, until you resume it.`;
   }
+  function taskRecordHoldEnded(input2) {
+    const tasks = input2.tasks;
+    switch (currentLanguage()) {
+      case "ar":
+        return `انتهى إيقافك بعد إغلاق ${tasks}. سيسألك نائب القبطان هل يبدأها.`;
+      case "de":
+        return `Sie wird nicht mehr zurückgehalten, seit ${tasks} geschlossen ist. Dein erster Offizier fragt dich, ob sie starten soll.`;
+      case "es":
+        return `Tu pausa terminó al cerrarse ${tasks}. Tu primer oficial te pregunta si iniciarla.`;
+      case "fr":
+        return `Votre mise en attente a pris fin à la fermeture de ${tasks}. Votre second vous demande s’il faut la démarrer.`;
+      case "ja":
+        return `${tasks} が閉じたので、保留は終わりました。開始するかどうか一等航海士が確認します。`;
+      case "ko":
+        return `${tasks}이(가) 닫혀서 보류가 끝났어요. 일등항해사가 시작할지 물어볼 거예요.`;
+      case "pl":
+        return `Twoje wstrzymanie skończyło się po zamknięciu ${tasks}. Twój pierwszy oficer zapyta, czy ją uruchomić.`;
+      case "pt-BR":
+        return `Sua pausa terminou quando ${tasks} fechou. Seu imediato pergunta se deve iniciá-la.`;
+      case "ru":
+        return `Ваша задержка закончилась, когда закрылась ${tasks}. Старпом спросит, запускать ли её.`;
+      case "vi":
+        return `Lệnh giữ của bạn đã kết thúc khi ${tasks} đóng. Thuyền phó của bạn sẽ hỏi có nên khởi chạy nó không.`;
+      case "zh-Hans":
+        return `${tasks} 已关闭，你的暂缓随之结束。你的大副会问你是否开始。`;
+      case "zh-Hant":
+        return `${tasks} 已關閉，你的暫緩隨之結束。你的大副會問你是否開始。`;
+      case "en-XA":
+        return `[Ýöûŕ ĥöļð éñðéð öñçé ${tasks} çļöšéð. Ýöûŕ ƒîŕšţ ɱáţé ášķš ýöû ŵĥéţĥéŕ ţö šţáŕţ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your hold ended once ‬${tasks}‮ closed. Your first mate asks you whether to start it.‬`;
+    }
+    return `Your hold ended once ${tasks} closed. Your first mate asks you whether to start it.`;
+  }
   function taskRecordLeftBacklogHeldFirstmate() {
     switch (currentLanguage()) {
       case "ar":
@@ -231665,6 +231733,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮It moved to a new conversation, because the app was updated. The earlier one is kept.‬`;
     }
     return `It moved to a new conversation, because the app was updated. The earlier one is kept.`;
+  }
+  function taskRecordStartAgainRoom() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تبدأ من تلقاء نفسها مجددًا: صار لدى اشتراك حيث تعمل متسع لها الآن`;
+      case "de":
+        return `Startet von selbst neu: Ein Abo dort, wo sie läuft, hat jetzt Platz`;
+      case "es":
+        return `Se inicia de nuevo por sí sola: una suscripción donde se ejecuta ya tiene margen`;
+      case "fr":
+        return `Redémarre d’elle-même : un abonnement là où elle s’exécute a maintenant de la marge`;
+      case "ja":
+        return `自動でもう一度開始します：実行先のサブスクリプションに余裕ができました`;
+      case "ko":
+        return `저절로 다시 시작해요: 실행되는 곳의 구독에 이제 여유가 있어요`;
+      case "pl":
+        return `Uruchamia się ponownie sama: subskrypcja tam, gdzie działa, ma teraz zapas`;
+      case "pt-BR":
+        return `Iniciando de novo sozinha: uma assinatura onde ela roda tem folga agora`;
+      case "ru":
+        return `Запускается снова сама: у подписки там, где она работает, теперь есть запас`;
+      case "vi":
+        return `Tự khởi chạy lại: một gói đăng ký nơi nó chạy giờ đã còn hạn mức`;
+      case "zh-Hans":
+        return `自动重新开始：运行处的订阅现在有余量了`;
+      case "zh-Hant":
+        return `自動重新開始：執行處的訂閱方案現在有餘裕了`;
+      case "en-XA":
+        return `[Šţáŕţîñĝ áĝáîñ ƀý îţšéļƒ: á šûƀšçŕîþţîöñ ŵĥéŕé îţ ŕûñš ĥáš ŕööɱ ñöŵ ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Starting again by itself: a subscription where it runs has room now‬`;
+    }
+    return `Starting again by itself: a subscription where it runs has room now`;
   }
   function taskStartWaitsTag(input2) {
     const task = input2.task;
@@ -252499,6 +252600,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     taskPostureReview,
     taskPostureReviewUnnamed,
     taskPostureWaitingFor,
+    taskQueueWaitCouldNotStartRetries,
     taskQueueWaitEvent,
     taskQueueWaitFilingUnread,
     taskQueueWaitFilingYours,
@@ -252509,6 +252611,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     taskRecordCrashHeldGuidance,
     taskRecordCrashHeldNote,
     taskRecordCrewRefusedNote,
+    taskRecordHoldEnded,
     taskRecordLeftBacklogHeldFirstmate,
     taskRecordLeftBacklogHeldYou,
     taskRecordRenewedBoth,
@@ -252516,6 +252619,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     taskRecordRenewedPersonal,
     taskRecordRenewedTools,
     taskRecordRenewedUpdate,
+    taskRecordStartAgainRoom,
     taskStartWaitsTag,
     taskStartWithFirstmate,
     taskStatusComputerCatchingUp,
@@ -259154,6 +259258,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "taskPostureReview": ["who"],
     "taskPostureReviewUnnamed": [],
     "taskPostureWaitingFor": ["who"],
+    "taskQueueWaitCouldNotStartRetries": ["reason"],
     "taskQueueWaitEvent": ["event"],
     "taskQueueWaitFilingUnread": [],
     "taskQueueWaitFilingYours": [],
@@ -259164,6 +259269,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "taskRecordCrashHeldGuidance": [],
     "taskRecordCrashHeldNote": [],
     "taskRecordCrewRefusedNote": ["provider"],
+    "taskRecordHoldEnded": ["tasks"],
     "taskRecordLeftBacklogHeldFirstmate": [],
     "taskRecordLeftBacklogHeldYou": [],
     "taskRecordRenewedBoth": [],
@@ -259171,6 +259277,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "taskRecordRenewedPersonal": [],
     "taskRecordRenewedTools": [],
     "taskRecordRenewedUpdate": [],
+    "taskRecordStartAgainRoom": [],
     "taskStartWaitsTag": ["task"],
     "taskStartWithFirstmate": ["task"],
     "taskStatusComputerCatchingUp": ["computer", "time"],
@@ -277570,7 +277677,13 @@ ${FRAME_KEYBOARD_SCRIPT}
     since: number()
   });
   const startNoticeSchema = object({
-    reason: string()
+    reason: string(),
+    /**
+     * The start failed for want of room where the task runs, so the app starts
+     * it again by itself once a subscription there has room
+     * (docs/task-graph.md, "A start that found no room").
+     */
+    retries: literal(true).optional()
   });
   const taskMoveAllowanceSchema = discriminatedUnion("ok", [
     object({ ok: literal(true) }),

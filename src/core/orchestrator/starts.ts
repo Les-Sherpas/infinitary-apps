@@ -58,6 +58,7 @@ import { heldForPremium, PremiumUnasked, stopUnaskedPremium } from "./premiumHol
 import { heldForGo, keepAskedGo } from "./readyGo";
 import { ReasoningHolds } from "./reasoningHolds";
 import { RequestedStarts } from "./requestedStarts";
+import { RoomRetries } from "./roomRetries";
 import { heldForSourceHome, SourceNotHome, stopForSourceHome } from "./sourceHomeHold";
 import { noModelHere, noModelThere, SpentStarts } from "./spentStarts";
 import { StartFailure, StartSettle, startFailureReason } from "./startSettle";
@@ -241,6 +242,7 @@ export class CrewStarts {
   private readonly settle: StartSettle;
   readonly reasoning: ReasoningHolds;
   readonly spent: SpentStarts;
+  private readonly rooms: RoomRetries;
   private readonly startsBehind: StartsBehind;
   private readonly requested: RequestedStarts;
 
@@ -248,6 +250,7 @@ export class CrewStarts {
     this.settle = new StartSettle(core, this.lostAt);
     this.reasoning = new ReasoningHolds(core);
     this.spent = new SpentStarts(core);
+    this.rooms = new RoomRetries(core);
     this.startsBehind = new StartsBehind(core, this.settle, this.spent, this);
     this.requested = new RequestedStarts(core, this.settle, this.captainStarts, this);
   }
@@ -1585,6 +1588,16 @@ export class CrewStarts {
       return true;
     }
     this.core.facts.broadcastCrewCounts();
+  }
+
+  /**
+   * An allowance reading for a computer: failed starts that found no room
+   * there are weighed first (`RoomRetries`), so a task queued to start again
+   * is no longer one a spent allowance's group tells the first mate to start.
+   */
+  async allowanceRead(deviceId: string): Promise<void> {
+    await this.rooms.read(deviceId);
+    await this.spent.allowanceRead(deviceId);
   }
 
   /** update_task start_now and the captain's Start (`requestedStarts.ts`). */

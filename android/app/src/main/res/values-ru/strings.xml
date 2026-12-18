@@ -8889,6 +8889,7 @@
     <string name="taskPostureReview">Ждёт ревью: %1$s</string>
     <string name="taskPostureReviewUnnamed">Ждёт обязательного ревью</string>
     <string name="taskPostureWaitingFor">Ждёт: %1$s</string>
+    <string name="taskQueueWaitCouldNotStartRetries">Не удалось запустить. %1$s Она запустится снова сама, когда у подписки там появится запас.</string>
     <string name="taskQueueWaitEvent">Ждёт события: %1$s</string>
     <string name="taskQueueWaitFilingUnread">Старпом ещё не посмотрел её</string>
     <string name="taskQueueWaitFilingYours">Ждёт, пока вы нажмёте «Запустить»</string>
@@ -8899,6 +8900,7 @@
     <string name="taskRecordCrashHeldGuidance">Возможно, приложение остановилось именно из-за её хода, поэтому оно перестало его выполнять и сохранило сообщение этого хода. Ваш старпом решает, направить её, перезапустить в новом разговоре или перенести на другую модель.</string>
     <string name="taskRecordCrashHeldNote">Задержана, а не продолжена, потому что приложение дважды неожиданно остановилось во время её хода.</string>
     <string name="taskRecordCrewRefusedNote">Ваш старпом прочитал отчёт этой задачи как отказ %1$s её аккаунту. Пока вы его не возобновите, этот аккаунт не берёт новую работу команды, а уже идущая работа команды ждёт.</string>
+    <string name="taskRecordHoldEnded">Ваша задержка закончилась, когда закрылась %1$s. Старпом спросит, запускать ли её.</string>
     <string name="taskRecordLeftBacklogHeldFirstmate">Ваш старпом снова запустил эту задачу из бэклога. Приложение дважды неожиданно остановилось во время её хода, поэтому ход задержан, пока ваш старпом не направит её, не перезапустит или не перенесёт.</string>
     <string name="taskRecordLeftBacklogHeldYou">Вы снова запустили эту задачу из бэклога. Приложение дважды неожиданно остановилось во время её хода, поэтому ход задержан, пока ваш старпом не направит её, не перезапустит или не перенесёт.</string>
     <string name="taskRecordRenewedBoth">Она перешла в новый разговор, потому что изменились инструкции и инструменты, с которыми начался прежний. Прежний разговор сохранён.</string>
@@ -8906,6 +8908,7 @@
     <string name="taskRecordRenewedPersonal">Она перешла в новый разговор, потому что изменились глобальные инструкции и навыки, с которыми начался прежний. Прежний разговор сохранён.</string>
     <string name="taskRecordRenewedTools">Она перешла в новый разговор, потому что изменились инструменты, с которыми начался прежний. Прежний разговор сохранён.</string>
     <string name="taskRecordRenewedUpdate">Она перешла в новый разговор, потому что приложение обновилось. Прежний разговор сохранён.</string>
+    <string name="taskRecordStartAgainRoom">Запускается снова сама: у подписки там, где она работает, теперь есть запас</string>
     <string name="taskStartWaitsTag">Пока нельзя запустить задачу %1$s: она запустится, как только один из тегов её проекта будет содержать всю слитую работу, которую она ждёт.</string>
     <string name="taskStartWithFirstmate">Задача %1$s уже у вашего старпома: он делает работу своими инструментами, поэтому член экипажа её не запускает.</string>
     <string name="taskStatusComputerCatchingUp">Загрузка пропущенного с %2$s: %1$s</string>

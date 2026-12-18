@@ -10,6 +10,7 @@ import { ForgeAuthRequiredError } from "../workspace/forgeAuth";
 import type { CrewCore } from "./crewCore";
 import { lostStepWords, type StartStep } from "./lostStarts";
 import { namedModelOf, namedModelWords } from "./namedModel";
+import { startRoomOf } from "./spentStarts";
 import type { StartFacts } from "./startWakes";
 import { placedCutOffStartRefusal } from "./taskPlacement";
 import type { TypedWake } from "./wakes";
@@ -108,10 +109,12 @@ export class StartSettle {
       this.holdForSignIn(taskId, machine, caught.host, caught.place);
       return;
     }
+    const room = startRoomOf(caught);
     this.core.options.tasks.starts.returnStart(taskId, {
       kind: "failed",
       reason: startFailureReason(caught),
       ...(swept ? { feed: true as const } : {}),
+      ...(room ? { room } : {}),
     });
     this.core.cards.scheduleBroadcast();
     this.core.facts.broadcastCrewCounts();

@@ -3,7 +3,7 @@ source:
   start:
     "806201a37b5f0720"
   "#where-a-task-stands":
-    "efaed21c967abc09"
+    "defd451ae580806b"
   "#the-mark-beside-each-task":
     "ebf508fa38b04a21"
   "#the-task-board":
@@ -57,6 +57,9 @@ Aufgaben, rechts im Fenster, listet deine Aufgaben danach auf, wo sie stehen:
 
 Eine Zeile kann nach ihrem Titel ein Wort ergänzen, etwa „blockiert“, „zurückgehalten“, „Überprüfungen“ oder „nicht gestartet“.
 Bei einer Aufgabe, die nicht starten konnte, steht **Erneut versuchen** zur Wahl.
+Ihre Zeile sagt, warum.
+Hatte der Computer, auf dem sie läuft, kein Abo mit Platz, startet sie von selbst neu, sobald eines dort Platz hat.
+Eine Aufgabe, die du hinter einer anderen hast warten lassen, kommt zu deinem ersten Offizier zurück, der dich dazu fragt, sobald die andere geschlossen ist.
 
 Klick auf eine Zeile, um die Aufgabe zu öffnen.
 Wenn eine Karte der Aufgabe auf dich wartet, kommt diese Karte zuerst nach vorn.

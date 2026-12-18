@@ -295,6 +295,12 @@ export type StartAttempt = z.infer<typeof startAttemptSchema>;
  */
 export const startNoticeSchema = z.object({
   reason: z.string(),
+  /**
+   * The start failed for want of room where the task runs, so the app starts
+   * it again by itself once a subscription there has room
+   * (docs/task-graph.md, "A start that found no room").
+   */
+  retries: z.literal(true).optional(),
 });
 export type StartNotice = z.infer<typeof startNoticeSchema>;
 

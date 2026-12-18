@@ -70,6 +70,17 @@ export type StartFacts =
       asked?: true;
     }
   | {
+      /**
+       * The captain's stop on a task held behind other work ended once that
+       * work closed (`HoldsBehind`, docs/task-graph.md, "A hold behind
+       * another task"): the first mate asks the captain about it.
+       */
+      kind: "captain-hold-ended";
+      task: WakeKeyedTask;
+      /** The tasks it waited on, each now closed, with how it closed. */
+      behind: Array<WakeKeyedTask & { closed: string }>;
+    }
+  | {
       /** A queued task's start failed; `by` is the captain when he pressed Start. */
       kind: "queued-start-failed";
       task: WakeTask;
@@ -514,6 +525,9 @@ export const START_WORDS: KindWords<StartFacts> = {
     facts.asked && facts.model
       ? `[fm-op] task ${facts.task.id} "${facts.task.title}", which you started, is running now, ${namedModelWords(facts.model)}.`
       : `[fm-op] queued task ${facts.task.id} "${facts.task.title}" started - its wait ended. A crewmate is working on it now${facts.model ? `, ${namedModelWords(facts.model)}` : ""}.`,
+  "captain-hold-ended": (facts) =>
+    // i18n-exempt: a wake served to the first mate's model
+    `[fm-op] task ${facts.task.key} "${facts.task.title}" waited on the captain's word behind ${facts.behind.map((task) => `${task.key} "${task.title}" (${task.closed})`).join(", ")}, which ${facts.behind.length === 1 ? "has" : "have all"} closed, so the app ended that hold. Ask the captain on a card naming ${facts.task.key} in task_id whether to start it now, unless their words already said to start it once that work closed: then ${seatTool("update_task")} start_now. If they say to keep it waiting, record that with ${seatTool("update_task")} captain_stop true.`,
   "queued-start-failed": (facts) =>
     // i18n-exempt: a wake served to the first mate's model
     facts.by === "captain"

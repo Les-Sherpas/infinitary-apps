@@ -144,7 +144,10 @@ object PhoneRecord {
      * Why a start could not begin, which the bar says above its buttons, as the Mac's says it between Drop task and Try
      * again; null when no start failed.
      */
-    fun startNotice(task: PhoneTask): String? = task.startNotice?.let { PhoneMessages.phoneRecordStartFailed(reason = it.reason) }
+    fun startNotice(task: PhoneTask): String? = task.startNotice?.let {
+        if (it.retries == true) PhoneMessages.taskQueueWaitCouldNotStartRetries(reason = it.reason)
+        else PhoneMessages.phoneRecordStartFailed(reason = it.reason)
+    }
 
     /** `plain` for a start in flight, `quiet` for every other reason. */
     fun reasonTone(reason: String): String = if (reason == checkingWords || reason == slowStartWords) "plain" else "quiet"
@@ -154,7 +157,7 @@ object PhoneRecord {
         val waits = task.waits
         if (waits.isNullOrEmpty() || reading.mark == "done" || reading.mark == "dropped") return reading
         val owned = attentionWaits(task).map { it.id }.toSet()
-        val remaining = waits.filter { !checksWait(it) && it.id !in owned }
+        val remaining = waits.filter { !checksWait(it) && it.id !in owned && !noticeOwns(it, task) }
         val reason = remaining.joinToString("; ") { wait ->
             val named = if (wait.kind == "decision" && reading.mark == "waiting" && reading.reason.isNotEmpty()) wait.copy(label = reading.reason) else wait
             waitText(named, now, zone)
@@ -172,9 +175,15 @@ object PhoneRecord {
 
     internal fun checksWait(wait: PhoneTask.Wait): Boolean = wait.kind == "checks" || wait.kind == "run"
 
-    /** The waits the attention sentence says: all but checks, and a decision whose card is up, once the box shows. */
+    /** `noticeOwns`: a failed start's Could not start notice owns its Waiting for Start wait, as on the Mac. */
+    internal fun noticeOwns(wait: PhoneTask.Wait, task: PhoneTask): Boolean = wait.kind == "backlog" && task.startNotice != null
+
+    /**
+     * The waits the attention sentence says: all but checks, a decision whose card is up, and a failed start's Waiting
+     * for Start, which its notice owns, once the box shows.
+     */
     fun attentionWaits(task: PhoneTask): List<PhoneTask.Wait> {
-        val waits = task.waits.orEmpty().filter { !checksWait(it) && (it.kind != "decision" || task.waitingCardId == null) }
+        val waits = task.waits.orEmpty().filter { !checksWait(it) && !noticeOwns(it, task) && (it.kind != "decision" || task.waitingCardId == null) }
         val box = task.hold != null || task.queueWait != null || task.blockedBy.isNotEmpty() || task.activity == "interrupted" ||
             waits.any { it.kind != "job" }
         return if (box) waits else emptyList()
@@ -304,7 +313,8 @@ object PhoneRecord {
             danger = true
         } else if (parent != null) {
             title = parent.first; guidance = parent.second
-        } else if (task.queueWait != null) {
+        } else if (task.queueWait != null && task.startNotice == null) {
+            // A failed start's wait line repeats the bar's Could not start notice, which says it once.
             title = task.queueWait.line
             guidance = task.hold?.text ?: ""
             urgent = task.flags?.blocked == true

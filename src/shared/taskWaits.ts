@@ -136,7 +136,19 @@ export function waitStopsOf(task: {
     : undefined;
 }
 
-/** The record's existing attention box owns everything except checks and a lone job check-back. */
+/**
+ * A failed start's Could not start notice says what the task waits for, and
+ * that it may start again by itself, so its Waiting for Start wait would
+ * contradict it; the board's tile hides it the same way (`showsKanbanWait`).
+ */
+function noticeOwns(wait: TaskWait, task: { startNotice?: unknown }): boolean {
+  return wait.kind === "backlog" && Boolean(task.startNotice);
+}
+
+/**
+ * The record's existing attention box owns everything except checks, a lone
+ * job check-back and a failed start's Waiting for Start, which its notice owns.
+ */
 export function recordAttentionWaits(task: {
   waits?: readonly TaskWait[];
   blockedBy?: readonly string[];
@@ -144,12 +156,14 @@ export function recordAttentionWaits(task: {
   queueWait?: unknown;
   activity?: string | null;
   waitingCardId?: string | null;
+  startNotice?: unknown;
 }): TaskWait[] {
   const waits =
     task.waits?.filter(
       (wait) =>
         wait.kind !== "checks" &&
         wait.kind !== "run" &&
+        !noticeOwns(wait, task) &&
         (wait.kind !== "decision" || !task.waitingCardId),
     ) ?? [];
   const box = Boolean(
@@ -174,7 +188,9 @@ export function taskWaitStatus(
 ): TaskStatusReading {
   if (!task.waits?.length || reading.mark === "done" || reading.mark === "dropped") return reading;
   const owned = new Set(recordAttentionWaits(task).map((wait) => wait.id));
-  const remaining = task.waits.filter((wait) => !checksWait(wait) && !owned.has(wait.id));
+  const remaining = task.waits.filter(
+    (wait) => !checksWait(wait) && !owned.has(wait.id) && !noticeOwns(wait, task),
+  );
   const reason = remaining
     .map((wait) =>
       taskWaitText(
