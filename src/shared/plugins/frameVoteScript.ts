@@ -24,6 +24,21 @@ export const VOTE_OPTIONS_MAX = 64;
 /** The longest question name, option value or option words a vote message carries. */
 export const VOTE_WORD_MAX = 200;
 
+/**
+ * The author form's answer to a host whose engine keeps stale accessibility names (`FrameVoteState`'s
+ * `rebuildAccessibility`): Android's WebView keeps a radio's name from its label as it first read it, so a count drawn
+ * into the label later never reaches TalkBack. Any change to aria-hidden makes Chromium build the element's subtree
+ * again, as the bridge's `rebuildAccessibility` does at the first drawing; "false" hides nothing and the attribute is back
+ * as it was. Only the author form carries it, so the link page's script and the share service's copy stay as they are.
+ */
+const AUTHOR_REBUILD = `
+    if (data.rebuildAccessibility === true)
+      Array.prototype.forEach.call(document.querySelectorAll('[data-inf-vote-row]'), function (row) {
+        var was = row.getAttribute('aria-hidden');
+        row.setAttribute('aria-hidden', 'false');
+        if (was === null) row.removeAttribute('aria-hidden'); else row.setAttribute('aria-hidden', was);
+      });`;
+
 function frameVoteScript(author: boolean): string {
   return `(function () {
   var VERSION = 1, QUESTIONS = ${VOTE_QUESTIONS_MAX}, OPTIONS = ${VOTE_OPTIONS_MAX}, WORD = ${VOTE_WORD_MAX}, AUTHOR = ${author};
@@ -216,7 +231,7 @@ function frameVoteScript(author: boolean): string {
     var data = event.data;
     if (event.source !== parent || !data || data.infVotes !== VERSION || data.type !== 'state') return;
     state = data;
-    draw();
+    draw();${author ? AUTHOR_REBUILD : ""}
   });
   var style = document.createElement('style');
   style.textContent = '[data-inf-vote-row]{position:relative;isolation:isolate}' +
@@ -268,7 +283,7 @@ export const FRAME_VOTE_AUTHOR_SCRIPT = frameVoteScript(true);
  * The author form's CSP hash, pinned as the bridge's is (`FRAME_BRIDGE_SHA256`): a frame built in the window names it
  * in its policy without hashing at run time. `frameVoteScript.test.ts` fails when an edit moves it; re-pin it then.
  */
-export const FRAME_VOTE_AUTHOR_SHA256 = "sha256-i4GLGTTPBRZdib4IVL3o0s9MQuoFoduv1owWakPM+8E=";
+export const FRAME_VOTE_AUTHOR_SHA256 = "sha256-/XOmkuzNg173R+sNH+pKLs0ris7qsUboCVy+1bK3BOg=";
 
 /** The words a vote message may carry: an option's label is the words of its row, cut where the script cuts them. */
 const voteWordSchema = z.string().max(VOTE_WORD_MAX);
@@ -334,4 +349,6 @@ export type FrameVoteState = {
   readOnly: boolean;
   closed: boolean;
   questions: Record<string, FrameVoteQuestionState>;
+  /** The host's engine keeps stale accessibility names, so the author form rebuilds each row it drew (`AUTHOR_REBUILD`). */
+  rebuildAccessibility?: true;
 };

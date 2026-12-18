@@ -106,7 +106,13 @@ let input: Input;
 let previewing = false;
 /** The shared card's counts from its link, which the author's vote drawing draws once the frame names its questions. */
 let voteInput: CardLinkInput | undefined;
-const sendVotes = () => { if (voteInput && input?.votes) frame?.contentWindow?.postMessage(authorVoteState(voteInput), "*"); };
+// A host that rebuilds its accessibility (Android) has the vote drawing rebuild each row it drew, whose radio's name the
+// count changed.
+const sendVotes = () => {
+  if (!voteInput || !input?.votes) return;
+  const state = authorVoteState(voteInput);
+  frame?.contentWindow?.postMessage(input.rebuildsAccessibility ? { ...state, rebuildAccessibility: true } : state, "*");
+};
 /**
  * Where a part's cover left it (`expanded`), handed back before the body first drew. Android draws the card's body
  * again after a turn or a theme change while the cover stays open, so Done can reach a body whose frame is not ready;

@@ -274259,6 +274259,13 @@ ${FRAME_KEYBOARD_SCRIPT}
   const VOTE_QUESTIONS_MAX = 200;
   const VOTE_OPTIONS_MAX = 64;
   const VOTE_WORD_MAX = 200;
+  const AUTHOR_REBUILD = `
+    if (data.rebuildAccessibility === true)
+      Array.prototype.forEach.call(document.querySelectorAll('[data-inf-vote-row]'), function (row) {
+        var was = row.getAttribute('aria-hidden');
+        row.setAttribute('aria-hidden', 'false');
+        if (was === null) row.removeAttribute('aria-hidden'); else row.setAttribute('aria-hidden', was);
+      });`;
   function frameVoteScript(author) {
     return `(function () {
   var VERSION = 1, QUESTIONS = ${VOTE_QUESTIONS_MAX}, OPTIONS = ${VOTE_OPTIONS_MAX}, WORD = ${VOTE_WORD_MAX}, AUTHOR = ${author};
@@ -274451,7 +274458,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     var data = event.data;
     if (event.source !== parent || !data || data.infVotes !== VERSION || data.type !== 'state') return;
     state = data;
-    draw();
+    draw();${author ? AUTHOR_REBUILD : ""}
   });
   var style = document.createElement('style');
   style.textContent = '[data-inf-vote-row]{position:relative;isolation:isolate}' +
@@ -274490,7 +274497,7 @@ ${FRAME_KEYBOARD_SCRIPT}
 })();`;
   }
   const FRAME_VOTE_AUTHOR_SCRIPT = frameVoteScript(true);
-  const FRAME_VOTE_AUTHOR_SHA256 = "sha256-i4GLGTTPBRZdib4IVL3o0s9MQuoFoduv1owWakPM+8E=";
+  const FRAME_VOTE_AUTHOR_SHA256 = "sha256-/XOmkuzNg173R+sNH+pKLs0ris7qsUboCVy+1bK3BOg=";
   const voteWordSchema = string().max(VOTE_WORD_MAX);
   const frameVoteMessageSchema = discriminatedUnion("type", [
     strictObject({
@@ -294098,7 +294105,9 @@ svg { ${pinned} }
   let previewing = false;
   let voteInput;
   const sendVotes = () => {
-    if (voteInput && input?.votes) frame?.contentWindow?.postMessage(authorVoteState(voteInput), "*");
+    if (!voteInput || !input?.votes) return;
+    const state = authorVoteState(voteInput);
+    frame?.contentWindow?.postMessage(input.rebuildsAccessibility ? { ...state, rebuildAccessibility: true } : state, "*");
   };
   let handedBack;
   let bodyDrawn = false;

@@ -401,6 +401,8 @@ Once a card was shared and the computer lists `card-link-input`, its bar counts 
 Names are what people typed, marked as not checked, and every word is drawn as plain text.
 Use in my reply puts the quote after the card's own unsent reply, or, on a past card, after what the message box holds (`MessageDraft.quote`).
 The shared card's body is mounted with `votes`, and `CardBody.votes` hands it the card's input each time the count's revision changes, so the body draws each option's count with nothing picked.
+The revision is the computer's clock in milliseconds, so the kit reads it as a `Long`.
+With each count the page asks the author's vote drawing to rebuild the rows it drew (`rebuildAccessibility` on its `state`), since the WebView keeps a radio's name from its label as first read and TalkBack would miss the count.
 The kit holds the words and rules (`PhoneCardLinks.kt`), and the session keeps the computer's links and counts by their pushes (`inf:card-links`, `inf:card-link-input`).
 The controls are buttons on the bar that Tab and the arrow keys reach and Enter or Space presses, as Report's flag is; no key opens them.
 
