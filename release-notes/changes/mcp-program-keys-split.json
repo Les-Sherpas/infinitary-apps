@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "mcp-program-keys-split",
+      "reason": "Internal: MCP program key custody and launch cleanup move to a separate module without changing behavior."
+    }
+  ]
+}
