@@ -1,0 +1,18 @@
+{
+  "entries": [
+    {
+      "id": "activity-ages-one-line",
+      "kind": "fix",
+      "area": "tasks",
+      "title": "A task's Activity times stay on one line in every language",
+      "body": "In a task's Activity, the time beside each line, such as maintenant in French or 23 Std. in German, now reads on one line, and the words beside the times line up. Before, a time longer than its English form broke over two or three lines.",
+      "picture": {
+        "dark": "activity-ages-one-line-dark.webp",
+        "light": "activity-ages-one-line-light.webp",
+        "alt": "A task's Activity tab in French, each time from 400 j to maintenant on one line, with every line's words starting at one edge."
+      },
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
