@@ -18,6 +18,7 @@ import {
   homeCopySchema,
   hoursWatchSchema,
   lineKeepSchema,
+  linePlaceSchema,
   moveCancelSchema,
   placementRequirementsSchema,
   placementWaitSchema,
@@ -270,6 +271,8 @@ export const workShapeSchema = z.object({
   move_cancel: moveCancelSchema.optional(),
   /** The commit this Mac last brought home of its branch on a computer that runs work, written only by the host (`homeCopySchema`). */
   home_copy: homeCopySchema.optional(),
+  /** Places of its heavy runs that left a line for its move, written only by the host (`linePlaceSchema`). */
+  line_places: z.array(linePlaceSchema).max(64).optional(),
   /** What it left on computers it moved off while they were out of reach, written only by the host (`awayCopySchema`). */
   away_copies: z.array(awayCopySchema).max(16).optional(),
   /**

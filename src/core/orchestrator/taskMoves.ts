@@ -23,6 +23,7 @@ import {
 } from "../paths";
 import { errorText } from "../personal/errorText";
 import { hoursMoveLine } from "../placed/hoursEnd";
+import { MovedPlaces } from "../placed/movedPlaces";
 import type { RoutePreview } from "../routing/router";
 import { LOCAL_MACHINE_ID } from "../session/session";
 import type { TaskRecord } from "../storage/taskRecords";
@@ -164,6 +165,8 @@ export class TaskMoves {
   private readonly moveFact = Symbol("computer move facts");
   readonly eligibility: ComputerMoveEligibility;
   private readonly reroutes: ModelReroutes;
+  /** Where heavy runs that left a line for a move go when it ends, and the crewmate's word of it. */
+  private readonly movedPlaces: MovedPlaces;
 
   constructor(
     private readonly options: CrewSupervisorOptions,
@@ -183,7 +186,16 @@ export class TaskMoves {
       switchingModel: (id) => this.moving.has(id) || this.switches.has(id),
     });
     const look = (id: string) => void this.runComputerMove(id).catch(warnMove);
-    this.confirmations = new SourceConfirmations(options, host, look, this.eligibility);
+    this.movedPlaces = new MovedPlaces({
+      tasks: options.tasks,
+      inbox: options.inbox,
+      computerName: (id) => this.computerName(id),
+      resend: (computer) => void options.moveChangedLine?.(computer),
+      goesOn: (id) => this.goesOn(id),
+    });
+    this.confirmations = new SourceConfirmations(options, host, look, this.eligibility, (id, end) =>
+      this.movedPlaces.moveEnded(id, end),
+    );
     this.reroutes = new ModelReroutes(options, {
       machineOf: (id) => host.machineOf(id),
       queuedShape: (record) => host.queuedShape(record),
@@ -1574,19 +1586,27 @@ export class TaskMoves {
    * both out.
    */
   private goOnAfterMove(taskId: string): void {
+    // Its one word that the move ended rides this turn, its runs' places sent ahead.
+    const move = this.options.tasks.get(taskId)?.shape?.computer_move;
+    if (move) this.movedPlaces.moveEnded(taskId, { outcome: "moved", at: move.at });
     const runtime = this.host.runtime(taskId);
-    const record = this.options.tasks.get(taskId);
-    if (
-      !runtime ||
-      record?.backlogSince != null ||
-      runtime.turn.stage === "stopped" ||
-      this.host.laneHeld(taskId) ||
-      this.options.inbox.stuck(taskId) !== undefined
-    ) {
+    if (!runtime || !this.goesOn(taskId)) {
       this.host.deliverLane(taskId);
       return;
     }
     this.host.carryOn(runtime);
+  }
+
+  /** Whether the task's crewmate takes a turn on its own once its move ends (`goOnAfterMove`). */
+  private goesOn(taskId: string): boolean {
+    const runtime = this.host.runtime(taskId);
+    return (
+      runtime !== undefined &&
+      this.options.tasks.get(taskId)?.backlogSince == null &&
+      runtime.turn.stage !== "stopped" &&
+      !this.host.laneHeld(taskId) &&
+      this.options.inbox.stuck(taskId) === undefined
+    );
   }
 
   /**
@@ -1710,6 +1730,7 @@ export class TaskMoves {
     });
     this.host.broadcastCrewCounts();
     await this.undoMovedDestination(taskId);
+    this.movedPlaces.moveEnded(taskId, { outcome: "stayed", at: move.at, to: move.to, reason });
     this.host.deliverLane(taskId);
   }
 

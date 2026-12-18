@@ -321,6 +321,58 @@ const CASES: WordsCases<CrewmateOtherWakeKind> = {
         "Your first mate moved to the computer your task already ran on and took over the work that computer ran for it. Your conversation reopened here as it was. Your working copy stays at the same path, and your evidence, your card bodies and your handed files were moved into the folders your instructions name now. Paths in your earlier messages that name your task's folders name the old ones, so use the ones your instructions name now. Your turn was under way when the work was handed over, and it stopped where nothing was lost: read your task's record, then carry on from where it stopped.",
     },
   ],
+  // INF-15034: every end of a task's move, naming what left the line for it and where the task runs now.
+  "computer-move-ended": [
+    {
+      name: "landed with one run that left the line",
+      wake: {
+        facts: {
+          kind: "computer-move-ended",
+          computer: "Mac mini",
+          runs: [{ processors: 4, memoryMib: 8192 }],
+          goesOn: true,
+        },
+      },
+      words:
+        "Your task moved to Mac mini and runs there now. A heavy run that waited in line when the move began kept its place: 4 processors and 8192 MiB. Run the same command again with the same processors and memory, and it rejoins Mac mini's line at its place, its wait counted from when it first joined; a run with other processors or memory joins at the back. Carry on with your task from where its record shows it stands.",
+    },
+    {
+      name: "landed with nothing in line, in the backlog",
+      wake: { facts: { kind: "computer-move-ended", computer: "Mac mini", runs: [] } },
+      words:
+        "Your task moved to Mac mini and runs there now. None of its heavy runs left the line for the move.",
+    },
+    {
+      name: "failed with two runs that left the line",
+      wake: {
+        facts: {
+          kind: "computer-move-ended",
+          computer: "MacBook Pro",
+          stayed: { to: "Mac mini", reason: "Mac mini could not open the working copy." },
+          runs: [
+            { processors: 1, memoryMib: 64 },
+            { processors: 2, memoryMib: 4096 },
+          ],
+          goesOn: true,
+        },
+      },
+      words:
+        "Your task's move to Mac mini did not finish: Mac mini could not open the working copy. It stays on MacBook Pro, with its work and conversation. 2 heavy runs that waited in line when the move began kept their places: 1 processor and 64 MiB; 2 processors and 4096 MiB. Run the same command again with the same processors and memory, and it rejoins MacBook Pro's line at its place, its wait counted from when it first joined; a run with other processors or memory joins at the back. Carry on with your task from where its record shows it stands.",
+    },
+    {
+      name: "called off while stopped",
+      wake: {
+        facts: {
+          kind: "computer-move-ended",
+          computer: "MacBook Pro",
+          stayed: { to: "Mac mini" },
+          runs: [],
+        },
+      },
+      words:
+        "Your task's move to Mac mini was called off. It stays on MacBook Pro, with its work and conversation. None of its heavy runs left the line for the move.",
+    },
+  ],
   "task-policies-changed": [
     {
       name: "with the guidance the new facts select",
