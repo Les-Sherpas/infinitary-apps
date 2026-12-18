@@ -1,0 +1,5 @@
+Each `ended` run in the `inf:computer:load` order's answer may carry `place`: the run left that line waiting because its task moves, and keeps its place until the move ends, with how much of its passing window it had used.
+The order gains an optional `places` list: the places of runs that left a line for their task's move, whose move ended with the task on that computer, each with its task, its declared processors and memory, its wait since its first join and its passing window used, as lengths on the home's clock.
+A computer with this change keeps each place for its task's next claim with the same processors and memory, which rejoins ahead of every run that joined after the first join, and answers `placed`, the ids of those places it holds or already gave to a claim, so the home stops sending them.
+A home with this change sends `places`, empty or not, only to a computer that lists it; a place for a computer without it is not sent, and that run joins at the back as before.
+An older home reads past `place` and sends no `places`, so a run that leaves for a move keeps no place, as before.
