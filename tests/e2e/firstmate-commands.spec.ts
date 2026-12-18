@@ -97,6 +97,19 @@ for (const { runtime, prefix, launch, requests } of RUNTIMES) {
     expect(wrong).toContain("--colour");
     expect(await shown(page)).toContain("Gauge repair filed");
 
+    // INF-15093 piece 2: a by-key read names the short title, or null for none.
+    const board = await page.evaluate(async () => (await window.infinitary.tasks.board()).tasks);
+    const gauge = board.find((task) => task.title === "Repair the gauge");
+    const unnamed = board.find((task) => !task.shortTitle);
+    expect(gauge?.shortTitle).toBe("Gauge repair");
+    expect(unnamed).toBeDefined();
+    const [named, none] = await runLines(page, "Which of these has a short title?", [
+      `infinitary-task-axi tasks --key ${gauge?.key}`,
+      `infinitary-task-axi tasks --key ${unnamed?.key}`,
+    ]);
+    expect(named).toMatch(/short_title"?: "?Gauge repair"?/);
+    expect(none).toMatch(/short_title"?: null/);
+
     const refusals = await runLines(page, "Try a few things the commands do not cover", [
       "ls -la ~",
       "infinitary-card-axi emit --title 'Leaked by a pipe' --body '<p>No.</p>' | tee card.txt",

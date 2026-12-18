@@ -185,6 +185,32 @@ describe("the tasks query by key (Task B)", () => {
     expect(query({}).rows[0]?.reports).toBeUndefined();
   });
 
+  // INF-15093 piece 2: labels showed cut titles for tasks with no short
+  // title, and no read let the first mate find which tasks those were.
+  it("names a task's short title, or null when it has none, and a list leaves it off", () => {
+    const { tasks, query } = setup();
+    const named = tasks.create({
+      id: "named",
+      title: "App change: send a draft pull request for review",
+      shortTitle: "Draft PR send",
+      prompt: "p",
+      repoId: null,
+    });
+    const older = tasks.create({
+      id: "older",
+      title: "Review: App change: send a draft pull request",
+      prompt: "p",
+      repoId: null,
+    });
+
+    expect(query({ key: named.key }).rows[0]?.short_title).toBe("Draft PR send");
+    expect(query({ key: older.key }).rows[0]).toHaveProperty("short_title", null);
+    expect(query({ text: "App change" }).rows.map((row) => "short_title" in row)).toEqual([
+      false,
+      false,
+    ]);
+  });
+
   it("carries none of it in a list: the index stays compact", () => {
     const { tasks, bodies, query } = setup();
     const record = tasks.create({
