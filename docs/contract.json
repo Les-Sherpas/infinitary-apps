@@ -158580,6 +158580,22 @@
                                               "instructions"
                                             ]
                                           }
+                                        },
+                                        "parts": {
+                                          "type": "object",
+                                          "properties": {
+                                            "update": {
+                                              "type": "boolean"
+                                            },
+                                            "tools": {
+                                              "type": "boolean",
+                                              "const": true
+                                            },
+                                            "words": {
+                                              "type": "boolean",
+                                              "const": true
+                                            }
+                                          }
                                         }
                                       },
                                       "required": [
@@ -186226,6 +186242,22 @@
                                 "instructions"
                               ]
                             }
+                          },
+                          "parts": {
+                            "type": "object",
+                            "properties": {
+                              "update": {
+                                "type": "boolean"
+                              },
+                              "tools": {
+                                "type": "boolean",
+                                "const": true
+                              },
+                              "words": {
+                                "type": "boolean",
+                                "const": true
+                              }
+                            }
                           }
                         },
                         "required": [
@@ -187057,6 +187089,22 @@
                           "prompt",
                           "instructions"
                         ]
+                      }
+                    },
+                    "parts": {
+                      "type": "object",
+                      "properties": {
+                        "update": {
+                          "type": "boolean"
+                        },
+                        "tools": {
+                          "type": "boolean",
+                          "const": true
+                        },
+                        "words": {
+                          "type": "boolean",
+                          "const": true
+                        }
                       }
                     }
                   },
@@ -188285,6 +188333,22 @@
                           "prompt",
                           "instructions"
                         ]
+                      }
+                    },
+                    "parts": {
+                      "type": "object",
+                      "properties": {
+                        "update": {
+                          "type": "boolean"
+                        },
+                        "tools": {
+                          "type": "boolean",
+                          "const": true
+                        },
+                        "words": {
+                          "type": "boolean",
+                          "const": true
+                        }
                       }
                     }
                   },

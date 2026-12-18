@@ -257,7 +257,11 @@ export function conversationRestartWake(input: {
     input.restart.changed === "moved" ||
     input.restart.changed === "computer"
       ? input.restart
-      : { from: input.restart.from, changed: [...input.restart.changed] };
+      : {
+          from: input.restart.from,
+          changed: [...input.restart.changed],
+          ...(input.restart.parts ? { parts: { ...input.restart.parts } } : {}),
+        };
   return {
     facts: {
       kind: "conversation-restart",

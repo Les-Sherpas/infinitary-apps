@@ -7335,6 +7335,10 @@
 "taskRecordCrewRefusedNote" = "Dein erster Offizier hat den Bericht dieser Aufgabe als Ablehnung ihres Kontos durch %1$@ gelesen. Dieses Konto übernimmt keine neue Crew-Arbeit, und Crew-Arbeit, die schon darauf läuft, wartet, bis du es fortsetzt.";
 "taskRecordLeftBacklogHeldFirstmate" = "Dein erster Offizier hat diese Aufgabe wieder aus dem Backlog gestartet. Die App wurde während ihres Zugs zweimal unerwartet beendet, deshalb bleibt der Zug angehalten, bis dein erster Offizier ihn lenkt, neu startet oder verschiebt.";
 "taskRecordLeftBacklogHeldYou" = "Du hast diese Aufgabe wieder aus dem Backlog gestartet. Die App wurde während ihres Zugs zweimal unerwartet beendet, deshalb bleibt der Zug angehalten, bis dein erster Offizier ihn lenkt, neu startet oder verschiebt.";
+"taskRecordRenewedBoth" = "Sie läuft in einem neuen Gespräch weiter, weil sich die Anweisungen und Werkzeuge geändert haben, mit denen das frühere begann. Das frühere bleibt erhalten.";
+"taskRecordRenewedInstructions" = "Sie läuft in einem neuen Gespräch weiter, weil sich die Anweisungen geändert haben, mit denen das frühere begann. Das frühere bleibt erhalten.";
+"taskRecordRenewedTools" = "Sie läuft in einem neuen Gespräch weiter, weil sich die Werkzeuge geändert haben, mit denen das frühere begann. Das frühere bleibt erhalten.";
+"taskRecordRenewedUpdate" = "Sie läuft in einem neuen Gespräch weiter, weil die App aktualisiert wurde. Das frühere bleibt erhalten.";
 "taskStartWaitsTag" = "%1$@ kann noch nicht starten: Sie startet, sobald eines der Tags ihres Projekts die gesamte zusammengeführte Arbeit enthält, auf die sie wartet.";
 "taskStartWithFirstmate" = "%1$@ liegt schon bei deinem ersten Offizier: Er erledigt sie mit seinen eigenen Werkzeugen, daher startet sie kein Crewmitglied.";
 "taskStatusComputerCatchingUp" = "Holt Verpasstes seit %2$@ nach: %1$@";

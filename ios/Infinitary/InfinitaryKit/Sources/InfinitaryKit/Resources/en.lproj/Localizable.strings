@@ -7335,6 +7335,10 @@
 "taskRecordCrewRefusedNote" = "Your first mate read this task's report as %1$@ refusing its account. That account takes no new crew work, and crew work already on it waits, until you resume it.";
 "taskRecordLeftBacklogHeldFirstmate" = "Your first mate started this task again from the backlog. The app stopped unexpectedly twice during its turn, so the turn stays held until your first mate steers it, restarts it or moves it.";
 "taskRecordLeftBacklogHeldYou" = "You started this task again from the backlog. The app stopped unexpectedly twice during its turn, so the turn stays held until your first mate steers it, restarts it or moves it.";
+"taskRecordRenewedBoth" = "It moved to a new conversation, because the instructions and tools its earlier one started with changed. The earlier one is kept.";
+"taskRecordRenewedInstructions" = "It moved to a new conversation, because the instructions its earlier one started with changed. The earlier one is kept.";
+"taskRecordRenewedTools" = "It moved to a new conversation, because the tools its earlier one started with changed. The earlier one is kept.";
+"taskRecordRenewedUpdate" = "It moved to a new conversation, because the app was updated. The earlier one is kept.";
 "taskStartWaitsTag" = "Cannot start %1$@ yet: it starts once one of its project's tags holds all the merged work it waits on.";
 "taskStartWithFirstmate" = "%1$@ is with your first mate already: it does the work with its own tools, so no crewmate starts it.";
 "taskStatusComputerCatchingUp" = "Catching up with %1$@ since %2$@";
