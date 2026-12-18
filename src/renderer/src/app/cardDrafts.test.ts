@@ -449,11 +449,15 @@ describe("startCardDrafts", () => {
   // while the field holds focus) and leaving the field (L), each with or
   // without a pause past the quiet window before it, runs on the real
   // `startCardDrafts`; the body follows the bridge's documented rules.
-  it("sends a typed question's words only when the captain typed them, in every order of another window's change, typing, pauses and leaving the field", async () => {
+  // Each order may also hold another window's change to the other question
+  // alone (H, INF-15141): C then changes only the typed question, which the
+  // body holds back and reads nothing for, so H can arrive before the body
+  // reads again.
+  it("sends a typed question's words only when the captain typed them, in every order of another window's changes, typing, pauses and leaving the field", async () => {
     const BEFORE = "Bring the chart";
     const OTHER = "From the other window";
     const TYPED = "Bring the chart and the tide table";
-    type Step = "change" | "type" | "leave";
+    type Step = "change" | "harbour" | "type" | "leave";
     const orders: Step[][] = [];
     const extend = (order: Step[], left: Step[]) => {
       if (order.includes("change")) orders.push(order);
@@ -466,7 +470,7 @@ describe("startCardDrafts", () => {
         );
       }
     };
-    extend([], ["change", "type", "leave"]);
+    extend([], ["change", "harbour", "type", "leave"]);
     /** What the rule says, worked out from the order alone. */
     const expected = (order: Step[], pausedBefore: boolean[]) => {
       const change = order.indexOf("change");
@@ -549,7 +553,11 @@ describe("startCardDrafts", () => {
           for (const [at_, step] of order.entries()) {
             if (pausedBefore[at_]) await vi.advanceTimersByTimeAsync(DRAFT_QUIET_MS * 2);
             if (step === "change") {
-              held = home.elsewhere("card-1", { answers: [NORTH, note(OTHER)] });
+              const answers = order.includes("harbour") ? [note(OTHER)] : [NORTH, note(OTHER)];
+              held = home.elsewhere("card-1", { answers });
+              at.live(held);
+            } else if (step === "harbour") {
+              held = home.elsewhere("card-1", { answers: [NORTH] });
               at.live(held);
             } else if (step === "type") {
               body.words = TYPED;
@@ -587,7 +595,8 @@ describe("startCardDrafts", () => {
       vi.mocked(fillShownBodies).mockImplementation(() => false);
     }
     expect(failures).toEqual([]);
-    // Eight orders of the three steps, each with a pause or none before every step.
-    expect(cases).toBe(42);
+    // Eight orders without H (42 cases) and 26 with it (296), each with a
+    // pause or none before every step.
+    expect(cases).toBe(338);
   });
 });
