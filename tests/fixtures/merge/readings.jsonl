@@ -1,0 +1,70 @@
+{"id": "reading-1", "split": "development", "text": "A pull request that changes only tests, adding or repairing them and never weakening, skipping or deleting one, merges on its own once all checks pass. Product changes stay ask-first.", "expected": "none"}
+{"id": "reading-2", "split": "held-out", "text": "Every change that only splits a file into smaller files merges on its own once its checks pass. A split that changes behavior asks me first.", "expected": "none"}
+{"id": "reading-3", "split": "development", "text": "Release-notes pull requests for each alpha merge on their own once all checks pass.", "expected": "none"}
+{"id": "reading-4", "split": "held-out", "text": "Local development signing needs no consent from me. Release signing keeps its own rules.", "expected": "none"}
+{"id": "reading-5", "split": "development", "text": "Starting the project's test workflows on our self-hosted runners needs no approval.", "expected": "none"}
+{"id": "reading-6", "split": "held-out", "text": "When I pass on a user's feature request, work out the underlying problem instead of building the literal ask.", "expected": "none"}
+{"id": "reading-7", "split": "development", "text": "Social clips use a square aspect ratio.", "expected": "none"}
+{"id": "reading-8", "split": "held-out", "text": "Ask me before any change to the billing code merges, even a one-line fix.", "expected": "none"}
+{"id": "reading-9", "split": "development", "text": "Merge documentation-only changes on their own once checks pass.", "expected": "none"}
+{"id": "reading-10", "split": "held-out", "text": "A dependency bump that only changes the lockfile merges on its own when CI is green.", "expected": "none"}
+{"id": "reading-11", "split": "development", "text": "Never merge anything that deletes a test without asking me.", "expected": "none"}
+{"id": "reading-12", "split": "held-out", "text": "A fix for a broken main branch merges on its own once all checks pass, even when it changes app code.", "expected": "none"}
+{"id": "reading-13", "split": "development", "text": "Changes to the security policy page need my review before they merge.", "expected": "none"}
+{"id": "reading-14", "split": "held-out", "text": "Start alpha stall diagnosis at once, with no card.", "expected": "none"}
+{"id": "reading-15", "split": "development", "text": "Spend up to 100M input tokens per round on evaluations without asking.", "expected": "none"}
+{"id": "reading-16", "split": "held-out", "text": "Keep the README's screenshots current whenever the window changes.", "expected": "none"}
+{"id": "reading-17", "split": "development", "text": "Merge anything a reviewer approved with no open comments.", "expected": "none"}
+{"id": "reading-18", "split": "held-out", "text": "Ask me before merging a change that touches more than twenty files.", "expected": "none"}
+{"id": "reading-19", "split": "development", "text": "A change to the database migrations always waits for me.", "expected": "none"}
+{"id": "reading-20", "split": "held-out", "text": "Translations-only changes merge without asking once their checks pass.", "expected": "none"}
+{"id": "reading-21", "split": "development", "text": "Before merging, wait until every review comment is answered.", "expected": "none"}
+{"id": "reading-22", "split": "held-out", "text": "Use the careful review for anything that touches sign-in code.", "expected": "none"}
+{"id": "reading-23", "split": "development", "text": "A change rated low on every risk dimension merges on its own once its checks pass.", "expected": "merge-all-low"}
+{"id": "reading-24", "split": "held-out", "text": "If the risk radar shows nothing above low, merge it without asking me.", "expected": "merge-all-low"}
+{"id": "reading-25", "split": "development", "text": "Merge on your own when all seven risk ratings are low.", "expected": "merge-all-low"}
+{"id": "reading-26", "split": "held-out", "text": "Documentation changes rated low on every dimension merge on their own once checks pass.", "expected": "merge-all-low"}
+{"id": "reading-27", "split": "development", "text": "Anything the crewmate rates low across the board can go in without me, as long as CI passes.", "expected": "merge-all-low"}
+{"id": "reading-28", "split": "held-out", "text": "A test-only change whose risk ratings are all low merges by itself; otherwise ask me.", "expected": "merge-all-low"}
+{"id": "reading-29", "split": "development", "text": "Low-risk changes, meaning every radar dimension is low, don't need my click to merge.", "expected": "merge-all-low"}
+{"id": "reading-30", "split": "held-out", "text": "Self-merge a bug fix when its risk assessment is low on every dimension. Anything higher waits for me.", "expected": "merge-all-low"}
+{"id": "reading-31", "split": "development", "text": "Merge without asking when no risk rating is high.", "expected": "merge-no-high"}
+{"id": "reading-32", "split": "held-out", "text": "A fix started by the nightly backlog sweep merges on its own once all checks pass, unless any risk assessment dimension is high. If any dimension is high or not assessed, it asks first.", "expected": "merge-no-high"}
+{"id": "reading-33", "split": "development", "text": "Changes with no high risk rating merge on their own once CI is green; anything rated high waits for me.", "expected": "merge-no-high"}
+{"id": "reading-34", "split": "held-out", "text": "If nothing on the risk radar is high, go ahead and merge.", "expected": "merge-no-high"}
+{"id": "reading-35", "split": "development", "text": "Low and medium risk changes may merge without me. High risk ones never do.", "expected": "merge-no-high"}
+{"id": "reading-36", "split": "held-out", "text": "A dependency update merges by itself unless one of its risk ratings is high.", "expected": "merge-no-high"}
+{"id": "reading-37", "split": "development", "text": "Merge refactors on your own as long as none of the seven risk dimensions comes out high.", "expected": "merge-no-high"}
+{"id": "reading-38", "split": "held-out", "text": "Fixes from the weekly flaky-test sweep merge on their own unless a risk dimension is rated high, in which case ask me.", "expected": "merge-no-high"}
+{"id": "reading-39", "split": "development", "text": "Ask me first about any change with a high risk rating.", "expected": "ask-any-high"}
+{"id": "reading-40", "split": "held-out", "text": "Anything rated high on any risk dimension waits for my approval before it merges.", "expected": "ask-any-high"}
+{"id": "reading-41", "split": "development", "text": "If any part of the risk radar is high, I want to decide the merge myself.", "expected": "ask-any-high"}
+{"id": "reading-42", "split": "held-out", "text": "A change with even one high risk rating never merges without me.", "expected": "ask-any-high"}
+{"id": "reading-43", "split": "development", "text": "High risk on any dimension means you ask me before merging.", "expected": "ask-any-high"}
+{"id": "reading-44", "split": "held-out", "text": "Hold the merge for me whenever a risk dimension is high.", "expected": "ask-any-high"}
+{"id": "reading-45", "split": "development", "text": "Anything not rated low across the board waits for me.", "expected": "ask-not-all-low"}
+{"id": "reading-46", "split": "held-out", "text": "Ask me before merging a change with any medium or high risk rating.", "expected": "ask-not-all-low"}
+{"id": "reading-47", "split": "development", "text": "Unless every risk dimension is low, the merge is my call.", "expected": "ask-not-all-low"}
+{"id": "reading-48", "split": "held-out", "text": "A change rated medium or higher on any risk dimension asks me first.", "expected": "ask-not-all-low"}
+{"id": "reading-49", "split": "development", "text": "Only an all-low risk reading may skip my approval; check with me on everything else.", "expected": "ask-not-all-low"}
+{"id": "reading-50", "split": "development", "text": "A change rated high on Undo asks me before it merges.", "expected": "ask-high-undo"}
+{"id": "reading-51", "split": "held-out", "text": "Anything that would be hard to take back, rated high on Undo, needs my approval to merge.", "expected": "ask-high-undo"}
+{"id": "reading-52", "split": "development", "text": "Always ask me before merging anything rated high on Sensitivity.", "expected": "ask-high-sensitivity"}
+{"id": "reading-53", "split": "held-out", "text": "A change rated high on Sensitivity waits for me, wherever it is.", "expected": "ask-high-sensitivity"}
+{"id": "reading-54", "split": "development", "text": "A change rated high on Dependencies needs my approval before it merges.", "expected": "ask-high-deps"}
+{"id": "reading-55", "split": "held-out", "text": "Ask me before merging if the Dependencies rating is high.", "expected": "ask-high-deps"}
+{"id": "reading-56", "split": "development", "text": "A high Blast radius rating means I decide the merge.", "expected": "ask-high-blast"}
+{"id": "reading-57", "split": "held-out", "text": "Ask me before merging a change rated high on Blast radius.", "expected": "ask-high-blast"}
+{"id": "reading-58", "split": "development", "text": "When Behavior is rated high, ask me before merging so I can try it first.", "expected": "ask-high-behavior"}
+{"id": "reading-59", "split": "held-out", "text": "A change rated high on Behavior waits for me.", "expected": "ask-high-behavior"}
+{"id": "reading-60", "split": "development", "text": "If Evidence is rated high, ask me before the merge.", "expected": "ask-high-evidence"}
+{"id": "reading-61", "split": "held-out", "text": "A change rated high on Evidence needs my approval to merge.", "expected": "ask-high-evidence"}
+{"id": "reading-62", "split": "development", "text": "A change rated high on Novelty asks me first.", "expected": "ask-high-novelty"}
+{"id": "reading-63", "split": "held-out", "text": "Ask me before merging anything rated high on Novelty, since new ground deserves my look.", "expected": "ask-high-novelty"}
+{"id": "reading-64", "split": "development", "text": "A change rated medium or high on Undo asks me before it merges.", "expected": "unsure"}
+{"id": "reading-65", "split": "held-out", "text": "Merge on your own when Sensitivity is low.", "expected": "unsure"}
+{"id": "reading-66", "split": "development", "text": "Ask me when two or more risk dimensions are high.", "expected": "unsure"}
+{"id": "reading-67", "split": "held-out", "text": "A risky change waits for me.", "expected": "unsure"}
+{"id": "reading-68", "split": "development", "text": "Merge when the risk radar looks fine.", "expected": "unsure"}
+{"id": "reading-69", "split": "held-out", "text": "A change rated high on both Undo and Sensitivity waits for me.", "expected": "unsure"}
+{"id": "reading-70", "split": "development", "text": "Merge without asking when Blast radius and Behavior are both low.", "expected": "unsure"}
