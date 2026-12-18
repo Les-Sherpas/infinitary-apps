@@ -1538,6 +1538,8 @@
 "crewmateMoveReviewReadsValidation" = "its independent review reads its live validation";
 "crewmateMoveSourceConfirms" = "%1$@ confirms the move";
 "crewmateMoveSourceSilent" = "%1$@ is connected but does not answer, so the move cannot go on there";
+"crewmateMoveSpentThere" = "The allowance for %2$@ on %1$@ is used up; it resets at %3$@.";
+"crewmateMoveSpentThereUnread" = "The allowance for %2$@ on %1$@ is used up, and no reading says when it resets.";
 "crewmateNoOutput" = "no output";
 "crewmateNoResult" = "no result";
 "crewmateOpen" = "open";

@@ -60038,6 +60038,77 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${computer} is connected but does not answer, so the move cannot go on there`;
   }
+  function crewmateMoveSpentThere(input2) {
+    const computer = input2.computer;
+    const model = input2.model;
+    const time2 = input2.time;
+    switch (currentLanguage()) {
+      case "ar":
+        return `نفدت الحصة المخصّصة لـ ${model} على ${computer}؛ يُعاد تعيينها في ${time2}.`;
+      case "de":
+        return `Das Kontingent für ${model} auf ${computer} ist aufgebraucht; es wird um ${time2} zurückgesetzt.`;
+      case "es":
+        return `La asignación para ${model} en ${computer} está agotada; se restablece a las ${time2}.`;
+      case "fr":
+        return `L’allocation pour ${model} sur ${computer} est épuisée ; elle se réinitialise à ${time2}.`;
+      case "ja":
+        return `${computer} の ${model} の利用枠を使い切りました。${time2} にリセットされます。`;
+      case "ko":
+        return `${computer}의 ${model} 사용 한도를 다 썼어요. ${time2}에 재설정돼요.`;
+      case "pl":
+        return `Limit dla modelu ${model} na komputerze ${computer} jest wyczerpany; odnowi się o ${time2}.`;
+      case "pt-BR":
+        return `A franquia de ${model} em ${computer} acabou; ela renova às ${time2}.`;
+      case "ru":
+        return `Лимит для ${model} на компьютере ${computer} исчерпан; он сбросится в ${time2}.`;
+      case "vi":
+        return `Hạn mức cho ${model} trên ${computer} đã dùng hết; hạn mức đặt lại lúc ${time2}.`;
+      case "zh-Hans":
+        return `${computer} 上 ${model} 的额度已用完；额度将在 ${time2} 重置。`;
+      case "zh-Hant":
+        return `${computer} 上 ${model} 的額度已用完；額度將在 ${time2} 重設。`;
+      case "en-XA":
+        return `[Ţĥé áļļöŵáñçé ƒöŕ ${model} öñ ${computer} îš ûšéð ûþ; îţ ŕéšéţš áţ ${time2}. ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The allowance for ‬${model}‮ on ‬${computer}‮ is used up; it resets at ‬${time2}‮.‬`;
+    }
+    return `The allowance for ${model} on ${computer} is used up; it resets at ${time2}.`;
+  }
+  function crewmateMoveSpentThereUnread(input2) {
+    const computer = input2.computer;
+    const model = input2.model;
+    switch (currentLanguage()) {
+      case "ar":
+        return `نفدت الحصة المخصّصة لـ ${model} على ${computer}، ولا توجد قراءة تحدد موعد إعادة تعيينها.`;
+      case "de":
+        return `Das Kontingent für ${model} auf ${computer} ist aufgebraucht, und keine Messung sagt, wann es zurückgesetzt wird.`;
+      case "es":
+        return `La asignación para ${model} en ${computer} está agotada, y ninguna lectura indica cuándo se restablece.`;
+      case "fr":
+        return `L’allocation pour ${model} sur ${computer} est épuisée, et aucune mesure n’indique quand elle se réinitialise.`;
+      case "ja":
+        return `${computer} の ${model} の利用枠を使い切りました。リセットの時刻はわかりません。`;
+      case "ko":
+        return `${computer}의 ${model} 사용 한도를 다 썼고, 언제 재설정되는지도 알 수 없어요.`;
+      case "pl":
+        return `Limit dla modelu ${model} na komputerze ${computer} jest wyczerpany, a żaden odczyt nie mówi, kiedy się odnowi.`;
+      case "pt-BR":
+        return `A franquia de ${model} em ${computer} acabou, e nenhuma leitura diz quando ela renova.`;
+      case "ru":
+        return `Лимит для ${model} на компьютере ${computer} исчерпан, и нет данных о том, когда он сбросится.`;
+      case "vi":
+        return `Hạn mức cho ${model} trên ${computer} đã dùng hết, và chưa có lần đọc hạn mức nào cho biết khi nào đặt lại.`;
+      case "zh-Hans":
+        return `${computer} 上 ${model} 的额度已用完，也没有读数说明额度何时重置。`;
+      case "zh-Hant":
+        return `${computer} 上 ${model} 的額度已用完，也沒有讀數說明額度何時重設。`;
+      case "en-XA":
+        return `[Ţĥé áļļöŵáñçé ƒöŕ ${model} öñ ${computer} îš ûšéð ûþ, áñð ñö ŕéáðîñĝ šáýš ŵĥéñ îţ ŕéšéţš. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The allowance for ‬${model}‮ on ‬${computer}‮ is used up, and no reading says when it resets.‬`;
+    }
+    return `The allowance for ${model} on ${computer} is used up, and no reading says when it resets.`;
+  }
   function crewmateNoOutput() {
     switch (currentLanguage()) {
       case "ar":
@@ -252690,6 +252761,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     crewmateMoveReviewReadsValidation,
     crewmateMoveSourceConfirms,
     crewmateMoveSourceSilent,
+    crewmateMoveSpentThere,
+    crewmateMoveSpentThereUnread,
     crewmateNoOutput,
     crewmateNoResult,
     crewmateOpen,
@@ -259481,6 +259554,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "crewmateMoveReviewReadsValidation": [],
     "crewmateMoveSourceConfirms": ["computer"],
     "crewmateMoveSourceSilent": ["computer"],
+    "crewmateMoveSpentThere": ["computer", "model", "time"],
+    "crewmateMoveSpentThereUnread": ["computer", "model"],
     "crewmateNoOutput": [],
     "crewmateNoResult": [],
     "crewmateOpen": [],

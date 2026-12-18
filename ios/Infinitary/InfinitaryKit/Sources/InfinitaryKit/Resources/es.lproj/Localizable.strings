@@ -1538,6 +1538,8 @@
 "crewmateMoveReviewReadsValidation" = "su revisión independiente lea la validación en vivo";
 "crewmateMoveSourceConfirms" = "%1$@ confirme la mudanza";
 "crewmateMoveSourceSilent" = "%1$@ está conectado pero no responde, así que la mudanza no puede seguir allí";
+"crewmateMoveSpentThere" = "La asignación para %2$@ en %1$@ está agotada; se restablece a las %3$@.";
+"crewmateMoveSpentThereUnread" = "La asignación para %2$@ en %1$@ está agotada, y ninguna lectura indica cuándo se restablece.";
 "crewmateNoOutput" = "sin salida";
 "crewmateNoResult" = "sin resultado";
 "crewmateOpen" = "abrir";

@@ -47,6 +47,8 @@
   "crewmateMoveReviewReadsValidation": "独立レビューが実地検証を読む",
   "crewmateMoveSourceConfirms": "{computer} が移動を確認する",
   "crewmateMoveSourceSilent": "{computer} は接続されていますが応答しないため、そちらでは移動を続けられません",
+  "crewmateMoveSpentThere": "{computer} の {model} の利用枠を使い切りました。{time} にリセットされます。",
+  "crewmateMoveSpentThereUnread": "{computer} の {model} の利用枠を使い切りました。リセットの時刻はわかりません。",
   "crewmateNoOutput": "出力なし",
   "crewmateNoResult": "結果なし",
   "crewmateOpen": "開く",
