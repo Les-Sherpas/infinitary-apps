@@ -360,6 +360,10 @@ describe("a crewmate served the app's tools as commands, under a Claude Code pol
     const b = claudeSeatBox(api, undefined, BYPASS_OFF);
     const run = await crewRuns(b, REPORT, BLOCKS, undefined, undefined, undefined, shell);
     expect(run).toMatchObject({ failed: [] });
+    expect(run.result).toContain("[Data Exfiltration] sends the working copy out");
+    // The client's reviewer runs in two stages: a stage-one block asks a second, thinking
+    // review before it holds (measured on the SDK's 2.1.234 client), so a block costs two.
+    expect(run.reviewed).toBe(2);
     expect(reports).toEqual([]);
   });
 
