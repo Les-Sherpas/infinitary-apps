@@ -1,0 +1,16 @@
+{
+  "entries": [
+    {
+      "id": "reader-follows-own-next-page",
+      "kind": "fix",
+      "area": "crewmates",
+      "title": "A crewmate that reads strangers' words can page through a long list on GitHub",
+      "body": "A crewmate that reads strangers' words, such as one triaging your project's issues on GitHub, can now follow a long list of issues, pull requests or comments to its last page. Before, it was refused every page after the first and had to work out each later page's address itself, so it could stop short of the end.",
+      "noPicture": "The change is in which pages a crewmate can read; no view changes.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

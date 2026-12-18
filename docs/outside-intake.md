@@ -133,7 +133,7 @@ Not now, an unanswered offer, or rewording a waiting reply after `skip`, `welcom
 The first step of each round is an ordinary read-only crewmate with a shell titled "Outside intake list" (`internal_step` true, "The rule").
 It decides which items the round owes a look from GitHub's metadata alone, numbers, times, logins, author associations, labels and comment counts, and never reads an item's words.
 It reads GitHub only through `infinitary-forge-axi read` in its shell, each read naming its `fields` and saved straight to a file in its temporary folder (`> FILE`), and never prints a saved file; `scripts/intake/owed-items.mjs` reads the files and prints only item numbers and counts.
-It saves these, each read writing its page's path on this project's own `/repos` path, never the next-page path GitHub gives, which names the repository by its number:
+It saves these, each read writing its page's path itself on this project's own `/repos` path, by its page number:
 
 | File | Read | Fields |
 | --- | --- | --- |
