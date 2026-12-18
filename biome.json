@@ -855,7 +855,6 @@
         "!tests/scale-check.test.ts",
         "!tests/browser-fresh-home.test.ts",
         "!tests/bundled-packages.test.ts",
-        "!tests/compile-cache.test.ts",
         "!tests/frame-lib.test.ts",
         "!tests/dev-starter.test.ts",
         "!tests/antigravity-crew-eval.test.ts",

@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "no-compile-cache",
+      "reason": "The app no longer keeps Node's compiled-code cache, which made starts about 40 to 80 ms slower rather than faster, and a start removes the roughly 10 MB folder an earlier build left; nobody would notice either difference."
+    }
+  ]
+}

@@ -25,10 +25,10 @@ import { startAttemptsPath } from "./startAttempts";
 
 /**
  * Finishes a reset asked before the app quit (docs/reset.md, "At the next
- * start"), before anything of this start reads or writes the data folder -
- * the compile cache included. An isolated or chosen folder is wiped alone;
- * the person's own folder of a flavor also takes its older copies beside it
- * and what the mark lists outside it.
+ * start"), before anything of this start reads or writes the data folder.
+ * An isolated or chosen folder is wiped alone; the person's own folder of a
+ * flavor also takes its older copies beside it and what the mark lists
+ * outside it.
  */
 export async function finishResetAtStart(input: {
   choice: UserDataChoice;
