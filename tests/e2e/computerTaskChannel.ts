@@ -5,6 +5,7 @@ import type { ComputerBrowserParts } from "../../src/core/helper/conversations";
 import { forkChildProcess } from "../../src/core/sql/forkChildProcess";
 import {
   linuxFiguresFromMeminfo,
+  memoryPressureStandIn,
   readMacMemoryFacts,
   withMacMemoryFacts,
 } from "../../src/main/host/resourceMemory";
@@ -36,7 +37,10 @@ export async function computerTaskChannel(): Promise<
  * Node's total and free figures, as a work computer reads its system's. A
  * computer `startHelper` starts with no reading keeps every heavy run in its
  * line waiting, as one whose reading failed (`ResourceSampler`). Node reads no
- * purgeable memory, so a Mac reading counts none of it as free.
+ * purgeable memory, so a Mac reading counts none of it as free. A Mac's
+ * pressure is the run's stand-in (`INFINITARY_MEMORY_PRESSURE`, set normal in
+ * tests/e2e/globalSetup.ts), as a launched app's is, so a loaded runner does
+ * not hold the run.
  */
 export async function computerMemory(): Promise<ResourceMemory | null> {
   const base = { totalBytes: totalmem(), freeBytes: freemem() };
@@ -45,6 +49,9 @@ export async function computerMemory(): Promise<ResourceMemory | null> {
     return figures ? { ...base, availableBytes: figures.availableBytes } : null;
   }
   if (platform() === "darwin")
-    return withMacMemoryFacts({ ...base, purgeableBytes: 0 }, await readMacMemoryFacts());
+    return withMacMemoryFacts(
+      { ...base, purgeableBytes: 0 },
+      await readMacMemoryFacts(memoryPressureStandIn(process.env, false)),
+    );
   return null;
 }
