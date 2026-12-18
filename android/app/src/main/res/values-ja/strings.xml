@@ -5418,6 +5418,8 @@
     <string name="settingsAutomationUnreadable">自動化を今は読み込めません。</string>
     <string name="settingsAutomationUpdateForTimes">この自動化は1日に複数回実行されますが、このバージョンのアプリでは表示できません。変更するにはアプリをアップデートしてください。</string>
     <string name="settingsAutomationUpdateHomeForTimes">自動化に1日複数の時刻を設定する前に、一等航海士がいるコンピューターのInfinitaryをアップデートしてください。</string>
+    <string name="settingsAutomationUseOnNote">設定 → 連携 で、この連携の使用先にこのルールのプロジェクトが含まれていないため、使用先にプロジェクトが加わるか、ルールが含まれるプロジェクトに移るまでイベントを読みません。</string>
+    <string name="settingsAutomationUseOnWhen">連携の使用先にこのプロジェクトが加わるのを待っています</string>
     <string name="settingsAutomationVersion">バージョン %1$s</string>
     <string name="settingsAutomationWed">水</string>
     <string name="settingsAutomationWednesday">水曜日</string>
@@ -6657,6 +6659,7 @@
     <string name="settingsPhoneStoppedThere">%2$s連携は、%1$s の「設定 → 自動化」で選び直してください。</string>
     <string name="settingsPhoneTodayPartial">今日はまだ途中です</string>
     <string name="settingsPhoneUsageThere">最近のタスクと各モデルの詳細は、%1$s の「設定 → 使用量」にあります。</string>
+    <string name="settingsPhoneUseOnThere">この連携の使用先にこのルールのプロジェクトが含まれていないため、イベントを読みません。%1$s の「設定 → 連携」で使用先を変更してください。</string>
     <string name="settingsPlaceMissing">このコンピューターには「%1$s」の設定はありません。</string>
     <string name="settingsPlacePath">設定 › %1$s › %2$s</string>
     <string name="settingsPlaceSection">設定 › %1$s</string>

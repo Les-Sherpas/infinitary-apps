@@ -5619,6 +5619,8 @@
     <string name="settingsAutomationUnreadable">Your automations cannot be read right now.</string>
     <string name="settingsAutomationUpdateForTimes">This automation runs at several times a day, which this version of the app cannot show. Update the app to change it.</string>
     <string name="settingsAutomationUpdateHomeForTimes">Update Infinitary on the computer where your first mate lives before giving an automation several times a day.</string>
+    <string name="settingsAutomationUseOnNote">Its integration\'s Use on in Settings → Integrations keeps this rule\'s project out, so it reads no events until Use on lists the project or the rule moves to a listed one.</string>
+    <string name="settingsAutomationUseOnWhen">Waiting for its integration\'s Use on to list its project</string>
     <string name="settingsAutomationVersion">version %1$s</string>
     <string name="settingsAutomationWed">Wed</string>
     <string name="settingsAutomationWednesday">Wednesday</string>
@@ -6888,6 +6890,7 @@
     <string name="settingsPhoneStoppedThere">%2$s Pick its integration again in Settings → Automation on %1$s.</string>
     <string name="settingsPhoneTodayPartial">Today is partial</string>
     <string name="settingsPhoneUsageThere">Recent tasks and each model\'s detail are in Settings → Usage on %1$s.</string>
+    <string name="settingsPhoneUseOnThere">Its integration\'s Use on keeps this rule\'s project out, so it reads no events. Change Use on in Settings → Integrations on %1$s.</string>
     <string name="settingsPlaceMissing">This computer has no “%1$s” setting.</string>
     <string name="settingsPlacePath">Settings › %1$s › %2$s</string>
     <string name="settingsPlaceSection">Settings › %1$s</string>

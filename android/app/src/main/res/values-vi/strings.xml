@@ -5418,6 +5418,8 @@
     <string name="settingsAutomationUnreadable">Hiện không thể đọc các tự động hóa của bạn.</string>
     <string name="settingsAutomationUpdateForTimes">Tự động hóa này chạy nhiều lần trong ngày, điều mà phiên bản ứng dụng này chưa hiển thị được. Hãy cập nhật ứng dụng để thay đổi.</string>
     <string name="settingsAutomationUpdateHomeForTimes">Hãy cập nhật Infinitary trên máy tính nơi thuyền phó của bạn đang chạy trước khi đặt nhiều giờ chạy trong ngày cho một tự động hóa.</string>
+    <string name="settingsAutomationUseOnNote">Mục Dùng cho của tích hợp trong Cài đặt → Tích hợp không có dự án của quy tắc này, nên nó không đọc sự kiện nào cho đến khi Dùng cho có dự án đó hoặc quy tắc chuyển sang một dự án có trong danh sách.</string>
+    <string name="settingsAutomationUseOnWhen">Đang chờ mục Dùng cho của tích hợp có dự án của nó</string>
     <string name="settingsAutomationVersion">phiên bản %1$s</string>
     <string name="settingsAutomationWed">Th 4</string>
     <string name="settingsAutomationWednesday">Thứ Tư</string>
@@ -6657,6 +6659,7 @@
     <string name="settingsPhoneStoppedThere">%2$s Hãy chọn lại tích hợp của nó trong Cài đặt → Tự động hóa trên %1$s.</string>
     <string name="settingsPhoneTodayPartial">Dữ liệu hôm nay chưa đầy đủ</string>
     <string name="settingsPhoneUsageThere">Các tác vụ gần đây và chi tiết từng mô hình nằm trong Cài đặt → Sử dụng trên %1$s.</string>
+    <string name="settingsPhoneUseOnThere">Mục Dùng cho của tích hợp không có dự án của quy tắc này, nên nó không đọc sự kiện nào. Hãy đổi Dùng cho trong Cài đặt → Tích hợp trên %1$s.</string>
     <string name="settingsPlaceMissing">Máy tính này không có cài đặt “%1$s”.</string>
     <string name="settingsPlacePath">Cài đặt › %1$s › %2$s</string>
     <string name="settingsPlaceSection">Cài đặt › %1$s</string>

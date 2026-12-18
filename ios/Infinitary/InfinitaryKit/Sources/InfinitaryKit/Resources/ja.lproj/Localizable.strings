@@ -4812,6 +4812,8 @@
 "settingsAutomationUnreadable" = "自動化を今は読み込めません。";
 "settingsAutomationUpdateForTimes" = "この自動化は1日に複数回実行されますが、このバージョンのアプリでは表示できません。変更するにはアプリをアップデートしてください。";
 "settingsAutomationUpdateHomeForTimes" = "自動化に1日複数の時刻を設定する前に、一等航海士がいるコンピューターのInfinitaryをアップデートしてください。";
+"settingsAutomationUseOnNote" = "設定 → 連携 で、この連携の使用先にこのルールのプロジェクトが含まれていないため、使用先にプロジェクトが加わるか、ルールが含まれるプロジェクトに移るまでイベントを読みません。";
+"settingsAutomationUseOnWhen" = "連携の使用先にこのプロジェクトが加わるのを待っています";
 "settingsAutomationVersion" = "バージョン %1$@";
 "settingsAutomationWed" = "水";
 "settingsAutomationWednesday" = "水曜日";
@@ -5961,6 +5963,7 @@
 "settingsPhoneStoppedThere" = "%2$@連携は、%1$@ の「設定 → 自動化」で選び直してください。";
 "settingsPhoneTodayPartial" = "今日はまだ途中です";
 "settingsPhoneUsageThere" = "最近のタスクと各モデルの詳細は、%1$@ の「設定 → 使用量」にあります。";
+"settingsPhoneUseOnThere" = "この連携の使用先にこのルールのプロジェクトが含まれていないため、イベントを読みません。%1$@ の「設定 → 連携」で使用先を変更してください。";
 "settingsPlaceMissing" = "このコンピューターには「%1$@」の設定はありません。";
 "settingsPlacePath" = "設定 › %1$@ › %2$@";
 "settingsPlaceSection" = "設定 › %1$@";

@@ -4812,6 +4812,8 @@
 "settingsAutomationUnreadable" = "Ahora no se pueden leer tus automatizaciones.";
 "settingsAutomationUpdateForTimes" = "Esta automatización se ejecuta varias veces al día, algo que esta versión de la app no puede mostrar. Actualiza la app para cambiarla.";
 "settingsAutomationUpdateHomeForTimes" = "Actualiza Infinitary en la computadora donde vive tu primer oficial antes de dar a una automatización varias horas al día.";
+"settingsAutomationUseOnNote" = "El «Usar en» de su integración, en Configuración → Integraciones, deja fuera el proyecto de esta regla, así que no lee eventos hasta que «Usar en» incluya el proyecto o la regla pase a un proyecto incluido.";
+"settingsAutomationUseOnWhen" = "Esperando a que el «Usar en» de su integración incluya su proyecto";
 "settingsAutomationVersion" = "versión %1$@";
 "settingsAutomationWed" = "Mié";
 "settingsAutomationWednesday" = "Miércoles";
@@ -5961,6 +5963,7 @@
 "settingsPhoneStoppedThere" = "%2$@ Vuelve a elegir su integración en Configuración → Automatización en %1$@.";
 "settingsPhoneTodayPartial" = "Hoy está incompleto";
 "settingsPhoneUsageThere" = "Las tareas recientes y el detalle de cada modelo están en Configuración → Uso en %1$@.";
+"settingsPhoneUseOnThere" = "El «Usar en» de su integración deja fuera el proyecto de esta regla, así que no lee eventos. Cambia «Usar en» en Configuración → Integraciones en %1$@.";
 "settingsPlaceMissing" = "Esta computadora no tiene el ajuste «%1$@».";
 "settingsPlacePath" = "Configuración › %1$@ › %2$@";
 "settingsPlaceSection" = "Configuración › %1$@";

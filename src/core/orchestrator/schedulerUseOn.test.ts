@@ -2,6 +2,8 @@ import { appendFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { formOf, saveOf } from "../../renderer/src/settings/automationWords";
+import { automationRuleOf } from "../automationViews";
 import { IntegrationSettingsStore, IntegrationsService, standInIntegration } from "../integrations";
 import { CardStore } from "../storage/cardStore";
 import { openInMemoryDatabase } from "../storage/db";
@@ -106,18 +108,33 @@ describe("an Automation rule on a connection limited by Use on", () => {
     expect(updated.standingStarts).toEqual({ reproduce: "start" });
   });
 
-  it("keeps a Settings save of a waiting rule, which sends its spec, and refuses pointing it again", () => {
-    // Settings > Automation sends the rule's whole spec on every save (automationHandlers.ts),
-    // and docs/automation.md, "Events", says any edit but a move or a repoint still lands.
+  it("keeps a Settings save of a rule the limit leaves waiting, in the shape Settings sends it", () => {
+    // Settings > Automation saves saveOf(formOf(rule)), which sends the rule's spec every time
+    // and reconnect only for a lost connection; docs/automation.md, "Events", says any edit
+    // but a move or a repoint still lands.
     const { scheduler, limit, rule } = setup();
     const saved = rule("home-site");
     limit(["acme-api"]);
-    const settings = { name: "Triage", spec: saved.spec, projectId: "home-site" };
-    const updated = scheduler.update(saved.id, { ...settings, prompt: "Sort these: {{events}}" });
+    const view = automationRuleOf({ scheduler }, scheduler.rule(saved.id));
+    expect(view.stoppedBy).toBe("use-on");
+    const request = saveOf({ ...formOf(view), prompt: "Sort these: {{events}}" });
+    if (typeof request === "string") throw new Error(request);
+    expect(request.reconnect).toBeUndefined();
+    // The fields the inf:automation:save handler passes (automationHandlers.ts).
+    const updated = scheduler.update(saved.id, {
+      name: request.name,
+      spec: request.spec,
+      prompt: request.prompt,
+      projectId: request.projectId ?? null,
+      ...(request.reconnect ? { reconnect: true } : {}),
+    });
     expect(updated.prompt).toBe("Sort these: {{events}}");
-    expect(updated.name).toBe("Triage");
     expect(() =>
-      scheduler.update(saved.id, { ...settings, prompt: "Sort: {{events}}", reconnect: true }),
+      scheduler.update(saved.id, {
+        spec: request.spec,
+        prompt: "Sort: {{events}}",
+        reconnect: true,
+      }),
     ).toThrow("Use on");
   });
 

@@ -43,7 +43,7 @@ export function automationRuleOf(
 ) {
   const scheduler = services.scheduler;
   const listened = scheduler.listening(record, events);
-  const stopped = scheduler.stopped(record, events);
+  const stopped = scheduler.stopReason(record, events);
   const failing = scheduler.lookingFails(record);
   return {
     id: record.id,
@@ -59,7 +59,7 @@ export function automationRuleOf(
     lastFired: scheduler.lastFiredAt(record.id) ?? null,
     captainRequested: record.captainRequested === true,
     ...(listened ? { when: automationEventWords(listened.label, listened.name) } : {}),
-    ...(stopped ? { stopped } : {}),
+    ...(stopped ? { stopped: stopped.words, stoppedBy: stopped.by } : {}),
     ...(failing ? { failing } : {}),
     ...(record.brought ? { brought: record.brought } : {}),
     ...fileSourceOf(services, record),

@@ -1497,6 +1497,18 @@ export class Scheduler {
     record: Pick<ScheduleRecord, "spec" | "connection" | "projectId" | "task">,
     events: EventFinder | undefined = this.options.events,
   ): string | undefined {
+    return this.stopReason(record, events)?.words;
+  }
+
+  /**
+   * `stopped` with which stop it is: `connection` is picked again by a save
+   * with `reconnect`, and `use-on` changes only with the connection's Use on
+   * or the rule's project.
+   */
+  stopReason(
+    record: Pick<ScheduleRecord, "spec" | "connection" | "projectId" | "task">,
+    events: EventFinder | undefined = this.options.events,
+  ): { words: string; by: "connection" | "use-on" } | undefined {
     const spec = record.spec;
     if (spec.kind !== "event") return undefined;
     const found = events?.find(spec.integration, spec.event);
@@ -1504,10 +1516,14 @@ export class Scheduler {
     if (found.connection === record.connection)
       return record.task !== undefined || letsUnderUseOn(found, record.projectId ?? null)
         ? undefined
-        : ruleWordsUnderUseOn(found);
-    return record.connection === undefined
-      ? "It was saved before the app could tell one connection from another, so it waits until its integration is picked again."
-      : "Its integration was removed or replaced, so it waits until its integration is picked again.";
+        : { words: ruleWordsUnderUseOn(found), by: "use-on" };
+    return {
+      words:
+        record.connection === undefined
+          ? "It was saved before the app could tell one connection from another, so it waits until its integration is picked again."
+          : "Its integration was removed or replaced, so it waits until its integration is picked again.",
+      by: "connection",
+    };
   }
 
   private checkProject(projectId: string | undefined): void {

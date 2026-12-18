@@ -5018,6 +5018,8 @@ public enum PhoneMessages {
     public static func `settingsAutomationUnreadable`() -> String { PhoneWords.format("settingsAutomationUnreadable", []) }
     public static func `settingsAutomationUpdateForTimes`() -> String { PhoneWords.format("settingsAutomationUpdateForTimes", []) }
     public static func `settingsAutomationUpdateHomeForTimes`() -> String { PhoneWords.format("settingsAutomationUpdateHomeForTimes", []) }
+    public static func `settingsAutomationUseOnNote`() -> String { PhoneWords.format("settingsAutomationUseOnNote", []) }
+    public static func `settingsAutomationUseOnWhen`() -> String { PhoneWords.format("settingsAutomationUseOnWhen", []) }
     public static func `settingsAutomationVersion`(`version`: String) -> String { PhoneWords.format("settingsAutomationVersion", [`version`]) }
     public static func `settingsAutomationWed`() -> String { PhoneWords.format("settingsAutomationWed", []) }
     public static func `settingsAutomationWednesday`() -> String { PhoneWords.format("settingsAutomationWednesday", []) }
@@ -6197,6 +6199,7 @@ public enum PhoneMessages {
     public static func `settingsPhoneStoppedThere`(`home`: String, `reason`: String) -> String { PhoneWords.format("settingsPhoneStoppedThere", [`home`, `reason`]) }
     public static func `settingsPhoneTodayPartial`() -> String { PhoneWords.format("settingsPhoneTodayPartial", []) }
     public static func `settingsPhoneUsageThere`(`home`: String) -> String { PhoneWords.format("settingsPhoneUsageThere", [`home`]) }
+    public static func `settingsPhoneUseOnThere`(`home`: String) -> String { PhoneWords.format("settingsPhoneUseOnThere", [`home`]) }
     public static func `settingsPlaceMissing`(`setting`: String) -> String { PhoneWords.format("settingsPlaceMissing", [`setting`]) }
     public static func `settingsPlacePath`(`section`: String, `setting`: String) -> String { PhoneWords.format("settingsPlacePath", [`section`, `setting`]) }
     public static func `settingsPlaceSection`(`section`: String) -> String { PhoneWords.format("settingsPlaceSection", [`section`]) }
@@ -13199,6 +13202,8 @@ extension PhoneWords {
         "settingsAutomationUnreadable": [],
         "settingsAutomationUpdateForTimes": [],
         "settingsAutomationUpdateHomeForTimes": [],
+        "settingsAutomationUseOnNote": [],
+        "settingsAutomationUseOnWhen": [],
         "settingsAutomationVersion": ["version"],
         "settingsAutomationWed": [],
         "settingsAutomationWednesday": [],
@@ -14378,6 +14383,7 @@ extension PhoneWords {
         "settingsPhoneStoppedThere": ["home", "reason"],
         "settingsPhoneTodayPartial": [],
         "settingsPhoneUsageThere": ["home"],
+        "settingsPhoneUseOnThere": ["home"],
         "settingsPlaceMissing": ["setting"],
         "settingsPlacePath": ["section", "setting"],
         "settingsPlaceSection": ["section"],

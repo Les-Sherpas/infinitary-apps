@@ -5820,6 +5820,8 @@
     <string name="settingsAutomationUnreadable">Impossible de lire vos automatisations pour le moment.</string>
     <string name="settingsAutomationUpdateForTimes">Cette automatisation s’exécute plusieurs fois par jour, ce que cette version de l’app ne peut pas afficher. Mettez l’app à jour pour la modifier.</string>
     <string name="settingsAutomationUpdateHomeForTimes">Mettez Infinitary à jour sur l’ordinateur où vit votre second avant de donner plusieurs heures par jour à une automatisation.</string>
+    <string name="settingsAutomationUseOnNote">Le réglage « Utiliser pour » de son intégration, dans Réglages → Intégrations, exclut le projet de cette règle : elle ne lit aucun événement tant que ce réglage n’inclut pas le projet ou que la règle ne passe pas dans un projet inclus.</string>
+    <string name="settingsAutomationUseOnWhen">En attente que le réglage « Utiliser pour » de son intégration inclue son projet</string>
     <string name="settingsAutomationVersion">version %1$s</string>
     <string name="settingsAutomationWed">Mer</string>
     <string name="settingsAutomationWednesday">Mercredi</string>
@@ -7119,6 +7121,7 @@
     <string name="settingsPhoneStoppedThere">%2$s Choisissez de nouveau son intégration dans Réglages → Automatisation sur %1$s.</string>
     <string name="settingsPhoneTodayPartial">Aujourd’hui est incomplet</string>
     <string name="settingsPhoneUsageThere">Les tâches récentes et le détail de chaque modèle se trouvent dans Réglages → Utilisation sur %1$s.</string>
+    <string name="settingsPhoneUseOnThere">Le réglage « Utiliser pour » de son intégration exclut le projet de cette règle : elle ne lit aucun événement. Modifiez « Utiliser pour » dans Réglages → Intégrations sur %1$s.</string>
     <string name="settingsPlaceMissing">Cet ordinateur n’a pas le réglage « %1$s ».</string>
     <string name="settingsPlacePath">Réglages › %1$s › %2$s</string>
     <string name="settingsPlaceSection">Réglages › %1$s</string>

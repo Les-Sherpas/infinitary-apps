@@ -6423,6 +6423,8 @@
     <string name="settingsAutomationUnreadable">تعذّرت قراءة عمليات الأتمتة الآن.</string>
     <string name="settingsAutomationUpdateForTimes">تعمل هذه الأتمتة عدة مرات في اليوم، وهذا ما لا يستطيع هذا الإصدار من التطبيق عرضه. حدّث التطبيق لتغييرها.</string>
     <string name="settingsAutomationUpdateHomeForTimes">حدّث Infinitary على الحاسوب الذي يقيم عليه نائب القبطان قبل أن تعطي أتمتةً عدة أوقات في اليوم.</string>
+    <string name="settingsAutomationUseOnNote">«الاستخدام في» الخاص بتكاملها في الإعدادات ← التكاملات لا يضم مشروع هذه القاعدة، لذا لا تقرأ أي أحداث حتى يضم «الاستخدام في» المشروع أو تنتقل القاعدة إلى مشروع مضمّن.</string>
+    <string name="settingsAutomationUseOnWhen">في انتظار أن يضم «الاستخدام في» الخاص بتكاملها مشروعها</string>
     <string name="settingsAutomationVersion">النسخة %1$s</string>
     <string name="settingsAutomationWed">أربعاء</string>
     <string name="settingsAutomationWednesday">الأربعاء</string>
@@ -7812,6 +7814,7 @@
     <string name="settingsPhoneStoppedThere">%2$s اختر تكاملها مجددًا في الإعدادات ← الأتمتة على %1$s.</string>
     <string name="settingsPhoneTodayPartial">اليوم غير مكتمل</string>
     <string name="settingsPhoneUsageThere">المهام الأخيرة وتفاصيل كل نموذج موجودة في الإعدادات ← الاستخدام على %1$s.</string>
+    <string name="settingsPhoneUseOnThere">«الاستخدام في» الخاص بتكاملها لا يضم مشروع هذه القاعدة، لذا لا تقرأ أي أحداث. غيّر «الاستخدام في» في الإعدادات ← التكاملات على %1$s.</string>
     <string name="settingsPlaceMissing">لا يوجد في هذا الحاسوب إعداد «%1$s».</string>
     <string name="settingsPlacePath">الإعدادات ‹ %1$s ‹ %2$s</string>
     <string name="settingsPlaceSection">الإعدادات ‹ %1$s</string>

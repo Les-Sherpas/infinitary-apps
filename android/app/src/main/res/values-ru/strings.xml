@@ -6021,6 +6021,8 @@
     <string name="settingsAutomationUnreadable">Сейчас не удаётся прочитать ваши автоматизации.</string>
     <string name="settingsAutomationUpdateForTimes">Эта автоматизация запускается несколько раз в день, а эта версия приложения не умеет это показывать. Обновите приложение, чтобы её изменить.</string>
     <string name="settingsAutomationUpdateHomeForTimes">Прежде чем задавать автоматизации несколько запусков в день, обновите Infinitary на компьютере, где живёт ваш старпом.</string>
+    <string name="settingsAutomationUseOnNote">«Использовать в» её интеграции в разделе Настройки → Интеграции не включает проект этой автоматизации, поэтому она не читает события, пока «Использовать в» не включит проект или автоматизация не перейдёт во включённый проект.</string>
+    <string name="settingsAutomationUseOnWhen">Ждёт, пока «Использовать в» её интеграции включит её проект</string>
     <string name="settingsAutomationVersion">версия %1$s</string>
     <string name="settingsAutomationWed">Ср</string>
     <string name="settingsAutomationWednesday">Среда</string>
@@ -7350,6 +7352,7 @@
     <string name="settingsPhoneStoppedThere">%2$s Снова выберите интеграцию этой автоматизации в разделе «Настройки → Автоматизация» на компьютере %1$s.</string>
     <string name="settingsPhoneTodayPartial">Данные за сегодня неполные</string>
     <string name="settingsPhoneUsageThere">Недавние задачи и подробности по каждой модели — в разделе «Настройки → Использование» на компьютере %1$s.</string>
+    <string name="settingsPhoneUseOnThere">«Использовать в» её интеграции не включает проект этой автоматизации, поэтому она не читает события. Измените «Использовать в» в разделе «Настройки → Интеграции» на компьютере %1$s.</string>
     <string name="settingsPlaceMissing">На этом компьютере нет настройки «%1$s».</string>
     <string name="settingsPlacePath">Настройки › %1$s › %2$s</string>
     <string name="settingsPlaceSection">Настройки › %1$s</string>

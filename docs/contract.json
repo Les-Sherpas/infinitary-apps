@@ -134753,6 +134753,13 @@
                     "stopped": {
                       "type": "string"
                     },
+                    "stoppedBy": {
+                      "type": "string",
+                      "enum": [
+                        "connection",
+                        "use-on"
+                      ]
+                    },
                     "failing": {
                       "type": "object",
                       "properties": {
@@ -135612,6 +135619,13 @@
                     },
                     "stopped": {
                       "type": "string"
+                    },
+                    "stoppedBy": {
+                      "type": "string",
+                      "enum": [
+                        "connection",
+                        "use-on"
+                      ]
                     },
                     "failing": {
                       "type": "object",
@@ -137111,6 +137125,13 @@
           "stopped": {
             "type": "string"
           },
+          "stoppedBy": {
+            "type": "string",
+            "enum": [
+              "connection",
+              "use-on"
+            ]
+          },
           "failing": {
             "type": "object",
             "properties": {
@@ -137685,6 +137706,13 @@
               },
               "stopped": {
                 "type": "string"
+              },
+              "stoppedBy": {
+                "type": "string",
+                "enum": [
+                  "connection",
+                  "use-on"
+                ]
               },
               "failing": {
                 "type": "object",
@@ -138266,6 +138294,13 @@
           },
           "stopped": {
             "type": "string"
+          },
+          "stoppedBy": {
+            "type": "string",
+            "enum": [
+              "connection",
+              "use-on"
+            ]
           },
           "failing": {
             "type": "object",

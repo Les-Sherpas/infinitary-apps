@@ -22,7 +22,13 @@ import { AutomationHistory } from "./AutomationHistory";
 import { AutomationNotes } from "./AutomationNotes";
 import { AutomationSetup } from "./AutomationSetup";
 import { messageOf } from "./automationParts";
-import { AUTOMATION_SHEET_WORDS, blankForm, formOf } from "./automationWords";
+import {
+  AUTOMATION_SHEET_WORDS,
+  automationStoppedNote,
+  automationStoppedWhen,
+  blankForm,
+  formOf,
+} from "./automationWords";
 import { KEPT_ITEM_PREFIX, KeptRunning } from "./KeptRunning";
 import { LABEL_GAP, ROW_GAP, SettingError } from "./settingRows";
 
@@ -399,7 +405,7 @@ function Header({
             <span>
               ·{" "}
               {rule.stopped
-                ? AUTOMATION_SHEET_WORDS.stoppedWhen
+                ? automationStoppedWhen(rule)
                 : automationWhenWords(rule.spec, rule.when)}
             </span>
             {nextFire !== null && (
@@ -455,7 +461,7 @@ function NoteSlot({ rule }: { rule: AutomationRule | undefined }) {
   if (rule?.stopped) {
     return (
       <div data-automation-stopped role="status" style={NOTE_BOX}>
-        {rule.stopped} {AUTOMATION_SHEET_WORDS.stoppedNote}
+        {automationStoppedNote(rule)}
       </div>
     );
   }

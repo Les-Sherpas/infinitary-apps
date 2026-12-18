@@ -5820,6 +5820,8 @@
     <string name="settingsAutomationUnreadable">Não é possível ler suas automações agora.</string>
     <string name="settingsAutomationUpdateForTimes">Esta automação roda várias vezes ao dia, o que esta versão do app não consegue mostrar. Atualize o app para alterá-la.</string>
     <string name="settingsAutomationUpdateHomeForTimes">Atualize o Infinitary no computador onde seu imediato mora antes de dar a uma automação vários horários por dia.</string>
+    <string name="settingsAutomationUseOnNote">O “Usar em” da integração dela, em Ajustes → Integrações, deixa de fora o projeto desta regra, então ela não lê eventos até o “Usar em” incluir o projeto ou a regra passar para um projeto incluído.</string>
+    <string name="settingsAutomationUseOnWhen">Aguardando o “Usar em” da integração incluir o projeto dela</string>
     <string name="settingsAutomationVersion">versão %1$s</string>
     <string name="settingsAutomationWed">Qua</string>
     <string name="settingsAutomationWednesday">Quarta-feira</string>
@@ -7119,6 +7121,7 @@
     <string name="settingsPhoneStoppedThere">%2$s Escolha a integração dela de novo em Ajustes → Automação em %1$s.</string>
     <string name="settingsPhoneTodayPartial">Hoje está incompleto</string>
     <string name="settingsPhoneUsageThere">As tarefas recentes e os detalhes de cada modelo estão em Ajustes → Uso em %1$s.</string>
+    <string name="settingsPhoneUseOnThere">O “Usar em” da integração dela deixa de fora o projeto desta regra, então ela não lê eventos. Mude o “Usar em” em Ajustes → Integrações em %1$s.</string>
     <string name="settingsPlaceMissing">Este computador não tem o ajuste “%1$s”.</string>
     <string name="settingsPlacePath">Ajustes › %1$s › %2$s</string>
     <string name="settingsPlaceSection">Ajustes › %1$s</string>
