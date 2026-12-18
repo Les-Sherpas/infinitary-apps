@@ -109,7 +109,7 @@ import {
   seedPhoneSettings,
   seedRunningPhoneSettings,
 } from "./phoneSettings";
-import { phoneShareControls } from "./phoneShareCard";
+import { phoneShareControls, startPhoneShare } from "./phoneShareCard";
 import { phoneSshControls } from "./phoneSsh";
 import { phoneTakeOverControls } from "./phoneTakeOver";
 import { phoneTalkControls, TALK_WRITES } from "./phoneTalk";
@@ -117,7 +117,6 @@ import { seedTaskList, updateTaskList } from "./phoneTaskFixtures";
 import { tasksRestCommand } from "./phoneTasksRest";
 import { raiseConversationCard, seedReplyReading, THREAD_WORDS } from "./replyReading";
 import { startScriptedClient } from "./scriptedClient";
-import { shareService } from "./shareViewer";
 import { bundleSqlProcess } from "./sqlProcessBundle";
 
 /** INF-3881: the map part as the Advanced architecture runbook ships it, which a card copies whole. */
@@ -194,9 +193,7 @@ export async function startPhoneHome(
     };
   };
   pointSenderAtRelay(pushRelay.url);
-  // INF-14427's share-phones part: the computer shares a card to the share service's stand-in, never the real service.
-  const shareStandIn = await shareService();
-  process.env.INFINITARY_SHARE_SERVICE_URL = shareStandIn.address;
+  const shareStandIn = await startPhoneShare();
   const userData = join(root, "app");
   const paths = appPathsFor(userData);
   mkdirSync(paths.authDir, { recursive: true });
@@ -1199,35 +1196,6 @@ export async function startPhoneHome(
           break;
         case "GET panel-state":
           result = await panels.state();
-          break;
-        // INF-5531 piece 2's phone part: a crewmate's card that reads live, a task added under it, and its end.
-        case "POST live-card":
-          result = await cardReads.card();
-          break;
-        case "POST live-card-add-task":
-          result = await cardReads.addTask();
-          break;
-        case "POST live-card-end":
-          result = await cardReads.end();
-          break;
-        case "POST live-card-beside":
-          result = await cardReads.beside();
-          break;
-        case "POST live-card-beside-end":
-          result = await cardReads.endBeside();
-          break;
-        case "POST live-card-past":
-          result = await cardReads.past();
-          break;
-        // INF-14427's share-phones part: a card to share, a vote and a note from its link, and its open links.
-        case "POST share-card":
-          result = await sharing.card();
-          break;
-        case "POST share-card-vote":
-          result = await sharing.vote();
-          break;
-        case "GET share-card-links":
-          result = await sharing.links();
           break;
         case "GET state":
           result = {
@@ -3198,6 +3166,8 @@ export async function startPhoneHome(
             (await secretUses.command(`${request.method} ${command}`));
           result ??= await projectFilterCommand(core, writes, until, command ?? "");
           result ??= await tasksRestCommand(core, command ?? "");
+          // INF-5531 piece 2's live card, and INF-14427's card to share, a vote and a note from its link, and its links.
+          result ??= (await cardReads.command(`${request.method} ${command}`)) ?? (await sharing.command(`${request.method} ${command}`));
           result ??= await runCard.command(`${request.method} ${command}`);
           result ??= await launch.command(`${request.method} ${command}`, () =>
             controlBody(request),

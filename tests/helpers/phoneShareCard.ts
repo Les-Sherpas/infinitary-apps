@@ -1,6 +1,6 @@
 import type { Core } from "@core/index";
 import { clearPhoneCards } from "./phoneCrewCards";
-import { shareViewer } from "./shareViewer";
+import { shareService, shareViewer } from "./shareViewer";
 
 /** The shared card's title, question and choices, which the phone parts read from the fixture's answer. */
 const TITLE = "How often the reading group meets";
@@ -10,6 +10,13 @@ const WRITTEN_ID = "phone-share-card";
 const PATH = "/Users/sam/reading-group/schedule.txt";
 const VIEWER = "Ana";
 const NOTE = "Every week is too much for me";
+
+/** Starts the share service's stand-in the test home's computer shares to, never the real service, before the core starts. */
+export async function startPhoneShare() {
+  const service = await shareService();
+  process.env.INFINITARY_SHARE_SERVICE_URL = service.address;
+  return service;
+}
 
 /**
  * INF-14427's plan, part share-phones: the computer's side of the phone's run from share to vote to end
@@ -59,6 +66,13 @@ export function phoneShareControls(core: Core, address: () => string) {
     async links() {
       const links = (await core.dispatch("inf:card-links:get", [])).links.filter((shared) => shared.cardId === cardId);
       return { open: links.length, urls: links.map((shared) => shared.url) };
+    },
+    /** The test home's request for each step; another request answers nothing. */
+    command(request: string): Promise<unknown> | undefined {
+      if (request === "POST share-card") return this.card();
+      if (request === "POST share-card-vote") return this.vote();
+      if (request === "GET share-card-links") return this.links();
+      return undefined;
     },
   };
 }

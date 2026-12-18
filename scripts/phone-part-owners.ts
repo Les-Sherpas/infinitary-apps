@@ -250,7 +250,13 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
   { parts: [...family("cards"), ...family("panels"), "body-field"], files: ["ios/Infinitary/InfinitaryApp/PhoneTypingWebView.swift"] },
   { parts: ["cards-reads"], files: ["tests/helpers/phoneCardReads.ts"] },
   // INF-14427's share-phones part: the test home's card to share and the person who votes on its link.
-  { parts: ["cards-share"], files: ["tests/helpers/phoneShareCard.ts", "tests/helpers/shareViewer.ts"] },
+  { parts: ["cards-share"], files: [
+    "tests/helpers/phoneShareCard.ts", "tests/helpers/shareViewer.ts",
+    "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneCardLinks.swift",
+    "ios/Infinitary/InfinitaryApp/PhoneShareSheet.swift", "ios/Infinitary/InfinitaryApp/PhoneLinkInputSheet.swift",
+  ] },
+  // The card menu and a shared card's count sit in every card's top bar.
+  { parts: ["cards-share", "cards-top-bar"], files: ["ios/Infinitary/InfinitaryApp/PhoneCardShare.swift"] },
   // A card's sound strip: the cards-media part plays, pauses and leaves a clip, and task-files plays one from a record.
   { parts: ["cards-media", "task-files"], files: ["ios/Infinitary/InfinitaryApp/CardSoundStrip.swift"] },
   // INF-7850 part 2: a card's file rows and their Open, read, checks and copy, which the cards-files part opens and a
