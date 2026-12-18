@@ -1,20 +1,20 @@
-import { randomUUID } from "node:crypto";
 import * as m from "@shared/i18n/messages.generated";
 import type { IntegrationEffect } from "@shared/integrations";
-import { actionSignature, type IntegrationYeses } from "../yeses/integrationYeses";
+import type { IntegrationYeses } from "../yeses/integrationYeses";
 import type { IntegrationActionSpec } from "./binding";
 import type { IntegrationRow } from "./connectionNames";
 import { checkGrant } from "./connectionRows";
 import { pressSets } from "./groupRules";
 import { chooseAsksAll } from "./placeAsks";
+import { writeRules } from "./ruleWrites";
 import { IntegrationRefusal } from "./serviceTypes";
 import type { IntegrationSettingsStore } from "./store";
 
 /**
- * The captain's presses on a connection's rules in Settings, each the sole
- * writer of the approvals and rule marks it touches: one action's own rule
- * or switch, and one group line (docs/integrations.md, "The rules" and
- * "Group rules").
+ * The captain's presses on a connection's rules in Settings: one action's
+ * own rule or switch, and one group line (docs/integrations.md, "The rules"
+ * and "Group rules"). Each writes the approvals and rule marks through
+ * `writeRules`, once however many actions it sets.
  */
 
 /**
@@ -30,10 +30,9 @@ export function grantRule(
   spec: IntegrationActionSpec,
   allowed: boolean,
 ): void {
-  writeGrants(store, row, [spec], allowed);
+  writeRules(store, row.ref, [spec], allowed);
   if (allowed) chooseAsksAll(store, row, [spec], false);
   yeses.setApart(row.ref, spec.name);
-  renewMarks(store, row, [spec]);
 }
 
 /**
@@ -56,38 +55,7 @@ export function pressGroup(
     throw new IntegrationRefusal(m.integrationsGroupNone({ name: press.name }));
   // Kept before the grants go, so no reading between them finds the place asking.
   if (!allowed) chooseAsksAll(store, row, specs, true);
-  writeGrants(store, row, specs, allowed);
+  writeRules(store, row.ref, specs, allowed);
   if (allowed) chooseAsksAll(store, row, specs, false);
   yeses.pressGroup(row.ref, row.connection.actions, effect, allowed);
-  renewMarks(store, row, specs);
-}
-
-/** The approvals of these actions, each bound to its words now when allowed, in one write. */
-function writeGrants(
-  store: IntegrationSettingsStore,
-  row: IntegrationRow,
-  specs: readonly IntegrationActionSpec[],
-  allowed: boolean,
-): void {
-  const all = store.approvals();
-  const actions = all[row.ref] ?? {};
-  for (const spec of specs)
-    if (allowed) actions[spec.name] = actionSignature(spec);
-    else delete actions[spec.name];
-  if (Object.keys(actions).length) all[row.ref] = actions;
-  else delete all[row.ref];
-  store.writeApprovals(all);
-}
-
-/** A fresh rule mark on each action, which ends any yes kept under the old one, in one write. */
-function renewMarks(
-  store: IntegrationSettingsStore,
-  row: IntegrationRow,
-  specs: readonly IntegrationActionSpec[],
-): void {
-  const marks = store.ruleMarks();
-  const fresh = { ...(marks[row.ref] ?? {}) };
-  for (const spec of specs) fresh[spec.name] = randomUUID();
-  marks[row.ref] = fresh;
-  store.writeRuleMarks(marks);
 }
