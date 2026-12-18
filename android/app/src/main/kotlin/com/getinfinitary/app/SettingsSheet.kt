@@ -778,7 +778,7 @@ private fun SettingsRow(
             Text(title, style = PhoneFonts.body, color = palette.text)
             Text(detail, style = PhoneFonts.caption, color = palette.secondary, maxLines = 2)
         }
-        Icon(PhoneIcons.chevronRight, contentDescription = null, tint = palette.muted, modifier = Modifier.size(16.dp))
+        RowChevron()
     }
 }
 
