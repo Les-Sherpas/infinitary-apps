@@ -74,4 +74,33 @@ struct PhoneWordsTests {
         #expect(decoded.map(\.wordedName) == ["Running as Builder", "Mac mini", "Mac mini"])
         #expect(decoded.map(\.reach) == ["out-of-reach", "connecting", "out-of-reach"])
     }
+
+    /// INF-11056: a note's Done or Got it and its rest words read in the phone's language from the facts the Mac sends
+    /// beside them, whatever language the Mac wrote them in, and as the Mac wrote them when it sent no facts. The words
+    /// beside the facts are French, as `readsWhereATaskRunsFromItsFacts` does, to see which of the two it read.
+    @Test func wordsANotesButtonFromItsFacts() throws {
+        func note(_ done: PhoneJSON?) throws -> PhoneCard {
+            var card: [String: PhoneJSON] = [
+                "id": .string("card-note"), "title": .string("Launch checklist read"), "author": .string("crewmate"),
+                "body": .string("<p>The checklist has three open items.</p>"), "actions": .array([]),
+            ]
+            if let done { card["noteDone"] = done }
+            return try PhoneCard(.object(card))
+        }
+        let french: [String: PhoneJSON] = [
+            "label": .string("Compris"), "restWords": .string("Compris · la note reste dans la fiche de INF-7"), "closesTask": .bool(false),
+        ]
+        var withFacts = french
+        withFacts["said"] = .object([
+            "label": .object(["m": .string("cardGotIt")]),
+            "restWords": .object(["m": .string("cardGotItRestRecord"), "a": .object(["key": .string("INF-7")])]),
+        ])
+        let worded = try #require(try note(.object(withFacts)).noteDone)
+        #expect(worded.label == "Got it")
+        #expect(worded.rest == "Got it · the note stays on INF-7's record")
+        let older = try #require(try note(.object(french)).noteDone)
+        #expect(older.label == "Compris")
+        #expect(older.rest == "Compris · la note reste dans la fiche de INF-7")
+        #expect(try note(nil).noteDone == nil)
+    }
 }

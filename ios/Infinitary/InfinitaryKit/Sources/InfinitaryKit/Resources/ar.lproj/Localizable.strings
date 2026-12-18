@@ -830,6 +830,9 @@
 "cardFirstmateCrewOnlyTitle" = "انتقل نائب القبطان إلى %1$@";
 "cardGateStripHeading" = "%1$@ يسمح بتشغيل هذا الاستدعاء الموقوف مرة واحدة";
 "cardGateStripNote" = "لا يعمل شيء قبل نقرتك. ويحتاج الاستدعاء نفسه مرة أخرى إلى موافقة أخرى.";
+"cardGotIt" = "فهمت";
+"cardGotItRest" = "فهمت · تبقى الملاحظة محفوظة";
+"cardGotItRestRecord" = "فهمت · تبقى الملاحظة في سجل %1$@";
 "cardHeadMoreProjects" = "+%1$@";
 "cardHeadProject" = "مشروع %1$@";
 "cardHeadingAfter" = "بعد";

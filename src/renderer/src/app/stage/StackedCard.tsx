@@ -1,4 +1,4 @@
-import { NOTE_DONE_ACTION_ID } from "@shared/cardLeave";
+import { NOTE_DONE_ACTION_ID, wordedNoteDone } from "@shared/cardLeave";
 import { queuedNotesWords } from "@shared/cardNotes";
 import {
   CARD_FILES_FIRST,
@@ -408,6 +408,7 @@ export function StackedCard({
   // Every live note's one button sits where a decision's default does, on ⌘1
   // (INF-2794); a core from before it still sends only an answer's Done.
   const noteDone = !bare && card.actions.length === 0 ? card.noteDone : undefined;
+  const noteWords = noteDone && wordedNoteDone(noteDone);
   const pressNote = useShellStore((s) => s.pressNote);
   // What a press would carry, named once beside the buttons.
   const carriedLine =
@@ -574,7 +575,7 @@ export function StackedCard({
                 note={
                   noticeCovers
                     ? undefined
-                    : (offWords ?? (filesFirst ? pendingReplyWords : noteDone.restWords))
+                    : (offWords ?? (filesFirst ? pendingReplyWords : noteWords?.restWords))
                 }
                 aria-description={offWords ?? undefined}
                 onClick={(event) => {
@@ -591,7 +592,7 @@ export function StackedCard({
                   );
                 }}
               >
-                {noteDone.label}
+                {noteWords?.label}
               </Button>,
             ]
           : []),

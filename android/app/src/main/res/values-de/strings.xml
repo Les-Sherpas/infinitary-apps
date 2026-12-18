@@ -1029,6 +1029,9 @@
     <string name="cardFirstmateCrewOnlyTitle">Dein erster Offizier ist zu %1$s gewechselt</string>
     <string name="cardGateStripHeading">%1$s lässt diesen gestoppten Aufruf einmal laufen</string>
     <string name="cardGateStripNote">Vor deinem Klick läuft nichts. Derselbe Aufruf braucht beim nächsten Mal erneut ein Ja.</string>
+    <string name="cardGotIt">Verstanden</string>
+    <string name="cardGotItRest">Verstanden · die Notiz bleibt gespeichert</string>
+    <string name="cardGotItRestRecord">Verstanden · die Notiz bleibt im Protokoll von %1$s</string>
     <string name="cardHeadMoreProjects">+%1$s</string>
     <plurals name="cardHeadMoreProjectsLabel">
         <item quantity="one">%1$s weiteres Projekt</item>

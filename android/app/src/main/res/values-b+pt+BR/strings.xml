@@ -1078,6 +1078,9 @@
     <string name="cardFirstmateCrewOnlyTitle">Seu imediato passou para %1$s</string>
     <string name="cardGateStripHeading">%1$s deixa esta chamada interrompida rodar uma vez</string>
     <string name="cardGateStripNote">Nada roda antes do seu clique. A mesma chamada de novo precisa de outro sim.</string>
+    <string name="cardGotIt">Entendi</string>
+    <string name="cardGotItRest">Entendi · a nota fica salva</string>
+    <string name="cardGotItRestRecord">Entendi · a nota fica no registro de %1$s</string>
     <string name="cardHeadMoreProjects">+%1$s</string>
     <plurals name="cardHeadMoreProjectsLabel">
         <item quantity="one">Mais %1$s projeto</item>

@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "note-got-it-button-translated",
+      "kind": "fix",
+      "title": "A note's Got it button speaks your language",
+      "body": "When Infinitary speaks a language other than English, a note's Got it button and the words it shows when you point at it now read in that language, on the Mac, iPhone and iPad. So does Done on an answer's note. Each device words the button in its own chosen language.",
+      "area": "cards",
+      "noPicture": "The button keeps its place and look; only its words change to the chosen language.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

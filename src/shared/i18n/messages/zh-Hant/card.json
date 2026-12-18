@@ -309,6 +309,9 @@
   "cardFirstmateCrewOnlyTitle": "你的大副已換到 {model}",
   "cardGateStripHeading": "「{label}」讓這個被攔下的呼叫執行一次",
   "cardGateStripNote": "點擊之前不會執行任何內容。同一呼叫再次執行需要再次同意。",
+  "cardGotIt": "知道了",
+  "cardGotItRest": "知道了 · 筆記會保留",
+  "cardGotItRestRecord": "知道了 · 筆記會留在 {key} 的紀錄中",
   "cardHeadMoreProjects": "+{count}",
   "cardHeadMoreProjectsLabel": {
     "plural": "count",

@@ -878,6 +878,9 @@ cardFirstmateCrewOnlyOpen
 cardFirstmateCrewOnlyTitle	model	
 cardGateStripHeading	label	
 cardGateStripNote		
+cardGotIt		
+cardGotItRest		
+cardGotItRestRecord	key	
 cardHeadMoreProjects	count	
 cardHeadMoreProjectsLabel	count	count
 cardHeadProject	key	

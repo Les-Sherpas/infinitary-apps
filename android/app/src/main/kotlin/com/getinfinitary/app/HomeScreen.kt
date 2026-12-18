@@ -1493,7 +1493,7 @@ internal fun CardChoices(
     omitted: (JsonElement) -> Boolean = { false },
 ) {
     val actions = card.actions.filterNot(omitted)
-    val noteLabel = card.value["noteDone"]["label"].text.takeIf { card.actions.isEmpty() && !card.isPast }
+    val noteLabel = card.noteDoneLabel.takeIf { card.actions.isEmpty() && !card.isPast }
     if (actions.isEmpty() && noteLabel == null) return
     val waits = card.waitsOnAnswers(reading)
     val chosen = pastChosen(card)

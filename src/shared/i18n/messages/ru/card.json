@@ -366,6 +366,9 @@
   "cardFirstmateCrewOnlyTitle": "Старпом перешёл на {model}",
   "cardGateStripHeading": "«{label}» разрешает один раз выполнить этот остановленный вызов",
   "cardGateStripNote": "До вашего нажатия ничего не выполняется. Для повторного такого же вызова нужно новое согласие.",
+  "cardGotIt": "Понятно",
+  "cardGotItRest": "Понятно · заметка остаётся сохранённой",
+  "cardGotItRestRecord": "Понятно · заметка остаётся в журнале задачи {key}",
   "cardHeadMoreProjects": "+{count}",
   "cardHeadMoreProjectsLabel": {
     "plural": "count",

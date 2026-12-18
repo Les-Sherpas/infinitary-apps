@@ -830,6 +830,9 @@
 "cardFirstmateCrewOnlyTitle" = "Tu primer oficial pasó a %1$@";
 "cardGateStripHeading" = "%1$@ deja que esta llamada detenida se ejecute una vez";
 "cardGateStripNote" = "Nada se ejecuta antes de tu clic. La misma llamada otra vez necesita otro sí.";
+"cardGotIt" = "Entendido";
+"cardGotItRest" = "Entendido · la nota queda guardada";
+"cardGotItRestRecord" = "Entendido · la nota queda en el registro de %1$@";
 "cardHeadMoreProjects" = "+%1$@";
 "cardHeadProject" = "Proyecto %1$@";
 "cardHeadingAfter" = "Después";

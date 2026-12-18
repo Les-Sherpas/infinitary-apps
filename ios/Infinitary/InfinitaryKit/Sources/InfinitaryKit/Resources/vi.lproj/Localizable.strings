@@ -830,6 +830,9 @@
 "cardFirstmateCrewOnlyTitle" = "Thuyền phó của bạn đã chuyển sang %1$@";
 "cardGateStripHeading" = "%1$@ cho lệnh gọi bị dừng này chạy một lần";
 "cardGateStripNote" = "Không có gì chạy trước khi bạn nhấp. Cùng lệnh gọi đó lần sau cần một lần đồng ý khác.";
+"cardGotIt" = "Đã hiểu";
+"cardGotItRest" = "Đã hiểu · ghi chú vẫn được lưu";
+"cardGotItRestRecord" = "Đã hiểu · ghi chú được giữ lại trong hồ sơ của %1$@";
 "cardHeadMoreProjects" = "+%1$@";
 "cardHeadProject" = "Dự án %1$@";
 "cardHeadingAfter" = "Sau";
