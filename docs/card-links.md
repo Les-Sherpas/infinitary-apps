@@ -53,7 +53,7 @@ The app's own scripts - the bridge and the vote script - run everywhere.
 
 ## Votes
 
-`FRAME_VOTE_SCRIPT` runs inside the frame beside the bridge, and the app's own view of a shared card runs it read-only.
+`FRAME_VOTE_SCRIPT` runs inside the frame beside the bridge; the app's own view of a shared card runs `FRAME_VOTE_AUTHOR_SCRIPT`, which only draws counts ("What came in from the link").
 It finds the card's questions (radio groups, checkbox groups and selects), tells the page about them, and turns a press on an option into a vote message; the option itself changes only when the page's next state says so.
 The page draws each question's state into the card: a share bar and a count beside each option, which option is this browser's, and a line under the question.
 
@@ -179,6 +179,24 @@ Reset Infinitary ends every open link first, and its question says how many; a l
 Purge task data ends the links of the cards it removes.
 The links, their owner keys and link keys are kept in `firstmate.db` (docs/saved-data-compatibility.md, "Card links"); a link past its days is forgotten.
 
+### What came in from the link
+
+A shared card in the app shows how many votes and notes its link has, as a count beside Share; pressing it opens From the link, a view beside the card.
+The card's own frame draws a count beside each option and the card's buttons a count beside their label, and nothing is ever picked for the person.
+From the link lists every vote with the names of its voters, every note with its place on the card, its replies, Use in my reply and Remove, and what sits on an earlier version.
+It works on open and past cards and in every window; `cards.link-input` opens it from the keyboard.
+
+The app reads the service as the link's owner: `GET /v1/links/:id/items` once a link is made, on start and when the computer wakes, then the link's owner socket for each change (`src/core/cardLinks/cardLinkInput.ts`).
+It opens the notes with the link's key and keeps what came in, in three tables in `firstmate.db` that `cardLinkInputStore.ts` alone writes; after the link ends, what came in stays until the card is purged.
+A vote matches its option by question name and option value, so after Update link a vote on a kept option still counts; the rest sit under "On an earlier version".
+A vote's voter name comes from the same browser's notes, and a note's name always reads "(name not checked)".
+
+Viewers' words are strangers' words.
+They are drawn as plain text, never as markup, and reach only the windows: no prompt, search, report or record the first mate or a crewmate reads holds them (`cardLinkInput.reach.bounded.test.ts`).
+Use in my reply quotes one note into the card's unsent reply, or the main message box for a past card, marked as a viewer's words; only the person sends it.
+New input changes counts and raises no card and no notification.
+Remove deletes a note and its replies from the page and the app.
+
 ## Words
 
 Every word the page shows is in the catalog's `share` area, in every catalog language (docs/i18n.md).
@@ -202,3 +220,4 @@ Its setup builds the page for local addresses, makes each card in `tests/share-p
 The tests run against a stand-in of the share service (`tests/share-page/standIn.ts`), which follows the service's rules for what a viewer sees, its keep-alive and its close after ten refused messages; with `SHARE_SERVICE=http://localhost:8787` they run against the service itself under `wrangler dev` (docs/share-service.md there), set up as that page says with `SHARE_OPERATOR_TOKEN` naming its operator token, so the Report test reads the operators' list; the pause test sends three reports, each naming a different network in `CF-Connecting-IP`.
 `tests/share-page/kept.spec.ts` makes every kind of request and message the page sends once, and checks that the link's key goes out only in a Report and that a typed name or note never reaches the card's frame.
 `tests/share-page/bundle.spec.ts` checks the release archive and the headers each part is served with.
+`tests/share-page/author-input.spec.ts` votes and writes a note in the browser and reads both through the app's reader within two seconds.

@@ -179,6 +179,15 @@ The frame's policy is unchanged: the part's script is an inline script of the se
 - The part goes in when the markup is built (`cardBodyMarkup`), before the window's mount or the phone's parent page hashes the body's scripts, so the policy pins exactly the code the build shipped.
 - The part's code is the same code a body could already carry inline, so a body gains no reach it did not have; the generator refuses a part whose code would close its own element or open a comment.
 
+## A shared card's counts (INF-14513)
+
+A card shared as a link shows in the app how many people of the link voted on each option (`docs/card-links.md`, "What came in from the link").
+A shared card's frame also runs `FRAME_VOTE_AUTHOR_SCRIPT`, the app's own drawing of those counts, pinned by `FRAME_VOTE_AUTHOR_SHA256` in the mount's policy and in the window's own policy, which srcdoc card frames inherit.
+
+- The drawing reads the card's questions and draws a count beside each option and a line under the question; it picks nothing and sends no vote.
+- The frame hears only numbers: no name or note from the link enters the card's frame, so the card's own scripts see counts at most.
+- The script is the app's own code, the same for every card; a body cannot supply or change it.
+
 ## Phone cards
 
 Both native WebKit views set `allowsLinkPreview = false`, so system long-press previews cannot load a link outside the card’s script policy.
