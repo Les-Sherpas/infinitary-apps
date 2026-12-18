@@ -4,6 +4,7 @@ import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.longOrNull
 import java.text.NumberFormat
 
 /**
@@ -177,15 +178,18 @@ object PhoneCardLinks {
         }
     }
 
-    /** One shared card's count of what came in, and the revision that grows with each change to it. */
-    data class Counts(val votes: Int, val notes: Int, val revision: Int)
+    /**
+     * One shared card's count of what came in, and the revision that grows with each change to it. The computer seeds the
+     * revision from its clock in milliseconds, past an `Int`, so it is read whole as a `Long`.
+     */
+    data class Counts(val votes: Int, val notes: Int, val revision: Long)
 
     /** `inf:card-link-input:counts` and its push, by card id. */
     fun counts(value: JsonElement?): Map<String, Counts>? {
         if (value !is JsonObject) return null
         return value["cards"].list.mapNotNull { c ->
             val id = c["cardId"].text ?: return@mapNotNull null
-            id to Counts(c["votes"].whole ?: 0, c["notes"].whole ?: 0, c["revision"].whole ?: 0)
+            id to Counts(c["votes"].whole ?: 0, c["notes"].whole ?: 0, (c["revision"] as? JsonPrimitive)?.takeIf { !it.isString }?.longOrNull ?: 0L)
         }.toMap()
     }
 

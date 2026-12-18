@@ -110,10 +110,11 @@ class PhoneCardLinksTest {
 
     private fun StandInComputer.asked(channel: PhoneRequest) = invokes.filter { it["channel"].text == channel.raw }
 
+    // The revisions are the computer's clock in milliseconds, as `CardLinkInput` seeds them, which an `Int` cannot hold.
     @Test fun aHomeListingTheChangesIsReadOnReachAndKeptByItsPushes() = runTest {
         val computer = StandInComputer(mapOf(
             PhoneRequest.`cardLinks`.raw to json(mapOf("disabled" to false, "links" to emptyList<Any>(), "allowance" to mapOf("inUse" to 0, "links" to 10, "days" to 30))),
-            PhoneRequest.`cardLinkCounts`.raw to json(mapOf("cards" to listOf(mapOf("cardId" to "c-1", "votes" to 1, "notes" to 0, "revision" to 1)))),
+            PhoneRequest.`cardLinkCounts`.raw to json(mapOf("cards" to listOf(mapOf("cardId" to "c-1", "votes" to 1, "notes" to 0, "revision" to 1797616361012)))),
             PhoneRequest.`cardLinkInput`.raw to json(mapOf("cardId" to "c-1", "votes" to 1, "notes" to 0, "questions" to listOf(
                 mapOf("name" to "often", "options" to listOf(mapOf("label" to "Every week", "count" to 1, "voters" to listOf(mapOf("key" to "v-1", "guest" to 1, "name" to "Ana"))))),
             ))),
@@ -124,12 +125,12 @@ class PhoneCardLinksTest {
         repeat(3) { computer.answer(); runCurrent() }
 
         assertEquals(PhoneCardLinks.View(false, emptyList(), PhoneCardLinks.Allowance(0, 10, 30, null)), session.cardLinks.value)
-        assertEquals(mapOf("c-1" to PhoneCardLinks.Counts(1, 0, 1)), session.cardLinkCounts.value)
+        assertEquals(mapOf("c-1" to PhoneCardLinks.Counts(1, 0, 1797616361012)), session.cardLinkCounts.value)
 
-        computer.frame("t" to "push", "seq" to 1, "channel" to "inf:card-link-input", "payload" to mapOf("cards" to listOf(mapOf("cardId" to "c-1", "votes" to 1, "notes" to 1, "revision" to 2))))
+        computer.frame("t" to "push", "seq" to 1, "channel" to "inf:card-link-input", "payload" to mapOf("cards" to listOf(mapOf("cardId" to "c-1", "votes" to 1, "notes" to 1, "revision" to 1797616361013))))
         computer.frame("t" to "push", "seq" to 2, "channel" to "inf:card-links", "payload" to mapOf("disabled" to true, "links" to emptyList<Any>(), "allowance" to mapOf("inUse" to 0, "links" to 10, "days" to 30)))
         runCurrent()
-        assertEquals(mapOf("c-1" to PhoneCardLinks.Counts(1, 1, 2)), session.cardLinkCounts.value)
+        assertEquals(mapOf("c-1" to PhoneCardLinks.Counts(1, 1, 1797616361013)), session.cardLinkCounts.value)
         assertTrue(session.cardLinks.value!!.disabled)
 
         val input = async { session.cardLinkInput("c-1") }
@@ -144,7 +145,7 @@ class PhoneCardLinksTest {
         session.start(); runCurrent()
         computer.welcome(seq = 0, catchUp = "reload"); runCurrent()
         repeat(3) { computer.answer(); runCurrent() }
-        computer.frame("t" to "push", "seq" to 1, "channel" to "inf:card-link-input", "payload" to mapOf("cards" to listOf(mapOf("cardId" to "c-1", "votes" to 1, "notes" to 1, "revision" to 2))))
+        computer.frame("t" to "push", "seq" to 1, "channel" to "inf:card-link-input", "payload" to mapOf("cards" to listOf(mapOf("cardId" to "c-1", "votes" to 1, "notes" to 1, "revision" to 1797616361013))))
         runCurrent()
 
         assertNull(session.cardLinks.value)
