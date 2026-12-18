@@ -1,0 +1,21 @@
+{
+  "entries": [
+    {
+      "id": "integration-row-arrow-at-end",
+      "kind": "improvement",
+      "area": "settings",
+      "title": "Each row in Settings → Integrations now ends with its arrow",
+      "body": "The arrow that opens a sign-in or connection in Settings → Integrations now sits at the row's end, after its ⋯ menu, as it does on the app's other rows that open in place. Before, it sat right after the row's name. You can also click anywhere on the row's empty space to open or close it.",
+      "picture": {
+        "dark": "integration-row-arrow-at-end-dark.webp",
+        "light": "integration-row-arrow-at-end-light.webp",
+        "alt": "Settings, Integrations: the GitHub sign-in under Where your projects live and the Notes server under Connections, each row ending with its ⋯ menu and then a small down arrow at the far right"
+      },
+      "noDocsSite": "The Integrations page says to open a row to see its actions and never names where the arrow sits; its pictures show the arrow beside the name, a detail the page does not explain.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}
