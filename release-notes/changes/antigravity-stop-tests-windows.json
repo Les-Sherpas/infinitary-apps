@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "antigravity-stop-tests-windows",
+      "reason": "Test-only: the Antigravity stop tests now see a stopped program end on Windows, where it never hears a stop, and keep their stop record check on macOS and Linux; no app behavior changes."
+    }
+  ]
+}
