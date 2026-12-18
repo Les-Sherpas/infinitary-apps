@@ -133,7 +133,7 @@ type Computer = {
   holdFirst?: boolean;
   /** Each order as the computer heard it. */
   orders: { channel: string; args: unknown }[];
-  /** Orders on their way there now, and the most at once. */
+  /** Orders on their way there now, each from the moment it is heard, and the most at once. */
   inFlight: number;
   mostInFlight: number;
   /** Runs as each order reaches the computer, before it is answered. */
@@ -193,12 +193,12 @@ function stream(
         // As over the connection: the order and its answer cross as JSON.
         const order = JSON.parse(JSON.stringify(args));
         there.orders.push({ channel, args: order });
-        there.onOrder?.(channel);
-        const gate = there.gate;
         there.inFlight += 1;
         there.mostInFlight = Math.max(there.mostInFlight, there.inFlight);
         let answer: unknown;
         try {
+          there.onOrder?.(channel);
+          const gate = there.gate;
           if (gate) {
             await gate;
             if (!there.reach) throw new DeviceOutOfReachError();
@@ -1534,12 +1534,13 @@ describe("turning a copy off while its full copy crosses", () => {
    * `stopAt`th order. From that order on, every order heard waits on the
    * link until a moment after the stop; with `cut`, the link drops
    * meanwhile, losing them, and comes back. With `second`, another named
-   * computer is out of reach throughout. For a copy never stopped, answers
-   * how many orders its full copy asked, through its last full part.
+   * computer is out of reach throughout. With `handover`, it is turned off
+   * while the link is still taking that order. For a copy never stopped,
+   * answers how many orders its full copy asked, through its last full part.
    */
   async function copyStopped(
     stopAt: number | null,
-    setup: { second?: boolean; cut?: boolean } = {},
+    setup: { second?: boolean; cut?: boolean; handover?: boolean } = {},
   ): Promise<number> {
     const at = home();
     largeRecord(at);
@@ -1553,16 +1554,19 @@ describe("turning a copy off while its full copy crosses", () => {
     let release = () => {};
     const onItsWayAtDrop: number[] = [];
     one.onOrder = (channel) => {
-      if (channel === STANDBY_DROP_ORDER) onItsWayAtDrop.push(one.inFlight);
+      // Besides the drop itself.
+      if (channel === STANDBY_DROP_ORDER) onItsWayAtDrop.push(one.inFlight - 1);
       if (one.orders.length !== stopAt) return;
       one.gate = new Promise((resolve) => {
         release = resolve;
       });
-      // Once this order is on its way, as the switch's click comes in its own turn.
-      queueMicrotask(() => {
+      const turnOff = () => {
         heardAtStop = one.orders.length;
         s.name("one", false);
-      });
+      };
+      // Without `handover`, once this order is on its way, as the switch's click comes in its own turn.
+      if (setup.handover) turnOff();
+      else queueMicrotask(turnOff);
     };
     s.name("one", true);
     if (stopAt === null) {
@@ -1596,13 +1600,14 @@ describe("turning a copy off while its full copy crosses", () => {
     return one.orders.length;
   }
 
-  it("a copy turned off at any order of its full copy is asked nothing more, and its drop comes after every order on its way", {
+  it("a copy turned off at any order of its full copy, while the link takes it or after, is asked nothing more, and its drop comes after every order on its way", {
     timeout: 120_000,
   }, async () => {
     const orders = await copyStopped(null);
     // The bound: every order a whole copy asks, its hello, lacks, packs, pieces and full parts.
     expect(orders).toBeGreaterThan(8);
-    for (let stopAt = 1; stopAt <= orders; stopAt++) await copyStopped(stopAt);
+    for (const handover of [false, true])
+      for (let stopAt = 1; stopAt <= orders; stopAt++) await copyStopped(stopAt, { handover });
   });
 
   it("with another computer still named, a copy turned off at any order puts nothing back there and keeps no copy time", {

@@ -1130,13 +1130,23 @@ export class StandbyStream {
    */
   private ask(follower: Follower, channel: string, args: unknown): Promise<unknown> {
     if (follower.stopped || this.disposed) return Promise.reject(new CopyStopped());
-    const asked = this.host.ask(follower.deviceId, channel, args);
-    const answered = asked.then(
-      () => {},
-      () => {},
-    );
+    // On its way before it is handed over: a stop heard while the link takes
+    // the order still finds it, and the drop waits for its answer.
+    let answer = () => {};
+    const answered = new Promise<void>((resolve) => {
+      answer = resolve;
+    });
     follower.onItsWay.add(answered);
     void answered.then(() => follower.onItsWay.delete(answered));
+    let asked: Promise<unknown>;
+    try {
+      asked = this.host.ask(follower.deviceId, channel, args);
+    } catch (error) {
+      // A link that refused at once took nothing, so it holds no drop back.
+      answer();
+      throw error;
+    }
+    asked.then(answer, answer);
     return asked;
   }
 
