@@ -392,8 +392,38 @@
   "cardLeaveHide": "Ocultar",
   "cardLeaveHidePanelRest": "Ocultar · la vista sigue disponible",
   "cardLeaveHideRest": "Ocultar · la tarea sigue",
+  "cardLinkInputEmpty": "Todavía no ha llegado nada desde el enlace.",
+  "cardLinkInputLead": "Esto lo escribieron personas con el enlace. Los nombres son los que escribieron y nadie los comprobó.",
+  "cardLinkInputOpen": "Desde el enlace: {counts}",
+  "cardLinkInputTitle": "Desde el enlace",
+  "cardLinkInputVotes": "Votos",
+  "cardLinkNoteCount": {
+    "plural": "count",
+    "one": "{count} nota",
+    "many": "{count} de notas",
+    "other": "{count} notas"
+  },
+  "cardLinkNoteOnCard": "Sobre toda la tarjeta",
+  "cardLinkNoteOnPicture": "Sobre una imagen",
+  "cardLinkNoteOnWords": "Sobre «{excerpt}»",
+  "cardLinkNoteQuote": "Una persona con el enlace, {who}, escribió:",
+  "cardLinkNoteRemove": "Quitar",
+  "cardLinkNoteRemoveFailed": "No se pudo conectar con el servicio para compartir. La nota no se quitó.",
+  "cardLinkNoteUse": "Usar en mi respuesta",
   "cardLinkRefused": "Infinitary no abrió esta dirección",
   "cardLinkRefusedDismiss": "Descartar",
+  "cardLinkVoteCount": {
+    "plural": "count",
+    "one": "{count} voto",
+    "many": "{count} de votos",
+    "other": "{count} votos"
+  },
+  "cardLinkVotesFromLink": {
+    "plural": "count",
+    "one": "{count} voto desde el enlace",
+    "many": "{count} de votos desde el enlace",
+    "other": "{count} votos desde el enlace"
+  },
   "cardModelAndEffort": "{model} · Razonamiento: {level}",
   "cardModelCreditsMove": "¿Pasar a tu primer oficial a {model} hasta entonces?",
   "cardModelCreditsOthers": "Sus otros modelos aún tienen asignación, y tus mensajes se guardan.",

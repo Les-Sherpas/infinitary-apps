@@ -857,6 +857,18 @@
 "cardLeaveHide" = "Hide";
 "cardLeaveHidePanelRest" = "Hide · the view stays available";
 "cardLeaveHideRest" = "Hide · the task goes on";
+"cardLinkInputEmpty" = "Nothing has come in from the link yet.";
+"cardLinkInputLead" = "People with the link wrote these. Names are what they typed, and nobody checked them.";
+"cardLinkInputOpen" = "From the link: %1$@";
+"cardLinkInputTitle" = "From the link";
+"cardLinkInputVotes" = "Votes";
+"cardLinkNoteOnCard" = "On the whole card";
+"cardLinkNoteOnPicture" = "On a picture";
+"cardLinkNoteOnWords" = "On “%1$@”";
+"cardLinkNoteQuote" = "A viewer of the link, %1$@, wrote:";
+"cardLinkNoteRemove" = "Remove";
+"cardLinkNoteRemoveFailed" = "The share service could not be reached. The note was not removed.";
+"cardLinkNoteUse" = "Use in my reply";
 "cardLinkRefused" = "Infinitary did not open this address";
 "cardLinkRefusedDismiss" = "Dismiss";
 "cardModelAndEffort" = "%2$@ · Reasoning: %1$@";
@@ -1222,6 +1234,8 @@
 "commandCardsFindWords" = "search, look for, words, text, match, highlight";
 "commandCardsGoTo" = "Go to a card";
 "commandCardsGoToWords" = "switch, open, jump, list";
+"commandCardsLinkInput" = "Show what came in from the link";
+"commandCardsLinkInputWords" = "votes, notes, viewers, comments, link, web";
 "commandCardsMaximize" = "Maximize or restore card";
 "commandCardsMaximizeWords" = "full, screen, enlarge, expand, bigger";
 "commandCardsMinimize" = "Put card aside";
@@ -4348,6 +4362,7 @@
 "refuseThisCardIsPlayingNoSound" = "This card is not playing a sound";
 "refuseThisCardIsWorking" = "This card is working";
 "refuseThisCardTakesNoReply" = "This card takes no reply";
+"refuseThisCardWasNeverShared" = "This card was never shared as a link";
 "refuseThisIsTheOnlyCard" = "This is the only card";
 "resetCommandDone" = "Infinitary is reset. It opens on the welcome screen next time.";
 "resetCommandHelp" = "Deletes everything Infinitary keeps here, once you confirm it is you.";

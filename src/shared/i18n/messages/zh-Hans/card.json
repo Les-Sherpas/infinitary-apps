@@ -348,8 +348,32 @@
   "cardLeaveHide": "隐藏",
   "cardLeaveHidePanelRest": "隐藏 · 视图仍可使用",
   "cardLeaveHideRest": "隐藏 · 任务继续进行",
+  "cardLinkInputEmpty": "链接那边还没有任何内容。",
+  "cardLinkInputLead": "这些是持有链接的人写的。名字是他们自己输入的，没有人核实过。",
+  "cardLinkInputOpen": "来自链接：{counts}",
+  "cardLinkInputTitle": "来自链接",
+  "cardLinkInputVotes": "投票",
+  "cardLinkNoteCount": {
+    "plural": "count",
+    "other": "{count} 条笔记"
+  },
+  "cardLinkNoteOnCard": "针对整张卡片",
+  "cardLinkNoteOnPicture": "针对一张图片",
+  "cardLinkNoteOnWords": "针对“{excerpt}”",
+  "cardLinkNoteQuote": "一位查看链接的人（{who}）写道：",
+  "cardLinkNoteRemove": "移除",
+  "cardLinkNoteRemoveFailed": "无法连接分享服务。笔记没有移除。",
+  "cardLinkNoteUse": "用在我的回复里",
   "cardLinkRefused": "Infinitary 没有打开此地址",
   "cardLinkRefusedDismiss": "关闭",
+  "cardLinkVoteCount": {
+    "plural": "count",
+    "other": "{count} 票"
+  },
+  "cardLinkVotesFromLink": {
+    "plural": "count",
+    "other": "来自链接的 {count} 票"
+  },
   "cardModelAndEffort": "{model} · 推理：{level}",
   "cardModelCreditsMove": "在那之前把你的大副改用 {model} 吗？",
   "cardModelCreditsOthers": "它的其他模型仍有额度，你的消息也已保存。",

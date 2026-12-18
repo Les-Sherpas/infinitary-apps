@@ -939,6 +939,60 @@
       <string>%1$ld outras partes abandonadas</string>
     </dict>
   </dict>
+  <key>cardLinkNoteCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld nota</string>
+      <key>many</key>
+      <string>%1$ld de notas</string>
+      <key>other</key>
+      <string>%1$ld notas</string>
+    </dict>
+  </dict>
+  <key>cardLinkVoteCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld voto</string>
+      <key>many</key>
+      <string>%1$ld de votos</string>
+      <key>other</key>
+      <string>%1$ld votos</string>
+    </dict>
+  </dict>
+  <key>cardLinkVotesFromLink</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld voto pelo link</string>
+      <key>many</key>
+      <string>%1$ld de votos pelo link</string>
+      <key>other</key>
+      <string>%1$ld votos pelo link</string>
+    </dict>
+  </dict>
   <key>cardNoteQueued</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

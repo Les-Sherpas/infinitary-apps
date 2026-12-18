@@ -1016,8 +1016,29 @@
     <string name="cardLeaveHide">숨기기</string>
     <string name="cardLeaveHidePanelRest">숨기기 · 보기는 계속 쓸 수 있어요</string>
     <string name="cardLeaveHideRest">숨기기 · 작업은 계속돼요</string>
+    <string name="cardLinkInputEmpty">링크에서 아직 아무것도 오지 않았어요.</string>
+    <string name="cardLinkInputLead">링크를 가진 사람들이 쓴 내용이에요. 이름은 직접 입력한 것이고 아무도 확인하지 않았어요.</string>
+    <string name="cardLinkInputOpen">링크에서: %1$s</string>
+    <string name="cardLinkInputTitle">링크에서</string>
+    <string name="cardLinkInputVotes">투표</string>
+    <plurals name="cardLinkNoteCount">
+        <item quantity="other">메모 %1$s개</item>
+    </plurals>
+    <string name="cardLinkNoteOnCard">카드 전체에 대해</string>
+    <string name="cardLinkNoteOnPicture">그림에 대해</string>
+    <string name="cardLinkNoteOnWords">“%1$s”에 대해</string>
+    <string name="cardLinkNoteQuote">링크를 본 사람(%1$s)이 쓴 내용:</string>
+    <string name="cardLinkNoteRemove">삭제</string>
+    <string name="cardLinkNoteRemoveFailed">공유 서비스에 연결하지 못했어요. 메모를 삭제하지 않았어요.</string>
+    <string name="cardLinkNoteUse">내 답장에 사용</string>
     <string name="cardLinkRefused">Infinitary가 이 주소를 열지 않았어요</string>
     <string name="cardLinkRefusedDismiss">닫기</string>
+    <plurals name="cardLinkVoteCount">
+        <item quantity="other">투표 %1$s개</item>
+    </plurals>
+    <plurals name="cardLinkVotesFromLink">
+        <item quantity="other">링크에서 온 투표 %1$s개</item>
+    </plurals>
     <string name="cardModelAndEffort">%2$s · 추론: %1$s</string>
     <string name="cardModelCreditsMove">그때까지 일등항해사를 %1$s(으)로 옮길까요?</string>
     <string name="cardModelCreditsOthers">다른 모델에는 아직 사용량이 남아 있고, 메시지는 저장돼 있어요.</string>
@@ -1432,6 +1453,8 @@
     <string name="commandCardsFindWords">검색, 찾기, 단어, 텍스트, 일치, 강조</string>
     <string name="commandCardsGoTo">카드로 이동</string>
     <string name="commandCardsGoToWords">전환, 열기, 이동, 목록</string>
+    <string name="commandCardsLinkInput">링크에서 온 내용 보기</string>
+    <string name="commandCardsLinkInputWords">투표, 메모, 사람, 댓글, 링크, 웹</string>
     <string name="commandCardsMaximize">카드 최대화 또는 복원</string>
     <string name="commandCardsMaximizeWords">전체, 화면, 확대, 펼치기, 크게</string>
     <string name="commandCardsMinimize">카드 치워 두기</string>
@@ -4903,6 +4926,7 @@
     <string name="refuseThisCardIsPlayingNoSound">이 카드는 소리를 재생하고 있지 않습니다</string>
     <string name="refuseThisCardIsWorking">이 카드는 처리 중이에요</string>
     <string name="refuseThisCardTakesNoReply">이 카드에는 답장할 수 없어요</string>
+    <string name="refuseThisCardWasNeverShared">이 카드는 링크로 공유된 적이 없어요</string>
     <string name="refuseThisIsTheOnlyCard">카드가 이것뿐이에요</string>
     <string name="resetCommandDone">Infinitary를 재설정했어요. 다음에 열면 환영 화면이 나와요.</string>
     <string name="resetCommandHelp">본인임을 확인하면 Infinitary가 여기에 보관한 모든 것을 지워요.</string>

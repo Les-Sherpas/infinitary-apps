@@ -857,6 +857,18 @@
 "cardLeaveHide" = "Ausblenden";
 "cardLeaveHidePanelRest" = "Ausblenden · die Ansicht bleibt verfügbar";
 "cardLeaveHideRest" = "Ausblenden · die Aufgabe geht weiter";
+"cardLinkInputEmpty" = "Über den Link ist noch nichts gekommen.";
+"cardLinkInputLead" = "Das haben Personen mit dem Link geschrieben. Namen sind, was sie eingegeben haben, und niemand hat sie geprüft.";
+"cardLinkInputOpen" = "Über den Link: %1$@";
+"cardLinkInputTitle" = "Über den Link";
+"cardLinkInputVotes" = "Stimmen";
+"cardLinkNoteOnCard" = "Zur ganzen Karte";
+"cardLinkNoteOnPicture" = "Zu einem Bild";
+"cardLinkNoteOnWords" = "Zu „%1$@“";
+"cardLinkNoteQuote" = "Eine Person mit dem Link, %1$@, schrieb:";
+"cardLinkNoteRemove" = "Entfernen";
+"cardLinkNoteRemoveFailed" = "Der Teilen-Dienst war nicht erreichbar. Die Notiz wurde nicht entfernt.";
+"cardLinkNoteUse" = "In meiner Antwort verwenden";
 "cardLinkRefused" = "Infinitary hat diese Adresse nicht geöffnet";
 "cardLinkRefusedDismiss" = "Ausblenden";
 "cardModelAndEffort" = "%2$@ · Denkaufwand: %1$@";
@@ -1222,6 +1234,8 @@
 "commandCardsFindWords" = "suchen, finden, Wörter, Text, Treffer, hervorheben";
 "commandCardsGoTo" = "Zu einer Karte wechseln";
 "commandCardsGoToWords" = "wechseln, öffnen, springen, auflisten";
+"commandCardsLinkInput" = "Zeigen, was über den Link kam";
+"commandCardsLinkInputWords" = "Stimmen, Notizen, Personen, Kommentare, Link, Web";
 "commandCardsMaximize" = "Karte maximieren oder wiederherstellen";
 "commandCardsMaximizeWords" = "Vollbild, Bildschirm, vergrößern, erweitern, größer";
 "commandCardsMinimize" = "Karte beiseitelegen";
@@ -4348,6 +4362,7 @@
 "refuseThisCardIsPlayingNoSound" = "Diese Karte spielt keinen Ton ab";
 "refuseThisCardIsWorking" = "Diese Karte arbeitet gerade";
 "refuseThisCardTakesNoReply" = "Diese Karte nimmt keine Antwort an";
+"refuseThisCardWasNeverShared" = "Diese Karte wurde nie als Link geteilt";
 "refuseThisIsTheOnlyCard" = "Das ist die einzige Karte";
 "resetCommandDone" = "Infinitary ist zurückgesetzt. Beim nächsten Mal öffnet es sich mit dem Willkommensbildschirm.";
 "resetCommandHelp" = "Löscht alles, was Infinitary hier aufbewahrt, sobald du bestätigst, dass du es bist.";

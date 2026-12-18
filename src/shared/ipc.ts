@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { cardDraftSchema } from "./cardDrafts";
+import { cardLinkInputCountsSchema } from "./cardLinkInput";
 import { cardLinksViewSchema } from "./cardLinks";
 import { cardOverlaySchema } from "./cardOverlay";
 import { cardsSnapshotSchema, cardThreadSchema } from "./cards";
@@ -428,6 +429,8 @@ export const pushContract = {
   "inf:sharing": { payload: sharingViewSchema, surface: "core" },
   // Cards shared as links and the allowance, whole, after every change (docs/card-links.md).
   "inf:card-links": { payload: cardLinksViewSchema, surface: "core" },
+  // Which cards have votes and notes from their links, and how many, whole, after every change; never the words.
+  "inf:card-link-input": { payload: cardLinkInputCountsSchema, surface: "core" },
   // The release notes the app showed, whole, after a new one is shown.
   "inf:release-notes": { payload: releaseNotesViewSchema, surface: "core" },
   // The sign-ins where projects live, whole, after every change (PR 1.2).

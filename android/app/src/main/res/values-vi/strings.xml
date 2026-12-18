@@ -1016,8 +1016,29 @@
     <string name="cardLeaveHide">Ẩn</string>
     <string name="cardLeaveHidePanelRest">Ẩn · chế độ xem vẫn có thể mở lại</string>
     <string name="cardLeaveHideRest">Ẩn · tác vụ vẫn tiếp tục</string>
+    <string name="cardLinkInputEmpty">Chưa có gì đến từ liên kết.</string>
+    <string name="cardLinkInputLead">Những người có liên kết đã viết những điều này. Tên là do họ tự nhập và chưa ai kiểm tra.</string>
+    <string name="cardLinkInputOpen">Từ liên kết: %1$s</string>
+    <string name="cardLinkInputTitle">Từ liên kết</string>
+    <string name="cardLinkInputVotes">Phiếu bầu</string>
+    <plurals name="cardLinkNoteCount">
+        <item quantity="other">%1$s ghi chú</item>
+    </plurals>
+    <string name="cardLinkNoteOnCard">Về cả thẻ</string>
+    <string name="cardLinkNoteOnPicture">Về một hình ảnh</string>
+    <string name="cardLinkNoteOnWords">Về “%1$s”</string>
+    <string name="cardLinkNoteQuote">Một người xem liên kết, %1$s, đã viết:</string>
+    <string name="cardLinkNoteRemove">Gỡ</string>
+    <string name="cardLinkNoteRemoveFailed">Không kết nối được với dịch vụ chia sẻ. Ghi chú chưa được gỡ.</string>
+    <string name="cardLinkNoteUse">Dùng trong câu trả lời của tôi</string>
     <string name="cardLinkRefused">Infinitary không mở địa chỉ này</string>
     <string name="cardLinkRefusedDismiss">Bỏ qua</string>
+    <plurals name="cardLinkVoteCount">
+        <item quantity="other">%1$s phiếu</item>
+    </plurals>
+    <plurals name="cardLinkVotesFromLink">
+        <item quantity="other">%1$s phiếu từ liên kết</item>
+    </plurals>
     <string name="cardModelAndEffort">%2$s · Suy luận: %1$s</string>
     <string name="cardModelCreditsMove">Chuyển thuyền phó của bạn sang %1$s cho đến lúc đó?</string>
     <string name="cardModelCreditsOthers">Các mô hình khác của tài khoản vẫn còn hạn mức, và tin nhắn của bạn được giữ lại.</string>
@@ -1432,6 +1453,8 @@
     <string name="commandCardsFindWords">tìm kiếm, tìm, từ, văn bản, khớp, tô sáng</string>
     <string name="commandCardsGoTo">Đi tới một thẻ</string>
     <string name="commandCardsGoToWords">chuyển, mở, nhảy tới, danh sách</string>
+    <string name="commandCardsLinkInput">Xem những gì đến từ liên kết</string>
+    <string name="commandCardsLinkInputWords">phiếu bầu, ghi chú, người xem, bình luận, liên kết, web</string>
     <string name="commandCardsMaximize">Phóng to hoặc khôi phục thẻ</string>
     <string name="commandCardsMaximizeWords">toàn màn hình, phóng to, mở rộng, lớn hơn</string>
     <string name="commandCardsMinimize">Đặt thẻ sang một bên</string>
@@ -4903,6 +4926,7 @@
     <string name="refuseThisCardIsPlayingNoSound">Thẻ này không phát âm thanh nào</string>
     <string name="refuseThisCardIsWorking">Thẻ này đang xử lý</string>
     <string name="refuseThisCardTakesNoReply">Thẻ này không nhận phản hồi</string>
+    <string name="refuseThisCardWasNeverShared">Thẻ này chưa từng được chia sẻ dưới dạng liên kết</string>
     <string name="refuseThisIsTheOnlyCard">Đây là thẻ duy nhất</string>
     <string name="resetCommandDone">Đã đặt lại Infinitary. Ứng dụng sẽ mở ở màn hình chào mừng vào lần tới.</string>
     <string name="resetCommandHelp">Xóa mọi thứ Infinitary lưu tại đây, sau khi bạn xác nhận chính là bạn.</string>

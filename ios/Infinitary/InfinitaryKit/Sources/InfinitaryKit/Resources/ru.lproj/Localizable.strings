@@ -857,6 +857,18 @@
 "cardLeaveHide" = "Скрыть";
 "cardLeaveHidePanelRest" = "Скрыть · вид остаётся доступен";
 "cardLeaveHideRest" = "Скрыть · задача продолжается";
+"cardLinkInputEmpty" = "По ссылке пока ничего не пришло.";
+"cardLinkInputLead" = "Это написали люди со ссылкой. Имена — то, что они ввели сами, их никто не проверял.";
+"cardLinkInputOpen" = "Пришло по ссылке: %1$@";
+"cardLinkInputTitle" = "Пришло по ссылке";
+"cardLinkInputVotes" = "Голоса";
+"cardLinkNoteOnCard" = "О всей карточке";
+"cardLinkNoteOnPicture" = "К картинке";
+"cardLinkNoteOnWords" = "К «%1$@»";
+"cardLinkNoteQuote" = "Человек со ссылкой, %1$@, написал:";
+"cardLinkNoteRemove" = "Убрать";
+"cardLinkNoteRemoveFailed" = "Не удалось связаться с сервисом общего доступа. Заметка не убрана.";
+"cardLinkNoteUse" = "Добавить в мой ответ";
 "cardLinkRefused" = "Infinitary не открыл этот адрес";
 "cardLinkRefusedDismiss" = "Закрыть";
 "cardModelAndEffort" = "%2$@ · Рассуждение: %1$@";
@@ -1222,6 +1234,8 @@
 "commandCardsFindWords" = "поиск, искать, слова, текст, совпадение, выделить";
 "commandCardsGoTo" = "Перейти к карточке";
 "commandCardsGoToWords" = "переключить, открыть, перейти, список";
+"commandCardsLinkInput" = "Показать, что пришло по ссылке";
+"commandCardsLinkInputWords" = "голоса, заметки, люди, комментарии, ссылка, веб";
 "commandCardsMaximize" = "Развернуть или восстановить карточку";
 "commandCardsMaximizeWords" = "полный, экран, увеличить, развернуть, больше";
 "commandCardsMinimize" = "Свернуть карточку";
@@ -4348,6 +4362,7 @@
 "refuseThisCardIsPlayingNoSound" = "Эта карточка не воспроизводит звук";
 "refuseThisCardIsWorking" = "Эта карточка ещё выполняет действие";
 "refuseThisCardTakesNoReply" = "Эта карточка не принимает ответов";
+"refuseThisCardWasNeverShared" = "Этой карточкой никогда не делились по ссылке";
 "refuseThisIsTheOnlyCard" = "Это единственная карточка";
 "resetCommandDone" = "Приложение Infinitary сброшено. В следующий раз оно откроется на экране приветствия.";
 "resetCommandHelp" = "Удаляет всё, что Infinitary хранит здесь, после того как вы подтвердите, что это вы.";

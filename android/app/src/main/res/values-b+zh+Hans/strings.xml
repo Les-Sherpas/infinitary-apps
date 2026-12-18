@@ -1016,8 +1016,29 @@
     <string name="cardLeaveHide">隐藏</string>
     <string name="cardLeaveHidePanelRest">隐藏 · 视图仍可使用</string>
     <string name="cardLeaveHideRest">隐藏 · 任务继续进行</string>
+    <string name="cardLinkInputEmpty">链接那边还没有任何内容。</string>
+    <string name="cardLinkInputLead">这些是持有链接的人写的。名字是他们自己输入的，没有人核实过。</string>
+    <string name="cardLinkInputOpen">来自链接：%1$s</string>
+    <string name="cardLinkInputTitle">来自链接</string>
+    <string name="cardLinkInputVotes">投票</string>
+    <plurals name="cardLinkNoteCount">
+        <item quantity="other">%1$s 条笔记</item>
+    </plurals>
+    <string name="cardLinkNoteOnCard">针对整张卡片</string>
+    <string name="cardLinkNoteOnPicture">针对一张图片</string>
+    <string name="cardLinkNoteOnWords">针对“%1$s”</string>
+    <string name="cardLinkNoteQuote">一位查看链接的人（%1$s）写道：</string>
+    <string name="cardLinkNoteRemove">移除</string>
+    <string name="cardLinkNoteRemoveFailed">无法连接分享服务。笔记没有移除。</string>
+    <string name="cardLinkNoteUse">用在我的回复里</string>
     <string name="cardLinkRefused">Infinitary 没有打开此地址</string>
     <string name="cardLinkRefusedDismiss">关闭</string>
+    <plurals name="cardLinkVoteCount">
+        <item quantity="other">%1$s 票</item>
+    </plurals>
+    <plurals name="cardLinkVotesFromLink">
+        <item quantity="other">来自链接的 %1$s 票</item>
+    </plurals>
     <string name="cardModelAndEffort">%2$s · 推理：%1$s</string>
     <string name="cardModelCreditsMove">在那之前把你的大副改用 %1$s 吗？</string>
     <string name="cardModelCreditsOthers">它的其他模型仍有额度，你的消息也已保存。</string>
@@ -1432,6 +1453,8 @@
     <string name="commandCardsFindWords">搜索, 查找, 文字, 文本, 匹配, 高亮</string>
     <string name="commandCardsGoTo">前往卡片</string>
     <string name="commandCardsGoToWords">切换, 打开, 跳转, 列表</string>
+    <string name="commandCardsLinkInput">查看来自链接的内容</string>
+    <string name="commandCardsLinkInputWords">投票, 笔记, 查看者, 评论, 链接, 网页</string>
     <string name="commandCardsMaximize">最大化或还原卡片</string>
     <string name="commandCardsMaximizeWords">全屏, 屏幕, 放大, 展开, 更大</string>
     <string name="commandCardsMinimize">把卡片放到一边</string>
@@ -4903,6 +4926,7 @@
     <string name="refuseThisCardIsPlayingNoSound">这张卡片没有在播放声音</string>
     <string name="refuseThisCardIsWorking">这张卡片正在处理中</string>
     <string name="refuseThisCardTakesNoReply">这张卡片不接受回复</string>
+    <string name="refuseThisCardWasNeverShared">这张卡片从未以链接分享</string>
     <string name="refuseThisIsTheOnlyCard">这是唯一一张卡片</string>
     <string name="resetCommandDone">Infinitary 已重置。下次打开时会显示欢迎界面。</string>
     <string name="resetCommandHelp">确认是你本人后，删除 Infinitary 在这里保存的一切。</string>

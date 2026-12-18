@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "see-votes-and-notes-from-a-link",
+      "reason": "A shared card's counts, the From the link view and the counts beside its buttons are built here, but the share service takes no links until sharing opens, so no card is shared yet; the note and the help pages come with the change that opens sharing."
+    }
+  ]
+}

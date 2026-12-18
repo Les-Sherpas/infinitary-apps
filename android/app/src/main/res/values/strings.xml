@@ -1068,8 +1068,32 @@
     <string name="cardLeaveHide">Hide</string>
     <string name="cardLeaveHidePanelRest">Hide · the view stays available</string>
     <string name="cardLeaveHideRest">Hide · the task goes on</string>
+    <string name="cardLinkInputEmpty">Nothing has come in from the link yet.</string>
+    <string name="cardLinkInputLead">People with the link wrote these. Names are what they typed, and nobody checked them.</string>
+    <string name="cardLinkInputOpen">From the link: %1$s</string>
+    <string name="cardLinkInputTitle">From the link</string>
+    <string name="cardLinkInputVotes">Votes</string>
+    <plurals name="cardLinkNoteCount">
+        <item quantity="one">%1$s note</item>
+        <item quantity="other">%1$s notes</item>
+    </plurals>
+    <string name="cardLinkNoteOnCard">On the whole card</string>
+    <string name="cardLinkNoteOnPicture">On a picture</string>
+    <string name="cardLinkNoteOnWords">On “%1$s”</string>
+    <string name="cardLinkNoteQuote">A viewer of the link, %1$s, wrote:</string>
+    <string name="cardLinkNoteRemove">Remove</string>
+    <string name="cardLinkNoteRemoveFailed">The share service could not be reached. The note was not removed.</string>
+    <string name="cardLinkNoteUse">Use in my reply</string>
     <string name="cardLinkRefused">Infinitary did not open this address</string>
     <string name="cardLinkRefusedDismiss">Dismiss</string>
+    <plurals name="cardLinkVoteCount">
+        <item quantity="one">%1$s vote</item>
+        <item quantity="other">%1$s votes</item>
+    </plurals>
+    <plurals name="cardLinkVotesFromLink">
+        <item quantity="one">%1$s vote from the link</item>
+        <item quantity="other">%1$s votes from the link</item>
+    </plurals>
     <string name="cardModelAndEffort">%2$s · Reasoning: %1$s</string>
     <string name="cardModelCreditsMove">Move your first mate to %1$s until then?</string>
     <string name="cardModelCreditsOthers">Its other models still have allowance, and your messages are kept.</string>
@@ -1501,6 +1525,8 @@
     <string name="commandCardsFindWords">search, look for, words, text, match, highlight</string>
     <string name="commandCardsGoTo">Go to a card</string>
     <string name="commandCardsGoToWords">switch, open, jump, list</string>
+    <string name="commandCardsLinkInput">Show what came in from the link</string>
+    <string name="commandCardsLinkInputWords">votes, notes, viewers, comments, link, web</string>
     <string name="commandCardsMaximize">Maximize or restore card</string>
     <string name="commandCardsMaximizeWords">full, screen, enlarge, expand, bigger</string>
     <string name="commandCardsMinimize">Put card aside</string>
@@ -5087,6 +5113,7 @@
     <string name="refuseThisCardIsPlayingNoSound">This card is not playing a sound</string>
     <string name="refuseThisCardIsWorking">This card is working</string>
     <string name="refuseThisCardTakesNoReply">This card takes no reply</string>
+    <string name="refuseThisCardWasNeverShared">This card was never shared as a link</string>
     <string name="refuseThisIsTheOnlyCard">This is the only card</string>
     <string name="resetCommandDone">Infinitary is reset. It opens on the welcome screen next time.</string>
     <string name="resetCommandHelp">Deletes everything Infinitary keeps here, once you confirm it is you.</string>

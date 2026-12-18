@@ -857,6 +857,18 @@
 "cardLeaveHide" = "إخفاء";
 "cardLeaveHidePanelRest" = "إخفاء · يبقى العرض متاحًا";
 "cardLeaveHideRest" = "إخفاء · تستمر المهمة";
+"cardLinkInputEmpty" = "لم يصل شيء من الرابط بعد.";
+"cardLinkInputLead" = "كتب هذا أشخاص لديهم الرابط. الأسماء هي ما كتبوه، ولم يتحقق منها أحد.";
+"cardLinkInputOpen" = "من الرابط: %1$@";
+"cardLinkInputTitle" = "من الرابط";
+"cardLinkInputVotes" = "الأصوات";
+"cardLinkNoteOnCard" = "على البطاقة كلها";
+"cardLinkNoteOnPicture" = "على صورة";
+"cardLinkNoteOnWords" = "على «%1$@»";
+"cardLinkNoteQuote" = "كتب أحد من لديهم الرابط، %1$@:";
+"cardLinkNoteRemove" = "إزالة";
+"cardLinkNoteRemoveFailed" = "تعذّر الوصول إلى خدمة المشاركة. لم تُزَل الملاحظة.";
+"cardLinkNoteUse" = "استخدمها في ردّي";
 "cardLinkRefused" = "لم يفتح Infinitary هذا العنوان";
 "cardLinkRefusedDismiss" = "تجاهل";
 "cardModelAndEffort" = "%2$@ · الاستدلال: %1$@";
@@ -1222,6 +1234,8 @@
 "commandCardsFindWords" = "بحث, إيجاد, كلمات, نص, تطابق, تمييز";
 "commandCardsGoTo" = "الانتقال إلى بطاقة";
 "commandCardsGoToWords" = "تبديل, فتح, انتقال, قائمة";
+"commandCardsLinkInput" = "عرض ما وصل من الرابط";
+"commandCardsLinkInputWords" = "أصوات, ملاحظات, أشخاص, تعليقات, رابط, ويب";
 "commandCardsMaximize" = "تكبير البطاقة أو استعادتها";
 "commandCardsMaximizeWords" = "كامل, شاشة, تكبير, توسيع, أكبر";
 "commandCardsMinimize" = "وضع البطاقة جانبًا";
@@ -4348,6 +4362,7 @@
 "refuseThisCardIsPlayingNoSound" = "هذه البطاقة لا تشغّل صوتًا";
 "refuseThisCardIsWorking" = "هذه البطاقة قيد العمل";
 "refuseThisCardTakesNoReply" = "هذه البطاقة لا تقبل ردًا";
+"refuseThisCardWasNeverShared" = "لم تُشارَك هذه البطاقة كرابط قط";
 "refuseThisIsTheOnlyCard" = "هذه البطاقة الوحيدة";
 "resetCommandDone" = "أُعيد تعيين Infinitary. سيفتح على شاشة الترحيب في المرة القادمة.";
 "resetCommandHelp" = "يحذف كل ما يحتفظ به Infinitary هنا، بعد أن تؤكد أنك أنت.";

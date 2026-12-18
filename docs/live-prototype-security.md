@@ -50,11 +50,11 @@ What changed is where a script-bearing body is served, not what the frame may do
   A body containing `<script>` is not rendered through srcdoc (it would inherit the app CSP, which admits no agent hash).
   The host serves it as a mount instead, and the markup goes out unchanged but for the WebRTC guard at the start of each script that runs: the registry parses it once with htmlparser2, writes the guard into every inline `<script>` that has no `src` and is not a data block, and pins the guarded texts' hashes into that mount's own CSP (`guardFrameScripts` in `src/shared/plugins/frameBodyGuard.ts`, served by `src/main/frames/frameMounts.ts`).
   A `<script src>` stays in the document and never loads - nothing hashed it and `default-src 'none'` refuses the fetch.
-  On the srcdoc vehicle the policy pins the bridge alone, so a script that arrives there runs never.
+  On the srcdoc vehicle the policy pins the bridge and, for a shared card, the app's vote drawing alone, so a script that arrives there runs never.
 - Policy.
-  The host serves the document with `frameCsp([...hashes])`, the existing seam template mounts use: `default-src 'none'`, no connect, media, frame, or worker source, `font-src app-frame:` and `img-src data: app-frame:` only, and `script-src` = the bridge hash plus that card's own script hashes.
+  The host serves the document with `frameCsp([...hashes])`, the existing seam template mounts use: `default-src 'none'`, no connect, media, frame, or worker source, `font-src app-frame:` and `img-src data: app-frame:` only, and `script-src` = the bridge hash plus that card's own script hashes, and on a shared card the vote drawing's hash.
   A script injected at run time has no hash and never executes (e2e).
-  The bridge is the only host-owned script a frame carries: the `fm.viz` figure helper was deleted with contract v2.5, which took its hash out of every scripted body's `script-src`, and a body that wants a figure hand-writes the SVG.
+  The bridge is the only host-owned script a frame carries, besides a shared card's vote drawing ("A shared card's counts" below): the `fm.viz` figure helper was deleted with contract v2.5, which took its hash out of every scripted body's `script-src`, and a body that wants a figure hand-writes the SVG.
 - Isolation.
   A card mount is served at a host of its own, `app-frame://card-<random id>/` (`FrameMountRegistry`, `CARD_MOUNT_CAP` on its own), not under `mount/`: a site is scheme plus host and the browser shares one renderer process per site, so a card under a common host would share - and could wedge - the process every plugin panel runs in.
   Measured: a `while (true)` card under the shared host froze a sibling frame, and removing it did not unfreeze the sibling; at its own host the sibling kept painting.
@@ -178,6 +178,15 @@ The frame's policy is unchanged: the part's script is an inline script of the se
 - Only the one exact form is filled, and only for a name the build ships; any other reference stays an empty script that runs nothing, and the card checks refuse it at `emit_card` (`appPartProblem`).
 - The part goes in when the markup is built (`cardBodyMarkup`), before the window's mount or the phone's parent page hashes the body's scripts, so the policy pins exactly the code the build shipped.
 - The part's code is the same code a body could already carry inline, so a body gains no reach it did not have; the generator refuses a part whose code would close its own element or open a comment.
+
+## A shared card's counts (INF-14513)
+
+A card shared as a link shows in the app how many people of the link voted on each option (`docs/card-links.md`, "What came in from the link").
+A shared card's frame also runs `FRAME_VOTE_AUTHOR_SCRIPT`, the app's own drawing of those counts, pinned by `FRAME_VOTE_AUTHOR_SHA256` in the mount's policy and in the window's own policy, which srcdoc card frames inherit.
+
+- The drawing reads the card's questions and draws a count beside each option and a line under the question; it picks nothing and sends no vote.
+- The frame hears only numbers: no name or note from the link enters the card's frame, so the card's own scripts see counts at most.
+- The script is the app's own code, the same for every card; a body cannot supply or change it.
 
 ## Phone cards
 

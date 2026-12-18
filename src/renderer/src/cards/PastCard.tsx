@@ -26,6 +26,7 @@ import { useCardTask } from "./cardTask";
 import { FOOTER_GROUP_ROW, footerGroups, withFooterEnd } from "./footerGroups";
 import { HtmlCardBody } from "./PrototypeBody";
 import { SentFileRow, SentPictureRow } from "./SentRows";
+import { LinkButtonVotes } from "./share/LinkInputPanel";
 import { KeyedText } from "./TaskKey";
 
 /** A past card read once when its entry comes to the front; null while it loads. */
@@ -344,6 +345,7 @@ export function PastCardColumn({
                     {chosen
                       ? `✓ ${wordedCardText(action.label, past.body)}`
                       : wordedCardText(action.label, past.body)}
+                    <LinkButtonVotes cardId={past.id} actionId={action.id} />
                   </Button>
                 );
               });
@@ -358,6 +360,7 @@ export function PastCardColumn({
     >
       <div data-past-card={past.id}>
         <HtmlCardBody
+          linkCardId={past.id}
           body={past.body}
           {...afterMergeParts(past)}
           theme={theme}

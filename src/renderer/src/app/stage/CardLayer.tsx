@@ -37,6 +37,7 @@ import { setDemoSounding, stopAnyCardSound } from "../../cards/playingSound";
 import { scrollCardBody } from "../../cards/SurfaceReveal";
 import { CardShareMenu } from "../../cards/share/CardShareMenu";
 import { useCardSharingOff } from "../../cards/share/cardLinksView";
+import { LinkInputCount } from "../../cards/share/LinkInputPanel";
 import {
   markStage,
   type PreparedDrawing,
@@ -62,6 +63,7 @@ import { cardWidth, THREAD_CARD_MAX, THREAD_STAGE_MARGIN } from "../../cards/thr
 import { useSeenReport } from "../../cards/useSeenReport";
 import { CardStack } from "../../design";
 import type { CardFind } from "../../design/cards/CardFind";
+import { CardMenu } from "../../design/cards/CardMenu";
 import { type CardSize, CardSizeContext } from "../../design/cards/CardSize";
 import type { CardViewSwitch } from "../../design/cards/CardStack";
 import { cardFace } from "../../design/cards/drawingFaces";
@@ -1109,17 +1111,25 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
   // Share in the card's own menu (docs/card-links.md, "The Share panel"): an open card a person could share, or a past
   // card, which the first mate's computer judges from its kept card as the menu opens since a past card's buttons
   // reach the window without their effects; never another held view, and never while the administrator turned
-  // sharing off.
+  // sharing off. What came in from a card's links counts beside the menu even while sharing is off, since it came
+  // in before (docs/card-links.md, "What came in from the link").
   const shareCardId =
     card?.pastCardId ??
     (card !== undefined && !isHeldEntry(card) && cardShareable(card, false) ? card.id : undefined);
   const cardSize: CardSize | null = cardId
     ? {
         maximized,
-        ...(shareCardId && !sharingOff
+        ...(shareCardId
           ? {
               menu: (before) => (
-                <CardShareMenu key={shareCardId} cardId={shareCardId} before={before} />
+                <>
+                  <LinkInputCount key={`input-${shareCardId}`} cardId={shareCardId} />
+                  {sharingOff ? (
+                    before.length > 0 && <CardMenu items={before} />
+                  ) : (
+                    <CardShareMenu key={shareCardId} cardId={shareCardId} before={before} />
+                  )}
+                </>
               ),
             }
           : {}),

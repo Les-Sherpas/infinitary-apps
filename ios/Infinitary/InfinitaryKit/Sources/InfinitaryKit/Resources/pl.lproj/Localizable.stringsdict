@@ -1043,6 +1043,66 @@
       <string>%1$ld innej części porzuconej</string>
     </dict>
   </dict>
+  <key>cardLinkNoteCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld notatka</string>
+      <key>few</key>
+      <string>%1$ld notatki</string>
+      <key>many</key>
+      <string>%1$ld notatek</string>
+      <key>other</key>
+      <string>%1$ld notatki</string>
+    </dict>
+  </dict>
+  <key>cardLinkVoteCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld głos</string>
+      <key>few</key>
+      <string>%1$ld głosy</string>
+      <key>many</key>
+      <string>%1$ld głosów</string>
+      <key>other</key>
+      <string>%1$ld głosu</string>
+    </dict>
+  </dict>
+  <key>cardLinkVotesFromLink</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld głos z linku</string>
+      <key>few</key>
+      <string>%1$ld głosy z linku</string>
+      <key>many</key>
+      <string>%1$ld głosów z linku</string>
+      <key>other</key>
+      <string>%1$ld głosu z linku</string>
+    </dict>
+  </dict>
   <key>cardNoteQueued</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

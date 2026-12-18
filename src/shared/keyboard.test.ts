@@ -83,6 +83,7 @@ describe("the command catalog", () => {
       "cards.done",
       "cards.decline",
       "cards.maximize",
+      "cards.link-input", // INF-14427's plan: a shared card's From the link view, chosen by name.
       "cards.find-or-task", // INF-8998's plan: Vim's / alone, no key in Legacy.
       "cards.cursor", // INF-9440's plan: command search under every preset, tmux prefix [.
       "cards.select-words", // INF-9001's plan: Vim's v alone, no key in Legacy.
@@ -207,6 +208,8 @@ describe("the command catalog", () => {
       "cards.maximize",
       // INF-14427's plan: the shell opens the shown card's Share panel.
       "cards.share",
+      // INF-14427's plan: the shell opens the shown card's From the link view.
+      "cards.link-input",
       "cards.find",
       "cards.find-next",
       "cards.find-previous",

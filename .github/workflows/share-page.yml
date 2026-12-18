@@ -15,6 +15,7 @@ on:
     paths:
       - "src/share-page/**"
       - "src/shared/share/**"
+      - "src/core/cardLinks/**"
       - "src/shared/plugins/**"
       - "src/shared/i18n/**"
       - "src/shared/linkify.ts"
@@ -28,6 +29,7 @@ on:
     paths:
       - "src/share-page/**"
       - "src/shared/share/**"
+      - "src/core/cardLinks/**"
       - "src/shared/plugins/**"
       - "src/shared/i18n/**"
       - "src/shared/linkify.ts"

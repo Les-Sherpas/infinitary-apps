@@ -46,6 +46,8 @@
   "commandCardsFindWords": "搜尋, 尋找, 文字, 文本, 相符, 醒目標示",
   "commandCardsGoTo": "前往卡片",
   "commandCardsGoToWords": "切換, 開啟, 跳轉, 清單",
+  "commandCardsLinkInput": "查看來自連結的內容",
+  "commandCardsLinkInputWords": "投票, 筆記, 查看者, 留言, 連結, 網頁",
   "commandCardsMaximize": "放大或還原卡片",
   "commandCardsMaximizeWords": "全螢幕, 螢幕, 放大, 展開, 變大",
   "commandCardsMinimize": "把卡片放到一旁",

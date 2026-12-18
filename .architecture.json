@@ -411,7 +411,7 @@
     {
       "from": "core",
       "to": "share service",
-      "why": "sends a card the person shares as a link, sealed, and ends its link"
+      "why": "sends a card the person shares as a link, sealed, reads its votes and notes as the owner, and ends its link"
     }
   ]
 }

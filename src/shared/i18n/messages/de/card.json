@@ -370,8 +370,35 @@
   "cardLeaveHide": "Ausblenden",
   "cardLeaveHidePanelRest": "Ausblenden · die Ansicht bleibt verfügbar",
   "cardLeaveHideRest": "Ausblenden · die Aufgabe geht weiter",
+  "cardLinkInputEmpty": "Über den Link ist noch nichts gekommen.",
+  "cardLinkInputLead": "Das haben Personen mit dem Link geschrieben. Namen sind, was sie eingegeben haben, und niemand hat sie geprüft.",
+  "cardLinkInputOpen": "Über den Link: {counts}",
+  "cardLinkInputTitle": "Über den Link",
+  "cardLinkInputVotes": "Stimmen",
+  "cardLinkNoteCount": {
+    "plural": "count",
+    "one": "{count} Notiz",
+    "other": "{count} Notizen"
+  },
+  "cardLinkNoteOnCard": "Zur ganzen Karte",
+  "cardLinkNoteOnPicture": "Zu einem Bild",
+  "cardLinkNoteOnWords": "Zu „{excerpt}“",
+  "cardLinkNoteQuote": "Eine Person mit dem Link, {who}, schrieb:",
+  "cardLinkNoteRemove": "Entfernen",
+  "cardLinkNoteRemoveFailed": "Der Teilen-Dienst war nicht erreichbar. Die Notiz wurde nicht entfernt.",
+  "cardLinkNoteUse": "In meiner Antwort verwenden",
   "cardLinkRefused": "Infinitary hat diese Adresse nicht geöffnet",
   "cardLinkRefusedDismiss": "Ausblenden",
+  "cardLinkVoteCount": {
+    "plural": "count",
+    "one": "{count} Stimme",
+    "other": "{count} Stimmen"
+  },
+  "cardLinkVotesFromLink": {
+    "plural": "count",
+    "one": "{count} Stimme über den Link",
+    "other": "{count} Stimmen über den Link"
+  },
   "cardModelAndEffort": "{model} · Denkaufwand: {level}",
   "cardModelCreditsMove": "Deinen ersten Offizier bis dahin zu {model} wechseln?",
   "cardModelCreditsOthers": "Die anderen Modelle haben noch Kontingent, und deine Nachrichten bleiben gespeichert.",

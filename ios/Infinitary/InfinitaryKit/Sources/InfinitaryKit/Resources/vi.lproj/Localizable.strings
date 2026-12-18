@@ -857,6 +857,18 @@
 "cardLeaveHide" = "Ẩn";
 "cardLeaveHidePanelRest" = "Ẩn · chế độ xem vẫn có thể mở lại";
 "cardLeaveHideRest" = "Ẩn · tác vụ vẫn tiếp tục";
+"cardLinkInputEmpty" = "Chưa có gì đến từ liên kết.";
+"cardLinkInputLead" = "Những người có liên kết đã viết những điều này. Tên là do họ tự nhập và chưa ai kiểm tra.";
+"cardLinkInputOpen" = "Từ liên kết: %1$@";
+"cardLinkInputTitle" = "Từ liên kết";
+"cardLinkInputVotes" = "Phiếu bầu";
+"cardLinkNoteOnCard" = "Về cả thẻ";
+"cardLinkNoteOnPicture" = "Về một hình ảnh";
+"cardLinkNoteOnWords" = "Về “%1$@”";
+"cardLinkNoteQuote" = "Một người xem liên kết, %1$@, đã viết:";
+"cardLinkNoteRemove" = "Gỡ";
+"cardLinkNoteRemoveFailed" = "Không kết nối được với dịch vụ chia sẻ. Ghi chú chưa được gỡ.";
+"cardLinkNoteUse" = "Dùng trong câu trả lời của tôi";
 "cardLinkRefused" = "Infinitary không mở địa chỉ này";
 "cardLinkRefusedDismiss" = "Bỏ qua";
 "cardModelAndEffort" = "%2$@ · Suy luận: %1$@";
@@ -1222,6 +1234,8 @@
 "commandCardsFindWords" = "tìm kiếm, tìm, từ, văn bản, khớp, tô sáng";
 "commandCardsGoTo" = "Đi tới một thẻ";
 "commandCardsGoToWords" = "chuyển, mở, nhảy tới, danh sách";
+"commandCardsLinkInput" = "Xem những gì đến từ liên kết";
+"commandCardsLinkInputWords" = "phiếu bầu, ghi chú, người xem, bình luận, liên kết, web";
 "commandCardsMaximize" = "Phóng to hoặc khôi phục thẻ";
 "commandCardsMaximizeWords" = "toàn màn hình, phóng to, mở rộng, lớn hơn";
 "commandCardsMinimize" = "Đặt thẻ sang một bên";
@@ -4348,6 +4362,7 @@
 "refuseThisCardIsPlayingNoSound" = "Thẻ này không phát âm thanh nào";
 "refuseThisCardIsWorking" = "Thẻ này đang xử lý";
 "refuseThisCardTakesNoReply" = "Thẻ này không nhận phản hồi";
+"refuseThisCardWasNeverShared" = "Thẻ này chưa từng được chia sẻ dưới dạng liên kết";
 "refuseThisIsTheOnlyCard" = "Đây là thẻ duy nhất";
 "resetCommandDone" = "Đã đặt lại Infinitary. Ứng dụng sẽ mở ở màn hình chào mừng vào lần tới.";
 "resetCommandHelp" = "Xóa mọi thứ Infinitary lưu tại đây, sau khi bạn xác nhận chính là bạn.";

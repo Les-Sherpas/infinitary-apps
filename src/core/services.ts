@@ -1368,7 +1368,7 @@ export async function createServices(
   sayOnCall = (askId, words) => calls.say(askId, words);
   homeDevices.cardAdds.attach((wake) => firstmate.notifyOp(wake, "agent"));
   // Cards shared as links (docs/card-links.md): built, sealed and sent here, whichever window asked.
-  const cardLinks = startHomeCardLinks({
+  const { cardLinks, cardLinkInput } = startHomeCardLinks({
     db,
     paths,
     emit,
@@ -1656,6 +1656,8 @@ export async function createServices(
       stopAccountIntervals();
       // The daily read of each phone's box of letters (docs/phone-push.md, "Letters").
       notifier.stop();
+      // Each shared card's owner connection to the share service.
+      cardLinkInput.stop();
       return usageRoutes.stop(() => usage.usageReporter.stop().then(() => org.telemetry.stop()));
     },
     stopWorkPresentation: () => workPresentation.dispose(),
@@ -1764,6 +1766,7 @@ export async function createServices(
       firstmateProvider: () => firstmate.modelRef()?.provider ?? null,
     }),
     cardLinks,
+    cardLinkInput,
     activity,
     knowledge,
     updateChecker,

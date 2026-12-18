@@ -65,5 +65,6 @@
   "refuseThisCardIsPlayingNoSound": "このカードはサウンドを再生していません",
   "refuseThisCardIsWorking": "このカードは処理中です",
   "refuseThisCardTakesNoReply": "このカードは返信を受け付けません",
+  "refuseThisCardWasNeverShared": "このカードはリンクで共有されたことがありません",
   "refuseThisIsTheOnlyCard": "カードはこれだけです"
 }

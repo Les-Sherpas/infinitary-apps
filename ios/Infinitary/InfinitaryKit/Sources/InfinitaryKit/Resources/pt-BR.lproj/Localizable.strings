@@ -857,6 +857,18 @@
 "cardLeaveHide" = "Ocultar";
 "cardLeaveHidePanelRest" = "Ocultar · a visualização continua disponível";
 "cardLeaveHideRest" = "Ocultar · a tarefa continua";
+"cardLinkInputEmpty" = "Nada chegou pelo link ainda.";
+"cardLinkInputLead" = "Pessoas com o link escreveram isto. Os nomes são o que elas digitaram, e ninguém os verificou.";
+"cardLinkInputOpen" = "Pelo link: %1$@";
+"cardLinkInputTitle" = "Pelo link";
+"cardLinkInputVotes" = "Votos";
+"cardLinkNoteOnCard" = "Sobre o cartão inteiro";
+"cardLinkNoteOnPicture" = "Sobre uma imagem";
+"cardLinkNoteOnWords" = "Sobre “%1$@”";
+"cardLinkNoteQuote" = "Uma pessoa com o link, %1$@, escreveu:";
+"cardLinkNoteRemove" = "Remover";
+"cardLinkNoteRemoveFailed" = "Não foi possível acessar o serviço de compartilhamento. A nota não foi removida.";
+"cardLinkNoteUse" = "Usar na minha resposta";
 "cardLinkRefused" = "O Infinitary não abriu este endereço";
 "cardLinkRefusedDismiss" = "Dispensar";
 "cardModelAndEffort" = "%2$@ · Raciocínio: %1$@";
@@ -1222,6 +1234,8 @@
 "commandCardsFindWords" = "buscar, procurar, palavras, texto, resultado, destacar";
 "commandCardsGoTo" = "Ir para um cartão";
 "commandCardsGoToWords" = "alternar, abrir, ir, listar";
+"commandCardsLinkInput" = "Mostrar o que chegou pelo link";
+"commandCardsLinkInputWords" = "votos, notas, pessoas, comentários, link, web";
 "commandCardsMaximize" = "Maximizar ou restaurar o cartão";
 "commandCardsMaximizeWords" = "cheia, tela, ampliar, expandir, maior";
 "commandCardsMinimize" = "Deixar o cartão de lado";
@@ -4348,6 +4362,7 @@
 "refuseThisCardIsPlayingNoSound" = "Este cartão não está tocando nenhum som";
 "refuseThisCardIsWorking" = "Este cartão está trabalhando";
 "refuseThisCardTakesNoReply" = "Este cartão não aceita resposta";
+"refuseThisCardWasNeverShared" = "Este cartão nunca foi compartilhado como link";
 "refuseThisIsTheOnlyCard" = "Este é o único cartão";
 "resetCommandDone" = "O Infinitary foi redefinido. Na próxima vez, ele abre na tela de boas-vindas.";
 "resetCommandHelp" = "Apaga tudo o que o Infinitary guarda aqui, depois que você confirmar que é você.";

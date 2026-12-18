@@ -348,8 +348,32 @@
   "cardLeaveHide": "숨기기",
   "cardLeaveHidePanelRest": "숨기기 · 보기는 계속 쓸 수 있어요",
   "cardLeaveHideRest": "숨기기 · 작업은 계속돼요",
+  "cardLinkInputEmpty": "링크에서 아직 아무것도 오지 않았어요.",
+  "cardLinkInputLead": "링크를 가진 사람들이 쓴 내용이에요. 이름은 직접 입력한 것이고 아무도 확인하지 않았어요.",
+  "cardLinkInputOpen": "링크에서: {counts}",
+  "cardLinkInputTitle": "링크에서",
+  "cardLinkInputVotes": "투표",
+  "cardLinkNoteCount": {
+    "plural": "count",
+    "other": "메모 {count}개"
+  },
+  "cardLinkNoteOnCard": "카드 전체에 대해",
+  "cardLinkNoteOnPicture": "그림에 대해",
+  "cardLinkNoteOnWords": "“{excerpt}”에 대해",
+  "cardLinkNoteQuote": "링크를 본 사람({who})이 쓴 내용:",
+  "cardLinkNoteRemove": "삭제",
+  "cardLinkNoteRemoveFailed": "공유 서비스에 연결하지 못했어요. 메모를 삭제하지 않았어요.",
+  "cardLinkNoteUse": "내 답장에 사용",
   "cardLinkRefused": "Infinitary가 이 주소를 열지 않았어요",
   "cardLinkRefusedDismiss": "닫기",
+  "cardLinkVoteCount": {
+    "plural": "count",
+    "other": "투표 {count}개"
+  },
+  "cardLinkVotesFromLink": {
+    "plural": "count",
+    "other": "링크에서 온 투표 {count}개"
+  },
   "cardModelAndEffort": "{model} · 추론: {level}",
   "cardModelCreditsMove": "그때까지 일등항해사를 {model}(으)로 옮길까요?",
   "cardModelCreditsOthers": "다른 모델에는 아직 사용량이 남아 있고, 메시지는 저장돼 있어요.",

@@ -46,6 +46,8 @@
   "commandCardsFindWords": "검색, 찾기, 단어, 텍스트, 일치, 강조",
   "commandCardsGoTo": "카드로 이동",
   "commandCardsGoToWords": "전환, 열기, 이동, 목록",
+  "commandCardsLinkInput": "링크에서 온 내용 보기",
+  "commandCardsLinkInputWords": "투표, 메모, 사람, 댓글, 링크, 웹",
   "commandCardsMaximize": "카드 최대화 또는 복원",
   "commandCardsMaximizeWords": "전체, 화면, 확대, 펼치기, 크게",
   "commandCardsMinimize": "카드 치워 두기",

@@ -857,6 +857,18 @@
 "cardLeaveHide" = "隐藏";
 "cardLeaveHidePanelRest" = "隐藏 · 视图仍可使用";
 "cardLeaveHideRest" = "隐藏 · 任务继续进行";
+"cardLinkInputEmpty" = "链接那边还没有任何内容。";
+"cardLinkInputLead" = "这些是持有链接的人写的。名字是他们自己输入的，没有人核实过。";
+"cardLinkInputOpen" = "来自链接：%1$@";
+"cardLinkInputTitle" = "来自链接";
+"cardLinkInputVotes" = "投票";
+"cardLinkNoteOnCard" = "针对整张卡片";
+"cardLinkNoteOnPicture" = "针对一张图片";
+"cardLinkNoteOnWords" = "针对“%1$@”";
+"cardLinkNoteQuote" = "一位查看链接的人（%1$@）写道：";
+"cardLinkNoteRemove" = "移除";
+"cardLinkNoteRemoveFailed" = "无法连接分享服务。笔记没有移除。";
+"cardLinkNoteUse" = "用在我的回复里";
 "cardLinkRefused" = "Infinitary 没有打开此地址";
 "cardLinkRefusedDismiss" = "关闭";
 "cardModelAndEffort" = "%2$@ · 推理：%1$@";
@@ -1222,6 +1234,8 @@
 "commandCardsFindWords" = "搜索, 查找, 文字, 文本, 匹配, 高亮";
 "commandCardsGoTo" = "前往卡片";
 "commandCardsGoToWords" = "切换, 打开, 跳转, 列表";
+"commandCardsLinkInput" = "查看来自链接的内容";
+"commandCardsLinkInputWords" = "投票, 笔记, 查看者, 评论, 链接, 网页";
 "commandCardsMaximize" = "最大化或还原卡片";
 "commandCardsMaximizeWords" = "全屏, 屏幕, 放大, 展开, 更大";
 "commandCardsMinimize" = "把卡片放到一边";
@@ -4348,6 +4362,7 @@
 "refuseThisCardIsPlayingNoSound" = "这张卡片没有在播放声音";
 "refuseThisCardIsWorking" = "这张卡片正在处理中";
 "refuseThisCardTakesNoReply" = "这张卡片不接受回复";
+"refuseThisCardWasNeverShared" = "这张卡片从未以链接分享";
 "refuseThisIsTheOnlyCard" = "这是唯一一张卡片";
 "resetCommandDone" = "Infinitary 已重置。下次打开时会显示欢迎界面。";
 "resetCommandHelp" = "确认是你本人后，删除 Infinitary 在这里保存的一切。";

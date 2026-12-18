@@ -34822,6 +34822,526 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Hide · the task goes on`;
   }
+  function cardLinkInputEmpty() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يصل شيء من الرابط بعد.`;
+      case "de":
+        return `Über den Link ist noch nichts gekommen.`;
+      case "es":
+        return `Todavía no ha llegado nada desde el enlace.`;
+      case "fr":
+        return `Rien n’est encore arrivé par le lien.`;
+      case "ja":
+        return `リンクからはまだ何も届いていません。`;
+      case "ko":
+        return `링크에서 아직 아무것도 오지 않았어요.`;
+      case "pl":
+        return `Z linku nic jeszcze nie przyszło.`;
+      case "pt-BR":
+        return `Nada chegou pelo link ainda.`;
+      case "ru":
+        return `По ссылке пока ничего не пришло.`;
+      case "vi":
+        return `Chưa có gì đến từ liên kết.`;
+      case "zh-Hans":
+        return `链接那边还没有任何内容。`;
+      case "zh-Hant":
+        return `連結那邊還沒有任何內容。`;
+      case "en-XA":
+        return `[Ñöţĥîñĝ ĥáš çöɱé îñ ƒŕöɱ ţĥé ļîñķ ýéţ. ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Nothing has come in from the link yet.‬`;
+    }
+    return `Nothing has come in from the link yet.`;
+  }
+  function cardLinkInputLead() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كتب هذا أشخاص لديهم الرابط. الأسماء هي ما كتبوه، ولم يتحقق منها أحد.`;
+      case "de":
+        return `Das haben Personen mit dem Link geschrieben. Namen sind, was sie eingegeben haben, und niemand hat sie geprüft.`;
+      case "es":
+        return `Esto lo escribieron personas con el enlace. Los nombres son los que escribieron y nadie los comprobó.`;
+      case "fr":
+        return `Des personnes ayant le lien ont écrit ceci. Les noms sont ceux qu’elles ont saisis, et personne ne les a vérifiés.`;
+      case "ja":
+        return `リンクを持つ人が書いたものです。名前は本人が入力したもので、確認されていません。`;
+      case "ko":
+        return `링크를 가진 사람들이 쓴 내용이에요. 이름은 직접 입력한 것이고 아무도 확인하지 않았어요.`;
+      case "pl":
+        return `To napisały osoby z linkiem. Imiona są takie, jakie wpisały, i nikt ich nie sprawdzał.`;
+      case "pt-BR":
+        return `Pessoas com o link escreveram isto. Os nomes são o que elas digitaram, e ninguém os verificou.`;
+      case "ru":
+        return `Это написали люди со ссылкой. Имена — то, что они ввели сами, их никто не проверял.`;
+      case "vi":
+        return `Những người có liên kết đã viết những điều này. Tên là do họ tự nhập và chưa ai kiểm tra.`;
+      case "zh-Hans":
+        return `这些是持有链接的人写的。名字是他们自己输入的，没有人核实过。`;
+      case "zh-Hant":
+        return `這些是持有連結的人寫的。名字是他們自己輸入的，沒有人核實過。`;
+      case "en-XA":
+        return `[Þéöþļé ŵîţĥ ţĥé ļîñķ ŵŕöţé ţĥéšé. Ñáɱéš áŕé ŵĥáţ ţĥéý ţýþéð, áñð ñöƀöðý çĥéçķéð ţĥéɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮People with the link wrote these. Names are what they typed, and nobody checked them.‬`;
+    }
+    return `People with the link wrote these. Names are what they typed, and nobody checked them.`;
+  }
+  function cardLinkInputOpen(input2) {
+    const counts = input2.counts;
+    switch (currentLanguage()) {
+      case "ar":
+        return `من الرابط: ${counts}`;
+      case "de":
+        return `Über den Link: ${counts}`;
+      case "es":
+        return `Desde el enlace: ${counts}`;
+      case "fr":
+        return `Depuis le lien : ${counts}`;
+      case "ja":
+        return `リンクから: ${counts}`;
+      case "ko":
+        return `링크에서: ${counts}`;
+      case "pl":
+        return `Z linku: ${counts}`;
+      case "pt-BR":
+        return `Pelo link: ${counts}`;
+      case "ru":
+        return `Пришло по ссылке: ${counts}`;
+      case "vi":
+        return `Từ liên kết: ${counts}`;
+      case "zh-Hans":
+        return `来自链接：${counts}`;
+      case "zh-Hant":
+        return `來自連結：${counts}`;
+      case "en-XA":
+        return `[Ƒŕöɱ ţĥé ļîñķ: ${counts} ~~~~~]`;
+      case "ar-XB":
+        return `‮From the link: ‬${counts}`;
+    }
+    return `From the link: ${counts}`;
+  }
+  function cardLinkInputTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `من الرابط`;
+      case "de":
+        return `Über den Link`;
+      case "es":
+        return `Desde el enlace`;
+      case "fr":
+        return `Depuis le lien`;
+      case "ja":
+        return `リンクから`;
+      case "ko":
+        return `링크에서`;
+      case "pl":
+        return `Z linku`;
+      case "pt-BR":
+        return `Pelo link`;
+      case "ru":
+        return `Пришло по ссылке`;
+      case "vi":
+        return `Từ liên kết`;
+      case "zh-Hans":
+        return `来自链接`;
+      case "zh-Hant":
+        return `來自連結`;
+      case "en-XA":
+        return `[Ƒŕöɱ ţĥé ļîñķ ~~~~~]`;
+      case "ar-XB":
+        return `‮From the link‬`;
+    }
+    return `From the link`;
+  }
+  function cardLinkInputVotes() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الأصوات`;
+      case "de":
+        return `Stimmen`;
+      case "es":
+        return `Votos`;
+      case "fr":
+        return `Votes`;
+      case "ja":
+        return `投票`;
+      case "ko":
+        return `투표`;
+      case "pl":
+        return `Głosy`;
+      case "pt-BR":
+        return `Votos`;
+      case "ru":
+        return `Голоса`;
+      case "vi":
+        return `Phiếu bầu`;
+      case "zh-Hans":
+        return `投票`;
+      case "zh-Hant":
+        return `投票`;
+      case "en-XA":
+        return `[Ṽöţéš ~~]`;
+      case "ar-XB":
+        return `‮Votes‬`;
+    }
+    return `Votes`;
+  }
+  function cardLinkNoteCount(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `${count} ملاحظة`;
+          case "one":
+            return `ملاحظة واحدة`;
+          case "two":
+            return `ملاحظتان`;
+          case "few":
+            return `${count} ملاحظات`;
+          case "many":
+            return `${count} ملاحظة`;
+          default:
+            return `${count} ملاحظة`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} Notiz`;
+          default:
+            return `${count} Notizen`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} nota`;
+          case "many":
+            return `${count} de notas`;
+          default:
+            return `${count} notas`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} note`;
+          case "many":
+            return `${count} de notes`;
+          default:
+            return `${count} notes`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `メモ${count}件`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `메모 ${count}개`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} notatka`;
+          case "few":
+            return `${count} notatki`;
+          case "many":
+            return `${count} notatek`;
+          default:
+            return `${count} notatki`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} nota`;
+          case "many":
+            return `${count} de notas`;
+          default:
+            return `${count} notas`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} заметка`;
+          case "few":
+            return `${count} заметки`;
+          case "many":
+            return `${count} заметок`;
+          default:
+            return `${count} заметки`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} ghi chú`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 条笔记`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 則筆記`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${count} ñöţé ~~]`;
+          default:
+            return `[${count} ñöţéš ~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${count}‮ note‬`;
+          default:
+            return `${count}‮ notes‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${count} note`;
+      default:
+        return `${count} notes`;
+    }
+  }
+  function cardLinkNoteOnCard() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `على البطاقة كلها`;
+      case "de":
+        return `Zur ganzen Karte`;
+      case "es":
+        return `Sobre toda la tarjeta`;
+      case "fr":
+        return `Sur toute la carte`;
+      case "ja":
+        return `カード全体について`;
+      case "ko":
+        return `카드 전체에 대해`;
+      case "pl":
+        return `Do całej karty`;
+      case "pt-BR":
+        return `Sobre o cartão inteiro`;
+      case "ru":
+        return `О всей карточке`;
+      case "vi":
+        return `Về cả thẻ`;
+      case "zh-Hans":
+        return `针对整张卡片`;
+      case "zh-Hant":
+        return `針對整張卡片`;
+      case "en-XA":
+        return `[Öñ ţĥé ŵĥöļé çáŕð ~~~~~~]`;
+      case "ar-XB":
+        return `‮On the whole card‬`;
+    }
+    return `On the whole card`;
+  }
+  function cardLinkNoteOnPicture() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `على صورة`;
+      case "de":
+        return `Zu einem Bild`;
+      case "es":
+        return `Sobre una imagen`;
+      case "fr":
+        return `Sur une image`;
+      case "ja":
+        return `画像について`;
+      case "ko":
+        return `그림에 대해`;
+      case "pl":
+        return `Do obrazu`;
+      case "pt-BR":
+        return `Sobre uma imagem`;
+      case "ru":
+        return `К картинке`;
+      case "vi":
+        return `Về một hình ảnh`;
+      case "zh-Hans":
+        return `针对一张图片`;
+      case "zh-Hant":
+        return `針對一張圖片`;
+      case "en-XA":
+        return `[Öñ á þîçţûŕé ~~~~]`;
+      case "ar-XB":
+        return `‮On a picture‬`;
+    }
+    return `On a picture`;
+  }
+  function cardLinkNoteOnWords(input2) {
+    const excerpt = input2.excerpt;
+    switch (currentLanguage()) {
+      case "ar":
+        return `على «${excerpt}»`;
+      case "de":
+        return `Zu „${excerpt}“`;
+      case "es":
+        return `Sobre «${excerpt}»`;
+      case "fr":
+        return `Sur « ${excerpt} »`;
+      case "ja":
+        return `「${excerpt}」について`;
+      case "ko":
+        return `“${excerpt}”에 대해`;
+      case "pl":
+        return `Do „${excerpt}”`;
+      case "pt-BR":
+        return `Sobre “${excerpt}”`;
+      case "ru":
+        return `К «${excerpt}»`;
+      case "vi":
+        return `Về “${excerpt}”`;
+      case "zh-Hans":
+        return `针对“${excerpt}”`;
+      case "zh-Hant":
+        return `針對「${excerpt}」`;
+      case "en-XA":
+        return `[Öñ “${excerpt}” ~~]`;
+      case "ar-XB":
+        return `‮On “‬${excerpt}‮”‬`;
+    }
+    return `On “${excerpt}”`;
+  }
+  function cardLinkNoteQuote(input2) {
+    const who = input2.who;
+    switch (currentLanguage()) {
+      case "ar":
+        return `كتب أحد من لديهم الرابط، ${who}:`;
+      case "de":
+        return `Eine Person mit dem Link, ${who}, schrieb:`;
+      case "es":
+        return `Una persona con el enlace, ${who}, escribió:`;
+      case "fr":
+        return `Une personne ayant le lien, ${who}, a écrit :`;
+      case "ja":
+        return `リンクを見た人（${who}）が書いたこと:`;
+      case "ko":
+        return `링크를 본 사람(${who})이 쓴 내용:`;
+      case "pl":
+        return `Osoba z linkiem, ${who}, napisała:`;
+      case "pt-BR":
+        return `Uma pessoa com o link, ${who}, escreveu:`;
+      case "ru":
+        return `Человек со ссылкой, ${who}, написал:`;
+      case "vi":
+        return `Một người xem liên kết, ${who}, đã viết:`;
+      case "zh-Hans":
+        return `一位查看链接的人（${who}）写道：`;
+      case "zh-Hant":
+        return `一位查看連結的人（${who}）寫道：`;
+      case "en-XA":
+        return `[Å ṽîéŵéŕ öƒ ţĥé ļîñķ, ${who}, ŵŕöţé: ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A viewer of the link, ‬${who}‮, wrote:‬`;
+    }
+    return `A viewer of the link, ${who}, wrote:`;
+  }
+  function cardLinkNoteRemove() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إزالة`;
+      case "de":
+        return `Entfernen`;
+      case "es":
+        return `Quitar`;
+      case "fr":
+        return `Retirer`;
+      case "ja":
+        return `削除`;
+      case "ko":
+        return `삭제`;
+      case "pl":
+        return `Usuń`;
+      case "pt-BR":
+        return `Remover`;
+      case "ru":
+        return `Убрать`;
+      case "vi":
+        return `Gỡ`;
+      case "zh-Hans":
+        return `移除`;
+      case "zh-Hant":
+        return `移除`;
+      case "en-XA":
+        return `[Ŕéɱöṽé ~~]`;
+      case "ar-XB":
+        return `‮Remove‬`;
+    }
+    return `Remove`;
+  }
+  function cardLinkNoteRemoveFailed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر الوصول إلى خدمة المشاركة. لم تُزَل الملاحظة.`;
+      case "de":
+        return `Der Teilen-Dienst war nicht erreichbar. Die Notiz wurde nicht entfernt.`;
+      case "es":
+        return `No se pudo conectar con el servicio para compartir. La nota no se quitó.`;
+      case "fr":
+        return `Le service de partage est injoignable. La note n’a pas été retirée.`;
+      case "ja":
+        return `共有サービスに接続できませんでした。メモは削除されていません。`;
+      case "ko":
+        return `공유 서비스에 연결하지 못했어요. 메모를 삭제하지 않았어요.`;
+      case "pl":
+        return `Nie udało się połączyć z usługą udostępniania. Notatka nie została usunięta.`;
+      case "pt-BR":
+        return `Não foi possível acessar o serviço de compartilhamento. A nota não foi removida.`;
+      case "ru":
+        return `Не удалось связаться с сервисом общего доступа. Заметка не убрана.`;
+      case "vi":
+        return `Không kết nối được với dịch vụ chia sẻ. Ghi chú chưa được gỡ.`;
+      case "zh-Hans":
+        return `无法连接分享服务。笔记没有移除。`;
+      case "zh-Hant":
+        return `無法連線到分享服務。筆記沒有移除。`;
+      case "en-XA":
+        return `[Ţĥé šĥáŕé šéŕṽîçé çöûļð ñöţ ƀé ŕéáçĥéð. Ţĥé ñöţé ŵáš ñöţ ŕéɱöṽéð. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The share service could not be reached. The note was not removed.‬`;
+    }
+    return `The share service could not be reached. The note was not removed.`;
+  }
+  function cardLinkNoteUse() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `استخدمها في ردّي`;
+      case "de":
+        return `In meiner Antwort verwenden`;
+      case "es":
+        return `Usar en mi respuesta`;
+      case "fr":
+        return `Utiliser dans ma réponse`;
+      case "ja":
+        return `自分の返信に使う`;
+      case "ko":
+        return `내 답장에 사용`;
+      case "pl":
+        return `Użyj w mojej odpowiedzi`;
+      case "pt-BR":
+        return `Usar na minha resposta`;
+      case "ru":
+        return `Добавить в мой ответ`;
+      case "vi":
+        return `Dùng trong câu trả lời của tôi`;
+      case "zh-Hans":
+        return `用在我的回复里`;
+      case "zh-Hant":
+        return `用在我的回覆裡`;
+      case "en-XA":
+        return `[Ûšé îñ ɱý ŕéþļý ~~~~~]`;
+      case "ar-XB":
+        return `‮Use in my reply‬`;
+    }
+    return `Use in my reply`;
+  }
   function cardLinkRefused() {
     switch (currentLanguage()) {
       case "ar":
@@ -34887,6 +35407,248 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Dismiss‬`;
     }
     return `Dismiss`;
+  }
+  function cardLinkVoteCount(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `${count} صوت`;
+          case "one":
+            return `صوت واحد`;
+          case "two":
+            return `صوتان`;
+          case "few":
+            return `${count} أصوات`;
+          case "many":
+            return `${count} صوتًا`;
+          default:
+            return `${count} صوت`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} Stimme`;
+          default:
+            return `${count} Stimmen`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} voto`;
+          case "many":
+            return `${count} de votos`;
+          default:
+            return `${count} votos`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} vote`;
+          case "many":
+            return `${count} de votes`;
+          default:
+            return `${count} votes`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count}票`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `투표 ${count}개`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} głos`;
+          case "few":
+            return `${count} głosy`;
+          case "many":
+            return `${count} głosów`;
+          default:
+            return `${count} głosu`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} voto`;
+          case "many":
+            return `${count} de votos`;
+          default:
+            return `${count} votos`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} голос`;
+          case "few":
+            return `${count} голоса`;
+          case "many":
+            return `${count} голосов`;
+          default:
+            return `${count} голоса`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} phiếu`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 票`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 票`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${count} ṽöţé ~~]`;
+          default:
+            return `[${count} ṽöţéš ~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${count}‮ vote‬`;
+          default:
+            return `${count}‮ votes‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${count} vote`;
+      default:
+        return `${count} votes`;
+    }
+  }
+  function cardLinkVotesFromLink(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `${count} صوت من الرابط`;
+          case "one":
+            return `صوت واحد من الرابط`;
+          case "two":
+            return `صوتان من الرابط`;
+          case "few":
+            return `${count} أصوات من الرابط`;
+          case "many":
+            return `${count} صوتًا من الرابط`;
+          default:
+            return `${count} صوت من الرابط`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} Stimme über den Link`;
+          default:
+            return `${count} Stimmen über den Link`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} voto desde el enlace`;
+          case "many":
+            return `${count} de votos desde el enlace`;
+          default:
+            return `${count} votos desde el enlace`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} vote depuis le lien`;
+          case "many":
+            return `${count} de votes depuis le lien`;
+          default:
+            return `${count} votes depuis le lien`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `リンクからの投票 ${count}票`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `링크에서 온 투표 ${count}개`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} głos z linku`;
+          case "few":
+            return `${count} głosy z linku`;
+          case "many":
+            return `${count} głosów z linku`;
+          default:
+            return `${count} głosu z linku`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} voto pelo link`;
+          case "many":
+            return `${count} de votos pelo link`;
+          default:
+            return `${count} votos pelo link`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} голос по ссылке`;
+          case "few":
+            return `${count} голоса по ссылке`;
+          case "many":
+            return `${count} голосов по ссылке`;
+          default:
+            return `${count} голоса по ссылке`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} phiếu từ liên kết`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `来自链接的 ${count} 票`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `來自連結的 ${count} 票`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${count} ṽöţé ƒŕöɱ ţĥé ļîñķ ~~~~~~~]`;
+          default:
+            return `[${count} ṽöţéš ƒŕöɱ ţĥé ļîñķ ~~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${count}‮ vote from the link‬`;
+          default:
+            return `${count}‮ votes from the link‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${count} vote from the link`;
+      default:
+        return `${count} votes from the link`;
+    }
   }
   function cardModelAndEffort(input2) {
     const level = input2.level;
@@ -49063,6 +49825,72 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮switch, open, jump, list‬`;
     }
     return `switch, open, jump, list`;
+  }
+  function commandCardsLinkInput() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عرض ما وصل من الرابط`;
+      case "de":
+        return `Zeigen, was über den Link kam`;
+      case "es":
+        return `Mostrar lo que llegó desde el enlace`;
+      case "fr":
+        return `Afficher ce qui est arrivé par le lien`;
+      case "ja":
+        return `リンクから届いたものを表示`;
+      case "ko":
+        return `링크에서 온 내용 보기`;
+      case "pl":
+        return `Pokaż, co przyszło z linku`;
+      case "pt-BR":
+        return `Mostrar o que chegou pelo link`;
+      case "ru":
+        return `Показать, что пришло по ссылке`;
+      case "vi":
+        return `Xem những gì đến từ liên kết`;
+      case "zh-Hans":
+        return `查看来自链接的内容`;
+      case "zh-Hant":
+        return `查看來自連結的內容`;
+      case "en-XA":
+        return `[Šĥöŵ ŵĥáţ çáɱé îñ ƒŕöɱ ţĥé ļîñķ ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Show what came in from the link‬`;
+    }
+    return `Show what came in from the link`;
+  }
+  function commandCardsLinkInputWords() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أصوات, ملاحظات, أشخاص, تعليقات, رابط, ويب`;
+      case "de":
+        return `Stimmen, Notizen, Personen, Kommentare, Link, Web`;
+      case "es":
+        return `votos, notas, personas, comentarios, enlace, web`;
+      case "fr":
+        return `votes, notes, personnes, commentaires, lien, web`;
+      case "ja":
+        return `投票, メモ, 閲覧者, コメント, リンク, Web`;
+      case "ko":
+        return `투표, 메모, 사람, 댓글, 링크, 웹`;
+      case "pl":
+        return `głosy, notatki, osoby, komentarze, link, sieć, web`;
+      case "pt-BR":
+        return `votos, notas, pessoas, comentários, link, web`;
+      case "ru":
+        return `голоса, заметки, люди, комментарии, ссылка, веб`;
+      case "vi":
+        return `phiếu bầu, ghi chú, người xem, bình luận, liên kết, web`;
+      case "zh-Hans":
+        return `投票, 笔记, 查看者, 评论, 链接, 网页`;
+      case "zh-Hant":
+        return `投票, 筆記, 查看者, 留言, 連結, 網頁`;
+      case "en-XA":
+        return `[ṽöţéš, ñöţéš, ṽîéŵéŕš, çöɱɱéñţš, ļîñķ, ŵéƀ ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮votes, notes, viewers, comments, link, web‬`;
+    }
+    return `votes, notes, viewers, comments, link, web`;
   }
   function commandCardsMaximize() {
     switch (currentLanguage()) {
@@ -121778,6 +122606,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮This card takes no reply‬`;
     }
     return `This card takes no reply`;
+  }
+  function refuseThisCardWasNeverShared() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم تُشارَك هذه البطاقة كرابط قط`;
+      case "de":
+        return `Diese Karte wurde nie als Link geteilt`;
+      case "es":
+        return `Esta tarjeta nunca se compartió como enlace`;
+      case "fr":
+        return `Cette carte n’a jamais été partagée sous forme de lien`;
+      case "ja":
+        return `このカードはリンクで共有されたことがありません`;
+      case "ko":
+        return `이 카드는 링크로 공유된 적이 없어요`;
+      case "pl":
+        return `Ta karta nigdy nie została udostępniona jako link`;
+      case "pt-BR":
+        return `Este cartão nunca foi compartilhado como link`;
+      case "ru":
+        return `Этой карточкой никогда не делились по ссылке`;
+      case "vi":
+        return `Thẻ này chưa từng được chia sẻ dưới dạng liên kết`;
+      case "zh-Hans":
+        return `这张卡片从未以链接分享`;
+      case "zh-Hant":
+        return `這張卡片從未以連結分享`;
+      case "en-XA":
+        return `[Ţĥîš çáŕð ŵáš ñéṽéŕ šĥáŕéð áš á ļîñķ ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This card was never shared as a link‬`;
+    }
+    return `This card was never shared as a link`;
   }
   function refuseThisIsTheOnlyCard() {
     switch (currentLanguage()) {
@@ -252059,8 +252920,23 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardLeaveHide,
     cardLeaveHidePanelRest,
     cardLeaveHideRest,
+    cardLinkInputEmpty,
+    cardLinkInputLead,
+    cardLinkInputOpen,
+    cardLinkInputTitle,
+    cardLinkInputVotes,
+    cardLinkNoteCount,
+    cardLinkNoteOnCard,
+    cardLinkNoteOnPicture,
+    cardLinkNoteOnWords,
+    cardLinkNoteQuote,
+    cardLinkNoteRemove,
+    cardLinkNoteRemoveFailed,
+    cardLinkNoteUse,
     cardLinkRefused,
     cardLinkRefusedDismiss,
+    cardLinkVoteCount,
+    cardLinkVotesFromLink,
     cardModelAndEffort,
     cardModelCreditsMove,
     cardModelCreditsOthers,
@@ -252441,6 +253317,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     commandCardsFindWords,
     commandCardsGoTo,
     commandCardsGoToWords,
+    commandCardsLinkInput,
+    commandCardsLinkInputWords,
     commandCardsMaximize,
     commandCardsMaximizeWords,
     commandCardsMinimize,
@@ -254458,6 +255336,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     refuseThisCardIsPlayingNoSound,
     refuseThisCardIsWorking,
     refuseThisCardTakesNoReply,
+    refuseThisCardWasNeverShared,
     refuseThisIsTheOnlyCard,
     resetCommandDone,
     resetCommandHelp,
@@ -258852,8 +259731,23 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardLeaveHide": [],
     "cardLeaveHidePanelRest": [],
     "cardLeaveHideRest": [],
+    "cardLinkInputEmpty": [],
+    "cardLinkInputLead": [],
+    "cardLinkInputOpen": ["counts"],
+    "cardLinkInputTitle": [],
+    "cardLinkInputVotes": [],
+    "cardLinkNoteCount": ["count"],
+    "cardLinkNoteOnCard": [],
+    "cardLinkNoteOnPicture": [],
+    "cardLinkNoteOnWords": ["excerpt"],
+    "cardLinkNoteQuote": ["who"],
+    "cardLinkNoteRemove": [],
+    "cardLinkNoteRemoveFailed": [],
+    "cardLinkNoteUse": [],
     "cardLinkRefused": [],
     "cardLinkRefusedDismiss": [],
+    "cardLinkVoteCount": ["count"],
+    "cardLinkVotesFromLink": ["count"],
     "cardModelAndEffort": ["level", "model"],
     "cardModelCreditsMove": ["model"],
     "cardModelCreditsOthers": [],
@@ -259234,6 +260128,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "commandCardsFindWords": [],
     "commandCardsGoTo": [],
     "commandCardsGoToWords": [],
+    "commandCardsLinkInput": [],
+    "commandCardsLinkInputWords": [],
     "commandCardsMaximize": [],
     "commandCardsMaximizeWords": [],
     "commandCardsMinimize": [],
@@ -261251,6 +262147,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "refuseThisCardIsPlayingNoSound": [],
     "refuseThisCardIsWorking": [],
     "refuseThisCardTakesNoReply": [],
+    "refuseThisCardWasNeverShared": [],
     "refuseThisIsTheOnlyCard": [],
     "resetCommandDone": [],
     "resetCommandHelp": [],
@@ -265455,6 +266352,21 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       keys: [{ key: "s", meta: true, shift: true }],
       get searchWords() {
         return searchWords(commandCardsShareWords());
+      }
+    },
+    // What came in from the link (docs/card-links.md, "What came in from the link"): opens the shown card's From the
+    // link view; chosen by name.
+    "cards.link-input": {
+      get label() {
+        return commandCardsLinkInput();
+      },
+      scope: "window",
+      runs: "shell",
+      repeat: false,
+      risk: "view",
+      keys: [],
+      get searchWords() {
+        return searchWords(commandCardsLinkInputWords());
       }
     },
     // INF-5167's plan: ⌘F finds words in the shown card, as ⌘F finds in a
@@ -273799,6 +274711,40 @@ ${FRAME_KEYBOARD_SCRIPT}
   post({ type: "ready", reuseReads: true });
 })();`;
   const FRAME_BRIDGE_SHA256 = "sha256-3izK+1mS6RwoJILah23pSzmPb+GGygtACMANSfAz3BE=";
+  const VOTE_QUESTIONS_MAX = 200;
+  const VOTE_OPTIONS_MAX = 64;
+  const VOTE_WORD_MAX = 200;
+  const voteWordSchema = string().max(VOTE_WORD_MAX);
+  discriminatedUnion("type", [
+    strictObject({
+      infVotes: literal(1),
+      type: literal("questions"),
+      questions: array(
+        strictObject({
+          name: voteWordSchema.min(1),
+          many: boolean(),
+          options: array(strictObject({ value: voteWordSchema.min(1), label: voteWordSchema })).max(VOTE_OPTIONS_MAX)
+        })
+      ).max(VOTE_QUESTIONS_MAX)
+    }),
+    strictObject({
+      infVotes: literal(1),
+      type: literal("press"),
+      name: voteWordSchema.min(1),
+      value: voteWordSchema.min(1)
+    }),
+    strictObject({
+      infVotes: literal(1),
+      type: literal("act"),
+      act: _enum(["unvote", "why", "name"]),
+      name: voteWordSchema.min(1),
+      part: strictObject({
+        start: number().int().nonnegative(),
+        kind: literal("question"),
+        excerpt: voteWordSchema
+      }).optional()
+    })
+  ]);
   const APP_FRAME_SCHEME = "app-frame";
   const FILE_VIEW_KEYS = [
     "Escape",
@@ -273930,7 +274876,12 @@ ${FRAME_KEYBOARD_SCRIPT}
      * served from a host of its own, `app-frame://card-<id>/`, so the browser
      * gives it a site - and a renderer process - of its own.
      */
-    kind: literal("card")
+    kind: literal("card"),
+    /**
+     * The card is shared as a link: its document also runs the author's vote drawing (`FRAME_VOTE_AUTHOR_SCRIPT`), which
+     * draws counts beside the card's options and picks nothing (docs/card-links.md, "What came in from the link").
+     */
+    votes: literal(true).optional()
   });
   const panelModuleSchema = discriminatedUnion("source", [
     strictObject({

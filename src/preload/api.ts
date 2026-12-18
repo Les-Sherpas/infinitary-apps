@@ -766,6 +766,10 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
       end: (linkId) => invoke("inf:card-links:end", linkId),
       showDecision: (linkId, on) => invoke("inf:card-links:show-decision", linkId, on),
       onChange: (listener) => subscribe("inf:card-links", listener),
+      inputCounts: () => invoke("inf:card-link-input:counts"),
+      input: (cardId) => invoke("inf:card-link-input:card", cardId),
+      removeNote: (cardId, noteId) => invoke("inf:card-link-input:remove", cardId, noteId),
+      onInput: (listener) => subscribe("inf:card-link-input", listener),
     },
     policy: {
       get: () => invoke("inf:policy:get"),

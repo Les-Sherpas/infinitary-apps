@@ -56,6 +56,17 @@ export const ONE_TIME_CALLERS: Record<string, string> = {
  * why the walk is acceptable.
  */
 export const WALKS: Record<string, { walks: string[]; reason: string }> = {
+  "SELECT card_id AS cardId, (SELECT COUNT(*) FROM card_link_votes v WHERE v.card_id = s.card_id) AS votes, (SELECT COUNT(*) FROM card_link_notes n WHERE n.card_id = s.card_id) AS notes FROM card_link_shared s GROUP BY card_id":
+    {
+      walks: ["SCAN s USING COVERING INDEX card_link_shared_card"],
+      reason:
+        "What came in from shared cards' links, counted for every window whenever it changes (CardLinkInput.counts): one index entry per link a person ever made, which grows only with their own Create link presses, and each count reads its card's rows by index",
+    },
+  "SELECT DISTINCT card_id FROM card_link_shared": {
+    walks: ["SCAN card_link_shared USING COVERING INDEX card_link_shared_card"],
+    reason:
+      "Purge task data forgetting what came in for cards it removed (CardLinkInput.forgetGoneCards): one index entry per link a person ever made, read once per purge",
+  },
   "SELECT COUNT(*) AS n FROM changes WHERE json_extract(receipt_json, '$.outcome') = 'merged' AND (@from IS NULL OR COALESCE(json_extract(receipt_json, '$.at'), updated_at) >= @from)":
     {
       walks: ["SCAN changes"],

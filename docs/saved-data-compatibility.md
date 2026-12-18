@@ -1240,6 +1240,11 @@ The record is copied whole to the captain's standby computers, so a link's keys 
 An older build refuses the profile, because its migration history names a migration it does not know ("Before services start").
 No published view reads the tables; undoing the migration drops both and removes its history row.
 
+A second migration adds three tables for what came in from a link (`addCardLinkInput`, `src/core/cardLinks/cardLinkInputStore.ts`; docs/card-links.md, "What came in from the link"): `card_link_shared`, one row per link with its card, the copy's version, the card's text and the questions it offered votes on; `card_link_votes`, one row per browser and question with the option's digest; and `card_link_notes`, one row per opened note with its writer's guest number, the reply it answers, its words, its unchecked name, its place on the card and the version it was written on.
+`CardLinkInputStore` is the tables' only writer; rows outlive their link and go with their card when Purge task data removes it.
+The tables hold strangers' words: no published view, prompt, search or report reads them.
+An older build refuses the profile for the same reason; undoing the migration drops the three tables and removes its history row.
+
 ## A failed Secrets run's reason
 
 A Secrets journal line that ends a use (`completed` or `ended`, `<userData>/secrets/history.jsonl`) may carry an optional `failure`, why the run failed from a closed list (`docs/secrets.md`, "Why a run failed"), and the history item read from it carries the same field.
