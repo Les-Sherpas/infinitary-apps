@@ -272,18 +272,26 @@ const CARD_WORDS = new RegExp(`${CARD_WORDS_MARK}="([^"]*)"`);
 const cardWordsSchema = z.array(z.strictObject({ text: z.string(), said: saidSchema }));
 
 /**
+ * The fact a card's saved title or button label was worded from, when its
+ * body carries one for those words (`cardWordsMark`).
+ */
+export function cardTextSaid(text: string, body: string | undefined): Said | undefined {
+  const raw = body?.includes(CARD_WORDS_MARK) ? CARD_WORDS.exec(body)?.[1] : undefined;
+  if (raw === undefined) return undefined;
+  try {
+    const parsed = cardWordsSchema.safeParse(JSON.parse(unescapeHtml(raw)));
+    return parsed.success ? parsed.data.find((entry) => entry.text === text)?.said : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+/**
  * A card's saved title or button label in the process's language, when its
- * body carries the fact it was saved from (`cardWordsMark`); otherwise, or
+ * body carries the fact it was saved from (`cardTextSaid`); otherwise, or
  * when this catalog cannot word that fact, the words as saved.
  */
 export function wordedCardText(text: string, body: string | undefined): string {
-  const raw = body?.includes(CARD_WORDS_MARK) ? CARD_WORDS.exec(body)?.[1] : undefined;
-  if (raw === undefined) return text;
-  try {
-    const parsed = cardWordsSchema.safeParse(JSON.parse(unescapeHtml(raw)));
-    const line = parsed.success ? parsed.data.find((entry) => entry.text === text) : undefined;
-    return line ? wordedLine(line) : text;
-  } catch {
-    return text;
-  }
+  const said = cardTextSaid(text, body);
+  return said ? wordedLine({ text, said }) : text;
 }

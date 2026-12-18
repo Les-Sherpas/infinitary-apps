@@ -103,4 +103,28 @@ struct PhoneWordsTests {
         #expect(older.rest == "Compris · la note reste dans la fiche de INF-7")
         #expect(try note(nil).noteDone == nil)
     }
+
+    /// INF-15160's goal: a task record's Cards row says how each closed card ended in the phone's language, as the past
+    /// card's own line does, from the fact the Mac sends beside its English (`pastCardEndingSaid`), and an older Mac's
+    /// row with no fact, or a fact this catalog cannot word, as the Mac wrote it. The words beside the facts are German,
+    /// as `readsWhereATaskRunsFromItsFacts` does, to see which of the two it read.
+    @Test func readsHowACardEndedFromItsFact() throws {
+        let rows: [[String: Any]] = [
+            ["id": "move", "kind": "decision", "title": "Move the harbour charts", "state": "resolved", "at": 4,
+             "ending": "Du hast „Verschiebung anwenden“ gewählt",
+             "endingSaid": ["m": "pastEndingYouChose", "a": ["label": ["m": "projectsMoveApply"]]]],
+            ["id": "plan", "kind": "decision", "title": "How to chart the harbour", "state": "resolved", "at": 3,
+             "ending": "Durch deine Antwort entschieden", "endingSaid": ["m": "pastEndingSettledByReply"]],
+            ["id": "twin", "kind": "decision", "title": "Which tide table", "state": "resolved", "at": 2,
+             "ending": "Als Duplikat geschlossen"],
+            ["id": "newer", "kind": "note", "title": "Soundings are in", "state": "resolved", "at": 1,
+             "ending": "Ohne Wahl geschlossen", "endingSaid": ["m": "noSuchMessage"]],
+            ["id": "open", "kind": "decision", "title": "Which berth", "state": "pending", "at": 0],
+        ]
+        let decoded = try JSONDecoder().decode([PhoneTask.CardRow].self, from: JSONSerialization.data(withJSONObject: rows))
+        #expect(decoded.map(\.ending) == [
+            "You chose Apply move", "Settled by your reply", "Als Duplikat geschlossen", "Ohne Wahl geschlossen", nil,
+        ])
+        #expect(decoded.map(\.title) == ["Move the harbour charts", "How to chart the harbour", "Which tide table", "Soundings are in", "Which berth"])
+    }
 }

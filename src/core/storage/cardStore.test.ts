@@ -1,5 +1,6 @@
 import { replyWithSettings } from "@shared/cardAnswerLines";
 import type { Card, CardAnswer } from "@shared/cards";
+import { cardWordsMark, said } from "@shared/i18n/said";
 import { RISK_DIMENSIONS, type RiskDeclaration } from "@shared/risk";
 import { describe, expect, it } from "vitest";
 import { CardStore } from "./cardStore";
@@ -103,6 +104,43 @@ describe("CardStore", () => {
     store.resolve("card-1", "go");
     expect(store.listOpen()).toHaveLength(0);
     expect(store.chosenAction("card-1")).toBe("go");
+  });
+
+  // Intent: INF-15160: the record's Cards row says how each closed card
+  // ended in the reader's language, so the home sends the fact beside the
+  // English an older window or phone shows.
+  it("lists a task's closed card with how it ended in English beside its fact", () => {
+    const db = openInMemoryDatabase();
+    const store = new CardStore(db);
+    // The project move card's body (`MOVE_CARD_SAID`, projectChanges.ts).
+    store.upsert({
+      ...card,
+      id: "move",
+      author: "host",
+      title: "Move harbour-charts into its own project?",
+      body: cardWordsMark([
+        said("projectsMoveTitleOwn", { repositories: "harbour-charts" }),
+        said("projectsMoveApply"),
+        said("projectsMoveNotNow"),
+      ]),
+      actions: [
+        { id: "not-now", label: "Not now", variant: "ghost" },
+        { id: "apply", label: "Apply move", variant: "primary" },
+      ],
+    });
+    store.resolve("move", "apply");
+    store.upsert({ ...card, createdAt: 2000 });
+    const [open, move] = store.forTask("task-1");
+    expect(open).toMatchObject({ id: "card-1", state: "open" });
+    expect(open).not.toHaveProperty("ending");
+    expect(open).not.toHaveProperty("endingSaid");
+    expect(move).toMatchObject({
+      id: "move",
+      state: "closed",
+      ending: "You chose Apply move",
+      endingSaid: { m: "pastEndingYouChose", a: { label: { m: "projectsMoveApply" } } },
+    });
+    db.close();
   });
 
   it("a task's cards die with the task", () => {
