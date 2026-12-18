@@ -138,6 +138,7 @@ data class PhoneTask(
     val modelLabel: String? = null,
     val brief: String? = null,
     val outcome: String? = null,
+    /** The newest problem of a failed or interrupted task, always the computer's own words: `read` names it (`PhoneWords.line`). */
     val problem: String? = null,
     val events: List<Event>? = null,
     val intent: Intent? = null,
@@ -588,7 +589,7 @@ data class PhoneTask(
                 modelLabel = f.stringOr("modelLabel"),
                 brief = f.stringOr("brief"),
                 outcome = f.stringOr("outcome"),
-                problem = f.stringOr("problem"),
+                problem = f.stringOr("problem")?.let { PhoneWords.line(it, null, true, home) },
                 events = f.listOr("events") {
                     val e = PhoneFields.of(it)
                     Event(e.int("id"), e.double("at"), e.string("actor"), e.string("kind"), e.string("text"))

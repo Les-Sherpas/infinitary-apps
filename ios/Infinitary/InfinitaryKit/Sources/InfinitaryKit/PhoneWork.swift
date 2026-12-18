@@ -116,7 +116,9 @@ public struct PhoneTask: Decodable, Identifiable, Sendable {
     public let modelLabel: String?
     public let brief: String?
     public let outcome: String?
-    public let problem: String?
+    /// The newest problem of a failed or interrupted task (`taskDetailSchema.problem`), always the computer's own words.
+    public let problem: Problem?
+    public struct Problem: Sendable { public let text: String }
     public let events: [Event]?
     public let intent: Intent?
     public let plan: Plan?
@@ -715,6 +717,15 @@ extension PhoneTask.StartNotice {
         let notice = try decoder.container(keyedBy: Keys.self)
         self.init(reason: PhoneWords.line(try notice.decode(String.self, forKey: .reason), said: nil, here: true,
                                           home: decoder.userInfo[.phoneHome] as? String))
+    }
+}
+
+extension PhoneTask.Problem: Decodable {
+    /// The computer writes its newest problem itself, so it names that computer where it says this computer
+    /// (`PhoneWords.line`), as a window on another computer does (src/main/view/namedHere.ts).
+    public init(from decoder: Decoder) throws {
+        self.init(text: PhoneWords.line(try decoder.singleValueContainer().decode(String.self), said: nil, here: true,
+                                        home: decoder.userInfo[.phoneHome] as? String))
     }
 }
 
