@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "phone-card-drafts-typed-question-pause",
+      "kind": "fix",
+      "title": "On a phone, an answer changed on another screen shows once you leave the field you were typing in",
+      "body": "On an iPhone, iPad or Android phone, when another screen changes the answer to a card question you are typing in, your words stay while you type. Before, pausing for a moment there could send your words back over the other screen's answer, so it never showed. Now it shows once you leave the field, unless you typed more after it arrived.",
+      "area": "cards",
+      "noPicture": "The card looks the same; the fix changes which words a field shows after a pause, which a still picture cannot show.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
