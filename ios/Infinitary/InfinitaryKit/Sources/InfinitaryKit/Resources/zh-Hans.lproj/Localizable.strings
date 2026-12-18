@@ -7082,6 +7082,7 @@
 "shareIncompleteHeading" = "这个链接不完整";
 "shareIncompleteSaid" = "复制时丢失了一部分。请让发送者发来完整的链接，包括 # 之后的全部内容。";
 "shareLinkHeading" = "打开这个地址？";
+"shareLinkOwnRefusedSaid" = "从分享的卡片中绝不会打开你自己电脑或手机上的网址。";
 "shareLinkRefusedHeading" = "无法打开这个地址";
 "shareLinkRefusedSaid" = "从分享的卡片中只能打开以 https 开头的网址。";
 "shareLinkSaid" = "卡片链接到这里。这是 %1$@ 写的，没有人核实过它通向哪里。";

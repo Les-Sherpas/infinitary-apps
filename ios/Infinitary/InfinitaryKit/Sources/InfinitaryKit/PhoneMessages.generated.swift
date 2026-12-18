@@ -7344,6 +7344,7 @@ public enum PhoneMessages {
     public static func `shareIncompleteHeading`() -> String { PhoneWords.format("shareIncompleteHeading", []) }
     public static func `shareIncompleteSaid`() -> String { PhoneWords.format("shareIncompleteSaid", []) }
     public static func `shareLinkHeading`() -> String { PhoneWords.format("shareLinkHeading", []) }
+    public static func `shareLinkOwnRefusedSaid`() -> String { PhoneWords.format("shareLinkOwnRefusedSaid", []) }
     public static func `shareLinkRefusedHeading`() -> String { PhoneWords.format("shareLinkRefusedHeading", []) }
     public static func `shareLinkRefusedSaid`() -> String { PhoneWords.format("shareLinkRefusedSaid", []) }
     public static func `shareLinkSaid`(`name`: String) -> String { PhoneWords.format("shareLinkSaid", [`name`]) }
@@ -15444,6 +15445,7 @@ extension PhoneWords {
         "shareIncompleteHeading": [],
         "shareIncompleteSaid": [],
         "shareLinkHeading": [],
+        "shareLinkOwnRefusedSaid": [],
         "shareLinkRefusedHeading": [],
         "shareLinkRefusedSaid": [],
         "shareLinkSaid": ["name"],

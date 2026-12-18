@@ -8113,6 +8113,7 @@
     <string name="shareIncompleteHeading">This link is incomplete</string>
     <string name="shareIncompleteSaid">Part of it was lost when it was copied. Ask whoever sent it for the whole link, including everything after #.</string>
     <string name="shareLinkHeading">Open this address?</string>
+    <string name="shareLinkOwnRefusedSaid">Addresses on your own computer or phone never open from a shared card.</string>
     <string name="shareLinkRefusedHeading">This address cannot be opened</string>
     <string name="shareLinkRefusedSaid">Only web addresses that start with https open from a shared card.</string>
     <string name="shareLinkSaid">The card links here. %1$s wrote it, and nobody checked where it goes.</string>

@@ -7082,6 +7082,7 @@
 "shareIncompleteHeading" = "Este link está incompleto";
 "shareIncompleteSaid" = "Uma parte se perdeu quando ele foi copiado. Peça o link completo a quem o enviou, incluindo tudo depois do #.";
 "shareLinkHeading" = "Abrir este endereço?";
+"shareLinkOwnRefusedSaid" = "Endereços no seu próprio computador ou celular nunca abrem a partir de um cartão compartilhado.";
 "shareLinkRefusedHeading" = "Não é possível abrir este endereço";
 "shareLinkRefusedSaid" = "Só endereços da web que começam com https abrem a partir de um cartão compartilhado.";
 "shareLinkSaid" = "O cartão leva para cá. %1$@ escreveu isso, e ninguém verificou para onde vai.";

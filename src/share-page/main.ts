@@ -25,6 +25,7 @@ import {
   sharedDecisionSchema,
 } from "@shared/share/sharedCard";
 import { CardFrame } from "./cardFrame";
+import { linkVerdict } from "./links";
 import { type NoteThread, noteThreads, type OpenNote, openNote } from "./notes";
 import {
   type CardGone,
@@ -869,13 +870,21 @@ class SharedPage {
 
   private askLink(href: string): void {
     if (document.querySelector("dialog[open]")) return;
-    // A stranger's card on a public page opens only https addresses, never one on the viewer's own computer.
-    const safe = isHttps(href);
+    const verdict = linkVerdict(href);
+    const safe = verdict === "opens";
     const dialog = el(
       "dialog",
       { class: "ask", "aria-labelledby": "link-heading" },
       el("h2", { id: "link-heading" }, safe ? m.shareLinkHeading() : m.shareLinkRefusedHeading()),
-      el("p", {}, safe ? m.shareLinkSaid({ name: this.author }) : m.shareLinkRefusedSaid()),
+      el(
+        "p",
+        {},
+        safe
+          ? m.shareLinkSaid({ name: this.author })
+          : verdict === "own-computer"
+            ? m.shareLinkOwnRefusedSaid()
+            : m.shareLinkRefusedSaid(),
+      ),
       el("p", { class: "address" }, href),
     );
     const close = () => {
@@ -1146,14 +1155,6 @@ class SharedPage {
     dialog.addEventListener("close", () => dialog.remove());
     document.body.append(dialog);
     dialog.showModal();
-  }
-}
-
-function isHttps(href: string): boolean {
-  try {
-    return new URL(href).protocol === "https:";
-  } catch {
-    return false;
   }
 }
 

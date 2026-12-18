@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "shared-card-own-computer-links",
+      "reason": "The shared card page refuses an https link to the viewer's own computer as it refuses plain http, but the page is not served to anyone yet; the note for shared links comes with the change that opens sharing."
+    }
+  ]
+}

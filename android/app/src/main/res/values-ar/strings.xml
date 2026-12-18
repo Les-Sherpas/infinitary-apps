@@ -9141,6 +9141,7 @@
     <string name="shareIncompleteHeading">هذا الرابط غير مكتمل</string>
     <string name="shareIncompleteSaid">ضاع جزء منه عند نسخه. اطلب من مرسله الرابط كاملًا، بما في ذلك كل ما يأتي بعد #.</string>
     <string name="shareLinkHeading">فتح هذا العنوان؟</string>
+    <string name="shareLinkOwnRefusedSaid">لا تُفتح أبدًا من بطاقة مشتركة العناوين التي على حاسوبك أو هاتفك.</string>
     <string name="shareLinkRefusedHeading">لا يمكن فتح هذا العنوان</string>
     <string name="shareLinkRefusedSaid">لا تُفتح من بطاقة مشتركة إلا عناوين الويب التي تبدأ بـ https.</string>
     <string name="shareLinkSaid">تشير البطاقة إلى هنا. كتب %1$s هذا الرابط، ولم يتحقق أحد من وجهته.</string>

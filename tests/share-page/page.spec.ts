@@ -1,5 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
 import { catalog, decide, envelope, notes, open, option, phone, share } from "./helpers";
+import { SHARE_TEST } from "./server";
 
 /**
  * The page a shared link opens, as the captain asked on INF-14427: the card drawn as the app draws it, working at a
@@ -181,6 +182,43 @@ test("a link in the card asks first and shows its whole address", async ({ page 
   expect(await opened).toBeUndefined();
   await dialog.getByRole("button", { name: "Cancel" }).click();
   await expect(dialog).toBeHidden();
+});
+
+/**
+ * INF-15032: the page opens a stranger's link "never one on the viewer's own computer" (INF-14511), so an https
+ * address on loopback is refused as plain http is, by name and by number, with no Open and no window.
+ */
+test("a link to the viewer's own computer is refused over https too", async ({ context, page }) => {
+  const words = catalog("en");
+  const addresses = [
+    `https://localhost:${SHARE_TEST.collectorPort}/office-hours`,
+    `https://127.0.0.1:${SHARE_TEST.collectorPort}/office-hours`,
+    `https://[::1]:${SHARE_TEST.collectorPort}/office-hours`,
+  ];
+  const shared = await share({
+    ...envelope(1),
+    html: addresses
+      .map((href, at) => `<p>See <a href="${href}">Office hours ${at + 1}</a>.</p>`)
+      .join(""),
+  });
+  const frame = await open(page, shared.url);
+  const opened: string[] = [];
+  context.on("page", (other) => opened.push(other.url()));
+  for (const [at, href] of addresses.entries()) {
+    await frame.getByRole("link", { name: `Office hours ${at + 1}` }).click();
+    const dialog = page.getByRole("dialog");
+    await expect(dialog.locator(".address")).toHaveText(href);
+    if (at === 0) await picture(page, "link-own-computer");
+    await expect(dialog.getByRole("heading")).toHaveText(words("shareLinkRefusedHeading"));
+    await expect(dialog).toContainText(words("shareLinkOwnRefusedSaid"));
+    await expect(
+      dialog.getByRole("button", { name: words("shareOpenLink"), exact: true }),
+    ).toHaveCount(0);
+    await dialog.getByRole("button", { name: words("shareCancel") }).click();
+    await expect(dialog).toBeHidden();
+  }
+  await expect(page).toHaveURL(shared.url);
+  expect(opened).toEqual([]);
 });
 
 test("a note's words stay words, whatever they hold", async ({ page }) => {

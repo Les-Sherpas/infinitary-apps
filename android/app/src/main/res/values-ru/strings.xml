@@ -8627,6 +8627,7 @@
     <string name="shareIncompleteHeading">Эта ссылка неполная</string>
     <string name="shareIncompleteSaid">При копировании часть потерялась. Попросите того, кто её прислал, отправить всю ссылку, включая всё после #.</string>
     <string name="shareLinkHeading">Открыть этот адрес?</string>
+    <string name="shareLinkOwnRefusedSaid">Из общей карточки никогда не открываются адреса на вашем собственном компьютере или телефоне.</string>
     <string name="shareLinkRefusedHeading">Этот адрес нельзя открыть</string>
     <string name="shareLinkRefusedSaid">Из общей карточки открываются только веб-адреса, которые начинаются с https.</string>
     <string name="shareLinkSaid">Карточка ведёт сюда. Ссылку добавил %1$s, и никто не проверял, куда она ведёт.</string>

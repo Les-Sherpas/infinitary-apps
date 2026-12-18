@@ -8370,6 +8370,7 @@
     <string name="shareIncompleteHeading">Ce lien est incomplet</string>
     <string name="shareIncompleteSaid">Une partie s’est perdue lors de la copie. Demandez le lien complet à la personne qui vous l’a envoyé, y compris tout ce qui suit le #.</string>
     <string name="shareLinkHeading">Ouvrir cette adresse ?</string>
+    <string name="shareLinkOwnRefusedSaid">Les adresses de votre propre ordinateur ou téléphone ne s’ouvrent jamais depuis une carte partagée.</string>
     <string name="shareLinkRefusedHeading">Impossible d’ouvrir cette adresse</string>
     <string name="shareLinkRefusedSaid">Seules les adresses web qui commencent par https s’ouvrent depuis une carte partagée.</string>
     <string name="shareLinkSaid">La carte renvoie ici. %1$s l’a écrit, et personne n’a vérifié où cela mène.</string>

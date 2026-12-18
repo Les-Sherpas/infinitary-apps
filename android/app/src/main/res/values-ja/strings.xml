@@ -7856,6 +7856,7 @@
     <string name="shareIncompleteHeading">このリンクは不完全です</string>
     <string name="shareIncompleteSaid">コピーしたときに一部が失われました。送ってくれた人に、# 以降もすべて含むリンク全体を送ってもらってください。</string>
     <string name="shareLinkHeading">このアドレスを開きますか？</string>
+    <string name="shareLinkOwnRefusedSaid">自分のコンピューターやスマートフォン上のアドレスは、共有されたカードからは開けません。</string>
     <string name="shareLinkRefusedHeading">このアドレスは開けません</string>
     <string name="shareLinkRefusedSaid">共有されたカードから開けるのは、https で始まるウェブアドレスだけです。</string>
     <string name="shareLinkSaid">カードのリンク先はここです。%1$s が書いたもので、行き先は誰も確認していません。</string>
