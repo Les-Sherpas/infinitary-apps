@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "list-flag-json-array-runs",
+      "reason": "A crewmate command's list flag given one JSON array of strings now runs as that flag's -json form instead of being refused; only how the crew's commands read their arguments changes, and a person sees nothing new."
+    }
+  ]
+}

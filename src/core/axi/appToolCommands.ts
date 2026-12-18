@@ -736,12 +736,21 @@ export function parseAppToolParams(
       if (hasMain) {
         const rawItems = args.flags[field.flag];
         const list = Array.isArray(rawItems) ? rawItems : [String(rawItems)];
-        // A repeated flag's item that parses as a JSON array is refused rather
-        // than read as the list: reading it would guess what the caller meant.
+        // One JSON array of strings given alone runs as the -json form: on the
+        // second alpha day it was still 12 of Claude's 94 refusals (INF-14533).
+        // Other arrays are refused, since reading them would guess the meaning:
+        // non-string items, an array beside other items, a flag with no -json form.
         if (list.some(isJsonArrayText)) {
+          const only = list.length === 1 ? (JSON.parse(String(list[0])) as unknown[]) : undefined;
+          if (field.jsonFlag && only?.every((item) => typeof item === "string")) {
+            params[field.name] = only;
+            continue;
+          }
           // i18n-exempt: served to the crew in English
           invalid(
-            `${field.flag} takes one item each time it is given, not a JSON array: repeat ${field.flag} for each item${field.jsonFlag ? `, or give the array to ${field.jsonFlag}` : ""}`,
+            field.jsonFlag
+              ? `${field.flag} takes one item each time it is given, or one JSON array of strings given alone: repeat ${field.flag} for each item, or give the array to ${field.jsonFlag}`
+              : `${field.flag} takes one item each time it is given, not a JSON array: repeat ${field.flag} for each item`,
             help,
           );
         }
