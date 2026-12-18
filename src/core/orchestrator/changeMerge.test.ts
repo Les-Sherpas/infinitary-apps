@@ -1037,10 +1037,10 @@ describe("a merge under the captain's kept approval (FI3-304)", () => {
       }
     };
     const merged = await service.merges.merge("ab12cd34", guard());
-    expect(merged).toMatchObject({
-      ok: true,
-      receipt: { head: "feedbeef", sha: "squash01", already: true },
-    });
+    // Merged at the version the app sent, the merge is the app's own, not one
+    // found made (INF-15296).
+    expect(merged).toMatchObject({ ok: true, receipt: { head: "feedbeef", sha: "squash01" } });
+    expect(merged.receipt?.already).toBeUndefined();
     expect(forge.calls.filter((call) => call.startsWith("putIn"))).toHaveLength(1);
   });
 

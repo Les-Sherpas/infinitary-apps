@@ -98,6 +98,22 @@ export function mergedReceipt(pull: ForgePull): NonNullable<PrOutcome["receipt"]
 }
 
 /**
+ * A merge found made after a request the app sent at version `sent` got no
+ * answer (FI3-304): made at that version, it is the app's own merge, so its
+ * receipt drops `already` and counts as one whose answer came does
+ * (`appMergeFacts`, `ChangeReceipt.approved`). Made at another version, the
+ * host put in something the app did not send, so it stays found.
+ */
+export function sentReadBack(
+  receipt: NonNullable<PrOutcome["receipt"]>,
+  sent: string | undefined,
+): NonNullable<PrOutcome["receipt"]> {
+  if (!receipt.already || sent === undefined || receipt.head !== sent) return receipt;
+  const { already: _found, ...own } = receipt;
+  return own;
+}
+
+/**
  * The merge facts a pull request's merge records on its task: its commit
  * when the host named it; and for a merge the app sent where the host put in
  * the version sent, that the app made it (`TaskDelivery.mergedByApp`) and the

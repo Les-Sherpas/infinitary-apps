@@ -32,6 +32,8 @@ import {
 import { deferred } from "../../../tests/helpers/deferred";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import { ForgeError, ForgeMergeUnconfirmed, ForgeWriteError } from "../forge";
+import { captainMergeCommits } from "../projectFiles/captainMerges";
+import { ChangeStore } from "../storage/changeStore";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
 import { createChangeDelivery } from "./changeDelivery";
@@ -1068,3 +1070,110 @@ it.each([false, true])(
     await supervisor.disposeAll();
   },
 );
+
+// Intent: INF-15296, filed from INF-15113: the read-backs "label such a
+// merge already, the same as one someone made on the host, so its
+// .infinitary change waits for Apply although the app sent it". A merge the
+// app sent whose answer never came counts as the captain's for project files
+// when a later read finds it merged at the version the app sent; a read that
+// finds a later push merged, or a pull request found merged with nothing
+// sent, waits for Apply. Bounded check: every way that read comes - in the
+// same merge at once or on its next try, or on the kept approval's next run
+// after it waited on the outcome - for the task's own and a numbered pull
+// request, at both versions the read can find, through the real merge, kept
+// approval, change record and captainMergeCommits; the pull request merged
+// on the host before the click is the case with nothing sent.
+describe("a merge whose answer never came, read back merged (INF-15296)", () => {
+  const LATER = "laterpush004";
+  const routes = [
+    "read in the same merge",
+    "read on the merge's next try",
+    "read on the next run",
+    "nothing sent",
+  ] as const;
+  const kinds = ["the task's own pull request", "a numbered pull request"] as const;
+  const versions = ["the version sent", "a later push"] as const;
+  const cases = routes.flatMap((route) =>
+    kinds.flatMap((kind) => versions.map((found) => ({ route, kind, found }))),
+  );
+
+  it("covers every route, pull request and version read", () => {
+    expect(cases).toHaveLength(16);
+  });
+
+  it.each(cases)(
+    "$route, $kind, found merged at $found: counts only when the app sent that version",
+    async ({ route, kind, found }) => {
+      const expected =
+        route !== "nothing sent" && found === "the version sent" ? "counts" : "waits";
+      const h = await approved({ referenced: kind === "a numbered pull request" });
+      const head = found === "the version sent" ? APPROVED : LATER;
+      // The host took the merge and the answer never reached the app.
+      const lost = new ForgeError("transient", "The answer never came");
+      if (route === "read in the same merge") {
+        const putIn = h.forge.putIn.bind(h.forge);
+        h.forge.putIn = async (...args) => {
+          await putIn(...args);
+          h.forge.headSha = head;
+          throw lost;
+        };
+      } else if (route === "read on the merge's next try") {
+        h.forge.refuse = lost;
+        const read = h.forge.pull.bind(h.forge);
+        let first = true;
+        h.forge.pull = async (number) => {
+          if (h.forge.sends === 0 || !first) return read(number);
+          first = false;
+          const open = await read(number);
+          // The host finishes the merge it took after this first read.
+          h.forge.refuse = undefined;
+          h.forge.headSha = head;
+          h.forge.merged = true;
+          return open;
+        };
+      } else if (route === "read on the next run") {
+        // A host whose merge names no version: an open read settles nothing.
+        h.forge.mergeNamesNoVersion = true;
+        h.forge.refuse = lost;
+      } else {
+        h.forge.headSha = head;
+        h.forge.merged = true;
+      }
+      // The merge ends its approval, or the approval waits: a send's on its
+      // outcome, read again on its next run.
+      const settled = () =>
+        expect(
+          h.authorization()?.status !== "standing" || h.authorization()?.waiting !== undefined,
+        ).toBe(true);
+      h.supervisor.cardActions.act(h.card.id, "merge");
+      await vi.waitFor(settled);
+      if (route !== "nothing sent" && h.authorization()?.waiting?.on === "outcome") {
+        h.forge.refuse = undefined;
+        h.forge.headSha = head;
+        h.forge.merged = true;
+        h.crewmate.finishPrompt();
+        await tick();
+        await h.supervisor.settling.kept.runMergeAuthorization(h.taskId);
+      }
+      await vi.waitFor(() => {
+        if (route !== "nothing sent") expect(h.authorization()?.waiting?.on).not.toBe("outcome");
+        settled();
+        expect(h.supervisor.settling.locks.holder(h.taskId)).toBeUndefined();
+      });
+
+      const repoId = h.tasks.get(h.taskId)?.repoId ?? "";
+      const changes = new ChangeStore(h.db).list().filter((one) => one.taskId === h.taskId);
+      const counted = captainMergeCommits(changes, repoId);
+      expect({
+        sends: h.forge.sends,
+        result:
+          JSON.stringify(counted) === JSON.stringify([{ sha: `squash-${APPROVED}` }])
+            ? "counts"
+            : counted.length
+              ? JSON.stringify(counted)
+              : "waits",
+      }).toEqual({ sends: route === "nothing sent" ? 0 : 1, result: expected });
+      await h.supervisor.disposeAll();
+    },
+  );
+});

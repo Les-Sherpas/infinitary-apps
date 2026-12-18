@@ -25,7 +25,8 @@ export type PrOutcome = {
   stop?: MergeStop;
   /**
    * The merge the host confirmed, at the head it merged. `already` when the
-   * app found it merged rather than sending it; `newer` when the app sent
+   * app found it merged rather than sending it, unless it sent that version
+   * and the answer never came (`sentReadBack`); `newer` when the app sent
    * it and the host, whose merge names no version, put in a later push
    * instead of the version sent (`otherMergedFacts`).
    */

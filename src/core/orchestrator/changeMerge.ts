@@ -67,6 +67,7 @@ import {
   readDecided,
   readinessStop,
   readinessStops,
+  sentReadBack,
   sleep,
 } from "./mergeHostState";
 import { approvalOwner, mergeApprover } from "./mergeIssuerWords";
@@ -118,13 +119,13 @@ export const UNDECIDED_REREAD_MS = [1_000, 2_000, 3_000, 5_000, 8_000, 11_000];
 
 /**
  * A merge attempt with what decides whether it is tried again: `transient`
- * a hiccup, `dispatched` a request that went out, `baseMoved` a refusal
- * because the main branch moved while it merged, with nothing else read
- * that stops it. None of them leaves the merge.
+ * a hiccup, `dispatched` the version a request that went out sent,
+ * `baseMoved` a refusal because the main branch moved while it merged, with
+ * nothing else read that stops it. None of them leaves the merge.
  */
 export type MergeAttempt = PrOutcome & {
   transient?: boolean;
-  dispatched?: boolean;
+  dispatched?: string;
   baseMoved?: boolean;
   /** An uncertain sent write cannot be retried from a failed confirmation reading. */
   noResend?: boolean;
@@ -241,15 +242,19 @@ export class ChangeMerge {
       };
     let attempt: MergeAttempt = { ok: false, text: "" };
     let settle = false;
+    // The version a try sent whose answer never came: a later try that finds
+    // the merge made at that version found the app's own (`sentReadBack`).
+    let lost: string | undefined;
     for (let i = 0; i < MERGE_RETRY_DELAYS_MS.length + 1; i++) {
       attempt = await this.mergeOnce(taskId, guard, boundary, settle);
       if (attempt.ok || !(attempt.transient || attempt.baseMoved)) break;
       settle ||= attempt.baseMoved === true;
+      if (attempt.dispatched && attempt.transient) lost = attempt.dispatched;
       // A request that went out and whose answer never came may have merged:
       // read the pull request back before anything is sent again (FI3-304).
       if (guard && attempt.dispatched && attempt.transient) {
         const after = await this.readBack(taskId, guard);
-        if (after.merged) return after.merged;
+        if (after.merged) return withSentReadBack(after.merged, attempt.dispatched);
         if (after.closed) return after.closed;
         if (after.open !== true || attempt.noResend) {
           return {
@@ -264,7 +269,7 @@ export class ChangeMerge {
       if (delay === undefined) break;
       await sleep(delay);
     }
-    const outcome = stripAttempt(attempt);
+    const outcome = withSentReadBack(stripAttempt(attempt), lost);
     if (guard && !outcome.ok && attempt.transient && !outcome.stop) {
       return { ...outcome, stop: attempt.dispatched ? "outcome" : "transient" };
     }
@@ -603,7 +608,7 @@ export class ChangeMerge {
         text: `Cannot merge: ${message}`,
         problem: message,
         ...(isTransientForgeFailure(caught) ? { transient: true } : {}),
-        ...(sent ? { dispatched: true } : {}),
+        ...(sent ? { dispatched: change.headSha } : {}),
         ...(unbound ||
         unconfirmed ||
         (sent && forge.mergeNamesNoVersion && isTransientForgeFailure(caught))
@@ -1662,6 +1667,10 @@ export class ChangeMerge {
       return { ok: false, text: `Could not close PR: ${message}`, problem: message };
     }
   }
+}
+
+function withSentReadBack(outcome: PrOutcome, sent: string | undefined): PrOutcome {
+  return outcome.receipt ? { ...outcome, receipt: sentReadBack(outcome.receipt, sent) } : outcome;
 }
 
 export function stripAttempt(attempt: MergeAttempt): PrOutcome {
