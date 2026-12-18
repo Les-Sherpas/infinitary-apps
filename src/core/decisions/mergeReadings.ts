@@ -41,16 +41,17 @@ export const READING_VOTES = 3;
 
 /**
  * The reading most answers gave, when it is more than half of the votes
- * asked; with no majority the words are unclear, which reads as unsure. Fewer
- * than a majority of answers keeps nothing, so a later offer asks again.
+ * asked. With no majority among every vote answered, the words are unclear,
+ * which reads as unsure; with a vote missing, the missing one could have
+ * decided, so nothing is kept and a later read asks again. A kept unsure
+ * stops every merge under its direction until the words change.
  */
 export function majority(readings: readonly RadarReading[]): RadarReading | undefined {
   const needed = Math.floor(READING_VOTES / 2) + 1;
-  if (readings.length < needed) return undefined;
   const counts = new Map<RadarReading, number>();
   for (const reading of readings) counts.set(reading, (counts.get(reading) ?? 0) + 1);
   for (const [reading, count] of counts) if (count >= needed) return reading;
-  return "unsure";
+  return readings.length === READING_VOTES ? "unsure" : undefined;
 }
 
 /** What a reading depends on: the direction's own words, and nothing of any change. */
@@ -65,8 +66,8 @@ export function wordsSha(direction: Pick<MergeDirection, "text">): string {
  * direction's words, so the same words always need the same answer: a merge
  * offer reads kept readings with no call, and only a direction added or
  * reworded since, or whose earlier ask failed, is asked. Each is read
- * `READING_VOTES` times and the majority kept. Too few answers keep nothing,
- * so the next offer or change asks again.
+ * `READING_VOTES` times and the majority kept. An incomplete read with no
+ * majority keeps nothing, so the next offer or change asks again.
  */
 export class MergeReadings {
   private readonly asking = new Map<string, Promise<RadarReading | undefined>>();

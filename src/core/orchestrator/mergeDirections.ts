@@ -159,9 +159,9 @@ export class MergeDirections {
    */
   async readAhead(): Promise<void> {
     if (!this.enabled() || !this.input.everyDirection) return;
-    const unread = this.input.everyDirection().filter((d) => !this.readings.kept([d])[d.id]);
-    // One at a time: a first start reads every direction, and each ask opens a model session.
-    for (const d of unread) {
+    // One at a time: a first start reads every direction, and each ask opens
+    // a model session. A direction with a kept reading asks nothing (`MergeReadings.read`).
+    for (const d of this.input.everyDirection()) {
       if (!this.enabled()) return;
       await this.readings.read([d], AbortSignal.timeout(MERGE_DECISION_DEADLINE_MS));
     }

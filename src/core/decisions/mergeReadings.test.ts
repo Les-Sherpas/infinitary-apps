@@ -90,6 +90,15 @@ describe("MergeReadings", () => {
     expect(await owner.read([lowMerges], signal)).toEqual({ "d-meter-low": "unsure" });
   });
 
+  it("keeps nothing when a vote failed and the others differ, so the next read asks again", async () => {
+    const { owner, asked } = readings(["merge-all-low", "failed", "merge-no-high"]);
+
+    expect(await owner.read([lowMerges], signal)).toEqual({});
+    expect(owner.kept([lowMerges])).toEqual({});
+    await owner.read([lowMerges], signal);
+    expect(asked).toHaveLength(2 * READING_VOTES);
+  });
+
   it("keeps nothing when too few votes answered, so the next read asks again", async () => {
     const { owner, asked } = readings(["merge-all-low", "failed", "failed"]);
 
