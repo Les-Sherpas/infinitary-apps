@@ -1021,6 +1021,49 @@ describe.skipIf(!chrome)("the person's own browser, never a task browser's Chrom
     page.close();
   });
 
+  // Outside request #1988: on a Mac, Chrome reads a zoomed window as
+  // maximized even in the Dock, and so every later window of a profile that
+  // kept a zoomed window's frame, and the person's own Chrome opened every
+  // 3 s with no click (a lab counted 10 in 30 s in the kept profile).
+  it.runIf(process.platform === "darwin")(
+    "leaves a zoomed task window in the Dock handing the person's own browser nothing, and opens it once for a Dock click",
+    { timeout: 30_000 },
+    async () => {
+      const dir = scratchDir("chrome-engine-");
+      // A person zooms a task window out of the Dock; Chrome keeps its frame
+      // in the profile as the window closes.
+      const before = engine(dir, { kept: true });
+      const first = await before.open((await opening()).open);
+      const zoomed = before.pages()[0];
+      await zoomed?.undock();
+      await until(async () => (await zoomed?.windowState()) === "normal" || undefined);
+      await zoomed?.zoom();
+      await until(async () => (await zoomed?.windowState()) === "maximized" || undefined);
+      first.close();
+      await until(() => before.pages().length === 0 || undefined);
+      await before.stop();
+
+      const handed: (string | undefined)[] = [];
+      const kept = engine(dir, { kept: true }, undefined, (url) => handed.push(url));
+      const page = await kept.open((await opening()).open);
+      await page.load(local("/"));
+      const reading = kept.pages()[0];
+      expect(await reading?.windowState()).toBe("maximized");
+      // The watcher holds for 1.5 s after a page opens, then looks every 0.3 s.
+      await new Promise((resolve) => setTimeout(resolve, 3_000));
+      expect(handed).toEqual([]);
+      expect(await reading?.shown()).toBe(false);
+
+      await reading?.undock();
+      await until(() => handed.length > 0 || undefined);
+      expect(handed).toEqual([undefined]);
+      expect(await until(async () => (await reading?.shown()) === false || undefined)).toBe(true);
+      // Still zoomed: the window that came out read maximized too.
+      expect(await reading?.windowState()).toBe("maximized");
+      page.close();
+    },
+  );
+
   it("opens a page's own second page and new tab as the browser's, handing the person's own browser nothing", async () => {
     secondPages.length = 0;
     const handed: (string | undefined)[] = [];

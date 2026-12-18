@@ -296,8 +296,12 @@ export type ChromePageReading = {
   url: () => string;
   evaluate: (expression: string) => Promise<unknown>;
   shown: () => Promise<boolean>;
+  /** Chrome's own word for its window's state, which names a zoomed window maximized even in the Dock. */
+  windowState: () => Promise<string | undefined>;
   /** Bring its window out of the Dock, as the person's click on Chrome's Dock icon does. */
   undock: () => Promise<void>;
+  /** Make its window fill the screen's free area, as a person's zoom of a window out of the Dock does. */
+  zoom: () => Promise<void>;
   /** The names of every cookie its browser holds, as the built-in engine's session lists them. */
   cookieNames: () => Promise<string[]>;
 };
@@ -793,23 +797,43 @@ export function createChromeEngine(options: ChromeEngineOptions): ChromeEngine {
     if (state.settling > 0 || Date.now() < state.quietUntil || state.docked.size === 0) return;
     let out = false;
     for (const windowId of [...state.docked]) {
-      const bounds = await state.pipe
-        .send<{ bounds: { windowState?: string } }>("Browser.getWindowBounds", { windowId })
-        .then(
-          (answer) => answer.bounds,
-          () => undefined,
-        );
-      if (!bounds) {
+      const shown = await outOfDock(state, windowId);
+      if (shown === undefined) {
         state.docked.delete(windowId);
         continue;
       }
-      if (bounds.windowState === "minimized") continue;
+      if (!shown) continue;
       // A page that started opening meanwhile brought it out.
       if (state.settling > 0 || Date.now() < state.quietUntil) return;
       out = true;
       await dock(state, windowId);
     }
     if (out) handOff(state, undefined);
+  };
+
+  /**
+   * Whether Chrome's window is out of the Dock, or undefined once it is gone.
+   * On a Mac, Chrome reads a zoomed window, one that fills the screen's free
+   * area, as maximized even in the Dock, and so every window that opens at a
+   * zoomed frame its profile saved (outside request #1988). Chrome refuses to
+   * maximize a window in the Dock and takes the ask as no change for a zoomed
+   * window on the screen, so the ask tells the two apart and moves neither.
+   */
+  const outOfDock = async (state: Running, windowId: number): Promise<boolean | undefined> => {
+    const bounds = await state.pipe
+      .send<{ bounds: { windowState?: string } }>("Browser.getWindowBounds", { windowId })
+      .then(
+        (answer) => answer.bounds,
+        () => undefined,
+      );
+    if (!bounds) return undefined;
+    if (bounds.windowState !== "maximized") return bounds.windowState !== "minimized";
+    return state.pipe
+      .send("Browser.setWindowBounds", { windowId, bounds: { windowState: "maximized" } })
+      .then(
+        () => true,
+        () => false,
+      );
   };
 
   /** Chrome's window goes to the Dock, and stays there until the host brings it out. */
@@ -1460,31 +1484,32 @@ export function createChromeEngine(options: ChromeEngineOptions): ChromeEngine {
       if (!state) return [];
       return [...state.targets].map(([targetId, { context }]) => {
         const page = context.pages.get(targetId);
+        const windowOf = async (): Promise<number> =>
+          (
+            await state.pipe.send<{ windowId: number }>("Browser.getWindowForTarget", {
+              targetId,
+            })
+          ).windowId;
+        const setState = async (windowState: string): Promise<void> => {
+          await state.pipe.send("Browser.setWindowBounds", {
+            windowId: await windowOf(),
+            bounds: { windowState },
+          });
+        };
         return {
           url: () => page?.page.url() ?? "",
           evaluate: (expression: string) =>
             page ? page.evaluate(expression) : Promise.resolve(null),
-          shown: async () => {
-            const { windowId } = await state.pipe.send<{ windowId: number }>(
-              "Browser.getWindowForTarget",
-              { targetId },
-            );
-            const { bounds } = await state.pipe.send<{ bounds: { windowState?: string } }>(
-              "Browser.getWindowBounds",
-              { windowId },
-            );
-            return bounds.windowState !== "minimized";
-          },
-          undock: async () => {
-            const { windowId } = await state.pipe.send<{ windowId: number }>(
-              "Browser.getWindowForTarget",
-              { targetId },
-            );
-            await state.pipe.send("Browser.setWindowBounds", {
-              windowId,
-              bounds: { windowState: "normal" },
-            });
-          },
+          shown: async () => (await outOfDock(state, await windowOf())) === true,
+          windowState: async () =>
+            (
+              await state.pipe.send<{ bounds: { windowState?: string } }>(
+                "Browser.getWindowBounds",
+                { windowId: await windowOf() },
+              )
+            ).bounds.windowState,
+          undock: () => setState("normal"),
+          zoom: () => setState("maximized"),
           cookieNames: async () => (await context.cookies.all()).map((cookie) => cookie.name),
         };
       });

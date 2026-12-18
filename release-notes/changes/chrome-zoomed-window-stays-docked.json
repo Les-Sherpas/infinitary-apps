@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "chrome-zoomed-window-stays-docked",
+      "kind": "fix",
+      "area": "crewmates",
+      "title": "Your own Google Chrome no longer opens by itself every few seconds while a task's browser runs",
+      "body": "On a Mac, when a task's browser runs in Google Chrome or Microsoft Edge and one of its windows had once filled the screen, Chrome reported that window as out of the Dock even while it sat there. Infinitary took this for a click on Chrome's icon in the Dock, and opened your own Chrome about every 3 seconds, taking focus from the app you were using, until the task's browser stopped. A task's window in the Dock now stays there without opening your own Chrome, and a click on Chrome's icon in the Dock still opens it once.",
+      "noPicture": "Nothing in Infinitary's window changes; what changes is that your own Chrome stops opening by itself, which a still picture cannot show.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
