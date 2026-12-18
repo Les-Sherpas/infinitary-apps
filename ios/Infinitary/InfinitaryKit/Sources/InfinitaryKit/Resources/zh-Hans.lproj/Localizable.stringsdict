@@ -3139,6 +3139,20 @@
       <string>%1$ld 条指引</string>
     </dict>
   </dict>
+  <key>settingsIntegrationsGroupDestructive</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>%1$ld 个破坏性操作保留各自的规则</string>
+    </dict>
+  </dict>
   <key>settingsIntegrationsHomeLine</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

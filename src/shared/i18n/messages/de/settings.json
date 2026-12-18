@@ -1221,6 +1221,7 @@
   "settingsIntegrationsConnectionsTitle": "Verbindungen",
   "settingsIntegrationsCopying": "Wird kopiert ...",
   "settingsIntegrationsData": "Daten",
+  "settingsIntegrationsDestructive": "Zerstörend",
   "settingsIntegrationsDirectionYesCount": {
     "plural": "count",
     "one": "{count} Vorgabe",
@@ -1231,6 +1232,24 @@
   "settingsIntegrationsDirectionYesProject": "Für {project}",
   "settingsIntegrationsDirectionYeses": "Durch deine Vorgaben erlaubt",
   "settingsIntegrationsDirectionYesesNote": "Ein Schreibvorgang eines Crewmitglieds läuft ohne Rückfrage, wenn es eine Vorgabe nennt, deren Worte ihn abdecken.",
+  "settingsIntegrationsFind": "Aktion finden",
+  "settingsIntegrationsFindNone": "Keine Aktion passt.",
+  "settingsIntegrationsFindPlaceholder": "Name oder Wörter",
+  "settingsIntegrationsGroupAddedLater": "Später hinzugefügte: {rule}",
+  "settingsIntegrationsGroupAllDestructive": "Jede zerstörende Aktion behält ihre eigene Regel; setze sie in ihrer eigenen Zeile",
+  "settingsIntegrationsGroupChanges": "Ändern",
+  "settingsIntegrationsGroupDestructive": {
+    "plural": "count",
+    "one": "{count} zerstörende behält ihre eigene Regel",
+    "other": "{count} zerstörende behalten ihre eigene Regel"
+  },
+  "settingsIntegrationsGroupMixed": "Gemischt: {allowed} von {count} erlaubt",
+  "settingsIntegrationsGroupNoneOn": "Schalte eine Aktion ein, um die Freigabe dieser Gruppe zu ändern",
+  "settingsIntegrationsGroupNote": "Setzt jede Aktion dieser Gruppe, außer zerstörenden",
+  "settingsIntegrationsGroupNoteSends": "Senden erreicht andere Menschen, daher setzt dies alle auf „Fragt dich“; erlaube eine in ihrer eigenen Zeile",
+  "settingsIntegrationsGroupReads": "Lesen",
+  "settingsIntegrationsGroupRuleLabel": "{group}: {rule}",
+  "settingsIntegrationsGroupSends": "Senden",
   "settingsIntegrationsHomeLine": {
     "plural": "count",
     "one": "Der Computer des ersten Offiziers. Dein erster Offizier und deine Crew auf jedem Computer erreichen {hosts} über diese Anmeldung.",

@@ -2857,6 +2857,8 @@
     <string name="integrationsGoogleTurnOnSteps">Kliknij „Włącz w Google Cloud”, a potem „Next” i „Enable” na stronie Google. Infinitary sprawdzi ponownie, gdy wrócisz.</string>
     <string name="integrationsGoogleWithoutDrive">Nie dodano Dysku, Dokumentów ani Arkuszy</string>
     <string name="integrationsGoogleWithoutDriveDetail">Twoje logowanie do Google nie obejmuje Dysku, Dokumentów ani Arkuszy. Gmail i Kalendarz działają dalej. Aby je dodać, zaloguj się ponownie i kliknij „Select all” na stronie Google.</string>
+    <string name="integrationsGroupNone">%1$s nie ma w tej grupie działań, które ustawia jedno naciśnięcie.</string>
+    <string name="integrationsGroupSendsAsk">Wysyłanie dociera do innych osób, więc naciśnięcie grupy ustawia wysyłanie tylko na „Pyta ciebie”. Zezwól na jedno wysyłanie w jego własnym wierszu.</string>
     <string name="integrationsMcpAdd">Dodaj %1$s</string>
     <string name="integrationsMcpBlocked">Zablokowane przez twoją organizację</string>
     <string name="integrationsMcpBlockedDetail">Zasady twojej organizacji nie zezwalają na ten serwer MCP, więc się on nie uruchamia. Jego klucze i logowanie zostają zachowane. Usuń go albo poproś swoją organizację o zezwolenie na niego.</string>
@@ -6972,6 +6974,7 @@
     <string name="settingsIntegrationsConnectionsTitle">Połączenia</string>
     <string name="settingsIntegrationsCopying">Kopiowanie...</string>
     <string name="settingsIntegrationsData">Dane</string>
+    <string name="settingsIntegrationsDestructive">Niszczące</string>
     <plurals name="settingsIntegrationsDirectionYesCount">
         <item quantity="one">%1$s wytyczna</item>
         <item quantity="few">%1$s wytyczne</item>
@@ -6983,6 +6986,25 @@
     <string name="settingsIntegrationsDirectionYesProject">Dla %1$s</string>
     <string name="settingsIntegrationsDirectionYeses">Dozwolone przez twoje wytyczne</string>
     <string name="settingsIntegrationsDirectionYesesNote">Zapis członka załogi przechodzi bez pytania, gdy wskazuje wytyczną, której słowa go obejmują.</string>
+    <string name="settingsIntegrationsFind">Znajdź działanie</string>
+    <string name="settingsIntegrationsFindNone">Żadne działanie nie pasuje.</string>
+    <string name="settingsIntegrationsFindPlaceholder">Nazwa lub słowa</string>
+    <string name="settingsIntegrationsGroupAddedLater">Dodane później: %1$s</string>
+    <string name="settingsIntegrationsGroupAllDestructive">Każde niszczące działanie zachowuje własną regułę; ustaw je w jego własnym wierszu</string>
+    <string name="settingsIntegrationsGroupChanges">Zmiany</string>
+    <plurals name="settingsIntegrationsGroupDestructive">
+        <item quantity="one">%1$s niszczące zachowuje własną regułę</item>
+        <item quantity="few">%1$s niszczące zachowują własne reguły</item>
+        <item quantity="many">%1$s niszczących zachowuje własne reguły</item>
+        <item quantity="other">%1$s niszczącego zachowuje własne reguły</item>
+    </plurals>
+    <string name="settingsIntegrationsGroupMixed">Mieszane: dozwolone %1$s z %2$s</string>
+    <string name="settingsIntegrationsGroupNoneOn">Włącz działanie, aby zmienić sposób zatwierdzania tej grupy</string>
+    <string name="settingsIntegrationsGroupNote">Ustawia każde działanie w tej grupie oprócz niszczących</string>
+    <string name="settingsIntegrationsGroupNoteSends">Wysyłanie dociera do innych osób, więc to ustawia wszystkie na „Pyta ciebie”; zezwól na jedno w jego własnym wierszu</string>
+    <string name="settingsIntegrationsGroupReads">Odczyt</string>
+    <string name="settingsIntegrationsGroupRuleLabel">%1$s: %2$s</string>
+    <string name="settingsIntegrationsGroupSends">Wysyłanie</string>
     <plurals name="settingsIntegrationsHomeLine">
         <item quantity="one">Komputer pierwszego oficera. Twój pierwszy oficer i twoja załoga na każdym komputerze mają dostęp do %2$s przez to logowanie.</item>
         <item quantity="few">Komputer pierwszego oficera. Twój pierwszy oficer i twoja załoga na każdym komputerze mają dostęp do %2$s przez te logowania.</item>

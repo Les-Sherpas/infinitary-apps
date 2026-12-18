@@ -2584,6 +2584,8 @@
     <string name="integrationsGoogleTurnOnSteps">按“在 Google Cloud 中开启”，然后在 Google 的页面上按 Next 和 Enable。你回来时，Infinitary 会再次检查。</string>
     <string name="integrationsGoogleWithoutDrive">未添加云端硬盘、文档和表格</string>
     <string name="integrationsGoogleWithoutDriveDetail">你的 Google 登录未包含云端硬盘、文档和表格。Gmail 和日历照常可用。要添加它们，请重新登录，并在 Google 的页面上按 Select all。</string>
+    <string name="integrationsGroupNone">%1$s 的这一组中没有可以一次设置的操作。</string>
+    <string name="integrationsGroupSendsAsk">发送会送达他人，因此按组设置只能把发送设为“询问你”。要允许某个发送，请单独设置它。</string>
     <string name="integrationsMcpAdd">添加 %1$s</string>
     <string name="integrationsMcpBlocked">已被你的组织阻止</string>
     <string name="integrationsMcpBlockedDetail">你的组织的策略不允许这个 MCP 服务器，所以它不会启动。它的密钥和登录都会保留。移除它，或请你的组织允许它。</string>
@@ -6303,6 +6305,7 @@
     <string name="settingsIntegrationsConnectionsTitle">连接</string>
     <string name="settingsIntegrationsCopying">正在复制...</string>
     <string name="settingsIntegrationsData">数据</string>
+    <string name="settingsIntegrationsDestructive">破坏性</string>
     <plurals name="settingsIntegrationsDirectionYesCount">
         <item quantity="other">%1$s 条指引</item>
     </plurals>
@@ -6311,6 +6314,22 @@
     <string name="settingsIntegrationsDirectionYesProject">%1$s</string>
     <string name="settingsIntegrationsDirectionYeses">由你的指引允许</string>
     <string name="settingsIntegrationsDirectionYesesNote">船员的写入若指明一条措辞涵盖它的指引，便无需询问即可进行。</string>
+    <string name="settingsIntegrationsFind">查找操作</string>
+    <string name="settingsIntegrationsFindNone">没有匹配的操作。</string>
+    <string name="settingsIntegrationsFindPlaceholder">名称或词语</string>
+    <string name="settingsIntegrationsGroupAddedLater">之后添加的：%1$s</string>
+    <string name="settingsIntegrationsGroupAllDestructive">每个破坏性操作保留各自的规则；请在它自己的行中设置</string>
+    <string name="settingsIntegrationsGroupChanges">更改</string>
+    <plurals name="settingsIntegrationsGroupDestructive">
+        <item quantity="other">%1$s 个破坏性操作保留各自的规则</item>
+    </plurals>
+    <string name="settingsIntegrationsGroupMixed">混合：%2$s 个中允许 %1$s 个</string>
+    <string name="settingsIntegrationsGroupNoneOn">打开一个操作后才能更改此组的批准方式</string>
+    <string name="settingsIntegrationsGroupNote">设置此组中的每个操作，破坏性操作除外</string>
+    <string name="settingsIntegrationsGroupNoteSends">发送会送达他人，因此这里会把它们全部设为“询问你”；要允许某个发送，请在它自己的行中设置</string>
+    <string name="settingsIntegrationsGroupReads">读取</string>
+    <string name="settingsIntegrationsGroupRuleLabel">%1$s：%2$s</string>
+    <string name="settingsIntegrationsGroupSends">发送</string>
     <plurals name="settingsIntegrationsHomeLine">
         <item quantity="other">大副所在的电脑。每台电脑上的大副和船员都通过这里的登录访问 %2$s。</item>
     </plurals>

@@ -64,6 +64,7 @@ export const auditBodySchema = z.discriminatedUnion("name", [
     /** What let it run, or `none` where nothing did. */
     approval: z.enum([
       "always",
+      "group",
       "place-asks",
       "place",
       "task",

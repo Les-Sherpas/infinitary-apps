@@ -118,6 +118,8 @@
   "integrationsGoogleTurnOnSteps": "Nhấn Bật trong Google Cloud, rồi nhấn Next và Enable trên trang của Google. Infinitary sẽ kiểm tra lại khi bạn quay về.",
   "integrationsGoogleWithoutDrive": "Chưa thêm Drive, Tài liệu và Trang tính",
   "integrationsGoogleWithoutDriveDetail": "Đăng nhập Google của bạn không bao gồm Drive, Tài liệu và Trang tính. Gmail và Lịch vẫn hoạt động. Để thêm các dịch vụ đó, hãy đăng nhập lại và nhấn Select all trên trang của Google.",
+  "integrationsGroupNone": "{name} không có thao tác nào trong nhóm đó mà một lần nhấn đặt được.",
+  "integrationsGroupSendsAsk": "Thao tác gửi đến người khác, nên một lần nhấn nhóm chỉ đặt thao tác gửi thành Hỏi bạn. Hãy cho phép từng thao tác gửi trên dòng riêng của nó.",
   "integrationsMcpAdd": "Thêm {name}",
   "integrationsMcpBlocked": "Bị tổ chức của bạn chặn",
   "integrationsMcpBlockedDetail": "Chính sách của tổ chức bạn không cho phép máy chủ MCP này, nên nó không khởi động. Khóa và phiên đăng nhập của nó vẫn được giữ. Hãy gỡ nó, hoặc nhờ tổ chức của bạn cho phép nó.",
