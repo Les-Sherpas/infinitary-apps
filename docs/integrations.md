@@ -457,7 +457,7 @@ A first look places it at the newest mention X lists, or, with none, at a minute
 Each post a look reads spends the person's X credits at X's price for reading their own mentions.
 A row already signed out asks X for nothing, not even a renewal, until the person signs in again.
 A 429 holds the row's look for X's `Retry-After`, or until its `x-rate-limit-reset`, or a minute when it gives neither, and a look before then fails without reaching X, so its rule keeps its place.
-A 402 fails the look with the words an X call says when the credits ran out and marks the row (`outOfCredits`), so the rule keeps its place; the next answer from X clears the mark.
+A 402 fails the look with the words an X call says when the credits ran out and marks the row (`outOfCredits`), so the rule keeps its place; the next look that goes through clears the mark.
 X refusing the key renews it once, and a refusal after that turns the row signed out; any other refusal fails the look with X's own title for it.
 
 ## An MCP server's events

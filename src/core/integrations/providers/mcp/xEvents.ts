@@ -186,8 +186,10 @@ export function xEventLooks(options: XLookOptions) {
         await options.auth(id)?.onUnauthorized?.();
         continue;
       }
-      options.through(id);
-      if (response.ok && answer) return answer;
+      if (response.ok && answer) {
+        options.through(id);
+        return answer;
+      }
       throw new XLookError(refusalWords(options.name(id), path, answer, response.status));
     }
   };
@@ -336,7 +338,7 @@ function waitMs(headers: Headers, now: number): number {
 }
 
 /** One item: its id is the post's; its summary says who, which post, when and the link. */
-export function xMentionItem(found: XMentionFound): IntegrationEventItem {
+function xMentionItem(found: XMentionFound): IntegrationEventItem {
   // i18n-exempt: summary words served to the agents, which stay English
   const someone = found.author ? `The X user ${found.author}` : "Someone";
   const who = found.handle ? `@${found.handle} (${found.author})` : someone;
