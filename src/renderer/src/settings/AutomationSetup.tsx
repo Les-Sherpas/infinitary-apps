@@ -149,9 +149,10 @@ export function AutomationSetup({
   const listened = listenable.find((one) => one.value === form.event);
   // A new rule and a draft are saved as drafts and turned on after a review.
   const drafting = rule === undefined || rule.state === "draft";
-  // A stopped rule saves unchanged to listen to what is picked under When.
+  // A rule whose connection was lost saves unchanged to listen to what is picked under When; one
+  // Use on keeps out has nothing an unchanged save would change, so it needs an edit first.
   const changed = JSON.stringify(form) !== JSON.stringify(initial);
-  const saveable = drafting || changed || rule?.stopped !== undefined;
+  const saveable = drafting || changed || initial.reconnect;
   // A rule from a repository's files changes only in that file (docs/project-files.md).
   const fromFile = rule?.source !== undefined;
   const set = <K extends keyof RuleForm>(key: K, value: RuleForm[K]) => {
