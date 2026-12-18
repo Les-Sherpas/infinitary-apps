@@ -40,6 +40,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.testTag
@@ -109,6 +110,12 @@ fun PhoneButton(
 @Composable
 internal fun RowChevron(size: Dp = 16.dp) {
     Icon(PhoneIcons.rowChevron, contentDescription = null, tint = LocalPalette.current.muted, modifier = Modifier.size(size).testTag("row-chevron"))
+}
+
+/** The arrow before a way back's words, in a right-to-left language pointing right ([PhoneIcons.backChevron]). */
+@Composable
+internal fun BackChevron(size: Dp, tint: Color) {
+    Icon(PhoneIcons.backChevron, contentDescription = null, tint = tint, modifier = Modifier.size(size).testTag("back-chevron"))
 }
 
 /** The app's plain field: the panel fill, a hairline and the control radius. */

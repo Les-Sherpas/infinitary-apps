@@ -409,6 +409,24 @@ class PhoneScreensTest : PhoneScreenFixture() {
     }
 
     /**
+     * INF-15150: Tasks, the way back from a record to the list, starts with an arrow pointing toward the side it goes back
+     * to, as an arrow that means back does in a right-to-left language (docs/i18n.md): left in English, and in Arabic right.
+     */
+    private fun recordBackPoints(way: Pointing, name: String) {
+        val board = reading("several projects")["board"]!!
+        val task = board["tasks"].list.first { it["waitingCardId"].text == null && it["parentId"].text == null }
+        inReach(StandInComputer(mapOf(PhoneRequest.`board`.raw to board, PhoneRequest.`detail`.raw to task)))
+        compose.onNodeWithTag("tab-tasks").performClick()
+        compose.onNodeWithTag("task-${task["id"].text}").performClick()
+        compose.onNodeWithTag("task-record-title").assertIsDisplayed()
+        picture(name)
+        assertEquals(way, compose.onNodeWithTag("back-chevron", useUnmergedTree = true).pointing())
+    }
+
+    @Test fun theRecordsWayBackPointsLeftInEnglish() = recordBackPoints(Pointing.Left, "task-record-back-english")
+    @Test @Config(qualifiers = "+ar") fun theRecordsWayBackPointsRightInArabic() = recordBackPoints(Pointing.Right, "task-record-back-arabic")
+
+    /**
      * The iPhone's fact strip (`PhoneTaskRecord.strip`), each value typed from what the recorded row holds. The row serves
      * no name for its model, so the record says the model's own without its provider.
      */

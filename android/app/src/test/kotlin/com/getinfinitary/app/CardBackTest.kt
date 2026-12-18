@@ -230,6 +230,20 @@ class CardBackTest {
         compose.onNodeWithTag("card-reply").assertIsFocused()
     }
 
+    /**
+     * INF-15150: Card, which turns the back to the face, starts with an arrow pointing toward the side it goes back to, as
+     * the iPhone's chevron.backward does: left in English, and in Arabic right.
+     */
+    private fun cardReturnPoints(way: Pointing, name: String) {
+        inReach(StandInComputer(mapOf(PhoneCardRequest.`thread`.raw to chartThread)), chart)
+        turnToBack()
+        picture(name)
+        assertEquals(way, compose.onNodeWithTag("back-chevron", useUnmergedTree = true).pointing())
+    }
+
+    @Test fun cardsArrowPointsLeftInEnglish() = cardReturnPoints(Pointing.Left, "card-back-return-english")
+    @Test @Config(qualifiers = "+ar") fun cardsArrowPointsRightInArabic() = cardReturnPoints(Pointing.Right, "card-back-return-arabic")
+
     @Test fun aTouchTurnWithNoCaretLeavesTheKeyboardDown() {
         inReach(StandInComputer(mapOf(PhoneCardRequest.`thread`.raw to chartThread)), chart)
         turnToBack()

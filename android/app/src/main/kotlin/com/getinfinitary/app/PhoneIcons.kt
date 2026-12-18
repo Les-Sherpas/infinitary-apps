@@ -35,6 +35,11 @@ object PhoneIcons {
     /** Point at's outline pointer, the Mac's own (`AnnotationControls.tsx`). */
     val pointer = lucide("mouse-pointer", "m4 4 7.07 17 2.51-7.39L21 11.07 4 4z")
     val chevronLeft = lucide("chevron-left", "m15 18-6-6 6-6")
+    /**
+     * A way back's arrow points toward the side it returns to, so a right-to-left language turns it over, as the iPhone's
+     * `chevron.backward` and Settings' turned-over row chevron do; [chevronLeft] never turns over by itself.
+     */
+    val backChevron = lucide("chevron-left", "m15 18-6-6 6-6", mirrored = true)
     val settings = lucide("settings-2", "M20 7h-9", "M14 17H5", "M20 17a3 3 0 1 1-6 0a3 3 0 1 1 6 0z", "M10 7a3 3 0 1 1-6 0a3 3 0 1 1 6 0z")
     val minus = lucide("minus", "M5 12h14")
     val plus = lucide("plus", "M5 12h14", "M12 5v14")
