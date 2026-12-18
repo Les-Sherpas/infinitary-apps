@@ -141,8 +141,11 @@ An out-of-reach computer, or one that needs an update, is not reported as cleane
 Its first pass reads every closed task; a later one reads only the closes since the last pass and the tasks it could not clear.
 The Settings purge still removes the whole folder with the record.
 It lets every crewmate go first and waits up to `PURGE_SETTLE_MS` (10 seconds) for their sessions to close, since a closing session still writes its record's last lines into its task's `sessions/`; the folder of a session still closing then goes as it stands and again once the session closes, so a session that never closes leaves no more than it writes after that (`src/core/orchestrator/purgedFolders.ts`).
+The purge holds each task whose session it let go of in the settings table (`purged-task-folders`, `PurgedFolderHolds`) until a removal after that session's close.
+So what a session still closing when the app quits wrote after the removal goes at the next start: each start removes the folder of every held task that has no record, lets go of a held task that still has one, and keeps holding a folder that refuses for the start after.
+A start removes no folder the purge did not hold, whatever record it lacks.
 A folder that refuses removal leaves every other task, every row and the rest of the purge to finish, and the purge then answers that refusal.
-`src/core/orchestrator/purgedFolders.bounded.test.ts` runs every way two sessions can close against that wait, never included, and `src/core/dispatcher.purge.test.ts` a purge past a folder that refuses removal.
+`src/core/orchestrator/purgedFolders.bounded.test.ts` runs every way two sessions can close against that wait, never included, and each against every moment the app can quit at before a start; `src/core/dispatcher.purge.test.ts` runs a purge past a folder that refuses removal, and `src/core/core.boot.test.ts` a start after a quit left a held folder.
 The same purge removes the first mate's own transcripts: `firstmate/sessions/`, `firstmate/claude/` (the Claude seat's copies and sidecars) and a retired `supervision/sessions/` directory if one remains.
 The Claude client's own copies under `~/.claude/projects/`, and under `projects/` in each Claude account's own folder, stay; the client sweeps those after 30 days (`docs/claude-client.md`).
 `src/core/tasks/closedTaskFiles.test.ts` holds the rule over a scratch userData.

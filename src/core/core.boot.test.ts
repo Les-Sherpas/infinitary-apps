@@ -35,6 +35,7 @@ import { absentKeychain, type HostCapabilities, type HostTaskBrowser } from "./h
 import { type Core, startCore } from "./index";
 import { KnowledgeService } from "./knowledge/knowledgeService";
 import { cutOffOnce } from "./orchestrator/outageWakes";
+import { PurgedFolderHolds } from "./orchestrator/purgedFolders";
 import { appPathsFor, PERSONAL_WORKSPACE_NAME } from "./paths";
 import { createAppTools } from "./pi/appTools";
 import { EMIT_CARD_TOOL } from "./pi/cardTool";
@@ -1347,6 +1348,51 @@ describe("a run from source on the person's own data", () => {
       app: { ...source.app, version: "0.1.30", sourceOnOwnData: true },
     });
     expect(core.services.settings.getReleaseTracking()).toEqual(recorded);
+  }, 60_000);
+});
+
+/**
+ * The ask (INF-15353): a purged task's folder that a session still closing
+ * when the app quit wrote into, after the purge's removal, goes at the next
+ * start. What the record keeps of it is the purge's hold (`PurgedFolderHolds`).
+ */
+describe("a purged task's folder a quit left", () => {
+  let core: Core | undefined;
+  let userDataDir: string;
+
+  afterEach(async () => {
+    await core?.dispose();
+    core = undefined;
+    await catalogRefreshesSettled();
+    rmSync(userDataDir, { recursive: true, force: true });
+  });
+
+  it("goes at the next start, and a folder the purge did not hold stays", async () => {
+    userDataDir = scratchDir("infinitary-core-purged-folder-");
+    process.env.PI_OFFLINE = "1";
+    const paths = appPathsFor(userDataDir);
+    const sessionRecord = (taskId: string, words: string) => {
+      const sessions = join(paths.crewmatesDir, taskId, "sessions");
+      mkdirSync(sessions, { recursive: true });
+      writeFileSync(
+        join(sessions, "11111111-2222-4333-8444-555555555555.jsonl"),
+        `${JSON.stringify({ type: "assistant", uuid: `${taskId}-c`, message: { content: words } })}\n`,
+      );
+      return join(paths.crewmatesDir, taskId);
+    };
+    // The session's last copy, written after the purge removed its task.
+    const purged = sessionRecord("3f9a1c2e", "Counting");
+    // No task's record names it either, but no purge held it.
+    const unheld = sessionRecord("7b2d4e6f", "On it.");
+    const db = openDatabase(userDataDir);
+    new PurgedFolderHolds(new SettingsStore(db)).hold(["3f9a1c2e"]);
+    db.close();
+
+    core = await startCore(fakeHost(userDataDir).host);
+    const settings = core.services.settings;
+    await waitFor(() => settings.getPurgedTaskFolders().length === 0);
+    expect(existsSync(purged)).toBe(false);
+    expect(existsSync(unheld)).toBe(true);
   }, 60_000);
 });
 

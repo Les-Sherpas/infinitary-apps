@@ -78,6 +78,7 @@ import { CrewSupervisor } from "./crewSupervisor";
 import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
 import type { GithubGatewayService } from "./githubGateway";
 import { runBatchFacts } from "./ownBatches";
+import { PurgedFolderHolds, removeLeftPurgedFolders } from "./purgedFolders";
 import { ReaderWebService } from "./readerWeb";
 import { reviewerChooser } from "./reviewerChoice";
 import type { Ticker } from "./ticker";
@@ -287,6 +288,7 @@ export function startHomeCrew({
     home: () => vault.list(),
     there: (deviceId) => homeDevices.signIns.lastSaid(deviceId)?.accounts,
   });
+  const purgedFolders = new PurgedFolderHolds(settings);
   const supervisor: CrewSupervisor = new CrewSupervisor({
     captainPlaces,
     captainTimeZone: (at) => timeZoneFact(at),
@@ -538,6 +540,7 @@ export function startHomeCrew({
     batchStanding: batches.standing.bind(batches),
     readRunBatch: (taskId, run) => runBatchFacts({ tasks, repos, batches, forgeFor }, taskId, run),
     killJobs: (taskId) => jobs.killForOwner(taskId),
+    purgedFolders,
     leftovers: leftoverPrograms,
     step,
     personal: homePersonal.live,
@@ -631,6 +634,13 @@ export function startHomeCrew({
   githubGateway.presentReaderAsksWith(
     (taskId, ask) => supervisor.integrationAsks.askForge(taskId, ask),
     (taskId, askId) => supervisor.integrationAsks.waitsOnCard(taskId, askId),
+  );
+  // What a session still closing at the last quit wrote into a purged
+  // task's folder goes now (docs/task-retention.md).
+  void removeLeftPurgedFolders(
+    paths.crewmatesDir,
+    purgedFolders,
+    (taskId) => tasks.get(taskId) !== undefined,
   );
   return supervisor;
 }
