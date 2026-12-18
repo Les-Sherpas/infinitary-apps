@@ -154,6 +154,7 @@ function question(instructions: string[], criteria: Record<string, string>): Dec
     criteria,
     abstain: "unsure",
     explicitAbstention: true,
+    // i18n-exempt: an instruction served to the decision model
     instructions: [
       ...instructions,
       "Judge only the direction's words, never what any change is rated.",

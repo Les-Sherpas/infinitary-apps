@@ -1,5 +1,5 @@
 import type { RiskDeclaration } from "@shared/cards";
-import type { DecisionState } from "@shared/decisions";
+import type { DecisionAnswer, DecisionState } from "@shared/decisions";
 import { expect, it } from "vitest";
 import { fakeCrewmate, setup } from "../../../tests/helpers/crewHarness";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
@@ -206,7 +206,7 @@ it("asks again at the same version when the direction's reading failed", async (
       models: {
         allowsUse: () => true,
         switchMark: () => 0,
-        decide: async (_caller, _state, questions) => {
+        decide: async (_caller, _state, questions): Promise<Record<string, DecisionAnswer>> => {
           const serving = nativeServing(questions, "meter-decision-model");
           if (questions.merge)
             return {
