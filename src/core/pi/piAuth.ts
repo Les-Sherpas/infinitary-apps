@@ -231,6 +231,12 @@ export class PiAuthService {
    * overlay for a provider it holds a credential for, and credentials live
    * in the vault - so the base runtime alone would keep this catalog frozen
    * on pi-ai's bundled data while the picker moved on.
+   *
+   * Every runtime still lists every provider's bundled models, so a model's
+   * name comes from a runtime signed in to its provider first: any other
+   * runtime, the base one included, keeps pi-ai's bundled name for an ID
+   * pi.dev renamed in place (#1975). The list's IDs and order stay the
+   * walk's.
    */
   catalogModels(extra: ModelRuntime[] = []): QuotaCatalogModel[] {
     const quotaProviders = new Set(
@@ -238,6 +244,16 @@ export class PiAuthService {
         (entry) => entry.id,
       ),
     );
+    const signedInNames = new Map<string, string>();
+    for (const runtime of [...extra, this.modelRuntime]) {
+      for (const provider of quotaProviders) {
+        if (!runtime.hasConfiguredAuth(provider)) continue;
+        for (const model of runtime.getModels(provider)) {
+          const key = `${model.provider}/${model.id}`;
+          if (!signedInNames.has(key)) signedInNames.set(key, model.name);
+        }
+      }
+    }
     const seen = new Set<string>();
     const models: QuotaCatalogModel[] = [];
     for (const runtime of [this.modelRuntime, ...extra]) {
@@ -246,7 +262,11 @@ export class PiAuthService {
         const key = `${model.provider}/${model.id}`;
         if (seen.has(key)) continue;
         seen.add(key);
-        models.push({ provider: model.provider, id: model.id, name: model.name });
+        models.push({
+          provider: model.provider,
+          id: model.id,
+          name: signedInNames.get(key) ?? model.name,
+        });
       }
     }
     return models;

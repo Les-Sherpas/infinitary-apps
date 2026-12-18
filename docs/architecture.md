@@ -794,6 +794,7 @@ Pi serves models from the static catalog bundled inside `pi-ai`, plus an overlay
 - **The overlay lands per account**, because pi only fetches a provider's catalog when it can resolve that provider's credential, and credentials live in the vault.
   Since the first launch (2026-09-19) every account runtime reads the app-scoped `models.json` - custom providers and per-provider overrides serve an account as they serve the base runtime - and keeps its own overlay store beside its auth file (`ModelRuntimeOptions.modelsStorePath`).
   So the provider-wide quota catalog is assembled from the base runtime plus the enabled accounts' runtimes (`PiAuthService.catalogModels`, `AccountVault.piModelRuntimes`) - otherwise the Subscriptions catalog would stay on bundled data while the picker moved on.
+  Every runtime also bundles every other provider's models, so a model takes its name from a runtime signed in to its provider before any other, and a model pi.dev renames under the same ID shows its new name on the Models board (`catalogRenamedModel.test.ts`).
 - **E2E stays hermetic**: `tests/e2e/launch.ts` sets `PI_OFFLINE=1`, which is pi's own switch for disabling startup network operations.
   The suite therefore runs the static-fallback path end to end and never reaches `pi.dev`.
 

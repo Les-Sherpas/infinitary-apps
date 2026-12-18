@@ -1,0 +1,20 @@
+{
+  "entries": [
+    {
+      "id": "renamed-model-shows-new-name",
+      "kind": "fix",
+      "area": "subscriptions",
+      "title": "Models show their new name when the provider renames them",
+      "body": "When a subscription's provider renamed a model without changing it otherwise, such as OpenCode Go's DeepSeek V4.1 Flash 1017 becoming DeepSeek V4.1 Flash 1214, Settings, Intelligence, Models kept the old name until the next app update. It now shows the provider's current name once Infinitary refreshes your model list.",
+      "picture": {
+        "dark": "renamed-model-shows-new-name-dark.webp",
+        "light": "renamed-model-shows-new-name-light.webp",
+        "alt": "The Not in use lane in Settings, Intelligence, Models, listing OpenCode Go's DeepSeek V4.1 Flash 1214 just above DeepSeek V4.1 Flash 1214 Fast."
+      },
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}
