@@ -156,6 +156,7 @@ import type {
   ShellPreferences,
 } from "./preferences";
 import type { PrivateSiteChange, PrivateSitesView } from "./privateSites";
+import type { ProjectPanelView } from "./projectPanels";
 import type { AuthNotice, AuthPromptView, ProviderView } from "./providers";
 import type {
   ModelsCatalogView,
@@ -188,7 +189,6 @@ import type {
 } from "./repos";
 import type { ResetAnswer, ResetScope } from "./reset";
 import type { ComputerResourcesView } from "./resources";
-import type { ProjectPanelView } from "./projectPanels";
 import type { RunbookView } from "./runbooks";
 import type { KeptOutsideData, OutsideDataDeleted } from "./savedOutsideData";
 import type { SavedResetResult, UseSavedResetOptions } from "./savedResets";

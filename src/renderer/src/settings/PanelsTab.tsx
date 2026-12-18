@@ -29,6 +29,7 @@ import { RemoveQuestion } from "../plugins/RemoveQuestion";
 import { railFolds } from "../plugins/railFolds";
 import { railStore, useRailLayout } from "../plugins/railStore";
 import { RowKeptLine, RowRemoveButton } from "./PanelRowRemove";
+import { ProjectPanelGroup } from "./ProjectPanelRows";
 import { ProjectsPicker, ProjectsTag, usePickerProjects } from "./ProjectsPicker";
 import {
   GROUP_WORDS,
@@ -41,7 +42,6 @@ import {
   rowStep,
   stateWords,
 } from "./panelsWords";
-import { ProjectPanelGroup } from "./ProjectPanelRows";
 import { ROW_GAP, SECTION_GAP, SectionLabel } from "./settingRows";
 
 /**

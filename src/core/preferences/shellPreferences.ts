@@ -1,5 +1,4 @@
 import type { SavedKeymap, SavedKeymapRead } from "@shared/keymap";
-import { withPanelProjects } from "@shared/panelProjects";
 import {
   joinOwnList,
   type OwnList,
@@ -15,6 +14,7 @@ import {
   sameArrangement,
   withoutPanel,
 } from "@shared/panelArrangement";
+import { withPanelProjects } from "@shared/panelProjects";
 import type {
   Appearance,
   Layout,

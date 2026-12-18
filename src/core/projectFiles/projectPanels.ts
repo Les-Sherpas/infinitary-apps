@@ -2,9 +2,9 @@ import { randomUUID } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import {
-  type PluginCapabilities,
   capabilitiesSchema,
   capabilitiesWithin,
+  type PluginCapabilities,
 } from "@shared/plugins/manifest";
 import { PROJECT_PANELS_FOLDER, type ProjectFileFault } from "@shared/projectFiles";
 import {
@@ -17,9 +17,9 @@ import {
   projectPanelSlice,
 } from "@shared/projectPanels";
 import { z } from "zod";
-import { panelConsentBody, panelConsentTitle } from "../plugins/consentWords";
 import type { RunbookPanelEntry } from "../personal/framedPanels";
 import { panelAddedLine, panelUpdatedLine } from "../personal/panelLines";
+import { panelConsentBody, panelConsentTitle } from "../plugins/consentWords";
 import { type CheckedProjectPanel, checkProjectPanel } from "./panelFolders";
 import type { ProjectRunbookCards } from "./projectRunbooks";
 import { listFolders, runbookTreeAt, runbookTreeChanges, writeRunbookTree } from "./runbookFolders";

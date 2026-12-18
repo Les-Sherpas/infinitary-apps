@@ -207,7 +207,7 @@ function world(repos: Repository[], projects: Map<string, string>) {
 const ID = projectPanelItemId("harbour", "deploys");
 const SHOWN = projectPanelShownId("harbour", "deploys");
 
-describe("panels from a repository's own files", { timeout: 60_000 }, () => {
+describe("panels from a repository's own files", () => {
   // Plan, done-when 1: a default branch that adds `.infinitary/panels/deploys/` shows it off, and nothing draws.
   it("arrives off, and nothing of it serves", async () => {
     const repo = repository("harbour");
@@ -437,7 +437,7 @@ describe("only approved versions serve, within what was agreed", () => {
         expect(readsWithin(keptReads, agreed), said).toBe(true);
       }
     }
-  }, 240_000);
+  }, 15_000);
 });
 
 describe("no file turns a panel on, widens its grants or borrows an id", () => {
@@ -488,7 +488,8 @@ describe("no file turns a panel on, widens its grants or borrows an id", () => {
         said,
       ).toEqual([SHOWN]);
       expect(readsOf(served[0]?.grants ?? "own"), said).toEqual([...reads].sort());
-      const within = (served[0]?.grants as { within: PluginCapabilities }).within;
+      const within =
+        (served[0]?.grants as { within: PluginCapabilities } | undefined)?.within ?? {};
       expect(within.moves ?? false, said).toBe(manifest.moves === true);
       expect(within.actions ?? [], said).toEqual((manifest.actions as string[] | undefined) ?? []);
       w.panels.set(ID, false);
@@ -501,5 +502,5 @@ describe("no file turns a panel on, widens its grants or borrows an id", () => {
     // The seed reaches both sides: manifests the check refuses, and ones the captain adds.
     expect(added).toBeGreaterThan(4);
     expect(added).toBeLessThan(24);
-  }, 240_000);
+  }, 15_000);
 });

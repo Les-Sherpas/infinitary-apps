@@ -2,9 +2,9 @@ import { randomUUID } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import {
-  type PluginCapabilities,
   capabilitiesSchema,
   capabilitiesWithin,
+  type PluginCapabilities,
 } from "@shared/plugins/manifest";
 import type { ProjectFileFault } from "@shared/projectFiles";
 import { projectRunbookPanelShownId, projectRunbookPanelSlice } from "@shared/projectPanels";
@@ -20,6 +20,7 @@ import { z } from "zod";
 import type { RunbookPanelEntry } from "../personal/framedPanels";
 import { type ConsentPanel, runbookConsentBody } from "../plugins/consentWords";
 import { runbookAddedLine, runbookConsentTitle } from "../runbooks/words";
+import { type CheckedProjectPanel, checkProjectPanel, runbookPanelDir } from "./panelFolders";
 import {
   type CheckedProjectRunbook,
   checkProjectRunbook,
@@ -29,7 +30,6 @@ import {
   runbookTreeChanges,
   writeRunbookTree,
 } from "./runbookFolders";
-import { type CheckedProjectPanel, checkProjectPanel, runbookPanelDir } from "./panelFolders";
 
 /**
  * Runbooks from a repository's own `.infinitary/runbooks/` folder

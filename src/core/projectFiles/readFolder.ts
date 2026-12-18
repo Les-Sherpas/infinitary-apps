@@ -6,8 +6,8 @@ import {
   type ProjectFileBlob,
   type ProjectFileChange,
   type ProjectSettingChange,
-  projectSettingChanges,
   panelFolderOf,
+  projectSettingChanges,
   runbookFolderOf,
   settingsOf,
 } from "@shared/projectFiles";

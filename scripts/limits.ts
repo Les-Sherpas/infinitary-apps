@@ -914,6 +914,10 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
   "src/shared/projectFiles.ts": {
     FLOOR_MINUTES: record("the rule file is a fault naming the floor; its rule keeps its last applied version"),
   },
+  // A project panel is shown as its folder's name, a hyphen and an eight-letter mark of its repository, inside a panel id's length.
+  "src/shared/projectPanels.ts": {
+    PROJECT_PANEL_FOLDER_MAX: physical("the folder is a fault named by its path on the project's page; rename it shorter"),
+  },
   "src/shared/refusalList.ts": {
     REFUSAL_LIST_CAP: physical(
       "long refusal lists print the total count, the first 10 names and the read that lists the rest",

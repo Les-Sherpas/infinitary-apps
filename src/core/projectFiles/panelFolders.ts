@@ -1,5 +1,5 @@
-import type { ProjectFileFault } from "@shared/projectFiles";
 import type { PluginCapabilities } from "@shared/plugins/manifest";
+import type { ProjectFileFault } from "@shared/projectFiles";
 import { PERSONAL_ENTRY_FILES } from "../personal/compiler";
 import { checkPluginTree } from "../plugins/pluginInstaller";
 import { runbookPath } from "../runbooks/runbookFiles";
@@ -25,6 +25,7 @@ export async function checkProjectPanel(
 ): Promise<{ panel: CheckedProjectPanel } | { faults: ProjectFileFault[]; error: string }> {
   const checked = await checkPluginTree(dir, shownId, cacheRoot, { inProject: true });
   if ("refusal" in checked) {
+    // i18n-exempt: the installer words every refusal in English (pluginInstaller.ts), and this only capitalizes its sentence.
     const error = `It ${checked.refusal.replace(/^it /, "")}`;
     const server = checked.refusal.includes(PERSONAL_ENTRY_FILES.server);
     return {

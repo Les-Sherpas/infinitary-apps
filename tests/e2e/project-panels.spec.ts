@@ -5,6 +5,7 @@ import { expect, type Page, test } from "@playwright/test";
 import { panelConsentTitle } from "../../src/core/plugins/consentWords";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { projectPanelItemId, projectPanelShownId } from "../../src/shared/projectPanels";
+import { READ_WORDS } from "../../src/shared/vocabulary";
 import { scratchDir } from "../helpers/scratchDirs";
 import { cardBody, panelBody } from "./frames";
 import { launchApp } from "./launch";
@@ -213,7 +214,9 @@ test("a project's own panel arrives off, draws only in its project, and asks bef
       await pressKey(section.getByRole("button", { name: m.panelAllow() }), "Enter");
       const title = panelConsentTitle("Deploys", "harbour", true);
       await expect(shownCard(page, title)).toBeVisible();
-      await expect(cardBody(page, title).locator("dl").first()).toContainText("the activity feed");
+      await expect(cardBody(page, title).locator("dl").first()).toContainText(
+        READ_WORDS["feed.recent"] as string,
+      );
       await pressKey(page.getByRole("button", { name: "Update it", exact: true }), "Enter");
       await expectNoCard(page, title);
       await expect(panelBody(page, shown).locator("[data-fixture]")).toHaveText("Deploys v3", {
