@@ -65,6 +65,8 @@ The card's buttons become "What would you do?" under the card: each is a vote, n
 
 One vote per browser, not per person: each browser keeps a random key per link (`src/share-page/viewer.ts`), which the service counts votes under.
 A name is optional, typed once and kept in that browser; without one a person is "Guest 6", and a typed name always reads "(name not checked)".
+The page draws every typed name, the author's or a viewer's, without Unicode's direction controls, with line and paragraph separators as spaces, and in its own `<bdi>` (`src/share-page/names.ts`): the name lays out in its own direction and never turns the words beside it around, "(name not checked)" included.
+A name left with nothing reads as one never typed.
 
 ## Notes
 

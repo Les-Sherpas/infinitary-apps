@@ -1,5 +1,6 @@
 import { type ShareKeys, unsealJson } from "@shared/share/sealing";
 import { type SharedNote, sharedNoteSchema } from "@shared/share/sharedCard";
+import { typedName } from "./names";
 import type { LiveNote } from "./service";
 
 /**
@@ -10,14 +11,20 @@ import type { LiveNote } from "./service";
 
 export type OpenNote = LiveNote & { note: SharedNote };
 
-/** Opens one note; undefined for one the link's key does not open or whose words do not fit a note's shape. */
+/**
+ * Opens one note, its writer's name as the page draws it; undefined for one the link's key does not open or whose
+ * words do not fit a note's shape.
+ */
 export async function openNote(
   keys: Pick<ShareKeys, "note">,
   live: LiveNote,
 ): Promise<OpenNote | undefined> {
   const value = await unsealJson(keys.note, live.sealed);
   const parsed = sharedNoteSchema.safeParse(value);
-  return parsed.success ? { ...live, note: parsed.data } : undefined;
+  if (!parsed.success) return undefined;
+  const { name, ...note } = parsed.data;
+  const typed = typedName(name);
+  return { ...live, note: typed ? { ...note, name: typed } : note };
 }
 
 export type NoteThread = { note: OpenNote; replies: OpenNote[] };

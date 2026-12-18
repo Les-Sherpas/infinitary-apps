@@ -1,4 +1,4 @@
-import { expect, type Page, test } from "@playwright/test";
+import { expect, type Locator, type Page, test } from "@playwright/test";
 import { catalog, decide, envelope, notes, open, option, phone, share } from "./helpers";
 import { SHARE_TEST } from "./server";
 
@@ -235,6 +235,106 @@ test("a note's words stay words, whatever they hold", async ({ page }) => {
   await expect(note.locator("img, script")).toHaveCount(0);
   await expect(note.locator("b")).toHaveText("<b>Mallory</b> (name not checked)");
   expect(await page.title()).not.toBe("owned");
+});
+
+type Drawn = { left: number; right: number; top: number; bottom: number };
+
+/** Where each piece of an element's words is drawn, from the characters of its first match in them. */
+async function drawn<K extends string>(
+  where: Locator,
+  pieces: Record<K, string>,
+): Promise<Record<K, Drawn>> {
+  return where.evaluate((element, pieces) => {
+    const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+    const texts: Text[] = [];
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) texts.push(node as Text);
+    const words = texts.map((text) => text.data).join("");
+    // A start at a text's very end would add that text's empty, zero-width box to the piece's.
+    const at = (index: number, end: boolean): [Text, number] => {
+      let rest = index;
+      for (const text of texts) {
+        if (end ? rest <= text.data.length : rest < text.data.length) return [text, rest];
+        rest -= text.data.length;
+      }
+      throw new Error(`${index} is past "${words}"`);
+    };
+    const boxes: Record<string, Drawn> = {};
+    for (const [key, piece] of Object.entries<string>(pieces)) {
+      const start = words.indexOf(piece);
+      if (start < 0) throw new Error(`"${piece}" is not in "${words}"`);
+      const range = document.createRange();
+      range.setStart(...at(start, false));
+      range.setEnd(...at(start + piece.length, true));
+      const { left, right, top, bottom } = range.getBoundingClientRect();
+      boxes[key] = { left, right, top, bottom };
+    }
+    return boxes as Record<K, Drawn>;
+  }, pieces);
+}
+
+/**
+ * Where `later` is drawn against `first` in words read left to right: after it on its line, on a later line, or
+ * before it.
+ */
+function reading(first: Drawn, later: Drawn): "after" | "on a later line" | "before" {
+  if (later.top >= first.bottom - 1) return "on a later line";
+  return later.top > first.top - 1 && later.left >= first.right - 1 ? "after" : "before";
+}
+
+/**
+ * INF-15133: a name typed with a right-to-left override (U+202E) turned its whole line around, so the
+ * "(name not checked)" a viewer relies on read backwards, before the name. An isolate's end (U+2069) or a paragraph
+ * separator (U+2029) in a name would end the isolate the page draws it in, and let an override after it out.
+ */
+for (const [holding, typed, drawnAs] of [
+  ["a right-to-left override", "\u202Eana<b>x</b>", "ana<b>x</b>"],
+  ["an isolate's end before an override", "Ana\u2069\u202E", "Ana"],
+  ["a paragraph separator before an override", "Ana\u2029\u202E", "Ana"],
+] as const)
+  test(`a typed name holding ${holding} reads in order, its mark after it`, async ({ page }) => {
+    const shared = await share(envelope(1));
+    await open(page, shared.url);
+    await notes(page);
+    await page.getByPlaceholder("Your name (optional)").fill(typed);
+    await page.getByPlaceholder("Your note. Everyone with the link sees it.").fill("Seen.");
+    await page.getByRole("button", { name: "Post" }).click();
+    const who = page.locator(".rail .note header b");
+    await expect(who).toContainText("checked)");
+    // The mark may wrap at the rail's width: read in order, its first word follows the name and its last word follows
+    // its first.
+    const at = await drawn(who, { name: drawnAs, open: "(name", close: "checked)" });
+    expect(["after", "on a later line"]).toContain(reading(at.name, at.open));
+    expect(["after", "on a later line"]).toContain(reading(at.open, at.close));
+    await expect(who).toHaveText(`${drawnAs} (name not checked)`);
+  });
+
+/**
+ * INF-15133's "draws in its own isolate": a name keeps its own direction wherever the page names it, and the words
+ * beside it keep theirs. Read right to left, the Hebrew "Sarah K." ends at its left, so its full stop is drawn left
+ * of its letters.
+ */
+test("a typed name draws in its own direction wherever the page names it", async ({ page }) => {
+  const letters = "\u05e9\u05e8\u05d4";
+  const name = `${letters} \u05db.`;
+  const shared = await share({ ...envelope(1), author: name });
+  await open(page, shared.url);
+  await notes(page);
+  await page.getByPlaceholder("Your name (optional)").fill(name);
+  await page.getByPlaceholder("Your note. Everyone with the link sees it.").fill("Seen.");
+  await page.getByRole("button", { name: "Post" }).click();
+  for (const [where, next] of [
+    [page.locator(".top p"), undefined],
+    [page.locator(".foot p").first(), "decides"],
+    [page.locator(".rail .note header b"), "(name"],
+  ] as const) {
+    await expect(where).toContainText(name);
+    const at = await drawn(where, { letters, stop: ".", name });
+    expect(at.stop.right).toBeLessThanOrEqual(at.letters.left + 1);
+    if (next) {
+      const { after } = await drawn(where, { after: next });
+      expect(["after", "on a later line"]).toContain(reading(at.name, after));
+    }
+  }
 });
 
 /** The goal's "Words come from the app's catalog in every language": Arabic reads right to left, Japanese left to right. */
