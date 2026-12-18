@@ -1261,13 +1261,13 @@
     <string name="cardRequiredActionNothingMerged">%1$s se cerró sin fusionarse, así que ningún tag contendrá su trabajo.</string>
     <string name="cardRequiredActionTagFound">El tag %1$s contiene el trabajo que esperaba este paso.</string>
     <string name="cardRequiredActionTerminalClosed">No se ejecutó nada: la terminal se cerró antes de que pulsaras Return.</string>
-    <string name="cardRequiredActionTerminalCompletes">El paso se completa cuando el comando termina con estado 0.</string>
+    <string name="cardRequiredActionTerminalCompletes">El paso se completa cuando el comando termina con estado 0, o cuando eliges Lo ejecuté por mi cuenta.</string>
     <string name="cardRequiredActionTerminalDeclined">No se ejecutó nada: se escribió otra cosa antes de Return.</string>
     <string name="cardRequiredActionTerminalFolder">En la carpeta %1$s</string>
     <string name="cardRequiredActionTerminalFolderEdits">No se ejecutó nada: la carpeta del paso tiene cambios sin confirmar.</string>
     <string name="cardRequiredActionTerminalFolderMissing">No se ejecutó nada: la carpeta del paso no está en %1$s.</string>
     <string name="cardRequiredActionTerminalFolderVersion">No se ejecutó nada: la carpeta del paso está en otra versión distinta de la que indica el paso.</string>
-    <string name="cardRequiredActionTerminalIRanIt">Lo ejecuté</string>
+    <string name="cardRequiredActionTerminalIRanIt">Lo ejecuté por mi cuenta</string>
     <string name="cardRequiredActionTerminalNoTerminal">No se abrió ninguna terminal en %1$s. Copia el comando y ejecútalo allí tú mismo.</string>
     <string name="cardRequiredActionTerminalOlder">%1$s tiene una versión anterior de Infinitary que no puede abrir este paso. Actualízala, o copia el comando y ejecútalo allí.</string>
     <string name="cardRequiredActionTerminalOpen">Este paso ya está abierto en tu terminal en %1$s.</string>

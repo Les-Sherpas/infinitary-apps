@@ -155,7 +155,7 @@ A required action may carry `terminal` (`requiredActionTerminalSchema`, `src/sha
 - `folder`: optional, an absolute folder it runs in.
 - `version`: optional, the full commit the folder must be at; it needs `folder`.
 
-Its completion can be `{ kind: "terminal" }`, which the command's exit status 0 completes; a step with manual completion and a `terminal` keeps its own completion button and offers Run in Terminal beside it.
+Its completion can be `{ kind: "terminal" }`, which the command's exit status 0 completes, as the captain's I ran it myself also does; a step with manual completion and a `terminal` has the same one completion button and offers Run in Terminal beside it.
 The declaration check refuses, naming the character's position and code, any control character other than newline and tab, any direction-changing or other invisible (Unicode default-ignorable) character and any lone surrogate in the command, and the same, newline and tab included, in the folder: such a character would let a terminal show something other than what runs.
 It also refuses a relative folder, a version without a folder or that is not a full commit id, a computer named twice, completion `terminal` without a `terminal`, and a computer id the first mate's device list does not hold, listing every id it does with its name (`TaskDeliveries.validateRequiredActions`).
 A correction of a step's words never changes its `terminal`, and two filings of one shared step must declare the same one.
@@ -164,17 +164,18 @@ A correction of a step's words never changes its `terminal`, and two filings of 
 
 The step's card shows the command whole, in mono, with Copy, then where to press Run in Terminal by the computers' names, and the folder and version when it names them (`requiredActionCard`).
 Copy selects the command's own text and copies the selection, since a card's frame has no clipboard permission of its own.
-For completion `terminal` the card says the step completes when the command exits with status 0, and offers no confirmation button of its own.
+Every step with a command has one completion button, I ran it myself, in every window and on the phones, so a step someone ran by hand, or from a window where Run in Terminal does not show, finishes there (INF-14990).
+For completion `terminal` the card says the step completes when the command exits with status 0 or when the captain chooses I ran it myself, and Run in Terminal stays its default; for manual completion I ran it myself takes the place of the step's own label and is the default, unless the step names a site, whose crew's browser button is.
 
 Run in Terminal shows only in a window in front of a computer the step names (`terminalStepFor`, `src/core/connection/terminalStepCompatibility.ts`):
 
 | Where the captain is | What the card offers | Why |
 | --- | --- | --- |
-| Infinitary's window on a named computer, or a view on the first mate's Mac when `this-mac` is named | Run in Terminal, the command and Copy | The terminal opens where the captain sits. |
-| A window on another computer | The command, Copy, and the computers where Run in Terminal opens it | A terminal opened elsewhere would wait where nobody sees it. |
-| A phone | The command, Copy, and where to press | A phone runs no terminal step. |
-| A window from an Infinitary before this change | The command and Copy, with no Run in Terminal; a step with completion `terminal` offers no completing button there and completes from an updated window | It cannot read the step's `terminal` (`src/shared/contract-changes/terminal-step.md`). |
-| A named computer with no display of the person's own, or no terminal the app can find | Copy, after a host line says no terminal opened | Nothing can show the command there. |
+| Infinitary's window on a named computer, or a view on the first mate's Mac when `this-mac` is named | Run in Terminal, I ran it myself, the command and Copy | The terminal opens where the captain sits. |
+| A window on another computer | The command, Copy, I ran it myself, and the computers where Run in Terminal opens it | A terminal opened elsewhere would wait where nobody sees it. |
+| A phone | The command, Copy, I ran it myself, and where to press | A phone runs no terminal step. |
+| A window from an Infinitary before this change | The command, Copy and I ran it myself, with no Run in Terminal | It cannot read the step's `terminal` (`src/shared/contract-changes/terminal-step.md`). |
+| A named computer with no display of the person's own, or no terminal the app can find | Copy and I ran it myself, after a host line says no terminal opened | Nothing can show the command there. |
 
 The press is checked again before the card closes (`TerminalSteps.check`): the step must be the generation the card shows, the window must stand in front of one of its computers (`askedInFrontOf`, the same check the file change service's restart uses), and a computer that runs work must list the change; otherwise the card stays up and says where to press, or to update that computer.
 
@@ -199,6 +200,10 @@ Exit 0 completes a step with completion `terminal`, as "Ran in your terminal" (`
 Any other outcome offers the step again, as It failed does; a non-zero exit and a folder that was not ready also wake the first mate once with the outcome (the `terminal-step` wake), while the captain's own no, a closed window or typed text, wakes no one.
 A terminal that ends with no word of its own, such as a killed one or a window closed without a hang-up signal, reads as a closed window before Return and as unknown once the command started; the wrapper's process number and a mark it leaves before the command tell the two apart.
 A run whose result can no longer arrive, because the app restarted while it waited, is offered again at the next start with an unknown outcome.
+I ran it myself pressed while a run is still out, on the card Show the card puts up again, finishes the step on the captain's word, as "Confirmed by you", and the step keeps no run (`TaskDeliveries.completeCaptainAction`).
+When that run ends, a command that ran, or one the captain or its folder stopped before it ran, still says so in the thread, and nothing else happens: the step stays finished on the captain's word, its card stays down and no one is woken (`TerminalSteps.heard`).
+A terminal that never opened, a result that never came back and a run a restart lost add nothing, since their lines tell the captain what to do next.
+After a run that failed, I ran it myself on the card offered again finishes the step the same way.
 A wait the first mate puts on the step while its run is out, such as work it needs, a tag or an outside event, keeps the run on the step, and when the run ends with the wait still holding, the step waits as blocked and its card comes back once the wait clears (`TaskDeliveries.dropTerminalRun`).
 
 ## Confirmation and deferral
@@ -206,7 +211,7 @@ A wait the first mate puts on the step while its run is out, such as work it nee
 `CardService` presents the first confirmation card and records its presented generation in one transaction.
 Its host button records manual completion of that generation in the closing interaction's transaction.
 A submitted stale or remounted offer refuses confirmation, a step's Decline or consequential merging before anything closes.
-Manual results read “Confirmed by you”.
+The captain's own completion reads “Confirmed by you”, a terminal step's included; only a run's exit 0 reads “Ran in your terminal”.
 Instructions are inert text; a confirmation runs nothing.
 Not now, the close control, navigation, replies and opening Devices do not complete the action.
 Deferred actions stay under Waiting on you in Tasks, with Show the card on the record.

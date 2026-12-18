@@ -978,13 +978,13 @@
 "cardRequiredActionNothingMerged" = "%1$@ はマージされずに閉じたため、その作業を含むタグはできません。";
 "cardRequiredActionTagFound" = "タグ %1$@ に、このステップが待っていた作業が含まれています。";
 "cardRequiredActionTerminalClosed" = "何も実行されませんでした。Return キーを押す前にターミナルが閉じられました。";
-"cardRequiredActionTerminalCompletes" = "コマンドが終了ステータス 0 で終わると、このステップは完了します。";
+"cardRequiredActionTerminalCompletes" = "コマンドが終了ステータス 0 で終わるか、「自分で実行しました」を選ぶと、このステップは完了します。";
 "cardRequiredActionTerminalDeclined" = "何も実行されませんでした。Return キーの前に別の文字が入力されました。";
 "cardRequiredActionTerminalFolder" = "フォルダー %1$@ で";
 "cardRequiredActionTerminalFolderEdits" = "何も実行されませんでした。このステップのフォルダーに未コミットの変更があります。";
 "cardRequiredActionTerminalFolderMissing" = "何も実行されませんでした。このステップのフォルダーが %1$@ にありません。";
 "cardRequiredActionTerminalFolderVersion" = "何も実行されませんでした。このステップのフォルダーが、ステップの指定とは別のバージョンです。";
-"cardRequiredActionTerminalIRanIt" = "実行しました";
+"cardRequiredActionTerminalIRanIt" = "自分で実行しました";
 "cardRequiredActionTerminalNoTerminal" = "%1$@ でターミナルが開きませんでした。コマンドをコピーして、そこで自分で実行してください。";
 "cardRequiredActionTerminalOlder" = "%1$@ の Infinitary は古く、このステップを開けません。アップデートするか、コマンドをコピーしてそこで実行してください。";
 "cardRequiredActionTerminalOpen" = "このステップはすでに %1$@ のターミナルで開いています。";

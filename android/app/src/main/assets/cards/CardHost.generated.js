@@ -39111,35 +39111,35 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function cardRequiredActionTerminalCompletes() {
     switch (currentLanguage()) {
       case "ar":
-        return `تكتمل الخطوة عندما ينتهي الأمر بالحالة 0.`;
+        return `تكتمل الخطوة عندما ينتهي الأمر بالحالة 0، أو عندما تختار ‏«شغّلته بنفسي».`;
       case "de":
-        return `Der Schritt ist erledigt, wenn der Befehl mit Status 0 endet.`;
+        return `Der Schritt ist erledigt, wenn der Befehl mit Status 0 endet oder wenn du „Ich habe ihn selbst ausgeführt“ wählst.`;
       case "es":
-        return `El paso se completa cuando el comando termina con estado 0.`;
+        return `El paso se completa cuando el comando termina con estado 0, o cuando eliges Lo ejecuté por mi cuenta.`;
       case "fr":
-        return `L’étape est terminée quand la commande se termine avec le statut 0.`;
+        return `L’étape est terminée quand la commande se termine avec le statut 0, ou quand vous choisissez Je l’ai exécutée moi-même.`;
       case "ja":
-        return `コマンドが終了ステータス 0 で終わると、このステップは完了します。`;
+        return `コマンドが終了ステータス 0 で終わるか、「自分で実行しました」を選ぶと、このステップは完了します。`;
       case "ko":
-        return `명령이 상태 0으로 끝나면 이 단계가 완료돼요.`;
+        return `명령이 상태 0으로 끝나거나 직접 실행했어요를 고르면 이 단계가 완료돼요.`;
       case "pl":
-        return `Krok zostaje ukończony, gdy polecenie zakończy się ze statusem 0.`;
+        return `Krok zostaje ukończony, gdy polecenie zakończy się ze statusem 0 albo gdy wybierzesz „Polecenie uruchomione samodzielnie”.`;
       case "pt-BR":
-        return `A etapa é concluída quando o comando termina com status 0.`;
+        return `A etapa é concluída quando o comando termina com status 0, ou quando você escolhe Executei por conta própria.`;
       case "ru":
-        return `Шаг выполнен, когда команда завершится с кодом 0.`;
+        return `Шаг выполнен, когда команда завершится с кодом 0 или когда вы выберете «Команда выполнена вручную».`;
       case "vi":
-        return `Bước này hoàn tất khi lệnh kết thúc với mã trạng thái 0.`;
+        return `Bước này hoàn tất khi lệnh kết thúc với mã trạng thái 0, hoặc khi bạn chọn Tôi đã tự chạy.`;
       case "zh-Hans":
-        return `命令以状态 0 退出时，此步骤即完成。`;
+        return `命令以状态 0 退出，或你选择“我已自行运行”时，此步骤即完成。`;
       case "zh-Hant":
-        return `指令以狀態 0 結束時，此步驟即完成。`;
+        return `指令以狀態 0 結束，或你選擇「我已自行執行」時，此步驟即完成。`;
       case "en-XA":
-        return `[Ţĥé šţéþ çöɱþļéţéš ŵĥéñ ţĥé çöɱɱáñð éẋîţš ŵîţĥ šţáţûš 0. ~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥé šţéþ çöɱþļéţéš ŵĥéñ ţĥé çöɱɱáñð éẋîţš ŵîţĥ šţáţûš 0, öŕ ŵĥéñ ýöû çĥööšé Î ŕáñ îţ ɱýšéļƒ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮The step completes when the command exits with status 0.‬`;
+        return `‮The step completes when the command exits with status 0, or when you choose I ran it myself.‬`;
     }
-    return `The step completes when the command exits with status 0.`;
+    return `The step completes when the command exits with status 0, or when you choose I ran it myself.`;
   }
   function cardRequiredActionTerminalDeclined() {
     switch (currentLanguage()) {
@@ -39311,35 +39311,35 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function cardRequiredActionTerminalIRanIt() {
     switch (currentLanguage()) {
       case "ar":
-        return `شغّلته`;
+        return `شغّلته بنفسي`;
       case "de":
-        return `Ich habe ihn ausgeführt`;
+        return `Ich habe ihn selbst ausgeführt`;
       case "es":
-        return `Lo ejecuté`;
+        return `Lo ejecuté por mi cuenta`;
       case "fr":
-        return `Je l’ai exécutée`;
+        return `Je l’ai exécutée moi-même`;
       case "ja":
-        return `実行しました`;
+        return `自分で実行しました`;
       case "ko":
-        return `실행했어요`;
+        return `직접 실행했어요`;
       case "pl":
-        return `Polecenie uruchomione`;
+        return `Polecenie uruchomione samodzielnie`;
       case "pt-BR":
-        return `Eu executei`;
+        return `Executei por conta própria`;
       case "ru":
-        return `Команда выполнена`;
+        return `Команда выполнена вручную`;
       case "vi":
-        return `Tôi đã chạy`;
+        return `Tôi đã tự chạy`;
       case "zh-Hans":
-        return `我已运行`;
+        return `我已自行运行`;
       case "zh-Hant":
-        return `我已執行`;
+        return `我已自行執行`;
       case "en-XA":
-        return `[Î ŕáñ îţ ~~~]`;
+        return `[Î ŕáñ îţ ɱýšéļƒ ~~~~~]`;
       case "ar-XB":
-        return `‮I ran it‬`;
+        return `‮I ran it myself‬`;
     }
-    return `I ran it`;
+    return `I ran it myself`;
   }
   function cardRequiredActionTerminalNoTerminal(input2) {
     const computer = input2.computer;
