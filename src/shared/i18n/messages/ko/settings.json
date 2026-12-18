@@ -1174,6 +1174,7 @@
   "settingsIntegrationsConnectionsTitle": "연결",
   "settingsIntegrationsCopying": "복사 중...",
   "settingsIntegrationsData": "데이터",
+  "settingsIntegrationsDestructive": "파괴적",
   "settingsIntegrationsDirectionYesCount": {
     "plural": "count",
     "other": "지침 {count}개"
@@ -1183,6 +1184,22 @@
   "settingsIntegrationsDirectionYesProject": "{project}",
   "settingsIntegrationsDirectionYeses": "내 지침으로 허용됨",
   "settingsIntegrationsDirectionYesesNote": "선원이 쓰기를 포함하는 지침을 지목하면 그 쓰기는 묻지 않고 진행됩니다.",
+  "settingsIntegrationsFind": "동작 찾기",
+  "settingsIntegrationsFindNone": "일치하는 동작이 없어요.",
+  "settingsIntegrationsFindPlaceholder": "이름 또는 단어",
+  "settingsIntegrationsGroupAllDestructive": "파괴적인 동작은 각자의 규칙을 유지해요. 각 줄에서 설정하세요",
+  "settingsIntegrationsGroupChanges": "변경",
+  "settingsIntegrationsGroupDestructive": {
+    "plural": "count",
+    "other": "파괴적인 동작 {count}개는 각자의 규칙을 유지해요"
+  },
+  "settingsIntegrationsGroupMixed": "혼합: {count}개 중 {allowed}개 허용",
+  "settingsIntegrationsGroupNoneOn": "이 그룹의 승인 방식을 바꾸려면 동작을 켜세요",
+  "settingsIntegrationsGroupNote": "이 그룹의 모든 동작을 설정해요. 파괴적인 동작은 제외해요",
+  "settingsIntegrationsGroupNoteSends": "보내기는 다른 사람에게 닿으므로 모두 “매번 물어봄”으로 설정해요. 허용하려면 각 줄에서 따로 설정하세요",
+  "settingsIntegrationsGroupReads": "읽기",
+  "settingsIntegrationsGroupRuleLabel": "{group}: {rule}",
+  "settingsIntegrationsGroupSends": "보내기",
   "settingsIntegrationsHomeLine": {
     "plural": "count",
     "other": "일등항해사의 컴퓨터예요. 모든 컴퓨터의 일등항해사와 선원들이 이 로그인으로 {hosts}에 닿아요."

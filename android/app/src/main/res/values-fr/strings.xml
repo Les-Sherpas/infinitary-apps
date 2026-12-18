@@ -2693,6 +2693,8 @@
     <string name="integrationsGoogleTurnOnSteps">Appuyez sur Activer dans Google Cloud, puis sur Next et Enable sur la page de Google. Infinitary vérifie de nouveau à votre retour.</string>
     <string name="integrationsGoogleWithoutDrive">Drive, Docs et Sheets non ajoutés</string>
     <string name="integrationsGoogleWithoutDriveDetail">Votre connexion Google laisse de côté Drive, Docs et Sheets. Gmail et Agenda continuent de fonctionner. Pour les ajouter, reconnectez-vous et appuyez sur Select all sur la page de Google.</string>
+    <string name="integrationsGroupNone">%1$s n’a dans ce groupe aucune action qu’un appui règle.</string>
+    <string name="integrationsGroupSendsAsk">Un envoi atteint d’autres personnes : un appui sur un groupe ne règle les envois que sur « Vous demande ». Autorisez un envoi sur sa propre ligne.</string>
     <string name="integrationsMcpAdd">Ajouter %1$s</string>
     <string name="integrationsMcpBlocked">Bloqué par votre organisation</string>
     <string name="integrationsMcpBlockedDetail">La politique de votre organisation n’autorise pas ce serveur MCP, il ne démarre donc pas. Ses clés et sa connexion sont conservées. Supprimez-le, ou demandez à votre organisation de l’autoriser.</string>
@@ -6635,6 +6637,7 @@
     <string name="settingsIntegrationsConnectionsTitle">Connexions</string>
     <string name="settingsIntegrationsCopying">Copie...</string>
     <string name="settingsIntegrationsData">Données</string>
+    <string name="settingsIntegrationsDestructive">Destructive</string>
     <plurals name="settingsIntegrationsDirectionYesCount">
         <item quantity="one">%1$s consigne</item>
         <item quantity="many">%1$s consignes</item>
@@ -6645,6 +6648,23 @@
     <string name="settingsIntegrationsDirectionYesProject">Pour %1$s</string>
     <string name="settingsIntegrationsDirectionYeses">Autorisé par vos consignes</string>
     <string name="settingsIntegrationsDirectionYesesNote">Une écriture d’un équipier part sans demander quand il nomme une consigne dont les mots la couvrent.</string>
+    <string name="settingsIntegrationsFind">Trouver une action</string>
+    <string name="settingsIntegrationsFindNone">Aucune action ne correspond.</string>
+    <string name="settingsIntegrationsFindPlaceholder">Nom ou mots</string>
+    <string name="settingsIntegrationsGroupAllDestructive">Chaque action destructive garde sa propre règle ; réglez-la sur sa propre ligne</string>
+    <string name="settingsIntegrationsGroupChanges">Modifications</string>
+    <plurals name="settingsIntegrationsGroupDestructive">
+        <item quantity="one">%1$s destructive garde sa propre règle</item>
+        <item quantity="many">%1$s destructives gardent leur propre règle</item>
+        <item quantity="other">%1$s destructives gardent leur propre règle</item>
+    </plurals>
+    <string name="settingsIntegrationsGroupMixed">Mixte : %1$s sur %2$s autorisées</string>
+    <string name="settingsIntegrationsGroupNoneOn">Activez une action pour modifier l’approbation de ce groupe</string>
+    <string name="settingsIntegrationsGroupNote">Règle chaque action de ce groupe, sauf les destructives</string>
+    <string name="settingsIntegrationsGroupNoteSends">Les envois atteignent d’autres personnes : ceci les règle tous sur « Vous demande » ; autorisez-en un sur sa propre ligne</string>
+    <string name="settingsIntegrationsGroupReads">Lectures</string>
+    <string name="settingsIntegrationsGroupRuleLabel">%1$s : %2$s</string>
+    <string name="settingsIntegrationsGroupSends">Envois</string>
     <plurals name="settingsIntegrationsHomeLine">
         <item quantity="one">L’ordinateur du second. Votre second et votre équipage, sur chaque ordinateur, atteignent %2$s par cette connexion.</item>
         <item quantity="many">L’ordinateur du second. Votre second et votre équipage, sur chaque ordinateur, atteignent %2$s par ces connexions.</item>

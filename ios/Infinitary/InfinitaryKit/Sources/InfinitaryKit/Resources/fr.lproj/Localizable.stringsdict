@@ -3981,6 +3981,24 @@
       <string>%1$ld consignes</string>
     </dict>
   </dict>
+  <key>settingsIntegrationsGroupDestructive</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld destructive garde sa propre règle</string>
+      <key>many</key>
+      <string>%1$ld destructives gardent leur propre règle</string>
+      <key>other</key>
+      <string>%1$ld destructives gardent leur propre règle</string>
+    </dict>
+  </dict>
   <key>settingsIntegrationsHomeLine</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

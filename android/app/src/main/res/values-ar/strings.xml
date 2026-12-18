@@ -2960,6 +2960,8 @@
     <string name="integrationsGoogleTurnOnSteps">اضغط «التفعيل في Google Cloud»، ثم Next وEnable في صفحة Google. يتحقق Infinitary مجددًا عند عودتك.</string>
     <string name="integrationsGoogleWithoutDrive">لم تُضَف Drive والمستندات وجداول البيانات</string>
     <string name="integrationsGoogleWithoutDriveDetail">لا يشمل تسجيل دخولك إلى Google كلًّا من Drive والمستندات وجداول البيانات. يواصل Gmail والتقويم العمل. لإضافتها، سجّل الدخول مجددًا واضغط Select all في صفحة Google.</string>
+    <string name="integrationsGroupNone">ليس لدى %1$s في تلك المجموعة إجراءات يضبطها ضغط واحد.</string>
+    <string name="integrationsGroupSendsAsk">الإرسال يصل إلى أشخاص آخرين، لذا لا يضبط الضغط على المجموعة الإرسال إلا على «يسألك». اسمح بإرسال واحد في سطره الخاص.</string>
     <string name="integrationsMcpAdd">إضافة %1$s</string>
     <string name="integrationsMcpBlocked">حظرته مؤسستك</string>
     <string name="integrationsMcpBlockedDetail">لا تسمح سياسة مؤسستك بخادم MCP هذا، لذا لا يبدأ. تبقى مفاتيحه وتسجيل دخوله محفوظة. أزِله، أو اطلب من مؤسستك السماح به.</string>
@@ -7295,6 +7297,7 @@
     <string name="settingsIntegrationsConnectionsTitle">الاتصالات</string>
     <string name="settingsIntegrationsCopying">جارٍ النسخ...</string>
     <string name="settingsIntegrationsData">البيانات</string>
+    <string name="settingsIntegrationsDestructive">مدمّر</string>
     <plurals name="settingsIntegrationsDirectionYesCount">
         <item quantity="zero">%1$s توجيه</item>
         <item quantity="one">توجيه واحد (%1$s)</item>
@@ -7308,6 +7311,26 @@
     <string name="settingsIntegrationsDirectionYesProject">لـ %1$s</string>
     <string name="settingsIntegrationsDirectionYeses">مسموح بتوجيهاتك</string>
     <string name="settingsIntegrationsDirectionYesesNote">تتم كتابة فرد الطاقم دون سؤال عندما يذكر توجيهًا تشملها كلماته.</string>
+    <string name="settingsIntegrationsFind">ابحث عن إجراء</string>
+    <string name="settingsIntegrationsFindNone">لا يطابق أي إجراء.</string>
+    <string name="settingsIntegrationsFindPlaceholder">اسم أو كلمات</string>
+    <string name="settingsIntegrationsGroupAllDestructive">كل إجراء مدمّر يحتفظ بقاعدته؛ اضبطه في سطره الخاص</string>
+    <string name="settingsIntegrationsGroupChanges">التغييرات</string>
+    <plurals name="settingsIntegrationsGroupDestructive">
+        <item quantity="zero">لا إجراء مدمّر</item>
+        <item quantity="one">إجراء مدمّر واحد يحتفظ بقاعدته</item>
+        <item quantity="two">إجراءان مدمّران يحتفظان بقاعدتيهما</item>
+        <item quantity="few">%1$s إجراءات مدمّرة تحتفظ بقواعدها</item>
+        <item quantity="many">%1$s إجراءً مدمّرًا يحتفظ بقواعده</item>
+        <item quantity="other">%1$s إجراء مدمّر يحتفظ بقواعده</item>
+    </plurals>
+    <string name="settingsIntegrationsGroupMixed">مختلط: %1$s من %2$s مسموح</string>
+    <string name="settingsIntegrationsGroupNoneOn">شغّل إجراءً لتغيير موافقة هذه المجموعة</string>
+    <string name="settingsIntegrationsGroupNote">يضبط كل إجراء في هذه المجموعة، عدا الإجراءات المدمّرة</string>
+    <string name="settingsIntegrationsGroupNoteSends">الإرسال يصل إلى أشخاص آخرين، لذا يضبطها هذا كلها على «يسألك»؛ اسمح بواحد في سطره الخاص</string>
+    <string name="settingsIntegrationsGroupReads">القراءة</string>
+    <string name="settingsIntegrationsGroupRuleLabel">%1$s: %2$s</string>
+    <string name="settingsIntegrationsGroupSends">الإرسال</string>
     <plurals name="settingsIntegrationsHomeLine">
         <item quantity="zero">حاسوب نائب القبطان. يصل نائب القبطان والطاقم على كل حاسوب إلى %2$s عبر تسجيلات الدخول هذه.</item>
         <item quantity="one">حاسوب نائب القبطان. يصل نائب القبطان والطاقم على كل حاسوب إلى %2$s عبر تسجيل الدخول هذا.</item>

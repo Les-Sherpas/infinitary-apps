@@ -692,6 +692,7 @@ describe("ipc contract", () => {
       "inf:integrations:client",
       "inf:integrations:configure",
       "inf:integrations:forget-place",
+      "inf:integrations:group-rule",
       "inf:integrations:inbox-link",
       "inf:integrations:list",
       "inf:integrations:places",

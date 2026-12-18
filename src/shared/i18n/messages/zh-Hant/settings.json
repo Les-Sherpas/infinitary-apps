@@ -1174,6 +1174,7 @@
   "settingsIntegrationsConnectionsTitle": "連線",
   "settingsIntegrationsCopying": "複製中…",
   "settingsIntegrationsData": "資料",
+  "settingsIntegrationsDestructive": "破壞性",
   "settingsIntegrationsDirectionYesCount": {
     "plural": "count",
     "other": "{count} 條指引"
@@ -1183,6 +1184,22 @@
   "settingsIntegrationsDirectionYesProject": "{project}",
   "settingsIntegrationsDirectionYeses": "由你的指引允許",
   "settingsIntegrationsDirectionYesesNote": "船員的寫入若指明一條措辭涵蓋它的指引，便無需詢問即可進行。",
+  "settingsIntegrationsFind": "尋找動作",
+  "settingsIntegrationsFindNone": "沒有相符的動作。",
+  "settingsIntegrationsFindPlaceholder": "名稱或字詞",
+  "settingsIntegrationsGroupAllDestructive": "每個破壞性動作保留各自的規則；請在它自己的那一列設定",
+  "settingsIntegrationsGroupChanges": "變更",
+  "settingsIntegrationsGroupDestructive": {
+    "plural": "count",
+    "other": "{count} 個破壞性動作保留各自的規則"
+  },
+  "settingsIntegrationsGroupMixed": "混合：{count} 個中允許 {allowed} 個",
+  "settingsIntegrationsGroupNoneOn": "開啟一個動作後才能變更這個群組的核准方式",
+  "settingsIntegrationsGroupNote": "設定這個群組中的每個動作，破壞性動作除外",
+  "settingsIntegrationsGroupNoteSends": "傳送會送達他人，因此這裡會把它們全部設為「詢問你」；要允許某個傳送，請在它自己的那一列設定",
+  "settingsIntegrationsGroupReads": "讀取",
+  "settingsIntegrationsGroupRuleLabel": "{group}：{rule}",
+  "settingsIntegrationsGroupSends": "傳送",
   "settingsIntegrationsHomeLine": {
     "plural": "count",
     "other": "大副所在的電腦。每台電腦上的大副和船員都透過這裡的登入存取 {hosts}。"

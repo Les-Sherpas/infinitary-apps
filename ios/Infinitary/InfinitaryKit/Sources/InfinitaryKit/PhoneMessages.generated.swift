@@ -2339,6 +2339,8 @@ public enum PhoneMessages {
     public static func `integrationsGoogleTurnOnSteps`() -> String { PhoneWords.format("integrationsGoogleTurnOnSteps", []) }
     public static func `integrationsGoogleWithoutDrive`() -> String { PhoneWords.format("integrationsGoogleWithoutDrive", []) }
     public static func `integrationsGoogleWithoutDriveDetail`() -> String { PhoneWords.format("integrationsGoogleWithoutDriveDetail", []) }
+    public static func `integrationsGroupNone`(`name`: String) -> String { PhoneWords.format("integrationsGroupNone", [`name`]) }
+    public static func `integrationsGroupSendsAsk`() -> String { PhoneWords.format("integrationsGroupSendsAsk", []) }
     public static func `integrationsMcpAdd`(`name`: String) -> String { PhoneWords.format("integrationsMcpAdd", [`name`]) }
     public static func `integrationsMcpBlocked`() -> String { PhoneWords.format("integrationsMcpBlocked", []) }
     public static func `integrationsMcpBlockedDetail`() -> String { PhoneWords.format("integrationsMcpBlockedDetail", []) }
@@ -5757,12 +5759,26 @@ public enum PhoneMessages {
     public static func `settingsIntegrationsConnectionsTitle`() -> String { PhoneWords.format("settingsIntegrationsConnectionsTitle", []) }
     public static func `settingsIntegrationsCopying`() -> String { PhoneWords.format("settingsIntegrationsCopying", []) }
     public static func `settingsIntegrationsData`() -> String { PhoneWords.format("settingsIntegrationsData", []) }
+    public static func `settingsIntegrationsDestructive`() -> String { PhoneWords.format("settingsIntegrationsDestructive", []) }
     public static func `settingsIntegrationsDirectionYesCount`(`count`: Int) -> String { PhoneWords.format("settingsIntegrationsDirectionYesCount", [`count`]) }
     public static func `settingsIntegrationsDirectionYesEverywhere`() -> String { PhoneWords.format("settingsIntegrationsDirectionYesEverywhere", []) }
     public static func `settingsIntegrationsDirectionYesOpen`() -> String { PhoneWords.format("settingsIntegrationsDirectionYesOpen", []) }
     public static func `settingsIntegrationsDirectionYesProject`(`project`: String) -> String { PhoneWords.format("settingsIntegrationsDirectionYesProject", [`project`]) }
     public static func `settingsIntegrationsDirectionYeses`() -> String { PhoneWords.format("settingsIntegrationsDirectionYeses", []) }
     public static func `settingsIntegrationsDirectionYesesNote`() -> String { PhoneWords.format("settingsIntegrationsDirectionYesesNote", []) }
+    public static func `settingsIntegrationsFind`() -> String { PhoneWords.format("settingsIntegrationsFind", []) }
+    public static func `settingsIntegrationsFindNone`() -> String { PhoneWords.format("settingsIntegrationsFindNone", []) }
+    public static func `settingsIntegrationsFindPlaceholder`() -> String { PhoneWords.format("settingsIntegrationsFindPlaceholder", []) }
+    public static func `settingsIntegrationsGroupAllDestructive`() -> String { PhoneWords.format("settingsIntegrationsGroupAllDestructive", []) }
+    public static func `settingsIntegrationsGroupChanges`() -> String { PhoneWords.format("settingsIntegrationsGroupChanges", []) }
+    public static func `settingsIntegrationsGroupDestructive`(`count`: Int) -> String { PhoneWords.format("settingsIntegrationsGroupDestructive", [`count`]) }
+    public static func `settingsIntegrationsGroupMixed`(`allowed`: String, `count`: String) -> String { PhoneWords.format("settingsIntegrationsGroupMixed", [`allowed`, `count`]) }
+    public static func `settingsIntegrationsGroupNoneOn`() -> String { PhoneWords.format("settingsIntegrationsGroupNoneOn", []) }
+    public static func `settingsIntegrationsGroupNote`() -> String { PhoneWords.format("settingsIntegrationsGroupNote", []) }
+    public static func `settingsIntegrationsGroupNoteSends`() -> String { PhoneWords.format("settingsIntegrationsGroupNoteSends", []) }
+    public static func `settingsIntegrationsGroupReads`() -> String { PhoneWords.format("settingsIntegrationsGroupReads", []) }
+    public static func `settingsIntegrationsGroupRuleLabel`(`group`: String, `rule`: String) -> String { PhoneWords.format("settingsIntegrationsGroupRuleLabel", [`group`, `rule`]) }
+    public static func `settingsIntegrationsGroupSends`() -> String { PhoneWords.format("settingsIntegrationsGroupSends", []) }
     public static func `settingsIntegrationsHomeLine`(`count`: Int, `hosts`: String) -> String { PhoneWords.format("settingsIntegrationsHomeLine", [`count`, `hosts`]) }
     public static func `settingsIntegrationsHomeLineNone`() -> String { PhoneWords.format("settingsIntegrationsHomeLineNone", []) }
     public static func `settingsIntegrationsIntro`() -> String { PhoneWords.format("settingsIntegrationsIntro", []) }
@@ -10370,6 +10386,8 @@ extension PhoneWords {
         "integrationsGoogleTurnOnSteps": [],
         "integrationsGoogleWithoutDrive": [],
         "integrationsGoogleWithoutDriveDetail": [],
+        "integrationsGroupNone": ["name"],
+        "integrationsGroupSendsAsk": [],
         "integrationsMcpAdd": ["name"],
         "integrationsMcpBlocked": [],
         "integrationsMcpBlockedDetail": [],
@@ -13788,12 +13806,26 @@ extension PhoneWords {
         "settingsIntegrationsConnectionsTitle": [],
         "settingsIntegrationsCopying": [],
         "settingsIntegrationsData": [],
+        "settingsIntegrationsDestructive": [],
         "settingsIntegrationsDirectionYesCount": ["count"],
         "settingsIntegrationsDirectionYesEverywhere": [],
         "settingsIntegrationsDirectionYesOpen": [],
         "settingsIntegrationsDirectionYesProject": ["project"],
         "settingsIntegrationsDirectionYeses": [],
         "settingsIntegrationsDirectionYesesNote": [],
+        "settingsIntegrationsFind": [],
+        "settingsIntegrationsFindNone": [],
+        "settingsIntegrationsFindPlaceholder": [],
+        "settingsIntegrationsGroupAllDestructive": [],
+        "settingsIntegrationsGroupChanges": [],
+        "settingsIntegrationsGroupDestructive": ["count"],
+        "settingsIntegrationsGroupMixed": ["allowed", "count"],
+        "settingsIntegrationsGroupNoneOn": [],
+        "settingsIntegrationsGroupNote": [],
+        "settingsIntegrationsGroupNoteSends": [],
+        "settingsIntegrationsGroupReads": [],
+        "settingsIntegrationsGroupRuleLabel": ["group", "rule"],
+        "settingsIntegrationsGroupSends": [],
         "settingsIntegrationsHomeLine": ["count", "hosts"],
         "settingsIntegrationsHomeLineNone": [],
         "settingsIntegrationsIntro": [],
@@ -16286,6 +16318,7 @@ extension PhoneWords {
         "settingsHomeUpdateWaitingCount": "count",
         "settingsIntegrationsActionCount": "count",
         "settingsIntegrationsDirectionYesCount": "count",
+        "settingsIntegrationsGroupDestructive": "count",
         "settingsIntegrationsHomeLine": "count",
         "settingsPhoneAutomationActive": "count",
         "settingsPhoneAutomationPaused": "count",

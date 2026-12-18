@@ -2515,6 +2515,8 @@
     <string name="integrationsGoogleTurnOnSteps">「Google Cloud でオンにする」を押し、Google のページで Next、Enable の順に押してください。戻ってくると Infinitary がもう一度確認します。</string>
     <string name="integrationsGoogleWithoutDrive">ドライブ、ドキュメント、スプレッドシートは未追加</string>
     <string name="integrationsGoogleWithoutDriveDetail">Google のサインインにドライブ、ドキュメント、スプレッドシートが含まれていません。Gmail とカレンダーはそのまま使えます。追加するには、もう一度サインインし、Google のページで Select all を押してください。</string>
+    <string name="integrationsGroupNone">%1$s のそのグループには、一括設定できる操作がありません。</string>
+    <string name="integrationsGroupSendsAsk">送信はほかの人に届くため、グループの一括設定では送信を「確認する」にしかできません。許可するときは送信ごとに個別に設定してください。</string>
     <string name="integrationsMcpAdd">%1$s を追加</string>
     <string name="integrationsMcpBlocked">組織がブロック中</string>
     <string name="integrationsMcpBlockedDetail">組織のポリシーがこの MCP サーバーを許可していないため、起動しません。キーとサインインは保持されます。削除するか、許可するよう組織に依頼してください。</string>
@@ -6195,6 +6197,7 @@
     <string name="settingsIntegrationsConnectionsTitle">接続</string>
     <string name="settingsIntegrationsCopying">コピー中...</string>
     <string name="settingsIntegrationsData">データ</string>
+    <string name="settingsIntegrationsDestructive">破壊的</string>
     <plurals name="settingsIntegrationsDirectionYesCount">
         <item quantity="other">%1$s件の方針</item>
     </plurals>
@@ -6203,6 +6206,21 @@
     <string name="settingsIntegrationsDirectionYesProject">%1$s</string>
     <string name="settingsIntegrationsDirectionYeses">あなたの方針で許可済み</string>
     <string name="settingsIntegrationsDirectionYesesNote">乗組員の書き込みは、その内容を言葉で認める方針を挙げたとき、確認なしで実行されます。</string>
+    <string name="settingsIntegrationsFind">操作を検索</string>
+    <string name="settingsIntegrationsFindNone">一致する操作はありません。</string>
+    <string name="settingsIntegrationsFindPlaceholder">名前または語句</string>
+    <string name="settingsIntegrationsGroupAllDestructive">破壊的な操作はそれぞれ個別のルールのままです。各行で設定してください</string>
+    <string name="settingsIntegrationsGroupChanges">変更</string>
+    <plurals name="settingsIntegrationsGroupDestructive">
+        <item quantity="other">破壊的な%1$s件は個別のルールのまま</item>
+    </plurals>
+    <string name="settingsIntegrationsGroupMixed">混在：%2$s件中%1$s件を許可</string>
+    <string name="settingsIntegrationsGroupNoneOn">このグループの承認方法を変更するには、操作をオンにしてください</string>
+    <string name="settingsIntegrationsGroupNote">このグループのすべての操作を設定します（破壊的な操作を除く）</string>
+    <string name="settingsIntegrationsGroupNoteSends">送信はほかの人に届くため、すべて「確認する」に設定します。許可するときは各行で個別に設定してください</string>
+    <string name="settingsIntegrationsGroupReads">読み取り</string>
+    <string name="settingsIntegrationsGroupRuleLabel">%1$s：%2$s</string>
+    <string name="settingsIntegrationsGroupSends">送信</string>
     <plurals name="settingsIntegrationsHomeLine">
         <item quantity="other">一等航海士のコンピュータです。どのコンピュータの一等航海士と乗組員も、このサインインで %2$s に届きます。</item>
     </plurals>

@@ -22,6 +22,23 @@ const MCP_FILE = "mcp.json";
  */
 const NO_RESOURCES_FILE = "mcp-no-resources.json";
 const noResourcesSchema = z.object({ servers: z.array(z.string().min(1).max(48)) }).strict();
+/**
+ * The tools each server marks destructive (`destructiveHint`), by server id
+ * and the server's own tool name: a file of its own, as `NO_RESOURCES_FILE`
+ * is, so a build that does not know the mark still reads `mcp.json` whole.
+ * It is there only while some tool carries the mark. A missing or unreadable
+ * file marks none until the server's next listing marks them again; every
+ * yes binds the mark (`actionSignature`), so a yes kept while it was
+ * missing ends when it comes back.
+ */
+const DESTRUCTIVE_FILE = "mcp-destructive.json";
+const destructiveSchema = z
+  .object({
+    servers: z.array(
+      z.object({ id: z.string().min(1).max(48), tools: z.array(z.string().min(1)) }).strict(),
+    ),
+  })
+  .strict();
 
 const toolSchema = z
   .object({
@@ -37,7 +54,13 @@ const toolSchema = z
     schema: z.record(z.string(), z.unknown()),
   })
   .strict();
-export type McpSavedTool = z.infer<typeof toolSchema>;
+export type McpSavedTool = z.infer<typeof toolSchema> & {
+  /**
+   * The server marked it destructive (`destructiveHint`) and not read-only.
+   * Kept in `DESTRUCTIVE_FILE`, never in `mcp.json`.
+   */
+  destructive?: true;
+};
 
 const resourceSchema = z
   .object({ uri: z.string().min(1), name: z.string(), title: z.string().optional() })
@@ -58,7 +81,8 @@ const serverSchema = z
     subscribe: z.boolean(),
   })
   .strict();
-export type McpSavedServer = z.infer<typeof serverSchema> & {
+export type McpSavedServer = Omit<z.infer<typeof serverSchema>, "tools"> & {
+  tools: McpSavedTool[];
   /**
    * The server declares resources but lists none now, so its read of a
    * resource stays; absent whenever it lists one or declares none. Kept in
@@ -93,9 +117,19 @@ export class McpServerStore {
       return undefined;
     }
     const marked = this.readNoResources();
-    return servers.map((server) =>
-      marked.has(server.id) ? { ...server, noResources: true } : server,
-    );
+    const destructive = this.readDestructive();
+    return servers.map((server) => {
+      const tools = destructive.get(server.id);
+      const read = tools
+        ? {
+            ...server,
+            tools: server.tools.map((tool) =>
+              tools.has(tool.tool) ? { ...tool, destructive: true as const } : tool,
+            ),
+          }
+        : server;
+      return marked.has(server.id) ? { ...read, noResources: true } : read;
+    });
   }
 
   /**
@@ -113,19 +147,42 @@ export class McpServerStore {
     }
   }
 
+  /** Each server's destructive tools by its own names; a missing or unreadable file marks none. */
+  private readDestructive(): Map<string, Set<string>> {
+    try {
+      const raw = readFileSync(join(this.root, DESTRUCTIVE_FILE), "utf8");
+      return new Map(
+        destructiveSchema
+          .parse(JSON.parse(raw))
+          .servers.map((server) => [server.id, new Set(server.tools)]),
+      );
+    } catch {
+      return new Map();
+    }
+  }
+
   /**
-   * Write `mcp.json` whole, then the mark file (or remove it when nothing is
-   * marked), each never readable by anyone else even mid-write. The two are
+   * Write `mcp.json` whole, then the mark files (or remove each when nothing
+   * is marked), each never readable by anyone else even mid-write. They are
    * not written as one: a stop between them leaves an earlier mark file,
    * which the next listing writes again.
    */
   write(servers: readonly McpSavedServer[]): void {
     mkdirSync(this.root, { recursive: true, mode: 0o700 });
     const marked = servers.filter((server) => server.noResources).map((server) => server.id);
-    const kept = servers.map(({ noResources: _mark, ...server }) => server);
+    const destructive = servers.flatMap((server) => {
+      const tools = server.tools.filter((tool) => tool.destructive).map((tool) => tool.tool);
+      return tools.length > 0 ? [{ id: server.id, tools }] : [];
+    });
+    const kept = servers.map(({ noResources: _mark, ...server }) => ({
+      ...server,
+      tools: server.tools.map(({ destructive: _destructive, ...tool }) => tool),
+    }));
     this.writeWhole(MCP_FILE, { servers: kept });
     if (marked.length > 0) this.writeWhole(NO_RESOURCES_FILE, { servers: marked });
     else rmSync(join(this.root, NO_RESOURCES_FILE), { force: true });
+    if (destructive.length > 0) this.writeWhole(DESTRUCTIVE_FILE, { servers: destructive });
+    else rmSync(join(this.root, DESTRUCTIVE_FILE), { force: true });
   }
 
   private writeWhole(name: string, value: unknown): void {

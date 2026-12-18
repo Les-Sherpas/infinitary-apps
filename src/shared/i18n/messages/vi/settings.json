@@ -1174,6 +1174,7 @@
   "settingsIntegrationsConnectionsTitle": "Kết nối",
   "settingsIntegrationsCopying": "Đang sao chép…",
   "settingsIntegrationsData": "Dữ liệu",
+  "settingsIntegrationsDestructive": "Phá hủy",
   "settingsIntegrationsDirectionYesCount": {
     "plural": "count",
     "other": "{count} chỉ dẫn"
@@ -1183,6 +1184,22 @@
   "settingsIntegrationsDirectionYesProject": "Cho {project}",
   "settingsIntegrationsDirectionYeses": "Được cho phép bởi chỉ dẫn của bạn",
   "settingsIntegrationsDirectionYesesNote": "Một lần ghi của thủy thủ được thực hiện mà không hỏi khi nó nêu một chỉ dẫn có lời bao quát lần ghi đó.",
+  "settingsIntegrationsFind": "Tìm thao tác",
+  "settingsIntegrationsFindNone": "Không có thao tác nào khớp.",
+  "settingsIntegrationsFindPlaceholder": "Tên hoặc từ khóa",
+  "settingsIntegrationsGroupAllDestructive": "Mỗi thao tác phá hủy giữ quy tắc riêng; hãy đặt trên dòng riêng của nó",
+  "settingsIntegrationsGroupChanges": "Thay đổi",
+  "settingsIntegrationsGroupDestructive": {
+    "plural": "count",
+    "other": "{count} thao tác phá hủy giữ quy tắc riêng"
+  },
+  "settingsIntegrationsGroupMixed": "Hỗn hợp: cho phép {allowed} trên {count}",
+  "settingsIntegrationsGroupNoneOn": "Bật một thao tác để thay đổi chế độ duyệt của nhóm này",
+  "settingsIntegrationsGroupNote": "Đặt mọi thao tác trong nhóm này, trừ thao tác phá hủy",
+  "settingsIntegrationsGroupNoteSends": "Thao tác gửi đến người khác, nên mục này đặt tất cả thành Hỏi bạn; hãy cho phép từng thao tác trên dòng riêng của nó",
+  "settingsIntegrationsGroupReads": "Đọc",
+  "settingsIntegrationsGroupRuleLabel": "{group}: {rule}",
+  "settingsIntegrationsGroupSends": "Gửi",
   "settingsIntegrationsHomeLine": {
     "plural": "count",
     "other": "Máy tính của thuyền phó. Thuyền phó và thủy thủ đoàn trên mọi máy tính truy cập {hosts} qua đăng nhập này."

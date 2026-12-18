@@ -5307,6 +5307,30 @@
       <string>%1$ld توجيه</string>
     </dict>
   </dict>
+  <key>settingsIntegrationsGroupDestructive</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>لا إجراء مدمّر</string>
+      <key>one</key>
+      <string>إجراء مدمّر واحد يحتفظ بقاعدته</string>
+      <key>two</key>
+      <string>إجراءان مدمّران يحتفظان بقاعدتيهما</string>
+      <key>few</key>
+      <string>%1$ld إجراءات مدمّرة تحتفظ بقواعدها</string>
+      <key>many</key>
+      <string>%1$ld إجراءً مدمّرًا يحتفظ بقواعده</string>
+      <key>other</key>
+      <string>%1$ld إجراء مدمّر يحتفظ بقواعده</string>
+    </dict>
+  </dict>
   <key>settingsIntegrationsHomeLine</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

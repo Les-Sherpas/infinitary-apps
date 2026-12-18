@@ -1,0 +1,23 @@
+{
+  "entries": [
+    {
+      "id": "integration-group-rules",
+      "kind": "feature",
+      "area": "settings",
+      "title": "Set a connection's reads or changes in one press",
+      "body": "In Settings → Integrations, an open connection now lists its actions under Reads, Changes and Sends, each with one rule for the whole group. One press sets every action in the group to Asks you or Always allowed, and the line reads Mixed when some actions differ. An action its MCP server marks destructive keeps its own rule and shows a Destructive badge, and Sends only set to Asks you. After you allow Reads or Changes, an action the server adds later takes that rule at once. A server with many actions starts folded under Find an action.",
+      "picture": {
+        "dark": "integration-group-rules-dark.webp",
+        "light": "integration-group-rules-light.webp",
+        "alt": "Settings, Integrations: an MCP server named Tracker with 280 actions under a Find an action field, its Reads line set to Always allowed, and its Changes line open at Asks you, noting 56 destructive actions keep their own rule, with Delete issue marked Destructive"
+      },
+      "docsSite": [
+        "integrations"
+      ],
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

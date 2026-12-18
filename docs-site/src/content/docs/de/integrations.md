@@ -23,7 +23,7 @@ source:
   "#a-server-that-needs-an-app-of-your-own":
     "91b5c7e04d4e1cba"
   "#what-each-action-may-do-without-asking-you":
-    "eefda29cdb10f9f2"
+    "9ffb6893a79e365b"
   "#a-crewmate-that-reads-words-anyone-can-write":
     "0e9db82c221cf93e"
   "#what-an-integration-can-tell":
@@ -317,6 +317,12 @@ Nur du kannst eine Regel ändern.
 Unter einer Aktion hat jeder Ort, für den du **Hier immer erlauben** gewählt hast, einen Knopf **Entfernen**, und die offenen Aufgaben, für die du **Für diese Aufgabe erlauben** gewählt hast, stehen nach Aufgabe darunter.
 Bei GitHub, GitLab und Bitbucket nennt die Zeile außerdem jedes Projekt, in dem Vorgaben, die du deinem ersten Offizier gegeben hast, die Änderung eines Crewmitglieds durchlassen können, und wie viele, mit **Anzeigen**, um sie in Wissen zu lesen.
 Der Schalter neben einer Aktion schaltet sie aus, und dann kann niemand sie ausführen.
+
+Eine geöffnete Zeile ordnet ihre Aktionen unter **Lesen**, **Ändern** und **Senden**, jeweils mit der Zahl ihrer Aktionen und einer Regel für die ganze Gruppe: **Fragt dich**, **Immer erlaubt** oder **Gemischt** mit der Zahl der erlaubten.
+Drück darauf, um jede Aktion der Gruppe auf einmal zu setzen; danach kannst du jede Aktion weiter in ihrer eigenen Zeile setzen.
+Eine Aktion, die ihr MCP-Server als **Zerstörend** markiert, behält ihre eigene Regel, und die Gruppe **Senden** setzt ihre Aktionen nur auf **Fragt dich**, weil eine Sendung andere Menschen erreicht: Erlaube eine Sendung in ihrer eigenen Zeile.
+Nachdem du **Lesen** oder **Ändern** auf **Immer erlaubt** gesetzt hast, übernimmt eine Aktion, die der Server später hinzufügt, diese Regel sofort, außer der Server markiert sie als zerstörend; eine Aktion, deren Beschreibung sich ändert, fragt dich wieder.
+Ein Server mit vielen Aktionen zeigt seine Gruppen zuerst eingeklappt unter **Aktion finden**, das nur die Aktionen zeigt, deren Name deine Wörter enthält; die Regel einer Gruppe setzt trotzdem die ganze Gruppe.
 
 Wenn dein erster Offizier oder ein Crewmitglied eine Aktion nutzt, die dich fragt, zeigt Infinitary eine eigene Genehmigungskarte.
 Die Karte zeigt genau, was ausgeführt würde, und den Grund, der dafür genannt wurde.

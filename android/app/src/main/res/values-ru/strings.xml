@@ -2782,6 +2782,8 @@
     <string name="integrationsGoogleTurnOnSteps">Нажмите «Включить в Google Cloud», затем на странице Google — «Далее» и «Включить». Infinitary проверит снова, когда вы вернётесь.</string>
     <string name="integrationsGoogleWithoutDrive">Диск, Документы и Таблицы не добавлены</string>
     <string name="integrationsGoogleWithoutDriveDetail">Ваш вход в Google не включает Диск, Документы и Таблицы. Gmail и Календарь продолжают работать. Чтобы добавить их, войдите снова и нажмите «Выбрать все» на странице Google.</string>
+    <string name="integrationsGroupNone">У %1$s в этой группе нет действий, которые задаёт одно нажатие.</string>
+    <string name="integrationsGroupSendsAsk">Отправка доходит до других людей, поэтому нажатие на группу ставит отправке только «Спрашивает вас». Разрешите отправку в её собственной строке.</string>
     <string name="integrationsMcpAdd">Добавить %1$s</string>
     <string name="integrationsMcpBlocked">Заблокирован вашей организацией</string>
     <string name="integrationsMcpBlockedDetail">Политика вашей организации не разрешает этот MCP-сервер, поэтому он не запускается. Его ключи и вход сохранены. Удалите его или попросите организацию разрешить его.</string>
@@ -6855,6 +6857,7 @@
     <string name="settingsIntegrationsConnectionsTitle">Подключения</string>
     <string name="settingsIntegrationsCopying">Копирование…</string>
     <string name="settingsIntegrationsData">Данные</string>
+    <string name="settingsIntegrationsDestructive">Разрушительное</string>
     <plurals name="settingsIntegrationsDirectionYesCount">
         <item quantity="one">%1$s указание</item>
         <item quantity="few">%1$s указания</item>
@@ -6866,6 +6869,24 @@
     <string name="settingsIntegrationsDirectionYesProject">Для %1$s</string>
     <string name="settingsIntegrationsDirectionYeses">Разрешено вашими указаниями</string>
     <string name="settingsIntegrationsDirectionYesesNote">Запись члена экипажа выполняется без вопроса, когда он называет указание, слова которого её покрывают.</string>
+    <string name="settingsIntegrationsFind">Найти действие</string>
+    <string name="settingsIntegrationsFindNone">Ни одно действие не подходит.</string>
+    <string name="settingsIntegrationsFindPlaceholder">Название или слова</string>
+    <string name="settingsIntegrationsGroupAllDestructive">Каждое разрушительное действие сохраняет своё правило; задайте его в его собственной строке</string>
+    <string name="settingsIntegrationsGroupChanges">Изменения</string>
+    <plurals name="settingsIntegrationsGroupDestructive">
+        <item quantity="one">%1$s разрушительное сохраняет своё правило</item>
+        <item quantity="few">%1$s разрушительных сохраняют свои правила</item>
+        <item quantity="many">%1$s разрушительных сохраняют свои правила</item>
+        <item quantity="other">%1$s разрушительного сохраняют свои правила</item>
+    </plurals>
+    <string name="settingsIntegrationsGroupMixed">Смешанно: разрешено %1$s из %2$s</string>
+    <string name="settingsIntegrationsGroupNoneOn">Включите действие, чтобы изменить одобрение этой группы</string>
+    <string name="settingsIntegrationsGroupNote">Задаёт каждое действие этой группы, кроме разрушительных</string>
+    <string name="settingsIntegrationsGroupNoteSends">Отправка доходит до других людей, поэтому это ставит всем «Спрашивает вас»; разрешите одно в его собственной строке</string>
+    <string name="settingsIntegrationsGroupReads">Чтение</string>
+    <string name="settingsIntegrationsGroupRuleLabel">%1$s: %2$s</string>
+    <string name="settingsIntegrationsGroupSends">Отправка</string>
     <plurals name="settingsIntegrationsHomeLine">
         <item quantity="one">Компьютер старпома. Старпом и экипаж на каждом компьютере попадают в %2$s через этот вход.</item>
         <item quantity="few">Компьютер старпома. Старпом и экипаж на каждом компьютере попадают в %2$s через эти входы.</item>

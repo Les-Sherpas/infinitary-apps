@@ -2693,6 +2693,8 @@
     <string name="integrationsGoogleTurnOnSteps">Toque em Ativar no Google Cloud e depois em Next e Enable na página do Google. O Infinitary verifica de novo quando você voltar.</string>
     <string name="integrationsGoogleWithoutDrive">Drive, Documentos e Planilhas não adicionados</string>
     <string name="integrationsGoogleWithoutDriveDetail">Seu login do Google deixa de fora o Drive, o Documentos e o Planilhas. O Gmail e a Agenda continuam funcionando. Para adicioná-los, faça login de novo e toque em Select all na página do Google.</string>
+    <string name="integrationsGroupNone">%1$s não tem nesse grupo ações que um toque define.</string>
+    <string name="integrationsGroupSendsAsk">Um envio chega a outras pessoas, então tocar num grupo só define envios como “Pergunta a você”. Permita um envio na própria linha.</string>
     <string name="integrationsMcpAdd">Adicionar %1$s</string>
     <string name="integrationsMcpBlocked">Bloqueado pela sua organização</string>
     <string name="integrationsMcpBlockedDetail">A política da sua organização não permite este servidor MCP, então ele não inicia. As chaves e o login dele são mantidos. Remova-o ou peça à sua organização que o permita.</string>
@@ -6635,6 +6637,7 @@
     <string name="settingsIntegrationsConnectionsTitle">Conexões</string>
     <string name="settingsIntegrationsCopying">Copiando...</string>
     <string name="settingsIntegrationsData">Dados</string>
+    <string name="settingsIntegrationsDestructive">Destrutiva</string>
     <plurals name="settingsIntegrationsDirectionYesCount">
         <item quantity="one">%1$s diretriz</item>
         <item quantity="many">%1$s diretrizes</item>
@@ -6645,6 +6648,23 @@
     <string name="settingsIntegrationsDirectionYesProject">Para %1$s</string>
     <string name="settingsIntegrationsDirectionYeses">Permitido pelas suas diretrizes</string>
     <string name="settingsIntegrationsDirectionYesesNote">Uma escrita de um tripulante é feita sem perguntar quando ele cita uma diretriz cujas palavras a cobrem.</string>
+    <string name="settingsIntegrationsFind">Encontrar uma ação</string>
+    <string name="settingsIntegrationsFindNone">Nenhuma ação corresponde.</string>
+    <string name="settingsIntegrationsFindPlaceholder">Nome ou palavras</string>
+    <string name="settingsIntegrationsGroupAllDestructive">Cada ação destrutiva mantém a própria regra; defina-a na própria linha</string>
+    <string name="settingsIntegrationsGroupChanges">Alterações</string>
+    <plurals name="settingsIntegrationsGroupDestructive">
+        <item quantity="one">%1$s destrutiva mantém a própria regra</item>
+        <item quantity="many">%1$s de destrutivas mantêm a própria regra</item>
+        <item quantity="other">%1$s destrutivas mantêm a própria regra</item>
+    </plurals>
+    <string name="settingsIntegrationsGroupMixed">Misto: %1$s de %2$s permitidas</string>
+    <string name="settingsIntegrationsGroupNoneOn">Ative uma ação para mudar a aprovação deste grupo</string>
+    <string name="settingsIntegrationsGroupNote">Define todas as ações deste grupo, exceto as destrutivas</string>
+    <string name="settingsIntegrationsGroupNoteSends">Envios chegam a outras pessoas, então isto define todos como “Pergunta a você”; permita um na própria linha</string>
+    <string name="settingsIntegrationsGroupReads">Leituras</string>
+    <string name="settingsIntegrationsGroupRuleLabel">%1$s: %2$s</string>
+    <string name="settingsIntegrationsGroupSends">Envios</string>
     <plurals name="settingsIntegrationsHomeLine">
         <item quantity="one">O computador do imediato. Seu imediato e sua tripulação em todos os computadores chegam ao %2$s por este login.</item>
         <item quantity="many">O computador do imediato. Seu imediato e sua tripulação em todos os computadores chegam a %2$s por estes logins.</item>

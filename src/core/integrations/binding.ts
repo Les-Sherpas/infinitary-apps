@@ -66,6 +66,13 @@ export type IntegrationActionSpec = {
   /** What it does and how to call it, for the first mate and the crew. */
   description: string;
   /**
+   * The place marks the action destructive (MCP's `destructiveHint`): a
+   * group press never sets it, nor does a group's standing rule cover it,
+   * and every yes binds the mark (`actionSignature`). A mark only makes the
+   * app ask more, so trusting the place's word is safe.
+   */
+  destructive?: true;
+  /**
    * What the place offers for this action right now (an MCP server's
    * resource addresses), read by the crew after `description`. No yes binds
    * it (`actionSignature`), so a change in what is on offer keeps them.

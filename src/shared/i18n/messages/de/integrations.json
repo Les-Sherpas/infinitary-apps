@@ -122,6 +122,8 @@
   "integrationsGoogleTurnOnSteps": "Drück „In Google Cloud einschalten“ und dann auf Googles Seite Next und Enable. Infinitary prüft erneut, wenn du zurückkommst.",
   "integrationsGoogleWithoutDrive": "Drive, Docs und Tabellen nicht hinzugefügt",
   "integrationsGoogleWithoutDriveDetail": "Deine Google-Anmeldung lässt Drive, Docs und Tabellen aus. Gmail und Kalender funktionieren weiter. Um sie hinzuzufügen, melde dich erneut an und drück auf Googles Seite Select all.",
+  "integrationsGroupNone": "{name} hat in dieser Gruppe keine Aktionen, die ein Druck setzt.",
+  "integrationsGroupSendsAsk": "Senden erreicht andere Menschen, daher setzt ein Gruppendruck das Senden nur auf „Fragt dich“. Erlaube eine einzelne Sendung in ihrer eigenen Zeile.",
   "integrationsMcpAdd": "{name} hinzufügen",
   "integrationsMcpBlocked": "Von deiner Organisation blockiert",
   "integrationsMcpBlockedDetail": "Die Richtlinie deiner Organisation erlaubt diesen MCP-Server nicht, deshalb startet er nicht. Seine Schlüssel und seine Anmeldung bleiben erhalten. Entferne ihn oder bitte deine Organisation, ihn zu erlauben.",

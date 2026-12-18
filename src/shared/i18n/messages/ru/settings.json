@@ -1252,6 +1252,7 @@
   "settingsIntegrationsConnectionsTitle": "Подключения",
   "settingsIntegrationsCopying": "Копирование…",
   "settingsIntegrationsData": "Данные",
+  "settingsIntegrationsDestructive": "Разрушительное",
   "settingsIntegrationsDirectionYesCount": {
     "plural": "count",
     "one": "{count} указание",
@@ -1264,6 +1265,25 @@
   "settingsIntegrationsDirectionYesProject": "Для {project}",
   "settingsIntegrationsDirectionYeses": "Разрешено вашими указаниями",
   "settingsIntegrationsDirectionYesesNote": "Запись члена экипажа выполняется без вопроса, когда он называет указание, слова которого её покрывают.",
+  "settingsIntegrationsFind": "Найти действие",
+  "settingsIntegrationsFindNone": "Ни одно действие не подходит.",
+  "settingsIntegrationsFindPlaceholder": "Название или слова",
+  "settingsIntegrationsGroupAllDestructive": "Каждое разрушительное действие сохраняет своё правило; задайте его в его собственной строке",
+  "settingsIntegrationsGroupChanges": "Изменения",
+  "settingsIntegrationsGroupDestructive": {
+    "plural": "count",
+    "one": "{count} разрушительное сохраняет своё правило",
+    "few": "{count} разрушительных сохраняют свои правила",
+    "many": "{count} разрушительных сохраняют свои правила",
+    "other": "{count} разрушительного сохраняют свои правила"
+  },
+  "settingsIntegrationsGroupMixed": "Смешанно: разрешено {allowed} из {count}",
+  "settingsIntegrationsGroupNoneOn": "Включите действие, чтобы изменить одобрение этой группы",
+  "settingsIntegrationsGroupNote": "Задаёт каждое действие этой группы, кроме разрушительных",
+  "settingsIntegrationsGroupNoteSends": "Отправка доходит до других людей, поэтому это ставит всем «Спрашивает вас»; разрешите одно в его собственной строке",
+  "settingsIntegrationsGroupReads": "Чтение",
+  "settingsIntegrationsGroupRuleLabel": "{group}: {rule}",
+  "settingsIntegrationsGroupSends": "Отправка",
   "settingsIntegrationsHomeLine": {
     "plural": "count",
     "one": "Компьютер старпома. Старпом и экипаж на каждом компьютере попадают в {hosts} через этот вход.",

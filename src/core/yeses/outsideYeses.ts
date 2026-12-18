@@ -25,7 +25,8 @@ import type { TaskService } from "../tasks/taskService";
  *    under Ask first it asks once, for Only this time alone; under
  *    Automatic review the action gate's reviewer reads it first, its block
  *    asks and its `hard-deny` refuses; Full access and every read go on;
- * 4. a typed yes goes: the action's Settings rule, a place that asks the
+ * 4. a typed yes goes: the action's Settings rule, its group's standing
+ *    rule for a tool added since the group press, a place that asks the
  *    captain itself, Always allow here, then Allow for this task;
  * 5. a yes of the captain's in words, which the crewmate names, goes where
  *    the write would be kept softly: on the task's own project or through
@@ -51,7 +52,7 @@ import type { TaskService } from "../tasks/taskService";
  */
 export type ActionSource = Extract<
   IntegrationCallAudit["approval"],
-  "always" | "place-asks" | "place" | "task" | "reader"
+  "always" | "group" | "place-asks" | "place" | "task" | "reader"
 >;
 export type ApiSource = "own-project" | "words";
 export type CoverSource = ActionSource | ApiSource;
@@ -94,6 +95,11 @@ export type ActionWrite = {
   yeses: {
     /** The action's Settings rule is Always allow, under its current signature. */
     rule: () => boolean;
+    /**
+     * Its group's standing rule covers it (`IntegrationYeses.groupAllows`):
+     * a tool the place added after the group press, never one marked destructive.
+     */
+    group: () => boolean;
     /** The place asks the captain itself and the captain left it so (`placeAsks`). */
     placeAsks: () => boolean;
     /** Always allow here covers this place (`IntegrationYeses.placeAllows`). */
@@ -343,6 +349,7 @@ function coverAction(
   // No yes and no model screen passes a write the mode keeps.
   if (mode) return { asks: true, screen: false, ...mode };
   if (request.yeses.rule()) return { goes: "always" };
+  if (request.yeses.group()) return { goes: "group" };
   if (request.yeses.placeAsks()) return { goes: "place-asks" };
   if (request.yeses.place()) return { goes: "place" };
   if (caller.kind === "task" && request.yeses.task(caller.taskId)) return { goes: "task" };

@@ -541,6 +541,7 @@ A list is one Tab stop, and the arrows move through it, as lists do on a Mac.
   Escape on a page goes back to the list with focus on that project's line, and Escape on the list closes Settings.
 - Settings → Intelligence, a one-active provider's group (`docs/subscriptions-tab.md`): a hollow stop is a button of its own; Enter or Space arms the switch question under the group with focus on its Make {to} active, as the row menu's Make active does, and Escape closes the question alone, changing nothing, with focus back on the stop.
   The lit stop is a fact shown on rest (below).
+- Settings → Integrations, an open connection's actions (`IntegrationGroups.tsx`; `docs/integrations.md`, "Group rules"): Tab goes through Find an action where it shows, then each group line's name, which Enter or Space folds and opens (`aria-expanded`), then its rule button, which Enter or Space presses as a click does, then the group's actions' own rule buttons and switches; typing in Find an action opens every group with a match, and emptying it folds them back.
 - Every other list in Settings (the Keyboard settings rows, the accounts, the devices) keeps Tab through its controls, because each row holds several.
 
 ### Seeing where focus is

@@ -1,4 +1,4 @@
-import type { IntegrationPlaceKeep, IntegrationSettingsStore } from "./store";
+import type { IntegrationGroupRule, IntegrationPlaceKeep, IntegrationSettingsStore } from "./store";
 
 /**
  * The rule files a view of one connection's actions reads, each at most
@@ -10,6 +10,7 @@ import type { IntegrationPlaceKeep, IntegrationSettingsStore } from "./store";
  */
 export class RuleReads {
   private approvalsRead: Record<string, Record<string, string>> | undefined;
+  private groupsRead: Record<string, IntegrationGroupRule> | undefined;
   private keepsRead: Record<string, IntegrationPlaceKeep[]> | undefined;
   // `chosenAsks` answers undefined for an unreadable file, so whether it was read is kept apart.
   private chosenRead: { value: Record<string, string[]> | undefined } | undefined;
@@ -19,6 +20,11 @@ export class RuleReads {
   approvals(): Record<string, Record<string, string>> {
     this.approvalsRead ??= this.store.approvals();
     return this.approvalsRead;
+  }
+
+  groupRules(): Record<string, IntegrationGroupRule> {
+    this.groupsRead ??= this.store.groupRules();
+    return this.groupsRead;
   }
 
   placeKeeps(): Record<string, IntegrationPlaceKeep[]> {

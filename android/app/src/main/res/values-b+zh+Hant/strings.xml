@@ -2515,6 +2515,8 @@
     <string name="integrationsGoogleTurnOnSteps">按「在 Google Cloud 中開啟」，然後在 Google 的頁面上按 Next 和 Enable。你回來時，Infinitary 會再次檢查。</string>
     <string name="integrationsGoogleWithoutDrive">未新增雲端硬碟、文件和試算表</string>
     <string name="integrationsGoogleWithoutDriveDetail">你的 Google 登入未包含雲端硬碟、文件和試算表。Gmail 和日曆照常可用。若要新增，請重新登入，並在 Google 的頁面上按 Select all。</string>
+    <string name="integrationsGroupNone">%1$s 的這個群組中沒有可以一次設定的動作。</string>
+    <string name="integrationsGroupSendsAsk">傳送會送達他人，因此按群組設定只能把傳送設為「詢問你」。要允許某個傳送，請單獨設定它。</string>
     <string name="integrationsMcpAdd">新增 %1$s</string>
     <string name="integrationsMcpBlocked">已被你的組織封鎖</string>
     <string name="integrationsMcpBlockedDetail">你的組織的政策不允許這個 MCP 伺服器，所以它不會啟動。它的金鑰和登入都會保留。移除它，或請你的組織允許它。</string>
@@ -6195,6 +6197,7 @@
     <string name="settingsIntegrationsConnectionsTitle">連線</string>
     <string name="settingsIntegrationsCopying">複製中…</string>
     <string name="settingsIntegrationsData">資料</string>
+    <string name="settingsIntegrationsDestructive">破壞性</string>
     <plurals name="settingsIntegrationsDirectionYesCount">
         <item quantity="other">%1$s 條指引</item>
     </plurals>
@@ -6203,6 +6206,21 @@
     <string name="settingsIntegrationsDirectionYesProject">%1$s</string>
     <string name="settingsIntegrationsDirectionYeses">由你的指引允許</string>
     <string name="settingsIntegrationsDirectionYesesNote">船員的寫入若指明一條措辭涵蓋它的指引，便無需詢問即可進行。</string>
+    <string name="settingsIntegrationsFind">尋找動作</string>
+    <string name="settingsIntegrationsFindNone">沒有相符的動作。</string>
+    <string name="settingsIntegrationsFindPlaceholder">名稱或字詞</string>
+    <string name="settingsIntegrationsGroupAllDestructive">每個破壞性動作保留各自的規則；請在它自己的那一列設定</string>
+    <string name="settingsIntegrationsGroupChanges">變更</string>
+    <plurals name="settingsIntegrationsGroupDestructive">
+        <item quantity="other">%1$s 個破壞性動作保留各自的規則</item>
+    </plurals>
+    <string name="settingsIntegrationsGroupMixed">混合：%2$s 個中允許 %1$s 個</string>
+    <string name="settingsIntegrationsGroupNoneOn">開啟一個動作後才能變更這個群組的核准方式</string>
+    <string name="settingsIntegrationsGroupNote">設定這個群組中的每個動作，破壞性動作除外</string>
+    <string name="settingsIntegrationsGroupNoteSends">傳送會送達他人，因此這裡會把它們全部設為「詢問你」；要允許某個傳送，請在它自己的那一列設定</string>
+    <string name="settingsIntegrationsGroupReads">讀取</string>
+    <string name="settingsIntegrationsGroupRuleLabel">%1$s：%2$s</string>
+    <string name="settingsIntegrationsGroupSends">傳送</string>
     <plurals name="settingsIntegrationsHomeLine">
         <item quantity="other">大副所在的電腦。每台電腦上的大副和船員都透過這裡的登入存取 %2$s。</item>
     </plurals>

@@ -15,6 +15,7 @@ import {
   type IntegrationsView,
   integrationActionNameSchema,
   integrationConfigureSchema,
+  integrationEffectSchema,
   integrationIdSchema,
   integrationKindSchema,
   integrationMcpAddSchema,
@@ -365,6 +366,66 @@ export const integrationLines = {
     settlesAs: (v) => ({ target: `${v.id}/${v.action}`, from: v.was, to: v.rule }),
     done: (v) =>
       `Changed approval for ${v.name}'s ${v.action} to ${INTEGRATION_RULE_WORDS[v.rule as IntegrationRule]}`,
+  },
+  "integration-group-rule": {
+    area: "integrations",
+    tier: "yours",
+    change: "inf:integrations:group-rule",
+    current: "inf:integrations:list",
+    value: z.strictObject({
+      id: integrationIdSchema,
+      effect: integrationEffectSchema,
+      allowed: z.boolean(),
+    }),
+    // i18n-exempt: instructions served to the first mate.
+    line: "Only the captain changes action allowances, in Settings or on approval cards.",
+    toRequest: (v) => [v.id, v.effect, v.allowed],
+    readValue: (c) => ({
+      integrations: (c as IntegrationsView).integrations.map((row) => ({
+        id: row.id,
+        name: row.name,
+        rules: row.actions.map(({ name, rule }) => ({ name, rule })),
+      })),
+    }),
+    // One line for the whole press, naming how many actions it set.
+    trailOf: ([id, effect], result, before) => {
+      const group = (view: unknown) => {
+        const row = (view as IntegrationsView).integrations.find((entry) => entry.id === id);
+        const actions = row?.actions.filter(
+          (action) => action.effect === effect && !action.destructive,
+        );
+        return row && actions ? { row, actions } : undefined;
+      };
+      const was = group(before);
+      const now = group(result);
+      if (!was || !now) return null;
+      const rules = (actions: readonly { rule: IntegrationRule }[]) =>
+        actions.map((action) => action.rule).join(" ");
+      const standing = (row: IntegrationsView["integrations"][number]) =>
+        (row.groupRules ?? []).includes(effect as never);
+      if (rules(was.actions) === rules(now.actions) && standing(was.row) === standing(now.row))
+        return null;
+      const summary = (actions: readonly { rule: IntegrationRule }[]) => {
+        const set = new Set(actions.map((action) => action.rule));
+        return set.size === 1 ? [...set][0] : "mixed";
+      };
+      return {
+        id,
+        name: now.row.name,
+        effect,
+        count: now.actions.length,
+        was: summary(was.actions),
+        rule: summary(now.actions),
+      };
+    },
+    settlesAs: (v) => ({ target: `${v.id}/group:${v.effect}`, from: v.was, to: v.rule }),
+    // i18n-exempt: a catalog action's Activity line without doneSaid stays English (docs/i18n.md, "Saved facts")
+    done: (v) =>
+      `Changed approval for ${v.name}'s ${v.count} ${v.effect} to ${
+        v.rule === "allow" || v.rule === "ask" || v.rule === "never"
+          ? INTEGRATION_RULE_WORDS[v.rule as IntegrationRule]
+          : "mixed"
+      }`,
   },
   "forge-commit-identity": {
     area: "projects",

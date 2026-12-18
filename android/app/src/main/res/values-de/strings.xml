@@ -2604,6 +2604,8 @@
     <string name="integrationsGoogleTurnOnSteps">Drück „In Google Cloud einschalten“ und dann auf Googles Seite Next und Enable. Infinitary prüft erneut, wenn du zurückkommst.</string>
     <string name="integrationsGoogleWithoutDrive">Drive, Docs und Tabellen nicht hinzugefügt</string>
     <string name="integrationsGoogleWithoutDriveDetail">Deine Google-Anmeldung lässt Drive, Docs und Tabellen aus. Gmail und Kalender funktionieren weiter. Um sie hinzuzufügen, melde dich erneut an und drück auf Googles Seite Select all.</string>
+    <string name="integrationsGroupNone">%1$s hat in dieser Gruppe keine Aktionen, die ein Druck setzt.</string>
+    <string name="integrationsGroupSendsAsk">Senden erreicht andere Menschen, daher setzt ein Gruppendruck das Senden nur auf „Fragt dich“. Erlaube eine einzelne Sendung in ihrer eigenen Zeile.</string>
     <string name="integrationsMcpAdd">%1$s hinzufügen</string>
     <string name="integrationsMcpBlocked">Von deiner Organisation blockiert</string>
     <string name="integrationsMcpBlockedDetail">Die Richtlinie deiner Organisation erlaubt diesen MCP-Server nicht, deshalb startet er nicht. Seine Schlüssel und seine Anmeldung bleiben erhalten. Entferne ihn oder bitte deine Organisation, ihn zu erlauben.</string>
@@ -6415,6 +6417,7 @@
     <string name="settingsIntegrationsConnectionsTitle">Verbindungen</string>
     <string name="settingsIntegrationsCopying">Wird kopiert ...</string>
     <string name="settingsIntegrationsData">Daten</string>
+    <string name="settingsIntegrationsDestructive">Zerstörend</string>
     <plurals name="settingsIntegrationsDirectionYesCount">
         <item quantity="one">%1$s Vorgabe</item>
         <item quantity="other">%1$s Vorgaben</item>
@@ -6424,6 +6427,22 @@
     <string name="settingsIntegrationsDirectionYesProject">Für %1$s</string>
     <string name="settingsIntegrationsDirectionYeses">Durch deine Vorgaben erlaubt</string>
     <string name="settingsIntegrationsDirectionYesesNote">Ein Schreibvorgang eines Crewmitglieds läuft ohne Rückfrage, wenn es eine Vorgabe nennt, deren Worte ihn abdecken.</string>
+    <string name="settingsIntegrationsFind">Aktion finden</string>
+    <string name="settingsIntegrationsFindNone">Keine Aktion passt.</string>
+    <string name="settingsIntegrationsFindPlaceholder">Name oder Wörter</string>
+    <string name="settingsIntegrationsGroupAllDestructive">Jede zerstörende Aktion behält ihre eigene Regel; setze sie in ihrer eigenen Zeile</string>
+    <string name="settingsIntegrationsGroupChanges">Ändern</string>
+    <plurals name="settingsIntegrationsGroupDestructive">
+        <item quantity="one">%1$s zerstörende behält ihre eigene Regel</item>
+        <item quantity="other">%1$s zerstörende behalten ihre eigene Regel</item>
+    </plurals>
+    <string name="settingsIntegrationsGroupMixed">Gemischt: %1$s von %2$s erlaubt</string>
+    <string name="settingsIntegrationsGroupNoneOn">Schalte eine Aktion ein, um die Freigabe dieser Gruppe zu ändern</string>
+    <string name="settingsIntegrationsGroupNote">Setzt jede Aktion dieser Gruppe, außer zerstörenden</string>
+    <string name="settingsIntegrationsGroupNoteSends">Senden erreicht andere Menschen, daher setzt dies alle auf „Fragt dich“; erlaube eine in ihrer eigenen Zeile</string>
+    <string name="settingsIntegrationsGroupReads">Lesen</string>
+    <string name="settingsIntegrationsGroupRuleLabel">%1$s: %2$s</string>
+    <string name="settingsIntegrationsGroupSends">Senden</string>
     <plurals name="settingsIntegrationsHomeLine">
         <item quantity="one">Der Computer des ersten Offiziers. Dein erster Offizier und deine Crew auf jedem Computer erreichen %2$s über diese Anmeldung.</item>
         <item quantity="other">Der Computer des ersten Offiziers. Dein erster Offizier und deine Crew auf jedem Computer erreichen %2$s über diese Anmeldungen.</item>

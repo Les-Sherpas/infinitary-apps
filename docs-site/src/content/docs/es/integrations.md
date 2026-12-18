@@ -23,7 +23,7 @@ source:
   "#a-server-that-needs-an-app-of-your-own":
     "91b5c7e04d4e1cba"
   "#what-each-action-may-do-without-asking-you":
-    "eefda29cdb10f9f2"
+    "9ffb6893a79e365b"
   "#a-crewmate-that-reads-words-anyone-can-write":
     "0e9db82c221cf93e"
   "#what-an-integration-can-tell":
@@ -317,6 +317,12 @@ Solo tú puedes cambiar una regla.
 Bajo una acción, cada lugar para el que elegiste **Permitir siempre aquí** tiene un botón **Quitar**, y las tareas abiertas para las que elegiste **Permitir para esta tarea** aparecen por tarea.
 En GitHub, GitLab y Bitbucket, la fila también enumera cada proyecto en el que las directrices que diste a tu primer oficial pueden dejar pasar un cambio de un tripulante, y cuántas son, con **Mostrar** para leerlas en Conocimiento.
 El interruptor junto a una acción la desactiva, y entonces nadie puede ejecutarla.
+
+Una fila abierta agrupa sus acciones en **Lecturas**, **Cambios** y **Envíos**, cada grupo con cuántas acciones tiene y una regla para todo el grupo: **Te pregunta**, **Siempre permitida** o **Mixto** con cuántas están permitidas.
+Púlsala para fijar a la vez cada acción del grupo; después puedes seguir fijando cualquier acción en su propia línea.
+Una acción que su servidor MCP marca como **Destructiva** mantiene su propia regla, y el grupo **Envíos** solo fija sus acciones en **Te pregunta**, porque un envío llega a otras personas: permite un envío en su propia línea.
+Después de fijar **Lecturas** o **Cambios** en **Siempre permitida**, una acción que el servidor añada más tarde toma esa regla al instante, salvo que el servidor la marque como destructiva; una acción cuya descripción cambie te vuelve a preguntar.
+Un servidor con muchas acciones empieza con sus grupos plegados bajo **Buscar una acción**, que muestra solo las acciones cuyo nombre contiene tus palabras; la regla de un grupo sigue fijando todo el grupo.
 
 Cuando tu primer oficial o un tripulante usa una acción que te pregunta, Infinitary pone su propia tarjeta de aprobación.
 La tarjeta muestra exactamente lo que se ejecutaría, y el motivo que se dio.

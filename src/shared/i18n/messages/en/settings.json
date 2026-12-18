@@ -1200,6 +1200,7 @@
   "settingsIntegrationsConnectionsTitle": "Connections",
   "settingsIntegrationsCopying": "Copying...",
   "settingsIntegrationsData": "Data",
+  "settingsIntegrationsDestructive": "Destructive",
   "settingsIntegrationsDirectionYesCount": {
     "plural": "count",
     "one": "{count} direction",
@@ -1210,6 +1211,23 @@
   "settingsIntegrationsDirectionYesProject": "For {project}",
   "settingsIntegrationsDirectionYeses": "Allowed by your directions",
   "settingsIntegrationsDirectionYesesNote": "A crewmate's write goes without asking when it names one whose words cover it.",
+  "settingsIntegrationsFind": "Find an action",
+  "settingsIntegrationsFindNone": "No action matches.",
+  "settingsIntegrationsFindPlaceholder": "Name or words",
+  "settingsIntegrationsGroupAllDestructive": "Each destructive action keeps its own rule; set it on its own line",
+  "settingsIntegrationsGroupChanges": "Changes",
+  "settingsIntegrationsGroupDestructive": {
+    "plural": "count",
+    "one": "{count} destructive keeps its own rule",
+    "other": "{count} destructive keep their own rule"
+  },
+  "settingsIntegrationsGroupMixed": "Mixed: {allowed} of {count} allowed",
+  "settingsIntegrationsGroupNoneOn": "Turn an action on to change this group's approval",
+  "settingsIntegrationsGroupNote": "Sets every action in this group, except destructive ones",
+  "settingsIntegrationsGroupNoteSends": "Sends reach other people, so this sets them all to Asks you; allow one on its own line",
+  "settingsIntegrationsGroupReads": "Reads",
+  "settingsIntegrationsGroupRuleLabel": "{group}: {rule}",
+  "settingsIntegrationsGroupSends": "Sends",
   "settingsIntegrationsHomeLine": {
     "plural": "count",
     "one": "The first mate’s computer. Your first mate and your crew on every computer reach {hosts} through this sign-in.",

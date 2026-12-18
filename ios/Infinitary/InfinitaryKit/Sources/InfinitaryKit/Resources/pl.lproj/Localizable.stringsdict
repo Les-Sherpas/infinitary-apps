@@ -4423,6 +4423,26 @@
       <string>%1$ld wytycznej</string>
     </dict>
   </dict>
+  <key>settingsIntegrationsGroupDestructive</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld niszczące zachowuje własną regułę</string>
+      <key>few</key>
+      <string>%1$ld niszczące zachowują własne reguły</string>
+      <key>many</key>
+      <string>%1$ld niszczących zachowuje własne reguły</string>
+      <key>other</key>
+      <string>%1$ld niszczącego zachowuje własne reguły</string>
+    </dict>
+  </dict>
   <key>settingsIntegrationsHomeLine</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

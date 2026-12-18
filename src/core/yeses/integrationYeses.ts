@@ -1,3 +1,4 @@
+import type { IntegrationEffect } from "@shared/integrations";
 import {
   type IntegrationPlacesView,
   placeViewSchema,
@@ -12,6 +13,7 @@ import type {
 } from "@shared/writeAsk";
 import type { IntegrationAskStore } from "../integrations/askStore";
 import type { IntegrationActionSpec } from "../integrations/binding";
+import { afterActionPress, afterGroupPress, groupFollows } from "../integrations/groupRules";
 import { WHOLE_ACTION } from "../integrations/scopes";
 import type { IntegrationSettingsStore } from "../integrations/store";
 
@@ -24,9 +26,19 @@ import type { IntegrationSettingsStore } from "../integrations/store";
  * of either ends it.
  */
 
-/** Bind a yes to what the tool says it does, including MCP's read-only mark. */
+/**
+ * Bind a yes to what the tool says it does, including MCP's read-only and
+ * destructive marks. An unmarked action keeps the shape a yes saved before
+ * the destructive mark holds.
+ */
 export function actionSignature(spec: IntegrationActionSpec): string {
-  return JSON.stringify([spec.description, spec.effect]);
+  return signatureOf(spec.description, spec);
+}
+
+function signatureOf(description: string, spec: IntegrationActionSpec): string {
+  return JSON.stringify(
+    spec.destructive ? [description, spec.effect, "destructive"] : [description, spec.effect],
+  );
 }
 
 /**
@@ -37,7 +49,7 @@ export function actionSignature(spec: IntegrationActionSpec): string {
 export function signatureHolds(spec: IntegrationActionSpec, signature: string): boolean {
   return (
     signature === actionSignature(spec) ||
-    (spec.earlier !== undefined && signature === JSON.stringify([spec.earlier, spec.effect]))
+    (spec.earlier !== undefined && signature === signatureOf(spec.earlier, spec))
   );
 }
 
@@ -118,6 +130,60 @@ export class IntegrationYeses {
     reads: Pick<IntegrationSettingsStore, "approvals"> = this.store,
   ): boolean {
     return reads.approvals()[ref]?.[spec.name] === actionSignature(spec);
+  }
+
+  /** Whether the action's own Settings rule or its group's standing rule allows it. */
+  settingsAllow(
+    ref: string,
+    spec: IntegrationActionSpec,
+    reads: Pick<IntegrationSettingsStore, "approvals" | "groupRules"> = this.store,
+  ): boolean {
+    return this.ruleAllows(ref, spec, reads) || this.groupAllows(ref, spec, reads);
+  }
+
+  /**
+   * The connection's standing group rule lets this action go: a tool the
+   * place added after the captain set its group to Always allowed, which no
+   * press on its own rule has set since (`groupFollows`).
+   */
+  groupAllows(
+    ref: string,
+    spec: IntegrationActionSpec,
+    reads: Pick<IntegrationSettingsStore, "groupRules"> = this.store,
+  ): boolean {
+    return groupFollows(reads.groupRules()[ref], spec);
+  }
+
+  /** A press on one action's own rule or switch: from now on its own rule decides. */
+  setApart(ref: string, name: string): void {
+    const all = this.store.groupRules();
+    const next = afterActionPress(all[ref], name);
+    if (next === all[ref] || !next) return;
+    all[ref] = next;
+    this.store.writeGroupRules(all);
+  }
+
+  /** Keep the standing rule a group press leaves (`afterGroupPress`). */
+  pressGroup(
+    ref: string,
+    actions: readonly IntegrationActionSpec[],
+    effect: IntegrationEffect,
+    allowed: boolean,
+  ): void {
+    const all = this.store.groupRules();
+    const next = afterGroupPress(all[ref], actions, effect, allowed, this.now());
+    if (next) all[ref] = next;
+    else if (all[ref]) delete all[ref];
+    else return;
+    this.store.writeGroupRules(all);
+  }
+
+  /** Forget a connection's group rules, as signing in again does to Always allow. */
+  forgetGroups(ref: string): void {
+    const all = this.store.groupRules();
+    if (!all[ref]) return;
+    delete all[ref];
+    this.store.writeGroupRules(all);
   }
 
   /**

@@ -1174,6 +1174,7 @@
   "settingsIntegrationsConnectionsTitle": "连接",
   "settingsIntegrationsCopying": "正在复制...",
   "settingsIntegrationsData": "数据",
+  "settingsIntegrationsDestructive": "破坏性",
   "settingsIntegrationsDirectionYesCount": {
     "plural": "count",
     "other": "{count} 条指引"
@@ -1183,6 +1184,22 @@
   "settingsIntegrationsDirectionYesProject": "{project}",
   "settingsIntegrationsDirectionYeses": "由你的指引允许",
   "settingsIntegrationsDirectionYesesNote": "船员的写入若指明一条措辞涵盖它的指引，便无需询问即可进行。",
+  "settingsIntegrationsFind": "查找操作",
+  "settingsIntegrationsFindNone": "没有匹配的操作。",
+  "settingsIntegrationsFindPlaceholder": "名称或词语",
+  "settingsIntegrationsGroupAllDestructive": "每个破坏性操作保留各自的规则；请在它自己的行中设置",
+  "settingsIntegrationsGroupChanges": "更改",
+  "settingsIntegrationsGroupDestructive": {
+    "plural": "count",
+    "other": "{count} 个破坏性操作保留各自的规则"
+  },
+  "settingsIntegrationsGroupMixed": "混合：{count} 个中允许 {allowed} 个",
+  "settingsIntegrationsGroupNoneOn": "打开一个操作后才能更改此组的批准方式",
+  "settingsIntegrationsGroupNote": "设置此组中的每个操作，破坏性操作除外",
+  "settingsIntegrationsGroupNoteSends": "发送会送达他人，因此这里会把它们全部设为“询问你”；要允许某个发送，请在它自己的行中设置",
+  "settingsIntegrationsGroupReads": "读取",
+  "settingsIntegrationsGroupRuleLabel": "{group}：{rule}",
+  "settingsIntegrationsGroupSends": "发送",
   "settingsIntegrationsHomeLine": {
     "plural": "count",
     "other": "大副所在的电脑。每台电脑上的大副和船员都通过这里的登录访问 {hosts}。"
