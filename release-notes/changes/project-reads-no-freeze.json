@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "project-reads-no-freeze",
+      "kind": "fix",
+      "area": "other",
+      "title": "Fewer short pauses while your crew works on projects",
+      "body": "The app could stop answering clicks and keys for a fraction of a second, many times an hour, while it checked the standing directions for a project or started git. Each time it read every detail of your projects when it needed only their names, folders and where they live. It now reads just those, so these steps take a small fraction of the time.",
+      "noPicture": "No screen changes: the app answers clicks and keys sooner while directions are read and git starts.",
+      "noDocsSite": "No docs site page describes how the app reads a project's details for directions or git; what they do is unchanged.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
