@@ -40,8 +40,13 @@ extension PhoneJourney {
         tapOnPhone(create)
         let activity = app.otherElements["ActivityListView"]
         XCTAssertTrue(activity.waitForPresence(timeout: 30), "Create link brought up no share sheet\n\(app.debugDescription)")
-        // The iPad's popover has no close of its own and goes at a tap outside it, on the left of the page it never reaches.
-        tapOnPhone(app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.05, dy: 0.5)))
+        // The share sheet has no close of its own and goes at a tap outside it: on the iPhone it rises from the bottom over
+        // the window's lower half, on the iPad it is a popover beside the button, so the tap lands on the window's left
+        // edge above the sheet's top, or mid-height when the sheet starts near the top.
+        let window = app.windows.firstMatch.frame
+        let sheetTop = activity.frame.minY - window.minY
+        let outsideY = sheetTop > window.height * 0.2 ? sheetTop / 2 / window.height : 0.5
+        tapOnPhone(app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.05, dy: outsideY)))
         XCTAssertTrue(activity.waitForAbsence(timeout: 10), app.debugDescription)
         XCTAssertTrue(app.staticTexts["share-link-url"].waitForPresence(timeout: 10), app.debugDescription)
         let opened = try await home("share-card-links", method: "GET")
