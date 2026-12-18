@@ -176,7 +176,7 @@ GitHub sorts each new outside issue and pull request with no model, and a mainta
   An item starts waiting at the later of the label's newest addition and its author's newest comment, reopening or push.
   After 14 days it gets one reminder; 14 days after that reminder it closes, issues as not planned, with a note inviting a new one that links it.
 - **The pull request limit.**
-  The project's interaction limits allow each account without write access at most 3 open pull requests, drafts not counted; GitHub offers this setting in Settings, Moderation options, Interaction limits, and no API to read it.
+  The project's interaction limits allow each account without write access at most 3 open pull requests, drafts not counted; GitHub offers this setting in Settings, Moderation options, Interaction limits, and only the repository's admins can read it through the API (`GET /repos/{owner}/{repo}/interaction-limits/pulls/creation-cap`).
 
 The labels are `needs triage`, `waiting on author`, `accepted`, `released`, `pr-welcome`, `idea` and `question`, beside GitHub's defaults and the project's own.
 Like the agreement check, the triage mark and the timer check out only their own scripts from the default branch, never a pull request's code, read words only as data, use no secret beyond their token, hold only issue and pull request writes and run on GitHub's hosted Ubuntu; neither uses `pull_request_target` (`tests/outside-intake.test.ts`).

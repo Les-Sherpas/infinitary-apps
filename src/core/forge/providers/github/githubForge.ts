@@ -45,6 +45,7 @@ import { readCommitFiles, readOwnComments, readPullComments } from "./comments";
 import { GitHubContributions } from "./contributions";
 import { GitHubDownloads } from "./downloads";
 import { failureOf } from "./failures";
+import { EXPLAINED_OPEN_REFUSALS, readOpenRefusalFacts } from "./openRefusal";
 import { checksReadRecord } from "./recordChecks";
 import { GitHubReleaseUploads, githubUploadOrigin } from "./releaseUploads";
 import { REVIEW_QUERY, reviewOfAnswer } from "./reviews";
@@ -417,8 +418,21 @@ export class GitHubForge implements Forge {
         ...(input.draft ? { draft: true } : {}),
       }),
     );
-    if (answer.status !== 201)
-      throw changeWriteError(answer.status, "opening the pull request", answer.body);
+    if (answer.status !== 201) {
+      const refused = changeWriteError(answer.status, "opening the pull request", answer.body);
+      if (!EXPLAINED_OPEN_REFUSALS.includes(answer.status)) throw refused;
+      const facts = await readOpenRefusalFacts({
+        branchRef: () =>
+          this.apiCall(
+            "GET",
+            `${this.sourcePath()}/git/ref/heads/${encodeURIComponent(input.branch)}`,
+          ),
+        read: (path) => this.request("GET", path),
+        viewerLogin: () => this.viewerLogin(),
+        repoPath: this.repoPath(),
+      }).catch(() => undefined);
+      throw new ForgeWriteError(refused.outcome, refused.failure, refused.message, facts);
+    }
     return changeOf(JSON.parse(answer.body) as PullJson, input.branch);
   }
 
