@@ -83,10 +83,9 @@ describe("answer ownership evaluation", () => {
     }
   });
 
-  // INF-14952 part C: a live run's first case answered a move that did not finish in the thread
-  // of the captain's answered move card, as its wake says; the scorer read the thread under the
-  // card's stable id, not the stored "card-fm-" one, scored the real line a refusal and cut the
-  // sheet.
+  // INF-14952 part C: the unfinished-move wake has the first mate answer in its move card's
+  // thread by the card's stable id, while the store keeps a first mate's card under its "card-fm-"
+  // id, so a reply there scores as the line it wrote.
   it("scores a reply-only emit_card on a first mate card by its stable id", async () => {
     const test = movesCases.find(({ id }) => id === "fm-unfinished-not-asked-again")!;
     const host = await approvalHost(
