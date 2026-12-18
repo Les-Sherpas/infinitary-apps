@@ -127,6 +127,11 @@ describe("a move's end wakes its crewmate once with the places its runs kept (IN
         expect(h.tasks.get(h.taskId)?.shape?.computer_move?.problem).toContain("could not reopen"),
       REAL_GIT_WAIT,
     );
+    // The tick reopens it only once the move's own operation let go of it.
+    await vi.waitFor(
+      () => expect(h.supervisor.sessions.conversationBusy(h.taskId)).toBe(false),
+      REAL_GIT_WAIT,
+    );
     // Its place is not sent before its crewmate can claim it there.
     expect(wakes(h, h.taskId)).toHaveLength(0);
     expect(h.tasks.get(h.taskId)?.shape?.line_places?.[0]).not.toHaveProperty("due");
