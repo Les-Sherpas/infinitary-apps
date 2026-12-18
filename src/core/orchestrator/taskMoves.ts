@@ -1586,21 +1586,20 @@ export class TaskMoves {
    * both out.
    */
   private goOnAfterMove(taskId: string): void {
-    // Its one word that the move ended rides this turn, its runs' places sent ahead.
+    // Its one word that the move ended rides this turn, its runs' places sent ahead, once
+    // its conversation is open: a waiting reopen tells it then, so a place's keep starts claimable.
     const move = this.options.tasks.get(taskId)?.shape?.computer_move;
-    if (move) this.movedPlaces.moveEnded(taskId, { outcome: "moved", at: move.at });
     const runtime = this.host.runtime(taskId);
+    if (move && runtime) this.movedPlaces.moveEnded(taskId, { outcome: "moved", at: move.at });
     if (runtime && this.goesOn(taskId)) this.host.carryOn(runtime);
     else this.host.deliverLane(taskId);
   }
 
-  /** Whether the task's crewmate takes a turn on its own once its move ends (`goOnAfterMove`). */
+  /** Whether its crewmate goes on once its move ends; a conversation let go goes on too, as `deliverLane` reopens it. */
   private goesOn(taskId: string): boolean {
-    const runtime = this.host.runtime(taskId);
     return (
-      runtime !== undefined &&
       this.options.tasks.get(taskId)?.backlogSince == null &&
-      runtime.turn.stage !== "stopped" &&
+      this.host.runtime(taskId)?.turn.stage !== "stopped" &&
       !this.host.laneHeld(taskId) &&
       this.options.inbox.stuck(taskId) === undefined
     );
@@ -1725,9 +1724,10 @@ export class TaskMoves {
         at: move.at,
       },
     });
+    // Told before the undo: a quit during it leaves phase undoing, whose boot path tells nothing.
+    this.movedPlaces.moveEnded(taskId, { outcome: "stayed", at: move.at, to: move.to, reason });
     this.host.broadcastCrewCounts();
     await this.undoMovedDestination(taskId);
-    this.movedPlaces.moveEnded(taskId, { outcome: "stayed", at: move.at, to: move.to, reason });
     this.host.deliverLane(taskId);
   }
 

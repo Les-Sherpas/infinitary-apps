@@ -1720,7 +1720,7 @@ The app asks a move itself only when the hours a standing direction gives a comp
 - **A move that does not finish.**
   A failure before the commit, or a quit while the work crossed, ends the move: the task stays where it was with its work and conversation, and its timeline and the feed say why ("its move to Mac mini did not finish: …").
   What the move made on the destination is removed (phase `undoing`), tried again while that computer is out of reach, and the lane's held work goes on where the task runs.
-  Once that is removed, and also when a cancel counts, the crewmate is woken once, saying the move did not finish or was called off and that the task stays where it was, with each heavy run that kept its place in line, whose places go back to that computer's line (`MovedPlaces`).
+  As the move ends, before that removal, and also when a cancel counts, the crewmate is woken once, saying the move did not finish or was called off and that the task stays where it was, with each heavy run that kept its place in line, whose places go back to that computer's line (`MovedPlaces`).
   A task branch there with no folder beside it stays, since it may hold work that never moved, such as a branch the move refused to replace; the leftover rule saves its unmerged work here before it goes (above, "Leftovers").
   The first mate hears it once as a typed fact (`computer-move-unfinished`, with the task, both computers, the reason, who asked and the card it was asked on), and answers in that card's thread, or tells the captain where they asked when no card names it.
 
