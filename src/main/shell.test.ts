@@ -76,6 +76,8 @@ describe("the app as a view of another Mac", () => {
     // Each device hears that this Mac goes to sleep (docs/devices.md, "Taking over").
     expect(air.own.goodbye).toHaveBeenCalledTimes(1);
     expect(air.own.ssh.resume).toHaveBeenCalledTimes(1);
+    // A shared card's owner connection opens again on wake (INF-14427's plan: input shows after the computer slept).
+    expect(air.own.cardLinkInput.resumed).toHaveBeenCalledTimes(1);
 
     // A size key asks its own core as the captain, as the Size picker does,
     // so the catalog leaves the step's trail.

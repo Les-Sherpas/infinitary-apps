@@ -254,6 +254,8 @@ export type OwnCore = {
   unfollow: Mock;
   /** The goodbye each device hears before this Mac sleeps. */
   goodbye: Mock<() => Promise<void>>;
+  /** What came in from shared cards' links: each owner connection opens again on wake. */
+  cardLinkInput: { resumed: Mock };
   /** This Mac's own built-in Tailscale: what another computer's Settings -> Devices switched. */
   tailscale: { setEnabled: Mock<(enabled: boolean) => Promise<TailscaleStatus>>; logout: Mock };
 };
@@ -284,6 +286,7 @@ export function ownCore(): OwnCore {
   const unfollow = vi.fn();
   const follow = vi.fn(() => unfollow);
   const goodbye = vi.fn(async () => {});
+  const cardLinkInput = { resumed: vi.fn() };
   // A first mate just started, with nothing done yet (`FirstRunView.untouched`), as at a first launch.
   const dispatch = vi.fn((async (channel) =>
     channel === "inf:app:first-run"
@@ -312,6 +315,7 @@ export function ownCore(): OwnCore {
       resetFarewells: { start: () => () => {}, resume: () => {} },
       settings: { getDictation: () => ({ enabled: true }) },
       quota: { onWindowFocus: vi.fn(), onResumed: vi.fn() },
+      cardLinkInput,
       personal: { framePanelDir: () => "/own/panels", windowFocused: vi.fn() },
       // What this program's window reads of its computer, for the phone (src/main/attendance.ts).
       someoneHere: new SomeoneHere(),
@@ -334,6 +338,7 @@ export function ownCore(): OwnCore {
     follow,
     unfollow,
     goodbye,
+    cardLinkInput,
     tailscale,
   };
 }
