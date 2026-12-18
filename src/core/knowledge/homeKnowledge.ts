@@ -33,8 +33,8 @@ export function startHomeKnowledge({
   const knowledge = new KnowledgeService({
     dir: paths.knowledgeDir,
     projects: {
-      get: (id) => repos.get(id),
-      list: () => repos.list(),
+      get: (id) => repos.nameAndPath(id),
+      list: () => repos.namesAndPaths(),
       together: (id) => {
         const project = tasks.projects.forRepo(id);
         return project ? tasks.projects.repositoriesOf(project.id).map((repo) => repo.id) : [id];
