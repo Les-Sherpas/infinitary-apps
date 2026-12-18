@@ -404,6 +404,21 @@ describe("local direct unit reach", () => {
     ).toEqual(readers);
   });
 
+  // The checkout split keeps real-Git refresh coverage even behind the workspace service hub.
+  it("selects managed checkout refresh readers without selecting unrelated workspace tests", () => {
+    const readers = [
+      "src/core/orchestrator/inPlaceWork.folders.test.ts",
+      "src/core/workspace/managedCheckoutRefresh.test.ts",
+    ];
+    expect(
+      directUnitReach(
+        ["src/core/workspace/managedCheckout.ts"],
+        [...readers, "src/core/workspace/worktreePool.test.ts"],
+        root,
+      ),
+    ).toEqual(readers);
+  });
+
   // The card actions split keeps the automatic decisions that the crew harness drives in reach.
   it("selects the automatic decision tests for changes to their owner", () => {
     const readers = ["src/core/orchestrator/cardActions.automatic.test.ts"];
