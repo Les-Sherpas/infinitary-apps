@@ -23,11 +23,21 @@ import { RUN_ROOT_ENV, readScratchFolders, SCRATCH_FOLDERS_FILE } from "./runScr
 /** The one shared-temp entry every run root lives under. */
 const RUNS_DIR_NAME = "infinitary-runs";
 
+/** Where Playwright keeps the JavaScript it compiles from this checkout's TypeScript. */
+const PLAYWRIGHT_TRANSFORM_CACHE = join(
+  import.meta.dirname,
+  "..",
+  "..",
+  "node_modules",
+  ".cache",
+  "playwright-transform",
+);
+
 /**
  * Caches third-party tools keep in TMPDIR under one fixed name, reused run
  * after run rather than accumulating: Node's module compile cache (pnpm
  * turns it on). They go with the root, unreported. Playwright's transform
- * cache is pointed back at its usual shared home instead (openRunTempRoot).
+ * cache stays in the checkout instead (openRunTempRoot).
  */
 const TOOL_CACHES = [/^node-compile-cache$/];
 
@@ -112,12 +122,11 @@ export async function openRunTempRoot(kind: string): Promise<RunTempRoot> {
   mkdirSync(runsDir, { recursive: true });
   const abandoned = await sweepAbandonedRoots(runsDir);
   const root = mkdtempSync(join(runsDir, `${kind}-${process.pid}-`));
-  // Playwright keys its transform cache off TMPDIR in each process that
-  // loads it; keep it where the runner already put it, so it is reused.
-  process.env.PWTEST_CACHE_DIR ??= join(
-    tmpdir(),
-    `playwright-transform-cache-${process.geteuid?.()}`,
-  );
+  // Each Playwright process picks its transform cache as it loads. Every one
+  // this run starts gets the checkout's own, the folder our Playwright patch
+  // defaults to, so none keeps a cache in this root, even under an install
+  // that left the patch out (scripts/apply-skipped-patches.ts).
+  process.env.PWTEST_CACHE_DIR ??= PLAYWRIGHT_TRANSFORM_CACHE;
   const previousRunRoot = process.env[RUN_ROOT_ENV];
   process.env[RUN_ROOT_ENV] = root;
   process.env.TMPDIR = root;

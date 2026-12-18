@@ -328,6 +328,7 @@ A file whose slowest test fits the 5 s default under the rule carries none.
 | `tests/virtual-mac-phone.test.ts` | Node tool-cache installation, guest-service settings, clean shutdown, runtime import and phone scripts against stand-ins, real git, bash and tar on a scratch working copy | 5 s default |
 | `tests/phone-release-process.test.ts` | the dispatched release command, temporary key fixtures and stand-in Xcode/upload commands; no signing or network | 5 s default |
 | `tests/run-evidence-playwright.test.ts` | two overlapping Playwright runs of a fixture config through the e2e global setup, its microphone check off; the build guard (node, `ps`) under one held run | 15 s |
+| `tests/playwright-transform-cache.test.ts` | one Playwright run of a fixture config per case, with Node's module hooks and with Playwright's loader thread, each compiling its files anew | 10 s (Mac fastest per case 0.7 s) |
 | `src/core/orchestrator/captainOverrides.checks.test.ts` | real git in the kept merge fixture's project folder, at the run's own priority | 5 s default (Mac slowest case 0.6 s) |
 | `src/core/orchestrator/crewBrief.context.test.ts` | real git in scratch projects for the brief's directions and knowledge, at the run's own priority | 5 s default (Mac slowest case 0.6 s) |
 | `src/core/orchestrator/crewPrograms.test.ts` | real git and each program's own child process, at the run's own priority | 15 s on the two tests that combine parts' work (Linux check fastest 2.3 and 2.6 s); 5 s default elsewhere (Mac slowest case 0.8 s) |
@@ -495,7 +496,7 @@ A file whose slowest test fits the 5 s default under the rule carries none.
 | `tests/electron-builder-tools.test.ts` | bash, tar, electron-builder's own tool downloader against a loopback stand-in | 5 s default |
 | `tests/pnpm-action.test.ts` | bash, tar, and twice the project's own pnpm against a loopback stand-in for npm's registry | 5 s default, 20 s on the case that runs pnpm (Mac fastest 3.3 s) |
 | `tests/check-installed-packages.test.ts` | tar, and twice the project's own pnpm against a loopback stand-in for npm's registry, with the check as the project's `postinstall` | 20 s (Mac fastest 3.0 s) |
-| `tests/apply-skipped-patches.test.ts` | tar, git, and three times the project's own pnpm against a loopback stand-in for npm's registry, with the step as the project's `postinstall` | 5 s default, 20 s on the case that installs (Mac fastest 1.1 s) |
+| `tests/apply-skipped-patches.test.ts` | tar, git, and three times the project's own pnpm against a loopback stand-in for npm's registry, with the step as the project's `postinstall`, in each of two cases | 5 s default, 20 s on each case that installs (Mac fastest 1.1 s) |
 | `tests/checkout-patience.test.ts` | bash and curl against a loopback stand-in for GitHub's git address | 5 s default |
 | `tests/docs-site-publish-workflow.test.ts` | bash and real git, with a scratch bare repository as origin | 5 s default |
 | `tests/release-checkouts.test.ts` | bash and real git, with a scratch bare repository as origin | 5 s default |
