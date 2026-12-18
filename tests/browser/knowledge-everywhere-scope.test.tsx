@@ -100,7 +100,13 @@ function mount(lang: string, node: (props: PanelProps) => React.ReactNode): HTML
   const props = {
     id: "knowledge",
     reads: reads(),
-    rail: { collapsed: false, show: () => {}, summarize: () => {} },
+    rail: {
+      collapsed: false,
+      kept: null,
+      keep: async () => {},
+      show: () => {},
+      summarize: () => {},
+    },
     asks: { subscribe: () => () => {}, onFocus: () => () => {} },
     cards: { emit: async () => "" },
     card: { kept: { tab: "directions" }, keep: async () => {} },
