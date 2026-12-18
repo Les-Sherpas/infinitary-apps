@@ -19,7 +19,7 @@ source:
   "#the-reply-field-and-the-thread":
     "8861058583725f9d"
   "#pointing-at-part-of-a-card":
-    "59a116f170d01d5d"
+    "17ae29046cff3be6"
   "#pointing-at-a-picture":
     "fcd6ef23f15f740f"
   "#putting-a-card-aside":
@@ -29,7 +29,7 @@ source:
   "#when-a-card-no-longer-fits":
     "7933ab3dbe226270"
   "#finding-words-in-a-card":
-    "b8d71a7e044ef381"
+    "e60b2c150ee7b36d"
   "#links-in-a-card":
     "385e226415cbfc72"
   "#merge-cards":
@@ -166,7 +166,7 @@ Deine Worte bleiben als Antwort der Karte erhalten, sodass dieselbe Frage nicht 
 
 Um zu sagen, um welchen Teil einer Karte es dir geht, zeig darauf.
 
-1. Drück **Zeigen auf**, den Zeiger oben rechts auf der Karte, vor der Lupe, oder ⇧⌘A (Ctrl+Shift+A unter Linux und Windows).
+1. Drück **Zeigen auf**, den Zeiger oben rechts auf der Karte, vor dem Menü **⋯** der Karte, oder ⇧⌘A (Ctrl+Shift+A unter Linux und Windows).
 2. Klick auf einen Teil der Karte, oder geh mit den Pfeiltasten dorthin und drück Enter.
 3. Schreib einen Kommentar, oder lass ihn leer, und drück **Vormerken**.
 
@@ -236,7 +236,7 @@ Für jeden Grund, aus dem eine Karte weg soll, gibt es einen Weg:
 
 ## Worte in einer Karte suchen {#finding-words-in-a-card}
 
-Drück ⌘F (Ctrl+F unter Linux und Windows) oder die Lupe oben in der Karte, um in der Karte auf dem Bildschirm nach Worten zu suchen.
+Drück ⌘F (Ctrl+F unter Linux und Windows) oder wähl **In dieser Karte suchen** im Menü **⋯** oben in der Karte, um in der Karte auf dem Bildschirm nach Worten zu suchen.
 Schreib in das Feld, das sich öffnet, und die Treffer leuchten auf, während du tippst.
 Groß- und Kleinschreibung und Akzente spielen keine Rolle.
 Ein Zähler wie „2 von 7“ sagt, bei welchem Treffer du bist.

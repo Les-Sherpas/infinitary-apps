@@ -19,7 +19,7 @@ source:
   "#the-reply-field-and-the-thread":
     "8861058583725f9d"
   "#pointing-at-part-of-a-card":
-    "59a116f170d01d5d"
+    "17ae29046cff3be6"
   "#pointing-at-a-picture":
     "fcd6ef23f15f740f"
   "#putting-a-card-aside":
@@ -29,7 +29,7 @@ source:
   "#when-a-card-no-longer-fits":
     "7933ab3dbe226270"
   "#finding-words-in-a-card":
-    "b8d71a7e044ef381"
+    "e60b2c150ee7b36d"
   "#links-in-a-card":
     "385e226415cbfc72"
   "#merge-cards":
@@ -166,7 +166,7 @@ Suas palavras ficam como a resposta do cartão, então a mesma pergunta não é 
 
 Para dizer de qual parte de um cartão as suas palavras falam, aponte para ela.
 
-1. Pressione **Apontar para**, o ponteiro no canto superior direito do cartão, antes da lupa, ou ⇧⌘A (Ctrl+Shift+A no Linux e no Windows).
+1. Pressione **Apontar para**, o ponteiro no canto superior direito do cartão, antes do menu **⋯** do cartão, ou ⇧⌘A (Ctrl+Shift+A no Linux e no Windows).
 2. Clique em uma parte do cartão, ou vá até ela com as setas do teclado e pressione Enter.
 3. Digite um comentário, ou deixe-o vazio, e pressione **Pôr na fila**.
 
@@ -236,7 +236,7 @@ Cada motivo pelo qual você quer encerrar ou tirar um cartão da frente tem um c
 
 ## Buscar palavras em um cartão {#finding-words-in-a-card}
 
-Pressione ⌘F (Ctrl+F no Linux e no Windows), ou a lupa no alto do cartão, para buscar palavras no cartão que está na tela.
+Pressione ⌘F (Ctrl+F no Linux e no Windows), ou escolha **Buscar neste cartão** no menu **⋯** no alto do cartão, para buscar palavras no cartão que está na tela.
 Digite no campo que se abre, e os resultados se acendem enquanto você digita.
 Maiúsculas e acentos não fazem diferença.
 Um contador como “2 de 7” diz em qual resultado você está.

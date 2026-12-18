@@ -107,7 +107,7 @@ Every reader takes the installed map ("The installed map"), never the catalog's 
 | `cards.done`, Press the note's Done or Got it | window, run by the shell page | none: chosen by name |
 | `cards.decline`, End the card with none of its choices | window, run by the shell page | none: chosen by name (decline, no, not now, none, reject, dismiss, close, settled and no longer needed find it too) |
 | `cards.maximize`, Maximize or restore card | window, run by the shell page | none: chosen by name (full, screen, enlarge, expand and bigger find it too) |
-| `cards.share`, Share card as a link | window, run by the shell page | none: chosen by name (link, web, publish, url and send find it too); opens the shown card's Share panel, refused on a card that offers no Share, and opening the card's menu, whose disabled row says why, when the share service takes no links or answers that the card offers no Share (`docs/card-links.md`) |
+| `cards.share`, Share card as a link | window, run by the shell page | ⇧⌘S (Ctrl+Shift+S on Linux and Windows; link, web, publish, url and send find it too); opens the shown card's Share panel, refused on a card that offers no Share, and opening the card's menu, whose disabled row says why, when the share service takes no links or answers that the card offers no Share (`docs/card-links.md`) |
 | `cards.find`, Find in this card | window, run by the shell page | ⌘F (Ctrl+F on Linux and Windows; search, look for, words, text, match and highlight find it too); "Finding in the shown card" |
 | `cards.find-next`, Find next match; `cards.find-previous`, Find previous match | window, run by the shell page | ⌘G and ⇧⌘G (Ctrl+G and Ctrl+Shift+G on Linux and Windows), while the find field is open |
 | `cards.next-revision`, Go to the next revised area | window, run by the shell page | none: chosen by name; selected revision, otherwise newest released list |
@@ -355,7 +355,7 @@ The main process's own commands, the size keys, are never refused by the page.
 - `cards.done`, Press the note's Done or Got it, presses the shown note's footer button, or the host’s Done in an answer's record, and refuses when the card has neither.
 - `cards.decline`, End the card with none of its choices, presses the shown decision's way to say no: its author's own marked choice or the app's Decline (INF-3108, `docs/card-authoring.md`); it refuses when the card has neither.
 - `cards.maximize`, Maximize or restore card, is the card's size control (the design skill's `components/cards/ResponseCard.prompt.md`, "Maximize"), with focus on that control after it.
-- `cards.share`, Share card as a link, is the card menu's Share… (`docs/card-links.md`, "The Share panel"); the panel takes focus, Tab walks its controls, Escape closes it, and its words-to-hide field hides what is typed on Return.
+- `cards.share`, Share card as a link, is the card menu's Share…, which shows its key (`docs/card-links.md`, "The Share panel"); the panel takes focus, Tab walks its controls, Escape closes it, and its words-to-hide field hides what is typed on Return.
   The card layer lends these to the commands (`cardStage.ts`) and says which entry it shows; a command acts only while the store still shows that entry.
   They work on the home screen only, and an arrow refuses at the stack's end.
 - `cards.show-info`, `cards.show-timeline`, `cards.show-cards`, `cards.show-files`, `cards.show-activity`, `cards.show-crewmate`, `cards.show-browser`, `cards.next-tab` and `cards.previous-tab` switch the shown task card's tab (`docs/task-card-tabs.md`).
@@ -709,7 +709,7 @@ A question's radio and checkbox options are not typing ("Keys used when not typi
 The words a card shows are found from the keyboard, as a browser finds words in its page (the captain: "cmd + f search functionality within cards").
 One finding runs at a time, in whichever entry the stage shows: a card, a past card, the conversation, or a task's record or Crewmate tab.
 
-- ⌘F, or the magnifying glass before Maximize in the head (with the card menu between them where a card has one), opens a find field in the head in place of the meta line, the task's key and the model chip, so nothing under the head moves (`CardFindField.tsx`).
+- ⌘F, or Find in this card, the first row of the head's ⋯ menu between Point at and Maximize, opens a find field in the head in place of the meta line, the task's key and the model chip, so nothing under the head moves (`CardFindField.tsx`).
   Focus goes into the field with its words selected; ⌘F while it is open selects them again.
 - Matching starts as the person types and ignores case, accents and curly quotes, reads a Greek final sigma (ς) as σ, since a capital Σ alone lowercases to σ, and reads a run of spaces, in the words and in what was typed, as the one space a page draws (`findMatches` in `src/shared/cardFind.ts`); the field counts "2 of 7" in reading order, title, body, facts strip and thread, or says there are no matches.
 - What is read is the words shown: prose, code, tables, a figure's labels, a folded section's summary and its words while it is closed; never a script, a style, a field's value, a picture's description or words hidden on their own (`visibility`, `display: none`, `hidden`), which no opening shows.
@@ -719,7 +719,7 @@ One finding runs at a time, in whichever entry the stage shows: a card, a past c
 - A new revision, a task record's update, a new message in the thread, another tab and another card shown find again; a page that redraws itself on its own is not read again until one of these.
   The current match keeps its place where it still is, and one still on its way into sight gets there; on another card or tab the last one's matches go at once and its words are looked for anew from the first match.
   Only opening the field, new words and a step bring the current match into sight: once its card's page is tall enough to hold it, or has had the second the window waits on a page's answer to grow, it has arrived, so a tick or a pick that changes the card, such as its footer's count of answers, leaves the body where the person put it (`holds` in `cardFind.ts`).
-- One Esc, or Close, closes the field back into the magnifying glass, clears every highlight and gives focus back to what had it before ⌘F, or to the magnifying glass when it was pressed; Esc does nothing else.
+- One Esc, or Close, closes the field, clears every highlight and gives focus back to what had it before ⌘F, or to the card menu when Find was picked from it; Esc does nothing else.
   An Esc nothing else used, from the field's buttons, Maximize, the card, the card's body or a task record's page, closes the field before it would restore or put away the card or leave the body (`App.tsx`, `PrototypeBody.tsx`, `RecordCard.tsx`).
   While new words are being read the count is blank and Next and Previous wait, so no step lands on a match of the words before.
 - Every match is drawn with the CSS Custom Highlight API in `--accent-dim` and the current one in `--accent`, never written into the page, so it never mixes with Point at's marks.
@@ -959,6 +959,7 @@ A text button shows the key inside itself after its words, the label moved left 
 The empty reply field shows Go to the card's reply at its far end until it has focus or words.
 A panel's own page shows its commands' keys from `PanelProps.keys` the same ways: the task board's empty Find shows Find on task board's key at its far end until it has focus or words, its Backlog, Done · 7d and Dropped show Show the backlog's, Show done tasks' and Show dropped tasks' inside them after their counts, and a tile's ⋯ names Move the selected task's in its label (`RowMenu`'s `keys`).
 Each names the key in `aria-keyshortcuts` and hides the drawn key from the accessible name.
+A menu's row shows its command's key at its far end the same way (`RowMenu`'s `keys`): the card menu's Find in this card (`cards.find`) and Share… (`cards.share`).
 A key the app holds fixed shows the same way (`fixedKeys`): Esc on Close the viewer, Back from Settings, Restore card (when Maximize or restore card has no key of its own), Abandon a recording, a model's Close in Settings → Intelligence, Close search and Close the project row; ← and → on Previous picture and Next picture; Enter on the message box's Submit; and Ctrl+W on Close window where the app draws its own window buttons.
 Settings → Appearance's Size row writes the keys Make everything larger and Make everything smaller have now (`sizeKeysWords`).
 The app menu shows the size keys, Check for Updates…'s, Settings…'s, Keyboard Settings…'s and What’s New's keys through `menuAccelerator`.

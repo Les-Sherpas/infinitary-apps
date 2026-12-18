@@ -1,7 +1,9 @@
 import type { CardShareState } from "@shared/cardLinks";
 import * as m from "@shared/i18n/messages.generated";
 import { useState } from "react";
-import { RowMenu, type RowMenuItem } from "../../design/core/RowMenu";
+import { useCommandKeys } from "../../app/keyHints";
+import { CardMenu } from "../../design/cards/CardMenu";
+import type { RowMenuItem } from "../../design/core/RowMenu";
 import { useSharePanel } from "./sharePanelStore";
 
 /** The shown card's menu, which names the card it shares (`cards.share`). */
@@ -27,13 +29,15 @@ export function shareShownCard(): void {
 }
 
 /**
- * A card's ⋯ menu (docs/card-links.md, "The Share panel"). It reads whether the card offers Share only as it opens,
- * so a card shown and never shared asks the share service nothing. While the service is closed the menu holds one
- * disabled row saying so in place of Share, and a card with an open link offers Copy link beside Share.
+ * The ⋯ menu of a card that can be shared (docs/card-links.md, "The Share panel"): `before`, Find in this card where
+ * the stage lends it, then Share. It reads whether the card offers Share only as it opens, so a card shown and never
+ * shared asks the share service nothing. While the service is closed the menu holds one disabled row saying so in
+ * place of Share, and a card with an open link offers Copy link beside Share.
  */
-export function CardShareMenu({ cardId }: { cardId: string }) {
+export function CardShareMenu({ cardId, before }: { cardId: string; before: RowMenuItem[] }) {
   const [state, setState] = useState<CardShareState | "reading" | "failed">("reading");
   const open = useSharePanel((s) => s.open);
+  const shareKeys = useCommandKeys("cards.share");
   const read = (opened: boolean) => {
     if (!opened) return;
     setState("reading");
@@ -47,7 +51,15 @@ export function CardShareMenu({ cardId }: { cardId: string }) {
         : state.closed
           ? [{ id: "closed", label: m.cardShareClosed(), disabled: true }]
           : [
-              { id: "share", label: m.cardShareOpen(), onSelect: () => open(cardId) },
+              {
+                id: "share",
+                label: m.cardShareOpen(),
+                ...(shareKeys.keys ? { keys: shareKeys.keys } : {}),
+                ...(shareKeys["aria-keyshortcuts"]
+                  ? { keyShortcuts: shareKeys["aria-keyshortcuts"] }
+                  : {}),
+                onSelect: () => open(cardId),
+              },
               ...(state.link
                 ? [
                     {
@@ -63,7 +75,7 @@ export function CardShareMenu({ cardId }: { cardId: string }) {
             ];
   return (
     <span data-card-share={cardId} style={{ display: "contents" }}>
-      <RowMenu label={m.cardShareMenu()} items={items} size={28} onOpenChange={read} />
+      <CardMenu items={[...before, ...items]} onOpenChange={read} />
     </span>
   );
 }

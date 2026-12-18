@@ -386,7 +386,7 @@ test("a record held while another record gets ready keeps its corner until revea
     await expect(recordCard(page)).toHaveAttribute("data-task-record", task.id);
     await stageAtRest(page);
     const shownCorner = page.locator('[data-stage-entry="shown"] [data-card-corner]');
-    await expect(shownCorner.locator("[data-card-find-button]")).toHaveCount(1);
+    await expect(shownCorner.locator("[data-card-menu]")).toHaveCount(1);
     await expect(shownCorner.locator("[data-card-size-toggle]")).toHaveCount(1);
     const asShown = await cornerLabels(shownCorner);
     await page.screenshot({ path: test.info().outputPath("evidence/shown.png") });

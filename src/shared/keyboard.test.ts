@@ -83,7 +83,6 @@ describe("the command catalog", () => {
       "cards.done",
       "cards.decline",
       "cards.maximize",
-      "cards.share", // INF-14427's plan: the card's Share panel, chosen by name.
       "cards.find-or-task", // INF-8998's plan: Vim's / alone, no key in Legacy.
       "cards.cursor", // INF-9440's plan: command search under every preset, tmux prefix [.
       "cards.select-words", // INF-9001's plan: Vim's v alone, no key in Legacy.

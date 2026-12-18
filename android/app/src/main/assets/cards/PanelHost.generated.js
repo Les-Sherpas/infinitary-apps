@@ -265976,7 +265976,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return searchWords(commandCardsMaximizeWords());
       }
     },
-    // Share in the card's menu (docs/card-links.md, "The Share panel"): opens the shown card's Share panel; chosen by name.
+    // Share in the card's menu (docs/card-links.md, "The Share panel"): opens the shown card's Share panel. INF-15064
+    // gives it ⇧⌘S once Share moved into the ⋯ menu, a key no other command, preset or system key holds.
     "cards.share": {
       get label() {
         return commandCardsShare();
@@ -265985,7 +265986,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       runs: "shell",
       repeat: false,
       risk: "view",
-      keys: [],
+      keys: [{ key: "s", meta: true, shift: true }],
       get searchWords() {
         return searchWords(commandCardsShareWords());
       }

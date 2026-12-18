@@ -70,10 +70,10 @@ function leaveForCard(field: HTMLElement): void {
  * The find field (design skill `components/cards/ResponseCard.prompt.md`,
  * "Find in this card"): drawn in the shown card's head in place of its meta
  * line while finding, with the count, Previous, Next and Close. Enter goes
- * to the next match and Shift+Enter to the previous one; Esc closes it back
- * into the magnifying glass and nothing else. Where Find next match has a
- * key used when not typing, as Vim's n, Enter instead leaves the field for
- * the shown card, its matches still lit, so that key steps (INF-8998's plan).
+ * to the next match and Shift+Enter to the previous one; Esc closes it and
+ * does nothing else. Where Find next match has a key used when not typing,
+ * as Vim's n, Enter instead leaves the field for the shown card, its matches
+ * still lit, so that key steps (INF-8998's plan).
  */
 export function CardFindField() {
   const words = useCardFind((s) => s.words);
@@ -89,7 +89,7 @@ export function CardFindField() {
   const leavesOnEnter = keysOf(bindings, "cards.find-next").some(
     (key) => key.when === "not-typing",
   );
-  // Each ⌘F or press of the magnifying glass puts the caret in the field with its words selected.
+  // Each ⌘F or pick of the card menu's Find puts the caret in the field with its words selected.
   useEffect(() => {
     if (focus === 0) return;
     const input = field.current;

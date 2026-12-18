@@ -2,21 +2,21 @@ import * as m from "@shared/i18n/messages.generated";
 import type { AnyCommandId } from "@shared/keyboard";
 import type React from "react";
 import { createContext, useContext } from "react";
-import { IconButton } from "../core/IconButton";
+import type { RowMenuItem } from "../core/MenuPanel";
 
 /**
  * Finding words in the shown card, lent by the stage to the card it shows
  * (design skill `components/cards/ResponseCard.prompt.md`, "Find in this
- * card"): whether the find field is open, the magnifying glass's press, and
- * the field the head draws in place of its meta line while it is open. A
- * card the stage keeps drawn while it leaves gets its glass as it was shown,
- * pressing nothing and with no field. A card the stage prepares, a card drawn
- * off the stage, a panel's card and a task's browser get none, so they draw
- * no magnifying glass.
+ * card"): whether the find field is open, the press of the card menu's Find
+ * in this card, and the field the head draws in place of its meta line while
+ * it is open. A card the stage keeps drawn while it leaves gets its row as it
+ * was shown, pressing nothing and with no field. A card the stage prepares, a
+ * card drawn off the stage, a panel's card and a task's browser get none, so
+ * their menus hold no Find.
  */
 export type CardFind = {
   open: boolean;
-  /** The magnifying glass's press: opens the field with the caret in it. */
+  /** The menu's Find in this card: opens the field with the caret in it. */
   start: () => void;
   /** The find field, drawn in the head in place of the meta line, task key and model chip. */
   field: React.ReactNode;
@@ -52,20 +52,20 @@ export const FIND_ICON = (
   </svg>
 );
 
-/** The magnifying glass before Maximize, with the card menu between them where a card has one; nothing while the field is open or where the stage lends no find. */
-export function CardFindButton() {
+/**
+ * Find in this card as the first row of the card's ⋯ menu (`CardMenu`), with its key hint; none where the stage lends
+ * no find. It stays while the field is open, where a pick selects the field's words again, as ⌘F does.
+ */
+export function useCardFindRows(): RowMenuItem[] {
   const find = useContext(CardFindContext);
-  if (!find || find.open) return null;
-  return (
-    <IconButton
-      data-card-find-button=""
-      label={m.uiCardFind()}
-      keys={find.keys}
-      aria-keyshortcuts={find["aria-keyshortcuts"]}
-      data-key-command={find["data-key-command"]}
-      onClick={() => find.start()}
-    >
-      {FIND_ICON}
-    </IconButton>
-  );
+  if (!find) return [];
+  return [
+    {
+      id: "find",
+      label: m.uiCardFind(),
+      ...(find.keys ? { keys: find.keys } : {}),
+      ...(find["aria-keyshortcuts"] ? { keyShortcuts: find["aria-keyshortcuts"] } : {}),
+      onSelect: () => find.start(),
+    },
+  ];
 }
