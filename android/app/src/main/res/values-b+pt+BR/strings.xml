@@ -8640,6 +8640,7 @@
     <string name="taskRecordLeftBacklogHeldYou">Você iniciou esta tarefa de novo a partir do seu backlog. O app parou de forma inesperada duas vezes durante a vez dela, então a vez continua retida até seu imediato orientá-la, reiniciá-la ou movê-la.</string>
     <string name="taskRecordRenewedBoth">Ela passou para uma nova conversa porque as instruções e as ferramentas com que a anterior começou mudaram. A anterior foi mantida.</string>
     <string name="taskRecordRenewedInstructions">Ela passou para uma nova conversa porque as instruções com que a anterior começou mudaram. A anterior foi mantida.</string>
+    <string name="taskRecordRenewedPersonal">Ela passou para uma nova conversa porque as instruções e habilidades globais com que a anterior começou mudaram. A anterior foi mantida.</string>
     <string name="taskRecordRenewedTools">Ela passou para uma nova conversa porque as ferramentas com que a anterior começou mudaram. A anterior foi mantida.</string>
     <string name="taskRecordRenewedUpdate">Ela passou para uma nova conversa porque o app foi atualizado. A anterior foi mantida.</string>
     <string name="taskStartWaitsTag">Ainda não é possível iniciar %1$s: ela começa quando uma das tags do projeto contém todo o trabalho mesclado que ela aguarda.</string>

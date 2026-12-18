@@ -6793,6 +6793,7 @@
   {"said":{"m":"taskRecordLeftBacklogHeldYou"},"words":"You started this task again from the backlog. The app stopped unexpectedly twice during its turn, so the turn stays held until your first mate steers it, restarts it or moves it."},
   {"said":{"m":"taskRecordRenewedBoth"},"words":"It moved to a new conversation, because the instructions and tools its earlier one started with changed. The earlier one is kept."},
   {"said":{"m":"taskRecordRenewedInstructions"},"words":"It moved to a new conversation, because the instructions its earlier one started with changed. The earlier one is kept."},
+  {"said":{"m":"taskRecordRenewedPersonal"},"words":"It moved to a new conversation, because the global instructions and skills its earlier one started with changed. The earlier one is kept."},
   {"said":{"m":"taskRecordRenewedTools"},"words":"It moved to a new conversation, because the tools its earlier one started with changed. The earlier one is kept."},
   {"said":{"m":"taskRecordRenewedUpdate"},"words":"It moved to a new conversation, because the app was updated. The earlier one is kept."},
   {"said":{"m":"taskStartWaitsTag","a":{"task":"‹task›"}},"words":"Cannot start ‹task› yet: it starts once one of its project's tags holds all the merged work it waits on."},

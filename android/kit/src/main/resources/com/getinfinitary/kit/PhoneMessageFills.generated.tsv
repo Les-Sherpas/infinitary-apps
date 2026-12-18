@@ -7596,6 +7596,7 @@ taskRecordLeftBacklogHeldFirstmate
 taskRecordLeftBacklogHeldYou		
 taskRecordRenewedBoth		
 taskRecordRenewedInstructions		
+taskRecordRenewedPersonal		
 taskRecordRenewedTools		
 taskRecordRenewedUpdate		
 taskStartWaitsTag	task	

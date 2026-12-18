@@ -1,0 +1,18 @@
+{
+  "entries": [
+    {
+      "id": "crew-restart-instructions-language",
+      "kind": "fix",
+      "area": "crewmates",
+      "title": "A task's Activity names changed global instructions in your language",
+      "body": "When a crewmate starts a new conversation because your global instructions and skills changed, the task's Activity now says so in the app's language, worded like its other lines about a new conversation. Before, that line was always in English.",
+      "picture": {
+        "dark": "crew-restart-instructions-language-dark.webp",
+        "light": "crew-restart-instructions-language-light.webp",
+        "alt": "A task's Activity, where a line says it moved to a new conversation because the global instructions and skills its earlier one started with changed"
+      },
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

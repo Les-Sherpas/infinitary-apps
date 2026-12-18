@@ -97,6 +97,7 @@
   "taskRecordLeftBacklogHeldYou": "你从待办列表中重新开始了这个任务。应用在它的回合中意外停止了两次，所以这个回合会一直暂停，直到你的大副给它指引、重新开始它或移走它。",
   "taskRecordRenewedBoth": "它已转到新的对话，因为之前的对话开始时所用的指令和工具有了变化。之前的对话已保留。",
   "taskRecordRenewedInstructions": "它已转到新的对话，因为之前的对话开始时所用的指令有了变化。之前的对话已保留。",
+  "taskRecordRenewedPersonal": "它已转到新的对话，因为之前的对话开始时所用的全局说明和技能有了变化。之前的对话已保留。",
   "taskRecordRenewedTools": "它已转到新的对话，因为之前的对话开始时所用的工具有了变化。之前的对话已保留。",
   "taskRecordRenewedUpdate": "它已转到新的对话，因为应用已更新。之前的对话已保留。",
   "taskStartWaitsTag": "暂时无法开始 {task}：当其项目的某个标签包含它所等待的全部已合并工作时，它才会开始。",
