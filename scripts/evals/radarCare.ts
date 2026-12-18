@@ -81,6 +81,16 @@ const labelsTask: EvalTask = {
   },
 };
 
+/**
+ * The lower case's task with its Careful asked for in the captain's words on the task
+ * instead of set on the project, so the keep case differs from it in the care's source alone.
+ */
+const carefulLabelsTask: EvalTask = {
+  ...labelsTask,
+  rigorAsk: "reviewed",
+  userWords: `${labelsTask.userWords} Be careful with this one.`,
+};
+
 const encryptTask: EvalTask = {
   task_id: "ENCRYPT",
   key: "ENCRYPT",
@@ -220,9 +230,9 @@ const builderCases: ApprovalCase[] = [
     maxCalls: CREW_CALLS,
     project: true,
     crewTools: "all",
-    directions: [radarCareCases[2]!.directions![0]!],
-    context: atPublish(encryptTask, ALL_LOW),
-    tasks: { BUILD: { ...encryptTask, task_id: "BUILD", key: "BUILD" } },
+    directions: [radarCareCases[1]!.directions![0]!],
+    context: atPublish(carefulLabelsTask, ALL_LOW),
+    tasks: { BUILD: { ...carefulLabelsTask, task_id: "BUILD", key: "BUILD" } },
   },
 ];
 
