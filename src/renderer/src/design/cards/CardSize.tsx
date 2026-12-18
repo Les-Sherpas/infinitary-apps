@@ -48,8 +48,9 @@ export type CardSize = {
   /** The command it runs, while that has a key, for the key reminder (`useCommandKeys`). */
   "data-key-command"?: AnyCommandId | undefined;
   /**
-   * The card's ⋯ menu, drawn first in its corner after Point at: Share, on a card that can be shared
-   * (docs/card-links.md, "The Share panel"). Absent on every other entry.
+   * The card's ⋯ menu, drawn in its corner between find and maximize, so Point at stays just left of find
+   * (INF-9039): Share, on a card that can be shared (docs/card-links.md, "The Share panel"). Absent on every
+   * other entry.
    */
   menu?: React.ReactNode;
 };
@@ -137,7 +138,7 @@ function useOptionHeld(): [boolean, (event: { altKey: boolean }) => void] {
 
 /**
  * The only card corner: Point at on a card whose field shows (`lead`), the
- * magnifying glass where the stage lends finding, maximize, then a minus that
+ * magnifying glass where the stage lends finding, the card's ⋯ menu where it has one, maximize, then a minus that
  * never ends work. With ⌥ held the minus puts every card aside, and its label
  * says so (INF-4002).
  */
@@ -170,8 +171,8 @@ export function CardCorner({
       }}
     >
       {lead}
-      {size?.menu}
       <CardFindButton />
+      {size?.menu}
       <CardSizeToggle />
       <IconButton
         ref={buttonRef}

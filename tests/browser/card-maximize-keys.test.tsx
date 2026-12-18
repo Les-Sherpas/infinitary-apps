@@ -1,4 +1,5 @@
 import { POINT_AT } from "@shared/cardNotes";
+import * as m from "@shared/i18n/messages.generated";
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { EDGE_KEY_STEP } from "../../src/renderer/src/app/stage/CardEdges";
@@ -61,7 +62,10 @@ test("a card maximizes from the keyboard, keeps Tab round it and its pager, and 
   (control(PUT_ASIDE_LABEL) as HTMLElement).focus();
   await userEvent.keyboard("{Shift>}{Tab}{/Shift}");
   await expect.poll(() => focused() === control(RESTORE_LABEL)).toBe(true);
-  // Find in this card's magnifying glass stands just before Maximize.
+  // The card's ⋯ menu, holding Share, stands just before Maximize (docs/card-links.md, "The Share panel").
+  await userEvent.keyboard("{Shift>}{Tab}{/Shift}");
+  await expect.poll(() => focused() === control(m.cardShareMenu())).toBe(true);
+  // Find in this card's magnifying glass stands just before the menu.
   await userEvent.keyboard("{Shift>}{Tab}{/Shift}");
   await expect.poll(() => focused() === control(FIND_LABEL)).toBe(true);
   // Point at leads the card's head, before Find in this card.
@@ -73,6 +77,8 @@ test("a card maximizes from the keyboard, keeps Tab round it and its pager, and 
   await expect.poll(() => focused() === control(POINT_AT)).toBe(true);
   await userEvent.keyboard("{Tab}");
   await expect.poll(() => focused() === control(FIND_LABEL)).toBe(true);
+  await userEvent.keyboard("{Tab}");
+  await expect.poll(() => focused() === control(m.cardShareMenu())).toBe(true);
   await userEvent.keyboard("{Tab}");
   await expect.poll(() => focused() === control(RESTORE_LABEL)).toBe(true);
   await userEvent.keyboard("{Tab}");
