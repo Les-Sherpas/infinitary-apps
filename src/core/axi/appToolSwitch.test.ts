@@ -93,6 +93,9 @@ describe("appToolCommandsOn", () => {
 // since commands sessions shown "<text>" wrote progress's first note at three times the tools
 // length; and report shows --needs-firstmate with its value, in brackets as passed only when it
 // applies, since Claude sent it as a bare switch and then sent each whole report again.
+// INF-15111: on INF-14533's second alpha day, three tasks lines (Claude 200,000 twice, Pi 1,200)
+// were refused for a --limit past 100, shown only "<limit>"; so tasks' --limit names its cap and
+// its default (TASK_QUERY_MAX_LIMIT and TASK_QUERY_DEFAULT_LIMIT), typed as served text.
 describe("appCommandLines", () => {
   const holding = (...names: string[]) =>
     CREWMATE_TOOLS.filter((tool) => names.includes(tool.name));
@@ -107,7 +110,7 @@ describe("appCommandLines", () => {
         "  - `infinitary-task-axi progress --text \"<One line, sentence case, factual>\" --plan-json <{label: string; short: string; state: 'done'|'current'|'next'|'skipped'}[]>`",
         `    ${NOTE_PROGRESS_TOOL_DESCRIPTION}`,
         "  - `infinitary-task-axi program`",
-        '  - `infinitary-task-axi tasks --key "<One task by key or id>" [--field "<field>"] [--limit <limit>]`',
+        '  - `infinitary-task-axi tasks --key "<One task by key or id>" [--field "<field>"] [--limit <Task-list rows per page: 1 to 100, default 30>]`',
       ].join("\n"),
       [
         "- `infinitary-card-axi`: Show cards to the captain.",

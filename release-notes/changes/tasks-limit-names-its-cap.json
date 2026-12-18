@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "tasks-limit-names-its-cap",
+      "reason": "Changes only what a crewmate and the first mate are told about the tasks query's limit: its 100-row cap and 30-row default; no person sees a result of it beyond fewer refused task reads."
+    }
+  ]
+}
