@@ -59332,6 +59332,38 @@
               "name",
               "page"
             ]
+          },
+          "otherAccount": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "github",
+                  "gitlab",
+                  "github-enterprise",
+                  "bitbucket",
+                  "google",
+                  "mcp",
+                  "inbox",
+                  "stand-in"
+                ]
+              },
+              "connection": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{0,47}$"
+              },
+              "account": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 320
+              }
+            },
+            "required": [
+              "kind",
+              "connection",
+              "account"
+            ]
           }
         },
         "required": [
@@ -63826,6 +63858,10 @@
                           "blocked": {
                             "type": "boolean",
                             "const": true
+                          },
+                          "destructive": {
+                            "type": "boolean",
+                            "const": true
                           }
                         },
                         "required": [
@@ -64071,6 +64107,38 @@
                       "maxLength": 64
                     },
                     "outOfCredits": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "groupRules": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "reads",
+                          "changes"
+                        ]
+                      }
+                    },
+                    "takesUseOn": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "useOn": {
+                      "minItems": 1,
+                      "maxItems": 200,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128
+                      }
+                    },
+                    "useOnUnread": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "several": {
                       "type": "boolean",
                       "const": true
                     }
