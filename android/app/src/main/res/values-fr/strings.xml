@@ -3891,6 +3891,12 @@
     <string name="phoneGoogleSignedInAs">Connecté en tant que %1$s sur %2$s.</string>
     <string name="phoneGoogleWithoutDriveDetail">Votre connexion Google sur %1$s laisse de côté Drive, Docs et Sheets. Gmail et Agenda continuent de fonctionner. Pour les ajouter, reconnectez-vous et appuyez sur Select all sur la page de Google.</string>
     <string name="phoneHideKeyboard">Masquer le clavier</string>
+    <string name="phoneHomeUpdateAvailable">La version %1$s est disponible.</string>
+    <string name="phoneHomeUpdateCheck">Rechercher les mises à jour</string>
+    <string name="phoneHomeUpdateChecked">Vérifié il y a %1$s.</string>
+    <string name="phoneHomeUpdateCheckedNow">Vérifié à l’instant.</string>
+    <string name="phoneHomeUpdateChecking">Vérification…</string>
+    <string name="phoneHomeUpdateStillAvailable">La version %1$s est toujours disponible.</string>
     <string name="phoneIdentityNotKept">Impossible de lire ou de conserver l’identité de ce téléphone. Déverrouillez votre téléphone et réessayez.</string>
     <string name="phoneIdentityUnreadable">Impossible de lire l’identité de ce téléphone.</string>
     <string name="phoneJoinAddressLine">Un ordinateur où Session à distance est activée, comme kun@studio.</string>
@@ -8996,7 +9002,6 @@
     <string name="viewHomeUpdateSaving">Enregistrement du travail sur %1$s.</string>
     <string name="viewHomeUpdateStarting">Démarrage de la mise à jour sur %1$s.</string>
     <string name="viewHomeUpdateTryAgain">Réessayer</string>
-    <string name="viewHomeUpdateWaitingFor">En attente que %1$s termine ce qui est en cours.</string>
     <string name="viewLineControlOff">ne peut pas être contrôlé d’ici</string>
     <string name="viewModelCheckUpdateThere">Mettez à jour Infinitary sur %1$s avant de rechercher de nouveaux modèles ici.</string>
     <string name="viewOwnListOutOfReach">%1$s est hors de portée. Réessayez une fois qu’il est de retour.</string>

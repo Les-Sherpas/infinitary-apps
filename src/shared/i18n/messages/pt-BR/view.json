@@ -31,7 +31,6 @@
   "viewHomeUpdateSaving": "Salvando o trabalho em {name}.",
   "viewHomeUpdateStarting": "Iniciando a atualização em {name}.",
   "viewHomeUpdateTryAgain": "Tentar de novo",
-  "viewHomeUpdateWaitingFor": "Esperando {tasks} terminar o que está rodando.",
   "viewLineControlOff": "não pode ser controlado daqui",
   "viewModelCheckUpdateThere": "Atualize o Infinitary em {mac} antes de verificar novos modelos aqui.",
   "viewOwnListOutOfReach": "{mac} está fora de alcance. Tente de novo quando ele voltar.",

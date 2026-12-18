@@ -458,8 +458,9 @@ Back from Google Cloud the app's next resume asks the computer to check Google a
 
 #### Updating the computer
 
-The computer's page in Settings shows Infinitary on the computer, with where its update stands and Update or Update later, and the line under the message box shows the same while the versions differ, an update moves or the last one failed, as on the iPhone (`docs/ios.md`, "Updating the computer"; `PhoneHomeUpdate`, `HomeUpdateControls.kt`).
-Update asks first, naming the running work that finishes before the restart; a phone that only reads still sends Update and Update later.
+The computer's page in Settings shows Infinitary on the computer, with where its update stands, Update as the main button, Check for updates beside it where the computer answers one, and Update later; the line under the message box shows the same words while the versions differ, an update moves or the last one failed, as on the iPhone (`docs/ios.md`, "Updating the computer"; `PhoneHomeUpdate`, `HomeUpdateControls.kt`).
+Update checks first where the computer answers a check, then asks in a dialog whose open lines carry only counts, the computers that follow and that it cannot be undone, with the names closed under What stops in a box at most 200dp tall; a phone that only reads still sends Update, Update later and Check for updates.
+While the computer saves work, the line counts the running tasks it waits for, and the row keeps their names closed under Running tasks in the same box (`HomeUpdateNames`).
 
 ### Card alerts
 

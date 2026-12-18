@@ -74,7 +74,7 @@ class PhoneSettingsScreensTest : PhoneScreenFixture() {
         ))
         inReach(computer, changes = listOf(PhoneContract.homeUpdate))
         until { computer.answer(); compose.onAllNodesWithTag("home-update-line").fetchSemanticsNodes().isNotEmpty() }
-        compose.onNodeWithTag("home-update-line").assertTextEquals("Saving work on Studio. Waiting for Fix the footer to finish what is running.")
+        compose.onNodeWithTag("home-update-line").assertTextEquals("Saving work on Studio. Waiting for 1 running task to finish what it is running.")
         compose.onNodeWithTag("home-update-later").assertIsDisplayed()
         picture("home-update-line")
 
@@ -83,7 +83,7 @@ class PhoneSettingsScreensTest : PhoneScreenFixture() {
         picture("settings-integrations")
         compose.onNodeWithTag("settings-computer").performClick()
         compose.onNodeWithTag("settings-sheet").performScrollToNode(hasTestTag("home-update-status"))
-        compose.onNodeWithTag("home-update-status").assertTextEquals("Saving work on Studio. Waiting for Fix the footer to finish what is running.")
+        compose.onNodeWithTag("home-update-status").assertTextEquals("Saving work on Studio. Waiting for 1 running task to finish what it is running.")
         picture("settings-computer-update")
         compose.onNodeWithTag("settings-back").performClick()
 

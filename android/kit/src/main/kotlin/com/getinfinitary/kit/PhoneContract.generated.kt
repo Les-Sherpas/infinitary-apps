@@ -39,7 +39,9 @@ object PhoneContract {
     const val appStorePage = "https://apps.apple.com/app/infinitary/id6838484382"
     const val messagesWhileReading = "messages-while-reading"
     const val homeUpdate = "home-update"
+    const val homeUpdateChecks = "home-update-check"
     const val homeUpdateFolded = 17
+    const val homeUpdateSaveMinutes = 2
     const val connectionPort = 47623
     const val takeBackMessage = "take-back-message"
     const val ownThemesWorked = "own-themes-worked"
@@ -182,6 +184,7 @@ enum class PhoneRequest(val raw: String) {
     `homeUpdate`("inf:home-update:status"),
     `homeUpdateInstall`("inf:home-update:install"),
     `homeUpdateLater`("inf:home-update:later"),
+    `homeUpdateCheck`("inf:home-update:check"),
     `devicesPush`("inf:devices:push"),
     `devicesPhoneTailscale`("inf:devices:phone-tailscale"),
     `takeBack`("inf:conversation:take-back"),
@@ -197,7 +200,7 @@ enum class PhoneRequest(val raw: String) {
 
     val changes: Boolean
         get() = when (this) {
-            `converse`, `run`, `pin`, `steer`, `interrupt`, `secretEnroll`, `secretDecide`, `secretKeep`, `secretBring`, `signIn`, `signInReturn`, `signInCancel`, `integrationRemove`, `keepClient`, `integrationCheck`, `automationApply`, `automationState`, `automationPauseAll`, `automationSave`, `projectConfigure`, `runbookSet`, `homeUpdateInstall`, `homeUpdateLater`, `devicesPush`, `takeBack`, `viewAnswer`, `devicesAddedAddressAdd`, `report` -> true
+            `converse`, `run`, `pin`, `steer`, `interrupt`, `secretEnroll`, `secretDecide`, `secretKeep`, `secretBring`, `signIn`, `signInReturn`, `signInCancel`, `integrationRemove`, `keepClient`, `integrationCheck`, `automationApply`, `automationState`, `automationPauseAll`, `automationSave`, `projectConfigure`, `runbookSet`, `homeUpdateInstall`, `homeUpdateLater`, `homeUpdateCheck`, `devicesPush`, `takeBack`, `viewAnswer`, `devicesAddedAddressAdd`, `report` -> true
             else -> false
         }
 

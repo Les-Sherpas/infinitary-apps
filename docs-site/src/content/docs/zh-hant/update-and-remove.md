@@ -15,7 +15,7 @@ source:
   "#stable-or-alpha":
     "0f0cd436ad84740e"
   "#your-other-computers-and-your-phone":
-    "ae414cd61de183b3"
+    "e3ab4e6eccfaba41"
   "#remove-infinitary":
     "6659f0c5d2ba7679"
   "#what-deletes-your-saved-work":
@@ -136,7 +136,7 @@ Infinitary 會再檢查一次，然後先問你：它會列出版本、跟隨它
 在它底下，你的其他每台電腦各有一列，顯示它的版本和跟到了哪一步；你正在用的電腦標有 **這台電腦**，需要你到場的電腦會提供 **開啟裝置**。
 在你正在用的電腦上，**更新管道** 設定的是大副所在電腦的管道，其他每台電腦都跟隨它。
 你正在用的電腦絕不會提供或安裝比大副所在電腦更新的版本。
-你的手機也能開始這項更新，它會先問過你。
+你的手機也能檢查並開始這項更新，它會先問過你。
 請看 [你的其他電腦](/zh-hant/your-other-computers/) 和 [iPhone 和 iPad](/zh-hant/iphone-and-ipad/)。
 
 ## 移除 Infinitary {#remove-infinitary}

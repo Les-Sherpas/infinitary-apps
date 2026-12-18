@@ -113,7 +113,7 @@ While that work is saved, **Update later** lets the update go.
 Below it, a row for each of your other computers shows its version and how far it has followed; the computer you are at is tagged **This computer**, and a computer that needs you there offers **Open Devices**.
 On the computer you are at, **Update channel** sets the channel of the computer where your first mate lives, which every other computer follows.
 The computer you are at never offers or installs a version newer than the one where your first mate lives.
-Your phone can start that update too, after it asks you first.
+Your phone can check for that update and start it too, after it asks you first.
 See [Your other computers](/your-other-computers/) and [iPhone and iPad](/iphone-and-ipad/).
 
 ## Remove Infinitary

@@ -3263,6 +3263,12 @@
 "phoneGoogleSignedInAs" = "Auf %2$@ angemeldet als %1$@.";
 "phoneGoogleWithoutDriveDetail" = "Deine Google-Anmeldung auf %1$@ lässt Drive, Docs und Tabellen aus. Gmail und Kalender funktionieren weiter. Um sie hinzuzufügen, melde dich erneut an und drück auf Googles Seite Select all.";
 "phoneHideKeyboard" = "Tastatur ausblenden";
+"phoneHomeUpdateAvailable" = "Version %1$@ ist verfügbar.";
+"phoneHomeUpdateCheck" = "Nach Updates suchen";
+"phoneHomeUpdateChecked" = "Vor %1$@ geprüft.";
+"phoneHomeUpdateCheckedNow" = "Gerade geprüft.";
+"phoneHomeUpdateChecking" = "Wird geprüft…";
+"phoneHomeUpdateStillAvailable" = "Version %1$@ ist weiterhin verfügbar.";
 "phoneIdentityNotKept" = "Die Identität dieses Telefons konnte nicht gelesen oder gespeichert werden. Entsperre dein Telefon und versuch es erneut.";
 "phoneIdentityUnreadable" = "Die Identität dieses Telefons konnte nicht gelesen werden.";
 "phoneJoinAddressLine" = "Ein Computer mit aktivierter „Entfernter Anmeldung“, etwa kun@studio.";
@@ -7638,7 +7644,6 @@
 "viewHomeUpdateSaving" = "Arbeit auf %1$@ wird gesichert.";
 "viewHomeUpdateStarting" = "Das Update auf %1$@ wird gestartet.";
 "viewHomeUpdateTryAgain" = "Erneut versuchen";
-"viewHomeUpdateWaitingFor" = "Warte darauf, dass %1$@ beendet, was gerade läuft.";
 "viewLineControlOff" = "kann von hier nicht gesteuert werden";
 "viewModelCheckUpdateThere" = "Aktualisiere Infinitary auf %1$@, bevor du hier nach neuen Modellen suchst.";
 "viewOwnListOutOfReach" = "%1$@ ist außer Reichweite. Versuche es erneut, sobald er wieder erreichbar ist.";

@@ -15,7 +15,7 @@ source:
   "#stable-or-alpha":
     "0f0cd436ad84740e"
   "#your-other-computers-and-your-phone":
-    "ae414cd61de183b3"
+    "e3ab4e6eccfaba41"
   "#remove-infinitary":
     "6659f0c5d2ba7679"
   "#what-deletes-your-saved-work":
@@ -136,7 +136,7 @@ Während diese Arbeit gespeichert wird, verschiebt **Später aktualisieren** das
 Darunter zeigt eine Zeile für jeden deiner anderen Computer seine Version und wie weit er gefolgt ist; der Computer, an dem du bist, ist mit **Dieser Computer** markiert, und ein Computer, der dich vor Ort braucht, bietet **Geräte öffnen** an.
 Auf dem Computer, an dem du bist, stellt **Update-Kanal** den Kanal des Computers ein, auf dem dein erster Offizier lebt und dem jeder andere Computer folgt.
 Der Computer, an dem du bist, bietet oder installiert nie eine neuere Version als die des Computers, auf dem dein erster Offizier lebt.
-Auch dein Telefon kann dieses Update starten, nachdem es dich zuerst gefragt hat.
+Auch dein Telefon kann nach diesem Update suchen und es starten, nachdem es dich zuerst gefragt hat.
 Siehe [Deine anderen Computer](/de/your-other-computers/) und [iPhone und iPad](/de/iphone-and-ipad/).
 
 ## Infinitary entfernen {#remove-infinitary}

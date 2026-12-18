@@ -3641,6 +3641,12 @@
     <string name="phoneGoogleSignedInAs">已在 %2$s 上以 %1$s 登入。</string>
     <string name="phoneGoogleWithoutDriveDetail">你在 %1$s 上的 Google 登入未包含雲端硬碟、文件和試算表。Gmail 和日曆照常可用。若要新增，請重新登入，並在 Google 的頁面上按 Select all。</string>
     <string name="phoneHideKeyboard">隱藏鍵盤</string>
+    <string name="phoneHomeUpdateAvailable">版本 %1$s 可供使用。</string>
+    <string name="phoneHomeUpdateCheck">檢查更新</string>
+    <string name="phoneHomeUpdateChecked">%1$s前已檢查。</string>
+    <string name="phoneHomeUpdateCheckedNow">剛剛已檢查。</string>
+    <string name="phoneHomeUpdateChecking">正在檢查…</string>
+    <string name="phoneHomeUpdateStillAvailable">版本 %1$s 仍可供使用。</string>
     <string name="phoneIdentityNotKept">無法讀取或保存這支手機的身分。請解鎖手機後再試一次。</string>
     <string name="phoneIdentityUnreadable">無法讀取這支手機的身分。</string>
     <string name="phoneJoinAddressLine">已開啟「遠端登入」的電腦，例如 kun@studio。</string>
@@ -8454,7 +8460,6 @@
     <string name="viewHomeUpdateSaving">正在 %1$s 上儲存工作。</string>
     <string name="viewHomeUpdateStarting">正在 %1$s 上開始更新。</string>
     <string name="viewHomeUpdateTryAgain">再試一次</string>
-    <string name="viewHomeUpdateWaitingFor">正在等待 %1$s 完成正在執行的內容。</string>
     <string name="viewLineControlOff">無法從這裡控制</string>
     <string name="viewModelCheckUpdateThere">請先更新 %1$s 上的 Infinitary，再在這裡檢查新模型。</string>
     <string name="viewOwnListOutOfReach">%1$s 連絡不上。恢復連絡後請再試一次。</string>

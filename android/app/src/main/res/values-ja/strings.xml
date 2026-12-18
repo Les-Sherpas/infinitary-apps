@@ -3641,6 +3641,12 @@
     <string name="phoneGoogleSignedInAs">%2$s で %1$s としてサインインしています。</string>
     <string name="phoneGoogleWithoutDriveDetail">%1$s の Google のサインインにドライブ、ドキュメント、スプレッドシートが含まれていません。Gmail とカレンダーはそのまま使えます。追加するには、もう一度サインインし、Google のページで Select all を押してください。</string>
     <string name="phoneHideKeyboard">キーボードを隠す</string>
+    <string name="phoneHomeUpdateAvailable">バージョン %1$s を利用できます。</string>
+    <string name="phoneHomeUpdateCheck">アップデートを確認</string>
+    <string name="phoneHomeUpdateChecked">%1$s前に確認しました。</string>
+    <string name="phoneHomeUpdateCheckedNow">たった今確認しました。</string>
+    <string name="phoneHomeUpdateChecking">確認中…</string>
+    <string name="phoneHomeUpdateStillAvailable">バージョン %1$s は引き続き利用できます。</string>
     <string name="phoneIdentityNotKept">このスマートフォンの識別情報を読み込むか保存することができませんでした。スマートフォンのロックを解除して、もう一度お試しください。</string>
     <string name="phoneIdentityUnreadable">このスマートフォンの識別情報を読み込めませんでした。</string>
     <string name="phoneJoinAddressLine">リモートログインがオンのコンピューター（例：kun@studio）。</string>
@@ -8454,7 +8460,6 @@
     <string name="viewHomeUpdateSaving">%1$s で作業を保存しています。</string>
     <string name="viewHomeUpdateStarting">%1$s でアップデートを開始しています。</string>
     <string name="viewHomeUpdateTryAgain">もう一度試す</string>
-    <string name="viewHomeUpdateWaitingFor">%1$s が実行中の処理を終えるのを待っています。</string>
     <string name="viewLineControlOff">ここからは操作できません</string>
     <string name="viewModelCheckUpdateThere">ここで新しいモデルを確認するには、%1$s の Infinitary をアップデートしてください。</string>
     <string name="viewOwnListOutOfReach">%1$s と連絡がつきません。連絡がついたら、もう一度お試しください。</string>

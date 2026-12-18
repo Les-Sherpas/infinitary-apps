@@ -3263,6 +3263,12 @@
 "phoneGoogleSignedInAs" = "Вход выполнен как %1$@ на компьютере %2$@.";
 "phoneGoogleWithoutDriveDetail" = "Ваш вход в Google на компьютере %1$@ не включает Диск, Документы и Таблицы. Gmail и Календарь продолжают работать. Чтобы добавить их, войдите снова и нажмите «Выбрать все» на странице Google.";
 "phoneHideKeyboard" = "Скрыть клавиатуру";
+"phoneHomeUpdateAvailable" = "Доступна версия %1$@.";
+"phoneHomeUpdateCheck" = "Проверить обновления";
+"phoneHomeUpdateChecked" = "Проверено %1$@ назад.";
+"phoneHomeUpdateCheckedNow" = "Проверено только что.";
+"phoneHomeUpdateChecking" = "Проверка…";
+"phoneHomeUpdateStillAvailable" = "Версия %1$@ по-прежнему доступна.";
 "phoneIdentityNotKept" = "Не удалось прочитать или сохранить идентификатор этого телефона. Разблокируйте телефон и повторите попытку.";
 "phoneIdentityUnreadable" = "Не удалось прочитать идентификатор этого телефона.";
 "phoneJoinAddressLine" = "Компьютер, на котором включён «Удаленный вход», например kun@studio.";
@@ -7638,7 +7644,6 @@
 "viewHomeUpdateSaving" = "Сохранение работы на компьютере %1$@.";
 "viewHomeUpdateStarting" = "Запуск обновления на компьютере %1$@.";
 "viewHomeUpdateTryAgain" = "Попробовать снова";
-"viewHomeUpdateWaitingFor" = "Ожидание, пока завершится текущая работа: %1$@.";
 "viewLineControlOff" = "отсюда управлять нельзя";
 "viewModelCheckUpdateThere" = "Обновите Infinitary на компьютере %1$@, чтобы проверять новые модели отсюда.";
 "viewOwnListOutOfReach" = "Компьютер %1$@ вне досягаемости. Попробуйте снова, когда он вернётся.";

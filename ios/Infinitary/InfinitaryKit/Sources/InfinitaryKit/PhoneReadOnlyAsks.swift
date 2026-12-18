@@ -8,9 +8,9 @@ extension ReadOnlySession {
         return !words.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }
 
-    /// Update and Update later of the computer's own update, with no arguments: the other changes a reading-only phone
-    /// sends, the shape the computer's `READ_ONLY_ASKS` lets through (src/shared/contractFeatures.ts).
+    /// Update, Update later and Check for updates of the computer's own update, with no arguments: the other changes a
+    /// reading-only phone sends, the shape the computer's `READ_ONLY_ASKS` lets through (src/shared/contractFeatures.ts).
     static func homeUpdateAsk(_ channel: String, _ args: [Any]) -> Bool {
-        args.isEmpty && (channel == PhoneRequest.homeUpdateInstall.rawValue || channel == PhoneRequest.homeUpdateLater.rawValue)
+        args.isEmpty && [PhoneRequest.homeUpdateInstall, .homeUpdateLater, .homeUpdateCheck].map(\.rawValue).contains(channel)
     }
 }

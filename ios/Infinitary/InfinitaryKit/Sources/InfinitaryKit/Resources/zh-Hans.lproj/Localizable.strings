@@ -3263,6 +3263,12 @@
 "phoneGoogleSignedInAs" = "已在 %2$@ 上以 %1$@ 登录。";
 "phoneGoogleWithoutDriveDetail" = "你在 %1$@ 上的 Google 登录未包含云端硬盘、文档和表格。Gmail 和日历照常可用。要添加它们，请重新登录，并在 Google 的页面上按 Select all。";
 "phoneHideKeyboard" = "隐藏键盘";
+"phoneHomeUpdateAvailable" = "版本 %1$@ 可用。";
+"phoneHomeUpdateCheck" = "检查更新";
+"phoneHomeUpdateChecked" = "%1$@前已检查。";
+"phoneHomeUpdateCheckedNow" = "刚刚已检查。";
+"phoneHomeUpdateChecking" = "正在检查…";
+"phoneHomeUpdateStillAvailable" = "版本 %1$@ 仍然可用。";
 "phoneIdentityNotKept" = "无法读取或保存这台手机的身份信息。请解锁手机后再试一次。";
 "phoneIdentityUnreadable" = "无法读取这台手机的身份信息。";
 "phoneJoinAddressLine" = "一台开启了“远程登录”的电脑，例如 kun@studio。";
@@ -7638,7 +7644,6 @@
 "viewHomeUpdateSaving" = "正在 %1$@ 上保存工作。";
 "viewHomeUpdateStarting" = "正在 %1$@ 上开始更新。";
 "viewHomeUpdateTryAgain" = "重试";
-"viewHomeUpdateWaitingFor" = "正在等待 %1$@ 完成正在运行的内容。";
 "viewLineControlOff" = "无法从这里控制";
 "viewModelCheckUpdateThere" = "请先更新 %1$@ 上的 Infinitary，再在这里检查新模型。";
 "viewOwnListOutOfReach" = "%1$@ 无法联系。恢复联系后请重试。";

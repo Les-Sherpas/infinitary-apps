@@ -4016,6 +4016,12 @@
     <string name="phoneGoogleSignedInAs">Zalogowano jako %1$s na komputerze %2$s.</string>
     <string name="phoneGoogleWithoutDriveDetail">Twoje logowanie Google na komputerze %1$s nie obejmuje Dysku, Dokumentów ani Arkuszy. Gmail i Kalendarz działają dalej. Aby je dodać, zaloguj się ponownie i na stronie Google naciśnij „Zaznacz wszystko”.</string>
     <string name="phoneHideKeyboard">Ukryj klawiaturę</string>
+    <string name="phoneHomeUpdateAvailable">Dostępna jest wersja %1$s.</string>
+    <string name="phoneHomeUpdateCheck">Sprawdź aktualizacje</string>
+    <string name="phoneHomeUpdateChecked">Sprawdzono %1$s temu.</string>
+    <string name="phoneHomeUpdateCheckedNow">Sprawdzono przed chwilą.</string>
+    <string name="phoneHomeUpdateChecking">Sprawdzanie…</string>
+    <string name="phoneHomeUpdateStillAvailable">Wersja %1$s jest nadal dostępna.</string>
     <string name="phoneIdentityNotKept">Nie udało się odczytać ani zachować tożsamości tego telefonu. Odblokuj telefon i spróbuj ponownie.</string>
     <string name="phoneIdentityUnreadable">Nie udało się odczytać tożsamości tego telefonu.</string>
     <string name="phoneJoinAddressLine">Komputer z włączonym „Zdalnym logowaniem”, w postaci kun@studio.</string>
@@ -9267,7 +9273,6 @@
     <string name="viewHomeUpdateSaving">Zapisywanie pracy na komputerze %1$s.</string>
     <string name="viewHomeUpdateStarting">Uruchamianie aktualizacji na komputerze %1$s.</string>
     <string name="viewHomeUpdateTryAgain">Spróbuj ponownie</string>
-    <string name="viewHomeUpdateWaitingFor">Oczekiwanie, aż skończy się to, co jest uruchomione: %1$s.</string>
     <string name="viewLineControlOff">nie można nim sterować stąd</string>
     <string name="viewModelCheckUpdateThere">Zaktualizuj Infinitary na komputerze %1$s, zanim sprawdzisz tutaj, czy są nowe modele.</string>
     <string name="viewOwnListOutOfReach">Komputer %1$s jest poza zasięgiem. Spróbuj ponownie, gdy wróci.</string>
