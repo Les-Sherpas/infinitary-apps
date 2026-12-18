@@ -246,6 +246,8 @@ class NothingOpened extends Error {
 
 export class SessionHost {
   private readonly held = new Map<string, Held>();
+  private readonly workingListeners = new Set<(working: boolean) => void>();
+  private workingNow = false;
   /** Each task's Secrets uses here, kept across its grants so an intent answers its first use. */
   private readonly secretUses = new Map<string, SecretUsesThere>();
   private readonly now: () => number;
@@ -360,6 +362,7 @@ export class SessionHost {
 
   jobsChanged(): void {
     if (this.stopped) return;
+    this.tellWorking();
     for (const held of this.held.values()) this.recordJobs(held);
   }
 
@@ -1037,6 +1040,7 @@ export class SessionHost {
               // A client that ended (`count` unknown) took what it ran with it.
               if (event.count === undefined) this.jobEnds.clientEnded(held.task);
               else if (!held.state.closed) this.jobEnds.clientNamed(held.task, event.tasks);
+              this.tellWorking();
               return;
             }
             this.record(held, event);
@@ -1211,6 +1215,7 @@ export class SessionHost {
     held.backend = null;
     if (!session) return;
     this.jobEnds.clientEnded(held.task);
+    this.tellWorking();
     session.dispose();
     await session.closed().catch(() => undefined);
     held.releasePersonal?.();
@@ -1352,6 +1357,7 @@ export class SessionHost {
     this.options.killJobs?.(held.task);
     // Its client's background tasks end with it, and nobody waits on them.
     this.jobEnds.clientClosed(held.task);
+    this.tellWorking();
     // Its browser goes with it, copying a saved sign-in back as any stop
     // does, and its commands answer nothing more.
     this.options.commands?.close(held.task);
@@ -1394,6 +1400,7 @@ export class SessionHost {
     await tasks.forgetOutbox(held.task);
     tasks.remove(held.task);
     this.held.delete(held.task);
+    this.tellWorking();
   }
 
   private conversation(held: Held): ModelSession {
@@ -1630,6 +1637,42 @@ export class SessionHost {
 
   private record(held: Held, event: SessionEvent | PlacedEvent): void {
     this.outbox.record(held, event);
+    // Every turn's start and end is recorded, a crewmate's own continuation
+    // included, so this is where staying awake hears them.
+    if (
+      event.type === "turn_started" ||
+      event.type === "turn_ended" ||
+      event.type === "continuation_started" ||
+      event.type === "continuation_ended"
+    )
+      this.tellWorking();
+  }
+
+  /**
+   * Hears whether any work runs here, at once and as it changes: a turn, a
+   * crewmate's own continuation, or a background run it left going after
+   * either. This computer's hold follows it (docs/helper.md, "Staying awake
+   * while it works").
+   */
+  onWorking(listener: (working: boolean) => void): () => void {
+    this.workingListeners.add(listener);
+    listener(this.workingNow);
+    return () => {
+      this.workingListeners.delete(listener);
+    };
+  }
+
+  private tellWorking(): void {
+    const working = [...this.held.values()].some(
+      (each) =>
+        each.state.running !== undefined ||
+        each.state.continuing === true ||
+        (this.options.runningJobCount?.(each.task) ?? 0) > 0 ||
+        this.jobEnds.clientTasks(each.task).size > 0,
+    );
+    if (working === this.workingNow) return;
+    this.workingNow = working;
+    for (const listener of this.workingListeners) listener(working);
   }
 
   /**

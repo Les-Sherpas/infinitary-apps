@@ -1,5 +1,6 @@
 import type { ActionActor } from "@shared/actions";
 import { APP_FOLLOW_ONLY, APP_UPDATE_LIVE, type AppFollowReport } from "@shared/appFollow";
+import type { AwakeLine } from "@shared/awake";
 import { sourceCommitOf } from "@shared/buildIdentity";
 import { HERE, PLACE_SAID } from "@shared/deviceNames";
 import type { DeviceRestartResult } from "@shared/deviceRestart";
@@ -103,6 +104,10 @@ import {
 export type { ComputersOptions, DeviceUpdateEvent } from "./computersOptions";
 
 type Removing = { stage: DeviceRemovalStage; runs: string[] };
+
+function awakeOf(line: AwakeLine | undefined): { awake?: AwakeLine } {
+  return line ? { awake: line } : {};
+}
 
 /** Runs `run` once after `ms`, never holding the process open. */
 function schedule(ms: number, run: () => void): () => void {
@@ -346,6 +351,7 @@ export class Computers {
           deviceControls(device.kind) && !inReach && !version,
           !stranded,
         ),
+        ...awakeOf(this.options.awake?.(device.id)),
       };
     });
   }

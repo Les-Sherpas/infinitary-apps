@@ -413,6 +413,44 @@ So the work mode on Linux draws on a display of its own, as Orca's windowless mo
   With no X session's display to draw on instead, the work mode says "Xvfb is installed on this computer, but it would not start, and Infinitary needs it to run with no screen.", then why: "Xvfb said:" and Xvfb's last line, which is the fatal error an X server ends on, or what the system said when it could not run Xvfb at all, such as a library it could not load; "Xvfb stopped without saying why." when it said nothing; or "Xvfb was still starting when Infinitary stopped waiting for it." after those 10 seconds.
   It ends with "Fix what keeps Xvfb from starting, then run this again." and exits 1.
 
+## Staying awake while it works
+
+While a crewmate works on a computer, Infinitary keeps that computer from going to sleep when it is idle, so work left running overnight is not stopped by idle sleep.
+A crewmate works while its turn runs, one it carried on by itself included, and while a command or subagent it left running in the background continues after its turn.
+The display may still sleep, and closing a laptop's lid still sleeps it.
+
+- **The hold.**
+  `AwakeHold` (`src/core/placed/stayAwake.ts`) is on exactly while work runs on that computer and its rule allows, and is let go when the last turn and the last background run there end and when Infinitary or its work mode quits.
+  On a Mac and a Windows PC it is Electron's `prevent-app-suspension` blocker, which macOS lists under `pmset -g assertions` as the app's NoIdleSleepAssertion, counted under PreventUserIdleSystemSleep, and Windows under `powercfg /requests` as EXECUTION; the system lets it go if the process ends, a crash included.
+  Windows documents an execution request as holding off idle sleep only on a PC that sleeps by S3, so a Modern Standby laptop may still go to sleep when idle.
+  On Linux it is the desktop's own block on idle sleep, asked over the session bus: GNOME's session manager, with its suspend flag alone, or the freedesktop power service that KDE and Xfce answer (`src/main/host/desktopSleepInhibit.ts`).
+  Electron's own blocker is not used there, since on Linux it also keeps the display on and does not say whether a desktop took it.
+  Where no desktop answers, as on a computer working with no one signed in to its screen, it is `systemd-inhibit --what=idle` around a `cat` that reads Infinitary's pipe.
+  Each ends with the process, and the two are never held together (`src/main/linuxAwakeHold.ts`).
+  The idle lock never refuses the person's own Suspend.
+  GNOME's session manager takes systemd's lock on sleep itself while it keeps any app's block, and from systemd 257 a lock of the kind GNOME up to 49 takes also refuses the person's own Suspend until the work ends.
+  The hold looks again each minute, so it follows a person signing in to the desktop or out of it.
+  The idle lock stops only logind's own idle sleep: a sign-in screen or a desktop that suspends by itself and answers neither service may still sleep.
+  A computer with neither way cannot hold, and its row says so.
+  A system that refuses the hold leaves it off until the next start, end, rule or power change.
+- **Where work runs.**
+  The home follows its own task records for turns (`TaskService.workingDevices`), its job list for commands crewmates left running on it, and the crew's facts for the runs an agent's own client keeps (`startHomeAwake`, `src/core/placed/homeAwake.ts`).
+  A computer that runs work holds on its own turns and background runs, its crewmates' own continuations included, which its `SessionHost` hears start and end (`onWorking`), so it keeps holding while the home is out of reach.
+  A background run counts until it ends, so a program a crewmate forgot to stop keeps its computer awake until it stops.
+  The first mate's own turns and background runs never count.
+- **The rule.**
+  By default a computer stays awake while it works only while it is plugged in, and sleeps as usual on battery.
+  Standing directions can say otherwise: the home asks the awake question (`docs/decision-models.md`, "The uses") for a computer when work starts there, reading the local time, whether that computer is plugged in or on battery, and every current standing direction, and the answer covers both power sources, so a power change follows the kept answer without asking again.
+  An answer is asked again at each local quarter hour while work runs anywhere, unless the answer says the directions do not depend on the time and, where it keeps the computer awake or lets it sleep, names the direction that decided; that one is kept until the directions change or the person turns the decision use "Keep a computer awake while it works" on or off.
+  Either change is read at the next quarter hour while work runs, or when work next starts there.
+  No direction, an unsure answer, a failure or the use turned off keeps the default.
+  The home holds its own rule and sends each computer that runs work its rule with `inf:computer:awake` (`src/shared/contract-changes/computer-awake.md`), which answers that computer's power source and whether it can hold; a computer that never heard a rule, such as one older than the order, follows the default.
+- **The row.**
+  Settings -> Devices shows one line on each computer's row: "Stays awake while it works", "Sleeps as usual: on battery", "Sleeps as usual" where a direction lets it sleep plugged in and the answer names none, the direction that decided, quoted, or "Infinitary cannot keep it awake" (`docs/devices.md`, "Staying awake while it works").
+  A helper's line is read when work starts there and each quarter hour while work runs, so its power source may be up to a quarter hour old.
+- **In a test.**
+  `INFINITARY_STAND_IN_POWER` (`plugged` or `battery`) stands in for the power source outside the packaged app.
+
 ## A Mac that also controls
 
 A Mac (`mac`) is one device on its home's list with one key, and two halves: its work, which runs from this folder with no window, and Infinitary opened there with its window, which controls the home (`docs/view.md`, "A Mac that runs work").
