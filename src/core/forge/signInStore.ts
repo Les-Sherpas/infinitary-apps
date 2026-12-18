@@ -24,7 +24,7 @@ import type { KeptSignIn } from "./signInValues";
 export type ForgeSignInRecord = {
   generation?: string;
   attributionGeneration?: string;
-  /** The sign-in's own id, which names its kept value; given at its first keep. */
+  /** The sign-in's own id, given when its value is first kept elsewhere; the kept value is named by `secret` or `sealed`. */
   id?: string;
   /** The host's permanent number for the account, where the host answered one. */
   user?: string;

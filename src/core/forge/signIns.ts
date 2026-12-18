@@ -312,6 +312,9 @@ export class ForgeSignIns {
   private readonly unopenable = new Set<string>();
   private readonly reading = new Map<string, Promise<KeptAnswer<string>>>();
   private readonly moving = new Map<string, Promise<void>>();
+  private forgettingLeft: Promise<void> | undefined;
+  /** Kept sign-ins whose renewal found the host or the store unable to answer, until the next tick. */
+  private readonly renewPaused = new Set<string>();
   private values: ForgeSignInValues | undefined;
 
   constructor(private readonly options: ForgeSignInsOptions) {
@@ -470,8 +473,9 @@ export class ForgeSignIns {
   }
 
   /**
-   * The sign-in a forge sends with a request. Read at call time, never kept
-   * in memory; a short-lived one about to run out is renewed first.
+   * The sign-in a forge sends with a request: a file's token read at call
+   * time, or a kept sign-in's token held in memory since its last read or
+   * renewal; a short-lived one about to run out is renewed first.
    */
   async token(host: string): Promise<string | undefined> {
     const record = this.usable(host);
@@ -767,12 +771,14 @@ export class ForgeSignIns {
    * answer to who the person is. Concurrent asks for one host share a read.
    */
   async checkHealth(): Promise<void> {
+    this.renewPaused.clear();
     await this.move();
     await Promise.all(this.signedInHosts().map((host) => this.checkHost(host)));
   }
 
   /** Ask one host now, as the tick would (the integration's Check now). */
   checkNow(host: string): Promise<void> {
+    this.renewPaused.clear();
     return this.checkHost(host);
   }
 
@@ -1060,9 +1066,14 @@ export class ForgeSignIns {
    * time per host: a refresh token works once, so two racing would spend it
    * twice and the second would read as a refusal.
    */
-  private renew(host: string, record: ForgeSignInRecord): Promise<Renewal> {
+  private renew(host: string, record: ForgeSignInRecord, inMove = false): Promise<Renewal> {
     const running = this.renewing.get(host);
     if (running) return running;
+    // A renewal answered after a move rewrote the file would read as
+    // superseded and drop the host's new refresh token; the move renews the
+    // sign-in itself once its file is rewritten.
+    const moving = inMove ? undefined : this.moving.get(host);
+    if (moving) return moving.then(() => ({ outcome: "superseded" }) as const);
     const renewal = this.runRenewal(host, record).finally(() => this.renewing.delete(host));
     this.renewing.set(host, renewal);
     return renewal;
@@ -1086,8 +1097,11 @@ export class ForgeSignIns {
     let answer: ForgeRenewal;
     if (kept) {
       const used = await this.spendKept(host, record, kept, "renew", asked);
-      if (!("value" in used)) return { outcome: "unavailable", reason: keptReason(used.problem) };
-      answer = used.value;
+      answer =
+        "value" in used ? used.value : { outcome: "unavailable", reason: keptReason(used.problem) };
+      // Each attempt is a Secrets use in Use history: an outage waits for the tick, not each request.
+      if (answer.outcome === "unavailable") this.renewPaused.add(keptKey(record));
+      if (!("value" in used)) return answer;
     } else answer = await asked(record.refreshToken as string);
     // Signed out, or signed in afresh, while the host answered: the file is
     // no longer this sign-in's, and nothing here may overwrite it.
@@ -1145,7 +1159,11 @@ export class ForgeSignIns {
     } = record;
     const values = this.values;
     const stored = values
-      ? await values.keep(answer.refreshToken ?? answer.token, this.labelOf(host, record), kept)
+      ? await values.keep(
+          answer.refreshToken ?? answer.token,
+          this.labelOf(host, record),
+          intoOf(record, kept),
+        )
       : undefined;
     const now = this.usable(host);
     if (!now || !sameLasting(now, record)) {
@@ -1189,7 +1207,7 @@ export class ForgeSignIns {
     const held = this.heldFor(host, record);
     const stored =
       held && this.values
-        ? await this.values.keep(held.token, this.labelOf(host, record), kept)
+        ? await this.values.keep(held.token, this.labelOf(host, record), intoOf(record, kept))
         : undefined;
     const now = this.usable(host);
     if (!now || !sameLasting(now, record)) return;
@@ -1312,8 +1330,20 @@ export class ForgeSignIns {
     });
   }
 
-  /** Forgets each entry a sign-out left, unless a sign-in on file names it again. */
-  private async forgetLeft(): Promise<void> {
+  /**
+   * Forgets each entry a sign-out left, unless a sign-in on file names it
+   * again. One pass at a time: two would each write back what they read.
+   */
+  private forgetLeft(): Promise<void> {
+    if (this.forgettingLeft) return this.forgettingLeft;
+    const pass = this.runForgetLeft().finally(() => {
+      this.forgettingLeft = undefined;
+    });
+    this.forgettingLeft = pass;
+    return pass;
+  }
+
+  private async runForgetLeft(): Promise<void> {
     const left = this.options.store.forgetting();
     if (left.length === 0 || !this.values) return;
     const named = new Set(
@@ -1327,7 +1357,8 @@ export class ForgeSignIns {
       if (!(await this.values.forget(entry).catch(() => false))) still.push(entry);
     }
     // Only what this pass read is settled: a forget refused meanwhile is added again.
-    const added = this.options.store.forgetting().filter((entry) => !left.includes(entry));
+    const read = new Set(left.map(keptName));
+    const added = this.options.store.forgetting().filter((entry) => !read.has(keptName(entry)));
     this.writeForgetting([...still, ...added]);
   }
 
@@ -1360,6 +1391,8 @@ export class ForgeSignIns {
   }
 
   private async runMove(host: string): Promise<void> {
+    // A renewal already running finishes on the file it read before the move reads it.
+    await this.renewing.get(host);
     const values = this.values;
     let record = this.usable(host);
     if (!values || !record || record.way === "cli") return;
@@ -1411,7 +1444,7 @@ export class ForgeSignIns {
       if (token) this.held.set(host, { from: keptKey(next), token });
       return;
     }
-    await this.renew(host, next);
+    await this.renew(host, next, true);
   }
 
   /** The Secrets entry's name: the host's and the account's, kept with the entry. */
@@ -1431,7 +1464,8 @@ export class ForgeSignIns {
   private expiring(host: string, record: ForgeSignInRecord): boolean {
     if (!renews(record)) return false;
     if (keptOf(record)) {
-      if (this.unopenable.has(keptKey(record))) return false;
+      if (this.unopenable.has(keptKey(record)) || this.renewPaused.has(keptKey(record)))
+        return false;
       const held = this.heldFor(host, record);
       if (!held) return true;
       return held.expiresAt !== undefined && this.now() >= held.expiresAt - RENEW_LEAD_MS;
@@ -1520,6 +1554,20 @@ export class ForgeSignIns {
   private now(): number {
     return this.options.now?.() ?? Date.now();
   }
+}
+
+/** A kept value's name, by which one list entry is told from another. */
+function keptName(kept: KeptSignIn): string {
+  return "secret" in kept ? `secret:${kept.secret}` : `sealed:${kept.sealed}`;
+}
+
+/**
+ * Where a renewal keeps its new value: under the Secrets entry the file
+ * names, even while a seal that a cut-short move left still names the
+ * value, so one sign-in never forks into two entries.
+ */
+function intoOf(record: ForgeSignInRecord, kept: KeptSignIn): KeptSignIn {
+  return record.secret ? { secret: record.secret } : kept;
 }
 
 function keptReason(problem: "unavailable" | "absent"): string {

@@ -233,9 +233,10 @@ GitHub, each GitLab host and each GitHub Enterprise host are shown in Settings -
 - **Short-lived sign-ins** (the owner's first real sign-in, 2026-09-24/25): GitHub gives every OAuth App registered since its 2026-08-14 change eight-hour sign-ins by default, in the device flow too (changelog "Multiple redirect URIs and token refresh for OAuth apps"; docs "Authorizing OAuth apps" -> expiring access tokens).
   The answer then carries `expires_in`, a `refresh_token` (six months without use) and `refresh_token_expires_in`.
   The app once kept only the access token, so the owner's sign-in died eight hours in, while the app was closed, with no revoke in the captain's security log.
-  Now `pollForToken` keeps all three, and `ForgeSignIns` renews with `refreshSignIn` (`POST /login/oauth/access_token`, `grant_type=refresh_token` and the client id; a device-flow sign-in needs no secret): ahead of the end by `RENEW_LEAD_MS` (10 minutes) on the tick and before handing a forge request its sign-in, at the first read after a start when it ran out while the app was closed, and once when GitHub answers 401.
-  A refresh token works once and retires the access token it came with, so renewals run one at a time per host, and a renewal never writes over a sign-out or a new sign-in made while GitHub answered.
-  A refused refresh token is dropped from the file.
+  Now `pollForToken` keeps all three, and `ForgeSignIns` renews with `refreshSignIn` (`POST /login/oauth/access_token`, `grant_type=refresh_token` and the client id; a device-flow sign-in needs no secret): ahead of the end by `RENEW_LEAD_MS` (10 minutes) on the tick and before handing a forge request its sign-in, at the first read after a start - for a file's sign-in when it ran out while the app was closed, for one kept in Secrets or sealed always, since its access token lives only in memory - and once when GitHub answers 401.
+  A kept sign-in's renewal that the host or the store cannot answer waits for the next tick rather than each request, since each attempt is a Secrets use in Use history.
+  A refresh token works once and retires the access token it came with, so renewals run one at a time per host and never beside a move of the same sign-in ("Where a sign-in is kept"), and a renewal never writes over a sign-out or a new sign-in made while GitHub answered.
+  A refused refresh token is dropped: from the file, or, for a sign-in kept in Secrets or sealed, the access token still in memory replaces it as the lasting value ("Where a sign-in is kept").
   A renewal fires `onRenewed`, which takes down a card a git refusal raised, dispatches the work held behind `forge-sign-in:<host>`, retries any waiting failed project-setup clone for that host once, and wakes the first mate once if a first-mate sign-in card is waiting on that host with no resumed setup.
   The health log dates each renewal (`sign-in renewed, short-lived until <ISO>`) and each refusal.
   A sign-in GitHub issues without a refresh token behaves as before.
@@ -287,10 +288,11 @@ Each code-host sign-in's lasting value - its refresh token where it renews, else
   A key nothing renews is read once a run into memory through the broker.
   Health, renewal, the health log and every caller of `ForgeSignIns.token` read as before.
 - **Sign-out forgets the entry.**
-  A sign-out, or a new sign-in that replaces one, forgets the entry the old sign-in named; a forget Secrets cannot answer now is noted in `forges/forgetting.json` and retried on each tick.
+  A sign-out, or a new sign-in that replaces one, forgets the entry the old sign-in named; a forget Secrets cannot answer now is noted once in `forges/forgetting.json` and retried on each tick, one pass at a time, until Secrets forgets it.
 - **A file an earlier version wrote moves once.**
   At launch, and on each tick until it is done, a file still holding a token moves (`ForgeSignIns.move`): the entry's reference is written into the file first, the value is kept under it, and then the token fields leave the file.
-  A move cut off at any step keeps the file, tries again onto the same reference, and never leaves two entries (`signIns.move.bounded.test.ts` checks every step).
+  A move cut off at any step keeps the file, tries again onto the same reference, and never leaves two entries (`signIns.move.bounded.test.ts` checks every step, from a file and from a seal, with a renewal before the next move or none); a renewal of a half-moved seal keeps its value under the reference the file already names.
+  A move waits for a renewal already running, and a renewal asked during a move waits for it, so the host's new refresh token is never answered into a file the move has already rewritten.
   A sign-in that renews renews once right after its move, so the values that sat in the file stop working.
   While Secrets is locked or cannot keep a value, the file stays as it was and the sign-in works from it.
 - **A computer that runs work seals its own.**
@@ -443,7 +445,7 @@ A start GitLab refuses throws `ForgeStartError` with a closed `ForgeStartProblem
 `ForgesView.ended.problem` carries it to browser setup, which says what to change (`forgeStartProblemText`), and the app's forge log line names it with the status and code, never the Application ID.
 `INFINITARY_GITLAB_OAUTH_URL` overrides the host only in an unpackaged development/test run.
 
-The host's existing 0600 sign-in file keeps `applicationId`, `kind: gitlab`, `gitUser: oauth2`, the access token, expiry and refresh token when issued.
+The host's existing 0600 sign-in file keeps `applicationId`, `kind: gitlab`, `gitUser: oauth2` and the expiry; the refresh token, or the access token where none is issued, is kept as "Where a sign-in is kept" says.
 The existing renewal owner serializes refreshes, renews before expiry and after a 401, and never writes over a sign-out or a new sign-in.
 A renewal uses the saved sign-in's Application ID, not a different registration an unfinished attempt supplied.
 GitLab refusing a refresh grant is proof; a network failure, 403, rate limit, server error or unreadable answer is not sign-out.
