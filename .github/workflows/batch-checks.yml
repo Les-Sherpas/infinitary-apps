@@ -350,10 +350,14 @@ jobs:
     outputs:
       windows: ${{ steps.read.outputs.windows }}
     steps:
+      # Every commit and tree but only the batch version's file contents: the
+      # read compares trees by name, and a full-history checkout cost about two
+      # minutes before it.
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: ${{ inputs.head }}
           fetch-depth: 0
+          filter: blob:none
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
@@ -390,10 +394,13 @@ jobs:
       android: ${{ steps.read.outputs.android }}
       desktop-skip: ${{ steps.desktop.outputs.desktop-skip }}
     steps:
+      # Every commit and tree but only the batch version's file contents, as
+      # windows-paths fetches: every desktop lane waits on this job.
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: ${{ inputs.head }}
           fetch-depth: 0
+          filter: blob:none
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:

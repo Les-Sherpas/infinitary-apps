@@ -1,0 +1,8 @@
+{
+  "exclusions": [
+    {
+      "id": "batch-path-readers-blobless",
+      "reason": "Only the project's own batch check changes: its path readers fetch commits and trees without file contents; the app is unchanged."
+    }
+  ]
+}
