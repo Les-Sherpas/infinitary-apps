@@ -152,6 +152,22 @@ class CardBackTest {
         picture("card-back-thread-lines")
     }
 
+    /**
+     * INF-15145: the thread cue at a card's foot ends in an arrow pointing the way a line reads, as the iPhone's
+     * chevron.forward does: right in English, and in Arabic left. The cue speaks as one control, so its arrow is read at
+     * its end.
+     */
+    private fun threadCuePoints(way: Pointing, name: String? = null) {
+        inReach(StandInComputer(mapOf(PhoneCardRequest.`thread`.raw to chartThread)), chart)
+        until { shows("thread-cue") }
+        val cue = compose.onNodeWithTag("thread-cue").performScrollTo()
+        name?.let { picture(it) }
+        assertEquals(way, cue.endArrowPointing())
+    }
+
+    @Test fun theThreadCuesArrowPointsRightInEnglish() = threadCuePoints(Pointing.Right)
+    @Test @Config(qualifiers = "+ar") fun theThreadCuesArrowPointsLeftInArabic() = threadCuePoints(Pointing.Left, "card-thread-cue-arabic")
+
     @Test fun anEndedCardsThreadCarriesTheAppsLine() {
         val ended = "Your first mate ended this card: The crewmate on this task answered it under its own card. Nothing on it waits on you."
         val card = mapOf(

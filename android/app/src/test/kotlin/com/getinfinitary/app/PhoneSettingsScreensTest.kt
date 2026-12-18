@@ -13,7 +13,6 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.assertTextEquals
-import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -210,15 +209,18 @@ class PhoneSettingsScreensTest : PhoneScreenFixture() {
     @Test @Config(fontScale = 2.0f) fun yourComputerAtTwiceTheTextSize() = pictureYourComputer("text-200")
 
     /** Add another computer: the first screen's ways in under its own title, with Cancel and no sample. */
-    @Test fun addAnotherComputer() {
+    private fun addAnother(name: String) {
         keepTwo()
         val home = PhoneHome(context, scope, "1.0.0")
         home.addAnother()
         compose.setContent { PhoneLook(dark = false) { JoinScreen(home) } }
         compose.onNodeWithTag("join-cancel").assertIsDisplayed()
         compose.onNodeWithTag("open-sample").assertDoesNotExist()
-        picture("add-another")
+        picture(name)
     }
+
+    @Test fun addAnotherComputer() = addAnother("add-another")
+    @Test @Config(qualifiers = "+ar") fun addAnotherComputerInArabic() = addAnother("add-another-arabic")
 
     @Test @Config(qualifiers = "+night") fun settingsInDark() = pictureSettings("dark", dark = true)
     @Test @Config(qualifiers = "+ar") fun settingsInArabic() = pictureSettings("arabic")
@@ -234,7 +236,7 @@ class PhoneSettingsScreensTest : PhoneScreenFixture() {
         keepTwo()
         inReach(StandInComputer(), appearance = PhoneAppearance(PreferencesSaved(context)))
         val seen = linkedMapOf<String, Pointing>()
-        fun read(row: String) { seen[row] = arrowOf(row).pointing() }
+        fun read(row: String) { seen[row] = compose.rowArrow(row).pointing() }
         compose.onNodeWithTag("settings-button").performClick()
         read("settings-computer")
         compose.onNodeWithTag("settings-computer").performClick()
@@ -303,7 +305,7 @@ class PhoneSettingsScreensTest : PhoneScreenFixture() {
             }
         }
         picture("settings-page-rows-$look")
-        val seen = listOf("project-harbor", "project-tides", "automation-rule-morning").associateWith { arrowOf(it).pointing() }
+        val seen = listOf("project-harbor", "project-tides", "automation-rule-morning").associateWith { compose.rowArrow(it).pointing() }
         assertEquals(seen.mapValues { way }, seen)
     }
 
@@ -322,8 +324,6 @@ class PhoneSettingsScreensTest : PhoneScreenFixture() {
             PhoneMessages.`settingsAutomationNextRun`(), PhoneMessages.`settingsAutomationPause`(), PhoneMessages.`settingsAutomationPauseAll`(),
         ),
     )
-
-    private fun arrowOf(row: String) = compose.onNode(hasTestTag("row-chevron") and hasAnyAncestor(hasTestTag(row)), useUnmergedTree = true)
 
     /**
      * INF-11905: Appearance's Language row names the language the app speaks in that language's own name, as the

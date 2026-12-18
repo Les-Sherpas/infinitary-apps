@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "android-welcome-thread-arrows-rtl",
+      "reason": "On Android in a right-to-left language such as Arabic, the first screen's ways in, the same ways in under Add another computer, and a card's latest thread line now end in an arrow pointing left, as on the iPhone, where before it pointed right; no Android build is released to anyone yet, so nobody using Infinitary can see it."
+    }
+  ]
+}

@@ -156,7 +156,7 @@ internal fun ThreadCue(messages: List<JsonElement>, working: Boolean, unread: In
         Text(state, style = PhoneFonts.mono, color = if (unread > 0 && !working) palette.accent else palette.muted)
         if (working) CircularProgressIndicator(Modifier.size(12.dp), color = palette.muted, strokeWidth = 1.5.dp)
         Box {
-            Icon(PhoneIcons.chevronRight, contentDescription = null, tint = palette.muted, modifier = Modifier.size(14.dp))
+            RowChevron(14.dp)
             if (unread > 0) Box(Modifier.align(Alignment.TopEnd).offset(3.dp, (-3).dp).size(6.dp).background(palette.accent, CircleShape))
         }
     }

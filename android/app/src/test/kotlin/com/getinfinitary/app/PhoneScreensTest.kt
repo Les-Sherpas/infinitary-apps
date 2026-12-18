@@ -118,6 +118,24 @@ class PhoneScreensTest : PhoneScreenFixture() {
         picture("join-text-200")
     }
 
+    /**
+     * INF-15145: each way in ends in an arrow pointing the way a line reads, as the iPhone's row chevron does: right in
+     * English, and in Arabic left, toward the side the row opens. Add another computer shows the same ways in.
+     */
+    private fun waysInPoint(way: Pointing, name: String? = null) {
+        compose.setContent { PhoneLook(dark = false) { JoinScreen(PhoneHome(context, scope, "1.0.0")) } }
+        compose.onNodeWithText(PhoneMessages.`phoneJoinScanTitle`()).assertIsDisplayed()
+        name?.let { picture(it) }
+        val seen = listOf("join-scan", "join-paste", "join-by-address", "open-sample").associateWith { row ->
+            compose.onNodeWithTag(row).performScrollTo()
+            compose.rowArrow(row).pointing()
+        }
+        assertEquals(seen.mapValues { way }, seen)
+    }
+
+    @Test fun waysInPointRightInEnglish() = waysInPoint(Pointing.Right)
+    @Test @Config(qualifiers = "+ar") fun waysInPointLeftInArabic() = waysInPoint(Pointing.Left, "join-ways-arabic")
+
     @Test fun reachingSaysSoUnderTheBar() {
         val session = PhoneSession(mac, { StandInComputer() }, scope, "1.0.0")
         session.start()
