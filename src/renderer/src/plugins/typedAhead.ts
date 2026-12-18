@@ -43,18 +43,22 @@ export function holdTypedAhead(
     event.preventDefault();
     event.stopImmediatePropagation();
   };
+  // Stopping ends only the listening: the letters already held still go at
+  // the expiry below, whatever ended the hold.
+  const stop = () => {
+    target.removeEventListener("keydown", key, true);
+    target.removeEventListener("pointerdown", stop, true);
+  };
   // A page that is not born by then may never be: its letters go, so a later
   // page of the panel is never handed words typed for another moment.
   const timer = target.setTimeout(() => {
     stop();
     if (held.get(panel) === hold) held.delete(panel);
   }, TYPED_AHEAD_MS);
-  const stop = () => {
-    target.removeEventListener("keydown", key, true);
-    target.removeEventListener("pointerdown", stop, true);
+  hold.end = () => {
+    stop();
     target.clearTimeout(timer);
   };
-  hold.end = stop;
   target.addEventListener("keydown", key, true);
   target.addEventListener("pointerdown", stop, true);
   held.set(panel, hold);

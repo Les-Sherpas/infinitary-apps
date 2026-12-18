@@ -1,7 +1,7 @@
-import { expect, test } from "vitest";
+import { expect, test, vi } from "vitest";
 import { userEvent } from "vitest/browser";
 import { noteStrayLetters, typeAhead } from "../../src/renderer/src/frameRealm/panelProps";
-import { holdTypedAhead, takeTypedAhead } from "../../src/renderer/src/plugins/typedAhead";
+import { holdTypedAhead, TYPED_AHEAD_MS, takeTypedAhead } from "../../src/renderer/src/plugins/typedAhead";
 
 /**
  * Find a task pressed as the first key after the Tasks panel's page was let
@@ -34,6 +34,20 @@ test("another key ends the hold and goes where it would have gone", async () => 
   expect(prompt.value).toBe("\nc");
   expect(takeTypedAhead("now")).toBe("ab");
   prompt.remove();
+});
+
+test("letters held before another key ended the hold still go once the page is late", async () => {
+  // The review of this change: a hold ended by another key kept its letters
+  // past TYPED_AHEAD_MS, for a later press of the panel to type minutes on.
+  vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+  try {
+    holdTypedAhead("now");
+    await userEvent.keyboard("ab{Escape}");
+    vi.advanceTimersByTime(TYPED_AHEAD_MS);
+    expect(takeTypedAhead("now")).toBe("");
+  } finally {
+    vi.useRealTimers();
+  }
 });
 
 test("the page types held letters into the field its ask focuses after it renders", async () => {
