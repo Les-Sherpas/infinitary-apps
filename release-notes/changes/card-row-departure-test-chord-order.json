@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "card-row-departure-test-chord-order",
+      "reason": "An Android JVM test now waits for Home's card row to show its first card before pressing the chord that turns it; the app is unchanged, so nothing a person sees changes."
+    }
+  ]
+}
