@@ -277,6 +277,7 @@ export class PlacedOpens {
           `${this.reach.nameOf(deviceId)} no longer runs this turn, and its end never arrived here, so its messages go again.`,
         released: (released) => {
           if (placed.session === released) {
+            placed.letGoAccount = released.servingAccount();
             placed.session = undefined;
             placed.reopening = undefined;
             placed.openCalls.clear();
