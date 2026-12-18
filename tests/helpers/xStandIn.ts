@@ -97,6 +97,8 @@ export type XApi = {
   calls: string[];
   /** The next API call answers 429 with these headers. */
   limitNext: (headers: Record<string, string>) => void;
+  /** The next API call answers this status, such as 503 when X is down. */
+  refuseNext: (status: number) => void;
 };
 
 /** X's epoch, the moment a post id's time counts from. */
@@ -207,6 +209,7 @@ async function serveXMcp(
 ): Promise<XMcp> {
   const limits = new Map<string, string | null>();
   let apiLimit: Record<string, string> | undefined;
+  let apiRefusal: number | undefined;
   let sequence = 0;
   const api: XApi = {
     mentions: [],
@@ -228,6 +231,9 @@ async function serveXMcp(
     limitNext: (headers) => {
       apiLimit = headers;
     },
+    refuseNext: (status) => {
+      apiRefusal = status;
+    },
   };
   const x: XMcp = {
     url: "",
@@ -247,7 +253,9 @@ async function serveXMcp(
     }
     if ((request.url ?? "").startsWith("/2/")) {
       request.resume();
-      answerApi(x, request.url ?? "/", reply, () => {
+      const refusal = apiRefusal;
+      apiRefusal = undefined;
+      answerApi(x, request.url ?? "/", reply, refusal, () => {
         const said = apiLimit;
         apiLimit = undefined;
         return said;
@@ -319,6 +327,7 @@ function answerApi(
   x: XMcp,
   path: string,
   reply: ServerResponse,
+  refusal: number | undefined,
   limited: () => Record<string, string> | undefined,
 ) {
   x.api.calls.push(path);
@@ -326,6 +335,10 @@ function answerApi(
     reply.writeHead(status, { "content-type": "application/json", ...headers });
     reply.end(JSON.stringify(body));
   };
+  if (refusal !== undefined) {
+    send(refusal, { title: "Service Unavailable", status: refusal, type: "about:blank" });
+    return;
+  }
   const limit = limited();
   if (limit) {
     send(429, { title: "Too Many Requests", status: 429, type: "about:blank" }, limit);

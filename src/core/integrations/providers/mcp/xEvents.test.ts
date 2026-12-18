@@ -216,8 +216,9 @@ describe("X's mention event (INF-14405 part x-mentions)", () => {
     h.post(-600, ADA);
     h.rule();
     await h.tick(5);
-    // Written after the first look, but stamped 30 seconds before it by an X clock behind this one.
-    const behind = h.post(-30, GRACE);
+    // The first look ran on the first tick, four minutes ago. This post is written after it but
+    // stamped 90 seconds before it by an X clock behind this one, past the minute's slack too.
+    const behind = h.post(-330, GRACE);
     await h.tick(5);
     expect(h.served().join("\n")).toContain(`/status/${behind}`);
   });
@@ -226,7 +227,8 @@ describe("X's mention event (INF-14405 part x-mentions)", () => {
     const h = await xMentions();
     h.rule();
     await h.tick(5);
-    const behind = h.post(-30, ADA);
+    // Stamped 30 seconds before the first look (on the first tick, four minutes ago), inside its minute.
+    const behind = h.post(-270, ADA);
     await h.tick(5);
     expect(h.served().join("\n")).toContain(`/status/${behind}`);
     const after = h.post(10, GRACE);
@@ -301,6 +303,11 @@ describe("X's mention event (INF-14405 part x-mentions)", () => {
     expect(h.store.get(listening.id)?.cursor).toBe(placed);
     expect(h.served()).toEqual([]);
     h.x.notes.creditsGone = false;
+    // An answer that is not a success is not a call that went through, so the mark stays.
+    h.x.notes.api.refuseNext(503);
+    await h.tick(5);
+    expect(h.row()?.outOfCredits).toBe(true);
+    expect(h.served()).toEqual([]);
     await h.tick(5);
     expect(h.served().join("\n")).toContain(`/status/${posted}`);
     expect(h.row()?.outOfCredits).toBeUndefined();

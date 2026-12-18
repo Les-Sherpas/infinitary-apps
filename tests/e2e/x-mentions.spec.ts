@@ -5,7 +5,7 @@ import * as m from "@shared/i18n/messages.generated";
 import { INTEGRATIONS_MCP_WORDS, mcpOwnAppReturn } from "@shared/integrations";
 import { fenced, fencedSpans } from "@shared/outsideData";
 import { X_DATA_FENCE, X_NAME } from "@shared/x";
-import { X_EVENTS, xMentionItem } from "../../src/core/integrations/providers/mcp/xEvents";
+import { X_EVENTS } from "../../src/core/integrations/providers/mcp/xEvents";
 import { scratchDir } from "../helpers/scratchDirs";
 import { serveX } from "../helpers/xStandIn";
 import type { LaunchedApp } from "./launch";
@@ -157,7 +157,8 @@ test("a rule saved by keys wakes the first mate once for a mention on X from the
       const at = Date.now();
       const post = x.notes.api.post({ author: ADA, at, text: `@standin_person ${WORDS}` });
       await expect.poll(() => seen.turns.length, { timeout: 60_000 }).toBe(1);
-      const told = xMentionItem({ id: post, author: ADA.id, handle: ADA.username, at }).summary;
+      // e2e-typed-words: the summary's words typed from the post apart from the code that writes them ("Independent oracles", docs/testing.md).
+      const told = `@${ADA.username} (${ADA.id}) mentioned you on X in the post ${post} at ${new Date(at).toISOString()}: https://x.com/${ADA.username}/status/${post}`;
       const [span] = fencedSpans(seen.turns[0] ?? "");
       expect(span).toMatchObject({ label: X_DATA_FENCE, closed: true });
       const summary = fenced(told, {
