@@ -60,6 +60,7 @@ import SwiftUI
             }
             PhoneFilterCommands()
             PhoneReportCommands()
+            PhoneShareCommands()
         }
     }
 }
