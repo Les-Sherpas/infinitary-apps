@@ -15,7 +15,8 @@ async function refuseVotes(page: Page, error: string): Promise<void> {
   await page.routeWebSocket(/\/v1\/links\/.*\/live/, (socket) => {
     const service = socket.connectToServer();
     socket.onMessage((message) => {
-      if (JSON.parse(String(message)).t === "vote")
+      // The page's keep-alive is the bare text `ping`, which is not JSON.
+      if (message !== "ping" && JSON.parse(String(message)).t === "vote")
         socket.send(JSON.stringify({ t: "error", error, for: "vote" }));
       else service.send(message);
     });

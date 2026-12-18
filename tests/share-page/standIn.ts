@@ -8,10 +8,12 @@ import { type WebSocket, WebSocketServer } from "ws";
  * follows), for the page's browser tests on computers that cannot run the service itself: GitHub's runners cannot
  * reach that private repository. It keeps links in memory and answers the routes the page and an author's app use,
  * with the service's own rules for what a viewer sees: a question's split only once that browser voted on it, a vote
- * or note only after the bot check, flat replies, a link's version and its end. What it leaves out - limits, the
- * ledger, fingerprints, reports pausing a link after three networks - the service's own tests own; `pause` stands in
- * for that last one. The same page tests run against the service itself through `SHARE_SERVICE` (docs/card-links.md,
- * "Testing the page").
+ * or note only after the bot check, flat replies, a link's version and its end. It keeps the live connection's rules
+ * a page's own mistakes meet: the bare text `ping` answered with `pong` and never counted, any other message not on
+ * the service's list refused, and a socket closed on its eleventh refused message. What it leaves out - the other
+ * limits, the ledger, fingerprints, reports pausing a link after three networks - the service's own tests own; `pause`
+ * stands in for that last one. The same page tests run against the service itself through `SHARE_SERVICE`
+ * (docs/card-links.md, "Testing the page").
  */
 
 /** The token the stand-in bot check hands out and the stand-in service takes. */
@@ -24,6 +26,12 @@ export const STAND_IN_TURNSTILE_SCRIPT = `window.turnstile = {
 };`;
 
 const id = (bytes: number) => randomBytes(bytes).toString("base64url");
+
+/** The messages a page or an author may send, as the service's own list has them. */
+const MESSAGES = new Set(["hello", "verify", "vote", "unvote", "note", "unnote"]);
+
+/** Refused messages a socket may have; the service closes it on the next (its `refusals` limit). */
+const REFUSALS = 10;
 
 type Person = { viewer: string; guest: number; verified: boolean };
 type Vote = { viewer: string; q: string; o: string };
@@ -55,6 +63,7 @@ export class ShareStandIn {
   private readonly links = new Map<string, Link>();
   private readonly server = new WebSocketServer({ noServer: true });
   private readonly who = new WeakMap<WebSocket, Who>();
+  private readonly refused = new WeakMap<WebSocket, number>();
   /** Every report the page sent, for the tests to read. */
   readonly reports: { id: string; key: string; reason: string }[] = [];
 
@@ -176,7 +185,9 @@ export class ShareStandIn {
   private join(link: Link, ws: WebSocket): void {
     link.sockets.add(ws);
     ws.on("close", () => link.sockets.delete(ws));
-    ws.on("message", (data) => {
+    ws.on("message", (data, binary) => {
+      // The service's runtime answers this itself, without waking the link or counting it as a message.
+      if (!binary && String(data) === "ping") return ws.send("pong");
       let message: Record<string, unknown>;
       try {
         message = JSON.parse(String(data)) as Record<string, unknown>;
@@ -190,7 +201,8 @@ export class ShareStandIn {
   // Each refusal returns as it sends, as the service's handler does.
   private heard(link: Link, ws: WebSocket, message: Record<string, unknown>) {
     const who = this.who.get(ws);
-    if (message.t === "ping") return this.send(ws, { t: "pong" });
+    if (!MESSAGES.has(String(message.t)))
+      return this.send(ws, { t: "error", error: "bad-message" });
     if (message.t === "hello") {
       if (who) return this.send(ws, { t: "error", error: "already-introduced", for: "hello" });
       if (typeof message.owner === "string") {
@@ -252,9 +264,7 @@ export class ShareStandIn {
       ];
       for (const n of gone) link.notes.delete(n);
       for (const n of gone) this.broadcast(link, () => ({ t: "unnote", id: n }));
-      return;
     }
-    this.send(ws, { t: "error", error: "bad-message" });
   }
 
   /** The service's rule for question 3, "after": the split only once this browser voted on the question. */
@@ -292,7 +302,16 @@ export class ShareStandIn {
     }
   }
 
+  /** A refusal past the socket's last closes it instead of answering, as the service's does. */
   private send(ws: WebSocket, message: Record<string, unknown>): void {
+    if (message.t === "error") {
+      const refused = (this.refused.get(ws) ?? 0) + 1;
+      if (refused > REFUSALS) {
+        ws.close(4008, "refused-messages");
+        return;
+      }
+      this.refused.set(ws, refused);
+    }
     if (ws.readyState === ws.OPEN) ws.send(JSON.stringify(message));
   }
 }

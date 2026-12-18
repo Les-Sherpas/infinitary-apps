@@ -131,7 +131,6 @@ export const liveMessageSchema = z.union([
   z.strictObject({ t: z.literal("closed"), decision: sealedText.optional() }),
   z.strictObject({ t: z.literal("paused") }),
   z.strictObject({ t: z.literal("verified"), guest: guest.optional() }),
-  z.strictObject({ t: z.literal("pong") }),
   z.strictObject({
     t: z.literal("error"),
     error: z.string().max(64),
@@ -147,8 +146,7 @@ export type LiveSend =
   | { t: "vote"; q: string; o: string }
   | { t: "unvote"; q: string }
   | { t: "note"; sealed: string; parent?: string }
-  | { t: "unnote"; id: string }
-  | { t: "ping" };
+  | { t: "unnote"; id: string };
 
 /** Why the service closed the connection, by its close code. */
 export type LiveEnd =
@@ -190,8 +188,17 @@ export function liveAddress(base: string, id: string): string {
 }
 
 /**
- * One live connection: it says hello, hands each checked message to `heard`, pings while open so the service keeps it,
- * and reports how it ended once. It never reconnects on its own: the page decides, since an ended link must not try.
+ * The keep-alive: the service's runtime answers this bare text with the bare text `pong` without waking the link, so it
+ * is never billed or counted. Any other text is a message: a JSON ping is refused as `bad-message`, and the service
+ * closes a socket on its eleventh refused message (docs/share-service.md in the service's own repository, "GET
+ * /v1/links/:id/live").
+ */
+const KEEP_ALIVE = "ping";
+
+/**
+ * One live connection: it says hello, hands each checked message to `heard`, sends the keep-alive while open so the
+ * service keeps it, and reports how it ended once. It never reconnects on its own: the page decides, since an ended
+ * link must not try. The service's `pong` is not JSON, so it is dropped with anything else the page cannot read.
  */
 export class Live {
   private socket: WebSocket;
@@ -208,7 +215,9 @@ export class Live {
     this.socket.addEventListener("open", () => {
       this.send({ t: "hello", viewer });
       // The service drops a connection that says nothing for a while; a ping each 30 s keeps an open page counted.
-      this.ping = setInterval(() => this.send({ t: "ping" }), 30_000);
+      this.ping = setInterval(() => {
+        if (this.socket.readyState === WebSocket.OPEN) this.socket.send(KEEP_ALIVE);
+      }, 30_000);
     });
     this.socket.addEventListener("message", (event) => {
       if (typeof event.data !== "string" || event.data.length > LIVE_MESSAGE_CHARS) return;
