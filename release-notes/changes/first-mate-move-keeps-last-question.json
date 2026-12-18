@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "first-mate-move-keeps-last-question",
+      "kind": "fix",
+      "area": "firstmate",
+      "title": "Your first mate keeps its last question when you change its model",
+      "body": "When you change your first mate's model to one that starts a new conversation, such as from Claude to Codex, the short summary it gets of its last few turns now keeps the end of each long answer, so a short reply such as \"yes\" still answers its last question. Activity now says whether your first mate keeps its conversation or starts a new one there.",
+      "noPicture": "The only visible change is the wording of one line in Activity.",
+      "docsSite": ["the-first-mate"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

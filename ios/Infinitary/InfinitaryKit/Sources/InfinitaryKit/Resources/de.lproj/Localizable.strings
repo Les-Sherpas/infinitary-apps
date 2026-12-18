@@ -1979,7 +1979,10 @@
 "feedFileSettingsCleared" = "Projekt %2$@ · seine .infinitary/settings.json bei %1$@ legt nichts mehr fest, daher gelten wieder die gespeicherten Einstellungen des Projekts.";
 "feedFileSettingsWaiting" = "Projekt %2$@ · seine .infinitary/settings.json wurde bei %1$@ in einer Änderung geändert, die du nicht zusammengeführt hast. Übernimm sie unter Einstellungen → Projekte.";
 "feedFinished" = "Abgeschlossen";
+"feedFirstMateMovedKeptConversation" = "Dein erster Offizier ist zu %2$@ (%1$@) gewechselt; die Unterhaltung bleibt erhalten.";
+"feedFirstMateMovedNewConversation" = "Dein erster Offizier ist zu %2$@ (%1$@) gewechselt; er beginnt dort eine neue Unterhaltung.";
 "feedFirstMateProblem" = "Erster Offizier · Problem: %1$@";
+"feedFirstMateRenewedInstructions" = "Die Anweisungen deines ersten Offiziers haben sich geändert, daher macht er in einer neuen Unterhaltung auf %2$@ (%1$@) weiter.";
 "feedFirstMateSaid" = "Erster Offizier: %1$@";
 "feedFirstMateSet" = "Erster Offizier · %1$@";
 "feedFirstmateStepFiled" = "Für deinen ersten Offizier angelegt, als %1$@ zusammengeführt wurde, wie seine Karte zum Zusammenführen es aufführte";

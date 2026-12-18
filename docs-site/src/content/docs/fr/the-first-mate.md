@@ -135,6 +135,8 @@ Votre second répond grâce à l’un de vos abonnements.
 Pour choisir le modèle, ouvrez Réglages → Intelligence et utilisez **Modèle du second**.
 **Auto (selon les abonnements)** laisse Infinitary choisir parmi ce que proposent vos abonnements.
 Un changement s’applique la prochaine fois que votre second est inactif.
+Passer d’un modèle à un autre de votre abonnement Claude, ou entre deux de vos autres abonnements comme Codex et GitHub Copilot, garde sa conversation.
+Passer de votre abonnement Claude à un autre commence une nouvelle conversation : votre second reçoit un court résumé de ses derniers tours, et Activité indique qu’il commence une nouvelle conversation.
 
 Si vous avez deux comptes chez le même fournisseur, la ligne indique **Modèle et compte du second**, et vous pouvez aussi choisir le compte.
 Le travail de votre équipage peut privilégier un autre compte : utilisez **Privilégier pour le travail de l’équipage** dans le menu de ce compte.

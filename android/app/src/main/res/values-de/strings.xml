@@ -2306,7 +2306,10 @@
     <string name="feedFileSettingsCleared">Projekt %2$s · seine .infinitary/settings.json bei %1$s legt nichts mehr fest, daher gelten wieder die gespeicherten Einstellungen des Projekts.</string>
     <string name="feedFileSettingsWaiting">Projekt %2$s · seine .infinitary/settings.json wurde bei %1$s in einer Änderung geändert, die du nicht zusammengeführt hast. Übernimm sie unter Einstellungen → Projekte.</string>
     <string name="feedFinished">Abgeschlossen</string>
+    <string name="feedFirstMateMovedKeptConversation">Dein erster Offizier ist zu %2$s (%1$s) gewechselt; die Unterhaltung bleibt erhalten.</string>
+    <string name="feedFirstMateMovedNewConversation">Dein erster Offizier ist zu %2$s (%1$s) gewechselt; er beginnt dort eine neue Unterhaltung.</string>
     <string name="feedFirstMateProblem">Erster Offizier · Problem: %1$s</string>
+    <string name="feedFirstMateRenewedInstructions">Die Anweisungen deines ersten Offiziers haben sich geändert, daher macht er in einer neuen Unterhaltung auf %2$s (%1$s) weiter.</string>
     <string name="feedFirstMateSaid">Erster Offizier: %1$s</string>
     <string name="feedFirstMateSet">Erster Offizier · %1$s</string>
     <string name="feedFirstmateStepFiled">Für deinen ersten Offizier angelegt, als %1$s zusammengeführt wurde, wie seine Karte zum Zusammenführen es aufführte</string>

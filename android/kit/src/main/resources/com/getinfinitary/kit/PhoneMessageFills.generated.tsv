@@ -2059,7 +2059,10 @@ feedFileSettingsApplied	commit,name
 feedFileSettingsCleared	commit,name	
 feedFileSettingsWaiting	commit,name	
 feedFinished		
+feedFirstMateMovedKeptConversation	model,provider	
+feedFirstMateMovedNewConversation	model,provider	
 feedFirstMateProblem	problem	
+feedFirstMateRenewedInstructions	model,provider	
 feedFirstMateSaid	text	
 feedFirstMateSet	text	
 feedFirstmateStepFiled	change	

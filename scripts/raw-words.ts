@@ -659,7 +659,7 @@ export const RAW_WORDS_LEDGER: Readonly<Record<string, number>> = {
   "src/core/orchestrator/runWatch.ts": 2,
   "src/core/orchestrator/scheduleTimes.ts": 14,
   "src/core/orchestrator/scheduler.ts": 28,
-  "src/core/orchestrator/seat.ts": 17,
+  "src/core/orchestrator/seat.ts": 15,
   "src/core/orchestrator/settleCardFacts.ts": 16,
   "src/core/orchestrator/settleRefusals.ts": 19,
   "src/core/orchestrator/settleService.ts": 53,

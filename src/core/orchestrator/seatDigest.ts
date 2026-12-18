@@ -1,4 +1,4 @@
-import { cutText } from "@shared/textCut";
+import { cutText, cutTextEnd } from "@shared/textCut";
 import { z } from "zod";
 
 /**
@@ -13,8 +13,9 @@ import { z } from "zod";
  * host observed on its own seam, and every one is capped here.
  *
  * The bound: at most `SEAT_DIGEST_TURNS` turns ride one wake, each quoted
- * excerpt is at most `SEAT_DIGEST_EXCERPT_CHARS` characters, and a turn
- * names at most `SEAT_DIGEST_TOOLS` tools - so the whole seat-moved wake
+ * excerpt is at most `SEAT_DIGEST_EXCERPT_CHARS` characters (its start and
+ * its end, the middle cut), and a turn names at most `SEAT_DIGEST_TOOLS`
+ * tools - so the whole seat-moved wake
  * stays under 5,500 characters, however long the turns were (measured at
  * the worst case in `seatDigest.test.ts`). The record keeps
  * `SEAT_DIGEST_KEPT` turns, so a move back still finds the turns its
@@ -135,8 +136,20 @@ export function digestFor(entries: readonly SeatDigestEntry[], seat: string): Se
     .map(({ seat: _seat, at: _at, ...turn }) => turn);
 }
 
+/**
+ * How much of a long excerpt's start and end it keeps. The end gets the
+ * larger share because a turn's closing words carry what the next turn
+ * answers - a closing question such as "Should I start the fix now?" is what
+ * a captain's "yes" after a move replies to (#1523). Start, ellipsis and end
+ * together fit `SEAT_DIGEST_EXCERPT_CHARS`.
+ */
+const EXCERPT_HEAD_CHARS = 96;
+const EXCERPT_TAIL_CHARS = SEAT_DIGEST_EXCERPT_CHARS - EXCERPT_HEAD_CHARS - " … ".length;
+
 function excerpt(text: string): string {
   const flat = text.replace(/\s+/g, " ").trim();
   if (flat.length <= SEAT_DIGEST_EXCERPT_CHARS) return flat;
-  return `${cutText(flat, SEAT_DIGEST_EXCERPT_CHARS - 1).trimEnd()}…`;
+  const head = cutText(flat, EXCERPT_HEAD_CHARS).trimEnd();
+  const tail = cutTextEnd(flat, EXCERPT_TAIL_CHARS).trimStart();
+  return `${head} … ${tail}`;
 }

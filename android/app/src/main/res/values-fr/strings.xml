@@ -2387,7 +2387,10 @@
     <string name="feedFileSettingsCleared">Projet %2$s · son .infinitary/settings.json à %1$s ne fixe plus rien, donc les réglages enregistrés du projet s’appliquent à nouveau.</string>
     <string name="feedFileSettingsWaiting">Projet %2$s · son .infinitary/settings.json a changé à %1$s dans une modification que tu n’as pas fusionnée. Applique-la dans Réglages → Projets.</string>
     <string name="feedFinished">Terminée</string>
+    <string name="feedFirstMateMovedKeptConversation">Votre second est passé à %2$s (%1$s) ; il garde sa conversation.</string>
+    <string name="feedFirstMateMovedNewConversation">Votre second est passé à %2$s (%1$s) ; il y commence une nouvelle conversation.</string>
     <string name="feedFirstMateProblem">Second · problème : %1$s</string>
+    <string name="feedFirstMateRenewedInstructions">Les instructions de votre second ont changé ; il continue donc dans une nouvelle conversation sur %2$s (%1$s).</string>
     <string name="feedFirstMateSaid">Second : %1$s</string>
     <string name="feedFirstMateSet">Second · %1$s</string>
     <string name="feedFirstmateStepFiled">Enregistrée pour votre second quand %1$s a été fusionnée, comme sa carte de fusion l’indiquait</string>

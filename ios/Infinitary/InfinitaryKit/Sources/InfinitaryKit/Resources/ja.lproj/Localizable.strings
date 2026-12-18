@@ -1979,7 +1979,10 @@
 "feedFileSettingsCleared" = "プロジェクト %2$@ · %1$@ 時点の .infinitary/settings.json は何も設定していないため、プロジェクトに保存された設定が再び適用されます。";
 "feedFileSettingsWaiting" = "プロジェクト %2$@ · .infinitary/settings.json が、あなたがマージしていない変更の %1$@ で変わりました。設定 → プロジェクトで適用してください。";
 "feedFinished" = "完了";
+"feedFirstMateMovedKeptConversation" = "一等航海士が %2$@ (%1$@) に移りました。会話はそのまま続きます。";
+"feedFirstMateMovedNewConversation" = "一等航海士が %2$@ (%1$@) に移りました。そこで新しい会話を始めます。";
 "feedFirstMateProblem" = "一等航海士 · 問題：%1$@";
+"feedFirstMateRenewedInstructions" = "一等航海士の指示が変わったため、%2$@ (%1$@) の新しい会話で続けます。";
 "feedFirstMateSaid" = "一等航海士：%1$@";
 "feedFirstMateSet" = "一等航海士 · %1$@";
 "feedFirstmateStepFiled" = "%1$@ のマージ時に、マージカードの記載どおり一等航海士の作業として登録";

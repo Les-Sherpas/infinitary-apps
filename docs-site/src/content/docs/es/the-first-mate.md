@@ -135,6 +135,8 @@ Tu primer oficial responde a través de una de tus suscripciones.
 Para elegir qué modelo, abre Configuración → Inteligencia y usa **Modelo del primer oficial**.
 **Automático (según las suscripciones)** deja que Infinitary elija entre lo que ofrecen tus suscripciones.
 Un cambio se aplica la próxima vez que tu primer oficial esté inactivo.
+Pasar entre dos modelos de tu suscripción de Claude, o entre dos de tus otras suscripciones como Codex y GitHub Copilot, conserva su conversación.
+Pasar entre tu suscripción de Claude y otra comienza una nueva conversación allí: tu primer oficial recibe un breve resumen de sus últimos turnos, y Actividad dice que comienza una nueva conversación.
 
 Si tienes dos cuentas con el mismo proveedor, la fila dice **Modelo y cuenta del primer oficial**, y también puedes elegir la cuenta.
 El trabajo de tu tripulación puede preferir otra cuenta: usa **Preferir para el trabajo de la tripulación** en el menú de esa cuenta.

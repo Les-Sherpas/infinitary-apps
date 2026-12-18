@@ -2387,7 +2387,10 @@
     <string name="feedFileSettingsCleared">Projeto %2$s · seu .infinitary/settings.json em %1$s não define mais nada, então as configurações salvas do projeto voltam a valer.</string>
     <string name="feedFileSettingsWaiting">Projeto %2$s · seu .infinitary/settings.json mudou em %1$s numa alteração que você não mesclou. Aplique-a em Ajustes → Projetos.</string>
     <string name="feedFinished">Concluída</string>
+    <string name="feedFirstMateMovedKeptConversation">Seu imediato passou para %2$s (%1$s); ele mantém a conversa.</string>
+    <string name="feedFirstMateMovedNewConversation">Seu imediato passou para %2$s (%1$s); ele começa uma nova conversa lá.</string>
     <string name="feedFirstMateProblem">Imediato · problema: %1$s</string>
+    <string name="feedFirstMateRenewedInstructions">As instruções do seu imediato mudaram, então ele continua em uma nova conversa em %2$s (%1$s).</string>
     <string name="feedFirstMateSaid">Imediato: %1$s</string>
     <string name="feedFirstMateSet">Imediato · %1$s</string>
     <string name="feedFirstmateStepFiled">Registrada para seu imediato quando %1$s foi mesclada, como o cartão de mesclagem listava</string>
