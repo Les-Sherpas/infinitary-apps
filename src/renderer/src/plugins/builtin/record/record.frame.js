@@ -483,6 +483,9 @@
    * @param {Detail["cards"]} cards
    */
   function paintCards(cards) {
+    // Every kind holds both kinds' words, one per line and unseen, so every
+    // line's kind column takes the wider one's width (record.html).
+    const kinds = [word("recordCardDecision"), word("recordCardNote")].join("\n");
     cardsEl.replaceChildren(
       ...cards.map((card) => {
         const node = document.createElement("div");
@@ -504,11 +507,12 @@
           const text = card.ending ?? word("recordCardClosed");
           aged(how, card.at, (at) => `${text} · ${short(at)}`);
         }
-        node.append(
-          span("mono", card.kind === "note" ? word("recordCardNote") : word("recordCardDecision")),
-          link,
-          how,
+        const kind = span(
+          "mono",
+          card.kind === "note" ? word("recordCardNote") : word("recordCardDecision"),
         );
+        kind.setAttribute("data-record-kinds", kinds);
+        node.append(kind, link, how);
         return node;
       }),
     );
