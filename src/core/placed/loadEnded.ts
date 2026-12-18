@@ -27,6 +27,8 @@ const endedSchema = z.object({
   demand: loadDemandSchema,
   peakBytes: z.number().int().nonnegative().optional(),
   readings: z.number().int().nonnegative(),
+  /** The app restarted while it ran (`LoadEndedRun.countedSinceRestart`). */
+  countedSinceRestart: z.literal(true).optional(),
   joined: z.number().int().nonnegative().optional(),
   admitted: z.number().int().nonnegative().optional(),
   /** When it left the line, on this computer's wall clock, as `joined` and `admitted` are. */
@@ -36,6 +38,8 @@ const endedSchema = z.object({
 });
 /** A run that left its line, on that computer's wall clock, until its home keeps it. */
 export type LineEnded = z.infer<typeof endedSchema>;
+/** A running hold's peak as its release entry writes it; a waiting hold has none. */
+export type LinePeak = Pick<LineEnded, "peakBytes" | "countedSinceRestart"> & { readings?: number };
 
 /**
  * What a line keeps of a hold as it leaves: never its command, arguments,
@@ -52,7 +56,7 @@ export function lineEndedOf(
   },
   how: LoadEnding,
   ran: boolean,
-  peak: { peakBytes?: number; readings?: number },
+  peak: LinePeak,
   ended: number,
 ): LineEnded {
   return {
@@ -62,6 +66,7 @@ export function lineEndedOf(
     demand: held.demand,
     ...(peak.peakBytes === undefined ? {} : { peakBytes: peak.peakBytes }),
     readings: peak.readings ?? 0,
+    ...(peak.countedSinceRestart ? { countedSinceRestart: true } : {}),
     ...(held.joined === undefined ? {} : { joined: held.joined }),
     ...(ran && held.admitted !== undefined ? { admitted: held.admitted } : {}),
     ended,
@@ -87,6 +92,7 @@ export function endedRunOf(ended: LineEnded, now: number): LoadEndedRun {
     demand: ended.demand,
     ...(ended.peakBytes === undefined ? {} : { peakBytes: ended.peakBytes }),
     readings: ended.readings,
+    ...(ended.countedSinceRestart ? { countedSinceRestart: true } : {}),
     endedAgoMs: Math.max(0, now - ended.ended),
     ...(waitedMs === undefined ? {} : { waitedMs }),
     ...(ranMs === undefined ? {} : { ranMs }),

@@ -30,7 +30,7 @@ import { z } from "zod";
 import { type StepRunner, unstepped } from "../freeze/passSteps";
 import type { JobStop } from "../jobs/jobManager";
 import { hostPlatform } from "../platform";
-import { ENDED_FILE, EndedRuns, type LineEnded, lineEndedOf } from "./loadEnded";
+import { ENDED_FILE, EndedRuns, type LineEnded, type LinePeak, lineEndedOf } from "./loadEnded";
 import { type LoadJobs, loadGroupExists, stopLoadGroup } from "./loadGroup";
 import { addReading, compareInLine, type InLine, taskHoldings } from "./loadOrder";
 import {
@@ -142,6 +142,8 @@ export type LoadJournalEntry = {
   peakBytes?: number;
   /** How many readings measured the running hold; 0 when the run ended before the first. */
   readings?: number;
+  /** The app restarted while the hold ran, so its peak and readings count only readings since. */
+  countedSinceRestart?: true;
   why?: string;
 };
 
@@ -272,6 +274,16 @@ export class LoadLine {
    * a move still takes such a hold out of the line ("A task that moves").
    */
   private readonly granted = new Set<string>();
+  /**
+   * When this host lifetime last answered each hold's wrapper that it starts, on the
+   * wall clock: on Windows its program is born after that (`tableLaunch`).
+   */
+  private readonly startTold = new Map<string, number>();
+  /**
+   * Holds saved running when this line started: their peak and readings count only
+   * this lifetime's readings, and a Windows one's program was born after its admission.
+   */
+  private readonly restoredRunning = new Set<string>();
   /** When this host lifetime admitted each running hold that is not yet granted. */
   private readonly admittedAt = new Map<string, number>();
   /**
@@ -395,7 +407,9 @@ export class LoadLine {
     for (const held of this.held) {
       this.track(held);
       if (held.launch) this.verified.set(held.id, this.now());
-      if (held.state === "running") this.granted.add(held.id);
+      if (held.state !== "running") continue;
+      this.granted.add(held.id);
+      this.restoredRunning.add(held.id);
     }
     // Saved once, so a later restart counts the same wait instead of starting it again.
     if (!this.failure && this.held.some((held) => held.joined === undefined)) {
@@ -549,6 +563,14 @@ export class LoadLine {
             .filter((held) => !predates(held) && this.programExited(held, byPid))
             .map((held) => [held.id, living.get(held.pid) ?? 0]),
         );
+        // Windows starts no receipt worker, so its runs' launches come from the table.
+        if (this.jobs())
+          this.runCalls.tableLaunches(
+            processes,
+            (held) =>
+              this.startTold.get(held.id) ??
+              (this.restoredRunning.has(held.id) ? held.admitted : undefined),
+          );
       }
       if (cpuWindow && observation.status === "sampled") {
         for (const held of this.held) {
@@ -593,7 +615,7 @@ export class LoadLine {
           hold: held.id,
           demand: held.demand,
           residentBytes: this.measuredMemory.get(held.id) ?? 0,
-          ...this.runCalls.peakFields(held),
+          ...this.peakOf(held),
           why: "its program exited; the reservation drops to what its processes use",
         });
       }
@@ -966,6 +988,7 @@ export class LoadLine {
     const answer = this.runOf(held.id);
     if (answer.state === "running") {
       this.granted.add(held.id);
+      this.startTold.set(held.id, this.wallNow());
       this.admittedAt.delete(held.id);
     }
     return answer;
@@ -1522,8 +1545,10 @@ export class LoadLine {
       // Whichever pass sees a cancelled run's group end first releases it, and
       // the cancel then finds nothing left to release: the reason stays the cancel.
       const reason = this.cancelling.has(held.id) ? CANCELLED_WHY : why;
-      const peak = this.runCalls.peakFields(held);
+      const peak = this.peakOf(held);
       this.peaks.delete(held.id);
+      this.restoredRunning.delete(held.id);
+      this.startTold.delete(held.id);
       if (held.state === "running")
         this.leftRuns.push({
           id: held.id,
@@ -1590,6 +1615,14 @@ export class LoadLine {
       leader.started !== held.started ||
       leader.exited === true
     );
+  }
+
+  /** A hold's peak for its journal entries and ended record, marked when a restart cut its count. */
+  private peakOf(held: Held): LinePeak {
+    const peak = this.runCalls.peakFields(held);
+    return held.state === "running" && this.restoredRunning.has(held.id)
+      ? { ...peak, countedSinceRestart: true }
+      : peak;
   }
 
   /** The runs that left this line that no home has kept yet (`EndedRuns.read`). */

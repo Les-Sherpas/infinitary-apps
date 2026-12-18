@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "windows-heavy-run-launch",
+      "kind": "fix",
+      "area": "crewmates",
+      "title": "Heavy runs on Windows no longer hold processors they do not use",
+      "body": "On Windows, a crewmate's heavy run kept its whole declared processor share for as long as it ran, so another run could wait in line while the computer had room for it. The line now sees the run's program start in its own reading of the computer's programs, as it does on Mac and Linux, and a few seconds later counts only what the run really uses.",
+      "noPicture": "This changes when a waiting heavy run on Windows starts, not any view or control.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": [
+    {
+      "id": "load-ended-restart",
+      "reason": "A heavy run's journal entry and ended record now say when an app restart cut its reading count; they are records for reading later, and no view shows them."
+    }
+  ]
+}

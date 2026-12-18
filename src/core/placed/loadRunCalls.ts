@@ -40,6 +40,37 @@ export const CANCELLED_GONE = {
 export const PEAK_WAIT_MS = 5_000;
 
 export type LoadReceipt = { hold: string; pid: number; payload: number; started: string };
+type Launch = NonNullable<Held["launch"]>;
+
+/**
+ * A Windows run's launch as one process table shows it, where no receipt
+ * comes (docs/heavy-runs.md, "On Windows"): the earliest-born living program
+ * in the run's job other than its living leader, born after `after`, on the
+ * wall clock `bornMs` reads. The leader starts its program only once told
+ * to, and each claim the line answers was born before its answer, so with
+ * `after` the moment the line last told it to start, no answered claim counts.
+ */
+export function tableLaunch(
+  held: Held,
+  rows: readonly ProcessReading[],
+  after: number,
+): Launch | undefined {
+  const leader = rows.find((row) => row.pid === held.pid);
+  if (leader?.group !== held.pid || leader.started !== held.started || leader.exited === true)
+    return undefined;
+  let first: ProcessReading | undefined;
+  for (const row of rows)
+    if (
+      row.group === held.pid &&
+      row.pid !== held.pid &&
+      row.exited !== true &&
+      row.bornMs !== undefined &&
+      row.bornMs > after &&
+      (first?.bornMs === undefined || row.bornMs < first.bornMs)
+    )
+      first = row;
+  return first && { pid: first.pid, started: first.started };
+}
 /**
  * What a cancel did: the run's state when it was stopped, and the last signal
  * its group took, or none when its group had already ended.
@@ -271,6 +302,29 @@ export class LoadRunCalls {
         return false;
       throw error;
     }
+  }
+
+  /**
+   * Saves each running hold's launch that this table shows (`tableLaunch`),
+   * as a receipt does, from the earliest birth `after` gives it, none for a
+   * hold that can take none; a failed save verifies nothing.
+   */
+  tableLaunches(rows: readonly ProcessReading[], after: (held: Held) => number | undefined): void {
+    const found = new Map<string, Launch>();
+    for (const held of this.host.held()) {
+      const since = held.state === "running" && !held.launch ? after(held) : undefined;
+      const launch = since === undefined ? undefined : tableLaunch(held, rows, since);
+      if (launch) found.set(held.id, launch);
+    }
+    if (!found.size) return;
+    this.host.commit(
+      this.host.held().map((row) => {
+        const launch = found.get(row.id);
+        return launch ? { ...row, launch } : row;
+      }),
+    );
+    const now = this.host.now();
+    for (const id of found.keys()) this.host.verified.set(id, now);
   }
 
   async receipt(taskId: string, input: LoadReceipt, permitted?: () => boolean): Promise<void> {
