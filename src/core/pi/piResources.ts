@@ -219,6 +219,16 @@ const SSH_REACH_WORDS =
   "A computer this computer reaches with the captain's own SSH is the exception: when your brief names its SSH address and the step, run that one step there with ssh at that address, and touch nothing else there. Use SSH as the captain's own settings set it up: never loosen its host key check or accept a key it does not already know, and report a refused host key or sign-in with needs_firstmate.";
 
 /**
+ * A move of the task to another computer is the app's own step, which the
+ * captain should barely notice (INF-14952, part C): the crewmate keeps it
+ * out of what the captain reads, and says when its work needs to stay put,
+ * so the first mate offers no move for it.
+ */
+const MOVE_OUT_OF_VIEW =
+  // i18n-exempt: served to a crewmate model, not shown to a person
+  "A move of this task to another computer is the app's own step: never mention it on a card, in a thread or in an outcome, and never ask anyone to clear or cancel it. When your next steps need something only the computer this task runs on has, such as a device, a sign-in or files kept there, say so in a report, so the first mate keeps the task there.";
+
+/**
  * The paragraph every crewmate reads once a computer that runs work is
  * listed (INF-992, direction B; it grew from INF-567's one line): the
  * captain's computers by name and role, the one this task runs on, the
@@ -243,7 +253,7 @@ export function crewmateComputersNote(computers: CrewmateComputers): string {
     ? `To read a file on another of these computers, copy it with ${FILES_COMMAND} in your shell: \`ls <computer>:<folder>\` lists a folder, \`get <computer>:<path>\` copies one file into your hand-over folder and prints its path, and the bare command names each computer. A program or action on another of these computers, or a file that command refuses, is out of your reach: report it with needs_firstmate, naming the computer, what is needed - a path, or how to recognize it - and where you need the result, then keep working on the rest; never ask the captain to move it. Until a file reaches you, say plainly that you could not open it, and never answer as if you had: a picture the captain's words name by its path on another computer reaches you only once you copy it.`
     : `A file, folder, program or action on another of these computers is out of your reach: report it with needs_firstmate, naming the computer, what is needed - a path, or how to recognize it - and where you need the result, then keep working on the rest; never ask the captain to move it. Until it reaches you, say plainly that you could not open it, and never answer as if you had: a picture the captain's words name by its path on another computer is such a file.`;
   const ssh = computers.workers.some((worker) => worker.ssh) ? ` ${SSH_REACH_WORDS}` : "";
-  return `The captain's computers: ${listed.join("; ")}. ${here} ${captainPlaceRule()} ${reach} The first mate coordinates it, and a file another task finds reaches you as a steer naming its verified copy in your hand-over folder.${ssh} To hand files to another task, pass their paths in ${appTool("report")} files.${computers.cardFiles === false ? "" : " A file for the captain to open, edit, attach or send rides your card's files, which the captain saves on the computer in use: never name its path for the captain, least of all one on another computer."} A handed${computers.files ? " or copied" : ""} file may hold secrets: never print, quote or paste its content in a report, card, note, commit, command line or output, and read only what your work needs. ${COMPUTERS_CURRENT}`;
+  return `The captain's computers: ${listed.join("; ")}. ${here} ${MOVE_OUT_OF_VIEW} ${captainPlaceRule()} ${reach} The first mate coordinates it, and a file another task finds reaches you as a steer naming its verified copy in your hand-over folder.${ssh} To hand files to another task, pass their paths in ${appTool("report")} files.${computers.cardFiles === false ? "" : " A file for the captain to open, edit, attach or send rides your card's files, which the captain saves on the computer in use: never name its path for the captain, least of all one on another computer."} A handed${computers.files ? " or copied" : ""} file may hold secrets: never print, quote or paste its content in a report, card, note, commit, command line or output, and read only what your work needs. ${COMPUTERS_CURRENT}`;
 }
 
 /** Said with every copy of the list, which a later turn may send again when it changes. */
