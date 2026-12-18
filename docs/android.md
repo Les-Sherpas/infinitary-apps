@@ -740,13 +740,16 @@ The foldable's postures are 1 closed, 2 half-opened and 3 opened; the emulator a
 
 `SceneTierJourney` joins, opens the 24-crewmate drift scene and watches the crew scene for 60 seconds, reading the `CrewScene` log: a window of frame counts and frame work every 5 seconds and each level the governor keeps.
 The scene draws on Home's empty stage from the join until the drift card takes the stage, for as long as the test home and the runner take to raise it, and stops while the card holds the stage, so the journey judges only the windows logged after it presses the card's Got it and leaves out the first two of those, the scene's start back on the stage.
-An emulator draws in software (SwiftShader) with two cores: a frame's work takes 140 to 550 ms where a phone's GPU takes a few, the scene starts at Light and steps down to Lean within four seconds on every shape, and the display reads 45 Hz where the shape asks for 90 and 60 Hz where it asks for 120.
+The journey watches with no accessibility service listening, as on a phone with none turned on, and fails if one listens during the minute.
+UiAutomator is itself an accessibility service, and while one listens the stage lays out a control per crewmate ten times a second ("The crew scene"), each a frame of the whole window that the emulator draws in software beside the scene; with it on, the scene drew a quarter to a half fewer frames, each with up to twice the work, and on a busy runner a few slow seconds took phone-high past its budget (INF-15026).
+So for the minute the journey's UiAutomation lets go of accessibility (`UiAutomation.FLAG_DONT_USE_ACCESSIBILITY`), and UiAutomator's next call takes it back.
+An emulator draws in software (SwiftShader) with two cores: a frame's work takes 40 to 550 ms where a phone's GPU takes a few, the scene starts at Light and steps down to Lean within four seconds on every shape, and the display reads 45 Hz where the shape asks for 90 and 60 Hz where it asks for 120.
 So a pass proves that:
 
 - the emulator is the memory and width class its shape names;
 - the scene runs for a minute on a screen of that size, steps down and settles at Lean or better with no crash;
 - the scene moves once animations are back on, in a process that read the animator scale while they were off, as the journey's own process does before it turns them on;
-- the work of a frame stays within the shape's `workP95BudgetUs`, 1.5 seconds, about twice the slowest window measured after the scene's start back on the stage (0.8 seconds at the worst), so a change that makes a frame much dearer fails.
+- the work of a frame stays within the shape's `workP95BudgetUs`, 1.5 seconds, about three times the slowest window measured after the scene's start back on the stage with no accessibility service listening (0.5 seconds at the worst), so a change that makes a frame much dearer fails while a few slow seconds of the shared runner pass.
 
 A pass does not prove that a phone holds Full, Light or Lean, that a real GPU or its driver draws the scene correctly, how hot a phone gets, or a 90 or 120 Hz display.
 Those rest on the pen agreement tests, the scene levels' own JVM tests and Play's pre-launch report, and the Full, Light and Lean targets above wait for a real phone's reading from the closed test.
