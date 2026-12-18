@@ -346,6 +346,53 @@ function askVia(state: unknown, button: string): PanelAskVia {
   return by?.[button] === "click" ? "click" : "key";
 }
 
+/** The letters the window held for a button's latest press while this page was being born. */
+function typedAheadOf(state: unknown, button: string): string {
+  const typed = (state as { typedAhead?: Record<string, unknown> } | null)?.typedAhead?.[button];
+  return typeof typed === "string" ? typed : "";
+}
+
+/** How long typed-ahead letters wait for the ask to put focus in a field. */
+export const TYPE_AHEAD_FOCUS_MS = 2_000;
+
+const typable = (element: Element | null): element is HTMLInputElement | HTMLTextAreaElement =>
+  element instanceof HTMLTextAreaElement ||
+  (element instanceof HTMLInputElement &&
+    ["text", "search", "url", "email", "tel", "password", ""].includes(element.type));
+
+/**
+ * Types `text` into the field the ask put focus in, as a person's typing
+ * would: at the caret, with an input event a panel's own handler hears.
+ * The ask's handler may focus the field only after it renders, so a field
+ * that takes focus within `TYPE_AHEAD_FOCUS_MS` gets it; an ask that
+ * focuses no field leaves the letters unused (src/renderer/src/plugins/typedAhead.ts).
+ */
+export function typeAhead(text: string, doc: Document = document): void {
+  if (text === "") return;
+  const put = (field: HTMLInputElement | HTMLTextAreaElement) => {
+    const at = field.selectionStart ?? field.value.length;
+    field.setRangeText(text, at, field.selectionEnd ?? at, "end");
+    field.dispatchEvent(
+      new InputEvent("input", { bubbles: true, inputType: "insertText", data: text }),
+    );
+  };
+  if (typable(doc.activeElement)) {
+    put(doc.activeElement);
+    return;
+  }
+  const focused = (event: FocusEvent) => {
+    if (!typable(event.target as Element | null)) return;
+    done();
+    put(event.target as HTMLInputElement | HTMLTextAreaElement);
+  };
+  const timer = setTimeout(() => done(), TYPE_AHEAD_FOCUS_MS);
+  const done = () => {
+    clearTimeout(timer);
+    doc.removeEventListener("focusin", focused, true);
+  };
+  doc.addEventListener("focusin", focused, true);
+}
+
 /** F6's asks for focus, counted in the host's view state (`focus`). */
 function focusCount(state: unknown): number {
   const focus = (state as { focus?: unknown } | null)?.focus;
@@ -373,6 +420,7 @@ function frameAsks(bridge: FrameBridgeApi): PanelAsks {
         const via = askVia(state, button);
         if (listeners.size === 0) unheard = { button, via };
         for (const listener of [...listeners]) listener(button, via);
+        typeAhead(typedAheadOf(state, button));
       }
     }
     seen = counts;

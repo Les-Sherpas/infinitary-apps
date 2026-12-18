@@ -30,6 +30,7 @@ import { onPanelAsk, onPanelFocus } from "../plugins/panelCards";
 import { noteEndedReads } from "../plugins/panelLetGo";
 import { usePanelView } from "../plugins/panelPoint";
 import { panelRail } from "../plugins/panelRail";
+import { takeTypedAhead } from "../plugins/typedAhead";
 import { viewPanelChanges } from "../plugins/panelSettings";
 import { FRAME_PANEL_MAX_AUTO_HEIGHT } from "../plugins/Rail";
 import { usePanelCollapsed } from "../plugins/railStore";
@@ -279,8 +280,15 @@ function useGrants(content: FramedPanelContent) {
   );
 }
 
-/** The presses of each header button, counted, and how the latest of each came. */
-type AskCounts = { counts: Record<string, number>; via: Record<string, PanelAskVia> };
+/**
+ * The presses of each header button, counted, how the latest of each came,
+ * and the letters typed after it while its page was being born.
+ */
+type AskCounts = {
+  counts: Record<string, number>;
+  via: Record<string, PanelAskVia>;
+  typed: Record<string, string>;
+};
 
 export function FramedPanelBody({ content }: { content: FramedPanelContent }) {
   const theme = useShellStore((s) => s.theme);
@@ -315,7 +323,7 @@ export function FramedPanelBody({ content }: { content: FramedPanelContent }) {
   const frame = useFrameOf(holder);
   const page = usePage(content, frame);
   const [born, setBorn] = useState(false);
-  const [asks, setAsks] = useState<AskCounts>({ counts: {}, via: {} });
+  const [asks, setAsks] = useState<AskCounts>({ counts: {}, via: {}, typed: {} });
   const [focus, setFocus] = useState(0);
   // A press of a header button that puts up no card, heard once the panel's
   // document is born, drawn or not: a page that lists nothing draws nothing
@@ -329,9 +337,12 @@ export function FramedPanelBody({ content }: { content: FramedPanelContent }) {
       // its page kept running out of sight: its frame takes focus once it shows.
       requestAnimationFrame(() => {
         focusFrame(frame());
+        // Taken once the frame has focus, so the next letter goes to the page itself.
+        const typed = takeTypedAhead(id);
         setAsks((now) => ({
           counts: { ...now.counts, [button]: (now.counts[button] ?? 0) + 1 },
           via: { ...now.via, [button]: via },
+          typed: { ...now.typed, [button]: typed },
         }));
       });
     });
@@ -366,7 +377,16 @@ export function FramedPanelBody({ content }: { content: FramedPanelContent }) {
   // Its place as this page is born (`rail.kept`): a later keep is for the next page.
   const [kept] = useState(() => panelRail.kept(drawn));
   const state = useMemo(
-    () => ({ asks: asks.counts, askedBy: asks.via, focus, view, collapsed, keys, kept }),
+    () => ({
+      asks: asks.counts,
+      askedBy: asks.via,
+      typedAhead: asks.typed,
+      focus,
+      view,
+      collapsed,
+      keys,
+      kept,
+    }),
     [asks, focus, view, collapsed, keys, kept],
   );
   return (
