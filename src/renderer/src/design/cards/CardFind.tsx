@@ -52,7 +52,7 @@ export const FIND_ICON = (
   </svg>
 );
 
-/** The magnifying glass just before Maximize; nothing while the field is open or where the stage lends no find. */
+/** The magnifying glass before Maximize, with the card menu between them where a card has one; nothing while the field is open or where the stage lends no find. */
 export function CardFindButton() {
   const find = useContext(CardFindContext);
   if (!find || find.open) return null;
