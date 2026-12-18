@@ -195,46 +195,73 @@ describe("a refused call", () => {
 });
 
 /**
- * Intent: INF-14424. On INF-9709's alpha day ten crewmate sessions passed
- * `report --files '["/abs/x.md"]'`; the bridge sent the array's text as one
- * path, and the refusal never named the repeated flag or `--files-json`.
+ * Intent: INF-14424, then INF-14533's approved part `json-array`. On INF-9709's
+ * alpha day ten crewmate sessions passed `report --files '["/abs/x.md"]'`; the
+ * bridge sent the array's text as one path. INF-14424 refused it, and on the
+ * second alpha day that refusal still fired on 12 of Claude's 94 refused reports
+ * and cards and 3 of Pi's 11, so one JSON array of strings given alone now runs
+ * as the flag's -json form, and every other array is still refused.
  */
 describe("a list flag given a JSON array", () => {
-  it("is refused before the call, naming the repeated flag and its -json form", async () => {
-    const res = await run("infinitary-task-axi", [
-      "report",
-      "--text",
-      "Done",
-      "--summary",
-      "Shipped",
+  const REPORT = ["report", "--text", "Done", "--summary", "Shipped"];
+
+  it("runs one array of strings given alone as the flag's -json form", async () => {
+    const files = await run("infinitary-task-axi", [
+      ...REPORT,
       "--files",
-      '["/Users/me/evidence/rules.md"]',
+      '["/Users/me/evidence/rules.md","/Users/me/evidence/summary.txt"]',
+    ]);
+    expect(files.exitCode).toBe(0);
+    expect(files.calls[0]?.params.files).toEqual([
+      "/Users/me/evidence/rules.md",
+      "/Users/me/evidence/summary.txt",
+    ]);
+
+    const waits = await run("infinitary-task-axi", [...REPORT, "--waits-on", '["INF-1"]']);
+    const waitsJson = await run("infinitary-task-axi", [...REPORT, "--waits-on-json", '["INF-1"]']);
+    expect(waits.exitCode).toBe(0);
+    expect(waits.calls[0]?.params.waits_on).toEqual(["INF-1"]);
+    expect(waits.calls).toEqual(waitsJson.calls);
+  });
+
+  it("refuses an array whose items are not all strings, naming the passing forms", async () => {
+    const res = await run("infinitary-task-axi", [
+      ...REPORT,
+      "--files",
+      '["/Users/me/evidence/rules.md", 2]',
     ]);
     expect(res.exitCode).toBe(2);
     expect(res.out.error).toBe(
-      `--files takes one item each time it is given, not a JSON array: repeat --files for each item, or give the array to --files-json`,
+      `--files takes one item each time it is given, or one JSON array of strings given alone: repeat --files for each item, or give the array to --files-json`,
+    );
+    expect(res.calls).toEqual([]);
+  });
+
+  it("refuses an array given beside other items of the same flag", async () => {
+    const res = await run("infinitary-task-axi", [
+      ...REPORT,
+      "--files",
+      '["/Users/me/evidence/rules.md"]',
+      "--files",
+      "/Users/me/evidence/summary.txt",
+    ]);
+    expect(res.exitCode).toBe(2);
+    expect(res.out.error).toBe(
+      `--files takes one item each time it is given, or one JSON array of strings given alone: repeat --files for each item, or give the array to --files-json`,
     );
     expect(res.calls).toEqual([]);
   });
 
   it("still takes repeated items and the array through its -json form", async () => {
     const repeated = await run("infinitary-task-axi", [
-      "report",
-      "--text",
-      "Done",
-      "--summary",
-      "Shipped",
+      ...REPORT,
       "--files",
       "/Users/me/evidence/rules.md",
       "--files",
       "/Users/me/evidence/summary.txt",
     ]);
     const json = await run("infinitary-task-axi", [
-      "report",
-      "--text",
-      "Done",
-      "--summary",
-      "Shipped",
+      ...REPORT,
       "--files-json",
       '["/Users/me/evidence/rules.md","/Users/me/evidence/summary.txt"]',
     ]);
