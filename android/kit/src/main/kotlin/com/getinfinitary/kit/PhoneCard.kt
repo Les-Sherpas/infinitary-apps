@@ -29,6 +29,20 @@ class PhoneCard private constructor(val value: JsonObject) {
      */
     fun label(action: JsonElement): String? = action["label"].text?.let { PhoneWords.cardText(it, body) }
 
+    /**
+     * A live note's one button, Done or Got it, in the app's language from the fact the computer sent beside its label, as
+     * the Mac's `wordedNoteDone` and the iPhone's `noteDone`; the label as sent by a computer from before that fact. Null
+     * on a card the computer gave no such button.
+     */
+    val noteDoneLabel: String?
+        get() {
+            val done = value["noteDone"]
+            val label = done["label"].text ?: return null
+            val said = done["said"]["label"]?.takeUnless { it.isNull } ?: return label
+            val fact = runCatching { PhoneSaid.read(said) }.getOrNull() ?: return label
+            return PhoneWords.word(fact) ?: label
+        }
+
     val author: String get() = value["author"].text!!
     val meta: String? get() = value["meta"].text
     val firstmateModelChip: String? get() {
