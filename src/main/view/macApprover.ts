@@ -131,6 +131,8 @@ const CONFIRM_HERE = "secret-enroll-confirm-here";
 export class MacApprover {
   private held: HeldApproverKey | null | undefined;
   private reading: Promise<void> | null = null;
+  /** A refresh was asked while a read was out, so another read follows it. */
+  private again = false;
   private native: MacApproverHost | null | undefined;
   private signing: ApproverSigner | undefined;
   private touchIdSigning: ApproverSigner | undefined;
@@ -190,13 +192,32 @@ export class MacApprover {
   /**
    * Read this Mac's standing on the home and offer its key once the captain
    * asked for it, and read which waiting brings hand kept keys to their
-   * program, in a window with no approver too.
+   * program, in a window with no approver too. Settles once a read that
+   * started after this call has ended.
    */
   refresh(): Promise<void> {
-    this.reading ??= this.read().finally(() => {
-      this.reading = null;
-    });
+    if (this.reading) {
+      // The read now out may have been answered before the home changed: the
+      // home raises the setup card and pushes from inside this Mac's own key
+      // offer (#1253). One more read follows, however many pushes arrive
+      // meanwhile.
+      this.again = true;
+      return this.reading;
+    }
+    this.reading = this.reads();
     return this.reading;
+  }
+
+  private async reads(): Promise<void> {
+    try {
+      do {
+        this.again = false;
+        await this.read();
+      } while (this.again);
+    } finally {
+      // Cleared in the same step that saw no more asked, so a later refresh starts a read of its own.
+      this.reading = null;
+    }
   }
 
   /**

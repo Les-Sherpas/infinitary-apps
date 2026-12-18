@@ -1092,4 +1092,146 @@ describe("a computer that sets up an approver on a home that cannot confirm", ()
     expect(answer.asked).toBe(1);
     expect((await w.settings.view()).devices).toMatchObject([{ label: "Planning iPhone" }]);
   });
+
+  // Intent: outside request #1253 - in a Mac window controlling a first mate on
+  // a Linux computer with no screen, turning on the Mac's own Approves secret
+  // uses drew its setup card with only Not now, never Confirm and allow. The
+  // home raises the card and pushes its change from inside the window's own key
+  // offer, and that push reaches the window before the offer's answer, while
+  // the window's read is still out.
+  it("offers Confirm and allow for its own setup when the home's push arrives during its key offer (#1253)", async () => {
+    const w = world();
+    await w.settings.put(INPUT);
+    w.homeCanConfirm(false);
+    const answer = { value: true, asked: 0 };
+    const custody = disposableCustody();
+    const reach = linked(w);
+    let pushes = 0;
+    const mac: MacApprover = new MacApprover({
+      host: () => ({ custody, authentication: own({ value: true, asked: 0 }) }),
+      label: () => "Studio Mac",
+      home: () => "MacBook Pro",
+      invoke: async (channel, args) => {
+        const answered = await reach(channel, args);
+        if (channel === "inf:secrets:enroll") {
+          pushes += 1;
+          void mac.refresh();
+        }
+        return answered;
+      },
+      authentication: () => own(answer),
+    });
+    await asAView(() => w.settings.action({ kind: "ask-phone", paired: PAIRED }), LISTS);
+    // The switch's push; the home's push for the card follows inside the read it starts.
+    await mac.refresh();
+    expect(pushes).toBe(1);
+    const card = w.cards.at(-1);
+    expect(card?.title).toBe(SECRET_DEVICE_WORDS.enrollTitle("Studio Mac"));
+    const [shown] = mac.shown([card]) as [Raised];
+    expect(shown.actions.map((action) => action.label)).toEqual([
+      SECRET_DEVICE_WORDS.confirm,
+      SECRET_DEVICE_WORDS.notNow,
+    ]);
+    expect(await mac.act(card?.id ?? "", shown.actions[0]?.id ?? "")).toEqual({});
+    expect(answer.asked).toBe(1);
+    expect((await w.settings.ready())?.protected.authority()?.devices).toMatchObject([
+      { label: "Studio Mac", paired: PAIRED, confirmedOn: PAIRED },
+    ]);
+  });
+
+  // Formal verification for #1253's fix, a bounded check on the real
+  // MacApprover. Its rules: a window never has two reads of the home out at
+  // once; each refresh (a push heard) settles only after a read that started
+  // after it has ended, so the window ends on the home's latest state; and any
+  // number of refreshes asked while one read is out add one more read, not one
+  // each. Cases: every order of up to 10 steps, each a push (the home's state
+  // changes, then the window refreshes) or the home answering the read out,
+  // then the home answering until none is out. The home answers each read
+  // with its state when the read was asked: a setup card for the window to
+  // confirm after an odd number of pushes (switch on), none after an even
+  // number (switch off), from the real home's own answers.
+  it("reads again once after pushes heard mid-read, and never two reads at once, in every order of up to 10 steps", async () => {
+    const w = world();
+    await w.settings.put(INPUT);
+    w.homeCanConfirm(false);
+    const read = () => asAView(() => w.settings.approvals("unenrolled"), LISTS);
+    const off = await read();
+    await asAView(() => w.settings.action({ kind: "ask-phone", paired: "an-iphone" }), LISTS);
+    const key = generateKeyPairSync("ec", { namedCurve: "prime256v1" })
+      .publicKey.export({ format: "der", type: "spki" })
+      .toString("base64");
+    await asAView(
+      () => w.settings.enroll({ device: "iphone-key", label: "Planning iPhone", key }),
+      { view: "an-iphone" },
+    );
+    const on = await read();
+    const card = w.cards.at(-1);
+    expect(off.confirmHere ?? []).toEqual([]);
+    expect(on.confirmHere?.map((one) => one.card)).toEqual([card?.id]);
+    const flush = () => new Promise((resolve) => setImmediate(resolve));
+
+    let orders = 0;
+    for (let length = 1; length <= 10; length += 1) {
+      for (let bits = 0; bits < 2 ** length; bits += 1) {
+        const steps = [...Array(length).keys()].map((i) => ((bits >> i) & 1 ? "push" : "answer"));
+        const where = steps.join(",");
+        orders += 1;
+        let version = 0;
+        const out: { at: number; answer: (value: SecretApprovals) => void }[] = [];
+        const ended: number[] = [];
+        let asked = 0;
+        const channels = new Set<string>();
+        const mac = new MacApprover({
+          host: () => undefined,
+          label: () => "Studio PC",
+          home: () => "MacBook Pro",
+          invoke: (channel) => {
+            channels.add(channel);
+            asked += 1;
+            const at = version;
+            return new Promise((resolve) => out.push({ at, answer: resolve }));
+          },
+        });
+        const settled: Promise<void>[] = [];
+        const answerOne = async () => {
+          const call = out.shift();
+          if (!call) return;
+          const before = asked;
+          ended.push(call.at);
+          call.answer(call.at % 2 ? on : off);
+          await flush();
+          // A push heard while this read was out starts one read now; none heard, none starts.
+          expect(asked - before, where).toBe(version > call.at ? 1 : 0);
+        };
+        for (const step of steps) {
+          if (step === "push") {
+            const idle = out.length === 0;
+            const before = asked;
+            version += 1;
+            const pushed = version;
+            settled.push(
+              mac.refresh().then(() => {
+                expect(
+                  ended.some((at) => at >= pushed),
+                  where,
+                ).toBe(true);
+              }),
+            );
+            await flush();
+            expect(asked - before, where).toBe(idle ? 1 : 0);
+          } else await answerOne();
+          expect(out.length, where).toBeLessThanOrEqual(1);
+        }
+        for (let i = 0; i < 3 && out.length; i += 1) await answerOne();
+        expect(out, where).toEqual([]);
+        expect([...channels], where).toEqual(version ? ["inf:secrets:approvals"] : []);
+        await Promise.all(settled);
+        const [shown] = mac.shown([card]) as [Raised];
+        expect(shown.actions[0]?.label === SECRET_DEVICE_WORDS.confirm, where).toBe(
+          version % 2 === 1,
+        );
+      }
+    }
+    expect(orders).toBe(2 ** 11 - 2);
+  });
 });
