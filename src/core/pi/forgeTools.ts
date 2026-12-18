@@ -544,7 +544,7 @@ export function readWorkflowToolFor(mode?: AppToolWordsMode) {
       "Read project CI evidence via the app's sign-in. runId alone reads name, state, version, link, attempt and latest-attempt jobs/failures.",
       "A short read watches a running run (up to 3h, 5 runs/task), waking on first failure and completion; end your turn, never sleep or loop (already-read results send no wake).",
       "Over 100 jobs are read; the answer counts omissions.",
-      "jobId reads run/version, steps and numbered log lines from 1-based offset (default 1), up to limit (default 200, max 500) and 20,000 chars (nextOffset continues; lines >2,000 chars clipped; logs >8 MiB refused; offset/limit need jobId).",
+      "jobId reads run/version, steps and numbered log lines from 1-based offset (default 1), up to limit and 20,000 chars (nextOffset continues; lines >2,000 chars clipped; logs >8 MiB refused; offset/limit need jobId).",
       "GitHub runId is an Actions run; GitLab is pipeline/job; Bitbucket is build number and 1-based step.",
       `Find runs via ${appTool("github_read", mode)}: GitHub GET /repos/{owner}/{repo}/actions/runs?head_sha=<full commit id> (untouched main for baseline), GitLab GET /projects/{id}/pipelines?sha=<full commit id>, Bitbucket GET /repositories/{workspace}/{repo_slug}/pipelines?sort=-created_on (match target.commit.hash).`,
       "Bitbucket DC has no runs/logs: read build status links.",
@@ -559,7 +559,15 @@ export function readWorkflowToolFor(mode?: AppToolWordsMode) {
         }),
       ),
       offset: Type.Optional(Type.Integer({ minimum: 1 })),
-      limit: Type.Optional(Type.Integer({ minimum: 1, maximum: 500 })),
+      // The call template shows this as --limit's placeholder (64 characters at most), so a
+      // session sees the cap before its first log read rather than in a refusal.
+      limit: Type.Optional(
+        Type.Integer({
+          minimum: 1,
+          maximum: 500,
+          description: "Log lines per page: 1 to 500, default 200",
+        }),
+      ),
     }),
     bind: ({ onReadWorkflow }) =>
       onReadWorkflow &&
@@ -585,7 +593,12 @@ export function downloadArtifactToolFor(mode?: AppToolWordsMode) {
     ].join(" "),
     parameters: Type.Object({
       runId: Type.Integer({ minimum: 1 }),
-      artifactId: Type.Integer({ minimum: 1 }),
+      // The call template shows this as --artifact-id's placeholder only within 64 characters in
+      // commands words; shown <artifactId> beside [--list], sessions sent 0 to list a run's artifacts.
+      artifactId: Type.Integer({
+        minimum: 1,
+        description: `From ${appTool("github_read", mode)} of run artifacts; list needs it`,
+      }),
       file: Type.Optional(Type.String({ minLength: 1, maxLength: 4096 })),
       list: Type.Optional(Type.Boolean()),
       files: Type.Optional(Type.Array(Type.String({ minLength: 1 }), { minItems: 1 })),

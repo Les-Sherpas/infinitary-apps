@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "forge-templates-name-artifact-id-and-log-cap",
+      "reason": "Changes only what a crewmate is told about the forge workflow and artifact commands: where an artifact id comes from and the log read's 500-line cap; no person sees a result of it beyond fewer refused crew calls."
+    }
+  ]
+}
