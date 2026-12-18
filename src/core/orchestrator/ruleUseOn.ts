@@ -12,7 +12,10 @@ export type RuleStop = { words: string; by: "connection" | "use-on" };
  * integration not paused, and a rule of its own (not a hold's) on a project
  * the connection's Use on lists.
  */
-export function looksAt(record: RuleFacts, listened: ListenedEvent | undefined): listened is ListenedEvent {
+export function looksAt(
+  record: RuleFacts,
+  listened: ListenedEvent | undefined,
+): listened is ListenedEvent {
   return (
     !!listened &&
     listened.connection === record.connection &&
@@ -30,7 +33,10 @@ export function ruleWordsUnderUseOn(found: Pick<ListenedEvent, "name" | "useOn">
 }
 
 /** Whether the connection's Use on lets a rule of `project` listen (docs/integrations.md, "Use on"). */
-export function letsUnderUseOn(listened: Pick<ListenedEvent, "useOn">, project: string | null): boolean {
+export function letsUnderUseOn(
+  listened: Pick<ListenedEvent, "useOn">,
+  project: string | null,
+): boolean {
   return listened.useOn !== "unread" && usedOn(listened.useOn, project);
 }
 
@@ -45,6 +51,7 @@ export function ruleStop(record: RuleFacts, found: ListenedEvent): RuleStop | un
       ? undefined
       : { words: ruleWordsUnderUseOn(found), by: "use-on" };
   return {
+    // i18n-exempt: served to the first mate in English; Settings words each stop by `by`
     words:
       record.connection === undefined
         ? "It was saved before the app could tell one connection from another, so it waits until its integration is picked again."
