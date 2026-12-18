@@ -360,15 +360,54 @@ const typable = (element: Element | null): element is HTMLInputElement | HTMLTex
   (element instanceof HTMLInputElement &&
     ["text", "search", "url", "email", "tel", "password", ""].includes(element.type));
 
+const plainLetter = (event: KeyboardEvent): boolean =>
+  !event.metaKey &&
+  !event.ctrlKey &&
+  !event.altKey &&
+  !event.isComposing &&
+  [...event.key].length === 1;
+
 /**
- * Types `text` into the field the ask put focus in, as a person's typing
- * would: at the caret, with an input event a panel's own handler hears.
- * The ask's handler may focus the field only after it renders, so a field
- * that takes focus within `TYPE_AHEAD_FOCUS_MS` gets it; an ask that
- * focuses no field leaves the letters unused (src/renderer/src/plugins/typedAhead.ts).
+ * Letters typed into this page while no field holds focus, since it last
+ * took the window's focus. The window stops holding letters when it gives
+ * the frame focus, a moment before the ask reaches the page and the page
+ * focuses its field; a letter typed in that moment lands here, and
+ * `typeAhead` puts it after the window's.
  */
-export function typeAhead(text: string, doc: Document = document): void {
-  if (text === "") return;
+const strays = new WeakMap<Document, string[]>();
+
+export function noteStrayLetters(doc: Document = document): () => void {
+  const letters: string[] = [];
+  strays.set(doc, letters);
+  const view = doc.defaultView;
+  const focused = () => {
+    letters.length = 0;
+  };
+  const key = (event: KeyboardEvent) => {
+    if (plainLetter(event) && !typable(doc.activeElement)) letters.push(event.key);
+  };
+  view?.addEventListener("focus", focused);
+  doc.addEventListener("keydown", key, true);
+  return () => {
+    view?.removeEventListener("focus", focused);
+    doc.removeEventListener("keydown", key, true);
+  };
+}
+
+/**
+ * Types the window's held letters into the field the ask put focus in, as
+ * a person's typing would: at the caret, with an input event a panel's own
+ * handler hears, followed by the letters that landed in the page before
+ * its field took focus. The ask's handler may focus the field only after
+ * it renders, so letters typed meanwhile join them, and a field that takes
+ * focus within `TYPE_AHEAD_FOCUS_MS` gets them; an ask that focuses no
+ * field leaves them unused (src/renderer/src/plugins/typedAhead.ts).
+ */
+export function typeAhead(held: string, doc: Document = document): void {
+  if (held === "") return;
+  const landed = strays.get(doc);
+  let text = held + (landed?.join("") ?? "");
+  if (landed) landed.length = 0;
   const put = (field: HTMLInputElement | HTMLTextAreaElement) => {
     const at = field.selectionStart ?? field.value.length;
     field.setRangeText(text, at, field.selectionEnd ?? at, "end");
@@ -385,12 +424,23 @@ export function typeAhead(text: string, doc: Document = document): void {
     done();
     put(event.target as HTMLInputElement | HTMLTextAreaElement);
   };
+  const key = (event: KeyboardEvent) => {
+    if (!plainLetter(event)) return;
+    text += event.key;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+  };
+  // On the window, whose capture runs before the document's: a letter kept
+  // here must not also be noted as landed (`noteStrayLetters`).
+  const view = doc.defaultView;
   const timer = setTimeout(() => done(), TYPE_AHEAD_FOCUS_MS);
   const done = () => {
     clearTimeout(timer);
     doc.removeEventListener("focusin", focused, true);
+    view?.removeEventListener("keydown", key, true);
   };
   doc.addEventListener("focusin", focused, true);
+  view?.addEventListener("keydown", key, true);
 }
 
 /** F6's asks for focus, counted in the host's view state (`focus`). */
@@ -404,6 +454,7 @@ function frameAsks(bridge: FrameBridgeApi): PanelAsks {
   // which the bridge keeps - and has heard since: only a count that moves
   // past it is a new ask, even one pushed before the panel's module loaded.
   const born = bridge.birthState ?? null;
+  if (typeof document !== "undefined") noteStrayLetters();
   let seen: Record<string, number> | null = born === null ? null : askCounts(born);
   let seenFocus: number | null = born === null ? null : focusCount(born);
   const listeners = new Set<(button: string, via: PanelAskVia) => void>();

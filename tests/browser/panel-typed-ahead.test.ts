@@ -1,12 +1,13 @@
 import { expect, test } from "vitest";
 import { userEvent } from "vitest/browser";
-import { typeAhead } from "../../src/renderer/src/frameRealm/panelProps";
+import { noteStrayLetters, typeAhead } from "../../src/renderer/src/frameRealm/panelProps";
 import { holdTypedAhead, takeTypedAhead } from "../../src/renderer/src/plugins/typedAhead";
 
 /**
  * Find a task pressed as the first key after the Tasks panel's page was let
  * go, with its words typed at once (this change's live proof: only the
- * last letter reached the search). The window holds the letters typed
+ * last letter reached the search, and once the window held them, one letter
+ * typed as the frame took focus still went astray: "proe 4"). The window holds the letters typed
  * while the page is born and the page types them into the field its ask
  * focuses (docs/ui-plugins.md, "A panel let go").
  */
@@ -48,5 +49,25 @@ test("the page types held letters into the field its ask focuses after it render
   expect(heard).toEqual(["probe 4"]);
   await userEvent.keyboard("2");
   expect(search.value).toBe("probe 42");
+  search.remove();
+});
+
+test("letters typed into the page before its field takes focus follow the window's, once", async () => {
+  const stop = noteStrayLetters();
+  const search = document.createElement("input");
+  search.type = "search";
+  document.body.append(search);
+  (document.activeElement as HTMLElement | null)?.blur();
+  await userEvent.keyboard("b");
+  typeAhead("pro");
+  await userEvent.keyboard("e");
+  search.focus();
+  expect(search.value).toBe("probe");
+  search.blur();
+  search.value = "";
+  typeAhead("x");
+  search.focus();
+  expect(search.value).toBe("x");
+  stop();
   search.remove();
 });
