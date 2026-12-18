@@ -192,6 +192,31 @@ describe("a quiet call", () => {
     });
   });
 
+  it("keeps the person's turn before the voice's reply when the provider writes it out mid-reply", async () => {
+    // A live GPT-Realtime call's order: the provider takes the turn, the voice
+    // starts its reply, the person's transcript comes, the reply goes on; a
+    // later turn the provider writes out nothing for is told as nothing.
+    const { session, sessions } = await harness();
+    const first = sessions[0];
+    first?.events.taken?.("item_Ew8PWLM7fM7WirZqLEnFp");
+    first?.events.said("On");
+    first?.events.heard(
+      "Please check whether the latest build on main passed.",
+      "item_Ew8PWLM7fM7WirZqLEnFp",
+    );
+    first?.events.said(" it, I’ll check the latest build.");
+    first?.events.taken?.("item_Ew8PZbdjj7ieBMxpBQtEr");
+    first?.events.said("Still there?");
+    await vi.advanceTimersByTimeAsync(TIMES.quietMs + TICK);
+    session.sendAudio(piece(1, true));
+    await vi.advanceTimersByTimeAsync(0);
+    expect(sessions[1]?.carry?.said).toEqual([
+      { role: "USER", text: "Please check whether the latest build on main passed." },
+      { role: "ASSISTANT", text: "On it, I’ll check the latest build." },
+      { role: "ASSISTANT", text: "Still there?" },
+    ]);
+  });
+
   it("tells the conversation again once the provider's handle has expired", async () => {
     const { session, sessions } = await harness({ limits: { resumeMs: 5_000 } });
     sessions[0]?.events.resumable?.("conv-1");

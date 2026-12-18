@@ -88,11 +88,16 @@ type Piece =
  */
 function addSaid(said: Said[], role: Said["role"], text: string): void {
   const last = said.at(-1);
-  if (last?.role === role) {
+  if (last?.role === role && last.text) {
     const spaced = /\s$/.test(last.text) || /^\s/.test(text);
     const whole = role === "USER" || /[.!?,]$/.test(last.text);
     last.text += spaced || !whole ? text : ` ${text}`;
-  } else said.push({ role, text: text.trimStart() });
+  } else if (last?.role === role) last.text = text.trimStart();
+  else said.push({ role, text: text.trimStart() });
+  trimSaid(said);
+}
+
+function trimSaid(said: Said[]): void {
   let bytes = said.reduce((sum, turn) => sum + Buffer.byteLength(turn.text), 0);
   while (bytes > SAID_BYTES && said.length > 1)
     bytes -= Buffer.byteLength(said.shift()?.text ?? "");
@@ -112,6 +117,13 @@ export async function openQuietVoice(input: {
     moveByMs: MOVE_BY_MS,
   };
   const said: Said[] = [];
+  /**
+   * The person's turns the provider took and has not written out yet, by its
+   * id for each, each already in `said` where it was taken: a realtime
+   * transcript can come after the voice's reply, and a new session is told the
+   * person's words before it.
+   */
+  const unwritten = new Map<string, Said>();
   /** Which session asked each request, and in what words. */
   const asked = new Map<string, { session: number; request: string }>();
   const sessions = new WeakMap<VoiceSession, number>();
@@ -188,10 +200,15 @@ export async function openQuietVoice(input: {
       cut: () => {
         if (live()) events.cut();
       },
-      heard: (text) => {
+      heard: (text, item) => {
         if (!live()) return;
         active = Date.now();
-        addSaid(said, "USER", text);
+        const place = item === undefined ? undefined : unwritten.get(item);
+        if (place && item !== undefined) {
+          unwritten.delete(item);
+          place.text = text.trim();
+          trimSaid(said);
+        } else addSaid(said, "USER", text);
         events.heard(text);
       },
       said: (text) => {
@@ -204,10 +221,15 @@ export async function openQuietVoice(input: {
         asked.set(call.id, { session: number, request: call.request });
         events.work(call);
       },
-      taken: () => {
+      taken: (item) => {
         if (!live()) return;
         endTurn();
         answerOwed = true;
+        if (item !== undefined) {
+          const place: Said = { role: "USER", text: "" };
+          said.push(place);
+          unwritten.set(item, place);
+        }
       },
       // A session that is closing still reports what it cost.
       usage: (usage) => events.usage(usage),
@@ -225,6 +247,7 @@ export async function openQuietVoice(input: {
 
   const opening = async (carry: Carry | undefined): Promise<VoiceSession> => {
     const number = ++current;
+    unwritten.clear();
     resume = carry?.resume;
     ending = false;
     let opened: VoiceSession;
@@ -254,7 +277,7 @@ export async function openQuietVoice(input: {
       limits.resumeMs !== undefined &&
       Date.now() - closedAt < limits.resumeMs;
     const carry: Carry = {
-      said: [...said],
+      said: said.filter((turn) => turn.text),
       ...(note !== undefined ? { card: note } : {}),
       ...(stillResumes ? { resume } : {}),
     };

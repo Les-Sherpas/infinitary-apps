@@ -20,8 +20,12 @@ export type VoiceEvents = {
   audio(pcm: Buffer): void;
   /** The captain talked over the voice: whatever still plays stops. */
   cut(): void;
-  /** Words the provider heard the captain say. */
-  heard(text: string): void;
+  /**
+   * Words the provider heard the captain say. `item` is the provider's id for
+   * the turn they belong to, as a realtime transcript names the turn `taken`
+   * named, so words written out after the voice's reply still go before it.
+   */
+  heard(text: string, item?: string): void;
   /** Words the voice said. */
   said(text: string): void;
   /** The voice asked for work: one request, in the captain's words. */
@@ -34,8 +38,8 @@ export type VoiceEvents = {
   resumable?(handle: string): void;
   /** The provider will end the session soon, as Gemini's GoAway says. */
   ending?(): void;
-  /** The provider took the captain's turn into the conversation, as a realtime commit says. */
-  taken?(): void;
+  /** The provider took the captain's turn into the conversation, as a realtime commit says, naming the turn's `item` id. */
+  taken?(item?: string): void;
 };
 
 /** One side's words on the call, as a new session is told them. */
@@ -113,6 +117,10 @@ export function parse(data: unknown): Record<string, unknown> | undefined {
   } catch {
     return undefined;
   }
+}
+
+function itemOf(message: Record<string, unknown>): string | undefined {
+  return typeof message.item_id === "string" && message.item_id ? message.item_id : undefined;
 }
 
 export function count(value: unknown): number | undefined {
@@ -386,10 +394,10 @@ export async function openRealtimeVoice(input: {
         break;
       case "conversation.item.input_audio_transcription.completed":
         if (typeof message.transcript === "string" && message.transcript)
-          input.events.heard(message.transcript);
+          input.events.heard(message.transcript, itemOf(message));
         break;
       case "input_audio_buffer.committed":
-        input.events.taken?.();
+        input.events.taken?.(itemOf(message));
         break;
       case "input_audio_buffer.speech_started":
         // The provider cuts its own response; what the window still plays is cut here.
