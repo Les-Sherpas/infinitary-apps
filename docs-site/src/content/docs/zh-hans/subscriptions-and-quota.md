@@ -9,7 +9,7 @@ source:
   "#more-than-one-claude-subscription":
     "038426480d37ea99"
   "#your-google-ai-plan-through-antigravity":
-    "26a6912e8ab3262d"
+    "a07c13bd659ada50"
   "#read-your-plans-allowance":
     "1ec09ec4907e7315"
   "#claude-code-access-through-a-hub":
@@ -138,6 +138,7 @@ Infinitary 在每台电脑上使用 Antigravity CLI 已登录的 Google 账户�
 Infinitary 会在你登录后、启动时、每隔几小时以及你在设置中打开 **智能** 时询问 Antigravity 你的套餐提供哪些模型，不发送任何消息，因此 Google 添加到你套餐中的模型会自动出现。
 Antigravity 的 Orchestrator 模型不包含在内，因为它们的规划模型、执行模型和推理强度由 Antigravity 自己的设置选择，Infinitary 既不能选择，也无法显示。
 你的套餐提供的 Claude 模型一开始在 **模型** 的 **未使用** 中，因此只有在你自己把其中一个放到某个级别后，船员才会花费套餐里的 Claude 额度。
+在 **模型** 看板上，每个 Antigravity 模型的推理菜单列出 Antigravity 为该模型提供的级别，包括 **极高** 和 **最大**；不提供任何级别的模型显示 **模型默认**。
 它的额度在你的船员使用它时每五分钟读取一次，你打开 **智能** 或按 **刷新** 时也会读取。
 Google 为每组模型分别设定每周额度，因此该行会为 Gemini 模型显示一个用量表，为 Claude 和 GPT 模型显示另一个。
 当一组额度用完时，只有使用该组模型的船员会暂停，直到它重置，另一组则继续工作。
