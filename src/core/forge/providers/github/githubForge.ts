@@ -201,7 +201,7 @@ export class GitHubForge implements Forge {
       place: this.place,
       defaultPerPage: GITHUB_DEFAULT_PER_PAGE,
       route: (method, raw, bodyBytes) => parseApiRequest(method, raw, this.apiProject(), bodyBytes),
-      nextPath: (link) => nextPagePath(link, this.base, this.apiProject()),
+      nextPath: (link, from) => nextPagePath(link, this.base, this.apiProject(), from),
       call: (method, path, body) => this.apiCall(method, path, body),
       releaseUpload: (raw, filename) => this.uploads.releaseUploadRoute(raw, filename),
       upload: (route, file) => this.uploads.uploadRelease(route, file),

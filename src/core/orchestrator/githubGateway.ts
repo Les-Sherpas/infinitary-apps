@@ -506,7 +506,7 @@ export class GithubGatewayService {
       // names are kept before it is measured, so the bound holds what reaches
       // the task, not the words it left out.
       const serve = (response: ForgeApiResponse, pastCap = false) => {
-        const answer = rendered(response, api, paged, fields);
+        const answer = rendered(response, api, paged, fields, path);
         if (!pastCap && most === undefined) return answer.text;
         // The JSON cap counts bytes; a reader's bound counts characters.
         const size = most === undefined ? Buffer.byteLength(answer.text) : answer.text.length;
