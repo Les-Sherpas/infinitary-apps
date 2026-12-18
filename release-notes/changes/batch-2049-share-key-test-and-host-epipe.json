@@ -1,9 +1,0 @@
-{
-  "entries": [],
-  "exclusions": [
-    {
-      "id": "batch-2049-share-key-test-and-host-epipe",
-      "reason": "Test-only: the keyboard test that saves an unrelated command now saves it on a key the new Share default does not hold, and two git sign-in tests no longer fail a run when git http-backend or the shipped credential helper exits before reading what the test writes to it; no app behavior changes."
-    }
-  ]
-}
