@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "android-automation-and-thread-settings-arrows-at-end",
+      "reason": "On Android, an automation rule's row now ends its name line with the row's arrow and puts its Pause or Resume under it, and a card thread's settings line ends with its arrow, as on the iPhone; no Android build is released to anyone yet, so nobody using Infinitary can see it."
+    }
+  ]
+}
