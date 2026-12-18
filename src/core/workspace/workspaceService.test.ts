@@ -1159,17 +1159,29 @@ describe("retireTaskBranch (a leftover branch, work saved first)", () => {
   });
 });
 
+// INF-14971: each land names the commits it brought onto the default
+// branch, from where that branch stood to where it left it, so a project
+// file change the captain's click landed counts as the captain's merge.
 describe("landTaskWork (forge-agnostic local landing)", () => {
-  it("fast-forwards a clean branch and reports the mode", async () => {
+  it("fast-forwards a clean branch and reports the mode and the commits it brought", async () => {
     const { workspace } = await service();
     const task = await workspace.createTaskWorktree("land1111");
+    const before = await git(task.repoDir, ["rev-parse", "main"]);
     writeFileSync(join(task.cwd, "feature.txt"), "done\n");
     await git(task.cwd, ["add", "-A"]);
     await git(task.cwd, ["commit", "-m", "feat: land me"]);
+    await git(task.cwd, ["commit", "--allow-empty", "-m", "feat: land me too"]);
+    const head = await git(task.cwd, ["rev-parse", "HEAD"]);
 
     const result = await workspace.landTaskWork(task);
-    expect(result.mode).toBe("fast-forward");
-    expect(await git(task.repoDir, ["log", "--oneline", "-1"])).toContain("feat: land me");
+    expect(result).toEqual({
+      mode: "fast-forward",
+      into: "main",
+      landed: { sha: head, from: before },
+    });
+    expect(await git(task.repoDir, ["log", "--format=%s", `${before}..main`])).toBe(
+      "feat: land me too\nfeat: land me",
+    );
 
     await workspace.removeTaskWorktree(task);
     expect(existsSync(task.cwd)).toBe(false);
@@ -1225,9 +1237,14 @@ describe("landTaskWork (forge-agnostic local landing)", () => {
     writeFileSync(join(task.repoDir, "elsewhere.txt"), "moved\n");
     await git(task.repoDir, ["add", "-A"]);
     await git(task.repoDir, ["commit", "-m", "chore: mainline moved"]);
+    const moved = await git(task.repoDir, ["rev-parse", "main"]);
 
     const result = await workspace.landTaskWork(task);
-    expect(result.mode).toBe("merge");
+    expect(result).toEqual({
+      mode: "merge",
+      into: "main",
+      landed: { sha: await git(task.repoDir, ["rev-parse", "main"]), from: moved },
+    });
     const subjects = (await git(task.repoDir, ["log", "--format=%s", "-3"])).split("\n");
     expect(subjects[0]).toBe("integrate task work");
     expect(subjects).toContain("feat: branch work");
@@ -1269,9 +1286,14 @@ describe("landTaskWork (forge-agnostic local landing)", () => {
     await git(task.cwd, ["add", "-A"]);
     await git(task.cwd, ["commit", "-m", "feat: land me"]);
     const head = await git(task.cwd, ["rev-parse", "HEAD"]);
+    const before = await git(task.repoDir, ["rev-parse", "main"]);
     writeFileSync(join(task.repoDir, "scratch-notes.txt"), "my own notes\n");
 
-    expect(await workspace.landTaskWork(task)).toEqual({ mode: "fast-forward", into: "main" });
+    expect(await workspace.landTaskWork(task)).toEqual({
+      mode: "fast-forward",
+      into: "main",
+      landed: { sha: head, from: before },
+    });
     expect(await git(task.repoDir, ["rev-parse", "HEAD"])).toBe(head);
     expect(readFileSync(join(task.repoDir, "scratch-notes.txt"), "utf8")).toBe("my own notes\n");
     expect(await git(task.repoDir, ["status", "--porcelain"])).toBe("?? scratch-notes.txt");
@@ -1366,8 +1388,13 @@ describe("landTaskWork (forge-agnostic local landing)", () => {
       await git(task.cwd, ["add", "-A"]);
       await git(task.cwd, ["commit", "-m", "feat: land me"]);
       const head = await git(task.cwd, ["rev-parse", "HEAD"]);
+      const before = await git(task.repoDir, ["rev-parse", "main"]);
 
-      expect(await workspace.landTaskWork(task)).toEqual({ mode: "fast-forward", into: "main" });
+      expect(await workspace.landTaskWork(task)).toEqual({
+        mode: "fast-forward",
+        into: "main",
+        landed: { sha: head, from: before },
+      });
       expect(await git(task.repoDir, ["rev-parse", "main"])).toBe(head);
       await folderUnchanged(task.repoDir, chapter);
       expect((await workspace.taskWorkStatus(task)).unlandedCommits).toBe(0);
@@ -1386,7 +1413,11 @@ describe("landTaskWork (forge-agnostic local landing)", () => {
       await workspace.landTaskWork(other);
       const moved = await git(task.repoDir, ["rev-parse", "main"]);
 
-      expect(await workspace.landTaskWork(task)).toEqual({ mode: "merge", into: "main" });
+      expect(await workspace.landTaskWork(task)).toEqual({
+        mode: "merge",
+        into: "main",
+        landed: { sha: await git(task.repoDir, ["rev-parse", "main"]), from: moved },
+      });
       expect(await git(task.repoDir, ["log", "-1", "--format=%s", "main"])).toBe(
         "integrate task work",
       );

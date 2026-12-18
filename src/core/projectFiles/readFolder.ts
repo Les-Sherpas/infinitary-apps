@@ -72,10 +72,20 @@ export async function commitsTouching(
 
 /**
  * The commits a merge the captain clicked brought onto the default branch:
- * a merge commit's whole second side, or the one commit a squash or a batch
- * landed. Undefined when the commit is not in this clone.
+ * for a local land, every commit from the one its branch stood at before,
+ * `from`, to `sha`; otherwise a merge commit's whole second side, or the
+ * one commit a squash or a batch landed. Undefined when a commit is not in
+ * this clone.
  */
-export async function commitsLanded(repoDir: string, sha: string): Promise<string[] | undefined> {
+export async function commitsLanded(
+  repoDir: string,
+  sha: string,
+  from?: string,
+): Promise<string[] | undefined> {
+  if (from) {
+    const out = await git(repoDir, ["rev-list", `${from}..${sha}`]).catch(() => undefined);
+    return out?.split("\n").filter(Boolean);
+  }
   const parents = await git(repoDir, ["rev-list", "--parents", "-n", "1", sha]).catch(() => "");
   const [self, first, ...rest] = parents.split(/\s+/).filter(Boolean);
   if (!self) return undefined;
