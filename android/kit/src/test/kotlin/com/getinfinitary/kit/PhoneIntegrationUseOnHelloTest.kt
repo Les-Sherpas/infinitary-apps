@@ -9,9 +9,8 @@ import org.junit.Before
 import org.junit.Test
 
 /**
- * INF-14554's plan gives each connected account Use on; a computer sends a waiting rule's stop reason and each
- * integration row's Use on only to a phone whose hello lists the change, so the phone's Automation page can name
- * Use on for a rule it keeps out instead of asking to reconnect.
+ * A computer sends a waiting rule's stop reason and each integration row's Use on only to a phone whose hello lists
+ * the change, so the phone's Automation page can name Use on for a rule it keeps out instead of asking to reconnect.
  */
 class PhoneIntegrationUseOnHelloTest {
     private val mac = JoinedMac(listOf("192.168.1.20:47623"), "a".repeat(43), "phone-1", "Studio")

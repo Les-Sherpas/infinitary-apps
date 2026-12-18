@@ -45,9 +45,9 @@ it("shows Preview's next runs when the schedule is read", () => {
   expect(markup).not.toContain(m.settingsAutomationPassed());
 });
 
-// INF-14554's review: an unchanged Save of a rule whose connection was lost
-// picks the connection again, but one Use on keeps out has nothing such a save
-// would change, so Save waits for an edit.
+// An unchanged Save of a rule whose connection was lost picks the connection
+// again, but one Use on keeps out has nothing such a save would change, so
+// Save waits for an edit.
 describe("Save for an unchanged rule that waits", () => {
   const waiting = (stopped: string, stoppedBy: "connection" | "use-on") =>
     automationRuleSchema.parse({
