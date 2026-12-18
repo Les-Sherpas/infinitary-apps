@@ -419,6 +419,19 @@ describe("Bitbucket Data Center pull requests", () => {
     expect((refused as Error).message).toContain("Nothing was merged");
   });
 
+  it("preserves the validation hold when the last readiness check refuses before the PUT", async () => {
+    const { fetcher, calls } = server({
+      [`GET ${REPO}/pull-requests/7`]: () => Response.json(pullRequest({ draft: true })),
+    });
+    const hold = "Validation changed; the prerequisite draft stays held until review.";
+    await expect(
+      forgeWith(fetcher).markReady(change, () => {
+        throw new ForgeError("refused", hold);
+      }),
+    ).rejects.toMatchObject({ outcome: "failed", failure: "refused", message: hold });
+    expect(calls.filter(({ method }) => method === "PUT")).toEqual([]);
+  });
+
   it("reads a veto as blocked, a conflict as a conflict and a draft as a draft", async () => {
     for (const [merge, draft, expected] of [
       [

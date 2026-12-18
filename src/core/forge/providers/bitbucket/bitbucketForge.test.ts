@@ -507,6 +507,20 @@ describe("a Bitbucket Cloud pull request", () => {
     await expect(forge.pull(7)).rejects.toBeInstanceOf(ForgeError);
   });
 
+  it("preserves the validation hold when the last readiness check refuses before the PUT", async () => {
+    const { forge, sent } = standIn({
+      [`GET ${REPO}/pullrequests/7`]: () => Response.json(pullRequest({ draft: true })),
+      ...commits(HEAD),
+    });
+    const hold = "Validation changed; the prerequisite draft stays held until review.";
+    await expect(
+      forge.markReady(change, () => {
+        throw new ForgeError("refused", hold);
+      }),
+    ).rejects.toMatchObject({ outcome: "failed", failure: "refused", message: hold });
+    expect(sent.filter(({ method }) => method === "PUT")).toEqual([]);
+  });
+
   it("does not take an answer about another pull request as this draft made ready", async () => {
     const { forge } = standIn({
       [`GET ${REPO}/pullrequests/7`]: () => Response.json(pullRequest({ draft: true })),

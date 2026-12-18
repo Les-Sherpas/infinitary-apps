@@ -98,7 +98,7 @@ export class BitbucketClient {
     const token = await this.options.token();
     if (!token) throw new ForgeError("sign-in", notSignedInText(this.place, this.host), true);
     let response: Response;
-    beforeSend?.();
+    checkBeforeSend(beforeSend);
     try {
       response = await fetchWithin(
         this.fetcher,
@@ -473,6 +473,15 @@ function failureOf(status: number): ForgeFailure {
   if (status === 404) return "not-found";
   if (status === 429 || status >= 500) return "transient";
   return "refused";
+}
+
+/** A guard refusal is not a response from Bitbucket, even when both use ForgeError. */
+export function checkBeforeSend(check?: () => void): void {
+  try {
+    check?.();
+  } catch (caught) {
+    throw caught instanceof ForgeError ? sentNothing(caught) : caught;
+  }
 }
 
 /** A failure before a write left: nothing was sent, which a caller may retry. */

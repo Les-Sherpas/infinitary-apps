@@ -9,6 +9,7 @@ import {
   gatewayAnswerBytes,
 } from "../../api";
 import { ForgeAllowanceSpent, ForgeError, type ForgeFailure, ForgeWriteError } from "../../forge";
+import { checkBeforeSend } from "./client";
 import { dataCenterNextLink } from "./dataCenterApi";
 
 /**
@@ -118,7 +119,7 @@ export class DataCenterClient {
     const token = await this.options.token();
     if (!token) throw new ForgeError("sign-in", notSignedInText(this.place, this.host), true);
     let response: Response;
-    beforeSend?.();
+    checkBeforeSend(beforeSend);
     try {
       response = await fetchWithin(
         this.fetcher,
