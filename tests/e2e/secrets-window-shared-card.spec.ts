@@ -3,6 +3,7 @@ import { existsSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { hostPlatform } from "../../src/core/platform";
+import { secretsAllowWords } from "../../src/shared/captainAllowances";
 import {
   SECRET_DEVICE_WORDS,
   SECRET_ROWS_WORDS,
@@ -158,7 +159,12 @@ test("an approving Mac's window allows a shared card's ticked rows with one pres
         .poll(runs, { timeout: 30_000 })
         .toEqual(TASKS.slice(0, 6).map((_, i) => `--run-${i}`));
       await expect(shownCard(win.page, seven)).toHaveCount(0);
-      await expect(win.page.getByText(seven)).toHaveCount(0);
+      // Each run keeps the Allow on its task's Already allowed list, whose row
+      // quotes the card's title (docs/secrets.md, "One yes for a check and its
+      // key"); past those rows, nothing in the window still shows the title.
+      await expect(
+        win.page.getByText(seven).filter({ hasNotText: secretsAllowWords(seven) }),
+      ).toHaveCount(0);
       await windowShot(win.page, test.info().outputPath("window-after-press.png"));
       expect(await confirmations(win.app)).toBe(windowBefore + 1);
       expect(await confirmations(pro.app)).toBe(homeBefore);
