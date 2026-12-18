@@ -316,14 +316,18 @@ export type CrewmateRestart =
 
 /**
  * The task timeline's line for a renewed conversation: what changed, and that
- * the earlier one is kept. The task's Activity shows it, so a changed prompt is
- * a saved fact the window words in its own language (docs/i18n.md, "Saved facts").
+ * the earlier one is kept. The task's Activity shows it, so it is a saved fact
+ * the window words in its own language (docs/i18n.md, "Saved facts"). A
+ * crewmate's renewal whose prompt stands is one its global instructions and
+ * skills moved (`renewPersonalIfChanged`), since no crewmate is served
+ * instructions of its own.
  */
-export function crewmateRenewedNote(renewal: SessionRenewal): { text: string; said?: Said } {
-  if (renewal.changed.includes("prompt")) return saidLine(promptRenewedSaid(renewal.parts));
-  return {
-    text: `it moved to a new conversation, because ${HERE.this}'s own instructions and skills changed since its earlier one began; the earlier one is kept`,
-  };
+export function crewmateRenewedNote(renewal: SessionRenewal): { text: string; said: Said } {
+  return saidLine(
+    renewal.changed.includes("prompt")
+      ? promptRenewedSaid(renewal.parts)
+      : said("taskRecordRenewedPersonal"),
+  );
 }
 
 function promptRenewedSaid(parts: RenewalParts | undefined): Said {

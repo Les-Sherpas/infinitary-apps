@@ -8120,6 +8120,7 @@
     <string name="taskRecordLeftBacklogHeldYou">このタスクをバックログから再開しました。このタスクのターン中にアプリが予期せず2回停止したため、一等航海士が指示を送るか、再開するか、移すまでターンは保留のままです。</string>
     <string name="taskRecordRenewedBoth">以前の会話の開始時から指示とツールが変わったため、新しい会話に移りました。以前の会話は残っています。</string>
     <string name="taskRecordRenewedInstructions">以前の会話の開始時から指示が変わったため、新しい会話に移りました。以前の会話は残っています。</string>
+    <string name="taskRecordRenewedPersonal">以前の会話の開始時から全体の指示とスキルが変わったため、新しい会話に移りました。以前の会話は残っています。</string>
     <string name="taskRecordRenewedTools">以前の会話の開始時からツールが変わったため、新しい会話に移りました。以前の会話は残っています。</string>
     <string name="taskRecordRenewedUpdate">アプリがアップデートされたため、新しい会話に移りました。以前の会話は残っています。</string>
     <string name="taskStartWaitsTag">%1$s はまだ開始できません。待っているマージ済みの作業すべてをプロジェクトのいずれかのタグが含んだときに開始します。</string>
