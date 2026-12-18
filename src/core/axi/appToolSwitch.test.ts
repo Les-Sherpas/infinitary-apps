@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { CREWMATE_TOOLS, NOTE_PROGRESS_TOOL_DESCRIPTION } from "../pi/crewmateTaskTools";
+import {
+  CREWMATE_TOOLS,
+  crewmateToolsFor,
+  NOTE_PROGRESS_TOOL_DESCRIPTION,
+} from "../pi/crewmateTaskTools";
 import { verbCallTemplate } from "./appToolCommands";
 import {
   type AppToolSwitch,
@@ -126,7 +130,24 @@ describe("appCommandLines", () => {
         "- `infinitary-forge-axi`: Read where your project lives, write where your project lives, and inspect CI workflow runs and logs.",
         '  - `infinitary-forge-axi read --path "<path>" --fields "<fields>" --fields "<fields>"`',
         '  - `infinitary-forge-axi write --method <POST|PATCH|PUT|DELETE> --path "<path>" [--body "<The request\'s JSON text>"] [--allowance "<allowance>"]`',
-        "  - `infinitary-forge-axi workflow --run-id <runId> [--job-id <Job whose log to read; omit for a short run read.>] [--limit <limit>]`",
+        "  - `infinitary-forge-axi workflow --run-id <runId> [--job-id <Job whose log to read; omit for a short run read.>] [--limit <Log lines per page: 1 to 500, default 200>]`",
+      ].join("\n"),
+    ]);
+  });
+
+  // INF-15099: on INF-14533's second alpha day, 23 Claude lines sent `--artifact-id 0 --list` to
+  // list a run's artifacts and about 31 asked workflow for `--limit` 550 to 100,000, all refused;
+  // so artifact's template says where its id comes from and that list needs it, and workflow's
+  // names the cap. The tools are in commands words, as a commands seat is served them.
+  it("says where artifact's id comes from and workflow's line cap in commands words", () => {
+    const held = crewmateToolsFor("commands").filter((tool) =>
+      ["read_workflow", "download_artifact"].includes(tool.name),
+    );
+    expect(appCommandLines(held)).toEqual([
+      [
+        "- `infinitary-forge-axi`: Inspect CI workflow runs and logs and download CI artifacts.",
+        "  - `infinitary-forge-axi workflow --run-id <runId> [--job-id <Job whose log to read; omit for a short run read.>] [--limit <Log lines per page: 1 to 500, default 200>]`",
+        "  - `infinitary-forge-axi artifact --run-id <runId> --artifact-id <From infinitary-forge-axi read of run artifacts; list needs it> [--list]`",
       ].join("\n"),
     ]);
   });
