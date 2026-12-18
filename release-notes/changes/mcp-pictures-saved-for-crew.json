@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "mcp-pictures-saved-for-crew",
+      "kind": "fix",
+      "area": "crewmates",
+      "title": "Pictures and sounds from an MCP server reach your crew as files",
+      "body": "When a tool on a connected MCP server answers with a picture, a sound or another file, such as a screenshot, a crewmate's call now saves it into the task's folder and tells the crewmate where it is, so the crewmate can open and look at it. Before, the crewmate read only that a picture was not shown. Files larger than 25 MB are not saved.",
+      "noPicture": "No screen changes: the crewmate receives a file it can open instead of a note that a picture was not shown.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
