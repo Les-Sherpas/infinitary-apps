@@ -75,6 +75,11 @@ function project(): string {
     template = scratchDir("infinitary-local-land-template-");
     git(template, "init", "--initial-branch=main");
     git(template, "config", "maintenance.auto", "false");
+    // The land's merge commit is the app's own git call, with no identity
+    // of its own: it takes the folder's, as on a person's computer, since a
+    // CI runner has none to lend it.
+    git(template, "config", "user.name", "Test");
+    git(template, "config", "user.email", "test@localhost");
     mkdirSync(join(template, ".infinitary"));
     writeFileSync(join(template, SETTINGS), settingsFile(BASE_SCOPE, "quick"));
     git(template, "add", "-A");
