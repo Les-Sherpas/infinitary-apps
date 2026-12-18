@@ -65,6 +65,7 @@ import {
   heldSession,
   loadPlaced,
   newDevice,
+  nextMark,
   type Placed,
   recordedOn,
 } from "./placedState";
@@ -219,6 +220,15 @@ export type PlacedSessionsOptions = {
 
 const rosterSchema = workOrders["inf:session:roster"].response;
 
+/** A roster row as the computer's answer (`Placed.said`), `asked` when it found an earlier place. */
+function saidOf(entry: PlacedRosterTask, asked: number | undefined): NonNullable<Placed["said"]> {
+  return {
+    seq: entry.seq,
+    working: working(entry),
+    ...(asked === undefined ? {} : { earlier: { asked } }),
+  };
+}
+
 /** How long a check of whether a computer answers waits for its roster (`answers`). */
 const ROSTER_ANSWER_WAIT = 10_000;
 
@@ -342,6 +352,7 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
       release: (deviceId) => this.release(deviceId),
       settleSaid: (placed) => this.settleSaid(placed),
       reopenIfOwed: (placed) => this.reopenIfOwed(placed),
+      recount: (placed, first, wholly) => this.recount(placed, first, wholly),
     });
     this.stopContacts = options.devices.onWorkDevice((contact) => this.contact(contact));
     // A record that closes closes its conversation there; one that goes - a start that failed,
@@ -935,6 +946,7 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
     // A save there for an update this Mac no longer follows is let go before
     // anything waiting goes to it (`PlacedHost.letGoUpdate`).
     await this.host?.letGoUpdate?.(device.id);
+    const asked = nextMark();
     const roster = await this.readRoster(device.id);
     if (this.stoppingCopies || device.contact !== contact) return;
     device.roster = {
@@ -978,6 +990,8 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
         continue;
       }
       const placed = this.load(entry.task, device.id);
+      const earlier = this.rosterFindsEarlier(placed, entry.seq);
+      if (earlier) this.takeCount(placed, entry.seq, entry.seq);
       const session = heldSession(placed);
       // That computer restarted: the conversation this Mac holds opens there
       // again, and a Secrets program it started there tells nothing more.
@@ -987,7 +1001,7 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
       } else if (session) session.adopt(entry, entry.seq >= placed.through);
       // A turn this Mac does not follow: a restart here left it running there.
       else if (entry.running) adopting.push(this.requests.live(placed).catch(() => undefined));
-      this.heard(placed, entry);
+      this.heard(placed, entry, earlier ? asked : undefined);
     }
     for (const placed of this.placed.values()) {
       const session = heldSession(placed);
@@ -1064,24 +1078,107 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
     if (!deviceId || !this.options.devices.inReach(deviceId)) return false;
     const device = this.device(deviceId);
     const contact = device.contact;
+    const asked = nextMark();
     const roster = await this.readRoster(deviceId);
     if (device.contact !== contact) return false;
     const entry = roster.tasks.find((each) => each.task === taskId);
     if (!entry) return false;
     const placed = this.load(taskId, deviceId);
-    placed.said = { seq: entry.seq, working: working(entry) };
+    const earlier = this.rosterFindsEarlier(placed, entry.seq);
+    if (earlier) this.takeCount(placed, entry.seq, entry.seq);
+    placed.said = saidOf(entry, earlier ? asked : undefined);
     return this.settleSaid(placed);
   }
 
   /**
    * One roster row, the computer's own answer from its live session: a turn
    * it runs for a prompt, or a session that says it works (INF-2332).
+   * `asked` is when this Mac asked for it, given when the answer found the
+   * place an earlier conversation's.
    */
-  private heard(placed: Placed, entry: PlacedRosterTask): void {
-    placed.said = { seq: entry.seq, working: working(entry) };
+  private heard(placed: Placed, entry: PlacedRosterTask, asked?: number): void {
+    placed.said = saidOf(entry, asked);
     void this.settleSaid(placed).catch((caught: unknown) =>
       this.log(`could not end ${placed.task}'s turn here: ${errorText(caught)}`),
     );
+  }
+
+  /**
+   * A computer's count of a conversation never goes below what its home took
+   * of it (docs/helper.md, "On disk before it is sent"). A count below a
+   * place read from disk, with nothing taken since, says that place is an
+   * earlier conversation's (INF-14979). Once an event is taken, a lower count
+   * is only an answer older than that event.
+   */
+  private earlierPlace(placed: Placed, counted: number): boolean {
+    return placed.placeFrom === "disk" && counted < placed.through;
+  }
+
+  /**
+   * A roster's count says the place is an earlier conversation's
+   * (`earlierPlace`) only while no batch from that computer is here: one
+   * that is takes up the count itself, before its first event (`recount`),
+   * since the roster's count, read meanwhile, passes the events it holds,
+   * and a turn they end would be ended here as never heard.
+   */
+  private rosterFindsEarlier(placed: Placed, counted: number): boolean {
+    return placed.batches === 0 && this.earlierPlace(placed, counted);
+  }
+
+  /**
+   * The place here was an earlier conversation's: it is set aside as a move
+   * sets it aside (`forgetExecution`), and this Mac takes up that computer's
+   * count after `through`, so every later event of the conversation it holds
+   * is heard.
+   */
+  private takeCount(placed: Placed, through: number, counted: number): void {
+    const was = placed.through;
+    const dir = crewmatePlacedDir(this.options.paths, placed.task);
+    // Marked first: a quit before the place below is kept still reads it
+    // as taken up from that computer's count, so nothing it sends is skipped.
+    placed.ledger.keepCounted(true);
+    placed.ledger.setAside(`${dir}-before-${this.options.now()}`);
+    placed.through = through;
+    placed.kept = through;
+    placed.ended = through;
+    placed.placeFrom = "count";
+    // The earlier conversation's reports and open calls are not this one's.
+    placed.replays = [];
+    placed.openCalls.clear();
+    placed.endedCalls.clear();
+    placed.observationsLost = true;
+    placed.ledger.keepObservationsLost(true);
+    placed.ledger.keepPlace(through, through);
+    this.log(
+      // i18n-exempt: a line of this Mac's log, read by developers, never shown in the window
+      `${placed.task}'s place here, ${was}, was an earlier conversation's: ${this.nameOf(placed.deviceId)} has counted ${counted} of the one it holds, so this Mac takes its events after ${through}`,
+    );
+  }
+
+  /**
+   * A batch that does not follow on from the place, with no event taken
+   * since the place was read or taken up. Read from disk, a batch wholly at
+   * or below it asks that computer's count, which says whether the place is
+   * an earlier conversation's. Taken up from that computer's count, every
+   * earlier answer was the earlier place's, so whatever it sends was never
+   * taken here: the place moves to just before the batch.
+   */
+  private async recount(placed: Placed, first: number, wholly: boolean): Promise<void> {
+    if (placed.placeFrom === "disk" && wholly) {
+      this.log(
+        // i18n-exempt: a line of this Mac's log, read by developers, never shown in the window
+        `${this.nameOf(placed.deviceId)} sent ${placed.task}'s events from ${first}, all at or below the place here, ${placed.through}, with none taken since it was read`,
+      );
+      const roster = await this.readRoster(placed.deviceId);
+      const entry = roster.tasks.find((each) => each.task === placed.task);
+      if (entry && this.earlierPlace(placed, entry.seq))
+        this.takeCount(placed, first - 1, entry.seq);
+    }
+    if (placed.placeFrom !== "count" || first === placed.through + 1) return;
+    placed.through = first - 1;
+    placed.kept = Math.min(placed.kept, placed.through);
+    placed.ended = Math.min(placed.ended, placed.through);
+    placed.ledger.keepPlace(placed.kept, placed.ended);
   }
 
   /**
@@ -1100,7 +1197,7 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
     const session = heldSession(placed);
     if (!session) return false;
     const following = session.isStreaming();
-    if (following) await session.endedThere();
+    if (following) await session.endedThere(said.earlier?.asked);
     // Nothing runs there with every event in: an open owed goes now.
     this.reopenIfOwed(placed);
     return following && !session.isStreaming();
