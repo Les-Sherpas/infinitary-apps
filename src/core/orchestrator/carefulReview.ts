@@ -1,10 +1,15 @@
 import { formatDurationShort } from "@shared/quotaSignals";
 import type { Rigor } from "@shared/rigor";
 import type { TaskDelivery, TaskRecord } from "../storage/taskRecords";
+import { effectsAwaitingClearance } from "../tasks/liveValidation";
 import { reviewCoversHead } from "./reviewCarry";
 
-/** The committed version of Careful work that waits for its independent review. */
-export type CarefulReviewOwed = { head: string };
+/**
+ * The version of Careful work that waits for its independent review:
+ * committed with no pass covering it, or, with `effects`, where those
+ * exact effects were asked and wait for a review there to clear them.
+ */
+export type CarefulReviewOwed = { head: string; effects?: string[] };
 
 /** The version a Careful builder's branch held commits of its own at, and when its report read it. */
 export type CommittedVersion = { head: string; at: number };
@@ -21,6 +26,14 @@ export type CommittedVersion = { head: string; at: number };
  * version than the kept one, so the kept version owes nothing until the
  * next report reads it again: fix rounds that end in closing text never
  * refresh it.
+ *
+ * An exact effect asked at the builder's version owes a review there too
+ * (INF-15068), even when a pass carried from an earlier version covers it
+ * or the branch holds no commits of its own, as a release's does: only a
+ * review at that version clears the effect (`effectsAwaitingClearance`). A
+ * review started or a verdict recorded since the newest such effect was
+ * asked has read it, so a review that left it uncleared owes nothing more
+ * until the builder asks again.
  */
 export function carefulReviewOwed(input: {
   rigor: Rigor | undefined;
@@ -35,15 +48,23 @@ export function carefulReviewOwed(input: {
   reviewStartedAt: () => number | undefined;
   delivery: TaskDelivery | null | undefined;
 }): CarefulReviewOwed | undefined {
-  const { committed } = input;
+  const { committed, delivery } = input;
   if (input.rigor !== "reviewed" || input.kind === "review") return undefined;
-  if (!committed || input.reviewOpen) return undefined;
-  const reviewedAt = input.delivery?.reviewedAt;
-  if (reviewedAt !== undefined && reviewedAt >= committed.at) return undefined;
-  if (reviewCoversHead(input.delivery, committed.head)) return undefined;
-  const reviewStartedAt = input.reviewStartedAt();
-  if (reviewStartedAt !== undefined && reviewStartedAt >= committed.at) return undefined;
-  return { head: committed.head };
+  if (input.reviewOpen) return undefined;
+  const readSince = (at: number) => {
+    const reviewedAt = delivery?.reviewedAt;
+    if (reviewedAt !== undefined && reviewedAt >= at) return true;
+    const reviewStartedAt = input.reviewStartedAt();
+    return reviewStartedAt !== undefined && reviewStartedAt >= at;
+  };
+  if (committed && !reviewCoversHead(delivery, committed.head) && !readSince(committed.at))
+    return { head: committed.head };
+  // A newer commit makes an effect asked at an older version one that can never start.
+  const head = committed?.head ?? delivery?.validationHead;
+  const waiting = effectsAwaitingClearance(delivery?.liveValidation, head);
+  if (!head || !waiting.length) return undefined;
+  if (readSince(Math.max(...waiting.map((permission) => permission.at)))) return undefined;
+  return { head, effects: waiting.map((permission) => permission.request.id) };
 }
 
 /**
@@ -87,14 +108,43 @@ export function carefulReviewStatus(
   unstarted?: UnstartedReview,
   held?: boolean,
 ): string {
-  const head = owed.head.slice(0, 7);
+  const { lead, none, refused } = owedWords(owed);
   // i18n-exempt: crew status served to the first mate, stays English
   if (held)
-    return `not ready for its Careful review yet: committed at ${head}, ${unstarted ? `no pass covering it, and its review ${unstarted.key} could not start (${unstarted.reason})` : "no review open and no pass covering it"}, but its newest report named a check-back or closed a turn while its work still ran, so its builder is not done with that version; start no review now: its next report without a check-back wakes you to start it${unstarted ? `, and then start ${unstarted.key}, whose start was refused, rather than filing another review` : ""}`;
+    return `not ready for its Careful review yet: ${lead}, ${unstarted ? `${refused}its review ${unstarted.key} could not start (${unstarted.reason})` : none}, but its newest report named a check-back or closed a turn while its work still ran, so its builder is not done with that version; start no review now: its next report without a check-back wakes you to start it${unstarted ? `, and then start ${unstarted.key}, whose start was refused, rather than filing another review` : ""}`;
   // i18n-exempt: crew status served to the first mate, stays English
   return unstarted
-    ? `waiting for its Careful review: committed at ${head}, no pass covering it, and ${unstartedReviewWords(unstarted)}`
-    : `waiting for its Careful review: committed at ${head}, no review open and no pass covering it`;
+    ? `waiting for its Careful review: ${lead}, ${refused}${unstartedReviewWords(unstarted)}`
+    : `waiting for its Careful review: ${lead}, ${none}`;
+}
+
+/**
+ * What a crew status line says is owed: the committed version no pass
+ * covers, or the exact effects asked at a version, which a pass carried
+ * from another version never clears. `none` follows it with no review open,
+ * and `refused` leads into a review whose start was refused.
+ */
+function owedWords(owed: CarefulReviewOwed): { lead: string; none: string; refused: string } {
+  const head = owed.head.slice(0, 7);
+  // i18n-exempt: crew status served to the first mate, stays English
+  if (!owed.effects?.length)
+    return {
+      lead: `committed at ${head}`,
+      none: "no review open and no pass covering it",
+      refused: "no pass covering it, and ",
+    };
+  // i18n-exempt: crew status served to the first mate, stays English
+  return {
+    lead: `${effectList(owed.effects)} asked at ${head}, which only a review at that version clears`,
+    none: "and no review open",
+    refused: "and ",
+  };
+}
+
+/** The exact effects a review is owed for, named by their request ids. */
+export function effectList(effects: readonly string[]): string {
+  // i18n-exempt: served to the first mate, stays English
+  return `${effects.length === 1 ? "exact effect" : "exact effects"} ${effects.join(", ")}`;
 }
 
 /** What the first mate is told of a refused review, in a wake or its crew line. */

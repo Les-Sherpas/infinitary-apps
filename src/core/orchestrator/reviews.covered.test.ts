@@ -10,7 +10,7 @@ import {
   tick,
 } from "../../../tests/helpers/crewHarness";
 import { gitRepo } from "../../../tests/helpers/crewHarnessGit";
-import { noSurfaceProof } from "../../../tests/helpers/liveValidation";
+import { internalUploadAsked, noSurfaceProof } from "../../../tests/helpers/liveValidation";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import { readChangeReading } from "../workspace/changeReading";
 
@@ -170,6 +170,27 @@ describe("a review asked for on a version a pass covers", () => {
 
       const { taskId: reviewId } = await built.askReview();
       expect(built.reviews().map((record) => record.id)).toEqual([reviewId]);
+    } finally {
+      built.repo.dispose();
+    }
+  });
+
+  // INF-15068: INF-13705's builder asked an exact effect at a version its pass
+  // carried to, and the review it asked for was answered with that pass, which
+  // clears no effect; the captain's card was then refused for want of one.
+  it("starts a review when an exact effect asked at the rebuilt version waits for it", async () => {
+    const built = await passedBuilder();
+    try {
+      const rebuilt = built.mainMoves("README.md", "Meter lab.\n");
+      seedDelivery(built.tasks, built.taskId, { liveValidation: internalUploadAsked(rebuilt) });
+
+      const { taskId: reviewId } = await built.askReview();
+      expect(built.reviews().map((record) => record.id)).toEqual([reviewId]);
+      // Asked again while it reads, the first mate is pointed at that review, never the pass.
+      const open = built.tasks.get(reviewId);
+      await expect(built.askReview()).rejects.toThrow(
+        `already has a review open: ${open?.key || reviewId}`,
+      );
     } finally {
       built.repo.dispose();
     }

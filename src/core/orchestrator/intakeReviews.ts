@@ -12,6 +12,7 @@ import { tierFor } from "../routing/policy";
 import type { RouteResult } from "../routing/router";
 import { expectTaskProject, forgetTaskProject } from "../routing/taskProjects";
 import type { TaskRecord } from "../storage/taskRecords";
+import { effectsAwaitingClearance } from "../tasks/liveValidation";
 import { TaskService } from "../tasks/taskService";
 import { briefCarriesPictures } from "./crewBrief";
 import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
@@ -55,7 +56,10 @@ export class IntakeReviews {
    * measured from its own base (`carryPassedReview`), which is recorded.
    * Undefined when no pass covers it, or when a live proof run is recorded
    * and not accepted at this version: only a review at this version can
-   * judge that the earlier run still reaches it.
+   * judge that the earlier run still reaches it. Undefined too while an
+   * exact effect asked at this version waits for its clearance
+   * (INF-15068): only a review at this version clears it, so the carried
+   * pass would leave the effect with no review to clear it.
    */
   private async passCovering(
     builder: TaskRecord,
@@ -79,7 +83,8 @@ export class IntakeReviews {
     const proofOwed =
       latestValidationRun(delivery?.liveValidation) !== undefined &&
       !acceptedValidationOf(delivery, head).ready;
-    if (!covered || proofOwed) return undefined;
+    const effectOwed = effectsAwaitingClearance(delivery?.liveValidation, head).length > 0;
+    if (!covered || proofOwed || effectOwed) return undefined;
     const handle = builder.key || builder.id;
     return `The passed review at ${reviewed.slice(0, 7)} already covers ${handle}'s version ${head.slice(0, 7)}: the same change, measured from the version it was built on. No review started; carry on with its delivery as a reviewed change.`;
   }
