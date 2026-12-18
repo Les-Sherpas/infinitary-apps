@@ -229,6 +229,8 @@ test("Share opens the panel from the card's menu and the command, and Create lin
       await expect(panel(page).locator("[data-share-hidden-word]")).toContainText(SELECTED);
       await expect(bodyIn(panel(page)).locator("body")).not.toContainText(SELECTED);
       // Words in the title, which the card's markup marks as no part, and Tab moving on to Hide selected words.
+      // The press above left focus on Hide selected words; it starts elsewhere so only Tab can bring it there.
+      await panel(page).locator("[data-share-hide-field]").focus();
       const title = bodyIn(panel(page)).locator("[data-share-preview-title]");
       await title.evaluate((element, words) => {
         const node = element.firstChild;
