@@ -864,6 +864,7 @@
         "!tests/replay-gate-catches-lint.test.ts",
         "!tests/replay-gate-catches-lock-refusal.test.ts",
         "!tests/run-temp-root.test.ts",
+        "!tests/runner-git-settings.test.ts",
         "!tests/shared-worker-memory.test.ts",
         "!tests/stop-child-tree.test.ts",
         "!tests/test-workload.test.ts",
