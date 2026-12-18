@@ -191,6 +191,20 @@ export class CallCapture {
   }
 }
 
+/**
+ * The hum a call plays under the voice from the moment it is live until it
+ * ends. Many USB speakers, sound adapters and headsets switch their
+ * amplifier off in quiet stretches and take a quarter to half a second to
+ * switch it on again, so the first word of each reply was lost on them.
+ * The hum keeps the device on. At 30 Hz and 40 dB below full scale it sits
+ * under what small speakers reproduce and under hearing at that level; on a
+ * USB device that lost every word's start, it kept every word with no hum
+ * heard. A hiss 80 dB down did not keep that device on.
+ */
+export const WAKE_HUM_HZ = 30;
+/** -40 dBFS as a linear gain. */
+export const WAKE_HUM_GAIN = 0.01;
+
 /** The voice's speech, played in order as it comes, and cut when the captain talks over it. */
 export class CallPlayback {
   private ctx: AudioContext | null = null;
@@ -198,6 +212,15 @@ export class CallPlayback {
   private samples = new Float32Array(0);
   private next = 0;
   private readonly playing = new Set<AudioBufferSourceNode>();
+
+  /**
+   * Opens the speakers' side of the call and starts the hum, so the device
+   * is on before the first reply. Playing a reply opens them too, if it
+   * comes first.
+   */
+  open(): void {
+    this.output();
+  }
 
   /** The context and the node every piece plays through, which measures what is heard. */
   private output(): { ctx: AudioContext; through: AnalyserNode } {
@@ -208,6 +231,15 @@ export class CallPlayback {
       this.heard.fftSize = 1024;
       this.heard.connect(ctx.destination);
       this.samples = new Float32Array(this.heard.fftSize);
+      // Straight to the speakers, past the analyser: the call's meter shows the voice alone.
+      const hum = ctx.createOscillator();
+      hum.type = "sine";
+      hum.frequency.value = WAKE_HUM_HZ;
+      const level = ctx.createGain();
+      level.gain.value = WAKE_HUM_GAIN;
+      hum.connect(level);
+      level.connect(ctx.destination);
+      hum.start();
     }
     return { ctx, through: this.heard };
   }
