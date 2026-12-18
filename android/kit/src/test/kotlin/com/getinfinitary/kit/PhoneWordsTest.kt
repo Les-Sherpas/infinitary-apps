@@ -82,4 +82,30 @@ class PhoneWordsTest {
         assertEquals("Compris", note(french).noteDoneLabel)
         assertNull(note(null).noteDoneLabel)
     }
+
+    /**
+     * INF-15160's goal: a task record's Cards row says how each closed card ended in the app's language, as the past
+     * card's own line does, from the fact the Mac sends beside its English (`pastCardEndingSaid`), and an older Mac's
+     * row with no fact, or a fact this catalog cannot word, as the Mac wrote it. The words beside the facts are German,
+     * as `wordsAPremiumWaitFromItsFact` does, to see which of the two it read.
+     */
+    @Test fun readsHowACardEndedFromItsFact() {
+        val rows = (json(listOf(
+            mapOf("id" to "move", "kind" to "decision", "title" to "Move the harbour charts", "state" to "resolved", "at" to 4,
+                "ending" to "Du hast „Verschiebung anwenden“ gewählt",
+                "endingSaid" to mapOf("m" to "pastEndingYouChose", "a" to mapOf("label" to mapOf("m" to "projectsMoveApply")))),
+            mapOf("id" to "plan", "kind" to "decision", "title" to "How to chart the harbour", "state" to "resolved", "at" to 3,
+                "ending" to "Durch deine Antwort entschieden", "endingSaid" to mapOf("m" to "pastEndingSettledByReply")),
+            mapOf("id" to "twin", "kind" to "decision", "title" to "Which tide table", "state" to "resolved", "at" to 2,
+                "ending" to "Als Duplikat geschlossen"),
+            mapOf("id" to "newer", "kind" to "note", "title" to "Soundings are in", "state" to "resolved", "at" to 1,
+                "ending" to "Ohne Wahl geschlossen", "endingSaid" to mapOf("m" to "noSuchMessage")),
+            mapOf("id" to "open", "kind" to "decision", "title" to "Which berth", "state" to "pending", "at" to 0),
+        )) as JsonArray).map(PhoneTask.CardRow::read)
+        assertEquals(
+            listOf("You chose Apply move", "Settled by your reply", "Als Duplikat geschlossen", "Ohne Wahl geschlossen", null),
+            rows.map { it.ending },
+        )
+        assertEquals(listOf("Move the harbour charts", "How to chart the harbour", "Which tide table", "Soundings are in", "Which berth"), rows.map { it.title })
+    }
 }

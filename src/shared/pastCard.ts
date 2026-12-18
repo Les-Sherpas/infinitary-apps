@@ -1,6 +1,15 @@
 import { type PastCard, scriptChooser } from "./cards";
 import { SETTLED_BY_REPLY_ACTION_ID } from "./endedCard.ts";
-import * as m from "./i18n/messages.generated.ts";
+import {
+  cardTextSaid,
+  englishOf,
+  type Said,
+  type SaidPart,
+  said,
+  saidPart,
+  saidPartSchema,
+  wordSaid,
+} from "./i18n/said.ts";
 
 /**
  * A past card's ending with whoever chose named. `frame` is the channel a
@@ -12,38 +21,57 @@ export type NamedEnding = Omit<PastCard["ending"], "by"> & {
 };
 
 /**
- * How a past card says it ended, in the captain's words (design skill,
- * "Past card"): the one phrase the strip, the turn context and the tests
- * share. The captain's own choice reads "You chose"; another author's reads
- * in their name. It speaks the process's language; served text words it
- * with `inLanguage(SOURCE_LANGUAGE, ...)` (docs/i18n.md, "What stays English").
+ * How a past card ended, as a fact (docs/i18n.md, "Saved facts"): the one
+ * phrase the strip, the turn context, the record's Cards row and the tests
+ * share (design skill, "Past card"). The captain's own choice reads "You
+ * chose"; another author's reads in their name. `label` fills the chosen
+ * button's blank: its words as the card saved them, or the fact they were
+ * worded from.
  */
-export function pastEndingWords(ending: NamedEnding): string {
+export function pastEndingSaid(
+  ending: NamedEnding,
+  label: string | SaidPart = ending.label ?? saidPart("pastEndingAnOption"),
+): Said {
   switch (ending.how) {
     case "chose": {
       // Its author marked the captain's reply as settling it (#454): the
       // captain's words decided it, never a choice of the author's.
-      if (ending.actionId === SETTLED_BY_REPLY_ACTION_ID) return m.pastEndingSettledByReply();
-      const label = ending.label ?? m.pastEndingAnOption();
-      if (ending.by === "firstmate") return m.pastEndingFirstmateChose({ label });
-      if (ending.by === "crewmate") return m.pastEndingCrewmateChose({ label });
+      if (ending.actionId === SETTLED_BY_REPLY_ACTION_ID) return said("pastEndingSettledByReply");
+      if (ending.by === "firstmate") return said("pastEndingFirstmateChose", { label });
+      if (ending.by === "crewmate") return said("pastEndingCrewmateChose", { label });
       // The app's choice under a Decision cards setting (docs/fleet.md), never the captain's.
-      if (ending.by === "host") return m.pastEndingChosenAutomatically({ label });
-      return m.pastEndingYouChose({ label });
+      if (ending.by === "host") return said("pastEndingChosenAutomatically", { label });
+      return said("pastEndingYouChose", { label });
     }
     case "dismissed":
-      return m.pastEndingDismissed();
+      return said("pastEndingDismissed");
     case "author-withdrawal":
-      return m.pastEndingAuthorWithdrawal();
+      return said("pastEndingAuthorWithdrawal");
     case "host-withdrawal":
-      return m.pastEndingHostWithdrawal();
+      return said("pastEndingHostWithdrawal");
     case "task-retired":
-      return m.pastEndingTaskRetired();
+      return said("pastEndingTaskRetired");
     case "duplicate":
-      return m.pastEndingDuplicate();
+      return said("pastEndingDuplicate");
     case "unknown":
-      return m.pastEndingUnknown();
+      return said("pastEndingUnknown");
   }
+}
+
+/**
+ * How a past card says it ended (`pastEndingSaid`), in the process's
+ * language; served text words it with `inLanguage(SOURCE_LANGUAGE, ...)`
+ * (docs/i18n.md, "What stays English").
+ */
+export function pastEndingWords(ending: NamedEnding): string {
+  const fact = pastEndingSaid(ending);
+  return wordSaid(fact) ?? englishOf(fact);
+}
+
+/** A closed card's ending with a choice its body's own script made credited as its resolution did. */
+function namedEnding(past: Pick<PastCard, "ending" | "author">): NamedEnding {
+  const { by } = past.ending;
+  return { ...past.ending, by: by === "frame" ? scriptChooser(past.author) : by };
 }
 
 /**
@@ -52,6 +80,19 @@ export function pastEndingWords(ending: NamedEnding): string {
  * as the captain's. The saved ending keeps `frame`.
  */
 export function pastCardEndingWords(past: Pick<PastCard, "ending" | "author">): string {
-  const { by } = past.ending;
-  return pastEndingWords({ ...past.ending, by: by === "frame" ? scriptChooser(past.author) : by });
+  return pastEndingWords(namedEnding(past));
+}
+
+/**
+ * `pastCardEndingWords` as a fact, for a reader that words it in its own
+ * language later (the record's Cards row): the chosen button's label fills
+ * its blank with the fact the card's body saved it from (`cardTextSaid`), as
+ * the past card's own line words it, when that fact fills its blanks only
+ * with words, counts and times; otherwise with the label as saved.
+ */
+export function pastCardEndingSaid(past: Pick<PastCard, "ending" | "author" | "body">): Said {
+  const ending = namedEnding(past);
+  const fact = ending.label === undefined ? undefined : cardTextSaid(ending.label, past.body);
+  const part = fact && saidPartSchema.safeParse(fact);
+  return pastEndingSaid(ending, part?.success ? part.data : ending.label);
 }
