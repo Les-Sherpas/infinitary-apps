@@ -169,6 +169,35 @@ const verdictFacts = (): WakeFacts => ({
 /** The wakes a ledger rule lives on, as the host serves them (FI3-566 cut C, INF-490). */
 const WAKES = {
   findings: verdictFacts(),
+  "line wait": {
+    kind: "line-wait",
+    computerId: "mac-mini",
+    label: "Mac mini",
+    run: {
+      id: "6f1c2b7e-1f0a-4c55-9d3e-2b8a4f6c9e10",
+      taskId: BUILDER.id,
+      demand: { cpu: 4, memoryBytes: 8_589_934_592 },
+      state: "waiting",
+      ahead: 1,
+      reason: "line",
+      ageMs: 1_800_000,
+      key: "INF-2413",
+      taskState: "open",
+    },
+    running: [],
+    destinations: [
+      { computerId: null, label: "This computer", room: { cpu: 8, memoryBytes: 16_000_000_000 } },
+    ],
+    card: "line-move-mac-mini",
+    movable: [
+      {
+        taskId: BUILDER.id,
+        key: "INF-2413",
+        ageMs: 1_800_000,
+        to: [{ computerId: null, label: "This computer", moveTo: "this-mac" }],
+      },
+    ],
+  },
   // Session audit finding E: the fixer preamble now reaches the builder directly.
   "builder findings": {
     kind: "review-handoff",
@@ -903,13 +932,6 @@ const LEDGER: { rule: string; home: Home; says: string }[] = [
     home: { guide: "task-settings" },
     says: "update_task repository without project moves it to that repository of its own project, key kept; started work moves only with no commits of its own, as its crewmate reports, and starts again there.",
   },
-  // INF-14952 part C: a move stays out of the captain's view, so none is offered for work that
-  // needs the computer it is on.
-  {
-    rule: "no move is offered for a task whose crewmate said it needs its computer",
-    home: { guide: "task-settings" },
-    says: "Offer no move for a task whose crewmate said its next steps need the computer it is on.",
-  },
 ];
 
 /**
@@ -919,6 +941,20 @@ const LEDGER: { rule: string; home: Home; says: string }[] = [
  * served words it names, waits for the captain's approval.
  */
 const PROTECTED: { intent: ProtectedIntent; rule: string; home: Home; says: string }[] = [
+  // INF-14952 part C: a move stays out of the captain's view, so no card offers one for work
+  // its crewmate said needs the computer it is on.
+  {
+    intent: "what reaches the captain",
+    rule: "no move is offered for a task whose crewmate said it needs its computer",
+    home: { guide: "task-settings" },
+    says: "Offer no move for a task whose crewmate said its next steps need the computer it is on.",
+  },
+  {
+    intent: "what reaches the captain",
+    rule: "a line's move card leaves off a task whose crewmate said it needs its computer",
+    home: { wake: "line wait" },
+    says: "Leave off the card, too, each task whose crewmate said its next steps need the computer it is on.",
+  },
   {
     intent: "consent",
     rule: "a direction saved before heard marks is no yes until the captain ticks it",
