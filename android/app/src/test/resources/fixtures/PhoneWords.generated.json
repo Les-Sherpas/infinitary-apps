@@ -3479,7 +3479,7 @@
   {"said":{"m":"secretsApprovalNamedMany","a":{"count":1234}},"words":"1,234 secrets"},
   {"said":{"m":"secretsApprovalNamedOne","a":{"name":"‹name›"}},"words":"the ‹name› secret"},
   {"said":{"m":"secretsApprovalNamedTwo","a":{"first":"‹first›","second":"‹second›"}},"words":"the ‹first› and ‹second› secrets"},
-  {"said":{"m":"secretsApprovalNever"},"words":"Allowing never approves a separate action, such as deploying or sending something."},
+  {"said":{"m":"secretsApprovalNever"},"words":"Allowing approves this run and, when a crewmate's reason names a test, that test; never anything else, such as deploying or sending something."},
   {"said":{"m":"secretsApprovalNotKept"},"words":"This run was allowed, but the saved decision was not kept because your decisions changed while it ran. Nothing else changed."},
   {"said":{"m":"secretsApprovalNotKeptLate"},"words":"This run was allowed, but the saved decision was not kept because the run took too long to start."},
   {"said":{"m":"secretsApprovalNotKeptLocked"},"words":"This run was allowed, but the saved decision was not kept because the system’s secret store is locked."},

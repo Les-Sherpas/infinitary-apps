@@ -4881,7 +4881,7 @@
     </plurals>
     <string name="secretsApprovalNamedOne">bí mật %1$s</string>
     <string name="secretsApprovalNamedTwo">hai bí mật %1$s và %2$s</string>
-    <string name="secretsApprovalNever">Việc cho phép không bao giờ duyệt một hành động riêng biệt, như triển khai hay gửi dữ liệu.</string>
+    <string name="secretsApprovalNever">Việc cho phép duyệt lần chạy này và, khi lý do của thủy thủ nêu một bài kiểm tra, bài kiểm tra đó; không bao giờ duyệt điều gì khác, như triển khai hay gửi dữ liệu.</string>
     <string name="secretsApprovalNotKept">Lần chạy này đã được cho phép, nhưng quyết định đã lưu không được giữ lại vì các quyết định của bạn đã thay đổi trong lúc chạy. Không có gì khác thay đổi.</string>
     <string name="secretsApprovalNotKeptLate">Lần chạy này đã được cho phép, nhưng quyết định đã lưu không được giữ lại vì lần chạy mất quá lâu mới bắt đầu.</string>
     <string name="secretsApprovalNotKeptLocked">Lần chạy này đã được cho phép, nhưng quyết định đã lưu không được giữ lại vì kho bí mật của hệ thống đang bị khóa.</string>
