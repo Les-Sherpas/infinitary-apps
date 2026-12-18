@@ -3,6 +3,7 @@ import * as m from "@shared/i18n/messages.generated";
 import { offForFocus } from "@shared/panelProjects";
 import type { FrameTheme } from "@shared/plugins/frameDocument";
 import type { RailSide } from "@shared/plugins/manifest";
+import { feedRelativeAge } from "@shared/relativeAge";
 import {
   type KeyboardEvent as ReactKeyboardEvent,
   type PointerEvent as ReactPointerEvent,
@@ -14,6 +15,7 @@ import {
 } from "react";
 import { useHeldFocus } from "../app/projectFocus";
 import { FOOT_COUNT, HEADER_COUNT, HEADERS_ONLY } from "../app/promptFoot";
+import { useAtRest } from "../app/stage/atRest";
 import { RowMenu } from "../design/core/RowMenu";
 import { focusWithRing } from "../design/focus";
 import { hasShellPainted } from "../design/reveals";
@@ -25,8 +27,9 @@ import { PanelHeaderButtons } from "./PanelHeaderButtons";
 import { askToRemovePanel } from "./PanelRemoveBar";
 import { pushPanelFocus } from "./panelCards";
 import { pressPanel, promptRemoveZone, railTargets, railZones, shownOnRail } from "./panelDrag";
+import { noteEndedReads, usePanelLetGo } from "./panelLetGo";
 import { isPanelRemoveKey, PANEL_MOVE_KEYS, PANEL_REMOVE_KEYS, panelStepOf } from "./panelMoveKeys";
-import { panelRail, type RailSaid, summaryLine, useRailSaid } from "./panelRail";
+import { panelRail, type RailSaid, shortParts, summaryLine, useRailSaid } from "./panelRail";
 import { removablePanel } from "./panelRemoveQuestion";
 import { railFolds, useRailFolds } from "./railFolds";
 import { headersOnlyRoom, heldByLift, type RailRoom, railRoom } from "./railRoom";
@@ -43,7 +46,8 @@ import { SidePanelChrome } from "./SidePanelChrome";
  * That is the whole of "empty means invisible": no measurement, no flag, no
  * frame of chrome before the first data arrives. A panel whose own code
  * took it off its rail (piece 5), or one the window's project focus takes
- * off (docs/project-focus.md), stays in it, hidden, so its page runs on;
+ * off (docs/project-focus.md), stays in it, hidden, so its page runs on
+ * until it is let go;
  * a hidden panel is not a shown one, so it docks nothing. The left rail
  * opens with the create-your-own-panel slot while it shows (./CreatePanelSlot).
  */
@@ -163,6 +167,7 @@ export function Rail({
     };
   }, [panels, layout, side]);
   const hidden = panels.filter((panel) => room.hidden.has(panel.id));
+  const resting = useAtRest();
   return (
     <div data-rail={side} ref={root}>
       {side === "left" && <CreatePanelSlot />}
@@ -171,6 +176,7 @@ export function Rail({
           key={panel.id}
           panel={panel}
           theme={theme}
+          resting={resting}
           folded={room.folded.has(panel.id)}
           held={room.held?.has(panel.id) === true}
           overflow={room.hidden.has(panel.id)}
@@ -184,10 +190,7 @@ export function Rail({
             items={hidden.map((panel) => ({
               id: panel.id,
               label: panel.title,
-              detail: panelRail
-                .get(panel.id)
-                .summary?.map((part) => ("text" in part ? part.text : part.line))
-                .join(" · "),
+              detail: moreDetail(panelRail.get(panel.id).summary),
               onSelect: () => {
                 railStore.promote(panel.id, knownArrangedPanels(pluginHost.sidePanels.list()));
                 requestAnimationFrame(() =>
@@ -236,12 +239,15 @@ function focusPanelFrame(id: string): void {
 function PanelMount({
   panel,
   theme,
+  resting,
   folded,
   held,
   overflow,
 }: {
   panel: SidePanelContribution;
   theme: FrameTheme;
+  /** The window has gone a minute untouched (`useAtRest`). */
+  resting: boolean;
   folded: boolean;
   held: boolean;
   overflow: boolean;
@@ -266,14 +272,25 @@ function PanelMount({
   }, [focusAsked, panel.id]);
   // A panel that speaks for itself (piece 5): what it said it holds, and
   // whether its own code has it on its rail. Off it, the chrome stays in
-  // place, hidden, so its page runs on and comes back as it was.
+  // place, hidden, so its page runs on until it is let go and comes back
+  // as it was.
   const said = useRailSaid(panel.id);
   const speaks = panel.rail !== undefined;
   // Off for the window's project focus (docs/project-focus.md, "Panels and
-  // the focus"): the same out-of-sight place, so it keeps its page, its
-  // place, its collapse and the More pick, and comes back as it was.
+  // the focus"): the same out-of-sight place, so it keeps its page until
+  // it is let go, its place, its collapse and the More pick, and comes back
+  // as it was.
   const offForProject = offForFocus(useRailLayout(), panel.id, useHeldFocus());
   const offRail = (panel.rail?.decides === true && said.shown !== true) || offForProject;
+  // Out of sight a minute in a window at rest, its page is let go and
+  // born again when it shows ("A panel let go", docs/ui-plugins.md). Only
+  // a body kept out of sight has a page to let go: a collapsed panel that
+  // does not speak has none.
+  const keepBody = speaks || folded || overflow;
+  const outOfSight = collapsed || offRail || overflow;
+  const bodyHidden = outOfSight && (keepBody || !collapsed) && content !== null;
+  const letGo = usePanelLetGo(panel.id, bodyHidden, resting);
+  useKeptScroll(panel.id, letGo, content !== null);
   const summary = collapsed && speaks ? said.summary : null;
   const toggle = () => {
     setReveal(true);
@@ -346,7 +363,7 @@ function PanelMount({
       offRail={offRail}
       folded={folded}
       held={held}
-      keepBody={speaks || folded || overflow}
+      keepBody={keepBody}
       title={panel.title}
       attribution={panel.attribution}
       running={busy}
@@ -368,7 +385,7 @@ function PanelMount({
         ) : undefined
       }
     >
-      {panel.frame ? (
+      {letGo ? null : panel.frame ? (
         <TemplatePanelBody panel={panel} theme={theme} reveal={reveal} />
       ) : (
         panel.Body && <panel.Body content={content} />
@@ -378,11 +395,104 @@ function PanelMount({
 }
 
 /**
+ * How long a page born again has, once its body shows, to grow tall enough
+ * for its kept scroll place: one that draws shorter than it was never fits, and putting the
+ * place back much later would jump a body the person is reading.
+ */
+const KEPT_SCROLL_WAIT_MS = 5_000;
+
+/**
+ * Brings a panel's body back to the scroll place it had when its page was
+ * let go: the page born again draws from nothing, so the body is put back
+ * once it is tall enough to hold that place, unless the person scrolls,
+ * presses or types in the body first. A body laid out from its end
+ * (`newestLast`) counts its place from the end, so the sign is kept. The
+ * body is observed only while a place waits to be put back.
+ */
+function useKeptScroll(id: string, letGo: boolean, mounted: boolean): void {
+  const place = useRef(0);
+  const [pending, setPending] = useState<number | null>(null);
+  useEffect(() => {
+    if (letGo) setPending(place.current);
+  }, [letGo]);
+  useEffect(() => {
+    if (!mounted || pending !== null) return;
+    const section = panelSection(id);
+    if (!section) return;
+    const onScroll = (event: Event) => {
+      if (event.target !== panelBody(section)) return;
+      place.current = (event.target as HTMLElement).scrollTop;
+    };
+    section.addEventListener("scroll", onScroll, { capture: true, passive: true });
+    return () => section.removeEventListener("scroll", onScroll, { capture: true });
+  }, [id, mounted, pending]);
+  useEffect(() => {
+    if (!mounted || letGo || pending === null) return;
+    const section = panelSection(id);
+    if (!section) return;
+    const done = () => setPending(null);
+    // The wait starts when the body shows: a touch of the window brings a
+    // page back while its panel may still be collapsed or off its rail.
+    let giveUp: number | undefined;
+    const restore = () => {
+      const element = panelBody(section);
+      if (!element || element.hidden || section.hidden) return;
+      giveUp ??= window.setTimeout(done, KEPT_SCROLL_WAIT_MS);
+      if (element.scrollHeight - element.clientHeight < Math.abs(pending)) return;
+      element.scrollTop = pending;
+      done();
+    };
+    const ownMove = (event: Event) => {
+      if (panelBody(section)?.contains(event.target as Node)) done();
+    };
+    const resize = new ResizeObserver(restore);
+    const observeBody = () => {
+      resize.disconnect();
+      const element = panelBody(section);
+      if (!element) return;
+      resize.observe(element);
+      for (const child of element.children) resize.observe(child);
+    };
+    const mutations = new MutationObserver(() => {
+      observeBody();
+      restore();
+    });
+    mutations.observe(section, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["hidden"],
+    });
+    observeBody();
+    restore();
+    section.addEventListener("wheel", ownMove, { capture: true, passive: true });
+    section.addEventListener("pointerdown", ownMove, { capture: true });
+    section.addEventListener("keydown", ownMove, { capture: true });
+    return () => {
+      window.clearTimeout(giveUp);
+      resize.disconnect();
+      mutations.disconnect();
+      section.removeEventListener("wheel", ownMove, { capture: true });
+      section.removeEventListener("pointerdown", ownMove, { capture: true });
+      section.removeEventListener("keydown", ownMove, { capture: true });
+    };
+  }, [id, letGo, mounted, pending]);
+}
+
+function panelSection(id: string): HTMLElement | null {
+  return document.querySelector<HTMLElement>(`[data-side-panel="${CSS.escape(id)}"]`);
+}
+
+function panelBody(section: HTMLElement): HTMLElement | null {
+  return section.querySelector<HTMLElement>(":scope > [data-side-panel-body]");
+}
+
+/**
  * A Tier-2 panel's template in the frame vehicle, inside the host's chrome
  * (docs/ui-plugins.md, phase 2). The mount lives as long as the panel has
- * something to show; its data is pushed over the bridge from the reads the
- * plugin declared, and it raises no action: a template is display. A
- * `fill` panel's frame takes the body's height; a `content` panel's
+ * something to show and is not let go; its data is pushed over the bridge
+ * from the reads the plugin declared, and it raises no action: a template
+ * is display. A `fill` panel's frame takes the body's height; a `content` panel's
  * follows the document's own height as the bridge reports it, from zero,
  * rounded up to fit its viewport, with scrolling owned by the host.
  */
@@ -407,6 +517,7 @@ function TemplatePanelBody({
         grant: pluginHost.grantOf(panel.pluginId),
         actions: [],
         onAction: () => undefined,
+        onEnd: (reads) => noteEndedReads(panel.id, reads),
       }}
       theme={theme}
       layout={panel.size === "fill" ? "fill" : "auto"}
@@ -434,7 +545,8 @@ function SaidSummary({
   onOpen: () => void;
 }) {
   const line = summaryLine(summary);
-  const parts = summary.flatMap((part) => ("text" in part ? [part] : []));
+  const now = useMinuteClock(summary.some((part) => "since" in part));
+  const parts = shortParts(summary, now);
   if (!line) return <SaidParts parts={parts} fit />;
   return (
     <>
@@ -456,6 +568,32 @@ function SaidSummary({
       )}
     </>
   );
+}
+
+/** A collapsed panel's summary in the More row's words: its line and short parts, in order. */
+function moreDetail(summary: RailSaid["summary"]): string | undefined {
+  if (!summary) return undefined;
+  const now = Date.now();
+  return summary
+    .map((part) =>
+      "line" in part ? part.line : "since" in part ? feedRelativeAge(part.since, now) : part.text,
+    )
+    .join(" · ");
+}
+
+/**
+ * The time a summary's ages are drawn at, a new value each minute while
+ * `ticks`, as the feed's own ages move: the page that said them may be let go.
+ */
+function useMinuteClock(ticks: boolean): number {
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    if (!ticks) return;
+    setNow(Date.now());
+    const timer = window.setInterval(() => setNow(Date.now()), 60_000);
+    return () => window.clearInterval(timer);
+  }, [ticks]);
+  return now;
 }
 
 /** Content panels may consume all of the rail height their siblings leave. */

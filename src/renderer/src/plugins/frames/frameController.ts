@@ -40,7 +40,7 @@ import { type FrameTheme, PANEL_SERVER_ACTION } from "@shared/plugins/frameDocum
 import type { ReadGrant } from "@shared/reads";
 import type { ReadExecutor } from "../reads/executor";
 import { noteDroppedLinkMessage, noteFrameLink } from "./frameLink";
-import { type FrameReadRefusal, FrameSubscriptions } from "./frameSubscriptions";
+import { type FrameReadRefusal, FrameSubscriptions, type LiveRead } from "./frameSubscriptions";
 import { StoreSeen } from "./storeSeen";
 
 /**
@@ -299,6 +299,12 @@ export type FrameMountSpec = {
    */
   onUnresponsive?: () => void;
   /**
+   * Called as the mount ends, with the reads its page held live and their
+   * last values: a panel's page let go out of sight is born again when one
+   * of them would deliver something new (docs/ui-plugins.md, "A panel let go").
+   */
+  onEnd?: (reads: LiveRead[]) => void;
+  /**
    * Called once per document of a watchdog-armed mount, when it has
    * answered FRAME_WATCHDOG_MISSES of the watchdog's pings in a row: as
    * long a run of answers as the run of misses that stops a page. A mount
@@ -540,6 +546,11 @@ export class FrameController {
 
   get subscriptionCount(): number {
     return this.subscriptions.size;
+  }
+
+  /** The reads the page holds live now, as it asked for them, with their last values. */
+  liveReads(): LiveRead[] {
+    return this.subscriptions.liveReads();
   }
 
   /**

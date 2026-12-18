@@ -278,18 +278,30 @@ export function frameKeys(state: unknown): PanelKeys {
 }
 
 /**
- * The panel on its rail: whether the host says it is collapsed, and its
- * two calls, which go to the host as actions; a refusal is logged, as a
- * call that cannot reach the host has nothing else to tell.
+ * The panel on its rail: whether the host says it is collapsed, what it
+ * kept as this page was born (`kept`), and its calls, which go to the host
+ * as actions; a refusal of a call that returns nothing is logged, as a call
+ * that cannot reach the host has nothing else to tell.
  */
 export function frameRail(
   state: unknown,
   bridge: FrameBridgeApi,
   warn: (...args: unknown[]) => void = (...args) => console.warn(...args),
 ): PanelRail {
-  const collapsed = (state as { collapsed?: unknown } | null)?.collapsed === true;
+  const view = state as { collapsed?: unknown; kept?: unknown } | null;
+  const collapsed = view?.collapsed === true;
   return {
     collapsed,
+    kept: (view?.kept ?? null) as StoreValue,
+    // The phone keeps no place and refuses the keep; a page has nothing to
+    // do about that, so the refusal is logged and the keep settles.
+    keep: (value) =>
+      bridge.action("rail.keep", value).then(
+        () => undefined,
+        (error: unknown) => {
+          warn("rail.keep:", error);
+        },
+      ),
     summarize: (parts) => {
       bridge
         .action("rail.summarize", parts)
@@ -334,6 +346,104 @@ function askVia(state: unknown, button: string): PanelAskVia {
   return by?.[button] === "click" ? "click" : "key";
 }
 
+/** The letters the window held for a button's latest press while this page was being born. */
+function typedAheadOf(state: unknown, button: string): string {
+  const typed = (state as { typedAhead?: Record<string, unknown> } | null)?.typedAhead?.[button];
+  return typeof typed === "string" ? typed : "";
+}
+
+/** How long typed-ahead letters wait for the ask to put focus in a field. */
+export const TYPE_AHEAD_FOCUS_MS = 2_000;
+
+const typable = (element: Element | null): element is HTMLInputElement | HTMLTextAreaElement =>
+  element instanceof HTMLTextAreaElement ||
+  (element instanceof HTMLInputElement &&
+    ["text", "search", "url", "email", "tel", "password", ""].includes(element.type));
+
+const plainLetter = (event: KeyboardEvent): boolean =>
+  !event.metaKey &&
+  !event.ctrlKey &&
+  !event.altKey &&
+  !event.isComposing &&
+  [...event.key].length === 1;
+
+/** How recent a letter typed into the page must be to follow the window's held ones. */
+export const STRAY_LETTER_MS = 1_000;
+
+/**
+ * Letters typed into this page while no field holds focus, with when. The
+ * window stops holding letters when it gives the frame focus, a moment
+ * before the ask reaches the page and the page focuses its field, and the
+ * page may still be loading its module then; a letter typed in that moment
+ * lands here, and `typeAhead` puts the recent ones after the window's.
+ * Started as the page boots (`bootPanel`), before its module loads.
+ */
+const strays = new WeakMap<Document, { key: string; at: number }[]>();
+
+export function noteStrayLetters(doc: Document = document): () => void {
+  const letters: { key: string; at: number }[] = [];
+  strays.set(doc, letters);
+  const key = (event: KeyboardEvent) => {
+    if (!plainLetter(event) || typable(doc.activeElement)) return;
+    letters.push({ key: event.key, at: Date.now() });
+    if (letters.length > 64) letters.shift();
+  };
+  doc.addEventListener("keydown", key, true);
+  return () => {
+    doc.removeEventListener("keydown", key, true);
+  };
+}
+
+/**
+ * Types the window's held letters into the field the ask put focus in, as
+ * a person's typing would: at the caret, with an input event a panel's own
+ * handler hears, followed by the letters that landed in the page before
+ * its field took focus. The ask's handler may focus the field only after
+ * it renders, so letters typed meanwhile join them, and a field that takes
+ * focus within `TYPE_AHEAD_FOCUS_MS` gets them; an ask that focuses no
+ * field leaves them unused (src/renderer/src/plugins/typedAhead.ts).
+ */
+export function typeAhead(held: string, doc: Document = document): void {
+  if (held === "") return;
+  const landed = strays.get(doc) ?? [];
+  const since = Date.now() - STRAY_LETTER_MS;
+  let text = held + landed.flatMap((letter) => (letter.at >= since ? [letter.key] : [])).join("");
+  landed.length = 0;
+  const put = (field: HTMLInputElement | HTMLTextAreaElement) => {
+    const at = field.selectionStart ?? field.value.length;
+    field.setRangeText(text, at, field.selectionEnd ?? at, "end");
+    field.dispatchEvent(
+      new InputEvent("input", { bubbles: true, inputType: "insertText", data: text }),
+    );
+  };
+  if (typable(doc.activeElement)) {
+    put(doc.activeElement);
+    return;
+  }
+  const focused = (event: FocusEvent) => {
+    if (!typable(event.target as Element | null)) return;
+    done();
+    put(event.target as HTMLInputElement | HTMLTextAreaElement);
+  };
+  const key = (event: KeyboardEvent) => {
+    if (!plainLetter(event)) return;
+    text += event.key;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+  };
+  // On the window, whose capture runs before the document's: a letter kept
+  // here must not also be noted as landed (`noteStrayLetters`).
+  const view = doc.defaultView;
+  const timer = setTimeout(() => done(), TYPE_AHEAD_FOCUS_MS);
+  const done = () => {
+    clearTimeout(timer);
+    doc.removeEventListener("focusin", focused, true);
+    view?.removeEventListener("keydown", key, true);
+  };
+  doc.addEventListener("focusin", focused, true);
+  view?.addEventListener("keydown", key, true);
+}
+
 /** F6's asks for focus, counted in the host's view state (`focus`). */
 function focusCount(state: unknown): number {
   const focus = (state as { focus?: unknown } | null)?.focus;
@@ -361,6 +471,8 @@ function frameAsks(bridge: FrameBridgeApi): PanelAsks {
         const via = askVia(state, button);
         if (listeners.size === 0) unheard = { button, via };
         for (const listener of [...listeners]) listener(button, via);
+        const typed = typedAheadOf(state, button);
+        if (typed !== "") typeAhead(typed);
       }
     }
     seen = counts;

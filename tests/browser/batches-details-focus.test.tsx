@@ -131,7 +131,13 @@ async function mountPanel() {
   const props = {
     id: "batches",
     reads: readsOf(project()),
-    rail: { collapsed: false, show: () => {}, summarize: () => {} },
+    rail: {
+      collapsed: false,
+      kept: null,
+      keep: async () => {},
+      show: () => {},
+      summarize: () => {},
+    },
     asks: { subscribe: () => () => {}, onFocus: () => () => {} },
     point: { openTask: async () => true, showCard: async () => true, peekTask: () => {} },
     cards: {

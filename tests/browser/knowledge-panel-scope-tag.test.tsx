@@ -81,7 +81,13 @@ function mount(lang: string): HTMLElement {
         return () => {};
       },
     },
-    rail: { collapsed: false, show: () => {}, summarize: () => {} },
+    rail: {
+      collapsed: false,
+      kept: null,
+      keep: async () => {},
+      show: () => {},
+      summarize: () => {},
+    },
     asks: { subscribe: () => () => {}, onFocus: () => () => {} },
     cards: { emit: async () => "" },
   } as unknown as PanelProps;

@@ -916,8 +916,8 @@ test("a short window's full right rail settles with Tasks folded beside the main
     await chooseSize(page, 150);
     // The ladder reads a panel's height while it draws it, so Tasks draws whole first.
     await resizeWindow(app, page, { width: 1200, height: 1050 });
-    // A new Size draws the panels afresh, with the Backlog group closed.
-    await clickInBody(panelBody(page, "now").getByText("Backlog", { exact: false }).first());
+    // A new Size draws the panels afresh from the place Tasks kept, so the
+    // Backlog group opened above is still open (docs/ui-plugins.md, "A panel let go").
     await expect(panelBody(page, "now").getByText("Backlog item number 12")).toBeVisible();
     await expectStill();
     await resizeWindow(app, page, { width: 1200, height: 660 });

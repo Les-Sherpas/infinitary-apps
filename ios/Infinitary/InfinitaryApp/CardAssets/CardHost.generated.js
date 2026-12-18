@@ -287485,6 +287485,8 @@ ${startersHtml()}`;
     live = /* @__PURE__ */ new Map();
     /** The read each live subscription names, so a declaration that drops it ends it. */
     named = /* @__PURE__ */ new Map();
+    /** Each live subscription as asked, with its last delivered value. */
+    asked = /* @__PURE__ */ new Map();
     /** Subscriptions the host ended because their read is no longer declared. */
     revoked = /* @__PURE__ */ new Set();
     get size() {
@@ -287510,6 +287512,8 @@ ${startersHtml()}`;
         };
       }
       const sub = request.sub;
+      const grant = isAppPlugin(declaration2.pluginId) ? declaration2.grant ?? {} : { ...declaration2.grant, panel: true };
+      const asked = { read: request.read, args: request.args, grant, last: void 0 };
       let previous;
       let stop;
       try {
@@ -287521,6 +287525,7 @@ ${startersHtml()}`;
               if (!this.live.has(sub)) return;
               const transfer = this.reuseReads() ? transferReadValue(previous, value) : { value };
               previous = value;
+              asked.last = value;
               this.post({ fm: FRAME_BRIDGE_VERSION, type: "data", sub, ...transfer });
               this.delivered();
             },
@@ -287529,7 +287534,7 @@ ${startersHtml()}`;
                 this.post({ fm: FRAME_BRIDGE_VERSION, type: "data", sub, error: error2 });
             }
           },
-          isAppPlugin(declaration2.pluginId) ? declaration2.grant : { ...declaration2.grant, panel: true }
+          grant
         );
       } catch (caught) {
         if (caught instanceof ReadSubscriptionError)
@@ -287541,7 +287546,12 @@ ${startersHtml()}`;
       }
       this.live.set(sub, stop);
       this.named.set(sub, request.read);
+      this.asked.set(sub, asked);
       return void 0;
+    }
+    /** Every read held live now, as asked, with the value each last delivered. */
+    liveReads() {
+      return [...this.asked.values()].map((read) => ({ ...read }));
     }
     /** Ends one subscription the frame asked to stop, or says why not. */
     unsubscribe(sub) {
@@ -287550,6 +287560,7 @@ ${startersHtml()}`;
       if (!stop) return { code: "subscription_unknown", message: `no subscription ${sub}` };
       this.live.delete(sub);
       this.named.delete(sub);
+      this.asked.delete(sub);
       stop();
       return void 0;
     }
@@ -287566,6 +287577,7 @@ ${startersHtml()}`;
         this.live.get(sub)?.();
         this.live.delete(sub);
         this.named.delete(sub);
+        this.asked.delete(sub);
         this.revoked.add(sub);
         this.post({
           fm: FRAME_BRIDGE_VERSION,
@@ -287584,6 +287596,7 @@ ${startersHtml()}`;
       for (const stop of this.live.values()) stop();
       this.live.clear();
       this.named.clear();
+      this.asked.clear();
       this.revoked.clear();
     }
   }

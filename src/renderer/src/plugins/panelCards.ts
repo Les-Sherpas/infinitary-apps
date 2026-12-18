@@ -15,6 +15,7 @@ import { useShellStore } from "../app/store";
 import { windowGesture } from "./frames/frameActivation";
 import { frameHoldsFocus } from "./frames/frameFocus";
 import { pluginHost } from "./host";
+import { holdTypedAhead } from "./typedAhead";
 
 /**
  * A panel's cards on the main card stack, the host's side (FI3-1014 piece
@@ -232,6 +233,7 @@ export function pushPanelAsk(panel: string, button: string, via: PanelAskVia): v
   const listeners = askListeners.get(panel);
   if (!listeners || listeners.size === 0) {
     pendingAsks.set(panel, { button, via });
+    if (via === "key") holdTypedAhead(panel);
     return;
   }
   for (const listener of [...listeners]) listener(button, via);

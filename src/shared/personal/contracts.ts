@@ -1276,7 +1276,15 @@ export type PanelSettingChanges = {
  */
 export type PanelSummaryPart =
   | { text: string; strong?: boolean; onRest?: boolean }
+  | PanelSummaryAge
   | PanelSummaryLine;
+
+/**
+ * How long ago something happened, from its time in milliseconds since 1970
+ * (`Date.now()`): the app draws it as the feed draws a line's age (now, 3m,
+ * 2h, 1d) and keeps it current while the panel's page is let go.
+ */
+export type PanelSummaryAge = { since: number };
 
 /**
  * The newest thing a collapsed panel holds, as one line that takes its
@@ -1299,16 +1307,32 @@ export type PanelSummaryLine = {
 /**
  * The panel on its rail, from its own code: its page keeps running while
  * it is collapsed, so it can say what it holds, and - with `presence`
- * `{ "code": true }` - whether it shows at all.
+ * `{ "code": true }` - whether it shows at all. A page out of sight for a
+ * minute while nobody touches the window may be let go and born again when
+ * it shows or what it reads changes; `kept` hands the new page its place.
  */
 export type PanelRail = {
-  /** It is collapsed now: its page runs on, out of sight. */
+  /** It is collapsed now: its page runs on, out of sight, until it is let go. */
   collapsed: boolean;
+  /**
+   * What this panel last kept (`keep`) as this page was born, or null: its
+   * place, such as an open group, a search or the focused row.
+   */
+  kept: StoreValue;
+  /**
+   * Keeps the panel's place for the next page of it, at most 4,096 bytes of JSON, held by the app's
+   * window until it closes: a page born again after it was let go starts from it, so a person finds
+   * the panel as they left it. A later keep replaces it; it is never this page's state. Where the
+   * place cannot be kept, such as on the phone, the keep is logged and settles.
+   */
+  keep: (value: StoreValue) => Promise<void>;
   /**
    * What it holds, drawn by the app in its header while it is collapsed: at most four parts of at
    * most 32 characters, such as `[{ text: "2 waiting", strong: true }, { text: "1 working" }]`. One
    * of them may be a line instead (`PanelSummaryLine`), such as `[{ line: "merged", lead: "FI3-12",
-   * tone: "ok" }, { text: "now" }]`: it takes the title's place while it shows. Null clears it.
+   * tone: "ok" }, { text: "now" }]`: it takes the title's place while it shows. A part may be an
+   * age instead (`PanelSummaryAge`, such as `{ since: line.at }`), which the app keeps current. Null
+   * clears it.
    */
   summarize: (parts: PanelSummaryPart[] | null) => void;
   /**
