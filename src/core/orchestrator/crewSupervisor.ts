@@ -1257,8 +1257,8 @@ export class CrewSupervisor {
       computers: () => hours.computers(),
       inReach: (computerId, taskId) =>
         computerId === null || options.machines?.ready(computerId, taskId) === true,
-      automatic: (record) =>
-        this.placement.followsAutomatic(record) && !this.moves.eligibility.moveBlocker(record),
+      automatic: (record) => this.placement.followsAutomatic(record),
+      movable: (record) => !this.moves.eligibility.moveBlocker(record),
       kept: (record) => kept(record.id, record.deviceId ?? null),
       safePause: (taskId) => this.moves.eligibility.pauseBlockers(taskId).length === 0,
       takes: async (record, computerId) =>

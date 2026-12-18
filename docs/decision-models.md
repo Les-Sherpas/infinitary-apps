@@ -83,7 +83,8 @@ That call carries no answer-only output cap, because its reply grows with the se
 `parseTogether` reads each line against its own question's options, so a missing, repeated or unreadable line fails only its own question, with `unparsed` as its reason, and a failed call fails them all.
 A caller that also sets `working` has the model first write a few lines of its own, each starting `working:`, in which it works out what that sentence names, before the answer lines; `parseTogether` reads only the lines that start with a question's id, so the working is neither read nor kept.
 The computer question's signals set both (`SIGNALS_WORKING`): answering in one word each, a chat model misreads ranges past midnight and weekdays too often to pass the gate, and it passes once it works the hours out first ("Scoring it").
-The tagging question (`decisions/tagQuestion.ts`) is asked together too, and `docs/task-tags-eval.md` measures both ways; every other consumer leaves `together` unset.
+The tagging question (`decisions/tagQuestion.ts`) is asked together too, and `docs/task-tags-eval.md` measures both ways.
+The hours-end question (`computer-hours-end`, `placed/hoursEnd.ts`) sets both, asking about every watched task on one computer in one call; every other consumer leaves `together` unset.
 
 The question is one of the session contract's three presets (the seat's and the crewmate's are the others, `docs/architecture.md` §2): the adapter takes the same `SessionFactories` pair the agent and the supervisor open on (`services.ts`), and binds a candidate's account through a `SessionBinder` (`session/binding.ts`), the account-to-binding step the flagship and the supervisor use too.
 Its walk, rendering, parsing, ledger and wall clock stay the adapter's; the factory sees only the spec.

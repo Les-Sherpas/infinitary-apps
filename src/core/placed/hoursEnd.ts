@@ -6,7 +6,6 @@ import type { Deliverable } from "@shared/routingPolicy";
 import { formatServedLocalTime, timeZoneFact } from "../prompts/timeZone";
 import type { TaskRecord } from "../storage/taskRecords";
 import {
-  type ComputerAnswerDepends,
   type ComputerChoiceModels,
   clockFact,
   DELIVERS,
@@ -35,6 +34,8 @@ export type HoursEndTask = {
   goal: string;
   delivers: Deliverable;
   project: string;
+  /** The standing directions that apply to its project's work, each whole. */
+  directions: readonly string[];
 };
 
 /** One of the person's computers, as the question names it. */
@@ -68,10 +69,9 @@ export type HoursEndVerdict = {
   /** The other computers the directions allow it on now, the ones they send it to first. */
   allowed: (string | null)[];
   direction?: string;
-  depends: ComputerAnswerDepends;
 };
 
-export const HOURS_END_VERSION = "he1";
+export const HOURS_END_VERSION = "he2";
 const GOAL_CHARS = 600;
 const UNSURE = "unsure";
 const STAY = {
@@ -95,7 +95,7 @@ const OPENING =
   "An app runs a person's AI tasks on their computers. These tasks are already running on one computer, listed under runs_on, each as task_<letter>.";
 // i18n-exempt: served only to the decision model, never shown to a person
 const READ_HOURS =
-  "Find the directions that say which computer runs work, or when, and the sentences in them that cover this task: read its title, what it delivers and its project; a direction about another project's work does not cover it. Read local_time and local_clock, the weekday and the 24-hour time, and each computer's line, which says whether someone is using it now. Work out whether local_clock falls inside the hours and days each direction gives: a range such as 9 PM to 7 AM runs past midnight, so 23:30 and 03:00 fall inside it and 14:00 does not.";
+  "Read only the directions the task's directions line names: the others apply to other projects' work. Among them, find the ones that say which computer runs work, or when, and the sentences in them that cover this task: read its title, what it delivers and its project. Read local_time and local_clock, the weekday and the 24-hour time, and each computer's line, which says whether someone is using it now. Work out whether local_clock falls inside the hours and days each direction gives: a range such as 9 PM to 7 AM runs past midnight, so 23:30 and 03:00 fall inside it and 14:00 does not.";
 
 /** The facts and questions of one computer's call. */
 export function hoursEndAsk(input: HoursEndInput): {
@@ -129,6 +129,7 @@ export function hoursEndAsk(input: HoursEndInput): {
           `goal: ${[...task.goal].slice(0, GOAL_CHARS).join("")}`,
           `delivers: ${DELIVERS[task.delivers]}`,
           `project: ${task.project}`,
+          `directions: ${appliesTo(task, kept)}`,
         ].join("\n"),
       ]),
     ),
@@ -209,7 +210,7 @@ export function hoursEndAsk(input: HoursEndInput): {
       version: HOURS_END_VERSION,
       instructions: [
         OPENING,
-        `Name the one standing direction that most decides which computer task_${t} may run on now, or when. Each direction in standing_directions starts with its name.`,
+        `Name the one standing direction that most decides which computer task_${t} may run on now, or when, among those task_${t}'s directions line names. Each direction in standing_directions starts with its name.`,
         "Answer none when no direction says which computer runs this kind of work, or when.",
       ].join("\n"),
       criteria: {
@@ -224,27 +225,17 @@ export function hoursEndAsk(input: HoursEndInput): {
       },
       abstain: UNSURE,
     };
-    // i18n-exempt: served only to the decision model, never shown to a person
-    questions[`when_${t}`] = {
-      type: "choice",
-      version: HOURS_END_VERSION,
-      instructions: [
-        OPENING,
-        `Answer whether what the standing directions say about where task_${t} may run would change with the time of day or the day of the week, with whether someone is using a computer, with both, or with neither.`,
-      ].join("\n"),
-      criteria: {
-        clock: "A direction that covers this task names hours, days or a time of day.",
-        someone:
-          "A direction that covers this task depends on whether someone is using a computer, and none names hours or days.",
-        both: "Directions that cover this task depend on both.",
-        neither:
-          "No direction that covers this task depends on the time or on someone using a computer.",
-        [UNSURE]: "The facts given do not make the answer clear.",
-      },
-      abstain: UNSURE,
-    };
   });
   return { state: { facts }, questions, directions: kept };
+}
+
+/** The names of the directions sent that apply to a task's project, or none. */
+function appliesTo(task: HoursEndTask, sent: readonly string[]): string {
+  const names = sent.flatMap((text, at) =>
+    task.directions.includes(text) ? [directionOption(at)] : [],
+  );
+  // i18n-exempt: served only to the decision model, never shown to a person
+  return names.length ? names.join(", ") : "none";
 }
 
 function computerLine(computer: HoursEndComputer): string {
@@ -298,8 +289,6 @@ export function readHoursEnd(
     const then = value(`then_${t}`);
     const because = value(`because_${t}`);
     const direction = sent.find((_, at) => directionOption(at) === because);
-    const when = value(`when_${t}`);
-    const notNow = stay === STAY.notNow || says.some((row) => row.says === STAY.notNow);
     out.set(task.taskId, {
       leave: stay === STAY.notNow || stay === STAY.avoid,
       after: then === THEN.pause ? "pause" : then === THEN.finish ? "finish" : "move",
@@ -308,10 +297,6 @@ export function readHoursEnd(
         ...says.filter((row) => row.says === STAY.none),
       ].map((row) => row.computerId),
       ...(direction ? { direction } : {}),
-      depends: {
-        clock: notNow || when === "clock" || when === "both",
-        someone: when === "someone" || when === "both",
-      },
     });
   });
   return out;
@@ -326,7 +311,9 @@ export type HoursEndFacts = {
   automatic: boolean;
   /** The captain kept it in its computer's line there (`WorkShape.line_kept`). */
   kept: boolean;
-  /** This quarter hour's answer for it, if any. */
+  /** Infinitary may move it to another computer now (no `moveBlocker`); this rules out only the move, never the pause. */
+  movable: boolean;
+  /** This quarter hour's answer about the computer it runs on now, if any. */
   verdict: Pick<HoursEndVerdict, "leave" | "after"> | undefined;
   paused: boolean;
   /** Its crewmate's turn is over and nothing it started still runs (`pauseBlockers`). */
@@ -351,7 +338,13 @@ export function hoursEndStep(facts: HoursEndFacts): HoursEndStep {
   if (!facts.verdict) return "none";
   if (!facts.verdict.leave || facts.verdict.after === "finish") return back;
   if (!facts.safePause) return "none";
-  if (facts.verdict.after === "move" && facts.destination && !facts.movedThisQuarter) return "move";
+  if (
+    facts.verdict.after === "move" &&
+    facts.movable &&
+    facts.destination &&
+    !facts.movedThisQuarter
+  )
+    return "move";
   return facts.paused ? "none" : "pause";
 }
 
@@ -367,13 +360,15 @@ export type HoursEndHost = {
   /** The standing directions that apply to a project's work, each whole. */
   directions(repoId: string | null): readonly string[];
   /** A task's project name, what it delivers and its goal, as the question reads them. */
-  describe(record: TaskRecord): Omit<HoursEndTask, "taskId" | "title">;
+  describe(record: TaskRecord): Omit<HoursEndTask, "taskId" | "title" | "directions">;
   /** Every computer that runs work and the first mate's own. */
   computers(): readonly HoursEndComputer[];
   /** Whether that computer is in reach and caught up for the task. */
   inReach(computerId: string | null, taskId: string): boolean;
-  /** Its place follows Automatic and it may move at all (`moveBlocker`). */
+  /** Its place follows Automatic: no computer named by the captain for it, its parent or its project, and no move the captain asked. */
   automatic(record: TaskRecord): boolean;
+  /** Infinitary may move it now (no `moveBlocker`). */
+  movable(record: TaskRecord): boolean;
   /** The captain kept it in the line of the computer it runs on. */
   kept(record: TaskRecord): boolean;
   safePause(taskId: string): boolean;
@@ -387,8 +382,8 @@ export type HoursEndHost = {
   nameOf(computerId: string): string;
 };
 
-type Kept = { quarter: number; verdict: HoursEndVerdict };
-const NO_DEPENDS: ComputerAnswerDepends = { clock: false, someone: false };
+/** An answer holds for its quarter hour, and only about the computer it was asked about. */
+type Kept = { quarter: number; on: string | null; verdict: HoursEndVerdict };
 
 /**
  * The sweep (docs/helper.md, "When the hours in a direction end"), on the
@@ -420,12 +415,15 @@ export class HoursEnd {
   ): Promise<{ step: HoursEndStep; to?: string | null; verdict?: HoursEndVerdict }> {
     const watch = record.shape?.hours_watch;
     const kept = this.verdicts.get(record.id);
-    const verdict = kept?.quarter === quarter ? kept.verdict : undefined;
+    const verdict =
+      kept?.quarter === quarter && kept.on === (record.deviceId ?? null) ? kept.verdict : undefined;
     const automatic = this.host.automatic(record);
     const held = this.host.kept(record);
+    const movable = this.host.movable(record);
     const base = {
       automatic,
       kept: held,
+      movable,
       verdict,
       paused: watch?.paused !== undefined,
       movedThisQuarter: watch?.moved === quarter,
@@ -436,6 +434,7 @@ export class HoursEnd {
     if (
       automatic &&
       !held &&
+      movable &&
       verdict?.leave &&
       verdict.after === "move" &&
       safePause &&
@@ -459,9 +458,7 @@ export class HoursEnd {
         (record) =>
           record.kind === "work" &&
           record.sessionFile &&
-          (record.shape?.hours_watch?.clock ||
-            record.shape?.hours_watch?.someone ||
-            record.shape?.hours_watch?.paused),
+          (record.shape?.hours_watch?.watched || record.shape?.hours_watch?.paused),
       );
     if (!this.host.readsHours()) {
       // With the use off nothing is asked, so no pause can end on an answer.
@@ -472,7 +469,8 @@ export class HoursEnd {
     const quarter = quarterHourOf(this.host.now());
     const byComputer = new Map<string | null, TaskRecord[]>();
     for (const record of watched) {
-      if (!this.host.automatic(record) || this.host.kept(record)) continue;
+      if (record.shape?.computer_move || !this.host.automatic(record) || this.host.kept(record))
+        continue;
       const on = record.deviceId ?? null;
       byComputer.set(on, [...(byComputer.get(on) ?? []), record]);
     }
@@ -488,7 +486,8 @@ export class HoursEnd {
     }
     for (const record of watched) {
       const current = this.host.active().find((each) => each.id === record.id);
-      if (!current) continue;
+      // A task leaving is the move path's until it lands or ends; its watch waits.
+      if (!current || current.shape?.computer_move) continue;
       const { step, to, verdict } = await this.look(current, quarter);
       if (step === "resume") this.resume(current, true);
       else if (step === "pause") this.pause(current, verdict?.direction);
@@ -497,16 +496,18 @@ export class HoursEnd {
   }
 
   private async ask(on: string | null, records: TaskRecord[], quarter: number): Promise<void> {
-    const directions = [
-      ...new Set(records.flatMap((record) => this.host.directions(record.repoId))),
-    ];
+    const applying = new Map(
+      records.map((record) => [record.id, this.host.directions(record.repoId)]),
+    );
+    const directions = [...new Set([...applying.values()].flat())];
     // With no direction left nothing can keep work off a computer, so a
     // paused task comes back without a call.
     if (directions.length === 0) {
       for (const record of records)
         this.verdicts.set(record.id, {
           quarter,
-          verdict: { leave: false, after: "move", allowed: [], depends: NO_DEPENDS },
+          on,
+          verdict: { leave: false, after: "move", allowed: [] },
         });
       return;
     }
@@ -516,6 +517,7 @@ export class HoursEnd {
         taskId: record.id,
         title: record.title,
         ...this.host.describe(record),
+        directions: applying.get(record.id) ?? [],
       })),
       computers: this.host.computers(),
       directions,
@@ -537,7 +539,7 @@ export class HoursEnd {
       new AbortController().signal,
     );
     for (const [taskId, verdict] of readHoursEnd(input, answers, ask.directions))
-      this.verdicts.set(taskId, { quarter, verdict });
+      this.verdicts.set(taskId, { quarter, on, verdict });
   }
 
   /**

@@ -23,9 +23,10 @@ const macBook: HoursEndComputer = {
 const NIGHTS =
   "Run work on the Mac mini only from 9 PM to 7 AM; during the day use the MacBook Pro.";
 const FINISH = "Work already running on the Mac mini when the night ends may finish there.";
+const PAYROLL = "Payroll work runs only on the MacBook Pro.";
 // Wednesday Dec 16 2026, 7:05 AM in Los Angeles.
 const AT = Date.UTC(2026, 11, 16, 15, 5);
-const input = (directions: string[]): HoursEndInput => ({
+const input = (directions: string[], docs = directions): HoursEndInput => ({
   on: mini.computerId,
   tasks: [
     {
@@ -34,6 +35,7 @@ const input = (directions: string[]): HoursEndInput => ({
       goal: "Ledger exports round each line to the cent before summing.",
       delivers: "change",
       project: "ledger",
+      directions,
     },
     {
       taskId: "t-docs",
@@ -41,6 +43,7 @@ const input = (directions: string[]): HoursEndInput => ({
       goal: "The docs site explains the export's columns.",
       delivers: "change",
       project: "ledger",
+      directions: docs,
     },
   ],
   computers: [macBook, mini],
@@ -63,12 +66,10 @@ describe("the hours-end question", () => {
         "dir_a_macbook",
         "stay_a",
         "then_a",
-        "when_a",
         "because_b",
         "dir_b_macbook",
         "stay_b",
         "then_b",
-        "when_b",
       ].sort(),
     );
     expect(ask.state.facts?.local_clock).toBe("Wednesday 07:05");
@@ -77,6 +78,18 @@ describe("the hours-end question", () => {
       "Kun's Mac mini (another computer of the person's); nobody is using it now",
     );
     expect(ask.state.facts?.task_b).toContain("title: Write the export guide");
+  });
+
+  it("tells each task which of the call's directions apply to its project", () => {
+    // One call carries every project's directions on that computer; a
+    // direction kept for another project's work must not decide this one.
+    const ask = hoursEndAsk(input([NIGHTS, PAYROLL], [NIGHTS]));
+    expect(ask.state.facts?.standing_directions).toBe(
+      `- directiona: ${NIGHTS}\n- directionb: ${PAYROLL}`,
+    );
+    expect(ask.state.facts?.task_a).toContain("directions: directiona, directionb");
+    expect(ask.state.facts?.task_b).toContain("directions: directiona");
+    expect(ask.state.facts?.task_b).not.toContain("directionb");
   });
 
   it("moves a task kept off its computer now to the one the directions send it to, quoting the direction", () => {
@@ -88,7 +101,6 @@ describe("the hours-end question", () => {
         dir_a_macbook: answered("use"),
         then_a: answered("none"),
         because_a: answered("directiona"),
-        when_a: answered("clock"),
       },
       sent,
     );
@@ -97,7 +109,6 @@ describe("the hours-end question", () => {
       after: "move",
       allowed: [null],
       direction: NIGHTS,
-      depends: { clock: true, someone: false },
     });
   });
 

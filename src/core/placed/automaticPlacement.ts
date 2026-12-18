@@ -756,10 +756,7 @@ export class AutomaticPlacement {
         (depends?.clock || depends?.someone) &&
         !this.options.tasks.get(record.id)?.shape?.hours_watch
       )
-        this.options.tasks.placement.setHoursWatch(record.id, {
-          ...(depends.clock ? { clock: true as const } : {}),
-          ...(depends.someone ? { someone: true as const } : {}),
-        });
+        this.options.tasks.placement.setHoursWatch(record.id, { watched: true });
       this.picks.delete(record.id);
     }
     return result;

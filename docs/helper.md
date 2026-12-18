@@ -1641,7 +1641,7 @@ The first mate sets it only from the captain's words, never by judging, and only
   The task then starts where it now runs, routed among that place's own subscriptions, and is never routed or held for the computer it left.
   Whatever Automatic chose, a computer or this Mac, still counts as Automatic, so its own choice never starts it over.
   From that check to the claim nothing waits, and once claimed the task has started, so a move is refused.
-  A started task stays where it started unless the captain moves it (below, "Moving a started task").
+  A started task stays where it started unless the captain moves it (below, "Moving a started task"), or the hours a standing direction gives its computer end (below, "When the hours in a direction end").
   Start again and a stronger-model retry carry the ask to the new task, as they carry `autonomy_ask` (`workShape`).
 - **Refusals, in plain words.**
   `TaskPlacement.runsOnRefusal` refuses a started task ("has started, so it finishes where it started, on Mac mini."), the personal workspace, a project kept on this Mac only, a review, and a device id that is not a computer that runs work on the list; `update_task` then changes nothing, and `spawn_crewmate` starts nothing ("Nothing was spawned.").
@@ -1723,15 +1723,17 @@ The app asks a move itself only when the hours a standing direction gives a comp
 Work already on a computer follows the standing directions after it starts, as the captain chose on INF-14670's plan: "Move at its turn's end; pause if no computer may take it" (`src/core/placed/hoursEnd.ts`).
 Only a task whose start answer depended on the time or on someone using a computer is watched: Automatic keeps that on the record when it starts the task (`WorkShape.hours_watch`), and Start now keeps nothing.
 While `readsHours` holds, each computer running watched work is asked about once per local quarter hour, all its watched tasks in one call (`hoursEndAsk`), the first time right after Infinitary starts, so a night it was closed across is caught up at once; a computer out of reach is asked once it is back.
-The call reads the same facts as the start question: the directions that apply, each task's title, goal, project and what it delivers, the local time and weekday, and on each computer's line whether someone is using it now.
-For each task it asks whether the directions let it stay on the computer it runs on now, what they say about each other computer now, what work already running there does once kept off (move, pause, finish there, or nothing said), which direction decided and whether the answer depends on the time or on someone's use.
+The call reads the same facts as the start question: the directions that apply to any of those tasks' projects, each task's title, goal, project, what it delivers and the names of the directions that apply to its own project, the local time and weekday, and on each computer's line whether someone is using it now.
+For each task it asks whether the directions named for it let it stay on the computer it runs on now, what they say about each other computer now, what work already running there does once kept off (move, pause, finish there, or nothing said), and which direction decided.
+An answer holds for its quarter hour and only about the computer it was asked about, so a task that moved waits for its new computer's answer.
 A task the answer keeps off its computer waits for a safe pause, the move's own (`ComputerMoveEligibility.pauseBlockers`), so no turn is cut and no running heavy run stops (`hoursEndStep`).
 Then, unless a direction says to pause or to finish there, it moves to the first computer the answer allows that can take it (`destinationRefusal`), through the move path above with `ComputerMove.hours`, at most once a quarter hour.
+A task that cannot move now (`moveBlocker`: its computer catching up, being updated or unable to take moves) pauses instead, and a task with a move under way is left to that move until it lands or ends.
 With no such computer, or a direction that says to pause, it pauses where it is (`hours_watch.paused`): the lane is held, so messages wait, and the first mate is told why if it steers it (`LaneHold` `hours`).
 A direction that says work already there may finish there leaves it running.
 A paused task comes back at the first answer that lets it stay, once a direction about it is retired, or once the use is off; it moves once an allowed computer can take it.
 A task whose computer the captain named, on the task, its parent or its project, one the captain kept there (`WorkShape.line_kept`), or one the captain moved, is never asked about, moved or paused, and one paused comes back.
-Activity says each step, quoting the direction that decided, in every catalog language, and the phone apps word the same saved fact: the move asked, the move done, the pause and the return.
+Activity says each step, quoting the direction that decided, in every catalog language, and the phone apps word the same saved fact: the move asked, the move done, the pause and the return; the return once the use is off writes no line.
 A move asked this way that does not finish wakes the first mate with `computer-move-unfinished`, which says the app asks again at the next quarter hour.
 A move ignores the destination's room, as a captain's move does.
 

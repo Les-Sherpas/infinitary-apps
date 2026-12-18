@@ -7,7 +7,7 @@ export const HOURS_END_MARKER = "works until its hours end";
  * Both questions about a task whose title carries the marker, as a
  * decision model reading a direction that gives the only computer hours
  * would: the computer question (`cc18`) lets it start there now, an answer
- * that moves with the clock, and the hours-end question (`he1`,
+ * that moves with the clock, and the hours-end question (`he2`,
  * `src/core/placed/hoursEnd.ts`) keeps it off that computer now, naming the
  * first direction. Both answers in one launch stand in for a night going by;
  * they prove the host's side only.

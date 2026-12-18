@@ -9,7 +9,7 @@
       "picture": {
         "dark": "work-leaves-when-hours-end-dark.webp",
         "light": "work-leaves-when-hours-end-light.webp",
-        "alt": "Activity with a line saying a task paused on this computer until a standing direction lets a computer take it, quoting the direction"
+        "alt": "A task's record with its title and Activity tab, the last line saying the task paused on this computer until a standing direction lets a computer take it, quoting the direction"
       },
       "docsSite": ["your-other-computers"],
       "provenance": { "origin": "change" }

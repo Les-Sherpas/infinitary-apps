@@ -10,7 +10,9 @@ import { HoursEnd, type HoursEndComputer, type HoursEndHost } from "./hoursEnd";
  * keeps them, the person's computers, and a decision model the test
  * scripts. A move it is asked for lands at once on the computer asked, the
  * way the move path's commit moves the record and keeps its watch without
- * a pause (`commitComputerMove`), unless `moves` is false.
+ * a pause (`commitComputerMove`), unless `moves` is wait: then it stays
+ * waiting as the record's `computer_move`, as one behind the move path's
+ * own safe pause does.
  */
 export const MINI: HoursEndComputer = {
   computerId: "875ece86-3e09-4c54-a108-15fafad9b31b",
@@ -27,7 +29,7 @@ export const MACBOOK: HoursEndComputer = {
   using: true,
 };
 
-export type TaskFacts = { automatic: boolean; kept: boolean; safePause: boolean };
+export type TaskFacts = { automatic: boolean; kept: boolean; movable: boolean; safePause: boolean };
 
 export type Answerer = (
   facts: Record<string, string>,
@@ -35,10 +37,13 @@ export type Answerer = (
 ) => Record<string, string>;
 
 export type Seen =
-  | { kind: "call"; on: string | null; quarter: number; tasks: string[] }
-  | { kind: "move"; taskId: string; to: string | null; quarter: number; facts: TaskFacts }
-  | { kind: "pause"; taskId: string; quarter: number; facts: TaskFacts; text: string; said: Said }
-  | { kind: "resume"; taskId: string; quarter: number; text?: string };
+  | { kind: "call"; on: string | null; quarter: number; tasks: string[]; ids: string[] }
+  | { kind: "move"; taskId: string; to: string | null; quarter: number; at: Where }
+  | { kind: "pause"; taskId: string; quarter: number; at: Where; text: string; said: Said }
+  | { kind: "resume"; taskId: string; quarter: number; at: Where; text?: string };
+
+/** What a task stood on when the sweep moved, paused or resumed it. */
+export type Where = TaskFacts & { on: string | null; moving: boolean };
 
 export function hoursTask(id: string, title: string, on: string | null): TaskRecord {
   return {
@@ -52,7 +57,7 @@ export function hoursTask(id: string, title: string, on: string | null): TaskRec
     sessionFile: `/sessions/${id}.jsonl`,
     branch: `inf/${id}`,
     deviceId: on,
-    shape: { hours_watch: { clock: true } },
+    shape: { hours_watch: { watched: true } },
   } as unknown as TaskRecord;
 }
 
@@ -62,12 +67,21 @@ export function hoursHost(input: {
   answer: Answerer;
   facts: (taskId: string) => TaskFacts;
   now: () => number;
-  moves?: boolean;
+  /** A move asked lands at once, or waits behind the move path's own safe pause for the rest of the run. */
+  moves?: "land" | "wait";
   readsHours?: boolean;
 }): { sweep: HoursEnd; seen: Seen[] } {
   const seen: Seen[] = [];
   const records = new Map(input.tasks.map((task) => [task.id, task]));
   const quarter = () => quarterHourOf(input.now());
+  const where = (taskId: string): Where => {
+    const record = records.get(taskId) as TaskRecord;
+    return {
+      ...input.facts(taskId),
+      on: record.deviceId ?? null,
+      moving: record.shape?.computer_move !== undefined,
+    };
+  };
   const host: HoursEndHost = {
     now: input.now,
     zone: () => "America/Los_Angeles",
@@ -83,6 +97,13 @@ export function hoursHost(input: {
           tasks: Object.entries(state.facts ?? {})
             .filter(([key]) => key.startsWith("task_"))
             .map(([, value]) => String(value).split("\n")[0]?.replace("title: ", "") ?? ""),
+          ids: [...records.values()]
+            .filter((record) =>
+              Object.values(state.facts ?? {}).some((value) =>
+                String(value).startsWith(`title: ${record.title}\n`),
+              ),
+            )
+            .map((record) => record.id),
         });
         const values = input.answer(state.facts as Record<string, string>, questions);
         return Object.fromEntries(
@@ -105,6 +126,7 @@ export function hoursHost(input: {
     computers: () => [MACBOOK, MINI],
     inReach: () => true,
     automatic: (record) => input.facts(record.id).automatic,
+    movable: (record) => input.facts(record.id).movable,
     kept: (record) => input.facts(record.id).kept,
     safePause: (taskId) => input.facts(taskId).safePause,
     takes: async () => true,
@@ -114,10 +136,19 @@ export function hoursHost(input: {
         taskId: record.id,
         to,
         quarter: quarter(),
-        facts: input.facts(record.id),
+        at: where(record.id),
       });
-      if (input.moves === false) return;
       const now = records.get(record.id) as TaskRecord;
+      if (input.moves === "wait") {
+        records.set(record.id, {
+          ...now,
+          shape: {
+            ...now.shape,
+            computer_move: { to: to ?? "this-mac", phase: "waiting" },
+          } as TaskRecord["shape"],
+        });
+        return;
+      }
       const { paused: _gone, ...watch } = now.shape?.hours_watch ?? {};
       records.set(record.id, {
         ...now,
@@ -133,7 +164,7 @@ export function hoursHost(input: {
           kind: "pause",
           taskId,
           quarter: quarter(),
-          facts: input.facts(taskId),
+          at: where(taskId),
           text: line.text,
           said: line.said,
         });
@@ -142,6 +173,7 @@ export function hoursHost(input: {
           kind: "resume",
           taskId,
           quarter: quarter(),
+          at: where(taskId),
           ...(line ? { text: line.text } : {}),
         });
       const shape = { ...now.shape };

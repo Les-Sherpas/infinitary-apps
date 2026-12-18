@@ -724,9 +724,9 @@ export type ComputerMove = z.infer<typeof computerMoveSchema>;
 /**
  * A started Automatic task the app watches for the end of the hours a
  * standing direction gives its computer (docs/helper.md, "When the hours
- * in a direction end"). `clock` and `someone`: the computer question's
- * answer for it depended on the local time, or on someone using a
- * computer, so it is asked again once per local quarter hour. `moved`: the
+ * in a direction end"). `watched`: the computer question's answer for it
+ * depended on the local time or on someone using a computer, so it is
+ * asked again once per local quarter hour. `moved`: the
  * local quarter hour (`quarterHourOf`) its last move for the hours was
  * asked in, so it moves at most once a quarter hour. `paused`: it holds
  * no turn on `on` (a device id, null for the first mate's own computer)
@@ -734,8 +734,7 @@ export type ComputerMove = z.infer<typeof computerMoveSchema>;
  * Written only by the host; a move the captain asks drops it.
  */
 export const hoursWatchSchema = z.object({
-  clock: z.literal(true).optional(),
-  someone: z.literal(true).optional(),
+  watched: z.literal(true).optional(),
   moved: z.number().optional(),
   paused: z
     .object({

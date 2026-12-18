@@ -52,6 +52,7 @@ describe("a replayed night across the end of the hours", () => {
       facts: (taskId) => ({
         automatic: true,
         kept: taskId === "t-training",
+        movable: true,
         // The ledger fix's turn runs from 6:55 until 7:10.
         safePause: !(
           taskId === "t-ledger" &&
@@ -69,7 +70,7 @@ describe("a replayed night across the end of the hours", () => {
       ["t-ledger", MACBOOK.computerId, 7],
     ]);
     // Its turn was still running at 7:00 and 7:05.
-    expect(moves[0]).toMatchObject({ facts: { safePause: true } });
+    expect(moves[0]).toMatchObject({ at: { safePause: true } });
 
     const pauses = seen.filter((event) => event.kind === "pause");
     expect(pauses).toHaveLength(1);

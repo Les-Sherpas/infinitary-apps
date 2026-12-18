@@ -26652,8 +26652,7 @@ ${events}` : prompt;
     hours: object({ direction: directionChangeTextSchema.optional() }).optional()
   });
   object({
-    clock: literal(true).optional(),
-    someone: literal(true).optional(),
+    watched: literal(true).optional(),
     moved: number().optional(),
     paused: object({
       on: string().min(1).nullable(),

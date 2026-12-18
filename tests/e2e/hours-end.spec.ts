@@ -7,6 +7,7 @@ import * as m from "../../src/shared/i18n/messages.generated";
 import { AUTOMATIC_COMPUTER } from "../../src/shared/placement";
 import type { TaskDetail } from "../../src/shared/tasks";
 import { scratchDir } from "../helpers/scratchDirs";
+import { crewComposer, crewmateView, sentBy } from "./crewmateTab";
 import { seedRepo } from "./githubStub";
 import { type LaunchedApp, launchApp } from "./launch";
 import { resizeWindow } from "./layout";
@@ -25,6 +26,8 @@ import {
   taskKey,
 } from "./rails";
 import { HOURS_END_MARKER, hoursEnd } from "./scenarios/hoursEnd";
+import { showTabByKeys } from "./taskBrowser";
+import { focusOn, typeInto } from "./windowKeys";
 
 /**
  * Work leaves a computer when the hours in a direction end (INF-14681,
@@ -32,11 +35,12 @@ import { HOURS_END_MARKER, hoursEnd } from "./scenarios/hoursEnd";
  * direction end"): a task Automatic started on the only computer, in the
  * hours a direction gives it, is asked about again once it runs there;
  * when the answer keeps it off that computer and no other may take it, it
- * pauses at its turn's end, and Activity quotes the direction.
+ * pauses at its turn's end, Activity quotes the direction, and a message
+ * the person sends it then waits, as the line says.
  *
  * Real: the direction as the app stores it, both questions as the app sends
- * them through the person's own model, the start, the turn, the pause and
- * the Activity line. Stand-in: the model (`scenarios/hoursEnd.ts`), whose
+ * them through the person's own model, the start, the turn, the pause, the
+ * Activity line and the message typed in the Crewmate tab. Stand-in: the model (`scenarios/hoursEnd.ts`), whose
  * scripted answers prove the host's side only.
  */
 
@@ -46,6 +50,7 @@ const DIRECTION = "Run ledger work on this computer only between 2 and 8 AM.";
 // Quotes drop the direction's closing period.
 const QUOTED = "Run ledger work on this computer only between 2 and 8 AM";
 const TITLE = `ledger footer ${HOURS_END_MARKER}`;
+const LATER = "Check the footer totals too.";
 
 let launched: LaunchedApp;
 
@@ -99,7 +104,7 @@ test.afterEach(async () => {
   await launched.close();
 });
 
-test("a task whose hours end on the only computer pauses at its turn's end, and Activity quotes the direction", async () => {
+test("a task whose hours end on the only computer pauses at its turn's end, Activity quotes the direction, and a message to it waits", async () => {
   test.setTimeout(240_000);
   const { page } = launched;
   await resizeWindow(launched.app, page, { width: 1280, height: 860 });
@@ -126,11 +131,11 @@ test("a task whose hours end on the only computer pauses at its turn's end, and 
 
   const row = activityFrame(page).getByText(line);
   await expect(row).toBeVisible({ timeout: 30_000 });
+  await openRecord(page, key, id);
   const evidence =
     test.info().repeatEachIndex === 0 ? process.env.INFINITARY_TASK_EVIDENCE_DIR : undefined;
   if (evidence) {
     // The record's Activity shows the line whole; the dock cuts it short.
-    await openRecord(page, key, id);
     await showRecordTab(page, "activity");
     const entry = recordFrame(page).locator("[data-timeline-entry]", { hasText: line }).first();
     await expect(entry).toBeVisible();
@@ -140,9 +145,29 @@ test("a task whose hours end on the only computer pauses at its turn's end, and 
     await regionShot(recordCard(page), join(evidence, "hours-end-record.png"));
     await heroShot(launched.app, page, {
       region: entry,
-      anchors: [recordTab(page, "activity")],
+      anchors: [
+        recordCard(page).locator("[data-record-chrome]"),
+        recordCard(page).locator("[data-record-title]"),
+        recordTab(page, "activity"),
+      ],
       name: "work-leaves-when-hours-end",
       ready: inView,
     });
   }
+
+  // "Messages to it wait": a line typed to it now is kept, not delivered.
+  await showTabByKeys(page, "crewmate");
+  const field = crewComposer(crewmateView(page, id));
+  await focusOn(field);
+  await typeInto(field, LATER);
+  await page.keyboard.press("Enter");
+  await expect(field).toHaveValue("");
+  // The crewmate is idle, so a line not held would start its turn and lose
+  // its queued mark; held, it keeps it.
+  const sent = sentBy(crewmateView(page, id), "captain").filter({ hasText: LATER });
+  await expect(sent).toHaveAttribute("data-crew-queued", "");
+  expect(
+    (await detail()).events.filter((event) => event.text === line),
+    "still paused once the message is kept",
+  ).toHaveLength(1);
 });
