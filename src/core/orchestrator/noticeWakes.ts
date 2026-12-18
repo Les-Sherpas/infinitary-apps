@@ -1041,13 +1041,16 @@ export const NOTICE_WORDS: KindWords<NoticeFacts> = {
 
 /** What a crewmate is told once its task's move ended, whichever way. */
 function moveEndedWords(facts: Extract<NoticeFacts, { kind: "computer-move-ended" }>): string {
+  // i18n-exempt: a wake served to the crewmate, never shown to a person
   const where = facts.stayed
     ? `Your task's move to ${facts.stayed.to} ${facts.stayed.reason ? `did not finish: ${facts.stayed.reason.replace(/[.\s]+$/, "")}` : "was called off"}. It stays on ${facts.computer}, with its work and conversation.`
     : `Your task moved to ${facts.computer} and runs there now.`;
   const runs = facts.runs.map(
     ({ processors, memoryMib }) =>
+      // i18n-exempt: a wake served to the crewmate, never shown to a person
       `${processors} ${processors === 1 ? "processor" : "processors"} and ${memoryMib} MiB`,
   );
+  // i18n-exempt: a wake served to the crewmate, never shown to a person
   const places =
     runs.length === 0
       ? "None of its heavy runs left the line for the move."

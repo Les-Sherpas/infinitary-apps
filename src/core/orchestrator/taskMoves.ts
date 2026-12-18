@@ -1590,11 +1590,8 @@ export class TaskMoves {
     const move = this.options.tasks.get(taskId)?.shape?.computer_move;
     if (move) this.movedPlaces.moveEnded(taskId, { outcome: "moved", at: move.at });
     const runtime = this.host.runtime(taskId);
-    if (!runtime || !this.goesOn(taskId)) {
-      this.host.deliverLane(taskId);
-      return;
-    }
-    this.host.carryOn(runtime);
+    if (runtime && this.goesOn(taskId)) this.host.carryOn(runtime);
+    else this.host.deliverLane(taskId);
   }
 
   /** Whether the task's crewmate takes a turn on its own once its move ends (`goOnAfterMove`). */

@@ -62,6 +62,7 @@ const CALLER_GONE = "The run's caller has ended, so the run left the line; nothi
 // i18n-exempt: a journal line for reading later, never shown in the window
 const MOVING_WHY = "its task is moving to another computer";
 /** What a run that leaves for its task's move prints through its wrapper; the crewmate reads it. */
+// i18n-exempt: a refusal the crewmate's command reads, served to a model in English
 export const MOVING_REFUSAL =
   "This task is moving to another computer, so this run left the line before it started; nothing ran. It keeps its place in line until the move ends, and you will be woken then. End this turn; once woken, run the same command with the same processors and memory, and it rejoins at its place on the computer where the task continues.";
 const MIB = 1024 ** 2;
