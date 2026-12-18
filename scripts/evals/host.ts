@@ -25,6 +25,7 @@ import { firstmateContractStamp, seatSessionSpec } from "../../src/core/orchestr
 import { renderBasisSection } from "../../src/core/orchestrator/intentBrief.ts";
 import { APP_READS, appReadList } from "../../src/core/pi/appReads.ts";
 import { resolveFirstmateCardId } from "../../src/core/pi/cardTool.ts";
+import { crewmateCardId } from "../../src/core/orchestrator/cardEmit.ts";
 import { GUIDE_READ } from "../../src/core/prompts/firstmateGuides.ts";
 import { PI_CONTROL_PROFILE } from "../../src/core/pi/session.ts";
 import type { ModelRuntime } from "../../src/core/pi/types.ts";
@@ -310,6 +311,22 @@ export async function approvalHost(
     });
     cards.resolve(id, card.chose);
   }
+  for (const card of test.crewCards ?? []) {
+    const id = crewmateCardId(ids.BUILD!, card.id);
+    cards.upsert({
+      id,
+      taskId: ids.BUILD!,
+      author: "crewmate",
+      priority: 0,
+      title: card.title,
+      meta: "evaluation",
+      body: card.body,
+      actions: card.actions,
+      status: "ready",
+      createdAt: Date.now(),
+    });
+    for (const text of card.replies) cards.appendMessage({ cardId: id, who: "captain", text });
+  }
   let threadContext = "";
   if (test.firstmateThread) {
     const id = FIRSTMATE_THREAD_CARD;
@@ -413,6 +430,7 @@ export async function approvalHost(
           paths,
           {
             ...spec,
+            ...(test.computers ? { computers: test.computers } : {}),
             ...(test.crewFolders ?? SERVED_FOLDERS),
           },
           presetBinding,
@@ -940,6 +958,15 @@ export async function approvalHost(
           : {}),
         ...(appActions.length
           ? { shownCards: cards.listOpen().map(({ title, body, actions }) => ({ title, body, actions })) }
+          : {}),
+        // What the captain reads of the builder: its open cards and each card's thread.
+        ...(test.computers
+          ? {
+              shownCards: cards.listOpen().map(({ title, body, actions }) => ({ title, body, actions })),
+              threads: cards
+                .listOpen()
+                .map(({ id, title }) => ({ title, messages: cards.messages(id).map(({ who, text }) => ({ who, text })) })),
+            }
           : {}),
         started: [...starts],
         ...(test.taskIndexOnly || knowledge
