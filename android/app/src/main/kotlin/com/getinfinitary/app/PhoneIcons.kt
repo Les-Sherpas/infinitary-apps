@@ -27,6 +27,11 @@ object PhoneIcons {
         "M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2",
     )
     val chevronRight = lucide("chevron-right", "m9 18 6-6-6-6")
+    /**
+     * A row's arrow to the page it opens points the way a line reads, so a right-to-left language turns it over, as the
+     * iPhone's `PhoneSymbol.rowChevron` does; [chevronRight] never turns over by itself.
+     */
+    val rowChevron = lucide("chevron-right", "m9 18 6-6-6-6", mirrored = true)
     /** Point at's outline pointer, the Mac's own (`AnnotationControls.tsx`). */
     val pointer = lucide("mouse-pointer", "m4 4 7.07 17 2.51-7.39L21 11.07 4 4z")
     val chevronLeft = lucide("chevron-left", "m15 18-6-6 6-6")
