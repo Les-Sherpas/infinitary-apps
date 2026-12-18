@@ -71,7 +71,7 @@ import {
   replaceCommand,
   sendingRef,
 } from "./connectionRows";
-import { saveDeliveredFile } from "./deliveredFile";
+import { answerWithMedia, saveDeliveredFile } from "./deliveredFile";
 import { eventShown, eventView } from "./eventViews";
 import { DENIED_TOOL_WORDS, heldFacts } from "./heldWords";
 import { type AskedCall, confirmAgain, keepAsk, keepConfirm, withRan } from "./keptAsks";
@@ -903,9 +903,11 @@ export class IntegrationsService {
         : row.binding.call(row.connection.id, action, input, caller));
       // The place's question: nothing ran, and its words go to the captain alone.
       if (called.confirm) return { answer: { text: "", confirm: called.confirm } };
-      const { file: delivered, ...answer } = called;
+      const { file: delivered, parts, ...answer } = called;
       if (delivered && !answer.refused)
         answer.text = await saveDeliveredFile(this.options, row, caller, delivered);
+      else if (parts && !answer.refused)
+        answer.text = await answerWithMedia(this.options, row, caller, reader, parts);
       const text = redact(answer.text);
       const label = reader ? readerLabel : answer.refused ? undefined : ownLabel;
       // A too-long answer is withheld, not refused: a change behind it still ran.
