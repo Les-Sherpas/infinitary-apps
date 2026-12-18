@@ -22,7 +22,9 @@
 .fm-forges-row {
   box-sizing: border-box;
   display: grid;
-  grid-template-columns: 6px max-content minmax(0, 1fr) auto 28px;
+  /* The last column is an integration row's expand arrow, after its ⋯ menu; a
+     row with no arrow leaves it empty, so every ⋯ in a box lines up. */
+  grid-template-columns: 6px max-content minmax(0, 1fr) auto 28px 28px;
   gap: 14px;
   align-items: center;
   padding: 9px var(--space-4);

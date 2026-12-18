@@ -445,11 +445,12 @@ private fun ThreadSettings(rows: List<PhoneThreadSettings.Row>) {
     val palette = LocalPalette.current
     var open by remember { mutableStateOf(false) }
     Column(Modifier.fillMaxWidth().testTag("thread-settings")) {
+        // The line fills the width and ends with its arrow, as the iPhone's fold does.
         Row(
-            Modifier.heightIn(min = 48.dp).clickable(role = Role.Button) { open = !open }.testTag("thread-settings-toggle"),
+            Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable(role = Role.Button) { open = !open }.testTag("thread-settings-toggle"),
             horizontalArrangement = Arrangement.spacedBy(PhoneTheme.space2), verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(PhoneCardWords.settingsCount(rows.size), style = PhoneFonts.mono, color = palette.secondary)
+            Text(PhoneCardWords.settingsCount(rows.size), style = PhoneFonts.mono, color = palette.secondary, modifier = Modifier.weight(1f))
             Text(if (open) "▾" else "▸", style = PhoneFonts.mono, color = palette.secondary)
         }
         if (open) Column(Modifier.fillMaxWidth().testTag("thread-settings-rows"), verticalArrangement = Arrangement.spacedBy(2.dp)) {
