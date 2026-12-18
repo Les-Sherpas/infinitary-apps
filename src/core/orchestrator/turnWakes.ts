@@ -12,6 +12,7 @@ import { updateResumedWords } from "@shared/updateWords";
 import { seatTool } from "../axi/appToolWords";
 import { type CrewmateRestart, crewmateRestartText } from "./crewSession";
 import { keptReportWords, sameAccountWords, serverReasonWords } from "./outageWakes";
+import type { RestartStanding } from "./restartStanding";
 import type { GuidanceUnfit, KindWords, TypedWake, WakeTask } from "./wakes";
 
 export type TurnFacts =
@@ -206,6 +207,11 @@ export type TurnFacts =
       reviewRest?: true;
       /** Where the earlier conversation's transcript is saved, on the computer it runs on. */
       earlier?: string;
+      /**
+       * The task's list and policies, read as the turn serving this row is
+       * composed (`CrewSessions.withStandingNow`); never queued or saved.
+       */
+      now?: RestartStanding;
     };
 
 /**
@@ -381,6 +387,7 @@ export const TURN_WORDS: KindWords<TurnFacts> = {
       ...(facts.brief ? { brief: facts.brief } : {}),
       ...(facts.reviewRest ? { reviewRest: true as const } : {}),
       ...(facts.earlier ? { earlier: facts.earlier } : {}),
+      ...(facts.now ? { now: facts.now } : {}),
     }),
   "turn-resumed": (facts) =>
     facts.stopped === "time-limit"

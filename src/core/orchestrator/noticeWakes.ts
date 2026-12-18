@@ -14,6 +14,7 @@ import {
   allowanceTakenBackWords,
   alreadyAllowedWords,
   type CaptainAllowance,
+  NOTHING_ALREADY_ALLOWED,
 } from "@shared/captainAllowances";
 import { HERE } from "@shared/deviceNames";
 import type { DiskGrowth, DiskPause } from "@shared/diskResources";
@@ -990,8 +991,7 @@ export const NOTICE_WORDS: KindWords<NoticeFacts> = {
   "task-allowed-changed": (facts) =>
     [
       ...(facts.takenBack ? [allowanceTakenBackWords(facts.takenBack)] : []),
-      alreadyAllowedWords(facts.allowed, "crewmate") ||
-        "Nothing is recorded as already allowed on this task now.",
+      alreadyAllowedWords(facts.allowed, "crewmate") || NOTHING_ALREADY_ALLOWED,
     ].join("\n\n"),
   scheduled: (facts) => {
     if (facts.events)

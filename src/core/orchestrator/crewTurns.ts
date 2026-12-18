@@ -1568,11 +1568,12 @@ export class CrewTurns {
       return;
     }
     const ids = this.deliverRows(task.id, rows);
-    const text = laneTurnText(rows);
+    const served = this.core.sessions.withStandingNow(task.id, rows);
+    const text = laneTurnText(served);
     const lead = backlog ? BACKLOG_STEER_LINE : undefined;
     void this.runTurn(task, lead ? `${lead}\n\n${text}` : text, ids, pictures.images, {
       announce,
-      rows,
+      rows: served,
       ...(lead ? { lead } : {}),
     });
   }

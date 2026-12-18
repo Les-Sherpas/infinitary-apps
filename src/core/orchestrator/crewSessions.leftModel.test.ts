@@ -581,7 +581,8 @@ it("waits rather than let the starter map stand in when the only model on the le
 
 // INF-5438 finding 3 and 4: a context-limit restart that waited for a model
 // opens fresh by itself once an account can serve one - with no new message
-// and no relaunch - its brief served on its first turn.
+// and no relaunch - its brief served on its first turn. Outside request
+// #1523: after that brief comes the yes the captain gave during the task.
 it("opens a restart that waited for a model once an account serves one, with no message or relaunch", async () => {
   const routing = realRouting();
   let terraSignedIn = false;
@@ -611,6 +612,12 @@ it("opens a restart that waited for a model once an account serves one, with no 
     intent: intentOf("read every log part and report"),
   });
   await vi.waitFor(() => expect(crewmate.promptCalls).toHaveLength(1));
+  h.tasks.delivery.recordAllowance(taskId, {
+    words: 'You chose "Allow for this task" on "May I read the archived logs?"',
+    covers: "read the archived log parts on the shared drive, for the rest of this task",
+    card: "card-archived-logs",
+    at: Date.now(),
+  });
   routing.takeSolOffEveryLevel();
   crewmate.emit({
     type: "turn_failed",
@@ -634,7 +641,11 @@ it("opens a restart that waited for a model once an account serves one, with no 
   expect(reopened?.turns === "rolling" && reopened.record.resume).toBeUndefined();
   expect(routedModels(h, taskId)).toEqual([sol.id, terra.id]);
   await vi.waitFor(() => expect(fresh.promptCalls).toHaveLength(1));
-  expect(fresh.promptCalls[0]).toContain("read every log part and report");
+  const first = fresh.promptCalls[0] ?? "";
+  expect(first).toContain("read every log part and report");
+  expect(first.slice(first.lastIndexOf("read every log part and report"))).toContain(
+    "read the archived log parts on the shared drive, for the rest of this task",
+  );
   await tick();
   expect(fresh.promptCalls).toHaveLength(1);
   await h.supervisor.disposeAll();

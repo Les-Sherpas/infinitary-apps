@@ -39,6 +39,7 @@ import { initOverflowDir } from "../overflow";
 import { SESSION_COMPACTION, summaryCompaction } from "../session/compaction";
 import { FIRSTMATE_RECIPIENT, INBOX_ATTEMPT_MAX, type InboxRow } from "../storage/inboxStore";
 import { declareMergeGuidance, keptNote, outstandingGuidance } from "./mergeAuthorization";
+import { restartStanding, rowsWithStanding } from "./restartStanding";
 import { conversationRestartWake } from "./turnWakes";
 import { guidanceMarkOf, guidanceOf, laneTurnText, RESTART_REPLAY_NOTE, renderWake } from "./wakes";
 
@@ -1275,7 +1276,10 @@ describe("a line its computer's link refused as longer than one frame", () => {
     expect(last?.text).toContain("Big message.");
     expect(last?.text).toContain(
       laneTurnText(
-        h.inbox.allFor(h.taskId).filter((row) => row.facts?.kind === "conversation-restart"),
+        rowsWithStanding(
+          h.inbox.allFor(h.taskId).filter((row) => row.facts?.kind === "conversation-restart"),
+          restartStanding(h.tasks, h.tasks.get(h.taskId)),
+        ),
       ),
     );
     const big = h.inbox
