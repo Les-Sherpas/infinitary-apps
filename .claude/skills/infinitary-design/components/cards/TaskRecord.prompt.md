@@ -165,6 +165,7 @@ Inside a row, only Activity's `Show earlier · N` link, the Activity lines that 
 **The Cards tab** (FI3-579 direction A, the captain's 3 "a Cards row on the task's record"; a tab since INF-2261).
 Its label is `Cards`, with the count in mono, and it sits between Info and Files; it is absent when the task never showed a card.
 Open, it lists every card the task showed - the open ones and every past one, including ordinary notes read, older closed decisions, cards withdrawn and cards taken down when the task ended - newest first, one line each, in the Activity line's grid: the kind in mono (`Decision` or `Note`), the title as a link in `--accent` (ellipsis, full title on hover), and how it ended in `--text-xs` `--fg-3` with its short age (`You chose Approve and build · 4h`, `Closed without choosing · 2h`, `Withdrawn by its author`, `Taken down when the task ended`).
+The kind sits in a column as wide as the wider of the two kinds the language writes and never under `64px`, the same on every line, so a kind reads on one line clear of its title in every language (German `Entscheidung`, Vietnamese `Quyết định`) and every title starts at one edge.
 A card still open - a folded seen note included - reads `On the stage` and no age, and its link focuses that live card, never a past copy.
 Every closed card's link brings it forward through the shared show-card door, the one the first mate uses, as the read-only past card (`ResponseCard`, Past card); the row writes nothing and shows no button of its own.
 The Cards tab is the same on closed and open records.

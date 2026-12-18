@@ -1,0 +1,20 @@
+{
+  "entries": [
+    {
+      "id": "record-card-kinds-one-line",
+      "kind": "fix",
+      "area": "tasks",
+      "title": "A task's Cards tab names each card's kind on one line in every language",
+      "body": "On a task's Cards tab, the word naming each card's kind, such as Entscheidung in German or Quyết định in Vietnamese, now reads on one line beside the card's title, and the titles line up. Before, a word longer than its English form ran into the title or broke over two lines.",
+      "picture": {
+        "dark": "record-card-kinds-one-line-dark.webp",
+        "light": "record-card-kinds-one-line-light.webp",
+        "alt": "A task's Cards tab in German, each Entscheidung and Notiz on one line, with every card title starting at one edge."
+      },
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}
