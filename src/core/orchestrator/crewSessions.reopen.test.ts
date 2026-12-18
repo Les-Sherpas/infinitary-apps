@@ -1562,12 +1562,15 @@ describe("CrewSupervisor", () => {
     // Its first prompt says why, where its record and earlier conversation
     // are, and its brief, then the message that woke it.
     expect(crewmate.promptCalls).toHaveLength(1);
+    // After the brief, the task's yeses and policies as they stand now (#1523): none recorded.
+    const policies = tasks.policiesOf(tasks.get("t-renew"));
     expect(crewmate.promptCalls[0]).toBe(
       `${crewmateRestartText({
         restart: renewal,
         taskKey: tasks.get("t-renew")?.key ?? "",
         brief: "Goal: count the rivets.",
         earlier,
+        now: { allowed: { allowances: [] }, ...(policies ? { policies } : {}) },
       })}\n\ncarry on`,
     );
     // Once a turn took it in, the next prompt is the message alone.
@@ -1605,11 +1608,14 @@ describe("CrewSupervisor", () => {
       createdAt: now,
     });
     tasks.recordBrief("t-renew-restart", ["Goal: count the rivets."]);
+    // After the brief, the task's yeses and policies as they stand now (#1523): none recorded.
+    const policies = tasks.policiesOf(tasks.get("t-renew-restart"));
     const reason = crewmateRestartText({
       restart: renewal,
       taskKey: tasks.get("t-renew-restart")?.key ?? "",
       brief: "Goal: count the rivets.",
       earlier,
+      now: { allowed: { allowances: [] }, ...(policies ? { policies } : {}) },
     });
 
     await supervisor.steer.steerCrewmate("t-renew-restart", "carry on");

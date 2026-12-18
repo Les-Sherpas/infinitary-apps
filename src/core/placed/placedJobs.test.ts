@@ -325,11 +325,14 @@ describe("a task that runs on a computer that runs work", () => {
     // earlier conversation is saved on that computer, which holds it there.
     const transcript = join(at.folders("t-renew").sessions, `${earlier}.jsonl`);
     expect(readFileSync(transcript, "utf8")).toContain("Fix the footer.");
+    // After the brief, the task's yeses and policies as they stand now (#1523): none recorded.
+    const policies = home.tasks.policiesOf(home.tasks.get("t-renew"));
     const told = crewmateRestartText({
       restart: renewal,
       taskKey: home.tasks.get("t-renew")?.key ?? "",
       brief,
       earlier: transcript,
+      now: { allowed: { allowances: [] }, ...(policies ? { policies } : {}) },
     });
     const asked = claude.served().length;
     await home.supervisor.steer.steerCrewmate("t-renew", "Make it blue too.");
