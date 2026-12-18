@@ -169,7 +169,15 @@ describe("merging a batch's pull request on GitHub", () => {
     expect(await forge.putIn(batch, head, "rebase")).toEqual({
       sha: "4d6f8a0c1e3a5c7e9b1d3f5a7c9e1b3d5f7a9c2b",
     });
-    expect(calls.map((call) => call.body)).toEqual([{ sha: head, merge_method: "rebase" }]);
+    // The read after it looks for where main stood before the rebase (INF-15112); unanswered here.
+    expect(calls).toEqual([
+      {
+        method: "PUT",
+        path: "/repos/acme/meter/pulls/31/merge-async",
+        body: { sha: head, merge_method: "rebase" },
+      },
+      { method: "GET", path: "/repos/acme/meter/activity", body: undefined },
+    ]);
   });
 
   it("merges with a merge commit under the batch's title and its list of changes", async () => {

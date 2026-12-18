@@ -1,3 +1,4 @@
+import type { MergeWay } from "@shared/batches";
 import type { ChangePresentationDraft } from "@shared/changePresentation";
 import { DEFAULT_CONTRIBUTOR_DISCLOSURE } from "@shared/contributorDisclosure";
 import { fixedHoldWords } from "@shared/holds";
@@ -657,6 +658,43 @@ describe("reviewed contributor changes", () => {
       .find((change) => change.handle?.number === review.number);
     expect(fork?.receipt).toMatchObject({ outcome: "merged" });
     expect(fork?.receipt?.approved).toBe(approved);
+  });
+
+  // Intent: INF-15112, a rebase merge the app makes counts every commit it
+  // landed for project files: a reviewed pull request GitHub rebase-merges
+  // keeps where main stood before it, beside the last commit it wrote.
+  it("keeps where main stood before a rebase merge of a reviewed pull request", async () => {
+    const before = "08be4faf03b8bf7de1543040cedd54c835ba8981";
+    const at = await onGitHub({ delivery_ask: "queue-pr" });
+    at.host.pull = openPull({ headRepo: "contributor/y" });
+    const sent: (MergeWay | undefined)[] = [];
+    Object.assign(at.forge, {
+      mergeWays: async () => ({ squash: false, rebase: true, merge: false }),
+      putIn: async (_change: ForgeChange, _head: string, way?: MergeWay) => {
+        sent.push(way);
+        return { sha: MERGED, from: before };
+      },
+    });
+    const review = await at.prepare();
+    const outcome = await at.service.reviews.mergeReview(at.task.id, review.id);
+    expect(outcome, outcome.text).toMatchObject({ ok: true });
+    expect(sent).toEqual(["rebase"]);
+    expect(at.reviews().find((item) => item.id === review.id)?.receipt).toMatchObject({
+      head: HEAD,
+      sha: MERGED,
+      from: before,
+      by: "captain",
+      approved: true,
+    });
+    const fork = at.tasks
+      .changesFor(at.task.id)
+      .find((change) => change.handle?.number === review.number);
+    expect(fork?.receipt).toMatchObject({
+      outcome: "merged",
+      sha: MERGED,
+      from: before,
+      approved: true,
+    });
   });
 });
 

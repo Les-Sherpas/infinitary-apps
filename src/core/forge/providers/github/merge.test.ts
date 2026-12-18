@@ -264,3 +264,150 @@ describe("a merge on GitHub", () => {
     await expect(forge.inHostQueue(23)).rejects.toMatchObject({ failure: "transient" });
   });
 });
+
+// Intent: INF-15112, a rebase merge the app makes counts every commit it
+// landed for project files (docs/project-files.md, "Which text runs"). GitHub
+// answers a rebase merge with its last commit alone, so the answer names
+// where the branch stood before it, from GitHub's own record of that merge in
+// the repository's activity. The entries are GitHub's documented shape, with
+// the commits of a rebase merge read from a real repository's activity.
+describe("a rebase merge on GitHub", () => {
+  const ACTIVITY = "/repos/octo/meter/activity";
+  const BEFORE = "08be4faf03b8bf7de1543040cedd54c835ba8981";
+  const AFTER = "61b9dfb6a0cc74f95f8703aeedd3c13c703bf676";
+  const entry = (activity_type: string, before: string, after: string, ref = "refs/heads/main") => ({
+    id: 4_102_000_000,
+    node_id: "RA_kwDOVtqkBc8AAAAA9IeY0A",
+    before,
+    after,
+    ref,
+    timestamp: "2026-12-18T08:32:17Z",
+    activity_type,
+    actor: null,
+  });
+  /** The kinds of entry a listing holds around the merge, each a shape GitHub records. */
+  const ENTRIES = {
+    // This merge: main moved from BEFORE to AFTER.
+    own: entry("pr_merge", BEFORE, AFTER),
+    // The same commit reaching main through a merge queue, which can carry other pull requests' commits.
+    queued: entry("merge_queue_merge", "c61f81d4b7c0aa9fdf01869be48b011ee4e68dbb", AFTER),
+    // Someone pushing main's new commit to another branch.
+    pushed: entry("push", "276219e9da561332ccb97f811b07bfca5e9b1903", AFTER, "refs/heads/release"),
+    // The next pull request merged on top of this one, from AFTER.
+    next: entry("pr_merge", AFTER, "31016ebd7832618f0a64ac1bebea5adfa9cc3918"),
+  };
+  type Kind = keyof typeof ENTRIES;
+  const merged = () => ({
+    [`PUT ${MERGE_ASYNC}`]: () => ({
+      json: { status: "merged", details: { message: "Pull request merged", sha: AFTER } },
+    }),
+  });
+
+  it.each([
+    { how: "GitHub's background merge", direct: false },
+    { how: "the direct merge of a GitHub without it", direct: true },
+  ])("names where main stood before it, from the merge's own activity entry, after $how", async ({
+    direct,
+  }) => {
+    const sleeps: number[] = [];
+    const { forge, seen } = await stub(
+      {
+        ...(direct
+          ? { "PUT /repos/octo/meter/pulls/23/merge": () => ({ json: { merged: true, sha: AFTER } }) }
+          : merged()),
+        [`GET ${ACTIVITY}`]: () => ({ json: [ENTRIES.next, ENTRIES.own] }),
+      },
+      sleeps,
+    );
+
+    await expect(forge.putIn(merging, "feedbeef", "rebase")).resolves.toEqual({
+      sha: AFTER,
+      from: BEFORE,
+    });
+    expect(seen.map((request) => `${request.method} ${request.url}`)).toEqual([
+      `PUT ${MERGE_ASYNC}`,
+      ...(direct ? ["PUT /repos/octo/meter/pulls/23/merge"] : []),
+      `GET ${ACTIVITY}?activity_type=pr_merge`,
+    ]);
+    expect(seen[0]?.body).toEqual({ sha: "feedbeef", merge_method: "rebase" });
+    expect(sleeps).toEqual([]);
+  });
+
+  // Bounded check: every listing of up to three entries drawn from ENTRIES,
+  // in every order, and every way the read can fail.
+  it("names a start only from the pull request merge entry whose new commit is the merge's, over every listing of up to three entries", async () => {
+    const kinds = Object.keys(ENTRIES) as Kind[];
+    const listings: Kind[][] = [[]];
+    for (let length = 1; length <= 3; length++)
+      for (const listing of listings.filter((one) => one.length === length - 1))
+        for (const kind of kinds) listings.push([...listing, kind]);
+    expect(listings).toHaveLength(1 + 4 + 16 + 64);
+    let answer: { status?: number; json: unknown } = { json: [] };
+    const { forge } = await stub({ ...merged(), [`GET ${ACTIVITY}`]: () => answer }, []);
+    const wrong: string[] = [];
+    const cases = [
+      ...listings.map((listing) => ({
+        name: listing.join(", ") || "nothing",
+        answer: { json: listing.map((kind) => ENTRIES[kind]) },
+        from: listing.includes("own") ? BEFORE : undefined,
+      })),
+      ...[404, 403, 500].map((status) => ({
+        name: `${status}`,
+        answer: { status, json: { message: "Not Found" } },
+        from: undefined,
+      })),
+      { name: "no list", answer: { json: { message: "Moved" } }, from: undefined },
+      {
+        name: "own entry naming no commit before it",
+        answer: { json: [{ ...ENTRIES.own, before: "" }] },
+        from: undefined,
+      },
+    ];
+    for (const one of cases) {
+      answer = one.answer;
+      const got = await forge.putIn(merging, "feedbeef", "rebase");
+      const expected = { sha: AFTER, ...(one.from ? { from: one.from } : {}) };
+      if (JSON.stringify(got) !== JSON.stringify(expected))
+        wrong.push(`${one.name}: ${JSON.stringify(got)}, not ${JSON.stringify(expected)}`);
+    }
+    expect(wrong).toEqual([]);
+    expect(cases).toHaveLength(85 + 5);
+  });
+
+  it("reads the activity again while GitHub has not listed the merge, and names no start once those reads end", async () => {
+    const listed: unknown[][] = [[ENTRIES.next], [ENTRIES.own, ENTRIES.next]];
+    const sleeps: number[] = [];
+    const { forge, seen } = await stub(
+      { ...merged(), [`GET ${ACTIVITY}`]: () => ({ json: listed.shift() ?? [] }) },
+      sleeps,
+    );
+    await expect(forge.putIn(merging, "feedbeef", "rebase")).resolves.toEqual({
+      sha: AFTER,
+      from: BEFORE,
+    });
+    expect(seen.filter((request) => request.method === "GET")).toHaveLength(2);
+    expect(sleeps).toEqual([250]);
+
+    seen.length = 0;
+    sleeps.length = 0;
+    await expect(forge.putIn(merging, "feedbeef", "rebase")).resolves.toEqual({ sha: AFTER });
+    expect(seen.filter((request) => request.method === "GET")).toHaveLength(4);
+    expect(sleeps).toEqual([250, 500, 1000]);
+  });
+
+  it("reads once and still answers the merge when the activity cannot be read", async () => {
+    // A GitHub Enterprise Server without the listing answers 404.
+    const { forge, seen } = await stub(
+      { ...merged(), [`GET ${ACTIVITY}`]: () => ({ status: 404, json: { message: "Not Found" } }) },
+      [],
+    );
+    await expect(forge.putIn(merging, "feedbeef", "rebase")).resolves.toEqual({ sha: AFTER });
+    expect(seen.filter((request) => request.method === "GET")).toHaveLength(1);
+  });
+
+  it.each(["squash", "merge"] as const)("reads no activity after a %s, which lands its commits under the one GitHub names", async (way) => {
+    const { forge, seen } = await stub(merged(), []);
+    await expect(forge.putIn(merging, "feedbeef", way)).resolves.toEqual({ sha: AFTER });
+    expect(seen.map((request) => request.method)).toEqual(["PUT"]);
+  });
+});
