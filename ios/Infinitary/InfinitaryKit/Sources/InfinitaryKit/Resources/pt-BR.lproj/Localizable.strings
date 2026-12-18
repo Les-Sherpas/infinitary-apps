@@ -4323,7 +4323,7 @@
 "secretsApprovalLocked" = "Este uso ainda está aguardando. Desbloqueie o armazenamento de segredos do sistema e revise de novo.";
 "secretsApprovalNamedOne" = "o segredo %1$@";
 "secretsApprovalNamedTwo" = "os segredos %1$@ e %2$@";
-"secretsApprovalNever" = "Permitir nunca aprova uma ação separada, como implantar ou enviar algo.";
+"secretsApprovalNever" = "Permitir aprova esta execução e, quando o motivo de um tripulante nomeia um teste, esse teste; nunca mais nada, como implantar ou enviar algo.";
 "secretsApprovalNotKept" = "Esta execução foi permitida, mas a decisão salva não foi mantida porque suas decisões mudaram durante a execução. Nada mais mudou.";
 "secretsApprovalNotKeptLate" = "Esta execução foi permitida, mas a decisão salva não foi mantida porque a execução demorou demais para começar.";
 "secretsApprovalNotKeptLocked" = "Esta execução foi permitida, mas a decisão salva não foi mantida porque o armazenamento de segredos do sistema está bloqueado.";

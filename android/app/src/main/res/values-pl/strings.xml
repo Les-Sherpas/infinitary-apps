@@ -5436,7 +5436,7 @@
     </plurals>
     <string name="secretsApprovalNamedOne">sekret %1$s</string>
     <string name="secretsApprovalNamedTwo">sekrety %1$s i %2$s</string>
-    <string name="secretsApprovalNever">Zezwolenie nigdy nie zatwierdza osobnego działania, takiego jak wdrożenie czy wysłanie czegoś.</string>
+    <string name="secretsApprovalNever">Zezwolenie zatwierdza to uruchomienie oraz, gdy powód członka załogi nazywa test, ten test; nigdy nic innego, takiego jak wdrożenie czy wysłanie czegoś.</string>
     <string name="secretsApprovalNotKept">Na to uruchomienie zezwolono, ale zapisanej decyzji nie zachowano, ponieważ twoje decyzje zmieniły się w jego trakcie. Nic więcej się nie zmieniło.</string>
     <string name="secretsApprovalNotKeptLate">Na to uruchomienie zezwolono, ale zapisanej decyzji nie zachowano, ponieważ uruchomienie zbyt długo się zaczynało.</string>
     <string name="secretsApprovalNotKeptLocked">Na to uruchomienie zezwolono, ale zapisanej decyzji nie zachowano, ponieważ systemowy magazyn sekretów jest zablokowany.</string>

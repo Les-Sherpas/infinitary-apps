@@ -5066,7 +5066,7 @@
     </plurals>
     <string name="secretsApprovalNamedOne">the %1$s secret</string>
     <string name="secretsApprovalNamedTwo">the %1$s and %2$s secrets</string>
-    <string name="secretsApprovalNever">Allowing never approves a separate action, such as deploying or sending something.</string>
+    <string name="secretsApprovalNever">Allowing approves this run and, when a crewmate\'s reason names a test, that test; never anything else, such as deploying or sending something.</string>
     <string name="secretsApprovalNotKept">This run was allowed, but the saved decision was not kept because your decisions changed while it ran. Nothing else changed.</string>
     <string name="secretsApprovalNotKeptLate">This run was allowed, but the saved decision was not kept because the run took too long to start.</string>
     <string name="secretsApprovalNotKeptLocked">This run was allowed, but the saved decision was not kept because the system’s secret store is locked.</string>

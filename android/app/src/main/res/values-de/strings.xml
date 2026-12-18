@@ -5066,7 +5066,7 @@
     </plurals>
     <string name="secretsApprovalNamedOne">Das Geheimnis %1$s</string>
     <string name="secretsApprovalNamedTwo">Die Geheimnisse %1$s und %2$s</string>
-    <string name="secretsApprovalNever">Erlauben bestätigt nie eine eigene Handlung, etwa ein Deployment oder das Senden von etwas.</string>
+    <string name="secretsApprovalNever">Erlauben bestätigt diesen Lauf und, wenn der Grund eines Crewmitglieds einen Test nennt, diesen Test; nie etwas anderes, etwa ein Deployment oder das Senden von etwas.</string>
     <string name="secretsApprovalNotKept">Dieser Lauf wurde erlaubt, aber die gespeicherte Entscheidung wurde nicht behalten, weil sich deine Entscheidungen während des Laufs geändert haben. Sonst hat sich nichts geändert.</string>
     <string name="secretsApprovalNotKeptLate">Dieser Lauf wurde erlaubt, aber die gespeicherte Entscheidung wurde nicht behalten, weil der Lauf zu lange zum Starten gebraucht hat.</string>
     <string name="secretsApprovalNotKeptLocked">Dieser Lauf wurde erlaubt, aber die gespeicherte Entscheidung wurde nicht behalten, weil der Geheimnisspeicher des Systems gesperrt ist.</string>

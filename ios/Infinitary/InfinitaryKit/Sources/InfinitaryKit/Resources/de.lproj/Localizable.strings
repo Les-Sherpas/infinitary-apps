@@ -4323,7 +4323,7 @@
 "secretsApprovalLocked" = "Diese Nutzung wartet noch. Entsperre den Geheimnisspeicher des Systems und prüf sie dann erneut.";
 "secretsApprovalNamedOne" = "Das Geheimnis %1$@";
 "secretsApprovalNamedTwo" = "Die Geheimnisse %1$@ und %2$@";
-"secretsApprovalNever" = "Erlauben bestätigt nie eine eigene Handlung, etwa ein Deployment oder das Senden von etwas.";
+"secretsApprovalNever" = "Erlauben bestätigt diesen Lauf und, wenn der Grund eines Crewmitglieds einen Test nennt, diesen Test; nie etwas anderes, etwa ein Deployment oder das Senden von etwas.";
 "secretsApprovalNotKept" = "Dieser Lauf wurde erlaubt, aber die gespeicherte Entscheidung wurde nicht behalten, weil sich deine Entscheidungen während des Laufs geändert haben. Sonst hat sich nichts geändert.";
 "secretsApprovalNotKeptLate" = "Dieser Lauf wurde erlaubt, aber die gespeicherte Entscheidung wurde nicht behalten, weil der Lauf zu lange zum Starten gebraucht hat.";
 "secretsApprovalNotKeptLocked" = "Dieser Lauf wurde erlaubt, aber die gespeicherte Entscheidung wurde nicht behalten, weil der Geheimnisspeicher des Systems gesperrt ist.";

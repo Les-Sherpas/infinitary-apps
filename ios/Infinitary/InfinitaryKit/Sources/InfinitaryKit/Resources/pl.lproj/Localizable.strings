@@ -4323,7 +4323,7 @@
 "secretsApprovalLocked" = "To użycie nadal czeka. Odblokuj systemowy magazyn sekretów, a potem przejrzyj je ponownie.";
 "secretsApprovalNamedOne" = "sekret %1$@";
 "secretsApprovalNamedTwo" = "sekrety %1$@ i %2$@";
-"secretsApprovalNever" = "Zezwolenie nigdy nie zatwierdza osobnego działania, takiego jak wdrożenie czy wysłanie czegoś.";
+"secretsApprovalNever" = "Zezwolenie zatwierdza to uruchomienie oraz, gdy powód członka załogi nazywa test, ten test; nigdy nic innego, takiego jak wdrożenie czy wysłanie czegoś.";
 "secretsApprovalNotKept" = "Na to uruchomienie zezwolono, ale zapisanej decyzji nie zachowano, ponieważ twoje decyzje zmieniły się w jego trakcie. Nic więcej się nie zmieniło.";
 "secretsApprovalNotKeptLate" = "Na to uruchomienie zezwolono, ale zapisanej decyzji nie zachowano, ponieważ uruchomienie zbyt długo się zaczynało.";
 "secretsApprovalNotKeptLocked" = "Na to uruchomienie zezwolono, ale zapisanej decyzji nie zachowano, ponieważ systemowy magazyn sekretów jest zablokowany.";

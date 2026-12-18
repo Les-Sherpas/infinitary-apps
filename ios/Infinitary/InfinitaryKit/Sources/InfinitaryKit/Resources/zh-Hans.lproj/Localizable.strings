@@ -4323,7 +4323,7 @@
 "secretsApprovalLocked" = "此使用仍在等待。请解锁系统的机密存储，然后再次查看。";
 "secretsApprovalNamedOne" = "机密 %1$@";
 "secretsApprovalNamedTwo" = "机密 %1$@ 和 %2$@";
-"secretsApprovalNever" = "允许从不批准另外的操作，例如部署或发送内容。";
+"secretsApprovalNever" = "允许会批准这次运行，以及船员理由中点名的测试（如有）；从不批准其他任何操作，例如部署或发送内容。";
 "secretsApprovalNotKept" = "这次运行已允许，但由于你的决定在运行期间有变，已保存的决定没有保留。其他都没有变。";
 "secretsApprovalNotKeptLate" = "这次运行已允许，但由于运行过了太久才开始，已保存的决定没有保留。";
 "secretsApprovalNotKeptLocked" = "这次运行已允许，但由于系统的机密存储已锁定，已保存的决定没有保留。";

@@ -115,3 +115,14 @@ export function allowanceTakenBackWords(entry: Pick<CaptainAllowance, "words" | 
 export function allowanceRowWords(entry: Pick<CaptainAllowance, "words" | "covers">): string {
   return `You said yes: "${entry.words}". It covers: "${entry.covers}"`;
 }
+
+/**
+ * The captain's Allow on a Secrets use card as a recorded yes's words
+ * (docs/secrets.md, "One yes for a check and its key"); the card's title
+ * names the key and the program, and is left out when unknown. The scope
+ * rides in the words, since the host never judges what a reason names.
+ */
+export function secretsAllowWords(title: string): string {
+  // i18n-exempt: the record's words, served to the model like choiceWords' click; the card's title is already in the captain's language.
+  return `Allow on ${title.trim() ? `the Secrets card "${title.trim()}"` : "a Secrets card"}: a yes only for the check its reason names, never a deploy, send or other action`;
+}

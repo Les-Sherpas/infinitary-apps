@@ -5251,7 +5251,7 @@
     </plurals>
     <string name="secretsApprovalNamedOne">o segredo %1$s</string>
     <string name="secretsApprovalNamedTwo">os segredos %1$s e %2$s</string>
-    <string name="secretsApprovalNever">Permitir nunca aprova uma ação separada, como implantar ou enviar algo.</string>
+    <string name="secretsApprovalNever">Permitir aprova esta execução e, quando o motivo de um tripulante nomeia um teste, esse teste; nunca mais nada, como implantar ou enviar algo.</string>
     <string name="secretsApprovalNotKept">Esta execução foi permitida, mas a decisão salva não foi mantida porque suas decisões mudaram durante a execução. Nada mais mudou.</string>
     <string name="secretsApprovalNotKeptLate">Esta execução foi permitida, mas a decisão salva não foi mantida porque a execução demorou demais para começar.</string>
     <string name="secretsApprovalNotKeptLocked">Esta execução foi permitida, mas a decisão salva não foi mantida porque o armazenamento de segredos do sistema está bloqueado.</string>

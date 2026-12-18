@@ -4323,7 +4323,7 @@
 "secretsApprovalLocked" = "Cette utilisation attend toujours. Déverrouillez le coffre de secrets du système, puis examinez-la de nouveau.";
 "secretsApprovalNamedOne" = "le secret %1$@";
 "secretsApprovalNamedTwo" = "les secrets %1$@ et %2$@";
-"secretsApprovalNever" = "Autoriser n’approuve jamais une action distincte, comme déployer ou envoyer quelque chose.";
+"secretsApprovalNever" = "Autoriser approuve cette exécution et, quand la raison d’un équipier nomme un test, ce test ; jamais rien d’autre, comme déployer ou envoyer quelque chose.";
 "secretsApprovalNotKept" = "Cette exécution a été autorisée, mais la décision enregistrée n’a pas été gardée, car vos décisions ont changé pendant qu’elle s’exécutait. Rien d’autre n’a changé.";
 "secretsApprovalNotKeptLate" = "Cette exécution a été autorisée, mais la décision enregistrée n’a pas été gardée, car l’exécution a mis trop de temps à démarrer.";
 "secretsApprovalNotKeptLocked" = "Cette exécution a été autorisée, mais la décision enregistrée n’a pas été gardée, car le coffre de secrets du système est verrouillé.";

@@ -5806,7 +5806,7 @@
     </plurals>
     <string name="secretsApprovalNamedOne">السر %1$s</string>
     <string name="secretsApprovalNamedTwo">السرّين %1$s و%2$s</string>
-    <string name="secretsApprovalNever">السماح لا يوافق أبدًا على إجراء منفصل، مثل النشر أو إرسال شيء.</string>
+    <string name="secretsApprovalNever">السماح يوافق على هذا التشغيل، وعلى الاختبار الذي يسمّيه سبب فرد الطاقم إن سمّى اختبارًا؛ ولا يوافق أبدًا على أي شيء آخر، مثل النشر أو إرسال شيء.</string>
     <string name="secretsApprovalNotKept">سُمح بهذا التشغيل، لكن القرار المحفوظ لم يُحتفظ به لأن قراراتك تغيّرت أثناء التشغيل. لم يتغيّر شيء آخر.</string>
     <string name="secretsApprovalNotKeptLate">سُمح بهذا التشغيل، لكن القرار المحفوظ لم يُحتفظ به لأن التشغيل استغرق وقتًا طويلًا قبل أن يبدأ.</string>
     <string name="secretsApprovalNotKeptLocked">سُمح بهذا التشغيل، لكن القرار المحفوظ لم يُحتفظ به لأن مخزن الأسرار في النظام مقفل.</string>

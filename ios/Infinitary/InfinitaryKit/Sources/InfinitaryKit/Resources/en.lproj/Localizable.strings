@@ -4323,7 +4323,7 @@
 "secretsApprovalLocked" = "This use is still waiting. Unlock the system’s secret store, then review it again.";
 "secretsApprovalNamedOne" = "the %1$@ secret";
 "secretsApprovalNamedTwo" = "the %1$@ and %2$@ secrets";
-"secretsApprovalNever" = "Allowing never approves a separate action, such as deploying or sending something.";
+"secretsApprovalNever" = "Allowing approves this run and, when a crewmate's reason names a test, that test; never anything else, such as deploying or sending something.";
 "secretsApprovalNotKept" = "This run was allowed, but the saved decision was not kept because your decisions changed while it ran. Nothing else changed.";
 "secretsApprovalNotKeptLate" = "This run was allowed, but the saved decision was not kept because the run took too long to start.";
 "secretsApprovalNotKeptLocked" = "This run was allowed, but the saved decision was not kept because the system’s secret store is locked.";
