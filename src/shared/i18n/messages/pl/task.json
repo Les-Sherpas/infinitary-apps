@@ -103,6 +103,7 @@
   "taskRecordLeftBacklogHeldYou": "To zadanie zostało przez ciebie ponownie uruchomione z backlogu. Aplikacja dwukrotnie nieoczekiwanie przestała działać podczas jego tury, więc tura pozostaje zablokowana, dopóki twój pierwszy oficer nią nie pokieruje, nie uruchomi jej ponownie lub jej nie przeniesie.",
   "taskRecordRenewedBoth": "Przeszło do nowej rozmowy, ponieważ zmieniły się instrukcje i narzędzia, z którymi zaczęła się wcześniejsza. Wcześniejsza rozmowa jest zachowana.",
   "taskRecordRenewedInstructions": "Przeszło do nowej rozmowy, ponieważ zmieniły się instrukcje, z którymi zaczęła się wcześniejsza. Wcześniejsza rozmowa jest zachowana.",
+  "taskRecordRenewedPersonal": "Przeszło do nowej rozmowy, ponieważ zmieniły się globalne instrukcje i umiejętności, z którymi zaczęła się wcześniejsza. Wcześniejsza rozmowa jest zachowana.",
   "taskRecordRenewedTools": "Przeszło do nowej rozmowy, ponieważ zmieniły się narzędzia, z którymi zaczęła się wcześniejsza. Wcześniejsza rozmowa jest zachowana.",
   "taskRecordRenewedUpdate": "Przeszło do nowej rozmowy, ponieważ aplikacja została zaktualizowana. Wcześniejsza rozmowa jest zachowana.",
   "taskStartWaitsTag": "Nie można jeszcze uruchomić zadania {task}: uruchomi się, gdy jeden z tagów jego projektu obejmie całą scaloną pracę, na którą ono czeka.",

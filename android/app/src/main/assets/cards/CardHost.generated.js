@@ -231229,6 +231229,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `It moved to a new conversation, because the instructions its earlier one started with changed. The earlier one is kept.`;
   }
+  function taskRecordRenewedPersonal() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `انتقلت إلى محادثة جديدة لأن التعليمات والمهارات العامة التي بدأت بها المحادثة السابقة تغيّرت. المحادثة السابقة محفوظة.`;
+      case "de":
+        return `Sie läuft in einem neuen Gespräch weiter, weil sich die globalen Anweisungen und Skills geändert haben, mit denen das frühere begann. Das frühere bleibt erhalten.`;
+      case "es":
+        return `Pasó a una conversación nueva porque cambiaron las instrucciones y habilidades globales con las que empezó la anterior. La anterior se conserva.`;
+      case "fr":
+        return `Elle est passée à une nouvelle conversation, car les instructions et compétences globales avec lesquelles la précédente avait commencé ont changé. La précédente est conservée.`;
+      case "ja":
+        return `以前の会話の開始時から全体の指示とスキルが変わったため、新しい会話に移りました。以前の会話は残っています。`;
+      case "ko":
+        return `이전 대화를 시작할 때의 전역 지침과 스킬이 바뀌어 새 대화로 옮겼어요. 이전 대화는 그대로 남아 있어요.`;
+      case "pl":
+        return `Przeszło do nowej rozmowy, ponieważ zmieniły się globalne instrukcje i umiejętności, z którymi zaczęła się wcześniejsza. Wcześniejsza rozmowa jest zachowana.`;
+      case "pt-BR":
+        return `Ela passou para uma nova conversa porque as instruções e habilidades globais com que a anterior começou mudaram. A anterior foi mantida.`;
+      case "ru":
+        return `Она перешла в новый разговор, потому что изменились глобальные инструкции и навыки, с которыми начался прежний. Прежний разговор сохранён.`;
+      case "vi":
+        return `Tác vụ đã chuyển sang cuộc trò chuyện mới vì chỉ dẫn và kỹ năng chung có từ khi cuộc trò chuyện trước bắt đầu đã thay đổi. Cuộc trò chuyện trước vẫn được giữ lại.`;
+      case "zh-Hans":
+        return `它已转到新的对话，因为之前的对话开始时所用的全局说明和技能有了变化。之前的对话已保留。`;
+      case "zh-Hant":
+        return `它已轉到新的對話，因為之前的對話開始時所用的全域指示和技能有了變化。之前的對話已保留。`;
+      case "en-XA":
+        return `[Îţ ɱöṽéð ţö á ñéŵ çöñṽéŕšáţîöñ, ƀéçáûšé ţĥé ĝļöƀáļ îñšţŕûçţîöñš áñð šķîļļš îţš éáŕļîéŕ öñé šţáŕţéð ŵîţĥ çĥáñĝéð. Ţĥé éáŕļîéŕ öñé îš ķéþţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮It moved to a new conversation, because the global instructions and skills its earlier one started with changed. The earlier one is kept.‬`;
+    }
+    return `It moved to a new conversation, because the global instructions and skills its earlier one started with changed. The earlier one is kept.`;
+  }
   function taskRecordRenewedTools() {
     switch (currentLanguage()) {
       case "ar":
@@ -252139,6 +252172,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     taskRecordLeftBacklogHeldYou,
     taskRecordRenewedBoth,
     taskRecordRenewedInstructions,
+    taskRecordRenewedPersonal,
     taskRecordRenewedTools,
     taskRecordRenewedUpdate,
     taskStartWaitsTag,
@@ -258790,6 +258824,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "taskRecordLeftBacklogHeldYou": [],
     "taskRecordRenewedBoth": [],
     "taskRecordRenewedInstructions": [],
+    "taskRecordRenewedPersonal": [],
     "taskRecordRenewedTools": [],
     "taskRecordRenewedUpdate": [],
     "taskStartWaitsTag": ["task"],

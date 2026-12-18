@@ -7602,6 +7602,7 @@ public enum PhoneMessages {
     public static func `taskRecordLeftBacklogHeldYou`() -> String { PhoneWords.format("taskRecordLeftBacklogHeldYou", []) }
     public static func `taskRecordRenewedBoth`() -> String { PhoneWords.format("taskRecordRenewedBoth", []) }
     public static func `taskRecordRenewedInstructions`() -> String { PhoneWords.format("taskRecordRenewedInstructions", []) }
+    public static func `taskRecordRenewedPersonal`() -> String { PhoneWords.format("taskRecordRenewedPersonal", []) }
     public static func `taskRecordRenewedTools`() -> String { PhoneWords.format("taskRecordRenewedTools", []) }
     public static func `taskRecordRenewedUpdate`() -> String { PhoneWords.format("taskRecordRenewedUpdate", []) }
     public static func `taskStartWaitsTag`(`task`: String) -> String { PhoneWords.format("taskStartWaitsTag", [`task`]) }
@@ -15612,6 +15613,7 @@ extension PhoneWords {
         "taskRecordLeftBacklogHeldYou": [],
         "taskRecordRenewedBoth": [],
         "taskRecordRenewedInstructions": [],
+        "taskRecordRenewedPersonal": [],
         "taskRecordRenewedTools": [],
         "taskRecordRenewedUpdate": [],
         "taskStartWaitsTag": ["task"],
