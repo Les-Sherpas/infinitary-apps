@@ -60,7 +60,12 @@ import kotlinx.serialization.json.JsonElement
  * that names a card opens that card on Home, as the iPhone's `onTask` and `openCard` do. Without a workspace, such as in a
  * part drawn alone, the key and line read as plain words.
  */
-internal class CardOpeners(val task: (String) -> Unit, val card: (String) -> Unit)
+internal class CardOpeners(
+    val task: (String) -> Unit,
+    val card: (String) -> Unit,
+    /** Words a past card's part hands the message box, as From the link's Use in my reply, which a past card has no reply for. */
+    val quote: ((String) -> Unit)? = null,
+)
 
 internal val LocalCardOpeners = compositionLocalOf<CardOpeners?> { null }
 

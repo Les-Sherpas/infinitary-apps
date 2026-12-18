@@ -123,6 +123,10 @@ object PhoneFormats {
 
     private fun monthDayTime(): String = best("MMMdjmm", FormatStyle.MEDIUM, FormatStyle.SHORT)
 
+    /** The month in full and the day, as the Mac's `formatDate(at, { month: "long", day: "numeric" })`: `October 5`. */
+    fun monthLongDay(at: Double, zone: ZoneId = ZoneId.systemDefault()): String =
+        pattern(best("MMMMd", FormatStyle.LONG, null), at, zone)
+
     /** The month, the day and the time of day: `Oct 5, 3:12 PM`. */
     fun monthDayTime(at: Double, zone: ZoneId = ZoneId.systemDefault()): String = pattern(monthDayTime(), at, zone)
 

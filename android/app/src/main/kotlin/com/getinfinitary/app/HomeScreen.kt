@@ -594,6 +594,11 @@ internal fun CardPage(
     // A part of the body, such as the map, opened live in its cover where it stood; the body it hands its place back to.
     var expansion by rememberSaveable(stateSaver = CardPlaceSaver) { mutableStateOf<PhoneCardPlace?>(null) }
     val drawnBody = remember { AtomicReference<CardBody?>() }
+    // A card shared as a link draws what came in from it beside its options; its input is read again as its count changes.
+    val linkCounts by session.cardLinkCounts.collectAsState()
+    val linkRevision = linkCounts[card.id]?.revision
+    var linkInput by remember(card.id) { mutableStateOf<JsonElement?>(null) }
+    LaunchedEffect(card.id, linkRevision) { if (linkRevision != null) session.cardLinkInput(card.id)?.let { linkInput = it.value } }
     val density = LocalDensity.current.density
     // INF-3296's phone piece: Point at, Annotate and the note editor, with the notes the card's draft queues for the reply.
     val queuedNotes = queued[card.id].orEmpty()
@@ -1302,7 +1307,7 @@ internal fun CardPage(
                 // ending or marks build the body again; the drafts' fill carries the answers already given across.
                 // A card past the cap holds its body's last height with no page, so the row keeps its place without a WebView.
                 // A stopped body's notice takes its place, and Retry builds the body again from the drafts' fill.
-                val bodyKey = listOf(card.offerId, card.lifecycleId, card.body, card.actions, card.isPast, card.value["changes"], dark, colorTheme, WebRenderer.generation)
+                val bodyKey = listOf(card.offerId, card.lifecycleId, card.body, card.actions, card.isPast, card.value["changes"], dark, colorTheme, WebRenderer.generation, linkRevision != null)
                 if (!keepsBody) Box(placesBody.fillMaxWidth().height(maxOf(bodyHeight, bodyPlace)).testTag("card-body-held"))
                 else if (stopped) CardStopped(saved = reading["of"].numeric != null, enabled = !busy) { reading = null; retries += 1 }
                 // The key wraps the Box holding the body and the note editor, so a body drawn again replaces the whole Box in the
@@ -1352,7 +1357,7 @@ internal fun CardPage(
                         // Its rebind hands over what it drew at once, so `made` names it first and the card counts it as drawn.
                         val parked = keeper?.take(card.id, bodyKey)
                         val body = parked
-                            ?: CardBody(viewContext, card, dark, colorTheme, fill, events, scope, CardBody.assets(viewContext, session), session).also { body ->
+                            ?: CardBody(viewContext, card, dark, colorTheme, fill, events, scope, CardBody.assets(viewContext, session), session, shared = linkRevision != null).also { body ->
                                 // Every body of a live card writes its answers to the card's draft and takes another screen's picks.
                                 if (!card.isPast) body.detach = drafts.attach(card.id) { body.fill(it) }
                             }
@@ -1365,7 +1370,10 @@ internal fun CardPage(
                     // A card its author ended keeps its offer, so the same body stays and only stops its live reads. A body's
                     // watchdog counts only while its card is at the front.
                     // Turned away, the page draws nothing and takes no touch or focus.
-                    update = { it.declare(card); it.front = front; it.visibility = if (faceUp) View.VISIBLE else View.INVISIBLE },
+                    update = {
+                        it.declare(card); it.front = front; it.visibility = if (faceUp) View.VISIBLE else View.INVISIBLE
+                        linkInput?.let(it::votes)
+                    },
                     onRelease = { body ->
                         if (drewBody === body) drewBody = null
                         drawnBody.compareAndSet(body, null)

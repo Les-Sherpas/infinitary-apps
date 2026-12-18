@@ -119,23 +119,6 @@ abstract class TalkJourney : Journey() {
         requireThat(waitForGone(By.res("reach-line"), OUT_OF_REACH_MS), "The app never came back in reach after its relaunch")
     }
 
-    /**
-     * The emulator in dark or light, as the iPhone's `appearance-dark` and `appearance-light` set the simulator's. A change
-     * makes the activity again, and a key pressed before the new one is resumed goes to the old window, which drops it, so a
-     * change waits for a new resumed activity. The resumed activity is compared, not the focused window: an open sheet is a
-     * window of its own and holds the focus.
-     */
-    protected fun night(dark: Boolean) {
-        val asked = if (dark) "yes" else "no"
-        val before = resumedActivity()
-        val changes = !device.executeShellCommand("cmd uimode night").trim().endsWith(asked)
-        device.executeShellCommand("cmd uimode night $asked")
-        if (before != null && changes) {
-            requireSoon("The activity was never made again after night mode turned $asked") { resumedActivity().let { it != null && it !== before } }
-        }
-        device.waitForIdle()
-    }
-
     /** The iPhone's relaunch pair: a dark and a light launch, each bringing the last turn back. */
     protected fun relaunchPair() {
         for (dark in listOf(true, false)) {

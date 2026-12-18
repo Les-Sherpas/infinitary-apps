@@ -88,6 +88,7 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
+import com.getinfinitary.kit.PhoneCardLinks
 import com.getinfinitary.kit.PhoneError
 import com.getinfinitary.kit.PhoneIntent
 import com.getinfinitary.kit.PhoneLastRound
@@ -715,6 +716,12 @@ class MessageDraft(val text: TextFieldState, val replacing: MutableState<String?
     /** Words a starter or a panel points with go in front of what is typed, as the iPhone's composer puts a draft. */
     fun put(words: String) {
         text.setTextAndPlaceCursorAtEnd(if (text.text.isEmpty()) words else "$words ${text.text}")
+        puts.intValue++
+    }
+
+    /** A quote goes after what is typed, a blank line between them, as the Mac's message box takes Use in my reply. */
+    fun quote(words: String) {
+        text.setTextAndPlaceCursorAtEnd(PhoneCardLinks.putInReply(text.text.toString(), words))
         puts.intValue++
     }
 
