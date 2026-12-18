@@ -119,7 +119,7 @@ export function candidateFrameBytes(
   if (!row) return 0;
   const facts =
     remark && row.facts ? remarkGuidance(row.facts, remark.mark, remark.scope) : row.facts;
-  const lines = laneTurnText([{ ...row, facts, cuts: 0 }]);
+  const lines = laneTurnText(core.sessions.withStandingNow(taskId, [{ ...row, facts, cuts: 0 }]));
   const refs = rowAttachments([row]);
   // Base64 data is written into JSON as it is, so each picture adds its encoded length to an
   // order whose own pictures carry no data.
@@ -147,9 +147,12 @@ export function candidateFrameBytes(
     (bare ? 0 : (core.options.machines?.frameRoom?.(core.facts.machineOf(taskId), channel) ?? 0));
   if (bare || steersNow(core, taskId)) return frame("inf:session:steer", lines, [id], undefined);
   const task = core.tasks.get(taskId);
-  const leading = core.options.inbox
-    .pending(taskId, core.now(), { maxAttempts: INBOX_ATTEMPT_MAX })
-    .filter((other) => other.facts?.kind === "conversation-restart" && other.id !== id);
+  const leading = core.sessions.withStandingNow(
+    taskId,
+    core.options.inbox
+      .pending(taskId, core.now(), { maxAttempts: INBOX_ATTEMPT_MAX })
+      .filter((other) => other.facts?.kind === "conversation-restart" && other.id !== id),
+  );
   const report = core.options.tasks.turns.keptReport(taskId);
   const lane = core.facts.inBacklog(taskId) ? `${BACKLOG_STEER_LINE}\n\n${lines}` : lines;
   const ids = [...leading.map((other) => other.id), id];

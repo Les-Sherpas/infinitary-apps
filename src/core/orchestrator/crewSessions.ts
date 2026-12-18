@@ -60,6 +60,7 @@ import { notePersonalRead } from "./personalRead";
 import { premiumWaitAt } from "./premiumHold";
 import { keptOn, reopenedOn } from "./reopenedOn";
 import { noteOpenedAt, openOnLane } from "./repairConversations";
+import { foldStandingWords, restartStanding, rowsWithStanding } from "./restartStanding";
 import { restBuilder } from "./restingBuilder";
 import { describeStatus } from "./settleService";
 import { ModelWaitError, NotAcceptedError, OpenedNothingError } from "./taskMoves";
@@ -488,6 +489,7 @@ export class CrewSessions {
       taskKey: task.key || task.id,
       ...(saved ? { saved } : {}),
       ...this.savedPlan(task.id),
+      ...this.foldStanding(task.id, told),
     });
   }
 
@@ -518,7 +520,18 @@ export class CrewSessions {
       taskKey: record.key || taskId,
       ...(saved ? { saved } : {}),
       ...this.savedPlan(taskId),
+      ...this.foldStanding(taskId, told),
     });
+  }
+
+  /**
+   * The list a heard fold serves after its line, read now; a fold that only
+   * may have happened serves none, since it rides every turn there.
+   */
+  private foldStanding(taskId: string, told: "folded" | "maybe"): { allowed?: string } {
+    if (told !== "folded") return {};
+    const now = restartStanding(this.core.options.tasks, this.core.options.tasks.get(taskId));
+    return now ? { allowed: foldStandingWords(now) } : {};
   }
 
   /** The task's saved plan for its fold line, when it has one. */
@@ -592,6 +605,23 @@ export class CrewSessions {
   }
 
   /**
+   * `rows` as the turn composed now serves them: each restart's row with the
+   * task's list and policies read at this moment (`restartStanding`), so the
+   * conversation that replaced the earlier one reads them after its brief.
+   * The copies are never written back.
+   */
+  withStandingNow<Row extends Pick<InboxRow, "facts">>(
+    taskId: string,
+    rows: readonly Row[],
+  ): Row[] {
+    if (!rows.some((row) => row.facts?.kind === "conversation-restart")) return [...rows];
+    return rowsWithStanding(
+      rows,
+      restartStanding(this.core.options.tasks, this.core.options.tasks.get(taskId)),
+    );
+  }
+
+  /**
    * A renewed conversation's reason still waiting on the lane, claimed for
    * the turn about to start so it rides that turn and a clean end acks it.
    */
@@ -602,7 +632,7 @@ export class CrewSessions {
       .filter((row) => row.facts?.kind === "conversation-restart" && !claimed.has(row.id));
     if (leading.length === 0) return [];
     this.core.options.inbox.markDelivered(leading.map((row) => row.id));
-    return leading;
+    return this.withStandingNow(taskId, leading);
   }
 
   async cleanupFailedSpawn(task: TaskRuntime): Promise<void> {
