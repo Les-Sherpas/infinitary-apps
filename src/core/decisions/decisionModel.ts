@@ -267,6 +267,32 @@ export function parseOption(answer: string, options: readonly string[]): string 
 }
 
 /**
+ * A reasoned reply's answer: its last line with words, read only when it is
+ * one option alone, after an optional label such as "Answer:" and with
+ * Markdown emphasis dropped. A stray line with no words after the answer,
+ * such as a closing tag, is passed over; the reasoning above the answer line
+ * is never read. A last line still reasoning, as in a reply cut short, reads
+ * as nothing even when it names one option: "so it is not none" is no answer.
+ */
+export function reasonedOption(text: string, options: readonly string[]): string | undefined {
+  const lines = text
+    .split("\n")
+    .map((line) => line.trim().replace(/^[*_`]+|[*_`.]+$/g, ""))
+    .filter((line) => /[A-Za-z]/.test(line.replace(/<[^>]*>/g, "")));
+  const last = lines.at(-1);
+  if (!last) return undefined;
+  // A label's colon is followed by a space; an option's own colons, as in
+  // merge:d:<id>, never are.
+  const alone = last
+    .replace(/^[A-Za-z][A-Za-z ]{0,30}:[*_`]*\s+/, "")
+    .replace(/^[*_`]+/, "")
+    .trim();
+  if (options.some((option) => option.includes(":")))
+    return options.find((option) => option === alone);
+  return options.find((option) => option.toLowerCase() === alone.toLowerCase());
+}
+
+/**
  * What the adapter serves as its system prompt: the consumer's pinned text
  * when it has one, else the question rendered - the instructions, the
  * options with what each means, and the closed list to answer from.
@@ -280,7 +306,13 @@ export function renderAdapterInstruction(question: DecisionQuestion): string {
       `${option} - ${question.criteria[option] ?? "you cannot tell from what you were given"}`,
     );
   }
-  lines.push("", `Answer with exactly one of: ${options.join(", ")}.`);
+  lines.push(
+    "",
+    question.reasoned
+      ? // i18n-exempt: served to the decision model
+        `First write at most three short sentences of reasoning. Then write exactly one of these alone on the last line, with nothing else on it: ${options.join(", ")}.`
+      : `Answer with exactly one of: ${options.join(", ")}.`,
+  );
   return lines.join("\n");
 }
 
@@ -478,11 +510,14 @@ export class AdaptedDecisionModel implements DecisionModel {
       text: renderAdapterState(state),
       signal,
       ...(named ? { named } : {}),
+      ...(question.reasoned ? { reasoned: true } : {}),
     });
     const usage = burnedBy(turn);
     if ("failed" in turn)
       return { answer: failedAnswer(question, turn.failed, version, turn.source), usage };
-    const value = parseOption(turn.text, adapterOptions(question));
+    const value = question.reasoned
+      ? reasonedOption(turn.text, adapterOptions(question))
+      : parseOption(turn.text, adapterOptions(question));
     if (!value) {
       return { answer: failedAnswer(question, "unparsed", version, turn.source), usage };
     }

@@ -20,7 +20,7 @@ import { ACTION_REVIEW_QUESTION } from "./actionReview";
 import { CARD_READINGS } from "./cardReader";
 import { CORRECTION_QUESTION } from "./correctionQuestion";
 import { EVENT_SCREEN_QUESTION } from "./eventScreen";
-import { mergeQuestion } from "./mergeQuestion";
+import { mergeQuestion, readingQuestion } from "./mergeQuestion";
 import { tagQuestions } from "./tagQuestion";
 
 /**
@@ -96,6 +96,9 @@ const ASKED: Record<DecisionUseId, Record<string, DecisionQuestion>[]> = {
           text: "Merge changes limited to the README and its release note.",
         },
       ]),
+    },
+    {
+      reading: readingQuestion({ id: "d-radar-low" }),
     },
   ],
   tags: [
