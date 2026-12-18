@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "split-computer-moves",
+      "reason": "Internal: taskMoves.ts moves its moves to another computer into computerMoves.ts unchanged, and TaskMoves keeps each public method; nothing a person sees changes."
+    }
+  ]
+}

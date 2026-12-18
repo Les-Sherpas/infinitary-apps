@@ -193,7 +193,7 @@ export async function handOverWork(
             at: (input.now ?? Date.now)(),
             phase: "retiring",
             // Its conversation reopens here from its carried file
-            // (`TaskMoves.reopenMovedTask`), which holds the lane meanwhile.
+            // (`ComputerMoves.reopenMovedTask`), which holds the lane meanwhile.
             preparing: true,
             joined: true,
           }

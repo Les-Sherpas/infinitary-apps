@@ -836,6 +836,76 @@ describe("local direct unit reach", () => {
     expect(directUnitReach(["src/shared/voice.ts"], readers, root)).toEqual([]);
   });
 
+  // docs/testing.md, "What a task branch requests": the moves to another computer, split out of
+  // TaskMoves, keep the tests an edit to their code selected while it lived in taskMoves.ts.
+  it("keeps the task-move readers selected for the computer moves split out of TaskMoves", () => {
+    const read = [
+      "src/core/claude/claudeFirstmateSession.test.ts",
+      "src/core/claude/claudeSession.integration.test.ts",
+      "src/core/claude/claudeTimedWait.live.test.ts",
+      "src/core/core.capture.test.ts",
+      "src/core/orchestrator/cardActions.merge.test.ts",
+      "src/core/orchestrator/crewAppCommands.test.ts",
+      "src/core/orchestrator/crewCounts.reads.test.ts",
+      "src/core/orchestrator/crewPrograms.test.ts",
+      "src/core/orchestrator/crewSessions.appCommands.test.ts",
+      "src/core/orchestrator/crewSessions.comingSoon.test.ts",
+      "src/core/orchestrator/crewStarted.automation.test.ts",
+      "src/core/orchestrator/crewTurns.contextSpent.test.ts",
+      "src/core/orchestrator/crewTurns.crashHeld.test.ts",
+      "src/core/orchestrator/crewTurns.localYesHold.bounded.test.ts",
+      "src/core/orchestrator/crewTurns.whoseTurn.test.ts",
+      "src/core/orchestrator/crewWatch.git.test.ts",
+      "src/core/orchestrator/crewWatch.quiet.test.ts",
+      "src/core/orchestrator/crewmateCards.reworkHold.test.ts",
+      "src/core/orchestrator/externalMerge.test.ts",
+      "src/core/orchestrator/firstmateAgent.lane.test.ts",
+      "src/core/orchestrator/firstmateSpentAttempt.test.ts",
+      "src/core/orchestrator/handedResult.test.ts",
+      "src/core/orchestrator/holdRules.test.ts",
+      "src/core/orchestrator/idleLadder.served.test.ts",
+      "src/core/orchestrator/idleLadder.test.ts",
+      "src/core/orchestrator/idleLadder.waits.test.ts",
+      "src/core/orchestrator/intake.taskGraph.test.ts",
+      "src/core/orchestrator/modelSwitch.test.ts",
+      "src/core/orchestrator/repairConversations.test.ts",
+      "src/core/orchestrator/reportIntake.answers.test.ts",
+      "src/core/orchestrator/restingBuilder.lane.test.ts",
+      "src/core/orchestrator/restingBuilder.test.ts",
+      "src/core/orchestrator/reviewHandoff.test.ts",
+      "src/core/orchestrator/reviews.crewStop.test.ts",
+      "src/core/orchestrator/settleOwners.autonomy.test.ts",
+      "src/core/orchestrator/spentStarts.rule.test.ts",
+      "src/core/orchestrator/taskMoves.computer.test.ts",
+      "src/core/orchestrator/taskMoves.computerCarryOn.test.ts",
+      "src/core/orchestrator/taskMoves.computerMoveEnded.test.ts",
+      "src/core/orchestrator/taskMoves.computerRecovery.test.ts",
+      "src/core/orchestrator/taskMoves.computerUnavailable.test.ts",
+      "src/core/orchestrator/taskMoves.test.ts",
+      "src/core/orchestrator/taskPlacement.test.ts",
+      "src/core/orchestrator/updateSaveLimit.test.ts",
+      "src/core/orchestrator/useOnHold.approval.test.ts",
+      "src/core/orchestrator/workPosture.test.ts",
+      "src/core/pi/crewTools.test.ts",
+      "src/core/placed/computerNotices.integration.test.ts",
+      "src/core/placed/crewMemoryNotices.integration.test.ts",
+      "src/core/placed/olderComputerWaits.test.ts",
+      "src/core/placed/placedAccounts.test.ts",
+      "src/core/placed/placedClaudeCost.integration.test.ts",
+      "src/core/placed/placedCutOff.test.ts",
+      "src/core/placed/placedReach.test.ts",
+      "src/core/placed/placedUpdateSave.test.ts",
+      "tests/replay-claude-session.test.ts",
+      "tests/replay-synthetic-recordings.test.ts",
+      "tests/scale-check.test.ts",
+    ];
+    const owner = "src/core/orchestrator/computerMoves.ts";
+    expect(directUnitReach([owner], read, root)).toEqual(read);
+    const { run, elsewhere } = selectLinuxReach([owner], root);
+    expect([...run, ...elsewhere.map(({ file }) => file)]).toEqual(expect.arrayContaining(read));
+    expect(directUnitReach(["src/shared/voice.ts"], read, root)).toEqual([]);
+  });
+
   // docs/testing.md, "What a task branch requests": an owner split out of services.ts selects every
   // test a change to services.ts selects, though only services.ts imports it.
   it("keeps the core-boot tests selected for the owners split out of services.ts", () => {

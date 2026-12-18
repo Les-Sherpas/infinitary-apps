@@ -58,6 +58,7 @@ export const LEDGER: Ledger = {
     "src/core/orchestrator/checkedOutHead.ts": [stands("one record", BRANCH_HOME, 2)],
     "src/core/orchestrator/crewBrief.ts": [stands("owns", "the brief names the folders and files of the computer that runs the task", 8)],
     "src/core/orchestrator/computerMoveEligibility.ts": [stands("link", MOVES, 7)],
+    "src/core/orchestrator/computerMoves.ts": [stands("link", MOVES, 13)],
     "src/core/orchestrator/crewFacts.ts": [
       stands("link", "a task on another computer is read from the copy the home keeps of its conversation, which that computer reports over the connection", 2),
       stands("older", "a computer on an older contract does not report its conversation's folds", 1),
@@ -154,7 +155,7 @@ export const LEDGER: Ledger = {
     "src/core/orchestrator/taskClose.ts": [
       stands("link", "a closed task's copy on another computer is retired by the same rule once that computer is in reach, so the home never reads a path there", 1),
     ],
-    "src/core/orchestrator/taskMoves.ts": [stands("link", MOVES, 17)],
+    "src/core/orchestrator/taskMoves.ts": [stands("link", MOVES, 4)],
     "src/core/orchestrator/taskPlacement.ts": [
       stands("owns", "a task routes among the sign-ins of the computer it runs on, which live there; this Mac's own need no pool", 2),
       stands("owns", "only this Mac's own runtime serves a start that routing placed on no model; a computer that runs work serves only its own sign-ins", 1),
@@ -490,6 +491,7 @@ export const LEDGER: Ledger = {
         "src/core/orchestrator/changePublication.ts": [stands("one record", FOLDER_RECORD, 4)],
         "src/core/orchestrator/changeRebuild.ts": [stands("one record", FOLDER_RECORD, 1)],
         "src/core/orchestrator/checkedOutHead.ts": [stands("one record", FOLDER_RECORD, 4)],
+        "src/core/orchestrator/computerMoves.ts": [merges("copy-shape", 5)],
         "src/core/orchestrator/crewBrief.ts": [stands("one record", FOLDER_RECORD, 1)],
         "src/core/orchestrator/crewSessions.ts": [stands("one record", FOLDER_RECORD, 1)],
         "src/core/orchestrator/crewSupervisor.ts": [stands("one record", FOLDER_RECORD, 2)],
@@ -510,7 +512,6 @@ export const LEDGER: Ledger = {
         "src/core/orchestrator/starts.ts": [stands("one record", FOLDER_RECORD, 1)],
         "src/core/orchestrator/taskClose.ts": [merges("copy-shape", 1)],
         "src/core/orchestrator/taskDrop.ts": [merges("copy-shape", 1)],
-        "src/core/orchestrator/taskMoves.ts": [merges("copy-shape", 5)],
         "src/core/orchestrator/workflowEvidence.ts": [stands("one record", FOLDER_RECORD, 3)],
         "src/core/secrets/wiring.ts": [stands("one record", FOLDER_RECORD, 4)],
         "src/core/storage/taskRecordRows.ts": [stands("one record", FOLDER_RECORD, 1)],
