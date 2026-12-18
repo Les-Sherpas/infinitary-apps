@@ -1098,7 +1098,10 @@ export class CrewSessions {
     this.acceptOpened(session);
     this.core.moves.openedThere(record.id);
     // A sibling account the resume moved to is written, and said, only
-    // once the conversation on it was accepted.
+    // once the conversation on it was accepted. A move to another computer
+    // binds an account there by its own choice, never because the one it
+    // ran on failed, so that account is written and not said (INF-14952,
+    // part C: a move is the app's own step).
     if (attachment.changed) {
       this.core.options.tasks.atomic(
         () => {
@@ -1107,14 +1110,16 @@ export class CrewSessions {
         },
         () => attachment.selected?.(),
       );
-      const moved = attachment.accountId
-        ? `moved to ${this.core.options.accounts?.labelOf(attachment.accountId, local ? null : machine) ?? "another account"}`
-        : "continuing without a bound account";
-      this.core.options.broadcastEvent({
-        type: "firstmate_note",
-        text: `Task "${record.title}" ${moved} - its previous account is no longer available.`,
-        taskId: record.id,
-      });
+      if (!moving) {
+        const moved = attachment.accountId
+          ? `moved to ${this.core.options.accounts?.labelOf(attachment.accountId, local ? null : machine) ?? "another account"}`
+          : "continuing without a bound account";
+        this.core.options.broadcastEvent({
+          type: "firstmate_note",
+          text: `Task "${record.title}" ${moved} - its previous account is no longer available.`,
+          taskId: record.id,
+        });
+      }
     }
     task.unsubscribe = await this.core.toolHooks.follow(task, session);
     this.endIfLetGo(task);
