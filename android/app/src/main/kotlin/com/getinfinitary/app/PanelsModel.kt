@@ -46,12 +46,14 @@ import kotlinx.serialization.json.JsonPrimitive
 sealed class PanelStatusPress {
     data object Retry : PanelStatusPress()
     data object Update : PanelStatusPress()
+    data object Allow : PanelStatusPress()
     data object AskFirstmate : PanelStatusPress()
     data class AskAgain(val integration: String, val action: String) : PanelStatusPress()
 
     fun key(panel: String): String = when (this) {
         Retry -> "$panel/retry"
         Update -> "$panel/update"
+        Allow -> "$panel/allow"
         AskFirstmate -> "$panel/ask-firstmate"
         is AskAgain -> "$panel/ask-again/$integration/$action"
     }
@@ -397,6 +399,8 @@ class PanelsModel(private val session: PhoneSession, context: Context) {
                 when (press) {
                     PanelStatusPress.Retry -> ask(PhonePanelRequest.`pluginsRetry`, listOf(id))
                     PanelStatusPress.Update -> ask(PhonePanelRequest.`pluginsUpdate`, listOf(id))
+                    // A project panel's newer version asks for more: the computer puts up its add card.
+                    PanelStatusPress.Allow -> ask(PhonePanelRequest.`pluginsAllow`, listOf(id))
                     PanelStatusPress.AskFirstmate -> ask(PhonePanelRequest.`pluginsAskFirstmate`, listOf(id))
                     is PanelStatusPress.AskAgain ->
                         ask(PhonePanelRequest.`pluginsAskAgain`, listOf(id, JsonPrimitive(press.integration), JsonPrimitive(press.action)))

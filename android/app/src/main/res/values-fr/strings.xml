@@ -3599,6 +3599,8 @@
     <string name="nowPanelTagsChooseProject">Choisissez un projet pour voir ses étiquettes</string>
     <string name="nowPanelTagsNoProject">Aucun projet n’a encore d’étiquettes</string>
     <string name="nowPanelTagsNoneYet">%1$s n’a pas encore d’étiquettes</string>
+    <string name="panelAllow">Autoriser</string>
+    <string name="panelAsksMore">Une version plus récente de %1$s demande à lire ou à faire davantage. Ce panneau affiche la version que vous avez ajoutée jusqu’à ce que vous autorisiez la nouvelle.</string>
     <string name="panelBackgroundExited">Le travail en arrière-plan de ce panneau s’est arrêté.</string>
     <string name="panelBackgroundPaused">Le travail en arrière-plan de ce panneau est en pause : il a été conçu pour une version antérieure de l’app.</string>
     <string name="panelBackgroundStopped">Le travail en arrière-plan de ce panneau ne répond plus.</string>
@@ -3713,6 +3715,7 @@
     <string name="panelMarkDeclined">Vous avez choisi Pas maintenant sur %1$s</string>
     <string name="panelMarkDetails">À propos de %1$s</string>
     <string name="panelMarkFailing">Les lectures en arrière-plan échouent depuis %1$s</string>
+    <string name="panelMarkMore">La nouvelle version demande plus</string>
     <string name="panelMarkPaused">Travail en arrière-plan en pause</string>
     <string name="panelMarkStopped">Travail en arrière-plan arrêté</string>
     <string name="panelMountFailed">Ce panneau n’a pas pu être ouvert.</string>
@@ -4831,6 +4834,7 @@
     <string name="projectFilesFaultUnknownKey">%2$s contient la clé %1$s, qu\'un fichier de projet n\'accepte pas.</string>
     <string name="projectFilesFaultUnpaired">%2$s n\'a pas de %1$s à côté.</string>
     <string name="projectFilesFaultsTitle">Problèmes dans les fichiers du projet au commit %1$s</string>
+    <string name="projectFilesHeldPanel">Le panneau %1$s garde sa dernière version ajoutée.</string>
     <string name="projectFilesHeldRule">La règle %1$s garde sa dernière version appliquée.</string>
     <string name="projectFilesHeldRunbook">La procédure %1$s garde sa dernière version appliquée.</string>
     <string name="projectFilesHeldSettings">Les réglages gardent leur dernière version appliquée.</string>
@@ -4841,6 +4845,10 @@
     <string name="projectFilesMergeChecksOn">La fusion exige les vérifications des demandes de tirage pour ce dépôt.</string>
     <string name="projectFilesMergeChecksRemoved">La fusion rend à « Exiger les vérifications des demandes de tirage » la valeur enregistrée dans l’app.</string>
     <string name="projectFilesMergeOther">La fusion modifie %1$s, que l\'app ne lit pas.</string>
+    <string name="projectFilesMergePanelAdd">La fusion ajoute le panneau %1$s à %2$s, désactivé.</string>
+    <string name="projectFilesMergePanelAddHere">La fusion ajoute le panneau %1$s à ce projet, désactivé.</string>
+    <string name="projectFilesMergePanelChange">La fusion modifie le panneau %1$s ; une version qui demande à lire ou à faire davantage attend votre autorisation.</string>
+    <string name="projectFilesMergePanelRemove">La fusion retire le panneau %1$s.</string>
     <string name="projectFilesMergePrompt">La fusion modifie la consigne de la règle %1$s.</string>
     <string name="projectFilesMergeRemove">La fusion retire la règle %1$s.</string>
     <string name="projectFilesMergeRigor">La fusion règle le soin de ce dépôt sur %1$s.</string>
@@ -7066,6 +7074,7 @@
     <string name="settingsModelsSummaryDecisionsUnanswered">décisions sans réponse</string>
     <string name="settingsModelsSummaryNew">nouveaux : %1$s</string>
     <string name="settingsModelsSummaryNotInUse">inutilisés : %1$s</string>
+    <string name="settingsOffPanelFromProject">De %1$s</string>
     <string name="settingsOutsideDataDelete">Supprimer le %1$s</string>
     <string name="settingsOutsideDataDeleteButton">Supprimer</string>
     <string name="settingsOutsideDataDescription">Remplace par une note le %3$s que votre second et votre équipage ont lu, dans chaque conversation enregistrée, sur %1$s et sur les ordinateurs qui exécutent votre travail. Il disparaît aussi de lui-même %2$s jours après avoir été lu.</string>
@@ -7091,6 +7100,9 @@
     <string name="settingsPanelsNothing">Rien à afficher pour l’instant</string>
     <string name="settingsPanelsOffIn">Masqué dans %1$s</string>
     <string name="settingsPanelsOffInFilter">Masqué par le filtre de projet</string>
+    <string name="settingsPanelsProjectMore">Son dossier a changé au commit %1$s et demande maintenant à lire ou à faire davantage. La version que vous avez ajoutée s’affiche jusqu’à ce que vous autorisiez celle-ci.</string>
+    <string name="settingsPanelsProjectPolicy">Non affichés : votre organisation a désactivé ce qu’apportent les propres fichiers de vos projets.</string>
+    <string name="settingsPanelsProjectWaiting">Son dossier a changé au commit %1$s, dans une modification que vous n’avez pas fusionnée. La version que vous avez ajoutée s’affiche jusqu’à ce que vous appliquiez cette modification.</string>
     <string name="settingsPanelsProjects">Projets</string>
     <string name="settingsPanelsProjectsLegend">Afficher %1$s dans</string>
     <string name="settingsPanelsProjectsOf">Projets où %1$s s’affiche</string>
@@ -7637,7 +7649,7 @@
     <string name="settingsRunbooksProjectFileChanged">%1$s modifié</string>
     <string name="settingsRunbooksProjectFileRemoved">%1$s retiré</string>
     <string name="settingsRunbooksProjectFrom">Depuis %2$s au commit %1$s</string>
-    <string name="settingsRunbooksProjectPanels">Elle indique les panneaux %1$s, qu’une procédure de projet n’affiche pas encore.</string>
+    <string name="settingsRunbooksProjectPanels">Elle affiche les panneaux %1$s dans ce projet tant qu’elle est activée.</string>
     <string name="settingsRunbooksProjectPolicy">Non utilisée : votre organisation a désactivé les procédures issues des propres fichiers de vos projets.</string>
     <string name="settingsRunbooksProjectRemoved">Son dossier a été retiré au commit %1$s, dans une modification que vous n’avez pas fusionnée. Appliquer la désactive.</string>
     <string name="settingsRunbooksProjectReplaces">Tant qu’elle est activée, %1$s est désactivée pour les tâches de ce projet.</string>

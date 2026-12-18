@@ -734,6 +734,7 @@ describe("ipc contract", () => {
       // INF-7521's approved plan: a paired window reads back a picture the captain sent.
       "inf:pictures:sent",
       // INF-6295: a phone draws the app's own panels the computer shows.
+      "inf:plugins:allow",
       "inf:plugins:app-panel-files",
       "inf:plugins:app-panels",
       // INF-3660's plan, "Your panels, in every window": a panel asks the first mate from any window.
@@ -818,6 +819,9 @@ describe("ipc contract", () => {
       "inf:settings:own-themes:get",
       "inf:settings:personal-resources:get",
       "inf:settings:personal-resources:set",
+      "inf:settings:project-panels:apply",
+      "inf:settings:project-panels:get",
+      "inf:settings:project-panels:set",
       "inf:settings:routing:get",
       "inf:settings:routing:set",
       "inf:settings:runbooks:apply",

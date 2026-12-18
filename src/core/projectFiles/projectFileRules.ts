@@ -14,6 +14,7 @@ import type { TypedWake } from "../orchestrator/wakes";
 import type { ScheduleRecord } from "../storage/scheduleStore";
 import type { CaptainMerge } from "./captainMerges";
 import { projectFaultWords } from "./faultWords";
+import type { ProjectPanels } from "./projectPanels";
 import type { ProjectRunbooks } from "./projectRunbooks";
 import { commitsLanded, commitsTouching, readProjectFolder } from "./readFolder";
 
@@ -68,6 +69,15 @@ export type ProjectFileRulesOptions = {
    */
   runbooks?: Pick<
     ProjectRunbooks,
+    "read" | "follow" | "waits" | "repositoryGone" | "repositories" | "apply"
+  >;
+  /**
+   * The panels a repository's `.infinitary/panels/` folder brings
+   * (docs/project-files.md, "Panels"), read beside its runbooks by the same
+   * rule. Absent, panel folders are left alone.
+   */
+  panels?: Pick<
+    ProjectPanels,
     "read" | "follow" | "waits" | "repositoryGone" | "repositories" | "apply"
   >;
   now: () => number;
@@ -144,6 +154,8 @@ export class ProjectFileRules {
     for (const repoId of this.readings.keys()) if (!here.has(repoId)) this.readings.delete(repoId);
     for (const repoId of this.options.runbooks?.repositories() ?? [])
       if (!here.has(repoId)) this.options.runbooks?.repositoryGone(repoId);
+    for (const repoId of this.options.panels?.repositories() ?? [])
+      if (!here.has(repoId)) void this.options.panels?.repositoryGone(repoId);
     for (const repoId of here) void this.read(repoId, { fetch: false });
   }
 
@@ -257,7 +269,8 @@ export class ProjectFileRules {
       head === reading.head &&
       reading.pending.size === 0 &&
       !reading.settingsPending &&
-      !this.options.runbooks?.waits(repoId)
+      !this.options.runbooks?.waits(repoId) &&
+      !this.options.panels?.waits(repoId)
     ) {
       this.followProject(repoId, repo.name);
       return;
@@ -335,6 +348,12 @@ export class ProjectFileRules {
     if (this.options.runbooks)
       faults.push(
         ...(await this.options.runbooks.read(repo, head, (from, paths) =>
+          this.approvedChange(repo.path, from, head, paths, approved),
+        )),
+      );
+    if (this.options.panels)
+      faults.push(
+        ...(await this.options.panels.read(repo, head, (from, paths) =>
           this.approvedChange(repo.path, from, head, paths, approved),
         )),
       );
@@ -418,6 +437,7 @@ export class ProjectFileRules {
     const projectId = this.options.projectOf(repoId)?.id;
     if (this.options.scheduler.followRepository(repoId, projectId) > 0) this.options.changed?.();
     this.options.runbooks?.follow(repoId, name);
+    this.options.panels?.follow(repoId, name);
   }
 
   /**
@@ -429,6 +449,18 @@ export class ProjectFileRules {
     if (!runbooks) throw new Error("This runbook is not available.");
     await this.read(repoId, { fetch: false });
     await runbooks.apply(id, commit);
+    this.options.changed?.();
+  }
+
+  /**
+   * The captain's Apply of a project panel's waiting change, at the commit
+   * Settings showed; a change asking for more puts its add card up instead.
+   */
+  async applyPanel(repoId: string, id: string, commit: string): Promise<void> {
+    const panels = this.options.panels;
+    if (!panels) throw new Error("This panel is not available.");
+    await this.read(repoId, { fetch: false });
+    await panels.apply(id, commit);
     this.options.changed?.();
   }
 

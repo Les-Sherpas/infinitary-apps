@@ -1,4 +1,6 @@
 {
+  "panelAllow": "Zezwól",
+  "panelAsksMore": "Nowsza wersja z {project} prosi o więcej odczytów lub działań. Ten panel pokazuje dodaną przez ciebie wersję, dopóki nie zezwolisz na nową.",
   "panelBackgroundExited": "Proces w tle tego panelu zatrzymał się.",
   "panelBackgroundPaused": "Proces w tle tego panelu jest na pauzie: panel powstał dla wcześniejszej wersji aplikacji.",
   "panelBackgroundStopped": "Proces w tle tego panelu przestał odpowiadać.",
@@ -117,6 +119,7 @@
   "panelMarkDeclined": "Wybrano „Nie teraz”: {place}",
   "panelMarkDetails": "O panelu {title}",
   "panelMarkFailing": "Odczyty w tle nie udają się od {time}",
+  "panelMarkMore": "Nowsza wersja prosi o więcej",
   "panelMarkPaused": "Praca w tle na pauzie",
   "panelMarkStopped": "Praca w tle zatrzymana",
   "panelMountFailed": "Nie udało się otworzyć tego panelu.",

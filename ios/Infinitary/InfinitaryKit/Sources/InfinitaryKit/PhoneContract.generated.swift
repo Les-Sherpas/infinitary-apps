@@ -557,6 +557,7 @@ public enum PhonePanelRequest: String, Sendable, CaseIterable {
     case `knowledgeGraph` = "inf:knowledge:graph"
     case `knowledgeRefs` = "inf:knowledge:refs"
     case `knowledgeUses` = "inf:knowledge:uses"
+    case `pluginsAllow` = "inf:plugins:allow"
     case `pluginsAppPanelFiles` = "inf:plugins:app-panel-files"
     case `pluginsAppPanels` = "inf:plugins:app-panels"
     case `pluginsAskAgain` = "inf:plugins:ask-again"
@@ -592,7 +593,7 @@ public enum PhonePanelRequest: String, Sendable, CaseIterable {
     case `usageTasks` = "inf:usage:tasks"
     case `usageWrapped` = "inf:usage:wrapped"
     public var changes: Bool {
-        switch self { case .pluginsAskAgain, .pluginsAskFirstmate, .pluginsDb, .pluginsFetch, .pluginsIntegrations, .pluginsInvoke, .pluginsRetry, .pluginsSettingsChange, .pluginsUpdate, .taskPin, .taskRun: true; default: false }
+        switch self { case .pluginsAllow, .pluginsAskAgain, .pluginsAskFirstmate, .pluginsDb, .pluginsFetch, .pluginsIntegrations, .pluginsInvoke, .pluginsRetry, .pluginsSettingsChange, .pluginsUpdate, .taskPin, .taskRun: true; default: false }
     }
     /// The pushes a panel's page hears: what its reads re-read on, and its store's and the panel list's own.
     public static let pushes: Set<String> = ["inf:cards", "inf:computers:resources", "inf:event", "inf:forges", "inf:plugins:app-panels", "inf:plugins:db", "inf:plugins:personal", "inf:quota", "inf:shell:preferences", "inf:tasks", "inf:tasks:delta"]

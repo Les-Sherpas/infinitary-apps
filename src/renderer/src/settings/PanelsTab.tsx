@@ -41,6 +41,7 @@ import {
   rowStep,
   stateWords,
 } from "./panelsWords";
+import { ProjectPanelGroup } from "./ProjectPanelRows";
 import { ROW_GAP, SECTION_GAP, SectionLabel } from "./settingRows";
 
 /**
@@ -564,6 +565,7 @@ export function PanelsTab() {
         <KeyCap>{chordLabel({ key: "Backspace" }, keys)}</KeyCap>
         <span>{PANELS_WORDS.keys.remove}</span>
       </p>
+      <ProjectPanelGroup />
       <div style={{ marginTop: SECTION_GAP }}>
         <Button
           variant={resetArmed ? "danger" : "ghost"}

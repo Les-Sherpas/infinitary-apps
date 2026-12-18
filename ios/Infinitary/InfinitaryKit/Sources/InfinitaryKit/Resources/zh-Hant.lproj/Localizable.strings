@@ -2996,6 +2996,8 @@
 "nowPanelTagsChooseProject" = "選擇一個專案以查看它的標籤";
 "nowPanelTagsNoProject" = "還沒有專案有標籤";
 "nowPanelTagsNoneYet" = "%1$@ 還沒有標籤";
+"panelAllow" = "允許";
+"panelAsksMore" = "來自 %1$@ 的新版本要求讀取或執行更多內容。在你允許新版本之前，這個面板會繼續顯示你加入的版本。";
 "panelBackgroundExited" = "這個面板的背景工作已停止。";
 "panelBackgroundPaused" = "這個面板的背景工作已暫停：它是為較舊版本的 Infinitary 製作的。";
 "panelBackgroundStopped" = "這個面板的背景工作停止回應了。";
@@ -3100,6 +3102,7 @@
 "panelMarkDeclined" = "你在 %1$@ 上選了「暫時不要」";
 "panelMarkDetails" = "關於%1$@";
 "panelMarkFailing" = "背景讀取自 %1$@ 起一直失敗";
+"panelMarkMore" = "新版本要求更多權限";
 "panelMarkPaused" = "背景工作已暫停";
 "panelMarkStopped" = "背景工作已停止";
 "panelMountFailed" = "無法開啟這個面板。";
@@ -4068,6 +4071,7 @@
 "projectFilesFaultUnknownKey" = "%2$@ 含有鍵 %1$@，專案檔案不接受它。";
 "projectFilesFaultUnpaired" = "%2$@ 旁邊沒有 %1$@。";
 "projectFilesFaultsTitle" = "專案檔案在提交 %1$@ 中有問題";
+"projectFilesHeldPanel" = "面板「%1$@」保留上次加入的版本。";
 "projectFilesHeldRule" = "規則「%1$@」保留上次套用的版本。";
 "projectFilesHeldRunbook" = "作業手冊「%1$@」保留上次套用的版本。";
 "projectFilesHeldSettings" = "設定保留上次套用的版本。";
@@ -4078,6 +4082,10 @@
 "projectFilesMergeChecksOn" = "合併後，此存放庫要求 pull request 檢查。";
 "projectFilesMergeChecksRemoved" = "合併後，「要求 pull request 檢查」恢復為應用程式中儲存的值。";
 "projectFilesMergeOther" = "合併會變更 %1$@，App 不會讀取這個檔案。";
+"projectFilesMergePanelAdd" = "合併會把面板「%1$@」加入 %2$@，並維持關閉。";
+"projectFilesMergePanelAddHere" = "合併會把面板「%1$@」加入這個專案，並維持關閉。";
+"projectFilesMergePanelChange" = "合併會變更面板「%1$@」；要求讀取或執行更多內容的版本會等待你允許。";
+"projectFilesMergePanelRemove" = "合併會移除面板「%1$@」。";
 "projectFilesMergePrompt" = "合併會變更規則「%1$@」的提示詞。";
 "projectFilesMergeRemove" = "合併會移除規則「%1$@」。";
 "projectFilesMergeRigor" = "合併後，此存放庫的謹慎度設為%1$@。";
@@ -5923,6 +5931,7 @@
 "settingsModelsSummaryDecisionsUnanswered" = "決定：無人回覆";
 "settingsModelsSummaryNew" = "%1$@ 個新模型";
 "settingsModelsSummaryNotInUse" = "%1$@ 個未使用";
+"settingsOffPanelFromProject" = "來自 %1$@";
 "settingsOutsideDataDelete" = "刪除 %1$@";
 "settingsOutsideDataDeleteButton" = "刪除";
 "settingsOutsideDataDescription" = "在 %1$@ 以及執行你工作的電腦上的每一段已儲存的對話中，把你的大副和船員讀過的 %3$@替換成一則說明。它在被讀取 %2$@ 天後也會自行刪除。";
@@ -5948,6 +5957,9 @@
 "settingsPanelsNothing" = "目前沒有可顯示的內容";
 "settingsPanelsOffIn" = "在 %1$@ 中關閉";
 "settingsPanelsOffInFilter" = "因專案篩選關閉";
+"settingsPanelsProjectMore" = "它的資料夾在提交 %1$@ 中被變更，現在要求讀取或執行更多內容。在你允許這個版本之前，仍會顯示你加入的版本。";
+"settingsPanelsProjectPolicy" = "不顯示：你的組織關閉了來自你專案本身檔案的內容。";
+"settingsPanelsProjectWaiting" = "它的資料夾在提交 %1$@ 中被變更，這項變更不是你合併的。在你套用這項變更之前，仍會顯示你加入的版本。";
 "settingsPanelsProjects" = "專案";
 "settingsPanelsProjectsLegend" = "在以下專案顯示「%1$@」";
 "settingsPanelsProjectsOf" = "顯示「%1$@」的專案";
@@ -6404,7 +6416,7 @@
 "settingsRunbooksProjectFileChanged" = "已變更 %1$@";
 "settingsRunbooksProjectFileRemoved" = "已移除 %1$@";
 "settingsRunbooksProjectFrom" = "來自 %2$@，提交 %1$@";
-"settingsRunbooksProjectPanels" = "它列出了面板 %1$@，但專案的作業手冊目前還不會顯示面板。";
+"settingsRunbooksProjectPanels" = "開啟時，它會在這個專案中顯示面板 %1$@。";
 "settingsRunbooksProjectPolicy" = "未使用：你的組織關閉了來自你專案本身檔案的作業手冊。";
 "settingsRunbooksProjectRemoved" = "它的資料夾在提交 %1$@ 中被移除，這項變更不是你合併的。套用會關閉它。";
 "settingsRunbooksProjectReplaces" = "它開啟期間，%1$@ 在這個專案的任務中維持關閉。";

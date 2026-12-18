@@ -2996,6 +2996,8 @@
 "nowPanelTagsChooseProject" = "Chọn một dự án để xem nhãn";
 "nowPanelTagsNoProject" = "Chưa có dự án nào có nhãn";
 "nowPanelTagsNoneYet" = "%1$@ chưa có nhãn nào";
+"panelAllow" = "Cho phép";
+"panelAsksMore" = "Một phiên bản mới hơn từ %1$@ xin đọc hoặc làm nhiều hơn. Bảng này vẫn hiển thị phiên bản bạn đã thêm cho đến khi bạn cho phép phiên bản mới.";
 "panelBackgroundExited" = "Công việc chạy nền của bảng này đã dừng.";
 "panelBackgroundPaused" = "Công việc chạy nền của bảng này đang tạm dừng: bảng được tạo cho phiên bản cũ hơn của ứng dụng.";
 "panelBackgroundStopped" = "Công việc chạy nền của bảng này đã ngừng phản hồi.";
@@ -3100,6 +3102,7 @@
 "panelMarkDeclined" = "Bạn đã chọn Để sau trên %1$@";
 "panelMarkDetails" = "Về %1$@";
 "panelMarkFailing" = "Đọc nền thất bại từ %1$@";
+"panelMarkMore" = "Phiên bản mới xin thêm quyền";
 "panelMarkPaused" = "Công việc nền đang tạm dừng";
 "panelMarkStopped" = "Công việc nền đã dừng";
 "panelMountFailed" = "Không thể mở bảng này.";
@@ -4068,6 +4071,7 @@
 "projectFilesFaultUnknownKey" = "%2$@ có khóa %1$@, vốn không được dùng trong tệp dự án.";
 "projectFilesFaultUnpaired" = "%2$@ không có %1$@ đi kèm.";
 "projectFilesFaultsTitle" = "Sự cố trong các tệp của dự án tại %1$@";
+"projectFilesHeldPanel" = "Bảng %1$@ giữ nguyên phiên bản được thêm gần nhất.";
 "projectFilesHeldRule" = "Quy tắc %1$@ giữ nguyên phiên bản được áp dụng gần nhất.";
 "projectFilesHeldRunbook" = "Quy trình %1$@ giữ nguyên phiên bản được áp dụng gần nhất.";
 "projectFilesHeldSettings" = "Cài đặt giữ nguyên phiên bản được áp dụng gần nhất.";
@@ -4078,6 +4082,10 @@
 "projectFilesMergeChecksOn" = "Gộp sẽ yêu cầu các kiểm tra pull request cho kho lưu trữ này.";
 "projectFilesMergeChecksRemoved" = "Gộp sẽ đưa mục Yêu cầu các kiểm tra pull request về giá trị đã lưu trong ứng dụng.";
 "projectFilesMergeOther" = "Gộp sẽ thay đổi %1$@, tệp mà ứng dụng không đọc.";
+"projectFilesMergePanelAdd" = "Gộp sẽ thêm bảng %1$@ vào %2$@ ở trạng thái tắt.";
+"projectFilesMergePanelAddHere" = "Gộp sẽ thêm bảng %1$@ vào dự án này ở trạng thái tắt.";
+"projectFilesMergePanelChange" = "Gộp sẽ thay đổi bảng %1$@; phiên bản xin đọc hoặc làm nhiều hơn sẽ chờ bạn cho phép.";
+"projectFilesMergePanelRemove" = "Gộp sẽ gỡ bỏ bảng %1$@.";
 "projectFilesMergePrompt" = "Gộp sẽ thay đổi yêu cầu của quy tắc %1$@.";
 "projectFilesMergeRemove" = "Gộp sẽ gỡ bỏ quy tắc %1$@.";
 "projectFilesMergeRigor" = "Gộp sẽ đặt độ kỹ lưỡng của kho lưu trữ này thành %1$@.";
@@ -5923,6 +5931,7 @@
 "settingsModelsSummaryDecisionsUnanswered" = "quyết định: chưa trả lời";
 "settingsModelsSummaryNew" = "%1$@ mới";
 "settingsModelsSummaryNotInUse" = "%1$@ không dùng";
+"settingsOffPanelFromProject" = "Từ %1$@";
 "settingsOutsideDataDelete" = "Xóa %1$@";
 "settingsOutsideDataDeleteButton" = "Xóa";
 "settingsOutsideDataDescription" = "Thay thế %3$@ mà thuyền phó và thủy thủ đoàn đã đọc bằng một ghi chú, trong mọi cuộc trò chuyện đã lưu trên %1$@ và trên các máy tính chạy công việc của bạn. Dữ liệu này cũng tự động bị xóa sau %2$@ ngày kể từ khi đọc.";
@@ -5948,6 +5957,9 @@
 "settingsPanelsNothing" = "Hiện chưa có gì để hiển thị";
 "settingsPanelsOffIn" = "Tắt trong %1$@";
 "settingsPanelsOffInFilter" = "Tắt do bộ lọc dự án";
+"settingsPanelsProjectMore" = "Thư mục của bảng này đã thay đổi tại %1$@ và giờ xin đọc hoặc làm nhiều hơn. Phiên bản bạn đã thêm vẫn hiển thị cho đến khi bạn cho phép phiên bản này.";
+"settingsPanelsProjectPolicy" = "Không hiển thị: tổ chức của bạn đã tắt những gì chính tệp của các dự án của bạn mang đến.";
+"settingsPanelsProjectWaiting" = "Thư mục của bảng này đã thay đổi tại %1$@ trong một thay đổi bạn chưa gộp. Phiên bản bạn đã thêm vẫn hiển thị cho đến khi bạn áp dụng thay đổi này.";
 "settingsPanelsProjects" = "Dự án";
 "settingsPanelsProjectsLegend" = "Hiện %1$@ trong";
 "settingsPanelsProjectsOf" = "Các dự án hiện %1$@";
@@ -6404,7 +6416,7 @@
 "settingsRunbooksProjectFileChanged" = "Đã thay đổi %1$@";
 "settingsRunbooksProjectFileRemoved" = "Đã xóa %1$@";
 "settingsRunbooksProjectFrom" = "Từ %2$@ tại %1$@";
-"settingsRunbooksProjectPanels" = "Quy trình này liệt kê các bảng %1$@, nhưng quy trình của dự án chưa hiển thị được bảng.";
+"settingsRunbooksProjectPanels" = "Quy trình này hiển thị các bảng %1$@ trong dự án này khi đang bật.";
 "settingsRunbooksProjectPolicy" = "Không dùng: tổ chức của bạn đã tắt các quy trình đến từ chính tệp của các dự án của bạn.";
 "settingsRunbooksProjectRemoved" = "Thư mục của quy trình này đã bị xóa tại %1$@ trong một thay đổi bạn chưa gộp. Nhấn Áp dụng sẽ tắt quy trình.";
 "settingsRunbooksProjectReplaces" = "Khi quy trình này đang bật, %1$@ sẽ tắt với các tác vụ của dự án này.";

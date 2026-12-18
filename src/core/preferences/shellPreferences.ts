@@ -1,4 +1,5 @@
 import type { SavedKeymap, SavedKeymapRead } from "@shared/keymap";
+import { withPanelProjects } from "@shared/panelProjects";
 import {
   joinOwnList,
   type OwnList,
@@ -142,6 +143,11 @@ export class ShellPreferencesService {
 
   setKeymap(keymap: SavedKeymap): void {
     this.settings.setKeymap(keymap);
+  }
+
+  /** Sets the projects a panel shows in (`withPanelProjects`), as a panel from a project's own folder is set to its project. */
+  setPanelProjects(panelId: string, projects: readonly string[] | null): Layout {
+    return this.updateLayout((layout) => withPanelProjects(layout, panelId, projects));
   }
 
   /** Keeps a panel off its rail (`true`) or lets its own data decide again. */

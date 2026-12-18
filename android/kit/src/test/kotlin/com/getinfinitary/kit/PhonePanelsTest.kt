@@ -95,6 +95,29 @@ class PhonePanelsTest {
         assertEquals(listOf("paused"), idle.statusSections.map { it.key })
     }
 
+    /**
+     * INF-14683 (done when: "iPhone and Android Panels tabs draw it with the project's name as owner"): a panel from a
+     * project's own folder names its project in the header, and a newer version asking for more puts a captain-toned
+     * "more" section after paused work, as the desktop's `panelStatusSections` does; an older computer sends neither field.
+     */
+    @Test fun aProjectPanelNamesItsProjectAndAsksForMore() {
+        val base = panel("deploys-1a2b3c4d", by = "Shop") as JsonObject
+        val entry = base + mapOf(
+            "project" to json(mapOf("id" to "proj-1", "name" to "Shop")),
+            "paused" to json(mapOf("api" to 1, "serves" to listOf(2), "asked" to false)),
+            "asksMore" to JsonPrimitive(true),
+        )
+        val decoded = PhonePanelList.decode(json(mapOf("extensions" to listOf(JsonObject(entry))))).single()
+        assertEquals("Shop", decoded.owner)
+        assertEquals(PhonePanel.Project("proj-1", "Shop"), decoded.project)
+        assertEquals(listOf("paused", "more"), decoded.statusSections.map { it.key })
+        assertEquals(listOf("idle", "captain"), decoded.statusSections.map { it.tone })
+        assertEquals("Shop", (decoded.statusSections[1] as PhonePanelStatus.More).project)
+        // A plugin's panel that says asksMore without a project draws no section: only a project panel can ask.
+        val plugin = PhonePanelList.decode(json(mapOf("extensions" to listOf(JsonObject(base + ("asksMore" to JsonPrimitive(true))))))).single()
+        assertTrue(plugin.statusSections.isEmpty())
+    }
+
     @Test fun aLibraryFileThatFailsItsPinIsRefused() {
         val good = "export const a = 1;".toByteArray()
         fun answer(pin: String) = json(mapOf("version" to "1.0.0", "files" to listOf(mapOf(

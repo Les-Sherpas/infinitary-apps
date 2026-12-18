@@ -2996,6 +2996,8 @@
 "nowPanelTagsChooseProject" = "Wähl ein Projekt, um seine Tags zu sehen";
 "nowPanelTagsNoProject" = "Noch kein Projekt hat Tags";
 "nowPanelTagsNoneYet" = "%1$@ hat noch keine Tags";
+"panelAllow" = "Erlauben";
+"panelAsksMore" = "Eine neuere Version aus %1$@ möchte mehr lesen oder tun. Dieses Panel zeigt die Version, die du hinzugefügt hast, bis du die neue erlaubst.";
 "panelBackgroundExited" = "Die Hintergrundarbeit dieses Panels wurde beendet.";
 "panelBackgroundPaused" = "Die Hintergrundarbeit dieses Panels ist pausiert: Es wurde für eine frühere Version der App gemacht.";
 "panelBackgroundStopped" = "Die Hintergrundarbeit dieses Panels reagiert nicht mehr.";
@@ -3100,6 +3102,7 @@
 "panelMarkDeclined" = "Du hast „Nicht jetzt“ für %1$@ gewählt";
 "panelMarkDetails" = "Über %1$@";
 "panelMarkFailing" = "Lesen im Hintergrund schlägt seit %1$@ fehl";
+"panelMarkMore" = "Neuere Version möchte mehr";
 "panelMarkPaused" = "Hintergrundarbeit pausiert";
 "panelMarkStopped" = "Hintergrundarbeit gestoppt";
 "panelMountFailed" = "Dieses Panel konnte nicht geöffnet werden.";
@@ -4068,6 +4071,7 @@
 "projectFilesFaultUnknownKey" = "%2$@ hat den Schlüssel %1$@, den eine Projektdatei nicht annimmt.";
 "projectFilesFaultUnpaired" = "%2$@ hat keine %1$@ daneben.";
 "projectFilesFaultsTitle" = "Fehler in den Dateien des Projekts bei %1$@";
+"projectFilesHeldPanel" = "Das Panel %1$@ behält seine zuletzt hinzugefügte Version.";
 "projectFilesHeldRule" = "Die Regel %1$@ behält ihre zuletzt übernommene Version.";
 "projectFilesHeldRunbook" = "Der Leitfaden %1$@ behält seine zuletzt übernommene Version.";
 "projectFilesHeldSettings" = "Die Einstellungen behalten ihre zuletzt übernommene Version.";
@@ -4078,6 +4082,10 @@
 "projectFilesMergeChecksOn" = "Das Zusammenführen macht Überprüfungen für Pull Requests in diesem Repository zur Pflicht.";
 "projectFilesMergeChecksRemoved" = "Das Zusammenführen setzt „Überprüfungen für Pull Requests verlangen“ auf den in der App gespeicherten Wert zurück.";
 "projectFilesMergeOther" = "Das Zusammenführen ändert %1$@, das die App nicht liest.";
+"projectFilesMergePanelAdd" = "Das Zusammenführen fügt %2$@ das Panel %1$@ hinzu, ausgeschaltet.";
+"projectFilesMergePanelAddHere" = "Das Zusammenführen fügt diesem Projekt das Panel %1$@ hinzu, ausgeschaltet.";
+"projectFilesMergePanelChange" = "Das Zusammenführen ändert das Panel %1$@; eine Version, die mehr lesen oder tun möchte, wartet auf dein Erlauben.";
+"projectFilesMergePanelRemove" = "Das Zusammenführen entfernt das Panel %1$@.";
 "projectFilesMergePrompt" = "Das Zusammenführen ändert den Prompt der Regel %1$@.";
 "projectFilesMergeRemove" = "Das Zusammenführen entfernt die Regel %1$@.";
 "projectFilesMergeRigor" = "Das Zusammenführen setzt die Sorgfalt dieses Repositorys auf %1$@.";
@@ -5923,6 +5931,7 @@
 "settingsModelsSummaryDecisionsUnanswered" = "Entscheidungen unbeantwortet";
 "settingsModelsSummaryNew" = "%1$@ neu";
 "settingsModelsSummaryNotInUse" = "%1$@ nicht in Gebrauch";
+"settingsOffPanelFromProject" = "Aus %1$@";
 "settingsOutsideDataDelete" = "%1$@ löschen";
 "settingsOutsideDataDeleteButton" = "Löschen";
 "settingsOutsideDataDescription" = "Ersetzt die %3$@, die dein erster Offizier und deine Crew gelesen haben, in jeder gespeicherten Unterhaltung durch eine Notiz, auf %1$@ und auf den Computern, die deine Arbeit ausführen. Sie verschwinden außerdem von selbst %2$@ Tage, nachdem sie gelesen wurden.";
@@ -5948,6 +5957,9 @@
 "settingsPanelsNothing" = "Gerade nichts anzuzeigen";
 "settingsPanelsOffIn" = "Aus in %1$@";
 "settingsPanelsOffInFilter" = "Aus durch den Projektfilter";
+"settingsPanelsProjectMore" = "Sein Ordner hat sich bei %1$@ geändert und möchte jetzt mehr lesen oder tun. Die Version, die du hinzugefügt hast, wird angezeigt, bis du diese erlaubst.";
+"settingsPanelsProjectPolicy" = "Nicht angezeigt: Deine Organisation hat ausgeschaltet, was die eigenen Dateien deiner Projekte mitbringen.";
+"settingsPanelsProjectWaiting" = "Sein Ordner hat sich bei %1$@ in einer Änderung geändert, die du nicht zusammengeführt hast. Die Version, die du hinzugefügt hast, wird angezeigt, bis du diese Änderung übernimmst.";
 "settingsPanelsProjects" = "Projekte";
 "settingsPanelsProjectsLegend" = "%1$@ anzeigen in";
 "settingsPanelsProjectsOf" = "Projekte, in denen %1$@ erscheint";
@@ -6404,7 +6416,7 @@
 "settingsRunbooksProjectFileChanged" = "%1$@ geändert";
 "settingsRunbooksProjectFileRemoved" = "%1$@ entfernt";
 "settingsRunbooksProjectFrom" = "Aus %2$@ bei %1$@";
-"settingsRunbooksProjectPanels" = "Er nennt die Panels %1$@, die ein Leitfaden aus einem Projekt noch nicht zeigt.";
+"settingsRunbooksProjectPanels" = "Er zeigt die Panels %1$@ in diesem Projekt, solange er eingeschaltet ist.";
 "settingsRunbooksProjectPolicy" = "Nicht verwendet: Deine Organisation hat Leitfäden aus den eigenen Dateien deiner Projekte ausgeschaltet.";
 "settingsRunbooksProjectRemoved" = "Sein Ordner wurde bei %1$@ in einer Änderung entfernt, die du nicht zusammengeführt hast. Übernehmen schaltet ihn aus.";
 "settingsRunbooksProjectReplaces" = "Solange er an ist, ist %1$@ für die Aufgaben dieses Projekts aus.";

@@ -1,5 +1,5 @@
 import type { ProjectFileFault } from "@shared/projectFiles";
-import { ruleKeyOf, runbookFolderOf } from "@shared/projectFiles";
+import { panelFolderOf, ruleKeyOf, runbookFolderOf } from "@shared/projectFiles";
 
 type Of<K extends ProjectFileFault["kind"]> = Extract<ProjectFileFault, { kind: K }>;
 
@@ -41,5 +41,8 @@ function heldBack(path: string): string | undefined {
   const folder = runbookFolderOf(path);
   // i18n-exempt: a wake served to the first mate, never shown to a person
   if (folder) return `the runbook "${folder}" is held back`;
+  const panel = panelFolderOf(path);
+  // i18n-exempt: a wake served to the first mate, never shown to a person
+  if (panel) return `the panel "${panel}" is held back`;
   return undefined;
 }

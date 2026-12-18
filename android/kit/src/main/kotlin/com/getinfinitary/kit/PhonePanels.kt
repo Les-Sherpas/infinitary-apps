@@ -18,7 +18,7 @@ data class PhonePanel(
     val id: String,
     /** "personal" for the captain's own, "installed" for an added plugin's, "app" for one of the app's own. */
     val source: String,
-    /** An added plugin's name, the header's owner word; null for the captain's own. */
+    /** An added plugin's name, or a project panel's project's, the header's owner word; null for the captain's own. */
     val by: String?,
     val title: String,
     val placement: Placement,
@@ -46,9 +46,14 @@ data class PhonePanel(
     val header: List<PhonePanelHeaderButton>,
     /** The settings its grant names, from the captain's panel list and the app panel list alike. */
     val actions: List<String>,
+    /** A panel from a project's own folder (docs/project-files.md, "Panels"); an older computer sends none. */
+    val project: Project? = null,
+    /** A newer version of a project's panel asks to read or do more: the mark offers Allow. */
+    val asksMore: Boolean = false,
 ) {
     data class Placement(val x: String, val y: String)
     data class Paused(val asked: Boolean)
+    data class Project(val id: String, val name: String)
 
     /** An integration call that waits on the captain's approval card ("asking") or that they turned down ("declined"). */
     data class IntegrationAsk(val integration: String, val place: String, val action: String, val label: String, val state: String)
@@ -78,6 +83,7 @@ data class PhonePanel(
             if (asking.isNotEmpty()) add(PhonePanelStatus.Asking(asking))
             // Not while a task builds it, as the desktop's `framedCode` holds it back.
             if (paused != null && running != true) add(PhonePanelStatus.Paused(paused.asked))
+            if (asksMore && project != null) add(PhonePanelStatus.More(project.name))
             val declined = integrationAsks.filter { it.state == "declined" }
             if (declined.isNotEmpty()) add(PhonePanelStatus.Declined(declined))
         }
@@ -134,6 +140,10 @@ data class PhonePanel(
                 } ?: emptyMap(),
                 header = fields["header"].list.map { PhonePanelHeaderButton.read(it) ?: return null },
                 actions = strings(fields["actions"]) ?: emptyList(),
+                project = fields["project"]?.takeUnless { it is JsonNull }?.let {
+                    Project(it["id"].text ?: return null, it["name"].text ?: return null)
+                },
+                asksMore = fields["asksMore"].bool == true,
             )
         }
 
@@ -148,6 +158,7 @@ sealed class PhonePanelStatus(val key: String, val tone: String) {
     data class Failing(val reads: List<PhonePanel.FailingRead>) : PhonePanelStatus("failing", "warn")
     data class Asking(val asks: List<PhonePanel.IntegrationAsk>) : PhonePanelStatus("asking", "captain")
     data class Paused(val asked: Boolean) : PhonePanelStatus("paused", "idle")
+    data class More(val project: String) : PhonePanelStatus("more", "captain")
     data class Declined(val asks: List<PhonePanel.IntegrationAsk>) : PhonePanelStatus("declined", "idle")
 }
 

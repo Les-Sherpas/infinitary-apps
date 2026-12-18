@@ -1459,6 +1459,13 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "inf:plugins:db": (request) => services.personal.storeRequest(request),
     "inf:plugins:retry": (extensionId, options) => services.personal.retry(extensionId, options),
     "inf:plugins:update": (extensionId) => services.personal.askUpdate(extensionId),
+    // A project panel's Allow puts its add card up: the panel's own, or its runbook's.
+    "inf:plugins:allow": (extensionId) => {
+      const panel = services.projectPanels.itemOf(extensionId);
+      if (panel) return services.projectPanels.allow(panel);
+      const runbook = services.projectRunbooks.itemOf(extensionId);
+      return runbook ? services.projectRunbooks.allow(runbook) : false;
+    },
     "inf:plugins:ask-firstmate": (extensionId) => services.personal.askFirstmate(extensionId),
     "inf:plugins:off-panels": () => services.personal.offPanels(),
     "inf:plugins:remove": (extensionId, source) => services.removePanel(extensionId, source),

@@ -3719,6 +3719,8 @@
     <string name="nowPanelTagsChooseProject">Wybierz projekt, aby zobaczyć jego etykiety</string>
     <string name="nowPanelTagsNoProject">Żaden projekt nie ma jeszcze etykiet</string>
     <string name="nowPanelTagsNoneYet">Projekt %1$s nie ma jeszcze etykiet</string>
+    <string name="panelAllow">Zezwól</string>
+    <string name="panelAsksMore">Nowsza wersja z %1$s prosi o więcej odczytów lub działań. Ten panel pokazuje dodaną przez ciebie wersję, dopóki nie zezwolisz na nową.</string>
     <string name="panelBackgroundExited">Proces w tle tego panelu zatrzymał się.</string>
     <string name="panelBackgroundPaused">Proces w tle tego panelu jest na pauzie: panel powstał dla wcześniejszej wersji aplikacji.</string>
     <string name="panelBackgroundStopped">Proces w tle tego panelu przestał odpowiadać.</string>
@@ -3835,6 +3837,7 @@
     <string name="panelMarkDeclined">Wybrano „Nie teraz”: %1$s</string>
     <string name="panelMarkDetails">O panelu %1$s</string>
     <string name="panelMarkFailing">Odczyty w tle nie udają się od %1$s</string>
+    <string name="panelMarkMore">Nowsza wersja prosi o więcej</string>
     <string name="panelMarkPaused">Praca w tle na pauzie</string>
     <string name="panelMarkStopped">Praca w tle zatrzymana</string>
     <string name="panelMountFailed">Nie udało się otworzyć tego panelu.</string>
@@ -4983,6 +4986,7 @@
     <string name="projectFilesFaultUnknownKey">Plik %2$s ma klucz %1$s, którego plik projektu nie przyjmuje.</string>
     <string name="projectFilesFaultUnpaired">Obok pliku %2$s brakuje pliku %1$s.</string>
     <string name="projectFilesFaultsTitle">Błędy w plikach projektu w wersji %1$s</string>
+    <string name="projectFilesHeldPanel">Panel %1$s zachowuje ostatnią dodaną wersję.</string>
     <string name="projectFilesHeldRule">Reguła %1$s zachowuje ostatnią zastosowaną wersję.</string>
     <string name="projectFilesHeldRunbook">Procedura %1$s zachowuje ostatnią zastosowaną wersję.</string>
     <string name="projectFilesHeldSettings">Ustawienia zachowują ostatnią zastosowaną wersję.</string>
@@ -4993,6 +4997,10 @@
     <string name="projectFilesMergeChecksOn">Po scaleniu kontrole pull requesta będą wymagane w tym repozytorium.</string>
     <string name="projectFilesMergeChecksRemoved">Scalenie przywraca ustawieniu „Wymagaj kontroli pull requesta” wartość zapisaną w aplikacji.</string>
     <string name="projectFilesMergeOther">Scalenie zmienia plik %1$s, którego aplikacja nie odczytuje.</string>
+    <string name="projectFilesMergePanelAdd">Scalenie dodaje panel %1$s do projektu %2$s, wyłączony.</string>
+    <string name="projectFilesMergePanelAddHere">Scalenie dodaje panel %1$s do tego projektu, wyłączony.</string>
+    <string name="projectFilesMergePanelChange">Scalenie zmienia panel %1$s; wersja, która prosi o więcej odczytów lub działań, czeka na twoje zezwolenie.</string>
+    <string name="projectFilesMergePanelRemove">Scalenie usuwa panel %1$s.</string>
     <string name="projectFilesMergePrompt">Scalenie zmienia wiadomość reguły %1$s.</string>
     <string name="projectFilesMergeRemove">Scalenie usuwa regułę %1$s.</string>
     <string name="projectFilesMergeRigor">Scalenie ustawia staranność tego repozytorium na: %1$s.</string>
@@ -7294,6 +7302,7 @@
     <string name="settingsModelsSummaryDecisionsUnanswered">decyzje: bez odpowiedzi</string>
     <string name="settingsModelsSummaryNew">nowe: %1$s</string>
     <string name="settingsModelsSummaryNotInUse">nieużywane: %1$s</string>
+    <string name="settingsOffPanelFromProject">Z %1$s</string>
     <string name="settingsOutsideDataDelete">Usuń: %1$s</string>
     <string name="settingsOutsideDataDeleteButton">Usuń</string>
     <string name="settingsOutsideDataDescription">Zastępuje notatką dane (%3$s) odczytane przez twojego pierwszego oficera i załogę – w każdej zapisanej rozmowie, na komputerze %1$s i na komputerach, na których działa twoja praca. Dane znikają też same po %2$s dniach od odczytania.</string>
@@ -7319,6 +7328,9 @@
     <string name="settingsPanelsNothing">Na razie nie ma nic do pokazania</string>
     <string name="settingsPanelsOffIn">Wyłączony w projekcie %1$s</string>
     <string name="settingsPanelsOffInFilter">Wyłączony dla filtra projektów</string>
+    <string name="settingsPanelsProjectMore">Jego folder zmienił się w wersji %1$s i teraz prosi o więcej odczytów lub działań. Dodana przez ciebie wersja jest pokazywana, dopóki nie zezwolisz na tę.</string>
+    <string name="settingsPanelsProjectPolicy">Niepokazywane: twoja organizacja wyłączyła to, co przynoszą własne pliki twoich projektów.</string>
+    <string name="settingsPanelsProjectWaiting">Jego folder zmienił się w wersji %1$s, w zmianie scalonej bez twojego udziału. Dodana przez ciebie wersja jest pokazywana, dopóki nie zastosujesz tej zmiany.</string>
     <string name="settingsPanelsProjects">Projekty</string>
     <string name="settingsPanelsProjectsLegend">Pokazuj panel %1$s w</string>
     <string name="settingsPanelsProjectsOf">Projekty, w których widać panel %1$s</string>
@@ -7883,7 +7895,7 @@
     <string name="settingsRunbooksProjectFileChanged">Zmieniono: %1$s</string>
     <string name="settingsRunbooksProjectFileRemoved">Usunięto: %1$s</string>
     <string name="settingsRunbooksProjectFrom">Z repozytorium %2$s, wersja %1$s</string>
-    <string name="settingsRunbooksProjectPanels">Wymienia panele %1$s, których procedura projektu jeszcze nie pokazuje.</string>
+    <string name="settingsRunbooksProjectPanels">Pokazuje panele %1$s w tym projekcie, dopóki jest włączona.</string>
     <string name="settingsRunbooksProjectPolicy">Nieużywana: twoja organizacja wyłączyła procedury z własnych plików twoich projektów.</string>
     <string name="settingsRunbooksProjectRemoved">Jej folder usunięto w wersji %1$s, w zmianie scalonej bez twojego udziału. „Zastosuj” ją wyłącza.</string>
     <string name="settingsRunbooksProjectReplaces">Gdy jest włączona, procedura %1$s jest wyłączona w zadaniach tego projektu.</string>

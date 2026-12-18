@@ -986,6 +986,23 @@ describe("a merge card's project files line", () => {
     ]);
   });
 
+  // INF-14675's approved plan, part 2, the merge card: a panel a change adds arrives off in its project,
+  // and a changed one says a version asking for more waits for the captain's Allow.
+  it("says a panel the change adds arrives off, and that one asking for more waits for Allow", () => {
+    expect(
+      strip([
+        { path: ".infinitary/panels/deploys/manifest.json", change: "add" },
+        { path: ".infinitary/panels/deploys/panel.tsx", change: "add" },
+        { path: ".infinitary/panels/old/manifest.json", change: "remove" },
+        { path: ".infinitary/panels/status/panel.tsx", change: "edit" },
+      ]),
+    ).toEqual([
+      "Merging adds the deploys panel to Harbour; it arrives off.",
+      "Merging removes the old panel.",
+      "Merging changes the status panel; a version that asks to read or do more waits for your Allow.",
+    ]);
+  });
+
   // The plan's project-file-settings part: the merge card line names what
   // merging does to each setting the repository's settings file sets.
   it("names what merging does to each setting the settings file sets", () => {

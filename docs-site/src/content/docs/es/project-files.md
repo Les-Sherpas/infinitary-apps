@@ -1,15 +1,17 @@
 ---
 source:
   start:
-    "ec02a4d38ce66744"
+    "387883508b51896f"
   "#the-folder":
-    "8639165e42da1f9f"
+    "3c560b0722f4484d"
   "#settings":
     "410f90d783108b00"
   "#automations":
     "1138c603a2a9f618"
   "#runbooks":
-    "0f2b1cdccc526b5d"
+    "d998c3272bc3872e"
+  "#panels":
+    "7966bc843c8f83d6"
   "#when-a-change-takes-effect":
     "3fbb014e20151aa5"
   "#what-stays-in-settings":
@@ -21,13 +23,13 @@ source:
   "#next":
     "d3a924d5333736bd"
 title: Archivos del proyecto
-description: Guarda las automatizaciones, los manuales y algunos ajustes de un repositorio junto a su código, en una carpeta .infinitary, para que todos los que trabajan en él los compartan.
+description: Guarda las automatizaciones, los manuales, los paneles y algunos ajustes de un repositorio junto a su código, en una carpeta .infinitary, para que todos los que trabajan en él los compartan.
 ---
 
-Un repositorio puede guardar algunos de sus propios ajustes, sus automatizaciones y sus manuales junto a su código, en una carpeta `.infinitary` en su raíz.
-Todos los que añaden el repositorio a Infinitary comparten entonces sus ajustes, automatizaciones y manuales, y un cambio en ellos se revisa y se fusiona como cualquier otro cambio.
+Un repositorio puede guardar algunos de sus propios ajustes, sus automatizaciones, sus manuales y sus paneles junto a su código, en una carpeta `.infinitary` en su raíz.
+Todos los que añaden el repositorio a Infinitary comparten entonces sus ajustes, automatizaciones, manuales y paneles, y un cambio en ellos se revisa y se fusiona como cualquier otro cambio.
 Infinitary lee la carpeta solo de la rama predeterminada del repositorio, así que una edición en otra rama, o una aún sin confirmar, no cambia nada.
-Un archivo puede describir un ajuste, una automatización o un manual, pero nunca aprobar nada por ti: una automatización o un manual nuevos esperan a que los actives.
+Un archivo puede describir un ajuste, una automatización, un manual o un panel, pero nunca aprobar nada por ti: una automatización, un manual o un panel nuevos esperan a que los actives.
 
 ## La carpeta {#the-folder}
 
@@ -41,14 +43,19 @@ Un archivo puede describir un ajuste, una automatización o un manual, pero nunc
     release/
       runbook.json
       firstmate.md
+  panels/
+    deploys/
+      manifest.json
+      panel.tsx
 ```
 
 - `settings.json` fija los ajustes propios del repositorio.
 - Cada automatización es un par de archivos en `rules`: un archivo `.json` con su nombre y cuándo se ejecuta, y un archivo `.md` con su indicación.
 - Cada carpeta en `runbooks` es un manual del proyecto.
+- Cada carpeta en `panels` es un panel del proyecto.
 
 Infinitary no lee ningún otro archivo de la carpeta, y nombra cualquier otro archivo que encuentre allí en la página del proyecto.
-Cada archivo es opcional, y cada archivo fuera de `runbooks` contiene como mucho 64 KB de texto.
+Cada archivo es opcional, y cada archivo fuera de `runbooks` y `panels` contiene como mucho 64 KB de texto.
 
 ## Ajustes {#settings}
 
@@ -132,11 +139,23 @@ Un repositorio aporta como mucho 20 manuales.
 
 Un manual de un repositorio guía solo a su propio proyecto, así que su `runbook.json` no puede nombrar `wakes`, `offers`, `startsOff`, `projects` ni `naming`.
 Puede nombrar un manual incluido en `replaces`: mientras el tuyo está activo, ese manual incluido no guía a nadie en este proyecto, y sigue guiando tus otros proyectos.
-Los paneles que nombra aún no se muestran.
+Los paneles que nombra se muestran en este proyecto mientras el manual está activo, y su tarjeta dice qué lee y qué hace cada uno.
 
 Un manual nuevo llega desactivado y no guía a nadie.
 Actívalo en **Configuración → Manuales**, en **De tus proyectos**, y elige **Agregar** en la tarjeta que nombra el repositorio, la versión, a qué llega y cualquier manual incluido que desactiva.
 Infinitary guarda una copia de esa versión, y solo la copia guía a alguien: a tu primer oficial y a la tripulación de las tareas de este proyecto.
+
+## Paneles {#panels}
+
+Cada carpeta en `panels`, como `panels/deploys/`, es un panel para el proyecto en el que está el repositorio.
+Contiene un `manifest.json` y un `panel.tsx`, como cualquier panel agregado, sin `name` ni `version`, ya que el repositorio es su autor y cada confirmación una versión.
+Una carpeta de panel no puede contener un `server.ts`: un panel de un proyecto no ejecuta código propio en Infinitary, y la carpeta se nombra en la página del proyecto.
+Un repositorio aporta como mucho 20 paneles, y el nombre de una carpeta son palabras en minúsculas unidas por guiones.
+
+Un panel nuevo llega desactivado y no se muestra en ningún sitio.
+Actívalo en **Configuración → Paneles**, en **De tus proyectos**, y elige **Agregar** en la tarjeta que nombra el repositorio, la versión y qué lee el panel, a qué servicios llega, si mueve tareas y qué ajustes cambia.
+Infinitary guarda una copia de esa versión, la muestra solo en este proyecto y conserva lo que aceptaste.
+Consulta [Paneles de tus proyectos](/es/panels/#panels-from-your-projects) para ver cómo se muestra.
 
 ## Cuándo surte efecto un cambio {#when-a-change-takes-effect}
 
@@ -147,7 +166,9 @@ Infinitary guarda una copia de esa versión, y solo la copia guía a alguien: a 
   La página del proyecto, o la de la automatización, muestra **Antes**, **Después** y **Aplicar**, y conserva lo que aprobaste hasta que eliges **Aplicar**.
 - Cuando añades un repositorio cuya carpeta ya fija algo, sus ajustes esperan a **Aplicar**, sus automatizaciones llegan como borradores y sus manuales llegan desactivados.
 - Un manual sigue la misma regla: un cambio que te espera muestra cada archivo cambiado en **De tus proyectos** en **Configuración → Manuales**, con **Antes**, **Después** y **Aplicar**, y la versión que agregaste sigue guiando hasta que eliges **Aplicar**.
-- Mover un repositorio a otro proyecto desactiva allí sus manuales hasta que los vuelvas a agregar, y quitar el repositorio los detiene de inmediato.
+- Un panel sigue la misma regla, siempre que la nueva versión no lea ni haga más de lo que aceptaste.
+  Una versión que pide más nunca surte efecto por una fusión: la versión que agregaste se sigue mostrando, su punto dice que una versión más nueva pide más, y **Permitir** ahí o en **Configuración → Paneles** vuelve a mostrar la tarjeta.
+- Mover un repositorio a otro proyecto desactiva allí sus manuales y paneles hasta que los vuelvas a agregar, y quitar el repositorio los detiene de inmediato y borra los datos guardados de sus paneles.
 
 Antes de fusionar un cambio en la carpeta, su tarjeta de fusión dice qué hace la fusión, como «Al fusionar, el cuidado de este repositorio pasa a Cuidadoso.»
 

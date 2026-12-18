@@ -6,6 +6,7 @@ import type { HostCapabilities } from "../host";
 import type { AppPaths } from "../paths";
 import { PluginRecords } from "../plugins/pluginRecords";
 import type { ManagedPolicyOwner } from "../policy/managedPolicy";
+import { ProjectPanels } from "../projectFiles/projectPanels";
 import { ProjectRunbooks } from "../projectFiles/projectRunbooks";
 import type { StartTimings } from "../startTimings";
 import type { AppDatabase } from "../storage/db";
@@ -30,7 +31,10 @@ export async function startHomeRunbooks({
 }: {
   db: AppDatabase;
   host: Pick<HostCapabilities, "app">;
-  paths: Pick<AppPaths, "pluginsDir" | "personalWorkspaceDir" | "fleetDir" | "userData">;
+  paths: Pick<
+    AppPaths,
+    "pluginsDir" | "personalWorkspaceDir" | "fleetDir" | "userData" | "installedCacheDir"
+  >;
   runbookSource: string;
   policy: Pick<ManagedPolicyOwner, "current" | "subscribe">;
   knownHosts: () => KnownForgeHost[];
@@ -58,6 +62,23 @@ export async function startHomeRunbooks({
   // Runbooks from a project's own folder (docs/runbooks.md, "From a project"); the project files' reader reads them.
   const projectRunbooks = new ProjectRunbooks({
     root: join(paths.userData, "project-runbooks"),
+    repository: (repoId) => {
+      const repo = repos.get(repoId);
+      return repo && repo.kind !== "personal"
+        ? { id: repo.id, name: repo.name, path: repo.path }
+        : undefined;
+    },
+    projectOf: (repoId) => {
+      const project = repos.projectOf(repoId);
+      return project && { id: project.id, name: project.name };
+    },
+    cacheRoot: paths.installedCacheDir,
+    now: Date.now,
+  });
+  // Panels from a project's own folder (docs/project-files.md, "Panels"), read beside its runbooks.
+  const projectPanels = new ProjectPanels({
+    root: join(paths.userData, "project-panels"),
+    cacheRoot: paths.installedCacheDir,
     repository: (repoId) => {
       const repo = repos.get(repoId);
       return repo && repo.kind !== "personal"
@@ -102,6 +123,7 @@ export async function startHomeRunbooks({
     pluginRecords,
     runbooks,
     projectRunbooks,
+    projectPanels,
     repos,
     fseventsdWatched: () => fseventsdWatched,
   };

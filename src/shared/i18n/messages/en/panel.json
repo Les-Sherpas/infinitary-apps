@@ -1,4 +1,6 @@
 {
+  "panelAllow": "Allow",
+  "panelAsksMore": "A newer version from {project} asks to read or do more. This panel keeps showing the version you added until you allow the new one.",
   "panelBackgroundExited": "This panel's background work stopped.",
   "panelBackgroundPaused": "This panel's background work is paused: it was made for an earlier version of the app.",
   "panelBackgroundStopped": "This panel's background work stopped responding.",
@@ -113,6 +115,7 @@
   "panelMarkDeclined": "You chose Not now on {place}",
   "panelMarkDetails": "About {title}",
   "panelMarkFailing": "Background reads failing since {time}",
+  "panelMarkMore": "Newer version asks for more",
   "panelMarkPaused": "Background work paused",
   "panelMarkStopped": "Background work stopped",
   "panelMountFailed": "This panel could not be opened.",

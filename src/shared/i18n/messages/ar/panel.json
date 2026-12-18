@@ -1,4 +1,6 @@
 {
+  "panelAllow": "سماح",
+  "panelAsksMore": "نسخة أحدث من {project} تطلب أن تقرأ أو تفعل أكثر. تبقى هذه اللوحة تعرض النسخة التي أضفتها حتى تسمح بالجديدة.",
   "panelBackgroundExited": "توقف العمل الخلفي لهذه اللوحة.",
   "panelBackgroundPaused": "العمل الخلفي لهذه اللوحة متوقف مؤقتًا: صُنعت لإصدار أقدم من التطبيق.",
   "panelBackgroundStopped": "توقف العمل الخلفي لهذه اللوحة عن الاستجابة.",
@@ -121,6 +123,7 @@
   "panelMarkDeclined": "اخترت «ليس الآن» على {place}",
   "panelMarkDetails": "حول {title}",
   "panelMarkFailing": "القراءات الخلفية تفشل منذ {time}",
+  "panelMarkMore": "نسخة أحدث تطلب أكثر",
   "panelMarkPaused": "العمل الخلفي متوقف مؤقتًا",
   "panelMarkStopped": "توقف العمل الخلفي",
   "panelMountFailed": "تعذّر فتح هذه اللوحة.",

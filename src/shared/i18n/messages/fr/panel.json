@@ -1,4 +1,6 @@
 {
+  "panelAllow": "Autoriser",
+  "panelAsksMore": "Une version plus récente de {project} demande à lire ou à faire davantage. Ce panneau affiche la version que vous avez ajoutée jusqu’à ce que vous autorisiez la nouvelle.",
   "panelBackgroundExited": "Le travail en arrière-plan de ce panneau s’est arrêté.",
   "panelBackgroundPaused": "Le travail en arrière-plan de ce panneau est en pause : il a été conçu pour une version antérieure de l’app.",
   "panelBackgroundStopped": "Le travail en arrière-plan de ce panneau ne répond plus.",
@@ -115,6 +117,7 @@
   "panelMarkDeclined": "Vous avez choisi Pas maintenant sur {place}",
   "panelMarkDetails": "À propos de {title}",
   "panelMarkFailing": "Les lectures en arrière-plan échouent depuis {time}",
+  "panelMarkMore": "La nouvelle version demande plus",
   "panelMarkPaused": "Travail en arrière-plan en pause",
   "panelMarkStopped": "Travail en arrière-plan arrêté",
   "panelMountFailed": "Ce panneau n’a pas pu être ouvert.",

@@ -188,6 +188,7 @@ import type {
 } from "./repos";
 import type { ResetAnswer, ResetScope } from "./reset";
 import type { ComputerResourcesView } from "./resources";
+import type { ProjectPanelView } from "./projectPanels";
 import type { RunbookView } from "./runbooks";
 import type { KeptOutsideData, OutsideDataDeleted } from "./savedOutsideData";
 import type { SavedResetResult, UseSavedResetOptions } from "./savedResets";
@@ -1072,6 +1073,11 @@ export type FirstmateApi = {
     setRunbook: (id: string, enabled: boolean) => Promise<RunbookView[]>;
     /** Applies a project runbook's waiting change at the commit shown. */
     applyRunbook: (id: string, commit: string) => Promise<RunbookView[]>;
+    /** The panels repositories' own folders bring, by project. */
+    getProjectPanels: () => Promise<ProjectPanelView[]>;
+    setProjectPanel: (id: string, enabled: boolean) => Promise<ProjectPanelView[]>;
+    /** Applies a project panel's waiting change at the commit shown, or puts its add card up when it asks for more. */
+    applyProjectPanel: (id: string, commit: string) => Promise<ProjectPanelView[]>;
     removeRunbook: (id: string) => Promise<RunbookView[]>;
     getPersonalResources: () => Promise<boolean>;
     setPersonalResources: (enabled: boolean) => Promise<boolean>;
@@ -1580,6 +1586,8 @@ export type FirstmateApi = {
       retry: (extensionId: string, options?: PersonalInvokeOptions) => Promise<boolean>;
       /** The captain's Update panel on a panel whose background work the app refused. */
       update: (extensionId: string) => Promise<boolean>;
+      /** The status mark's Allow on a project's panel whose newer version asks for more: puts up its add card. */
+      allow: (extensionId: string) => Promise<boolean>;
       /** The captain's Ask the first mate on a panel whose reads keep failing. */
       askFirstmate: (extensionId: string) => Promise<boolean>;
       /** The captain's Remove of their own or an added panel, after its question. */

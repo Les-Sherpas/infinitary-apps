@@ -299,16 +299,23 @@ export async function createServices(
       repos.list().find((repo) => resolve(repo.path) === resolve(repoDir)),
     ),
   );
-  const { settings, pluginRecords, runbooks, projectRunbooks, repos, fseventsdWatched } =
-    await startHomeRunbooks({
-      db,
-      host,
-      paths,
-      runbookSource,
-      policy,
-      knownHosts,
-      startTimings,
-    });
+  const {
+    settings,
+    pluginRecords,
+    runbooks,
+    projectRunbooks,
+    projectPanels,
+    repos,
+    fseventsdWatched,
+  } = await startHomeRunbooks({
+    db,
+    host,
+    paths,
+    runbookSource,
+    policy,
+    knownHosts,
+    startTimings,
+  });
   // The app's own sign-ins and forges where projects live (docs/forge.md).
   // The wait before an act that cannot be taken back, which the copies on
   // other computers follow while they run (docs/devices.md, "Before an act
@@ -834,6 +841,8 @@ export async function createServices(
     crew: () => supervisor,
     pluginRecords,
     runbooks,
+    projectPanels,
+    projectRunbooks,
     clock: ticker,
     emit,
   });
@@ -1064,6 +1073,7 @@ export async function createServices(
       secretBrings: () => secretBrings,
       fileRules: (repoId) => automationScheduler?.fileRules(repoId) ?? [],
       projectRunbooks,
+      projectPanels,
       port: () => computerPort,
       firstmate: () => firstmate,
     },
@@ -1138,6 +1148,7 @@ export async function createServices(
     pluginRecords,
     runbooks,
     projectRunbooks,
+    projectPanels,
     paths,
     personalStore,
     supervisor,
@@ -1281,6 +1292,7 @@ export async function createServices(
     integrationInbox,
     runbooks,
     projectRunbooks,
+    projectPanels,
     repos,
     defaultBranchHead: (repoDir, fetch) => workspace.projectFilesHead(repoDir, fetch),
     offerAnswers,
@@ -1635,6 +1647,7 @@ export async function createServices(
     scheduler,
     projectFiles,
     projectRunbooks,
+    projectPanels,
     ticker,
     step,
     jobs,

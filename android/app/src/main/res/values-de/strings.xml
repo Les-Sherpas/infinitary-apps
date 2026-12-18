@@ -3479,6 +3479,8 @@
     <string name="nowPanelTagsChooseProject">Wähl ein Projekt, um seine Tags zu sehen</string>
     <string name="nowPanelTagsNoProject">Noch kein Projekt hat Tags</string>
     <string name="nowPanelTagsNoneYet">%1$s hat noch keine Tags</string>
+    <string name="panelAllow">Erlauben</string>
+    <string name="panelAsksMore">Eine neuere Version aus %1$s möchte mehr lesen oder tun. Dieses Panel zeigt die Version, die du hinzugefügt hast, bis du die neue erlaubst.</string>
     <string name="panelBackgroundExited">Die Hintergrundarbeit dieses Panels wurde beendet.</string>
     <string name="panelBackgroundPaused">Die Hintergrundarbeit dieses Panels ist pausiert: Es wurde für eine frühere Version der App gemacht.</string>
     <string name="panelBackgroundStopped">Die Hintergrundarbeit dieses Panels reagiert nicht mehr.</string>
@@ -3591,6 +3593,7 @@
     <string name="panelMarkDeclined">Du hast „Nicht jetzt“ für %1$s gewählt</string>
     <string name="panelMarkDetails">Über %1$s</string>
     <string name="panelMarkFailing">Lesen im Hintergrund schlägt seit %1$s fehl</string>
+    <string name="panelMarkMore">Neuere Version möchte mehr</string>
     <string name="panelMarkPaused">Hintergrundarbeit pausiert</string>
     <string name="panelMarkStopped">Hintergrundarbeit gestoppt</string>
     <string name="panelMountFailed">Dieses Panel konnte nicht geöffnet werden.</string>
@@ -4679,6 +4682,7 @@
     <string name="projectFilesFaultUnknownKey">%2$s hat den Schlüssel %1$s, den eine Projektdatei nicht annimmt.</string>
     <string name="projectFilesFaultUnpaired">%2$s hat keine %1$s daneben.</string>
     <string name="projectFilesFaultsTitle">Fehler in den Dateien des Projekts bei %1$s</string>
+    <string name="projectFilesHeldPanel">Das Panel %1$s behält seine zuletzt hinzugefügte Version.</string>
     <string name="projectFilesHeldRule">Die Regel %1$s behält ihre zuletzt übernommene Version.</string>
     <string name="projectFilesHeldRunbook">Der Leitfaden %1$s behält seine zuletzt übernommene Version.</string>
     <string name="projectFilesHeldSettings">Die Einstellungen behalten ihre zuletzt übernommene Version.</string>
@@ -4689,6 +4693,10 @@
     <string name="projectFilesMergeChecksOn">Das Zusammenführen macht Überprüfungen für Pull Requests in diesem Repository zur Pflicht.</string>
     <string name="projectFilesMergeChecksRemoved">Das Zusammenführen setzt „Überprüfungen für Pull Requests verlangen“ auf den in der App gespeicherten Wert zurück.</string>
     <string name="projectFilesMergeOther">Das Zusammenführen ändert %1$s, das die App nicht liest.</string>
+    <string name="projectFilesMergePanelAdd">Das Zusammenführen fügt %2$s das Panel %1$s hinzu, ausgeschaltet.</string>
+    <string name="projectFilesMergePanelAddHere">Das Zusammenführen fügt diesem Projekt das Panel %1$s hinzu, ausgeschaltet.</string>
+    <string name="projectFilesMergePanelChange">Das Zusammenführen ändert das Panel %1$s; eine Version, die mehr lesen oder tun möchte, wartet auf dein Erlauben.</string>
+    <string name="projectFilesMergePanelRemove">Das Zusammenführen entfernt das Panel %1$s.</string>
     <string name="projectFilesMergePrompt">Das Zusammenführen ändert den Prompt der Regel %1$s.</string>
     <string name="projectFilesMergeRemove">Das Zusammenführen entfernt die Regel %1$s.</string>
     <string name="projectFilesMergeRigor">Das Zusammenführen setzt die Sorgfalt dieses Repositorys auf %1$s.</string>
@@ -6838,6 +6846,7 @@
     <string name="settingsModelsSummaryDecisionsUnanswered">Entscheidungen unbeantwortet</string>
     <string name="settingsModelsSummaryNew">%1$s neu</string>
     <string name="settingsModelsSummaryNotInUse">%1$s nicht in Gebrauch</string>
+    <string name="settingsOffPanelFromProject">Aus %1$s</string>
     <string name="settingsOutsideDataDelete">%1$s löschen</string>
     <string name="settingsOutsideDataDeleteButton">Löschen</string>
     <string name="settingsOutsideDataDescription">Ersetzt die %3$s, die dein erster Offizier und deine Crew gelesen haben, in jeder gespeicherten Unterhaltung durch eine Notiz, auf %1$s und auf den Computern, die deine Arbeit ausführen. Sie verschwinden außerdem von selbst %2$s Tage, nachdem sie gelesen wurden.</string>
@@ -6863,6 +6872,9 @@
     <string name="settingsPanelsNothing">Gerade nichts anzuzeigen</string>
     <string name="settingsPanelsOffIn">Aus in %1$s</string>
     <string name="settingsPanelsOffInFilter">Aus durch den Projektfilter</string>
+    <string name="settingsPanelsProjectMore">Sein Ordner hat sich bei %1$s geändert und möchte jetzt mehr lesen oder tun. Die Version, die du hinzugefügt hast, wird angezeigt, bis du diese erlaubst.</string>
+    <string name="settingsPanelsProjectPolicy">Nicht angezeigt: Deine Organisation hat ausgeschaltet, was die eigenen Dateien deiner Projekte mitbringen.</string>
+    <string name="settingsPanelsProjectWaiting">Sein Ordner hat sich bei %1$s in einer Änderung geändert, die du nicht zusammengeführt hast. Die Version, die du hinzugefügt hast, wird angezeigt, bis du diese Änderung übernimmst.</string>
     <string name="settingsPanelsProjects">Projekte</string>
     <string name="settingsPanelsProjectsLegend">%1$s anzeigen in</string>
     <string name="settingsPanelsProjectsOf">Projekte, in denen %1$s erscheint</string>
@@ -7391,7 +7403,7 @@
     <string name="settingsRunbooksProjectFileChanged">%1$s geändert</string>
     <string name="settingsRunbooksProjectFileRemoved">%1$s entfernt</string>
     <string name="settingsRunbooksProjectFrom">Aus %2$s bei %1$s</string>
-    <string name="settingsRunbooksProjectPanels">Er nennt die Panels %1$s, die ein Leitfaden aus einem Projekt noch nicht zeigt.</string>
+    <string name="settingsRunbooksProjectPanels">Er zeigt die Panels %1$s in diesem Projekt, solange er eingeschaltet ist.</string>
     <string name="settingsRunbooksProjectPolicy">Nicht verwendet: Deine Organisation hat Leitfäden aus den eigenen Dateien deiner Projekte ausgeschaltet.</string>
     <string name="settingsRunbooksProjectRemoved">Sein Ordner wurde bei %1$s in einer Änderung entfernt, die du nicht zusammengeführt hast. Übernehmen schaltet ihn aus.</string>
     <string name="settingsRunbooksProjectReplaces">Solange er an ist, ist %1$s für die Aufgaben dieses Projekts aus.</string>

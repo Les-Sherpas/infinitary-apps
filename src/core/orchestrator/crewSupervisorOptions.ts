@@ -309,6 +309,8 @@ export type CrewSupervisorOptions = {
     import("../projectFiles/projectRunbooks").ProjectRunbooks,
     "folderOf" | "projectOf"
   >;
+  /** The panels a repository's own folder brings, for the same line, which names each by its title. */
+  projectPanels?: Pick<import("../projectFiles/projectPanels").ProjectPanels, "views">;
   /**
    * The cancellable timer the home's limit on crewmate requests runs on
    * (`RequestLimit`), for deterministic checks. Absent, `setTimeout`.

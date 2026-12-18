@@ -313,7 +313,7 @@ import SwiftUI
     /// The channels the parent page may ask on: what the panel reads and does, never the files, the list or the status
     /// mark's buttons, which native code asks for itself.
     private static let pageAsks = Set(PhonePanelRequest.allCases).subtracting([
-        .pluginsFiles, .pluginsLibrary, .pluginsRetry, .pluginsUpdate, .pluginsAskAgain, .pluginsAskFirstmate, .pluginsPersonalList,
+        .pluginsFiles, .pluginsLibrary, .pluginsRetry, .pluginsUpdate, .pluginsAllow, .pluginsAskAgain, .pluginsAskFirstmate, .pluginsPersonalList,
         .shellPreferences, .pluginsAppPanels, .pluginsAppPanelFiles, .pluginsKeptFile,
     ])
 

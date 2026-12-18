@@ -114,6 +114,11 @@ export type FramedPanelContent = {
   failing?: NonNullable<PersonalExtensionView["failing"]>;
   /** The version a crewmate is building, drawn out of sight ("Built apart"). */
   draft?: true;
+  /**
+   * A newer version of a project's panel asks to read or do more
+   * (docs/project-files.md, "Panels"): the window draws why, and Allow.
+   */
+  asksMore?: { project: string };
 };
 
 /**
@@ -138,6 +143,7 @@ export function FramedPanelStatus({
         ...(content.failing ? { failing: content.failing } : {}),
         ...(content.paused ? { paused: content.paused } : {}),
         ...(content.integrationAsks ? { integrationAsks: content.integrationAsks } : {}),
+        ...(content.asksMore ? { asksMore: content.asksMore } : {}),
       }}
     />
   );

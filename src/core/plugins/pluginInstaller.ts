@@ -619,6 +619,11 @@ export async function checkPluginTree(
   options: {
     /** A panel inside a runbook, whose runbook names its author and version. */
     inRunbook?: boolean;
+    /**
+     * A panel from a repository's own `.infinitary` folder, whose repository
+     * and commit name its maker and version (docs/project-files.md, "Panels").
+     */
+    inProject?: boolean;
   } = {},
 ): Promise<CheckedPlugin | { refusal: string }> {
   let raw: unknown;
@@ -634,7 +639,7 @@ export async function checkPluginTree(
     };
   }
   const manifest = parsed.data;
-  if (!options.inRunbook && (!manifest.name || !manifest.version)) {
+  if (!options.inRunbook && !options.inProject && (!manifest.name || !manifest.version)) {
     return {
       refusal: "its manifest.json names no author name and version, which adding one needs.",
     };
@@ -642,9 +647,11 @@ export async function checkPluginTree(
   if (await isFile(join(dir, PERSONAL_ENTRY_FILES.server))) {
     return {
       // i18n-exempt: a refusal served to the agent and shown in the developer-only Observe view, which stays English
-      refusal: options.inRunbook
-        ? "it ships server code (server.ts), and a panel inside a runbook may not run code of its own in the app."
-        : "it ships server code (server.ts), and a panel added from elsewhere may not run code of its own in the app.",
+      refusal: options.inProject
+        ? "it ships server code (server.ts), and a panel from a project's folder may not run code of its own in the app."
+        : options.inRunbook
+          ? "it ships server code (server.ts), and a panel inside a runbook may not run code of its own in the app."
+          : "it ships server code (server.ts), and a panel added from elsewhere may not run code of its own in the app.",
     };
   }
   if (!(await isFile(join(dir, PERSONAL_ENTRY_FILES.panel)))) {

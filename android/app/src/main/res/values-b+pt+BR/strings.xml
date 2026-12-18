@@ -3599,6 +3599,8 @@
     <string name="nowPanelTagsChooseProject">Escolha um projeto para ver as etiquetas dele</string>
     <string name="nowPanelTagsNoProject">Nenhum projeto tem etiquetas ainda</string>
     <string name="nowPanelTagsNoneYet">%1$s ainda não tem etiquetas</string>
+    <string name="panelAllow">Permitir</string>
+    <string name="panelAsksMore">Uma versão mais nova de %1$s pede para ler ou fazer mais. Este painel continua mostrando a versão que você adicionou até você permitir a nova.</string>
     <string name="panelBackgroundExited">O trabalho em segundo plano deste painel parou.</string>
     <string name="panelBackgroundPaused">O trabalho em segundo plano deste painel está pausado: ele foi feito para uma versão anterior do app.</string>
     <string name="panelBackgroundStopped">O trabalho em segundo plano deste painel parou de responder.</string>
@@ -3713,6 +3715,7 @@
     <string name="panelMarkDeclined">Você escolheu Agora não no %1$s</string>
     <string name="panelMarkDetails">Sobre %1$s</string>
     <string name="panelMarkFailing">As leituras em segundo plano falham desde %1$s</string>
+    <string name="panelMarkMore">A versão nova pede mais</string>
     <string name="panelMarkPaused">Trabalho em segundo plano pausado</string>
     <string name="panelMarkStopped">Trabalho em segundo plano parado</string>
     <string name="panelMountFailed">Não foi possível abrir este painel.</string>
@@ -4831,6 +4834,7 @@
     <string name="projectFilesFaultUnknownKey">%2$s tem a chave %1$s, que um arquivo de projeto não aceita.</string>
     <string name="projectFilesFaultUnpaired">%2$s não tem %1$s ao lado.</string>
     <string name="projectFilesFaultsTitle">Problemas nos arquivos do projeto no commit %1$s</string>
+    <string name="projectFilesHeldPanel">O painel %1$s mantém a última versão adicionada.</string>
     <string name="projectFilesHeldRule">A regra %1$s mantém a última versão aplicada.</string>
     <string name="projectFilesHeldRunbook">O manual %1$s mantém a última versão aplicada.</string>
     <string name="projectFilesHeldSettings">Os ajustes mantêm a última versão aplicada.</string>
@@ -4841,6 +4845,10 @@
     <string name="projectFilesMergeChecksOn">A mesclagem passa a exigir verificações nas solicitações de pull deste repositório.</string>
     <string name="projectFilesMergeChecksRemoved">A mesclagem devolve Exigir verificações nas solicitações de pull ao valor salvo no app.</string>
     <string name="projectFilesMergeOther">Mesclar altera %1$s, que o app não lê.</string>
+    <string name="projectFilesMergePanelAdd">Mesclar adiciona o painel %1$s a %2$s, desativado.</string>
+    <string name="projectFilesMergePanelAddHere">Mesclar adiciona o painel %1$s a este projeto, desativado.</string>
+    <string name="projectFilesMergePanelChange">Mesclar altera o painel %1$s; uma versão que pede para ler ou fazer mais espera você permitir.</string>
+    <string name="projectFilesMergePanelRemove">Mesclar remove o painel %1$s.</string>
     <string name="projectFilesMergePrompt">Mesclar altera o prompt da regra %1$s.</string>
     <string name="projectFilesMergeRemove">Mesclar remove a regra %1$s.</string>
     <string name="projectFilesMergeRigor">A mesclagem define o cuidado deste repositório como %1$s.</string>
@@ -7066,6 +7074,7 @@
     <string name="settingsModelsSummaryDecisionsUnanswered">decisões sem resposta</string>
     <string name="settingsModelsSummaryNew">novos: %1$s</string>
     <string name="settingsModelsSummaryNotInUse">sem uso: %1$s</string>
+    <string name="settingsOffPanelFromProject">De %1$s</string>
     <string name="settingsOutsideDataDelete">Excluir %1$s</string>
     <string name="settingsOutsideDataDeleteButton">Excluir</string>
     <string name="settingsOutsideDataDescription">Substitui por uma nota o %3$s que seu imediato e sua tripulação leram, em cada conversa salva, em %1$s e nos computadores que executam seu trabalho. Ele também some sozinho %2$s dias depois de ser lido.</string>
@@ -7091,6 +7100,9 @@
     <string name="settingsPanelsNothing">Nada para mostrar agora</string>
     <string name="settingsPanelsOffIn">Desligado em %1$s</string>
     <string name="settingsPanelsOffInFilter">Desligado pelo filtro de projeto</string>
+    <string name="settingsPanelsProjectMore">A pasta dele mudou no commit %1$s e agora pede para ler ou fazer mais. A versão que você adicionou aparece até você permitir esta.</string>
+    <string name="settingsPanelsProjectPolicy">Não mostrados: sua organização desativou o que os próprios arquivos dos seus projetos trazem.</string>
+    <string name="settingsPanelsProjectWaiting">A pasta dele mudou no commit %1$s, em uma alteração que você não mesclou. A versão que você adicionou aparece até você aplicar esta alteração.</string>
     <string name="settingsPanelsProjects">Projetos</string>
     <string name="settingsPanelsProjectsLegend">Mostrar %1$s em</string>
     <string name="settingsPanelsProjectsOf">Projetos em que %1$s aparece</string>
@@ -7637,7 +7649,7 @@
     <string name="settingsRunbooksProjectFileChanged">%1$s alterado</string>
     <string name="settingsRunbooksProjectFileRemoved">%1$s removido</string>
     <string name="settingsRunbooksProjectFrom">De %2$s, no commit %1$s</string>
-    <string name="settingsRunbooksProjectPanels">Ele nomeia os painéis %1$s, que um manual de projeto ainda não mostra.</string>
+    <string name="settingsRunbooksProjectPanels">Ele mostra os painéis %1$s neste projeto enquanto está ativado.</string>
     <string name="settingsRunbooksProjectPolicy">Não usado: sua organização desativou os manuais dos próprios arquivos dos seus projetos.</string>
     <string name="settingsRunbooksProjectRemoved">A pasta dele foi removida no commit %1$s, em uma alteração que você não mesclou. Aplicar o desativa.</string>
     <string name="settingsRunbooksProjectReplaces">Enquanto ele estiver ativado, %1$s fica desativado nas tarefas deste projeto.</string>

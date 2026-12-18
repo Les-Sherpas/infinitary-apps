@@ -45,16 +45,33 @@ const PLAIN_FILE = /^100(644|755)$/;
  * The runbook folders at a commit, at most `PROJECT_RUNBOOK_FOLDERS`: those
  * in `first` (the ones already added), then by name; any past it is a fault.
  */
-export async function listRunbookFolders(
+export function listRunbookFolders(
   repoDir: string,
   commit: string,
   first: ReadonlySet<string> = new Set(),
 ): Promise<RunbookFolderListing> {
-  const listing = await git(
+  return listFolders(
     repoDir,
-    ["ls-tree", "-z", commit, "--", `${PROJECT_RUNBOOKS_FOLDER}/`],
-    { trim: false },
+    commit,
+    PROJECT_RUNBOOKS_FOLDER,
+    first,
+    (folder) => runbookIdSchema.safeParse(folder).success,
   );
+}
+
+/**
+ * The folders under `root` at a commit, at most `PROJECT_RUNBOOK_FOLDERS`:
+ * those in `first`, then by name. A file, a link, a name `named` refuses or
+ * one past the count is a fault.
+ */
+export async function listFolders(
+  repoDir: string,
+  commit: string,
+  root: string,
+  first: ReadonlySet<string>,
+  named: (folder: string) => boolean,
+): Promise<RunbookFolderListing> {
+  const listing = await git(repoDir, ["ls-tree", "-z", commit, "--", `${root}/`], { trim: false });
   const found: { folder: string; tree: string }[] = [];
   const faults: ProjectFileFault[] = [];
   for (const entry of listing.split("\0")) {
@@ -62,10 +79,10 @@ export async function listRunbookFolders(
     const tab = entry.indexOf("\t");
     const [, type, object] = entry.slice(0, tab).trim().split(/\s+/);
     const path = entry.slice(tab + 1);
-    const folder = path.slice(PROJECT_RUNBOOKS_FOLDER.length + 1);
+    const folder = path.slice(root.length + 1);
     if (type !== "tree" || !object) faults.push({ kind: "unknown-file", path });
     // git holds any name, `..` included, and the folder's name becomes a path in the data folder.
-    else if (!runbookIdSchema.safeParse(folder).success) faults.push({ kind: "bad-key", path });
+    else if (!named(folder)) faults.push({ kind: "bad-key", path });
     else found.push({ folder, tree: object });
   }
   const kept = [
@@ -73,7 +90,7 @@ export async function listRunbookFolders(
     ...found.filter(({ folder }) => !first.has(folder)),
   ];
   for (const { folder } of kept.splice(PROJECT_RUNBOOK_FOLDERS))
-    faults.push({ kind: "unknown-file", path: folderPath(folder) });
+    faults.push({ kind: "unknown-file", path: `${root}/${folder}` });
   return { trees: new Map(kept.map(({ folder, tree }) => [folder, tree])), faults };
 }
 
@@ -82,9 +99,10 @@ export async function runbookTreeAt(
   repoDir: string,
   commit: string,
   folder: string,
+  root: string = PROJECT_RUNBOOKS_FOLDER,
 ): Promise<string | undefined> {
   // git peels `<rev>:<path>` with ^{tree} only as a path, so the type is asked for apart.
-  const listing = await git(repoDir, ["ls-tree", "-z", commit, "--", folderPath(folder)], {
+  const listing = await git(repoDir, ["ls-tree", "-z", commit, "--", `${root}/${folder}`], {
     trim: false,
   }).catch(() => "");
   const [head] = listing.split("\0");
@@ -106,7 +124,9 @@ export async function writeRunbookTree(
   folder: string,
   tree: string,
   into: string,
+  root: string = PROJECT_RUNBOOKS_FOLDER,
 ): Promise<{ written: true } | { faults: ProjectFileFault[] }> {
+  const at = `${root}/${folder}`;
   const listing = await git(repoDir, ["ls-tree", "-r", "-z", "--long", tree], { trim: false });
   const files: { to: string; object: string }[] = [];
   const faults: ProjectFileFault[] = [];
@@ -117,21 +137,21 @@ export async function writeRunbookTree(
     const [mode, type, object, size] = entry.slice(0, tab).trim().split(/\s+/);
     const path = entry.slice(tab + 1);
     if (type !== "blob" || !object || !mode || !PLAIN_FILE.test(mode)) {
-      faults.push({ kind: "not-text", path: `${folderPath(folder)}/${path}` });
+      faults.push({ kind: "not-text", path: `${at}/${path}` });
       continue;
     }
     let to: string;
     try {
       to = runbookPath(into, path);
     } catch {
-      faults.push({ kind: "unknown-file", path: `${folderPath(folder)}/${path}` });
+      faults.push({ kind: "unknown-file", path: `${at}/${path}` });
       continue;
     }
     bytes += Number(size) || 0;
     files.push({ to, object });
   }
   if (files.length > PLUGIN_FILE_CAP || bytes > PLUGIN_BYTES_CAP)
-    faults.push({ kind: "too-large", path: folderPath(folder), limit: PLUGIN_BYTES_CAP });
+    faults.push({ kind: "too-large", path: at, limit: PLUGIN_BYTES_CAP });
   if (faults.length > 0) return { faults };
   await rm(into, { recursive: true, force: true });
   await mkdir(into, { recursive: true });
@@ -254,6 +274,7 @@ export async function runbookTreeChanges(
   folder: string,
   before: string,
   after: string,
+  root: string = PROJECT_RUNBOOKS_FOLDER,
 ): Promise<NonNullable<ProjectRunbookView["waiting"]>["files"]> {
   const out = await git(repoDir, ["diff", "--name-status", "-z", "--no-renames", before, after], {
     trim: false,
@@ -276,7 +297,7 @@ export async function runbookTreeChanges(
     const was = change === "add" ? undefined : await text(before);
     const now = change === "remove" ? undefined : await text(after);
     files.push({
-      path: `${folderPath(folder)}/${path}`,
+      path: `${root}/${folder}/${path}`,
       change,
       ...(was !== undefined ? { before: was } : {}),
       ...(now !== undefined ? { after: now } : {}),

@@ -327,6 +327,8 @@ import SwiftUI
             switch press {
             case .retry: _ = try? await session.panelAsk(.pluginsRetry, [.string(panel.id)])
             case .update: _ = try? await session.panelAsk(.pluginsUpdate, [.string(panel.id)])
+            // A project panel's newer version asks for more: the computer puts up its add card.
+            case .allow: _ = try? await session.panelAsk(.pluginsAllow, [.string(panel.id)])
             case .askFirstmate: _ = try? await session.panelAsk(.pluginsAskFirstmate, [.string(panel.id)])
             case .askAgain(let integration, let action):
                 _ = try? await session.panelAsk(.pluginsAskAgain, [.string(panel.id), .string(integration), .string(action)])

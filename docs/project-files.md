@@ -1,6 +1,6 @@
 # Project files
 
-A repository can keep automation rules, runbooks and some of its own settings beside its code, in a `.infinitary` folder at its root.
+A repository can keep automation rules, runbooks, panels and some of its own settings beside its code, in a `.infinitary` folder at its root.
 The app reads that folder as committed on the repository's default branch, turns each rule in it into an automation of the project the repository is in, and lays the settings over the repository's own.
 A rule runs, and a setting applies, only as the captain approved it: by merging the change that wrote it, or by an Apply in Settings.
 While a working branch is set, a merged change applies once it reaches the default branch, and waits for Apply if it gets there in one squashed commit.
@@ -18,6 +18,10 @@ Everything the app grants stays in the app; a file can declare a rule but never 
     release/             one runbook of the project, by its folder's name
       runbook.json       its manifest
       firstmate.md       and the files the manifest names
+  panels/
+    deploys/             one panel of the project, by its folder's name
+      manifest.json      its manifest
+      panel.tsx          and its code
 ```
 
 A rule is a pair: `rules/<key>.json` and `rules/<key>.md`, where the file name is the rule's key.
@@ -142,7 +146,7 @@ Each folder under `.infinitary/runbooks/` is one runbook for the project the rep
 Its `runbook.json` takes the bundle's manifest (docs/runbooks.md) with its `id` equal to the folder's name; its author is the repository and its version the commit.
 It may not declare `wakes`, `offers`, `startsOff`, `projects` or `naming`: each is refused by name, as a fault.
 `replaces` may name only a built-in runbook, which it turns off for its own project's tasks while it is on.
-A manifest naming `panels` still reads, its panels listed as not shown, since a project's runbook shows none yet.
+A manifest naming `panels` lists folders inside the runbook's own folder, each checked and shown as a project's panel is ("Panels").
 A folder holds at most 400 files and 8 MB, of plain files only; its 64 KB cap per file does not apply.
 A repository brings at most 20 runbooks (`PROJECT_RUNBOOK_FOLDERS`), those already added first and then by name, since each is written to the data folder before anyone adds it; every folder past that is a fault.
 A folder's name is lowercase words joined by hyphens, and a folder or file whose name leaves the folder it is in is a fault and is never written.
@@ -166,6 +170,33 @@ The first mate's guide index lists it last, naming its project.
 A computer that runs work gets the same text and skills inside the task when it lists the `project-runbooks` contract change; an older one takes no turn of such a task until it updates.
 An administrator's `disableRepositorySkills`, the home's or the task's computer's, serves none, and each row says why (docs/managed-policy.md).
 
+## Panels
+
+Each folder under `.infinitary/panels/` is one panel for the project the repository is in, read whole from the default branch by `ProjectPanels` (`src/core/projectFiles/projectPanels.ts`), the one writer of `<userData>/project-panels/`.
+It is checked as an added panel is (docs/ui-plugins.md), from its own `manifest.json` and code, and needs no `name` or `version`: its author is the repository and its version the commit.
+A tree holding `server.ts` is refused by name, since a panel from a project's folder may not run code of its own in the app, and so is any other refusal the panel check names; each shows as a fault of the folder.
+A folder's name is lowercase words joined by hyphens, at most 39 characters, and a repository brings at most 20 panel folders, those already added first and then by name, with the same per-folder caps as a runbook's.
+
+A panel arrives off and draws nothing; none of its code is built before the captain adds it.
+Turning it on in Settings → Panels, under From your projects, puts up the host's add card, which names the repository and commit (From) and what it reads, which integrations it calls, which task moves it makes and which settings it changes.
+The captain's Add it copies the version the card showed into the data folder and records those grants; only that kept copy draws, and its first add sets it to show in its own project only (`panelProjects`, docs/personal-panels.md).
+Its id on the rails joins its folder's name and a mark of its repository, so two repositories' panels of one name never clash with each other or with a panel of the captain's own.
+Its saved data and settings are keyed by its repository and folder, so they stay across a new version and across the panel being turned off and on.
+
+A later version within the agreed grants follows the runbooks' rule ("Runbooks"): it replaces the kept copy at once when every commit that touched its folder since the kept one landed through a merge the captain clicked, and otherwise waits for Apply in Settings → Panels.
+A version that asks to read or do more than was agreed never replaces the kept copy by any merge.
+The kept copy draws on, its status mark on the rail says a newer version asks for more, and Allow there or in Settings → Panels puts up the add card naming the new grants; Add it draws the new version and records them.
+A faulty version holds back only its own panel, whose kept copy keeps drawing.
+A removed folder of a panel that is on waits for Apply, and Apply removes it; one that is off goes at once.
+
+A project's panel draws only while its repository is in the project it was added in.
+The panels switch in Settings → General and safe mode take project panels away with the rest, and the list of panels not shown names each one with its project.
+An administrator's `disableRepositorySkills` shows none, and Settings → Panels says why (docs/managed-policy.md).
+The phone's Panels tab draws a project's panel as the computer does, with its project's name as the owner word in its header, and its status mark's Allow sends `inf:plugins:allow` to the computer.
+
+A panel a project runbook lists is added with its runbook: the runbook's add card names the panel's reads and grants beside the runbook's, and Add it records both.
+It draws while its runbook is on, in that project; a later version of the runbook whose panels ask for more never applies by merge, and its Allow puts the runbook's add card up again while the runbook's kept copy serves.
+
 ## Projects and moves
 
 A file rule belongs to the project its repository is in.
@@ -176,6 +207,7 @@ A repository joining the app brings its rules turned off, each waiting for the c
 Its runbooks follow it the same way: a move forgets each one's switch and kept copy, so it arrives off in the new project and its add card asks again, and the move card and the setup card count them.
 An add card still up names the project it was raised in, so it goes with the move and its Add it adds nothing.
 A repository taken off the app stops its runbooks at once, their copies and switches gone, with one feed line.
+Its panels follow too: a move leaves each one's saved data and puts it back to offered, off, in the new project, and a repository taken off the app takes its panels off the rails at once and clears their saved data and kept copies.
 
 ## In Settings and on the phone
 
@@ -198,6 +230,7 @@ The phone's rule page shows the source line, the waiting change and Apply.
 The merge card's host strip says what merging does to the repository's rules, one sentence each, from the paths the change touches under `.infinitary/`, such as "Merging changes the Outside intake rule's prompt."
 A change to `settings.json` says what it does to each setting, such as "Merging sets this repository's rigor to Careful.", "Merging sets this repository's working branch to staging." or "Merging returns this repository's scope to the one saved in the app.", and names only the file when either version is faulty.
 A change to a runbook's folder says what it does to that runbook: "Merging adds the Release runbook to Harbour; it arrives off.", "Merging changes the Release runbook's first-mate guide." or "Merging removes the Release runbook."
+A change to a panel's folder says the same of that panel: "Merging adds the Deploys panel to Harbour; it arrives off.", "Merging changes the Deploys panel; a version that asks to read or do more waits for your Allow." or "Merging removes the Deploys panel."
 The paths and settings are read with the change's lines (`WorkspaceService.changeLines`, `projectFolderChanges`).
 
 ## What the first mate hears

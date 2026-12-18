@@ -2996,6 +2996,8 @@
 "nowPanelTagsChooseProject" = "Escolha um projeto para ver as etiquetas dele";
 "nowPanelTagsNoProject" = "Nenhum projeto tem etiquetas ainda";
 "nowPanelTagsNoneYet" = "%1$@ ainda não tem etiquetas";
+"panelAllow" = "Permitir";
+"panelAsksMore" = "Uma versão mais nova de %1$@ pede para ler ou fazer mais. Este painel continua mostrando a versão que você adicionou até você permitir a nova.";
 "panelBackgroundExited" = "O trabalho em segundo plano deste painel parou.";
 "panelBackgroundPaused" = "O trabalho em segundo plano deste painel está pausado: ele foi feito para uma versão anterior do app.";
 "panelBackgroundStopped" = "O trabalho em segundo plano deste painel parou de responder.";
@@ -3100,6 +3102,7 @@
 "panelMarkDeclined" = "Você escolheu Agora não no %1$@";
 "panelMarkDetails" = "Sobre %1$@";
 "panelMarkFailing" = "As leituras em segundo plano falham desde %1$@";
+"panelMarkMore" = "A versão nova pede mais";
 "panelMarkPaused" = "Trabalho em segundo plano pausado";
 "panelMarkStopped" = "Trabalho em segundo plano parado";
 "panelMountFailed" = "Não foi possível abrir este painel.";
@@ -4068,6 +4071,7 @@
 "projectFilesFaultUnknownKey" = "%2$@ tem a chave %1$@, que um arquivo de projeto não aceita.";
 "projectFilesFaultUnpaired" = "%2$@ não tem %1$@ ao lado.";
 "projectFilesFaultsTitle" = "Problemas nos arquivos do projeto no commit %1$@";
+"projectFilesHeldPanel" = "O painel %1$@ mantém a última versão adicionada.";
 "projectFilesHeldRule" = "A regra %1$@ mantém a última versão aplicada.";
 "projectFilesHeldRunbook" = "O manual %1$@ mantém a última versão aplicada.";
 "projectFilesHeldSettings" = "Os ajustes mantêm a última versão aplicada.";
@@ -4078,6 +4082,10 @@
 "projectFilesMergeChecksOn" = "A mesclagem passa a exigir verificações nas solicitações de pull deste repositório.";
 "projectFilesMergeChecksRemoved" = "A mesclagem devolve Exigir verificações nas solicitações de pull ao valor salvo no app.";
 "projectFilesMergeOther" = "Mesclar altera %1$@, que o app não lê.";
+"projectFilesMergePanelAdd" = "Mesclar adiciona o painel %1$@ a %2$@, desativado.";
+"projectFilesMergePanelAddHere" = "Mesclar adiciona o painel %1$@ a este projeto, desativado.";
+"projectFilesMergePanelChange" = "Mesclar altera o painel %1$@; uma versão que pede para ler ou fazer mais espera você permitir.";
+"projectFilesMergePanelRemove" = "Mesclar remove o painel %1$@.";
 "projectFilesMergePrompt" = "Mesclar altera o prompt da regra %1$@.";
 "projectFilesMergeRemove" = "Mesclar remove a regra %1$@.";
 "projectFilesMergeRigor" = "A mesclagem define o cuidado deste repositório como %1$@.";
@@ -5923,6 +5931,7 @@
 "settingsModelsSummaryDecisionsUnanswered" = "decisões sem resposta";
 "settingsModelsSummaryNew" = "novos: %1$@";
 "settingsModelsSummaryNotInUse" = "sem uso: %1$@";
+"settingsOffPanelFromProject" = "De %1$@";
 "settingsOutsideDataDelete" = "Excluir %1$@";
 "settingsOutsideDataDeleteButton" = "Excluir";
 "settingsOutsideDataDescription" = "Substitui por uma nota o %3$@ que seu imediato e sua tripulação leram, em cada conversa salva, em %1$@ e nos computadores que executam seu trabalho. Ele também some sozinho %2$@ dias depois de ser lido.";
@@ -5948,6 +5957,9 @@
 "settingsPanelsNothing" = "Nada para mostrar agora";
 "settingsPanelsOffIn" = "Desligado em %1$@";
 "settingsPanelsOffInFilter" = "Desligado pelo filtro de projeto";
+"settingsPanelsProjectMore" = "A pasta dele mudou no commit %1$@ e agora pede para ler ou fazer mais. A versão que você adicionou aparece até você permitir esta.";
+"settingsPanelsProjectPolicy" = "Não mostrados: sua organização desativou o que os próprios arquivos dos seus projetos trazem.";
+"settingsPanelsProjectWaiting" = "A pasta dele mudou no commit %1$@, em uma alteração que você não mesclou. A versão que você adicionou aparece até você aplicar esta alteração.";
 "settingsPanelsProjects" = "Projetos";
 "settingsPanelsProjectsLegend" = "Mostrar %1$@ em";
 "settingsPanelsProjectsOf" = "Projetos em que %1$@ aparece";
@@ -6404,7 +6416,7 @@
 "settingsRunbooksProjectFileChanged" = "%1$@ alterado";
 "settingsRunbooksProjectFileRemoved" = "%1$@ removido";
 "settingsRunbooksProjectFrom" = "De %2$@, no commit %1$@";
-"settingsRunbooksProjectPanels" = "Ele nomeia os painéis %1$@, que um manual de projeto ainda não mostra.";
+"settingsRunbooksProjectPanels" = "Ele mostra os painéis %1$@ neste projeto enquanto está ativado.";
 "settingsRunbooksProjectPolicy" = "Não usado: sua organização desativou os manuais dos próprios arquivos dos seus projetos.";
 "settingsRunbooksProjectRemoved" = "A pasta dele foi removida no commit %1$@, em uma alteração que você não mesclou. Aplicar o desativa.";
 "settingsRunbooksProjectReplaces" = "Enquanto ele estiver ativado, %1$@ fica desativado nas tarefas deste projeto.";

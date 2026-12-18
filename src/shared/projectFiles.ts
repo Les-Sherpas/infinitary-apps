@@ -50,6 +50,20 @@ export function runbookFolderOf(path: string): string | undefined {
   return match?.[1];
 }
 
+/**
+ * Where a repository's own panels live (docs/project-files.md, "Panels"):
+ * each folder under it is one panel of the repository's project, read
+ * whole by its own reader (`src/core/projectFiles/projectPanels.ts`), as a
+ * runbook's folder is.
+ */
+export const PROJECT_PANELS_FOLDER = `${PROJECT_FOLDER}/panels`;
+
+/** Which panel folder a path is inside, or undefined for any other path. */
+export function panelFolderOf(path: string): string | undefined {
+  const match = /^\.infinitary\/panels\/([^/]+)(?:\/|$)/.exec(path);
+  return match?.[1];
+}
+
 /** The most one file may hold, so a stray large file never reaches a prompt. */
 export const PROJECT_FILE_MAX_BYTES = 64 * 1024;
 
@@ -442,7 +456,12 @@ export function parseProjectFolder(
   const faults: ProjectFileFault[] = [];
   const keys = new Set<string>();
   for (const path of files.keys()) {
-    if (path === PROJECT_SETTINGS_PATH || runbookFolderOf(path) !== undefined) continue;
+    if (
+      path === PROJECT_SETTINGS_PATH ||
+      runbookFolderOf(path) !== undefined ||
+      panelFolderOf(path) !== undefined
+    )
+      continue;
     const key = ruleKeyOf(path);
     if (key) keys.add(key);
     else if (path.startsWith(`${PROJECT_RULES_FOLDER}/`) && /\.(json|md)$/.test(path))
@@ -548,6 +567,7 @@ export type ProjectFileReach =
       /** The changed files' paths inside its folder, sorted. */
       files: string[];
     }
+  | { kind: "panel"; folder: string; change: "add" | "remove" | "edit" }
   | { kind: "other"; path: string };
 
 export function projectFileReach(changes: readonly ProjectFileChange[]): ProjectFileReach[] {
@@ -558,11 +578,18 @@ export function projectFileReach(changes: readonly ProjectFileChange[]): Project
   const reach: ProjectFileReach[] = [];
   const runbooks = new Map<string, ProjectFileChange["change"] | "edit">();
   const runbookFiles = new Map<string, string[]>();
+  const panels = new Map<string, ProjectFileChange["change"] | "edit">();
   for (const { path, change } of changes) {
     if (!path.startsWith(`${PROJECT_FOLDER}/`)) continue;
     const key = ruleKeyOf(path);
     const folder = runbookFolderOf(path);
-    if (folder !== undefined) {
+    const panel = panelFolderOf(path);
+    if (panel !== undefined) {
+      // Its manifest says whether the panel comes or goes; any other file only changes it.
+      if (path === `${PROJECT_PANELS_FOLDER}/${panel}/manifest.json` && change !== "edit")
+        panels.set(panel, change);
+      else if (!panels.has(panel)) panels.set(panel, "edit");
+    } else if (folder !== undefined) {
       // Its manifest says whether the runbook comes or goes; any other file only changes it.
       const manifest = path === `${PROJECT_RUNBOOKS_FOLDER}/${folder}/runbook.json`;
       runbookFiles.set(folder, [
@@ -606,5 +633,8 @@ export function projectFileReach(changes: readonly ProjectFileChange[]): Project
         files: [...(runbookFiles.get(folder) ?? [])].sort(),
       }),
     );
-  return [...ruled, ...runbooked, ...reach];
+  const paneled = [...panels.entries()]
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([folder, change]): ProjectFileReach => ({ kind: "panel", folder, change }));
+  return [...ruled, ...runbooked, ...paneled, ...reach];
 }

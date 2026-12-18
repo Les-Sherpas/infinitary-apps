@@ -2996,6 +2996,8 @@
 "nowPanelTagsChooseProject" = "选择一个项目以查看它的标签";
 "nowPanelTagsNoProject" = "还没有项目有标签";
 "nowPanelTagsNoneYet" = "%1$@ 还没有标签";
+"panelAllow" = "允许";
+"panelAsksMore" = "来自 %1$@ 的新版本要求读取或执行更多内容。在你允许新版本之前，这个面板继续显示你添加的版本。";
 "panelBackgroundExited" = "这个面板的后台工作已停止。";
 "panelBackgroundPaused" = "这个面板的后台工作已暂停：它是为较早版本的应用制作的。";
 "panelBackgroundStopped" = "这个面板的后台工作停止响应了。";
@@ -3100,6 +3102,7 @@
 "panelMarkDeclined" = "你在 %1$@ 上选择了“暂不”";
 "panelMarkDetails" = "关于%1$@";
 "panelMarkFailing" = "后台读取自 %1$@ 起一直失败";
+"panelMarkMore" = "新版本要求更多权限";
 "panelMarkPaused" = "后台工作已暂停";
 "panelMarkStopped" = "后台工作已停止";
 "panelMountFailed" = "无法打开这个面板。";
@@ -4068,6 +4071,7 @@
 "projectFilesFaultUnknownKey" = "%2$@ 含有键 %1$@，项目文件不接受它。";
 "projectFilesFaultUnpaired" = "%2$@ 旁边没有 %1$@。";
 "projectFilesFaultsTitle" = "项目文件在提交 %1$@ 中有问题";
+"projectFilesHeldPanel" = "面板“%1$@”保留上次添加的版本。";
 "projectFilesHeldRule" = "规则“%1$@”保留上次应用的版本。";
 "projectFilesHeldRunbook" = "操作手册“%1$@”保留上次应用的版本。";
 "projectFilesHeldSettings" = "设置保留上次应用的版本。";
@@ -4078,6 +4082,10 @@
 "projectFilesMergeChecksOn" = "合并后，此仓库要求拉取请求检查。";
 "projectFilesMergeChecksRemoved" = "合并后，“要求拉取请求检查”恢复为应用中保存的值。";
 "projectFilesMergeOther" = "合并会更改 %1$@，应用不会读取该文件。";
+"projectFilesMergePanelAdd" = "合并会把面板“%1$@”添加到 %2$@，并保持关闭。";
+"projectFilesMergePanelAddHere" = "合并会把面板“%1$@”添加到此项目，并保持关闭。";
+"projectFilesMergePanelChange" = "合并会更改面板“%1$@”；要求读取或执行更多内容的版本会等待你允许。";
+"projectFilesMergePanelRemove" = "合并会移除面板“%1$@”。";
 "projectFilesMergePrompt" = "合并会更改规则“%1$@”的提示词。";
 "projectFilesMergeRemove" = "合并会移除规则“%1$@”。";
 "projectFilesMergeRigor" = "合并后，此仓库的把关设为%1$@。";
@@ -5923,6 +5931,7 @@
 "settingsModelsSummaryDecisionsUnanswered" = "决定：无人作答";
 "settingsModelsSummaryNew" = "%1$@ 个新模型";
 "settingsModelsSummaryNotInUse" = "%1$@ 个未使用";
+"settingsOffPanelFromProject" = "来自 %1$@";
 "settingsOutsideDataDelete" = "删除 %1$@";
 "settingsOutsideDataDeleteButton" = "删除";
 "settingsOutsideDataDescription" = "在 %1$@ 以及运行你工作的电脑上的每一段已保存的对话中，把你的大副和船员读过的 %3$@替换成一条说明。它在被读取 %2$@ 天后也会自行删除。";
@@ -5948,6 +5957,9 @@
 "settingsPanelsNothing" = "目前没有可显示的内容";
 "settingsPanelsOffIn" = "在 %1$@ 中关闭";
 "settingsPanelsOffInFilter" = "因项目筛选关闭";
+"settingsPanelsProjectMore" = "它的文件夹在提交 %1$@ 中被更改，现在要求读取或执行更多内容。在你允许此版本之前，仍显示你添加的版本。";
+"settingsPanelsProjectPolicy" = "不显示：你的组织关闭了来自你项目自身文件的内容。";
+"settingsPanelsProjectWaiting" = "它的文件夹在提交 %1$@ 中被更改，该更改不是你合并的。在你应用此更改之前，仍显示你添加的版本。";
 "settingsPanelsProjects" = "项目";
 "settingsPanelsProjectsLegend" = "在以下项目显示 %1$@";
 "settingsPanelsProjectsOf" = "显示 %1$@ 的项目";
@@ -6404,7 +6416,7 @@
 "settingsRunbooksProjectFileChanged" = "已更改 %1$@";
 "settingsRunbooksProjectFileRemoved" = "已移除 %1$@";
 "settingsRunbooksProjectFrom" = "来自 %2$@，提交 %1$@";
-"settingsRunbooksProjectPanels" = "它列出了面板 %1$@，但项目的操作手册暂时还不会显示面板。";
+"settingsRunbooksProjectPanels" = "开启时，它会在此项目中显示面板 %1$@。";
 "settingsRunbooksProjectPolicy" = "未使用：你的组织关闭了来自你项目自身文件的操作手册。";
 "settingsRunbooksProjectRemoved" = "它的文件夹在提交 %1$@ 中被移除，该更改不是你合并的。应用会关闭它。";
 "settingsRunbooksProjectReplaces" = "它开启期间，%1$@ 在此项目的任务中保持关闭。";

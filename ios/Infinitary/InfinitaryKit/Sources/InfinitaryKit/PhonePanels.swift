@@ -10,6 +10,8 @@ public struct PhonePanel: Decodable, Sendable, Equatable, Identifiable {
     public struct Server: Decodable, Sendable, Equatable { public let actions: [String] }
     public struct Stopped: Decodable, Sendable, Equatable { public let reason: String }
     public struct Paused: Decodable, Sendable, Equatable { public let asked: Bool }
+    /// The project whose repository's own folder brings a panel (docs/project-files.md, "Panels").
+    public struct Project: Decodable, Sendable, Equatable { public let id: String; public let name: String }
     /// An integration call that waits on the captain's approval card ("asking") or that they turned down ("declined").
     public struct IntegrationAsk: Decodable, Sendable, Equatable {
         public let integration: String
@@ -37,7 +39,7 @@ public struct PhonePanel: Decodable, Sendable, Equatable, Identifiable {
     /// "personal" for the captain's own, "installed" for an added plugin's, "app" for one of the app's own
     /// (`PhoneAppPanelList`).
     public let source: String
-    /// An added plugin's name, the header's owner word; nil for the captain's own.
+    /// An added plugin's name, or a project panel's project's, the header's owner word; nil for the captain's own.
     public let by: String?
     public let title: String
     public let placement: Placement
@@ -58,6 +60,10 @@ public struct PhonePanel: Decodable, Sendable, Equatable, Identifiable {
     public let paused: Paused?
     public let integrationAsks: [IntegrationAsk]?
     public let failing: [FailingRead]?
+    /// A panel from a project's own folder; an older computer sends none.
+    public let project: Project?
+    /// A newer version of a project's panel asks to read or do more: the mark offers Allow.
+    public let asksMore: Bool?
     /// Piece 3: its card views (`cards/<view>.tsx`), the cards its manifest names, and the buttons the app draws in its
     /// header. A computer that lists none leaves them empty.
     public let cardViews: [String]?
@@ -83,6 +89,7 @@ public struct PhonePanel: Decodable, Sendable, Equatable, Identifiable {
         if !asking.isEmpty { sections.append(.asking(asking)) }
         // Not while a task builds it, as the desktop's `framedCode` holds it back.
         if let paused, running != true { sections.append(.paused(asked: paused.asked)) }
+        if asksMore == true, let project { sections.append(.more(project: project.name)) }
         let declined = asks.filter { $0.state == "declined" }
         if !declined.isEmpty { sections.append(.declined(declined)) }
         return sections
@@ -107,13 +114,14 @@ public enum PhonePanelStatus: Sendable, Equatable {
     case failing([PhonePanel.FailingRead])
     case asking([PhonePanel.IntegrationAsk])
     case paused(asked: Bool)
+    case more(project: String)
     case declined([PhonePanel.IntegrationAsk])
 
     /// The mark's tone: the desktop's warn for work stopped or failing, the captain's for a call waiting on them, idle else.
     public var tone: String {
         switch self {
         case .stopped, .failing: "warn"
-        case .asking: "captain"
+        case .asking, .more: "captain"
         case .paused, .declined: "idle"
         }
     }
@@ -123,6 +131,7 @@ public enum PhonePanelStatus: Sendable, Equatable {
         case .failing: "failing"
         case .asking: "asking"
         case .paused: "paused"
+        case .more: "more"
         case .declined: "declined"
         }
     }

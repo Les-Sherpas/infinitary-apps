@@ -5,6 +5,7 @@ import SwiftUI
 enum PhonePanelStatusPress: Equatable {
     case retry
     case update
+    case allow
     case askFirstmate
     case askAgain(integration: String, action: String)
 
@@ -12,6 +13,7 @@ enum PhonePanelStatusPress: Equatable {
         switch self {
         case .retry: "\(panel)/retry"
         case .update: "\(panel)/update"
+        case .allow: "\(panel)/allow"
         case .askFirstmate: "\(panel)/ask-firstmate"
         case .askAgain(let integration, let action): "\(panel)/ask-again/\(integration)/\(action)"
         }
@@ -61,6 +63,7 @@ struct PhonePanelStatusMark: View {
         case .failing(let rows): PhoneMessages.panelMarkFailing(time: since(rows.first?.since ?? ""))
         case .asking(let asks): PhoneMessages.panelMarkAsking(place: asks.first?.place ?? "")
         case .paused: PhoneMessages.panelMarkPaused()
+        case .more: PhoneMessages.panelMarkMore()
         case .declined(let asks): PhoneMessages.panelMarkDeclined(place: asks.first?.place ?? "")
         }
     }
@@ -131,6 +134,9 @@ private struct PhonePanelStatusDetails: View {
             words(PhoneMessages.panelBackgroundPaused())
             Button(PhoneMessages.panelBackgroundUpdate()) { press(.update) }
                 .buttonStyle(PhoneChoiceStyle(.secondary)).disabled(asked || pressing(.update))
+        case .more(let project):
+            words(PhoneMessages.panelAsksMore(project: project))
+            button(PhoneMessages.panelAllow(), .allow)
         }
     }
 

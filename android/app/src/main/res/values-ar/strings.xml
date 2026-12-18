@@ -3959,6 +3959,8 @@
     <string name="nowPanelTagsChooseProject">اختر مشروعًا لترى وسومه</string>
     <string name="nowPanelTagsNoProject">لا يوجد مشروع له وسوم بعد</string>
     <string name="nowPanelTagsNoneYet">ليس لدى %1$s وسوم بعد</string>
+    <string name="panelAllow">سماح</string>
+    <string name="panelAsksMore">نسخة أحدث من %1$s تطلب أن تقرأ أو تفعل أكثر. تبقى هذه اللوحة تعرض النسخة التي أضفتها حتى تسمح بالجديدة.</string>
     <string name="panelBackgroundExited">توقف العمل الخلفي لهذه اللوحة.</string>
     <string name="panelBackgroundPaused">العمل الخلفي لهذه اللوحة متوقف مؤقتًا: صُنعت لإصدار أقدم من التطبيق.</string>
     <string name="panelBackgroundStopped">توقف العمل الخلفي لهذه اللوحة عن الاستجابة.</string>
@@ -4079,6 +4081,7 @@
     <string name="panelMarkDeclined">اخترت «ليس الآن» على %1$s</string>
     <string name="panelMarkDetails">حول %1$s</string>
     <string name="panelMarkFailing">القراءات الخلفية تفشل منذ %1$s</string>
+    <string name="panelMarkMore">نسخة أحدث تطلب أكثر</string>
     <string name="panelMarkPaused">العمل الخلفي متوقف مؤقتًا</string>
     <string name="panelMarkStopped">توقف العمل الخلفي</string>
     <string name="panelMountFailed">تعذّر فتح هذه اللوحة.</string>
@@ -5287,6 +5290,7 @@
     <string name="projectFilesFaultUnknownKey">%2$s فيه المفتاح %1$s، ولا يقبله ملف المشروع.</string>
     <string name="projectFilesFaultUnpaired">%2$s ليس بجانبه %1$s.</string>
     <string name="projectFilesFaultsTitle">أخطاء في ملفات المشروع عند الإيداع %1$s</string>
+    <string name="projectFilesHeldPanel">تحتفظ اللوحة %1$s بآخر نسخة أُضيفت.</string>
     <string name="projectFilesHeldRule">تحتفظ القاعدة %1$s بآخر نسخة طُبّقت.</string>
     <string name="projectFilesHeldRunbook">يحتفظ دليل التشغيل %1$s بآخر نسخة طُبّقت.</string>
     <string name="projectFilesHeldSettings">تحتفظ الإعدادات بآخر نسخة طُبّقت.</string>
@@ -5297,6 +5301,10 @@
     <string name="projectFilesMergeChecksOn">الدمج يفعّل طلب فحوصات طلبات السحب لهذا المستودع.</string>
     <string name="projectFilesMergeChecksRemoved">الدمج يعيد «طلب فحوصات طلبات السحب» إلى القيمة المحفوظة في التطبيق.</string>
     <string name="projectFilesMergeOther">الدمج يغيّر %1$s، ولا يقرؤه التطبيق.</string>
+    <string name="projectFilesMergePanelAdd">الدمج يضيف اللوحة %1$s إلى %2$s وهي متوقفة.</string>
+    <string name="projectFilesMergePanelAddHere">الدمج يضيف اللوحة %1$s إلى هذا المشروع وهي متوقفة.</string>
+    <string name="projectFilesMergePanelChange">الدمج يغيّر اللوحة %1$s؛ والنسخة التي تطلب أن تقرأ أو تفعل أكثر تنتظر سماحك.</string>
+    <string name="projectFilesMergePanelRemove">الدمج يزيل اللوحة %1$s.</string>
     <string name="projectFilesMergePrompt">الدمج يغيّر موجّه القاعدة %1$s.</string>
     <string name="projectFilesMergeRemove">الدمج يزيل القاعدة %1$s.</string>
     <string name="projectFilesMergeRigor">الدمج يضبط العناية لهذا المستودع على %1$s.</string>
@@ -7750,6 +7758,7 @@
     <string name="settingsModelsSummaryDecisionsUnanswered">القرارات: بلا إجابة</string>
     <string name="settingsModelsSummaryNew">جديدة: %1$s</string>
     <string name="settingsModelsSummaryNotInUse">غير مستخدمة: %1$s</string>
+    <string name="settingsOffPanelFromProject">من %1$s</string>
     <string name="settingsOutsideDataDelete">حذف %1$s</string>
     <string name="settingsOutsideDataDeleteButton">حذف</string>
     <string name="settingsOutsideDataDescription">يستبدل بملاحظة %3$s الذي قرأه نائب القبطان وطاقمك، في كل محادثة محفوظة، على %1$s وعلى الحواسيب التي تشغّل عملك. ويُزال أيضًا من تلقاء نفسه بعد %2$s يومًا من قراءته.</string>
@@ -7775,6 +7784,9 @@
     <string name="settingsPanelsNothing">لا شيء لعرضه الآن</string>
     <string name="settingsPanelsOffIn">متوقفة في %1$s</string>
     <string name="settingsPanelsOffInFilter">متوقفة بسبب عامل تصفية المشاريع</string>
+    <string name="settingsPanelsProjectMore">تغيّر مجلدها عند الإيداع %1$s وصارت تطلب أن تقرأ أو تفعل أكثر. تبقى النسخة التي أضفتها معروضة حتى تسمح بهذه.</string>
+    <string name="settingsPanelsProjectPolicy">غير معروضة: أوقفت مؤسستك ما تجلبه ملفات مشاريعك نفسها.</string>
+    <string name="settingsPanelsProjectWaiting">تغيّر مجلدها عند الإيداع %1$s في تغيير لم تدمجه أنت. تبقى النسخة التي أضفتها معروضة حتى تطبّق هذا التغيير.</string>
     <string name="settingsPanelsProjects">المشاريع</string>
     <string name="settingsPanelsProjectsLegend">إظهار %1$s في</string>
     <string name="settingsPanelsProjectsOf">المشاريع التي تظهر فيها %1$s</string>
@@ -8375,7 +8387,7 @@
     <string name="settingsRunbooksProjectFileChanged">تغيّر %1$s</string>
     <string name="settingsRunbooksProjectFileRemoved">أُزيل %1$s</string>
     <string name="settingsRunbooksProjectFrom">من %2$s عند الإيداع %1$s</string>
-    <string name="settingsRunbooksProjectPanels">يذكر اللوحات %1$s، ولا يعرضها دليل تشغيل المشروع بعد.</string>
+    <string name="settingsRunbooksProjectPanels">تعرض اللوحات %1$s في هذا المشروع ما دامت مفعّلة.</string>
     <string name="settingsRunbooksProjectPolicy">غير مستخدم: أوقفت مؤسستك أدلة التشغيل الآتية من ملفات مشاريعك نفسها.</string>
     <string name="settingsRunbooksProjectRemoved">أُزيل مجلده عند الإيداع %1$s في تغيير لم تدمجه أنت. التطبيق يوقفه.</string>
     <string name="settingsRunbooksProjectReplaces">ما دام قيد التشغيل، يكون %1$s متوقفًا لمهام هذا المشروع.</string>

@@ -1,5 +1,5 @@
 import { lstat, readdir, readFile } from "node:fs/promises";
-import { join } from "node:path";
+import { basename, join } from "node:path";
 import { personalIdSchema, personalTitleSchema } from "@shared/personal/manifest";
 import type { OffPanel, RemovablePanelSource } from "@shared/personal/panelRemoval";
 import type { InstalledRoot } from "./framedPanels";
@@ -83,6 +83,26 @@ export async function listBlockedPanels(
 ): Promise<OffPanel[]> {
   const ids = installed?.blocked?.().map((panel) => panel.id) ?? [];
   const found = await Promise.all(ids.map((id) => findBlockedPanel(workspace, installed, id)));
+  return found.filter((panel) => panel !== null);
+}
+
+/**
+ * The panels a project's own folder brings that would draw with your
+ * panels on, each named with its project and listed without Remove.
+ */
+export async function listProjectOffPanels(installed?: InstalledRoot): Promise<OffPanel[]> {
+  const found = await Promise.all(
+    (installed?.runbooks?.() ?? []).flatMap((panel) => {
+      const project = panel.project;
+      if (!project || !personalIdSchema.safeParse(panel.id).success) return [];
+      return [
+        metadata(join(panel.dir, ".."), basename(panel.dir), "installed", project.name).then(
+          (one): OffPanel | null =>
+            one && { ...one, id: panel.id, project: project.name.slice(0, 100) },
+        ),
+      ];
+    }),
+  );
   return found.filter((panel) => panel !== null);
 }
 

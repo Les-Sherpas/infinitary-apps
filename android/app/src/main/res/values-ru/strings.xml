@@ -3719,6 +3719,8 @@
     <string name="nowPanelTagsChooseProject">Выберите проект, чтобы увидеть его метки</string>
     <string name="nowPanelTagsNoProject">Ни в одном проекте пока нет меток</string>
     <string name="nowPanelTagsNoneYet">В проекте %1$s пока нет меток</string>
+    <string name="panelAllow">Разрешить</string>
+    <string name="panelAsksMore">Более новая версия из %1$s просит читать или делать больше. Эта панель показывает добавленную вами версию, пока вы не разрешите новую.</string>
     <string name="panelBackgroundExited">Фоновая работа этой панели остановилась.</string>
     <string name="panelBackgroundPaused">Фоновая работа этой панели приостановлена: панель сделана для более ранней версии приложения.</string>
     <string name="panelBackgroundStopped">Фоновая работа этой панели перестала отвечать.</string>
@@ -3835,6 +3837,7 @@
     <string name="panelMarkDeclined">Вы выбрали «Не сейчас»: %1$s</string>
     <string name="panelMarkDetails">О панели %1$s</string>
     <string name="panelMarkFailing">Фоновое чтение не удаётся с %1$s</string>
+    <string name="panelMarkMore">Новая версия просит больше</string>
     <string name="panelMarkPaused">Фоновая работа приостановлена</string>
     <string name="panelMarkStopped">Фоновая работа остановлена</string>
     <string name="panelMountFailed">Не удалось открыть эту панель.</string>
@@ -4983,6 +4986,7 @@
     <string name="projectFilesFaultUnknownKey">В файле %2$s есть ключ %1$s, которого файл проекта не принимает.</string>
     <string name="projectFilesFaultUnpaired">Рядом с файлом %2$s нет файла %1$s.</string>
     <string name="projectFilesFaultsTitle">Ошибки в файлах проекта на коммите %1$s</string>
+    <string name="projectFilesHeldPanel">Панель %1$s сохраняет последнюю добавленную версию.</string>
     <string name="projectFilesHeldRule">Правило %1$s сохраняет последнюю применённую версию.</string>
     <string name="projectFilesHeldRunbook">Руководство %1$s сохраняет последнюю применённую версию.</string>
     <string name="projectFilesHeldSettings">Настройки сохраняют последнюю применённую версию.</string>
@@ -4993,6 +4997,10 @@
     <string name="projectFilesMergeChecksOn">После слияния проверки пул-реквестов для этого репозитория станут обязательными.</string>
     <string name="projectFilesMergeChecksRemoved">Слияние вернёт настройке «Требовать проверки пул-реквестов» значение, сохранённое в приложении.</string>
     <string name="projectFilesMergeOther">Слияние изменит файл %1$s, который приложение не читает.</string>
+    <string name="projectFilesMergePanelAdd">Слияние добавит панель %1$s в проект %2$s в выключенном состоянии.</string>
+    <string name="projectFilesMergePanelAddHere">Слияние добавит панель %1$s в этот проект в выключенном состоянии.</string>
+    <string name="projectFilesMergePanelChange">Слияние изменит панель %1$s; версия, которая просит читать или делать больше, ждёт вашего разрешения.</string>
+    <string name="projectFilesMergePanelRemove">Слияние удалит панель %1$s.</string>
     <string name="projectFilesMergePrompt">Слияние изменит сообщение правила %1$s.</string>
     <string name="projectFilesMergeRemove">Слияние удалит правило %1$s.</string>
     <string name="projectFilesMergeRigor">Слияние установит для этого репозитория тщательность: %1$s.</string>
@@ -7294,6 +7302,7 @@
     <string name="settingsModelsSummaryDecisionsUnanswered">решения: без ответа</string>
     <string name="settingsModelsSummaryNew">новых: %1$s</string>
     <string name="settingsModelsSummaryNotInUse">не используется: %1$s</string>
+    <string name="settingsOffPanelFromProject">Из %1$s</string>
     <string name="settingsOutsideDataDelete">Удалить %1$s</string>
     <string name="settingsOutsideDataDeleteButton">Удалить</string>
     <string name="settingsOutsideDataDescription">Заменяет %3$s, которое прочитали старпом и экипаж, примечанием во всех сохранённых разговорах, которые хранят %1$s и компьютеры, выполняющие вашу работу. Кроме того, оно удаляется само через %2$s дн. после прочтения.</string>
@@ -7319,6 +7328,9 @@
     <string name="settingsPanelsNothing">Сейчас нечего показать</string>
     <string name="settingsPanelsOffIn">Скрыта в проекте %1$s</string>
     <string name="settingsPanelsOffInFilter">Скрыта фильтром проектов</string>
+    <string name="settingsPanelsProjectMore">Его папка изменилась на коммите %1$s и теперь просит читать или делать больше. Добавленная вами версия показывается, пока вы не разрешите эту.</string>
+    <string name="settingsPanelsProjectPolicy">Не показываются: ваша организация отключила то, что приносят собственные файлы ваших проектов.</string>
+    <string name="settingsPanelsProjectWaiting">Его папка изменилась на коммите %1$s в изменении, которое вы не сливали. Добавленная вами версия показывается, пока вы не примените это изменение.</string>
     <string name="settingsPanelsProjects">Проекты</string>
     <string name="settingsPanelsProjectsLegend">Где показывать панель «%1$s»</string>
     <string name="settingsPanelsProjectsOf">Проекты, где видна панель «%1$s»</string>
@@ -7883,7 +7895,7 @@
     <string name="settingsRunbooksProjectFileChanged">Файл %1$s изменён</string>
     <string name="settingsRunbooksProjectFileRemoved">Файл %1$s удалён</string>
     <string name="settingsRunbooksProjectFrom">Из репозитория %2$s на коммите %1$s</string>
-    <string name="settingsRunbooksProjectPanels">В нём указаны панели %1$s, которые руководство из проекта пока не показывает.</string>
+    <string name="settingsRunbooksProjectPanels">Пока оно включено, оно показывает панели %1$s в этом проекте.</string>
     <string name="settingsRunbooksProjectPolicy">Не используется: ваша организация отключила руководства из собственных файлов ваших проектов.</string>
     <string name="settingsRunbooksProjectRemoved">Его папка удалена на коммите %1$s в изменении, которое вы не сливали. «Применить» выключит его.</string>
     <string name="settingsRunbooksProjectReplaces">Пока оно включено, руководство «%1$s» выключено для задач этого проекта.</string>

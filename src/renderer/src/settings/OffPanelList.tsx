@@ -106,27 +106,33 @@ export function OffPanelList({ focusSwitch }: { focusSwitch: () => void }) {
                 {panel.blocked ? (
                   <span data-off-panel-blocked="">{m.settingsPolicyBlocked()}</span>
                 ) : null}
-                <RowRemoveButton
-                  title={panel.title}
-                  tabIndex={0}
-                  onPress={() => {
-                    if (question.kind === "removing") return;
-                    target.current = panel;
-                    returnTo.current = [
-                      ...panels.slice(index),
-                      ...panels.slice(0, index).reverse(),
-                    ].map(rowId);
-                    flow.dispatch({
-                      kind: "ask",
-                      panel: {
-                        id: key,
-                        title: panel.title,
-                        maker: panel.by,
-                        ...(panel.sharedData ? { sharedData: true } : {}),
-                      },
-                    });
-                  }}
-                />
+                {panel.project !== undefined ? (
+                  <span data-off-panel-project="">
+                    {m.settingsOffPanelFromProject({ project: panel.project })}
+                  </span>
+                ) : (
+                  <RowRemoveButton
+                    title={panel.title}
+                    tabIndex={0}
+                    onPress={() => {
+                      if (question.kind === "removing") return;
+                      target.current = panel;
+                      returnTo.current = [
+                        ...panels.slice(index),
+                        ...panels.slice(0, index).reverse(),
+                      ].map(rowId);
+                      flow.dispatch({
+                        kind: "ask",
+                        panel: {
+                          id: key,
+                          title: panel.title,
+                          maker: panel.by,
+                          ...(panel.sharedData ? { sharedData: true } : {}),
+                        },
+                      });
+                    }}
+                  />
+                )}
               </>
             )}
           </li>

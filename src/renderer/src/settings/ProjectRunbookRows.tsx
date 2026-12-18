@@ -193,7 +193,15 @@ function Waiting({
   );
 }
 
-function Side({ title, text, data }: { title: string; text: string | undefined; data: string }) {
+export function Side({
+  title,
+  text,
+  data,
+}: {
+  title: string;
+  text: string | undefined;
+  data: string;
+}) {
   return (
     <div data-runbook-side={data} style={{ display: "flex", flexDirection: "column", gap: 4 }}>
       <span style={{ fontWeight: 500, color: "var(--fg-1)" }}>{title}</span>
@@ -214,9 +222,12 @@ function Side({ title, text, data }: { title: string; text: string | undefined; 
   );
 }
 
-const QUIET: React.CSSProperties = { fontSize: "var(--text-sm)", color: SETTINGS_QUIET_TEXT };
+export const QUIET: React.CSSProperties = {
+  fontSize: "var(--text-sm)",
+  color: SETTINGS_QUIET_TEXT,
+};
 
-const BOX: React.CSSProperties = {
+export const BOX: React.CSSProperties = {
   display: "flex",
   flexDirection: "column",
   gap: 2,

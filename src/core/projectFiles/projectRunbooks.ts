@@ -1,7 +1,13 @@
 import { randomUUID } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import {
+  type PluginCapabilities,
+  capabilitiesSchema,
+  capabilitiesWithin,
+} from "@shared/plugins/manifest";
 import type { ProjectFileFault } from "@shared/projectFiles";
+import { projectRunbookPanelShownId, projectRunbookPanelSlice } from "@shared/projectPanels";
 import {
   type ProjectRunbookView,
   projectRunbookCardId,
@@ -11,7 +17,8 @@ import {
   type RunbookView,
 } from "@shared/runbooks";
 import { z } from "zod";
-import { runbookConsentBody } from "../plugins/consentWords";
+import type { RunbookPanelEntry } from "../personal/framedPanels";
+import { type ConsentPanel, runbookConsentBody } from "../plugins/consentWords";
 import { runbookAddedLine, runbookConsentTitle } from "../runbooks/words";
 import {
   type CheckedProjectRunbook,
@@ -22,6 +29,7 @@ import {
   runbookTreeChanges,
   writeRunbookTree,
 } from "./runbookFolders";
+import { type CheckedProjectPanel, checkProjectPanel, runbookPanelDir } from "./panelFolders";
 
 /**
  * Runbooks from a repository's own `.infinitary/runbooks/` folder
@@ -50,6 +58,8 @@ const savedRunbookSchema = z.strictObject({
   tree: z.string(),
   on: z.boolean(),
   at: z.number(),
+  /** What the captain agreed to for each panel it lists, by its folder; a kept copy's panels never ask for more. */
+  panels: z.record(z.string(), capabilitiesSchema).optional(),
 });
 type SavedRunbook = z.infer<typeof savedRunbookSchema>;
 /** An add card up, with the commit and tree it shows and the project it names; the card outlives a restart, so this does. */
@@ -58,6 +68,8 @@ const askingSchema = z.strictObject({
   commit: z.string(),
   tree: z.string(),
   project: z.string(),
+  /** What its card named for each panel it lists. */
+  panels: z.record(z.string(), capabilitiesSchema).optional(),
 });
 type Asking = z.infer<typeof askingSchema>;
 const savedSchema = z.strictObject({
@@ -71,7 +83,10 @@ type Offer = {
   tree: string;
   /** The read's own copy of the folder, which `crewPart` and the list read before it is added. */
   dir: string;
-} & ({ manifest: CheckedProjectRunbook } | { faults: ProjectFileFault[]; error: string });
+} & (
+  | { manifest: CheckedProjectRunbook; panels: Record<string, CheckedProjectPanel> }
+  | { faults: ProjectFileFault[]; error: string }
+);
 
 /** The last read of one repository, with the name it had then, for the line when it goes. */
 type RepoRead = { head: string; name: string; offers: Map<string, Offer> };
@@ -95,6 +110,10 @@ export type ProjectRunbooksOptions = {
   repository: (repoId: string) => { id: string; name: string; path: string } | undefined;
   /** The project a repository is in now. */
   projectOf: (repoId: string) => { id: string; name: string } | undefined;
+  /** Where the panels a runbook lists compile while they are checked, as added panels do. */
+  cacheRoot?: string;
+  /** Sets a panel shown as `shownId` to project `projectId` alone, on its runbook's first turn-on. */
+  place?: (shownId: string, projectId: string) => void;
   now: () => number;
 };
 
@@ -141,6 +160,11 @@ export class ProjectRunbooks {
 
   bindCards(cards: ProjectRunbookCards): void {
     this.cards = cards;
+  }
+
+  /** Where the panels its runbooks list are set on their first turn-on, bound once the layout exists. */
+  bindPlace(place: NonNullable<ProjectRunbooksOptions["place"]>): void {
+    this.options.place = place;
   }
 
   bindBuiltins(
@@ -238,7 +262,11 @@ export class ProjectRunbooks {
     repo: { id: string; path: string },
     folder: string,
     tree: string,
-  ): Promise<{ manifest: CheckedProjectRunbook } | { error: string }> {
+    agreed: Record<string, PluginCapabilities> | undefined,
+  ): Promise<
+    | { manifest: CheckedProjectRunbook; panels: Record<string, CheckedProjectPanel> }
+    | { error: string }
+  > {
     const target = this.keptDir(repo.id, folder);
     const next = `${target}.${randomUUID()}`;
     const written = await writeRunbookTree(repo.path, folder, tree, next);
@@ -255,6 +283,17 @@ export class ProjectRunbooks {
       rmSync(next, { recursive: true, force: true });
       return { error: checked.error };
     }
+    const panels = await this.checkPanels(repo.id, folder, next, checked.manifest);
+    if ("faults" in panels || !panelsWithin(panels.panels, agreed)) {
+      rmSync(next, { recursive: true, force: true });
+      return {
+        error:
+          "error" in panels
+            ? panels.error
+            : // i18n-exempt: a feed line's reason in the core's words, as the installer's are
+              "Its panels ask for more than you agreed to.",
+      };
+    }
     if (!this.options.repository(repo.id)) {
       rmSync(next, { recursive: true, force: true });
       // i18n-exempt: a feed line's reason in the core's words, as the installer's are
@@ -263,7 +302,52 @@ export class ProjectRunbooks {
     rmSync(target, { recursive: true, force: true });
     renameSync(next, target);
     this.manifests.set(projectRunbookId(repo.id, folder), checked.manifest);
-    return checked;
+    return { manifest: checked.manifest, panels: panels.panels };
+  }
+
+  /**
+   * Checks each panel a runbook lists, written out at `dir`, as an added
+   * panel is: one refused holds the whole runbook back with its reason.
+   */
+  private async checkPanels(
+    repoId: string,
+    folder: string,
+    dir: string,
+    manifest: RunbookManifest,
+  ): Promise<
+    { panels: Record<string, CheckedProjectPanel> } | { faults: ProjectFileFault[]; error: string }
+  > {
+    const panels: Record<string, CheckedProjectPanel> = {};
+    for (const panel of manifest.panels ?? []) {
+      const at = `${folderPath(folder)}/${panel.replace(/^\.\//, "").replace(/\/+$/, "")}`;
+      const shown = projectRunbookPanelShownId(repoId, folder, panel);
+      const cacheRoot = this.options.cacheRoot;
+      if (!shown || !cacheRoot)
+        return {
+          faults: [
+            { kind: "invalid", path: `${folderPath(folder)}/runbook.json`, field: "panels" },
+          ],
+          // i18n-exempt: an unreadable runbook's reason, as an added one's is shown (docs/runbooks.md)
+          error: `Its panel ${panel} cannot be shown under a panel's name.`,
+        };
+      let panelDir: string;
+      try {
+        panelDir = runbookPanelDir(dir, panel);
+      } catch (error) {
+        return {
+          faults: [
+            { kind: "invalid", path: `${folderPath(folder)}/runbook.json`, field: "panels" },
+          ],
+          error: error instanceof Error ? error.message : String(error),
+        };
+      }
+      const checked = await checkProjectPanel(panelDir, shown, cacheRoot, at);
+      if ("faults" in checked)
+        // i18n-exempt: an unreadable runbook's reason, as an added one's is shown (docs/runbooks.md)
+        return { faults: checked.faults, error: `Its panel ${panel}: ${checked.error}` };
+      panels[panel] = checked.panel;
+    }
+    return { panels };
   }
 
   private identity(repoId: string, version: string): { author: string; version: string } {
@@ -317,8 +401,18 @@ export class ProjectRunbooks {
         this.identity(repo.id, head),
         builtins,
       );
-      if ("faults" in checked) faults.push(...checked.faults);
-      offers.set(folder, { tree, dir, ...checked });
+      if ("faults" in checked) {
+        faults.push(...checked.faults);
+        offers.set(folder, { tree, dir, ...checked });
+        continue;
+      }
+      const panels = await this.checkPanels(repo.id, folder, dir, checked.manifest);
+      if ("faults" in panels) faults.push(...panels.faults);
+      offers.set(folder, {
+        tree,
+        dir,
+        ...("faults" in panels ? panels : { manifest: checked.manifest, ...panels }),
+      });
     }
     for (const folder of before?.offers.keys() ?? [])
       if (!offers.has(folder))
@@ -358,8 +452,10 @@ export class ProjectRunbooks {
         this.waiting.delete(id);
         continue;
       }
-      if (await approved(saved.commit, [folderPath(saved.folder)])) {
-        const kept = await this.keep(repo, saved.folder, offer.tree);
+      // A version whose panels ask for more than agreed never applies by merge: Allow asks the captain.
+      const more = !panelsWithin(offer.panels, saved.panels);
+      if (!more && (await approved(saved.commit, [folderPath(saved.folder)]))) {
+        const kept = await this.keep(repo, saved.folder, offer.tree, saved.panels);
         if ("manifest" in kept) {
           saved.commit = head;
           saved.tree = offer.tree;
@@ -371,7 +467,12 @@ export class ProjectRunbooks {
       }
       const files = await runbookTreeChanges(repo.path, saved.folder, saved.tree, offer.tree);
       if (this.saved.includes(saved))
-        this.waiting.set(id, { commit: head, tree: offer.tree, files });
+        this.waiting.set(id, {
+          commit: head,
+          tree: offer.tree,
+          ...(more ? { more: true as const } : {}),
+          files,
+        });
     }
     for (const id of [...this.asking.keys()]) {
       const named = projectRunbookOf(id);
@@ -489,7 +590,16 @@ export class ProjectRunbooks {
     if (!this.cards) throw new Error("This runbook cannot be added yet. Try again in a moment.");
     const manifest = offer.manifest;
     const replacement = this.turnsOff(manifest);
-    this.asking.set(id, { id, commit: read.head, tree: offer.tree, project: project.id });
+    const panels = Object.fromEntries(
+      Object.entries(offer.panels).map(([folder, panel]) => [folder, panel.capabilities]),
+    );
+    this.asking.set(id, {
+      id,
+      commit: read.head,
+      tree: offer.tree,
+      project: project.id,
+      ...(Object.keys(panels).length > 0 ? { panels } : {}),
+    });
     this.save();
     const arg = `${PROJECT_RUNBOOK_CONSENT}${id}#${read.head}`;
     this.cards.raise({
@@ -506,7 +616,9 @@ export class ProjectRunbooks {
         projects: false,
         project: project.name,
         ...(replacement ? { replacement } : {}),
-        panels: [],
+        panels: Object.values(offer.panels).map(
+          (panel): ConsentPanel => ({ title: panel.title, capabilities: panel.capabilities }),
+        ),
       }),
       actions: [
         {
@@ -565,7 +677,7 @@ export class ProjectRunbooks {
       // i18n-exempt: a feed line's reason in the core's words, as the installer's are
       throw new Error("its card was out of date. Turn it on again in Settings.");
     const { tree } = asked;
-    const kept = await this.keep(repo, named.folder, tree);
+    const kept = await this.keep(repo, named.folder, tree, asked.panels);
     if ("error" in kept) {
       this.cards?.line(
         // i18n-exempt: a feed line in the core's words, as the installer's are
@@ -584,8 +696,15 @@ export class ProjectRunbooks {
       tree,
       on: true,
       at: this.options.now(),
+      ...(asked.panels ? { panels: asked.panels } : {}),
     });
+    this.waiting.delete(id);
     this.save();
+    // On their runbook's first turn-on its panels are set to its own project; the captain's later choice stands.
+    for (const panel of Object.keys(kept.panels)) {
+      const shown = projectRunbookPanelShownId(named.repoId, named.folder, panel);
+      if (!earlier?.panels?.[panel] && shown) this.options.place?.(shown, project.id);
+    }
     const replacement = this.turnsOff(kept.manifest);
     this.cards?.line(
       runbookAddedLine(
@@ -622,8 +741,12 @@ export class ProjectRunbooks {
       this.changed();
       return;
     }
+    if (waiting.more) {
+      this.ask(id);
+      return;
+    }
     if (!waiting.tree) throw new Error("This change cannot be applied.");
-    const kept = await this.keep(repo, named.folder, waiting.tree);
+    const kept = await this.keep(repo, named.folder, waiting.tree, saved.panels);
     if ("error" in kept) throw new Error(kept.error);
     saved.commit = commit;
     saved.tree = waiting.tree;
@@ -659,6 +782,56 @@ export class ProjectRunbooks {
           a.project.name.localeCompare(b.project.name) ||
           a.manifest.id.localeCompare(b.manifest.id),
       );
+  }
+
+  /**
+   * The panels the project runbooks that serve list, each within what the
+   * captain agreed to on its runbook's card, or mounting nothing when the
+   * runbook was added before its panels were asked about.
+   */
+  panelEntries(allowed = true): RunbookPanelEntry[] {
+    if (!allowed) return [];
+    return this.serving().flatMap((runbook) => {
+      const named = projectRunbookOf(runbook.id);
+      const saved = named && this.find(named.repoId, named.folder);
+      if (!named || !saved) return [];
+      const asksMore = this.waiting.get(runbook.id)?.more === true;
+      return (runbook.manifest.panels ?? []).flatMap((panel): RunbookPanelEntry[] => {
+        const id = projectRunbookPanelShownId(named.repoId, named.folder, panel);
+        if (!id) return [];
+        let dir: string;
+        try {
+          dir = runbookPanelDir(runbook.dir, panel);
+        } catch {
+          return [];
+        }
+        const agreed =
+          saved.panels && Object.hasOwn(saved.panels, panel) ? saved.panels[panel] : undefined;
+        return [
+          {
+            id,
+            slice: projectRunbookPanelSlice(named.repoId, named.folder, panel),
+            dir,
+            runbook: { id: runbook.id, name: runbook.project.name },
+            grants: agreed ? { within: agreed } : "unasked",
+            project: runbook.project,
+            ...(asksMore ? { asksMore: true as const } : {}),
+          },
+        ];
+      });
+    });
+  }
+
+  /** The runbook whose panel is shown as `shownId`, for the status mark's Allow. */
+  itemOf(shownId: string): string | undefined {
+    return this.panelEntries().find((panel) => panel.id === shownId)?.runbook.id;
+  }
+
+  /** The status mark's Allow: puts the add card up for a version whose panels ask for more. */
+  allow(id: string): boolean {
+    if (this.waiting.get(id)?.more !== true) return false;
+    this.ask(id);
+    return true;
   }
 
   /**
@@ -736,6 +909,7 @@ export class ProjectRunbooks {
                 waiting: {
                   commit: waiting.commit,
                   ...(waiting.removed ? { removed: true as const } : {}),
+                  ...(waiting.more ? { more: true as const } : {}),
                   files: waiting.files,
                 },
               }
@@ -757,6 +931,17 @@ export class ProjectRunbooks {
   countOf(repoId: string): number {
     return this.reads.get(repoId)?.offers.size ?? 0;
   }
+}
+
+/** Whether every panel a version lists asks for no more than what was agreed for its folder. */
+function panelsWithin(
+  asked: Record<string, CheckedProjectPanel>,
+  agreed: Record<string, PluginCapabilities> | undefined,
+): boolean {
+  return Object.entries(asked).every(([folder, panel]) => {
+    const granted = agreed && Object.hasOwn(agreed, folder) ? agreed[folder] : undefined;
+    return granted !== undefined && capabilitiesWithin(panel.capabilities, granted);
+  });
 }
 
 function consentArg(arg: string): { id: string; commit: string } {

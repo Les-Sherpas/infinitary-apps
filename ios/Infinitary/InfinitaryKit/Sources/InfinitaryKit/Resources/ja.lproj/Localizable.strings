@@ -2996,6 +2996,8 @@
 "nowPanelTagsChooseProject" = "プロジェクトを選ぶとタグが表示されます";
 "nowPanelTagsNoProject" = "タグのあるプロジェクトはまだありません";
 "nowPanelTagsNoneYet" = "%1$@ にはまだタグがありません";
+"panelAllow" = "許可";
+"panelAsksMore" = "%1$@ の新しいバージョンが、より多くの読み取りや操作を求めています。新しいバージョンを許可するまで、このパネルは追加したバージョンを表示します。";
 "panelBackgroundExited" = "このパネルのバックグラウンド処理が停止しました。";
 "panelBackgroundPaused" = "このパネルのバックグラウンド処理は一時停止中です：以前のバージョンのアプリ向けに作られています。";
 "panelBackgroundStopped" = "このパネルのバックグラウンド処理が応答しなくなりました。";
@@ -3100,6 +3102,7 @@
 "panelMarkDeclined" = "%1$@ で「今はしない」を選びました";
 "panelMarkDetails" = "%1$@ について";
 "panelMarkFailing" = "%1$@ からバックグラウンドの読み込みが失敗しています";
+"panelMarkMore" = "新しいバージョンが追加の許可を求めています";
 "panelMarkPaused" = "バックグラウンド処理が一時停止しています";
 "panelMarkStopped" = "バックグラウンド処理が停止しています";
 "panelMountFailed" = "このパネルを開けませんでした。";
@@ -4068,6 +4071,7 @@
 "projectFilesFaultUnknownKey" = "%2$@ にキー %1$@ がありますが、プロジェクトファイルでは使えません。";
 "projectFilesFaultUnpaired" = "%2$@ の横に %1$@ がありません。";
 "projectFilesFaultsTitle" = "コミット %1$@ のプロジェクトファイルの問題";
+"projectFilesHeldPanel" = "パネル「%1$@」は最後に追加したバージョンのままです。";
 "projectFilesHeldRule" = "ルール「%1$@」は最後に適用したバージョンのままです。";
 "projectFilesHeldRunbook" = "ランブック「%1$@」は最後に適用したバージョンのままです。";
 "projectFilesHeldSettings" = "設定は最後に適用したバージョンのままです。";
@@ -4078,6 +4082,10 @@
 "projectFilesMergeChecksOn" = "マージすると、このリポジトリでプルリクエストのチェックが必須になります。";
 "projectFilesMergeChecksRemoved" = "マージすると、「プルリクエストのチェックを必須にする」がアプリに保存された値に戻ります。";
 "projectFilesMergeOther" = "マージすると %1$@ が変わります。このファイルはアプリが読みません。";
+"projectFilesMergePanelAdd" = "マージするとパネル「%1$@」がオフの状態で %2$@ に追加されます。";
+"projectFilesMergePanelAddHere" = "マージするとパネル「%1$@」がオフの状態でこのプロジェクトに追加されます。";
+"projectFilesMergePanelChange" = "マージするとパネル「%1$@」が変わります。より多くの読み取りや操作を求めるバージョンは、あなたの許可を待ちます。";
+"projectFilesMergePanelRemove" = "マージするとパネル「%1$@」が削除されます。";
 "projectFilesMergePrompt" = "マージするとルール「%1$@」のプロンプトが変わります。";
 "projectFilesMergeRemove" = "マージするとルール「%1$@」が削除されます。";
 "projectFilesMergeRigor" = "マージすると、このリポジトリの慎重さが%1$@になります。";
@@ -5923,6 +5931,7 @@
 "settingsModelsSummaryDecisionsUnanswered" = "判断：応答なし";
 "settingsModelsSummaryNew" = "%1$@個が新規";
 "settingsModelsSummaryNotInUse" = "%1$@個が未使用";
+"settingsOffPanelFromProject" = "%1$@ から";
 "settingsOutsideDataDelete" = "%1$@を削除";
 "settingsOutsideDataDeleteButton" = "削除";
 "settingsOutsideDataDescription" = "%1$@と作業を実行するコンピューター上の保存されたすべての会話で、一等航海士と乗組員が読んだ%3$@をメモに置き換えます。読まれてから %2$@ 日たつと自動的にも消えます。";
@@ -5948,6 +5957,9 @@
 "settingsPanelsNothing" = "今は表示するものがありません";
 "settingsPanelsOffIn" = "%1$@ では非表示";
 "settingsPanelsOffInFilter" = "プロジェクトの絞り込みで非表示";
+"settingsPanelsProjectMore" = "コミット %1$@ でフォルダが変わり、より多くの読み取りや操作を求めています。これを許可するまで、追加したバージョンが表示されます。";
+"settingsPanelsProjectPolicy" = "表示されません。組織がプロジェクト自身のファイルから届くものをオフにしています。";
+"settingsPanelsProjectWaiting" = "あなたがマージしていない変更で、コミット %1$@ でフォルダが変わりました。この変更を適用するまで、追加したバージョンが表示されます。";
 "settingsPanelsProjects" = "プロジェクト";
 "settingsPanelsProjectsLegend" = "%1$@ を表示するプロジェクト";
 "settingsPanelsProjectsOf" = "%1$@ を表示するプロジェクト";
@@ -6404,7 +6416,7 @@
 "settingsRunbooksProjectFileChanged" = "%1$@（変更）";
 "settingsRunbooksProjectFileRemoved" = "%1$@（削除）";
 "settingsRunbooksProjectFrom" = "%1$@ 時点の %2$@ から";
-"settingsRunbooksProjectPanels" = "パネル %1$@ を挙げていますが、プロジェクトのランブックではまだ表示されません。";
+"settingsRunbooksProjectPanels" = "オンの間、このプロジェクトでパネル %1$@ を表示します。";
 "settingsRunbooksProjectPolicy" = "使用されません。組織がプロジェクト自身のファイルにあるランブックをオフにしています。";
 "settingsRunbooksProjectRemoved" = "あなたがマージしていない変更で、コミット %1$@ でフォルダが削除されました。「適用」でオフになります。";
 "settingsRunbooksProjectReplaces" = "オンの間、このプロジェクトのタスクでは %1$@ がオフになります。";

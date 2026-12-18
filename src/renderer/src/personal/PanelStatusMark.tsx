@@ -21,6 +21,8 @@ export type PanelStatus = {
   paused?: { asked: boolean };
   /** Its integration calls waiting on the captain or turned down. */
   integrationAsks?: readonly Ask[];
+  /** A newer version of a project's panel asks for more; Allow puts up its add card. */
+  asksMore?: { project: string };
 };
 
 type Section =
@@ -28,6 +30,7 @@ type Section =
   | { kind: "failing"; failing: readonly PanelFailingRead[] }
   | { kind: "asking"; asks: readonly Ask[] }
   | { kind: "paused"; asked: boolean }
+  | { kind: "more"; project: string }
   | { kind: "declined"; asks: readonly Ask[] };
 
 const TONE: Record<Section["kind"], StatusDotTone> = {
@@ -35,6 +38,7 @@ const TONE: Record<Section["kind"], StatusDotTone> = {
   failing: "warn",
   asking: "captain",
   paused: "idle",
+  more: "captain",
   declined: "idle",
 };
 
@@ -47,7 +51,7 @@ const WIDTH = 340;
 /**
  * Each thing to say, most urgent first: work the app stopped, reads that
  * keep failing, a call waiting on the captain, work paused for an earlier
- * panel API, a call the captain turned down.
+ * panel API, a newer version asking for more, a call the captain turned down.
  */
 export function panelStatusSections(status: PanelStatus): Section[] {
   const sections: Section[] = [];
@@ -57,6 +61,7 @@ export function panelStatusSections(status: PanelStatus): Section[] {
   const asking = asks.filter((ask) => ask.state === "asking");
   if (asking.length > 0) sections.push({ kind: "asking", asks: asking });
   if (status.paused) sections.push({ kind: "paused", asked: status.paused.asked });
+  if (status.asksMore) sections.push({ kind: "more", project: status.asksMore.project });
   const declined = asks.filter((ask) => ask.state === "declined");
   if (declined.length > 0) sections.push({ kind: "declined", asks: declined });
   return sections;
@@ -82,6 +87,8 @@ function restWords(section: Section): string {
       return m.panelMarkAsking({ place: section.asks[0]?.place ?? "" });
     case "paused":
       return m.panelMarkPaused();
+    case "more":
+      return m.panelMarkMore();
     case "declined":
       return m.panelMarkDeclined({ place: section.asks[0]?.place ?? "" });
   }
@@ -324,6 +331,18 @@ function DetailsSection({ id, draft, section }: { id: string; draft: boolean; se
               label={m.panelBackgroundUpdate()}
               disabled={section.asked}
               press={() => window.infinitary.plugins.personal.update(id)}
+            />
+          )}
+        </SectionRow>
+      );
+    case "more":
+      return (
+        <SectionRow kind="more">
+          <p style={lineStyle}>{m.panelAsksMore({ project: section.project })}</p>
+          {!draft && (
+            <PressButton
+              label={m.panelAllow()}
+              press={() => window.infinitary.plugins.personal.allow(id)}
             />
           )}
         </SectionRow>

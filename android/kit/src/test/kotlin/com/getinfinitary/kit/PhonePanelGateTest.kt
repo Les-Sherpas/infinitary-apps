@@ -20,7 +20,7 @@ import org.junit.Test
 class PhonePanelGateTest {
     /** Asks native code makes itself, written from docs/ios.md and the iPhone's `pageAsks`, never read from the gate. */
     private val nativeOnly = setOf(
-        "inf:plugins:files", "inf:plugins:library", "inf:plugins:retry", "inf:plugins:update", "inf:plugins:ask-again",
+        "inf:plugins:files", "inf:plugins:library", "inf:plugins:retry", "inf:plugins:update", "inf:plugins:allow", "inf:plugins:ask-again",
         "inf:plugins:ask-firstmate", "inf:plugins:personal:list", "inf:shell:preferences", "inf:plugins:app-panels",
         "inf:plugins:app-panel-files", "inf:plugins:kept-file",
     )
