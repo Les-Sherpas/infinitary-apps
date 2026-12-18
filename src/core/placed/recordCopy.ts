@@ -22,12 +22,14 @@ import type { WorkDevices } from "./workDevices";
 /**
  * This Mac's copy of one task's conversation record held on a computer that
  * runs work (docs/helper.md, "The record's copy"): brought up to that
- * computer's from where each file's copy ends, one copy at a time, with live
- * copies during a turn coalesced to at most one start per second, and a
- * file that computer wrote again shorter copied whole. A copy that fails
- * stops the live copies until a copy that is not live brings the record
- * home, and a copy too large for one order forgets the staged skills that
- * computer no longer holds (INF-4240).
+ * computer's from where each file's copy ends, one copy at a time, its
+ * orders sharing one lane per computer with every other record's there
+ * (`WorkDevices.askCopy`, #1958), with live copies during a turn coalesced
+ * to at most one start per second, and a file that computer wrote again
+ * shorter copied whole. A copy that fails stops the live copies until a
+ * copy that is not live brings the record home, and a copy too large for
+ * one order forgets the staged skills that computer no longer holds
+ * (INF-4240).
  */
 
 /** Live copies share at most one start per second; a turn's end always flushes. */
@@ -183,13 +185,13 @@ export class RecordCopy {
       try {
         let more = true;
         while (more) {
-          const answer = (await devices.ask(deviceId, "inf:session:copy", [
+          const answer = await devices.askCopy(deviceId, () => [
             {
               task,
               from: naming.from(this.held(recordDir)),
               ...(refresh ? { refresh: true } : {}),
             },
-          ])) as WorkOrderResponse<"inf:session:copy">;
+          ]);
           for (const file of answer.files) this.write(recordDir, file);
           naming.took(answer);
           refresh = false;
@@ -252,15 +254,17 @@ export class RecordCopy {
       try {
         let more = true;
         while (more) {
-          const from = naming.from(
-            this.held(recordDir).filter((file) => !wanted.has(file.name)),
-            [...wanted]
-              .filter(([name]) => !whole.has(name))
-              .map(([name, offset]) => ({ name, offset })),
-          );
-          const answer = (await devices.ask(deviceId, "inf:session:copy", [
-            { task, from },
-          ])) as WorkOrderResponse<"inf:session:copy">;
+          const answer = await devices.askCopy(deviceId, () => [
+            {
+              task,
+              from: naming.from(
+                this.held(recordDir).filter((file) => !wanted.has(file.name)),
+                [...wanted]
+                  .filter(([name]) => !whole.has(name))
+                  .map(([name, offset]) => ({ name, offset })),
+              ),
+            },
+          ]);
           for (const file of answer.files) {
             if (!wanted.has(file.name)) {
               this.write(recordDir, file);

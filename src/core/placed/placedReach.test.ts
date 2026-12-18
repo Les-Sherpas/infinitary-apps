@@ -272,6 +272,39 @@ describe("a task that runs on a computer that runs work", () => {
     expect(lines()).toContain("Mac mini is back. Its work on website caught up.");
   });
 
+  // Outside request #1958: a computer's return sent one copy order per held
+  // record at once, and their answers filled its upload until its own ping
+  // waited too long and it cut the link; the reporter expected one at a time.
+  it("copies the records a returning computer holds one order at a time (#1958)", async () => {
+    const at = await world();
+    model(() => ({ text: "Done." }));
+    const ids = ["t-copy-1", "t-copy-2", "t-copy-3"];
+    for (const id of ids) await at.start(id);
+    const home = at.home();
+    for (const id of ids) await expect.poll(() => home.tasks.get(id)?.activity).toBe("idle");
+    await home.drop();
+    await expect.poll(() => home.devices.inReach(at.deviceId)).toBe(false);
+
+    const ask = home.devices.ask.bind(home.devices);
+    let inFlight = 0;
+    let most = 0;
+    const copied = new Set<string>();
+    vi.spyOn(home.devices, "ask").mockImplementation(async (device, channel, args, options) => {
+      if (channel !== "inf:session:copy") return ask(device, channel, args, options);
+      inFlight += 1;
+      most = Math.max(most, inFlight);
+      copied.add((args as [{ task: string }])[0].task);
+      try {
+        return await ask(device, channel, args, options);
+      } finally {
+        inFlight -= 1;
+      }
+    });
+    await home.listen();
+    await expect.poll(() => copied.size === ids.length && inFlight === 0).toBe(true);
+    expect(most).toBe(1);
+  });
+
   it("never says the work of a computer that runs work for another Firstmate now catches up when it is back", async () => {
     let left = false;
     const at = await world(undefined, { runsForAnotherFirstmate: () => left });
