@@ -249,7 +249,7 @@ export const LEDGER: Ledger = {
       merges: "restart-rules",
       sides: [
         { path: "src/core/orchestrator/crewToolHooks.ts", name: "follow" },
-        { path: "src/core/helper/sessionHost.ts", name: "held.unsubscribe = await followCompletions(" },
+        { path: "src/core/helper/sessionHost.ts", name: "held.following = await followCompletions(" },
       ],
     },
     "session-spec": {

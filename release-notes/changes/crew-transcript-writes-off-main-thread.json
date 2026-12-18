@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "crew-transcript-writes-off-main-thread",
+      "kind": "fix",
+      "area": "crewmates",
+      "title": "The app pauses less while crewmates work on a busy disk",
+      "body": "Saving each crewmate's conversation and noting the tool calls it finished now happen in the background. On a busy or nearly full disk, those writes could pause the whole window, sometimes for seconds at a time.",
+      "noPicture": "No screen changes: the window keeps responding while crewmates' conversations are saved.",
+      "noDocsSite": "No docs site page describes how the app saves a crewmate's conversation; the fix restores the responsiveness people already expect.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

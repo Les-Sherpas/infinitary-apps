@@ -1,0 +1,180 @@
+import { createRequire } from "node:module";
+import { Worker } from "node:worker_threads";
+import { unpackedAsarPath } from "../plainFs";
+
+/**
+ * SQLite databases on a thread of their own, for a store whose writes the
+ * main thread must never wait on: the completion journal
+ * (`SessionCompletionStore`), which commits as a crewmate's transcript
+ * grows. Each commit waits for the disk to keep it, and on a busy disk that
+ * wait held the whole app (the alpha.205 freeze record).
+ *
+ * - One thread runs every database's work, one ask at a time, in the order
+ *   asked, so a write asked before another is kept before it.
+ * - A write is one transaction: all its statements are kept, or none.
+ * - The thread holds nothing a lost thread would need: a database it had
+ *   open is gone with it, and its owner opens it again.
+ */
+
+export type SqliteValue = string | number | null;
+
+/** One statement and its parameters, in order. */
+export type SqliteStatement = readonly [sql: string, ...params: SqliteValue[]];
+
+export type SqliteRow = Record<string, SqliteValue>;
+
+export type SqliteThread = {
+  /** Opens the database at `path`, runs `setup` on it and answers its handle. */
+  open(path: string, setup: string): Promise<number>;
+  /** Every row one statement answers. */
+  all(handle: number, sql: string, params?: readonly SqliteValue[]): Promise<SqliteRow[]>;
+  /** The statements, in order, in one transaction. */
+  write(handle: number, statements: readonly SqliteStatement[]): Promise<void>;
+  close(handle: number): Promise<void>;
+};
+
+type Ask =
+  | { kind: "open"; path: string; setup: string }
+  | { kind: "all"; handle: number; sql: string; params: readonly SqliteValue[] }
+  | { kind: "write"; handle: number; statements: readonly SqliteStatement[] }
+  | { kind: "close"; handle: number };
+
+type Answer = { id: number; value?: unknown; error?: string };
+
+/**
+ * The thread, as plain JavaScript it evaluates (`new Worker(..., { eval: true })`),
+ * like the copy thread beside it. It loads better-sqlite3 from the path the
+ * main thread resolved, since an evaluated thread has no module of its own
+ * to resolve from.
+ */
+const THREAD = `
+const { parentPort, workerData } = require("node:worker_threads");
+const Database = require(workerData.sqlite);
+const databases = new Map();
+let next = 0;
+function opened(handle) {
+  const database = databases.get(handle);
+  if (!database) throw new Error("the database is not open");
+  return database;
+}
+function prepared(database, sql) {
+  let statement = database.statements.get(sql);
+  if (!statement) {
+    statement = database.db.prepare(sql);
+    database.statements.set(sql, statement);
+  }
+  return statement;
+}
+function answer(ask) {
+  switch (ask.kind) {
+    case "open": {
+      const db = new Database(ask.path);
+      db.exec(ask.setup);
+      databases.set(++next, { db, statements: new Map() });
+      return next;
+    }
+    case "all":
+      return prepared(opened(ask.handle), ask.sql).all(...ask.params);
+    case "write": {
+      const database = opened(ask.handle);
+      database.db.transaction(() => {
+        for (const [sql, ...params] of ask.statements) prepared(database, sql).run(...params);
+      })();
+      return null;
+    }
+    case "close": {
+      const database = databases.get(ask.handle);
+      databases.delete(ask.handle);
+      if (database) database.db.close();
+      return null;
+    }
+  }
+  throw new Error("no such ask: " + ask.kind);
+}
+parentPort.on("message", ({ id, ask }) => {
+  try {
+    parentPort.postMessage({ id, value: answer(ask) });
+  } catch (error) {
+    parentPort.postMessage({ id, error: error && error.message ? error.message : String(error) });
+  }
+});
+`;
+
+/**
+ * better-sqlite3's entry on disk. In a packaged app it resolves inside
+ * app.asar, which a thread's `require` cannot load a native module from, so
+ * the thread takes the unpacked copy the package ships beside it.
+ */
+function sqliteEntry(): string {
+  const resolved = createRequire(import.meta.url).resolve("better-sqlite3");
+  return unpackedAsarPath(resolved) ?? resolved;
+}
+
+class SqliteWorker implements SqliteThread {
+  private worker: Worker | undefined;
+  private id = 0;
+  private readonly waiting = new Map<
+    number,
+    { resolve: (value: unknown) => void; reject: (error: Error) => void }
+  >();
+
+  open(path: string, setup: string): Promise<number> {
+    return this.ask({ kind: "open", path, setup }) as Promise<number>;
+  }
+
+  all(handle: number, sql: string, params: readonly SqliteValue[] = []): Promise<SqliteRow[]> {
+    return this.ask({ kind: "all", handle, sql, params }) as Promise<SqliteRow[]>;
+  }
+
+  async write(handle: number, statements: readonly SqliteStatement[]): Promise<void> {
+    await this.ask({ kind: "write", handle, statements });
+  }
+
+  async close(handle: number): Promise<void> {
+    await this.ask({ kind: "close", handle });
+  }
+
+  private ask(ask: Ask): Promise<unknown> {
+    const worker = this.started();
+    const id = ++this.id;
+    return new Promise((resolve, reject) => {
+      this.waiting.set(id, { resolve, reject });
+      worker.postMessage({ id, ask });
+    });
+  }
+
+  private started(): Worker {
+    if (this.worker) return this.worker;
+    const worker = new Worker(THREAD, { eval: true, workerData: { sqlite: sqliteEntry() } });
+    // An open database keeps no process alive; its owner closes it.
+    worker.unref();
+    worker.on("message", (answer: Answer) => {
+      const waiter = this.waiting.get(answer.id);
+      if (!waiter) return;
+      this.waiting.delete(answer.id);
+      if (answer.error !== undefined) waiter.reject(new Error(answer.error));
+      else waiter.resolve(answer.value);
+    });
+    const lost = (why: string) => {
+      if (this.worker !== worker) return;
+      this.worker = undefined;
+      const waiting = [...this.waiting.values()];
+      this.waiting.clear();
+      // The next ask starts another thread, where no database is open yet.
+      for (const waiter of waiting) waiter.reject(new Error(why));
+    };
+    worker.on("error", (error) => lost(error.message));
+    // i18n-exempt: a line in the app's own log, read in English like its others
+    worker.on("exit", () => lost("the database thread stopped"));
+    this.worker = worker;
+    return worker;
+  }
+}
+
+let shared: SqliteWorker | undefined;
+
+/** The process's one database thread, started at its first ask. */
+export function sqliteThread(): SqliteThread {
+  shared ??= new SqliteWorker();
+  return shared;
+}

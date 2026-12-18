@@ -1,7 +1,6 @@
 import { existsSync, statSync } from "node:fs";
 import { basename, join } from "node:path";
 import type { ToolObservation } from "@shared/toolCompletion";
-import Database from "better-sqlite3";
 import { bridgedToolFromShellCommand } from "../axi/appToolRegistry";
 import { completionDigest } from "../session/completionFingerprint";
 import {
@@ -12,123 +11,279 @@ import {
   type SessionDeltaTail,
   sessionCompleteOffset,
 } from "./sessionReader";
+import { type SqliteStatement, type SqliteThread, sqliteThread } from "./sqliteThread";
+
+const SCHEMA = `
+  PRAGMA journal_mode = WAL;
+  CREATE TABLE IF NOT EXISTS cursors (
+    stream TEXT PRIMARY KEY, path TEXT NOT NULL, inode REAL NOT NULL, offset INTEGER NOT NULL, sequence INTEGER NOT NULL
+  );
+  CREATE TABLE IF NOT EXISTS pairs (
+    stream TEXT NOT NULL, call_id TEXT NOT NULL, tool TEXT NOT NULL, operation TEXT NOT NULL,
+    PRIMARY KEY (stream, call_id)
+  );
+  CREATE TABLE IF NOT EXISTS outbox (
+    stream TEXT NOT NULL, sequence INTEGER NOT NULL, fact TEXT NOT NULL,
+    PRIMARY KEY (stream, sequence)
+  );
+`;
+
+type Cursor = { stream: string; path: string; inode: number; offset: number; sequence: number };
+type Pair = { tool: string; operation: string };
+type Pending = { sequence: number; fact: string };
 
 /**
  * Work-side session record adjunct. The transcript remains the source; this
  * derived, disposable index owns its byte checkpoint, in-flight pair digests
  * and unacknowledged compact facts. No old transcript or image is retained.
+ *
+ * Its database lives on the database thread (`sqliteThread`), so no commit
+ * holds the main thread. The store keeps what the database holds in memory,
+ * read once when it opens, and answers from that:
+ *
+ * - A scan keeps every whole line it read in one transaction, and hands a
+ *   fact on only once that transaction is kept. A write that fails leaves
+ *   the store to read the database again before its next call.
+ * - A fact handed on is acknowledged, its row deleted, in the store's next
+ *   write or its close; a crash before then hands it on again, which its
+ *   receiver ignores (docs/tool-repetition.md).
+ * - Its calls run one at a time, in the order made.
  */
 export class SessionCompletionStore {
-  private readonly db: Database.Database;
+  /** By stream, in the order each was first activated. */
+  private cursors = new Map<string, Cursor>();
+  private pairs = new Map<string, Map<string, Pair>>();
+  /** Each stream's kept facts not yet handed on, oldest first. */
+  private outbox = new Map<string, Pending[]>();
+  /** Facts handed on whose rows the next write deletes. */
+  private handedOn: { stream: string; sequence: number }[] = [];
+  /**
+   * Where each stream's activation in this process started reading. A first
+   * activation whose write was lost is made again by the next scan, after the
+   * stream's later lines landed: it starts where the lost one did, or it
+   * would checkpoint those lines unread.
+   */
+  private readonly checkpoints = new Map<string, number>();
   private tail: { path: string; state: SessionDeltaTail } | undefined;
+  private handle: number | undefined;
+  /** What is in memory may be ahead of the database: read it again first. */
+  private stale = false;
+  private closed = false;
+  private queue: Promise<unknown> = Promise.resolve();
   readonly work = { lines: 0, sourceBytes: 0, fingerprintBytes: 0, completions: 0 };
 
-  constructor(
+  private constructor(
+    private readonly path: string,
+    private readonly now: () => number,
+    private readonly thread: SqliteThread,
+  ) {}
+
+  static async open(
     path: string,
-    private readonly now: () => number = Date.now,
-  ) {
-    this.db = new Database(path);
-    this.db.pragma("journal_mode = WAL");
-    this.db.exec(`
-      CREATE TABLE IF NOT EXISTS cursors (
-        stream TEXT PRIMARY KEY, path TEXT NOT NULL, inode REAL NOT NULL, offset INTEGER NOT NULL, sequence INTEGER NOT NULL
-      );
-      CREATE TABLE IF NOT EXISTS pairs (
-        stream TEXT NOT NULL, call_id TEXT NOT NULL, tool TEXT NOT NULL, operation TEXT NOT NULL,
-        PRIMARY KEY (stream, call_id)
-      );
-      CREATE TABLE IF NOT EXISTS outbox (
-        stream TEXT NOT NULL, sequence INTEGER NOT NULL, fact TEXT NOT NULL,
-        PRIMARY KEY (stream, sequence)
-      );
-    `);
+    now: () => number = Date.now,
+    thread: SqliteThread = sqliteThread(),
+  ): Promise<SessionCompletionStore> {
+    const store = new SessionCompletionStore(path, now, thread);
+    await store.serial(() => store.load());
+    return store;
   }
 
   /** First activation observes fresh work, rather than replaying the old conversation. */
-  activate(path: string, baseline?: number): void {
-    const stream = basename(path);
-    const firstActivation = !this.db.prepare("SELECT 1 FROM cursors LIMIT 1").get();
-    const inode = existsSync(path) ? statSync(path).ino : 0;
-    this.db
-      .prepare("INSERT OR IGNORE INTO cursors VALUES (?, ?, ?, ?, 0)")
-      .run(stream, path, inode, firstActivation ? (baseline ?? sessionCompleteOffset(path)) : 0);
-    // A task-folder move changes its path, not its durable conversation.
-    // Rebind the location without treating its recorded calls as new work.
-    this.db
-      .prepare("UPDATE cursors SET path = ?, inode = ? WHERE stream = ? AND path <> ?")
-      .run(path, inode, stream, path);
+  activate(path: string, baseline?: number): Promise<void> {
+    return this.serial(async () => {
+      const writes: SqliteStatement[] = [];
+      this.activated(path, baseline, writes);
+      await this.write(writes);
+    });
   }
 
   /** Recover streams in their durable activation order, one checkpoint at a time. */
-  recover(deliver: (fact: ToolObservation) => void, directory?: string): void {
-    let after = 0;
-    for (;;) {
-      const row = this.db
-        .prepare(
-          "SELECT rowid AS id, stream, path FROM cursors WHERE rowid > ? ORDER BY rowid LIMIT 1",
-        )
-        .get(after) as { id: number; stream: string; path: string } | undefined;
-      if (!row) return;
-      this.scan(directory ? join(directory, row.stream) : row.path, deliver);
-      after = row.id;
-    }
+  recover(deliver: (fact: ToolObservation) => void, directory?: string): Promise<void> {
+    return this.serial(async () => {
+      for (const cursor of [...this.cursors.values()])
+        await this.scanned(directory ? join(directory, cursor.stream) : cursor.path, deliver);
+    });
   }
 
   /** Delivery acknowledges only after its downstream owner has kept the fact. */
-  drain(path: string, deliver: (fact: ToolObservation) => void): void {
+  drain(path: string, deliver: (fact: ToolObservation) => void): Promise<void> {
+    return this.serial(async () => this.handOn(basename(path), deliver));
+  }
+
+  scan(path: string, deliver: (fact: ToolObservation) => void): Promise<void> {
+    return this.serial(() => this.scanned(path, deliver));
+  }
+
+  /** Deletes what was handed on since the last write, then closes the database; a second close does nothing. */
+  close(): Promise<void> {
+    if (this.closed) return this.queue.then(() => {});
+    this.closed = true;
+    const run = this.queue.then(async () => {
+      const handle = this.handle;
+      this.handle = undefined;
+      if (handle === undefined) return;
+      try {
+        await this.write([], handle);
+      } finally {
+        await this.thread.close(handle);
+      }
+    });
+    this.queue = run.catch(() => {});
+    return run;
+  }
+
+  private serial<T>(work: () => Promise<T>): Promise<T> {
+    if (this.closed) return Promise.reject(new Error("The completion journal is closed"));
+    const run = this.queue.then(async () => {
+      if (this.stale) await this.load();
+      return work();
+    });
+    this.queue = run.catch(() => {});
+    return run;
+  }
+
+  private async load(): Promise<void> {
+    const old = this.handle;
+    this.handle = undefined;
+    // A handle on a thread that stopped is gone with it, which is what closing it asks.
+    if (old !== undefined) await this.thread.close(old).catch(() => {});
+    const handle = await this.thread.open(this.path, SCHEMA);
+    const [cursors, pairs, outbox] = await Promise.all([
+      this.thread.all(
+        handle,
+        "SELECT stream, path, inode, offset, sequence FROM cursors ORDER BY rowid",
+      ),
+      this.thread.all(handle, "SELECT stream, call_id, tool, operation FROM pairs"),
+      this.thread.all(
+        handle,
+        "SELECT stream, sequence, fact FROM outbox ORDER BY stream, sequence",
+      ),
+    ]);
+    this.cursors = new Map(cursors.map((row) => [String(row.stream), row as unknown as Cursor]));
+    this.pairs = new Map();
+    for (const row of pairs)
+      this.pairsOf(String(row.stream)).set(String(row.call_id), {
+        tool: String(row.tool),
+        operation: String(row.operation),
+      });
+    const handedOn = new Set(this.handedOn.map(({ stream, sequence }) => `${sequence}:${stream}`));
+    this.outbox = new Map();
+    for (const row of outbox) {
+      const stream = String(row.stream);
+      const sequence = Number(row.sequence);
+      if (handedOn.has(`${sequence}:${stream}`)) continue;
+      const pending = this.outbox.get(stream) ?? [];
+      pending.push({ sequence, fact: String(row.fact) });
+      this.outbox.set(stream, pending);
+    }
+    this.tail = undefined;
+    this.handle = handle;
+    this.stale = false;
+  }
+
+  /**
+   * Keeps the writes, after deleting what was handed on, in one transaction.
+   * A write that fails leaves what is in memory ahead of the database, or
+   * its handle gone with a thread that stopped: the next call reads it again.
+   */
+  private async write(writes: readonly SqliteStatement[], handle = this.handle): Promise<void> {
+    const handedOn = this.handedOn.length;
+    const statements: SqliteStatement[] = this.handedOn.map(({ stream, sequence }) => [
+      "DELETE FROM outbox WHERE stream = ? AND sequence = ?",
+      stream,
+      sequence,
+    ]);
+    statements.push(...writes);
+    if (!statements.length) return;
+    if (handle === undefined) throw new Error("The completion journal is not open");
+    try {
+      await this.thread.write(handle, statements);
+    } catch (error) {
+      this.stale = true;
+      throw error;
+    }
+    this.handedOn.splice(0, handedOn);
+  }
+
+  private activated(path: string, baseline: number | undefined, writes: SqliteStatement[]): void {
     const stream = basename(path);
-    for (;;) {
-      const row = this.db
-        .prepare("SELECT sequence, fact FROM outbox WHERE stream = ? ORDER BY sequence LIMIT 1")
-        .get(stream) as { sequence: number; fact: string } | undefined;
-      if (!row) return;
-      deliver(JSON.parse(row.fact) as ToolObservation);
-      this.db
-        .prepare("DELETE FROM outbox WHERE stream = ? AND sequence = ?")
-        .run(stream, row.sequence);
+    const firstActivation = this.cursors.size === 0;
+    const inode = existsSync(path) ? statSync(path).ino : 0;
+    const cursor = this.cursors.get(stream);
+    if (!cursor) {
+      const offset =
+        this.checkpoints.get(stream) ??
+        (firstActivation ? (baseline ?? sessionCompleteOffset(path)) : 0);
+      this.checkpoints.set(stream, offset);
+      this.cursors.set(stream, { stream, path, inode, offset, sequence: 0 });
+      writes.push([
+        "INSERT OR IGNORE INTO cursors VALUES (?, ?, ?, ?, 0)",
+        stream,
+        path,
+        inode,
+        offset,
+      ]);
+      return;
+    }
+    // A task-folder move changes its path, not its durable conversation.
+    // Rebind the location without treating its recorded calls as new work.
+    if (cursor.path === path) return;
+    cursor.path = path;
+    cursor.inode = inode;
+    writes.push(["UPDATE cursors SET path = ?, inode = ? WHERE stream = ?", path, inode, stream]);
+  }
+
+  /** Hands on the stream's kept facts in order; one its owner refuses stays first. */
+  private handOn(stream: string, deliver: (fact: ToolObservation) => void): void {
+    const pending = this.outbox.get(stream);
+    while (pending?.length) {
+      const next = pending[0] as Pending;
+      deliver(JSON.parse(next.fact) as ToolObservation);
+      pending.shift();
+      this.handedOn.push({ stream, sequence: next.sequence });
     }
   }
 
-  scan(path: string, deliver: (fact: ToolObservation) => void): void {
-    this.activate(path);
-    this.drain(path, deliver);
+  private async scanned(path: string, deliver: (fact: ToolObservation) => void): Promise<void> {
     const stream = basename(path);
-    const cursor = this.db
-      .prepare("SELECT offset, inode FROM cursors WHERE stream = ?")
-      .get(stream) as {
-      offset: number;
-      inode: number;
-    };
-    if (existsSync(path)) {
-      const source = statSync(path);
-      if ((cursor.inode !== 0 && cursor.inode !== source.ino) || source.size < cursor.offset) {
-        // The existing deletion/scrubbing owner may replace a transcript.
-        // Its new byte layout is not an append, so observe only later work;
-        // preserve delivered counts and pending compact facts, never replay it.
-        this.db.transaction(() => {
+    this.handOn(stream, deliver);
+    const writes: SqliteStatement[] = [];
+    const found: Pending[] = [];
+    try {
+      this.activated(path, undefined, writes);
+      const cursor = this.cursors.get(stream) as Cursor;
+      if (existsSync(path)) {
+        const source = statSync(path);
+        if ((cursor.inode !== 0 && cursor.inode !== source.ino) || source.size < cursor.offset) {
+          // The existing deletion/scrubbing owner may replace a transcript.
+          // Its new byte layout is not an append, so observe only later work;
+          // preserve delivered counts and pending compact facts, never replay it.
           cursor.offset = sessionCompleteOffset(path);
-          this.db
-            .prepare("UPDATE cursors SET offset = ?, inode = ? WHERE stream = ?")
-            .run(cursor.offset, source.ino, stream);
-          this.db.prepare("DELETE FROM pairs WHERE stream = ?").run(stream);
-        })();
-        this.tail = undefined;
-      } else if (cursor.inode === 0) {
-        this.db.prepare("UPDATE cursors SET inode = ? WHERE stream = ?").run(source.ino, stream);
+          cursor.inode = source.ino;
+          this.pairs.delete(stream);
+          writes.push(
+            [
+              "UPDATE cursors SET offset = ?, inode = ? WHERE stream = ?",
+              cursor.offset,
+              source.ino,
+              stream,
+            ],
+            ["DELETE FROM pairs WHERE stream = ?", stream],
+          );
+          this.tail = undefined;
+        } else if (cursor.inode === 0) {
+          cursor.inode = source.ino;
+          writes.push(["UPDATE cursors SET inode = ? WHERE stream = ?", source.ino, stream]);
+        }
       }
-    }
-    if (this.tail?.path !== path || this.tail.state.offset < cursor.offset)
-      this.tail = { path, state: { offset: cursor.offset, pieces: [] } };
-    const work = readSessionDelta(
-      path,
-      cursor.offset,
-      (entry, end) => {
-        this.db.transaction(() => {
-          const current = this.db
-            .prepare("SELECT offset, sequence FROM cursors WHERE stream = ?")
-            .get(stream) as { offset: number; sequence: number };
-          if (end <= current.offset) return;
-          let sequence = current.sequence;
+      if (this.tail?.path !== path || this.tail.state.offset < cursor.offset)
+        this.tail = { path, state: { offset: cursor.offset, pieces: [] } };
+      const from = { offset: cursor.offset, sequence: cursor.sequence };
+      const work = readSessionDelta(
+        path,
+        cursor.offset,
+        (entry, end) => {
+          if (end <= cursor.offset) return;
           const source = `${stream}:${typeof entry.id === "string" ? entry.id : typeof entry.uuid === "string" ? entry.uuid : end}`;
           const timestamp = entry.timestamp;
           const at =
@@ -138,37 +293,63 @@ export class SessionCompletionStore {
                 ? Date.parse(timestamp)
                 : this.now();
           const emit = (fact: ToolObservation["fact"]) => {
-            sequence += 1;
+            cursor.sequence += 1;
             const observation: ToolObservation = {
               type: "tool_observation",
               stream,
-              sequence,
+              sequence: cursor.sequence,
               source,
               at: Number.isFinite(at) ? at : this.now(),
               fact,
             };
-            this.db
-              .prepare("INSERT INTO outbox VALUES (?, ?, ?)")
-              .run(stream, sequence, JSON.stringify(observation));
+            const kept = JSON.stringify(observation);
+            found.push({ sequence: cursor.sequence, fact: kept });
+            writes.push(["INSERT INTO outbox VALUES (?, ?, ?)", stream, cursor.sequence, kept]);
           };
-          this.readEntry(stream, entry, emit);
-          this.db
-            .prepare("UPDATE cursors SET offset = ?, sequence = ? WHERE stream = ?")
-            .run(end, sequence, stream);
-        })();
-        this.drain(path, deliver);
-      },
-      this.tail.state,
-    );
-    this.work.lines += work.lines;
-    this.work.sourceBytes += work.bytes;
+          this.readEntry(stream, entry, emit, writes);
+          cursor.offset = end;
+        },
+        this.tail.state,
+      );
+      if (cursor.offset !== from.offset || cursor.sequence !== from.sequence)
+        writes.push([
+          "UPDATE cursors SET offset = ?, sequence = ? WHERE stream = ?",
+          cursor.offset,
+          cursor.sequence,
+          stream,
+        ]);
+      this.work.lines += work.lines;
+      this.work.sourceBytes += work.bytes;
+    } catch (error) {
+      // What is in memory moved on without its write.
+      this.stale = true;
+      throw error;
+    }
+    await this.write(writes);
+    if (found.length) {
+      const pending = this.outbox.get(stream) ?? [];
+      pending.push(...found);
+      this.outbox.set(stream, pending);
+    }
+    this.handOn(stream, deliver);
+  }
+
+  private pairsOf(stream: string): Map<string, Pair> {
+    let pairs = this.pairs.get(stream);
+    if (!pairs) {
+      pairs = new Map();
+      this.pairs.set(stream, pairs);
+    }
+    return pairs;
   }
 
   private readEntry(
     stream: string,
     entry: Record<string, unknown>,
     emit: (fact: ToolObservation["fact"]) => void,
+    writes: SqliteStatement[],
   ): void {
+    const pairs = this.pairsOf(stream);
     const message = record(entry.message);
     if (entry.isSidechain === true) return;
     const attachment = record(entry.attachment);
@@ -187,12 +368,7 @@ export class SessionCompletionStore {
         if (!pi && block.type !== "tool_use") continue;
         const callId = block.id;
         if (typeof callId !== "string" || typeof block.name !== "string") continue;
-        if (
-          this.db
-            .prepare("SELECT 1 FROM pairs WHERE stream = ? AND call_id = ?")
-            .get(stream, callId)
-        )
-          continue;
+        if (pairs.has(callId)) continue;
         const rawTool = bareToolName(block.name);
         const input = pi ? block.arguments : block.input;
         const shellCommand =
@@ -204,16 +380,13 @@ export class SessionCompletionStore {
         const operation = completionDigest([tool, input], (count) => {
           this.work.fingerprintBytes += count;
         });
-        this.db
-          .prepare("INSERT INTO pairs VALUES (?, ?, ?, ?)")
-          .run(stream, callId, tool, operation);
+        pairs.set(callId, { tool, operation });
+        writes.push(["INSERT INTO pairs VALUES (?, ?, ?, ?)", stream, callId, tool, operation]);
       }
     }
     const complete = (callId: unknown, content: unknown, isError: boolean) => {
       if (typeof callId !== "string" || content === undefined) return;
-      const pair = this.db
-        .prepare("SELECT tool, operation FROM pairs WHERE stream = ? AND call_id = ?")
-        .get(stream, callId) as { tool: string; operation: string } | undefined;
+      const pair = pairs.get(callId);
       // No complete observed pair means no positive evidence (including an
       // operation already consumed, or one begun before first activation).
       if (!pair) return;
@@ -229,7 +402,8 @@ export class SessionCompletionStore {
         failed: isError,
       });
       this.work.completions += 1;
-      this.db.prepare("DELETE FROM pairs WHERE stream = ? AND call_id = ?").run(stream, callId);
+      pairs.delete(callId);
+      writes.push(["DELETE FROM pairs WHERE stream = ? AND call_id = ?", stream, callId]);
     };
     if (role === "toolResult") complete(message.toolCallId, content, message.isError === true);
     if (role === "user") {
@@ -251,10 +425,6 @@ export class SessionCompletionStore {
 
   get retainedSourceBytes(): number {
     return this.tail?.state.pieces.reduce((bytes, piece) => bytes + piece.length, 0) ?? 0;
-  }
-
-  close(): void {
-    this.db.close();
   }
 }
 

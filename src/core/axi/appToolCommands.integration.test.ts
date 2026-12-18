@@ -486,7 +486,7 @@ describe("schema-driven AXI bridge (INF-9584 part 1, Layer 1)", () => {
     expect(broken.stdout).toContain("inline, @file or a file path");
   });
 
-  it("attributes bridged command+verb bash calls to their tool in repetition tracking and transcript view", () => {
+  it("attributes bridged command+verb bash calls to their tool in repetition tracking and transcript view", async () => {
     expect(bridgedToolFromShellCommand("infinitary-forge-axi read --path /repos/o/r")).toEqual({
       command: "infinitary-forge-axi",
       verb: "read",
@@ -534,16 +534,16 @@ describe("schema-driven AXI bridge (INF-9584 part 1, Layer 1)", () => {
     const db = openInMemoryDatabase();
     const tasks = new TaskService({ db });
     seedTask(tasks, { id: "bridge-rep-task", title: "Test", status: "running" });
-    const completion = new SessionCompletionStore(join(dir, "comp.db"));
+    const completion = await SessionCompletionStore.open(join(dir, "comp.db"));
     const rep = new TaskRepetitionStore(db);
     const notices: Array<{ toolName: string; count: number }> = [];
     try {
-      completion.activate(sessionFile, 0);
-      completion.scan(sessionFile, (event) => {
+      await completion.activate(sessionFile, 0);
+      await completion.scan(sessionFile, (event) => {
         rep.consume("bridge-rep-task", event, (notice) => notices.push(notice));
       });
     } finally {
-      completion.close();
+      await completion.close();
       db.close();
     }
     expect(notices).toEqual([

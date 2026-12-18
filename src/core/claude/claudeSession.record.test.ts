@@ -19,6 +19,7 @@ import {
   scriptedClaudeFactory,
   scriptedClaudeQuery as scriptedQuery,
   scriptedRecordsFlushed,
+  scriptedRecordsLanded,
 } from "../../../tests/helpers/scriptedClaudeQuery";
 import { crewmateContractStamp } from "../orchestrator/crewSession";
 import { followCompletions } from "../session/followCompletions";
@@ -174,6 +175,7 @@ describe("the crewmate's record (the session contract's step 6)", () => {
     mkdirSync(dirname(client), { recursive: true });
     try {
       await session.prompt("Read the footer.");
+      await scriptedRecordsLanded();
       const copy = session.recordPath() ?? "";
       expect(readFileSync(copy, "utf8")).toBe(line("first"));
       session.serveInstructions({ text: "Count the rivets in pairs.", sha: "rivets-in-pairs" });
@@ -287,6 +289,7 @@ describe("the crewmate's record (the session contract's step 6)", () => {
     );
     mkdirSync(dirname(client), { recursive: true });
     await session.prompt("go");
+    await scriptedRecordsLanded();
     // The prompt's idle boundary copied what the client had written, into
     // the task's own record dir.
     const copy = session.recordPath() ?? "";
@@ -297,6 +300,7 @@ describe("the crewmate's record (the session contract's step 6)", () => {
     appendFileSync(client, line(2));
     expect(readFileSync(copy, "utf8")).toBe(line(1));
     tick?.(Date.now());
+    await scriptedRecordsLanded();
     expect(readFileSync(copy, "utf8")).toBe(line(1) + line(2));
     session.dispose();
     await session.closed();
@@ -345,12 +349,15 @@ describe("the crewmate's record (the session contract's step 6)", () => {
     );
     mkdirSync(dirname(client), { recursive: true });
     await session.prompt("go");
+    await scriptedRecordsLanded();
     const copy = session.recordPath() ?? "";
     expect(readFileSync(copy, "utf8")).toBe(line(1));
     // The client's file is rewritten: it no longer starts with what the app copied.
     writeFileSync(client, line(7) + line(8));
     tick?.(Date.now());
+    await scriptedRecordsLanded();
     tick?.(Date.now());
+    await scriptedRecordsLanded();
     expect(readFileSync(copy, "utf8")).toBe(line(1));
     expect(notes.filter((note) => note.includes("no longer extends"))).toEqual([
       "the client's transcript no longer extends the app's copy; the copy is kept",
