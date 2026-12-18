@@ -18,7 +18,6 @@ import { type MergeGuard, mergedNote, mergedReceipt, type PrOutcome } from "./ch
 import { afterMergeWords } from "./deliveryWakes";
 import type { KeptApproval } from "./keptApproval";
 import { landClickedByCaptain, localLandFacts } from "./localLandReceipt";
-import { appMergeFacts } from "./mergeHostState";
 import {
   candidateHead,
   closingApprovalOn,
@@ -26,6 +25,7 @@ import {
   keptNote,
   standingAuthorization,
 } from "./mergeAuthorization";
+import { appMergeFacts } from "./mergeHostState";
 import type { MergeIssuer } from "./mergeIssuerWords";
 import { asksAbout, openReviewQuestions } from "./reviewCard";
 import type { SettleOutcome, SettleServiceHost } from "./settleHost";

@@ -6,7 +6,6 @@ import type { MergeAuthorization, MergeWait } from "../storage/taskRecords";
 import { TaskService } from "../tasks/taskService";
 import { adoptCarefulHistory, detachedRepairAssessment } from "./carefulRepair";
 import { mergedReceipt, otherMergedFacts } from "./changeMerge";
-import { appMergeFacts } from "./mergeHostState";
 import type { KeptApproval } from "./keptApproval";
 import {
   candidateHead,
@@ -19,6 +18,7 @@ import {
   standingAuthorization,
   wakesFirstmate,
 } from "./mergeAuthorization";
+import { appMergeFacts } from "./mergeHostState";
 import { approvalOwner, offerHead } from "./mergeIssuerWords";
 import { pinnedRequestRepo } from "./publicationRepo";
 import type { SettleOutcome, SettleServiceHost } from "./settleHost";

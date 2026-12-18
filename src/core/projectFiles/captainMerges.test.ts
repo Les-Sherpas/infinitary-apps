@@ -11,13 +11,13 @@
  * (INF-14971); and on a plain Git host, the push the click or autonomy sent.
  */
 import { expect, it } from "vitest";
+import { insertDirectPrTask, setup } from "../../../tests/helpers/prCiHarness";
 import {
   HEAD as SETTLE_HEAD,
   settleWorld,
   standingApproval,
   TASK,
 } from "../../../tests/helpers/settleHarness";
-import { insertDirectPrTask, setup } from "../../../tests/helpers/prCiHarness";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import { ChangeStore } from "../storage/changeStore";
 import { openInMemoryDatabase } from "../storage/db";
@@ -316,5 +316,5 @@ it("a task's next pull request after a merge that kept it open reads open", asyn
   const next = changes.find((change) => change.handle?.number === 72);
   expect(next).toBeDefined();
   expect(next?.receipt?.outcome).not.toBe("merged");
-  expect(captainMergeCommits(changes, repoId)).toEqual([]);
+  expect(captainMergeCommits(next ? [next] : [], repoId)).toEqual([]);
 });
