@@ -76,6 +76,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | developer console (X's, where a person makes an X app) | 開發者控制台 | 「X 開發者控制台」; X's own labels on it stay English, since its console is English-only. |
 | Devices | 裝置 | Taiwan writes 裝置, not 設備. |
 | Diagnostics (Settings → Sharing) | 診斷 | |
+| dictation / dictation key | 聽寫 / 聽寫鍵 | The key pressed or held to talk; on a call a tap mutes or unmutes. |
 | direction (a standing direction) | 指引 | Kept apart from 指示, which is the Instruction kind. |
 | discard | 捨棄 | Standard in Taiwan software. |
 | Done / Got it | 完成 / 知道了 | The note's two buttons. |
@@ -149,6 +150,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | middle half (Usage, Cost per task) | 中間一半 | The band between the quarter and three-quarter marks of a week's tasks. |
 | model | 模型 | Standard. |
 | mount (a FUSE file system's, on Linux) | 掛載 | |
+| Mute / Unmute (on a call) | 靜音 / 取消靜音 | The call controls; 已靜音 while muted. |
 | Not now | 暫時不要 | The decline button. |
 | note (a comment pointed at part of a card) | 筆記 | The queued comment, counter 則: 「送出 2 則筆記」. |
 | Notifications (the phone's Settings row) | 通知 | Under This phone. |
@@ -246,6 +248,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | task board | 任務看板 | 看板 alone for the Board view. |
 | task key | 任務編號前綴 | The letters tasks are numbered with, such as {key}-1; 鍵 alone would read as a keyboard key. |
 | tenant (a Microsoft Entra tenant) | 租用戶 | Microsoft Taiwan's word; in the administrator guide's section on the crew's browser. |
+| test call (when a live voice model is picked) | 測試通話 | One short call that sends fixed words, not the person's voice. |
 | Text size; Text Size, Control Center (iOS's own names) | 文字大小; 文字大小, 控制中心 | iOS's own Chinese names for the control. |
 | the app (thread author, "app") | 程式 / Infinitary | 程式 as a short label, Infinitary where a sentence needs the app's name. |
 | the checks (passed / failed / running) | 檢查（已通過 / 未通過 / 執行中） | Always keeps the word 檢查, as the English keeps "checks". |
@@ -259,6 +262,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | token (a collector's) | 權杖 | What a headers command prints for the collector. |
 | token (a custom API's token command) | 權杖 | Microsoft Taiwan's word, only on that form; model sizes stay "token" as on the usage line. |
 | token, credential (never said for a sign-in) | 登入 | Billable tokens on the usage line stay as token, as in English. |
+| top bar | 頂端列 | The bar across the top of the window. |
 | turn (one answer a model serves) | 一輪 | 「處理這一輪」. |
 | unsafe data reader | 不安全資料讀取者 | A crewmate that reads words anyone can write. |
 | Usage | 用量 | Standard. |

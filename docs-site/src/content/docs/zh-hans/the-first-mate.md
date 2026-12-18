@@ -14,6 +14,8 @@ source:
     "87bff9dba19626ee"
   "#talk-instead-of-typing":
     "3adc744187b46873"
+  "#call-your-first-mate":
+    "46c8283e108c757a"
   "#answer-it-on-a-card":
     "677d2fa50dbf1d37"
   "#the-whole-conversation":
@@ -99,6 +101,30 @@ description: 你的大副是谁，它做什么、不做什么，如何与它交�
 你说的话会在你的电脑上转成文字，发送前你可以编辑它。
 你想说多久都可以：大约每两分钟，已说的话就会填入消息，Infinitary 继续听。20 分钟后它停止聆听，保留你说的每句话，并在消息框下方说明；你本想用来停止的那次按键不会开始新的录音。
 要更改这个键或关闭听写，请使用[设置 → 通用](/zh-hans/settings/#general)中的“**听写**”。
+
+### 呼叫你的大副 {#call-your-first-mate}
+
+通话时，你出声和大副交谈，它也出声回答。
+它知道你面前是哪张卡片，并会像对待打字发送的消息一样，照你说的去做。
+
+先在设置 → **智能** → **模型** → **实时语音**中选择一个实时语音模型。
+这里列出你的登录能用到的语音：有 Grok 订阅时是 Grok Voice，有你在这里添加的 Gemini 密钥时是 Gemini 的实时模型，有在 `https://api.openai.com/v1` 使用你的 OpenAI 密钥的[自定义 API](/zh-hans/subscriptions-and-quota/#custom-api)时是 GPT-Live 和 GPT-Realtime，有 Amazon Bedrock 账户时是 Nova Sonic，以及经由 OpenRouter 的 Grok Voice。
+你第一次选择某个服务商的模型时，会显示发送给它的内容，以及由谁为通话计费。
+之后每次选择都会进行一次简短的测试通话，只有这次通话成功，这个模型才会保留。
+同一处的“**关闭通话**”会清除所选的模型。
+
+要发起通话，请点击空消息框末端的电话按钮，或按 ⌥⌘C（Linux 和 Windows 上按 Ctrl+Alt+C）。
+通话期间：
+
+- 消息框会多出一行，包括“**结束通话**”、音量指示、通话时长和“**静音**”，你仍然可以打字。
+- 轻按听写键可以静音或取消静音；静音时，按住它即可说话。
+- 当设置或[最大化的卡片](/zh-hans/cards-and-decisions/#maximizing-a-card)遮住消息框时，顶部栏会保留通话时长、“**静音**”和“**结束通话**”。
+- 你说的话和大副的回答会显示在消息框上方，并以文字形式留在对话中；声音从不保存。
+
+点击“**结束通话**”或再按一次 ⌥⌘C 即可挂断；按 Esc 永远不会结束通话。
+如果通话中断或无法开始，消息框下方会有一行说明原因，并附带下一步操作的按钮。
+iPhone、iPad 和 Android 应用也以同样的方式经由你的电脑呼叫你的大副（[iPhone 和 iPad](/zh-hans/iphone-and-ipad/#talk-to-your-first-mate)）。
+通话会发送什么、发给谁，请参阅[哪些内容会离开你的电脑](/zh-hans/what-leaves-your-computer/#calls-with-your-first-mate)。
 
 ### 在卡片上回答 {#answer-it-on-a-card}
 

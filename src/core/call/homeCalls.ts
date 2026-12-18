@@ -10,7 +10,6 @@ import type { ModelRuntime } from "../pi/types";
 import type { SessionBinding } from "../session/session";
 import type { SettingsStore } from "../storage/settingsStore";
 import { type CallFirstMate, Calls, type CallsOptions } from "./calls";
-import { callsOffered } from "./gate";
 import { GEMINI_API_URL, liveVoiceKeys } from "./liveVoiceKeys";
 import { LiveVoiceModels, type LiveVoiceModelsOptions } from "./liveVoiceModels";
 import { MOVE_BY_MS, MOVE_LOOK_MS } from "./quietSession";
@@ -23,7 +22,7 @@ import { loadSpeechModel, type SpeechModel, speechModelPath } from "./speechDete
  * connection opens its own voices, so its key stays with its owner.
  */
 export function openHomeCalls(input: {
-  build: { packaged: boolean; version: string; resourcesDir: string; appDir: string };
+  build: { packaged: boolean; resourcesDir: string; appDir: string };
   settings: SettingsStore;
   keys: IntegrationKeys;
   vault: Pick<AccountVault, "list" | "connectedSync" | "openAiVoiceAccounts" | "openAiVoiceSocket">;
@@ -92,7 +91,6 @@ export function openHomeCalls(input: {
     },
   });
   const calls = new Calls({
-    offered: callsOffered(input.build),
     voices: liveVoice,
     firstMate: {
       converse: (turn) => input.firstMate().converse(turn),

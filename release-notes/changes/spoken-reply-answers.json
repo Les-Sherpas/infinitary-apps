@@ -4,8 +4,8 @@
       "id": "spoken-reply-answers",
       "kind": "fix",
       "area": "firstmate",
-      "title": "Alpha only: on a call, your next question no longer waits behind an extra first mate turn",
-      "body": "In alpha builds, a reply your first mate spoke on a call now counts as its answer. Before, the first mate ran one more turn after each spoken reply, and a question you asked next waited for that turn, sometimes many seconds.",
+      "title": "On a call, your next question no longer waits behind an extra first mate turn",
+      "body": "A reply your first mate spoke on a call now counts as its answer. Before, the first mate ran one more turn after each spoken reply, and a question you asked next waited for that turn, sometimes many seconds.",
       "noPicture": "What changes is how soon the first mate answers on a call; nothing on screen looks different.",
       "noDocsSite": "Calls and Live voice are in alpha builds only; the docs site covers them once they are public.",
       "provenance": { "origin": "change" }

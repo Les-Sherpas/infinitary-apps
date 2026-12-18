@@ -27,6 +27,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | Always allow (secrets approval button) | Toujours autoriser | Saves one exact run for any task. |
 | Appearance | Apparence | |
 | approval mode (`allowedApprovalModes`) | mode d’approbation | One of the Crew actions modes an organization's policy allows. |
+| approval screen (a provider's, before its model is turned on) | écran d’approbation | |
 | Approves secret uses (switch) | Approuve l’utilisation des secrets | The computer's Settings → Devices should show the same words. |
 | Ask before merging | Demander avant de fusionner | |
 | Ask first | Demander d’abord | a Crew actions mode |
@@ -77,6 +78,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | developer console (X's, where a person makes an X app) | console développeur | Feminine, « la console développeur de X »; X's own labels on it stay English, since its console is English-only. |
 | Devices | Appareils | |
 | Diagnostics (Sharing) | Diagnostics | The Sharing switch's name, kept as one word inside sentences. |
+| dictation / dictation key | dictée / touche de dictée | Right ⌥ on a Mac, right Ctrl on Linux and Windows. |
 | direction (a standing instruction in Knowledge) | consigne | Feminine; a standing instruction, never "direction". |
 | discard | abandonner | "Abandonnée", "Abandon impossible". |
 | Done / Got it (a note's button) | Terminé / Compris | |
@@ -84,6 +86,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | dropdown (a card question's closed list of options) | liste déroulante | A long list of like names, such as projects, on a card. |
 | early run (a held batch's checks run with its fix before the fix is approved) | exécution anticipée | |
 | End access (on a secret's row) | Mettre fin à l’accès | Ends what Allow for this task allowed. |
+| End call / Mute / Unmute (a call's buttons) | Raccrocher / Couper le micro / Rétablir le micro | The app's own words; "micro coupé" for muted. |
 | error (never said) | what happened | "Fusion impossible", "n’a pas pu", never "erreur". |
 | evidence | éléments | "Éléments divergents", "Ouvrez ses éléments"; plain and countable. |
 | exclusive full screen (a game's display mode) | plein écran exclusif | As games name it in their display settings. |
@@ -138,6 +141,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | managed settings (Claude Code's) | réglages gérés | The file an administrator places for Claude Code, as "Settings" is "Réglages". |
 | mark (a place marked on a picture or a page) | repère | Masculine: "repère {mark}", "Image avec ses repères". |
 | matcher (a Claude Code hook's) | matcher | Masculine; Claude Code's own field name, kept. |
+| maximize (a card) | agrandir | "Agrandir la carte"; a maximized card is "une carte agrandie". |
 | MCP service (one turned on in a Google Cloud project) | service MCP | "le service MCP pour Gmail", which avoids eliding before Agenda; off is "désactivé", turn on is "activer". |
 | median (Usage, Cost per task) | médiane | The middle task of a week's finished tasks; never "average". |
 | merge | fusionner, fusion | GitHub's French docs say "fusionner"; "Fusion impossible" for "Cannot merge". |
@@ -231,6 +235,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | task | tâche | Feminine, so feed lines about a task agree ("Terminée", "Écartée"). |
 | task board / its lanes | tableau des tâches / En attente de vous, Réserve, En attente, En cours, Terminées · 7 j | |
 | tenant (a Microsoft Entra tenant) | locataire | Microsoft's own French word ("restrictions de locataire"); in the administrator guide's section on the crew's browser. |
+| test call (a live voice model's check) | appel de test | "un court appel de test". |
 | Text size; Text Size, Control Center (iOS's own names) | Taille du texte; Taille du texte, centre de contrôle | iOS's own French names for the control. |
 | the checks | les vérifications | "Les vérifications ont réussi", "ont échoué", "sont en cours". |
 | the project's host | l’hébergeur du projet | |
@@ -241,6 +246,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | thread (a card's) | fil | |
 | token (a custom API's sign-in token) | jeton | "Commande de jeton"; the same word as billable model tokens. |
 | token, OAuth, credential (never said) | connexion, clé | "jetons" appears only for billable model tokens, as English "tokens" does. |
+| top bar | barre du haut | |
 | turn (one answer a model serves) | tour | « servir ce tour ». |
 | unmerged work | travail non fusionné | What another computer still holds when it is removed: "Son travail non fusionné vient d’abord sur cet ordinateur". |
 | unsafe data reader | lecteur de données non sûres | A crewmate that reads words anyone can write. |

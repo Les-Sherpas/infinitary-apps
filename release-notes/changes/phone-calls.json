@@ -4,8 +4,8 @@
       "id": "phone-calls",
       "kind": "feature",
       "area": "devices",
-      "title": "Alpha only: call your first mate from your phone and tablet",
-      "body": "When your first mate's computer runs an alpha build, press the phone beside Home's message box on your iPhone, iPad, Android phone or Android tablet to talk with your first mate, in the live voice model picked on that computer. Your first mate knows which card you are looking at, and what you ask for aloud shows up as a message marked as spoken. Mute and End stay in reach on every tab, and the sound travels through your computer. Stable releases do not have it yet.",
+      "title": "Call your first mate from your phone and tablet",
+      "body": "Press the phone beside Home's message box on your iPhone, iPad, Android phone or Android tablet to talk with your first mate, in the live voice model picked on your first mate's computer. Your first mate knows which card you are looking at, and what you ask for aloud shows up as a message marked as spoken. Mute and End stay in reach on every tab, and the sound travels through your computer.",
       "picture": {
         "dark": "phone-calls-dark.webp",
         "light": "phone-calls-light.webp",

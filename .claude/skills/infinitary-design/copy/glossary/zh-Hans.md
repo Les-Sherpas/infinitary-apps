@@ -78,6 +78,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | developer console (X's, where a person makes an X app) | 开发者控制台 | “X 开发者控制台”; X's own labels on it stay English, since its console is English-only. |
 | Devices | 设备 | |
 | Diagnostics (Settings → Sharing) | 诊断 | |
+| dictation / dictation key | 听写 / 听写键 | The key pressed or held to talk; on a call a tap mutes or unmutes. |
 | direction (a standing direction) | 指引 | Kept apart from 指示, which is the Instruction kind. |
 | discard | 丢弃 | |
 | Done / Got it | 完成 / 知道了 | |
@@ -149,6 +150,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | middle half (Usage, Cost per task) | 中间一半 | The band between the quarter and three-quarter marks of a week's tasks. |
 | model | 模型 | |
 | mount (a FUSE file system's, on Linux) | 挂载 | |
+| Mute / Unmute (on a call) | 静音 / 取消静音 | The call controls; 已静音 while muted. |
 | Not now | 暂不 | |
 | note (a card kind) | 便笺 | |
 | note (a comment pointed at part of a card) | 批注 | The queued comment, measure word 条: “发送 2 条批注”; a note card stays 便笺. |
@@ -238,6 +240,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | task board | 任务看板 | 看板 alone for the Board view. |
 | task key | 任务编号前缀 | The letters tasks are numbered with, such as {key}-1; 键 alone would read as a keyboard key. |
 | tenant (a Microsoft Entra tenant) | 租户 | Microsoft's own Chinese word; in the administrator guide's section on the crew's browser. |
+| test call (when a live voice model is picked) | 测试通话 | One short call that sends fixed words, not the person's voice. |
 | Text size; Text Size, Control Center (iOS's own names) | 文字大小; 文字大小, 控制中心 | iOS's own Chinese names for the control. |
 | the checks passed / failed / running | 检查已通过 / 检查未通过 / 检查正在运行 | 检查 always appears, matching GitHub's own checks wording. |
 | the code (the join code to scan) | 二维码 |  |
@@ -250,6 +253,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | token (a collector's) | 令牌 | What a headers command prints for the collector. |
 | token (a custom API's token command) | 令牌 | Only on that form, where the person chose a command that prints one; model sizes stay "token" as on the usage line. |
 | token (on the Usage page) | token | Billable tokens stay as token, as in the first-run check line. |
+| top bar | 顶部栏 | The bar across the top of the window. |
 | turn (one answer a model serves) | 一轮 | “处理这一轮”. |
 | unsafe data reader | 不安全数据读取者 | A crewmate that reads words anyone can write. |
 | Usage (the Settings section) | 用量 | |

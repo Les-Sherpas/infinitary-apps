@@ -14,6 +14,8 @@ source:
     "87bff9dba19626ee"
   "#talk-instead-of-typing":
     "3adc744187b46873"
+  "#call-your-first-mate":
+    "46c8283e108c757a"
   "#answer-it-on-a-card":
     "677d2fa50dbf1d37"
   "#the-whole-conversation":
@@ -99,6 +101,30 @@ Trên Linux và Windows, phím đó là Ctrl phải.
 Những gì bạn nói được chuyển thành chữ ngay trên máy tính của bạn, và bạn có thể sửa trước khi gửi.
 Bạn có thể nói lâu bao nhiêu tùy ý: khoảng mỗi hai phút, những lời đã nói được đưa vào tin nhắn trong khi Infinitary vẫn tiếp tục nghe. Sau 20 phút, nó ngừng nghe, giữ lại mọi lời và báo điều đó dưới ô tin nhắn; lần nhấn phím bạn định dùng để dừng sẽ không bắt đầu gì mới.
 Để đổi phím, hoặc tắt đọc chính tả, hãy dùng **Đọc chính tả** trong [Cài đặt → Chung](/vi/settings/#general).
+
+### Gọi thuyền phó của bạn {#call-your-first-mate}
+
+Trong cuộc gọi, bạn nói chuyện thành tiếng với thuyền phó của bạn, và thuyền phó trả lời thành tiếng.
+Thuyền phó biết thẻ nào đang ở trước mặt bạn và làm những gì bạn yêu cầu, như với một tin nhắn gõ.
+
+Trước tiên, hãy chọn một mô hình giọng nói trực tiếp trong Cài đặt → **Trí tuệ** → **Mô hình** → **Giọng nói trực tiếp**.
+Danh sách gồm các giọng nói mà các đăng nhập của bạn dùng được: Grok Voice với gói đăng ký Grok, các mô hình trực tiếp của Gemini với khóa Gemini bạn thêm tại đó, GPT-Live và GPT-Realtime với một [API tùy chỉnh](/vi/subscriptions-and-quota/#custom-api) dùng khóa OpenAI của bạn tại `https://api.openai.com/v1`, Nova Sonic với tài khoản Amazon Bedrock, và Grok Voice qua OpenRouter.
+Lần đầu bạn chọn một mô hình của mỗi nhà cung cấp, màn hình cho biết những gì được gửi đến nhà cung cấp đó và ai tính phí cuộc gọi.
+Sau đó, mỗi lần chọn sẽ thực hiện một cuộc gọi thử ngắn, và mô hình chỉ được giữ nếu cuộc gọi đó hoạt động.
+**Tắt cuộc gọi** ở cùng chỗ đó sẽ bỏ lựa chọn.
+
+Để gọi, hãy nhấn biểu tượng điện thoại ở cuối ô tin nhắn trống, hoặc nhấn ⌥⌘C (Ctrl+Alt+C trên Linux và Windows).
+Trong lúc gọi:
+
+- Ô tin nhắn có thêm một hàng với **Kết thúc cuộc gọi**, mức âm lượng giọng nói, thời gian cuộc gọi và **Tắt tiếng**, và bạn vẫn có thể gõ.
+- Nhấn nhanh phím đọc chính tả để tắt hoặc bật tiếng; khi đang tắt tiếng, hãy giữ phím đó để nói.
+- Khi Cài đặt hoặc một [thẻ đang phóng to](/vi/cards-and-decisions/#maximizing-a-card) che ô tin nhắn, thanh trên cùng vẫn giữ thời gian cuộc gọi, **Tắt tiếng** và **Kết thúc cuộc gọi**.
+- Những gì bạn đã nói và những gì thuyền phó đáp lại hiển thị phía trên ô tin nhắn, và ở lại trong cuộc trò chuyện dưới dạng chữ; âm thanh không bao giờ được giữ lại.
+
+Nhấn **Kết thúc cuộc gọi**, hoặc nhấn ⌥⌘C lần nữa, để gác máy; Esc không bao giờ kết thúc cuộc gọi.
+Nếu cuộc gọi bị ngắt hoặc không thể bắt đầu, một dòng dưới ô tin nhắn sẽ cho biết lý do, kèm một nút cho bước tiếp theo.
+Ứng dụng iPhone, iPad và Android gọi thuyền phó của bạn theo cùng cách đó, qua máy tính của bạn ([iPhone và iPad](/vi/iphone-and-ipad/#talk-to-your-first-mate)).
+Những gì một cuộc gọi gửi đi, và gửi cho ai, có trong [Những gì rời khỏi máy tính của bạn](/vi/what-leaves-your-computer/#calls-with-your-first-mate).
 
 ### Trả lời trên thẻ {#answer-it-on-a-card}
 

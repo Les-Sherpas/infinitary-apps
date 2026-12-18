@@ -82,6 +82,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | developer console (X's, where a person makes an X app) | bảng điều khiển nhà phát triển | "bảng điều khiển nhà phát triển của X"; X's own labels on it stay English, since its console is English-only. |
 | Devices | Thiết bị | |
 | Diagnostics (Sharing) | Chẩn đoán | The Sharing switch's name. |
+| dictation / dictation key | đọc chính tả / phím đọc chính tả | The key pressed or held to talk; on a call, tapped to mute or unmute. |
 | direction (a standing instruction in Knowledge) | chỉ dẫn | A standing instruction in Knowledge. |
 | discard | hủy bỏ | "Đã hủy bỏ", "Không thể hủy bỏ". |
 | disk image (.dmg) | ảnh đĩa | macOS's own word. |
@@ -155,6 +156,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | middle half (Usage, Cost per task) | nửa giữa | The band between the quarter and three-quarter marks of a week's tasks. |
 | model | mô hình | |
 | mount (a FUSE file system's, on Linux) | điểm gắn kết | |
+| Mute / Unmute / End call (a call's controls) | Tắt tiếng / Bật tiếng / Kết thúc cuộc gọi | The buttons a call shows by the message box. |
 | Not now | Để sau | |
 | note (a comment pointed at part of a card) | ghi chú | The queued comment: "Chưa gửi", "Gửi {count} ghi chú". |
 | Notifications (the phone's Settings row) | Thông báo | Under This phone. |
@@ -254,6 +256,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | task board / its lanes | bảng tác vụ / Đang chờ bạn, Kho chờ, Đang xếp hàng, Đang làm, Xong · 7 ng | |
 | tenant (a Microsoft Entra tenant) | đối tượng thuê | Microsoft's own Vietnamese word ("hạn chế đối tượng thuê"); in the administrator guide's section on the crew's browser. |
 | terminal | cửa sổ dòng lệnh | "Terminal" stays as written when it names the macOS app. |
+| test call (a live voice model's) | cuộc gọi thử | The one short call that checks a live voice model when it is picked. |
 | Text size; Text Size, Control Center (iOS's own names) | Cỡ chữ; Cỡ chữ, Trung tâm điều khiển | iOS's own Vietnamese names for the control. |
 | the checks | các kiểm tra | "Các kiểm tra đã đạt", "Các kiểm tra thất bại", "Các kiểm tra đang chạy". |
 | the project's host | máy chủ dự án | |
@@ -266,6 +269,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | ticket (an outside work item) | phiếu | |
 | token (a custom API's sign-in token) | mã thông báo | "Lệnh lấy mã thông báo"; billable model tokens stay "token". |
 | token, OAuth, credential (never said) | đăng nhập, khóa | "token" appears only for billable model tokens, as English "tokens" does. |
+| top bar | thanh trên cùng | |
 | turn (one answer a model serves) | lượt | “phục vụ được lượt này”. |
 | Turn on / Turn off | Bật / Tắt | |
 | unmerged work | công việc chưa gộp | What another computer still holds when it is removed. |

@@ -104,8 +104,10 @@ export type KeyRow = { id: string; label: string; scope: Scope; mac: string[]; l
 /**
  * Every command a preset gives a person, in the order Keyboard settings
  * lists them. A command that acts in a part of the app some builds do not
- * offer (`section`), such as a Settings section or calls, is left out, as
- * those builds leave it out.
+ * offer (`section`), such as Devices or Secrets, is left out, as those
+ * builds leave it out. Every build offers calls (docs/live-voice.md): their
+ * section hides them only from a window whose first mate's computer runs a
+ * stable build from before calls left alpha, so the page lists them.
  */
 export function presetRows(modules: KeyboardModules, preset: string, notTyping = " when not typing"): KeyRow[] {
   const panels = ownPanelCommands(modules);
@@ -119,7 +121,7 @@ export function presetRows(modules: KeyboardModules, preset: string, notTyping =
     const catalog = modules.keyboard.isCatalogCommand(id)
       ? modules.keyboard.KEYBOARD_COMMANDS[id]
       : undefined;
-    if (catalog?.section) return [];
+    if (catalog?.section && catalog.section !== "calls") return [];
     const label = modules.keyboard.commandEntry(id, panels)?.label ?? id;
     return [
       {

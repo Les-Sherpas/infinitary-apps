@@ -9,15 +9,15 @@ The window keeps a call in `useCallStore` (`src/renderer/src/call/callController
 
 ## Where calls are offered
 
-Calls are in alpha and development builds only, until the captain makes them public.
-`callsOffered` (`src/core/call/gate.ts`) reads the running build's own version, never the update channel it follows, and a version that is not exactly `X.Y.Z-alpha.N` counts as stable.
+Every build offers calls: stable, alpha and development alike.
 
-- The first mate's computer decides, since the call runs there: `Calls.start` refuses in a build that offers none, whoever asks, and `inf:call:shown` tells each window (`callsShown`, `src/renderer/src/app/store.ts`) and each phone (`homeOffersCalls` in `ReadOnlySession.swift` and `PhoneSession.kt`).
+- The first mate's computer decides, since the call runs there, and `inf:call:shown` tells each window (`callsShown`, `src/renderer/src/app/store.ts`, false until answered) and each phone (`homeOffersCalls` in `ReadOnlySession.swift` and `PhoneSession.kt`).
   A phone asks each time it reaches that computer, so one that updates to another build is asked again; a computer whose welcome lacks `calls-offered` is never asked and offers none.
   The build of a phone app, or of a computer that only shows the first mate, decides nothing.
-- Where calls are not offered, the message box has no phone, command search and Keyboard settings list neither call command, its key is refused, the first mate's read of the keys leaves both out, and Settings shows no Live voice group.
-  A Gemini key kept on an alpha stays removable: the group then shows with Remove the Gemini key alone.
-- Until calls are public, the hand-written docs site pages say nothing of calls or Live voice, and each release note about them opens its title with Alpha only.
+  A first mate's computer on a stable build from before calls left alpha offers none: one that knows calls answers that it offers none and its `Calls.start` refuses, and an older one leaves the question unanswered.
+- Where the first mate's computer offers no calls, the message box has no phone, command search and Keyboard settings list neither call command, its key is refused, and Settings shows no Live voice group.
+  A Gemini key kept from an alpha stays removable: the group then shows with Remove the Gemini key alone.
+- The docs site describes calls on The first mate and What leaves your computer, and its Keyboard page lists both call commands.
 
 ## Settings
 
@@ -285,7 +285,7 @@ A call that ended without End, or could not start, leaves one line under the mes
 While the message box is out of sight a small chip stands for the row.
 A message said on a call wears a voice mark before its bubble.
 
-`PhoneCallTests` (iOS) and `PhoneCallTest` (Android) also try every order of up to three computers a phone reaches, an alpha, a stable release and one from before calls, and check that a call is offered only while the one in reach offers calls.
+`PhoneCallTests` (iOS) and `PhoneCallTest` (Android) also try every order of up to three computers a phone reaches, one that offers calls, one that answers it offers none and one from before calls, and check that a call is offered only while the one in reach offers calls.
 `PhoneCallTests` (iOS, orders of up to three events from eight starting points) and `PhoneCallTest` (Android, up to four from seven) try every order of a call's nine events, and check that speech leaves only while the call is live and not muted, and that the microphone is shut after every end.
 
 ## The record and usage

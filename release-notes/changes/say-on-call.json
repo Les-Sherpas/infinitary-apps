@@ -4,8 +4,8 @@
       "id": "say-on-call",
       "kind": "improvement",
       "area": "firstmate",
-      "title": "Alpha only: on a call, your first mate answers before its other work",
-      "body": "In alpha builds, your first mate now answers what you said on a call first and says it as soon as it has the answer, then goes on with whatever else it was doing. Before, its reply waited until it had also handled crew reports and other work, which could take ten seconds or more.",
+      "title": "On a call, your first mate answers before its other work",
+      "body": "Your first mate now answers what you said on a call first and says it as soon as it has the answer, then goes on with whatever else it was doing. Before, its reply waited until it had also handled crew reports and other work, which could take ten seconds or more.",
       "noPicture": "What changes is how soon the first mate speaks on a call; nothing on screen looks different.",
       "noDocsSite": "Calls and Live voice are in alpha builds only; the docs site covers them once they are public.",
       "provenance": { "origin": "change" }

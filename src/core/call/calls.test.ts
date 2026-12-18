@@ -139,7 +139,6 @@ beforeEach(async () => {
   });
   let asks = 0;
   calls = new Calls({
-    offered: true,
     voices: models,
     firstMate: {
       converse: async (turn) => {
@@ -325,7 +324,6 @@ describe("a call", () => {
 
   it("answers a request at once when nothing reached the first mate", async () => {
     calls = new Calls({
-      offered: true,
       voices: models,
       firstMate: { converse: async () => {}, spokenOnCall: () => {} },
       card: (id) => CARDS.get(id),
@@ -351,7 +349,6 @@ describe("a call", () => {
   it("answers only its own request when its message fails to send, leaving earlier ones open", async () => {
     let sends = 0;
     calls = new Calls({
-      offered: true,
       voices: models,
       firstMate: {
         converse: (turn) => {

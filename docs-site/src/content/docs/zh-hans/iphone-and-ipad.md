@@ -27,7 +27,7 @@ source:
   "#read-a-card-on-an-open-foldable-iphone":
     "9259d8f54a0ee6a1"
   "#talk-to-your-first-mate":
-    "0732e025768f9ecd"
+    "de2a4bfff31ed2f5"
   "#infinitary-on-your-home-screen":
     "b204efba7410bbd9"
   "#shortcuts-and-siri":
@@ -187,6 +187,10 @@ iPhone 或 iPad 上的设置 → 外观 → “**分组船员动画**”只属�
 **从消息中移除** 或照片角上的叉号可以移除照片。
 使用键盘时，在输入框中按 Tab 移到照片，按 Return 打开，按 Esc 关闭。
 你最近的消息和大副的回复显示在消息框上方。
+
+点击空消息框旁的电话按钮，即可呼叫你的大副并出声交谈，使用的是你在电脑上选择的实时语音模型（[呼叫你的大副](/zh-hans/the-first-mate/#call-your-first-mate)）。
+声音经由你的电脑传输，**静音** 和 **结束通话** 在每个标签页上都触手可及。
+离开应用，或显示另一台电脑，都会结束通话。
 
 ## 主屏幕上的 Infinitary {#infinitary-on-your-home-screen}
 

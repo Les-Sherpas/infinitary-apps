@@ -29,6 +29,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | Always use | Immer verwenden | Quoted „Immer verwenden“ mid-sentence. |
 | Appearance | Erscheinungsbild | As macOS German names it. |
 | approval mode (`allowedApprovalModes`) | Genehmigungsmodus | One of the Crew actions modes an organization's policy allows. |
+| approval screen (a provider's, before its model is turned on) | Bestätigungsbildschirm | |
 | Approves secret uses (switch) | Gibt Geheimnisse frei | The computer's Settings → Devices should show the same words. |
 | Ask first | Vorher fragen | a Crew actions mode |
 | Asks first | Fragt vorher | |
@@ -83,6 +84,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | developer console (X's, where a person makes an X app) | Entwicklerkonsole | Feminine, „die Entwicklerkonsole von X“; X's own labels on it stay English, since its console is English-only. |
 | Devices | Geräte | |
 | Diagnostics / Contribution (Sharing) | Diagnose / Beitrag | The two Sharing switches; what Diagnostics sends is "Diagnosedaten". |
+| dictation / dictation key | Diktat / Diktiertaste | Right ⌥ on a Mac, right Ctrl on Linux and Windows. |
 | direction (a standing knowledge entry) | Vorgabe | Kept apart from its kinds: instruction "Anweisung", advice "Rat" |
 | discard | verwerfen | |
 | Done / Got it | Fertig / Verstanden | |
@@ -91,6 +93,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | Dynamic routing | Dynamische Verteilung | |
 | early run (a held batch's checks run with its fix before the fix is approved) | früher Lauf | |
 | End access (on a secret's row) | Zugriff beenden | Ends what Allow for this task allowed. |
+| End call / Mute / Unmute (a call's buttons) | Anruf beenden / Stummschalten / Stummschaltung aufheben | The app's own words; "auflegen" for hanging up in prose. |
 | estimated (Usage) | geschätzt | |
 | evidence | Belege | "Widersprüchliche Belege" |
 | exclusive full screen (a game's display mode) | exklusives Vollbild | As games name it in their display settings. |
@@ -143,6 +146,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | managed settings (Claude Code's) | verwaltete Einstellungen | Plural; "die Datei mit den verwalteten Einstellungen" for managed-settings.json. |
 | mark (a place marked on a picture or a page) | Markierung | "Markierung {mark}", "Bild mit Markierungen". |
 | matcher (a Claude Code hook's) | Matcher | Masculine; Claude Code's own field name, kept. |
+| maximize (a card) | maximieren | "Karte maximieren"; a maximized card is "eine maximierte Karte". |
 | MCP service (one turned on in a Google Cloud project) | MCP-Dienst | Masculine, plural "MCP-Dienste"; "der MCP-Dienst für Gmail", off is "ausgeschaltet". |
 | median (Usage, Cost per task) | Median | The middle task of a week's finished tasks; never "average". |
 | merge | zusammenführen, Zusammenführen | GitHub's German docs say "Zusammenführen eines Pull Requests"; "mergen" is avoided as jargon. |
@@ -233,6 +237,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | task board | Aufgabenboard | "Board" alone for the board itself. |
 | task key (a project's task numbering, "INF") | Aufgabenkürzel, Kürzel | Kept apart from "Schlüssel", which is a key that unlocks something. |
 | tenant (a Microsoft Entra tenant) | Mandant | Microsoft's own German word ("Mandanteneinschränkungen"); in the administrator guide's section on the crew's browser. |
+| test call (a live voice model's check) | Testanruf | Masculine, as Anruf. |
 | Text size; Text Size, Control Center (iOS's own names) | Textgröße; Textgröße, Kontrollzentrum | iOS's own German names for the control. |
 | the checks | die Überprüfungen | GitHub's German docs say "Überprüfungen" and "Statusüberprüfungen". |
 | the checks are running | die Überprüfungen laufen | |
@@ -245,6 +250,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | This phone, This iPad (the phone's Settings side) | Dieses Telefon; Dieses iPad | The side of the phone's Settings for the device's own settings; the other side is First mate. |
 | thread (a card's replies) | Verlauf | |
 | token (a sign-in token a command prints) | Token | Neuter ("das Token"); only in the custom API form, plural "Tokens" for counted model tokens. |
+| top bar | obere Leiste | |
 | turn (one answer a model serves) | Durchgang | „diesen Durchgang übernehmen“; kept apart from a run (Lauf). |
 | unsafe data reader | Leser unsicherer Daten | A crewmate that reads words anyone can write. |
 | Usage | Nutzung | |

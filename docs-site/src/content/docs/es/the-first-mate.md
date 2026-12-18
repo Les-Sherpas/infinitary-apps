@@ -14,6 +14,8 @@ source:
     "87bff9dba19626ee"
   "#talk-instead-of-typing":
     "3adc744187b46873"
+  "#call-your-first-mate":
+    "46c8283e108c757a"
   "#answer-it-on-a-card":
     "677d2fa50dbf1d37"
   "#the-whole-conversation":
@@ -99,6 +101,30 @@ En Linux y Windows la tecla es Ctrl derecha.
 Lo que dices se convierte en texto en tu computadora, y puedes editarlo antes de enviarlo.
 Puedes hablar todo lo que necesites: cada dos minutos más o menos, las palabras hasta ese momento entran en el mensaje mientras Infinitary sigue escuchando. A los 20 minutos deja de escuchar, conserva cada palabra y lo indica bajo el cuadro del mensaje; la pulsación con la que querías parar no empieza nada nuevo.
 Para cambiar la tecla, o desactivar el dictado, usa **Dictado** en [Configuración → General](/es/settings/#general).
+
+### Llamar a tu primer oficial {#call-your-first-mate}
+
+En una llamada hablas en voz alta con tu primer oficial, y te responde en voz alta.
+Sabe qué tarjeta tienes delante y hace lo que le pides, como lo haría con un mensaje escrito.
+
+Primero elige un modelo de voz en vivo en Configuración → **Inteligencia** → **Modelos** → **Voz en vivo**.
+Ahí aparecen las voces a las que llegan tus inicios de sesión: Grok Voice con una suscripción de Grok, los modelos en vivo de Gemini con una clave de Gemini que agregas ahí, GPT-Live y GPT-Realtime con una [API personalizada](/es/subscriptions-and-quota/#custom-api) que usa tu clave de OpenAI en `https://api.openai.com/v1`, Nova Sonic con una cuenta de Amazon Bedrock, y Grok Voice a través de OpenRouter.
+Tu primera elección de cada proveedor muestra qué se le envía y quién cobra la llamada.
+Después, cada elección hace una breve llamada de prueba, y el modelo solo se conserva si esa llamada funciona.
+**Desactivar las llamadas**, en el mismo lugar, olvida la elección.
+
+Para llamar, presiona el icono de teléfono al final del cuadro de mensaje vacío, o presiona ⌥⌘C (Ctrl+Alt+C en Linux y Windows).
+Mientras dura la llamada:
+
+- El cuadro de mensaje suma una fila con **Colgar**, el nivel de voz, el tiempo de la llamada y **Silenciar**, y puedes seguir escribiendo.
+- Presiona brevemente la tecla de dictado para silenciar o dejar de silenciar; con el micrófono silenciado, mantenla presionada para hablar.
+- Cuando Configuración o una [tarjeta maximizada](/es/cards-and-decisions/#maximizing-a-card) cubre el cuadro de mensaje, la barra superior conserva el tiempo de la llamada, **Silenciar** y **Colgar**.
+- Lo que dijiste y lo que te responde tu primer oficial aparece encima del cuadro de mensaje y queda en la conversación como texto; el sonido nunca se guarda.
+
+Para colgar, presiona **Colgar** o ⌥⌘C otra vez; Esc nunca termina una llamada.
+Si una llamada se corta o no puede empezar, una línea bajo el cuadro de mensaje dice por qué, con un botón para lo que puedes hacer a continuación.
+Las apps de iPhone, iPad y Android llaman a tu primer oficial de la misma forma, a través de tu computadora ([iPhone y iPad](/es/iphone-and-ipad/#talk-to-your-first-mate)).
+Qué envía una llamada, y a quién, está en [Lo que sale de tu computadora](/es/what-leaves-your-computer/#calls-with-your-first-mate).
 
 ### Responder en una tarjeta {#answer-it-on-a-card}
 

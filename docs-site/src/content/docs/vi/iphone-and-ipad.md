@@ -27,7 +27,7 @@ source:
   "#read-a-card-on-an-open-foldable-iphone":
     "9259d8f54a0ee6a1"
   "#talk-to-your-first-mate":
-    "0732e025768f9ecd"
+    "de2a4bfff31ed2f5"
   "#infinitary-on-your-home-screen":
     "b204efba7410bbd9"
   "#shortcuts-and-siri":
@@ -187,6 +187,10 @@ Chạm vào một ảnh đang chờ gửi để xem ảnh toàn màn hình và l
 **Gỡ khỏi tin nhắn**, hoặc dấu X ở góc ảnh, sẽ bỏ ảnh ra.
 Với bàn phím, nhấn Tab trong ô để đến các ảnh, Return để mở một ảnh và Esc để đóng ảnh.
 Các tin nhắn gần nhất của bạn và câu trả lời của thuyền phó hiển thị phía trên ô.
+
+Nhấn biểu tượng điện thoại bên cạnh ô tin nhắn trống để gọi thuyền phó của bạn và nói chuyện thành tiếng, bằng mô hình giọng nói trực tiếp đã chọn trên máy tính của bạn ([Gọi thuyền phó của bạn](/vi/the-first-mate/#call-your-first-mate)).
+Âm thanh đi qua máy tính của bạn, và **Tắt tiếng** cùng **Kết thúc cuộc gọi** luôn trong tầm tay ở mọi thẻ mục.
+Rời khỏi ứng dụng, hoặc hiển thị một máy tính khác, sẽ kết thúc cuộc gọi.
 
 ## Infinitary trên Màn hình chính {#infinitary-on-your-home-screen}
 

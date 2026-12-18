@@ -1306,7 +1306,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "inf:settings:live-voice:set": (sent) => services.liveVoice.set(sent),
     "inf:live-voice:key:set": (key) => services.liveVoice.setKey(key),
     "inf:live-voice:key:remove": () => services.liveVoice.removeKey(),
-    "inf:call:shown": () => ({ shown: services.calls.offered }),
+    "inf:call:shown": () => ({ shown: true }),
 
     "inf:decisions:use:set": (request) => {
       const view = services.decisions.setUse(request);
