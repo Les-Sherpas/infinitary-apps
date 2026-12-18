@@ -41,12 +41,12 @@ import Observation
     /// The answers a body born now starts with.
     public func fill(_ cardID: String) -> PhoneJSON { answers[cardID] ?? .array([]) }
 
-    /// The card's body read its answers.
+    /// The card's body read its answers. A reading the phone already holds still reaches the rules: it shows the body
+    /// took another screen's answer, which `PhoneDraftSync` then stops holding over the body's words.
     public func read(_ cardID: String, answers reading: PhoneJSON) {
-        guard answers[cardID] != reading else { return }
         let before = local(cardID)
-        answers[cardID] = reading
-        sync.changed(cardID, before: before, after: local(cardID))
+        if answers[cardID] != reading { answers[cardID] = reading }
+        sync.changed(cardID, before: before, after: local(cardID), read: true)
     }
 
     /// The captain changed the words in the card's field.
