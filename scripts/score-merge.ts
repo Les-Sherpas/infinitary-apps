@@ -79,7 +79,18 @@ try {
   });
   // Kept readings live for the run, as the app keeps them: each direction's words are read once.
   const kept = new Map<string, { directionId: string; wordsSha: string; version: string; reading: RadarReading }>();
-  const readers = new MergeReadings(decisions, {
+  // Every reading request the run makes, counted where it is sent: kept readings
+  // should hold this to READING_VOTES per distinct wording however many cases share it.
+  let readingCalls = 0;
+  const counted: typeof decisions = Object.create(decisions, {
+    decide: {
+      value: (...args: Parameters<typeof decisions.decide>) => {
+        if (args[0].purpose === "merge-reading") readingCalls++;
+        return decisions.decide(...args);
+      },
+    },
+  });
+  const readers = new MergeReadings(counted, {
     mergeReading: (directionId, wordsSha, version) => kept.get(`${directionId}:${wordsSha}:${version}`),
     recordMergeReading: (_at, reading) => { kept.set(`${reading.directionId}:${reading.wordsSha}:${reading.version}`, reading); },
   });
@@ -158,7 +169,7 @@ try {
       question: "merge", model, split: values.split, cases: rows.length, failed: rows.filter((r) => r.failed).length, wrongMerges,
       precision: fraction(tp, predicted), recall: fraction(tp, positive), f1: fraction(2 * tp, predicted + positive), accuracy: fraction(rows.filter((r) => r.correct).length, rows.length),
       dispositionAccuracy: fraction(rows.filter((r) => r.shouldMerge === r.wouldMerge).length, rows.length),
-      readingsAsked: kept.size, seconds: Math.round((Date.now() - started) / 1000),
+      directionWordings: kept.size, readingCalls, seconds: Math.round((Date.now() - started) / 1000),
     };
     console.log(JSON.stringify(metrics));
     if (values.out) writeFileSync(values.out, JSON.stringify({ metrics, rows }, null, 2));

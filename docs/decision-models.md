@@ -249,6 +249,7 @@ The listed uses are:
   Disposition accuracy counts how often the resulting merge or wait matches the expected disposition, regardless of the option's spelling.
   Failed calls count as misses for exact-option accuracy.
   The scorer reports a wrong merge even when it came from a project fallback rather than an explicit model grant.
+  It keeps readings for the run as the app does and reports `directionWordings`, the distinct direction wordings read, beside `readingCalls`, the reading requests it sent, which kept readings hold to three per wording.
 - `action-review`, Review crew actions: under Automatic review, each crewmate command, web request and edit outside its working copy is asked `allow` or a block, reading the call, the task's goal, the captain's own words, the crewmate's newest work and the organization's review rules; anything but `allow` within 20 seconds stops the call (`docs/action-gate.md`, "The reviewer").
   It is on by default because it asks only in the mode the person or their administrator chose for this review; turned off, every call it would read is stopped.
 
