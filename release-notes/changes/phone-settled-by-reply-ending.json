@@ -1,0 +1,16 @@
+{
+  "entries": [
+    {
+      "id": "phone-settled-by-reply-ending",
+      "kind": "fix",
+      "title": "A card your reply settled reads so on your phone",
+      "body": "On iPhone, iPad and Android, a past decision you answered with a reply in its thread now reads Settled by your reply, as it does on your computer. Before, the phone said its crewmate or your first mate chose Settled by your reply.",
+      "area": "cards",
+      "noPicture": "The past card keeps its place and look; only the words of its ending line change.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}
