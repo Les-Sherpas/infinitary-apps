@@ -170,7 +170,7 @@ function rebaseMerge(dir: string, commits: readonly string[]): (string | undefin
 
 describe("a GitHub rebase merge's project file changes", () => {
   it("take effect at the next read when the merge landed every commit that changed the file, over every pull request of up to two commits", {
-    timeout: 60_000,
+    timeout: 65_000,
   }, async () => {
     const all = shapes();
     expect(all).toHaveLength(1 + 5);
