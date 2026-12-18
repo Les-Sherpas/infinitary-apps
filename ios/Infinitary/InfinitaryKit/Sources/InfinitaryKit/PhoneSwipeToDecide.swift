@@ -296,7 +296,7 @@ public enum PhoneSwipeDecision {
         if card.actions.isEmpty {
             switch side {
             case .towardMain:
-                guard let label = card.value["noteDone"]["label"].text else { return .resist(.takesATap) }
+                guard let label = card.noteDone?.label else { return .resist(.takesATap) }
                 guard state.revealed, !state.carryHolds else { return .resist(.unavailable) }
                 return .pressNote(label: label)
             case .towardOther:

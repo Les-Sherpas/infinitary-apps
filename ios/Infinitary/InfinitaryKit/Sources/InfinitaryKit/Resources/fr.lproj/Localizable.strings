@@ -830,6 +830,9 @@
 "cardFirstmateCrewOnlyTitle" = "Votre second est passé à %1$@";
 "cardGateStripHeading" = "%1$@ laisse cet appel arrêté s’exécuter une fois";
 "cardGateStripNote" = "Rien ne s’exécute avant votre clic. Le même appel une autre fois demande un autre oui.";
+"cardGotIt" = "Compris";
+"cardGotItRest" = "Compris · la note reste enregistrée";
+"cardGotItRestRecord" = "Compris · la note reste dans la fiche de %1$@";
 "cardHeadMoreProjects" = "+%1$@";
 "cardHeadProject" = "Projet %1$@";
 "cardHeadingAfter" = "Après";

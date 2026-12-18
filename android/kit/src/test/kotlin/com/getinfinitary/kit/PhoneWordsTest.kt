@@ -2,6 +2,7 @@ package com.getinfinitary.kit
 
 import kotlinx.serialization.json.JsonArray
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -62,5 +63,23 @@ class PhoneWordsTest {
         assertTrue(waits[1].line, waits[1].line.startsWith("$english · since "))
         assertEquals(1_795_975_200_000.0, waits[1].since!!, 0.0)
         assertEquals("Waiting for a computer to start it · start of wait not recorded", waits[2].line)
+    }
+
+    /**
+     * INF-11056: a note's Done or Got it reads in the phone's language from the fact the Mac sends beside it, whatever
+     * language the Mac wrote it in, and as the Mac wrote it when it sent no fact. The words beside the fact are French,
+     * to see which of the two it read.
+     */
+    @Test fun wordsANotesButtonFromItsFact() {
+        fun note(done: Map<String, Any>?) = PhoneCard.read(json(buildMap {
+            put("id", "card-note"); put("title", "Launch checklist read"); put("author", "crewmate")
+            put("body", "<p>The checklist has three open items.</p>"); put("actions", emptyList<Any>())
+            if (done != null) put("noteDone", done)
+        }))
+        val french = mapOf("label" to "Compris", "restWords" to "Compris · la note reste enregistrée", "closesTask" to false)
+        val facts = mapOf("label" to mapOf("m" to "cardGotIt"), "restWords" to mapOf("m" to "cardGotItRest"))
+        assertEquals("Got it", note(french + ("said" to facts)).noteDoneLabel)
+        assertEquals("Compris", note(french).noteDoneLabel)
+        assertNull(note(null).noteDoneLabel)
     }
 }

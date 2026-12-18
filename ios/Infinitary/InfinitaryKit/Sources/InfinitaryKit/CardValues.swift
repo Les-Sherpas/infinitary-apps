@@ -140,6 +140,19 @@ public struct PhoneCard: Decodable, Identifiable, Sendable {
     public func label(of action: PhoneJSON) -> String? {
         action["label"].text.map { PhoneWords.cardText($0, body: value["body"].text) }
     }
+    /// A live note's one button, Done or Got it, and its rest words, in the phone's language from the facts the computer
+    /// sent beside them, as the Mac's `wordedNoteDone`; the words as sent by a computer from before those facts. Nil on a
+    /// card the computer gave no such button.
+    public var noteDone: (label: String, rest: String)? {
+        let done = value["noteDone"]
+        guard let label = done["label"].text else { return nil }
+        func worded(_ text: String, _ said: PhoneJSON) -> String {
+            guard said != .null, let data = try? JSONEncoder().encode(said),
+                  let fact = try? JSONDecoder().decode(PhoneSaid.self, from: data) else { return text }
+            return PhoneWords.word(fact) ?? text
+        }
+        return (worded(label, done["said"]["label"]), worded(done["restWords"].text ?? "", done["said"]["restWords"]))
+    }
     public var author: String { value["author"].text! }
     public var meta: String? { value["meta"].text }
     public var modelChip: String? {

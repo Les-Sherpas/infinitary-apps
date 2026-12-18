@@ -328,6 +328,9 @@
   "cardFirstmateCrewOnlyTitle": "Dein erster Offizier ist zu {model} gewechselt",
   "cardGateStripHeading": "{label} lässt diesen gestoppten Aufruf einmal laufen",
   "cardGateStripNote": "Vor deinem Klick läuft nichts. Derselbe Aufruf braucht beim nächsten Mal erneut ein Ja.",
+  "cardGotIt": "Verstanden",
+  "cardGotItRest": "Verstanden · die Notiz bleibt gespeichert",
+  "cardGotItRestRecord": "Verstanden · die Notiz bleibt im Protokoll von {key}",
   "cardHeadMoreProjects": "+{count}",
   "cardHeadMoreProjectsLabel": {
     "plural": "count",

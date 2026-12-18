@@ -347,6 +347,9 @@
   "cardFirstmateCrewOnlyTitle": "Seu imediato passou para {model}",
   "cardGateStripHeading": "{label} deixa esta chamada interrompida rodar uma vez",
   "cardGateStripNote": "Nada roda antes do seu clique. A mesma chamada de novo precisa de outro sim.",
+  "cardGotIt": "Entendi",
+  "cardGotItRest": "Entendi · a nota fica salva",
+  "cardGotItRestRecord": "Entendi · a nota fica no registro de {key}",
   "cardHeadMoreProjects": "+{count}",
   "cardHeadMoreProjectsLabel": {
     "plural": "count",

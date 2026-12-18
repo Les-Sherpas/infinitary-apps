@@ -1,4 +1,4 @@
-import { CARD_LEAVE } from "@shared/cardLeave";
+import { CARD_LEAVE, wordedNoteDone } from "@shared/cardLeave";
 import { type Card, cardPresentation, firstmateOwnCard } from "@shared/cards";
 import { formatDate, formatTime } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
@@ -57,7 +57,8 @@ const QUICK_WIDTH = 28 * 2 + 4;
 const ASIDE_ROWS_SHOWN = 4;
 
 /** The note's own acknowledgement, when it is the only thing the card asks. */
-const doneOf = (card: Card) => (card.actions.length === 0 ? card.noteDone : undefined);
+const doneOf = (card: Card) =>
+  card.actions.length === 0 && card.noteDone ? wordedNoteDone(card.noteDone) : undefined;
 
 /** When a card arrived: the time today, the date before. */
 function arrived(at: number, now = Date.now()): string {
