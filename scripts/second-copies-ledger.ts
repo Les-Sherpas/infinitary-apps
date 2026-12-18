@@ -153,7 +153,7 @@ export const LEDGER: Ledger = {
     "src/core/orchestrator/taskClose.ts": [
       stands("link", "a closed task's copy on another computer is retired by the same rule once that computer is in reach, so the home never reads a path there", 1),
     ],
-    "src/core/orchestrator/taskMoves.ts": [stands("link", MOVES, 18)],
+    "src/core/orchestrator/taskMoves.ts": [stands("link", MOVES, 17)],
     "src/core/orchestrator/taskPlacement.ts": [
       stands("owns", "a task routes among the sign-ins of the computer it runs on, which live there; this Mac's own need no pool", 2),
       stands("owns", "only this Mac's own runtime serves a start that routing placed on no model; a computer that runs work serves only its own sign-ins", 1),

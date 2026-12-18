@@ -61,6 +61,20 @@ export type Placed = {
   readonly deviceId: string;
   /** The newest event taken in. */
   through: number;
+  /**
+   * Where the place came from: `disk`, read from `state.json`, which may be
+   * an earlier conversation's (INF-14979); `count`, taken up from that
+   * computer's count (`PlacedSessions.takeCount`) with no event taken
+   * since, across a restart too (`PlacedLedger.keepCounted`); `events`, an
+   * event taken here since either.
+   */
+  placeFrom: "disk" | "count" | "events";
+  /**
+   * Completions that conversation counted before the place was taken up from
+   * its count were lost with their events: the next one is taken as its
+   * stream's next (`PlacedLedger.keepObservationsLost`).
+   */
+  observationsLost: boolean;
   /** The newest event kept for good, at a model turn's end. */
   kept: number;
   /** The newest turn's end kept. */
@@ -83,6 +97,8 @@ export type Placed = {
   calling: Map<string, Promise<unknown>>;
   /** One events request at a time, in order. */
   chain: Promise<unknown>;
+  /** Events requests from that computer here, answered or not yet (`chain`). */
+  batches: number;
   /** Reports answered since the last kept turn's end, given again to an adopting turn. */
   replays: CallLine[];
   /** The existing event lane waits for adopting report callbacks to commit. */
@@ -102,8 +118,10 @@ export type Placed = {
    * The computer's newest answer about this conversation (INF-2332): whether
    * its live session works, and how many events it had counted then. It is
    * compared once the home has taken exactly that many, then dropped.
+   * `earlier` marks an answer that found the home's place an earlier
+   * conversation's, with when this Mac asked for it (`nextMark`).
    */
-  said: { seq: number; working: boolean } | undefined;
+  said: { seq: number; working: boolean; earlier?: { asked: number } } | undefined;
   /**
    * An open asked there while its conversation worked: that computer kept
    * the conversation as it was, so the home asks again once the turn ends
@@ -194,6 +212,8 @@ export function loadPlaced(
     task,
     deviceId,
     through: kept.kept,
+    placeFrom: ledger.counted() ? "count" : "disk",
+    observationsLost: ledger.observationsLost(),
     kept: kept.kept,
     ended: kept.ended,
     session: undefined,
@@ -207,6 +227,7 @@ export function loadPlaced(
     ledger,
     calling: new Map(),
     chain: Promise.resolve(),
+    batches: 0,
     replays: [],
     released: false,
     closed: false,
@@ -242,6 +263,18 @@ export function loadPlaced(
     log(`could not read ${task}'s kept answers: ${errorText(caught)}`);
   }
   return placed;
+}
+
+let marks = 0;
+
+/**
+ * The order things happened in on this Mac, counted up: a roster answer
+ * says a prompt's turn is over only when it was asked after that prompt's
+ * answer came (`PlacedSession.endedThere`).
+ */
+export function nextMark(): number {
+  marks += 1;
+  return marks;
 }
 
 export function heldSession(placed: Placed): PlacedSession | undefined {
