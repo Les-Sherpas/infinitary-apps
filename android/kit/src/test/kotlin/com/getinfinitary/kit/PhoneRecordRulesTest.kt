@@ -124,6 +124,16 @@ class PhoneRecordRulesTest {
         assertEquals("Could not start. ${missing("MacBook Pro")}", PhoneRecord.startNotice(PhoneTask.read(sent, "MacBook Pro")))
     }
 
+    /**
+     * INF-14793: a failed or interrupted task's newest problem is the computer's own words, so where it says this
+     * computer the record's attention names the computer the phone shows, as a window on another computer does.
+     */
+    @Test fun theAttentionNamesTheComputerWhereTheNewestProblemSaysThisComputer() {
+        val row = recorded["cases"].list.first { it["name"].text == "interrupted" }["row"] as JsonObject
+        val sent = JsonObject(row + ("problem" to JsonPrimitive("Something it needed is missing on this computer.")))
+        assertEquals("Something it needed is missing on MacBook Pro.", PhoneRecord.attention(PhoneTask.read(sent, "MacBook Pro"), 0.0)?.guidance)
+    }
+
     /** A time the phone cannot read leaves out the Timeline tab and keeps the record; a lane it does not know is left out. */
     @Test fun aTimeThePhoneCannotReadLeavesOutOnlyTheTab() {
         val row = recorded["cases"].list.first { it["name"].text == "working, its time read" }["row"] as JsonObject
