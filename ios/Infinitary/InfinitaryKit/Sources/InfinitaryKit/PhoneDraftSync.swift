@@ -132,6 +132,11 @@ public struct PhoneDraftLocal: Equatable, Sendable {
     private var timers: [String: PhoneDraftTimer] = [:]
     /// Each card's changes refused for their size, none sent again unchanged.
     private var refused: [String: [PhoneJSON]] = [:]
+    /// Another screen's answers the phone put in place of what the body read, by card and question, each with the
+    /// reading it replaced, until the body reads again. A body holds such an answer back while its question is typed in,
+    /// so that next reading still shows the words typed before it arrived: they are no change here, and sent back they
+    /// would replace the answer the body shows once typing stops.
+    private var placed: [String: [String: (taken: PhoneJSON, shown: PhoneJSON?)]] = [:]
     private var welcomed = false
 
     public init(_ deps: PhoneDraftDeps) { self.deps = deps }
@@ -165,15 +170,19 @@ public struct PhoneDraftLocal: Equatable, Sendable {
     }
 
     /// The phone's state of a card changed: each part that now differs from the draft, as it will stand once the request
-    /// in flight is kept, waits to go, and one that came back to it goes nowhere.
-    public func changed(_ cardID: String, before: PhoneDraftLocal, after: PhoneDraftLocal) {
+    /// in flight is kept, waits to go, and one that came back to it goes nowhere. `read` says the body read its answers,
+    /// even ones the phone already holds: only such a reading can show the words typed under an answer placed over them.
+    public func changed(_ cardID: String, before: PhoneDraftLocal, after: PhoneDraftLocal, read: Bool = false) {
         let was = Self.parts(before, presentOnly: false)
         let now = Self.parts(after, presentOnly: false)
         var expected = heardParts(cardID)
         for (part, value) in flying[cardID]?.parts ?? [:] { expected[part] = value }
+        // Only the body's first reading after the placing can be one holding it back.
+        let held = read ? placed.removeValue(forKey: cardID) ?? [:] : [:]
         var marked = dirty[cardID] ?? [:]
         var moved = false
         for (part, value) in now where was[part] != value {
+            if let placing = held[part], was[part] == placing.taken, value == placing.shown { continue }
             moved = true
             // The body's first reading has no answer before it, so an authored default is never a pick.
             if part != Self.words, part != Self.notes, let before = was[part], !Self.hasPick(before), Self.hasPick(value) {
@@ -191,7 +200,7 @@ public struct PhoneDraftLocal: Equatable, Sendable {
     /// The card left the stack, or opened anew: its draft here goes with it.
     public func forget(_ cardID: String) {
         heard[cardID] = nil; early[cardID] = nil; dirty[cardID] = nil; picked[cardID] = nil; flying[cardID] = nil
-        refused[cardID] = nil
+        refused[cardID] = nil; placed[cardID] = nil
         timers.removeValue(forKey: cardID)?.cancel()
     }
 
@@ -304,7 +313,23 @@ public struct PhoneDraftLocal: Equatable, Sendable {
             take[part] = value
         }
         if !stale { heard[cardID] = draft }
-        if !take.isEmpty { deps.apply(cardID, Self.draftParts(take)) }
+        guard !take.isEmpty else { return }
+        deps.apply(cardID, Self.draftParts(take))
+        notePlaced(cardID, take, local)
+    }
+
+    /// An answer placed over another the body has not read since still replaces what the body shows: the first one's
+    /// `shown`.
+    private func notePlaced(_ cardID: String, _ take: Parts, _ local: Parts) {
+        var held = placed[cardID] ?? [:]
+        let now = localParts(cardID, presentOnly: false)
+        // No body reads the card's words or notes back over what `apply` wrote.
+        for (part, taken) in take where part != Self.words && part != Self.notes {
+            let shown = if let entry = held[part] { entry.shown } else { local[part] }
+            // A preview's setting a body took stays out of the answers here, so nothing was put in its place.
+            if now[part] != taken || shown == taken { held[part] = nil } else { held[part] = (taken, shown) }
+        }
+        placed[cardID] = held.isEmpty ? nil : held
     }
 
     private func current(_ draft: PhoneCardDraft) -> Bool { deps.opening(draft.cardID) == .known(draft.lifecycle) }

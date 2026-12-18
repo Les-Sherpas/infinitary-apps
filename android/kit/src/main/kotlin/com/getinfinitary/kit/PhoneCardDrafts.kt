@@ -86,6 +86,8 @@ class PhoneDraftSync(private val deps: PhoneDraftDeps) {
 
     private class Flight(val parts: Map<String, JsonElement>, val bases: Map<String, Base>)
 
+    private class Placed(val taken: JsonElement, val shown: JsonElement?)
+
     private val heard = mutableMapOf<String, PhoneCardDraft>()
     private val early = mutableMapOf<String, PhoneCardDraft>()
     private val dirty = mutableMapOf<String, MutableMap<String, Base>>()
@@ -93,6 +95,13 @@ class PhoneDraftSync(private val deps: PhoneDraftDeps) {
     private val flying = mutableMapOf<String, Flight>()
     private val timers = mutableMapOf<String, PhoneDraftTimer>()
     private val refused = mutableMapOf<String, MutableList<JsonElement>>()
+    /**
+     * Another screen's answers the phone put in place of what the body read, by card and question, each with the reading
+     * it replaced, until the body reads again. A body holds such an answer back while its question is typed in, so that
+     * next reading still shows the words typed before it arrived: they are no change here, and sent back they would
+     * replace the answer the body shows once typing stops.
+     */
+    private val placed = mutableMapOf<String, MutableMap<String, Placed>>()
     private var welcomed = false
 
     val enabled: Boolean get() = welcomed
@@ -117,15 +126,23 @@ class PhoneDraftSync(private val deps: PhoneDraftDeps) {
         if ((early[draft.cardId]?.revision ?: -1) < draft.revision) early[draft.cardId] = draft
     }
 
-    fun changed(cardId: String, before: PhoneDraftLocal, after: PhoneDraftLocal) {
+    /**
+     * `read` says the body read its answers, even ones the phone already holds: only such a reading can show the words
+     * typed under an answer placed over them.
+     */
+    fun changed(cardId: String, before: PhoneDraftLocal, after: PhoneDraftLocal, read: Boolean = false) {
         val was = parts(before)
         val now = parts(after)
         val expected = heardParts(cardId).toMutableMap()
         flying[cardId]?.parts?.let(expected::putAll)
+        // Only the body's first reading after the placing can be one holding it back.
+        val held = if (read) placed.remove(cardId).orEmpty() else emptyMap()
         val marked = dirty[cardId] ?: mutableMapOf()
         var moved = false
         for ((part, value) in now) {
             if (was[part] == value) continue
+            val placing = held[part]
+            if (placing != null && was[part] == placing.taken && value == placing.shown) continue
             moved = true
             // The body's first reading has no answer before it, so an authored default is never a pick.
             val prior = was[part]
@@ -142,7 +159,7 @@ class PhoneDraftSync(private val deps: PhoneDraftDeps) {
 
     fun forget(cardId: String) {
         heard.remove(cardId); early.remove(cardId); dirty.remove(cardId); picked.remove(cardId); flying.remove(cardId)
-        refused.remove(cardId)
+        refused.remove(cardId); placed.remove(cardId)
         timers.remove(cardId)?.cancel()
     }
 
@@ -242,7 +259,22 @@ class PhoneDraftSync(private val deps: PhoneDraftDeps) {
             take[part] = value
         }
         if (!stale) heard[cardId] = draft
-        if (take.isNotEmpty()) deps.apply(cardId, draftParts(take))
+        if (take.isEmpty()) return
+        deps.apply(cardId, draftParts(take))
+        notePlaced(cardId, take, local)
+    }
+
+    /** An answer placed over another the body has not read since still replaces what the body shows: the first one's `shown`. */
+    private fun notePlaced(cardId: String, take: Map<String, JsonElement>, local: Map<String, JsonElement>) {
+        val held = placed[cardId] ?: mutableMapOf()
+        val now = parts(deps.local(cardId))
+        // No body reads the card's words or notes back over what `apply` wrote.
+        for ((part, taken) in take) if (part != WORDS && part != NOTES) {
+            val shown = if (part in held) held.getValue(part).shown else local[part]
+            // A preview's setting a body took stays out of the answers here, so nothing was put in its place.
+            if (now[part] != taken || shown == taken) held.remove(part) else held[part] = Placed(taken, shown)
+        }
+        if (held.isEmpty()) placed.remove(cardId) else placed[cardId] = held
     }
 
     private fun current(draft: PhoneCardDraft) = deps.opening(draft.cardId) == PhoneDraftOpening.Known(draft.lifecycle)
@@ -348,11 +380,14 @@ class PhoneCardDrafts(
     /** The answers a body born now starts with. */
     fun fill(cardId: String): JsonElement = _answers.value[cardId] ?: JsonArray(emptyList())
 
+    /**
+     * The card's body read its answers. A reading the phone already holds still reaches the rules: it shows the body took
+     * another screen's answer, which `PhoneDraftSync` then stops holding over the body's words.
+     */
     fun read(cardId: String, reading: JsonElement) {
-        if (_answers.value[cardId] == reading) return
         val before = local(cardId)
-        _answers.value = _answers.value + (cardId to reading)
-        sync.changed(cardId, before, local(cardId))
+        if (_answers.value[cardId] != reading) _answers.value = _answers.value + (cardId to reading)
+        sync.changed(cardId, before, local(cardId), read = true)
     }
 
     fun type(cardId: String, typed: String) {
