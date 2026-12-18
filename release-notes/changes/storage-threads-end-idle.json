@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "storage-threads-end-idle",
+      "reason": "Internal: the transcript copy thread and the completion journal's database thread no longer keep a plain Node process alive once their last pass or ask is answered, so the phone check's parts that run a crewmate end after their teardown instead of at their deadline; the app itself ends through Electron and nothing a person sees changes."
+    }
+  ]
+}

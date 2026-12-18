@@ -28,6 +28,11 @@ import {
  *   meanwhile (the outside-words pass renames a new file into place) or
  *   removed is measured again, so the copy stays a byte prefix of the
  *   client's file.
+ * - A pass handed on keeps its process alive until it is answered, as a
+ *   pending file write would, and an idle thread keeps none alive: a plain
+ *   Node process that used it ends on its own once its last pass is
+ *   answered, and not before. A process ended mid-pass leaves the copy a
+ *   prefix, which the next run's first pass extends.
  */
 
 export type SessionMirrorOutcome =
@@ -205,14 +210,25 @@ function startCopyWorker(events: CopyThreadEvents): CopyWorker {
     eval: true,
     workerData: { prefixBytes: PREFIX_CHECK_BYTES, measures: MEASURES },
   });
-  // It holds nothing open between passes: a process that ends mid-pass
-  // leaves the copy a prefix, which the next run's first pass extends.
-  worker.unref();
-  worker.on("message", (answer: CopyAnswer) => events.answered(answer));
+  // Passes handed on that answer through the "message" event; a waiting
+  // pass answers on its own port, to a main thread held until it does.
+  let unanswered = 0;
+  worker.on("message", (answer: CopyAnswer) => {
+    if (--unanswered === 0) worker.unref();
+    events.answered(answer);
+  });
   worker.on("error", (error) => events.lost(error.message));
   // i18n-exempt: a line in the app's own log, read in English like its others
   worker.on("exit", () => events.lost("the transcript copy thread stopped"));
-  return { post: (ask, transferList) => worker.postMessage(ask, transferList) };
+  // After the listeners: adding a worker's first "message" listener refs it
+  // again in Node, and an idle thread must keep no process alive.
+  worker.unref();
+  return {
+    post: (ask, transferList) => {
+      if (!ask.port && unanswered++ === 0) worker.ref();
+      worker.postMessage(ask, transferList);
+    },
+  };
 }
 
 export class SessionCopyThread implements SessionCopier {

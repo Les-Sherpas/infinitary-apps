@@ -18,6 +18,10 @@ import type { SessionFileLook, SessionFileRead } from "./sessionReader";
  * - The thread holds nothing a lost thread would need: a database it had
  *   open is gone with it, and its owner opens it again; a read opens and
  *   closes its file within the ask.
+ * - An ask keeps its process alive until it is answered, as a pending file
+ *   write would, and an idle thread, open databases and all, keeps none
+ *   alive: a plain Node process that used it ends on its own once its last
+ *   ask is answered, and not before.
  */
 
 export type SqliteValue = string | number | null;
@@ -178,6 +182,7 @@ class SqliteWorker implements SqliteThread {
     const id = ++this.id;
     return new Promise((resolve, reject) => {
       this.waiting.set(id, { resolve, reject });
+      if (this.waiting.size === 1) worker.ref();
       worker.postMessage({ id, ask });
     });
   }
@@ -185,12 +190,11 @@ class SqliteWorker implements SqliteThread {
   private started(): Worker {
     if (this.worker) return this.worker;
     const worker = new Worker(THREAD, { eval: true, workerData: { sqlite: sqliteEntry() } });
-    // An open database keeps no process alive; its owner closes it.
-    worker.unref();
     worker.on("message", (answer: Answer) => {
       const waiter = this.waiting.get(answer.id);
       if (!waiter) return;
       this.waiting.delete(answer.id);
+      if (this.waiting.size === 0) worker.unref();
       if (answer.error !== undefined) waiter.reject(new Error(answer.error));
       else waiter.resolve(answer.value);
     });
@@ -205,6 +209,9 @@ class SqliteWorker implements SqliteThread {
     worker.on("error", (error) => lost(error.message));
     // i18n-exempt: a line in the app's own log, read in English like its others
     worker.on("exit", () => lost("the database thread stopped"));
+    // After the listeners: adding a worker's first "message" listener refs
+    // it again in Node, and an idle thread must keep no process alive.
+    worker.unref();
     this.worker = worker;
     return worker;
   }
