@@ -90,6 +90,33 @@ describe("the GitHub gateway for an unsafe data reader", () => {
     ]);
   });
 
+  // INF-8685: GitHub names a listing's next page by the repository's number,
+  // a path a reader is refused, so an outside intake round's listing of its
+  // own issues stopped after the first page.
+  it("lets an unsafe data reader follow its own listing's nextPath to the last page", async () => {
+    const { service, seen } = await fixture();
+    const read = bindTool(GITHUB_READ_TOOL, {
+      onGithubRead: (i) => service.readForCrew("task-reader", i),
+    });
+    const numbers: number[] = [];
+    let path: string | null = "/repos/octo/meter/issues?state=open&per_page=2";
+    for (let pages = 0; path !== null && pages < 5; pages++) {
+      const text = (await read.run({ path, fields: ["number"] })).text;
+      expect(text).not.toContain("Refused");
+      const page = JSON.parse(fencedSpans(text)[0]?.words ?? "");
+      expect(page.status).toBe(200);
+      numbers.push(...page.body.map(({ number }: { number: number }) => number));
+      path = page.nextPath;
+    }
+    expect(path).toBeNull();
+    expect(numbers).toEqual([11, 12, 13, 14, 15]);
+    expect(seen.map(({ method, path }) => `${method} ${path}`)).toEqual([
+      "GET /repos/octo/meter/issues?state=open&per_page=2",
+      "GET /repos/octo/meter/issues?state=open&per_page=2&page=2",
+      "GET /repos/octo/meter/issues?state=open&per_page=2&page=3",
+    ]);
+  });
+
   // INF-7712's approved plan, part 5: a reword takes the place of the
   // waiting row it names, and is refused for anything but that row's call.
   it("keeps a reword in the place of the waiting write it names, and refuses any other", async () => {

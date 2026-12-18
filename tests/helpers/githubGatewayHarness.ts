@@ -374,6 +374,9 @@ export function issueComments(number: number) {
   }));
 }
 
+/** The project's open issues, oldest first: five, so a listing two to a page takes three pages. */
+export const ISSUES = [11, 12, 13, 14, 15].map((number) => issue(number, ["needs triage"]));
+
 export type Seen = { method: string; path: string; auth?: string; body: string };
 
 export async function fixture(
@@ -516,6 +519,12 @@ export async function fixture(
     } else if (url.pathname === "/repos/octo/meter/redirect") {
       res.writeHead(302, { location: "https://elsewhere.example/" });
       res.end();
+    } else if (
+      (url.pathname === "/repos/octo/meter/issues" ||
+        url.pathname === "/repositories/1296269/issues") &&
+      req.method === "GET"
+    ) {
+      paged(ISSUES, (page) => page, "/repositories/1296269/issues");
     } else if (url.pathname === "/repos/octo/meter/issues/11") {
       json(issue(11, ["bug", "from-app", "needs triage"]));
     } else if (url.pathname === "/repos/octo/meter/issues/12") {
