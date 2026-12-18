@@ -272830,6 +272830,41 @@ ${FRAME_KEYBOARD_SCRIPT}
   post({ type: "ready", reuseReads: true });
 })();`;
   const FRAME_BRIDGE_SHA256 = "sha256-3izK+1mS6RwoJILah23pSzmPb+GGygtACMANSfAz3BE=";
+  const VOTE_QUESTIONS_MAX = 200;
+  const VOTE_OPTIONS_MAX = 64;
+  const VOTE_WORD_MAX = 200;
+  const FRAME_VOTE_AUTHOR_SHA256 = "sha256-i4GLGTTPBRZdib4IVL3o0s9MQuoFoduv1owWakPM+8E=";
+  const voteWordSchema = string().max(VOTE_WORD_MAX);
+  discriminatedUnion("type", [
+    strictObject({
+      infVotes: literal(1),
+      type: literal("questions"),
+      questions: array(
+        strictObject({
+          name: voteWordSchema.min(1),
+          many: boolean(),
+          options: array(strictObject({ value: voteWordSchema.min(1), label: voteWordSchema })).max(VOTE_OPTIONS_MAX)
+        })
+      ).max(VOTE_QUESTIONS_MAX)
+    }),
+    strictObject({
+      infVotes: literal(1),
+      type: literal("press"),
+      name: voteWordSchema.min(1),
+      value: voteWordSchema.min(1)
+    }),
+    strictObject({
+      infVotes: literal(1),
+      type: literal("act"),
+      act: _enum(["unvote", "why", "name"]),
+      name: voteWordSchema.min(1),
+      part: strictObject({
+        start: number().int().nonnegative(),
+        kind: literal("question"),
+        excerpt: voteWordSchema
+      }).optional()
+    })
+  ]);
   const APP_FRAME_SCHEME = "app-frame";
   const CARD_PICTURE_HOST = "images";
   const CARD_MEDIA_HOST = "media";
@@ -278892,41 +278927,6 @@ ${FRAME_KEYBOARD_SCRIPT}
   function drawnParts(html) {
     return withWordings(withTradeoffCharts(withAppParts(html)));
   }
-  const VOTE_QUESTIONS_MAX = 200;
-  const VOTE_OPTIONS_MAX = 64;
-  const VOTE_WORD_MAX = 200;
-  const FRAME_VOTE_AUTHOR_SHA256 = "sha256-47z5TCvExBQUXGNcs2ilVbKMqd5wiIxRDrru+sz0oqo=";
-  const voteWordSchema = string().max(VOTE_WORD_MAX);
-  discriminatedUnion("type", [
-    strictObject({
-      infVotes: literal(1),
-      type: literal("questions"),
-      questions: array(
-        strictObject({
-          name: voteWordSchema.min(1),
-          many: boolean(),
-          options: array(strictObject({ value: voteWordSchema.min(1), label: voteWordSchema })).max(VOTE_OPTIONS_MAX)
-        })
-      ).max(VOTE_QUESTIONS_MAX)
-    }),
-    strictObject({
-      infVotes: literal(1),
-      type: literal("press"),
-      name: voteWordSchema.min(1),
-      value: voteWordSchema.min(1)
-    }),
-    strictObject({
-      infVotes: literal(1),
-      type: literal("act"),
-      act: _enum(["unvote", "why", "name"]),
-      name: voteWordSchema.min(1),
-      part: strictObject({
-        start: number().int().nonnegative(),
-        kind: literal("question"),
-        excerpt: voteWordSchema
-      }).optional()
-    })
-  ]);
   const revealsCss = `/* Shared by the shell and frame documents; no geometry or close choreography. */
 [data-in-place-reveal="drift"] {
   animation: in-place-reveal var(--dur-fast) var(--ease-out);
