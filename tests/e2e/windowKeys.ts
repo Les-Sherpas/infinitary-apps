@@ -8,7 +8,7 @@ import {
 import * as m from "@shared/i18n/messages.generated";
 import { withPreset } from "../../src/shared/keymap";
 import { PRESET_LABELS, type PresetId } from "../../src/shared/keyPresets";
-import { cardArrived, cardsArrived } from "./cardArrival";
+import { cardArrived, cardsArrived, pressInOpenSearch } from "./cardArrival";
 import { takeTurn } from "./inputQueue";
 import { readInMain } from "./mainProcess";
 
@@ -151,15 +151,25 @@ export function commandSearch(page: Page): {
   };
 }
 
+/** A round of arrows lands unless the list changed under it; after three, the row's check fails. */
+const SEARCH_ROUNDS = 3;
+
 /**
  * Runs a window command by name, as a person does in command search: opens
- * it with ⌘K, moves the choice down to the command's row by its id, and
- * presses Enter, which closes search and runs it. Search draws its rows
- * before its field takes focus, and until it does the arrows still go where
- * focus was, a card's or a panel's frame among them, so they wait for the
- * field. The window's own document is asked where its focus is, as a
+ * it with ⌘K, moves the choice with the arrows to the command's row by its
+ * id, and presses Enter, which closes search and runs it. Search draws its
+ * rows before its field takes focus, and until it does the arrows still go
+ * where focus was, a card's or a panel's frame among them, so they wait for
+ * the field. The window's own document is asked where its focus is, as a
  * hidden window's frame answers Playwright's own check by how the last
  * input reached it.
+ *
+ * A command sits up to about 70 rows down, and a journey can run several, so
+ * the arrows take the shorter way round the list, which wraps at either end
+ * (`stepSelection`), and skip the card wait (`pressInOpenSearch`): at three
+ * drawn frames a press, the walk alone used up a loaded Linux runner's
+ * 60-second test limit. A round that does not land on the row, as when a
+ * command came or went meanwhile, counts again from where the choice is.
  */
 export async function runFromSearch(
   app: ElectronApplication,
@@ -172,13 +182,21 @@ export async function runFromSearch(
   await expect
     .poll(() => search.field.evaluate((field) => field.ownerDocument.activeElement === field))
     .toBe(true);
-  const rows = await search.rows.count();
-  for (
-    let i = 0;
-    i < rows && (await search.row(command).getAttribute("aria-selected")) !== "true";
-    i++
-  )
-    await page.keyboard.press("ArrowDown");
+  for (let round = 0; round < SEARCH_ROUNDS; round++) {
+    const { chosen, wanted, count } = await search.rows.evaluateAll(
+      (rows, id) => ({
+        chosen: rows.findIndex((row) => row.getAttribute("aria-selected") === "true"),
+        wanted: rows.findIndex((row) => row.getAttribute("data-command") === id),
+        count: rows.length,
+      }),
+      command,
+    );
+    if (wanted < 0 || chosen === wanted) break;
+    const down = (wanted - chosen + count) % count;
+    const [key, presses] =
+      down <= count - down ? (["ArrowDown", down] as const) : (["ArrowUp", count - down] as const);
+    for (let press = 0; press < presses; press++) await pressInOpenSearch(page, key);
+  }
   await expect(search.row(command)).toHaveAttribute("aria-selected", "true");
   await page.keyboard.press("Enter");
   await expect(search.dialog).toHaveCount(0);

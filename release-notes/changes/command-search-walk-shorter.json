@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "command-search-walk-shorter",
+      "reason": "Test tooling only: the journey helper that runs a command from command search now walks its list the shorter way round without a card wait per arrow, so the task browser journey that runs four commands no longer runs out its test limit on a loaded Linux runner."
+    }
+  ]
+}
