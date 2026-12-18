@@ -1,8 +1,23 @@
 diff --git a/lib/common/index.js b/lib/common/index.js
-index 47801bdf4f53150f0d4f21623324682f3248ea88..256cda4ee3f7dbee22f50f8e26bdfd80d15a7bac 100644
+index 47801bdf4f53150f0d4f21623324682f3248ea88..8db62703400cac6fc75c78161664bd206e451577 100644
 --- a/lib/common/index.js
 +++ b/lib/common/index.js	
-@@ -2444,7 +2444,7 @@ var TestTypeImpl = class _TestTypeImpl {
+@@ -78,7 +78,14 @@ var import_globals = require("../globals");
+ var import_package = require("../package");
+ var sourceMapSupport = require("playwright-core/lib/utilsBundle").sourceMapSupport;
+ var { calculateSha1 } = require("playwright-core/lib/coreBundle").utils;
++// Infinitary: the cache lives in the outermost node_modules this Playwright is
++// installed in, so each checkout keeps its own and it goes with the checkout. An
++// entry is named by its file's absolute path, so the shared temp folder kept a copy
++// for every checkout that ever ran, which no other checkout read and nothing removed.
+ var cacheDir = process.env.PWTEST_CACHE_DIR || (() => {
++  const modules = __dirname.indexOf(`${import_path.default.sep}node_modules${import_path.default.sep}`);
++  if (modules !== -1)
++    return import_path.default.join(__dirname.slice(0, modules), "node_modules", ".cache", "playwright-transform");
+   if (process.platform === "win32")
+     return import_path.default.join(import_os.default.tmpdir(), `playwright-transform-cache`);
+   return import_path.default.join(import_os.default.tmpdir(), `playwright-transform-cache-` + process.geteuid?.());
+@@ -2444,7 +2451,7 @@ var TestTypeImpl = class _TestTypeImpl {
                testInfo._failWithError(e);
              throw e;
            }
@@ -25,6 +40,23 @@ index c74f5ad64e739161cf1837442394448ab70e34ce..8324bfd204fa7ccc9a9db8b050f3e449
    const matcherDeadline = timeout ? startTime + timeout : 0;
    const matcherMessage = `Timeout ${timeout}ms exceeded while waiting on the predicate`;
    if (!testInfo)
+diff --git a/lib/transform/esmLoader.js b/lib/transform/esmLoader.js
+index 2803d613ec8475d6a9043c3135dc05be4064b926..7a78209f5221a48f8d9bf63bd51cac2585aca7c6 100644
+--- a/lib/transform/esmLoader.js
++++ b/lib/transform/esmLoader.js	
+@@ -4191,7 +4191,12 @@ function calculateSha1(buffer) {
+ // packages/playwright/src/transform/compilationCache.ts
+ var import_globals = require("../globals");
+ var import_package = require("../package");
++// Infinitary: the async loader's own copy of lib/common/index.js's cache folder,
++// which its loader thread writes to in workers too; the two must name one folder.
+ var cacheDir = process.env.PWTEST_CACHE_DIR || (() => {
++  const modules = __dirname.indexOf(`${import_path.default.sep}node_modules${import_path.default.sep}`);
++  if (modules !== -1)
++    return import_path.default.join(__dirname.slice(0, modules), "node_modules", ".cache", "playwright-transform");
+   if (process.platform === "win32")
+     return import_path.default.join(import_os.default.tmpdir(), `playwright-transform-cache`);
+   return import_path.default.join(import_os.default.tmpdir(), `playwright-transform-cache-` + process.geteuid?.());
 diff --git a/lib/worker/workerProcessEntry.js b/lib/worker/workerProcessEntry.js
 index 99730640b937be980bbf581a11f193adc45ff008..fd56acb1df710f0c6b8203844c8bac510d9ec663 100644
 --- a/lib/worker/workerProcessEntry.js
