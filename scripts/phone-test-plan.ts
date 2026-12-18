@@ -175,7 +175,7 @@ export const PHONE_PARTS = [
   { name: "panels", test: "testPanelsTab", photos: false, devices: ["ipad"], why: "turned, Panels is the wide layout sidebar's third choice beside the stage" },
   // INF-4241 piece 8: the layout in the Duo's flat poses, the hinge moved inside the part, and a device
   // that never folds showing no Split at the fold.
-  { name: "fold", test: "testLayoutFollowsTheFold", photos: false, devices: ["duo"], hinge: "closed", why: "the open Duo gives the card room in both poses, shows panels by key and remembers the choice, keeps both split frames stable through turns, and preserves the closed and unsplit layouts" },
+  { name: "fold", test: "testLayoutFollowsTheFold", photos: false, devices: ["duo"], hinge: "closed", why: "the open Duo gives the card room in both poses, shows panels by key and remembers the choice, keeps both split frames stable through turns, preserves the closed and unsplit layouts, and opens a record in the Tasks panel's place, whose way back points right in Arabic" },
   // INF-4207 piece 9: Take over from the phone, against a computer that keeps a copy beside the test home
   // (tests/helpers/phoneTakeOver.ts); it confirms with Face ID and then follows the home at number 2.
   { name: "take-over", test: "testTakeOverFromThePhone", photos: false },
