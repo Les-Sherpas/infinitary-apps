@@ -904,6 +904,32 @@ export function validationEffectClearance(
     ? review
     : undefined;
 }
+
+/**
+ * INF-15068: the exact effects asked at `head` whose next step the gate
+ * above holds until a review at that version clears them: binding the
+ * captain's card and their click, unless it is a pre-change reproduction,
+ * and a start, on the click or on a named yes. A pass carried from another
+ * version (`reviewCoversHead`) records no review at `head`, so it clears
+ * none of them, and the host routes a review there instead of answering
+ * with that pass. Any other state has no next step the gate holds.
+ */
+export function effectsAwaitingClearance(
+  state: LiveValidation | undefined,
+  head: string | undefined,
+): ValidationPermission[] {
+  if (!state || !head) return [];
+  return state.permissions.filter((permission) => {
+    const { request } = permission;
+    if (request.kind !== "effect" || request.head !== head) return false;
+    const held =
+      permission.state === "approved"
+        ? !request.preChange
+        : permission.state === "requested" &&
+          (!request.preChange || (request.allowance !== undefined && !permission.decision));
+    return held && !validationEffectClearance(state, head, request);
+  });
+}
 /**
  * INF-11911: why this prerequisite publication cannot start at `head`, or
  * undefined when it can. The captain's approval is tied to the task's

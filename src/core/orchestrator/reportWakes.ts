@@ -19,6 +19,7 @@ import type { TaskQueryBuiltOn } from "../tasks/taskQuery";
 import { RESULT_WORDS, resultText } from "../tasks/taskResult";
 import {
   type CarefulReviewOwed,
+  effectList,
   type UnstartedReview,
   unstartedReviewWords,
 } from "./carefulReview";
@@ -388,13 +389,18 @@ export function carefulUnreviewedText(
   owed: CarefulReviewOwed & { held?: true },
   unstarted?: UnstartedReview,
 ): string {
+  const head = owed.head.slice(0, 7);
+  // i18n-exempt: served to the first mate in a report wake, stays English
+  const work = owed.effects?.length
+    ? `whose ${effectList(owed.effects)} asked at ${head} ${owed.effects.length === 1 ? "waits for a review at that version to clear it" : "wait for a review at that version to clear them"}, which a pass carried from another version never does,`
+    : `committed at ${head}, and no passed review covers that version`;
   // i18n-exempt: served to the first mate in a report wake, stays English
   if (owed.held)
-    return ` It is Careful work committed at ${owed.head.slice(0, 7)}, and no passed review covers that version and no review of the task is ${unstarted ? "reading it" : "open"}, but this report names a check-back or closes a turn while the builder's work still runs, so the builder is not done with that version. Start no review now: the builder's next report without a check-back wakes you to start it${unstarted ? `, and then start ${unstarted.key}, whose start was refused, rather than filing another review` : ""}.`;
+    return ` It is Careful work ${work} and no review of the task is ${unstarted ? "reading it" : "open"}, but this report names a check-back or closes a turn while the builder's work still runs, so the builder is not done with that version. Start no review now: the builder's next report without a check-back wakes you to start it${unstarted ? `, and then start ${unstarted.key}, whose start was refused, rather than filing another review` : ""}.`;
   // i18n-exempt: served to the first mate in a report wake, stays English
   return unstarted
-    ? ` It is Careful work committed at ${owed.head.slice(0, 7)}, and no passed review covers that version and no review of the task is reading it: ${unstartedReviewWords(unstarted)}.`
-    : ` It is Careful work committed at ${owed.head.slice(0, 7)}, and no passed review covers that version and no review of the task is open; the host starts none by itself, so start its review with review_of at that version.`;
+    ? ` It is Careful work ${work} and no review of the task is reading it: ${unstartedReviewWords(unstarted)}.`
+    : ` It is Careful work ${work} and no review of the task is open; the host starts none by itself, so start its review with review_of at that version.`;
 }
 
 function repairWithoutRoutineReviewText(head: string): string {

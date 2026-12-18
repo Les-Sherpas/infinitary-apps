@@ -18,7 +18,7 @@ import {
   setup,
   tick,
 } from "../../../tests/helpers/crewHarness";
-import { noSurfaceProof } from "../../../tests/helpers/liveValidation";
+import { internalUploadAsked, noSurfaceProof } from "../../../tests/helpers/liveValidation";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import { seedTask } from "../tasks/seedTask";
@@ -255,6 +255,56 @@ describe("Careful work committed with no review open", () => {
     b.commit();
     await b.report();
     b.h.tasks.updateFields(b.taskId, { policies: { rigor: "standard" } }, "captain");
+    expect(b.review()).toBeUndefined();
+  });
+
+  // INF-15068: INF-13705's release branch held no commits of its own, the pass
+  // carried from an earlier version covered it, and the internal upload asked
+  // there waited for a review that nothing asked the first mate to start.
+  const effectStatus = (head: string) =>
+    `waiting for its Careful review: exact effect play-internal-020 asked at ${head.slice(0, 7)}, which only a review at that version clears, and no review open`;
+  it.each([
+    ["with commits of its own the pass carried to", true],
+    ["with no commits of its own, at the version its validation names", false],
+  ])("wakes the first mate for an exact effect asked at its version %s", async (_, own) => {
+    const b = await builder();
+    if (own) b.commit();
+    else vi.mocked(b.h.workspace.branchHead).mockResolvedValue(HEAD);
+    seedDelivery(b.h.tasks, b.taskId, {
+      reviewVerdict: "pass",
+      reviewSha: NEWER,
+      reviewCarrySha: HEAD,
+      reviewedAt: Date.now() - HOUR,
+      validationHead: HEAD,
+      liveValidation: internalUploadAsked(HEAD, Date.now()),
+    });
+    await b.report();
+    expect(b.lastSort()).toMatchObject({ rule: "careful-unreviewed", verdict: "captain" });
+    expect(b.wake()).toContain(
+      `whose exact effect play-internal-020 asked at ${HEAD.slice(0, 7)} waits for a review at that version to clear it`,
+    );
+    expect(b.wake()).toContain(START_NOW);
+    expect(b.review()).toBe(effectStatus(HEAD));
+  });
+
+  it("says nothing of an exact effect once a review of the task started after it was asked", async () => {
+    const b = await builder();
+    vi.mocked(b.h.workspace.branchHead).mockResolvedValue(HEAD);
+    seedDelivery(b.h.tasks, b.taskId, {
+      validationHead: HEAD,
+      liveValidation: internalUploadAsked(HEAD, Date.now()),
+    });
+    vi.advanceTimersByTime(60_000);
+    // A review started since, which read the effect and has closed without clearing it.
+    seedTask(b.h.tasks, {
+      id: "review-of-meter",
+      parentId: b.taskId,
+      title: "Review: Fix the meter test",
+      status: "cancelled",
+      shape: { kind: "review", kind_source: "host:review" },
+    });
+    await b.report();
+    expect(b.lastSort()?.rule).not.toBe("careful-unreviewed");
     expect(b.review()).toBeUndefined();
   });
 
