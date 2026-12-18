@@ -179,6 +179,12 @@ export type TaskQueryRow = {
   kind: string;
   status: string;
   title: string;
+  /**
+   * Its author's short title (docs/task-record.md, "A task's short title"),
+   * or null when it has none and labels read its cut title. A reader's
+   * follow-up's is marked as its title is (docs/agents-reach.md). By-key only.
+   */
+  short_title?: string | null;
   project: string;
   /** Its project's tags it carries (docs/task-tags.md), by name. */
   tags?: string[];
@@ -709,6 +715,13 @@ function toRow(
     kind: record.kind,
     status: statusText(record),
     title: servedTaskTitle(record, tasks.graph, "answer"),
+    ...(cardBody
+      ? {
+          short_title: record.shortTitle
+            ? servedTaskTitle({ id: record.id, title: record.shortTitle }, tasks.graph, "answer")
+            : null,
+        }
+      : {}),
     project: projectKeys.get(record.projectId) ?? record.projectId,
     ...(tags.length > 0 ? { tags } : {}),
     priority: record.priority,
