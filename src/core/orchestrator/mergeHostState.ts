@@ -99,9 +99,10 @@ export function mergedReceipt(pull: ForgePull): NonNullable<PrOutcome["receipt"]
 /**
  * The merge facts a pull request's merge records on its task: its commit
  * when the host named it, the start of the range a plain Git push brought in,
- * and whether the app sent the merge rather than finding it already made on
- * the host (`TaskDelivery.mergedByApp`). Every fact is always written, so a
- * later merge never keeps an earlier one's.
+ * and whether the app sent the merge and the host put in the version it sent
+ * (`TaskDelivery.mergedByApp`), rather than finding it already made on the
+ * host or merging a later push. Every fact is always written, so a later
+ * merge never keeps an earlier one's.
  */
 export function appMergeFacts(
   receipt: PrOutcome["receipt"],
@@ -110,7 +111,7 @@ export function appMergeFacts(
   return {
     mergedSha: sha,
     landedFrom: sha ? receipt?.from : undefined,
-    mergedByApp: sha && !receipt?.already ? true : undefined,
+    mergedByApp: sha && !receipt?.already && !receipt?.newer ? true : undefined,
   };
 }
 

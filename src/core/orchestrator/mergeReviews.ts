@@ -423,6 +423,9 @@ export class MergeReviews {
    * merge the app made, the captain's click or the app on its own, and is
    * left out for one found already merged. `from` is where the branch stood
    * before a merge that names it (`MergeAnswer.from`), kept only with `sha`.
+   * `newer` says the host put in a later push than the version the app
+   * sent, so the receipt says the merge was not approved
+   * (`MergeReview.receipt.approved`).
    */
   private storeReviewReceipt(
     taskId: string,
@@ -431,6 +434,7 @@ export class MergeReviews {
     sha?: string,
     by?: "captain" | "app",
     from?: string,
+    newer?: boolean,
   ): { head: string; sha?: string; from?: string } {
     const receipt = { head, ...(sha ? { sha } : {}), ...(sha && from ? { from } : {}) };
     const record = this.options.tasks.get(taskId);
@@ -447,7 +451,7 @@ export class MergeReviews {
                 ...(receipt.from ? { from: receipt.from } : {}),
                 at: this.context.now(),
                 ...(by === "captain" ? { by } : {}),
-                ...(by ? { approved: true as const } : {}),
+                ...(by ? { approved: !newer } : {}),
               },
             }
           : item,
@@ -953,14 +957,18 @@ export class MergeReviews {
         ok: true,
         text: `Merged ${forge.label(change)}${forge.place ? ` on ${forge.place}` : ""}.${other.told}`,
         ...other.line,
-        receipt: this.storeReviewReceipt(
-          taskId,
-          review.id,
-          newer ?? candidate.headSha,
-          sha,
-          guard?.unattended ? "app" : "captain",
-          newer ? undefined : from,
-        ),
+        receipt: {
+          ...this.storeReviewReceipt(
+            taskId,
+            review.id,
+            newer ?? candidate.headSha,
+            sha,
+            guard?.unattended ? "app" : "captain",
+            newer ? undefined : from,
+            newer !== undefined,
+          ),
+          ...(newer ? { newer: true as const } : {}),
+        },
       };
     };
     let dispatched = false;

@@ -137,12 +137,15 @@ export const changeReceiptSchema = z.object({
   from: z.string().optional(),
   by: z.literal("captain").optional(),
   /**
-   * Set when the app made the merge: the captain's click or words, the
-   * project's autonomy or a standing direction. Project files read every
-   * such merge as the captain's (docs/project-files.md, "Which text runs");
-   * a merge made outside the app has none.
+   * Whether the app made the merge and the host put in the version it was
+   * approved to merge, by the captain's click or words, the project's
+   * autonomy or a standing direction: true then, and false for any other
+   * merge, such as one found already made on the host or one that put in a
+   * push made after the approval. Project files read a true one as the
+   * captain's (docs/project-files.md, "Which text runs"). Absent on a
+   * receipt an app older than it wrote, which `by` speaks for.
    */
-  approved: z.literal(true).optional(),
+  approved: z.boolean().optional(),
   at: z.number().nullable(),
 });
 export type ChangeReceipt = z.infer<typeof changeReceiptSchema>;

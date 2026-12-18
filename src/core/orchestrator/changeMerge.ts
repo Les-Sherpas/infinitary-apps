@@ -544,6 +544,7 @@ export class ChangeMerge {
           head: newer ?? change.headSha,
           ...(receipt?.sha ? { sha: receipt.sha } : {}),
           ...(receipt?.sha && receipt.from && !newer ? { from: receipt.from } : {}),
+          ...(newer ? { newer: true as const } : {}),
         },
       };
     } catch (caught) {

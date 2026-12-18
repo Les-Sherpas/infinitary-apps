@@ -17,7 +17,7 @@ import { type KeptPullReview, reviewHolds, reviewWho } from "@shared/pullReview"
 import { opensPullRequest, ownsBatches, type RepoDelivery } from "@shared/repos";
 import { type AppToolWordsMode, appTool, seatTool } from "../axi/appToolWords";
 import { type ForgeRepo, forgeLocationOf } from "../forge";
-import { currentChange } from "../storage/changeProjection";
+import { approvalCovers, currentChange } from "../storage/changeProjection";
 import type {
   CompletionOffer,
   MergeAuthorization,
@@ -291,14 +291,6 @@ export function candidateHead(authorization: MergeAuthorization): string {
   return TaskGraph.newestApproved(authorization);
 }
 
-/** Whether `head` is the approved head or a repair the approval accepted. */
-function coversVersion(authorization: MergeAuthorization, head: string): boolean {
-  return (
-    authorization.approvedHead === head ||
-    authorization.lineage.some((step) => step.toHead === head)
-  );
-}
-
 /**
  * Whether the approval's newest send-back still waits on its crewmate
  * (`MergeAuthorization.sentBack`): no repair was accepted after it and the
@@ -318,7 +310,7 @@ export function withSentBack(
   head: string,
   at: number,
 ): MergeAuthorization {
-  if (authorization.status !== "standing" || !coversVersion(authorization, head))
+  if (authorization.status !== "standing" || !approvalCovers(authorization, head))
     return authorization;
   return { ...authorization, sentBack: { head, at } };
 }

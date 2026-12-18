@@ -3,12 +3,14 @@
  * approved plan, the captain's file_changes answer: "At once when you merged
  * it; one Apply click otherwise"), and every merge the app makes counts,
  * whoever sent it (INF-14974, the captain's words: "Autonomy merges should
- * count the same as merges I clicked myself"). The receipts come from the
- * real task record: merges the captain's click, the project's autonomy and
- * a standing direction approved, one found merged on the host with no
+ * count the same as merges I clicked myself"), only when the host put in the
+ * version its approval covers (INF-15113). The receipts come from the real
+ * task record: merges the captain's click, the project's autonomy and a
+ * standing direction approved, one found merged on the host with no
  * approval, and a change discarded unmerged; in a project that lives only on
  * the computer, a local land the captain's click sent and one the app sent
- * (INF-14971); and on a plain Git host, the push the click or autonomy sent.
+ * (INF-14971); on a plain Git host, the push the click or autonomy sent; and
+ * a kept approval's merge at every version the host may put in.
  */
 import { expect, it } from "vitest";
 import { insertDirectPrTask, setup } from "../../../tests/helpers/prCiHarness";
@@ -19,9 +21,13 @@ import {
   TASK,
 } from "../../../tests/helpers/settleHarness";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
+import type { ForgePull } from "../forge";
+import type { PrOutcome } from "../orchestrator/changeMerge";
+import { mergedReceipt } from "../orchestrator/mergeHostState";
 import { ChangeStore } from "../storage/changeStore";
 import { openInMemoryDatabase } from "../storage/db";
-import type { MergeAuthorization, TaskDelivery } from "../storage/taskRecords";
+import type { MergeReceipt } from "../storage/decisionStore";
+import type { MergeAuthorization, MergeRepairStep, TaskDelivery } from "../storage/taskRecords";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
 import { seedProject } from "../workspace/seedProject";
@@ -317,4 +323,149 @@ it("a task's next pull request after a merge that kept it open reads open", asyn
   expect(next).toBeDefined();
   expect(next?.receipt?.outcome).not.toBe("merged");
   expect(captainMergeCommits(next ? [next] : [], repoId)).toEqual([]);
+});
+
+const REPAIRED = "b".repeat(40);
+const LATER = "c".repeat(40);
+const MERGE_SHA = "8".repeat(40);
+const DIRECTION = {
+  id: "d-meter",
+  revision: 1,
+  words: "Merge meter-only changes",
+  head: SETTLE_HEAD,
+  row: 2,
+  cardId: "card-done",
+};
+
+// Intent: INF-15113, filed from INF-15106's review of INF-14974: "a later
+// push to an approved pull request merged on the host can change a rule
+// prompt that runs without Apply". A kept merge approval's merge, whoever
+// issued it, counts as the captain's for project files only when the app
+// sent it and the host put in a version the approval covers: its approved
+// head, or one an accepted repair carried it to. A merge the app found
+// already made on the host, even of a covered version, and one where the
+// host put in a later push, wait for Apply. Bounded check: every issuer,
+// every version the approval stands at, every answer the merge can give,
+// and the task closing or staying open, through the real settle, kept
+// approval, change record and captainMergeCommits. A direction's approval
+// never merges at a repair (it asks again there), so it stands only at its
+// approved head.
+it("counts a kept approval's merge only when the app sent it and the host put in a version the approval covers", async () => {
+  const issuers = ["captain", "autonomy", "direction"] as const;
+  const stands = ["approved", "repaired"] as const;
+  const answers = [
+    "sent",
+    "host put in a later push",
+    "found merged",
+    "found merged later",
+  ] as const;
+  const ends = ["closes", "stays open"] as const;
+  const step: MergeRepairStep = {
+    fromHead: SETTLE_HEAD,
+    toHead: REPAIRED,
+    newBase: "9".repeat(40),
+    impact: "none",
+    changedPaths: [],
+    evidence: "The repair only took in newer work from main.",
+    validation: "pnpm check:changed passed",
+    generation: 1,
+    at: 2,
+  };
+  const expected: string[] = [];
+  const actual: string[] = [];
+  for (const issuer of issuers)
+    for (const at of stands)
+      for (const answer of answers)
+        for (const end of ends) {
+          if (issuer === "direction" && at === "repaired") continue;
+          const name = `${issuer}, at the ${at} version, ${answer}, task ${end}`;
+          expected.push(`${name}: ${answer === "sent" ? "counts" : "waits"}`);
+          const head = at === "repaired" ? REPAIRED : SETTLE_HEAD;
+          const decision = {
+            head: SETTLE_HEAD,
+            row: DIRECTION.row,
+            version: "reading1",
+            stateSha: "state",
+            contextSha: "context",
+            choice: `merge:d:${DIRECTION.id}`,
+            direction: { id: DIRECTION.id, revision: DIRECTION.revision, words: DIRECTION.words },
+          } satisfies MergeReceipt;
+          const world = settleWorld(
+            issuer === "direction" ? { mergeDecision: () => decision } : {},
+          );
+          world.live.autonomy = issuer === "autonomy";
+          if (world.live.pull) world.live.pull = { ...world.live.pull, headSha: head };
+          if (end === "stays open")
+            world.cards.emitCrewmateCard(
+              TASK,
+              {
+                title: "Which unit should the meter show?",
+                body: "<p>Amps or volts?</p>",
+                actions: [
+                  { id: "amps", label: "Amps", default: true },
+                  { id: "volts", label: "Volts" },
+                ],
+              },
+              "Meter",
+            );
+          seedDelivery(world.tasks, TASK, {
+            headSha: head,
+            mergeAuthorization: standingApproval({
+              issuer,
+              lineage: at === "repaired" ? [step] : [],
+              proceedWithOpen: end === "stays open",
+              ...(issuer === "direction" ? { direction: DIRECTION } : {}),
+            }),
+          });
+          // The receipts the real merge answers: changeMerge's put-in at the
+          // version it sent, or at the later push a host whose merge names
+          // no version put in instead, and alreadyMerged's for a pull
+          // request the host reads merged.
+          const found = (headSha: string) =>
+            mergedReceipt({
+              ...(world.live.pull as ForgePull),
+              state: "closed",
+              merged: true,
+              headSha,
+              mergedSha: MERGE_SHA,
+            });
+          const receipts: Record<(typeof answers)[number], NonNullable<PrOutcome["receipt"]>> = {
+            sent: { head, sha: MERGE_SHA },
+            "host put in a later push": { head: LATER, sha: MERGE_SHA, newer: true },
+            "found merged": found(head),
+            "found merged later": found(LATER),
+          };
+          let sent = 0;
+          world.merge = async (guard) => {
+            sent += 1;
+            if (guard?.head !== head) return { ok: false, text: `guard at ${guard?.head}` };
+            const refusal = answer.startsWith("found") ? undefined : guard.beforeDispatch(head);
+            return refusal
+              ? { ok: false, text: `Cannot merge: ${refusal}` }
+              : { ok: true, text: "Merged on GitHub.", receipt: receipts[answer] };
+          };
+
+          if (issuer === "captain") await world.settle.reportCardSettle(TASK, "merge-pr");
+          else await world.kept.runMergeAuthorization(TASK);
+
+          const change = new ChangeStore(world.db).list().find((one) => one.taskId === TASK);
+          const counted = captainMergeCommits(change ? [change] : [], "project");
+          const record = world.tasks.get(TASK);
+          const ended = `${issuer}, at the ${at} version, ${answer}, task ${
+            record?.status === "done" ? "closes" : "stays open"
+          }`;
+          actual.push(
+            sent !== 1 || change?.receipt?.outcome !== "merged"
+              ? `${ended}: not merged (${record?.delivery?.mergeAuthorization?.status})`
+              : `${ended}: ${
+                  JSON.stringify(counted) === JSON.stringify([{ sha: MERGE_SHA }])
+                    ? "counts"
+                    : counted.length
+                      ? JSON.stringify(counted)
+                      : "waits"
+                }`,
+          );
+        }
+  expect(actual).toEqual(expected);
+  expect(actual).toHaveLength(40);
 });
