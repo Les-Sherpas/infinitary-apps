@@ -3973,6 +3973,13 @@
 "placeHeldRoomWait" = "Wartet auf Platz, der für andere startende Aufgaben reserviert ist. Bestehende Arbeit bleibt, wo sie begonnen hat.";
 "placeHere" = "hier";
 "placeHoldWait" = "Wartet, bis deine dauerhaften Vorgaben %1$@ die Aufgabe erlauben. Bestehende Arbeit bleibt, wo sie begonnen hat.";
+"placeHoursMoveAsked" = "Zieht am Ende ihres Zugs von %2$@ auf %3$@ um, wie deine dauerhafte Vorgabe sagt: „%1$@“.";
+"placeHoursMoveAskedPlain" = "Zieht am Ende ihres Zugs von %1$@ auf %2$@ um: deine dauerhaften Vorgaben erlauben %1$@ jetzt nicht mehr.";
+"placeHoursMoved" = "Von %2$@ auf %3$@ umgezogen, wie deine dauerhafte Vorgabe sagt: „%1$@“.";
+"placeHoursMovedPlain" = "Von %1$@ auf %2$@ umgezogen: deine dauerhaften Vorgaben erlauben %1$@ jetzt nicht mehr.";
+"placeHoursPaused" = "Auf %1$@ pausiert, bis deine dauerhafte Vorgabe einen Computer die Aufgabe übernehmen lässt: „%2$@“. Nachrichten an sie warten.";
+"placeHoursPausedPlain" = "Auf %1$@ pausiert, bis deine dauerhaften Vorgaben einen Computer die Aufgabe übernehmen lassen. Nachrichten an sie warten.";
+"placeHoursResumed" = "Läuft auf %1$@ weiter: deine dauerhaften Vorgaben erlauben sie dort wieder.";
 "placeModelWait" = "Wartet auf einen Computer mit einem Modell, das diese Aufgabe übernehmen kann. Bestehende Arbeit bleibt, wo sie begonnen hat.";
 "placeNamedModelWait" = "Wartet auf einen Computer, dessen Anmeldungen %1$@ anbieten – das Modell, um das du gebeten hast. Bestehende Arbeit bleibt, wo sie begonnen hat.";
 "placeOn" = "auf %1$@";

@@ -1035,7 +1035,7 @@
     {
       "from": "orchestrator",
       "to": "placed",
-      "why": "places work on other computers and reads declared runs for supervision"
+      "why": "places work on other computers, moves or pauses it when a direction's hours end, and reads declared runs for supervision"
     },
     {
       "from": "orchestrator",

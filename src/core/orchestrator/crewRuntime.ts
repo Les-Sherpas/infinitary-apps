@@ -71,7 +71,9 @@ export type LaneHold =
   | { kind: "update" }
   | { kind: "out-of-reach" }
   /** Its computer waits for its person's yes (docs/managed-policy.md, "A yes on this computer"). */
-  | { kind: "local-yes"; computer: string };
+  | { kind: "local-yes"; computer: string }
+  /** The standing directions keep it off its computer now and none they allow can take it (`WorkShape.hours_watch`). */
+  | { kind: "hours"; computer: string };
 
 /** Who issued a steer, how it arrived, and the decision behind it (R2 capture). */
 export type SteerSource = {

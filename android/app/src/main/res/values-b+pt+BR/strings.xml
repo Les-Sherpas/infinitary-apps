@@ -4736,6 +4736,13 @@
     <string name="placeHeldRoomWait">Aguardando espaço reservado para outras tarefas que estão começando. O trabalho existente fica onde começou.</string>
     <string name="placeHere">aqui</string>
     <string name="placeHoldWait">Aguardando suas diretrizes permanentes deixarem %1$s assumir. O trabalho existente fica onde começou.</string>
+    <string name="placeHoursMoveAsked">Passa de %2$s para %3$s no fim do turno, como diz sua diretriz permanente: “%1$s”.</string>
+    <string name="placeHoursMoveAskedPlain">Passa de %1$s para %2$s no fim do turno: suas diretrizes permanentes não permitem mais %1$s agora.</string>
+    <string name="placeHoursMoved">Passou de %2$s para %3$s, como diz sua diretriz permanente: “%1$s”.</string>
+    <string name="placeHoursMovedPlain">Passou de %1$s para %2$s: suas diretrizes permanentes não permitem mais %1$s agora.</string>
+    <string name="placeHoursPaused">Pausada em %1$s até sua diretriz permanente deixar um computador assumir: “%2$s”. As mensagens para ela aguardam.</string>
+    <string name="placeHoursPausedPlain">Pausada em %1$s até suas diretrizes permanentes deixarem um computador assumir. As mensagens para ela aguardam.</string>
+    <string name="placeHoursResumed">Continua em %1$s: suas diretrizes permanentes voltam a permitir lá.</string>
     <string name="placeModelWait">Aguardando um computador com um modelo que possa assumir esta tarefa. O trabalho existente fica onde começou.</string>
     <string name="placeNamedModelWait">Aguardando um computador cujos logins ofereçam %1$s, o modelo que você pediu. O trabalho existente fica onde começou.</string>
     <string name="placeOn">em %1$s</string>

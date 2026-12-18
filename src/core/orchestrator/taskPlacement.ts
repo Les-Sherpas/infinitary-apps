@@ -395,6 +395,20 @@ export class TaskPlacement {
   }
 
   /**
+   * Whether a started task's place still follows Automatic: no computer
+   * named for it, its parent or its project, and nothing that keeps it on
+   * this Mac. The hours in a direction move only such a task
+   * (docs/helper.md, "When the hours in a direction end").
+   */
+  followsAutomatic(record: PlacementRecord): boolean {
+    return Boolean(
+      this.options.automaticPlacement &&
+        !this.runsOnlyHere(record) &&
+        this.runsOnFor(record) === AUTOMATIC_COMPUTER,
+    );
+  }
+
+  /**
    * Keeps the latest words for Details and Start now, and says why a task
    * waits once, then again only when the kind of wait changes: each new
    * reading can change the words, and every line is a row in Activity.

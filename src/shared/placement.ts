@@ -696,6 +696,10 @@ export function placementCandidateLines(snapshot: PlacementSnapshot): string[] {
  * arrived on, which handed its work over (docs/devices.md, "The work
  * already there"): the working copy stayed where it was, so nothing is
  * installed again or removed on `from`, which is gone.
+ * `hours`: the app asked it itself, because the standing directions stopped
+ * allowing `from` (docs/helper.md, "When the hours in a direction end"),
+ * with the direction that decided on one line (`directionQuote`); `by` is
+ * then `firstmate`, which an older app reads without this field.
  */
 export const computerMoveSchema = z.object({
   from: z.string().min(1),
@@ -713,8 +717,34 @@ export const computerMoveSchema = z.object({
   listed: z.literal(true).optional(),
   card: z.string().min(1).optional(),
   joined: z.literal(true).optional(),
+  hours: z.object({ direction: directionChangeTextSchema.optional() }).optional(),
 });
 export type ComputerMove = z.infer<typeof computerMoveSchema>;
+
+/**
+ * A started Automatic task the app watches for the end of the hours a
+ * standing direction gives its computer (docs/helper.md, "When the hours
+ * in a direction end"). `watched`: the computer question's answer for it
+ * depended on the local time or on someone using a computer, so it is
+ * asked again once per local quarter hour. `moved`: the
+ * local quarter hour (`quarterHourOf`) its last move for the hours was
+ * asked in, so it moves at most once a quarter hour. `paused`: it holds
+ * no turn on `on` (a device id, null for the first mate's own computer)
+ * until the directions let a computer take it, quoting `direction`.
+ * Written only by the host; a move the captain asks drops it.
+ */
+export const hoursWatchSchema = z.object({
+  watched: z.literal(true).optional(),
+  moved: z.number().optional(),
+  paused: z
+    .object({
+      on: z.string().min(1).nullable(),
+      direction: directionChangeTextSchema.optional(),
+      at: z.number(),
+    })
+    .optional(),
+});
+export type HoursWatch = z.infer<typeof hoursWatchSchema>;
 
 /**
  * The captain's keep of a task in a computer's heavy-run line

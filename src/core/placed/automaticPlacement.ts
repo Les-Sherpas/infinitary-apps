@@ -53,6 +53,7 @@ import {
   quarterHourOf,
 } from "./computerChoice";
 import type { ComputerResourceFeed } from "./computerResourceFeed";
+import type { HoursEndComputer } from "./hoursEnd";
 import { withoutSignIn } from "./placedCopies";
 import { readPlacementFacts } from "./placementFacts";
 import { resourceCapacity } from "./resourceCapacity";
@@ -744,8 +745,51 @@ export class AutomaticPlacement {
       // The readings are read again: a pick is checked against fresh facts.
       return this.choose(record, repo, prompt, shape, options);
     }
-    if (result && "computerId" in result) this.picks.delete(record.id);
+    if (result && "computerId" in result) {
+      // An answer that moves with the clock or with who uses a computer is
+      // watched once the task runs, so the end of a direction's hours reaches
+      // it (`HoursEnd`); a captain's Start now is never held for the hours.
+      const depends = this.picks.get(record.id)?.depends;
+      if (
+        allowed &&
+        !options.captainStart &&
+        (depends?.clock || depends?.someone) &&
+        !this.options.tasks.get(record.id)?.shape?.hours_watch
+      )
+        this.options.tasks.placement.setHoursWatch(record.id, { watched: true });
+      this.picks.delete(record.id);
+    }
     return result;
+  }
+
+  /**
+   * Every computer that takes work, this one first, as the question about
+   * the end of a direction's hours names them (`HoursEnd`): its name and
+   * whether someone is using it now, by its fresh reading.
+   */
+  hoursComputers(): HoursEndComputer[] {
+    const live = this.options.resources.snapshot().computers;
+    const using = (computerId: string | null) => {
+      const now = usingOf(live, computerId);
+      return now === undefined ? {} : { using: now };
+    };
+    return [
+      {
+        computerId: null,
+        name: this.options.homeName?.() ?? HERE.This,
+        here: true,
+        ...using(null),
+      },
+      ...this.options
+        .devices()
+        .filter(deviceTakesWork)
+        .map((device) => ({
+          computerId: device.id,
+          name: deviceLabel(device),
+          here: false,
+          ...using(device.id),
+        })),
+    ];
   }
 
   /** Whether someone uses each computer now, by its fresh reading, as one comparable text. */

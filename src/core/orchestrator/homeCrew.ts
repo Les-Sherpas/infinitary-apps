@@ -321,6 +321,11 @@ export function startHomeCrew({
     prepareContribution: (taskId) => later.projectContributions().prepareTask(taskId, tasks, false),
     automaticPlacement,
     automaticReadsHours: () => readsHours(decisions),
+    hoursEnd: {
+      models: decisions,
+      directions: (repo) => knowledge.directions.applying(repo).map((row) => row.text),
+      computers: () => automaticPlacement.hoursComputers(),
+    },
     // A program's script runs in a process of its own; its ask() is one typed read.
     ...(host.programProcess ? { programProcess: host.programProcess } : {}),
     answerJson: (caller, instruction, text, signal) =>

@@ -17,6 +17,7 @@ import {
   deliveryForRecord,
   opensPullRequest,
   type RepoDelivery,
+  RUNS_ON_THIS_MAC,
 } from "@shared/repos";
 import { SESSION_ORDER_ROOM } from "@shared/sessionOrders";
 import { cutText } from "@shared/textCut";
@@ -639,6 +640,14 @@ export class CrewFacts {
     // A cancelled move holds it until the computer it stays on confirmed the
     // cancel, so a heavy run the crewmate starts on hearing it is not refused.
     if (record?.shape?.move_cancel) return { kind: "move-cancel" };
+    // Paused for the hours in a direction: nothing starts a turn until a
+    // computer may take it (docs/helper.md, "When the hours in a direction end").
+    const paused = record?.shape?.hours_watch?.paused;
+    if (paused && !record?.shape?.computer_move)
+      return {
+        kind: "hours",
+        computer: this.core.moves.computerName(paused.on ?? RUNS_ON_THIS_MAC),
+      };
     // A hand-over of files still crossing: what is behind it waits for it (INF-3060).
     if (this.core.steer.handingOver(taskId)) return { kind: "hand-over" };
     // Its model left every level and no other can take it yet (docs/routing.md).

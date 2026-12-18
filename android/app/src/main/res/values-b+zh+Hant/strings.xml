@@ -4432,6 +4432,13 @@
     <string name="placeHeldRoomWait">等待為其他正在開始的任務預留的空間。現有的工作留在開始的地方。</string>
     <string name="placeHere">在這裡</string>
     <string name="placeHoldWait">等待你的長期指引允許 %1$s 接手。現有的工作留在開始的地方。</string>
+    <string name="placeHoursMoveAsked">依照你的長期指引，在本輪結束時從 %2$s 移到 %3$s：「%1$s」。</string>
+    <string name="placeHoursMoveAskedPlain">在本輪結束時從 %1$s 移到 %2$s：你的長期指引現在不再允許 %1$s。</string>
+    <string name="placeHoursMoved">已依照你的長期指引從 %2$s 移到 %3$s：「%1$s」。</string>
+    <string name="placeHoursMovedPlain">已從 %1$s 移到 %2$s：你的長期指引現在不再允許 %1$s。</string>
+    <string name="placeHoursPaused">已在 %1$s 上暫停，直到你的長期指引允許某台電腦接手：「%2$s」。傳給它的訊息會等待。</string>
+    <string name="placeHoursPausedPlain">已在 %1$s 上暫停，直到你的長期指引允許某台電腦接手。傳給它的訊息會等待。</string>
+    <string name="placeHoursResumed">在 %1$s 上繼續：你的長期指引再次允許它在那裡執行。</string>
     <string name="placeModelWait">等待一台有模型能接手此任務的電腦。現有的工作留在開始的地方。</string>
     <string name="placeNamedModelWait">等待一台登入可提供 %1$s（你要求的模型）的電腦。現有的工作留在開始的地方。</string>
     <string name="placeOn">在 %1$s 上</string>
