@@ -238,6 +238,7 @@ describe("IntegrationsService", () => {
           account: "octo",
           health: "ok",
           paused: false,
+          groupRules: [],
           actions: [
             {
               name: "read",
