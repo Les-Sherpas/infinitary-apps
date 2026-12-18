@@ -27,10 +27,19 @@ import {
   sep,
   win32,
 } from "node:path";
+import type { SecretUseFailure } from "@shared/secretUseFailure";
 import { hostPlatform } from "../platform";
 import { windowsGit } from "../windowsGit";
 import { readRunOutput, type SourceOutput } from "./bringOutput";
 import { canonical, sha256 } from "./custody";
+import {
+  errorTail,
+  failureOf,
+  presentHere,
+  type RunCopies,
+  type StartCode,
+  startCode,
+} from "./useFailure";
 
 /**
  * The only names a recipient keeps from the host environment (docs/secrets.md,
@@ -239,10 +248,14 @@ export function copiedSlots(facts: RecipientFacts): CopiedSlot[] {
  * How a launched program ended. `filesRemoved` is how many files it left in
  * the run's private folder, which goes when the use ends: a number only, never
  * a name or content, and absent when it left none or they could not be read.
+ * `failure` is why a run that failed did, from the closed list (`failureOf`),
+ * worked out before the folder goes; `notStarted` is a start the system
+ * refused, so nothing ran.
  */
 export type LaunchResult =
-  | { exitCode: number; filesRemoved?: number }
-  | { signal: string; filesRemoved?: number }
+  | { exitCode: number; filesRemoved?: number; failure?: SecretUseFailure }
+  | { signal: string; filesRemoved?: number; failure?: SecretUseFailure }
+  | { notStarted: StartCode }
   | "changed"
   | "undeliverable";
 
@@ -461,6 +474,29 @@ export async function prepareRecipient(
       }
     : { path: programPath, args: launchArgs, argv0: program };
 
+  /**
+   * The run's own copies by the paths it was started with and by their real
+   * paths, since a program may name either in its errors (Node names its
+   * script by its real path).
+   */
+  const runCopies = async (): Promise<RunCopies> => {
+    const real = await realpath(runDir).catch(() => runDir);
+    const both = (path: string) =>
+      real === runDir ? [path] : [path, join(real, relative(runDir, path))];
+    const slotFolders = (["program", "interpreter"] as const)
+      .filter((slot) => runs.get(slot)?.path.startsWith(join(runDir, "inputs", slot)))
+      .flatMap((slot) => both(join(runDir, "inputs", slot)));
+    const copiedInputs = inputs
+      .map((file) => runs.get(String(file.index))?.path)
+      .filter((path): path is string => path !== undefined)
+      .flatMap(both);
+    const copiedSlots = (["program", "interpreter"] as const)
+      .map((slot) => runs.get(slot)?.path)
+      .filter((path): path is string => path?.startsWith(join(runDir, "inputs")) === true)
+      .flatMap(both);
+    return { slotFolders, inputs: copiedInputs, copies: [...copiedSlots, ...copiedInputs] };
+  };
+
   const check = async (): Promise<boolean> => {
     try {
       if ((await realpath(input.cwd)) !== cwd) return false;
@@ -513,16 +549,22 @@ export async function prepareRecipient(
           ? { exitCode: output.failed.exitCode }
           : { signal: output.failed.signal ?? "unknown" };
       }
-      const stdout = await open(join(runDir, "out", "stdout"), "w", 0o600);
+      // Readable too: the reason is read back through the handles the run
+      // wrote, never by their paths, which the run could replace.
+      const stdout = await open(join(runDir, "out", "stdout"), "w+", 0o600);
       try {
-        const stderr = await open(join(runDir, "out", "stderr"), "w", 0o600);
+        const stderr = await open(join(runDir, "out", "stderr"), "w+", 0o600);
         try {
           // Finish every awaited launch check before the owner's synchronous
           // authorization check. No await separates that decision from spawn.
           if (!(await check()) || !authorized()) return "changed";
-          const ended = await new Promise<{ exitCode: number } | { signal: string }>(
-            (settle, fail) => {
-              const child = spawn(command.path, command.args, {
+          const ended = await new Promise<
+            { exitCode: number } | { signal: string } | { notStarted: unknown }
+          >((settle, fail) => {
+            let started = false;
+            let child: ReturnType<typeof spawn>;
+            try {
+              child = spawn(command.path, command.args, {
                 argv0: command.argv0,
                 cwd,
                 env,
@@ -530,15 +572,38 @@ export async function prepareRecipient(
                 // The installed app has no console: a console program opens none.
                 windowsHide: true,
               });
-              child.once("error", fail);
-              child.once("spawn", () => launched?.());
-              child.once("exit", (code, signal) =>
-                settle(code !== null ? { exitCode: code } : { signal: signal ?? "unknown" }),
-              );
-            },
-          );
+            } catch (error) {
+              // Node throws a refused start, such as ENOEXEC, for every code
+              // outside the few it reports as an error event: nothing ran.
+              settle({ notStarted: error });
+              return;
+            }
+            // Before its start event the system refused the start: nothing ran.
+            child.once("error", (error) => (started ? fail(error) : settle({ notStarted: error })));
+            child.once("spawn", () => {
+              started = true;
+              launched?.();
+            });
+            child.once("exit", (code, signal) =>
+              settle(code !== null ? { exitCode: code } : { signal: signal ?? "unknown" }),
+            );
+          });
+          if ("notStarted" in ended) return { notStarted: startCode(ended.notStarted) };
+          // Read before the folder goes: the output's ends and the files beside the copies.
+          // A read that fails leaves the run with no reason, never without its end.
+          const failure = await (async () =>
+            failureOf(
+              ended,
+              { errors: await errorTail(stderr), output: await errorTail(stdout) },
+              await runCopies(),
+              presentHere,
+            ))().catch(() => undefined);
           const filesRemoved = await filesLeft(runDir, runs.values()).catch(() => 0);
-          return filesRemoved > 0 ? { ...ended, filesRemoved } : ended;
+          return {
+            ...ended,
+            ...(filesRemoved > 0 ? { filesRemoved } : {}),
+            ...(failure ? { failure } : {}),
+          };
         } finally {
           await stderr.close();
         }
