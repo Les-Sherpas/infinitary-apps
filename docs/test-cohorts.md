@@ -264,6 +264,7 @@ A file whose slowest test fits the 5 s default under the rule carries none.
 | `src/core/placed/placedAccounts.test.ts` | real git for each side's workspace of a placed task, at the run's own priority | 5 s default |
 | `src/core/placed/placedCutOff.test.ts` | real git for each side's workspace of a placed task whose sign-in there is cut off, at the run's own priority | 10 s |
 | `src/core/placed/placedUpdateSave.test.ts` | real git for each side's workspace of a placed task saved before its computer's update, at the run's own priority | 10 s |
+| `src/core/placed/placedEarlierPlace.test.ts` | real git on both sides of a placed task's working copy moved between computers, at the run's own priority, and a restart of either computer | 15 s (Mac fastest slowest case 2.2 s, the move) |
 | `src/core/helper/cleanUp.test.ts` | real git: what a removal takes from a computer's clones and working copies, at the run's own priority; a worker thread holding the route's lock, and that lock's fixed 2 s wait | 30 s |
 | `src/core/helper/runForce.test.ts` | stuck Node processes ending themselves on a worker thread at a force stop, and a stop no program acts on held for its 1 s wait; on a Mac or Linux a run of its own starting the command's own reading and helper from the source, a FIFO this account may not open | 15 s |
 | `src/core/helper/serviceLifecycle.mounts.integration.test.ts` | a Linux unit's own after-end command run by the system's shell, with stand-ins for `cat`, `ls`, `fusermount` and `rmdir` reading and taking down mounts | 5 s default |

@@ -397,6 +397,11 @@ export class TaskService {
     new TaskRepetitionStore(this.writer.db).consume(id, event, enqueue);
   }
 
+  /** A stream's completions before `sequence` were lost on their way here (`TaskRepetitionStore.resume`). */
+  resumeObservations(id: string, stream: string, sequence: number): void {
+    new TaskRepetitionStore(this.writer.db).resume(id, stream, sequence);
+  }
+
   /** Publish derived host facts without rewriting activity or its idle clock. */
   refreshPresentation(taskIds: readonly string[]): void {
     this.writer.write(() => {
