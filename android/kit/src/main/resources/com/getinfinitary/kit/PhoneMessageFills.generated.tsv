@@ -824,6 +824,7 @@ cardConsentPanelNoteThrough	here
 cardConsentReaches		
 cardConsentReachesAll		
 cardConsentReachesNamed		
+cardConsentReachesProject	project	
 cardConsentReads		
 cardConsentReadsList	list	
 cardConsentReadsNothing		
@@ -832,6 +833,7 @@ cardConsentRunbookPanelsThrough	count,here	count
 cardConsentShowsPanels	count	count
 cardConsentTurnBackOn		
 cardConsentTurnsOff		
+cardConsentTurnsOffInProject	project	
 cardConsentUses		
 cardConsentUsesActions	count,integration,names	count
 cardConsentUsesEvents	count,integration,names	count
@@ -4200,6 +4202,7 @@ projectFilesFaultUnknownKey	key,path
 projectFilesFaultUnpaired	missing,path	
 projectFilesFaultsTitle	commit	
 projectFilesHeldRule	rule	
+projectFilesHeldRunbook	runbook	
 projectFilesHeldSettings		
 projectFilesLearnMore		
 projectFilesMergeAdd	rule	
@@ -4212,6 +4215,10 @@ projectFilesMergePrompt	rule
 projectFilesMergeRemove	rule	
 projectFilesMergeRigor	rigor	
 projectFilesMergeRigorRemoved		
+projectFilesMergeRunbookAdd	project,runbook	
+projectFilesMergeRunbookAddHere	runbook	
+projectFilesMergeRunbookChange	parts,runbook	
+projectFilesMergeRunbookRemove	runbook	
 projectFilesMergeScope		
 projectFilesMergeScopeRemoved		
 projectFilesMergeSettings		
@@ -4222,6 +4229,11 @@ projectFilesPending	commit
 projectFilesPendingRemoved	commit	
 projectFilesRuleDelete	json,md	
 projectFilesRuleRefused	json,md	
+projectFilesRunbookPartCrew		
+projectFilesRunbookPartGuide		
+projectFilesRunbookPartManifest		
+projectFilesRunbookPartOther		
+projectFilesRunbookPartSkills		
 projectFilesSettingAppValue		
 projectFilesSettingEmpty		
 projectFilesSettingFrom	commit,path	
@@ -4261,6 +4273,7 @@ projectsMoveNoOpenTask
 projectsMoveNoTask		
 projectsMoveNotNow		
 projectsMoveOpenTasks	count,project	count
+projectsMoveRunbooks	count,project	count
 projectsMoveTitleInto	project,repositories	
 projectsMoveTitleOwn	repositories	
 projectsPickerAll		
@@ -4284,6 +4297,7 @@ projectsSetupDeliveryDirectPr
 projectsSetupDeliveryLocalOnly		
 projectsSetupDeliveryQueuePr		
 projectsSetupLeftFolder		
+projectsSetupRunbooks	count	count
 projectsSetupWorkLead	name	
 projectsSetupWorkLeadInto	key,name,project	
 projectsSetupWorkStart		
@@ -6597,11 +6611,24 @@ settingsRunbooksExampleSkill
 settingsRunbooksFolder		
 settingsRunbooksFolderHere		
 settingsRunbooksFolderRemote	computer	
+settingsRunbooksFromProjectNamed	project	
+settingsRunbooksFromProjects		
 settingsRunbooksMakeYourOwn		
 settingsRunbooksOpenFailed		
 settingsRunbooksOpenFolder		
 settingsRunbooksPanels	panels	
 settingsRunbooksPersonalPolicy		
+settingsRunbooksProjectAsking		
+settingsRunbooksProjectBehind	computer	
+settingsRunbooksProjectFileAdded	path	
+settingsRunbooksProjectFileChanged	path	
+settingsRunbooksProjectFileRemoved	path	
+settingsRunbooksProjectFrom	commit,repository	
+settingsRunbooksProjectPanels	panels	
+settingsRunbooksProjectPolicy		
+settingsRunbooksProjectRemoved	commit	
+settingsRunbooksProjectReplaces	name	
+settingsRunbooksProjectWaiting	commit	
 settingsRunbooksRemoveAsk	name	
 settingsRunbooksRemoveConfirm		
 settingsRunbooksRemoveKeep		

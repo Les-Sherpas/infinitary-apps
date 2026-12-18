@@ -43,12 +43,15 @@ import {
   openWithBrowserPolicy,
   PERSONAL_HOOKS,
   POLICY_SKILL_SWITCHES,
+  PROJECT_RUNBOOKS,
   providerSpeedThere,
   type ReopenProgress,
   readyPlacedPrompt,
   reopenedSpec,
   requireGrantRefresh,
+  runbooksThere,
   sameModel,
+  servesProjectRunbook,
   takesSpeed,
   withReplacementBrowser,
   withToolsNow,
@@ -175,6 +178,7 @@ export class PlacedOpens {
     if (!("state" in outcome)) throw new NeedsNewConversation(task);
     const { state } = outcome;
     placed.reopening = undefined;
+    placed.runbooks = spec.runbooks;
     const recordDir = spec.shape.record.dir;
     placed.record.dir = recordDir;
     // The spec open there; one adopted on another model than asked has none until a reopen confirms one.
@@ -213,6 +217,13 @@ export class PlacedOpens {
                 m.settingsPolicyRepositorySkillsBehind({ computer: this.reach.nameOf(deviceId) }),
                 deviceId,
                 POLICY_SKILL_SWITCHES,
+              );
+            // A computer that cannot hold a project's runbook in the task's policy takes no turn of it.
+            if (servesProjectRunbook(spec) && !this.reach.listsChange(deviceId, PROJECT_RUNBOOKS))
+              throw new ComputerBehindError(
+                m.settingsRunbooksProjectBehind({ computer: this.reach.nameOf(deviceId) }),
+                deviceId,
+                PROJECT_RUNBOOKS,
               );
             if (state.backend === "claude") {
               if (!this.options.devices.version(deviceId)) throw new DeviceOutOfReachError();
@@ -311,8 +322,8 @@ export class PlacedOpens {
    * Opens the conversation there again, from where its record ends, for the
    * session this Mac still holds; the lane waits until it is open, and until
    * the supervisor took a conversation that started over there. Tool names
-   * are what that computer allows now, so a version-gated tool arrives
-   * without this Mac restarting.
+   * and runbooks are what that computer takes now, so a version-gated one
+   * arrives without this Mac restarting.
    */
   reopen(
     placed: Placed,
@@ -327,8 +338,18 @@ export class PlacedOpens {
       if (ours()) this.reach.host()?.letGo?.(placed.task);
       return false;
     };
-    const previous =
+    const held =
       placed.spec && withToolsNow(placed.spec, this.reach.host()?.toolsNow?.(placed.task));
+    const previous =
+      held && placed.runbooks
+        ? {
+            ...held,
+            runbooks: runbooksThere(
+              placed.runbooks,
+              this.reach.listsChange(deviceId, PROJECT_RUNBOOKS),
+            ),
+          }
+        : held;
     if (refresh)
       requireGrantRefresh(
         deviceId,

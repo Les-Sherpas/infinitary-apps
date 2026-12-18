@@ -256,6 +256,7 @@ export function startHomeCrew({
     secrets: () => SecretsSettings;
     secretBrings: () => SecretBrings;
     fileRules: NonNullable<CrewSupervisorOptions["fileRules"]>;
+    projectRunbooks?: CrewSupervisorOptions["projectRunbooks"];
     /** The computer port (`computerPortOf`). */
     port: () => Pick<import("../computers/computers").ComputerPort, "at">;
     firstmate: () => Pick<
@@ -289,6 +290,7 @@ export function startHomeCrew({
     captainPlaces,
     captainTimeZone: (at) => timeZoneFact(at),
     fileRules: (repoId) => later.fileRules(repoId),
+    ...(later.projectRunbooks ? { projectRunbooks: later.projectRunbooks } : {}),
     commitName: (cwd, taskId) => {
       const task = tasks.get(taskId);
       const facts = task?.shape?.in_place;
