@@ -198,7 +198,8 @@ describe("no text from a card's link reaches an agent's input unless the person 
       "inf:card-link-input:counts",
       "inf:card-link-input:remove",
     ]);
-    for (const [, channel] of carrying) expect(channel.reach).toBe("views");
+    for (const [, channel] of carrying)
+      expect("reach" in channel ? channel.reach : undefined).toBe("views");
     const panelReads = Object.values(readCatalog).map((entry) => entry.channel as string);
     for (const [name] of carrying) expect(panelReads).not.toContain(name);
   });

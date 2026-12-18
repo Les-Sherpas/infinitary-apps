@@ -24,6 +24,7 @@ const TITLE = "How often the reading group meets";
 const CARD_ID = "card-pace";
 const HOSTILE = '<img src=x onerror="document.title=1"> Weekly is too much';
 const NAME = "Ana";
+const SECOND_NOTE = "Fiction first, please";
 
 async function shareService(): Promise<{ address: string; close: () => Promise<void> }> {
   const standIn = new ShareStandIn();
@@ -203,7 +204,7 @@ test("a shared card shows what came in from its link, and From the link lists it
     });
 
     await test.step("after the link ends, what came in stays", async () => {
-      await person.note("Fiction first, please");
+      await person.note(SECOND_NOTE);
       await expect(count(page)).toHaveText("2 · 1", { timeout: 2_000 });
       person.close();
       await shownEntry(page)
@@ -217,7 +218,7 @@ test("a shared card shows what came in from its link, and From the link lists it
       await panel.getByRole("button", { name: m.cardShareClose(), exact: true }).click();
       await expect(count(page)).toHaveText("2 · 1");
       await count(page).click();
-      await expect(view(page).locator("[data-link-note]")).toContainText("Fiction first, please");
+      await expect(view(page).locator("[data-link-note]")).toContainText(SECOND_NOTE);
       await page.keyboard.press("Escape");
     });
   } finally {
