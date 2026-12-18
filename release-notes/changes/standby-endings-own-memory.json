@@ -1,0 +1,16 @@
+{
+  "entries": [
+    {
+      "id": "standby-endings-own-memory",
+      "kind": "fix",
+      "area": "devices",
+      "title": "Keeping copies of your first mate's record uses up to about 60 MB less memory",
+      "body": "When another computer keeps a copy of your first mate's record, the first mate's computer remembers the last few kilobytes of up to 1,024 recently changed files, so it can send only what a file added. Each now takes only its own few kilobytes, so together they hold about 4 MB instead of up to about 64 MB.",
+      "noPicture": "Nothing on screen changes; only how much memory the first mate's computer holds while copies follow it changes.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}
