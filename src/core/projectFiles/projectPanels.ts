@@ -10,7 +10,6 @@ import { PROJECT_PANELS_FOLDER, type ProjectFileFault } from "@shared/projectFil
 import {
   type ProjectPanelView,
   projectPanelCardId,
-  projectPanelFolderNamed,
   projectPanelItemId,
   projectPanelItemOf,
   projectPanelShownId,
@@ -20,9 +19,9 @@ import { z } from "zod";
 import type { RunbookPanelEntry } from "../personal/framedPanels";
 import { panelAddedLine, panelUpdatedLine } from "../personal/panelLines";
 import { panelConsentBody, panelConsentTitle } from "../plugins/consentWords";
-import { type CheckedProjectPanel, checkProjectPanel } from "./panelFolders";
+import { type CheckedProjectPanel, checkProjectPanel, listPanelFolders } from "./panelFolders";
 import type { ProjectRunbookCards } from "./projectRunbooks";
-import { listFolders, runbookTreeAt, runbookTreeChanges, writeRunbookTree } from "./runbookFolders";
+import { runbookTreeAt, runbookTreeChanges, writeRunbookTree } from "./runbookFolders";
 
 /**
  * Panels from a repository's own `.infinitary/panels/` folder
@@ -261,13 +260,7 @@ export class ProjectPanels {
     approved: (from: string, paths: readonly string[]) => Promise<boolean>,
   ): Promise<ProjectFileFault[]> {
     const added = this.saved.filter((one) => one.repoId === repo.id).map(({ folder }) => folder);
-    const listing = await listFolders(
-      repo.path,
-      head,
-      PROJECT_PANELS_FOLDER,
-      new Set(added),
-      projectPanelFolderNamed,
-    );
+    const listing = await listPanelFolders(repo.path, head, new Set(added));
     const before = this.reads.get(repo.id);
     const offers = new Map<string, Offer>();
     const faults = [...listing.faults];

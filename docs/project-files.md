@@ -177,10 +177,10 @@ It is checked as an added panel is (docs/ui-plugins.md), from its own `manifest.
 A tree holding `server.ts` is refused by name, since a panel from a project's folder may not run code of its own in the app, and so is any other refusal the panel check names; each shows as a fault of the folder.
 A folder's name is lowercase words joined by hyphens, at most 39 characters, and a repository brings at most 20 panel folders, those already added first and then by name, with the same per-folder caps as a runbook's.
 
-A panel arrives off and draws nothing; none of its code is built before the captain adds it.
+A panel arrives off and draws nothing until the captain adds it; each version a read finds is checked and built into the panel cache to name its faults, and none of it runs.
 Turning it on in Settings → Panels, under From your projects, puts up the host's add card, which names the repository and commit (From) and what it reads, which integrations it calls, which task moves it makes and which settings it changes.
 The captain's Add it copies the version the card showed into the data folder and records those grants; only that kept copy draws, and its first add sets it to show in its own project only (`panelProjects`, docs/personal-panels.md).
-Its id on the rails joins its folder's name and a mark of its repository, so two repositories' panels of one name never clash with each other or with a panel of the captain's own.
+Its id on the rails joins its folder's name and a mark of its repository and its path there, so two panels of one name, in two repositories or two places in one, never clash with each other or with a panel of the captain's own.
 Its saved data and settings are keyed by its repository and folder, so they stay across a new version and across the panel being turned off and on.
 
 A later version within the agreed grants follows the runbooks' rule ("Runbooks"): it replaces the kept copy at once when every commit that touched its folder since the kept one landed through a merge that counts as the captain's, and otherwise waits for Apply in Settings → Panels.
@@ -207,7 +207,7 @@ A repository joining the app brings its rules turned off, each waiting for the c
 Its runbooks follow it the same way: a move forgets each one's switch and kept copy, so it arrives off in the new project and its add card asks again, and the move card and the setup card count them.
 An add card still up names the project it was raised in, so it goes with the move and its Add it adds nothing.
 A repository taken off the app stops its runbooks at once, their copies and switches gone, with one feed line.
-Its panels follow too: a move leaves each one's saved data and puts it back to offered, off, in the new project, and a repository taken off the app takes its panels off the rails at once and clears their saved data and kept copies.
+Its panels follow too: a move leaves each one's saved data and puts it back to offered, off, in the new project, the move card and the setup card count them, and a repository taken off the app takes its panels off the rails at once and clears their saved data and kept copies.
 
 ## In Settings and on the phone
 

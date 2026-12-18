@@ -6411,6 +6411,7 @@
 "settingsRunbooksPanels" = "オンの間、パネル列に %1$@ を表示します。";
 "settingsRunbooksPersonalPolicy" = "使用されません。組織があなた自身のランブックをオフにしています。組み込みランブックのコピーも含みます。コピーが置き換えていた組み込みランブックが代わりに使われます。";
 "settingsRunbooksProjectAsking" = "追加の確認カードが回答を待っています。";
+"settingsRunbooksProjectAsksMore" = "%1$@ のパネルが、同意した範囲より多くの読み取りや操作を求めています。許可するまで、追加したバージョンが使われます。";
 "settingsRunbooksProjectBehind" = "このタスクを実行する前に、%1$@ の Infinitary を更新してください。このタスクはプロジェクトのファイルにあるランブックを使い、そのポリシーを守れるのは新しいバージョンだけです。";
 "settingsRunbooksProjectFileAdded" = "%1$@（追加）";
 "settingsRunbooksProjectFileChanged" = "%1$@（変更）";

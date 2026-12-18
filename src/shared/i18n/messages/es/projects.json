@@ -62,6 +62,12 @@
     "many": "{count} de tareas abiertas se unen a {project}, con sus claves:",
     "other": "{count} tareas abiertas se unen a {project}, con sus claves:"
   },
+  "projectsMovePanels": {
+    "plural": "count",
+    "one": "{count} panel de los archivos de los repositorios que se mueven pasa a {project} desactivado; vuelve a agregarlo allí para mostrarlo.",
+    "many": "{count} de paneles de los archivos de los repositorios que se mueven pasan a {project} desactivados; vuelve a agregar cada uno allí para mostrarlo.",
+    "other": "{count} paneles de los archivos de los repositorios que se mueven pasan a {project} desactivados; vuelve a agregar cada uno allí para mostrarlo."
+  },
   "projectsMoveRunbooks": {
     "plural": "count",
     "one": "{count} manual de los archivos de los repositorios que se mueven pasa a {project} desactivado; vuelve a agregarlo allí para usarlo.",
@@ -101,6 +107,12 @@
   "projectsSetupDeliveryLocalOnly": "Fusión local",
   "projectsSetupDeliveryQueuePr": "Solicitudes de incorporación de cambios por lotes",
   "projectsSetupLeftFolder": "Su carpeta sigue en tu carpeta de proyectos, así que al agregarlo se vincula esa carpeta en lugar de clonar el proyecto otra vez.",
+  "projectsSetupPanels": {
+    "plural": "count",
+    "one": "Sus archivos traen {count} panel, que llega desactivado; actívalo en Configuración, Paneles.",
+    "many": "Sus archivos traen {count} de paneles, que llegan desactivados; activa cada uno en Configuración, Paneles.",
+    "other": "Sus archivos traen {count} paneles, que llegan desactivados; activa cada uno en Configuración, Paneles."
+  },
   "projectsSetupRunbooks": {
     "plural": "count",
     "one": "Sus archivos traen {count} manual, que llega desactivado; actívalo en Configuración, Manuales.",

@@ -4955,6 +4955,11 @@
         <item quantity="many">%1$s de tâches ouvertes rejoignent %2$s, clés conservées :</item>
         <item quantity="other">%1$s tâches ouvertes rejoignent %2$s, clés conservées :</item>
     </plurals>
+    <plurals name="projectsMovePanels">
+        <item quantity="one">%1$s panneau issu des fichiers des dépôts déplacés arrive dans %2$s désactivé ; ajoutez-le de nouveau là-bas pour l’afficher.</item>
+        <item quantity="many">%1$s panneaux issus des fichiers des dépôts déplacés arrivent dans %2$s désactivés ; ajoutez chacun de nouveau là-bas pour l’afficher.</item>
+        <item quantity="other">%1$s panneaux issus des fichiers des dépôts déplacés arrivent dans %2$s désactivés ; ajoutez chacun de nouveau là-bas pour l’afficher.</item>
+    </plurals>
     <plurals name="projectsMoveRunbooks">
         <item quantity="one">%1$s procédure issue des fichiers des dépôts déplacés arrive dans %2$s désactivée ; ajoutez-la de nouveau là-bas pour l’utiliser.</item>
         <item quantity="many">%1$s procédures issues des fichiers des dépôts déplacés arrivent dans %2$s désactivées ; ajoutez chacune de nouveau là-bas pour l’utiliser.</item>
@@ -4991,6 +4996,11 @@
     <string name="projectsSetupDeliveryLocalOnly">Fusion locale</string>
     <string name="projectsSetupDeliveryQueuePr">Demandes de tirage groupées</string>
     <string name="projectsSetupLeftFolder">Son dossier est encore dans votre dossier de projets, donc l’ajouter lie ce dossier au lieu de cloner le projet une deuxième fois.</string>
+    <plurals name="projectsSetupPanels">
+        <item quantity="one">Ses fichiers apportent %1$s panneau, qui arrive désactivé ; activez-le dans Réglages, Panneaux.</item>
+        <item quantity="many">Ses fichiers apportent %1$s panneaux, qui arrivent désactivés ; activez chacun dans Réglages, Panneaux.</item>
+        <item quantity="other">Ses fichiers apportent %1$s panneaux, qui arrivent désactivés ; activez chacun dans Réglages, Panneaux.</item>
+    </plurals>
     <plurals name="projectsSetupRunbooks">
         <item quantity="one">Ses fichiers apportent %1$s procédure, qui arrive désactivée ; activez-la dans Réglages, Procédures.</item>
         <item quantity="many">Ses fichiers apportent %1$s procédures, qui arrivent désactivées ; activez chacune dans Réglages, Procédures.</item>
@@ -7644,6 +7654,7 @@
     <string name="settingsRunbooksPanels">Tant qu’elle est activée, elle affiche %1$s dans vos colonnes.</string>
     <string name="settingsRunbooksPersonalPolicy">Non utilisée : votre organisation a désactivé vos propres procédures, y compris vos copies de procédures intégrées. La procédure intégrée que votre copie remplaçait est utilisée à sa place.</string>
     <string name="settingsRunbooksProjectAsking">Sa carte d’ajout attend votre réponse.</string>
+    <string name="settingsRunbooksProjectAsksMore">Ses panneaux à %1$s demandent à lire ou à faire plus que ce que vous avez accepté. La version que vous avez ajoutée reste en service jusqu’à ce que vous les autorisiez.</string>
     <string name="settingsRunbooksProjectBehind">Mettez à jour Infinitary sur %1$s avant qu’il exécute cette tâche : elle utilise une procédure issue des fichiers de votre projet, que seule une version plus récente soumet à la stratégie.</string>
     <string name="settingsRunbooksProjectFileAdded">%1$s ajouté</string>
     <string name="settingsRunbooksProjectFileChanged">%1$s modifié</string>

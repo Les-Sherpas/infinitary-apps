@@ -2937,6 +2937,24 @@
       <string>%1$ld tâches ouvertes rejoignent %2$@, clés conservées :</string>
     </dict>
   </dict>
+  <key>projectsMovePanels</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld panneau issu des fichiers des dépôts déplacés arrive dans %2$@ désactivé ; ajoutez-le de nouveau là-bas pour l’afficher.</string>
+      <key>many</key>
+      <string>%1$ld panneaux issus des fichiers des dépôts déplacés arrivent dans %2$@ désactivés ; ajoutez chacun de nouveau là-bas pour l’afficher.</string>
+      <key>other</key>
+      <string>%1$ld panneaux issus des fichiers des dépôts déplacés arrivent dans %2$@ désactivés ; ajoutez chacun de nouveau là-bas pour l’afficher.</string>
+    </dict>
+  </dict>
   <key>projectsMoveRunbooks</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -2989,6 +3007,24 @@
       <string>Ajouter %1$ld projets ?</string>
       <key>other</key>
       <string>Ajouter %1$ld projets ?</string>
+    </dict>
+  </dict>
+  <key>projectsSetupPanels</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Ses fichiers apportent %1$ld panneau, qui arrive désactivé ; activez-le dans Réglages, Panneaux.</string>
+      <key>many</key>
+      <string>Ses fichiers apportent %1$ld panneaux, qui arrivent désactivés ; activez chacun dans Réglages, Panneaux.</string>
+      <key>other</key>
+      <string>Ses fichiers apportent %1$ld panneaux, qui arrivent désactivés ; activez chacun dans Réglages, Panneaux.</string>
     </dict>
   </dict>
   <key>projectsSetupRunbooks</key>

@@ -4792,6 +4792,10 @@
         <item quantity="one">%1$s offene Aufgabe kommt zu %2$s, ihr Kürzel bleibt:</item>
         <item quantity="other">%1$s offene Aufgaben kommen zu %2$s, ihre Kürzel bleiben:</item>
     </plurals>
+    <plurals name="projectsMovePanels">
+        <item quantity="one">%1$s Panel aus den Dateien der verschobenen Repositorys kommt ausgeschaltet zu %2$s; füge es dort erneut hinzu, um es anzuzeigen.</item>
+        <item quantity="other">%1$s Panels aus den Dateien der verschobenen Repositorys kommen ausgeschaltet zu %2$s; füge jedes dort erneut hinzu, um es anzuzeigen.</item>
+    </plurals>
     <plurals name="projectsMoveRunbooks">
         <item quantity="one">%1$s Leitfaden aus den Dateien der verschobenen Repositorys kommt ausgeschaltet zu %2$s; füge ihn dort erneut hinzu, um ihn zu nutzen.</item>
         <item quantity="other">%1$s Leitfäden aus den Dateien der verschobenen Repositorys kommen ausgeschaltet zu %2$s; füge jeden dort erneut hinzu, um ihn zu nutzen.</item>
@@ -4825,6 +4829,10 @@
     <string name="projectsSetupDeliveryLocalOnly">Lokal zusammengeführt</string>
     <string name="projectsSetupDeliveryQueuePr">Gebündelte Pull Requests</string>
     <string name="projectsSetupLeftFolder">Sein Ordner liegt noch in deinem Projektordner, daher verknüpft das Hinzufügen diesen Ordner, statt das Projekt ein zweites Mal zu klonen.</string>
+    <plurals name="projectsSetupPanels">
+        <item quantity="one">Seine Dateien bringen %1$s Panel mit, das ausgeschaltet ankommt; unter Einstellungen, Panels schaltest du es ein.</item>
+        <item quantity="other">Seine Dateien bringen %1$s Panels mit, die ausgeschaltet ankommen; unter Einstellungen, Panels schaltest du jedes ein.</item>
+    </plurals>
     <plurals name="projectsSetupRunbooks">
         <item quantity="one">Seine Dateien bringen %1$s Leitfaden mit, der ausgeschaltet ankommt; unter Einstellungen, Leitfäden schaltest du ihn ein.</item>
         <item quantity="other">Seine Dateien bringen %1$s Leitfäden mit, die ausgeschaltet ankommen; unter Einstellungen, Leitfäden schaltest du jeden ein.</item>
@@ -7398,6 +7406,7 @@
     <string name="settingsRunbooksPanels">Solange er an ist, zeigt er %1$s auf deinen Leisten.</string>
     <string name="settingsRunbooksPersonalPolicy">Nicht verwendet: Deine Organisation hat deine eigenen Leitfäden ausgeschaltet, auch deine Kopien mitgelieferter Leitfäden. Ein mitgelieferter Leitfaden, den deine Kopie ersetzt hat, wird stattdessen verwendet.</string>
     <string name="settingsRunbooksProjectAsking">Seine Karte zum Hinzufügen wartet auf deine Antwort.</string>
+    <string name="settingsRunbooksProjectAsksMore">Seine Panels bei %1$s möchten mehr lesen oder tun, als du erlaubt hast. Die Version, die du hinzugefügt hast, gilt weiter, bis du sie erlaubst.</string>
     <string name="settingsRunbooksProjectBehind">Aktualisiere Infinitary auf %1$s, bevor er diese Aufgabe ausführt: Sie nutzt einen Leitfaden aus den Dateien deines Projekts, für den erst eine neuere Version die Richtlinie durchsetzt.</string>
     <string name="settingsRunbooksProjectFileAdded">%1$s hinzugefügt</string>
     <string name="settingsRunbooksProjectFileChanged">%1$s geändert</string>

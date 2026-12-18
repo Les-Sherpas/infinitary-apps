@@ -6411,6 +6411,7 @@
 "settingsRunbooksPanels" = "Mientras está activo, muestra %1$@ en tus barras.";
 "settingsRunbooksPersonalPolicy" = "Sin usar: tu organización desactivó tus propios manuales, incluidas tus copias de manuales incluidos. Se usa en su lugar el manual incluido que tu copia reemplazó.";
 "settingsRunbooksProjectAsking" = "Su tarjeta para agregarlo espera tu respuesta.";
+"settingsRunbooksProjectAsksMore" = "Sus paneles en %1$@ piden leer o hacer más de lo que aceptaste. La versión que añadiste sigue en uso hasta que los permitas.";
 "settingsRunbooksProjectBehind" = "Actualiza Infinitary en %1$@ antes de que ejecute esta tarea: usa un manual de los archivos de tu proyecto, al que solo una versión más reciente aplica la directiva.";
 "settingsRunbooksProjectFileAdded" = "%1$@ agregado";
 "settingsRunbooksProjectFileChanged" = "%1$@ cambiado";

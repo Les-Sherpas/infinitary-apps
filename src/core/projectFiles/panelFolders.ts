@@ -1,8 +1,19 @@
 import type { PluginCapabilities } from "@shared/plugins/manifest";
-import type { ProjectFileFault } from "@shared/projectFiles";
+import { PROJECT_PANELS_FOLDER, type ProjectFileFault } from "@shared/projectFiles";
+import { projectPanelFolderNamed } from "@shared/projectPanels";
 import { PERSONAL_ENTRY_FILES } from "../personal/compiler";
 import { checkPluginTree } from "../plugins/pluginInstaller";
 import { runbookPath } from "../runbooks/runbookFiles";
+import { listFolders, type RunbookFolderListing } from "./runbookFolders";
+
+/** The panel folders at a commit, those in `first` (the ones already added) first; any past the cap is a fault. */
+export function listPanelFolders(
+  repoDir: string,
+  commit: string,
+  first: ReadonlySet<string> = new Set(),
+): Promise<RunbookFolderListing> {
+  return listFolders(repoDir, commit, PROJECT_PANELS_FOLDER, first, projectPanelFolderNamed);
+}
 
 /**
  * A panel from a repository's own `.infinitary` folder checked as an added
@@ -25,8 +36,8 @@ export async function checkProjectPanel(
 ): Promise<{ panel: CheckedProjectPanel } | { faults: ProjectFileFault[]; error: string }> {
   const checked = await checkPluginTree(dir, shownId, cacheRoot, { inProject: true });
   if ("refusal" in checked) {
-    // i18n-exempt: the installer words every refusal in English (pluginInstaller.ts), and this only capitalizes its sentence.
-    const error = `It ${checked.refusal.replace(/^it /, "")}`;
+    // The installer words every refusal in English as a clause (pluginInstaller.ts); this only capitalizes it.
+    const error = checked.refusal.charAt(0).toUpperCase() + checked.refusal.slice(1);
     const server = checked.refusal.includes(PERSONAL_ENTRY_FILES.server);
     return {
       faults: [

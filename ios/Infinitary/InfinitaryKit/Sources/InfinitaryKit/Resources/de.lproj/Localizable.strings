@@ -6411,6 +6411,7 @@
 "settingsRunbooksPanels" = "Solange er an ist, zeigt er %1$@ auf deinen Leisten.";
 "settingsRunbooksPersonalPolicy" = "Nicht verwendet: Deine Organisation hat deine eigenen Leitfäden ausgeschaltet, auch deine Kopien mitgelieferter Leitfäden. Ein mitgelieferter Leitfaden, den deine Kopie ersetzt hat, wird stattdessen verwendet.";
 "settingsRunbooksProjectAsking" = "Seine Karte zum Hinzufügen wartet auf deine Antwort.";
+"settingsRunbooksProjectAsksMore" = "Seine Panels bei %1$@ möchten mehr lesen oder tun, als du erlaubt hast. Die Version, die du hinzugefügt hast, gilt weiter, bis du sie erlaubst.";
 "settingsRunbooksProjectBehind" = "Aktualisiere Infinitary auf %1$@, bevor er diese Aufgabe ausführt: Sie nutzt einen Leitfaden aus den Dateien deines Projekts, für den erst eine neuere Version die Richtlinie durchsetzt.";
 "settingsRunbooksProjectFileAdded" = "%1$@ hinzugefügt";
 "settingsRunbooksProjectFileChanged" = "%1$@ geändert";

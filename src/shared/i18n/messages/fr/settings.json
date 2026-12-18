@@ -2111,6 +2111,7 @@
   "settingsRunbooksPanels": "Tant qu’elle est activée, elle affiche {panels} dans vos colonnes.",
   "settingsRunbooksPersonalPolicy": "Non utilisée : votre organisation a désactivé vos propres procédures, y compris vos copies de procédures intégrées. La procédure intégrée que votre copie remplaçait est utilisée à sa place.",
   "settingsRunbooksProjectAsking": "Sa carte d’ajout attend votre réponse.",
+  "settingsRunbooksProjectAsksMore": "Ses panneaux à {commit} demandent à lire ou à faire plus que ce que vous avez accepté. La version que vous avez ajoutée reste en service jusqu’à ce que vous les autorisiez.",
   "settingsRunbooksProjectBehind": "Mettez à jour Infinitary sur {computer} avant qu’il exécute cette tâche : elle utilise une procédure issue des fichiers de votre projet, que seule une version plus récente soumet à la stratégie.",
   "settingsRunbooksProjectFileAdded": "{path} ajouté",
   "settingsRunbooksProjectFileChanged": "{path} modifié",

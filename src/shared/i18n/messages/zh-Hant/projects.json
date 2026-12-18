@@ -46,6 +46,10 @@
     "plural": "count",
     "other": "{count} 項未完成的任務加入 {project}，編號不變："
   },
+  "projectsMovePanels": {
+    "plural": "count",
+    "other": "移入的存放庫檔案中有 {count} 個面板，會以關閉狀態加入 {project}；要顯示的話，請在那裡逐一重新加入。"
+  },
   "projectsMoveRunbooks": {
     "plural": "count",
     "other": "移入的存放庫檔案中有 {count} 份作業手冊，會以關閉狀態加入 {project}；要使用的話，請在那裡逐一重新加入。"
@@ -79,6 +83,10 @@
   "projectsSetupDeliveryLocalOnly": "本機合併",
   "projectsSetupDeliveryQueuePr": "批次 pull request",
   "projectsSetupLeftFolder": "它的資料夾還在你的專案資料夾中，所以加入時會連結這個資料夾，而不是再複製一份。",
+  "projectsSetupPanels": {
+    "plural": "count",
+    "other": "它的檔案帶有 {count} 個面板，加入時處於關閉狀態；可在「設定」→「面板」中逐一開啟。"
+  },
   "projectsSetupRunbooks": {
     "plural": "count",
     "other": "它的檔案帶有 {count} 份作業手冊，加入時處於關閉狀態；可在「設定」→「作業手冊」中逐一開啟。"

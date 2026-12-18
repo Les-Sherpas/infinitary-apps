@@ -83,6 +83,8 @@ export type ProjectSetupsOptions = {
    * absent or failing, the card counts none.
    */
   runbooksIn?: (path: string) => Promise<number>;
+  /** How many panels its `.infinitary/panels/` brings there (docs/project-files.md, "Panels"), which arrive off. */
+  panelsIn?: (path: string) => Promise<number>;
 };
 
 function specKey(spec: RepoSetupSpec): string {
@@ -390,6 +392,10 @@ export class ProjectSetups {
       spec.kind === "adopt"
         ? await (this.options.runbooksIn?.(spec.path) ?? Promise.resolve(0)).catch(() => 0)
         : 0;
+    const panels =
+      spec.kind === "adopt"
+        ? await (this.options.panelsIn?.(spec.path) ?? Promise.resolve(0)).catch(() => 0)
+        : 0;
     const { token: _token, ...singleItem } = item;
     const offer: ProjectSetupOffer = {
       ...singleItem,
@@ -398,7 +404,15 @@ export class ProjectSetups {
     };
     const cardId = setupCardId(spec);
     this.options.raiseCard(
-      setupCard(cardId, offer, checked, computers, this.options.repos.batchesOffered(), runbooks),
+      setupCard(
+        cardId,
+        offer,
+        checked,
+        computers,
+        this.options.repos.batchesOffered(),
+        runbooks,
+        panels,
+      ),
     );
     const actionLabel = offer.work ? WORDS.start() : checked.project ? WORDS.addInto : WORDS.add;
     return {
@@ -996,11 +1010,16 @@ export function setupCard(
   batchesOffered: boolean,
   /** How many runbooks the folder's own files bring, which arrive off. */
   runbooks = 0,
+  /** How many panels the folder's own files bring, which arrive off. */
+  panels = 0,
 ): Omit<Card, "author" | "priority" | "status" | "createdAt"> {
   const left = checked.leftFolder;
-  const runbooksLine = runbooks
-    ? saidMark(said("projectsSetupRunbooks", { count: runbooks }), "p")
-    : "";
+  const runbooksLine = [
+    runbooks ? saidMark(said("projectsSetupRunbooks", { count: runbooks }), "p") : "",
+    panels ? saidMark(said("projectsSetupPanels", { count: panels }), "p") : "",
+  ]
+    .filter(Boolean)
+    .join("\n");
   const into = checked.project;
   const facts = setupFacts(offer, checked);
   const startsGit = checked.startsGit ? STARTS_GIT_NOTE : "";

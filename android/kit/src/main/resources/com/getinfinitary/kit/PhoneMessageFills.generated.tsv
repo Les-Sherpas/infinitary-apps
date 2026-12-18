@@ -4299,6 +4299,7 @@ projectsMoveNoOpenTask
 projectsMoveNoTask		
 projectsMoveNotNow		
 projectsMoveOpenTasks	count,project	count
+projectsMovePanels	count,project	count
 projectsMoveRunbooks	count,project	count
 projectsMoveTitleInto	project,repositories	
 projectsMoveTitleOwn	repositories	
@@ -4323,6 +4324,7 @@ projectsSetupDeliveryDirectPr
 projectsSetupDeliveryLocalOnly		
 projectsSetupDeliveryQueuePr		
 projectsSetupLeftFolder		
+projectsSetupPanels	count	count
 projectsSetupRunbooks	count	count
 projectsSetupWorkLead	name	
 projectsSetupWorkLeadInto	key,name,project	
@@ -6656,6 +6658,7 @@ settingsRunbooksOpenFolder
 settingsRunbooksPanels	panels	
 settingsRunbooksPersonalPolicy		
 settingsRunbooksProjectAsking		
+settingsRunbooksProjectAsksMore	commit	
 settingsRunbooksProjectBehind	computer	
 settingsRunbooksProjectFileAdded	path	
 settingsRunbooksProjectFileChanged	path	

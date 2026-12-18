@@ -2111,6 +2111,7 @@
   "settingsRunbooksPanels": "Mientras está activo, muestra {panels} en tus barras.",
   "settingsRunbooksPersonalPolicy": "Sin usar: tu organización desactivó tus propios manuales, incluidas tus copias de manuales incluidos. Se usa en su lugar el manual incluido que tu copia reemplazó.",
   "settingsRunbooksProjectAsking": "Su tarjeta para agregarlo espera tu respuesta.",
+  "settingsRunbooksProjectAsksMore": "Sus paneles en {commit} piden leer o hacer más de lo que aceptaste. La versión que añadiste sigue en uso hasta que los permitas.",
   "settingsRunbooksProjectBehind": "Actualiza Infinitary en {computer} antes de que ejecute esta tarea: usa un manual de los archivos de tu proyecto, al que solo una versión más reciente aplica la directiva.",
   "settingsRunbooksProjectFileAdded": "{path} agregado",
   "settingsRunbooksProjectFileChanged": "{path} cambiado",

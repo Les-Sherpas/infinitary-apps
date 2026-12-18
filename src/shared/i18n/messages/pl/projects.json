@@ -70,6 +70,13 @@
     "many": "{count} otwartych zadań dołącza do projektu {project}, z zachowaniem kluczy:",
     "other": "{count} otwartego zadania dołącza do projektu {project}, z zachowaniem kluczy:"
   },
+  "projectsMovePanels": {
+    "plural": "count",
+    "one": "{count} panel z plików przenoszonych repozytoriów trafia do projektu {project} jako wyłączony; aby go pokazać, dodaj go tam ponownie.",
+    "few": "{count} panele z plików przenoszonych repozytoriów trafiają do projektu {project} jako wyłączone; aby je pokazać, dodaj tam każdy ponownie.",
+    "many": "{count} paneli z plików przenoszonych repozytoriów trafia do projektu {project} jako wyłączone; aby je pokazać, dodaj tam każdy ponownie.",
+    "other": "{count} panelu z plików przenoszonych repozytoriów trafia do projektu {project} jako wyłączone; aby je pokazać, dodaj tam każdy ponownie."
+  },
   "projectsMoveRunbooks": {
     "plural": "count",
     "one": "{count} procedura z plików przenoszonych repozytoriów trafia do projektu {project} jako wyłączona; aby jej używać, dodaj ją tam ponownie.",
@@ -112,6 +119,13 @@
   "projectsSetupDeliveryLocalOnly": "Scalenie lokalne",
   "projectsSetupDeliveryQueuePr": "Zbiorcze pull requesty",
   "projectsSetupLeftFolder": "Jego folder nadal jest w twoim folderze projektów, więc dodanie go połączy ten folder, zamiast klonować drugą kopię.",
+  "projectsSetupPanels": {
+    "plural": "count",
+    "one": "Jego pliki zawierają {count} panel, który przychodzi wyłączony; włącz go w sekcji Ustawienia → Panele.",
+    "few": "Jego pliki zawierają {count} panele, które przychodzą wyłączone; włącz każdy w sekcji Ustawienia → Panele.",
+    "many": "Jego pliki zawierają {count} paneli, które przychodzą wyłączone; włącz każdy w sekcji Ustawienia → Panele.",
+    "other": "Jego pliki zawierają {count} panelu, które przychodzą wyłączone; włącz każdy w sekcji Ustawienia → Panele."
+  },
   "projectsSetupRunbooks": {
     "plural": "count",
     "one": "Jego pliki zawierają {count} procedurę, która przychodzi wyłączona; włącz ją w sekcji Ustawienia → Procedury.",

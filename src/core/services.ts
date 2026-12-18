@@ -97,6 +97,7 @@ import { startLocalYes } from "./policy/localYesWiring";
 import { createManagedPolicy, type ManagedPolicyOwner } from "./policy/managedPolicy";
 import { POLICY_ADDRESS_FOLDER, policyUserAgent } from "./policy/policyAddress";
 import { ShellPreferencesService } from "./preferences/shellPreferences";
+import { listPanelFolders } from "./projectFiles/panelFolders";
 import { listRunbookFolders } from "./projectFiles/runbookFolders";
 import { type BudgetCopy, budgetCopiesOf, withBudgetRows } from "./quota/budgetRows";
 import { startHomeCredits } from "./quota/homeCredits";
@@ -1173,6 +1174,9 @@ export async function createServices(
     runbooksOf: (repoId) => projectRunbooks.countOf(repoId),
     runbooksIn: async (path) =>
       (await listRunbookFolders(path, await workspace.projectFilesHead(path, false))).trees.size,
+    panelsOf: (repoId) => projectPanels.countOf(repoId),
+    panelsIn: async (path) =>
+      (await listPanelFolders(path, await workspace.projectFilesHead(path, false))).trees.size,
   });
   // A sign-in where projects live, as the captain meets it (PR 1.2), and
   // the first read of every sign-in, below the UI.

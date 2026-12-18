@@ -61,7 +61,7 @@ A project's runbook serves after every built-in, added and personal runbook, and
 A replacement it names, which only a built-in may be, is off for its own project's tasks while it is on, with any copy replacing that built-in; everywhere else the built-in serves as before.
 A built-in the policy locks, or one a runbook it locks on replaces, stays as the policy has it, and neither the add card nor the row says it is turned off (`Runbooks.projectMayReplace`).
 The guide index lists it last, naming its project, and `firstmate.guide` and `runbooks.crew` read it by id.
-It brings no panel, wake or choice, which a manifest may not declare.
+It brings no wake or choice, which a manifest may not declare; the panels it lists are checked and shown as docs/project-files.md, "Panels" says.
 `disableRepositorySkills` serves none of them (docs/managed-policy.md).
 
 ## Adding and removing

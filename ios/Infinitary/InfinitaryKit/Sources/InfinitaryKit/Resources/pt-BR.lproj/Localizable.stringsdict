@@ -2937,6 +2937,24 @@
       <string>%1$ld tarefas abertas entram em %2$@, com as chaves mantidas:</string>
     </dict>
   </dict>
+  <key>projectsMovePanels</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld painel dos arquivos dos repositórios movidos chega a %2$@ desativado; adicione-o de novo lá para mostrá-lo.</string>
+      <key>many</key>
+      <string>%1$ld painéis dos arquivos dos repositórios movidos chegam a %2$@ desativados; adicione cada um de novo lá para mostrá-lo.</string>
+      <key>other</key>
+      <string>%1$ld painéis dos arquivos dos repositórios movidos chegam a %2$@ desativados; adicione cada um de novo lá para mostrá-lo.</string>
+    </dict>
+  </dict>
   <key>projectsMoveRunbooks</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -2989,6 +3007,24 @@
       <string>Adicionar %1$ld projetos?</string>
       <key>other</key>
       <string>Adicionar %1$ld projetos?</string>
+    </dict>
+  </dict>
+  <key>projectsSetupPanels</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Os arquivos dele trazem %1$ld painel, que chega desativado; ative-o em Ajustes, Painéis.</string>
+      <key>many</key>
+      <string>Os arquivos dele trazem %1$ld painéis, que chegam desativados; ative cada um em Ajustes, Painéis.</string>
+      <key>other</key>
+      <string>Os arquivos dele trazem %1$ld painéis, que chegam desativados; ative cada um em Ajustes, Painéis.</string>
     </dict>
   </dict>
   <key>projectsSetupRunbooks</key>

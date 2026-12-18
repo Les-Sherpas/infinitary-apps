@@ -4305,6 +4305,7 @@ public enum PhoneMessages {
     public static func `projectsMoveNoTask`() -> String { PhoneWords.format("projectsMoveNoTask", []) }
     public static func `projectsMoveNotNow`() -> String { PhoneWords.format("projectsMoveNotNow", []) }
     public static func `projectsMoveOpenTasks`(`count`: Int, `project`: String) -> String { PhoneWords.format("projectsMoveOpenTasks", [`count`, `project`]) }
+    public static func `projectsMovePanels`(`count`: Int, `project`: String) -> String { PhoneWords.format("projectsMovePanels", [`count`, `project`]) }
     public static func `projectsMoveRunbooks`(`count`: Int, `project`: String) -> String { PhoneWords.format("projectsMoveRunbooks", [`count`, `project`]) }
     public static func `projectsMoveTitleInto`(`project`: String, `repositories`: String) -> String { PhoneWords.format("projectsMoveTitleInto", [`project`, `repositories`]) }
     public static func `projectsMoveTitleOwn`(`repositories`: String) -> String { PhoneWords.format("projectsMoveTitleOwn", [`repositories`]) }
@@ -4329,6 +4330,7 @@ public enum PhoneMessages {
     public static func `projectsSetupDeliveryLocalOnly`() -> String { PhoneWords.format("projectsSetupDeliveryLocalOnly", []) }
     public static func `projectsSetupDeliveryQueuePr`() -> String { PhoneWords.format("projectsSetupDeliveryQueuePr", []) }
     public static func `projectsSetupLeftFolder`() -> String { PhoneWords.format("projectsSetupLeftFolder", []) }
+    public static func `projectsSetupPanels`(`count`: Int) -> String { PhoneWords.format("projectsSetupPanels", [`count`]) }
     public static func `projectsSetupRunbooks`(`count`: Int) -> String { PhoneWords.format("projectsSetupRunbooks", [`count`]) }
     public static func `projectsSetupWorkLead`(`name`: String) -> String { PhoneWords.format("projectsSetupWorkLead", [`name`]) }
     public static func `projectsSetupWorkLeadInto`(`key`: String, `name`: String, `project`: String) -> String { PhoneWords.format("projectsSetupWorkLeadInto", [`key`, `name`, `project`]) }
@@ -6662,6 +6664,7 @@ public enum PhoneMessages {
     public static func `settingsRunbooksPanels`(`panels`: String) -> String { PhoneWords.format("settingsRunbooksPanels", [`panels`]) }
     public static func `settingsRunbooksPersonalPolicy`() -> String { PhoneWords.format("settingsRunbooksPersonalPolicy", []) }
     public static func `settingsRunbooksProjectAsking`() -> String { PhoneWords.format("settingsRunbooksProjectAsking", []) }
+    public static func `settingsRunbooksProjectAsksMore`(`commit`: String) -> String { PhoneWords.format("settingsRunbooksProjectAsksMore", [`commit`]) }
     public static func `settingsRunbooksProjectBehind`(`computer`: String) -> String { PhoneWords.format("settingsRunbooksProjectBehind", [`computer`]) }
     public static func `settingsRunbooksProjectFileAdded`(`path`: String) -> String { PhoneWords.format("settingsRunbooksProjectFileAdded", [`path`]) }
     public static func `settingsRunbooksProjectFileChanged`(`path`: String) -> String { PhoneWords.format("settingsRunbooksProjectFileChanged", [`path`]) }
@@ -12535,6 +12538,7 @@ extension PhoneWords {
         "projectsMoveNoTask": [],
         "projectsMoveNotNow": [],
         "projectsMoveOpenTasks": ["count", "project"],
+        "projectsMovePanels": ["count", "project"],
         "projectsMoveRunbooks": ["count", "project"],
         "projectsMoveTitleInto": ["project", "repositories"],
         "projectsMoveTitleOwn": ["repositories"],
@@ -12559,6 +12563,7 @@ extension PhoneWords {
         "projectsSetupDeliveryLocalOnly": [],
         "projectsSetupDeliveryQueuePr": [],
         "projectsSetupLeftFolder": [],
+        "projectsSetupPanels": ["count"],
         "projectsSetupRunbooks": ["count"],
         "projectsSetupWorkLead": ["name"],
         "projectsSetupWorkLeadInto": ["key", "name", "project"],
@@ -14892,6 +14897,7 @@ extension PhoneWords {
         "settingsRunbooksPanels": ["panels"],
         "settingsRunbooksPersonalPolicy": [],
         "settingsRunbooksProjectAsking": [],
+        "settingsRunbooksProjectAsksMore": ["commit"],
         "settingsRunbooksProjectBehind": ["computer"],
         "settingsRunbooksProjectFileAdded": ["path"],
         "settingsRunbooksProjectFileChanged": ["path"],
@@ -16626,9 +16632,11 @@ extension PhoneWords {
         "projectsMoveLeaves": "count",
         "projectsMoveListMore": "count",
         "projectsMoveOpenTasks": "count",
+        "projectsMovePanels": "count",
         "projectsMoveRunbooks": "count",
         "projectsPickerCount": "count",
         "projectsSetupBatchTitle": "count",
+        "projectsSetupPanels": "count",
         "projectsSetupRunbooks": "count",
         "projectsTagCount": "count",
         "recordAgeDays": "count",

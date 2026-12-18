@@ -54,6 +54,11 @@
     "one": "{count} open task joins {project}, keys kept:",
     "other": "{count} open tasks join {project}, keys kept:"
   },
+  "projectsMovePanels": {
+    "plural": "count",
+    "one": "{count} panel from the moving repositories' files arrives in {project} off; add it again there to show it.",
+    "other": "{count} panels from the moving repositories' files arrive in {project} off; add each again there to show it."
+  },
   "projectsMoveRunbooks": {
     "plural": "count",
     "one": "{count} runbook from the moving repositories' files arrives in {project} off; add it again there to use it.",
@@ -90,6 +95,11 @@
   "projectsSetupDeliveryLocalOnly": "Local merge",
   "projectsSetupDeliveryQueuePr": "Batched pull requests",
   "projectsSetupLeftFolder": "Its folder is still in your projects folder, so adding it links that folder instead of cloning a second copy.",
+  "projectsSetupPanels": {
+    "plural": "count",
+    "one": "Its files bring {count} panel, which arrives off; Settings, Panels turns it on.",
+    "other": "Its files bring {count} panels, which arrive off; Settings, Panels turns each on."
+  },
   "projectsSetupRunbooks": {
     "plural": "count",
     "one": "Its files bring {count} runbook, which arrives off; Settings, Runbooks turns it on.",

@@ -4629,6 +4629,9 @@
     <plurals name="projectsMoveOpenTasks">
         <item quantity="other">열린 작업 %1$s개가 %2$s에 합류하고, 키는 그대로예요:</item>
     </plurals>
+    <plurals name="projectsMovePanels">
+        <item quantity="other">옮기는 저장소의 파일에서 온 패널 %1$s개는 꺼진 채로 %2$s에 들어가요. 표시하려면 그곳에서 각각 다시 추가하세요.</item>
+    </plurals>
     <plurals name="projectsMoveRunbooks">
         <item quantity="other">옮기는 저장소의 파일에서 온 런북 %1$s개는 꺼진 채로 %2$s에 들어가요. 쓰려면 그곳에서 각각 다시 추가하세요.</item>
     </plurals>
@@ -4659,6 +4662,9 @@
     <string name="projectsSetupDeliveryLocalOnly">로컬 병합</string>
     <string name="projectsSetupDeliveryQueuePr">일괄 끌어오기 요청</string>
     <string name="projectsSetupLeftFolder">폴더가 아직 프로젝트 폴더에 남아 있어서, 추가하면 다시 복제하지 않고 그 폴더를 연결해요.</string>
+    <plurals name="projectsSetupPanels">
+        <item quantity="other">파일에 패널 %1$s개가 들어 있고, 꺼진 채로 들어와요. 설정, 패널에서 각각 켤 수 있어요.</item>
+    </plurals>
     <plurals name="projectsSetupRunbooks">
         <item quantity="other">파일에 런북 %1$s개가 들어 있고, 꺼진 채로 들어와요. 설정, 런북에서 각각 켤 수 있어요.</item>
     </plurals>
@@ -7152,6 +7158,7 @@
     <string name="settingsRunbooksPanels">켜져 있는 동안 레일에 보여 주는 패널: %1$s</string>
     <string name="settingsRunbooksPersonalPolicy">사용 안 함: 조직이 내 런북을 껐어요. 기본 제공 런북의 사본도 포함돼요. 사본이 대신하던 기본 제공 런북이 대신 사용돼요.</string>
     <string name="settingsRunbooksProjectAsking">추가 카드가 답을 기다리고 있어요.</string>
+    <string name="settingsRunbooksProjectAsksMore">%1$s의 패널이 동의한 것보다 더 많이 읽거나 하려고 합니다. 허용할 때까지 추가한 버전이 계속 쓰입니다.</string>
     <string name="settingsRunbooksProjectBehind">이 작업을 실행하기 전에 %1$s의 Infinitary를 업데이트하세요. 이 작업은 프로젝트 파일의 런북을 쓰는데, 그 정책을 지키는 건 새 버전뿐이에요.</string>
     <string name="settingsRunbooksProjectFileAdded">%1$s 추가됨</string>
     <string name="settingsRunbooksProjectFileChanged">%1$s 변경됨</string>

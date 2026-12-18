@@ -6411,6 +6411,7 @@
 "settingsRunbooksPanels" = "Gdy jest włączona, pokazuje na twoich paskach bocznych: %1$@.";
 "settingsRunbooksPersonalPolicy" = "Nieużywana: twoja organizacja wyłączyła twoje własne procedury, w tym twoje kopie wbudowanych procedur. Zamiast twojej kopii używana jest wbudowana procedura, którą ta kopia zastępowała.";
 "settingsRunbooksProjectAsking" = "Jej karta dodawania czeka na twoją odpowiedź.";
+"settingsRunbooksProjectAsksMore" = "Jego panele w %1$@ proszą o więcej odczytów lub działań, niż zgoda obejmuje. Dodana przez ciebie wersja działa, dopóki na nie nie zezwolisz.";
 "settingsRunbooksProjectBehind" = "Zaktualizuj Infinitary na komputerze %1$@, zanim uruchomi to zadanie: zadanie używa procedury z plików twojego projektu, a jej zasad pilnuje tylko nowsza wersja.";
 "settingsRunbooksProjectFileAdded" = "Dodano: %1$@";
 "settingsRunbooksProjectFileChanged" = "Zmieniono: %1$@";

@@ -4629,6 +4629,9 @@
     <plurals name="projectsMoveOpenTasks">
         <item quantity="other">%1$s 項未完成的任務加入 %2$s，編號不變：</item>
     </plurals>
+    <plurals name="projectsMovePanels">
+        <item quantity="other">移入的存放庫檔案中有 %1$s 個面板，會以關閉狀態加入 %2$s；要顯示的話，請在那裡逐一重新加入。</item>
+    </plurals>
     <plurals name="projectsMoveRunbooks">
         <item quantity="other">移入的存放庫檔案中有 %1$s 份作業手冊，會以關閉狀態加入 %2$s；要使用的話，請在那裡逐一重新加入。</item>
     </plurals>
@@ -4659,6 +4662,9 @@
     <string name="projectsSetupDeliveryLocalOnly">本機合併</string>
     <string name="projectsSetupDeliveryQueuePr">批次 pull request</string>
     <string name="projectsSetupLeftFolder">它的資料夾還在你的專案資料夾中，所以加入時會連結這個資料夾，而不是再複製一份。</string>
+    <plurals name="projectsSetupPanels">
+        <item quantity="other">它的檔案帶有 %1$s 個面板，加入時處於關閉狀態；可在「設定」→「面板」中逐一開啟。</item>
+    </plurals>
     <plurals name="projectsSetupRunbooks">
         <item quantity="other">它的檔案帶有 %1$s 份作業手冊，加入時處於關閉狀態；可在「設定」→「作業手冊」中逐一開啟。</item>
     </plurals>
@@ -7152,6 +7158,7 @@
     <string name="settingsRunbooksPanels">開啟時，會在側欄上顯示 %1$s。</string>
     <string name="settingsRunbooksPersonalPolicy">未使用：你的組織關閉了你自己的作業手冊，包括你複製的內建作業手冊。被你的副本取代的內建作業手冊會代替它使用。</string>
     <string name="settingsRunbooksProjectAsking">它的加入卡片正在等你回答。</string>
+    <string name="settingsRunbooksProjectAsksMore">它在 %1$s 的面板要求讀取或執行超出你同意範圍的內容。在你允許之前，仍使用你新增的版本。</string>
     <string name="settingsRunbooksProjectBehind">請先在 %1$s 上更新 Infinitary，再讓它執行這項任務：這項任務使用了來自你專案檔案的作業手冊，只有較新的版本才會對它套用組織的原則。</string>
     <string name="settingsRunbooksProjectFileAdded">已新增 %1$s</string>
     <string name="settingsRunbooksProjectFileChanged">已變更 %1$s</string>

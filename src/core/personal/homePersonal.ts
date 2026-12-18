@@ -262,15 +262,16 @@ export async function startHomePersonal(options: {
   // A project's panel is set to its own project on its first turn-on; a removed repository's leave with their data.
   const place = (shownId: string, projectId: string) =>
     void preferences.setPanelProjects(shownId, [projectId]);
-  options.projectRunbooks?.bindPlace(place);
+  const clearData = async (repoId: string, shownIds: string[]) => {
+    await personal.refresh();
+    await personal.clearSlices((slice) => isProjectPanelSliceOf(slice, repoId));
+    for (const id of shownIds) preferences.clearPanel(id);
+  };
+  options.projectRunbooks?.bindPlace(place, clearData);
   options.projectPanels?.bindHome({
     place,
     panelsOn: () => preferences.get().panels.enabled,
-    clearData: async (repoId, shownIds) => {
-      await personal.refresh();
-      await personal.clearSlices((slice) => isProjectPanelSliceOf(slice, repoId));
-      for (const id of shownIds) preferences.clearPanel(id);
-    },
+    clearData,
   });
   // The app's own panels have their places even when no snapshot was pushed
   // (the captain's panels off at launch).

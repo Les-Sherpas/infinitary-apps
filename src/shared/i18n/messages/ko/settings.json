@@ -2009,6 +2009,7 @@
   "settingsRunbooksPanels": "켜져 있는 동안 레일에 보여 주는 패널: {panels}",
   "settingsRunbooksPersonalPolicy": "사용 안 함: 조직이 내 런북을 껐어요. 기본 제공 런북의 사본도 포함돼요. 사본이 대신하던 기본 제공 런북이 대신 사용돼요.",
   "settingsRunbooksProjectAsking": "추가 카드가 답을 기다리고 있어요.",
+  "settingsRunbooksProjectAsksMore": "{commit}의 패널이 동의한 것보다 더 많이 읽거나 하려고 합니다. 허용할 때까지 추가한 버전이 계속 쓰입니다.",
   "settingsRunbooksProjectBehind": "이 작업을 실행하기 전에 {computer}의 Infinitary를 업데이트하세요. 이 작업은 프로젝트 파일의 런북을 쓰는데, 그 정책을 지키는 건 새 버전뿐이에요.",
   "settingsRunbooksProjectFileAdded": "{path} 추가됨",
   "settingsRunbooksProjectFileChanged": "{path} 변경됨",

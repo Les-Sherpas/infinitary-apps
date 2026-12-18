@@ -2255,6 +2255,7 @@
   "settingsRunbooksPanels": "أثناء تشغيله، يعرض {panels} على أشرطتك.",
   "settingsRunbooksPersonalPolicy": "غير مستخدم: أوقفت مؤسستك أدلة التشغيل الخاصة بك، بما فيها نسخك من أدلة التشغيل المضمّنة. يُستخدم دليل التشغيل المضمّن الذي استبدلته نسختك مكانها.",
   "settingsRunbooksProjectAsking": "بطاقة إضافته بانتظار إجابتك.",
+  "settingsRunbooksProjectAsksMore": "تطلب لوحاته عند {commit} أن تقرأ أو تفعل أكثر مما وافقت عليه. تبقى النسخة التي أضفتها تعمل حتى تسمح بها.",
   "settingsRunbooksProjectBehind": "حدّث Infinitary على {computer} قبل أن يشغّل هذه المهمة: فهي تستخدم دليل تشغيل من ملفات مشروعك، ولا يُخضعه للسياسة إلا إصدار أحدث.",
   "settingsRunbooksProjectFileAdded": "أُضيف {path}",
   "settingsRunbooksProjectFileChanged": "تغيّر {path}",

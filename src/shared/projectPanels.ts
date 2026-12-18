@@ -10,8 +10,9 @@ import { projectFolderWaitingSchema } from "./runbooks";
  *
  * - its switch's id, `<folder>@<repository>`, as a project runbook's is;
  * - the id it is shown under on the rails, its folder's name and a short
- *   mark of its repository, so two repositories' panels of one name never
- *   share it and a move to another project keeps it;
+ *   mark of where its saved data is kept, so two panels of one name, in two
+ *   repositories or two places in one, never share it, and a move to another
+ *   project keeps it;
  * - where its saved data is kept, its repository and the folder's path,
  *   which no other panel's slice can name (an `@` starts no panel id).
  */
@@ -45,11 +46,16 @@ export function projectPanelCardId(id: string): string {
   return `card-plugin-project-panel-${id.replace("@", "-")}`;
 }
 
-/** Eight hex digits from a repository's id (FNV-1a), the same on every computer and in every realm. */
-function repositoryMark(repoId: string): string {
+/**
+ * Eight hex digits (FNV-1a) of a panel's slice, which names its repository
+ * and its path there: the hyphens that join a shown id's names cannot tell
+ * runbook `a`'s panel `b-c` from runbook `a-b`'s panel `c` or a standalone
+ * folder `a-b-c`, and their slices differ. The same on every computer.
+ */
+function placeMark(slice: string): string {
   let hash = 0x811c9dc5;
-  for (let at = 0; at < repoId.length; at++) {
-    hash ^= repoId.charCodeAt(at);
+  for (let at = 0; at < slice.length; at++) {
+    hash ^= slice.charCodeAt(at);
     hash = Math.imul(hash, 0x01000193) >>> 0;
   }
   return hash.toString(16).padStart(8, "0");
@@ -57,12 +63,12 @@ function repositoryMark(repoId: string): string {
 
 /** The id a standalone project panel is shown under on the rails. */
 export function projectPanelShownId(repoId: string, folder: string): string {
-  return `${folder}-${repositoryMark(repoId)}`;
+  return `${folder}-${placeMark(projectPanelSlice(repoId, folder))}`;
 }
 
 /**
  * The id a panel a project's runbook lists is shown under: its runbook's
- * folder, the panel folder's own name and its repository's mark. Undefined
+ * folder, the panel folder's own name and the mark of its slice. Undefined
  * when that cannot name a panel, which leaves the panel off with the reason.
  */
 export function projectRunbookPanelShownId(
@@ -75,7 +81,7 @@ export function projectRunbookPanelShownId(
       .replace(/[/\\]+$/, "")
       .split(/[/\\]/)
       .pop() ?? folder;
-  const id = `${runbook}-${name}-${repositoryMark(repoId)}`;
+  const id = `${runbook}-${name}-${placeMark(projectRunbookPanelSlice(repoId, runbook, folder))}`;
   return PERSONAL_ID_PATTERN.test(id) && id.length <= PERSONAL_ID_MAX_LENGTH ? id : undefined;
 }
 

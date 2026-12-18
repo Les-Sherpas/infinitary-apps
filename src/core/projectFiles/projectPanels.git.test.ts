@@ -304,9 +304,18 @@ describe("panels from a repository's own files", () => {
       kind: "unknown-file",
       path: ".infinitary/panels/deploys/server.ts",
     });
-    expect(w.view(ID)?.error).toContain("server.ts");
+    expect(w.view(ID)?.error).toMatch(/^It ships server code \(server\.ts\)/);
     expect(() => w.panels.set(ID, true)).toThrow(/server\.ts/);
     expect(w.served()).toEqual([]);
+  });
+
+  // Review finding refusal-words: the row shows the installer's own sentence, its first letter capitalized.
+  it("shows any other refusal as the installer's sentence", async () => {
+    const repo = repository("harbour");
+    repo.push(panelFiles("deploys", "v1", ["tasks.board"], { unknownKey: true }));
+    const w = world([repo], new Map([["harbour", "Harbour"]]));
+    await w.read(repo);
+    expect(w.view(ID)?.error).toMatch(/^Its manifest\.json is not one this app reads/);
   });
 
   // Plan, done-when 5: removing the repository unmounts it and clears its saved data and kept files.

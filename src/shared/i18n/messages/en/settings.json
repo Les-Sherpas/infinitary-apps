@@ -2063,6 +2063,7 @@
   "settingsRunbooksPanels": "While it is on, it shows {panels} on your rails.",
   "settingsRunbooksPersonalPolicy": "Not used: your organization turned off your own runbooks, your copies of built-in runbooks included. A built-in runbook your copy replaced is used in its place.",
   "settingsRunbooksProjectAsking": "Its add card is waiting for your answer.",
+  "settingsRunbooksProjectAsksMore": "Its panels at {commit} ask to read or do more than you agreed to. The version you added serves until you allow them.",
   "settingsRunbooksProjectBehind": "Update Infinitary on {computer} before it runs this task: it uses a runbook from your project's files, which only a newer version holds to its policy.",
   "settingsRunbooksProjectFileAdded": "{path} added",
   "settingsRunbooksProjectFileChanged": "{path} changed",

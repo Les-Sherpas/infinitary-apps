@@ -114,6 +114,8 @@ export type ProjectRunbooksOptions = {
   cacheRoot?: string;
   /** Sets a panel shown as `shownId` to project `projectId` alone, on its runbook's first turn-on. */
   place?: (shownId: string, projectId: string) => void;
+  /** Clears the saved data and places of the panels a repository's runbooks list when it leaves. */
+  clearData?: (repoId: string, shownIds: string[]) => Promise<void> | void;
   now: () => number;
 };
 
@@ -163,8 +165,12 @@ export class ProjectRunbooks {
   }
 
   /** Where the panels its runbooks list are set on their first turn-on, bound once the layout exists. */
-  bindPlace(place: NonNullable<ProjectRunbooksOptions["place"]>): void {
+  bindPlace(
+    place: NonNullable<ProjectRunbooksOptions["place"]>,
+    clearData?: ProjectRunbooksOptions["clearData"],
+  ): void {
     this.options.place = place;
+    if (clearData) this.options.clearData = clearData;
   }
 
   bindBuiltins(
@@ -440,7 +446,10 @@ export class ProjectRunbooks {
         continue;
       }
       if (offer.tree === saved.tree) {
-        this.waiting.delete(id);
+        // A runbook added before its panels were asked about has no grant for them, which asks for more.
+        if ("panels" in offer && !panelsWithin(offer.panels, saved.panels))
+          this.waiting.set(id, { commit: head, tree: offer.tree, more: true, files: [] });
+        else this.waiting.delete(id);
         if (saved.commit !== head) {
           saved.commit = head;
           this.save();
@@ -524,6 +533,18 @@ export class ProjectRunbooks {
   repositoryGone(repoId: string, name?: string): void {
     const known = name ?? this.reads.get(repoId)?.name;
     const gone = this.saved.filter((one) => one.repoId === repoId);
+    // Read before the copies go: the panels its kept and last-read runbooks list, whose data and places go too.
+    const shownIds = new Set<string>();
+    const listed = (folder: string, manifest: { panels?: string[] } | undefined) => {
+      for (const panel of manifest?.panels ?? []) {
+        const id = projectRunbookPanelShownId(repoId, folder, panel);
+        if (id) shownIds.add(id);
+      }
+    };
+    for (const saved of gone)
+      listed(saved.folder, this.manifests.get(projectRunbookId(repoId, saved.folder)));
+    for (const [folder, offer] of this.reads.get(repoId)?.offers ?? [])
+      if ("manifest" in offer) listed(folder, offer.manifest);
     for (const saved of gone) this.forget(saved);
     for (const id of [...this.asking.keys()]) {
       if (projectRunbookOf(id)?.repoId === repoId) this.endAsk(id, "obsolete");
@@ -537,6 +558,9 @@ export class ProjectRunbooks {
         `removed ${gone.length === 1 ? "the runbook" : `${gone.length} runbooks`} from ${known ?? "a repository taken off the app"}`,
       );
     this.changed();
+    void Promise.resolve(this.options.clearData?.(repoId, [...shownIds])).catch((error: unknown) =>
+      console.warn(`[project-runbooks] could not clear the panel data of ${repoId}`, error),
+    );
   }
 
   /** The repositories this has read, keeps runbooks of or has an add card up for. */

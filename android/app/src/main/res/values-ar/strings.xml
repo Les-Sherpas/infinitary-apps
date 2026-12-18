@@ -5444,6 +5444,14 @@
         <item quantity="many">تنضم %1$s مهمةً مفتوحةً إلى %2$s مع الاحتفاظ برموزها:</item>
         <item quantity="other">تنضم %1$s مهمة مفتوحة إلى %2$s مع الاحتفاظ برموزها:</item>
     </plurals>
+    <plurals name="projectsMovePanels">
+        <item quantity="zero">تنتقل %1$s لوحة من ملفات المستودعات المنقولة إلى %2$s وهي متوقفة؛ أضف كلًّا منها هناك من جديد لعرضها.</item>
+        <item quantity="one">تنتقل %1$s لوحة من ملفات المستودعات المنقولة إلى %2$s وهي متوقفة؛ أضفها هناك من جديد لعرضها.</item>
+        <item quantity="two">تنتقل %1$s لوحتان من ملفات المستودعات المنقولة إلى %2$s وهما متوقفتان؛ أضف كلًّا منهما هناك من جديد لعرضها.</item>
+        <item quantity="few">تنتقل %1$s لوحات من ملفات المستودعات المنقولة إلى %2$s وهي متوقفة؛ أضف كلًّا منها هناك من جديد لعرضها.</item>
+        <item quantity="many">تنتقل %1$s لوحةً من ملفات المستودعات المنقولة إلى %2$s وهي متوقفة؛ أضف كلًّا منها هناك من جديد لعرضها.</item>
+        <item quantity="other">تنتقل %1$s لوحة من ملفات المستودعات المنقولة إلى %2$s وهي متوقفة؛ أضف كلًّا منها هناك من جديد لعرضها.</item>
+    </plurals>
     <plurals name="projectsMoveRunbooks">
         <item quantity="zero">تنتقل %1$s دليل تشغيل من ملفات المستودعات المنقولة إلى %2$s وهي متوقفة؛ أضف كلًّا منها هناك من جديد لاستخدامه.</item>
         <item quantity="one">ينتقل %1$s دليل تشغيل من ملفات المستودعات المنقولة إلى %2$s وهو متوقف؛ أضفه هناك من جديد لاستخدامه.</item>
@@ -5489,6 +5497,14 @@
     <string name="projectsSetupDeliveryLocalOnly">دمج محلي</string>
     <string name="projectsSetupDeliveryQueuePr">طلبات سحب مجمّعة</string>
     <string name="projectsSetupLeftFolder">مجلده لا يزال في مجلد مشاريعك، لذا تربط إضافتُه ذلك المجلد بدل استنساخ المشروع مرة أخرى.</string>
+    <plurals name="projectsSetupPanels">
+        <item quantity="zero">تجلب ملفاته %1$s لوحة تصل متوقفة؛ شغّل كلًّا منها من الإعدادات، اللوحات.</item>
+        <item quantity="one">تجلب ملفاته %1$s لوحة تصل متوقفة؛ شغّلها من الإعدادات، اللوحات.</item>
+        <item quantity="two">تجلب ملفاته %1$s لوحتين تصلان متوقفتين؛ شغّل كلًّا منهما من الإعدادات، اللوحات.</item>
+        <item quantity="few">تجلب ملفاته %1$s لوحات تصل متوقفة؛ شغّل كلًّا منها من الإعدادات، اللوحات.</item>
+        <item quantity="many">تجلب ملفاته %1$s لوحةً تصل متوقفة؛ شغّل كلًّا منها من الإعدادات، اللوحات.</item>
+        <item quantity="other">تجلب ملفاته %1$s لوحة تصل متوقفة؛ شغّل كلًّا منها من الإعدادات، اللوحات.</item>
+    </plurals>
     <plurals name="projectsSetupRunbooks">
         <item quantity="zero">تجلب ملفاته %1$s دليل تشغيل تصل متوقفة؛ شغّل كلًّا منها من الإعدادات، أدلة التشغيل.</item>
         <item quantity="one">تجلب ملفاته %1$s دليل تشغيل يصل متوقفًا؛ شغّله من الإعدادات، أدلة التشغيل.</item>
@@ -8382,6 +8398,7 @@
     <string name="settingsRunbooksPanels">أثناء تشغيله، يعرض %1$s على أشرطتك.</string>
     <string name="settingsRunbooksPersonalPolicy">غير مستخدم: أوقفت مؤسستك أدلة التشغيل الخاصة بك، بما فيها نسخك من أدلة التشغيل المضمّنة. يُستخدم دليل التشغيل المضمّن الذي استبدلته نسختك مكانها.</string>
     <string name="settingsRunbooksProjectAsking">بطاقة إضافته بانتظار إجابتك.</string>
+    <string name="settingsRunbooksProjectAsksMore">تطلب لوحاته عند %1$s أن تقرأ أو تفعل أكثر مما وافقت عليه. تبقى النسخة التي أضفتها تعمل حتى تسمح بها.</string>
     <string name="settingsRunbooksProjectBehind">حدّث Infinitary على %1$s قبل أن يشغّل هذه المهمة: فهي تستخدم دليل تشغيل من ملفات مشروعك، ولا يُخضعه للسياسة إلا إصدار أحدث.</string>
     <string name="settingsRunbooksProjectFileAdded">أُضيف %1$s</string>
     <string name="settingsRunbooksProjectFileChanged">تغيّر %1$s</string>

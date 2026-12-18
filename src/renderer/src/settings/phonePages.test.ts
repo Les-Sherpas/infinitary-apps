@@ -652,3 +652,37 @@ describe("the phone's Runbooks and Automation rows in the phone's language", () 
     );
   });
 });
+
+// INF-14675's approved plan, part 2 (review finding runbook-row-asks-more): a project runbook whose
+// merged change lists panels asking for more says so, never that it is a change you did not merge,
+// and its button is Allow, which puts the add card up again.
+describe("the phone's Runbooks page for a project runbook whose panels ask for more", () => {
+  it("says its panels ask for more and offers Allow, and a plain waiting change keeps Apply", () => {
+    const book = (more: boolean) =>
+      runbookViewSchema.parse({
+        id: "release@harbour",
+        name: "Release",
+        description: "",
+        enabled: true,
+        project: {
+          id: "harbour-project",
+          name: "Harbour",
+          repository: { id: "harbour", name: "harbour" },
+          folder: "release",
+          commit: "0123456789abcdef",
+          panels: ["board"],
+          waiting: { commit: "fedcba9876543210", ...(more ? { more: true } : {}), files: [] },
+        },
+      });
+    const row = (more: boolean) =>
+      runbooksPage({ books: [book(more)], home: "Studio Mac" })
+        .groups.flatMap((group) => group.books)
+        .find((one) => one.id === "release@harbour");
+    expect(row(true)?.notes).toContain(
+      "Its panels at fedcba9 ask to read or do more than you agreed to. The version you added serves until you allow them.",
+    );
+    expect(row(true)?.apply).toEqual({ commit: "fedcba9876543210", label: "Allow" });
+    expect(row(false)?.notes?.join(" ")).toContain("in a change you did not merge");
+    expect(row(false)?.apply).toEqual({ commit: "fedcba9876543210", label: "Apply" });
+  });
+});

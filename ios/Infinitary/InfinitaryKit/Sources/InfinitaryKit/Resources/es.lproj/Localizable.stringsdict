@@ -2937,6 +2937,24 @@
       <string>%1$ld tareas abiertas se unen a %2$@, con sus claves:</string>
     </dict>
   </dict>
+  <key>projectsMovePanels</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld panel de los archivos de los repositorios que se mueven pasa a %2$@ desactivado; vuelve a agregarlo allí para mostrarlo.</string>
+      <key>many</key>
+      <string>%1$ld de paneles de los archivos de los repositorios que se mueven pasan a %2$@ desactivados; vuelve a agregar cada uno allí para mostrarlo.</string>
+      <key>other</key>
+      <string>%1$ld paneles de los archivos de los repositorios que se mueven pasan a %2$@ desactivados; vuelve a agregar cada uno allí para mostrarlo.</string>
+    </dict>
+  </dict>
   <key>projectsMoveRunbooks</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -2989,6 +3007,24 @@
       <string>¿Añadir %1$ld proyectos?</string>
       <key>other</key>
       <string>¿Añadir %1$ld proyectos?</string>
+    </dict>
+  </dict>
+  <key>projectsSetupPanels</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Sus archivos traen %1$ld panel, que llega desactivado; actívalo en Configuración, Paneles.</string>
+      <key>many</key>
+      <string>Sus archivos traen %1$ld de paneles, que llegan desactivados; activa cada uno en Configuración, Paneles.</string>
+      <key>other</key>
+      <string>Sus archivos traen %1$ld paneles, que llegan desactivados; activa cada uno en Configuración, Paneles.</string>
     </dict>
   </dict>
   <key>projectsSetupRunbooks</key>

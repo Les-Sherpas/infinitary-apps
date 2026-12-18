@@ -5118,6 +5118,12 @@
         <item quantity="many">%1$s otwartych zadań dołącza do projektu %2$s, z zachowaniem kluczy:</item>
         <item quantity="other">%1$s otwartego zadania dołącza do projektu %2$s, z zachowaniem kluczy:</item>
     </plurals>
+    <plurals name="projectsMovePanels">
+        <item quantity="one">%1$s panel z plików przenoszonych repozytoriów trafia do projektu %2$s jako wyłączony; aby go pokazać, dodaj go tam ponownie.</item>
+        <item quantity="few">%1$s panele z plików przenoszonych repozytoriów trafiają do projektu %2$s jako wyłączone; aby je pokazać, dodaj tam każdy ponownie.</item>
+        <item quantity="many">%1$s paneli z plików przenoszonych repozytoriów trafia do projektu %2$s jako wyłączone; aby je pokazać, dodaj tam każdy ponownie.</item>
+        <item quantity="other">%1$s panelu z plików przenoszonych repozytoriów trafia do projektu %2$s jako wyłączone; aby je pokazać, dodaj tam każdy ponownie.</item>
+    </plurals>
     <plurals name="projectsMoveRunbooks">
         <item quantity="one">%1$s procedura z plików przenoszonych repozytoriów trafia do projektu %2$s jako wyłączona; aby jej używać, dodaj ją tam ponownie.</item>
         <item quantity="few">%1$s procedury z plików przenoszonych repozytoriów trafiają do projektu %2$s jako wyłączone; aby ich używać, dodaj tam każdą ponownie.</item>
@@ -5157,6 +5163,12 @@
     <string name="projectsSetupDeliveryLocalOnly">Scalenie lokalne</string>
     <string name="projectsSetupDeliveryQueuePr">Zbiorcze pull requesty</string>
     <string name="projectsSetupLeftFolder">Jego folder nadal jest w twoim folderze projektów, więc dodanie go połączy ten folder, zamiast klonować drugą kopię.</string>
+    <plurals name="projectsSetupPanels">
+        <item quantity="one">Jego pliki zawierają %1$s panel, który przychodzi wyłączony; włącz go w sekcji Ustawienia → Panele.</item>
+        <item quantity="few">Jego pliki zawierają %1$s panele, które przychodzą wyłączone; włącz każdy w sekcji Ustawienia → Panele.</item>
+        <item quantity="many">Jego pliki zawierają %1$s paneli, które przychodzą wyłączone; włącz każdy w sekcji Ustawienia → Panele.</item>
+        <item quantity="other">Jego pliki zawierają %1$s panelu, które przychodzą wyłączone; włącz każdy w sekcji Ustawienia → Panele.</item>
+    </plurals>
     <plurals name="projectsSetupRunbooks">
         <item quantity="one">Jego pliki zawierają %1$s procedurę, która przychodzi wyłączona; włącz ją w sekcji Ustawienia → Procedury.</item>
         <item quantity="few">Jego pliki zawierają %1$s procedury, które przychodzą wyłączone; włącz każdą w sekcji Ustawienia → Procedury.</item>
@@ -7890,6 +7902,7 @@
     <string name="settingsRunbooksPanels">Gdy jest włączona, pokazuje na twoich paskach bocznych: %1$s.</string>
     <string name="settingsRunbooksPersonalPolicy">Nieużywana: twoja organizacja wyłączyła twoje własne procedury, w tym twoje kopie wbudowanych procedur. Zamiast twojej kopii używana jest wbudowana procedura, którą ta kopia zastępowała.</string>
     <string name="settingsRunbooksProjectAsking">Jej karta dodawania czeka na twoją odpowiedź.</string>
+    <string name="settingsRunbooksProjectAsksMore">Jego panele w %1$s proszą o więcej odczytów lub działań, niż zgoda obejmuje. Dodana przez ciebie wersja działa, dopóki na nie nie zezwolisz.</string>
     <string name="settingsRunbooksProjectBehind">Zaktualizuj Infinitary na komputerze %1$s, zanim uruchomi to zadanie: zadanie używa procedury z plików twojego projektu, a jej zasad pilnuje tylko nowsza wersja.</string>
     <string name="settingsRunbooksProjectFileAdded">Dodano: %1$s</string>
     <string name="settingsRunbooksProjectFileChanged">Zmieniono: %1$s</string>

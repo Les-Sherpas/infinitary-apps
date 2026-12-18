@@ -171,6 +171,8 @@ export type MoveImpact = {
   fileRules: number;
   /** The runbooks the moving repositories' own folders bring, which arrive off (docs/project-files.md, "Runbooks"). */
   runbooks?: number;
+  /** The panels the moving repositories' own folders bring, which arrive off (docs/project-files.md, "Panels"). */
+  panels?: number;
 };
 
 /**
@@ -190,9 +192,11 @@ export function moveImpact(
     automationsAbout: (projectId: string) => number;
     fileRulesOf?: (repoId: string) => number;
     runbooksOf?: (repoId: string) => number;
+    panelsOf?: (repoId: string) => number;
   },
 ): MoveImpact {
   const runbooks = move.repos.reduce((sum, repo) => sum + (reach.runbooksOf?.(repo.id) ?? 0), 0);
+  const panels = move.repos.reduce((sum, repo) => sum + (reach.panelsOf?.(repo.id) ?? 0), 0);
   const emptied = new Set(
     move.sources.filter((source) => source.empties).map((source) => source.id),
   );
@@ -211,6 +215,7 @@ export function moveImpact(
         .reduce((sum, repo) => sum + (reach.fileRulesOf?.(repo.id) ?? 0), 0),
     fileRules: move.repos.reduce((sum, repo) => sum + (reach.fileRulesOf?.(repo.id) ?? 0), 0),
     ...(runbooks > 0 ? { runbooks } : {}),
+    ...(panels > 0 ? { panels } : {}),
   };
 }
 
@@ -235,8 +240,9 @@ export function moveFingerprint(move: RepositoryMove, impact: MoveImpact): strin
         tasks: impact.tasks.map(({ key, title, status }) => ({ key, title, status })),
         automations: impact.automations,
         fileRules: impact.fileRules,
-        // Only when there are some, so a card from before the runbooks keeps its digest.
+        // Only when there are some, so a card from before the runbooks or panels keeps its digest.
         ...(impact.runbooks ? { runbooks: impact.runbooks } : {}),
+        ...(impact.panels ? { panels: impact.panels } : {}),
       }),
     )
     .digest("hex");

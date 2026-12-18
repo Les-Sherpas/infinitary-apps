@@ -4955,6 +4955,11 @@
         <item quantity="many">%1$s de tareas abiertas se unen a %2$s, con sus claves:</item>
         <item quantity="other">%1$s tareas abiertas se unen a %2$s, con sus claves:</item>
     </plurals>
+    <plurals name="projectsMovePanels">
+        <item quantity="one">%1$s panel de los archivos de los repositorios que se mueven pasa a %2$s desactivado; vuelve a agregarlo allí para mostrarlo.</item>
+        <item quantity="many">%1$s de paneles de los archivos de los repositorios que se mueven pasan a %2$s desactivados; vuelve a agregar cada uno allí para mostrarlo.</item>
+        <item quantity="other">%1$s paneles de los archivos de los repositorios que se mueven pasan a %2$s desactivados; vuelve a agregar cada uno allí para mostrarlo.</item>
+    </plurals>
     <plurals name="projectsMoveRunbooks">
         <item quantity="one">%1$s manual de los archivos de los repositorios que se mueven pasa a %2$s desactivado; vuelve a agregarlo allí para usarlo.</item>
         <item quantity="many">%1$s de manuales de los archivos de los repositorios que se mueven pasan a %2$s desactivados; vuelve a agregar cada uno allí para usarlo.</item>
@@ -4991,6 +4996,11 @@
     <string name="projectsSetupDeliveryLocalOnly">Fusión local</string>
     <string name="projectsSetupDeliveryQueuePr">Solicitudes de incorporación de cambios por lotes</string>
     <string name="projectsSetupLeftFolder">Su carpeta sigue en tu carpeta de proyectos, así que al agregarlo se vincula esa carpeta en lugar de clonar el proyecto otra vez.</string>
+    <plurals name="projectsSetupPanels">
+        <item quantity="one">Sus archivos traen %1$s panel, que llega desactivado; actívalo en Configuración, Paneles.</item>
+        <item quantity="many">Sus archivos traen %1$s de paneles, que llegan desactivados; activa cada uno en Configuración, Paneles.</item>
+        <item quantity="other">Sus archivos traen %1$s paneles, que llegan desactivados; activa cada uno en Configuración, Paneles.</item>
+    </plurals>
     <plurals name="projectsSetupRunbooks">
         <item quantity="one">Sus archivos traen %1$s manual, que llega desactivado; actívalo en Configuración, Manuales.</item>
         <item quantity="many">Sus archivos traen %1$s de manuales, que llegan desactivados; activa cada uno en Configuración, Manuales.</item>
@@ -7644,6 +7654,7 @@
     <string name="settingsRunbooksPanels">Mientras está activo, muestra %1$s en tus barras.</string>
     <string name="settingsRunbooksPersonalPolicy">Sin usar: tu organización desactivó tus propios manuales, incluidas tus copias de manuales incluidos. Se usa en su lugar el manual incluido que tu copia reemplazó.</string>
     <string name="settingsRunbooksProjectAsking">Su tarjeta para agregarlo espera tu respuesta.</string>
+    <string name="settingsRunbooksProjectAsksMore">Sus paneles en %1$s piden leer o hacer más de lo que aceptaste. La versión que añadiste sigue en uso hasta que los permitas.</string>
     <string name="settingsRunbooksProjectBehind">Actualiza Infinitary en %1$s antes de que ejecute esta tarea: usa un manual de los archivos de tu proyecto, al que solo una versión más reciente aplica la directiva.</string>
     <string name="settingsRunbooksProjectFileAdded">%1$s agregado</string>
     <string name="settingsRunbooksProjectFileChanged">%1$s cambiado</string>

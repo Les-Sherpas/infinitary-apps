@@ -54,6 +54,11 @@
     "one": "{count} offene Aufgabe kommt zu {project}, ihr Kürzel bleibt:",
     "other": "{count} offene Aufgaben kommen zu {project}, ihre Kürzel bleiben:"
   },
+  "projectsMovePanels": {
+    "plural": "count",
+    "one": "{count} Panel aus den Dateien der verschobenen Repositorys kommt ausgeschaltet zu {project}; füge es dort erneut hinzu, um es anzuzeigen.",
+    "other": "{count} Panels aus den Dateien der verschobenen Repositorys kommen ausgeschaltet zu {project}; füge jedes dort erneut hinzu, um es anzuzeigen."
+  },
   "projectsMoveRunbooks": {
     "plural": "count",
     "one": "{count} Leitfaden aus den Dateien der verschobenen Repositorys kommt ausgeschaltet zu {project}; füge ihn dort erneut hinzu, um ihn zu nutzen.",
@@ -90,6 +95,11 @@
   "projectsSetupDeliveryLocalOnly": "Lokal zusammengeführt",
   "projectsSetupDeliveryQueuePr": "Gebündelte Pull Requests",
   "projectsSetupLeftFolder": "Sein Ordner liegt noch in deinem Projektordner, daher verknüpft das Hinzufügen diesen Ordner, statt das Projekt ein zweites Mal zu klonen.",
+  "projectsSetupPanels": {
+    "plural": "count",
+    "one": "Seine Dateien bringen {count} Panel mit, das ausgeschaltet ankommt; unter Einstellungen, Panels schaltest du es ein.",
+    "other": "Seine Dateien bringen {count} Panels mit, die ausgeschaltet ankommen; unter Einstellungen, Panels schaltest du jedes ein."
+  },
   "projectsSetupRunbooks": {
     "plural": "count",
     "one": "Seine Dateien bringen {count} Leitfaden mit, der ausgeschaltet ankommt; unter Einstellungen, Leitfäden schaltest du ihn ein.",

@@ -21,6 +21,7 @@ import { ScheduleStore } from "@core/storage/scheduleStore";
 import { SettingsStore } from "@core/storage/settingsStore";
 import type { PolicyLocks } from "@shared/managedPolicy";
 import type { ProjectFileFault } from "@shared/projectFiles";
+import { projectRunbookPanelShownId } from "@shared/projectPanels";
 import { projectRunbookId, type RunbookFacts } from "@shared/runbooks";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { freshDatabase } from "../../../tests/helpers/database";
@@ -913,6 +914,62 @@ describe("panels a project's runbook lists", { timeout: 60_000 }, () => {
       { grants: { within: { reads: ["tasks.board", "feed.recent"] } } },
     ]);
     expect(served()[0]?.asksMore).toBeUndefined();
+  });
+
+  // INF-14675's plan, part 2 ("Arrives off"): a runbook added before its panels were asked about has
+  // agreed to none of them, which is asking for more: they draw nothing, its row offers Allow, and
+  // Add it there records their grants.
+  it("asks for the panels of a runbook added before they were asked about", async () => {
+    const repo = repository("harbour");
+    repo.push(runbookWithPanel("v1", ["tasks.board"]));
+    const w = world([repo], new Map([["harbour", "Harbour"]]));
+    await w.read(repo);
+    const id = projectRunbookId("harbour", "release");
+    w.runbooks.set(id, true);
+    await w.addIt(id);
+    // The saved switches as a version before panels kept them: no grant for the panel it lists.
+    const state = join(w.root, "state.json");
+    const saved = JSON.parse(readFileSync(state, "utf8")) as { runbooks: { panels?: unknown }[] };
+    for (const one of saved.runbooks) delete one.panels;
+    writeFileSync(state, JSON.stringify(saved));
+    const again = w.restarted();
+    await again.read(
+      { id: "harbour", name: "harbour", path: repo.dir },
+      repo.head(),
+      async () => true,
+    );
+    expect(again.panelEntries()).toMatchObject([{ grants: "unasked", asksMore: true }]);
+    expect(again.allow(id)).toBe(true);
+    expect(w.cards.at(-1)?.body).toContain("<code>tasks.board</code>");
+    await w.addIt(id, again);
+    expect(again.panelEntries()).toMatchObject([
+      { grants: { within: { reads: ["tasks.board"] } } },
+    ]);
+    expect(again.panelEntries()[0]?.asksMore).toBeUndefined();
+  });
+
+  // INF-14675's plan, part 2 ("Removing the repository"): its runbooks' panels leave with their saved data and places.
+  it("clears the saved data and places of the panels its runbooks list when the repository goes", async () => {
+    const repo = repository("harbour");
+    repo.push(runbookWithPanel("v1", ["tasks.board"]));
+    const w = world([repo], new Map([["harbour", "Harbour"]]));
+    const cleared: [string, string[]][] = [];
+    w.projectRunbooks.bindPlace(
+      () => {},
+      (repoId, shownIds) => {
+        cleared.push([repoId, shownIds]);
+      },
+    );
+    await w.read(repo);
+    const id = projectRunbookId("harbour", "release");
+    w.runbooks.set(id, true);
+    await w.addIt(id);
+    w.here.delete("harbour");
+    w.projectRunbooks.repositoryGone("harbour");
+    expect(w.projectRunbooks.panelEntries()).toEqual([]);
+    expect(cleared).toEqual([
+      ["harbour", [projectRunbookPanelShownId("harbour", "release", "board")]],
+    ]);
   });
 
   it("holds the runbook back when a panel it lists holds server.ts", async () => {

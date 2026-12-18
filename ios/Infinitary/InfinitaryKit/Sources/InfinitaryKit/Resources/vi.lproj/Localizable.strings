@@ -6411,6 +6411,7 @@
 "settingsRunbooksPanels" = "Khi đang bật, mục này hiển thị %1$@ trên thanh bên của bạn.";
 "settingsRunbooksPersonalPolicy" = "Không dùng: tổ chức của bạn đã tắt các quy trình của riêng bạn, kể cả bản sao quy trình có sẵn. Quy trình có sẵn mà bản sao đã thay thế sẽ được dùng thay vào đó.";
 "settingsRunbooksProjectAsking" = "Thẻ thêm quy trình này đang chờ câu trả lời của bạn.";
+"settingsRunbooksProjectAsksMore" = "Các bảng của nó tại %1$@ muốn đọc hoặc làm nhiều hơn những gì bạn đã đồng ý. Phiên bản bạn đã thêm vẫn được dùng cho đến khi bạn cho phép.";
 "settingsRunbooksProjectBehind" = "Hãy cập nhật Infinitary trên %1$@ trước khi máy đó chạy tác vụ này: tác vụ dùng một quy trình từ tệp của dự án, và chỉ phiên bản mới hơn mới áp dụng chính sách cho quy trình đó.";
 "settingsRunbooksProjectFileAdded" = "Đã thêm %1$@";
 "settingsRunbooksProjectFileChanged" = "Đã thay đổi %1$@";

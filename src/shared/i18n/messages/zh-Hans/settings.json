@@ -2015,6 +2015,7 @@
   "settingsRunbooksPanels": "开启时，会在侧栏上显示 {panels}。",
   "settingsRunbooksPersonalPolicy": "未使用：你的组织关闭了你自己的操作手册，包括你复制的内置操作手册。被你的副本替换的内置操作手册会代替它使用。",
   "settingsRunbooksProjectAsking": "它的添加卡片正在等你回答。",
+  "settingsRunbooksProjectAsksMore": "它在 {commit} 的面板要求读取或执行超出你同意范围的内容。在你允许之前，仍使用你添加的版本。",
   "settingsRunbooksProjectBehind": "请先在 {computer} 上更新 Infinitary，再让它运行此任务：此任务使用了来自你项目文件的操作手册，只有较新的版本才会对它执行组织的策略。",
   "settingsRunbooksProjectFileAdded": "已添加 {path}",
   "settingsRunbooksProjectFileChanged": "已更改 {path}",

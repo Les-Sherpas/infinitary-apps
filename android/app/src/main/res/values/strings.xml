@@ -4792,6 +4792,10 @@
         <item quantity="one">%1$s open task joins %2$s, keys kept:</item>
         <item quantity="other">%1$s open tasks join %2$s, keys kept:</item>
     </plurals>
+    <plurals name="projectsMovePanels">
+        <item quantity="one">%1$s panel from the moving repositories\' files arrives in %2$s off; add it again there to show it.</item>
+        <item quantity="other">%1$s panels from the moving repositories\' files arrive in %2$s off; add each again there to show it.</item>
+    </plurals>
     <plurals name="projectsMoveRunbooks">
         <item quantity="one">%1$s runbook from the moving repositories\' files arrives in %2$s off; add it again there to use it.</item>
         <item quantity="other">%1$s runbooks from the moving repositories\' files arrive in %2$s off; add each again there to use it.</item>
@@ -4825,6 +4829,10 @@
     <string name="projectsSetupDeliveryLocalOnly">Local merge</string>
     <string name="projectsSetupDeliveryQueuePr">Batched pull requests</string>
     <string name="projectsSetupLeftFolder">Its folder is still in your projects folder, so adding it links that folder instead of cloning a second copy.</string>
+    <plurals name="projectsSetupPanels">
+        <item quantity="one">Its files bring %1$s panel, which arrives off; Settings, Panels turns it on.</item>
+        <item quantity="other">Its files bring %1$s panels, which arrive off; Settings, Panels turns each on.</item>
+    </plurals>
     <plurals name="projectsSetupRunbooks">
         <item quantity="one">Its files bring %1$s runbook, which arrives off; Settings, Runbooks turns it on.</item>
         <item quantity="other">Its files bring %1$s runbooks, which arrive off; Settings, Runbooks turns each on.</item>
@@ -7398,6 +7406,7 @@
     <string name="settingsRunbooksPanels">While it is on, it shows %1$s on your rails.</string>
     <string name="settingsRunbooksPersonalPolicy">Not used: your organization turned off your own runbooks, your copies of built-in runbooks included. A built-in runbook your copy replaced is used in its place.</string>
     <string name="settingsRunbooksProjectAsking">Its add card is waiting for your answer.</string>
+    <string name="settingsRunbooksProjectAsksMore">Its panels at %1$s ask to read or do more than you agreed to. The version you added serves until you allow them.</string>
     <string name="settingsRunbooksProjectBehind">Update Infinitary on %1$s before it runs this task: it uses a runbook from your project\'s files, which only a newer version holds to its policy.</string>
     <string name="settingsRunbooksProjectFileAdded">%1$s added</string>
     <string name="settingsRunbooksProjectFileChanged">%1$s changed</string>

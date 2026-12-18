@@ -4629,6 +4629,9 @@
     <plurals name="projectsMoveOpenTasks">
         <item quantity="other">%1$s tác vụ đang mở gia nhập %2$s, giữ nguyên mã:</item>
     </plurals>
+    <plurals name="projectsMovePanels">
+        <item quantity="other">%1$s bảng từ tệp của các kho lưu trữ được chuyển sẽ đến %2$s ở trạng thái tắt; hãy thêm lại từng bảng ở đó để hiển thị.</item>
+    </plurals>
     <plurals name="projectsMoveRunbooks">
         <item quantity="other">%1$s quy trình từ tệp của các kho lưu trữ được chuyển sẽ đến %2$s ở trạng thái tắt; hãy thêm lại từng quy trình ở đó để dùng.</item>
     </plurals>
@@ -4659,6 +4662,9 @@
     <string name="projectsSetupDeliveryLocalOnly">Gộp cục bộ</string>
     <string name="projectsSetupDeliveryQueuePr">Pull request theo lô</string>
     <string name="projectsSetupLeftFolder">Thư mục của kho vẫn còn trong thư mục dự án của bạn, nên việc thêm sẽ liên kết tới thư mục đó thay vì clone thêm một bản thứ hai.</string>
+    <plurals name="projectsSetupPanels">
+        <item quantity="other">Các tệp của nó có %1$s bảng, ban đầu ở trạng thái tắt; bạn có thể bật từng bảng trong Cài đặt → Bảng.</item>
+    </plurals>
     <plurals name="projectsSetupRunbooks">
         <item quantity="other">Các tệp của nó có %1$s quy trình, ban đầu ở trạng thái tắt; bạn có thể bật từng quy trình trong Cài đặt → Quy trình.</item>
     </plurals>
@@ -7152,6 +7158,7 @@
     <string name="settingsRunbooksPanels">Khi đang bật, mục này hiển thị %1$s trên thanh bên của bạn.</string>
     <string name="settingsRunbooksPersonalPolicy">Không dùng: tổ chức của bạn đã tắt các quy trình của riêng bạn, kể cả bản sao quy trình có sẵn. Quy trình có sẵn mà bản sao đã thay thế sẽ được dùng thay vào đó.</string>
     <string name="settingsRunbooksProjectAsking">Thẻ thêm quy trình này đang chờ câu trả lời của bạn.</string>
+    <string name="settingsRunbooksProjectAsksMore">Các bảng của nó tại %1$s muốn đọc hoặc làm nhiều hơn những gì bạn đã đồng ý. Phiên bản bạn đã thêm vẫn được dùng cho đến khi bạn cho phép.</string>
     <string name="settingsRunbooksProjectBehind">Hãy cập nhật Infinitary trên %1$s trước khi máy đó chạy tác vụ này: tác vụ dùng một quy trình từ tệp của dự án, và chỉ phiên bản mới hơn mới áp dụng chính sách cho quy trình đó.</string>
     <string name="settingsRunbooksProjectFileAdded">Đã thêm %1$s</string>
     <string name="settingsRunbooksProjectFileChanged">Đã thay đổi %1$s</string>

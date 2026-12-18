@@ -2015,6 +2015,7 @@
   "settingsRunbooksPanels": "オンの間、パネル列に {panels} を表示します。",
   "settingsRunbooksPersonalPolicy": "使用されません。組織があなた自身のランブックをオフにしています。組み込みランブックのコピーも含みます。コピーが置き換えていた組み込みランブックが代わりに使われます。",
   "settingsRunbooksProjectAsking": "追加の確認カードが回答を待っています。",
+  "settingsRunbooksProjectAsksMore": "{commit} のパネルが、同意した範囲より多くの読み取りや操作を求めています。許可するまで、追加したバージョンが使われます。",
   "settingsRunbooksProjectBehind": "このタスクを実行する前に、{computer} の Infinitary を更新してください。このタスクはプロジェクトのファイルにあるランブックを使い、そのポリシーを守れるのは新しいバージョンだけです。",
   "settingsRunbooksProjectFileAdded": "{path}（追加）",
   "settingsRunbooksProjectFileChanged": "{path}（変更）",

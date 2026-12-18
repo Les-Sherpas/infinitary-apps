@@ -4629,6 +4629,9 @@
     <plurals name="projectsMoveOpenTasks">
         <item quantity="other">未完了のタスク%1$s件が %2$s に加わります。キーはそのままです：</item>
     </plurals>
+    <plurals name="projectsMovePanels">
+        <item quantity="other">移動するリポジトリのファイルにあるパネル%1$s件は、オフの状態で %2$s に入ります。表示するには、そちらでそれぞれもう一度追加してください。</item>
+    </plurals>
     <plurals name="projectsMoveRunbooks">
         <item quantity="other">移動するリポジトリのファイルにあるランブック%1$s件は、オフの状態で %2$s に入ります。使うには、そちらでそれぞれもう一度追加してください。</item>
     </plurals>
@@ -4659,6 +4662,9 @@
     <string name="projectsSetupDeliveryLocalOnly">ローカルマージ</string>
     <string name="projectsSetupDeliveryQueuePr">一括プルリクエスト</string>
     <string name="projectsSetupLeftFolder">フォルダがまだプロジェクトのフォルダに残っているので、追加するともう一度クローンせずにそのフォルダをリンクします。</string>
+    <plurals name="projectsSetupPanels">
+        <item quantity="other">このファイルからパネルが%1$s件加わり、オフの状態で届きます。設定のパネルでそれぞれオンにできます。</item>
+    </plurals>
     <plurals name="projectsSetupRunbooks">
         <item quantity="other">このファイルからランブックが%1$s件加わり、オフの状態で届きます。設定のランブックでそれぞれオンにできます。</item>
     </plurals>
@@ -7152,6 +7158,7 @@
     <string name="settingsRunbooksPanels">オンの間、パネル列に %1$s を表示します。</string>
     <string name="settingsRunbooksPersonalPolicy">使用されません。組織があなた自身のランブックをオフにしています。組み込みランブックのコピーも含みます。コピーが置き換えていた組み込みランブックが代わりに使われます。</string>
     <string name="settingsRunbooksProjectAsking">追加の確認カードが回答を待っています。</string>
+    <string name="settingsRunbooksProjectAsksMore">%1$s のパネルが、同意した範囲より多くの読み取りや操作を求めています。許可するまで、追加したバージョンが使われます。</string>
     <string name="settingsRunbooksProjectBehind">このタスクを実行する前に、%1$s の Infinitary を更新してください。このタスクはプロジェクトのファイルにあるランブックを使い、そのポリシーを守れるのは新しいバージョンだけです。</string>
     <string name="settingsRunbooksProjectFileAdded">%1$s（追加）</string>
     <string name="settingsRunbooksProjectFileChanged">%1$s（変更）</string>

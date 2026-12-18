@@ -24,7 +24,8 @@ export function ProjectPanelGroup() {
   useEffect(() => {
     void saved.refresh();
   }, [saved.refresh]);
-  // A read, an add or a move redraws the panels, so the list is read again with each redraw.
+  // An add, an Apply or a move changes what draws, so the list is read again with each redraw;
+  // a read that only offers a panel or records a waiting change pushes nothing and shows when the tab opens again.
   useEffect(
     () => window.infinitary.plugins.personal.onSnapshot(() => void saved.refresh()),
     [saved.refresh],
