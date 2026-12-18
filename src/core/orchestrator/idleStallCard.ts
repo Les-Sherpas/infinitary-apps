@@ -1,7 +1,7 @@
 import { type Card, cardWord } from "@shared/cards";
 import { reportSummary } from "@shared/feed";
 import * as m from "@shared/i18n/messages.generated";
-import { crewProblem, typedFailureOf } from "@shared/plainProblem";
+import { failureProblem } from "@shared/plainProblem";
 import { formatDurationShort } from "@shared/quotaSignals";
 import { withoutDigest, workWaitSchema } from "@shared/recovery";
 import { currentChange } from "../storage/changeProjection";
@@ -91,7 +91,7 @@ export function raiseStallCard(
     ? "<p>It has not reported anything yet.</p>"
     : last.kind === "report"
       ? `<p>What it last said: ${escapeCardText(reportSummary(last.text) || last.text)}</p>`
-      : `<p>Its last try ended in a problem: ${escapeCardText(crewProblem(typeof last.data?.error === "string" ? last.data.error : last.text, typedFailureOf(last.data)))}.</p>`;
+      : `<p>Its last try ended in a problem: ${escapeCardText(failureProblem(last.data, last.text, true))}.</p>`;
   // A held lane's nudge never reached its crewmate, so the card does not count it.
   const told =
     nudged && !crashHeld

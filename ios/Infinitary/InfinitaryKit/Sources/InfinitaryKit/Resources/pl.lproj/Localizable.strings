@@ -1999,6 +1999,9 @@
 "feedPersonalized" = "Pierwszy oficer · spersonalizowano: %1$@";
 "feedProblem" = "Problem: %1$@";
 "feedProblemFirstMateTold" = "coś poszło nie tak – twój pierwszy oficer już wie";
+"feedProblemNamedFirstMateTold" = "%1$@ – twój pierwszy oficer już wie";
+"feedProblemRetriedOnItsOwn" = "%1$@ – aplikacja sama spróbuje ponownie";
+"feedProblemRetryStopped" = "%1$@ – aplikacja przestała ponawiać, a twój pierwszy oficer decyduje, co dalej";
 "feedProblemUnnamed" = "coś poszło nie tak";
 "feedProgramParts" = "Ukończone części: %1$@/%3$@ · %2$@";
 "feedProgramPartsStopped" = "Ukończone części: %1$@/%4$@ · zatrzymane: %2$@ · %3$@";

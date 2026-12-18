@@ -2245,6 +2245,9 @@
     <string name="feedPersonalized">一等航海士 · パーソナライズ：%1$s</string>
     <string name="feedProblem">問題：%1$s</string>
     <string name="feedProblemFirstMateTold">問題が発生しました - 一等航海士に伝えました</string>
+    <string name="feedProblemNamedFirstMateTold">%1$s - 一等航海士に伝えました</string>
+    <string name="feedProblemRetriedOnItsOwn">%1$s - アプリが自動的にもう一度試します</string>
+    <string name="feedProblemRetryStopped">%1$s - アプリは再試行をやめました。一等航海士が対応を決めています</string>
     <string name="feedProblemUnnamed">問題が発生しました</string>
     <string name="feedProgramParts">%1$s/%3$s パート完了 · %2$s</string>
     <string name="feedProgramPartsStopped">%1$s/%4$s パート完了 · %2$s件停止 · %3$s</string>

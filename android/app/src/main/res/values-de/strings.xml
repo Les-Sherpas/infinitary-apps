@@ -2326,6 +2326,9 @@
     <string name="feedPersonalized">Erster Offizier · personalisiert: %1$s</string>
     <string name="feedProblem">Problem: %1$s</string>
     <string name="feedProblemFirstMateTold">etwas ist schiefgelaufen – dein erster Offizier ist informiert</string>
+    <string name="feedProblemNamedFirstMateTold">%1$s – dein erster Offizier ist informiert</string>
+    <string name="feedProblemRetriedOnItsOwn">%1$s – die App versucht es automatisch erneut</string>
+    <string name="feedProblemRetryStopped">%1$s – die App versucht es nicht mehr, und dein erster Offizier entscheidet, wie es weitergeht</string>
     <string name="feedProblemUnnamed">etwas ist schiefgelaufen</string>
     <string name="feedProgramParts">%1$s/%3$s Teile erledigt · %2$s</string>
     <string name="feedProgramPartsStopped">%1$s/%4$s Teile erledigt · %2$s gestoppt · %3$s</string>

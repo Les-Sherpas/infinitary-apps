@@ -2085,6 +2085,9 @@ public enum PhoneMessages {
     public static func `feedPersonalized`(`text`: String) -> String { PhoneWords.format("feedPersonalized", [`text`]) }
     public static func `feedProblem`(`problem`: String) -> String { PhoneWords.format("feedProblem", [`problem`]) }
     public static func `feedProblemFirstMateTold`() -> String { PhoneWords.format("feedProblemFirstMateTold", []) }
+    public static func `feedProblemNamedFirstMateTold`(`problem`: String) -> String { PhoneWords.format("feedProblemNamedFirstMateTold", [`problem`]) }
+    public static func `feedProblemRetriedOnItsOwn`(`problem`: String) -> String { PhoneWords.format("feedProblemRetriedOnItsOwn", [`problem`]) }
+    public static func `feedProblemRetryStopped`(`problem`: String) -> String { PhoneWords.format("feedProblemRetryStopped", [`problem`]) }
     public static func `feedProblemUnnamed`() -> String { PhoneWords.format("feedProblemUnnamed", []) }
     public static func `feedProgramParts`(`done`: String, `title`: String, `total`: String) -> String { PhoneWords.format("feedProgramParts", [`done`, `title`, `total`]) }
     public static func `feedProgramPartsStopped`(`done`: String, `stopped`: String, `title`: String, `total`: String) -> String { PhoneWords.format("feedProgramPartsStopped", [`done`, `stopped`, `title`, `total`]) }
@@ -10096,6 +10099,9 @@ extension PhoneWords {
         "feedPersonalized": ["text"],
         "feedProblem": ["problem"],
         "feedProblemFirstMateTold": [],
+        "feedProblemNamedFirstMateTold": ["problem"],
+        "feedProblemRetriedOnItsOwn": ["problem"],
+        "feedProblemRetryStopped": ["problem"],
         "feedProblemUnnamed": [],
         "feedProgramParts": ["done", "title", "total"],
         "feedProgramPartsStopped": ["done", "stopped", "title", "total"],
