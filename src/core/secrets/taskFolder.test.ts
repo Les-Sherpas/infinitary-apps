@@ -3,6 +3,9 @@ import { basename, dirname, join } from "node:path";
 import { expect, it } from "vitest";
 import { disposableCustody } from "../../../tests/helpers/disposableCustody";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { hostEnv } from "../hostEnv";
+import { hostPlatform } from "../platform";
+import { findWindowsGit } from "../windowsGit";
 import { ProtectedSecrets } from "./protected";
 import { SecretRequests, validInjection } from "./requests";
 
@@ -23,7 +26,13 @@ it("recognizes a fully qualified drive folder even when the request owner runs e
 
 it("checks the exact program from a native task folder and waits before use", async () => {
   const cwd = realpathSync(scratchDir("secret-task-"));
-  const program = realpathSync(process.execPath);
+  const shell = hostPlatform() === "win32" ? (await findWindowsGit(hostEnv()))?.bash : "/bin/sh";
+  if (!shell) throw new Error("The Windows task shell needs Git Bash.");
+  // Both checks and the request hash the program they would run, so the
+  // program is the shell (a few hundred kilobytes), not Node's own binary
+  // (about 120 MB), whose three reads carried the test past its 5 s limit on
+  // a hosted Linux runner short of memory.
+  const program = realpathSync(shell);
   const backend = await ProtectedSecrets.open({
     dir: scratchDir("secret-owner-"),
     custody: disposableCustody(),
