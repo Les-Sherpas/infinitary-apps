@@ -84,8 +84,8 @@ describe("a moved task's crewmate goes on at once (INF-14952, real git)", {
   });
 
   it("starts no turn on a lane held after the app stopped under its turn", async () => {
-    // Review of part A at 9e1ec2b84c: a computer move does not answer that
-    // hold (docs/inbox.md, "A turn the app stops under twice").
+    // A computer move does not answer that hold (docs/inbox.md, "A turn the
+    // app stops under twice").
     const installed = deferred<DependencyInstall>();
     const h = await startedHere({ install: () => installed.promise });
     expect((await h.supervisor.moves.requestComputerMove(h.taskId, MINI, "captain")).ok).toBe(true);
