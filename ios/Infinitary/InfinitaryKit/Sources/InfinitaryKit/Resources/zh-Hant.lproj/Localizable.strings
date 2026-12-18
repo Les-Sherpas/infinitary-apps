@@ -1538,6 +1538,8 @@
 "crewmateMoveReviewReadsValidation" = "獨立審查讀取實際驗證";
 "crewmateMoveSourceConfirms" = "%1$@ 確認這次移動";
 "crewmateMoveSourceSilent" = "%1$@ 已連線但沒有回應，因此這次移動無法在那裡繼續";
+"crewmateMoveSpentThere" = "%1$@ 上 %2$@ 的額度已用完；額度將在 %3$@ 重設。";
+"crewmateMoveSpentThereUnread" = "%1$@ 上 %2$@ 的額度已用完，也沒有讀數說明額度何時重設。";
 "crewmateNoOutput" = "沒有輸出";
 "crewmateNoResult" = "沒有結果";
 "crewmateOpen" = "展開";

@@ -2125,6 +2125,8 @@
     <string name="crewmateMoveReviewReadsValidation">تقرأ المراجعة المستقلة التحقق المباشر</string>
     <string name="crewmateMoveSourceConfirms">يؤكد %1$s النقل</string>
     <string name="crewmateMoveSourceSilent">%1$s متصل لكنه لا يجيب، لذلك لا يمكن أن يكمل النقل هناك</string>
+    <string name="crewmateMoveSpentThere">نفدت الحصة المخصّصة لـ %2$s على %1$s؛ يُعاد تعيينها في %3$s.</string>
+    <string name="crewmateMoveSpentThereUnread">نفدت الحصة المخصّصة لـ %2$s على %1$s، ولا توجد قراءة تحدد موعد إعادة تعيينها.</string>
     <string name="crewmateNoOutput">بلا ناتج</string>
     <string name="crewmateNoResult">بلا نتيجة</string>
     <string name="crewmateOpen">فتح</string>

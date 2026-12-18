@@ -56,6 +56,8 @@
   "crewmateMoveReviewReadsValidation": "jego niezależna recenzja czyta jego walidację na żywo",
   "crewmateMoveSourceConfirms": "komputer {computer} potwierdza przeniesienie",
   "crewmateMoveSourceSilent": "Komputer {computer} jest połączony, ale nie odpowiada, więc przeniesienie nie może tam postępować",
+  "crewmateMoveSpentThere": "Limit dla modelu {model} na komputerze {computer} jest wyczerpany; odnowi się o {time}.",
+  "crewmateMoveSpentThereUnread": "Limit dla modelu {model} na komputerze {computer} jest wyczerpany, a żaden odczyt nie mówi, kiedy się odnowi.",
   "crewmateNoOutput": "brak danych wyjściowych",
   "crewmateNoResult": "brak wyniku",
   "crewmateOpen": "rozwiń",

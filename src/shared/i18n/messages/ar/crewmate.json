@@ -62,6 +62,8 @@
   "crewmateMoveReviewReadsValidation": "تقرأ المراجعة المستقلة التحقق المباشر",
   "crewmateMoveSourceConfirms": "يؤكد {computer} النقل",
   "crewmateMoveSourceSilent": "{computer} متصل لكنه لا يجيب، لذلك لا يمكن أن يكمل النقل هناك",
+  "crewmateMoveSpentThere": "نفدت الحصة المخصّصة لـ {model} على {computer}؛ يُعاد تعيينها في {time}.",
+  "crewmateMoveSpentThereUnread": "نفدت الحصة المخصّصة لـ {model} على {computer}، ولا توجد قراءة تحدد موعد إعادة تعيينها.",
   "crewmateNoOutput": "بلا ناتج",
   "crewmateNoResult": "بلا نتيجة",
   "crewmateOpen": "فتح",

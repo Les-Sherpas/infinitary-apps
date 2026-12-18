@@ -1538,6 +1538,8 @@
 "crewmateMoveReviewReadsValidation" = "независимое ревью прочтёт проверку вживую";
 "crewmateMoveSourceConfirms" = "компьютер %1$@ подтвердит перенос";
 "crewmateMoveSourceSilent" = "Компьютер %1$@ подключён, но не отвечает, поэтому перенос там не может продолжиться";
+"crewmateMoveSpentThere" = "Лимит для %2$@ на компьютере %1$@ исчерпан; он сбросится в %3$@.";
+"crewmateMoveSpentThereUnread" = "Лимит для %2$@ на компьютере %1$@ исчерпан, и нет данных о том, когда он сбросится.";
 "crewmateNoOutput" = "нет вывода";
 "crewmateNoResult" = "нет результата";
 "crewmateOpen" = "развернуть";

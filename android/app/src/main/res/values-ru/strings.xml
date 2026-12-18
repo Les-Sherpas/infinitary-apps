@@ -1979,6 +1979,8 @@
     <string name="crewmateMoveReviewReadsValidation">независимое ревью прочтёт проверку вживую</string>
     <string name="crewmateMoveSourceConfirms">компьютер %1$s подтвердит перенос</string>
     <string name="crewmateMoveSourceSilent">Компьютер %1$s подключён, но не отвечает, поэтому перенос там не может продолжиться</string>
+    <string name="crewmateMoveSpentThere">Лимит для %2$s на компьютере %1$s исчерпан; он сбросится в %3$s.</string>
+    <string name="crewmateMoveSpentThereUnread">Лимит для %2$s на компьютере %1$s исчерпан, и нет данных о том, когда он сбросится.</string>
     <string name="crewmateNoOutput">нет вывода</string>
     <string name="crewmateNoResult">нет результата</string>
     <string name="crewmateOpen">развернуть</string>
