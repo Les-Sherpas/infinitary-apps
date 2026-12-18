@@ -21,7 +21,7 @@ source:
   "#the-whole-conversation":
     "4b139bdd46dd4da0"
   "#choosing-its-model":
-    "72df05391e84e110"
+    "1c170c380fa1cb10"
   "#keep-its-computer-on":
     "08c683de7b7b2fe4"
 title: O imediato
@@ -161,6 +161,8 @@ Seu imediato responde por meio de uma das suas assinaturas.
 Para escolher o modelo, abra Ajustes → Inteligência e use **Modelo do imediato**.
 **Automático (pelas assinaturas)** deixa o Infinitary escolher entre o que as suas assinaturas oferecem.
 Uma mudança vale a partir da próxima vez que o seu imediato estiver ocioso.
+Passar entre dois modelos da sua assinatura do Claude, ou entre duas das suas outras assinaturas, como Codex e GitHub Copilot, mantém a conversa.
+Passar entre a sua assinatura do Claude e outra começa uma nova conversa lá: o seu imediato recebe um breve resumo dos últimos turnos, e a Atividade diz que ele começa uma nova conversa.
 
 Se você tem duas contas no mesmo provedor, a linha mostra **Modelo e conta do imediato**, e você também pode escolher a conta.
 O trabalho da sua tripulação pode preferir outra conta: use **Preferir para o trabalho da tripulação** no menu dessa conta.

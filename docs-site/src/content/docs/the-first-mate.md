@@ -136,6 +136,8 @@ Your first mate answers through one of your subscriptions.
 To choose which model, open Settings → Intelligence and use **First mate model**.
 **Auto (from subscriptions)** lets Infinitary pick from what your subscriptions offer.
 A change applies the next time your first mate is idle.
+Moving between two models of your Claude subscription, or between two of your other subscriptions such as Codex and GitHub Copilot, keeps its conversation.
+Moving between your Claude subscription and another one starts a new conversation there: your first mate gets a short summary of its last few turns, and the Activity panel says it starts a new conversation.
 
 If you have two accounts with the same provider, the row reads **First mate model and account**, and you can pick the account too.
 Your crew's work can prefer another account: use **Prefer for crew work** in that account's menu.

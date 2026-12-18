@@ -2048,7 +2048,10 @@
 "feedFileSettingsCleared" = "Project %2$@ · its .infinitary/settings.json at %1$@ sets nothing now, so the project's own saved settings apply again.";
 "feedFileSettingsWaiting" = "Project %2$@ · its .infinitary/settings.json changed at %1$@ in a change you did not merge. Apply it in Settings → Projects.";
 "feedFinished" = "Finished";
+"feedFirstMateMovedKeptConversation" = "Your first mate moved to %2$@ (%1$@); it keeps its conversation.";
+"feedFirstMateMovedNewConversation" = "Your first mate moved to %2$@ (%1$@); it starts a new conversation there.";
 "feedFirstMateProblem" = "First mate · problem: %1$@";
+"feedFirstMateRenewedInstructions" = "Your first mate's instructions changed, so it carries on in a new conversation on %2$@ (%1$@).";
 "feedFirstMateSaid" = "First mate: %1$@";
 "feedFirstMateSet" = "First mate · %1$@";
 "feedFirstmateStepFiled" = "Filed for your first mate when %1$@ merged, as its merge card listed";

@@ -2466,7 +2466,10 @@
     <string name="feedFileSettingsCleared">Proyecto %2$s · su .infinitary/settings.json en %1$s ya no establece nada, así que vuelven a aplicarse los ajustes guardados del proyecto.</string>
     <string name="feedFileSettingsWaiting">Proyecto %2$s · su .infinitary/settings.json cambió en %1$s en un cambio que no fusionaste. Aplícalo en Configuración → Proyectos.</string>
     <string name="feedFinished">Terminada</string>
+    <string name="feedFirstMateMovedKeptConversation">Tu primer oficial pasó a %2$s (%1$s); conserva su conversación.</string>
+    <string name="feedFirstMateMovedNewConversation">Tu primer oficial pasó a %2$s (%1$s); comienza una nueva conversación allí.</string>
     <string name="feedFirstMateProblem">Primer oficial · problema: %1$s</string>
+    <string name="feedFirstMateRenewedInstructions">Las instrucciones de tu primer oficial cambiaron, así que sigue en una nueva conversación en %2$s (%1$s).</string>
     <string name="feedFirstMateSaid">Primer oficial: %1$s</string>
     <string name="feedFirstMateSet">Primer oficial · %1$s</string>
     <string name="feedFirstmateStepFiled">Registrada para tu primer oficial cuando se fusionó %1$s, como indicaba su tarjeta de fusión</string>

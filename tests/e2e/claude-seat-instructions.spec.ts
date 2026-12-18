@@ -101,7 +101,7 @@ test("changed instructions start a new conversation on Claude that serves them",
           provider: catalogEntry(CLAUDE_SEAT_MODEL.provider)?.name ?? CLAUDE_SEAT_MODEL.provider,
           model: CLAUDE_SEAT_MODEL.id,
         },
-        "instructions",
+        { reason: "instructions", carried: false },
       ),
     ),
   ).toBeVisible({ timeout: 45_000 });

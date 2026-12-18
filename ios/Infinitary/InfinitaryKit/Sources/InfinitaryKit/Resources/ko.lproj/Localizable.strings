@@ -2048,7 +2048,10 @@
 "feedFileSettingsCleared" = "프로젝트 %2$@ · %1$@ 시점의 .infinitary/settings.json이 아무것도 설정하지 않으므로 프로젝트에 저장된 설정이 다시 적용됩니다.";
 "feedFileSettingsWaiting" = "프로젝트 %2$@ · .infinitary/settings.json이 병합하지 않은 변경의 %1$@에서 바뀌었습니다. 설정 → 프로젝트에서 적용하세요.";
 "feedFinished" = "끝남";
+"feedFirstMateMovedKeptConversation" = "일등항해사가 %2$@ (%1$@)(으)로 옮겼어요. 대화는 그대로 이어져요.";
+"feedFirstMateMovedNewConversation" = "일등항해사가 %2$@ (%1$@)(으)로 옮겼어요. 그곳에서 새 대화를 시작해요.";
 "feedFirstMateProblem" = "일등항해사 · 문제: %1$@";
+"feedFirstMateRenewedInstructions" = "일등항해사의 지침이 바뀌어 %2$@ (%1$@)에서 새 대화로 이어가요.";
 "feedFirstMateSaid" = "일등항해사: %1$@";
 "feedFirstMateSet" = "일등항해사 · %1$@";
 "feedFirstmateStepFiled" = "%1$@ 병합 때 병합 카드에 적힌 대로 일등항해사의 일로 등록함";

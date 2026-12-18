@@ -2300,7 +2300,10 @@
     <string name="feedFileSettingsCleared">Dự án %2$s · tệp .infinitary/settings.json tại %1$s hiện không đặt mục nào, nên cài đặt đã lưu của dự án được áp dụng lại.</string>
     <string name="feedFileSettingsWaiting">Dự án %2$s · tệp .infinitary/settings.json đã thay đổi tại %1$s trong một thay đổi bạn chưa gộp. Hãy áp dụng trong Cài đặt → Dự án.</string>
     <string name="feedFinished">Đã hoàn tất</string>
+    <string name="feedFirstMateMovedKeptConversation">Thuyền phó của bạn đã chuyển sang %2$s (%1$s); cuộc trò chuyện vẫn được giữ nguyên.</string>
+    <string name="feedFirstMateMovedNewConversation">Thuyền phó của bạn đã chuyển sang %2$s (%1$s); nó sẽ bắt đầu một cuộc trò chuyện mới tại đó.</string>
     <string name="feedFirstMateProblem">Thuyền phó · sự cố: %1$s</string>
+    <string name="feedFirstMateRenewedInstructions">Hướng dẫn của thuyền phó đã thay đổi, nên nó tiếp tục trong một cuộc trò chuyện mới trên %2$s (%1$s).</string>
     <string name="feedFirstMateSaid">Thuyền phó: %1$s</string>
     <string name="feedFirstMateSet">Thuyền phó · %1$s</string>
     <string name="feedFirstmateStepFiled">Đã chuyển cho thuyền phó của bạn khi %1$s được gộp, đúng như thẻ gộp đã liệt kê</string>
