@@ -32,7 +32,7 @@ import type { TaskView } from "../../src/shared/tasks";
 import { scratchDir } from "../helpers/scratchDirs";
 import type { ScriptedCall } from "../helpers/scriptedCalls";
 import { seedAccountAuth, seedAccountRegistry, seedAccountStore } from "./accountFixtures";
-import { computerTaskChannel } from "./computerTaskChannel";
+import { computerMemory, computerTaskChannel } from "./computerTaskChannel";
 import { waitForFirstmateIdle } from "./crew";
 import { openDevices } from "./deviceFixtures";
 import { FIRST_CONTACT_TIMEOUT_MS } from "./helperContact";
@@ -126,7 +126,7 @@ function grokModels(port: number): string {
   return JSON.stringify(config);
 }
 
-async function homeAndComputer(options: { taskChannel?: boolean } = {}) {
+async function homeAndComputer(options: { heavyRuns?: boolean } = {}) {
   process.env.PI_OFFLINE = "1";
   const userDataDir = scratchDir("infinitary-e2e-task-move-home-");
   seedGrokKey(userDataDir);
@@ -158,13 +158,14 @@ async function homeAndComputer(options: { taskChannel?: boolean } = {}) {
 /**
  * The Mac mini joins the home as builder from a fresh data folder of its
  * own, signed in to the same Grok key, its model answering at the
- * stand-in, and its work runs until it is in reach. With `taskChannel`,
- * its crewmates' shells there have the task commands, the load command among them.
+ * stand-in, and its work runs until it is in reach. With `heavyRuns`,
+ * its crewmates' shells there have the task commands, the load command among
+ * them, and its line reads its memory, so it admits a heavy run.
  */
 async function joinComputer(
   app: LaunchedApp,
   prefix: string,
-  options: { taskChannel?: boolean } = {},
+  options: { heavyRuns?: boolean } = {},
 ) {
   const { page } = app;
   const invite = await page.evaluate(() => window.infinitary.devices.invite({ kind: "work" }));
@@ -187,7 +188,9 @@ async function joinComputer(
     say: () => {},
     retryMs: [50],
     log: () => {},
-    ...(options.taskChannel ? { browser: await computerTaskChannel() } : {}),
+    ...(options.heavyRuns
+      ? { browser: await computerTaskChannel(), resourceMemory: computerMemory }
+      : {}),
   });
   if (!started.ok) throw new Error(started.reason);
   runs.push(started.run);
@@ -1090,8 +1093,8 @@ async function heavyRunTask(app: LaunchedApp, words: string) {
 
 test("a heavy run waiting in line when its task moves keeps its place, and its crewmate runs it again there from its first join", async () => {
   test.setTimeout(300_000);
-  // The Mac mini's crewmate runs the command again there, through the load command on its shell.
-  const { app, page, deviceId, dataDir } = await homeAndComputer({ taskChannel: true });
+  // The Mac mini's crewmate runs the command again there, and the Mac mini's line admits it.
+  const { app, page, deviceId, dataDir } = await homeAndComputer({ heavyRuns: true });
   const restore = await failHomeReading(app);
   const { key, id } = await heavyRunTask(app, `Build website: ${MOVED_RUN_MARKER}.`);
   const there = join(dataDir, "worktrees", id);
