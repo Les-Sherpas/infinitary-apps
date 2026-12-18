@@ -3167,7 +3167,9 @@ export async function startPhoneHome(
           result ??= await projectFilterCommand(core, writes, until, command ?? "");
           result ??= await tasksRestCommand(core, command ?? "");
           // INF-5531 piece 2's live card, and INF-14427's card to share, a vote and a note from its link, and its links.
-          result ??= (await cardReads.command(`${request.method} ${command}`)) ?? (await sharing.command(`${request.method} ${command}`));
+          result ??=
+            (await cardReads.command(`${request.method} ${command}`)) ??
+            (await sharing.command(`${request.method} ${command}`));
           result ??= await runCard.command(`${request.method} ${command}`);
           result ??= await launch.command(`${request.method} ${command}`, () =>
             controlBody(request),

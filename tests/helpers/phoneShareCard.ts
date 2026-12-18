@@ -50,7 +50,9 @@ export function phoneShareControls(core: Core, address: () => string) {
     },
     /** A person on the shared card's page votes Every week and leaves a note on its words. */
     async vote() {
-      const link = (await core.dispatch("inf:card-links:get", [])).links.find((shared) => shared.cardId === cardId);
+      const link = (await core.dispatch("inf:card-links:get", [])).links.find(
+        (shared) => shared.cardId === cardId,
+      );
       if (!link) throw new Error("The phone shared no link of the card");
       const person = await shareViewer(address(), link.url, VIEWER);
       try {
@@ -59,12 +61,16 @@ export function phoneShareControls(core: Core, address: () => string) {
       } finally {
         person.close();
       }
-      const counts = (await core.dispatch("inf:card-link-input:counts", [])).cards.find((card) => card.cardId === cardId);
+      const counts = (await core.dispatch("inf:card-link-input:counts", [])).cards.find(
+        (card) => card.cardId === cardId,
+      );
       return { votes: counts?.votes ?? 0, notes: counts?.notes ?? 0 };
     },
     /** The card's links that are still open, which End link on the phone leaves empty. */
     async links() {
-      const links = (await core.dispatch("inf:card-links:get", [])).links.filter((shared) => shared.cardId === cardId);
+      const links = (await core.dispatch("inf:card-links:get", [])).links.filter(
+        (shared) => shared.cardId === cardId,
+      );
       return { open: links.length, urls: links.map((shared) => shared.url) };
     },
     /** The test home's request for each step; another request answers nothing. */
