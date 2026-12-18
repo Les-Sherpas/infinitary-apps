@@ -784,6 +784,23 @@ test("a move that fails after its work reached the computer removes what it made
   await expect.poll(() => existsSync(there), { timeout: 30_000 }).toBe(false);
   expect(readdirSync(elsewhere)).toEqual([]);
   expect(readFileSync(join(here, "notes.md"), "utf8")).toBe("the banner's height\n");
+  // INF-13309's finding 4, the captain's pick: "A move that does not finish wakes your first mate,
+  // which answers on the card or message that asked for it." This move was asked on the
+  // captain's message, so the first mate is told to answer where they asked.
+  await expect
+    .poll(
+      () =>
+        app.mockProvider
+          ?.requestBodies()
+          .filter(
+            (body) =>
+              body.includes(`[fm-op] task ${key} `) &&
+              body.includes(`did not move from ${HERE.this} to ${MINI}`) &&
+              body.includes("tell the captain where they asked for it"),
+          ).length ?? 0,
+      { timeout: 30_000 },
+    )
+    .toBeGreaterThan(0);
 });
 
 // A computer that joins again under a new key (docs/devices.md, "Joined
