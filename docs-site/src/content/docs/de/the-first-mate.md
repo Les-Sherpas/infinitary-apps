@@ -21,7 +21,7 @@ source:
   "#the-whole-conversation":
     "4b139bdd46dd4da0"
   "#choosing-its-model":
-    "72df05391e84e110"
+    "1c170c380fa1cb10"
   "#keep-its-computer-on":
     "08c683de7b7b2fe4"
 title: Der erste Offizier
@@ -161,6 +161,8 @@ Dein erster Offizier antwortet über eines deiner Abos.
 Um das Modell zu wählen, öffne Einstellungen → Intelligenz und nutz **Modell des ersten Offiziers**.
 **Automatisch (aus den Abos)** lässt Infinitary aus dem wählen, was deine Abos bieten.
 Eine Änderung gilt, sobald dein erster Offizier das nächste Mal untätig ist.
+Ein Wechsel zwischen zwei Modellen deines Claude-Abos oder zwischen zwei deiner anderen Abos, etwa Codex und GitHub Copilot, behält die Unterhaltung bei.
+Ein Wechsel zwischen deinem Claude-Abo und einem anderen beginnt dort eine neue Unterhaltung: Dein erster Offizier bekommt eine kurze Zusammenfassung seiner letzten Durchgänge, und die Aktivität sagt, dass er eine neue Unterhaltung beginnt.
 
 Hast du zwei Konten beim selben Anbieter, heißt die Zeile **Modell und Konto des ersten Offiziers**, und du kannst auch das Konto wählen.
 Die Arbeit deiner Crew kann ein anderes Konto bevorzugen: Nutz **Für Crew-Arbeit bevorzugen** im Menü dieses Kontos.

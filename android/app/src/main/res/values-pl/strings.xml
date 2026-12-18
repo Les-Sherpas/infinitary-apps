@@ -2547,7 +2547,10 @@
     <string name="feedFileSettingsCleared">Projekt %2$s · plik .infinitary/settings.json w wersji %1$s niczego już nie ustawia, więc znów obowiązują zapisane ustawienia samego projektu.</string>
     <string name="feedFileSettingsWaiting">Projekt %2$s · plik .infinitary/settings.json zmienił się w wersji %1$s, w zmianie scalonej nie przez ciebie. Zastosuj go w sekcji Ustawienia → Projekty.</string>
     <string name="feedFinished">Ukończone</string>
+    <string name="feedFirstMateMovedKeptConversation">Twój pierwszy oficer przeszedł na %2$s (%1$s); zachowuje swoją rozmowę.</string>
+    <string name="feedFirstMateMovedNewConversation">Twój pierwszy oficer przeszedł na %2$s (%1$s); zaczyna tam nową rozmowę.</string>
     <string name="feedFirstMateProblem">Pierwszy oficer · problem: %1$s</string>
+    <string name="feedFirstMateRenewedInstructions">Instrukcje twojego pierwszego oficera się zmieniły, więc kontynuuje w nowej rozmowie na %2$s (%1$s).</string>
     <string name="feedFirstMateSaid">Pierwszy oficer: %1$s</string>
     <string name="feedFirstMateSet">Pierwszy oficer · %1$s</string>
     <string name="feedFirstmateStepFiled">Dodano dla twojego pierwszego oficera po scaleniu zmiany %1$s, zgodnie z jej kartą scalenia</string>

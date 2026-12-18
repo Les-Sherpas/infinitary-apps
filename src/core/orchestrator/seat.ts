@@ -1,6 +1,7 @@
 import type { CutOffClass } from "@shared/authFailure";
 import { HERE } from "@shared/deviceNames";
 import * as m from "@shared/i18n/messages.generated";
+import { englishOf, type Said, said } from "@shared/i18n/said";
 import { FIRSTMATE_SESSION_ID } from "@shared/observe";
 import { seatCommandsNote } from "../axi/seatCommands";
 import type { AppPaths } from "../paths";
@@ -227,16 +228,29 @@ export function seatPausedLine(pause: SeatPauseClass, sentence: string, provider
 
 /**
  * The feed line once the seat runs somewhere new (`FirstmateAgent`'s
- * announced move): where Firstmate went, or, when its instructions changed,
- * that it carries on in a new conversation there.
+ * announced move), as a fact each window and phone words in its own
+ * language: where Firstmate went and whether its conversation carried over
+ * (`carried`, the same session reopened) or a new one started there, with
+ * the digest of recent turns (`seatDigest.ts`); or, when its instructions
+ * changed, that it carries on in a new conversation there.
  */
+export function seatMovedSaid(
+  to: { provider: string; model: string },
+  move: { reason?: SeatPauseClass | "instructions" | undefined; carried: boolean },
+): Said {
+  const where = { provider: to.provider, model: to.model };
+  if (move.reason === "instructions") return said("feedFirstMateRenewedInstructions", where);
+  return move.carried
+    ? said("feedFirstMateMovedKeptConversation", where)
+    : said("feedFirstMateMovedNewConversation", where);
+}
+
+/** `seatMovedSaid` in English: the feed line's saved text. */
 export function seatMovedLine(
   to: { provider: string; model: string },
-  reason?: SeatPauseClass | "instructions",
+  move: { reason?: SeatPauseClass | "instructions" | undefined; carried: boolean },
 ): string {
-  return reason === "instructions"
-    ? `Your first mate's instructions changed, so it carries on in a new conversation on ${to.provider} (${to.model}).`
-    : `Your first mate moved to ${to.provider} (${to.model}).`;
+  return englishOf(seatMovedSaid(to, move));
 }
 
 /** The instructions text and its sha (`instructions_sha` in the contract entry). */

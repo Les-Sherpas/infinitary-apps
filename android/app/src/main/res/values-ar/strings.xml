@@ -2713,7 +2713,10 @@
     <string name="feedFileSettingsCleared">المشروع %2$s · لم يعد ملفه ‎.infinitary/settings.json‎ عند %1$s يضبط شيئًا، لذا تعود إعدادات المشروع المحفوظة للتطبيق.</string>
     <string name="feedFileSettingsWaiting">المشروع %2$s · تغيّر ملفه ‎.infinitary/settings.json‎ عند %1$s في تغيير لم تدمجه. طبّقه من الإعدادات ← المشاريع.</string>
     <string name="feedFinished">انتهت</string>
+    <string name="feedFirstMateMovedKeptConversation">انتقل نائب القبطان إلى %2$s (%1$s)؛ ويحتفظ بمحادثته.</string>
+    <string name="feedFirstMateMovedNewConversation">انتقل نائب القبطان إلى %2$s (%1$s)؛ ويبدأ محادثة جديدة هناك.</string>
     <string name="feedFirstMateProblem">نائب القبطان · مشكلة: %1$s</string>
+    <string name="feedFirstMateRenewedInstructions">تغيّرت تعليمات نائب القبطان، فهو يتابع في محادثة جديدة على %2$s (%1$s).</string>
     <string name="feedFirstMateSaid">نائب القبطان: %1$s</string>
     <string name="feedFirstMateSet">نائب القبطان · %1$s</string>
     <string name="feedFirstmateStepFiled">سُجّلت لنائب القبطان عند دمج %1$s، كما ذكرت بطاقة الدمج</string>

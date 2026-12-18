@@ -105,15 +105,16 @@ async function stillOpen(page: Page): Promise<void> {
 
 /**
  * The feed line the seat writes once it runs on the model Firstmate is set
- * to now, named the way the app names its provider.
+ * to now, named the way the app names its provider. Every move here crosses
+ * backends (Claude and a Pi subscription), so none carries its conversation.
  */
 async function movedLine(page: Page): Promise<string> {
   const model = await page.evaluate(() => window.infinitary.settings.getFirstmateModel());
   if (!model) throw new Error("Firstmate has no model.");
-  return seatMovedLine({
-    provider: catalogEntry(model.provider)?.name ?? model.provider,
-    model: model.id,
-  });
+  return seatMovedLine(
+    { provider: catalogEntry(model.provider)?.name ?? model.provider, model: model.id },
+    { carried: false },
+  );
 }
 
 /** A line that starts with `words`: the part of it the spec can compose. */
