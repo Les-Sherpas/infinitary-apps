@@ -8,10 +8,12 @@ extension PhoneJourney {
     /// the open Duo turns onto its side and back like a book, each way in turn, and Home's card, and INF-4838 the message
     /// box, come back to the same place and width each time; the hinge helper turns it, since the simulated Duo ignores XCUIDevice's turns when open.
     /// Split at the fold shows in Settings → Appearance once the Duo has opened, with no launch setting, and turned off
-    /// it narrows the sidebar to the iPad's share; Settings stays Settings as the Duo closes under it. On a device with
+    /// it narrows the sidebar to the iPad's share; Settings stays Settings as the Duo closes under it. Last, open again in
+    /// Arabic, a record in the Tasks panel's place has its way back's arrow pointing right. On a device with
     /// no hinge the same part checks the column, the strip in the bar on its side, and that Split at the fold never shows.
     /// Data: this part's own fresh app and test home. Completion: each size's layout read from the window's size classes
-    /// and shape (`PhoneShownLayout`), and the sidebar's, the card's and the message box's frames. Platform: the iPhone
+    /// and shape (`PhoneShownLayout`), the sidebar's, the card's and the message box's frames, and the arrow's pixels in a
+    /// picture of the window. Platform: the iPhone
     /// and the Duo; the Duo starts closed, as its row of PHONE_PARTS says. Resources: this part's own simulator; no account or signing.
     func testLayoutFollowsTheFold() async throws {
         try await launchJoined()
@@ -81,6 +83,95 @@ extension PhoneJourney {
         turnClosedDuo(.landscapeLeft)
         foldLayout(.column, "closed on its side again")
         turnClosedDuo(.portrait)
+        try await recordWayBackInArabic()
+    }
+
+    /// INF-15151: in Arabic, right to left, the way back above a record in the Tasks panel's place ends in an arrow that
+    /// points right, toward the start of the line, as a card's back does (docs/i18n.md, "On the phone"). Split at the fold
+    /// goes back on first, since a record keeps its sheet while the switch is off. The fixture task waits in Backlog,
+    /// which opens folded after a relaunch.
+    private func recordWayBackInArabic() async throws {
+        _ = try await home("hinge-open")
+        app.activate()
+        foldLayout(.wide, "open again with Split at the fold off")
+        try openFoldAppearance()
+        let toggle = app.switches["phone-fold-split"]
+        XCTAssertTrue(toggle.waitForPresence(timeout: 10), app.debugDescription)
+        tapOnPhone(toggle)
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "value == '1'"), object: toggle, timeout: 10), .completed,
+                       "A tap turns Split at the fold back on")
+        closeFoldSettings()
+        app.terminate()
+        app.launchArguments = ["-AppleLanguages", "(ar)", "-AppleLocale", "ar"]
+        try await launchPhoneApp(app)
+        foldLayout(.wide, "open like a book in Arabic")
+        let backlog = phoneSidebar(app).buttons["group-backlog"]
+        XCTAssertTrue(backlog.waitForPresence(timeout: 20), app.debugDescription)
+        tapOnPhone(backlog)
+        let row = phoneSidebar(app).buttons["task-phone-fixture"]
+        XCTAssertTrue(row.waitForPresence(timeout: 10), app.debugDescription)
+        tapOnPhone(row)
+        let back = phoneSidebar(app).buttons["close-record"]
+        XCTAssertTrue(back.waitForPresence(timeout: 10), "The record opens in the Tasks panel's place: \(app.debugDescription)")
+        // The pictures come before the arrow's check, so a failing run still shows the arrow it read.
+        try await appearances("duo-arabic-record-way-back", showing: back, activeWindow: true)
+        waitForSteadyTarget(back)
+        let lean = try XCTUnwrap(arrowLean(back), "The way back draws an arrow at its right end: \(back.frame)")
+        XCTAssertGreaterThan(lean, 0.1, "Right to left, the way back's arrow points right, toward the start of the line")
+    }
+
+    /// How far the arrow at the right end of `button` leans right, as a share of the arrow's width: the mean column of its
+    /// ink in the middle third of its rows less that in the outer thirds, near half its width for an arrow pointing right
+    /// and near minus half for one pointing left. The arrow is the right-most run of inked columns, which the Label's
+    /// spacing keeps apart from its words. Ink is a pixel at least 64 levels in one channel from the button's corner,
+    /// the record's own surface, which separates the accent from either theme's surface.
+    private func arrowLean(_ button: XCUIElement) -> CGFloat? {
+        let window = app.windows.firstMatch
+        let shot = window.screenshot().image
+        // A turned Duo's screenshot keeps its pixels unturned and names the turn in its orientation, while frames are in
+        // the turned window's points, so the picture is redrawn upright before the crop.
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = shot.scale
+        let upright = UIGraphicsImageRenderer(size: shot.size, format: format).image { _ in shot.draw(at: .zero) }
+        guard let image = upright.cgImage else { return nil }
+        let scale = CGFloat(image.width) / window.frame.width
+        let frame = button.frame.offsetBy(dx: -window.frame.minX, dy: -window.frame.minY)
+            .applying(CGAffineTransform(scaleX: scale, y: scale)).integral
+        guard let crop = image.cropping(to: frame) else { return nil }
+        let (width, height) = (crop.width, crop.height)
+        var bytes = [UInt8](repeating: 0, count: width * height * 4)
+        let drawn = bytes.withUnsafeMutableBytes { buffer -> Bool in
+            guard let space = CGColorSpace(name: CGColorSpace.sRGB),
+                  let context = CGContext(data: buffer.baseAddress, width: width, height: height, bitsPerComponent: 8, bytesPerRow: width * 4,
+                                          space: space, bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue) else { return false }
+            context.draw(crop, in: CGRect(x: 0, y: 0, width: width, height: height))
+            return true
+        }
+        guard drawn, width > 0, height > 0 else { return nil }
+        let surface = Array(bytes[0..<3])
+        func ink(_ x: Int, _ y: Int) -> Bool {
+            let at = (y * width + x) * 4
+            return (0..<3).contains { abs(Int(bytes[at + $0]) - Int(surface[$0])) >= 64 }
+        }
+        let columns = (0..<width).filter { x in (0..<height).contains { ink(x, $0) } }
+        guard var first = columns.indices.last else { return nil }
+        while first > 0, columns[first - 1] == columns[first] - 1 { first -= 1 }
+        let arrow = columns[first]...columns[columns.count - 1]
+        let rows = (0..<height).filter { y in arrow.contains { ink($0, y) } }
+        guard let top = rows.first, let bottom = rows.last, bottom > top else { return nil }
+        let third = CGFloat(bottom - top + 1) / 3
+        var middle: [CGFloat] = [], outer: [CGFloat] = []
+        for y in top...bottom {
+            let inMiddle = CGFloat(y - top) >= third && CGFloat(y - top) < 2 * third
+            for x in arrow where ink(x, y) {
+                if inMiddle { middle.append(CGFloat(x)) } else { outer.append(CGFloat(x)) }
+            }
+        }
+        guard !middle.isEmpty, !outer.isEmpty else { return nil }
+        let mean = { (xs: [CGFloat]) in xs.reduce(0, +) / CGFloat(xs.count) }
+        let lean = (mean(middle) - mean(outer)) / CGFloat(arrow.count)
+        print("Duo in Arabic: the way back's arrow spans columns \(arrow) of \(width) and leans \(lean)")
+        return lean
     }
 
     /// INF-4838: the real saved reply and the existing card stack exercise the flat Duo's card-first layout.
