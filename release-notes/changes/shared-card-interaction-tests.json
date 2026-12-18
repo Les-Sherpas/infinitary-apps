@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "shared-card-interaction-tests",
+      "reason": "Test-only: browser checks exercise link confirmation, refused addresses, and typing in shared cards without changing the shared page."
+    }
+  ]
+}
