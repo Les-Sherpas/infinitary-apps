@@ -799,6 +799,14 @@ jobs:
           # and a release's check always does.
           run-id: ${{ needs.build.outputs.installer_run }}
           github-token: ${{ needs.build.outputs.installer_run != github.run_id && github.token || '' }}
+      # The install opens the app on this person's own data folder, and its
+      # update check reads the real release source, so today's active mark
+      # goes there first: the check never counts as a Windows copy in use
+      # (docs/sharing.md, "The update check's active mark").
+      - name: Mark today in the app's data folder
+        run: |
+          node tests/helpers/activeMark.ts (Join-Path $env:APPDATA 'infinitary')
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       # Against the build job's own output, never only the artifact's list,
       # so the installer this machine runs is the one whose checksum the
       # release's upload job publishes (docs/windows.md). The artifact holds
