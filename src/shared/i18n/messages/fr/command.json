@@ -46,6 +46,8 @@
   "commandCardsFindWords": "chercher, trouver, mots, texte, résultat, surligner",
   "commandCardsGoTo": "Aller à une carte",
   "commandCardsGoToWords": "basculer, ouvrir, atteindre, lister",
+  "commandCardsLinkInput": "Afficher ce qui est arrivé par le lien",
+  "commandCardsLinkInputWords": "votes, notes, personnes, commentaires, lien, web",
   "commandCardsMaximize": "Agrandir ou restaurer la carte",
   "commandCardsMaximizeWords": "plein, écran, agrandir, développer, plus grand",
   "commandCardsMinimize": "Mettre la carte de côté",

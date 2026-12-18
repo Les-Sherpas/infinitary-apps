@@ -370,8 +370,35 @@
   "cardLeaveHide": "Hide",
   "cardLeaveHidePanelRest": "Hide · the view stays available",
   "cardLeaveHideRest": "Hide · the task goes on",
+  "cardLinkInputEmpty": "Nothing has come in from the link yet.",
+  "cardLinkInputLead": "People with the link wrote these. Names are what they typed, and nobody checked them.",
+  "cardLinkInputOpen": "From the link: {counts}",
+  "cardLinkInputTitle": "From the link",
+  "cardLinkInputVotes": "Votes",
+  "cardLinkNoteCount": {
+    "plural": "count",
+    "one": "{count} note",
+    "other": "{count} notes"
+  },
+  "cardLinkNoteOnCard": "On the whole card",
+  "cardLinkNoteOnPicture": "On a picture",
+  "cardLinkNoteOnWords": "On “{excerpt}”",
+  "cardLinkNoteQuote": "A viewer of the link, {who}, wrote: “{text}”",
+  "cardLinkNoteRemove": "Remove",
+  "cardLinkNoteRemoveFailed": "The share service could not be reached. The note was not removed.",
+  "cardLinkNoteUse": "Use in my reply",
   "cardLinkRefused": "Infinitary did not open this address",
   "cardLinkRefusedDismiss": "Dismiss",
+  "cardLinkVoteCount": {
+    "plural": "count",
+    "one": "{count} vote",
+    "other": "{count} votes"
+  },
+  "cardLinkVotesFromLink": {
+    "plural": "count",
+    "one": "{count} vote from the link",
+    "other": "{count} votes from the link"
+  },
   "cardModelAndEffort": "{model} · Reasoning: {level}",
   "cardModelCreditsMove": "Move your first mate to {model} until then?",
   "cardModelCreditsOthers": "Its other models still have allowance, and your messages are kept.",

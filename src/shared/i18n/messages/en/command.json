@@ -46,6 +46,8 @@
   "commandCardsFindWords": "search, look for, words, text, match, highlight",
   "commandCardsGoTo": "Go to a card",
   "commandCardsGoToWords": "switch, open, jump, list",
+  "commandCardsLinkInput": "Show what came in from the link",
+  "commandCardsLinkInputWords": "votes, notes, viewers, comments, link, web",
   "commandCardsMaximize": "Maximize or restore card",
   "commandCardsMaximizeWords": "full, screen, enlarge, expand, bigger",
   "commandCardsMinimize": "Put card aside",

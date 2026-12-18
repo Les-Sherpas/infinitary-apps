@@ -1068,8 +1068,32 @@
     <string name="cardLeaveHide">Ausblenden</string>
     <string name="cardLeaveHidePanelRest">Ausblenden · die Ansicht bleibt verfügbar</string>
     <string name="cardLeaveHideRest">Ausblenden · die Aufgabe geht weiter</string>
+    <string name="cardLinkInputEmpty">Über den Link ist noch nichts gekommen.</string>
+    <string name="cardLinkInputLead">Das haben Personen mit dem Link geschrieben. Namen sind, was sie eingegeben haben, und niemand hat sie geprüft.</string>
+    <string name="cardLinkInputOpen">Über den Link: %1$s</string>
+    <string name="cardLinkInputTitle">Über den Link</string>
+    <string name="cardLinkInputVotes">Stimmen</string>
+    <plurals name="cardLinkNoteCount">
+        <item quantity="one">%1$s Notiz</item>
+        <item quantity="other">%1$s Notizen</item>
+    </plurals>
+    <string name="cardLinkNoteOnCard">Zur ganzen Karte</string>
+    <string name="cardLinkNoteOnPicture">Zu einem Bild</string>
+    <string name="cardLinkNoteOnWords">Zu „%1$s“</string>
+    <string name="cardLinkNoteQuote">Eine Person mit dem Link, %2$s, schrieb: „%1$s“</string>
+    <string name="cardLinkNoteRemove">Entfernen</string>
+    <string name="cardLinkNoteRemoveFailed">Der Teilen-Dienst war nicht erreichbar. Die Notiz wurde nicht entfernt.</string>
+    <string name="cardLinkNoteUse">In meiner Antwort verwenden</string>
     <string name="cardLinkRefused">Infinitary hat diese Adresse nicht geöffnet</string>
     <string name="cardLinkRefusedDismiss">Ausblenden</string>
+    <plurals name="cardLinkVoteCount">
+        <item quantity="one">%1$s Stimme</item>
+        <item quantity="other">%1$s Stimmen</item>
+    </plurals>
+    <plurals name="cardLinkVotesFromLink">
+        <item quantity="one">%1$s Stimme über den Link</item>
+        <item quantity="other">%1$s Stimmen über den Link</item>
+    </plurals>
     <string name="cardModelAndEffort">%2$s · Denkaufwand: %1$s</string>
     <string name="cardModelCreditsMove">Deinen ersten Offizier bis dahin zu %1$s wechseln?</string>
     <string name="cardModelCreditsOthers">Die anderen Modelle haben noch Kontingent, und deine Nachrichten bleiben gespeichert.</string>
@@ -1501,6 +1525,8 @@
     <string name="commandCardsFindWords">suchen, finden, Wörter, Text, Treffer, hervorheben</string>
     <string name="commandCardsGoTo">Zu einer Karte wechseln</string>
     <string name="commandCardsGoToWords">wechseln, öffnen, springen, auflisten</string>
+    <string name="commandCardsLinkInput">Zeigen, was über den Link kam</string>
+    <string name="commandCardsLinkInputWords">Stimmen, Notizen, Personen, Kommentare, Link, Web</string>
     <string name="commandCardsMaximize">Karte maximieren oder wiederherstellen</string>
     <string name="commandCardsMaximizeWords">Vollbild, Bildschirm, vergrößern, erweitern, größer</string>
     <string name="commandCardsMinimize">Karte beiseitelegen</string>
@@ -5094,6 +5120,7 @@
     <string name="refuseThisCardIsPlayingNoSound">Diese Karte spielt keinen Ton ab</string>
     <string name="refuseThisCardIsWorking">Diese Karte arbeitet gerade</string>
     <string name="refuseThisCardTakesNoReply">Diese Karte nimmt keine Antwort an</string>
+    <string name="refuseThisCardWasNeverShared">Diese Karte wurde nie als Link geteilt</string>
     <string name="refuseThisIsTheOnlyCard">Das ist die einzige Karte</string>
     <string name="resetCommandDone">Infinitary ist zurückgesetzt. Beim nächsten Mal öffnet es sich mit dem Willkommensbildschirm.</string>
     <string name="resetCommandHelp">Löscht alles, was Infinitary hier aufbewahrt, sobald du bestätigst, dass du es bist.</string>

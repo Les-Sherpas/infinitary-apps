@@ -65,5 +65,6 @@
   "refuseThisCardIsPlayingNoSound": "Cette carte ne lit aucun son",
   "refuseThisCardIsWorking": "Cette carte est en cours de traitement",
   "refuseThisCardTakesNoReply": "Cette carte n’accepte pas de réponse",
+  "refuseThisCardWasNeverShared": "Cette carte n’a jamais été partagée sous forme de lien",
   "refuseThisIsTheOnlyCard": "C’est la seule carte"
 }

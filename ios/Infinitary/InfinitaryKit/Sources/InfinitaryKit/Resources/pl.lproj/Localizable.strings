@@ -857,6 +857,18 @@
 "cardLeaveHide" = "Ukryj";
 "cardLeaveHidePanelRest" = "Ukryj · widok pozostaje dostępny";
 "cardLeaveHideRest" = "Ukryj · zadanie trwa dalej";
+"cardLinkInputEmpty" = "Z linku nic jeszcze nie przyszło.";
+"cardLinkInputLead" = "To napisały osoby z linkiem. Imiona są takie, jakie wpisały, i nikt ich nie sprawdzał.";
+"cardLinkInputOpen" = "Z linku: %1$@";
+"cardLinkInputTitle" = "Z linku";
+"cardLinkInputVotes" = "Głosy";
+"cardLinkNoteOnCard" = "Do całej karty";
+"cardLinkNoteOnPicture" = "Do obrazu";
+"cardLinkNoteOnWords" = "Do „%1$@”";
+"cardLinkNoteQuote" = "Osoba z linkiem, %2$@, napisała: „%1$@”";
+"cardLinkNoteRemove" = "Usuń";
+"cardLinkNoteRemoveFailed" = "Nie udało się połączyć z usługą udostępniania. Notatka nie została usunięta.";
+"cardLinkNoteUse" = "Użyj w mojej odpowiedzi";
 "cardLinkRefused" = "Aplikacja Infinitary nie otworzyła tego adresu";
 "cardLinkRefusedDismiss" = "Zamknij";
 "cardModelAndEffort" = "%2$@ · Rozumowanie: %1$@";
@@ -1222,6 +1234,8 @@
 "commandCardsFindWords" = "szukaj, wyszukaj, słowa, tekst, wystąpienie, podświetl";
 "commandCardsGoTo" = "Przejdź do karty";
 "commandCardsGoToWords" = "przełącz, otwórz, skocz, lista";
+"commandCardsLinkInput" = "Pokaż, co przyszło z linku";
+"commandCardsLinkInputWords" = "głosy, notatki, osoby, komentarze, link, sieć, web";
 "commandCardsMaximize" = "Zmaksymalizuj lub przywróć kartę";
 "commandCardsMaximizeWords" = "pełny, ekran, powiększ, rozwiń, większa";
 "commandCardsMinimize" = "Odłóż kartę na bok";
@@ -4355,6 +4369,7 @@
 "refuseThisCardIsPlayingNoSound" = "Ta karta nie odtwarza dźwięku";
 "refuseThisCardIsWorking" = "Ta karta pracuje";
 "refuseThisCardTakesNoReply" = "Ta karta nie przyjmuje odpowiedzi";
+"refuseThisCardWasNeverShared" = "Ta karta nigdy nie została udostępniona jako link";
 "refuseThisIsTheOnlyCard" = "To jedyna karta";
 "resetCommandDone" = "Infinitary zostało zresetowane. Następnym razem otworzy się na ekranie powitalnym.";
 "resetCommandHelp" = "Usuwa wszystko, co Infinitary tu przechowuje, gdy potwierdzisz, że to ty.";

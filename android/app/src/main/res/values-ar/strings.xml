@@ -1276,8 +1276,44 @@
     <string name="cardLeaveHide">إخفاء</string>
     <string name="cardLeaveHidePanelRest">إخفاء · يبقى العرض متاحًا</string>
     <string name="cardLeaveHideRest">إخفاء · تستمر المهمة</string>
+    <string name="cardLinkInputEmpty">لم يصل شيء من الرابط بعد.</string>
+    <string name="cardLinkInputLead">كتب هذا أشخاص لديهم الرابط. الأسماء هي ما كتبوه، ولم يتحقق منها أحد.</string>
+    <string name="cardLinkInputOpen">من الرابط: %1$s</string>
+    <string name="cardLinkInputTitle">من الرابط</string>
+    <string name="cardLinkInputVotes">الأصوات</string>
+    <plurals name="cardLinkNoteCount">
+        <item quantity="zero">%1$s ملاحظة</item>
+        <item quantity="one">ملاحظة واحدة</item>
+        <item quantity="two">ملاحظتان</item>
+        <item quantity="few">%1$s ملاحظات</item>
+        <item quantity="many">%1$s ملاحظة</item>
+        <item quantity="other">%1$s ملاحظة</item>
+    </plurals>
+    <string name="cardLinkNoteOnCard">على البطاقة كلها</string>
+    <string name="cardLinkNoteOnPicture">على صورة</string>
+    <string name="cardLinkNoteOnWords">على «%1$s»</string>
+    <string name="cardLinkNoteQuote">كتب أحد من لديهم الرابط، %2$s: «%1$s»</string>
+    <string name="cardLinkNoteRemove">إزالة</string>
+    <string name="cardLinkNoteRemoveFailed">تعذّر الوصول إلى خدمة المشاركة. لم تُزَل الملاحظة.</string>
+    <string name="cardLinkNoteUse">استخدمها في ردّي</string>
     <string name="cardLinkRefused">لم يفتح Infinitary هذا العنوان</string>
     <string name="cardLinkRefusedDismiss">تجاهل</string>
+    <plurals name="cardLinkVoteCount">
+        <item quantity="zero">%1$s صوت</item>
+        <item quantity="one">صوت واحد</item>
+        <item quantity="two">صوتان</item>
+        <item quantity="few">%1$s أصوات</item>
+        <item quantity="many">%1$s صوتًا</item>
+        <item quantity="other">%1$s صوت</item>
+    </plurals>
+    <plurals name="cardLinkVotesFromLink">
+        <item quantity="zero">%1$s صوت من الرابط</item>
+        <item quantity="one">صوت واحد من الرابط</item>
+        <item quantity="two">صوتان من الرابط</item>
+        <item quantity="few">%1$s أصوات من الرابط</item>
+        <item quantity="many">%1$s صوتًا من الرابط</item>
+        <item quantity="other">%1$s صوت من الرابط</item>
+    </plurals>
     <string name="cardModelAndEffort">%2$s · الاستدلال: %1$s</string>
     <string name="cardModelCreditsMove">هل تنقل نائب القبطان إلى %1$s حتى ذلك الحين؟</string>
     <string name="cardModelCreditsOthers">لا يزال لدى نماذجه الأخرى رصيد، ورسائلك محفوظة.</string>
@@ -1777,6 +1813,8 @@
     <string name="commandCardsFindWords">بحث, إيجاد, كلمات, نص, تطابق, تمييز</string>
     <string name="commandCardsGoTo">الانتقال إلى بطاقة</string>
     <string name="commandCardsGoToWords">تبديل, فتح, انتقال, قائمة</string>
+    <string name="commandCardsLinkInput">عرض ما وصل من الرابط</string>
+    <string name="commandCardsLinkInputWords">أصوات, ملاحظات, أشخاص, تعليقات, رابط, ويب</string>
     <string name="commandCardsMaximize">تكبير البطاقة أو استعادتها</string>
     <string name="commandCardsMaximizeWords">كامل, شاشة, تكبير, توسيع, أكبر</string>
     <string name="commandCardsMinimize">وضع البطاقة جانبًا</string>
@@ -5830,6 +5868,7 @@
     <string name="refuseThisCardIsPlayingNoSound">هذه البطاقة لا تشغّل صوتًا</string>
     <string name="refuseThisCardIsWorking">هذه البطاقة قيد العمل</string>
     <string name="refuseThisCardTakesNoReply">هذه البطاقة لا تقبل ردًا</string>
+    <string name="refuseThisCardWasNeverShared">لم تُشارَك هذه البطاقة كرابط قط</string>
     <string name="refuseThisIsTheOnlyCard">هذه البطاقة الوحيدة</string>
     <string name="resetCommandDone">أُعيد تعيين Infinitary. سيفتح على شاشة الترحيب في المرة القادمة.</string>
     <string name="resetCommandHelp">يحذف كل ما يحتفظ به Infinitary هنا، بعد أن تؤكد أنك أنت.</string>

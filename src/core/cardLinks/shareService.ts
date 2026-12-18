@@ -1,9 +1,11 @@
 import type { CardLinkRefusal } from "@shared/cardLinks";
+import { z } from "zod";
 
 /**
  * The share service's requests the app makes (the infinitary-infra repository's `docs/share-service.md` is the
  * contract): whether sharing is open, and an owner's create, replace, decide and end. Every body that names a card is
- * sealed before it reaches here; this file sends bytes and reads answers, nothing more.
+ * sealed before it reaches here; this file sends bytes and reads answers, nothing more. The owner read and the owner's
+ * live address carry the votes and sealed notes people left (docs/card-links.md, "What came in from the link").
  */
 
 /** The share service and the page at one address, as `share.getinfinitary.com` serves both. */
@@ -11,6 +13,30 @@ export const SHARE_SERVICE_ADDRESS = "https://share.getinfinitary.com";
 
 /** How long one request may take before the app says the service could not be reached. */
 const REQUEST_MS = 30_000;
+
+const digest = z.string().regex(/^[A-Za-z0-9_-]{43}$/);
+const noteId = z.string().regex(/^[A-Za-z0-9_-]{1,64}$/);
+
+/** The owner read (`GET /v1/links/:id/items`): every vote with its guest, and every sealed note. */
+export const ownerItemsSchema = z.object({
+  version: z.number().int().positive(),
+  closed: z.boolean().optional(),
+  votes: z
+    .array(z.object({ q: digest, o: digest, guest: z.number().int().nonnegative() }))
+    .max(100_000),
+  notes: z
+    .array(
+      z.object({
+        id: noteId,
+        guest: z.number().int().nonnegative(),
+        sealed: z.string().min(1).max(12_288),
+        at: z.number().nonnegative(),
+        parent: noteId.optional(),
+      }),
+    )
+    .max(5_000),
+});
+export type OwnerItems = z.infer<typeof ownerItemsSchema>;
 
 export type ServiceAnswer<T> = { ok: true; value: T } | { ok: false; refusal: CardLinkRefusal };
 
@@ -123,6 +149,33 @@ export class ShareServiceClient {
       body: JSON.stringify(decision ? { decision } : {}),
     });
     return answer.ok ? { ok: true, value: null } : answer;
+  }
+
+  /** Every vote and sealed note on a link, as its owner reads them. */
+  async items(id: string, owner: string): Promise<ServiceAnswer<OwnerItems>> {
+    const answer = await this.request(`/v1/links/${id}/items`, {
+      method: "GET",
+      headers: { Authorization: bearer(owner) },
+    });
+    if (!answer.ok) return answer;
+    const body = ownerItemsSchema.safeParse(await answer.response.json().catch(() => undefined));
+    return body.success ? { ok: true, value: body.data } : { ok: false, refusal: "unavailable" };
+  }
+
+  /** The author removes a note with its replies; a note or link already gone counts as removed. */
+  async removeNote(id: string, owner: string, note: string): Promise<ServiceAnswer<null>> {
+    const answer = await this.request(`/v1/links/${id}/notes/${encodeURIComponent(note)}`, {
+      method: "DELETE",
+      headers: { Authorization: bearer(owner) },
+    });
+    return answer.ok || answer.refusal === "gone" ? { ok: true, value: null } : answer;
+  }
+
+  /** The live address the author's app joins to hear each change as it happens. */
+  liveUrl(id: string): string {
+    const url = new URL(`${this.address}/v1/links/${encodeURIComponent(id)}/live`);
+    url.protocol = url.protocol === "http:" ? "ws:" : "wss:";
+    return url.toString();
   }
 
   async end(id: string, owner: string): Promise<ServiceAnswer<null>> {

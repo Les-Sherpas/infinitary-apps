@@ -857,6 +857,18 @@
 "cardLeaveHide" = "Masquer";
 "cardLeaveHidePanelRest" = "Masquer · la vue reste disponible";
 "cardLeaveHideRest" = "Masquer · la tâche continue";
+"cardLinkInputEmpty" = "Rien n’est encore arrivé par le lien.";
+"cardLinkInputLead" = "Des personnes ayant le lien ont écrit ceci. Les noms sont ceux qu’elles ont saisis, et personne ne les a vérifiés.";
+"cardLinkInputOpen" = "Depuis le lien : %1$@";
+"cardLinkInputTitle" = "Depuis le lien";
+"cardLinkInputVotes" = "Votes";
+"cardLinkNoteOnCard" = "Sur toute la carte";
+"cardLinkNoteOnPicture" = "Sur une image";
+"cardLinkNoteOnWords" = "Sur « %1$@ »";
+"cardLinkNoteQuote" = "Une personne ayant le lien, %2$@, a écrit : « %1$@ »";
+"cardLinkNoteRemove" = "Retirer";
+"cardLinkNoteRemoveFailed" = "Le service de partage est injoignable. La note n’a pas été retirée.";
+"cardLinkNoteUse" = "Utiliser dans ma réponse";
 "cardLinkRefused" = "Infinitary n’a pas ouvert cette adresse";
 "cardLinkRefusedDismiss" = "Ignorer";
 "cardModelAndEffort" = "%2$@ · Raisonnement : %1$@";
@@ -1222,6 +1234,8 @@
 "commandCardsFindWords" = "chercher, trouver, mots, texte, résultat, surligner";
 "commandCardsGoTo" = "Aller à une carte";
 "commandCardsGoToWords" = "basculer, ouvrir, atteindre, lister";
+"commandCardsLinkInput" = "Afficher ce qui est arrivé par le lien";
+"commandCardsLinkInputWords" = "votes, notes, personnes, commentaires, lien, web";
 "commandCardsMaximize" = "Agrandir ou restaurer la carte";
 "commandCardsMaximizeWords" = "plein, écran, agrandir, développer, plus grand";
 "commandCardsMinimize" = "Mettre la carte de côté";
@@ -4355,6 +4369,7 @@
 "refuseThisCardIsPlayingNoSound" = "Cette carte ne lit aucun son";
 "refuseThisCardIsWorking" = "Cette carte est en cours de traitement";
 "refuseThisCardTakesNoReply" = "Cette carte n’accepte pas de réponse";
+"refuseThisCardWasNeverShared" = "Cette carte n’a jamais été partagée sous forme de lien";
 "refuseThisIsTheOnlyCard" = "C’est la seule carte";
 "resetCommandDone" = "Infinitary est réinitialisé. Il s’ouvrira sur l’écran d’accueil la prochaine fois.";
 "resetCommandHelp" = "Supprime tout ce qu’Infinitary garde ici, une fois que vous avez confirmé que c’est bien vous.";

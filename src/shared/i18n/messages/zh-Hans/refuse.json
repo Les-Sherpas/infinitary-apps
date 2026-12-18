@@ -65,5 +65,6 @@
   "refuseThisCardIsPlayingNoSound": "这张卡片没有在播放声音",
   "refuseThisCardIsWorking": "这张卡片正在处理中",
   "refuseThisCardTakesNoReply": "这张卡片不接受回复",
+  "refuseThisCardWasNeverShared": "这张卡片从未以链接分享",
   "refuseThisIsTheOnlyCard": "这是唯一一张卡片"
 }

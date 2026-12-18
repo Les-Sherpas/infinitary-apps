@@ -130,6 +130,8 @@ export type WindowFacts = {
   answerDoneReady?: boolean;
   /** The shown card offers Share in its menu (docs/card-links.md). */
   shareReady?: boolean;
+  /** The shown card was shared and counts what came in from its links. */
+  linkInputReady?: boolean;
   /** The shown decision offers a way to say no (INF-3108). */
   declineReady?: boolean;
   /** The crew's pages; byProject while the crew animation is grouped by project. */
@@ -278,6 +280,7 @@ const WAITS_FOR_CARD = new Set<ShellCommandId>([
   "cards.minimize",
   "cards.maximize",
   "cards.share",
+  "cards.link-input",
   "cards.thread",
   "cards.thread-new",
   "cards.show-info",
@@ -420,6 +423,9 @@ const REFUSALS: Readonly<
   // A card a person could share, while the administrator allows it (docs/card-links.md, "The Share panel").
   "cards.share": (s, facts) =>
     cardRefusal(s) ?? (facts.shareReady ? null : m.refuseThisCardCannotBeShared()),
+  // A card shared as a link, whose count sits in its corner (docs/card-links.md, "What came in from the link").
+  "cards.link-input": (s, facts) =>
+    cardRefusal(s) ?? (facts.linkInputReady ? null : m.refuseThisCardWasNeverShared()),
   "cards.find": findRefusal,
   "cards.find-next": (s, facts) => findStepRefusal(s, facts),
   "cards.find-previous": (s, facts) => findStepRefusal(s, facts),

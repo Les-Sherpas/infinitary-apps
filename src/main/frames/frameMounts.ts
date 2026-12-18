@@ -25,6 +25,10 @@ import {
   frameLibUrl,
   isFrameLibPath,
 } from "@shared/plugins/frameLib";
+import {
+  FRAME_VOTE_AUTHOR_SCRIPT,
+  FRAME_VOTE_AUTHOR_SHA256,
+} from "@shared/plugins/frameVoteScript";
 import { guardScript } from "@shared/plugins/frameWebRtc";
 import { panelCardViewModule } from "@shared/plugins/panelCards";
 
@@ -249,7 +253,10 @@ export class FrameMountRegistry {
     }
     // One source per distinct script: two identical scripts share a hash.
     const hashes = [...new Set(scripts.map(scriptHash))];
-    const csp = frameCsp(hashes);
+    // A shared card's author vote drawing is the app's own pinned script, beside the bridge, never guarded as the
+    // card's own are.
+    const votes = request.kind === "card" && request.votes === true;
+    const csp = frameCsp(votes ? [...hashes, FRAME_VOTE_AUTHOR_SHA256] : hashes);
     const body = buildFrameDocument({
       csp,
       theme: request.theme,
@@ -257,6 +264,7 @@ export class FrameMountRegistry {
       style: request.style,
       html,
       ...(templateScript ? { script: templateScript } : {}),
+      ...(votes ? { script: FRAME_VOTE_AUTHOR_SCRIPT } : {}),
       // A card's page waits to run its scripts until the card is shown.
       ...(kind === "card" ? { held: true } : {}),
     });

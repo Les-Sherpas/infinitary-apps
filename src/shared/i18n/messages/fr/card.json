@@ -392,8 +392,38 @@
   "cardLeaveHide": "Masquer",
   "cardLeaveHidePanelRest": "Masquer · la vue reste disponible",
   "cardLeaveHideRest": "Masquer · la tâche continue",
+  "cardLinkInputEmpty": "Rien n’est encore arrivé par le lien.",
+  "cardLinkInputLead": "Des personnes ayant le lien ont écrit ceci. Les noms sont ceux qu’elles ont saisis, et personne ne les a vérifiés.",
+  "cardLinkInputOpen": "Depuis le lien : {counts}",
+  "cardLinkInputTitle": "Depuis le lien",
+  "cardLinkInputVotes": "Votes",
+  "cardLinkNoteCount": {
+    "plural": "count",
+    "one": "{count} note",
+    "many": "{count} de notes",
+    "other": "{count} notes"
+  },
+  "cardLinkNoteOnCard": "Sur toute la carte",
+  "cardLinkNoteOnPicture": "Sur une image",
+  "cardLinkNoteOnWords": "Sur « {excerpt} »",
+  "cardLinkNoteQuote": "Une personne ayant le lien, {who}, a écrit : « {text} »",
+  "cardLinkNoteRemove": "Retirer",
+  "cardLinkNoteRemoveFailed": "Le service de partage est injoignable. La note n’a pas été retirée.",
+  "cardLinkNoteUse": "Utiliser dans ma réponse",
   "cardLinkRefused": "Infinitary n’a pas ouvert cette adresse",
   "cardLinkRefusedDismiss": "Ignorer",
+  "cardLinkVoteCount": {
+    "plural": "count",
+    "one": "{count} vote",
+    "many": "{count} de votes",
+    "other": "{count} votes"
+  },
+  "cardLinkVotesFromLink": {
+    "plural": "count",
+    "one": "{count} vote depuis le lien",
+    "many": "{count} de votes depuis le lien",
+    "other": "{count} votes depuis le lien"
+  },
   "cardModelAndEffort": "{model} · Raisonnement : {level}",
   "cardModelCreditsMove": "Passer votre second à {model} d’ici là ?",
   "cardModelCreditsOthers": "Ses autres modèles ont encore de l’allocation, et vos messages sont conservés.",

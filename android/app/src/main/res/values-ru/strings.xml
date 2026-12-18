@@ -1172,8 +1172,38 @@
     <string name="cardLeaveHide">Скрыть</string>
     <string name="cardLeaveHidePanelRest">Скрыть · вид остаётся доступен</string>
     <string name="cardLeaveHideRest">Скрыть · задача продолжается</string>
+    <string name="cardLinkInputEmpty">По ссылке пока ничего не пришло.</string>
+    <string name="cardLinkInputLead">Это написали люди со ссылкой. Имена — то, что они ввели сами, их никто не проверял.</string>
+    <string name="cardLinkInputOpen">Пришло по ссылке: %1$s</string>
+    <string name="cardLinkInputTitle">Пришло по ссылке</string>
+    <string name="cardLinkInputVotes">Голоса</string>
+    <plurals name="cardLinkNoteCount">
+        <item quantity="one">%1$s заметка</item>
+        <item quantity="few">%1$s заметки</item>
+        <item quantity="many">%1$s заметок</item>
+        <item quantity="other">%1$s заметки</item>
+    </plurals>
+    <string name="cardLinkNoteOnCard">О всей карточке</string>
+    <string name="cardLinkNoteOnPicture">К картинке</string>
+    <string name="cardLinkNoteOnWords">К «%1$s»</string>
+    <string name="cardLinkNoteQuote">Человек со ссылкой, %2$s, написал: «%1$s»</string>
+    <string name="cardLinkNoteRemove">Убрать</string>
+    <string name="cardLinkNoteRemoveFailed">Не удалось связаться с сервисом общего доступа. Заметка не убрана.</string>
+    <string name="cardLinkNoteUse">Добавить в мой ответ</string>
     <string name="cardLinkRefused">Infinitary не открыл этот адрес</string>
     <string name="cardLinkRefusedDismiss">Закрыть</string>
+    <plurals name="cardLinkVoteCount">
+        <item quantity="one">%1$s голос</item>
+        <item quantity="few">%1$s голоса</item>
+        <item quantity="many">%1$s голосов</item>
+        <item quantity="other">%1$s голоса</item>
+    </plurals>
+    <plurals name="cardLinkVotesFromLink">
+        <item quantity="one">%1$s голос по ссылке</item>
+        <item quantity="few">%1$s голоса по ссылке</item>
+        <item quantity="many">%1$s голосов по ссылке</item>
+        <item quantity="other">%1$s голоса по ссылке</item>
+    </plurals>
     <string name="cardModelAndEffort">%2$s · Рассуждение: %1$s</string>
     <string name="cardModelCreditsMove">Перевести вашего старпома на модель %1$s до тех пор?</string>
     <string name="cardModelCreditsOthers">У других моделей этого аккаунта ещё остался лимит, а ваши сообщения сохранены.</string>
@@ -1639,6 +1669,8 @@
     <string name="commandCardsFindWords">поиск, искать, слова, текст, совпадение, выделить</string>
     <string name="commandCardsGoTo">Перейти к карточке</string>
     <string name="commandCardsGoToWords">переключить, открыть, перейти, список</string>
+    <string name="commandCardsLinkInput">Показать, что пришло по ссылке</string>
+    <string name="commandCardsLinkInputWords">голоса, заметки, люди, комментарии, ссылка, веб</string>
     <string name="commandCardsMaximize">Развернуть или восстановить карточку</string>
     <string name="commandCardsMaximizeWords">полный, экран, увеличить, развернуть, больше</string>
     <string name="commandCardsMinimize">Свернуть карточку</string>
@@ -5462,6 +5494,7 @@
     <string name="refuseThisCardIsPlayingNoSound">Эта карточка не воспроизводит звук</string>
     <string name="refuseThisCardIsWorking">Эта карточка ещё выполняет действие</string>
     <string name="refuseThisCardTakesNoReply">Эта карточка не принимает ответов</string>
+    <string name="refuseThisCardWasNeverShared">Этой карточкой никогда не делились по ссылке</string>
     <string name="refuseThisIsTheOnlyCard">Это единственная карточка</string>
     <string name="resetCommandDone">Приложение Infinitary сброшено. В следующий раз оно откроется на экране приветствия.</string>
     <string name="resetCommandHelp">Удаляет всё, что Infinitary хранит здесь, после того как вы подтвердите, что это вы.</string>

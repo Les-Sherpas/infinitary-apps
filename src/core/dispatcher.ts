@@ -1169,6 +1169,13 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
 
     "inf:card-links:show-decision": (linkId, on) => services.cardLinks.showDecision(linkId, on),
 
+    // Votes and notes from a card's links, for the author's windows alone (docs/card-links.md).
+    "inf:card-link-input:counts": () => services.cardLinkInput.counts(),
+
+    "inf:card-link-input:card": (cardId) => services.cardLinkInput.input(cardId),
+
+    "inf:card-link-input:remove": (cardId, noteId) => services.cardLinkInput.remove(cardId, noteId),
+
     "inf:settings:dictation:get": () => services.settings.getDictation(),
     "inf:settings:dictation:set": (setting) => {
       services.settings.setDictation(setting);

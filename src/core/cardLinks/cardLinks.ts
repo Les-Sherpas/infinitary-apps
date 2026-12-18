@@ -22,7 +22,7 @@ import {
   sealJson,
   shareKeys,
 } from "@shared/share/sealing";
-import { SHARED_CARD_MAX_BYTES, sharedCardSchema } from "@shared/share/sharedCard";
+import { SHARED_CARD_MAX_BYTES, type SharedCard, sharedCardSchema } from "@shared/share/sharedCard";
 import { type CardFileReader, cardCopy, cardDigest } from "./cardCopy";
 import type { CardLinkRow, CardLinkStore } from "./cardLinkStore";
 import { shareFingerprint } from "./fingerprint";
@@ -57,6 +57,13 @@ export type CardLinksDeps = {
   readFile: CardFileReader;
   now: () => number;
   emit: (view: CardLinksView) => void;
+  /**
+   * A copy left, by Create link or Update link: what it offers votes on, so votes and notes that come in can be read
+   * against it (`CardLinkInput.shared`).
+   */
+  shared?: (row: CardLinkRow, copy: Pick<SharedCard, "html" | "buttons">) => Promise<void>;
+  /** Purge task data removed cards: what came in for them goes too (`CardLinkInput.forgetGoneCards`). */
+  cardsGone?: () => void;
 };
 
 export class CardLinks {
@@ -198,7 +205,13 @@ export class CardLinks {
     look: ShareLook,
     linkKey: Uint8Array,
   ): Promise<
-    | { ok: true; bytes: Uint8Array<ArrayBuffer>; title: string; choices: ShareChoices }
+    | {
+        ok: true;
+        bytes: Uint8Array<ArrayBuffer>;
+        title: string;
+        choices: ShareChoices;
+        shared: SharedCard;
+      }
     | { ok: false; refusal: CardLinkRefusal }
   > {
     const copy = this.copyOf(card, choices, look);
@@ -207,7 +220,13 @@ export class CardLinks {
     const keys = await shareKeys(linkKey);
     const bytes = await seal(keys.card, new TextEncoder().encode(JSON.stringify(shared.data)));
     if (bytes.length > SHARED_CARD_MAX_BYTES) return { ok: false, refusal: "too-big" };
-    return { ok: true, bytes, title: shared.data.title, choices: copy.choices };
+    return {
+      ok: true,
+      bytes,
+      title: shared.data.title,
+      choices: copy.choices,
+      shared: shared.data,
+    };
   }
 
   /** Create link: the one press, beside Update link, that sends a card. */
@@ -252,6 +271,7 @@ export class CardLinks {
       };
       this.deps.store.add(row);
       this.deps.store.firstLinkMade(at);
+      await this.deps.shared?.(row, sealed.shared);
       // A past card shared after it was answered: its page closes voting from the start.
       const answered = this.deps.answeredWith(cardId);
       if (answered) {
@@ -290,6 +310,8 @@ export class CardLinks {
         version: replaced.value.version,
         at: this.deps.now(),
       });
+      const updated = this.deps.store.get(row.id);
+      if (updated) await this.deps.shared?.(updated, sealed.shared);
       this.changed();
       const now = this.deps.store.get(row.id);
       return now ? { ok: true, link: this.viewOf(now) } : { ok: false, refusal: "gone" };
@@ -399,6 +421,7 @@ export class CardLinks {
         const answer = await this.deps.client.end(row.id, row.owner);
         if (answer.ok) this.deps.store.remove(row.id);
       }
+      this.deps.cardsGone?.();
       this.changed();
     });
   }

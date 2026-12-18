@@ -890,6 +890,8 @@ export class Shell {
     // Each computer out of reach over this Mac's own SSH is tried at once.
     core?.services.sshConnections.resume();
     core?.services.resetFarewells.resume();
+    // Each shared card's owner connection opens again and reads what came in while asleep.
+    core?.services.cardLinkInput.resumed();
   }
 
   /** The Mac goes to sleep: no SSH connection is tried until it wakes. */

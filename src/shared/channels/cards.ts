@@ -10,6 +10,11 @@ import {
   taskFileRefSchema,
 } from "../cardFiles";
 import {
+  cardLinkInputCountsSchema,
+  cardLinkInputSchema,
+  cardLinkNoteRemovedSchema,
+} from "../cardLinkInput";
+import {
   cardLinkEndResultSchema,
   cardLinkResultSchema,
   cardLinksViewSchema,
@@ -479,5 +484,30 @@ export const cardChannels = {
     reach: "views",
     request: z.tuple([z.string().min(1).max(64), z.boolean()]),
     response: cardLinkResultSchema,
+  },
+  // What came in from a card's links (docs/card-links.md, "What came in from the link"): strangers' words, read by the
+  // author's windows alone; no agent, prompt, search or report reads it.
+  // Which cards have votes and notes from their links, and how many; never the words.
+  "inf:card-link-input:counts": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: cardLinkInputCountsSchema,
+  },
+  "inf:card-link-input:card": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([z.string().min(1).max(128)]),
+    response: cardLinkInputSchema,
+  },
+  // The author's Remove: the share service deletes the note with its replies, and the app forgets them.
+  "inf:card-link-input:remove": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([z.string().min(1).max(128), z.string().min(1).max(64)]),
+    response: cardLinkNoteRemovedSchema,
   },
 } as const satisfies Record<string, ChannelDeclaration>;

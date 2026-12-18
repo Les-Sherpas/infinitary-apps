@@ -1,11 +1,15 @@
 import { cardBodyMarkup, escapeHtml } from "@shared/cardBodyMarkup";
 import { cardTypefaceNames } from "@shared/cardPictures";
-import { SRCDOC_FRAME_CSP } from "@shared/plugins/containment";
+import { frameCsp, SRCDOC_FONT_SOURCE, SRCDOC_FRAME_CSP } from "@shared/plugins/containment";
 import {
   buildFrameDocument,
   FRAME_TEMPLATE_MAX_BYTES,
   type FrameTheme,
 } from "@shared/plugins/frameDocument";
+import {
+  FRAME_VOTE_AUTHOR_SCRIPT,
+  FRAME_VOTE_AUTHOR_SHA256,
+} from "@shared/plugins/frameVoteScript";
 import { frameStylesheet } from "../plugins/frames/frameStylesheet";
 import { CARD_SIZES } from "./cardGeometry";
 
@@ -32,6 +36,9 @@ import { CARD_SIZES } from "./cardGeometry";
  * kept font named some way the vehicle test missed loads nothing there.
  */
 export const PROTOTYPE_FRAME_CSP = SRCDOC_FRAME_CSP;
+
+/** A shared card's srcdoc policy: the bridge and the author's vote drawing, nothing else. */
+const SHARED_CARD_FRAME_CSP = frameCsp([FRAME_VOTE_AUTHOR_SHA256], SRCDOC_FONT_SOURCE);
 
 export { cardBodyHtml, cardBodyMarkup, escapeHtml } from "@shared/cardBodyMarkup";
 
@@ -74,9 +81,12 @@ export function buildPrototypeSrcdoc(
   theme: FrameTheme,
   marks: readonly number[] = [],
   fontStyle = "",
+  votes = false,
 ): string {
   return buildFrameDocument({
-    csp: PROTOTYPE_FRAME_CSP,
+    // A shared card also runs the author's vote drawing, the app's own pinned script (docs/card-links.md).
+    csp: votes ? SHARED_CARD_FRAME_CSP : PROTOTYPE_FRAME_CSP,
+    ...(votes ? { script: FRAME_VOTE_AUTHOR_SCRIPT } : {}),
     theme,
     // The window's chosen fonts and color theme, after the tokens they set (docs/fonts.md, docs/themes.md).
     style: fontStyle ? `${cardStylesheet()}\n${fontStyle}` : cardStylesheet(),

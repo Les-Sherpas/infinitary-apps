@@ -46,6 +46,8 @@
   "commandCardsFindWords": "поиск, искать, слова, текст, совпадение, выделить",
   "commandCardsGoTo": "Перейти к карточке",
   "commandCardsGoToWords": "переключить, открыть, перейти, список",
+  "commandCardsLinkInput": "Показать, что пришло по ссылке",
+  "commandCardsLinkInputWords": "голоса, заметки, люди, комментарии, ссылка, веб",
   "commandCardsMaximize": "Развернуть или восстановить карточку",
   "commandCardsMaximizeWords": "полный, экран, увеличить, развернуть, больше",
   "commandCardsMinimize": "Свернуть карточку",

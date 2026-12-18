@@ -1251,6 +1251,78 @@
       <string>%1$ld جزء آخر أُسقط</string>
     </dict>
   </dict>
+  <key>cardLinkNoteCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>%1$ld ملاحظة</string>
+      <key>one</key>
+      <string>ملاحظة واحدة</string>
+      <key>two</key>
+      <string>ملاحظتان</string>
+      <key>few</key>
+      <string>%1$ld ملاحظات</string>
+      <key>many</key>
+      <string>%1$ld ملاحظة</string>
+      <key>other</key>
+      <string>%1$ld ملاحظة</string>
+    </dict>
+  </dict>
+  <key>cardLinkVoteCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>%1$ld صوت</string>
+      <key>one</key>
+      <string>صوت واحد</string>
+      <key>two</key>
+      <string>صوتان</string>
+      <key>few</key>
+      <string>%1$ld أصوات</string>
+      <key>many</key>
+      <string>%1$ld صوتًا</string>
+      <key>other</key>
+      <string>%1$ld صوت</string>
+    </dict>
+  </dict>
+  <key>cardLinkVotesFromLink</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>%1$ld صوت من الرابط</string>
+      <key>one</key>
+      <string>صوت واحد من الرابط</string>
+      <key>two</key>
+      <string>صوتان من الرابط</string>
+      <key>few</key>
+      <string>%1$ld أصوات من الرابط</string>
+      <key>many</key>
+      <string>%1$ld صوتًا من الرابط</string>
+      <key>other</key>
+      <string>%1$ld صوت من الرابط</string>
+    </dict>
+  </dict>
   <key>cardNoteQueued</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

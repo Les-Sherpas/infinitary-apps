@@ -4,7 +4,9 @@ import { z } from "zod";
  * The vote drawing (INF-14427, docs/card-links.md, "Votes"): one script that runs inside a card's frame beside the
  * bridge and draws people's votes on the card's own questions - a share under each option, its count, which one is
  * yours - with a line under each question. The page a shared link opens runs it so people vote on the card itself,
- * and the app's own view of a shared card runs it read-only to show the author the same counts.
+ * and the app's own view of a shared card runs its author form (`FRAME_VOTE_AUTHOR_SCRIPT`) to show the author the
+ * counts beside each option while the card still answers as it always does: the author form picks nothing, takes no
+ * press and locks no field, and draws only numbers and the host's own words, never a name or a note.
  *
  * It is not part of the bridge: a frame that never shows votes never carries it, and the bridge's pinned hash and
  * every frame that pins it stay as they are. Its messages ride an envelope of their own (`infVotes`), which the
@@ -22,8 +24,9 @@ export const VOTE_OPTIONS_MAX = 64;
 /** The longest question name, option value or option words a vote message carries. */
 export const VOTE_WORD_MAX = 200;
 
-export const FRAME_VOTE_SCRIPT = `(function () {
-  var VERSION = 1, QUESTIONS = ${VOTE_QUESTIONS_MAX}, OPTIONS = ${VOTE_OPTIONS_MAX}, WORD = ${VOTE_WORD_MAX};
+function frameVoteScript(author: boolean): string {
+  return `(function () {
+  var VERSION = 1, QUESTIONS = ${VOTE_QUESTIONS_MAX}, OPTIONS = ${VOTE_OPTIONS_MAX}, WORD = ${VOTE_WORD_MAX}, AUTHOR = ${author};
   var state = null;
   var questions = [];
   var TYPED = 'input:not([type]),input[type=text],input[type=search],input[type=email],input[type=url],input[type=tel],input[type=number],input[type=password],input[type=date],input[type=time],input[type=datetime-local],input[type=month],input[type=week],textarea,[contenteditable]:not([contenteditable=false])';
@@ -50,6 +53,14 @@ export const FRAME_VOTE_SCRIPT = `(function () {
       if (!select.name || select.name.length > WORD || groups[select.name] || order.length >= QUESTIONS) return;
       var group = groups[select.name] = { name: select.name, many: select.multiple, options: [], controls: [], select: select };
       order.push(group);
+      // The author answers with the select itself: its options are only named, and the line under it says the counts.
+      if (AUTHOR) {
+        Array.prototype.forEach.call(select.options, function (option) {
+          if (!option.value || option.value.length > WORD || group.options.length >= OPTIONS) return;
+          group.options.push({ value: option.value, label: words(option) });
+        });
+        return;
+      }
       var list = document.createElement('div');
       list.setAttribute('data-inf-vote-list', '');
       Array.prototype.forEach.call(select.options, function (option) {
@@ -68,6 +79,7 @@ export const FRAME_VOTE_SCRIPT = `(function () {
     questions = order;
   }
   function lock() {
+    if (AUTHOR) return;
     Array.prototype.forEach.call(document.querySelectorAll(TYPED), function (field) {
       if ('readOnly' in field) field.readOnly = true; else field.setAttribute('contenteditable', 'false');
       field.setAttribute('aria-readonly', 'true');
@@ -89,6 +101,7 @@ export const FRAME_VOTE_SCRIPT = `(function () {
     return label && label.control && /^(radio|checkbox)$/.test(label.control.type) ? label.control : null;
   }
   document.addEventListener('click', function (event) {
+    if (AUTHOR) return;
     if (event.target.closest && event.target.closest('[data-inf-vote-act]')) {
       var act = event.target.closest('[data-inf-vote-act]');
       event.preventDefault(); event.stopImmediatePropagation();
@@ -110,6 +123,7 @@ export const FRAME_VOTE_SCRIPT = `(function () {
   }, true);
   // A radio group's arrow keys move the focus along the options and pick nothing; Space or Enter votes.
   document.addEventListener('keydown', function (event) {
+    if (AUTHOR) return;
     var control = event.target;
     if (!control || control.type !== 'radio' || !groupOf(control)) return;
     var group = groupOf(control), at = group.controls.indexOf(control);
@@ -134,6 +148,22 @@ export const FRAME_VOTE_SCRIPT = `(function () {
   function clear(root) {
     Array.prototype.forEach.call(root.querySelectorAll('[data-inf-vote-fill],[data-inf-vote-count],[data-inf-vote-under]'), function (el) { el.remove(); });
   }
+  function drawCount(row, mark, seen, value, most) {
+    var count = seen.counts[value] || 0;
+    var fill = document.createElement('span');
+    fill.setAttribute('data-inf-vote-fill', '');
+    fill.setAttribute('aria-hidden', 'true');
+    fill.style.inlineSize = (most ? Math.round(100 * count / most) : 0) + '%';
+    var number = document.createElement('span');
+    number.setAttribute('data-inf-vote-count', '');
+    number.textContent = seen.countWords[value] || String(count);
+    if (mark) {
+      (mark.querySelector('p') || mark).append(number);
+      return;
+    }
+    row.prepend(fill);
+    row.append(number);
+  }
   function draw() {
     clear(document);
     if (!state) return;
@@ -145,32 +175,29 @@ export const FRAME_VOTE_SCRIPT = `(function () {
       group.controls.forEach(function (control, index) {
         var value = group.options[index].value, mine = seen.mine.indexOf(value) >= 0;
         var row = control.getAttribute('data-inf-vote-option') ? control : rowOf(control);
+        var mark = markOf(control, value);
+        if (AUTHOR) {
+          if (!seen.shown) return;
+          row.setAttribute('data-inf-vote-row', '');
+          drawCount(row, mark, seen, value, most);
+          return;
+        }
         if ('checked' in control && control.type) control.checked = mine;
         row.setAttribute('data-inf-vote-row', '');
         if (mine) row.setAttribute('data-inf-vote-mine', ''); else row.removeAttribute('data-inf-vote-mine');
         control.setAttribute('aria-disabled', state.closed || state.readOnly ? 'true' : 'false');
-        var mark = markOf(control, value);
         if (mark) mark.toggleAttribute('data-inf-tradeoff-picked', mine);
         if (!seen.shown) return;
-        var count = seen.counts[value] || 0;
-        var fill = document.createElement('span');
-        fill.setAttribute('data-inf-vote-fill', '');
-        fill.setAttribute('aria-hidden', 'true');
-        fill.style.inlineSize = (most ? Math.round(100 * count / most) : 0) + '%';
-        var number = document.createElement('span');
-        number.setAttribute('data-inf-vote-count', '');
-        number.textContent = seen.countWords[value] || String(count);
-        if (mark) {
-          (mark.querySelector('p') || mark).append(number);
-          return;
-        }
-        row.prepend(fill);
-        row.append(number);
+        drawCount(row, mark, seen, value, most);
       });
       var under = document.createElement('div');
       under.setAttribute('data-inf-vote-under', '');
       var line = document.createElement('span');
       line.textContent = seen.line;
+      // The author's select keeps its own look, so its options' counts are named on the line under it.
+      if (AUTHOR && group.select && seen.shown) line.textContent += ' · ' + group.options.map(function (option) {
+        return option.label + ' ' + (seen.countWords[option.value] || String(seen.counts[option.value] || 0));
+      }).join(' · ');
       under.appendChild(line);
       (seen.acts || []).forEach(function (act) {
         var button = document.createElement('button');
@@ -180,7 +207,7 @@ export const FRAME_VOTE_SCRIPT = `(function () {
         button.textContent = act.label;
         under.appendChild(button);
       });
-      var last = group.select ? group.select.nextElementSibling : group.controls[group.controls.length - 1];
+      var last = group.select ? (AUTHOR ? group.select : group.select.nextElementSibling) : group.controls[group.controls.length - 1];
       var holder = last && (last.closest('fieldset') || (last.getAttribute('data-inf-vote-list') !== null ? last : rowOf(last)));
       if (holder) holder.after(under);
     });
@@ -205,8 +232,43 @@ export const FRAME_VOTE_SCRIPT = `(function () {
     '[data-inf-vote-typed]{opacity:.6;cursor:not-allowed}';
   document.head.appendChild(style);
   function start() { find(); lock(); post({ type: 'questions', questions: questions.map(function (group) { return { name: group.name, many: group.many, options: group.options }; }) }); }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  // The app swaps a revised card's markup into the frame it already has, so the author's drawing finds the questions
+  // again after any change but its own, and the host answers with the counts.
+  function own(node) {
+    return node.nodeType === 1 && (node.hasAttribute('data-inf-vote-fill') || node.hasAttribute('data-inf-vote-count') || node.hasAttribute('data-inf-vote-under'));
+  }
+  function watch() {
+    if (!AUTHOR || typeof MutationObserver !== 'function' || !document.body) return;
+    var again = 0;
+    new MutationObserver(function (records) {
+      var changed = records.some(function (record) {
+        return Array.prototype.some.call(record.addedNodes, function (node) { return !own(node); }) ||
+          Array.prototype.some.call(record.removedNodes, function (node) { return !own(node); });
+      });
+      if (!changed) return;
+      clearTimeout(again);
+      again = setTimeout(function () { start(); draw(); }, 50);
+    }).observe(document.body, { childList: true, subtree: true });
+  }
+  function begin() { start(); watch(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', begin); else begin();
 })();`;
+}
+
+/** The page's vote drawing, where a press votes. */
+export const FRAME_VOTE_SCRIPT = frameVoteScript(false);
+
+/**
+ * The author's form, which the app runs in a shared card's own frame: counts beside each option and a line under each
+ * question, nothing picked, every press and typed word left to the card as it always is.
+ */
+export const FRAME_VOTE_AUTHOR_SCRIPT = frameVoteScript(true);
+
+/**
+ * The author form's CSP hash, pinned as the bridge's is (`FRAME_BRIDGE_SHA256`): a frame built in the window names it
+ * in its policy without hashing at run time. `frameVoteScript.test.ts` fails when an edit moves it; re-pin it then.
+ */
+export const FRAME_VOTE_AUTHOR_SHA256 = "sha256-i4GLGTTPBRZdib4IVL3o0s9MQuoFoduv1owWakPM+8E=";
 
 /** The words a vote message may carry: an option's label is the words of its row, cut where the script cuts them. */
 const voteWordSchema = z.string().max(VOTE_WORD_MAX);

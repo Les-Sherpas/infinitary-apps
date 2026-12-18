@@ -348,8 +348,32 @@
   "cardLeaveHide": "Ẩn",
   "cardLeaveHidePanelRest": "Ẩn · chế độ xem vẫn có thể mở lại",
   "cardLeaveHideRest": "Ẩn · tác vụ vẫn tiếp tục",
+  "cardLinkInputEmpty": "Chưa có gì đến từ liên kết.",
+  "cardLinkInputLead": "Những người có liên kết đã viết những điều này. Tên là do họ tự nhập và chưa ai kiểm tra.",
+  "cardLinkInputOpen": "Từ liên kết: {counts}",
+  "cardLinkInputTitle": "Từ liên kết",
+  "cardLinkInputVotes": "Phiếu bầu",
+  "cardLinkNoteCount": {
+    "plural": "count",
+    "other": "{count} ghi chú"
+  },
+  "cardLinkNoteOnCard": "Về cả thẻ",
+  "cardLinkNoteOnPicture": "Về một hình ảnh",
+  "cardLinkNoteOnWords": "Về “{excerpt}”",
+  "cardLinkNoteQuote": "Một người xem liên kết, {who}, đã viết: “{text}”",
+  "cardLinkNoteRemove": "Gỡ",
+  "cardLinkNoteRemoveFailed": "Không kết nối được với dịch vụ chia sẻ. Ghi chú chưa được gỡ.",
+  "cardLinkNoteUse": "Dùng trong câu trả lời của tôi",
   "cardLinkRefused": "Infinitary không mở địa chỉ này",
   "cardLinkRefusedDismiss": "Bỏ qua",
+  "cardLinkVoteCount": {
+    "plural": "count",
+    "other": "{count} phiếu"
+  },
+  "cardLinkVotesFromLink": {
+    "plural": "count",
+    "other": "{count} phiếu từ liên kết"
+  },
   "cardModelAndEffort": "{model} · Suy luận: {level}",
   "cardModelCreditsMove": "Chuyển thuyền phó của bạn sang {model} cho đến lúc đó?",
   "cardModelCreditsOthers": "Các mô hình khác của tài khoản vẫn còn hạn mức, và tin nhắn của bạn được giữ lại.",

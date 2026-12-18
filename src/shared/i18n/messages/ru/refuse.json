@@ -65,5 +65,6 @@
   "refuseThisCardIsPlayingNoSound": "Эта карточка не воспроизводит звук",
   "refuseThisCardIsWorking": "Эта карточка ещё выполняет действие",
   "refuseThisCardTakesNoReply": "Эта карточка не принимает ответов",
+  "refuseThisCardWasNeverShared": "Этой карточкой никогда не делились по ссылке",
   "refuseThisIsTheOnlyCard": "Это единственная карточка"
 }

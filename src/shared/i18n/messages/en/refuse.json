@@ -65,5 +65,6 @@
   "refuseThisCardIsPlayingNoSound": "This card is not playing a sound",
   "refuseThisCardIsWorking": "This card is working",
   "refuseThisCardTakesNoReply": "This card takes no reply",
+  "refuseThisCardWasNeverShared": "This card was never shared as a link",
   "refuseThisIsTheOnlyCard": "This is the only card"
 }

@@ -1,4 +1,5 @@
 import { FRAME_BRIDGE_SHA256 } from "./plugins/frameScript";
+import { FRAME_VOTE_AUTHOR_SHA256 } from "./plugins/frameVoteScript";
 
 /**
  * The renderer Content-Security-Policy, per docs/architecture.md section 4.
@@ -11,9 +12,10 @@ import { FRAME_BRIDGE_SHA256 } from "./plugins/frameScript";
  * the design system's typefaces it serves to every frame and the project
  * fonts a preview names, and img-src admits the verified card pictures it
  * serves (card pictures, phase 2). Card-body
- * srcdoc documents inherit this policy - the script hash permits exactly
- * the app's own frame bridge inside those frames and nothing else (see
- * docs/live-prototype-security.md).
+ * srcdoc documents inherit this policy - the two script hashes permit
+ * exactly the app's own frame bridge and, on a shared card, its own
+ * drawing of the link's vote counts inside those frames and nothing else
+ * (see docs/live-prototype-security.md).
  */
 export const APP_MODEL_SCHEME = "app-model";
 
@@ -29,7 +31,7 @@ export const APP_FRAME_SCHEME = "app-frame";
 
 export const PRODUCTION_CSP =
   "default-src 'none'; " +
-  `script-src 'self' 'wasm-unsafe-eval' '${FRAME_BRIDGE_SHA256}'; ` +
+  `script-src 'self' 'wasm-unsafe-eval' '${FRAME_BRIDGE_SHA256}' '${FRAME_VOTE_AUTHOR_SHA256}'; ` +
   "style-src 'self' 'unsafe-inline'; " +
   `img-src 'self' data: ${APP_FRAME_SCHEME}:; ` +
   `font-src 'self' ${APP_FRAME_SCHEME}:; ` +
@@ -44,7 +46,7 @@ export const PRODUCTION_CSP =
 /**
  * Dev builds load from the Vite dev server: react fast-refresh injects an
  * inline preamble script and HMR needs the websocket, so those two
- * allowances are added in dev only. The script hash is dropped there - a
+ * allowances are added in dev only. The script hashes are dropped there - a
  * hash's presence makes browsers ignore 'unsafe-inline', which would break
  * the preamble; 'unsafe-inline' covers the frame bridge in dev anyway.
  * The packaged app never sees this policy.
@@ -53,7 +55,7 @@ export function buildCsp(dev?: { devServerOrigin: string }): string {
   if (!dev) return PRODUCTION_CSP;
   const wsOrigin = dev.devServerOrigin.replace(/^http/, "ws");
   return PRODUCTION_CSP.replace(
-    `script-src 'self' 'wasm-unsafe-eval' '${FRAME_BRIDGE_SHA256}'`,
+    `script-src 'self' 'wasm-unsafe-eval' '${FRAME_BRIDGE_SHA256}' '${FRAME_VOTE_AUTHOR_SHA256}'`,
     "script-src 'self' 'wasm-unsafe-eval' 'unsafe-inline'",
   ).replace(
     `connect-src 'self' ${APP_MODEL_SCHEME}:`,
