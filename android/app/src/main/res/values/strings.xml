@@ -2675,6 +2675,8 @@
     <string name="integrationsGoogleTurnOnSteps">Press Turn on in Google Cloud, then Next and Enable on Google\'s page. Infinitary checks again when you come back.</string>
     <string name="integrationsGoogleWithoutDrive">Drive, Docs and Sheets not added</string>
     <string name="integrationsGoogleWithoutDriveDetail">Your Google sign-in leaves out Drive, Docs and Sheets. Gmail and Calendar keep working. To add them, sign in again and press Select all on Google\'s page.</string>
+    <string name="integrationsGroupNone">%1$s has no actions in that group that one press sets.</string>
+    <string name="integrationsGroupSendsAsk">A send reaches other people, so a group press only sets sends to Asks you. Set one send on its own to allow it.</string>
     <string name="integrationsMcpAdd">Add %1$s</string>
     <string name="integrationsMcpBlocked">Blocked by your organization</string>
     <string name="integrationsMcpBlockedDetail">Your organization\'s policy does not allow this MCP server, so it does not start. Its keys and sign-in are kept. Remove it, or ask your organization to allow it.</string>
@@ -6526,6 +6528,7 @@
     <string name="settingsIntegrationsConnectionsTitle">Connections</string>
     <string name="settingsIntegrationsCopying">Copying...</string>
     <string name="settingsIntegrationsData">Data</string>
+    <string name="settingsIntegrationsDestructive">Destructive</string>
     <plurals name="settingsIntegrationsDirectionYesCount">
         <item quantity="one">%1$s direction</item>
         <item quantity="other">%1$s directions</item>
@@ -6535,6 +6538,23 @@
     <string name="settingsIntegrationsDirectionYesProject">For %1$s</string>
     <string name="settingsIntegrationsDirectionYeses">Allowed by your directions</string>
     <string name="settingsIntegrationsDirectionYesesNote">A crewmate\'s write goes without asking when it names one whose words cover it.</string>
+    <string name="settingsIntegrationsFind">Find an action</string>
+    <string name="settingsIntegrationsFindNone">No action matches.</string>
+    <string name="settingsIntegrationsFindPlaceholder">Name or words</string>
+    <string name="settingsIntegrationsGroupAddedLater">Added later: %1$s</string>
+    <string name="settingsIntegrationsGroupAllDestructive">Each destructive action keeps its own rule; set it on its own line</string>
+    <string name="settingsIntegrationsGroupChanges">Changes</string>
+    <plurals name="settingsIntegrationsGroupDestructive">
+        <item quantity="one">%1$s destructive keeps its own rule</item>
+        <item quantity="other">%1$s destructive keep their own rule</item>
+    </plurals>
+    <string name="settingsIntegrationsGroupMixed">Mixed: %1$s of %2$s allowed</string>
+    <string name="settingsIntegrationsGroupNoneOn">Turn an action on to change this group\'s approval</string>
+    <string name="settingsIntegrationsGroupNote">Sets every action in this group, except destructive ones</string>
+    <string name="settingsIntegrationsGroupNoteSends">Sends reach other people, so this sets them all to Asks you; allow one on its own line</string>
+    <string name="settingsIntegrationsGroupReads">Reads</string>
+    <string name="settingsIntegrationsGroupRuleLabel">%1$s: %2$s</string>
+    <string name="settingsIntegrationsGroupSends">Sends</string>
     <plurals name="settingsIntegrationsHomeLine">
         <item quantity="one">The first mate’s computer. Your first mate and your crew on every computer reach %2$s through this sign-in.</item>
         <item quantity="other">The first mate’s computer. Your first mate and your crew on every computer reach %2$s through these sign-ins.</item>

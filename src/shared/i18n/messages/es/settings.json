@@ -1248,6 +1248,7 @@
   "settingsIntegrationsConnectionsTitle": "Conexiones",
   "settingsIntegrationsCopying": "Copiando...",
   "settingsIntegrationsData": "Datos",
+  "settingsIntegrationsDestructive": "Destructiva",
   "settingsIntegrationsDirectionYesCount": {
     "plural": "count",
     "one": "{count} directriz",
@@ -1259,6 +1260,25 @@
   "settingsIntegrationsDirectionYesProject": "Para {project}",
   "settingsIntegrationsDirectionYeses": "Permitido por tus directrices",
   "settingsIntegrationsDirectionYesesNote": "Una escritura de un tripulante se hace sin preguntar cuando nombra una directriz cuyas palabras la cubren.",
+  "settingsIntegrationsFind": "Buscar una acción",
+  "settingsIntegrationsFindNone": "Ninguna acción coincide.",
+  "settingsIntegrationsFindPlaceholder": "Nombre o palabras",
+  "settingsIntegrationsGroupAddedLater": "Añadidas después: {rule}",
+  "settingsIntegrationsGroupAllDestructive": "Cada acción destructiva mantiene su propia regla; fíjala en su propia línea",
+  "settingsIntegrationsGroupChanges": "Cambios",
+  "settingsIntegrationsGroupDestructive": {
+    "plural": "count",
+    "one": "{count} destructiva mantiene su propia regla",
+    "many": "{count} de destructivas mantienen su propia regla",
+    "other": "{count} destructivas mantienen su propia regla"
+  },
+  "settingsIntegrationsGroupMixed": "Mixto: {allowed} de {count} permitidas",
+  "settingsIntegrationsGroupNoneOn": "Activa una acción para cambiar la aprobación de este grupo",
+  "settingsIntegrationsGroupNote": "Fija cada acción de este grupo, salvo las destructivas",
+  "settingsIntegrationsGroupNoteSends": "Los envíos llegan a otras personas, así que esto los fija todos en «Te pregunta»; permite uno en su propia línea",
+  "settingsIntegrationsGroupReads": "Lecturas",
+  "settingsIntegrationsGroupRuleLabel": "{group}: {rule}",
+  "settingsIntegrationsGroupSends": "Envíos",
   "settingsIntegrationsHomeLine": {
     "plural": "count",
     "one": "La computadora del primer oficial. Tu primer oficial y tu tripulación en cada computadora llegan a {hosts} con este inicio de sesión.",

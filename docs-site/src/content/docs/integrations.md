@@ -283,6 +283,13 @@ Under an action, each place you chose **Always allow here** for has a **Remove**
 On GitHub, GitLab and Bitbucket, the row also lists each project whose directions you gave your first mate can let a crewmate's change go, and how many, with **Show** to read them in Knowledge.
 The switch beside an action turns it off, and then nobody can run it.
 
+An open row groups its actions under **Reads**, **Changes** and **Sends**, each with how many actions it holds and one rule for the whole group: **Asks you**, **Always allowed**, or **Mixed** with how many are allowed.
+Press it to set every action in the group at once; you can still set any action on its own line afterwards.
+An action its MCP server marks **Destructive** keeps its own rule, and the **Sends** group only sets its actions to **Asks you**, because a send reaches other people: allow a send on its own line.
+After you set **Reads** or **Changes** to **Always allowed**, an action the server adds later takes that rule at once, unless the server marks it destructive, and the group's line says **Added later: Always allowed** for as long as it holds.
+An action you set with the group's rule or on its own line asks you again when its description changes; one the server added later keeps following its group's rule.
+A server with many actions starts with its groups folded under **Find an action**, which shows only the actions whose name holds your words; a group's rule still sets the whole group.
+
 When your first mate or a crewmate uses an action that asks you, Infinitary puts up its own approval card.
 The card shows exactly what would run, and the reason it was given.
 A crewmate's change on GitHub, GitLab or Bitbucket that waits for you comes on the same card, under the same choices, whichever way the crewmate made it.

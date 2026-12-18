@@ -118,6 +118,8 @@
   "integrationsGoogleTurnOnSteps": "「Google Cloud でオンにする」を押し、Google のページで Next、Enable の順に押してください。戻ってくると Infinitary がもう一度確認します。",
   "integrationsGoogleWithoutDrive": "ドライブ、ドキュメント、スプレッドシートは未追加",
   "integrationsGoogleWithoutDriveDetail": "Google のサインインにドライブ、ドキュメント、スプレッドシートが含まれていません。Gmail とカレンダーはそのまま使えます。追加するには、もう一度サインインし、Google のページで Select all を押してください。",
+  "integrationsGroupNone": "{name} のそのグループには、一括設定できる操作がありません。",
+  "integrationsGroupSendsAsk": "送信はほかの人に届くため、グループの一括設定では送信を「確認する」にしかできません。許可するときは送信ごとに個別に設定してください。",
   "integrationsMcpAdd": "{name} を追加",
   "integrationsMcpBlocked": "組織がブロック中",
   "integrationsMcpBlockedDetail": "組織のポリシーがこの MCP サーバーを許可していないため、起動しません。キーとサインインは保持されます。削除するか、許可するよう組織に依頼してください。",

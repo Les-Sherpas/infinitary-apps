@@ -1248,6 +1248,7 @@
   "settingsIntegrationsConnectionsTitle": "Conexões",
   "settingsIntegrationsCopying": "Copiando...",
   "settingsIntegrationsData": "Dados",
+  "settingsIntegrationsDestructive": "Destrutiva",
   "settingsIntegrationsDirectionYesCount": {
     "plural": "count",
     "one": "{count} diretriz",
@@ -1259,6 +1260,25 @@
   "settingsIntegrationsDirectionYesProject": "Para {project}",
   "settingsIntegrationsDirectionYeses": "Permitido pelas suas diretrizes",
   "settingsIntegrationsDirectionYesesNote": "Uma escrita de um tripulante é feita sem perguntar quando ele cita uma diretriz cujas palavras a cobrem.",
+  "settingsIntegrationsFind": "Encontrar uma ação",
+  "settingsIntegrationsFindNone": "Nenhuma ação corresponde.",
+  "settingsIntegrationsFindPlaceholder": "Nome ou palavras",
+  "settingsIntegrationsGroupAddedLater": "Adicionadas depois: {rule}",
+  "settingsIntegrationsGroupAllDestructive": "Cada ação destrutiva mantém a própria regra; defina-a na própria linha",
+  "settingsIntegrationsGroupChanges": "Alterações",
+  "settingsIntegrationsGroupDestructive": {
+    "plural": "count",
+    "one": "{count} destrutiva mantém a própria regra",
+    "many": "{count} de destrutivas mantêm a própria regra",
+    "other": "{count} destrutivas mantêm a própria regra"
+  },
+  "settingsIntegrationsGroupMixed": "Misto: {allowed} de {count} permitidas",
+  "settingsIntegrationsGroupNoneOn": "Ative uma ação para mudar a aprovação deste grupo",
+  "settingsIntegrationsGroupNote": "Define todas as ações deste grupo, exceto as destrutivas",
+  "settingsIntegrationsGroupNoteSends": "Envios chegam a outras pessoas, então isto define todos como “Pergunta a você”; permita um na própria linha",
+  "settingsIntegrationsGroupReads": "Leituras",
+  "settingsIntegrationsGroupRuleLabel": "{group}: {rule}",
+  "settingsIntegrationsGroupSends": "Envios",
   "settingsIntegrationsHomeLine": {
     "plural": "count",
     "one": "O computador do imediato. Seu imediato e sua tripulação em todos os computadores chegam ao {hosts} por este login.",
