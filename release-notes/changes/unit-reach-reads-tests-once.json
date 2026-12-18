@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "unit-reach-reads-tests-once",
+      "reason": "Build and test tooling only: the unit test chooser reads and parses each test file once per process instead of on every call, so its own test runs in about a tenth of the time."
+    }
+  ]
+}
