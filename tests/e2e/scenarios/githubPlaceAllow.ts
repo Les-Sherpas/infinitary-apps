@@ -66,10 +66,12 @@ export const GITHUB_LATER_CALLS = [
   { method: "DELETE", path: "/repos/octo/meterlab/issues/comments/1" },
 ] as const;
 
-type GitHubCall = { method: string; path: string; body?: string };
+/** One call of GitHub's `write`, or of its `read` where `action` says so. */
+type GitHubCall = { action?: "read"; method: string; path: string; body?: string };
 
 function commandOf(call: GitHubCall, reason: string): string {
-  return `${INTEGRATIONS_COMMAND} call GitHub write '${JSON.stringify(call)}' --reason '${reason}'`;
+  const { action = "write", ...input } = call;
+  return `${INTEGRATIONS_COMMAND} call GitHub ${action} '${JSON.stringify(input)}' --reason '${reason}'`;
 }
 
 /**
@@ -129,6 +131,23 @@ function githubWrites(marker: string, reason: string, calls: readonly GitHubCall
     };
 }
 
+/**
+ * The crew's mode on an integration call (INF-8232's plan, part 6,
+ * `integration-crew-mode.spec.ts`): a crewmate reads one issue on GitHub,
+ * then files one, each through the integrations command.
+ */
+export const GITHUB_MODE_MARKER =
+  "read the open meter issue, then file the meter readings through GitHub";
+export const GITHUB_MODE_REASON = "File the meter readings you asked for in meterlab.";
+export const GITHUB_MODE_CALLS = [
+  { action: "read", method: "GET", path: `/repos/octo/meterlab/issues/${STUB_OPEN_ISSUE}` },
+  {
+    method: "POST",
+    path: "/repos/octo/meterlab/issues",
+    body: JSON.stringify({ title: "Meter readings" }),
+  },
+] as const;
+
 export const githubPlaceAllow = githubWrites(
   GITHUB_PLACE_MARKER,
   GITHUB_PLACE_REASON,
@@ -144,3 +163,50 @@ export const githubLaterCalls = githubWrites(
   GITHUB_LATER_REASON,
   GITHUB_LATER_CALLS,
 );
+export const githubCrewMode = githubWrites(
+  GITHUB_MODE_MARKER,
+  GITHUB_MODE_REASON,
+  GITHUB_MODE_CALLS,
+);
+
+/**
+ * The same write through the `github_write` tool (INF-8232's plan, part 6:
+ * "The same holds for github_write's kept writes"): a crewmate whose brief
+ * carries this marker files one issue with `github_write` and its reason,
+ * reports that it waits on the card it was given, and reports again once the
+ * captain's click is answered.
+ */
+export const GITHUB_TOOL_MODE_MARKER = "file the meter readings with the GitHub write tool";
+export const GITHUB_TOOL_MODE_REPORT = "The GitHub write tool answered.";
+export const githubToolCrewMode: Scenario =
+  () =>
+  ({ body, isFirstmate, wantsStream }) => {
+    if (isFirstmate || !wantsStream || !body.includes(GITHUB_TOOL_MODE_MARKER)) return undefined;
+    const [, write] = GITHUB_MODE_CALLS;
+    const { user, results, tail } = sinceLastUser(body);
+    if (calledTool(tail, "report")) return { text: "Waiting for the captain." };
+    if (!calledTool(body, "github_write"))
+      return { calls: [{ name: "github_write", args: { ...write, reason: GITHUB_MODE_REASON } }] };
+    if (user.includes(WRITE_ANSWERED_LEAD))
+      return { calls: [{ name: "report", args: { text: GITHUB_TOOL_MODE_REPORT } }] };
+    const ask = /approval card for ask (ia[a-f0-9]+)/.exec(results.join("\n"))?.[1];
+    return {
+      calls: [
+        {
+          name: "report",
+          args: {
+            text: results.join("\n"),
+            summary: "The issue waits on the app's approval card.",
+            ...(ask
+              ? {
+                  waiting_on_captain: {
+                    reason: "Choose whether the issue may be filed",
+                    card_id: `integration-ask-${ask}`,
+                  },
+                }
+              : {}),
+          },
+        },
+      ],
+    };
+  };
