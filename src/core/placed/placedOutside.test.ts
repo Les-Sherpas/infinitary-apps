@@ -464,7 +464,8 @@ describe("the files command between this Mac and a computer that runs work", () 
       `${FILES_COMMAND} get home:${join(home.paths.accountsDir, "registry.json")}`,
       `${FILES_COMMAND} get home:~/Documents/letter.txt`,
     ]);
-    expect(systemOf(api.requests[requests])).toContain(
+    // The computers paragraph rides the first turn, never the stamped prompt (INF-13309 finding 6).
+    expect(firstTurnOf(api.requests[requests])).toContain(
       `To read a file on another of these computers, copy it with ${FILES_COMMAND} in your shell`,
     );
     expect(computers?.output).toContain("MacBook Pro");
@@ -1291,6 +1292,15 @@ function shellCommand(command: string) {
 
 function systemOf(request: StubRequest | undefined): string {
   return (request?.body.system ?? []).map((block) => block.text ?? "").join("\n");
+}
+
+/** The text of a request's first message: the turn that opened the conversation. */
+function firstTurnOf(request: StubRequest | undefined): string {
+  const content = request?.body.messages?.[0]?.content;
+  if (typeof content === "string") return content;
+  return Array.isArray(content)
+    ? (content as { text?: string }[]).map((block) => block.text ?? "").join("\n")
+    : "";
 }
 
 /** What the shell answered the model's last command, as its next request carries it. */

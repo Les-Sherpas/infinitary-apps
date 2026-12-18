@@ -388,7 +388,7 @@ describe("the crewmate's contract across an upgrade", () => {
       async open(
         instructions: string,
         tools: BoundTool[],
-        options: { resume?: string; stamped?: boolean } = {},
+        options: { resume?: string; stamped?: boolean; build?: string } = {},
       ) {
         const session = await sessions.open(
           codingSpec({
@@ -399,7 +399,7 @@ describe("the crewmate's contract across an upgrade", () => {
             tools,
             ...(options.stamped === false
               ? {}
-              : { stamp: crewmateContractStamp(instructions, tools) }),
+              : { stamp: crewmateContractStamp(instructions, tools, options.build) }),
             ...(options.resume
               ? { resume: { backend: "claude", sessionId: options.resume } as const }
               : {}),
@@ -437,13 +437,21 @@ describe("the crewmate's contract across an upgrade", () => {
       resume: started.id,
     });
     expect(gained.id).not.toBe(started.id);
-    expect(gained.renewal).toEqual({ from: started.id, changed: ["prompt"] });
+    expect(gained.renewal).toEqual({
+      from: started.id,
+      changed: ["prompt"],
+      parts: { tools: true },
+    });
     expect(gained.resumed).toBeUndefined();
     const lost = await c.open("Crewmate prompt v1.", [tools[0] as BoundTool], {
       resume: started.id,
     });
     expect(lost.id).not.toBe(started.id);
-    expect(lost.renewal).toEqual({ from: started.id, changed: ["prompt"] });
+    expect(lost.renewal).toEqual({
+      from: started.id,
+      changed: ["prompt"],
+      parts: { tools: true },
+    });
     expect(lost.resumed).toBeUndefined();
     // A tool it had, described differently: the client would serve the old words.
     const reworded = await c.open(
@@ -452,7 +460,11 @@ describe("the crewmate's contract across an upgrade", () => {
       { resume: started.id },
     );
     expect(reworded.id).not.toBe(started.id);
-    expect(reworded.renewal).toEqual({ from: started.id, changed: ["prompt"] });
+    expect(reworded.renewal).toEqual({
+      from: started.id,
+      changed: ["prompt"],
+      parts: { tools: true },
+    });
     expect(reworded.resumed).toBeUndefined();
     const upgraded = await c.open(
       "Crewmate prompt v2.",
@@ -460,7 +472,46 @@ describe("the crewmate's contract across an upgrade", () => {
       { resume: reworded.id },
     );
     expect(upgraded.id).not.toBe(reworded.id);
-    expect(upgraded.renewal).toEqual({ from: reworded.id, changed: ["prompt"] });
+    expect(upgraded.renewal).toEqual({
+      from: reworded.id,
+      changed: ["prompt"],
+      parts: { words: true },
+    });
+  });
+
+  // INF-13309's finding 6: 61 crew conversations restarted on Dec 13 told
+  // "the app was updated" when it was not. A renewal names an update only
+  // when the builds it started and resumes under are both known and differ.
+  it("says whether the app was updated only from the builds it started and resumes under", async () => {
+    const c = conversations();
+    const tools = [tool("report", "Report v1.")];
+    const build = "0.8.19-alpha.182@aaaaaaaa";
+    const started = await c.open("Crewmate prompt v1.", tools, { build });
+    const same = await c.open("Crewmate prompt v1.", tools, { resume: started.id, build });
+    expect(same).toMatchObject({ id: started.id, renewal: undefined });
+    // Its words moved under the same build: a setting or a fact of the task.
+    const setting = await c.open("Crewmate prompt v2.", tools, { resume: started.id, build });
+    expect(setting.renewal).toEqual({
+      from: started.id,
+      changed: ["prompt"],
+      parts: { update: false, words: true },
+    });
+    const updated = await c.open("Crewmate prompt v3.", tools, {
+      resume: setting.id,
+      build: "0.8.20-alpha.1@bbbbbbbb",
+    });
+    expect(updated.renewal).toEqual({
+      from: setting.id,
+      changed: ["prompt"],
+      parts: { update: true, words: true },
+    });
+    // A build not known on either side names no update either way.
+    const unknown = await c.open("Crewmate prompt v4.", tools, { resume: updated.id });
+    expect(unknown.renewal).toEqual({
+      from: updated.id,
+      changed: ["prompt"],
+      parts: { words: true },
+    });
   });
 
   it("starts over from a conversation recorded with no contract, from before crewmates were stamped", async () => {

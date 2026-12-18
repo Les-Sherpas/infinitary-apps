@@ -73,7 +73,10 @@ export const LEDGER: Ledger = {
     "src/core/orchestrator/crewAppCommands.ts": [
       stands("older", "a computer serves app tools as task commands only when its contract lists app-tool-commands; the home's own task channel always can", 1),
     ],
-    "src/core/orchestrator/crewSession.ts": [stands("owns", TOOLS_THERE, 10)],
+    "src/core/orchestrator/crewSession.ts": [
+      stands("owns", TOOLS_THERE, 10),
+      stands("owns", "a conversation's stamp names the build of the computer that serves its tools: this one only for a task that runs here, since a computer that runs work stamps its own", 1),
+    ],
     "src/core/orchestrator/crewHandover.ts": [
       stands("owns", "a crewmate's session, its folders, files and tools are made on the computer that runs the task, so the home takes the placed way for another computer", 2),
       stands("older", "a computer takes hand-over files and source files only where its contract lists the change that adds them", 2),
@@ -130,6 +133,7 @@ export const LEDGER: Ledger = {
     "src/core/orchestrator/modelReroutes.ts": [stands("link", MOVES, 4)],
     "src/core/orchestrator/personalRead.ts": [stands("owns", "the personal workspace's version is read on the computer that holds it", 1)],
     "src/core/orchestrator/pictureHandover.ts": [stands("owns", FILES_THERE, 1)],
+    "src/core/orchestrator/promptContext.ts": [stands("older", "a computer takes the files command only where its contract lists the change that adds it, so a message to a task not yet opened is weighed with it only there", 1)],
     "src/core/orchestrator/reportIntake.ts": [stands("one record", BRANCH_HOME, 2)],
     "src/core/orchestrator/reportSort.ts": [stands("link", OUT_OF_REACH, 3)],
     "src/core/orchestrator/repositoryMoves.ts": [stands("link", MOVES, 1)],

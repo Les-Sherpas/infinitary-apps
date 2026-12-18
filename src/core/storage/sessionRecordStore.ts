@@ -55,6 +55,8 @@ export type SessionSidecarRecord =
       tools_sha: string;
       /** Each tool's own sha, when the role's stamp names them (`ContractStamp.tools`). */
       tool_shas?: Record<string, string>;
+      /** The app builds that wrote it, when the role's stamp names them (`ContractStamp.build`). */
+      build?: string;
     }
   | {
       kind: "served";

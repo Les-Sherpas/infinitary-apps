@@ -957,9 +957,9 @@ describe("work the first mate declares in a project's folder (INF-567, real git)
     // computers and that it runs there (INF-992: "make sure crewmates are
     // aware of the machines the user has").
     expect(h.specs.at(-1)?.computers).toEqual({ workers: [{ name: "Kun's Mac mini" }] });
-    expect(h.sessionSpecs.at(-1)?.instructions.base).toContain(
-      crewmateComputersNote({ workers: [{ name: "Kun's Mac mini" }] }),
-    );
+    // Its first turn carries them, outside its stamped prompt.
+    expect(brief).toContain(crewmateComputersNote({ workers: [{ name: "Kun's Mac mini" }] }));
+    expect(h.sessionSpecs.at(-1)?.instructions.base).not.toContain("The captain's computers");
     // The first mate reads each task's computer (INF-992), the one the
     // queued task waits for and this one for the folder work.
     expect(h.supervisor.facts.crewStatus(ordinary.taskId)[0]?.computer).toBe("Kun's Mac mini");

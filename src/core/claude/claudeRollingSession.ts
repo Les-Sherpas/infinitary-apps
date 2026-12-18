@@ -453,7 +453,7 @@ export class ClaudeRollingSession extends ClaudeQueryCore<SessionEvent> implemen
       this.instructions?.sha,
       this.tookPrompt,
     );
-    if (changed) this.renewFor(changed);
+    if (changed) this.renewFor(changed.changed, changed.parts);
   }
 
   /** Claude restores its recorded opening prompt; renew when the personal opt-in or files changed. */
@@ -470,7 +470,7 @@ export class ClaudeRollingSession extends ClaudeQueryCore<SessionEvent> implemen
     if (JSON.stringify(previous) !== JSON.stringify(current)) this.renewFor(["instructions"]);
   }
 
-  private renewFor(changed: ("prompt" | "instructions")[]): void {
+  private renewFor(changed: SessionRenewal["changed"], parts?: SessionRenewal["parts"]): void {
     const from = this.id;
     this.record.mirror(from);
     // The old id's entries are never read again; its copy on disk stays.
@@ -479,7 +479,7 @@ export class ClaudeRollingSession extends ClaudeQueryCore<SessionEvent> implemen
     this.tookPrompt = false;
     this.reopen = true;
     this.served = undefined;
-    this.renewal = { from, changed };
+    this.renewal = { from, changed, ...(parts ? { parts } : {}) };
     this.note(
       `the ${changed.join(" and ")} changed since session ${from} started; starting ${this.id}`,
     );

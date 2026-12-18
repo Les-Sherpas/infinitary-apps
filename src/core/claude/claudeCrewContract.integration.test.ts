@@ -165,7 +165,7 @@ it("starts a new conversation on the build's own instructions after an upgrade c
   // prompt it started on, so the crewmate moves to a new one that serves it.
   const next = upgraded(build, { prompt: NEW_RULE });
   const after = await c.turn(next, "Carry on.", started.id);
-  expect(after.renewal).toEqual({ from: started.id, changed: ["prompt"] });
+  expect(after.renewal).toEqual({ from: started.id, changed: ["prompt"], parts: { words: true } });
   expect(after.id).not.toBe(started.id);
   expect(after.system).toContain(NEW_RULE);
   expect(after.messages).not.toContain("cobalt");
@@ -195,7 +195,7 @@ it("starts a new conversation when an upgrade reworded a tool it had, or its tas
   // is handed.
   const { onOpenChange: _openChange, calls: _calls, ...fewer } = crewmateToolDelegate();
   const lost = await c.turn(c.spec(fewer), "Which word?", started.id);
-  expect(lost.renewal).toEqual({ from: started.id, changed: ["prompt"] });
+  expect(lost.renewal).toEqual({ from: started.id, changed: ["prompt"], parts: { tools: true } });
   expect(lost.id).not.toBe(started.id);
   expect(lost.messages).not.toContain("cobalt");
   expect(lost.tools).not.toContain("mcp__infinitary__open_change");
@@ -203,7 +203,7 @@ it("starts a new conversation when an upgrade reworded a tool it had, or its tas
   // The next build reworded the report tool: a reopened conversation would
   // describe it the old way, so the crewmate moves to a new one.
   const after = await c.turn(upgraded(build, { report: REWORDED }), "Carry on.", started.id);
-  expect(after.renewal).toEqual({ from: started.id, changed: ["prompt"] });
+  expect(after.renewal).toEqual({ from: started.id, changed: ["prompt"], parts: { tools: true } });
   expect(after.id).not.toBe(started.id);
   expect(after.raw).toContain(REWORDED);
   evidence("tool-upgrade", {

@@ -7335,6 +7335,10 @@
 "taskRecordCrewRefusedNote" = "Thuyền phó của bạn đọc báo cáo của tác vụ này là %1$@ từ chối tài khoản của nó. Tài khoản đó không nhận công việc mới của thủy thủ đoàn, và công việc đang có trên đó sẽ chờ, cho đến khi bạn tiếp tục nó.";
 "taskRecordLeftBacklogHeldFirstmate" = "Thuyền phó của bạn đã bắt đầu lại tác vụ này từ kho chờ. Ứng dụng đã dừng bất ngờ hai lần trong lượt của tác vụ, nên lượt đó vẫn được giữ lại cho đến khi thuyền phó của bạn định hướng, khởi động lại hoặc chuyển nó.";
 "taskRecordLeftBacklogHeldYou" = "Bạn đã bắt đầu lại tác vụ này từ kho chờ. Ứng dụng đã dừng bất ngờ hai lần trong lượt của tác vụ, nên lượt đó vẫn được giữ lại cho đến khi thuyền phó của bạn định hướng, khởi động lại hoặc chuyển nó.";
+"taskRecordRenewedBoth" = "Tác vụ đã chuyển sang cuộc trò chuyện mới vì các chỉ dẫn và công cụ có từ khi cuộc trò chuyện trước bắt đầu đã thay đổi. Cuộc trò chuyện trước vẫn được giữ lại.";
+"taskRecordRenewedInstructions" = "Tác vụ đã chuyển sang cuộc trò chuyện mới vì các chỉ dẫn có từ khi cuộc trò chuyện trước bắt đầu đã thay đổi. Cuộc trò chuyện trước vẫn được giữ lại.";
+"taskRecordRenewedTools" = "Tác vụ đã chuyển sang cuộc trò chuyện mới vì các công cụ có từ khi cuộc trò chuyện trước bắt đầu đã thay đổi. Cuộc trò chuyện trước vẫn được giữ lại.";
+"taskRecordRenewedUpdate" = "Tác vụ đã chuyển sang cuộc trò chuyện mới vì ứng dụng đã được cập nhật. Cuộc trò chuyện trước vẫn được giữ lại.";
 "taskStartWaitsTag" = "Chưa thể khởi chạy %1$@: tác vụ sẽ khởi chạy khi một tag của dự án chứa tất cả công việc đã gộp mà nó đang chờ.";
 "taskStartWithFirstmate" = "%1$@ đã ở chỗ thuyền phó của bạn: thuyền phó tự thực hiện bằng các công cụ của mình, nên không có thủy thủ nào khởi chạy nó.";
 "taskStatusComputerCatchingUp" = "Đang cập nhật phần đã lỡ từ %2$@: %1$@";
