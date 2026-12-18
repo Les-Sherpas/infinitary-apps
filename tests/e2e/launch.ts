@@ -109,9 +109,20 @@ export function packagedEntry(appDir = builtAppDir(), devFlavor = false, version
     const nativePlatform = process.platform;
     // The host's composition reads Linux, so its Keychain stays inert; every
     // other reader - the window, its keys, its menu - reads this computer's.
+    // Electron's own modules read this computer's too, even when the host
+    // composition calls them: they pick native calls by it, and the power
+    // monitor's first listener calls a shutdown hook that exists only in
+    // Linux's Electron, which elsewhere throws and stops the start.
     Object.defineProperty(process, "platform", {
       configurable: true,
-      get: () => (/\\bcreateElectronHost\\b/.test(new Error().stack ?? "") ? "linux" : nativePlatform),
+      get: () => {
+        const stack = new Error().stack ?? "";
+        // Line 0 is the error, line 1 this getter, line 2 what read the platform.
+        const reader = stack.split("\\n")[2] ?? "";
+        return /\\bcreateElectronHost\\b/.test(stack) && !reader.includes("node:electron/")
+          ? "linux"
+          : nativePlatform;
+      },
     });
     app.getAppPath = () => ${JSON.stringify(metadataDir)};
     ${version === undefined ? "" : `app.getVersion = () => ${JSON.stringify(version)};`}

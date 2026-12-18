@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "packaged-journeys-electron-platform",
+      "reason": "Changes only the end-to-end tests' stand-in for an installed build on a Mac: Electron's own modules now read the Mac's platform there, so the power monitor starts as it does in the app. No person sees a result of it."
+    }
+  ]
+}
