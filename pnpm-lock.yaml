@@ -178,8 +178,8 @@ importers:
         specifier: 8.20.0
         version: 8.20.0
       electron:
-        specifier: 43.10.0
-        version: 43.10.0
+        specifier: 43.10.1
+        version: 43.10.1
       electron-builder:
         specifier: 26.15.3
         version: 26.15.3(electron-builder-squirrel-windows@26.15.3)
@@ -2407,8 +2407,8 @@ packages:
     resolution: {integrity: sha512-bO3y10YikuUwUuDUQRM4KfwNkKhnpVO7IPdbsrejwN9/AABJzzTQ4GeHwyzNSrVO+tEH3/Np255a3sVZpZDjvg==}
     engines: {node: '>=8.0.0'}
 
-  electron@43.10.0:
-    resolution: {integrity: sha512-r5USbwRy7n7hccUc61uGadQyWNHY194o8HAU4K9PUsDsFapyTIV+1KRMNWZVI/YuSmZwmFHMJ+lsLAKPvGytiA==}
+  electron@43.10.1:
+    resolution: {integrity: sha512-RyI3dw/xfzVhgpJlS4z8e4Hj3Hua5qw04/Xs/r+1mjWKmsF9mS5FXt1RL4slm1hSSALjKNy4GWuQ5CemfEbWBw==}
     engines: {node: '>= 22.12.0'}
     hasBin: true
 
@@ -6549,7 +6549,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  electron@43.10.0:
+  electron@43.10.1:
     dependencies:
       '@electron-internal/extract-zip': 1.0.5
       '@electron/get': 5.1.0
