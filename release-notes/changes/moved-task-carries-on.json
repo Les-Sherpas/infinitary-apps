@@ -1,0 +1,16 @@
+{
+  "entries": [
+    {
+      "id": "moved-task-carries-on",
+      "kind": "fix",
+      "area": "tasks",
+      "title": "A task you move to another computer carries on at once",
+      "body": "When a started task moves to another computer, its crewmate picks up where it left off as soon as the task is ready there. Before, it could sit idle until a message or a check result woke it. A task in the backlog or one you stopped still waits for your word.",
+      "noPicture": "The change is when the crewmate's next turn starts after a move; no view changes.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

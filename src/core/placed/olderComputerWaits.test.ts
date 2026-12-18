@@ -14,6 +14,7 @@ import {
   world,
 } from "../../../tests/helpers/placedWorld";
 import { CONTRACT_CHANGES, changesWithout } from "../connection/contractChanges";
+import { CONTEXT_CONTINUE_TEXT } from "../orchestrator/crewRenewals";
 import { seedTask } from "../tasks/seedTask";
 import { git } from "../workspace/git";
 
@@ -193,7 +194,12 @@ describe("an order a computer refuses until it is updated", () => {
     });
     const home = at.home();
     const { repo } = await adoptHere(home.repos, project.home);
-    model([{ text: "Started on the footer." }, { text: "Made the footer blue." }]);
+    model([
+      { text: "Started on the footer." },
+      { text: "Carried on here." },
+      { text: "Carried on there." },
+      { text: "Made the footer blue." },
+    ]);
     await at.start("t-move", "Make the footer blue.", repo.id);
     await expect.poll(() => home.tasks.get("t-move")?.activity).toBe("idle");
     const settled = async () => {
@@ -205,6 +211,8 @@ describe("an order a computer refuses until it is updated", () => {
       await home.supervisor.moves.requestComputerMove("t-move", RUNS_ON_THIS_MAC, "captain"),
     ).toMatchObject({ ok: true });
     await settled();
+    // Its crewmate goes on at once where it landed (INF-14952 part A).
+    await expect.poll(() => home.tasks.get("t-move")?.outcome).toBe("Carried on here.");
 
     await at.restartComputer({ changes: changesWithout("fresh-open") });
     await at.inReach("t-move");
@@ -226,6 +234,8 @@ describe("an order a computer refuses until it is updated", () => {
     await home.supervisor.moves.driveComputerMoves();
     await settled();
     expect(home.tasks.get("t-move")?.deviceId).toBe(at.deviceId);
+    await expect.poll(() => home.tasks.get("t-move")?.outcome).toBe("Carried on there.");
+    expect(said(api.requests.at(-1))).toContain(CONTEXT_CONTINUE_TEXT);
     await home.supervisor.steer.steerCrewmate("t-move", "Make it blue.");
     await expect.poll(() => home.tasks.get("t-move")?.outcome).toBe("Made the footer blue.");
     expect(said(api.requests.at(-1))).toContain("Make it blue.");

@@ -12,6 +12,7 @@ import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
 import { joinHome } from "../../src/core/helper/join";
 import { cancelWhyRefusal } from "../../src/core/orchestrator/cancelledOnCard";
+import { CONTEXT_CONTINUE_TEXT } from "../../src/core/orchestrator/crewRenewals";
 import { captainTurn, renderWake } from "../../src/core/orchestrator/wakes";
 import { catalogRefreshesSettled } from "../../src/core/pi/modelRuntime";
 import { HERE } from "../../src/shared/deviceNames";
@@ -201,6 +202,15 @@ async function started(page: Page, title: string): Promise<{ key: string; id: st
   return { key: task.key, id: task.id };
 }
 
+/** Whether the stand-in served a moved crewmate's own turn on `computer`: the restart words, then the carry-on line. */
+function carriedOn(app: LaunchedApp, computer: string): boolean {
+  const moved = `your task moved to ${computer}`;
+  return (app.mockProvider?.requestBodies() ?? []).some((body) => {
+    const at = body.lastIndexOf(moved);
+    return at >= 0 && body.indexOf(CONTEXT_CONTINUE_TEXT, at) > at;
+  });
+}
+
 const view = (page: Page, id: string): Promise<TaskView | undefined> =>
   page.evaluate(
     (taskId) =>
@@ -291,6 +301,12 @@ test("a started task moves to another computer and back from its record, by keys
     );
   });
 
+  // INF-14952 part A, the captain: "moving a task should not break continuity
+  // of anything". With nothing sent to it, its crewmate there goes on at once.
+  await test.step("its crewmate goes on there at once, told it moved", async () => {
+    await expect.poll(() => carriedOn(app, MINI), { timeout: 60_000 }).toBe(true);
+  });
+
   // The plan's return move: a computer the task ran on before takes it back
   // from nothing it left, never from its old copy or closed conversation.
   await test.step("by keys again, it moves back here, and nothing is left on the Mac mini", async () => {
@@ -323,6 +339,7 @@ test("a started task moves to another computer and back from its record, by keys
     expect(detail.events.map((event) => event.text)).toContain(
       `the captain moved it from ${MINI} to ${HERE.this}; it keeps its key, branch, working copy and files`,
     );
+    await expect.poll(() => carriedOn(app, HERE.this), { timeout: 60_000 }).toBe(true);
   });
 });
 
