@@ -582,7 +582,7 @@ Hide or an Escape nothing in the card used hides it (the bridge's `escape`), F6 
 A frame's action is now answered with its handler's plain data (`FrameController`; the bridge already resolved `inf.action` with the response's `result`, so its script and its hash are unchanged).
 Every panel mount declares only the actions its grants allow (`framePanelActions`, `plugins/panelActions.ts`): the three card actions, `card.keep` on a card's own page, `point.*` for one that reads `tasks.board`, `tasks.run` and `tasks.pin` for one the captain agreed may move the captain's tasks, `rail.*` on the panel's own page, `keys.clicked` on every page but a crewmate's draft (`docs/keyboard.md`, "The key reminder"), and for the captain's own panels `panel.body` on that page, `server.invoke` (its value at most a store value's size, 256 KiB) and `files.show` on every page but a draft's, which opens a file its server kept in the app's viewer on the captain's own click or key (`docs/personal-panels.md`, "Files a panel shows").
 A page drawn for a crewmate's build is declared the same actions but `keys.clicked`, bound apart: its draft's rail copy and store slice, cards that reach no stack, and no click or key of the captain's.
-Its view state carries the presses of its header buttons, counted, with how the latest came, and F6's focus asks, counted, so the runtime hears only an ask made after the document was born, counted from `inf.birthState`, and the view, whether it is collapsed, the keys its commands have now, and a card's data, revision and kept place (`frameRealm/panelProps.ts`).
+Its view state carries the presses of its header buttons, counted, with how the latest came and the letters typed after it while its page was being born, and F6's focus asks, counted, so the runtime hears only an ask made after the document was born, counted from `inf.birthState`, and the view, whether it is collapsed, the keys its commands have now, and a card's data, revision and kept place (`frameRealm/panelProps.ts`).
 
 **Its commands are the window's.**
 A panel's commands are `panel:<panel>/<command>` (docs/keyboard.md, "A panel's commands"), installed with the catalog's in the order the panels were added, each suggested key given only where nothing else uses it.
@@ -680,7 +680,7 @@ The app panel list a phone reads (`appPanelViewSchema`) carries each app panel's
 ### A collapsed panel speaks for itself (piece 5)
 
 The captain chose "Its own code, in a page kept running while it is collapsed".
-Every panel of the one shape keeps its body mounted while its dock is collapsed (`SidePanelBinding.rail`, `SidePanelChrome` `keepBody`), so its page runs on, and `PanelProps.rail` (the panel itself, never a card view) carries `collapsed` and three calls (`panelRail.ts`):
+Every panel of the one shape keeps its body mounted while its dock is collapsed (`SidePanelBinding.rail`, `SidePanelChrome` `keepBody`), so its page runs on until it is let go ("A panel let go" below), and `PanelProps.rail` (the panel itself, never a card view) carries `collapsed`, `kept` and four calls (`panelRail.ts`):
 
 - `rail.summarize(parts | null)`: at most four parts of at most 32 characters, drawn by the app in the collapsed header as its own chrome (`[data-panel-summary]`), a `strong` part in the primary color as the Tasks panel's waiting count is.
   The header draws whole parts only, in order, and leaves out whole each part that does not fit with every part after it; an `onRest` part it never draws (`SaidParts.tsx`).
@@ -695,9 +695,32 @@ Every panel of the one shape keeps its body mounted while its dock is collapsed 
 - `rail.show(shown, why?)`: only a panel whose `presence` is `{ "code": true }` decides; it starts off its rail until it says `show(true)`, and off it, its section stays in the rail, `hidden`, its page running.
   Off its rail, `why` (at most 60 characters) is what command search says beside a command that would press into it, as the Tasks panel's "There are no tasks yet"; without one the app says the panel has nothing to show.
 - `rail.refuse(command, why | null)`: while `why` (at most 60 characters) is set, command search lists the panel's own command but says why it cannot run, as the Tasks panel's Filter tasks by tag says "Choose a project to see its tags"; null lets it run again.
+- `rail.keep(value)`: keeps the panel's place for its next page, at most 4,096 bytes of JSON (`PANEL_CARD_KEPT_MAX_BYTES`, as a card's), in the window's memory until the panel leaves (`panelRail.forget`); `rail.kept` is what it last kept as this page was born, pushed in the first view state the runtime waits for, as a card's is.
+  Tasks keeps its open groups, its search and words, the pressed tag and the list's stop (`src/panels/now/kept.ts`); Knowledge and Automation keep their list's stop.
+
+A summary part may be an age instead of words, `{ since: ms }`: the header draws it in the feed's words (`feedRelativeAge`: now, 3m, 2h, 1d) and moves it each minute (`shortParts`, `useMinuteClock` in `Rail.tsx`), so Activity's collapsed line keeps its age current with no page to tick it.
 
 The rail docks only while it holds a shown panel (`[data-rail]:has(> [data-side-panel]:not([hidden]))` in `design/styles.css`), so a hidden panel takes no width.
-In a frame the three calls are actions (`PANEL_RAIL_ACTIONS`) and `collapsed` rides view state.
+In a frame the four calls are actions (`PANEL_RAIL_ACTIONS`), and `collapsed` and `kept` ride view state.
+
+### A panel let go
+
+The captain's answer on the plan for less memory at rest: "Let it go after a minute: saves about 60 MB; reopening it waits for it to load".
+A side panel's page that is out of sight with its body kept - collapsed or folded while it speaks for itself, off its rail by its own code or the project focus, or gathered into More - for a minute while the window is at rest (`useAtRest`, a minute with no pointer move, key, scroll, focus or press in a card's frame, as the stage's prepared card) is let go: `Rail.tsx` stops drawing its body, so its frame and its renderer process end, while its chrome and what its code last said stay (`usePanelLetGo`, `src/renderer/src/plugins/panelLetGo.ts`).
+Each panel that is born again keeps its own site and process (`docs/live-prototype-security.md`).
+The page is born again when the panel shows, when the window is touched, when one of the reads the page held live would deliver a value other than the last it drew, or when its own store slice changes: as the frame ends, `FrameMountSpec.onEnd` hands the reads it held (`FrameSubscriptions.liveReads`) and the extension whose store it was bound to, and the window watches the reads on the shared executor under the same grant (`watchReads`) and the store's changes (`watchStore`) until one moves.
+What the window keeps for a let-go page goes when it is born again or the panel leaves the rail.
+So a new feed line still moves Activity's collapsed line, Tasks still puts itself on its rail when a first task arrives, and a personal panel's background task still moves its header, with nobody at the window; a page woken this way is let go again after another quiet minute.
+A page woken within ten seconds of being let go (`PANEL_RESTLESS_MS`) reads something that moves every few seconds, such as `computers.resources`, so it stays until the panel shows or the window is touched, rather than restart its renderer every minute.
+While a page is let go its own timers stop: an age in its header is an age part, which the window keeps current.
+A read that can no longer be watched wakes the page at once; a read that fails does not, since the page born again shows the failure once it is in sight.
+
+Reopening keeps what a person saw.
+The page starts from what the panel kept (`rail.kept`), and the rail puts its body back at the scroll place it had, once the page born again is tall enough, within five seconds of its body showing, unless the person scrolls, presses or types in the body first (`useKeptScroll`).
+An F6 ask, or a header button's or command's press, that comes before the new page is born waits for it: the frame takes focus and the page hears the ask once it is born.
+A waiting F6 ask gives way if the person pressed another key or clicked meanwhile (`pressesSoFar`, docs/keyboard.md, "Cards and frames"); a command's press does not, since the letters typed after Find a task are meant for the panel.
+While a key's press waits, the window holds the plain letters typed after it, with Backspace taking one back, and hands them over once its frame has focus and no more letters reach the window for a tenth of a second; the page types them into the field its ask focuses, followed by any letter typed into the page in the second before that field took focus, which the page notes from its boot, before its module loads, so Find a task's words land in the search whole (`typedAhead.ts`, `typeAhead` and `noteStrayLetters` in `frameRealm/panelProps.ts`); any other key or a pointer press ends the hold and goes where it would have gone, and a page not born within five seconds gets none of them.
+Only the window lets a page go; the phone keeps a panel's page as it was, so it pushes no `kept` and its pages keep nothing.
 
 ### The panel library grows (piece 6)
 

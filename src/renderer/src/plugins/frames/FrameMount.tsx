@@ -287,6 +287,7 @@ export function useFrameController(
     return () => {
       untrack();
       window.removeEventListener("message", listener);
+      specRef.current.onEnd?.(controller.liveReads());
       controller.dispose();
       forgetTyping();
       controllerRef.current = null;

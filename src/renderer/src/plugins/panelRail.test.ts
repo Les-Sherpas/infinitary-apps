@@ -5,6 +5,7 @@ import {
   PANEL_SUMMARY_TEXT_MAX,
   panelRail,
   railProp,
+  shortParts,
   summaryLine,
 } from "./panelRail";
 
@@ -83,5 +84,44 @@ describe("what a panel says on its rail", () => {
     expect(PANEL_UNRESPONSIVE_LINE.length).toBeLessThanOrEqual(PANEL_SUMMARY_TEXT_MAX);
     panelRail.summarize("desk", [{ text: PANEL_UNRESPONSIVE_LINE }]);
     expect(panelRail.get("desk").summary).toEqual([{ text: PANEL_UNRESPONSIVE_LINE }]);
+  });
+});
+
+/**
+ * The approved plan for less memory at rest (part "panels-let-go"): a page
+ * let go is born again from the place its panel kept, and the age a
+ * collapsed panel shows stays current with no page to tick it.
+ */
+describe("what a panel keeps for its next page", () => {
+  it("hands the next page the place the panel last kept, and forgets it when the panel leaves", async () => {
+    expect(railProp("desk", true, false).kept).toBeNull();
+    await frameRailAction("desk", false)("rail.keep", { expanded: ["landed"], stop: "row:t1" });
+    await railProp("desk", true, false).keep({ expanded: ["working"], stop: "row:t2" });
+    expect(railProp("desk", false, false).kept).toEqual({ expanded: ["working"], stop: "row:t2" });
+    panelRail.forget("desk");
+    expect(panelRail.kept("desk")).toBeNull();
+  });
+
+  it("keeps at most 4,096 bytes of JSON, as a card does", async () => {
+    await frameRailAction("desk", false)("rail.keep", "x".repeat(4_094));
+    await expect(frameRailAction("desk", false)("rail.keep", "x".repeat(4_095))).rejects.toThrow(
+      "rail.keep: at most 4096 bytes",
+    );
+    expect(panelRail.kept("desk")).toBe("x".repeat(4_094));
+  });
+
+  it("draws an age part in the feed's words at the time it is drawn", () => {
+    const at = 1_766_000_000_000;
+    railProp("desk", true, false).summarize([
+      { line: "merged: Fixed the footer.", lead: "INF-12", tone: "ok" },
+      { since: at },
+    ]);
+    const summary = panelRail.get("desk").summary ?? [];
+    expect(shortParts(summary, at + 30_000)).toEqual([{ text: "now" }]);
+    expect(shortParts(summary, at + 3 * 60_000)).toEqual([{ text: "3m" }]);
+    expect(shortParts(summary, at + 2 * 3_600_000)).toEqual([{ text: "2h" }]);
+    expect(() => railProp("desk", true, false).summarize([{ since: -1 }])).toThrow(
+      "any may be an age",
+    );
   });
 });
