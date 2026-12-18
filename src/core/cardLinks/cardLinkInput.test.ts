@@ -8,12 +8,12 @@ import type { ShareChoices, ShareLook } from "@shared/cardLinks";
 import { type Card, cardSchema } from "@shared/cards";
 import { fromBase64url, sealJson, shareKeys } from "@shared/share/sealing";
 import { type VoteSubject, voteDigests } from "@shared/share/sharedCard";
-import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { WebSocket } from "ws";
 import { ShareStandIn, STAND_IN_TURNSTILE_TOKEN } from "../../../tests/share-page/standIn";
 import { loadOrCreateHomeIdentity } from "../devices/identity";
 import { type AppDatabase, openInMemoryDatabase } from "../storage/db";
-import { CardLinkInput } from "./cardLinkInput";
+import { CardLinkInput, type LiveSocket } from "./cardLinkInput";
 import { CardLinkInputStore } from "./cardLinkInputStore";
 import { CardLinkStore } from "./cardLinkStore";
 import { CardLinks } from "./cardLinks";
@@ -67,6 +67,7 @@ beforeAll(async () => {
 });
 
 afterEach(() => {
+  vi.useRealTimers();
   for (const reader of readers.splice(0)) reader.stop();
   for (const ws of sockets.splice(0)) ws.close();
   for (const db of opened.splice(0)) db.close();
@@ -78,10 +79,14 @@ afterAll(async () => {
 });
 
 /** The author's side as the first mate's computer starts it, with each counts push recorded. */
-function author(cardBody: { current: string }) {
+function author(
+  cardBody: { current: string },
+  fetcher: typeof fetch = fetch,
+  openSocket?: (url: string) => LiveSocket,
+) {
   const db = openInMemoryDatabase();
   opened.push(db);
-  const client = new ShareServiceClient(address, fetch);
+  const client = new ShareServiceClient(address, fetcher);
   const store = new CardLinkStore(db);
   const pushes: CardLinkInputCounts[] = [];
   const waiting: { test: (counts: CardLinkInputCounts) => boolean; done: () => void }[] = [];
@@ -91,6 +96,7 @@ function author(cardBody: { current: string }) {
     client,
     cardKept: () => true,
     now: Date.now,
+    ...(openSocket ? { openSocket } : {}),
     emit: (counts) => {
       pushes.push(counts);
       for (const wait of [...waiting])
@@ -287,6 +293,40 @@ describe("what came in from a card's link", () => {
     expect(ended.ok).toBe(true);
     const input = side.input.input("card-reading-list");
     expect(input.now.map((note) => [note.text, note.live])).toEqual([["Fiction first", false]]);
+  });
+
+  // The review of INF-14513: a JSON ping is no message the service takes, so it woke and billed the link, came back as
+  // an error and set off a read of every item each 30 s. The service's runtime answers the bare text ping itself.
+  it("keeps the owner connection alive with a ping the service answers, and the answer reads nothing", async () => {
+    vi.useFakeTimers({ toFake: ["setInterval", "clearInterval"] });
+    let reads = 0;
+    const counting: typeof fetch = (url, init) => {
+      if (String(url).endsWith("/items")) reads += 1;
+      return fetch(url, init);
+    };
+    const heard: string[] = [];
+    const listening = (url: string): LiveSocket => {
+      const socket = new WebSocket(url);
+      socket.on("message", (data) => heard.push(String(data)));
+      return {
+        send: (data) => socket.send(data),
+        close: () => socket.close(),
+        on: ((event: string, listener: (...args: never[]) => void) =>
+          socket.on(event, listener as never)) as LiveSocket["on"],
+      };
+    };
+    const side = author({ current: PLAN }, counting, listening);
+    const made = await side.links.create("card-reading-list", CHOICES, side.seen());
+    if (!made.ok) throw new Error(made.refusal);
+    await expect.poll(() => reads).toBeGreaterThan(0);
+    await new Promise((done) => setTimeout(done, 300));
+    const before = reads;
+
+    vi.advanceTimersByTime(3 * 30_000);
+    await new Promise((done) => setTimeout(done, 500));
+    expect(heard.filter((message) => message === "pong")).toHaveLength(3);
+    expect(heard.filter((message) => message.includes('"error"'))).toEqual([]);
+    expect(reads).toBe(before);
   });
 
   it("catches up on a vote made while the computer slept when it wakes", async () => {

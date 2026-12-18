@@ -37,8 +37,12 @@ import { ballotsOf } from "./voteQuestions";
 
 /** How long the app waits after a live message before reading, so a burst of votes takes one read. */
 const READ_AFTER_MS = 100;
-/** The owner connection's keep-alive, which the service answers without waking the link. */
+/**
+ * The owner connection's keep-alive. The service's runtime answers only the bare text `ping`, with a bare `pong`,
+ * without waking or billing the link; a JSON `{t:"ping"}` would wake it and be refused as a bad message.
+ */
 const PING_MS = 30_000;
+const PING = "ping";
 /** Reconnecting waits this long, doubling to the most, after a connection drops. */
 const RETRY_FIRST_MS = 1_000;
 const RETRY_MOST_MS = 60_000;
@@ -198,7 +202,7 @@ export class CardLinkInput {
       socket.send(JSON.stringify({ t: "hello", owner: row.owner }));
       connection.ping = setInterval(() => {
         try {
-          socket.send(JSON.stringify({ t: "ping" }));
+          socket.send(PING);
         } catch {
           // The close that follows reconnects.
         }
@@ -207,7 +211,7 @@ export class CardLinkInput {
       this.soon(linkId);
     });
     socket.on("message", (data) => {
-      if (isPong(data)) return;
+      if (!signalsChange(data)) return;
       this.soon(linkId);
     });
     socket.on("error", () => {});
@@ -366,12 +370,17 @@ export class CardLinkInput {
   }
 }
 
-function isPong(data: unknown): boolean {
+/**
+ * Whether a message from the service may mean something came in. The keep-alive's bare `pong` and the service's
+ * `error` answers to this connection's own messages never do, so they cause no read.
+ */
+function signalsChange(data: unknown): boolean {
+  const text = typeof data === "string" ? data : Buffer.from(data as Buffer).toString("utf8");
+  if (text === "pong") return false;
   try {
-    const text = typeof data === "string" ? data : Buffer.from(data as Buffer).toString("utf8");
-    return (JSON.parse(text) as { t?: unknown }).t === "pong";
+    return (JSON.parse(text) as { t?: unknown }).t !== "error";
   } catch {
-    return false;
+    return true;
   }
 }
 
