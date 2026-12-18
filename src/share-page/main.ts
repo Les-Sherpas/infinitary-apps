@@ -26,6 +26,7 @@ import {
 } from "@shared/share/sharedCard";
 import { CardFrame } from "./cardFrame";
 import { linkVerdict } from "./links";
+import { typedName } from "./names";
 import { type NoteThread, noteThreads, type OpenNote, openNote } from "./notes";
 import {
   type CardGone,
@@ -94,6 +95,24 @@ function button(
   return made;
 }
 
+/** Stands where a name goes while a catalog sentence is split around it; no catalog sentence holds it. */
+const NAME_SLOT = "\uFFFC";
+
+/**
+ * A catalog sentence around a name, where a typed name sits in its own <bdi>: the name lays out in its own direction
+ * and never moves the sentence's words, such as the "(name not checked)" after it (INF-15133). Markup isolates where
+ * the page builds its own elements; isolate characters would ride along when a person copies the words.
+ */
+function named(sentence: (name: string) => string, name: string | Node): Child[] {
+  return sentence(NAME_SLOT)
+    .split(NAME_SLOT)
+    .flatMap((words, i) =>
+      i === 0
+        ? [words]
+        : [typeof name === "string" ? el("bdi", {}, name) : name.cloneNode(true), words],
+    );
+}
+
 /** The page's language: the browser's first one the catalog has, else English. */
 function speak(): void {
   const language = resolveLanguage(
@@ -136,7 +155,13 @@ function gonePage(
     statePage(
       m.shareUncontainedHeading(),
       m.shareUncontainedSaid(),
-      el("p", {}, author ? m.shareUncontainedAskName({ name: author }) : m.shareUncontainedAsk()),
+      el(
+        "p",
+        {},
+        ...(author
+          ? named((name) => m.shareUncontainedAskName({ name }), author)
+          : [m.shareUncontainedAsk()]),
+      ),
     );
   else
     statePage(
@@ -151,7 +176,7 @@ function footer(onReport: (() => void) | undefined, author?: string): HTMLElemen
   return el(
     "footer",
     { class: "foot" },
-    author !== undefined && el("p", {}, m.shareDecidesNote({ name: author })),
+    author !== undefined && el("p", {}, ...named((name) => m.shareDecidesNote({ name }), author)),
     onReport && button(m.shareReport(), onReport, { class: "quiet" }),
     el("p", { class: "made" }, m.shareMadeWith()),
   );
@@ -280,7 +305,9 @@ class SharedPage {
       el(
         "p",
         {},
-        this.card.author ? m.shareSharedBy({ name: this.card.author }) : m.shareSharedCard(),
+        ...(this.card.author
+          ? named((name) => m.shareSharedBy({ name }), this.card.author)
+          : [m.shareSharedCard()]),
       ),
     );
     const cardPanel = el(
@@ -421,10 +448,11 @@ class SharedPage {
     return parsed.success ? parsed.data.said : undefined;
   }
 
-  private decidedWords(): string {
-    return this.decision
-      ? m.shareDecidedSaid({ name: this.author, said: this.decision })
-      : m.shareDecided({ name: this.author });
+  private decidedWords(): Child[] {
+    const said = this.decision;
+    return said
+      ? named((name) => m.shareDecidedSaid({ name, said }), this.author)
+      : named((name) => m.shareDecided({ name }), this.author);
   }
 
   private refused(error: string): void {
@@ -493,11 +521,15 @@ class SharedPage {
     if (title) title.textContent = card.title;
     if (!(await this.openFrame())) return;
     this.drawAll();
-    if (live || version !== this.version) this.showBanner(m.shareUpdated({ name: this.author }));
+    if (live || version !== this.version)
+      this.showBanner(named((name) => m.shareUpdated({ name }), this.author));
   }
 
-  private showBanner(words: string, action?: [string, () => void]): void {
-    this.banner.replaceChildren(el("p", {}, words), action ? button(action[0], action[1]) : "");
+  private showBanner(words: string | readonly Child[], action?: [string, () => void]): void {
+    this.banner.replaceChildren(
+      el("p", {}, ...(typeof words === "string" ? [words] : words)),
+      action ? button(action[0], action[1]) : "",
+    );
     this.banner.hidden = false;
   }
 
@@ -697,11 +729,11 @@ class SharedPage {
     this.drawAnchor();
   }
 
-  private who(note: OpenNote): string {
-    if (note.guest === 0) return m.shareAuthorNote({ name: this.author });
+  private who(note: OpenNote): Child[] {
+    if (note.guest === 0) return named((name) => m.shareAuthorNote({ name }), this.author);
     return note.note.name
-      ? m.shareNameUnchecked({ name: note.note.name })
-      : m.shareGuest({ guest: formatNumber(note.guest) });
+      ? named((name) => m.shareNameUnchecked({ name }), note.note.name)
+      : [m.shareGuest({ guest: formatNumber(note.guest) })];
   }
 
   private thread(thread: NoteThread, earlier = false): HTMLElement {
@@ -718,7 +750,7 @@ class SharedPage {
             { class: "face", "aria-hidden": "true" },
             (note.note.name ?? "#").slice(0, 1).toUpperCase(),
           ),
-          el("b", {}, this.who(note)),
+          el("b", {}, ...this.who(note)),
           el("time", { datetime: new Date(note.at).toISOString() }, formatTime(note.at)),
         ),
         !reply &&
@@ -756,19 +788,21 @@ class SharedPage {
 
   private drawAnchor(): void {
     const parent = this.draft.parent ? this.notes.get(this.draft.parent) : undefined;
-    const words = parent
-      ? m.shareReplyingTo({ name: this.who(parent) })
+    const words: Child[] | undefined = parent
+      ? named((name) => m.shareReplyingTo({ name }), el("span", {}, ...this.who(parent)))
       : this.draft.at
-        ? this.draft.place
-          ? m.sharePlaceIn({ excerpt: this.draft.at.excerpt })
-          : this.draft.at.excerpt
+        ? [
+            this.draft.place
+              ? m.sharePlaceIn({ excerpt: this.draft.at.excerpt })
+              : this.draft.at.excerpt,
+          ]
         : undefined;
     this.anchor.hidden = words === undefined;
     this.anchor.replaceChildren(
       ...(words === undefined
         ? []
         : [
-            el("span", {}, words),
+            el("span", {}, ...words),
             button(
               m.shareClearAnchor(),
               () => {
@@ -878,11 +912,9 @@ class SharedPage {
       el(
         "p",
         {},
-        safe
-          ? m.shareLinkSaid({ name: this.author })
-          : verdict === "own-computer"
-            ? m.shareLinkOwnRefusedSaid()
-            : m.shareLinkRefusedSaid(),
+        ...(safe
+          ? named((name) => m.shareLinkSaid({ name }), this.author)
+          : [verdict === "own-computer" ? m.shareLinkOwnRefusedSaid() : m.shareLinkRefusedSaid()]),
       ),
       el("p", { class: "address" }, href),
     );
@@ -1157,7 +1189,10 @@ class SharedPage {
   }
 }
 
-/** Opens the sealed card with the link's card key; undefined when the key does not open it or it is not a card. */
+/**
+ * Opens the sealed card with the link's card key, its author's name as the page draws it; undefined when the key does
+ * not open it or it is not a card.
+ */
 async function openCard(keys: ShareKeys, sealed: Uint8Array): Promise<SharedCard | undefined> {
   const bytes = await unseal(keys.card, sealed);
   if (!bytes) return undefined;
@@ -1165,7 +1200,10 @@ async function openCard(keys: ShareKeys, sealed: Uint8Array): Promise<SharedCard
     const parsed = sharedCardSchema.safeParse(
       JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes)),
     );
-    return parsed.success ? parsed.data : undefined;
+    if (!parsed.success) return undefined;
+    const { author, ...card } = parsed.data;
+    const typed = typedName(author);
+    return typed ? { ...card, author: typed } : card;
   } catch {
     return undefined;
   }
