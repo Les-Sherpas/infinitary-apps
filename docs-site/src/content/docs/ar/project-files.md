@@ -13,7 +13,7 @@ source:
   "#panels":
     "7966bc843c8f83d6"
   "#when-a-change-takes-effect":
-    "3fbb014e20151aa5"
+    "835bd4a6d485728e"
   "#what-stays-in-settings":
     "7f09783d1a143859"
   "#when-a-file-has-a-problem":

@@ -183,7 +183,7 @@ The captain's Add it copies the version the card showed into the data folder and
 Its id on the rails joins its folder's name and a mark of its repository, so two repositories' panels of one name never clash with each other or with a panel of the captain's own.
 Its saved data and settings are keyed by its repository and folder, so they stay across a new version and across the panel being turned off and on.
 
-A later version within the agreed grants follows the runbooks' rule ("Runbooks"): it replaces the kept copy at once when every commit that touched its folder since the kept one landed through a merge the captain clicked, and otherwise waits for Apply in Settings → Panels.
+A later version within the agreed grants follows the runbooks' rule ("Runbooks"): it replaces the kept copy at once when every commit that touched its folder since the kept one landed through a merge that counts as the captain's, and otherwise waits for Apply in Settings → Panels.
 A version that asks to read or do more than was agreed never replaces the kept copy by any merge.
 The kept copy draws on, its status mark on the rail says a newer version asks for more, and Allow there or in Settings → Panels puts up the add card naming the new grants; Add it draws the new version and records them.
 A faulty version holds back only its own panel, whose kept copy keeps drawing.
