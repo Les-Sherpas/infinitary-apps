@@ -7314,6 +7314,7 @@
     <string name="settingsIntegrationsFind">ابحث عن إجراء</string>
     <string name="settingsIntegrationsFindNone">لا يطابق أي إجراء.</string>
     <string name="settingsIntegrationsFindPlaceholder">اسم أو كلمات</string>
+    <string name="settingsIntegrationsGroupAddedLater">ما يُضاف لاحقًا: %1$s</string>
     <string name="settingsIntegrationsGroupAllDestructive">كل إجراء مدمّر يحتفظ بقاعدته؛ اضبطه في سطره الخاص</string>
     <string name="settingsIntegrationsGroupChanges">التغييرات</string>
     <plurals name="settingsIntegrationsGroupDestructive">

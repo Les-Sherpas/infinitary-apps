@@ -6651,6 +6651,7 @@
     <string name="settingsIntegrationsFind">Trouver une action</string>
     <string name="settingsIntegrationsFindNone">Aucune action ne correspond.</string>
     <string name="settingsIntegrationsFindPlaceholder">Nom ou mots</string>
+    <string name="settingsIntegrationsGroupAddedLater">Ajoutées plus tard : %1$s</string>
     <string name="settingsIntegrationsGroupAllDestructive">Chaque action destructive garde sa propre règle ; réglez-la sur sa propre ligne</string>
     <string name="settingsIntegrationsGroupChanges">Modifications</string>
     <plurals name="settingsIntegrationsGroupDestructive">

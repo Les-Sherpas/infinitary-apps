@@ -142,8 +142,9 @@ export function GroupedActions({
 }
 
 /**
- * A group's line: its name and count, which fold and open its actions, and
- * its one rule button. The press shows the rule it asked for at once and
+ * A group's line: its name and count, which fold and open its actions,
+ * the standing rule a tool the server adds takes when it is Always allowed,
+ * and its one rule button. The press shows the rule it asked for at once and
  * goes back to the view's once the home answers.
  */
 function GroupLine({
@@ -167,6 +168,8 @@ function GroupLine({
   const [pending, setPending] = useState<{ rule: GroupState["rule"]; on: string } | null>(null);
   const shownRule = pending?.on === seen ? pending.rule : state.rule;
   const destructive = actions.filter((action) => action.destructive).length;
+  // The rule a tool the server adds takes, which can differ from what the actions here read.
+  const standing = effect !== "sends" && integration.groupRules?.includes(effect) === true;
   const name = GROUP_WORDS[effect]();
   const sends = effect === "sends";
   const words =
@@ -214,6 +217,14 @@ function GroupLine({
         <span className="fm-integrations-group-count">
           {m.settingsIntegrationsActionCount({ count: actions.length })}
         </span>
+        {standing && (
+          <span
+            className="fm-integrations-group-added-later"
+            data-integration-group-added-later={effect}
+          >
+            {m.settingsIntegrationsGroupAddedLater({ rule: ruleWords("allow", integration.asker) })}
+          </span>
+        )}
         {destructive > 0 && (
           <span
             className="fm-integrations-group-destructive"

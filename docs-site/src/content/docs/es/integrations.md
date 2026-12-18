@@ -23,7 +23,7 @@ source:
   "#a-server-that-needs-an-app-of-your-own":
     "91b5c7e04d4e1cba"
   "#what-each-action-may-do-without-asking-you":
-    "9ffb6893a79e365b"
+    "a2c47461469ea377"
   "#a-crewmate-that-reads-words-anyone-can-write":
     "0e9db82c221cf93e"
   "#what-an-integration-can-tell":
@@ -321,7 +321,8 @@ El interruptor junto a una acción la desactiva, y entonces nadie puede ejecutar
 Una fila abierta agrupa sus acciones en **Lecturas**, **Cambios** y **Envíos**, cada grupo con cuántas acciones tiene y una regla para todo el grupo: **Te pregunta**, **Siempre permitida** o **Mixto** con cuántas están permitidas.
 Púlsala para fijar a la vez cada acción del grupo; después puedes seguir fijando cualquier acción en su propia línea.
 Una acción que su servidor MCP marca como **Destructiva** mantiene su propia regla, y el grupo **Envíos** solo fija sus acciones en **Te pregunta**, porque un envío llega a otras personas: permite un envío en su propia línea.
-Después de fijar **Lecturas** o **Cambios** en **Siempre permitida**, una acción que el servidor añada más tarde toma esa regla al instante, salvo que el servidor la marque como destructiva; una acción cuya descripción cambie te vuelve a preguntar.
+Después de fijar **Lecturas** o **Cambios** en **Siempre permitida**, una acción que el servidor añada más tarde toma esa regla al instante, salvo que el servidor la marque como destructiva, y la línea del grupo dice **Añadidas después: Siempre permitida** mientras la regla siga en pie.
+Una acción que fijaste con la regla del grupo o en su propia línea te vuelve a preguntar cuando cambia su descripción; una que el servidor añadió después sigue la regla de su grupo.
 Un servidor con muchas acciones empieza con sus grupos plegados bajo **Buscar una acción**, que muestra solo las acciones cuyo nombre contiene tus palabras; la regla de un grupo sigue fijando todo el grupo.
 
 Cuando tu primer oficial o un tripulante usa una acción que te pregunta, Infinitary pone su propia tarjeta de aprobación.

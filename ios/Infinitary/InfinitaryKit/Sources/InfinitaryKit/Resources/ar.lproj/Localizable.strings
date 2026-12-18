@@ -5543,6 +5543,7 @@
 "settingsIntegrationsFind" = "ابحث عن إجراء";
 "settingsIntegrationsFindNone" = "لا يطابق أي إجراء.";
 "settingsIntegrationsFindPlaceholder" = "اسم أو كلمات";
+"settingsIntegrationsGroupAddedLater" = "ما يُضاف لاحقًا: %1$@";
 "settingsIntegrationsGroupAllDestructive" = "كل إجراء مدمّر يحتفظ بقاعدته؛ اضبطه في سطره الخاص";
 "settingsIntegrationsGroupChanges" = "التغييرات";
 "settingsIntegrationsGroupMixed" = "مختلط: %1$@ من %2$@ مسموح";

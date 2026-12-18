@@ -1268,6 +1268,7 @@
   "settingsIntegrationsFind": "Znajdź działanie",
   "settingsIntegrationsFindNone": "Żadne działanie nie pasuje.",
   "settingsIntegrationsFindPlaceholder": "Nazwa lub słowa",
+  "settingsIntegrationsGroupAddedLater": "Dodane później: {rule}",
   "settingsIntegrationsGroupAllDestructive": "Każde niszczące działanie zachowuje własną regułę; ustaw je w jego własnym wierszu",
   "settingsIntegrationsGroupChanges": "Zmiany",
   "settingsIntegrationsGroupDestructive": {

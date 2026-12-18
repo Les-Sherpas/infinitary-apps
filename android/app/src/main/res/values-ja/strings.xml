@@ -6209,6 +6209,7 @@
     <string name="settingsIntegrationsFind">操作を検索</string>
     <string name="settingsIntegrationsFindNone">一致する操作はありません。</string>
     <string name="settingsIntegrationsFindPlaceholder">名前または語句</string>
+    <string name="settingsIntegrationsGroupAddedLater">後から追加: %1$s</string>
     <string name="settingsIntegrationsGroupAllDestructive">破壊的な操作はそれぞれ個別のルールのままです。各行で設定してください</string>
     <string name="settingsIntegrationsGroupChanges">変更</string>
     <plurals name="settingsIntegrationsGroupDestructive">

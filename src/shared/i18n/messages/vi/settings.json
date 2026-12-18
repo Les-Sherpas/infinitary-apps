@@ -1187,6 +1187,7 @@
   "settingsIntegrationsFind": "Tìm thao tác",
   "settingsIntegrationsFindNone": "Không có thao tác nào khớp.",
   "settingsIntegrationsFindPlaceholder": "Tên hoặc từ khóa",
+  "settingsIntegrationsGroupAddedLater": "Thêm sau: {rule}",
   "settingsIntegrationsGroupAllDestructive": "Mỗi thao tác phá hủy giữ quy tắc riêng; hãy đặt trên dòng riêng của nó",
   "settingsIntegrationsGroupChanges": "Thay đổi",
   "settingsIntegrationsGroupDestructive": {

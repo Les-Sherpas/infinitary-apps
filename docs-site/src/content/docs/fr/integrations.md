@@ -23,7 +23,7 @@ source:
   "#a-server-that-needs-an-app-of-your-own":
     "91b5c7e04d4e1cba"
   "#what-each-action-may-do-without-asking-you":
-    "9ffb6893a79e365b"
+    "a2c47461469ea377"
   "#a-crewmate-that-reads-words-anyone-can-write":
     "0e9db82c221cf93e"
   "#what-an-integration-can-tell":
@@ -321,7 +321,8 @@ L’interrupteur à côté d’une action la désactive, et plus personne ne peu
 Une ligne ouverte range ses actions sous **Lectures**, **Modifications** et **Envois**, chacun avec son nombre d’actions et une règle pour tout le groupe : **Vous demande**, **Toujours autorisée** ou **Mixte** avec le nombre d’actions autorisées.
 Appuyez dessus pour régler d’un coup chaque action du groupe ; vous pouvez ensuite régler toute action sur sa propre ligne.
 Une action que son serveur MCP marque **Destructive** garde sa propre règle, et le groupe **Envois** ne règle ses actions que sur **Vous demande**, car un envoi atteint d’autres personnes : autorisez un envoi sur sa propre ligne.
-Une fois **Lectures** ou **Modifications** réglé sur **Toujours autorisée**, une action que le serveur ajoute plus tard prend aussitôt cette règle, sauf si le serveur la marque destructive ; une action dont la description change vous demande de nouveau.
+Une fois **Lectures** ou **Modifications** réglé sur **Toujours autorisée**, une action que le serveur ajoute plus tard prend aussitôt cette règle, sauf si le serveur la marque destructive, et la ligne du groupe indique **Ajoutées plus tard : Toujours autorisée** tant que la règle tient.
+Une action que vous avez réglée avec la règle du groupe ou sur sa propre ligne vous demande de nouveau quand sa description change ; une action que le serveur a ajoutée plus tard continue de suivre la règle de son groupe.
 Un serveur aux nombreuses actions affiche d’abord ses groupes repliés sous **Trouver une action**, qui ne montre que les actions dont le nom contient vos mots ; la règle d’un groupe règle toujours tout le groupe.
 
 Quand votre second ou un équipier utilise une action qui vous demande, Infinitary affiche sa propre carte d’approbation.

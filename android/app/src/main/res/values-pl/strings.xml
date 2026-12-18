@@ -6872,6 +6872,7 @@
     <string name="settingsIntegrationsFind">Znajdź działanie</string>
     <string name="settingsIntegrationsFindNone">Żadne działanie nie pasuje.</string>
     <string name="settingsIntegrationsFindPlaceholder">Nazwa lub słowa</string>
+    <string name="settingsIntegrationsGroupAddedLater">Dodane później: %1$s</string>
     <string name="settingsIntegrationsGroupAllDestructive">Każde niszczące działanie zachowuje własną regułę; ustaw je w jego własnym wierszu</string>
     <string name="settingsIntegrationsGroupChanges">Zmiany</string>
     <plurals name="settingsIntegrationsGroupDestructive">

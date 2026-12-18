@@ -6209,6 +6209,7 @@
     <string name="settingsIntegrationsFind">查找操作</string>
     <string name="settingsIntegrationsFindNone">没有匹配的操作。</string>
     <string name="settingsIntegrationsFindPlaceholder">名称或词语</string>
+    <string name="settingsIntegrationsGroupAddedLater">之后添加的：%1$s</string>
     <string name="settingsIntegrationsGroupAllDestructive">每个破坏性操作保留各自的规则；请在它自己的行中设置</string>
     <string name="settingsIntegrationsGroupChanges">更改</string>
     <plurals name="settingsIntegrationsGroupDestructive">

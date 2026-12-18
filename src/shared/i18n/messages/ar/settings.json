@@ -1322,6 +1322,7 @@
   "settingsIntegrationsFind": "ابحث عن إجراء",
   "settingsIntegrationsFindNone": "لا يطابق أي إجراء.",
   "settingsIntegrationsFindPlaceholder": "اسم أو كلمات",
+  "settingsIntegrationsGroupAddedLater": "ما يُضاف لاحقًا: {rule}",
   "settingsIntegrationsGroupAllDestructive": "كل إجراء مدمّر يحتفظ بقاعدته؛ اضبطه في سطره الخاص",
   "settingsIntegrationsGroupChanges": "التغييرات",
   "settingsIntegrationsGroupDestructive": {

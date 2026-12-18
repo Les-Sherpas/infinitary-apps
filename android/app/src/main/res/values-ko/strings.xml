@@ -6209,6 +6209,7 @@
     <string name="settingsIntegrationsFind">동작 찾기</string>
     <string name="settingsIntegrationsFindNone">일치하는 동작이 없어요.</string>
     <string name="settingsIntegrationsFindPlaceholder">이름 또는 단어</string>
+    <string name="settingsIntegrationsGroupAddedLater">나중에 추가됨: %1$s</string>
     <string name="settingsIntegrationsGroupAllDestructive">파괴적인 동작은 각자의 규칙을 유지해요. 각 줄에서 설정하세요</string>
     <string name="settingsIntegrationsGroupChanges">변경</string>
     <plurals name="settingsIntegrationsGroupDestructive">

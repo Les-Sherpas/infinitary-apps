@@ -5543,6 +5543,7 @@
 "settingsIntegrationsFind" = "操作を検索";
 "settingsIntegrationsFindNone" = "一致する操作はありません。";
 "settingsIntegrationsFindPlaceholder" = "名前または語句";
+"settingsIntegrationsGroupAddedLater" = "後から追加: %1$@";
 "settingsIntegrationsGroupAllDestructive" = "破壊的な操作はそれぞれ個別のルールのままです。各行で設定してください";
 "settingsIntegrationsGroupChanges" = "変更";
 "settingsIntegrationsGroupMixed" = "混在：%2$@件中%1$@件を許可";

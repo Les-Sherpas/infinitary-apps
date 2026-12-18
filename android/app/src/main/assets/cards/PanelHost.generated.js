@@ -166770,6 +166770,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Name or words`;
   }
+  function settingsIntegrationsGroupAddedLater(input2) {
+    const rule = input2.rule;
+    switch (currentLanguage()) {
+      case "ar":
+        return `ما يُضاف لاحقًا: ${rule}`;
+      case "de":
+        return `Später hinzugefügte: ${rule}`;
+      case "es":
+        return `Añadidas después: ${rule}`;
+      case "fr":
+        return `Ajoutées plus tard : ${rule}`;
+      case "ja":
+        return `後から追加: ${rule}`;
+      case "ko":
+        return `나중에 추가됨: ${rule}`;
+      case "pl":
+        return `Dodane później: ${rule}`;
+      case "pt-BR":
+        return `Adicionadas depois: ${rule}`;
+      case "ru":
+        return `Добавленные позже: ${rule}`;
+      case "vi":
+        return `Thêm sau: ${rule}`;
+      case "zh-Hans":
+        return `之后添加的：${rule}`;
+      case "zh-Hant":
+        return `之後新增的：${rule}`;
+      case "en-XA":
+        return `[Åððéð ļáţéŕ: ${rule} ~~~~~]`;
+      case "ar-XB":
+        return `‮Added later: ‬${rule}`;
+    }
+    return `Added later: ${rule}`;
+  }
   function settingsIntegrationsGroupAllDestructive() {
     switch (currentLanguage()) {
       case "ar":
@@ -251747,6 +251781,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsIntegrationsFind,
     settingsIntegrationsFindNone,
     settingsIntegrationsFindPlaceholder,
+    settingsIntegrationsGroupAddedLater,
     settingsIntegrationsGroupAllDestructive,
     settingsIntegrationsGroupChanges,
     settingsIntegrationsGroupDestructive,
@@ -258429,6 +258464,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsIntegrationsFind": [],
     "settingsIntegrationsFindNone": [],
     "settingsIntegrationsFindPlaceholder": [],
+    "settingsIntegrationsGroupAddedLater": ["rule"],
     "settingsIntegrationsGroupAllDestructive": [],
     "settingsIntegrationsGroupChanges": [],
     "settingsIntegrationsGroupDestructive": ["count"],

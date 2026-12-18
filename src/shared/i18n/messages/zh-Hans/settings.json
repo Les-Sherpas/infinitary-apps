@@ -1187,6 +1187,7 @@
   "settingsIntegrationsFind": "查找操作",
   "settingsIntegrationsFindNone": "没有匹配的操作。",
   "settingsIntegrationsFindPlaceholder": "名称或词语",
+  "settingsIntegrationsGroupAddedLater": "之后添加的：{rule}",
   "settingsIntegrationsGroupAllDestructive": "每个破坏性操作保留各自的规则；请在它自己的行中设置",
   "settingsIntegrationsGroupChanges": "更改",
   "settingsIntegrationsGroupDestructive": {

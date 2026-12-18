@@ -220,3 +220,15 @@ test("offers the Sends line Asks you only", async () => {
     .toHaveAttribute("aria-disabled", "true");
   expect(f.requests()).toHaveLength(1);
 });
+
+// The captain's answer on the review of group rules: a line shows the rule a tool the server adds takes.
+test("names a standing Always allowed on its group's line while every action there asks", async () => {
+  await settingsOn(tracker(actions(RECORDS.slice(0, 2)), ["changes"]));
+  const changes = document.querySelector('[data-integration-group="changes"]') as HTMLElement;
+  await expect
+    .element(page.elementLocator(changes))
+    .toHaveTextContent("Added later: Always allowed");
+  await expect.element(page.getByRole("button", { name: "Changes: Asks you" })).toBeVisible();
+  const reads = document.querySelector('[data-integration-group="reads"]') as HTMLElement;
+  expect(reads.textContent).not.toContain("Added later");
+});

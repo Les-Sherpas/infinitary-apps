@@ -1214,6 +1214,7 @@
   "settingsIntegrationsFind": "Aktion finden",
   "settingsIntegrationsFindNone": "Keine Aktion passt.",
   "settingsIntegrationsFindPlaceholder": "Name oder Wörter",
+  "settingsIntegrationsGroupAddedLater": "Später hinzugefügte: {rule}",
   "settingsIntegrationsGroupAllDestructive": "Jede zerstörende Aktion behält ihre eigene Regel; setze sie in ihrer eigenen Zeile",
   "settingsIntegrationsGroupChanges": "Ändern",
   "settingsIntegrationsGroupDestructive": {

@@ -5769,6 +5769,7 @@ object PhoneMessages {
     fun `settingsIntegrationsFind`(): String = PhoneWords.format("settingsIntegrationsFind", listOf())
     fun `settingsIntegrationsFindNone`(): String = PhoneWords.format("settingsIntegrationsFindNone", listOf())
     fun `settingsIntegrationsFindPlaceholder`(): String = PhoneWords.format("settingsIntegrationsFindPlaceholder", listOf())
+    fun `settingsIntegrationsGroupAddedLater`(`rule`: String): String = PhoneWords.format("settingsIntegrationsGroupAddedLater", listOf(`rule`))
     fun `settingsIntegrationsGroupAllDestructive`(): String = PhoneWords.format("settingsIntegrationsGroupAllDestructive", listOf())
     fun `settingsIntegrationsGroupChanges`(): String = PhoneWords.format("settingsIntegrationsGroupChanges", listOf())
     fun `settingsIntegrationsGroupDestructive`(`count`: Int): String = PhoneWords.format("settingsIntegrationsGroupDestructive", listOf(`count`), count = `count`)

@@ -6209,6 +6209,7 @@
     <string name="settingsIntegrationsFind">Tìm thao tác</string>
     <string name="settingsIntegrationsFindNone">Không có thao tác nào khớp.</string>
     <string name="settingsIntegrationsFindPlaceholder">Tên hoặc từ khóa</string>
+    <string name="settingsIntegrationsGroupAddedLater">Thêm sau: %1$s</string>
     <string name="settingsIntegrationsGroupAllDestructive">Mỗi thao tác phá hủy giữ quy tắc riêng; hãy đặt trên dòng riêng của nó</string>
     <string name="settingsIntegrationsGroupChanges">Thay đổi</string>
     <plurals name="settingsIntegrationsGroupDestructive">

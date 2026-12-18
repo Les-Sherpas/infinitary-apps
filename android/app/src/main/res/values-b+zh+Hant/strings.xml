@@ -6209,6 +6209,7 @@
     <string name="settingsIntegrationsFind">尋找動作</string>
     <string name="settingsIntegrationsFindNone">沒有相符的動作。</string>
     <string name="settingsIntegrationsFindPlaceholder">名稱或字詞</string>
+    <string name="settingsIntegrationsGroupAddedLater">之後新增的：%1$s</string>
     <string name="settingsIntegrationsGroupAllDestructive">每個破壞性動作保留各自的規則；請在它自己的那一列設定</string>
     <string name="settingsIntegrationsGroupChanges">變更</string>
     <plurals name="settingsIntegrationsGroupDestructive">

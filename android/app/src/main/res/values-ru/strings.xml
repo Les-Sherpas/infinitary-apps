@@ -6872,6 +6872,7 @@
     <string name="settingsIntegrationsFind">Найти действие</string>
     <string name="settingsIntegrationsFindNone">Ни одно действие не подходит.</string>
     <string name="settingsIntegrationsFindPlaceholder">Название или слова</string>
+    <string name="settingsIntegrationsGroupAddedLater">Добавленные позже: %1$s</string>
     <string name="settingsIntegrationsGroupAllDestructive">Каждое разрушительное действие сохраняет своё правило; задайте его в его собственной строке</string>
     <string name="settingsIntegrationsGroupChanges">Изменения</string>
     <plurals name="settingsIntegrationsGroupDestructive">

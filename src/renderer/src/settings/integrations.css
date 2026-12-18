@@ -119,6 +119,7 @@
 }
 
 .fm-integrations-group-count,
+.fm-integrations-group-added-later,
 .fm-integrations-group-destructive {
   font-size: var(--text-xs);
   color: var(--fg-3);

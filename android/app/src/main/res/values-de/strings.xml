@@ -6430,6 +6430,7 @@
     <string name="settingsIntegrationsFind">Aktion finden</string>
     <string name="settingsIntegrationsFindNone">Keine Aktion passt.</string>
     <string name="settingsIntegrationsFindPlaceholder">Name oder Wörter</string>
+    <string name="settingsIntegrationsGroupAddedLater">Später hinzugefügte: %1$s</string>
     <string name="settingsIntegrationsGroupAllDestructive">Jede zerstörende Aktion behält ihre eigene Regel; setze sie in ihrer eigenen Zeile</string>
     <string name="settingsIntegrationsGroupChanges">Ändern</string>
     <plurals name="settingsIntegrationsGroupDestructive">

@@ -6430,6 +6430,7 @@
     <string name="settingsIntegrationsFind">Find an action</string>
     <string name="settingsIntegrationsFindNone">No action matches.</string>
     <string name="settingsIntegrationsFindPlaceholder">Name or words</string>
+    <string name="settingsIntegrationsGroupAddedLater">Added later: %1$s</string>
     <string name="settingsIntegrationsGroupAllDestructive">Each destructive action keeps its own rule; set it on its own line</string>
     <string name="settingsIntegrationsGroupChanges">Changes</string>
     <plurals name="settingsIntegrationsGroupDestructive">

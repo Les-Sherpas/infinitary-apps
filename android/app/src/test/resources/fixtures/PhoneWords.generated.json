@@ -4837,6 +4837,7 @@
   {"said":{"m":"settingsIntegrationsFind"},"words":"Find an action"},
   {"said":{"m":"settingsIntegrationsFindNone"},"words":"No action matches."},
   {"said":{"m":"settingsIntegrationsFindPlaceholder"},"words":"Name or words"},
+  {"said":{"m":"settingsIntegrationsGroupAddedLater","a":{"rule":"‹rule›"}},"words":"Added later: ‹rule›"},
   {"said":{"m":"settingsIntegrationsGroupAllDestructive"},"words":"Each destructive action keeps its own rule; set it on its own line"},
   {"said":{"m":"settingsIntegrationsGroupChanges"},"words":"Changes"},
   {"said":{"m":"settingsIntegrationsGroupDestructive","a":{"count":0}},"words":"0 destructive keep their own rule"},

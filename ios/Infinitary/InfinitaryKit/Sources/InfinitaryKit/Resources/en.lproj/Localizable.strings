@@ -5543,6 +5543,7 @@
 "settingsIntegrationsFind" = "Find an action";
 "settingsIntegrationsFindNone" = "No action matches.";
 "settingsIntegrationsFindPlaceholder" = "Name or words";
+"settingsIntegrationsGroupAddedLater" = "Added later: %1$@";
 "settingsIntegrationsGroupAllDestructive" = "Each destructive action keeps its own rule; set it on its own line";
 "settingsIntegrationsGroupChanges" = "Changes";
 "settingsIntegrationsGroupMixed" = "Mixed: %1$@ of %2$@ allowed";

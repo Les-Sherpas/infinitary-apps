@@ -5543,6 +5543,7 @@
 "settingsIntegrationsFind" = "尋找動作";
 "settingsIntegrationsFindNone" = "沒有相符的動作。";
 "settingsIntegrationsFindPlaceholder" = "名稱或字詞";
+"settingsIntegrationsGroupAddedLater" = "之後新增的：%1$@";
 "settingsIntegrationsGroupAllDestructive" = "每個破壞性動作保留各自的規則；請在它自己的那一列設定";
 "settingsIntegrationsGroupChanges" = "變更";
 "settingsIntegrationsGroupMixed" = "混合：%2$@ 個中允許 %1$@ 個";

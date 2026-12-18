@@ -5769,6 +5769,7 @@ public enum PhoneMessages {
     public static func `settingsIntegrationsFind`() -> String { PhoneWords.format("settingsIntegrationsFind", []) }
     public static func `settingsIntegrationsFindNone`() -> String { PhoneWords.format("settingsIntegrationsFindNone", []) }
     public static func `settingsIntegrationsFindPlaceholder`() -> String { PhoneWords.format("settingsIntegrationsFindPlaceholder", []) }
+    public static func `settingsIntegrationsGroupAddedLater`(`rule`: String) -> String { PhoneWords.format("settingsIntegrationsGroupAddedLater", [`rule`]) }
     public static func `settingsIntegrationsGroupAllDestructive`() -> String { PhoneWords.format("settingsIntegrationsGroupAllDestructive", []) }
     public static func `settingsIntegrationsGroupChanges`() -> String { PhoneWords.format("settingsIntegrationsGroupChanges", []) }
     public static func `settingsIntegrationsGroupDestructive`(`count`: Int) -> String { PhoneWords.format("settingsIntegrationsGroupDestructive", [`count`]) }
@@ -13816,6 +13817,7 @@ extension PhoneWords {
         "settingsIntegrationsFind": [],
         "settingsIntegrationsFindNone": [],
         "settingsIntegrationsFindPlaceholder": [],
+        "settingsIntegrationsGroupAddedLater": ["rule"],
         "settingsIntegrationsGroupAllDestructive": [],
         "settingsIntegrationsGroupChanges": [],
         "settingsIntegrationsGroupDestructive": ["count"],

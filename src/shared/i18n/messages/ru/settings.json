@@ -1268,6 +1268,7 @@
   "settingsIntegrationsFind": "Найти действие",
   "settingsIntegrationsFindNone": "Ни одно действие не подходит.",
   "settingsIntegrationsFindPlaceholder": "Название или слова",
+  "settingsIntegrationsGroupAddedLater": "Добавленные позже: {rule}",
   "settingsIntegrationsGroupAllDestructive": "Каждое разрушительное действие сохраняет своё правило; задайте его в его собственной строке",
   "settingsIntegrationsGroupChanges": "Изменения",
   "settingsIntegrationsGroupDestructive": {

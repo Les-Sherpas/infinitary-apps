@@ -678,7 +678,8 @@ describe("an Off action and every typed yes", () => {
  *     press that would allow sends, or that sets nothing, changes nothing.
  * G2: after any two presses, a tool the server adds later goes on the group
  *     rule exactly when its group was last set to Always allowed, it is not
- *     destructive and not a send; a tool the server rewords asks again.
+ *     destructive and not a send; a tool that was there at a press and is
+ *     reworded asks again, while one following its group keeps following.
  */
 describe("a group press and its standing rule", () => {
   type Kind = "read" | "change" | "destroy" | "send";
@@ -794,7 +795,9 @@ describe("a group press and its standing rule", () => {
    * adds takes its group's standing rule, Always allowed or asking, at once
    * and keeps it until a press on its own group or its own line sets it, so
    * a press on another group changes nothing for it; never when destructive
-   * or a send; and a tool that was there at a press asks once reworded.
+   * or a send; and a tool that was there at a press asks once reworded,
+   * while one following its group keeps following (the captain's answer on
+   * the review of group rules: "Leave it as built").
    */
   it("G2: after any two presses, a tool added before or after the second follows its group only when allowed and not destructive or a send, and a reworded tool asks", () => {
     let cases = 0;

@@ -1241,6 +1241,7 @@
   "settingsIntegrationsFind": "Encontrar uma ação",
   "settingsIntegrationsFindNone": "Nenhuma ação corresponde.",
   "settingsIntegrationsFindPlaceholder": "Nome ou palavras",
+  "settingsIntegrationsGroupAddedLater": "Adicionadas depois: {rule}",
   "settingsIntegrationsGroupAllDestructive": "Cada ação destrutiva mantém a própria regra; defina-a na própria linha",
   "settingsIntegrationsGroupChanges": "Alterações",
   "settingsIntegrationsGroupDestructive": {

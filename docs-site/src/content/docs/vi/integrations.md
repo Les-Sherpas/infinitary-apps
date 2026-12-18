@@ -23,7 +23,7 @@ source:
   "#a-server-that-needs-an-app-of-your-own":
     "91b5c7e04d4e1cba"
   "#what-each-action-may-do-without-asking-you":
-    "9ffb6893a79e365b"
+    "a2c47461469ea377"
   "#a-crewmate-that-reads-words-anyone-can-write":
     "0e9db82c221cf93e"
   "#what-an-integration-can-tell":
@@ -321,7 +321,8 @@ Công tắc bên cạnh một thao tác sẽ tắt thao tác đó, và khi đó 
 Một dòng đang mở xếp các thao tác vào nhóm **Đọc**, **Thay đổi** và **Gửi**, mỗi nhóm có số thao tác và một quy tắc cho cả nhóm: **Hỏi bạn**, **Luôn cho phép**, hoặc **Hỗn hợp** kèm số thao tác được cho phép.
 Nhấn vào đó để đặt mọi thao tác trong nhóm cùng lúc; sau đó bạn vẫn có thể đặt từng thao tác trên dòng riêng của nó.
 Thao tác mà máy chủ MCP đánh dấu là **Phá hủy** giữ quy tắc riêng, và nhóm **Gửi** chỉ đặt các thao tác của nó thành **Hỏi bạn**, vì thao tác gửi đến người khác: hãy cho phép một thao tác gửi trên dòng riêng của nó.
-Sau khi bạn đặt **Đọc** hoặc **Thay đổi** thành **Luôn cho phép**, thao tác mà máy chủ thêm sau sẽ nhận ngay quy tắc đó, trừ khi máy chủ đánh dấu nó là phá hủy; thao tác có mô tả thay đổi sẽ hỏi lại bạn.
+Sau khi bạn đặt **Đọc** hoặc **Thay đổi** thành **Luôn cho phép**, thao tác mà máy chủ thêm sau sẽ nhận ngay quy tắc đó, trừ khi máy chủ đánh dấu nó là phá hủy, và dòng của nhóm ghi **Thêm sau: Luôn cho phép** chừng nào quy tắc còn giữ.
+Thao tác bạn đặt bằng quy tắc của nhóm hoặc trên dòng riêng của nó sẽ hỏi lại bạn khi mô tả của nó thay đổi; thao tác máy chủ thêm sau vẫn theo quy tắc của nhóm.
 Máy chủ có nhiều thao tác lúc đầu hiện các nhóm thu gọn dưới **Tìm thao tác**, chỉ hiện những thao tác có tên chứa từ bạn nhập; quy tắc của một nhóm vẫn đặt cả nhóm.
 
 Khi thuyền phó hoặc một thủy thủ dùng một thao tác cần hỏi bạn, Infinitary đưa ra thẻ phê duyệt riêng của nó.
