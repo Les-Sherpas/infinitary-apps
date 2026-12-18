@@ -36,7 +36,92 @@ import Testing
             for index in waiting { pauses[index].cancelled = true; pauses[index].run() }
             await settle()
         }
+        /// The captain paused long enough for every change to go, including one an answer's redraw made.
+        func quiet() async {
+            for _ in 0..<10 {
+                await pause()
+                if pauses.allSatisfy(\.cancelled) { return }
+            }
+        }
         func settle() async { for _ in 0..<20 { await Task.yield() } }
+    }
+
+    /// The computer's drafts of one card as `CardDrafts` keeps their answers (tests/helpers/cardDraftStandIn.ts): an
+    /// answer changed after a request's `since` keeps the newer one, and every answer taken moves to one new revision.
+    @MainActor final class Kept {
+        private(set) var draft: PhoneCardDraft
+        private var revisions: [String: Int] = [:]
+        init(_ seed: PhoneCardDraft) { draft = seed }
+
+        /// The computer's answer to the phone's `inf:cards:draft` request.
+        func change(_ asked: PhoneJSON) -> PhoneJSON {
+            let since = Int(asked["since"].numeric ?? 0)
+            let current = { (part: String) in (self.revisions[part] ?? 0) <= since }
+            let taken = asked["answers"].list.filter { current("answer:" + ($0["name"].text ?? "")) }
+            let words = asked["words"].text.flatMap { current("words") ? $0 : nil }
+            draft.revision += 1
+            for answer in taken {
+                let name = answer["name"].text ?? ""
+                revisions["answer:" + name] = draft.revision
+                if let at = draft.answers.firstIndex(where: { $0["name"].text == name }) { draft.answers[at] = answer }
+                else { draft.answers.append(answer) }
+            }
+            if let words { revisions["words"] = draft.revision; draft.words = words }
+            return .object(["draft": draft.json])
+        }
+
+        /// Another screen's change, taken over everything the phone sent: the draft its live frame carries.
+        func elsewhere(_ answers: [PhoneJSON]) -> PhoneCardDraft {
+            _ = change(.object(["since": .number(Double(draft.revision)), "answers": .array(answers)]))
+            return draft
+        }
+
+        func words(_ name: String) -> String? { draft.answers.first { $0["name"].text == name }?["values"].list.first?.text }
+    }
+
+    /// A card's body on screen as the bridge keeps it (src/shared/plugins/frameFormScript.ts), asking for a harbour and
+    /// taking a note for the crew in a text field that holds the keyboard until it lets go. Another screen's answer to the
+    /// note waits, with the words it arrived over, until the field lets go, and shows then only if nothing was typed
+    /// there since. The body reads its answers on its own turn, after the phone's write, and never posts one reading
+    /// twice in a row.
+    @MainActor final class Body {
+        private(set) var harbour: PhoneJSON
+        private(set) var words: String
+        private var focused = true
+        private var waiting: (words: String, over: String)?
+        private var posted: PhoneJSON?
+        private let drafts: PhoneCardDrafts
+
+        init(_ drafts: PhoneCardDrafts, harbour: PhoneJSON, words: String) {
+            self.drafts = drafts; self.harbour = harbour; self.words = words
+        }
+
+        func fill(_ answers: PhoneJSON) -> Bool {
+            for answer in answers.list {
+                if answer["name"].text == "harbour" { harbour = answer }
+                guard answer["name"].text == "crew_note" else { continue }
+                let given = answer["values"].list.first?.text ?? ""
+                if focused { waiting = (given, words) } else { waiting = nil; words = given }
+            }
+            Task { @MainActor in self.post() }
+            return true
+        }
+
+        func post() {
+            let reading: PhoneJSON = .array([harbour, PhoneCardDraftsTests.crewNote(words)])
+            guard reading != posted else { return }
+            posted = reading
+            drafts.read("card-1", answers: reading)
+        }
+
+        func type(_ typed: String) { words = typed; post() }
+
+        func leave() {
+            focused = false
+            if let waiting, waiting.over == words { words = waiting.words }
+            waiting = nil
+            post()
+        }
     }
 
     /// Whether a write reached what the cards view reads.
@@ -57,6 +142,13 @@ import Testing
     static func answer(_ name: String, _ value: String) -> PhoneJSON {
         .object(["name": .string(name), "values": .array([.string(value)]), "labels": .array([.string(value.capitalized)]),
                  "changed": .bool(true)])
+    }
+
+    static let south = answer("harbour", "south")
+    static let north = answer("harbour", "north")
+    /// The words in the body's own text field for a note to the crew, as the body reads them.
+    static func crewNote(_ words: String) -> PhoneJSON {
+        .object(["name": .string("crew_note"), "values": .array([.string(words)]), "changed": .bool(true)])
     }
 
     /// A note on the body's first paragraph as the phone queues one (`cardNoteSchema` in src/shared/cards.ts).
@@ -233,6 +325,141 @@ import Testing
         await home.pause()
         home.drafts.typing("card-1", false)
         #expect(home.drafts.words["card-1"] == "ab")
+    }
+
+    /// A phone holding one open card whose draft holds a harbour and the note's words the captain typed in its body.
+    private func typedIn(_ words: String) async -> (home: Home, kept: Kept) {
+        let home = Home()
+        let kept = Kept(Self.draft("card-1", revision: 1, answers: [Self.south, Self.crewNote(words)]))
+        home.answer = { _, change in kept.change(change) }
+        home.drafts.cards([Self.card("card-1")])
+        home.drafts.welcome([kept.draft])
+        await home.settle()
+        return (home, kept)
+    }
+
+    /// Intent (docs/card-authoring.md, "Unsent picks follow you"; docs/ios.md, "Unsent picks on the phone"): another
+    /// screen's change to a question being typed in waits in the body until the field lets go. The body's reading while
+    /// it waits still shows the words typed before it arrived, and however long the captain pauses, those words never go
+    /// back as the phone's change over the waiting one.
+    @Test func wordsTheBodyHoldsOverAnotherScreensChangeNeverGoBack() async {
+        let (home, kept) = await typedIn("Bring the chart")
+        let detach = home.drafts.attach("card-1") { _ in true }
+        home.drafts.read("card-1", answers: .array([Self.south, Self.crewNote("Bring the chart")]))
+        home.drafts.heard(kept.elsewhere([Self.north, Self.crewNote("From the other window")]))
+        // The body shows the other screen's harbour, and holds its note back while the note is typed in.
+        home.drafts.read("card-1", answers: .array([Self.north, Self.crewNote("Bring the chart")]))
+        await home.quiet()
+        #expect(home.sent.isEmpty)
+        // Words the captain types there after the change arrived are theirs, and go.
+        home.drafts.read("card-1", answers: .array([Self.north, Self.crewNote("Bring the chart and the tide table")]))
+        await home.quiet()
+        #expect(home.sent.count == 1)
+        #expect(home.sent.first?.change == .object(["since": .number(2), "lifecycle": .string("open-1"),
+                                                    "answers": .array([Self.crewNote("Bring the chart and the tide table")])]))
+        detach()
+    }
+
+    /// Only the body's own reading ends the hold on an answer placed over what it showed: words typed in the card's own
+    /// field are no reading of the body, so a later reading that still holds the note's earlier words sends none of them.
+    @Test func wordsTypedInTheCardsFieldLeaveTheHeldNoteUnsent() async {
+        let (home, kept) = await typedIn("Bring the chart")
+        let detach = home.drafts.attach("card-1") { _ in true }
+        home.drafts.read("card-1", answers: .array([Self.south, Self.crewNote("Bring the chart")]))
+        // Only the note changed, so the body holds it back and reads nothing.
+        home.drafts.heard(kept.elsewhere([Self.crewNote("From the other window")]))
+        home.drafts.type("card-1", words: "Ship it")
+        home.drafts.heard(kept.elsewhere([Self.north]))
+        home.drafts.read("card-1", answers: .array([Self.north, Self.crewNote("Bring the chart")]))
+        await home.quiet()
+        #expect(home.sent.map { $0.change["answers"] } == [.null])
+        #expect(kept.draft.words == "Ship it")
+        #expect(kept.words("crew_note") == "From the other window")
+        detach()
+    }
+
+    /// A body that took another screen's answer at once reads what the phone already holds; that reading still ends the
+    /// hold on it, so the captain typing the earlier words back later is their own change, and goes.
+    @Test func wordsTypedBackAfterTheBodyTookAnotherScreensChangeGo() async {
+        let (home, kept) = await typedIn("Bring the chart")
+        let detach = home.drafts.attach("card-1") { _ in true }
+        home.drafts.read("card-1", answers: .array([Self.south, Self.crewNote("Bring the chart")]))
+        home.drafts.heard(kept.elsewhere([Self.crewNote("From the other window")]))
+        // The note's field did not hold the keyboard, so the body shows the change at once and reads it.
+        home.drafts.read("card-1", answers: .array([Self.south, Self.crewNote("From the other window")]))
+        home.drafts.read("card-1", answers: .array([Self.south, Self.crewNote("Bring the chart")]))
+        await home.quiet()
+        #expect(kept.words("crew_note") == "Bring the chart")
+        detach()
+    }
+
+    /// Formal verification, bounded check (docs/card-authoring.md, "Unsent picks follow you"): another screen's change to
+    /// a question being typed in shows once the field lets go only if the captain typed nothing there since it arrived,
+    /// and a part changed here and not yet sent goes next as the later change; so the phone sends the question's words
+    /// only when the captain typed them, and once the field has let go, the computer holds what the field shows. Every
+    /// order of the change (C), typing on (T, only while the field holds the keyboard) and the field letting go (L), each
+    /// with or without a pause past the quiet window before it, runs on the real `PhoneCardDrafts` and `PhoneDraftSync`;
+    /// the body follows the bridge's rules.
+    @Test func aTypedQuestionsWordsGoOnlyWhenTheCaptainTypedThemInEveryOrder() async {
+        let before = "Bring the chart", other = "From the other window", typed = "Bring the chart and the tide table"
+        enum Step: String { case change, type, leave }
+        struct Outcome: Equatable { var sent: [String]; var shown: String; var held: String? }
+        var orders: [[Step]] = []
+        func extend(_ order: [Step], _ left: [Step]) {
+            if order.contains(.change) { orders.append(order) }
+            // Typing needs the field to hold the keyboard, which it never takes back once it lets go.
+            for step in left where !(step == .type && order.contains(.leave)) {
+                extend(order + [step], left.filter { $0 != step })
+            }
+        }
+        extend([], [.change, .type, .leave])
+        /// What the rule says, worked out from the order alone.
+        func expected(_ order: [Step], _ paused: [Bool]) -> Outcome {
+            let change = order.firstIndex(of: .change) ?? 0
+            let typedAt = order.firstIndex(of: .type)
+            let left = order.firstIndex(of: .leave)
+            let unsent = typedAt.map { $0 < change && !paused[($0 + 1)...change].contains(true) } ?? false
+            let shown = if unsent { typed }
+                else if let left, left < change { other }
+                else if left == nil { typedAt == nil ? before : typed }
+                else { (typedAt ?? -1) > change ? typed : other }
+            return Outcome(sent: typedAt == nil ? [] : [typed], shown: shown, held: left == nil ? nil : shown)
+        }
+        var failures: [String] = []
+        var cases = 0
+        for order in orders {
+            for mask in 0..<(1 << order.count) {
+                cases += 1
+                let paused = order.indices.map { mask & (1 << $0) != 0 }
+                let (home, kept) = await typedIn(before)
+                let body = Body(home.drafts, harbour: Self.south, words: before)
+                let detach = home.drafts.attach("card-1", fill: body.fill)
+                body.post()
+                await home.settle()
+                for (at, step) in order.enumerated() {
+                    if paused[at] { await home.quiet() }
+                    switch step {
+                    case .change: home.drafts.heard(kept.elsewhere([Self.north, Self.crewNote(other)]))
+                    case .type: body.type(typed)
+                    case .leave: body.leave()
+                    }
+                    await home.settle()
+                }
+                await home.quiet()
+                let sent = home.sent.flatMap { $0.change["answers"].list }.filter { $0["name"].text == "crew_note" }
+                let got = Outcome(sent: sent.compactMap { $0["values"].list.first?.text }, shown: body.words,
+                                  held: order.contains(.leave) ? kept.words("crew_note") : nil)
+                let want = expected(order, paused)
+                if got != want {
+                    let steps = order.indices.map { (paused[$0] ? "pause " : "") + order[$0].rawValue }
+                    failures.append("\(steps.joined(separator: ", ")): \(got), not \(want)")
+                }
+                detach()
+            }
+        }
+        #expect(failures == [])
+        // Eight orders of the three steps, each with a pause or none before every step.
+        #expect(cases == 42)
     }
 
     @Test func aNoteQueuedOnThePhoneGoesAndAnotherScreensNoteShowsHere() async {
