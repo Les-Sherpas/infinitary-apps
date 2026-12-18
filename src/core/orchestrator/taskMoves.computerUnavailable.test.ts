@@ -44,6 +44,13 @@ describe("a started task moves to another computer (INF-1713, real git)", {
       expect(h.tasks.get(h.taskId)?.deviceId).toBe(MINI);
       expect(h.tasks.get(h.taskId)?.shape?.computer_move).toBeUndefined();
     }, REAL_GIT_WAIT);
+    // Its crewmate goes on there at once (INF-14952 part A); that turn ends first.
+    await vi.waitFor(() => expect(h.boot.promptCalls).toHaveLength(1), REAL_GIT_WAIT);
+    h.boot.finishPrompt();
+    await vi.waitFor(
+      () => expect(h.supervisor.sessions.conversationBusy(h.taskId)).toBe(false),
+      REAL_GIT_WAIT,
+    );
     const work = join(h.thereOf(MINI), "work");
     // A turn's end brought its branch home (`bringBranchHome`, which records it).
     await git(h.repo.path, ["fetch", "--quiet", work, `${h.branch}:refs/heads/${h.branch}`]);
@@ -140,7 +147,7 @@ describe("a started task moves to another computer (INF-1713, real git)", {
     expect(await h.supervisor.steer.steerCrewmate(h.taskId, "Check the header too.")).toBe(
       "mid-turn",
     );
-    await vi.waitFor(() => expect(h.boot.promptCalls).toHaveLength(1), REAL_GIT_WAIT);
+    await vi.waitFor(() => expect(h.boot.promptCalls).toHaveLength(2), REAL_GIT_WAIT);
     expect((await h.supervisor.moves.requestComputerMove(h.taskId, AIR, "captain")).ok).toBe(true);
     expect(h.supervisor.moves.computerMoveFacts(record()).computerMove?.leftBehind).toBeUndefined();
     h.reach.mini = false;
@@ -179,7 +186,7 @@ describe("a started task moves to another computer (INF-1713, real git)", {
     expect(await h.supervisor.steer.steerCrewmate(h.taskId, "Check the header too.")).toBe(
       "mid-turn",
     );
-    await vi.waitFor(() => expect(h.boot.promptCalls).toHaveLength(1), REAL_GIT_WAIT);
+    await vi.waitFor(() => expect(h.boot.promptCalls).toHaveLength(2), REAL_GIT_WAIT);
     expect((await h.supervisor.moves.requestComputerMove(h.taskId, AIR, "captain")).ok).toBe(true);
     expect(h.supervisor.moves.computerMoveFacts(record()).computerMove?.messages).toBe("reach");
     h.reach.mini = false;
@@ -337,7 +344,7 @@ describe("a started task moves to another computer (INF-1713, real git)", {
     expect(await h.supervisor.steer.steerCrewmate(h.taskId, "Check the header too.")).toBe(
       "mid-turn",
     );
-    await vi.waitFor(() => expect(h.boot.promptCalls).toHaveLength(1), REAL_GIT_WAIT);
+    await vi.waitFor(() => expect(h.boot.promptCalls).toHaveLength(2), REAL_GIT_WAIT);
     expect((await h.supervisor.moves.requestComputerMove(h.taskId, AIR, "captain")).ok).toBe(true);
     h.reach.mini = false;
     // The MacBook Air takes the request but is not ready when a leave-behind move would cross,

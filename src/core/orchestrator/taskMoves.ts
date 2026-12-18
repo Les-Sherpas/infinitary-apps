@@ -1526,10 +1526,37 @@ export class TaskMoves {
       this.host.broadcastCrewCounts();
     }
     if (committed) {
-      this.host.deliverLane(taskId);
+      this.goOnAfterMove(taskId);
       await this.retireMovedSource(taskId);
     }
     return true;
+  }
+
+  /**
+   * A moved task's crewmate goes on at once where it runs now, as one
+   * after a model switch does (`carryOn`): its new conversation's restart
+   * words ride the next full turn and never start one of their own
+   * (`CrewFacts.served`), so with nothing else on its lane it would sit
+   * idle until something woke it. A task in the backlog or stopped takes
+   * only the words sent to it, and a held lane nothing, a lane stuck at its
+   * provider or held after the app stopped under its turn included: a
+   * computer move answers neither (docs/inbox.md), and `laneHeld` leaves
+   * both out.
+   */
+  private goOnAfterMove(taskId: string): void {
+    const runtime = this.host.runtime(taskId);
+    const record = this.options.tasks.get(taskId);
+    if (
+      !runtime ||
+      record?.backlogSince != null ||
+      runtime.turn.stage === "stopped" ||
+      this.host.laneHeld(taskId) ||
+      this.options.inbox.stuck(taskId) !== undefined
+    ) {
+      this.host.deliverLane(taskId);
+      return;
+    }
+    this.host.carryOn(runtime);
   }
 
   /**
@@ -1554,6 +1581,9 @@ export class TaskMoves {
     const before = this.options.tasks.get(taskId);
     // A copy a work service handed over is the one its dependencies were installed in.
     const joined = before?.shape?.computer_move?.joined === true;
+    // A conversation a work service handed over reopens as it was, its own
+    // turn under way there or not, so it takes no turn of its own here.
+    const handedOver = joined && before?.shape?.computer_move?.restartFrom === undefined;
     try {
       const resumed = this.host.runtime(taskId) ?? (await this.host.resumeTask(taskId));
       const machine = this.host.machineOf(taskId);
@@ -1581,8 +1611,7 @@ export class TaskMoves {
         const { preparing: _done, ...rest } = prepared;
         this.options.tasks.placement.setComputerMove(taskId, rest);
       }
-      if (joined && before?.shape?.computer_move?.restartFrom === undefined)
-        this.tellHandedOver(taskId, before.activity === "running");
+      if (handedOver) this.tellHandedOver(taskId, before?.activity === "running");
     } catch (caught) {
       // Its record names the destination: the next tick reopens it there,
       // and a wait for a model, or for that computer's update, already said
@@ -1609,7 +1638,8 @@ export class TaskMoves {
       if (!held) this.computerMoving.delete(taskId);
     }
     if (held || !this.host.runtime(taskId)) return;
-    this.host.deliverLane(taskId);
+    if (handedOver) this.host.deliverLane(taskId);
+    else this.goOnAfterMove(taskId);
     await this.retireMovedSource(taskId);
   }
 
