@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "record-copies-one-at-a-time",
+      "kind": "fix",
+      "area": "devices",
+      "title": "A computer that runs work keeps its connection when it comes back with many tasks",
+      "body": "When a computer that runs work reconnects while holding many tasks, their conversation records now come home one at a time. Before, the home asked for every record at once, and on a slow upload the computer could cut its own connection about 20 seconds later, so copies failed with \"went mid-request\" and the cycle repeated.",
+      "noPicture": "No screen changes: records from a computer that runs work come home one at a time.",
+      "noDocsSite": "The docs site does not describe how records are copied from a computer that runs work.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

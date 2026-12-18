@@ -1,4 +1,5 @@
 import { takesWork } from "@shared/contractFeatures";
+import type { WorkOrderRequest, WorkOrderResponse } from "@shared/work";
 import {
   DeviceOutOfReachError,
   type HomeConnection,
@@ -66,6 +67,8 @@ export class WorkDevices {
   private readonly versions = new Map<string, WorkDeviceVersion>();
   private readonly listeningListeners = new Set<() => void>();
   private readonly sentListeners = new Set<(deviceId: string, bytes: number) => void>();
+  /** Each computer's record-copy lane: settles once its last order queued has its answer. */
+  private readonly copyLanes = new Map<string, Promise<void>>();
 
   /**
    * The connection listens now: asks go through it and its contacts are
@@ -116,6 +119,37 @@ export class WorkDevices {
     return options
       ? this.link.ask(deviceId, channel, args, options)
       : this.link.ask(deviceId, channel, args);
+  }
+
+  /**
+   * Asks a computer one `inf:session:copy` order once every earlier one to
+   * it, for any record it holds, has its answer or failed (docs/helper.md,
+   * "The record's copy"). A computer answers every order it gets at once,
+   * and its own ping waits behind those answers on its upload, so a return
+   * that copied each held record together cut a slow link that drained
+   * them for longer than its ping's patience (#1958). The order is named
+   * only when its turn comes, so it starts from what the copy holds then.
+   */
+  askCopy(
+    deviceId: string,
+    order: () => WorkOrderRequest<"inf:session:copy">,
+  ): Promise<WorkOrderResponse<"inf:session:copy">> {
+    const before = this.copyLanes.get(deviceId) ?? Promise.resolve();
+    const run = before.then(
+      () =>
+        this.ask(deviceId, "inf:session:copy", order()) as Promise<
+          WorkOrderResponse<"inf:session:copy">
+        >,
+    );
+    const settled = run.then(
+      () => undefined,
+      () => undefined,
+    );
+    this.copyLanes.set(deviceId, settled);
+    void settled.then(() => {
+      if (this.copyLanes.get(deviceId) === settled) this.copyLanes.delete(deviceId);
+    });
+    return run;
   }
 
   /** How the connection would frame an order on `channel` to `deviceId` now (`HomeConnection.framing`). */
