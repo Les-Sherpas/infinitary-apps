@@ -4,7 +4,7 @@
       "id": "call-ends-when-link-drops",
       "kind": "fix",
       "area": "firstmate",
-      "title": "Alpha only: a call ends and says so when the connection to your first mate drops",
+      "title": "A call ends and says so when the connection to your first mate drops",
       "body": "When a call runs in a window on another computer and its connection to your first mate's computer drops, the window now ends the call, turns the microphone off and says The call dropped, with Call again. Before, the call looked live while nothing you said was heard.",
       "noPicture": "The line it shows is the existing The call dropped line under the message box, unchanged; what changes is that it now appears when the connection drops.",
       "noDocsSite": "Calls and Live voice are in alpha builds only; the docs site covers them once they are public.",

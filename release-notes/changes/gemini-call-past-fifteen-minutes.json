@@ -4,8 +4,8 @@
       "id": "gemini-call-past-fifteen-minutes",
       "kind": "fix",
       "area": "firstmate",
-      "title": "Alpha only: a call on Gemini no longer ends at 15 minutes",
-      "body": "In alpha builds, a call with your first mate on a Gemini live voice model goes on past 15 minutes, where Google used to end it. In a very long call, Gemini forgets the oldest part of the conversation instead of hanging up. A Gemini call can still end after 30 minutes, or after about 10 on earlier Gemini live models. Stable releases do not have it yet.",
+      "title": "A call on Gemini no longer ends at 15 minutes",
+      "body": "A call with your first mate on a Gemini live voice model goes on past 15 minutes, where Google used to end it. In a very long call, Gemini forgets the oldest part of the conversation instead of hanging up. A Gemini call can still end after 30 minutes, or after about 10 on earlier Gemini live models.",
       "noPicture": "No screen changes: the call simply keeps going.",
       "noDocsSite": "Calls and Live voice are in alpha builds only; the docs site covers them once they are public.",
       "provenance": {

@@ -27,7 +27,7 @@ source:
   "#read-a-card-on-an-open-foldable-iphone":
     "9259d8f54a0ee6a1"
   "#talk-to-your-first-mate":
-    "0732e025768f9ecd"
+    "de2a4bfff31ed2f5"
   "#infinitary-on-your-home-screen":
     "b204efba7410bbd9"
   "#shortcuts-and-siri":
@@ -187,6 +187,10 @@ Tipp auf ein Foto, das aufs Senden wartet, um es im Vollbild zu sehen und dort d
 **Aus der Nachricht entfernen** oder das Kreuz an der Ecke des Fotos nimmt ein Foto heraus.
 Mit einer Tastatur drückst du im Feld Tab, um zu den Fotos zu kommen, Return, um eines zu öffnen, und Esc, um es zu schließen.
 Deine letzten Nachrichten und die Antworten deines ersten Offiziers erscheinen über dem Feld.
+
+Drück auf das Telefonsymbol neben dem leeren Nachrichtenfeld, um deinen ersten Offizier anzurufen und laut mit ihm zu sprechen, mit dem Live-Sprachmodell, das auf deinem Computer gewählt ist ([Deinen ersten Offizier anrufen](/de/the-first-mate/#call-your-first-mate)).
+Der Ton läuft über deinen Computer, und **Stummschalten** und **Anruf beenden** bleiben auf jedem Tab erreichbar.
+Wenn du die App verlässt oder einen anderen Computer anzeigst, endet der Anruf.
 
 ## Infinitary auf deinem Home-Bildschirm {#infinitary-on-your-home-screen}
 

@@ -811,8 +811,9 @@ describe("safe mode takes back the panels the captain added", () => {
   });
 });
 
-// The captain, on the desktop call: "let's gate this to alpha builds for now".
-describe("calls, offered by the running build's own version", () => {
+// The captain, ending the alpha gate on the desktop call: "make a change to make
+// it available in every build".
+describe("calls, offered by every build", () => {
   let core: Core | undefined;
   let userDataDir: string;
 
@@ -824,18 +825,15 @@ describe("calls, offered by the running build's own version", () => {
     delete process.env.INFINITARY_QUOTA_FIXTURE_DIR;
   });
 
-  it.each([
-    ["0.2.0", false],
-    ["0.2.0-alpha.1", true],
-  ])(
-    "an installed %s offers calls: %s, to the window and in the keys its first mate reads",
-    async (version, offered) => {
+  it.each(["0.2.0", "0.2.0-alpha.1"])(
+    "an installed %s offers calls, to the window and in the keys its first mate reads",
+    async (version) => {
       userDataDir = scratchDir("infinitary-core-calls-");
       quotaFixture("infinitary-core-calls-quota-");
       process.env.PI_OFFLINE = "1";
       const { host } = fakeHost(userDataDir, true);
       core = await startCore({ ...host, app: { ...host.app, version } });
-      expect(await core.dispatch("inf:call:shown", [])).toEqual({ shown: offered });
+      expect(await core.dispatch("inf:call:shown", [])).toEqual({ shown: true });
       const state = createAppTools({
         dispatch: core.dispatch,
         actor: () => ({ kind: "firstmate", wake: "captain" }),
@@ -844,8 +842,8 @@ describe("calls, offered by the running build's own version", () => {
       const keys = JSON.parse((await state?.run({ read: "keyboard.keys" }))?.text ?? "").value;
       const ids = keys.commands.map((command: { id: string }) => command.id);
       expect(ids).toContain("firstmate.reply");
-      expect(ids.includes("call.toggle")).toBe(offered);
-      expect(ids.includes("call.mute")).toBe(offered);
+      expect(ids).toContain("call.toggle");
+      expect(ids).toContain("call.mute");
     },
     60_000,
   );

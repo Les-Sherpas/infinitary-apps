@@ -34,6 +34,16 @@ const modules = { keyboard, keymap, presets, panelCards } as unknown as Keyboard
 /** The catalog as its type reads it, a Settings section included where a command has one. */
 const catalog: Readonly<Record<string, keyboard.KeyboardCommand>> = keyboard.KEYBOARD_COMMANDS;
 
+/**
+ * A command the page leaves out: one in a part of the app some builds do not
+ * offer. The captain, on calls: "make it available in every build", so their
+ * section no longer keeps them off the page.
+ */
+function leftOut(id: string): boolean {
+  const section = keyboard.isCatalogCommand(id) ? catalog[id]?.section : undefined;
+  return section !== undefined && section !== "calls";
+}
+
 /** A tab's rows as a person reads them: each command's words and the keys in each column. */
 function tabRows(page: string, preset: string): Map<string, { mac: string[]; linux: string[] }> {
   const tab = page.split(`<TabItem label="${preset}">`)[1]?.split("</TabItem>")[0] ?? "";
@@ -65,7 +75,7 @@ describe("the Keyboard page", () => {
         const bindings = keymap.resolveBindings(keymap.presetKeymap(preset), panels, system);
         for (const id of keyboard.allCommandIds(panels)) {
           const entry = keyboard.commandEntry(id, panels, system);
-          if (!entry || (keyboard.isCatalogCommand(id) && catalog[id]?.section)) continue;
+          if (!entry || leftOut(id)) continue;
           const row = rows.get(entry.label);
           expect(row, `${preset}: ${entry.label}`).toBeDefined();
           expect(row?.[column][0], `${preset} on ${system}: ${entry.label}`).toBe(
@@ -96,9 +106,7 @@ describe("the Keyboard page", () => {
     const labels = current.inLanguage("ar", () =>
       keyboard.allCommandIds(panels).flatMap((id) => {
         const entry = keyboard.commandEntry(id, panels, "mac");
-        return entry && !(keyboard.isCatalogCommand(id) && catalog[id]?.section)
-          ? [entry.label]
-          : [];
+        return entry && !leftOut(id) ? [entry.label] : [];
       }),
     );
     expect(labels).toContain(
@@ -109,10 +117,19 @@ describe("the Keyboard page", () => {
   });
 
   it("leaves out a command whose Settings section a build may not offer", () => {
-    const hidden = keyboard.COMMAND_IDS.filter((id) => catalog[id]?.section);
+    const hidden = keyboard.COMMAND_IDS.filter(leftOut);
     expect(hidden.length).toBeGreaterThan(0);
     const rows = tabRows(page, presets.PRESET_LABELS[presets.NEW_PROFILE_PRESET]);
     for (const id of hidden) expect(rows.has(keyboard.KEYBOARD_COMMANDS[id].label)).toBe(false);
+  });
+
+  it("lists both call commands, which every build offers", () => {
+    const rows = tabRows(page, presets.PRESET_LABELS[presets.NEW_PROFILE_PRESET]);
+    expect(rows.get(keyboard.KEYBOARD_COMMANDS["call.toggle"].label)).toEqual({
+      mac: ["⌥⌘C"],
+      linux: ["Ctrl+Alt+C"],
+    });
+    expect(rows.get(keyboard.KEYBOARD_COMMANDS["call.mute"].label)).toEqual({ mac: [], linux: [] });
   });
 });
 

@@ -27,7 +27,7 @@ source:
   "#read-a-card-on-an-open-foldable-iphone":
     "9259d8f54a0ee6a1"
   "#talk-to-your-first-mate":
-    "0732e025768f9ecd"
+    "de2a4bfff31ed2f5"
   "#infinitary-on-your-home-screen":
     "b204efba7410bbd9"
   "#shortcuts-and-siri":
@@ -187,6 +187,10 @@ iPhone や iPad の設定 → 外観 → **乗組員のアニメーションの�
 **メッセージから削除**、または写真の角の × で、写真を外せます。
 キーボードでは、欄で Tab を押すと写真に移り、Return で開き、Esc で閉じます。
 最近のメッセージと一等航海士の返信は、メッセージ欄の上に表示されます。
+
+空のメッセージ欄の横にある電話のボタンを押すと、コンピューターで選んだライブ音声モデルで一等航海士に電話をかけ、声で話せます（[一等航海士に電話をかける](/ja/the-first-mate/#call-your-first-mate)）。
+音声はコンピューターを経由し、どのタブにいても **ミュート** と **通話を終了** を押せます。
+アプリを離れるか、別のコンピューターを表示すると、通話は終了します。
 
 ## ホーム画面の Infinitary {#infinitary-on-your-home-screen}
 

@@ -27,7 +27,7 @@ source:
   "#read-a-card-on-an-open-foldable-iphone":
     "9259d8f54a0ee6a1"
   "#talk-to-your-first-mate":
-    "0732e025768f9ecd"
+    "de2a4bfff31ed2f5"
   "#infinitary-on-your-home-screen":
     "b204efba7410bbd9"
   "#shortcuts-and-siri":
@@ -187,6 +187,10 @@ Toque em uma foto que espera o envio para vê-la em tela cheia e passar pelas ou
 **Remover da mensagem**, ou o X no canto da foto, tira uma foto.
 Com um teclado, pressione Tab na caixa para chegar às fotos, Return para abrir uma e Esc para fechá-la.
 Suas últimas mensagens e as respostas do seu imediato aparecem acima da caixa.
+
+Pressione o ícone de telefone ao lado da caixa de mensagem vazia para ligar para seu imediato e falar em voz alta, no modelo de voz ao vivo escolhido no seu computador ([Ligar para o seu imediato](/pt-br/the-first-mate/#call-your-first-mate)).
+O som passa pelo seu computador, e **Silenciar** e **Encerrar ligação** ficam ao alcance em todas as abas.
+Sair do app, ou mostrar outro computador, encerra a ligação.
 
 ## Infinitary na sua tela de início {#infinitary-on-your-home-screen}
 

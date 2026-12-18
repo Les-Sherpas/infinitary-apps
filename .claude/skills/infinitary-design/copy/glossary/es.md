@@ -27,6 +27,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | Always allow (secrets approval button) | Permitir siempre | Saves one exact run for any task. |
 | Appearance | Apariencia | |
 | approval mode (`allowedApprovalModes`) | modo de aprobación | One of the Crew actions modes an organization's policy allows. |
+| approval screen (a provider's, before its model is turned on) | pantalla de aprobación | |
 | Approves secret uses (switch) | Aprueba usos de secretos | The computer's Settings → Devices should show the same words. |
 | Ask first | Preguntar antes | a Crew actions mode |
 | audit event | evento de auditoría | Plural "eventos de auditoría". |
@@ -74,6 +75,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | developer console (X's, where a person makes an X app) | consola de desarrolladores | «la consola de desarrolladores de X»; X's own labels on it stay English, since its console is English-only. |
 | Devices | Dispositivos | |
 | Diagnostics (Sharing) | Diagnósticos | The Sharing switch's name, also inside sentences: "cuando Diagnósticos está desactivado". |
+| dictation / dictation key | dictado / tecla de dictado | Right ⌥ on a Mac, right Ctrl on Linux and Windows. |
 | direction (a standing instruction in Knowledge) | directriz | Feminine; "directrices" in the plural. |
 | discard | descartar | "Descartada". |
 | Done / Got it | Hecho / Entendido | |
@@ -82,6 +84,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | dropdown (a card question's closed list of options) | lista desplegable | A long list of like names, such as projects, on a card. |
 | early run (a held batch's checks run with its fix before the fix is approved) | ejecución anticipada | |
 | End access (on a secret's row) | Terminar acceso | Ends what Allow for this task allowed. |
+| End call / Mute / Unmute (a call's buttons) | Colgar / Silenciar / Dejar de silenciar | The app's own words; "colgar" for hanging up in prose too. |
 | escalate (never said) | un modelo más potente | |
 | exclusive full screen (a game's display mode) | pantalla completa exclusiva | As games name it in their display settings. |
 | exempt (from a host's rule set) | exento | The rule set applies none of its rules to that sign-in. |
@@ -136,6 +139,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | managed settings (Claude Code's) | configuración administrada | "archivo de configuración administrada" for managed-settings.json. |
 | mark (a place marked on a picture or a page) | marca | "la marca {mark}", "Imagen marcada". |
 | matcher (a Claude Code hook's) | matcher | Masculine; Claude Code's own field name, kept. |
+| maximize (a card) | maximizar | "Maximizar la tarjeta"; a maximized card is "una tarjeta maximizada". |
 | MCP service (one turned on in a Google Cloud project) | servicio MCP | "el servicio MCP de Gmail", off is "desactivado", turn on is "activar". |
 | median (Usage, Cost per task) | mediana | The middle task of a week's finished tasks; never "average". |
 | merge | fusionar, fusión | GitHub's Spanish docs say "fusionar una solicitud de incorporación de cambios"; the noun is "fusión" ("Tu fusión queda pendiente"). |
@@ -228,6 +232,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | task | tarea | Feminine, so feed lines agree: "Iniciada", "Terminada", "Fusionada". |
 | task board / its lanes | tablero de tareas / Esperándote, Pendientes, En cola, Trabajando, Terminadas · 7 d | |
 | tenant (a Microsoft Entra tenant) | inquilino | Microsoft's own Spanish word ("restricciones de inquilino"); in the administrator guide's section on the crew's browser. |
+| test call (a live voice model's check) | llamada de prueba | "una breve llamada de prueba". |
 | Text size; Text Size, Control Center (iOS's own names) | Tamaño del texto; Tamaño del texto, Centro de control | iOS's own Spanish names for the control. |
 | the checks | las comprobaciones | GitHub's Spanish docs say "comprobaciones"; "Las comprobaciones se superaron", "Las comprobaciones fallaron", "Comprobaciones: en curso". |
 | the project's host | el sitio que aloja el proyecto | Never "servidor" or "host". |
@@ -237,6 +242,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | This phone, This iPad (the phone's Settings side) | Este teléfono; Este iPad | The side of the phone's Settings for the device's own settings; the other side is First mate. |
 | thread (a card's) | hilo | |
 | token, credential (never said) | inicio de sesión, clave | "tokens facturables" stays only where English names billable tokens. |
+| top bar | barra superior | |
 | turn (one answer a model serves) | turno | «atender este turno». |
 | Turn on… / Turn on | Activar… / Activar | "Activar…" opens the review whose button is "Activar"; "Turn off" is "Desactivar". |
 | unmerged work | trabajo sin fusionar | What another computer still holds when it is removed: "Su trabajo sin fusionar viene primero a esta computadora". |

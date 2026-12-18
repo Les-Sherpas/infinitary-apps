@@ -10,7 +10,7 @@ import { type LaunchedApp, launchApp } from "./launch";
 import { startMockProvider } from "./mockProvider";
 import { promptInput } from "./prompt";
 import { shownCard } from "./stack";
-import { focusOn, pressKey, pressWindowKey, runFromSearch } from "./windowKeys";
+import { focusOn, pressKey, runFromSearch } from "./windowKeys";
 
 /**
  * A call with the first mate from another computer (docs/live-voice.md, "From
@@ -190,14 +190,14 @@ test("another computer holds the same call with its own card, and loses it with 
 });
 
 /**
- * The captain, on calls: "let's gate this to alpha builds for now". The call
- * runs on the first mate's computer, so that computer's build decides, never
- * this window's own: this one offers calls until it joins a stable release,
- * and again once that computer is back on an alpha. The emulated installed
- * builds report the version the launcher stamps, the fact the gate reads; no
- * model is picked, so a call the gate let through reaches no provider.
+ * The captain, ending the alpha gate on calls: "make a change to make it
+ * available in every build". The call runs on the first mate's computer, so
+ * that computer's build decides, never this window's own: one on a stable
+ * release gives this window a call, and so does one on an alpha. The emulated
+ * installed builds report the version the launcher stamps; no model is picked,
+ * so a call gets as far as asking for one and reaches no provider.
  */
-test("a first mate's computer on a stable release gives another computer no call", async () => {
+test("a first mate's computer on a stable release gives another computer a call", async () => {
   test.setTimeout(180_000);
   const proDir = scratchDir("infinitary-call-stable-home-");
   const provider = await startMockProvider();
@@ -216,22 +216,19 @@ test("a first mate's computer on a stable release gives another computer no call
       withMockProvider: true,
       env: { INFINITARY_DEVICE_NAME: "MacBook Air" },
     });
-    const { app, page: view } = air;
+    const { page: view } = air;
     await expect(callButton(view)).toBeVisible();
     await joinTo(view, pro.page);
 
-    await test.step("on a stable release: no Call, and its key and a direct start open nothing", async () => {
+    await test.step("on a stable release: Call is offered, and a direct start gets as far as the picked model", async () => {
       await freshness(view, "live");
       await expect(promptInput(view)).toBeVisible();
-      await expect(callButton(view)).toHaveCount(0);
-      await pressWindowKey(app, "C", ["meta", "alt"]);
-      expect(await startCall(view)).toEqual({ started: false, reason: "failed" });
-      await expect(callRow(view)).toHaveCount(0);
-      await expect(view.locator("[data-call-notice]")).toHaveCount(0);
+      await expect(callButton(view)).toBeVisible();
+      expect(await startCall(view)).toEqual({ started: false, reason: "no-model" });
       await view.screenshot({ path: test.info().outputPath("view-of-a-stable-release.png") });
     });
 
-    await test.step("back on an alpha: Call is offered here again", async () => {
+    await test.step("on an alpha: Call is offered too", async () => {
       await pro.close();
       await freshness(view, "out-of-reach");
       pro = await launchPro("0.1.31-alpha.4");

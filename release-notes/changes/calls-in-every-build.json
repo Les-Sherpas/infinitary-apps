@@ -1,0 +1,21 @@
+{
+  "entries": [
+    {
+      "id": "calls-in-every-build",
+      "kind": "feature",
+      "area": "firstmate",
+      "title": "Calls with your first mate come to stable releases",
+      "body": "Calling your first mate is no longer alpha only. Stable releases now have the phone at the end of the message box, the call keys in command search and Keyboard settings, and Live voice in Settings → Intelligence → Models, where you pick the live voice model your first mate talks in. Pick one, then press the phone or ⌥⌘C (Ctrl+Alt+C on Linux and Windows) to call. Your iPhone, iPad and Android apps can call too while your first mate's computer runs a stable release.",
+      "picture": {
+        "dark": "calls-in-every-build-dark.webp",
+        "light": "calls-in-every-build-light.webp",
+        "alt": "A call with the first mate: a spoken question and its answer above the message box, whose call row holds End call, the voice level, the call's time and Mute"
+      },
+      "docsSite": ["the-first-mate", "what-leaves-your-computer", "iphone-and-ipad"],
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

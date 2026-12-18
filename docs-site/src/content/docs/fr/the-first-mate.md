@@ -14,6 +14,8 @@ source:
     "87bff9dba19626ee"
   "#talk-instead-of-typing":
     "3adc744187b46873"
+  "#call-your-first-mate":
+    "46c8283e108c757a"
   "#answer-it-on-a-card":
     "677d2fa50dbf1d37"
   "#the-whole-conversation":
@@ -99,6 +101,30 @@ Sous Linux et Windows, la touche est Ctrl droite.
 Ce que vous dites est transformé en texte sur votre ordinateur, et vous pouvez le modifier avant de l’envoyer.
 Vous pouvez parler aussi longtemps qu'il le faut : toutes les deux minutes environ, les mots déjà dits entrent dans le message pendant qu'Infinitary continue d'écouter. Après 20 minutes, il arrête d'écouter, garde chaque mot et l'indique sous la zone du message ; l'appui que vous vouliez pour arrêter ne relance rien.
 Pour changer la touche, ou désactiver la dictée, utilisez **Dictée** dans [Réglages → Général](/fr/settings/#general).
+
+### Appeler votre second {#call-your-first-mate}
+
+Pendant un appel, vous parlez à voix haute avec votre second, et il vous répond à voix haute.
+Il sait quelle carte est devant vous et fait ce que vous demandez, comme pour un message tapé.
+
+Choisissez d’abord un modèle de voix en direct dans Réglages → **Intelligence** → **Modèles** → **Voix en direct**.
+On y trouve les voix que vos connexions atteignent : Grok Voice avec un abonnement Grok, les modèles en direct de Gemini avec une clé Gemini que vous y ajoutez, GPT-Live et GPT-Realtime avec une [API personnalisée](/fr/subscriptions-and-quota/#custom-api) qui utilise votre clé OpenAI à `https://api.openai.com/v1`, Nova Sonic avec un compte Amazon Bedrock, et Grok Voice via OpenRouter.
+Votre premier choix chez chaque fournisseur montre ce qui lui est envoyé et qui facture l’appel.
+Chaque choix passe ensuite un court appel de test, et le modèle n’est gardé que si cet appel fonctionne.
+**Désactiver les appels**, au même endroit, oublie ce choix.
+
+Pour appeler, appuyez sur l’icône de téléphone au bout de la zone de message vide, ou appuyez sur ⌥⌘C (Ctrl+Alt+C sous Linux et Windows).
+Pendant l’appel :
+
+- La zone de message gagne une ligne avec **Raccrocher**, le niveau de la voix, la durée de l’appel et **Couper le micro**, et vous pouvez toujours taper.
+- Appuyez brièvement sur la touche de dictée pour couper ou rétablir le micro ; micro coupé, maintenez-la pour parler.
+- Quand les Réglages ou une [carte agrandie](/fr/cards-and-decisions/#maximizing-a-card) couvrent la zone de message, la barre du haut garde la durée de l’appel, **Couper le micro** et **Raccrocher**.
+- Ce que vous avez dit et ce que votre second répond s’affichent au-dessus de la zone de message, et restent dans la conversation sous forme de texte ; le son n’est jamais gardé.
+
+Pour raccrocher, appuyez sur **Raccrocher** ou de nouveau sur ⌥⌘C ; Échap ne termine jamais un appel.
+Si un appel est coupé ou ne peut pas démarrer, une ligne sous la zone de message dit pourquoi, avec un bouton pour la suite.
+Les apps iPhone, iPad et Android appellent votre second de la même façon, en passant par votre ordinateur ([iPhone et iPad](/fr/iphone-and-ipad/#talk-to-your-first-mate)).
+Ce qu’un appel envoie, et à qui, se trouve dans [Ce qui quitte votre ordinateur](/fr/what-leaves-your-computer/#calls-with-your-first-mate).
 
 ### Lui répondre sur une carte {#answer-it-on-a-card}
 

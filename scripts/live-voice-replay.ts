@@ -277,7 +277,6 @@ async function holdCall(
 
   const service = new CallService({
     voices,
-    offered: true,
     card: () => {
       const card = CARDS[script.card];
       return card

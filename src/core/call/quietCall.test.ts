@@ -76,7 +76,6 @@ beforeEach(async () => {
     quietTimes: { quietMs: 300, moveLookMs: 0, moveByMs: 0 },
   });
   calls = new Calls({
-    offered: true,
     voices: models,
     firstMate: { converse: async (turn) => turn.onAsk("ask-1"), spokenOnCall: () => {} },
     card: () => undefined,
