@@ -406,7 +406,7 @@
   "cardLinkNoteOnCard": "Sobre o cartão inteiro",
   "cardLinkNoteOnPicture": "Sobre uma imagem",
   "cardLinkNoteOnWords": "Sobre “{excerpt}”",
-  "cardLinkNoteQuote": "Uma pessoa com o link, {who}, escreveu: “{text}”",
+  "cardLinkNoteQuote": "Uma pessoa com o link, {who}, escreveu:",
   "cardLinkNoteRemove": "Remover",
   "cardLinkNoteRemoveFailed": "Não foi possível acessar o serviço de compartilhamento. A nota não foi removida.",
   "cardLinkNoteUse": "Usar na minha resposta",

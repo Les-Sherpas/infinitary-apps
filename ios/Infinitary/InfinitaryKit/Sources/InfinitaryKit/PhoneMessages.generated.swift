@@ -923,7 +923,7 @@ public enum PhoneMessages {
     public static func `cardLinkNoteOnCard`() -> String { PhoneWords.format("cardLinkNoteOnCard", []) }
     public static func `cardLinkNoteOnPicture`() -> String { PhoneWords.format("cardLinkNoteOnPicture", []) }
     public static func `cardLinkNoteOnWords`(`excerpt`: String) -> String { PhoneWords.format("cardLinkNoteOnWords", [`excerpt`]) }
-    public static func `cardLinkNoteQuote`(`text`: String, `who`: String) -> String { PhoneWords.format("cardLinkNoteQuote", [`text`, `who`]) }
+    public static func `cardLinkNoteQuote`(`who`: String) -> String { PhoneWords.format("cardLinkNoteQuote", [`who`]) }
     public static func `cardLinkNoteRemove`() -> String { PhoneWords.format("cardLinkNoteRemove", []) }
     public static func `cardLinkNoteRemoveFailed`() -> String { PhoneWords.format("cardLinkNoteRemoveFailed", []) }
     public static func `cardLinkNoteUse`() -> String { PhoneWords.format("cardLinkNoteUse", []) }
@@ -9132,7 +9132,7 @@ extension PhoneWords {
         "cardLinkNoteOnCard": [],
         "cardLinkNoteOnPicture": [],
         "cardLinkNoteOnWords": ["excerpt"],
-        "cardLinkNoteQuote": ["text", "who"],
+        "cardLinkNoteQuote": ["who"],
         "cardLinkNoteRemove": [],
         "cardLinkNoteRemoveFailed": [],
         "cardLinkNoteUse": [],

@@ -1186,7 +1186,7 @@
     <string name="cardLinkNoteOnCard">О всей карточке</string>
     <string name="cardLinkNoteOnPicture">К картинке</string>
     <string name="cardLinkNoteOnWords">К «%1$s»</string>
-    <string name="cardLinkNoteQuote">Человек со ссылкой, %2$s, написал: «%1$s»</string>
+    <string name="cardLinkNoteQuote">Человек со ссылкой, %1$s, написал:</string>
     <string name="cardLinkNoteRemove">Убрать</string>
     <string name="cardLinkNoteRemoveFailed">Не удалось связаться с сервисом общего доступа. Заметка не убрана.</string>
     <string name="cardLinkNoteUse">Добавить в мой ответ</string>

@@ -383,7 +383,7 @@
   "cardLinkNoteOnCard": "On the whole card",
   "cardLinkNoteOnPicture": "On a picture",
   "cardLinkNoteOnWords": "On “{excerpt}”",
-  "cardLinkNoteQuote": "A viewer of the link, {who}, wrote: “{text}”",
+  "cardLinkNoteQuote": "A viewer of the link, {who}, wrote:",
   "cardLinkNoteRemove": "Remove",
   "cardLinkNoteRemoveFailed": "The share service could not be reached. The note was not removed.",
   "cardLinkNoteUse": "Use in my reply",

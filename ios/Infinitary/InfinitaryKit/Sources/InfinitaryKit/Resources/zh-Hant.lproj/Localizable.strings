@@ -865,7 +865,7 @@
 "cardLinkNoteOnCard" = "針對整張卡片";
 "cardLinkNoteOnPicture" = "針對一張圖片";
 "cardLinkNoteOnWords" = "針對「%1$@」";
-"cardLinkNoteQuote" = "一位查看連結的人（%2$@）寫道：「%1$@」";
+"cardLinkNoteQuote" = "一位查看連結的人（%1$@）寫道：";
 "cardLinkNoteRemove" = "移除";
 "cardLinkNoteRemoveFailed" = "無法連線到分享服務。筆記沒有移除。";
 "cardLinkNoteUse" = "用在我的回覆裡";

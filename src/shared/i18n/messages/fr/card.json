@@ -406,7 +406,7 @@
   "cardLinkNoteOnCard": "Sur toute la carte",
   "cardLinkNoteOnPicture": "Sur une image",
   "cardLinkNoteOnWords": "Sur « {excerpt} »",
-  "cardLinkNoteQuote": "Une personne ayant le lien, {who}, a écrit : « {text} »",
+  "cardLinkNoteQuote": "Une personne ayant le lien, {who}, a écrit :",
   "cardLinkNoteRemove": "Retirer",
   "cardLinkNoteRemoveFailed": "Le service de partage est injoignable. La note n’a pas été retirée.",
   "cardLinkNoteUse": "Utiliser dans ma réponse",

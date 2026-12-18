@@ -193,7 +193,8 @@ A vote's voter name comes from the same browser's notes, and a note's name alway
 
 Viewers' words are strangers' words.
 They are drawn as plain text, never as markup, and reach only the windows: no prompt, search, report or record the first mate or a crewmate reads holds them (`cardLinkInput.reach.bounded.test.ts`).
-Use in my reply quotes one note into the card's unsent reply, or the main message box for a past card, marked as a viewer's words; only the person sends it.
+Use in my reply quotes one note into the card's unsent reply, or the main message box for a past card: a line naming the viewer, then every line of the note behind `> `, so a line break in a note cannot write an unmarked line; only the person sends it.
+A typed name loses its line breaks and direction controls, so its "(name not checked)" stays beside it.
 New input changes counts and raises no card and no notification.
 Remove deletes a note and its replies from the page and the app.
 

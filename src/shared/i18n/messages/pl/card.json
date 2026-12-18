@@ -429,7 +429,7 @@
   "cardLinkNoteOnCard": "Do całej karty",
   "cardLinkNoteOnPicture": "Do obrazu",
   "cardLinkNoteOnWords": "Do „{excerpt}”",
-  "cardLinkNoteQuote": "Osoba z linkiem, {who}, napisała: „{text}”",
+  "cardLinkNoteQuote": "Osoba z linkiem, {who}, napisała:",
   "cardLinkNoteRemove": "Usuń",
   "cardLinkNoteRemoveFailed": "Nie udało się połączyć z usługą udostępniania. Notatka nie została usunięta.",
   "cardLinkNoteUse": "Użyj w mojej odpowiedzi",

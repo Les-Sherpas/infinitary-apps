@@ -865,7 +865,7 @@
 "cardLinkNoteOnCard" = "カード全体について";
 "cardLinkNoteOnPicture" = "画像について";
 "cardLinkNoteOnWords" = "「%1$@」について";
-"cardLinkNoteQuote" = "リンクを見た人（%2$@）が書いたこと:「%1$@」";
+"cardLinkNoteQuote" = "リンクを見た人（%1$@）が書いたこと:";
 "cardLinkNoteRemove" = "削除";
 "cardLinkNoteRemoveFailed" = "共有サービスに接続できませんでした。メモは削除されていません。";
 "cardLinkNoteUse" = "自分の返信に使う";

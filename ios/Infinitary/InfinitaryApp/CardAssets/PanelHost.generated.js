@@ -35210,39 +35210,38 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return `On “${excerpt}”`;
   }
   function cardLinkNoteQuote(input2) {
-    const text = input2.text;
     const who = input2.who;
     switch (currentLanguage()) {
       case "ar":
-        return `كتب أحد من لديهم الرابط، ${who}: «${text}»`;
+        return `كتب أحد من لديهم الرابط، ${who}:`;
       case "de":
-        return `Eine Person mit dem Link, ${who}, schrieb: „${text}“`;
+        return `Eine Person mit dem Link, ${who}, schrieb:`;
       case "es":
-        return `Una persona con el enlace, ${who}, escribió: «${text}»`;
+        return `Una persona con el enlace, ${who}, escribió:`;
       case "fr":
-        return `Une personne ayant le lien, ${who}, a écrit : « ${text} »`;
+        return `Une personne ayant le lien, ${who}, a écrit :`;
       case "ja":
-        return `リンクを見た人（${who}）が書いたこと:「${text}」`;
+        return `リンクを見た人（${who}）が書いたこと:`;
       case "ko":
-        return `링크를 본 사람(${who})이 쓴 내용: “${text}”`;
+        return `링크를 본 사람(${who})이 쓴 내용:`;
       case "pl":
-        return `Osoba z linkiem, ${who}, napisała: „${text}”`;
+        return `Osoba z linkiem, ${who}, napisała:`;
       case "pt-BR":
-        return `Uma pessoa com o link, ${who}, escreveu: “${text}”`;
+        return `Uma pessoa com o link, ${who}, escreveu:`;
       case "ru":
-        return `Человек со ссылкой, ${who}, написал: «${text}»`;
+        return `Человек со ссылкой, ${who}, написал:`;
       case "vi":
-        return `Một người xem liên kết, ${who}, đã viết: “${text}”`;
+        return `Một người xem liên kết, ${who}, đã viết:`;
       case "zh-Hans":
-        return `一位查看链接的人（${who}）写道：“${text}”`;
+        return `一位查看链接的人（${who}）写道：`;
       case "zh-Hant":
-        return `一位查看連結的人（${who}）寫道：「${text}」`;
+        return `一位查看連結的人（${who}）寫道：`;
       case "en-XA":
-        return `[Å ṽîéŵéŕ öƒ ţĥé ļîñķ, ${who}, ŵŕöţé: “${text}” ~~~~~~~~~~~]`;
+        return `[Å ṽîéŵéŕ öƒ ţĥé ļîñķ, ${who}, ŵŕöţé: ~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮A viewer of the link, ‬${who}‮, wrote: “‬${text}‮”‬`;
+        return `‮A viewer of the link, ‬${who}‮, wrote:‬`;
     }
-    return `A viewer of the link, ${who}, wrote: “${text}”`;
+    return `A viewer of the link, ${who}, wrote:`;
   }
   function cardLinkNoteRemove() {
     switch (currentLanguage()) {
@@ -260232,7 +260231,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardLinkNoteOnCard": [],
     "cardLinkNoteOnPicture": [],
     "cardLinkNoteOnWords": ["excerpt"],
-    "cardLinkNoteQuote": ["text", "who"],
+    "cardLinkNoteQuote": ["who"],
     "cardLinkNoteRemove": [],
     "cardLinkNoteRemoveFailed": [],
     "cardLinkNoteUse": [],

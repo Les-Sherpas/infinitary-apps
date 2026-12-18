@@ -25,6 +25,8 @@ const CARD_ID = "card-pace";
 const HOSTILE = '<img src=x onerror="document.title=1"> Weekly is too much';
 const NAME = "Ana";
 const SECOND_NOTE = "Fiction first, please";
+/** On screen a typed name sits in a direction isolate, so its not-checked mark stays beside it. */
+const SHOWN_NAME = m.shareNameUnchecked({ name: `\u2068${NAME}\u2069` });
 
 async function shareService(): Promise<{ address: string; close: () => Promise<void> }> {
   const standIn = new ShareStandIn();
@@ -171,20 +173,18 @@ test("a shared card shows what came in from its link, and From the link lists it
       await expect(note).toHaveCount(1);
       await expect(note).toContainText(HOSTILE);
       await expect(note).toContainText(m.cardLinkNoteOnWords({ excerpt: "Every week" }));
-      await expect(note).toContainText(m.shareNameUnchecked({ name: NAME }));
+      await expect(note).toContainText(SHOWN_NAME);
       await expect(note.locator("img")).toHaveCount(0);
       expect(await page.title()).not.toBe("1");
       await expect(view(page).locator('[data-link-question="pace"]')).toContainText("Every week");
-      await expect(view(page).locator("[data-link-buttons]")).toContainText(
-        m.shareNameUnchecked({ name: NAME }),
-      );
+      await expect(view(page).locator("[data-link-buttons]")).toContainText(SHOWN_NAME);
     });
 
     await test.step("Use in my reply puts the quote in the card's unsent reply and sends nothing", async () => {
       await view(page).getByRole("button", { name: m.cardLinkNoteUse() }).click();
       await expect(view(page)).toHaveCount(0);
       await expect(cardReply(page).field).toHaveValue(
-        m.cardLinkNoteQuote({ who: m.shareNameUnchecked({ name: NAME }), text: HOSTILE }),
+        `${m.cardLinkNoteQuote({ who: m.shareNameUnchecked({ name: NAME }) })}\n> ${HOSTILE}`,
       );
       await expect(cardReply(page).field).toBeFocused();
       await expect(page.locator("[data-thread-message]")).toHaveCount(0);

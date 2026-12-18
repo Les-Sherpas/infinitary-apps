@@ -865,7 +865,7 @@
 "cardLinkNoteOnCard" = "Do całej karty";
 "cardLinkNoteOnPicture" = "Do obrazu";
 "cardLinkNoteOnWords" = "Do „%1$@”";
-"cardLinkNoteQuote" = "Osoba z linkiem, %2$@, napisała: „%1$@”";
+"cardLinkNoteQuote" = "Osoba z linkiem, %1$@, napisała:";
 "cardLinkNoteRemove" = "Usuń";
 "cardLinkNoteRemoveFailed" = "Nie udało się połączyć z usługą udostępniania. Notatka nie została usunięta.";
 "cardLinkNoteUse" = "Użyj w mojej odpowiedzi";

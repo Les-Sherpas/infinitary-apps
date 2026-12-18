@@ -865,7 +865,7 @@
 "cardLinkNoteOnCard" = "Về cả thẻ";
 "cardLinkNoteOnPicture" = "Về một hình ảnh";
 "cardLinkNoteOnWords" = "Về “%1$@”";
-"cardLinkNoteQuote" = "Một người xem liên kết, %2$@, đã viết: “%1$@”";
+"cardLinkNoteQuote" = "Một người xem liên kết, %1$@, đã viết:";
 "cardLinkNoteRemove" = "Gỡ";
 "cardLinkNoteRemoveFailed" = "Không kết nối được với dịch vụ chia sẻ. Ghi chú chưa được gỡ.";
 "cardLinkNoteUse" = "Dùng trong câu trả lời của tôi";

@@ -865,7 +865,7 @@
 "cardLinkNoteOnCard" = "Sobre toda la tarjeta";
 "cardLinkNoteOnPicture" = "Sobre una imagen";
 "cardLinkNoteOnWords" = "Sobre «%1$@»";
-"cardLinkNoteQuote" = "Una persona con el enlace, %2$@, escribió: «%1$@»";
+"cardLinkNoteQuote" = "Una persona con el enlace, %1$@, escribió:";
 "cardLinkNoteRemove" = "Quitar";
 "cardLinkNoteRemoveFailed" = "No se pudo conectar con el servicio para compartir. La nota no se quitó.";
 "cardLinkNoteUse" = "Usar en mi respuesta";

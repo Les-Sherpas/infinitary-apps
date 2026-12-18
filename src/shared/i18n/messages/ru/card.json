@@ -429,7 +429,7 @@
   "cardLinkNoteOnCard": "О всей карточке",
   "cardLinkNoteOnPicture": "К картинке",
   "cardLinkNoteOnWords": "К «{excerpt}»",
-  "cardLinkNoteQuote": "Человек со ссылкой, {who}, написал: «{text}»",
+  "cardLinkNoteQuote": "Человек со ссылкой, {who}, написал:",
   "cardLinkNoteRemove": "Убрать",
   "cardLinkNoteRemoveFailed": "Не удалось связаться с сервисом общего доступа. Заметка не убрана.",
   "cardLinkNoteUse": "Добавить в мой ответ",

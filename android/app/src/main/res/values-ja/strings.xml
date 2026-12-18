@@ -1027,7 +1027,7 @@
     <string name="cardLinkNoteOnCard">カード全体について</string>
     <string name="cardLinkNoteOnPicture">画像について</string>
     <string name="cardLinkNoteOnWords">「%1$s」について</string>
-    <string name="cardLinkNoteQuote">リンクを見た人（%2$s）が書いたこと:「%1$s」</string>
+    <string name="cardLinkNoteQuote">リンクを見た人（%1$s）が書いたこと:</string>
     <string name="cardLinkNoteRemove">削除</string>
     <string name="cardLinkNoteRemoveFailed">共有サービスに接続できませんでした。メモは削除されていません。</string>
     <string name="cardLinkNoteUse">自分の返信に使う</string>

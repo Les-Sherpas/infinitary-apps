@@ -475,7 +475,7 @@
   "cardLinkNoteOnCard": "على البطاقة كلها",
   "cardLinkNoteOnPicture": "على صورة",
   "cardLinkNoteOnWords": "على «{excerpt}»",
-  "cardLinkNoteQuote": "كتب أحد من لديهم الرابط، {who}: «{text}»",
+  "cardLinkNoteQuote": "كتب أحد من لديهم الرابط، {who}:",
   "cardLinkNoteRemove": "إزالة",
   "cardLinkNoteRemoveFailed": "تعذّر الوصول إلى خدمة المشاركة. لم تُزَل الملاحظة.",
   "cardLinkNoteUse": "استخدمها في ردّي",

@@ -923,7 +923,7 @@ object PhoneMessages {
     fun `cardLinkNoteOnCard`(): String = PhoneWords.format("cardLinkNoteOnCard", listOf())
     fun `cardLinkNoteOnPicture`(): String = PhoneWords.format("cardLinkNoteOnPicture", listOf())
     fun `cardLinkNoteOnWords`(`excerpt`: String): String = PhoneWords.format("cardLinkNoteOnWords", listOf(`excerpt`))
-    fun `cardLinkNoteQuote`(`text`: String, `who`: String): String = PhoneWords.format("cardLinkNoteQuote", listOf(`text`, `who`))
+    fun `cardLinkNoteQuote`(`who`: String): String = PhoneWords.format("cardLinkNoteQuote", listOf(`who`))
     fun `cardLinkNoteRemove`(): String = PhoneWords.format("cardLinkNoteRemove", listOf())
     fun `cardLinkNoteRemoveFailed`(): String = PhoneWords.format("cardLinkNoteRemoveFailed", listOf())
     fun `cardLinkNoteUse`(): String = PhoneWords.format("cardLinkNoteUse", listOf())

@@ -1186,7 +1186,7 @@
     <string name="cardLinkNoteOnCard">Do całej karty</string>
     <string name="cardLinkNoteOnPicture">Do obrazu</string>
     <string name="cardLinkNoteOnWords">Do „%1$s”</string>
-    <string name="cardLinkNoteQuote">Osoba z linkiem, %2$s, napisała: „%1$s”</string>
+    <string name="cardLinkNoteQuote">Osoba z linkiem, %1$s, napisała:</string>
     <string name="cardLinkNoteRemove">Usuń</string>
     <string name="cardLinkNoteRemoveFailed">Nie udało się połączyć z usługą udostępniania. Notatka nie została usunięta.</string>
     <string name="cardLinkNoteUse">Użyj w mojej odpowiedzi</string>

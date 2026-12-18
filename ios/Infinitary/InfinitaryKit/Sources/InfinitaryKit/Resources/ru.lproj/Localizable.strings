@@ -865,7 +865,7 @@
 "cardLinkNoteOnCard" = "О всей карточке";
 "cardLinkNoteOnPicture" = "К картинке";
 "cardLinkNoteOnWords" = "К «%1$@»";
-"cardLinkNoteQuote" = "Человек со ссылкой, %2$@, написал: «%1$@»";
+"cardLinkNoteQuote" = "Человек со ссылкой, %1$@, написал:";
 "cardLinkNoteRemove" = "Убрать";
 "cardLinkNoteRemoveFailed" = "Не удалось связаться с сервисом общего доступа. Заметка не убрана.";
 "cardLinkNoteUse" = "Добавить в мой ответ";

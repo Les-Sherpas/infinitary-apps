@@ -863,7 +863,7 @@
   {"said":{"m":"cardLinkNoteOnCard"},"words":"On the whole card"},
   {"said":{"m":"cardLinkNoteOnPicture"},"words":"On a picture"},
   {"said":{"m":"cardLinkNoteOnWords","a":{"excerpt":"‹excerpt›"}},"words":"On “‹excerpt›”"},
-  {"said":{"m":"cardLinkNoteQuote","a":{"text":"‹text›","who":"‹who›"}},"words":"A viewer of the link, ‹who›, wrote: “‹text›”"},
+  {"said":{"m":"cardLinkNoteQuote","a":{"who":"‹who›"}},"words":"A viewer of the link, ‹who›, wrote:"},
   {"said":{"m":"cardLinkNoteRemove"},"words":"Remove"},
   {"said":{"m":"cardLinkNoteRemoveFailed"},"words":"The share service could not be reached. The note was not removed."},
   {"said":{"m":"cardLinkNoteUse"},"words":"Use in my reply"},

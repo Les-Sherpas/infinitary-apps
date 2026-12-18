@@ -1292,7 +1292,7 @@
     <string name="cardLinkNoteOnCard">على البطاقة كلها</string>
     <string name="cardLinkNoteOnPicture">على صورة</string>
     <string name="cardLinkNoteOnWords">على «%1$s»</string>
-    <string name="cardLinkNoteQuote">كتب أحد من لديهم الرابط، %2$s: «%1$s»</string>
+    <string name="cardLinkNoteQuote">كتب أحد من لديهم الرابط، %1$s:</string>
     <string name="cardLinkNoteRemove">إزالة</string>
     <string name="cardLinkNoteRemoveFailed">تعذّر الوصول إلى خدمة المشاركة. لم تُزَل الملاحظة.</string>
     <string name="cardLinkNoteUse">استخدمها في ردّي</string>

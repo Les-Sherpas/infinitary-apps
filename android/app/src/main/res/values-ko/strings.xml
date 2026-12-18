@@ -1027,7 +1027,7 @@
     <string name="cardLinkNoteOnCard">카드 전체에 대해</string>
     <string name="cardLinkNoteOnPicture">그림에 대해</string>
     <string name="cardLinkNoteOnWords">“%1$s”에 대해</string>
-    <string name="cardLinkNoteQuote">링크를 본 사람(%2$s)이 쓴 내용: “%1$s”</string>
+    <string name="cardLinkNoteQuote">링크를 본 사람(%1$s)이 쓴 내용:</string>
     <string name="cardLinkNoteRemove">삭제</string>
     <string name="cardLinkNoteRemoveFailed">공유 서비스에 연결하지 못했어요. 메모를 삭제하지 않았어요.</string>
     <string name="cardLinkNoteUse">내 답장에 사용</string>

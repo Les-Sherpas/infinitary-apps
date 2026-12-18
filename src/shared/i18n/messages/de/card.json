@@ -383,7 +383,7 @@
   "cardLinkNoteOnCard": "Zur ganzen Karte",
   "cardLinkNoteOnPicture": "Zu einem Bild",
   "cardLinkNoteOnWords": "Zu „{excerpt}“",
-  "cardLinkNoteQuote": "Eine Person mit dem Link, {who}, schrieb: „{text}“",
+  "cardLinkNoteQuote": "Eine Person mit dem Link, {who}, schrieb:",
   "cardLinkNoteRemove": "Entfernen",
   "cardLinkNoteRemoveFailed": "Der Teilen-Dienst war nicht erreichbar. Die Notiz wurde nicht entfernt.",
   "cardLinkNoteUse": "In meiner Antwort verwenden",

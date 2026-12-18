@@ -865,7 +865,7 @@
 "cardLinkNoteOnCard" = "على البطاقة كلها";
 "cardLinkNoteOnPicture" = "على صورة";
 "cardLinkNoteOnWords" = "على «%1$@»";
-"cardLinkNoteQuote" = "كتب أحد من لديهم الرابط، %2$@: «%1$@»";
+"cardLinkNoteQuote" = "كتب أحد من لديهم الرابط، %1$@:";
 "cardLinkNoteRemove" = "إزالة";
 "cardLinkNoteRemoveFailed" = "تعذّر الوصول إلى خدمة المشاركة. لم تُزَل الملاحظة.";
 "cardLinkNoteUse" = "استخدمها في ردّي";

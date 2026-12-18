@@ -1133,7 +1133,7 @@
     <string name="cardLinkNoteOnCard">Sobre toda la tarjeta</string>
     <string name="cardLinkNoteOnPicture">Sobre una imagen</string>
     <string name="cardLinkNoteOnWords">Sobre «%1$s»</string>
-    <string name="cardLinkNoteQuote">Una persona con el enlace, %2$s, escribió: «%1$s»</string>
+    <string name="cardLinkNoteQuote">Una persona con el enlace, %1$s, escribió:</string>
     <string name="cardLinkNoteRemove">Quitar</string>
     <string name="cardLinkNoteRemoveFailed">No se pudo conectar con el servicio para compartir. La nota no se quitó.</string>
     <string name="cardLinkNoteUse">Usar en mi respuesta</string>

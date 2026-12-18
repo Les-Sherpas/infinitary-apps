@@ -865,7 +865,7 @@
 "cardLinkNoteOnCard" = "针对整张卡片";
 "cardLinkNoteOnPicture" = "针对一张图片";
 "cardLinkNoteOnWords" = "针对“%1$@”";
-"cardLinkNoteQuote" = "一位查看链接的人（%2$@）写道：“%1$@”";
+"cardLinkNoteQuote" = "一位查看链接的人（%1$@）写道：";
 "cardLinkNoteRemove" = "移除";
 "cardLinkNoteRemoveFailed" = "无法连接分享服务。笔记没有移除。";
 "cardLinkNoteUse" = "用在我的回复里";

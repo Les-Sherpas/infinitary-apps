@@ -49,24 +49,40 @@ const COUNT: React.CSSProperties = {
   color: "var(--fg-2)",
 };
 
-/** How a person on the link is named: the name they typed, marked as not checked, or their guest number. */
-export function voterWords(voter: LinkVoter): string {
-  return voter.name
-    ? m.shareNameUnchecked({ name: voter.name })
+/**
+ * A typed name with its control and format characters - line breaks, direction overrides and isolates - made spaces,
+ * so a name cannot start a line of its own or turn "(name not checked)" around.
+ */
+function plainName(name: string): string {
+  return name.replace(/[\p{Cc}\p{Cf}\u2028\u2029]+/gu, " ").replace(/ {2,}/g, " ").trim();
+}
+
+/**
+ * How a person on the link is named: the name they typed, marked as not checked, or their guest number. On screen the
+ * name sits in a direction isolate, so a right-to-left name keeps its mark beside it; a quote carries no isolate.
+ */
+export function voterWords(voter: LinkVoter, onScreen = true): string {
+  const name = voter.name ? plainName(voter.name) : "";
+  return name
+    ? m.shareNameUnchecked({ name: onScreen ? `\u2068${name}\u2069` : name })
     : m.shareGuest({ guest: formatNumber(voter.guest) });
 }
 
 /** The voters' names joined for a line or a hover, in the order they voted. */
 export function votersWords(voters: readonly LinkVoter[]): string {
-  return voters.map(voterWords).join(", ");
+  return voters.map((voter) => voterWords(voter)).join(", ");
 }
 
 /**
  * The quote Use in my reply puts in the person's unsent words, marked as a viewer's words so the person, and whoever
- * reads what they send, never takes it for theirs.
+ * reads what they send, never takes it for theirs: a line naming the viewer, then every line of the note behind "> ",
+ * so no line break or quote mark in the note can end the marking.
  */
 export function noteQuote(note: Pick<LinkNote, "voter" | "text">): string {
-  return m.cardLinkNoteQuote({ who: voterWords(note.voter), text: note.text });
+  const lines = note.text.split(/\r\n|[\n\r\v\f\u0085\u2028\u2029]/);
+  return [m.cardLinkNoteQuote({ who: voterWords(note.voter, false) }), ...lines.map((line) => `> ${line}`)].join(
+    "\n",
+  );
 }
 
 /**

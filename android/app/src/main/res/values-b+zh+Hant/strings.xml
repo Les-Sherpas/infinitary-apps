@@ -1027,7 +1027,7 @@
     <string name="cardLinkNoteOnCard">針對整張卡片</string>
     <string name="cardLinkNoteOnPicture">針對一張圖片</string>
     <string name="cardLinkNoteOnWords">針對「%1$s」</string>
-    <string name="cardLinkNoteQuote">一位查看連結的人（%2$s）寫道：「%1$s」</string>
+    <string name="cardLinkNoteQuote">一位查看連結的人（%1$s）寫道：</string>
     <string name="cardLinkNoteRemove">移除</string>
     <string name="cardLinkNoteRemoveFailed">無法連線到分享服務。筆記沒有移除。</string>
     <string name="cardLinkNoteUse">用在我的回覆裡</string>

@@ -865,7 +865,7 @@
 "cardLinkNoteOnCard" = "Zur ganzen Karte";
 "cardLinkNoteOnPicture" = "Zu einem Bild";
 "cardLinkNoteOnWords" = "Zu „%1$@“";
-"cardLinkNoteQuote" = "Eine Person mit dem Link, %2$@, schrieb: „%1$@“";
+"cardLinkNoteQuote" = "Eine Person mit dem Link, %1$@, schrieb:";
 "cardLinkNoteRemove" = "Entfernen";
 "cardLinkNoteRemoveFailed" = "Der Teilen-Dienst war nicht erreichbar. Die Notiz wurde nicht entfernt.";
 "cardLinkNoteUse" = "In meiner Antwort verwenden";

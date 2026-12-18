@@ -917,7 +917,7 @@ cardLinkNoteCount	count	count
 cardLinkNoteOnCard		
 cardLinkNoteOnPicture		
 cardLinkNoteOnWords	excerpt	
-cardLinkNoteQuote	text,who	
+cardLinkNoteQuote	who	
 cardLinkNoteRemove		
 cardLinkNoteRemoveFailed		
 cardLinkNoteUse		

@@ -1027,7 +1027,7 @@
     <string name="cardLinkNoteOnCard">Về cả thẻ</string>
     <string name="cardLinkNoteOnPicture">Về một hình ảnh</string>
     <string name="cardLinkNoteOnWords">Về “%1$s”</string>
-    <string name="cardLinkNoteQuote">Một người xem liên kết, %2$s, đã viết: “%1$s”</string>
+    <string name="cardLinkNoteQuote">Một người xem liên kết, %1$s, đã viết:</string>
     <string name="cardLinkNoteRemove">Gỡ</string>
     <string name="cardLinkNoteRemoveFailed">Không kết nối được với dịch vụ chia sẻ. Ghi chú chưa được gỡ.</string>
     <string name="cardLinkNoteUse">Dùng trong câu trả lời của tôi</string>

@@ -360,7 +360,7 @@
   "cardLinkNoteOnCard": "Về cả thẻ",
   "cardLinkNoteOnPicture": "Về một hình ảnh",
   "cardLinkNoteOnWords": "Về “{excerpt}”",
-  "cardLinkNoteQuote": "Một người xem liên kết, {who}, đã viết: “{text}”",
+  "cardLinkNoteQuote": "Một người xem liên kết, {who}, đã viết:",
   "cardLinkNoteRemove": "Gỡ",
   "cardLinkNoteRemoveFailed": "Không kết nối được với dịch vụ chia sẻ. Ghi chú chưa được gỡ.",
   "cardLinkNoteUse": "Dùng trong câu trả lời của tôi",

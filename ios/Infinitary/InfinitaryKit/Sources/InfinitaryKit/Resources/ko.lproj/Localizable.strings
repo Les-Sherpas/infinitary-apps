@@ -865,7 +865,7 @@
 "cardLinkNoteOnCard" = "카드 전체에 대해";
 "cardLinkNoteOnPicture" = "그림에 대해";
 "cardLinkNoteOnWords" = "“%1$@”에 대해";
-"cardLinkNoteQuote" = "링크를 본 사람(%2$@)이 쓴 내용: “%1$@”";
+"cardLinkNoteQuote" = "링크를 본 사람(%1$@)이 쓴 내용:";
 "cardLinkNoteRemove" = "삭제";
 "cardLinkNoteRemoveFailed" = "공유 서비스에 연결하지 못했어요. 메모를 삭제하지 않았어요.";
 "cardLinkNoteUse" = "내 답장에 사용";
