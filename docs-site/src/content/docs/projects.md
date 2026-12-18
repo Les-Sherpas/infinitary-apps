@@ -236,7 +236,7 @@ Change the line and press **Save**, or turn the switch off to leave it out.
 
 A repository can set its own **Scope**, **Rigor**, **Require pull request checks** and **Working branch** in `.infinitary/settings.json` on its default branch, so everyone who works on it shares them.
 A setting the file names shows on the project's page with the file and the version it came from, and changes only in the file.
-A change you did not merge yourself waits for **Apply** on the project's page.
+A change Infinitary did not merge waits for **Apply** on the project's page.
 See [Project files](/project-files/) for each setting, an example and what stays in Settings.
 
 ## The accounts a project uses

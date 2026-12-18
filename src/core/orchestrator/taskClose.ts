@@ -69,7 +69,7 @@ export type TaskClose = {
     mode?: TaskDeliveryMode;
     landedMode?: "fast-forward" | "merge" | "pr";
     landedHead?: string;
-  } & Partial<Pick<TaskDelivery, "mergedSha" | "landedFrom" | "landedBy">>;
+  } & Partial<Pick<TaskDelivery, "mergedSha" | "landedFrom" | "landedBy" | "mergedByApp">>;
   /** False when another row already carries this close's feed line. */
   feed?: boolean;
   /** A selected answer choice to queue after the close transaction commits. */

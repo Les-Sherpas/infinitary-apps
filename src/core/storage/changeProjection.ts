@@ -549,6 +549,18 @@ function consentAt(
 }
 
 /**
+ * The merge facts a task's delivery keeps for its current change. They are
+ * whole-task fields that `receiptOf` reads as that change merged, so every
+ * write that moves the task to its next change clears them with its checks:
+ * a merge that kept its task open never reads as the next change's.
+ */
+export const MERGE_RESET = {
+  mergedSha: undefined,
+  landedFrom: undefined,
+  mergedByApp: undefined,
+} satisfies Partial<TaskDelivery>;
+
+/**
  * Where the change stands (INF-2490): merged once a merge of it is on the
  * record - its approval's receipt, its review's, or a reading of it that
  * found it merged. The slot's own merge facts and the task's close are the
@@ -585,17 +597,31 @@ function receiptOf(
     const head =
       authorization?.receipt?.head ?? reviewed?.head ?? finished?.landedHead ?? delivery?.headSha;
     const sha = finished?.mergedSha ?? authorization?.receipt?.sha ?? reviewed?.sha;
+    // The start of a range belongs only to the merge whose commit `sha` is.
+    const from =
+      finished?.landedFrom ??
+      (authorization?.receipt?.sha === sha ? authorization?.receipt?.from : undefined);
     return {
       outcome: "merged",
       ...(closing?.closedReason ? { reason: closing.closedReason } : {}),
       ...(head ? { head } : {}),
       ...(sha ? { sha } : {}),
-      ...(sha && finished?.landedFrom ? { from: finished.landedFrom } : {}),
+      ...(from ? { from } : {}),
       // The app's own merge under autonomy is not the captain's (INF-2744).
       ...((authorization?.receipt && authorization.issuer === "captain") ||
       reviewed?.by === "captain" ||
       (sha && finished?.landedBy === "captain")
         ? { by: "captain" as const }
+        : {}),
+      // Every merge the app made counts as the captain's for project files,
+      // whoever sent it (INF-14974): an approval's receipt, a review the app
+      // merged, a pull request merge the app sent, or a local land that
+      // brought this commit in.
+      ...(authorization?.receipt ||
+      reviewed?.by === "captain" ||
+      reviewed?.approved ||
+      (sha && finished?.mergedSha === sha && (finished.landedFrom || finished.mergedByApp))
+        ? { approved: true as const }
         : {}),
       // A merge that kept its task open has no merging close: the reading
       // that saw it merged keeps its time, even after a later close

@@ -25,6 +25,7 @@ import {
   keptNote,
   standingAuthorization,
 } from "./mergeAuthorization";
+import { appMergeFacts } from "./mergeHostState";
 import type { MergeIssuer } from "./mergeIssuerWords";
 import { asksAbout, openReviewQuestions } from "./reviewCard";
 import type { SettleOutcome, SettleServiceHost } from "./settleHost";
@@ -461,6 +462,7 @@ export class SettleService {
       this.host.tasks.delivery.recordChangeEvidence(taskId, {
         ci: "merged",
         ...(head ? { headSha: head } : {}),
+        ...appMergeFacts(result.receipt),
         ciAt: this.host.now(),
         ciWatch: undefined,
       });
@@ -841,10 +843,7 @@ export class SettleService {
               },
             }
           : {}),
-        delivery: {
-          landedMode: "pr",
-          ...(result.receipt?.sha ? { mergedSha: result.receipt.sha } : {}),
-        },
+        delivery: { landedMode: "pr", ...appMergeFacts(result.receipt) },
       },
       { recordBeforeStop: actor === "host" },
     );

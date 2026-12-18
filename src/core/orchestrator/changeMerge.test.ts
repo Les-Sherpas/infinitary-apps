@@ -286,6 +286,8 @@ describe("ChangeMerge", () => {
       line: "Merged #23 on GitHub",
       // The line as a fact, worded where it is shown (INF-3674, piece 3).
       lineSaid: { m: "mergedChangeOn", a: { change: "#23", place: "GitHub" } },
+      // The merge the app sent names the version it put in, guarded or not (INF-14974).
+      receipt: { head: "feedbeef" },
     });
     expect(forge.calls).toEqual([
       "changeFor fm/task-ab12cd34",
@@ -433,6 +435,8 @@ describe("ChangeMerge", () => {
       line: "Merged #23 on GitHub",
       // The line as a fact, worded where it is shown (INF-3674, piece 3).
       lineSaid: { m: "mergedChangeOn", a: { change: "#23", place: "GitHub" } },
+      // The merge the app sent names the version it put in, guarded or not (INF-14974).
+      receipt: { head: "feedbeef" },
     });
     expect(forge.calls.filter((call) => call.startsWith("changeFor"))).toHaveLength(2);
   });
@@ -501,8 +505,41 @@ describe("ChangeMerge", () => {
         text: 'Merged "Ship it" on git.example.com.',
         line: "Merged on git.example.com",
         lineSaid: { m: "mergedOn", a: { place: "git.example.com" } },
+        receipt: { head: "5e0b" },
       });
     });
+
+    // Intent: INF-14974, a plain Git merge the app sends records every
+    // commit its push landed, whether an approval guards it or the first
+    // mate sends it on its own, so its project file changes count as the
+    // captain's (docs/project-files.md, "Which text runs").
+    it.each([
+      { who: "an approved merge", guarded: true },
+      { who: "the first mate's own merge", guarded: false },
+    ])(
+      "puts on $who's receipt the commit the push left the default branch at and where it stood before",
+      async ({ guarded }) => {
+        const from = `${"0".repeat(39)}1`;
+        const forge = plainHost();
+        forge.putIn = async (change, headSha) => {
+          forge.calls.push(`putIn ${change.branch} ${headSha}`);
+          return { sha: headSha, from };
+        };
+        const { tasks, repos, service } = setup({ forge });
+        await insertDirectPrTask(tasks, repos);
+        await service.checkTool.checkForCrew("ab12cd34");
+        const guard: MergeGuard = {
+          head: "5e0b",
+          unattended: false,
+          beforeDispatch: () => undefined,
+        };
+
+        const merged = await service.merges.merge("ab12cd34", guarded ? guard : undefined);
+
+        expect(merged).toMatchObject({ ok: true, receipt: { head: "5e0b", sha: "5e0b", from } });
+        expect(forge.calls.at(-1)).toBe("putIn fm/task-ab12cd34 5e0b");
+      },
+    );
 
     it("says nothing was sent up yet, and takes the sent-up copy back on discard", async () => {
       const forge = plainHost();

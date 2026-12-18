@@ -540,14 +540,11 @@ export class ChangeMerge {
       return {
         ok: true,
         ...this.putInText(taskId, forge, change, newer, skippedReview),
-        ...(guard
-          ? {
-              receipt: {
-                head: newer ?? change.headSha,
-                ...(receipt?.sha ? { sha: receipt.sha } : {}),
-              },
-            }
-          : {}),
+        receipt: {
+          head: newer ?? change.headSha,
+          ...(receipt?.sha ? { sha: receipt.sha } : {}),
+          ...(receipt?.sha && receipt.from && !newer ? { from: receipt.from } : {}),
+        },
       };
     } catch (caught) {
       if (caught instanceof MergeWithdrawn) {
