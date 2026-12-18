@@ -849,8 +849,11 @@ export class SettleService {
     );
     let refreshText = "";
     const repo = record.repoId ? this.host.repos.get(record.repoId) : undefined;
+    // A project with no address has no remote to fetch from: its work merges
+    // in the folder itself, so the folder is left as it is, as the start
+    // check leaves it, and no repair is filed (#1854, #1978).
     if (
-      repo &&
+      repo?.origin &&
       record.repoId &&
       this.host.repos.managesProjectPath(record.repoId, repo.path) &&
       typeof this.host.workspace.refreshManagedCheckout === "function"

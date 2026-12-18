@@ -363,7 +363,7 @@ export class InPlaceWork {
       if (this.host.cards.snapshot().some((card) => card.taskId === record.id)) continue;
       this.closingFolders.add(record.id);
       try {
-        const line = await this.inPlaceDone(facts, repo.path);
+        const line = await this.inPlaceDone(facts, repo);
         if (!line) continue;
         const now = this.options.tasks.get(record.id);
         if (!now || TaskService.isClosed(now)) continue;
@@ -394,7 +394,7 @@ export class InPlaceWork {
    */
   private async inPlaceDone(
     facts: InPlaceFacts | InPlacePull,
-    folder: string,
+    repo: Pick<RepoView, "path" | "origin">,
   ): Promise<string | undefined> {
     if (isPullRepair(facts)) {
       const pull = await this.options
@@ -403,13 +403,21 @@ export class InPlaceWork {
       if (pull?.state !== "closed") return undefined;
       return `The pull request ${facts.pull.label} is ${pull.merged ? "merged" : "closed"} where the project lives.`;
     }
+    const folder = repo.path;
     // A repair that never read the branch work goes into - the folder was missing,
     // or named none - reads it from the folder as it stands now (INF-572).
-    const branch =
+    let branch =
       facts.branch ??
       (typeof this.options.workspace.folderDefaultBranch === "function"
         ? await this.options.workspace.folderDefaultBranch(folder).catch(() => "")
         : "");
+    // A project with no address has no origin to name that branch: its work
+    // merges into the branch its folder has checked out, where a merged close
+    // reads its commit, so a repair standing for such a project closes once
+    // that branch holds the merged version (#1854, #1978).
+    if (!branch && !repo.origin && typeof this.options.workspace.folderCheckedOut === "function") {
+      branch = await this.options.workspace.folderCheckedOut(folder).catch(() => "");
+    }
     if (!branch) return undefined;
     const current = await this.options.workspace
       .folderCurrent(folder, branch, facts.reach)
