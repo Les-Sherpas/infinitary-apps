@@ -951,76 +951,74 @@ function parseLines(raw: string): JsonRecord[] {
 }
 
 /**
- * Visit only newly appended whole source lines. Unlike SessionFollower this
+ * What a look at a source found: its inode and size, and the bytes the look
+ * asked for, from where it asked.
+ */
+export type SessionFileRead = { ino: number; size: number; bytes: Uint8Array };
+
+/**
+ * A look at the file at `path`: at most `max` of its bytes from `from`, read
+ * where the caller's disk waits hold no one up (the completion journal's
+ * database thread); undefined when the file does not exist.
+ */
+export type SessionFileLook = (
+  path: string,
+  from: number,
+  max: number,
+) => Promise<SessionFileRead | undefined>;
+
+/**
+ * How far a source has been read: up to `offset`, ending in `pieces`, the
+ * incomplete line the next bytes complete. Unlike SessionFollower this
  * cursor path never retains or returns accumulated conversation history.
- * The callback commits its end offset with the observations it derives.
  */
 export type SessionDeltaTail = { offset: number; pieces: Buffer[] };
 
-export function readSessionDelta(
-  path: string,
-  offset: number,
+/**
+ * Visit the whole source lines `bytes` completes, where `bytes` continues
+ * the source from `tail.offset`, and answer how many there were. The
+ * callback commits its end offset with the observations it derives.
+ */
+export function visitSessionDelta(
+  bytes: Uint8Array,
+  tail: SessionDeltaTail,
   visit: (entry: JsonRecord, end: number) => void,
-  tail?: SessionDeltaTail,
-): { lines: number; bytes: number } {
-  if (!existsSync(path)) return { lines: 0, bytes: 0 };
-  const size = statSync(path).size;
-  if (size < offset) throw new Error("The observed conversation no longer extends its checkpoint");
-  const fd = openSync(path, "r");
-  const startOffset = tail?.offset ?? offset;
-  let position = startOffset;
+): number {
+  const buffer = Buffer.from(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  let start = 0;
   let lines = 0;
-  const pieces: Buffer[] = tail?.pieces ?? [];
-  try {
-    while (position < size) {
-      const buffer = Buffer.allocUnsafe(Math.min(64 * 1024, size - position));
-      const count = readSync(fd, buffer, 0, buffer.length, position);
-      if (count === 0) break;
-      let start = 0;
-      for (let index = 0; index < count; index += 1) {
-        if (buffer[index] !== 10) continue;
-        pieces.push(buffer.subarray(start, index));
-        const text = Buffer.concat(pieces).toString("utf8");
-        pieces.length = 0;
-        const entry: unknown = text.trim() ? JSON.parse(text) : {};
-        if (!entry || typeof entry !== "object" || Array.isArray(entry))
-          throw new Error("The observed conversation contains an invalid source line");
-        visit(entry as JsonRecord, position + index + 1);
-        lines += 1;
-        start = index + 1;
-      }
-      if (start < count) pieces.push(buffer.subarray(start, count));
-      position += count;
-    }
-    if (tail) tail.offset = position;
-    return { lines, bytes: position - startOffset };
-  } catch (error) {
-    if (tail) {
-      tail.offset = offset;
-      tail.pieces = [];
-    }
-    throw error;
-  } finally {
-    closeSync(fd);
+  for (let index = buffer.indexOf(10); index >= 0; index = buffer.indexOf(10, start)) {
+    tail.pieces.push(buffer.subarray(start, index));
+    const text = Buffer.concat(tail.pieces).toString("utf8");
+    tail.pieces.length = 0;
+    const entry: unknown = text.trim() ? JSON.parse(text) : {};
+    if (!entry || typeof entry !== "object" || Array.isArray(entry))
+      throw new Error("The observed conversation contains an invalid source line");
+    visit(entry as JsonRecord, tail.offset + index + 1);
+    lines += 1;
+    start = index + 1;
   }
+  // A copy, so the incomplete line kept for the next read holds none of
+  // this read's other bytes.
+  if (start < buffer.length) tail.pieces.push(Buffer.from(buffer.subarray(start)));
+  tail.offset += buffer.length;
+  return lines;
 }
 
 /** First activation skips completed history, but never starts inside a partial source line. */
-export function sessionCompleteOffset(path: string): number {
-  if (!existsSync(path)) return 0;
-  let end = statSync(path).size;
-  const fd = openSync(path, "r");
-  try {
-    while (end > 0) {
-      const start = Math.max(0, end - 64 * 1024);
-      const bytes = Buffer.allocUnsafe(end - start);
-      const count = readSync(fd, bytes, 0, bytes.length, start);
-      const newline = bytes.subarray(0, count).lastIndexOf(10);
-      if (newline >= 0) return start + newline + 1;
-      end = start;
-    }
-    return 0;
-  } finally {
-    closeSync(fd);
+export async function sessionCompleteOffset(look: SessionFileLook, path: string): Promise<number> {
+  let end = (await look(path, 0, 0))?.size ?? 0;
+  while (end > 0) {
+    const start = Math.max(0, end - 64 * 1024);
+    const read = await look(path, start, end - start);
+    if (!read) return 0;
+    const newline = Buffer.from(
+      read.bytes.buffer,
+      read.bytes.byteOffset,
+      read.bytes.byteLength,
+    ).lastIndexOf(10);
+    if (newline >= 0) return start + newline + 1;
+    end = start;
   }
+  return 0;
 }

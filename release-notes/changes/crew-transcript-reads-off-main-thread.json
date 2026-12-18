@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "crew-transcript-reads-off-main-thread",
+      "reason": "Reads each crewmate's new conversation lines in the background too, so a busy or nearly full disk no longer pauses the window while the app notes the tool calls a crewmate finished. The crew-transcript-writes-off-main-thread note already tells people the app pauses less while crewmates work on a busy disk, so a second note would repeat it."
+    }
+  ]
+}
