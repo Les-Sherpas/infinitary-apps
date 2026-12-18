@@ -59,6 +59,7 @@ import {
   type UseCheck,
   type UseCheckInput,
   type UseComputer,
+  type UseFailure,
   type UseReceipt,
   type UseState,
   validInjection,
@@ -629,7 +630,10 @@ export class ProtectedSecrets implements SecretsBackend {
     if (forTask && !covered) this.forTaskRecords.set(request, versions);
 
     let recorded = false;
-    const end = async (state: Ended, removed: { filesRemoved?: number } = {}) => {
+    const end = async (
+      state: Ended,
+      removed: { filesRemoved?: number; failure?: UseFailure } = {},
+    ) => {
       if (recorded) return;
       recorded = true;
       await ready.journal.append({ kind: "ended", request, state, ...removed }).catch(() => {});
@@ -724,8 +728,17 @@ export class ProtectedSecrets implements SecretsBackend {
             await end("unknown");
             return { state: "unknown" };
           }
-          const removed =
-            launched.filesRemoved !== undefined ? { filesRemoved: launched.filesRemoved } : {};
+          // The system refused the start, so nothing ran and the run may be
+          // asked again (docs/secrets.md, "Why a run failed").
+          if ("notStarted" in launched) {
+            const failure = { reason: "not-started", code: launched.notStarted } as const;
+            await end("unavailable", { failure });
+            return { state: "unavailable", failure };
+          }
+          const removed = {
+            ...(launched.filesRemoved !== undefined ? { filesRemoved: launched.filesRemoved } : {}),
+            ...(launched.failure ? { failure: launched.failure } : {}),
+          };
           if ("signal" in launched) {
             await end("unknown", removed);
             return { state: "unknown", ...removed };
