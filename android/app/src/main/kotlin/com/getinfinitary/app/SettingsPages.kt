@@ -346,7 +346,7 @@ private fun RuleRow(rule: PhoneAutomationPage.Rule, enabled: Boolean, open: () -
                     NextRun(rule.next)
                 }
             }
-            Icon(PhoneIcons.chevronRight, contentDescription = null, tint = palette.muted, modifier = Modifier.size(16.dp))
+            RowChevron()
         }
         rule.action?.let { action ->
             PhoneButton(
@@ -633,7 +633,7 @@ internal fun ProjectsPage(page: PhoneProjectsPage, open: (String) -> Unit) {
                             Text(project.name, style = PhoneFonts.body, color = palette.text)
                             if (project.line.isNotEmpty()) Text(project.line, style = PhoneFonts.caption, color = palette.secondary)
                         }
-                        Icon(PhoneIcons.chevronRight, contentDescription = null, tint = palette.muted, modifier = Modifier.size(16.dp))
+                        RowChevron()
                     }
                 }
             }
