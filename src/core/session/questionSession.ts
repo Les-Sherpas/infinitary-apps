@@ -13,7 +13,8 @@ import { LOCAL_MACHINE_ID, type SessionBinding, type SessionSpec } from "./sessi
  * byte, so a verdict recorded months ago still says which question was
  * asked. One model turn, one retry at most; the walk's wall clock stays
  * outside the session. Pi caps a single choice's output at a word's
- * allowance; a set asked together and a JSON answer are not capped.
+ * allowance; a set asked together, a JSON answer and a reasoned choice are
+ * not capped.
  * Claude's output includes hidden thinking that cannot always be disabled,
  * so its client chooses the allowance, as it does for a JSON answer.
  */
@@ -31,6 +32,12 @@ export function questionSessionSpec(input: {
   json?: boolean;
   /** A question set answered one line per question: its length is its own too. */
   set?: boolean;
+  /**
+   * A choice the model reasons about in a few sentences before its option
+   * (`DecisionQuestion.reasoned`): a word's allowance would cut the reply off
+   * before the option's line.
+   */
+  reasoned?: boolean;
 }): SessionSpec {
   return {
     machine: LOCAL_MACHINE_ID,
@@ -48,7 +55,7 @@ export function questionSessionSpec(input: {
       request: {
         // INF-1451: Sonnet can spend the entire word-only cap on hidden
         // thinking even when asked to disable it, leaving no answer text.
-        ...(input.json || input.set || input.binding.backend === "claude"
+        ...(input.json || input.set || input.reasoned || input.binding.backend === "claude"
           ? {}
           : { maxOutputTokens: CLASSIFIER_MAX_OUTPUT_TOKENS }),
         maxModelTurns: 1,

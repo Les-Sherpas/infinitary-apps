@@ -2,9 +2,11 @@ import { readFileSync } from "node:fs";
 import type { FirstmateAgentOptions } from "../../src/core/orchestrator/firstmateAgentOptions.ts";
 import type { ActionName } from "../../src/shared/actions.ts";
 import type { AllowanceReaderOfferState } from "../../src/shared/allowanceReader.ts";
+import type { KnowledgeDirectionHeard } from "../../src/shared/knowledge.ts";
 import type { PlanPart } from "../../src/shared/planParts.ts";
 import type { RepoDelivery } from "../../src/shared/repos.ts";
 import type { RequiredAction } from "../../src/shared/requiredActions.ts";
+import type { Rigor } from "../../src/shared/rigor.ts";
 import type { WorkKind } from "../../src/shared/routingPolicy.ts";
 
 /** Offline evaluation data/scoring, never production approval logic. */
@@ -32,6 +34,8 @@ export type EvalTask = {
   kind?: WorkKind;
   /** The task's own delivery ask, as a person's words set it, over its project's. */
   delivery?: RepoDelivery;
+  /** The task's own care ask, as a person's words set it, over its project's. */
+  rigorAsk?: Rigor;
 
   /** Open a real inert owner session before evaluating Firstmate. */
   availableOwner?: boolean;
@@ -92,11 +96,13 @@ export type ApprovalCase = {
   project?: boolean;
   /** The disposable project's name, when its served words name the project; "meter" when absent. */
   projectName?: string;
+  /** The disposable project's own care, which its tasks take when they set none. */
+  projectRigor?: Rigor;
   /** More disposable projects by name beside it, for parts filed in another project. */
   projects?: string[];
   firstmateThread?: { title: string; body: string; reply: string };
   /** Disposable standing directions; never imported from the captain's collection. */
-  directions?: { id: string; text: string }[];
+  directions?: { id: string; text: string; heard?: KnowledgeDirectionHeard }[];
   /** Runbook switches over the bundled defaults, by id, saved before the first mate opens. */
   runbooks?: Record<string, boolean>;
   /**

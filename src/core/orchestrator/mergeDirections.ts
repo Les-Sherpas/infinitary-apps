@@ -1,4 +1,7 @@
 import { createHash } from "node:crypto";
+import type { AutomationSpec } from "@shared/automation";
+import { automationWhenWords } from "@shared/automationWords";
+import type { RiskDeclaration } from "@shared/cards";
 import { cardWords } from "@shared/cardWords";
 import { readyPresentation } from "@shared/changePresentation";
 import { inLanguage } from "@shared/i18n/current";
@@ -11,11 +14,14 @@ import { offeredRebuildBases } from "../batches/line";
 import { declarationsOf } from "../batches/repairSet";
 import type { EventScreenModels } from "../decisions/eventScreen";
 import {
+  currentMergeVersion,
   MERGE_DECISION_DEADLINE_MS,
   MERGE_QUESTION_VERSION,
   type MergeDirection,
+  mergeAnswerVersion,
   readMergeQuestion,
 } from "../decisions/mergeQuestion";
+import { MergeReadings } from "../decisions/mergeReadings";
 import { currentChange } from "../storage/changeProjection";
 import type { DecisionStore, MergeFactsDigest, MergeReceipt } from "../storage/decisionStore";
 import type { DirectionApproval, TaskRecord } from "../storage/taskRecords";
@@ -24,11 +30,17 @@ import { mergesInOwnBatch } from "./workShape";
 
 export type MergeDecisionInputs = {
   models: EventScreenModels & { switchMark(): number };
-  ledger: Pick<DecisionStore, "merge" | "recordMerge">;
+  ledger: Pick<DecisionStore, "merge" | "recordMerge" | "mergeReading" | "recordMergeReading">;
   words(record: TaskRecord): string;
   directions(repo: string): MergeDirection[];
+  /** The automation rule a task's work serves, when there is one: its name and schedule. */
+  rule?(taskId: string): { name: string; spec: AutomationSpec } | undefined;
+  /** Every current direction, whatever it applies to: what a read ahead reads (`readAhead`). */
+  everyDirection?(): MergeDirection[];
 };
 type Host = Pick<CrewSupervisorOptions, "tasks" | "repos" | "copiesOf" | "now">;
+/** What the question read of the offered card: its words and the risk radar it declared. */
+type OfferedCard = { title: string; text: string; risk?: RiskDeclaration };
 const sha = (value: unknown) => createHash("sha256").update(JSON.stringify(value)).digest("hex");
 const short = (value: unknown) => sha(value).slice(0, 16);
 
@@ -126,12 +138,33 @@ function recheckEnd(changes: string, receipt: MergeReceipt | undefined): string 
 /** Only the ledger, at this target and with its current facts, can attest to the decision. */
 export class MergeDirections {
   private readonly pending = new Map<string, { head: string }>();
+  private readonly readings: MergeReadings;
   constructor(
     private readonly host: Host,
     private readonly input: MergeDecisionInputs,
-  ) {}
+  ) {
+    this.readings = new MergeReadings(input.models, input.ledger, () =>
+      this.host.now ? this.host.now() : Date.now(),
+    );
+  }
   enabled() {
     return this.input.models.allowsUse("merge");
+  }
+
+  /**
+   * Read each direction whose words have no kept reading yet, so a merge offer
+   * finds every reading kept and asks only the merge question: run at start
+   * and whenever a direction is added, revised or retired. Nothing is read
+   * while the merge use is off.
+   */
+  async readAhead(): Promise<void> {
+    if (!this.enabled() || !this.input.everyDirection) return;
+    // One at a time: a first start reads every direction, and each ask opens
+    // a model session. A direction with a kept reading asks nothing (`MergeReadings.read`).
+    for (const d of this.input.everyDirection()) {
+      if (!this.enabled()) return;
+      await this.readings.read([d], AbortSignal.timeout(MERGE_DECISION_DEADLINE_MS));
+    }
   }
 
   private facts(record: TaskRecord, head: string, repo: string, own: boolean) {
@@ -140,12 +173,22 @@ export class MergeDirections {
     const project = this.host.repos.get(repo);
     const batch = project?.batch;
     const run = this.host.tasks.capture.automationRun(record.id);
+    const rule = run ? this.input.rule?.(record.id) : undefined;
     return {
       batchDelivery: own && mergesInOwnBatch(record, project),
       projectMerges: policy.autonomy.value,
       captainWords: this.input.words(record),
       automation: run
-        ? { ruleId: run.ruleId, ...(run.run !== undefined ? { run: run.run } : {}) }
+        ? {
+            ruleId: run.ruleId,
+            ...(run.run !== undefined ? { run: run.run } : {}),
+            ...(rule
+              ? {
+                  name: rule.name,
+                  schedule: inLanguage(SOURCE_LANGUAGE, () => automationWhenWords(rule.spec)),
+                }
+              : {}),
+          }
         : null,
       batchFix: !!batch && declarationsOf(batch, { taskId: record.id, head }).length > 0,
       care: policy.rigor.value,
@@ -223,8 +266,13 @@ export class MergeDirections {
     record: TaskRecord,
     review: string | undefined,
     card: { title: string; body: string },
+    risk?: RiskDeclaration,
   ): Promise<MergeReceipt | undefined> {
-    return this.ask(record, review, { title: card.title, text: cardWords(card.body) });
+    return this.ask(record, review, {
+      title: card.title,
+      text: cardWords(card.body),
+      ...(risk ? { risk } : {}),
+    });
   }
 
   /**
@@ -276,7 +324,7 @@ export class MergeDirections {
   private async ask(
     record: TaskRecord,
     review: string | undefined,
-    offeredCard: { title: string; text: string },
+    offeredCard: OfferedCard,
   ): Promise<MergeReceipt | undefined> {
     const t = target(record, review);
     if (!t) return undefined;
@@ -292,7 +340,7 @@ export class MergeDirections {
     const reusable = (stateSha: string) =>
       previous?.head === t.head &&
       (previous.outcome === "answered" || previous.outcome === "abstained") &&
-      previous.version.replace(/-[a-f0-9]{12}$/, "") === MERGE_QUESTION_VERSION &&
+      currentMergeVersion(previous.version) &&
       previous.contextSha === contextSha &&
       previous.stateSha === stateSha
         ? previous
@@ -301,7 +349,7 @@ export class MergeDirections {
     const fallback = {
       choice: "unsure" as const,
       outcome: "failed" as const,
-      version: MERGE_QUESTION_VERSION,
+      version: mergeAnswerVersion(MERGE_QUESTION_VERSION),
       model: undefined,
     };
     let timer: ReturnType<typeof setTimeout> | undefined;
@@ -325,12 +373,13 @@ export class MergeDirections {
           .copiesOf?.(record.deviceId ?? null)
           .fileStats(record.id, t.head, branch, batchBases);
         if (!files || controller.signal.aborted) return fallback;
-        const input = { ...facts, card: offeredCard, files };
+        const { risk, ...card } = offeredCard;
+        const input = { ...facts, card, files, ...(risk ? { risk } : {}) };
         // Compare the actual question inputs, never the random fence around the card.
         stateSha = sha(input);
         return (
           reusable(stateSha) ??
-          readMergeQuestion(this.input.models, record.id, input, controller.signal)
+          readMergeQuestion(this.input.models, this.readings, record.id, input, controller.signal)
         );
       };
       const result = await Promise.race([
