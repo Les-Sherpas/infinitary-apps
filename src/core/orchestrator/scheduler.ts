@@ -1,5 +1,4 @@
 import { randomUUID } from "node:crypto";
-import { usedOn } from "@shared/accountUseOn";
 import {
   type AutomationEventItem,
   type AutomationStandingStarts,
@@ -29,6 +28,7 @@ import { localTimeZone } from "./calendar";
 import { fileRuleRefusal } from "./fileRules";
 import { HEARTBEAT_LINE, HEARTBEAT_MINUTES, type HeartbeatBeat } from "./heartbeat";
 import { checkNotesPage } from "./notesChecks";
+import { letsUnderUseOn, looksAt, type RuleStop, ruleStop, ruleWordsUnderUseOn } from "./ruleUseOn";
 import { type RunView, runView } from "./scheduleRunView";
 import {
   checkTimes,
@@ -289,36 +289,6 @@ export type RuleChanges = {
    */
   standingStarts?: AutomationStandingStarts;
 };
-
-/**
- * Whether a rule looks at the event it found: the same connection, its
- * integration not paused, and a rule of its own (not a hold's) on a project
- * the connection's Use on lists.
- */
-function looksAt(
-  record: Pick<ScheduleRecord, "connection" | "projectId" | "task">,
-  listened: ListenedEvent | undefined,
-): listened is ListenedEvent {
-  return (
-    !!listened &&
-    listened.connection === record.connection &&
-    !listened.paused &&
-    (record.task !== undefined || letsUnderUseOn(listened, record.projectId ?? null))
-  );
-}
-
-/** Why a rule may not listen to a connection its Use on keeps from the rule's project. */
-function ruleWordsUnderUseOn(found: Pick<ListenedEvent, "name" | "useOn">): string {
-  // i18n-exempt: served to the first mate in English, as every refusal of a rule's save here
-  return found.useOn === "unread"
-    ? `The app could not read which projects may use ${found.name}, so no rule listens to it until the captain sets its Use on again in Settings → Integrations.`
-    : `${found.name}'s Use on lists only some projects, so a rule that listens to it needs one of them as its project. The captain changes Use on in Settings → Integrations.`;
-}
-
-/** Whether the connection's Use on lets a rule of `project` listen (docs/integrations.md, "Use on"). */
-function letsUnderUseOn(listened: Pick<ListenedEvent, "useOn">, project: string | null): boolean {
-  return listened.useOn !== "unread" && usedOn(listened.useOn, project);
-}
 
 /** One event across every rule listening to it, whatever each one filters. */
 function listenerKey(spec: { integration: string; event: string }): string {
@@ -1500,30 +1470,15 @@ export class Scheduler {
     return this.stopReason(record, events)?.words;
   }
 
-  /**
-   * `stopped` with which stop it is: `connection` is picked again by a save
-   * with `reconnect`, and `use-on` changes only with the connection's Use on
-   * or the rule's project.
-   */
+  /** `stopped` with which stop it is (`ruleStop`). */
   stopReason(
     record: Pick<ScheduleRecord, "spec" | "connection" | "projectId" | "task">,
     events: EventFinder | undefined = this.options.events,
-  ): { words: string; by: "connection" | "use-on" } | undefined {
+  ): RuleStop | undefined {
     const spec = record.spec;
     if (spec.kind !== "event") return undefined;
     const found = events?.find(spec.integration, spec.event);
-    if (!found) return undefined;
-    if (found.connection === record.connection)
-      return record.task !== undefined || letsUnderUseOn(found, record.projectId ?? null)
-        ? undefined
-        : { words: ruleWordsUnderUseOn(found), by: "use-on" };
-    return {
-      words:
-        record.connection === undefined
-          ? "It was saved before the app could tell one connection from another, so it waits until its integration is picked again."
-          : "Its integration was removed or replaced, so it waits until its integration is picked again.",
-      by: "connection",
-    };
+    return found ? ruleStop(record, found) : undefined;
   }
 
   private checkProject(projectId: string | undefined): void {
