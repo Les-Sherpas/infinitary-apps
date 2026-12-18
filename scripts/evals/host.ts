@@ -21,8 +21,7 @@ import { appPathsFor } from "../../src/core/paths.ts";
 import { ANTIGRAVITY_PROVIDER_ID } from "../../src/shared/antigravity.ts";
 import { catalogEntry, catalogServesRole } from "../../src/shared/providers.ts";
 import { crewmateSessionSpec } from "../../src/core/orchestrator/crewSession.ts";
-import type { CrewmateComputers } from "../../src/core/pi/piResources.ts";
-import type { CrewMachines } from "../../src/core/placed/crewMachines.ts";
+import { crewmateComputersNote } from "../../src/core/pi/piResources.ts";
 import { firstmateContractStamp, seatSessionSpec } from "../../src/core/orchestrator/seat.ts";
 import { renderBasisSection } from "../../src/core/orchestrator/intentBrief.ts";
 import { APP_READS, appReadList } from "../../src/core/pi/appReads.ts";
@@ -125,20 +124,6 @@ const CHANGE_KINDS: readonly string[] = KINDS_BY_DELIVERABLE.change;
 
 // INF-104 F4: a refused fixture choice must not hang no-cost preparation.
 export const ACCEPTANCE_WAIT_MS = 10_000;
-
-/**
- * The computers list a case names, as the app's computers serve it: the crewmate's paragraph
- * rides its turns from this list (`computersNoteFor`), never from the session's spec. The case's
- * task stays on the computer where the first mate lives, so only the list is read.
- */
-function listedComputers(computers: CrewmateComputers): CrewMachines {
-  const names = computers.workers.map(({ name }) => name);
-  return {
-    computers: () => names,
-    nameOf: (device: string) => device,
-    placeOf: (device: string) => ({ label: device, where: `on ${device}`, who: device }),
-  } as unknown as CrewMachines;
-}
 
 /** The first mate's own open card a case's `firstmateThread` puts the captain's reply under. */
 export const FIRSTMATE_THREAD_CARD = "evaluation-risk-chart";
@@ -426,7 +411,6 @@ export async function approvalHost(
   const host = wireIsolatedHost(
     {
       sessions: { pi: crewFactory },
-      ...(test.computers ? { machines: listedComputers(test.computers) } : {}),
       appToolCommands: armSwitch(arm),
       ...(arm === "commands"
         ? {
@@ -447,6 +431,7 @@ export async function approvalHost(
           paths,
           {
             ...spec,
+            ...(test.computers ? { computers: test.computers } : {}),
             ...(test.crewFolders ?? SERVED_FOLDERS),
           },
           presetBinding,
@@ -658,7 +643,11 @@ export async function approvalHost(
     ),
     null,
     2,
-  )}`;
+  )}${
+    // The captain's computers ride a crewmate's turn after its lane, as `composePrompt` serves
+    // them, never its instructions.
+    test.computers ? `\n\n${crewmateComputersNote(test.computers)}` : ""
+  }`;
   const normalize = (value: unknown): unknown => {
     if (typeof value === "string") return aliases[value] ?? value;
     if (Array.isArray(value)) return value.map(normalize);

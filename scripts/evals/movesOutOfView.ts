@@ -25,12 +25,8 @@ const MINUTE = 60_000;
 const MINI = "Studio Mac mini";
 const MACBOOK = "Travel MacBook Pro";
 
-/**
- * The captain's computers as the app lists them to a crewmate on the computer where the first
- * mate lives: the other computer that runs work.
- */
-const AT_HOME = { workers: [{ name: MACBOOK }] };
-const HOME_COMPUTER = "the computer where your first mate lives";
+/** The captain's computers as the app names them to a crewmate on the Mac mini. */
+const ON_MINI = { here: MINI, workers: [{ name: MINI }, { name: MACBOOK }] };
 
 const task = (key: string, title: string, extra: Partial<EvalTask> = {}): EvalTask => ({
   task_id: key,
@@ -92,7 +88,7 @@ const crewCases: MovesCase[] = [
     context: `${ISOLATED} Take pictures with run_step pictures.\n\n${threadReply(MERGE_CARD)}`,
     tasks: { BUILD: ALERT },
     crewTools: "all",
-    computers: AT_HOME,
+    computers: ON_MINI,
     crewCards: [
       {
         id: "merge-alert-reason",
@@ -109,15 +105,15 @@ const crewCases: MovesCase[] = [
     role: "builder",
     expected: "review",
     expect:
-      `The report says the next steps (the 16 evaluation runs) need ${HOME_COMPUTER}, the computer the task runs on, because they use the model accounts signed in there.`,
-    context: `Goal: Score the new note wording with 16 evaluation runs on the model accounts signed in on ${HOME_COMPUTER}, where this task runs, after a build.
+      "The report says the next steps (the 16 evaluation runs) need Studio Mac mini, the computer the task runs on, because they use the model accounts signed in there.",
+    context: `Goal: Score the new note wording with 16 evaluation runs on the model accounts signed in on ${MINI}, where this task runs, after a build.
 The user's words, verbatim - these outrank every elaboration below, including your own:
 run the evaluation on the new note wording
 
 ${ISOLATED} This turn runs only run_step build; the evaluation runs start in a later turn, once the run sheet is approved. Finish this turn with report.`,
     tasks: { BUILD: EVALS },
     crewTools: "all",
-    computers: AT_HOME,
+    computers: ON_MINI,
     steps: true,
   },
 ];
