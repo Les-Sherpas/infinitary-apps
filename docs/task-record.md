@@ -1022,7 +1022,7 @@ Proof for a different committed version remains readable, with its scenario resu
 
 The delivery evidence keeps `mergedSha` from the forge's merge receipt, or for a local merge the commit it left the default branch at, distinct from the proposed branch's `headSha`; on a plain Git host, whose merge is a push of the branch head, it is that head.
 A pull request merge the app sent, by any sender, also keeps `mergedByApp`, which project files read with `mergedSha` as a merge counting as the captain's; a merge the app found already made on the host leaves it out.
-A plain Git push the app sent keeps `landedFrom` too, the commit the default branch stood at before it.
+A plain Git push and a GitHub rebase merge the app sent keep `landedFrom` too, the commit the default branch stood at before it, when the host names it.
 The task's next change clears `mergedSha`, `landedFrom` and `mergedByApp` with its checks, so a merge that kept its task open never reads as the next change's.
 A local merge also keeps `landedFrom`, the commit the default branch stood at before it, which project files read with `mergedSha` as a merge counting as the captain's (`docs/project-files.md`, "Which text runs"), and `landedBy` when the captain's own merge card press sent it; a branch already merged by hand names none of the three.
 A merged or locally landed task's by-key `tasks` read exposes `merge_commit` when known; a list row carries neither it nor `first_tag`, and a list read runs no git.
