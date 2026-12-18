@@ -1,31 +1,49 @@
 import type { TaskActivityLine, TaskDetail } from "../tasks.ts";
 import type { TimelineReading } from "../timeline.ts";
-import { englishOf, wordedLine } from "./said.ts";
+import { timelineActorWords, timelineSummaryLine } from "../timelineWords.ts";
+import { englishOf, wordedLine, wordSaid } from "./said.ts";
 
 /**
  * A record's Activity with each line the app saved as a fact worded now, in
  * the process's language (docs/i18n.md, "Saved facts"), the timeline reading
- * of each such line's event with it, and each reading that opens with the
- * app's own words (`textSaid`); a panel reads the words.
+ * of each such line's event with it, and each reading's own words of the
+ * app's: who recorded it, its summary (`summarySaid`) and the opening of its
+ * text (`textSaid`); a panel reads the words.
  */
 export function wordedActivity(detail: TaskDetail): TaskDetail {
   const lines = wordedLines(detail);
-  if (!lines.timeline?.some((reading) => reading.textSaid)) return lines;
+  if (!lines.timeline) return lines;
   return { ...lines, timeline: lines.timeline.map(wordedReading) };
 }
 
 /**
- * A reading whose text opens with `textSaid`'s English, such as a card's
- * ending, with that opening worded now and the rest, such as the card's
- * author's note, kept as written. A reading whose text does not open with
- * that English, as from a home whose catalog words it otherwise, keeps it.
+ * A reading in the process's language: who recorded it, from its entry's
+ * typed actor; its summary, from the fact it was worded from, cut to one line
+ * as the home cuts it; and a text that opens with `textSaid`'s English, such
+ * as a card's ending, with that opening worded and the rest, such as the
+ * card's author's note, kept as written. A text that does not open with that
+ * English, as from a home whose catalog words it otherwise, stays as it is;
+ * so does a summary whose fact this catalog cannot word. The entry agents
+ * read keeps its English; only this reading changes.
  */
-function wordedReading({ textSaid, ...reading }: TimelineReading): TimelineReading {
-  if (!textSaid || reading.text === null) return reading;
-  const english = englishOf(textSaid);
-  if (!english || !reading.text.startsWith(english)) return reading;
-  const worded = wordedLine({ text: english, said: textSaid });
-  return { ...reading, text: worded + reading.text.slice(english.length) };
+function wordedReading({ summarySaid, textSaid, ...reading }: TimelineReading): TimelineReading {
+  const summary = summarySaid && wordSaid(summarySaid);
+  return {
+    ...reading,
+    entry:
+      summary === undefined
+        ? reading.entry
+        : { ...reading.entry, summary: timelineSummaryLine(summary) },
+    actorLabel: timelineActorWords(reading.entry.actor),
+    text: wordedText(reading.text, textSaid),
+  };
+}
+
+function wordedText(text: string | null, said: TimelineReading["textSaid"]): string | null {
+  if (!said || text === null) return text;
+  const english = englishOf(said);
+  if (!english || !text.startsWith(english)) return text;
+  return wordedLine({ text: english, said }) + text.slice(english.length);
 }
 
 function wordedLines(detail: TaskDetail): TaskDetail {

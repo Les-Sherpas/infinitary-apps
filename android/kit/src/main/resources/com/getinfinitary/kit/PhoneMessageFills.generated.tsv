@@ -8055,6 +8055,33 @@ terminalStepFrom	title
 terminalStepNotRun		
 terminalStepPress		
 terminalStepVersion	version	
+timelineActorApp		
+timelineActorCaptain		
+timelineActorCardScript		
+timelineActorCrewmate		
+timelineActorFirstmate		
+timelineActorUnknown		
+timelineBriefRevised		
+timelineCardEffectCompleted		
+timelineCardEffectFailed		
+timelineCardEffectQueued		
+timelineCardEffectRefused		
+timelineCardLine	title	
+timelineCardLineUntitled		
+timelineCardOffer	title	
+timelineCardOnStage	title	
+timelineCardOnStageUntitled		
+timelineCardSaid	title,what	
+timelineCardSaidUntitled	what	
+timelineCardSeen	title	
+timelineCardSeenUntitled		
+timelineCardWaiting	title	
+timelineCardWaitingUntitled		
+timelineConversationDetails		
+timelineConversationMoved		
+timelineConversationRecorded		
+timelineConversationResumed		
+timelineConversationStarted		
 trayOpen		
 trayQuit		
 uiButtonPending		

@@ -247079,6 +247079,905 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `At version ${version2}, with nothing uncommitted.`;
   }
+  function timelineActorApp() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `سجّله التطبيق`;
+      case "de":
+        return `Von der App aufgezeichnet`;
+      case "es":
+        return `Registrado por la app`;
+      case "fr":
+        return `Enregistré par l’app`;
+      case "ja":
+        return `アプリが記録`;
+      case "ko":
+        return `앱이 기록함`;
+      case "pl":
+        return `Zapisane przez aplikację`;
+      case "pt-BR":
+        return `Registrado pelo app`;
+      case "ru":
+        return `Записано приложением`;
+      case "vi":
+        return `Ứng dụng đã ghi lại`;
+      case "zh-Hans":
+        return `由应用记录`;
+      case "zh-Hant":
+        return `由程式記錄`;
+      case "en-XA":
+        return `[Ŕéçöŕðéð ƀý ţĥé áþþ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Recorded by the app‬`;
+    }
+    return `Recorded by the app`;
+  }
+  function timelineActorCaptain() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `سجّلته أنت`;
+      case "de":
+        return `Von dir aufgezeichnet`;
+      case "es":
+        return `Registrado por ti`;
+      case "fr":
+        return `Enregistré par vous`;
+      case "ja":
+        return `あなたが記録`;
+      case "ko":
+        return `선장님이 기록함`;
+      case "pl":
+        return `Zapisane przez ciebie`;
+      case "pt-BR":
+        return `Registrado por você`;
+      case "ru":
+        return `Записано вами`;
+      case "vi":
+        return `Bạn đã ghi lại`;
+      case "zh-Hans":
+        return `由你记录`;
+      case "zh-Hant":
+        return `由你記錄`;
+      case "en-XA":
+        return `[Ŕéçöŕðéð ƀý ýöû ~~~~~]`;
+      case "ar-XB":
+        return `‮Recorded by you‬`;
+    }
+    return `Recorded by you`;
+  }
+  function timelineActorCardScript() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `سجّله النص البرمجي للبطاقة`;
+      case "de":
+        return `Vom Skript der Karte aufgezeichnet`;
+      case "es":
+        return `Registrado por el script de la tarjeta`;
+      case "fr":
+        return `Enregistré par le script de la carte`;
+      case "ja":
+        return `カードのスクリプトが記録`;
+      case "ko":
+        return `카드 스크립트가 기록함`;
+      case "pl":
+        return `Zapisane przez skrypt karty`;
+      case "pt-BR":
+        return `Registrado pelo script do cartão`;
+      case "ru":
+        return `Записано скриптом карточки`;
+      case "vi":
+        return `Script của thẻ đã ghi lại`;
+      case "zh-Hans":
+        return `由卡片的脚本记录`;
+      case "zh-Hant":
+        return `由卡片的指令碼記錄`;
+      case "en-XA":
+        return `[Ŕéçöŕðéð ƀý ţĥé çáŕð'š šçŕîþţ ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Recorded by the card's script‬`;
+    }
+    return `Recorded by the card's script`;
+  }
+  function timelineActorCrewmate() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `سجّله فرد الطاقم`;
+      case "de":
+        return `Vom Crewmitglied aufgezeichnet`;
+      case "es":
+        return `Registrado por el tripulante`;
+      case "fr":
+        return `Enregistré par l’équipier`;
+      case "ja":
+        return `乗組員が記録`;
+      case "ko":
+        return `선원이 기록함`;
+      case "pl":
+        return `Zapisane przez członka załogi`;
+      case "pt-BR":
+        return `Registrado pelo tripulante`;
+      case "ru":
+        return `Записано членом экипажа`;
+      case "vi":
+        return `Thủy thủ đã ghi lại`;
+      case "zh-Hans":
+        return `由船员记录`;
+      case "zh-Hant":
+        return `由船員記錄`;
+      case "en-XA":
+        return `[Ŕéçöŕðéð ƀý ţĥé çŕéŵɱáţé ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Recorded by the crewmate‬`;
+    }
+    return `Recorded by the crewmate`;
+  }
+  function timelineActorFirstmate() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `سجّله نائب القبطان`;
+      case "de":
+        return `Vom ersten Offizier aufgezeichnet`;
+      case "es":
+        return `Registrado por el primer oficial`;
+      case "fr":
+        return `Enregistré par le second`;
+      case "ja":
+        return `一等航海士が記録`;
+      case "ko":
+        return `일등항해사가 기록함`;
+      case "pl":
+        return `Zapisane przez pierwszego oficera`;
+      case "pt-BR":
+        return `Registrado pelo imediato`;
+      case "ru":
+        return `Записано старпомом`;
+      case "vi":
+        return `Thuyền phó đã ghi lại`;
+      case "zh-Hans":
+        return `由大副记录`;
+      case "zh-Hant":
+        return `由大副記錄`;
+      case "en-XA":
+        return `[Ŕéçöŕðéð ƀý ţĥé ƒîŕšţ ɱáţé ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Recorded by the first mate‬`;
+    }
+    return `Recorded by the first mate`;
+  }
+  function timelineActorUnknown() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الكاتب غير معروف`;
+      case "de":
+        return `Verfasser unbekannt`;
+      case "es":
+        return `Autor desconocido`;
+      case "fr":
+        return `Auteur inconnu`;
+      case "ja":
+        return `記録者不明`;
+      case "ko":
+        return `작성자 알 수 없음`;
+      case "pl":
+        return `Autor nieznany`;
+      case "pt-BR":
+        return `Autor desconhecido`;
+      case "ru":
+        return `Автор неизвестен`;
+      case "vi":
+        return `Không rõ người tạo`;
+      case "zh-Hans":
+        return `作者未知`;
+      case "zh-Hant":
+        return `作者不明`;
+      case "en-XA":
+        return `[Åûţĥöŕ ûñķñöŵñ ~~~~~]`;
+      case "ar-XB":
+        return `‮Author unknown‬`;
+    }
+    return `Author unknown`;
+  }
+  function timelineBriefRevised() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عُدّل التكليف.`;
+      case "de":
+        return `Der Auftrag wurde überarbeitet.`;
+      case "es":
+        return `El encargo se revisó.`;
+      case "fr":
+        return `La consigne a été révisée.`;
+      case "ja":
+        return `依頼内容が改訂されました。`;
+      case "ko":
+        return `지시서가 수정됐어요.`;
+      case "pl":
+        return `Opis zadania został zmieniony.`;
+      case "pt-BR":
+        return `O briefing foi revisado.`;
+      case "ru":
+        return `Постановка задачи изменена.`;
+      case "vi":
+        return `Bản giao việc đã được sửa đổi.`;
+      case "zh-Hans":
+        return `任务说明已修订。`;
+      case "zh-Hant":
+        return `任務說明已修訂。`;
+      case "en-XA":
+        return `[Ţĥé ƀŕîéƒ ŵáš ŕéṽîšéð. ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The brief was revised.‬`;
+    }
+    return `The brief was revised.`;
+  }
+  function timelineCardEffectCompleted() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اكتمل أثرها`;
+      case "de":
+        return `Ihre Wirkung ist eingetreten`;
+      case "es":
+        return `Su efecto se completó`;
+      case "fr":
+        return `Son effet a abouti`;
+      case "ja":
+        return `効果が完了しました`;
+      case "ko":
+        return `효과가 완료됨`;
+      case "pl":
+        return `Jej efekt się zakończył`;
+      case "pt-BR":
+        return `O efeito dele foi concluído`;
+      case "ru":
+        return `Её действие выполнено`;
+      case "vi":
+        return `Tác động của thẻ đã hoàn tất`;
+      case "zh-Hans":
+        return `其效果已完成`;
+      case "zh-Hant":
+        return `它的效果已完成`;
+      case "en-XA":
+        return `[Îţš éƒƒéçţ çöɱþļéţéð ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Its effect completed‬`;
+    }
+    return `Its effect completed`;
+  }
+  function timelineCardEffectFailed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فشل أثرها`;
+      case "de":
+        return `Ihre Wirkung ist fehlgeschlagen`;
+      case "es":
+        return `Su efecto falló`;
+      case "fr":
+        return `Son effet a échoué`;
+      case "ja":
+        return `効果が失敗しました`;
+      case "ko":
+        return `효과가 실패함`;
+      case "pl":
+        return `Jej efekt się nie powiódł`;
+      case "pt-BR":
+        return `O efeito dele falhou`;
+      case "ru":
+        return `Её действие не удалось`;
+      case "vi":
+        return `Tác động của thẻ đã thất bại`;
+      case "zh-Hans":
+        return `其效果失败`;
+      case "zh-Hant":
+        return `它的效果失敗了`;
+      case "en-XA":
+        return `[Îţš éƒƒéçţ ƒáîļéð ~~~~~~]`;
+      case "ar-XB":
+        return `‮Its effect failed‬`;
+    }
+    return `Its effect failed`;
+  }
+  function timelineCardEffectQueued() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أثرها في قائمة الانتظار`;
+      case "de":
+        return `Ihre Wirkung steht in der Warteschlange`;
+      case "es":
+        return `Su efecto está en cola`;
+      case "fr":
+        return `Son effet est en file d’attente`;
+      case "ja":
+        return `効果は順番待ちです`;
+      case "ko":
+        return `효과가 대기열에 있음`;
+      case "pl":
+        return `Jej efekt czeka w kolejce`;
+      case "pt-BR":
+        return `O efeito dele está na fila`;
+      case "ru":
+        return `Её действие в очереди`;
+      case "vi":
+        return `Tác động của thẻ đang xếp hàng`;
+      case "zh-Hans":
+        return `其效果正在排队`;
+      case "zh-Hant":
+        return `它的效果正在排隊`;
+      case "en-XA":
+        return `[Îţš éƒƒéçţ îš ǫûéûéð ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Its effect is queued‬`;
+    }
+    return `Its effect is queued`;
+  }
+  function timelineCardEffectRefused() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رُفض أثرها`;
+      case "de":
+        return `Ihre Wirkung wurde abgelehnt`;
+      case "es":
+        return `Su efecto fue rechazado`;
+      case "fr":
+        return `Son effet a été refusé`;
+      case "ja":
+        return `効果が拒否されました`;
+      case "ko":
+        return `효과가 거부됨`;
+      case "pl":
+        return `Jej efekt został odrzucony`;
+      case "pt-BR":
+        return `O efeito dele foi recusado`;
+      case "ru":
+        return `Её действие отклонено`;
+      case "vi":
+        return `Tác động của thẻ đã bị từ chối`;
+      case "zh-Hans":
+        return `其效果被拒绝`;
+      case "zh-Hant":
+        return `它的效果被拒絕`;
+      case "en-XA":
+        return `[Îţš éƒƒéçţ ŵáš ŕéƒûšéð ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Its effect was refused‬`;
+    }
+    return `Its effect was refused`;
+  }
+  function timelineCardLine(input2) {
+    const title = input2.title;
+    switch (currentLanguage()) {
+      case "ar":
+        return `سطر تحت «${title}»`;
+      case "de":
+        return `Eine Zeile unter „${title}“`;
+      case "es":
+        return `Una línea bajo «${title}»`;
+      case "fr":
+        return `Une ligne sous « ${title} »`;
+      case "ja":
+        return `「${title}」の下の行`;
+      case "ko":
+        return `"${title}" 아래의 줄`;
+      case "pl":
+        return `Wiersz pod „${title}”`;
+      case "pt-BR":
+        return `Uma linha sob “${title}”`;
+      case "ru":
+        return `Строка под «${title}»`;
+      case "vi":
+        return `Một dòng dưới “${title}”`;
+      case "zh-Hans":
+        return `“${title}”下的一行`;
+      case "zh-Hant":
+        return `「${title}」下的一行`;
+      case "en-XA":
+        return `[Å ļîñé ûñðéŕ "${title}" ~~~~~]`;
+      case "ar-XB":
+        return `‮A line under "‬${title}‮"‬`;
+    }
+    return `A line under "${title}"`;
+  }
+  function timelineCardLineUntitled() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `سطر تحت بطاقة`;
+      case "de":
+        return `Eine Zeile unter einer Karte`;
+      case "es":
+        return `Una línea bajo una tarjeta`;
+      case "fr":
+        return `Une ligne sous une carte`;
+      case "ja":
+        return `カードの下の行`;
+      case "ko":
+        return `카드 아래의 줄`;
+      case "pl":
+        return `Wiersz pod kartą`;
+      case "pt-BR":
+        return `Uma linha sob um cartão`;
+      case "ru":
+        return `Строка под карточкой`;
+      case "vi":
+        return `Một dòng dưới một thẻ`;
+      case "zh-Hans":
+        return `卡片下的一行`;
+      case "zh-Hant":
+        return `卡片下的一行`;
+      case "en-XA":
+        return `[Å ļîñé ûñðéŕ á çáŕð ~~~~~~~]`;
+      case "ar-XB":
+        return `‮A line under a card‬`;
+    }
+    return `A line under a card`;
+  }
+  function timelineCardOffer(input2) {
+    const title = input2.title;
+    switch (currentLanguage()) {
+      case "ar":
+        return `بطاقة «${title}»`;
+      case "de":
+        return `Karte „${title}“`;
+      case "es":
+        return `Tarjeta «${title}»`;
+      case "fr":
+        return `Carte « ${title} »`;
+      case "ja":
+        return `カード「${title}」`;
+      case "ko":
+        return `카드 "${title}"`;
+      case "pl":
+        return `Karta „${title}”`;
+      case "pt-BR":
+        return `Cartão “${title}”`;
+      case "ru":
+        return `Карточка «${title}»`;
+      case "vi":
+        return `Thẻ “${title}”`;
+      case "zh-Hans":
+        return `卡片“${title}”`;
+      case "zh-Hant":
+        return `卡片「${title}」`;
+      case "en-XA":
+        return `[Çáŕð "${title}" ~~~]`;
+      case "ar-XB":
+        return `‮Card "‬${title}‮"‬`;
+    }
+    return `Card "${title}"`;
+  }
+  function timelineCardOnStage(input2) {
+    const title = input2.title;
+    switch (currentLanguage()) {
+      case "ar":
+        return `«${title}» معروضة`;
+      case "de":
+        return `„${title}“ angezeigt`;
+      case "es":
+        return `«${title}» en pantalla`;
+      case "fr":
+        return `« ${title} » à l’écran`;
+      case "ja":
+        return `「${title}」を表示中`;
+      case "ko":
+        return `"${title}" 표시 중`;
+      case "pl":
+        return `„${title}” wyświetlana`;
+      case "pt-BR":
+        return `“${title}” em exibição`;
+      case "ru":
+        return `«${title}» показана`;
+      case "vi":
+        return `“${title}” đang hiển thị`;
+      case "zh-Hans":
+        return `“${title}”显示中`;
+      case "zh-Hant":
+        return `「${title}」顯示中`;
+      case "en-XA":
+        return `["${title}" öñ ţĥé šţáĝé ~~~~~]`;
+      case "ar-XB":
+        return `‮"‬${title}‮" on the stage‬`;
+    }
+    return `"${title}" on the stage`;
+  }
+  function timelineCardOnStageUntitled() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بطاقة معروضة`;
+      case "de":
+        return `Eine Karte angezeigt`;
+      case "es":
+        return `Una tarjeta en pantalla`;
+      case "fr":
+        return `Une carte à l’écran`;
+      case "ja":
+        return `カードを表示中`;
+      case "ko":
+        return `카드 표시 중`;
+      case "pl":
+        return `Karta wyświetlana`;
+      case "pt-BR":
+        return `Um cartão em exibição`;
+      case "ru":
+        return `Карточка показана`;
+      case "vi":
+        return `Một thẻ đang hiển thị`;
+      case "zh-Hans":
+        return `卡片显示中`;
+      case "zh-Hant":
+        return `卡片顯示中`;
+      case "en-XA":
+        return `[Å çáŕð öñ ţĥé šţáĝé ~~~~~~~]`;
+      case "ar-XB":
+        return `‮A card on the stage‬`;
+    }
+    return `A card on the stage`;
+  }
+  function timelineCardSaid(input2) {
+    const title = input2.title;
+    const what = input2.what;
+    switch (currentLanguage()) {
+      case "ar":
+        return `«${title}»: ${what}`;
+      case "de":
+        return `„${title}“: ${what}`;
+      case "es":
+        return `«${title}»: ${what}`;
+      case "fr":
+        return `« ${title} » : ${what}`;
+      case "ja":
+        return `「${title}」：${what}`;
+      case "ko":
+        return `"${title}": ${what}`;
+      case "pl":
+        return `„${title}”: ${what}`;
+      case "pt-BR":
+        return `“${title}”: ${what}`;
+      case "ru":
+        return `«${title}»: ${what}`;
+      case "vi":
+        return `“${title}”: ${what}`;
+      case "zh-Hans":
+        return `“${title}”：${what}`;
+      case "zh-Hant":
+        return `「${title}」：${what}`;
+      case "en-XA":
+        return `["${title}": ${what} ~~]`;
+      case "ar-XB":
+        return `‮"‬${title}‮": ‬${what}`;
+    }
+    return `"${title}": ${what}`;
+  }
+  function timelineCardSaidUntitled(input2) {
+    const what = input2.what;
+    switch (currentLanguage()) {
+      case "ar":
+        return `بطاقة: ${what}`;
+      case "de":
+        return `Eine Karte: ${what}`;
+      case "es":
+        return `Una tarjeta: ${what}`;
+      case "fr":
+        return `Une carte : ${what}`;
+      case "ja":
+        return `カード：${what}`;
+      case "ko":
+        return `카드: ${what}`;
+      case "pl":
+        return `Karta: ${what}`;
+      case "pt-BR":
+        return `Um cartão: ${what}`;
+      case "ru":
+        return `Карточка: ${what}`;
+      case "vi":
+        return `Một thẻ: ${what}`;
+      case "zh-Hans":
+        return `卡片：${what}`;
+      case "zh-Hant":
+        return `卡片：${what}`;
+      case "en-XA":
+        return `[Å çáŕð: ${what} ~~~]`;
+      case "ar-XB":
+        return `‮A card: ‬${what}`;
+    }
+    return `A card: ${what}`;
+  }
+  function timelineCardSeen(input2) {
+    const title = input2.title;
+    switch (currentLanguage()) {
+      case "ar":
+        return `«${title}» شوهدت`;
+      case "de":
+        return `„${title}“ gesehen`;
+      case "es":
+        return `«${title}» vista`;
+      case "fr":
+        return `« ${title} » vue`;
+      case "ja":
+        return `「${title}」を確認済み`;
+      case "ko":
+        return `"${title}" 확인함`;
+      case "pl":
+        return `„${title}” zobaczona`;
+      case "pt-BR":
+        return `“${title}” visto`;
+      case "ru":
+        return `«${title}» просмотрена`;
+      case "vi":
+        return `“${title}” đã được xem`;
+      case "zh-Hans":
+        return `“${title}”已查看`;
+      case "zh-Hant":
+        return `「${title}」已查看`;
+      case "en-XA":
+        return `["${title}" šééñ ~~~]`;
+      case "ar-XB":
+        return `‮"‬${title}‮" seen‬`;
+    }
+    return `"${title}" seen`;
+  }
+  function timelineCardSeenUntitled() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بطاقة شوهدت`;
+      case "de":
+        return `Eine Karte gesehen`;
+      case "es":
+        return `Una tarjeta vista`;
+      case "fr":
+        return `Une carte vue`;
+      case "ja":
+        return `カードを確認済み`;
+      case "ko":
+        return `카드 확인함`;
+      case "pl":
+        return `Karta zobaczona`;
+      case "pt-BR":
+        return `Um cartão visto`;
+      case "ru":
+        return `Карточка просмотрена`;
+      case "vi":
+        return `Một thẻ đã được xem`;
+      case "zh-Hans":
+        return `卡片已查看`;
+      case "zh-Hant":
+        return `卡片已查看`;
+      case "en-XA":
+        return `[Å çáŕð šééñ ~~~~]`;
+      case "ar-XB":
+        return `‮A card seen‬`;
+    }
+    return `A card seen`;
+  }
+  function timelineCardWaiting(input2) {
+    const title = input2.title;
+    switch (currentLanguage()) {
+      case "ar":
+        return `«${title}» في الانتظار`;
+      case "de":
+        return `„${title}“ wartet`;
+      case "es":
+        return `«${title}» en espera`;
+      case "fr":
+        return `« ${title} » en attente`;
+      case "ja":
+        return `「${title}」は待機中`;
+      case "ko":
+        return `"${title}" 대기 중`;
+      case "pl":
+        return `„${title}” czeka`;
+      case "pt-BR":
+        return `“${title}” aguardando`;
+      case "ru":
+        return `«${title}» ждёт`;
+      case "vi":
+        return `“${title}” đang chờ`;
+      case "zh-Hans":
+        return `“${title}”等待中`;
+      case "zh-Hant":
+        return `「${title}」等待中`;
+      case "en-XA":
+        return `["${title}" ŵáîţîñĝ ~~~~]`;
+      case "ar-XB":
+        return `‮"‬${title}‮" waiting‬`;
+    }
+    return `"${title}" waiting`;
+  }
+  function timelineCardWaitingUntitled() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بطاقة في الانتظار`;
+      case "de":
+        return `Eine Karte wartet`;
+      case "es":
+        return `Una tarjeta en espera`;
+      case "fr":
+        return `Une carte en attente`;
+      case "ja":
+        return `カードは待機中`;
+      case "ko":
+        return `카드 대기 중`;
+      case "pl":
+        return `Karta czeka`;
+      case "pt-BR":
+        return `Um cartão aguardando`;
+      case "ru":
+        return `Карточка ждёт`;
+      case "vi":
+        return `Một thẻ đang chờ`;
+      case "zh-Hans":
+        return `卡片等待中`;
+      case "zh-Hant":
+        return `卡片等待中`;
+      case "en-XA":
+        return `[Å çáŕð ŵáîţîñĝ ~~~~~]`;
+      case "ar-XB":
+        return `‮A card waiting‬`;
+    }
+    return `A card waiting`;
+  }
+  function timelineConversationDetails() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `سُجّلت تفاصيل المحادثة.`;
+      case "de":
+        return `Die Details der Unterhaltung wurden aufgezeichnet.`;
+      case "es":
+        return `Se registraron los detalles de la conversación.`;
+      case "fr":
+        return `Les détails de la conversation ont été enregistrés.`;
+      case "ja":
+        return `会話の詳細が記録されました。`;
+      case "ko":
+        return `대화 세부 정보가 기록됐어요.`;
+      case "pl":
+        return `Zapisano szczegóły rozmowy.`;
+      case "pt-BR":
+        return `Os detalhes da conversa foram registrados.`;
+      case "ru":
+        return `Подробности разговора записаны.`;
+      case "vi":
+        return `Chi tiết cuộc trò chuyện đã được ghi lại.`;
+      case "zh-Hans":
+        return `已记录对话详情。`;
+      case "zh-Hant":
+        return `已記錄對話詳細資料。`;
+      case "en-XA":
+        return `[Ţĥé çöñṽéŕšáţîöñ'š ðéţáîļš ŵéŕé ŕéçöŕðéð. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The conversation's details were recorded.‬`;
+    }
+    return `The conversation's details were recorded.`;
+  }
+  function timelineConversationMoved() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نُقلت المحادثة.`;
+      case "de":
+        return `Die Unterhaltung wurde verschoben.`;
+      case "es":
+        return `La conversación se trasladó.`;
+      case "fr":
+        return `La conversation a été déplacée.`;
+      case "ja":
+        return `会話が移動しました。`;
+      case "ko":
+        return `대화가 옮겨졌어요.`;
+      case "pl":
+        return `Rozmowa została przeniesiona.`;
+      case "pt-BR":
+        return `A conversa foi movida.`;
+      case "ru":
+        return `Разговор перенесён.`;
+      case "vi":
+        return `Cuộc trò chuyện đã được chuyển đi.`;
+      case "zh-Hans":
+        return `对话已移动。`;
+      case "zh-Hant":
+        return `對話已移動。`;
+      case "en-XA":
+        return `[Ţĥé çöñṽéŕšáţîöñ ɱöṽéð. ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The conversation moved.‬`;
+    }
+    return `The conversation moved.`;
+  }
+  function timelineConversationRecorded() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `سُجّلت المحادثة.`;
+      case "de":
+        return `Die Unterhaltung wurde aufgezeichnet.`;
+      case "es":
+        return `La conversación se registró.`;
+      case "fr":
+        return `La conversation a été enregistrée.`;
+      case "ja":
+        return `会話が記録されました。`;
+      case "ko":
+        return `대화가 기록됐어요.`;
+      case "pl":
+        return `Rozmowa została zapisana.`;
+      case "pt-BR":
+        return `A conversa foi registrada.`;
+      case "ru":
+        return `Разговор записан.`;
+      case "vi":
+        return `Cuộc trò chuyện đã được ghi lại.`;
+      case "zh-Hans":
+        return `对话已记录。`;
+      case "zh-Hant":
+        return `對話已記錄。`;
+      case "en-XA":
+        return `[Ţĥé çöñṽéŕšáţîöñ ŵáš ŕéçöŕðéð. ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The conversation was recorded.‬`;
+    }
+    return `The conversation was recorded.`;
+  }
+  function timelineConversationResumed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `استُؤنفت المحادثة.`;
+      case "de":
+        return `Die Unterhaltung wurde fortgesetzt.`;
+      case "es":
+        return `La conversación se reanudó.`;
+      case "fr":
+        return `La conversation a repris.`;
+      case "ja":
+        return `会話が再開しました。`;
+      case "ko":
+        return `대화가 다시 시작됐어요.`;
+      case "pl":
+        return `Rozmowa została wznowiona.`;
+      case "pt-BR":
+        return `A conversa foi retomada.`;
+      case "ru":
+        return `Разговор возобновлён.`;
+      case "vi":
+        return `Cuộc trò chuyện đã tiếp tục.`;
+      case "zh-Hans":
+        return `对话已恢复。`;
+      case "zh-Hant":
+        return `對話已恢復。`;
+      case "en-XA":
+        return `[Ţĥé çöñṽéŕšáţîöñ ŕéšûɱéð. ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The conversation resumed.‬`;
+    }
+    return `The conversation resumed.`;
+  }
+  function timelineConversationStarted() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بدأت المحادثة.`;
+      case "de":
+        return `Die Unterhaltung hat begonnen.`;
+      case "es":
+        return `La conversación empezó.`;
+      case "fr":
+        return `La conversation a commencé.`;
+      case "ja":
+        return `会話が始まりました。`;
+      case "ko":
+        return `대화가 시작됐어요.`;
+      case "pl":
+        return `Rozmowa się rozpoczęła.`;
+      case "pt-BR":
+        return `A conversa começou.`;
+      case "ru":
+        return `Разговор начался.`;
+      case "vi":
+        return `Cuộc trò chuyện đã bắt đầu.`;
+      case "zh-Hans":
+        return `对话已开始。`;
+      case "zh-Hant":
+        return `對話已開始。`;
+      case "en-XA":
+        return `[Ţĥé çöñṽéŕšáţîöñ šţáŕţéð. ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The conversation started.‬`;
+    }
+    return `The conversation started.`;
+  }
   function trayOpen() {
     switch (currentLanguage()) {
       case "ar":
@@ -266120,6 +267019,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     terminalStepNotRun,
     terminalStepPress,
     terminalStepVersion,
+    timelineActorApp,
+    timelineActorCaptain,
+    timelineActorCardScript,
+    timelineActorCrewmate,
+    timelineActorFirstmate,
+    timelineActorUnknown,
+    timelineBriefRevised,
+    timelineCardEffectCompleted,
+    timelineCardEffectFailed,
+    timelineCardEffectQueued,
+    timelineCardEffectRefused,
+    timelineCardLine,
+    timelineCardLineUntitled,
+    timelineCardOffer,
+    timelineCardOnStage,
+    timelineCardOnStageUntitled,
+    timelineCardSaid,
+    timelineCardSaidUntitled,
+    timelineCardSeen,
+    timelineCardSeenUntitled,
+    timelineCardWaiting,
+    timelineCardWaitingUntitled,
+    timelineConversationDetails,
+    timelineConversationMoved,
+    timelineConversationRecorded,
+    timelineConversationResumed,
+    timelineConversationStarted,
     trayOpen,
     trayQuit,
     uiButtonPending,
@@ -273128,6 +274054,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "terminalStepNotRun": [],
     "terminalStepPress": [],
     "terminalStepVersion": ["version"],
+    "timelineActorApp": [],
+    "timelineActorCaptain": [],
+    "timelineActorCardScript": [],
+    "timelineActorCrewmate": [],
+    "timelineActorFirstmate": [],
+    "timelineActorUnknown": [],
+    "timelineBriefRevised": [],
+    "timelineCardEffectCompleted": [],
+    "timelineCardEffectFailed": [],
+    "timelineCardEffectQueued": [],
+    "timelineCardEffectRefused": [],
+    "timelineCardLine": ["title"],
+    "timelineCardLineUntitled": [],
+    "timelineCardOffer": ["title"],
+    "timelineCardOnStage": ["title"],
+    "timelineCardOnStageUntitled": [],
+    "timelineCardSaid": ["title", "what"],
+    "timelineCardSaidUntitled": ["what"],
+    "timelineCardSeen": ["title"],
+    "timelineCardSeenUntitled": [],
+    "timelineCardWaiting": ["title"],
+    "timelineCardWaitingUntitled": [],
+    "timelineConversationDetails": [],
+    "timelineConversationMoved": [],
+    "timelineConversationRecorded": [],
+    "timelineConversationResumed": [],
+    "timelineConversationStarted": [],
     "trayOpen": [],
     "trayQuit": [],
     "uiButtonPending": [],
@@ -291958,6 +292911,17 @@ ${FRAME_KEYBOARD_SCRIPT}
   });
   const timelineReadingSchema = object({
     entry: timelineEntrySchema,
+    /**
+     * The fact the entry's summary was worded from (docs/i18n.md, "Saved
+     * facts"), such as a card's offer or how it ended, which a window words in
+     * its own language and cuts to one line as the summary is. Its English
+     * fills a card's title or label with the fact its body saved those words
+     * from, where it saved one. The entry, as agents read it, keeps the
+     * English. Absent where the summary is a record's own words, and from an
+     * older home.
+     */
+    summarySaid: saidSchema.optional(),
+    /** Who recorded it, in English; a window words it again from `entry.actor`. */
     actorLabel: string(),
     /** A folded Activity parent, for presentation only, never a claimed cause. */
     activityRowId: number().int().optional(),
