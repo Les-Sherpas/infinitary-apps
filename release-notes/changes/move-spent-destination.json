@@ -1,0 +1,20 @@
+{
+  "entries": [
+    {
+      "id": "move-spent-destination",
+      "kind": "fix",
+      "area": "devices",
+      "title": "Moving a task no longer offers a computer whose allowance for its model is used up",
+      "body": "When every account on another computer that serves a task's model has used up its allowance, that computer can no longer take the task: your first mate no longer suggests moving waiting work there, and Move to a computer says the allowance is used up and when it resets. Before, a task could move there and stop at once, or the picker said the computer had no account for the model. An account set to keep going on credits still counts as having room.",
+      "picture": {
+        "dark": "move-spent-destination-dark.webp",
+        "light": "move-spent-destination-light.webp",
+        "alt": "A task's record with Move to open: Mac mini is unavailable, and its note says the allowance for Mock Grok on Mac mini is used up."
+      },
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

@@ -53,6 +53,8 @@
   "crewmateMoveReviewReadsValidation": "a revisão independente ler a validação ao vivo",
   "crewmateMoveSourceConfirms": "{computer} confirmar a mudança",
   "crewmateMoveSourceSilent": "{computer} está conectado, mas não responde, então a mudança não pode continuar lá",
+  "crewmateMoveSpentThere": "A franquia de {model} em {computer} acabou; ela renova às {time}.",
+  "crewmateMoveSpentThereUnread": "A franquia de {model} em {computer} acabou, e nenhuma leitura diz quando ela renova.",
   "crewmateNoOutput": "sem saída",
   "crewmateNoResult": "sem resultado",
   "crewmateOpen": "abrir",

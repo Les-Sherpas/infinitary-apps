@@ -50,6 +50,8 @@
   "crewmateMoveReviewReadsValidation": "sein unabhängiges Review die Live-Prüfung gelesen hat",
   "crewmateMoveSourceConfirms": "{computer} den Umzug bestätigt",
   "crewmateMoveSourceSilent": "{computer} ist verbunden, antwortet aber nicht, deshalb kann der Umzug dort nicht weitergehen",
+  "crewmateMoveSpentThere": "Das Kontingent für {model} auf {computer} ist aufgebraucht; es wird um {time} zurückgesetzt.",
+  "crewmateMoveSpentThereUnread": "Das Kontingent für {model} auf {computer} ist aufgebraucht, und keine Messung sagt, wann es zurückgesetzt wird.",
   "crewmateNoOutput": "keine Ausgabe",
   "crewmateNoResult": "kein Ergebnis",
   "crewmateOpen": "öffnen",

@@ -56,6 +56,8 @@
   "crewmateMoveReviewReadsValidation": "независимое ревью прочтёт проверку вживую",
   "crewmateMoveSourceConfirms": "компьютер {computer} подтвердит перенос",
   "crewmateMoveSourceSilent": "Компьютер {computer} подключён, но не отвечает, поэтому перенос там не может продолжиться",
+  "crewmateMoveSpentThere": "Лимит для {model} на компьютере {computer} исчерпан; он сбросится в {time}.",
+  "crewmateMoveSpentThereUnread": "Лимит для {model} на компьютере {computer} исчерпан, и нет данных о том, когда он сбросится.",
   "crewmateNoOutput": "нет вывода",
   "crewmateNoResult": "нет результата",
   "crewmateOpen": "развернуть",

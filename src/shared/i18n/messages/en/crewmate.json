@@ -50,6 +50,8 @@
   "crewmateMoveReviewReadsValidation": "its independent review reads its live validation",
   "crewmateMoveSourceConfirms": "{computer} confirms the move",
   "crewmateMoveSourceSilent": "{computer} is connected but does not answer, so the move cannot go on there",
+  "crewmateMoveSpentThere": "The allowance for {model} on {computer} is used up; it resets at {time}.",
+  "crewmateMoveSpentThereUnread": "The allowance for {model} on {computer} is used up, and no reading says when it resets.",
   "crewmateNoOutput": "no output",
   "crewmateNoResult": "no result",
   "crewmateOpen": "open",
