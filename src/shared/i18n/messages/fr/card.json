@@ -347,6 +347,9 @@
   "cardFirstmateCrewOnlyTitle": "Votre second est passé à {model}",
   "cardGateStripHeading": "{label} laisse cet appel arrêté s’exécuter une fois",
   "cardGateStripNote": "Rien ne s’exécute avant votre clic. Le même appel une autre fois demande un autre oui.",
+  "cardGotIt": "Compris",
+  "cardGotItRest": "Compris · la note reste enregistrée",
+  "cardGotItRestRecord": "Compris · la note reste dans la fiche de {key}",
   "cardHeadMoreProjects": "+{count}",
   "cardHeadMoreProjectsLabel": {
     "plural": "count",

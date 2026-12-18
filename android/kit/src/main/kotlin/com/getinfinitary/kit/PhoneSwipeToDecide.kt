@@ -243,7 +243,7 @@ object PhoneSwipeDecision {
         if (card.actions.isEmpty()) {
             return when (side) {
                 PhoneSwipeSide.TowardMain -> {
-                    val label = card.value["noteDone"]["label"].text ?: return PhoneSwipeOutcome.Resist(PhoneSwipeBlockReason.TakesATap)
+                    val label = card.noteDoneLabel ?: return PhoneSwipeOutcome.Resist(PhoneSwipeBlockReason.TakesATap)
                     // The note's button takes no tap until the body draws (docs/android.md, "Home"), so neither does a throw.
                     if (!state.revealed || state.carryHolds) PhoneSwipeOutcome.Resist(PhoneSwipeBlockReason.Unavailable) else PhoneSwipeOutcome.PressNote(label)
                 }

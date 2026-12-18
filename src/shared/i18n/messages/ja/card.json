@@ -309,6 +309,9 @@
   "cardFirstmateCrewOnlyTitle": "一等航海士が {model} に移りました",
   "cardGateStripHeading": "{label} で、止められたこの呼び出しを一度だけ実行します",
   "cardGateStripNote": "クリックするまで何も実行されません。同じ呼び出しをもう一度行うには、改めて許可が必要です。",
+  "cardGotIt": "了解",
+  "cardGotItRest": "了解 · お知らせは保存されたままです",
+  "cardGotItRestRecord": "了解 · お知らせは {key} の記録に残ります",
   "cardHeadMoreProjects": "+{count}",
   "cardHeadMoreProjectsLabel": {
     "plural": "count",

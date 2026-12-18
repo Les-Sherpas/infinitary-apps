@@ -366,6 +366,9 @@
   "cardFirstmateCrewOnlyTitle": "Twój pierwszy oficer przeszedł na model {model}",
   "cardGateStripHeading": "„{label}” pozwala raz uruchomić to zatrzymane wywołanie",
   "cardGateStripNote": "Nic nie zostanie uruchomione przed twoim kliknięciem. Ponowne takie samo wywołanie wymaga kolejnej zgody.",
+  "cardGotIt": "Rozumiem",
+  "cardGotItRest": "Rozumiem · notatka zostaje zapisana",
+  "cardGotItRestRecord": "Rozumiem · notatka zostaje w dzienniku zadania {key}",
   "cardHeadMoreProjects": "+{count}",
   "cardHeadMoreProjectsLabel": {
     "plural": "count",
