@@ -1451,7 +1451,10 @@ export class TaskDeliveries {
       if (!completionAllowed(action, generation, mode, ran)) return false;
       const kept = mode === "ran" && ran ? { ran } : {};
       const state = mode === "checked" ? "checked" : "confirmed";
-      const next: CaptainAction = { ...action, state, completedAt: this.writer.now(), ...kept };
+      // A run still out when the captain's word finishes the step is awaited no
+      // more: its end only adds its line to the thread (`TerminalSteps.heard`).
+      const { opened: _outstanding, ...finished } = action;
+      const next: CaptainAction = { ...finished, state, completedAt: this.writer.now(), ...kept };
       this.writer.writeDeliveryRecords(id, { captainAction: next });
       this.tasks.close(id, {
         status: "done",

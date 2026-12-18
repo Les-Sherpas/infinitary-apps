@@ -1429,13 +1429,13 @@
     <string name="cardRequiredActionNothingMerged">أُغلقت %1$s دون دمج، لذا لن يتضمن أي وسم عملها.</string>
     <string name="cardRequiredActionTagFound">يتضمن الوسم %1$s العمل الذي انتظرته هذه الخطوة.</string>
     <string name="cardRequiredActionTerminalClosed">لم يعمل شيء: أُغلقت الطرفية قبل أن تضغط Return.</string>
-    <string name="cardRequiredActionTerminalCompletes">تكتمل الخطوة عندما ينتهي الأمر بالحالة 0.</string>
+    <string name="cardRequiredActionTerminalCompletes">تكتمل الخطوة عندما ينتهي الأمر بالحالة 0، أو عندما تختار ‏«شغّلته بنفسي».</string>
     <string name="cardRequiredActionTerminalDeclined">لم يعمل شيء: كُتب شيء آخر غير Return أولًا.</string>
     <string name="cardRequiredActionTerminalFolder">في المجلد %1$s</string>
     <string name="cardRequiredActionTerminalFolderEdits">لم يعمل شيء: في مجلد الخطوة تعديلات غير محفوظة.</string>
     <string name="cardRequiredActionTerminalFolderMissing">لم يعمل شيء: مجلد الخطوة غير موجود على %1$s.</string>
     <string name="cardRequiredActionTerminalFolderVersion">لم يعمل شيء: مجلد الخطوة على إصدار غير الذي تذكره الخطوة.</string>
-    <string name="cardRequiredActionTerminalIRanIt">شغّلته</string>
+    <string name="cardRequiredActionTerminalIRanIt">شغّلته بنفسي</string>
     <string name="cardRequiredActionTerminalNoTerminal">لم تُفتح طرفية على %1$s. انسخ الأمر وشغّله هناك بنفسك.</string>
     <string name="cardRequiredActionTerminalOlder">يعمل على %1$s إصدار أقدم من Infinitary لا يستطيع فتح هذه الخطوة. حدّثه، أو انسخ الأمر وشغّله هناك.</string>
     <string name="cardRequiredActionTerminalOpen">هذه الخطوة مفتوحة بالفعل في الطرفية على %1$s.</string>

@@ -978,13 +978,13 @@
 "cardRequiredActionNothingMerged" = "Задача «%1$@» закрыта без слияния, поэтому её работа не войдёт ни в один тег.";
 "cardRequiredActionTagFound" = "Тег %1$@ содержит работу, которой ждал этот шаг.";
 "cardRequiredActionTerminalClosed" = "Ничего не выполнено: терминал закрылся до того, как вы нажали Return.";
-"cardRequiredActionTerminalCompletes" = "Шаг выполнен, когда команда завершится с кодом 0.";
+"cardRequiredActionTerminalCompletes" = "Шаг выполнен, когда команда завершится с кодом 0 или когда вы выберете «Команда выполнена вручную».";
 "cardRequiredActionTerminalDeclined" = "Ничего не выполнено: сначала было введено что-то кроме Return.";
 "cardRequiredActionTerminalFolder" = "В папке %1$@";
 "cardRequiredActionTerminalFolderEdits" = "Ничего не выполнено: в папке шага есть незафиксированные правки.";
 "cardRequiredActionTerminalFolderMissing" = "Ничего не выполнено: папки шага нет на компьютере %1$@.";
 "cardRequiredActionTerminalFolderVersion" = "Ничего не выполнено: папка шага на другой версии, чем указана в шаге.";
-"cardRequiredActionTerminalIRanIt" = "Команда выполнена";
+"cardRequiredActionTerminalIRanIt" = "Команда выполнена вручную";
 "cardRequiredActionTerminalNoTerminal" = "На компьютере %1$@ не открылся терминал. Скопируйте команду и выполните её там сами.";
 "cardRequiredActionTerminalOlder" = "На компьютере %1$@ стоит старая версия Infinitary, которая не может открыть этот шаг. Обновите её или скопируйте команду и выполните её там.";
 "cardRequiredActionTerminalOpen" = "Этот шаг уже открыт в вашем терминале на компьютере %1$@.";

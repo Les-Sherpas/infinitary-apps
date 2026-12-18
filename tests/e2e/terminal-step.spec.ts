@@ -21,7 +21,8 @@ import { clickInBody, shownCard } from "./stack";
  * running the shipped wrapper under /bin/sh and pressing Return - and how it
  * ended comes back to the step's thread. Exit 0 completes the step; exit 3
  * offers it again. A window in front of none of its computers gets no button,
- * and the card names where to press it.
+ * and the card names where to press it. Every window offers I ran it myself,
+ * which finishes the step on the captain's word (INF-14990).
  */
 
 const TITLE = "Rebuild this Mac's system";
@@ -193,6 +194,32 @@ test("a window in front of none of the step's computers names where to press Run
     }, stepCard(row.id));
     expect(refused).toContain("Press Run in Terminal in Infinitary's window on build-box.");
     await expect(shownCard(page, "Rebuild this Mac's system")).toBeVisible();
+  } finally {
+    await launched.close();
+  }
+});
+
+test("I ran it myself finishes the step from a window in front of none of its computers", async () => {
+  const { launched, page, card, row } = await open("printf 'switched\\n'", ["build-box"]);
+  try {
+    await expect(card.getByRole("button", { name: /^Run in Terminal/ })).toHaveCount(0);
+    await card.getByRole("button", { name: /^I ran it myself/ }).click();
+    // Finished on the captain's word, which the step's record says, not on a run.
+    await expect
+      .poll(async () => {
+        const task = (await page.evaluate(() => window.infinitary.tasks.board())).tasks.find(
+          (entry) => entry.key === row.key,
+        );
+        return [task?.status, task?.requiredAction?.result];
+      })
+      .toEqual(["done", "Confirmed by you"]);
+    await expect
+      .poll(async () =>
+        (await page.evaluate(() => window.infinitary.cards.list())).some(
+          (open) => open.id === stepCard(row.id),
+        ),
+      )
+      .toBe(false);
   } finally {
     await launched.close();
   }
