@@ -82,4 +82,25 @@ describe("a moved task's crewmate goes on at once (INF-14952, real git)", {
     expect(h.boot.promptCalls).toEqual([]);
     await h.supervisor.disposeAll();
   });
+
+  it("starts no turn on a lane held after the app stopped under its turn", async () => {
+    // Review of part A at 9e1ec2b84c: a computer move does not answer that
+    // hold (docs/inbox.md, "A turn the app stops under twice").
+    const installed = deferred<DependencyInstall>();
+    const h = await startedHere({ install: () => installed.promise });
+    expect((await h.supervisor.moves.requestComputerMove(h.taskId, MINI, "captain")).ok).toBe(true);
+    h.crewmate.finishPrompt();
+    await vi.waitFor(() => expect(h.install).toHaveBeenCalled(), REAL_GIT_WAIT);
+    h.inbox.holdStuck(h.taskId, 2);
+    expect(h.inbox.stuck(h.taskId)?.crashes).toBe(2);
+    installed.resolve({ outcome: "offline", ms: 1200 });
+    await vi.waitFor(
+      () => expect(h.tasks.get(h.taskId)?.shape?.computer_move).toBeUndefined(),
+      REAL_GIT_WAIT,
+    );
+    await h.supervisor.watch.sweepGates(Date.now());
+    expect(h.boot.promptCalls).toEqual([]);
+    expect(h.inbox.stuck(h.taskId)?.crashes).toBe(2);
+    await h.supervisor.disposeAll();
+  });
 });

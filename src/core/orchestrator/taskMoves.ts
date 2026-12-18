@@ -1519,7 +1519,10 @@ export class TaskMoves {
    * words ride the next full turn and never start one of their own
    * (`CrewFacts.served`), so with nothing else on its lane it would sit
    * idle until something woke it. A task in the backlog or stopped takes
-   * only the words sent to it, and a held lane nothing.
+   * only the words sent to it, and a held lane nothing, a lane stuck at its
+   * provider or held after the app stopped under its turn included: a
+   * computer move answers neither (docs/inbox.md), and `laneHeld` leaves
+   * both out.
    */
   private goOnAfterMove(taskId: string): void {
     const runtime = this.host.runtime(taskId);
@@ -1528,7 +1531,8 @@ export class TaskMoves {
       !runtime ||
       record?.backlogSince != null ||
       runtime.turn.stage === "stopped" ||
-      this.host.laneHeld(taskId)
+      this.host.laneHeld(taskId) ||
+      this.options.inbox.stuck(taskId) !== undefined
     ) {
       this.host.deliverLane(taskId);
       return;
