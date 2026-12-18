@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "short-title-in-task-read",
+      "reason": "A by-key task read now names the task's short title, or null when it has none, for the first mate and crew; no screen or label changes until the first mate writes a short title for such a task."
+    }
+  ]
+}
