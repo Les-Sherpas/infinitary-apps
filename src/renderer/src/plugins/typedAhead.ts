@@ -87,7 +87,7 @@ export function takeTypedAhead(panel: string): string {
  * Hands `panel`'s page the letters held for it once no more reach the
  * window. Keys already on their way to the window's own page when its frame
  * takes focus still arrive here a moment later; taken at once, the hold
- * would end before them and they would reach nothing (a live run's "prbe 4").
+ * would end before them and they would reach nothing.
  * Letters that reach the page itself meanwhile, the page notes as typed
  * before its field took focus, after these. Returns the way to call it off.
  */

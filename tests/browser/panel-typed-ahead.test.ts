@@ -11,9 +11,8 @@ import {
 
 /**
  * Find a task pressed as the first key after the Tasks panel's page was let
- * go, with its words typed at once (this change's live proof: only the
- * last letter reached the search, and once the window held them, one letter
- * typed as the frame took focus still went astray: "proe 4"). The window holds the letters typed
+ * go, with its words typed at once: every letter reaches the search, including
+ * one typed as the frame takes focus. The window holds the letters typed
  * while the page is born and the page types them into the field its ask
  * focuses (docs/ui-plugins.md, "A panel let go").
  */
@@ -43,8 +42,8 @@ test("another key ends the hold and goes where it would have gone", async () => 
 });
 
 test("letters held before another key ended the hold still go once the page is late", async () => {
-  // The review of this change: a hold ended by another key kept its letters
-  // past TYPED_AHEAD_MS, for a later press of the panel to type minutes on.
+  // A page not born within TYPED_AHEAD_MS gets none of the letters, so a
+  // later press of the panel cannot type them minutes on.
   vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
   try {
     holdTypedAhead("now");
@@ -57,8 +56,8 @@ test("letters held before another key ended the hold still go once the page is l
 });
 
 test("a letter still reaching the window as the frame takes focus is handed over with the rest", async () => {
-  // This change's live proof: Find a task with "probe 4" typed at once gave
-  // "prbe 4", the "o" reaching the window just after the hold was handed over.
+  // A letter reaching the window just after the frame takes focus still
+  // reaches the search, in its place among the rest.
   vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
   try {
     holdTypedAhead("now");

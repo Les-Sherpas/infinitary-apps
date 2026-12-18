@@ -147,7 +147,7 @@ describe("a panel out of sight in a window at rest", () => {
 });
 
 /**
- * The review's rule for the let-go timer (formal verification, bounded): a
+ * The let-go timer's rule (formal verification, bounded): a
  * panel that shows, or any panel while the window is in use, is never let
  * go, whatever order its sight, the window's rest, a read's wake, the
  * timer's stop and resume and the clock's steps come in. Every sequence of
