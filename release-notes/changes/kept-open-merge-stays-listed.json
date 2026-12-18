@@ -1,0 +1,18 @@
+{
+  "entries": [
+    {
+      "id": "kept-open-merge-stays-listed",
+      "kind": "fix",
+      "title": "A task kept open after a merge keeps that merge when it opens its next pull request",
+      "body": "When you merge a task's pull request and the task stays open for more work, its next pull request on the same branch no longer takes that merge's place. The task's Info tab lists both, the new one open with its own checks, and closing the task before the new one merges no longer records it as merged. A project file change the first merge brought in keeps counting as one you merged, so it does not wait for Apply.",
+      "area": "tasks",
+      "picture": {
+        "dark": "kept-open-merge-stays-listed-dark.webp",
+        "light": "kept-open-merge-stays-listed-light.webp",
+        "alt": "A task's Info tab listing pull request #71 as merged and #72 with its checks running"
+      },
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
