@@ -363,12 +363,13 @@ extension EnvironmentValues {
 }
 
 /// INF-1208's direction C: the way back from a record shown in the panel's place, named for the list it returns to, with
-/// the sheet's name for leaving a record and Command-[ for its key.
+/// the sheet's name for leaving a record and Command-[ for its key. Its arrow means back, so it turns over right to left
+/// (docs/i18n.md, "On the phone").
 struct PhoneRecordBackButton: View {
     let back: () -> Void
     var body: some View {
         Button(action: back) {
-            Label(PhoneMessages.phoneTabTasks(), systemImage: "chevron.left").font(PhoneFont.callout)
+            Label(PhoneMessages.phoneTabTasks(), systemImage: "chevron.backward").font(PhoneFont.callout)
                 .frame(minHeight: 44).contentShape(Rectangle())
         }.buttonStyle(.plain).foregroundStyle(PhoneTheme.accent)
             // The card beside it keeps Shift-Command-M for its minus, so the way back takes Settings' own Back key.
