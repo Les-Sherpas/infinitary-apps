@@ -275,7 +275,12 @@ describe("a rebase merge on GitHub", () => {
   const ACTIVITY = "/repos/octo/meter/activity";
   const BEFORE = "08be4faf03b8bf7de1543040cedd54c835ba8981";
   const AFTER = "61b9dfb6a0cc74f95f8703aeedd3c13c703bf676";
-  const entry = (activity_type: string, before: string, after: string, ref = "refs/heads/main") => ({
+  const entry = (
+    activity_type: string,
+    before: string,
+    after: string,
+    ref = "refs/heads/main",
+  ) => ({
     id: 4_102_000_000,
     node_id: "RA_kwDOVtqkBc8AAAAA9IeY0A",
     before,
@@ -306,32 +311,37 @@ describe("a rebase merge on GitHub", () => {
   it.each([
     { how: "GitHub's background merge", direct: false },
     { how: "the direct merge of a GitHub without it", direct: true },
-  ])("names where main stood before it, from the merge's own activity entry, after $how", async ({
-    direct,
-  }) => {
-    const sleeps: number[] = [];
-    const { forge, seen } = await stub(
-      {
-        ...(direct
-          ? { "PUT /repos/octo/meter/pulls/23/merge": () => ({ json: { merged: true, sha: AFTER } }) }
-          : merged()),
-        [`GET ${ACTIVITY}`]: () => ({ json: [ENTRIES.next, ENTRIES.own] }),
-      },
-      sleeps,
-    );
+  ])(
+    "names where main stood before it, from the merge's own activity entry, after $how",
+    async ({ direct }) => {
+      const sleeps: number[] = [];
+      const { forge, seen } = await stub(
+        {
+          ...(direct
+            ? {
+                "PUT /repos/octo/meter/pulls/23/merge": () => ({
+                  json: { merged: true, sha: AFTER },
+                }),
+              }
+            : merged()),
+          [`GET ${ACTIVITY}`]: () => ({ json: [ENTRIES.next, ENTRIES.own] }),
+        },
+        sleeps,
+      );
 
-    await expect(forge.putIn(merging, "feedbeef", "rebase")).resolves.toEqual({
-      sha: AFTER,
-      from: BEFORE,
-    });
-    expect(seen.map((request) => `${request.method} ${request.url}`)).toEqual([
-      `PUT ${MERGE_ASYNC}`,
-      ...(direct ? ["PUT /repos/octo/meter/pulls/23/merge"] : []),
-      `GET ${ACTIVITY}?activity_type=pr_merge`,
-    ]);
-    expect(seen[0]?.body).toEqual({ sha: "feedbeef", merge_method: "rebase" });
-    expect(sleeps).toEqual([]);
-  });
+      await expect(forge.putIn(merging, "feedbeef", "rebase")).resolves.toEqual({
+        sha: AFTER,
+        from: BEFORE,
+      });
+      expect(seen.map((request) => `${request.method} ${request.url}`)).toEqual([
+        `PUT ${MERGE_ASYNC}`,
+        ...(direct ? ["PUT /repos/octo/meter/pulls/23/merge"] : []),
+        `GET ${ACTIVITY}?activity_type=pr_merge`,
+      ]);
+      expect(seen[0]?.body).toEqual({ sha: "feedbeef", merge_method: "rebase" });
+      expect(sleeps).toEqual([]);
+    },
+  );
 
   // Bounded check: every listing of up to three entries drawn from ENTRIES,
   // in every order, and every way the read can fail.
@@ -405,9 +415,12 @@ describe("a rebase merge on GitHub", () => {
     expect(seen.filter((request) => request.method === "GET")).toHaveLength(1);
   });
 
-  it.each(["squash", "merge"] as const)("reads no activity after a %s, which lands its commits under the one GitHub names", async (way) => {
-    const { forge, seen } = await stub(merged(), []);
-    await expect(forge.putIn(merging, "feedbeef", way)).resolves.toEqual({ sha: AFTER });
-    expect(seen.map((request) => request.method)).toEqual(["PUT"]);
-  });
+  it.each(["squash", "merge"] as const)(
+    "reads no activity after a %s, which lands its commits under the one GitHub names",
+    async (way) => {
+      const { forge, seen } = await stub(merged(), []);
+      await expect(forge.putIn(merging, "feedbeef", way)).resolves.toEqual({ sha: AFTER });
+      expect(seen.map((request) => request.method)).toEqual(["PUT"]);
+    },
+  );
 });

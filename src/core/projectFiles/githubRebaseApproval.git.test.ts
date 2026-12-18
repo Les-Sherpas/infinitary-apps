@@ -293,7 +293,8 @@ describe("a GitHub rebase merge's project file changes", () => {
           const touched = shape.flatMap((kind, i) => (kind === "settings" ? [rewritten[i]] : []));
           const counted = activity === "listed" ? written() : written().slice(-1);
           const applies =
-            main !== "moved-settings" && touched.every((commit) => counted.includes(commit as string));
+            main !== "moved-settings" &&
+            touched.every((commit) => counted.includes(commit as string));
           const expected = `${applies ? scope : BASE_SCOPE} / ${applies ? "nothing waits" : `waits at ${git(dir, "rev-parse", "main")}`}`;
           const pending = view().fileSettings?.pending?.commit;
           const seen = `${view().scope} / ${pending ? `waits at ${pending}` : "nothing waits"}`;
