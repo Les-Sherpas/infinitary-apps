@@ -237,7 +237,9 @@ extension PhoneJourney {
         tapOnPhone(secondOut, repeatDiscarded: false)
         let secondConfirm = app.buttons["google-sign-out-confirm"].firstMatch
         XCTAssertTrue(secondConfirm.waitForPresence(timeout: 10), app.debugDescription)
-        XCTAssertTrue(app.staticTexts["Removing \(secondWho) also deletes the Google content your first mate and crew read through your other Google accounts."].exists,
+        // XCTest refuses an identifier this long, so the line is matched by its label.
+        let othersLine = "Removing \(secondWho) also deletes the Google content your first mate and crew read through your other Google accounts."
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label == %@", othersLine)).firstMatch.exists,
                       app.debugDescription)
         picture("google-remove-others")
         tapOnPhone(secondConfirm, repeatDiscarded: false)
