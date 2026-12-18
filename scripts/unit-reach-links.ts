@@ -1313,6 +1313,7 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<{
       "src/main/homeConnection.remoteAccess.test.ts",
       "tests/e2e-provider-addresses.bounded.test.ts",
       "tests/main-thread-waits.test.ts",
+      "tests/window-loads-no-core.test.ts",
     ],
   },
   // The work-mode self-update owner split out of src/core/helper/run.ts is

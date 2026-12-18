@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "window-loads-no-core-reach-row",
+      "reason": "Test tooling only: the unit test chooser's row for the owners split out of services.ts now lists the window-loading test, which names services.ts, so the chooser's own test passes again."
+    }
+  ]
+}
