@@ -1534,6 +1534,8 @@
 "crewmateMoveReviewReadsValidation" = "sa revue indépendante a lu la validation en direct";
 "crewmateMoveSourceConfirms" = "%1$@ confirme le déplacement";
 "crewmateMoveSourceSilent" = "%1$@ est connecté mais ne répond pas, donc le déplacement ne peut pas continuer là-bas";
+"crewmateMoveSpentThere" = "L’allocation pour %2$@ sur %1$@ est épuisée ; elle se réinitialise à %3$@.";
+"crewmateMoveSpentThereUnread" = "L’allocation pour %2$@ sur %1$@ est épuisée, et aucune mesure n’indique quand elle se réinitialise.";
 "crewmateNoOutput" = "aucune sortie";
 "crewmateNoResult" = "aucun résultat";
 "crewmateOpen" = "ouvrir";

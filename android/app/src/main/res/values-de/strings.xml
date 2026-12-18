@@ -1829,6 +1829,8 @@
     <string name="crewmateMoveReviewReadsValidation">sein unabhängiges Review die Live-Prüfung gelesen hat</string>
     <string name="crewmateMoveSourceConfirms">%1$s den Umzug bestätigt</string>
     <string name="crewmateMoveSourceSilent">%1$s ist verbunden, antwortet aber nicht, deshalb kann der Umzug dort nicht weitergehen</string>
+    <string name="crewmateMoveSpentThere">Das Kontingent für %2$s auf %1$s ist aufgebraucht; es wird um %3$s zurückgesetzt.</string>
+    <string name="crewmateMoveSpentThereUnread">Das Kontingent für %2$s auf %1$s ist aufgebraucht, und keine Messung sagt, wann es zurückgesetzt wird.</string>
     <string name="crewmateNoOutput">keine Ausgabe</string>
     <string name="crewmateNoResult">kein Ergebnis</string>
     <string name="crewmateOpen">öffnen</string>

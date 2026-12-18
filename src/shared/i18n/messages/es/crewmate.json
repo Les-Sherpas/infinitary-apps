@@ -53,6 +53,8 @@
   "crewmateMoveReviewReadsValidation": "su revisión independiente lea la validación en vivo",
   "crewmateMoveSourceConfirms": "{computer} confirme la mudanza",
   "crewmateMoveSourceSilent": "{computer} está conectado pero no responde, así que la mudanza no puede seguir allí",
+  "crewmateMoveSpentThere": "La asignación para {model} en {computer} está agotada; se restablece a las {time}.",
+  "crewmateMoveSpentThereUnread": "La asignación para {model} en {computer} está agotada, y ninguna lectura indica cuándo se restablece.",
   "crewmateNoOutput": "sin salida",
   "crewmateNoResult": "sin resultado",
   "crewmateOpen": "abrir",

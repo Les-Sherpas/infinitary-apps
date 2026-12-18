@@ -1756,6 +1756,8 @@
     <string name="crewmateMoveReviewReadsValidation">đánh giá độc lập đọc phần kiểm chứng trực tiếp</string>
     <string name="crewmateMoveSourceConfirms">%1$s xác nhận việc di chuyển</string>
     <string name="crewmateMoveSourceSilent">%1$s đang kết nối nhưng không phản hồi, nên việc di chuyển không thể tiếp tục ở đó</string>
+    <string name="crewmateMoveSpentThere">Hạn mức cho %2$s trên %1$s đã dùng hết; hạn mức đặt lại lúc %3$s.</string>
+    <string name="crewmateMoveSpentThereUnread">Hạn mức cho %2$s trên %1$s đã dùng hết, và chưa có lần đọc hạn mức nào cho biết khi nào đặt lại.</string>
     <string name="crewmateNoOutput">không có đầu ra</string>
     <string name="crewmateNoResult">không có kết quả</string>
     <string name="crewmateOpen">mở</string>

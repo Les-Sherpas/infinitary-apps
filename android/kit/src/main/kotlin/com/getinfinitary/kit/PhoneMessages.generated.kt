@@ -1612,6 +1612,8 @@ object PhoneMessages {
     fun `crewmateMoveReviewReadsValidation`(): String = PhoneWords.format("crewmateMoveReviewReadsValidation", listOf())
     fun `crewmateMoveSourceConfirms`(`computer`: String): String = PhoneWords.format("crewmateMoveSourceConfirms", listOf(`computer`))
     fun `crewmateMoveSourceSilent`(`computer`: String): String = PhoneWords.format("crewmateMoveSourceSilent", listOf(`computer`))
+    fun `crewmateMoveSpentThere`(`computer`: String, `model`: String, `time`: String): String = PhoneWords.format("crewmateMoveSpentThere", listOf(`computer`, `model`, `time`))
+    fun `crewmateMoveSpentThereUnread`(`computer`: String, `model`: String): String = PhoneWords.format("crewmateMoveSpentThereUnread", listOf(`computer`, `model`))
     fun `crewmateNoOutput`(): String = PhoneWords.format("crewmateNoOutput", listOf())
     fun `crewmateNoResult`(): String = PhoneWords.format("crewmateNoResult", listOf())
     fun `crewmateOpen`(): String = PhoneWords.format("crewmateOpen", listOf())

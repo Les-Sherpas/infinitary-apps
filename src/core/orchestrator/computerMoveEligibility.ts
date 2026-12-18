@@ -1,6 +1,7 @@
 import { COMPUTER, HERE } from "@shared/deviceNames";
 import { englishOf, said } from "@shared/i18n/said";
 import { offeringKey, parseOfferingKey } from "@shared/modelSlots";
+import { resetWhen } from "@shared/modelWhy";
 import type { ComputerMove } from "@shared/placement";
 import { leftBehindLine, moveOutOfReach } from "@shared/recordBar";
 import { RUNS_ON_THIS_MAC } from "@shared/repos";
@@ -8,6 +9,7 @@ import type { ComputerMoveView, TaskView } from "@shared/tasks";
 import { takesNoNewWorkWords } from "@shared/workComputer";
 import { seatTool } from "../axi/appToolWords";
 import type { MoveRefusal } from "../placed/automaticPlacement";
+import { spentWhereServed } from "../routing/spentAllowance";
 import type { TaskRecord } from "../storage/taskRecords";
 import { reviewOpen } from "../tasks/movingOffLine";
 import { TaskService } from "../tasks/taskService";
@@ -215,6 +217,30 @@ export class ComputerMoveEligibility {
     const model = this.modelOfTask(record);
     if (model) {
       const pool = await machines.served(to, false, record.id).catch(() => undefined);
+      // An account a spent allowance holds binds no model there
+      // (`AccountSelector.crewAccount`), so a model an account there lists
+      // is read for a spent allowance, as routing reads it there, before
+      // asking whether an account binds it. A computer too old to list what
+      // it serves is read by provider, as `serves` below reads it.
+      const listed = pool
+        ? (pool.servedBy?.has(offeringKey(model)) ?? pool.accounts.has(model.provider))
+        : false;
+      const spent = pool && listed ? spentWhereServed(pool, model, this.host.now()) : undefined;
+      if (spent)
+        return {
+          text: englishOf(
+            spent.resetsAt !== undefined
+              ? said("crewmateMoveSpentThere", {
+                  model: this.host.modelName(model),
+                  computer: name,
+                  time: resetWhen(spent.resetsAt, this.host.now()),
+                })
+              : said("crewmateMoveSpentThereUnread", {
+                  model: this.host.modelName(model),
+                  computer: name,
+                }),
+          ),
+        };
       const serves = pool
         ? (pool.modelAccounts?.has(offeringKey(model)) ?? pool.accounts.has(model.provider))
         : false;

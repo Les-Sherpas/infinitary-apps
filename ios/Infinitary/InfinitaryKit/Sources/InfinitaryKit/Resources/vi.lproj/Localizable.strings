@@ -1534,6 +1534,8 @@
 "crewmateMoveReviewReadsValidation" = "đánh giá độc lập đọc phần kiểm chứng trực tiếp";
 "crewmateMoveSourceConfirms" = "%1$@ xác nhận việc di chuyển";
 "crewmateMoveSourceSilent" = "%1$@ đang kết nối nhưng không phản hồi, nên việc di chuyển không thể tiếp tục ở đó";
+"crewmateMoveSpentThere" = "Hạn mức cho %2$@ trên %1$@ đã dùng hết; hạn mức đặt lại lúc %3$@.";
+"crewmateMoveSpentThereUnread" = "Hạn mức cho %2$@ trên %1$@ đã dùng hết, và chưa có lần đọc hạn mức nào cho biết khi nào đặt lại.";
 "crewmateNoOutput" = "không có đầu ra";
 "crewmateNoResult" = "không có kết quả";
 "crewmateOpen" = "mở";

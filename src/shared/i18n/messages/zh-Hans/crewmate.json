@@ -47,6 +47,8 @@
   "crewmateMoveReviewReadsValidation": "独立审查读取实测验证",
   "crewmateMoveSourceConfirms": "{computer} 确认这次移动",
   "crewmateMoveSourceSilent": "{computer} 已连接但没有响应，因此这次移动无法在那里继续",
+  "crewmateMoveSpentThere": "{computer} 上 {model} 的额度已用完；额度将在 {time} 重置。",
+  "crewmateMoveSpentThereUnread": "{computer} 上 {model} 的额度已用完，也没有读数说明额度何时重置。",
   "crewmateNoOutput": "没有输出",
   "crewmateNoResult": "没有结果",
   "crewmateOpen": "展开",

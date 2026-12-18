@@ -1534,6 +1534,8 @@
 "crewmateMoveReviewReadsValidation" = "sein unabhängiges Review die Live-Prüfung gelesen hat";
 "crewmateMoveSourceConfirms" = "%1$@ den Umzug bestätigt";
 "crewmateMoveSourceSilent" = "%1$@ ist verbunden, antwortet aber nicht, deshalb kann der Umzug dort nicht weitergehen";
+"crewmateMoveSpentThere" = "Das Kontingent für %2$@ auf %1$@ ist aufgebraucht; es wird um %3$@ zurückgesetzt.";
+"crewmateMoveSpentThereUnread" = "Das Kontingent für %2$@ auf %1$@ ist aufgebraucht, und keine Messung sagt, wann es zurückgesetzt wird.";
 "crewmateNoOutput" = "keine Ausgabe";
 "crewmateNoResult" = "kein Ergebnis";
 "crewmateOpen" = "öffnen";

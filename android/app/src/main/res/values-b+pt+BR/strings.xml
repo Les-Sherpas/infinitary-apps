@@ -1902,6 +1902,8 @@
     <string name="crewmateMoveReviewReadsValidation">a revisão independente ler a validação ao vivo</string>
     <string name="crewmateMoveSourceConfirms">%1$s confirmar a mudança</string>
     <string name="crewmateMoveSourceSilent">%1$s está conectado, mas não responde, então a mudança não pode continuar lá</string>
+    <string name="crewmateMoveSpentThere">A franquia de %2$s em %1$s acabou; ela renova às %3$s.</string>
+    <string name="crewmateMoveSpentThereUnread">A franquia de %2$s em %1$s acabou, e nenhuma leitura diz quando ela renova.</string>
     <string name="crewmateNoOutput">sem saída</string>
     <string name="crewmateNoResult">sem resultado</string>
     <string name="crewmateOpen">abrir</string>

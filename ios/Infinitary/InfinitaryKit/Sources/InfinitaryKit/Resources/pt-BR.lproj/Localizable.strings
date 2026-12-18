@@ -1534,6 +1534,8 @@
 "crewmateMoveReviewReadsValidation" = "a revisão independente ler a validação ao vivo";
 "crewmateMoveSourceConfirms" = "%1$@ confirmar a mudança";
 "crewmateMoveSourceSilent" = "%1$@ está conectado, mas não responde, então a mudança não pode continuar lá";
+"crewmateMoveSpentThere" = "A franquia de %2$@ em %1$@ acabou; ela renova às %3$@.";
+"crewmateMoveSpentThereUnread" = "A franquia de %2$@ em %1$@ acabou, e nenhuma leitura diz quando ela renova.";
 "crewmateNoOutput" = "sem saída";
 "crewmateNoResult" = "sem resultado";
 "crewmateOpen" = "abrir";
