@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "android-scene-tier-watch-without-accessibility",
+      "reason": "Internal: the Android emulator check that holds the crew scene's frame budget now watches the scene with the test's own accessibility connection off, so the per-crewmate accessibility controls no longer redraw the whole window beside the scene during the measured minute; tests and docs only, nothing in the app changes."
+    }
+  ]
+}

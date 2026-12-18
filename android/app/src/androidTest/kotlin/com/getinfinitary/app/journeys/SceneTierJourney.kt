@@ -1,9 +1,11 @@
 package com.getinfinitary.app.journeys
 
 import android.app.ActivityManager
+import android.app.UiAutomation
 import android.hardware.display.DisplayManager
 import android.view.Display
 import android.view.ViewConfiguration
+import android.view.accessibility.AccessibilityManager
 import android.os.SystemClock
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.uiautomator.By
@@ -20,7 +22,8 @@ import org.junit.runner.RunWith
  * Fixture: the emulator the runner made for the shape (scripts/android-devices.ts), whose memory, refresh rate and width
  * class the journey first checks against what the runner was told, then the app joined to a test home with twenty-four
  * crewmates (`tests/helpers/phoneSceneDrift.ts`, as `scene-drift`), the scene on the stage for a minute after the drift
- * card leaves it, in a process that read the animator scale while animations were still off.
+ * card leaves it with no accessibility service listening, in a process that read the animator scale while animations were
+ * still off.
  * Completion: the level the scene keeps at the end is the shape's floor or better, and the windows of frames the renderer
  * logs (`CrewScene`, `FrameTally`) after its start back on the stage show the shape's frame budget held. A pass says the
  * scene's pacing and level logic holds on that memory, screen and rate with the emulator's software graphics driver and no
@@ -49,8 +52,7 @@ class SceneTierJourney : Journey() {
         join()
         val pressedAt = pressDriftCard(home("scene-drift-card"))
         requireVisible(By.res("crew-scene"), "the crew scene")
-        val until = SystemClock.uptimeMillis() + WATCH_MS
-        while (SystemClock.uptimeMillis() < until) SystemClock.sleep(1_000)
+        watchWithNoAccessibility()?.let { problems += it }
 
         // Epoch times, which System.currentTimeMillis shares, place each window before or after the card's press.
         val log = device.executeShellCommand("logcat -d -v epoch -s CrewScene:I")
@@ -94,6 +96,33 @@ class SceneTierJourney : Journey() {
         return problems
     }
 
+    /**
+     * Watches the scene for [WATCH_MS] with the journey's UiAutomation off accessibility, and answers what kept a service
+     * listening, if anything did.
+     * UiAutomator is an accessibility service, and while one listens the stage lays out a control per crewmate ten times a
+     * second (`CrewStage`), each a frame of the whole window that the emulator draws in software beside the scene: with it
+     * on, the scene drew a quarter to a half fewer frames, each with up to twice the work, and a few slow seconds of the
+     * runner took phone-high past its budget (INF-15026). So the minute runs as on a phone with no accessibility service, and
+     * UiAutomator's next call connects its UiAutomation with accessibility again.
+     */
+    private fun watchWithNoAccessibility(): String? {
+        val accessibility = instrumentation.targetContext.getSystemService(AccessibilityManager::class.java)
+        instrumentation.getUiAutomation(UiAutomation.FLAG_DONT_USE_ACCESSIBILITY)
+        val asked = SystemClock.uptimeMillis()
+        while (accessibility.isEnabled) {
+            if (SystemClock.uptimeMillis() - asked > QUIET_MS) return "An accessibility service still listened ${QUIET_MS / 1000} s after the journey's UiAutomation let go of accessibility"
+            SystemClock.sleep(50)
+        }
+        println("SCENE TIER no accessibility service listens ${SystemClock.uptimeMillis() - asked} ms after the ask")
+        var heard = 0
+        val until = SystemClock.uptimeMillis() + WATCH_MS
+        while (SystemClock.uptimeMillis() < until) {
+            if (accessibility.isEnabled) heard++
+            SystemClock.sleep(1_000)
+        }
+        return if (heard > 0) "An accessibility service listened in $heard of the watch's seconds, so the stage refreshed its controls beside the scene" else null
+    }
+
     /** Presses the raised card's one choice, which leaves the stage to the scene, and answers the press's epoch time in ms. */
     private fun pressDriftCard(fixture: JSONObject): Long {
         val title = fixture.getString("title")
@@ -121,5 +150,6 @@ class SceneTierJourney : Journey() {
 
     private companion object {
         const val WATCH_MS = 60_000L
+        const val QUIET_MS = 10_000L
     }
 }
