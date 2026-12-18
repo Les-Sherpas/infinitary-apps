@@ -27,9 +27,10 @@ import { IntegrationSettingsStore } from "./store";
  * action; six callers (the first mate, a task in acme-api, a task in
  * home-site, a task tied to no project, an unsafe data reader's task in
  * home-site, a panel granted the connection); five Use on states (All
- * projects, acme-api, home-site, both, unreadable); seven yeses held before
- * the limit is saved (none, Always allow, Allow for this task, and an ask
- * kept and still waiting, then clicked after the limit with Only this time,
+ * projects, acme-api, home-site, both, unreadable); eight yeses held before
+ * the limit is saved (none, Always allow, Allow for this task, Always allow
+ * clicked on a card, which keeps Always allow here for the sending action's
+ * place and the whole action for the reading one, and an ask kept and still waiting, then clicked after the limit with Only this time,
  * Allow for this task or Always allow, plus a task's ask-ahead row); and
  * both actions. Each case reaches the connection by every door its caller
  * has: call, show, the list and, for a task, asking ahead.
@@ -42,12 +43,21 @@ const READ: IntegrationActionSpec = {
   description: "Reads one note.",
   input: z.strictObject({ title: z.string() }),
 };
+// Its scope names a place, so Always allow on its card keeps Always allow here, a lasting place yes.
 const SEND: IntegrationActionSpec = {
   name: "send_note",
   label: "Send a note",
   effect: "sends",
   description: "Sends one note to a person.",
   input: z.strictObject({ to: z.string(), body: z.string() }),
+  scope: (input) => {
+    const { to } = input as { to: string };
+    return {
+      key: `to:${to}`,
+      words: `notes to ${to}`,
+      place: { size: "changes", container: "harbour", path: to, removes: false },
+    };
+  },
 };
 const INPUT: Record<string, unknown> = {
   read_note: { title: "Release checklist" },
@@ -70,6 +80,7 @@ type Yes =
   | "none"
   | "always"
   | "task"
+  | "here"
   | "waiting once"
   | "waiting task"
   | "waiting always"
@@ -78,6 +89,7 @@ const YESES: Yes[] = [
   "none",
   "always",
   "task",
+  "here",
   "waiting once",
   "waiting task",
   "waiting always",
@@ -222,10 +234,11 @@ async function run(caller: Caller, useOn: UseOn, yes: Yes, spec: IntegrationActi
   // The yes, held while the connection served All projects.
   let waiting: string | undefined;
   if (yes === "always") service.setRule("mcp-work-notes", spec.name, true);
-  if (yes === "task" || yes.startsWith("waiting")) {
+  if (yes === "task" || yes === "here" || yes.startsWith("waiting")) {
     await reach().call(input);
     const kept = [...asks.asks.keys()];
     if (yes === "task" && kept[0]) await click(kept[0], "task");
+    else if (yes === "here" && kept[0]) await click(kept[0], "always");
     else waiting = kept[0];
   }
   if (yes === "ahead" && task && caller !== "reader home") {
@@ -256,6 +269,7 @@ async function run(caller: Caller, useOn: UseOn, yes: Yes, spec: IntegrationActi
   const answers: unknown[] = [await reach().call(input)];
   if (caller !== "firstmate") answers.push(await reach().show());
   const listed = (await reach().list()).some((entry) => entry.name === "Work notes");
+  const placeKept = Object.keys(new IntegrationSettingsStore(root).places()).length > 0;
   if (task && caller !== "reader home")
     answers.push(
       await service
@@ -282,6 +296,7 @@ async function run(caller: Caller, useOn: UseOn, yes: Yes, spec: IntegrationActi
     listed,
     clicked,
     heldYes,
+    placeKept,
   };
 }
 
@@ -292,6 +307,7 @@ describe("the Use on rule over every case up to its bound", () => {
   it("never answers work outside the limit, whatever yes it holds, and never refuses work inside it", async () => {
     let cases = 0;
     let outsideWithYes = 0;
+    let outsideWithPlace = 0;
     for (const caller of CALLERS)
       for (const useOn of USE_ONS)
         for (const yes of YESES)
@@ -301,6 +317,7 @@ describe("the Use on rule over every case up to its bound", () => {
             cases += 1;
             if (outside(caller, useOn)) {
               if (result.heldYes) outsideWithYes += 1;
+              if (result.heldYes && result.placeKept) outsideWithPlace += 1;
               expect(result.ran, label).toBe(0);
               expect(result.keptAsks, label).toBe(0);
               for (const answer of result.answers) expect(refusedByUseOn(answer), label).toBe(true);
@@ -319,9 +336,11 @@ describe("the Use on rule over every case up to its bound", () => {
                 expect(result.clicked.outcome.why.includes("Use on"), label).toBe(false);
             }
           }
-    // 6 callers × 5 Use on states × 7 yeses × 2 actions.
-    expect(cases).toBe(420);
+    // 6 callers × 5 Use on states × 8 yeses × 2 actions.
+    expect(cases).toBe(480);
     // The bound holds real yeses outside the limit, not only empty ones.
     expect(outsideWithYes).toBeGreaterThan(40);
+    // ... and among them a lasting place yes, Always allow here, kept before the limit.
+    expect(outsideWithPlace).toBeGreaterThan(0);
   }, 300_000);
 });
