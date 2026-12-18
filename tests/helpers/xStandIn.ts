@@ -18,6 +18,12 @@ import { type SignInStandIn, type SignInStandInOptions, serveSignIn } from "./mc
  * article, deleting a post, liking one). `get_users_me` answers who the
  * key is, as X's JSON does, from `me`.
  *
+ * Beside the MCP server, at `/2/`, it answers the two calls of X's API v2
+ * a mention look makes, in the shapes X's documents give: `users/me`, and
+ * `users/:id/mentions` with `since_id` or `start_time`, `max_results` and
+ * `pagination_token`, newest first, with each author's handle under
+ * `includes.users` (`api`).
+ *
  * The test makes it answer as X does when the person's credits run out -
  * a 402 problem of type `credits-depleted`, inside a tool's answer or as
  * the HTTP answer itself - or when a tool is called too often (429 with an
@@ -66,6 +72,38 @@ export const X_CREDITS_DEPLETED = {
   billing_url: "https://console.x.com",
 };
 
+/** One post on the stand-in X that mentions someone. */
+export type XMention = {
+  id: string;
+  author_id: string;
+  username: string;
+  created_at: string;
+  text: string;
+  /** Whom it mentions, by X user id. */
+  mentions: string;
+};
+
+/** The two API v2 calls a mention look makes. */
+export type XApi = {
+  mentions: XMention[];
+  /** A post by `author` mentioning `whom` (the key's own id unless named), stamped `at`; its id. */
+  post: (mention: {
+    author: { id: string; username: string };
+    at: number;
+    text: string;
+    whom?: string;
+  }) => string;
+  /** Every API path asked, in order, with its query. */
+  calls: string[];
+  /** The next API call answers 429 with these headers. */
+  limitNext: (headers: Record<string, string>) => void;
+  /** The next API call answers this status, such as 503 when X is down. */
+  refuseNext: (status: number) => void;
+};
+
+/** X's epoch, the moment a post id's time counts from. */
+const X_EPOCH_MS = 1_288_834_974_657;
+
 export type XMcp = {
   url: string;
   /** Who the key is, by handle without its @, and the id X gives them. */
@@ -78,6 +116,8 @@ export type XMcp = {
   limitNext: (tool: string, retryAfter: string | null) => void;
   /** Credits ran out: every tool call answers X's problem, in the tool's answer or as HTTP 402. */
   creditsGone: "tool" | "http" | false;
+  /** X's API v2 beside the server. */
+  api: XApi;
   close: () => Promise<void>;
 };
 
@@ -168,6 +208,33 @@ async function serveXMcp(
   guard: (request: IncomingMessage, reply: ServerResponse) => boolean,
 ): Promise<XMcp> {
   const limits = new Map<string, string | null>();
+  let apiLimit: Record<string, string> | undefined;
+  let apiRefusal: number | undefined;
+  let sequence = 0;
+  const api: XApi = {
+    mentions: [],
+    calls: [],
+    post: ({ author, at, text, whom }) => {
+      // A post id as X makes one: its time since X's epoch, then a sequence.
+      sequence = (sequence + 1) % 4096;
+      const id = String((BigInt(at - X_EPOCH_MS) << 22n) + BigInt(sequence));
+      api.mentions.push({
+        id,
+        author_id: author.id,
+        username: author.username,
+        created_at: new Date(at).toISOString(),
+        text,
+        mentions: whom ?? x.me.id,
+      });
+      return id;
+    },
+    limitNext: (headers) => {
+      apiLimit = headers;
+    },
+    refuseNext: (status) => {
+      apiRefusal = status;
+    },
+  };
   const x: XMcp = {
     url: "",
     me: { username: "standin_person", id: "1600000000000000001" },
@@ -175,12 +242,24 @@ async function serveXMcp(
     calls: [],
     limitNext: (tool, retryAfter) => limits.set(tool, retryAfter),
     creditsGone: false,
+    api,
     close: async () => {},
   };
   const handler = createMcpHandler(() => xTools(x), { legacy: "reject" });
   const http = createServer((request, reply) => {
     if (guard(request, reply)) {
       request.resume();
+      return;
+    }
+    if ((request.url ?? "").startsWith("/2/")) {
+      request.resume();
+      const refusal = apiRefusal;
+      apiRefusal = undefined;
+      answerApi(x, request.url ?? "/", reply, refusal, () => {
+        const said = apiLimit;
+        apiLimit = undefined;
+        return said;
+      });
       return;
     }
     const chunks: Buffer[] = [];
@@ -241,6 +320,82 @@ async function serveXMcp(
     await new Promise<void>((resolve) => http.close(() => resolve()));
   };
   return x;
+}
+
+/** The stand-in's API v2: who the key is, and the posts that mention them. */
+function answerApi(
+  x: XMcp,
+  path: string,
+  reply: ServerResponse,
+  refusal: number | undefined,
+  limited: () => Record<string, string> | undefined,
+) {
+  x.api.calls.push(path);
+  const send = (status: number, body: unknown, headers: Record<string, string> = {}) => {
+    reply.writeHead(status, { "content-type": "application/json", ...headers });
+    reply.end(JSON.stringify(body));
+  };
+  if (refusal !== undefined) {
+    send(refusal, { title: "Service Unavailable", status: refusal, type: "about:blank" });
+    return;
+  }
+  const limit = limited();
+  if (limit) {
+    send(429, { title: "Too Many Requests", status: 429, type: "about:blank" }, limit);
+    return;
+  }
+  if (x.creditsGone) {
+    send(402, X_CREDITS_DEPLETED);
+    return;
+  }
+  const url = new URL(path, "http://127.0.0.1");
+  if (url.pathname === "/2/users/me") {
+    send(200, { data: { id: x.me.id, name: "Stand-in", username: x.me.username } });
+    return;
+  }
+  const whom = /^\/2\/users\/(\d+)\/mentions$/.exec(url.pathname)?.[1];
+  if (!whom) {
+    send(404, { title: "Not Found Error", status: 404, type: "about:blank" });
+    return;
+  }
+  const since = url.searchParams.get("since_id");
+  const start = url.searchParams.get("start_time");
+  const size = Number(url.searchParams.get("max_results") ?? "10");
+  const from = Number(url.searchParams.get("pagination_token") ?? "0");
+  const listed = x.api.mentions
+    .filter(
+      (one) =>
+        one.mentions === whom &&
+        (since === null || BigInt(one.id) > BigInt(since)) &&
+        (start === null || Date.parse(one.created_at) >= Date.parse(start)),
+    )
+    .sort((a, b) => (BigInt(b.id) > BigInt(a.id) ? 1 : -1))
+    // X lists a person's 800 newest mentions.
+    .slice(0, 800);
+  const page = listed.slice(from, from + size);
+  if (page.length === 0) {
+    send(200, { meta: { result_count: 0 } });
+    return;
+  }
+  const authors = new Map(page.map((one) => [one.author_id, one.username]));
+  send(200, {
+    data: page.map((one) => ({
+      id: one.id,
+      text: one.text,
+      author_id: one.author_id,
+      created_at: one.created_at,
+      edit_history_tweet_ids: [one.id],
+    })),
+    includes: {
+      users: [...authors].map(([id, username]) => ({ id, name: username, username })),
+    },
+    meta: {
+      newest_id: page[0]?.id,
+      oldest_id: page.at(-1)?.id,
+      result_count: page.length,
+      ...(from + size < listed.length ? { next_token: String(from + size) } : {}),
+    },
+  });
 }
 
 /**

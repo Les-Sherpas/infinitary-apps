@@ -54,7 +54,7 @@ Events are per connection, since an MCP server's differ from server to server.
 Its binding's `look` answers what arrived since a cursor and the cursor to look from next; with no cursor it answers where now is and nothing else, and a cursor it lost answers `resynced`.
 Each item is its id there and the kind's one-line typed summary, never its body.
 Automation reads these to fire a rule (`docs/automation.md`, "Events"); `show` lists them, and the integrations view carries them for the When choice.
-GitHub declares three, about its workflow runs and its releases ("GitHub's events"), and a Slack row three, about its messages ("Slack's events").
+GitHub declares three, about its workflow runs and its releases ("GitHub's events"), a Slack row three, about its messages ("Slack's events"), and an X row one, about mentions ("X's events").
 An event may declare closed string filter fields (`filters`), with a name, label and optional default value; discovery lists them, the shared Automation editor draws them, and the saved rule passes only declared fields back to the binding.
 A field marked `required` is one the binding cannot look without, such as GitHub's repository: the Scheduler refuses a rule that leaves it empty, and discovery says so.
 An event may also declare `checkFilter`, which reads a rule's whole filter and answers why it cannot be saved, or nothing: the Scheduler refuses the save with those words, as Gmail's `message_received` does for search words that would leave the look's parentheses.
@@ -441,6 +441,27 @@ Removing a row deletes only its own kind's words, by the row's kept label (`dele
 The first mate's `integration-add` with kind `mcp` and X's address puts up a card whose click opens X's setup (`settingsItem` `x?name=…`), never the MCP form and never a sign-in.
 A development or end-to-end run may set `INFINITARY_X_URL`, which the binding reaches in X's address's place while the row keeps X's address; a packaged app ignores it.
 The phone gets nothing new: an X row shows there as the MCP server row it is.
+
+## X's events
+
+An X row tells one event (`src/core/integrations/providers/mcp/xEvents.ts`), which Automation rules, task holds and plan parts wait on as they wait on any event:
+
+- "Someone mentions you" (`mentioned`), every five minutes: a post, reply or quote by someone else that names the person's @handle; its optional `from` is an X handle, with or without its `@` or as a profile link, which tells only that person's posts, matched in any case.
+
+A rule whose `from` names no handle is refused when it is saved (`checkFilter`).
+A look reads X's API v2 with the row's own sign-in, the key X's MCP server takes, through the guarded fetch held to the row's network class that sends nothing outside `https://api.x.com/2/`: `users/me` once for the person's X id, kept in memory for the @handle the row signed in as, and `users/:id/mentions` with that id.
+X's push events, its Account Activity API and filtered stream, are not used, since they send to an address on the internet and so the events would pass through a server between X and this computer.
+A development run that names a stand-in X (`INFINITARY_X_URL`) reaches its `/2/` in X's place.
+Each item is one post by its id, told once.
+Its summary names the author's @handle and X id, the post's id, the time X gives and the post's link, never its words, which whoever reads it reads with the row's `get_posts_by_id` under its rule; it reaches every agent fenced as `x-data`, as the row's answers do.
+The person's own posts are never told, since every post of the crew is the person's too.
+The cursor is kept per rule, and so per connection, so each of several X accounts keeps its own place.
+A first look places it at the newest mention X lists, or, with none, at a minute before this computer's clock, and tells nothing; each later look reads the mentions after it (`since_id`, or `start_time` before any), up to eight pages of 100, the 800 newest X lists, tells each one newer, and moves the cursor to the newest.
+Each post a look reads spends the person's X credits at X's price for reading their own mentions.
+A row already signed out asks X for nothing, not even a renewal, until the person signs in again.
+A 429 holds the row's look for X's `Retry-After`, or until its `x-rate-limit-reset`, or a minute when it gives neither, and a look before then fails without reaching X, so its rule keeps its place.
+A 402 fails the look with the words an X call says when the credits ran out and marks the row (`outOfCredits`), so the rule keeps its place; the next look that goes through clears the mark.
+X refusing the key renews it once, and a refusal after that turns the row signed out; any other refusal fails the look with X's own title for it.
 
 ## An MCP server's events
 

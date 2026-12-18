@@ -5572,6 +5572,7 @@
     <string name="settingsAutomationFilterSlackThread">Fil (un lien vers un message Slack)</string>
     <string name="settingsAutomationFilterTaggedTag">Motif du nom du tag, comme ^v[0-9]</string>
     <string name="settingsAutomationFilterTaggedTasks">Tâches (une ou plusieurs, séparées par des virgules)</string>
+    <string name="settingsAutomationFilterXFrom">De (un identifiant X, comme @handle, vide pour tout le monde)</string>
     <string name="settingsAutomationFirstMateGets">Votre second reçoit</string>
     <string name="settingsAutomationFri">Ven</string>
     <string name="settingsAutomationFriday">Vendredi</string>

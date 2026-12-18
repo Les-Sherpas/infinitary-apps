@@ -5376,6 +5376,7 @@
     <string name="settingsAutomationFilterSlackThread">Thread (ein Slack-Nachrichtenlink)</string>
     <string name="settingsAutomationFilterTaggedTag">Muster für den Tag-Namen, etwa ^v[0-9]</string>
     <string name="settingsAutomationFilterTaggedTasks">Aufgaben (eine oder mehrere, durch Kommas getrennt)</string>
+    <string name="settingsAutomationFilterXFrom">Von (ein X-Handle, etwa @handle, leer für alle)</string>
     <string name="settingsAutomationFirstMateGets">Dein erster Offizier bekommt</string>
     <string name="settingsAutomationFri">Fr</string>
     <string name="settingsAutomationFriday">Freitag</string>

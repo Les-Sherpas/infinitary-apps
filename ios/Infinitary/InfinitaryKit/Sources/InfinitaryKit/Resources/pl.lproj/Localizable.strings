@@ -4589,6 +4589,7 @@
 "settingsAutomationFilterSlackThread" = "Wątek (link do wiadomości w Slacku)";
 "settingsAutomationFilterTaggedTag" = "Wzorzec nazwy tagu, na przykład ^v[0-9]";
 "settingsAutomationFilterTaggedTasks" = "Zadania (jedno lub więcej, oddzielone przecinkami)";
+"settingsAutomationFilterXFrom" = "Od (nazwa użytkownika w X, np. @handle, puste – ktokolwiek)";
 "settingsAutomationFirstMateGets" = "Twój pierwszy oficer dostaje";
 "settingsAutomationFri" = "pt.";
 "settingsAutomationFriday" = "Piątek";

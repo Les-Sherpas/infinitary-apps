@@ -4589,6 +4589,7 @@
 "settingsAutomationFilterSlackThread" = "Thread (ein Slack-Nachrichtenlink)";
 "settingsAutomationFilterTaggedTag" = "Muster für den Tag-Namen, etwa ^v[0-9]";
 "settingsAutomationFilterTaggedTasks" = "Aufgaben (eine oder mehrere, durch Kommas getrennt)";
+"settingsAutomationFilterXFrom" = "Von (ein X-Handle, etwa @handle, leer für alle)";
 "settingsAutomationFirstMateGets" = "Dein erster Offizier bekommt";
 "settingsAutomationFri" = "Fr";
 "settingsAutomationFriday" = "Freitag";

@@ -5572,6 +5572,7 @@
     <string name="settingsAutomationFilterSlackThread">Hilo (un enlace a un mensaje de Slack)</string>
     <string name="settingsAutomationFilterTaggedTag">Patrón del nombre del tag, como ^v[0-9]</string>
     <string name="settingsAutomationFilterTaggedTasks">Tareas (una o más, separadas por comas)</string>
+    <string name="settingsAutomationFilterXFrom">De (un usuario de X, como @handle, vacío para cualquiera)</string>
     <string name="settingsAutomationFirstMateGets">Tu primer oficial recibe</string>
     <string name="settingsAutomationFri">Vie</string>
     <string name="settingsAutomationFriday">Viernes</string>

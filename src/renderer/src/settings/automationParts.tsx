@@ -174,6 +174,8 @@ const FILTER_LABELS: Record<string, (() => string) | undefined> = {
   "mcp/mentioned/channel": m.settingsAutomationFilterSlackMentionChannel,
   "mcp/thread_replied/from": m.settingsAutomationFilterSlackFrom,
   "mcp/message_posted/from": m.settingsAutomationFilterSlackFrom,
+  // Only an X row's mention event takes from; Slack's takes channel.
+  "mcp/mentioned/from": m.settingsAutomationFilterXFrom,
 };
 
 /** The prompt exactly as Firstmate gets it. */

@@ -5376,6 +5376,7 @@
     <string name="settingsAutomationFilterSlackThread">Thread (a Slack message link)</string>
     <string name="settingsAutomationFilterTaggedTag">Tag name pattern, such as ^v[0-9]</string>
     <string name="settingsAutomationFilterTaggedTasks">Tasks (one or more, separated by commas)</string>
+    <string name="settingsAutomationFilterXFrom">From (an X handle, such as @handle, empty for anyone)</string>
     <string name="settingsAutomationFirstMateGets">Your first mate gets</string>
     <string name="settingsAutomationFri">Fri</string>
     <string name="settingsAutomationFriday">Friday</string>

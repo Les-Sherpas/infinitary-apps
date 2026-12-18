@@ -4790,6 +4790,7 @@ public enum PhoneMessages {
     public static func `settingsAutomationFilterSlackThread`() -> String { PhoneWords.format("settingsAutomationFilterSlackThread", []) }
     public static func `settingsAutomationFilterTaggedTag`() -> String { PhoneWords.format("settingsAutomationFilterTaggedTag", []) }
     public static func `settingsAutomationFilterTaggedTasks`() -> String { PhoneWords.format("settingsAutomationFilterTaggedTasks", []) }
+    public static func `settingsAutomationFilterXFrom`() -> String { PhoneWords.format("settingsAutomationFilterXFrom", []) }
     public static func `settingsAutomationFirstMateGets`() -> String { PhoneWords.format("settingsAutomationFirstMateGets", []) }
     public static func `settingsAutomationFri`() -> String { PhoneWords.format("settingsAutomationFri", []) }
     public static func `settingsAutomationFriday`() -> String { PhoneWords.format("settingsAutomationFriday", []) }
@@ -12812,6 +12813,7 @@ extension PhoneWords {
         "settingsAutomationFilterSlackThread": [],
         "settingsAutomationFilterTaggedTag": [],
         "settingsAutomationFilterTaggedTasks": [],
+        "settingsAutomationFilterXFrom": [],
         "settingsAutomationFirstMateGets": [],
         "settingsAutomationFri": [],
         "settingsAutomationFriday": [],

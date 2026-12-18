@@ -4589,6 +4589,7 @@
 "settingsAutomationFilterSlackThread" = "Hilo (un enlace a un mensaje de Slack)";
 "settingsAutomationFilterTaggedTag" = "Patrón del nombre del tag, como ^v[0-9]";
 "settingsAutomationFilterTaggedTasks" = "Tareas (una o más, separadas por comas)";
+"settingsAutomationFilterXFrom" = "De (un usuario de X, como @handle, vacío para cualquiera)";
 "settingsAutomationFirstMateGets" = "Tu primer oficial recibe";
 "settingsAutomationFri" = "Vie";
 "settingsAutomationFriday" = "Viernes";

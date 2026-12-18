@@ -4589,6 +4589,7 @@
 "settingsAutomationFilterSlackThread" = "스레드(Slack 메시지 링크)";
 "settingsAutomationFilterTaggedTag" = "태그 이름 패턴(예: ^v[0-9])";
 "settingsAutomationFilterTaggedTasks" = "작업(하나 이상, 쉼표로 구분)";
+"settingsAutomationFilterXFrom" = "보낸 사람(@handle 같은 X 핸들, 비우면 누구나)";
 "settingsAutomationFirstMateGets" = "일등항해사가 받는 것";
 "settingsAutomationFri" = "금";
 "settingsAutomationFriday" = "금요일";

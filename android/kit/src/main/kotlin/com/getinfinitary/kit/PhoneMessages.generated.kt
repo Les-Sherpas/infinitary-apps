@@ -4790,6 +4790,7 @@ object PhoneMessages {
     fun `settingsAutomationFilterSlackThread`(): String = PhoneWords.format("settingsAutomationFilterSlackThread", listOf())
     fun `settingsAutomationFilterTaggedTag`(): String = PhoneWords.format("settingsAutomationFilterTaggedTag", listOf())
     fun `settingsAutomationFilterTaggedTasks`(): String = PhoneWords.format("settingsAutomationFilterTaggedTasks", listOf())
+    fun `settingsAutomationFilterXFrom`(): String = PhoneWords.format("settingsAutomationFilterXFrom", listOf())
     fun `settingsAutomationFirstMateGets`(): String = PhoneWords.format("settingsAutomationFirstMateGets", listOf())
     fun `settingsAutomationFri`(): String = PhoneWords.format("settingsAutomationFri", listOf())
     fun `settingsAutomationFriday`(): String = PhoneWords.format("settingsAutomationFriday", listOf())

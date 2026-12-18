@@ -12,6 +12,7 @@ import { slackChannelScope, slackEffect, slackScoped } from "./slack";
 import { SLACK_EVENTS } from "./slackEvents";
 import type { McpSavedResource, McpSavedServer, McpSavedTool } from "./store";
 import { xEffect, xOffers, xSendScope } from "./x";
+import { X_EVENTS } from "./xEvents";
 
 /**
  * A service the binding knows by its server's address, whose tools it
@@ -207,7 +208,7 @@ export function eventsOf(
   server: McpSavedServer,
   service: McpKnownService | undefined,
 ): { events?: IntegrationEventSpec[] } {
-  const events = [...(service === "slack" ? SLACK_EVENTS : [])];
+  const events = [...(service === "slack" ? SLACK_EVENTS : service === "x" ? X_EVENTS : [])];
   if (server.subscribe && server.resources.length > 0)
     events.push({
       name: MCP_RESOURCE_EVENT,

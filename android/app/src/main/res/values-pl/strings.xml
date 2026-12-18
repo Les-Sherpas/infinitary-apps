@@ -5768,6 +5768,7 @@
     <string name="settingsAutomationFilterSlackThread">Wątek (link do wiadomości w Slacku)</string>
     <string name="settingsAutomationFilterTaggedTag">Wzorzec nazwy tagu, na przykład ^v[0-9]</string>
     <string name="settingsAutomationFilterTaggedTasks">Zadania (jedno lub więcej, oddzielone przecinkami)</string>
+    <string name="settingsAutomationFilterXFrom">Od (nazwa użytkownika w X, np. @handle, puste – ktokolwiek)</string>
     <string name="settingsAutomationFirstMateGets">Twój pierwszy oficer dostaje</string>
     <string name="settingsAutomationFri">pt.</string>
     <string name="settingsAutomationFriday">Piątek</string>

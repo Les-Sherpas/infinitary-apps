@@ -49,6 +49,10 @@ export function xCredits(changed: () => void) {
     has: (id: string) => out.has(id),
     forget: (id: string) => out.delete(id),
     ranOut,
+    /** A request of the row's went through, such as a mention look: the mark clears. */
+    through: (id: string) => {
+      if (out.delete(id)) changed();
+    },
     /** A tool's answer at an X row: the credits refusal when it says they ran out, and otherwise the answer, clearing the mark. */
     answered: (id: string, name: string, result: CallToolResult): IntegrationAnswer => {
       const answer = toolAnswer(result);

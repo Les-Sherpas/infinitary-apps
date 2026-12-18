@@ -4589,6 +4589,7 @@
 "settingsAutomationFilterSlackThread" = "Fil (un lien vers un message Slack)";
 "settingsAutomationFilterTaggedTag" = "Motif du nom du tag, comme ^v[0-9]";
 "settingsAutomationFilterTaggedTasks" = "Tâches (une ou plusieurs, séparées par des virgules)";
+"settingsAutomationFilterXFrom" = "De (un identifiant X, comme @handle, vide pour tout le monde)";
 "settingsAutomationFirstMateGets" = "Votre second reçoit";
 "settingsAutomationFri" = "Ven";
 "settingsAutomationFriday" = "Vendredi";

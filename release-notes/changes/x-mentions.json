@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "x-mentions",
+      "kind": "feature",
+      "area": "settings",
+      "title": "Automations can listen for mentions on X",
+      "body": "A connected X account can now start an automation, or let waiting work go on, when someone mentions you, from anyone or from one X handle you name. Infinitary looks every five minutes with your own X sign-in and learns who posted, the post, when and its link, never its words. Your own posts never set one off, and each post it reads uses your X credits.",
+      "picture": {
+        "dark": "x-mentions-dark.webp",
+        "light": "x-mentions-light.webp",
+        "alt": "A new automation in Settings → Automation set to When something happens, Someone mentions you in X, with @AdaLovelace in its From field"
+      },
+      "docsSite": ["integrations"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

@@ -4589,6 +4589,7 @@
 "settingsAutomationFilterSlackThread" = "Chuỗi (liên kết đến một tin nhắn Slack)";
 "settingsAutomationFilterTaggedTag" = "Mẫu tên tag, chẳng hạn ^v[0-9]";
 "settingsAutomationFilterTaggedTasks" = "Tác vụ (một hoặc nhiều, cách nhau bằng dấu phẩy)";
+"settingsAutomationFilterXFrom" = "Từ (tên người dùng X, chẳng hạn @handle, để trống cho bất kỳ ai)";
 "settingsAutomationFirstMateGets" = "Thuyền phó của bạn sẽ nhận";
 "settingsAutomationFri" = "Th 6";
 "settingsAutomationFriday" = "Thứ Sáu";

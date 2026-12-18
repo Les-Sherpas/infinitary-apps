@@ -4589,6 +4589,7 @@
 "settingsAutomationFilterSlackThread" = "السلسلة (رابط رسالة على Slack)";
 "settingsAutomationFilterTaggedTag" = "نمط اسم الوسم، مثل ^v[0-9]";
 "settingsAutomationFilterTaggedTasks" = "المهام (واحدة أو أكثر، مفصولة بفواصل)";
+"settingsAutomationFilterXFrom" = "من (اسم مستخدم على X، مثل @handle، فارغ لأي شخص)";
 "settingsAutomationFirstMateGets" = "ما يتلقاه نائب القبطان";
 "settingsAutomationFri" = "جمعة";
 "settingsAutomationFriday" = "الجمعة";
