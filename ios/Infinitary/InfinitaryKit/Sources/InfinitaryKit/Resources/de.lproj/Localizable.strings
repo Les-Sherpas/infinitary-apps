@@ -6999,6 +6999,7 @@
 "shareIncompleteHeading" = "Dieser Link ist unvollständig";
 "shareIncompleteSaid" = "Beim Kopieren ist ein Teil verloren gegangen. Bitte die Person, die ihn geschickt hat, um den ganzen Link – mit allem nach dem #.";
 "shareLinkHeading" = "Diese Adresse öffnen?";
+"shareLinkOwnRefusedSaid" = "Aus einer geteilten Karte öffnen sich nie Adressen auf deinem eigenen Computer oder Telefon.";
 "shareLinkRefusedHeading" = "Diese Adresse lässt sich nicht öffnen";
 "shareLinkRefusedSaid" = "Aus einer geteilten Karte öffnen sich nur Webadressen, die mit https beginnen.";
 "shareLinkSaid" = "Die Karte verlinkt hierher. %1$@ hat das geschrieben, und niemand hat geprüft, wohin es führt.";

@@ -6999,6 +6999,7 @@
 "shareIncompleteHeading" = "هذا الرابط غير مكتمل";
 "shareIncompleteSaid" = "ضاع جزء منه عند نسخه. اطلب من مرسله الرابط كاملًا، بما في ذلك كل ما يأتي بعد #.";
 "shareLinkHeading" = "فتح هذا العنوان؟";
+"shareLinkOwnRefusedSaid" = "لا تُفتح أبدًا من بطاقة مشتركة العناوين التي على حاسوبك أو هاتفك.";
 "shareLinkRefusedHeading" = "لا يمكن فتح هذا العنوان";
 "shareLinkRefusedSaid" = "لا تُفتح من بطاقة مشتركة إلا عناوين الويب التي تبدأ بـ https.";
 "shareLinkSaid" = "تشير البطاقة إلى هنا. كتب %1$@ هذا الرابط، ولم يتحقق أحد من وجهته.";

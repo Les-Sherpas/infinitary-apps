@@ -24,6 +24,7 @@
   "shareIncompleteHeading": "Este enlace está incompleto",
   "shareIncompleteSaid": "Una parte se perdió al copiarlo. Pide el enlace completo a quien te lo envió, incluido todo lo que va después de #.",
   "shareLinkHeading": "¿Abrir esta dirección?",
+  "shareLinkOwnRefusedSaid": "Desde una tarjeta compartida nunca se abren direcciones de tu propia computadora o teléfono.",
   "shareLinkRefusedHeading": "No se puede abrir esta dirección",
   "shareLinkRefusedSaid": "Desde una tarjeta compartida solo se abren direcciones web que empiezan por https.",
   "shareLinkSaid": "La tarjeta enlaza aquí. Lo escribió {name} y nadie comprobó adónde lleva.",

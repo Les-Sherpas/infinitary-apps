@@ -7257,6 +7257,7 @@ object PhoneMessages {
     fun `shareIncompleteHeading`(): String = PhoneWords.format("shareIncompleteHeading", listOf())
     fun `shareIncompleteSaid`(): String = PhoneWords.format("shareIncompleteSaid", listOf())
     fun `shareLinkHeading`(): String = PhoneWords.format("shareLinkHeading", listOf())
+    fun `shareLinkOwnRefusedSaid`(): String = PhoneWords.format("shareLinkOwnRefusedSaid", listOf())
     fun `shareLinkRefusedHeading`(): String = PhoneWords.format("shareLinkRefusedHeading", listOf())
     fun `shareLinkRefusedSaid`(): String = PhoneWords.format("shareLinkRefusedSaid", listOf())
     fun `shareLinkSaid`(`name`: String): String = PhoneWords.format("shareLinkSaid", listOf(`name`))

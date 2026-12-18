@@ -6999,6 +6999,7 @@
 "shareIncompleteHeading" = "This link is incomplete";
 "shareIncompleteSaid" = "Part of it was lost when it was copied. Ask whoever sent it for the whole link, including everything after #.";
 "shareLinkHeading" = "Open this address?";
+"shareLinkOwnRefusedSaid" = "Addresses on your own computer or phone never open from a shared card.";
 "shareLinkRefusedHeading" = "This address cannot be opened";
 "shareLinkRefusedSaid" = "Only web addresses that start with https open from a shared card.";
 "shareLinkSaid" = "The card links here. %1$@ wrote it, and nobody checked where it goes.";

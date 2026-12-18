@@ -7761,6 +7761,7 @@
     <string name="shareIncompleteHeading">這個連結不完整</string>
     <string name="shareIncompleteSaid">複製時少了一部分。請傳送者傳來完整的連結，包含 # 之後的所有內容。</string>
     <string name="shareLinkHeading">要開啟這個網址嗎？</string>
+    <string name="shareLinkOwnRefusedSaid">從分享的卡片絕不會開啟你自己電腦或手機上的網址。</string>
     <string name="shareLinkRefusedHeading">無法開啟這個網址</string>
     <string name="shareLinkRefusedSaid">從分享的卡片只能開啟以 https 開頭的網址。</string>
     <string name="shareLinkSaid">卡片連結到這裡。這是 %1$s 寫的，沒有人查證過它會通往哪裡。</string>

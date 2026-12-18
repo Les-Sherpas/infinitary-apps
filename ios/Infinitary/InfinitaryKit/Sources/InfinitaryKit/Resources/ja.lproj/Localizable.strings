@@ -6999,6 +6999,7 @@
 "shareIncompleteHeading" = "このリンクは不完全です";
 "shareIncompleteSaid" = "コピーしたときに一部が失われました。送ってくれた人に、# 以降もすべて含むリンク全体を送ってもらってください。";
 "shareLinkHeading" = "このアドレスを開きますか？";
+"shareLinkOwnRefusedSaid" = "自分のコンピューターやスマートフォン上のアドレスは、共有されたカードからは開けません。";
 "shareLinkRefusedHeading" = "このアドレスは開けません";
 "shareLinkRefusedSaid" = "共有されたカードから開けるのは、https で始まるウェブアドレスだけです。";
 "shareLinkSaid" = "カードのリンク先はここです。%1$@ が書いたもので、行き先は誰も確認していません。";

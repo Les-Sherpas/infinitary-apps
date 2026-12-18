@@ -36,6 +36,14 @@ The line under a vote in the frame says "Your vote counts." and never names who;
 Every typing field in the card is read-only, so nothing a person types goes inside the frame.
 A request a card's script makes through the bridge is refused.
 
+### Links
+
+A press on a link in the card asks first: the page shows the whole address, says the author wrote it and nobody checked where it goes, and opens it in a new window only after Open (`src/share-page/links.ts`).
+Open is offered only for an https address that is not on the viewer's own computer or phone; any other address shows "This address cannot be opened" with Cancel alone, and nothing opens.
+An address is on the viewer's own computer or phone when its host is `localhost` or a name under `.localhost`, or an IPv4 address in `127.0.0.0/8` or `0.0.0.0/8` written alone or inside IPv6 (`::a.b.c.d`, `::ffff:a.b.c.d`), which takes in `::1` and `::`; dots at the end of a host change nothing.
+The page reads the address as the browser does, so a host spelled as a whole number, in hex or octal, shortened, with escapes or in capitals is read in its one written form.
+A name that a resolver answers with a loopback address is not known before the link opens, so the page cannot refuse it.
+
 ### Where a card's own scripts run
 
 `tests/share-page/containment.spec.ts` measures, in Chromium, Firefox and WebKit, whether a framed card with its scripts on can reach another site.

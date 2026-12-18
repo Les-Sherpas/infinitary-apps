@@ -6999,6 +6999,7 @@
 "shareIncompleteHeading" = "Liên kết này chưa đầy đủ";
 "shareIncompleteSaid" = "Một phần đã bị mất khi sao chép. Hãy nhờ người đã gửi gửi lại toàn bộ liên kết, kể cả mọi thứ sau dấu #.";
 "shareLinkHeading" = "Mở địa chỉ này?";
+"shareLinkOwnRefusedSaid" = "Địa chỉ trên chính máy tính hoặc điện thoại của bạn không bao giờ mở được từ một thẻ được chia sẻ.";
 "shareLinkRefusedHeading" = "Không thể mở địa chỉ này";
 "shareLinkRefusedSaid" = "Chỉ những địa chỉ web bắt đầu bằng https mới mở được từ một thẻ được chia sẻ.";
 "shareLinkSaid" = "Thẻ dẫn đến đây. %1$@ đã viết liên kết này và chưa ai kiểm tra nó dẫn đến đâu.";

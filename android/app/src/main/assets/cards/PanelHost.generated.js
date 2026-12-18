@@ -219371,6 +219371,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Open this address?`;
   }
+  function shareLinkOwnRefusedSaid() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا تُفتح أبدًا من بطاقة مشتركة العناوين التي على حاسوبك أو هاتفك.`;
+      case "de":
+        return `Aus einer geteilten Karte öffnen sich nie Adressen auf deinem eigenen Computer oder Telefon.`;
+      case "es":
+        return `Desde una tarjeta compartida nunca se abren direcciones de tu propia computadora o teléfono.`;
+      case "fr":
+        return `Les adresses de votre propre ordinateur ou téléphone ne s’ouvrent jamais depuis une carte partagée.`;
+      case "ja":
+        return `自分のコンピューターやスマートフォン上のアドレスは、共有されたカードからは開けません。`;
+      case "ko":
+        return `공유된 카드에서는 내 컴퓨터나 휴대폰의 주소가 열리지 않아요.`;
+      case "pl":
+        return `Z udostępnionej karty nigdy nie otwierają się adresy na twoim własnym komputerze lub telefonie.`;
+      case "pt-BR":
+        return `Endereços no seu próprio computador ou celular nunca abrem a partir de um cartão compartilhado.`;
+      case "ru":
+        return `Из общей карточки никогда не открываются адреса на вашем собственном компьютере или телефоне.`;
+      case "vi":
+        return `Địa chỉ trên chính máy tính hoặc điện thoại của bạn không bao giờ mở được từ một thẻ được chia sẻ.`;
+      case "zh-Hans":
+        return `从分享的卡片中绝不会打开你自己电脑或手机上的网址。`;
+      case "zh-Hant":
+        return `從分享的卡片絕不會開啟你自己電腦或手機上的網址。`;
+      case "en-XA":
+        return `[Åððŕéššéš öñ ýöûŕ öŵñ çöɱþûţéŕ öŕ þĥöñé ñéṽéŕ öþéñ ƒŕöɱ á šĥáŕéð çáŕð. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Addresses on your own computer or phone never open from a shared card.‬`;
+    }
+    return `Addresses on your own computer or phone never open from a shared card.`;
+  }
   function shareLinkRefusedHeading() {
     switch (currentLanguage()) {
       case "ar":
@@ -251898,6 +251931,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     shareIncompleteHeading,
     shareIncompleteSaid,
     shareLinkHeading,
+    shareLinkOwnRefusedSaid,
     shareLinkRefusedHeading,
     shareLinkRefusedSaid,
     shareLinkSaid,
@@ -258545,6 +258579,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "shareIncompleteHeading": [],
     "shareIncompleteSaid": [],
     "shareLinkHeading": [],
+    "shareLinkOwnRefusedSaid": [],
     "shareLinkRefusedHeading": [],
     "shareLinkRefusedSaid": [],
     "shareLinkSaid": ["name"],

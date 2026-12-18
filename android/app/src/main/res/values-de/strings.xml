@@ -8014,6 +8014,7 @@
     <string name="shareIncompleteHeading">Dieser Link ist unvollständig</string>
     <string name="shareIncompleteSaid">Beim Kopieren ist ein Teil verloren gegangen. Bitte die Person, die ihn geschickt hat, um den ganzen Link – mit allem nach dem #.</string>
     <string name="shareLinkHeading">Diese Adresse öffnen?</string>
+    <string name="shareLinkOwnRefusedSaid">Aus einer geteilten Karte öffnen sich nie Adressen auf deinem eigenen Computer oder Telefon.</string>
     <string name="shareLinkRefusedHeading">Diese Adresse lässt sich nicht öffnen</string>
     <string name="shareLinkRefusedSaid">Aus einer geteilten Karte öffnen sich nur Webadressen, die mit https beginnen.</string>
     <string name="shareLinkSaid">Die Karte verlinkt hierher. %1$s hat das geschrieben, und niemand hat geprüft, wohin es führt.</string>

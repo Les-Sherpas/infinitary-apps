@@ -8520,6 +8520,7 @@
     <string name="shareIncompleteHeading">Ten link jest niepełny</string>
     <string name="shareIncompleteSaid">Część zginęła podczas kopiowania. Poproś osobę, która go wysłała, o cały link, łącznie ze wszystkim po znaku #.</string>
     <string name="shareLinkHeading">Otworzyć ten adres?</string>
+    <string name="shareLinkOwnRefusedSaid">Z udostępnionej karty nigdy nie otwierają się adresy na twoim własnym komputerze lub telefonie.</string>
     <string name="shareLinkRefusedHeading">Nie można otworzyć tego adresu</string>
     <string name="shareLinkRefusedSaid">Z udostępnionej karty otwierają się tylko adresy internetowe zaczynające się od https.</string>
     <string name="shareLinkSaid">Karta prowadzi tutaj. Ten link pochodzi od: %1$s. Nikt nie sprawdził, dokąd prowadzi.</string>

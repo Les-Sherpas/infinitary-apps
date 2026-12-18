@@ -6427,6 +6427,7 @@
   {"said":{"m":"shareIncompleteHeading"},"words":"This link is incomplete"},
   {"said":{"m":"shareIncompleteSaid"},"words":"Part of it was lost when it was copied. Ask whoever sent it for the whole link, including everything after #."},
   {"said":{"m":"shareLinkHeading"},"words":"Open this address?"},
+  {"said":{"m":"shareLinkOwnRefusedSaid"},"words":"Addresses on your own computer or phone never open from a shared card."},
   {"said":{"m":"shareLinkRefusedHeading"},"words":"This address cannot be opened"},
   {"said":{"m":"shareLinkRefusedSaid"},"words":"Only web addresses that start with https open from a shared card."},
   {"said":{"m":"shareLinkSaid","a":{"name":"‹name›"}},"words":"The card links here. ‹name› wrote it, and nobody checked where it goes."},

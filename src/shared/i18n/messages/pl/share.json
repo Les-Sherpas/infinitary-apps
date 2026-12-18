@@ -24,6 +24,7 @@
   "shareIncompleteHeading": "Ten link jest niepełny",
   "shareIncompleteSaid": "Część zginęła podczas kopiowania. Poproś osobę, która go wysłała, o cały link, łącznie ze wszystkim po znaku #.",
   "shareLinkHeading": "Otworzyć ten adres?",
+  "shareLinkOwnRefusedSaid": "Z udostępnionej karty nigdy nie otwierają się adresy na twoim własnym komputerze lub telefonie.",
   "shareLinkRefusedHeading": "Nie można otworzyć tego adresu",
   "shareLinkRefusedSaid": "Z udostępnionej karty otwierają się tylko adresy internetowe zaczynające się od https.",
   "shareLinkSaid": "Karta prowadzi tutaj. Ten link pochodzi od: {name}. Nikt nie sprawdził, dokąd prowadzi.",

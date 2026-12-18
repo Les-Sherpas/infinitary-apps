@@ -8267,6 +8267,7 @@
     <string name="shareIncompleteHeading">Este link está incompleto</string>
     <string name="shareIncompleteSaid">Uma parte se perdeu quando ele foi copiado. Peça o link completo a quem o enviou, incluindo tudo depois do #.</string>
     <string name="shareLinkHeading">Abrir este endereço?</string>
+    <string name="shareLinkOwnRefusedSaid">Endereços no seu próprio computador ou celular nunca abrem a partir de um cartão compartilhado.</string>
     <string name="shareLinkRefusedHeading">Não é possível abrir este endereço</string>
     <string name="shareLinkRefusedSaid">Só endereços da web que começam com https abrem a partir de um cartão compartilhado.</string>
     <string name="shareLinkSaid">O cartão leva para cá. %1$s escreveu isso, e ninguém verificou para onde vai.</string>
