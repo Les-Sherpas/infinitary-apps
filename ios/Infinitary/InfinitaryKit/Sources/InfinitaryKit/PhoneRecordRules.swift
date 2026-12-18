@@ -264,7 +264,7 @@ public enum PhoneRecord {
         let crashHeld = live && task.workPosture?.crashHeld == true
         if task.closedReason == "failed" || (live && task.activity == "interrupted" && !crashHeld) {
             title = task.closedReason == "failed" ? PhoneMessages.phoneRecordAttentionFailed() : PhoneMessages.phoneRecordAttentionInterrupted()
-            guidance = task.problem ?? PhoneMessages.phoneRecordAttentionInterruptedGuidance()
+            guidance = task.problem?.text ?? PhoneMessages.phoneRecordAttentionInterruptedGuidance()
             urgent = true
             danger = true
         } else if let parent = partsAttention(task) {
