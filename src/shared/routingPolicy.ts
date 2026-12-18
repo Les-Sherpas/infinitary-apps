@@ -609,6 +609,7 @@ export const HOST_KEPT_SHAPE_FIELDS = [
   "computer_move",
   "line_kept",
   "hours_watch",
+  "line_places",
   "model_switch",
   "move_cancel",
   "home_copy",
