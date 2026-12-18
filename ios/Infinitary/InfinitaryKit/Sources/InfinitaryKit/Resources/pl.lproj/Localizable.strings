@@ -1540,6 +1540,8 @@
 "crewmateMoveReviewReadsValidation" = "jego niezależna recenzja czyta jego walidację na żywo";
 "crewmateMoveSourceConfirms" = "komputer %1$@ potwierdza przeniesienie";
 "crewmateMoveSourceSilent" = "Komputer %1$@ jest połączony, ale nie odpowiada, więc przeniesienie nie może tam postępować";
+"crewmateMoveSpentThere" = "Limit dla modelu %2$@ na komputerze %1$@ jest wyczerpany; odnowi się o %3$@.";
+"crewmateMoveSpentThereUnread" = "Limit dla modelu %2$@ na komputerze %1$@ jest wyczerpany, a żaden odczyt nie mówi, kiedy się odnowi.";
 "crewmateNoOutput" = "brak danych wyjściowych";
 "crewmateNoResult" = "brak wyniku";
 "crewmateOpen" = "rozwiń";

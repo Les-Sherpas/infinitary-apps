@@ -1618,6 +1618,8 @@
   {"said":{"m":"crewmateMoveReviewReadsValidation"},"words":"its independent review reads its live validation"},
   {"said":{"m":"crewmateMoveSourceConfirms","a":{"computer":"‹computer›"}},"words":"‹computer› confirms the move"},
   {"said":{"m":"crewmateMoveSourceSilent","a":{"computer":"‹computer›"}},"words":"‹computer› is connected but does not answer, so the move cannot go on there"},
+  {"said":{"m":"crewmateMoveSpentThere","a":{"computer":"‹computer›","model":"‹model›","time":"‹time›"}},"words":"The allowance for ‹model› on ‹computer› is used up; it resets at ‹time›."},
+  {"said":{"m":"crewmateMoveSpentThereUnread","a":{"computer":"‹computer›","model":"‹model›"}},"words":"The allowance for ‹model› on ‹computer› is used up, and no reading says when it resets."},
   {"said":{"m":"crewmateNoOutput"},"words":"no output"},
   {"said":{"m":"crewmateNoResult"},"words":"no result"},
   {"said":{"m":"crewmateOpen"},"words":"open"},

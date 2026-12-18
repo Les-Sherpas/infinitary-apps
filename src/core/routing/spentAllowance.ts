@@ -3,7 +3,8 @@ import { compareVersions, modelLine } from "@shared/modelListing";
 import { SLOTS, type Slot } from "@shared/modelSlots";
 import { type QuotaProviderView, servedModelKey, servedProviderOf } from "@shared/quota";
 import { allowanceSpent } from "@shared/quotaSignals";
-import { compareSpendOrder } from "../quota/catalog";
+import { compareSpendOrder, effectiveFromProvider, limitingResetOf } from "../quota/catalog";
+import type { ComputerPool } from "./computerPool";
 import type { RankedModel } from "./placedWork";
 import type { PiModelRef, SlottedRef } from "./routingEngine";
 
@@ -151,4 +152,40 @@ function named(
         compareVersions(modelLine(b.id).version, modelLine(a.id).version)
       );
     });
+}
+
+/**
+ * Whether a model's allowance is spent where a computer's pool serves it, as
+ * routing ranks the model there (`PlacedWorkScores.catalog`): by the reading
+ * of the account that would serve it, or, while the readings name no
+ * account, by the best of them. Spent is `allowanceSpent`'s: kept going on
+ * credits, or with no reading, it serves. Undefined when it serves; else when
+ * the first of those spent readings resets, when one says.
+ */
+export function spentWhereServed(
+  pool: Pick<ComputerPool, "readings" | "modelAccounts" | "accounts">,
+  model: { provider: string; id: string },
+  now: number,
+): { resetsAt?: number } | undefined {
+  const provider = servedProviderOf(model.provider);
+  const rows = (pool.readings ?? []).filter((row) => servedProviderOf(row.provider) === provider);
+  if (rows.length === 0) return undefined;
+  const bound = pool.modelAccounts?.get(servedModelKey(model)) ?? pool.accounts?.get(provider);
+  const serving =
+    bound !== undefined && rows.some((row) => row.accountId !== undefined)
+      ? rows.filter((row) => row.accountId === bound)
+      : rows;
+  const read = serving.filter(
+    (row) => effectiveFromProvider(row, now, model.id).effectivePercentRemaining !== undefined,
+  );
+  if (
+    read.length === 0 ||
+    read.some((row) => !allowanceSpent(effectiveFromProvider(row, now, model.id)))
+  )
+    return undefined;
+  const resets = read.flatMap((row) => {
+    const at = limitingResetOf(row, now, model.id);
+    return at === undefined ? [] : [at];
+  });
+  return resets.length > 0 ? { resetsAt: Math.min(...resets) } : {};
 }

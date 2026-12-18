@@ -1908,6 +1908,8 @@
     <string name="crewmateMoveReviewReadsValidation">sa revue indépendante a lu la validation en direct</string>
     <string name="crewmateMoveSourceConfirms">%1$s confirme le déplacement</string>
     <string name="crewmateMoveSourceSilent">%1$s est connecté mais ne répond pas, donc le déplacement ne peut pas continuer là-bas</string>
+    <string name="crewmateMoveSpentThere">L’allocation pour %2$s sur %1$s est épuisée ; elle se réinitialise à %3$s.</string>
+    <string name="crewmateMoveSpentThereUnread">L’allocation pour %2$s sur %1$s est épuisée, et aucune mesure n’indique quand elle se réinitialise.</string>
     <string name="crewmateNoOutput">aucune sortie</string>
     <string name="crewmateNoResult">aucun résultat</string>
     <string name="crewmateOpen">ouvrir</string>

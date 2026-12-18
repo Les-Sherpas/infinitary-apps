@@ -53,6 +53,8 @@
   "crewmateMoveReviewReadsValidation": "sa revue indépendante a lu la validation en direct",
   "crewmateMoveSourceConfirms": "{computer} confirme le déplacement",
   "crewmateMoveSourceSilent": "{computer} est connecté mais ne répond pas, donc le déplacement ne peut pas continuer là-bas",
+  "crewmateMoveSpentThere": "L’allocation pour {model} sur {computer} est épuisée ; elle se réinitialise à {time}.",
+  "crewmateMoveSpentThereUnread": "L’allocation pour {model} sur {computer} est épuisée, et aucune mesure n’indique quand elle se réinitialise.",
   "crewmateNoOutput": "aucune sortie",
   "crewmateNoResult": "aucun résultat",
   "crewmateOpen": "ouvrir",

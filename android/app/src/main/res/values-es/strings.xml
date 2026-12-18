@@ -1908,6 +1908,8 @@
     <string name="crewmateMoveReviewReadsValidation">su revisión independiente lea la validación en vivo</string>
     <string name="crewmateMoveSourceConfirms">%1$s confirme la mudanza</string>
     <string name="crewmateMoveSourceSilent">%1$s está conectado pero no responde, así que la mudanza no puede seguir allí</string>
+    <string name="crewmateMoveSpentThere">La asignación para %2$s en %1$s está agotada; se restablece a las %3$s.</string>
+    <string name="crewmateMoveSpentThereUnread">La asignación para %2$s en %1$s está agotada, y ninguna lectura indica cuándo se restablece.</string>
     <string name="crewmateNoOutput">sin salida</string>
     <string name="crewmateNoResult">sin resultado</string>
     <string name="crewmateOpen">abrir</string>

@@ -1762,6 +1762,8 @@
     <string name="crewmateMoveReviewReadsValidation">独立レビューが実地検証を読む</string>
     <string name="crewmateMoveSourceConfirms">%1$s が移動を確認する</string>
     <string name="crewmateMoveSourceSilent">%1$s は接続されていますが応答しないため、そちらでは移動を続けられません</string>
+    <string name="crewmateMoveSpentThere">%1$s の %2$s の利用枠を使い切りました。%3$s にリセットされます。</string>
+    <string name="crewmateMoveSpentThereUnread">%1$s の %2$s の利用枠を使い切りました。リセットの時刻はわかりません。</string>
     <string name="crewmateNoOutput">出力なし</string>
     <string name="crewmateNoResult">結果なし</string>
     <string name="crewmateOpen">開く</string>

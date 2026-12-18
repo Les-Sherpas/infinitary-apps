@@ -1762,6 +1762,8 @@
     <string name="crewmateMoveReviewReadsValidation">独立审查读取实测验证</string>
     <string name="crewmateMoveSourceConfirms">%1$s 确认这次移动</string>
     <string name="crewmateMoveSourceSilent">%1$s 已连接但没有响应，因此这次移动无法在那里继续</string>
+    <string name="crewmateMoveSpentThere">%1$s 上 %2$s 的额度已用完；额度将在 %3$s 重置。</string>
+    <string name="crewmateMoveSpentThereUnread">%1$s 上 %2$s 的额度已用完，也没有读数说明额度何时重置。</string>
     <string name="crewmateNoOutput">没有输出</string>
     <string name="crewmateNoResult">没有结果</string>
     <string name="crewmateOpen">展开</string>
