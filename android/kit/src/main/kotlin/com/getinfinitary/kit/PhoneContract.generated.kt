@@ -510,12 +510,13 @@ object PhoneRecordWords {
 }
 
 object PhonePastEnding {
-    /** A past card's ending in words: how it ended, who ended it and the label of the choice, as the Mac's pastEndingWords says it. */
-    fun words(ended: String?, endedBy: String?, label: String?): String {
+    /** A past card's ending in words: how it ended, who ended it and the action and label of the choice, as the Mac's pastEndingWords says it. */
+    fun words(ended: String?, endedBy: String?, label: String?, actionId: String?): String {
         val shown = label ?: PhoneMessages.`pastEndingAnOption`()
         val how = ended ?: "unknown"
         val by = endedBy ?: "captain"
         return when {
+            how == "chose" && actionId == "settled-by-reply" -> PhoneMessages.`pastEndingSettledByReply`()
             how == "chose" && (by == "firstmate") -> PhoneMessages.`pastEndingFirstmateChose`(`label` = shown)
             how == "chose" && (by == "crewmate") -> PhoneMessages.`pastEndingCrewmateChose`(`label` = shown)
             how == "chose" && (by == "host") -> PhoneMessages.`pastEndingChosenAutomatically`(`label` = shown)

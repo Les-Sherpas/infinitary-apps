@@ -414,6 +414,7 @@ public enum PhonePastEnding {
     public static func words(_ ending: PhoneJSON) -> String {
         let label = ending["label"].text ?? PhoneMessages.`pastEndingAnOption`()
         return switch (ending["how"].text ?? "unknown", ending["by"].text ?? "captain") {
+        case ("chose", _) where ending["actionId"].text == "settled-by-reply": PhoneMessages.`pastEndingSettledByReply`()
         case ("chose", "firstmate"): PhoneMessages.`pastEndingFirstmateChose`(label: label)
         case ("chose", "crewmate"): PhoneMessages.`pastEndingCrewmateChose`(label: label)
         case ("chose", "host"): PhoneMessages.`pastEndingChosenAutomatically`(label: label)

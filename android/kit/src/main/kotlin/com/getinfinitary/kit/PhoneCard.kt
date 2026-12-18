@@ -71,7 +71,7 @@ class PhoneCard private constructor(val value: JsonObject) {
     val endingWords: String?
         get() {
             val ending = endingForWords as? JsonObject ?: return null
-            return PhonePastEnding.words(ending["how"].text, ending["by"].text, ending["label"].text)
+            return PhonePastEnding.words(ending["how"].text, ending["by"].text, ending["label"].text, ending["actionId"].text)
         }
     val minimized: Boolean get() = value["minimized"].flag
 

@@ -283,6 +283,16 @@ try {
   const catalog = await runner.import<typeof import("../src/shared/i18n/messages.generated.ts")>(join(REPO_ROOT, "src/shared/i18n/messages.generated.ts"));
   type Ending = Parameters<typeof pastEndingWords>[0];
   const ending = contract.requests["inf:cards:past"].response.anyOf.find((part: { type: string }) => part.type === "object").properties.ending.properties;
+  // INF-15161: a decision its author marked settled by the captain's reply (#454) is saved as a choice under that action,
+  // credited to its author. pastEndingWords reads the action before who chose, so the phones' first case for each way of
+  // ending whose words it changes reads the action alone.
+  const { SETTLED_BY_REPLY_ACTION_ID } = await runner.import<typeof import("../src/shared/endedCard.ts")>(join(REPO_ROOT, "src/shared/endedCard.ts"));
+  const settledWords = (how: Ending["how"]) => {
+    const words = new Set((ending.by.enum as NonNullable<Ending["by"]>[]).map((by) => pastEndingWords({ how, by, at: 0, actionId: SETTLED_BY_REPLY_ACTION_ID, label: "{label}" })));
+    if (words.size !== 1) throw new Error(`pastEndingWords words a settled ${how} ending by who chose, and the phones' case reads only its action`);
+    const [settled] = words;
+    return settled === pastEndingWords({ how, at: 0, label: "{label}" }) ? undefined : settled;
+  };
   const endingCases = ending.how.enum.map((how: Ending["how"]) => {
     const variants = new Map<string, string[]>();
     for (const by of ending.by.enum as NonNullable<Ending["by"]>[]) {
@@ -290,10 +300,14 @@ try {
       variants.set(words, [...(variants.get(words) ?? []), by]);
     }
     const fallback = pastEndingWords({ how, at: 0, label: "{label}" });
-    return [...variants].sort(([left], [right]) => Number(left === fallback) - Number(right === fallback)).map(([words, authors]) => {
-      const match = words === fallback ? `(${JSON.stringify(how)}, _)` : authors.map((by) => `(${JSON.stringify(how)}, ${JSON.stringify(by)})`).join(", ");
-      return `        case ${match}: ${swiftWords(words, words.includes("{label}") ? { "{label}": "label" } : {})}`;
-    }).join("\n");
+    const settled = settledWords(how);
+    return [
+      ...(settled === undefined ? [] : [`        case (${JSON.stringify(how)}, _) where ending["actionId"].text == ${JSON.stringify(SETTLED_BY_REPLY_ACTION_ID)}: ${swiftWords(settled, settled.includes("{label}") ? { "{label}": "label" } : {})}`]),
+      ...[...variants].sort(([left], [right]) => Number(left === fallback) - Number(right === fallback)).map(([words, authors]) => {
+        const match = words === fallback ? `(${JSON.stringify(how)}, _)` : authors.map((by) => `(${JSON.stringify(how)}, ${JSON.stringify(by)})`).join(", ");
+        return `        case ${match}: ${swiftWords(words, words.includes("{label}") ? { "{label}": "label" } : {})}`;
+      }),
+    ].join("\n");
   }).join("\n");
   const pastWords = `\npublic enum PhonePastEnding {\n    public static func words(_ ending: PhoneJSON) -> String {\n        let label = ending["label"].text ?? ${swiftWords(catalog.pastEndingAnOption())}\n        return switch (ending["how"].text ?? "unknown", ending["by"].text ?? "captain") {\n${endingCases}\n        default: ${swiftWords(pastEndingWords({ how: "unknown", at: 0 }))}\n        }\n    }\n}\n`;
   // INF-1183: the fixed commands a phone runs over SSH come from the home's door owner, never a native copy.
@@ -545,12 +559,16 @@ try {
       variants.set(words, [...(variants.get(words) ?? []), by]);
     }
     const fallback = pastEndingWords({ how, at: 0, label: "{label}" });
-    return [...variants].sort(([left], [right]) => Number(left === fallback) - Number(right === fallback)).map(([words, authors]) => {
-      const match = words === fallback ? `how == ${kt(how)}` : `how == ${kt(how)} && (${authors.map((by) => `by == ${kt(by)}`).join(" || ")})`;
-      return `            ${match} -> ${ktWords(words, words.includes("{label}") ? { "{label}": "shown" } : {})}`;
-    });
+    const settled = settledWords(how);
+    return [
+      ...(settled === undefined ? [] : [`            how == ${kt(how)} && actionId == ${kt(SETTLED_BY_REPLY_ACTION_ID)} -> ${ktWords(settled, settled.includes("{label}") ? { "{label}": "shown" } : {})}`]),
+      ...[...variants].sort(([left], [right]) => Number(left === fallback) - Number(right === fallback)).map(([words, authors]) => {
+        const match = words === fallback ? `how == ${kt(how)}` : `how == ${kt(how)} && (${authors.map((by) => `by == ${kt(by)}`).join(" || ")})`;
+        return `            ${match} -> ${ktWords(words, words.includes("{label}") ? { "{label}": "shown" } : {})}`;
+      }),
+    ];
   }).join("\n");
-  const ktPastWords = `\nobject PhonePastEnding {\n    /** A past card's ending in words: how it ended, who ended it and the label of the choice, as the Mac's pastEndingWords says it. */\n    fun words(ended: String?, endedBy: String?, label: String?): String {\n        val shown = label ?: ${ktWords(catalog.pastEndingAnOption())}\n        val how = ended ?: "unknown"\n        val by = endedBy ?: "captain"\n        return when {\n${ktEndingCases}\n            else -> ${ktWords(pastEndingWords({ how: "unknown", at: 0 }))}\n        }\n    }\n}\n`;
+  const ktPastWords = `\nobject PhonePastEnding {\n    /** A past card's ending in words: how it ended, who ended it and the action and label of the choice, as the Mac's pastEndingWords says it. */\n    fun words(ended: String?, endedBy: String?, label: String?, actionId: String?): String {\n        val shown = label ?: ${ktWords(catalog.pastEndingAnOption())}\n        val how = ended ?: "unknown"\n        val by = endedBy ?: "captain"\n        return when {\n${ktEndingCases}\n            else -> ${ktWords(pastEndingWords({ how: "unknown", at: 0 }))}\n        }\n    }\n}\n`;
   const ktSsh = `\nobject PhoneSSHCommand {\n${[
     ["header", link.PHONE_LINK_HEADER], ["version", link.PHONE_LINK_VERSION], ["link", link.PHONE_LINK_COMMAND],
     ["placeKey", link.PHONE_PLACE_KEY_COMMAND], ["placed", link.PHONE_KEY_PLACED], ["notOpen", link.PHONE_LINK_NONE.notOpen],
