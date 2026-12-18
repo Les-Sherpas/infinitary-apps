@@ -26,6 +26,8 @@ import type { TaskLinkType } from "../storage/taskLinkStore";
 import type { TaskStartPolicy, TaskStatus } from "../storage/taskRecords";
 import { parsePlanChanges } from "../tasks/planChain";
 import {
+  TASK_QUERY_DEFAULT_LIMIT,
+  TASK_QUERY_MAX_LIMIT,
   type TaskListRow,
   type TaskQueryInput,
   type TaskQueryProject,
@@ -1365,7 +1367,15 @@ const TASKS_QUERY_PARAMETERS = {
         "true lists only side-effect tasks, which wait to act when work ends; false none",
     }),
   ),
-  limit: Type.Optional(Type.Integer({ minimum: 1, maximum: 100 })),
+  // A commands session reads this description as --limit's placeholder (64 characters at most):
+  // shown only <limit>, sessions sent 1,200 and 200,000 and were refused.
+  limit: Type.Optional(
+    Type.Integer({
+      minimum: 1,
+      maximum: TASK_QUERY_MAX_LIMIT,
+      description: `Task-list rows per page: 1 to ${TASK_QUERY_MAX_LIMIT}, default ${TASK_QUERY_DEFAULT_LIMIT}`,
+    }),
+  ),
   card: Type.Optional(Type.String()),
 };
 
