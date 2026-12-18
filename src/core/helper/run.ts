@@ -114,9 +114,8 @@ import {
   standInPrivateNetwork,
   tailscaleReport,
 } from "../tailscale/privateNetwork";
-import { runKeptJobHere } from "../tasks/keptRunning";
+import { keptRoots, runKeptJobHere } from "../tasks/keptRunning";
 import { leftBehindHere } from "../tasks/leftoverPrograms";
-import { keptRoot } from "../tasks/taskStops";
 import { runInTerminal } from "../terminalStep/opener";
 import { readAutomaticStartup, retireStrays, separateMac } from "./background";
 import { type CleanUpResult, LEFT_CLAUDE_ACCOUNTS, signOutLeftClaude } from "./cleanUp";
@@ -1002,7 +1001,7 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
       }
       if (isHomeMoveOrderChannel(channel)) return homeMove.answer(channel, args);
       // A kept job's own check or remove, the home's Kept running asks (docs/leftover-programs.md).
-      if (channel === KEPT_JOB_ORDER) return runKeptJobHere(keptRoot(placedTasks.tasksDir), args);
+      if (channel === KEPT_JOB_ORDER) return runKeptJobHere(keptRoots(placedTasks.tasksDir), args);
       // The home's pass over the working files kept apart here (docs/helper.md, "Kept working files").
       if (channel === KEPT_FILES_ORDER) return placedTasks.kept.pass(args);
       if (channel === STANDBY_LOCK_ORDER) return standbyLock.answer(args);

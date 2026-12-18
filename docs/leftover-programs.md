@@ -104,7 +104,7 @@ A job's id is its kept folder's own name, `<task>-<id>`, and for a job on a comp
 Check runs the job's check where it runs and notes on its record whether it exited 0 (running), exited otherwise (not running), ran past the stops' minute, or could not reach that computer.
 Remove asks once, as its button turns into Remove for good, then runs the job's remove there through the catalog's `kept-job-remove`, which the first mate can also run when the captain asks.
 A remove that ran cleanly takes the kept folder and drops the job from `kept/jobs.json`; one that failed, did not finish, or could not reach the computer keeps the job listed with how it went.
-Here the command runs in the kept folder, as a close runs the job's remove; on a computer that runs work the home sends `inf:computer:kept-job` (`kept-job-orders.md`) with the command it keeps, and that computer runs it only in a folder directly inside its own kept folder.
+Here the command runs in the kept folder, as a close runs the job's remove; on a computer that runs work the home sends `inf:computer:kept-job` (`kept-job-orders.md`) with the command it keeps, and that computer runs it only in a folder directly inside its own kept folder, or inside the kept folder of the data folder its work sits in while no first mate lives there (below, "A first mate's move").
 A computer out of reach, or one without that change, runs nothing, and the job stays.
 Beside a remove that did not finish, Forget takes the job off the list without running anything (`inf:automation:kept-forget`, through `KeptJobs.forget`); its words say the job may still run on that computer, whose kept folder stays.
 Forget stays the captain's click: asked to forget one, the first mate's `kept-job-forget` offers a card whose Open Automation opens Settings → Automation on that job (`item` `kept:<id>`), and it is refused for a job whose remove did not fail.
@@ -132,6 +132,22 @@ Every close order the home sends goes through that one sender: the close of a cl
 The same holders are left alone there: the computer's own run and what it started, a group another task still open there declared, and a program running before the task started.
 A leftover close after the task's record was purged carries no start time, so there every program holding the task's folders is ended.
 A computer without the change gets neither, and its tasks keep today's close.
+
+## A first mate's move
+
+A first mate that moves to another computer (`docs/devices.md`, "Moving the first mate") leaves each kept job running where it runs, in its kept folder at its path, and each task's stops and keeps with the computer that registered them.
+
+- The record of kept jobs, `kept/jobs.json`, crosses with the record (`crossesInMove`, `src/core/homeMove/record.ts`); a standby's copy never holds it (`MOVE_ONLY_ROOTS`).
+  No kept folder crosses, and no task's `stops.json`.
+- At the stop, the old home names each job it ran itself under the entry it makes for itself as a computer that runs work (`KeptJobs.leave`); a move that does not finish names them its own again (`KeptJobs.stay`).
+  As the record arrives, the destination names each job recorded on itself as its own (`handOverKeptJobs`, `src/core/homeMove/handOver.ts`), and an arrive it undoes puts the file back as it came.
+  A job on any other computer stays listed there, so Kept running lists every job under the computer it runs on.
+- The old home's kept folders stay in `<userData>/kept`, which its work answers Kept running's orders for while no first mate lives in that data folder (`keptRoots`, `src/core/tasks/keptRunning.ts`); the destination's stay in its work's `kept`, which its work never sets aside (`KEPT_IN_WORK`).
+- Once the old home's record goes aside, each task's stops and keeps there go to that task's folder in its own work, after any that folder holds (`takeStopsLeftHere`, `src/core/homeMove/leavingStops.ts`), under the work folder's lock; while a run already holds it they stay in the set-aside record.
+  The new home then finds the folder as one a task left there and closes it (`PlacedCopies.retireLeftover`): the stops run on that computer, and a task still open leaves each keep running, recorded under that computer as kept until the task's close (above, "A job the captain asked to keep").
+- On the destination, the stops and keeps its work holds for a task come after the first mate's own for it (`docs/devices.md`, "The work already there"), so the task's close there runs or decides them.
+
+A takeover from a kept copy (`docs/devices.md`, "Taking over") is not a move: the copy holds no record of kept jobs, so Kept running starts with none there, and it holds each task's stops as the old home kept them.
 
 ## A page's saved start
 

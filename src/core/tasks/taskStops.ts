@@ -102,6 +102,11 @@ export function readStops(taskFolder: string): TaskStopsFile {
   }
 }
 
+/** A stops file as it is written. */
+export function stopsText(file: TaskStopsFile): string {
+  return `${JSON.stringify(file)}\n`;
+}
+
 function writeStops(taskFolder: string, file: TaskStopsFile): void {
   mkdirSync(taskFolder, { recursive: true, mode: 0o700 });
   const path = stopsFile(taskFolder);
@@ -110,7 +115,7 @@ function writeStops(taskFolder: string, file: TaskStopsFile): void {
     return;
   }
   const next = `${path}.next`;
-  writeFileSync(next, `${JSON.stringify(file)}\n`, { mode: 0o600 });
+  writeFileSync(next, stopsText(file), { mode: 0o600 });
   chmodSync(next, 0o600);
   renameSync(next, path);
 }
@@ -143,20 +148,27 @@ export function handOverStops(
   fromFolder: string,
   toFolder: string,
 ): { stops: number; keeps: number } {
-  const { stops, keeps = [] } = readStops(fromFolder);
-  if (stops.length === 0 && keeps.length === 0) return { stops: 0, keeps: 0 };
-  const target = readStops(toFolder);
+  const from = readStops(fromFolder);
+  if (from.stops.length === 0 && (from.keeps ?? []).length === 0) return { stops: 0, keeps: 0 };
+  writeStops(toFolder, joinedStops(readStops(toFolder), from));
+  rmSync(stopsFile(fromFolder), { force: true });
+  return { stops: from.stops.length, keeps: (from.keeps ?? []).length };
+}
+
+/**
+ * `target`'s stops and keeps, then `from`'s after them, each of `from`'s
+ * taking the next id of `target`'s count. A keep's kept folder stays as it is.
+ */
+export function joinedStops(target: TaskStopsFile, from: TaskStopsFile): TaskStopsFile {
   let next = target.next;
-  const moved = stops.map((stop) => ({ ...stop, id: `s${next++}` }));
-  const movedKeeps = keeps.map((keep) => ({ ...keep, id: `s${next++}` }));
-  const targetKeeps = [...(target.keeps ?? []), ...movedKeeps];
-  writeStops(toFolder, {
+  const moved = from.stops.map((stop) => ({ ...stop, id: `s${next++}` }));
+  const movedKeeps = (from.keeps ?? []).map((keep) => ({ ...keep, id: `s${next++}` }));
+  const keeps = [...(target.keeps ?? []), ...movedKeeps];
+  return {
     next,
     stops: [...target.stops, ...moved],
-    ...(targetKeeps.length > 0 ? { keeps: targetKeeps } : {}),
-  });
-  rmSync(stopsFile(fromFolder), { force: true });
-  return { stops: moved.length, keeps: movedKeeps.length };
+    ...(keeps.length > 0 ? { keeps } : {}),
+  };
 }
 
 /**

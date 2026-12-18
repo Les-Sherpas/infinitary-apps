@@ -158,6 +158,25 @@ export class KeptJobs {
     if (kept.length !== jobs.length) this.write(kept);
   }
 
+  /**
+   * At a move's stop, before the record's last files cross: the jobs this
+   * computer runs itself run on it still once it is a computer of the new
+   * home, so they are named under the entry it made for itself there
+   * (docs/leftover-programs.md, "A first mate's move").
+   */
+  leave(movedId: string): void {
+    const jobs = this.list();
+    const next = withComputer(jobs, null, movedId);
+    if (next !== jobs) this.write(next);
+  }
+
+  /** A move that did not finish: the jobs `leave` named under that entry are this computer's own again. */
+  stay(movedId: string): void {
+    const jobs = this.list();
+    const next = withComputer(jobs, movedId, null);
+    if (next !== jobs) this.write(next);
+  }
+
   /** Hears each write of the record, after it lands; returns the stop function. */
   onChange(listener: () => void): () => void {
     this.listeners.add(listener);
@@ -168,7 +187,7 @@ export class KeptJobs {
     const dir = join(this.file, "..");
     mkdirSync(dir, { recursive: true, mode: 0o700 });
     const next = `${this.file}.next`;
-    writeFileSync(next, `${JSON.stringify({ jobs })}\n`, { mode: 0o600 });
+    writeFileSync(next, keptJobsText(jobs), { mode: 0o600 });
     chmodSync(next, 0o600);
     renameSync(next, this.file);
     this.jobs = jobs;
@@ -176,7 +195,22 @@ export class KeptJobs {
   }
 }
 
-function readKeptJobs(file: string): KeptJob[] {
+/** The record's file as `KeptJobs` writes it. */
+export function keptJobsText(jobs: readonly KeptJob[]): string {
+  return `${JSON.stringify({ jobs })}\n`;
+}
+
+/**
+ * The jobs with each one on computer `from` named on `to` instead, the rest
+ * as they were; answers the same list when none ran on `from`.
+ */
+export function withComputer(jobs: KeptJob[], from: string | null, to: string | null): KeptJob[] {
+  if (!jobs.some((job) => job.computer === from)) return jobs;
+  return jobs.map((job) => (job.computer === from ? { ...job, computer: to } : job));
+}
+
+/** The record's jobs in `file`, oldest first; a missing or unreadable file holds none. */
+export function readKeptJobs(file: string): KeptJob[] {
   let text: string;
   try {
     text = readFileSync(file, "utf8");
@@ -191,7 +225,12 @@ function readKeptJobs(file: string): KeptJob[] {
   }
 }
 
-/** The home's record beside its task folders (`crewmatesDir`): `<userData>/kept/jobs.json`. */
+/** The home's record's file beside its task folders (`crewmatesDir`): `<userData>/kept/jobs.json`. */
+export function keptJobsFile(tasksDir: string): string {
+  return join(keptRoot(tasksDir), KEPT_JOBS_FILE);
+}
+
+/** The home's record beside its task folders (`crewmatesDir`). */
 export function keptJobsAt(tasksDir: string, now?: () => number): KeptJobs {
-  return new KeptJobs(join(keptRoot(tasksDir), KEPT_JOBS_FILE), now);
+  return new KeptJobs(keptJobsFile(tasksDir), now);
 }

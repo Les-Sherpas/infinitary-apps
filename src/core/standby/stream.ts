@@ -43,6 +43,7 @@ import {
   DATABASE_SIDECARS,
   hashFile,
   listRecordInTurns,
+  MOVE_ONLY_ROOTS,
   RECORD_ROOTS,
   type WalkOptions,
 } from "../homeMove/record";
@@ -872,6 +873,7 @@ export class StandbyStream {
       const sidecar = DATABASE_SIDECARS.find((suffix) => path.endsWith(suffix));
       const bare = sidecar ? path.slice(0, -sidecar.length) : path;
       if (!RECORD_ROOTS.some((root) => bare === root || bare.startsWith(`${root}/`))) return null;
+      if (MOVE_ONLY_ROOTS.includes(bare)) return null;
       const parts = path.split("/");
       if (
         parts[0] === "crewmates" &&
@@ -1563,7 +1565,7 @@ export class StandbyStream {
       const pages = new Set(this.pagesPaths());
       const listed = (
         await listRecordInTurns(this.host.userData, this.host.claudeDir, this.walkOptions())
-      ).filter((entry) => !pages.has(entry.path));
+      ).filter((entry) => !pages.has(entry.path) && !MOVE_ONLY_ROOTS.includes(entry.path));
       going();
       this.recordBytes =
         listed.reduce((sum, entry) => sum + entry.size, 0) +

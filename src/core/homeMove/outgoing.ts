@@ -27,6 +27,7 @@ import {
 } from "@shared/homeMove";
 import { DeviceOutOfReachError } from "../connection/connection";
 import { isHalfKey, isLockKey } from "../standby/sealedSecrets";
+import type { KeptJobs } from "../tasks/keptJobs";
 import { git } from "../workspace/git";
 import { ARRIVE_STEPS_ASK_MS, askArriveSteps } from "./arriveSteps";
 import { type DialFound, devicesDialAt, devicesLines } from "./devicesReach";
@@ -158,6 +159,13 @@ export type OutgoingHost = {
     destinationId: string,
   ) => { deviceId: string; key: string; cert: string };
   removeMovedHome: (deviceId: string) => void;
+  /**
+   * The home's record of kept jobs (`KeptJobs`): at the stop the jobs this
+   * computer runs itself are named under the entry `addMovedHome` made, and
+   * a move that does not finish names them its own again
+   * (docs/leftover-programs.md, "A first mate's move").
+   */
+  keptJobs?: Pick<KeptJobs, "leave" | "stay">;
   /**
    * What the window `addMovedHome` added keeps on once the first mate runs
    * at the destination (`MoveLeave`, `src/shared/firstMateRoles.ts`): named
@@ -789,7 +797,7 @@ export class OutgoingHomeMove {
     running.startedHere = true;
     this.host.moveSecrets?.drop(pending.move, pending.to);
     this.host.raiseHomeNumber(pending.homeNumber + 1);
-    this.host.removeMovedHome(pending.movedHome.deviceId);
+    this.takeBackMovedHome(pending.movedHome.deviceId);
     rmSync(this.host.stagingDir, { recursive: true, force: true });
     running.steps.failed();
     this.say(running, "failed", HOME_MOVE_WORDS.startedHere(running.name));
@@ -892,6 +900,7 @@ export class OutgoingHomeMove {
       await this.host.quiesce();
       const ownName = await this.host.ownName();
       movedHome = this.host.addMovedHome(ownName, running.to);
+      this.host.keptJobs?.leave(movedHome.deviceId);
       this.host.leaveBehind?.(movedHome.deviceId, running.leave);
       await this.host.sealSignIns?.().catch(() => {});
       if (typeof running.secrets === "object")
@@ -948,7 +957,7 @@ export class OutgoingHomeMove {
             { move: running.move, ...(cancelled && running.resumes ? { cancelled } : {}) },
           ])
           .catch(() => {});
-      if (movedHome) this.host.removeMovedHome(movedHome.deviceId);
+      if (movedHome) this.takeBackMovedHome(movedHome.deviceId);
       rmSync(join(this.host.stagingDir, running.move), { recursive: true, force: true });
       // A cancel before the stop ends the pass too, which nothing sealed with yet.
       this.host.moveSecrets?.drop(running.move, running.to);
@@ -1052,7 +1061,7 @@ export class OutgoingHomeMove {
     }
     if (!arrived) {
       this.host.moveSecrets?.drop(pending.move, pending.to);
-      this.host.removeMovedHome(pending.movedHome.deviceId);
+      this.takeBackMovedHome(pending.movedHome.deviceId);
       rmSync(this.host.stagingDir, { recursive: true, force: true });
       running.steps.failed();
       // The first mate stopped: it starts again whole, here.
@@ -1178,6 +1187,12 @@ export class OutgoingHomeMove {
         running.asking = false;
       }
     }
+  }
+
+  /** A move that did not finish: the entry `addMovedHome` made goes, and the kept jobs named under it are this computer's again. */
+  private takeBackMovedHome(deviceId: string): void {
+    this.host.keptJobs?.stay(deviceId);
+    this.host.removeMovedHome(deviceId);
   }
 
   /** Every started task here moves to the destination first, keeping its key, branch and files. */

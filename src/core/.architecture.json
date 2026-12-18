@@ -2805,7 +2805,7 @@
     {
       "from": "homeMove",
       "to": "tasks",
-      "why": "hands over tasks and their placements"
+      "why": "hands over tasks, their placements and stops, and names each kept job under the computer it runs on"
     },
     {
       "from": "dispatcher",
