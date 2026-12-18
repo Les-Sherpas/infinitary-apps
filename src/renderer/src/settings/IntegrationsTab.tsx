@@ -15,6 +15,7 @@ import {
   INTEGRATIONS_WORDS,
   type IntegrationActionView,
   type IntegrationDoorView,
+  type IntegrationEffect,
   type IntegrationKind,
   type IntegrationMcpAdd,
   type IntegrationNotice,
@@ -54,6 +55,7 @@ import { appReadExecutor } from "../plugins/reads/appExecutor";
 import { DeviceForgeRows } from "./DeviceForgeRows";
 import { ForgeSignInStep, HostChip, plusIcon, useForgeHostSignIn } from "./ForgeSection";
 import { GoogleClientSetup, googleClientState, useGoogleReturnCheck } from "./GoogleClientSetup";
+import { GroupedActions } from "./IntegrationGroups";
 import { ActionPlaceKept, ActionPlaces, DirectionYeses, TaskYeses } from "./IntegrationPlaces";
 import { ActionRule, AskerLine } from "./IntegrationRule";
 import { McpAddForm, type McpFormWait, McpSignInWait, takeMcpFormAttempt } from "./McpAddForm";
@@ -783,6 +785,16 @@ export function IntegrationsTab() {
             onAction={(name, enabled) =>
               configure(integration.id, { actions: { [name]: enabled } })
             }
+            onGroupRule={(effect, allowed) => {
+              setError(null);
+              return window.infinitary.integrations
+                .groupRule(integration.id, effect, allowed, integration.runsRevision)
+                .then(setView)
+                .catch((caught: unknown) => {
+                  setError(caught instanceof Error ? caught.message : String(caught));
+                  throw caught;
+                });
+            }}
           />
         )}
         {open === integration.id && forge?.way === "cli" && (
@@ -1258,6 +1270,7 @@ function IntegrationActions({
   onForget,
   onAction,
   onRule,
+  onGroupRule,
 }: {
   integration: IntegrationView;
   places: IntegrationPlacesView;
@@ -1265,6 +1278,7 @@ function IntegrationActions({
   onForget: (action: string, scope: string) => void;
   onAction: (name: string, enabled: boolean) => void;
   onRule: (name: string, allowed: boolean) => void;
+  onGroupRule: (effect: IntegrationEffect, allowed: boolean) => Promise<unknown>;
 }) {
   // The same three functions on every draw, calling the newest ones given, so
   // an action whose line did not change is not drawn again.
@@ -1276,6 +1290,21 @@ function IntegrationActions({
     onRule: (name: string, allowed: boolean) => given.current.onRule(name, allowed),
   }));
   const asker = integration.asker;
+  const groupRules = integration.groupRules;
+  const line = (action: IntegrationActionView) => {
+    const rule = action.enabled ? pressed.get(pressKey(integration.id, action.name)) : undefined;
+    return (
+      <IntegrationActionLine
+        key={action.name}
+        action={rule && rule !== action.rule ? { ...action, rule } : action}
+        asker={asker}
+        places={places.places.filter(
+          (place) => place.integration === integration.id && place.action === action.name,
+        )}
+        {...calls}
+      />
+    );
+  };
   return (
     <>
       <AskerLine integration={integration} />
@@ -1284,22 +1313,15 @@ function IntegrationActions({
         aria-label={m.settingsIntegrationsActionsLabel({ name: integration.name })}
         data-integration-actions={integration.id}
       >
-        {integration.actions.map((action) => {
-          const rule = action.enabled
-            ? pressed.get(pressKey(integration.id, action.name))
-            : undefined;
-          return (
-            <IntegrationActionLine
-              key={action.name}
-              action={rule && rule !== action.rule ? { ...action, rule } : action}
-              asker={asker}
-              places={places.places.filter(
-                (place) => place.integration === integration.id && place.action === action.name,
-              )}
-              {...calls}
-            />
-          );
-        })}
+        {groupRules ? (
+          <GroupedActions
+            integration={{ ...integration, groupRules }}
+            renderAction={line}
+            onGroupRule={onGroupRule}
+          />
+        ) : (
+          integration.actions.map(line)
+        )}
         {integration.events?.map((event) => (
           <li key={`event-${event.name}`} data-integration-event={event.name}>
             <span className="fm-integrations-action-label">
@@ -1357,6 +1379,14 @@ const IntegrationActionLine = memo(function IntegrationActionLine({
       <li data-integration-action={action.name}>
         <span className="fm-integrations-action-label">
           {action.label}
+          {action.destructive && (
+            <span
+              className="fm-integrations-action-destructive"
+              data-integration-action-destructive={action.name}
+            >
+              <Badge tone="danger">{m.settingsIntegrationsDestructive()}</Badge>
+            </span>
+          )}
           {action.blocked && (
             <span
               className="fm-integrations-action-blocked"

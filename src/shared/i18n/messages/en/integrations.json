@@ -122,6 +122,8 @@
   "integrationsGoogleTurnOnSteps": "Press Turn on in Google Cloud, then Next and Enable on Google's page. Infinitary checks again when you come back.",
   "integrationsGoogleWithoutDrive": "Drive, Docs and Sheets not added",
   "integrationsGoogleWithoutDriveDetail": "Your Google sign-in leaves out Drive, Docs and Sheets. Gmail and Calendar keep working. To add them, sign in again and press Select all on Google's page.",
+  "integrationsGroupNone": "{name} has no actions in that group that one press sets.",
+  "integrationsGroupSendsAsk": "A send reaches other people, so a group press only sets sends to Asks you. Set one send on its own to allow it.",
   "integrationsMcpAdd": "Add {name}",
   "integrationsMcpBlocked": "Blocked by your organization",
   "integrationsMcpBlockedDetail": "Your organization's policy does not allow this MCP server, so it does not start. Its keys and sign-in are kept. Remove it, or ask your organization to allow it.",

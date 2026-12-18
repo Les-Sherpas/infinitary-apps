@@ -1248,6 +1248,7 @@
   "settingsIntegrationsConnectionsTitle": "Connexions",
   "settingsIntegrationsCopying": "Copie...",
   "settingsIntegrationsData": "Données",
+  "settingsIntegrationsDestructive": "Destructive",
   "settingsIntegrationsDirectionYesCount": {
     "plural": "count",
     "one": "{count} consigne",
@@ -1259,6 +1260,25 @@
   "settingsIntegrationsDirectionYesProject": "Pour {project}",
   "settingsIntegrationsDirectionYeses": "Autorisé par vos consignes",
   "settingsIntegrationsDirectionYesesNote": "Une écriture d’un équipier part sans demander quand il nomme une consigne dont les mots la couvrent.",
+  "settingsIntegrationsFind": "Trouver une action",
+  "settingsIntegrationsFindNone": "Aucune action ne correspond.",
+  "settingsIntegrationsFindPlaceholder": "Nom ou mots",
+  "settingsIntegrationsGroupAddedLater": "Ajoutées plus tard : {rule}",
+  "settingsIntegrationsGroupAllDestructive": "Chaque action destructive garde sa propre règle ; réglez-la sur sa propre ligne",
+  "settingsIntegrationsGroupChanges": "Modifications",
+  "settingsIntegrationsGroupDestructive": {
+    "plural": "count",
+    "one": "{count} destructive garde sa propre règle",
+    "many": "{count} destructives gardent leur propre règle",
+    "other": "{count} destructives gardent leur propre règle"
+  },
+  "settingsIntegrationsGroupMixed": "Mixte : {allowed} sur {count} autorisées",
+  "settingsIntegrationsGroupNoneOn": "Activez une action pour modifier l’approbation de ce groupe",
+  "settingsIntegrationsGroupNote": "Règle chaque action de ce groupe, sauf les destructives",
+  "settingsIntegrationsGroupNoteSends": "Les envois atteignent d’autres personnes : ceci les règle tous sur « Vous demande » ; autorisez-en un sur sa propre ligne",
+  "settingsIntegrationsGroupReads": "Lectures",
+  "settingsIntegrationsGroupRuleLabel": "{group} : {rule}",
+  "settingsIntegrationsGroupSends": "Envois",
   "settingsIntegrationsHomeLine": {
     "plural": "count",
     "one": "L’ordinateur du second. Votre second et votre équipage, sur chaque ordinateur, atteignent {hosts} par cette connexion.",

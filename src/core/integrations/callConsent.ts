@@ -62,6 +62,7 @@ export class CallConsent {
       passesOn: row.binding.kind === "mcp",
       yeses: {
         rule: () => this.yeses.ruleAllows(row.ref, spec),
+        group: () => this.yeses.groupAllows(row.ref, spec),
         placeAsks: () => placeAsks(this.options.store, row, spec),
         place: () => this.yeses.placeAllows(row.ref, spec, input),
         task: (taskId) => this.yeses.taskAllows(taskId, row.ref, spec, input),

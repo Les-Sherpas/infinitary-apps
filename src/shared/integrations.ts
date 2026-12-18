@@ -73,6 +73,13 @@ export const INTEGRATION_KIND_NAMES: Record<IntegrationKind, string> = {
 export const integrationEffectSchema = z.enum(["reads", "changes", "sends"]);
 export type IntegrationEffect = z.infer<typeof integrationEffectSchema>;
 
+/**
+ * The effects a group press may set to Always allowed: a send reaches
+ * other people and cannot be taken back, so its group offers Asks you only.
+ */
+export const integrationGroupEffectSchema = z.enum(["reads", "changes"]);
+export type IntegrationGroupEffect = z.infer<typeof integrationGroupEffectSchema>;
+
 /** A connection action asks until the captain chooses Always allow (INF-950). */
 export const integrationRuleSchema = z.enum(["allow", "ask", "never"]);
 export type IntegrationRule = z.infer<typeof integrationRuleSchema>;
@@ -120,6 +127,11 @@ export const integrationActionViewSchema = z
      * (docs/managed-policy.md): every call is refused. Absent otherwise.
      */
     blocked: z.literal(true).optional(),
+    /**
+     * The place marks it destructive (MCP's `destructiveHint`): no group
+     * press sets it and no group rule covers it. Absent otherwise.
+     */
+    destructive: z.literal(true).optional(),
   })
   .strict();
 export type IntegrationActionView = z.infer<typeof integrationActionViewSchema>;
@@ -442,6 +454,14 @@ export const integrationViewSchema = z
      * page on the row until a call goes through (`x-integration` change).
      */
     outOfCredits: z.literal(true).optional(),
+    /**
+     * The effects whose group line the captain set to Always allowed, so a
+     * tool the place adds later takes that rule (docs/integrations.md,
+     * "Group rules"). Present, even empty, only from a home that takes the
+     * group press (`integration-group-rules` change); a view draws group
+     * lines only where it is.
+     */
+    groupRules: z.array(integrationGroupEffectSchema).optional(),
   })
   .strict();
 export type IntegrationView = z.infer<typeof integrationViewSchema>;

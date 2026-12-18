@@ -62,6 +62,7 @@ describe("a Settings view of a connection with many actions", () => {
     service.setRule("mcp-tracker", "create_issue", true);
     const approvals = vi.spyOn(store, "approvals");
     const keeps = vi.spyOn(store, "placeKeeps");
+    const groups = vi.spyOn(store, "groupRules");
 
     const view = service.view();
 
@@ -69,9 +70,10 @@ describe("a Settings view of a connection with many actions", () => {
     expect(
       view.integrations[0]?.actions.filter((a) => a.rule === "allow").map((a) => a.name),
     ).toEqual(["create_issue"]);
-    // Each file is read once to tidy it against the connections listed now, and once to draw every rule.
+    // Each file, the group rules too, is read once to tidy it against the connections listed now, and once to draw every rule.
     expect(approvals).toHaveBeenCalledTimes(2);
     expect(keeps).toHaveBeenCalledTimes(2);
+    expect(groups).toHaveBeenCalledTimes(2);
   });
 
   it("answers a rule click with the one view it pushed", () => {
@@ -99,16 +101,20 @@ describe("the crew's reach and signing in again on a connection with many action
     service.setRule("mcp-tracker", "create_issue", true);
     const crew = service.forTask("task-1");
     const approvals = vi.spyOn(store, "approvals");
+    const groups = vi.spyOn(store, "groupRules");
 
     const listed = (await crew.list()).find((entry) => entry.name === "Tracker") as {
       actions: { name: string; rule: string }[];
     };
     // Once to tidy against the connections listed now, and once to draw every rule.
     expect(approvals).toHaveBeenCalledTimes(2);
+    expect(groups).toHaveBeenCalledTimes(2);
     approvals.mockClear();
+    groups.mockClear();
     const shown = (await crew.show("Tracker")) as { actions: { name: string; rule: string }[] };
 
     expect(approvals).toHaveBeenCalledTimes(2);
+    expect(groups).toHaveBeenCalledTimes(2);
     for (const actions of [listed.actions, shown.actions])
       expect(actions.filter((a) => a.rule === "allow").map((a) => a.name)).toEqual([
         "create_issue",
@@ -136,5 +142,26 @@ describe("the crew's reach and signing in again on a connection with many action
     // Each action's mark is new, so an Allow for the rest of a task ends on every one (INF-2993).
     const marksAfter = Object.values(store.ruleMarks())[0] ?? {};
     expect(actions.filter((spec) => marksAfter[spec.name] === marksBefore[spec.name])).toEqual([]);
+  });
+
+  // docs/integrations.md, "Group rules": signing in again forgets the group rules, as it ends Always allow.
+  it("forgets a standing group rule, so a tool the server adds after signing in again asks", async () => {
+    const { service, actions } = tracker(true);
+    service.setGroupRule("mcp-tracker", "changes", true);
+    expect(service.view().integrations[0]?.groupRules).toEqual(["changes"]);
+
+    const view = await service.signInAgain("mcp-tracker");
+
+    expect(view.integrations[0]?.groupRules).toEqual([]);
+    expect(view.integrations[0]?.actions.every((a) => a.rule === "ask")).toBe(true);
+    actions.push({
+      name: "archive_issue",
+      label: "Archive issue",
+      effect: "changes",
+      description: "archive a issue in the tracker's workspace.",
+      input: z.strictObject({ id: z.string() }),
+    });
+    const added = service.view().integrations[0]?.actions.find((a) => a.name === "archive_issue");
+    expect(added?.rule).toBe("ask");
   });
 });

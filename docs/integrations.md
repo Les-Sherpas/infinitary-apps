@@ -88,7 +88,7 @@ It has no sign-in, and a packaged build never connects it.
 ## The rules
 
 Which yes lets a call go without a card is decided by the one check every outside write passes (`primitives/cards-and-consent.md`, "What a yes covers").
-Every action of every new or existing connection starts at Asks you (`ask`), including reads (the captain's accepted INF-950 plan), except where the connection's place asks the person itself.
+Every action of every new or existing connection starts at Asks you (`ask`), including reads (the captain's accepted INF-950 plan), except where the connection's place asks the person itself or the action follows its group's standing rule ("Group rules").
 Always allowed (`allow`) runs it without a card; Off (`never`) refuses it.
 A binding whose place puts its own question to the person before reading or changing what others own or see declares it (`IntegrationBinding.asksItself`: the place's name and the effects it asks about); Google does, with reads and changes, and GitHub and MCP servers do not, since no MCP server's question is relayed (INF-10361, the captain's answer "Reads and changes: Infinitary asks only before sends").
 Those actions start at Always allowed on new and existing connections, drawn in Settings as Google asks, so Infinitary shows no card and Google's question ("Google") is the only one; there is no new rule value.
@@ -150,20 +150,20 @@ The minus only puts the card aside: the ask and its row remain pending, with no 
 The click takes the ask before running it, and the existing `write-answered` steer delivers the outcome once, including refusals.
 The first mate's explicit button choice closes the card's row and takes its ask in the same transaction; its outcome is a `write-answered` wake on the durable inbox, named once by the ask, and an approved call runs as the first mate's own.
 Putting that card aside leaves its row and ask open and sends no outcome wake.
-Grants live in `action-approvals.json` beside the older strict `settings.json`, keyed by connection reference and action, and bound to the action's description and effect.
+Grants live in `action-approvals.json` beside the older strict `settings.json`, keyed by connection reference and action, and bound to the action's description, effect and destructive mark.
 A missing or unreadable grant file asks again; an existing connection has no grant until the captain chooses one.
-Settings changes, removing or replacing a connection, signing in as another account, or changing an MCP tool's description or read-only mark end Always allow; what an action `offers` now, such as a server's resource addresses, is not part of it ("MCP servers").
+Settings changes, removing or replacing a connection, signing in as another account, or changing an MCP tool's description, read-only mark or destructive mark end Always allow; what an action `offers` now, such as a server's resource addresses, is not part of it ("MCP servers").
 MCP refreshes its declarations before the grant check, including on a restarted server; invalidated grants are forgotten, so changing a tool back cannot revive them.
 A connection only signed out, or missing from one read, as GitHub is on a moved first mate until the captain signs in there again, keeps its Always allow and its places (`reconcileRows`): its reference stays in `connections.json`, and its actions are checked against them once it is back.
 Always allow here's places live apart, in `place-approvals.json`, keyed by connection reference and action, at most `PLACES_PER_ACTION` per action, each bound to the action's signature and rule mark as a task's allowance is (`IntegrationPlaceGrant`, `IntegrationYeses`); `IntegrationsService` is their one writer.
 Remove in Settings, turning the action off, changing its rule, removing or replacing the connection, signing in again or changing the action ends a place, and an ended place is forgotten.
-Settings shows an action's state as a keyboard-reachable choice between Asks you and Always allowed, beside its independent Off switch; on a connection whose place asks itself, Always allowed reads as that place asking, such as Google asks, under a line over the actions saying Infinitary does not ask there (`IntegrationRule.tsx`).
+Settings shows an action's state as a keyboard-reachable choice between Asks you and Always allowed, beside its independent Off switch, under its group's line ("Group rules"); on a connection whose place asks itself, Always allowed reads as that place asking, such as Google asks, under a line over the actions saying Infinitary does not ask there (`IntegrationRule.tsx`).
 A press shows its new choice at once while the core keeps it, the newest of several quick presses stays shown whichever answer comes last, and a refusal puts the choice back with the tab saying why (`IntegrationsTab.tsx`).
 A server can list hundreds of actions, so drawing a connection's actions reads each rule file once however many there are (`RuleReads`), a press answers with the one view it pushed, and only an action line whose content changed draws again.
 A crewmate's list and show of a connection read its rule files the same way, and signing a connection in again ends Always allow on all its actions with one write of each rule file and one pushed view (`writeRules`).
 Under each action it lists the places Always allow here keeps, each with a Remove button, and under the actions each open task's Allow for this task, by task (`inf:integrations:places`, `inf:integrations:forget-place`, `IntegrationPlaces.tsx`).
 On a forge connection with a `write` action it then lists where directions heard from the captain let a crewmate's write go when it names one: one line per project with how many, then one for Everywhere, each with a Show button opening those directions in Knowledge (`IntegrationPlacesView.directions`, `directionYeses.ts`, `DirectionYeses`); an older view leaves the lines out.
-The rule choice is a captain-only catalog action; the first mate cannot grant itself access by changing Settings.
+The rule choice and the group press are captain-only catalog actions; the first mate cannot grant itself access by changing Settings.
 An unknown outcome after a request left is never retried (`IntegrationOutcomeUnknown`); a kept ask is consumed even on refusal or failure.
 A paused integration answers nobody.
 Each call that reaches a rule's decision, with the yes that let it run and how it ended, goes on the audit stream where an administrator's managed setup takes logs (`docs/audit-stream.md`).
@@ -693,6 +693,26 @@ Deleting it, in the tab's Data section, deletes the key, the log, the old name's
 A development or test run may name the link's folder with `INFINITARY_INBOX_LINK_DIR`, so nothing touches the real `/usr/local/bin`.
 The inbox has no replies to a sender, attachments, voice, phone or network door, and no bundled bridge.
 
+## Group rules
+
+An open connection lists its actions under one line per effect they have, Reads, Changes and Sends, each with its count and one rule button (`IntegrationGroups.tsx`); a group of one action draws as that action alone.
+The button reads Asks you, Always allowed, or Mixed with how many of how many are allowed, counting only the group's actions that are on and that the place does not mark destructive, and one press sets every such action, those set on their own before included (`inf:integrations:group-rule`, `pressGroup` in `rulePresses.ts`); Mixed presses to Always allowed.
+A send reaches other people, so the Sends line only sets its actions to Asks you, and the home refuses a press that would allow them; a send is allowed only on its own line.
+An MCP tool the server marks destructive (`destructiveHint` and not read-only) shows a Destructive badge on its own line, the group's line counts it as keeping its own rule, and no press sets it; the mark lives in `mcp-destructive.json` beside `mcp.json`, which an older build reads unchanged.
+A press checks a local MCP command's revision as a single rule does, writes `action-approvals.json`, `chosen-asks.json` and `rule-marks.json` once each however many actions it sets, pushes the view once, and adds one Activity line naming the count, such as Changed approval for Tracker's 112 reads to Always allowed.
+As a single rule's change does, it ends every task's Allow for this task on the actions it set.
+A press also keeps a standing group rule in `group-rules.json`, by connection reference: the effects set to Always allowed, and the actions whose own rule decides (`known`): every action of the pressed group, and every other action that does not follow its group's standing rule at that moment, so a tool that took its group's rule keeps it through a press on another line.
+A tool the place adds later, so in no `known`, takes its group's standing rule at once unless it is destructive or a send (the captain's answer "Yes: it takes its group's rule at once"); a call it lets go is audited with the approval `group`.
+The group's line says Added later: Always allowed while its effect is in the standing rule, whatever its actions' own rules read, and a group of one says it on a line under its action, so wherever the group holds an action the list shows what such a tool will take.
+Such a tool's yes is the standing rule, not bound to its words: reworded, it keeps following its group (the captain's answer on the review of group rules, "Leave it as built, and correct the docs to match"), while a known tool reworded asks again.
+A known tool keeps its own rule: a later press on its own rule or switch adds it to `known` if it is not there, so it leaves the group for good, and a tool the place rewords loses its grant as any does and asks again, since it was known.
+Pressing a group to Asks you removes it from the standing rule, so a tool added after asks; signing in again forgets the connection's group rules, and removing or replacing the connection drops them.
+An unreadable `group-rules.json` reads as no group rule, so such a tool asks; an older build never reads it.
+The one check reads the group rule after the action's own rule and before a place's own question (`cover`, `src/core/yeses/outsideYeses.ts`), and an unsafe data reader's calls never read it ("A reader's integrations").
+A connection with more than `ACTIONS_SHOWN_OPEN` actions starts with its groups folded.
+A Find an action field shows whenever a group line holds several actions; its words narrow every group to the actions whose name or label holds them and open the groups that still have one; the field only filters what is shown, and a group press still sets the whole group.
+A home without this change sends no `groupRules`, and Settings then draws each action on its own line as before.
+
 ## Settings -> Integrations
 
 The tab sits between Automation and Devices (`IntegrationsTab.tsx`; design skill `components/integrations/IntegrationRow`), and opens from command search as Open Integrations (`settings.integrations`).
@@ -707,7 +727,7 @@ Where GitHub CLI is on a computer, one line under that code, and under the GitHu
 
 Connections holds every other connection, from every computer: each row shows its health dot, its name, who it is signed in as or where it runs, and how many actions are on.
 An MCP program's row says it runs on the first mate's computer and an address server's names its host, both from the typed `runsAt` the core sends with the row, never from reading its command; the whole command is one press deeper, in a mono line under its actions in the open row and in Edit command.
-A row's chevron opens its actions, each with what it does, its rule and a switch, then what it can tell, and its menu checks it now, pauses or resumes it, offers Edit command for local MCP servers, or signs out and removes it.
+A row's chevron opens its actions under their group lines ("Group rules"), each with what it does, its rule and a switch, then what it can tell, and its menu checks it now, pauses or resumes it, offers Edit command for local MCP servers, or signs out and removes it.
 Its foot's chips connect a kind not yet connected: the "MCP server" chip is always there, and its form takes a name and what the server runs, and Connect opens the new row on the server's tools, or says in the form why it could not; for a server that asks for a sign-in, Connect opens its page first ("MCP servers that sign in"), and the Notion, Linear, Atlassian and Slack picks beside the chip connect with one press.
 A pick stays after its first account ("Several accounts"): pressed again while a row already reaches its address, it opens the form with its address filled in and the name empty, so the next account takes a name of its own before Connect.
 For Google it shows the setup in the same place while no client of the person's is kept or Google refused the kept one ("Google"), and otherwise Google's notice ("Google's notice"), whose accept opens Google's page in the browser (`inf:integrations:sign-in`); an aside then says to finish there, with Open the page again and Cancel (`inf:integrations:sign-in-cancel`); the new row opens once the browser is back, and a sign-in that did not finish says why in the tab.

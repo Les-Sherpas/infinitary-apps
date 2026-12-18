@@ -87,6 +87,11 @@ export function reconcileRows(store: IntegrationSettingsStore, rows: ConnectionR
     }
   store.pruneGrants(all, valid, () => store.writeApprovals(valid));
 
+  // A removed or replaced connection's group rules go with it, as its Always allow does.
+  const groups = store.groupRules();
+  const standing = Object.fromEntries(Object.entries(groups).filter(([ref]) => known.has(ref)));
+  store.pruneGrants(groups, standing, () => store.writeGroupRules(standing));
+
   // A removed or replaced connection's Asks you choices go with it: a new one starts over.
   // A connection missing from this read only (its sign-in file unreadable) keeps them.
   const chosen = store.chosenAsks();

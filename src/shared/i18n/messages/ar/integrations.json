@@ -138,6 +138,8 @@
   "integrationsGoogleTurnOnSteps": "اضغط «التفعيل في Google Cloud»، ثم Next وEnable في صفحة Google. يتحقق Infinitary مجددًا عند عودتك.",
   "integrationsGoogleWithoutDrive": "لم تُضَف Drive والمستندات وجداول البيانات",
   "integrationsGoogleWithoutDriveDetail": "لا يشمل تسجيل دخولك إلى Google كلًّا من Drive والمستندات وجداول البيانات. يواصل Gmail والتقويم العمل. لإضافتها، سجّل الدخول مجددًا واضغط Select all في صفحة Google.",
+  "integrationsGroupNone": "ليس لدى {name} في تلك المجموعة إجراءات يضبطها ضغط واحد.",
+  "integrationsGroupSendsAsk": "الإرسال يصل إلى أشخاص آخرين، لذا لا يضبط الضغط على المجموعة الإرسال إلا على «يسألك». اسمح بإرسال واحد في سطره الخاص.",
   "integrationsMcpAdd": "إضافة {name}",
   "integrationsMcpBlocked": "حظرته مؤسستك",
   "integrationsMcpBlockedDetail": "لا تسمح سياسة مؤسستك بخادم MCP هذا، لذا لا يبدأ. تبقى مفاتيحه وتسجيل دخوله محفوظة. أزِله، أو اطلب من مؤسستك السماح به.",

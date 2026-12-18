@@ -130,6 +130,8 @@
   "integrationsGoogleTurnOnSteps": "Kliknij „Włącz w Google Cloud”, a potem „Next” i „Enable” na stronie Google. Infinitary sprawdzi ponownie, gdy wrócisz.",
   "integrationsGoogleWithoutDrive": "Nie dodano Dysku, Dokumentów ani Arkuszy",
   "integrationsGoogleWithoutDriveDetail": "Twoje logowanie do Google nie obejmuje Dysku, Dokumentów ani Arkuszy. Gmail i Kalendarz działają dalej. Aby je dodać, zaloguj się ponownie i kliknij „Select all” na stronie Google.",
+  "integrationsGroupNone": "{name} nie ma w tej grupie działań, które ustawia jedno naciśnięcie.",
+  "integrationsGroupSendsAsk": "Wysyłanie dociera do innych osób, więc naciśnięcie grupy ustawia wysyłanie tylko na „Pyta ciebie”. Zezwól na jedno wysyłanie w jego własnym wierszu.",
   "integrationsMcpAdd": "Dodaj {name}",
   "integrationsMcpBlocked": "Zablokowane przez twoją organizację",
   "integrationsMcpBlockedDetail": "Zasady twojej organizacji nie zezwalają na ten serwer MCP, więc się on nie uruchamia. Jego klucze i logowanie zostają zachowane. Usuń go albo poproś swoją organizację o zezwolenie na niego.",

@@ -108,6 +108,7 @@ import type { ImageGenerationRow, ImageGenerationView } from "./imageGeneration"
 import type {
   IntegrationAddHow,
   IntegrationConfigure,
+  IntegrationEffect,
   IntegrationKind,
   IntegrationMcpAdd,
   IntegrationPlacesView,
@@ -1514,6 +1515,13 @@ export type FirstmateApi = {
     rule: (
       id: string,
       action: string,
+      allowed: boolean,
+      expected?: string,
+    ) => Promise<IntegrationsView>;
+    /** One press on a connection's group line: every action of the effect, in one write. */
+    groupRule: (
+      id: string,
+      effect: IntegrationEffect,
       allowed: boolean,
       expected?: string,
     ) => Promise<IntegrationsView>;

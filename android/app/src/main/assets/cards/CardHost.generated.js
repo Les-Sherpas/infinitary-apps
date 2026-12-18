@@ -87987,6 +87987,73 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Your Google sign-in leaves out Drive, Docs and Sheets. Gmail and Calendar keep working. To add them, sign in again and press Select all on Google's page.`;
   }
+  function integrationsGroupNone(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `ليس لدى ${name} في تلك المجموعة إجراءات يضبطها ضغط واحد.`;
+      case "de":
+        return `${name} hat in dieser Gruppe keine Aktionen, die ein Druck setzt.`;
+      case "es":
+        return `${name} no tiene en ese grupo acciones que fije una sola pulsación.`;
+      case "fr":
+        return `${name} n’a dans ce groupe aucune action qu’un appui règle.`;
+      case "ja":
+        return `${name} のそのグループには、一括設定できる操作がありません。`;
+      case "ko":
+        return `${name}의 그 그룹에는 한 번에 설정할 수 있는 동작이 없어요.`;
+      case "pl":
+        return `${name} nie ma w tej grupie działań, które ustawia jedno naciśnięcie.`;
+      case "pt-BR":
+        return `${name} não tem nesse grupo ações que um toque define.`;
+      case "ru":
+        return `У ${name} в этой группе нет действий, которые задаёт одно нажатие.`;
+      case "vi":
+        return `${name} không có thao tác nào trong nhóm đó mà một lần nhấn đặt được.`;
+      case "zh-Hans":
+        return `${name} 的这一组中没有可以一次设置的操作。`;
+      case "zh-Hant":
+        return `${name} 的這個群組中沒有可以一次設定的動作。`;
+      case "en-XA":
+        return `[${name} ĥáš ñö áçţîöñš îñ ţĥáţ ĝŕöûþ ţĥáţ öñé þŕéšš šéţš. ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${name}‮ has no actions in that group that one press sets.‬`;
+    }
+    return `${name} has no actions in that group that one press sets.`;
+  }
+  function integrationsGroupSendsAsk() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الإرسال يصل إلى أشخاص آخرين، لذا لا يضبط الضغط على المجموعة الإرسال إلا على «يسألك». اسمح بإرسال واحد في سطره الخاص.`;
+      case "de":
+        return `Senden erreicht andere Menschen, daher setzt ein Gruppendruck das Senden nur auf „Fragt dich“. Erlaube eine einzelne Sendung in ihrer eigenen Zeile.`;
+      case "es":
+        return `Un envío llega a otras personas, así que pulsar un grupo solo fija los envíos en «Te pregunta». Permite un envío en su propia línea.`;
+      case "fr":
+        return `Un envoi atteint d’autres personnes : un appui sur un groupe ne règle les envois que sur « Vous demande ». Autorisez un envoi sur sa propre ligne.`;
+      case "ja":
+        return `送信はほかの人に届くため、グループの一括設定では送信を「確認する」にしかできません。許可するときは送信ごとに個別に設定してください。`;
+      case "ko":
+        return `보내기는 다른 사람에게 닿으므로 그룹 버튼으로는 “매번 물어봄”으로만 설정할 수 있어요. 허용하려면 보내기를 하나씩 따로 설정하세요.`;
+      case "pl":
+        return `Wysyłanie dociera do innych osób, więc naciśnięcie grupy ustawia wysyłanie tylko na „Pyta ciebie”. Zezwól na jedno wysyłanie w jego własnym wierszu.`;
+      case "pt-BR":
+        return `Um envio chega a outras pessoas, então tocar num grupo só define envios como “Pergunta a você”. Permita um envio na própria linha.`;
+      case "ru":
+        return `Отправка доходит до других людей, поэтому нажатие на группу ставит отправке только «Спрашивает вас». Разрешите отправку в её собственной строке.`;
+      case "vi":
+        return `Thao tác gửi đến người khác, nên một lần nhấn nhóm chỉ đặt thao tác gửi thành Hỏi bạn. Hãy cho phép từng thao tác gửi trên dòng riêng của nó.`;
+      case "zh-Hans":
+        return `发送会送达他人，因此按组设置只能把发送设为“询问你”。要允许某个发送，请单独设置它。`;
+      case "zh-Hant":
+        return `傳送會送達他人，因此按群組設定只能把傳送設為「詢問你」。要允許某個傳送，請單獨設定它。`;
+      case "en-XA":
+        return `[Å šéñð ŕéáçĥéš öţĥéŕ þéöþļé, šö á ĝŕöûþ þŕéšš öñļý šéţš šéñðš ţö Åšķš ýöû. Šéţ öñé šéñð öñ îţš öŵñ ţö áļļöŵ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A send reaches other people, so a group press only sets sends to Asks you. Set one send on its own to allow it.‬`;
+    }
+    return `A send reaches other people, so a group press only sets sends to Asks you. Set one send on its own to allow it.`;
+  }
   function integrationsMcpAdd(input2) {
     const name = input2.name;
     switch (currentLanguage()) {
@@ -169069,6 +169136,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Data`;
   }
+  function settingsIntegrationsDestructive() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مدمّر`;
+      case "de":
+        return `Zerstörend`;
+      case "es":
+        return `Destructiva`;
+      case "fr":
+        return `Destructive`;
+      case "ja":
+        return `破壊的`;
+      case "ko":
+        return `파괴적`;
+      case "pl":
+        return `Niszczące`;
+      case "pt-BR":
+        return `Destrutiva`;
+      case "ru":
+        return `Разрушительное`;
+      case "vi":
+        return `Phá hủy`;
+      case "zh-Hans":
+        return `破坏性`;
+      case "zh-Hant":
+        return `破壞性`;
+      case "en-XA":
+        return `[Ðéšţŕûçţîṽé ~~~~]`;
+      case "ar-XB":
+        return `‮Destructive‬`;
+    }
+    return `Destructive`;
+  }
   function settingsIntegrationsDirectionYesCount(input2) {
     const count = formatNumber(input2.count);
     switch (currentLanguage()) {
@@ -169355,6 +169455,561 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮A crewmate's write goes without asking when it names one whose words cover it.‬`;
     }
     return `A crewmate's write goes without asking when it names one whose words cover it.`;
+  }
+  function settingsIntegrationsFind() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ابحث عن إجراء`;
+      case "de":
+        return `Aktion finden`;
+      case "es":
+        return `Buscar una acción`;
+      case "fr":
+        return `Trouver une action`;
+      case "ja":
+        return `操作を検索`;
+      case "ko":
+        return `동작 찾기`;
+      case "pl":
+        return `Znajdź działanie`;
+      case "pt-BR":
+        return `Encontrar uma ação`;
+      case "ru":
+        return `Найти действие`;
+      case "vi":
+        return `Tìm thao tác`;
+      case "zh-Hans":
+        return `查找操作`;
+      case "zh-Hant":
+        return `尋找動作`;
+      case "en-XA":
+        return `[Ƒîñð áñ áçţîöñ ~~~~~]`;
+      case "ar-XB":
+        return `‮Find an action‬`;
+    }
+    return `Find an action`;
+  }
+  function settingsIntegrationsFindNone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يطابق أي إجراء.`;
+      case "de":
+        return `Keine Aktion passt.`;
+      case "es":
+        return `Ninguna acción coincide.`;
+      case "fr":
+        return `Aucune action ne correspond.`;
+      case "ja":
+        return `一致する操作はありません。`;
+      case "ko":
+        return `일치하는 동작이 없어요.`;
+      case "pl":
+        return `Żadne działanie nie pasuje.`;
+      case "pt-BR":
+        return `Nenhuma ação corresponde.`;
+      case "ru":
+        return `Ни одно действие не подходит.`;
+      case "vi":
+        return `Không có thao tác nào khớp.`;
+      case "zh-Hans":
+        return `没有匹配的操作。`;
+      case "zh-Hant":
+        return `沒有相符的動作。`;
+      case "en-XA":
+        return `[Ñö áçţîöñ ɱáţçĥéš. ~~~~~~]`;
+      case "ar-XB":
+        return `‮No action matches.‬`;
+    }
+    return `No action matches.`;
+  }
+  function settingsIntegrationsFindPlaceholder() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اسم أو كلمات`;
+      case "de":
+        return `Name oder Wörter`;
+      case "es":
+        return `Nombre o palabras`;
+      case "fr":
+        return `Nom ou mots`;
+      case "ja":
+        return `名前または語句`;
+      case "ko":
+        return `이름 또는 단어`;
+      case "pl":
+        return `Nazwa lub słowa`;
+      case "pt-BR":
+        return `Nome ou palavras`;
+      case "ru":
+        return `Название или слова`;
+      case "vi":
+        return `Tên hoặc từ khóa`;
+      case "zh-Hans":
+        return `名称或词语`;
+      case "zh-Hant":
+        return `名稱或字詞`;
+      case "en-XA":
+        return `[Ñáɱé öŕ ŵöŕðš ~~~~~]`;
+      case "ar-XB":
+        return `‮Name or words‬`;
+    }
+    return `Name or words`;
+  }
+  function settingsIntegrationsGroupAddedLater(input2) {
+    const rule = input2.rule;
+    switch (currentLanguage()) {
+      case "ar":
+        return `ما يُضاف لاحقًا: ${rule}`;
+      case "de":
+        return `Später hinzugefügte: ${rule}`;
+      case "es":
+        return `Añadidas después: ${rule}`;
+      case "fr":
+        return `Ajoutées plus tard : ${rule}`;
+      case "ja":
+        return `後から追加: ${rule}`;
+      case "ko":
+        return `나중에 추가됨: ${rule}`;
+      case "pl":
+        return `Dodane później: ${rule}`;
+      case "pt-BR":
+        return `Adicionadas depois: ${rule}`;
+      case "ru":
+        return `Добавленные позже: ${rule}`;
+      case "vi":
+        return `Thêm sau: ${rule}`;
+      case "zh-Hans":
+        return `之后添加的：${rule}`;
+      case "zh-Hant":
+        return `之後新增的：${rule}`;
+      case "en-XA":
+        return `[Åððéð ļáţéŕ: ${rule} ~~~~~]`;
+      case "ar-XB":
+        return `‮Added later: ‬${rule}`;
+    }
+    return `Added later: ${rule}`;
+  }
+  function settingsIntegrationsGroupAllDestructive() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كل إجراء مدمّر يحتفظ بقاعدته؛ اضبطه في سطره الخاص`;
+      case "de":
+        return `Jede zerstörende Aktion behält ihre eigene Regel; setze sie in ihrer eigenen Zeile`;
+      case "es":
+        return `Cada acción destructiva mantiene su propia regla; fíjala en su propia línea`;
+      case "fr":
+        return `Chaque action destructive garde sa propre règle ; réglez-la sur sa propre ligne`;
+      case "ja":
+        return `破壊的な操作はそれぞれ個別のルールのままです。各行で設定してください`;
+      case "ko":
+        return `파괴적인 동작은 각자의 규칙을 유지해요. 각 줄에서 설정하세요`;
+      case "pl":
+        return `Każde niszczące działanie zachowuje własną regułę; ustaw je w jego własnym wierszu`;
+      case "pt-BR":
+        return `Cada ação destrutiva mantém a própria regra; defina-a na própria linha`;
+      case "ru":
+        return `Каждое разрушительное действие сохраняет своё правило; задайте его в его собственной строке`;
+      case "vi":
+        return `Mỗi thao tác phá hủy giữ quy tắc riêng; hãy đặt trên dòng riêng của nó`;
+      case "zh-Hans":
+        return `每个破坏性操作保留各自的规则；请在它自己的行中设置`;
+      case "zh-Hant":
+        return `每個破壞性動作保留各自的規則；請在它自己的那一列設定`;
+      case "en-XA":
+        return `[Éáçĥ ðéšţŕûçţîṽé áçţîöñ ķééþš îţš öŵñ ŕûļé; šéţ îţ öñ îţš öŵñ ļîñé ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Each destructive action keeps its own rule; set it on its own line‬`;
+    }
+    return `Each destructive action keeps its own rule; set it on its own line`;
+  }
+  function settingsIntegrationsGroupChanges() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `التغييرات`;
+      case "de":
+        return `Ändern`;
+      case "es":
+        return `Cambios`;
+      case "fr":
+        return `Modifications`;
+      case "ja":
+        return `変更`;
+      case "ko":
+        return `변경`;
+      case "pl":
+        return `Zmiany`;
+      case "pt-BR":
+        return `Alterações`;
+      case "ru":
+        return `Изменения`;
+      case "vi":
+        return `Thay đổi`;
+      case "zh-Hans":
+        return `更改`;
+      case "zh-Hant":
+        return `變更`;
+      case "en-XA":
+        return `[Çĥáñĝéš ~~~]`;
+      case "ar-XB":
+        return `‮Changes‬`;
+    }
+    return `Changes`;
+  }
+  function settingsIntegrationsGroupDestructive(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `لا إجراء مدمّر`;
+          case "one":
+            return `إجراء مدمّر واحد يحتفظ بقاعدته`;
+          case "two":
+            return `إجراءان مدمّران يحتفظان بقاعدتيهما`;
+          case "few":
+            return `${count} إجراءات مدمّرة تحتفظ بقواعدها`;
+          case "many":
+            return `${count} إجراءً مدمّرًا يحتفظ بقواعده`;
+          default:
+            return `${count} إجراء مدمّر يحتفظ بقواعده`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} zerstörende behält ihre eigene Regel`;
+          default:
+            return `${count} zerstörende behalten ihre eigene Regel`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} destructiva mantiene su propia regla`;
+          case "many":
+            return `${count} de destructivas mantienen su propia regla`;
+          default:
+            return `${count} destructivas mantienen su propia regla`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} destructive garde sa propre règle`;
+          case "many":
+            return `${count} destructives gardent leur propre règle`;
+          default:
+            return `${count} destructives gardent leur propre règle`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `破壊的な${count}件は個別のルールのまま`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `파괴적인 동작 ${count}개는 각자의 규칙을 유지해요`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} niszczące zachowuje własną regułę`;
+          case "few":
+            return `${count} niszczące zachowują własne reguły`;
+          case "many":
+            return `${count} niszczących zachowuje własne reguły`;
+          default:
+            return `${count} niszczącego zachowuje własne reguły`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} destrutiva mantém a própria regra`;
+          case "many":
+            return `${count} de destrutivas mantêm a própria regra`;
+          default:
+            return `${count} destrutivas mantêm a própria regra`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} разрушительное сохраняет своё правило`;
+          case "few":
+            return `${count} разрушительных сохраняют свои правила`;
+          case "many":
+            return `${count} разрушительных сохраняют свои правила`;
+          default:
+            return `${count} разрушительного сохраняют свои правила`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} thao tác phá hủy giữ quy tắc riêng`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 个破坏性操作保留各自的规则`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 個破壞性動作保留各自的規則`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${count} ðéšţŕûçţîṽé ķééþš îţš öŵñ ŕûļé ~~~~~~~~~~~]`;
+          default:
+            return `[${count} ðéšţŕûçţîṽé ķééþ ţĥéîŕ öŵñ ŕûļé ~~~~~~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${count}‮ destructive keeps its own rule‬`;
+          default:
+            return `${count}‮ destructive keep their own rule‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${count} destructive keeps its own rule`;
+      default:
+        return `${count} destructive keep their own rule`;
+    }
+  }
+  function settingsIntegrationsGroupMixed(input2) {
+    const allowed = input2.allowed;
+    const count = input2.count;
+    switch (currentLanguage()) {
+      case "ar":
+        return `مختلط: ${allowed} من ${count} مسموح`;
+      case "de":
+        return `Gemischt: ${allowed} von ${count} erlaubt`;
+      case "es":
+        return `Mixto: ${allowed} de ${count} permitidas`;
+      case "fr":
+        return `Mixte : ${allowed} sur ${count} autorisées`;
+      case "ja":
+        return `混在：${count}件中${allowed}件を許可`;
+      case "ko":
+        return `혼합: ${count}개 중 ${allowed}개 허용`;
+      case "pl":
+        return `Mieszane: dozwolone ${allowed} z ${count}`;
+      case "pt-BR":
+        return `Misto: ${allowed} de ${count} permitidas`;
+      case "ru":
+        return `Смешанно: разрешено ${allowed} из ${count}`;
+      case "vi":
+        return `Hỗn hợp: cho phép ${allowed} trên ${count}`;
+      case "zh-Hans":
+        return `混合：${count} 个中允许 ${allowed} 个`;
+      case "zh-Hant":
+        return `混合：${count} 個中允許 ${allowed} 個`;
+      case "en-XA":
+        return `[Ṁîẋéð: ${allowed} öƒ ${count} áļļöŵéð ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Mixed: ‬${allowed}‮ of ‬${count}‮ allowed‬`;
+    }
+    return `Mixed: ${allowed} of ${count} allowed`;
+  }
+  function settingsIntegrationsGroupNoneOn() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `شغّل إجراءً لتغيير موافقة هذه المجموعة`;
+      case "de":
+        return `Schalte eine Aktion ein, um die Freigabe dieser Gruppe zu ändern`;
+      case "es":
+        return `Activa una acción para cambiar la aprobación de este grupo`;
+      case "fr":
+        return `Activez une action pour modifier l’approbation de ce groupe`;
+      case "ja":
+        return `このグループの承認方法を変更するには、操作をオンにしてください`;
+      case "ko":
+        return `이 그룹의 승인 방식을 바꾸려면 동작을 켜세요`;
+      case "pl":
+        return `Włącz działanie, aby zmienić sposób zatwierdzania tej grupy`;
+      case "pt-BR":
+        return `Ative uma ação para mudar a aprovação deste grupo`;
+      case "ru":
+        return `Включите действие, чтобы изменить одобрение этой группы`;
+      case "vi":
+        return `Bật một thao tác để thay đổi chế độ duyệt của nhóm này`;
+      case "zh-Hans":
+        return `打开一个操作后才能更改此组的批准方式`;
+      case "zh-Hant":
+        return `開啟一個動作後才能變更這個群組的核准方式`;
+      case "en-XA":
+        return `[Ţûŕñ áñ áçţîöñ öñ ţö çĥáñĝé ţĥîš ĝŕöûþ'š áþþŕöṽáļ ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Turn an action on to change this group's approval‬`;
+    }
+    return `Turn an action on to change this group's approval`;
+  }
+  function settingsIntegrationsGroupNote() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يضبط كل إجراء في هذه المجموعة، عدا الإجراءات المدمّرة`;
+      case "de":
+        return `Setzt jede Aktion dieser Gruppe, außer zerstörenden`;
+      case "es":
+        return `Fija cada acción de este grupo, salvo las destructivas`;
+      case "fr":
+        return `Règle chaque action de ce groupe, sauf les destructives`;
+      case "ja":
+        return `このグループのすべての操作を設定します（破壊的な操作を除く）`;
+      case "ko":
+        return `이 그룹의 모든 동작을 설정해요. 파괴적인 동작은 제외해요`;
+      case "pl":
+        return `Ustawia każde działanie w tej grupie oprócz niszczących`;
+      case "pt-BR":
+        return `Define todas as ações deste grupo, exceto as destrutivas`;
+      case "ru":
+        return `Задаёт каждое действие этой группы, кроме разрушительных`;
+      case "vi":
+        return `Đặt mọi thao tác trong nhóm này, trừ thao tác phá hủy`;
+      case "zh-Hans":
+        return `设置此组中的每个操作，破坏性操作除外`;
+      case "zh-Hant":
+        return `設定這個群組中的每個動作，破壞性動作除外`;
+      case "en-XA":
+        return `[Šéţš éṽéŕý áçţîöñ îñ ţĥîš ĝŕöûþ, éẋçéþţ ðéšţŕûçţîṽé öñéš ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Sets every action in this group, except destructive ones‬`;
+    }
+    return `Sets every action in this group, except destructive ones`;
+  }
+  function settingsIntegrationsGroupNoteSends() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الإرسال يصل إلى أشخاص آخرين، لذا يضبطها هذا كلها على «يسألك»؛ اسمح بواحد في سطره الخاص`;
+      case "de":
+        return `Senden erreicht andere Menschen, daher setzt dies alle auf „Fragt dich“; erlaube eine in ihrer eigenen Zeile`;
+      case "es":
+        return `Los envíos llegan a otras personas, así que esto los fija todos en «Te pregunta»; permite uno en su propia línea`;
+      case "fr":
+        return `Les envois atteignent d’autres personnes : ceci les règle tous sur « Vous demande » ; autorisez-en un sur sa propre ligne`;
+      case "ja":
+        return `送信はほかの人に届くため、すべて「確認する」に設定します。許可するときは各行で個別に設定してください`;
+      case "ko":
+        return `보내기는 다른 사람에게 닿으므로 모두 “매번 물어봄”으로 설정해요. 허용하려면 각 줄에서 따로 설정하세요`;
+      case "pl":
+        return `Wysyłanie dociera do innych osób, więc to ustawia wszystkie na „Pyta ciebie”; zezwól na jedno w jego własnym wierszu`;
+      case "pt-BR":
+        return `Envios chegam a outras pessoas, então isto define todos como “Pergunta a você”; permita um na própria linha`;
+      case "ru":
+        return `Отправка доходит до других людей, поэтому это ставит всем «Спрашивает вас»; разрешите одно в его собственной строке`;
+      case "vi":
+        return `Thao tác gửi đến người khác, nên mục này đặt tất cả thành Hỏi bạn; hãy cho phép từng thao tác trên dòng riêng của nó`;
+      case "zh-Hans":
+        return `发送会送达他人，因此这里会把它们全部设为“询问你”；要允许某个发送，请在它自己的行中设置`;
+      case "zh-Hant":
+        return `傳送會送達他人，因此這裡會把它們全部設為「詢問你」；要允許某個傳送，請在它自己的那一列設定`;
+      case "en-XA":
+        return `[Šéñðš ŕéáçĥ öţĥéŕ þéöþļé, šö ţĥîš šéţš ţĥéɱ áļļ ţö Åšķš ýöû; áļļöŵ öñé öñ îţš öŵñ ļîñé ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Sends reach other people, so this sets them all to Asks you; allow one on its own line‬`;
+    }
+    return `Sends reach other people, so this sets them all to Asks you; allow one on its own line`;
+  }
+  function settingsIntegrationsGroupReads() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `القراءة`;
+      case "de":
+        return `Lesen`;
+      case "es":
+        return `Lecturas`;
+      case "fr":
+        return `Lectures`;
+      case "ja":
+        return `読み取り`;
+      case "ko":
+        return `읽기`;
+      case "pl":
+        return `Odczyt`;
+      case "pt-BR":
+        return `Leituras`;
+      case "ru":
+        return `Чтение`;
+      case "vi":
+        return `Đọc`;
+      case "zh-Hans":
+        return `读取`;
+      case "zh-Hant":
+        return `讀取`;
+      case "en-XA":
+        return `[Ŕéáðš ~~]`;
+      case "ar-XB":
+        return `‮Reads‬`;
+    }
+    return `Reads`;
+  }
+  function settingsIntegrationsGroupRuleLabel(input2) {
+    const group = input2.group;
+    const rule = input2.rule;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${group}: ${rule}`;
+      case "de":
+        return `${group}: ${rule}`;
+      case "es":
+        return `${group}: ${rule}`;
+      case "fr":
+        return `${group} : ${rule}`;
+      case "ja":
+        return `${group}：${rule}`;
+      case "ko":
+        return `${group}: ${rule}`;
+      case "pl":
+        return `${group}: ${rule}`;
+      case "pt-BR":
+        return `${group}: ${rule}`;
+      case "ru":
+        return `${group}: ${rule}`;
+      case "vi":
+        return `${group}: ${rule}`;
+      case "zh-Hans":
+        return `${group}：${rule}`;
+      case "zh-Hant":
+        return `${group}：${rule}`;
+      case "en-XA":
+        return `[${group}: ${rule} ~]`;
+      case "ar-XB":
+        return `${group}‮: ‬${rule}`;
+    }
+    return `${group}: ${rule}`;
+  }
+  function settingsIntegrationsGroupSends() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الإرسال`;
+      case "de":
+        return `Senden`;
+      case "es":
+        return `Envíos`;
+      case "fr":
+        return `Envois`;
+      case "ja":
+        return `送信`;
+      case "ko":
+        return `보내기`;
+      case "pl":
+        return `Wysyłanie`;
+      case "pt-BR":
+        return `Envios`;
+      case "ru":
+        return `Отправка`;
+      case "vi":
+        return `Gửi`;
+      case "zh-Hans":
+        return `发送`;
+      case "zh-Hant":
+        return `傳送`;
+      case "en-XA":
+        return `[Šéñðš ~~]`;
+      case "ar-XB":
+        return `‮Sends‬`;
+    }
+    return `Sends`;
   }
   function settingsIntegrationsHomeLine(input2) {
     formatNumber(input2.count);
@@ -251983,6 +252638,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     integrationsGoogleTurnOnSteps,
     integrationsGoogleWithoutDrive,
     integrationsGoogleWithoutDriveDetail,
+    integrationsGroupNone,
+    integrationsGroupSendsAsk,
     integrationsMcpAdd,
     integrationsMcpBlocked,
     integrationsMcpBlockedDetail,
@@ -254214,12 +254871,27 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsIntegrationsConnectionsTitle,
     settingsIntegrationsCopying,
     settingsIntegrationsData,
+    settingsIntegrationsDestructive,
     settingsIntegrationsDirectionYesCount,
     settingsIntegrationsDirectionYesEverywhere,
     settingsIntegrationsDirectionYesOpen,
     settingsIntegrationsDirectionYesProject,
     settingsIntegrationsDirectionYeses,
     settingsIntegrationsDirectionYesesNote,
+    settingsIntegrationsFind,
+    settingsIntegrationsFindNone,
+    settingsIntegrationsFindPlaceholder,
+    settingsIntegrationsGroupAddedLater,
+    settingsIntegrationsGroupAllDestructive,
+    settingsIntegrationsGroupChanges,
+    settingsIntegrationsGroupDestructive,
+    settingsIntegrationsGroupMixed,
+    settingsIntegrationsGroupNoneOn,
+    settingsIntegrationsGroupNote,
+    settingsIntegrationsGroupNoteSends,
+    settingsIntegrationsGroupReads,
+    settingsIntegrationsGroupRuleLabel,
+    settingsIntegrationsGroupSends,
     settingsIntegrationsHomeLine,
     settingsIntegrationsHomeLineNone,
     settingsIntegrationsIntro,
@@ -258739,6 +259411,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "integrationsGoogleTurnOnSteps": [],
     "integrationsGoogleWithoutDrive": [],
     "integrationsGoogleWithoutDriveDetail": [],
+    "integrationsGroupNone": ["name"],
+    "integrationsGroupSendsAsk": [],
     "integrationsMcpAdd": ["name"],
     "integrationsMcpBlocked": [],
     "integrationsMcpBlockedDetail": [],
@@ -260970,12 +261644,27 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsIntegrationsConnectionsTitle": [],
     "settingsIntegrationsCopying": [],
     "settingsIntegrationsData": [],
+    "settingsIntegrationsDestructive": [],
     "settingsIntegrationsDirectionYesCount": ["count"],
     "settingsIntegrationsDirectionYesEverywhere": [],
     "settingsIntegrationsDirectionYesOpen": [],
     "settingsIntegrationsDirectionYesProject": ["project"],
     "settingsIntegrationsDirectionYeses": [],
     "settingsIntegrationsDirectionYesesNote": [],
+    "settingsIntegrationsFind": [],
+    "settingsIntegrationsFindNone": [],
+    "settingsIntegrationsFindPlaceholder": [],
+    "settingsIntegrationsGroupAddedLater": ["rule"],
+    "settingsIntegrationsGroupAllDestructive": [],
+    "settingsIntegrationsGroupChanges": [],
+    "settingsIntegrationsGroupDestructive": ["count"],
+    "settingsIntegrationsGroupMixed": ["allowed", "count"],
+    "settingsIntegrationsGroupNoneOn": [],
+    "settingsIntegrationsGroupNote": [],
+    "settingsIntegrationsGroupNoteSends": [],
+    "settingsIntegrationsGroupReads": [],
+    "settingsIntegrationsGroupRuleLabel": ["group", "rule"],
+    "settingsIntegrationsGroupSends": [],
     "settingsIntegrationsHomeLine": ["count", "hosts"],
     "settingsIntegrationsHomeLineNone": [],
     "settingsIntegrationsIntro": [],
@@ -272016,6 +272705,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     "delete-outside": ["destructive", "Deletes saved Google or X content"],
     "integration-settings": true,
     "integration-action-rule": ["consent", "An action's allowance is the captain's consent"],
+    "integration-group-rule": ["consent", "A group's allowance is the captain's consent"],
     hooks: ["consent", "Only the captain's click in Settings turns a hook on"],
     "integration-key": ["credential", "An integration's key"],
     "integration-check": true,
