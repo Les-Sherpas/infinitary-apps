@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "move-keeps-kept-jobs",
+      "kind": "fix",
+      "area": "devices",
+      "title": "Moving a task off a computer keeps the jobs you asked to keep running",
+      "body": "When you move a started task off a computer that runs work, a job you asked it to keep running there, such as a nightly backup, now keeps running and is listed under Kept running in Settings → Automation. The task's own close then decides it, as for any job you keep: a merge keeps it running, and a discard removes it from that computer. Before, the move removed the job there. The crewmate also hears what its stops did on the computer it left, so it can start a server again where the task runs now.",
+      "noPicture": "No view changed how it looks: Kept running and the task's timeline show the job as they show any kept job, and only a move between two computers puts it there.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

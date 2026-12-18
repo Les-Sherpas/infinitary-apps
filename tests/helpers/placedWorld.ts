@@ -269,6 +269,7 @@ export function startHome(
     | "personal"
     | "build"
     | "pictures"
+    | "leftovers"
   > & {
     /** A task that moves home runs its conversation here on real Pi. */
     runsHere?: boolean;
@@ -313,6 +314,7 @@ export function startHome(
     ...(extra.personal ? { personal: extra.personal } : {}),
     ...(extra.build ? { build: extra.build } : {}),
     ...(extra.pictures ? { pictures: true } : {}),
+    ...(extra.leftovers ? { leftovers: true } : {}),
     ...(extra.runsHere
       ? {
           here:
@@ -484,7 +486,8 @@ export async function world(
      * The computer gives its crewmates the stops command over that task
      * channel and runs a closed task's stops and keeps at its close order,
      * as the work mode does (docs/leftover-programs.md, "On a computer that
-     * runs work"); otherwise a close there sweeps nothing.
+     * runs work"), and the home sweeps its own side of each close
+     * (`startPlacedHome`'s `leftovers`); otherwise a close sweeps nothing.
      */
     leftovers?: boolean;
     /**

@@ -1,6 +1,6 @@
 import { speaksTempCleanup } from "@shared/contractFeatures";
 import type { KeptFilesKeep } from "@shared/keptFiles";
-import { keepsAtClose, leftoversOf } from "@shared/leftoverPrograms";
+import { keepsAtClose, type LeftoversReport, leftoversOf } from "@shared/leftoverPrograms";
 import { type WorkOrderResponse, workOrders } from "@shared/work";
 import type { TaskRetentionFields } from "../storage/taskRecords";
 import type { KeptJobs } from "../tasks/keptJobs";
@@ -24,6 +24,13 @@ export type PlacedClosesOptions = {
   keptJobs: KeptJobs;
   /** Whether the computer's close order runs the task's stops and answers its report. */
   listsStops: (deviceId: string) => boolean;
+  /**
+   * A close there of a task that is still open, so it runs elsewhere now,
+   * did something its crewmate should hear: what ran or ended there and
+   * what keeps running (`TaskMoves.tellLeftComputer`). `order` names the
+   * close order, which the crewmate hears once.
+   */
+  leftComputer?: (task: string, deviceId: string, report: LeftoversReport, order: string) => void;
   log: (line: string) => void;
 };
 
@@ -94,19 +101,23 @@ export class PlacedCloses {
    * major runs the task's stops and ends the programs holding its folders there
    * first, or hands its stops to the task on that computer that carries its
    * work on, and its answer's report goes on the task's timeline once
-   * (docs/leftover-programs.md, "On a computer that runs work").
+   * (docs/leftover-programs.md, "On a computer that runs work"). A task
+   * still open, as after a move off that computer, keeps its kept jobs
+   * running there until its own close decides them, and its crewmate hears
+   * what the close did there.
    */
   async closeThere(deviceId: string, task: string, orderId = `close:${task}`): Promise<unknown> {
     const stops = this.options.listsStops(deviceId);
     const carrier = stops ? this.carrierThere(task, deviceId) : undefined;
     const record = stops ? this.options.tasks.get(task) : undefined;
     const startedAt = record?.startedAt;
-    // A merged or answered close keeps the task's kept jobs running there;
-    // any other close, a move's or one whose record is gone, removes them,
-    // as the computer does when the order says nothing.
-    const keeps =
-      (record?.status === "done" || record?.status === "dropped") &&
-      keepsAtClose(record.closedReason) === "keep";
+    // A task still open goes on elsewhere, as after a move off that computer:
+    // its kept jobs keep running there, and its own close decides them.
+    const open = record !== undefined && !TaskService.isClosed(record);
+    // A merged or answered close keeps them running there too; any other
+    // close, or one whose record is gone, removes them, as the computer
+    // does when the order says nothing.
+    const keeps = open || (record !== undefined && keepsAtClose(record.closedReason) === "keep");
     const answer = await this.options.devices.ask(deviceId, "inf:session:close", [
       {
         orderId,
@@ -140,6 +151,7 @@ export class PlacedCloses {
           computer: deviceId,
           task,
           key: this.options.tasks.get(task)?.key ?? task,
+          ...(open ? { untilClose: true as const } : {}),
         });
       } catch (caught) {
         // The close's line already names each kept job; the order's answer still goes back.
@@ -147,6 +159,8 @@ export class PlacedCloses {
           `could not record the kept jobs of ${task}: ${caught instanceof Error ? caught.message : String(caught)}`,
         );
       }
+    if (open && report && toldToCrewmate(report))
+      this.options.leftComputer?.(task, deviceId, report, orderId);
     return answer;
   }
 
@@ -157,4 +171,19 @@ export class PlacedCloses {
     if (!carrier || carrier.deviceId !== deviceId) return undefined;
     return { task: carrier.id, key: carrier.key || carrier.id };
   }
+}
+
+/**
+ * What a close there did that the crewmate of a task running elsewhere now
+ * should hear: a stop that ran or did not, a program it ended or that
+ * survived, or a job that keeps running. Whether its folders could be read
+ * says nothing about its work.
+ */
+function toldToCrewmate(report: LeftoversReport): boolean {
+  return (
+    report.stops.length > 0 ||
+    report.programs.length > 0 ||
+    (report.kept?.length ?? 0) > 0 ||
+    (report.removed?.length ?? 0) > 0
+  );
 }

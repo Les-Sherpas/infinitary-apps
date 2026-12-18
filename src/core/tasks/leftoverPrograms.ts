@@ -20,7 +20,7 @@ import { processRoots } from "../placed/processRoots";
 import { hostPlatform } from "../platform";
 import { removeAll } from "../removeWhole";
 import type { TaskRecord } from "../storage/taskRecords";
-import { type KeptJobs, keptJobsAt } from "./keptJobs";
+import { type KeptJob, type KeptJobs, keptJobsAt } from "./keptJobs";
 import { keepLeftovers, LeftBehindHere, type LeftBehindOptions } from "./leftBehind";
 import { handOverStops, takeKeeps, takeStops } from "./taskStops";
 import { TEMP_DIR_NAME } from "./taskTemp";
@@ -334,6 +334,12 @@ export type LeftoverProgramsOptions = {
   crewmatesDir: string;
   /** The home's record of the jobs closes kept running; at `<userData>/kept` when absent. */
   keptJobs?: KeptJobs;
+  /**
+   * Runs a recorded job's remove where it runs, as Kept running's Remove
+   * does (`KeptRunning.remove`), saying how it went; for the jobs a task
+   * left running on a computer it moved off, which its discard removes.
+   */
+  removeKept?: (job: KeptJob, say: (text: string) => void) => Promise<{ removed: boolean }>;
   pauses?: DiskPauses;
   tasks: TasksPart;
   stopTimeMs?: number;
@@ -478,6 +484,44 @@ export class LeftoverPrograms {
         `could not record the kept jobs of ${taskId}: ${caught instanceof Error ? caught.message : String(caught)}`,
       );
     }
+    await this.closeKeptElsewhere(record, carrier).catch((caught: unknown) =>
+      this.options.log?.(
+        // i18n-exempt: a log line, never shown to a person
+        `could not close the jobs ${taskId} kept on computers it left: ${caught instanceof Error ? caught.message : String(caught)}`,
+      ),
+    );
+  }
+
+  /**
+   * The jobs the task left running on a computer it moved off while still
+   * open (`KeptJobs.untilClose`), decided as its close decides the keeps it
+   * holds (docs/leftover-programs.md, "A job the captain asked to keep"):
+   * a task carried on hands them to the task that goes on, wherever that
+   * runs; a merged or answered close keeps them; any other runs each one's
+   * remove where it runs, and one that did not finish stays under Kept
+   * running with how it went.
+   */
+  private async closeKeptElsewhere(
+    record: TaskRecord,
+    carrier: TaskRecord | undefined,
+  ): Promise<void> {
+    const jobs = this.keptJobs.untilClose(record.id);
+    if (jobs.length === 0) return;
+    if (carrier) {
+      this.keptJobs.settle(record.id, { task: carrier.id, key: carrier.key || carrier.id });
+      return;
+    }
+    const remove = this.options.removeKept;
+    if (remove && keepsAtClose(record.closedReason) === "remove")
+      for (const job of jobs) {
+        let said: string | undefined;
+        const { removed } = await remove(job, (text) => {
+          said = text;
+        });
+        // One that stays listed is news: it may still run on that computer.
+        if (said) this.options.tasks.note(record.id, said, { news: !removed });
+      }
+    this.keptJobs.settle(record.id);
   }
 }
 
@@ -486,10 +530,12 @@ export function leftoverProgramsAt(
   crewmatesDir: string,
   keptJobs: KeptJobs,
   tasks: LeftoverProgramsOptions["tasks"],
+  removeKept: NonNullable<LeftoverProgramsOptions["removeKept"]>,
 ): LeftoverPrograms {
   return new LeftoverPrograms({
     crewmatesDir,
     keptJobs,
+    removeKept,
     pauses: diskPausesAt(dirname(crewmatesDir)),
     tasks,
     log: (line) => console.warn(`[leftovers] ${line}`),

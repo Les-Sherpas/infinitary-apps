@@ -32,6 +32,8 @@ export function servePlacedToCrew({
     letGo: (taskId, now) =>
       now ? supervisor.placedLetGo(taskId, undefined, now) : supervisor.placedLetGo(taskId),
     awayCopyKept: (taskId) => supervisor.moves.tellAwayCopies(taskId),
+    leftComputer: (taskId, deviceId, report, order) =>
+      supervisor.moves.tellLeftComputer(taskId, deviceId, report, order),
     workHome: () => supervisor.placedWorkHome(),
     letGoUpdate: (deviceId) =>
       supervisor.updates.letGoReturned(deviceId, saveThereFor(workDevices, deviceId)),

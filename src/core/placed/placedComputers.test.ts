@@ -663,8 +663,14 @@ describe("a closed task's files on a computer that runs work", () => {
     const closes = asked.mock.calls
       .filter(([, channel]) => channel === "inf:session:close")
       .map(([, , request]) => (request as unknown[])[0]);
+    // The task is still open, so the close keeps its kept jobs running there (INF-15290).
     expect(closes).toEqual([
-      { orderId: expect.stringMatching(/^move-close:t-moved:/), task: "t-moved", startedAt },
+      {
+        orderId: expect.stringMatching(/^move-close:t-moved:/),
+        task: "t-moved",
+        startedAt,
+        keeps: "keep",
+      },
     ]);
     expect(
       home.tasks

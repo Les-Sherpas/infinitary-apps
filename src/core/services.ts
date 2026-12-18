@@ -134,7 +134,7 @@ import { startHomeCrewRecords } from "./tasks/homeCrewRecords";
 import { startHomeTaskFiles } from "./tasks/homeTaskFiles";
 import { startHomeTaskProtocol } from "./tasks/homeTaskProtocol";
 import { startHomeWorkPresentation } from "./tasks/homeWorkPresentation";
-import { keptRunningAt } from "./tasks/keptRunning";
+import { keptJobId, keptRunningAt } from "./tasks/keptRunning";
 import { leftoverProgramsAt } from "./tasks/leftoverPrograms";
 import { TaskService } from "./tasks/taskService";
 import { startTerminalSteps } from "./terminalStep/startTerminalSteps";
@@ -858,9 +858,18 @@ export async function createServices(
       decisions,
       knowledge,
     });
+  // The jobs the captain asked to keep, run where each runs (docs/leftover-programs.md, "Kept running").
+  const keptRunning = keptRunningAt(placed.keptJobs, workDevices, devices, homeName);
   // What a closed task left running on this Mac stops at its close, before
-  // its working copy and temporary folder go (docs/leftover-programs.md).
-  const leftoverPrograms = leftoverProgramsAt(paths.crewmatesDir, placed.keptJobs, tasks);
+  // its working copy and temporary folder go (docs/leftover-programs.md);
+  // a job it left running on a computer it moved off is removed there when
+  // its close removes keeps.
+  const leftoverPrograms = leftoverProgramsAt(
+    paths.crewmatesDir,
+    placed.keptJobs,
+    tasks,
+    (job, say) => keptRunning.remove(keptJobId(job), { say }),
+  );
   const leftBehind = leftoverPrograms.leftBehind(() => loadLine.snapshot().runs);
   // Where the captain's input comes from, for a crewmate's card that needs
   // them at a named computer (docs/devices.md, "Where the captain is").
@@ -1717,7 +1726,7 @@ export async function createServices(
     automaticPlacement,
     computerDirections,
     placed,
-    keptRunning: keptRunningAt(placed.keptJobs, workDevices, devices, homeName),
+    keptRunning,
     leftovers: leftoverPrograms,
     deviceSignIns,
     webSearchKeys,
