@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "github-write-one-card",
+      "kind": "improvement",
+      "area": "crewmates",
+      "title": "A crewmate's change on GitHub asks on the same approval card, however it makes it",
+      "body": "A crewmate's change on GitHub, GitLab or Bitbucket that waits for you, such as an issue in another repository, now comes on Infinitary's approval card with the crewmate's reason and the usual choices: Only this time, Allow for this task, Always allow here and Not now. Your yes covers its later changes there however it makes them, and Allow for this task carries to a task that takes over its work. Settings, Integrations also lists each project whose directions can let a change go.",
+      "picture": {
+        "dark": "github-write-one-card-dark.webp",
+        "light": "github-write-one-card-light.webp",
+        "alt": "An approval card asking to change something on GitHub in octo/website, with the crewmate's reason, above Not now, Only this time, Allow for this task and Always allow here."
+      },
+      "docsSite": ["integrations", "an-intake-round"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
