@@ -321,6 +321,11 @@ Its description is fixed, "Read one of the server's resources by its address.", 
 A server that lists none keeps the action, its offer reading "Its resources now: none.", and `mcp-no-resources.json`, 0600 beside `mcp.json`, names it only while that lasts, since the empty list alone cannot tell it from a server that declares no resources; a server that stops declaring resources loses the action, which ends its yeses as any action gone does.
 A yes saved by an earlier build, whose description named the addresses, carries over once: the action's `earlier` holds that wording for the resources offered now, and `reconcileRows` saves a grant that matches it again under the fixed description; a task's allowance and a waiting ask that match it hold too (`signatureHolds`).
 Its reads and changes follow the same per-action rule ("The rules").
+A tool's answer reads as its text blocks; its image and audio blocks, and the blob of an embedded resource or a `read_resource` answer, are kept as bytes beside those words (`IntegrationAnswer.parts`, #1957).
+For a crewmate the service saves each into the task's hand-over folder, as Gmail's `save_attachment` does (`answerWithMedia` in `deliveredFile.ts`), and the answer names its name, type, size and path where it stood, so a crewmate opens a picture with its file reader; a tool's file is named after the tool, its kind and its place in the answer, and a resource's after its address.
+One past 25 MB (`ANSWER_MEDIA_BYTES`) is not saved and its size is said instead.
+The first mate reads that it was not shown and that a crewmate's call saves it; a panel and an unsafe data reader read only that it was not shown, and a crewmate whose computer cannot take the file reads why (`IntegrationsServiceOptions.files.refusal`).
+A failed call's media is never saved.
 Every page of the tool and resource lists is kept, without a total-action row cutoff, on addition and refresh.
 Existing tools keep their action names and approval rules when the list grows; new actions start by asking.
 The list is read again each time the program starts, and Check now starts it again.

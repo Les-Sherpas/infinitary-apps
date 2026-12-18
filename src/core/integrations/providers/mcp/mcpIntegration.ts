@@ -1566,7 +1566,7 @@ export function mcpIntegration(
         const { uri } = input as { uri: string };
         const linked = await linkOf(id);
         const link = linked();
-        return { text: resourceAnswer(await link.client.readResource({ uri })) };
+        return resourceAnswer(await link.client.readResource({ uri }));
       }
       const service = serviceOf(server);
       const tool = offeredTools(server, service).find((entry) => entry.action === action);
@@ -1606,7 +1606,9 @@ export function mcpIntegration(
         throw new IntegrationOutcomeUnknown(error instanceof Error ? error.message : String(error));
       }
       // X passes its API's 402 on in the tool's own failed answer.
-      return service === "x" ? credits.answered(id, server.name, result) : toolAnswer(result);
+      return service === "x"
+        ? credits.answered(id, server.name, result)
+        : toolAnswer(result, tool.tool);
     },
 
     look: async (id, event, cursor, filter): Promise<IntegrationLook> => {
