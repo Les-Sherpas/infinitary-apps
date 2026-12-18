@@ -1,0 +1,20 @@
+{
+  "entries": [
+    {
+      "id": "phone-record-way-back-right-to-left",
+      "kind": "fix",
+      "area": "tasks",
+      "title": "In Arabic, a task's way back on an open iPhone Duo points the right way",
+      "body": "On an open iPhone Duo, a task you open from the Tasks panel shows in the panel's place, under a Tasks button that takes you back to the list. In a right-to-left language such as Arabic, that button's arrow now points right, toward the start of the line, as a card's own way back does. Before, it pointed left.",
+      "picture": {
+        "dark": "phone-record-way-back-right-to-left-dark.webp",
+        "light": "phone-record-way-back-right-to-left-light.webp",
+        "alt": "An open iPhone Duo in Arabic showing a task in the Tasks panel's place, with the arrow of its Tasks button pointing right"
+      },
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}
