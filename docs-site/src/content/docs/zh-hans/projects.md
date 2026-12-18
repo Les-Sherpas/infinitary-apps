@@ -19,7 +19,7 @@ source:
   "#how-changes-reach-your-project":
     "e671258aa3097ca0"
   "#settings-from-a-projects-files":
-    "4ec23274f83c72d3"
+    "082a97436fcc7e45"
   "#the-accounts-a-project-uses":
     "6b0171e915a198d4"
   "#remove-a-project":
@@ -263,7 +263,7 @@ Infinitary 重新启动后会记住你的聚焦。
 
 仓库可以在默认分支的 `.infinitary/settings.json` 中设置自己的**范围**、**把关**、**要求拉取请求检查**和**工作分支**，让参与它的每个人共用这些设置。
 文件指定的设置会显示在项目页面上，附带它来自的文件和版本，并且只能在文件中更改。
-不是你亲自合并的更改会在项目页面上等待**应用**。
+不是 Infinitary 合并的更改会在项目页面上等待**应用**。
 每项设置、示例以及哪些内容留在设置中，请参阅[项目文件](/zh-hans/project-files/)。
 
 ## 项目使用的账户 {#the-accounts-a-project-uses}

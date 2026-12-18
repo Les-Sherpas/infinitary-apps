@@ -17,7 +17,7 @@
       "title": "A change merged on its own takes effect like one you merged",
       "body": "A change to a project's .infinitary folder that Infinitary merges on its own, because the project merges on its own or a direction allows it, now takes effect at once, just like one you merged with its merge card. Before, its settings and automations waited for you to choose Apply. A change merged outside Infinitary still waits for Apply.",
       "noPicture": "No view changes: the project's page already shows settings taken from the file; a change merged on its own now reaches that state without Apply.",
-      "docsSite": ["project-files", "automation"],
+      "docsSite": ["project-files", "automation", "projects"],
       "provenance": { "origin": "change" }
     }
   ],

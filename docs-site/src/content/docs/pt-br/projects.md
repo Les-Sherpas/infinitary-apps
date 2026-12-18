@@ -19,7 +19,7 @@ source:
   "#how-changes-reach-your-project":
     "e671258aa3097ca0"
   "#settings-from-a-projects-files":
-    "4ec23274f83c72d3"
+    "082a97436fcc7e45"
   "#the-accounts-a-project-uses":
     "6b0171e915a198d4"
   "#remove-a-project":
@@ -263,7 +263,7 @@ Mude a linha e pressione **Salvar**, ou desligue a chave para deixá-la de fora.
 
 Um repositório pode definir seu próprio **Escopo**, **Cuidado**, **Exigir verificações nas solicitações de pull** e **Branch de trabalho** em `.infinitary/settings.json` no seu branch padrão, para que todos que trabalham nele os compartilhem.
 Um ajuste que o arquivo nomeia aparece na página do projeto com o arquivo e a versão de onde veio, e só muda no arquivo.
-Uma alteração que você não mesclou espera por **Aplicar** na página do projeto.
+Uma alteração que o Infinitary não mesclou espera por **Aplicar** na página do projeto.
 Veja [Arquivos do projeto](/pt-br/project-files/) para cada ajuste, um exemplo e o que fica em Ajustes.
 
 ## As contas de um projeto {#the-accounts-a-project-uses}

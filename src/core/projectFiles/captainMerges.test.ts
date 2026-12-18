@@ -204,3 +204,39 @@ it.each([
     ]);
   },
 );
+
+// Intent: INF-14974, "Autonomy merges should count the same as merges I
+// clicked myself": the first mate's own merge of a pull request, with no
+// standing approval, under the project's autonomy, counts as the
+// captain's; the same pull request found already merged on the host, which
+// the app did not send, does not. Through the real settle and change record.
+it.each([
+  { who: "the first mate's own merge under autonomy", already: false, counted: true },
+  { who: "a merge found already made on the host", already: true, counted: false },
+] as const)(
+  "a pull request $who: counted only when the app sent it",
+  async ({ already, counted }) => {
+    const world = settleWorld();
+    world.live.autonomy = true;
+    world.merge = async (guard) => {
+      expect(guard).toBeUndefined();
+      return {
+        ok: true,
+        text: "Merged on GitHub.",
+        receipt: { head: SETTLE_HEAD, sha: AUTONOMY_SHA, ...(already ? { already } : {}) },
+      };
+    };
+
+    await expect(world.settle.settleTaskDetailed(TASK, "merge-pr")).resolves.toMatchObject({
+      ok: true,
+    });
+
+    expect(world.tasks.get(TASK)).toMatchObject({ status: "done", closedReason: "merged" });
+    const changes = new ChangeStore(world.db).list();
+    expect(changes.find((change) => change.taskId === TASK)?.receipt).toMatchObject({
+      outcome: "merged",
+      sha: AUTONOMY_SHA,
+    });
+    expect(captainMergeCommits(changes, "project")).toEqual(counted ? [{ sha: AUTONOMY_SHA }] : []);
+  },
+);

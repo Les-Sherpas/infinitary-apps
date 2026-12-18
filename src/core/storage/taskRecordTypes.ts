@@ -703,6 +703,13 @@ export type TaskDelivery = {
    * "Which text runs").
    */
   landedBy?: "captain";
+  /**
+   * Set when the app itself sent the merge of a pull request that left the
+   * default branch at `mergedSha`, by any sender, as against a merge it
+   * found already made on the host. Project files count such a merge as the
+   * captain's (docs/project-files.md, "Which text runs").
+   */
+  mergedByApp?: true;
   /** Receipt of a merge this app sent under a direction. Evidence only; never read by the merge gate. */
   mergedByDirection?: DirectionApproval;
   /**

@@ -1021,6 +1021,7 @@ Proof for a different committed version remains readable, with its scenario resu
 ## First tag of merged work
 
 The delivery evidence keeps `mergedSha` from the forge's merge receipt, or for a local merge the commit it left the default branch at, distinct from the proposed branch's `headSha`; on a plain Git host, whose merge is a push of the branch head, it is that head.
+A pull request merge the app sent, by any sender, also keeps `mergedByApp`, which project files read with `mergedSha` as a merge counting as the captain's; a merge the app found already made on the host leaves it out.
 A local merge also keeps `landedFrom`, the commit the default branch stood at before it, which project files read with `mergedSha` as a merge counting as the captain's (`docs/project-files.md`, "Which text runs"), and `landedBy` when the captain's own merge card press sent it; a branch already merged by hand names none of the three.
 A merged or locally landed task's by-key `tasks` read exposes `merge_commit` when known; a list row carries neither it nor `first_tag`, and a list read runs no git.
 It also gives `first_tag`, the earliest of the project's tags whose history holds the merge commit, worked out by the same reader as a tag wait (`TagReader`, `src/core/workspace/tagReader.ts`; "A tag wait"), so both give one answer.

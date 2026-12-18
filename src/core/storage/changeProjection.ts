@@ -603,11 +603,12 @@ function receiptOf(
         : {}),
       // Every merge the app made counts as the captain's for project files,
       // whoever sent it (INF-14974): an approval's receipt, a review the app
-      // merged, or a local land that brought this commit in.
+      // merged, a pull request merge the app sent, or a local land that
+      // brought this commit in.
       ...(authorization?.receipt ||
       reviewed?.by === "captain" ||
       reviewed?.approved ||
-      (sha && finished?.landedFrom && finished.mergedSha === sha)
+      (sha && finished?.mergedSha === sha && (finished.landedFrom || finished.mergedByApp))
         ? { approved: true as const }
         : {}),
       // A merge that kept its task open has no merging close: the reading
