@@ -7335,6 +7335,10 @@
 "taskRecordCrewRefusedNote" = "Seu imediato leu o relatório desta tarefa como uma recusa da conta pelo %1$@. Essa conta não recebe trabalho novo da tripulação, e o que já está nela espera, até você retomá-la.";
 "taskRecordLeftBacklogHeldFirstmate" = "Seu imediato iniciou esta tarefa de novo a partir do seu backlog. O app parou de forma inesperada duas vezes durante a vez dela, então a vez continua retida até seu imediato orientá-la, reiniciá-la ou movê-la.";
 "taskRecordLeftBacklogHeldYou" = "Você iniciou esta tarefa de novo a partir do seu backlog. O app parou de forma inesperada duas vezes durante a vez dela, então a vez continua retida até seu imediato orientá-la, reiniciá-la ou movê-la.";
+"taskRecordRenewedBoth" = "Ela passou para uma nova conversa porque as instruções e as ferramentas com que a anterior começou mudaram. A anterior foi mantida.";
+"taskRecordRenewedInstructions" = "Ela passou para uma nova conversa porque as instruções com que a anterior começou mudaram. A anterior foi mantida.";
+"taskRecordRenewedTools" = "Ela passou para uma nova conversa porque as ferramentas com que a anterior começou mudaram. A anterior foi mantida.";
+"taskRecordRenewedUpdate" = "Ela passou para uma nova conversa porque o app foi atualizado. A anterior foi mantida.";
 "taskStartWaitsTag" = "Ainda não é possível iniciar %1$@: ela começa quando uma das tags do projeto contém todo o trabalho mesclado que ela aguarda.";
 "taskStartWithFirstmate" = "%1$@ já está com seu imediato: ele faz o trabalho com as próprias ferramentas, então nenhum tripulante a inicia.";
 "taskStatusComputerCatchingUp" = "Recuperando o atraso desde %2$@: %1$@";

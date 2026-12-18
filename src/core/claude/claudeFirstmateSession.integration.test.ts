@@ -350,7 +350,7 @@ describe("the Claude seat on the real client", () => {
       history: JSON.stringify(request?.body.messages ?? []).includes("cobalt"),
     });
     expect(second.sessionId).not.toBe(stale);
-    expect(renewal).toEqual({ from: stale, changed: ["prompt"] });
+    expect(renewal).toEqual({ from: stale, changed: ["prompt"], parts: { tools: true } });
     expect(request?.raw).toContain(reworded);
     expect(JSON.stringify(request?.body.messages ?? [])).not.toContain("cobalt");
     second.dispose();

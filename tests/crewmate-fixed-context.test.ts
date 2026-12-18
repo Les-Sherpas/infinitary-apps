@@ -26,6 +26,7 @@ import {
   type CrewmateComputers,
   type CrewmateLanguage,
   type CrewmateProcedureFacts,
+  crewmateComputersNote,
 } from "../src/core/pi/piResources";
 import { piToolsOf } from "../src/core/pi/toolSpec";
 import { CLAUDE_TOOL_DESCRIPTION_CAP } from "../src/core/prompts/cardContract";
@@ -116,6 +117,7 @@ const TASK_SOURCE: SelfSourceFacts = {
   availability: "available",
 };
 
+/** Its prompt, then what its first turn carries beside the brief: the computers paragraph. */
 function promptFor(
   runtime: CrewmateBackend | undefined,
   kind: CrewmateProcedureFacts | undefined,
@@ -135,7 +137,7 @@ function promptFor(
     "use",
     true,
     TASK_LANGUAGE,
-  )}\n${sourceContext(TASK_SOURCE, sourceIdentity(TASK_SOURCE))}`;
+  )}\n${sourceContext(TASK_SOURCE, sourceIdentity(TASK_SOURCE))}\n\n${crewmateComputersNote(TASK_COMPUTERS)}`;
 }
 
 type Schema = { description?: string; properties?: Record<string, Schema> };

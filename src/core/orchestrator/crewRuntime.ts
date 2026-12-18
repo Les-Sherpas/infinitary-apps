@@ -390,6 +390,15 @@ export type TaskRuntime = {
   heldAssignment?: HeldDirections;
   heldPending?: HeldDirections;
   /**
+   * The paragraph naming the captain's computers this conversation holds,
+   * held the same way (`computersNoteFor`): a turn sends it again whole only
+   * when the list changed, or the conversation never read it, started over
+   * or folded.
+   */
+  heldComputers?: HeldDirections;
+  /** Its open conversation's shell has the files command, which that paragraph names (`crewmateCopiesFiles`). */
+  copiesFiles?: boolean;
+  /**
    * What a reviewer conversation read of its assignment, held the same way
    * (INF-11899's plan, part b): once its session read it, a later turn of the
    * same conversation is served only what changed since (`renderReviewHandoff`).

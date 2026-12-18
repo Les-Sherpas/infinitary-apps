@@ -156,7 +156,22 @@ export function recordNameOf(token: string): string {
  * `prompt` is the prompt as the client recorded it at the start: the
  * system prompt and the tools it had then, as they were described then.
  */
-export type SessionRenewal = { from: string; changed: readonly ("prompt" | "instructions")[] };
+export type SessionRenewal = {
+  from: string;
+  changed: readonly ("prompt" | "instructions")[];
+  /** What moved inside `prompt`, when its record could tell; absent when it could not. */
+  parts?: RenewalParts;
+};
+
+/**
+ * What moved inside a renewal's `prompt`, each a typed comparison of the
+ * stamp it started under with the one it would serve now: `update`, whether
+ * the app builds that wrote it differ, absent when either is unknown;
+ * `tools`, a tool came, went or is described differently; `words`, the
+ * prompt's text. Words under the same build moved with a setting or a fact
+ * of the task.
+ */
+export type RenewalParts = { update?: boolean; tools?: true; words?: true };
 
 /**
  * The contract fingerprint a role stamps on its record. `tools`, when the
@@ -170,6 +185,11 @@ export type ContractStamp = {
   promptSha: string;
   toolsSha: string;
   tools?: Readonly<Record<string, string>>;
+  /**
+   * The app builds that wrote the prompt and tools, when known: a renewal
+   * names an update only when the build it started under differs.
+   */
+  build?: string;
 };
 
 /**

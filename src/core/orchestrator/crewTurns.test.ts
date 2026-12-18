@@ -16,6 +16,7 @@ import { createHash } from "node:crypto";
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileSizeWords } from "@shared/attachments";
+import { signInPlace } from "@shared/signIns";
 import { describe, expect, it } from "vitest";
 import {
   fakeCrewmate,
@@ -30,6 +31,7 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { renderDirections } from "../knowledge/directions";
 import { KnowledgeService } from "../knowledge/knowledgeService";
 import { crewmateHandoverDir } from "../paths";
+import type { CrewMachines } from "../placed/crewMachines";
 import { keepHandoverFiles } from "../tasks/handoverFiles";
 
 fakeCrewTimersEachTest();
@@ -363,6 +365,101 @@ describe("a crewmate's turn after its conversation folded into a summary", () =>
     crewmate.emit({ type: "request_started" });
     await tick();
     expect(await steer("Report when the meter passes.")).toContain(FOLDED);
+  });
+});
+
+/**
+ * INF-13309's finding 6: on Dec 13 a MacBook joining and the computer list
+ * saved again changed every crew prompt, so 45 tasks started over 61 times.
+ * The list now rides a turn, held as directions are: the whole list on the
+ * first turn, again only when it changes, and the prompt never moves.
+ */
+describe("the captain's computers, as a crewmate's turns carry them", () => {
+  const MINI_LISTED =
+    "The captain's computers: the computer where your first mate lives, which keeps the task record and every project's folder; Kun's Mac mini, which runs work.";
+
+  /** A crewmate in its first turn while `listed` runs work; `list` changes which computers do. */
+  async function crewOn(listed: string[]) {
+    const crewmate = fakeCrewmate();
+    const names: Record<string, string> = {
+      mini: "Kun's Mac mini",
+      book: "Kun's MacBook Pro (2)",
+    };
+    let current = listed;
+    const machines = {
+      computers: () => current,
+      ready: () => false,
+      nameOf: (id: string) => names[id] ?? id,
+      placeOf: (id: string) => signInPlace({ name: names[id] ?? id, onThisMac: false }),
+      signInWait: () => undefined,
+    } as unknown as CrewMachines;
+    const h = setup(crewmate, { machines });
+    const { repo } = await h.repos.setup({ kind: "init", name: "meter" });
+    const { taskId } = await h.supervisor.intake.commission({
+      title: "Fix the meter",
+      intent: intentOf("Make the press meter count every press."),
+      repoId: repo.id,
+    });
+    await tick();
+    const read = async () => {
+      crewmate.emit({ type: "request_started" });
+      crewmate.finishPrompt();
+      await tick();
+    };
+    const steer = async (text: string) => {
+      await h.supervisor.steer.steerCrewmate(taskId, text);
+      await tick();
+      return crewmate.promptCalls.at(-1) ?? "";
+    };
+    const list = (ids: string[]) => {
+      current = ids;
+    };
+    return { h, crewmate, read, steer, list };
+  }
+
+  // The captain on INF-992: crewmates know "the machines the user has"; with
+  // one computer there is no other to know of.
+  it("says nothing of computers until one runs work", async () => {
+    const { crewmate, read, steer, list } = await crewOn([]);
+    expect(crewmate.promptCalls).toHaveLength(1);
+    expect(crewmate.promptCalls[0]).not.toContain("The captain's computers");
+    await read();
+    expect(await steer("Count the long presses too.")).not.toContain("The captain's computers");
+    await read();
+
+    list(["mini"]);
+    expect(await steer("Carry on with the meter.")).toContain(MINI_LISTED);
+  });
+
+  it("serves the whole list once, again when a computer joins or leaves, and keeps it out of the prompt", async () => {
+    const { h, crewmate, read, steer, list } = await crewOn(["mini"]);
+
+    expect(crewmate.promptCalls).toHaveLength(1);
+    expect(crewmate.promptCalls[0]).toContain(MINI_LISTED);
+    await read();
+    expect(await steer("Count the long presses too.")).not.toContain("The captain's computers");
+    await read();
+
+    list(["mini", "book"]);
+    const joined = await steer("Carry on with the meter.");
+    expect(joined).toContain(
+      "The captain's computers: the computer where your first mate lives, which keeps the task record and every project's folder; Kun's Mac mini, which runs work; Kun's MacBook Pro (2), which runs work.",
+    );
+    expect(joined).toContain("it supersedes earlier copies in this conversation.");
+    await read();
+    expect(await steer("Say what blocks you, or finish.")).not.toContain("The captain's computers");
+    await read();
+
+    list([]);
+    expect(await steer("Open the pull request.")).toContain(
+      "The captain's computers: only the computer where your first mate lives, which keeps the task record and every project's folder; no other computer runs work now.",
+    );
+    await read();
+    expect(await steer("Report when it passes.")).not.toContain("The captain's computers");
+
+    // One conversation throughout, under a prompt that never named a computer.
+    expect(h.sessionSpecs).toHaveLength(1);
+    expect(h.sessionSpecs[0]?.instructions.base).not.toContain("The captain's computers");
   });
 });
 

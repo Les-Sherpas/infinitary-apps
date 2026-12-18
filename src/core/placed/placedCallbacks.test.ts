@@ -684,15 +684,14 @@ describe("a task that runs on a computer that runs work", () => {
     expect(JSON.stringify(brief?.body.system)).toContain(at.folders("t-first").evidence);
     // It is told which computer it is on (INF-567: "hmm this is because we
     // set this up on my macbook?"), so a folder path from the home reads as
-    // naming nothing there.
-    expect(JSON.stringify(brief?.body.system)).toContain(
-      JSON.stringify(
-        crewmateComputersNote({
-          here: "Builder",
-          workers: [{ name: "Builder", sameComputer: true }],
-        }),
-      ).slice(1, -1),
-    );
+    // naming nothing there. It reads them in its first turn, not its stamped
+    // prompt, so a change to the list does not start it over.
+    const told = crewmateComputersNote({
+      here: "Builder",
+      workers: [{ name: "Builder", sameComputer: true }],
+    });
+    expect(said(brief)).toContain(told);
+    expect(JSON.stringify(brief?.body.system)).not.toContain("The captain's computers");
     expect(kinds(home, "t-first").filter((kind) => kind === "progress")).toHaveLength(1);
     expect(home.inbox.allFor("t-first")).toEqual([]);
     expect(home.inbox.inFlight("t-first")).toEqual([]);

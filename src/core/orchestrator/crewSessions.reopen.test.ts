@@ -1544,8 +1544,11 @@ describe("CrewSupervisor", () => {
     // The record says so, and names the new conversation before its turn ends.
     const note = tasks
       .timeline("t-renew")
-      .find((event) => event.kind === "note" && event.text === crewmateRenewedNote(renewal));
-    expect(note?.data).toMatchObject({ conversation: { from: earlier, changed: ["prompt"] } });
+      .find((event) => event.kind === "note" && event.text === crewmateRenewedNote(renewal).text);
+    expect(note?.data).toMatchObject({
+      said: { m: "taskRecordRenewedBoth" },
+      conversation: { from: earlier, changed: ["prompt"] },
+    });
     expect(tasks.get("t-renew")?.sessionFile).toBe("/tmp/s-new.jsonl");
     // INF-1288: renewal is recorded before the first turn completes.
     expect(tasks.archive.sessions("t-renew")).toMatchObject([
