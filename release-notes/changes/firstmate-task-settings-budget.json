@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "firstmate-task-settings-budget",
+      "reason": "The first mate reads task placement and edit details when needed instead of on every turn, so the fixed prompt fits its budget. No app view changes."
+    }
+  ]
+}
