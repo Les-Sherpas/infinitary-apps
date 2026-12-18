@@ -29,6 +29,7 @@ import {
   secretsRecoveryCannotConfirm,
   secretsRestartWords,
 } from "@shared/secrets";
+import { secretFailureWords } from "@shared/secretUseFailure";
 import {
   type FormEvent,
   useCallback,
@@ -1466,6 +1467,11 @@ function History({ asking, refresh }: { asking: Asking; refresh: () => Promise<v
                     {item.copied && item.computer && item.state === "completed"
                       ? m.settingsSecretsCopyAuthorized()
                       : SECRET_STATE_WORDS[item.state]}{" "}
+                    {item.failure && (
+                      <span data-secret-history-failure={item.failure.reason}>
+                        · {secretFailureWords(item.failure)}{" "}
+                      </span>
+                    )}
                     · {dateOf(item.requestedAt)}
                   </>
                 )}

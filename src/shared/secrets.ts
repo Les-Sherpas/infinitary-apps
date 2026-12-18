@@ -2,6 +2,7 @@ import { z } from "zod";
 import { HERE } from "./deviceNames.ts";
 import { formatList, formatNumber } from "./i18n/format.ts";
 import * as m from "./i18n/messages.generated.ts";
+import { secretUseFailureSchema } from "./secretUseFailure.ts";
 
 export const secretRefSchema = z.string().regex(/^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/);
 export const secretRuleSchema = z.strictObject({
@@ -106,6 +107,8 @@ export const secretUseSchema = z.strictObject({
   shortReadEligible: z.boolean(),
   expires: z.number().nullable(),
   exitCode: z.number().optional(),
+  /** Why the run failed, from the closed list (`secretUseFailureSchema`). */
+  failure: secretUseFailureSchema.optional(),
 });
 export const secretHistorySchema = z.strictObject({
   request: z.string(),
@@ -116,6 +119,8 @@ export const secretHistorySchema = z.strictObject({
   requestedAt: z.number(),
   state: secretStateSchema,
   exitCode: z.number().optional(),
+  /** Why the run failed, from the closed list (`secretUseFailureSchema`). */
+  failure: secretUseFailureSchema.optional(),
   approval: z.enum(["local", "remote", "rule", "short-read"]).optional(),
   /**
    * The app spent its own sign-in, made in the app, which was the consent
@@ -1486,7 +1491,9 @@ export const SECRET_CHECKED_WORDS = {
   secrets: "Secrets go in as",
   gets: "gets",
   output: "Output",
-  outputValue: "Stays private. The crew hears only whether it finished and its exit code.",
+  /** A failed run's reason comes from a closed list Infinitary works out itself (docs/secrets.md, "Why a run failed"). */
+  outputValue:
+    "Stays private. The crew hears only whether it finished, its exit code and, when it fails, a reason from a fixed list.",
   limit: "Not checked",
   limitValue: "Other files the program reads while it runs, and what it does with the secrets.",
   /** A file this user could change runs from a copy taken when it was checked, without the files beside it. */

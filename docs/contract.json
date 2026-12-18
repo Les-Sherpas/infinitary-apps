@@ -129083,6 +129083,66 @@
                 },
                 "exitCode": {
                   "type": "number"
+                },
+                "failure": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "reason": {
+                          "type": "string",
+                          "const": "not-started"
+                        },
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "ENOENT",
+                            "EACCES",
+                            "ENOEXEC",
+                            "other"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "reason",
+                        "code"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "reason": {
+                          "type": "string",
+                          "const": "signal"
+                        },
+                        "signal": {
+                          "type": "string",
+                          "pattern": "^SIG[A-Z0-9]{2,12}$"
+                        }
+                      },
+                      "required": [
+                        "reason",
+                        "signal"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "reason": {
+                          "type": "string",
+                          "enum": [
+                            "task-command",
+                            "missing-beside",
+                            "read-only-copy",
+                            "names-copy"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "reason"
+                      ]
+                    }
+                  ]
                 }
               },
               "required": [
@@ -129175,6 +129235,66 @@
                 },
                 "exitCode": {
                   "type": "number"
+                },
+                "failure": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "reason": {
+                          "type": "string",
+                          "const": "not-started"
+                        },
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "ENOENT",
+                            "EACCES",
+                            "ENOEXEC",
+                            "other"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "reason",
+                        "code"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "reason": {
+                          "type": "string",
+                          "const": "signal"
+                        },
+                        "signal": {
+                          "type": "string",
+                          "pattern": "^SIG[A-Z0-9]{2,12}$"
+                        }
+                      },
+                      "required": [
+                        "reason",
+                        "signal"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "reason": {
+                          "type": "string",
+                          "enum": [
+                            "task-command",
+                            "missing-beside",
+                            "read-only-copy",
+                            "names-copy"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "reason"
+                      ]
+                    }
+                  ]
                 },
                 "approval": {
                   "type": "string",
@@ -129953,6 +130073,66 @@
                 },
                 "exitCode": {
                   "type": "number"
+                },
+                "failure": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "reason": {
+                          "type": "string",
+                          "const": "not-started"
+                        },
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "ENOENT",
+                            "EACCES",
+                            "ENOEXEC",
+                            "other"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "reason",
+                        "code"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "reason": {
+                          "type": "string",
+                          "const": "signal"
+                        },
+                        "signal": {
+                          "type": "string",
+                          "pattern": "^SIG[A-Z0-9]{2,12}$"
+                        }
+                      },
+                      "required": [
+                        "reason",
+                        "signal"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "reason": {
+                          "type": "string",
+                          "enum": [
+                            "task-command",
+                            "missing-beside",
+                            "read-only-copy",
+                            "names-copy"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "reason"
+                      ]
+                    }
+                  ]
                 }
               },
               "required": [
@@ -130045,6 +130225,66 @@
                 },
                 "exitCode": {
                   "type": "number"
+                },
+                "failure": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "reason": {
+                          "type": "string",
+                          "const": "not-started"
+                        },
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "ENOENT",
+                            "EACCES",
+                            "ENOEXEC",
+                            "other"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "reason",
+                        "code"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "reason": {
+                          "type": "string",
+                          "const": "signal"
+                        },
+                        "signal": {
+                          "type": "string",
+                          "pattern": "^SIG[A-Z0-9]{2,12}$"
+                        }
+                      },
+                      "required": [
+                        "reason",
+                        "signal"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "reason": {
+                          "type": "string",
+                          "enum": [
+                            "task-command",
+                            "missing-beside",
+                            "read-only-copy",
+                            "names-copy"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "reason"
+                      ]
+                    }
+                  ]
                 },
                 "approval": {
                   "type": "string",
@@ -131305,6 +131545,66 @@
                 },
                 "exitCode": {
                   "type": "number"
+                },
+                "failure": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "reason": {
+                          "type": "string",
+                          "const": "not-started"
+                        },
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "ENOENT",
+                            "EACCES",
+                            "ENOEXEC",
+                            "other"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "reason",
+                        "code"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "reason": {
+                          "type": "string",
+                          "const": "signal"
+                        },
+                        "signal": {
+                          "type": "string",
+                          "pattern": "^SIG[A-Z0-9]{2,12}$"
+                        }
+                      },
+                      "required": [
+                        "reason",
+                        "signal"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "reason": {
+                          "type": "string",
+                          "enum": [
+                            "task-command",
+                            "missing-beside",
+                            "read-only-copy",
+                            "names-copy"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "reason"
+                      ]
+                    }
+                  ]
                 }
               },
               "required": [
@@ -131397,6 +131697,66 @@
                 },
                 "exitCode": {
                   "type": "number"
+                },
+                "failure": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "reason": {
+                          "type": "string",
+                          "const": "not-started"
+                        },
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "ENOENT",
+                            "EACCES",
+                            "ENOEXEC",
+                            "other"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "reason",
+                        "code"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "reason": {
+                          "type": "string",
+                          "const": "signal"
+                        },
+                        "signal": {
+                          "type": "string",
+                          "pattern": "^SIG[A-Z0-9]{2,12}$"
+                        }
+                      },
+                      "required": [
+                        "reason",
+                        "signal"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "reason": {
+                          "type": "string",
+                          "enum": [
+                            "task-command",
+                            "missing-beside",
+                            "read-only-copy",
+                            "names-copy"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "reason"
+                      ]
+                    }
+                  ]
                 },
                 "approval": {
                   "type": "string",
@@ -156145,6 +156505,69 @@
                                 "type": "integer",
                                 "exclusiveMinimum": 0,
                                 "maximum": 9007199254740991
+                              },
+                              "failure": {
+                                "anyOf": [
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "reason": {
+                                        "type": "string",
+                                        "const": "not-started"
+                                      },
+                                      "code": {
+                                        "type": "string",
+                                        "enum": [
+                                          "ENOENT",
+                                          "EACCES",
+                                          "ENOEXEC",
+                                          "other"
+                                        ]
+                                      }
+                                    },
+                                    "required": [
+                                      "reason",
+                                      "code"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "reason": {
+                                        "type": "string",
+                                        "const": "signal"
+                                      },
+                                      "signal": {
+                                        "type": "string",
+                                        "pattern": "^SIG[A-Z0-9]{2,12}$"
+                                      }
+                                    },
+                                    "required": [
+                                      "reason",
+                                      "signal"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "reason": {
+                                        "type": "string",
+                                        "enum": [
+                                          "task-command",
+                                          "missing-beside",
+                                          "read-only-copy",
+                                          "names-copy"
+                                        ]
+                                      }
+                                    },
+                                    "required": [
+                                      "reason"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                ]
                               }
                             },
                             "required": [
@@ -156162,10 +156585,91 @@
                                 "type": "integer",
                                 "exclusiveMinimum": 0,
                                 "maximum": 9007199254740991
+                              },
+                              "failure": {
+                                "anyOf": [
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "reason": {
+                                        "type": "string",
+                                        "const": "not-started"
+                                      },
+                                      "code": {
+                                        "type": "string",
+                                        "enum": [
+                                          "ENOENT",
+                                          "EACCES",
+                                          "ENOEXEC",
+                                          "other"
+                                        ]
+                                      }
+                                    },
+                                    "required": [
+                                      "reason",
+                                      "code"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "reason": {
+                                        "type": "string",
+                                        "const": "signal"
+                                      },
+                                      "signal": {
+                                        "type": "string",
+                                        "pattern": "^SIG[A-Z0-9]{2,12}$"
+                                      }
+                                    },
+                                    "required": [
+                                      "reason",
+                                      "signal"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "reason": {
+                                        "type": "string",
+                                        "enum": [
+                                          "task-command",
+                                          "missing-beside",
+                                          "read-only-copy",
+                                          "names-copy"
+                                        ]
+                                      }
+                                    },
+                                    "required": [
+                                      "reason"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                ]
                               }
                             },
                             "required": [
                               "signal"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "notStarted": {
+                                "type": "string",
+                                "enum": [
+                                  "ENOENT",
+                                  "EACCES",
+                                  "ENOEXEC",
+                                  "other"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "notStarted"
                             ],
                             "additionalProperties": false
                           },
@@ -156304,6 +156808,66 @@
                       "reason": {
                         "type": "string",
                         "const": "confirmation"
+                      },
+                      "failure": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "reason": {
+                                "type": "string",
+                                "const": "not-started"
+                              },
+                              "code": {
+                                "type": "string",
+                                "enum": [
+                                  "ENOENT",
+                                  "EACCES",
+                                  "ENOEXEC",
+                                  "other"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "reason",
+                              "code"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "reason": {
+                                "type": "string",
+                                "const": "signal"
+                              },
+                              "signal": {
+                                "type": "string",
+                                "pattern": "^SIG[A-Z0-9]{2,12}$"
+                              }
+                            },
+                            "required": [
+                              "reason",
+                              "signal"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "reason": {
+                                "type": "string",
+                                "enum": [
+                                  "task-command",
+                                  "missing-beside",
+                                  "read-only-copy",
+                                  "names-copy"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "reason"
+                            ]
+                          }
+                        ]
                       }
                     },
                     "required": [
