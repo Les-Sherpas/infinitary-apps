@@ -302,3 +302,43 @@ it("retries a pacman call the limit ended from the fastest listed mirror", async
     );
   }
 }, 15_000);
+
+// Alpha run 216's Fedora check: dnf read the reinstall's packages from
+// mirror.fcix.net at 20-50 KiB/s while other mirrors served several MB/s, and
+// dnf moves to the next mirror only when a download fails, which its own
+// floor of 1000 bytes a second never did. A dnf retry fails a download slower
+// than 256 KiB a second, so librepo takes it from the next mirror.
+it("retries a dnf call with a floor that moves a slow download to the next mirror", () => {
+  const root = scratchDir("inf-package-attempt-dnf-");
+  const bin = join(root, "bin");
+  const readings = join(root, "readings");
+  mkdirSync(bin);
+  // A stand-in dnf that notes the words each attempt was given, and stalls
+  // on its first attempt as on a slow mirror.
+  writeFileSync(
+    join(bin, "dnf"),
+    [
+      "#!/bin/bash",
+      'echo "$*" >> "$READINGS"',
+      '[[ "$(wc -l < "$READINGS")" -gt 1 ]] || exec sleep 5',
+    ].join("\n"),
+    { mode: 0o755 },
+  );
+  const rpm = "/home/runner/work/_temp/linux-packages/infinitary-0.8.20-alpha.219-linux-x86_64.rpm";
+  const result = spawnSync(
+    "bash",
+    ["scripts/package-check-attempts.sh", "0.5s", "dnf", "install", "-y", rpm],
+    {
+      encoding: "utf8",
+      env: { ...hostEnv(), PATH: `${bin}:${hostEnv().PATH}`, READINGS: readings },
+      timeout: 4000,
+    },
+  );
+  expect(result.error).toBeUndefined();
+  expect(readFileSync(readings, "utf8").trim().split("\n")).toEqual([
+    `install -y ${rpm}`,
+    `--setopt=minrate=262144 install -y ${rpm}`,
+  ]);
+  expect(result.status).toBe(0);
+  expect(result.stderr).toContain("retrying once past mirrors slower than 256 KiB/s");
+});
