@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "idle-claude-clients-sooner",
+      "kind": "improvement",
+      "area": "crewmates",
+      "title": "Finished Claude crewmates free their memory after a minute",
+      "body": "A Claude crewmate that has finished its turn and has nothing running now lets its Claude program go one minute later instead of five, which frees about 150 MB for each one waiting. Its next message starts the program again and carries on the same conversation, so that reply can take a few seconds longer to begin.",
+      "noPicture": "Nothing on screen changes; the difference is in memory use and how soon a later reply begins.",
+      "noDocsSite": "No docs site page says how long a waiting crewmate keeps its Claude program loaded.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}
