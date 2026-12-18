@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "phone-release-check-docs",
+      "reason": "Documentation only: the project's pages now say the TestFlight release's phone check is one call naming no device, dealt into jobs of about 20 minutes that run side by side, as its workflow already runs it; nothing a person using the app notices."
+    }
+  ]
+}
