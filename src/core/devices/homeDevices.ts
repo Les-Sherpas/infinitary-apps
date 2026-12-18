@@ -123,7 +123,7 @@ export type HomeDevices = {
    */
   work: WorkDevices;
   loadLine: LoadLine;
-  /** Stops the crew memory watch the line reads on Linux (`startCrewWatch`); the home calls it as it quits. */
+  /** Stops the crew memory watch the line reads on Linux and Windows (`startCrewWatch`); the home calls it as it quits. */
   stopCrewWatch: () => void;
   computerResources: ComputerResources;
   computerLoads: ComputerLoads;

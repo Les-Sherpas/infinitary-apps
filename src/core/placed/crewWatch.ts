@@ -8,7 +8,10 @@ import { startWindowsCrew } from "./windowsCrew";
  * Starts the crew's memory ceiling and its watch for one computer's line: on
  * Linux the person's systemd groups (./crewMemory.ts), on Windows one crew
  * job (./windowsCrew.ts). A launch whose resources are stand-ins (a journey)
- * touches neither: its programs start as part 1 alone starts them.
+ * touches neither: its programs start as part 1 alone starts them. The run
+ * that starts it calls `stop` as it ends, so the watch's timer never outlives
+ * that run; the groups and the crew job stay, as systemd and Windows keep
+ * them past the app.
  */
 export function startCrewWatch(options: {
   isolated?: boolean;
@@ -17,12 +20,13 @@ export function startCrewWatch(options: {
 }): {
   crew: () => LoadSnapshot["crew"];
   ceiling: () => number | undefined;
+  stop: () => void;
 } {
-  const none = { crew: () => undefined, ceiling: () => undefined };
+  const none = { crew: () => undefined, ceiling: () => undefined, stop: () => undefined };
   if (options.isolated) return none;
   if (hostPlatform() === "win32") return startWindowsCrew(options.crewFile) ?? none;
   void startCrewGroups();
   const watch = new CrewMemory();
-  watch.start();
-  return { crew: () => watch.reading(), ceiling: crewCeilingBytes };
+  const stop = watch.start();
+  return { crew: () => watch.reading(), ceiling: crewCeilingBytes, stop };
 }

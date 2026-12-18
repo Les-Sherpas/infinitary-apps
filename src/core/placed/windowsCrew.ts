@@ -322,6 +322,7 @@ export function startWindowsCrew(stateFile: string):
   | {
       crew: () => LoadSnapshot["crew"];
       ceiling: () => number | undefined;
+      stop: () => void;
     }
   | undefined {
   const crew = new WindowsCrew(localHost(stateFile));
@@ -332,6 +333,6 @@ export function startWindowsCrew(stateFile: string):
   console.info(
     `[crew-job] on: task programs held to ${crew.ceilingBytes()} bytes together${crew.adopted() > 0 ? `, ${crew.adopted()} task jobs found from before a restart` : ""}`,
   );
-  crew.start();
-  return { crew: () => crew.reading(), ceiling: () => crew.ceilingBytes() };
+  const stop = crew.start();
+  return { crew: () => crew.reading(), ceiling: () => crew.ceilingBytes(), stop };
 }
