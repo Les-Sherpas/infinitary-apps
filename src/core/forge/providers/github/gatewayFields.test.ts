@@ -143,7 +143,7 @@ describe("github_read's fields", () => {
       total_count: 120,
       workflow_runs: RUNS.slice(0, 100).map(({ id, conclusion }) => ({ id, conclusion })),
     });
-    expect(answer.nextPath).toBe("/repositories/1296269/actions/runs?per_page=100&page=2");
+    expect(answer.nextPath).toBe("/repos/octo/meter/actions/runs?per_page=100&page=2");
     expect(seen.map(({ path }) => path)).toEqual(["/repos/octo/meter/actions/runs?per_page=100"]);
   });
 

@@ -42,12 +42,16 @@ export function render(
   return rendered(response, api, said, fields).text;
 }
 
-/** `render`'s text, and the body it serves, for a read to measure what it keeps. */
+/**
+ * `render`'s text, and the body it serves, for a read to measure what it
+ * keeps. `from` is the path the read sent, which the next page continues.
+ */
 export function rendered(
   response: ForgeApiResponse,
   api: ForgeApi,
   said: string[] = [],
   fields?: readonly string[],
+  from?: string,
 ): { text: string; body: unknown } {
   let body: unknown = response.body;
   if (response.body) {
@@ -88,7 +92,7 @@ export function rendered(
       requestId: response.requestId,
       ...(response.rateLimit ? { rateLimit: response.rateLimit } : {}),
       ...(response.retryAfterSeconds ? { retryAfterSeconds: response.retryAfterSeconds } : {}),
-      nextPath: api.nextPath(response.link),
+      nextPath: api.nextPath(response.link, from),
       ...(notes.length > 0 ? { note: notes.join(" ") } : {}),
       body: cleaned,
     },
