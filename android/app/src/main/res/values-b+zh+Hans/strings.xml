@@ -5418,6 +5418,8 @@
     <string name="settingsAutomationUnreadable">目前无法读取你的自动化。</string>
     <string name="settingsAutomationUpdateForTimes">此自动化每天运行多次，此版本的应用无法显示。请更新应用后再更改它。</string>
     <string name="settingsAutomationUpdateHomeForTimes">在为自动化设置每天多个时间之前，请先更新你的大副所在的电脑上的 Infinitary。</string>
+    <string name="settingsAutomationUseOnNote">它的集成在 设置 → 集成 中的“用于”没有包含这条规则的项目，所以在“用于”包含该项目或规则移到已包含的项目之前，它不会读取任何事件。</string>
+    <string name="settingsAutomationUseOnWhen">正在等待它的集成的“用于”包含它的项目</string>
     <string name="settingsAutomationVersion">版本 %1$s</string>
     <string name="settingsAutomationWed">周三</string>
     <string name="settingsAutomationWednesday">星期三</string>
@@ -6379,6 +6381,7 @@
     <string name="settingsIntegrationsThroughCli">通过 GitHub CLI</string>
     <string name="settingsIntegrationsTitle">集成</string>
     <string name="settingsIntegrationsUnreachable">无法连接到它</string>
+    <string name="settingsIntegrationsUseOnUnread">无法读取。请重新选择</string>
     <string name="settingsKeepHomeFailed">大副没能保留其中一个。请再试一次。</string>
     <string name="settingsKeepHomeHere">保留这个</string>
     <string name="settingsKeepHomeLabel">两个大副</string>
@@ -6656,6 +6659,7 @@
     <string name="settingsPhoneStoppedThere">%2$s 请在 %1$s 上的“设置” → “自动化”中重新选择它的集成。</string>
     <string name="settingsPhoneTodayPartial">今天尚未结束</string>
     <string name="settingsPhoneUsageThere">最近的任务和各模型的明细在 %1$s 上的“设置” → “用量”中。</string>
+    <string name="settingsPhoneUseOnThere">它的集成的“用于”没有包含这条规则的项目，所以它不会读取任何事件。请在 %1$s 上的“设置” → “集成”中更改“用于”。</string>
     <string name="settingsPlaceMissing">这台电脑没有“%1$s”设置。</string>
     <string name="settingsPlacePath">设置 › %1$s › %2$s</string>
     <string name="settingsPlaceSection">设置 › %1$s</string>
@@ -6912,6 +6916,9 @@
     <string name="settingsProjectsFolderSave">保存</string>
     <string name="settingsProjectsFolderUseDefault">使用默认</string>
     <string name="settingsProjectsGroupNameDescription">你的项目会保留它的任务编号前缀 %1$s 和历史。每个仓库保留自己的名称。</string>
+    <string name="settingsProjectsIntegrations">集成</string>
+    <string name="settingsProjectsIntegrationsDescription">受“用于”限制、此项目的工作可以使用的连接。在 设置 → 集成 中更改连接的“用于”。</string>
+    <string name="settingsProjectsIntegrationsNone">没有。它的工作只能使用“用于”为所有项目的连接。</string>
     <string name="settingsProjectsIntro">在这里添加项目或询问你的大副，打开一个项目即可更改它的工作方式。每一行只显示与新项目不同的设置；新项目默认在项目托管处以拉取请求提交、合并前等你确认、使用默认把关，并在自动选择的电脑上运行。</string>
     <string name="settingsProjectsLabel">项目</string>
     <string name="settingsProjectsMoveChoose">选择项目</string>

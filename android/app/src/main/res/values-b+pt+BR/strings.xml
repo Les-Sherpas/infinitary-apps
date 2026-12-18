@@ -5820,6 +5820,8 @@
     <string name="settingsAutomationUnreadable">Não é possível ler suas automações agora.</string>
     <string name="settingsAutomationUpdateForTimes">Esta automação roda várias vezes ao dia, o que esta versão do app não consegue mostrar. Atualize o app para alterá-la.</string>
     <string name="settingsAutomationUpdateHomeForTimes">Atualize o Infinitary no computador onde seu imediato mora antes de dar a uma automação vários horários por dia.</string>
+    <string name="settingsAutomationUseOnNote">O “Usar em” da integração dela, em Ajustes → Integrações, deixa de fora o projeto desta regra, então ela não lê eventos até o “Usar em” incluir o projeto ou a regra passar para um projeto incluído.</string>
+    <string name="settingsAutomationUseOnWhen">Aguardando o “Usar em” da integração incluir o projeto dela</string>
     <string name="settingsAutomationVersion">versão %1$s</string>
     <string name="settingsAutomationWed">Qua</string>
     <string name="settingsAutomationWednesday">Quarta-feira</string>
@@ -6831,6 +6833,7 @@
     <string name="settingsIntegrationsThroughCli">pelo GitHub CLI</string>
     <string name="settingsIntegrationsTitle">Integrações</string>
     <string name="settingsIntegrationsUnreachable">não foi possível contatar</string>
+    <string name="settingsIntegrationsUseOnUnread">Não foi possível ler. Escolha de novo</string>
     <string name="settingsKeepHomeFailed">Seu imediato não conseguiu manter um. Tente de novo.</string>
     <string name="settingsKeepHomeHere">Manter este</string>
     <string name="settingsKeepHomeLabel">Dois imediatos</string>
@@ -7118,6 +7121,7 @@
     <string name="settingsPhoneStoppedThere">%2$s Escolha a integração dela de novo em Ajustes → Automação em %1$s.</string>
     <string name="settingsPhoneTodayPartial">Hoje está incompleto</string>
     <string name="settingsPhoneUsageThere">As tarefas recentes e os detalhes de cada modelo estão em Ajustes → Uso em %1$s.</string>
+    <string name="settingsPhoneUseOnThere">O “Usar em” da integração dela deixa de fora o projeto desta regra, então ela não lê eventos. Mude o “Usar em” em Ajustes → Integrações em %1$s.</string>
     <string name="settingsPlaceMissing">Este computador não tem o ajuste “%1$s”.</string>
     <string name="settingsPlacePath">Ajustes › %1$s › %2$s</string>
     <string name="settingsPlaceSection">Ajustes › %1$s</string>
@@ -7388,6 +7392,9 @@
     <string name="settingsProjectsFolderSave">Salvar</string>
     <string name="settingsProjectsFolderUseDefault">Usar a padrão</string>
     <string name="settingsProjectsGroupNameDescription">Seu projeto mantém a chave %1$s e o histórico. Cada repositório mantém o próprio nome.</string>
+    <string name="settingsProjectsIntegrations">Integrações</string>
+    <string name="settingsProjectsIntegrationsDescription">As conexões limitadas por “Usar em” que o trabalho deste projeto pode alcançar. Mude o “Usar em” de uma conexão em Ajustes → Integrações.</string>
+    <string name="settingsProjectsIntegrationsNone">Nenhuma. O trabalho só alcança conexões em Todos os projetos.</string>
     <string name="settingsProjectsIntro">Adicione um projeto aqui ou peça ao seu imediato, e abra um para mudar como ele funciona. Uma linha mostra só o que está diferente de um projeto novo, que é oferecido como solicitações de pull onde fica, espera sua palavra antes de mesclar, usa o cuidado Padrão e roda em um computador escolhido automaticamente.</string>
     <string name="settingsProjectsLabel">Projetos</string>
     <string name="settingsProjectsMoveChoose">Escolha um projeto</string>

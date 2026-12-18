@@ -55,6 +55,7 @@ object PhoneContract {
     const val automationSeveralTimes = "automation-several-times"
     const val automationPreviewRule = "automation-preview-rule"
     const val projectFileRules = "project-file-rules"
+    const val integrationUseOn = "integration-use-on"
     const val sentPictures = "sent-pictures"
     const val sentFiles = "sent-files"
     const val pictureSets = "message-picture-sets"

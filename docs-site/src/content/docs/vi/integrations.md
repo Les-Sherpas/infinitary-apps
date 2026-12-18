@@ -3,7 +3,7 @@ source:
   start:
     "3d136546609fb933"
   "#where-integrations-live":
-    "d14ffdb898f6a1da"
+    "911a6a012d9f42d2"
   "#github-gitlab-github-enterprise-and-bitbucket":
     "236e8b2d97cc0ee8"
   "#google-gmail-calendar-drive-docs-and-sheets":
@@ -12,6 +12,8 @@ source:
     "85b4183bd4e027f3"
   "#several-accounts-of-one-service":
     "250c340851467e32"
+  "#use-on":
+    "36eb2dec03f1f83f"
   "#on-a-computer-your-organization-manages":
     "42b4d37d4e547cc9"
   "#a-server-that-asks-you-to-sign-in":
@@ -62,6 +64,7 @@ Mở một hàng để xem các thao tác của nó và những gì nó có th�
 Menu ở cuối mỗi hàng có:
 
 - **Đang tạm dừng**: khi công tắc này bật, không ai truy cập được kết nối.
+- **Dùng cho**: công việc của dự án nào được truy cập nó (xem [Dùng cho](#use-on)).
 - **Kiểm tra ngay**, để kiểm tra kết nối vẫn hoạt động.
 - **Sửa lệnh**, có cho máy chủ MCP cục bộ.
 - **Đăng xuất và gỡ bỏ**, hoặc **Gỡ bỏ** với máy chủ MCP.
@@ -208,6 +211,16 @@ Khi hai hàng cùng đến một dịch vụ, thuyền phó và thủy thủ đo
 Một yêu cầu chỉ nêu tên dịch vụ, chẳng hạn Notion, sẽ bị từ chối thay vì đoán, và khi lời bạn để ngỏ tài khoản, họ hỏi bạn trước khi gửi hay thay đổi bất cứ điều gì.
 Thẻ phê duyệt cho biết tài khoản nào sẽ thực hiện khi dịch vụ cho biết ai đang đăng nhập.
 Hiện tại GitHub và Google mỗi bên chỉ nhận một tài khoản.
+
+### Dùng cho {#use-on}
+
+Mỗi kết nối trong **Kết nối** có thể phục vụ mọi dự án, hoặc chỉ những dự án bạn chọn.
+Chọn **Dùng cho** trong menu của hàng, rồi chọn **Tất cả dự án** hoặc **Dự án đã chọn**; hàng bị giới hạn sẽ nêu tên các dự án của nó.
+Khi bạn kết nối tài khoản thứ hai của một dịch vụ, Infinitary hỏi một lần tài khoản mới phục vụ những dự án nào.
+Thủy thủ làm việc trong dự án không được chọn sẽ không thấy kết nối đó, và các lệnh gọi của họ bị từ chối, dù trước đó bạn đã cho phép gì.
+Yêu cầu riêng của thuyền phó và các tự động hóa không gắn với dự án nào chỉ đến được các kết nối đặt **Tất cả dự án**, nên tự động hóa trên kết nối bị giới hạn cần một trong các dự án của nó.
+Trang của mỗi dự án trong Cài đặt → **Dự án** liệt kê các kết nối bị giới hạn mà công việc của dự án đó được truy cập.
+GitHub, GitLab, GitHub Enterprise và Bitbucket luôn phục vụ mọi dự án, và bảng điều khiển giữ những gì bạn đã cho phép trên thẻ của chính nó.
 
 ### Trên máy tính do tổ chức của bạn quản lý {#on-a-computer-your-organization-manages}
 

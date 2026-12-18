@@ -27,6 +27,7 @@ Open a row to see its actions, and what it can tell your automations.
 The menu at the end of a row has:
 
 - **Paused**: while its switch is on, nobody reaches it.
+- **Use on**: which projects' work may reach it (see [Use on](#use-on)).
 - **Check now**, which checks that the connection still works.
 - **Edit command**, available for a local MCP server.
 - **Sign out and remove**, or **Remove** for an MCP server.
@@ -173,6 +174,16 @@ When two rows reach the same service, your first mate and your crew name the row
 A request that names only the service, such as Notion, is refused rather than guessed, and when your words leave the account open, they ask you before anything is sent or changed.
 The approval card says which account would act when the service says who is signed in.
 GitHub and Google take one account each for now.
+
+### Use on
+
+Each connection in **Connections** can serve every project, or only the projects you pick.
+Choose **Use on** in its row's menu, then **All projects** or **Selected projects**; a limited row names its projects.
+When you connect a second account of a service, Infinitary asks once which projects the new one serves.
+A crewmate working in a project left out doesn't see that connection, and its calls are refused, whatever you allowed before.
+Your first mate's own requests, and automations tied to no project, reach only connections on **All projects**, so an automation on a limited connection needs one of its projects.
+Each project's page in Settings → **Projects** lists the limited connections its work may reach.
+GitHub, GitLab, GitHub Enterprise and Bitbucket always serve every project, and a panel keeps what you allowed on its own card.
 
 ### On a computer your organization manages
 

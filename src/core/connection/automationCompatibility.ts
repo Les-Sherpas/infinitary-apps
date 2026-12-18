@@ -19,7 +19,27 @@ export const AUTOMATION_SEVERAL_TIMES = contractChange("automation-several-times
  */
 export const AUTOMATION_PROJECT_FILES = contractChange("project-file-rules");
 
+/**
+ * Which stop a waiting event rule has (`integration-use-on.md`): an older
+ * view reads a rule strictly, so it gets the rule without `stoppedBy`.
+ */
+export const AUTOMATION_STOPPED_BY = contractChange("integration-use-on");
+
+/** The answers that carry rules: the list, and the one rule a save, a state change or an Apply answers. */
+const RULE_ANSWERS = new Set([
+  "inf:automation:list",
+  "inf:automation:save",
+  "inf:automation:state",
+  "inf:automation:apply",
+]);
+
 type Listed = { rules?: readonly { id?: unknown; spec?: object; source?: unknown }[] };
+
+function withoutStoppedBy(rule: unknown): unknown {
+  if (!rule || typeof rule !== "object" || !("stoppedBy" in rule)) return rule;
+  const { stoppedBy: _by, ...rest } = rule as Record<string, unknown>;
+  return rest;
+}
 
 const severalTimes = (rule: { spec?: object }) =>
   rule.spec !== undefined && "alsoAt" in rule.spec && rule.spec.alsoAt !== undefined;
@@ -30,6 +50,14 @@ export function automationFor(
   value: unknown,
   changes: readonly string[] | null | undefined,
 ): unknown {
+  if (!RULE_ANSWERS.has(channel)) return value;
+  if (!listsChange(changes, AUTOMATION_STOPPED_BY)) {
+    const list = value as Listed;
+    value =
+      list && Array.isArray(list.rules)
+        ? { ...list, rules: list.rules.map(withoutStoppedBy) }
+        : withoutStoppedBy(value);
+  }
   if (channel !== "inf:automation:list") return value;
   const times = listsChange(changes, AUTOMATION_SEVERAL_TIMES);
   const files = listsChange(changes, AUTOMATION_PROJECT_FILES);

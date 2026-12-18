@@ -4812,6 +4812,8 @@
 "settingsAutomationUnreadable" = "تعذّرت قراءة عمليات الأتمتة الآن.";
 "settingsAutomationUpdateForTimes" = "تعمل هذه الأتمتة عدة مرات في اليوم، وهذا ما لا يستطيع هذا الإصدار من التطبيق عرضه. حدّث التطبيق لتغييرها.";
 "settingsAutomationUpdateHomeForTimes" = "حدّث Infinitary على الحاسوب الذي يقيم عليه نائب القبطان قبل أن تعطي أتمتةً عدة أوقات في اليوم.";
+"settingsAutomationUseOnNote" = "«الاستخدام في» الخاص بتكاملها في الإعدادات ← التكاملات لا يضم مشروع هذه القاعدة، لذا لا تقرأ أي أحداث حتى يضم «الاستخدام في» المشروع أو تنتقل القاعدة إلى مشروع مضمّن.";
+"settingsAutomationUseOnWhen" = "في انتظار أن يضم «الاستخدام في» الخاص بتكاملها مشروعها";
 "settingsAutomationVersion" = "النسخة %1$@";
 "settingsAutomationWed" = "أربعاء";
 "settingsAutomationWednesday" = "الأربعاء";
@@ -5698,6 +5700,7 @@
 "settingsIntegrationsThroughCli" = "عبر GitHub CLI";
 "settingsIntegrationsTitle" = "التكاملات";
 "settingsIntegrationsUnreachable" = "تعذّر الوصول إليه";
+"settingsIntegrationsUseOnUnread" = "تعذّرت قراءته. اختر مجددًا";
 "settingsKeepHomeFailed" = "تعذّر على نائب القبطان الإبقاء على أحدهما. حاول مرة أخرى.";
 "settingsKeepHomeHere" = "الإبقاء على هذا";
 "settingsKeepHomeLabel" = "نائبا قبطان";
@@ -5960,6 +5963,7 @@
 "settingsPhoneStoppedThere" = "%2$@ اختر تكاملها مجددًا في الإعدادات ← الأتمتة على %1$@.";
 "settingsPhoneTodayPartial" = "اليوم غير مكتمل";
 "settingsPhoneUsageThere" = "المهام الأخيرة وتفاصيل كل نموذج موجودة في الإعدادات ← الاستخدام على %1$@.";
+"settingsPhoneUseOnThere" = "«الاستخدام في» الخاص بتكاملها لا يضم مشروع هذه القاعدة، لذا لا تقرأ أي أحداث. غيّر «الاستخدام في» في الإعدادات ← التكاملات على %1$@.";
 "settingsPlaceMissing" = "لا يوجد في هذا الحاسوب إعداد «%1$@».";
 "settingsPlacePath" = "الإعدادات ‹ %1$@ ‹ %2$@";
 "settingsPlaceSection" = "الإعدادات ‹ %1$@";
@@ -6195,6 +6199,9 @@
 "settingsProjectsFolderSave" = "حفظ";
 "settingsProjectsFolderUseDefault" = "استخدام الافتراضي";
 "settingsProjectsGroupNameDescription" = "يحتفظ مشروعك برمزه %1$@ وسجله. ويحتفظ كل مستودع باسمه.";
+"settingsProjectsIntegrations" = "التكاملات";
+"settingsProjectsIntegrationsDescription" = "الاتصالات المقيّدة بـ«الاستخدام في» التي يمكن أن يصل إليها عمل هذا المشروع. غيّر «الاستخدام في» لاتصال من الإعدادات ← التكاملات.";
+"settingsProjectsIntegrationsNone" = "لا شيء. لا يصل عمله إلا إلى الاتصالات المضبوطة على كل المشاريع.";
 "settingsProjectsIntro" = "أضف مشروعًا هنا أو اطلب ذلك من نائب القبطان، وافتح مشروعًا لتغيير طريقة عمله. لا يذكر الصف إلا ما يختلف عن المشروع الجديد، الذي يُقدَّم كطلبات سحب حيث يُستضاف، وينتظر كلمتك قبل الدمج، ويأخذ العناية الافتراضية، ويعمل على حاسوب يُختار تلقائيًا.";
 "settingsProjectsLabel" = "المشاريع";
 "settingsProjectsMoveChoose" = "اختر مشروعًا";

@@ -117,7 +117,8 @@ export function formOf(rule: AutomationRule): RuleForm {
     waitsFor: spec.kind === "event" ? (spec.waitsFor ?? "") : "",
     prompt: rule.prompt,
     projectId: rule.projectId ?? "",
-    reconnect: rule.stopped !== undefined,
+    // Only a lost connection is picked again by saving; a home older than Use on names no stop.
+    reconnect: rule.stopped !== undefined && rule.stoppedBy !== "use-on",
   };
 }
 
@@ -388,7 +389,28 @@ export const AUTOMATION_SHEET_WORDS = {
   get stoppedNote() {
     return m.settingsAutomationStoppedNote();
   },
+  /** A rule its connection's Use on keeps out: its When, and the note saying why, which no save of the rule changes. */
+  get useOnWhen() {
+    return m.settingsAutomationUseOnWhen();
+  },
+  get useOnNote() {
+    return m.settingsAutomationUseOnNote();
+  },
 } as const;
+
+/** A stopped event rule's note: why, then what saving it does, which only a lost connection's save changes. */
+export function automationStoppedNote(rule: Pick<AutomationRule, "stopped" | "stoppedBy">): string {
+  return rule.stoppedBy === "use-on"
+    ? AUTOMATION_SHEET_WORDS.useOnNote
+    : `${rule.stopped} ${AUTOMATION_SHEET_WORDS.stoppedNote}`;
+}
+
+/** A stopped event rule's When: what it waits for, by which stop it is. */
+export function automationStoppedWhen(rule: Pick<AutomationRule, "stoppedBy">): string {
+  return rule.stoppedBy === "use-on"
+    ? AUTOMATION_SHEET_WORDS.useOnWhen
+    : AUTOMATION_SHEET_WORDS.stoppedWhen;
+}
 
 /** What an event rule listens for, as its integration declares it: its words, cadence and filters. */
 export type ListenedEvent = {

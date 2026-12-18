@@ -25,5 +25,8 @@ internal object PhoneHello {
         PhoneContract.crewGroupingNone,
         // A phone that lists it is asked to dial a move's addresses before the move.
         PhoneContract.homeMoveReachPhone,
+        // Which stop a waiting automation rule has, so Settings names Use on for one it keeps out, and each
+        // integration row's Use on, which the settings pages read.
+        PhoneContract.integrationUseOn,
     )
 }

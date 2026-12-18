@@ -172,6 +172,14 @@ export const automationRuleSchema = z.strictObject({
    */
   stopped: z.string().optional(),
   /**
+   * Why `stopped` is set: `connection` for a removed or replaced connection
+   * or a rule saved before rules kept one, which a save with `reconnect`
+   * picks again; `use-on` for a connection whose Use on keeps the rule's
+   * project out, which no save of the rule changes. Absent from a home older
+   * than the `integration-use-on` change, whose only stop is `connection`.
+   */
+  stoppedBy: z.enum(["connection", "use-on"]).optional(),
+  /**
    * A turned-on event rule whose every look failed for an hour
    * (docs/automation.md, "When every look fails"): when the first failed look
    * was, and what the newest answered, in the integration's own words. It

@@ -116,6 +116,12 @@ export type IntegrationsServiceOptions = {
   /** The whole view, after every change (`inf:integrations`). */
   push?: (view: IntegrationsView) => void;
   /**
+   * The project a task is in, by its id, which Use on reads
+   * (docs/integrations.md, "Use on"); null for an id that names no task.
+   * Absent, every task is work tied to no project.
+   */
+  projectOf?: (taskId: string) => string | null;
+  /**
    * The captain changed an action's rule: a place's question up on a card
    * reads it, so its card is drawn again (`IntegrationAsks.redrawQuestions`).
    */
@@ -197,6 +203,12 @@ export type IntegrationListen = {
   atOnce?: boolean;
   /** Paused in Settings → Integrations: it answers no look until resumed. */
   paused?: boolean;
+  /**
+   * The connection's Use on, which a rule's project must be on
+   * (docs/integrations.md, "Use on"): absent on All projects and for a
+   * code host's connection, `unread` while the app cannot read it.
+   */
+  useOn?: readonly string[] | "unread";
 };
 
 /** A refusal the catalog line's caller reads as the reason. */

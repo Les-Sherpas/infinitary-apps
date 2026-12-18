@@ -42,14 +42,17 @@ export function markShared(rows: IntegrationRow[]): void {
 
 /**
  * The refusal of a call that names a service of several connections by the
- * service's own name or its old fixed id: it names each connection, its
- * account and its reference, and runs nothing. Undefined when the words
- * name no such service, so a row's own name, id or reference still reaches it.
+ * service's own name or its old fixed id: it names each connection the
+ * caller may reach (`reaches`, its Use on; docs/integrations.md, "Use on"),
+ * its account and its reference, and runs nothing. Undefined when the words
+ * name no such service, or none of its connections the caller may reach,
+ * so a row's own name, id or reference still reaches it.
  */
 export function sharedServiceRefusal(
   wanted: string,
   rows: readonly IntegrationRow[],
   names: Pick<IntegrationConnectionNames, "nameKey" | "rowName">,
+  reaches: (row: IntegrationRow) => boolean = () => true,
 ): IntegrationAnswer | undefined {
   const nameKey = (name: string) => names.nameKey(name);
   const key = nameKey(wanted);
@@ -58,11 +61,15 @@ export function sharedServiceRefusal(
     const service = serviceOf(row);
     return (service.name !== undefined && nameKey(service.name) === key) || service.id === key;
   });
-  if (named.length === 0) return undefined;
-  const listed = named.map((row) => accountLine(row, names.rowName(row))).join("; ");
+  const reached = named.filter(reaches);
+  if (reached.length === 0) return undefined;
+  const listed = reached.map((row) => accountLine(row, names.rowName(row))).join("; ");
   return {
     // i18n-exempt: words served to the agents, which stay English
-    text: `"${wanted.trim()}" names a service with ${named.length} connections, and the app never picks one: ${listed}. Call again with the connection of the one you mean. When the captain's words leave which account open, ask them before anything is sent or changed.`,
+    text:
+      reached.length === named.length
+        ? `"${wanted.trim()}" names a service with ${named.length} connections, and the app never picks one: ${listed}. Call again with the connection of the one you mean. When the captain's words leave which account open, ask them before anything is sent or changed.`
+        : `"${wanted.trim()}" names a service, and the app never picks a connection by it. This work may use ${listed}. Call again with that connection when you mean it.`,
     refused: "invalid",
   };
 }

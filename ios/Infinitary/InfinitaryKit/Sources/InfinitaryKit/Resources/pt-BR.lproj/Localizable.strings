@@ -4812,6 +4812,8 @@
 "settingsAutomationUnreadable" = "Não é possível ler suas automações agora.";
 "settingsAutomationUpdateForTimes" = "Esta automação roda várias vezes ao dia, o que esta versão do app não consegue mostrar. Atualize o app para alterá-la.";
 "settingsAutomationUpdateHomeForTimes" = "Atualize o Infinitary no computador onde seu imediato mora antes de dar a uma automação vários horários por dia.";
+"settingsAutomationUseOnNote" = "O “Usar em” da integração dela, em Ajustes → Integrações, deixa de fora o projeto desta regra, então ela não lê eventos até o “Usar em” incluir o projeto ou a regra passar para um projeto incluído.";
+"settingsAutomationUseOnWhen" = "Aguardando o “Usar em” da integração incluir o projeto dela";
 "settingsAutomationVersion" = "versão %1$@";
 "settingsAutomationWed" = "Qua";
 "settingsAutomationWednesday" = "Quarta-feira";
@@ -5698,6 +5700,7 @@
 "settingsIntegrationsThroughCli" = "pelo GitHub CLI";
 "settingsIntegrationsTitle" = "Integrações";
 "settingsIntegrationsUnreachable" = "não foi possível contatar";
+"settingsIntegrationsUseOnUnread" = "Não foi possível ler. Escolha de novo";
 "settingsKeepHomeFailed" = "Seu imediato não conseguiu manter um. Tente de novo.";
 "settingsKeepHomeHere" = "Manter este";
 "settingsKeepHomeLabel" = "Dois imediatos";
@@ -5960,6 +5963,7 @@
 "settingsPhoneStoppedThere" = "%2$@ Escolha a integração dela de novo em Ajustes → Automação em %1$@.";
 "settingsPhoneTodayPartial" = "Hoje está incompleto";
 "settingsPhoneUsageThere" = "As tarefas recentes e os detalhes de cada modelo estão em Ajustes → Uso em %1$@.";
+"settingsPhoneUseOnThere" = "O “Usar em” da integração dela deixa de fora o projeto desta regra, então ela não lê eventos. Mude o “Usar em” em Ajustes → Integrações em %1$@.";
 "settingsPlaceMissing" = "Este computador não tem o ajuste “%1$@”.";
 "settingsPlacePath" = "Ajustes › %1$@ › %2$@";
 "settingsPlaceSection" = "Ajustes › %1$@";
@@ -6195,6 +6199,9 @@
 "settingsProjectsFolderSave" = "Salvar";
 "settingsProjectsFolderUseDefault" = "Usar a padrão";
 "settingsProjectsGroupNameDescription" = "Seu projeto mantém a chave %1$@ e o histórico. Cada repositório mantém o próprio nome.";
+"settingsProjectsIntegrations" = "Integrações";
+"settingsProjectsIntegrationsDescription" = "As conexões limitadas por “Usar em” que o trabalho deste projeto pode alcançar. Mude o “Usar em” de uma conexão em Ajustes → Integrações.";
+"settingsProjectsIntegrationsNone" = "Nenhuma. O trabalho só alcança conexões em Todos os projetos.";
 "settingsProjectsIntro" = "Adicione um projeto aqui ou peça ao seu imediato, e abra um para mudar como ele funciona. Uma linha mostra só o que está diferente de um projeto novo, que é oferecido como solicitações de pull onde fica, espera sua palavra antes de mesclar, usa o cuidado Padrão e roda em um computador escolhido automaticamente.";
 "settingsProjectsLabel" = "Projetos";
 "settingsProjectsMoveChoose" = "Escolha um projeto";

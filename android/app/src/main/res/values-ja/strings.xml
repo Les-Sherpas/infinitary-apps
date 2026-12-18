@@ -5418,6 +5418,8 @@
     <string name="settingsAutomationUnreadable">自動化を今は読み込めません。</string>
     <string name="settingsAutomationUpdateForTimes">この自動化は1日に複数回実行されますが、このバージョンのアプリでは表示できません。変更するにはアプリをアップデートしてください。</string>
     <string name="settingsAutomationUpdateHomeForTimes">自動化に1日複数の時刻を設定する前に、一等航海士がいるコンピューターのInfinitaryをアップデートしてください。</string>
+    <string name="settingsAutomationUseOnNote">設定 → 連携 で、この連携の使用先にこのルールのプロジェクトが含まれていないため、使用先にプロジェクトが加わるか、ルールが含まれるプロジェクトに移るまでイベントを読みません。</string>
+    <string name="settingsAutomationUseOnWhen">連携の使用先にこのプロジェクトが加わるのを待っています</string>
     <string name="settingsAutomationVersion">バージョン %1$s</string>
     <string name="settingsAutomationWed">水</string>
     <string name="settingsAutomationWednesday">水曜日</string>
@@ -6379,6 +6381,7 @@
     <string name="settingsIntegrationsThroughCli">GitHub CLI 経由</string>
     <string name="settingsIntegrationsTitle">連携</string>
     <string name="settingsIntegrationsUnreachable">接続できませんでした</string>
+    <string name="settingsIntegrationsUseOnUnread">読み取れませんでした。もう一度選んでください</string>
     <string name="settingsKeepHomeFailed">一等航海士はどちらも残せませんでした。もう一度お試しください。</string>
     <string name="settingsKeepHomeHere">こちらを残す</string>
     <string name="settingsKeepHomeLabel">2 人の一等航海士</string>
@@ -6656,6 +6659,7 @@
     <string name="settingsPhoneStoppedThere">%2$s連携は、%1$s の「設定 → 自動化」で選び直してください。</string>
     <string name="settingsPhoneTodayPartial">今日はまだ途中です</string>
     <string name="settingsPhoneUsageThere">最近のタスクと各モデルの詳細は、%1$s の「設定 → 使用量」にあります。</string>
+    <string name="settingsPhoneUseOnThere">この連携の使用先にこのルールのプロジェクトが含まれていないため、イベントを読みません。%1$s の「設定 → 連携」で使用先を変更してください。</string>
     <string name="settingsPlaceMissing">このコンピューターには「%1$s」の設定はありません。</string>
     <string name="settingsPlacePath">設定 › %1$s › %2$s</string>
     <string name="settingsPlaceSection">設定 › %1$s</string>
@@ -6912,6 +6916,9 @@
     <string name="settingsProjectsFolderSave">保存</string>
     <string name="settingsProjectsFolderUseDefault">既定を使う</string>
     <string name="settingsProjectsGroupNameDescription">プロジェクトのタスクキー %1$s と履歴はそのまま残ります。各リポジトリは自分の名前を保ちます。</string>
+    <string name="settingsProjectsIntegrations">連携</string>
+    <string name="settingsProjectsIntegrationsDescription">使用先で制限された接続のうち、このプロジェクトの作業が使えるものです。接続の使用先は 設定 → 連携 で変更します。</string>
+    <string name="settingsProjectsIntegrationsNone">ありません。作業が使えるのは、使用先がすべてのプロジェクトの接続だけです。</string>
     <string name="settingsProjectsIntro">ここでプロジェクトを追加するか、一等航海士に頼んでください。プロジェクトを開くと動作を変更できます。各行には、新しいプロジェクトと異なる設定だけが表示されます。新しいプロジェクトは、保管先でプルリクエストとして出され、マージ前にあなたの承認を待ち、慎重さは標準で、自動で選ばれたコンピューターで実行されます。</string>
     <string name="settingsProjectsLabel">プロジェクト</string>
     <string name="settingsProjectsMoveChoose">プロジェクトを選択</string>

@@ -5619,6 +5619,8 @@
     <string name="settingsAutomationUnreadable">Deine Automatisierungen können gerade nicht gelesen werden.</string>
     <string name="settingsAutomationUpdateForTimes">Diese Automatisierung läuft mehrmals am Tag, was diese Version der App nicht anzeigen kann. Aktualisiere die App, um sie zu ändern.</string>
     <string name="settingsAutomationUpdateHomeForTimes">Aktualisiere Infinitary auf dem Computer, auf dem dein erster Offizier lebt, bevor du einer Automatisierung mehrere Uhrzeiten am Tag gibst.</string>
+    <string name="settingsAutomationUseOnNote">„Verwenden für“ ihrer Integration unter Einstellungen → Integrationen schließt das Projekt dieser Regel aus, daher liest sie keine Ereignisse, bis „Verwenden für“ das Projekt aufnimmt oder die Regel in ein aufgenommenes Projekt wechselt.</string>
+    <string name="settingsAutomationUseOnWhen">Wartet darauf, dass „Verwenden für“ ihrer Integration ihr Projekt aufnimmt</string>
     <string name="settingsAutomationVersion">Version %1$s</string>
     <string name="settingsAutomationWed">Mi</string>
     <string name="settingsAutomationWednesday">Mittwoch</string>
@@ -6605,6 +6607,7 @@
     <string name="settingsIntegrationsThroughCli">über GitHub CLI</string>
     <string name="settingsIntegrationsTitle">Integrationen</string>
     <string name="settingsIntegrationsUnreachable">nicht erreichbar</string>
+    <string name="settingsIntegrationsUseOnUnread">Konnte nicht gelesen werden. Neu wählen</string>
     <string name="settingsKeepHomeFailed">Dein erster Offizier konnte keinen behalten. Versuche es noch einmal.</string>
     <string name="settingsKeepHomeHere">Diesen behalten</string>
     <string name="settingsKeepHomeLabel">Zwei erste Offiziere</string>
@@ -6887,6 +6890,7 @@
     <string name="settingsPhoneStoppedThere">%2$s Wähl ihre Integration unter Einstellungen → Automatisierung auf %1$s erneut aus.</string>
     <string name="settingsPhoneTodayPartial">Heute ist unvollständig</string>
     <string name="settingsPhoneUsageThere">Letzte Aufgaben und die Details zu jedem Modell stehen unter Einstellungen → Nutzung auf %1$s.</string>
+    <string name="settingsPhoneUseOnThere">„Verwenden für“ ihrer Integration schließt das Projekt dieser Regel aus, daher liest sie keine Ereignisse. Ändere „Verwenden für“ unter Einstellungen → Integrationen auf %1$s.</string>
     <string name="settingsPlaceMissing">Auf diesem Computer gibt es die Einstellung „%1$s“ nicht.</string>
     <string name="settingsPlacePath">Einstellungen › %1$s › %2$s</string>
     <string name="settingsPlaceSection">Einstellungen › %1$s</string>
@@ -7150,6 +7154,9 @@
     <string name="settingsProjectsFolderSave">Speichern</string>
     <string name="settingsProjectsFolderUseDefault">Standard verwenden</string>
     <string name="settingsProjectsGroupNameDescription">Dein Projekt behält sein Kürzel %1$s und seinen Verlauf. Jedes Repository behält seinen eigenen Namen.</string>
+    <string name="settingsProjectsIntegrations">Integrationen</string>
+    <string name="settingsProjectsIntegrationsDescription">Die durch „Verwenden für“ begrenzten Verbindungen, die die Arbeit dieses Projekts erreichen darf. „Verwenden für“ einer Verbindung änderst du unter Einstellungen → Integrationen.</string>
+    <string name="settingsProjectsIntegrationsNone">Keine. Seine Arbeit erreicht nur Verbindungen auf Alle Projekte.</string>
     <string name="settingsProjectsIntro">Füg hier ein Projekt hinzu oder frag deinen ersten Offizier, und öffne eines, um zu ändern, wie es arbeitet. Eine Zeile nennt nur, was anders eingestellt ist als bei einem neuen Projekt: Das wird als Pull Requests dort angeboten, wo es liegt, wartet vor dem Zusammenführen auf dein Wort, nutzt Sorgfalt Standard und läuft auf einem automatisch gewählten Computer.</string>
     <string name="settingsProjectsLabel">Projekte</string>
     <string name="settingsProjectsMoveChoose">Projekt wählen</string>

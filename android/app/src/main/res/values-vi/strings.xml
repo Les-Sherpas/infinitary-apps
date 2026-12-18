@@ -5418,6 +5418,8 @@
     <string name="settingsAutomationUnreadable">Hiện không thể đọc các tự động hóa của bạn.</string>
     <string name="settingsAutomationUpdateForTimes">Tự động hóa này chạy nhiều lần trong ngày, điều mà phiên bản ứng dụng này chưa hiển thị được. Hãy cập nhật ứng dụng để thay đổi.</string>
     <string name="settingsAutomationUpdateHomeForTimes">Hãy cập nhật Infinitary trên máy tính nơi thuyền phó của bạn đang chạy trước khi đặt nhiều giờ chạy trong ngày cho một tự động hóa.</string>
+    <string name="settingsAutomationUseOnNote">Mục Dùng cho của tích hợp trong Cài đặt → Tích hợp không có dự án của quy tắc này, nên nó không đọc sự kiện nào cho đến khi Dùng cho có dự án đó hoặc quy tắc chuyển sang một dự án có trong danh sách.</string>
+    <string name="settingsAutomationUseOnWhen">Đang chờ mục Dùng cho của tích hợp có dự án của nó</string>
     <string name="settingsAutomationVersion">phiên bản %1$s</string>
     <string name="settingsAutomationWed">Th 4</string>
     <string name="settingsAutomationWednesday">Thứ Tư</string>
@@ -6379,6 +6381,7 @@
     <string name="settingsIntegrationsThroughCli">qua GitHub CLI</string>
     <string name="settingsIntegrationsTitle">Tích hợp</string>
     <string name="settingsIntegrationsUnreachable">không thể liên lạc</string>
+    <string name="settingsIntegrationsUseOnUnread">Không đọc được. Hãy chọn lại</string>
     <string name="settingsKeepHomeFailed">Thuyền phó không thể giữ lại một bản. Hãy thử lại.</string>
     <string name="settingsKeepHomeHere">Giữ bản này</string>
     <string name="settingsKeepHomeLabel">Hai thuyền phó</string>
@@ -6656,6 +6659,7 @@
     <string name="settingsPhoneStoppedThere">%2$s Hãy chọn lại tích hợp của nó trong Cài đặt → Tự động hóa trên %1$s.</string>
     <string name="settingsPhoneTodayPartial">Dữ liệu hôm nay chưa đầy đủ</string>
     <string name="settingsPhoneUsageThere">Các tác vụ gần đây và chi tiết từng mô hình nằm trong Cài đặt → Sử dụng trên %1$s.</string>
+    <string name="settingsPhoneUseOnThere">Mục Dùng cho của tích hợp không có dự án của quy tắc này, nên nó không đọc sự kiện nào. Hãy đổi Dùng cho trong Cài đặt → Tích hợp trên %1$s.</string>
     <string name="settingsPlaceMissing">Máy tính này không có cài đặt “%1$s”.</string>
     <string name="settingsPlacePath">Cài đặt › %1$s › %2$s</string>
     <string name="settingsPlaceSection">Cài đặt › %1$s</string>
@@ -6912,6 +6916,9 @@
     <string name="settingsProjectsFolderSave">Lưu</string>
     <string name="settingsProjectsFolderUseDefault">Dùng mặc định</string>
     <string name="settingsProjectsGroupNameDescription">Dự án của bạn vẫn giữ mã %1$s và lịch sử của nó. Mỗi kho lưu trữ giữ nguyên tên riêng.</string>
+    <string name="settingsProjectsIntegrations">Tích hợp</string>
+    <string name="settingsProjectsIntegrationsDescription">Các kết nối bị giới hạn bởi mục Dùng cho mà công việc của dự án này có thể dùng. Đổi mục Dùng cho của một kết nối trong Cài đặt → Tích hợp.</string>
+    <string name="settingsProjectsIntegrationsNone">Không có. Công việc của dự án chỉ dùng được các kết nối đặt Tất cả dự án.</string>
     <string name="settingsProjectsIntro">Thêm dự án tại đây hoặc nhờ thuyền phó, và mở một dự án để chỉnh cách vận hành. Mỗi dòng chỉ nêu những điểm khác với dự án mới: mặc định dự án mới được đề xuất dưới dạng pull request tại nơi lưu trữ, chờ bạn đồng ý trước khi gộp, dùng Độ kỹ lưỡng Mặc định và chạy trên máy tính được chọn tự động.</string>
     <string name="settingsProjectsLabel">Dự án</string>
     <string name="settingsProjectsMoveChoose">Chọn một dự án</string>
