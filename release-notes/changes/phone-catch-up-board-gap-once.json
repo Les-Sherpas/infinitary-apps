@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "phone-catch-up-board-gap-once",
+      "reason": "When an iPhone or iPad catches up while its task board is being read again, it no longer redraws Tasks with the same rows before the read answers; the rows shown, and when they change, stay the same, so nothing a person sees changes."
+    }
+  ]
+}

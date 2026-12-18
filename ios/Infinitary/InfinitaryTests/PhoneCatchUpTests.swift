@@ -176,6 +176,65 @@ import XCTest
         _ = try await home("remove")
     }
 
+    /// INF-14775: the catch-up check above once saw two board changes. The phone's first board read answered at a version
+    /// between two of the computer's pushes, so the replayed push that spans it could not fold onto the board held and
+    /// the catch-up read the board whole. The catch-up showed before that read answered: it showed the board it held
+    /// again, and the read's answer changed it a moment later. The board keeps what it showed until the read answers.
+    func testACatchUpWhoseBoardChangesHaveAGapShowsTheBoardOnceWhenItIsRead() async throws {
+        #if !targetEnvironment(simulator)
+        throw PhoneError.refused("This check requires a disposable simulator.")
+        #endif
+        _ = try await home("remove")
+        // The home replays only what weighs less than reading again, which a light board this short would not.
+        _ = try await home("catch-up-board")
+        let invitation = try await home("link")
+        let link = try JoinLink(XCTUnwrap(invitation["link"] as? String))
+        let phone = try PhoneIdentity.loadOrCreate()
+        let transport = PinnedTransport(pin: link.pin, phone: phone, purpose: .pairing)
+        let mac = try await transport.pair(link, name: "Board-gap test phone")
+        transport.close()
+        // A board push goes whole first and after rows vanish; once one has gone, the next task change goes as a delta.
+        _ = try await home("board-task-pushed")
+        _ = try await home("hold-board-read")
+        addTeardownBlock {
+            guard let control = ProcessInfo.processInfo.environment["PHONE_TEST_HOME"],
+                  let url = URL(string: control + "/release-board-read") else { return }
+            var request = URLRequest(url: url)
+            request.httpMethod = "POST"
+            _ = try? await URLSession.shared.data(for: request)
+        }
+        let session = ReadOnlySession(mac: mac, phone: phone)
+        session.start()
+        defer { session.stop() }
+        _ = try await home("board-read-held")
+        // A change whose push stays held, then the read answered: the phone's board is one push short of a version.
+        let added = try await home("board-task-added")
+        let between = try XCTUnwrap(added["id"] as? String)
+        _ = try await home("board-read-answered")
+        try await until("the board read between two pushes") { session.board?.tasks.contains { $0.id == between } == true }
+        _ = try await session.read(.past, [.string("no-such-board-gap-card")])
+
+        // Away: the held push goes out with one more change, as one delta from the version before the board read.
+        session.stop()
+        let pushed = try await home("board-task-pushed")
+        XCTAssertEqual(pushed["channel"] as? String, "inf:tasks:delta", "The changes went out as one delta")
+        let later = try XCTUnwrap(pushed["id"] as? String)
+        let shown = Shown(session)
+        var panelCalls: [[PhonePanelPush]] = []
+        session.onPanelPush = { panelCalls.append($0) }
+        let readsBefore = try await boardReads()
+        session.start()
+        try await until("the board with the change from while away") { session.board?.tasks.contains { $0.id == later } == true }
+        let replayed = try XCTUnwrap(panelCalls.first, "The return was a replay")
+        XCTAssertTrue(replayed.contains { $0.channel == "inf:tasks:delta" && $0.payload["upserts"].list.contains { $0["id"].text == later } },
+                      "The replay brought the change from while away as a delta")
+        let readsAfter = try await boardReads()
+        XCTAssertEqual(readsAfter - readsBefore, 1, "The delta's gap read the board whole")
+        XCTAssertEqual(shown.boards, 1, "The catch-up changed the shown board once, when the read answered")
+        _ = try await home("away-cleanup")
+        _ = try await home("remove")
+    }
+
     /// INF-3750, the captain: "after i don't use the ios app for a while and come back to it, it takes quite a while for
     /// it to finish connection". On a large record the task board outweighs every other first read together, and the
     /// computer answers in the order asked. The phone asks for the board last and says In reach once the small reads
