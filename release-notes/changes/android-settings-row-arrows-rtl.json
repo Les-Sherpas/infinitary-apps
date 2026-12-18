@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "android-settings-row-arrows-rtl",
+      "reason": "On Android in a right-to-left language such as Arabic, each Settings row that opens another page now ends in an arrow pointing left, toward the side it opens, as on the iPhone, where before it pointed right; no Android build is released to anyone yet, so nobody using Infinitary can see it."
+    }
+  ]
+}
