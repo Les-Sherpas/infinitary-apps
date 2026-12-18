@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "shared-card-typed-name-direction",
+      "reason": "The shared card page draws each typed name in its own direction isolate without direction controls, so a name can no longer turn \"(name not checked)\" around, but the page is not served to anyone yet; the note for shared links comes with the change that opens sharing."
+    }
+  ]
+}
