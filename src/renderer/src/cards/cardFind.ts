@@ -1,12 +1,13 @@
 import { type FindSpan, findMatches } from "@shared/cardFind";
 import { useEffect, useLayoutEffect } from "react";
 import { create } from "zustand";
+import { CARD_MENU_TRIGGER } from "../design/cards/CardMenu";
 import { focusWithRing } from "../design/focus";
 import { FRAME_COLLECT_TIMEOUT_MS, onFrameHostUpdate } from "../plugins/frames/frameController";
 import { controllerOf, giveFocusBack } from "../plugins/frames/frameFocus";
 
 /**
- * Finding words in the shown card (⌘F or the magnifying glass; docs/keyboard.md,
+ * Finding words in the shown card (⌘F or the card menu's Find in this card; docs/keyboard.md,
  * "Finding in the shown card"). One finding at a time, on whichever entry the
  * stage shows: its title, body, facts strip and thread, or a record's or past
  * card's own parts, in reading order. The window's own words are matched
@@ -96,8 +97,8 @@ let owed: { fromStart: boolean; reveal: boolean } | null = null;
 let paints = 0;
 /** Counts the person's steps, so a step taken while a read is out is brought into sight by that read. */
 let steps = 0;
-/** Where focus goes when the field closes: what had it before ⌘F, or the magnifying glass. */
-let returnTo: Element | "button" | null = null;
+/** Where focus goes when the field closes: what had it before ⌘F, or the card menu its Find was picked from. */
+let returnTo: Element | "menu" | null = null;
 
 /** The entry the stage shows now, never one it prepares or keeps drawn while it leaves. */
 export function shownStageEntry(): HTMLElement | null {
@@ -467,15 +468,15 @@ export function refindCard(): void {
 
 /**
  * Opens the field on the shown entry, or selects its words when it is open
- * already. `byButton` when the magnifying glass was pressed, which takes the
- * keyboard's focus back when the field closes; otherwise focus goes back to
- * what had it before.
+ * already. `byMenu` when Find in this card was picked from the card's menu,
+ * whose kebab takes the keyboard's focus back when the field closes;
+ * otherwise focus goes back to what had it before.
  */
-export function openCardFind(byButton: boolean): void {
+export function openCardFind(byMenu: boolean): void {
   const state = useCardFind.getState();
   if (!state.open) {
     const active = document.activeElement;
-    returnTo = byButton ? "button" : active instanceof HTMLElement ? active : null;
+    returnTo = byMenu ? "menu" : active instanceof HTMLElement ? active : null;
   }
   useCardFind.setState({ open: true, focus: state.focus + 1 });
 }
@@ -507,16 +508,16 @@ export function closeCardFindFrom(frame: Element | null): boolean {
   return true;
 }
 
-/** Closes the field back into the magnifying glass, clears every match, and gives focus back. */
+/** Closes the field, clears every match, and gives focus back. */
 export function closeCardFind(): void {
   if (!useCardFind.getState().open) return;
   useCardFind.setState({ open: false });
   const back = returnTo;
   returnTo = null;
   requestAnimationFrame(() => {
-    const button = shownStageEntry()?.querySelector<HTMLElement>("[data-card-find-button]");
-    if (back !== "button" && giveFocusBack(back)) return;
-    if (button) focusWithRing(button);
+    const menu = shownStageEntry()?.querySelector<HTMLElement>(CARD_MENU_TRIGGER);
+    if (back !== "menu" && giveFocusBack(back)) return;
+    if (menu) focusWithRing(menu);
   });
 }
 

@@ -1117,7 +1117,11 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
     ? {
         maximized,
         ...(shareCardId && !sharingOff
-          ? { menu: <CardShareMenu key={shareCardId} cardId={shareCardId} /> }
+          ? {
+              menu: (before) => (
+                <CardShareMenu key={shareCardId} cardId={shareCardId} before={before} />
+              ),
+            }
           : {}),
         corner: isHeldEntry(card)
           ? cardCornerOf(card.recordTaskId ? "record" : "window-panel")

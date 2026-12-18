@@ -32,7 +32,7 @@ const noAction = () => Promise.resolve();
  * The shown entry's corner, kept for its drawing while it leaves: the same
  * buttons, labels and state, pressing nothing, so the held drawing never
  * changes before the selected entry replaces it (issue #731). The find
- * field stays with the live card; its open state still hides the glass.
+ * field stays with the live card.
  */
 export function heldCorner({ size, find }: Lent): Lent {
   return {
