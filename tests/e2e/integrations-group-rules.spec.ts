@@ -23,7 +23,8 @@ import { pressKey, runFromSearch } from "./windowKeys";
  *   server marks destructive asking; one action set afterwards keeps its own
  *   rule and the line reads Mixed; a tool the server adds follows its group
  *   unless marked destructive, and keeps it through a press on another
- *   group; a reworded tool asks again.
+ *   group, and the Changes line says so while its rule stands; a reworded
+ *   tool set by a press asks again.
  * - Data: the 280-tool stand-in (`tests/helpers/mcpStandIn280.ts`), run as a
  *   program on this computer over stdio, with a changes file this test
  *   rewrites before asking the app to check the server again.
@@ -125,6 +126,13 @@ test("a group's one press sets its actions, a later action press reads Mixed, an
     await relist(id, {});
     await expect(ruleOf("update_issue")).toHaveText(INTEGRATION_RULE_WORDS.ask);
     await expect(groupRule("changes")).toHaveText(mixed);
+    // The captain's answer on the review: the line names the rule a tool the server adds takes.
+    const addedLater = m.settingsIntegrationsGroupAddedLater({
+      rule: INTEGRATION_RULE_WORDS.allow,
+    });
+    await expect(tab.locator('[data-integration-group-added-later="changes"]')).toHaveText(
+      addedLater,
+    );
     await shot(tab.locator(`[data-integration-group="changes"]`), "journey-changes-mixed.png");
   });
 

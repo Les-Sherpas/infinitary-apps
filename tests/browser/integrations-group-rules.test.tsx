@@ -232,3 +232,22 @@ test("names a standing Always allowed on its group's line while every action the
   const reads = document.querySelector('[data-integration-group="reads"]') as HTMLElement;
   expect(reads.textContent).not.toContain("Added later");
 });
+
+test("names a group of one's standing Always allowed under its only action", async () => {
+  const list = actions(RECORDS.slice(0, 1)).filter((action) => action.effect !== "changes");
+  list.push({
+    name: "update_issue",
+    label: "Update issue",
+    effect: "changes",
+    enabled: true,
+    rule: "ask",
+  });
+  await settingsOn(tracker(list, ["changes"]));
+  await expect.element(page.getByText("Update issue", { exact: true })).toBeVisible();
+  expect(document.querySelector('[data-integration-group="changes"]')).toBeNull();
+  const line = document.querySelector('[data-integration-group-added-later="changes"]');
+  expect(line?.textContent).toBe("Added later: Always allowed");
+  expect(line?.previousElementSibling?.getAttribute("data-integration-action")).toBe(
+    "update_issue",
+  );
+});

@@ -12,7 +12,8 @@ import { ruleWords } from "./IntegrationRule";
  * An open connection's actions under one line per effect they have
  * (docs/integrations.md, "Group rules"): Reads, Changes and Sends, each
  * with its count and one button that sets every action of the group the
- * place does not mark destructive. A group of one draws as that action.
+ * place does not mark destructive. A group of one draws as that action,
+ * with its group's standing Always allowed on a line under it.
  * Only a home that takes the group press sends `groupRules`; without it the
  * actions draw one per line as before.
  */
@@ -52,6 +53,18 @@ const GROUP_WORDS: Record<IntegrationEffect, () => string> = {
   changes: () => m.settingsIntegrationsGroupChanges(),
   sends: () => m.settingsIntegrationsGroupSends(),
 };
+
+/**
+ * The group's standing rule is Always allowed, so a tool the server adds
+ * takes it, whatever the group's actions read now; a send's group never is.
+ */
+function standsAllowed(integration: IntegrationView, effect: IntegrationEffect): boolean {
+  return effect !== "sends" && integration.groupRules?.includes(effect) === true;
+}
+
+function addedLater(integration: IntegrationView): string {
+  return m.settingsIntegrationsGroupAddedLater({ rule: ruleWords("allow", integration.asker) });
+}
 
 function matches(action: IntegrationActionView, find: string): boolean {
   const words = find.trim().toLowerCase();
@@ -105,7 +118,17 @@ export function GroupedActions({
         const visible = finding ? actions.filter((action) => matches(action, find)) : actions;
         if (actions.length === 1)
           return visible.map((action) => (
-            <Fragment key={action.name}>{renderAction(action)}</Fragment>
+            <Fragment key={action.name}>
+              {renderAction(action)}
+              {standsAllowed(integration, effect) && (
+                <li
+                  className="fm-integrations-added-later-line"
+                  data-integration-group-added-later={effect}
+                >
+                  {addedLater(integration)}
+                </li>
+              )}
+            </Fragment>
           ));
         const isOpen = finding ? visible.length > 0 : open.has(effect);
         return (
@@ -168,8 +191,7 @@ function GroupLine({
   const [pending, setPending] = useState<{ rule: GroupState["rule"]; on: string } | null>(null);
   const shownRule = pending?.on === seen ? pending.rule : state.rule;
   const destructive = actions.filter((action) => action.destructive).length;
-  // The rule a tool the server adds takes, which can differ from what the actions here read.
-  const standing = effect !== "sends" && integration.groupRules?.includes(effect) === true;
+  const standing = standsAllowed(integration, effect);
   const name = GROUP_WORDS[effect]();
   const sends = effect === "sends";
   const words =
@@ -222,7 +244,7 @@ function GroupLine({
             className="fm-integrations-group-added-later"
             data-integration-group-added-later={effect}
           >
-            {m.settingsIntegrationsGroupAddedLater({ rule: ruleWords("allow", integration.asker) })}
+            {addedLater(integration)}
           </span>
         )}
         {destructive > 0 && (

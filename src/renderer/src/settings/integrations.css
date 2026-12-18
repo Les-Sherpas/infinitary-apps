@@ -141,6 +141,14 @@
   color: var(--fg-3);
 }
 
+/* A group of one's standing rule, under its only action, where a group's line would say it. */
+.fm-integrations-actions > li.fm-integrations-added-later-line {
+  display: block;
+  min-height: 0;
+  font-size: var(--text-xs);
+  color: var(--fg-3);
+}
+
 /* A tool the administrator's policy denies: its switch stays, and a call is refused. */
 .fm-integrations-action-blocked {
   display: block;
