@@ -421,7 +421,8 @@ export class MergeReviews {
    * The merge a review made, stored on it at the head it merged; answers the
    * receipt. Every route a review merges by ends here. `by` is who sent a
    * merge the app made, the captain's click or the app on its own, and is
-   * left out for one found already merged.
+   * left out for one found already merged. `from` is where the branch stood
+   * before a merge that names it (`MergeAnswer.from`), kept only with `sha`.
    */
   private storeReviewReceipt(
     taskId: string,
@@ -429,8 +430,9 @@ export class MergeReviews {
     head: string,
     sha?: string,
     by?: "captain" | "app",
-  ): { head: string; sha?: string } {
-    const receipt = { head, ...(sha ? { sha } : {}) };
+    from?: string,
+  ): { head: string; sha?: string; from?: string } {
+    const receipt = { head, ...(sha ? { sha } : {}), ...(sha && from ? { from } : {}) };
     const record = this.options.tasks.get(taskId);
     const reviews = record?.delivery?.mergeReviews;
     if (!reviews) return receipt;
@@ -442,6 +444,7 @@ export class MergeReviews {
               receipt: {
                 head: receipt.head,
                 ...(receipt.sha ? { sha: receipt.sha } : {}),
+                ...(receipt.from ? { from: receipt.from } : {}),
                 at: this.context.now(),
                 ...(by === "captain" ? { by } : {}),
                 ...(by ? { approved: true as const } : {}),
@@ -941,8 +944,9 @@ export class MergeReviews {
       body: "",
     };
     // The receipt names the version that merged: on a host whose merge names
-    // no version, a push after the read may have gone in instead, and is told.
-    const merged = (sha?: string, head?: string): PrOutcome => {
+    // no version, a push after the read may have gone in instead, and is told,
+    // and a range the merge names is kept only for the version the review read.
+    const merged = (sha?: string, head?: string, from?: string): PrOutcome => {
       const newer = otherMerged(candidate.headSha, head);
       const other = otherMergedFacts(forge.place, forge.label(change), head, candidate.headSha);
       return {
@@ -955,6 +959,7 @@ export class MergeReviews {
           newer ?? candidate.headSha,
           sha,
           guard?.unattended ? "app" : "captain",
+          newer ? undefined : from,
         ),
       };
     };
@@ -1009,7 +1014,7 @@ export class MergeReviews {
         ? await forge.putIn(change, candidate.headSha, way, leaving)
         : await forge.putIn(change, candidate.headSha, way);
       if (sent?.queued) return hostQueued(forge, change);
-      return merged(sent?.sha, sent?.mergedHead);
+      return merged(sent?.sha, sent?.mergedHead, sent?.from);
     } catch (caught) {
       if (caught instanceof MergeWithdrawn)
         return {
