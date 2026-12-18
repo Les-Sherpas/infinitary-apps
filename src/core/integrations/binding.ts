@@ -260,6 +260,17 @@ export type IntegrationConnection = {
 };
 
 /** An action's answer: words for the caller, or a refusal that says why and what to do. */
+/** Binary content an answer carries: its file name to save under, its media type, its bytes, and what it is in words. */
+export type IntegrationMedia = { name: string; type: string; bytes: Buffer; said: string };
+
+export type IntegrationAnswerPart = string | IntegrationMedia;
+
+/** A media item where it is not saved, as every caller read it before files were saved. */
+// i18n-exempt: words served to the crew, which stay English
+export function mediaWords(media: IntegrationMedia, why = "not shown"): string {
+  return `[${media.said}, ${why}]`;
+}
+
 export type IntegrationAnswer = {
   text: string;
   refused?: "refused" | "invalid";
@@ -279,6 +290,15 @@ export type IntegrationAnswer = {
    * an agent's words or cross the connection.
    */
   file?: { name: string; type?: string; bytes: Buffer };
+  /**
+   * The answer in its order when it holds pictures, sounds or other binary
+   * content beside its words (an MCP tool's image or audio block, a
+   * resource's blob): `text` is these joined by lines, each media item
+   * read as `mediaWords`. The service saves each item into a calling
+   * crewmate's hand-over folder and answers its name, type, size and path in
+   * its place, so its bytes never reach an agent's words (#1957).
+   */
+  parts?: IntegrationAnswerPart[];
   /**
    * The place stopped the call to ask the person first (Google's
    * confirmation, docs/integrations.md, "Google"): its own words and
