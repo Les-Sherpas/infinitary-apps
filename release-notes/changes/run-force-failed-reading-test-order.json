@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "run-force-failed-reading-test-order",
+      "reason": "Internal: the test of a run saying it can be ended by force again after a failed reading now puts the folder back only once the run's reading has said it cannot read it, so the test no longer depends on which of the run's two watchers hears the change first; nothing a person sees changes."
+    }
+  ]
+}

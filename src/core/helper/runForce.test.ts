@@ -426,13 +426,20 @@ describe.skipIf(!POSIX)("a run's reading and helper, as a command starts them", 
   it("says it can be ended by force again after a failed reading, never after its folder was made again", async () => {
     const dataDir = scratchDir("run-force-");
     const dir = join(dataDir, RUN_FORCE_DIR);
-    const { run, pid, words } = await watchingRun(dataDir, STARTED);
+    const { run, pid, words, logged } = await watchingRun(dataDir, STARTED);
     await expect.poll(() => words, { timeout: 10_000 }).toEqual(["started", "ready"]);
     // The same folder, out of its place a moment with a file there instead, so reading it fails for
     // any account, then back.
     renameSync(dir, `${dir}-aside`);
     writeFileSync(dir, "");
     await expect.poll(() => words).toEqual(["started", "ready", "unready"]);
+    // The unready comes from whichever of the run's two watchers hears the change first, its pipe
+    // look or its reading. The folder goes back only once the reading's own failure has reached the
+    // run: a failure still on its way would land after the look said ready again, and say unready
+    // and ready once more.
+    await expect
+      .poll(logged, { timeout: 10_000 })
+      .toContain("cannot read the folder of force stops");
     rmSync(dir);
     renameSync(`${dir}-aside`, dir);
     await expect.poll(() => words).toEqual(["started", "ready", "unready", "ready"]);
