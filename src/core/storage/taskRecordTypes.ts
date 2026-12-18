@@ -691,8 +691,9 @@ export type TaskDelivery = {
   /** The resulting merge, not the proposed branch head: for a local land, the commit it left its branch at. */
   mergedSha?: string;
   /**
-   * The commit a local land's branch stood at before it: the land brought
-   * in every commit from here to `mergedSha` (`LocalLanding`).
+   * The commit the default branch stood at before a local land or a plain
+   * Git push the app sent: it brought in every commit from here to
+   * `mergedSha` (`LocalLanding`, `PrOutcome.receipt.from`).
    */
   landedFrom?: string;
   /**

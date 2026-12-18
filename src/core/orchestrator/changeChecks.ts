@@ -35,7 +35,7 @@ import {
 } from "../forge";
 import { unstepped } from "../freeze/passSteps";
 import { noteStep } from "../session/requestLimit";
-import { currentChange } from "../storage/changeProjection";
+import { currentChange, MERGE_RESET } from "../storage/changeProjection";
 import type { CiWatch, TaskDelivery, TaskRecord } from "../storage/taskRecords";
 import type { TaskService } from "../tasks/taskService";
 import {
@@ -972,6 +972,7 @@ export class ChangeChecks {
       ciStartedAt: undefined,
       ciFinishedAt: undefined,
       mainChecks: undefined,
+      ...MERGE_RESET,
     };
     if (known === label && !replaced) {
       const headMoved = task.delivery?.headSha !== change.headSha;

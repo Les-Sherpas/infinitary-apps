@@ -17,6 +17,7 @@ import {
   standingApproval,
   TASK,
 } from "../../../tests/helpers/settleHarness";
+import { insertDirectPrTask, setup } from "../../../tests/helpers/prCiHarness";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import { ChangeStore } from "../storage/changeStore";
 import { openInMemoryDatabase } from "../storage/db";
@@ -208,35 +209,112 @@ it.each([
 // Intent: INF-14974, "Autonomy merges should count the same as merges I
 // clicked myself": the first mate's own merge of a pull request, with no
 // standing approval, under the project's autonomy, counts as the
-// captain's; the same pull request found already merged on the host, which
-// the app did not send, does not. Through the real settle and change record.
+// captain's, and on a plain Git host so does every commit its push brought
+// in, as for the click; the same pull request found already merged on the
+// host, which the app did not send, does not. Through the real settle and
+// change record.
 it.each([
-  { who: "the first mate's own merge under autonomy", already: false, counted: true },
-  { who: "a merge found already made on the host", already: true, counted: false },
-] as const)(
-  "a pull request $who: counted only when the app sent it",
-  async ({ already, counted }) => {
-    const world = settleWorld();
-    world.live.autonomy = true;
-    world.merge = async (guard) => {
-      expect(guard).toBeUndefined();
-      return {
-        ok: true,
-        text: "Merged on GitHub.",
-        receipt: { head: SETTLE_HEAD, sha: AUTONOMY_SHA, ...(already ? { already } : {}) },
-      };
-    };
-
-    await expect(world.settle.settleTaskDetailed(TASK, "merge-pr")).resolves.toMatchObject({
+  { who: "the first mate's own merge under autonomy", already: false, from: undefined },
+  { who: "the first mate's own plain Git push", already: false, from: LOCAL_FROM },
+  { who: "a merge found already made on the host", already: true, from: undefined },
+] as const)("a pull request $who: counted only when the app sent it", async ({ already, from }) => {
+  const world = settleWorld();
+  world.live.autonomy = true;
+  world.merge = async (guard) => {
+    expect(guard).toBeUndefined();
+    return {
       ok: true,
-    });
+      text: "Merged on GitHub.",
+      receipt: {
+        head: SETTLE_HEAD,
+        sha: AUTONOMY_SHA,
+        ...(from ? { from } : {}),
+        ...(already ? { already } : {}),
+      },
+    };
+  };
 
-    expect(world.tasks.get(TASK)).toMatchObject({ status: "done", closedReason: "merged" });
-    const changes = new ChangeStore(world.db).list();
-    expect(changes.find((change) => change.taskId === TASK)?.receipt).toMatchObject({
-      outcome: "merged",
-      sha: AUTONOMY_SHA,
+  await expect(world.settle.settleTaskDetailed(TASK, "merge-pr")).resolves.toMatchObject({
+    ok: true,
+  });
+
+  expect(world.tasks.get(TASK)).toMatchObject({ status: "done", closedReason: "merged" });
+  const changes = new ChangeStore(world.db).list();
+  expect(changes.find((change) => change.taskId === TASK)?.receipt).toMatchObject({
+    outcome: "merged",
+    sha: AUTONOMY_SHA,
+  });
+  expect(captainMergeCommits(changes, "project")).toEqual(
+    already ? [] : [{ sha: AUTONOMY_SHA, ...(from ? { from } : {}) }],
+  );
+});
+
+// Intent: INF-14974, the same words: the first mate's own merge that keeps
+// its task open, because a question of the crewmate's is still up, counts
+// as the captain's at once, not only at the task's later close.
+it("the first mate's own merge that keeps its task open counts as the captain's", async () => {
+  const world = settleWorld();
+  world.live.autonomy = true;
+  world.cards.emitCrewmateCard(
+    TASK,
+    {
+      title: "Which unit should the meter show?",
+      body: "<p>Amps or volts?</p>",
+      actions: [
+        { id: "amps", label: "Amps", default: true },
+        { id: "volts", label: "Volts" },
+      ],
+    },
+    "Meter",
+  );
+  world.merge = async () => ({
+    ok: true,
+    text: "Merged on GitHub.",
+    receipt: { head: SETTLE_HEAD, sha: AUTONOMY_SHA },
+  });
+
+  await world.settle.settleTaskDetailed(TASK, "merge-pr");
+
+  expect(world.tasks.get(TASK)).toMatchObject({ status: "active", delivery: { ci: "merged" } });
+  expect(captainMergeCommits(new ChangeStore(world.db).list(), "project")).toEqual([
+    { sha: AUTONOMY_SHA },
+  ]);
+});
+
+// Intent: INF-14974 keeps the task's next change as it was: after the first
+// mate's own merge keeps its task open, the task's next pull request reads
+// open, not merged at the earlier commit, and so names no merge for project
+// files. The delivery is seeded as the kept-open merge above leaves it; the
+// next pull request is noted through the real check reading.
+it("a task's next pull request after a merge that kept it open reads open", async () => {
+  const world = setup();
+  await insertDirectPrTask(world.tasks, world.repos);
+  const repoId = world.tasks.get("ab12cd34")?.repoId ?? "";
+  world.repos.configure(repoId, { origin: "https://github.com/x/y.git" });
+  const noted = (number: number, headSha: string) =>
+    world.service.checks.noteChange("ab12cd34", {
+      change: {
+        number,
+        url: `https://github.com/x/y/pull/${number}`,
+        branch: "fm/task-ab12cd34",
+        headSha,
+        title: "fix: ship it",
+      },
+      forge: world.forge,
     });
-    expect(captainMergeCommits(changes, "project")).toEqual(counted ? [{ sha: AUTONOMY_SHA }] : []);
-  },
-);
+  noted(71, HEAD);
+  seedDelivery(world.tasks, "ab12cd34", {
+    ci: "merged",
+    headSha: HEAD,
+    mergedSha: AUTONOMY_SHA,
+    mergedByApp: true,
+  });
+
+  noted(72, "b".repeat(40));
+
+  const changes = new ChangeStore(world.db).list();
+  const next = changes.find((change) => change.handle?.number === 72);
+  expect(next).toBeDefined();
+  expect(next?.receipt?.outcome).not.toBe("merged");
+  expect(captainMergeCommits(changes, repoId)).toEqual([]);
+});

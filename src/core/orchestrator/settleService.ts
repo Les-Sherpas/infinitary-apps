@@ -11,13 +11,14 @@ import { opensPullRequest } from "@shared/repos";
 import { seatTool, seatWords } from "../axi/appToolWords";
 import type { ForgePull } from "../forge";
 import { currentChange } from "../storage/changeProjection";
-import type { DirectionApproval, TaskDelivery, TaskRecord } from "../storage/taskRecords";
+import type { DirectionApproval, TaskRecord } from "../storage/taskRecords";
 import type { SettleRefusal } from "../tasks/taskGraph";
 import { TaskService } from "../tasks/taskService";
 import { type MergeGuard, mergedNote, mergedReceipt, type PrOutcome } from "./changeMerge";
 import { afterMergeWords } from "./deliveryWakes";
 import type { KeptApproval } from "./keptApproval";
 import { landClickedByCaptain, localLandFacts } from "./localLandReceipt";
+import { appMergeFacts } from "./mergeHostState";
 import {
   candidateHead,
   closingApprovalOn,
@@ -461,7 +462,7 @@ export class SettleService {
       this.host.tasks.delivery.recordChangeEvidence(taskId, {
         ci: "merged",
         ...(head ? { headSha: head } : {}),
-        ...appMergeFacts(result),
+        ...appMergeFacts(result.receipt),
         ciAt: this.host.now(),
         ciWatch: undefined,
       });
@@ -842,7 +843,7 @@ export class SettleService {
               },
             }
           : {}),
-        delivery: { landedMode: "pr", ...appMergeFacts(result) },
+        delivery: { landedMode: "pr", ...appMergeFacts(result.receipt) },
       },
       { recordBeforeStop: actor === "host" },
     );
@@ -1526,18 +1527,4 @@ function clickedByCaptain(record: TaskRecord, actor: MergeActor): boolean {
   if (actor !== "captain") return false;
   const approval = standingAuthorization(record.delivery);
   return (!approval || approval.issuer === "captain") && !approval?.fromWords;
-}
-
-/**
- * The merge facts a pull request's merge records on its task: its commit
- * when the host named it, and whether the app sent the merge rather than
- * finding it already made on the host (`TaskDelivery.mergedByApp`). The
- * mark is always written, so a later merge never keeps an earlier one's.
- */
-function appMergeFacts(result: PrOutcome): Pick<TaskDelivery, "mergedSha" | "mergedByApp"> {
-  const sha = result.receipt?.sha;
-  return {
-    ...(sha ? { mergedSha: sha } : {}),
-    mergedByApp: sha && !result.receipt?.already ? true : undefined,
-  };
 }
