@@ -124,9 +124,6 @@ export function keysWaitForCards(page: Page): void {
  * a walk down its list. A key a card or a command acts on, Enter in search
  * among them, still waits.
  */
-export async function pressInOpenSearch(
-  page: Page,
-  key: "ArrowDown" | "ArrowUp",
-): Promise<void> {
+export async function pressInOpenSearch(page: Page, key: "ArrowDown" | "ArrowUp"): Promise<void> {
   await (ownPresses.get(page) ?? page.keyboard.press.bind(page.keyboard))(key);
 }
