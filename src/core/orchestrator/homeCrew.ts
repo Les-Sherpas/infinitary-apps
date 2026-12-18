@@ -310,6 +310,13 @@ export function startHomeCrew({
           crewRecords.crewTranscripts.of(record, tasks.timeline(record.id), false).lines,
         ),
       directions: (repo) => knowledge.directions.applying(repo),
+      // A read ahead runs at start and after every knowledge change, a purge
+      // included; reading the directions opens the collection, which would
+      // create its file again, so a collection with nothing held reads none.
+      everyDirection: () =>
+        knowledge.held()
+          ? knowledge.directions.standing({ kind: "firstmate", origin: "agent", canCreate: false })
+          : [],
     },
     readerCheck: cardReader(decisions),
     reviewerChooser: reviewerChooser(decisions, knowledge.directions),

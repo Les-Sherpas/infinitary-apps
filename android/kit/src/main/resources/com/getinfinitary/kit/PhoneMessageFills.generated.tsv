@@ -2848,6 +2848,12 @@ mergeHeldEarlier
 mergeHeldOther		
 mergeHeldPushed		
 mergeHeldUnpushed		
+mergeReadingAllLow		
+mergeReadingAskAnyHigh		
+mergeReadingAskHigh	dimension	
+mergeReadingAskNotAllLow		
+mergeReadingNoHigh		
+mergeReadingNone		
 mergeRecheckAsk	changes,id	
 mergeRecheckDirectionAdded	id	
 mergeRecheckDirectionChanged	id	
