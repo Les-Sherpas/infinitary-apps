@@ -8,7 +8,7 @@ import * as m from "@shared/i18n/messages.generated";
 export const MAXIMIZE_LABEL = m.uiCardMaximize();
 export const RESTORE_LABEL = m.uiCardRestore();
 
-/** The magnifying glass just before the size control (`CardFind.tsx`): Find in this card. */
+/** The magnifying glass before the size control, with a card's ⋯ menu between them where it has one (`CardFind.tsx`): Find in this card. */
 export const FIND_LABEL = m.uiCardFind();
 
 /**

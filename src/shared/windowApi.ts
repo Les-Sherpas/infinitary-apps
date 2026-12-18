@@ -21,6 +21,15 @@ import type {
   SavedCardFiles,
   TaskFileRef,
 } from "./cardFiles";
+import type {
+  CardLinkEndResult,
+  CardLinkResult,
+  CardLinksView,
+  CardShareState,
+  ShareChoices,
+  ShareLook,
+  SharePreviewResult,
+} from "./cardLinks";
 import type { CardNote } from "./cardNotes";
 import type {
   Card,
@@ -1200,6 +1209,21 @@ export type FirstmateApi = {
     /** Brings a shown note forward: the one for `version`, or else the newest that listed changes. */
     show: (version: string | null) => Promise<ShownReleaseNote & { open: boolean }>;
     onChange: (listener: (view: ReleaseNotesView) => void) => () => void;
+  };
+  /** Cards shared as links (docs/card-links.md): the first mate's computer builds, seals and sends each copy. */
+  cardLinks: {
+    get: () => Promise<CardLinksView>;
+    card: (cardId: string) => Promise<CardShareState>;
+    preview: (
+      cardId: string,
+      choices: ShareChoices | null,
+      look: ShareLook,
+    ) => Promise<SharePreviewResult>;
+    create: (cardId: string, choices: ShareChoices, look: ShareLook) => Promise<CardLinkResult>;
+    update: (linkId: string, choices: ShareChoices, look: ShareLook) => Promise<CardLinkResult>;
+    end: (linkId: string) => Promise<CardLinkEndResult>;
+    showDecision: (linkId: string, on: boolean) => Promise<CardLinkResult>;
+    onChange: (listener: (view: CardLinksView) => void) => () => void;
   };
   /** The first mate's computer's administrator policy (docs/managed-policy.md). */
   policy: {

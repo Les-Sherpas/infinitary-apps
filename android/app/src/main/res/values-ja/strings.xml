@@ -1221,6 +1221,70 @@
         <item quantity="other">%1$s には今すぐ使える保存済みのリセットが %2$s 回分あり、利用枠を回復できます。</item>
     </plurals>
     <string name="cardSavedResetsOpenPage">%1$s の使用量ページを開く</string>
+    <string name="cardShareAllowance">無料リンク：%2$s件中%1$s件を使用中。</string>
+    <string name="cardShareChanged">共有した後にカードが変わりました。「リンクを更新」を押すと、このバージョンが送信されます。</string>
+    <string name="cardShareClose">閉じる</string>
+    <string name="cardShareClosed">リンクでの共有は現在受け付けていません</string>
+    <string name="cardShareCopied">コピーしました</string>
+    <string name="cardShareCopyLink">リンクをコピー</string>
+    <string name="cardShareCreate">リンクを作成</string>
+    <plurals name="cardShareDayCount">
+        <item quantity="other">%1$s日</item>
+    </plurals>
+    <string name="cardShareDays">リンクの有効期間</string>
+    <plurals name="cardShareDetailCount">
+        <item quantity="other">%1$s回</item>
+    </plurals>
+    <string name="cardShareDetailShow">%1$s をページに表示</string>
+    <string name="cardShareDetailsHeading">見つかった個人情報</string>
+    <string name="cardShareDetailsLead">それぞれ、表示するまでページ上で隠されます。</string>
+    <string name="cardShareDetailsNone">見つかりませんでした。</string>
+    <string name="cardShareEnd">リンクを終了</string>
+    <string name="cardShareFirstWeek">最初の1週間は、リンクの有効期間は最長%1$s日、同時に開いておけるのは%4$s件です。その後は%3$s件、最長%2$s日になります。</string>
+    <string name="cardShareFirstWeekGrows">%1$s までは、リンクの有効期間は最長%2$s日、同時に開いておけるのは%5$s件です。その後は%4$s件、最長%3$s日になります。</string>
+    <string name="cardShareHideHeading">隠す語句</string>
+    <string name="cardShareHideLead">ページ内の語句を選択して「選択した語句を隠す」を押すか、語句を入力してください。語句は出てくるすべての場所で隠されます。</string>
+    <string name="cardShareHideSelection">選択した語句を隠す</string>
+    <string name="cardShareHideWords">隠す語句を入力し、Return キーを押してください</string>
+    <string name="cardShareKeyNeverShown">キーとトークンは表示されません。</string>
+    <string name="cardShareKindAddress">ネットワークアドレス</string>
+    <string name="cardShareKindComputer">コンピューター名</string>
+    <string name="cardShareKindEmail">メールアドレス</string>
+    <string name="cardShareKindKey">キーまたはトークン</string>
+    <string name="cardShareKindPath">ファイルのパス</string>
+    <string name="cardShareLead">リンクを知っている人は誰でも下のページを見られます。「リンクを作成」を押すまで何も送信されません。</string>
+    <string name="cardShareLinkUntil">%1$s まで有効です。</string>
+    <string name="cardShareMenu">カードのメニュー</string>
+    <string name="cardShareName">ページに表示する名前</string>
+    <string name="cardShareNameLead">省略可。カードの横に表示されます。</string>
+    <string name="cardShareNotOffered">このカードは共有できません</string>
+    <string name="cardShareOpen">共有…</string>
+    <string name="cardSharePictureLeaveOut">除外</string>
+    <string name="cardSharePictureNumber">画像 %1$s</string>
+    <string name="cardSharePicturesHeading">画像</string>
+    <string name="cardSharePicturesLead">画像内の文字は検出されないため、個人的な内容が写った画像は除外してください。画像の隠れたメタデータは削除されます。</string>
+    <string name="cardSharePreview">相手に表示されるページ</string>
+    <string name="cardShareReading">読み込み中…</string>
+    <string name="cardShareRefusedChanged">このパネルを開いている間にカードが変わりました。上のページを確認してから、もう一度押してください。</string>
+    <string name="cardShareRefusedClosed">リンクでの共有は現在受け付けていません。何も送信されていません。</string>
+    <string name="cardShareRefusedDisabled">組織がカードのリンク共有をオフにしています。</string>
+    <string name="cardShareRefusedGone">このリンクはすでに終了しています。</string>
+    <string name="cardShareRefusedNotShareable">このカードは共有できません。サインイン、支払い、シークレットを開く、同意を求めるカードは、ここにとどまります。</string>
+    <string name="cardShareRefusedOpenLinks">無料リンクはすべて使用中です。別のカードを共有するには、設定の「共有」でリンクを1つ終了してください。</string>
+    <string name="cardShareRefusedTooBig">このカードは大きすぎて共有できません。画像を除外して、もう一度お試しください。</string>
+    <string name="cardShareRefusedTooMany">最近作成されたリンクが多すぎます。しばらくしてからもう一度お試しください。</string>
+    <string name="cardShareRefusedUnavailable">共有サービスが受け付けませんでした。しばらくしてからもう一度お試しください。</string>
+    <string name="cardShareRefusedUnreachable">共有サービスに接続できませんでした。何も送信されていません。</string>
+    <string name="cardShareScripts">このカードはスクリプトを実行するため、リンクではカードではなく警告ページだけが表示されます。</string>
+    <string name="cardShareShowDecision">決めた内容を表示</string>
+    <string name="cardShareShowDecisionLead">オフのときは、決めたことだけがページに表示されます。一度表示した決定は、表示されたままになります。</string>
+    <string name="cardShareStays">スレッド、以前のバージョン、タスク、プロジェクト、モデル、そしてあなたの回答。</string>
+    <string name="cardShareStaysFiles">添付ファイル（ページには名前だけが表示されます）：%1$s</string>
+    <string name="cardShareStaysHeading">送信されないもの</string>
+    <string name="cardShareStaysRecordings">録画と音声。ページには静止画が表示されます。</string>
+    <string name="cardShareTitle">このカードをリンクで共有</string>
+    <string name="cardShareUnhide">もう一度表示</string>
+    <string name="cardShareUpdate">リンクを更新</string>
     <string name="cardSignInAgainNotNow">今はしない</string>
     <string name="cardSinceSeenApproved">以前のバージョンを承認しました · %1$s</string>
     <string name="cardSinceSeenChose">「%1$s」を選択しました · %2$s</string>
@@ -1387,6 +1451,8 @@
     <string name="commandCardsQuestionWords">判断, 選択, 選択肢, 回答, ジャンプ</string>
     <string name="commandCardsSelectWords">カード内の言葉を選択</string>
     <string name="commandCardsSelectWordsWords">ビジュアル, vim, 選択, ハイライト, コピー, 注釈</string>
+    <string name="commandCardsShare">カードをリンクで共有</string>
+    <string name="commandCardsShareWords">リンク, Web, 公開, URL, 送信</string>
     <string name="commandCardsShowActivity">アクティビティを表示</string>
     <string name="commandCardsShowActivityWords">タスク, 記録, タブ, タイムライン, 履歴</string>
     <string name="commandCardsShowBrowser">ブラウザを表示</string>
@@ -4784,6 +4850,7 @@
     <string name="refuseTheseAreTheLastProjects">最後のプロジェクトを表示しています</string>
     <string name="refuseThisCardAsksNoQuestions">このカードには質問がありません</string>
     <string name="refuseThisCardCannotBeFound">言葉を検索できるのはカード、過去のカード、タスクの記録です</string>
+    <string name="refuseThisCardCannotBeShared">このカードは共有できません</string>
     <string name="refuseThisCardHasNoBodyToSelect">このカードには言葉を選択できる本文がありません</string>
     <string name="refuseThisCardHasNoButtons">このカードにはボタンがありません</string>
     <string name="refuseThisCardHasNoChangeLinks">このカードには変更箇所へのリンクがありません</string>
@@ -6036,6 +6103,9 @@
     <string name="settingsGeneralResetKeep">すべて残す</string>
     <string name="settingsGeneralResetKeeps">ご自身のフォルダにあるプロジェクトは、すべてのファイルとコミットがそのまま残ります。タスクだけを消すには「タスクのデータを消去」を使ってください。</string>
     <string name="settingsGeneralResetKeptFiles">終了したタスクの残した作業ファイル（%1$s）も削除されます。</string>
+    <plurals name="settingsGeneralResetOpenLinks">
+        <item quantity="other">共有中のカードのリンク%1$s件が先に終了します。</item>
+    </plurals>
     <plurals name="settingsGeneralResetOpenTasks">
         <item quantity="other">進行中の%1$s件のタスクが停止します。</item>
     </plurals>
@@ -6565,6 +6635,8 @@
     <string name="settingsPolicyBrowserHttp">暗号化されていない http のWeb サイト</string>
     <string name="settingsPolicyBrowserHttpOff">オフ。Web サイトが https で応答しないとき、タスクのブラウザーは暗号化されていない http で開くことを提案しません。</string>
     <string name="settingsPolicyBrowserOff">オフ。クルーは自分のブラウザーで Web ページを開きません。</string>
+    <string name="settingsPolicyCardSharing">カードのリンク</string>
+    <string name="settingsPolicyCardSharingOff">オフ。カードをリンクで共有することはできません。</string>
     <string name="settingsPolicyDiagnostics">診断</string>
     <string name="settingsPolicyDiagnosticsOff">オフ。Infinitary はこのコンピューターからも、ペアリングした電話からも診断を送りません。</string>
     <string name="settingsPolicyFrom">%1$s から</string>
@@ -7111,6 +7183,10 @@
     <string name="settingsSharingAskContribute">提供する</string>
     <string name="settingsSharingAskNotNow">今はしない</string>
     <string name="settingsSharingAskTitle">次のモデルの学習に協力しますか？</string>
+    <string name="settingsSharingCardLinkUntil">%1$s まで</string>
+    <string name="settingsSharingCardLinks">カードのリンク</string>
+    <string name="settingsSharingCardLinksDescription">リンクで共有したカード。リンクを知っている人は、終了するまでそのカードを見られます。</string>
+    <string name="settingsSharingCardLinksNone">開いているリンクはありません。</string>
     <string name="settingsSharingCatalog">診断が送信できるすべての内容</string>
     <string name="settingsSharingCatalogNote">各イベントにはアプリのバージョンとインストール ID も含まれますが、それ以外は含まれません：あなたが書いたテキスト、名前、パスは含まれません。</string>
     <string name="settingsSharingContribution">提供</string>

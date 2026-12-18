@@ -19,6 +19,7 @@ import {
 } from "../cards/cardVisual";
 import { CARD_BUTTONS } from "../cards/footerLift";
 import { askQuestionStep } from "../cards/questionEvent";
+import { SHOWN_CARD_SHARE, shareShownCard } from "../cards/share/CardShareMenu";
 import {
   isRecordView,
   shownTaskTabs,
@@ -502,6 +503,7 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
   "cards.decline": (via) =>
     toShownPart(declineButton, (button) => pressForCommand(button, "cards.decline", via)),
   "cards.maximize": () => onShownCard((stage) => stage.toggleSize()),
+  "cards.share": () => shareShownCard(),
   "cards.find": () => openCardFind(false),
   "cards.find-next": () => stepCardFind(1),
   "cards.find-previous": () => stepCardFind(-1),
@@ -828,6 +830,7 @@ function windowFacts(s: ShellState): WindowFacts {
       const id = shownEntry(useShellStore.getState())?.id;
       return !!id && answerDoneButton(id) !== null;
     })(),
+    shareReady: document.querySelector(SHOWN_CARD_SHARE) !== null,
     declineReady: (() => {
       const id = shownEntry(useShellStore.getState())?.id;
       return !!id && declineButton(id) !== null;

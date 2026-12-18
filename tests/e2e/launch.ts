@@ -536,6 +536,9 @@ export function hermeticEnv(input: {
     // port, never to Infinitary's real relay (docs/phone-push.md); a spec that
     // tests pushes names its own stand-in in `env`.
     INFINITARY_PUSH_RELAY_URL: "http://127.0.0.1:9/v1/push",
+    // A card menu's sharing read and every card link go to the same unused port, never to
+    // Infinitary's share service (docs/card-links.md); a spec that shares a card serves its stand-in in `env`.
+    INFINITARY_SHARE_SERVICE_URL: "http://127.0.0.1:9",
     // A task browser resolves only the names a spec gives it, so no page
     // reaches a real network (docs/task-browser.md, "Where a page may go").
     INFINITARY_TASK_BROWSER_HOSTS: "{}",

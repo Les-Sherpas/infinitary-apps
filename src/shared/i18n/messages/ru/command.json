@@ -68,6 +68,8 @@
   "commandCardsQuestionWords": "решение, выбрать, вариант, ответ, перейти",
   "commandCardsSelectWords": "Выделить текст в карточке",
   "commandCardsSelectWordsWords": "визуальный, vim, выделить, подсветить, копировать, пометка",
+  "commandCardsShare": "Поделиться карточкой по ссылке",
+  "commandCardsShareWords": "ссылка, веб, опубликовать, url, отправить",
   "commandCardsShowActivity": "Показать вкладку «Активность»",
   "commandCardsShowActivityWords": "задача, журнал, вкладка, хронология, история",
   "commandCardsShowBrowser": "Показать вкладку «Браузер»",

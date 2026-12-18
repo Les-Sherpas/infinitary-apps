@@ -1263,6 +1263,46 @@
       <string>Konto %1$@ ma %2$ld zapisanego resetu, którego możesz teraz użyć, aby odnowić jego limit.</string>
     </dict>
   </dict>
+  <key>cardShareDayCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld dzień</string>
+      <key>few</key>
+      <string>%1$ld dni</string>
+      <key>many</key>
+      <string>%1$ld dni</string>
+      <key>other</key>
+      <string>%1$ld dnia</string>
+    </dict>
+  </dict>
+  <key>cardShareDetailCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld raz</string>
+      <key>few</key>
+      <string>%1$ld razy</string>
+      <key>many</key>
+      <string>%1$ld razy</string>
+      <key>other</key>
+      <string>%1$ld razy</string>
+    </dict>
+  </dict>
   <key>cardSkipStripExempt</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -4241,6 +4281,26 @@
       <string>Ustawienie „%2$@” usunie teraz, na zawsze, zachowane pliki %1$ld zadań.</string>
       <key>other</key>
       <string>Ustawienie „%2$@” usunie teraz, na zawsze, zachowane pliki %1$ld zadania.</string>
+    </dict>
+  </dict>
+  <key>settingsGeneralResetOpenLinks</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Najpierw zostanie zakończony %1$ld link do udostępnionej karty.</string>
+      <key>few</key>
+      <string>Najpierw zostaną zakończone %1$ld linki do udostępnionych kart.</string>
+      <key>many</key>
+      <string>Najpierw zostanie zakończonych %1$ld linków do udostępnionych kart.</string>
+      <key>other</key>
+      <string>Najpierw zostanie zakończone %1$ld linku do udostępnionych kart.</string>
     </dict>
   </dict>
   <key>settingsGeneralResetOpenTasks</key>

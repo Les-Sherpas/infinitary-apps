@@ -1,0 +1,439 @@
+import { writeFileSync } from "node:fs";
+import { createServer, type Server } from "node:http";
+import type { AddressInfo } from "node:net";
+import { join } from "node:path";
+import { expect, type Page, test } from "@playwright/test";
+import { CardStore } from "../../src/core/storage/cardStore";
+import { openDatabase } from "../../src/core/storage/db";
+import * as m from "../../src/shared/i18n/messages.generated";
+import { fromBase64url, shareKeys, unseal } from "../../src/shared/share/sealing";
+import { scratchDir } from "../helpers/scratchDirs";
+import { ShareStandIn } from "../share-page/standIn";
+import { bodyIn } from "./frames";
+import { launchApp } from "./launch";
+import { showCard, shownEntry, stageAtRest } from "./stack";
+import { commandSearch, focusOn, pressWindowKey, runFromSearch } from "./windowKeys";
+
+// INF-14427's plan, part 3: Share in a card's menu and as a command opens the Share panel; Create link is the only
+// press that sends; what leaves is read back from the share service and compared with the panel, and holds no hidden
+// word, path or key; End link and Settings' list end it; no Share where the plan forbids it.
+
+const DECISION = "Checkout rounds tax twice";
+const SCRIPTED = "Pick a chart for the weekly totals";
+const RAISED = "Allow the shop's spending for today";
+const ANSWERED = "Shipping labels print twice";
+const ANSWER = "Print one label per parcel";
+const PATH = "/Users/sam/Projects/print-shop/src/cart/checkout.ts";
+const KEY = "sk-ant-api03-Qm9vN2xT8pX4rW1cZ6yH3kJ5vB0nF7gD9sA2eU4iO6tL8qR1wE3yT5uI7oP9aS-AAAA";
+const CLIENT = "Northwind";
+const NAME = "Sam";
+/** Words the author selects in the preview to hide them. */
+const SELECTED = "staging key";
+/** Words in the card's title, which the author selects and hides from the keyboard. */
+const TITLE_WORDS = "rounds tax";
+
+type Sent = { method: string; path: string };
+
+/** The share service's stand-in on a loopback port, with every request it heard and a switch for closed. */
+async function shareService(): Promise<{
+  address: string;
+  sent: Sent[];
+  close: () => Promise<void>;
+  closed: { now: boolean };
+}> {
+  const standIn = new ShareStandIn();
+  const sent: Sent[] = [];
+  const closed = { now: false };
+  const server: Server = createServer((request, response) => {
+    const path = new URL(request.url ?? "/", "http://stand-in").pathname;
+    sent.push({ method: request.method ?? "GET", path });
+    if (path === "/v1/status" && closed.now) {
+      response.writeHead(200, { "Content-Type": "application/json" }).end('{"open":false}');
+      return;
+    }
+    if (!standIn.handle(request, response)) response.writeHead(404).end();
+  });
+  await new Promise<void>((done) => server.listen(0, "127.0.0.1", done));
+  return {
+    address: `http://127.0.0.1:${(server.address() as AddressInfo).port}`,
+    sent,
+    closed,
+    close: () => new Promise((done) => server.close(() => done())),
+  };
+}
+
+/**
+ * A crewmate's decision with a path, a pasted key and a client's name; a card carrying a script; one the app raised;
+ * and a decision already answered, which the stage shows as a past card.
+ */
+function seedCards(userDataDir: string): void {
+  const db = openDatabase(userDataDir);
+  try {
+    const cards = new CardStore(db);
+    const at = Date.now();
+    cards.upsert({
+      id: "card-tax",
+      author: "crewmate",
+      meta: "crewmate",
+      priority: 30,
+      title: DECISION,
+      body:
+        `<p>The checkout for ${CLIENT} rounds tax twice. The cause is in <code class="inf-mono">${PATH}</code>.</p>` +
+        `<p>I tested with the staging key <code class="inf-mono">${KEY}</code>, which the run printed.</p>` +
+        "<p>Round once, at the end, or keep both and show the rounding line?</p>",
+      status: "ready",
+      createdAt: at,
+      actions: [
+        { id: "both", label: "Keep both and show it", variant: "secondary" },
+        { id: "once", label: "Round once at the end", variant: "primary", default: true },
+      ],
+    });
+    cards.upsert({
+      id: "card-chart",
+      author: "crewmate",
+      meta: "crewmate",
+      priority: 20,
+      title: SCRIPTED,
+      body:
+        '<figure aria-label="Weekly totals"><svg viewBox="0 0 750 120" width="100%"><rect width="40" height="80" y="40"/></svg></figure>' +
+        "<script>document.querySelector('rect').setAttribute('height', '100');</script>" +
+        "<p>Bars or a line?</p>",
+      status: "ready",
+      createdAt: at - 1000,
+      actions: [
+        { id: "bars", label: "Bars", variant: "secondary" },
+        { id: "line", label: "Line", variant: "primary", default: true },
+      ],
+    });
+    cards.upsert({
+      id: "card-raised",
+      author: "host",
+      meta: "Infinitary",
+      priority: 10,
+      title: RAISED,
+      body: "<p>The shop's crewmate reached today's spending limit.</p>",
+      status: "ready",
+      createdAt: at - 2000,
+      actions: [{ id: "ok", label: "Got it", variant: "primary", default: true }],
+    });
+    cards.upsert({
+      id: "card-ship",
+      author: "crewmate",
+      meta: "crewmate",
+      priority: 30,
+      title: ANSWERED,
+      body: "<p>Each parcel gets two labels when the order has a gift note.</p><p>One label per parcel, or keep both?</p>",
+      status: "ready",
+      createdAt: at - 86_400_000,
+      actions: [
+        { id: "both", label: "Keep both labels", variant: "secondary" },
+        { id: "one", label: ANSWER, variant: "primary", default: true },
+      ],
+    });
+    cards.resolve("card-ship", "one");
+  } finally {
+    db.close();
+  }
+}
+
+const panel = (page: Page) => page.locator("[data-share-panel]");
+
+async function openCardMenu(page: Page): Promise<void> {
+  await shownEntry(page)
+    .locator("[data-card-share]")
+    .getByRole("button", { name: m.cardShareMenu() })
+    .click();
+}
+
+/** The card a link's page reads: fetched from the service and opened with the key after # in the link. */
+async function served(
+  address: string,
+  url: string,
+): Promise<{ status: number; card?: { title: string; author?: string; html: string } }> {
+  const link = new URL(url);
+  const id = link.pathname.split("/").at(-1) ?? "";
+  const answer = await fetch(`${address}/v1/links/${id}/card`);
+  if (!answer.ok) return { status: answer.status };
+  const key = fromBase64url(link.hash.slice(1));
+  if (!key) throw new Error(`no key in ${url}`);
+  const opened = await unseal(
+    (await shareKeys(key)).card,
+    new Uint8Array(await answer.arrayBuffer()),
+  );
+  if (!opened) throw new Error("the copy does not open with the link's key");
+  return { status: answer.status, card: JSON.parse(new TextDecoder().decode(opened)) };
+}
+
+const copies = (sent: Sent[]) =>
+  sent.filter(
+    (one) =>
+      (one.method === "POST" && one.path === "/v1/links") ||
+      (one.method === "PUT" && one.path.endsWith("/card")),
+  );
+
+test("Share opens the panel from the card's menu and the command, and Create link sends only what the panel shows", async () => {
+  test.setTimeout(4 * 60_000);
+  const service = await shareService();
+  const userDataDir = scratchDir("infinitary-card-share-");
+  seedCards(userDataDir);
+  const { app, page, close } = await launchApp({
+    userDataDir,
+    withMockProvider: true,
+    env: { INFINITARY_SHARE_SERVICE_URL: service.address },
+  });
+  try {
+    await test.step("the card's menu opens the panel with every part, and nothing is sent", async () => {
+      await showCard(page, DECISION);
+      await stageAtRest(page);
+      await openCardMenu(page);
+      await page.getByRole("menuitem", { name: m.cardShareOpen() }).click();
+      await expect(panel(page)).toBeVisible();
+      await expect(panel(page).locator("[data-share-preview]")).toBeVisible();
+      await expect(panel(page).locator('[data-share-detail="path"]')).toBeVisible();
+      await expect(panel(page).locator('[data-share-detail="key"]')).toContainText(
+        m.cardShareKeyNeverShown(),
+      );
+      await expect(panel(page).locator("[data-share-name]")).toBeVisible();
+      await expect(panel(page).locator("[data-share-stays]")).toBeVisible();
+      await expect(panel(page).locator("[data-share-days]")).toBeVisible();
+      await expect(panel(page).locator("[data-share-allowance]")).toContainText(
+        m.cardShareAllowance({ inUse: "0", links: "3" }),
+      );
+      await expect(panel(page).locator("[data-share-scripts]")).toHaveCount(0);
+      // The preview never shares the window's origin (D-9): its frame's bridge reports the selected words.
+      await expect(panel(page).locator("[data-share-preview]")).toHaveAttribute(
+        "sandbox",
+        "allow-scripts",
+      );
+      const preview = bodyIn(panel(page));
+      await preview
+        .locator("p")
+        .nth(1)
+        .evaluate((element, words) => {
+          const node = element.firstChild;
+          const start = (node?.textContent ?? "").indexOf(words);
+          if (!node || start < 0) throw new Error(`no "${words}" in the preview`);
+          const range = document.createRange();
+          range.setStart(node, start);
+          range.setEnd(node, start + words.length);
+          getSelection()?.removeAllRanges();
+          getSelection()?.addRange(range);
+        }, SELECTED);
+      await preview.locator("p").nth(1).dispatchEvent("pointerup");
+      await expect
+        .poll(async () => {
+          await panel(page).locator("[data-share-hide-selection]").click();
+          return panel(page).locator("[data-share-hidden-word]").count();
+        })
+        .toBe(1);
+      await expect(panel(page).locator("[data-share-hidden-word]")).toContainText(SELECTED);
+      await expect(bodyIn(panel(page)).locator("body")).not.toContainText(SELECTED);
+      // Words in the title, which the card's markup marks as no part, and Tab moving on to Hide selected words.
+      // The press above left focus on Hide selected words; it starts elsewhere so only Tab can bring it there.
+      await focusOn(panel(page).locator("[data-share-hide-field]"));
+      const title = bodyIn(panel(page)).locator("[data-share-preview-title]");
+      await title.evaluate((element, words) => {
+        const node = element.firstChild;
+        const start = (node?.textContent ?? "").indexOf(words);
+        if (!node || start < 0) throw new Error(`no "${words}" in the preview's title`);
+        const range = document.createRange();
+        range.setStart(node, start);
+        range.setEnd(node, start + words.length);
+        getSelection()?.removeAllRanges();
+        getSelection()?.addRange(range);
+      }, TITLE_WORDS);
+      await title.dispatchEvent("keydown", { key: "Tab" });
+      await expect(panel(page).locator("[data-share-hide-selection]")).toBeFocused();
+      await page.keyboard.press("Enter");
+      await expect(panel(page).locator("[data-share-hidden-word]")).toHaveCount(2);
+      await expect(panel(page).locator("[data-share-hidden-word]").nth(1)).toContainText(
+        TITLE_WORDS,
+      );
+      await expect(bodyIn(panel(page)).locator("[data-share-preview-title]")).not.toContainText(
+        TITLE_WORDS,
+      );
+      expect(copies(service.sent)).toEqual([]);
+      await panel(page).getByRole("button", { name: m.cardShareClose(), exact: true }).click();
+      await expect(panel(page)).toHaveCount(0);
+    });
+
+    await test.step("the Share command opens the same panel on the shown card", async () => {
+      await runFromSearch(app, page, "cards.share");
+      await expect(panel(page)).toBeVisible();
+      await expect(panel(page).locator('[data-share-detail="path"]')).toBeVisible();
+      expect(copies(service.sent)).toEqual([]);
+    });
+
+    let url = "";
+    await test.step("Create link sends the panel's page, with the word hidden and the name typed", async () => {
+      const field = panel(page).locator("[data-share-hide-field]");
+      await field.fill(CLIENT);
+      await field.press("Enter");
+      await expect(panel(page).locator("[data-share-hidden-word]")).toHaveText(new RegExp(CLIENT));
+      await panel(page).locator("[data-share-name]").fill(NAME);
+      await panel(page).locator("[data-share-name]").blur();
+      const preview = bodyIn(panel(page));
+      await expect(preview.locator("body")).not.toContainText(CLIENT);
+      const shown = await preview.locator("body").evaluate((body) => {
+        const copy = body.cloneNode(true) as HTMLElement;
+        copy.querySelector("[data-share-preview-title]")?.remove();
+        return (copy.textContent ?? "").replace(/\s+/g, " ").trim();
+      });
+      expect(copies(service.sent)).toEqual([]);
+
+      await panel(page).locator("[data-share-create]").click();
+      const link = panel(page).locator("[data-share-link-url]");
+      await expect(link).toHaveText(/\/c\/[A-Za-z0-9_-]{22}#[A-Za-z0-9_-]{43}$/);
+      url = (await link.textContent()) ?? "";
+      expect(copies(service.sent)).toEqual([{ method: "POST", path: "/v1/links" }]);
+
+      const { card } = await served(service.address, url);
+      if (!card) throw new Error("the service holds no card for the link");
+      const sentText = JSON.stringify(card);
+      for (const secret of [CLIENT, PATH, "/Users/sam", KEY, "sk-ant-"])
+        expect(sentText).not.toContain(secret);
+      expect(card.title).toBe(DECISION);
+      expect(card.author).toBe(NAME);
+      const leaves = await page.evaluate((html) => {
+        const parsed = new DOMParser().parseFromString(html, "text/html");
+        return (parsed.body.textContent ?? "").replace(/\s+/g, " ").trim();
+      }, card.html);
+      expect(leaves).toBe(shown);
+      await expect(panel(page).locator("[data-share-allowance]")).toContainText(
+        m.cardShareAllowance({ inUse: "1", links: "3" }),
+      );
+    });
+
+    await test.step("End link ends it at the service and the panel offers Create link again", async () => {
+      await panel(page).locator("[data-share-end]").click();
+      await expect(panel(page).locator("[data-share-create]")).toBeVisible();
+      expect((await served(service.address, url)).status).toBe(404);
+      await panel(page).getByRole("button", { name: m.cardShareClose(), exact: true }).click();
+    });
+
+    await test.step("Settings lists an open link under Sharing and ends it there", async () => {
+      await openCardMenu(page);
+      await page.getByRole("menuitem", { name: m.cardShareOpen() }).click();
+      await panel(page).locator("[data-share-create]").click();
+      const again = (await panel(page).locator("[data-share-link-url]").textContent()) ?? "";
+      await panel(page).getByRole("button", { name: m.cardShareClose(), exact: true }).click();
+      await page.getByRole("button", { name: "Settings" }).click();
+      const row = page.locator("[data-card-links] [data-card-link]");
+      await expect(row).toHaveCount(1);
+      await expect(row).toContainText(DECISION);
+      await row.locator("[data-card-link-end]").click();
+      await expect(row).toHaveCount(0);
+      await expect(page.locator("[data-card-links]")).toContainText(
+        m.settingsSharingCardLinksNone(),
+      );
+      expect((await served(service.address, again)).status).toBe(404);
+      await page.keyboard.press("Escape");
+    });
+
+    await test.step("a card carrying a script says the web shows only the warning page, before Create link", async () => {
+      await showCard(page, SCRIPTED);
+      await stageAtRest(page);
+      await openCardMenu(page);
+      await page.getByRole("menuitem", { name: m.cardShareOpen() }).click();
+      await expect(panel(page).locator("[data-share-scripts]")).toHaveText(m.cardShareScripts());
+      await expect(panel(page).locator("[data-share-create]")).toBeVisible();
+      await panel(page).getByRole("button", { name: m.cardShareClose(), exact: true }).click();
+    });
+
+    await test.step("a past card offers Share, and its page opens with voting already closed", async () => {
+      await page.evaluate(() => window.infinitary.cards.showPast("card-ship"));
+      await expect(page.locator('[data-past-card="card-ship"]')).toBeVisible();
+      await stageAtRest(page);
+      await openCardMenu(page);
+      await page.getByRole("menuitem", { name: m.cardShareOpen() }).click();
+      await expect(panel(page).locator("[data-share-preview]")).toBeVisible();
+      const before = copies(service.sent).length;
+      await panel(page).locator("[data-share-create]").click();
+      const shared = (await panel(page).locator("[data-share-link-url]").textContent()) ?? "";
+      expect(copies(service.sent)).toHaveLength(before + 1);
+      const id = new URL(shared).pathname.split("/").at(-1);
+      expect(service.sent).toContainEqual({ method: "POST", path: `/v1/links/${id}/decide` });
+      expect((await served(service.address, shared)).card?.title).toBe(ANSWERED);
+      await panel(page).locator("[data-share-end]").click();
+      await expect(panel(page).locator("[data-share-create]")).toBeVisible();
+      await panel(page).getByRole("button", { name: m.cardShareClose(), exact: true }).click();
+      await page.keyboard.press("Escape");
+    });
+
+    await test.step("a card the app raised has no Share", async () => {
+      await showCard(page, RAISED);
+      await stageAtRest(page);
+      await expect(shownEntry(page).locator("[data-card-share]")).toHaveCount(0);
+    });
+  } finally {
+    await close();
+    await service.close();
+  }
+});
+
+test("Share is hidden while the service is closed and under the administrator's disableCardSharing", async () => {
+  test.setTimeout(3 * 60_000);
+  const service = await shareService();
+  service.closed.now = true;
+  const userDataDir = scratchDir("infinitary-card-share-closed-");
+  seedCards(userDataDir);
+  const policyDir = scratchDir("infinitary-card-share-policy-");
+  const first = await launchApp({
+    userDataDir,
+    withMockProvider: true,
+    env: {
+      INFINITARY_SHARE_SERVICE_URL: service.address,
+      INFINITARY_MANAGED_POLICY_DIR: policyDir,
+    },
+  });
+  try {
+    await test.step("the service answers closed: the menu says so in place of Share", async () => {
+      const { page } = first;
+      await showCard(page, DECISION);
+      await stageAtRest(page);
+      await openCardMenu(page);
+      await expect(page.getByRole("menuitem", { name: m.cardShareClosed() })).toBeDisabled();
+      await expect(page.getByRole("menuitem", { name: m.cardShareOpen() })).toHaveCount(0);
+      await page.keyboard.press("Escape");
+      // The Share command asks the same, opens no panel and says why by opening the menu with its closed row.
+      await runFromSearch(first.app, page, "cards.share");
+      await expect(page.getByRole("menuitem", { name: m.cardShareClosed() })).toBeDisabled();
+      await expect(panel(page)).toHaveCount(0);
+      await page.keyboard.press("Escape");
+    });
+  } finally {
+    await first.close();
+  }
+  writeFileSync(join(policyDir, "managed-policy.json"), '{"disableCardSharing":true}');
+  service.closed.now = false;
+  const second = await launchApp({
+    userDataDir,
+    withMockProvider: true,
+    env: {
+      INFINITARY_SHARE_SERVICE_URL: service.address,
+      INFINITARY_MANAGED_POLICY_DIR: policyDir,
+    },
+  });
+  try {
+    await test.step("the policy turns sharing off: no menu on the card, and Settings says why", async () => {
+      const { page } = second;
+      await showCard(page, DECISION);
+      await stageAtRest(page);
+      await expect(shownEntry(page).locator("[data-card-share]")).toHaveCount(0);
+      const search = commandSearch(page);
+      await pressWindowKey(second.app, "K", ["meta"]);
+      await search.field.fill(m.commandCardsShare());
+      await expect(search.row("cards.share")).toHaveAttribute("aria-disabled", "true");
+      await expect(search.row("cards.share")).toContainText(m.refuseThisCardCannotBeShared());
+      await page.keyboard.press("Escape");
+      await page.getByRole("button", { name: "Settings" }).click();
+      await expect(page.locator("[data-card-links]")).toContainText(
+        m.settingsPolicyCardSharingOff(),
+      );
+      expect(copies(service.sent)).toEqual([]);
+    });
+  } finally {
+    await second.close();
+    await service.close();
+  }
+});

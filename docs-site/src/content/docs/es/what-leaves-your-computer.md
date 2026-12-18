@@ -12,6 +12,8 @@ source:
     "0b427edae1f8b233"
   "#your-other-computers-and-your-phone":
     "e58b76ef31690fec"
+  "#whether-card-links-are-open":
+    "103701228aecdfc3"
   "#integrations-you-connect":
     "dd7b886dec3befd4"
   "#decision-models-you-turn-on":
@@ -27,7 +29,7 @@ source:
   "#dictation":
     "50cb335e9e7c664b"
   "#diagnostics-the-one-switch-that-sends-to-us":
-    "c7df588e2337db43"
+    "485c88a310d6adaf"
   "#feedback-you-send":
     "76ea584a5bb6d80a"
   "#a-report-you-send-from-your-phone":
@@ -85,6 +87,11 @@ Configuración → **Dispositivos** dice cómo la encuentran.
 Un inicio de sesión que escribes para otra computadora va a esa computadora una vez.
 La computadora donde vive tu primer oficial no guarda ninguna copia.
 Consulta [Tus otras computadoras](/es/your-other-computers/).
+
+## Si los enlaces de tarjetas están abiertos {#whether-card-links-are-open}
+
+El menú **⋯** de una tarjeta puede preguntar a nuestro servicio para compartir si acepta enlaces de tarjetas, sin llevar nada de la tarjeta.
+Nunca pregunta mientras esté activa la política `disableCardSharing` de un administrador; consulta [Administrar Infinitary en tu organización](/es/manage-in-your-organization/).
 
 ## Las integraciones que conectas {#integrations-you-connect}
 
@@ -163,7 +170,7 @@ La primera vez que lo usas, pregunta antes de una descarga única de su modelo d
 ## Diagnósticos, el único interruptor que nos envía algo {#diagnostics-the-one-switch-that-sends-to-us}
 
 Configuración → **General** → **Compartir** tiene el interruptor **Diagnósticos**.
-Es el único interruptor que nos envía algo; sin él, solo nos llegan el aviso de la primera búsqueda de actualizaciones del día y del mes descrito arriba, que **Compartir** también describe, y una denuncia que envíes desde tu teléfono (abajo).
+Es el único interruptor que nos envía algo; sin él, solo nos llegan el aviso de la primera búsqueda de actualizaciones del día y del mes descrito arriba, que **Compartir** también describe, la pregunta del menú de una tarjeta sobre si los enlaces de tarjetas están abiertos (arriba) y una denuncia que envíes desde tu teléfono (abajo).
 Está activado a menos que lo desactives, y nada en la app depende de él.
 
 En tu primer inicio, un aviso debajo del cuadro de mensaje dice lo que envía, con **Desactivar** y **Aceptar**.

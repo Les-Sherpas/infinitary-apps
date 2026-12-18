@@ -68,6 +68,8 @@
   "commandCardsQuestionWords": "decisión, elegir, opción, respuesta, saltar",
   "commandCardsSelectWords": "Seleccionar palabras en la tarjeta",
   "commandCardsSelectWordsWords": "visual, vim, seleccionar, resaltar, copiar, anotar",
+  "commandCardsShare": "Compartir tarjeta como enlace",
+  "commandCardsShareWords": "enlace, web, publicar, url, enviar",
   "commandCardsShowActivity": "Mostrar actividad",
   "commandCardsShowActivityWords": "tarea, registro, pestaña, cronología, historial",
   "commandCardsShowBrowser": "Mostrar navegador",

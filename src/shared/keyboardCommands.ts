@@ -658,6 +658,20 @@ export const KEYBOARD_COMMANDS = {
       return searchWords(m.commandCardsMaximizeWords());
     },
   },
+  // Share in the card's menu (docs/card-links.md, "The Share panel"): opens the shown card's Share panel; chosen by name.
+  "cards.share": {
+    get label() {
+      return m.commandCardsShare();
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "view",
+    keys: [],
+    get searchWords() {
+      return searchWords(m.commandCardsShareWords());
+    },
+  },
   // INF-5167's plan: ⌘F finds words in the shown card, as ⌘F finds in a
   // page; ⇧⌘F stays Find a task. ⌘G and ⇧⌘G step through the matches, as
   // on every Mac app.

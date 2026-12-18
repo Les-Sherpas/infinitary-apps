@@ -1026,6 +1026,11 @@
   "settingsGeneralResetKeep": "Alles behalten",
   "settingsGeneralResetKeeps": "Projekte in deinen eigenen Ordnern behalten jede Datei und jeden Commit. Um nur Aufgaben zu löschen, nutze Aufgabendaten endgültig löschen.",
   "settingsGeneralResetKeptFiles": "Behaltene Arbeitsdateien abgeschlossener Aufgaben, {size}, werden ebenfalls gelöscht.",
+  "settingsGeneralResetOpenLinks": {
+    "plural": "count",
+    "one": "{count} Link zu einer geteilten Karte wird zuerst beendet.",
+    "other": "{count} Links zu geteilten Karten werden zuerst beendet."
+  },
   "settingsGeneralResetOpenTasks": {
     "plural": "count",
     "one": "{count} offene Aufgabe wird beendet.",
@@ -1585,6 +1590,8 @@
   "settingsPolicyBrowserHttp": "Websites über unverschlüsseltes http",
   "settingsPolicyBrowserHttpOff": "Aus. Antwortet eine Website nicht über https, bietet ein Aufgabenbrowser nicht an, sie über unverschlüsseltes http zu öffnen.",
   "settingsPolicyBrowserOff": "Aus. Die Crew öffnet keine Webseite in einem eigenen Browser.",
+  "settingsPolicyCardSharing": "Kartenlinks",
+  "settingsPolicyCardSharingOff": "Aus. Niemand kann eine Karte als Link teilen.",
   "settingsPolicyDiagnostics": "Diagnose",
   "settingsPolicyDiagnosticsOff": "Aus. Infinitary sendet keine Diagnose von diesem Computer oder den damit gekoppelten Telefonen.",
   "settingsPolicyFrom": "Aus {sources}",
@@ -2159,6 +2166,10 @@
   "settingsSharingAskContribute": "Beitragen",
   "settingsSharingAskNotNow": "Nicht jetzt",
   "settingsSharingAskTitle": "Dem nächsten Modell beim Lernen helfen?",
+  "settingsSharingCardLinkUntil": "Bis zum {date}",
+  "settingsSharingCardLinks": "Kartenlinks",
+  "settingsSharingCardLinksDescription": "Karten, die du als Link geteilt hast. Wer einen Link hat, kann seine Karte sehen, bis er endet.",
+  "settingsSharingCardLinksNone": "Keine offenen Links.",
   "settingsSharingCatalog": "Alles, was Diagnose senden kann",
   "settingsSharingCatalogNote": "Jedes Ereignis enthält außerdem die App-Version und die Installations-ID und sonst nichts: keinen Text, den du geschrieben hast, keine Namen, keine Pfade.",
   "settingsSharingContribution": "Beitrag",

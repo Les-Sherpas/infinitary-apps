@@ -18,6 +18,7 @@ import { SettingRow } from "./settingRows";
 export function ResetRow({ home }: { home?: string } = {}) {
   const [asking, setAsking] = useState(false);
   const [openTasks, setOpenTasks] = useState(0);
+  const [openLinks, setOpenLinks] = useState(0);
   const [keptBytes, setKeptBytes] = useState(0);
   const [resetting, setResetting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -48,8 +49,14 @@ export function ResetRow({ home }: { home?: string } = {}) {
     setAsking(true);
     void window.infinitary.app
       .resetScope()
-      .then(({ tasks }) => setOpenTasks(tasks))
-      .catch(() => setOpenTasks(0));
+      .then(({ tasks, links }) => {
+        setOpenTasks(tasks);
+        setOpenLinks(links ?? 0);
+      })
+      .catch(() => {
+        setOpenTasks(0);
+        setOpenLinks(0);
+      });
     // Kept working files live in Infinitary's own data, so a reset deletes them too.
     void window.infinitary.retention
       .keptFiles()
@@ -104,6 +111,7 @@ export function ResetRow({ home }: { home?: string } = {}) {
             </div>
             {[
               home ? m.settingsGeneralResetDeletesBoth() : m.settingsGeneralResetDeletes(),
+              ...(openLinks > 0 ? [m.settingsGeneralResetOpenLinks({ count: openLinks })] : []),
               ...(openTasks > 0 ? [m.settingsGeneralResetOpenTasks({ count: openTasks })] : []),
               ...(keptBytes > 0
                 ? [m.settingsGeneralResetKeptFiles({ size: fileSizeWords(keptBytes) })]

@@ -17,6 +17,7 @@ import { useShellStore } from "../app/store";
 import { Button, Input, KeyCap, Switch } from "../design";
 import { thisDesktop } from "../design/core/desktop";
 import { isView } from "../devices/viewWords";
+import { CardLinksSection } from "./CardLinksSection";
 import { ClaudePolicySection } from "./ClaudePolicySection";
 import { CrewActionsRow } from "./CrewActionsRow";
 import { purgedTasksText, YOUR_PANELS_WORDS } from "./generalWords";
@@ -700,6 +701,8 @@ export function GeneralTab() {
       <OrganizationSection />
       <ClaudePolicySection />
       <SharingSection />
+      {/* Open card links, under Sharing (docs/card-links.md, "Open links"). */}
+      <CardLinksSection />
       {/* In Secrets wherever this window offers it (WebsiteSignInsSection.tsx). */}
       {!signInsInSecrets && <WebsiteSignInsSection />}
       <LocalSeatSection />

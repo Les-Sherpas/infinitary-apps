@@ -1008,6 +1008,10 @@
   "settingsGeneralResetKeep": "すべて残す",
   "settingsGeneralResetKeeps": "ご自身のフォルダにあるプロジェクトは、すべてのファイルとコミットがそのまま残ります。タスクだけを消すには「タスクのデータを消去」を使ってください。",
   "settingsGeneralResetKeptFiles": "終了したタスクの残した作業ファイル（{size}）も削除されます。",
+  "settingsGeneralResetOpenLinks": {
+    "plural": "count",
+    "other": "共有中のカードのリンク{count}件が先に終了します。"
+  },
   "settingsGeneralResetOpenTasks": {
     "plural": "count",
     "other": "進行中の{count}件のタスクが停止します。"
@@ -1552,6 +1556,8 @@
   "settingsPolicyBrowserHttp": "暗号化されていない http のWeb サイト",
   "settingsPolicyBrowserHttpOff": "オフ。Web サイトが https で応答しないとき、タスクのブラウザーは暗号化されていない http で開くことを提案しません。",
   "settingsPolicyBrowserOff": "オフ。クルーは自分のブラウザーで Web ページを開きません。",
+  "settingsPolicyCardSharing": "カードのリンク",
+  "settingsPolicyCardSharingOff": "オフ。カードをリンクで共有することはできません。",
   "settingsPolicyDiagnostics": "診断",
   "settingsPolicyDiagnosticsOff": "オフ。Infinitary はこのコンピューターからも、ペアリングした電話からも診断を送りません。",
   "settingsPolicyFrom": "{sources} から",
@@ -2112,6 +2118,10 @@
   "settingsSharingAskContribute": "提供する",
   "settingsSharingAskNotNow": "今はしない",
   "settingsSharingAskTitle": "次のモデルの学習に協力しますか？",
+  "settingsSharingCardLinkUntil": "{date} まで",
+  "settingsSharingCardLinks": "カードのリンク",
+  "settingsSharingCardLinksDescription": "リンクで共有したカード。リンクを知っている人は、終了するまでそのカードを見られます。",
+  "settingsSharingCardLinksNone": "開いているリンクはありません。",
   "settingsSharingCatalog": "診断が送信できるすべての内容",
   "settingsSharingCatalogNote": "各イベントにはアプリのバージョンとインストール ID も含まれますが、それ以外は含まれません：あなたが書いたテキスト、名前、パスは含まれません。",
   "settingsSharingContribution": "提供",

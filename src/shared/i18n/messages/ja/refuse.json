@@ -51,6 +51,7 @@
   "refuseTheseAreTheLastProjects": "最後のプロジェクトを表示しています",
   "refuseThisCardAsksNoQuestions": "このカードには質問がありません",
   "refuseThisCardCannotBeFound": "言葉を検索できるのはカード、過去のカード、タスクの記録です",
+  "refuseThisCardCannotBeShared": "このカードは共有できません",
   "refuseThisCardHasNoBodyToSelect": "このカードには言葉を選択できる本文がありません",
   "refuseThisCardHasNoButtons": "このカードにはボタンがありません",
   "refuseThisCardHasNoChangeLinks": "このカードには変更箇所へのリンクがありません",

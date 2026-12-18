@@ -1008,6 +1008,10 @@
   "settingsGeneralResetKeep": "모두 유지",
   "settingsGeneralResetKeeps": "내 폴더에 있는 프로젝트는 모든 파일과 커밋이 그대로 남아요. 작업만 지우려면 작업 데이터 완전 삭제를 사용하세요.",
   "settingsGeneralResetKeptFiles": "끝난 작업의 보관한 작업 파일({size})도 함께 삭제돼요.",
+  "settingsGeneralResetOpenLinks": {
+    "plural": "count",
+    "other": "공유한 카드 링크 {count}개가 먼저 종료돼요."
+  },
   "settingsGeneralResetOpenTasks": {
     "plural": "count",
     "other": "진행 중인 작업 {count}개가 멈춰요."
@@ -1552,6 +1556,8 @@
   "settingsPolicyBrowserHttp": "암호화되지 않은 http 웹사이트",
   "settingsPolicyBrowserHttpOff": "꺼짐. 웹사이트가 https로 응답하지 않으면 작업 브라우저는 암호화되지 않은 http로 열겠다고 제안하지 않아요.",
   "settingsPolicyBrowserOff": "꺼짐. 크루는 자체 브라우저로 웹 페이지를 열지 않아요.",
+  "settingsPolicyCardSharing": "카드 링크",
+  "settingsPolicyCardSharingOff": "꺼짐. 아무도 카드를 링크로 공유할 수 없어요.",
   "settingsPolicyDiagnostics": "진단",
   "settingsPolicyDiagnosticsOff": "꺼짐. Infinitary는 이 컴퓨터와 연결된 휴대폰에서 진단을 보내지 않아요.",
   "settingsPolicyFrom": "{sources}에서",
@@ -2106,6 +2112,10 @@
   "settingsSharingAskContribute": "기여하기",
   "settingsSharingAskNotNow": "나중에",
   "settingsSharingAskTitle": "다음 모델이 배우도록 도와줄까요?",
+  "settingsSharingCardLinkUntil": "{date}까지",
+  "settingsSharingCardLinks": "카드 링크",
+  "settingsSharingCardLinksDescription": "링크로 공유한 카드예요. 링크가 있는 사람은 링크가 종료될 때까지 카드를 볼 수 있어요.",
+  "settingsSharingCardLinksNone": "열린 링크가 없어요.",
   "settingsSharingCatalog": "진단이 보낼 수 있는 모든 것",
   "settingsSharingCatalogNote": "각 이벤트에는 앱 버전과 설치 ID도 함께 담기고, 그 밖에는 아무것도 없어요: 직접 쓴 글도, 이름도, 경로도 없어요.",
   "settingsSharingContribution": "기여",

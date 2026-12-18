@@ -105,6 +105,7 @@ const ALL_ON = {
   restrictLoopbackMcp: true,
   disableDiagnostics: true,
   disableUsageConnection: true,
+  disableCardSharing: true,
   disablePersonalResources: true,
   disableClaudePluginSkills: true,
   disableRepositorySkills: true,

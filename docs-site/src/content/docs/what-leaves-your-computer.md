@@ -51,6 +51,11 @@ A sign-in you type for another computer goes to that computer once.
 The computer where your first mate lives keeps no copy.
 See [Your other computers](/your-other-computers/).
 
+## Whether card links are open
+
+A card's **⋯** menu can ask our share service whether it takes card links, carrying nothing of the card.
+It never asks while an administrator's `disableCardSharing` policy is on; see [Manage Infinitary in your organization](/manage-in-your-organization/).
+
 ## Integrations you connect
 
 An integration you connect in Settings → **Integrations**, such as Google, is reached with its own sign-in, which stays on the computer you signed in on.
@@ -128,7 +133,7 @@ The first time you use it, it asks before a one-time download of its speech mode
 ## Diagnostics, the one switch that sends to us
 
 Settings → **General** → **Sharing** has the **Diagnostics** switch.
-It is the only switch that sends anything to us; without it, only the update check's first-of-the-day and first-of-the-month note above, which **Sharing** also describes, and a report you send from your phone (below) reach us.
+It is the only switch that sends anything to us; without it, only the update check's first-of-the-day and first-of-the-month note above, which **Sharing** also describes, a card menu's question whether card links are open (above), and a report you send from your phone (below) reach us.
 It is on unless you turn it off, and nothing in the app depends on it.
 
 On your first launch, a notice under the message box says what it sends, with **Turn off** and **OK**.

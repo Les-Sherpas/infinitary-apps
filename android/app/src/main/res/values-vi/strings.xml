@@ -1221,6 +1221,70 @@
         <item quantity="other">%1$s có %2$s lượt đặt lại đã lưu mà bạn có thể dùng ngay để nạp lại hạn mức.</item>
     </plurals>
     <string name="cardSavedResetsOpenPage">Mở trang sử dụng trên %1$s</string>
+    <string name="cardShareAllowance">Đang dùng %1$s/%2$s liên kết miễn phí.</string>
+    <string name="cardShareChanged">Thẻ đã thay đổi kể từ khi bạn chia sẻ, và “Cập nhật liên kết” sẽ gửi phiên bản này.</string>
+    <string name="cardShareClose">Đóng</string>
+    <string name="cardShareClosed">Hiện tạm đóng việc chia sẻ liên kết</string>
+    <string name="cardShareCopied">Đã sao chép</string>
+    <string name="cardShareCopyLink">Sao chép liên kết</string>
+    <string name="cardShareCreate">Tạo liên kết</string>
+    <plurals name="cardShareDayCount">
+        <item quantity="other">%1$s ngày</item>
+    </plurals>
+    <string name="cardShareDays">Thời hạn liên kết</string>
+    <plurals name="cardShareDetailCount">
+        <item quantity="other">%1$s lần</item>
+    </plurals>
+    <string name="cardShareDetailShow">Hiện %1$s trên trang</string>
+    <string name="cardShareDetailsHeading">Thông tin riêng tư tìm thấy</string>
+    <string name="cardShareDetailsLead">Mỗi mục được ẩn trên trang cho đến khi bạn cho hiện.</string>
+    <string name="cardShareDetailsNone">Không tìm thấy mục nào.</string>
+    <string name="cardShareEnd">Kết thúc liên kết</string>
+    <string name="cardShareFirstWeek">Trong tuần đầu tiên, liên kết có hạn tối đa %1$s ngày và có thể mở %4$s liên kết; sau đó là %3$s liên kết, mỗi liên kết tối đa %2$s ngày.</string>
+    <string name="cardShareFirstWeekGrows">Đến %1$s, liên kết có hạn tối đa %2$s ngày và có thể mở %5$s liên kết; sau đó là %4$s liên kết, mỗi liên kết tối đa %3$s ngày.</string>
+    <string name="cardShareHideHeading">Từ cần ẩn</string>
+    <string name="cardShareHideLead">Chọn từ trong trang rồi nhấn “Ẩn các từ đã chọn”, hoặc gõ chúng vào. Các từ này được ẩn ở mọi nơi chúng xuất hiện.</string>
+    <string name="cardShareHideSelection">Ẩn các từ đã chọn</string>
+    <string name="cardShareHideWords">Gõ các từ cần ẩn, rồi nhấn Return</string>
+    <string name="cardShareKeyNeverShown">Khóa và mã thông báo không bao giờ được hiện.</string>
+    <string name="cardShareKindAddress">Địa chỉ mạng</string>
+    <string name="cardShareKindComputer">Tên máy tính</string>
+    <string name="cardShareKindEmail">Địa chỉ email</string>
+    <string name="cardShareKindKey">Khóa hoặc mã thông báo</string>
+    <string name="cardShareKindPath">Đường dẫn tệp</string>
+    <string name="cardShareLead">Ai có liên kết cũng xem được trang bên dưới. Chưa có gì được gửi cho đến khi bạn nhấn “Tạo liên kết”.</string>
+    <string name="cardShareLinkUntil">Mở đến %1$s.</string>
+    <string name="cardShareMenu">Menu của thẻ</string>
+    <string name="cardShareName">Tên của bạn trên trang</string>
+    <string name="cardShareNameLead">Không bắt buộc. Mọi người thấy tên này cạnh thẻ.</string>
+    <string name="cardShareNotOffered">Không thể chia sẻ thẻ này</string>
+    <string name="cardShareOpen">Chia sẻ…</string>
+    <string name="cardSharePictureLeaveOut">Bỏ ra</string>
+    <string name="cardSharePictureNumber">Ảnh %1$s</string>
+    <string name="cardSharePicturesHeading">Ảnh</string>
+    <string name="cardSharePicturesLead">Chữ bên trong ảnh không được tìm thấy, nên hãy bỏ ra ảnh nào cho thấy điều riêng tư. Ảnh sẽ mất siêu dữ liệu ẩn.</string>
+    <string name="cardSharePreview">Trang mọi người sẽ thấy</string>
+    <string name="cardShareReading">Đang đọc…</string>
+    <string name="cardShareRefusedChanged">Thẻ đã thay đổi khi bảng này đang mở. Hãy xem lại trang ở trên rồi nhấn lần nữa.</string>
+    <string name="cardShareRefusedClosed">Hiện tạm đóng việc chia sẻ liên kết. Chưa có gì được gửi.</string>
+    <string name="cardShareRefusedDisabled">Tổ chức của bạn đã tắt việc chia sẻ thẻ dưới dạng liên kết.</string>
+    <string name="cardShareRefusedGone">Liên kết này đã kết thúc.</string>
+    <string name="cardShareRefusedNotShareable">Không thể chia sẻ thẻ này. Thẻ đăng nhập, thanh toán, mở một bí mật hoặc xin sự đồng ý sẽ ở lại đây.</string>
+    <string name="cardShareRefusedOpenLinks">Mọi liên kết miễn phí đều đang được dùng. Hãy kết thúc một liên kết trong Cài đặt, mục Chia sẻ, để chia sẻ thẻ khác.</string>
+    <string name="cardShareRefusedTooBig">Thẻ này quá lớn để chia sẻ. Hãy bỏ ra một ảnh rồi thử lại.</string>
+    <string name="cardShareRefusedTooMany">Gần đây đã tạo quá nhiều liên kết. Hãy thử lại sau.</string>
+    <string name="cardShareRefusedUnavailable">Dịch vụ chia sẻ không nhận thẻ. Hãy thử lại sau.</string>
+    <string name="cardShareRefusedUnreachable">Không kết nối được với dịch vụ chia sẻ. Chưa có gì được gửi.</string>
+    <string name="cardShareScripts">Thẻ này chạy script, nên liên kết chỉ hiện một trang cảnh báo, không hiện thẻ.</string>
+    <string name="cardShareShowDecision">Hiện quyết định của tôi</string>
+    <string name="cardShareShowDecisionLead">Khi tắt, trang chỉ cho biết bạn đã quyết định. Một khi đã hiện, quyết định sẽ luôn hiện.</string>
+    <string name="cardShareStays">Chuỗi trao đổi, các phiên bản trước, tác vụ, dự án và mô hình, cùng câu trả lời của bạn.</string>
+    <string name="cardShareStaysFiles">Tệp đính kèm, trang chỉ nêu tên: %1$s</string>
+    <string name="cardShareStaysHeading">Không bao giờ được gửi</string>
+    <string name="cardShareStaysRecordings">Bản ghi hình và âm thanh. Trang chỉ hiện ảnh tĩnh của chúng.</string>
+    <string name="cardShareTitle">Chia sẻ thẻ này dưới dạng liên kết</string>
+    <string name="cardShareUnhide">Hiện lại</string>
+    <string name="cardShareUpdate">Cập nhật liên kết</string>
     <string name="cardSignInAgainNotNow">Để sau</string>
     <string name="cardSinceSeenApproved">Bạn đã duyệt một phiên bản trước · %1$s</string>
     <string name="cardSinceSeenChose">Bạn đã chọn “%1$s” · %2$s</string>
@@ -1387,6 +1451,8 @@
     <string name="commandCardsQuestionWords">quyết định, chọn, tùy chọn, trả lời, nhảy tới</string>
     <string name="commandCardsSelectWords">Chọn từ trong thẻ</string>
     <string name="commandCardsSelectWordsWords">visual, vim, chọn, tô sáng, sao chép, chú thích</string>
+    <string name="commandCardsShare">Chia sẻ thẻ dưới dạng liên kết</string>
+    <string name="commandCardsShareWords">liên kết, web, xuất bản, url, gửi</string>
     <string name="commandCardsShowActivity">Hiện Hoạt động</string>
     <string name="commandCardsShowActivityWords">tác vụ, hồ sơ, tab, thẻ mục, dòng thời gian, lịch sử</string>
     <string name="commandCardsShowBrowser">Hiện Trình duyệt</string>
@@ -4784,6 +4850,7 @@
     <string name="refuseTheseAreTheLastProjects">Đây là các dự án cuối cùng</string>
     <string name="refuseThisCardAsksNoQuestions">Thẻ này không hỏi câu nào</string>
     <string name="refuseThisCardCannotBeFound">Chỉ có thể tìm từ trong một thẻ, thẻ trước đây hoặc hồ sơ tác vụ</string>
+    <string name="refuseThisCardCannotBeShared">Không thể chia sẻ thẻ này</string>
     <string name="refuseThisCardHasNoBodyToSelect">Thẻ này không có nội dung để chọn từ</string>
     <string name="refuseThisCardHasNoButtons">Thẻ này không có nút nào</string>
     <string name="refuseThisCardHasNoChangeLinks">Thẻ này không có liên kết thay đổi nào</string>
@@ -6036,6 +6103,9 @@
     <string name="settingsGeneralResetKeep">Giữ lại mọi thứ</string>
     <string name="settingsGeneralResetKeeps">Các dự án trong thư mục riêng của bạn vẫn giữ nguyên mọi tệp và commit. Để chỉ xóa tác vụ, hãy dùng Xóa sạch dữ liệu tác vụ.</string>
     <string name="settingsGeneralResetKeptFiles">Các tệp làm việc đã giữ của những tác vụ đã đóng, %1$s, cũng sẽ bị xóa.</string>
+    <plurals name="settingsGeneralResetOpenLinks">
+        <item quantity="other">%1$s liên kết thẻ đã chia sẻ sẽ kết thúc trước.</item>
+    </plurals>
     <plurals name="settingsGeneralResetOpenTasks">
         <item quantity="other">%1$s tác vụ đang mở sẽ dừng.</item>
     </plurals>
@@ -6565,6 +6635,8 @@
     <string name="settingsPolicyBrowserHttp">Trang web qua http không mã hóa</string>
     <string name="settingsPolicyBrowserHttpOff">Tắt. Khi một trang web không trả lời qua https, trình duyệt tác vụ không đề nghị mở nó qua http không mã hóa.</string>
     <string name="settingsPolicyBrowserOff">Tắt. Thủy thủ đoàn không mở trang web nào trong trình duyệt riêng.</string>
+    <string name="settingsPolicyCardSharing">Liên kết thẻ</string>
+    <string name="settingsPolicyCardSharingOff">Tắt. Không ai có thể chia sẻ thẻ dưới dạng liên kết.</string>
     <string name="settingsPolicyDiagnostics">Chẩn đoán</string>
     <string name="settingsPolicyDiagnosticsOff">Tắt. Infinitary không gửi chẩn đoán từ máy tính này hay các điện thoại đã ghép nối với nó.</string>
     <string name="settingsPolicyFrom">Từ %1$s</string>
@@ -7111,6 +7183,10 @@
     <string name="settingsSharingAskContribute">Đóng góp</string>
     <string name="settingsSharingAskNotNow">Để sau</string>
     <string name="settingsSharingAskTitle">Giúp mô hình tiếp theo học hỏi?</string>
+    <string name="settingsSharingCardLinkUntil">Đến %1$s</string>
+    <string name="settingsSharingCardLinks">Liên kết thẻ</string>
+    <string name="settingsSharingCardLinksDescription">Các thẻ bạn đã chia sẻ dưới dạng liên kết. Ai có liên kết cũng xem được thẻ đó cho đến khi liên kết kết thúc.</string>
+    <string name="settingsSharingCardLinksNone">Không có liên kết nào đang mở.</string>
     <string name="settingsSharingCatalog">Mọi thứ Chẩn đoán có thể gửi</string>
     <string name="settingsSharingCatalogNote">Mỗi sự kiện chỉ kèm theo phiên bản ứng dụng và mã cài đặt, không có gì khác: không có văn bản bạn viết, không tên, không đường dẫn.</string>
     <string name="settingsSharingContribution">Đóng góp</string>

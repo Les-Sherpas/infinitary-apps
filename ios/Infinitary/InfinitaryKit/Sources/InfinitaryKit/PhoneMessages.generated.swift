@@ -1097,6 +1097,66 @@ public enum PhoneMessages {
     public static func `cardSavedResetCrewWaitsThere`(`where`: String) -> String { PhoneWords.format("cardSavedResetCrewWaitsThere", [`where`]) }
     public static func `cardSavedResetsNow`(`account`: String, `count`: Int) -> String { PhoneWords.format("cardSavedResetsNow", [`account`, `count`]) }
     public static func `cardSavedResetsOpenPage`(`site`: String) -> String { PhoneWords.format("cardSavedResetsOpenPage", [`site`]) }
+    public static func `cardShareAllowance`(`inUse`: String, `links`: String) -> String { PhoneWords.format("cardShareAllowance", [`inUse`, `links`]) }
+    public static func `cardShareChanged`() -> String { PhoneWords.format("cardShareChanged", []) }
+    public static func `cardShareClose`() -> String { PhoneWords.format("cardShareClose", []) }
+    public static func `cardShareClosed`() -> String { PhoneWords.format("cardShareClosed", []) }
+    public static func `cardShareCopied`() -> String { PhoneWords.format("cardShareCopied", []) }
+    public static func `cardShareCopyLink`() -> String { PhoneWords.format("cardShareCopyLink", []) }
+    public static func `cardShareCreate`() -> String { PhoneWords.format("cardShareCreate", []) }
+    public static func `cardShareDayCount`(`count`: Int) -> String { PhoneWords.format("cardShareDayCount", [`count`]) }
+    public static func `cardShareDays`() -> String { PhoneWords.format("cardShareDays", []) }
+    public static func `cardShareDetailCount`(`count`: Int) -> String { PhoneWords.format("cardShareDetailCount", [`count`]) }
+    public static func `cardShareDetailShow`(`text`: String) -> String { PhoneWords.format("cardShareDetailShow", [`text`]) }
+    public static func `cardShareDetailsHeading`() -> String { PhoneWords.format("cardShareDetailsHeading", []) }
+    public static func `cardShareDetailsLead`() -> String { PhoneWords.format("cardShareDetailsLead", []) }
+    public static func `cardShareDetailsNone`() -> String { PhoneWords.format("cardShareDetailsNone", []) }
+    public static func `cardShareEnd`() -> String { PhoneWords.format("cardShareEnd", []) }
+    public static func `cardShareFirstWeek`(`days`: String, `fullDays`: String, `fullLinks`: String, `links`: String) -> String { PhoneWords.format("cardShareFirstWeek", [`days`, `fullDays`, `fullLinks`, `links`]) }
+    public static func `cardShareFirstWeekGrows`(`date`: String, `days`: String, `fullDays`: String, `fullLinks`: String, `links`: String) -> String { PhoneWords.format("cardShareFirstWeekGrows", [`date`, `days`, `fullDays`, `fullLinks`, `links`]) }
+    public static func `cardShareHideHeading`() -> String { PhoneWords.format("cardShareHideHeading", []) }
+    public static func `cardShareHideLead`() -> String { PhoneWords.format("cardShareHideLead", []) }
+    public static func `cardShareHideSelection`() -> String { PhoneWords.format("cardShareHideSelection", []) }
+    public static func `cardShareHideWords`() -> String { PhoneWords.format("cardShareHideWords", []) }
+    public static func `cardShareKeyNeverShown`() -> String { PhoneWords.format("cardShareKeyNeverShown", []) }
+    public static func `cardShareKindAddress`() -> String { PhoneWords.format("cardShareKindAddress", []) }
+    public static func `cardShareKindComputer`() -> String { PhoneWords.format("cardShareKindComputer", []) }
+    public static func `cardShareKindEmail`() -> String { PhoneWords.format("cardShareKindEmail", []) }
+    public static func `cardShareKindKey`() -> String { PhoneWords.format("cardShareKindKey", []) }
+    public static func `cardShareKindPath`() -> String { PhoneWords.format("cardShareKindPath", []) }
+    public static func `cardShareLead`() -> String { PhoneWords.format("cardShareLead", []) }
+    public static func `cardShareLinkUntil`(`date`: String) -> String { PhoneWords.format("cardShareLinkUntil", [`date`]) }
+    public static func `cardShareMenu`() -> String { PhoneWords.format("cardShareMenu", []) }
+    public static func `cardShareName`() -> String { PhoneWords.format("cardShareName", []) }
+    public static func `cardShareNameLead`() -> String { PhoneWords.format("cardShareNameLead", []) }
+    public static func `cardShareNotOffered`() -> String { PhoneWords.format("cardShareNotOffered", []) }
+    public static func `cardShareOpen`() -> String { PhoneWords.format("cardShareOpen", []) }
+    public static func `cardSharePictureLeaveOut`() -> String { PhoneWords.format("cardSharePictureLeaveOut", []) }
+    public static func `cardSharePictureNumber`(`number`: String) -> String { PhoneWords.format("cardSharePictureNumber", [`number`]) }
+    public static func `cardSharePicturesHeading`() -> String { PhoneWords.format("cardSharePicturesHeading", []) }
+    public static func `cardSharePicturesLead`() -> String { PhoneWords.format("cardSharePicturesLead", []) }
+    public static func `cardSharePreview`() -> String { PhoneWords.format("cardSharePreview", []) }
+    public static func `cardShareReading`() -> String { PhoneWords.format("cardShareReading", []) }
+    public static func `cardShareRefusedChanged`() -> String { PhoneWords.format("cardShareRefusedChanged", []) }
+    public static func `cardShareRefusedClosed`() -> String { PhoneWords.format("cardShareRefusedClosed", []) }
+    public static func `cardShareRefusedDisabled`() -> String { PhoneWords.format("cardShareRefusedDisabled", []) }
+    public static func `cardShareRefusedGone`() -> String { PhoneWords.format("cardShareRefusedGone", []) }
+    public static func `cardShareRefusedNotShareable`() -> String { PhoneWords.format("cardShareRefusedNotShareable", []) }
+    public static func `cardShareRefusedOpenLinks`() -> String { PhoneWords.format("cardShareRefusedOpenLinks", []) }
+    public static func `cardShareRefusedTooBig`() -> String { PhoneWords.format("cardShareRefusedTooBig", []) }
+    public static func `cardShareRefusedTooMany`() -> String { PhoneWords.format("cardShareRefusedTooMany", []) }
+    public static func `cardShareRefusedUnavailable`() -> String { PhoneWords.format("cardShareRefusedUnavailable", []) }
+    public static func `cardShareRefusedUnreachable`() -> String { PhoneWords.format("cardShareRefusedUnreachable", []) }
+    public static func `cardShareScripts`() -> String { PhoneWords.format("cardShareScripts", []) }
+    public static func `cardShareShowDecision`() -> String { PhoneWords.format("cardShareShowDecision", []) }
+    public static func `cardShareShowDecisionLead`() -> String { PhoneWords.format("cardShareShowDecisionLead", []) }
+    public static func `cardShareStays`() -> String { PhoneWords.format("cardShareStays", []) }
+    public static func `cardShareStaysFiles`(`names`: String) -> String { PhoneWords.format("cardShareStaysFiles", [`names`]) }
+    public static func `cardShareStaysHeading`() -> String { PhoneWords.format("cardShareStaysHeading", []) }
+    public static func `cardShareStaysRecordings`() -> String { PhoneWords.format("cardShareStaysRecordings", []) }
+    public static func `cardShareTitle`() -> String { PhoneWords.format("cardShareTitle", []) }
+    public static func `cardShareUnhide`() -> String { PhoneWords.format("cardShareUnhide", []) }
+    public static func `cardShareUpdate`() -> String { PhoneWords.format("cardShareUpdate", []) }
     public static func `cardSignInAgainNotNow`() -> String { PhoneWords.format("cardSignInAgainNotNow", []) }
     public static func `cardSinceSeenApproved`(`when`: String) -> String { PhoneWords.format("cardSinceSeenApproved", [`when`]) }
     public static func `cardSinceSeenChose`(`button`: String, `when`: String) -> String { PhoneWords.format("cardSinceSeenChose", [`button`, `when`]) }
@@ -1255,6 +1315,8 @@ public enum PhoneMessages {
     public static func `commandCardsQuestionWords`() -> String { PhoneWords.format("commandCardsQuestionWords", []) }
     public static func `commandCardsSelectWords`() -> String { PhoneWords.format("commandCardsSelectWords", []) }
     public static func `commandCardsSelectWordsWords`() -> String { PhoneWords.format("commandCardsSelectWordsWords", []) }
+    public static func `commandCardsShare`() -> String { PhoneWords.format("commandCardsShare", []) }
+    public static func `commandCardsShareWords`() -> String { PhoneWords.format("commandCardsShareWords", []) }
     public static func `commandCardsShowActivity`() -> String { PhoneWords.format("commandCardsShowActivity", []) }
     public static func `commandCardsShowActivityWords`() -> String { PhoneWords.format("commandCardsShowActivityWords", []) }
     public static func `commandCardsShowBrowser`() -> String { PhoneWords.format("commandCardsShowBrowser", []) }
@@ -4422,6 +4484,7 @@ public enum PhoneMessages {
     public static func `refuseTheseAreTheLastProjects`() -> String { PhoneWords.format("refuseTheseAreTheLastProjects", []) }
     public static func `refuseThisCardAsksNoQuestions`() -> String { PhoneWords.format("refuseThisCardAsksNoQuestions", []) }
     public static func `refuseThisCardCannotBeFound`() -> String { PhoneWords.format("refuseThisCardCannotBeFound", []) }
+    public static func `refuseThisCardCannotBeShared`() -> String { PhoneWords.format("refuseThisCardCannotBeShared", []) }
     public static func `refuseThisCardHasNoBodyToSelect`() -> String { PhoneWords.format("refuseThisCardHasNoBodyToSelect", []) }
     public static func `refuseThisCardHasNoButtons`() -> String { PhoneWords.format("refuseThisCardHasNoButtons", []) }
     public static func `refuseThisCardHasNoChangeLinks`() -> String { PhoneWords.format("refuseThisCardHasNoChangeLinks", []) }
@@ -5614,6 +5677,7 @@ public enum PhoneMessages {
     public static func `settingsGeneralResetKeep`() -> String { PhoneWords.format("settingsGeneralResetKeep", []) }
     public static func `settingsGeneralResetKeeps`() -> String { PhoneWords.format("settingsGeneralResetKeeps", []) }
     public static func `settingsGeneralResetKeptFiles`(`size`: String) -> String { PhoneWords.format("settingsGeneralResetKeptFiles", [`size`]) }
+    public static func `settingsGeneralResetOpenLinks`(`count`: Int) -> String { PhoneWords.format("settingsGeneralResetOpenLinks", [`count`]) }
     public static func `settingsGeneralResetOpenTasks`(`count`: Int) -> String { PhoneWords.format("settingsGeneralResetOpenTasks", [`count`]) }
     public static func `settingsGeneralResetQuestion`() -> String { PhoneWords.format("settingsGeneralResetQuestion", []) }
     public static func `settingsGeneralResetQuestionBoth`(`home`: String) -> String { PhoneWords.format("settingsGeneralResetQuestionBoth", [`home`]) }
@@ -6113,6 +6177,8 @@ public enum PhoneMessages {
     public static func `settingsPolicyBrowserHttp`() -> String { PhoneWords.format("settingsPolicyBrowserHttp", []) }
     public static func `settingsPolicyBrowserHttpOff`() -> String { PhoneWords.format("settingsPolicyBrowserHttpOff", []) }
     public static func `settingsPolicyBrowserOff`() -> String { PhoneWords.format("settingsPolicyBrowserOff", []) }
+    public static func `settingsPolicyCardSharing`() -> String { PhoneWords.format("settingsPolicyCardSharing", []) }
+    public static func `settingsPolicyCardSharingOff`() -> String { PhoneWords.format("settingsPolicyCardSharingOff", []) }
     public static func `settingsPolicyDiagnostics`() -> String { PhoneWords.format("settingsPolicyDiagnostics", []) }
     public static func `settingsPolicyDiagnosticsOff`() -> String { PhoneWords.format("settingsPolicyDiagnosticsOff", []) }
     public static func `settingsPolicyFrom`(`sources`: String) -> String { PhoneWords.format("settingsPolicyFrom", [`sources`]) }
@@ -6631,6 +6697,10 @@ public enum PhoneMessages {
     public static func `settingsSharingAskContribute`() -> String { PhoneWords.format("settingsSharingAskContribute", []) }
     public static func `settingsSharingAskNotNow`() -> String { PhoneWords.format("settingsSharingAskNotNow", []) }
     public static func `settingsSharingAskTitle`() -> String { PhoneWords.format("settingsSharingAskTitle", []) }
+    public static func `settingsSharingCardLinkUntil`(`date`: String) -> String { PhoneWords.format("settingsSharingCardLinkUntil", [`date`]) }
+    public static func `settingsSharingCardLinks`() -> String { PhoneWords.format("settingsSharingCardLinks", []) }
+    public static func `settingsSharingCardLinksDescription`() -> String { PhoneWords.format("settingsSharingCardLinksDescription", []) }
+    public static func `settingsSharingCardLinksNone`() -> String { PhoneWords.format("settingsSharingCardLinksNone", []) }
     public static func `settingsSharingCatalog`() -> String { PhoneWords.format("settingsSharingCatalog", []) }
     public static func `settingsSharingCatalogNote`() -> String { PhoneWords.format("settingsSharingCatalogNote", []) }
     public static func `settingsSharingContribution`() -> String { PhoneWords.format("settingsSharingContribution", []) }
@@ -9127,6 +9197,66 @@ extension PhoneWords {
         "cardSavedResetCrewWaitsThere": ["where"],
         "cardSavedResetsNow": ["account", "count"],
         "cardSavedResetsOpenPage": ["site"],
+        "cardShareAllowance": ["inUse", "links"],
+        "cardShareChanged": [],
+        "cardShareClose": [],
+        "cardShareClosed": [],
+        "cardShareCopied": [],
+        "cardShareCopyLink": [],
+        "cardShareCreate": [],
+        "cardShareDayCount": ["count"],
+        "cardShareDays": [],
+        "cardShareDetailCount": ["count"],
+        "cardShareDetailShow": ["text"],
+        "cardShareDetailsHeading": [],
+        "cardShareDetailsLead": [],
+        "cardShareDetailsNone": [],
+        "cardShareEnd": [],
+        "cardShareFirstWeek": ["days", "fullDays", "fullLinks", "links"],
+        "cardShareFirstWeekGrows": ["date", "days", "fullDays", "fullLinks", "links"],
+        "cardShareHideHeading": [],
+        "cardShareHideLead": [],
+        "cardShareHideSelection": [],
+        "cardShareHideWords": [],
+        "cardShareKeyNeverShown": [],
+        "cardShareKindAddress": [],
+        "cardShareKindComputer": [],
+        "cardShareKindEmail": [],
+        "cardShareKindKey": [],
+        "cardShareKindPath": [],
+        "cardShareLead": [],
+        "cardShareLinkUntil": ["date"],
+        "cardShareMenu": [],
+        "cardShareName": [],
+        "cardShareNameLead": [],
+        "cardShareNotOffered": [],
+        "cardShareOpen": [],
+        "cardSharePictureLeaveOut": [],
+        "cardSharePictureNumber": ["number"],
+        "cardSharePicturesHeading": [],
+        "cardSharePicturesLead": [],
+        "cardSharePreview": [],
+        "cardShareReading": [],
+        "cardShareRefusedChanged": [],
+        "cardShareRefusedClosed": [],
+        "cardShareRefusedDisabled": [],
+        "cardShareRefusedGone": [],
+        "cardShareRefusedNotShareable": [],
+        "cardShareRefusedOpenLinks": [],
+        "cardShareRefusedTooBig": [],
+        "cardShareRefusedTooMany": [],
+        "cardShareRefusedUnavailable": [],
+        "cardShareRefusedUnreachable": [],
+        "cardShareScripts": [],
+        "cardShareShowDecision": [],
+        "cardShareShowDecisionLead": [],
+        "cardShareStays": [],
+        "cardShareStaysFiles": ["names"],
+        "cardShareStaysHeading": [],
+        "cardShareStaysRecordings": [],
+        "cardShareTitle": [],
+        "cardShareUnhide": [],
+        "cardShareUpdate": [],
         "cardSignInAgainNotNow": [],
         "cardSinceSeenApproved": ["when"],
         "cardSinceSeenChose": ["button", "when"],
@@ -9285,6 +9415,8 @@ extension PhoneWords {
         "commandCardsQuestionWords": [],
         "commandCardsSelectWords": [],
         "commandCardsSelectWordsWords": [],
+        "commandCardsShare": [],
+        "commandCardsShareWords": [],
         "commandCardsShowActivity": [],
         "commandCardsShowActivityWords": [],
         "commandCardsShowBrowser": [],
@@ -12452,6 +12584,7 @@ extension PhoneWords {
         "refuseTheseAreTheLastProjects": [],
         "refuseThisCardAsksNoQuestions": [],
         "refuseThisCardCannotBeFound": [],
+        "refuseThisCardCannotBeShared": [],
         "refuseThisCardHasNoBodyToSelect": [],
         "refuseThisCardHasNoButtons": [],
         "refuseThisCardHasNoChangeLinks": [],
@@ -13644,6 +13777,7 @@ extension PhoneWords {
         "settingsGeneralResetKeep": [],
         "settingsGeneralResetKeeps": [],
         "settingsGeneralResetKeptFiles": ["size"],
+        "settingsGeneralResetOpenLinks": ["count"],
         "settingsGeneralResetOpenTasks": ["count"],
         "settingsGeneralResetQuestion": [],
         "settingsGeneralResetQuestionBoth": ["home"],
@@ -14143,6 +14277,8 @@ extension PhoneWords {
         "settingsPolicyBrowserHttp": [],
         "settingsPolicyBrowserHttpOff": [],
         "settingsPolicyBrowserOff": [],
+        "settingsPolicyCardSharing": [],
+        "settingsPolicyCardSharingOff": [],
         "settingsPolicyDiagnostics": [],
         "settingsPolicyDiagnosticsOff": [],
         "settingsPolicyFrom": ["sources"],
@@ -14661,6 +14797,10 @@ extension PhoneWords {
         "settingsSharingAskContribute": [],
         "settingsSharingAskNotNow": [],
         "settingsSharingAskTitle": [],
+        "settingsSharingCardLinkUntil": ["date"],
+        "settingsSharingCardLinks": [],
+        "settingsSharingCardLinksDescription": [],
+        "settingsSharingCardLinksNone": [],
         "settingsSharingCatalog": [],
         "settingsSharingCatalogNote": [],
         "settingsSharingContribution": [],
@@ -16126,6 +16266,8 @@ extension PhoneWords {
         "cardRunLead": "count",
         "cardRunWaiting": "count",
         "cardSavedResetsNow": "count",
+        "cardShareDayCount": "count",
+        "cardShareDetailCount": "count",
         "cardSkipStripExempt": "count",
         "cardThreadJumpNew": "count",
         "cardThreadMessageCount": "count",
@@ -16275,6 +16417,7 @@ extension PhoneWords {
         "settingsGeneralKeptFilesHeld": "count",
         "settingsGeneralKeptFilesHeldOn": "count",
         "settingsGeneralKeptFilesShorterQuestion": "count",
+        "settingsGeneralResetOpenLinks": "count",
         "settingsGeneralResetOpenTasks": "count",
         "settingsGeneralTasksPurged": "count",
         "settingsHomeUpdateConfirmFollowers": "count",

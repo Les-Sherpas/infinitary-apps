@@ -1044,6 +1044,12 @@
   "settingsGeneralResetKeep": "Conservar todo",
   "settingsGeneralResetKeeps": "Los proyectos en tus propias carpetas conservan todos sus archivos y commits. Para borrar solo las tareas, usa Eliminar los datos de las tareas.",
   "settingsGeneralResetKeptFiles": "También se eliminan los archivos de trabajo conservados de tareas cerradas, {size}.",
+  "settingsGeneralResetOpenLinks": {
+    "plural": "count",
+    "one": "Primero termina {count} enlace de tarjeta compartida.",
+    "many": "Primero terminan {count} de enlaces de tarjetas compartidas.",
+    "other": "Primero terminan {count} enlaces de tarjetas compartidas."
+  },
   "settingsGeneralResetOpenTasks": {
     "plural": "count",
     "one": "Se detiene {count} tarea abierta.",
@@ -1618,6 +1624,8 @@
   "settingsPolicyBrowserHttp": "Sitios web por http sin cifrar",
   "settingsPolicyBrowserHttpOff": "Desactivado. Cuando un sitio web no responde por https, un navegador de tareas no ofrece abrirlo por http sin cifrar.",
   "settingsPolicyBrowserOff": "Desactivado. La tripulación no abre ninguna página web en un navegador propio.",
+  "settingsPolicyCardSharing": "Enlaces de tarjetas",
+  "settingsPolicyCardSharingOff": "Desactivado. Nadie puede compartir una tarjeta como enlace.",
   "settingsPolicyDiagnostics": "Diagnósticos",
   "settingsPolicyDiagnosticsOff": "Desactivados. Infinitary no envía diagnósticos desde esta computadora ni desde los teléfonos vinculados a ella.",
   "settingsPolicyFrom": "Desde {sources}",
@@ -2206,6 +2214,10 @@
   "settingsSharingAskContribute": "Contribuir",
   "settingsSharingAskNotNow": "Ahora no",
   "settingsSharingAskTitle": "¿Ayudar a que aprenda el próximo modelo?",
+  "settingsSharingCardLinkUntil": "Hasta el {date}",
+  "settingsSharingCardLinks": "Enlaces de tarjetas",
+  "settingsSharingCardLinksDescription": "Tarjetas que compartiste como enlaces. Quien tenga un enlace puede ver su tarjeta hasta que termine.",
+  "settingsSharingCardLinksNone": "No hay enlaces abiertos.",
   "settingsSharingCatalog": "Todo lo que Diagnósticos puede enviar",
   "settingsSharingCatalogNote": "Cada evento también lleva la versión de la app y el ID de instalación, y nada más: ningún texto que hayas escrito, ningún nombre, ninguna ruta.",
   "settingsSharingContribution": "Contribución",

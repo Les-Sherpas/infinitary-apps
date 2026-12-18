@@ -129,8 +129,11 @@ export const MIGRATION_71_TABLE =
 export const TASK_REFERENCES_TABLE =
   "CREATE TABLE task_references (task_id TEXT NOT NULL, kind TEXT NOT NULL, ref TEXT NOT NULL, target_id TEXT, actor TEXT, recorded_at INTEGER, PRIMARY KEY (task_id, kind));";
 /** A rule's notes (docs/automation.md, "A rule's notes"), undone: its one table. */
-/** A finished task's time, kept (docs/saved-data-compatibility.md, "A finished task's time, kept"; the newest table), undone: its one table, with its index. */
-const REVERSE_TASK_TIME_TOTALS = "DROP TABLE IF EXISTS task_time_totals;\n";
+/** Cards shared as links (docs/saved-data-compatibility.md, "Card links"; the newest tables), undone: both tables, with the index. */
+const REVERSE_CARD_LINKS =
+  "DROP TABLE IF EXISTS card_link_fingerprint;\nDROP TABLE IF EXISTS card_links;\n";
+/** A finished task's time, kept (docs/saved-data-compatibility.md, "A finished task's time, kept"), undone with the newer tables: its one table, with its index. */
+const REVERSE_TASK_TIME_TOTALS = `${REVERSE_CARD_LINKS}DROP TABLE IF EXISTS task_time_totals;\n`;
 /** Lines carried to a rule's next notes (docs/saved-data-compatibility.md, "Lines carried to a rule's next notes"), undone with the newer table: its one table. */
 const REVERSE_NOTES_CARRIED = `${REVERSE_TASK_TIME_TOTALS}DROP TABLE IF EXISTS schedule_notes_carried;\n`;
 /** Plan chains carried into the careful review ticks (docs/saved-data-compatibility.md, "Plan chains saved before the careful review ticks"), undone with the newer table: its backfill. */

@@ -1,3 +1,4 @@
+import { addCardLinks } from "../cardLinks/cardLinkStore";
 import { addColumn } from "./addColumn";
 import {
   addCardAfterMerge,
@@ -1724,4 +1725,6 @@ export const MIGRATIONS: readonly Migration[] = [
   // message, null on every existing row, which reads typed. `AskStore` is the
   // only writer; no published view reads it. Dropping the column reverses it.
   (db) => addColumn(db, "captain_asks", "spoken", "INTEGER"),
+  // Cards shared as links and the share fingerprint; its own comment says what and how to undo it.
+  addCardLinks,
 ];

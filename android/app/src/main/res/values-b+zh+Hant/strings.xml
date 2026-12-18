@@ -1221,6 +1221,70 @@
         <item quantity="other">%1$s 有 %2$s 次已儲存的重設可以立即使用，用來恢復額度。</item>
     </plurals>
     <string name="cardSavedResetsOpenPage">在 %1$s 開啟用量頁面</string>
+    <string name="cardShareAllowance">已使用 %1$s 個免費連結，共 %2$s 個。</string>
+    <string name="cardShareChanged">你分享之後卡片有了變化，按下「更新連結」會送出這個版本。</string>
+    <string name="cardShareClose">關閉</string>
+    <string name="cardShareClosed">連結分享暫時關閉</string>
+    <string name="cardShareCopied">已複製</string>
+    <string name="cardShareCopyLink">複製連結</string>
+    <string name="cardShareCreate">建立連結</string>
+    <plurals name="cardShareDayCount">
+        <item quantity="other">%1$s 天</item>
+    </plurals>
+    <string name="cardShareDays">連結有效期</string>
+    <plurals name="cardShareDetailCount">
+        <item quantity="other">%1$s 次</item>
+    </plurals>
+    <string name="cardShareDetailShow">在頁面上顯示 %1$s</string>
+    <string name="cardShareDetailsHeading">找到的私人資訊</string>
+    <string name="cardShareDetailsLead">每一項在你顯示之前，都會在頁面上隱藏。</string>
+    <string name="cardShareDetailsNone">沒有找到。</string>
+    <string name="cardShareEnd">結束連結</string>
+    <string name="cardShareFirstWeek">在你的第一週，連結最長有效 %1$s 天，最多可同時開放 %4$s 個；之後可開放 %3$s 個，每個最長 %2$s 天。</string>
+    <string name="cardShareFirstWeekGrows">在 %1$s 之前，連結最長有效 %2$s 天，最多可同時開放 %5$s 個；之後可開放 %4$s 個，每個最長 %3$s 天。</string>
+    <string name="cardShareHideHeading">要隱藏的文字</string>
+    <string name="cardShareHideLead">在頁面中選取文字並按下「隱藏所選文字」，或直接輸入。這些文字出現的每一處都會被隱藏。</string>
+    <string name="cardShareHideSelection">隱藏所選文字</string>
+    <string name="cardShareHideWords">輸入要隱藏的文字，然後按 Return 鍵</string>
+    <string name="cardShareKeyNeverShown">金鑰和權杖一律不會顯示。</string>
+    <string name="cardShareKindAddress">網路位址</string>
+    <string name="cardShareKindComputer">電腦名稱</string>
+    <string name="cardShareKindEmail">電子郵件地址</string>
+    <string name="cardShareKindKey">金鑰或權杖</string>
+    <string name="cardShareKindPath">檔案路徑</string>
+    <string name="cardShareLead">任何拿到連結的人都能看到下面的頁面。在你按下「建立連結」之前，不會送出任何內容。</string>
+    <string name="cardShareLinkUntil">有效至 %1$s。</string>
+    <string name="cardShareMenu">卡片選單</string>
+    <string name="cardShareName">你在頁面上的名字</string>
+    <string name="cardShareNameLead">選填。別人會在卡片旁邊看到它。</string>
+    <string name="cardShareNotOffered">這張卡片無法分享</string>
+    <string name="cardShareOpen">分享…</string>
+    <string name="cardSharePictureLeaveOut">排除</string>
+    <string name="cardSharePictureNumber">圖片 %1$s</string>
+    <string name="cardSharePicturesHeading">圖片</string>
+    <string name="cardSharePicturesLead">圖片中的文字無法被找到，所以請排除顯示了私人內容的圖片。圖片會去掉其中隱藏的中繼資料。</string>
+    <string name="cardSharePreview">別人看到的頁面</string>
+    <string name="cardShareReading">讀取中…</string>
+    <string name="cardShareRefusedChanged">此面板開啟期間卡片已變更。請檢查上方的頁面，然後再按一次。</string>
+    <string name="cardShareRefusedClosed">連結分享暫時關閉。沒有送出任何內容。</string>
+    <string name="cardShareRefusedDisabled">你的組織已關閉以連結分享卡片。</string>
+    <string name="cardShareRefusedGone">這個連結已經結束。</string>
+    <string name="cardShareRefusedNotShareable">這張卡片無法分享。需要登入、付款、開啟機密或徵求同意的卡片只留在這裡。</string>
+    <string name="cardShareRefusedOpenLinks">免費連結已全部在使用中。請在設定的「分享」中結束一個連結，再分享另一張卡片。</string>
+    <string name="cardShareRefusedTooBig">這張卡片太大，無法分享。請排除一張圖片後再試。</string>
+    <string name="cardShareRefusedTooMany">最近建立的連結太多。請稍後再試。</string>
+    <string name="cardShareRefusedUnavailable">分享服務沒有接受。請稍後再試。</string>
+    <string name="cardShareRefusedUnreachable">無法連線到分享服務。沒有送出任何內容。</string>
+    <string name="cardShareScripts">這張卡片會執行指令碼，所以連結只顯示一個警告頁面，不顯示卡片。</string>
+    <string name="cardShareShowDecision">顯示我的決定</string>
+    <string name="cardShareShowDecisionLead">關閉時，頁面只說明你已做出決定。決定一經顯示，就會一直顯示。</string>
+    <string name="cardShareStays">討論串、先前的版本、任務、專案和模型，以及你的回答。</string>
+    <string name="cardShareStaysFiles">附加的檔案，頁面只列出它們的名稱：%1$s</string>
+    <string name="cardShareStaysHeading">一律不會送出</string>
+    <string name="cardShareStaysRecordings">錄製內容和聲音。頁面只顯示它們的靜態畫面。</string>
+    <string name="cardShareTitle">以連結分享這張卡片</string>
+    <string name="cardShareUnhide">重新顯示</string>
+    <string name="cardShareUpdate">更新連結</string>
     <string name="cardSignInAgainNotNow">暫時不要</string>
     <string name="cardSinceSeenApproved">你核准了較早的版本 · %1$s</string>
     <string name="cardSinceSeenChose">你選擇了「%1$s」 · %2$s</string>
@@ -1387,6 +1451,8 @@
     <string name="commandCardsQuestionWords">決定, 選擇, 選項, 回答, 跳轉</string>
     <string name="commandCardsSelectWords">選取卡片中的文字</string>
     <string name="commandCardsSelectWordsWords">可視, vim, 選取, 醒目, 拷貝, 加註</string>
+    <string name="commandCardsShare">以連結分享卡片</string>
+    <string name="commandCardsShareWords">連結, 網頁, 發布, url, 傳送</string>
     <string name="commandCardsShowActivity">顯示動態</string>
     <string name="commandCardsShowActivityWords">任務, 紀錄, 分頁, 時間軸, 歷史</string>
     <string name="commandCardsShowBrowser">顯示瀏覽器</string>
@@ -4784,6 +4850,7 @@
     <string name="refuseTheseAreTheLastProjects">這已經是最後面的專案</string>
     <string name="refuseThisCardAsksNoQuestions">這張卡片沒有提問</string>
     <string name="refuseThisCardCannotBeFound">只能在卡片、過去的卡片或任務紀錄中尋找文字</string>
+    <string name="refuseThisCardCannotBeShared">這張卡片無法分享</string>
     <string name="refuseThisCardHasNoBodyToSelect">這張卡片沒有可選取文字的內文</string>
     <string name="refuseThisCardHasNoButtons">這張卡片沒有按鈕</string>
     <string name="refuseThisCardHasNoChangeLinks">這張卡片沒有變更連結</string>
@@ -6036,6 +6103,9 @@
     <string name="settingsGeneralResetKeep">全部保留</string>
     <string name="settingsGeneralResetKeeps">你自己資料夾中的專案會保留所有檔案和提交。如果只想清除任務，請使用「清除任務資料」。</string>
     <string name="settingsGeneralResetKeptFiles">已關閉任務保留的工作檔案（%1$s）也會刪除。</string>
+    <plurals name="settingsGeneralResetOpenLinks">
+        <item quantity="other">%1$s 個分享卡片的連結會先結束。</item>
+    </plurals>
     <plurals name="settingsGeneralResetOpenTasks">
         <item quantity="other">%1$s 項進行中的任務會停止。</item>
     </plurals>
@@ -6565,6 +6635,8 @@
     <string name="settingsPolicyBrowserHttp">未加密 http 網站</string>
     <string name="settingsPolicyBrowserHttpOff">關閉。網站沒有透過 https 回應時，任務瀏覽器不會提供透過未加密 http 開啟它。</string>
     <string name="settingsPolicyBrowserOff">已關閉。船員不會在自己的瀏覽器中開啟任何網頁。</string>
+    <string name="settingsPolicyCardSharing">卡片連結</string>
+    <string name="settingsPolicyCardSharingOff">已關閉。任何人都無法以連結分享卡片。</string>
     <string name="settingsPolicyDiagnostics">診斷</string>
     <string name="settingsPolicyDiagnosticsOff">已關閉。Infinitary 不會從這台電腦或與它配對的手機傳送診斷。</string>
     <string name="settingsPolicyFrom">來自%1$s</string>
@@ -7111,6 +7183,10 @@
     <string name="settingsSharingAskContribute">貢獻</string>
     <string name="settingsSharingAskNotNow">暫時不要</string>
     <string name="settingsSharingAskTitle">要幫助下一個模型學習嗎？</string>
+    <string name="settingsSharingCardLinkUntil">至 %1$s</string>
+    <string name="settingsSharingCardLinks">卡片連結</string>
+    <string name="settingsSharingCardLinksDescription">你以連結分享的卡片。拿到連結的人在連結結束前都能看到對應的卡片。</string>
+    <string name="settingsSharingCardLinksNone">沒有開放中的連結。</string>
     <string name="settingsSharingCatalog">診斷可能傳送的所有內容</string>
     <string name="settingsSharingCatalogNote">每個事件還會附上程式版本和安裝 ID，除此之外什麼都沒有：沒有你寫的文字、沒有名稱、沒有路徑。</string>
     <string name="settingsSharingContribution">貢獻</string>

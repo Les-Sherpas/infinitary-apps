@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "share-a-card-as-a-link",
+      "reason": "Share in a card's menu, the Share panel and Settings' list of open links are built here, but the share service takes no links until sharing opens, so the menu shows only that sharing is closed; the note and the help pages come with the change that opens sharing."
+    }
+  ]
+}

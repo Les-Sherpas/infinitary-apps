@@ -12,6 +12,8 @@ source:
     "0b427edae1f8b233"
   "#your-other-computers-and-your-phone":
     "e58b76ef31690fec"
+  "#whether-card-links-are-open":
+    "103701228aecdfc3"
   "#integrations-you-connect":
     "dd7b886dec3befd4"
   "#decision-models-you-turn-on":
@@ -27,7 +29,7 @@ source:
   "#dictation":
     "50cb335e9e7c664b"
   "#diagnostics-the-one-switch-that-sends-to-us":
-    "c7df588e2337db43"
+    "485c88a310d6adaf"
   "#feedback-you-send":
     "76ea584a5bb6d80a"
   "#a-report-you-send-from-your-phone":
@@ -85,6 +87,11 @@ Infinitary 在你的電腦上執行，透過你已經有的訂閱方案運作。
 你為另一台電腦輸入的登入資訊，只會傳到那台電腦一次。
 大副所在的電腦不會留下副本。
 請看 [你的其他電腦](/zh-hant/your-other-computers/)。
+
+## 卡片連結是否開放 {#whether-card-links-are-open}
+
+卡片的 **⋯** 選單可能會詢問我們的分享服務是否接受卡片連結，不會帶上卡片的任何內容。
+管理員的 `disableCardSharing` 原則開啟時從不詢問。請看 [在你的組織中管理 Infinitary](/zh-hant/manage-in-your-organization/)。
 
 ## 你連接的整合 {#integrations-you-connect}
 
@@ -163,7 +170,7 @@ Infinitary 每隔幾小時，會從發布版本的地方檢查有沒有更新的
 ## 診斷，唯一一個會傳東西給我們的開關 {#diagnostics-the-one-switch-that-sends-to-us}
 
 設定 → **一般** → **分享** 裡有 **診斷** 開關。
-它是唯一一個會傳東西給我們的開關；沒有它也會傳到我們這裡的，只有上面提到的更新檢查每天第一次和每月第一次的說明（**分享** 裡也有描述），以及你從手機傳送的檢舉（見下文）。
+它是唯一一個會傳東西給我們的開關；沒有它也會傳到我們這裡的，只有上面提到的更新檢查每天第一次和每月第一次的說明（**分享** 裡也有描述）、卡片選單關於卡片連結是否開放的詢問（見上文），以及你從手機傳送的檢舉（見下文）。
 除非你關閉它，否則它是開啟的，而程式裡沒有任何功能依賴它。
 
 第一次啟動時，訊息框下方的通知會說明它傳送什麼，並附上 **關閉** 和 **好**。
