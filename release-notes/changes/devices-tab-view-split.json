@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "devices-tab-view-split",
+      "reason": "Internal: Settings, Devices draws its view from its own file while the tab keeps its stores and answers, with no change in behavior."
+    }
+  ]
+}
