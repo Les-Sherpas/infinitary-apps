@@ -19,6 +19,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.requestFocus
 import androidx.compose.ui.unit.dp
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -32,6 +33,8 @@ import org.robolectric.annotation.Config
  * INF-14080: in Android run 49750993623 two journeys tapped a field about 0.8 s after the keyboard closed, and the keyboard
  * never came up. A field whose keyboard never came gets it, and a keyboard the person closed stays closed. INF-14149, in
  * run 49810393269: the window could report that keyboard up for a moment first, and a fix that trusted it left it down.
+ * The keyboard journeys close a keyboard only once no look is to come, since one closed before its look comes back: in
+ * Android run 50157376041 the keyboard-pinned journey's Back came 11 ms before the look, and its keyboard came back.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(application = Application::class, sdk = [35], qualifiers = "w411dp-h891dp-xxhdpi")
@@ -99,6 +102,24 @@ class KeyboardComesUpTest {
         keyboard.up = false
         pass(3_000)
         assertFalse("The keyboard the person closed came back", keyboard.up)
+    }
+
+    @Test fun aFieldsLookIsToComeUntilItIsDone() {
+        val before = keyboardLooksToCome()
+        tapReply(lost = false)
+        assertEquals("The field's look was not counted as to come", before + 1, keyboardLooksToCome())
+        pass(1_000)
+        assertEquals("The field's look was still to come after it was done", before, keyboardLooksToCome())
+    }
+
+    @Test fun aLookIsNoLongerToComeOnceItsFieldLetsGo() {
+        val before = keyboardLooksToCome()
+        tapReply(lost = true)
+        pass(300)
+        compose.onNodeWithTag("workspace").requestFocus().assertIsFocused()
+        // Still short of the look's 0.7 s, so only the field letting go can have ended it.
+        pass(100)
+        assertEquals("The look of a field that let go was still to come", before, keyboardLooksToCome())
     }
 
     @Test fun aFieldLeftBeforeItsKeyboardCameAsksForNone() {
