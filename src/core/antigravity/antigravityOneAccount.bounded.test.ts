@@ -21,6 +21,8 @@ import { type AccountBackend, statusFromHealth } from "../accounts/accountBacken
 import { AccountVault } from "../pi/accountVault";
 import { AntigravityAuthBackend } from "./antigravityAuth";
 import {
+  ANTIGRAVITY_TOKEN_FILE_NAME,
+  ANTIGRAVITY_UNIFIED_TOKEN_FILE_NAME,
   agyOwnTokenFile,
   antigravityGeminiDir,
   antigravityTokenFile,
@@ -86,22 +88,33 @@ describe("rule (a): no agy run carries Infinitary's own sign-in", () => {
     }
   });
 
-  it("points a run's folder only at agy's own token file, for every platform, agy sign-in and leftover (3 x 2 x 5 = 30 cases)", () => {
+  // agy 1.6.0 names a unified sign-in's token file `antigravity-oauth-token-unified`
+  // (#1965, #855): each name agy keeps as a file is linked, and only those.
+  it("points a run's folder only at agy's own token files, for every platform, agy sign-in and leftover (3 x 4 x 5 = 60 cases)", () => {
     const LEFTOVERS = ["empty", "token-file", "token-link", "dir-link", "fresh"] as const;
+    const KEPT = {
+      "legacy-file": [ANTIGRAVITY_TOKEN_FILE_NAME],
+      "unified-file": [ANTIGRAVITY_UNIFIED_TOKEN_FILE_NAME],
+      "both-files": [ANTIGRAVITY_TOKEN_FILE_NAME, ANTIGRAVITY_UNIFIED_TOKEN_FILE_NAME],
+      "in-keyring": [],
+    } as const;
+    const NAMES = [ANTIGRAVITY_TOKEN_FILE_NAME, ANTIGRAVITY_UNIFIED_TOKEN_FILE_NAME] as const;
     let cases = 0;
     for (const [platform, agyFile, leftover] of crossed<string>([
       PLATFORMS,
-      ["kept-as-file", "in-keyring"],
+      Object.keys(KEPT),
       LEFTOVERS,
     ])) {
       cases += 1;
       const label = `${platform}/${agyFile}/${leftover}`;
       const home = scratchDir("infinitary-agy-home-");
       const env = platform === "win32" ? { USERPROFILE: home } : { HOME: home };
-      const own = agyOwnTokenFile(env, platform as NodeJS.Platform);
-      if (agyFile === "kept-as-file") {
-        mkdirSync(join(own, ".."), { recursive: true });
-        writeFileSync(own, "agy's own");
+      const kept: readonly string[] = KEPT[agyFile as keyof typeof KEPT];
+      const own = (name: (typeof NAMES)[number]) =>
+        agyOwnTokenFile(env, platform as NodeJS.Platform, name);
+      for (const name of kept) {
+        mkdirSync(join(home, ".gemini", "antigravity-cli"), { recursive: true });
+        writeFileSync(join(home, ".gemini", "antigravity-cli", name), `agy's own ${name}`);
       }
       // An account folder from the several-account path, which no run may reach.
       const accountDir = scratchDir("infinitary-agy-account-");
@@ -112,29 +125,36 @@ describe("rule (a): no agy run carries Infinitary's own sign-in", () => {
       if (leftover !== "fresh") mkdirSync(runDir, { recursive: true });
       if (leftover === "token-file" || leftover === "token-link" || leftover === "empty")
         mkdirSync(runCli, { recursive: true });
-      if (leftover === "token-file") writeFileSync(antigravityTokenFile(runDir), "agy fallback");
-      if (leftover === "token-link") symlinkSync(accountToken, antigravityTokenFile(runDir));
+      if (leftover === "token-file")
+        for (const name of NAMES) writeFileSync(join(runCli, name), "agy fallback");
+      if (leftover === "token-link")
+        for (const name of NAMES) symlinkSync(accountToken, join(runCli, name));
       if (leftover === "dir-link") symlinkSync(join(accountToken, ".."), runCli);
 
       linkAgyOwnSignIn(runDir, env, platform as NodeJS.Platform);
 
-      const token = antigravityTokenFile(runDir);
-      if (agyFile === "kept-as-file") {
-        expect(realpathOrInode(token), label).toEqual(realpathOrInode(own));
-      } else {
-        expect(existsSync(token), label).toBe(false);
+      for (const name of NAMES) {
+        const token = join(runCli, name);
+        if (kept.includes(name)) {
+          expect(realpathOrInode(token), `${label}/${name}`).toEqual(realpathOrInode(own(name)));
+        } else {
+          expect(existsSync(token), `${label}/${name}`).toBe(false);
+        }
       }
       expect(existsSync(runCli) && lstatSync(runCli).isSymbolicLink(), label).toBe(false);
       // The account folder's token is never followed, emptied or removed by a run.
       expect(readFileSync(accountToken, "utf8"), label).toBe(TOKEN_BYTES);
 
-      // Once the run ends, the app's folder keeps no name for agy's token,
-      // and agy's own file is as it was.
+      // Once the run ends, the app's folder keeps no name for agy's tokens,
+      // and agy's own files are as they were.
       dropAgyOwnSignInLink(runDir);
-      expect(existsSync(token), label).toBe(false);
-      if (agyFile === "kept-as-file") expect(readFileSync(own, "utf8"), label).toBe("agy's own");
+      for (const name of NAMES) {
+        expect(existsSync(join(runCli, name)), `${label}/${name}`).toBe(false);
+        if (kept.includes(name))
+          expect(readFileSync(own(name), "utf8"), `${label}/${name}`).toBe(`agy's own ${name}`);
+      }
     }
-    expect(cases).toBe(30);
+    expect(cases).toBe(60);
   });
 });
 

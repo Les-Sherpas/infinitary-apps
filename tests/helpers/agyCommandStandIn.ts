@@ -23,7 +23,7 @@
  */
 
 import { spawn } from "node:child_process";
-import { appendFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
 import type { AgyScenario } from "./agyStandIn";
@@ -70,6 +70,14 @@ export type AgyCommandScenario = {
   /** `agy usage`; without one it plays a signed-in program's, which exits 0. */
   usage?: AgyCommandPlay;
   acp?: AgyScenario;
+  /**
+   * Plays a program signed in through the unified sign-in (agy 1.5.30 and
+   * later): `agy usage` finds it only when its home (`USERPROFILE` on
+   * Windows) holds `.gemini/antigravity-unified-session`, and otherwise
+   * answers as agy 1.6.0 does with no sign-in it can find: its own words on
+   * stderr (`tests/fixtures/antigravity/usage-signed-out.txt`) and exit 1.
+   */
+  unifiedSignIn?: { platform: NodeJS.Platform };
 };
 
 const [scenarioPath, logPath, ...args] = process.argv.slice(2);
@@ -101,6 +109,9 @@ function logStart(): void {
     },
   });
 }
+
+/** What agy 1.6.0 prints on stderr for `agy usage --json` with no sign-in it can find. */
+const SIGNED_OUT_WORDS = join(import.meta.dirname, "../fixtures/antigravity/usage-signed-out.txt");
 
 /** The page a signed-out print-mode run opens. */
 const GOOGLE_SIGN_IN = "https://accounts.google.com/o/oauth2/auth?client_id=agy";
@@ -157,12 +168,20 @@ if (args[0] === "acp" && !args.includes("--login") && scenarios.acp) {
   playCommand();
 }
 
+function unifiedSessionMarked(platform: NodeJS.Platform): boolean {
+  const home = platform === "win32" ? process.env.USERPROFILE : process.env.HOME;
+  return !!home && existsSync(join(home, ".gemini", "antigravity-unified-session"));
+}
+
 function playCommand(): void {
   const printing = args[0] === "-p" || args[0] === "--print";
   const usage = args[0] === "usage";
   const scenario: AgyCommandPlay = (args[0] === "acp" && args.includes("--login")
     ? scenarios.login
     : undefined) ??
+    (usage && scenarios.unifiedSignIn && !unifiedSessionMarked(scenarios.unifiedSignIn.platform)
+      ? { stderr: readFileSync(SIGNED_OUT_WORDS, "utf8"), exit: 1 }
+      : undefined) ??
     (printing ? scenarios.print : undefined) ??
     (usage ? (scenarios.usage ?? { exit: 0 }) : undefined) ?? {
       stderr: `unknown command: ${args.join(" ")}\n`,
