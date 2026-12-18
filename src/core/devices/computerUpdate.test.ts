@@ -19,6 +19,7 @@ import {
   stops,
   world,
 } from "../../../tests/helpers/computerUpdateWorld";
+import { keepCrewGroupsOff } from "../../../tests/helpers/crewGroupsOff";
 import { deferred } from "../../../tests/helpers/deferred";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { forwardSocket } from "../../../tests/helpers/socketForward";
@@ -41,6 +42,8 @@ import { claimLink, HomeRouteMissingError } from "./dial";
 import { JoinedHome } from "./joinedHome";
 import { DevicePairing } from "./pairing";
 import { RemoteLoginRefusedError } from "./remoteLogin";
+
+keepCrewGroupsOff();
 
 /**
  * Updating Firstmate on a computer that runs work over the connection

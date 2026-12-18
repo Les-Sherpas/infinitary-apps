@@ -2,6 +2,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect } from "vitest";
 import type { AgyScenario, AgyStep } from "../../../tests/helpers/agyStandIn";
+import { keepCrewGroupsOff } from "../../../tests/helpers/crewGroupsOff";
 import {
   placedContractCleanup,
   placedContractWorld,
@@ -14,6 +15,8 @@ import {
 import { appPathsFor } from "../paths";
 import { antigravityAvailableModels } from "./antigravityModels";
 import { createAntigravitySessionFactory } from "./session";
+
+keepCrewGroupsOff();
 
 type Exchange = {
   pid?: number;

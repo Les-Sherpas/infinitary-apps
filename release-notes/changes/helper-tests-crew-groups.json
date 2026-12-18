@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "helper-tests-crew-groups",
+      "reason": "Test-only: every test that starts a computer's work mode in its own process starts the crew's memory groups with a Mac's answer first, so on Linux no such test sets the computer's own crew slice or reads its memory ceiling."
+    }
+  ]
+}
