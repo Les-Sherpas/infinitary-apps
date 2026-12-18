@@ -213,6 +213,25 @@ struct CardValuesTests {
         #expect(card.value["ending"]["by"] == .string("frame"))
     }
 
+    /// INF-15161: a decision its crewmate or its first mate marked settled by the captain's reply reads "Settled by your
+    /// reply", as the Mac's pastEndingWords says it, never as its author's choice. The ending is as `CardThreads.settle`
+    /// saves it: a choice under the settled action, credited to the author, with the settled words as its label.
+    @Test func aCardSettledByTheCaptainsReplyReadsAsSettled() throws {
+        func settled(by author: String) throws -> String {
+            let card = try PhoneCard(.object([
+                "id": .string("card-meter-units"), "title": .string("Should the meter read kWh or MWh?"),
+                "author": .string(author), "body": .string("<p>The meter page reads kWh.</p>"),
+                "actions": .array([]), "ending": .object([
+                    "how": .string("chose"), "at": .number(1_797_199_000_000), "actionId": .string("settled-by-reply"),
+                    "label": .string("Settled by your reply"), "by": .string(author),
+                ]),
+            ]))
+            return PhonePastEnding.words(card.endingForWords)
+        }
+        #expect(try settled(by: "crewmate") == "Settled by your reply")
+        #expect(try settled(by: "firstmate") == "Settled by your reply")
+    }
+
     /// INF-499 #6: a saved reading is not presented as fresh question evidence.
     @Test func savedDraftCarriesItsProvenance() throws {
         let card = try PhoneCard(.object([
