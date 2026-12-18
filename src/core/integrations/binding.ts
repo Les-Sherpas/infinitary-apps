@@ -185,6 +185,13 @@ export type IntegrationConnection = {
   id: string;
   /** The forge sign-in this connection manages, when it has one. */
   host?: string;
+  /**
+   * The forge sign-in its calls go through, by the key the forge's sign-in
+   * store keeps it under (`forgeSignInKey`), so a write the gateway keeps
+   * finds the connection of the sign-in that would send it
+   * (`IntegrationsService.connectionSending`) without naming a kind or an id.
+   */
+  forgeSignIn?: string;
   /** Who it is signed in as; null until it has answered once, or where nothing signs in. */
   account: string | null;
   health: ForgeSignInState;
@@ -239,6 +246,8 @@ export type IntegrationConnection = {
 export type IntegrationAnswer = {
   text: string;
   refused?: "refused" | "invalid";
+  /** A task's call kept for the captain's approval card: the id of the ask that waits there. */
+  asking?: string;
   /**
    * The first mate's call only, set by the service (INF-1108): the approval
    * card the host raised for its held call, or that a change or send ran.

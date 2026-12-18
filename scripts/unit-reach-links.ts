@@ -1261,13 +1261,14 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<{
     owns: (path) => path.startsWith("src/core/"),
     readers: ["src/core/core.capture.test.ts"],
   },
-  // The tests that boot the core import src/core/index.ts, a hub over
-  // TWO_HOP_IMPORTER_CAP, so they reach services.ts only through this row; the
-  // owners split out of services.ts (INF-10972) are imported by it alone and
-  // lie a hop further. These are the tests a change to services.ts reaches,
-  // less core.capture.test.ts, which the row above already gives every core file.
+  // The tests that boot the core through src/core/index.ts, less
+  // core.capture.test.ts, which the row above already gives every core file.
+  // index.ts is a hub over TWO_HOP_IMPORTER_CAP, so what it imports reaches
+  // them only through this row; the owners split out of services.ts
+  // (INF-10972) are imported by services.ts alone, three hops away.
   {
-    owns: (path) =>
+    owns: (path, root) =>
+      moduleImports(root, CORE_INDEX).has(path) ||
       [
         "src/core/services.ts",
         "src/core/accounts/homeAccountCards.ts",
@@ -1275,6 +1276,7 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<{
         "src/core/browser/homeBrowsers.ts",
         "src/core/computers/homeComputerPort.ts",
         "src/core/decisions/homeQuestions.ts",
+        "src/core/integrations/homeIntegrations.ts",
         "src/core/observe/homeObserve.ts",
         "src/core/personal/homeLaunchWatch.ts",
         "src/core/placed/homeAutomaticPlacement.ts",
@@ -1310,6 +1312,7 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<{
       "src/core/dispatcher.panelReads.test.ts",
       "src/core/dispatcher.placement.test.ts",
       "src/core/forge/signInResume.test.ts",
+      "src/core/integrations/sameWorkYes.test.ts",
       "src/main/homeConnection.remoteAccess.test.ts",
       "tests/e2e-provider-addresses.bounded.test.ts",
       "tests/main-thread-waits.test.ts",
@@ -1551,6 +1554,7 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<{
 
 const MCP_BINDING = "src/core/integrations/providers/mcp/mcpIntegration.ts";
 const ACTION_CATALOG = "src/shared/actions.ts";
+const CORE_INDEX = "src/core/index.ts";
 const moduleImportsCache = new Map<string, ReadonlySet<string>>();
 
 /**

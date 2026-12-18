@@ -29,6 +29,11 @@ export type AskedCall = {
   spec: IntegrationActionSpec;
   input: unknown;
   reason: string | undefined;
+  /**
+   * Words a crewmate's github_write offered to make standing with the yes
+   * (`IntegrationAsk.standing`).
+   */
+  standing?: string;
   /** The caller is an unsafe data reader's task (docs/agents-reach.md, "An unsafe data reader"). */
   reader: boolean;
   /** What a grant binds to (`IntegrationsService.signature`). */
@@ -117,10 +122,12 @@ export function keepAsk(call: AskedCall, asks: IntegrationAskStore | undefined):
     return {
       text: READER_WORDS.kept(name, spec.name, ask.id, joined),
       refused: "refused",
+      ...(caller.kind === "task" ? { asking: ask.id } : {}),
     };
   return {
     text: `Not run: ${name}'s ${spec.name} asks the captain. ${joined ? `The app added ask ${ask.id} to the approval card already waiting for your asks to ${name}.` : `The app raised its approval card for ask ${ask.id}.`} Do not emit another card or repeat the call. You will hear the outcome once through write-answered.`,
     refused: "refused",
+    ...(caller.kind === "task" ? { asking: ask.id } : {}),
     ...(card ? { card } : {}),
   };
 }
@@ -147,6 +154,7 @@ export function askOf(call: AskedCall): IntegrationAsk {
     effect: spec.effect,
     signature: call.signature,
     ...(call.reason !== undefined ? { reason: call.reason } : {}),
+    ...(call.standing !== undefined ? { standing: call.standing } : {}),
     input: JSON.stringify(input),
     // A reader's card offers no Allow for the rest of this task.
     ...(call.scope ? { scope: savedScope(call.scope) } : {}),
