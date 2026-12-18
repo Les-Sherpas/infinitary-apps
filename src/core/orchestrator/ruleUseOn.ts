@@ -41,21 +41,11 @@ export function letsUnderUseOn(
 }
 
 /**
- * Why an event rule waits for the event its integration now offers: a
- * `connection` stop is picked again by a save with `reconnect`, and a `use-on`
- * stop changes only with the connection's Use on or the rule's project.
+ * The Use on stop of an event rule on the connection it was saved with: it
+ * changes only with the connection's Use on or the rule's project.
  */
-export function ruleStop(record: RuleFacts, found: ListenedEvent): RuleStop | undefined {
-  if (found.connection === record.connection)
-    return record.task !== undefined || letsUnderUseOn(found, record.projectId ?? null)
-      ? undefined
-      : { words: ruleWordsUnderUseOn(found), by: "use-on" };
-  return {
-    // i18n-exempt: served to the first mate in English; Settings words each stop by `by`
-    words:
-      record.connection === undefined
-        ? "It was saved before the app could tell one connection from another, so it waits until its integration is picked again."
-        : "Its integration was removed or replaced, so it waits until its integration is picked again.",
-    by: "connection",
-  };
+export function stopUnderUseOn(record: RuleFacts, found: ListenedEvent): RuleStop | undefined {
+  return record.task !== undefined || letsUnderUseOn(found, record.projectId ?? null)
+    ? undefined
+    : { words: ruleWordsUnderUseOn(found), by: "use-on" };
 }

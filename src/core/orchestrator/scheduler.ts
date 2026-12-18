@@ -28,7 +28,13 @@ import { localTimeZone } from "./calendar";
 import { fileRuleRefusal } from "./fileRules";
 import { HEARTBEAT_LINE, HEARTBEAT_MINUTES, type HeartbeatBeat } from "./heartbeat";
 import { checkNotesPage } from "./notesChecks";
-import { letsUnderUseOn, looksAt, type RuleStop, ruleStop, ruleWordsUnderUseOn } from "./ruleUseOn";
+import {
+  letsUnderUseOn,
+  looksAt,
+  type RuleStop,
+  ruleWordsUnderUseOn,
+  stopUnderUseOn,
+} from "./ruleUseOn";
 import { type RunView, runView } from "./scheduleRunView";
 import {
   checkTimes,
@@ -1470,7 +1476,10 @@ export class Scheduler {
     return this.stopReason(record, events)?.words;
   }
 
-  /** `stopped` with which stop it is (`ruleStop`). */
+  /**
+   * `stopped` with which stop it is: a `connection` stop is picked again by a
+   * save with `reconnect`, and a `use-on` stop is `stopUnderUseOn`'s.
+   */
   stopReason(
     record: Pick<ScheduleRecord, "spec" | "connection" | "projectId" | "task">,
     events: EventFinder | undefined = this.options.events,
@@ -1478,7 +1487,15 @@ export class Scheduler {
     const spec = record.spec;
     if (spec.kind !== "event") return undefined;
     const found = events?.find(spec.integration, spec.event);
-    return found ? ruleStop(record, found) : undefined;
+    if (!found) return undefined;
+    if (found.connection === record.connection) return stopUnderUseOn(record, found);
+    return {
+      words:
+        record.connection === undefined
+          ? "It was saved before the app could tell one connection from another, so it waits until its integration is picked again."
+          : "Its integration was removed or replaced, so it waits until its integration is picked again.",
+      by: "connection",
+    };
   }
 
   private checkProject(projectId: string | undefined): void {
