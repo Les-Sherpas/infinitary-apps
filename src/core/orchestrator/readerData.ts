@@ -118,13 +118,19 @@ export function servedCardLine(
  */
 export function servedTaskTitle(
   task: { id: string; title: string },
-  graph: { titleOrigins(id: string): readonly Origin[] },
+  graph: TitleGraph,
   form: "answer" | "line",
 ): string {
-  const origins = graph.titleOrigins(task.id);
-  if (!origins.some((origin) => origin.shape?.unsafe_data_reader === true)) return task.title;
+  if (!readerWroteTitle(task.id, graph)) return task.title;
   const key = `task:${task.id}`;
   return form === "answer" ? readerSavedAnswer(key, task.title) : readerSavedLine(key, task.title);
+}
+
+export type TitleGraph = { titleOrigins(id: string): readonly Origin[] };
+
+/** Whether an unsafe data reader wrote a task's title (`TaskGraph.titleOrigins`). */
+export function readerWroteTitle(taskId: string, graph: TitleGraph): boolean {
+  return graph.titleOrigins(taskId).some((origin) => origin.shape?.unsafe_data_reader === true);
 }
 
 /**
