@@ -13,7 +13,7 @@ source:
   "#the-reviewers-rules":
     "e5a1fb566fedc593"
   "#run-your-organizations-hooks":
-    "b8d462f8e5666041"
+    "4a941418e4aa3f9d"
   "#allow-only-some-mcp-servers":
     "43eda37d3572713d"
   "#the-addresses-of-infinitarys-own-mcp-connections":
@@ -208,6 +208,9 @@ Windows では、このポリシーを **無効** にしても、行を入れず
 ```
 
 各イベントにはフックのグループが入り、各グループの `matcher` が、どのモデルでも対象とする操作を指定します。たとえば、シェルコマンドには `Bash`、編集と新しいファイルには `Edit|Write` を使います。
+Claude で動く乗組員は、報告やカードなど Infinitary 自身のツールを `infinitary-task-axi report` のようなシェルコマンドとして呼び出すため、`Bash` のフックはこれらの呼び出しも受け取ります。
+知らないコマンドを拒否するガードは、これらを通すようにしてください。
+通さないと乗組員は報告できません。
 Infinitary は、操作の前の `PreToolUse` と、操作の後の `PostToolUse` で `command` フックを実行します。ほかのイベントや種類のフックは、設定に実行されないものとして表示されます。
 フックは Claude Code と同じように答えます。操作の前では、終了コード 2 または `deny` で操作を止め、`ask` で本人の許可まで保留します。操作の後では、終了コード 2 または `block` でその結果を失敗にします。
 起動できないフックや、秒単位の `timeout`（省略時は 60）を超えて動くフックは、操作を止めるか、操作の後ならその結果を失敗にします。
