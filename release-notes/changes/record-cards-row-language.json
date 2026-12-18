@@ -1,0 +1,21 @@
+{
+  "entries": [
+    {
+      "id": "record-cards-row-language",
+      "kind": "fix",
+      "area": "tasks",
+      "title": "A task's Cards tab says how each card ended in your language",
+      "body": "On a task's Cards tab, a closed card's line now says how it ended in the app's language on the desktop, iPhone, iPad and Android, in the same words as the past card itself, such as Vous avez choisi Appliquer le déplacement. Before, it always read in English, such as You chose Apply move.",
+      "picture": {
+        "dark": "record-cards-row-language-dark.webp",
+        "light": "record-cards-row-language-light.webp",
+        "alt": "A task on its Cartes tab in a French window, each closed card's line saying how it ended in French, such as Vous avez choisi Appliquer le déplacement"
+      },
+      "noDocsSite": "The docs site's Past cards section already says the Cards tab shows what you chose; only the language of that line changes.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

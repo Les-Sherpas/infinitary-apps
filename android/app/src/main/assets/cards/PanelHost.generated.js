@@ -283426,8 +283426,14 @@ ${FRAME_KEYBOARD_SCRIPT}
     state: _enum(["open", "closed"]),
     /** Open but taken off the Mac stack by the captain. */
     minimized: literal(true).optional(),
-    /** How a closed card ended (`pastCardEndingWords`); absent while it is open. */
+    /** How a closed card ended, in English (`endingSaid`'s); absent while it is open. */
     ending: string().optional(),
+    /**
+     * The fact `ending` was worded from (`pastCardEndingSaid`), which a window
+     * and the phone word in their own language; absent while it is open, and
+     * from an older home.
+     */
+    endingSaid: saidSchema.optional(),
     /** When it ended, or when an open card was raised. */
     at: number(),
     /**

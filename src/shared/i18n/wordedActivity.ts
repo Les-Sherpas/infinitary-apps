@@ -46,3 +46,19 @@ export function wordedActivity(detail: TaskDetail): TaskDetail {
   });
   return { ...detail, activityLog, ...(timeline ? { timeline } : {}) };
 }
+
+/**
+ * A record's Cards row with each closed card's ending worded now, in the
+ * process's language, from the fact the home saved beside its English
+ * (`endingSaid`), as the past card's own line words it; the record's frame
+ * shows the words it is given.
+ */
+export function wordedCardEndings(detail: TaskDetail): TaskDetail {
+  if (!detail.cards.some((card) => card.endingSaid)) return detail;
+  const cards = detail.cards.map(({ endingSaid, ...card }) =>
+    endingSaid && card.ending !== undefined
+      ? { ...card, ending: wordedLine({ text: card.ending, said: endingSaid }) }
+      : card,
+  );
+  return { ...detail, cards };
+}

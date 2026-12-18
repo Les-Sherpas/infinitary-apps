@@ -218,6 +218,7 @@ public struct PhoneTask: Decodable, Identifiable, Sendable {
         public let title: String
         public let state: String
         public let minimized: Bool?
+        /// How a closed card ended, as its past card's line says it, in the phone's language (`init(from:)`).
         public let ending: String?
         public let at: Double
         /// What the card holds for the Files tab, each absent when it holds none (`PhoneTaskFiles`).
@@ -668,6 +669,27 @@ public struct PhoneAnswer: Decodable, Sendable {
     /// `computer` names the computer that answered, for a refusal that carries no words of its own.
     public func accepted(computer: String) throws {
         if !ok { throw PhoneError.refused(text ?? PhoneMessages.phoneSessionChangeFailed(computer: computer)) }
+    }
+}
+
+extension PhoneTask.CardRow {
+    private enum Keys: String, CodingKey { case id, kind, title, state, minimized, ending, endingSaid, at, files, pictures, sounds }
+
+    /// A closed card's ending reads in the phone's language from the fact the Mac saved beside its English
+    /// (`endingSaid`); an older Mac's, or one this catalog cannot word, keeps the English the Mac wrote.
+    public init(from decoder: Decoder) throws {
+        let row = try decoder.container(keyedBy: Keys.self)
+        let english = try row.decodeIfPresent(String.self, forKey: .ending)
+        let fact = try? row.decodeIfPresent(PhoneSaid.self, forKey: .endingSaid)
+        self.init(
+            id: try row.decode(String.self, forKey: .id), kind: try row.decode(String.self, forKey: .kind),
+            title: try row.decode(String.self, forKey: .title), state: try row.decode(String.self, forKey: .state),
+            minimized: try row.decodeIfPresent(Bool.self, forKey: .minimized),
+            ending: english.map { text in fact.flatMap { PhoneWords.word($0) } ?? text },
+            at: try row.decode(Double.self, forKey: .at),
+            files: try row.decodeIfPresent(PhoneJSON.self, forKey: .files),
+            pictures: try row.decodeIfPresent(PhoneJSON.self, forKey: .pictures),
+            sounds: try row.decodeIfPresent(PhoneJSON.self, forKey: .sounds))
     }
 }
 
