@@ -94,7 +94,7 @@ It never touches another task's remote or branch mark, so another run of the app
 
 ## At the next start
 
-`finishResetAtStart` (`src/main/reset/atStart.ts`) runs from the main entry before anything of the start opens the folder, the compile cache included, and before Electron is ready (`finishReset`, `src/core/reset/finish.ts`).
+`finishResetAtStart` (`src/main/reset/atStart.ts`) runs from the main entry before anything of the start opens the folder, and before Electron is ready (`finishReset`, `src/core/reset/finish.ts`).
 It takes the reset's own lock, `<folder>.reset-lock`, by the move lock's rules, so a second start meanwhile quits quietly.
 Then, by the mark's stage:
 

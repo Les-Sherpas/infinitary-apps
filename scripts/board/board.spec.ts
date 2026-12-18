@@ -317,10 +317,8 @@ for (let s = 0; s < ${COVER_LIMIT_S}; s++) $.NSRunLoop.currentRunLoop.runUntilDa
  * starts the built app (`tests/e2e/launch.ts`, `shippedChromiumEntry`, is
  * the same kind of entry). It gives the app its own version too, as
  * Electron does for an app it starts from the app's folder: started from this
- * entry, the window would read Electron's version instead, keep its compiled
- * code apart from the background run's, which reads the app's, and each would
- * remove the other's (src/main/compileCache.ts), so every launch after a run
- * started would compile all its code again.
+ * entry, the window would read Electron's version instead of the one the
+ * background run reads.
  */
 function boardEntry(): string {
   const appDir = process.cwd();
