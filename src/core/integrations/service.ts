@@ -256,6 +256,7 @@ export class IntegrationsService {
         const facts = [
           view.account ? `signed in as ${view.account}` : undefined,
           row.shared ? `connection ${row.ref}` : undefined,
+          // i18n-exempt: words served to the first mate, which stay English
           view.useOn || view.useOnUnread ? "limited by Use on" : undefined,
           view.paused ? "paused" : undefined,
           heldFacts(view).heldWhy,
@@ -274,11 +275,14 @@ export class IntegrationsService {
 
   /**
    * Every integration a caller may reach, each action with its rule and the
-   * input names it requires; the whole input shape is `show`'s.
+   * input names it requires; the whole input shape is `show`'s. `keep` leaves
+   * rows out of the one read, since each read of the rows tidies the rule files.
    */
-  roster(): Record<string, unknown>[] {
+  roster(keep: (row: Row) => boolean = () => true): Record<string, unknown>[] {
     return [
-      ...this.rows().map((row) => this.rosterEntry(row)),
+      ...this.rows()
+        .filter(keep)
+        .map((row) => this.rosterEntry(row)),
       ...APP_EVENTS.map((source) => ({
         name: source.name,
         id: source.id,
@@ -315,8 +319,11 @@ export class IntegrationsService {
     };
   }
 
-  /** One integration's actions with what each does and its input's JSON Schema. */
-  show(name: string): Record<string, unknown> | IntegrationAnswer {
+  /**
+   * One integration's actions with what each does and its input's JSON Schema.
+   * With a caller, a connection its Use on keeps from that caller is refused, naming the setting.
+   */
+  show(name: string, caller?: IntegrationCaller): Record<string, unknown> | IntegrationAnswer {
     const own = appEventSource(name);
     if (own)
       return {
@@ -327,8 +334,10 @@ export class IntegrationsService {
         actions: [],
         events: own.events.map((spec) => eventShown(own.id, spec)),
       };
-    const row = this.find(name);
+    const row = this.find(name, undefined, false, caller);
     if (!("connection" in row)) return row;
+    const outside = caller && this.useOn.refused(caller, row);
+    if (outside) return outside;
     const [reads, policy] = [this.options.store.ruleReads(), this.mcpPolicy()];
     const view = this.viewOf(row, reads);
     return {
@@ -1104,33 +1113,13 @@ Do not repeat this call; read ${name} to check what happened first.`
     return this.places();
   }
 
-  /** `show` as a caller reaches it: a connection its Use on keeps from the caller is refused, naming the setting. */
-  private shownTo(
-    caller: IntegrationCaller,
-    name: string,
-  ): Record<string, unknown> | IntegrationAnswer {
-    const row = this.find(name, undefined, false, caller);
-    if ("connection" in row) {
-      const outside = this.useOn.refused(caller, row);
-      if (outside) return outside;
-    }
-    return this.show(name);
-  }
-
   /** What one task's crewmate reaches: every integration, under that task's rules. */
   forTask(taskId: string): TaskIntegrations {
     const caller: IntegrationCaller = { kind: "task", taskId };
     return {
       // Use on leaves out of the list every connection this task's project may not use.
-      list: async () => {
-        const hidden = new Set(
-          this.rows()
-            .filter((row) => this.useOn.refused(caller, row))
-            .map((row) => row.ref),
-        );
-        return this.roster().filter((entry) => !hidden.has(String(entry.connection)));
-      },
-      show: async (name) => this.shownTo(caller, name),
+      list: async () => this.roster((row) => !this.useOn.refused(caller, row)),
+      show: async (name) => this.show(name, caller),
       call: (name, action, input, _signal, reason) =>
         this.call({ kind: "task", taskId }, name, action, input, reason),
       ahead: (rows) => this.ahead(taskId, rows),
