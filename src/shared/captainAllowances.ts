@@ -66,6 +66,15 @@ export type AllowedReader = "crewmate" | "reviewer";
 /** The heading every list opens with, so the rule that points at it can name it. */
 export const ALREADY_ALLOWED_HEADING = "Already allowed";
 
+/** What a crewmate's list says when nothing stands, so an earlier list it read is not taken as current. */
+// i18n-exempt: served to the model, never shown.
+export const NOTHING_ALREADY_ALLOWED = "Nothing is recorded as already allowed on this task now.";
+
+/** How a crewmate's list opens, the same bytes in every brief that carried one. */
+export function alreadyAllowedOpening(reader: AllowedReader): string {
+  return `${ALREADY_ALLOWED_HEADING}, as the app recorded it from the captain's own words and clicks${reader === "reviewer" ? " on this change" : " on this task"}:`;
+}
+
 /** One yes, with its card, which a check request names to take its approval from it (INF-4446). */
 function allowanceLine(entry: ServedAllowance): string {
   const where = entry.from ? ` on ${entry.from.key} "${entry.from.title}", whose work this is` : "";
@@ -99,11 +108,7 @@ export function alreadyAllowedWords(allowed: AlreadyAllowed, reader: AllowedRead
     reader === "reviewer"
       ? "Access or a step an entry covers is not a finding; access or a step none covers still needs the captain's consent on a card."
       : "Where an ask of yours falls inside an entry, it is that consent: do not ask again; for a write github_write would keep, name the entry's card as its allowance, except a yes the action gate kept, which lets only its own call run, once. A browser handoff and anything no entry names still ask. Only the captain's words take an entry back.";
-  return [
-    `${ALREADY_ALLOWED_HEADING}, as the app recorded it from the captain's own words and clicks${reader === "reviewer" ? " on this change" : " on this task"}:`,
-    ...lines,
-    close,
-  ].join("\n");
+  return [alreadyAllowedOpening(reader), ...lines, close].join("\n");
 }
 
 /** What a crewmate is served when the captain takes back a recorded yes. */

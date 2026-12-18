@@ -46,6 +46,7 @@ import {
 } from "../session/session";
 import { type BoundTool, bindTools, type CrewmateToolDelegate } from "../session/tools";
 import { approvalOwner, type MergeIssuer, mergeApprover } from "./mergeIssuerWords";
+import { type RestartStanding, restartStandingWords } from "./restartStanding";
 
 export { type CrewmateComputers, type CrewmateProcedureFacts, crewmateProcedureFor };
 
@@ -381,8 +382,11 @@ export function crewmateRestartText(input: {
   reviewRest?: true;
   /** Where the transcript of its earlier conversation is saved, on the computer it runs on. */
   earlier?: string;
+  /** The task's list and policies as the turn serving this is composed; none for a review. */
+  now?: RestartStanding;
 }): string {
   const { restart } = input;
+  const standing = input.now ? restartStandingWords(input.now, input.brief) : "";
   const kept =
     "A reopened conversation would have kept the old ones, so you continue in a new conversation on the current ones.";
   const why =
@@ -424,6 +428,7 @@ export function crewmateRestartText(input: {
             : `Your task's brief, as you first received it:\n\n${input.brief}`,
         ]
       : []),
+    ...(standing ? [standing] : []),
     "The message that brought you back follows.",
   ].join("\n\n");
 }
