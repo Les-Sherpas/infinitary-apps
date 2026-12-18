@@ -1,12 +1,15 @@
 /**
- * Outside request #1523's rule, checked over every way a task's conversation
- * is replaced (`CrewmateRestart`): every conversation that replaces a task's
- * earlier one is served the task's current Already allowed list on its first
- * turn, after the brief its first turn read, with its current policies, and
- * never a list the brief carried as if it stood now
- * (docs/delivery-rigor.md, "What the captain already allowed").
+ * Outside request #1523's rule, as the restart's words render it over every
+ * way a task's conversation is replaced (`CrewmateRestart`): given the task's
+ * standing now, the first turn of the conversation that replaces the earlier
+ * one carries its current Already allowed list after the brief its first turn
+ * read, with its current policies, and never a list the brief carried as if
+ * it stood now (docs/delivery-rigor.md, "What the captain already allowed").
  * A bounded check: every restart kind, crossed with every shape of list,
  * brief and policies below, rendered by the real restart row and renderer.
+ * That the turns serving a restart read the standing now is the core tests'
+ * part (`taskMoves.restartYeses.test.ts`, the waited restart in
+ * `crewSessions.leftModel.test.ts`).
  */
 import {
   type AlreadyAllowed,
@@ -18,7 +21,7 @@ import { describe, expect, it } from "vitest";
 import type { InboxRow } from "../storage/inboxStore";
 import type { TaskRecord } from "../storage/taskRecords";
 import type { CrewmateRestart } from "./crewSession";
-import { restartStanding, rowsWithStanding } from "./restartStanding";
+import { foldStandingWords, restartStanding, rowsWithStanding } from "./restartStanding";
 import { conversationRestartWake } from "./turnWakes";
 import { laneTurnText } from "./wakes";
 
@@ -167,5 +170,15 @@ describe("#1523: every replacing conversation reads the task's current list", ()
     );
     expect(text).not.toContain("as they stand now");
     expect(text).not.toContain(NOTHING_ALREADY_ALLOWED);
+  });
+
+  it("serves a fold's list only after a fold the host heard, never on the may-have-folded line", () => {
+    const yes: AlreadyAllowed = { allowances: [GIVEN] };
+    expect(foldStandingWords("folded", { allowed: yes })).toContain(GIVEN.covers);
+    expect(foldStandingWords("folded", { allowed: { allowances: [] } })).toBe(
+      NOTHING_ALREADY_ALLOWED,
+    );
+    expect(foldStandingWords("maybe", { allowed: yes })).toBeUndefined();
+    expect(foldStandingWords("folded", undefined)).toBeUndefined();
   });
 });

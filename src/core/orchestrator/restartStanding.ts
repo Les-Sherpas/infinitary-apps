@@ -73,9 +73,15 @@ export function restartStandingWords(standing: RestartStanding, brief: string | 
 }
 
 /**
- * The list a conversation the host heard fold reads after the fold line: the
- * summary may have dropped the list it was served, or kept one since changed.
+ * The list a fold line serves after it: for a fold the host heard, the list
+ * now, since the summary may have dropped the one served or kept one since
+ * changed; none for the line that a fold only may have happened, which rides
+ * every turn on a computer that cannot report folds, nor for a review.
  */
-export function foldStandingWords(standing: RestartStanding): string {
+export function foldStandingWords(
+  told: "folded" | "maybe",
+  standing: RestartStanding | undefined,
+): string | undefined {
+  if (told !== "folded" || !standing) return undefined;
   return alreadyAllowedWords(standing.allowed, "crewmate") || NOTHING_ALREADY_ALLOWED;
 }

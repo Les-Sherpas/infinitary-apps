@@ -524,14 +524,13 @@ export class CrewSessions {
     });
   }
 
-  /**
-   * The list a heard fold serves after its line, read now; a fold that only
-   * may have happened serves none, since it rides every turn there.
-   */
+  /** The list a fold line serves after it (`foldStandingWords`), read now. */
   private foldStanding(taskId: string, told: "folded" | "maybe"): { allowed?: string } {
-    if (told !== "folded") return {};
-    const now = restartStanding(this.core.options.tasks, this.core.options.tasks.get(taskId));
-    return now ? { allowed: foldStandingWords(now) } : {};
+    const allowed = foldStandingWords(
+      told,
+      restartStanding(this.core.options.tasks, this.core.options.tasks.get(taskId)),
+    );
+    return allowed ? { allowed } : {};
   }
 
   /** The task's saved plan for its fold line, when it has one. */
