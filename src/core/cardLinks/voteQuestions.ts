@@ -100,7 +100,10 @@ export function voteQuestionsIn(html: string): VoteQuestion[] {
       // An option with no value attribute votes under its text, as the browser's `option.value` gives it: ASCII
       // whitespace collapsed and trimmed.
       const value =
-        node.attribs?.value ?? textOf(node).replace(/[\t\n\f\r ]+/g, " ").replace(/^ | $/g, "");
+        node.attribs?.value ??
+        textOf(node)
+          .replace(/[\t\n\f\r ]+/g, " ")
+          .replace(/^ | $/g, "");
       if (!value || value.length > VOTE_WORD_MAX || group.options.length >= VOTE_OPTIONS_MAX)
         return;
       group.options.push({ value, label: squeezed(node) });

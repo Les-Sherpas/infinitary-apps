@@ -54,7 +54,10 @@ const COUNT: React.CSSProperties = {
  * so a name cannot start a line of its own or turn "(name not checked)" around.
  */
 function plainName(name: string): string {
-  return name.replace(/[\p{Cc}\p{Cf}\u2028\u2029]+/gu, " ").replace(/ {2,}/g, " ").trim();
+  return name
+    .replace(/[\p{Cc}\p{Cf}\u2028\u2029]+/gu, " ")
+    .replace(/ {2,}/g, " ")
+    .trim();
 }
 
 /**
@@ -80,9 +83,10 @@ export function votersWords(voters: readonly LinkVoter[]): string {
  */
 export function noteQuote(note: Pick<LinkNote, "voter" | "text">): string {
   const lines = note.text.split(/\r\n|[\n\r\v\f\u0085\u2028\u2029]/);
-  return [m.cardLinkNoteQuote({ who: voterWords(note.voter, false) }), ...lines.map((line) => `> ${line}`)].join(
-    "\n",
-  );
+  return [
+    m.cardLinkNoteQuote({ who: voterWords(note.voter, false) }),
+    ...lines.map((line) => `> ${line}`),
+  ].join("\n");
 }
 
 /**
@@ -185,8 +189,9 @@ function useBesideCard(cardId: string): { left: number; width: number } | undefi
   const [place, setPlace] = useState<{ left: number; width: number } | undefined>(undefined);
   useEffect(() => {
     const entry = () =>
-      document.querySelector(`[data-card-link-input="${CSS.escape(cardId)}"]`)?.closest("[data-stage-entry]") ??
-      null;
+      document
+        .querySelector(`[data-card-link-input="${CSS.escape(cardId)}"]`)
+        ?.closest("[data-stage-entry]") ?? null;
     const measure = () => {
       const card = entry()?.getBoundingClientRect();
       if (!card) return setPlace(undefined);

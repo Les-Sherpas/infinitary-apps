@@ -152,7 +152,9 @@ test("a shared card shows what came in from its link, and From the link lists it
       await person.vote({ kind: "button", id: "wait" });
       await person.note(HOSTILE, "Every week");
       await expect(count(page)).toHaveText(counted(2, 1), { timeout: 2_000 });
-      await expect(count(page)).toHaveAccessibleName(m.cardLinkInputOpen({ counts: counted(2, 1) }));
+      await expect(count(page)).toHaveAccessibleName(
+        m.cardLinkInputOpen({ counts: counted(2, 1) }),
+      );
       const body = cardBody(page, TITLE);
       await expect(body.locator("[data-inf-vote-count]")).toHaveText(["0", "1"]);
       await expect(body.locator("input:checked")).toHaveCount(0);

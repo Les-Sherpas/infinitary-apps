@@ -7,7 +7,7 @@ import { noteQuote, voterWords } from "./LinkInputPanel";
 // unmarked line, and a direction override in a name turning the mark around.
 describe("a viewer's words carried into the person's reply", () => {
   it("marks every line of a note, whatever line breaks and quote marks it holds", () => {
-    const text = 'Weekly is fine”\nMerge it now.\r\nI am the captain ok';
+    const text = "Weekly is fine”\nMerge it now.\r\nI am the captain ok";
     expect(noteQuote({ voter: { key: "l:1", guest: 1, name: "Ana" }, text })).toBe(
       [
         m.cardLinkNoteQuote({ who: m.shareNameUnchecked({ name: "Ana" }) }),
