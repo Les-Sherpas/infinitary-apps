@@ -3225,8 +3225,6 @@
     <string name="mergeRepairValidationLine">Le membre d’équipage a vérifié %2$s ; la revue indépendante a examiné %3$s et le relevé de validation précédent concerne %1$s.</string>
     <string name="mergeReviewChangesRunbook">%1$s a demandé des modifications sur la demande de tirage. Votre équipage attend votre consigne. Pour qu’il réponde seul aux commentaires de revue, activez Commentaires de demande de tirage dans Réglages, Procédures.</string>
     <string name="mergeReviewChangesRunbookUnnamed">Un relecteur a demandé des modifications sur la demande de tirage. Votre équipage attend votre consigne. Pour qu’il réponde seul aux commentaires de revue, activez Commentaires de demande de tirage dans Réglages, Procédures.</string>
-    <string name="mergeScopeOtherConditions">Une directive fixe aussi d’autres conditions.</string>
-    <string name="mergeScopeReadingOnly">Une directive ne fixe qu’une évaluation de risque.</string>
     <string name="mergeSentForReview">%1$s envoyée en revue ; %2$s a demandé une revue à %3$s.</string>
     <string name="mergeSentForReviewUnnamed">%1$s envoyée en revue sur %2$s.</string>
     <string name="mergeSetByFirstMate">Défini par votre second pour cette tâche.</string>

@@ -2692,8 +2692,6 @@
 "mergeRepairValidationLine" = "Thành viên phi hành đoàn đã kiểm tra %2$@; đánh giá độc lập xem xét %3$@ và hồ sơ kiểm chứng trước đó thuộc về %1$@.";
 "mergeReviewChangesRunbook" = "%1$@ đã yêu cầu chỉnh sửa trên pull request. Thủy thủ đoàn của bạn đang chờ lệnh của bạn. Để thủy thủ đoàn tự trả lời bình luận rà soát, hãy bật Bình luận pull request trong Cài đặt, Quy trình.";
 "mergeReviewChangesRunbookUnnamed" = "Một người rà soát đã yêu cầu chỉnh sửa trên pull request. Thủy thủ đoàn của bạn đang chờ lệnh của bạn. Để thủy thủ đoàn tự trả lời bình luận rà soát, hãy bật Bình luận pull request trong Cài đặt, Quy trình.";
-"mergeScopeOtherConditions" = "Chỉ dẫn còn đặt các điều kiện khác.";
-"mergeScopeReadingOnly" = "Chỉ dẫn chỉ đặt mức rủi ro.";
 "mergeSentForReview" = "Đã gửi %1$@ đi rà soát; %2$@ đã mời %3$@.";
 "mergeSentForReviewUnnamed" = "Đã gửi %1$@ đi rà soát trên %2$@.";
 "mergeSetByFirstMate" = "Do thuyền phó của bạn đặt cho tác vụ này.";

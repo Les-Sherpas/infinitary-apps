@@ -3543,8 +3543,6 @@
     <string name="mergeRepairValidationLine">تحقّق عضو الطاقم من %2$s؛ وراجعت جهة مستقلة %3$s، وسجل التحقق السابق يخص %1$s.</string>
     <string name="mergeReviewChangesRunbook">طلب %1$s تغييرات على طلب السحب. ينتظر طاقمك كلمتك. لكي يرد بنفسه على تعليقات المراجعة، شغّل «تعليقات طلبات السحب» من الإعدادات، أدلة التشغيل.</string>
     <string name="mergeReviewChangesRunbookUnnamed">طلب أحد المراجعين تغييرات على طلب السحب. ينتظر طاقمك كلمتك. لكي يرد بنفسه على تعليقات المراجعة، شغّل «تعليقات طلبات السحب» من الإعدادات، أدلة التشغيل.</string>
-    <string name="mergeScopeOtherConditions">يحدد التوجيه شروطًا أخرى أيضًا.</string>
-    <string name="mergeScopeReadingOnly">لا يحدد التوجيه إلا تقييم المخاطر.</string>
     <string name="mergeSentForReview">أُرسل %1$s للمراجعة؛ وطلب %2$s المراجعة من %3$s.</string>
     <string name="mergeSentForReviewUnnamed">أُرسل %1$s للمراجعة على %2$s.</string>
     <string name="mergeSetByFirstMate">ضبطه نائب القبطان لهذه المهمة.</string>

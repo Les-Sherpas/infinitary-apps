@@ -3331,8 +3331,6 @@
     <string name="mergeRepairValidationLine">Członek załogi sprawdził %2$s; niezależna recenzja dotyczy %3$s, a wcześniejszy zapis sprawdzenia – %1$s.</string>
     <string name="mergeReviewChangesRunbook">%1$s prosi o zmiany w pull requeście. Twoja załoga czeka na twoje słowo. Aby mogła sama odpowiadać na komentarze z recenzji, włącz „Komentarze do pull requestów” w sekcji Ustawienia → Procedury.</string>
     <string name="mergeReviewChangesRunbookUnnamed">Recenzent prosi o zmiany w pull requeście. Twoja załoga czeka na twoje słowo. Aby mogła sama odpowiadać na komentarze z recenzji, włącz „Komentarze do pull requestów” w sekcji Ustawienia → Procedury.</string>
-    <string name="mergeScopeOtherConditions">Wytyczna określa też inne warunki.</string>
-    <string name="mergeScopeReadingOnly">Wytyczna określa tylko ocenę ryzyka.</string>
     <string name="mergeSentForReview">Wysłano %1$s do recenzji; %2$s poprosił o nią: %3$s.</string>
     <string name="mergeSentForReviewUnnamed">Wysłano %1$s do recenzji – %2$s.</string>
     <string name="mergeSetByFirstMate">Ustawione przez twojego pierwszego oficera dla tego zadania.</string>

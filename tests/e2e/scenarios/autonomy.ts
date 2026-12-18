@@ -38,14 +38,13 @@ function meterScenario(directed: boolean): Scenario {
         body.includes("meter.ts")
       )
         return { text: "merge:d:d-meter" };
-      // The offer's second request: which risk radar reading the direction
-      // names, and whether it sets any other condition.
+      // The offer's second request: which risk radar reading the direction names.
       if (
         directed &&
         body.includes("Classify which risk radar reading") &&
         body.includes("d:d-meter")
       )
-        return { text: "reading_1: none\nscope_1: reading-only" };
+        return { text: "none" };
       if (
         isFirstmate ||
         !wantsStream ||

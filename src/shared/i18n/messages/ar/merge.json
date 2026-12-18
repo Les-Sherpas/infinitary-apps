@@ -48,8 +48,6 @@
   "mergeRepairValidationLine": "تحقّق عضو الطاقم من {repair}؛ وراجعت جهة مستقلة {review}، وسجل التحقق السابق يخص {proof}.",
   "mergeReviewChangesRunbook": "طلب {who} تغييرات على طلب السحب. ينتظر طاقمك كلمتك. لكي يرد بنفسه على تعليقات المراجعة، شغّل «تعليقات طلبات السحب» من الإعدادات، أدلة التشغيل.",
   "mergeReviewChangesRunbookUnnamed": "طلب أحد المراجعين تغييرات على طلب السحب. ينتظر طاقمك كلمتك. لكي يرد بنفسه على تعليقات المراجعة، شغّل «تعليقات طلبات السحب» من الإعدادات، أدلة التشغيل.",
-  "mergeScopeOtherConditions": "يحدد التوجيه شروطًا أخرى أيضًا.",
-  "mergeScopeReadingOnly": "لا يحدد التوجيه إلا تقييم المخاطر.",
   "mergeSentForReview": "أُرسل {change} للمراجعة؛ وطلب {place} المراجعة من {who}.",
   "mergeSentForReviewUnnamed": "أُرسل {change} للمراجعة على {place}.",
   "mergeSetByFirstMate": "ضبطه نائب القبطان لهذه المهمة.",

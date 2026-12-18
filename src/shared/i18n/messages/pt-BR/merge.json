@@ -48,8 +48,6 @@
   "mergeRepairValidationLine": "O tripulante verificou {repair}; a revisão independente analisou {review} e o registro de validação anterior corresponde a {proof}.",
   "mergeReviewChangesRunbook": "{who} pediu mudanças na solicitação de pull. Sua tripulação espera sua palavra. Para que ela responda sozinha aos comentários de revisão, ative Comentários de solicitações de pull em Ajustes, Manuais.",
   "mergeReviewChangesRunbookUnnamed": "Um revisor pediu mudanças na solicitação de pull. Sua tripulação espera sua palavra. Para que ela responda sozinha aos comentários de revisão, ative Comentários de solicitações de pull em Ajustes, Manuais.",
-  "mergeScopeOtherConditions": "Uma diretriz também define outras condições.",
-  "mergeScopeReadingOnly": "Uma diretriz define só uma avaliação de risco.",
   "mergeSentForReview": "{change} enviada para revisão; {place} pediu revisão a {who}.",
   "mergeSentForReviewUnnamed": "{change} enviada para revisão no {place}.",
   "mergeSetByFirstMate": "Definido pelo seu imediato para esta tarefa.",

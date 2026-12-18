@@ -3119,8 +3119,6 @@
     <string name="mergeRepairValidationLine">Das Crewmitglied prüfte %2$s; die unabhängige Prüfung betraf %3$s, der frühere Validierungsnachweis %1$s.</string>
     <string name="mergeReviewChangesRunbook">%1$s hat Änderungen am Pull Request angefordert. Deine Crew wartet auf dein Wort. Damit sie selbst auf Review-Kommentare eingeht, schalte Pull-Request-Kommentare unter Einstellungen, Leitfäden ein.</string>
     <string name="mergeReviewChangesRunbookUnnamed">Jemand hat im Review Änderungen am Pull Request angefordert. Deine Crew wartet auf dein Wort. Damit sie selbst auf Review-Kommentare eingeht, schalte Pull-Request-Kommentare unter Einstellungen, Leitfäden ein.</string>
-    <string name="mergeScopeOtherConditions">Eine Anweisung legt auch andere Bedingungen fest.</string>
-    <string name="mergeScopeReadingOnly">Eine Anweisung legt nur eine Risikobewertung fest.</string>
     <string name="mergeSentForReview">%1$s zum Review gesendet; %2$s hat %3$s gefragt.</string>
     <string name="mergeSentForReviewUnnamed">%1$s auf %2$s zum Review gesendet.</string>
     <string name="mergeSetByFirstMate">Von deinem ersten Offizier für diese Aufgabe festgelegt.</string>

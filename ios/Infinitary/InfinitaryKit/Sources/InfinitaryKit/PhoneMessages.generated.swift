@@ -2803,8 +2803,6 @@ public enum PhoneMessages {
     public static func `mergeRepairValidationLine`(`proof`: String, `repair`: String, `review`: String) -> String { PhoneWords.format("mergeRepairValidationLine", [`proof`, `repair`, `review`]) }
     public static func `mergeReviewChangesRunbook`(`who`: String) -> String { PhoneWords.format("mergeReviewChangesRunbook", [`who`]) }
     public static func `mergeReviewChangesRunbookUnnamed`() -> String { PhoneWords.format("mergeReviewChangesRunbookUnnamed", []) }
-    public static func `mergeScopeOtherConditions`() -> String { PhoneWords.format("mergeScopeOtherConditions", []) }
-    public static func `mergeScopeReadingOnly`() -> String { PhoneWords.format("mergeScopeReadingOnly", []) }
     public static func `mergeSentForReview`(`change`: String, `place`: String, `who`: String) -> String { PhoneWords.format("mergeSentForReview", [`change`, `place`, `who`]) }
     public static func `mergeSentForReviewUnnamed`(`change`: String, `place`: String) -> String { PhoneWords.format("mergeSentForReviewUnnamed", [`change`, `place`]) }
     public static func `mergeSetByFirstMate`() -> String { PhoneWords.format("mergeSetByFirstMate", []) }
@@ -10817,8 +10815,6 @@ extension PhoneWords {
         "mergeRepairValidationLine": ["proof", "repair", "review"],
         "mergeReviewChangesRunbook": ["who"],
         "mergeReviewChangesRunbookUnnamed": [],
-        "mergeScopeOtherConditions": [],
-        "mergeScopeReadingOnly": [],
         "mergeSentForReview": ["change", "place", "who"],
         "mergeSentForReviewUnnamed": ["change", "place"],
         "mergeSetByFirstMate": [],

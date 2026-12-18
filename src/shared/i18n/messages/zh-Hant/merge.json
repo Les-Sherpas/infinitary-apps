@@ -48,8 +48,6 @@
   "mergeRepairValidationLine": "船員檢查了 {repair}；獨立審查針對 {review}，先前的驗證記錄對應 {proof}。",
   "mergeReviewChangesRunbook": "{who} 要求修改這個 pull request。你的船員會等你的指示。若要讓它自行回應審查留言，請在設定的作業手冊中開啟「pull request 留言」。",
   "mergeReviewChangesRunbookUnnamed": "一位審查者要求修改這個 pull request。你的船員會等你的指示。若要讓它自行回應審查留言，請在設定的作業手冊中開啟「pull request 留言」。",
-  "mergeScopeOtherConditions": "指示還設定了其他條件。",
-  "mergeScopeReadingOnly": "指示只設定了風險評級。",
   "mergeSentForReview": "已將 {change} 送交審查；{place} 請 {who} 審查。",
   "mergeSentForReviewUnnamed": "已在 {place} 將 {change} 送交審查。",
   "mergeSetByFirstMate": "由你的大副為這項任務設定。",

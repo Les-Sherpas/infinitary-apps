@@ -66,12 +66,6 @@ function readingWords(value: string): string | null {
 function mergeWords(answers: readonly Answer[]): (string | null)[] {
   return answers.map(({ question, value }) => {
     if (/^reading_\d+$/.test(question)) return readingWords(value);
-    if (/^scope_\d+$/.test(question))
-      return options({
-        "reading-only": m.mergeScopeReadingOnly,
-        "other-conditions": m.mergeScopeOtherConditions,
-        unsure,
-      })(value);
     if (question !== "merge") return null;
     if (value === "none") return m.mergeDirectionNone();
     if (value === "unsure") return m.mergeDirectionUnsure();

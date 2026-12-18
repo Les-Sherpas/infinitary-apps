@@ -266,8 +266,9 @@ Queued or waiting work does not start merely because a policy changed, and activ
 
 The merge gate checks direction-issued approvals at the offered version, not at Start.
 The merge question reads the risk radar the crewmate declared on the offered card as its own fact, `risk_radar`, each dimension listed under its declared level, or "none declared" (`riskRadarFact`, `src/core/decisions/mergeQuestion.ts`), so a direction naming a reading is judged on the declared levels rather than the card's words.
-Beside it, the app asks the decision model which reading each applicable direction's words name, such as low on every dimension to merge or high on Undo to ask, and whether its words set any other condition, such as a kind of change or the automation that started the work; code compares that reading with the declared levels (`readingQuestions`, `radarMet`, `mergeChoice`).
-A direction whose reading asks at the declared levels makes the offer ask: always when it sets no other condition, and otherwise only when the merge answer names it, since only the merge question judges the other conditions.
+Beside it, the app asks the decision model which reading each applicable direction's words name, such as low on every dimension to merge or high on Undo to ask, and code compares that reading with the declared levels (`readingQuestions`, `radarMet`, `mergeChoice`).
+A direction that lets some changes merge at a level, such as a sweep fix that merges unless any dimension is high, reads as that merge level even when it asks otherwise.
+A direction whose ask reading the declared levels meet makes the offer ask, also for a change outside any other condition its words set, since asking is the safe side of a misread.
 A merge under a direction stands only when its reading is none or met, and otherwise the answer is unsure; a reading that got no answer makes the answer unsure and the offer asks again, so the comparison can only make the answer safer.
 A direction cannot pass asks-first, pending checks, review, proof or other holds.
 When a direction is added, revised or retired, or another fact the merge question read changes, while an approval the app took under a direction waits, the app asks the merge question again at the same version with the card's words it answered, rather than ending the approval (`MergeDirections.recheck`, `KeptMerge.runFront`).

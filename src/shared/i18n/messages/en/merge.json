@@ -48,8 +48,6 @@
   "mergeRepairValidationLine": "The builder checked {repair}; independent review read {review}, and the earlier validation record is for {proof}.",
   "mergeReviewChangesRunbook": "{who} asked for changes on the pull request. Your crew waits for your word. To let it answer review comments on its own, turn on Pull request comments in Settings, Runbooks.",
   "mergeReviewChangesRunbookUnnamed": "A reviewer asked for changes on the pull request. Your crew waits for your word. To let it answer review comments on its own, turn on Pull request comments in Settings, Runbooks.",
-  "mergeScopeOtherConditions": "A direction also sets other conditions.",
-  "mergeScopeReadingOnly": "A direction sets only a risk rating.",
   "mergeSentForReview": "Sent {change} for review; {place} asked {who}.",
   "mergeSentForReviewUnnamed": "Sent {change} for review on {place}.",
   "mergeSetByFirstMate": "Set by your first mate for this task.",

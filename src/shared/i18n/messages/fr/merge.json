@@ -48,8 +48,6 @@
   "mergeRepairValidationLine": "Le membre d’équipage a vérifié {repair} ; la revue indépendante a examiné {review} et le relevé de validation précédent concerne {proof}.",
   "mergeReviewChangesRunbook": "{who} a demandé des modifications sur la demande de tirage. Votre équipage attend votre consigne. Pour qu’il réponde seul aux commentaires de revue, activez Commentaires de demande de tirage dans Réglages, Procédures.",
   "mergeReviewChangesRunbookUnnamed": "Un relecteur a demandé des modifications sur la demande de tirage. Votre équipage attend votre consigne. Pour qu’il réponde seul aux commentaires de revue, activez Commentaires de demande de tirage dans Réglages, Procédures.",
-  "mergeScopeOtherConditions": "Une directive fixe aussi d’autres conditions.",
-  "mergeScopeReadingOnly": "Une directive ne fixe qu’une évaluation de risque.",
   "mergeSentForReview": "{change} envoyée en revue ; {place} a demandé une revue à {who}.",
   "mergeSentForReviewUnnamed": "{change} envoyée en revue sur {place}.",
   "mergeSetByFirstMate": "Défini par votre second pour cette tâche.",

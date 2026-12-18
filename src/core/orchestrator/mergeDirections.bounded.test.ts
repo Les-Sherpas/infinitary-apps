@@ -59,7 +59,7 @@ it("checks both project modes across answer, provenance, exact version, card ask
                     { value: answer, outcome: "answered", version: "merge1" },
                     [d],
                     undefined,
-                    { [d.id]: { reading: "none", otherConditions: false } },
+                    { [d.id]: "none" },
                   );
                   const row = {
                     row: 1,

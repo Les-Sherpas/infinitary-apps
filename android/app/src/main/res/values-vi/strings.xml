@@ -3013,8 +3013,6 @@
     <string name="mergeRepairValidationLine">Thành viên phi hành đoàn đã kiểm tra %2$s; đánh giá độc lập xem xét %3$s và hồ sơ kiểm chứng trước đó thuộc về %1$s.</string>
     <string name="mergeReviewChangesRunbook">%1$s đã yêu cầu chỉnh sửa trên pull request. Thủy thủ đoàn của bạn đang chờ lệnh của bạn. Để thủy thủ đoàn tự trả lời bình luận rà soát, hãy bật Bình luận pull request trong Cài đặt, Quy trình.</string>
     <string name="mergeReviewChangesRunbookUnnamed">Một người rà soát đã yêu cầu chỉnh sửa trên pull request. Thủy thủ đoàn của bạn đang chờ lệnh của bạn. Để thủy thủ đoàn tự trả lời bình luận rà soát, hãy bật Bình luận pull request trong Cài đặt, Quy trình.</string>
-    <string name="mergeScopeOtherConditions">Chỉ dẫn còn đặt các điều kiện khác.</string>
-    <string name="mergeScopeReadingOnly">Chỉ dẫn chỉ đặt mức rủi ro.</string>
     <string name="mergeSentForReview">Đã gửi %1$s đi rà soát; %2$s đã mời %3$s.</string>
     <string name="mergeSentForReviewUnnamed">Đã gửi %1$s đi rà soát trên %2$s.</string>
     <string name="mergeSetByFirstMate">Do thuyền phó của bạn đặt cho tác vụ này.</string>

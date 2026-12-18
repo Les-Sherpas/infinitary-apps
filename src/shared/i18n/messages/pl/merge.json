@@ -48,8 +48,6 @@
   "mergeRepairValidationLine": "Członek załogi sprawdził {repair}; niezależna recenzja dotyczy {review}, a wcześniejszy zapis sprawdzenia – {proof}.",
   "mergeReviewChangesRunbook": "{who} prosi o zmiany w pull requeście. Twoja załoga czeka na twoje słowo. Aby mogła sama odpowiadać na komentarze z recenzji, włącz „Komentarze do pull requestów” w sekcji Ustawienia → Procedury.",
   "mergeReviewChangesRunbookUnnamed": "Recenzent prosi o zmiany w pull requeście. Twoja załoga czeka na twoje słowo. Aby mogła sama odpowiadać na komentarze z recenzji, włącz „Komentarze do pull requestów” w sekcji Ustawienia → Procedury.",
-  "mergeScopeOtherConditions": "Wytyczna określa też inne warunki.",
-  "mergeScopeReadingOnly": "Wytyczna określa tylko ocenę ryzyka.",
   "mergeSentForReview": "Wysłano {change} do recenzji; {place} poprosił o nią: {who}.",
   "mergeSentForReviewUnnamed": "Wysłano {change} do recenzji – {place}.",
   "mergeSetByFirstMate": "Ustawione przez twojego pierwszego oficera dla tego zadania.",

@@ -83,11 +83,9 @@ it("serves the declared risk radar to the merge question, says none declared wit
               Object.entries(questions).map(([id, question]) => [
                 id,
                 {
-                  value: id.startsWith("scope_")
-                    ? "reading-only"
-                    : question.instructions.includes(`d:${undo.id} `)
-                      ? "ask-high-undo"
-                      : "merge-all-low",
+                  value: question.instructions.includes(`d:${undo.id} `)
+                    ? "ask-high-undo"
+                    : "merge-all-low",
                   outcome: "answered" as const,
                   version: serving.versions[id] ?? "",
                 },
@@ -216,8 +214,8 @@ it("asks again at the same version when the direction's reading failed", async (
                 version: serving.versions.merge ?? "",
               },
             };
-          readingAsks++;
-          return {
+          if (questions.reading_1) readingAsks++;
+          const read: Record<string, DecisionAnswer> = {
             reading_1: readingFails
               ? { value: "unsure", outcome: "failed", version: serving.versions.reading_1 ?? "" }
               : {
@@ -225,12 +223,10 @@ it("asks again at the same version when the direction's reading failed", async (
                   outcome: "answered",
                   version: serving.versions.reading_1 ?? "",
                 },
-            scope_1: {
-              value: "reading-only",
-              outcome: "answered",
-              version: serving.versions.scope_1 ?? "",
-            },
           };
+          return Object.fromEntries(
+            Object.keys(questions).flatMap((id) => (read[id] ? [[id, read[id]]] : [])),
+          );
         },
       },
     },
