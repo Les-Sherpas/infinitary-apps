@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "task-moves-at-once-mark-branches",
+      "kind": "fix",
+      "area": "devices",
+      "title": "Several tasks of one project moved to another computer at once now all move",
+      "body": "When you moved several tasks of one project to another computer at the same time, some could stay where they were for a minute or more, with only \"Last try: its work could not be packed\" in the task's footer. The computer receiving them now takes each task's branch in turn, so every task moves once its crewmate finishes what it is doing.",
+      "noPicture": "No screen changes: the tasks move instead of waiting.",
+      "noDocsSite": "The docs site's Your other computers page, Move a task to another computer, already says a task moves once its crewmate finishes what it is doing; this fix makes that hold when several move at once.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
