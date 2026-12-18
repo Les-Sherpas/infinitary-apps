@@ -2046,7 +2046,10 @@
 "feedFileSettingsCleared" = "Проект %2$@ · его .infinitary/settings.json на коммите %1$@ теперь ничего не задаёт, поэтому снова действуют настройки, сохранённые для проекта.";
 "feedFileSettingsWaiting" = "Проект %2$@ · его .infinitary/settings.json изменился на коммите %1$@ в изменении, которое вы не сливали. Примените его в разделе Настройки → Проекты.";
 "feedFinished" = "Завершена";
+"feedFirstMateMovedKeptConversation" = "Старпом перешёл на %2$@ (%1$@); его разговор сохраняется.";
+"feedFirstMateMovedNewConversation" = "Старпом перешёл на %2$@ (%1$@); там он начнёт новый разговор.";
 "feedFirstMateProblem" = "Старпом · проблема: %1$@";
+"feedFirstMateRenewedInstructions" = "Инструкции старпома изменились, поэтому он продолжает в новом разговоре на %2$@ (%1$@).";
 "feedFirstMateSaid" = "Старпом: %1$@";
 "feedFirstMateSet" = "Старпом · %1$@";
 "feedFirstmateStepFiled" = "Записано для вашего старпома после слияния %1$@, как было указано в его карточке слияния";

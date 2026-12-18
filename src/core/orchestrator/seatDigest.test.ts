@@ -39,8 +39,9 @@ describe("the seat digest (the owner's Q4 b)", () => {
       said: `  ${"y ".repeat(1_000)}  `,
       failed: true,
     });
+    // The start and the end, the middle cut (#1523).
+    expect(entry.asked).toBe(`${"x".repeat(96)} … ${"x".repeat(170)} / and more`);
     expect(entry.asked).toHaveLength(SEAT_DIGEST_EXCERPT_CHARS);
-    expect(entry.asked?.endsWith("…")).toBe(true);
     expect(entry.said?.length).toBeLessThanOrEqual(SEAT_DIGEST_EXCERPT_CHARS);
     // Repeats count once, in first-call order, up to the cap.
     expect(entry.tools).toEqual(
@@ -50,6 +51,27 @@ describe("the seat digest (the owner's Q4 b)", () => {
     expect(
       digestEntry({ seat: PI, at: 2, trigger: "operation", tools: [], failed: false }),
     ).toEqual({ seat: PI, at: 2, trigger: "operation", tools: [] });
+  });
+
+  it("keeps a long answer's closing question, so a reply to it still reads after a move (#1523)", () => {
+    // INF-13557's reproduction: a 353-character answer whose question the
+    // captain's next "yes" answers.
+    const answer =
+      "I read the three failing checks. The first is a flaky clock in the meter test, the second is the Linux package step that lost its network, and the third is a real regression in the composer's paste handling that came in with yesterday's change. I can fix the composer now and leave the other two to the batch repair. Should I start the composer fix now?";
+    expect(answer).toHaveLength(353);
+    const entry = digestEntry({
+      seat: CLAUDE,
+      at: 1,
+      trigger: "captain",
+      asked: ["which checks failed on main?"],
+      tools: [],
+      said: answer,
+      failed: false,
+    });
+    expect(entry.said).toBe(
+      "I read the three failing checks. The first is a flaky clock in the meter test, the second is the … n in the composer's paste handling that came in with yesterday's change. I can fix the composer now and leave the other two to the batch repair. Should I start the composer fix now?",
+    );
+    expect(entry.asked).toBe("which checks failed on main?");
   });
 
   it("keeps the newest turns on the record and hands a session only the turns it has not seen", () => {

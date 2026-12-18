@@ -78184,6 +78184,76 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Finished`;
   }
+  function feedFirstMateMovedKeptConversation(input2) {
+    const model = input2.model;
+    const provider = input2.provider;
+    switch (currentLanguage()) {
+      case "ar":
+        return `انتقل نائب القبطان إلى ${provider} (${model})؛ ويحتفظ بمحادثته.`;
+      case "de":
+        return `Dein erster Offizier ist zu ${provider} (${model}) gewechselt; die Unterhaltung bleibt erhalten.`;
+      case "es":
+        return `Tu primer oficial pasó a ${provider} (${model}); conserva su conversación.`;
+      case "fr":
+        return `Votre second est passé à ${provider} (${model}) ; il garde sa conversation.`;
+      case "ja":
+        return `一等航海士が ${provider} (${model}) に移りました。会話はそのまま続きます。`;
+      case "ko":
+        return `일등항해사가 ${provider} (${model})(으)로 옮겼어요. 대화는 그대로 이어져요.`;
+      case "pl":
+        return `Twój pierwszy oficer przeszedł na ${provider} (${model}); zachowuje swoją rozmowę.`;
+      case "pt-BR":
+        return `Seu imediato passou para ${provider} (${model}); ele mantém a conversa.`;
+      case "ru":
+        return `Старпом перешёл на ${provider} (${model}); его разговор сохраняется.`;
+      case "vi":
+        return `Thuyền phó của bạn đã chuyển sang ${provider} (${model}); cuộc trò chuyện vẫn được giữ nguyên.`;
+      case "zh-Hans":
+        return `你的大副已换到 ${provider} (${model})；它保留原来的对话。`;
+      case "zh-Hant":
+        return `你的大副已換到 ${provider} (${model})；它保留原來的對話。`;
+      case "en-XA":
+        return `[Ýöûŕ ƒîŕšţ ɱáţé ɱöṽéð ţö ${provider} (${model}); îţ ķééþš îţš çöñṽéŕšáţîöñ. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your first mate moved to ‬${provider}‮ (‬${model}‮); it keeps its conversation.‬`;
+    }
+    return `Your first mate moved to ${provider} (${model}); it keeps its conversation.`;
+  }
+  function feedFirstMateMovedNewConversation(input2) {
+    const model = input2.model;
+    const provider = input2.provider;
+    switch (currentLanguage()) {
+      case "ar":
+        return `انتقل نائب القبطان إلى ${provider} (${model})؛ ويبدأ محادثة جديدة هناك.`;
+      case "de":
+        return `Dein erster Offizier ist zu ${provider} (${model}) gewechselt; er beginnt dort eine neue Unterhaltung.`;
+      case "es":
+        return `Tu primer oficial pasó a ${provider} (${model}); comienza una nueva conversación allí.`;
+      case "fr":
+        return `Votre second est passé à ${provider} (${model}) ; il y commence une nouvelle conversation.`;
+      case "ja":
+        return `一等航海士が ${provider} (${model}) に移りました。そこで新しい会話を始めます。`;
+      case "ko":
+        return `일등항해사가 ${provider} (${model})(으)로 옮겼어요. 그곳에서 새 대화를 시작해요.`;
+      case "pl":
+        return `Twój pierwszy oficer przeszedł na ${provider} (${model}); zaczyna tam nową rozmowę.`;
+      case "pt-BR":
+        return `Seu imediato passou para ${provider} (${model}); ele começa uma nova conversa lá.`;
+      case "ru":
+        return `Старпом перешёл на ${provider} (${model}); там он начнёт новый разговор.`;
+      case "vi":
+        return `Thuyền phó của bạn đã chuyển sang ${provider} (${model}); nó sẽ bắt đầu một cuộc trò chuyện mới tại đó.`;
+      case "zh-Hans":
+        return `你的大副已换到 ${provider} (${model})；它会在那里开始新对话。`;
+      case "zh-Hant":
+        return `你的大副已換到 ${provider} (${model})；它會在那裡開始新對話。`;
+      case "en-XA":
+        return `[Ýöûŕ ƒîŕšţ ɱáţé ɱöṽéð ţö ${provider} (${model}); îţ šţáŕţš á ñéŵ çöñṽéŕšáţîöñ ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your first mate moved to ‬${provider}‮ (‬${model}‮); it starts a new conversation there.‬`;
+    }
+    return `Your first mate moved to ${provider} (${model}); it starts a new conversation there.`;
+  }
   function feedFirstMateProblem(input2) {
     const problem = input2.problem;
     switch (currentLanguage()) {
@@ -78217,6 +78287,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮First mate · problem: ‬${problem}`;
     }
     return `First mate · problem: ${problem}`;
+  }
+  function feedFirstMateRenewedInstructions(input2) {
+    const model = input2.model;
+    const provider = input2.provider;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تغيّرت تعليمات نائب القبطان، فهو يتابع في محادثة جديدة على ${provider} (${model}).`;
+      case "de":
+        return `Die Anweisungen deines ersten Offiziers haben sich geändert, daher macht er in einer neuen Unterhaltung auf ${provider} (${model}) weiter.`;
+      case "es":
+        return `Las instrucciones de tu primer oficial cambiaron, así que sigue en una nueva conversación en ${provider} (${model}).`;
+      case "fr":
+        return `Les instructions de votre second ont changé ; il continue donc dans une nouvelle conversation sur ${provider} (${model}).`;
+      case "ja":
+        return `一等航海士の指示が変わったため、${provider} (${model}) の新しい会話で続けます。`;
+      case "ko":
+        return `일등항해사의 지침이 바뀌어 ${provider} (${model})에서 새 대화로 이어가요.`;
+      case "pl":
+        return `Instrukcje twojego pierwszego oficera się zmieniły, więc kontynuuje w nowej rozmowie na ${provider} (${model}).`;
+      case "pt-BR":
+        return `As instruções do seu imediato mudaram, então ele continua em uma nova conversa em ${provider} (${model}).`;
+      case "ru":
+        return `Инструкции старпома изменились, поэтому он продолжает в новом разговоре на ${provider} (${model}).`;
+      case "vi":
+        return `Hướng dẫn của thuyền phó đã thay đổi, nên nó tiếp tục trong một cuộc trò chuyện mới trên ${provider} (${model}).`;
+      case "zh-Hans":
+        return `你的大副的指令已更改，所以它在 ${provider} (${model}) 上的新对话中继续。`;
+      case "zh-Hant":
+        return `你的大副的指示已變更，所以它在 ${provider} (${model}) 上的新對話中繼續。`;
+      case "en-XA":
+        return `[Ýöûŕ ƒîŕšţ ɱáţé'š îñšţŕûçţîöñš çĥáñĝéð, šö îţ çáŕŕîéš öñ îñ á ñéŵ çöñṽéŕšáţîöñ öñ ${provider} (${model}). ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your first mate's instructions changed, so it carries on in a new conversation on ‬${provider}‮ (‬${model}‮).‬`;
+    }
+    return `Your first mate's instructions changed, so it carries on in a new conversation on ${provider} (${model}).`;
   }
   function feedFirstMateSaid(input2) {
     const text = input2.text;
@@ -252866,7 +252971,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     feedFileSettingsCleared,
     feedFileSettingsWaiting,
     feedFinished,
+    feedFirstMateMovedKeptConversation,
+    feedFirstMateMovedNewConversation,
     feedFirstMateProblem,
+    feedFirstMateRenewedInstructions,
     feedFirstMateSaid,
     feedFirstMateSet,
     feedFirstmateStepFiled,
@@ -259654,7 +259762,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "feedFileSettingsCleared": ["commit", "name"],
     "feedFileSettingsWaiting": ["commit", "name"],
     "feedFinished": [],
+    "feedFirstMateMovedKeptConversation": ["model", "provider"],
+    "feedFirstMateMovedNewConversation": ["model", "provider"],
     "feedFirstMateProblem": ["problem"],
+    "feedFirstMateRenewedInstructions": ["model", "provider"],
     "feedFirstMateSaid": ["text"],
     "feedFirstMateSet": ["text"],
     "feedFirstmateStepFiled": ["change"],

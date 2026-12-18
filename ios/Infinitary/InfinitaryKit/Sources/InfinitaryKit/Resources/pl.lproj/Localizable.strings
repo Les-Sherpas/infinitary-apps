@@ -2046,7 +2046,10 @@
 "feedFileSettingsCleared" = "Projekt %2$@ · plik .infinitary/settings.json w wersji %1$@ niczego już nie ustawia, więc znów obowiązują zapisane ustawienia samego projektu.";
 "feedFileSettingsWaiting" = "Projekt %2$@ · plik .infinitary/settings.json zmienił się w wersji %1$@, w zmianie scalonej nie przez ciebie. Zastosuj go w sekcji Ustawienia → Projekty.";
 "feedFinished" = "Ukończone";
+"feedFirstMateMovedKeptConversation" = "Twój pierwszy oficer przeszedł na %2$@ (%1$@); zachowuje swoją rozmowę.";
+"feedFirstMateMovedNewConversation" = "Twój pierwszy oficer przeszedł na %2$@ (%1$@); zaczyna tam nową rozmowę.";
 "feedFirstMateProblem" = "Pierwszy oficer · problem: %1$@";
+"feedFirstMateRenewedInstructions" = "Instrukcje twojego pierwszego oficera się zmieniły, więc kontynuuje w nowej rozmowie na %2$@ (%1$@).";
 "feedFirstMateSaid" = "Pierwszy oficer: %1$@";
 "feedFirstMateSet" = "Pierwszy oficer · %1$@";
 "feedFirstmateStepFiled" = "Dodano dla twojego pierwszego oficera po scaleniu zmiany %1$@, zgodnie z jej kartą scalenia";
