@@ -1,4 +1,3 @@
-import { existsSync, statSync } from "node:fs";
 import { basename, join } from "node:path";
 import type { ToolObservation } from "@shared/toolCompletion";
 import { bridgedToolFromShellCommand } from "../axi/appToolRegistry";
@@ -7,9 +6,10 @@ import {
   bareToolName,
   CLIENT_INTERRUPT_NOTICE,
   CLIENT_NOTICE,
-  readSessionDelta,
   type SessionDeltaTail,
+  type SessionFileLook,
   sessionCompleteOffset,
+  visitSessionDelta,
 } from "./sessionReader";
 import { type SqliteStatement, type SqliteThread, sqliteThread } from "./sqliteThread";
 
@@ -32,14 +32,19 @@ type Cursor = { stream: string; path: string; inode: number; offset: number; seq
 type Pair = { tool: string; operation: string };
 type Pending = { sequence: number; fact: string };
 
+/** The most of a source one read hands back, so a long suffix is read in parts. */
+const READ_BYTES = 1024 * 1024;
+
 /**
  * Work-side session record adjunct. The transcript remains the source; this
  * derived, disposable index owns its byte checkpoint, in-flight pair digests
  * and unacknowledged compact facts. No old transcript or image is retained.
  *
- * Its database lives on the database thread (`sqliteThread`), so no commit
- * holds the main thread. The store keeps what the database holds in memory,
- * read once when it opens, and answers from that:
+ * Its database lives on the database thread (`sqliteThread`), and so do its
+ * reads of the transcript, so no commit and no read holds the main thread,
+ * which only splits and parses the lines the thread hands back. The store
+ * keeps what the database holds in memory, read once when it opens, and
+ * answers from that:
  *
  * - A scan keeps every whole line it read in one transaction, and hands a
  *   fact on only once that transaction is kept. A write that fails leaves
@@ -70,13 +75,16 @@ export class SessionCompletionStore {
   private stale = false;
   private closed = false;
   private queue: Promise<unknown> = Promise.resolve();
+  private readonly look: SessionFileLook;
   readonly work = { lines: 0, sourceBytes: 0, fingerprintBytes: 0, completions: 0 };
 
   private constructor(
     private readonly path: string,
     private readonly now: () => number,
     private readonly thread: SqliteThread,
-  ) {}
+  ) {
+    this.look = (file, from, max) => thread.read(file, from, max);
+  }
 
   static async open(
     path: string,
@@ -92,7 +100,7 @@ export class SessionCompletionStore {
   activate(path: string, baseline?: number): Promise<void> {
     return this.serial(async () => {
       const writes: SqliteStatement[] = [];
-      this.activated(path, baseline, writes);
+      await this.activated(path, baseline, writes);
       await this.write(writes);
     });
   }
@@ -205,15 +213,20 @@ export class SessionCompletionStore {
     this.handedOn.splice(0, handedOn);
   }
 
-  private activated(path: string, baseline: number | undefined, writes: SqliteStatement[]): void {
+  private async activated(
+    path: string,
+    baseline: number | undefined,
+    writes: SqliteStatement[],
+  ): Promise<void> {
     const stream = basename(path);
     const firstActivation = this.cursors.size === 0;
-    const inode = existsSync(path) ? statSync(path).ino : 0;
     const cursor = this.cursors.get(stream);
+    if (cursor?.path === path) return;
+    const inode = (await this.look(path, 0, 0))?.ino ?? 0;
     if (!cursor) {
       const offset =
         this.checkpoints.get(stream) ??
-        (firstActivation ? (baseline ?? sessionCompleteOffset(path)) : 0);
+        (firstActivation ? (baseline ?? (await sessionCompleteOffset(this.look, path))) : 0);
       this.checkpoints.set(stream, offset);
       this.cursors.set(stream, { stream, path, inode, offset, sequence: 0 });
       writes.push([
@@ -227,7 +240,6 @@ export class SessionCompletionStore {
     }
     // A task-folder move changes its path, not its durable conversation.
     // Rebind the location without treating its recorded calls as new work.
-    if (cursor.path === path) return;
     cursor.path = path;
     cursor.inode = inode;
     writes.push(["UPDATE cursors SET path = ?, inode = ? WHERE stream = ?", path, inode, stream]);
@@ -250,67 +262,78 @@ export class SessionCompletionStore {
     const writes: SqliteStatement[] = [];
     const found: Pending[] = [];
     try {
-      this.activated(path, undefined, writes);
+      await this.activated(path, undefined, writes);
       const cursor = this.cursors.get(stream) as Cursor;
-      if (existsSync(path)) {
-        const source = statSync(path);
-        if ((cursor.inode !== 0 && cursor.inode !== source.ino) || source.size < cursor.offset) {
-          // The existing deletion/scrubbing owner may replace a transcript.
-          // Its new byte layout is not an append, so observe only later work;
-          // preserve delivered counts and pending compact facts, never replay it.
-          cursor.offset = sessionCompleteOffset(path);
-          cursor.inode = source.ino;
-          this.pairs.delete(stream);
-          writes.push(
-            [
-              "UPDATE cursors SET offset = ?, inode = ? WHERE stream = ?",
-              cursor.offset,
-              source.ino,
-              stream,
-            ],
-            ["DELETE FROM pairs WHERE stream = ?", stream],
-          );
-          this.tail = undefined;
-        } else if (cursor.inode === 0) {
-          cursor.inode = source.ino;
-          writes.push(["UPDATE cursors SET inode = ? WHERE stream = ?", source.ino, stream]);
-        }
-      }
       if (this.tail?.path !== path || this.tail.state.offset < cursor.offset)
         this.tail = { path, state: { offset: cursor.offset, pieces: [] } };
+      let read = await this.look(path, this.tail.state.offset, READ_BYTES);
+      if (
+        read &&
+        ((cursor.inode !== 0 && cursor.inode !== read.ino) || read.size < cursor.offset)
+      ) {
+        // The existing deletion/scrubbing owner may replace a transcript.
+        // Its new byte layout is not an append, so observe only later work;
+        // preserve delivered counts and pending compact facts, never replay it.
+        cursor.offset = await sessionCompleteOffset(this.look, path);
+        cursor.inode = read.ino;
+        this.pairs.delete(stream);
+        writes.push(
+          [
+            "UPDATE cursors SET offset = ?, inode = ? WHERE stream = ?",
+            cursor.offset,
+            read.ino,
+            stream,
+          ],
+          ["DELETE FROM pairs WHERE stream = ?", stream],
+        );
+        this.tail = { path, state: { offset: cursor.offset, pieces: [] } };
+        read = await this.look(path, cursor.offset, READ_BYTES);
+      } else if (read && cursor.inode === 0) {
+        cursor.inode = read.ino;
+        writes.push(["UPDATE cursors SET inode = ? WHERE stream = ?", read.ino, stream]);
+      }
+      if (read && read.size < cursor.offset)
+        throw new Error("The observed conversation no longer extends its checkpoint");
       const from = { offset: cursor.offset, sequence: cursor.sequence };
-      const work = readSessionDelta(
-        path,
-        cursor.offset,
-        (entry, end) => {
-          if (end <= cursor.offset) return;
-          const source = `${stream}:${typeof entry.id === "string" ? entry.id : typeof entry.uuid === "string" ? entry.uuid : end}`;
-          const timestamp = entry.timestamp;
-          const at =
-            typeof timestamp === "number"
-              ? timestamp
-              : typeof timestamp === "string"
-                ? Date.parse(timestamp)
-                : this.now();
-          const emit = (fact: ToolObservation["fact"]) => {
-            cursor.sequence += 1;
-            const observation: ToolObservation = {
-              type: "tool_observation",
-              stream,
-              sequence: cursor.sequence,
-              source,
-              at: Number.isFinite(at) ? at : this.now(),
-              fact,
-            };
-            const kept = JSON.stringify(observation);
-            found.push({ sequence: cursor.sequence, fact: kept });
-            writes.push(["INSERT INTO outbox VALUES (?, ?, ?)", stream, cursor.sequence, kept]);
+      const visit = (entry: Record<string, unknown>, end: number) => {
+        if (end <= cursor.offset) return;
+        const source = `${stream}:${typeof entry.id === "string" ? entry.id : typeof entry.uuid === "string" ? entry.uuid : end}`;
+        const timestamp = entry.timestamp;
+        const at =
+          typeof timestamp === "number"
+            ? timestamp
+            : typeof timestamp === "string"
+              ? Date.parse(timestamp)
+              : this.now();
+        const emit = (fact: ToolObservation["fact"]) => {
+          cursor.sequence += 1;
+          const observation: ToolObservation = {
+            type: "tool_observation",
+            stream,
+            sequence: cursor.sequence,
+            source,
+            at: Number.isFinite(at) ? at : this.now(),
+            fact,
           };
-          this.readEntry(stream, entry, emit, writes);
-          cursor.offset = end;
-        },
-        this.tail.state,
-      );
+          const kept = JSON.stringify(observation);
+          found.push({ sequence: cursor.sequence, fact: kept });
+          writes.push(["INSERT INTO outbox VALUES (?, ?, ?)", stream, cursor.sequence, kept]);
+        };
+        this.readEntry(stream, entry, emit, writes);
+        cursor.offset = end;
+      };
+      const tail = this.tail.state;
+      const started = tail.offset;
+      let lines = 0;
+      // Up to the size the first read found, as the client had written it then.
+      const end = read?.size ?? 0;
+      while (read) {
+        lines += visitSessionDelta(read.bytes, tail, visit);
+        if (tail.offset >= end) break;
+        const next = await this.look(path, tail.offset, Math.min(READ_BYTES, end - tail.offset));
+        // Replaced or cut short since the first read: the next scan finds which.
+        read = next && next.ino === read.ino && next.bytes.length > 0 ? next : undefined;
+      }
       if (cursor.offset !== from.offset || cursor.sequence !== from.sequence)
         writes.push([
           "UPDATE cursors SET offset = ?, sequence = ? WHERE stream = ?",
@@ -318,8 +341,8 @@ export class SessionCompletionStore {
           cursor.sequence,
           stream,
         ]);
-      this.work.lines += work.lines;
-      this.work.sourceBytes += work.bytes;
+      this.work.lines += lines;
+      this.work.sourceBytes += tail.offset - started;
     } catch (error) {
       // What is in memory moved on without its write.
       this.stale = true;

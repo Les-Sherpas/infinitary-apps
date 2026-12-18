@@ -14,13 +14,14 @@ The work-side session owner follows the original durable transcript through `fol
 Pi persists messages after notifying display listeners, so observation runs after that notification rather than trying to recover arguments or pictures from display events.
 Claude refreshes its existing incremental transcript copy before observation.
 Observation runs after each session event except a streamed piece of a reply or its thinking: a piece adds no line to the transcript, and the tool event, next request start or turn end after it reads the line it closed.
-Reading once per piece would read the transcript on the main thread for every few words, and a slow disk holds the app inside each of those reads.
-`readSessionDelta` in the existing session reader visits only appended whole lines and retains only an incomplete current line, not accumulated history.
+Reading once per piece would read the transcript and write the adjunct below for every few words.
+`visitSessionDelta` in the existing session reader visits only appended whole lines and retains only a copy of an incomplete current line, not accumulated history.
 A first activation checkpoints completed existing history without scanning it; later activations recover the uncheckpointed suffix.
 An incomplete or unavailable source supplies no positive repetition evidence.
 
 `SessionCompletionStore` owns the derived `completions.sqlite` adjunct in the task root, outside the copied session-record folder, including its source cursors, in-flight argument digests and pending compact observations.
-Its database is on the database thread (`src/core/storage/sqliteThread.ts`), so no commit holds the main thread; the store keeps the adjunct's rows in memory, read once when it opens, and reads only those.
+Its database is on the database thread (`src/core/storage/sqliteThread.ts`), and so are its reads of the transcript, at most 1 MiB a read, and the follower's other looks at the disk: no commit and no read holds the main thread, which only splits and parses the lines the thread hands back.
+The store keeps the adjunct's rows in memory, read once when it opens, and reads only those.
 Each scan commits every whole source line it read in one transaction, each line with its byte position, affected in-flight pairing and pending observation, and hands an observation on only once that transaction is kept.
 A failed write makes the store read the adjunct again before its next call; a source activated again in the same run starts where its first activation did, so a lost first checkpoint does not skip the lines written after it.
 A previously checkpointed source is rejected before content fingerprinting.

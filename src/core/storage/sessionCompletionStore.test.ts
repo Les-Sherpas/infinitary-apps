@@ -176,6 +176,7 @@ async function run(faults: readonly Fault[]) {
       opened.delete(handle);
       await real.close(handle);
     },
+    read: (file, from, max) => real.read(file, from, max),
   };
   let opening: Database.Database | undefined;
   // Opened once the journal's own first open made the file.
