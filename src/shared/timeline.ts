@@ -187,6 +187,15 @@ export const timelineReadingSchema = z.object({
    * an older home.
    */
   textSaid: saidSchema.optional(),
+  /**
+   * The facts of an offer's choices, which `text` lists last, one line each
+   * (docs/i18n.md, "Saved facts"): a line's fact is the app's own words in
+   * it, such as the recommended mark or the app's Decline, and its English
+   * is the whole line; null on a line of the card's author's words alone. A
+   * window words each line in its own language. Absent where no line holds
+   * the app's words, and from an older home.
+   */
+  choicesSaid: z.array(saidSchema.nullable()).optional(),
   /** Exact retained raw text, disclosed beneath the plain reading when present. */
   details: z.string().optional(),
 });

@@ -1,4 +1,5 @@
 import { shownLineText } from "@shared/attachments";
+import { DECLINE_ACTION_ID } from "@shared/cardLeave";
 import { noteTexts } from "@shared/cardNotes";
 import type { CardMessage, CardObservation, CardObservationKind } from "@shared/cards";
 import { cardWords } from "@shared/cardWords";
@@ -219,7 +220,7 @@ export class TaskTimeline {
     evidence?: readonly CardObservation[],
     events?: TaskEventsRead,
   ): TimelineReading[] {
-    const { placed, records, activityGroups, offers, conversationSaid } = this.collect(
+    const { placed, records, activityGroups, offers, conversationSaid, lineSaid } = this.collect(
       taskId,
       undefined,
       true,
@@ -233,7 +234,12 @@ export class TaskTimeline {
       .map(({ entry, record }) => {
         if (!record) return { entry, text: null };
         switch (record.source) {
-          case "task-event":
+          case "task-event": {
+            // A note its writer saved as a fact reads whole (`eventEntry`), and
+            // its Activity line words it; a summary fact would cut it to one line.
+            const fact = savedSaid(record.event.data?.said)
+              ? undefined
+              : lineSaid.get(record.event.id);
             return {
               entry,
               ...(record.specification
@@ -243,8 +249,12 @@ export class TaskTimeline {
                     textSaid: TIMELINE_BRIEF_REVISED_SAID,
                     details: `${record.event.text}\n\n${JSON.stringify(record.specification, null, 2)}`,
                   }
-                : { text: record.brief ?? this.options.tasks.capture.eventReceipt(record.event) }),
+                : {
+                    ...(fact ? { summarySaid: fact } : {}),
+                    text: record.brief ?? this.options.tasks.capture.eventReceipt(record.event),
+                  }),
             };
+          }
           case "card-message":
             return { entry, text: shownLineText(record.message) };
           case "session-action":
@@ -269,6 +279,10 @@ export class TaskTimeline {
             const offer = observation.offerId ? offers.get(observation.offerId) : undefined;
             const summary = observationSummarySaid(observation, offer, asSaid);
             const said = observationSaid(observation, summary);
+            const choicesSaid =
+              observation.kind === "offer"
+                ? offerChoices(observation).map((choice) => choice.said)
+                : [];
             return {
               entry,
               summarySaid: summary,
@@ -279,6 +293,7 @@ export class TaskTimeline {
                 said,
               ),
               ...(said ? { textSaid: said } : {}),
+              ...(choicesSaid.some(Boolean) ? { choicesSaid } : {}),
               ...(observation.kind === "action" && observation.payload.frameValue !== undefined
                 ? { details: observation.payload.frameValue }
                 : {}),
@@ -428,6 +443,8 @@ export class TaskTimeline {
     offers: Map<string, OfferObservation>;
     /** Each conversation observation's summary as a fact, by entry id. */
     conversationSaid: Map<string, Said>;
+    /** Each Activity line's fact (`condenseActivity`), by its event's id. */
+    lineSaid: Map<number, Said>;
   } {
     const { tasks, cards } = this.options;
     const upTo = (id: number, bound: number | undefined) => bound === undefined || id <= bound;
@@ -491,6 +508,7 @@ export class TaskTimeline {
     // The same typed wording owner as the compatible condensed read. An
     // unreferenced older card title stays unknown, never today's title.
     const summaries = new Map<number, string>();
+    const lineSaid = new Map<number, Said>();
     const labels = new Map<string, string>();
     const label = (model: string) => {
       if (!labels.has(model))
@@ -512,8 +530,10 @@ export class TaskTimeline {
         const id = actionIds.get(action as SourcedAction);
         if (id) activityGroups.set(id, row.id);
       }
-      summaries.set(row.id, row.text);
-      for (const folded of row.folded ?? []) summaries.set(folded.id, folded.text);
+      for (const line of [row, ...(row.folded ?? [])]) {
+        summaries.set(line.id, line.text);
+        if (line.said) lineSaid.set(line.id, line.said);
+      }
     }
     const placed = new Map<string, Placed>();
     const eventSummary = (event: TaskEvent) =>
@@ -638,6 +658,7 @@ export class TaskTimeline {
       activityGroups,
       offers,
       conversationSaid,
+      lineSaid,
     };
   }
 }
@@ -787,6 +808,30 @@ const asSaid: CardText = (text, offer) => {
 };
 
 /**
+ * An offer's choices as its plain reading lists them, last: each label as
+ * the card saved it, the default marked recommended, and the fact a window
+ * words the line from - the app's own Decline, a label the app wrote
+ * (`asSaid`), the mark around either or around the author's label - or null
+ * where the line is the author's words alone. A fact whose English is not
+ * the line, as from a catalog that words it otherwise, is left off.
+ */
+function offerChoices(observation: OfferObservation): { text: string; said: Said | null }[] {
+  return observation.payload.actions.map((action) => {
+    const label = action.label ?? action.id;
+    const own: string | SaidPart =
+      action.id === DECLINE_ACTION_ID ? saidPart("cardDecline") : asSaid(label, observation);
+    const filled = typeof own === "string" || englishOf(own) === label ? own : label;
+    const text = action.default ? `${label} (recommended)` : label;
+    const fact = action.default
+      ? said("timelineCardChoiceRecommended", { label: filled })
+      : typeof filled === "string"
+        ? null
+        : filled;
+    return { text, said: fact && englishOf(fact) === text ? fact : null };
+  });
+}
+
+/**
  * Saved words for the window, in English, opening with `said`'s English when
  * the observation has one; agent reads retain the whole typed record. A
  * reading that opens with its summary opens with all of it (`summary`),
@@ -800,9 +845,7 @@ function observationText(
 ): string | null {
   switch (observation.kind) {
     case "offer": {
-      const choices = observation.payload.actions.map(
-        (action) => `${action.label ?? action.id}${action.default ? " (recommended)" : ""}`,
-      );
+      const choices = offerChoices(observation).map((choice) => choice.text);
       return [
         observation.payload.title,
         wordsOf(observation),

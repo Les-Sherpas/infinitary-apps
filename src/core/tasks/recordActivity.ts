@@ -1,3 +1,4 @@
+import { changeSpan } from "@shared/changeSpan";
 import { checkSnapshotSchema, checkSnapshotSummary } from "@shared/checkSnapshot";
 import { reportSummary } from "@shared/feed";
 import { formatNumber } from "@shared/i18n/format";
@@ -6,7 +7,6 @@ import {
   type Said,
   type SaidPart,
   said,
-  saidLine,
   saidPart,
   saidPartSchema,
 } from "@shared/i18n/said";
@@ -16,7 +16,7 @@ import {
   type RoundLines,
   reviewHandoffDataSchema,
 } from "@shared/provenance";
-import { DROP_BEFORE_START, DROPPED_BEFORE_START_ACTIVITY } from "@shared/recordDrop";
+import { DROP_BEFORE_START, DROPPED_BEFORE_START_SAID } from "@shared/recordDrop";
 import { withoutIntentLead } from "@shared/rigor";
 import {
   speaksAsFirstMatesComputer,
@@ -26,8 +26,13 @@ import {
   type TaskEventKind,
   type TaskEventView,
 } from "@shared/tasks";
+import {
+  type MarkedThrough,
+  markedThroughOf,
+  THROUGH_THE_COMMAND,
+  THROUGH_THE_VOICE,
+} from "@shared/through";
 import { commitSchema } from "@shared/workIdentity";
-import { THROUGH_THE_COMMAND, THROUGH_THE_VOICE } from "../askedFromTheCommand";
 import { INFINITARY_COMMAND } from "../integrations/commandWords";
 import type { TaskConcernRelation } from "../storage/taskEventStore";
 import { keptLoadRunInEvent } from "./keptLoadRuns";
@@ -130,7 +135,12 @@ export type ActivityContext = {
  *   (`data.news`); bookkeeping folds, and so does a host note written
  *   before writers declared;
  * - a note its writer saved as a fact (`data.said`) carries the fact
- *   (`said`), so the window words it in its own language;
+ *   (`said`), so the window words it in its own language, and so does each
+ *   line this reading words itself from typed facts: the task's creation,
+ *   its start, a move to another model, the captain's reply or a reply under
+ *   a card, a pull request opened or merged, a close before start. Its
+ *   `text` stays the English agents read; the checks lines and the
+ *   receipts writers saved in English carry no fact;
  * - a status line that does not close the task folds, with any fact it saved;
  * - a `ci` reading with the same result as the last one shown, or with no
  *   change to read, folds;
@@ -210,15 +220,18 @@ export function condenseActivity(
       continue;
     }
     const line = (words: string, fact?: Said): TaskActivityLine => {
-      const text =
-        typeof data.panel === "string"
-          ? `${words} From the ${data.panel} panel.`
-          : data.through === THROUGH_THE_COMMAND
-            ? `${words}${/[.!?]$/.test(words) ? "" : "."} From ${INFINITARY_COMMAND}.`
-            : data.through === THROUGH_THE_VOICE
-              ? `${words}${/[.!?]$/.test(words) ? "" : "."} ${englishOf(said("uiCallSpoken"))}.`
-              : words;
+      const panel = typeof data.panel === "string" ? data.panel : undefined;
+      const through = panel ? undefined : markedThroughOf(data.through);
+      const stop = /[.!?]$/.test(words) ? "" : ".";
+      const text = panel
+        ? `${words} From the ${panel} panel.`
+        : through === THROUGH_THE_COMMAND
+          ? `${words}${stop} From ${INFINITARY_COMMAND}.`
+          : through === THROUGH_THE_VOICE
+            ? `${words}${stop} ${englishOf(said("uiCallSpoken"))}.`
+            : words;
       const span = changeSpan(text, change, changeUrl);
+      const shown = fact && (panel || through ? fromSaid(fact, words, panel, through) : fact);
       return {
         id: event.id,
         at: event.at,
@@ -226,8 +239,7 @@ export function condenseActivity(
         text,
         ...(span ? { change: span } : {}),
         ...saidHere(event),
-        // The saved fact words the line only while the line is its words alone.
-        ...(fact && text === words ? { said: fact } : {}),
+        ...(shown ? { said: shown } : {}),
       };
     };
     const show = (text: string, fact?: Said) => {
@@ -242,16 +254,18 @@ export function condenseActivity(
     const fold = (text: string, fact?: Said) => {
       pending.push(line(text, fact));
     };
+    const showSaid = (fact: Said) => show(englishOf(fact), fact);
     switch (event.kind) {
       case "note": {
         const moved = modelMoveOf(data);
         if (moved) {
-          const words = modelMoveWords({
-            from: moved.from ? modelLabel(moved.from) : undefined,
-            to: modelLabel(moved.to),
-            fallback: moved.fallback,
-          });
-          show(`${words.charAt(0).toUpperCase()}${words.slice(1)}.`);
+          showSaid(
+            modelMoveSaid({
+              from: moved.from ? modelLabel(moved.from) : undefined,
+              to: modelLabel(moved.to),
+              fallback: moved.fallback,
+            }),
+          );
         } else {
           // A note its writer saved as a fact (`data.said`) is worded where it is shown.
           const fact = savedSaid(data.said);
@@ -262,7 +276,9 @@ export function condenseActivity(
       }
       case "status":
         if (data.status === "done" || data.status === "dropped") {
-          show(droppedBeforeStart(event) ?? event.text);
+          const before = droppedBeforeStart(event);
+          if (before) showSaid(before);
+          else show(event.text);
         } else fold(event.text, savedSaid(data.said));
         break;
       case "ci": {
@@ -289,13 +305,10 @@ export function condenseActivity(
           change = label;
           changeUrl = changeUrlOf(data);
         }
-        show(
-          !label
-            ? event.text
-            : typeof data.prNumber === "number"
-              ? `Opened pull request ${label}.`
-              : `Pushed the branch ${label}.`,
-        );
+        if (!label) show(event.text);
+        else if (typeof data.prNumber === "number")
+          showSaid(said("recordOpenedPullRequest", { change: label }));
+        else showSaid(said("recordPushedBranch", { change: label }));
         break;
       }
       case "merged": {
@@ -305,13 +318,24 @@ export function condenseActivity(
           change = changeLabelOf(data);
           changeUrl = changeUrlOf(data);
         }
-        show(change?.startsWith("#") ? `Merged pull request ${change}.` : event.text);
+        if (change?.startsWith("#")) showSaid(said("recordMergedPullRequest", { change }));
+        else show(event.text);
         break;
       }
       case "dispatched": {
-        const who = typeof data.assignee === "string" ? data.assignee : "A crewmate";
-        const model = typeof data.model === "string" && data.model ? data.model : undefined;
-        show(model ? `${who} started on ${modelLabel(model)}.` : `${who} started.`);
+        // The assignee is the name the app gave the crewmate, shown as given.
+        const who = typeof data.assignee === "string" ? data.assignee : undefined;
+        const model =
+          typeof data.model === "string" && data.model ? modelLabel(data.model) : undefined;
+        showSaid(
+          who === undefined
+            ? model
+              ? said("recordStartedCrewmateOn", { model })
+              : said("recordStartedCrewmate")
+            : model
+              ? said("recordStartedOn", { who, model })
+              : said("recordStarted", { who }),
+        );
         break;
       }
       case "steered": {
@@ -323,21 +347,26 @@ export function condenseActivity(
             typeof words === "string" || saidPartSchema.safeParse(words).success
               ? (words as string | SaidPart)
               : englishOf(words);
-          const shown = saidLine(said("recordWaitingDelivery", { words: part }));
-          show(shown.text, shown.said);
+          showSaid(said("recordWaitingDelivery", { words: part }));
         } else if (typeof words === "string") show(words);
-        else {
-          const shown = saidLine(words);
-          show(shown.text, shown.said);
-        }
+        else showSaid(words);
         break;
       }
       case "replied": {
         const title = typeof data.cardId === "string" ? cardTitle(data.cardId) : undefined;
         const named = title ?? (typeof data.title === "string" ? data.title : undefined);
-        const who = event.actor === "firstmate" ? "The first mate" : "The crewmate";
-        const under = named ? ` under "${named}"` : " under a card";
-        show(`${who} replied${under}: ${reportSummary(event.text) || event.text}`);
+        const words = reportSummary(event.text) || event.text;
+        const firstmate = event.actor === "firstmate";
+        showSaid(
+          named
+            ? said(firstmate ? "recordFirstmateReplied" : "recordCrewmateReplied", {
+                title: named,
+                words,
+              })
+            : said(firstmate ? "recordFirstmateRepliedUntitled" : "recordCrewmateRepliedUntitled", {
+                words,
+              }),
+        );
         break;
       }
       case "report": {
@@ -352,6 +381,9 @@ export function condenseActivity(
         show(reportHeadline(event.text, data.summary));
         break;
       }
+      case "created":
+        show(event.text, createdSaid(event.text));
+        break;
       default:
         if (ACTIVITY_PLACES[event.kind] === "folded") fold(event.text);
         else show(event.text);
@@ -557,7 +589,7 @@ function isNews(event: TaskEventView): boolean {
 function replyWords(
   event: TaskEventView,
   cardTitle: (cardId: string) => string | undefined,
-): string | undefined {
+): SaidPart | undefined {
   const span = event.data?.words;
   if (!span || typeof span !== "object") return undefined;
   const { from, to } = span as { from?: unknown; to?: unknown };
@@ -566,12 +598,55 @@ function replyWords(
   }
   const words = event.text.slice(from, to).trim();
   if (event.data?.via === CREWMATE_TAB_VIA) {
-    return words ? `You told the crewmate: ${words}` : "You told the crewmate something.";
+    return words
+      ? saidPart("recordToldCrewmate", { words })
+      : saidPart("recordToldCrewmateSomething");
   }
   const cardId = event.data?.cardId;
   const title = typeof cardId === "string" ? cardTitle(cardId) : undefined;
-  const under = title ? ` under "${title}"` : " under a card";
-  return words ? `You replied${under}: ${words}` : `You replied${under}.`;
+  if (title)
+    return words
+      ? saidPart("recordReplied", { title, words })
+      : saidPart("recordRepliedNoWords", { title });
+  return words
+    ? saidPart("recordRepliedUntitled", { words })
+    : saidPart("recordRepliedNoWordsUntitled");
+}
+
+/**
+ * The receipt `TaskService.create` writes, `created "<title>"`, as a fact
+ * filled with the title it names; undefined for any other words.
+ */
+function createdSaid(text: string): SaidPart | undefined {
+  const title = /^created "(.*)"$/s.exec(text)?.[1];
+  return title === undefined ? undefined : saidPart("recordCreated", { title });
+}
+
+/**
+ * A line's fact once it names the panel, the command or the call's voice a
+ * change came through: the line's own fact fills the longer sentence's
+ * blank, so only one with no message among its fills can (a fill holds one
+ * level); the line then reads in English alone.
+ */
+function fromSaid(
+  fact: Said,
+  words: string,
+  panel: string | undefined,
+  through: MarkedThrough | undefined,
+): Said | undefined {
+  const part = saidPartSchema.safeParse(fact);
+  if (!part.success) return undefined;
+  if (panel) return said("recordFromPanel", { words: part.data, panel });
+  const stopped = /[.!?]$/.test(words);
+  if (through === THROUGH_THE_VOICE)
+    return said(stopped ? "recordFromVoice" : "recordFromVoiceStop", {
+      words: part.data,
+      spoken: saidPart("uiCallSpoken"),
+    });
+  return said(stopped ? "recordFromCommand" : "recordFromCommandStop", {
+    words: part.data,
+    command: INFINITARY_COMMAND,
+  });
 }
 
 /**
@@ -648,6 +723,14 @@ export function modelMoveWords(move: { from?: string; to: string; fallback: bool
     : `Moved from ${move.from} to ${move.to}`;
 }
 
+/** A move to another model as its Activity line, a sentence `modelMoveWords` says. */
+function modelMoveSaid(move: { from?: string; to: string; fallback: boolean }): SaidPart {
+  if (!move.from) return saidPart("recordMovedTo", { to: move.to });
+  return move.fallback
+    ? saidPart("recordMovedAfterSafeguards", { from: move.from, to: move.to })
+    : saidPart("recordMovedFromTo", { from: move.from, to: move.to });
+}
+
 /** The observed restart result shared by the timeline, feed and its readers. */
 export const RESTART_RESUMED_WORDS = "Carried on by itself after the app reopened.";
 
@@ -692,39 +775,16 @@ export function reportHeadline(report: string, stored?: unknown): string {
   return reportSummary(report) || (typeof stored === "string" && stored) || report;
 }
 
-function droppedBeforeStart(event: TaskEventView): string | null {
+function droppedBeforeStart(event: TaskEventView): Said | null {
   const data = event.data ?? {};
   if (data[DROP_BEFORE_START] === true && event.actor === "captain" && data.status === "dropped") {
-    return DROPPED_BEFORE_START_ACTIVITY;
+    return DROPPED_BEFORE_START_SAID;
   }
   return null;
 }
 
 function changeUrlOf(data: Record<string, unknown>): string | undefined {
   return typeof data.prUrl === "string" ? data.prUrl : undefined;
-}
-
-/**
- * Where a line's words name a change by its label (`#612`, or a branch's
- * name): the label as a whole token, with "pull request " or "PR " just
- * before it, so the link reads as the words the line says. Only a change
- * with a page on the web, and only its first mention.
- */
-export function changeSpan(
-  text: string,
-  label: string | undefined,
-  url: string | undefined,
-): TaskActivityLine["change"] {
-  if (!label || !url || !/^https:\/\//.test(url)) return undefined;
-  for (let at = text.indexOf(label); at >= 0; at = text.indexOf(label, at + 1)) {
-    const before = text[at - 1];
-    const after = text[at + label.length];
-    if (before && /[\w#/-]/.test(before)) continue;
-    if (after && /[\w/-]/.test(after)) continue;
-    const lead = /(?:pull request|PR) $/i.exec(text.slice(Math.max(0, at - 13), at));
-    return { url, from: lead ? at - lead[0].length : at, to: at + label.length };
-  }
-  return undefined;
 }
 
 function changeLabelOf(data: Record<string, unknown>): string | undefined {

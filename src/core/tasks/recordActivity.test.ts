@@ -1,8 +1,11 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { inLanguage } from "@shared/i18n/current";
+import { englishOf, wordedLine } from "@shared/i18n/said";
 import { CREWMATE_TAB_VIA } from "@shared/provenance";
 import { DROP_BEFORE_START, DROPPED_BEFORE_START_ACTIVITY } from "@shared/recordDrop";
 import { type TaskActivityLine, type TaskEventView, taskEventKindSchema } from "@shared/tasks";
+import { CAPTAIN_COMMAND, THROUGH_THE_COMMAND, THROUGH_THE_VOICE } from "@shared/through";
 import { describe, expect, it } from "vitest";
 import { CREWMATE_TAB_STEER_LEAD } from "../orchestrator/captainWakes";
 import { renderWake, replyWordsSpan, type TypedWake } from "../orchestrator/wakes";
@@ -528,5 +531,159 @@ describe("the record's condensed activity", () => {
       ]),
     );
     expect(table).toEqual(ACTIVITY_PLACES);
+  });
+});
+
+/** French typography's no-break space, inside « » and before a colon. */
+const NBSP = " ";
+
+// Intent: INF-15271's goal - a task record's Activity tab shows its own event
+// lines, such as created "..." and crewmate started., in the window's
+// language, while agents' reads keep English. Each line the reader words
+// itself carries a fact whose English is the line agents read.
+describe("the record's own event lines in the window's language", () => {
+  const named = (model: string) =>
+    ({
+      "anthropic/claude-opus-5-5": "Claude Opus 5.5",
+      "anthropic/claude-sonnet-5-5": "Claude Sonnet 5.5",
+    })[model] ?? model;
+  const french = (rows: readonly TaskActivityLine[]) =>
+    rows.map((row) => {
+      expect(row.said && englishOf(row.said)).toBe(row.text);
+      return inLanguage("fr", () => wordedLine(row));
+    });
+
+  it("words the task's creation, starts, a model move, replies and its pull request", () => {
+    const tab: TypedWake = {
+      facts: { kind: "crewmate-tab-line", words: "Check the Linux build too." },
+    };
+    const reply: TypedWake = {
+      facts: {
+        kind: "thread-reply",
+        card: { id: "card-7", title: "Keep the queue flush or the retry?" },
+        words: "Which one is faster?",
+      },
+    };
+    const page = "https://github.com/o/r/pull/612";
+    const rows = condenseActivity(
+      [
+        event("created", 'created "Check the practice release on both computers"', {
+          key: "INF-12",
+          kind: "work",
+          status: "queued",
+        }),
+        event("dispatched", "crewmate 12 started on anthropic/claude-opus-5-5", {
+          assignee: "crewmate 12",
+          model: "anthropic/claude-opus-5-5",
+        }),
+        event("dispatched", "started", {}),
+        event(
+          "steered",
+          renderWake(tab),
+          { via: CREWMATE_TAB_VIA, cardId: null, words: replyWordsSpan(tab) },
+          "captain",
+        ),
+        event("note", "Moved from Opus 5.5 to Sonnet 5.5", {
+          servedModel: "anthropic/claude-sonnet-5-5",
+          from: "anthropic/claude-opus-5-5",
+        }),
+        event(
+          "steered",
+          renderWake(reply),
+          { via: "thread", cardId: "card-7", words: replyWordsSpan(reply) },
+          "captain",
+        ),
+        event(
+          "replied",
+          "The flush is faster by a minute on the Mac.",
+          { cardId: "card-7" },
+          "crewmate",
+        ),
+        event("replied", "Merge the flush first.", {}, "firstmate"),
+        event("pr_opened", `PR #612 ${page}`, { prNumber: 612, changeLabel: "#612", prUrl: page }),
+        event("merged", `Merged #612 on GitHub. ${page}`, { status: "done", reason: "merged" }),
+      ],
+      named,
+      {
+        cardTitle: (cardId) =>
+          cardId === "card-7" ? "Keep the queue flush or the retry?" : undefined,
+      },
+    );
+    expect(french(rows)).toEqual([
+      `Tâche créée${NBSP}: «${NBSP}Check the practice release on both computers${NBSP}»`,
+      "crewmate 12 a démarré avec Claude Opus 5.5.",
+      "Un équipier a démarré.",
+      `Vous avez dit à l’équipier${NBSP}: Check the Linux build too.`,
+      "Passage de Claude Opus 5.5 à Claude Sonnet 5.5.",
+      `Vous avez répondu sous «${NBSP}Keep the queue flush or the retry?${NBSP}»${NBSP}: Which one is faster?`,
+      `L’équipier a répondu sous «${NBSP}Keep the queue flush or the retry?${NBSP}»${NBSP}: The flush is faster by a minute on the Mac.`,
+      `Le second a répondu sous une carte${NBSP}: Merge the flush first.`,
+      "Demande de tirage #612 ouverte.",
+      "Demande de tirage #612 fusionnée.",
+    ]);
+  });
+
+  it("words a close before start the captain made through the command, the command named after it", () => {
+    const rows = condenseActivity(
+      [
+        event(
+          "status",
+          "dropped - No longer wanted",
+          {
+            status: "dropped",
+            reason: "cancelled",
+            [DROP_BEFORE_START]: true,
+            through: THROUGH_THE_COMMAND,
+          },
+          "captain",
+        ),
+      ],
+      named,
+    );
+    expect(rows.map((row) => row.text)).toEqual([
+      `${DROPPED_BEFORE_START_ACTIVITY} From ${CAPTAIN_COMMAND}.`,
+    ]);
+    expect(french(rows)).toEqual([
+      `Vous avez fermé cette tâche avant son démarrage. Depuis ${CAPTAIN_COMMAND}.`,
+    ]);
+  });
+
+  it("words a reply a call's voice made under a card, the call named after it", () => {
+    const spoken = (words: string) => {
+      const reply: TypedWake = {
+        facts: {
+          kind: "thread-reply",
+          card: { id: "card-7", title: "Keep the queue flush or the retry?" },
+          words,
+        },
+      };
+      return event(
+        "steered",
+        renderWake(reply),
+        {
+          via: "thread",
+          cardId: "card-7",
+          words: replyWordsSpan(reply),
+          through: THROUGH_THE_VOICE,
+        },
+        "captain",
+      );
+    };
+    const rows = condenseActivity(
+      [spoken("Which one is faster?"), spoken("Merge the flush first")],
+      named,
+      {
+        cardTitle: (cardId) =>
+          cardId === "card-7" ? "Keep the queue flush or the retry?" : undefined,
+      },
+    );
+    expect(rows.map((row) => row.text)).toEqual([
+      'You replied under "Keep the queue flush or the retry?": Which one is faster? Said on a call.',
+      'You replied under "Keep the queue flush or the retry?": Merge the flush first. Said on a call.',
+    ]);
+    expect(french(rows)).toEqual([
+      `Vous avez répondu sous «${NBSP}Keep the queue flush or the retry?${NBSP}»${NBSP}: Which one is faster? Dit pendant un appel.`,
+      `Vous avez répondu sous «${NBSP}Keep the queue flush or the retry?${NBSP}»${NBSP}: Merge the flush first. Dit pendant un appel.`,
+    ]);
   });
 });

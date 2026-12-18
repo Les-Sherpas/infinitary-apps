@@ -6,6 +6,7 @@
   "timelineActorFirstmate": "Записано старпомом",
   "timelineActorUnknown": "Автор неизвестен",
   "timelineBriefRevised": "Постановка задачи изменена.",
+  "timelineCardChoiceRecommended": "{label} (рекомендуется)",
   "timelineCardEffectCompleted": "Её действие выполнено",
   "timelineCardEffectFailed": "Её действие не удалось",
   "timelineCardEffectQueued": "Её действие в очереди",

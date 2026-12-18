@@ -6,6 +6,7 @@
   "timelineActorFirstmate": "Registrado pelo imediato",
   "timelineActorUnknown": "Autor desconhecido",
   "timelineBriefRevised": "O briefing foi revisado.",
+  "timelineCardChoiceRecommended": "{label} (recomendada)",
   "timelineCardEffectCompleted": "O efeito dele foi concluído",
   "timelineCardEffectFailed": "O efeito dele falhou",
   "timelineCardEffectQueued": "O efeito dele está na fila",
