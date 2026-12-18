@@ -1,4 +1,9 @@
-import { CALL_AUDIO_IN_RATE, CALL_AUDIO_OUT_RATE } from "@shared/liveVoice";
+import {
+  CALL_AUDIO_IN_RATE,
+  CALL_AUDIO_OUT_RATE,
+  WAKE_HUM_GAIN,
+  WAKE_HUM_HZ,
+} from "@shared/liveVoice";
 import { loudness } from "../voice/callLevels";
 import captureWorkletUrl from "../voice/captureWorklet.js?url";
 
@@ -199,6 +204,15 @@ export class CallPlayback {
   private next = 0;
   private readonly playing = new Set<AudioBufferSourceNode>();
 
+  /**
+   * Opens the speakers' side of the call and starts the hum, so the device
+   * is on before the first reply. Playing a reply opens them too, if it
+   * comes first.
+   */
+  open(): void {
+    this.output();
+  }
+
   /** The context and the node every piece plays through, which measures what is heard. */
   private output(): { ctx: AudioContext; through: AnalyserNode } {
     const ctx = this.ctx ?? new AudioContext({ sampleRate: CALL_AUDIO_OUT_RATE });
@@ -208,6 +222,15 @@ export class CallPlayback {
       this.heard.fftSize = 1024;
       this.heard.connect(ctx.destination);
       this.samples = new Float32Array(this.heard.fftSize);
+      // Straight to the speakers, past the analyser: the call's meter shows the voice alone.
+      const hum = ctx.createOscillator();
+      hum.type = "sine";
+      hum.frequency.value = WAKE_HUM_HZ;
+      const level = ctx.createGain();
+      level.gain.value = WAKE_HUM_GAIN;
+      hum.connect(level);
+      level.connect(ctx.destination);
+      hum.start();
     }
     return { ctx, through: this.heard };
   }

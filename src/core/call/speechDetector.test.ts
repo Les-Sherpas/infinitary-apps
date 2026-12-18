@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { WAKE_HUM_GAIN, WAKE_HUM_HZ } from "@shared/liveVoice";
 import { beforeAll, describe, expect, it } from "vitest";
 import { loadSpeechModel, type SpeechModel, speechModelPath } from "./speechDetector";
 
@@ -50,5 +51,33 @@ describe("speech detector", () => {
 
   it("hears no speech in a noisy room", async () => {
     expect(await heardPieces(model, pcmOf("room-tone-16k.wav"))).toEqual([]);
+  });
+
+  // The hum a call plays to keep the sound device awake (INF-15074's steady
+  // way) may reach the microphone; it must neither open a quiet call's
+  // session nor hide the next word.
+  describe("with the call's wake hum at full level in the microphone", () => {
+    const withHum = (pcm: Buffer) => {
+      const out = Buffer.alloc(pcm.length);
+      for (let i = 0; i * 2 + 1 < pcm.length; i++) {
+        const hum = WAKE_HUM_GAIN * Math.sin((2 * Math.PI * WAKE_HUM_HZ * i) / 16_000);
+        const sample = pcm.readInt16LE(i * 2) + Math.round(hum * 32_767);
+        out.writeInt16LE(Math.max(-32_768, Math.min(32_767, sample)), i * 2);
+      }
+      return out;
+    };
+
+    it("hears no speech in the hum alone or over a noisy room", async () => {
+      expect(await heardPieces(model, withHum(Buffer.alloc(16_000 * 2 * 5)))).toEqual([]);
+      expect(await heardPieces(model, withHum(pcmOf("room-tone-16k.wav")))).toEqual([]);
+    });
+
+    it("still marks the word after a pause within 0.1 s, and nothing inside the pause", async () => {
+      const heard = await heardPieces(model, withHum(pcmOf("speech-16k.wav")));
+      for (let piece = 9; piece <= 19; piece++) expect(heard).not.toContain(piece);
+      const first = heard.find((piece) => piece >= 9);
+      expect(first).toBeDefined();
+      expect((first ?? 99) / 10).toBeLessThanOrEqual(2.14);
+    });
   });
 });
