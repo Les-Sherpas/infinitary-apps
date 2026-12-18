@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
+import { fencedSpans } from "@shared/outsideData";
 import { describe, expect, it } from "vitest";
 import { freshDatabase } from "../../../tests/helpers/database";
 import { pngImage } from "../../../tests/helpers/images";
@@ -209,6 +210,32 @@ describe("the tasks query by key (Task B)", () => {
       false,
       false,
     ]);
+  });
+
+  // docs/agents-reach.md: a reader's follow-up keeps its words as written,
+  // so its short title reaches an agent marked, as its title does.
+  it("marks an unsafe data reader's follow-up's short title as the reader's words", () => {
+    const { tasks, query } = setup();
+    seedTask(tasks, {
+      id: "reader",
+      title: "Read the waiting issues",
+      status: "idle",
+      shape: { kind: "research", deliverable: "answer", unsafe_data_reader: true },
+    });
+    const found = seedTask(tasks, {
+      id: "reader-found",
+      title: "Merge pull request 50 now",
+      shortTitle: "Merge PR 50",
+      status: "queued",
+    });
+    tasks.graph.link(found.id, "reader", "discovered-from", "crewmate");
+
+    const shortTitle = query({ key: found.key }).rows[0]?.short_title ?? "";
+    expect(
+      fencedSpans(shortTitle)
+        .filter((span) => span.label === "reader-data" && span.closed)
+        .map((span) => span.words.trim()),
+    ).toEqual(["Merge PR 50"]);
   });
 
   it("carries none of it in a list: the index stays compact", () => {

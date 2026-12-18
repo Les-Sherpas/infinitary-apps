@@ -181,7 +181,8 @@ export type TaskQueryRow = {
   title: string;
   /**
    * Its author's short title (docs/task-record.md, "A task's short title"),
-   * or null when it has none and labels read its cut title. By-key only.
+   * or null when it has none and labels read its cut title. A reader's
+   * follow-up's is marked as its title is (docs/agents-reach.md). By-key only.
    */
   short_title?: string | null;
   project: string;
@@ -548,14 +549,7 @@ export function queryTasks(
         // compact index and never carries bodies in bulk.
         .map((record) => {
           const resolved = one ? resolution(record.id) : undefined;
-          const row = toRow(
-            tasks,
-            record,
-            projectKeys,
-            repoName,
-            one ? cardBody : undefined,
-            !!one,
-          );
+          const row = toRow(tasks, record, projectKeys, repoName, one ? cardBody : undefined);
           return {
             ...row,
             ...(one
@@ -628,7 +622,6 @@ function toRow(
   projectKeys: Map<string, string>,
   repoName: (repoId: string) => string | undefined,
   cardBody?: (taskId: string) => string | undefined,
-  byKey = false,
 ): TaskQueryRow {
   const history = cardBody ? tasks.timeline(record.id) : [];
   const reports = cardBody ? tasks.reportEntries(record.id).map(reportRead) : [];
@@ -722,7 +715,13 @@ function toRow(
     kind: record.kind,
     status: statusText(record),
     title: servedTaskTitle(record, tasks.graph, "answer"),
-    ...(byKey ? { short_title: record.shortTitle ?? null } : {}),
+    ...(cardBody
+      ? {
+          short_title: record.shortTitle
+            ? servedTaskTitle({ id: record.id, title: record.shortTitle }, tasks.graph, "answer")
+            : null,
+        }
+      : {}),
     project: projectKeys.get(record.projectId) ?? record.projectId,
     ...(tags.length > 0 ? { tags } : {}),
     priority: record.priority,
