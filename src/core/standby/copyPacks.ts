@@ -17,11 +17,7 @@ import { type Known, knownFile, knownOf } from "./known";
 export type CopyFile = StandbyFile & { abs: string; database: boolean; known?: Known };
 
 /** What a copy stopped meanwhile is answered in place of an order: nothing more is asked of it. */
-export class CopyStopped extends Error {
-  constructor() {
-    super("The copy was stopped.");
-  }
-}
+export class CopyStopped extends Error {}
 
 /**
  * Sends the files a copy lacks for a full copy (docs/devices.md, "A full
