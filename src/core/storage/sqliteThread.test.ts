@@ -1,3 +1,4 @@
+import { appendFileSync, renameSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
@@ -28,5 +29,34 @@ describe("the database thread", () => {
       await thread.close(handle);
     }
     await expect(thread.all(handle, "SELECT 1")).rejects.toThrow("the database is not open");
+  });
+
+  // The journal reads the transcript it indexes on this thread
+  // too, so no read of a growing transcript holds the main thread.
+  it("reads a file's bytes from where it is asked, with the file's inode and size", async () => {
+    const thread = sqliteThread();
+    const dir = scratchDir("infinitary-sqlite-thread-read-");
+    const path = join(dir, "transcript.jsonl");
+    expect(await thread.read(path, 0, 0)).toBeUndefined();
+    expect(await thread.read(join(path, "inside"), 0, 0)).toBeUndefined();
+    writeFileSync(path, "first line\n");
+    appendFileSync(path, "café\n");
+    const { ino, size } = statSync(path);
+    const whole = await thread.read(path, 0, 1024);
+    expect(whole && { ...whole, bytes: Buffer.from(whole.bytes).toString() }).toEqual({
+      ino,
+      size,
+      bytes: "first line\ncafé\n",
+    });
+    const part = await thread.read(path, 6, 4);
+    expect(part && Buffer.from(part.bytes).toString()).toBe("line");
+    expect((await thread.read(path, size, 1024))?.bytes.length).toBe(0);
+    expect((await thread.read(path, size + 10, 1024))?.bytes.length).toBe(0);
+    // A file renamed into the path is a new file: its own inode and size.
+    const other = join(dir, "other.jsonl");
+    writeFileSync(other, "x\n");
+    renameSync(other, path);
+    expect(await thread.read(path, 0, 1024)).toMatchObject({ ino: statSync(path).ino, size: 2 });
+    expect(statSync(path).ino).not.toBe(ino);
   });
 });
