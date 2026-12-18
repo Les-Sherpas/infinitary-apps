@@ -40,7 +40,8 @@ export type Seen =
   | { kind: "call"; on: string | null; quarter: number; tasks: string[]; ids: string[] }
   | { kind: "move"; taskId: string; to: string | null; quarter: number; at: Where }
   | { kind: "pause"; taskId: string; quarter: number; at: Where; text: string; said: Said }
-  | { kind: "resume"; taskId: string; quarter: number; at: Where; text?: string };
+  | { kind: "resume"; taskId: string; quarter: number; at: Where; text?: string }
+  | { kind: "deliver"; taskId: string; quarter: number };
 
 /** What a task stood on when the sweep moved, paused or resumed it. */
 export type Where = TaskFacts & { on: string | null; moving: boolean };
@@ -181,7 +182,9 @@ export function hoursHost(input: {
       else delete shape.hours_watch;
       records.set(taskId, { ...now, shape: shape as TaskRecord["shape"] });
     },
-    deliver: () => {},
+    deliver: (taskId) => {
+      seen.push({ kind: "deliver", taskId, quarter: quarter() });
+    },
     nameOf: (computerId) => (computerId === MINI.computerId ? MINI.name : MACBOOK.name),
   };
   return { sweep: new HoursEnd(host), seen };

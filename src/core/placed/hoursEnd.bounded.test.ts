@@ -130,8 +130,7 @@ function checkRun(seen: Seen[], answered: Answered): void {
   const moves = new Map<string, number>();
   const calls = new Map<string, number>();
   for (const event of seen) {
-    const answer =
-      event.kind === "call" ? undefined : answered.get(`${event.at.on}@${event.quarter}`);
+    const answer = "at" in event ? answered.get(`${event.at.on}@${event.quarter}`) : undefined;
     if (event.kind === "move" || event.kind === "pause") {
       expect(event.at.safePause).toBe(true);
       expect(event.at.automatic && !event.at.kept).toBe(true);
