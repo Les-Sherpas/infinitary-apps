@@ -47,14 +47,15 @@ const OUTSIDE_ACTIONS_FIELDS = [
 ].join(" ");
 
 /**
- * What a task's model, crew speed, Decision cards and cost limit take, which
- * update_task and spawn_crewmate's shape leave here, and what move_task waits
- * for and keeps; read when the captain names one for work, or asks to switch
- * its model or computer.
+ * Task settings and placement details left here by update_task and
+ * spawn_crewmate's shape; move_task also leaves what it waits for and keeps.
  */
 const TASK_SETTINGS_GUIDE = [
   "When the user names a model, pass override_model_id (start_now starts it): it keeps its key and links; never drop it to spawn a replacement. When their words keep started work going on another model, named or described (stronger, cheaper, another provider), override_model_id switches it in place, keeping its cards; with none named, pick from models_by_intelligence_bucket.",
   'override_model_id, on spawn_crewmate\'s shape or update_task: the user-named model, as a key from models_by_intelligence_bucket or app_state read models.offered, provider-qualified if the provider matters. Map their everyday name ("Neon") to that key; when no placed model fits, read the off models first. Two names that fit equally: ask on a card.',
+  "update_task override_model_id: Routes at start, moves started work between turns; empty clears, or ends a switch still waiting for its turn and keeps the model.",
+  "update_task runs_on (also spawn_crewmate's shape.runs_on_ask): automatic (model preference, then eligible answered basis's current work computer, then room).",
+  "update_task repository without project moves it to that repository of its own project, key kept; started work moves only with no commits of its own, as its crewmate reports, and starts again there.",
   `update_task crew_speed: First mate/Decisions stay Standard. Unavailable: explained Standard, same model/account. Offers: ${speedOffersLine(true)}.`,
   "update_task decision_cards: ask waits for them; recommend waits with its crewmate's recommended answers picked; choose takes its crewmate's default action and recommended answers at once and shows a note; project follows the project's.",
   "update_task cost_limit: Number in estimated dollars for task and descendants; none means unlimited; follow inherits nearest answer above, then project, then app.",
