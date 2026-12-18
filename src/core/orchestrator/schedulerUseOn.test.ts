@@ -106,6 +106,21 @@ describe("an Automation rule on a connection limited by Use on", () => {
     expect(updated.standingStarts).toEqual({ reproduce: "start" });
   });
 
+  it("keeps a Settings save of a waiting rule, which sends its spec, and refuses pointing it again", () => {
+    // Settings > Automation sends the rule's whole spec on every save (automationHandlers.ts),
+    // and docs/automation.md, "Events", says any edit but a move or a repoint still lands.
+    const { scheduler, limit, rule } = setup();
+    const saved = rule("home-site");
+    limit(["acme-api"]);
+    const settings = { name: "Triage", spec: saved.spec, projectId: "home-site" };
+    const updated = scheduler.update(saved.id, { ...settings, prompt: "Sort these: {{events}}" });
+    expect(updated.prompt).toBe("Sort these: {{events}}");
+    expect(updated.name).toBe("Triage");
+    expect(() =>
+      scheduler.update(saved.id, { ...settings, prompt: "Sort: {{events}}", reconnect: true }),
+    ).toThrow("Use on");
+  });
+
   it("refuses a put-off card's wait on a limited connection when the card is emitted, since its rule has no project", () => {
     const { scheduler, limit, db, tasks, now } = setup();
     const putOffs = new PutOffs({ now, tasks, cardStore: new CardStore(db), raise: () => {} });

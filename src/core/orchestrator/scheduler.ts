@@ -1191,7 +1191,7 @@ export class Scheduler {
     const nextProject =
       changes.projectId === undefined ? record.projectId : changes.projectId || undefined;
     const project = record.task ? undefined : (nextProject ?? null);
-    const checked = changes.spec ? this.checkEvent(normalized(changes.spec), project) : undefined;
+    const checked = changes.spec ? this.checkEvent(normalized(changes.spec)) : undefined;
     const spec = checked?.spec ?? record.spec;
     // The rule keeps its connection unless the person pointed it at an
     // event again, so an edit never moves it onto a replacement unasked.
@@ -1204,15 +1204,15 @@ export class Scheduler {
       spec.kind !== "event"
         ? undefined
         : repointed || record.spec.kind !== "event"
-          ? (checked?.connection ?? this.checkEvent(spec, project).connection)
+          ? (checked?.connection ?? this.checkEvent(spec).connection)
           : record.connection;
-    // A move to another project is checked against the kept connection's Use on; any other edit is not, so a
-    // From now on tick still lands on a rule the limit leaves waiting.
+    // Only pointing the rule at an event or moving it to another project is checked against Use on.
+    // Settings sends the rule's spec on every save, so a rename, a prompt edit or a From now on
+    // tick on a rule the limit leaves waiting still lands; its looks stay refused (`looksAt`).
     if (
-      !checked &&
       spec.kind === "event" &&
       project !== undefined &&
-      nextProject !== record.projectId
+      (repointed || record.spec.kind !== "event" || nextProject !== record.projectId)
     )
       this.checkEvent(spec, project);
     const prompt = (changes.prompt ?? record.prompt).trim();
