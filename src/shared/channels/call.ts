@@ -47,7 +47,7 @@ export const callChannels = {
     request: z.tuple([]),
     response: liveVoiceViewSchema,
   },
-  /** Whether the first mate's computer runs a build that offers calls: alpha and development builds do. */
+  /** Whether the first mate's computer offers calls: every build does but a stable build from before calls left alpha. */
   "inf:call:shown": {
     effect: "read",
     surface: "core",

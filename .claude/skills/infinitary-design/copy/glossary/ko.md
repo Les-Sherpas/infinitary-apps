@@ -77,6 +77,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | developer console (X's, where a person makes an X app) | 개발자 콘솔 | "X 개발자 콘솔"; X's own labels on it stay English, since its console is English-only. |
 | devices | 기기 | |
 | Diagnostics / Contribution (Sharing) | 진단 / 기여 | The two Sharing switches |
+| dictation / dictation key | 받아쓰기 / 받아쓰기 키 | The key pressed or held to talk; on a call a tap mutes or unmutes. |
 | direction (a standing knowledge entry) | 지침 | Its kinds: instruction 지시, advice 조언 |
 | discard | 폐기, 폐기하다 | |
 | Done / Got it | 완료 / 확인 | |
@@ -149,6 +150,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | model | 모델 | |
 | Models board | 모델 보드 | The board of models under Intelligence in Settings |
 | mount (a FUSE file system's, on Linux) | 마운트 | "마운트 한도" for FUSE's limit. |
+| Mute / Unmute (on a call) | 음소거 / 음소거 해제 | The call controls; 음소거됨 while muted. |
 | Not now | 나중에 | |
 | note (a comment pointed at part of a card) | 메모 | The queued comment, "메모 2개 보내기". |
 | Notifications (the phone's Settings row) | 알림 | Under This phone. |
@@ -240,6 +242,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | task board | 작업 보드 | 보드 alone for the board itself. |
 | task key (a project's task numbering, "INF") | 작업 키 | The project's own key is 프로젝트의 키 |
 | tenant (a Microsoft Entra tenant) | 테넌트 | Microsoft's own Korean word; in the administrator guide's section on the crew's browser. |
+| test call (when a live voice model is picked) | 테스트 통화 | One short call that sends fixed words, not the person's voice. |
 | Text size; Text Size, Control Center (iOS's own names) | 텍스트 크기; 텍스트 크기, 제어 센터 | iOS's own Korean names for the control. |
 | the checks (passed / failed / running) | 검사 (통과 / 실패 / 실행 중) | GitHub's Korean docs call checks 검사; "batch check" is 일괄 검사 |
 | the record (a task's record) | 기록, 작업 기록 | |
@@ -249,6 +252,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | thread | 스레드 | |
 | token (a sign-in token a command prints) | 토큰 | Only in the custom API form, where the person enters a "token command"; elsewhere 로그인 or 키 |
 | token, OAuth, credential | (not used) | 로그인 or 키 instead; "billable tokens" stays 토큰 where English names them |
+| top bar | 상단 막대 | The bar across the top of the window. |
 | turn (one answer a model serves) | 차례 | "이번 차례를 맡을 수 없음". |
 | unsafe data reader | 안전하지 않은 데이터 읽기 작업 | A crewmate that reads words anyone can write. |
 | Usage | 사용량 | |

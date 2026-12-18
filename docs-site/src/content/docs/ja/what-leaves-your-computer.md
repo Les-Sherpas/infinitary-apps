@@ -28,6 +28,8 @@ source:
     "dc02838934dd39d1"
   "#dictation":
     "50cb335e9e7c664b"
+  "#calls-with-your-first-mate":
+    "5a16c3d96ba86241"
   "#diagnostics-the-one-switch-that-sends-to-us":
     "485c88a310d6adaf"
   "#feedback-you-send":
@@ -173,6 +175,15 @@ Infinitary は数時間ごとに、リリースが公開されている場所で
 
 音声入力は、あなたの声をコンピューター上で文字に変えます。
 初めて使うときは、音声モデルを 1 回だけダウンロードする前に確認を求めます。
+
+## 一等航海士との通話 {#calls-with-your-first-mate}
+
+通話は、あなたの声がコンピューターの外に出る唯一の場面です。
+自分で始めた通話の間は、あなたが話す内容、目の前のカードのタイトル・文面・選択肢、一等航海士の音声での返答が、あなた自身のサインインかキーで、選んだライブ音声モデルに送られます：Grok Voice なら xAI、Gemini なら Google、GPT-Live と GPT-Realtime なら OpenAI、Nova Sonic なら Amazon、または OpenRouter で、OpenRouter はそれを xAI に渡します。
+モデルを選ぶと短いテスト通話も 1 回行われますが、送られるのは決まった言葉で、あなたの声ではありません。
+設定 → **インテリジェンス** → **モデル** → **ライブ音声** でそのプロバイダーの承認画面を受け入れるまで、何も送られません。
+Infinitary は、通話で聞き取った言葉と話した言葉を文字としてコンピューターに残し、音声は決して保存しません。
+Gemini キーはコンピューターの[シークレット](/ja/secrets/)に残り、Infinitary はライブモデルの一覧を取得するためと各通話を開くためにだけ、それを Google に送ります。
 
 ## 診断：私たちに送る唯一のスイッチ {#diagnostics-the-one-switch-that-sends-to-us}
 

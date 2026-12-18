@@ -76,6 +76,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | developer console (X's, where a person makes an X app) | console de desenvolvedor | Masculine, "o console de desenvolvedor do X"; X's own labels on it stay English, since its console is English-only. |
 | Devices | Dispositivos | |
 | Diagnostics (Sharing) | Diagnóstico | The Sharing switch's name, also inside sentences: "enquanto Diagnóstico estiver desligado". |
+| dictation / dictation key | ditado / tecla de ditado | The key pressed or held to talk; on a call, tapped to mute or unmute. |
 | direction (a standing instruction in Knowledge) | diretriz | Feminine; "diretrizes" in the plural. |
 | discard | descartar | |
 | draft | rascunho | As in GitHub's Portuguese docs. |
@@ -143,6 +144,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | middle half (Usage, Cost per task) | metade central | The band between the quarter and three-quarter marks of a week's tasks. |
 | model | modelo | |
 | mount (a FUSE file system's, on Linux) | montagem | "limite de montagens" for FUSE's limit. |
+| Mute / Unmute / End call (a call's controls) | Silenciar / Ativar microfone / Encerrar ligação | The buttons a call shows by the message box. |
 | Not now | Agora não | |
 | note (a comment pointed at part of a card) | nota | The queued comment, feminine: "Não enviada", "Enviar 2 notas". |
 | Notifications (the phone's Settings row) | Notificações | Under This phone. |
@@ -233,6 +235,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | task | tarefa | Feminine, so feed lines agree: "Iniciada", "Concluída", "Mesclada". |
 | task board / its lanes | quadro de tarefas / Aguardando você, Backlog, Na fila, Trabalhando, Concluídas · 7 d | |
 | tenant (a Microsoft Entra tenant) | locatário | Microsoft's own Portuguese word ("restrições de locatário"); in the administrator guide's section on the crew's browser. |
+| test call (a live voice model's) | ligação de teste | The one short call that checks a live voice model when it is picked. |
 | Text size; Text Size, Control Center (iOS's own names) | Tamanho do texto; Tamanho do Texto, Central de Controle | iOS's own Portuguese names for the control. |
 | the checks | as verificações | "As verificações passaram", "As verificações falharam", "As verificações estão em execução". |
 | the record (a task's record) | o registro, registro da tarefa | |
@@ -241,6 +244,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | This phone, This iPad (the phone's Settings side) | Este celular; Este iPad | The side of the phone's Settings for the device's own settings; the other side is First mate. |
 | thread (a card's) | conversa | "conversa do cartão". |
 | token, credential (avoided) | login, chave | "tokens" stays only where it means billed model text. |
+| top bar | barra superior | |
 | turn (one answer a model serves) | turno | “atender este turno”. |
 | Turn on / Turn off | Ativar / Desativar | Also for "Turn on…": "Ativar…". |
 | unmerged work | trabalho não mesclado | What another computer still holds when it is removed: "O trabalho não mesclado dele vem primeiro para este computador". |

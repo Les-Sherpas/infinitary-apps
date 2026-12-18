@@ -14,6 +14,8 @@ source:
     "87bff9dba19626ee"
   "#talk-instead-of-typing":
     "3adc744187b46873"
+  "#call-your-first-mate":
+    "c2b0ec240593a315"
   "#answer-it-on-a-card":
     "677d2fa50dbf1d37"
   "#the-whole-conversation":
@@ -99,6 +101,29 @@ No Linux e no Windows, a tecla é o Ctrl direito.
 O que você diz vira texto no seu próprio computador, e você pode editá-lo antes de enviar.
 Você pode falar o quanto precisar: a cada dois minutos, mais ou menos, as palavras até ali entram na mensagem enquanto o Infinitary continua ouvindo. Depois de 20 minutos ele para de ouvir, mantém cada palavra e avisa abaixo da caixa de mensagem; o toque que você quis dar para parar não começa nada novo.
 Para trocar a tecla ou desativar o ditado, use **Ditado** em [Ajustes → Geral](/pt-br/settings/#general).
+
+### Ligar para o seu imediato {#call-your-first-mate}
+
+Em uma ligação, você fala com o seu imediato em voz alta, e ele responde em voz alta.
+Ele sabe qual cartão está à sua frente e faz o que você pede, como faria com uma mensagem digitada.
+
+Primeiro escolha um modelo de voz ao vivo em Ajustes → **Inteligência** → **Modelos** → **Voz ao vivo**.
+A lista mostra as vozes que os seus logins alcançam: o Grok Voice com uma assinatura do Grok, os modelos ao vivo do Gemini com uma chave do Gemini que você adiciona ali, o GPT-Live e o GPT-Realtime com uma [API personalizada](/pt-br/subscriptions-and-quota/#custom-api) que usa a sua chave da OpenAI em `https://api.openai.com/v1`, o Nova Sonic com uma conta do Amazon Bedrock e o Grok Voice pelo OpenRouter.
+A sua primeira escolha de cada provedor mostra o que vai para ele e quem cobra a ligação.
+Cada escolha faz então uma breve ligação de teste, e o modelo só fica se essa ligação funcionar.
+**Desativar as ligações**, no mesmo lugar, esquece a escolha.
+
+Para ligar, pressione o ícone de telefone no fim da caixa de mensagem vazia, ou pressione ⌥⌘C (Ctrl+Alt+C no Linux e no Windows).
+Durante a ligação:
+
+- A caixa de mensagem ganha uma linha com **Encerrar ligação**, o nível da voz, o tempo da ligação e **Silenciar**, e você continua podendo digitar.
+- Toque na tecla de ditado para silenciar ou ativar o microfone; enquanto estiver silenciado, segure-a para falar.
+- Quando os Ajustes ou um [cartão maximizado](/pt-br/cards-and-decisions/#maximizing-a-card) cobrem a caixa de mensagem, a barra superior mantém o tempo da ligação, **Silenciar** e **Encerrar ligação**.
+- O que você disse e o que o seu imediato responde aparecem acima da caixa de mensagem e ficam na conversa como texto; o som nunca é guardado.
+
+Pressione **Encerrar ligação**, ou ⌥⌘C de novo, para desligar; Esc nunca encerra uma ligação.
+Se uma ligação cair ou não conseguir começar, uma linha abaixo da caixa de mensagem diz o porquê, com um botão para o que fazer em seguida.
+O que uma ligação envia, e para quem, está em [O que sai do seu computador](/pt-br/what-leaves-your-computer/#calls-with-your-first-mate).
 
 ### Responder em um cartão {#answer-it-on-a-card}
 

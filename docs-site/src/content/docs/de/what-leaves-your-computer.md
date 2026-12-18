@@ -28,6 +28,8 @@ source:
     "dc02838934dd39d1"
   "#dictation":
     "50cb335e9e7c664b"
+  "#calls-with-your-first-mate":
+    "5a16c3d96ba86241"
   "#diagnostics-the-one-switch-that-sends-to-us":
     "485c88a310d6adaf"
   "#feedback-you-send":
@@ -166,6 +168,15 @@ Siehe [Infinitary aktualisieren und entfernen](/de/update-and-remove/).
 
 Das Diktat verwandelt deine Stimme auf deinem Computer in Worte.
 Bei der ersten Nutzung fragt es, bevor es einmalig sein Sprachmodell herunterlädt.
+
+## Anrufe mit deinem ersten Offizier {#calls-with-your-first-mate}
+
+Ein Anruf ist das einzige Mal, dass deine Stimme deinen Computer verlässt.
+Während ein Anruf läuft, den du gestartet hast, gehen das, was du sagst, Titel, Text und Auswahlmöglichkeiten der Karte vor dir sowie die gesprochenen Antworten deines ersten Offiziers mit deiner eigenen Anmeldung oder deinem Schlüssel an das Live-Sprachmodell, das du gewählt hast: an xAI für Grok Voice, an Google für Gemini, an OpenAI für GPT-Live und GPT-Realtime, an Amazon für Nova Sonic oder an OpenRouter, das sie an xAI weitergibt.
+Beim Wählen eines Modells läuft außerdem ein kurzer Testanruf, der feste Worte sendet, nicht deine Stimme.
+Nichts wird gesendet, bevor du den Bestätigungsbildschirm dieses Anbieters unter Einstellungen → **Intelligenz** → **Modelle** → **Live-Sprache** akzeptiert hast.
+Infinitary bewahrt die gehörten und gesprochenen Worte als Text auf deinem Computer auf, den Ton aber nie.
+Ein Gemini-Schlüssel bleibt in [Geheimnisse](/de/secrets/) auf deinem Computer, und Infinitary sendet ihn nur an Google, um dessen Live-Modelle aufzulisten und jeden Anruf zu öffnen.
 
 ## Diagnose, der eine Schalter, der etwas an uns sendet {#diagnostics-the-one-switch-that-sends-to-us}
 

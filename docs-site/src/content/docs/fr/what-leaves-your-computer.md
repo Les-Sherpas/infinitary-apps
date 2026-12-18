@@ -28,6 +28,8 @@ source:
     "dc02838934dd39d1"
   "#dictation":
     "50cb335e9e7c664b"
+  "#calls-with-your-first-mate":
+    "5a16c3d96ba86241"
   "#diagnostics-the-one-switch-that-sends-to-us":
     "485c88a310d6adaf"
   "#feedback-you-send":
@@ -166,6 +168,15 @@ Voir [Mettre à jour et supprimer Infinitary](/fr/update-and-remove/).
 
 La dictée transforme votre voix en mots sur votre ordinateur.
 La première fois que vous l’utilisez, elle demande avant de télécharger une fois son modèle vocal.
+
+## Les appels avec votre second {#calls-with-your-first-mate}
+
+Un appel est le seul moment où votre voix quitte votre ordinateur.
+Pendant un appel que vous avez lancé, ce que vous dites, le titre, le texte et les choix de la carte devant vous, ainsi que les réponses parlées de votre second, vont au modèle de voix en direct que vous avez choisi, avec votre propre connexion ou clé : à xAI pour Grok Voice, à Google pour Gemini, à OpenAI pour GPT-Live et GPT-Realtime, à Amazon pour Nova Sonic, ou à OpenRouter, qui les transmet à xAI.
+Choisir un modèle passe aussi un court appel de test, qui envoie des mots fixes, pas votre voix.
+Rien ne part tant que vous n’avez pas accepté l’écran d’approbation de ce fournisseur dans Réglages → **Intelligence** → **Modèles** → **Voix en direct**.
+Infinitary garde sur votre ordinateur, sous forme de texte, les mots entendus et dits, et ne garde jamais le son.
+Une clé Gemini reste sur votre ordinateur, dans [Secrets](/fr/secrets/), et Infinitary ne l’envoie qu’à Google, pour lister ses modèles en direct et ouvrir chaque appel.
 
 ## Diagnostics, le seul interrupteur qui nous envoie quelque chose {#diagnostics-the-one-switch-that-sends-to-us}
 

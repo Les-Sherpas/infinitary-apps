@@ -14,6 +14,8 @@ source:
     "87bff9dba19626ee"
   "#talk-instead-of-typing":
     "3adc744187b46873"
+  "#call-your-first-mate":
+    "c2b0ec240593a315"
   "#answer-it-on-a-card":
     "677d2fa50dbf1d37"
   "#the-whole-conversation":
@@ -99,6 +101,29 @@ description: 你的大副是誰、會做什麼和不做什麼、怎麼跟它說�
 你說的話會在你的電腦上轉成文字，送出前你可以先編輯。
 你想說多久都可以：大約每兩分鐘，已說的話就會填入訊息，Infinitary 繼續聽。20 分鐘後它停止聆聽，保留你說的每句話，並在訊息框下方說明；你本想用來停止的那次按鍵不會開始新的錄音。
 要更換按鍵或關閉聽寫，請使用[設定 → 一般](/zh-hant/settings/#general)中的「**聽寫**」。
+
+### 呼叫你的大副 {#call-your-first-mate}
+
+通話時，你出聲跟大副說話，它也會出聲回答。
+它知道你面前是哪張卡片，並會像處理打字送出的訊息一樣，照你說的去做。
+
+先在設定 → **智慧** → **模型** → **即時語音** 中選擇一個即時語音模型。
+這裡會列出你的登入能用到的語音：有 Grok 訂閱方案時是 Grok Voice，有你在這裡加入的 Gemini 金鑰時是 Gemini 的即時模型，有在 `https://api.openai.com/v1` 使用你的 OpenAI 金鑰的[自訂 API](/zh-hant/subscriptions-and-quota/#custom-api)時是 GPT-Live 和 GPT-Realtime，有 Amazon Bedrock 帳號時是 Nova Sonic，以及透過 OpenRouter 的 Grok Voice。
+你第一次選擇某個供應商的模型時，會顯示傳送給它的內容，以及由誰為通話計費。
+之後每次選擇都會進行一次簡短的測試通話，只有這次通話成功，這個模型才會保留。
+同一個地方的「**關閉通話**」會清除選好的模型。
+
+要開始通話，請按一下空白訊息框尾端的電話按鈕，或按 ⌥⌘C（Linux 和 Windows 上是 Ctrl+Alt+C）。
+通話期間：
+
+- 訊息框會多出一列，包括「**結束通話**」、音量指示、通話時間和「**靜音**」，你仍然可以打字。
+- 輕按聽寫鍵可以靜音或取消靜音；靜音時，按住它就能說話。
+- 當設定或[放大的卡片](/zh-hant/cards-and-decisions/#maximizing-a-card)遮住訊息框時，頂端列會保留通話時間、「**靜音**」和「**結束通話**」。
+- 你說的話和大副的回覆會顯示在訊息框上方，並以文字留在對話中；聲音從不保存。
+
+按「**結束通話**」或再按一次 ⌥⌘C 就能掛斷；按 Esc 絕不會結束通話。
+如果通話中斷或無法開始，訊息框下方會有一行說明原因，並附上下一步該做什麼的按鈕。
+通話會傳送什麼、傳給誰，請參閱[哪些東西會離開你的電腦](/zh-hant/what-leaves-your-computer/#calls-with-your-first-mate)。
 
 ### 在卡片上回答 {#answer-it-on-a-card}
 

@@ -91,6 +91,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | developer console (X's, where a person makes an X app) | консоль разработчика | Feminine, «консоль разработчика X»; X's own labels on it stay English, since its console is English-only. |
 | Devices | Устройства | |
 | Diagnostics / Contribution (Sharing) | Диагностика / Вклад | The two Sharing switches; what Diagnostics sends is "диагностические данные". |
+| dictation / dictation key | диктовка / клавиша диктовки | The key pressed or held to talk; on a call, tapped to mute or unmute. |
 | direction (a standing knowledge entry) | указание | Kept apart from its kinds: instruction "инструкция", advice "совет". |
 | discard | отбросить | |
 | Done / Got it | Готово / Понятно | |
@@ -172,6 +173,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | Models board | Доска моделей | The board of models under Интеллект in Settings. |
 | mount (a FUSE file system's, on Linux) | монтирование | "предел монтирований" for FUSE's limit. |
 | move (a task or a project to another computer) | перенос / перенести | |
+| Mute / Unmute / End call (a call's controls) | Выключить микрофон / Включить микрофон / Завершить звонок | The buttons a call shows by the message box; "Микрофон выключен" for Muted. |
 | Not now | Не сейчас | |
 | note (a comment pointed at part of a card) | пометка | The queued comment, "Отправить 2 пометки"; a note card stays "заметка". |
 | Notifications (the phone's Settings row) | Уведомления | Under This phone. |
@@ -263,6 +265,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | task board | доска задач | "Доска" alone for the board itself. |
 | task key (a project's task numbering, "INF") | префикс задач | Kept apart from "ключ", which unlocks something. |
 | tenant (a Microsoft Entra tenant) | клиент | Microsoft's own Russian word ("ограничения клиентов"); in the administrator guide's section on the crew's browser. |
+| test call (a live voice model's) | тестовый звонок | The one short call that checks a live voice model when it is picked. |
 | Text size; Text Size, Control Center (iOS's own names) | Размер текста; Размер текста, Пункт управления | iOS's own Russian names for the control. |
 | the checks | проверки | |
 | the checks are running | проверки выполняются | |
@@ -275,6 +278,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | This phone, This iPad (the phone's Settings side) | Этот телефон; Этот iPad | The side of the phone's Settings for the device's own settings; the other side is First mate. |
 | thread (a card's replies) | переписка | Kept apart from "ветка", a branch. |
 | token (a sign-in token a command prints) | токен | Only in the custom API form; "токены" also for counted model tokens. |
+| top bar | верхняя панель | "на верхней панели". |
 | turn (a first mate's or crewmate's) | ход | "Шаг" stays for a step. |
 | unsafe data reader | читатель небезопасных данных | A crewmate that reads words anyone can write. |
 | Usage | Использование | |

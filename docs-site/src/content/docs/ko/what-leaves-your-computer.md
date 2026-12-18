@@ -28,6 +28,8 @@ source:
     "dc02838934dd39d1"
   "#dictation":
     "50cb335e9e7c664b"
+  "#calls-with-your-first-mate":
+    "5a16c3d96ba86241"
   "#diagnostics-the-one-switch-that-sends-to-us":
     "485c88a310d6adaf"
   "#feedback-you-send":
@@ -172,6 +174,15 @@ Infinitary는 몇 시간마다 릴리스가 게시되는 곳에서 새 버전이
 
 받아쓰기는 컴퓨터 안에서 목소리를 글로 바꿔요.
 처음 쓸 때 음성 모델을 한 번 내려받기 전에 물어봐요.
+
+## 일등항해사와의 통화 {#calls-with-your-first-mate}
+
+통화는 선장님의 목소리가 컴퓨터 밖으로 나가는 유일한 때예요.
+선장님이 시작한 통화가 이어지는 동안에는 선장님이 하는 말, 앞에 있는 카드의 제목·내용·선택지, 일등항해사가 말로 한 답이 선장님 자신의 로그인이나 키로 선장님이 고른 실시간 음성 모델에 가요: Grok Voice는 xAI로, Gemini는 Google로, GPT-Live와 GPT-Realtime은 OpenAI로, Nova Sonic은 Amazon으로, 또는 OpenRouter로 가고 OpenRouter는 이를 xAI에 넘겨요.
+모델을 고를 때도 짧은 테스트 통화를 한 번 거는데, 이때는 선장님의 목소리가 아니라 정해진 말을 보내요.
+설정 → **지능** → **모델** → **실시간 음성**에서 그 제공자의 승인 화면을 수락하기 전까지는 아무것도 가지 않아요.
+Infinitary는 통화에서 듣고 말한 내용을 컴퓨터에 텍스트로 남기고, 소리는 절대 보관하지 않아요.
+Gemini 키는 컴퓨터의 [비밀 정보](/ko/secrets/)에 남고, Infinitary는 실시간 모델 목록을 가져오고 각 통화를 열 때만 이 키를 Google에 보내요.
 
 ## 진단, 저희에게 보내는 단 하나의 스위치 {#diagnostics-the-one-switch-that-sends-to-us}
 
