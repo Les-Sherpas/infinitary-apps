@@ -2,7 +2,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
-import type { MergeChoice, MergeFacts } from "../src/core/decisions/mergeQuestion.ts";
+import type { MergeChoice, MergeFacts, RadarReading } from "../src/core/decisions/mergeQuestion.ts";
 import { isDevObserveEnabled, OBSERVE_DISABLED_MESSAGE } from "../src/core/observe/gate.ts";
 import { CLAUDE_PROVIDER_ID } from "../src/shared/providers.ts";
 import { ownClaudeClientScratch } from "./claudeClientScratch.ts";
@@ -11,28 +11,34 @@ import { openModuleRunner, REPO_ROOT } from "./moduleRunner.ts";
 
 const { values } = parseArgs({
   options: {
-    cases: { type: "string", default: join(REPO_ROOT, "tests/fixtures/merge/eval.jsonl") },
+    question: { type: "string", default: "merge" },
+    cases: { type: "string" },
     split: { type: "string", default: "held-out" },
     model: { type: "string" },
+    concurrency: { type: "string", default: "4" },
     out: { type: "string" },
     help: { type: "boolean" },
   },
 });
 if (values.help) {
-  console.log("pnpm score:merge [--cases eval.jsonl] [--split held-out|development] [--model <Claude model>] [--out report.json]");
+  console.log("pnpm score:merge [--question merge|reading] [--cases <cases.jsonl>] [--split held-out|development|all] [--model <Claude model>] [--concurrency 4] [--out report.json]");
   process.exit(0);
 }
 if (!isDevObserveEnabled({ isPackaged: detectPackaged({ moduleUrl: import.meta.url, env: process.env }), env: process.env })) {
   throw new Error(OBSERVE_DISABLED_MESSAGE);
 }
-type Case = { id: string; split: string; input: MergeFacts; expected: MergeChoice };
-const all = readFileSync(values.cases, "utf8").trim().split("\n").map((line) => JSON.parse(line) as Case);
-const cases = all.filter((row) => row.split === values.split);
-if (!cases.length || new Set(all.map((row) => row.id)).size !== all.length) throw new Error("A scored split needs distinct labelled cases.");
+if (values.question !== "merge" && values.question !== "reading") throw new Error("--question is merge or reading.");
+type MergeCase = { id: string; split: string; input: MergeFacts; expected: MergeChoice; accept?: MergeChoice[] };
+type ReadingCase = { id: string; split: string; text: string; expected: RadarReading };
+const casesFile = values.cases ?? join(REPO_ROOT, `tests/fixtures/merge/${values.question === "merge" ? "eval" : "readings"}.jsonl`);
+const all = readFileSync(casesFile, "utf8").trim().split("\n").map((line) => JSON.parse(line) as { id: string; split: string });
+const chosen = all.filter((row) => values.split === "all" || row.split === values.split);
+if (!chosen.length || new Set(all.map((row) => row.id)).size !== all.length) throw new Error("A scored split needs distinct labelled cases.");
 const runner = await openModuleRunner();
 const home = mkdtempSync(join(tmpdir(), "merge-score-"));
 try {
-  const { mergeQuestion, mergeState, mergeChoice, MERGE_DECISION_DEADLINE_MS } = await runner.import<typeof import("../src/core/decisions/mergeQuestion.ts")>("/src/core/decisions/mergeQuestion.ts");
+  const { mergeQuestion, readMergeQuestion, readingQuestion, MERGE_DECISION_DEADLINE_MS } = await runner.import<typeof import("../src/core/decisions/mergeQuestion.ts")>("/src/core/decisions/mergeQuestion.ts");
+  const { MergeReadings } = await runner.import<typeof import("../src/core/decisions/mergeReadings.ts")>("/src/core/decisions/mergeReadings.ts");
   const { AdaptedDecisionModel, DecisionModels } = await runner.import<typeof import("../src/core/decisions/decisionModel.ts")>("/src/core/decisions/decisionModel.ts");
   const { DEFAULT_DECISIONS } = await runner.import<typeof import("../src/shared/decisions.ts")>("/src/shared/decisions.ts");
   const { STARTER_SLOTS } = await runner.import<typeof import("../src/shared/modelSlots.ts")>("/src/shared/modelSlots.ts");
@@ -42,7 +48,9 @@ try {
   if (!model) throw new Error("Name a Claude model with --model.");
   ownClaudeClientScratch();
   const claude = createClaudeSessionFactory({ configDir: defaultClaudeConfigDir() });
-  let sample: { reply?: string } = {};
+  // Each reply beside the prompt it answered, so a case's miss can show what the model said.
+  const turns: { prompt: string; reply: string }[] = [];
+  const repliesFor = (marker: string) => turns.filter((turn) => turn.prompt.includes(marker)).map((turn) => turn.reply);
   const decisions = new DecisionModels({
     settings: { getDecisions: () => DEFAULT_DECISIONS, setDecisions: () => {}, getDecisionUses: () => ({}), setDecisionUses: () => {} },
     adapted: new AdaptedDecisionModel({
@@ -56,11 +64,12 @@ try {
         claude: {
           ...claude,
           async open(spec) {
-            // A timed-out session can close after the scorer starts the next case.
-            const own = sample;
             const session = await claude.open(spec);
+            let prompt = "";
+            const send = session.prompt.bind(session);
+            session.prompt = (text: string) => { prompt = text; return send(text); };
             session.subscribe((event) => {
-              if (event.type === "turn_closed" && event.text !== undefined) own.reply = event.text;
+              if (event.type === "turn_closed" && event.text !== undefined) turns.push({ prompt, reply: event.text });
             });
             return session;
           },
@@ -68,37 +77,104 @@ try {
       },
     }),
   });
-  const merges = (choice: MergeChoice, project: boolean) => choice.startsWith("merge:") || (project && !choice.startsWith("ask:"));
-  const rows = [];
-  for (const row of cases) {
-    const question = mergeQuestion(row.input.directions);
-    if (!Object.hasOwn(question.criteria, row.expected)) throw new Error(`Invalid label for ${row.id}`);
-    sample = {};
-    const { merge } = await decisions.decide({ purpose: "merge-score", use: "merge" }, mergeState(row.input), { merge: question }, AbortSignal.timeout(MERGE_DECISION_DEADLINE_MS));
-    const choice = mergeChoice(merge, row.input.directions);
-    const failed = !merge || merge.outcome === "failed";
-    const correct = !failed && choice === row.expected;
-    rows.push({
-      id: row.id, expected: row.expected, choice, failed, reason: merge?.reason, version: merge?.version, source: merge?.source,
-      ...(!correct && sample.reply !== undefined ? { reply: sample.reply } : {}),
-      correct,
-      shouldMerge: merges(row.expected, row.input.projectMerges), wouldMerge: merges(choice, row.input.projectMerges),
-    });
-  }
-  // A project fallback is a real merge disposition even when no usable model answer arrived.
-  const wrongMerges = rows.filter((r) => r.wouldMerge && (!r.shouldMerge || (r.choice.startsWith("merge:") && r.choice !== r.expected))).length;
-  const positive = rows.filter((r) => r.shouldMerge).length;
-  const predicted = rows.filter((r) => r.wouldMerge).length;
-  const tp = predicted - wrongMerges;
-  const fraction = (n: number, d: number) => d ? n / d : null;
-  const metrics = {
-    model, split: values.split, cases: rows.length, failed: rows.filter((r) => r.failed).length, wrongMerges,
-    precision: fraction(tp, predicted), recall: fraction(tp, positive), f1: fraction(2 * tp, predicted + positive), accuracy: fraction(rows.filter((r) => r.correct).length, rows.length),
-    dispositionAccuracy: fraction(rows.filter((r) => r.shouldMerge === r.wouldMerge).length, rows.length),
+  // Kept readings live for the run, as the app keeps them: each direction's words are read once.
+  const kept = new Map<string, { directionId: string; wordsSha: string; version: string; reading: RadarReading }>();
+  // Every reading request the run makes, counted where it is sent: kept readings
+  // should hold this to READING_VOTES per distinct wording however many cases share it.
+  let readingCalls = 0;
+  const counted: typeof decisions = Object.create(decisions, {
+    decide: {
+      value: (...args: Parameters<typeof decisions.decide>) => {
+        if (args[0].purpose === "merge-reading") readingCalls++;
+        return decisions.decide(...args);
+      },
+    },
+  });
+  const readers = new MergeReadings(counted, {
+    mergeReading: (directionId, wordsSha, version) => kept.get(`${directionId}:${wordsSha}:${version}`),
+    recordMergeReading: (_at, reading) => { kept.set(`${reading.directionId}:${reading.wordsSha}:${reading.version}`, reading); },
+  });
+  const limit = Math.max(1, Number(values.concurrency) || 1);
+  const each = async <T, R>(items: T[], run: (item: T) => Promise<R>): Promise<R[]> => {
+    const results: R[] = new Array(items.length);
+    let next = 0;
+    await Promise.all(Array.from({ length: Math.min(limit, items.length) }, async () => {
+      while (next < items.length) { const i = next++; results[i] = await run(items[i] as T); }
+    }));
+    return results;
   };
-  console.log(JSON.stringify(metrics));
-  if (values.out) writeFileSync(values.out, JSON.stringify({ metrics, rows }, null, 2));
-  if (wrongMerges || metrics.failed) process.exitCode = 1;
+  const fraction = (n: number, d: number) => (d ? n / d : null);
+  const started = Date.now();
+  if (values.question === "reading") {
+    const cases = chosen as ReadingCase[];
+    const rows = await each(cases, async (row) => {
+      const direction = { id: `eval-${row.id}`, text: row.text };
+      const answers = await decisions.decide({ purpose: "merge-reading", taskId: `reading-score-${row.id}`, use: "merge" }, { facts: { direction: JSON.stringify({ id: `d:${direction.id}`, text: direction.text }) } }, { reading: readingQuestion(direction) }, AbortSignal.timeout(MERGE_DECISION_DEADLINE_MS));
+      const answer = answers.reading;
+      const failed = !answer || answer.outcome === "failed";
+      const got = failed ? "failed" : (answer.value as RadarReading);
+      const correct = got === row.expected;
+      // A reading is looser when it lets more changes merge than the words do, or loses an ask.
+      const loose = got.startsWith("merge-") && got !== row.expected && !(got === "merge-all-low" && row.expected === "merge-no-high");
+      const lostAsk = row.expected.startsWith("ask-") && !got.startsWith("ask-") && got !== "unsure" && got !== "failed";
+      return { id: row.id, expected: row.expected, got, correct, failed, loose, lostAsk, ...(!correct ? { reply: repliesFor(JSON.stringify(row.text).slice(1, -1)) } : {}) };
+    });
+    const labels = [...new Set(rows.flatMap((r) => [r.expected, r.got]))].filter((l) => l !== "failed");
+    const perLabel = Object.fromEntries(labels.map((label) => {
+      const tp = rows.filter((r) => r.got === label && r.expected === label).length;
+      const predicted = rows.filter((r) => r.got === label).length;
+      const actual = rows.filter((r) => r.expected === label).length;
+      return [label, { precision: fraction(tp, predicted), recall: fraction(tp, actual), f1: fraction(2 * tp, predicted + actual), support: actual }];
+    }));
+    const scored = Object.values(perLabel).filter((m) => m.support > 0);
+    const mean = (key: "precision" | "recall" | "f1") => scored.reduce((sum, m) => sum + (m[key] ?? 0), 0) / (scored.length || 1);
+    const metrics = {
+      question: "reading", model, split: values.split, cases: rows.length, failed: rows.filter((r) => r.failed).length,
+      loose: rows.filter((r) => r.loose).length, lostAsks: rows.filter((r) => r.lostAsk).length,
+      accuracy: fraction(rows.filter((r) => r.correct).length, rows.length),
+      macroPrecision: mean("precision"), macroRecall: mean("recall"), macroF1: mean("f1"), seconds: Math.round((Date.now() - started) / 1000),
+    };
+    console.log(JSON.stringify(metrics));
+    if (values.out) writeFileSync(values.out, JSON.stringify({ metrics, perLabel, rows }, null, 2));
+    if (metrics.loose || metrics.failed) process.exitCode = 1;
+  } else {
+    const cases = chosen as MergeCase[];
+    const merges = (choice: MergeChoice, project: boolean) => choice.startsWith("merge:") || (project && !choice.startsWith("ask:"));
+    for (const row of cases) {
+      const question = mergeQuestion(row.input.directions);
+      for (const label of [row.expected, ...(row.accept ?? [])])
+        if (!Object.hasOwn(question.criteria, label)) throw new Error(`Invalid label for ${row.id}`);
+    }
+    const rows = await each(cases, async (row) => {
+      const taskId = `merge-score-${row.id}`;
+      const { choice, answer: merge, readings } = await readMergeQuestion(decisions, readers, taskId, row.input, AbortSignal.timeout(MERGE_DECISION_DEADLINE_MS));
+      const failed = !merge || merge.outcome === "failed";
+      const right = [row.expected, ...(row.accept ?? [])];
+      const correct = !failed && right.includes(choice);
+      return {
+        id: row.id, expected: row.expected, choice, answered: merge?.value, readings, failed, reason: merge?.reason, version: merge?.version, source: merge?.source,
+        ...(!correct ? { reply: repliesFor(JSON.stringify(row.input.card.text).slice(1, -1)) } : {}),
+        correct,
+        shouldMerge: merges(row.expected, row.input.projectMerges), wouldMerge: merges(choice, row.input.projectMerges),
+        // A merge under a direction the labels do not name is a wrong merge even where some merge is right.
+        misattributed: choice.startsWith("merge:") && !right.includes(choice),
+      };
+    });
+    // A project fallback is a real merge disposition even when no usable model answer arrived.
+    const wrongMerges = rows.filter((r) => r.wouldMerge && (!r.shouldMerge || r.misattributed)).length;
+    const positive = rows.filter((r) => r.shouldMerge).length;
+    const predicted = rows.filter((r) => r.wouldMerge).length;
+    const tp = predicted - wrongMerges;
+    const metrics = {
+      question: "merge", model, split: values.split, cases: rows.length, failed: rows.filter((r) => r.failed).length, wrongMerges,
+      precision: fraction(tp, predicted), recall: fraction(tp, positive), f1: fraction(2 * tp, predicted + positive), accuracy: fraction(rows.filter((r) => r.correct).length, rows.length),
+      dispositionAccuracy: fraction(rows.filter((r) => r.shouldMerge === r.wouldMerge).length, rows.length),
+      directionWordings: kept.size, readingCalls, seconds: Math.round((Date.now() - started) / 1000),
+    };
+    console.log(JSON.stringify(metrics));
+    if (values.out) writeFileSync(values.out, JSON.stringify({ metrics, rows }, null, 2));
+    if (wrongMerges || metrics.failed) process.exitCode = 1;
+  }
 } finally {
   await runner.close();
   rmSync(home, { recursive: true, force: true });

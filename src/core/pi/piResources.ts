@@ -36,7 +36,12 @@ import { GUIDE_READ } from "../prompts/firstmateGuides";
 import { FLEET_WORK } from "../prompts/fleetWork";
 import { PUBLIC_WRITING } from "../prompts/publicWriting";
 import { rigorSafety } from "../prompts/validationResources";
-import { deliveryGuide, namingGuide, testingGuide } from "../runbooks/fallback.generated";
+import {
+  careRadarGuide,
+  deliveryGuide,
+  namingGuide,
+  testingGuide,
+} from "../runbooks/fallback.generated";
 import {
   CREWMATE_SECRETS_CATALOG_LINE,
   CREWMATE_SECRETS_LINE,
@@ -312,14 +317,15 @@ export const CREWMATE_TEST_DEFAULT = testingGuide.trim();
  * every repository ships by default; a task with no gate takes none.
  */
 export function careGuideFor(procedure?: CrewmateProcedureFacts): string[] {
+  const radar = renderAppToolMentions(careRadarGuide.trim());
   switch (procedure?.rigor) {
     case undefined:
     case "standard":
-      return [careDefaultGuide.trim()];
+      return [careDefaultGuide.trim(), radar];
     case "reviewed":
-      return [careDefaultGuide.trim(), careCarefulGuide.trim()];
+      return [careDefaultGuide.trim(), careCarefulGuide.trim(), radar];
     case "quick":
-      return [careQuickGuide.trim()];
+      return [careQuickGuide.trim(), radar];
     case "none":
       return [];
   }
