@@ -1,4 +1,4 @@
-import { execFile, execFileSync } from "node:child_process";
+import { execFile, execFileSync, spawnSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 import { createServer, type Server } from "node:https";
 import type { AddressInfo } from "node:net";
@@ -208,12 +208,19 @@ describe.each(gits)("$name under the app", ({ bundled }) => {
 });
 
 describe("the shipped credential helper", () => {
-  const ask = (env: NodeJS.ProcessEnv, action = "get") =>
-    execFileSync("sh", [HELPER, action], {
+  const ask = (env: NodeJS.ProcessEnv, action = "get") => {
+    const run = spawnSync("sh", [HELPER, action], {
       env: { PATH: process.env.PATH, ...env },
       input: "protocol=http\nhost=127.0.0.1\n\n",
       encoding: "utf8",
     });
+    // The helper leaves the request unread for any action but get, and can exit
+    // before it is written; git ignores that EPIPE when it writes to a helper,
+    // so this does too, and still needs the helper's own exit to be clean.
+    if (run.error && (run.error as NodeJS.ErrnoException).code !== "EPIPE") throw run.error;
+    expect(run.status).toBe(0);
+    return run.stdout;
+  };
 
   it("prints the task's own key from its file, and nothing for any other action or a missing file", () => {
     const dir = scratchDir("infinitary-git-key-");
