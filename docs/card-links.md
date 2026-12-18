@@ -106,7 +106,7 @@ An open page sends the bare text `ping` each 30 seconds to keep its connection, 
 
 ## Sharing from the app
 
-Share sits in a card's ⋯ menu, beside find and maximize in its corner, on open and past cards alike, and the `cards.share` command, chosen by name, does the same for the shown card; when the share service takes no links, or the card offers no Share, it opens the card's menu instead, whose disabled row says why.
+Share sits in a card's ⋯ menu, after Find in this card, between Point at and Maximize in its corner, on open and past cards alike, and the `cards.share` command, ⇧⌘S (Ctrl+Shift+S on Linux and Windows) or chosen by name, does the same for the shown card; when the share service takes no links, or the card offers no Share, it opens the card's menu instead, whose disabled row says why.
 Either opens the Share panel; only the panel's Create link, and Update link on a card already shared, send any part of a card.
 The first mate's computer builds and seals the copy and talks to the share service (`CardLinks`, `src/core/cardLinks/cardLinks.ts`), whichever window asked; a window on another computer sends only the card's id, the author's choices and the card stylesheet it draws with.
 Sends go one at a time, so two windows pressing at once make one link.
@@ -114,9 +114,9 @@ Sends go one at a time, so two windows pressing at once make one link.
 ### Which cards offer Share
 
 A card offers Share unless the app raised it, or a button of it signs in, pays, opens a secret or grants a consent: a write request, a sign-in or private-site opening, a browser hand-off, a required action, a consent its task keeps on it, or a host step in `UNSHAREABLE_HOST_OPS` (`cardShareable`, `src/shared/cardLinks.ts`).
-The menu is hidden while the administrator's `disableCardSharing` is on (docs/managed-policy.md); while the share service says it takes no links, the menu holds one disabled row saying so in place of Share.
+The menu holds no Share while the administrator's `disableCardSharing` is on (docs/managed-policy.md), only Find in this card; while the share service says it takes no links, the menu holds one disabled row saying so in place of Share.
 A past card's buttons reach the window without their effects, so the first mate's computer judges a past card from its kept card as the menu opens.
-The menu asks the service whether it is open only as it opens, at most once in ten minutes (`GET /v1/status`, which carries nothing of the card), so a person who never opens a card's menu sends nothing.
+The menu asks the service whether it is open only as it opens, for Find or for Share alike, at most once in ten minutes (`GET /v1/status`, which carries nothing of the card), so a person who never opens a card's menu sends nothing; ⌘F finds without opening it.
 
 ### The Share panel
 

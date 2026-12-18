@@ -19,7 +19,7 @@ source:
   "#the-reply-field-and-the-thread":
     "8861058583725f9d"
   "#pointing-at-part-of-a-card":
-    "59a116f170d01d5d"
+    "17ae29046cff3be6"
   "#pointing-at-a-picture":
     "fcd6ef23f15f740f"
   "#putting-a-card-aside":
@@ -29,7 +29,7 @@ source:
   "#when-a-card-no-longer-fits":
     "7933ab3dbe226270"
   "#finding-words-in-a-card":
-    "b8d71a7e044ef381"
+    "e60b2c150ee7b36d"
   "#links-in-a-card":
     "385e226415cbfc72"
   "#merge-cards":
@@ -166,7 +166,7 @@ Tus palabras quedan como la respuesta de la tarjeta, así que no se vuelve a hac
 
 Para decir de qué parte de una tarjeta hablan tus palabras, señálala.
 
-1. Presiona **Señalar**, el puntero arriba a la derecha de la tarjeta, antes de la lupa, o ⇧⌘A (Ctrl+Shift+A en Linux y Windows).
+1. Presiona **Señalar**, el puntero arriba a la derecha de la tarjeta, antes del menú **⋯** de la tarjeta, o ⇧⌘A (Ctrl+Shift+A en Linux y Windows).
 2. Haz clic en una parte de la tarjeta, o ve hasta ella con las teclas de flecha y presiona Enter.
 3. Escribe un comentario, o déjalo vacío, y presiona **Poner en cola**.
 
@@ -236,7 +236,7 @@ Cada motivo por el que quieres quitar una tarjeta tiene una forma:
 
 ## Buscar palabras en una tarjeta {#finding-words-in-a-card}
 
-Presiona ⌘F (Ctrl+F en Linux y Windows), o la lupa de la parte superior de la tarjeta, para buscar palabras en la tarjeta en pantalla.
+Presiona ⌘F (Ctrl+F en Linux y Windows), o elige **Buscar en esta tarjeta** en el menú **⋯** de la parte superior de la tarjeta, para buscar palabras en la tarjeta en pantalla.
 Escribe en el campo que se abre, y las coincidencias se iluminan mientras escribes.
 Las mayúsculas y los acentos no importan.
 Un contador como «2 de 7» dice en qué coincidencia estás.

@@ -311,7 +311,7 @@ The body never scrolls sideways: a code line wraps, and a table wider than the b
 The body's document carries `data-width` (`regular`, `wide`, `full`) for the size it is shown at.
 
 **Point at.**
-A card that takes a reply carries Point at first in its head's corner, before the magnifying glass, Maximize and the minus: an `IconButton` with the outline pointer arrow, labelled `Point at` with its installed key hint (default ⇧⌘A) on rest, and no native tooltip (`docs/card-threads.md`, "Pointing at a card").
+A card that takes a reply carries Point at first in its head's corner, before the card menu, Maximize and the minus: an `IconButton` with the outline pointer arrow, labelled `Point at` with its installed key hint (default ⇧⌘A) on rest, and no native tooltip (`docs/card-threads.md`, "Pointing at a card").
 It joins the head's other tools for the card's body, so the field's row keeps the room for words (the captain's ask, INF-9039).
 While it is on, its face fills `--accent-dim` and its arrow turns `--accent`; it is off, with the same look as any off icon button, while a reply sends.
 It stays while the find field is open, and keyboard focus comes back to it after Queue, Remove or a press outside a note's editor.
@@ -320,20 +320,22 @@ A request docked beside a task's browser page draws no corner, and Point at sits
 A card with a secret's masked fields has no field under them until its thread opens, and Point at with it.
 
 **The card menu.**
-A card a person could share carries a ⋯ menu after the magnifying glass and before Maximize, so Point at stays just left of the magnifying glass: a 28 px `RowMenu` kebab labelled `Card menu`.
-It reads its items only as it opens: `Reading…` dim while it asks, then `Share…`, which opens the Share panel (`SharePanel.prompt.md`), and `Copy link` when the card has an open link.
-While the share service takes no links it holds one dim line, `Sharing links is closed for now`, in place of Share; a held view, a card the app raised and a card whose button signs in, pays, opens a secret or grants a consent draw no menu (`docs/card-links.md`, "Which cards offer Share").
+A card a person can find in or share carries a ⋯ menu after Point at and before Maximize, so the head holds four buttons at most and Point at stays in view: a 28 px `RowMenu` kebab labelled `Card menu`.
+Its rows carry their installed key hints: `Find in this card` first (default ⌘F) wherever the stage lends finding, then the card's own rows.
+A card a person could share adds them only as the menu opens: `Reading…` dim while it asks, then `Share…` (default ⇧⌘S), which opens the Share panel (`SharePanel.prompt.md`), and `Copy link` when the card has an open link.
+While the share service takes no links it holds one dim line, `Sharing links is closed for now`, in place of Share; a held view, a card the app raised and a card whose button signs in, pays, opens a secret or grants a consent hold no Share, and their menu holds Find alone (`docs/card-links.md`, "Which cards offer Share").
+A panel's card and a task's Browser tab, which neither find nor share, draw no menu.
 
 **Find in this card.**
-A card, a past card, a task's record and its Crewmate tab carry a magnifying glass before Maximize, with the card menu between them where a card has one: an `IconButton` with the app's search icon (Lucide `search`), labelled `Find in this card`, with its installed key hint (default ⌘F); a panel's card and a task's Browser tab carry none; the conversation carries one, which finds words in the rounds it has read.
-Pressed, or on ⌘F, the head's meta line, the task's key and the model chip give their place to a find field: the search icon, the words, a count such as `2 of 7` or `No matches` in `--font-mono` at `--text-xs`, then Previous (Lucide `chevron-up`), Next (`chevron-down`) and Close (`x`) as 26 px icon buttons with their key hints.
+A card, a past card, a task's record and its Crewmate tab carry `Find in this card` as the card menu's first row, with its installed key hint (default ⌘F); a panel's card and a task's Browser tab carry none; the conversation's menu carries it too, and it finds words in the rounds the conversation has read.
+Picked, or on ⌘F, the head's meta line, the task's key and the model chip give their place to a find field: the search icon, the words, a count such as `2 of 7` or `No matches` in `--font-mono` at `--text-xs`, then Previous (Lucide `chevron-up`), Next (`chevron-down`) and Close (`x`) as 26 px icon buttons with their key hints.
 The field is 28 px tall on `--surface-input` with a `--line-1` hairline and `--radius-m`, and draws the focus ring round all of it; no row is added and nothing under the head moves.
 Every match is lit in `--accent-dim` and the current one in `--accent` with `--bg-0` words, drawn as highlights over the words and never into them, so they never look like Point at's marks.
 Enter goes to the next match and Shift+Enter to the previous one; the current match comes into sight and a closed folded section holding it opens.
-One Escape, or Close, closes the field back into the magnifying glass, clears the highlights and gives focus back (`docs/keyboard.md`, "Finding in the shown card").
+One Escape, or Close, closes the field, clears the highlights and gives focus back: to what had it before ⌘F, or to the card menu when Find was picked from it (`docs/keyboard.md`, "Finding in the shown card").
 
 **Maximize.**
-Every card on the stage - a decision, a note, an attention card, a task's record, a past card, a panel's card such as the task board, and a task's browser where the build offers it - carries one size control immediately before its minimize minus, after the magnifying glass where there is one: an `IconButton` with outward diagonal arrows (Lucide `maximize-2`), labelled `Maximize card`.
+Every card on the stage - a decision, a note, an attention card, a task's record, a past card, a panel's card such as the task board, and a task's browser where the build offers it - carries one size control immediately before its minimize minus, after the card menu where there is one: an `IconButton` with outward diagonal arrows (Lucide `maximize-2`), labelled `Maximize card`.
 While the card is maximized the same control reads `Restore card`, with inward arrows (Lucide `minimize-2`); the minus keeps its presentation-only meaning.
 Maximized, the card takes the window's height and the room between the open side panels: the window's width less the docked panels' room and 16 px at each side, with no width of its own and no drag, from 16 px under the top bar to 16 px above the window's bottom, less a 40 px lane for the pager when there is one.
 The panels stay beside it while that room keeps a Full card's 1,040 px; under it they fold, as for a wide card on the stage, and the card takes the window's width less 16 px at each side, as it does with no panel open.

@@ -62,6 +62,12 @@ export const inCardBody = <T, A = null>(title: string, read: (argument: A) => T,
 /** INF-1879: read the shown card's shared minus through its chrome owner. */
 export const cardLeave = (): HTMLElement => inShown("[data-card-leave]");
 
+/** Picks `row` in the shown card's ⋯ menu (INF-15064), the way a pointer does: the kebab, then the row. */
+export async function pickFromCardMenu(row: string): Promise<void> {
+  await userEvent.click(inShown('[data-card-menu] [aria-haspopup="menu"]'));
+  await userEvent.click(page.getByRole("menuitem", { name: row, exact: true }));
+}
+
 const nextFrame = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
 
 /**

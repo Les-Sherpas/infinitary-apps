@@ -97,9 +97,10 @@ describe("keys used when not typing", () => {
       });
       const installed = resolveBindings(read.saved);
       expect(commandFor({ ...press, key: "F13", code: "F13" }, {}, installed)).toBe(id);
-      const changed = withKeys(read.saved, "settings.open", [
-        { key: "s", meta: true, shift: true },
-      ]);
+      // The new key must be free in the loaded keymap, so only the saved function key could refuse the save.
+      const freeKey = { key: "y", meta: true, shift: true };
+      expect(commandFor({ ...press, ...freeKey, code: "KeyY" }, {}, installed)).toBeUndefined();
+      const changed = withKeys(read.saved, "settings.open", [freeKey]);
       expect(keymapRefusal(changed, read.saved)).toBeNull();
       expect(keysOf(resolveBindings(changed), id)).toEqual([functionKey]);
     }

@@ -38,7 +38,8 @@ import { focusOn, pressKey, pressWindowKey, typeInto } from "./windowKeys";
  * find field in the shown card's head that counts the card's matches in
  * reading order - title, body, folded sections, thread - and brings the
  * current one into sight, opening the folded section that holds it. One Esc
- * closes it and gives focus back; the magnifying glass opens it too. It
+ * closes it and gives focus back; Find in this card in the card's ⋯ menu
+ * opens it too, by keys or pointer, and its Esc goes back to the menu. It
  * finds in the shown card alone: paging with it open keeps the words and
  * counts the next card's matches, its facts strip included, and none of the
  * last card's stay lit. A fold inside a fold counts and both open for it,
@@ -82,8 +83,9 @@ const evidence = process.env.INFINITARY_TASK_EVIDENCE_DIR;
 const cardSurface = (page: Page) => shownEntry(page).locator("[data-card-surface]");
 const findField = (page: Page) => shownEntry(page).locator("[data-card-find-field]");
 const findCount = (page: Page) => shownEntry(page).locator("[data-card-find-count]");
-const findButton = (page: Page) =>
-  shownEntry(page).getByRole("button", { name: m.uiCardFind(), exact: true });
+const cardMenu = (page: Page) =>
+  shownEntry(page).getByRole("button", { name: m.cardShareMenu(), exact: true });
+const findRow = (page: Page) => page.getByRole("menuitem", { name: m.uiCardFind(), exact: true });
 const findClose = (page: Page) =>
   shownEntry(page).getByRole("button", { name: m.uiCardFindClose(), exact: true });
 
@@ -269,26 +271,30 @@ test("⌘F finds words across a card's title, body, folded section and thread", 
       await page.keyboard.press("Escape");
       await expect(findField(page)).toHaveCount(0);
       await expect(reply).toBeFocused();
-      await expect(findButton(page)).toBeVisible();
+      await expect(cardMenu(page)).toBeVisible();
       await expect.poll(() => windowLit(page)).toEqual({ every: 0, current: 0, outside: 0 });
       // The card stays shown at its size: Esc did nothing else.
       await expect(shownEntry(page).locator("[data-card-title]")).toHaveText(TITLE);
     });
 
-    await test.step("the magnifying glass opens it once, and Esc goes back to the glass", async () => {
-      await pressKey(findButton(page), "Enter");
+    await test.step("the card menu's Find opens it by keys and by pointer, and Esc goes back to the menu", async () => {
+      await pressKey(cardMenu(page), "Enter");
+      await expect(findRow(page)).toBeFocused();
+      await page.keyboard.press("Enter");
       await expect(findField(page)).toBeFocused();
-      await expect(findButton(page)).toHaveCount(0);
+      await expect(findRow(page)).toHaveCount(0);
       await page.keyboard.press("Escape");
-      await expect(findButton(page)).toBeFocused();
-      if (evidence) await regionShot(cardSurface(page), join(evidence, "card-find-button.png"));
-      await findButton(page).click();
+      await expect(findField(page)).toHaveCount(0);
+      await expect(cardMenu(page)).toBeFocused();
+      if (evidence) await regionShot(cardSurface(page), join(evidence, "card-find-menu.png"));
+      await cardMenu(page).click();
+      await findRow(page).click();
       await expect(findField(page)).toBeFocused();
       await typeInto(findField(page), "keyboard");
       await expect(findCount(page)).toHaveText(m.uiCardFindCount({ current: "1", total: "4" }));
       await findClose(page).click();
       await expect(findField(page)).toHaveCount(0);
-      await expect(findButton(page)).toBeFocused();
+      await expect(cardMenu(page)).toBeFocused();
       await expect.poll(() => windowLit(page)).toEqual({ every: 0, current: 0, outside: 0 });
       await expect.poll(() => pageLit(page, TITLE)).toBe(0);
     });
@@ -369,8 +375,8 @@ test("⌘F finds words across a card's title, body, folded section and thread", 
       await focusOn(summary);
       await page.keyboard.press("Escape");
       await expect(findField(page)).toHaveCount(0);
-      // Its matches go, and focus goes back to the glass that had it before ⌘F.
-      await expect(findButton(page)).toBeFocused();
+      // Its matches go, and focus goes back to the card menu that had it before ⌘F.
+      await expect(cardMenu(page)).toBeFocused();
       await expect.poll(() => windowLit(page)).toEqual({ every: 0, current: 0, outside: 0 });
       await expect.poll(() => pageLit(page, TITLE)).toBe(0);
       await expect(shownEntry(page).locator("[data-card-title]")).toHaveText(TITLE);
