@@ -1477,6 +1477,7 @@
 "correctionOfferYourCorrection" = "你的纠正";
 "crewAPart" = "一个部分";
 "crewFirstmateLabel" = "大副 - %1$@";
+"crewLabelReview" = "审查：%1$@";
 "crewLabels" = "船员标签";
 "crewNextComputers" = "下一组电脑";
 "crewNextProjects" = "下一组项目";

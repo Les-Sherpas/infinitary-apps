@@ -1477,6 +1477,7 @@
 "correctionOfferYourCorrection" = "あなたの訂正";
 "crewAPart" = "パート";
 "crewFirstmateLabel" = "一等航海士 - %1$@";
+"crewLabelReview" = "レビュー: %1$@";
 "crewLabels" = "乗組員のラベル";
 "crewNextComputers" = "次のコンピューター";
 "crewNextProjects" = "次のプロジェクト";

@@ -1900,6 +1900,7 @@
     <string name="correctionOfferYourCorrection">Ваша поправка</string>
     <string name="crewAPart">Часть</string>
     <string name="crewFirstmateLabel">Старпом — %1$s</string>
+    <string name="crewLabelReview">Ревью: %1$s</string>
     <string name="crewLabels">Подписи экипажа</string>
     <string name="crewNextComputers">Следующие компьютеры</string>
     <string name="crewNextProjects">Следующие проекты</string>

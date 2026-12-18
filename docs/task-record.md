@@ -76,6 +76,7 @@ Starting a task again copies its short title with its title into the fresh task.
 The record keeps it in the task row's `short_title` column (`docs/saved-data-compatibility.md`, "A task's short title"), the task export carries it, and a task's view carries it as `shortTitle` on `tasks.board` and `tasks.detail` (`src/shared/contract-changes/short-titles.md`).
 A task with none - one saved before short titles, one whose author wrote none, a program's part titled from its label, and every title the host makes itself, such as a review's or an intake step's - reads its title in a short title's place through one shared helper (`taskShortTitle`): the title whole when it has three words or fewer, else its first three whole words marked with an ellipsis.
 The helper never chooses or cuts a word, so a single word longer than the room stays whole and the surface that draws it decides what fits.
+A review's crew label reads `Review: ` before its builder's short title, while its builder is on the task board, rather than its own title's first three words, which the `Review: ` prefix spends (`docs/crew-orbits.md`, "Crew labels").
 
 ## Conversations on a task
 

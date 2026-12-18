@@ -1543,6 +1543,7 @@
   {"said":{"m":"correctionOfferYourCorrection"},"words":"Your correction"},
   {"said":{"m":"crewAPart"},"words":"A part"},
   {"said":{"m":"crewFirstmateLabel","a":{"state":"‹state›"}},"words":"First mate - ‹state›"},
+  {"said":{"m":"crewLabelReview","a":{"name":"‹name›"}},"words":"Review: ‹name›"},
   {"said":{"m":"crewLabels"},"words":"Crew labels"},
   {"said":{"m":"crewNextComputers"},"words":"Next computers"},
   {"said":{"m":"crewNextProjects"},"words":"Next projects"},

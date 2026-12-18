@@ -1760,6 +1760,7 @@
     <string name="correctionOfferYourCorrection">Your correction</string>
     <string name="crewAPart">A part</string>
     <string name="crewFirstmateLabel">First mate - %1$s</string>
+    <string name="crewLabelReview">Review: %1$s</string>
     <string name="crewLabels">Crew labels</string>
     <string name="crewNextComputers">Next computers</string>
     <string name="crewNextProjects">Next projects</string>

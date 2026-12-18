@@ -1477,6 +1477,7 @@
 "correctionOfferYourCorrection" = "تصحيحك";
 "crewAPart" = "جزء";
 "crewFirstmateLabel" = "نائب القبطان - %1$@";
+"crewLabelReview" = "مراجعة: %1$@";
 "crewLabels" = "تسميات الطاقم";
 "crewNextComputers" = "الحواسيب التالية";
 "crewNextProjects" = "المشاريع التالية";

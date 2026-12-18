@@ -57382,6 +57382,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `First mate - ${state}`;
   }
+  function crewLabelReview(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `مراجعة: ${name}`;
+      case "de":
+        return `Review: ${name}`;
+      case "es":
+        return `Revisión: ${name}`;
+      case "fr":
+        return `Revue : ${name}`;
+      case "ja":
+        return `レビュー: ${name}`;
+      case "ko":
+        return `검토: ${name}`;
+      case "pl":
+        return `Recenzja: ${name}`;
+      case "pt-BR":
+        return `Revisão: ${name}`;
+      case "ru":
+        return `Ревью: ${name}`;
+      case "vi":
+        return `Rà soát: ${name}`;
+      case "zh-Hans":
+        return `审查：${name}`;
+      case "zh-Hant":
+        return `審查：${name}`;
+      case "en-XA":
+        return `[Ŕéṽîéŵ: ${name} ~~~]`;
+      case "ar-XB":
+        return `‮Review: ‬${name}`;
+    }
+    return `Review: ${name}`;
+  }
   function crewLabels() {
     switch (currentLanguage()) {
       case "ar":
@@ -251097,6 +251131,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     correctionOfferYourCorrection,
     crewAPart,
     crewFirstmateLabel,
+    crewLabelReview,
     crewLabels,
     crewNextComputers,
     crewNextProjects,
@@ -257852,6 +257887,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "correctionOfferYourCorrection": [],
     "crewAPart": [],
     "crewFirstmateLabel": ["state"],
+    "crewLabelReview": ["name"],
     "crewLabels": [],
     "crewNextComputers": [],
     "crewNextProjects": [],

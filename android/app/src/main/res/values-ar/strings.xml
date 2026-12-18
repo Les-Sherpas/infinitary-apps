@@ -2040,6 +2040,7 @@
     <string name="correctionOfferYourCorrection">تصحيحك</string>
     <string name="crewAPart">جزء</string>
     <string name="crewFirstmateLabel">نائب القبطان - %1$s</string>
+    <string name="crewLabelReview">مراجعة: %1$s</string>
     <string name="crewLabels">تسميات الطاقم</string>
     <string name="crewNextComputers">الحواسيب التالية</string>
     <string name="crewNextProjects">المشاريع التالية</string>

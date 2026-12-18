@@ -1,6 +1,7 @@
 {
   "crewAPart": "パート",
   "crewFirstmateLabel": "一等航海士 - {state}",
+  "crewLabelReview": "レビュー: {name}",
   "crewLabels": "乗組員のラベル",
   "crewNextComputers": "次のコンピューター",
   "crewNextProjects": "次のプロジェクト",

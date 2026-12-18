@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "reviewer-crew-label",
+      "kind": "improvement",
+      "area": "crewmates",
+      "title": "A reviewer's short-title label names the task it reviews",
+      "body": "With Crew labels set to Short title, a crewmate reviewing another task's work is now labeled Review: and that task's short title, such as Review: Draft PR send. Before, its label was the first three words of its own title, such as Review: App change…, which said little. It follows the reviewed task's short title when that changes.",
+      "picture": {
+        "dark": "reviewer-crew-label-dark.webp",
+        "light": "reviewer-crew-label-light.webp",
+        "alt": "The crew animation with Short title labels, where two reviewers read Review: Footer fix and Review: Draft PR send beside the crewmates labeled Footer fix and Draft PR send that they review"
+      },
+      "noDocsSite": "The Settings page's Crew labels line says Short title shows a few words naming each crewmate's task, which a reviewer's label now does too; it describes no per-crewmate rule to update.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
