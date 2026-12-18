@@ -580,7 +580,7 @@ export class CrewWatch {
         await this.core.steer.steerIntoTurn(
           task,
           task.session,
-          laneTurnText(steered),
+          laneTurnText(this.core.sessions.withStandingNow(taskId, steered)),
           ids,
           pictures.images,
         );
@@ -646,8 +646,9 @@ export class CrewWatch {
     const ids = this.core.turns.deliverRows(taskId, due);
     try {
       const resumed = await this.core.sessions.resumeTask(taskId);
-      void this.core.turns.runTurn(resumed, laneTurnText(due), ids, pictures.images, {
-        rows: due,
+      const served = this.core.sessions.withStandingNow(taskId, due);
+      void this.core.turns.runTurn(resumed, laneTurnText(served), ids, pictures.images, {
+        rows: served,
       });
     } catch (caught) {
       // Waiting for a model is no refused delivery: the rows go back

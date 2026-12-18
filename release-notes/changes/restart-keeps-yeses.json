@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "restart-keeps-yeses",
+      "kind": "fix",
+      "area": "crewmates",
+      "title": "A crewmate no longer asks again for what you already allowed after it moves",
+      "body": "When a task moves to another model or computer, or its crewmate starts a new conversation for another reason, the crewmate now reads everything you already allowed on the task and its current settings, such as how it delivers and how carefully it works. A yes you gave during the task is no longer asked again, and a yes you took back is not used.",
+      "noPicture": "No screen changes: the crewmate asks fewer consent questions after a move or a new conversation.",
+      "noDocsSite": "No docs site page describes how the yeses you give a crewmate are kept for the rest of its task.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

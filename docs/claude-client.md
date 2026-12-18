@@ -352,6 +352,7 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   Nor is the captain's time zone: its line rides its turns too (`docs/card-authoring.md`, "Copy rules"), so a daylight saving shift never starts it over.
   A review's wake carries its brief without the leading review section, which can name a version the builder has moved past: the restarted turn serves that section as the current review assignment, so the reviewer reads each part of its brief once (`refreshReview`).
   The turn that brings the crewmate back serves that wake first, so the reason rides the same message, and a quit before that turn ends clean still delivers it.
+  After the brief, that turn serves the task's Already allowed list and policies as they stand when it is composed, never queued with the wake, so a yes given or taken back since the brief reaches the new conversation (`CrewSessions.withStandingNow`; `docs/delivery-rigor.md`, "What the captain already allowed").
   A conversation that could not be reopened at all is carried the same way.
   So is a repair of an approved change whose builder rested (`repair`, `docs/forge.md` "A repair of an approved change"): its wake also names the approved version, that the saved story stands, and the `conflictRepair` rules that keep or end the approval.
   A conversation on a computer that runs work is carried the same way whether the home opens it there or reopens it after that computer restarted (`docs/helper.md`, "That computer restarts").

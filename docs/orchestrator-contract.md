@@ -307,6 +307,7 @@ Each input the first mate is served opens with one context, and a context carrie
 - **A crewmate's fold sends it back to its record.**
   After a crewmate's conversation folds, its next turn's input says so ahead of the words that came after the fold, and tells it to read its brief, the captain's replies under its cards and its open cards from its task record with `tasks` before going on, naming where its whole conversation is saved (`crewFolds.ts`, `CrewSessions.foldToTell`).
   A task with a saved Progress list hears that list whole on the same line, since a summary may not keep it (`docs/task-record.md`, "The plan a crewmate reports").
+  A fold the host heard also serves the task's Already allowed list as it stands now, or that nothing is allowed now, after the line (`docs/delivery-rigor.md`, "What the captain already allowed").
   The line stays on each turn until one carrying it is read, as the directions a fold drops do (`primitives/standing-directions.md`).
   A fold during a turn that goes on, or one whose backend cannot say, is steered into that running turn at once, ahead of the steers still queued, as the first mate's recovery is (`CrewSteer.steerFold`); a backend that takes guidance only between turns, a review, or a turn held for its computer hears it on the next turn instead.
   Only the steered line's own read tells the fold, since a request can begin before a steer is taken, so a steered line the turn ended without is told on the next turn, never handed back as guidance.
