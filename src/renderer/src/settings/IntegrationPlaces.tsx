@@ -57,20 +57,16 @@ export function ActionPlaceKept({
  * the action with its Remove, which the keyboard reaches as any button.
  */
 export function ActionPlaces({
-  integration,
   action,
   places,
   onForget,
 }: {
-  integration: IntegrationView;
   action: string;
+  /** This action's own places, on its own connection. */
   places: IntegrationPlacesView["places"];
   onForget: (action: string, scope: string) => void;
 }) {
-  const kept = places.filter(
-    (place) => place.integration === integration.id && place.action === action,
-  );
-  return kept.map((place) => {
+  return places.map((place) => {
     const words = placeWords(place);
     return (
       <li

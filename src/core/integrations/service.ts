@@ -1078,11 +1078,11 @@ Do not repeat this call; read ${name} to check what happened first.`
     };
   }
 
-  private allowed(row: Row, spec: IntegrationActionSpec): boolean {
-    return this.yeses.ruleAllows(row.ref, spec) || placeAsks(this.options.store, row, spec);
+  private allowed(row: Row, spec: IntegrationActionSpec, reads = this.options.store.ruleReads()) {
+    return this.yeses.ruleAllows(row.ref, spec, reads) || placeAsks(reads, row, spec);
   }
 
-  private grant(row: Row, spec: IntegrationActionSpec, allowed: boolean): void {
+  private grant(row: Row, spec: IntegrationActionSpec, allowed: boolean): IntegrationsView {
     const all = this.options.store.approvals();
     const actions = all[row.ref] ?? {};
     if (allowed) actions[spec.name] = actionSignature(spec);
@@ -1095,7 +1095,7 @@ Do not repeat this call; read ${name} to check what happened first.`
     const marks = this.options.store.ruleMarks();
     marks[row.ref] = { ...(marks[row.ref] ?? {}), [spec.name]: randomUUID() };
     this.options.store.writeRuleMarks(marks);
-    this.changed();
+    return this.changed();
   }
 
   /**
@@ -1117,9 +1117,9 @@ Do not repeat this call; read ${name} to check what happened first.`
     if (!spec) throw new IntegrationRefusal(`${this.viewOf(row).name} has no action ${action}.`);
     // Kept before the grant goes, so no reading between them finds the place asking.
     if (!allowed) chooseAsks(this.options.store, row, spec, true);
-    this.grant(row, spec, allowed);
+    const view = this.grant(row, spec, allowed);
     this.options.ruleChanged?.();
-    return this.view();
+    return view;
   }
 
   /** Settings' list of saved places and open tasks' yeses (INF-7339 piece 2). */
@@ -1680,7 +1680,7 @@ Do not repeat this call; read ${name} to check what happened first.`
     return rows;
   }
 
-  private viewOf(row: Row): IntegrationView {
+  private viewOf(row: Row, reads = this.options.store.ruleReads()): IntegrationView {
     return {
       id: row.connection.id,
       kind: row.binding.kind,
@@ -1702,13 +1702,13 @@ Do not repeat this call; read ${name} to check what happened first.`
       ...(row.binding.asksItself ? { asker: row.binding.asksItself.name } : {}),
       actions: row.connection.actions.map((spec) => {
         const enabled = !row.settings.off?.includes(spec.name);
-        const kept = this.keeps.keptFor(row.ref, spec.name);
+        const kept = this.keeps.keptFor(row.ref, spec.name, reads);
         return {
           name: spec.name,
           label: spec.label,
           effect: spec.effect,
           enabled,
-          rule: integrationRule(this.allowed(row, spec), enabled),
+          rule: integrationRule(this.allowed(row, spec, reads), enabled),
           ...(kept ? { placeKept: { asker: kept.asker, label: kept.label, at: kept.at } } : {}),
           ...(mcpToolDenied(this.mcpPolicy(), row.connection, spec)
             ? { blocked: true as const }
