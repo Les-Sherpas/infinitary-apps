@@ -78,6 +78,7 @@ import {
   READER_WORDS,
   type ReaderRule,
 } from "./readerReach";
+import { writeRules } from "./ruleWrites";
 import { type PlacedCall, placedLine, screenCall, stillHeld } from "./screenCall";
 import {
   type IntegrationListen,
@@ -253,7 +254,8 @@ export class IntegrationsService {
   }
 
   private rosterEntry(row: Row): Record<string, unknown> {
-    const view = this.viewOf(row);
+    const [reads, policy] = [this.options.store.ruleReads(), this.mcpPolicy()];
+    const view = this.viewOf(row, reads);
     return {
       name: view.name,
       id: view.id,
@@ -268,11 +270,9 @@ export class IntegrationsService {
       actions: row.connection.actions.map((spec) => ({
         ...listedAction(
           spec,
-          integrationRule(this.allowed(row, spec), !row.settings.off?.includes(spec.name)),
+          integrationRule(this.allowed(row, spec, reads), !row.settings.off?.includes(spec.name)),
         ),
-        ...(mcpToolDenied(this.mcpPolicy(), row.connection, spec)
-          ? { denied: DENIED_TOOL_WORDS }
-          : {}),
+        ...(mcpToolDenied(policy, row.connection, spec) ? { denied: DENIED_TOOL_WORDS } : {}),
       })),
       ...(view.events ? { events: view.events.map((event) => event.name) } : {}),
     };
@@ -292,7 +292,8 @@ export class IntegrationsService {
       };
     const row = this.find(name);
     if (!("connection" in row)) return row;
-    const view = this.viewOf(row);
+    const [reads, policy] = [this.options.store.ruleReads(), this.mcpPolicy()];
+    const view = this.viewOf(row, reads);
     return {
       integration: view.name,
       id: view.id,
@@ -310,10 +311,8 @@ export class IntegrationsService {
         return {
           name: spec.name,
           effect: spec.effect,
-          rule: integrationRule(this.allowed(row, spec), enabled),
-          ...(mcpToolDenied(this.mcpPolicy(), row.connection, spec)
-            ? { denied: DENIED_TOOL_WORDS }
-            : {}),
+          rule: integrationRule(this.allowed(row, spec, reads), enabled),
+          ...(mcpToolDenied(policy, row.connection, spec) ? { denied: DENIED_TOOL_WORDS } : {}),
           description: spec.offers ? `${spec.description} ${spec.offers}` : spec.description,
           input: spec.schema ?? spec.input.toJSONSchema(),
         };
@@ -1083,18 +1082,8 @@ Do not repeat this call; read ${name} to check what happened first.`
   }
 
   private grant(row: Row, spec: IntegrationActionSpec, allowed: boolean): IntegrationsView {
-    const all = this.options.store.approvals();
-    const actions = all[row.ref] ?? {};
-    if (allowed) actions[spec.name] = actionSignature(spec);
-    else delete actions[spec.name];
-    if (Object.keys(actions).length) all[row.ref] = actions;
-    else delete all[row.ref];
-    this.options.store.writeApprovals(all);
+    writeRules(this.options.store, row.ref, [spec], allowed);
     if (allowed) chooseAsks(this.options.store, row, spec, false);
-    // Any change of the rule or the switch ends Allow for the rest of this task (INF-2993).
-    const marks = this.options.store.ruleMarks();
-    marks[row.ref] = { ...(marks[row.ref] ?? {}), [spec.name]: randomUUID() };
-    this.options.store.writeRuleMarks(marks);
     return this.changed();
   }
 
@@ -1274,8 +1263,9 @@ Do not repeat this call; read ${name} to check what happened first.`
       waiting.done();
     }
     const after = this.byId(id);
-    for (const spec of after.connection.actions)
-      if (this.allowed(after, spec)) this.grant(after, spec, false);
+    const reads = this.options.store.ruleReads();
+    const allowed = after.connection.actions.filter((spec) => this.allowed(after, spec, reads));
+    writeRules(this.options.store, after.ref, allowed, false);
     this.yeses.forgetConnection(after.ref);
     const view = this.changed();
     this.options.ruleChanged?.();

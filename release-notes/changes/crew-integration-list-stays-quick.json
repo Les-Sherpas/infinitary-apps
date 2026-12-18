@@ -1,0 +1,16 @@
+{
+  "entries": [
+    {
+      "id": "crew-integration-list-stays-quick",
+      "kind": "fix",
+      "area": "crewmates",
+      "title": "Large MCP servers no longer slow the crew's integration list or a new sign-in",
+      "body": "On an MCP server that lists hundreds of actions, the crew's list of integrations and its look at one integration no longer hold up the app, and signing such a server in again clears its Always allowed actions in one step instead of one by one.",
+      "noPicture": "Nothing on screen changes; what changes is that the app no longer pauses during these steps, which a still picture cannot show.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}
