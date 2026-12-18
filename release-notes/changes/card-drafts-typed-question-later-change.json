@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "card-drafts-typed-question-later-change",
+      "kind": "fix",
+      "title": "An answer changed in another window still shows when another question changes after it",
+      "body": "When another window changed the answer to a card question you were typing in, and then changed another question on the same card, pausing for a moment sent your words back over its answer. Now its answer shows once you leave the field, unless you typed more after it arrived.",
+      "area": "cards",
+      "noPicture": "The card looks the same; the fix changes which words a field shows after a pause, which a still picture cannot show.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
