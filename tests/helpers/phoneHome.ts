@@ -109,6 +109,7 @@ import {
   seedPhoneSettings,
   seedRunningPhoneSettings,
 } from "./phoneSettings";
+import { phoneShareControls } from "./phoneShareCard";
 import { phoneSshControls } from "./phoneSsh";
 import { phoneTakeOverControls } from "./phoneTakeOver";
 import { phoneTalkControls, TALK_WRITES } from "./phoneTalk";
@@ -116,6 +117,7 @@ import { seedTaskList, updateTaskList } from "./phoneTaskFixtures";
 import { tasksRestCommand } from "./phoneTasksRest";
 import { raiseConversationCard, seedReplyReading, THREAD_WORDS } from "./replyReading";
 import { startScriptedClient } from "./scriptedClient";
+import { shareService } from "./shareViewer";
 import { bundleSqlProcess } from "./sqlProcessBundle";
 
 /** INF-3881: the map part as the Advanced architecture runbook ships it, which a card copies whole. */
@@ -192,6 +194,9 @@ export async function startPhoneHome(
     };
   };
   pointSenderAtRelay(pushRelay.url);
+  // INF-14427's share-phones part: the computer shares a card to the share service's stand-in, never the real service.
+  const shareStandIn = await shareService();
+  process.env.INFINITARY_SHARE_SERVICE_URL = shareStandIn.address;
   const userData = join(root, "app");
   const paths = appPathsFor(userData);
   mkdirSync(paths.authDir, { recursive: true });
@@ -264,6 +269,7 @@ export async function startPhoneHome(
   const settingsRules = options.settings ? await seedRunningPhoneSettings(core) : {};
   const panels = phonePanelControls(core, frameLib);
   const launch = phoneLaunchWorld(core, userData, frameLib, () => connection.settled());
+  const sharing = phoneShareControls(core, () => shareStandIn.address);
   const cardReads = phoneCardReadControls(core, async () => {
     sqlEntry ??= await bundleSqlProcess();
   });
@@ -1212,6 +1218,16 @@ export async function startPhoneHome(
           break;
         case "POST live-card-past":
           result = await cardReads.past();
+          break;
+        // INF-14427's share-phones part: a card to share, a vote and a note from its link, and its open links.
+        case "POST share-card":
+          result = await sharing.card();
+          break;
+        case "POST share-card-vote":
+          result = await sharing.vote();
+          break;
+        case "GET share-card-links":
+          result = await sharing.links();
           break;
         case "GET state":
           result = {
@@ -3297,6 +3313,7 @@ export async function startPhoneHome(
       await provider.close();
       await googleStandIn.close();
       await pushRelay.close();
+      await shareStandIn.close();
       await call?.stop();
     },
   };
