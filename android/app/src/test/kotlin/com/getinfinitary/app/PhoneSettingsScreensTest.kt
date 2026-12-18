@@ -72,6 +72,23 @@ class PhoneSettingsScreensTest : PhoneScreenFixture() {
     }
 
     /**
+     * INF-15150: Back on a Settings page starts with an arrow pointing toward the side it goes back to, as the iPhone's
+     * turned-over row chevron does: left in English, and in Arabic right.
+     */
+    private fun settingsBackPoints(way: Pointing, name: String) {
+        inReach(StandInComputer(), appearance = PhoneAppearance(PreferencesSaved(context)))
+        compose.onNodeWithTag("settings-button").performClick()
+        compose.onNodeWithTag("settings-side-phone").performClick()
+        compose.onNodeWithTag("settings-appearance").performClick()
+        compose.onNodeWithTag("settings-back").assertIsDisplayed()
+        picture(name)
+        assertEquals(way, compose.onNodeWithTag("back-chevron", useUnmergedTree = true).pointing())
+    }
+
+    @Test fun settingsBackPointsLeftInEnglish() = settingsBackPoints(Pointing.Left, "settings-back-english")
+    @Test @Config(qualifiers = "+ar") fun settingsBackPointsRightInArabic() = settingsBackPoints(Pointing.Right, "settings-back-arabic")
+
+    /**
      * docs/android.md, "Google in Settings" and "Updating the computer": Settings names the computer's Google sign-in
      * under Integrations, the computer's page shows the computer's own update, and the line under the message box says
      * what the update waits on, with Update later.

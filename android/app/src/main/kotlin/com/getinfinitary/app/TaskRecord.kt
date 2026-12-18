@@ -280,7 +280,7 @@ fun TaskRecord(session: PhoneSession, id: String, focus: ProjectFocus, onClose: 
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) {
-                    Icon(PhoneIcons.chevronLeft, contentDescription = null, tint = palette.accent, modifier = Modifier.size(20.dp))
+                    BackChevron(20.dp, palette.accent)
                 }
                 Text(PhoneMessages.`phoneTabTasks`(), style = PhoneFonts.callout, color = palette.accent)
             }

@@ -216,7 +216,7 @@ internal fun CardBack(
                 ) {
                     // The latest line's own mark: a dot on the chevron, here for a revision behind the thread.
                     Box {
-                        Icon(PhoneIcons.chevronLeft, contentDescription = null, tint = palette.secondary, modifier = Modifier.size(16.dp))
+                        BackChevron(16.dp, palette.secondary)
                         if (updated) Box(Modifier.align(Alignment.TopEnd).offset(3.dp, (-3).dp).size(6.dp).background(palette.accent, CircleShape))
                     }
                     Text(PhoneCardWords.threadCard, style = PhoneFonts.callout, color = palette.secondary)

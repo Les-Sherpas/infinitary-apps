@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "android-back-arrows-rtl",
+      "reason": "On Android in a right-to-left language such as Arabic, Card on a card's back, Back on a Settings page and Tasks above a task's record now start with an arrow pointing right, toward the side they go back to, where before it pointed left; no Android build is released to anyone yet, so nobody using Infinitary can see it."
+    }
+  ]
+}
