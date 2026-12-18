@@ -438,6 +438,7 @@ export class ChangeStore {
     if (receipt?.outcome !== "merged" || existing.handle_number === null) return;
     const kept = prepared(
       this.db,
+      // i18n-exempt: SQL, never shown to a person
       `SELECT * FROM changes WHERE task_id IS ? AND repo_id = ? AND head_branch = ?
          AND handle_number = ? AND id IS NOT ?`,
     ).get(
@@ -448,6 +449,7 @@ export class ChangeStore {
       existing.id,
     ) as ChangeRow | undefined;
     if (kept) {
+      // i18n-exempt: SQL, never shown to a person
       prepared(this.db, "UPDATE changes SET receipt_json = ?, updated_at = ? WHERE id = ?").run(
         json(keptReceipt(parsed(kept.receipt_json), receipt, true)),
         at,
@@ -457,6 +459,7 @@ export class ChangeStore {
     }
     prepared(
       this.db,
+      // i18n-exempt: SQL, never shown to a person
       `INSERT INTO changes (id, repo_id, base, head_branch, handle_kind, handle_number, handle_url,
          handle_label, raised_by_json, task_id, override_json, receipt_json, created_at, updated_at)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
