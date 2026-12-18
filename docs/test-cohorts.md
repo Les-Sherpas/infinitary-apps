@@ -457,6 +457,7 @@ A file whose slowest test fits the 5 s default under the rule carries none.
 | `src/core/dispatcher.media.test.ts` | the whole core and a recording read through dispatch | 20 s (Mac slowest 3.594 s) |
 | `src/core/dispatcher.panelReads.test.ts` | the whole core on a Claude allowance fixture, the feed and a task's record read through dispatch | 60 s, including boot (Mac 6.5 s under load) |
 | `src/core/dispatcher.placement.test.ts` | the whole core, real git and a project placement change | 30 s (Mac slowest 3.683 s) |
+| `src/core/dispatcher.purge.test.ts` | the whole core and a purge through dispatch past a task folder the file system refuses to remove | 30 s, including boot |
 | `src/core/core.contract.test.ts` | the whole core, its connection on loopback, the scripted client as its own process | 60 s on its boot |
 | `src/core/core.wiring.test.ts` | the whole core, a loopback GitHub and GitLab stand-in, the e2e mock provider | 120 s on its boot and its one first mate turn |
 | `tests/e2e-provider-addresses.bounded.test.ts` | the whole core, booted once per launch case on what the journey launcher prepares, with every request held in the test | 120 s on each boot |

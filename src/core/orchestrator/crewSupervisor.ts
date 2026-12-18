@@ -1,4 +1,3 @@
-import { rm } from "node:fs/promises";
 import { join } from "node:path";
 import { type CardMutation, isRoutineMergeCard, mergeEffectOf } from "@shared/cards";
 import { readyPresentation } from "@shared/changePresentation";
@@ -44,7 +43,7 @@ import { CrewBrief } from "./crewBrief";
 import type { CrewCore } from "./crewCore";
 import { CrewFacts, serveabilityOf } from "./crewFacts";
 import { CrewmateCards } from "./crewmateCards";
-import { QUIT_SETTLE_MS, SUPERVISOR_STEER, type TaskRuntime } from "./crewRuntime";
+import { PURGE_SETTLE_MS, QUIT_SETTLE_MS, SUPERVISOR_STEER, type TaskRuntime } from "./crewRuntime";
 import { crewSignInCardId } from "./crewServing";
 import { CrewSessions } from "./crewSessions";
 import { CrewSteer } from "./crewSteer";
@@ -75,6 +74,7 @@ import {
 } from "./planStarts";
 import { premiumWaitServed } from "./premiumHold";
 import { publicationRepo } from "./publicationRepo";
+import { removePurgedFolders } from "./purgedFolders";
 import { ReportIntake } from "./reportIntake";
 import { RepositoryMoves } from "./repositoryMoves";
 import { RestartWatch } from "./restartWatch";
@@ -1622,23 +1622,35 @@ export class CrewSupervisor {
   /**
    * The retention purge control (D-13): the one destructive control. Every
    * task, its worktree, its session JSONL, its cards, lane, timeline and
-   * links go; projects stay.
+   * links go; projects stay. A task folder that refused removal is the
+   * answer's `refusal`, once every task has gone (`removePurgedFolders`).
    */
-  async purgeAllTasks(): Promise<number> {
+  async purgeAllTasks(): Promise<{ purged: number; refusal?: unknown }> {
     const records = this.options.tasks.list();
+    const closing = new Map<string, Promise<void>>();
     for (const record of records) {
       this.options.killJobs?.(record.id);
       const runtime = this.tasks.get(record.id);
-      if (runtime) {
-        runtime.turn.request("cancel");
-        await runtime.session?.abort().catch(() => {});
-        this.sessions.releaseSession(runtime, true);
-        this.tasks.delete(record.id);
-      }
-      await rm(join(this.options.paths.crewmatesDir, record.id), {
-        recursive: true,
-        force: true,
-      });
+      if (!runtime) continue;
+      runtime.turn.request("cancel");
+      const session = runtime.session;
+      await session?.abort().catch(() => {});
+      this.sessions.releaseSession(runtime, true);
+      this.tasks.delete(record.id);
+      if (session) closing.set(record.id, session.closed());
+    }
+    const refusals = await removePurgedFolders(
+      records.map((record) => {
+        const closed = closing.get(record.id);
+        return {
+          dir: join(this.options.paths.crewmatesDir, record.id),
+          ...(closed ? { closed } : {}),
+        };
+      }),
+      this.sessions.releases(),
+      PURGE_SETTLE_MS,
+    );
+    for (const record of records) {
       if (record.worktreeDir && record.workspaceState !== "removed") {
         await this.options.workspace
           .removeTaskWorktree({
@@ -1665,7 +1677,7 @@ export class CrewSupervisor {
     this.options.tasks.archive.purge();
     this.cards.scheduleBroadcast();
     this.facts.broadcastCrewCounts();
-    return records.length;
+    return { purged: records.length, ...(refusals.length > 0 ? { refusal: refusals[0] } : {}) };
   }
 
   /** The corner only puts a card aside (INF-2794); it never reaches the card's author. */

@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "purge-while-crewmates-write",
+      "kind": "fix",
+      "area": "settings",
+      "title": "Purge task data finishes while crewmates are still working",
+      "body": "Purging task data in Settings now lets each crewmate finish saving its conversation before removing that task's files. A purge started while crewmates were working could stop with a \"directory not empty\" error and leave some tasks behind.",
+      "noPicture": "No screen changes: the Settings row is the same, and a purge started during crew work now ends with its usual count instead of an error.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
