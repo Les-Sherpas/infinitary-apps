@@ -3119,6 +3119,8 @@
     <string name="mergeRepairValidationLine">The builder checked %2$s; independent review read %3$s, and the earlier validation record is for %1$s.</string>
     <string name="mergeReviewChangesRunbook">%1$s asked for changes on the pull request. Your crew waits for your word. To let it answer review comments on its own, turn on Pull request comments in Settings, Runbooks.</string>
     <string name="mergeReviewChangesRunbookUnnamed">A reviewer asked for changes on the pull request. Your crew waits for your word. To let it answer review comments on its own, turn on Pull request comments in Settings, Runbooks.</string>
+    <string name="mergeScopeOtherConditions">A direction also sets other conditions.</string>
+    <string name="mergeScopeReadingOnly">A direction sets only a risk rating.</string>
     <string name="mergeSentForReview">Sent %1$s for review; %2$s asked %3$s.</string>
     <string name="mergeSentForReviewUnnamed">Sent %1$s for review on %2$s.</string>
     <string name="mergeSetByFirstMate">Set by your first mate for this task.</string>

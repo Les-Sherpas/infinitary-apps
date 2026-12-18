@@ -48,11 +48,6 @@ function tagWords(answers: readonly Answer[]): (string | null)[] {
   return answers.length > 0 ? [unsure()] : [];
 }
 
-/**
- * Each use's questions, by the ids its own code asks them under and the
- * options they offer; `decisionAnswerWords.test.ts` holds every option of
- * every use's real questions to words.
- */
 /** The risk radar reading a merge offer's model names for one direction, asked as `reading_<n>`. */
 function readingWords(value: string): string | null {
   const dimension = value.startsWith("ask-high-") ? value.slice("ask-high-".length) : "";
@@ -71,6 +66,12 @@ function readingWords(value: string): string | null {
 function mergeWords(answers: readonly Answer[]): (string | null)[] {
   return answers.map(({ question, value }) => {
     if (/^reading_\d+$/.test(question)) return readingWords(value);
+    if (/^scope_\d+$/.test(question))
+      return options({
+        "reading-only": m.mergeScopeReadingOnly,
+        "other-conditions": m.mergeScopeOtherConditions,
+        unsure,
+      })(value);
     if (question !== "merge") return null;
     if (value === "none") return m.mergeDirectionNone();
     if (value === "unsure") return m.mergeDirectionUnsure();
@@ -80,6 +81,11 @@ function mergeWords(answers: readonly Answer[]): (string | null)[] {
   });
 }
 
+/**
+ * Each use's questions, by the ids its own code asks them under and the
+ * options they offer; `decisionAnswerWords.test.ts` holds every option of
+ * every use's real questions to words.
+ */
 const USE_ANSWERS: Record<DecisionUseId, (answers: readonly Answer[]) => (string | null)[]> = {
   kind: byQuestion({ kind: workKindWord }),
   merge: mergeWords,

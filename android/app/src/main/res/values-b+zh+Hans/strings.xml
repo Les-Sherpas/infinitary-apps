@@ -3013,6 +3013,8 @@
     <string name="mergeRepairValidationLine">船员检查了 %2$s；独立审查针对 %3$s，先前的验证记录对应 %1$s。</string>
     <string name="mergeReviewChangesRunbook">%1$s 要求对拉取请求进行修改。你的船员会等你的指示。要让它自行回应审查评论，请在设置的操作手册中打开“拉取请求评论”。</string>
     <string name="mergeReviewChangesRunbookUnnamed">一位审查者要求对拉取请求进行修改。你的船员会等你的指示。要让它自行回应审查评论，请在设置的操作手册中打开“拉取请求评论”。</string>
+    <string name="mergeScopeOtherConditions">指示还设定了其他条件。</string>
+    <string name="mergeScopeReadingOnly">指示只设定了风险评级。</string>
     <string name="mergeSentForReview">已将 %1$s 送去审查；%2$s 请 %3$s 审查。</string>
     <string name="mergeSentForReviewUnnamed">已在 %2$s 将 %1$s 送去审查。</string>
     <string name="mergeSetByFirstMate">由你的大副为此任务设置。</string>

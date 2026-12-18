@@ -2692,6 +2692,8 @@
 "mergeRepairValidationLine" = "The builder checked %2$@; independent review read %3$@, and the earlier validation record is for %1$@.";
 "mergeReviewChangesRunbook" = "%1$@ asked for changes on the pull request. Your crew waits for your word. To let it answer review comments on its own, turn on Pull request comments in Settings, Runbooks.";
 "mergeReviewChangesRunbookUnnamed" = "A reviewer asked for changes on the pull request. Your crew waits for your word. To let it answer review comments on its own, turn on Pull request comments in Settings, Runbooks.";
+"mergeScopeOtherConditions" = "A direction also sets other conditions.";
+"mergeScopeReadingOnly" = "A direction sets only a risk rating.";
 "mergeSentForReview" = "Sent %1$@ for review; %2$@ asked %3$@.";
 "mergeSentForReviewUnnamed" = "Sent %1$@ for review on %2$@.";
 "mergeSetByFirstMate" = "Set by your first mate for this task.";

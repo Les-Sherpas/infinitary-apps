@@ -83,9 +83,11 @@ it("serves the declared risk radar to the merge question, says none declared wit
               Object.entries(questions).map(([id, question]) => [
                 id,
                 {
-                  value: question.instructions.includes(`d:${undo.id} `)
-                    ? "ask-high-undo"
-                    : "merge-all-low",
+                  value: id.startsWith("scope_")
+                    ? "reading-only"
+                    : question.instructions.includes(`d:${undo.id} `)
+                      ? "ask-high-undo"
+                      : "merge-all-low",
                   outcome: "answered" as const,
                   version: serving.versions[id] ?? "",
                 },
@@ -155,4 +157,104 @@ it("serves the declared risk radar to the merge question, says none declared wit
   });
   expect(states.length).toBe(asked + 1);
   expect(JSON.parse(String(states.at(-1)?.facts.risk_radar))).toMatchObject({ high: ["undo"] });
+});
+
+/** A reading low on every dimension, as a crewmate declares it on a merge card. */
+const ALL_LOW: RiskDeclaration = Object.fromEntries(
+  Object.entries(READING).map(([dimension, rating]) => [dimension, { ...rating, level: "low" }]),
+) as RiskDeclaration;
+
+/**
+ * INF-14691's review: a reading the model failed to give must not be kept as
+ * the offer's answer. The first offer's reading fails, so it asks; the second
+ * offer at the same version asks the model again and merges under the
+ * direction its reading now permits.
+ */
+it("asks again at the same version when the direction's reading failed", async () => {
+  const h = setup(fakeCrewmate());
+  const project = seedProject(h.db, {
+    id: "meter",
+    name: "meter",
+    path: scratchDir("infinitary-meter-"),
+    origin: "https://github.com/octo/meter.git",
+    delivery: "queue-pr",
+  });
+  const low: MergeDirection = {
+    id: "d-meter-low",
+    text: "In meter, a change rated low on every risk dimension merges on its own once all checks pass.",
+    revision: 1,
+    origin: "captain-turn",
+    heard: { from: "turn" },
+    scope: project.id,
+  };
+  let readingFails = true;
+  let readingAsks = 0;
+  const owner = new MergeDirections(
+    {
+      ...h,
+      copiesOf: () =>
+        ({
+          fileStats: async () => [
+            { path: "src/export/format.ts", status: "M", added: 4, deleted: 1 },
+          ],
+        }) as unknown as ComputerCopiesSide,
+    },
+    {
+      ledger: new DecisionStore(h.db),
+      words: () => "Fix the meter export's date format.",
+      directions: () => [low],
+      models: {
+        allowsUse: () => true,
+        switchMark: () => 0,
+        decide: async (_caller, _state, questions) => {
+          const serving = nativeServing(questions, "meter-decision-model");
+          if (questions.merge)
+            return {
+              merge: {
+                value: "merge:d:d-meter-low",
+                outcome: "answered",
+                version: serving.versions.merge ?? "",
+              },
+            };
+          readingAsks++;
+          return {
+            reading_1: readingFails
+              ? { value: "unsure", outcome: "failed", version: serving.versions.reading_1 ?? "" }
+              : {
+                  value: "merge-all-low",
+                  outcome: "answered",
+                  version: serving.versions.reading_1 ?? "",
+                },
+            scope_1: {
+              value: "reading-only",
+              outcome: "answered",
+              version: serving.versions.scope_1 ?? "",
+            },
+          };
+        },
+      },
+    },
+  );
+  const task = seedTask(h.tasks, {
+    id: "export-format",
+    title: "Fix the meter export's date format",
+    status: "running",
+    repoId: project.id,
+    branch: "inf/export-format",
+  });
+  h.tasks.delivery.recordChangeEvidence(task.id, { headSha: HEAD });
+  const record = h.tasks.get(task.id);
+  if (!record) throw new Error("No task export-format");
+  const card = {
+    title: "The meter export writes dates as the utility reads them",
+    body: "<p>The export's dates now follow the utility's format.</p>",
+  };
+
+  const failed = await owner.offer(record, undefined, card, ALL_LOW);
+  expect(failed).toMatchObject({ choice: "unsure", outcome: "failed" });
+
+  readingFails = false;
+  const merged = await owner.offer(record, undefined, card, ALL_LOW);
+  expect(readingAsks).toBe(2);
+  expect(merged).toMatchObject({ choice: "merge:d:d-meter-low" });
 });

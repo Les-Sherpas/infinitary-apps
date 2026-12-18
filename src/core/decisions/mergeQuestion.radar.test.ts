@@ -1,7 +1,12 @@
 import { RISK_DIMENSIONS, RISK_LEVELS, type RiskDeclaration } from "@shared/cards";
 import type { DecisionAnswer } from "@shared/decisions";
 import { expect, it } from "vitest";
-import { type MergeDirection, mergeChoice, type RadarReading } from "./mergeQuestion";
+import {
+  type DirectionReading,
+  type MergeDirection,
+  mergeChoice,
+  type RadarReading,
+} from "./mergeQuestion";
 
 const READINGS: RadarReading[] = [
   "none",
@@ -70,8 +75,10 @@ function mergesAt(reading: RadarReading | undefined, risk: RiskDeclaration | und
  * not", and the first mate's ruling on INF-14691 that a wrong merge is a
  * merge without the captain's consent. Code, not the model, compares a
  * direction's reading with the declared ratings, across every declaration,
- * reading and model answer: a merge stands only when its direction's reading
- * is met, a met ask reading always asks, and no answer becomes a merge.
+ * reading, scope and model answer: a merge stands only when its direction's
+ * reading is met; a met ask reading asks, when the direction sets other
+ * conditions only once the merge answer names it; and no answer becomes a
+ * merge.
  */
 it("merges only when the declared ratings meet the merge direction's reading, across every declaration", () => {
   const answers: (DecisionAnswer | undefined)[] = [
@@ -87,37 +94,42 @@ it("merges only when the declared ratings meet the merge direction's reading, ac
   const wrong: string[] = [];
   for (const risk of declarations())
     for (const reading of [...READINGS, undefined])
-      for (const otherReading of ["none", "ask-high-sensitivity", undefined] as const)
-        for (const answer of answers) {
-          const readings: Record<string, RadarReading> = {
-            ...(reading ? { [radar.id]: reading } : {}),
-            ...(otherReading ? { [other.id]: otherReading } : {}),
-          };
-          const choice = mergeChoice(answer, [radar, other], risk, readings);
-          const answered = answer?.outcome === "answered" ? answer.value : undefined;
-          cases++;
-          const want = (expected: string | undefined) => {
-            if (choice !== expected)
-              wrong.push(
-                `${JSON.stringify({ risk, reading, otherReading, answer })} gave ${choice}, not ${expected}`,
-              );
-          };
-          if (reading && asksAt(reading, risk)) {
-            want("ask:d:d-radar");
-            continue;
+      for (const otherConditions of [false, true])
+        for (const otherReading of ["none", "ask-high-sensitivity", undefined] as const)
+          for (const answer of answers) {
+            const readings: Record<string, DirectionReading> = {
+              ...(reading ? { [radar.id]: { reading, otherConditions } } : {}),
+              ...(otherReading
+                ? { [other.id]: { reading: otherReading, otherConditions: false } }
+                : {}),
+            };
+            const choice = mergeChoice(answer, [radar, other], risk, readings);
+            const answered = answer?.outcome === "answered" ? answer.value : undefined;
+            cases++;
+            const want = (expected: string | undefined) => {
+              if (choice !== expected)
+                wrong.push(
+                  `${JSON.stringify({ risk, reading, otherConditions, otherReading, answer })} gave ${choice}, not ${expected}`,
+                );
+            };
+            const namesRadar = answered === "merge:d:d-radar" || answered === "ask:d:d-radar";
+            if (reading && asksAt(reading, risk) && (!otherConditions || namesRadar)) {
+              want("ask:d:d-radar");
+              continue;
+            }
+            if (otherReading && asksAt(otherReading, risk)) {
+              want("ask:d:d-other");
+              continue;
+            }
+            if (choice.startsWith("merge:")) want(answered);
+            if (answered === "merge:d:d-radar")
+              want(mergesAt(reading, risk) ? "merge:d:d-radar" : "unsure");
+            if (answered === "merge:d:d-other")
+              want(mergesAt(otherReading, risk) ? "merge:d:d-other" : "unsure");
+            if (answered?.startsWith("ask:")) want(answered);
+            if (answered === "none") want(reading && otherReading ? "none" : "unsure");
+            if (!answered || answered === "unsure") want("unsure");
           }
-          if (otherReading && asksAt(otherReading, risk)) {
-            want("ask:d:d-other");
-            continue;
-          }
-          if (choice.startsWith("merge:")) want(answered);
-          if (answered === "merge:d:d-radar")
-            want(mergesAt(reading, risk) ? "merge:d:d-radar" : "unsure");
-          if (answered === "merge:d:d-other")
-            want(mergesAt(otherReading, risk) ? "merge:d:d-other" : "unsure");
-          if (answered === "none" || answered?.startsWith("ask:")) want(answered);
-          if (!answered || answered === "unsure") want("unsure");
-        }
   expect(wrong.slice(0, 3)).toEqual([]);
-  expect(cases).toBe((3 ** 7 + 1) * (READINGS.length + 1) * 3 * 7);
+  expect(cases).toBe((3 ** 7 + 1) * (READINGS.length + 1) * 2 * 3 * 7);
 });

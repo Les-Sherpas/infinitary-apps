@@ -12,9 +12,11 @@ import { offeredRebuildBases } from "../batches/line";
 import { declarationsOf } from "../batches/repairSet";
 import type { EventScreenModels } from "../decisions/eventScreen";
 import {
+  currentMergeVersion,
   MERGE_DECISION_DEADLINE_MS,
   MERGE_QUESTION_VERSION,
   type MergeDirection,
+  mergeAnswerVersion,
   readMergeQuestion,
 } from "../decisions/mergeQuestion";
 import { currentChange } from "../storage/changeProjection";
@@ -300,7 +302,7 @@ export class MergeDirections {
     const reusable = (stateSha: string) =>
       previous?.head === t.head &&
       (previous.outcome === "answered" || previous.outcome === "abstained") &&
-      previous.version.replace(/-[a-f0-9]{12}$/, "") === MERGE_QUESTION_VERSION &&
+      currentMergeVersion(previous.version) &&
       previous.contextSha === contextSha &&
       previous.stateSha === stateSha
         ? previous
@@ -309,7 +311,7 @@ export class MergeDirections {
     const fallback = {
       choice: "unsure" as const,
       outcome: "failed" as const,
-      version: MERGE_QUESTION_VERSION,
+      version: mergeAnswerVersion(MERGE_QUESTION_VERSION),
       model: undefined,
     };
     let timer: ReturnType<typeof setTimeout> | undefined;

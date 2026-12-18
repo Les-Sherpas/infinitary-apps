@@ -2692,6 +2692,8 @@
 "mergeRepairValidationLine" = "O tripulante verificou %2$@; a revisão independente analisou %3$@ e o registro de validação anterior corresponde a %1$@.";
 "mergeReviewChangesRunbook" = "%1$@ pediu mudanças na solicitação de pull. Sua tripulação espera sua palavra. Para que ela responda sozinha aos comentários de revisão, ative Comentários de solicitações de pull em Ajustes, Manuais.";
 "mergeReviewChangesRunbookUnnamed" = "Um revisor pediu mudanças na solicitação de pull. Sua tripulação espera sua palavra. Para que ela responda sozinha aos comentários de revisão, ative Comentários de solicitações de pull em Ajustes, Manuais.";
+"mergeScopeOtherConditions" = "Uma diretriz também define outras condições.";
+"mergeScopeReadingOnly" = "Uma diretriz define só uma avaliação de risco.";
 "mergeSentForReview" = "%1$@ enviada para revisão; %2$@ pediu revisão a %3$@.";
 "mergeSentForReviewUnnamed" = "%1$@ enviada para revisão no %2$@.";
 "mergeSetByFirstMate" = "Definido pelo seu imediato para esta tarefa.";

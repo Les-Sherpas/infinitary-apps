@@ -2620,6 +2620,8 @@
   {"said":{"m":"mergeRepairValidationLine","a":{"proof":"‹proof›","repair":"‹repair›","review":"‹review›"}},"words":"The builder checked ‹repair›; independent review read ‹review›, and the earlier validation record is for ‹proof›."},
   {"said":{"m":"mergeReviewChangesRunbook","a":{"who":"‹who›"}},"words":"‹who› asked for changes on the pull request. Your crew waits for your word. To let it answer review comments on its own, turn on Pull request comments in Settings, Runbooks."},
   {"said":{"m":"mergeReviewChangesRunbookUnnamed"},"words":"A reviewer asked for changes on the pull request. Your crew waits for your word. To let it answer review comments on its own, turn on Pull request comments in Settings, Runbooks."},
+  {"said":{"m":"mergeScopeOtherConditions"},"words":"A direction also sets other conditions."},
+  {"said":{"m":"mergeScopeReadingOnly"},"words":"A direction sets only a risk rating."},
   {"said":{"m":"mergeSentForReview","a":{"change":"‹change›","place":"‹place›","who":"‹who›"}},"words":"Sent ‹change› for review; ‹place› asked ‹who›."},
   {"said":{"m":"mergeSentForReviewUnnamed","a":{"change":"‹change›","place":"‹place›"}},"words":"Sent ‹change› for review on ‹place›."},
   {"said":{"m":"mergeSetByFirstMate"},"words":"Set by your first mate for this task."},

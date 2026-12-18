@@ -2797,6 +2797,8 @@ mergeRepairValidationLabel
 mergeRepairValidationLine	proof,repair,review	
 mergeReviewChangesRunbook	who	
 mergeReviewChangesRunbookUnnamed		
+mergeScopeOtherConditions		
+mergeScopeReadingOnly		
 mergeSentForReview	change,place,who	
 mergeSentForReviewUnnamed	change,place	
 mergeSetByFirstMate		

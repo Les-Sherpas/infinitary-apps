@@ -48,6 +48,8 @@
   "mergeRepairValidationLine": "船员检查了 {repair}；独立审查针对 {review}，先前的验证记录对应 {proof}。",
   "mergeReviewChangesRunbook": "{who} 要求对拉取请求进行修改。你的船员会等你的指示。要让它自行回应审查评论，请在设置的操作手册中打开“拉取请求评论”。",
   "mergeReviewChangesRunbookUnnamed": "一位审查者要求对拉取请求进行修改。你的船员会等你的指示。要让它自行回应审查评论，请在设置的操作手册中打开“拉取请求评论”。",
+  "mergeScopeOtherConditions": "指示还设定了其他条件。",
+  "mergeScopeReadingOnly": "指示只设定了风险评级。",
   "mergeSentForReview": "已将 {change} 送去审查；{place} 请 {who} 审查。",
   "mergeSentForReviewUnnamed": "已在 {place} 将 {change} 送去审查。",
   "mergeSetByFirstMate": "由你的大副为此任务设置。",

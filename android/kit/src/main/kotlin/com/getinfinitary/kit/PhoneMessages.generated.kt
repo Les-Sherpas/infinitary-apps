@@ -2803,6 +2803,8 @@ object PhoneMessages {
     fun `mergeRepairValidationLine`(`proof`: String, `repair`: String, `review`: String): String = PhoneWords.format("mergeRepairValidationLine", listOf(`proof`, `repair`, `review`))
     fun `mergeReviewChangesRunbook`(`who`: String): String = PhoneWords.format("mergeReviewChangesRunbook", listOf(`who`))
     fun `mergeReviewChangesRunbookUnnamed`(): String = PhoneWords.format("mergeReviewChangesRunbookUnnamed", listOf())
+    fun `mergeScopeOtherConditions`(): String = PhoneWords.format("mergeScopeOtherConditions", listOf())
+    fun `mergeScopeReadingOnly`(): String = PhoneWords.format("mergeScopeReadingOnly", listOf())
     fun `mergeSentForReview`(`change`: String, `place`: String, `who`: String): String = PhoneWords.format("mergeSentForReview", listOf(`change`, `place`, `who`))
     fun `mergeSentForReviewUnnamed`(`change`: String, `place`: String): String = PhoneWords.format("mergeSentForReviewUnnamed", listOf(`change`, `place`))
     fun `mergeSetByFirstMate`(): String = PhoneWords.format("mergeSetByFirstMate", listOf())

@@ -3225,6 +3225,8 @@
     <string name="mergeRepairValidationLine">O tripulante verificou %2$s; a revisão independente analisou %3$s e o registro de validação anterior corresponde a %1$s.</string>
     <string name="mergeReviewChangesRunbook">%1$s pediu mudanças na solicitação de pull. Sua tripulação espera sua palavra. Para que ela responda sozinha aos comentários de revisão, ative Comentários de solicitações de pull em Ajustes, Manuais.</string>
     <string name="mergeReviewChangesRunbookUnnamed">Um revisor pediu mudanças na solicitação de pull. Sua tripulação espera sua palavra. Para que ela responda sozinha aos comentários de revisão, ative Comentários de solicitações de pull em Ajustes, Manuais.</string>
+    <string name="mergeScopeOtherConditions">Uma diretriz também define outras condições.</string>
+    <string name="mergeScopeReadingOnly">Uma diretriz define só uma avaliação de risco.</string>
     <string name="mergeSentForReview">%1$s enviada para revisão; %2$s pediu revisão a %3$s.</string>
     <string name="mergeSentForReviewUnnamed">%1$s enviada para revisão no %2$s.</string>
     <string name="mergeSetByFirstMate">Definido pelo seu imediato para esta tarefa.</string>

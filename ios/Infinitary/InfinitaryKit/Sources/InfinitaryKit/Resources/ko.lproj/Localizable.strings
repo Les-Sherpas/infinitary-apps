@@ -2692,6 +2692,8 @@
 "mergeRepairValidationLine" = "크루가 %2$@을(를) 확인했습니다. 독립 검토는 %3$@에, 이전 검증 기록은 %1$@에 해당합니다.";
 "mergeReviewChangesRunbook" = "%1$@님이 끌어오기 요청에 변경을 요청했어요. 크루는 지시를 기다려요. 검토 댓글에 크루가 직접 대응하게 하려면 설정의 런북에서 '끌어오기 요청 댓글'을 켜세요.";
 "mergeReviewChangesRunbookUnnamed" = "검토자가 끌어오기 요청에 변경을 요청했어요. 크루는 지시를 기다려요. 검토 댓글에 크루가 직접 대응하게 하려면 설정의 런북에서 '끌어오기 요청 댓글'을 켜세요.";
+"mergeScopeOtherConditions" = "지침이 다른 조건도 정합니다.";
+"mergeScopeReadingOnly" = "지침이 위험 평가만 정합니다.";
 "mergeSentForReview" = "%1$@의 검토를 요청했어요. %2$@에서 %3$@님에게 요청했어요.";
 "mergeSentForReviewUnnamed" = "%2$@에서 %1$@의 검토를 요청했어요.";
 "mergeSetByFirstMate" = "일등항해사가 이 작업에 맞춰 정했어요.";

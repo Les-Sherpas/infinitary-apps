@@ -3331,6 +3331,8 @@
     <string name="mergeRepairValidationLine">Участник команды проверил %2$s; независимое ревью относится к %3$s, а прежняя запись о проверке — к %1$s.</string>
     <string name="mergeReviewChangesRunbook">%1$s попросил внести изменения в пул-реквест. Ваш экипаж ждёт вашего слова. Чтобы он сам отвечал на комментарии ревью, включите «Комментарии к пул-реквестам» в разделе Настройки → Руководства.</string>
     <string name="mergeReviewChangesRunbookUnnamed">Ревьюер попросил внести изменения в пул-реквест. Ваш экипаж ждёт вашего слова. Чтобы он сам отвечал на комментарии ревью, включите «Комментарии к пул-реквестам» в разделе Настройки → Руководства.</string>
+    <string name="mergeScopeOtherConditions">Указание задаёт и другие условия.</string>
+    <string name="mergeScopeReadingOnly">Указание задаёт только оценку риска.</string>
     <string name="mergeSentForReview">%1$s отправлен на ревью; %2$s запросил ревью, ревьюер: %3$s.</string>
     <string name="mergeSentForReviewUnnamed">%1$s отправлен на ревью на %2$s.</string>
     <string name="mergeSetByFirstMate">Задано вашим старпомом для этой задачи.</string>

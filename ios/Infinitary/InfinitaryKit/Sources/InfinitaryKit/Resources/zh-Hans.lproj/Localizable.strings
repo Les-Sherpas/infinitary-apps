@@ -2692,6 +2692,8 @@
 "mergeRepairValidationLine" = "船员检查了 %2$@；独立审查针对 %3$@，先前的验证记录对应 %1$@。";
 "mergeReviewChangesRunbook" = "%1$@ 要求对拉取请求进行修改。你的船员会等你的指示。要让它自行回应审查评论，请在设置的操作手册中打开“拉取请求评论”。";
 "mergeReviewChangesRunbookUnnamed" = "一位审查者要求对拉取请求进行修改。你的船员会等你的指示。要让它自行回应审查评论，请在设置的操作手册中打开“拉取请求评论”。";
+"mergeScopeOtherConditions" = "指示还设定了其他条件。";
+"mergeScopeReadingOnly" = "指示只设定了风险评级。";
 "mergeSentForReview" = "已将 %1$@ 送去审查；%2$@ 请 %3$@ 审查。";
 "mergeSentForReviewUnnamed" = "已在 %2$@ 将 %1$@ 送去审查。";
 "mergeSetByFirstMate" = "由你的大副为此任务设置。";

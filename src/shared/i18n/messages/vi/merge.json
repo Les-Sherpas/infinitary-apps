@@ -48,6 +48,8 @@
   "mergeRepairValidationLine": "Thành viên phi hành đoàn đã kiểm tra {repair}; đánh giá độc lập xem xét {review} và hồ sơ kiểm chứng trước đó thuộc về {proof}.",
   "mergeReviewChangesRunbook": "{who} đã yêu cầu chỉnh sửa trên pull request. Thủy thủ đoàn của bạn đang chờ lệnh của bạn. Để thủy thủ đoàn tự trả lời bình luận rà soát, hãy bật Bình luận pull request trong Cài đặt, Quy trình.",
   "mergeReviewChangesRunbookUnnamed": "Một người rà soát đã yêu cầu chỉnh sửa trên pull request. Thủy thủ đoàn của bạn đang chờ lệnh của bạn. Để thủy thủ đoàn tự trả lời bình luận rà soát, hãy bật Bình luận pull request trong Cài đặt, Quy trình.",
+  "mergeScopeOtherConditions": "Chỉ dẫn còn đặt các điều kiện khác.",
+  "mergeScopeReadingOnly": "Chỉ dẫn chỉ đặt mức rủi ro.",
   "mergeSentForReview": "Đã gửi {change} đi rà soát; {place} đã mời {who}.",
   "mergeSentForReviewUnnamed": "Đã gửi {change} đi rà soát trên {place}.",
   "mergeSetByFirstMate": "Do thuyền phó của bạn đặt cho tác vụ này.",

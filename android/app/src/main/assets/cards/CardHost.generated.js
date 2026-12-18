@@ -93406,6 +93406,72 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `A reviewer asked for changes on the pull request. Your crew waits for your word. To let it answer review comments on its own, turn on Pull request comments in Settings, Runbooks.`;
   }
+  function mergeScopeOtherConditions() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يحدد التوجيه شروطًا أخرى أيضًا.`;
+      case "de":
+        return `Eine Anweisung legt auch andere Bedingungen fest.`;
+      case "es":
+        return `Una directriz también fija otras condiciones.`;
+      case "fr":
+        return `Une directive fixe aussi d’autres conditions.`;
+      case "ja":
+        return `指示はほかの条件も定めています。`;
+      case "ko":
+        return `지침이 다른 조건도 정합니다.`;
+      case "pl":
+        return `Wytyczna określa też inne warunki.`;
+      case "pt-BR":
+        return `Uma diretriz também define outras condições.`;
+      case "ru":
+        return `Указание задаёт и другие условия.`;
+      case "vi":
+        return `Chỉ dẫn còn đặt các điều kiện khác.`;
+      case "zh-Hans":
+        return `指示还设定了其他条件。`;
+      case "zh-Hant":
+        return `指示還設定了其他條件。`;
+      case "en-XA":
+        return `[Å ðîŕéçţîöñ áļšö šéţš öţĥéŕ çöñðîţîöñš. ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A direction also sets other conditions.‬`;
+    }
+    return `A direction also sets other conditions.`;
+  }
+  function mergeScopeReadingOnly() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يحدد التوجيه إلا تقييم المخاطر.`;
+      case "de":
+        return `Eine Anweisung legt nur eine Risikobewertung fest.`;
+      case "es":
+        return `Una directriz fija solo una valoración de riesgo.`;
+      case "fr":
+        return `Une directive ne fixe qu’une évaluation de risque.`;
+      case "ja":
+        return `指示はリスク評価だけを定めています。`;
+      case "ko":
+        return `지침이 위험 평가만 정합니다.`;
+      case "pl":
+        return `Wytyczna określa tylko ocenę ryzyka.`;
+      case "pt-BR":
+        return `Uma diretriz define só uma avaliação de risco.`;
+      case "ru":
+        return `Указание задаёт только оценку риска.`;
+      case "vi":
+        return `Chỉ dẫn chỉ đặt mức rủi ro.`;
+      case "zh-Hans":
+        return `指示只设定了风险评级。`;
+      case "zh-Hant":
+        return `指示只設定了風險評級。`;
+      case "en-XA":
+        return `[Å ðîŕéçţîöñ šéţš öñļý á ŕîšķ ŕáţîñĝ. ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A direction sets only a risk rating.‬`;
+    }
+    return `A direction sets only a risk rating.`;
+  }
   function mergeSentForReview(input2) {
     const change = input2.change;
     const place = input2.place;
@@ -248372,6 +248438,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     mergeRepairValidationLine,
     mergeReviewChangesRunbook,
     mergeReviewChangesRunbookUnnamed,
+    mergeScopeOtherConditions,
+    mergeScopeReadingOnly,
     mergeSentForReview,
     mergeSentForReviewUnnamed,
     mergeSetByFirstMate,
@@ -255025,6 +255093,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "mergeRepairValidationLine": ["proof", "repair", "review"],
     "mergeReviewChangesRunbook": ["who"],
     "mergeReviewChangesRunbookUnnamed": [],
+    "mergeScopeOtherConditions": [],
+    "mergeScopeReadingOnly": [],
     "mergeSentForReview": ["change", "place", "who"],
     "mergeSentForReviewUnnamed": ["change", "place"],
     "mergeSetByFirstMate": [],

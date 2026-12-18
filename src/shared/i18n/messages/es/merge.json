@@ -48,6 +48,8 @@
   "mergeRepairValidationLine": "El miembro de la tripulación comprobó {repair}; la revisión independiente examinó {review} y el registro anterior de validación corresponde a {proof}.",
   "mergeReviewChangesRunbook": "{who} pidió cambios en la solicitud de incorporación de cambios. Tu tripulación espera tu indicación. Para que responda sola a los comentarios de revisión, activa Comentarios de solicitudes de incorporación de cambios en Configuración, Manuales.",
   "mergeReviewChangesRunbookUnnamed": "Un revisor pidió cambios en la solicitud de incorporación de cambios. Tu tripulación espera tu indicación. Para que responda sola a los comentarios de revisión, activa Comentarios de solicitudes de incorporación de cambios en Configuración, Manuales.",
+  "mergeScopeOtherConditions": "Una directriz también fija otras condiciones.",
+  "mergeScopeReadingOnly": "Una directriz fija solo una valoración de riesgo.",
   "mergeSentForReview": "Se envió {change} a revisión; {place} pidió revisión a {who}.",
   "mergeSentForReviewUnnamed": "Se envió {change} a revisión en {place}.",
   "mergeSetByFirstMate": "Lo configuró tu primer oficial para esta tarea.",
