@@ -4,7 +4,15 @@ import { expect, test, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { fakeBridge } from "./bridge";
 import { seededHome, subscribed } from "./freshHome";
-import { answerStack, bodyDrawn, cardBodyFrame, inCardBody, inShown, stageAtRest } from "./stack";
+import {
+  answerStack,
+  bodyDrawn,
+  cardBodyFrame,
+  inCardBody,
+  inShown,
+  pickFromCardMenu,
+  stageAtRest,
+} from "./stack";
 import { openWindow } from "./window";
 
 /**
@@ -65,6 +73,8 @@ async function foldedWordsInSight(): Promise<boolean> {
 test("a step's match reaches sight when Find reads the card again before its page answers", async () => {
   const home = subscribed(await seededHome({ title: TITLE, body: BODY, question: QUESTION }));
   const bridge = fakeBridge(home);
+  // The card's ⋯ menu, opened for Find, also reads whether the card offers Share (docs/card-links.md).
+  bridge.answer("inf:card-links:card", { shareable: true, closed: false });
   answerStack(bridge, home);
   const read = home["inf:cards:thread"];
   const seeded = typeof read === "function" ? await read("card-find") : read;
@@ -82,7 +92,7 @@ test("a step's match reaches sight when Find reads the card again before its pag
   expect(await inCardBody(TITLE, () => document.querySelector("details")?.open)).toBe(false);
   expect((await inWindow("summary")).top).toBeGreaterThan(bodySight().bottom);
 
-  await userEvent.click(page.getByRole("button", { name: m.uiCardFind(), exact: true }));
+  await pickFromCardMenu(m.uiCardFind());
   const field = page.getByRole("textbox", { name: m.uiCardFindField(), exact: true });
   await expect.element(field).toHaveFocus();
   await userEvent.fill(field, "keyboard");

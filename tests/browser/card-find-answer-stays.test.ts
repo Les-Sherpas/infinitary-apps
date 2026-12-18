@@ -3,7 +3,15 @@ import { expect, test, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { fakeBridge } from "./bridge";
 import { seededHome, subscribed } from "./freshHome";
-import { answerStack, bodyDrawn, cardBodyFrame, inCardBody, inShown, stageAtRest } from "./stack";
+import {
+  answerStack,
+  bodyDrawn,
+  cardBodyFrame,
+  inCardBody,
+  inShown,
+  pickFromCardMenu,
+  stageAtRest,
+} from "./stack";
 import { openWindow } from "./window";
 
 /**
@@ -73,6 +81,8 @@ async function matchInSight(): Promise<boolean> {
 test("ticking and picking with Find open leave the card's body where it is", async () => {
   const home = subscribed(await seededHome({ title: TITLE, body: BODY }));
   const bridge = fakeBridge(home);
+  // The card's ⋯ menu, opened for Find, also reads whether the card offers Share (docs/card-links.md).
+  bridge.answer("inf:card-links:card", { shareable: true, closed: false });
   answerStack(bridge, home);
   // A window whose card body scrolls.
   await page.viewport(1280, 640);
@@ -104,7 +114,7 @@ test("ticking and picking with Find open leave the card's body where it is", asy
   }
 
   try {
-    await userEvent.click(page.getByRole("button", { name: m.uiCardFind(), exact: true }));
+    await pickFromCardMenu(m.uiCardFind());
     const field = page.getByRole("textbox", { name: m.uiCardFindField(), exact: true });
     await expect.element(field).toHaveFocus();
     await readAgainAfter(() => userEvent.fill(field, "cave"));

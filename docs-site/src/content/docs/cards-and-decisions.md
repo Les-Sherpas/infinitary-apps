@@ -125,7 +125,7 @@ Your words are kept as the card's answer, so the same question is not asked agai
 
 To say which part of a card your words are about, point at it.
 
-1. Press **Point at**, the pointer at the top right of the card, before the magnifying glass, or ⇧⌘A (Ctrl+Shift+A on Linux and Windows).
+1. Press **Point at**, the pointer at the top right of the card, before the card's **⋯** menu, or ⇧⌘A (Ctrl+Shift+A on Linux and Windows).
 2. Click a part of the card, or move to it with the arrow keys and press Enter.
 3. Type a comment, or leave it empty, and press **Queue**.
 
@@ -195,7 +195,7 @@ Each reason you want a card gone has one way:
 
 ## Finding words in a card
 
-Press ⌘F (Ctrl+F on Linux and Windows), or the magnifying glass at the card's top, to find words in the card on screen.
+Press ⌘F (Ctrl+F on Linux and Windows), or pick **Find in this card** in the **⋯** menu at the card's top, to find words in the card on screen.
 Type in the field that opens, and the matches light up as you type.
 Capital letters and accents make no difference.
 A count such as "2 of 7" says which match you are on.

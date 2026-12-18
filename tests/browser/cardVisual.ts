@@ -6,7 +6,7 @@ import { page, userEvent } from "vitest/browser";
 import { ANNOTATION_TITLE } from "../fixtures/cardAnnotations";
 import { type Answers, type FakeBridge, fakeBridge } from "./bridge";
 import { seededHome } from "./freshHome";
-import { bodyDrawn, inCardBody, inShown, stageAtRest } from "./stack";
+import { bodyDrawn, inCardBody, inShown, pickFromCardMenu, stageAtRest } from "./stack";
 import { openSize, openWindow } from "./window";
 
 /**
@@ -53,7 +53,7 @@ export const command = (bridge: FakeBridge, id: ShellCommandId) =>
 
 /** Find in this card with `words`, Enter leaving the field for the card as Vim's / does. */
 export async function findWords(words: string): Promise<void> {
-  await userEvent.click(page.getByRole("button", { name: m.uiCardFind(), exact: true }));
+  await pickFromCardMenu(m.uiCardFind());
   const field = page.getByRole("textbox", { name: m.uiCardFindField(), exact: true });
   await userEvent.fill(field, words);
   await expect.poll(() => inShown("[data-card-find-count]").textContent).not.toBe("");
