@@ -9,6 +9,7 @@ import {
   home as homeAt,
   standInCore,
 } from "../../../tests/helpers/connectionHome";
+import { keepCrewGroupsOff } from "../../../tests/helpers/crewGroupsOff";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { startConnection } from "../connection/connection";
 import { dialHome } from "../devices/dial";
@@ -20,6 +21,8 @@ import { lockFolder } from "./lock";
 import { type HelperRun, startHelper } from "./run";
 import { helperWords } from "./words";
 import { setUpWork } from "./workSetup";
+
+keepCrewGroupsOff();
 
 /**
  * The work folder's record on a Windows PC (docs/windows.md, "Joining

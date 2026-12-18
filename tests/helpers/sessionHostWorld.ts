@@ -36,6 +36,7 @@ import {
   writeAnthropicToolUse,
 } from "./anthropicDialect";
 import { claimedPort } from "./claimedPort";
+import { keepCrewGroupsOff } from "./crewGroupsOff";
 import { piStubRuntime } from "./piStubRuntime";
 import { scratchDir } from "./scratchDirs";
 import { scriptedClaudeCleanup } from "./scriptedClaudeContract";
@@ -270,6 +271,7 @@ const runs: HelperRun[] = [];
  * closed, every pairing disposed and the scripted Claude client cleaned up.
  */
 export function sessionHostHooks(): void {
+  keepCrewGroupsOff();
   beforeAll(async () => {
     api = await startStubApi(() => true);
     runtime = await piStubRuntime(api.url, { provider: PROVIDER, id: MODEL }, [OTHER_MODEL]);

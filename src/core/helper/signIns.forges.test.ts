@@ -2,6 +2,7 @@ import { existsSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { BITBUCKET, GITHUB_ENTERPRISE, GITLAB } from "@shared/forges";
 import { describe, expect, it, vi } from "vitest";
+import { keepCrewGroupsOff } from "../../../tests/helpers/crewGroupsOff";
 import {
   BITBUCKET_KEY,
   ENTERPRISE_KEY,
@@ -16,6 +17,8 @@ import {
 } from "../../../tests/helpers/helperSignIns";
 import { ForgeSignInStore, type GitHubCli } from "../forge";
 import { hostEnv } from "../hostEnv";
+
+keepCrewGroupsOff();
 
 describe("a computer that runs work signs in to its own subscriptions from its home", () => {
   it("signs in to GitHub with a code read at home, which the computer finishes and its git uses", async () => {
