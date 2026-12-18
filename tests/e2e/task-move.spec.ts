@@ -1217,6 +1217,16 @@ test("a heavy run that left the line for a move the captain cancels gets its pla
       expect(Date.now() - (run?.ageMs ?? 0)).toBeLessThan(movedAt);
       expect((await view(page, id))?.executionDeviceId ?? null).toBeNull();
     });
+
+    // A run still waiting when the test ends leaves its wrapper polling past the app's close.
+    await test.step("once there is room here, its run starts and ends", async () => {
+      await restore();
+      await expect
+        .poll(() => existsSync(join(here, LOAD_RUN_READY)), { timeout: 60_000 })
+        .toBe(true);
+      writeFileSync(join(here, LOAD_RUN_RELEASE), "done");
+      await expect.poll(() => homeRuns(page, id), { timeout: 60_000 }).toEqual([]);
+    });
   } finally {
     await restore();
     if (existsSync(here)) writeFileSync(join(here, LOAD_RUN_RELEASE), "done");
