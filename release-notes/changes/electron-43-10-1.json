@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "electron-43-10-1",
+      "reason": "Library upgrade: Electron 43.10.1 picks up upstream FFmpeg and V8 fixes without changing the desktop interface."
+    }
+  ]
+}
