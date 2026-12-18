@@ -366,6 +366,24 @@ export type NoticeFacts =
       running: boolean;
     }
   | {
+      /**
+       * The task's move to another computer ended (docs/heavy-runs.md, "A
+       * task that moves"): where it runs now, and each heavy run that left
+       * its line for the move, whose place waits there for the same command.
+       * Told once per move, whichever way it ended; it starts a turn unless
+       * the task is in the backlog, stopped or held.
+       */
+      kind: "computer-move-ended";
+      /** Where the task runs now, as Devices names it. */
+      computer: string;
+      /** Present when it did not move: where it was to go, and why it stayed when it did not finish. */
+      stayed?: { to: string; reason?: string };
+      /** Each run whose place waits, by its declared processors and memory in MiB. */
+      runs: { processors: number; memoryMib: number }[];
+      /** Its crewmate goes on by itself: the words end telling it to carry on. */
+      goesOn?: true;
+    }
+  | {
       kind: "task-policies-changed";
       task: { id: string; key: string; title: string };
       policies: EffectiveTaskPolicies;
@@ -973,6 +991,7 @@ export const NOTICE_WORDS: KindWords<NoticeFacts> = {
   "batch-stalled": (facts) => renderBatchStalled(facts),
   "batch-no-checks": (facts) => renderBatchNoChecks(facts),
   "away-copy-kept": (facts) => awayCopyKeptWords(facts),
+  "computer-move-ended": (facts) => moveEndedWords(facts),
   "work-handed-over": ({ running }) =>
     // i18n-exempt: a notice served to a crewmate, never shown to a person
     `Your first mate moved to the computer your task already ran on and took over the work that computer ran for it. Your conversation reopened here as it was. Your working copy stays at the same path, and your evidence, your card bodies and your handed files were moved into the folders your instructions name now. Paths in your earlier messages that name your task's folders name the old ones, so use the ones your instructions name now. ${running ? "Your turn was under way when the work was handed over, and it stopped where nothing was lost: read your task's record, then carry on from where it stopped." : "Keep working without restarting; this notice changes nothing else."}`,
@@ -1018,6 +1037,41 @@ export const NOTICE_WORDS: KindWords<NoticeFacts> = {
   "seat-moved": (facts) => renderSeatMoved(facts),
   "model-unasked": (facts) => renderModelUnasked(facts),
 };
+
+/**
+ * The message a conversation that replaced one the context limit failed
+ * opens on, when the failed turn carried nothing but the brief; a crewmate's
+ * turn after the record's Switch now (`CrewTurns.carryOn`); and the end of a
+ * move's wake when its crewmate goes on. It lives here, not in
+ * `crewRenewals`, because that module reaches `wakes`, which spreads these
+ * words: importing it from here would start that cycle from this side.
+ */
+// i18n-exempt: served to the crewmate as its turn's words, never shown to a person
+export const CONTEXT_CONTINUE_TEXT =
+  "Carry on with your task from where its record shows it stands.";
+
+/** The words naming runs that kept their places, which the crewmate re-claims on reading. */
+// i18n-exempt: a wake served to the crewmate, never shown to a person
+export const MOVE_KEPT_PLACES = "that waited in line when the move began kept";
+
+/** What a crewmate is told once its task's move ended, whichever way. */
+function moveEndedWords(facts: Extract<NoticeFacts, { kind: "computer-move-ended" }>): string {
+  // i18n-exempt: a wake served to the crewmate, never shown to a person
+  const where = facts.stayed
+    ? `Your task's move to ${facts.stayed.to} ${facts.stayed.reason ? `did not finish: ${facts.stayed.reason.replace(/[.\s]+$/, "")}` : "was called off"}. It stays on ${facts.computer}, with its work and conversation.`
+    : `Your task moved to ${facts.computer} and runs there now.`;
+  const runs = facts.runs.map(
+    ({ processors, memoryMib }) =>
+      // i18n-exempt: a wake served to the crewmate, never shown to a person
+      `${processors} ${processors === 1 ? "processor" : "processors"} and ${memoryMib} MiB`,
+  );
+  // i18n-exempt: a wake served to the crewmate, never shown to a person
+  const places =
+    runs.length === 0
+      ? "None of its heavy runs left the line for the move."
+      : `${runs.length === 1 ? "A heavy run" : `${runs.length} heavy runs`} ${MOVE_KEPT_PLACES} ${runs.length === 1 ? "its place" : "their places"}: ${runs.join("; ")}. Run the same command again with the same processors and memory, and it rejoins ${facts.computer}'s line at its place, its wait counted from when it first joined; a run with other processors or memory joins at the back.`;
+  return facts.goesOn ? `${where} ${places} ${CONTEXT_CONTINUE_TEXT}` : `${where} ${places}`;
+}
 
 /** What a crewmate is told once a computer its task moved off while out of reach is back. */
 function awayCopyKeptWords(facts: Extract<NoticeFacts, { kind: "away-copy-kept" }>): string {

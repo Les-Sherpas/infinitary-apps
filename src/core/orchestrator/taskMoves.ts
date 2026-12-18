@@ -23,6 +23,7 @@ import {
 } from "../paths";
 import { errorText } from "../personal/errorText";
 import { hoursMoveLine } from "../placed/hoursEnd";
+import { MovedPlaces } from "../placed/movedPlaces";
 import type { RoutePreview } from "../routing/router";
 import { LOCAL_MACHINE_ID } from "../session/session";
 import type { TaskRecord } from "../storage/taskRecords";
@@ -41,6 +42,7 @@ import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
 import { ModelReroutes, type ModelWaitCause } from "./modelReroutes";
 import { moveAccount } from "./moveAccount";
 import { ModelWaitError, NotAcceptedError, OpenedNothingError } from "./moveErrors";
+import { tellAwayCopies, tellHandedOver } from "./moveTellings";
 import { repairShape } from "./repairLane";
 import { describeStatus } from "./settleService";
 import { SourceConfirmations } from "./sourceConfirmations";
@@ -164,6 +166,8 @@ export class TaskMoves {
   private readonly moveFact = Symbol("computer move facts");
   readonly eligibility: ComputerMoveEligibility;
   private readonly reroutes: ModelReroutes;
+  /** Where heavy runs that left a line for a move go when it ends, and the crewmate's word of it. */
+  private readonly movedPlaces: MovedPlaces;
 
   constructor(
     private readonly options: CrewSupervisorOptions,
@@ -183,7 +187,16 @@ export class TaskMoves {
       switchingModel: (id) => this.moving.has(id) || this.switches.has(id),
     });
     const look = (id: string) => void this.runComputerMove(id).catch(warnMove);
-    this.confirmations = new SourceConfirmations(options, host, look, this.eligibility);
+    this.movedPlaces = new MovedPlaces({
+      tasks: options.tasks,
+      inbox: options.inbox,
+      computerName: (id) => this.computerName(id),
+      resend: (computer) => void options.moveChangedLine?.(computer),
+      goesOn: (id) => this.goesOn(id),
+    });
+    this.confirmations = new SourceConfirmations(options, host, look, this.eligibility, (id, end) =>
+      this.movedPlaces.moveEnded(id, end),
+    );
     this.reroutes = new ModelReroutes(options, {
       machineOf: (id) => host.machineOf(id),
       queuedShape: (record) => host.queuedShape(record),
@@ -1217,52 +1230,8 @@ export class TaskMoves {
     }
   }
 
-  /**
-   * A computer the task moved off while it was out of reach came back and
-   * its copy was kept (`PlacedCopies.retireLeftover`): the task's crewmate
-   * is told where, once per move, as guidance for its next turn.
-   */
   tellAwayCopies(taskId: string): void {
-    const record = this.options.tasks.get(taskId);
-    if (!record) return;
-    const copies = record.shape?.away_copies ?? [];
-    if (!copies.some((copy) => copy.kept && !copy.told)) return;
-    const here = this.computerOf(record);
-    for (const copy of copies) {
-      if (!copy.kept || copy.told) continue;
-      this.options.inbox.enqueueSteerOnce(record.id, {
-        facts: {
-          kind: "away-copy-kept",
-          computer: this.computerName(copy.from),
-          ...(copy.kept.folder ? { folder: copy.kept.folder } : {}),
-          ...(copy.kept.sha && copy.kept.ref
-            ? { kept: { sha: copy.kept.sha, ref: copy.kept.ref } }
-            : {}),
-          here: here === RUNS_ON_THIS_MAC,
-        },
-        once: `away-copy-kept:${copy.from}:${copy.at}`,
-      });
-    }
-    this.options.tasks.placement.setAwayCopies(
-      record.id,
-      copies.map((copy) => (copy.kept ? { ...copy, told: true as const } : copy)),
-    );
-  }
-
-  /**
-   * A task whose conversation the work service on this computer ran
-   * reopened here from its own file (docs/devices.md, "The work already
-   * there"): its crewmate is told once that its task folders moved, and,
-   * when a turn was under way, that it stopped there and to carry on.
-   */
-  private tellHandedOver(taskId: string, running: boolean): void {
-    const record = this.options.tasks.get(taskId);
-    const move = record?.shape?.computer_move;
-    if (!record) return;
-    this.options.inbox.enqueueSteerOnce(record.id, {
-      facts: { kind: "work-handed-over", running },
-      once: `work-handed-over:${move?.at ?? record.id}`,
-    });
+    tellAwayCopies(this.options, this, taskId);
   }
 
   /**
@@ -1574,19 +1543,23 @@ export class TaskMoves {
    * both out.
    */
   private goOnAfterMove(taskId: string): void {
+    // Its one word that the move ended rides this turn, its runs' places sent ahead, once
+    // its conversation is open: a waiting reopen tells it then, so a place's keep starts claimable.
+    const move = this.options.tasks.get(taskId)?.shape?.computer_move;
     const runtime = this.host.runtime(taskId);
-    const record = this.options.tasks.get(taskId);
-    if (
-      !runtime ||
-      record?.backlogSince != null ||
-      runtime.turn.stage === "stopped" ||
-      this.host.laneHeld(taskId) ||
-      this.options.inbox.stuck(taskId) !== undefined
-    ) {
-      this.host.deliverLane(taskId);
-      return;
-    }
-    this.host.carryOn(runtime);
+    if (move && runtime) this.movedPlaces.moveEnded(taskId, { outcome: "moved", at: move.at });
+    if (runtime && this.goesOn(taskId)) this.host.carryOn(runtime);
+    else this.host.deliverLane(taskId);
+  }
+
+  /** Whether its crewmate goes on once its move ends; a conversation let go goes on too, as `deliverLane` reopens it. */
+  private goesOn(taskId: string): boolean {
+    return (
+      this.options.tasks.get(taskId)?.backlogSince == null &&
+      this.host.runtime(taskId)?.turn.stage !== "stopped" &&
+      !this.host.laneHeld(taskId) &&
+      this.options.inbox.stuck(taskId) === undefined
+    );
   }
 
   /**
@@ -1641,7 +1614,7 @@ export class TaskMoves {
         const { preparing: _done, ...rest } = prepared;
         this.options.tasks.placement.setComputerMove(taskId, rest);
       }
-      if (handedOver) this.tellHandedOver(taskId, before?.activity === "running");
+      if (handedOver) tellHandedOver(this.options, taskId, before?.activity === "running");
     } catch (caught) {
       // Its record names the destination: the next tick reopens it there,
       // and a wait for a model, or for that computer's update, already said
@@ -1708,6 +1681,8 @@ export class TaskMoves {
         at: move.at,
       },
     });
+    // Told before the undo: a quit during it leaves phase undoing, whose boot path tells nothing.
+    this.movedPlaces.moveEnded(taskId, { outcome: "stayed", at: move.at, to: move.to, reason });
     this.host.broadcastCrewCounts();
     await this.undoMovedDestination(taskId);
     this.host.deliverLane(taskId);

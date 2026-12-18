@@ -58,6 +58,7 @@ import {
 } from "../placed/fseventsdAutoRestart";
 import { fseventsdFixture, fseventsdSampler, readFseventsd } from "../placed/fseventsdReading";
 import { LoadLine } from "../placed/loadLine";
+import { placesDueOn, placesHeld, takesPlaces } from "../placed/movedPlaces";
 import type { PlacedSessions } from "../placed/placedSessions";
 import { physicalComputerId } from "../placed/placementFacts";
 import { readProcessPass } from "../placed/processResources";
@@ -325,6 +326,13 @@ export async function startHomeDevices(options: {
       tasks.keepLoadRuns(
         runs.map((run) => ({ taskId: run.taskId, run: keptLoadRunOf(run, computerId, at) })),
       ),
+    // A run that left a line for its task's move takes its place back where the
+    // move ended (docs/heavy-runs.md, "A task that moves").
+    places: {
+      due: (computerId) => placesDueOn(tasks, computerId, Date.now()),
+      held: (ids) => placesHeld(tasks, ids),
+      takes: (computerId) => takesPlaces(workDevices.version(computerId)?.changes),
+    },
   });
   computerLoads.follow(tasks);
   // Made once the supervisor holds the stack (`attachCrew`).

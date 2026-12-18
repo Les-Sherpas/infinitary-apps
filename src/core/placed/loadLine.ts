@@ -13,6 +13,7 @@ import {
   type LoadDemand,
   type LoadEndedRun,
   type LoadEnding,
+  type LoadPlace,
   type LoadRun,
   type LoadSnapshot,
   loadDemandSchema,
@@ -60,6 +61,12 @@ const ADOPTER_PID = 1;
 const CALLER_GONE = "The run's caller has ended, so the run left the line; nothing started.";
 // i18n-exempt: a journal line for reading later, never shown in the window
 const MOVING_WHY = "its task is moving to another computer";
+// i18n-exempt: a refusal the crewmate's command reads, served to a model in English
+export const MOVING_KEEPS_PLACE =
+  "It keeps its place in line until the move ends, and you will be woken then.";
+/** What a run that leaves for its task's move prints through its wrapper; the crewmate reads it. */
+// i18n-exempt: a refusal the crewmate's command reads, served to a model in English
+export const MOVING_REFUSAL = `This task is moving to another computer, so this run left the line before it started; nothing ran. ${MOVING_KEEPS_PLACE} End this turn; once woken, run the same command with the same processors and memory, and it rejoins at its place on the computer where the task continues.`;
 const MIB = 1024 ** 2;
 /**
  * How long a run that fits may start ahead of a bigger run first in line,
@@ -77,6 +84,14 @@ export const PASSING_WINDOW_MS = 5 * 60_000;
  * as after its shell's time limit stopped the wait. In memory only.
  */
 export const KEPT_PLACE_MS = 2 * 60_000;
+/**
+ * How long a place given back after its task's move ended waits for the task's
+ * claim (docs/heavy-runs.md, "A task that moves"). The crewmate is woken as the
+ * move ends and asks again in its next turn, which may first wait for its
+ * conversation to open and its dependencies to install on another computer.
+ * In memory only.
+ */
+export const MOVED_PLACE_MS = 30 * 60_000;
 /**
  * How long the line keeps a waiting run's repeated claim before answering it
  * unchanged (INF-8835). Waiting runs asked every two seconds, and each answer
@@ -233,9 +248,10 @@ export class LoadLine {
    */
   private readonly left = new Map<string, string>();
   /**
-   * Places of waiting runs that left because their group or caller ended, until
-   * `until` on this host lifetime's clock: their join time, and their passing
-   * window's start when they had been first in line.
+   * Places of waiting runs that left because their group or caller ended, and
+   * places the home gave back after a move (`takePlaces`), until `until` on
+   * this host lifetime's clock: their join time, and their passing window's
+   * start when they had been first in line.
    */
   private kept: {
     taskId: string;
@@ -244,6 +260,11 @@ export class LoadLine {
     since?: number;
     until: number;
   }[] = [];
+  /**
+   * The home's places given back after a move (`takePlaces`) that the newest
+   * order listed, kept or already taken, so an order sent again gives none twice.
+   */
+  private readonly placesSeen = new Set<string>();
   /**
    * Holds whose wrapper may have been told to start: a claim answered running,
    * or a running hold restored after a restart, which may have been answered
@@ -317,8 +338,9 @@ export class LoadLine {
       priority?: (taskId: string) => number | undefined;
       /**
        * Whether the task's move off this computer waits for a safe pause: its
-       * waiting runs leave the line and its claims are refused, so the command
-       * holding the move ends. A running run keeps its place.
+       * waiting runs leave the line, each keeping its place with the home until
+       * the move ends, and its claims are refused, so the command holding the
+       * move ends. A running run stays in the line.
        */
       moving?: (taskId: string) => boolean;
       changed?: () => void;
@@ -968,12 +990,77 @@ export class LoadLine {
     const leaving = this.held.filter(
       (held) => !this.granted.has(held.id) && this.options.moving?.(held.taskId) === true,
     );
+    // Only a waiting run keeps its place: an admission no wrapper collected
+    // was never started, and leaves as any other uncollected admission does.
     if (leaving.length)
       this.commit(
         this.held.filter((held) => !leaving.includes(held)),
         MOVING_WHY,
         false,
+        undefined,
+        new Set(leaving.filter((held) => held.state === "waiting").map((held) => held.id)),
       );
+  }
+
+  /**
+   * Places the home gives back to this line after their task's move ended
+   * with the task here (docs/heavy-runs.md, "A task that moves"): each waits
+   * `MOVED_PLACE_MS` for the task's next claim with the same processors and
+   * memory, which rejoins ahead of every run that joined after the first
+   * join. A run of that task and size already waiting behind that join, a
+   * claim that came before its place, takes it at once. Answers the ids the
+   * line holds or gave already; one listed again is never given twice, and
+   * one the order no longer lists is forgotten.
+   */
+  takePlaces(places: readonly LoadPlace[]): string[] {
+    const listed = new Set(places.map((place) => place.id));
+    for (const id of this.placesSeen) if (!listed.has(id)) this.placesSeen.delete(id);
+    const fresh = places.filter((place) => !this.placesSeen.has(place.id));
+    if (fresh.length === 0) return [...listed];
+    const now = this.now();
+    const wall = this.wallNow();
+    let next = this.held;
+    for (const place of fresh) {
+      this.placesSeen.add(place.id);
+      const joined = Math.max(0, wall - place.waitedMs);
+      const since = place.windowUsedMs === undefined ? undefined : now - place.windowUsedMs;
+      const behind = next.find(
+        (held) =>
+          held.taskId === place.taskId &&
+          held.state === "waiting" &&
+          !this.granted.has(held.id) &&
+          held.demand.cpu === place.demand.cpu &&
+          held.demand.memoryBytes === place.demand.memoryBytes &&
+          (held.joined ?? Number.POSITIVE_INFINITY) > joined,
+      );
+      if (!behind) {
+        this.kept.push({
+          taskId: place.taskId,
+          demand: place.demand,
+          joined,
+          ...(since === undefined ? {} : { since }),
+          until: now + MOVED_PLACE_MS,
+        });
+        continue;
+      }
+      const others = next.filter((held) => held !== behind);
+      const at = others.findIndex(
+        (other) => other.state === "waiting" && other.joined !== undefined && other.joined > joined,
+      );
+      const moved = { ...behind, joined };
+      next = at < 0 ? [...others, moved] : others.toSpliced(at, 0, moved);
+      if (since !== undefined) this.used.set(behind.id, now - since);
+    }
+    if (next !== this.held) {
+      try {
+        this.commit(next);
+        this.admit();
+      } catch (error) {
+        this.failure = error;
+      }
+      this.notify();
+    }
+    return [...listed];
   }
 
   /** Takes the oldest place kept for this task and declaration, if one is still kept. */
@@ -997,9 +1084,7 @@ export class LoadLine {
   private moveRefusal(): Error {
     this.leaveForMoves();
     // The crewmate reads this through the wrapper: its move waits for this command to end.
-    return new Error(
-      "This task is moving to another computer, so this run left the line before it started; nothing ran. End this turn and run it again once the task continues there.",
-    );
+    return new Error(MOVING_REFUSAL);
   }
 
   private runOf(id: string): LoadRun {
@@ -1380,12 +1465,15 @@ export class LoadLine {
   /**
    * `keep` holds a leaving waiter's place for `KEPT_PLACE_MS`: only a run whose
    * group or caller ended keeps one, never one that leaves for a move or can never fit.
+   * `moving` names waiting runs that leave for their task's move: the home keeps
+   * their place until the move ends, so each ended record carries it (`place`).
    */
   private commit(
     next: Held[],
     why = "its process group ended",
     keep = true,
     ending?: LoadEnding,
+    moving?: ReadonlySet<string>,
   ): void {
     if (JSON.stringify(next) === JSON.stringify(this.held)) return;
     const now = this.now();
@@ -1455,7 +1543,16 @@ export class LoadLine {
         ...peak,
         why: held.state === "waiting" ? `it left the line: ${reason}` : reason,
       });
-      ended.push(lineEndedOf(held, how, ran, peak, this.wallNow()));
+      const record = lineEndedOf(held, how, ran, peak, this.wallNow());
+      if (moving?.has(held.id)) {
+        const used = this.front?.id === held.id ? now - this.front.since : this.used.get(held.id);
+        // A window a restart spent reads as used up, a length the home can carry.
+        record.place =
+          used === undefined
+            ? {}
+            : { windowUsedMs: Math.round(Math.min(Math.max(0, used), PASSING_WINDOW_MS)) };
+      }
+      ended.push(record);
     }
     this.unkept.add(ended);
     this.leftRuns = this.leftRuns.filter((run) => run.until > now);
@@ -1585,7 +1682,10 @@ function round(value: number): number {
  */
 export function workLoadLine(
   options: Omit<ConstructorParameters<typeof LoadLine>[0], "overridden" | "moving" | "priority">,
-): { line: LoadLine; answer: (args: unknown) => LoadSnapshot & { ended?: LoadEndedRun[] } } {
+): {
+  line: LoadLine;
+  answer: (args: unknown) => LoadSnapshot & { ended?: LoadEndedRun[]; placed?: string[] };
+} {
   let overrides = new Set<string>();
   let moving = new Set<string>();
   let priorities = new Map<string, number>();
@@ -1609,8 +1709,14 @@ export function workLoadLine(
       // home sends none and gets none, so they wait for a home that keeps them
       // instead of riding every two-second answer to it.
       if (request.endedKept) line.endedKept(request.endedKept);
+      // After the moving list: a place comes only once its task's move ended.
+      const placed = request.places ? line.takePlaces(request.places) : undefined;
       line.reconsider();
-      return request.endedKept ? { ...line.snapshot(), ended: line.endedRuns() } : line.snapshot();
+      return {
+        ...line.snapshot(),
+        ...(request.endedKept ? { ended: line.endedRuns() } : {}),
+        ...(placed ? { placed } : {}),
+      };
     },
   };
 }

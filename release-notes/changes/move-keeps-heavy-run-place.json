@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "move-keeps-heavy-run-place",
+      "kind": "improvement",
+      "area": "tasks",
+      "title": "A task that moves keeps its place in a computer's line",
+      "body": "When you move a task while one of its heavy runs waits for a computer's processors and memory, that run now keeps its place in line until the move ends. Its crewmate is woken once the task runs on the new computer, or stays where it was, and its run rejoins ahead of runs that came later.",
+      "noPicture": "Crewmates see this in what they are told; no view or control changes.",
+      "noDocsSite": "No docs site page covers heavy runs waiting in a computer's line, and the page on moving a task stays true.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

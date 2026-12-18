@@ -1255,12 +1255,12 @@
     {
       "from": "placed",
       "to": "storage",
-      "why": "reads timelines and session calls, and keeps resource warnings from repeating"
+      "why": "reads timelines and session calls, keeps resource warnings from repeating, and saves the one wake a moved task's crewmate is owed"
     },
     {
       "from": "placed",
       "to": "tasks",
-      "why": "records leftovers, hand-over files and disk pauses, and forgets a closed task's shell groups"
+      "why": "records leftovers, hand-over files, disk pauses and the line places a moved task's runs keep, and forgets a closed task's shell groups"
     },
     {
       "from": "placed",

@@ -153,8 +153,33 @@ export const loadEndedRunSchema = z.object({
   waitedMs: wholeSchema.optional(),
   /** From its admission to its end; absent when its wrapper was never told to start it or its admission time was never saved. */
   ranMs: wholeSchema.optional(),
+  /**
+   * It left waiting because its task moves, and keeps its place until the move
+   * ends (`load-moved-places.md`): how much of its passing window it had used
+   * when it left, absent when it was never first in line. Absent for every
+   * other run, and from an older computer.
+   */
+  place: z.object({ windowUsedMs: wholeSchema.optional() }).optional(),
 });
 export type LoadEndedRun = z.infer<typeof loadEndedRunSchema>;
+
+/**
+ * A place a run kept when it left a line for its task's move, given back to the
+ * line of the computer where the task continues once the move ends
+ * (`load-moved-places.md`). Lengths on the home's clock, read when the order
+ * goes, so the line places its join time on its own clock.
+ */
+export const loadPlaceSchema = z.object({
+  /** The run that left, by the id its first line gave it. */
+  id: z.string().uuid(),
+  taskId: z.string().min(1),
+  demand: loadDemandSchema,
+  /** From its first join to now: a claim taking the place keeps this wait. */
+  waitedMs: wholeSchema,
+  /** How much of its passing window it had used, absent when it was never first in line. */
+  windowUsedMs: wholeSchema.optional(),
+});
+export type LoadPlace = z.infer<typeof loadPlaceSchema>;
 
 export { LOAD_COMMAND } from "./loadCommand.ts";
 export const LOAD_ORDER = "inf:computer:load";
@@ -166,6 +191,9 @@ export const LOAD_ORDER = "inf:computer:load";
  * arrival order; an older home sends none, so every task there reads as normal.
  * Each answer also carries the runs that left that line since the home last
  * kept them, and the next order names the ones the home kept (`load-ended-runs.md`).
+ * The order carries the places of runs that left a line for their task's move
+ * and continue here, and the answer names the ones this line holds
+ * (`load-moved-places.md`).
  */
 export const loadOrders = {
   [LOAD_ORDER]: {
@@ -180,6 +208,12 @@ export const loadOrders = {
          * (`load-ended-runs.md`), which it then stops answering.
          */
         endedKept: z.array(z.string().uuid()).optional(),
+        /**
+         * The places of runs that left a line for their task's move, whose move
+         * ended with the task on this computer (`load-moved-places.md`); sent,
+         * empty or not, only to a computer that lists the change.
+         */
+        places: z.array(loadPlaceSchema).optional(),
       }),
     ]),
     response: loadSnapshotSchema.extend({
@@ -188,6 +222,11 @@ export const loadOrders = {
        * yet; an older home reads past them, and an older computer sends none.
        */
       ended: z.array(loadEndedRunSchema).optional(),
+      /**
+       * The ids of the order's `places` this line holds or already gave to a
+       * claim, so the home stops sending them; absent to an order without `places`.
+       */
+      placed: z.array(z.string().uuid()).optional(),
     }),
   },
 } as const;

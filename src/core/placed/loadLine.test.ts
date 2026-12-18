@@ -13,6 +13,8 @@ import {
   type LoadJobs,
   type LoadJournalEntry,
   LoadLine,
+  MOVED_PLACE_MS,
+  workLoadLine,
 } from "./loadLine";
 import { type ProcessReading, processesFromPs } from "./processResources";
 
@@ -1033,8 +1035,9 @@ describe("a task that moves", () => {
   const run = { pid: 4302, demand: { cpu: 8, memoryBytes: 8 * gib } };
   const waits = { pid: 4403, demand: { cpu: 6, memoryBytes: 10 * gib } };
   const behind = { pid: 4503, demand: { cpu: 2, memoryBytes: 10 * gib } };
+  // INF-15034: the run keeps its place and its crewmate is woken when the move ends.
   const words =
-    "This task is moving to another computer, so this run left the line before it started; nothing ran. End this turn and run it again once the task continues there.";
+    "This task is moving to another computer, so this run left the line before it started; nothing ran. It keeps its place in line until the move ends, and you will be woken then. End this turn; once woken, run the same command with the same processors and memory, and it rejoins at its place on the computer where the task continues.";
 
   function movingLine(folder = scratchDir("moving-line-"), observed = true) {
     const moving = new Set<string>();
@@ -1162,6 +1165,142 @@ describe("a task that moves", () => {
       id: front.id,
       state: "running",
     });
+  });
+});
+
+// INF-15034, the captain: "moving a task should not break continuity of anything".
+// A waiting run that left its line for its task's move keeps its place: the line
+// where the task continues takes it from the home, and the task's next claim with
+// the same processors and memory joins ahead of every run that joined after it.
+// Fixture: the recorded Mac ps rows above, a busy reading, and a wall clock in minutes.
+describe("a moved run's place", () => {
+  const gib = 1024 ** 3;
+  const minute = 60_000;
+  const busy = { ...reading, cpu: { ...reading.cpu, idleFraction: 9.5 / 14 } };
+  const rows =
+    processesFromPs(`  4301  4210  4210 0:00.02  2800 Tue Nov  3 21:20:01 2026
+  4302  4301  4302 0:00.04  3120 Tue Nov  3 21:20:01 2026
+  4402  4210  4210 0:00.02  2800 Tue Nov  3 21:25:10 2026
+  4403  4402  4403 0:00.03  3100 Tue Nov  3 21:25:10 2026
+  4502  4210  4210 0:00.02  2800 Tue Nov  3 21:31:40 2026
+  4503  4502  4503 0:00.03  3100 Tue Nov  3 21:31:40 2026
+`) ?? [];
+  const front = { pid: 4302, demand: { cpu: 8, memoryBytes: 8 * gib } };
+  const returning = { pid: 4403, demand: { cpu: 6, memoryBytes: 10 * gib } };
+  const later = { pid: 4503, demand: { cpu: 2, memoryBytes: 10 * gib } };
+  const placeId = "6b0f5d1e-2c4a-4e8b-9f3d-7a1c2e4b6d80";
+  // Left its first line after waiting since minute 1; the order goes at minute 10.
+  const place = { id: placeId, taskId: "moving", demand: returning.demand, waitedMs: 9 * minute };
+
+  function placedLine(kind: "home" | "work") {
+    const clock = { now: 0 };
+    const options = {
+      stateFile: join(scratchDir(`moved-place-${kind}-`), "holds.json"),
+      now: () => clock.now,
+      wallClock: () => clock.now,
+      processes: async () => rows,
+      groupExists: () => true,
+    };
+    const work = kind === "work" ? workLoadLine(options) : undefined;
+    const line = work?.line ?? new LoadLine(options);
+    lines.push(line);
+    line.observe(busy, rows);
+    // The home's own line takes places on each pass; a work computer's in the load order.
+    const give = (places: (typeof place)[]): readonly string[] | undefined =>
+      work ? work.answer([{ overrides: [], places }]).placed : line.takePlaces(places);
+    return { line, clock, give };
+  }
+  const order = (line: LoadLine) => line.snapshot().runs.map((run) => [run.taskId, run.state]);
+
+  it.each(["home", "work"] as const)(
+    "rejoins ahead of a run that joined after it on the %s computer's line",
+    async (kind) => {
+      const f = placedLine(kind);
+      expect((await f.line.forTask("front").claim(front)).state).toBe("running");
+      f.clock.now = 8 * minute;
+      expect((await f.line.forTask("later").claim(later)).ahead).toBe(0);
+      f.clock.now = 10 * minute;
+      expect(f.give([place])).toEqual([placeId]);
+      f.clock.now = 11 * minute;
+      expect(await f.line.forTask("moving").claim(returning)).toMatchObject({
+        state: "waiting",
+        ahead: 0,
+      });
+      expect(order(f.line)).toEqual([
+        ["front", "running"],
+        ["moving", "waiting"],
+        ["later", "waiting"],
+      ]);
+      expect(f.line.snapshot().runs[1]?.ageMs).toBe(10 * minute);
+    },
+  );
+
+  it.each(["home", "work"] as const)(
+    "moves a claim that came before its place ahead on the %s computer's line",
+    async (kind) => {
+      const f = placedLine(kind);
+      await f.line.forTask("front").claim(front);
+      f.clock.now = 8 * minute;
+      await f.line.forTask("later").claim(later);
+      f.clock.now = 9 * minute;
+      expect((await f.line.forTask("moving").claim(returning)).ahead).toBe(1);
+      f.clock.now = 10 * minute;
+      expect(f.give([place])).toEqual([placeId]);
+      expect(order(f.line)).toEqual([
+        ["front", "running"],
+        ["moving", "waiting"],
+        ["later", "waiting"],
+      ]);
+    },
+  );
+
+  it("joins at the back with other processors or memory, or once its place has lapsed", async () => {
+    const f = placedLine("home");
+    await f.line.forTask("front").claim(front);
+    f.clock.now = 8 * minute;
+    await f.line.forTask("later").claim(later);
+    f.clock.now = 10 * minute;
+    f.give([{ ...place, demand: { cpu: 6, memoryBytes: 12 * gib } }]);
+    expect((await f.line.forTask("moving").claim(returning)).ahead).toBe(1);
+
+    const g = placedLine("home");
+    await g.line.forTask("front").claim(front);
+    g.clock.now = 8 * minute;
+    await g.line.forTask("later").claim(later);
+    g.clock.now = 10 * minute;
+    g.give([place]);
+    g.clock.now = 10 * minute + MOVED_PLACE_MS + 1;
+    expect((await g.line.forTask("moving").claim(returning)).ahead).toBe(1);
+  });
+
+  it("names the run that left for a move as keeping its place, with the window it had used", async () => {
+    const f = placedLine("home");
+    const moving = new Set<string>();
+    const line = new LoadLine({
+      stateFile: join(scratchDir("moved-place-leaves-"), "holds.json"),
+      now: () => f.clock.now,
+      wallClock: () => f.clock.now,
+      processes: async () => rows,
+      groupExists: () => true,
+      moving: (taskId) => moving.has(taskId),
+    });
+    lines.push(line);
+    line.observe(busy, rows);
+    await line.forTask("front").claim(front);
+    f.clock.now = minute;
+    const first = await line.forTask("moving").claim(returning);
+    f.clock.now = 2 * minute;
+    const behind = await line.forTask("behind").claim(later);
+    moving.add("moving");
+    moving.add("behind");
+    line.reconsider();
+    // First in line for a minute when the move began: that much of its window is used.
+    expect(line.endedRuns()).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ id: first.id, how: "left", place: { windowUsedMs: minute } }),
+        expect.objectContaining({ id: behind.id, how: "left", place: {} }),
+      ]),
+    );
   });
 });
 

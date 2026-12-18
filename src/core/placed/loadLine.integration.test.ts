@@ -21,7 +21,7 @@ import { AxiChannel, type TaskShell } from "../axi/channel";
 import { hostEnv } from "../hostEnv";
 import { forkChildProcess } from "../sql/forkChildProcess";
 import { ComputerLoads } from "./computerLoads";
-import { LoadLine, type LoadReceipt } from "./loadLine";
+import { LoadLine, type LoadReceipt, MOVING_REFUSAL } from "./loadLine";
 import { ProcessAttribution, readProcesses, readProcessPass } from "./processResources";
 import { processRoots } from "./processRoots";
 import { ResourceSampler } from "./resourceSampler";
@@ -499,7 +499,7 @@ describe("the declared heavy-run line through its native command", () => {
   // The captain's approved plan for long heavy-run line waits, part 3: a move ends a
   // run still waiting in the line it leaves, before its program starts, and a cancel
   // lets the task's runs in again.
-  it("ends a moving task's waiting command with the run-it-again words and starts nothing", async () => {
+  it("ends a moving task's waiting command with the words that it keeps its place and starts nothing", async () => {
     const dir = scratchDir("infinitary-load-moving-");
     const moving = new Set<string>();
     const line = new LoadLine({
@@ -524,11 +524,7 @@ describe("the declared heavy-run line through its native command", () => {
       moving.add("moving");
       expect(await waiting.ended).not.toBe(0);
       expect(waiting.output()).toBe("");
-      await expect
-        .poll(waiting.errors)
-        .toContain(
-          "This task is moving to another computer, so this run left the line before it started; nothing ran. End this turn and run it again once the task continues there.",
-        );
+      await expect.poll(waiting.errors).toContain(MOVING_REFUSAL);
       expect(line.snapshot().runs).toEqual([]);
       console.info("Moving refusal proof", JSON.stringify({ refused: waiting.errors() }));
 

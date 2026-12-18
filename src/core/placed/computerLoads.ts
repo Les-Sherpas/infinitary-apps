@@ -2,6 +2,7 @@ import {
   type ComputerLoadReading,
   LOAD_ORDER,
   type LoadEndedRun,
+  type LoadPlace,
   type LoadRun,
   type LoadSnapshot,
   loadEndedRunSchema,
@@ -60,7 +61,7 @@ export class ComputerLoads {
   constructor(
     private readonly options: {
       local: Pick<LoadLine, "snapshot" | "reconsider" | "taskIds"> &
-        Partial<Pick<LoadLine, "endedRuns" | "endedKept">>;
+        Partial<Pick<LoadLine, "endedRuns" | "endedKept" | "takePlaces">>;
       work: Pick<WorkDevices, "ask" | "inReach" | "takesCurrentWork" | "onWorkDevice">;
       overrides: (computerId: string) => string[];
       /** Tasks whose move off this computer waits: their waiting runs leave its line. */
@@ -85,6 +86,18 @@ export class ComputerLoads {
       ended?: (computerId: string | null, runs: readonly LoadEndedRun[], at: number) => string[];
       /** The home's wall clock for placing ended runs (`keptLoadRunOf`); admission ages keep `now`. */
       wallClock?: () => number;
+      /**
+       * The places of runs that left a line for their task's move, due on that
+       * computer's line, null for this one (`placesDueOn`, docs/heavy-runs.md
+       * "A task that moves"), and the ids that line holds, or that cannot go
+       * to it, which then leave their tasks (`placesHeld`).
+       */
+      places?: {
+        due: (computerId: string | null) => LoadPlace[];
+        held: (ids: readonly string[]) => void;
+        /** Whether that computer lists `load-moved-places`; one that does not gets none. */
+        takes: (computerId: string) => boolean;
+      };
     },
   ) {
     this.unsubscribe = options.work.onWorkDevice(({ deviceId }) => {
@@ -195,6 +208,7 @@ export class ComputerLoads {
     if (computerId === null) {
       this.projection?.delete(null);
       this.localTasks = undefined;
+      this.giveLocalPlaces();
       this.options.local.reconsider();
       this.keepLocalEnded();
       return true;
@@ -214,6 +228,7 @@ export class ComputerLoads {
     try {
       const priorities = this.prioritiesFor(computerId);
       this.sentPriorities.set(computerId, priorities);
+      const places = this.placesFor(computerId);
       const request = work.ask(computerId, LOAD_ORDER, [
         {
           overrides: this.options.overrides(computerId),
@@ -221,6 +236,7 @@ export class ComputerLoads {
           // Only tasks not at normal, so an order for a line of normal runs reads as before.
           ...(priorities.size > 0 ? { priorities: Object.fromEntries(priorities) } : {}),
           ...(this.options.ended ? { endedKept: this.endedKept.get(computerId) ?? [] } : {}),
+          ...(places ? { places } : {}),
         },
       ]);
       this.asking.set(computerId, request);
@@ -274,6 +290,7 @@ export class ComputerLoads {
     const snapshot = loadSnapshotSchema.parse(raw);
     this.kept.set(computerId, order);
     this.keepEnded(computerId, raw);
+    this.keepPlaced(raw);
     const waiters = this.waiting.get(computerId) ?? [];
     this.waiting.set(
       computerId,
@@ -316,6 +333,35 @@ export class ComputerLoads {
       // Nothing is named kept, so that line answers them again for the next try.
     }
     this.endedKept.set(computerId, kept);
+  }
+
+  /**
+   * The places due on that computer's line for its next order, empty or not,
+   * when it takes them back; undefined for one that does not, whose places
+   * leave their tasks, since that line would never hold them.
+   */
+  private placesFor(computerId: string): LoadPlace[] | undefined {
+    const places = this.options.places;
+    if (!places) return undefined;
+    const due = places.due(computerId);
+    if (places.takes(computerId)) return due;
+    if (due.length > 0) places.held(due.map((place) => place.id));
+    return undefined;
+  }
+
+  /** The places a computer's answer says its line holds leave their tasks. */
+  private keepPlaced(raw: unknown): void {
+    const list = (raw as { placed?: unknown } | null)?.placed;
+    if (!this.options.places || !Array.isArray(list)) return;
+    this.options.places.held(list.filter((id): id is string => typeof id === "string"));
+  }
+
+  /** This computer's own line takes its due places on each pass, before it reconsiders. */
+  private giveLocalPlaces(): void {
+    const places = this.options.places;
+    const take = this.options.local.takePlaces;
+    if (!places || !take) return;
+    places.held(take.call(this.options.local, places.due(null)));
   }
 
   /** This computer's own line's ended runs, through the same builder and keeper as any other's. */

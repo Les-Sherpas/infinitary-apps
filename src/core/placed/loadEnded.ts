@@ -31,6 +31,8 @@ const endedSchema = z.object({
   admitted: z.number().int().nonnegative().optional(),
   /** When it left the line, on this computer's wall clock, as `joined` and `admitted` are. */
   ended: z.number().int().nonnegative(),
+  /** It left waiting for its task's move and keeps its place (`LoadEndedRun.place`). */
+  place: z.object({ windowUsedMs: z.number().int().nonnegative().optional() }).optional(),
 });
 /** A run that left its line, on that computer's wall clock, until its home keeps it. */
 export type LineEnded = z.infer<typeof endedSchema>;
@@ -88,6 +90,7 @@ export function endedRunOf(ended: LineEnded, now: number): LoadEndedRun {
     endedAgoMs: Math.max(0, now - ended.ended),
     ...(waitedMs === undefined ? {} : { waitedMs }),
     ...(ranMs === undefined ? {} : { ranMs }),
+    ...(ended.place ? { place: ended.place } : {}),
   };
 }
 

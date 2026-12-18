@@ -7,6 +7,7 @@ import {
   type HomeCopy,
   type HoursWatch,
   type LineKeep,
+  type LinePlace,
   type MoveCancel,
   type PlacementSnapshot,
   type PlacementWait,
@@ -413,6 +414,39 @@ export class TaskPlacement {
           },
           feed: false,
         });
+    })();
+  }
+
+  /**
+   * The task's move ended with it on `to`: every place its runs kept that no
+   * line holds yet goes to `to`'s line (`WorkShape.line_places`), a later
+   * move's end sending one not yet given to where the task runs then.
+   * Answers the places as they stand. Quiet: no timeline row.
+   */
+  linePlacesDue(id: string, to: string): LinePlace[] {
+    let due: LinePlace[] = [];
+    this.writer.write(() => {
+      const record = this.writer.store.get(id);
+      const places = record?.shape?.line_places;
+      if (!record || !places?.length) return;
+      due = places.map((place) => ({ ...place, due: to }));
+      if (places.every((place) => place.due === to)) return;
+      this.writer.patch(id, { shape: withShapeKey(record.shape, "line_places", due) });
+    })();
+    return due;
+  }
+
+  /** The line places named `ids` are held by the line they went to, so they leave the task. */
+  linePlacesGiven(id: string, ids: readonly string[]): void {
+    this.writer.write(() => {
+      const record = this.writer.store.get(id);
+      const places = record?.shape?.line_places;
+      if (!record || !places) return;
+      const left = places.filter((place) => !ids.includes(place.id));
+      if (left.length === places.length) return;
+      this.writer.patch(id, {
+        shape: withShapeKey(record.shape, "line_places", left.length ? left : undefined),
+      });
     })();
   }
 

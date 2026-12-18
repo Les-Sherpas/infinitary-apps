@@ -189,6 +189,15 @@ describe("a started task moves to another computer (INF-1713, real git)", {
       text: `${h.tasks.get(h.taskId)?.key} "Fix the meter" stays on ${HERE.this}.`,
     });
     h.crewmate.finishPrompt();
+    // INF-15034: the crewmate hears once, in its next turn, that the move was called off.
+    await vi.waitFor(
+      () =>
+        expect(h.crewmate.promptCalls.at(-1)).toContain(
+          `Your task's move to Kun's Mac mini was called off. It stays on ${HERE.this}`,
+        ),
+      REAL_GIT_WAIT,
+    );
+    h.crewmate.finishPrompt();
     await vi.waitFor(
       () => expect(h.supervisor.sessions.conversationBusy(h.taskId)).toBe(false),
       REAL_GIT_WAIT,
@@ -398,6 +407,19 @@ describe("a started task moves to another computer (INF-1713, real git)", {
     expect(readFileSync(join(h.cwd, "meter.ts"), "utf8")).toBe("export const unit = 'mWh';\n");
     expect(h.tasks.timeline(h.taskId).map((event) => event.text)).toContain(
       `its move to Kun's Mac mini did not finish: the Mac mini's disk is full. It stays on ${HERE.this}`,
+    );
+    // INF-15034: the crewmate hears once, in its next turn, that the move did not finish.
+    await vi.waitFor(
+      () =>
+        expect(h.crewmate.promptCalls.at(-1)).toContain(
+          "Your task's move to Kun's Mac mini did not finish: the Mac mini's disk is full.",
+        ),
+      REAL_GIT_WAIT,
+    );
+    h.crewmate.finishPrompt();
+    await vi.waitFor(
+      () => expect(h.supervisor.sessions.conversationBusy(h.taskId)).toBe(false),
+      REAL_GIT_WAIT,
     );
     await h.supervisor.steer.steerCrewmate(h.taskId, "carry on");
     await vi.waitFor(
