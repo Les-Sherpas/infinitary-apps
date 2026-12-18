@@ -3,7 +3,7 @@ import { open } from "node:fs/promises";
 import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { ENDINGS_KEPT, Endings, type Known, knownOf } from "./known";
+import { ENDINGS_KEPT, Endings, type Known, knownOf, tailAfter } from "./known";
 
 /**
  * How the home tells a file that only grew without keeping every file's
@@ -109,5 +109,35 @@ describe("telling a file that only grew", () => {
     const dropped = await reading(() => endings.grown(abs, listed, whole(abs).size));
     expect(dropped.answer?.known).toEqual(whole(abs));
     expect(dropped.bytes).toBeGreaterThanOrEqual(listed.size);
+  });
+});
+
+/**
+ * The bound `ENDINGS_KEPT` promises, a few megabytes for every kept ending
+ * (docs/devices.md, "One numbered stream"): an ending that is a slice of
+ * Node's shared buffer pool keeps the whole pool block alive, about 64 MB
+ * for the 1,024 in Electron. Node's own pool is 8 KB; Electron 43's reads
+ * 65536 (`Buffer.poolSize` under `ELECTRON_RUN_AS_NODE`).
+ */
+describe.each([8192, 65536])("a kept ending with a %i-byte buffer pool", (poolSize) => {
+  it("holds only its own last bytes", () => {
+    const pool = Buffer.poolSize;
+    Buffer.poolSize = poolSize;
+    try {
+      const data = readFileSync(transcript(2_000).abs);
+      const settings = Buffer.from('{"theme":"dark","language":"en"}\n');
+      const line = Buffer.from('{"type":"user","text":"one more turn"}\n');
+
+      const read = tailAfter(Buffer.alloc(0), data);
+      const short = tailAfter(Buffer.alloc(0), settings);
+      const grown = tailAfter(read, line);
+
+      expect(read.equals(data.subarray(-4096))).toBe(true);
+      expect(short.equals(settings)).toBe(true);
+      expect(grown.equals(Buffer.concat([data, line]).subarray(-4096))).toBe(true);
+      for (const tail of [read, short, grown]) expect(tail.buffer.byteLength).toBe(tail.length);
+    } finally {
+      Buffer.poolSize = pool;
+    }
   });
 });
