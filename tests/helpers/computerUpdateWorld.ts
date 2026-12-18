@@ -62,6 +62,22 @@ export function beforePlacedWork(): string {
 
 export const stops: (() => Promise<void> | void)[] = [];
 
+/** Computers that keep each update asked of them in `asked`, for the world to wait for before its record closes. */
+class AskedComputers extends Computers {
+  constructor(
+    private readonly asked: Promise<unknown>[],
+    options: ConstructorParameters<typeof Computers>[0],
+  ) {
+    super(options);
+  }
+
+  override update(...args: Parameters<Computers["update"]>): ReturnType<Computers["update"]> {
+    const running = super.update(...args);
+    this.asked.push(running);
+    return running;
+  }
+}
+
 /**
  * A home and a computer joined to it as another user on this Mac. `kept` is
  * the copy of Firstmate kept there, as a command keeps one, or none, as for
@@ -137,7 +153,14 @@ export async function world(
   });
   stops.push(() => pairing.dispose());
   const db = openDatabase(userData);
-  stops.push(() => {
+  /** Each update asked of the computers below, ended or not. */
+  const asked: Promise<unknown>[] = [];
+  stops.push(async () => {
+    // Runs after the computer's run stopped and the connection closed, so an
+    // update still running, as one a failed test left, ends promptly. An
+    // update reads the record as it ends, and its quiet wait's timer reads it
+    // until then, so the record closes only once every update has ended.
+    await Promise.allSettled(asked);
     db.close();
   });
   const tasks = new TaskService({ db, now: Date.now });
@@ -208,7 +231,7 @@ export async function world(
   /** Who hears each push of the list. */
   const listed = new Set<() => void>();
   let nudge: DeviceUpdateNudge | undefined;
-  const computers = new Computers({
+  const computers = new AskedComputers(asked, {
     pairing,
     work,
     tasks,

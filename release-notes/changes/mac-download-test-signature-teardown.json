@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "mac-download-test-signature-teardown",
+      "reason": "Internal: the Mac update download tests' stand-in publisher check no longer reads its signature file empty mid-write, and their test world waits for each update it started before closing its task record; nothing a person sees changes."
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { createServer as createHttpServer } from "node:http";
 import { createServer } from "node:https";
 import { connect, type Socket } from "node:net";
@@ -146,8 +146,13 @@ if (fs.readFileSync(${JSON.stringify(signature)}, 'utf8') === 'hold') {
     size: bytes.length,
     publicUrl,
     verificationReady,
-    signature: (value: "valid" | "invalid" | "wrong-team" | "hold") =>
-      writeFileSync(signature, value),
+    // Renamed into place whole: the stand-in codesign polls this file from its
+    // own process, and a write in place leaves it empty between truncating and
+    // writing, which the stand-in reads as a publisher that does not match.
+    signature: (value: "valid" | "invalid" | "wrong-team" | "hold") => {
+      writeFileSync(`${signature}.next`, value);
+      renameSync(`${signature}.next`, signature);
+    },
     verifications: () => {
       try {
         return readFileSync(verification, "utf8")
