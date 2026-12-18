@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "ended-card-words-translated",
+      "kind": "fix",
+      "title": "An ended card speaks your language",
+      "body": "When Infinitary speaks a language other than English, a card its author ended now reads in that language: its Ended chip, its Close and Close card buttons, the words Close shows when you point at it, and the line in its thread saying who ended it, with its author's reason as they wrote it. A past note's line names Got it or Done in that language too. This holds on the Mac, iPhone, iPad and Android, each device in its own chosen language.",
+      "area": "cards",
+      "noPicture": "The ended card and the past note keep their place and look; only their words change to the chosen language.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

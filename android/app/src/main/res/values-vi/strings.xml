@@ -947,6 +947,13 @@
     <string name="cardCrewmateSendFailed">Không thể gửi dòng này ngay lúc này.</string>
     <string name="cardCrewmateSurface">Thủy thủ</string>
     <string name="cardDecline">Từ chối</string>
+    <string name="cardEndedClose">Đóng</string>
+    <string name="cardEndedCloseCard">Đóng thẻ</string>
+    <string name="cardEndedCloseRest">Đóng · không có gì trên thẻ này đang chờ bạn</string>
+    <string name="cardEndedLineCrewmate">Thủy thủ đã kết thúc thẻ này. Không có gì trên thẻ này đang chờ bạn.</string>
+    <string name="cardEndedLineCrewmateReason">Thủy thủ đã kết thúc thẻ này: %1$s. Không có gì trên thẻ này đang chờ bạn.</string>
+    <string name="cardEndedLineFirstmate">Thuyền phó của bạn đã kết thúc thẻ này. Không có gì trên thẻ này đang chờ bạn.</string>
+    <string name="cardEndedLineFirstmateReason">Thuyền phó của bạn đã kết thúc thẻ này: %1$s. Không có gì trên thẻ này đang chờ bạn.</string>
     <string name="cardEndedSettledLine">Đã chốt theo trả lời của bạn: %1$s. Không có gì trên thẻ này đang chờ bạn.</string>
     <string name="cardFileInChange">trong thay đổi</string>
     <string name="cardFileInFolder">đã lưu trong thư mục %1$s</string>
@@ -3637,7 +3644,6 @@
     <string name="phoneCardsChoosePhotos">Chọn ảnh</string>
     <string name="phoneCardsChosen">Đã chọn</string>
     <string name="phoneCardsDoThisOn">Thực hiện việc này trên %1$s.</string>
-    <string name="phoneCardsKindEnded">Đã kết thúc</string>
     <string name="phoneCardsPagerPast">Thẻ trước đây</string>
     <string name="phoneCardsPagerPosition">%1$s / %2$s</string>
     <string name="phoneCardsPhotoNotAdded">Không thể thêm ảnh này. Hãy chọn ảnh khác.</string>
@@ -8403,6 +8409,7 @@
     <string name="uiCardFindPrevious">Kết quả trước</string>
     <string name="uiCardKindAttention">Cần chú ý</string>
     <string name="uiCardKindDecision">Quyết định</string>
+    <string name="uiCardKindEnded">Đã kết thúc</string>
     <string name="uiCardKindNote">Ghi chú</string>
     <string name="uiCardKindTask">Tác vụ</string>
     <plurals name="uiCardListAside">

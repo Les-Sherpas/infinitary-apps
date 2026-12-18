@@ -803,6 +803,13 @@
 "cardCrewmateSendFailed" = "تعذّر إرسال هذا السطر الآن.";
 "cardCrewmateSurface" = "فرد الطاقم";
 "cardDecline" = "رفض";
+"cardEndedClose" = "إغلاق";
+"cardEndedCloseCard" = "إغلاق البطاقة";
+"cardEndedCloseRest" = "إغلاق · لا شيء فيها بانتظارك";
+"cardEndedLineCrewmate" = "أنهى فرد الطاقم هذه البطاقة. لا شيء فيها بانتظارك.";
+"cardEndedLineCrewmateReason" = "أنهى فرد الطاقم هذه البطاقة: %1$@. لا شيء فيها بانتظارك.";
+"cardEndedLineFirstmate" = "أنهى نائب القبطان هذه البطاقة. لا شيء فيها بانتظارك.";
+"cardEndedLineFirstmateReason" = "أنهى نائب القبطان هذه البطاقة: %1$@. لا شيء فيها بانتظارك.";
 "cardEndedSettledLine" = "حسمه ردّك: %1$@. لا شيء فيها بانتظارك.";
 "cardFileInChange" = "ضمن التغيير";
 "cardFileInFolder" = "حُفظ في المجلد %1$@";
@@ -3262,7 +3269,6 @@
 "phoneCardsChoosePhotos" = "اختيار صور";
 "phoneCardsChosen" = "مُختار";
 "phoneCardsDoThisOn" = "نفّذ هذا على %1$@.";
-"phoneCardsKindEnded" = "انتهت";
 "phoneCardsPagerPast" = "بطاقة سابقة";
 "phoneCardsPagerPosition" = "%1$@ من %2$@";
 "phoneCardsPhotoNotAdded" = "تعذّرت إضافة هذه الصورة. اختر صورة أخرى.";
@@ -7605,6 +7611,7 @@
 "uiCardFindPrevious" = "التطابق السابق";
 "uiCardKindAttention" = "تنبيه";
 "uiCardKindDecision" = "قرار";
+"uiCardKindEnded" = "انتهت";
 "uiCardKindNote" = "ملاحظة";
 "uiCardKindTask" = "مهمة";
 "uiCardListLabel" = "بطاقات تنتظرك";

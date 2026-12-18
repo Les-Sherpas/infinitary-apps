@@ -1,4 +1,3 @@
-import { ENDED_CHIP_LABEL } from "@shared/endedCard";
 import * as m from "@shared/i18n/messages.generated";
 import type React from "react";
 import { useLayoutEffect, useRef } from "react";
@@ -199,7 +198,12 @@ const cardKinds: Record<ResponseCardKind, { readonly label: string; tone: BadgeT
     tone: "neutral",
   },
   /** Its author ended it; nothing on it waits (INF-3071). */
-  ended: { label: ENDED_CHIP_LABEL, tone: "neutral" },
+  ended: {
+    get label() {
+      return m.uiCardKindEnded();
+    },
+    tone: "neutral",
+  },
 };
 
 /** The chip a card's head draws for its kind; the card list's rows draw the same one. */

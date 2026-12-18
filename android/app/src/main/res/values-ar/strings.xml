@@ -1182,6 +1182,13 @@
     <string name="cardCrewmateSendFailed">تعذّر إرسال هذا السطر الآن.</string>
     <string name="cardCrewmateSurface">فرد الطاقم</string>
     <string name="cardDecline">رفض</string>
+    <string name="cardEndedClose">إغلاق</string>
+    <string name="cardEndedCloseCard">إغلاق البطاقة</string>
+    <string name="cardEndedCloseRest">إغلاق · لا شيء فيها بانتظارك</string>
+    <string name="cardEndedLineCrewmate">أنهى فرد الطاقم هذه البطاقة. لا شيء فيها بانتظارك.</string>
+    <string name="cardEndedLineCrewmateReason">أنهى فرد الطاقم هذه البطاقة: %1$s. لا شيء فيها بانتظارك.</string>
+    <string name="cardEndedLineFirstmate">أنهى نائب القبطان هذه البطاقة. لا شيء فيها بانتظارك.</string>
+    <string name="cardEndedLineFirstmateReason">أنهى نائب القبطان هذه البطاقة: %1$s. لا شيء فيها بانتظارك.</string>
     <string name="cardEndedSettledLine">حسمه ردّك: %1$s. لا شيء فيها بانتظارك.</string>
     <string name="cardFileInChange">ضمن التغيير</string>
     <string name="cardFileInFolder">حُفظ في المجلد %1$s</string>
@@ -4257,7 +4264,6 @@
     <string name="phoneCardsChoosePhotos">اختيار صور</string>
     <string name="phoneCardsChosen">مُختار</string>
     <string name="phoneCardsDoThisOn">نفّذ هذا على %1$s.</string>
-    <string name="phoneCardsKindEnded">انتهت</string>
     <string name="phoneCardsPagerPast">بطاقة سابقة</string>
     <string name="phoneCardsPagerPosition">%1$s من %2$s</string>
     <string name="phoneCardsPhotoNotAdded">تعذّرت إضافة هذه الصورة. اختر صورة أخرى.</string>
@@ -9728,6 +9734,7 @@
     <string name="uiCardFindPrevious">التطابق السابق</string>
     <string name="uiCardKindAttention">تنبيه</string>
     <string name="uiCardKindDecision">قرار</string>
+    <string name="uiCardKindEnded">انتهت</string>
     <string name="uiCardKindNote">ملاحظة</string>
     <string name="uiCardKindTask">مهمة</string>
     <plurals name="uiCardListAside">

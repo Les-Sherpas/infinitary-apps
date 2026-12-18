@@ -7,7 +7,8 @@ import kotlinx.serialization.json.JsonElement
 /**
  * The lines a card's back shows, as the iPhone's `PhoneCardPane.messages` reads them: INF-3071, a card its author ended
  * after the captain saw it carries the computer's app line in its thread, among the messages by when it ended, as on the
- * Mac. The ended fact is as `CardService` writes it (src/shared/endedCard.ts), its line as `endedLineWords` words it.
+ * Mac. The ended fact is as `CardService` wrote it before it saved the line's fact beside it (src/shared/endedCard.ts),
+ * so its line reads as saved.
  */
 class PhoneCardMessagesTest {
     private val question = mapOf("who" to "crewmate", "text" to "Should the meter read kWh or MWh?", "at" to 1_793_000_001_000)

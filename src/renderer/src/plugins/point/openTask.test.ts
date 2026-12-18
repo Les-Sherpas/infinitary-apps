@@ -1,5 +1,5 @@
 import type { Card } from "@shared/cards";
-import { endedLineWords } from "@shared/endedCard";
+import { endedLineOf } from "@shared/endedCard";
 import type { TaskBoard, TaskDetail } from "@shared/tasks";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { shownEntry } from "../../app/stack";
@@ -187,7 +187,7 @@ describe("row cards and task links", () => {
           by: "crewmate",
           reason: "withdrawn",
           at: 3,
-          line: endedLineWords("crewmate", "withdrawn"),
+          ...endedLineOf("crewmate", "withdrawn"),
         },
       }),
     ]);

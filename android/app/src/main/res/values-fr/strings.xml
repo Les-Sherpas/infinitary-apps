@@ -1041,6 +1041,13 @@
     <string name="cardCrewmateSendFailed">Cette ligne n’a pas pu être envoyée pour l’instant.</string>
     <string name="cardCrewmateSurface">Équipier</string>
     <string name="cardDecline">Refuser</string>
+    <string name="cardEndedClose">Fermer</string>
+    <string name="cardEndedCloseCard">Fermer la carte</string>
+    <string name="cardEndedCloseRest">Fermer · rien n’y attend plus de vous</string>
+    <string name="cardEndedLineCrewmate">Son équipier a terminé cette carte. Rien n’y attend plus de vous.</string>
+    <string name="cardEndedLineCrewmateReason">Son équipier a terminé cette carte : %1$s. Rien n’y attend plus de vous.</string>
+    <string name="cardEndedLineFirstmate">Votre second a terminé cette carte. Rien n’y attend plus de vous.</string>
+    <string name="cardEndedLineFirstmateReason">Votre second a terminé cette carte : %1$s. Rien n’y attend plus de vous.</string>
     <string name="cardEndedSettledLine">Réglée par votre réponse : %1$s. Rien n’y attend plus de vous.</string>
     <string name="cardFileInChange">dans la modification</string>
     <string name="cardFileInFolder">enregistré dans le dossier %1$s</string>
@@ -3885,7 +3892,6 @@
     <string name="phoneCardsChoosePhotos">Choisir des photos</string>
     <string name="phoneCardsChosen">Choisi</string>
     <string name="phoneCardsDoThisOn">Faites-le sur %1$s.</string>
-    <string name="phoneCardsKindEnded">Terminée</string>
     <string name="phoneCardsPagerPast">Carte passée</string>
     <string name="phoneCardsPagerPosition">%1$s sur %2$s</string>
     <string name="phoneCardsPhotoNotAdded">Impossible d’ajouter cette photo. Choisissez-en une autre.</string>
@@ -8933,6 +8939,7 @@
     <string name="uiCardFindPrevious">Résultat précédent</string>
     <string name="uiCardKindAttention">Attention</string>
     <string name="uiCardKindDecision">Décision</string>
+    <string name="uiCardKindEnded">Terminée</string>
     <string name="uiCardKindNote">Note</string>
     <string name="uiCardKindTask">Tâche</string>
     <plurals name="uiCardListAside">

@@ -13,7 +13,7 @@ import {
   limitBand,
   type PastedText,
 } from "@shared/composer";
-import { ENDED_CLOSE_CARD_LABEL } from "@shared/endedCard";
+import { endedLineWords } from "@shared/endedCard";
 import { formatTime } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import { hasNotTypingKeys } from "@shared/keyboard";
@@ -881,7 +881,8 @@ type ThreadCard = Pick<Card, "author" | "awaiting" | "taskId" | "sentBackAt"> &
 /**
  * An ended card's app line (INF-3071): who ended it, its reason and that
  * nothing on it waits, with Close card under it - the same close as the
- * card's own Close. The core wrote the words; the thread keeps no row.
+ * card's own Close. The core saved the line's fact beside its English, so
+ * the window words it in its own language; the thread keeps no row.
  */
 function EndedLine({ card }: { card: Pick<Card, "id" | "ended" | "lifecycleId" | "offerId"> }) {
   const pressNote = useShellStore((s) => s.pressNote);
@@ -911,7 +912,7 @@ function EndedLine({ card }: { card: Pick<Card, "id" | "ended" | "lifecycleId" |
         }}
       >
         <span style={{ alignSelf: "stretch", overflowWrap: "anywhere", whiteSpace: "pre-wrap" }}>
-          {card.ended.line}
+          {endedLineWords(card.ended)}
           <span style={TIME_STYLE}>{timeOf(card.ended.at)}</span>
         </span>
         <Button
@@ -923,7 +924,7 @@ function EndedLine({ card }: { card: Pick<Card, "id" | "ended" | "lifecycleId" |
             void pressNote(card.id, card, pressInputOf(event.nativeEvent, event.currentTarget))
           }
         >
-          {ENDED_CLOSE_CARD_LABEL}
+          {m.cardEndedCloseCard()}
         </Button>
       </div>
     </div>

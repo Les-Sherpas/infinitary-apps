@@ -803,6 +803,13 @@
 "cardCrewmateSendFailed" = "No se pudo enviar esta línea en este momento.";
 "cardCrewmateSurface" = "Tripulante";
 "cardDecline" = "Rechazar";
+"cardEndedClose" = "Cerrar";
+"cardEndedCloseCard" = "Cerrar tarjeta";
+"cardEndedCloseRest" = "Cerrar · nada en ella te espera";
+"cardEndedLineCrewmate" = "Su tripulante terminó esta tarjeta. Nada en ella te espera.";
+"cardEndedLineCrewmateReason" = "Su tripulante terminó esta tarjeta: %1$@. Nada en ella te espera.";
+"cardEndedLineFirstmate" = "Tu primer oficial terminó esta tarjeta. Nada en ella te espera.";
+"cardEndedLineFirstmateReason" = "Tu primer oficial terminó esta tarjeta: %1$@. Nada en ella te espera.";
 "cardEndedSettledLine" = "Resuelta por tu respuesta: %1$@. Nada en ella te espera.";
 "cardFileInChange" = "en el cambio";
 "cardFileInFolder" = "guardado en la carpeta %1$@";
@@ -3262,7 +3269,6 @@
 "phoneCardsChoosePhotos" = "Elegir fotos";
 "phoneCardsChosen" = "Elegida";
 "phoneCardsDoThisOn" = "Haz esto en %1$@.";
-"phoneCardsKindEnded" = "Terminada";
 "phoneCardsPagerPast" = "Tarjeta anterior";
 "phoneCardsPagerPosition" = "%1$@ de %2$@";
 "phoneCardsPhotoNotAdded" = "No se pudo agregar esta foto. Elige otra.";
@@ -7605,6 +7611,7 @@
 "uiCardFindPrevious" = "Coincidencia anterior";
 "uiCardKindAttention" = "Atención";
 "uiCardKindDecision" = "Decisión";
+"uiCardKindEnded" = "Terminada";
 "uiCardKindNote" = "Nota";
 "uiCardKindTask" = "Tarea";
 "uiCardListLabel" = "Tarjetas que te esperan";

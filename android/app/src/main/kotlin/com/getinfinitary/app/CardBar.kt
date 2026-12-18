@@ -113,7 +113,7 @@ private fun CardKind(card: PhoneCard) {
     val ended = !card.isPast && !card.value["ended"].isNull
     val words = when {
         card.isPast -> PhoneMessages.`cardPastMark`()
-        ended -> PhoneMessages.`phoneCardsKindEnded`()
+        ended -> PhoneMessages.`uiCardKindEnded`()
         attention -> PhoneMessages.`uiCardKindAttention`()
         card.actions.isEmpty() -> PhoneMessages.`uiCardKindNote`()
         else -> PhoneMessages.`uiCardKindDecision`()

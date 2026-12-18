@@ -803,6 +803,13 @@
 "cardCrewmateSendFailed" = "This line could not be sent right now.";
 "cardCrewmateSurface" = "Crewmate";
 "cardDecline" = "Decline";
+"cardEndedClose" = "Close";
+"cardEndedCloseCard" = "Close card";
+"cardEndedCloseRest" = "Close · nothing on it waits on you";
+"cardEndedLineCrewmate" = "Its crewmate ended this card. Nothing on it waits on you.";
+"cardEndedLineCrewmateReason" = "Its crewmate ended this card: %1$@. Nothing on it waits on you.";
+"cardEndedLineFirstmate" = "Your first mate ended this card. Nothing on it waits on you.";
+"cardEndedLineFirstmateReason" = "Your first mate ended this card: %1$@. Nothing on it waits on you.";
 "cardEndedSettledLine" = "Settled by your reply: %1$@. Nothing on it waits on you.";
 "cardFileInChange" = "in the change";
 "cardFileInFolder" = "saved in the folder %1$@";
@@ -3262,7 +3269,6 @@
 "phoneCardsChoosePhotos" = "Choose photos";
 "phoneCardsChosen" = "Chosen";
 "phoneCardsDoThisOn" = "Do this on %1$@.";
-"phoneCardsKindEnded" = "Ended";
 "phoneCardsPagerPast" = "Past card";
 "phoneCardsPagerPosition" = "%1$@ of %2$@";
 "phoneCardsPhotoNotAdded" = "Could not add this photo. Choose another.";
@@ -7605,6 +7611,7 @@
 "uiCardFindPrevious" = "Previous match";
 "uiCardKindAttention" = "Attention";
 "uiCardKindDecision" = "Decision";
+"uiCardKindEnded" = "Ended";
 "uiCardKindNote" = "Note";
 "uiCardKindTask" = "Task";
 "uiCardListLabel" = "Cards waiting on you";

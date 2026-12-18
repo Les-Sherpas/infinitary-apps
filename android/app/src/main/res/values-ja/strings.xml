@@ -947,6 +947,13 @@
     <string name="cardCrewmateSendFailed">この行は今は送信できませんでした。</string>
     <string name="cardCrewmateSurface">乗組員</string>
     <string name="cardDecline">お断り</string>
+    <string name="cardEndedClose">閉じる</string>
+    <string name="cardEndedCloseCard">カードを閉じる</string>
+    <string name="cardEndedCloseRest">閉じる · このカードであなたを待っているものはありません</string>
+    <string name="cardEndedLineCrewmate">担当の乗組員がこのカードを終了しました。このカードであなたを待っているものはありません。</string>
+    <string name="cardEndedLineCrewmateReason">担当の乗組員がこのカードを終了しました: %1$s。このカードであなたを待っているものはありません。</string>
+    <string name="cardEndedLineFirstmate">一等航海士がこのカードを終了しました。このカードであなたを待っているものはありません。</string>
+    <string name="cardEndedLineFirstmateReason">一等航海士がこのカードを終了しました: %1$s。このカードであなたを待っているものはありません。</string>
     <string name="cardEndedSettledLine">あなたの返信で決まりました: %1$s。このカードであなたを待っているものはありません。</string>
     <string name="cardFileInChange">変更に含まれる</string>
     <string name="cardFileInFolder">フォルダ %1$s に保存しました</string>
@@ -3637,7 +3644,6 @@
     <string name="phoneCardsChoosePhotos">写真を選択</string>
     <string name="phoneCardsChosen">選択済み</string>
     <string name="phoneCardsDoThisOn">%1$s で操作してください。</string>
-    <string name="phoneCardsKindEnded">終了</string>
     <string name="phoneCardsPagerPast">過去のカード</string>
     <string name="phoneCardsPagerPosition">%1$s/%2$s</string>
     <string name="phoneCardsPhotoNotAdded">この写真を追加できませんでした。別の写真を選んでください。</string>
@@ -8403,6 +8409,7 @@
     <string name="uiCardFindPrevious">前の一致</string>
     <string name="uiCardKindAttention">要確認</string>
     <string name="uiCardKindDecision">判断</string>
+    <string name="uiCardKindEnded">終了</string>
     <string name="uiCardKindNote">お知らせ</string>
     <string name="uiCardKindTask">タスク</string>
     <plurals name="uiCardListAside">

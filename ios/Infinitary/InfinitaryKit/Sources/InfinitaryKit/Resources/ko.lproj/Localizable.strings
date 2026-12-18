@@ -803,6 +803,13 @@
 "cardCrewmateSendFailed" = "지금은 이 줄을 보낼 수 없어요.";
 "cardCrewmateSurface" = "선원";
 "cardDecline" = "거절";
+"cardEndedClose" = "닫기";
+"cardEndedCloseCard" = "카드 닫기";
+"cardEndedCloseRest" = "닫기 · 이 카드에서 선장님을 기다리는 것이 없어요";
+"cardEndedLineCrewmate" = "선원이 이 카드를 끝냈어요. 이 카드에서 선장님을 기다리는 것이 없어요.";
+"cardEndedLineCrewmateReason" = "선원이 이 카드를 끝냈어요: %1$@. 이 카드에서 선장님을 기다리는 것이 없어요.";
+"cardEndedLineFirstmate" = "일등항해사가 이 카드를 끝냈어요. 이 카드에서 선장님을 기다리는 것이 없어요.";
+"cardEndedLineFirstmateReason" = "일등항해사가 이 카드를 끝냈어요: %1$@. 이 카드에서 선장님을 기다리는 것이 없어요.";
 "cardEndedSettledLine" = "선장님의 답장으로 정해졌어요: %1$@. 이 카드에서 선장님을 기다리는 것이 없어요.";
 "cardFileInChange" = "변경에 포함됨";
 "cardFileInFolder" = "%1$@ 폴더에 저장됨";
@@ -3262,7 +3269,6 @@
 "phoneCardsChoosePhotos" = "사진 선택";
 "phoneCardsChosen" = "선택됨";
 "phoneCardsDoThisOn" = "%1$@에서 하세요.";
-"phoneCardsKindEnded" = "끝남";
 "phoneCardsPagerPast" = "지난 카드";
 "phoneCardsPagerPosition" = "%1$@/%2$@";
 "phoneCardsPhotoNotAdded" = "이 사진을 추가할 수 없어요. 다른 사진을 고르세요.";
@@ -7607,6 +7613,7 @@
 "uiCardFindPrevious" = "이전 일치 항목";
 "uiCardKindAttention" = "주의";
 "uiCardKindDecision" = "결정";
+"uiCardKindEnded" = "끝남";
 "uiCardKindNote" = "알림";
 "uiCardKindTask" = "작업";
 "uiCardListLabel" = "기다리는 카드";
