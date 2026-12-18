@@ -21,7 +21,7 @@ source:
   "#the-whole-conversation":
     "4b139bdd46dd4da0"
   "#choosing-its-model":
-    "72df05391e84e110"
+    "1c170c380fa1cb10"
   "#keep-its-computer-on":
     "08c683de7b7b2fe4"
 title: Thuyền phó
@@ -161,6 +161,8 @@ Thuyền phó của bạn trả lời qua một trong các gói đăng ký của
 Để chọn mô hình, hãy mở Cài đặt → Trí tuệ và dùng **Mô hình của thuyền phó**.
 **Tự động (từ các gói đăng ký)** để Infinitary chọn từ những gì các gói đăng ký của bạn cung cấp.
 Thay đổi có hiệu lực vào lần tới thuyền phó của bạn rảnh.
+Chuyển giữa hai mô hình của gói đăng ký Claude, hoặc giữa hai gói đăng ký khác của bạn như Codex và GitHub Copilot, vẫn giữ cuộc trò chuyện.
+Chuyển giữa gói đăng ký Claude và một gói đăng ký khác sẽ bắt đầu một cuộc trò chuyện mới tại đó: thuyền phó nhận một bản tóm tắt ngắn về vài lượt gần nhất, và Hoạt động cho biết nó bắt đầu một cuộc trò chuyện mới.
 
 Nếu bạn có hai tài khoản với cùng một nhà cung cấp, hàng đó hiển thị **Mô hình và tài khoản của thuyền phó**, và bạn cũng có thể chọn tài khoản.
 Công việc của thủy thủ đoàn có thể ưu tiên một tài khoản khác: hãy dùng **Ưu tiên cho công việc thủy thủ đoàn** trong menu của tài khoản đó.

@@ -2046,7 +2046,10 @@
 "feedFileSettingsCleared" = "Proyecto %2$@ · su .infinitary/settings.json en %1$@ ya no establece nada, así que vuelven a aplicarse los ajustes guardados del proyecto.";
 "feedFileSettingsWaiting" = "Proyecto %2$@ · su .infinitary/settings.json cambió en %1$@ en un cambio que no fusionaste. Aplícalo en Configuración → Proyectos.";
 "feedFinished" = "Terminada";
+"feedFirstMateMovedKeptConversation" = "Tu primer oficial pasó a %2$@ (%1$@); conserva su conversación.";
+"feedFirstMateMovedNewConversation" = "Tu primer oficial pasó a %2$@ (%1$@); comienza una nueva conversación allí.";
 "feedFirstMateProblem" = "Primer oficial · problema: %1$@";
+"feedFirstMateRenewedInstructions" = "Las instrucciones de tu primer oficial cambiaron, así que sigue en una nueva conversación en %2$@ (%1$@).";
 "feedFirstMateSaid" = "Primer oficial: %1$@";
 "feedFirstMateSet" = "Primer oficial · %1$@";
 "feedFirstmateStepFiled" = "Registrada para tu primer oficial cuando se fusionó %1$@, como indicaba su tarjeta de fusión";

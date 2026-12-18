@@ -416,7 +416,9 @@ describe("the paused seat: each cut-off class through the ladder (W1 S9)", () =>
       accountId: CLAUDE_ACCOUNT,
       class: "refused",
     });
-    expect(notes(t.events)).toContain("Your first mate moved to Codex (gpt-5.5).");
+    expect(notes(t.events)).toContain(
+      "Your first mate moved to Codex (gpt-5.5); it starts a new conversation there.",
+    );
     // The first turn on the new seat is told it moved, with what it cannot read back.
     const codex = t.sessions[1] as FakeSession;
     expect(codex.prompts).toHaveLength(1);

@@ -2046,7 +2046,10 @@
 "feedFileSettingsCleared" = "المشروع %2$@ · لم يعد ملفه ‎.infinitary/settings.json‎ عند %1$@ يضبط شيئًا، لذا تعود إعدادات المشروع المحفوظة للتطبيق.";
 "feedFileSettingsWaiting" = "المشروع %2$@ · تغيّر ملفه ‎.infinitary/settings.json‎ عند %1$@ في تغيير لم تدمجه. طبّقه من الإعدادات ← المشاريع.";
 "feedFinished" = "انتهت";
+"feedFirstMateMovedKeptConversation" = "انتقل نائب القبطان إلى %2$@ (%1$@)؛ ويحتفظ بمحادثته.";
+"feedFirstMateMovedNewConversation" = "انتقل نائب القبطان إلى %2$@ (%1$@)؛ ويبدأ محادثة جديدة هناك.";
 "feedFirstMateProblem" = "نائب القبطان · مشكلة: %1$@";
+"feedFirstMateRenewedInstructions" = "تغيّرت تعليمات نائب القبطان، فهو يتابع في محادثة جديدة على %2$@ (%1$@).";
 "feedFirstMateSaid" = "نائب القبطان: %1$@";
 "feedFirstMateSet" = "نائب القبطان · %1$@";
 "feedFirstmateStepFiled" = "سُجّلت لنائب القبطان عند دمج %1$@، كما ذكرت بطاقة الدمج";

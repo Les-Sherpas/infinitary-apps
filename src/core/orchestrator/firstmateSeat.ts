@@ -4,6 +4,7 @@ import { isAuthFailureMessage } from "@shared/authFailure";
 import { CLAUDE_ACCESS_RENEW_WORDS, claudeAccessRefusedText } from "@shared/claudeAccess";
 import { isCustomApiProvider } from "@shared/customApi";
 import * as m from "@shared/i18n/messages.generated";
+import { saidLine } from "@shared/i18n/said";
 import { FIRSTMATE_SESSION_ID } from "@shared/observe";
 import { isRunawayProviderError } from "@shared/plainProblem";
 import { backendForProvider, catalogEntry } from "@shared/providers";
@@ -53,7 +54,7 @@ import {
   type SeatBackend,
   type SeatBinding,
   type SeatPause,
-  seatMovedLine,
+  seatMovedSaid,
   seatPausedLine,
   seatSessionSpec,
 } from "./seat";
@@ -560,7 +561,10 @@ export class FirstmateSeat {
       "agent",
       SEAT_MOVED_REF,
     );
-    this.options.broadcastEvent({ type: "firstmate_note", text: seatMovedLine(to, move.reason) });
+    this.options.broadcastEvent({
+      type: "firstmate_note",
+      ...saidLine(seatMovedSaid(to, { reason: move.reason, carried })),
+    });
   }
 
   private providerNameOf(providerId: string): string {
