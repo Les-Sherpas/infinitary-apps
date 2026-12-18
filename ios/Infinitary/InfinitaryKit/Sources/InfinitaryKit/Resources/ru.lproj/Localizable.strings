@@ -1477,6 +1477,7 @@
 "correctionOfferYourCorrection" = "Ваша поправка";
 "crewAPart" = "Часть";
 "crewFirstmateLabel" = "Старпом — %1$@";
+"crewLabelReview" = "Ревью: %1$@";
 "crewLabels" = "Подписи экипажа";
 "crewNextComputers" = "Следующие компьютеры";
 "crewNextProjects" = "Следующие проекты";

@@ -1690,6 +1690,7 @@
     <string name="correctionOfferYourCorrection">내가 한 수정</string>
     <string name="crewAPart">부분</string>
     <string name="crewFirstmateLabel">일등항해사 - %1$s</string>
+    <string name="crewLabelReview">검토: %1$s</string>
     <string name="crewLabels">선원 라벨</string>
     <string name="crewNextComputers">다음 컴퓨터</string>
     <string name="crewNextProjects">다음 프로젝트</string>

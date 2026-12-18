@@ -1,6 +1,7 @@
 {
   "crewAPart": "Một phần",
   "crewFirstmateLabel": "Thuyền phó - {state}",
+  "crewLabelReview": "Rà soát: {name}",
   "crewLabels": "Nhãn thủy thủ đoàn",
   "crewNextComputers": "Các máy tính tiếp theo",
   "crewNextProjects": "Các dự án tiếp theo",

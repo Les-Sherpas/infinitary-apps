@@ -1,6 +1,7 @@
 {
   "crewAPart": "A part",
   "crewFirstmateLabel": "First mate - {state}",
+  "crewLabelReview": "Review: {name}",
   "crewLabels": "Crew labels",
   "crewNextComputers": "Next computers",
   "crewNextProjects": "Next projects",

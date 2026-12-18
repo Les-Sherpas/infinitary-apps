@@ -1690,6 +1690,7 @@
     <string name="correctionOfferYourCorrection">あなたの訂正</string>
     <string name="crewAPart">パート</string>
     <string name="crewFirstmateLabel">一等航海士 - %1$s</string>
+    <string name="crewLabelReview">レビュー: %1$s</string>
     <string name="crewLabels">乗組員のラベル</string>
     <string name="crewNextComputers">次のコンピューター</string>
     <string name="crewNextProjects">次のプロジェクト</string>

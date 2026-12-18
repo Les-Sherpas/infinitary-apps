@@ -1552,6 +1552,7 @@ object PhoneMessages {
     fun `correctionOfferYourCorrection`(): String = PhoneWords.format("correctionOfferYourCorrection", listOf())
     fun `crewAPart`(): String = PhoneWords.format("crewAPart", listOf())
     fun `crewFirstmateLabel`(`state`: String): String = PhoneWords.format("crewFirstmateLabel", listOf(`state`))
+    fun `crewLabelReview`(`name`: String): String = PhoneWords.format("crewLabelReview", listOf(`name`))
     fun `crewLabels`(): String = PhoneWords.format("crewLabels", listOf())
     fun `crewNextComputers`(): String = PhoneWords.format("crewNextComputers", listOf())
     fun `crewNextProjects`(): String = PhoneWords.format("crewNextProjects", listOf())

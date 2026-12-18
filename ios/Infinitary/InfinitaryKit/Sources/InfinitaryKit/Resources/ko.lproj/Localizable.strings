@@ -1477,6 +1477,7 @@
 "correctionOfferYourCorrection" = "내가 한 수정";
 "crewAPart" = "부분";
 "crewFirstmateLabel" = "일등항해사 - %1$@";
+"crewLabelReview" = "검토: %1$@";
 "crewLabels" = "선원 라벨";
 "crewNextComputers" = "다음 컴퓨터";
 "crewNextProjects" = "다음 프로젝트";

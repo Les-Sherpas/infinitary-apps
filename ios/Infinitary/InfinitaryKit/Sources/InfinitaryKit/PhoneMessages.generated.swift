@@ -1552,6 +1552,7 @@ public enum PhoneMessages {
     public static func `correctionOfferYourCorrection`() -> String { PhoneWords.format("correctionOfferYourCorrection", []) }
     public static func `crewAPart`() -> String { PhoneWords.format("crewAPart", []) }
     public static func `crewFirstmateLabel`(`state`: String) -> String { PhoneWords.format("crewFirstmateLabel", [`state`]) }
+    public static func `crewLabelReview`(`name`: String) -> String { PhoneWords.format("crewLabelReview", [`name`]) }
     public static func `crewLabels`() -> String { PhoneWords.format("crewLabels", []) }
     public static func `crewNextComputers`() -> String { PhoneWords.format("crewNextComputers", []) }
     public static func `crewNextProjects`() -> String { PhoneWords.format("crewNextProjects", []) }
@@ -9653,6 +9654,7 @@ extension PhoneWords {
         "correctionOfferYourCorrection": [],
         "crewAPart": [],
         "crewFirstmateLabel": ["state"],
+        "crewLabelReview": ["name"],
         "crewLabels": [],
         "crewNextComputers": [],
         "crewNextProjects": [],

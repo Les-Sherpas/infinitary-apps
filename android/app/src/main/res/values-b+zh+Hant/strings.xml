@@ -1690,6 +1690,7 @@
     <string name="correctionOfferYourCorrection">你的修正</string>
     <string name="crewAPart">一個部分</string>
     <string name="crewFirstmateLabel">大副 - %1$s</string>
+    <string name="crewLabelReview">審查：%1$s</string>
     <string name="crewLabels">船員標籤</string>
     <string name="crewNextComputers">下一組電腦</string>
     <string name="crewNextProjects">下一組專案</string>

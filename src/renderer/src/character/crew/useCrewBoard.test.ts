@@ -83,6 +83,49 @@ describe("crew label choice", () => {
       crew: "Plan crewmate labels…",
     });
   });
+  // INF-15093: a review's title is the host's "Review: " before its builder's
+  // title, so its cut read "Review: App change…". The captain chose a label
+  // saying it is a review and naming the builder: "Review: Draft PR send".
+  describe("a reviewer", () => {
+    const builder = { ...arrived, id: "builder", key: "INF-12258" };
+    const reviewer = {
+      ...arrived,
+      key: "INF-14961",
+      title: "Review: Plan crewmate labels: model, task key or short description",
+      reviewOf: "builder",
+    };
+    it("names its builder's short title, else its builder's cut title", () => {
+      expect(
+        crewLabelNames(
+          [{ ...builder, shortTitle: "Draft PR send" }, reviewer],
+          "short",
+          modelNames([model]),
+        ),
+      ).toEqual({ builder: "Draft PR send", crew: "Review: Draft PR send" });
+      expect(crewLabelNames([builder, reviewer], "short", modelNames([model])).crew).toBe(
+        "Review: Plan crewmate labels…",
+      );
+    });
+    it("names a builder that is on the board but not in orbit", () => {
+      expect(
+        crewLabelNames(
+          [{ ...builder, status: "open" as const }, reviewer],
+          "short",
+          modelNames([model]),
+        ),
+      ).toEqual({ crew: "Review: Plan crewmate labels…" });
+    });
+    it("keeps its own short title with no builder on the board", () => {
+      expect(crewLabelNames([reviewer], "short", modelNames([model]))).toEqual({
+        crew: "Review: Plan crewmate…",
+      });
+    });
+    it("shows its own key under Task key", () => {
+      expect(crewLabelNames([builder, reviewer], "key", modelNames([model])).crew).toBe(
+        "INF-14961",
+      );
+    });
+  });
   it("keeps Model's empty label before assignment", () => {
     expect(crewLabelNames([arrived], "model", modelNames([model]))).toEqual({});
   });

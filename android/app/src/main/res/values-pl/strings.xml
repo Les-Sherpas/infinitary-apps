@@ -1900,6 +1900,7 @@
     <string name="correctionOfferYourCorrection">Twoja poprawka</string>
     <string name="crewAPart">Część</string>
     <string name="crewFirstmateLabel">Pierwszy oficer – %1$s</string>
+    <string name="crewLabelReview">Recenzja: %1$s</string>
     <string name="crewLabels">Podpisy załogi</string>
     <string name="crewNextComputers">Następne komputery</string>
     <string name="crewNextProjects">Następne projekty</string>

@@ -1690,6 +1690,7 @@
     <string name="correctionOfferYourCorrection">Chỉnh sửa của bạn</string>
     <string name="crewAPart">Một phần</string>
     <string name="crewFirstmateLabel">Thuyền phó - %1$s</string>
+    <string name="crewLabelReview">Rà soát: %1$s</string>
     <string name="crewLabels">Nhãn thủy thủ đoàn</string>
     <string name="crewNextComputers">Các máy tính tiếp theo</string>
     <string name="crewNextProjects">Các dự án tiếp theo</string>

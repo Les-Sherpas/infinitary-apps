@@ -1830,6 +1830,7 @@
     <string name="correctionOfferYourCorrection">Tu corrección</string>
     <string name="crewAPart">Una parte</string>
     <string name="crewFirstmateLabel">Primer oficial - %1$s</string>
+    <string name="crewLabelReview">Revisión: %1$s</string>
     <string name="crewLabels">Etiquetas de la tripulación</string>
     <string name="crewNextComputers">Computadoras siguientes</string>
     <string name="crewNextProjects">Proyectos siguientes</string>

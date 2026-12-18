@@ -1477,6 +1477,7 @@
 "correctionOfferYourCorrection" = "Votre correction";
 "crewAPart" = "Une partie";
 "crewFirstmateLabel" = "Second – %1$@";
+"crewLabelReview" = "Revue : %1$@";
 "crewLabels" = "Étiquettes de l’équipage";
 "crewNextComputers" = "Ordinateurs suivants";
 "crewNextProjects" = "Projets suivants";
