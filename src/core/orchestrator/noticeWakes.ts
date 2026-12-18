@@ -1039,6 +1039,10 @@ export const NOTICE_WORDS: KindWords<NoticeFacts> = {
   "model-unasked": (facts) => renderModelUnasked(facts),
 };
 
+/** The words naming runs that kept their places, which the crewmate re-claims on reading. */
+// i18n-exempt: a wake served to the crewmate, never shown to a person
+export const MOVE_KEPT_PLACES = "that waited in line when the move began kept";
+
 /** What a crewmate is told once its task's move ended, whichever way. */
 function moveEndedWords(facts: Extract<NoticeFacts, { kind: "computer-move-ended" }>): string {
   // i18n-exempt: a wake served to the crewmate, never shown to a person
@@ -1054,7 +1058,7 @@ function moveEndedWords(facts: Extract<NoticeFacts, { kind: "computer-move-ended
   const places =
     runs.length === 0
       ? "None of its heavy runs left the line for the move."
-      : `${runs.length === 1 ? "A heavy run" : `${runs.length} heavy runs`} that waited in line when the move began kept ${runs.length === 1 ? "its place" : "their places"}: ${runs.join("; ")}. Run the same command again with the same processors and memory, and it rejoins ${facts.computer}'s line at its place, its wait counted from when it first joined; a run with other processors or memory joins at the back.`;
+      : `${runs.length === 1 ? "A heavy run" : `${runs.length} heavy runs`} ${MOVE_KEPT_PLACES} ${runs.length === 1 ? "its place" : "their places"}: ${runs.join("; ")}. Run the same command again with the same processors and memory, and it rejoins ${facts.computer}'s line at its place, its wait counted from when it first joined; a run with other processors or memory joins at the back.`;
   return facts.goesOn ? `${where} ${places} ${CONTEXT_CONTINUE_TEXT}` : `${where} ${places}`;
 }
 

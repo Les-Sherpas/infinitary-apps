@@ -1,3 +1,4 @@
+import { MOVE_KEPT_PLACES } from "../../../src/core/orchestrator/noticeWakes";
 import type { Scenario } from "../mockProvider";
 import { loadRunCall } from "./loadRun";
 
@@ -12,7 +13,7 @@ import { loadRunCall } from "./loadRun";
 export const MOVED_RUN_MARKER = "run my heavy build, which may wait in line";
 export const MOVED_RUN_HOLD = "and keep working meanwhile";
 /** The part of the move's end the crewmate is woken with when a run kept its place. */
-export const MOVED_RUN_WOKEN = "that waited in line when the move began kept its place";
+export const MOVED_RUN_WOKEN = MOVE_KEPT_PLACES;
 
 export const movedLoadRun: Scenario = () => {
   let held = false;

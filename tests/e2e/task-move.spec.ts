@@ -14,6 +14,7 @@ import { joinHome } from "../../src/core/helper/join";
 import { cancelWhyRefusal } from "../../src/core/orchestrator/cancelledOnCard";
 import { CONTEXT_CONTINUE_TEXT } from "../../src/core/orchestrator/crewRenewals";
 import { crewmateRestartText } from "../../src/core/orchestrator/crewSession";
+import { NOTICE_WORDS } from "../../src/core/orchestrator/noticeWakes";
 import { captainTurn, renderWake } from "../../src/core/orchestrator/wakes";
 import { catalogRefreshesSettled } from "../../src/core/pi/modelRuntime";
 import { MOVING_REFUSAL } from "../../src/core/placed/loadLine";
@@ -1040,6 +1041,12 @@ async function moveByKeys(app: LaunchedApp, page: Page, key: string, to: string)
   await page.keyboard.press("Enter");
 }
 
+/** The waiting run as the move's end names it: the stand-in's declared processors and memory in MiB. */
+const movedRun = {
+  processors: LOAD_RUN_DEMAND.cpu,
+  memoryMib: LOAD_RUN_DEMAND.memoryBytes / 1024 ** 2,
+};
+
 async function heavyRunTask(app: LaunchedApp, words: string) {
   const { repo } = await app.page.evaluate(async (path) => {
     const result = await window.infinitary.repos.setup({ kind: "adopt", path, name: "website" });
@@ -1098,7 +1105,11 @@ test("a heavy run waiting in line when its task moves keeps its place, and its c
       expect(
         servedWords(
           app,
-          `Your task moved to ${MINI} and runs there now. A heavy run that waited in line when the move began kept its place: ${LOAD_RUN_DEMAND.cpu} processors and ${LOAD_RUN_DEMAND.memoryBytes / 1024 ** 2} MiB.`,
+          NOTICE_WORDS["computer-move-ended"]({
+            kind: "computer-move-ended",
+            computer: MINI,
+            runs: [movedRun],
+          }),
         ),
       ).toBe(1);
     });
@@ -1159,7 +1170,15 @@ test("a heavy run that left the line for a move the captain cancels gets its pla
     await test.step("its crewmate is woken once, and its same command rejoins here at its place", async () => {
       await expect.poll(() => servedWords(app, MOVED_RUN_WOKEN), { timeout: 60_000 }).toBe(1);
       expect(
-        servedWords(app, `Your task's move to ${MINI} was called off. It stays on ${HERE.this}`),
+        servedWords(
+          app,
+          NOTICE_WORDS["computer-move-ended"]({
+            kind: "computer-move-ended",
+            computer: HERE.this,
+            stayed: { to: MINI },
+            runs: [movedRun],
+          }),
+        ),
       ).toBe(1);
       await expect
         .poll(async () => (await homeRuns(page, id))[0]?.state, { timeout: 60_000 })
