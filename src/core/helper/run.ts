@@ -78,7 +78,7 @@ import {
   ReachListener,
 } from "../homeMove/reach";
 import { hostEnv } from "../hostEnv";
-import { startCrewWatch } from "../placed/crewMemory";
+import { startCrewWatch } from "../placed/crewWatch";
 import { diskPausesAt } from "../placed/diskPauses";
 import { readAutoRestart, withAutomatic } from "../placed/fseventsdAutoRestart";
 import { fseventsdFixture, fseventsdSampler, readFseventsd } from "../placed/fseventsdReading";
@@ -323,8 +323,12 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
     managedSettings,
   }).telemetry;
   if (orgTelemetry) options.processesGone?.((gone) => orgTelemetry.processGone(gone));
-  // On Linux, task programs in groups under one memory ceiling (docs/helper.md).
-  const crewWatch = startCrewWatch({ isolated: isolatedResources === true });
+  // Task programs under one memory ceiling: in groups on Linux (docs/helper.md), in
+  // one crew job on Windows (docs/windows.md).
+  const crewWatch = startCrewWatch({
+    isolated: isolatedResources === true,
+    crewFile: join(dataDir, "load", "crew-jobs.json"),
+  });
   const { line: loadLine, answer: answerLoad } = workLoadLine({
     stateFile: join(dataDir, "load", "holds.json"),
     crewCeiling: crewWatch.ceiling,
