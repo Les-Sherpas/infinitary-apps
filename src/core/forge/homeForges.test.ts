@@ -6,6 +6,7 @@
  * task start, through the home's own sign-ins, cards and supervisor. Only
  * Bitbucket's API is a stand-in, answering as bitbucket.org does.
  */
+import { join } from "node:path";
 import type { HostCapabilities } from "@core/host";
 import { forgeSignInCardId } from "@shared/forges";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -17,6 +18,7 @@ import {
 } from "../../../tests/helpers/crewHarness";
 import { SettingsStore } from "../storage/settingsStore";
 import { forgeAuthRequired } from "../workspace/forgeAuth";
+import { seedProject } from "../workspace/seedProject";
 import { startHomeForges } from "./homeForges";
 
 fakeCrewTimersEachTest();
@@ -113,5 +115,43 @@ describe("a Bitbucket sign-in at the home", () => {
     expect(cards().some((card) => card.id === forgeSignInCardId(HOST))).toBe(false);
     expect(sessions.open).toHaveBeenCalledTimes(1);
     expect(await forges.signIns.token(HOST)).toBe(NEW_KEY);
+  });
+});
+
+/**
+ * The hosts every git start reads (`gitSignInEnv`) include each project's own
+ * server. The alpha.214 freeze record caught 834 main-thread stalls, about
+ * 70 s, inside each project's whole view built only for its host
+ * (INF-15070): the host comes from the project's row alone.
+ */
+describe("the hosts a git start reads at the home", () => {
+  it("knows a project's own GitHub Enterprise server, building no project's view", () => {
+    const ctx = setup(fakeCrewmate());
+    seedProject(ctx.db, {
+      id: "ledger",
+      name: "ledger",
+      path: join(ctx.paths.fleetDir, "ledger"),
+      origin: "https://github.corp.example/acme/ledger.git",
+      delivery: "direct-pr",
+    });
+    ctx.repos.stampKnownHosts([{ host: "github.corp.example", kind: "github" }]);
+    const forges = startHomeForges({
+      host: {
+        app: { packaged: false, appDir: ctx.paths.fleetDir, resourcesDir: ctx.paths.fleetDir },
+      } as unknown as Pick<HostCapabilities, "app">,
+      paths: ctx.paths,
+      repos: ctx.repos,
+      push: () => {},
+    });
+    const list = vi.spyOn(ctx.repos, "list");
+    const get = vi.spyOn(ctx.repos, "get");
+
+    expect(forges.signIns.knownHosts()).toContainEqual({
+      host: "github.corp.example",
+      kind: "github",
+    });
+    expect(forges.signIns.gitHosts()).toContain("github.com");
+    expect(list).not.toHaveBeenCalled();
+    expect(get).not.toHaveBeenCalled();
   });
 });

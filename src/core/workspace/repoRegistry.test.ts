@@ -593,6 +593,49 @@ describe("RepoRegistry on a host on the person's own server", () => {
 });
 
 /**
+ * A project's name, folder and host read alone (INF-15070): the alpha.214
+ * freeze record caught the window held while standing directions and every
+ * git start built each project's whole view only to read these. They answer
+ * what the views answer, in the list's order, and build no view.
+ */
+describe("RepoRegistry's reads of a project's name, folder and host alone", () => {
+  it("answers each project's name, folder and stamped host in the list's order, building no view", () => {
+    const fleet = scratchDir("infinitary-fleet-");
+    const db = openInMemoryDatabase();
+    const offered = vi.fn(() => true);
+    const registry = new RepoRegistry(db, fleet, { batchesOffered: offered });
+    const add = (id: string, origin: string | null, addedAt: number) =>
+      seedProject(db, { id, name: id, path: join(fleet, id), origin, addedAt });
+    add("meter", "https://github.com/acme/meter.git", 1_764_400_300_000);
+    add("ledger", "https://github.corp.example/acme/ledger.git", 1_764_400_100_000);
+    add("notes", "git@git.example.com:me/notes.git", 1_764_400_200_000);
+    add("sketches", null, 1_764_400_400_000);
+    registry.stampKnownHosts([{ host: "github.corp.example", kind: "github" }]);
+
+    expect(registry.namesAndPaths()).toEqual(
+      ["ledger", "notes", "meter", "sketches"].map((id) => ({
+        id,
+        name: id,
+        path: join(fleet, id),
+      })),
+    );
+    expect(registry.nameAndPath("notes")).toEqual({
+      id: "notes",
+      name: "notes",
+      path: join(fleet, "notes"),
+    });
+    expect(registry.nameAndPath("harbor")).toBeUndefined();
+    expect(registry.hosts()).toEqual([
+      { id: "ledger", host: { kind: "github", name: "github.corp.example" } },
+      { id: "notes", host: { kind: "git", name: "git.example.com" } },
+      { id: "meter", host: { kind: "github", name: "github.com" } },
+      { id: "sketches", host: null },
+    ]);
+    expect(offered).not.toHaveBeenCalled();
+  });
+});
+
+/**
  * A project whose origin goes through an SSH host alias that names a forge
  * (`Host gh-work` / `HostName github.com`) is stamped that forge, so its
  * checks are watched; one stamped a plain Git host by an earlier run moves
