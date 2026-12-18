@@ -278647,7 +278647,11 @@ ${FRAME_KEYBOARD_SCRIPT}
     revision,
     deviceId: string().nullable(),
     at: number(),
-    /** Check request ids that actually authorized this run, kept for the private audit. */
+    /**
+     * The check approvals, or the approved effect whose one run it observed
+     * (INF-15072), that authorized this run's live observations, kept for the
+     * private audit.
+     */
     checkApprovals: array(id).optional()
   });
   const validationReviewSchema = object({
