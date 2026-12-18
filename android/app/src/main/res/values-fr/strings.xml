@@ -4720,6 +4720,13 @@
     <string name="placeHeldRoomWait">En attente de place réservée à d’autres tâches qui démarrent. Le travail existant reste là où il a commencé.</string>
     <string name="placeHere">ici</string>
     <string name="placeHoldWait">En attente que vos consignes permanentes laissent %1$s la prendre. Le travail existant reste là où il a commencé.</string>
+    <string name="placeHoursMoveAsked">Passe de %2$s à %3$s à la fin de son tour, comme le dit votre consigne permanente : « %1$s ».</string>
+    <string name="placeHoursMoveAskedPlain">Passe de %1$s à %2$s à la fin de son tour : vos consignes permanentes n\'autorisent plus %1$s pour l\'instant.</string>
+    <string name="placeHoursMoved">Passée de %2$s à %3$s, comme le dit votre consigne permanente : « %1$s ».</string>
+    <string name="placeHoursMovedPlain">Passée de %1$s à %2$s : vos consignes permanentes n\'autorisent plus %1$s pour l\'instant.</string>
+    <string name="placeHoursPaused">En pause sur %1$s jusqu\'à ce que votre consigne permanente laisse un ordinateur la prendre : « %2$s ». Les messages qui lui sont destinés attendent.</string>
+    <string name="placeHoursPausedPlain">En pause sur %1$s jusqu\'à ce que vos consignes permanentes laissent un ordinateur la prendre. Les messages qui lui sont destinés attendent.</string>
+    <string name="placeHoursResumed">Continue sur %1$s : vos consignes permanentes l\'y autorisent à nouveau.</string>
     <string name="placeModelWait">En attente d’un ordinateur avec un modèle capable de prendre cette tâche. Le travail existant reste là où il a commencé.</string>
     <string name="placeNamedModelWait">En attente d’un ordinateur dont les connexions donnent accès à %1$s, le modèle que vous avez demandé. Le travail existant reste là où il a commencé.</string>
     <string name="placeOn">sur %1$s</string>

@@ -3957,6 +3957,13 @@
 "placeHeldRoomWait" = "Oczekiwanie na miejsce zarezerwowane dla innych uruchamianych zadań. Rozpoczęta praca zostaje tam, gdzie się zaczęła.";
 "placeHere" = "tutaj";
 "placeHoldWait" = "Oczekiwanie, aż twoje stałe wytyczne pozwolą komputerowi %1$@ je przejąć. Rozpoczęta praca zostaje tam, gdzie się zaczęła.";
+"placeHoursMoveAsked" = "Na koniec swojej tury przeniesie się z %2$@ na %3$@, jak mówi twoja stała wytyczna: „%1$@”.";
+"placeHoursMoveAskedPlain" = "Na koniec swojej tury przeniesie się z %1$@ na %2$@: twoje stałe wytyczne nie pozwalają teraz na %1$@.";
+"placeHoursMoved" = "Przeniesiono z %2$@ na %3$@, jak mówi twoja stała wytyczna: „%1$@”.";
+"placeHoursMovedPlain" = "Przeniesiono z %1$@ na %2$@: twoje stałe wytyczne nie pozwalają teraz na %1$@.";
+"placeHoursPaused" = "Wstrzymano na %1$@, aż twoja stała wytyczna pozwoli komputerowi ją przejąć: „%2$@”. Wiadomości do niej czekają.";
+"placeHoursPausedPlain" = "Wstrzymano na %1$@, aż twoje stałe wytyczne pozwolą komputerowi ją przejąć. Wiadomości do niej czekają.";
+"placeHoursResumed" = "Kontynuuje na %1$@: twoje stałe wytyczne znów na to pozwalają.";
 "placeModelWait" = "Oczekiwanie na komputer z modelem, który może przejąć to zadanie. Rozpoczęta praca zostaje tam, gdzie się zaczęła.";
 "placeNamedModelWait" = "Oczekiwanie na komputer, którego logowania obsługują model %1$@, o który prosisz. Rozpoczęta praca zostaje tam, gdzie się zaczęła.";
 "placeOn" = "na komputerze %1$@";

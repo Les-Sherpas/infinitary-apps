@@ -4872,6 +4872,13 @@
     <string name="placeHeldRoomWait">Oczekiwanie na miejsce zarezerwowane dla innych uruchamianych zadań. Rozpoczęta praca zostaje tam, gdzie się zaczęła.</string>
     <string name="placeHere">tutaj</string>
     <string name="placeHoldWait">Oczekiwanie, aż twoje stałe wytyczne pozwolą komputerowi %1$s je przejąć. Rozpoczęta praca zostaje tam, gdzie się zaczęła.</string>
+    <string name="placeHoursMoveAsked">Na koniec swojej tury przeniesie się z %2$s na %3$s, jak mówi twoja stała wytyczna: „%1$s”.</string>
+    <string name="placeHoursMoveAskedPlain">Na koniec swojej tury przeniesie się z %1$s na %2$s: twoje stałe wytyczne nie pozwalają teraz na %1$s.</string>
+    <string name="placeHoursMoved">Przeniesiono z %2$s na %3$s, jak mówi twoja stała wytyczna: „%1$s”.</string>
+    <string name="placeHoursMovedPlain">Przeniesiono z %1$s na %2$s: twoje stałe wytyczne nie pozwalają teraz na %1$s.</string>
+    <string name="placeHoursPaused">Wstrzymano na %1$s, aż twoja stała wytyczna pozwoli komputerowi ją przejąć: „%2$s”. Wiadomości do niej czekają.</string>
+    <string name="placeHoursPausedPlain">Wstrzymano na %1$s, aż twoje stałe wytyczne pozwolą komputerowi ją przejąć. Wiadomości do niej czekają.</string>
+    <string name="placeHoursResumed">Kontynuuje na %1$s: twoje stałe wytyczne znów na to pozwalają.</string>
     <string name="placeModelWait">Oczekiwanie na komputer z modelem, który może przejąć to zadanie. Rozpoczęta praca zostaje tam, gdzie się zaczęła.</string>
     <string name="placeNamedModelWait">Oczekiwanie na komputer, którego logowania obsługują model %1$s, o który prosisz. Rozpoczęta praca zostaje tam, gdzie się zaczęła.</string>
     <string name="placeOn">na komputerze %1$s</string>

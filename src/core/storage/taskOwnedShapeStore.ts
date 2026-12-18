@@ -31,6 +31,7 @@ export const PLACEMENT_FIELDS = [
   "start_wait_since",
   "computer_move",
   "line_kept",
+  "hours_watch",
   "model_switch",
   "move_cancel",
   "home_copy",

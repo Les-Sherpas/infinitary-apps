@@ -2,11 +2,11 @@ import { existsSync, mkdirSync } from "node:fs";
 import { rm } from "node:fs/promises";
 import { basename, dirname, isAbsolute, join, normalize, sep } from "node:path";
 import { preparedPublicationRemote } from "@shared/contributions";
-import { HERE } from "@shared/deviceNames";
-import { englishOf, type SaidPart, said, saidPart } from "@shared/i18n/said";
+import { HERE, PLACE_SAID } from "@shared/deviceNames";
+import { englishOf, type Said, type SaidPart, said, saidPart } from "@shared/i18n/said";
 import { namesOffering, offeringKey, parseOfferingKey, type Slot } from "@shared/modelSlots";
 import type { ModelSwitch, ModelSwitchView, SwitchOptions } from "@shared/modelSwitch";
-import { AUTOMATIC_COMPUTER, type ComputerMove } from "@shared/placement";
+import { AUTOMATIC_COMPUTER, type ComputerMove, directionQuote } from "@shared/placement";
 import { PROVIDER_CATALOG } from "@shared/providers";
 import { agoWords, leftBehindLine, moveOutOfReach } from "@shared/recordBar";
 import { RUNS_ON_THIS_MAC } from "@shared/repos";
@@ -981,6 +981,11 @@ export class TaskMoves {
     leaveBehind = false,
     /** The card whose captain choice asked it (`ComputerMove.card`). */
     card?: string,
+    /**
+     * The app asks it because the standing directions stopped allowing the
+     * computer it runs on (`ComputerMove.hours`), quoting the direction.
+     */
+    hours?: { direction?: string },
   ): Promise<{ ok: boolean; text: string }> {
     const record = this.options.tasks.get(taskId) ?? this.options.tasks.resolve(taskId);
     if (!record) return { ok: false, text: `Unknown task "${taskId}".` };
@@ -1056,13 +1061,20 @@ export class TaskMoves {
           : {}),
         ...(away && SourceConfirmations.mayList(now, from) ? { listed: true as const } : {}),
         ...(card ? { card } : {}),
+        ...(hours ? { hours } : {}),
       },
-      {
-        text: away
-          ? `${who} asked to move it from ${fromName}, out of reach, to ${toName}, leaving behind what only ${fromName} holds`
-          : `${who} asked to move it from ${fromName} to ${toName}`,
-        actor: by,
-      },
+      hours
+        ? {
+            ...hoursMoveLine(hours, [from, fromName], [to, toName], "asked"),
+            actor: "host",
+            feed: true,
+          }
+        : {
+            text: away
+              ? `${who} asked to move it from ${fromName}, out of reach, to ${toName}, leaving behind what only ${fromName} holds`
+              : `${who} asked to move it from ${fromName} to ${toName}`,
+            actor: by,
+          },
     );
     this.host.broadcastCrewCounts();
     if (!(await this.confirmations.move(record.id, from, at)))
@@ -1493,10 +1505,17 @@ export class TaskMoves {
           restartFrom: basename(record.sessionFile ?? "").replace(/\.jsonl$/, ""),
           preparing: true,
         },
-        actor: move.by,
-        text: away
-          ? `${who} moved it from ${fromName}, out of reach, to ${toName}; it continues from commit ${out.head.slice(0, 7)}, which ${HERE.this} held, and keeps its key, cards and branch; what only ${fromName} held stays there`
-          : `${who} moved it from ${fromName} to ${toName}; it keeps its key, branch, working copy and files`,
+        ...(move.hours && !away
+          ? {
+              actor: "host" as const,
+              ...hoursMoveLine(move.hours, [move.from, fromName], [move.to, toName], "moved"),
+            }
+          : {
+              actor: move.by,
+              text: away
+                ? `${who} moved it from ${fromName}, out of reach, to ${toName}; it continues from commit ${out.head.slice(0, 7)}, which ${HERE.this} held, and keeps its key, cards and branch; what only ${fromName} held stays there`
+                : `${who} moved it from ${fromName} to ${toName}; it keeps its key, branch, working copy and files`,
+            }),
         ...(away ? { awayCopy: { from: move.from, head: out.head, at: this.host.now() } } : {}),
       });
       committed = true;
@@ -1673,6 +1692,7 @@ export class TaskMoves {
         to,
         reason,
         by: move.by,
+        ...(move.hours ? { hours: true as const } : {}),
         ...(move.card ? { card: move.card } : {}),
         at: move.at,
       },
@@ -1779,3 +1799,33 @@ export class TaskMoves {
 
 /** A request's answer, which a refusal carries as its text. */
 type Answer = { ok: true; text: string } | { ok: false; text: string };
+
+/** This computer fills a saved fact's blank as its catalog part, so every language words it. */
+function computerSaid(id: string, name: string): string | typeof PLACE_SAID.this {
+  return id === RUNS_ON_THIS_MAC ? PLACE_SAID.this : name;
+}
+
+/**
+ * A move the app asked for the hours in a direction, as Activity and the
+ * feed say it, quoting the direction that decided where the answer named
+ * one (docs/helper.md, "When the hours in a direction end").
+ */
+function hoursMoveLine(
+  hours: { direction?: string },
+  [fromId, fromName]: [string, string],
+  [toId, toName]: [string, string],
+  when: "asked" | "moved",
+): { text: string; said: Said } {
+  const direction = hours.direction ? directionQuote(hours.direction) : undefined;
+  const from = computerSaid(fromId, fromName);
+  const to = computerSaid(toId, toName);
+  const fact =
+    when === "asked"
+      ? direction
+        ? said("placeHoursMoveAsked", { from, to, direction })
+        : said("placeHoursMoveAskedPlain", { from, to })
+      : direction
+        ? said("placeHoursMoved", { from, to, direction })
+        : said("placeHoursMovedPlain", { from, to });
+  return { text: englishOf(fact), said: fact };
+}

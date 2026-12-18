@@ -5,6 +5,7 @@ import {
   type CommittedPlacement,
   type ComputerMove,
   type HomeCopy,
+  type HoursWatch,
   type LineKeep,
   type MoveCancel,
   type PlacementSnapshot,
@@ -273,8 +274,10 @@ export class TaskPlacement {
       worktreeDir: string;
       branch: string;
       move: ComputerMove;
-      actor: "captain" | "firstmate";
+      actor: "captain" | "firstmate" | "host";
       text: string;
+      /** The line's words as a saved fact (docs/i18n.md, "Saved facts"). */
+      said?: Said;
       /** What it leaves on a computer out of reach, kept with the commit so a restart finds it. */
       awayCopy?: AwayCopy;
     },
@@ -293,6 +296,11 @@ export class TaskPlacement {
         ]);
       // What this Mac brought home was the computer it left: the next one's starts afresh.
       shape = withShapeKey(shape, "home_copy", undefined);
+      // A move the app asked for the hours keeps watching, unpaused there;
+      // one the captain asked names the computer, so the hours never move it.
+      const watch = record.shape?.hours_watch;
+      const { paused: _left, ...unpaused } = watch ?? {};
+      shape = withShapeKey(shape, "hours_watch", input.move.hours && watch ? unpaused : undefined);
       this.writer.patch(id, {
         deviceId: input.deviceId,
         placement: null,
@@ -309,9 +317,40 @@ export class TaskPlacement {
         actor: input.actor,
         kind: "note",
         text: input.text,
-        data: { news: true, computerMove: input.move },
+        data: {
+          news: true,
+          computerMove: input.move,
+          ...(input.said ? { said: input.said } : {}),
+        },
         feed: true,
       });
+    })();
+  }
+
+  /**
+   * The end of a direction's hours watched for a started Automatic task
+   * (`WorkShape.hours_watch`, docs/helper.md, "When the hours in a
+   * direction end"), null to stop watching, with one Activity and feed
+   * line in the app's words when given.
+   */
+  setHoursWatch(id: string, watch: HoursWatch | null, line?: { text: string; said: Said }): void {
+    const at = this.writer.now();
+    this.writer.write(() => {
+      const record = this.writer.mustGet(id);
+      this.writer.patch(id, {
+        shape: withShapeKey(record.shape, "hours_watch", watch ?? undefined),
+        updatedAt: at,
+      });
+      if (line)
+        this.writer.addEvent({
+          taskId: id,
+          at,
+          actor: "host",
+          kind: "note",
+          text: line.text,
+          data: { news: true, said: line.said },
+          feed: true,
+        });
     })();
   }
 

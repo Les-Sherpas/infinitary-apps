@@ -3957,6 +3957,13 @@
 "placeHeldRoomWait" = "En attente de place réservée à d’autres tâches qui démarrent. Le travail existant reste là où il a commencé.";
 "placeHere" = "ici";
 "placeHoldWait" = "En attente que vos consignes permanentes laissent %1$@ la prendre. Le travail existant reste là où il a commencé.";
+"placeHoursMoveAsked" = "Passe de %2$@ à %3$@ à la fin de son tour, comme le dit votre consigne permanente : « %1$@ ».";
+"placeHoursMoveAskedPlain" = "Passe de %1$@ à %2$@ à la fin de son tour : vos consignes permanentes n'autorisent plus %1$@ pour l'instant.";
+"placeHoursMoved" = "Passée de %2$@ à %3$@, comme le dit votre consigne permanente : « %1$@ ».";
+"placeHoursMovedPlain" = "Passée de %1$@ à %2$@ : vos consignes permanentes n'autorisent plus %1$@ pour l'instant.";
+"placeHoursPaused" = "En pause sur %1$@ jusqu'à ce que votre consigne permanente laisse un ordinateur la prendre : « %2$@ ». Les messages qui lui sont destinés attendent.";
+"placeHoursPausedPlain" = "En pause sur %1$@ jusqu'à ce que vos consignes permanentes laissent un ordinateur la prendre. Les messages qui lui sont destinés attendent.";
+"placeHoursResumed" = "Continue sur %1$@ : vos consignes permanentes l'y autorisent à nouveau.";
 "placeModelWait" = "En attente d’un ordinateur avec un modèle capable de prendre cette tâche. Le travail existant reste là où il a commencé.";
 "placeNamedModelWait" = "En attente d’un ordinateur dont les connexions donnent accès à %1$@, le modèle que vous avez demandé. Le travail existant reste là où il a commencé.";
 "placeOn" = "sur %1$@";

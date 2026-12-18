@@ -134,7 +134,7 @@ const UNSURE = "unsure";
  */
 export const NO_DIRECTION = "usual";
 
-const DELIVERS: Record<Deliverable, string> = {
+export const DELIVERS: Record<Deliverable, string> = {
   change:
     "a change to the project's code or files (a build, fix, chore or review headed for a pull request)",
   answer: "an answer or plan only; it changes no code",
@@ -153,7 +153,7 @@ function words(name: string): string[] {
 }
 
 /** 0 is a, 25 is z, 26 is aa: a number as letters, which an answer keeps. */
-function letters(n: number): string {
+export function letters(n: number): string {
   return (n >= 26 ? letters(Math.floor(n / 26) - 1) : "") + String.fromCharCode(97 + (n % 26));
 }
 
@@ -163,7 +163,7 @@ function letters(n: number): string {
  * Letters only, because a chat model's one-word answer is parsed as letters
  * (`parseOption`, docs/decision-models.md).
  */
-function shortNames(computers: readonly ComputerChoiceComputer[]): string[] {
+export function shortNames(computers: readonly Pick<ComputerChoiceComputer, "name">[]): string[] {
   const used = new Set<string>();
   return computers.map((computer, index) => {
     const others = new Set(
@@ -302,7 +302,7 @@ const DIRECTS = { use: "use", avoid: "avoid", notNow: "notnow", none: "none" } a
 const DEPENDS = { clock: "clock", someone: "someone", both: "both", neither: "neither" } as const;
 
 /** The option naming the `index`th direction sent: `directiona`, `directionb` and on. */
-function directionOption(index: number): string {
+export function directionOption(index: number): string {
   return `direction${letters(index)}`;
 }
 
@@ -588,7 +588,7 @@ export function priorityWords(priority: number): string {
  * 23:30": a model compares a range that runs past midnight, such as 9 PM to
  * 7 AM, more surely against a 24-hour time than against "11:30 PM".
  */
-function clockFact(at: number, zone: string): string {
+export function clockFact(at: number, zone: string): string {
   try {
     return servedDateTime(at, {
       timeZone: zone,

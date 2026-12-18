@@ -104566,6 +104566,251 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Waiting until your standing directions let ${computer} take it. Existing work stays where it started.`;
   }
+  function placeHoursMoveAsked(input2) {
+    const direction = input2.direction;
+    const from = input2.from;
+    const to = input2.to;
+    switch (currentLanguage()) {
+      case "ar":
+        return `ستنتقل من ${from} إلى ${to} عند نهاية دورها، كما يقول توجيهك الدائم: «${direction}».`;
+      case "de":
+        return `Zieht am Ende ihres Zugs von ${from} auf ${to} um, wie deine dauerhafte Vorgabe sagt: „${direction}“.`;
+      case "es":
+        return `Pasa de ${from} a ${to} al final de su turno, como dice tu directriz permanente: «${direction}».`;
+      case "fr":
+        return `Passe de ${from} à ${to} à la fin de son tour, comme le dit votre consigne permanente : « ${direction} ».`;
+      case "ja":
+        return `方針「${direction}」に従い、ターンの終わりに ${from} から ${to} へ移ります。`;
+      case "ko":
+        return `지침에 따라 턴이 끝나면 ${from}에서 ${to}(으)로 옮겨요: “${direction}”.`;
+      case "pl":
+        return `Na koniec swojej tury przeniesie się z ${from} na ${to}, jak mówi twoja stała wytyczna: „${direction}”.`;
+      case "pt-BR":
+        return `Passa de ${from} para ${to} no fim do turno, como diz sua diretriz permanente: “${direction}”.`;
+      case "ru":
+        return `В конце своего хода перейдёт с ${from} на ${to}, как говорит ваше постоянное указание: «${direction}».`;
+      case "vi":
+        return `Chuyển từ ${from} sang ${to} khi hết lượt, như chỉ dẫn cố định của bạn nói: “${direction}”.`;
+      case "zh-Hans":
+        return `按照你的长期指引，在本轮结束时从 ${from} 移到 ${to}：“${direction}”。`;
+      case "zh-Hant":
+        return `依照你的長期指引，在本輪結束時從 ${from} 移到 ${to}：「${direction}」。`;
+      case "en-XA":
+        return `[Ṁöṽéš ƒŕöɱ ${from} ţö ${to} áţ îţš ţûŕñ'š éñð, áš ýöûŕ šţáñðîñĝ ðîŕéçţîöñ šáýš: “${direction}”. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Moves from ‬${from}‮ to ‬${to}‮ at its turn's end, as your standing direction says: “‬${direction}‮”.‬`;
+    }
+    return `Moves from ${from} to ${to} at its turn's end, as your standing direction says: “${direction}”.`;
+  }
+  function placeHoursMoveAskedPlain(input2) {
+    const from = input2.from;
+    const to = input2.to;
+    switch (currentLanguage()) {
+      case "ar":
+        return `ستنتقل من ${from} إلى ${to} عند نهاية دورها: لم تعد توجيهاتك الدائمة تسمح بـ ${from} الآن.`;
+      case "de":
+        return `Zieht am Ende ihres Zugs von ${from} auf ${to} um: deine dauerhaften Vorgaben erlauben ${from} jetzt nicht mehr.`;
+      case "es":
+        return `Pasa de ${from} a ${to} al final de su turno: tus directrices permanentes ya no permiten ${from} ahora.`;
+      case "fr":
+        return `Passe de ${from} à ${to} à la fin de son tour : vos consignes permanentes n'autorisent plus ${from} pour l'instant.`;
+      case "ja":
+        return `ターンの終わりに ${from} から ${to} へ移ります。方針で今は ${from} が使えなくなりました。`;
+      case "ko":
+        return `턴이 끝나면 ${from}에서 ${to}(으)로 옮겨요. 지침이 이제 ${from}을(를) 허락하지 않아요.`;
+      case "pl":
+        return `Na koniec swojej tury przeniesie się z ${from} na ${to}: twoje stałe wytyczne nie pozwalają teraz na ${from}.`;
+      case "pt-BR":
+        return `Passa de ${from} para ${to} no fim do turno: suas diretrizes permanentes não permitem mais ${from} agora.`;
+      case "ru":
+        return `В конце своего хода перейдёт с ${from} на ${to}: ваши постоянные указания больше не разрешают ${from} сейчас.`;
+      case "vi":
+        return `Chuyển từ ${from} sang ${to} khi hết lượt: các chỉ dẫn cố định của bạn không còn cho phép ${from} lúc này.`;
+      case "zh-Hans":
+        return `在本轮结束时从 ${from} 移到 ${to}：你的长期指引现在不再允许 ${from}。`;
+      case "zh-Hant":
+        return `在本輪結束時從 ${from} 移到 ${to}：你的長期指引現在不再允許 ${from}。`;
+      case "en-XA":
+        return `[Ṁöṽéš ƒŕöɱ ${from} ţö ${to} áţ îţš ţûŕñ'š éñð: ýöûŕ šţáñðîñĝ ðîŕéçţîöñš ñö ļöñĝéŕ áļļöŵ ${from} ñöŵ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Moves from ‬${from}‮ to ‬${to}‮ at its turn's end: your standing directions no longer allow ‬${from}‮ now.‬`;
+    }
+    return `Moves from ${from} to ${to} at its turn's end: your standing directions no longer allow ${from} now.`;
+  }
+  function placeHoursMoved(input2) {
+    const direction = input2.direction;
+    const from = input2.from;
+    const to = input2.to;
+    switch (currentLanguage()) {
+      case "ar":
+        return `انتقلت من ${from} إلى ${to}، كما يقول توجيهك الدائم: «${direction}».`;
+      case "de":
+        return `Von ${from} auf ${to} umgezogen, wie deine dauerhafte Vorgabe sagt: „${direction}“.`;
+      case "es":
+        return `Pasó de ${from} a ${to}, como dice tu directriz permanente: «${direction}».`;
+      case "fr":
+        return `Passée de ${from} à ${to}, comme le dit votre consigne permanente : « ${direction} ».`;
+      case "ja":
+        return `方針「${direction}」に従い、${from} から ${to} へ移りました。`;
+      case "ko":
+        return `지침에 따라 ${from}에서 ${to}(으)로 옮겼어요: “${direction}”.`;
+      case "pl":
+        return `Przeniesiono z ${from} na ${to}, jak mówi twoja stała wytyczna: „${direction}”.`;
+      case "pt-BR":
+        return `Passou de ${from} para ${to}, como diz sua diretriz permanente: “${direction}”.`;
+      case "ru":
+        return `Перешла с ${from} на ${to}, как говорит ваше постоянное указание: «${direction}».`;
+      case "vi":
+        return `Đã chuyển từ ${from} sang ${to}, như chỉ dẫn cố định của bạn nói: “${direction}”.`;
+      case "zh-Hans":
+        return `已按照你的长期指引从 ${from} 移到 ${to}：“${direction}”。`;
+      case "zh-Hant":
+        return `已依照你的長期指引從 ${from} 移到 ${to}：「${direction}」。`;
+      case "en-XA":
+        return `[Ṁöṽéð ƒŕöɱ ${from} ţö ${to}, áš ýöûŕ šţáñðîñĝ ðîŕéçţîöñ šáýš: “${direction}”. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Moved from ‬${from}‮ to ‬${to}‮, as your standing direction says: “‬${direction}‮”.‬`;
+    }
+    return `Moved from ${from} to ${to}, as your standing direction says: “${direction}”.`;
+  }
+  function placeHoursMovedPlain(input2) {
+    const from = input2.from;
+    const to = input2.to;
+    switch (currentLanguage()) {
+      case "ar":
+        return `انتقلت من ${from} إلى ${to}: لم تعد توجيهاتك الدائمة تسمح بـ ${from} الآن.`;
+      case "de":
+        return `Von ${from} auf ${to} umgezogen: deine dauerhaften Vorgaben erlauben ${from} jetzt nicht mehr.`;
+      case "es":
+        return `Pasó de ${from} a ${to}: tus directrices permanentes ya no permiten ${from} ahora.`;
+      case "fr":
+        return `Passée de ${from} à ${to} : vos consignes permanentes n'autorisent plus ${from} pour l'instant.`;
+      case "ja":
+        return `${from} から ${to} へ移りました。方針で今は ${from} が使えなくなりました。`;
+      case "ko":
+        return `${from}에서 ${to}(으)로 옮겼어요. 지침이 이제 ${from}을(를) 허락하지 않아요.`;
+      case "pl":
+        return `Przeniesiono z ${from} na ${to}: twoje stałe wytyczne nie pozwalają teraz na ${from}.`;
+      case "pt-BR":
+        return `Passou de ${from} para ${to}: suas diretrizes permanentes não permitem mais ${from} agora.`;
+      case "ru":
+        return `Перешла с ${from} на ${to}: ваши постоянные указания больше не разрешают ${from} сейчас.`;
+      case "vi":
+        return `Đã chuyển từ ${from} sang ${to}: các chỉ dẫn cố định của bạn không còn cho phép ${from} lúc này.`;
+      case "zh-Hans":
+        return `已从 ${from} 移到 ${to}：你的长期指引现在不再允许 ${from}。`;
+      case "zh-Hant":
+        return `已從 ${from} 移到 ${to}：你的長期指引現在不再允許 ${from}。`;
+      case "en-XA":
+        return `[Ṁöṽéð ƒŕöɱ ${from} ţö ${to}: ýöûŕ šţáñðîñĝ ðîŕéçţîöñš ñö ļöñĝéŕ áļļöŵ ${from} ñöŵ. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Moved from ‬${from}‮ to ‬${to}‮: your standing directions no longer allow ‬${from}‮ now.‬`;
+    }
+    return `Moved from ${from} to ${to}: your standing directions no longer allow ${from} now.`;
+  }
+  function placeHoursPaused(input2) {
+    const computer = input2.computer;
+    const direction = input2.direction;
+    switch (currentLanguage()) {
+      case "ar":
+        return `متوقفة مؤقتًا على ${computer} حتى يسمح توجيهك الدائم لحاسوب بتولّيها: «${direction}». تنتظر الرسائل إليها.`;
+      case "de":
+        return `Auf ${computer} pausiert, bis deine dauerhafte Vorgabe einen Computer die Aufgabe übernehmen lässt: „${direction}“. Nachrichten an sie warten.`;
+      case "es":
+        return `En pausa en ${computer} hasta que tu directriz permanente deje que un ordenador la tome: «${direction}». Los mensajes para ella esperan.`;
+      case "fr":
+        return `En pause sur ${computer} jusqu'à ce que votre consigne permanente laisse un ordinateur la prendre : « ${direction} ». Les messages qui lui sont destinés attendent.`;
+      case "ja":
+        return `方針でコンピューターが引き受けられるようになるまで ${computer} で一時停止しています:「${direction}」。このタスクへのメッセージは待機します。`;
+      case "ko":
+        return `지침이 다른 컴퓨터에 맡기도록 허락할 때까지 ${computer}에서 일시 중지했어요: “${direction}”. 이 작업에 보내는 메시지는 기다려요.`;
+      case "pl":
+        return `Wstrzymano na ${computer}, aż twoja stała wytyczna pozwoli komputerowi ją przejąć: „${direction}”. Wiadomości do niej czekają.`;
+      case "pt-BR":
+        return `Pausada em ${computer} até sua diretriz permanente deixar um computador assumir: “${direction}”. As mensagens para ela aguardam.`;
+      case "ru":
+        return `Приостановлена на ${computer}, пока ваше постоянное указание не позволит компьютеру взять её: «${direction}». Сообщения ей ждут.`;
+      case "vi":
+        return `Tạm dừng trên ${computer} đến khi chỉ dẫn cố định của bạn cho phép một máy tính nhận việc: “${direction}”. Tin nhắn gửi đến nó sẽ chờ.`;
+      case "zh-Hans":
+        return `已在 ${computer} 上暂停，直到你的长期指引允许某台电脑接手：“${direction}”。发给它的消息会等待。`;
+      case "zh-Hant":
+        return `已在 ${computer} 上暫停，直到你的長期指引允許某台電腦接手：「${direction}」。傳給它的訊息會等待。`;
+      case "en-XA":
+        return `[Þáûšéð öñ ${computer} ûñţîļ ýöûŕ šţáñðîñĝ ðîŕéçţîöñ ļéţš á çöɱþûţéŕ ţáķé îţ: “${direction}”. Ṁéššáĝéš ţö îţ ŵáîţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Paused on ‬${computer}‮ until your standing direction lets a computer take it: “‬${direction}‮”. Messages to it wait.‬`;
+    }
+    return `Paused on ${computer} until your standing direction lets a computer take it: “${direction}”. Messages to it wait.`;
+  }
+  function placeHoursPausedPlain(input2) {
+    const computer = input2.computer;
+    switch (currentLanguage()) {
+      case "ar":
+        return `متوقفة مؤقتًا على ${computer} حتى تسمح توجيهاتك الدائمة لحاسوب بتولّيها. تنتظر الرسائل إليها.`;
+      case "de":
+        return `Auf ${computer} pausiert, bis deine dauerhaften Vorgaben einen Computer die Aufgabe übernehmen lassen. Nachrichten an sie warten.`;
+      case "es":
+        return `En pausa en ${computer} hasta que tus directrices permanentes dejen que un ordenador la tome. Los mensajes para ella esperan.`;
+      case "fr":
+        return `En pause sur ${computer} jusqu'à ce que vos consignes permanentes laissent un ordinateur la prendre. Les messages qui lui sont destinés attendent.`;
+      case "ja":
+        return `方針でコンピューターが引き受けられるようになるまで ${computer} で一時停止しています。このタスクへのメッセージは待機します。`;
+      case "ko":
+        return `지침이 다른 컴퓨터에 맡기도록 허락할 때까지 ${computer}에서 일시 중지했어요. 이 작업에 보내는 메시지는 기다려요.`;
+      case "pl":
+        return `Wstrzymano na ${computer}, aż twoje stałe wytyczne pozwolą komputerowi ją przejąć. Wiadomości do niej czekają.`;
+      case "pt-BR":
+        return `Pausada em ${computer} até suas diretrizes permanentes deixarem um computador assumir. As mensagens para ela aguardam.`;
+      case "ru":
+        return `Приостановлена на ${computer}, пока ваши постоянные указания не позволят компьютеру взять её. Сообщения ей ждут.`;
+      case "vi":
+        return `Tạm dừng trên ${computer} đến khi các chỉ dẫn cố định của bạn cho phép một máy tính nhận việc. Tin nhắn gửi đến nó sẽ chờ.`;
+      case "zh-Hans":
+        return `已在 ${computer} 上暂停，直到你的长期指引允许某台电脑接手。发给它的消息会等待。`;
+      case "zh-Hant":
+        return `已在 ${computer} 上暫停，直到你的長期指引允許某台電腦接手。傳給它的訊息會等待。`;
+      case "en-XA":
+        return `[Þáûšéð öñ ${computer} ûñţîļ ýöûŕ šţáñðîñĝ ðîŕéçţîöñš ļéţ á çöɱþûţéŕ ţáķé îţ. Ṁéššáĝéš ţö îţ ŵáîţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Paused on ‬${computer}‮ until your standing directions let a computer take it. Messages to it wait.‬`;
+    }
+    return `Paused on ${computer} until your standing directions let a computer take it. Messages to it wait.`;
+  }
+  function placeHoursResumed(input2) {
+    const computer = input2.computer;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تستمر على ${computer}: تسمح توجيهاتك الدائمة بها هناك مجددًا.`;
+      case "de":
+        return `Läuft auf ${computer} weiter: deine dauerhaften Vorgaben erlauben sie dort wieder.`;
+      case "es":
+        return `Sigue en ${computer}: tus directrices permanentes vuelven a permitirla allí.`;
+      case "fr":
+        return `Continue sur ${computer} : vos consignes permanentes l'y autorisent à nouveau.`;
+      case "ja":
+        return `${computer} で続けます。方針で再びそこでの実行が認められました。`;
+      case "ko":
+        return `${computer}에서 계속해요. 지침이 다시 그곳에서 허락해요.`;
+      case "pl":
+        return `Kontynuuje na ${computer}: twoje stałe wytyczne znów na to pozwalają.`;
+      case "pt-BR":
+        return `Continua em ${computer}: suas diretrizes permanentes voltam a permitir lá.`;
+      case "ru":
+        return `Продолжает на ${computer}: ваши постоянные указания снова это разрешают.`;
+      case "vi":
+        return `Tiếp tục trên ${computer}: các chỉ dẫn cố định của bạn lại cho phép ở đó.`;
+      case "zh-Hans":
+        return `在 ${computer} 上继续：你的长期指引再次允许它在那里运行。`;
+      case "zh-Hant":
+        return `在 ${computer} 上繼續：你的長期指引再次允許它在那裡執行。`;
+      case "en-XA":
+        return `[Çöñţîñûéš öñ ${computer}: ýöûŕ šţáñðîñĝ ðîŕéçţîöñš áļļöŵ îţ ţĥéŕé áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Continues on ‬${computer}‮: your standing directions allow it there again.‬`;
+    }
+    return `Continues on ${computer}: your standing directions allow it there again.`;
+  }
   function placeModelWait() {
     switch (currentLanguage()) {
       case "ar":
@@ -252469,6 +252714,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     placeHeldRoomWait,
     placeHere,
     placeHoldWait,
+    placeHoursMoveAsked,
+    placeHoursMoveAskedPlain,
+    placeHoursMoved,
+    placeHoursMovedPlain,
+    placeHoursPaused,
+    placeHoursPausedPlain,
+    placeHoursResumed,
     placeModelWait,
     placeNamedModelWait,
     placeOn,
@@ -259225,6 +259477,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "placeHeldRoomWait": [],
     "placeHere": [],
     "placeHoldWait": ["computer"],
+    "placeHoursMoveAsked": ["direction", "from", "to"],
+    "placeHoursMoveAskedPlain": ["from", "to"],
+    "placeHoursMoved": ["direction", "from", "to"],
+    "placeHoursMovedPlain": ["from", "to"],
+    "placeHoursPaused": ["computer", "direction"],
+    "placeHoursPausedPlain": ["computer"],
+    "placeHoursResumed": ["computer"],
     "placeModelWait": [],
     "placeNamedModelWait": ["model"],
     "placeOn": ["computer"],
@@ -282102,7 +282361,18 @@ ${startersHtml()}`;
     unconfirmed: literal(true).optional(),
     listed: literal(true).optional(),
     card: string().min(1).optional(),
-    joined: literal(true).optional()
+    joined: literal(true).optional(),
+    hours: object({ direction: directionChangeTextSchema.optional() }).optional()
+  });
+  const hoursWatchSchema = object({
+    clock: literal(true).optional(),
+    someone: literal(true).optional(),
+    moved: number().optional(),
+    paused: object({
+      on: string().min(1).nullable(),
+      direction: directionChangeTextSchema.optional(),
+      at: number()
+    }).optional()
   });
   const lineKeepSchema = object({
     on: string().min(1).nullable(),
@@ -284356,6 +284626,8 @@ ${startersHtml()}`;
     computer_move: computerMoveSchema.optional(),
     /** The captain's keep of the task in its computer's heavy-run line, written only by the host (`lineKeepSchema`). */
     line_kept: lineKeepSchema.optional(),
+    /** The end of a direction's hours watched for a started Automatic task, written only by the host (`hoursWatchSchema`). */
+    hours_watch: hoursWatchSchema.optional(),
     /** A switch to another model waiting for its crewmate's turn to end, written only by the host (`modelSwitchSchema`). */
     model_switch: modelSwitchSchema.optional(),
     /** A cancelled move the computer it waited on has not confirmed yet, written only by the host (`moveCancelSchema`). */

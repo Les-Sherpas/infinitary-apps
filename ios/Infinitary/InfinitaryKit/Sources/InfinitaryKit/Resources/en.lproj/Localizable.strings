@@ -3957,6 +3957,13 @@
 "placeHeldRoomWait" = "Waiting for room set aside for other tasks that are starting. Existing work stays where it started.";
 "placeHere" = "here";
 "placeHoldWait" = "Waiting until your standing directions let %1$@ take it. Existing work stays where it started.";
+"placeHoursMoveAsked" = "Moves from %2$@ to %3$@ at its turn's end, as your standing direction says: “%1$@”.";
+"placeHoursMoveAskedPlain" = "Moves from %1$@ to %2$@ at its turn's end: your standing directions no longer allow %1$@ now.";
+"placeHoursMoved" = "Moved from %2$@ to %3$@, as your standing direction says: “%1$@”.";
+"placeHoursMovedPlain" = "Moved from %1$@ to %2$@: your standing directions no longer allow %1$@ now.";
+"placeHoursPaused" = "Paused on %1$@ until your standing direction lets a computer take it: “%2$@”. Messages to it wait.";
+"placeHoursPausedPlain" = "Paused on %1$@ until your standing directions let a computer take it. Messages to it wait.";
+"placeHoursResumed" = "Continues on %1$@: your standing directions allow it there again.";
 "placeModelWait" = "Waiting for a computer with a model that can take this task. Existing work stays where it started.";
 "placeNamedModelWait" = "Waiting for a computer whose sign-ins serve %1$@, the model you asked for. Existing work stays where it started.";
 "placeOn" = "on %1$@";

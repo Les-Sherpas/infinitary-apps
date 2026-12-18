@@ -1151,6 +1151,8 @@ export class CrewWatch {
     // Only a sweep with a move to drive yields here, so one with none keeps its order.
     if (this.core.options.tasks.listWithComputerMove().length > 0)
       await this.core.moves.driveComputerMoves();
+    // Its own single flight: a slow answer holds no other sweep's work.
+    void this.core.hoursEnd?.sweep();
     this.core.watchDeclaredSteps();
     for (const record of this.core.options.tasks.listOpen()) {
       const action = record.delivery?.captainAction;

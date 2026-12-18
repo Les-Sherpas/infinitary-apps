@@ -4114,6 +4114,13 @@ public enum PhoneMessages {
     public static func `placeHeldRoomWait`() -> String { PhoneWords.format("placeHeldRoomWait", []) }
     public static func `placeHere`() -> String { PhoneWords.format("placeHere", []) }
     public static func `placeHoldWait`(`computer`: String) -> String { PhoneWords.format("placeHoldWait", [`computer`]) }
+    public static func `placeHoursMoveAsked`(`direction`: String, `from`: String, `to`: String) -> String { PhoneWords.format("placeHoursMoveAsked", [`direction`, `from`, `to`]) }
+    public static func `placeHoursMoveAskedPlain`(`from`: String, `to`: String) -> String { PhoneWords.format("placeHoursMoveAskedPlain", [`from`, `to`]) }
+    public static func `placeHoursMoved`(`direction`: String, `from`: String, `to`: String) -> String { PhoneWords.format("placeHoursMoved", [`direction`, `from`, `to`]) }
+    public static func `placeHoursMovedPlain`(`from`: String, `to`: String) -> String { PhoneWords.format("placeHoursMovedPlain", [`from`, `to`]) }
+    public static func `placeHoursPaused`(`computer`: String, `direction`: String) -> String { PhoneWords.format("placeHoursPaused", [`computer`, `direction`]) }
+    public static func `placeHoursPausedPlain`(`computer`: String) -> String { PhoneWords.format("placeHoursPausedPlain", [`computer`]) }
+    public static func `placeHoursResumed`(`computer`: String) -> String { PhoneWords.format("placeHoursResumed", [`computer`]) }
     public static func `placeModelWait`() -> String { PhoneWords.format("placeModelWait", []) }
     public static func `placeNamedModelWait`(`model`: String) -> String { PhoneWords.format("placeNamedModelWait", [`model`]) }
     public static func `placeOn`(`computer`: String) -> String { PhoneWords.format("placeOn", [`computer`]) }
@@ -12254,6 +12261,13 @@ extension PhoneWords {
         "placeHeldRoomWait": [],
         "placeHere": [],
         "placeHoldWait": ["computer"],
+        "placeHoursMoveAsked": ["direction", "from", "to"],
+        "placeHoursMoveAskedPlain": ["from", "to"],
+        "placeHoursMoved": ["direction", "from", "to"],
+        "placeHoursMovedPlain": ["from", "to"],
+        "placeHoursPaused": ["computer", "direction"],
+        "placeHoursPausedPlain": ["computer"],
+        "placeHoursResumed": ["computer"],
         "placeModelWait": [],
         "placeNamedModelWait": ["model"],
         "placeOn": ["computer"],

@@ -8,6 +8,7 @@ import { computerForgeName } from "@shared/deviceSetup";
 import { hasChangeRequests } from "@shared/forge";
 import type { PlanChange } from "@shared/planParts";
 import { speedOfferFor } from "@shared/providers";
+import { RUNS_ON_THIS_MAC } from "@shared/repos";
 import { compareSemver } from "@shared/semver";
 import type { ServedWakeOrigin } from "@shared/servedFrame";
 import {
@@ -21,7 +22,9 @@ import type { AppToolWordsMode } from "../axi/appToolWords";
 import { resolveFirstmateCardId } from "../pi/cardTool";
 import { crewmateToolsFor } from "../pi/crewmateTaskTools";
 import type { PlacedHost } from "../placed/crewMachines";
+import { HoursEnd } from "../placed/hoursEnd";
 import { CrewPrograms, ProgramRunner } from "../program/programRunner";
+import { localTimeZoneName } from "../prompts/timeZone";
 import { JobEnds, memoryJobRows } from "../session/conversationRules";
 import type { WritingModel } from "../session/session";
 import { LOCAL_MACHINE_ID } from "../session/session";
@@ -61,6 +64,7 @@ import { InPlaceWork } from "./inPlaceWork";
 import { TaskIntake } from "./intake";
 import { IntegrationAsks } from "./integrationAsks";
 import { oldestBoundJob } from "./jobWakes";
+import { keptOn } from "./lineKeep";
 import { mergeHold, standingAuthorization } from "./mergeAuthorization";
 import { MergeDirections } from "./mergeDirections";
 import { approvalOwner } from "./mergeIssuerWords";
@@ -143,6 +147,8 @@ export class CrewSupervisor {
   readonly placement: TaskPlacement;
   /** A started task's moves: to another provider between turns, and to another computer at a safe pause. */
   readonly moves: TaskMoves;
+  /** Work already on a computer once the hours in a standing direction end; absent without its option. */
+  readonly hoursEnd: HoursEnd | undefined;
   /** A started task with no commits of its own, moved to another repository of its project. */
   readonly repositoryMoves: RepositoryMoves;
   /** The captain's overrides of a soft hold: declared, withdrawn, and the words they cite. */
@@ -304,6 +310,9 @@ export class CrewSupervisor {
       },
       get moves() {
         return supervisor.moves;
+      },
+      get hoursEnd() {
+        return supervisor.hoursEnd;
       },
       get overrides() {
         return supervisor.overrides;
@@ -516,6 +525,7 @@ export class CrewSupervisor {
       carryOn: (task) => this.turns.carryOn(task),
       tellFirstmate: (taskId, wake) => this.routeCrewEvent(taskId, wake, "agent"),
     });
+    this.hoursEnd = options.hoursEnd && this.hoursEndFor(options.hoursEnd);
     const runbooks = options.runbooks;
     this.settling = createSettleOwners({
       now: this.now,
@@ -1225,6 +1235,48 @@ export class CrewSupervisor {
         title: result.original.title,
       });
     return result;
+  }
+
+  /** The hours-end sweep's reach into the crew (docs/helper.md, "When the hours in a direction end"). */
+  private hoursEndFor(hours: NonNullable<CrewSupervisorOptions["hoursEnd"]>): HoursEnd {
+    const options = this.options;
+    const kept = keptOn(options.tasks);
+    const clock = hours.clock ?? { now: Date.now, zone: localTimeZoneName };
+    return new HoursEnd({
+      now: () => clock.now(),
+      zone: () => clock.zone(),
+      models: hours.models,
+      readsHours: () => options.automaticReadsHours?.() === true,
+      active: () => options.tasks.listActive(),
+      directions: (repoId) => hours.directions(repoId ?? ""),
+      describe: (record) => ({
+        goal: record.intent?.goal ?? record.prompt,
+        delivers: deliverableOf(record),
+        project: (record.repoId && options.repos.get(record.repoId)?.name) || "none",
+      }),
+      computers: () => hours.computers(),
+      inReach: (computerId, taskId) =>
+        computerId === null || options.machines?.ready(computerId, taskId) === true,
+      automatic: (record) =>
+        this.placement.followsAutomatic(record) && !this.moves.eligibility.moveBlocker(record),
+      kept: (record) => kept(record.id, record.deviceId ?? null),
+      safePause: (taskId) => this.moves.eligibility.pauseBlockers(taskId).length === 0,
+      takes: async (record, computerId) =>
+        !(await this.moves.eligibility.destinationRefusal(record, computerId ?? RUNS_ON_THIS_MAC)),
+      move: (record, to, direction) =>
+        this.moves.requestComputerMove(
+          record.id,
+          to ?? RUNS_ON_THIS_MAC,
+          "firstmate",
+          [],
+          false,
+          undefined,
+          direction ? { direction } : {},
+        ),
+      setWatch: (taskId, watch, line) => options.tasks.placement.setHoursWatch(taskId, watch, line),
+      deliver: (taskId) => this.watch.deliverLane(taskId),
+      nameOf: (computerId) => this.moves.computerName(computerId),
+    });
   }
 
   /**

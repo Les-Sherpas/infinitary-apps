@@ -1662,8 +1662,8 @@ The first mate sets it only from the captain's words, never by judging, and only
 ## Moving a started task
 
 The captain can move a started task to another computer that runs work, or to this computer, and it keeps its key, branch, files and record (INF-1713's plan, which the captain narrowed to moving only).
-It moves only when the captain asks: the record's Move to a computer, the `task.move-computer` command that presses it, or the first mate's `move_task` on the captain's words.
-Nothing moves work on its own, to balance load or to fail over.
+It moves when the captain asks: the record's Move to a computer, the `task.move-computer` command that presses it, or the first mate's `move_task` on the captain's words.
+The app asks a move itself only when the hours a standing direction gives a computer end (below, "When the hours in a direction end"); nothing moves work on its own to balance load or to fail over.
 
 - **What may move.**
   Started work with a working copy of its own moves; the personal workspace, work in a project's own folder and an independent review do not (`ComputerMoveEligibility.moveBlocker`).
@@ -1717,6 +1717,23 @@ Nothing moves work on its own, to balance load or to fail over.
   What the move made on the destination is removed (phase `undoing`), tried again while that computer is out of reach, and the lane's held work goes on where the task runs.
   A task branch there with no folder beside it stays, since it may hold work that never moved, such as a branch the move refused to replace; the leftover rule saves its unmerged work here before it goes (above, "Leftovers").
   The first mate hears it once as a typed fact (`computer-move-unfinished`, with the task, both computers, the reason, who asked and the card it was asked on), and answers in that card's thread, or tells the captain where they asked when no card names it.
+
+### When the hours in a direction end
+
+Work already on a computer follows the standing directions after it starts, as the captain chose on INF-14670's plan: "Move at its turn's end; pause if no computer may take it" (`src/core/placed/hoursEnd.ts`).
+Only a task whose start answer depended on the time or on someone using a computer is watched: Automatic keeps that on the record when it starts the task (`WorkShape.hours_watch`), and Start now keeps nothing.
+While `readsHours` holds, each computer running watched work is asked about once per local quarter hour, all its watched tasks in one call (`hoursEndAsk`), the first time right after Infinitary starts, so a night it was closed across is caught up at once; a computer out of reach is asked once it is back.
+The call reads the same facts as the start question: the directions that apply, each task's title, goal, project and what it delivers, the local time and weekday, and on each computer's line whether someone is using it now.
+For each task it asks whether the directions let it stay on the computer it runs on now, what they say about each other computer now, what work already running there does once kept off (move, pause, finish there, or nothing said), which direction decided and whether the answer depends on the time or on someone's use.
+A task the answer keeps off its computer waits for a safe pause, the move's own (`ComputerMoveEligibility.pauseBlockers`), so no turn is cut and no running heavy run stops (`hoursEndStep`).
+Then, unless a direction says to pause or to finish there, it moves to the first computer the answer allows that can take it (`destinationRefusal`), through the move path above with `ComputerMove.hours`, at most once a quarter hour.
+With no such computer, or a direction that says to pause, it pauses where it is (`hours_watch.paused`): the lane is held, so messages wait, and the first mate is told why if it steers it (`LaneHold` `hours`).
+A direction that says work already there may finish there leaves it running.
+A paused task comes back at the first answer that lets it stay, once a direction about it is retired, or once the use is off; it moves once an allowed computer can take it.
+A task whose computer the captain named, on the task, its parent or its project, one the captain kept there (`WorkShape.line_kept`), or one the captain moved, is never asked about, moved or paused, and one paused comes back.
+Activity says each step, quoting the direction that decided, in every catalog language, and the phone apps word the same saved fact: the move asked, the move done, the pause and the return.
+A move asked this way that does not finish wakes the first mate with `computer-move-unfinished`, which says the app asks again at the next quarter hour.
+A move ignores the destination's room, as a captain's move does.
 
 ### Moving a task off a computer that is out of reach
 

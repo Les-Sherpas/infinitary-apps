@@ -4416,6 +4416,13 @@
     <string name="placeHeldRoomWait">시작 중인 다른 작업을 위해 확보된 여유를 기다리는 중이에요. 기존 작업은 시작한 곳에 그대로 있어요.</string>
     <string name="placeHere">여기에서</string>
     <string name="placeHoldWait">지침이 %1$s에서 작업을 맡도록 허락할 때까지 기다리는 중이에요. 기존 작업은 시작한 곳에 그대로 있어요.</string>
+    <string name="placeHoursMoveAsked">지침에 따라 턴이 끝나면 %2$s에서 %3$s(으)로 옮겨요: “%1$s”.</string>
+    <string name="placeHoursMoveAskedPlain">턴이 끝나면 %1$s에서 %2$s(으)로 옮겨요. 지침이 이제 %1$s을(를) 허락하지 않아요.</string>
+    <string name="placeHoursMoved">지침에 따라 %2$s에서 %3$s(으)로 옮겼어요: “%1$s”.</string>
+    <string name="placeHoursMovedPlain">%1$s에서 %2$s(으)로 옮겼어요. 지침이 이제 %1$s을(를) 허락하지 않아요.</string>
+    <string name="placeHoursPaused">지침이 다른 컴퓨터에 맡기도록 허락할 때까지 %1$s에서 일시 중지했어요: “%2$s”. 이 작업에 보내는 메시지는 기다려요.</string>
+    <string name="placeHoursPausedPlain">지침이 다른 컴퓨터에 맡기도록 허락할 때까지 %1$s에서 일시 중지했어요. 이 작업에 보내는 메시지는 기다려요.</string>
+    <string name="placeHoursResumed">%1$s에서 계속해요. 지침이 다시 그곳에서 허락해요.</string>
     <string name="placeModelWait">이 작업을 맡을 수 있는 모델이 있는 컴퓨터를 기다리는 중이에요. 기존 작업은 시작한 곳에 그대로 있어요.</string>
     <string name="placeNamedModelWait">요청한 모델 %1$s을(를) 로그인으로 쓸 수 있는 컴퓨터를 기다리는 중이에요. 기존 작업은 시작한 곳에 그대로 있어요.</string>
     <string name="placeOn">%1$s에서</string>

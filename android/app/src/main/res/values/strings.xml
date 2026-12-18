@@ -4568,6 +4568,13 @@
     <string name="placeHeldRoomWait">Waiting for room set aside for other tasks that are starting. Existing work stays where it started.</string>
     <string name="placeHere">here</string>
     <string name="placeHoldWait">Waiting until your standing directions let %1$s take it. Existing work stays where it started.</string>
+    <string name="placeHoursMoveAsked">Moves from %2$s to %3$s at its turn\'s end, as your standing direction says: “%1$s”.</string>
+    <string name="placeHoursMoveAskedPlain">Moves from %1$s to %2$s at its turn\'s end: your standing directions no longer allow %1$s now.</string>
+    <string name="placeHoursMoved">Moved from %2$s to %3$s, as your standing direction says: “%1$s”.</string>
+    <string name="placeHoursMovedPlain">Moved from %1$s to %2$s: your standing directions no longer allow %1$s now.</string>
+    <string name="placeHoursPaused">Paused on %1$s until your standing direction lets a computer take it: “%2$s”. Messages to it wait.</string>
+    <string name="placeHoursPausedPlain">Paused on %1$s until your standing directions let a computer take it. Messages to it wait.</string>
+    <string name="placeHoursResumed">Continues on %1$s: your standing directions allow it there again.</string>
     <string name="placeModelWait">Waiting for a computer with a model that can take this task. Existing work stays where it started.</string>
     <string name="placeNamedModelWait">Waiting for a computer whose sign-ins serve %1$s, the model you asked for. Existing work stays where it started.</string>
     <string name="placeOn">on %1$s</string>

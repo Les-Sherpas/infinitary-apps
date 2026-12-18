@@ -3957,6 +3957,13 @@
 "placeHeldRoomWait" = "Đang chờ chỗ đang được giữ cho các tác vụ khác đang bắt đầu. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.";
 "placeHere" = "tại đây";
 "placeHoldWait" = "Đang chờ đến khi các chỉ dẫn cố định của bạn cho phép %1$@ nhận việc. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.";
+"placeHoursMoveAsked" = "Chuyển từ %2$@ sang %3$@ khi hết lượt, như chỉ dẫn cố định của bạn nói: “%1$@”.";
+"placeHoursMoveAskedPlain" = "Chuyển từ %1$@ sang %2$@ khi hết lượt: các chỉ dẫn cố định của bạn không còn cho phép %1$@ lúc này.";
+"placeHoursMoved" = "Đã chuyển từ %2$@ sang %3$@, như chỉ dẫn cố định của bạn nói: “%1$@”.";
+"placeHoursMovedPlain" = "Đã chuyển từ %1$@ sang %2$@: các chỉ dẫn cố định của bạn không còn cho phép %1$@ lúc này.";
+"placeHoursPaused" = "Tạm dừng trên %1$@ đến khi chỉ dẫn cố định của bạn cho phép một máy tính nhận việc: “%2$@”. Tin nhắn gửi đến nó sẽ chờ.";
+"placeHoursPausedPlain" = "Tạm dừng trên %1$@ đến khi các chỉ dẫn cố định của bạn cho phép một máy tính nhận việc. Tin nhắn gửi đến nó sẽ chờ.";
+"placeHoursResumed" = "Tiếp tục trên %1$@: các chỉ dẫn cố định của bạn lại cho phép ở đó.";
 "placeModelWait" = "Đang chờ một máy tính có mô hình nhận được tác vụ này. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.";
 "placeNamedModelWait" = "Đang chờ một máy tính có đăng nhập dùng được %1$@, mô hình bạn đã yêu cầu. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.";
 "placeOn" = "trên %1$@";
