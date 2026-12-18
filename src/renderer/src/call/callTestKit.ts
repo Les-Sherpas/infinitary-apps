@@ -49,6 +49,24 @@ export class CallComputer {
   }
 }
 
+/** A node of the window's audio graph, as far as the tests read it. */
+export type StageNode = {
+  kind: "analyser" | "buffer" | "destination" | "gain" | "oscillator" | "other";
+  to: StageNode[];
+  gain: { value: number };
+  frequency: { value: number };
+  type: string;
+  started: boolean;
+};
+
+/** An audio context the window opened, and what it was opened with. */
+export type StageContext = {
+  sampleRate: number | undefined;
+  destination: StageNode;
+  nodes: StageNode[];
+  closed: boolean;
+};
+
 export type CallStage = {
   computer: CallComputer;
   /** Microphones asked for and not open yet. */
@@ -56,6 +74,7 @@ export type CallStage = {
   tracks: { live: boolean }[];
   /** Each open capture's ear. */
   heard: ((frame: Float32Array) => void)[];
+  contexts: StageContext[];
 };
 
 const empty = (): CallStage => ({
@@ -63,7 +82,13 @@ const empty = (): CallStage => ({
   waiting: [],
   tracks: [],
   heard: [],
+  contexts: [],
 });
+
+/** Whether sound from `from` reaches `to` through the graph's connections. */
+export function reaches(from: StageNode, to: StageNode): boolean {
+  return from === to || from.to.some((next) => reaches(next, to));
+}
 
 /** The call the window talks to now. Read it through this object: `clearCallStage` empties it. */
 export const stage: CallStage = empty();
@@ -83,22 +108,61 @@ export function openMicrophone(): void {
 
 /** Stands the stage in for the window's voice API, its microphone and its audio graph. */
 export function stubCallStage(): void {
-  class Node {
+  class Node implements StageNode {
+    to: StageNode[] = [];
+    gain = { value: 1 };
+    frequency = { value: 0 };
+    type = "";
+    started = false;
+    fftSize = 0;
+    buffer: unknown = null;
+    onended: (() => void) | null = null;
     port = {
       set onmessage(listen: (event: { data: Float32Array }) => void) {
         stage.heard.push((data) => listen({ data }));
       },
     };
-    gain = { value: 1 };
-    connect() {}
+    constructor(readonly kind: StageNode["kind"] = "other") {}
+    connect(next: StageNode) {
+      this.to.push(next);
+    }
+    start() {
+      this.started = true;
+    }
+    stop() {
+      this.started = false;
+    }
+    getFloatTimeDomainData() {}
   }
-  class Context {
+  class Context implements StageContext {
+    sampleRate: number | undefined;
+    currentTime = 0;
+    closed = false;
+    nodes: StageNode[] = [];
+    destination = new Node("destination");
     audioWorklet = { addModule: async () => {} };
-    destination = {};
-    createMediaStreamSource = () => new Node();
-    createGain = () => new Node();
+    constructor(options: AudioContextOptions = {}) {
+      this.sampleRate = options.sampleRate;
+      stage.contexts.push(this);
+    }
+    private made(kind: StageNode["kind"]) {
+      const node = new Node(kind);
+      this.nodes.push(node);
+      return node;
+    }
+    createMediaStreamSource = () => this.made("other");
+    createGain = () => this.made("gain");
+    createAnalyser = () => this.made("analyser");
+    createOscillator = () => this.made("oscillator");
+    createBufferSource = () => this.made("buffer");
+    createBuffer = (_channels: number, length: number, rate: number) => ({
+      duration: length / rate,
+      copyToChannel() {},
+    });
     resume = async () => {};
-    close = async () => {};
+    close = async () => {
+      this.closed = true;
+    };
   }
   vi.stubGlobal("AudioContext", Context);
   vi.stubGlobal("AudioWorkletNode", Node);

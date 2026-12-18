@@ -238,6 +238,7 @@ async function openMicrophone(call: Attempt, callId: string): Promise<void> {
     return;
   }
   if (call.over) return;
+  call.playback.open();
   useCallStore.setState({ state: "live", liveAt: performance.now() });
 }
 

@@ -1,10 +1,19 @@
-import { CALL_AUDIO_IN_RATE, type CallEnd } from "@shared/liveVoice";
+import { CALL_AUDIO_IN_RATE, CALL_AUDIO_OUT_RATE, type CallEnd } from "@shared/liveVoice";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { followDictationKey } from "../app/dictationKey";
 import { callFirstMate } from "../app/shellCommands";
 import { useShellStore } from "../app/store";
+import { readCallLevels } from "../voice/callLevels";
 import { type CallProblem, endCall, startCall, toggleMute, useCallStore } from "./callController";
-import { clearCallStage, openMicrophone, settled, stage, stubCallStage } from "./callTestKit";
+import {
+  clearCallStage,
+  openMicrophone,
+  reaches,
+  type StageContext,
+  settled,
+  stage,
+  stubCallStage,
+} from "./callTestKit";
 
 // The approved look's rules for Mute and for a call that ends by itself
 // (docs/live-voice.md, "Mute" and "A call that ends by itself").
@@ -111,6 +120,60 @@ it("sends a second of silence after a mute, so the voice answers words said just
   for (let i = 0; i < 30; i++) for (const listen of stage.heard) listen(frame);
   // 10 pieces of 100 ms, each 1,600 samples of two zero bytes.
   expect(stage.computer.spoken).toEqual(Array(10).fill(btoa("\0".repeat(3_200))));
+});
+
+// The captain's pick on the INF-15074 answer: a steady 30 Hz hum at -40 dB
+// from call start to call end keeps USB speakers and adapters awake, so
+// each reply keeps its first word.
+describe("the hum that keeps the sound device awake", () => {
+  const speakers = (): StageContext | undefined =>
+    stage.contexts.find((ctx) => ctx.sampleRate === CALL_AUDIO_OUT_RATE);
+  const humOf = (ctx: StageContext) => ctx.nodes.filter((node) => node.kind === "oscillator");
+
+  it("plays from the moment the call is live, before any reply, and stops when it ends", async () => {
+    void startCall();
+    await settled();
+    stage.computer.take();
+    stage.computer.answer();
+    await settled();
+    expect(speakers()).toBeUndefined();
+    openMicrophone();
+    await settled();
+    expect(useCallStore.getState().state).toBe("live");
+
+    const ctx = speakers();
+    if (!ctx) throw new Error("the call opened no speakers when it went live");
+    const hum = humOf(ctx);
+    expect(hum).toHaveLength(1);
+    expect(hum[0]).toMatchObject({ type: "sine", frequency: { value: 30 }, started: true });
+    const level = hum[0]?.to[0];
+    expect(level).toMatchObject({ kind: "gain", gain: { value: 0.01 } });
+    expect(level && reaches(level, ctx.destination)).toBe(true);
+
+    endCall();
+    expect(ctx.closed).toBe(true);
+  });
+
+  it("keeps out of the voice's level, and plays once however many replies come", async () => {
+    await onACall();
+    const ctx = speakers();
+    if (!ctx) throw new Error("the call opened no speakers when it went live");
+    const meter = ctx.nodes.find((node) => node.kind === "analyser");
+    if (!meter) throw new Error("the call's speakers have no level meter");
+    const [hum] = humOf(ctx);
+    if (!hum) throw new Error("the call plays no hum");
+    expect(reaches(hum, meter)).toBe(false);
+    expect(readCallLevels()).toMatchObject({ firstMate: 0, speaking: false });
+
+    const reply = btoa("\x01\x00".repeat(2_400));
+    stage.computer.push({ kind: "audio", callId: "call-1", pcm: reply });
+    stage.computer.push({ kind: "audio", callId: "call-1", pcm: reply });
+    const pieces = ctx.nodes.filter((node) => node.kind === "buffer");
+    expect(pieces).toHaveLength(2);
+    for (const piece of pieces) expect(reaches(piece, meter)).toBe(true);
+    expect(humOf(ctx)).toHaveLength(1);
+    expect(stage.contexts.filter((one) => one.sampleRate === CALL_AUDIO_OUT_RATE)).toHaveLength(1);
+  });
 });
 
 // The last is what a joined computer's window hears when its connection to
