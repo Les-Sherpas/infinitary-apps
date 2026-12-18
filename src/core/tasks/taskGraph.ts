@@ -140,6 +140,36 @@ const LINK_WORDS: Record<TaskLinkType, string> = {
 };
 
 /**
+ * The `linked` line a new link writes on the task it points to
+ * (`TaskGraph.insertLink`), naming the task it runs from by title and key.
+ * An agent's read writes it again with that title marked when an unsafe
+ * data reader wrote it (`servedLinkEvent`), so the line has this one writer.
+ */
+export function linkedLine(type: TaskLinkType, title: string, key: string): string {
+  const named = `"${title}" (${key})`;
+  switch (type) {
+    case "blocks":
+      return `waits for ${named}`;
+    case "related":
+      return `related to ${named}`;
+    case "replaced-by":
+      return `replaces ${named}`;
+    case "discovered-from":
+      return `follow-up filed: ${named}`;
+  }
+}
+
+/** The `unlinked` line a removed link writes on the task it pointed to, as `linkedLine`. */
+export function unlinkedLine(type: TaskLinkType, title: string): string {
+  return `no longer ${LINK_WORDS[type]} "${title}"`;
+}
+
+/** Whether a saved link line's `type` is one a link has. */
+export function isLinkType(type: unknown): type is TaskLinkType {
+  return typeof type === "string" && Object.hasOwn(LINK_WORDS, type);
+}
+
+/**
  * The task graph (design sections 7 to 9): parents and children, the typed
  * links between tasks, the waits a link records, carriers and replacements,
  * and what holds a close. Reached as `tasks.graph`.
@@ -1547,7 +1577,7 @@ export class TaskGraph {
           at,
           actor,
           kind: "unlinked",
-          text: `no longer ${LINK_WORDS[type]} "${from?.title ?? fromId}"`,
+          text: unlinkedLine(type, from?.title ?? fromId),
           data: { fromId, type },
           ref: fromId,
           feed: false,
@@ -1654,7 +1684,7 @@ export class TaskGraph {
       at,
       actor,
       kind: "unlinked",
-      text: `no longer ${LINK_WORDS.blocks} "${this.writer.store.get(link.fromId)?.title ?? link.fromId}"`,
+      text: unlinkedLine("blocks", this.writer.store.get(link.fromId)?.title ?? link.fromId),
       data: { fromId: link.fromId, type: "blocks", movedTo },
       ref: link.fromId,
       feed: false,
@@ -1745,14 +1775,7 @@ export class TaskGraph {
         at,
         actor,
         kind: "linked",
-        text:
-          type === "blocks"
-            ? `waits for "${from.title}" (${keyOrId(from)})`
-            : type === "related"
-              ? `related to "${from.title}" (${keyOrId(from)})`
-              : type === "replaced-by"
-                ? `replaces "${from.title}" (${keyOrId(from)})`
-                : `follow-up filed: "${from.title}" (${keyOrId(from)})`,
+        text: linkedLine(type, from.title, keyOrId(from)),
         data: { fromId, type, ...saved },
         ref: fromId,
         feed: false,
