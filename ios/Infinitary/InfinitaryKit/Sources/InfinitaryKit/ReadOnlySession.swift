@@ -1217,6 +1217,7 @@ import Observation
                         PhoneContract.removalNotice,
                         PhoneContract.crewGrouping, PhoneContract.crewGroupingNone, PhoneContract.automationSeveralTimes, PhoneContract.sentPictures,
                         PhoneContract.sentFiles, PhoneContract.planStepsInBody, PhoneContract.projectFileRules,
+                        PhoneContract.integrationUseOn,
                         PhoneContract.pastCardFiles, PhoneContract.crewmateTranscriptTails,
                         PhoneContract.homeMoveReachPhone,
                         PhoneContract.liveVoiceSources]]

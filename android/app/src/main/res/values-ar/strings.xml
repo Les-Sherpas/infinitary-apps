@@ -6462,6 +6462,8 @@
     <string name="settingsAutomationUnreadable">تعذّرت قراءة عمليات الأتمتة الآن.</string>
     <string name="settingsAutomationUpdateForTimes">تعمل هذه الأتمتة عدة مرات في اليوم، وهذا ما لا يستطيع هذا الإصدار من التطبيق عرضه. حدّث التطبيق لتغييرها.</string>
     <string name="settingsAutomationUpdateHomeForTimes">حدّث Infinitary على الحاسوب الذي يقيم عليه نائب القبطان قبل أن تعطي أتمتةً عدة أوقات في اليوم.</string>
+    <string name="settingsAutomationUseOnNote">«الاستخدام في» الخاص بتكاملها في الإعدادات ← التكاملات لا يضم مشروع هذه القاعدة، لذا لا تقرأ أي أحداث حتى يضم «الاستخدام في» المشروع أو تنتقل القاعدة إلى مشروع مضمّن.</string>
+    <string name="settingsAutomationUseOnWhen">في انتظار أن يضم «الاستخدام في» الخاص بتكاملها مشروعها</string>
     <string name="settingsAutomationVersion">النسخة %1$s</string>
     <string name="settingsAutomationWed">أربعاء</string>
     <string name="settingsAutomationWednesday">الأربعاء</string>
@@ -7548,6 +7550,7 @@
     <string name="settingsIntegrationsThroughCli">عبر GitHub CLI</string>
     <string name="settingsIntegrationsTitle">التكاملات</string>
     <string name="settingsIntegrationsUnreachable">تعذّر الوصول إليه</string>
+    <string name="settingsIntegrationsUseOnUnread">تعذّرت قراءته. اختر مجددًا</string>
     <string name="settingsKeepHomeFailed">تعذّر على نائب القبطان الإبقاء على أحدهما. حاول مرة أخرى.</string>
     <string name="settingsKeepHomeHere">الإبقاء على هذا</string>
     <string name="settingsKeepHomeLabel">نائبا قبطان</string>
@@ -7850,6 +7853,7 @@
     <string name="settingsPhoneStoppedThere">%2$s اختر تكاملها مجددًا في الإعدادات ← الأتمتة على %1$s.</string>
     <string name="settingsPhoneTodayPartial">اليوم غير مكتمل</string>
     <string name="settingsPhoneUsageThere">المهام الأخيرة وتفاصيل كل نموذج موجودة في الإعدادات ← الاستخدام على %1$s.</string>
+    <string name="settingsPhoneUseOnThere">«الاستخدام في» الخاص بتكاملها لا يضم مشروع هذه القاعدة، لذا لا تقرأ أي أحداث. غيّر «الاستخدام في» في الإعدادات ← التكاملات على %1$s.</string>
     <string name="settingsPlaceMissing">لا يوجد في هذا الحاسوب إعداد «%1$s».</string>
     <string name="settingsPlacePath">الإعدادات ‹ %1$s ‹ %2$s</string>
     <string name="settingsPlaceSection">الإعدادات ‹ %1$s</string>
@@ -8141,6 +8145,9 @@
     <string name="settingsProjectsFolderSave">حفظ</string>
     <string name="settingsProjectsFolderUseDefault">استخدام الافتراضي</string>
     <string name="settingsProjectsGroupNameDescription">يحتفظ مشروعك برمزه %1$s وسجله. ويحتفظ كل مستودع باسمه.</string>
+    <string name="settingsProjectsIntegrations">التكاملات</string>
+    <string name="settingsProjectsIntegrationsDescription">الاتصالات المقيّدة بـ«الاستخدام في» التي يمكن أن يصل إليها عمل هذا المشروع. غيّر «الاستخدام في» لاتصال من الإعدادات ← التكاملات.</string>
+    <string name="settingsProjectsIntegrationsNone">لا شيء. لا يصل عمله إلا إلى الاتصالات المضبوطة على كل المشاريع.</string>
     <string name="settingsProjectsIntro">أضف مشروعًا هنا أو اطلب ذلك من نائب القبطان، وافتح مشروعًا لتغيير طريقة عمله. لا يذكر الصف إلا ما يختلف عن المشروع الجديد، الذي يُقدَّم كطلبات سحب حيث يُستضاف، وينتظر كلمتك قبل الدمج، ويأخذ العناية الافتراضية، ويعمل على حاسوب يُختار تلقائيًا.</string>
     <string name="settingsProjectsLabel">المشاريع</string>
     <string name="settingsProjectsMoveChoose">اختر مشروعًا</string>

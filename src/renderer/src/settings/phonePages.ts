@@ -52,6 +52,7 @@ import { quotaMicroMeterLook } from "../design/quota/quotaMeterLook";
 import { accountsSummary, awayNote, clockOf, DEVICE_SIGN_INS_WORDS, rowView } from "./accountRows";
 import {
   AUTOMATION_SHEET_WORDS,
+  automationStoppedWhen,
   DELIVERY_TONES,
   deliveryNote,
   type ListenedEvent,
@@ -132,6 +133,8 @@ export const PHONE_SETTINGS_WORDS = {
   pauseAllAsk: (count: number) => m.settingsPhonePauseAllAsk({ count }),
   /** Why a rule stopped, then where its integration is picked again. */
   stoppedThere: (reason: string, home: string) => m.settingsPhoneStoppedThere({ reason, home }),
+  /** Why a rule its connection's Use on keeps out reads nothing, then where Use on changes. */
+  limitedThere: (home: string) => m.settingsPhoneUseOnThere({ home }),
   get byFirstMate() {
     return m.settingsPhoneByFirstMate();
   },
@@ -429,9 +432,7 @@ export type PhoneAutomation = {
 };
 
 function ruleWhen(rule: AutomationRule): string {
-  return rule.stopped
-    ? AUTOMATION_SHEET_WORDS.stoppedWhen
-    : automationWhenWords(rule.spec, rule.when);
+  return rule.stopped ? automationStoppedWhen(rule) : automationWhenWords(rule.spec, rule.when);
 }
 
 function runsNext(rule: AutomationRule): boolean {
@@ -614,7 +615,13 @@ export function automationRulePage(input: RuleInput): PhoneRule {
     state: automationStateWords(rule),
     notes: [
       ...(rule.failing ? automationLooksFailingWords(rule.failing) : []),
-      ...(rule.stopped ? [PHONE_SETTINGS_WORDS.stoppedThere(rule.stopped, home)] : []),
+      ...(rule.stopped
+        ? [
+            rule.stoppedBy === "use-on"
+              ? PHONE_SETTINGS_WORDS.limitedThere(home)
+              : PHONE_SETTINGS_WORDS.stoppedThere(rule.stopped, home),
+          ]
+        : []),
       ...(rule.state === "draft" && !rule.stopped ? [AUTOMATION_SHEET_WORDS.draftNote] : []),
       // A rule from a repository's files names its file below instead.
       ...(rule.captainRequested || rule.source ? [] : [PHONE_SETTINGS_WORDS.byFirstMate]),

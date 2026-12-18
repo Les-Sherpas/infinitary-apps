@@ -3,7 +3,7 @@ source:
   start:
     "3d136546609fb933"
   "#where-integrations-live":
-    "d14ffdb898f6a1da"
+    "911a6a012d9f42d2"
   "#github-gitlab-github-enterprise-and-bitbucket":
     "236e8b2d97cc0ee8"
   "#google-gmail-calendar-drive-docs-and-sheets":
@@ -12,6 +12,8 @@ source:
     "85b4183bd4e027f3"
   "#several-accounts-of-one-service":
     "250c340851467e32"
+  "#use-on":
+    "36eb2dec03f1f83f"
   "#on-a-computer-your-organization-manages":
     "42b4d37d4e547cc9"
   "#a-server-that-asks-you-to-sign-in":
@@ -62,6 +64,7 @@ description: GitHub, GitLab, Bitbucket, Google, MCP 서버를 연결해 일등�
 줄 끝의 메뉴에는 다음이 있어요:
 
 - **일시 정지됨**: 스위치가 켜져 있는 동안 아무도 닿지 못해요.
+- **사용 범위**: 어떤 프로젝트의 작업이 닿을 수 있는지예요([사용 범위](#use-on) 참고).
 - **지금 확인**: 연결이 아직 작동하는지 확인해요.
 - **명령 편집**: 로컬 MCP 서버에서 사용할 수 있어요.
 - **로그아웃하고 제거**, MCP 서버는 **제거**예요.
@@ -208,6 +211,16 @@ Infinitary는 저장된 키를 유지하고 새 프로그램의 작업을 확인
 Notion처럼 서비스 이름만 적은 요청은 추측하지 않고 거절되고, 내 말로 계정이 정해지지 않으면 무엇이든 보내거나 바꾸기 전에 나에게 물어봐요.
 서비스가 누가 로그인했는지 알려 주면, 승인 카드에 어떤 계정이 실행할지 표시돼요.
 GitHub와 Google은 지금은 각각 계정 하나만 받아요.
+
+### 사용 범위 {#use-on}
+
+**연결**의 각 연결은 모든 프로젝트에 쓰거나, 고른 프로젝트에만 쓸 수 있어요.
+줄의 메뉴에서 **사용 범위**를 고른 다음 **모든 프로젝트**나 **선택한 프로젝트**를 고르세요. 제한된 줄에는 그 프로젝트가 표시돼요.
+한 서비스의 두 번째 계정을 연결하면 Infinitary가 새 계정을 어떤 프로젝트에 쓸지 한 번 물어봐요.
+빠진 프로젝트에서 일하는 선원에게는 그 연결이 보이지 않고, 전에 무엇을 허용했든 호출이 거절돼요.
+일등항해사의 자체 요청과 프로젝트에 묶이지 않은 자동화는 **모든 프로젝트**로 설정된 연결에만 닿아요. 그래서 제한된 연결을 쓰는 자동화에는 그 연결의 프로젝트 중 하나가 필요해요.
+설정 → **프로젝트**의 각 프로젝트 페이지에 그 작업이 닿을 수 있는 제한된 연결이 나와요.
+GitHub, GitLab, GitHub Enterprise, Bitbucket은 항상 모든 프로젝트에 쓰이고, 패널은 자기 카드에서 허용한 내용을 그대로 유지해요.
 
 ### 조직이 관리하는 컴퓨터에서 {#on-a-computer-your-organization-manages}
 

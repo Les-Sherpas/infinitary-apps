@@ -3,7 +3,7 @@ source:
   start:
     "3d136546609fb933"
   "#where-integrations-live":
-    "d14ffdb898f6a1da"
+    "911a6a012d9f42d2"
   "#github-gitlab-github-enterprise-and-bitbucket":
     "236e8b2d97cc0ee8"
   "#google-gmail-calendar-drive-docs-and-sheets":
@@ -12,6 +12,8 @@ source:
     "85b4183bd4e027f3"
   "#several-accounts-of-one-service":
     "250c340851467e32"
+  "#use-on":
+    "36eb2dec03f1f83f"
   "#on-a-computer-your-organization-manages":
     "42b4d37d4e547cc9"
   "#a-server-that-asks-you-to-sign-in":
@@ -62,6 +64,7 @@ Sie zeigt den Namen der Verbindung, als wer sie angemeldet ist oder wo sie läuf
 Das Menü am Ende einer Zeile enthält:
 
 - **Pausiert**: Solange der Schalter an ist, erreicht sie niemand.
+- **Verwenden für**: Welche Projekte mit ihrer Arbeit sie erreichen dürfen (siehe [Verwenden für](#use-on)).
 - **Jetzt prüfen**: Es prüft, ob die Verbindung noch funktioniert.
 - **Befehl bearbeiten**, verfügbar für einen lokalen MCP-Server.
 - **Abmelden und entfernen**, bei einem MCP-Server **Entfernen**.
@@ -208,6 +211,16 @@ Wenn zwei Zeilen denselben Dienst erreichen, nennen dein erster Offizier und dei
 Eine Anfrage, die nur den Dienst nennt, etwa Notion, wird abgelehnt statt erraten, und wenn deine Worte das Konto offenlassen, fragen sie dich, bevor etwas gesendet oder geändert wird.
 Die Freigabekarte sagt, welches Konto handeln würde, wenn der Dienst sagt, wer angemeldet ist.
 GitHub und Google nehmen vorerst je ein Konto.
+
+### Verwenden für {#use-on}
+
+Jede Verbindung unter **Verbindungen** kann allen Projekten dienen oder nur den Projekten, die du auswählst.
+Wähle im Menü ihrer Zeile **Verwenden für**, dann **Alle Projekte** oder **Ausgewählte Projekte**; eine eingeschränkte Zeile nennt ihre Projekte.
+Wenn du ein zweites Konto eines Dienstes verbindest, fragt Infinitary einmal, welchen Projekten das neue dient.
+Ein Crewmitglied, das in einem nicht ausgewählten Projekt arbeitet, sieht diese Verbindung nicht, und seine Aufrufe werden abgelehnt, egal was du vorher erlaubt hast.
+Die eigenen Anfragen deines Ersten Offiziers und Automatisierungen ohne Projekt erreichen nur Verbindungen mit **Alle Projekte**, deshalb braucht eine Automatisierung auf einer eingeschränkten Verbindung eines ihrer Projekte.
+Die Seite jedes Projekts unter Einstellungen → **Projekte** listet die eingeschränkten Verbindungen, die seine Arbeit erreichen darf.
+GitHub, GitLab, GitHub Enterprise und Bitbucket dienen immer allen Projekten, und ein Panel behält, was du auf seiner eigenen Karte erlaubt hast.
 
 ### Auf einem Computer, den deine Organisation verwaltet {#on-a-computer-your-organization-manages}
 

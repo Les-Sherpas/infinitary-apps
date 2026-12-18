@@ -3,7 +3,7 @@ source:
   start:
     "3d136546609fb933"
   "#where-integrations-live":
-    "d14ffdb898f6a1da"
+    "911a6a012d9f42d2"
   "#github-gitlab-github-enterprise-and-bitbucket":
     "236e8b2d97cc0ee8"
   "#google-gmail-calendar-drive-docs-and-sheets":
@@ -12,6 +12,8 @@ source:
     "85b4183bd4e027f3"
   "#several-accounts-of-one-service":
     "250c340851467e32"
+  "#use-on":
+    "36eb2dec03f1f83f"
   "#on-a-computer-your-organization-manages":
     "42b4d37d4e547cc9"
   "#a-server-that-asks-you-to-sign-in":
@@ -62,6 +64,7 @@ Abre una fila para ver sus acciones, y lo que puede avisar a tus automatizacione
 El menú al final de una fila tiene:
 
 - **En pausa**: mientras su interruptor está activado, nadie la alcanza.
+- **Usar en**: qué proyectos pueden alcanzarla con su trabajo (consulta [Usar en](#use-on)).
 - **Comprobar ahora**, que comprueba que la conexión sigue funcionando.
 - **Editar comando**, disponible para un servidor MCP local.
 - **Cerrar sesión y quitar**, o **Quitar** para un servidor MCP.
@@ -208,6 +211,16 @@ Cuando dos filas llegan al mismo servicio, tu primer oficial y tu tripulación n
 Una solicitud que solo nombra el servicio, como Notion, se rechaza en lugar de adivinarse, y cuando tus palabras dejan la cuenta abierta, te preguntan antes de enviar o cambiar nada.
 La tarjeta de aprobación dice qué cuenta actuaría cuando el servicio dice quién inició sesión.
 Por ahora, GitHub y Google aceptan una cuenta cada uno.
+
+### Usar en {#use-on}
+
+Cada conexión de **Conexiones** puede servir a todos los proyectos o solo a los que elijas.
+Elige **Usar en** en el menú de su fila y luego **Todos los proyectos** o **Proyectos elegidos**; una fila limitada nombra sus proyectos.
+Cuando conectas una segunda cuenta de un servicio, Infinitary pregunta una vez a qué proyectos sirve la nueva.
+Un tripulante que trabaja en un proyecto que quedó fuera no ve esa conexión, y sus llamadas se rechazan, sin importar lo que hayas permitido antes.
+Las solicitudes propias de tu primer oficial y las automatizaciones sin proyecto solo alcanzan conexiones con **Todos los proyectos**, así que una automatización sobre una conexión limitada necesita uno de sus proyectos.
+La página de cada proyecto en Configuración → **Proyectos** lista las conexiones limitadas que su trabajo puede alcanzar.
+GitHub, GitLab, GitHub Enterprise y Bitbucket siempre sirven a todos los proyectos, y un panel conserva lo que permitiste en su propia tarjeta.
 
 ### En una computadora que administra tu organización {#on-a-computer-your-organization-manages}
 

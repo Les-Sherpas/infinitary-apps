@@ -143,7 +143,7 @@ export function integrationEvents(
   // A hold's rule hands what arrived to its task, whose conversation then holds the words.
   const lookThrough =
     (look: IntegrationsService["look"]): SchedulerEvents["look"] =>
-    (integration, event, cursor, filter, connection, task) =>
+    (integration, event, cursor, filter, connection, task, project) =>
       look(
         integration,
         event,
@@ -151,6 +151,7 @@ export function integrationEvents(
         filter,
         connection,
         task ? { kind: "task", taskId: task } : undefined,
+        project,
       );
   return {
     find: (integration, event) => integrations.listenable(integration, event),
@@ -177,11 +178,11 @@ export function withTaskEvents(
   const own = taskEvents(tasks, tagged);
   const across = (theirs: EventReading | undefined): EventReading => ({
     find: (integration, event) => own.find(integration, event) ?? theirs?.find(integration, event),
-    look: (integration, event, cursor, filter, connection, task) =>
+    look: (integration, event, cursor, filter, connection, task, project) =>
       isTaskEvents(integration)
         ? own.look(integration, event, cursor, filter, connection)
         : theirs
-          ? theirs.look(integration, event, cursor, filter, connection, task)
+          ? theirs.look(integration, event, cursor, filter, connection, task, project)
           : Promise.reject(new Error(`Nothing connected tells "${event}" from "${integration}".`)),
   });
   return {

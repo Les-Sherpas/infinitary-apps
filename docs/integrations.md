@@ -66,6 +66,27 @@ A row's reference always reaches it, even when its own name or id is the service
 The roster entry of each such row carries `several`, and the first mate's `integrations` line its reference and the same words: name the connection meant, say which account was used, and ask the captain before anything is sent or changed when their words leave the account open.
 An ask kept on such a row carries the account (`IntegrationAsk.account`), and its approval card, single or grouped, and a write github_write keeps on the connection that would send it ("One tool rule and one approval card" in `docs/forge.md`), say which account would act.
 
+## Use on
+
+Each connection of a kind that takes it has Use on, the projects whose work may reach it, as each AI account has (`docs/subscriptions-tab.md`, "Use on"; INF-14501's approved plan, part 4): All projects, the default and what every connection saved before it keeps, or Selected projects.
+The one rule is `usedOn` (`src/shared/accountUseOn.ts`): a task reaches a limited connection only when its project is on the list, and work tied to no project, the first mate's own chat included, reaches only connections on All projects (`servedUnderUseOn`, `src/core/integrations/useOn.ts`).
+The service keeps it by connection id in `userData/integrations/use-on.json`, as it keeps a connection's pause and action switches, apart from `settings.json`, which older builds read strictly: Edit command, a new sign-in on the same row and a connections record read afresh keep the limit, and a removed connection's entry goes with it.
+While that file exists but cannot be read, no caller but a panel reaches a connection that takes Use on, since the limit it held could be any, and its row says so until the captain saves its Use on again; that save writes the file afresh and marks every other such connection `unread`, so each stays refused until it is saved too.
+
+The service checks Use on before any rule, yes or start of the place, on every door: a call, a show, a kept ask the captain clicks (even one kept before the limit was saved), a task's ask-ahead row and an event's look, so no Always allow, Allow for this task, place or kept ask lets work outside the list reach it.
+Its refusal names the connection, says Use on leaves the caller out and says the captain changes it in Settings -> Integrations; nothing runs and no ask is kept.
+A crewmate's list and a reader's leave out every connection its project may not use, its show is refused, and a refusal of a name that is unknown, unclear or a shared service's own lists only the connections it may reach; the first mate's roster still names a limited connection, marked limited by Use on, and its line ends once with words saying work in a listed project reaches it and other work, the first mate's own chat and a rule with no project included, is refused.
+An Automation rule on a limited connection needs a project on its list: saving one with no project or another project, pointing one at its event again, or moving one to such a project, is refused, while any other edit, such as a rename, a prompt edit or a From now on tick, still lands, though Settings sends the rule's event on every save; a rule whose connection is limited later reads no events, and its `stopped` says why, until it moves into a listed project or the connection is set back.
+A hold set through `update_task` is checked against its task's project when saved, and a put-off card's event, whose rule has no project, when the card is emitted.
+A wait filed with a new task - `create_task`'s `waitsFor`, a plan's parts or a step's declared event - is not checked against Use on when filed; each look goes through the task's project, so only a wait whose task's project the connection leaves out has every look refused, and the first mate hears of it as a rule whose looks fail ("When every look fails" in `docs/automation.md`).
+A code host's connection - GitHub, GitLab, GitHub Enterprise, Bitbucket - takes no Use on (`integrationTakesUseOn`, `src/shared/integrations.ts`), so no project is cut off from where its code lives, nor does the inbox, whose rule belongs to no project; the service refuses the setting on either.
+A panel keeps its own Allow ("How a panel reaches them") and is never refused by Use on.
+
+Settings offers Use on in each connection row's menu, after Paused, with the projects picker AI accounts use, and the row's line shows how many projects it serves while it is limited.
+When a second connection of one service is added ("Several accounts"), the tab opens the new row's picker once, so the person chooses where each account serves.
+Each project's page lists the limited connections its work may reach (`ProjectIntegrations.tsx`), and says none while no limited one lists it.
+The first mate sets it with `integration-settings`'s `useOn`, the project ids or null for All projects.
+
 ## What an integration can tell
 
 A connection may declare events (`IntegrationEventSpec`): a name, a few plain words for what happens ("A message arrives"), a description, and `every`, how often the app looks, in the one tick's minutes.
@@ -330,7 +351,7 @@ Every page of the tool and resource lists is kept, without a total-action row cu
 Existing tools keep their action names and approval rules when the list grows; new actions start by asking.
 The list is read again each time the program starts, and Check now starts it again.
 The menu at the end of a local server’s row offers Edit command, which checks the new program and lists its actions before replacing the old command.
-The connection keeps its row ID, name, pause state, action switches and saved keys; a new value for a variable goes to Secrets and replaces its earlier key.
+The connection keeps its row ID, name, pause state, action switches, Use on and saved keys; a new value for a variable goes to Secrets and replaces its earlier key.
 A successful edit rotates the connection authority reference, which ends the old program's Always allow grants, place and task allowances, and waiting approvals, even on an older build.
 A Settings draft and a queued first mate edit are tied to the saved command and its key assignments when the request was prepared.
 Event rules and holds cannot follow a replacement without permission.
@@ -732,7 +753,7 @@ Where GitHub CLI is on a computer, one line under that code, and under the GitHu
 
 Connections holds every other connection, from every computer: each row shows its health dot, its name, who it is signed in as or where it runs, and how many actions are on.
 An MCP program's row says it runs on the first mate's computer and an address server's names its host, both from the typed `runsAt` the core sends with the row, never from reading its command; the whole command is one press deeper, in a mono line under its actions in the open row and in Edit command.
-A row's chevron opens its actions under their group lines ("Group rules"), each with what it does, its rule and a switch, then what it can tell, and its menu checks it now, pauses or resumes it, offers Edit command for local MCP servers, or signs out and removes it.
+A row's chevron opens its actions under their group lines ("Group rules"), each with what it does, its rule and a switch, then what it can tell, and its menu checks it now, pauses or resumes it, sets its Use on ("Use on"), offers Edit command for local MCP servers, or signs out and removes it.
 Its foot's chips connect a kind not yet connected: the "MCP server" chip is always there, and its form takes a name and what the server runs, and Connect opens the new row on the server's tools, or says in the form why it could not; for a server that asks for a sign-in, Connect opens its page first ("MCP servers that sign in"), and the Notion, Linear, Atlassian and Slack picks beside the chip connect with one press.
 A pick stays after its first account ("Several accounts"): pressed again while a row already reaches its address, it opens the form with its address filled in and the name empty, so the next account takes a name of its own before Connect.
 For Google it shows the setup in the same place while no client of the person's is kept or Google refused the kept one ("Google"), and otherwise Google's notice ("Google's notice"), whose accept opens Google's page in the browser (`inf:integrations:sign-in`); an aside then says to finish there, with Open the page again and Cancel (`inf:integrations:sign-in-cancel`); the new row opens once the browser is back, and a sign-in that did not finish says why in the tab.

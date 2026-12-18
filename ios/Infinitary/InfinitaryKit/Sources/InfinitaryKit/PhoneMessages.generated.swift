@@ -5036,6 +5036,8 @@ public enum PhoneMessages {
     public static func `settingsAutomationUnreadable`() -> String { PhoneWords.format("settingsAutomationUnreadable", []) }
     public static func `settingsAutomationUpdateForTimes`() -> String { PhoneWords.format("settingsAutomationUpdateForTimes", []) }
     public static func `settingsAutomationUpdateHomeForTimes`() -> String { PhoneWords.format("settingsAutomationUpdateHomeForTimes", []) }
+    public static func `settingsAutomationUseOnNote`() -> String { PhoneWords.format("settingsAutomationUseOnNote", []) }
+    public static func `settingsAutomationUseOnWhen`() -> String { PhoneWords.format("settingsAutomationUseOnWhen", []) }
     public static func `settingsAutomationVersion`(`version`: String) -> String { PhoneWords.format("settingsAutomationVersion", [`version`]) }
     public static func `settingsAutomationWed`() -> String { PhoneWords.format("settingsAutomationWed", []) }
     public static func `settingsAutomationWednesday`() -> String { PhoneWords.format("settingsAutomationWednesday", []) }
@@ -5947,6 +5949,7 @@ public enum PhoneMessages {
     public static func `settingsIntegrationsThroughCli`() -> String { PhoneWords.format("settingsIntegrationsThroughCli", []) }
     public static func `settingsIntegrationsTitle`() -> String { PhoneWords.format("settingsIntegrationsTitle", []) }
     public static func `settingsIntegrationsUnreachable`() -> String { PhoneWords.format("settingsIntegrationsUnreachable", []) }
+    public static func `settingsIntegrationsUseOnUnread`() -> String { PhoneWords.format("settingsIntegrationsUseOnUnread", []) }
     public static func `settingsKeepHomeFailed`() -> String { PhoneWords.format("settingsKeepHomeFailed", []) }
     public static func `settingsKeepHomeHere`() -> String { PhoneWords.format("settingsKeepHomeHere", []) }
     public static func `settingsKeepHomeLabel`() -> String { PhoneWords.format("settingsKeepHomeLabel", []) }
@@ -6214,6 +6217,7 @@ public enum PhoneMessages {
     public static func `settingsPhoneStoppedThere`(`home`: String, `reason`: String) -> String { PhoneWords.format("settingsPhoneStoppedThere", [`home`, `reason`]) }
     public static func `settingsPhoneTodayPartial`() -> String { PhoneWords.format("settingsPhoneTodayPartial", []) }
     public static func `settingsPhoneUsageThere`(`home`: String) -> String { PhoneWords.format("settingsPhoneUsageThere", [`home`]) }
+    public static func `settingsPhoneUseOnThere`(`home`: String) -> String { PhoneWords.format("settingsPhoneUseOnThere", [`home`]) }
     public static func `settingsPlaceMissing`(`setting`: String) -> String { PhoneWords.format("settingsPlaceMissing", [`setting`]) }
     public static func `settingsPlacePath`(`section`: String, `setting`: String) -> String { PhoneWords.format("settingsPlacePath", [`section`, `setting`]) }
     public static func `settingsPlaceSection`(`section`: String) -> String { PhoneWords.format("settingsPlaceSection", [`section`]) }
@@ -6456,6 +6460,9 @@ public enum PhoneMessages {
     public static func `settingsProjectsFolderSave`() -> String { PhoneWords.format("settingsProjectsFolderSave", []) }
     public static func `settingsProjectsFolderUseDefault`() -> String { PhoneWords.format("settingsProjectsFolderUseDefault", []) }
     public static func `settingsProjectsGroupNameDescription`(`key`: String) -> String { PhoneWords.format("settingsProjectsGroupNameDescription", [`key`]) }
+    public static func `settingsProjectsIntegrations`() -> String { PhoneWords.format("settingsProjectsIntegrations", []) }
+    public static func `settingsProjectsIntegrationsDescription`() -> String { PhoneWords.format("settingsProjectsIntegrationsDescription", []) }
+    public static func `settingsProjectsIntegrationsNone`() -> String { PhoneWords.format("settingsProjectsIntegrationsNone", []) }
     public static func `settingsProjectsIntro`() -> String { PhoneWords.format("settingsProjectsIntro", []) }
     public static func `settingsProjectsLabel`() -> String { PhoneWords.format("settingsProjectsLabel", []) }
     public static func `settingsProjectsMoveChoose`() -> String { PhoneWords.format("settingsProjectsMoveChoose", []) }
@@ -13231,6 +13238,8 @@ extension PhoneWords {
         "settingsAutomationUnreadable": [],
         "settingsAutomationUpdateForTimes": [],
         "settingsAutomationUpdateHomeForTimes": [],
+        "settingsAutomationUseOnNote": [],
+        "settingsAutomationUseOnWhen": [],
         "settingsAutomationVersion": ["version"],
         "settingsAutomationWed": [],
         "settingsAutomationWednesday": [],
@@ -14142,6 +14151,7 @@ extension PhoneWords {
         "settingsIntegrationsThroughCli": [],
         "settingsIntegrationsTitle": [],
         "settingsIntegrationsUnreachable": [],
+        "settingsIntegrationsUseOnUnread": [],
         "settingsKeepHomeFailed": [],
         "settingsKeepHomeHere": [],
         "settingsKeepHomeLabel": [],
@@ -14409,6 +14419,7 @@ extension PhoneWords {
         "settingsPhoneStoppedThere": ["home", "reason"],
         "settingsPhoneTodayPartial": [],
         "settingsPhoneUsageThere": ["home"],
+        "settingsPhoneUseOnThere": ["home"],
         "settingsPlaceMissing": ["setting"],
         "settingsPlacePath": ["section", "setting"],
         "settingsPlaceSection": ["section"],
@@ -14651,6 +14662,9 @@ extension PhoneWords {
         "settingsProjectsFolderSave": [],
         "settingsProjectsFolderUseDefault": [],
         "settingsProjectsGroupNameDescription": ["key"],
+        "settingsProjectsIntegrations": [],
+        "settingsProjectsIntegrationsDescription": [],
+        "settingsProjectsIntegrationsNone": [],
         "settingsProjectsIntro": [],
         "settingsProjectsLabel": [],
         "settingsProjectsMoveChoose": [],

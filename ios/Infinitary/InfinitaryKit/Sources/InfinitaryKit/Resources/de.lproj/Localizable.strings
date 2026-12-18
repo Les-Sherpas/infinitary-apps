@@ -4827,6 +4827,8 @@
 "settingsAutomationUnreadable" = "Deine Automatisierungen können gerade nicht gelesen werden.";
 "settingsAutomationUpdateForTimes" = "Diese Automatisierung läuft mehrmals am Tag, was diese Version der App nicht anzeigen kann. Aktualisiere die App, um sie zu ändern.";
 "settingsAutomationUpdateHomeForTimes" = "Aktualisiere Infinitary auf dem Computer, auf dem dein erster Offizier lebt, bevor du einer Automatisierung mehrere Uhrzeiten am Tag gibst.";
+"settingsAutomationUseOnNote" = "„Verwenden für“ ihrer Integration unter Einstellungen → Integrationen schließt das Projekt dieser Regel aus, daher liest sie keine Ereignisse, bis „Verwenden für“ das Projekt aufnimmt oder die Regel in ein aufgenommenes Projekt wechselt.";
+"settingsAutomationUseOnWhen" = "Wartet darauf, dass „Verwenden für“ ihrer Integration ihr Projekt aufnimmt";
 "settingsAutomationVersion" = "Version %1$@";
 "settingsAutomationWed" = "Mi";
 "settingsAutomationWednesday" = "Mittwoch";
@@ -5713,6 +5715,7 @@
 "settingsIntegrationsThroughCli" = "über GitHub CLI";
 "settingsIntegrationsTitle" = "Integrationen";
 "settingsIntegrationsUnreachable" = "nicht erreichbar";
+"settingsIntegrationsUseOnUnread" = "Konnte nicht gelesen werden. Neu wählen";
 "settingsKeepHomeFailed" = "Dein erster Offizier konnte keinen behalten. Versuche es noch einmal.";
 "settingsKeepHomeHere" = "Diesen behalten";
 "settingsKeepHomeLabel" = "Zwei erste Offiziere";
@@ -5975,6 +5978,7 @@
 "settingsPhoneStoppedThere" = "%2$@ Wähl ihre Integration unter Einstellungen → Automatisierung auf %1$@ erneut aus.";
 "settingsPhoneTodayPartial" = "Heute ist unvollständig";
 "settingsPhoneUsageThere" = "Letzte Aufgaben und die Details zu jedem Modell stehen unter Einstellungen → Nutzung auf %1$@.";
+"settingsPhoneUseOnThere" = "„Verwenden für“ ihrer Integration schließt das Projekt dieser Regel aus, daher liest sie keine Ereignisse. Ändere „Verwenden für“ unter Einstellungen → Integrationen auf %1$@.";
 "settingsPlaceMissing" = "Auf diesem Computer gibt es die Einstellung „%1$@“ nicht.";
 "settingsPlacePath" = "Einstellungen › %1$@ › %2$@";
 "settingsPlaceSection" = "Einstellungen › %1$@";
@@ -6210,6 +6214,9 @@
 "settingsProjectsFolderSave" = "Speichern";
 "settingsProjectsFolderUseDefault" = "Standard verwenden";
 "settingsProjectsGroupNameDescription" = "Dein Projekt behält sein Kürzel %1$@ und seinen Verlauf. Jedes Repository behält seinen eigenen Namen.";
+"settingsProjectsIntegrations" = "Integrationen";
+"settingsProjectsIntegrationsDescription" = "Die durch „Verwenden für“ begrenzten Verbindungen, die die Arbeit dieses Projekts erreichen darf. „Verwenden für“ einer Verbindung änderst du unter Einstellungen → Integrationen.";
+"settingsProjectsIntegrationsNone" = "Keine. Seine Arbeit erreicht nur Verbindungen auf Alle Projekte.";
 "settingsProjectsIntro" = "Füg hier ein Projekt hinzu oder frag deinen ersten Offizier, und öffne eines, um zu ändern, wie es arbeitet. Eine Zeile nennt nur, was anders eingestellt ist als bei einem neuen Projekt: Das wird als Pull Requests dort angeboten, wo es liegt, wartet vor dem Zusammenführen auf dein Wort, nutzt Sorgfalt Standard und läuft auf einem automatisch gewählten Computer.";
 "settingsProjectsLabel" = "Projekte";
 "settingsProjectsMoveChoose" = "Projekt wählen";

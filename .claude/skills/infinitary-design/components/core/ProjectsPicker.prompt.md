@@ -1,5 +1,5 @@
 The projects picker: which projects a setting applies to, opened in place under the row it sets (`src/renderer/src/settings/ProjectsPicker.tsx`).
-It is built for a hundred projects, so it is never a dropdown; Settings → Panels uses it for a panel's projects (`PanelsSettings.prompt.md`, "A row's projects"), and an account's Use on uses it to choose the projects an account serves, under an account row, a Custom API connection, or a new account's one question (`src/renderer/src/accounts/UseOnPanel.tsx`).
+It is built for a hundred projects, so it is never a dropdown; Settings → Panels uses it for a panel's projects (`PanelsSettings.prompt.md`, "A row's projects"), and an account's Use on uses it to choose the projects an account serves, under an account row, a Custom API connection, or a new account's one question (`src/renderer/src/accounts/UseOnPanel.tsx`), and a connection's Use on uses the same panel under its row in Settings → Integrations, or once under a second connection of one service (`components/integrations/IntegrationRow.prompt.md`).
 
 **The question.**
 A legend naming what it sets at `--text-sm` / `--fg-1` / 500 ("Show Tasks in"), over two radios on one line: "All projects", the default, and "Selected projects".

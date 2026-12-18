@@ -139913,6 +139913,72 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Update Infinitary on the computer where your first mate lives before giving an automation several times a day.`;
   }
+  function settingsAutomationUseOnNote() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `«الاستخدام في» الخاص بتكاملها في الإعدادات ← التكاملات لا يضم مشروع هذه القاعدة، لذا لا تقرأ أي أحداث حتى يضم «الاستخدام في» المشروع أو تنتقل القاعدة إلى مشروع مضمّن.`;
+      case "de":
+        return `„Verwenden für“ ihrer Integration unter Einstellungen → Integrationen schließt das Projekt dieser Regel aus, daher liest sie keine Ereignisse, bis „Verwenden für“ das Projekt aufnimmt oder die Regel in ein aufgenommenes Projekt wechselt.`;
+      case "es":
+        return `El «Usar en» de su integración, en Configuración → Integraciones, deja fuera el proyecto de esta regla, así que no lee eventos hasta que «Usar en» incluya el proyecto o la regla pase a un proyecto incluido.`;
+      case "fr":
+        return `Le réglage « Utiliser pour » de son intégration, dans Réglages → Intégrations, exclut le projet de cette règle : elle ne lit aucun événement tant que ce réglage n’inclut pas le projet ou que la règle ne passe pas dans un projet inclus.`;
+      case "ja":
+        return `設定 → 連携 で、この連携の使用先にこのルールのプロジェクトが含まれていないため、使用先にプロジェクトが加わるか、ルールが含まれるプロジェクトに移るまでイベントを読みません。`;
+      case "ko":
+        return `설정 → 연동에서 이 연동의 사용 범위가 이 규칙의 프로젝트를 빼고 있어서, 사용 범위에 프로젝트가 들어가거나 규칙이 포함된 프로젝트로 옮겨질 때까지 이벤트를 읽지 않아요.`;
+      case "pl":
+        return `Ustawienie „Używaj w” jej integracji w sekcji Ustawienia → Integracje pomija projekt tej reguły, więc nie odczytuje ona zdarzeń, dopóki „Używaj w” nie obejmie projektu albo reguła nie przejdzie do objętego projektu.`;
+      case "pt-BR":
+        return `O “Usar em” da integração dela, em Ajustes → Integrações, deixa de fora o projeto desta regra, então ela não lê eventos até o “Usar em” incluir o projeto ou a regra passar para um projeto incluído.`;
+      case "ru":
+        return `«Использовать в» её интеграции в разделе Настройки → Интеграции не включает проект этой автоматизации, поэтому она не читает события, пока «Использовать в» не включит проект или автоматизация не перейдёт во включённый проект.`;
+      case "vi":
+        return `Mục Dùng cho của tích hợp trong Cài đặt → Tích hợp không có dự án của quy tắc này, nên nó không đọc sự kiện nào cho đến khi Dùng cho có dự án đó hoặc quy tắc chuyển sang một dự án có trong danh sách.`;
+      case "zh-Hans":
+        return `它的集成在 设置 → 集成 中的“用于”没有包含这条规则的项目，所以在“用于”包含该项目或规则移到已包含的项目之前，它不会读取任何事件。`;
+      case "zh-Hant":
+        return `它的整合在 設定 → 整合 中的「用於」沒有包含這條規則的專案，所以在「用於」包含該專案或規則移到已包含的專案之前，它不會讀取任何事件。`;
+      case "en-XA":
+        return `[Îţš îñţéĝŕáţîöñ'š Ûšé öñ îñ Šéţţîñĝš → Îñţéĝŕáţîöñš ķééþš ţĥîš ŕûļé'š þŕöĵéçţ öûţ, šö îţ ŕéáðš ñö éṽéñţš ûñţîļ Ûšé öñ ļîšţš ţĥé þŕöĵéçţ öŕ ţĥé ŕûļé ɱöṽéš ţö á ļîšţéð öñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Its integration's Use on in Settings → Integrations keeps this rule's project out, so it reads no events until Use on lists the project or the rule moves to a listed one.‬`;
+    }
+    return `Its integration's Use on in Settings → Integrations keeps this rule's project out, so it reads no events until Use on lists the project or the rule moves to a listed one.`;
+  }
+  function settingsAutomationUseOnWhen() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `في انتظار أن يضم «الاستخدام في» الخاص بتكاملها مشروعها`;
+      case "de":
+        return `Wartet darauf, dass „Verwenden für“ ihrer Integration ihr Projekt aufnimmt`;
+      case "es":
+        return `Esperando a que el «Usar en» de su integración incluya su proyecto`;
+      case "fr":
+        return `En attente que le réglage « Utiliser pour » de son intégration inclue son projet`;
+      case "ja":
+        return `連携の使用先にこのプロジェクトが加わるのを待っています`;
+      case "ko":
+        return `연동의 사용 범위에 프로젝트가 들어가기를 기다리는 중`;
+      case "pl":
+        return `Czeka, aż „Używaj w” jej integracji obejmie jej projekt`;
+      case "pt-BR":
+        return `Aguardando o “Usar em” da integração incluir o projeto dela`;
+      case "ru":
+        return `Ждёт, пока «Использовать в» её интеграции включит её проект`;
+      case "vi":
+        return `Đang chờ mục Dùng cho của tích hợp có dự án của nó`;
+      case "zh-Hans":
+        return `正在等待它的集成的“用于”包含它的项目`;
+      case "zh-Hant":
+        return `正在等待它的整合的「用於」包含它的專案`;
+      case "en-XA":
+        return `[Ŵáîţîñĝ ƒöŕ îţš îñţéĝŕáţîöñ'š Ûšé öñ ţö ļîšţ îţš þŕöĵéçţ ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting for its integration's Use on to list its project‬`;
+    }
+    return `Waiting for its integration's Use on to list its project`;
+  }
   function settingsAutomationVersion(input2) {
     const version2 = input2.version;
     switch (currentLanguage()) {
@@ -172544,6 +172610,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `could not reach it`;
   }
+  function settingsIntegrationsUseOnUnread() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّرت قراءته. اختر مجددًا`;
+      case "de":
+        return `Konnte nicht gelesen werden. Neu wählen`;
+      case "es":
+        return `No se pudo leer. Elige de nuevo`;
+      case "fr":
+        return `Lecture impossible. Choisissez à nouveau`;
+      case "ja":
+        return `読み取れませんでした。もう一度選んでください`;
+      case "ko":
+        return `읽을 수 없어요. 다시 고르세요`;
+      case "pl":
+        return `Nie udało się odczytać. Wybierz ponownie`;
+      case "pt-BR":
+        return `Não foi possível ler. Escolha de novo`;
+      case "ru":
+        return `Не удалось прочитать. Выберите снова`;
+      case "vi":
+        return `Không đọc được. Hãy chọn lại`;
+      case "zh-Hans":
+        return `无法读取。请重新选择`;
+      case "zh-Hant":
+        return `無法讀取。請重新選擇`;
+      case "en-XA":
+        return `[Çöûļðñ'ţ ƀé ŕéáð. Çĥööšé áĝáîñ ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Couldn't be read. Choose again‬`;
+    }
+    return `Couldn't be read. Choose again`;
+  }
   function settingsKeepHomeFailed() {
     switch (currentLanguage()) {
       case "ar":
@@ -181900,6 +181999,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Recent tasks and each model's detail are in Settings → Usage on ${home}.`;
   }
+  function settingsPhoneUseOnThere(input2) {
+    const home = input2.home;
+    switch (currentLanguage()) {
+      case "ar":
+        return `«الاستخدام في» الخاص بتكاملها لا يضم مشروع هذه القاعدة، لذا لا تقرأ أي أحداث. غيّر «الاستخدام في» في الإعدادات ← التكاملات على ${home}.`;
+      case "de":
+        return `„Verwenden für“ ihrer Integration schließt das Projekt dieser Regel aus, daher liest sie keine Ereignisse. Ändere „Verwenden für“ unter Einstellungen → Integrationen auf ${home}.`;
+      case "es":
+        return `El «Usar en» de su integración deja fuera el proyecto de esta regla, así que no lee eventos. Cambia «Usar en» en Configuración → Integraciones en ${home}.`;
+      case "fr":
+        return `Le réglage « Utiliser pour » de son intégration exclut le projet de cette règle : elle ne lit aucun événement. Modifiez « Utiliser pour » dans Réglages → Intégrations sur ${home}.`;
+      case "ja":
+        return `この連携の使用先にこのルールのプロジェクトが含まれていないため、イベントを読みません。${home} の「設定 → 連携」で使用先を変更してください。`;
+      case "ko":
+        return `이 연동의 사용 범위가 이 규칙의 프로젝트를 빼고 있어서 이벤트를 읽지 않아요. ${home}의 설정 → 연동에서 사용 범위를 바꾸세요.`;
+      case "pl":
+        return `Ustawienie „Używaj w” jej integracji pomija projekt tej reguły, więc nie odczytuje ona zdarzeń. Zmień „Używaj w” w sekcji Ustawienia → Integracje na komputerze ${home}.`;
+      case "pt-BR":
+        return `O “Usar em” da integração dela deixa de fora o projeto desta regra, então ela não lê eventos. Mude o “Usar em” em Ajustes → Integrações em ${home}.`;
+      case "ru":
+        return `«Использовать в» её интеграции не включает проект этой автоматизации, поэтому она не читает события. Измените «Использовать в» в разделе «Настройки → Интеграции» на компьютере ${home}.`;
+      case "vi":
+        return `Mục Dùng cho của tích hợp không có dự án của quy tắc này, nên nó không đọc sự kiện nào. Hãy đổi Dùng cho trong Cài đặt → Tích hợp trên ${home}.`;
+      case "zh-Hans":
+        return `它的集成的“用于”没有包含这条规则的项目，所以它不会读取任何事件。请在 ${home} 上的“设置” → “集成”中更改“用于”。`;
+      case "zh-Hant":
+        return `它的整合的「用於」沒有包含這條規則的專案，所以它不會讀取任何事件。請在 ${home} 上的「設定 → 整合」更改「用於」。`;
+      case "en-XA":
+        return `[Îţš îñţéĝŕáţîöñ'š Ûšé öñ ķééþš ţĥîš ŕûļé'š þŕöĵéçţ öûţ, šö îţ ŕéáðš ñö éṽéñţš. Çĥáñĝé Ûšé öñ îñ Šéţţîñĝš → Îñţéĝŕáţîöñš öñ ${home}. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Its integration's Use on keeps this rule's project out, so it reads no events. Change Use on in Settings → Integrations on ‬${home}‮.‬`;
+    }
+    return `Its integration's Use on keeps this rule's project out, so it reads no events. Change Use on in Settings → Integrations on ${home}.`;
+  }
   function settingsPlaceMissing(input2) {
     const setting = input2.setting;
     switch (currentLanguage()) {
@@ -190571,6 +190704,105 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Your project keeps its key ‬${key}‮ and its history. Each repository keeps its own name.‬`;
     }
     return `Your project keeps its key ${key} and its history. Each repository keeps its own name.`;
+  }
+  function settingsProjectsIntegrations() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `التكاملات`;
+      case "de":
+        return `Integrationen`;
+      case "es":
+        return `Integraciones`;
+      case "fr":
+        return `Intégrations`;
+      case "ja":
+        return `連携`;
+      case "ko":
+        return `연동`;
+      case "pl":
+        return `Integracje`;
+      case "pt-BR":
+        return `Integrações`;
+      case "ru":
+        return `Интеграции`;
+      case "vi":
+        return `Tích hợp`;
+      case "zh-Hans":
+        return `集成`;
+      case "zh-Hant":
+        return `整合`;
+      case "en-XA":
+        return `[Îñţéĝŕáţîöñš ~~~~]`;
+      case "ar-XB":
+        return `‮Integrations‬`;
+    }
+    return `Integrations`;
+  }
+  function settingsProjectsIntegrationsDescription() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الاتصالات المقيّدة بـ«الاستخدام في» التي يمكن أن يصل إليها عمل هذا المشروع. غيّر «الاستخدام في» لاتصال من الإعدادات ← التكاملات.`;
+      case "de":
+        return `Die durch „Verwenden für“ begrenzten Verbindungen, die die Arbeit dieses Projekts erreichen darf. „Verwenden für“ einer Verbindung änderst du unter Einstellungen → Integrationen.`;
+      case "es":
+        return `Las conexiones limitadas por «Usar en» a las que puede llegar el trabajo de este proyecto. Cambia el «Usar en» de una conexión en Configuración → Integraciones.`;
+      case "fr":
+        return `Les connexions limitées par « Utiliser pour » que le travail de ce projet peut atteindre. Modifiez le réglage « Utiliser pour » d’une connexion dans Réglages → Intégrations.`;
+      case "ja":
+        return `使用先で制限された接続のうち、このプロジェクトの作業が使えるものです。接続の使用先は 設定 → 連携 で変更します。`;
+      case "ko":
+        return `사용 범위로 제한된 연결 중 이 프로젝트의 작업이 쓸 수 있는 연결입니다. 연결의 사용 범위는 설정 → 연동에서 바꿉니다.`;
+      case "pl":
+        return `Połączenia ograniczone ustawieniem „Używaj w”, z których może korzystać praca w tym projekcie. Ustawienie „Używaj w” połączenia zmienisz w sekcji Ustawienia → Integracje.`;
+      case "pt-BR":
+        return `As conexões limitadas por “Usar em” que o trabalho deste projeto pode alcançar. Mude o “Usar em” de uma conexão em Ajustes → Integrações.`;
+      case "ru":
+        return `Подключения, ограниченные «Использовать в», к которым может обращаться работа этого проекта. Изменить «Использовать в» для подключения можно в разделе «Настройки → Интеграции».`;
+      case "vi":
+        return `Các kết nối bị giới hạn bởi mục Dùng cho mà công việc của dự án này có thể dùng. Đổi mục Dùng cho của một kết nối trong Cài đặt → Tích hợp.`;
+      case "zh-Hans":
+        return `受“用于”限制、此项目的工作可以使用的连接。在 设置 → 集成 中更改连接的“用于”。`;
+      case "zh-Hant":
+        return `受「用於」限制、這個專案的工作可以使用的連線。在 設定 → 整合 中變更連線的「用於」。`;
+      case "en-XA":
+        return `[Ţĥé çöññéçţîöñš ļîɱîţéð ƀý Ûšé öñ ţĥáţ ţĥîš þŕöĵéçţ'š ŵöŕķ ɱáý ŕéáçĥ. Çĥáñĝé á çöññéçţîöñ'š Ûšé öñ îñ Šéţţîñĝš → Îñţéĝŕáţîöñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The connections limited by Use on that this project's work may reach. Change a connection's Use on in Settings → Integrations.‬`;
+    }
+    return `The connections limited by Use on that this project's work may reach. Change a connection's Use on in Settings → Integrations.`;
+  }
+  function settingsProjectsIntegrationsNone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا شيء. لا يصل عمله إلا إلى الاتصالات المضبوطة على كل المشاريع.`;
+      case "de":
+        return `Keine. Seine Arbeit erreicht nur Verbindungen auf Alle Projekte.`;
+      case "es":
+        return `Ninguna. Su trabajo solo llega a conexiones en Todos los proyectos.`;
+      case "fr":
+        return `Aucune. Son travail n’atteint que les connexions sur Tous les projets.`;
+      case "ja":
+        return `ありません。作業が使えるのは、使用先がすべてのプロジェクトの接続だけです。`;
+      case "ko":
+        return `없습니다. 작업은 사용 범위가 모든 프로젝트인 연결만 쓸 수 있습니다.`;
+      case "pl":
+        return `Brak. Praca w tym projekcie korzysta tylko z połączeń ustawionych na Wszystkie projekty.`;
+      case "pt-BR":
+        return `Nenhuma. O trabalho só alcança conexões em Todos os projetos.`;
+      case "ru":
+        return `Нет. Работа проекта обращается только к подключениям с вариантом «Все проекты».`;
+      case "vi":
+        return `Không có. Công việc của dự án chỉ dùng được các kết nối đặt Tất cả dự án.`;
+      case "zh-Hans":
+        return `没有。它的工作只能使用“用于”为所有项目的连接。`;
+      case "zh-Hant":
+        return `沒有。它的工作只能使用「用於」為所有專案的連線。`;
+      case "en-XA":
+        return `[Ñöñé. Îţš ŵöŕķ ŕéáçĥéš öñļý çöññéçţîöñš öñ Åļļ þŕöĵéçţš. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮None. Its work reaches only connections on All projects.‬`;
+    }
+    return `None. Its work reaches only connections on All projects.`;
   }
   function settingsProjectsIntro() {
     switch (currentLanguage()) {
@@ -255581,6 +255813,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsAutomationUnreadable,
     settingsAutomationUpdateForTimes,
     settingsAutomationUpdateHomeForTimes,
+    settingsAutomationUseOnNote,
+    settingsAutomationUseOnWhen,
     settingsAutomationVersion,
     settingsAutomationWed,
     settingsAutomationWednesday,
@@ -256492,6 +256726,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsIntegrationsThroughCli,
     settingsIntegrationsTitle,
     settingsIntegrationsUnreachable,
+    settingsIntegrationsUseOnUnread,
     settingsKeepHomeFailed,
     settingsKeepHomeHere,
     settingsKeepHomeLabel,
@@ -256759,6 +256994,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsPhoneStoppedThere,
     settingsPhoneTodayPartial,
     settingsPhoneUsageThere,
+    settingsPhoneUseOnThere,
     settingsPlaceMissing,
     settingsPlacePath,
     settingsPlaceSection,
@@ -257001,6 +257237,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsProjectsFolderSave,
     settingsProjectsFolderUseDefault,
     settingsProjectsGroupNameDescription,
+    settingsProjectsIntegrations,
+    settingsProjectsIntegrationsDescription,
+    settingsProjectsIntegrationsNone,
     settingsProjectsIntro,
     settingsProjectsLabel,
     settingsProjectsMoveChoose,
@@ -262392,6 +262631,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsAutomationUnreadable": [],
     "settingsAutomationUpdateForTimes": [],
     "settingsAutomationUpdateHomeForTimes": [],
+    "settingsAutomationUseOnNote": [],
+    "settingsAutomationUseOnWhen": [],
     "settingsAutomationVersion": ["version"],
     "settingsAutomationWed": [],
     "settingsAutomationWednesday": [],
@@ -263303,6 +263544,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsIntegrationsThroughCli": [],
     "settingsIntegrationsTitle": [],
     "settingsIntegrationsUnreachable": [],
+    "settingsIntegrationsUseOnUnread": [],
     "settingsKeepHomeFailed": [],
     "settingsKeepHomeHere": [],
     "settingsKeepHomeLabel": [],
@@ -263570,6 +263812,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsPhoneStoppedThere": ["home", "reason"],
     "settingsPhoneTodayPartial": [],
     "settingsPhoneUsageThere": ["home"],
+    "settingsPhoneUseOnThere": ["home"],
     "settingsPlaceMissing": ["setting"],
     "settingsPlacePath": ["section", "setting"],
     "settingsPlaceSection": ["section"],
@@ -263812,6 +264055,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsProjectsFolderSave": [],
     "settingsProjectsFolderUseDefault": [],
     "settingsProjectsGroupNameDescription": ["key"],
+    "settingsProjectsIntegrations": [],
+    "settingsProjectsIntegrationsDescription": [],
+    "settingsProjectsIntegrationsNone": [],
     "settingsProjectsIntro": [],
     "settingsProjectsLabel": [],
     "settingsProjectsMoveChoose": [],

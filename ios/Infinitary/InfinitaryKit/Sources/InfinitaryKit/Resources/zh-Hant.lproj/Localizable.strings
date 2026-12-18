@@ -4827,6 +4827,8 @@
 "settingsAutomationUnreadable" = "目前無法讀取你的自動化。";
 "settingsAutomationUpdateForTimes" = "此自動化每天執行多次，此版本的應用程式無法顯示。請更新應用程式後再變更它。";
 "settingsAutomationUpdateHomeForTimes" = "在為自動化設定每天多個時間之前，請先更新你的大副所在的電腦上的 Infinitary。";
+"settingsAutomationUseOnNote" = "它的整合在 設定 → 整合 中的「用於」沒有包含這條規則的專案，所以在「用於」包含該專案或規則移到已包含的專案之前，它不會讀取任何事件。";
+"settingsAutomationUseOnWhen" = "正在等待它的整合的「用於」包含它的專案";
 "settingsAutomationVersion" = "版本 %1$@";
 "settingsAutomationWed" = "週三";
 "settingsAutomationWednesday" = "星期三";
@@ -5713,6 +5715,7 @@
 "settingsIntegrationsThroughCli" = "透過 GitHub CLI";
 "settingsIntegrationsTitle" = "整合";
 "settingsIntegrationsUnreachable" = "連不上它";
+"settingsIntegrationsUseOnUnread" = "無法讀取。請重新選擇";
 "settingsKeepHomeFailed" = "大副沒能保留其中一個。請再試一次。";
 "settingsKeepHomeHere" = "保留這個";
 "settingsKeepHomeLabel" = "兩個大副";
@@ -5975,6 +5978,7 @@
 "settingsPhoneStoppedThere" = "%2$@請在 %1$@ 上的「設定 → 自動化」重新選擇它的整合。";
 "settingsPhoneTodayPartial" = "今天尚未結束";
 "settingsPhoneUsageThere" = "最近的任務和各模型的詳細資料在 %1$@ 上的「設定 → 用量」。";
+"settingsPhoneUseOnThere" = "它的整合的「用於」沒有包含這條規則的專案，所以它不會讀取任何事件。請在 %1$@ 上的「設定 → 整合」更改「用於」。";
 "settingsPlaceMissing" = "這台電腦沒有「%1$@」設定。";
 "settingsPlacePath" = "設定 › %1$@ › %2$@";
 "settingsPlaceSection" = "設定 › %1$@";
@@ -6210,6 +6214,9 @@
 "settingsProjectsFolderSave" = "儲存";
 "settingsProjectsFolderUseDefault" = "使用預設";
 "settingsProjectsGroupNameDescription" = "你的專案會保留它的任務編號前綴 %1$@ 和歷史。每個存放庫保留自己的名稱。";
+"settingsProjectsIntegrations" = "整合";
+"settingsProjectsIntegrationsDescription" = "受「用於」限制、這個專案的工作可以使用的連線。在 設定 → 整合 中變更連線的「用於」。";
+"settingsProjectsIntegrationsNone" = "沒有。它的工作只能使用「用於」為所有專案的連線。";
 "settingsProjectsIntro" = "在這裡加入專案或請你的大副加入，開啟專案就能更改它的運作方式。每一列只顯示和新專案不同的設定；新專案預設在專案所在處以 pull request 提出、合併前等你同意、使用預設謹慎度，並在自動選擇的電腦上執行。";
 "settingsProjectsLabel" = "專案";
 "settingsProjectsMoveChoose" = "選擇專案";

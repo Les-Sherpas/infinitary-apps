@@ -5850,6 +5850,8 @@
     <string name="settingsAutomationUnreadable">Impossible de lire vos automatisations pour le moment.</string>
     <string name="settingsAutomationUpdateForTimes">Cette automatisation s’exécute plusieurs fois par jour, ce que cette version de l’app ne peut pas afficher. Mettez l’app à jour pour la modifier.</string>
     <string name="settingsAutomationUpdateHomeForTimes">Mettez Infinitary à jour sur l’ordinateur où vit votre second avant de donner plusieurs heures par jour à une automatisation.</string>
+    <string name="settingsAutomationUseOnNote">Le réglage « Utiliser pour » de son intégration, dans Réglages → Intégrations, exclut le projet de cette règle : elle ne lit aucun événement tant que ce réglage n’inclut pas le projet ou que la règle ne passe pas dans un projet inclus.</string>
+    <string name="settingsAutomationUseOnWhen">En attente que le réglage « Utiliser pour » de son intégration inclue son projet</string>
     <string name="settingsAutomationVersion">version %1$s</string>
     <string name="settingsAutomationWed">Mer</string>
     <string name="settingsAutomationWednesday">Mercredi</string>
@@ -6861,6 +6863,7 @@
     <string name="settingsIntegrationsThroughCli">via GitHub CLI</string>
     <string name="settingsIntegrationsTitle">Intégrations</string>
     <string name="settingsIntegrationsUnreachable">injoignable</string>
+    <string name="settingsIntegrationsUseOnUnread">Lecture impossible. Choisissez à nouveau</string>
     <string name="settingsKeepHomeFailed">Votre second n’a pas pu en garder un. Réessayez.</string>
     <string name="settingsKeepHomeHere">Garder celui-ci</string>
     <string name="settingsKeepHomeLabel">Deux seconds</string>
@@ -7148,6 +7151,7 @@
     <string name="settingsPhoneStoppedThere">%2$s Choisissez de nouveau son intégration dans Réglages → Automatisation sur %1$s.</string>
     <string name="settingsPhoneTodayPartial">Aujourd’hui est incomplet</string>
     <string name="settingsPhoneUsageThere">Les tâches récentes et le détail de chaque modèle se trouvent dans Réglages → Utilisation sur %1$s.</string>
+    <string name="settingsPhoneUseOnThere">Le réglage « Utiliser pour » de son intégration exclut le projet de cette règle : elle ne lit aucun événement. Modifiez « Utiliser pour » dans Réglages → Intégrations sur %1$s.</string>
     <string name="settingsPlaceMissing">Cet ordinateur n’a pas le réglage « %1$s ».</string>
     <string name="settingsPlacePath">Réglages › %1$s › %2$s</string>
     <string name="settingsPlaceSection">Réglages › %1$s</string>
@@ -7418,6 +7422,9 @@
     <string name="settingsProjectsFolderSave">Enregistrer</string>
     <string name="settingsProjectsFolderUseDefault">Utiliser le dossier par défaut</string>
     <string name="settingsProjectsGroupNameDescription">Votre projet garde sa clé %1$s et son historique. Chaque dépôt garde son propre nom.</string>
+    <string name="settingsProjectsIntegrations">Intégrations</string>
+    <string name="settingsProjectsIntegrationsDescription">Les connexions limitées par « Utiliser pour » que le travail de ce projet peut atteindre. Modifiez le réglage « Utiliser pour » d’une connexion dans Réglages → Intégrations.</string>
+    <string name="settingsProjectsIntegrationsNone">Aucune. Son travail n’atteint que les connexions sur Tous les projets.</string>
     <string name="settingsProjectsIntro">Ajoutez un projet ici ou demandez-le à votre second, et ouvrez-en un pour changer son fonctionnement. Une ligne indique seulement ce qui diffère d’un nouveau projet, qui est proposé en demandes de tirage là où il est hébergé, attend votre accord avant de fusionner, prend le soin Par défaut et s’exécute sur un ordinateur choisi automatiquement.</string>
     <string name="settingsProjectsLabel">Projets</string>
     <string name="settingsProjectsMoveChoose">Choisir un projet</string>

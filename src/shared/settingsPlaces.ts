@@ -73,6 +73,7 @@ export const SETTINGS_ROWS_WITHOUT_PLACES = [
   "policy-unknown-values",
   "policy-unreadable",
   "project-accounts",
+  "project-integrations",
 ] as const;
 
 const FONT_TITLES = {

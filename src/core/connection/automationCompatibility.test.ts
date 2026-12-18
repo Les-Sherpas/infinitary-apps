@@ -173,3 +173,42 @@ it("refuses a view without project files every change to a file rule, and lets i
     keepSeveralTimes("inf:automation:state", [morning.id, "pause"], older, saved),
   ).not.toThrow();
 });
+
+// Which stop a waiting event rule has (`integration-use-on`): a view from
+// before the change reads a rule strictly, so it gets the rule without
+// `stoppedBy`, in the list and in the one rule a save answers.
+it("leaves a rule's stoppedBy out for a view without Use on, and keeps it for one with it", async () => {
+  const limited: AutomationRule = {
+    ...rule("triage", { kind: "event", integration: "Notes", event: "note_added" }),
+    nextFire: null,
+    stopped:
+      "Notes's Use on lists only some projects, so a rule that listens to it needs one of them as its project. The captain changes Use on in Settings → Integrations.",
+    stoppedBy: "use-on",
+  };
+  const grant = await (
+    await home({
+      dispatch: (async (channel) => {
+        if (channel === "inf:automation:list") return { state: "ready", rules: [limited] };
+        if (channel === "inf:automation:save") return limited;
+        throw new Error("Unexpected request");
+      }) as CoreDispatch,
+    })
+  ).join();
+  const all = ["automation-several-times", "project-file-rules"];
+  const older = await connectClient(grant, { changes: all });
+  const current = await connectClient(grant, { changes: [...all, "integration-use-on"] });
+  const { stoppedBy: _by, ...withoutBy } = limited;
+  expect(await older.invoke("inf:automation:list", [])).toEqual({
+    state: "ready",
+    rules: [withoutBy],
+  });
+  const save = { id: "triage", name: "triage", spec: limited.spec, prompt: limited.prompt };
+  expect(await older.invoke("inf:automation:save", [save])).toEqual(withoutBy);
+  expect(await current.invoke("inf:automation:list", [])).toEqual({
+    state: "ready",
+    rules: [limited],
+  });
+  expect(await current.invoke("inf:automation:save", [save])).toEqual(limited);
+  await older.close();
+  await current.close();
+});

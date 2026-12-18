@@ -58089,6 +58089,28 @@
                       "changes"
                     ]
                   }
+                },
+                "takesUseOn": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "useOn": {
+                  "minItems": 1,
+                  "maxItems": 200,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  }
+                },
+                "useOnUnread": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "several": {
+                  "type": "boolean",
+                  "const": true
                 }
               },
               "required": [
@@ -58382,6 +58404,23 @@
                     "additionalProperties": {
                       "type": "boolean"
                     }
+                  },
+                  "useOn": {
+                    "anyOf": [
+                      {
+                        "minItems": 1,
+                        "maxItems": 200,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 128
+                        }
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
                   }
                 },
                 "additionalProperties": false
@@ -58847,6 +58886,28 @@
                       "changes"
                     ]
                   }
+                },
+                "takesUseOn": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "useOn": {
+                  "minItems": 1,
+                  "maxItems": 200,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  }
+                },
+                "useOnUnread": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "several": {
+                  "type": "boolean",
+                  "const": true
                 }
               },
               "required": [
@@ -59563,6 +59624,28 @@
                       "changes"
                     ]
                   }
+                },
+                "takesUseOn": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "useOn": {
+                  "minItems": 1,
+                  "maxItems": 200,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  }
+                },
+                "useOnUnread": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "several": {
+                  "type": "boolean",
+                  "const": true
                 }
               },
               "required": [
@@ -60283,6 +60366,28 @@
                       "changes"
                     ]
                   }
+                },
+                "takesUseOn": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "useOn": {
+                  "minItems": 1,
+                  "maxItems": 200,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  }
+                },
+                "useOnUnread": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "several": {
+                  "type": "boolean",
+                  "const": true
                 }
               },
               "required": [
@@ -61390,6 +61495,28 @@
                       "changes"
                     ]
                   }
+                },
+                "takesUseOn": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "useOn": {
+                  "minItems": 1,
+                  "maxItems": 200,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  }
+                },
+                "useOnUnread": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "several": {
+                  "type": "boolean",
+                  "const": true
                 }
               },
               "required": [
@@ -62094,6 +62221,28 @@
                       "changes"
                     ]
                   }
+                },
+                "takesUseOn": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "useOn": {
+                  "minItems": 1,
+                  "maxItems": 200,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  }
+                },
+                "useOnUnread": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "several": {
+                  "type": "boolean",
+                  "const": true
                 }
               },
               "required": [
@@ -62814,6 +62963,28 @@
                       "changes"
                     ]
                   }
+                },
+                "takesUseOn": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "useOn": {
+                  "minItems": 1,
+                  "maxItems": 200,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  }
+                },
+                "useOnUnread": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "several": {
+                  "type": "boolean",
+                  "const": true
                 }
               },
               "required": [
@@ -63532,6 +63703,28 @@
                       "changes"
                     ]
                   }
+                },
+                "takesUseOn": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "useOn": {
+                  "minItems": 1,
+                  "maxItems": 200,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  }
+                },
+                "useOnUnread": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "several": {
+                  "type": "boolean",
+                  "const": true
                 }
               },
               "required": [
@@ -64313,6 +64506,28 @@
                           "changes"
                         ]
                       }
+                    },
+                    "takesUseOn": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "useOn": {
+                      "minItems": 1,
+                      "maxItems": 200,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128
+                      }
+                    },
+                    "useOnUnread": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "several": {
+                      "type": "boolean",
+                      "const": true
                     }
                   },
                   "required": [
@@ -65023,6 +65238,28 @@
                       "changes"
                     ]
                   }
+                },
+                "takesUseOn": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "useOn": {
+                  "minItems": 1,
+                  "maxItems": 200,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  }
+                },
+                "useOnUnread": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "several": {
+                  "type": "boolean",
+                  "const": true
                 }
               },
               "required": [
@@ -65736,6 +65973,28 @@
                       "changes"
                     ]
                   }
+                },
+                "takesUseOn": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "useOn": {
+                  "minItems": 1,
+                  "maxItems": 200,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  }
+                },
+                "useOnUnread": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "several": {
+                  "type": "boolean",
+                  "const": true
                 }
               },
               "required": [
@@ -66469,6 +66728,28 @@
                           "changes"
                         ]
                       }
+                    },
+                    "takesUseOn": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "useOn": {
+                      "minItems": 1,
+                      "maxItems": 200,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128
+                      }
+                    },
+                    "useOnUnread": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "several": {
+                      "type": "boolean",
+                      "const": true
                     }
                   },
                   "required": [
@@ -67238,6 +67519,28 @@
                       "changes"
                     ]
                   }
+                },
+                "takesUseOn": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "useOn": {
+                  "minItems": 1,
+                  "maxItems": 200,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  }
+                },
+                "useOnUnread": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "several": {
+                  "type": "boolean",
+                  "const": true
                 }
               },
               "required": [
@@ -67935,6 +68238,28 @@
                       "changes"
                     ]
                   }
+                },
+                "takesUseOn": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "useOn": {
+                  "minItems": 1,
+                  "maxItems": 200,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  }
+                },
+                "useOnUnread": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "several": {
+                  "type": "boolean",
+                  "const": true
                 }
               },
               "required": [
@@ -135052,6 +135377,13 @@
                     "stopped": {
                       "type": "string"
                     },
+                    "stoppedBy": {
+                      "type": "string",
+                      "enum": [
+                        "connection",
+                        "use-on"
+                      ]
+                    },
                     "failing": {
                       "type": "object",
                       "properties": {
@@ -135911,6 +136243,13 @@
                     },
                     "stopped": {
                       "type": "string"
+                    },
+                    "stoppedBy": {
+                      "type": "string",
+                      "enum": [
+                        "connection",
+                        "use-on"
+                      ]
                     },
                     "failing": {
                       "type": "object",
@@ -137410,6 +137749,13 @@
           "stopped": {
             "type": "string"
           },
+          "stoppedBy": {
+            "type": "string",
+            "enum": [
+              "connection",
+              "use-on"
+            ]
+          },
           "failing": {
             "type": "object",
             "properties": {
@@ -137984,6 +138330,13 @@
               },
               "stopped": {
                 "type": "string"
+              },
+              "stoppedBy": {
+                "type": "string",
+                "enum": [
+                  "connection",
+                  "use-on"
+                ]
               },
               "failing": {
                 "type": "object",
@@ -138565,6 +138918,13 @@
           },
           "stopped": {
             "type": "string"
+          },
+          "stoppedBy": {
+            "type": "string",
+            "enum": [
+              "connection",
+              "use-on"
+            ]
           },
           "failing": {
             "type": "object",
@@ -182596,6 +182956,28 @@
                       "changes"
                     ]
                   }
+                },
+                "takesUseOn": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "useOn": {
+                  "minItems": 1,
+                  "maxItems": 200,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  }
+                },
+                "useOnUnread": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "several": {
+                  "type": "boolean",
+                  "const": true
                 }
               },
               "required": [
