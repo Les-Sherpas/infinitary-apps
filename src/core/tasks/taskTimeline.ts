@@ -3,9 +3,8 @@ import { noteTexts } from "@shared/cardNotes";
 import type { CardMessage, CardObservation, CardObservationKind } from "@shared/cards";
 import { cardWords } from "@shared/cardWords";
 import { reportSummary } from "@shared/feed";
-import { inLanguage } from "@shared/i18n/current";
-import { SOURCE_LANGUAGE } from "@shared/i18n/languages";
-import { pastEndingWords } from "@shared/pastCard";
+import { englishOf, type Said } from "@shared/i18n/said";
+import { pastEndingSaid } from "@shared/pastCard";
 import { cutText } from "@shared/textCut";
 import {
   TIMELINE_SCHEMA_VERSION,
@@ -233,9 +232,11 @@ export class TaskTimeline {
           }
           case "card-observation": {
             const observation = record.observation;
+            const said = observationSaid(observation);
             return {
               entry,
-              text: observationText(observation, entry.summary, wordsOf),
+              text: observationText(observation, entry.summary, wordsOf, said),
+              ...(said ? { textSaid: said } : {}),
               ...(observation.kind === "action" && observation.payload.frameValue !== undefined
                 ? { details: observation.payload.frameValue }
                 : {}),
@@ -691,11 +692,25 @@ function observationEntry(
 
 type OfferObservation = Extract<CardObservation, { kind: "offer" }>;
 
-/** Saved words for the window; agent reads retain the whole typed record. */
+/**
+ * The fact an observation's plain reading opens with, which a window words in
+ * its own language: how a card that left the stage ended, as its past card's
+ * line says it.
+ */
+function observationSaid(observation: CardObservation): Said | undefined {
+  if (observation.kind !== "exit") return undefined;
+  return pastEndingSaid({ how: observation.payload.reason, at: observation.recordedAt });
+}
+
+/**
+ * Saved words for the window, in English, opening with `said`'s English when
+ * the observation has one; agent reads retain the whole typed record.
+ */
 function observationText(
   observation: CardObservation,
   summary: string,
   wordsOf: (observation: OfferObservation) => string,
+  said: Said | undefined,
 ): string | null {
   switch (observation.kind) {
     case "offer": {
@@ -719,14 +734,7 @@ function observationText(
       return [summary, ...answers].join("\n\n");
     }
     case "exit":
-      return [
-        inLanguage(SOURCE_LANGUAGE, () =>
-          pastEndingWords({ how: observation.payload.reason, at: observation.recordedAt }),
-        ),
-        observation.payload.note,
-      ]
-        .filter(Boolean)
-        .join("\n\n");
+      return [said && englishOf(said), observation.payload.note].filter(Boolean).join("\n\n");
     case "effect_receipt":
       return [summary, observation.payload.note].filter(Boolean).join("\n\n");
     case "message_ref":
