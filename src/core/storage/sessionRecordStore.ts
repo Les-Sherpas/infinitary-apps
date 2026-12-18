@@ -176,10 +176,10 @@ export class SessionRecordStore {
   /**
    * The same pass with the main thread waiting for it: for the seat's turn
    * close, which reads where its prompt landed at once (`servedState`). It
-   * runs after the passes already handed to the copy thread, not after one
-   * still waiting in `mirror`'s queue, and the copy is whole when it
-   * returns. Throws when the pass outlasts `COPY_WAIT_MS`, and the copy is
-   * then read as it stands.
+   * runs behind the one pass the copy thread has in hand, if any, ahead of
+   * every pass still waiting to be handed to it, and the copy is whole when
+   * it returns. Throws when the pass outlasts `COPY_WAIT_MS`, and the copy
+   * is then read as it stands.
    */
   mirrorNow(sessionId: string, source: string | null): SessionMirrorOutcome {
     if (!source) return { kind: "no-source" };

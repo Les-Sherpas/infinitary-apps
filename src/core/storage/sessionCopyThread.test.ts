@@ -23,7 +23,13 @@ import * as fs from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { sessionCopierCore } from "./sessionCopyThread";
+import {
+  type CopyAsk,
+  type CopyThreadEvents,
+  SessionCopyThread,
+  type SessionMirrorOutcome,
+  sessionCopierCore,
+} from "./sessionCopyThread";
 
 const SESSION = "5b0c7a52-3d4e-4f60-8a71-92b3c4d5e6f7";
 const PASSAGE =
@@ -227,4 +233,140 @@ describe("a copy pass, wherever the client's writes fall", () => {
       expect(cases).toBe(kinds * calls + (kinds * kinds * calls * (calls + 1)) / 2);
     });
   }
+});
+
+/**
+ * INF-14946: the seat's turn close waits for its own pass on the main
+ * thread (`servedState`), so the thread is handed the passes nobody waits
+ * for - every crewmate's - one at a time, in the order asked, and the
+ * seat's pass waits behind one other at most (docs/claude-client.md, "The
+ * record").
+ */
+describe("passes handed to the copy thread", () => {
+  const CREW = [
+    { task: "3f9a1c2e", session: "0c1d2e3f-4a5b-4c6d-8e7f-a0b1c2d3e4f5" },
+    { task: "7b2d4e6f", session: "1d2e3f4a-5b6c-4d7e-9f8a-b1c2d3e4f5a6" },
+    { task: "a4c6e8f0", session: "2e3f4a5b-6c7d-4e8f-8a9b-c2d3e4f5a6b7" },
+    { task: "c1e3a5b7", session: "3f4a5b6c-7d8e-4f9a-9b0c-d3e4f5a6b7c8" },
+    { task: "e8f0a2c4", session: "4a5b6c7d-8e9f-4a0b-8c1d-e4f5a6b7c8d9" },
+  ];
+  const SEAT = "5b6c7d8e-9f0a-4b1c-9d2e-f5a6b7c8d9e0";
+
+  it("runs the seat's waiting pass behind one crewmate's pass at most, and every crewmate's after it", async () => {
+    const dir = scratchDir("infinitary-copy-thread-");
+    const crew = CREW.map(({ task, session }) => ({
+      source: join(dir, "client", "projects", `-worktrees-${task}`, `${session}.jsonl`),
+      target: join(dir, "crewmates", task, "sessions", `${session}.jsonl`),
+    }));
+    for (const files of crew) {
+      fs.mkdirSync(join(files.source, ".."), { recursive: true });
+      fs.writeFileSync(files.source, L1 + READ + L2);
+    }
+    const seat = {
+      source: join(dir, "client", "projects", "-firstmate-home", `${SEAT}.jsonl`),
+      target: join(dir, "firstmate", "claude", `${SEAT}.jsonl`),
+    };
+    fs.mkdirSync(join(seat.source, ".."), { recursive: true });
+    fs.writeFileSync(seat.source, L1 + L2);
+
+    const thread = new SessionCopyThread();
+    const asked = crew.map((files) => thread.pass(files.source, files.target));
+    // The thread starts cold here; the order, not the wait's limit, is under test.
+    expect(thread.passWaiting(seat.source, seat.target, 30_000)).toEqual({
+      kind: "copied",
+      bytes: Buffer.byteLength(L1 + L2),
+    });
+    const whole = Buffer.byteLength(L1 + READ + L2);
+    expect(crew.map((files) => read(files.target).length)).toEqual([whole, 0, 0, 0, 0]);
+
+    expect(await Promise.all(asked)).toEqual(crew.map(() => ({ kind: "copied", bytes: whole })));
+    for (const files of crew) expect(read(files.target).equals(read(files.source))).toBe(true);
+    expect(read(seat.target).equals(read(seat.source))).toBe(true);
+  });
+
+  /**
+   * A bounded check on the hand-off, with a stand-in thread that answers
+   * when told: every order of up to 7 steps, each step a crewmate's pass
+   * asked, the thread answering the pass it holds, or the thread stopping.
+   * The test keeps its own line of the passes not yet answered and expects
+   * the thread to be handed them in that order, one at a time, and every
+   * one to be answered once: with its own outcome, or with the stop's
+   * reason when the thread stopped before answering it.
+   */
+  it("holds one pass at most and answers each once in the order asked, through every order of asks, answers and stops", async () => {
+    type Step = "ask" | "answer" | "stop";
+    const STEPS: readonly Step[] = ["ask", "answer", "stop"];
+    const BOUND = 7;
+    const STOPPED = "the transcript copy thread stopped";
+    function* orders(length: number): Generator<Step[]> {
+      if (length === 0) {
+        yield [];
+        return;
+      }
+      for (const shorter of orders(length - 1)) for (const step of STEPS) yield [...shorter, step];
+    }
+    type Settled = { n: number; outcome: SessionMirrorOutcome } | { n: number; error: string };
+    type StandIn = { events: CopyThreadEvents; held: CopyAsk[]; stopped: boolean };
+    const target = (n: number) =>
+      join("/crew", "crewmates", `task-${n}`, "sessions", `${SESSION}.jsonl`);
+    // The stand-in answers each pass with a size of its own, so an answer
+    // given to the wrong pass shows.
+    const bytesFor = (n: number) => 1000 + n;
+
+    let cases = 0;
+    for (let length = 0; length <= BOUND; length++) {
+      for (const order of orders(length)) {
+        const threads: StandIn[] = [];
+        const copier = new SessionCopyThread((events) => {
+          const thread: StandIn = { events, held: [], stopped: false };
+          threads.push(thread);
+          return { post: (ask) => thread.held.push(ask) };
+        });
+        const live = () => threads.find((thread) => !thread.stopped);
+        const settled: Settled[] = [];
+        const expected: Settled[] = [];
+        let line: number[] = [];
+        let asks = 0;
+        const answer = (thread: StandIn) => {
+          const ask = thread.held.shift();
+          if (!ask) return;
+          const n = line.shift();
+          if (n === undefined)
+            throw new Error(`${order.join(" ")}: a pass in hand with none asked`);
+          expect(ask.target, `${order.join(" ")}: handed in the order asked`).toBe(target(n));
+          const outcome: SessionMirrorOutcome = { kind: "copied", bytes: bytesFor(n) };
+          expected.push({ n, outcome });
+          thread.events.answered({ id: ask.id, outcome });
+        };
+        for (const step of order) {
+          const thread = live();
+          if (step === "ask") {
+            const n = asks++;
+            line.push(n);
+            copier.pass(`/client/${n}.jsonl`, target(n)).then(
+              (outcome) => settled.push({ n, outcome }),
+              (error: Error) => settled.push({ n, error: error.message }),
+            );
+          } else if (step === "answer" && thread) answer(thread);
+          else if (step === "stop" && thread) {
+            thread.stopped = true;
+            for (const n of line) expected.push({ n, error: STOPPED });
+            line = [];
+            thread.events.lost(STOPPED);
+          }
+          for (const each of threads) {
+            expect(each.held.length, `${order.join(" ")}: passes in hand`).toBeLessThanOrEqual(1);
+          }
+          const now = live();
+          if (line.length > 0) expect(now?.held.length, `${order.join(" ")}: one in hand`).toBe(1);
+        }
+        for (let thread = live(); thread?.held.length; thread = live()) answer(thread);
+        await new Promise<void>((resolve) => setImmediate(resolve));
+        expect(settled, order.join(" ")).toEqual(expected);
+        expect(settled.length, order.join(" ")).toBe(asks);
+        cases += 1;
+      }
+    }
+    expect(cases).toBe((3 ** (BOUND + 1) - 1) / 2);
+  });
 });

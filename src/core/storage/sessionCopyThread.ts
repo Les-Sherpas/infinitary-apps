@@ -1,5 +1,11 @@
 import * as path from "node:path";
-import { MessageChannel, receiveMessageOnPort, Worker } from "node:worker_threads";
+import {
+  MessageChannel,
+  type MessagePort,
+  receiveMessageOnPort,
+  type Transferable,
+  Worker,
+} from "node:worker_threads";
 
 /**
  * The thread that brings the app's copies of the Claude client's
@@ -10,8 +16,12 @@ import { MessageChannel, receiveMessageOnPort, Worker } from "node:worker_thread
  * app (INF-14708's lab and the alpha.205 freeze record, where copy appends
  * were the largest named stall).
  *
- * - One thread runs every pass, one at a time, in the order asked, so a
- *   copy has one writer and two passes never append the same bytes.
+ * - One thread runs every pass, one at a time, so a copy has one writer
+ *   and two passes never append the same bytes.
+ * - The passes nobody waits for are handed to the thread one at a time, in
+ *   the order asked, so the one pass the main thread waits for (the seat's
+ *   turn close) runs behind one other pass at most, never behind every
+ *   crewmate's copy asked before it.
  * - The thread calls the file system itself, never through Node's shared
  *   file pool, so a copy waiting on the disk holds up no other file read.
  * - A pass appends only to the copy it measured: one written again whole
@@ -34,7 +44,8 @@ export type SessionCopier = {
   /**
    * The same pass, with the main thread waiting for it: only for a read
    * that must see the copy whole at once and cannot wait (the seat's turn
-   * close, `servedState`). Throws when the pass takes longer than `waitMs`.
+   * close, `servedState`). It runs behind the one pass the thread has in
+   * hand, if any. Throws when the pass takes longer than `waitMs`.
    */
   passWaiting(source: string, target: string, waitMs?: number): SessionMirrorOutcome;
 };
@@ -154,7 +165,32 @@ parentPort.on("message", (ask) => {
 });
 `;
 
-type Answer = { id: number; outcome?: SessionMirrorOutcome; error?: string };
+/** A pass handed to the thread; a waiting pass carries the port and signal it answers on. */
+export type CopyAsk = {
+  id: number;
+  source: string;
+  target: string;
+  port?: MessagePort;
+  signal?: Int32Array;
+};
+
+/** The thread's answer to a pass. */
+export type CopyAnswer = { id: number; outcome?: SessionMirrorOutcome; error?: string };
+
+/** What the copier hears from its thread. */
+export type CopyThreadEvents = {
+  answered(answer: CopyAnswer): void;
+  lost(why: string): void;
+};
+
+/** A started thread, as the copier hands it passes: a real worker, or a test's stand-in for one. */
+export type CopyWorker = { post(ask: CopyAsk, transferList?: readonly Transferable[]): void };
+
+/** A pass asked without waiting, until the thread answers it. */
+type Ask = CopyAsk & {
+  resolve: (outcome: SessionMirrorOutcome) => void;
+  reject: (error: Error) => void;
+};
 
 /** The pass run in place, on the calling thread: for a test that steps it with the real file system. */
 export function sessionCopierCore(fs: typeof import("node:fs")): {
@@ -164,20 +200,38 @@ export function sessionCopierCore(fs: typeof import("node:fs")): {
   return new Function(`${CORE}\nreturn sessionCopier;`)()(fs, path, PREFIX_CHECK_BYTES, MEASURES);
 }
 
-class SessionCopyThread implements SessionCopier {
-  private worker: Worker | undefined;
+function startCopyWorker(events: CopyThreadEvents): CopyWorker {
+  const worker = new Worker(`${CORE}\n${THREAD}`, {
+    eval: true,
+    workerData: { prefixBytes: PREFIX_CHECK_BYTES, measures: MEASURES },
+  });
+  // It holds nothing open between passes: a process that ends mid-pass
+  // leaves the copy a prefix, which the next run's first pass extends.
+  worker.unref();
+  worker.on("message", (answer: CopyAnswer) => events.answered(answer));
+  worker.on("error", (error) => events.lost(error.message));
+  // i18n-exempt: a line in the app's own log, read in English like its others
+  worker.on("exit", () => events.lost("the transcript copy thread stopped"));
+  return { post: (ask, transferList) => worker.postMessage(ask, transferList) };
+}
+
+export class SessionCopyThread implements SessionCopier {
+  private worker: CopyWorker | undefined;
   private id = 0;
-  private readonly waiting = new Map<
-    number,
-    { resolve: (outcome: SessionMirrorOutcome) => void; reject: (error: Error) => void }
-  >();
+  /** The pass asked without waiting that the thread holds: one at most. */
+  private inHand: Ask | undefined;
+  /** Passes asked without waiting and not yet handed to the thread, oldest first. */
+  private readonly queued: Ask[] = [];
+
+  constructor(private readonly start: (events: CopyThreadEvents) => CopyWorker = startCopyWorker) {}
 
   pass(source: string, target: string): Promise<SessionMirrorOutcome> {
-    const worker = this.started();
-    const id = ++this.id;
     return new Promise((resolve, reject) => {
-      this.waiting.set(id, { resolve, reject });
-      worker.postMessage({ id, source, target });
+      this.queued.push({ id: ++this.id, source, target, resolve, reject });
+      // Asks queue only while one is in hand, so with none in hand this
+      // hands on the ask just made, and a thread that cannot start
+      // rejects it here.
+      this.handOn();
     });
   }
 
@@ -187,9 +241,9 @@ class SessionCopyThread implements SessionCopier {
     const { port1, port2 } = new MessageChannel();
     const signal = new Int32Array(new SharedArrayBuffer(4));
     try {
-      worker.postMessage({ id, source, target, port: port2, signal }, [port2]);
+      worker.post({ id, source, target, port: port2, signal }, [port2]);
       Atomics.wait(signal, 0, 0, waitMs);
-      const answer = receiveMessageOnPort(port1)?.message as Answer | undefined;
+      const answer = receiveMessageOnPort(port1)?.message as CopyAnswer | undefined;
       if (!answer) throw new Error(`the transcript copy took longer than ${waitMs} ms`);
       if (answer.error !== undefined) throw new Error(answer.error);
       return answer.outcome as SessionMirrorOutcome;
@@ -198,33 +252,38 @@ class SessionCopyThread implements SessionCopier {
     }
   }
 
-  private started(): Worker {
+  /** Hand the thread the oldest pass asked without waiting, once it holds none. */
+  private handOn(): void {
+    if (this.inHand) return;
+    const next = this.queued.shift();
+    if (!next) return;
+    const worker = this.started();
+    this.inHand = next;
+    worker.post({ id: next.id, source: next.source, target: next.target });
+  }
+
+  private started(): CopyWorker {
     if (this.worker) return this.worker;
-    const worker = new Worker(`${CORE}\n${THREAD}`, {
-      eval: true,
-      workerData: { prefixBytes: PREFIX_CHECK_BYTES, measures: MEASURES },
+    const worker = this.start({
+      // A waiting pass answers on its own port, so every answer here is the pass in hand.
+      answered: (answer) => {
+        const ask = this.inHand;
+        if (this.worker !== worker || !ask || ask.id !== answer.id) return;
+        this.inHand = undefined;
+        if (answer.error !== undefined) ask.reject(new Error(answer.error));
+        else ask.resolve(answer.outcome as SessionMirrorOutcome);
+        this.handOn();
+      },
+      lost: (why) => {
+        if (this.worker !== worker) return;
+        this.worker = undefined;
+        const asked = [...(this.inHand ? [this.inHand] : []), ...this.queued.splice(0)];
+        this.inHand = undefined;
+        // Every pass asked before the thread stopped fails with it, as one
+        // already handed to it would; the next pass starts another thread.
+        for (const ask of asked) ask.reject(new Error(why));
+      },
     });
-    // It holds nothing open between passes: a process that ends mid-pass
-    // leaves the copy a prefix, which the next run's first pass extends.
-    worker.unref();
-    worker.on("message", (answer: Answer) => {
-      const waiter = this.waiting.get(answer.id);
-      if (!waiter) return;
-      this.waiting.delete(answer.id);
-      if (answer.error !== undefined) waiter.reject(new Error(answer.error));
-      else waiter.resolve(answer.outcome as SessionMirrorOutcome);
-    });
-    const lost = (why: string) => {
-      if (this.worker !== worker) return;
-      this.worker = undefined;
-      const waiting = [...this.waiting.values()];
-      this.waiting.clear();
-      // The next pass starts another thread.
-      for (const waiter of waiting) waiter.reject(new Error(why));
-    };
-    worker.on("error", (error) => lost(error.message));
-    // i18n-exempt: a line in the app's own log, read in English like its others
-    worker.on("exit", () => lost("the transcript copy thread stopped"));
     this.worker = worker;
     return worker;
   }
