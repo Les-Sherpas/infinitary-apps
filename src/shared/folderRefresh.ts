@@ -50,12 +50,25 @@ export const fetchFailureSchema = z.object({
 });
 export type FetchFailure = z.infer<typeof fetchFailureSchema>;
 
+/**
+ * How `git status` failed when the host read whether a project's folder has
+ * uncommitted edits (INF-14995): git's own line, with any sign-in in an
+ * address taken out (`statusFailure`). A status that failed says nothing
+ * about edits, so such a folder is `unreadable`, never `dirty`.
+ */
+export const statusFailureSchema = z.object({
+  said: z.string().optional(),
+});
+export type StatusFailure = z.infer<typeof statusFailureSchema>;
+
 /** A refused refresh: the typed cause, and what the host read before it stopped. */
 export type FolderRefreshRefusal = {
   refreshed: false;
   cause: FolderRefreshCause;
   /** How the fetch failed, on `fetch-failed` alone. */
   fetch?: FetchFailure;
+  /** How `git status` failed, on `unreadable` when that read is what failed. */
+  status?: StatusFailure;
   /** The branch work goes into, when it was read. */
   branch?: string;
   /** That branch as last fetched from origin, when it was read. */

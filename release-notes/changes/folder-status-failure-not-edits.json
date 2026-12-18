@@ -1,0 +1,18 @@
+{
+  "entries": [
+    {
+      "id": "folder-status-failure-not-edits",
+      "kind": "fix",
+      "area": "projects",
+      "title": "After a merge, a project folder that could not be read no longer reads as having uncommitted edits",
+      "body": "When your project's folder could not be read after a merge, for example because its settings marked it as a folder with no files checked out, Infinitary said it had edits that were not committed. Activity now says the folder could not be read, and the task Infinitary starts to bring the folder up to date gets the error message, with no sign-in or token in it. At app start, such a folder is left as it is, like any folder that cannot be read.",
+      "picture": {
+        "dark": "folder-status-failure-not-edits-dark.webp",
+        "light": "folder-status-failure-not-edits-light.webp",
+        "alt": "Activity after a merge, with a line saying the project's folder was not brought up to date because git could not read it, and the task Infinitary started to do it"
+      },
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

@@ -1,4 +1,4 @@
-import { type FetchFailure, folderRefreshWords } from "@shared/folderRefresh";
+import { type FetchFailure, folderRefreshWords, type StatusFailure } from "@shared/folderRefresh";
 import type { InPlaceFacts, InPlacePull } from "@shared/routingPolicy";
 import { appTool } from "../axi/appToolWords";
 
@@ -42,6 +42,10 @@ export function renderFolderRepairBrief(
     `- Why it was not brought up to date: ${folderRefreshWords(facts.cause)}`,
     // i18n-exempt: served to the repair's crewmate
     ...(facts.fetch ? [`- How the fetch failed: ${fetchFailureWords(facts.fetch)}`] : []),
+    // i18n-exempt: served to the repair's crewmate
+    ...(facts.status
+      ? [`- How reading the folder failed: ${statusFailureWords(facts.status)}`]
+      : []),
   ];
   if (facts.cause === "missing") {
     const workdir = facts.workdir
@@ -112,6 +116,14 @@ export function fetchFailureWords(fetch: FetchFailure): string {
     other: "git failed in another way",
   }[fetch.kind];
   return fetch.said ? `${how}; git said: ${fetch.said}` : how;
+}
+
+/** How git status failed on the folder, for the repair's crewmate (INF-14995). */
+export function statusFailureWords(status: StatusFailure): string {
+  // i18n-exempt: served to the repair's crewmate, in its brief and the update it is told
+  return status.said
+    ? `git status failed; git said: ${status.said}`
+    : "git status failed and said nothing";
 }
 
 /** What found the folder, opening the repair brief's account (INF-572). */

@@ -25,7 +25,7 @@ import {
   resolveCommit,
   reviewDiffBase,
 } from "./changeReading";
-import { fetchFailure } from "./fetchFailure";
+import { fetchFailure, statusFailure } from "./fetchFailure";
 import { forgeAuthRequired } from "./forgeAuth";
 import {
   APP_GIT_EMAIL,
@@ -993,21 +993,30 @@ export class WorkspaceService {
       branch,
       ...(remote ? { remote } : {}),
     });
-    const check = async (): Promise<{ head: string } | { cause: FolderRefreshCause }> => {
+    const check = async (): Promise<
+      { head: string } | { cause: FolderRefreshCause; status?: FolderRefreshRefusal["status"] }
+    > => {
       const current = await git(repoDir, ["symbolic-ref", "--quiet", "--short", "HEAD"]).catch(
         () => "",
       );
       if (!current) return { cause: "detached" };
       if (current !== branch) return { cause: "other-branch" };
-      if (await git(repoDir, ["status", "--porcelain"]).catch(() => "dirty")) {
-        return { cause: "dirty" };
-      }
+      const edits = await git(repoDir, ["status", "--porcelain"]).then(
+        (porcelain) => ({ porcelain }),
+        (caught: unknown) => ({ failed: statusFailure(caught) }),
+      );
+      // A status that failed says nothing about edits (INF-14995).
+      if ("failed" in edits) return { cause: "unreadable", status: edits.failed };
+      if (edits.porcelain) return { cause: "dirty" };
       const head = await resolveCommit(repoDir, `refs/heads/${branch}`);
       return head ? { head } : { cause: "unreadable" };
     };
     const tracked = () => resolveCommit(repoDir, `refs/remotes/origin/${branch}`);
     const before = await check();
-    if ("cause" in before) return fail(before.cause, await tracked());
+    if ("cause" in before) {
+      const { cause, ...read } = before;
+      return { ...fail(cause, await tracked()), ...read };
+    }
     if (reach && /^[0-9a-f]{40,64}$/.test(reach) && (await isAncestor(repoDir, reach, before.head)))
       return { refreshed: true };
     try {
@@ -1072,13 +1081,25 @@ export class WorkspaceService {
       outcome: "refused",
       refusal: { refreshed: false, cause, branch, remote },
     });
-    const dirty = async () =>
-      !!(await git(repoDir, ["status", "--porcelain"]).catch(() => "dirty"));
-    if (await dirty()) return refused("dirty");
+    // Whether the folder has edits, or null when git status could not read
+    // it: a folder that cannot be read, never one with edits (INF-14995).
+    const edits = () =>
+      git(repoDir, ["status", "--porcelain"]).then(
+        (porcelain) => Boolean(porcelain),
+        (caught: unknown) => {
+          console.warn(
+            `[workspace] reading ${repoDir} at start: git status failed, ${statusFailure(caught).said ?? "git said nothing"}`,
+          );
+          return null;
+        },
+      );
+    const found = await edits();
+    if (found === null) return { outcome: "unread" };
+    if (found) return refused("dirty");
     if (!(await isAncestor(repoDir, head, remote))) return refused("diverged");
     if (
       !(await onBranch()) ||
-      (await dirty()) ||
+      (await edits()) !== false ||
       (await resolveCommit(repoDir, `refs/heads/${branch}`)) !== head
     ) {
       return refused("changed");

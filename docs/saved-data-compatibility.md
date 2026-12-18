@@ -1196,3 +1196,11 @@ A folder repair's `in_place` facts and the merged task's `data.folderRefresh` no
 Both live in JSON the records already hold, so no migration adds it, and a repair filed before it has none and its brief says nothing of the fetch.
 An older build's shape schema strips `fetch` on read and reads the repair as before; a later refusal it records writes the facts without it.
 The format revision stays at 1.
+
+## How a folder's git status failed
+
+A folder repair's `in_place` facts and the merged task's `data.folderRefresh` note may carry an optional `status`: git's own line when git status could not read the folder after a merge, with any sign-in taken out (`docs/task-record.md`, "A folder a merge left behind").
+Such a refusal's cause is `unreadable`, a value every build knows, so an older build reads the cause as before.
+Both live in JSON the records already hold, so no migration adds it, and a refusal recorded before it has none.
+An older build's shape schema strips `status` on read and reads the repair as before; a later refusal it records writes the facts without it.
+The format revision stays at 1.
