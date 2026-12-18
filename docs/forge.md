@@ -1139,6 +1139,10 @@ The crew chooses its wording from the destination project's instructions; fork m
 A merge card's click, for the task's own change or a reviewed pull request, reads the merges the project allows where it lives right before anything is sent (`wayToSend`, `src/core/forge/mergeWays.ts`), and picks one (`changeMergeWay`): a squash where allowed, otherwise a rebase merge, then a merge commit.
 A project that allows none of them holds the merge with nothing sent, and the click's answer names the project's settings to change.
 `putIn` has no way of its own to fall back on: every caller passes the way it read, and GitHub and GitLab refuse one that was not read.
+GitHub's answer to a rebase merge names only the last commit it wrote, so `putIn` then reads the repository's activity (`GET .../activity?activity_type=pr_merge`) for the pull request merge whose new commit is that one, and names the commit the default branch stood at before it (`MergeAnswer.from`, `GitHubForge.rebaseStart`); project files count every commit between the two (docs/project-files.md, "Which text runs").
+It reads again after 0.25, 0.5 and 1 second while GitHub has not listed the merge (`ACTIVITY_READ_DELAYS_MS`), and never takes a merge queue's entry, which can carry other pull requests' commits.
+A read that fails, or never lists the merge, leaves the start out and still answers the merge.
+Evidence: `providers/github/merge.test.ts` holds the read over every listing of up to three entries of four kinds and five failed reads, and `src/core/projectFiles/githubRebaseApproval.git.test.ts` rebase-merges throwaway projects the way GitHub does and reads their project files.
 The verified story supplies the fork’s squash text without renaming the contributor’s request.
 An edit to the contributor’s title, their description or the review story comment needs a new squash reconciliation; it rewrites none of them.
 The captain's click merges the reviewed version as its own pull request, under the crew's title, except where it joins the next batch ("An outside pull request in a batch"): another pull request named by number joins no batch.
