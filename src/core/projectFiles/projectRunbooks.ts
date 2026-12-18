@@ -34,7 +34,7 @@ import {
  * brings is offered, off. Add it copies the version its card showed into a
  * kept copy, and only kept copies serve. A later version replaces the kept
  * copy only when every commit that touched its folder landed through a
- * merge the captain clicked (`ProjectFileRules`' rule); any other waits for
+ * merge that counts as the captain's (`ProjectFileRules`' rule); any other waits for
  * Apply while the kept copy serves. A copy serves only its own project, so
  * a move puts it back to offered, off, and a removed repository's copies go.
  */
@@ -278,7 +278,7 @@ export class ProjectRunbooks {
    * runbook folder, keeps a merged change to an added one, waits on any
    * other, and answers the faults of what it holds back. `approved` says
    * whether every commit since `from` touching `paths` landed through a
-   * merge the captain clicked.
+   * merge that counts as the captain's.
    */
   async read(
     repo: { id: string; name: string; path: string },

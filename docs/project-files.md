@@ -154,7 +154,7 @@ The captain's Add it copies the version the card showed into the data folder (`<
 A version that landed since the card went up is not the one it adds.
 The card outlives a restart of the app, so what it showed is saved beside the switches; a card out of date adds nothing and says so in the feed.
 
-A later version replaces the kept copy at once only when every commit that touched the runbook's folder since the kept one landed through a merge the captain clicked, the rules' own rule ("Which text runs").
+A later version replaces the kept copy at once only when every commit that touched the runbook's folder since the kept one landed through a merge that counts as the captain's, the rules' own rule ("Which text runs").
 Any other change waits for Apply in Settings → Runbooks, which shows each changed file Before and After; the kept copy serves meanwhile, and Apply is refused when the change moved since.
 The phone's Runbooks page shows the same text beside its Apply, and the first mate's `app_state` names the changed files without it.
 A change that landed while the add card was up is judged the same way at the next look, since Add it adds the version the card showed.
