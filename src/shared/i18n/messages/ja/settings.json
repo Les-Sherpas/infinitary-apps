@@ -1194,6 +1194,7 @@
   "settingsIntegrationsConnectionsTitle": "接続",
   "settingsIntegrationsCopying": "コピー中...",
   "settingsIntegrationsData": "データ",
+  "settingsIntegrationsDestructive": "破壊的",
   "settingsIntegrationsDirectionYesCount": {
     "plural": "count",
     "other": "{count}件の方針"
@@ -1203,6 +1204,23 @@
   "settingsIntegrationsDirectionYesProject": "{project}",
   "settingsIntegrationsDirectionYeses": "あなたの方針で許可済み",
   "settingsIntegrationsDirectionYesesNote": "乗組員の書き込みは、その内容を言葉で認める方針を挙げたとき、確認なしで実行されます。",
+  "settingsIntegrationsFind": "操作を検索",
+  "settingsIntegrationsFindNone": "一致する操作はありません。",
+  "settingsIntegrationsFindPlaceholder": "名前または語句",
+  "settingsIntegrationsGroupAddedLater": "後から追加: {rule}",
+  "settingsIntegrationsGroupAllDestructive": "破壊的な操作はそれぞれ個別のルールのままです。各行で設定してください",
+  "settingsIntegrationsGroupChanges": "変更",
+  "settingsIntegrationsGroupDestructive": {
+    "plural": "count",
+    "other": "破壊的な{count}件は個別のルールのまま"
+  },
+  "settingsIntegrationsGroupMixed": "混在：{count}件中{allowed}件を許可",
+  "settingsIntegrationsGroupNoneOn": "このグループの承認方法を変更するには、操作をオンにしてください",
+  "settingsIntegrationsGroupNote": "このグループのすべての操作を設定します（破壊的な操作を除く）",
+  "settingsIntegrationsGroupNoteSends": "送信はほかの人に届くため、すべて「確認する」に設定します。許可するときは各行で個別に設定してください",
+  "settingsIntegrationsGroupReads": "読み取り",
+  "settingsIntegrationsGroupRuleLabel": "{group}：{rule}",
+  "settingsIntegrationsGroupSends": "送信",
   "settingsIntegrationsHomeLine": {
     "plural": "count",
     "other": "一等航海士のコンピュータです。どのコンピュータの一等航海士と乗組員も、このサインインで {hosts} に届きます。"

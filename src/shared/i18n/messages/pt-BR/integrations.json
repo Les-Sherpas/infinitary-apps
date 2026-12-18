@@ -126,6 +126,8 @@
   "integrationsGoogleTurnOnSteps": "Toque em Ativar no Google Cloud e depois em Next e Enable na página do Google. O Infinitary verifica de novo quando você voltar.",
   "integrationsGoogleWithoutDrive": "Drive, Documentos e Planilhas não adicionados",
   "integrationsGoogleWithoutDriveDetail": "Seu login do Google deixa de fora o Drive, o Documentos e o Planilhas. O Gmail e a Agenda continuam funcionando. Para adicioná-los, faça login de novo e toque em Select all na página do Google.",
+  "integrationsGroupNone": "{name} não tem nesse grupo ações que um toque define.",
+  "integrationsGroupSendsAsk": "Um envio chega a outras pessoas, então tocar num grupo só define envios como “Pergunta a você”. Permita um envio na própria linha.",
   "integrationsMcpAdd": "Adicionar {name}",
   "integrationsMcpBlocked": "Bloqueado pela sua organização",
   "integrationsMcpBlockedDetail": "A política da sua organização não permite este servidor MCP, então ele não inicia. As chaves e o login dele são mantidos. Remova-o ou peça à sua organização que o permita.",

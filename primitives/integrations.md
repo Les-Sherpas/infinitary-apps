@@ -47,13 +47,13 @@ An integration keeps a key it signs in with, and each key an MCP server's Runs l
 
 ## Authority
 
-- Every connection's actions start at Asks you (`ask`), including existing connections, until the captain chooses Always allow (`allow`); Off is `never` (INF-950).
+- Every connection's actions start at Asks you (`ask`), including existing connections, until the captain chooses Always allow (`allow`) on the action or on its Reads or Changes group line, whose standing rule an added tool takes (`docs/integrations.md`, "Group rules"); Off is `never` (INF-950).
 - The service keeps a reasoned call and raises its own card with caller, action, effect, description, exact checked input and the attributed agent reason.
 - Always allow runs and saves the grant its card offered: the whole action, or as Always allow here one place, which then covers every caller's later call there (`IntegrationAsk.always`); Only this time runs once without a grant, and Not now refuses without running the call; outward actions highlight Only this time.
 - The minus leaves the ask and host operation row pending without granting, refusing or notifying an outcome.
 - The click consumes the ask before the call and delivers its outcome once through `write-answered`.
-- Grants live per connection reference and action in `action-approvals.json`, beside the older strict settings file, and Always allow here's places in `place-approvals.json`; both end on Settings changes, connection replacement, another account or a changed MCP description/read-only mark, and a place also on its Remove in Settings.
-- The captain-only `integration-action-rule` catalog line changes Asks you or Always allowed; the existing switch remains Off.
+- Grants live per connection reference and action in `action-approvals.json`, beside the older strict settings file, and Always allow here's places in `place-approvals.json`; both end on Settings changes, connection replacement, another account or a changed MCP description, read-only mark or destructive mark, and a place also on its Remove in Settings.
+- The captain-only `integration-action-rule` catalog line changes one action's Asks you or Always allowed, and the captain-only `integration-group-rule` line sets a whole Reads, Changes or Sends group, leaving tools the server marks destructive alone; the existing switch remains Off.
 - The first mate's held call waits on the row the host files for its approval card, and its outcome wakes it once.
 - A panel's held call waits the same way, marked `by: "panel"`, with its manifest's why as its reason; one stands per panel and action at a time (`PanelAsks`), and its outcome wakes nobody: the panel's line offers Ask again.
 - A panel reaches only the connections, actions and events its manifest names; anything else is refused in one wording (`undeclaredIntegrationMessage`), and its calls spend no task's or seat's allowance.

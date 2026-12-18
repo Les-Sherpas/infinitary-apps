@@ -7,6 +7,7 @@ import {
   INTEGRATION_NOTICES,
   type IntegrationAppChoice,
   type IntegrationApprovalChoice,
+  type IntegrationEffect,
   type IntegrationKind,
   type IntegrationPlacesView,
   type IntegrationRule,
@@ -88,6 +89,7 @@ import {
   READER_WORDS,
   type ReaderRule,
 } from "./readerReach";
+import { grantRule, pressGroup } from "./rulePresses";
 import { writeRules } from "./ruleWrites";
 import { type PlacedCall, placedLine, screenCall, stillHeld } from "./screenCall";
 import {
@@ -1097,12 +1099,11 @@ Do not repeat this call; read ${name} to check what happened first.`
   }
 
   private allowed(row: Row, spec: IntegrationActionSpec, reads = this.options.store.ruleReads()) {
-    return this.yeses.ruleAllows(row.ref, spec, reads) || placeAsks(reads, row, spec);
+    return this.yeses.settingsAllow(row.ref, spec, reads) || placeAsks(reads, row, spec);
   }
 
   private grant(row: Row, spec: IntegrationActionSpec, allowed: boolean): IntegrationsView {
-    writeRules(this.options.store, row.ref, [spec], allowed);
-    if (allowed) chooseAsks(this.options.store, row, spec, false);
+    grantRule(this.options.store, this.yeses, row, spec, allowed);
     return this.changed();
   }
 
@@ -1126,6 +1127,21 @@ Do not repeat this call; read ${name} to check what happened first.`
     // Kept before the grant goes, so no reading between them finds the place asking.
     if (!allowed) chooseAsks(this.options.store, row, spec, true);
     const view = this.grant(row, spec, allowed);
+    this.options.ruleChanged?.();
+    return view;
+  }
+
+  /** Captain-only, like `setRule`: one press on a connection's group line (`pressGroup`). */
+  setGroupRule(
+    id: string,
+    effect: IntegrationEffect,
+    allowed: boolean,
+    expected?: string,
+  ): IntegrationsView {
+    const row = this.byId(id);
+    const press = { effect, allowed, expected, name: this.names.rowName(row) };
+    pressGroup(this.options.store, this.yeses, row, press);
+    const view = this.changed();
     this.options.ruleChanged?.();
     return view;
   }
@@ -1293,6 +1309,7 @@ Do not repeat this call; read ${name} to check what happened first.`
     const allowed = after.connection.actions.filter((spec) => this.allowed(after, spec, reads));
     writeRules(this.options.store, after.ref, allowed, false);
     this.yeses.forgetConnection(after.ref);
+    this.yeses.forgetGroups(after.ref);
     const view = this.changed();
     this.options.ruleChanged?.();
     return view;
@@ -1717,6 +1734,7 @@ Do not repeat this call; read ${name} to check what happened first.`
       ...(row.connection.outOfCredits ? { outOfCredits: true as const } : {}),
       ...(row.binding.client ? { client: row.binding.client() } : {}),
       ...(row.binding.asksItself ? { asker: row.binding.asksItself.name } : {}),
+      groupRules: [...(reads.groupRules()[row.ref]?.allow ?? [])],
       actions: row.connection.actions.map((spec) => {
         const enabled = !row.settings.off?.includes(spec.name);
         const kept = this.keeps.keptFor(row.ref, spec.name, reads);
@@ -1724,6 +1742,7 @@ Do not repeat this call; read ${name} to check what happened first.`
           name: spec.name,
           label: spec.label,
           effect: spec.effect,
+          ...(spec.destructive ? { destructive: true as const } : {}),
           enabled,
           rule: integrationRule(this.allowed(row, spec, reads), enabled),
           ...(kept ? { placeKept: { asker: kept.asker, label: kept.label, at: kept.at } } : {}),

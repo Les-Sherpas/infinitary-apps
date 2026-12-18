@@ -37,6 +37,7 @@ import {
   integrationAddHowSchema,
   integrationClientFileSchema,
   integrationConfigureSchema,
+  integrationEffectSchema,
   integrationIdSchema,
   integrationKindSchema,
   integrationMcpAddSchema,
@@ -503,6 +504,22 @@ export const signInChannels = {
     request: z.tuple([
       integrationIdSchema,
       integrationActionNameSchema,
+      z.boolean(),
+      z.string().length(64).optional(),
+    ]),
+    response: integrationsViewSchema,
+  },
+  // One press on a connection's group line (docs/integrations.md, "Group
+  // rules"): every action of the effect the place does not mark
+  // destructive, and the standing rule a tool added later takes. A send's
+  // group takes Asks you only.
+  "inf:integrations:group-rule": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([
+      integrationIdSchema,
+      integrationEffectSchema,
       z.boolean(),
       z.string().length(64).optional(),
     ]),

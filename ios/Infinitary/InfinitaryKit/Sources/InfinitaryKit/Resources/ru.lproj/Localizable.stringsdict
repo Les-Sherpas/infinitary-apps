@@ -4483,6 +4483,26 @@
       <string>%1$ld указания</string>
     </dict>
   </dict>
+  <key>settingsIntegrationsGroupDestructive</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld разрушительное сохраняет своё правило</string>
+      <key>few</key>
+      <string>%1$ld разрушительных сохраняют свои правила</string>
+      <key>many</key>
+      <string>%1$ld разрушительных сохраняют свои правила</string>
+      <key>other</key>
+      <string>%1$ld разрушительного сохраняют свои правила</string>
+    </dict>
+  </dict>
   <key>settingsIntegrationsHomeLine</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
