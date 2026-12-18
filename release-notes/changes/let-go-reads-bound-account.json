@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "let-go-reads-bound-account",
+      "kind": "fix",
+      "area": "subscriptions",
+      "title": "Work on another computer no longer moves off a Claude account it already left",
+      "body": "When a task on a computer that runs your work moved from a Claude account that ran out to another account there, the app could go on counting it on the account it left. Each time you sent it a message, it moved the task again and its card said the account had run out. The app now counts each task on the account its conversation last used there.",
+      "noPicture": "No view changes; the fix stops extra moves and run-out cards that came from a wrong reading of the account.",
+      "noDocsSite": "The Subscriptions page already says tasks move only when an account there runs out; this fix makes that hold.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
