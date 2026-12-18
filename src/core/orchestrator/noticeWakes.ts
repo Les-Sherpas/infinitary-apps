@@ -44,7 +44,6 @@ import type {
   PressureMachine,
   PressureTaskShare,
 } from "../placed/resourcePressure";
-import { CONTEXT_CONTINUE_TEXT } from "./crewRenewals";
 import { type SentBackFacts, sentBackLine } from "./deliveryWakes";
 import { critiqueFindingsWords } from "./planCritiqueWords";
 import { readerSavedAnswer } from "./readerData";
@@ -1038,6 +1037,17 @@ export const NOTICE_WORDS: KindWords<NoticeFacts> = {
   "seat-moved": (facts) => renderSeatMoved(facts),
   "model-unasked": (facts) => renderModelUnasked(facts),
 };
+
+/**
+ * The message a conversation that replaced one the context limit failed
+ * opens on, when the failed turn carried nothing but the brief; a crewmate's
+ * turn after the record's Switch now (`CrewTurns.carryOn`); and the end of a
+ * move's wake when its crewmate goes on. It lives here, not in
+ * `crewRenewals`, because that module reaches `wakes`, which spreads these
+ * words: importing it from here would start that cycle from this side.
+ */
+export const CONTEXT_CONTINUE_TEXT =
+  "Carry on with your task from where its record shows it stands.";
 
 /** The words naming runs that kept their places, which the crewmate re-claims on reading. */
 // i18n-exempt: a wake served to the crewmate, never shown to a person
