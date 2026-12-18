@@ -34,6 +34,13 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<{
       "src/core/workspace/workspaceService.test.ts",
     ],
   },
+  {
+    owns: (path) => path === "src/core/workspace/managedCheckout.ts",
+    readers: [
+      "src/core/orchestrator/inPlaceWork.folders.test.ts",
+      "src/core/workspace/managedCheckoutRefresh.test.ts",
+    ],
+  },
   // The tests that route a task again off a model that left every level reach
   // its owner three hops away, through crewHarness or placedHome and CrewSupervisor.
   {
