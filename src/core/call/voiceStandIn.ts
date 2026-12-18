@@ -122,16 +122,20 @@ export class VoiceStandIn {
     return callId;
   }
 
-  /** The provider wrote out what the captain said. */
-  hears(words: string): void {
+  /** The provider wrote out what the captain said, in the turn `item` names when given. */
+  hears(words: string, item?: string): void {
     this.speak([
-      { type: "conversation.item.input_audio_transcription.completed", transcript: words },
+      {
+        type: "conversation.item.input_audio_transcription.completed",
+        transcript: words,
+        ...(item ? { item_id: item } : {}),
+      },
     ]);
   }
 
-  /** The provider took the captain's turn into the conversation. */
-  takesTurn(): void {
-    this.speak([{ type: "input_audio_buffer.committed" }]);
+  /** The provider took the captain's turn into the conversation, naming it `item` when given. */
+  takesTurn(item?: string): void {
+    this.speak([{ type: "input_audio_buffer.committed", ...(item ? { item_id: item } : {}) }]);
   }
 
   /** The voice speaks these words, as audio with its transcript. */

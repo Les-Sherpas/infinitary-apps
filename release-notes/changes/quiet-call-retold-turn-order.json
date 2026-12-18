@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "quiet-call-retold-turn-order",
+      "reason": "A reopened call session is now retold the voice's own reply when the provider wrote out the person's words after it; this completes the unreleased quiet-voice-calls change, whose note already says the conversation carries over."
+    }
+  ]
+}
