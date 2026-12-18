@@ -1,12 +1,8 @@
-import type { DependencyInstall } from "../workspace/workspaceService";
 import { describe, expect, it, vi } from "vitest";
-import {
-  computerMoveHome,
-  MINI,
-  REAL_GIT_WAIT,
-} from "../../../tests/helpers/computerMoveHome";
+import { computerMoveHome, MINI, REAL_GIT_WAIT } from "../../../tests/helpers/computerMoveHome";
 import { fakeCrewTimersEachTest } from "../../../tests/helpers/crewHarness";
 import { deferred } from "../../../tests/helpers/deferred";
+import type { DependencyInstall } from "../workspace/workspaceService";
 import { CONTEXT_CONTINUE_TEXT } from "./crewRenewals";
 
 // This file chains real git and is not about the utility-QoS clamp, so what

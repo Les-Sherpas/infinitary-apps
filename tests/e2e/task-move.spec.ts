@@ -13,6 +13,7 @@ import { expect, type Page, test } from "@playwright/test";
 import { joinHome } from "../../src/core/helper/join";
 import { cancelWhyRefusal } from "../../src/core/orchestrator/cancelledOnCard";
 import { CONTEXT_CONTINUE_TEXT } from "../../src/core/orchestrator/crewRenewals";
+import { crewmateRestartText } from "../../src/core/orchestrator/crewSession";
 import { captainTurn, renderWake } from "../../src/core/orchestrator/wakes";
 import { catalogRefreshesSettled } from "../../src/core/pi/modelRuntime";
 import { HERE } from "../../src/shared/deviceNames";
@@ -204,7 +205,10 @@ async function started(page: Page, title: string): Promise<{ key: string; id: st
 
 /** Whether the stand-in served a moved crewmate's own turn on `computer`: the restart words, then the carry-on line. */
 function carriedOn(app: LaunchedApp, computer: string): boolean {
-  const moved = `your task moved to ${computer}`;
+  const [moved = ""] = crewmateRestartText({
+    restart: { from: "earlier", changed: "computer", to: computer },
+    taskKey: "",
+  }).split("\n\n");
   return (app.mockProvider?.requestBodies() ?? []).some((body) => {
     const at = body.lastIndexOf(moved);
     return at >= 0 && body.indexOf(CONTEXT_CONTINUE_TEXT, at) > at;
