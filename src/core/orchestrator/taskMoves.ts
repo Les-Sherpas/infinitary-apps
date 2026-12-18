@@ -3,10 +3,10 @@ import { rm } from "node:fs/promises";
 import { basename, dirname, isAbsolute, join, normalize, sep } from "node:path";
 import { preparedPublicationRemote } from "@shared/contributions";
 import { HERE, PLACE_SAID } from "@shared/deviceNames";
-import { englishOf, type Said, type SaidPart, said, saidPart } from "@shared/i18n/said";
+import { englishOf, type SaidPart, said, saidPart } from "@shared/i18n/said";
 import { namesOffering, offeringKey, parseOfferingKey, type Slot } from "@shared/modelSlots";
 import type { ModelSwitch, ModelSwitchView, SwitchOptions } from "@shared/modelSwitch";
-import { AUTOMATIC_COMPUTER, type ComputerMove, directionQuote } from "@shared/placement";
+import { AUTOMATIC_COMPUTER, type ComputerMove } from "@shared/placement";
 import { PROVIDER_CATALOG } from "@shared/providers";
 import { agoWords, leftBehindLine, moveOutOfReach } from "@shared/recordBar";
 import { RUNS_ON_THIS_MAC } from "@shared/repos";
@@ -22,6 +22,7 @@ import {
   crewmateTempDir,
 } from "../paths";
 import { errorText } from "../personal/errorText";
+import { hoursMoveLine } from "../placed/hoursEnd";
 import type { RoutePreview } from "../routing/router";
 import { LOCAL_MACHINE_ID } from "../session/session";
 import type { TaskRecord } from "../storage/taskRecords";
@@ -1065,7 +1066,12 @@ export class TaskMoves {
       },
       hours
         ? {
-            ...hoursMoveLine(hours, [from, fromName], [to, toName], "asked"),
+            ...hoursMoveLine(
+              hours,
+              computerSaid(from, fromName),
+              computerSaid(to, toName),
+              "asked",
+            ),
             actor: "host",
             feed: true,
           }
@@ -1508,7 +1514,12 @@ export class TaskMoves {
         ...(move.hours && !away
           ? {
               actor: "host" as const,
-              ...hoursMoveLine(move.hours, [move.from, fromName], [move.to, toName], "moved"),
+              ...hoursMoveLine(
+                move.hours,
+                computerSaid(move.from, fromName),
+                computerSaid(move.to, toName),
+                "moved",
+              ),
             }
           : {
               actor: move.by,
@@ -1803,29 +1814,4 @@ type Answer = { ok: true; text: string } | { ok: false; text: string };
 /** This computer fills a saved fact's blank as its catalog part, so every language words it. */
 function computerSaid(id: string, name: string): string | typeof PLACE_SAID.this {
   return id === RUNS_ON_THIS_MAC ? PLACE_SAID.this : name;
-}
-
-/**
- * A move the app asked for the hours in a direction, as Activity and the
- * feed say it, quoting the direction that decided where the answer named
- * one (docs/helper.md, "When the hours in a direction end").
- */
-function hoursMoveLine(
-  hours: { direction?: string },
-  [fromId, fromName]: [string, string],
-  [toId, toName]: [string, string],
-  when: "asked" | "moved",
-): { text: string; said: Said } {
-  const direction = hours.direction ? directionQuote(hours.direction) : undefined;
-  const from = computerSaid(fromId, fromName);
-  const to = computerSaid(toId, toName);
-  const fact =
-    when === "asked"
-      ? direction
-        ? said("placeHoursMoveAsked", { from, to, direction })
-        : said("placeHoursMoveAskedPlain", { from, to })
-      : direction
-        ? said("placeHoursMoved", { from, to, direction })
-        : said("placeHoursMovedPlain", { from, to });
-  return { text: englishOf(fact), said: fact };
 }

@@ -571,7 +571,7 @@ export class HoursEnd {
   }
 
   /** This computer fills a saved fact's blank as its catalog part, so every language words it. */
-  private computerSaid(on: string | null): string | typeof PLACE_SAID.this {
+  private computerSaid(on: string | null): ComputerSaid {
     return on === null ? PLACE_SAID.this : this.host.nameOf(on);
   }
 
@@ -583,4 +583,30 @@ export class HoursEnd {
     this.host.setWatch(record.id, watch, say ? { text: englishOf(fact), said: fact } : undefined);
     this.host.deliver(record.id);
   }
+}
+
+/** A computer as a saved fact's blank takes it: its name, or this computer's catalog part. */
+export type ComputerSaid = string | typeof PLACE_SAID.this;
+
+/**
+ * A move the app asked for the hours in a direction, as Activity and the
+ * feed say it, quoting the direction that decided where the answer named
+ * one (docs/helper.md, "When the hours in a direction end").
+ */
+export function hoursMoveLine(
+  hours: { direction?: string },
+  from: ComputerSaid,
+  to: ComputerSaid,
+  when: "asked" | "moved",
+): { text: string; said: Said } {
+  const direction = hours.direction ? directionQuote(hours.direction) : undefined;
+  const fact =
+    when === "asked"
+      ? direction
+        ? said("placeHoursMoveAsked", { from, to, direction })
+        : said("placeHoursMoveAskedPlain", { from, to })
+      : direction
+        ? said("placeHoursMoved", { from, to, direction })
+        : said("placeHoursMovedPlain", { from, to });
+  return { text: englishOf(fact), said: fact };
 }
