@@ -5,6 +5,7 @@ import type { AgyScenario } from "../../../tests/helpers/agyStandIn";
 import { codingSpec } from "../../../tests/helpers/codingSession";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import type { ModelSession, ThinkingLevel } from "../session/session";
+import type { AntigravitySessionDeps } from "./antigravitySession";
 import { createAntigravitySessionFactory } from "./session";
 
 /**
@@ -69,7 +70,12 @@ function program(scenario: AgyScenario) {
   return { home, launch, settings };
 }
 
-async function openCoding(scenario: AgyScenario, model: string, thinking: ThinkingLevel) {
+async function openCoding(
+  scenario: AgyScenario,
+  model: string,
+  thinking: ThinkingLevel,
+  onLevels?: AntigravitySessionDeps["onLevels"],
+) {
   const agy = program(scenario);
   const personHome = join(agy.home, "person");
   const cwd = join(agy.home, "project");
@@ -80,6 +86,7 @@ async function openCoding(scenario: AgyScenario, model: string, thinking: Thinki
     cancelGraceMs: 2_000,
     home: personHome,
     launch: agy.launch,
+    ...(onLevels ? { onLevels } : {}),
   });
   const session = await factory.open(
     codingSpec({
@@ -104,5 +111,62 @@ describe("an Antigravity conversation switched off the program's model", () => {
     const { session, settings } = await openCoding(onNeon(), FLASH.id, "xhigh");
     expect(session.modelRef()).toEqual({ provider: "google-antigravity", id: FLASH.id });
     expect(settings()).toEqual(["model=gemini-3-flash"]);
+  });
+});
+
+/**
+ * Intent: outside issue #997 and #982's thinking-level ask (INF-11388 part 2):
+ * a session hands each model's thinking menu it read to the Models board, at
+ * open for the program's model and after the switch for the chosen one.
+ */
+describe("an Antigravity conversation's thinking menus", () => {
+  it("hands over the opening model's levels and the chosen model's after the switch", async () => {
+    const heard: [string, unknown][] = [];
+    await openCoding(onNeon(), CARBON.id, "xhigh", (_account, model, capabilities) => {
+      heard.push([model, capabilities]);
+    });
+    expect(heard).toEqual([
+      [NEON.id, { levels: ["low", "medium", "high", "xhigh"] }],
+      [CARBON.id, { levels: ["low", "medium", "high"] }],
+    ]);
+  });
+
+  it("gives a switch the program ignored to the model its list names, never the chosen one", async () => {
+    const heard: [string, unknown][] = [];
+    await expect(
+      openCoding(
+        { ...onNeon(), ignoreModelSets: 1 },
+        CARBON.id,
+        "xhigh",
+        (_account, model, capabilities) => {
+          heard.push([model, capabilities]);
+        },
+      ),
+    ).rejects.toThrow();
+    expect(heard).toEqual([
+      [NEON.id, { levels: ["low", "medium", "high", "xhigh"] }],
+      [NEON.id, { levels: ["low", "medium", "high", "xhigh"] }],
+    ]);
+  });
+
+  it("hands over the chosen model's levels when the switch's option list comes as an update", async () => {
+    const heard: [string, unknown][] = [];
+    const scenario = {
+      ...onNeon(),
+      bareConfigReplies: true as const,
+      optionUpdateOnSet: true as const,
+    };
+    await openCoding(scenario, CARBON.id, "xhigh", (_account, model, capabilities) => {
+      heard.push([model, capabilities]);
+    });
+    expect(heard).toContainEqual([CARBON.id, { levels: ["low", "medium", "high"] }]);
+  });
+
+  it("hands over the model's own fixed entry for a model that offers no level", async () => {
+    const heard: [string, unknown][] = [];
+    await openCoding(onNeon(), FLASH.id, "xhigh", (_account, model, capabilities) => {
+      heard.push([model, capabilities]);
+    });
+    expect(heard.at(-1)).toEqual([FLASH.id, { levels: [], fixed: "default" }]);
   });
 });

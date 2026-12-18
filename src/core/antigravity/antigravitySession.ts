@@ -5,6 +5,7 @@ import type { ShellAuditBody } from "@shared/auditEvents";
 import type { CutOff } from "@shared/authFailure";
 import type { FmUsage } from "@shared/events";
 import * as m from "@shared/i18n/messages.generated";
+import type { ReasoningCapabilities } from "@shared/modelSlots";
 import { FIRSTMATE_SESSION_ID } from "@shared/observe";
 import { keepsOneAccount } from "@shared/providers";
 import type { Reasoning } from "@shared/reasoning";
@@ -37,6 +38,7 @@ import {
   type OfferedModel,
   openingThinking,
   type ThinkingChoice,
+  thinkingCapabilitiesOf,
   thinkingChoiceOf,
   toolArgsOf,
   toolNameOf,
@@ -186,6 +188,11 @@ export type AntigravitySessionDeps = {
   accountFolder?: (accountId: string) => string | undefined;
   /** The models the program offered when a conversation opened, for the account's own list. */
   onOffered?: (accountId: string, models: readonly OfferedModel[]) => void;
+  /**
+   * The thinking menu a full option list named for one model, by that
+   * model's id, for the account's Models board (`AntigravityOffers.noteLevels`).
+   */
+  onLevels?: (accountId: string, modelId: string, capabilities: ReasoningCapabilities) => void;
   /**
    * A turn started (true) or ended (false), once each, so the allowance is
    * read while work runs (`AntigravityAllowance.turnStarted`).
@@ -739,6 +746,10 @@ export class AntigravitySession implements ModelSession {
         ? this.startup.levels
         : new Map<string, ThinkingChoice | undefined>();
     levels.set(live.sessionId, thinkingChoiceOf(opened));
+    // The opening answer's option list names the program's current model's levels.
+    if (choice.current && isRecord(opened) && Array.isArray(opened.configOptions)) {
+      this.heardLevels(choice.current, levels.get(live.sessionId));
+    }
     const said = {
       get current() {
         return models.get(live.sessionId);
@@ -758,14 +769,21 @@ export class AntigravitySession implements ModelSession {
       // next full option list says the chosen model's. Until one does, none
       // are known and no level is sent; the model runs at its own.
       levels.delete(live.sessionId);
+      let heard = undefined as { model: string; choice: ThinkingChoice | undefined } | undefined;
       await this.setModel(live, chosen.id, (reply) => {
         said.current = this.modelConfigId
           ? (modelChoiceOf(reply).current ?? said.current)
           : chosen.id;
         if (isRecord(reply) && Array.isArray(reply.configOptions)) {
-          levels.set(live.sessionId, thinkingChoiceOf(reply));
+          const choice = thinkingChoiceOf(reply);
+          levels.set(live.sessionId, choice);
+          // A switch the program ignored or moved answers with another
+          // model's list: its levels belong to the model it names, as the
+          // sign-in check reads them.
+          heard = { model: modelChoiceOf(reply).current ?? chosen.id, choice };
         }
       });
+      if (heard) this.heardLevels(heard.model, heard.choice);
     }
     const choiceOfThinking = levels.get(live.sessionId);
     const thinking = openingThinking(
@@ -800,6 +818,12 @@ export class AntigravitySession implements ModelSession {
     }
     this.opened = thinking.reasoning;
     this.serve(chosen);
+  }
+
+  /** Hands the levels a full option list named for one model to the account's Models board. */
+  private heardLevels(modelId: string, choice: ThinkingChoice | undefined): void {
+    if (this.spec.binding.backend !== "antigravity") return;
+    this.deps.onLevels?.(this.spec.binding.accountId, modelId, thinkingCapabilitiesOf(choice));
   }
 
   /** Asks the program for a model, by its model selector when it offers one; `onAnswer` hears its reply. */
@@ -907,10 +931,13 @@ export class AntigravitySession implements ModelSession {
           update.sessionUpdate === "config_option_update" &&
           Array.isArray(update.configOptions)
         ) {
-          this.startup.levels.set(
-            params.sessionId,
-            thinkingChoiceOf({ configOptions: update.configOptions }),
-          );
+          const list = { configOptions: update.configOptions };
+          const choice = thinkingChoiceOf(list);
+          this.startup.levels.set(params.sessionId, choice);
+          // A switch whose full option list arrives as an update instead of
+          // its answer: the levels belong to the model that list names.
+          const named = modelChoiceOf(list).current;
+          if (named) this.heardLevels(named, choice);
         }
       }
       return;
