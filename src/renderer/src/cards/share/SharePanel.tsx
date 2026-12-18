@@ -24,6 +24,7 @@ import { Button, Input, Switch } from "../../design";
 import { useModalKeys } from "../../design/core/modalKeys";
 import { cardStylesheet } from "../prototypeSrcdoc";
 import { useCardLinks } from "./cardLinksView";
+import { sharePreviewPage } from "./previewPage";
 import { useSharePanel } from "./sharePanelStore";
 
 /** The lengths a link may last, in days, as the panel offers them; the allowance caps the list. */
@@ -613,7 +614,7 @@ function PreviewFrame({
         csp: SRCDOC_FRAME_CSP,
         theme,
         style: cardStylesheet(),
-        html: `<div data-share-preview-page data-inf-target="${PREVIEW_PAGE_PART}" style="padding:var(--space-3);display:flow-root"><h1 data-share-preview-title style="font-size:var(--text-md);font-weight:500;margin:0 0 var(--space-3)">${escapeText(preview.title)}</h1>${preview.html}</div>`,
+        html: sharePreviewPage({ title: preview.title, html: preview.html }),
       }),
     [preview.title, preview.html, theme],
   );
@@ -677,15 +678,4 @@ function PreviewFrame({
       }}
     />
   );
-}
-
-/**
- * The bridge reports selected words only inside a marked part, and a plain-text card, a card past the marking limit
- * and the preview's title have none, so the page's wrapper is one part around them all. Part numbers are offsets
- * into the card's markup, so this one can never name a part the card's markup marks.
- */
-const PREVIEW_PAGE_PART = Number.MAX_SAFE_INTEGER;
-
-function escapeText(text: string): string {
-  return text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 }
