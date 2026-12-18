@@ -181,7 +181,7 @@ The links, their owner keys and link keys are kept in `firstmate.db` (docs/saved
 
 ### What came in from the link
 
-A shared card in the app shows how many votes and notes its link has, in words beside Share; pressing it opens From the link, a view beside the card, or over the window's edge where the window has no room beside it.
+A shared card in the app shows how many votes and notes its link has, in words just before its ⋯ menu; pressing it opens From the link, a view beside the card, or over the window's edge where the window has no room beside it.
 The card's own frame draws a count beside each option and the card's buttons a count beside their label, and nothing is ever picked for the person.
 From the link lists every vote with the names of its voters, every note with its place on the card, its replies, Use in my reply and Remove, and what sits on an earlier version.
 It works on open and past cards and in every window; `cards.link-input` opens it from the keyboard.
