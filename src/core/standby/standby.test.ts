@@ -1514,9 +1514,14 @@ describe("turning a copy off while its full copy crosses", () => {
   /** A crew's folders beside two long conversations, each crossing in pieces of its own. */
   function largeRecord(at: Home): void {
     crewFolders(at, 20);
-    const long = '{"type":"assistant","text":"a long answer"}\n'.repeat(250_000);
+    // Each its own words: the copy ends a blob's pieces once it holds that
+    // blob whole, so two alike would take fewer orders as they crossed
+    // together, and the count of a full copy's orders would change run to run.
     for (const task of [0, 1])
-      writeFileSync(join(at.userData, "crewmates", `task-${task}`, "long.jsonl"), long);
+      writeFileSync(
+        join(at.userData, "crewmates", `task-${task}`, "long.jsonl"),
+        `{"type":"assistant","text":"a long answer in task ${task}"}\n`.repeat(250_000),
+      );
   }
 
   function copyTimes(at: Home): Record<string, number> {
