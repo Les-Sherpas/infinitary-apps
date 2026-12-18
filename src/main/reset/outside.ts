@@ -14,7 +14,7 @@ import {
 } from "node:fs";
 import { dirname, join } from "node:path";
 import { promisify } from "node:util";
-import { SKILL_TEXT } from "@core/axi/captainCommands";
+import { SKILL_TEXT } from "@core/axi/skillText";
 import { hostEnv } from "@core/hostEnv";
 import { INFINITARY_COMMAND } from "@core/integrations/commandWords";
 import { removeAll } from "@core/removeWhole";

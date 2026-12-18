@@ -1,5 +1,5 @@
 import type { FolderMove } from "@core/folderMove/due";
-import { type MoveChoice, type MoveDeps, type MoveProgress, runMove } from "@core/folderMove/move";
+import type { MoveChoice, MoveDeps, MoveProgress } from "@core/folderMove/move";
 import { stopOlderCopyNow, type TakeOverDeps, takeOverOlderCopy } from "@core/folderMove/takeOver";
 import type { Service } from "@core/helper/background";
 import { isProfileRetired } from "@core/storage/retiredProfile";
@@ -200,6 +200,8 @@ export async function runHandOver(move: FolderMove, options: HandOverOptions): P
   if (!options.hidden) win.show();
 
   try {
+    // Loaded for a move alone: it reaches the record's code, which a window never opens otherwise.
+    const { runMove } = await import("@core/folderMove/move");
     let choice: MoveChoice | undefined;
     // One take-over per try: a copy that holds the folder again after it is
     // the person's to see, with today's words.

@@ -1,5 +1,5 @@
 import type { BrowserViewer } from "@core/browser/browserViews";
-import { LOCAL_CLIENT } from "@core/connection/connection";
+import { LOCAL_CLIENT } from "@core/connection/connectionTypes";
 import { dialLocalDoor } from "@core/connection/localDoor";
 import {
   HomeLink,

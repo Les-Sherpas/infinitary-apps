@@ -1,13 +1,7 @@
 import { createInterface } from "node:readline";
 import { isatty } from "node:tty";
 import type { FolderMove } from "@core/folderMove/due";
-import {
-  type MoveDeps,
-  type MovePhase,
-  type MoveProgress,
-  type MoveRefusal,
-  runMove,
-} from "@core/folderMove/move";
+import type { MoveDeps, MovePhase, MoveProgress, MoveRefusal } from "@core/folderMove/move";
 import { stopOlderCopyNow, type TakeOverDeps, takeOverOlderCopy } from "@core/folderMove/takeOver";
 import type { Service } from "@core/helper/background";
 import { hostPlatform } from "@core/platform";
@@ -100,6 +94,8 @@ export async function runHandOverInTerminal(
   const stopped = () => end({ reason: "signal", exitCode: 0, lines: [RUN_WORDS.stopped] });
   const progress = stepLines(names, say, options.progressEveryMs ?? PROGRESS_EVERY_MS);
   try {
+    // Loaded for a move alone: it reaches the record's code, which a run starts later anyway.
+    const { runMove } = await import("@core/folderMove/move");
     // One take-over: a copy that holds the folder again after it is the person's to see.
     let tookOver = false;
     for (;;) {
