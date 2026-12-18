@@ -1,5 +1,6 @@
 import type { ServedWakeOrigin } from "@shared/servedFrame";
 import type { EffectiveTaskPolicies, TaskPolicyEdits } from "@shared/taskPolicies";
+import type { HoursEnd } from "../placed/hoursEnd";
 import type { CrewPrograms, ProgramRunner } from "../program/programRunner";
 import type { JobEnds } from "../session/conversationRules";
 import type { TaskRecord } from "../storage/taskRecords";
@@ -82,6 +83,7 @@ export type CrewCore = {
   readonly integrationAsks: IntegrationAsks;
   readonly ladder: IdleLadder;
   readonly moves: TaskMoves;
+  readonly hoursEnd: HoursEnd | undefined;
   readonly overrides: CaptainOverrides;
   readonly placement: TaskPlacement;
   readonly postures: WorkPostures;

@@ -26723,7 +26723,17 @@ ${events}` : prompt;
     unconfirmed: literal(true).optional(),
     listed: literal(true).optional(),
     card: string().min(1).optional(),
-    joined: literal(true).optional()
+    joined: literal(true).optional(),
+    hours: object({ direction: directionChangeTextSchema.optional() }).optional()
+  });
+  object({
+    watched: literal(true).optional(),
+    moved: number().optional(),
+    paused: object({
+      on: string().min(1).nullable(),
+      direction: directionChangeTextSchema.optional(),
+      at: number()
+    }).optional()
   });
   object({
     on: string().min(1).nullable(),

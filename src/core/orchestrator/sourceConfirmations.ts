@@ -80,7 +80,7 @@ export class SourceConfirmations {
       from: fromName,
     });
     const line = { text: englishOf(fact), said: fact, actor: by };
-    this.options.tasks.placement.setComputerMove(taskId, null, line, cancel);
+    this.options.tasks.placement.setComputerMove(taskId, null, line, cancel, true);
     this.host.broadcastCrewCounts();
     return SourceConfirmations.cancelAnswer(handle, fromName, await this.cancel(taskId, cancel));
   }

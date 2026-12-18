@@ -4141,6 +4141,13 @@ placeDirectedRoomWait	computer,direction
 placeHeldRoomWait		
 placeHere		
 placeHoldWait	computer	
+placeHoursMoveAsked	direction,from,to	
+placeHoursMoveAskedPlain	from,to	
+placeHoursMoved	direction,from,to	
+placeHoursMovedPlain	from,to	
+placeHoursPaused	computer,direction	
+placeHoursPausedPlain	computer	
+placeHoursResumed	computer	
 placeModelWait		
 placeNamedModelWait	model	
 placeOn	computer	

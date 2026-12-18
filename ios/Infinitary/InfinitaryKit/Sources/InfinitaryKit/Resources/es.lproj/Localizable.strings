@@ -3987,6 +3987,13 @@
 "placeHeldRoomWait" = "Esperando espacio reservado para otras tareas que están empezando. El trabajo existente se queda donde empezó.";
 "placeHere" = "aquí";
 "placeHoldWait" = "Esperando a que tus directrices permanentes dejen que %1$@ la tome. El trabajo existente se queda donde empezó.";
+"placeHoursMoveAsked" = "Pasa de %2$@ a %3$@ al final de su turno, como dice tu directriz permanente: «%1$@».";
+"placeHoursMoveAskedPlain" = "Pasa de %1$@ a %2$@ al final de su turno: tus directrices permanentes ya no permiten %1$@ ahora.";
+"placeHoursMoved" = "Pasó de %2$@ a %3$@, como dice tu directriz permanente: «%1$@».";
+"placeHoursMovedPlain" = "Pasó de %1$@ a %2$@: tus directrices permanentes ya no permiten %1$@ ahora.";
+"placeHoursPaused" = "En pausa en %1$@ hasta que tu directriz permanente deje que un ordenador la tome: «%2$@». Los mensajes para ella esperan.";
+"placeHoursPausedPlain" = "En pausa en %1$@ hasta que tus directrices permanentes dejen que un ordenador la tome. Los mensajes para ella esperan.";
+"placeHoursResumed" = "Sigue en %1$@: tus directrices permanentes vuelven a permitirla allí.";
 "placeModelWait" = "Esperando una computadora con un modelo que pueda encargarse de esta tarea. El trabajo existente se queda donde empezó.";
 "placeNamedModelWait" = "Esperando una computadora cuyos inicios de sesión ofrezcan %1$@, el modelo que pediste. El trabajo existente se queda donde empezó.";
 "placeOn" = "en %1$@";

@@ -4610,6 +4610,13 @@
     <string name="placeHeldRoomWait">Wartet auf Platz, der für andere startende Aufgaben reserviert ist. Bestehende Arbeit bleibt, wo sie begonnen hat.</string>
     <string name="placeHere">hier</string>
     <string name="placeHoldWait">Wartet, bis deine dauerhaften Vorgaben %1$s die Aufgabe erlauben. Bestehende Arbeit bleibt, wo sie begonnen hat.</string>
+    <string name="placeHoursMoveAsked">Zieht am Ende ihres Zugs von %2$s auf %3$s um, wie deine dauerhafte Vorgabe sagt: „%1$s“.</string>
+    <string name="placeHoursMoveAskedPlain">Zieht am Ende ihres Zugs von %1$s auf %2$s um: deine dauerhaften Vorgaben erlauben %1$s jetzt nicht mehr.</string>
+    <string name="placeHoursMoved">Von %2$s auf %3$s umgezogen, wie deine dauerhafte Vorgabe sagt: „%1$s“.</string>
+    <string name="placeHoursMovedPlain">Von %1$s auf %2$s umgezogen: deine dauerhaften Vorgaben erlauben %1$s jetzt nicht mehr.</string>
+    <string name="placeHoursPaused">Auf %1$s pausiert, bis deine dauerhafte Vorgabe einen Computer die Aufgabe übernehmen lässt: „%2$s“. Nachrichten an sie warten.</string>
+    <string name="placeHoursPausedPlain">Auf %1$s pausiert, bis deine dauerhaften Vorgaben einen Computer die Aufgabe übernehmen lassen. Nachrichten an sie warten.</string>
+    <string name="placeHoursResumed">Läuft auf %1$s weiter: deine dauerhaften Vorgaben erlauben sie dort wieder.</string>
     <string name="placeModelWait">Wartet auf einen Computer mit einem Modell, das diese Aufgabe übernehmen kann. Bestehende Arbeit bleibt, wo sie begonnen hat.</string>
     <string name="placeNamedModelWait">Wartet auf einen Computer, dessen Anmeldungen %1$s anbieten – das Modell, um das du gebeten hast. Bestehende Arbeit bleibt, wo sie begonnen hat.</string>
     <string name="placeOn">auf %1$s</string>

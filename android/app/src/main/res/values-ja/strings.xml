@@ -4455,6 +4455,13 @@
     <string name="placeHeldRoomWait">開始中のほかのタスクのために確保された余裕を待っています。既存の作業は始まった場所に残ります。</string>
     <string name="placeHere">ここで</string>
     <string name="placeHoldWait">方針で %1$s が引き受けられるようになるまで待っています。既存の作業は始まった場所に残ります。</string>
+    <string name="placeHoursMoveAsked">方針「%1$s」に従い、ターンの終わりに %2$s から %3$s へ移ります。</string>
+    <string name="placeHoursMoveAskedPlain">ターンの終わりに %1$s から %2$s へ移ります。方針で今は %1$s が使えなくなりました。</string>
+    <string name="placeHoursMoved">方針「%1$s」に従い、%2$s から %3$s へ移りました。</string>
+    <string name="placeHoursMovedPlain">%1$s から %2$s へ移りました。方針で今は %1$s が使えなくなりました。</string>
+    <string name="placeHoursPaused">方針でコンピューターが引き受けられるようになるまで %1$s で一時停止しています:「%2$s」。このタスクへのメッセージは待機します。</string>
+    <string name="placeHoursPausedPlain">方針でコンピューターが引き受けられるようになるまで %1$s で一時停止しています。このタスクへのメッセージは待機します。</string>
+    <string name="placeHoursResumed">%1$s で続けます。方針で再びそこでの実行が認められました。</string>
     <string name="placeModelWait">このタスクを引き受けられるモデルがあるコンピューターを待っています。既存の作業は始まった場所に残ります。</string>
     <string name="placeNamedModelWait">頼んだモデル %1$s をサインインで使えるコンピューターを待っています。既存の作業は始まった場所に残ります。</string>
     <string name="placeOn">\u0020%1$s で</string>

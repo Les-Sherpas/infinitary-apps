@@ -5230,6 +5230,13 @@
     <string name="placeHeldRoomWait">في انتظار سعة محجوزة لمهام أخرى تبدأ الآن. يبقى العمل الحالي حيث بدأ.</string>
     <string name="placeHere">هنا</string>
     <string name="placeHoldWait">في الانتظار حتى تسمح توجيهاتك الدائمة لـ %1$s بتولّيها. يبقى العمل الحالي حيث بدأ.</string>
+    <string name="placeHoursMoveAsked">ستنتقل من %2$s إلى %3$s عند نهاية دورها، كما يقول توجيهك الدائم: «%1$s».</string>
+    <string name="placeHoursMoveAskedPlain">ستنتقل من %1$s إلى %2$s عند نهاية دورها: لم تعد توجيهاتك الدائمة تسمح بـ %1$s الآن.</string>
+    <string name="placeHoursMoved">انتقلت من %2$s إلى %3$s، كما يقول توجيهك الدائم: «%1$s».</string>
+    <string name="placeHoursMovedPlain">انتقلت من %1$s إلى %2$s: لم تعد توجيهاتك الدائمة تسمح بـ %1$s الآن.</string>
+    <string name="placeHoursPaused">متوقفة مؤقتًا على %1$s حتى يسمح توجيهك الدائم لحاسوب بتولّيها: «%2$s». تنتظر الرسائل إليها.</string>
+    <string name="placeHoursPausedPlain">متوقفة مؤقتًا على %1$s حتى تسمح توجيهاتك الدائمة لحاسوب بتولّيها. تنتظر الرسائل إليها.</string>
+    <string name="placeHoursResumed">تستمر على %1$s: تسمح توجيهاتك الدائمة بها هناك مجددًا.</string>
     <string name="placeModelWait">في انتظار حاسوب فيه نموذج يستطيع تولّي هذه المهمة. يبقى العمل الحالي حيث بدأ.</string>
     <string name="placeNamedModelWait">في انتظار حاسوب تتيح عمليات تسجيل الدخول فيه %1$s، النموذج الذي طلبته. يبقى العمل الحالي حيث بدأ.</string>
     <string name="placeOn">على %1$s</string>

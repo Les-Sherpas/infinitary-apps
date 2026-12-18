@@ -336,6 +336,19 @@ export type CrewSupervisorOptions = {
   /** Whether Automatic follows a direction's hours now (`readsHours`); omitted reads as not. */
   automaticReadsHours?: () => boolean;
   /**
+   * What the end of a direction's hours reads (`HoursEnd`, docs/helper.md,
+   * "When the hours in a direction end"): the decision model, the
+   * directions that apply to a project and every computer that takes work.
+   * Omitted, work already on a computer is never moved or paused for them.
+   */
+  hoursEnd?: {
+    models: import("../placed/computerChoice").ComputerChoiceModels;
+    directions(repoId: string): readonly string[];
+    computers(): readonly import("../placed/hoursEnd").HoursEndComputer[];
+    /** The wall clock and the person's zone; absent, `Date.now` and the local zone. */
+    clock?: { now(): number; zone(): string };
+  };
+  /**
    * Starts the process a program's script runs in (docs/programs.md).
    * Absent, a program is refused when it is filed.
    */

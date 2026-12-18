@@ -4455,6 +4455,13 @@
     <string name="placeHeldRoomWait">Đang chờ chỗ đang được giữ cho các tác vụ khác đang bắt đầu. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.</string>
     <string name="placeHere">tại đây</string>
     <string name="placeHoldWait">Đang chờ đến khi các chỉ dẫn cố định của bạn cho phép %1$s nhận việc. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.</string>
+    <string name="placeHoursMoveAsked">Chuyển từ %2$s sang %3$s khi hết lượt, như chỉ dẫn cố định của bạn nói: “%1$s”.</string>
+    <string name="placeHoursMoveAskedPlain">Chuyển từ %1$s sang %2$s khi hết lượt: các chỉ dẫn cố định của bạn không còn cho phép %1$s lúc này.</string>
+    <string name="placeHoursMoved">Đã chuyển từ %2$s sang %3$s, như chỉ dẫn cố định của bạn nói: “%1$s”.</string>
+    <string name="placeHoursMovedPlain">Đã chuyển từ %1$s sang %2$s: các chỉ dẫn cố định của bạn không còn cho phép %1$s lúc này.</string>
+    <string name="placeHoursPaused">Tạm dừng trên %1$s đến khi chỉ dẫn cố định của bạn cho phép một máy tính nhận việc: “%2$s”. Tin nhắn gửi đến nó sẽ chờ.</string>
+    <string name="placeHoursPausedPlain">Tạm dừng trên %1$s đến khi các chỉ dẫn cố định của bạn cho phép một máy tính nhận việc. Tin nhắn gửi đến nó sẽ chờ.</string>
+    <string name="placeHoursResumed">Tiếp tục trên %1$s: các chỉ dẫn cố định của bạn lại cho phép ở đó.</string>
     <string name="placeModelWait">Đang chờ một máy tính có mô hình nhận được tác vụ này. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.</string>
     <string name="placeNamedModelWait">Đang chờ một máy tính có đăng nhập dùng được %1$s, mô hình bạn đã yêu cầu. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.</string>
     <string name="placeOn">trên %1$s</string>

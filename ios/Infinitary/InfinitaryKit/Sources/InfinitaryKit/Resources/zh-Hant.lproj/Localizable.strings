@@ -3987,6 +3987,13 @@
 "placeHeldRoomWait" = "等待為其他正在開始的任務預留的空間。現有的工作留在開始的地方。";
 "placeHere" = "在這裡";
 "placeHoldWait" = "等待你的長期指引允許 %1$@ 接手。現有的工作留在開始的地方。";
+"placeHoursMoveAsked" = "依照你的長期指引，在本輪結束時從 %2$@ 移到 %3$@：「%1$@」。";
+"placeHoursMoveAskedPlain" = "在本輪結束時從 %1$@ 移到 %2$@：你的長期指引現在不再允許 %1$@。";
+"placeHoursMoved" = "已依照你的長期指引從 %2$@ 移到 %3$@：「%1$@」。";
+"placeHoursMovedPlain" = "已從 %1$@ 移到 %2$@：你的長期指引現在不再允許 %1$@。";
+"placeHoursPaused" = "已在 %1$@ 上暫停，直到你的長期指引允許某台電腦接手：「%2$@」。傳給它的訊息會等待。";
+"placeHoursPausedPlain" = "已在 %1$@ 上暫停，直到你的長期指引允許某台電腦接手。傳給它的訊息會等待。";
+"placeHoursResumed" = "在 %1$@ 上繼續：你的長期指引再次允許它在那裡執行。";
 "placeModelWait" = "等待一台有模型能接手此任務的電腦。現有的工作留在開始的地方。";
 "placeNamedModelWait" = "等待一台登入可提供 %1$@（你要求的模型）的電腦。現有的工作留在開始的地方。";
 "placeOn" = "在 %1$@ 上";

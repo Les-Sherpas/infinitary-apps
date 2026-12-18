@@ -5,6 +5,7 @@ import {
   type CommittedPlacement,
   type ComputerMove,
   type HomeCopy,
+  type HoursWatch,
   type LineKeep,
   type MoveCancel,
   type PlacementSnapshot,
@@ -114,19 +115,25 @@ export class TaskPlacement {
    * A move set ends a cancel still waiting to be confirmed (`MoveCancel`):
    * the move asked again supersedes it. `cancel` keeps a cancel the
    * computer it leaves has not confirmed yet, in the same write that
-   * clears the move.
+   * clears the move. `cancelled` marks the clear as a cancel someone asked
+   * for, never a move that ended on its own.
    */
   setComputerMove(
     id: string,
     move: ComputerMove | null,
     line?: { text: string; said?: Said; actor: "captain" | "firstmate" | "host"; feed?: boolean },
     cancel?: MoveCancel,
+    cancelled?: boolean,
   ): void {
     const at = this.writer.now();
     this.writer.write(() => {
       const record = this.writer.mustGet(id);
       let shape = withShapeKey(record.shape, "computer_move", move ?? undefined);
       if (move || cancel) shape = withShapeKey(shape, "move_cancel", cancel);
+      // Cancelling a move the app asked for the hours keeps the task where it
+      // is, as the captain's keep does: the hours never move or pause it again.
+      if (cancelled && record.shape?.computer_move?.hours)
+        shape = withShapeKey(shape, "hours_watch", undefined);
       this.writer.patch(id, { shape, updatedAt: at });
       if (line)
         this.writer.addEvent({
@@ -273,8 +280,10 @@ export class TaskPlacement {
       worktreeDir: string;
       branch: string;
       move: ComputerMove;
-      actor: "captain" | "firstmate";
+      actor: "captain" | "firstmate" | "host";
       text: string;
+      /** The line's words as a saved fact (docs/i18n.md, "Saved facts"). */
+      said?: Said;
       /** What it leaves on a computer out of reach, kept with the commit so a restart finds it. */
       awayCopy?: AwayCopy;
     },
@@ -293,6 +302,11 @@ export class TaskPlacement {
         ]);
       // What this Mac brought home was the computer it left: the next one's starts afresh.
       shape = withShapeKey(shape, "home_copy", undefined);
+      // A move the app asked for the hours keeps watching, unpaused there;
+      // one the captain asked names the computer, so the hours never move it.
+      const watch = record.shape?.hours_watch;
+      const { paused: _left, ...unpaused } = watch ?? {};
+      shape = withShapeKey(shape, "hours_watch", input.move.hours && watch ? unpaused : undefined);
       this.writer.patch(id, {
         deviceId: input.deviceId,
         placement: null,
@@ -309,9 +323,40 @@ export class TaskPlacement {
         actor: input.actor,
         kind: "note",
         text: input.text,
-        data: { news: true, computerMove: input.move },
+        data: {
+          news: true,
+          computerMove: input.move,
+          ...(input.said ? { said: input.said } : {}),
+        },
         feed: true,
       });
+    })();
+  }
+
+  /**
+   * The end of a direction's hours watched for a started Automatic task
+   * (`WorkShape.hours_watch`, docs/helper.md, "When the hours in a
+   * direction end"), null to stop watching, with one Activity and feed
+   * line in the app's words when given.
+   */
+  setHoursWatch(id: string, watch: HoursWatch | null, line?: { text: string; said: Said }): void {
+    const at = this.writer.now();
+    this.writer.write(() => {
+      const record = this.writer.mustGet(id);
+      this.writer.patch(id, {
+        shape: withShapeKey(record.shape, "hours_watch", watch ?? undefined),
+        updatedAt: at,
+      });
+      if (line)
+        this.writer.addEvent({
+          taskId: id,
+          at,
+          actor: "host",
+          kind: "note",
+          text: line.text,
+          data: { news: true, said: line.said },
+          feed: true,
+        });
     })();
   }
 

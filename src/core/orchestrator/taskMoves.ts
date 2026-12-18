@@ -2,7 +2,7 @@ import { existsSync, mkdirSync } from "node:fs";
 import { rm } from "node:fs/promises";
 import { basename, dirname, isAbsolute, join, normalize, sep } from "node:path";
 import { preparedPublicationRemote } from "@shared/contributions";
-import { HERE } from "@shared/deviceNames";
+import { HERE, PLACE_SAID } from "@shared/deviceNames";
 import { englishOf, type SaidPart, said, saidPart } from "@shared/i18n/said";
 import { namesOffering, offeringKey, parseOfferingKey, type Slot } from "@shared/modelSlots";
 import type { ModelSwitch, ModelSwitchView, SwitchOptions } from "@shared/modelSwitch";
@@ -22,6 +22,7 @@ import {
   crewmateTempDir,
 } from "../paths";
 import { errorText } from "../personal/errorText";
+import { hoursMoveLine } from "../placed/hoursEnd";
 import type { RoutePreview } from "../routing/router";
 import { LOCAL_MACHINE_ID } from "../session/session";
 import type { TaskRecord } from "../storage/taskRecords";
@@ -981,6 +982,11 @@ export class TaskMoves {
     leaveBehind = false,
     /** The card whose captain choice asked it (`ComputerMove.card`). */
     card?: string,
+    /**
+     * The app asks it because the standing directions stopped allowing the
+     * computer it runs on (`ComputerMove.hours`), quoting the direction.
+     */
+    hours?: { direction?: string },
   ): Promise<{ ok: boolean; text: string }> {
     const record = this.options.tasks.get(taskId) ?? this.options.tasks.resolve(taskId);
     if (!record) return { ok: false, text: `Unknown task "${taskId}".` };
@@ -1056,13 +1062,25 @@ export class TaskMoves {
           : {}),
         ...(away && SourceConfirmations.mayList(now, from) ? { listed: true as const } : {}),
         ...(card ? { card } : {}),
+        ...(hours ? { hours } : {}),
       },
-      {
-        text: away
-          ? `${who} asked to move it from ${fromName}, out of reach, to ${toName}, leaving behind what only ${fromName} holds`
-          : `${who} asked to move it from ${fromName} to ${toName}`,
-        actor: by,
-      },
+      hours
+        ? {
+            ...hoursMoveLine(
+              hours,
+              computerSaid(from, fromName),
+              computerSaid(to, toName),
+              "asked",
+            ),
+            actor: "host",
+            feed: true,
+          }
+        : {
+            text: away
+              ? `${who} asked to move it from ${fromName}, out of reach, to ${toName}, leaving behind what only ${fromName} holds`
+              : `${who} asked to move it from ${fromName} to ${toName}`,
+            actor: by,
+          },
     );
     this.host.broadcastCrewCounts();
     if (!(await this.confirmations.move(record.id, from, at)))
@@ -1493,10 +1511,22 @@ export class TaskMoves {
           restartFrom: basename(record.sessionFile ?? "").replace(/\.jsonl$/, ""),
           preparing: true,
         },
-        actor: move.by,
-        text: away
-          ? `${who} moved it from ${fromName}, out of reach, to ${toName}; it continues from commit ${out.head.slice(0, 7)}, which ${HERE.this} held, and keeps its key, cards and branch; what only ${fromName} held stays there`
-          : `${who} moved it from ${fromName} to ${toName}; it keeps its key, branch, working copy and files`,
+        ...(move.hours && !away
+          ? {
+              actor: "host" as const,
+              ...hoursMoveLine(
+                move.hours,
+                computerSaid(move.from, fromName),
+                computerSaid(move.to, toName),
+                "moved",
+              ),
+            }
+          : {
+              actor: move.by,
+              text: away
+                ? `${who} moved it from ${fromName}, out of reach, to ${toName}; it continues from commit ${out.head.slice(0, 7)}, which ${HERE.this} held, and keeps its key, cards and branch; what only ${fromName} held stays there`
+                : `${who} moved it from ${fromName} to ${toName}; it keeps its key, branch, working copy and files`,
+            }),
         ...(away ? { awayCopy: { from: move.from, head: out.head, at: this.host.now() } } : {}),
       });
       committed = true;
@@ -1673,6 +1703,7 @@ export class TaskMoves {
         to,
         reason,
         by: move.by,
+        ...(move.hours ? { hours: true as const } : {}),
         ...(move.card ? { card: move.card } : {}),
         at: move.at,
       },
@@ -1779,3 +1810,8 @@ export class TaskMoves {
 
 /** A request's answer, which a refusal carries as its text. */
 type Answer = { ok: true; text: string } | { ok: false; text: string };
+
+/** This computer fills a saved fact's blank as its catalog part, so every language words it. */
+function computerSaid(id: string, name: string): string | typeof PLACE_SAID.this {
+  return id === RUNS_ON_THIS_MAC ? PLACE_SAID.this : name;
+}
