@@ -1149,13 +1149,13 @@
     <string name="cardRequiredActionNothingMerged">%1$s 未合并就已关闭，因此不会有标签包含它的工作。</string>
     <string name="cardRequiredActionTagFound">标签 %1$s 已包含此步骤等待的工作。</string>
     <string name="cardRequiredActionTerminalClosed">什么都没有运行：在你按下 Return 键之前终端已关闭。</string>
-    <string name="cardRequiredActionTerminalCompletes">命令以状态 0 退出时，此步骤即完成。</string>
+    <string name="cardRequiredActionTerminalCompletes">命令以状态 0 退出，或你选择“我已自行运行”时，此步骤即完成。</string>
     <string name="cardRequiredActionTerminalDeclined">什么都没有运行：先输入了 Return 键以外的内容。</string>
     <string name="cardRequiredActionTerminalFolder">在文件夹 %1$s 中</string>
     <string name="cardRequiredActionTerminalFolderEdits">什么都没有运行：此步骤的文件夹有未提交的改动。</string>
     <string name="cardRequiredActionTerminalFolderMissing">什么都没有运行：%1$s 上没有此步骤的文件夹。</string>
     <string name="cardRequiredActionTerminalFolderVersion">什么都没有运行：此步骤的文件夹不在步骤指定的版本上。</string>
-    <string name="cardRequiredActionTerminalIRanIt">我已运行</string>
+    <string name="cardRequiredActionTerminalIRanIt">我已自行运行</string>
     <string name="cardRequiredActionTerminalNoTerminal">%1$s 上没有打开终端。请复制这条命令，自己在那里运行。</string>
     <string name="cardRequiredActionTerminalOlder">%1$s 上的 Infinitary 版本较旧，无法打开此步骤。请更新它，或复制这条命令在那里运行。</string>
     <string name="cardRequiredActionTerminalOpen">此步骤已在 %1$s 上的终端中打开。</string>
