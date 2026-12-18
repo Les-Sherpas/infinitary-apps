@@ -26,6 +26,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { freshDatabase } from "../../../tests/helpers/database";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { pickFrom, seededRandom } from "../../../tests/helpers/seededRandom";
+import type { CaptainMerge } from "./captainMerges";
 import { ProjectFileRules } from "./projectFileRules";
 import {
   type ProjectRunbookCards,
@@ -57,7 +58,7 @@ function repository(id: string) {
   cleanups.push(() => rmSync(dir, { recursive: true, force: true }));
   git(dir, "init", "--initial-branch=main");
   git(dir, "commit", "--allow-empty", "-m", "init");
-  const captainMerges: string[] = [];
+  const captainMerges: CaptainMerge[] = [];
   let branches = 0;
   const write = (files: Record<string, string | null>) => {
     for (const [path, body] of Object.entries(files)) {
@@ -84,7 +85,7 @@ function repository(id: string) {
     captainSquash(files: Record<string, string | null>) {
       write(files);
       git(dir, "commit", "--allow-empty", "-m", "squashed change");
-      captainMerges.push(git(dir, "rev-parse", "HEAD"));
+      captainMerges.push({ sha: git(dir, "rev-parse", "HEAD") });
     },
     /** A merge commit the captain clicked, bringing in a branch of two commits. */
     captainMerge(first: Record<string, string | null>, second: Record<string, string | null>) {
@@ -96,7 +97,7 @@ function repository(id: string) {
       git(dir, "commit", "--allow-empty", "-m", "second");
       git(dir, "checkout", "-q", "main");
       git(dir, "merge", "-q", "--no-ff", "-m", "merge", branch);
-      captainMerges.push(git(dir, "rev-parse", "HEAD"));
+      captainMerges.push({ sha: git(dir, "rev-parse", "HEAD") });
     },
   };
 }
