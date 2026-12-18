@@ -70,6 +70,8 @@ const API_VERSION = "2022-11-28";
 const ASYNC_MERGE_API_VERSION = "2026-03-10";
 /** How long the app waits before each read of an asynchronous merge's result; after the last it calls the result unknown. */
 const ASYNC_MERGE_READ_DELAYS_MS = [250, 500, 1000, 2000, 3000, 4000];
+/** How long the app waits before each further read of the repository's activity for a rebase merge GitHub has not listed yet. */
+const ACTIVITY_READ_DELAYS_MS = [250, 500, 1000];
 /** The most pages of a branch's rules a reading follows (100 a page). */
 const MAX_RULE_PAGES = 5;
 
@@ -156,6 +158,9 @@ type AsyncMergeJson = {
   status?: string;
   details?: { uuid?: string; message?: string; sha?: string };
 };
+
+/** One entry of a repository's activity (`GET .../activity`), the fields a rebase merge's start reads. */
+type ActivityJson = { before?: unknown; after?: unknown; activity_type?: unknown } | null;
 
 /**
  * The most check pages a reading follows (100 per page). A suite past that
@@ -616,8 +621,21 @@ export class GitHubForge implements Forge {
    * neither. A GitHub that does not know the call (an Enterprise Server
    * before it) answers 404, or 400 for the API version the call is
    * documented at, before anything is sent on, and gets the direct merge.
+   * A rebase merge's answer also names where the branch stood before it
+   * (`rebaseStart`).
    */
   async putIn(
+    change: ForgeChange,
+    headSha: string,
+    way: MergeWay | undefined,
+  ): Promise<MergeAnswer> {
+    const answer = await this.merge(change, headSha, way);
+    if (way !== "rebase" || !answer.sha) return answer;
+    return { ...answer, ...(await this.rebaseStart(answer.sha)) };
+  }
+
+  /** The merge `putIn` sends, as GitHub answers it. */
+  private async merge(
     change: ForgeChange,
     headSha: string,
     way: MergeWay | undefined,
@@ -677,6 +695,39 @@ export class GitHubForge implements Forge {
       "transient",
       `${this.place} had not finished merging ${this.label(change)} when the app stopped reading`,
     );
+  }
+
+  /**
+   * Where the branch stood before a rebase merge GitHub just made, from
+   * GitHub's own record of it in the repository's activity: the `pr_merge`
+   * entry whose new commit is `sha`. A rebase merge writes each of the pull
+   * request's commits again and GitHub's answer names only the last, so
+   * this start is what lets project files count every commit it landed
+   * (docs/project-files.md, "Which text runs"). A merge queue's entry is
+   * never taken, since it can carry other pull requests' commits. The merge
+   * already went in, so a read that fails, or a listing that still lacks it
+   * after the last wait, leaves the start out rather than failing the merge;
+   * the merge's last commit then counts alone.
+   */
+  private async rebaseStart(sha: string): Promise<Pick<MergeAnswer, "from">> {
+    for (const delay of [0, ...ACTIVITY_READ_DELAYS_MS]) {
+      if (delay) await (this.options.sleep ?? sleep)(delay);
+      let listed: unknown;
+      try {
+        listed = await this.request("GET", `${this.repoPath()}/activity?activity_type=pr_merge`);
+      } catch {
+        return {};
+      }
+      if (!Array.isArray(listed)) return {};
+      const entry = (listed as ActivityJson[]).find(
+        (one) => one?.activity_type === "pr_merge" && one.after === sha,
+      );
+      if (entry)
+        return typeof entry.before === "string" && isFullCommitId(entry.before)
+          ? { from: entry.before }
+          : {};
+    }
+    return {};
   }
 
   /** The direct merge (`PUT .../merge`), for a GitHub without the asynchronous one. */

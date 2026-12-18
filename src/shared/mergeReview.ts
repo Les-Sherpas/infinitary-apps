@@ -101,9 +101,18 @@ export type MergeReview = {
    * Set once a merge of this review is confirmed, so a repeat sends nothing;
    * `by` names the captain when their own click sent it, and `approved`
    * marks a merge the app sent, by that click or on its own, as against
-   * one it found already merged.
+   * one it found already merged. `from` is where the branch stood before a
+   * merge that wrote several commits in a line, such as GitHub's rebase
+   * merge, so every commit from there to `sha` is the merge's.
    */
-  receipt?: { head: string; sha?: string; at: number; by?: "captain"; approved?: true };
+  receipt?: {
+    head: string;
+    sha?: string;
+    from?: string;
+    at: number;
+    by?: "captain";
+    approved?: true;
+  };
 };
 
 /** How many reviews a task keeps. Older ones drop; a receipt stays findable until then. */

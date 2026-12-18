@@ -606,7 +606,8 @@ function receiptOf(
     // The start of a range belongs only to the merge whose commit `sha` is.
     const from =
       finished?.landedFrom ??
-      (authorization?.receipt?.sha === sha ? authorization?.receipt?.from : undefined);
+      (authorization?.receipt?.sha === sha ? authorization?.receipt?.from : undefined) ??
+      (reviewed?.sha === sha ? reviewed?.from : undefined);
     return {
       outcome: "merged",
       ...(closing?.closedReason ? { reason: closing.closedReason } : {}),
