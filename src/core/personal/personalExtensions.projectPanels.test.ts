@@ -9,6 +9,7 @@ import {
 } from "@shared/projectPanels";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { disposeRuntimes, harness, PANEL } from "../../../tests/helpers/personalExtensionsHarness";
+import type { RunbookPanelEntry } from "./framedPanels";
 import { PersonalExtensions } from "./personalExtensions";
 
 // This file chains real git and is not about the utility-QoS clamp, so what
@@ -105,6 +106,62 @@ describe("PersonalExtensions keeps a project's panels' saved data", () => {
         { id: listedId, project: "Harbour" },
         { id: otherId, project: "Lighthouse" },
       ]);
+    } finally {
+      service.dispose();
+    }
+  });
+
+  // Review of the project panels change (unasked-words): a project runbook added before its
+  // panels were asked about waits with more, so its panel's refusal names Allow, the step that
+  // asks; adding a project runbook again only switches it, with no card. A personal runbook's
+  // panel still says to add its runbook again.
+  it("names Allow for a project runbook's panel nobody agreed to", async () => {
+    const h = await harness();
+    const dir = join(h.workspaceDir, "..", "harbour-release-deploys");
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(join(dir, "manifest.json"), JSON.stringify({ title: "Deploys" }));
+    writeFileSync(join(dir, "panel.tsx"), PANEL);
+    const personalDir = join(h.workspaceDir, "..", "desk-reading");
+    mkdirSync(personalDir, { recursive: true });
+    writeFileSync(join(personalDir, "manifest.json"), JSON.stringify({ title: "Reading" }));
+    writeFileSync(join(personalDir, "panel.tsx"), PANEL);
+    const harbour = { id: "harbour-project", name: "Harbour" };
+    const listedId = projectRunbookPanelShownId("harbour", "release", "panels/deploys") ?? "";
+    const service = await PersonalExtensions.start({
+      ...h,
+      watch: false,
+      installed: {
+        dir: join(h.workspaceDir, "..", "plugins"),
+        cacheRoot: join(h.workspaceDir, "..", "installed-cache"),
+        list: () => [],
+        runbooks: (): RunbookPanelEntry[] => [
+          {
+            id: listedId,
+            slice: projectRunbookPanelSlice("harbour", "release", "panels/deploys"),
+            dir,
+            runbook: { id: "release@harbour", name: "Harbour" },
+            grants: "unasked",
+            project: harbour,
+          },
+          {
+            id: "desk-reading",
+            slice: "desk:reading",
+            dir: personalDir,
+            runbook: { id: "desk", name: "Reading desk" },
+            grants: "unasked",
+          },
+        ],
+      },
+    });
+    try {
+      const error = (id: string) =>
+        service.snapshot().extensions.find((one) => one.id === id)?.error?.message;
+      expect(error(listedId)).toBe(
+        `${listedId}: the captain has not agreed to this panel; Allow on its status mark asks them`,
+      );
+      expect(error("desk-reading")).toBe(
+        "desk-reading: the captain has not agreed to this panel; add its runbook again to ask them",
+      );
     } finally {
       service.dispose();
     }

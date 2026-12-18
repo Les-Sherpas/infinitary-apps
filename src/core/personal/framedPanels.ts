@@ -130,11 +130,13 @@ export async function checkFramed(
     result.error = { stage: "manifest", message: `${panel.id}: ${checked.refusal}` };
   } else if (grants === "unasked") {
     // An added runbook's record holds no agreement for this panel, as one
-    // added before runbooks showed panels: adding it again asks.
+    // added before runbooks showed panels. Adding a personal runbook again
+    // asks; a project runbook's read waits with more, so Allow asks.
     result.manifest = { title: checked.manifest.title ?? panel.id };
     result.error = {
       stage: "manifest",
-      message: `${panel.id}: the captain has not agreed to this panel; add its runbook again to ask them`,
+      // i18n-exempt: a panel error served to the agent and shown in the developer-only Observe view, which stays English
+      message: `${panel.id}: the captain has not agreed to this panel; ${panel.project ? "Allow on its status mark asks them" : "add its runbook again to ask them"}`,
     };
   } else if (isWithin(grants) && !capabilitiesWithin(checked.capabilities, grants.within)) {
     // A project panel's copy is kept only within what was agreed, so one
