@@ -13,11 +13,13 @@ import {
   INTEGRATIONS_MCP_WORDS,
   INTEGRATIONS_SIGN_IN_HOST,
   INTEGRATIONS_WORDS,
+  type IntegrationActionView,
   type IntegrationDoorView,
   type IntegrationKind,
   type IntegrationMcpAdd,
   type IntegrationNotice,
   type IntegrationPlacesView,
+  type IntegrationRule,
   type IntegrationSettingsPatch,
   type IntegrationSignInConsent,
   type IntegrationsView,
@@ -29,7 +31,7 @@ import {
 import type { KeptOutsideData } from "@shared/savedOutsideData";
 import { SLACK_NAME } from "@shared/slack";
 import { isXAddress, X_CONNECTED_APPS_PAGE, X_CONSOLE_PAGE, X_NAME } from "@shared/x";
-import { type FormEvent, Fragment, useCallback, useEffect, useId, useRef, useState } from "react";
+import { type FormEvent, memo, useCallback, useEffect, useId, useRef, useState } from "react";
 import { useCopyCode } from "../accounts/CopyCode";
 import { useShellStore } from "../app/store";
 import { Badge, Button, Input, Switch } from "../design";
@@ -115,6 +117,8 @@ const EMPTY: IntegrationsView = { integrations: [], addable: [] };
 const NO_FORGES: ForgesView = { signIns: [], hosts: [], flow: null, ended: null };
 
 const NO_PLACES: IntegrationPlacesView = { places: [], tasks: [] };
+const NO_PRESSES: ReadonlyMap<string, IntegrationRule> = new Map();
+const pressKey = (id: string, action: string) => `${id}\n${action}`;
 
 export function IntegrationsTab() {
   const thisMac = useShellStore((s) => s.thisMac);
@@ -167,6 +171,9 @@ export function IntegrationsTab() {
   // Always allow here's places and open tasks' yeses, read again after every change of the
   // connections, since a rule change, Off or a replaced connection ends places.
   const [places, setPlaces] = useState<IntegrationPlacesView>(NO_PLACES);
+  // The rule each pressed button shows until the core answers its newest press, and that press's number.
+  const [pressed, setPressed] = useState(NO_PRESSES);
+  const presses = useRef(new Map<string, number>());
   const connections = view.integrations;
   useEffect(() => {
     if (!loaded) return;
@@ -520,6 +527,36 @@ export function IntegrationsTab() {
   };
   const configure = (id: string, patch: IntegrationSettingsPatch) =>
     change(() => window.infinitary.integrations.configure(id, patch));
+  // A rule press shows at once: the core builds every connection's whole view for
+  // each change, which on a server of hundreds of actions takes a moment.
+  const pressRule = (integration: IntegrationView, action: string, allowed: boolean) => {
+    const key = pressKey(integration.id, action);
+    const press = (presses.current.get(key) ?? 0) + 1;
+    presses.current.set(key, press);
+    setPressed((now) => new Map(now).set(key, allowed ? "allow" : "ask"));
+    // Only the newest press of a button hands it back to the view's rule, so an
+    // earlier answer never flips it back while a later press is on its way.
+    const settled = () => {
+      if (presses.current.get(key) !== press) return;
+      presses.current.delete(key);
+      setPressed((now) => {
+        const next = new Map(now);
+        next.delete(key);
+        return next;
+      });
+    };
+    setError(null);
+    window.infinitary.integrations
+      .rule(integration.id, action, allowed, integration.runsRevision)
+      .then((next) => {
+        setView(next);
+        settled();
+      })
+      .catch((caught: unknown) => {
+        settled();
+        setError(caught instanceof Error ? caught.message : String(caught));
+      });
+  };
   const googleRow = view.integrations.find((integration) => integration.kind === "google");
   const googleState = googleRow && googleClientState(googleRow.client, googleRow.health);
   const googleReturn = useGoogleReturnCheck(googleState, async () => {
@@ -741,16 +778,8 @@ export function IntegrationsTab() {
                   setError(caught instanceof Error ? caught.message : String(caught)),
                 );
             }}
-            onRule={(name, allowed) =>
-              change(() =>
-                window.infinitary.integrations.rule(
-                  integration.id,
-                  name,
-                  allowed,
-                  integration.runsRevision,
-                ),
-              )
-            }
+            pressed={pressed}
+            onRule={(name, allowed) => pressRule(integration, name, allowed)}
             onAction={(name, enabled) =>
               configure(integration.id, { actions: { [name]: enabled } })
             }
@@ -1209,21 +1238,33 @@ function ReturnPaste({ mac, id, name }: { mac: ViewMac; id: string; name: string
 /**
  * An open row's actions: what each does, its rule, and its switch; then
  * what it can tell - an MCP server's "A resource changed" - which a rule
- * in Automation listens to.
+ * in Automation listens to. A pressed rule shows the rule it asked for
+ * until the core answers.
  */
 function IntegrationActions({
   integration,
   places,
+  pressed,
   onForget,
   onAction,
   onRule,
 }: {
   integration: IntegrationView;
   places: IntegrationPlacesView;
+  pressed: ReadonlyMap<string, IntegrationRule>;
   onForget: (action: string, scope: string) => void;
   onAction: (name: string, enabled: boolean) => void;
   onRule: (name: string, allowed: boolean) => void;
 }) {
+  // The same three functions on every draw, calling the newest ones given, so
+  // an action whose line did not change is not drawn again.
+  const given = useRef({ onForget, onAction, onRule });
+  given.current = { onForget, onAction, onRule };
+  const [calls] = useState(() => ({
+    onForget: (action: string, scope: string) => given.current.onForget(action, scope),
+    onAction: (name: string, enabled: boolean) => given.current.onAction(name, enabled),
+    onRule: (name: string, allowed: boolean) => given.current.onRule(name, allowed),
+  }));
   const asker = integration.asker;
   return (
     <>
@@ -1233,37 +1274,22 @@ function IntegrationActions({
         aria-label={m.settingsIntegrationsActionsLabel({ name: integration.name })}
         data-integration-actions={integration.id}
       >
-        {integration.actions.map((action) => (
-          <Fragment key={action.name}>
-            <li data-integration-action={action.name}>
-              <span className="fm-integrations-action-label">
-                {action.label}
-                {action.blocked && (
-                  <span
-                    className="fm-integrations-action-blocked"
-                    data-integration-action-blocked={action.name}
-                  >
-                    {m.integrationsMcpBlocked()}
-                  </span>
-                )}
-              </span>
-              <Badge tone="outline">{INTEGRATION_EFFECT_WORDS[action.effect]}</Badge>
-              <ActionRule action={action} asker={asker} onRule={onRule} />
-              <Switch
-                checked={action.enabled}
-                aria-label={`${action.label} on`}
-                onChange={(enabled) => onAction(action.name, enabled)}
-              />
-            </li>
-            <ActionPlaceKept action={action} asker={asker} />
-            <ActionPlaces
-              integration={integration}
-              action={action.name}
-              places={places.places}
-              onForget={onForget}
+        {integration.actions.map((action) => {
+          const rule = action.enabled
+            ? pressed.get(pressKey(integration.id, action.name))
+            : undefined;
+          return (
+            <IntegrationActionLine
+              key={action.name}
+              action={rule && rule !== action.rule ? { ...action, rule } : action}
+              asker={asker}
+              places={places.places.filter(
+                (place) => place.integration === integration.id && place.action === action.name,
+              )}
+              {...calls}
             />
-          </Fragment>
-        ))}
+          );
+        })}
         {integration.events?.map((event) => (
           <li key={`event-${event.name}`} data-integration-event={event.name}>
             <span className="fm-integrations-action-label">
@@ -1279,6 +1305,66 @@ function IntegrationActions({
     </>
   );
 }
+
+type ActionLineProps = {
+  action: IntegrationActionView;
+  asker: string | undefined;
+  places: IntegrationPlacesView["places"];
+  onForget: (action: string, scope: string) => void;
+  onAction: (name: string, enabled: boolean) => void;
+  onRule: (name: string, allowed: boolean) => void;
+};
+
+/**
+ * Every view the core sends is new objects, so a line compares what it
+ * shows: on a server of hundreds of actions, drawing every line again for
+ * each change held the window's thread over 50 ms.
+ */
+const sameJson = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+const sameLine = (a: ActionLineProps, b: ActionLineProps) =>
+  a.asker === b.asker &&
+  a.onForget === b.onForget &&
+  a.onAction === b.onAction &&
+  a.onRule === b.onRule &&
+  sameJson(a.action, b.action) &&
+  sameJson(a.places, b.places);
+
+/** One action's line - its label, effect, rule and switch - and the places under it. */
+const IntegrationActionLine = memo(function IntegrationActionLine({
+  action,
+  asker,
+  places,
+  onForget,
+  onAction,
+  onRule,
+}: ActionLineProps) {
+  return (
+    <>
+      <li data-integration-action={action.name}>
+        <span className="fm-integrations-action-label">
+          {action.label}
+          {action.blocked && (
+            <span
+              className="fm-integrations-action-blocked"
+              data-integration-action-blocked={action.name}
+            >
+              {m.integrationsMcpBlocked()}
+            </span>
+          )}
+        </span>
+        <Badge tone="outline">{INTEGRATION_EFFECT_WORDS[action.effect]}</Badge>
+        <ActionRule action={action} asker={asker} onRule={onRule} />
+        <Switch
+          checked={action.enabled}
+          aria-label={`${action.label} on`}
+          onChange={(enabled) => onAction(action.name, enabled)}
+        />
+      </li>
+      <ActionPlaceKept action={action} asker={asker} />
+      <ActionPlaces action={action.name} places={places} onForget={onForget} />
+    </>
+  );
+}, sameLine);
 
 /**
  * The box of the captain's own command, `infinitary-axi`, in the inbox's

@@ -9,6 +9,7 @@ import {
 } from "@shared/integrations";
 import type { IntegrationPlaceGrant } from "@shared/writeAsk";
 import { z } from "zod";
+import { RuleReads } from "./ruleReads";
 
 /**
  * The integrations' own settings (docs/integrations.md, "Where it lives"):
@@ -219,6 +220,11 @@ export class IntegrationSettingsStore {
 
   writeCommandRecovery(value: CommandRecovery): void {
     this.writeFile(COMMAND_RECOVERY_FILE, value);
+  }
+
+  /** A view's reads of the rule files, each read at most once however many actions it draws. */
+  ruleReads(): RuleReads {
+    return new RuleReads(this);
   }
 
   /** INF-950: connection-bound grants live beside the older strict settings file. */
