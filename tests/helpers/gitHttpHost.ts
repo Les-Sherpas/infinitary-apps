@@ -156,6 +156,12 @@ export async function startGitHttpHost(
         HTTP_CONTENT_ENCODING: String(req.headers["content-encoding"] ?? ""),
       },
     });
+    // http-backend reads no body for a GET and may exit before this write
+    // lands on a busy machine, which fails the write with EPIPE; its reply
+    // on stdout is still the whole answer.
+    cgi.stdin.on("error", (error: NodeJS.ErrnoException) => {
+      if (error.code !== "EPIPE") throw error;
+    });
     cgi.stdin.end(body);
     const out = await readAll(cgi.stdout);
     let split = out.indexOf("\r\n\r\n");
