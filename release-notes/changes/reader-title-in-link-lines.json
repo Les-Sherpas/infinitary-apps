@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "reader-title-in-link-lines",
+      "reason": "The tasks query's timeline field, which only the first mate and crewmates read, now marks an unsafe data reader's follow-up title in the host's link lines, such as follow-up filed and replaces; people's screens, the saved record and every other read stay as they were."
+    }
+  ]
+}

@@ -17,6 +17,7 @@ import type { TaskSelection, TaskSelectionInput } from "../storage/taskSelection
 import type { TagReader } from "../workspace/tagReader";
 import { alreadyAllowed } from "./alreadyAllowed";
 import { crewFilingStateOf, queueWaitOf } from "./queueWait";
+import { servedLinkLines } from "./readerLinkLines";
 import type { ReportEntry } from "./reportEntry";
 import { servedHoldWords } from "./servedHold";
 import { TaskService } from "./taskService";
@@ -555,11 +556,7 @@ export function queryTasks(
             ...(one
               ? {
                   ...(input.field === "timeline" && reach.timeline
-                    ? {
-                        timeline: record.shape?.unsafe_data_reader
-                          ? readerTimeline(record.id, reach.timeline.sources(record.id))
-                          : reach.timeline.sources(record.id),
-                      }
+                    ? { timeline: agentTimeline(tasks, record, reach.timeline) }
                     : {}),
                   ...(reach.pendingResponses
                     ? { response_requests: reach.pendingResponses(record.id) }
@@ -601,6 +598,15 @@ export function queryTasks(
     total: selected?.total ?? matched.length,
     ...(selected?.order ? { order: selected.order } : {}),
   };
+}
+
+function agentTimeline(
+  tasks: TaskService,
+  record: TaskRecord,
+  timeline: Pick<TaskTimeline, "sources">,
+): ReturnType<TaskTimeline["sources"]> {
+  const sources = servedLinkLines(record.id, timeline.sources(record.id), tasks);
+  return record.shape?.unsafe_data_reader ? readerTimeline(record.id, sources) : sources;
 }
 
 function reportRead(entry: ReportEntry): NonNullable<TaskQueryRow["reports"]>[number] {
