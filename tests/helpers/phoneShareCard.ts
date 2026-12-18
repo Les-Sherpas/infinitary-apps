@@ -61,10 +61,22 @@ export function phoneShareControls(core: Core, address: () => string) {
       } finally {
         person.close();
       }
-      const counts = (await core.dispatch("inf:card-link-input:counts", [])).cards.find(
-        (card) => card.cardId === cardId,
-      );
-      return { votes: counts?.votes ?? 0, notes: counts?.notes ?? 0 };
+      // The computer reads the link's items after the service's message on its owner socket and pushes the new counts,
+      // so the step answers on the push that holds the vote and the note.
+      return await new Promise<{ votes: number; notes: number }>((done) => {
+        const heard = () => {
+          void core.dispatch("inf:card-link-input:counts", []).then(({ cards }) => {
+            const counts = cards.find((card) => card.cardId === cardId);
+            if (!counts || counts.votes < 1 || counts.notes < 1) return;
+            stop();
+            done({ votes: counts.votes, notes: counts.notes });
+          });
+        };
+        const stop = core.events.subscribe((channel) => {
+          if (channel === "inf:card-link-input") heard();
+        });
+        heard();
+      });
     },
     /** The card's links that are still open, which End link on the phone leaves empty. */
     async links() {
