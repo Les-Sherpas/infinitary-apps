@@ -18,9 +18,9 @@ export type PurgedFolder = { dir: string; closed?: Promise<void> };
  * lines - so a removal under that write failed with ENOTEMPTY, or the write
  * made the folder again after it. The closes and `others` (each completion
  * follower's stop, `CrewSessions.releases`) get `boundMs` together; a session
- * still closing then has its folder removed once it closes. Every other
- * folder is tried, so one refusal never leaves the rest; the answer is the
- * refusals, in order.
+ * still closing then has its folder removed as it stands and again once it
+ * closes. Every other folder is tried, so one refusal never leaves the rest;
+ * the answer is the refusals, in order.
  */
 export async function removePurgedFolders(
   folders: readonly PurgedFolder[],
@@ -41,8 +41,13 @@ export async function removePurgedFolders(
   await within([...closes, ...others], boundMs);
   const refusals: unknown[] = [];
   for (const folder of folders) {
-    if (folder.closed && !closed.has(folder)) {
-      void ended(folder.closed)
+    const close = folder.closed;
+    if (close && !closed.has(folder)) {
+      // A session may never close, as a Pi run held in a callback does, so
+      // its folder goes now as far as it can and again once it closes.
+      void removeFolder(folder.dir)
+        .catch(() => {})
+        .then(() => ended(close))
         .then(() => removeFolder(folder.dir))
         .catch((caught: unknown) => {
           console.warn(

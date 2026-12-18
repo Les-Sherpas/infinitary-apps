@@ -7,10 +7,10 @@
  * with ENOTEMPTY and stopped the purge, or the write made the folder again.
  *
  * A bounded check: every way two crewmates' sessions can close against the
- * purge's wait - as the purge lets them go, during its wait, or after it -
- * run through a real CrewSupervisor (tests/helpers/crewHarness.ts) whose
- * closing sessions write through the real record store and copy thread
- * into the real scratch folders.
+ * purge's wait - as the purge lets them go, during its wait, after it, or
+ * never, as a Pi run held in a callback - run through a real CrewSupervisor
+ * (tests/helpers/crewHarness.ts) whose closing sessions write through the
+ * real record store and copy thread into the real scratch folders.
  */
 
 import { appendFileSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
@@ -36,6 +36,7 @@ const CLOSES = [
   "as the purge lets it go",
   "during the purge's wait",
   "after the purge's wait",
+  "never",
 ] as const;
 type Close = (typeof CLOSES)[number];
 
@@ -111,7 +112,9 @@ describe("the retention purge against crewmates still writing as it runs", () =>
       }
       expect(folders.every((folder) => existsSync(folder))).toBe(true);
       const crewmates = [first, second];
-      const late = crewmates.filter((crewmate) => crewmate.close === "after the purge's wait");
+      const late = crewmates.filter(
+        (crewmate) => crewmate.close === "after the purge's wait" || crewmate.close === "never",
+      );
 
       let answer: Awaited<ReturnType<typeof supervisor.purgeAllTasks>> | undefined;
       const purging = supervisor.purgeAllTasks().then((answered) => {
@@ -137,9 +140,15 @@ describe("the retention purge against crewmates still writing as it runs", () =>
       await purging;
       expect(answer).toEqual({ purged: 2 });
       expect(tasks.list()).toEqual([]);
-      for (const crewmate of late) await crewmate.lastCopy();
+      const left = () => folders.filter((folder) => existsSync(folder));
       await vi.waitFor(() => {
-        expect(folders.filter((folder) => existsSync(folder))).toEqual([]);
+        expect(left()).toEqual([]);
+      });
+      // A session still closing writes its last copy after that, making its folder again.
+      for (const crewmate of late)
+        if (crewmate.close === "after the purge's wait") await crewmate.lastCopy();
+      await vi.waitFor(() => {
+        expect(left()).toEqual([]);
       });
     },
   );
