@@ -71,8 +71,8 @@ function mergesAt(reading: RadarReading | undefined, risk: RiskDeclaration | und
  * merge without the captain's consent. Code, not the model, compares a
  * direction's reading with the declared ratings, across every declaration,
  * reading and model answer: a merge stands only when its direction's reading
- * is met, a met ask reading always asks, none stands only once every
- * direction was read, and no answer becomes a merge.
+ * is met and every direction was read, a met ask reading always asks, none
+ * stands only once every direction was read, and no answer becomes a merge.
  */
 it("merges only when the declared ratings meet the merge direction's reading, across every declaration", () => {
   const answers: (DecisionAnswer | undefined)[] = [
@@ -112,10 +112,11 @@ it("merges only when the declared ratings meet the merge direction's reading, ac
             continue;
           }
           if (choice.startsWith("merge:")) want(answered);
+          const everyRead = reading !== undefined && otherReading !== undefined;
           if (answered === "merge:d:d-radar")
-            want(mergesAt(reading, risk) ? "merge:d:d-radar" : "unsure");
+            want(everyRead && mergesAt(reading, risk) ? "merge:d:d-radar" : "unsure");
           if (answered === "merge:d:d-other")
-            want(mergesAt(otherReading, risk) ? "merge:d:d-other" : "unsure");
+            want(everyRead && mergesAt(otherReading, risk) ? "merge:d:d-other" : "unsure");
           if (answered?.startsWith("ask:")) want(answered);
           if (answered === "none") want(reading && otherReading ? "none" : "unsure");
           if (!answered || answered === "unsure") want("unsure");

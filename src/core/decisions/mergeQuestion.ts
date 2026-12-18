@@ -236,8 +236,8 @@ export function radarMet(reading: RadarReading, risk: RiskDeclaration | undefine
  * since a low-tier reading of that limit let an ask direction go unapplied in
  * held-out scoring. A merge stands only when its direction's reading is none
  * or a merge reading the ratings meet, and is unsure otherwise. Without every
- * direction's reading, none is unsure too, since a reading not read could
- * have asked.
+ * direction's reading, a merge and none are unsure too, since a reading not
+ * read could have asked.
  */
 export function mergeChoice(
   answer: DecisionAnswer | undefined,
@@ -250,11 +250,13 @@ export function mergeChoice(
     if (reading?.startsWith("ask-") && radarMet(reading, risk)) return `ask:d:${d.id}`;
   }
   if (answer?.outcome !== "answered") return "unsure";
-  if (answer.value === "none") return directions.every((d) => readings[d.id]) ? "none" : "unsure";
+  const everyRead = directions.every((d) => readings[d.id]);
+  if (answer.value === "none") return everyRead ? "none" : "unsure";
   for (const d of directions) {
     if (answer.value === `ask:d:${d.id}`) return `ask:d:${d.id}`;
     if (d.origin === "captain-turn" && d.heard && answer.value === `merge:d:${d.id}`) {
       const reading = readings[d.id];
+      if (!everyRead) return "unsure";
       if (reading === "none" || (reading?.startsWith("merge-") && radarMet(reading, risk)))
         return `merge:d:${d.id}`;
       return "unsure";
