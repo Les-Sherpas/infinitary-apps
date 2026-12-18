@@ -412,7 +412,6 @@ class SharedPage {
         this.refused(message.error);
         break;
       case "paused":
-      case "pong":
         break;
     }
   }

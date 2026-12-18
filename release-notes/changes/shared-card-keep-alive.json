@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "shared-card-keep-alive",
+      "reason": "The shared card page keeps its live connection with the bare ping the share service answers, so an open page is no longer closed after about five and a half minutes, but the page is not served to anyone yet; the note for shared links comes with the change that opens sharing."
+    }
+  ]
+}
