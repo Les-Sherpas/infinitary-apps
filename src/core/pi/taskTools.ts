@@ -471,7 +471,7 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
       repository: Type.Optional(
         Type.String({
           description:
-            "With project: repository name if several. Alone: moves it to that repository of its own project, key kept; started work moves only with no commits of its own, as its crewmate reports, and starts again there.",
+            "With project: repository name if several. Alone: same-project move (task-settings guide).",
         }),
       ),
       basis: Type.Optional(
@@ -528,7 +528,7 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
       override_model_id: Type.Optional(
         Type.String({
           description:
-            "As spawn_crewmate.shape.override_model_id. Routes at start, moves started work between turns; empty clears, or ends a switch still waiting for its turn and keeps the model.",
+            "As spawn_crewmate.shape.override_model_id; switching and clearing: task-settings guide.",
         }),
       ),
       unstick: Type.Optional(
@@ -578,7 +578,7 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
       runs_on: Type.Optional(
         Type.String({
           description:
-            "Before start, for task and parts: computer name/id, this-mac, automatic (model preference, then eligible answered basis's current work computer, then room), or project to reset. Name a computer only when the captain names one for this task or crew reports a need; a direction about where or when work runs keeps automatic, which follows it unless the directions served say it reads no hours now.",
+            "Before start, for task and parts: computer name/id, this-mac, automatic, or project to reset. Automatic's order: task-settings guide. Name a computer only when the captain names one for this task or crew reports a need; a direction about where or when work runs keeps automatic, which follows it unless the directions served say it reads no hours now.",
         }),
       ),
       direction: Type.Optional(
