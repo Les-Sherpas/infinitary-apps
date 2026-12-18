@@ -3263,6 +3263,12 @@
 "phoneGoogleSignedInAs" = "Đã đăng nhập bằng %1$@ trên %2$@.";
 "phoneGoogleWithoutDriveDetail" = "Đăng nhập Google của bạn trên %1$@ chưa bao gồm Drive, Tài liệu và Trang tính. Gmail và Lịch vẫn hoạt động bình thường. Để thêm vào, hãy đăng nhập lại và nhấn Chọn tất cả trên trang của Google.";
 "phoneHideKeyboard" = "Ẩn bàn phím";
+"phoneHomeUpdateAvailable" = "Đã có phiên bản %1$@.";
+"phoneHomeUpdateCheck" = "Kiểm tra bản cập nhật";
+"phoneHomeUpdateChecked" = "Đã kiểm tra %1$@ trước.";
+"phoneHomeUpdateCheckedNow" = "Vừa kiểm tra xong.";
+"phoneHomeUpdateChecking" = "Đang kiểm tra…";
+"phoneHomeUpdateStillAvailable" = "Phiên bản %1$@ vẫn có sẵn.";
 "phoneIdentityNotKept" = "Không thể đọc hoặc lưu danh tính của điện thoại này. Hãy mở khóa điện thoại và thử lại.";
 "phoneIdentityUnreadable" = "Không thể đọc danh tính của điện thoại này.";
 "phoneJoinAddressLine" = "Máy tính có bật Đăng nhập từ xa, chẳng hạn kun@studio.";
@@ -7638,7 +7644,6 @@
 "viewHomeUpdateSaving" = "Đang lưu công việc trên %1$@.";
 "viewHomeUpdateStarting" = "Đang bắt đầu cập nhật trên %1$@.";
 "viewHomeUpdateTryAgain" = "Thử lại";
-"viewHomeUpdateWaitingFor" = "Đang chờ %1$@ hoàn tất phần đang chạy.";
 "viewLineControlOff" = "không điều khiển được từ đây";
 "viewModelCheckUpdateThere" = "Cập nhật Infinitary trên %1$@ trước khi kiểm tra mô hình mới ở đây.";
 "viewOwnListOutOfReach" = "%1$@ đang ngoài tầm với. Hãy thử lại khi máy trở lại.";

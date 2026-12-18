@@ -242874,40 +242874,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Try again`;
   }
-  function viewHomeUpdateWaitingFor(input2) {
-    const tasks = input2.tasks;
-    switch (currentLanguage()) {
-      case "ar":
-        return `في انتظار أن تُنهي ${tasks} ما يعمل الآن.`;
-      case "de":
-        return `Warte darauf, dass ${tasks} beendet, was gerade läuft.`;
-      case "es":
-        return `Esperando a que ${tasks} termine lo que está ejecutando.`;
-      case "fr":
-        return `En attente que ${tasks} termine ce qui est en cours.`;
-      case "ja":
-        return `${tasks} が実行中の処理を終えるのを待っています。`;
-      case "ko":
-        return `${tasks}이 실행 중인 일을 마치기를 기다리고 있어요.`;
-      case "pl":
-        return `Oczekiwanie, aż skończy się to, co jest uruchomione: ${tasks}.`;
-      case "pt-BR":
-        return `Esperando ${tasks} terminar o que está rodando.`;
-      case "ru":
-        return `Ожидание, пока завершится текущая работа: ${tasks}.`;
-      case "vi":
-        return `Đang chờ ${tasks} hoàn tất phần đang chạy.`;
-      case "zh-Hans":
-        return `正在等待 ${tasks} 完成正在运行的内容。`;
-      case "zh-Hant":
-        return `正在等待 ${tasks} 完成正在執行的內容。`;
-      case "en-XA":
-        return `[Ŵáîţîñĝ ƒöŕ ${tasks} ţö ƒîñîšĥ ŵĥáţ îš ŕûññîñĝ. ~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Waiting for ‬${tasks}‮ to finish what is running.‬`;
-    }
-    return `Waiting for ${tasks} to finish what is running.`;
-  }
   function viewLineControlOff() {
     switch (currentLanguage()) {
       case "ar":
@@ -252923,7 +252889,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     viewHomeUpdateSaving,
     viewHomeUpdateStarting,
     viewHomeUpdateTryAgain,
-    viewHomeUpdateWaitingFor,
     viewLineControlOff,
     viewModelCheckUpdateThere,
     viewOwnListOutOfReach,
@@ -259581,7 +259546,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "viewHomeUpdateSaving": ["name"],
     "viewHomeUpdateStarting": ["name"],
     "viewHomeUpdateTryAgain": [],
-    "viewHomeUpdateWaitingFor": ["tasks"],
     "viewLineControlOff": [],
     "viewModelCheckUpdateThere": ["mac"],
     "viewOwnListOutOfReach": ["mac"],

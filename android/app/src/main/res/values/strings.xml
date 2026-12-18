@@ -3766,6 +3766,12 @@
     <string name="phoneGoogleSignedInAs">Signed in as %1$s on %2$s.</string>
     <string name="phoneGoogleWithoutDriveDetail">Your Google sign-in on %1$s leaves out Drive, Docs and Sheets. Gmail and Calendar keep working. To add them, sign in again and press Select all on Google\'s page.</string>
     <string name="phoneHideKeyboard">Hide keyboard</string>
+    <string name="phoneHomeUpdateAvailable">Version %1$s is available.</string>
+    <string name="phoneHomeUpdateCheck">Check for updates</string>
+    <string name="phoneHomeUpdateChecked">Checked %1$s ago.</string>
+    <string name="phoneHomeUpdateCheckedNow">Checked just now.</string>
+    <string name="phoneHomeUpdateChecking">Checking…</string>
+    <string name="phoneHomeUpdateStillAvailable">Version %1$s is still available.</string>
     <string name="phoneIdentityNotKept">Could not read or keep this phone’s identity. Unlock your phone and try again.</string>
     <string name="phoneIdentityUnreadable">Could not read this phone’s identity.</string>
     <string name="phoneJoinAddressLine">A computer with Remote Login on, as kun@studio.</string>
@@ -8725,7 +8731,6 @@
     <string name="viewHomeUpdateSaving">Saving work on %1$s.</string>
     <string name="viewHomeUpdateStarting">Starting the update on %1$s.</string>
     <string name="viewHomeUpdateTryAgain">Try again</string>
-    <string name="viewHomeUpdateWaitingFor">Waiting for %1$s to finish what is running.</string>
     <string name="viewLineControlOff">cannot be controlled from here</string>
     <string name="viewModelCheckUpdateThere">Update Infinitary on %1$s before checking for new models here.</string>
     <string name="viewOwnListOutOfReach">%1$s is out of reach. Try again once it is back.</string>

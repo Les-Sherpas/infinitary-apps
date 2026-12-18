@@ -31,7 +31,6 @@
   "viewHomeUpdateSaving": "Zapisywanie pracy na komputerze {name}.",
   "viewHomeUpdateStarting": "Uruchamianie aktualizacji na komputerze {name}.",
   "viewHomeUpdateTryAgain": "Spróbuj ponownie",
-  "viewHomeUpdateWaitingFor": "Oczekiwanie, aż skończy się to, co jest uruchomione: {tasks}.",
   "viewLineControlOff": "nie można nim sterować stąd",
   "viewModelCheckUpdateThere": "Zaktualizuj Infinitary na komputerze {mac}, zanim sprawdzisz tutaj, czy są nowe modele.",
   "viewOwnListOutOfReach": "Komputer {mac} jest poza zasięgiem. Spróbuj ponownie, gdy wróci.",

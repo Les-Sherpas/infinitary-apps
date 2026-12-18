@@ -4016,6 +4016,12 @@
     <string name="phoneGoogleSignedInAs">Вход выполнен как %1$s на компьютере %2$s.</string>
     <string name="phoneGoogleWithoutDriveDetail">Ваш вход в Google на компьютере %1$s не включает Диск, Документы и Таблицы. Gmail и Календарь продолжают работать. Чтобы добавить их, войдите снова и нажмите «Выбрать все» на странице Google.</string>
     <string name="phoneHideKeyboard">Скрыть клавиатуру</string>
+    <string name="phoneHomeUpdateAvailable">Доступна версия %1$s.</string>
+    <string name="phoneHomeUpdateCheck">Проверить обновления</string>
+    <string name="phoneHomeUpdateChecked">Проверено %1$s назад.</string>
+    <string name="phoneHomeUpdateCheckedNow">Проверено только что.</string>
+    <string name="phoneHomeUpdateChecking">Проверка…</string>
+    <string name="phoneHomeUpdateStillAvailable">Версия %1$s по-прежнему доступна.</string>
     <string name="phoneIdentityNotKept">Не удалось прочитать или сохранить идентификатор этого телефона. Разблокируйте телефон и повторите попытку.</string>
     <string name="phoneIdentityUnreadable">Не удалось прочитать идентификатор этого телефона.</string>
     <string name="phoneJoinAddressLine">Компьютер, на котором включён «Удаленный вход», например kun@studio.</string>
@@ -9267,7 +9273,6 @@
     <string name="viewHomeUpdateSaving">Сохранение работы на компьютере %1$s.</string>
     <string name="viewHomeUpdateStarting">Запуск обновления на компьютере %1$s.</string>
     <string name="viewHomeUpdateTryAgain">Попробовать снова</string>
-    <string name="viewHomeUpdateWaitingFor">Ожидание, пока завершится текущая работа: %1$s.</string>
     <string name="viewLineControlOff">отсюда управлять нельзя</string>
     <string name="viewModelCheckUpdateThere">Обновите Infinitary на компьютере %1$s, чтобы проверять новые модели отсюда.</string>
     <string name="viewOwnListOutOfReach">Компьютер %1$s вне досягаемости. Попробуйте снова, когда он вернётся.</string>

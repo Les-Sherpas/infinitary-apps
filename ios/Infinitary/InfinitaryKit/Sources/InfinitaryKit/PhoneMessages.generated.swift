@@ -3393,6 +3393,12 @@ public enum PhoneMessages {
     public static func `phoneGoogleSignedInAs`(`account`: String, `computer`: String) -> String { PhoneWords.format("phoneGoogleSignedInAs", [`account`, `computer`]) }
     public static func `phoneGoogleWithoutDriveDetail`(`computer`: String) -> String { PhoneWords.format("phoneGoogleWithoutDriveDetail", [`computer`]) }
     public static func `phoneHideKeyboard`() -> String { PhoneWords.format("phoneHideKeyboard", []) }
+    public static func `phoneHomeUpdateAvailable`(`version`: String) -> String { PhoneWords.format("phoneHomeUpdateAvailable", [`version`]) }
+    public static func `phoneHomeUpdateCheck`() -> String { PhoneWords.format("phoneHomeUpdateCheck", []) }
+    public static func `phoneHomeUpdateChecked`(`age`: String) -> String { PhoneWords.format("phoneHomeUpdateChecked", [`age`]) }
+    public static func `phoneHomeUpdateCheckedNow`() -> String { PhoneWords.format("phoneHomeUpdateCheckedNow", []) }
+    public static func `phoneHomeUpdateChecking`() -> String { PhoneWords.format("phoneHomeUpdateChecking", []) }
+    public static func `phoneHomeUpdateStillAvailable`(`version`: String) -> String { PhoneWords.format("phoneHomeUpdateStillAvailable", [`version`]) }
     public static func `phoneIdentityNotKept`() -> String { PhoneWords.format("phoneIdentityNotKept", []) }
     public static func `phoneIdentityUnreadable`() -> String { PhoneWords.format("phoneIdentityUnreadable", []) }
     public static func `phoneJoinAddressLine`() -> String { PhoneWords.format("phoneJoinAddressLine", []) }
@@ -7914,7 +7920,6 @@ public enum PhoneMessages {
     public static func `viewHomeUpdateSaving`(`name`: String) -> String { PhoneWords.format("viewHomeUpdateSaving", [`name`]) }
     public static func `viewHomeUpdateStarting`(`name`: String) -> String { PhoneWords.format("viewHomeUpdateStarting", [`name`]) }
     public static func `viewHomeUpdateTryAgain`() -> String { PhoneWords.format("viewHomeUpdateTryAgain", []) }
-    public static func `viewHomeUpdateWaitingFor`(`tasks`: String) -> String { PhoneWords.format("viewHomeUpdateWaitingFor", [`tasks`]) }
     public static func `viewLineControlOff`() -> String { PhoneWords.format("viewLineControlOff", []) }
     public static func `viewModelCheckUpdateThere`(`mac`: String) -> String { PhoneWords.format("viewModelCheckUpdateThere", [`mac`]) }
     public static func `viewOwnListOutOfReach`(`mac`: String) -> String { PhoneWords.format("viewOwnListOutOfReach", [`mac`]) }
@@ -11410,6 +11415,12 @@ extension PhoneWords {
         "phoneGoogleSignedInAs": ["account", "computer"],
         "phoneGoogleWithoutDriveDetail": ["computer"],
         "phoneHideKeyboard": [],
+        "phoneHomeUpdateAvailable": ["version"],
+        "phoneHomeUpdateCheck": [],
+        "phoneHomeUpdateChecked": ["age"],
+        "phoneHomeUpdateCheckedNow": [],
+        "phoneHomeUpdateChecking": [],
+        "phoneHomeUpdateStillAvailable": ["version"],
         "phoneIdentityNotKept": [],
         "phoneIdentityUnreadable": [],
         "phoneJoinAddressLine": [],
@@ -15931,7 +15942,6 @@ extension PhoneWords {
         "viewHomeUpdateSaving": ["name"],
         "viewHomeUpdateStarting": ["name"],
         "viewHomeUpdateTryAgain": [],
-        "viewHomeUpdateWaitingFor": ["tasks"],
         "viewLineControlOff": [],
         "viewModelCheckUpdateThere": ["mac"],
         "viewOwnListOutOfReach": ["mac"],

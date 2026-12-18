@@ -3263,6 +3263,12 @@
 "phoneGoogleSignedInAs" = "%2$@ で %1$@ としてサインインしています。";
 "phoneGoogleWithoutDriveDetail" = "%1$@ の Google のサインインにドライブ、ドキュメント、スプレッドシートが含まれていません。Gmail とカレンダーはそのまま使えます。追加するには、もう一度サインインし、Google のページで Select all を押してください。";
 "phoneHideKeyboard" = "キーボードを隠す";
+"phoneHomeUpdateAvailable" = "バージョン %1$@ を利用できます。";
+"phoneHomeUpdateCheck" = "アップデートを確認";
+"phoneHomeUpdateChecked" = "%1$@前に確認しました。";
+"phoneHomeUpdateCheckedNow" = "たった今確認しました。";
+"phoneHomeUpdateChecking" = "確認中…";
+"phoneHomeUpdateStillAvailable" = "バージョン %1$@ は引き続き利用できます。";
 "phoneIdentityNotKept" = "このスマートフォンの識別情報を読み込むか保存することができませんでした。スマートフォンのロックを解除して、もう一度お試しください。";
 "phoneIdentityUnreadable" = "このスマートフォンの識別情報を読み込めませんでした。";
 "phoneJoinAddressLine" = "リモートログインがオンのコンピューター（例：kun@studio）。";
@@ -7638,7 +7644,6 @@
 "viewHomeUpdateSaving" = "%1$@ で作業を保存しています。";
 "viewHomeUpdateStarting" = "%1$@ でアップデートを開始しています。";
 "viewHomeUpdateTryAgain" = "もう一度試す";
-"viewHomeUpdateWaitingFor" = "%1$@ が実行中の処理を終えるのを待っています。";
 "viewLineControlOff" = "ここからは操作できません";
 "viewModelCheckUpdateThere" = "ここで新しいモデルを確認するには、%1$@ の Infinitary をアップデートしてください。";
 "viewOwnListOutOfReach" = "%1$@ と連絡がつきません。連絡がついたら、もう一度お試しください。";

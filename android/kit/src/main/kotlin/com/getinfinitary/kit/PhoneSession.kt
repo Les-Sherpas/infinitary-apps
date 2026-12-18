@@ -305,6 +305,9 @@ class PhoneSession(
      */
     val homeUpdates: Boolean get() = update.homeUpdates
     val homeUpdate: StateFlow<PhoneHomeUpdate?> = update.homeUpdate
+    val homeUpdateChecks: Boolean get() = update.homeUpdateChecks
+    val homeUpdateChecking: StateFlow<Boolean> = update.homeUpdateChecking
+    val homeUpdateCheckFailed: StateFlow<Boolean> = update.homeUpdateCheckFailed
     /**
      * The connection ended just as the computer was about to restart for its update: the line says Restarting, never
      * Out of reach, and after `PhoneHomeUpdate.RESTART_PATIENCE_MS` says it has not come back. It never claims the update worked.
@@ -733,6 +736,9 @@ class PhoneSession(
 
     /** Reads the computer's own update; a computer that does not answer it leaves nothing to read. */
     suspend fun readHomeUpdate() = update.readHomeUpdate()
+
+    /** Check for updates: the computer reads its release source now, as its own Check for updates does. */
+    suspend fun checkHomeUpdate() = update.checkHomeUpdate()
 
     /** Update: the computer saves its crew's work and installs the offered version, as its own Version row does. */
     suspend fun installHomeUpdate() = update.installHomeUpdate()
@@ -1519,7 +1525,7 @@ class PhoneSession(
     private suspend fun invoke(channel: String, changes: Boolean, args: List<JsonElement>, waits: Boolean = true): JsonElement {
         val socket = socket
         if (contact != PhoneReach.InReach || socket == null || removed) throw PhoneError.Unavailable
-        if (changes && !(messagesWhileReading && plainWords(channel, args)) && !(homeUpdates && homeUpdateAsk(channel, args))) {
+        if (changes && !(messagesWhileReading && plainWords(channel, args)) && !(homeUpdates && PhoneSessionHomeUpdate.homeUpdateAsk(channel, args))) {
             changeRefusal?.let { throw PhoneError.Refused(it) }
         }
         nextId += 1
@@ -1677,13 +1683,6 @@ class PhoneSession(
             // A phone that lists it is asked to dial a move's addresses before the move.
             PhoneContract.homeMoveReachPhone,
         )
-
-        /**
-         * Update and Update later of the computer's own update, with no arguments: the other changes a reading-only phone
-         * sends, the shape the computer's `READ_ONLY_ASKS` lets through (src/shared/contractFeatures.ts).
-         */
-        internal fun homeUpdateAsk(channel: String, args: List<JsonElement>): Boolean =
-            args.isEmpty() && (channel == PhoneRequest.`homeUpdateInstall`.raw || channel == PhoneRequest.`homeUpdateLater`.raw)
 
         /** Plain words to the first mate, the one change a computer that hears them takes from a phone reading only. */
         internal fun plainWords(channel: String, args: List<JsonElement>): Boolean {

@@ -35,7 +35,6 @@ import {
 } from "@shared/contractFeatures";
 import { ENDED_CHIP_LABEL, ENDED_CLOSE_LABEL, endedLineWords } from "@shared/endedCard";
 import type { FmEvent } from "@shared/events";
-import { type HomeUpdate, homeUpdateSchema } from "@shared/homeUpdate";
 import { englishOf } from "@shared/i18n/said";
 import { PROTOCOL_VERSION, VIEW_FLOOR } from "@shared/ipc";
 import { pastEndingWords } from "@shared/pastCard";
@@ -72,6 +71,7 @@ import { controlBody } from "./phoneControlBody";
 import { clearPhoneCards, phoneCrewCardCommand, raiseGoogleQuestionCard } from "./phoneCrewCards";
 import { phoneGoogleControls, startPhoneGoogle } from "./phoneGoogle";
 import { phoneHeavyCards } from "./phoneHeavyCards";
+import { phoneHomeUpdateStandIn } from "./phoneHomeUpdate";
 import type {
   PhoneCaretOutcome,
   PhoneChord,
@@ -573,11 +573,7 @@ export async function startPhoneHome(
   // "after": the computer takes the message, then the connection drops before its answer; "before": the connection drops
   // first, so it never takes it (INF-2553); a number: it takes it and holds the answer that many ms (INF-7418's stall).
   let loseNextReply: "after" | "before" | number | undefined;
-  // INF-4012's direction 1: the home's own update as `home-update` sets it, standing in for an
-  // updater with a newer version out; null answers from the core's own updater. Install moves it to
-  // saving the crew's work and Update later back to offered; nothing is ever installed.
-  let homeUpdate: HomeUpdate | null = null;
-  const homeUpdateAsks: string[] = [];
+  const homeUpdate = phoneHomeUpdateStandIn();
   // The core's own id for the hero card (a first mate card's id is the core's, not the one asked for).
   let heroId = "";
   let sceneObservationReads = 0;
@@ -655,14 +651,8 @@ export async function startPhoneHome(
           refuseNext = undefined;
           throw new Error(words);
         }
-        if (homeUpdate && channel.startsWith("inf:home-update:")) {
-          homeUpdateAsks.push(channel);
-          if (channel === "inf:home-update:install" && homeUpdate.step === "offered")
-            homeUpdate = { ...homeUpdate, step: "saving", waitingFor: homeUpdate.stops.tasks };
-          if (channel === "inf:home-update:later" && homeUpdate.step === "saving")
-            homeUpdate = { ...homeUpdate, step: "offered", waitingFor: [] };
-          return homeUpdate as Awaited<ReturnType<typeof core.dispatch<typeof channel>>>;
-        }
+        const update = homeUpdate.answer(channel);
+        if (update) return update as Awaited<ReturnType<typeof core.dispatch<typeof channel>>>;
         moveReach.heard(channel, args, actor);
         const result = await core.dispatch(channel, args, actor);
         const lost = channel === "inf:converse" ? loseNextReply : undefined;
@@ -2930,15 +2920,12 @@ export async function startPhoneHome(
           result = { ok: true };
           break;
         }
-        case "POST home-update": {
-          const said = await controlBody(request);
-          homeUpdate = said ? homeUpdateSchema.parse(JSON.parse(said)) : null;
-          homeUpdateAsks.length = 0;
+        case "POST home-update":
+          homeUpdate.set(await controlBody(request));
           result = { ok: true };
           break;
-        }
         case "GET home-update-state":
-          result = { asks: homeUpdateAsks, update: homeUpdate };
+          result = homeUpdate.state();
           break;
         case "POST lose-reply": {
           const said = await controlBody(request);
