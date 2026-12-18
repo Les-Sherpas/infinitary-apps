@@ -1205,13 +1205,13 @@
     <string name="cardRequiredActionNothingMerged">%1$s wurde ohne Merge geschlossen, daher wird kein Tag ihre Arbeit enthalten.</string>
     <string name="cardRequiredActionTagFound">Das Tag %1$s enthält die Arbeit, auf die dieser Schritt gewartet hat.</string>
     <string name="cardRequiredActionTerminalClosed">Nichts lief: Das Terminal wurde geschlossen, bevor du Return gedrückt hast.</string>
-    <string name="cardRequiredActionTerminalCompletes">Der Schritt ist erledigt, wenn der Befehl mit Status 0 endet.</string>
+    <string name="cardRequiredActionTerminalCompletes">Der Schritt ist erledigt, wenn der Befehl mit Status 0 endet oder wenn du „Ich habe ihn selbst ausgeführt“ wählst.</string>
     <string name="cardRequiredActionTerminalDeclined">Nichts lief: Vor Return wurde etwas anderes eingegeben.</string>
     <string name="cardRequiredActionTerminalFolder">Im Ordner %1$s</string>
     <string name="cardRequiredActionTerminalFolderEdits">Nichts lief: Der Ordner des Schritts hat nicht übernommene Änderungen.</string>
     <string name="cardRequiredActionTerminalFolderMissing">Nichts lief: Der Ordner des Schritts ist nicht auf %1$s.</string>
     <string name="cardRequiredActionTerminalFolderVersion">Nichts lief: Der Ordner des Schritts ist auf einer anderen Version als der, die der Schritt nennt.</string>
-    <string name="cardRequiredActionTerminalIRanIt">Ich habe ihn ausgeführt</string>
+    <string name="cardRequiredActionTerminalIRanIt">Ich habe ihn selbst ausgeführt</string>
     <string name="cardRequiredActionTerminalNoTerminal">Auf %1$s hat sich kein Terminal geöffnet. Kopiere den Befehl und führe ihn dort selbst aus.</string>
     <string name="cardRequiredActionTerminalOlder">Auf %1$s läuft ein älteres Infinitary, das diesen Schritt nicht öffnen kann. Aktualisiere es oder kopiere den Befehl und führe ihn dort aus.</string>
     <string name="cardRequiredActionTerminalOpen">Dieser Schritt ist bereits in deinem Terminal auf %1$s geöffnet.</string>

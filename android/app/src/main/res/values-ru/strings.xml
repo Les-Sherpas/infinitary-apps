@@ -1317,13 +1317,13 @@
     <string name="cardRequiredActionNothingMerged">Задача «%1$s» закрыта без слияния, поэтому её работа не войдёт ни в один тег.</string>
     <string name="cardRequiredActionTagFound">Тег %1$s содержит работу, которой ждал этот шаг.</string>
     <string name="cardRequiredActionTerminalClosed">Ничего не выполнено: терминал закрылся до того, как вы нажали Return.</string>
-    <string name="cardRequiredActionTerminalCompletes">Шаг выполнен, когда команда завершится с кодом 0.</string>
+    <string name="cardRequiredActionTerminalCompletes">Шаг выполнен, когда команда завершится с кодом 0 или когда вы выберете «Команда выполнена вручную».</string>
     <string name="cardRequiredActionTerminalDeclined">Ничего не выполнено: сначала было введено что-то кроме Return.</string>
     <string name="cardRequiredActionTerminalFolder">В папке %1$s</string>
     <string name="cardRequiredActionTerminalFolderEdits">Ничего не выполнено: в папке шага есть незафиксированные правки.</string>
     <string name="cardRequiredActionTerminalFolderMissing">Ничего не выполнено: папки шага нет на компьютере %1$s.</string>
     <string name="cardRequiredActionTerminalFolderVersion">Ничего не выполнено: папка шага на другой версии, чем указана в шаге.</string>
-    <string name="cardRequiredActionTerminalIRanIt">Команда выполнена</string>
+    <string name="cardRequiredActionTerminalIRanIt">Команда выполнена вручную</string>
     <string name="cardRequiredActionTerminalNoTerminal">На компьютере %1$s не открылся терминал. Скопируйте команду и выполните её там сами.</string>
     <string name="cardRequiredActionTerminalOlder">На компьютере %1$s стоит старая версия Infinitary, которая не может открыть этот шаг. Обновите её или скопируйте команду и выполните её там.</string>
     <string name="cardRequiredActionTerminalOpen">Этот шаг уже открыт в вашем терминале на компьютере %1$s.</string>

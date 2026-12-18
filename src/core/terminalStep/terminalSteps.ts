@@ -180,9 +180,15 @@ export class TerminalSteps {
     const completes = action.requirements.every(
       (entry) => entry.action.completion.kind === "terminal",
     );
+    // The captain's I ran it myself finished the step while this run was out:
+    // the record keeps their word, so a run that ended says how in the thread
+    // and neither completes, offers again nor wakes anyone.
+    const state = this.host.task(taskId)?.action?.state;
+    const finished = state === "confirmed" || state === "checked";
     if (result.status === "ran") {
       const line = m.cardRequiredActionTerminalRan({ computer, exit: String(result.exit) });
       say(result.output ? `${line}\n\n${result.output}` : line);
+      if (finished) return;
       if (
         result.exit === 0 &&
         completes &&
@@ -203,6 +209,7 @@ export class TerminalSteps {
         "folder-edits": m.cardRequiredActionTerminalFolderEdits(),
       }[result.reason];
       say(words);
+      if (finished) return;
       this.host.offerAgain(taskId);
       // The person's own no needs nothing from the first mate; a folder that is not ready does.
       if (result.reason !== "closed" && result.reason !== "declined")
@@ -212,6 +219,8 @@ export class TerminalSteps {
         });
       return;
     }
+    // Both lines tell the captain what to do next, which a finished step no longer asks.
+    if (finished) return;
     say(
       result.status === "no-terminal"
         ? m.cardRequiredActionTerminalNoTerminal({ computer })
