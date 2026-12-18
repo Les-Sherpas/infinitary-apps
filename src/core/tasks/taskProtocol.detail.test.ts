@@ -785,6 +785,21 @@ describe("the task protocol (task-system P3)", () => {
     expect(protocol.detail("a").problem).toBe(
       "The provider did not accept your sign-in - sign in again.",
     );
+    // INF-14931: a failure the honest retry did not take says who heard it, as
+    // its Activity line does; one it took says the app tries again.
+    tick();
+    tasks.turns.recordTurnFailure("a", "Connection error.");
+    expect(protocol.detail("a").problem).toBe(
+      "Could not reach the provider - your first mate is told.",
+    );
+    tick();
+    tasks.turns.recordTurnFailure("a", "Connection error.", undefined, {
+      failures: 3,
+      since: Date.UTC(2026, 11, 8, 18, 0),
+    });
+    expect(protocol.detail("a").problem).toBe(
+      "Could not reach the provider - the app tries again on its own.",
+    );
 
     tasks.create({ id: "b", title: "B", prompt: "p", repoId: "r1" });
     tick();

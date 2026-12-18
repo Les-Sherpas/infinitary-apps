@@ -1999,6 +1999,9 @@
 "feedPersonalized" = "Thuyền phó · đã cá nhân hóa: %1$@";
 "feedProblem" = "Sự cố: %1$@";
 "feedProblemFirstMateTold" = "đã có lỗi xảy ra - thuyền phó của bạn đã được báo";
+"feedProblemNamedFirstMateTold" = "%1$@ - thuyền phó của bạn đã được báo";
+"feedProblemRetriedOnItsOwn" = "%1$@ - ứng dụng sẽ tự thử lại";
+"feedProblemRetryStopped" = "%1$@ - ứng dụng đã ngừng thử lại, và thuyền phó của bạn đang chọn cách xử lý";
 "feedProblemUnnamed" = "đã có lỗi xảy ra";
 "feedProgramParts" = "%1$@/%3$@ phần xong · %2$@";
 "feedProgramPartsStopped" = "%1$@/%4$@ phần xong · %2$@ đã dừng · %3$@";

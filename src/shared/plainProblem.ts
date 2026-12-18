@@ -430,6 +430,9 @@ export function crewProblemSaid(
     : line;
 }
 
+/** A named line's ask to try again, which nobody is left to do once the retry did not take it. */
+const TRY_AGAIN_ENDING = / - try again(?: shortly)?$/;
+
 /**
  * The line of a failure the app does not try again on its own, which leaves
  * nobody anything to try again: a shape no rule names says who hears it
@@ -445,8 +448,47 @@ export function unretriedProblemSaid(
   crewmate: boolean,
 ): string | SaidPart {
   const line = crewProblemSaid(error, typed);
-  if (line !== PLAIN_PROBLEM_FALLBACK) return line;
-  return saidPart(crewmate ? "feedProblemFirstMateTold" : "feedProblemUnnamed");
+  if (line === PLAIN_PROBLEM_FALLBACK)
+    return saidPart(crewmate ? "feedProblemFirstMateTold" : "feedProblemUnnamed");
+  // A named line keeps what happened and drops its ask in the same way.
+  if (typeof line !== "string" || !TRY_AGAIN_ENDING.test(line)) return line;
+  const what = line.replace(TRY_AGAIN_ENDING, "");
+  return crewmate ? saidPart("feedProblemNamedFirstMateTold", { problem: what }) : what;
+}
+
+/** The honest retry's outage a failed row recorded (`TaskTurns.recordTurnFailure`'s `retry`). */
+export function failureRetryOf(
+  value: unknown,
+): { failures: number; since: number; stuck?: boolean } | undefined {
+  if (!value || typeof value !== "object") return undefined;
+  const { failures, since, stuck } = value as Record<string, unknown>;
+  if (typeof failures !== "number" || typeof since !== "number") return undefined;
+  return { failures, since, ...(stuck === true ? { stuck: true } : {}) };
+}
+
+/**
+ * A crewmate's failed row as a sentence that says what happens next, the
+ * same choice its Activity line makes (`taskFeedLine`): the honest retry's
+ * failure says the app tries again, or that it stopped and the first mate
+ * chooses; any other says who hears it (`unretriedProblemSaid`). The task's
+ * detail and its stall card read it, so neither asks anyone to try again.
+ */
+export function failureProblem(
+  data: Record<string, unknown> | null | undefined,
+  text: string,
+  crewmate: boolean,
+): string {
+  const error = typeof data?.error === "string" ? data.error : text;
+  const typed = typedFailureOf(data ?? {});
+  const retry = failureRetryOf(data?.retry);
+  if (retry) {
+    const problem = withoutTryAgain(crewProblem(error, typed));
+    return englishOf(
+      saidPart(retry.stuck ? "feedProblemRetryStopped" : "feedProblemRetriedOnItsOwn", { problem }),
+    );
+  }
+  const line = unretriedProblemSaid(error, typed, crewmate);
+  return typeof line === "string" ? line : englishOf(line);
 }
 
 /**

@@ -2407,6 +2407,9 @@
     <string name="feedPersonalized">Primer oficial · personalizó: %1$s</string>
     <string name="feedProblem">Problema: %1$s</string>
     <string name="feedProblemFirstMateTold">algo salió mal: tu primer oficial ya lo sabe</string>
+    <string name="feedProblemNamedFirstMateTold">%1$s: tu primer oficial ya lo sabe</string>
+    <string name="feedProblemRetriedOnItsOwn">%1$s: la app lo vuelve a intentar sola</string>
+    <string name="feedProblemRetryStopped">%1$s: la app dejó de reintentarlo y tu primer oficial está decidiendo qué hacer</string>
     <string name="feedProblemUnnamed">algo salió mal</string>
     <string name="feedProgramParts">%1$s/%3$s partes hechas · %2$s</string>
     <string name="feedProgramPartsStopped">%1$s/%4$s partes hechas · detenidas: %2$s · %3$s</string>

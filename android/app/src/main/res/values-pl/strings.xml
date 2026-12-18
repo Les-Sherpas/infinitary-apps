@@ -2488,6 +2488,9 @@
     <string name="feedPersonalized">Pierwszy oficer · spersonalizowano: %1$s</string>
     <string name="feedProblem">Problem: %1$s</string>
     <string name="feedProblemFirstMateTold">coś poszło nie tak – twój pierwszy oficer już wie</string>
+    <string name="feedProblemNamedFirstMateTold">%1$s – twój pierwszy oficer już wie</string>
+    <string name="feedProblemRetriedOnItsOwn">%1$s – aplikacja sama spróbuje ponownie</string>
+    <string name="feedProblemRetryStopped">%1$s – aplikacja przestała ponawiać, a twój pierwszy oficer decyduje, co dalej</string>
     <string name="feedProblemUnnamed">coś poszło nie tak</string>
     <string name="feedProgramParts">Ukończone części: %1$s/%3$s · %2$s</string>
     <string name="feedProgramPartsStopped">Ukończone części: %1$s/%4$s · zatrzymane: %2$s · %3$s</string>

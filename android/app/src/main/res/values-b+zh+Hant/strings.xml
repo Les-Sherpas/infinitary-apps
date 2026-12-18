@@ -2245,6 +2245,9 @@
     <string name="feedPersonalized">大副 · 已個人化：%1$s</string>
     <string name="feedProblem">問題：%1$s</string>
     <string name="feedProblemFirstMateTold">出了點問題，已告知你的大副</string>
+    <string name="feedProblemNamedFirstMateTold">%1$s，已告知你的大副</string>
+    <string name="feedProblemRetriedOnItsOwn">%1$s，應用程式會自動重試</string>
+    <string name="feedProblemRetryStopped">%1$s，應用程式已停止重試，你的大副正在決定怎麼做</string>
     <string name="feedProblemUnnamed">出了點問題</string>
     <string name="feedProgramParts">已完成 %1$s/%3$s 個部分 · %2$s</string>
     <string name="feedProgramPartsStopped">已完成 %1$s/%4$s 個部分 · %2$s 個已停止 · %3$s</string>
