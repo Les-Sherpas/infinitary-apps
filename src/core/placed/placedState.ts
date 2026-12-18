@@ -128,6 +128,14 @@ export type Placed = {
    * here (INF-2332).
    */
   reopenOwed: boolean;
+  /**
+   * The computer's own account the conversation was bound to there when this
+   * Mac let it go, read over this contact's roster row until that computer's
+   * roster is read again: the row, read once at the contact's start, can
+   * name an account the conversation left since, such as one a run-out
+   * switch moved it off (`accountOf`).
+   */
+  letGoAccount: string | undefined;
 };
 
 /** A prompt waits for its session's accepted reopen, not for the adoption attempt to end. */
@@ -224,6 +232,7 @@ export function loadPlaced(
     reopening: undefined,
     said: undefined,
     reopenOwed: false,
+    letGoAccount: undefined,
     ledger,
     calling: new Map(),
     chain: Promise.resolve(),
