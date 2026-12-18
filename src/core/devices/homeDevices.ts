@@ -47,7 +47,7 @@ import type { AppPaths } from "../paths";
 import { ComputerLoads, placedPriorities } from "../placed/computerLoads";
 import { ComputerResourceFeed } from "../placed/computerResourceFeed";
 import { ComputerResources } from "../placed/computerResources";
-import { startCrewWatch } from "../placed/crewMemory";
+import { startCrewWatch } from "../placed/crewWatch";
 import { diskPausesAt } from "../placed/diskPauses";
 import type { DiskComputerSample } from "../placed/diskWarning";
 import {
@@ -123,7 +123,7 @@ export type HomeDevices = {
    */
   work: WorkDevices;
   loadLine: LoadLine;
-  /** Stops the crew memory watch the line reads on Linux (`startCrewWatch`); the home calls it as it quits. */
+  /** Stops the crew memory watch the line reads on Linux and Windows (`startCrewWatch`); the home calls it as it quits. */
   stopCrewWatch: () => void;
   computerResources: ComputerResources;
   computerLoads: ComputerLoads;
@@ -243,8 +243,12 @@ export async function startHomeDevices(options: {
   };
   // A move waiting for its safe pause takes the task's waiting runs out of
   // the line it leaves (docs/heavy-runs.md, "A task that moves").
-  // On Linux, task programs in groups under one memory ceiling (docs/helper.md).
-  const crewWatch = startCrewWatch({ isolated: standIns.isolatedResources === true });
+  // Task programs under one memory ceiling: in groups on Linux (docs/helper.md), in
+  // one crew job on Windows (docs/windows.md).
+  const crewWatch = startCrewWatch({
+    isolated: standIns.isolatedResources === true,
+    crewFile: join(paths.userData, "load", "crew-jobs.json"),
+  });
   const loadLine = new LoadLine({
     stateFile: join(paths.userData, "load", "holds.json"),
     crewCeiling: crewWatch.ceiling,

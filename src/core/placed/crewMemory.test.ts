@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { type CrewGroups, type CrewProgram, resetCrewGroups, startCrewGroups } from "../crewGroups";
-import { CrewMemory, HELD_QUIET_MS, oomdStoppedUnits, startCrewWatch } from "./crewMemory";
+import { CrewMemory, HELD_QUIET_MS, oomdStoppedUnits } from "./crewMemory";
+import { startCrewWatch } from "./crewWatch";
 
 // #480, INF-11789's plan, part 2: when a task's group counts the kernel stopping
 // a program, or the crew is held at its ceiling, the app tells that task's
@@ -302,7 +303,8 @@ describe("the crew's memory watch for one run", () => {
     vi.useFakeTimers();
     const looks = vi.spyOn(CrewMemory.prototype, "look");
     try {
-      const watch = startCrewWatch({});
+      // The crew job's file is read on Windows alone.
+      const watch = startCrewWatch({ crewFile: "load/crew-jobs.json" });
       vi.advanceTimersByTime(10_000);
       expect(looks).toHaveBeenCalledTimes(2);
       watch.stop();
