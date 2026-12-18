@@ -90,7 +90,12 @@
   details.source-details { margin-inline-start: calc(var(--record-age) + var(--space-2)); }
   .source-details pre { margin: var(--space-1) 0; color: var(--fg-2); font: var(--text-xs) var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; }
   .cards { display: flex; flex-direction: column; gap: var(--space-1); }
-  .card-line { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; column-gap: var(--space-2); align-items: baseline; font-size: var(--text-sm); }
+  .card-line { display: grid; grid-template-columns: max-content minmax(0, 1fr) auto; column-gap: var(--space-2); align-items: baseline; font-size: var(--text-sm); }
+  /* A Cards line's kind column: as wide as the wider of the language's two kinds, which every kind
+     holds unseen under its own word (record.frame.js, `paintCards`), and never under the 64px English
+     fits, so a kind reads on one line clear of its title and every title starts at one edge. */
+  [data-record-kinds] { min-width: 64px; }
+  [data-record-kinds]::after { content: attr(data-record-kinds); display: block; height: 0; overflow: hidden; visibility: hidden; white-space: pre; }
   .card-line .how { font-size: var(--text-xs); color: var(--fg-3); white-space: nowrap; }
   .card-link { appearance: none; border: 0; background: none; padding: 0; margin: 0; font: inherit; color: var(--accent); text-align: start; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
   .card-link:hover { text-decoration: underline; text-underline-offset: 2px; }
