@@ -1,7 +1,7 @@
-import { existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { SessionCompletionStore } from "../storage/sessionCompletionStore";
-import { sessionCompleteOffset } from "../storage/sessionReader";
+import { type SessionFileLook, sessionCompleteOffset } from "../storage/sessionReader";
+import { sqliteThread } from "../storage/sqliteThread";
 import type { ModelSession, SessionEvent } from "./session";
 
 /**
@@ -31,7 +31,18 @@ export async function followCompletions(
   if (!local) return notFollowing(session.subscribe(listener));
   const initial = await session.recordPath({ refresh: true });
   if (!initial) return notFollowing(session.subscribe(listener));
-  const baseline = sessionCompleteOffset(initial);
+  // The follower reads the record on the journal's database thread, so a
+  // slow disk holds that thread, never the app.
+  const thread = sqliteThread();
+  const look: SessionFileLook = (file, from, max) => thread.read(file, from, max);
+  const waitsForRecovery = (error: unknown) =>
+    console.error("[session] completion observation waits for recovery", error);
+  // A thread that cannot read leaves the first activation to measure the
+  // record when it can; meanwhile no pass reads it either.
+  const baseline = await sessionCompleteOffset(look, initial).catch((error: unknown) => {
+    waitsForRecovery(error);
+    return undefined;
+  });
   const journal = journalPath ?? join(dirname(initial), "completions.sqlite");
   let store: SessionCompletionStore | undefined;
   let recovering = true;
@@ -47,8 +58,8 @@ export async function followCompletions(
     // Pi allocates a record's name before creating its file. Do not create
     // directories or indexes for a session that has not written anything.
     if (!store) {
-      if (!existsSync(path) && !existsSync(journal)) return;
-      store = await SessionCompletionStore.open(journal, now);
+      if (!(await look(path, 0, 0)) && !(await look(journal, 0, 0))) return;
+      store = await SessionCompletionStore.open(journal, now, thread);
       await store.activate(initial, baseline);
     }
     if (recovering) {
@@ -57,8 +68,6 @@ export async function followCompletions(
     }
     await store.scan(path, listener);
   };
-  const waitsForRecovery = (error: unknown) =>
-    console.error("[session] completion observation waits for recovery", error);
   const safelyScan = async () => {
     try {
       await scan();
