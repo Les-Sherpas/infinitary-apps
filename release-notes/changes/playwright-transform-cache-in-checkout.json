@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "playwright-transform-cache-in-checkout",
+      "reason": "Playwright test runs in a checkout of this project keep their compiled-file cache inside that checkout instead of the shared temp folder, and the development install's patch check skips folders an earlier install left unused; only how the project is built and checked changes, and the app is unchanged."
+    }
+  ]
+}

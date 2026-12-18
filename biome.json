@@ -861,6 +861,7 @@
         "!tests/universal-file-types.test.ts",
         "!tests/osx-sign-walk.test.ts",
         "!tests/run-evidence-playwright.test.ts",
+        "!tests/playwright-transform-cache.test.ts",
         "!tests/e2e/scenarios/mergeShell.test.ts",
         "!tests/e2e/scenarios/followBase.test.ts",
         "!src/core/freeze/freezeRecorder.integration.test.ts",
