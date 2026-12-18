@@ -24,6 +24,7 @@ import {
 import { DeviceOutOfReachError } from "../connection/connection";
 import { CONTRACT_CHANGES } from "../connection/contractChanges";
 import { backlogLeftLine } from "../orchestrator/hostOps";
+import { restartStanding, rowsWithStanding } from "../orchestrator/restartStanding";
 import { renderWake } from "../orchestrator/wakes";
 import { crewmatePlacedDir, crewmateSessionsDir } from "../paths";
 import { PlacedLedger } from "./placedLedger";
@@ -474,8 +475,11 @@ describe("reopening after a work computer restarts, when the task's model left e
     expect(home.inbox.get(saved.id)).toBeUndefined();
     const sent = api.requests.slice(requests);
     expect(sent).toHaveLength(1);
-    // The new conversation carries the saved restart guidance exactly once.
-    const guidance = JSON.stringify(renderWake(saved)).slice(1, -1);
+    // The new conversation carries the saved restart guidance exactly once,
+    // with the task's Already allowed list and policies as they stand (#1523).
+    const [served] = rowsWithStanding([saved], restartStanding(home.tasks, home.tasks.get(taskId)));
+    if (!served) throw new Error("The restart has no served form.");
+    const guidance = JSON.stringify(renderWake(served)).slice(1, -1);
     expect(guidance.length).toBeGreaterThan(0);
     expect(said(sent[0]).split(guidance)).toHaveLength(2);
     // A new conversation: the filled one's words are not carried.

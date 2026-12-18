@@ -877,6 +877,10 @@ The captain's own click on Merge records one more kind of yes: what an after-mer
 
 Every later crewmate turn reads one list headed Already allowed (`alreadyAllowedWords`): the standing override, then each recorded yes, oldest first.
 The brief carries it when the work starts.
+A conversation that replaces the task's earlier one, whatever replaced it (a move to another model or computer, a renewal, one that could not be reopened, a context limit, a refusal or crash restart, or a repair), reads on its first turn, after the brief as its first turn served it, the list and the task's policies as they stand when that turn is composed, with one sentence saying they replace any list or policies in that brief (`restartStanding.ts`, outside request #1523).
+When nothing stands now but that brief carried a list, it reads that nothing is recorded as already allowed, so a yes taken back is never served again from the old brief.
+A review's restart adds nothing, since its current assignment carries the builder's list.
+A fold the host heard serves the current list after its fold line, since the summary can drop the list or keep one since changed; the line that a fold only may have happened serves none.
 Each new yes, one taken back, or a `replaced-by` link that brings earlier work's yeses to a task (noticed just after the change, since a change listener writes nothing) is a `task-allowed-changed` notice carrying the whole list, on the lane of every started task whose work includes the changed one, the task itself, a stronger-model retry or a takeover of it; the notice rides the next turn and starts none of its own.
 The reviewer's brief carries the builder's list, so access or a step it covers is not a finding.
 `RIGOR_SAFETY` points at the list: a yes on it is that consent, and the crewmate judges whether an ask falls inside it.
