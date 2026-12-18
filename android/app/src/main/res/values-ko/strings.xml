@@ -2245,6 +2245,9 @@
     <string name="feedPersonalized">일등항해사 · 맞춤 설정: %1$s</string>
     <string name="feedProblem">문제: %1$s</string>
     <string name="feedProblemFirstMateTold">문제가 생겼어요. 일등항해사에게 알렸어요</string>
+    <string name="feedProblemNamedFirstMateTold">%1$s. 일등항해사에게 알렸어요</string>
+    <string name="feedProblemRetriedOnItsOwn">%1$s. 앱이 자동으로 다시 시도해요</string>
+    <string name="feedProblemRetryStopped">%1$s. 앱이 재시도를 멈췄고, 일등항해사가 할 일을 정하고 있어요</string>
     <string name="feedProblemUnnamed">문제가 생겼어요</string>
     <string name="feedProgramParts">%1$s/%3$s개 부분 완료 · %2$s</string>
     <string name="feedProgramPartsStopped">%1$s/%4$s개 부분 완료 · %2$s개 중지 · %3$s</string>

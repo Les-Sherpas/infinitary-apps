@@ -76391,6 +76391,108 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `something went wrong - your first mate is told`;
   }
+  function feedProblemNamedFirstMateTold(input2) {
+    const problem = input2.problem;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${problem} - أُبلغ نائب القبطان`;
+      case "de":
+        return `${problem} – dein erster Offizier ist informiert`;
+      case "es":
+        return `${problem}: tu primer oficial ya lo sabe`;
+      case "fr":
+        return `${problem} – votre second est prévenu`;
+      case "ja":
+        return `${problem} - 一等航海士に伝えました`;
+      case "ko":
+        return `${problem}. 일등항해사에게 알렸어요`;
+      case "pl":
+        return `${problem} – twój pierwszy oficer już wie`;
+      case "pt-BR":
+        return `${problem} - seu imediato foi avisado`;
+      case "ru":
+        return `${problem} — ваш старпом в курсе`;
+      case "vi":
+        return `${problem} - thuyền phó của bạn đã được báo`;
+      case "zh-Hans":
+        return `${problem}——已告知你的大副`;
+      case "zh-Hant":
+        return `${problem}，已告知你的大副`;
+      case "en-XA":
+        return `[${problem} - ýöûŕ ƒîŕšţ ɱáţé îš ţöļð ~~~~~~~~~]`;
+      case "ar-XB":
+        return `${problem}‮ - your first mate is told‬`;
+    }
+    return `${problem} - your first mate is told`;
+  }
+  function feedProblemRetriedOnItsOwn(input2) {
+    const problem = input2.problem;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${problem} - يعيد التطبيق المحاولة تلقائيًا`;
+      case "de":
+        return `${problem} – die App versucht es automatisch erneut`;
+      case "es":
+        return `${problem}: la app lo vuelve a intentar sola`;
+      case "fr":
+        return `${problem} – l’app réessaie automatiquement`;
+      case "ja":
+        return `${problem} - アプリが自動的にもう一度試します`;
+      case "ko":
+        return `${problem}. 앱이 자동으로 다시 시도해요`;
+      case "pl":
+        return `${problem} – aplikacja sama spróbuje ponownie`;
+      case "pt-BR":
+        return `${problem} - o app tenta de novo sozinho`;
+      case "ru":
+        return `${problem} — приложение повторит попытку само`;
+      case "vi":
+        return `${problem} - ứng dụng sẽ tự thử lại`;
+      case "zh-Hans":
+        return `${problem}——应用会自动重试`;
+      case "zh-Hant":
+        return `${problem}，應用程式會自動重試`;
+      case "en-XA":
+        return `[${problem} - ţĥé áþþ ţŕîéš áĝáîñ öñ îţš öŵñ ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${problem}‮ - the app tries again on its own‬`;
+    }
+    return `${problem} - the app tries again on its own`;
+  }
+  function feedProblemRetryStopped(input2) {
+    const problem = input2.problem;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${problem} - توقف التطبيق عن إعادة المحاولة، ونائب القبطان يختار ما يفعله`;
+      case "de":
+        return `${problem} – die App versucht es nicht mehr, und dein erster Offizier entscheidet, wie es weitergeht`;
+      case "es":
+        return `${problem}: la app dejó de reintentarlo y tu primer oficial está decidiendo qué hacer`;
+      case "fr":
+        return `${problem} – l’app a cessé de réessayer, et votre second choisit quoi faire`;
+      case "ja":
+        return `${problem} - アプリは再試行をやめました。一等航海士が対応を決めています`;
+      case "ko":
+        return `${problem}. 앱이 재시도를 멈췄고, 일등항해사가 할 일을 정하고 있어요`;
+      case "pl":
+        return `${problem} – aplikacja przestała ponawiać, a twój pierwszy oficer decyduje, co dalej`;
+      case "pt-BR":
+        return `${problem} - o app parou de tentar de novo, e seu imediato está escolhendo o que fazer`;
+      case "ru":
+        return `${problem} — приложение больше не повторяет попытки, и ваш старпом решает, что делать`;
+      case "vi":
+        return `${problem} - ứng dụng đã ngừng thử lại, và thuyền phó của bạn đang chọn cách xử lý`;
+      case "zh-Hans":
+        return `${problem}——应用已停止重试，你的大副正在决定怎么做`;
+      case "zh-Hant":
+        return `${problem}，應用程式已停止重試，你的大副正在決定怎麼做`;
+      case "en-XA":
+        return `[${problem} - ţĥé áþþ šţöþþéð ŕéţŕýîñĝ, áñð ýöûŕ ƒîŕšţ ɱáţé îš çĥööšîñĝ ŵĥáţ ţö ðö ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${problem}‮ - the app stopped retrying, and your first mate is choosing what to do‬`;
+    }
+    return `${problem} - the app stopped retrying, and your first mate is choosing what to do`;
+  }
   function feedProblemUnnamed() {
     switch (currentLanguage()) {
       case "ar":
@@ -247854,6 +247956,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     feedPersonalized,
     feedProblem,
     feedProblemFirstMateTold,
+    feedProblemNamedFirstMateTold,
+    feedProblemRetriedOnItsOwn,
+    feedProblemRetryStopped,
     feedProblemUnnamed,
     feedProgramParts,
     feedProgramPartsStopped,
@@ -254506,6 +254611,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "feedPersonalized": ["text"],
     "feedProblem": ["problem"],
     "feedProblemFirstMateTold": [],
+    "feedProblemNamedFirstMateTold": ["problem"],
+    "feedProblemRetriedOnItsOwn": ["problem"],
+    "feedProblemRetryStopped": ["problem"],
     "feedProblemUnnamed": [],
     "feedProgramParts": ["done", "title", "total"],
     "feedProgramPartsStopped": ["done", "stopped", "title", "total"],

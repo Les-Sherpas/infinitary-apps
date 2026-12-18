@@ -2407,6 +2407,9 @@
     <string name="feedPersonalized">Imediato · personalizou: %1$s</string>
     <string name="feedProblem">Problema: %1$s</string>
     <string name="feedProblemFirstMateTold">algo deu errado - seu imediato foi avisado</string>
+    <string name="feedProblemNamedFirstMateTold">%1$s - seu imediato foi avisado</string>
+    <string name="feedProblemRetriedOnItsOwn">%1$s - o app tenta de novo sozinho</string>
+    <string name="feedProblemRetryStopped">%1$s - o app parou de tentar de novo, e seu imediato está escolhendo o que fazer</string>
     <string name="feedProblemUnnamed">algo deu errado</string>
     <string name="feedProgramParts">%1$s/%3$s partes concluídas · %2$s</string>
     <string name="feedProgramPartsStopped">%1$s/%4$s partes concluídas · %2$s paradas · %3$s</string>

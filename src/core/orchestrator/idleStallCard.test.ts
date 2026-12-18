@@ -16,7 +16,10 @@ import { raiseStallCard } from "./idleStallCard";
 const T0 = Date.UTC(2026, 11, 8, 18, 0);
 const PR_URL = "https://github.com/octo/chart/pull/412";
 
-function stalledTask(pullRequest?: { prNumber: number; prUrl: string }) {
+function stalledTask(
+  pullRequest?: { prNumber: number; prUrl: string },
+  failure?: (tasks: TaskService, id: string) => void,
+) {
   const db = freshDatabase();
   const tasks = new TaskService({ db, strict: true, now: () => T0 });
   const inbox = new InboxStore(db, { now: () => T0 });
@@ -37,6 +40,7 @@ function stalledTask(pullRequest?: { prNumber: number; prUrl: string }) {
       },
     },
   });
+  failure?.(tasks, record.id);
   const raised: Card[] = [];
   raiseStallCard(
     {
@@ -65,5 +69,25 @@ describe("the host's stall card", () => {
     expect(card?.body).toBeDefined();
     expect(card?.body).not.toContain("<a ");
     expect(card?.body).not.toContain("Its pull request is");
+  });
+
+  // INF-14931: a crewmate's failure the honest retry did not take woke the first
+  // mate, so the card says so instead of asking the captain to try again.
+  it("says the first mate heard a last failure the app did not retry", () => {
+    const [card] = stalledTask(undefined, (tasks, id) =>
+      tasks.turns.recordTurnFailure(id, "Connection error."),
+    );
+    expect(card?.body).toContain(
+      "<p>Its last try ended in a problem: could not reach the provider - your first mate is told.</p>",
+    );
+  });
+
+  it("says the app tries again when the honest retry took the last failure", () => {
+    const [card] = stalledTask(undefined, (tasks, id) =>
+      tasks.turns.recordTurnFailure(id, "upstream 529", undefined, { failures: 2, since: T0 }),
+    );
+    expect(card?.body).toContain(
+      "<p>Its last try ended in a problem: the provider had a problem on its side - the app tries again on its own.</p>",
+    );
   });
 });

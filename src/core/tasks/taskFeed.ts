@@ -4,6 +4,7 @@ import { englishOf, type Said, said, saidLine, saidPart, saidSchema } from "@sha
 import { slotSchema } from "@shared/modelSlots";
 import {
   crewProblemSaid,
+  failureRetryOf,
   retriedProblemLine,
   typedFailureOf,
   unretriedProblemSaid,
@@ -88,14 +89,6 @@ function text(value: unknown): string | undefined {
   return typeof value === "string" && value.trim() ? value : undefined;
 }
 
-/** The honest retry's outage a failure recorded (`recordTurnFailure`'s `retry`). */
-function retryOf(value: unknown): { failures: number; since: number; stuck?: boolean } | undefined {
-  if (!value || typeof value !== "object") return undefined;
-  const { failures, since, stuck } = value as Record<string, unknown>;
-  if (typeof failures !== "number" || typeof since !== "number") return undefined;
-  return { failures, since, ...(stuck === true ? { stuck: true } : {}) };
-}
-
 export function taskFeedLine(record: FeedSubject, event: TaskEvent): FeedLine | null {
   if (!event.feed) return null;
   const data = event.data ?? {};
@@ -124,7 +117,7 @@ export function taskFeedLine(record: FeedSubject, event: TaskEvent): FeedLine | 
       const fatal = data.fatal !== false;
       const error = text(data.error) ?? event.text;
       const typed = typedFailureOf(data);
-      const retry = retryOf(data.retry);
+      const retry = failureRetryOf(data.retry);
       // Only the honest retry tries again, and its line says so; any other
       // failure, fatal or not, in words no rule names says who hears it.
       // Only a crewmate's turn or merge leaves its task alive after a failure,

@@ -1999,6 +1999,9 @@
 "feedPersonalized" = "First mate · personalized: %1$@";
 "feedProblem" = "Problem: %1$@";
 "feedProblemFirstMateTold" = "something went wrong - your first mate is told";
+"feedProblemNamedFirstMateTold" = "%1$@ - your first mate is told";
+"feedProblemRetriedOnItsOwn" = "%1$@ - the app tries again on its own";
+"feedProblemRetryStopped" = "%1$@ - the app stopped retrying, and your first mate is choosing what to do";
 "feedProblemUnnamed" = "something went wrong";
 "feedProgramParts" = "%1$@/%3$@ parts done · %2$@";
 "feedProgramPartsStopped" = "%1$@/%4$@ parts done · %2$@ stopped · %3$@";
