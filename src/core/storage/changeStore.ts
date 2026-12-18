@@ -127,7 +127,8 @@ function kept<T extends object>(stored: T | null, fresh: T | null): T | null {
  * merged receipt stays when the slot stops naming what showed it - a later
  * reading of another pull request, a cleared approval - and a later merged
  * reading adds to it; a close or a discard follows the slot. A different
- * pull request on the branch starts without it. A local land's reading
+ * pull request on the branch starts without it, and the merged one keeps it
+ * as a change of its own (`ChangeStore.keepEarlier`). A local land's reading
  * naming another commit than the stored one is a later land of the same
  * change, which a task kept open after its first land can make: it stands
  * alone, so it never keeps the earlier land's range or the captain's click.
@@ -243,12 +244,16 @@ export class ChangeStore {
     return row ? record(row, this.versionsOf(row.id)) : undefined;
   }
 
-  /** Every change a task names, oldest first: its own and each other pull request. */
+  /**
+   * Every change a task names, oldest first: its own and each other pull
+   * request. Changes made at one time come in the order they were written,
+   * so the own change, written first, leads every other on its branch.
+   */
   allForTask(taskId: string): ChangeRecord[] {
     if (!this.exists()) return [];
     const rows = prepared(
       this.db,
-      "SELECT * FROM changes WHERE task_id = ? ORDER BY created_at, id",
+      "SELECT * FROM changes WHERE task_id = ? ORDER BY created_at, rowid",
     ).all(taskId) as ChangeRow[];
     return rows.map((row) => record(row, this.versionsOf(row.id)));
   }
@@ -323,6 +328,8 @@ export class ChangeStore {
       !!change.handle?.url &&
       existing.handle_url !== change.handle.url &&
       !sameRequestLink(existing.handle_url, change.handle.url);
+    const samePull = (change.handle?.number ?? existing?.handle_number) === existing?.handle_number;
+    if (existing && !samePull) this.keepEarlier(existing, at);
     if (existing)
       prepared(
         this.db,
@@ -340,13 +347,7 @@ export class ChangeStore {
         change.handle?.url ?? null,
         change.handle?.label ?? null,
         json(change.override),
-        json(
-          keptReceipt(
-            parsed(existing.receipt_json),
-            change.receipt,
-            (change.handle?.number ?? existing.handle_number) === existing.handle_number,
-          ),
-        ),
+        json(keptReceipt(parsed(existing.receipt_json), change.receipt, samePull)),
         at,
         id,
       );
@@ -421,6 +422,63 @@ export class ChangeStore {
         );
       }
     }
+  }
+
+  /**
+   * The pull request the task's own change named before its branch named
+   * another (INF-15132): once merged, it keeps its handle and receipt as a
+   * change of its own on that branch, so a merge that kept its task open
+   * stays on the record and its commit still counts for project files,
+   * while the own change follows the next pull request. Its versions stay
+   * on the own change, which lists every head the branch pushed. Turning
+   * back to that pull request and away again adds to the same change.
+   */
+  private keepEarlier(existing: ChangeRow, at: number): void {
+    const receipt = parsed<ChangeReceipt>(existing.receipt_json);
+    if (receipt?.outcome !== "merged" || existing.handle_number === null) return;
+    const kept = prepared(
+      this.db,
+      // i18n-exempt: SQL, never shown to a person
+      `SELECT * FROM changes WHERE task_id IS ? AND repo_id = ? AND head_branch = ?
+         AND handle_number = ? AND id IS NOT ?`,
+    ).get(
+      existing.task_id,
+      existing.repo_id,
+      existing.head_branch,
+      existing.handle_number,
+      existing.id,
+    ) as ChangeRow | undefined;
+    if (kept) {
+      // i18n-exempt: SQL, never shown to a person
+      prepared(this.db, "UPDATE changes SET receipt_json = ?, updated_at = ? WHERE id = ?").run(
+        json(keptReceipt(parsed(kept.receipt_json), receipt, true)),
+        at,
+        kept.id,
+      );
+      return;
+    }
+    prepared(
+      this.db,
+      // i18n-exempt: SQL, never shown to a person
+      `INSERT INTO changes (id, repo_id, base, head_branch, handle_kind, handle_number, handle_url,
+         handle_label, raised_by_json, task_id, override_json, receipt_json, created_at, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    ).run(
+      this.freshId(),
+      existing.repo_id,
+      existing.base,
+      existing.head_branch,
+      existing.handle_kind,
+      existing.handle_number,
+      existing.handle_url,
+      existing.handle_label,
+      existing.raised_by_json,
+      existing.task_id,
+      existing.override_json,
+      existing.receipt_json,
+      existing.created_at,
+      at,
+    );
   }
 
   deleteFor(taskId: string): void {
