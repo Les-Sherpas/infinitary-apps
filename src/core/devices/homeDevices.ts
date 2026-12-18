@@ -123,6 +123,8 @@ export type HomeDevices = {
    */
   work: WorkDevices;
   loadLine: LoadLine;
+  /** Stops the crew memory watch the line reads on Linux (`startCrewWatch`); the home calls it as it quits. */
+  stopCrewWatch: () => void;
   computerResources: ComputerResources;
   computerLoads: ComputerLoads;
   /** Pairing: the one writer over userData/devices, and the connection's pairing seam. */
@@ -796,6 +798,7 @@ export async function startHomeDevices(options: {
   return {
     work: workDevices,
     loadLine,
+    stopCrewWatch: crewWatch.stop,
     computerResources,
     computerLoads,
     pairing: devices,

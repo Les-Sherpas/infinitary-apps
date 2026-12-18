@@ -345,15 +345,19 @@ function ownerOfSlice(name: string, owners: ReadonlyMap<string, string>): string
 /**
  * Starts the crew's groups and their watch for one computer's line. A launch
  * whose resources are stand-ins (a journey) touches no real systemd: its
- * programs start as part 1 alone starts them.
+ * programs start as part 1 alone starts them. The run that starts it calls
+ * `stop` as it ends, so the watch's timer never outlives that run; the groups
+ * stay, as systemd keeps them past the app.
  */
 export function startCrewWatch(options: { isolated?: boolean }): {
   crew: () => LoadSnapshot["crew"];
   ceiling: () => number | undefined;
+  stop: () => void;
 } {
-  if (options.isolated) return { crew: () => undefined, ceiling: () => undefined };
+  if (options.isolated)
+    return { crew: () => undefined, ceiling: () => undefined, stop: () => undefined };
   void startCrewGroups();
   const watch = new CrewMemory();
-  watch.start();
-  return { crew: () => watch.reading(), ceiling: crewCeilingBytes };
+  const stop = watch.start();
+  return { crew: () => watch.reading(), ceiling: crewCeilingBytes, stop };
 }

@@ -343,6 +343,8 @@ export type CoreServices = {
   tailscale: TailscaleService;
   /** The door a phone signed in over SSH asks for a link at; closed at dispose. */
   stopPhoneDoor: () => void;
+  /** The crew memory watch the heavy-run line reads on Linux (docs/helper.md); stopped at dispose. */
+  stopCrewWatch: () => void;
   /**
    * The privacy watch on macOS (docs/macos-privacy.md): each "data from
    * other apps" question a crewmate's search raises, on its task's
