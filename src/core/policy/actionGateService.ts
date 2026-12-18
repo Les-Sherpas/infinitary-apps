@@ -1,4 +1,5 @@
-import type { GateAction, GateRecord, GateVerdict } from "@shared/actionGate";
+import type { GateAction, GateRecord, GateVerdict, ReviewVerdict } from "@shared/actionGate";
+import { GATE_INPUT_MAX } from "@shared/actionGate";
 import type { CrewApproval } from "@shared/approvalMode";
 import type { CrewLine } from "@shared/crewTranscript";
 import { cutTextEnd } from "@shared/textCut";
@@ -10,7 +11,7 @@ import {
 } from "../decisions/actionReview";
 import type { TaskEvent } from "../storage/taskEventStore";
 import type { TaskRecord } from "../storage/taskRecords";
-import { actionKey, gateOrder, recordsStep, verdictOf } from "./actionOrder";
+import { actionKey, gateOrder, keyOf, recordsStep, verdictOf } from "./actionOrder";
 import { stricterApproval } from "./sessionPolicy";
 
 /**
@@ -98,6 +99,24 @@ export function verdictLine(record: GateRecord): string {
   };
   // i18n-exempt: a timeline row's words, like the app's other record rows, kept in English with typed data
   return `Action gate: ${ran} ${record.tool} (${record.key}): ${why[record.step]}.`;
+}
+
+/**
+ * A timeline line for the reviewer's verdict on an outside write, which the
+ * one consent check asked: an allow lets the write go on to the captain's
+ * yeses, so it may still wait for a click.
+ */
+export function writeReviewLine(record: GateRecord): string {
+  // i18n-exempt: a timeline row's words, like the app's other record rows, kept in English with typed data
+  const cut = "too long for the reviewer to read";
+  // i18n-exempt: a timeline row's words, like the app's other record rows, kept in English with typed data
+  const read = record.cut ? cut : `the reviewer answered ${record.review ?? "failed"}`;
+  // i18n-exempt: a timeline row's words, like the app's other record rows, kept in English with typed data
+  const goes = "it goes on to the captain's yeses";
+  // i18n-exempt: a timeline row's words, like the app's other record rows, kept in English with typed data
+  const next = record.run ? goes : "it does not go without a click";
+  // i18n-exempt: a timeline row's words, like the app's other record rows, kept in English with typed data
+  return `Action gate: reviewed the outside write ${record.tool} (${record.key}): ${read}; ${next}.`;
 }
 
 /** Whether the captain's yes can lift a stop: every stop but an administrator's refusal, a hard deny and a hook's stop. */
@@ -219,9 +238,46 @@ export class ActionGate {
     return verdict;
   }
 
+  /**
+   * The reviewer on one outside write of a task's crewmate, which the one
+   * consent check reads before any yes under Automatic review
+   * (`coverReviewed`), under the review rules of the computer the task runs
+   * on. A write longer than the reviewer reads is not asked about: it fails
+   * the review, as a cut call does here.
+   */
+  async reviewWrite(
+    taskId: string,
+    machineId: string,
+    call: { tool: string; input: string },
+    signal?: AbortSignal,
+  ): Promise<ReviewVerdict> {
+    const task = this.options.task(taskId);
+    if (!task) return "failed";
+    const approval = this.options.approval(machineId);
+    const cut = call.input.length > GATE_INPUT_MAX;
+    const answer: ReviewAnswer = cut
+      ? { verdict: "failed" }
+      : await this.review(task, call, approval, signal);
+    // Never the input: no consent card may name this key, since the
+    // captain's yes on the write is its own approval card.
+    const record: GateRecord = {
+      tool: call.tool,
+      key: keyOf(call.tool, call.input),
+      run: answer.verdict === "allow",
+      step: "reviewer",
+      mode: approval.mode,
+      review: answer.verdict,
+      ...(cut ? { cut: true } : {}),
+      ...(answer.source ? { source: answer.source } : {}),
+      ...(answer.version ? { version: answer.version } : {}),
+    };
+    this.options.record(taskId, record, writeReviewLine(record));
+    return answer.verdict;
+  }
+
   private async review(
     task: TaskRecord,
-    action: GateAction,
+    action: Pick<GateAction, "tool" | "input">,
     approval: CrewApproval,
     signal?: AbortSignal,
   ): Promise<ReviewAnswer> {
