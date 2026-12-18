@@ -240,6 +240,18 @@ function carriedOn(app: LaunchedApp, computer: string): boolean {
   });
 }
 
+/**
+ * The activity feed's lines about a task's move: its landed line or the account it took there.
+ * A landed move is the app's own step, so the feed holds neither (INF-14952, "Moves stay out of
+ * your view": "it should be almost not perceivable by the user").
+ */
+async function moveFeedLines(page: Page, key: string): Promise<string[]> {
+  return (await page.evaluate(() => window.infinitary.feed.recent()))
+    .filter((line) => line.taskKey === key)
+    .map((line) => line.text)
+    .filter((text) => /moved it from|moved to|previous account/.test(text));
+}
+
 const view = (page: Page, id: string): Promise<TaskView | undefined> =>
   page.evaluate(
     (taskId) =>
@@ -328,6 +340,7 @@ test("a started task moves to another computer and back from its record, by keys
     expect(detail.events.map((event) => event.text)).toContain(
       `the captain moved it from ${HERE.this} to ${MINI}; it keeps its key, branch, working copy and files`,
     );
+    expect(await moveFeedLines(page, key)).toEqual([]);
   });
 
   // INF-14952 part A, the captain: "moving a task should not break continuity
@@ -369,6 +382,7 @@ test("a started task moves to another computer and back from its record, by keys
       `the captain moved it from ${MINI} to ${HERE.this}; it keeps its key, branch, working copy and files`,
     );
     await expect.poll(() => carriedOn(app, HERE.this), { timeout: 60_000 }).toBe(true);
+    expect(await moveFeedLines(page, key)).toEqual([]);
   });
 });
 
