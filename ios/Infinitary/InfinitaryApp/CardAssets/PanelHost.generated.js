@@ -277220,6 +277220,148 @@ ${FRAME_KEYBOARD_SCRIPT}
     limit: costLimitSchema,
     source: _enum(["task", "project", "app"])
   });
+  const loadDemandSchema = object({
+    cpu: number().finite().positive(),
+    memoryBytes: number().int().positive().max(Number.MAX_SAFE_INTEGER)
+  });
+  const loadPrioritySchema = number().int().min(0).max(3);
+  const loadRunSchema = object({
+    id: string().uuid(),
+    taskId: string().min(1),
+    demand: loadDemandSchema,
+    state: _enum(["waiting", "running"]),
+    ahead: number().int().nonnegative(),
+    /** Its task's priority when it is not normal (2); absent from an older computer. */
+    priority: loadPrioritySchema.optional(),
+    reason: _enum(["line", "capacity", "pressure", "unavailable"]).optional(),
+    /** First in line and waiting for room: what the line had to give when it last compared. */
+    free: object({
+      cpu: number().finite().nonnegative(),
+      memoryBytes: number().int().nonnegative().max(Number.MAX_SAFE_INTEGER)
+    }).optional(),
+    /**
+     * Milliseconds since the run joined the line, read on the computer that owns
+     * the line from its own saved join time, so no two computers' clocks are compared.
+     */
+    ageMs: number().int().nonnegative().optional(),
+    /** Time since admission, absent when a running hold has no recorded admission time. */
+    runningMs: number().int().nonnegative().optional(),
+    /**
+     * A running run's quiet stretch: milliseconds over which its processes used
+     * almost no processor (`QUIET_CPU`), read on the computer that owns the line;
+     * absent until its processes have been seen working, when their processor time
+     * could not be read, and from an older computer.
+     */
+    quietMs: number().int().nonnegative().optional(),
+    /**
+     * A running run whose program has ended while processes it left live on in its
+     * group, keeping it in the line: how many the newest process table listed. Its
+     * reservation is then only what they use, and its task's cancel stops them.
+     * Absent while its program runs, and from an older computer (`load-processes-left.md`).
+     */
+    processesLeft: number().int().positive().optional()
+  });
+  const crewBytesSchema = number().int().nonnegative().max(Number.MAX_SAFE_INTEGER);
+  const crewMemoryEventSchema = object({
+    /** Unique to this event on the computer that saw it, across its restarts. */
+    id: string().min(1).max(64),
+    taskId: string().min(1),
+    kind: _enum(["held", "stopped"]),
+    /**
+     * A held event where Windows refused a program's allocation past the
+     * ceiling instead of slowing it. Absent elsewhere and from an older computer.
+     */
+    refused: literal(true).optional(),
+    /** The command or program the app started for the task, capped; absent when none could be named. */
+    program: string().max(200).optional(),
+    /** The stopped program's last measured memory, or the held task's programs' memory together. */
+    memoryBytes: crewBytesSchema,
+    ceilingBytes: crewBytesSchema,
+    /** Milliseconds since that computer saw it, on its own clock. */
+    agoMs: crewBytesSchema
+  });
+  const loadSnapshotSchema = object({
+    runs: array(loadRunSchema),
+    /**
+     * Where the computer holds task programs under the crew's memory ceiling:
+     * the ceiling and what its kernel did there in the last ten minutes. Absent
+     * elsewhere and from an older computer.
+     */
+    crew: object({ ceilingBytes: crewBytesSchema, events: array(crewMemoryEventSchema).max(200) }).optional()
+  });
+  const computerLoadReadingSchema = loadSnapshotSchema.extend({
+    status: _enum(["fresh", "unknown"])
+  });
+  const LOAD_ENDINGS = ["released", "cancelled", "left", "lapsed", "refused"];
+  const wholeSchema = number().int().nonnegative().max(Number.MAX_SAFE_INTEGER);
+  const loadEndedRunSchema = object({
+    id: string().uuid(),
+    taskId: string().min(1),
+    how: _enum(LOAD_ENDINGS),
+    demand: loadDemandSchema,
+    /** The highest summed resident memory its readings measured while it ran; absent when none did. */
+    peakBytes: wholeSchema.optional(),
+    /** How many readings measured it running; 0 when none did. */
+    readings: number().int().nonnegative(),
+    /** Milliseconds since it left the line. */
+    endedAgoMs: wholeSchema,
+    /** From joining the line to its admission or, when its wrapper was never told to start it, to its end; absent when its join time was never saved. */
+    waitedMs: wholeSchema.optional(),
+    /** From its admission to its end; absent when its wrapper was never told to start it or its admission time was never saved. */
+    ranMs: wholeSchema.optional(),
+    /**
+     * It left waiting because its task moves, and keeps its place until the move
+     * ends (`load-moved-places.md`): how much of its passing window it had used
+     * when it left, absent when it was never first in line. Absent for every
+     * other run, and from an older computer.
+     */
+    place: object({ windowUsedMs: wholeSchema.optional() }).optional()
+  });
+  const loadPlaceSchema = object({
+    /** The run that left, by the id its first line gave it. */
+    id: string().uuid(),
+    taskId: string().min(1),
+    demand: loadDemandSchema,
+    /** From its first join to now: a claim taking the place keeps this wait. */
+    waitedMs: wholeSchema,
+    /** How much of its passing window it had used, absent when it was never first in line. */
+    windowUsedMs: wholeSchema.optional()
+  });
+  const LOAD_ORDER = "inf:computer:load";
+  ({
+    [LOAD_ORDER]: {
+      request: tuple([
+        object({
+          overrides: array(string().min(1)),
+          moving: array(string().min(1)).optional(),
+          priorities: record(string().min(1), loadPrioritySchema).optional(),
+          /**
+           * The ended runs the home kept from that computer's earlier answers
+           * (`load-ended-runs.md`), which it then stops answering.
+           */
+          endedKept: array(string().uuid()).optional(),
+          /**
+           * The places of runs that left a line for their task's move, whose move
+           * ended with the task on this computer (`load-moved-places.md`); sent,
+           * empty or not, only to a computer that lists the change.
+           */
+          places: array(loadPlaceSchema).optional()
+        })
+      ]),
+      response: loadSnapshotSchema.extend({
+        /**
+         * Runs that left this computer's line and that no order has named kept
+         * yet; an older home reads past them, and an older computer sends none.
+         */
+        ended: array(loadEndedRunSchema).optional(),
+        /**
+         * The ids of the order's `places` this line holds or already gave to a
+         * claim, so the home stops sending them; absent to an order without `places`.
+         */
+        placed: array(string().uuid()).optional()
+      })
+    }
+  });
   const bytes$1 = number().int().nonnegative();
   const growth = number().int().positive();
   const taskId = string().min(1).max(128);
@@ -277337,120 +277479,6 @@ ${FRAME_KEYBOARD_SCRIPT}
       tasks: number().int().nonnegative()
     })
   );
-  const loadDemandSchema = object({
-    cpu: number().finite().positive(),
-    memoryBytes: number().int().positive().max(Number.MAX_SAFE_INTEGER)
-  });
-  const loadPrioritySchema = number().int().min(0).max(3);
-  const loadRunSchema = object({
-    id: string().uuid(),
-    taskId: string().min(1),
-    demand: loadDemandSchema,
-    state: _enum(["waiting", "running"]),
-    ahead: number().int().nonnegative(),
-    /** Its task's priority when it is not normal (2); absent from an older computer. */
-    priority: loadPrioritySchema.optional(),
-    reason: _enum(["line", "capacity", "pressure", "unavailable"]).optional(),
-    /** First in line and waiting for room: what the line had to give when it last compared. */
-    free: object({
-      cpu: number().finite().nonnegative(),
-      memoryBytes: number().int().nonnegative().max(Number.MAX_SAFE_INTEGER)
-    }).optional(),
-    /**
-     * Milliseconds since the run joined the line, read on the computer that owns
-     * the line from its own saved join time, so no two computers' clocks are compared.
-     */
-    ageMs: number().int().nonnegative().optional(),
-    /** Time since admission, absent when a running hold has no recorded admission time. */
-    runningMs: number().int().nonnegative().optional(),
-    /**
-     * A running run's quiet stretch: milliseconds over which its processes used
-     * almost no processor (`QUIET_CPU`), read on the computer that owns the line;
-     * absent until its processes have been seen working, when their processor time
-     * could not be read, and from an older computer.
-     */
-    quietMs: number().int().nonnegative().optional(),
-    /**
-     * A running run whose program has ended while processes it left live on in its
-     * group, keeping it in the line: how many the newest process table listed. Its
-     * reservation is then only what they use, and its task's cancel stops them.
-     * Absent while its program runs, and from an older computer (`load-processes-left.md`).
-     */
-    processesLeft: number().int().positive().optional()
-  });
-  const crewBytesSchema = number().int().nonnegative().max(Number.MAX_SAFE_INTEGER);
-  const crewMemoryEventSchema = object({
-    /** Unique to this event on the computer that saw it, across its restarts. */
-    id: string().min(1).max(64),
-    taskId: string().min(1),
-    kind: _enum(["held", "stopped"]),
-    /**
-     * A held event where Windows refused a program's allocation past the
-     * ceiling instead of slowing it. Absent elsewhere and from an older computer.
-     */
-    refused: literal(true).optional(),
-    /** The command or program the app started for the task, capped; absent when none could be named. */
-    program: string().max(200).optional(),
-    /** The stopped program's last measured memory, or the held task's programs' memory together. */
-    memoryBytes: crewBytesSchema,
-    ceilingBytes: crewBytesSchema,
-    /** Milliseconds since that computer saw it, on its own clock. */
-    agoMs: crewBytesSchema
-  });
-  const loadSnapshotSchema = object({
-    runs: array(loadRunSchema),
-    /**
-     * Where the computer holds task programs under the crew's memory ceiling:
-     * the ceiling and what its kernel did there in the last ten minutes. Absent
-     * elsewhere and from an older computer.
-     */
-    crew: object({ ceilingBytes: crewBytesSchema, events: array(crewMemoryEventSchema).max(200) }).optional()
-  });
-  const computerLoadReadingSchema = loadSnapshotSchema.extend({
-    status: _enum(["fresh", "unknown"])
-  });
-  const LOAD_ENDINGS = ["released", "cancelled", "left", "lapsed", "refused"];
-  const wholeSchema = number().int().nonnegative().max(Number.MAX_SAFE_INTEGER);
-  const loadEndedRunSchema = object({
-    id: string().uuid(),
-    taskId: string().min(1),
-    how: _enum(LOAD_ENDINGS),
-    demand: loadDemandSchema,
-    /** The highest summed resident memory its readings measured while it ran; absent when none did. */
-    peakBytes: wholeSchema.optional(),
-    /** How many readings measured it running; 0 when none did. */
-    readings: number().int().nonnegative(),
-    /** Milliseconds since it left the line. */
-    endedAgoMs: wholeSchema,
-    /** From joining the line to its admission or, when its wrapper was never told to start it, to its end; absent when its join time was never saved. */
-    waitedMs: wholeSchema.optional(),
-    /** From its admission to its end; absent when its wrapper was never told to start it or its admission time was never saved. */
-    ranMs: wholeSchema.optional()
-  });
-  const LOAD_ORDER = "inf:computer:load";
-  ({
-    [LOAD_ORDER]: {
-      request: tuple([
-        object({
-          overrides: array(string().min(1)),
-          moving: array(string().min(1)).optional(),
-          priorities: record(string().min(1), loadPrioritySchema).optional(),
-          /**
-           * The ended runs the home kept from that computer's earlier answers
-           * (`load-ended-runs.md`), which it then stops answering.
-           */
-          endedKept: array(string().uuid()).optional()
-        })
-      ]),
-      response: loadSnapshotSchema.extend({
-        /**
-         * Runs that left this computer's line and that no order has named kept
-         * yet; an older home reads past them, and an older computer sends none.
-         */
-        ended: array(loadEndedRunSchema).optional()
-      })
-    }
-  });
   const stopLabelSchema = string().trim().min(1).max(120);
   const stopCommandSchema = string().trim().min(1).max(4e3);
   const taskStopSchema = object({
@@ -279430,6 +279458,15 @@ ${FRAME_KEYBOARD_SCRIPT}
     from: string().min(1),
     to: string().min(1),
     at: number()
+  });
+  const linePlaceSchema = object({
+    id: string().uuid(),
+    demand: loadDemandSchema,
+    joined: number().optional(),
+    windowUsedMs: number().int().nonnegative().optional(),
+    /** When the home heard it left, on the home's clock: a move's end names the runs that left since it was asked. */
+    left: number(),
+    due: string().min(1).optional()
   });
   const homeCopySchema = object({ sha: string().min(1), at: number() });
   const awayCopySchema = object({
@@ -281681,6 +281718,8 @@ ${FRAME_KEYBOARD_SCRIPT}
     move_cancel: moveCancelSchema.optional(),
     /** The commit this Mac last brought home of its branch on a computer that runs work, written only by the host (`homeCopySchema`). */
     home_copy: homeCopySchema.optional(),
+    /** Places of its heavy runs that left a line for its move, written only by the host (`linePlaceSchema`). */
+    line_places: array(linePlaceSchema).max(64).optional(),
     /** What it left on computers it moved off while they were out of reach, written only by the host (`awayCopySchema`). */
     away_copies: array(awayCopySchema).max(16).optional(),
     /**
