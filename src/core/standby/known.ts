@@ -22,9 +22,16 @@ export type Known = { size: number; sha256: string };
  */
 type Ending = Known & { tail: Buffer; hash: Hash };
 
-/** A file's end after `chunk`, kept apart from the buffer it came in. */
-function tailAfter(tail: Buffer, chunk: Buffer): Buffer {
-  return Buffer.from(Buffer.concat([tail, chunk.subarray(-TAIL_BYTES)]).subarray(-TAIL_BYTES));
+/**
+ * A file's end after `chunk`, in memory of its own. `Buffer.from` would cut
+ * it from Node's shared pool, a 64 KB block in Electron, and a kept ending
+ * would keep that whole block alive.
+ */
+export function tailAfter(tail: Buffer, chunk: Buffer): Buffer {
+  const end = Buffer.concat([tail, chunk.subarray(-TAIL_BYTES)]).subarray(-TAIL_BYTES);
+  const own = Buffer.allocUnsafeSlow(end.length);
+  end.copy(own);
+  return own;
 }
 
 function endingOf(data: Buffer): Ending {
