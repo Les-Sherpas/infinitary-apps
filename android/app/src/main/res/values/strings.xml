@@ -1029,6 +1029,9 @@
     <string name="cardFirstmateCrewOnlyTitle">Your first mate moved to %1$s</string>
     <string name="cardGateStripHeading">%1$s lets this stopped call run once</string>
     <string name="cardGateStripNote">Nothing runs before your click. The same call again needs another yes.</string>
+    <string name="cardGotIt">Got it</string>
+    <string name="cardGotItRest">Got it · the note stays saved</string>
+    <string name="cardGotItRestRecord">Got it · the note stays on %1$s\'s record</string>
     <string name="cardHeadMoreProjects">+%1$s</string>
     <plurals name="cardHeadMoreProjectsLabel">
         <item quantity="one">%1$s more project</item>

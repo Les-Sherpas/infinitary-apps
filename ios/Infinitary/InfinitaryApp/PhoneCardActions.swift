@@ -138,7 +138,7 @@ extension PhoneCardPane {
     /// A live note's own button (INF-2794): the computer decides whether it closes the task (Done) or reads the note (Got it).
     func pressNote() {
         deckBridge?.flushBeforeTap?()
-        let label = card.value["noteDone"]["label"].text ?? PhoneMessages.phoneCardsChooseFallback()
+        let label = card.noteDone?.label ?? PhoneMessages.phoneCardsChooseFallback()
         perform {
             pending = Self.noteDoneID
             defer { pending = nil }

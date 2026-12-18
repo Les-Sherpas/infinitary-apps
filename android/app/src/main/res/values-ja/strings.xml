@@ -980,6 +980,9 @@
     <string name="cardFirstmateCrewOnlyTitle">一等航海士が %1$s に移りました</string>
     <string name="cardGateStripHeading">%1$s で、止められたこの呼び出しを一度だけ実行します</string>
     <string name="cardGateStripNote">クリックするまで何も実行されません。同じ呼び出しをもう一度行うには、改めて許可が必要です。</string>
+    <string name="cardGotIt">了解</string>
+    <string name="cardGotItRest">了解 · お知らせは保存されたままです</string>
+    <string name="cardGotItRestRecord">了解 · お知らせは %1$s の記録に残ります</string>
     <string name="cardHeadMoreProjects">+%1$s</string>
     <plurals name="cardHeadMoreProjectsLabel">
         <item quantity="other">ほか%1$s件のプロジェクト</item>

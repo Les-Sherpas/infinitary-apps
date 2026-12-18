@@ -328,6 +328,9 @@
   "cardFirstmateCrewOnlyTitle": "Your first mate moved to {model}",
   "cardGateStripHeading": "{label} lets this stopped call run once",
   "cardGateStripNote": "Nothing runs before your click. The same call again needs another yes.",
+  "cardGotIt": "Got it",
+  "cardGotItRest": "Got it · the note stays saved",
+  "cardGotItRestRecord": "Got it · the note stays on {key}'s record",
   "cardHeadMoreProjects": "+{count}",
   "cardHeadMoreProjectsLabel": {
     "plural": "count",

@@ -33321,6 +33321,106 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Nothing runs before your click. The same call again needs another yes.`;
   }
+  function cardGotIt() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فهمت`;
+      case "de":
+        return `Verstanden`;
+      case "es":
+        return `Entendido`;
+      case "fr":
+        return `Compris`;
+      case "ja":
+        return `了解`;
+      case "ko":
+        return `확인`;
+      case "pl":
+        return `Rozumiem`;
+      case "pt-BR":
+        return `Entendi`;
+      case "ru":
+        return `Понятно`;
+      case "vi":
+        return `Đã hiểu`;
+      case "zh-Hans":
+        return `知道了`;
+      case "zh-Hant":
+        return `知道了`;
+      case "en-XA":
+        return `[Ĝöţ îţ ~~]`;
+      case "ar-XB":
+        return `‮Got it‬`;
+    }
+    return `Got it`;
+  }
+  function cardGotItRest() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فهمت · تبقى الملاحظة محفوظة`;
+      case "de":
+        return `Verstanden · die Notiz bleibt gespeichert`;
+      case "es":
+        return `Entendido · la nota queda guardada`;
+      case "fr":
+        return `Compris · la note reste enregistrée`;
+      case "ja":
+        return `了解 · お知らせは保存されたままです`;
+      case "ko":
+        return `확인 · 알림은 저장된 채로 남아요`;
+      case "pl":
+        return `Rozumiem · notatka zostaje zapisana`;
+      case "pt-BR":
+        return `Entendi · a nota fica salva`;
+      case "ru":
+        return `Понятно · заметка остаётся сохранённой`;
+      case "vi":
+        return `Đã hiểu · ghi chú vẫn được lưu`;
+      case "zh-Hans":
+        return `知道了 · 便笺会保留`;
+      case "zh-Hant":
+        return `知道了 · 筆記會保留`;
+      case "en-XA":
+        return `[Ĝöţ îţ · ţĥé ñöţé šţáýš šáṽéð ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Got it · the note stays saved‬`;
+    }
+    return `Got it · the note stays saved`;
+  }
+  function cardGotItRestRecord(input2) {
+    const key = input2.key;
+    switch (currentLanguage()) {
+      case "ar":
+        return `فهمت · تبقى الملاحظة في سجل ${key}`;
+      case "de":
+        return `Verstanden · die Notiz bleibt im Protokoll von ${key}`;
+      case "es":
+        return `Entendido · la nota queda en el registro de ${key}`;
+      case "fr":
+        return `Compris · la note reste dans la fiche de ${key}`;
+      case "ja":
+        return `了解 · お知らせは ${key} の記録に残ります`;
+      case "ko":
+        return `확인 · 알림은 ${key} 기록에 남아요`;
+      case "pl":
+        return `Rozumiem · notatka zostaje w dzienniku zadania ${key}`;
+      case "pt-BR":
+        return `Entendi · a nota fica no registro de ${key}`;
+      case "ru":
+        return `Понятно · заметка остаётся в журнале задачи ${key}`;
+      case "vi":
+        return `Đã hiểu · ghi chú được giữ lại trong hồ sơ của ${key}`;
+      case "zh-Hans":
+        return `知道了 · 便笺会保留在 ${key} 的记录中`;
+      case "zh-Hant":
+        return `知道了 · 筆記會留在 ${key} 的紀錄中`;
+      case "en-XA":
+        return `[Ĝöţ îţ · ţĥé ñöţé šţáýš öñ ${key}'š ŕéçöŕð ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Got it · the note stays on ‬${key}‮'s record‬`;
+    }
+    return `Got it · the note stays on ${key}'s record`;
+  }
   function cardHeadMoreProjects(input2) {
     const count = input2.count;
     switch (currentLanguage()) {
@@ -249799,6 +249899,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardFirstmateCrewOnlyTitle,
     cardGateStripHeading,
     cardGateStripNote,
+    cardGotIt,
+    cardGotItRest,
+    cardGotItRestRecord,
     cardHeadMoreProjects,
     cardHeadMoreProjectsLabel,
     cardHeadProject,
@@ -256535,6 +256638,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardFirstmateCrewOnlyTitle": ["model"],
     "cardGateStripHeading": ["label"],
     "cardGateStripNote": [],
+    "cardGotIt": [],
+    "cardGotItRest": [],
+    "cardGotItRestRecord": ["key"],
     "cardHeadMoreProjects": ["count"],
     "cardHeadMoreProjectsLabel": ["count"],
     "cardHeadProject": ["key"],
@@ -263231,6 +263337,117 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     fileId: string().min(1).max(128)
   });
   _enum(["opened", "revealed", "missing", "failed"]);
+  const saidTimeSchema = strictObject({ time: number() });
+  const leafFillSchema = union([string(), number(), saidTimeSchema]);
+  const saidPartSchema = strictObject({
+    m: string(),
+    a: record(string(), leafFillSchema).optional()
+  });
+  const saidSchema = strictObject({
+    m: string(),
+    a: record(string(), union([leafFillSchema, saidPartSchema])).optional()
+  });
+  const SAID_LIST = "[list]";
+  function wordList(fills) {
+    const given = fills ?? {};
+    const items = [];
+    for (let at = 0; at < Object.keys(given).length; at++) {
+      const name = given[String(at)];
+      const item = typeof name === "string" ? wordSaid({ m: name }) : void 0;
+      if (item === void 0) return void 0;
+      items.push(item);
+    }
+    return items.length ? formatList(items) : void 0;
+  }
+  const SAID_WORDS = "[words]";
+  // @__NO_SIDE_EFFECTS__
+  function saidPart(m, ...args) {
+    const [a] = args;
+    return a && Object.keys(a).length ? { m, a } : { m };
+  }
+  function isMessage(name) {
+    return Object.hasOwn(MESSAGES, name);
+  }
+  function fillOf(value) {
+    if (typeof value === "string" || typeof value === "number") return value;
+    if ("time" in value) return formatTime(value.time, { hour: "numeric", minute: "2-digit" });
+    if (value.m === SAID_LIST) return wordList(value.a);
+    return wordSaid(value);
+  }
+  function wordSaid(fact) {
+    if (fact.m === SAID_WORDS) {
+      const words2 = fact.a?.[currentLanguage()] ?? fact.a?.[SOURCE_LANGUAGE];
+      return typeof words2 === "string" ? words2 : void 0;
+    }
+    if (!isMessage(fact.m)) return void 0;
+    const given = fact.a ?? {};
+    const input2 = {};
+    for (const blank of MESSAGE_FILLS[fact.m]) {
+      const value = given[blank];
+      if (value === void 0) return void 0;
+      const filled = fillOf(value);
+      if (filled === void 0) return void 0;
+      input2[blank] = filled;
+    }
+    const word = MESSAGES[fact.m];
+    return word(input2);
+  }
+  function wordedLine(line2) {
+    if (!line2.said) return line2.text;
+    return wordSaid(line2.said) ?? line2.text;
+  }
+  const ESCAPES = {
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;"
+  };
+  const escapeHtml$1 = (text) => text.replace(/[&<>"]/g, (char) => ESCAPES[char] ?? char);
+  const unescapeHtml = (text) => text.replace(
+    /&(amp|lt|gt|quot|#39);/g,
+    (_, name) => name === "amp" ? "&" : name === "lt" ? "<" : name === "gt" ? ">" : name === "quot" ? '"' : "'"
+  );
+  const SAID_MARK = "data-inf-said";
+  const MARKED = new RegExp(
+    `<([a-zA-Z][a-zA-Z0-9]*)(\\s[^>]*?)?\\s${SAID_MARK}="([^"]*)"([^>]*)>([^<]*)</\\1>`,
+    "g"
+  );
+  function wordSaidBody(saved) {
+    if (!saved.includes(SAID_MARK)) return { body: saved, at: (offset) => offset };
+    const moves = [];
+    let grown = 0;
+    const body = saved.replace(
+      MARKED,
+      (whole, tag, before, raw, after, inner, offset) => {
+        let fact;
+        try {
+          const parsed = saidSchema.safeParse(JSON.parse(unescapeHtml(raw)));
+          if (!parsed.success) return whole;
+          fact = parsed.data;
+        } catch {
+          return whole;
+        }
+        const words2 = wordSaid(fact);
+        if (words2 === void 0) return whole;
+        const worded = escapeHtml$1(words2);
+        const from = offset + whole.length - `</${tag}>`.length - inner.length;
+        grown += worded.length - inner.length;
+        moves.push({ from, to: from + inner.length, grew: grown });
+        return `<${tag}${before ?? ""} ${SAID_MARK}="${raw}"${after}>${worded}</${tag}>`;
+      }
+    );
+    const at = (offset) => {
+      let shift = 0;
+      for (const move of moves) {
+        if (offset < move.from) break;
+        if (offset < move.to) return move.from + shift;
+        shift = move.grew;
+      }
+      return offset + shift;
+    };
+    return { body, at };
+  }
+  array(strictObject({ text: string(), said: saidSchema }));
   function formatDurationShort(ms) {
     const totalMinutes = Math.max(0, Math.round(ms / 6e4));
     const days = Math.floor(totalMinutes / (60 * 24));
@@ -263250,7 +263467,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   const noteDoneSchema = object({
     label: string(),
     restWords: string(),
-    closesTask: boolean()
+    closesTask: boolean(),
+    /** Absent from a core before the button was worded from the catalog, and on an ended card's Close. */
+    said: object({ label: saidSchema, restWords: saidSchema }).optional()
   });
   function answerWaitWords(since, now) {
     return `Answer ready · waiting ${formatDurationShort(Math.max(0, now - since))}`;
@@ -274935,10 +275154,10 @@ ${FRAME_KEYBOARD_SCRIPT}
     return TRADEOFF_LEVELS.indexOf(level) + 1;
   }
   function pickAttributes(row) {
-    return ` data-inf-tradeoff-pick="${escapeHtml$1(row.option)}"${row.current ? " data-inf-tradeoff-current" : ""}${row.recommended ? " data-inf-tradeoff-recommended" : ""}`;
+    return ` data-inf-tradeoff-pick="${escapeHtml(row.option)}"${row.current ? " data-inf-tradeoff-current" : ""}${row.recommended ? " data-inf-tradeoff-recommended" : ""}`;
   }
   function optionWords(row, own2) {
-    const shown = own2 && row.placed ? row.placed.words : escapeHtml$1(row.words);
+    const shown = own2 && row.placed ? row.placed.words : escapeHtml(row.words);
     return `<i data-inf-tradeoff-ring${row.multiple ? '="box"' : ""}></i><span data-inf-tradeoff-words>${shown}</span>`;
   }
   const RADAR_RADIUS = 46;
@@ -274968,7 +275187,7 @@ ${FRAME_KEYBOARD_SCRIPT}
       maxX = Math.max(maxX, left + width2);
       minY = Math.min(minY, baseline - 10);
       maxY = Math.max(maxY, baseline + 3);
-      return `<text x="${round$1(x)}" y="${round$1(baseline)}" text-anchor="${anchor2}">${escapeHtml$1(heading)}</text>`;
+      return `<text x="${round$1(x)}" y="${round$1(baseline)}" text-anchor="${anchor2}">${escapeHtml(heading)}</text>`;
     });
     const rings = [1, 2, 3].map(
       (k) => `<polygon data-inf-tradeoff-grid points="${polygon(() => RADAR_RADIUS * k / 3)}"/>`
@@ -275006,7 +275225,7 @@ ${FRAME_KEYBOARD_SCRIPT}
         );
       }
     }
-    return `<div data-inf-tradeoff-chart="scatter" aria-hidden="true"><div data-inf-tradeoff-axis="up">${escapeHtml$1(up)}</div><div data-inf-tradeoff-plane>${cells.join("")}</div><div data-inf-tradeoff-axis="across">${escapeHtml$1(across)}</div></div>`;
+    return `<div data-inf-tradeoff-chart="scatter" aria-hidden="true"><div data-inf-tradeoff-axis="up">${escapeHtml(up)}</div><div data-inf-tradeoff-plane>${cells.join("")}</div><div data-inf-tradeoff-axis="across">${escapeHtml(across)}</div></div>`;
   }
   const CHARTED = " data-inf-tradeoff-charted";
   function withTradeoffCharts(html) {
@@ -275017,7 +275236,7 @@ ${FRAME_KEYBOARD_SCRIPT}
       const own2 = table.rows.every((row) => row.placed);
       const chart = table.headings.length === 2 ? scatterChart(table, own2) : radarChart(table, own2);
       const written = html.slice(table.start, table.end);
-      const fold = `<details data-inf-tradeoff-table><summary>${escapeHtml$1(cardTradeoffTable())}</summary>${written}</details>`;
+      const fold = `<details data-inf-tradeoff-table><summary>${escapeHtml(cardTradeoffTable())}</summary>${written}</details>`;
       if (!own2) {
         edits.push({ at: table.start, end: table.end, put: `${chart}${fold}` });
         continue;
@@ -275135,9 +275354,9 @@ ${FRAME_KEYBOARD_SCRIPT}
   }
   function sideHtml(parts, tag) {
     return parts.map((part) => {
-      if (!part.changed) return escapeHtml$1(part.text);
+      if (!part.changed) return escapeHtml(part.text);
       const [, lead = "", core = "", tail = ""] = /^(\s*)([\s\S]*?)(\s*)$/u.exec(part.text) ?? [];
-      return core ? `${escapeHtml$1(lead)}<${tag}>${escapeHtml$1(core)}</${tag}>${escapeHtml$1(tail)}` : escapeHtml$1(part.text);
+      return core ? `${escapeHtml(lead)}<${tag}>${escapeHtml(core)}</${tag}>${escapeHtml(tail)}` : escapeHtml(part.text);
     }).join("");
   }
   const tagOf = (node2) => node2.name?.toLowerCase() ?? "";
@@ -275195,7 +275414,7 @@ ${FRAME_KEYBOARD_SCRIPT}
         edits.push({
           at: start,
           end,
-          put: `<div data-inf-wording-side="${key}"><p class="inf-quote-k">${escapeHtml$1(label)}</p>${open2}${marked}</blockquote></div>`
+          put: `<div data-inf-wording-side="${key}"><p class="inf-quote-k">${escapeHtml(label)}</p>${open2}${marked}</blockquote></div>`
         });
       };
       drawn("before", sides2.before, cardWordingBefore(), marks.before);
@@ -275209,12 +275428,12 @@ ${FRAME_KEYBOARD_SCRIPT}
   function cardBodyHtml(body) {
     return /<[a-z][\s\S]*>/i.test(body) ? body : plainTextBody(body);
   }
-  function escapeHtml$1(text) {
+  function escapeHtml(text) {
     return text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
   }
   function plainTextBody(text) {
     const linked2 = splitCardBodyUrls(text, FRAME_LINK_HREF_MAX).map((part) => {
-      const escaped = escapeHtml$1(part.value);
+      const escaped = escapeHtml(part.value);
       return part.type === "url" ? `<a href="${escaped}">${escaped}</a>` : escaped;
     }).join("");
     return linked2.split(/\n{2,}/).map((paragraph) => `<p>${paragraph.replaceAll("\n", "<br>")}</p>`).join("");
@@ -276236,7 +276455,7 @@ ${CARD_MAXIMIZED_STYLE}`;
     } catch {
       opened = null;
     }
-    return `<i hidden data-inf-expanded="${escapeHtml$1(JSON.stringify({ index, state: opened }))}"></i>`;
+    return `<i hidden data-inf-expanded="${escapeHtml(JSON.stringify({ index, state: opened }))}"></i>`;
   }
   function notePartIn(parts, note, originalToRendered = (start) => start) {
     if (note.endKey && !parts.some((part) => part.key === note.endKey)) return void 0;
@@ -276289,117 +276508,6 @@ ${CARD_MAXIMIZED_STYLE}`;
     );
     return existing ?? note;
   }
-  const saidTimeSchema = strictObject({ time: number() });
-  const leafFillSchema = union([string(), number(), saidTimeSchema]);
-  const saidPartSchema = strictObject({
-    m: string(),
-    a: record(string(), leafFillSchema).optional()
-  });
-  const saidSchema = strictObject({
-    m: string(),
-    a: record(string(), union([leafFillSchema, saidPartSchema])).optional()
-  });
-  const SAID_LIST = "[list]";
-  function wordList(fills) {
-    const given = fills ?? {};
-    const items = [];
-    for (let at = 0; at < Object.keys(given).length; at++) {
-      const name = given[String(at)];
-      const item = typeof name === "string" ? wordSaid({ m: name }) : void 0;
-      if (item === void 0) return void 0;
-      items.push(item);
-    }
-    return items.length ? formatList(items) : void 0;
-  }
-  const SAID_WORDS = "[words]";
-  // @__NO_SIDE_EFFECTS__
-  function saidPart(m, ...args) {
-    const [a] = args;
-    return a && Object.keys(a).length ? { m, a } : { m };
-  }
-  function isMessage(name) {
-    return Object.hasOwn(MESSAGES, name);
-  }
-  function fillOf(value) {
-    if (typeof value === "string" || typeof value === "number") return value;
-    if ("time" in value) return formatTime(value.time, { hour: "numeric", minute: "2-digit" });
-    if (value.m === SAID_LIST) return wordList(value.a);
-    return wordSaid(value);
-  }
-  function wordSaid(fact) {
-    if (fact.m === SAID_WORDS) {
-      const words2 = fact.a?.[currentLanguage()] ?? fact.a?.[SOURCE_LANGUAGE];
-      return typeof words2 === "string" ? words2 : void 0;
-    }
-    if (!isMessage(fact.m)) return void 0;
-    const given = fact.a ?? {};
-    const input2 = {};
-    for (const blank of MESSAGE_FILLS[fact.m]) {
-      const value = given[blank];
-      if (value === void 0) return void 0;
-      const filled = fillOf(value);
-      if (filled === void 0) return void 0;
-      input2[blank] = filled;
-    }
-    const word = MESSAGES[fact.m];
-    return word(input2);
-  }
-  function wordedLine(line2) {
-    if (!line2.said) return line2.text;
-    return wordSaid(line2.said) ?? line2.text;
-  }
-  const ESCAPES = {
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;"
-  };
-  const escapeHtml = (text) => text.replace(/[&<>"]/g, (char) => ESCAPES[char] ?? char);
-  const unescapeHtml = (text) => text.replace(
-    /&(amp|lt|gt|quot|#39);/g,
-    (_, name) => name === "amp" ? "&" : name === "lt" ? "<" : name === "gt" ? ">" : name === "quot" ? '"' : "'"
-  );
-  const SAID_MARK = "data-inf-said";
-  const MARKED = new RegExp(
-    `<([a-zA-Z][a-zA-Z0-9]*)(\\s[^>]*?)?\\s${SAID_MARK}="([^"]*)"([^>]*)>([^<]*)</\\1>`,
-    "g"
-  );
-  function wordSaidBody(saved) {
-    if (!saved.includes(SAID_MARK)) return { body: saved, at: (offset) => offset };
-    const moves = [];
-    let grown = 0;
-    const body = saved.replace(
-      MARKED,
-      (whole, tag, before, raw, after, inner, offset) => {
-        let fact;
-        try {
-          const parsed = saidSchema.safeParse(JSON.parse(unescapeHtml(raw)));
-          if (!parsed.success) return whole;
-          fact = parsed.data;
-        } catch {
-          return whole;
-        }
-        const words2 = wordSaid(fact);
-        if (words2 === void 0) return whole;
-        const worded = escapeHtml(words2);
-        const from = offset + whole.length - `</${tag}>`.length - inner.length;
-        grown += worded.length - inner.length;
-        moves.push({ from, to: from + inner.length, grew: grown });
-        return `<${tag}${before ?? ""} ${SAID_MARK}="${raw}"${after}>${worded}</${tag}>`;
-      }
-    );
-    const at = (offset) => {
-      let shift = 0;
-      for (const move of moves) {
-        if (offset < move.from) break;
-        if (offset < move.to) return move.from + shift;
-        shift = move.grew;
-      }
-      return offset + shift;
-    };
-    return { body, at };
-  }
-  array(strictObject({ text: string(), said: saidSchema }));
   const english = (word) => inLanguage(SOURCE_LANGUAGE, word);
   english(() => welcomeTitle());
   function chapterWords() {

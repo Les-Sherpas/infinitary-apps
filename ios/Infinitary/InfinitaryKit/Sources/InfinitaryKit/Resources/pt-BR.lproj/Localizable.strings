@@ -830,6 +830,9 @@
 "cardFirstmateCrewOnlyTitle" = "Seu imediato passou para %1$@";
 "cardGateStripHeading" = "%1$@ deixa esta chamada interrompida rodar uma vez";
 "cardGateStripNote" = "Nada roda antes do seu clique. A mesma chamada de novo precisa de outro sim.";
+"cardGotIt" = "Entendi";
+"cardGotItRest" = "Entendi · a nota fica salva";
+"cardGotItRestRecord" = "Entendi · a nota fica no registro de %1$@";
 "cardHeadMoreProjects" = "+%1$@";
 "cardHeadProject" = "Projeto %1$@";
 "cardHeadingAfter" = "Depois";

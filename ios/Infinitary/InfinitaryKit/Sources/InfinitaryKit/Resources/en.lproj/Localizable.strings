@@ -830,6 +830,9 @@
 "cardFirstmateCrewOnlyTitle" = "Your first mate moved to %1$@";
 "cardGateStripHeading" = "%1$@ lets this stopped call run once";
 "cardGateStripNote" = "Nothing runs before your click. The same call again needs another yes.";
+"cardGotIt" = "Got it";
+"cardGotItRest" = "Got it · the note stays saved";
+"cardGotItRestRecord" = "Got it · the note stays on %1$@'s record";
 "cardHeadMoreProjects" = "+%1$@";
 "cardHeadProject" = "Project %1$@";
 "cardHeadingAfter" = "After";
