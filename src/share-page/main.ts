@@ -99,9 +99,9 @@ function button(
 const NAME_SLOT = "\uFFFC";
 
 /**
- * A catalog sentence around a name, a typed name in its own <bdi>: the name lays out in its own direction and never
- * moves the sentence's words, such as the "(name not checked)" after it (INF-15133). Markup isolates where the page
- * builds its own elements; isolate characters would ride along when a person copies the words.
+ * A catalog sentence around a name, where a typed name sits in its own <bdi>: the name lays out in its own direction
+ * and never moves the sentence's words, such as the "(name not checked)" after it (INF-15133). Markup isolates where
+ * the page builds its own elements; isolate characters would ride along when a person copies the words.
  */
 function named(sentence: (name: string) => string, name: string | Node): Child[] {
   return sentence(NAME_SLOT)
