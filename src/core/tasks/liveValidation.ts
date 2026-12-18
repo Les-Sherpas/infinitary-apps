@@ -261,11 +261,10 @@ export function recordValidation(
           observation?.carriedFrom !== undefined
         )
           continue;
-        const approval = checkApproval(state, scenario, context.allowances);
-        if (!approval)
-          fail(
-            `The check ${scenario.id} declares what it uses, and its run needs your approval of those resources and their cost per run first, resting on a yes the captain still keeps. Name a covering direction heard from the captain by its d: id, a kept yes's card, or ${STANDING_WORDS_FROM} for the captain's standing override as a new check request's allowance; otherwise ask through ${appTool("emit_card")}.validation_request. A run of this check that already passed at this version counts once it is approved: record that same run then, never run the check again only because it started first.`,
-          );
+        const approval =
+          checkApproval(state, scenario, context.allowances) ??
+          effectRunApproval(state, scenario, run.head);
+        if (!approval) fail(unapprovedCheckRun(state, scenario, run.head));
         checkApprovals.push(approval.request.id);
       }
       // INF-1824: an accepted gap ends only when its check runs and fails.
@@ -596,6 +595,75 @@ export function recordValidation(
   if (input.kind !== "review" && input.kind !== "effect-state")
     state.stateRevision = validationStateRevision(state) + 1;
   return state;
+}
+
+/** An exact action asked for this check at this version; a prerequisite publication's yes is to publishing, not to the check. */
+function checkEffects(
+  state: LiveValidation,
+  scenario: ValidationScenario,
+  head: string,
+): ValidationPermission[] {
+  return state.permissions.filter(
+    (permission) =>
+      permission.request.kind === "effect" &&
+      !permission.request.prerequisitePublication &&
+      permission.request.scenario === scenario.id &&
+      permission.request.head === head,
+  );
+}
+
+/** The run whose live observation an effect's one run already backs. */
+function runBackedBy(state: LiveValidation, permission: ValidationPermission) {
+  return state.runs.find((item) => item.checkApprovals?.includes(permission.request.id));
+}
+
+/**
+ * INF-15072: the captain's approval of one exact action, reviewed and run
+ * once at this version with its outcome recorded, covers the run of the
+ * check it started, so the run that observed it needs no check approval as
+ * well. It covers that one run: a later run carries its observation. The
+ * action's consent was checked when it started (`effect-state`), so a kept
+ * yes taken back after it ran does not undo it.
+ */
+function effectRunApproval(
+  state: LiveValidation,
+  scenario: ValidationScenario,
+  head: string,
+): ValidationPermission | undefined {
+  return checkEffects(state, scenario, head).find(
+    (permission) =>
+      (permission.state === "succeeded" || permission.state === "failed") &&
+      sameCheckReach(permission.scenario, scenario) &&
+      !runBackedBy(state, permission),
+  );
+}
+
+function unapprovedCheckRun(
+  state: LiveValidation,
+  scenario: ValidationScenario,
+  head: string,
+): string {
+  // i18n-exempt: served only to the crewmate as its report tool's refusal
+  const ask = `The check ${scenario.id} declares what it uses, and its run needs your approval of those resources and their cost per run first, resting on a yes the captain still keeps. Name a covering direction heard from the captain by its d: id, a kept yes's card, or ${STANDING_WORDS_FROM} for the captain's standing override as a new check request's allowance; otherwise ask through ${appTool("emit_card")}.validation_request. A run of this check that already passed at this version counts once it is approved: record that same run then, never run the check again only because it started first.`;
+  const effect = checkEffects(state, scenario, head).findLast((permission) =>
+    ["approved", "started", "unknown", "succeeded", "failed"].includes(permission.state),
+  );
+  const id = effect?.request.id;
+  if (effect?.state === "approved")
+    // i18n-exempt: served only to the crewmate as its report tool's refusal
+    return `The captain's approval ${id} of this check's exact action at this version is unused. Record effect-state started before running it and its outcome after; the run that observed it then counts under that approval.`;
+  if (effect?.state === "started" || effect?.state === "unknown")
+    // i18n-exempt: served only to the crewmate as its report tool's refusal
+    return `The captain's approved action ${id} for the check ${scenario.id} has no recorded outcome. Record effect-state succeeded or failed from what it returned, then record this run; never start the action again.`;
+  if (effect && !sameCheckReach(effect.scenario, scenario))
+    // i18n-exempt: served only to the crewmate as its report tool's refusal
+    return `The check ${scenario.id}'s declared resources or cost changed since the captain approved action ${id}, so that approval does not cover them. ${ask}`;
+  const backed = effect && runBackedBy(state, effect);
+  if (backed)
+    // i18n-exempt: served only to the crewmate as its report tool's refusal
+    return `The one run of the captain's approved action ${id} is already observed in run ${backed.revision}. Carry that observation as {"scenario": "${scenario.id}", "carriedFrom": ${backed.revision}}; a new live observation of the check needs a new approval. ${ask}`;
+  // i18n-exempt: served only to the crewmate as its report tool's refusal
+  return `${ask} An exact action the captain approved for this check at this version, run once with its outcome recorded, covers the run that observed it instead.`;
 }
 
 /**
