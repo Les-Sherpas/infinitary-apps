@@ -1070,10 +1070,18 @@ export class ForgeSignIns {
     const running = this.renewing.get(host);
     if (running) return running;
     // A renewal answered after a move rewrote the file would read as
-    // superseded and drop the host's new refresh token; the move renews the
-    // sign-in itself once its file is rewritten.
+    // superseded and drop the host's new refresh token, so one asked during a
+    // move waits for it. A move that rewrote the file renewed a renewing
+    // sign-in itself; one that left the file as it was (nothing to move, or
+    // Secrets or the seal refused) leaves the renewal to be run here.
     const moving = inMove ? undefined : this.moving.get(host);
-    if (moving) return moving.then(() => ({ outcome: "superseded" }) as const);
+    if (moving)
+      return moving.then(() => {
+        const now = this.usable(host);
+        return now && sameLasting(now, record)
+          ? this.renew(host, now)
+          : ({ outcome: "superseded" } as const);
+      });
     const renewal = this.runRenewal(host, record).finally(() => this.renewing.delete(host));
     this.renewing.set(host, renewal);
     return renewal;

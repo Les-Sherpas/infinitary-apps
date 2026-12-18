@@ -494,6 +494,43 @@ describe("a renewal the host answers while the sign-in moves", () => {
   });
 });
 
+describe("a renewal asked while a move cannot finish", () => {
+  it("still renews the sign-in its file holds once the move gives up", async () => {
+    const github = renewingGitHub({ token: "gho_from_file", refresh: "ghr_1" });
+    const h = setup(github.provider);
+    // Its token ran out while the app was closed, so the first request renews it.
+    earlierFile(h.root, {
+      token: "gho_from_file",
+      refreshToken: "ghr_1",
+      scopes: ["repo"],
+      login: "octo",
+      createdAt: START - 1000,
+      expiresAt: START - 1000,
+    });
+    const held = gate();
+    const home = h.atHome();
+    // Secrets refuses the value, after the request has asked for its renewal.
+    const refusing: ForgeSignInValues = {
+      ...home,
+      keep: async () => {
+        await held.opened;
+        return undefined;
+      },
+    };
+    const signIns = h.service(refusing);
+
+    const moved = signIns.move();
+    await vi.waitFor(() => expect(typeof h.file().secret).toBe("string"));
+    const asked = signIns.token(HOST);
+    held.open();
+    await moved;
+
+    expect(await asked).toBe("gho_renewed_1");
+    expect(github.refreshes).toEqual(["ghr_1"]);
+    expect(h.file()).toMatchObject({ token: "gho_renewed_1", refreshToken: "ghr_2" });
+  });
+});
+
 describe("a kept sign-in's renewal the host or Secrets cannot answer", () => {
   it("is tried again at the next tick, not on every request", async () => {
     const github = renewingGitHub({ token: "gho_from_file", refresh: "ghr_1" });

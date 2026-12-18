@@ -147,7 +147,8 @@ describe("a computer that runs work signs in to its own subscriptions from its h
       url: "https://api.github.com/user",
       auth: `Bearer ${GITHUB_SIGN_IN}`,
     });
-    expect(world.group()?.signIns?.forges?.signIns[0]?.state).toBe("ok");
+    // The home hears the computer's view over its connection, after the read.
+    await expect.poll(() => world.group()?.signIns?.forges?.signIns[0]?.state).toBe("ok");
   });
 
   // The captain's ask (INF-3145): a separate computer's own GitHub sign-in
