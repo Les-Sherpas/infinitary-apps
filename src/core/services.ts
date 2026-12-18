@@ -1607,6 +1607,7 @@ export async function createServices(
     nearbyMacs: homeDevices.nearbyMacs,
     homeAnnouncement: homeDevices.homeAnnouncement,
     stopPhoneDoor: homeDevices.stopPhoneDoor,
+    stopCrewWatch: homeDevices.stopCrewWatch,
     tailscale,
     privacyWatch: homeDevices.privacyWatch,
     freezeRecorder,

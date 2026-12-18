@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "crew-watch-stops-with-its-run",
+      "reason": "The crew memory watch's five-second timer now stops when the app quits or a computer's work mode stops, instead of running until the process exits; it reads nothing once its run is gone, so nothing a person sees changes."
+    }
+  ]
+}
