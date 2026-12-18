@@ -19,7 +19,7 @@ source:
   "#how-changes-reach-your-project":
     "e671258aa3097ca0"
   "#settings-from-a-projects-files":
-    "4ec23274f83c72d3"
+    "082a97436fcc7e45"
   "#the-accounts-a-project-uses":
     "6b0171e915a198d4"
   "#remove-a-project":
@@ -263,7 +263,7 @@ GitHub에서 **신중하게** 변경은 프로젝트의 검사가 검토 기록�
 
 저장소는 기본 브랜치의 `.infinitary/settings.json`에서 자신의 **범위**, **주의 수준**, **끌어오기 요청 검사 요구**, **작업 브랜치**를 설정할 수 있고, 그 저장소에서 일하는 모두가 이를 함께 써요.
 파일이 지정한 설정은 프로젝트 페이지에 가져온 파일과 버전과 함께 표시되며, 파일에서만 바꿀 수 있어요.
-직접 병합하지 않은 변경은 프로젝트 페이지에서 **적용**을 기다려요.
+Infinitary가 병합하지 않은 변경은 프로젝트 페이지에서 **적용**을 기다려요.
 각 설정, 예시, 설정에 남는 것은 [프로젝트 파일](/ko/project-files/)을 보세요.
 
 ## 프로젝트가 쓰는 계정 {#the-accounts-a-project-uses}

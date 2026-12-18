@@ -19,7 +19,7 @@ source:
   "#how-changes-reach-your-project":
     "e671258aa3097ca0"
   "#settings-from-a-projects-files":
-    "4ec23274f83c72d3"
+    "082a97436fcc7e45"
   "#the-accounts-a-project-uses":
     "6b0171e915a198d4"
   "#remove-a-project":
@@ -263,7 +263,7 @@ pull request 的描述包含變更說明，沒有隱藏的行。
 
 存放庫可以在預設分支的 `.infinitary/settings.json` 中設定自己的**範圍**、**謹慎度**、**要求 pull request 檢查**和**工作分支**，讓參與它的每個人共用這些設定。
 檔案指定的設定會顯示在專案頁面上，附帶它來自的檔案和版本，並且只能在檔案中變更。
-不是你親自合併的變更會在專案頁面上等待**套用**。
+不是 Infinitary 合併的變更會在專案頁面上等待**套用**。
 每項設定、範例，以及哪些內容留在設定中，請看 [專案檔案](/zh-hant/project-files/)。
 
 ## 專案使用的帳號 {#the-accounts-a-project-uses}

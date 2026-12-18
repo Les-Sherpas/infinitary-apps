@@ -19,7 +19,7 @@ source:
   "#how-changes-reach-your-project":
     "e671258aa3097ca0"
   "#settings-from-a-projects-files":
-    "4ec23274f83c72d3"
+    "082a97436fcc7e45"
   "#the-accounts-a-project-uses":
     "6b0171e915a198d4"
   "#remove-a-project":
@@ -263,7 +263,7 @@ Hãy sửa dòng đó và nhấn **Lưu**, hoặc tắt công tắc để bỏ d
 
 Một kho lưu trữ có thể tự đặt **Phạm vi**, **Độ kỹ lưỡng**, **Yêu cầu các kiểm tra pull request** và **Nhánh làm việc** trong `.infinitary/settings.json` trên nhánh mặc định của nó, để mọi người làm việc trên đó cùng dùng chung.
 Một cài đặt mà tệp nêu ra sẽ hiển thị trên trang của dự án cùng với tệp và phiên bản mà nó lấy từ đó, và chỉ thay đổi được trong tệp.
-Một thay đổi không do chính bạn gộp sẽ chờ **Áp dụng** trên trang của dự án.
+Một thay đổi không do Infinitary gộp sẽ chờ **Áp dụng** trên trang của dự án.
 Xem [Tệp của dự án](/vi/project-files/) để biết từng cài đặt, một ví dụ và những gì vẫn ở trong Cài đặt.
 
 ## Các tài khoản mà một dự án dùng {#the-accounts-a-project-uses}

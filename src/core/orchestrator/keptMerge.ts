@@ -18,6 +18,7 @@ import {
   standingAuthorization,
   wakesFirstmate,
 } from "./mergeAuthorization";
+import { appMergeFacts } from "./mergeHostState";
 import { approvalOwner, offerHead } from "./mergeIssuerWords";
 import { pinnedRequestRepo } from "./publicationRepo";
 import type { SettleOutcome, SettleServiceHost } from "./settleHost";
@@ -571,7 +572,7 @@ export class KeptMerge {
         actor: authorization && authorization.issuer !== "captain" ? "host" : "captain",
         text,
         ...(other.line ? { data: { line: other.line.line, lineSaid: other.line.lineSaid } } : {}),
-        delivery: { landedMode: "pr", ...(pull.mergedSha ? { mergedSha: pull.mergedSha } : {}) },
+        delivery: { landedMode: "pr", ...appMergeFacts(mergedReceipt(pull)) },
       });
       this.settle.reportOutcome(
         taskId,

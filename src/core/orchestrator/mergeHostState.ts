@@ -3,6 +3,7 @@ import { englishOf, type Said, said } from "@shared/i18n/said";
 import { type KeptPullReview, reviewHolds, reviewWho } from "@shared/pullReview";
 import { appTool } from "../axi/appToolWords";
 import type { Forge, ForgeChange, ForgePull, ForgeReadiness } from "../forge";
+import type { TaskDelivery } from "../storage/taskRecords";
 import { numberLabel, placeWords } from "./changeContext";
 import type { MergeGuard, MergeStop, PrOutcome } from "./mergeOutcome";
 import { heldPullReview } from "./pullReviews";
@@ -92,6 +93,24 @@ export function mergedReceipt(pull: ForgePull): NonNullable<PrOutcome["receipt"]
     head: pull.headSha,
     ...(pull.mergedSha ? { sha: pull.mergedSha } : {}),
     already: true,
+  };
+}
+
+/**
+ * The merge facts a pull request's merge records on its task: its commit
+ * when the host named it, the start of the range a plain Git push brought in,
+ * and whether the app sent the merge rather than finding it already made on
+ * the host (`TaskDelivery.mergedByApp`). Every fact is always written, so a
+ * later merge never keeps an earlier one's.
+ */
+export function appMergeFacts(
+  receipt: PrOutcome["receipt"],
+): Pick<TaskDelivery, "mergedSha" | "landedFrom" | "mergedByApp"> {
+  const sha = receipt?.sha;
+  return {
+    mergedSha: sha,
+    landedFrom: sha ? receipt?.from : undefined,
+    mergedByApp: sha && !receipt?.already ? true : undefined,
   };
 }
 

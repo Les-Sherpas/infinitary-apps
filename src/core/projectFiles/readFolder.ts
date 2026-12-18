@@ -71,10 +71,10 @@ export async function commitsTouching(
 }
 
 /**
- * The commits a merge the captain clicked brought onto the default branch:
- * for a local land, every commit from the one its branch stood at before,
- * `from`, to `sha`; otherwise a merge commit's whole second side, or the
- * one commit a squash or a batch landed. Undefined when a commit is not in
+ * The commits a merge that counts as the captain's brought onto the default
+ * branch: for a local land or a plain Git host's push, every commit from
+ * the one the branch stood at before, `from`, to `sha`; otherwise a merge
+ * commit's whole second side, or the one commit a squash or a batch landed. Undefined when a commit is not in
  * this clone.
  */
 export async function commitsLanded(

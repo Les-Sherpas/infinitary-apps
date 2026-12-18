@@ -430,8 +430,12 @@ export type MergeAuthorization = {
     target: MergeAuthorization["target"];
     attempt: NonNullable<MergeAuthorization["attempt"]>;
   }[];
-  /** The merge GitHub confirmed. */
-  receipt?: { head: string; sha?: string; at: number; already?: true };
+  /**
+   * The merge the host confirmed. `from` is where the default branch stood
+   * before a merge that moved it straight to `sha`, as a plain Git host's
+   * push does (`MergeAnswer.from`).
+   */
+  receipt?: { head: string; sha?: string; from?: string; at: number; already?: true };
   /**
    * Approvals of the task's other pull requests, kept while this one
    * stands (INF-2746): a task may ask for many merges, and every merge
@@ -687,17 +691,26 @@ export type TaskDelivery = {
   /** The resulting merge, not the proposed branch head: for a local land, the commit it left its branch at. */
   mergedSha?: string;
   /**
-   * The commit a local land's branch stood at before it: the land brought
-   * in every commit from here to `mergedSha` (`LocalLanding`).
+   * The commit the default branch stood at before a local land or a plain
+   * Git push the app sent: it brought in every commit from here to
+   * `mergedSha` (`LocalLanding`, `PrOutcome.receipt.from`).
    */
   landedFrom?: string;
   /**
-   * Set when the captain's own merge card click sent a local land, so the
-   * project's file changes it brought take effect without Apply
-   * (docs/project-files.md, "Which text runs"). The app's land under
-   * autonomy or a direction, and the first mate's, leave it out.
+   * Set when the captain's own merge card click sent a local land, which
+   * the change receipt names as his (`ChangeReceipt.by`). The app's land
+   * under autonomy or a direction, and the first mate's, leave it out;
+   * project files count each of them as his too (docs/project-files.md,
+   * "Which text runs").
    */
   landedBy?: "captain";
+  /**
+   * Set when the app itself sent the merge of a pull request that left the
+   * default branch at `mergedSha`, by any sender, as against a merge it
+   * found already made on the host. Project files count such a merge as the
+   * captain's (docs/project-files.md, "Which text runs").
+   */
+  mergedByApp?: true;
   /** Receipt of a merge this app sent under a direction. Evidence only; never read by the merge gate. */
   mergedByDirection?: DirectionApproval;
   /**
