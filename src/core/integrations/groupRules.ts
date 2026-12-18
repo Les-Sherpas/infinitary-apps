@@ -7,11 +7,11 @@ import type { IntegrationGroupRule } from "./store";
  * connection's Reads or Changes line sets every action of that effect the
  * place does not mark destructive, and leaves a standing rule that a tool
  * the place adds later takes (the captain's answer "Yes: it takes its
- * group's rule at once"). Every action keeps its own rule: a tool the
- * connection listed at a press, or that a press on its own rule set since,
- * is known, and a known tool never follows the group, so rewording it or
- * setting it apart asks as before. A press on another group leaves a tool
- * that follows its own group's rule following it.
+ * group's rule at once"). Every action keeps its own rule: the pressed
+ * group's actions, every action not following its group at that press,
+ * and any action a press on its own rule set are known, and a known tool
+ * never follows the group, so rewording it or setting it apart asks as
+ * before.
  */
 
 /** Whether an action belongs to the actions a group press sets. */
@@ -22,8 +22,7 @@ export function pressSets(spec: IntegrationActionSpec, effect: IntegrationEffect
 /**
  * Whether the connection's standing group rule lets this action go: its
  * group is set to Always allowed, the place does not mark it destructive,
- * a send never, and the connection did not list it at a press nor did a
- * press on its own rule set it.
+ * a send never, and it is not known (`afterGroupPress`, `afterActionPress`).
  */
 export function groupFollows(
   rule: IntegrationGroupRule | undefined,

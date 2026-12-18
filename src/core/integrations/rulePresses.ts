@@ -6,7 +6,7 @@ import type { IntegrationActionSpec } from "./binding";
 import type { IntegrationRow } from "./connectionNames";
 import { checkGrant } from "./connectionRows";
 import { pressSets } from "./groupRules";
-import { chooseAsks, chooseAsksAll } from "./placeAsks";
+import { chooseAsksAll } from "./placeAsks";
 import { IntegrationRefusal } from "./serviceTypes";
 import type { IntegrationSettingsStore } from "./store";
 
@@ -30,18 +30,10 @@ export function grantRule(
   spec: IntegrationActionSpec,
   allowed: boolean,
 ): void {
-  const all = store.approvals();
-  const actions = all[row.ref] ?? {};
-  if (allowed) actions[spec.name] = actionSignature(spec);
-  else delete actions[spec.name];
-  if (Object.keys(actions).length) all[row.ref] = actions;
-  else delete all[row.ref];
-  store.writeApprovals(all);
-  if (allowed) chooseAsks(store, row, spec, false);
+  writeGrants(store, row, [spec], allowed);
+  if (allowed) chooseAsksAll(store, row, [spec], false);
   yeses.setApart(row.ref, spec.name);
-  const marks = store.ruleMarks();
-  marks[row.ref] = { ...(marks[row.ref] ?? {}), [spec.name]: randomUUID() };
-  store.writeRuleMarks(marks);
+  renewMarks(store, row, [spec]);
 }
 
 /**
@@ -64,6 +56,19 @@ export function pressGroup(
     throw new IntegrationRefusal(m.integrationsGroupNone({ name: press.name }));
   // Kept before the grants go, so no reading between them finds the place asking.
   if (!allowed) chooseAsksAll(store, row, specs, true);
+  writeGrants(store, row, specs, allowed);
+  if (allowed) chooseAsksAll(store, row, specs, false);
+  yeses.pressGroup(row.ref, row.connection.actions, effect, allowed);
+  renewMarks(store, row, specs);
+}
+
+/** The approvals of these actions, each bound to its words now when allowed, in one write. */
+function writeGrants(
+  store: IntegrationSettingsStore,
+  row: IntegrationRow,
+  specs: readonly IntegrationActionSpec[],
+  allowed: boolean,
+): void {
   const all = store.approvals();
   const actions = all[row.ref] ?? {};
   for (const spec of specs)
@@ -72,8 +77,14 @@ export function pressGroup(
   if (Object.keys(actions).length) all[row.ref] = actions;
   else delete all[row.ref];
   store.writeApprovals(all);
-  if (allowed) chooseAsksAll(store, row, specs, false);
-  yeses.pressGroup(row.ref, row.connection.actions, effect, allowed);
+}
+
+/** A fresh rule mark on each action, which ends any yes kept under the old one, in one write. */
+function renewMarks(
+  store: IntegrationSettingsStore,
+  row: IntegrationRow,
+  specs: readonly IntegrationActionSpec[],
+): void {
   const marks = store.ruleMarks();
   const fresh = { ...(marks[row.ref] ?? {}) };
   for (const spec of specs) fresh[spec.name] = randomUUID();
