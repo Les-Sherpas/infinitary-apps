@@ -884,6 +884,9 @@ public enum PhoneMessages {
     public static func `cardFirstmateCrewOnlyTitle`(`model`: String) -> String { PhoneWords.format("cardFirstmateCrewOnlyTitle", [`model`]) }
     public static func `cardGateStripHeading`(`label`: String) -> String { PhoneWords.format("cardGateStripHeading", [`label`]) }
     public static func `cardGateStripNote`() -> String { PhoneWords.format("cardGateStripNote", []) }
+    public static func `cardGotIt`() -> String { PhoneWords.format("cardGotIt", []) }
+    public static func `cardGotItRest`() -> String { PhoneWords.format("cardGotItRest", []) }
+    public static func `cardGotItRestRecord`(`key`: String) -> String { PhoneWords.format("cardGotItRestRecord", [`key`]) }
     public static func `cardHeadMoreProjects`(`count`: String) -> String { PhoneWords.format("cardHeadMoreProjects", [`count`]) }
     public static func `cardHeadMoreProjectsLabel`(`count`: Int) -> String { PhoneWords.format("cardHeadMoreProjectsLabel", [`count`]) }
     public static func `cardHeadProject`(`key`: String) -> String { PhoneWords.format("cardHeadProject", [`key`]) }
@@ -9041,6 +9044,9 @@ extension PhoneWords {
         "cardFirstmateCrewOnlyTitle": ["model"],
         "cardGateStripHeading": ["label"],
         "cardGateStripNote": [],
+        "cardGotIt": [],
+        "cardGotItRest": [],
+        "cardGotItRestRecord": ["key"],
         "cardHeadMoreProjects": ["count"],
         "cardHeadMoreProjectsLabel": ["count"],
         "cardHeadProject": ["key"],

@@ -1127,6 +1127,9 @@
     <string name="cardFirstmateCrewOnlyTitle">Twój pierwszy oficer przeszedł na model %1$s</string>
     <string name="cardGateStripHeading">„%1$s” pozwala raz uruchomić to zatrzymane wywołanie</string>
     <string name="cardGateStripNote">Nic nie zostanie uruchomione przed twoim kliknięciem. Ponowne takie samo wywołanie wymaga kolejnej zgody.</string>
+    <string name="cardGotIt">Rozumiem</string>
+    <string name="cardGotItRest">Rozumiem · notatka zostaje zapisana</string>
+    <string name="cardGotItRestRecord">Rozumiem · notatka zostaje w dzienniku zadania %1$s</string>
     <string name="cardHeadMoreProjects">+%1$s</string>
     <plurals name="cardHeadMoreProjectsLabel">
         <item quantity="one">Jeszcze %1$s projekt</item>

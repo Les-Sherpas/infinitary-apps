@@ -309,6 +309,9 @@
   "cardFirstmateCrewOnlyTitle": "你的大副已换到 {model}",
   "cardGateStripHeading": "“{label}”让这个被拦下的调用运行一次",
   "cardGateStripNote": "点击之前不会运行任何内容。同一调用再次运行需要再次同意。",
+  "cardGotIt": "知道了",
+  "cardGotItRest": "知道了 · 便笺会保留",
+  "cardGotItRestRecord": "知道了 · 便笺会保留在 {key} 的记录中",
   "cardHeadMoreProjects": "+{count}",
   "cardHeadMoreProjectsLabel": {
     "plural": "count",

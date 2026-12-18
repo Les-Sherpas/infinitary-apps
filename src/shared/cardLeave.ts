@@ -1,6 +1,7 @@
 import { z } from "zod";
 import type { CardPresentation } from "./cards";
 import * as m from "./i18n/messages.generated.ts";
+import { englishOf, type Said, said, saidSchema, wordedLine, wordSaid } from "./i18n/said.ts";
 import { formatDurationShort } from "./quotaSignals.ts";
 
 /**
@@ -89,14 +90,21 @@ export function answerDoneRest(key: string): string {
  * Every live note's one button (INF-2794): "Done" when the click closes its
  * task (the marked answer note of an active answer task), "Got it" otherwise.
  * The core decides and sends it, so the Mac and the phone draw the same thing.
+ * It sends the words in its own language and the facts they were worded from
+ * (`said`), so a window or phone that speaks another language words the
+ * button in its own (docs/i18n.md, "Saved facts").
  */
 export const noteDoneSchema = z.object({
   label: z.string(),
   restWords: z.string(),
   closesTask: z.boolean(),
+  /** Absent from a core before the button was worded from the catalog, and on an ended card's Close. */
+  said: z.object({ label: saidSchema, restWords: saidSchema }).optional(),
 });
 export type NoteDone = z.infer<typeof noteDoneSchema>;
-export const NOTE_GOT_IT_LABEL = "Got it";
+const GOT_IT = said("cardGotIt");
+/** Got it's English, which the past card saves and the crewmate's read wake names. */
+export const NOTE_GOT_IT_LABEL = englishOf(GOT_IT);
 /** The id the note's button is recorded under, so its past card reads the label. */
 export const NOTE_DONE_ACTION_ID = "note-done";
 /**
@@ -108,13 +116,24 @@ export const ANSWER_DONE_ACTION_ID = "answer-done";
 
 export function noteDoneOf(key: string | undefined, closesTask: boolean): NoteDone {
   if (closesTask && key)
-    return { label: ANSWER_DONE_LABEL, restWords: answerDoneRest(key), closesTask };
+    return worded(
+      { label: said("cardAnswerDone"), restWords: said("cardAnswerDoneRest", { key }) },
+      true,
+    );
+  const restWords = key ? said("cardGotItRestRecord", { key }) : said("cardGotItRest");
+  return worded({ label: GOT_IT, restWords }, false);
+}
+
+function worded(facts: NonNullable<NoteDone["said"]>, closesTask: boolean): NoteDone {
+  const word = (fact: Said) => wordSaid(fact) ?? englishOf(fact);
+  return { label: word(facts.label), restWords: word(facts.restWords), closesTask, said: facts };
+}
+
+/** The note's button in the process's language, from the facts the core sent beside its words. */
+export function wordedNoteDone(done: NoteDone): Pick<NoteDone, "label" | "restWords"> {
   return {
-    label: NOTE_GOT_IT_LABEL,
-    restWords: key
-      ? `${NOTE_GOT_IT_LABEL} · the note stays on ${key}'s record`
-      : `${NOTE_GOT_IT_LABEL} · the note stays saved`,
-    closesTask: false,
+    label: wordedLine({ text: done.label, said: done.said?.label }),
+    restWords: wordedLine({ text: done.restWords, said: done.said?.restWords }),
   };
 }
 

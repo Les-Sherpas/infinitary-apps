@@ -1078,6 +1078,9 @@
     <string name="cardFirstmateCrewOnlyTitle">Votre second est passé à %1$s</string>
     <string name="cardGateStripHeading">%1$s laisse cet appel arrêté s’exécuter une fois</string>
     <string name="cardGateStripNote">Rien ne s’exécute avant votre clic. Le même appel une autre fois demande un autre oui.</string>
+    <string name="cardGotIt">Compris</string>
+    <string name="cardGotItRest">Compris · la note reste enregistrée</string>
+    <string name="cardGotItRestRecord">Compris · la note reste dans la fiche de %1$s</string>
     <string name="cardHeadMoreProjects">+%1$s</string>
     <plurals name="cardHeadMoreProjectsLabel">
         <item quantity="one">%1$s autre projet</item>

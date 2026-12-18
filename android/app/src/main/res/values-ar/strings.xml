@@ -1225,6 +1225,9 @@
     <string name="cardFirstmateCrewOnlyTitle">انتقل نائب القبطان إلى %1$s</string>
     <string name="cardGateStripHeading">%1$s يسمح بتشغيل هذا الاستدعاء الموقوف مرة واحدة</string>
     <string name="cardGateStripNote">لا يعمل شيء قبل نقرتك. ويحتاج الاستدعاء نفسه مرة أخرى إلى موافقة أخرى.</string>
+    <string name="cardGotIt">فهمت</string>
+    <string name="cardGotItRest">فهمت · تبقى الملاحظة محفوظة</string>
+    <string name="cardGotItRestRecord">فهمت · تبقى الملاحظة في سجل %1$s</string>
     <string name="cardHeadMoreProjects">+%1$s</string>
     <plurals name="cardHeadMoreProjectsLabel">
         <item quantity="zero">%1$s مشروع آخر</item>

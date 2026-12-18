@@ -404,6 +404,9 @@
   "cardFirstmateCrewOnlyTitle": "انتقل نائب القبطان إلى {model}",
   "cardGateStripHeading": "{label} يسمح بتشغيل هذا الاستدعاء الموقوف مرة واحدة",
   "cardGateStripNote": "لا يعمل شيء قبل نقرتك. ويحتاج الاستدعاء نفسه مرة أخرى إلى موافقة أخرى.",
+  "cardGotIt": "فهمت",
+  "cardGotItRest": "فهمت · تبقى الملاحظة محفوظة",
+  "cardGotItRestRecord": "فهمت · تبقى الملاحظة في سجل {key}",
   "cardHeadMoreProjects": "+{count}",
   "cardHeadMoreProjectsLabel": {
     "plural": "count",

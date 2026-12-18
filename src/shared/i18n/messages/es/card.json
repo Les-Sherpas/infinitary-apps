@@ -347,6 +347,9 @@
   "cardFirstmateCrewOnlyTitle": "Tu primer oficial pasó a {model}",
   "cardGateStripHeading": "{label} deja que esta llamada detenida se ejecute una vez",
   "cardGateStripNote": "Nada se ejecuta antes de tu clic. La misma llamada otra vez necesita otro sí.",
+  "cardGotIt": "Entendido",
+  "cardGotItRest": "Entendido · la nota queda guardada",
+  "cardGotItRestRecord": "Entendido · la nota queda en el registro de {key}",
   "cardHeadMoreProjects": "+{count}",
   "cardHeadMoreProjectsLabel": {
     "plural": "count",

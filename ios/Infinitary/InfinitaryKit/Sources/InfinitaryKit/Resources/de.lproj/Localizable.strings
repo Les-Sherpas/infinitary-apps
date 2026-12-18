@@ -830,6 +830,9 @@
 "cardFirstmateCrewOnlyTitle" = "Dein erster Offizier ist zu %1$@ gewechselt";
 "cardGateStripHeading" = "%1$@ lässt diesen gestoppten Aufruf einmal laufen";
 "cardGateStripNote" = "Vor deinem Klick läuft nichts. Derselbe Aufruf braucht beim nächsten Mal erneut ein Ja.";
+"cardGotIt" = "Verstanden";
+"cardGotItRest" = "Verstanden · die Notiz bleibt gespeichert";
+"cardGotItRestRecord" = "Verstanden · die Notiz bleibt im Protokoll von %1$@";
 "cardHeadMoreProjects" = "+%1$@";
 "cardHeadProject" = "Projekt %1$@";
 "cardHeadingAfter" = "Nachher";

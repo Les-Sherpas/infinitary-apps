@@ -339,7 +339,15 @@
       "noteDone": {
         "label": "Got it",
         "restWords": "Got it · the note stays saved",
-        "closesTask": false
+        "closesTask": false,
+        "said": {
+          "label": {
+            "m": "cardGotIt"
+          },
+          "restWords": {
+            "m": "cardGotItRest"
+          }
+        }
       },
       "currentUpdateId": "00000000-0000-4000-8000-000000000009",
       "currentUpdateSeen": false,
@@ -627,7 +635,15 @@
           "noteDone": {
             "label": "Got it",
             "restWords": "Got it · the note stays saved",
-            "closesTask": false
+            "closesTask": false,
+            "said": {
+              "label": {
+                "m": "cardGotIt"
+              },
+              "restWords": {
+                "m": "cardGotItRest"
+              }
+            }
           },
           "currentUpdateId": "00000000-0000-4000-8000-000000000009",
           "currentUpdateSeen": false,
@@ -655,7 +671,15 @@
           "noteDone": {
             "label": "Got it",
             "restWords": "Got it · the note stays saved",
-            "closesTask": false
+            "closesTask": false,
+            "said": {
+              "label": {
+                "m": "cardGotIt"
+              },
+              "restWords": {
+                "m": "cardGotItRest"
+              }
+            }
           },
           "currentUpdateId": "00000000-0000-4000-8000-000000000014",
           "currentUpdateSeen": false,
@@ -842,7 +866,15 @@
           "noteDone": {
             "label": "Got it",
             "restWords": "Got it · the note stays saved",
-            "closesTask": false
+            "closesTask": false,
+            "said": {
+              "label": {
+                "m": "cardGotIt"
+              },
+              "restWords": {
+                "m": "cardGotItRest"
+              }
+            }
           },
           "currentUpdateId": "00000000-0000-4000-8000-000000000009",
           "currentUpdateSeen": false,

@@ -830,6 +830,9 @@
 "cardFirstmateCrewOnlyTitle" = "Старпом перешёл на %1$@";
 "cardGateStripHeading" = "«%1$@» разрешает один раз выполнить этот остановленный вызов";
 "cardGateStripNote" = "До вашего нажатия ничего не выполняется. Для повторного такого же вызова нужно новое согласие.";
+"cardGotIt" = "Понятно";
+"cardGotItRest" = "Понятно · заметка остаётся сохранённой";
+"cardGotItRestRecord" = "Понятно · заметка остаётся в журнале задачи %1$@";
 "cardHeadMoreProjects" = "+%1$@";
 "cardHeadProject" = "Проект %1$@";
 "cardHeadingAfter" = "После";
