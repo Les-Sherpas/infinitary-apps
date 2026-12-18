@@ -21,8 +21,6 @@ import {
 } from "@shared/integrations";
 import { type McpPolicy, NO_MCP_POLICY } from "@shared/mcpPolicy";
 import { type Fence, fenced, fencedAnswer } from "@shared/outsideData";
-import type { PanelIntegrationUse } from "@shared/personal/contracts";
-import { undeclaredIntegrationMessage } from "@shared/personal/manifest";
 import type { KeptOutsideData } from "@shared/savedOutsideData";
 import type { WriteAskOutcome } from "@shared/writeAsk";
 import { zodRefusal } from "@shared/zodRefusal";
@@ -38,6 +36,7 @@ import {
   type YesRow,
 } from "../yeses/integrationYeses";
 import { type ActionCover, cover, type OutsideCaller } from "../yeses/outsideYeses";
+import { markShared, SEVERAL_WORDS, sharedServiceRefusal } from "./accounts";
 import { APP_EVENTS, appEventSource } from "./appEvents";
 import { AHEAD_WORDS, type AheadAnswer, askAhead } from "./askAhead";
 import type { IntegrationAskSent, IntegrationAskTaken } from "./askStore";
@@ -76,6 +75,7 @@ import { mcpRefusal, mcpToolDenied } from "./mcpLimits";
 import { assertNameFree, CONNECTION_REF, unknownName } from "./nameRefusals";
 import { keptOutsideKinds, legacyOutsideCalls } from "./outsideDataInventory";
 import { FIRSTMATE_READER } from "./outsideReads";
+import { PanelGrants } from "./panelGrants";
 import { chooseAsks, placeAsks, placeAsksWords, reasonRefusal } from "./placeAsks";
 import { IntegrationPlaceKeeps } from "./placeKeeps";
 import {
@@ -169,11 +169,17 @@ export class IntegrationsService {
   private readonly yeses: IntegrationYeses;
   private readonly names: IntegrationConnectionNames;
   private readonly keeps: IntegrationPlaceKeeps;
+  private readonly grants: PanelGrants;
 
   constructor(private readonly options: IntegrationsServiceOptions) {
     this.yeses = new IntegrationYeses(options.store, options.asks, options.now ?? Date.now);
     this.keeps = new IntegrationPlaceKeeps(options.store, options.now ?? Date.now);
     this.names = new IntegrationConnectionNames(options.bindings, options.store, () => this.rows());
+    this.grants = new PanelGrants(options.store, {
+      find: (name, rows, pinning) => this.find(name, rows, pinning),
+      nameKey: (name) => this.names.nameKey(name),
+      nameOf: (row) => this.viewOf(row).name,
+    });
   }
 
   /**
@@ -193,7 +199,7 @@ export class IntegrationsService {
     return {
       integrations: rows.map((row) => this.viewOf(row)),
       addable: this.options.bindings
-        .filter((binding) => binding.many || !connected.has(binding.kind))
+        .filter((binding) => !binding.one || !connected.has(binding.kind))
         .map((binding) => ({
           kind: binding.kind,
           name: INTEGRATION_KIND_NAMES[binding.kind],
@@ -226,11 +232,12 @@ export class IntegrationsService {
   rosterLine(): string | undefined {
     const rows = this.rows();
     if (rows.length === 0) return undefined;
-    return rows
+    const line = rows
       .map((row) => {
         const view = this.viewOf(row);
         const facts = [
           view.account ? `signed in as ${view.account}` : undefined,
+          row.shared ? `connection ${row.ref}` : undefined,
           view.paused ? "paused" : undefined,
           heldFacts(view).heldWhy,
           view.renamed ? integrationRenameWords(view.renamed) : undefined,
@@ -239,6 +246,7 @@ export class IntegrationsService {
         return facts.length > 0 ? `${view.name} (${facts.join(", ")})` : view.name;
       })
       .join("; ");
+    return rows.some((row) => row.shared) ? `${line}. ${SEVERAL_WORDS}` : line;
   }
 
   /**
@@ -267,6 +275,7 @@ export class IntegrationsService {
       kind: view.kind,
       ...(view.renamed ? { renamed: view.renamed } : {}),
       ...(view.account ? { account: view.account } : {}),
+      ...(row.shared ? { several: SEVERAL_WORDS } : {}),
       ...(view.asker ? { asks: placeAsksWords(view.asker) } : {}),
       health: view.health,
       ...(view.paused ? { paused: true } : {}),
@@ -305,6 +314,7 @@ export class IntegrationsService {
       kind: view.kind,
       ...(view.renamed ? { renamed: view.renamed } : {}),
       ...(view.account ? { account: view.account } : {}),
+      ...(row.shared ? { several: SEVERAL_WORDS } : {}),
       health: view.health,
       ...(view.paused ? { paused: true } : {}),
       ...heldFacts(view),
@@ -397,7 +407,10 @@ export class IntegrationsService {
       keepAsk(
         {
           ...this.asked(caller, row, view.name, spec, parsed),
-          reason: caller.kind === "panel" ? this.panelUse(caller.panel, row)?.why : reason,
+          reason:
+            caller.kind === "panel"
+              ? this.grants.entryOf(caller.panel, row, this.rows())?.why
+              : reason,
           ...(standing !== undefined ? { standing } : {}),
         },
         this.options.asks,
@@ -420,7 +433,10 @@ export class IntegrationsService {
       return keepConfirm(
         {
           ...this.asked(caller, at.row, at.view.name, at.spec, parsed),
-          reason: caller.kind === "panel" ? this.panelUse(caller.panel, row)?.why : reason,
+          reason:
+            caller.kind === "panel"
+              ? this.grants.entryOf(caller.panel, row, this.rows())?.why
+              : reason,
         },
         // No card of the app's own came before this call (INF-9048).
         { ...answer.confirm, unasked: true },
@@ -536,10 +552,12 @@ export class IntegrationsService {
     | { row: Row; view: IntegrationView; spec: IntegrationActionSpec; parsed: unknown }
     | IntegrationAnswer
   > {
-    let row = this.find(name);
+    const rows = this.rows();
+    let row =
+      caller.kind === "panel" ? this.grants.find(caller.panel, name, rows) : this.find(name, rows);
     if (!("connection" in row)) return row;
     if (caller.kind === "panel") {
-      const unnamed = this.panelRefusal(caller.panel, row, { action });
+      const unnamed = this.grants.refusal(caller.panel, row, rows, { action });
       if (unnamed) return unnamed;
     }
     if (this.isReader(caller) && READER_REFUSED_KINDS.has(row.binding.kind))
@@ -961,6 +979,7 @@ Do not repeat this call; read ${name} to check what happened first.`
       integration: row.connection.id,
       connection: row.ref,
       name,
+      ...(row.shared && row.connection.account ? { account: row.connection.account } : {}),
       spec,
       input,
       reader,
@@ -970,35 +989,9 @@ Do not repeat this call; read ${name} to check what happened first.`
     };
   }
 
-  /**
-   * The entry of a panel's manifest that names this row: the connection it
-   * names by name, id or reference is the row's (docs/integrations.md,
-   * "Names"), so a rename in Settings never strands it.
-   */
-  private panelUse(panel: PanelCaller, row: Row): PanelIntegrationUse | undefined {
-    return panel.uses.find((use) => {
-      const named = this.find(use.integration);
-      return "connection" in named && named.connection.id === row.connection.id;
-    });
-  }
-
-  /**
-   * Why a panel may not reach this row, action or event: its manifest names
-   * neither. Undefined when it does. One wording, the lint's too.
-   */
-  private panelRefusal(
-    panel: PanelCaller,
-    row: Row,
-    what?: { action: string } | { event: string },
-  ): IntegrationAnswer | undefined {
-    const use = this.panelUse(panel, row);
-    const name = this.viewOf(row).name;
-    if (!use) return { text: undeclaredIntegrationMessage(name), refused: "refused" };
-    if (what && "action" in what && !use.actions?.includes(what.action))
-      return { text: undeclaredIntegrationMessage(name, what), refused: "refused" };
-    if (what && "event" in what && !use.events?.includes(what.event))
-      return { text: undeclaredIntegrationMessage(name, what), refused: "refused" };
-    return undefined;
+  /** The panels saved when this build first starts, tied once (`PanelGrants.tieSaved`). */
+  tieSavedPanels(panels: PanelCaller[]): void {
+    this.grants.tieSaved(panels, this.rows());
   }
 
   /**
@@ -1008,16 +1001,17 @@ Do not repeat this call; read ${name} to check what happened first.`
    */
   forPanel(panel: PanelCaller): PanelIntegrationsReach {
     const caller: IntegrationCaller = { kind: "panel", panel };
-    const narrowed = (row: Row) => {
-      const use = this.panelUse(panel, row);
+    const narrowed = (row: Row, rows: Row[]) => {
+      const use = this.grants.entryOf(panel, row, rows);
       return use
         ? { actions: new Set(use.actions ?? []), events: new Set(use.events ?? []) }
         : undefined;
     };
     return {
-      list: () =>
-        this.rows().flatMap((row) => {
-          const use = narrowed(row);
+      list: () => {
+        const rows = this.rows();
+        return rows.flatMap((row) => {
+          const use = narrowed(row, rows);
           if (!use) return [];
           const entry = this.rosterEntry(row);
           return [
@@ -1031,14 +1025,16 @@ Do not repeat this call; read ${name} to check what happened first.`
                 : {}),
             },
           ];
-        }),
+        });
+      },
       show: (name) => {
-        const row = this.find(name);
+        const rows = this.rows();
+        const row = this.grants.find(panel, name, rows);
         if (!("connection" in row)) return row;
-        const unnamed = this.panelRefusal(panel, row);
+        const unnamed = this.grants.refusal(panel, row, rows);
         if (unnamed) return unnamed;
-        const use = narrowed(row);
-        const shown = this.show(name);
+        const use = narrowed(row, rows);
+        const shown = this.show(row.ref);
         if (isIntegrationAnswer(shown) || !use) return shown;
         const { keys: _keys, ...rest } = shown;
         return {
@@ -1057,9 +1053,10 @@ Do not repeat this call; read ${name} to check what happened first.`
       },
       call: (name, action, input) => this.call(caller, name, action, input),
       look: async (name, event, cursor) => {
-        const row = this.find(name);
+        const rows = this.rows();
+        const row = this.grants.find(panel, name, rows);
         if (!("connection" in row)) return row;
-        const unnamed = this.panelRefusal(panel, row, { event });
+        const unnamed = this.grants.refusal(panel, row, rows, { event });
         if (unnamed) return unnamed;
         const read = (failure: string | null) =>
           panel.reads?.(
@@ -1094,8 +1091,10 @@ Do not repeat this call; read ${name} to check what happened first.`
         }
       },
       every: (name, event) => {
-        const row = this.find(name);
-        if (!("connection" in row) || this.panelRefusal(panel, row, { event })) return undefined;
+        const rows = this.rows();
+        const row = this.grants.find(panel, name, rows);
+        if (!("connection" in row) || this.grants.refusal(panel, row, rows, { event }))
+          return undefined;
         return row.connection.events?.find((spec) => spec.name === event)?.every;
       },
     };
@@ -1689,6 +1688,7 @@ Do not repeat this call; read ${name} to check what happened first.`
           ref: "",
         })),
       );
+    markShared(rows);
     this.names.repairNames(rows, settings);
     const away = reconcileRows(this.options.store, rows);
     this.yeses.prune(rows.map(yesRow), away);
@@ -1741,7 +1741,8 @@ Do not repeat this call; read ${name} to check what happened first.`
    * refused, never looked up again as a name. Anything else is a name or an
    * id in any case, reaching a row only when exactly one answers to it.
    */
-  private find(name: string, rows: Row[] = this.rows()): Row | IntegrationAnswer {
+  /** `pinning` sets the service-name refusal aside for a saved panel's grants (`PanelGrants.tieSaved`). */
+  private find(name: string, rows: Row[] = this.rows(), pinning = false): Row | IntegrationAnswer {
     const wanted = name.trim();
     if (CONNECTION_REF.test(wanted)) {
       const row = rows.find((entry) => entry.ref === wanted);
@@ -1751,6 +1752,8 @@ Do not repeat this call; read ${name} to check what happened first.`
         refused: "invalid",
       };
     }
+    const shared = pinning ? undefined : sharedServiceRefusal(wanted, rows, this.names);
+    if (shared) return shared;
     const key = this.names.nameKey(wanted);
     const matches = rows.filter(
       (row) => row.connection.id === key || this.names.nameKey(this.names.rowName(row)) === key,

@@ -32,7 +32,6 @@ function tracker(signIn = false) {
   const actions = trackerActions();
   const binding: IntegrationBinding = {
     kind: "mcp",
-    many: true,
     connections: () => [
       {
         id: "mcp-tracker",
