@@ -1017,7 +1017,8 @@ Proof for a different committed version remains readable, with its scenario resu
 
 ## First tag of merged work
 
-The delivery evidence keeps `mergedSha` from the forge's merge receipt, distinct from the proposed branch's `headSha`.
+The delivery evidence keeps `mergedSha` from the forge's merge receipt, or for a local merge the commit it left the default branch at, distinct from the proposed branch's `headSha`.
+A local merge also keeps `landedFrom`, the commit the default branch stood at before it, and `landedBy` when the captain's own merge card press sent it, which project files read as the captain's merge (`docs/project-files.md`, "Which text runs"); a branch already merged by hand names none of the three.
 A merged or locally landed task's by-key `tasks` read exposes `merge_commit` when known; a list row carries neither it nor `first_tag`, and a list read runs no git.
 It also gives `first_tag`, the earliest of the project's tags whose history holds the merge commit, worked out by the same reader as a tag wait (`TagReader`, `src/core/workspace/tagReader.ts`; "A tag wait"), so both give one answer.
 It lists origin's tags rather than the folder's own, because the folder's fetches skip tags and its local tags fall behind.

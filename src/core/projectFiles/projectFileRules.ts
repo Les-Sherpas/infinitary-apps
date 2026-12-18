@@ -12,6 +12,7 @@ import {
 import type { Scheduler } from "../orchestrator/scheduler";
 import type { TypedWake } from "../orchestrator/wakes";
 import type { ScheduleRecord } from "../storage/scheduleStore";
+import type { CaptainMerge } from "./captainMerges";
 import { projectFaultWords } from "./faultWords";
 import { commitsLanded, commitsTouching, readProjectFolder } from "./readFolder";
 
@@ -47,8 +48,8 @@ export type ProjectFileRulesOptions = {
    * brings it up to date with where the project lives, as before a run.
    */
   head: (repoDir: string, fetch: boolean) => Promise<string>;
-  /** The commits merges the captain clicked landed on the repository's default branch, as receipts name them. */
-  captainMerges: (repoId: string) => readonly string[];
+  /** The merges the captain clicked onto the repository's default branch, as receipts name them. */
+  captainMerges: (repoId: string) => readonly CaptainMerge[];
   /** Wakes the first mate (the faults wake, once per commit). */
   notify: (wake: TypedWake) => void;
   /** Told after a read changed what Automation or Projects shows. */
@@ -101,7 +102,7 @@ type Reading = {
 
 export class ProjectFileRules {
   private readonly readings = new Map<string, Reading>();
-  /** Each captain merge's landed commits, read once: a commit's history never changes. */
+  /** Each captain merge's landed commits, by its range, read once: a commit's history never changes. */
   private readonly landed = new Map<string, readonly string[]>();
   private unregister: (() => void) | undefined;
 
@@ -414,13 +415,14 @@ export class ProjectFileRules {
 
   private async approvedCommits(repoDir: string, repoId: string): Promise<Set<string>> {
     const set = new Set<string>();
-    for (const sha of this.options.captainMerges(repoId)) {
-      let landed = this.landed.get(sha);
+    for (const merge of this.options.captainMerges(repoId)) {
+      const range = merge.from ? `${merge.from}..${merge.sha}` : merge.sha;
+      let landed = this.landed.get(range);
       if (!landed) {
-        const read = await commitsLanded(repoDir, sha);
+        const read = await commitsLanded(repoDir, merge.sha, merge.from);
         if (!read) continue;
         landed = read;
-        this.landed.set(sha, landed);
+        this.landed.set(range, landed);
       }
       for (const commit of landed) set.add(commit);
     }

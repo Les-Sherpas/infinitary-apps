@@ -3,6 +3,15 @@ import { defaultBranchName, resolveCommit } from "./changeReading";
 import { git } from "./git";
 
 /**
+ * What a local land wrote: the commit the branch it went into stands at
+ * now, and the one it stood at before. The land brought in every commit
+ * `git rev-list from..sha` names, which for a fast-forward is more than
+ * `sha` alone and for a merge commit equals what its first parent leaves
+ * out (docs/project-files.md, "Which text runs").
+ */
+export type LocalLanding = { sha: string; from: string };
+
+/**
  * Lands `head` on the branch `into` of `repoDir` while the folder has
  * another branch checked out (INF-7250's finding 4), never touching the
  * folder's files: a fast-forward or a merge commit written with
@@ -19,7 +28,7 @@ export async function landBesideFolder(input: {
   head: string;
   message: string;
   check: () => void;
-}): Promise<"fast-forward" | "merge"> {
+}): Promise<{ mode: "fast-forward" | "merge"; landed: LocalLanding }> {
   const { repoDir, branch, into, target, head } = input;
   // Moving a branch a working copy has checked out would leave that copy's
   // files behind its branch.
@@ -34,7 +43,7 @@ export async function landBesideFolder(input: {
   input.check();
   if (await isAncestor(repoDir, target, head)) {
     await git(repoDir, ["update-ref", "-m", reason, ref, head, target]);
-    return "fast-forward";
+    return { mode: "fast-forward", landed: { sha: head, from: target } };
   }
   input.check();
   let tree: string;
@@ -71,7 +80,7 @@ export async function landBesideFolder(input: {
     input.message,
   ]);
   await git(repoDir, ["update-ref", "-m", reason, ref, commit, target]);
-  return "merge";
+  return { mode: "merge", landed: { sha: commit, from: target } };
 }
 
 /**

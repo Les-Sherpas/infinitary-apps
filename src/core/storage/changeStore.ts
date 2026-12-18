@@ -127,7 +127,10 @@ function kept<T extends object>(stored: T | null, fresh: T | null): T | null {
  * merged receipt stays when the slot stops naming what showed it - a later
  * reading of another pull request, a cleared approval - and a later merged
  * reading adds to it; a close or a discard follows the slot. A different
- * pull request on the branch starts without it.
+ * pull request on the branch starts without it. A local land's reading
+ * naming another commit than the stored one is a later land of the same
+ * change, which a task kept open after its first land can make: it stands
+ * alone, so it never keeps the earlier land's range or the captain's click.
  */
 function keptReceipt(
   stored: ChangeReceipt | null,
@@ -136,6 +139,7 @@ function keptReceipt(
 ): ChangeReceipt | null {
   if (stored?.outcome !== "merged" || !samePull) return fresh;
   if (fresh?.outcome !== "merged") return stored;
+  if (fresh.from && stored.sha && fresh.sha !== stored.sha) return fresh;
   return { ...stored, ...fresh, at: fresh.at ?? stored.at };
 }
 

@@ -29,6 +29,7 @@ import { pickFrom, seededRandom } from "../../../tests/helpers/seededRandom";
 import { RepoRegistry } from "../workspace/repoRegistry";
 import { seedProject } from "../workspace/seedProject";
 import { WorkspaceService } from "../workspace/workspaceService";
+import type { CaptainMerge } from "./captainMerges";
 import { ProjectFileRules } from "./projectFileRules";
 import { projectFolderChanges } from "./readFolder";
 
@@ -52,7 +53,7 @@ function repository(id: string) {
   cleanups.push(() => rmSync(dir, { recursive: true, force: true }));
   git(dir, "init", "--initial-branch=main");
   git(dir, "commit", "--allow-empty", "-m", "init");
-  const captainMerges: string[] = [];
+  const captainMerges: CaptainMerge[] = [];
   let branches = 0;
   const write = (settings: object | null) => {
     const full = join(dir, SETTINGS);
@@ -77,7 +78,7 @@ function repository(id: string) {
     captainSquash(settings: object | null) {
       write(settings);
       git(dir, "commit", "--allow-empty", "-m", "squashed change");
-      captainMerges.push(git(dir, "rev-parse", "HEAD"));
+      captainMerges.push({ sha: git(dir, "rev-parse", "HEAD") });
     },
     /** A merge commit the captain clicked, bringing in a branch of two commits. */
     captainMerge(first: object | null, second: object | null) {
@@ -89,7 +90,7 @@ function repository(id: string) {
       git(dir, "commit", "--allow-empty", "-m", "second");
       git(dir, "checkout", "-q", "main");
       git(dir, "merge", "-q", "--no-ff", "-m", "merge", branch);
-      captainMerges.push(git(dir, "rev-parse", "HEAD"));
+      captainMerges.push({ sha: git(dir, "rev-parse", "HEAD") });
     },
   };
 }
@@ -503,7 +504,9 @@ describe("settings from a repository's own files", () => {
               : undefined;
             const landed = new Set(
               repo.captainMerges.flatMap((merge) =>
-                git(repo.dir, "rev-list", `${merge}^1..${merge}`).split("\n").filter(Boolean),
+                git(repo.dir, "rev-list", `${merge.sha}^1..${merge.sha}`)
+                  .split("\n")
+                  .filter(Boolean),
               ),
             );
             const isEmpty = Object.keys(own.file).length === 0;
