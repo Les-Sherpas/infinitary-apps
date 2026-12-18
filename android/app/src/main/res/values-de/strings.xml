@@ -2610,6 +2610,12 @@
     <string name="integrationsConnectOfferNotNow">Nicht jetzt</string>
     <string name="integrationsConnectOfferOpen">Öffne Integrationen, um dich bei %1$s anzumelden.</string>
     <string name="integrationsConnectOfferTitle">%1$s verbinden</string>
+    <string name="integrationsForgeSignInKeyLabel">%2$s-Anmeldung: %1$s</string>
+    <string name="integrationsForgeSignInReadOperation">Deine %1$s-Anmeldung für Infinitarys eigene Anfragen und Git in seinen Speicher lesen</string>
+    <string name="integrationsForgeSignInRenewOperation">Deine %1$s-Anmeldung erneuern, damit deine Projekte dort weiter funktionieren</string>
+    <string name="integrationsForgeSignInUseLabel">%1$s-Anmeldung</string>
+    <string name="integrationsForgeSignInUseReason">Infinitary nutzt deine %1$s-Anmeldung für deine Projekte dort.</string>
+    <string name="integrationsForgeSignInUseResult">Ein Token, das nur in Infinitarys Speicher bleibt</string>
     <string name="integrationsForgeSignedIn">Bei %1$s angemeldet.</string>
     <string name="integrationsGoogleAgentOn">Google nimmt deinen Client jetzt an.</string>
     <string name="integrationsGoogleAgentRefused">Client für Agenten kennzeichnen</string>

@@ -500,6 +500,7 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
           ...(options.keychain ? { keychain: options.keychain } : {}),
           ...(options.appVersion ? { appVersion: options.appVersion } : {}),
           homeChanges: () => link.state().homeChanges,
+          ...(options.standbyLock ? { custody: options.standbyLock.custody } : {}),
         }),
       )
       .then((held) => {

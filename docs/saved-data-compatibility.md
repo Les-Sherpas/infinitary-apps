@@ -261,6 +261,17 @@ Files written before it read the same.
 An older build reads such a file as unreadable, because it has no token: the row reads "signed in · checking", git gets no answer and fails at once, and the sign-in card asks for GitHub; nothing is rewritten or deleted, so the sign-in works again in a build that knows the way.
 The format revision therefore stays at 1.
 
+## A code-host sign-in kept in Secrets
+
+Where Secrets is offered, `forges/<host>/sign-in.json` holds no `token` or `refreshToken`: it names the sign-in's hidden Secrets entry (`secret`) beside its own `id`, the host's user number (`user`) and `renews` for one that renews; on a computer that runs work with a native store it holds the value sealed (`sealed`) instead (`docs/forge.md`, "Where a sign-in is kept").
+`forges/forgetting.json` lists entries a sign-out could not forget yet.
+A file written before holds its tokens and reads the same; at launch it moves once and loses its token fields, and a computer without a native store keeps writing files as before.
+An older build reads a moved file as unreadable, because it has no token: the row reads "signed in · checking", git gets no answer and fails at once, and the sign-in card asks for the host, as for GitHub CLI's way above; nothing is rewritten or deleted, so the sign-in works again in a build that knows the fields.
+A sign-in made again in that older build writes a whole file with its token, which the next newer launch moves into a new entry; the entry the earlier file named stays hidden in Secrets until Reset Infinitary.
+An older build ignores `forgetting.json`.
+The vault record carries nothing new, so an older build opens it and lists it as a kept sign-in.
+The format revision therefore stays at 1.
+
 ## MCP server keys in Secrets
 
 Where Secrets is offered, an MCP server's line in `integrations/mcp.json` names each key as `NAME={secret:REF}` instead of its value, and at launch a line saved before moves its values into Secrets once (`docs/integrations.md`, "MCP servers").

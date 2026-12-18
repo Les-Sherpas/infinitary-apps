@@ -21,7 +21,7 @@ source:
   "#move-secrets-from-another-tool":
     "7d70b65ca7f3fe05"
   "#keys-for-your-integrations":
-    "c72fde7454e5ffb9"
+    "e33fcbf98aab9345"
   "#use-history-and-backups":
     "027ef3c0cb929478"
   "#when-your-computer-cannot-confirm-you":
@@ -208,7 +208,7 @@ Infinitary 會自己執行指令或讀取檔案，只保存你勾選的項目。
 
 ## 整合的金鑰 {#keys-for-your-integrations}
 
-當你在設定 → **整合** 裡登入 Google 或某個 MCP 伺服器，或加入一個帶有金鑰的 MCP 伺服器時，Infinitary 會把這些金鑰保存在「機密」裡。
+當你在設定 → **整合** 裡登入 Google、GitHub、GitLab、Bitbucket 或某個 MCP 伺服器，或加入一個帶有金鑰的 MCP 伺服器時，Infinitary 會把這些金鑰保存在「機密」裡。
 你在那裡設定的 Google 用戶端的密鑰，它也會保存。
 「機密」會列出它們，並以 **在整合中管理** 取代「更換」和「忘記」。
 伺服器的金鑰還會提供 **複製值**；登入的項目則沒有。

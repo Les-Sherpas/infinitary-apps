@@ -2523,6 +2523,12 @@
     <string name="integrationsConnectOfferNotNow">今はしない</string>
     <string name="integrationsConnectOfferOpen">連携を開いて %1$s にサインインしてください。</string>
     <string name="integrationsConnectOfferTitle">%1$s に接続</string>
+    <string name="integrationsForgeSignInKeyLabel">%2$s のサインイン: %1$s</string>
+    <string name="integrationsForgeSignInReadOperation">Infinitary 自身のリクエストと git のために %1$s のサインインを Infinitary のメモリに読み込む</string>
+    <string name="integrationsForgeSignInRenewOperation">%1$s のプロジェクトが動き続けるように %1$s のサインインを更新する</string>
+    <string name="integrationsForgeSignInUseLabel">%1$s のサインイン</string>
+    <string name="integrationsForgeSignInUseReason">Infinitary は %1$s のプロジェクトのために %1$s のサインインを使います。</string>
+    <string name="integrationsForgeSignInUseResult">Infinitary のメモリにだけ置かれるトークン</string>
     <string name="integrationsForgeSignedIn">%1$s にサインインしました。</string>
     <string name="integrationsGoogleAgentOn">Google がクライアントを受け付けるようになりました。</string>
     <string name="integrationsGoogleAgentRefused">クライアントをエージェント用に設定してください</string>

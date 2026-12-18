@@ -2259,6 +2259,12 @@
 "integrationsConnectOfferNotNow" = "Nicht jetzt";
 "integrationsConnectOfferOpen" = "Öffne Integrationen, um dich bei %1$@ anzumelden.";
 "integrationsConnectOfferTitle" = "%1$@ verbinden";
+"integrationsForgeSignInKeyLabel" = "%2$@-Anmeldung: %1$@";
+"integrationsForgeSignInReadOperation" = "Deine %1$@-Anmeldung für Infinitarys eigene Anfragen und Git in seinen Speicher lesen";
+"integrationsForgeSignInRenewOperation" = "Deine %1$@-Anmeldung erneuern, damit deine Projekte dort weiter funktionieren";
+"integrationsForgeSignInUseLabel" = "%1$@-Anmeldung";
+"integrationsForgeSignInUseReason" = "Infinitary nutzt deine %1$@-Anmeldung für deine Projekte dort.";
+"integrationsForgeSignInUseResult" = "Ein Token, das nur in Infinitarys Speicher bleibt";
 "integrationsForgeSignedIn" = "Bei %1$@ angemeldet.";
 "integrationsGoogleAgentOn" = "Google nimmt deinen Client jetzt an.";
 "integrationsGoogleAgentRefused" = "Client für Agenten kennzeichnen";

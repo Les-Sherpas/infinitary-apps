@@ -2259,6 +2259,12 @@
 "integrationsConnectOfferNotNow" = "ليس الآن";
 "integrationsConnectOfferOpen" = "افتح التكاملات لتسجيل الدخول إلى %1$@.";
 "integrationsConnectOfferTitle" = "ربط %1$@";
+"integrationsForgeSignInKeyLabel" = "تسجيل الدخول إلى %2$@: %1$@";
+"integrationsForgeSignInReadOperation" = "قراءة تسجيل دخولك إلى %1$@ في ذاكرة Infinitary لطلباته الخاصة وgit";
+"integrationsForgeSignInRenewOperation" = "تجديد تسجيل دخولك إلى %1$@ لتستمر مشاريعك هناك في العمل";
+"integrationsForgeSignInUseLabel" = "تسجيل الدخول إلى %1$@";
+"integrationsForgeSignInUseReason" = "يستخدم Infinitary تسجيل دخولك إلى %1$@ لمشاريعك هناك.";
+"integrationsForgeSignInUseResult" = "رمز يبقى في ذاكرة Infinitary فقط";
 "integrationsForgeSignedIn" = "تم تسجيل الدخول إلى %1$@.";
 "integrationsGoogleAgentOn" = "صارت Google تقبل عميلك.";
 "integrationsGoogleAgentRefused" = "ميّز عميلك للوكلاء";

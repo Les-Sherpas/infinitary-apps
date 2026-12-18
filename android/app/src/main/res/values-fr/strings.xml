@@ -2697,6 +2697,12 @@
     <string name="integrationsConnectOfferNotNow">Pas maintenant</string>
     <string name="integrationsConnectOfferOpen">Ouvrez Intégrations pour vous connecter à %1$s.</string>
     <string name="integrationsConnectOfferTitle">Connecter %1$s</string>
+    <string name="integrationsForgeSignInKeyLabel">Connexion %2$s : %1$s</string>
+    <string name="integrationsForgeSignInReadOperation">Lire votre connexion %1$s dans la mémoire d’Infinitary pour ses propres requêtes et git</string>
+    <string name="integrationsForgeSignInRenewOperation">Renouveler votre connexion %1$s pour que vos projets y continuent de fonctionner</string>
+    <string name="integrationsForgeSignInUseLabel">Connexion %1$s</string>
+    <string name="integrationsForgeSignInUseReason">Infinitary utilise votre connexion %1$s pour vos projets là-bas.</string>
+    <string name="integrationsForgeSignInUseResult">Un jeton gardé uniquement dans la mémoire d’Infinitary</string>
     <string name="integrationsForgeSignedIn">Connecté à %1$s.</string>
     <string name="integrationsGoogleAgentOn">Google accepte désormais votre client.</string>
     <string name="integrationsGoogleAgentRefused">Marquez votre client pour les agents</string>

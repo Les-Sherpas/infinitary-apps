@@ -21,7 +21,7 @@ source:
   "#move-secrets-from-another-tool":
     "7d70b65ca7f3fe05"
   "#keys-for-your-integrations":
-    "c72fde7454e5ffb9"
+    "e33fcbf98aab9345"
   "#use-history-and-backups":
     "027ef3c0cb929478"
   "#when-your-computer-cannot-confirm-you":
@@ -208,7 +208,7 @@ Automic Vault, .env 파일, Mac의 키체인 같은 다른 도구에 비밀 정�
 
 ## 연동을 위한 키 {#keys-for-your-integrations}
 
-설정 → **연동**에서 Google이나 MCP 서버에 로그인하거나 키가 있는 MCP 서버를 추가하면, Infinitary가 그 키를 비밀 정보에 보관해요.
+설정 → **연동**에서 Google, GitHub, GitLab, Bitbucket이나 MCP 서버에 로그인하거나 키가 있는 MCP 서버를 추가하면, Infinitary가 그 키를 비밀 정보에 보관해요.
 그곳에서 설정한 Google 클라이언트의 보안 비밀도 보관해요.
 비밀 정보는 그 키를 교체와 잊기 대신 **연동에서 관리**와 함께 보여 줘요.
 서버의 키에는 **값 복사**도 있지만, 로그인 항목에는 없어요.

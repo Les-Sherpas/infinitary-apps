@@ -2259,6 +2259,12 @@
 "integrationsConnectOfferNotNow" = "Để sau";
 "integrationsConnectOfferOpen" = "Mở Tích hợp để đăng nhập vào %1$@.";
 "integrationsConnectOfferTitle" = "Kết nối %1$@";
+"integrationsForgeSignInKeyLabel" = "Đăng nhập %2$@: %1$@";
+"integrationsForgeSignInReadOperation" = "Đọc đăng nhập %1$@ của bạn vào bộ nhớ của Infinitary cho các yêu cầu và git của chính nó";
+"integrationsForgeSignInRenewOperation" = "Gia hạn đăng nhập %1$@ của bạn để các dự án của bạn ở đó tiếp tục hoạt động";
+"integrationsForgeSignInUseLabel" = "Đăng nhập %1$@";
+"integrationsForgeSignInUseReason" = "Infinitary dùng đăng nhập %1$@ của bạn cho các dự án của bạn ở đó.";
+"integrationsForgeSignInUseResult" = "Một token chỉ được giữ trong bộ nhớ của Infinitary";
 "integrationsForgeSignedIn" = "Đã đăng nhập vào %1$@.";
 "integrationsGoogleAgentOn" = "Google hiện đã chấp nhận ứng dụng khách của bạn.";
 "integrationsGoogleAgentRefused" = "Đánh dấu ứng dụng khách cho tác nhân";

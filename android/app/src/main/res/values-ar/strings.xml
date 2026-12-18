@@ -2958,6 +2958,12 @@
     <string name="integrationsConnectOfferNotNow">ليس الآن</string>
     <string name="integrationsConnectOfferOpen">افتح التكاملات لتسجيل الدخول إلى %1$s.</string>
     <string name="integrationsConnectOfferTitle">ربط %1$s</string>
+    <string name="integrationsForgeSignInKeyLabel">تسجيل الدخول إلى %2$s: %1$s</string>
+    <string name="integrationsForgeSignInReadOperation">قراءة تسجيل دخولك إلى %1$s في ذاكرة Infinitary لطلباته الخاصة وgit</string>
+    <string name="integrationsForgeSignInRenewOperation">تجديد تسجيل دخولك إلى %1$s لتستمر مشاريعك هناك في العمل</string>
+    <string name="integrationsForgeSignInUseLabel">تسجيل الدخول إلى %1$s</string>
+    <string name="integrationsForgeSignInUseReason">يستخدم Infinitary تسجيل دخولك إلى %1$s لمشاريعك هناك.</string>
+    <string name="integrationsForgeSignInUseResult">رمز يبقى في ذاكرة Infinitary فقط</string>
     <string name="integrationsForgeSignedIn">تم تسجيل الدخول إلى %1$s.</string>
     <string name="integrationsGoogleAgentOn">صارت Google تقبل عميلك.</string>
     <string name="integrationsGoogleAgentRefused">ميّز عميلك للوكلاء</string>

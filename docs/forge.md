@@ -216,7 +216,8 @@ GitHub, each GitLab host and each GitHub Enterprise host are shown in Settings -
   Copying never changes the sign-in flow, and "Open GitHub" still hands the page to the system browser.
   The aside also shows the full address the code is entered at, with "Copy address"; when the system opener fails (Linux under WSL with xdg-utils older than 1.2 and no Linux browser, #1354), the code step shows the no-browser alert above that address, so the person opens it in any browser, Windows' included, and the app's polling finishes the sign-in.
   `INFINITARY_GITHUB_OAUTH_URL` points the flow at a stub in dev and e2e only.
-- **The store** (`signIns.ts`, `ForgeSignInStore`): `userData/forges/<host>/sign-in.json`, a 0700 directory and a 0600 one-line file `{ token, scopes, login, createdAt }` - plus `refreshToken`, `expiresAt` and `refreshExpiresAt` for a short-lived sign-in (below) - one per host.
+- **The store** (`signInStore.ts`, `ForgeSignInStore`): `userData/forges/<host>/sign-in.json`, a 0700 directory and a 0600 one-line file `{ id, user, secret, renews, scopes, login, createdAt }` - plus `expiresAt` and `refreshExpiresAt` for a short-lived sign-in (below) - one per host.
+  The token and refresh token are not in it: Secrets keeps them ("Where a sign-in is kept" below), and the file holds them only on a computer with no native store.
   The file also keeps `generation`, new with each sign-in saved, and `attributionGeneration`, which a sign-in again to the same verified account carries over from the one before; a file without them reads as `legacy:<createdAt>`.
   An optional private `commit-identity.json` beside it binds the explicit name and email to the connection’s attribution generation.
   It is a sibling of the account vault, never a `PROVIDER_CATALOG` row and never visible to routing.
@@ -270,6 +271,38 @@ GitHub, each GitLab host and each GitHub Enterprise host are shown in Settings -
 - **Where it shows**: all this computer's host sign-ins in Settings -> Integrations (`src/renderer/src/settings/IntegrationsTab.tsx`; design skill `components/integrations/IntegrationRow`), one row per host.
   Each other computer's own GitHub, GitHub Enterprise and GitLab sign-ins are rows there too ("A computer's own sign-in" below), and Projects holds no sign-in; with no integrations and no such row, the tab shows its quiet line and connect chips.
   The first launch never shows it.
+
+## Where a sign-in is kept
+
+Each code-host sign-in's lasting value - its refresh token where it renews, else its token - is kept out of its plain file (`src/core/forge/signInValues.ts`).
+
+- **At the home, in Secrets.**
+  Each sign-in, not each host, is one hidden Secrets entry labelled "GitHub sign-in: octo", which the sign-in's file names by reference (`secret`) beside the sign-in's own `id`, with the host's permanent user number (`user`: GitHub's and GitLab's account id, Bitbucket Cloud's uuid) beside the login in the file, read at the sign-in and at each health read that finds none.
+  The file keeps only what is not secret: login, scopes, kind, gitUser, way, program, generations and expiry times.
+  Every use of the entry goes through the `forge-sign-in` broker, declared `signIn` like Google's sign-in, so no use asks: signing in to the host in the app is the consent ("App sign-ins" in `docs/secrets.md`).
+  Settings -> Secrets lists the entry with "Manage in Integrations", and its Use history names each read and renewal.
+  The crew's catalog never lists it, and no crew command can name it.
+- **A short-lived access token lives only in memory.**
+  A sign-in that renews gets its access token from a renewal only: the first request after a start renews, and each renewal replaces the entry's refresh token in place, under the same reference, while the new access token stays in the app's memory.
+  A key nothing renews is read once a run into memory through the broker.
+  Health, renewal, the health log and every caller of `ForgeSignIns.token` read as before.
+- **Sign-out forgets the entry.**
+  A sign-out, or a new sign-in that replaces one, forgets the entry the old sign-in named; a forget Secrets cannot answer now is noted in `forges/forgetting.json` and retried on each tick.
+- **A file an earlier version wrote moves once.**
+  At launch, and on each tick until it is done, a file still holding a token moves (`ForgeSignIns.move`): the entry's reference is written into the file first, the value is kept under it, and then the token fields leave the file.
+  A move cut off at any step keeps the file, tries again onto the same reference, and never leaves two entries (`signIns.move.bounded.test.ts` checks every step).
+  A sign-in that renews renews once right after its move, so the values that sat in the file stop working.
+  While Secrets is locked or cannot keep a value, the file stays as it was and the sign-in works from it.
+- **A computer that runs work seals its own.**
+  Its sign-ins' lasting values are sealed with AES-256-GCM under one random key its own native store keeps - the Keychain, the Secret Service or Credential Manager, in the standby lock's store under the `forge-sign-ins` slot - and the seal is written in the sign-in's file in place of the token (`sealed`).
+  A computer with no native store keeps the token in its file, as before.
+  When a first mate starts on that computer, the home opens each seal with the same key and moves the sign-in into Secrets.
+  When a first mate leaves a computer, the sign-ins it kept in Secrets are not opened by that computer's work half, so they read as needing a sign-in again there.
+- **What it does not close.**
+  On Linux and Windows a program running as the same user that reads Secrets' root from its store and the sealed files can still reach a sign-in, as `docs/secrets.md` says of every value ("Threat model and the accepted boundary"); the same holds for a work computer's sealing key and its files.
+  Only a shell fenced off from the store would close that, and crew shells are not fenced today.
+  GitHub CLI's way keeps no token here, as before.
+- **An older version** reads a moved file as unreadable and asks for a sign-in rather than failing (`docs/saved-data-compatibility.md`, "A code-host sign-in kept in Secrets").
 
 ## Crew git through the app
 
@@ -609,6 +642,7 @@ A computer that runs work (`docs/helper.md`) signs in to GitHub, GitHub Enterpri
 
 - **The same service, there.**
   The computer keeps a `ForgeSignIns` of its own over `work/forges/` (`startComputerForges`, `src/core/helper/forges.ts`), from the same providers as this Mac (`forgeSignInProviders`, `src/core/forge/index.ts`): the same 0700/0600 files, health log, five health rules and renewal of a short-lived sign-in, on that computer's own minute tick.
+  Its tokens are sealed under its own native custody, never in a plain file where it has one ("Where a sign-in is kept" above).
   This Mac holds no store for it, so it can neither read nor renew it.
 - **The device flow runs there, and is drawn here.**
   Settings -> Integrations asks `inf:forges:sign-in` with that computer's `deviceId` (with `inf:devices:forge-sign-in` kept as an alias until the next major), which asks the computer `inf:sign-ins:forge` (`DeviceSignIns`, `src/core/devices/deviceSignIns.ts`).

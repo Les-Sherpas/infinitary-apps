@@ -63,23 +63,37 @@ describe("the password store a reset clears", () => {
   });
 
   it("is cleared once every slot answers removed or never there", async () => {
-    const one = custody({ root: "removed", "authority-head": "absent", "post-quantum": "removed" });
+    const one = custody({
+      root: "removed",
+      "authority-head": "absent",
+      "post-quantum": "removed",
+      "forge-sign-ins": "removed",
+    });
     expect(await clearPasswordStore([one.fake])).toBe(true);
-    // The standby lock's ML-KEM half goes with its lock (docs/reset.md, "Outside the folder").
-    expect(one.asked).toEqual(["root", "authority-head", "post-quantum"]);
+    // The standby lock's ML-KEM half and the key a computer that runs work
+    // seals its code-host sign-ins with go with its lock (docs/reset.md, "Outside the folder").
+    expect(one.asked).toEqual(["root", "authority-head", "post-quantum", "forge-sign-ins"]);
   });
 
   it("is left for the next start when a slot is locked, throws, or the store cannot open", async () => {
     expect(
       await clearPasswordStore([
-        custody({ root: "removed", "authority-head": "unavailable", "post-quantum": "absent" })
-          .fake,
+        custody({
+          root: "removed",
+          "authority-head": "unavailable",
+          "post-quantum": "absent",
+          "forge-sign-ins": "absent",
+        }).fake,
       ]),
     ).toBe(false);
     expect(
       await clearPasswordStore([
-        custody({ root: new Error("denied"), "authority-head": "absent", "post-quantum": "absent" })
-          .fake,
+        custody({
+          root: new Error("denied"),
+          "authority-head": "absent",
+          "post-quantum": "absent",
+          "forge-sign-ins": "absent",
+        }).fake,
       ]),
     ).toBe(false);
     expect(await clearPasswordStore(undefined)).toBe(false);

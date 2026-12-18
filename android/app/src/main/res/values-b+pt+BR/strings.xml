@@ -2697,6 +2697,12 @@
     <string name="integrationsConnectOfferNotNow">Agora não</string>
     <string name="integrationsConnectOfferOpen">Abra Integrações para fazer login em %1$s.</string>
     <string name="integrationsConnectOfferTitle">Conectar %1$s</string>
+    <string name="integrationsForgeSignInKeyLabel">Login no %2$s: %1$s</string>
+    <string name="integrationsForgeSignInReadOperation">Ler seu login no %1$s na memória do Infinitary para as próprias solicitações e o git</string>
+    <string name="integrationsForgeSignInRenewOperation">Renovar seu login no %1$s para que seus projetos lá continuem funcionando</string>
+    <string name="integrationsForgeSignInUseLabel">Login no %1$s</string>
+    <string name="integrationsForgeSignInUseReason">O Infinitary usa seu login no %1$s para seus projetos lá.</string>
+    <string name="integrationsForgeSignInUseResult">Um token guardado só na memória do Infinitary</string>
     <string name="integrationsForgeSignedIn">Login feito no %1$s.</string>
     <string name="integrationsGoogleAgentOn">O Google agora aceita seu cliente.</string>
     <string name="integrationsGoogleAgentRefused">Marque seu cliente para agentes</string>

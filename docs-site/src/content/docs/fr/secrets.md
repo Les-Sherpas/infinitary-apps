@@ -21,7 +21,7 @@ source:
   "#move-secrets-from-another-tool":
     "7d70b65ca7f3fe05"
   "#keys-for-your-integrations":
-    "c72fde7454e5ffb9"
+    "e33fcbf98aab9345"
   "#use-history-and-backups":
     "027ef3c0cb929478"
   "#when-your-computer-cannot-confirm-you":
@@ -208,7 +208,7 @@ Quand cette commande a besoin d’une clé que Secrets conserve, vous confirmez 
 
 ## Les clés de vos intégrations {#keys-for-your-integrations}
 
-Quand vous vous connectez à Google ou à un serveur MCP, ou ajoutez un serveur MCP avec des clés, dans Réglages → **Intégrations**, Infinitary garde ces clés dans Secrets.
+Quand vous vous connectez à Google, GitHub, GitLab, Bitbucket ou à un serveur MCP, ou ajoutez un serveur MCP avec des clés, dans Réglages → **Intégrations**, Infinitary garde ces clés dans Secrets.
 Il garde aussi le secret du client Google que vous y configurez.
 Secrets les liste avec **Gérer dans Intégrations** à la place de Remplacer et Oublier.
 La clé d’un serveur propose aussi **Copier la valeur** ; l’entrée d’une connexion ne le propose pas.

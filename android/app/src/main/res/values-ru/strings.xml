@@ -2784,6 +2784,12 @@
     <string name="integrationsConnectOfferNotNow">Не сейчас</string>
     <string name="integrationsConnectOfferOpen">Откройте Интеграции, чтобы войти в %1$s.</string>
     <string name="integrationsConnectOfferTitle">Подключить %1$s</string>
+    <string name="integrationsForgeSignInKeyLabel">Вход в %2$s: %1$s</string>
+    <string name="integrationsForgeSignInReadOperation">Прочитать ваш вход в %1$s в память Infinitary для его собственных запросов и git</string>
+    <string name="integrationsForgeSignInRenewOperation">Обновить ваш вход в %1$s, чтобы ваши проекты там продолжали работать</string>
+    <string name="integrationsForgeSignInUseLabel">Вход в %1$s</string>
+    <string name="integrationsForgeSignInUseReason">Infinitary использует ваш вход в %1$s для ваших проектов там.</string>
+    <string name="integrationsForgeSignInUseResult">Токен, который хранится только в памяти Infinitary</string>
     <string name="integrationsForgeSignedIn">Вход в %1$s выполнен.</string>
     <string name="integrationsGoogleAgentOn">Теперь Google принимает ваш клиент.</string>
     <string name="integrationsGoogleAgentRefused">Отметьте клиент для агентов</string>

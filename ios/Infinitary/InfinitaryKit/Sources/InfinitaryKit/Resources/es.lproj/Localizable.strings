@@ -2259,6 +2259,12 @@
 "integrationsConnectOfferNotNow" = "Ahora no";
 "integrationsConnectOfferOpen" = "Abre Integraciones para iniciar sesión en %1$@.";
 "integrationsConnectOfferTitle" = "Conectar %1$@";
+"integrationsForgeSignInKeyLabel" = "Inicio de sesión de %2$@: %1$@";
+"integrationsForgeSignInReadOperation" = "Leer tu inicio de sesión de %1$@ en la memoria de Infinitary para sus propias solicitudes y git";
+"integrationsForgeSignInRenewOperation" = "Renovar tu inicio de sesión de %1$@ para que tus proyectos allí sigan funcionando";
+"integrationsForgeSignInUseLabel" = "Inicio de sesión de %1$@";
+"integrationsForgeSignInUseReason" = "Infinitary usa tu inicio de sesión de %1$@ para tus proyectos allí.";
+"integrationsForgeSignInUseResult" = "Un token que solo se guarda en la memoria de Infinitary";
 "integrationsForgeSignedIn" = "Sesión iniciada en %1$@.";
 "integrationsGoogleAgentOn" = "Google ya acepta tu cliente.";
 "integrationsGoogleAgentRefused" = "Marca tu cliente para agentes";

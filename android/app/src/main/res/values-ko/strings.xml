@@ -2523,6 +2523,12 @@
     <string name="integrationsConnectOfferNotNow">나중에</string>
     <string name="integrationsConnectOfferOpen">연동을 열어 %1$s에 로그인하세요.</string>
     <string name="integrationsConnectOfferTitle">%1$s 연결</string>
+    <string name="integrationsForgeSignInKeyLabel">%2$s 로그인: %1$s</string>
+    <string name="integrationsForgeSignInReadOperation">Infinitary 자체 요청과 git을 위해 %1$s 로그인을 Infinitary 메모리로 읽기</string>
+    <string name="integrationsForgeSignInRenewOperation">%1$s의 프로젝트가 계속 작동하도록 %1$s 로그인 갱신</string>
+    <string name="integrationsForgeSignInUseLabel">%1$s 로그인</string>
+    <string name="integrationsForgeSignInUseReason">Infinitary는 %1$s의 프로젝트를 위해 %1$s 로그인을 사용해요.</string>
+    <string name="integrationsForgeSignInUseResult">Infinitary 메모리에만 보관되는 토큰</string>
     <string name="integrationsForgeSignedIn">%1$s에 로그인했어요.</string>
     <string name="integrationsGoogleAgentOn">이제 Google이 클라이언트를 받아들여요.</string>
     <string name="integrationsGoogleAgentRefused">클라이언트를 에이전트용으로 표시하세요</string>

@@ -21,7 +21,7 @@ source:
   "#move-secrets-from-another-tool":
     "7d70b65ca7f3fe05"
   "#keys-for-your-integrations":
-    "c72fde7454e5ffb9"
+    "e33fcbf98aab9345"
   "#use-history-and-backups":
     "027ef3c0cb929478"
   "#when-your-computer-cannot-confirm-you":
@@ -208,7 +208,7 @@ description: الاحتفاظ بكلمات المرور والمفاتيح ال�
 
 ## مفاتيح تكاملاتك {#keys-for-your-integrations}
 
-عندما تسجّل الدخول إلى Google أو إلى خادم MCP، أو تضيف خادم MCP بمفاتيح، في الإعدادات ← **التكاملات**، يحتفظ Infinitary بتلك المفاتيح في الأسرار.
+عندما تسجّل الدخول إلى Google أو GitHub أو GitLab أو Bitbucket أو إلى خادم MCP، أو تضيف خادم MCP بمفاتيح، في الإعدادات ← **التكاملات**، يحتفظ Infinitary بتلك المفاتيح في الأسرار.
 يحتفظ أيضًا بسر عميل Google الذي أعددته هناك.
 تعرضها الأسرار مع **الإدارة في التكاملات** بدلًا من الاستبدال والنسيان.
 مفتاح الخادم يعرض أيضًا **نسخ القيمة**؛ أما إدخال تسجيل الدخول فلا يعرضه.

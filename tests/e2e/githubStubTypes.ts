@@ -248,6 +248,11 @@ export type GitHubStub = {
   acceptSignIn: () => void;
   /** From now on a sign-in is short-lived: eight hours, with a refresh token that works once. */
   issueShortLived: () => void;
+  /**
+   * A short-lived sign-in GitHub issued before this run, as an earlier
+   * version of the app kept it: its access token and refresh token are live.
+   */
+  issuedBefore: (token: string) => { token: string; refreshToken: string };
   /** The current short-lived sign-in's eight hours ran out: GitHub answers it 401. */
   endAccess: () => void;
   /** Every refresh token the app spent, in order. */
