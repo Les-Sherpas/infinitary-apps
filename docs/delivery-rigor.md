@@ -266,7 +266,7 @@ Queued or waiting work does not start merely because a policy changed, and activ
 
 The merge gate checks direction-issued approvals at the offered version, not at Start.
 The merge question reads the risk radar the crewmate declared on the offered card as its own fact, `risk_radar`, each dimension listed under its declared level, or "none declared" (`riskRadarFact`, `src/core/decisions/mergeQuestion.ts`), so a direction naming a reading is judged on the declared levels rather than the card's words.
-Beside it, the app asks the decision model which reading each applicable direction's words name, such as low on every dimension to merge or high on Undo to ask, and code compares that reading with the declared levels (`readingQuestions`, `radarMet`, `mergeChoice`).
+Beside it, the app asks the decision model which reading each direction's words name, such as low on every dimension to merge or high on Undo to ask, once for each direction's words, and keeps the answer (`MergeReadings`); code compares that reading with the declared levels and serves the result to the merge question beside the direction (`radarMet`, `mergeChoice`, `docs/decision-models.md`, "merge").
 A direction that lets some changes merge at a level, such as a sweep fix that merges unless any dimension is high, reads as that merge level even when it asks otherwise.
 A direction whose ask reading the declared levels meet makes the offer ask, also for a change outside any other condition its words set, since asking is the safe side of a misread.
 A merge under a direction stands only when its reading is none or met, and otherwise the answer is unsure; a reading that got no answer makes the answer unsure and the offer asks again, so the comparison can only make the answer safer.

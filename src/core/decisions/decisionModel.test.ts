@@ -24,6 +24,7 @@ import {
   parseOption,
   parseTogether,
   questionVersion,
+  reasonedOption,
   renderAdapterInstruction,
   renderAdapterState,
   renderTogetherInstruction,
@@ -79,6 +80,28 @@ describe("parseOption", () => {
       const options = adapterOptions(question);
       for (const option of options) expect(parseOption(option, options)).toBe(option);
     }
+  });
+});
+
+// A reasoned question lets the model reason before its option, which stands
+// alone on the last line (INF-14691, the merge question's hillclimb).
+describe("reasonedOption", () => {
+  const merge = ["merge:d:d-meter-low", "ask:d:d-meter-low", "none", "unsure"];
+
+  it("reads the option on the last line after the reasoning", () => {
+    const reply =
+      "d:d-meter-low decides: its risk_condition_met is true.\nThe card names nothing it asks about.\nmerge:d:d-meter-low";
+    expect(reasonedOption(reply, merge)).toBe("merge:d:d-meter-low");
+  });
+
+  it("skips a trailing line with no words, as a model's stray markup", () => {
+    expect(reasonedOption("No direction applies to this change.\nnone\n</br>", merge)).toBe("none");
+  });
+
+  it("reads nothing when the last line is still reasoning", () => {
+    expect(
+      reasonedOption("d:d-meter-low might apply.\nIt is hard to say which.", merge),
+    ).toBeUndefined();
   });
 });
 

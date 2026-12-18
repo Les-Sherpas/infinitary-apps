@@ -1,5 +1,5 @@
 import type { QuotaBudget } from "@shared/budget";
-import { riskDeclarationSchema } from "@shared/cards";
+import { RISK_DIMENSIONS, riskDeclarationSchema } from "@shared/cards";
 import {
   type DecisionAnswer,
   decisionAnswerSchema,
@@ -39,7 +39,13 @@ import { prepared } from "./statements";
  * or new.
  */
 
-export type DecisionKind = "routing" | "account" | "sort" | "correction" | "merge";
+export type DecisionKind =
+  | "routing"
+  | "account"
+  | "sort"
+  | "correction"
+  | "merge"
+  | "merge-reading";
 
 const mergeReceiptSchema = z.object({
   outcome: decisionOutcomeSchema.optional(),
@@ -67,6 +73,18 @@ const mergeReceiptSchema = z.object({
     })
     .optional(),
 });
+/** A kept reading another build wrote in a shape this one cannot read is not kept here. */
+const radarReadingSchema = z.enum([
+  "none",
+  "merge-all-low",
+  "merge-no-high",
+  "ask-any-high",
+  "ask-not-all-low",
+  ...RISK_DIMENSIONS.map((dimension) => `ask-high-${dimension}` as const),
+  "unsure",
+]);
+type RadarReading = z.infer<typeof radarReadingSchema>;
+
 export type MergeReceipt = z.infer<typeof mergeReceiptSchema> & { row: number };
 export type MergeFactsDigest = NonNullable<MergeReceipt["digest"]>;
 
@@ -432,6 +450,46 @@ export class DecisionStore {
     if (!row) return undefined;
     const facts = mergeReceiptSchema.safeParse(JSON.parse(row.facts_json));
     return facts.success ? { ...facts.data, row: row.id } : undefined;
+  }
+
+  /**
+   * A direction's risk radar reading kept for its words (`MergeReadings`): one
+   * row per answer, under kind `merge-reading`, its direction's id as `wake`,
+   * the words' digest and reading question version as `rule`, and the reading
+   * as `verdict`. Turning the merge use off keeps it, since it reads no change.
+   */
+  recordMergeReading(
+    at: number,
+    kept: { directionId: string; wordsSha: string; version: string; reading: string },
+    answeredVersion: string,
+    model?: string,
+  ): void {
+    prepared(
+      this.db,
+      // i18n-exempt: the decision ledger’s prepared SQL
+      `INSERT INTO decisions (kind,task_id,at,wake,rule,verdict,model,facts_json) VALUES ('merge-reading','',?,?,?,?,?,?)`,
+    ).run(
+      at,
+      kept.directionId,
+      `${kept.wordsSha}:${kept.version}`,
+      kept.reading,
+      model ?? null,
+      JSON.stringify({ ...kept, answeredVersion }),
+    );
+  }
+
+  mergeReading(
+    directionId: string,
+    wordsSha: string,
+    version: string,
+  ): { directionId: string; wordsSha: string; version: string; reading: RadarReading } | undefined {
+    const row = prepared(
+      this.db,
+      // i18n-exempt: the decision ledger’s prepared SQL
+      `SELECT verdict FROM decisions WHERE kind='merge-reading' AND wake=? AND rule=? ORDER BY id DESC LIMIT 1`,
+    ).get(directionId, `${wordsSha}:${version}`) as { verdict: string | null } | undefined;
+    const reading = radarReadingSchema.safeParse(row?.verdict);
+    return reading.success ? { directionId, wordsSha, version, reading: reading.data } : undefined;
   }
 
   /** Run a decision + its effect atomically (the store-first guarantee). */

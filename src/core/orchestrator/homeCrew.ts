@@ -306,6 +306,8 @@ export function startHomeCrew({
           crewRecords.crewTranscripts.of(record, tasks.timeline(record.id), false).lines,
         ),
       directions: (repo) => knowledge.directions.applying(repo),
+      everyDirection: () =>
+        knowledge.directions.standing({ kind: "firstmate", origin: "agent", canCreate: false }),
     },
     readerCheck: cardReader(decisions),
     reviewerChooser: reviewerChooser(decisions, knowledge.directions),

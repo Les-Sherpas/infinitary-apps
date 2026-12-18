@@ -48,7 +48,10 @@ function tagWords(answers: readonly Answer[]): (string | null)[] {
   return answers.length > 0 ? [unsure()] : [];
 }
 
-/** The risk radar reading a merge offer's model names for one direction, asked as `reading_<n>`. */
+/**
+ * The risk radar reading the model names for one direction, asked as
+ * `reading`, or `reading_<n>` in rows an earlier build kept.
+ */
 function readingWords(value: string): string | null {
   const dimension = value.startsWith("ask-high-") ? value.slice("ask-high-".length) : "";
   if (Object.hasOwn(RISK_LABELS, dimension))
@@ -65,7 +68,7 @@ function readingWords(value: string): string | null {
 
 function mergeWords(answers: readonly Answer[]): (string | null)[] {
   return answers.map(({ question, value }) => {
-    if (/^reading_\d+$/.test(question)) return readingWords(value);
+    if (/^reading(_\d+)?$/.test(question)) return readingWords(value);
     if (question !== "merge") return null;
     if (value === "none") return m.mergeDirectionNone();
     if (value === "unsure") return m.mergeDirectionUnsure();

@@ -6,6 +6,7 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import type { ComputerCopiesSide } from "../computers/copies";
 import { nativeServing } from "../decisions/decisionModel";
 import type { MergeDirection } from "../decisions/mergeQuestion";
+import { READING_VOTES } from "../decisions/mergeReadings";
 import { DecisionStore } from "../storage/decisionStore";
 import { seedTask } from "../tasks/seedTask";
 import { seedProject } from "../workspace/seedProject";
@@ -214,14 +215,14 @@ it("asks again at the same version when the direction's reading failed", async (
                 version: serving.versions.merge ?? "",
               },
             };
-          if (questions.reading_1) readingAsks++;
+          if (questions.reading) readingAsks++;
           const read: Record<string, DecisionAnswer> = {
-            reading_1: readingFails
-              ? { value: "unsure", outcome: "failed", version: serving.versions.reading_1 ?? "" }
+            reading: readingFails
+              ? { value: "unsure", outcome: "failed", version: serving.versions.reading ?? "" }
               : {
                   value: "merge-all-low",
                   outcome: "answered",
-                  version: serving.versions.reading_1 ?? "",
+                  version: serving.versions.reading ?? "",
                 },
           };
           return Object.fromEntries(
@@ -251,6 +252,6 @@ it("asks again at the same version when the direction's reading failed", async (
 
   readingFails = false;
   const merged = await owner.offer(record, undefined, card, ALL_LOW);
-  expect(readingAsks).toBe(2);
+  expect(readingAsks).toBe(2 * READING_VOTES);
   expect(merged).toMatchObject({ choice: "merge:d:d-meter-low" });
 });

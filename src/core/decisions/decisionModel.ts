@@ -252,6 +252,23 @@ export function nativeChoiceAnswer(input: {
  * implement" - is not an answer and neither is a reply naming none: both
  * are `undefined`, which the caller records as an unparsed failure.
  */
+/**
+ * A reasoned reply's answer: its last line with words, read as one option,
+ * Markdown emphasis around it dropped. A stray line with no words after the
+ * answer, such as a closing tag, is passed over; the reasoning above the
+ * answer line is never read.
+ */
+export function reasonedOption(text: string, options: readonly string[]): string | undefined {
+  const lines = text
+    .split("\n")
+    .map((line) => line.trim().replace(/^[*_`]+|[*_`.]+$/g, ""))
+    .filter(Boolean);
+  for (const line of lines.reverse()) {
+    if (/[A-Za-z]/.test(line.replace(/<[^>]*>/g, ""))) return parseOption(line, options);
+  }
+  return undefined;
+}
+
 export function parseOption(answer: string, options: readonly string[]): string | undefined {
   // An option carrying an opaque identifier is a capability reference: accept only its exact spelling, never words found in prose.
   if (options.some((option) => option.includes(":")))
@@ -280,7 +297,13 @@ export function renderAdapterInstruction(question: DecisionQuestion): string {
       `${option} - ${question.criteria[option] ?? "you cannot tell from what you were given"}`,
     );
   }
-  lines.push("", `Answer with exactly one of: ${options.join(", ")}.`);
+  lines.push(
+    "",
+    question.reasoned
+      ? // i18n-exempt: served to the decision model
+        `First write at most three short sentences of reasoning. Then write exactly one of these alone on the last line, with nothing else on it: ${options.join(", ")}.`
+      : `Answer with exactly one of: ${options.join(", ")}.`,
+  );
   return lines.join("\n");
 }
 
@@ -482,7 +505,9 @@ export class AdaptedDecisionModel implements DecisionModel {
     const usage = burnedBy(turn);
     if ("failed" in turn)
       return { answer: failedAnswer(question, turn.failed, version, turn.source), usage };
-    const value = parseOption(turn.text, adapterOptions(question));
+    const value = question.reasoned
+      ? reasonedOption(turn.text, adapterOptions(question))
+      : parseOption(turn.text, adapterOptions(question));
     if (!value) {
       return { answer: failedAnswer(question, "unparsed", version, turn.source), usage };
     }

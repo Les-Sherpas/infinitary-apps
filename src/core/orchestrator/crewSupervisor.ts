@@ -215,7 +215,14 @@ export class CrewSupervisor {
 
   constructor(private readonly options: CrewSupervisorOptions) {
     this.mergeDirections = options.mergeDecision
-      ? new MergeDirections(options, options.mergeDecision)
+      ? new MergeDirections(options, {
+          ...options.mergeDecision,
+          rule: (taskId) => {
+            const rule = this.ruleNotes?.ruleOf(taskId);
+            const name = this.ruleNotes?.pointer(taskId)?.name;
+            return rule && name ? { name, spec: rule.spec } : undefined;
+          },
+        })
       : undefined;
     const now = options.now;
     this.now = now ? () => now() : () => Date.now();
@@ -935,8 +942,10 @@ export class CrewSupervisor {
 
   /**
    * `CaptainOverrides.directionsChanged`, and each kept approval a direction
-   * issued that asks its question again (`KeptMerge.directionsChanged`), run
-   * from a hook or at start where a throw would be lost.
+   * issued that asks its question again (`KeptMerge.directionsChanged`), and
+   * the risk radar reading of each direction whose words have none kept
+   * (`MergeDirections.readAhead`), run from a hook or at start where a throw
+   * would be lost.
    */
   private directionsChanged(): void {
     try {
@@ -949,6 +958,9 @@ export class CrewSupervisor {
     } catch (caught) {
       console.warn("[crew] approvals issued under a direction could not be checked:", caught);
     }
+    this.mergeDirections?.readAhead().catch((caught) => {
+      console.warn("[crew] directions' risk radar readings could not be read ahead:", caught);
+    });
   }
 
   /**

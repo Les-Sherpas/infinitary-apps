@@ -2,9 +2,9 @@ import type { DecisionAnswer, DecisionQuestion } from "@shared/decisions";
 import { nativeServing } from "../../src/core/decisions/decisionModel";
 
 /**
- * A merge offer asks the merge question and, one request per direction, which
- * risk radar reading each direction names (`readMergeQuestion`,
- * `readingQuestions`). This answers the readings as directions naming no
+ * A merge offer asks the merge question and, one request per direction with
+ * no kept reading, which risk radar reading that direction names
+ * (`readMergeQuestion`, `MergeReadings`). This answers the readings as directions naming no
  * reading, so a stand-in written for the merge question alone keeps its
  * meaning; it returns undefined for the merge question's own request.
  */

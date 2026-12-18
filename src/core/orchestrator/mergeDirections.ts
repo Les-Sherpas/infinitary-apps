@@ -1,4 +1,6 @@
 import { createHash } from "node:crypto";
+import type { AutomationSpec } from "@shared/automation";
+import { automationWhenWords } from "@shared/automationWords";
 import type { RiskDeclaration } from "@shared/cards";
 import { cardWords } from "@shared/cardWords";
 import { readyPresentation } from "@shared/changePresentation";
@@ -19,6 +21,7 @@ import {
   mergeAnswerVersion,
   readMergeQuestion,
 } from "../decisions/mergeQuestion";
+import { MergeReadings } from "../decisions/mergeReadings";
 import { currentChange } from "../storage/changeProjection";
 import type { DecisionStore, MergeFactsDigest, MergeReceipt } from "../storage/decisionStore";
 import type { DirectionApproval, TaskRecord } from "../storage/taskRecords";
@@ -27,9 +30,13 @@ import { mergesInOwnBatch } from "./workShape";
 
 export type MergeDecisionInputs = {
   models: EventScreenModels & { switchMark(): number };
-  ledger: Pick<DecisionStore, "merge" | "recordMerge">;
+  ledger: Pick<DecisionStore, "merge" | "recordMerge" | "mergeReading" | "recordMergeReading">;
   words(record: TaskRecord): string;
   directions(repo: string): MergeDirection[];
+  /** The automation rule a task's work serves, when there is one: its name and schedule. */
+  rule?(taskId: string): { name: string; spec: AutomationSpec } | undefined;
+  /** Every current direction, whatever it applies to: what a read ahead reads (`readAhead`). */
+  everyDirection?(): MergeDirection[];
 };
 type Host = Pick<CrewSupervisorOptions, "tasks" | "repos" | "copiesOf" | "now">;
 /** What the question read of the offered card: its words and the risk radar it declared. */
@@ -131,12 +138,33 @@ function recheckEnd(changes: string, receipt: MergeReceipt | undefined): string 
 /** Only the ledger, at this target and with its current facts, can attest to the decision. */
 export class MergeDirections {
   private readonly pending = new Map<string, { head: string }>();
+  private readonly readings: MergeReadings;
   constructor(
     private readonly host: Host,
     private readonly input: MergeDecisionInputs,
-  ) {}
+  ) {
+    this.readings = new MergeReadings(input.models, input.ledger, () =>
+      this.host.now ? this.host.now() : Date.now(),
+    );
+  }
   enabled() {
     return this.input.models.allowsUse("merge");
+  }
+
+  /**
+   * Read each direction whose words have no kept reading yet, so a merge offer
+   * finds every reading kept and asks only the merge question: run at start
+   * and whenever a direction is added, revised or retired. Nothing is read
+   * while the merge use is off.
+   */
+  async readAhead(): Promise<void> {
+    if (!this.enabled() || !this.input.everyDirection) return;
+    const unread = this.input.everyDirection().filter((d) => !this.readings.kept([d])[d.id]);
+    // One at a time: a first start reads every direction, and each ask opens a model session.
+    for (const d of unread) {
+      if (!this.enabled()) return;
+      await this.readings.read([d], AbortSignal.timeout(MERGE_DECISION_DEADLINE_MS));
+    }
   }
 
   private facts(record: TaskRecord, head: string, repo: string, own: boolean) {
@@ -145,12 +173,22 @@ export class MergeDirections {
     const project = this.host.repos.get(repo);
     const batch = project?.batch;
     const run = this.host.tasks.capture.automationRun(record.id);
+    const rule = run ? this.input.rule?.(record.id) : undefined;
     return {
       batchDelivery: own && mergesInOwnBatch(record, project),
       projectMerges: policy.autonomy.value,
       captainWords: this.input.words(record),
       automation: run
-        ? { ruleId: run.ruleId, ...(run.run !== undefined ? { run: run.run } : {}) }
+        ? {
+            ruleId: run.ruleId,
+            ...(run.run !== undefined ? { run: run.run } : {}),
+            ...(rule
+              ? {
+                  name: rule.name,
+                  schedule: inLanguage(SOURCE_LANGUAGE, () => automationWhenWords(rule.spec)),
+                }
+              : {}),
+          }
         : null,
       batchFix: !!batch && declarationsOf(batch, { taskId: record.id, head }).length > 0,
       care: policy.rigor.value,
@@ -341,7 +379,7 @@ export class MergeDirections {
         stateSha = sha(input);
         return (
           reusable(stateSha) ??
-          readMergeQuestion(this.input.models, record.id, input, controller.signal)
+          readMergeQuestion(this.input.models, this.readings, record.id, input, controller.signal)
         );
       };
       const result = await Promise.race([

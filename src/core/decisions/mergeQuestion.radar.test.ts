@@ -1,7 +1,13 @@
 import { RISK_DIMENSIONS, RISK_LEVELS, type RiskDeclaration } from "@shared/cards";
 import type { DecisionAnswer } from "@shared/decisions";
 import { expect, it } from "vitest";
-import { type MergeDirection, mergeChoice, type RadarReading } from "./mergeQuestion";
+import {
+  type MergeDirection,
+  type MergeFacts,
+  mergeChoice,
+  mergeState,
+  type RadarReading,
+} from "./mergeQuestion";
 
 const READINGS: RadarReading[] = [
   "none",
@@ -123,4 +129,41 @@ it("merges only when the declared ratings meet the merge direction's reading, ac
         }
   expect(wrong.slice(0, 3)).toEqual([]);
   expect(cases).toBe((3 ** 7 + 1) * (READINGS.length + 1) * 3 * 7);
+});
+
+/**
+ * The merge question is served each direction's reading already compared with
+ * the declared ratings, so the model never compares ratings itself
+ * (INF-14691's hillclimb: the low-tier model answered unsure on directions it
+ * had to compare). Across every declaration and reading, risk_condition_met is
+ * the reading's own condition, and a reading naming no rating serves none.
+ */
+it("serves each direction's risk condition already met or not, across every declaration", () => {
+  const facts: MergeFacts = {
+    card: { title: "The meter export writes dates as the utility reads them", text: "" },
+    files: [{ path: "src/export/format.ts", status: "M", added: 4, deleted: 1 }],
+    projectMerges: false,
+    captainWords: "Fix the meter export's date format.",
+    automation: null,
+    batchFix: false,
+    care: "default",
+    reviewAtHead: null,
+    directions: [radar],
+  };
+  const wrong: string[] = [];
+  for (const risk of declarations())
+    for (const reading of READINGS) {
+      const served = JSON.parse(
+        String(mergeState({ ...facts, risk }, { [radar.id]: reading }).facts.applicable_directions),
+      )[0];
+      const rated = reading !== "none" && reading !== "unsure";
+      const met = reading.startsWith("ask-") ? asksAt(reading, risk) : mergesAt(reading, risk);
+      if (
+        rated
+          ? served.risk_condition_met !== met || !served.risk_condition
+          : "risk_condition" in served
+      )
+        wrong.push(`${reading} at ${JSON.stringify(risk)} served ${JSON.stringify(served)}`);
+    }
+  expect(wrong.slice(0, 3)).toEqual([]);
 });
