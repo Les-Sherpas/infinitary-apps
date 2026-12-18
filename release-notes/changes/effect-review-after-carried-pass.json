@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "effect-review-after-carried-pass",
+      "kind": "fix",
+      "area": "crewmates",
+      "title": "A careful change gets the review its visible step needs after it is rebuilt",
+      "body": "When a careful change was rebuilt on a newer version of your project and then asked to do something others can see, such as an upload, its first mate could skip the review because the code had already passed. The card asking for your approval was then refused, and the work stopped. The first mate now starts a review of that exact step, so your approval card comes up.",
+      "noPicture": "This changes when the existing approval card appears, not how any view looks.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
