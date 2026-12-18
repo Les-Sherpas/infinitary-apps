@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "command-search-list-share-row",
+      "reason": "Internal: the command search list's tests now expect the Share card command the share-a-card change adds; nothing a person sees changes."
+    }
+  ]
+}

@@ -185,6 +185,8 @@ describe("command search's list", () => {
         refusal: null,
       },
       { id: "cards.maximize", label: "Maximize or restore card", keys: undefined, refusal: null },
+      // INF-14427's plan: the card menu's Share is a command too, chosen by name with no key.
+      { id: "cards.share", label: "Share card as a link", keys: undefined, refusal: null },
       { id: "cards.find", label: "Find in this card", keys: "⌘F", refusal: null },
       // INF-8998's plan: Vim's / is a command of its own, with no key in Legacy.
       {
@@ -259,6 +261,7 @@ describe("command search's list", () => {
       ["cards.done", undefined],
       ["cards.decline", undefined],
       ["cards.maximize", undefined],
+      ["cards.share", undefined],
       ["cards.find", "⌘F"],
       ["cards.find-or-task", undefined],
       ["cards.cursor", undefined],
