@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "antigravity-allowance-unified-sign-in",
+      "kind": "fix",
+      "area": "subscriptions",
+      "title": "Your Antigravity allowance shows again when Antigravity CLI shares its sign-in with Google's Antigravity app",
+      "body": "Newer versions of Antigravity CLI can share one Google sign-in with Google's Antigravity app. With that sign-in, the Antigravity row in Settings showed no allowance, on Linux and on a Mac, and a spent plan was not paused, although Antigravity CLI itself was signed in. Infinitary checks the allowance apart from your own Antigravity settings, and that check could not find the shared sign-in. It now can, so the row shows your weekly allowance again.",
+      "noPicture": "The row draws the same meters as before; the fix changes whether a reading reaches it.",
+      "noDocsSite": "No docs site page describes how the Antigravity allowance is read or which sign-in it finds.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
