@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "split-managed-checkout",
+      "reason": "Moves managed checkout refresh into its own module and preserves test selection without changing app behavior."
+    }
+  ]
+}
