@@ -3,8 +3,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { followDictationKey } from "../app/dictationKey";
 import { callFirstMate } from "../app/shellCommands";
 import { useShellStore } from "../app/store";
-import { type CallProblem, endCall, startCall, toggleMute, useCallStore } from "./callController";
 import { readCallLevels } from "../voice/callLevels";
+import { type CallProblem, endCall, startCall, toggleMute, useCallStore } from "./callController";
 import {
   clearCallStage,
   openMicrophone,

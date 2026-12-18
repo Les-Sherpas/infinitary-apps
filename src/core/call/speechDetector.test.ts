@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { beforeAll, describe, expect, it } from "vitest";
 import { WAKE_HUM_GAIN, WAKE_HUM_HZ } from "@shared/liveVoice";
+import { beforeAll, describe, expect, it } from "vitest";
 import { loadSpeechModel, type SpeechModel, speechModelPath } from "./speechDetector";
 
 /**
