@@ -23,10 +23,9 @@ import {
   savedAnswerer,
 } from "@shared/cards";
 import { type CardEnded, cardEndedSchema, SETTLED_BY_REPLY_ACTION_ID } from "@shared/endedCard";
-import { inLanguage } from "@shared/i18n/current";
-import { SOURCE_LANGUAGE } from "@shared/i18n/languages";
+import { englishOf } from "@shared/i18n/said";
 import { heldMerges } from "@shared/mergeHeld";
-import { pastCardEndingWords } from "@shared/pastCard";
+import { pastCardEndingSaid } from "@shared/pastCard";
 import { type KeptPutOff, keptPutOffSchema } from "@shared/putOff";
 import type { TaskCardRow } from "@shared/tasks";
 import { THROUGH_THE_COMMAND, type Through } from "@shared/through";
@@ -747,8 +746,10 @@ export class CardStore {
    * Every card a task showed, newest first, for the record's Cards row
    * (FI3-579 piece 1): the rows filed under the task plus any `extraIds` its
    * timeline names (a Firstmate decision's card carries no task of its own).
-   * A closed card reads as the version last seen, with how it ended; a purged
-   * card is simply absent. Pure read.
+   * A closed card reads as the version last seen, with how it ended in
+   * English beside the fact it was worded from, which a window or phone words
+   * in its own language (docs/i18n.md, "Saved facts"); a purged card is
+   * simply absent. Pure read.
    */
   forTask(taskId: string, extraIds: readonly string[] = []): TaskCardRow[] {
     const ids = new Set(
@@ -778,6 +779,7 @@ export class CardStore {
       }
       const past = this.past(id);
       if (!past) continue;
+      const ending = pastCardEndingSaid(past);
       rows.push({
         created: card.createdAt,
         row: {
@@ -785,7 +787,8 @@ export class CardStore {
           kind: cardWord(past),
           title: past.title,
           state: "closed",
-          ending: inLanguage(SOURCE_LANGUAGE, () => pastCardEndingWords(past)),
+          ending: englishOf(ending),
+          endingSaid: ending,
           at: past.ending.at,
         },
       });

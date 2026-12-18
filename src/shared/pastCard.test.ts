@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { pastCardEndingWords, pastEndingWords } from "./pastCard";
+import { SETTLED_BY_REPLY_ACTION_ID } from "./endedCard";
+import { inLanguage } from "./i18n/current";
+import { cardWordsMark, englishOf, said, wordSaid } from "./i18n/said";
+import { pastCardEndingSaid, pastCardEndingWords, pastEndingWords } from "./pastCard";
 
 describe("pastEndingWords", () => {
   it("says each way a card ended in the captain's words", () => {
@@ -49,6 +52,85 @@ describe("pastCardEndingWords", () => {
     expect(pastCardEndingWords(clicked)).toBe("You chose Keep this chart");
     expect(pastCardEndingWords({ ...clicked, author: "crewmate" })).toBe(
       "You chose Keep this chart",
+    );
+  });
+});
+
+// INF-15160: a task record's Cards row says how each closed card ended in the
+// reader's language, as the past card's own line does, from this fact.
+describe("pastCardEndingSaid", () => {
+  const at = 1797605793969;
+  // The project move card's body (`MOVE_CARD_SAID`, projectChanges.ts).
+  const move = {
+    author: "host" as const,
+    body: cardWordsMark([
+      said("projectsMoveTitleOwn", { repositories: "harbour-charts" }),
+      said("projectsMoveApply"),
+      said("projectsMoveNotNow"),
+    ]),
+    ending: {
+      how: "chose" as const,
+      at,
+      actionId: "apply",
+      label: "Apply move",
+      by: "captain" as const,
+    },
+  };
+  const french = (past: Parameters<typeof pastCardEndingSaid>[0]) =>
+    inLanguage("fr", () => wordSaid(pastCardEndingSaid(past)));
+
+  it("words a chosen button from the fact its card saved, as the past card's line does", () => {
+    expect(englishOf(pastCardEndingSaid(move))).toBe("You chose Apply move");
+    expect(french(move)).toBe("Vous avez choisi Appliquer le déplacement");
+    expect(inLanguage("ar", () => wordSaid(pastCardEndingSaid(move)))).toBe("اخترت تطبيق النقل");
+    // The first mate pictures card's Move button fills its model's name (hostCards.ts).
+    const pictures = {
+      author: "host" as const,
+      body: cardWordsMark([
+        said("cardPicturesUnreadTitle"),
+        said("cardPicturesUnreadMove", { model: "Claude Opus 5.5" }),
+        said("cardPicturesUnreadSettings"),
+      ]),
+      ending: { ...move.ending, actionId: "move", label: "Move to Claude Opus 5.5" },
+    };
+    expect(french(pictures)).toBe("Vous avez choisi Passer à Claude Opus 5.5");
+  });
+
+  it("keeps a label its card saved no fact for in the words it was written in", () => {
+    const plan = {
+      author: "firstmate" as const,
+      body: "<p>Chart the harbour from the soundings.</p>",
+      ending: {
+        how: "chose" as const,
+        at,
+        actionId: "go",
+        label: "Approve and build",
+        by: "captain" as const,
+      },
+    };
+    expect(french(plan)).toBe("Vous avez choisi Approve and build");
+    expect(englishOf(pastCardEndingSaid(plan))).toBe("You chose Approve and build");
+  });
+
+  it("words every other ending in the reader's language", () => {
+    const body = "<p>Soundings are in.</p>";
+    const settled = {
+      author: "crewmate" as const,
+      body,
+      ending: {
+        how: "chose" as const,
+        at,
+        actionId: SETTLED_BY_REPLY_ACTION_ID,
+        label: "Settled by your reply",
+        by: "crewmate" as const,
+      },
+    };
+    expect(french(settled)).toBe("Réglée par votre réponse");
+    expect(french({ author: "crewmate", body, ending: { how: "dismissed", at } })).toBe(
+      "Fermée sans choix",
+    );
+    expect(french({ author: "crewmate", body, ending: { how: "duplicate", at } })).toBe(
+      "Fermée comme doublon",
     );
   });
 });
