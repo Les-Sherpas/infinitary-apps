@@ -109,6 +109,10 @@
         "shellConversationShow",
         "shellProjectPillWords"
       ]
+    },
+    {
+      "reason": "iPhone and iPad list Share and From the link among the View menu's key commands, which a hardware keyboard's Command hold shows; Android reaches the same card bar buttons by Tab and keeps no command list row for them.",
+      "phrases": ["commandCardsLinkInput", "commandCardsShare"]
     }
   ],
   "android": [
