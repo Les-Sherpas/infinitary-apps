@@ -4,6 +4,7 @@ import { join } from "node:path";
 import type { Settings } from "@anthropic-ai/claude-agent-sdk";
 import type { GateAction } from "@shared/actionGate";
 import type { CrewApproval } from "@shared/approvalMode";
+import { Type } from "typebox";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import {
   answerMessage,
@@ -15,6 +16,8 @@ import {
   startStubApi,
   writeAnthropicToolUse,
 } from "../../../tests/helpers/anthropicDialect";
+import { channelFixture } from "../../../tests/helpers/axiChannelFixture";
+import { bundleAxiProcess } from "../../../tests/helpers/axiProcessBundle";
 import {
   afterLastToolCall,
   answersTool,
@@ -31,7 +34,7 @@ import { appPathsFor } from "../paths";
 import { buildFirstmateSystemPrompt } from "../pi/piResources";
 import { actionKey } from "../policy/actionOrder";
 import type { ActionGateAsk } from "../policy/gateCall";
-import type { SessionEvent } from "../session/session";
+import type { SessionEvent, TaskShell } from "../session/session";
 import type { BoundTool } from "../session/tools";
 import { resetStoreLeasesForTest } from "./claudeStoreLease";
 
@@ -180,6 +183,7 @@ async function crewRuns(
   marker = join(b.cwd, "ran.txt"),
   approval?: CrewApproval,
   actionGate?: ActionGateAsk,
+  shell?: TaskShell,
 ): Promise<CrewRun> {
   let result = "";
   let reviewed = 0;
@@ -209,6 +213,7 @@ async function crewRuns(
       model: { provider: "anthropic-claude", id: MODEL },
       instructions: CREW_INSTRUCTION,
       recordDir: appPathsFor(b.home).firstmateClaudeDir,
+      ...(shell ? { shell } : {}),
     }),
     ...(approval ? { approval: () => approval } : {}),
     ...(actionGate ? { actionGate } : {}),
@@ -309,6 +314,69 @@ describe("a Claude Code policy that turns permission bypass off and leaves auto 
         const run = await crewRuns(b, "touch MARKER", ALLOWS, join(b.cwd, "..", "outside.txt"));
         expect(run).toMatchObject({ failed: [], ran: false });
         expect(run.result).toContain("Operation not permitted");
+      }
+    },
+  );
+});
+
+// INF-15107's review, the captain's answer "Measure on the real Claude client first, then
+// document the result": a release build serves a Claude crewmate the app's tools as commands
+// (docs/axi-commands.md, "The switch"), so under a policy that turns bypass off its report is a
+// Bash line in auto mode, no longer a call of the app's own tool server. The real launcher
+// reaches a real task channel; the report's own tool is a stand-in that keeps what it was sent.
+describe("a crewmate served the app's tools as commands, under a Claude Code policy", () => {
+  const fixture = channelFixture(bundleAxiProcess);
+  const REPORT = "infinitary-task-axi report --text 'Counted the keel bolts.'";
+
+  async function reportingShell(): Promise<{ shell: TaskShell; reports: unknown[] }> {
+    const channel = await fixture.openChannel();
+    const reports: unknown[] = [];
+    const report: BoundTool = {
+      name: "report",
+      label: "report",
+      description: "Report finished work.",
+      parameters: Type.Object({ text: Type.String() }),
+      run: async (params) => {
+        reports.push(params);
+        return { text: "Reported." };
+      },
+    };
+    return { shell: channel.grantAppTools("task-1", [report]), reports };
+  }
+
+  it("runs its report in auto mode once the client's reviewer allows it, one review per call", async () => {
+    const { shell, reports } = await reportingShell();
+    const b = claudeSeatBox(api, undefined, BYPASS_OFF);
+    const run = await crewRuns(b, REPORT, ALLOWS, undefined, undefined, undefined, shell);
+    expect(run).toMatchObject({ failed: [] });
+    expect(run.result).toContain("Reported.");
+    expect(reports).toEqual([{ text: "Counted the keel bolts." }]);
+    expect(run.reviewed).toBe(1);
+    expect(b.logs).toContain("the client runs in permission mode auto; it was asked for auto");
+  });
+
+  it("keeps the client's reviewer's block on its report: the report never reaches the app", async () => {
+    const { shell, reports } = await reportingShell();
+    const b = claudeSeatBox(api, undefined, BYPASS_OFF);
+    const run = await crewRuns(b, REPORT, BLOCKS, undefined, undefined, undefined, shell);
+    expect(run).toMatchObject({ failed: [] });
+    expect(reports).toEqual([]);
+  });
+
+  // The client's sandbox is the Mac's own Seatbelt (MAC_UNIT_FILES, as above). Its network
+  // rules refuse the launcher's call to the task channel on 127.0.0.1, so under such a policy
+  // a commands crewmate cannot reach the app at all; the turn goes on with the refusal.
+  it.runIf(process.platform === "darwin")(
+    "cannot reach the app under the policy's sandbox, in auto mode and in bypass",
+    async () => {
+      const sandbox = { enabled: true, allowUnsandboxedCommands: false };
+      for (const policy of [{ ...BYPASS_OFF, sandbox }, { sandbox }] as Settings[]) {
+        const { shell, reports } = await reportingShell();
+        const b = claudeSeatBox(api, undefined, policy);
+        const run = await crewRuns(b, REPORT, ALLOWS, undefined, undefined, undefined, shell);
+        expect(run).toMatchObject({ failed: [] });
+        expect(run.result).toContain("could not reach Infinitary");
+        expect(reports).toEqual([]);
       }
     },
   );
