@@ -1022,12 +1022,17 @@ A gap's or an effect's click compares its whole scenario.
 A plan revision that changes the check's declared resources or cost, or removes the check, expires the approval.
 A later plan revision that declares exactly the resources and cost the captain approved restores it with no new question, since the captain's answer covers those words; it never restores an ask whose card ended unanswered, or one the captain's newer no to the same words declined (INF-3751).
 A record an earlier build left expired with those words declared again heals on its next validation write.
-The host refuses a run that executes a check whose declared resources lack a current approval, and a check request that a current approval already covers.
+The host refuses a run that executes a check whose declared resources lack a current approval or the approved action below, and a check request that a current approval already covers.
 Asking needs no reviewer clearance; the reviewer treats a run that used more or cost more than its check declares as a finding.
 A passing run of the same check at the same version that started before its approval counts as proof once the approval is recorded: the builder records that run then, and the reviewer reports the late approval, or a late effect approval for the run that started it, as a consent finding, never as a reason to run the check again, which would spend the approved cost a second time.
 The host records a run when it is reported, never when it started, so it holds no clock on this.
 The merge card says how many runs each approval covered.
 An effect someone else can see keeps its single-use request below.
+The captain's approval of such an effect at a version also covers the one run of the check it started there, so the run that observed it needs no check approval as well (INF-15072): once the effect's outcome is recorded succeeded or failed, the builder records that run, and its audit names the effect.
+It covers that one run: a later run carries the observation by `carriedFrom`, and a new live observation of the check needs a new approval.
+It covers no other version, no resources or cost the plan changed since the effect was asked, and no check through a prerequisite publication, whose yes is to publishing the branch.
+The effect's consent was checked when it started, so a kept yes taken back after it ran does not undo it.
+While the effect is unused, or started with no recorded outcome, the refusal of the run says which effect state to record first; it never asks for the action again.
 
 A `run` reports its unique identity, committed version, scenario revision, completion state, verdict and one observation for every scenario, including those that could not run.
 The builder records proof and starts or requests validation effects only from a clean working copy at the named committed version.
@@ -1125,6 +1130,7 @@ Clearing a diagnostic clears neither its finding nor the code: code clearance, a
 A changed version or effect needs a new request and approval, except a later version of a branch an approved prerequisite publication covers (below).
 For `github_write`, `validationEffect` names that request: the gateway rechecks it when sending, including a previously kept write, and consumes it before the call.
 Other actions record `effect-state: started` before execution and an evidenced outcome afterward.
+An action that is a check's run also covers the observation of that run ("Check approval" above).
 An uncertain result stays unknown and is reconciled, never repeated.
 Existing write-approval and browser-handoff boundaries still apply.
 The task's own pull request, ordinary checks and attachments are delivery rather than validation.

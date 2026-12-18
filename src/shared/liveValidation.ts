@@ -164,7 +164,11 @@ export const validationRunSchema = z.object({
   revision,
   deviceId: z.string().nullable(),
   at: z.number(),
-  /** Check request ids that actually authorized this run, kept for the private audit. */
+  /**
+   * The check approvals, or the approved effect whose one run it observed
+   * (INF-15072), that authorized this run's live observations, kept for the
+   * private audit.
+   */
   checkApprovals: z.array(id).optional(),
 });
 export type ValidationRun = z.infer<typeof validationRunSchema>;
