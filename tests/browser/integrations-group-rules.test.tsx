@@ -196,3 +196,27 @@ test("draws each action on its own line for a home without group rules", async (
   expect(document.querySelector("[data-integration-find]")).toBeNull();
   expect(document.querySelectorAll("[data-integration-action]")).toHaveLength(50);
 });
+
+test("offers the Sends line Asks you only", async () => {
+  const send = (name: string, label: string, rule: "ask" | "allow") => ({
+    name,
+    label,
+    effect: "sends" as const,
+    enabled: true,
+    rule,
+  });
+  const f = await settingsOn(
+    tracker(
+      [send("send_digest", "Send digest", "allow"), send("send_reply", "Send reply", "ask")],
+      [],
+    ),
+  );
+  await userEvent.click(page.getByRole("button", { name: "Sends: Mixed: 1 of 2 allowed" }));
+  await expect.poll(() => f.requests()).toEqual([["mcp-tracker", "sends", false, REVISION]]);
+  await expect.element(page.getByRole("button", { name: "Sends: Asks you" })).toBeVisible();
+  // Every send asks: the line offers no press toward Always allowed.
+  await expect
+    .element(page.getByRole("button", { name: "Sends: Asks you" }))
+    .toHaveAttribute("aria-disabled", "true");
+  expect(f.requests()).toHaveLength(1);
+});

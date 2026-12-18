@@ -22,7 +22,8 @@ import { pressKey, runFromSearch } from "./windowKeys";
  *   press sets the 112 creates and updates and leaves the 56 deletes the
  *   server marks destructive asking; one action set afterwards keeps its own
  *   rule and the line reads Mixed; a tool the server adds follows its group
- *   unless marked destructive; a reworded tool asks again.
+ *   unless marked destructive, and keeps it through a press on another
+ *   group; a reworded tool asks again.
  * - Data: the 280-tool stand-in (`tests/helpers/mcpStandIn280.ts`), run as a
  *   program on this computer over stdio, with a changes file this test
  *   rewrites before asking the app to check the server again.
@@ -139,6 +140,10 @@ test("a group's one press sets its actions, a later action press reads Mixed, an
     });
     await expect(ruleOf("purge_issue")).toHaveText(INTEGRATION_RULE_WORDS.ask);
     await expect(tab.locator('[data-integration-action-destructive="purge_issue"]')).toBeVisible();
+    // A press on another group leaves the added change on its group's rule.
+    await pressKey(groupRule("reads"), "Enter");
+    await expect(groupRule("reads")).toHaveAttribute("data-integration-group-rule", "ask");
+    await expect(ruleOf("archive_issue")).toHaveText(INTEGRATION_RULE_WORDS.allow);
   });
 
   await test.step("a reworded tool asks again", async () => {
