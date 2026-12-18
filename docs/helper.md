@@ -1732,7 +1732,7 @@ A task that cannot move now (`moveBlocker`: its computer catching up, being upda
 With no such computer, or a direction that says to pause, it pauses where it is (`hours_watch.paused`): the lane is held, so messages wait, and the first mate is told why if it steers it (`LaneHold` `hours`).
 A direction that says work already there may finish there leaves it running.
 A paused task comes back at the first answer that lets it stay, once a direction about it is retired, or once the use is off; it moves once an allowed computer can take it.
-A task whose computer the captain named, on the task, its parent or its project, one the captain kept there (`WorkShape.line_kept`), or one the captain moved, is never asked about, moved or paused, and one paused comes back.
+A task whose computer the captain named, on the task, its parent or its project, one the captain kept there (`WorkShape.line_kept`), one the captain moved, or one whose move for the hours was cancelled (Cancel move, or `move_task` with `cancel`), is never asked about, moved or paused again, and one paused comes back.
 Activity says each step, quoting the direction that decided, in every catalog language, and the phone apps word the same saved fact: the move asked, the move done, the pause and the return; the return once the use is off writes no line.
 A move asked this way that does not finish wakes the first mate with `computer-move-unfinished`, which says the app asks again at the next quarter hour.
 A move ignores the destination's room, as a captain's move does.

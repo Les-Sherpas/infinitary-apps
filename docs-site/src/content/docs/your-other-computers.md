@@ -149,7 +149,7 @@ A Linux computer cannot tell whether someone is using it.
 A task you start with **Start now** starts anyway.
 Settings → **Devices** quotes the direction on each computer's row, and the task's **Activity** says which direction it followed.
 Work already running follows them too: once a computer's hours end, a task Automatic started there moves to a computer your directions allow when its turn ends, or pauses where it is until one may, and its **Activity** says why, quoting the direction.
-A direction can say instead that such work finishes where it is, moves or pauses, and a task you placed on a computer, or kept there, stays.
+A direction can say instead that such work finishes where it is, moves or pauses, and a task you placed on a computer, kept there, or whose move you cancelled, stays.
 When a direction asks for something about your computers that nothing can follow, such as how many tasks one takes, your first mate tells you.
 
 A computer can also run work as another user on the computer where your first mate lives.

@@ -17,7 +17,7 @@ source:
   "#add-a-computer-that-only-takes-work":
     "5984b9c3f468ad3f"
   "#a-computer-that-runs-work":
-    "ed675264af5ed26f"
+    "c918b32c4789e214"
   "#keep-a-computer-awake-while-it-works":
     "b15bd2620c0aef19"
   "#disk-space-on-a-computer-that-runs-work":
@@ -190,7 +190,7 @@ Un ordinateur Linux ne peut pas savoir si quelqu’un l’utilise.
 Une tâche que vous lancez avec **Démarrer maintenant** démarre quand même.
 Réglages → **Appareils** cite la consigne sur la ligne de chaque ordinateur, et l’**Activité** de la tâche indique quelle consigne elle a suivie.
 Le travail déjà en cours les suit aussi : quand les heures d’un ordinateur se terminent, une tâche qu’Automatiquement y a démarrée passe, à la fin de son tour, sur un ordinateur que vos consignes autorisent, ou se met en pause sur place jusqu’à ce qu’un ordinateur puisse la prendre, et son **Activité** dit pourquoi, en citant la consigne.
-Une consigne peut dire à la place que ce travail se termine sur place, se déplace ou se met en pause, et une tâche que vous avez placée sur un ordinateur, ou que vous y avez gardée, reste.
+Une consigne peut dire à la place que ce travail se termine sur place, se déplace ou se met en pause, et une tâche que vous avez placée sur un ordinateur, que vous y avez gardée ou dont vous avez annulé le déplacement, reste.
 Quand une consigne demande, au sujet de vos ordinateurs, quelque chose que rien ne peut suivre, comme le nombre de tâches que l’un d’eux prend, votre second vous le dit.
 
 Un ordinateur peut aussi exécuter le travail sous un autre utilisateur de l’ordinateur où vit votre second.

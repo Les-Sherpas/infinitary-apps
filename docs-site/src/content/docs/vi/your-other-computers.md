@@ -17,7 +17,7 @@ source:
   "#add-a-computer-that-only-takes-work":
     "5984b9c3f468ad3f"
   "#a-computer-that-runs-work":
-    "ed675264af5ed26f"
+    "c918b32c4789e214"
   "#keep-a-computer-awake-while-it-works":
     "b15bd2620c0aef19"
   "#disk-space-on-a-computer-that-runs-work":
@@ -190,7 +190,7 @@ Máy tính Linux không biết được có ai đang dùng nó hay không.
 Một tác vụ bạn bắt đầu bằng **Bắt đầu ngay** vẫn bắt đầu.
 Cài đặt → **Thiết bị** trích dẫn chỉ dẫn trên hàng của từng máy tính, và **Hoạt động** của tác vụ cho biết nó đã theo chỉ dẫn nào.
 Công việc đang chạy cũng theo các chỉ dẫn đó: khi khung giờ của một máy tính kết thúc, một tác vụ mà Tự động đã bắt đầu trên máy đó sẽ chuyển sang một máy tính mà chỉ dẫn của bạn cho phép khi lượt của nó kết thúc, hoặc tạm dừng tại chỗ cho đến khi có máy được nhận nó, và **Hoạt động** của tác vụ cho biết lý do, trích dẫn chỉ dẫn.
-Một chỉ dẫn có thể nói thay vào đó rằng công việc như vậy chạy xong tại chỗ, chuyển đi hoặc tạm dừng, còn một tác vụ bạn đã đặt lên một máy tính, hoặc giữ lại trên máy đó, sẽ ở yên.
+Một chỉ dẫn có thể nói thay vào đó rằng công việc như vậy chạy xong tại chỗ, chuyển đi hoặc tạm dừng, còn một tác vụ bạn đã đặt lên một máy tính, giữ lại trên máy đó, hoặc đã hủy việc chuyển đi, sẽ ở yên.
 Khi một chỉ dẫn yêu cầu điều gì đó về các máy tính của bạn mà không gì có thể làm theo, chẳng hạn một máy nhận bao nhiêu tác vụ, thuyền phó của bạn sẽ cho bạn biết.
 
 Một máy tính cũng có thể chạy công việc dưới tên một người dùng khác trên máy tính nơi thuyền phó của bạn sống.

@@ -115,19 +115,25 @@ export class TaskPlacement {
    * A move set ends a cancel still waiting to be confirmed (`MoveCancel`):
    * the move asked again supersedes it. `cancel` keeps a cancel the
    * computer it leaves has not confirmed yet, in the same write that
-   * clears the move.
+   * clears the move. `cancelled` marks the clear as a cancel someone asked
+   * for, never a move that ended on its own.
    */
   setComputerMove(
     id: string,
     move: ComputerMove | null,
     line?: { text: string; said?: Said; actor: "captain" | "firstmate" | "host"; feed?: boolean },
     cancel?: MoveCancel,
+    cancelled?: boolean,
   ): void {
     const at = this.writer.now();
     this.writer.write(() => {
       const record = this.writer.mustGet(id);
       let shape = withShapeKey(record.shape, "computer_move", move ?? undefined);
       if (move || cancel) shape = withShapeKey(shape, "move_cancel", cancel);
+      // Cancelling a move the app asked for the hours keeps the task where it
+      // is, as the captain's keep does: the hours never move or pause it again.
+      if (cancelled && record.shape?.computer_move?.hours)
+        shape = withShapeKey(shape, "hours_watch", undefined);
       this.writer.patch(id, { shape, updatedAt: at });
       if (line)
         this.writer.addEvent({

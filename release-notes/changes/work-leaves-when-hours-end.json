@@ -5,7 +5,7 @@
       "kind": "feature",
       "area": "devices",
       "title": "Work leaves a computer when your hours end",
-      "body": "When a standing direction gives a computer hours, such as \"use the Mac mini only from 9 PM to 7 AM\", work Automatic started there now follows the direction after it starts too. Once the hours end, a task moves to a computer your directions allow at the end of its turn, or pauses where it is until one may. A direction can say instead that such work finishes where it is, moves or pauses. No turn or running command is cut short, and a task you placed or kept on a computer stays. Activity says why a task moved or paused, quoting the direction.",
+      "body": "When a standing direction gives a computer hours, such as \"use the Mac mini only from 9 PM to 7 AM\", work Automatic started there now follows the direction after it starts too. Once the hours end, a task moves to a computer your directions allow at the end of its turn, or pauses where it is until one may. A direction can say instead that such work finishes where it is, moves or pauses. No turn or running command is cut short, and a task you placed or kept on a computer, or whose move you cancelled, stays. Activity says why a task moved or paused, quoting the direction.",
       "picture": {
         "dark": "work-leaves-when-hours-end-dark.webp",
         "light": "work-leaves-when-hours-end-light.webp",

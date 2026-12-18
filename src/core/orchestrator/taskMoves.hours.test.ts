@@ -59,6 +59,29 @@ describe("a move the hours in a direction ask (INF-14681, real git)", {
     await h.supervisor.disposeAll();
   });
 
+  // The captain's answer on the review of INF-14681: "Cancel keeps it
+  // there; the hours never move or pause it again".
+  it("stops watching a task whose hours move the captain cancels, and keeps it where it is", async () => {
+    const h = await startedHere();
+    h.tasks.placement.setHoursWatch(h.taskId, { watched: true, moved: 1 });
+    const asked = await h.supervisor.moves.requestComputerMove(
+      h.taskId,
+      MINI,
+      "firstmate",
+      [],
+      false,
+      undefined,
+      { direction: NIGHTS },
+    );
+    expect(asked.ok).toBe(true);
+    expect((await h.supervisor.moves.cancelComputerMove(h.taskId, "captain")).ok).toBe(true);
+    const record = h.tasks.get(h.taskId);
+    expect(record?.shape?.computer_move).toBeUndefined();
+    expect(record?.shape?.hours_watch).toBeUndefined();
+    expect(record?.deviceId ?? null).toBeNull();
+    await h.supervisor.disposeAll();
+  });
+
   it("stops watching a task the captain moves", async () => {
     const h = await startedHere();
     h.tasks.placement.setHoursWatch(h.taskId, { watched: true });

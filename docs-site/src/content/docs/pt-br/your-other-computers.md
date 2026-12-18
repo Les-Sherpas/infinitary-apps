@@ -17,7 +17,7 @@ source:
   "#add-a-computer-that-only-takes-work":
     "5984b9c3f468ad3f"
   "#a-computer-that-runs-work":
-    "ed675264af5ed26f"
+    "c918b32c4789e214"
   "#keep-a-computer-awake-while-it-works":
     "b15bd2620c0aef19"
   "#disk-space-on-a-computer-that-runs-work":
@@ -190,7 +190,7 @@ Um computador com Linux não consegue saber se alguém está usando ele.
 Uma tarefa que você começa com **Começar agora** começa mesmo assim.
 Ajustes → **Dispositivos** cita a diretriz na linha de cada computador, e a **Atividade** da tarefa diz qual diretriz ela seguiu.
 O trabalho que já está rodando também as segue: quando o horário de um computador termina, uma tarefa que o Automático começou nele passa, ao fim do seu turno, para um computador que suas diretrizes permitem, ou pausa onde está até que um possa pegá-la, e a **Atividade** dela diz por quê, citando a diretriz.
-Uma diretriz pode dizer em vez disso que esse trabalho termina onde está, muda de computador ou pausa, e uma tarefa que você colocou em um computador, ou manteve nele, fica.
+Uma diretriz pode dizer em vez disso que esse trabalho termina onde está, muda de computador ou pausa, e uma tarefa que você colocou em um computador, manteve nele ou cuja mudança você cancelou, fica.
 Quando uma diretriz pede algo sobre seus computadores que nada consegue seguir, como quantas tarefas um deles pega, seu imediato avisa você.
 
 Um computador também pode rodar trabalho como outro usuário no computador onde seu imediato mora.
