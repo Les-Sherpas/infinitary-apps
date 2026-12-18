@@ -118,6 +118,8 @@
   "integrationsGoogleTurnOnSteps": "按“在 Google Cloud 中开启”，然后在 Google 的页面上按 Next 和 Enable。你回来时，Infinitary 会再次检查。",
   "integrationsGoogleWithoutDrive": "未添加云端硬盘、文档和表格",
   "integrationsGoogleWithoutDriveDetail": "你的 Google 登录未包含云端硬盘、文档和表格。Gmail 和日历照常可用。要添加它们，请重新登录，并在 Google 的页面上按 Select all。",
+  "integrationsGroupNone": "{name} 的这一组中没有可以一次设置的操作。",
+  "integrationsGroupSendsAsk": "发送会送达他人，因此按组设置只能把发送设为“询问你”。要允许某个发送，请单独设置它。",
   "integrationsMcpAdd": "添加 {name}",
   "integrationsMcpBlocked": "已被你的组织阻止",
   "integrationsMcpBlockedDetail": "你的组织的策略不允许这个 MCP 服务器，所以它不会启动。它的密钥和登录都会保留。移除它，或请你的组织允许它。",

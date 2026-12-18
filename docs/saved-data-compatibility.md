@@ -934,6 +934,15 @@ A task's close keeps its `integrationAllowances` on the record, so a task that t
 An integration ask kept for a `github_write` may carry `standing`, words its one-row card offers to keep as a project direction (`docs/forge.md`, "A write that asks"); an older build ignores the field and draws the card without Yes, and make it standing.
 An integration ask kept under Ask first carries an optional `once`, so its card offers Only this time and Not now alone and its click takes no lasting choice (`docs/integrations.md`, "The crew's mode"); it rides the existing `writeAsks` JSON, and an older build, back from a downgrade, ignores it and draws the card with every choice.
 
+## Group rules
+
+A connection's standing group rules live in their own file, `group-rules.json`, beside `action-approvals.json` in the integrations folder (`docs/integrations.md`, "Group rules"), so the older strict files keep their shape and no migration runs.
+Each connection reads on its own: one entry that does not fit loses only that connection's group rules, and an unreadable file reads as none, so a tool a server adds later asks.
+An older build never reads the file: there a tool a server adds asks, and every action a press set keeps the grant the press wrote in `action-approvals.json`, which reads the same on either build.
+An MCP tool its server marks destructive is named in `integrations/mcp-destructive.json`, 0600 beside `mcp.json`, which is there only while some server marks one; `mcp.json` keeps the shape it had, so an older build reads it whole.
+The mark joins what an action's Always allow is bound to, as the read-only mark is, so a tool's grant ends when its server marks it destructive or drops the mark; the first listing on this build marks such tools, so each one allowed before asks once again.
+A damaged or missing mark file marks no tool until the server's next listing, which marks them again, so such a tool's Always allow is forgotten and it asks once.
+
 ## Read a resource's fixed description
 
 An MCP server's `read_resource` grant in `action-approvals.json` and a task's allowance bind its description, which named the server's resource addresses before and is now one fixed sentence (`docs/integrations.md`, "MCP servers").

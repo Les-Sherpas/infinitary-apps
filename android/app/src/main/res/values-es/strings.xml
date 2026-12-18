@@ -2766,6 +2766,8 @@
     <string name="integrationsGoogleTurnOnSteps">Pulsa Activar en Google Cloud y luego Next y Enable en la página de Google. Infinitary vuelve a comprobarlo cuando regresas.</string>
     <string name="integrationsGoogleWithoutDrive">Drive, Documentos y Hojas de cálculo sin añadir</string>
     <string name="integrationsGoogleWithoutDriveDetail">Tu inicio de sesión de Google deja fuera Drive, Documentos y Hojas de cálculo. Gmail y Calendar siguen funcionando. Para añadirlos, vuelve a iniciar sesión y pulsa Select all en la página de Google.</string>
+    <string name="integrationsGroupNone">%1$s no tiene en ese grupo acciones que fije una sola pulsación.</string>
+    <string name="integrationsGroupSendsAsk">Un envío llega a otras personas, así que pulsar un grupo solo fija los envíos en «Te pregunta». Permite un envío en su propia línea.</string>
     <string name="integrationsMcpAdd">Añadir %1$s</string>
     <string name="integrationsMcpBlocked">Bloqueado por tu organización</string>
     <string name="integrationsMcpBlockedDetail">La política de tu organización no permite este servidor MCP, así que no se inicia. Se conservan sus claves y su inicio de sesión. Quítalo o pide a tu organización que lo permita.</string>
@@ -6749,6 +6751,7 @@
     <string name="settingsIntegrationsConnectionsTitle">Conexiones</string>
     <string name="settingsIntegrationsCopying">Copiando...</string>
     <string name="settingsIntegrationsData">Datos</string>
+    <string name="settingsIntegrationsDestructive">Destructiva</string>
     <plurals name="settingsIntegrationsDirectionYesCount">
         <item quantity="one">%1$s directriz</item>
         <item quantity="many">%1$s directrices</item>
@@ -6759,6 +6762,24 @@
     <string name="settingsIntegrationsDirectionYesProject">Para %1$s</string>
     <string name="settingsIntegrationsDirectionYeses">Permitido por tus directrices</string>
     <string name="settingsIntegrationsDirectionYesesNote">Una escritura de un tripulante se hace sin preguntar cuando nombra una directriz cuyas palabras la cubren.</string>
+    <string name="settingsIntegrationsFind">Buscar una acción</string>
+    <string name="settingsIntegrationsFindNone">Ninguna acción coincide.</string>
+    <string name="settingsIntegrationsFindPlaceholder">Nombre o palabras</string>
+    <string name="settingsIntegrationsGroupAddedLater">Añadidas después: %1$s</string>
+    <string name="settingsIntegrationsGroupAllDestructive">Cada acción destructiva mantiene su propia regla; fíjala en su propia línea</string>
+    <string name="settingsIntegrationsGroupChanges">Cambios</string>
+    <plurals name="settingsIntegrationsGroupDestructive">
+        <item quantity="one">%1$s destructiva mantiene su propia regla</item>
+        <item quantity="many">%1$s de destructivas mantienen su propia regla</item>
+        <item quantity="other">%1$s destructivas mantienen su propia regla</item>
+    </plurals>
+    <string name="settingsIntegrationsGroupMixed">Mixto: %1$s de %2$s permitidas</string>
+    <string name="settingsIntegrationsGroupNoneOn">Activa una acción para cambiar la aprobación de este grupo</string>
+    <string name="settingsIntegrationsGroupNote">Fija cada acción de este grupo, salvo las destructivas</string>
+    <string name="settingsIntegrationsGroupNoteSends">Los envíos llegan a otras personas, así que esto los fija todos en «Te pregunta»; permite uno en su propia línea</string>
+    <string name="settingsIntegrationsGroupReads">Lecturas</string>
+    <string name="settingsIntegrationsGroupRuleLabel">%1$s: %2$s</string>
+    <string name="settingsIntegrationsGroupSends">Envíos</string>
     <plurals name="settingsIntegrationsHomeLine">
         <item quantity="one">La computadora del primer oficial. Tu primer oficial y tu tripulación en cada computadora llegan a %2$s con este inicio de sesión.</item>
         <item quantity="many">La computadora del primer oficial. Tu primer oficial y tu tripulación en cada computadora llegan a %2$s con estos inicios de sesión.</item>

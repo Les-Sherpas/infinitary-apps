@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import {
   forgePlaceViewSchema,
+  integrationGroupEffectSchema,
   integrationNameSchema,
   integrationRenameSchema,
   PLACE_TEXT_MAX,
@@ -30,6 +31,20 @@ const COMMAND_RECOVERY_FILE = "command-recovery.json";
 const PLACES_FILE = "place-approvals.json";
 const PLACE_KEEPS_FILE = "place-keeps.json";
 const CHOSEN_ASKS_FILE = "chosen-asks.json";
+const GROUP_RULES_FILE = "group-rules.json";
+
+/**
+ * A connection's standing group rules (docs/integrations.md, "Group
+ * rules"): the effects whose group line the captain set to Always allowed,
+ * and the action names whose own rule decides (`known`, set by
+ * `afterGroupPress` and `afterActionPress`). A tool the server adds later
+ * is in no `known`, so it takes its group's rule; a known one keeps its own.
+ */
+const groupRuleSchema = z.strictObject({
+  allow: z.array(integrationGroupEffectSchema),
+  known: z.array(z.string().min(1).max(48)),
+});
+export type IntegrationGroupRule = z.infer<typeof groupRuleSchema>;
 
 /**
  * One Always choice the app sent to a place's question for the captain
@@ -376,6 +391,34 @@ export class IntegrationSettingsStore {
 
   writeChosenAsks(value: Record<string, string[]>): void {
     this.writeFile(CHOSEN_ASKS_FILE, value);
+  }
+
+  /**
+   * Each connection's standing group rules, by connection reference. An
+   * unreadable file reads as none, so every tool no rule of its own allows
+   * asks; each connection reads on its own, so one that does not fit loses
+   * only itself. An older build never reads this file, so there a tool the
+   * server adds asks.
+   */
+  groupRules(): Record<string, IntegrationGroupRule> {
+    let saved: Record<string, unknown>;
+    try {
+      saved = z
+        .record(z.string(), z.unknown())
+        .parse(JSON.parse(readFileSync(join(this.root, GROUP_RULES_FILE), "utf8")));
+    } catch {
+      return {};
+    }
+    const rules: Record<string, IntegrationGroupRule> = {};
+    for (const [ref, rule] of Object.entries(saved)) {
+      const read = groupRuleSchema.safeParse(rule);
+      if (read.success) rules[ref] = read.data;
+    }
+    return rules;
+  }
+
+  writeGroupRules(value: Record<string, IntegrationGroupRule>): void {
+    this.writeFile(GROUP_RULES_FILE, value);
   }
 
   /** Write whole, never readable by anyone else even mid-write. */

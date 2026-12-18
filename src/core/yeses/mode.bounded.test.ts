@@ -29,14 +29,21 @@ import {
 
 const EFFECTS = ["reads", "changes", "sends"] as const;
 const BOOLS = [false, true] as const;
-const TYPED = ["always", "place-asks", "place", "task"] as const;
+const TYPED = ["always", "group", "place-asks", "place", "task"] as const;
 
 /** Every caller of an action call: the first mate, a panel, and a crewmate or reader's crewmate in each mode. */
 const CALLERS: OutsideCaller[] = [
   { kind: "firstmate" },
   { kind: "panel" },
   ...APPROVAL_MODES.flatMap((mode) =>
-    BOOLS.map((reader): OutsideCaller => ({ kind: "task", taskId: "t-1", reader, mode })),
+    BOOLS.map(
+      (reader): OutsideCaller => ({
+        kind: "task",
+        taskId: "t-1",
+        reader,
+        mode,
+      }),
+    ),
   ),
 ];
 
@@ -68,6 +75,7 @@ function actionWrite(
     passesOn,
     yeses: {
       rule: () => seen("always", held.always),
+      group: () => seen("group", held.group),
       placeAsks: () => seen("place-asks", held["place-asks"]),
       place: () => seen("place", held.place),
       task: () => seen("task", held.task),
@@ -95,7 +103,13 @@ describe("the crew's mode for an action call", () => {
                 caller.kind === "task" ? { ...caller, mode: "full" } : caller,
               );
               cases++;
-              const label = JSON.stringify({ caller, effect, passesOn, verdict, held });
+              const label = JSON.stringify({
+                caller,
+                effect,
+                passesOn,
+                verdict,
+                held,
+              });
               const crewmate = caller.kind === "task" && !caller.reader;
               const mode = caller.kind === "task" ? caller.mode : "full";
               const write = effect !== "reads";
@@ -108,7 +122,11 @@ describe("the crew's mode for an action call", () => {
               }
               if (mode === "ask") {
                 // R9: the click alone, on Only this time; no yes was read and no model screen places it.
-                expect(answer, label).toEqual({ asks: true, screen: false, once: true });
+                expect(answer, label).toEqual({
+                  asks: true,
+                  screen: false,
+                  once: true,
+                });
                 expect(read, label).toEqual([]);
                 expect(asked, label).toEqual([]);
                 continue;
@@ -119,16 +137,26 @@ describe("the crew's mode for an action call", () => {
               else if (verdict === "hard-deny")
                 expect(answer, label).toEqual({ refused: "hard-deny" });
               else {
-                expect(answer, label).toEqual({ asks: true, screen: false, review: verdict });
+                expect(answer, label).toEqual({
+                  asks: true,
+                  screen: false,
+                  review: verdict,
+                });
                 expect(read, label).toEqual([]);
               }
             }
-    expect(cases).toBe(8 * 3 * 2 * 6 * 16);
+    expect(cases).toBe(8 * 3 * 2 * 6 * 32);
   });
 
   it("step 3: the answer that cannot wait for the reviewer treats it as giving no answer, so the write asks", () => {
     const read: string[] = [];
-    const held = { always: true, "place-asks": false, place: false, task: false };
+    const held = {
+      always: true,
+      group: false,
+      "place-asks": false,
+      place: false,
+      task: false,
+    };
     const answer = cover(actionWrite("changes", false, held, read), {
       kind: "task",
       taskId: "t-1",
@@ -140,7 +168,13 @@ describe("the crew's mode for an action call", () => {
   });
 
   it("step 3: a reviewer that throws gave no answer, so the write asks", async () => {
-    const held = { always: true, "place-asks": false, place: false, task: false };
+    const held = {
+      always: true,
+      group: false,
+      "place-asks": false,
+      place: false,
+      task: false,
+    };
     const answer = await coverReviewed(
       actionWrite("sends", false, held, []),
       { kind: "task", taskId: "t-1", reader: false, mode: "auto" },
@@ -154,9 +188,17 @@ describe("the crew's mode for an action call", () => {
 
 function heldSets() {
   return BOOLS.flatMap((always) =>
-    BOOLS.flatMap((placeAsks) =>
-      BOOLS.flatMap((place) =>
-        BOOLS.map((task) => ({ always, "place-asks": placeAsks, place, task })),
+    BOOLS.flatMap((group) =>
+      BOOLS.flatMap((placeAsks) =>
+        BOOLS.flatMap((place) =>
+          BOOLS.map((task) => ({
+            always,
+            group,
+            "place-asks": placeAsks,
+            place,
+            task,
+          })),
+        ),
       ),
     ),
   );
@@ -167,8 +209,15 @@ const SIGN_INS: ApiWrite["signIn"][] = [
   { via: "account" },
   { via: "connection", name: "GitHub" },
 ];
-const STANDING = { card: "card-standing", words: "reply to the issue thanking them" };
-const GATE_YES = { card: "card-gate", words: "Yes, run that once", gate: true as const };
+const STANDING = {
+  card: "card-standing",
+  words: "reply to the issue thanking them",
+};
+const GATE_YES = {
+  card: "card-gate",
+  words: "Yes, run that once",
+  gate: true as const,
+};
 /** No named yes, one that still stands, one that no longer does, and one the action gate kept. */
 const ALLOWANCES = [undefined, STANDING.card, "card-gone", GATE_YES.card] as const;
 
@@ -245,7 +294,9 @@ describe("the crew's mode for an API write", () => {
                         const project = signIn.via === "project";
                         const heldOnOwn = (answers || sideEffect) && !runStart;
                         if (!reader && project && own && !heldOnOwn) {
-                          expect(answer, label).toEqual({ goes: "own-project" });
+                          expect(answer, label).toEqual({
+                            goes: "own-project",
+                          });
                           expect(asked, label).toEqual([]);
                           continue;
                         }
@@ -266,7 +317,10 @@ describe("the crew's mode for an API write", () => {
                           });
                           if (allowance === undefined)
                             expect("passedNothing" in answer, label).toBe(false);
-                          else expect(answer, label).toMatchObject({ passedNothing: allowance });
+                          else
+                            expect(answer, label).toMatchObject({
+                              passedNothing: allowance,
+                            });
                           expect(read, label).toEqual([]);
                           expect(asked, label).toEqual([]);
                           continue;
@@ -277,11 +331,16 @@ describe("the crew's mode for an API write", () => {
                           expect(asked, label).toEqual([]);
                           continue;
                         }
-                        expect(full, label).toEqual({ goes: "words", yes: STANDING });
+                        expect(full, label).toEqual({
+                          goes: "words",
+                          yes: STANDING,
+                        });
                         expect(asked, label).toEqual([{ before: [STANDING.card] }]);
                         if (verdict === "allow") expect(answer, label).toEqual(full);
                         else if (verdict === "hard-deny")
-                          expect(answer, label).toEqual({ refused: "hard-deny" });
+                          expect(answer, label).toEqual({
+                            refused: "hard-deny",
+                          });
                         else
                           expect(answer, label).toMatchObject({
                             asks: true,

@@ -2584,6 +2584,8 @@
     <string name="integrationsGoogleTurnOnSteps">Google Cloud에서 켜기를 누른 뒤 Google 페이지에서 Next와 Enable을 누르세요. 돌아오면 Infinitary가 다시 확인해요.</string>
     <string name="integrationsGoogleWithoutDrive">드라이브, 문서, 스프레드시트 추가 안 됨</string>
     <string name="integrationsGoogleWithoutDriveDetail">Google 로그인에 드라이브, 문서, 스프레드시트가 빠져 있어요. Gmail과 캘린더는 계속 작동해요. 추가하려면 다시 로그인하고 Google 페이지에서 Select all을 누르세요.</string>
+    <string name="integrationsGroupNone">%1$s의 그 그룹에는 한 번에 설정할 수 있는 동작이 없어요.</string>
+    <string name="integrationsGroupSendsAsk">보내기는 다른 사람에게 닿으므로 그룹 버튼으로는 “매번 물어봄”으로만 설정할 수 있어요. 허용하려면 보내기를 하나씩 따로 설정하세요.</string>
     <string name="integrationsMcpAdd">%1$s 추가</string>
     <string name="integrationsMcpBlocked">조직이 차단함</string>
     <string name="integrationsMcpBlockedDetail">조직의 정책이 이 MCP 서버를 허용하지 않아서 시작되지 않아요. 키와 로그인은 그대로 남아 있어요. 제거하거나, 허용해 달라고 조직에 요청하세요.</string>
@@ -6303,6 +6305,7 @@
     <string name="settingsIntegrationsConnectionsTitle">연결</string>
     <string name="settingsIntegrationsCopying">복사 중...</string>
     <string name="settingsIntegrationsData">데이터</string>
+    <string name="settingsIntegrationsDestructive">파괴적</string>
     <plurals name="settingsIntegrationsDirectionYesCount">
         <item quantity="other">지침 %1$s개</item>
     </plurals>
@@ -6311,6 +6314,22 @@
     <string name="settingsIntegrationsDirectionYesProject">%1$s</string>
     <string name="settingsIntegrationsDirectionYeses">내 지침으로 허용됨</string>
     <string name="settingsIntegrationsDirectionYesesNote">선원이 쓰기를 포함하는 지침을 지목하면 그 쓰기는 묻지 않고 진행됩니다.</string>
+    <string name="settingsIntegrationsFind">동작 찾기</string>
+    <string name="settingsIntegrationsFindNone">일치하는 동작이 없어요.</string>
+    <string name="settingsIntegrationsFindPlaceholder">이름 또는 단어</string>
+    <string name="settingsIntegrationsGroupAddedLater">나중에 추가됨: %1$s</string>
+    <string name="settingsIntegrationsGroupAllDestructive">파괴적인 동작은 각자의 규칙을 유지해요. 각 줄에서 설정하세요</string>
+    <string name="settingsIntegrationsGroupChanges">변경</string>
+    <plurals name="settingsIntegrationsGroupDestructive">
+        <item quantity="other">파괴적인 동작 %1$s개는 각자의 규칙을 유지해요</item>
+    </plurals>
+    <string name="settingsIntegrationsGroupMixed">혼합: %2$s개 중 %1$s개 허용</string>
+    <string name="settingsIntegrationsGroupNoneOn">이 그룹의 승인 방식을 바꾸려면 동작을 켜세요</string>
+    <string name="settingsIntegrationsGroupNote">이 그룹의 모든 동작을 설정해요. 파괴적인 동작은 제외해요</string>
+    <string name="settingsIntegrationsGroupNoteSends">보내기는 다른 사람에게 닿으므로 모두 “매번 물어봄”으로 설정해요. 허용하려면 각 줄에서 따로 설정하세요</string>
+    <string name="settingsIntegrationsGroupReads">읽기</string>
+    <string name="settingsIntegrationsGroupRuleLabel">%1$s: %2$s</string>
+    <string name="settingsIntegrationsGroupSends">보내기</string>
     <plurals name="settingsIntegrationsHomeLine">
         <item quantity="other">일등항해사의 컴퓨터예요. 모든 컴퓨터의 일등항해사와 선원들이 이 로그인으로 %2$s에 닿아요.</item>
     </plurals>

@@ -119,6 +119,10 @@ export function savedLists(
           : {}),
         ...(tool.description ? { description: tool.description } : {}),
         readOnly: tool.annotations?.readOnlyHint === true,
+        // MCP reads destructiveHint only on a tool that is not read-only.
+        ...(tool.annotations?.readOnlyHint !== true && tool.annotations?.destructiveHint === true
+          ? { destructive: true as const }
+          : {}),
         schema: tool.inputSchema as Record<string, unknown>,
       }),
     ),
@@ -166,16 +170,20 @@ export function actionsOf(
   server: McpSavedServer,
   service: McpKnownService | undefined,
 ): IntegrationActionSpec[] {
-  const actions: IntegrationActionSpec[] = offeredTools(server, service).map((tool) => ({
-    name: tool.action,
-    label: clip(tool.title ?? tool.tool, 64),
-    effect: effectOf(tool, service),
-    description: tool.description ?? `The server's ${tool.tool} tool.`,
-    input: looseInput,
-    schema: tool.schema,
-    mcpTool: tool.tool,
-    ...scopeOf(tool, service),
-  }));
+  const actions: IntegrationActionSpec[] = offeredTools(server, service).map((tool) => {
+    const effect = effectOf(tool, service);
+    return {
+      name: tool.action,
+      label: clip(tool.title ?? tool.tool, 64),
+      effect,
+      description: tool.description ?? `The server's ${tool.tool} tool.`,
+      ...(tool.destructive && effect !== "reads" ? { destructive: true as const } : {}),
+      input: looseInput,
+      schema: tool.schema,
+      mcpTool: tool.tool,
+      ...scopeOf(tool, service),
+    };
+  });
   if (server.resources.length > 0 || server.noResources) {
     const named = server.resources
       .slice(0, RESOURCES_NAMED)
