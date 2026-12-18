@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "card-menu-holds-find",
+      "kind": "improvement",
+      "area": "cards",
+      "title": "Find in this card now sits in the card's ⋯ menu",
+      "body": "A card's top corner now holds four buttons: Point at, the ⋯ menu, Maximize and Put aside. Find in this card is the menu's first row and shows its key. ⌘F (Ctrl+F on Windows and Linux) still finds, and Escape gives focus back to the menu when you picked Find from it. A task's record, a past card and the conversation have Find in the same menu.",
+      "picture": {
+        "dark": "card-menu-holds-find-dark.webp",
+        "light": "card-menu-holds-find-light.webp",
+        "alt": "A card's top corner with Point at, the ⋯ menu, Maximize and Put aside, the menu open on Find in this card with its key ⌘F"
+      },
+      "docsSite": ["cards-and-decisions"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

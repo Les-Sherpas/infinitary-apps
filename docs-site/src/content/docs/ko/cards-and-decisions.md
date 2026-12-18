@@ -19,7 +19,7 @@ source:
   "#the-reply-field-and-the-thread":
     "8861058583725f9d"
   "#pointing-at-part-of-a-card":
-    "59a116f170d01d5d"
+    "17ae29046cff3be6"
   "#pointing-at-a-picture":
     "fcd6ef23f15f740f"
   "#putting-a-card-aside":
@@ -29,7 +29,7 @@ source:
   "#when-a-card-no-longer-fits":
     "7933ab3dbe226270"
   "#finding-words-in-a-card":
-    "b8d71a7e044ef381"
+    "e60b2c150ee7b36d"
   "#links-in-a-card":
     "385e226415cbfc72"
   "#merge-cards":
@@ -166,7 +166,7 @@ Infinitary가 직접 띄운 카드에서는 답장이 그 카드를 요청한 �
 
 하려는 말이 카드의 어느 부분에 관한 것인지 알리려면 그 부분을 가리키세요.
 
-1. 카드 오른쪽 위, 돋보기 앞의 포인터인 **가리키기**를 누르거나 ⇧⌘A(Linux와 Windows에서는 Ctrl+Shift+A)를 누르세요.
+1. 카드 오른쪽 위, 카드의 **⋯** 메뉴 앞의 포인터인 **가리키기**를 누르거나 ⇧⌘A(Linux와 Windows에서는 Ctrl+Shift+A)를 누르세요.
 2. 카드의 한 부분을 클릭하거나, 화살표 키로 그곳으로 가서 Enter를 누르세요.
 3. 댓글을 입력하거나 비워 두고 **대기열에 넣기**를 누르세요.
 
@@ -238,7 +238,7 @@ Escape를 누르면 선택에서 커서로 돌아오고 한 번 더 누르면 �
 
 ## 카드에서 글 찾기 {#finding-words-in-a-card}
 
-⌘F(Linux와 Windows에서는 Ctrl+F)나 카드 위쪽의 돋보기를 누르면 화면에 있는 카드에서 글을 찾을 수 있어요.
+⌘F(Linux와 Windows에서는 Ctrl+F)를 누르거나 카드 위쪽 **⋯** 메뉴에서 **이 카드에서 찾기**를 고르면 화면에 있는 카드에서 글을 찾을 수 있어요.
 열리는 칸에 입력하면, 입력하는 대로 일치하는 곳이 밝게 표시돼요.
 대문자와 소문자, 악센트 부호는 구분하지 않아요.
 "7개 중 2" 같은 숫자가 지금 몇 번째 일치 항목인지 알려 줘요.

@@ -14,9 +14,10 @@ import { launchApp } from "./launch";
 import { showCard, shownEntry, stageAtRest } from "./stack";
 import { commandSearch, focusOn, pressWindowKey, runFromSearch } from "./windowKeys";
 
-// INF-14427's plan, part 3: Share in a card's menu and as a command opens the Share panel; Create link is the only
-// press that sends; what leaves is read back from the share service and compared with the panel, and holds no hidden
-// word, path or key; End link and Settings' list end it; no Share where the plan forbids it.
+// INF-14427's plan, part 3: Share in a card's menu and as a command, by its own key ⇧⌘S (INF-15064), opens the Share
+// panel; Create link is the only press that sends; what leaves is read back from the share service and compared with
+// the panel, and holds no hidden word, path or key; End link and Settings' list end it; no Share where the plan forbids
+// it.
 
 const DECISION = "Checkout rounds tax twice";
 const SCRIPTED = "Pick a chart for the weekly totals";
@@ -257,8 +258,8 @@ test("Share opens the panel from the card's menu and the command, and Create lin
       await expect(panel(page)).toHaveCount(0);
     });
 
-    await test.step("the Share command opens the same panel on the shown card", async () => {
-      await runFromSearch(app, page, "cards.share");
+    await test.step("the Share command's own key, ⇧⌘S, opens the same panel on the shown card", async () => {
+      await pressWindowKey(app, "s", ["meta", "shift"]);
       await expect(panel(page)).toBeVisible();
       await expect(panel(page).locator('[data-share-detail="path"]')).toBeVisible();
       expect(copies(service.sent)).toEqual([]);
@@ -415,7 +416,7 @@ test("Share is hidden while the service is closed and under the administrator's 
     },
   });
   try {
-    await test.step("the policy turns sharing off: no menu on the card, and Settings says why", async () => {
+    await test.step("the policy turns sharing off: no Share in the card's menu, and Settings says why", async () => {
       const { page } = second;
       await showCard(page, DECISION);
       await stageAtRest(page);

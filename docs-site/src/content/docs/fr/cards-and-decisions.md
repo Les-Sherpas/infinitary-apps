@@ -19,7 +19,7 @@ source:
   "#the-reply-field-and-the-thread":
     "8861058583725f9d"
   "#pointing-at-part-of-a-card":
-    "59a116f170d01d5d"
+    "17ae29046cff3be6"
   "#pointing-at-a-picture":
     "fcd6ef23f15f740f"
   "#putting-a-card-aside":
@@ -29,7 +29,7 @@ source:
   "#when-a-card-no-longer-fits":
     "7933ab3dbe226270"
   "#finding-words-in-a-card":
-    "b8d71a7e044ef381"
+    "e60b2c150ee7b36d"
   "#links-in-a-card":
     "385e226415cbfc72"
   "#merge-cards":
@@ -166,7 +166,7 @@ Vos mots sont gardés comme réponse de la carte, si bien que la même question 
 
 Pour dire de quelle partie d’une carte parlent vos mots, désignez-la.
 
-1. Appuyez sur **Désigner**, le pointeur en haut à droite de la carte, avant la loupe, ou sur ⇧⌘A (Ctrl+Shift+A sous Linux et Windows).
+1. Appuyez sur **Désigner**, le pointeur en haut à droite de la carte, avant le menu **⋯** de la carte, ou sur ⇧⌘A (Ctrl+Shift+A sous Linux et Windows).
 2. Cliquez sur une partie de la carte, ou allez-y avec les flèches et appuyez sur Entrée.
 3. Tapez un commentaire, ou laissez-le vide, et appuyez sur **Garder**.
 
@@ -236,7 +236,7 @@ Chaque raison pour laquelle vous voulez qu’une carte parte a une seule voie :
 
 ## Rechercher des mots dans une carte {#finding-words-in-a-card}
 
-Appuyez sur ⌘F (Ctrl+F sous Linux et Windows), ou sur la loupe en haut de la carte, pour rechercher des mots dans la carte à l’écran.
+Appuyez sur ⌘F (Ctrl+F sous Linux et Windows), ou choisissez **Rechercher dans cette carte** dans le menu **⋯** en haut de la carte, pour rechercher des mots dans la carte à l’écran.
 Tapez dans le champ qui s’ouvre, et les résultats s’allument à mesure que vous tapez.
 Les majuscules et les accents ne comptent pas.
 Un compteur comme « 2 sur 7 » dit sur quel résultat vous êtes.

@@ -19,7 +19,7 @@ source:
   "#the-reply-field-and-the-thread":
     "8861058583725f9d"
   "#pointing-at-part-of-a-card":
-    "59a116f170d01d5d"
+    "17ae29046cff3be6"
   "#pointing-at-a-picture":
     "fcd6ef23f15f740f"
   "#putting-a-card-aside":
@@ -29,7 +29,7 @@ source:
   "#when-a-card-no-longer-fits":
     "7933ab3dbe226270"
   "#finding-words-in-a-card":
-    "b8d71a7e044ef381"
+    "e60b2c150ee7b36d"
   "#links-in-a-card":
     "385e226415cbfc72"
   "#merge-cards":
@@ -166,7 +166,7 @@ Esc 会回到你来自的那一列；只有两列时，在对话中按 Esc 会�
 
 要说明你的话是针对卡片的哪个部分，就指向它。
 
-1. 点击卡片右上角、放大镜前面的指针 **指向**，或按 ⇧⌘A（Linux 和 Windows 上为 Ctrl+Shift+A）。
+1. 点击卡片右上角、卡片 **⋯** 菜单前面的指针 **指向**，或按 ⇧⌘A（Linux 和 Windows 上为 Ctrl+Shift+A）。
 2. 点击卡片的某个部分，或用方向键移到那里再按 Enter。
 3. 输入评论，或留空，然后点击 **加入队列**。
 
@@ -237,7 +237,7 @@ Esc 会回到你来自的那一列；只有两列时，在对话中按 Esc 会�
 
 ## 在卡片中查找文字 {#finding-words-in-a-card}
 
-按 ⌘F（Linux 和 Windows 上为 Ctrl+F），或点击卡片顶部的放大镜，即可在屏幕上的卡片中查找文字。
+按 ⌘F（Linux 和 Windows 上为 Ctrl+F），或在卡片顶部的 **⋯** 菜单中选择 **在此卡片中查找**，即可在屏幕上的卡片中查找文字。
 在打开的输入栏中输入，匹配的内容会随着你的输入亮起。
 不区分大小写，也不区分重音符号。
 像“第 2 个，共 7 个”这样的计数会告诉你当前在第几个匹配。

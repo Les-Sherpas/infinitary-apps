@@ -15,10 +15,11 @@ import { bodyDrawn, inCardBody, stageAtRest } from "./stack";
 import { openSize, openWindow } from "./window";
 
 /**
- * Point at sits first in the card's head, before find, maximize and minimize,
- * and the reply field's row holds only the field and Add files (the captain's
- * ask, INF-9039: "i wonder whether the annotation button should move to the
- * top bar to the left of the search button (in all states)"); its key, its
+ * Point at sits first in the card's head, and the reply field's row holds only
+ * the field and Add files (the captain's ask, INF-9039: "i wonder whether the
+ * annotation button should move to the top bar to the left of the search
+ * button (in all states)"); since INF-15064 the card's ⋯ menu, which holds
+ * Find in this card, follows it, before maximize and minimize. Its key, its
  * press and the visible unsent count in the choices row stay as INF-3534 made them.
  */
 test("Point at leads the card's head, keeps its keyboard action and its visible unsent count", async () => {
@@ -38,7 +39,7 @@ test("Point at leads the card's head, keeps its keyboard action and its visible 
   if (!corner) throw new Error("Point at is not in the card's head corner");
   const cornerButtons = [...corner.querySelectorAll("button")];
   expect(cornerButtons[0]).toBe(button);
-  expect(cornerButtons[1]?.getAttribute("aria-label")).toBe(m.uiCardFind());
+  expect(cornerButtons[1]?.getAttribute("aria-label")).toBe(m.cardShareMenu());
   // The field's row holds neither Point at nor Chat, which ends the card's choices.
   const row = field.closest("[data-card-reply]");
   if (!row) throw new Error("The card drew no reply row");
