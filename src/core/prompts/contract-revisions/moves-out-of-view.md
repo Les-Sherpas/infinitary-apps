@@ -15,4 +15,4 @@ What the Firstmate is now told:
 
 `node scripts/served-sentences.ts` lists no removed or altered sentence in the first mate's prompt or tools; the guide and wakes are read only when their moment comes, so the fixed context does not grow.
 
-The crewmate's paragraph on the captain's computers adds two sentences, its home for them: a move of the task is the app's own step, never mentioned on a card, in a thread or in an outcome, and nobody is asked to clear or cancel it; and when its next steps need something only the computer it runs on has, the crewmate says so in a report, so the first mate keeps the task there.
+The crewmate's paragraph on the captain's computers adds two sentences, its home for them: a move of the task is the app's own step, never mentioned on a card, in a thread, or in a report's text or summary, which the captain reads as its outcome, and nobody is asked to clear or cancel it; and when its next steps need something only the computer it runs on has, the crewmate says so in a report, so the first mate keeps the task there.

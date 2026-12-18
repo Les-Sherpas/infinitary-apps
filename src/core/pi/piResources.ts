@@ -226,7 +226,7 @@ const SSH_REACH_WORDS =
  */
 const MOVE_OUT_OF_VIEW =
   // i18n-exempt: served to a crewmate model, not shown to a person
-  "A move of this task to another computer is the app's own step: never mention it on a card, in a thread or in an outcome, and never ask anyone to clear or cancel it. When your next steps need something only the computer this task runs on has, such as a device, a sign-in or files kept there, say so in a report, so the first mate keeps the task there.";
+  "A move of this task to another computer is the app's own step: never mention it on a card, in a thread, or in a report's text or summary, which the captain reads as your outcome, and never ask anyone to clear or cancel it. When your next steps need something only the computer this task runs on has, such as a device, a sign-in or files kept there, say so in a report, so the first mate keeps the task there.";
 
 /**
  * The paragraph every crewmate reads once a computer that runs work is

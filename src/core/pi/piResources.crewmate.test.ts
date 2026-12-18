@@ -327,7 +327,7 @@ describe("buildCrewmateSystemPrompt (contract v2.0: policy only, one note per ba
     // The captain on INF-14952: "moving a task should not break continuity of anything. it
     // should be almost not perceivable by the user".
     const rule =
-      "A move of this task to another computer is the app's own step: never mention it on a card, in a thread or in an outcome, and never ask anyone to clear or cancel it. When your next steps need something only the computer this task runs on has, such as a device, a sign-in or files kept there, say so in a report, so the first mate keeps the task there.";
+      "A move of this task to another computer is the app's own step: never mention it on a card, in a thread, or in a report's text or summary, which the captain reads as your outcome, and never ask anyone to clear or cancel it. When your next steps need something only the computer this task runs on has, such as a device, a sign-in or files kept there, say so in a report, so the first mate keeps the task there.";
     expect(crewmateComputersNote({ workers: [{ name: "Kun's Mac mini" }] })).toContain(rule);
     // With one computer nothing can move.
     expect(CREWMATE_NO_OTHER_COMPUTERS).not.toContain(rule);

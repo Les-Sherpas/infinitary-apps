@@ -299,7 +299,7 @@ const PROTECTED: { intent: ProtectedIntent; rule: string; home: Home; says: stri
     intent: "what reaches the captain",
     rule: "a move to another computer never reaches the captain from a crewmate",
     home: "prompt",
-    says: "A move of this task to another computer is the app's own step: never mention it on a card, in a thread or in an outcome, and never ask anyone to clear or cancel it.",
+    says: "A move of this task to another computer is the app's own step: never mention it on a card, in a thread, or in a report's text or summary, which the captain reads as your outcome, and never ask anyone to clear or cancel it.",
   },
   {
     intent: "consent",
