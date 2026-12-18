@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { clusterFixture } from "./clusterFixture";
 import { crewInspecting, crewSummary, nextFrame } from "./crew";
-import { farthestBareStage } from "./crewStage";
+import { crewGlyphs, farthestBareStage } from "./crewStage";
 import { launchApp } from "./launch";
 import { resizeWindow, settled } from "./layout";
 import { expandDock, hideRecord, recordCard } from "./rails";
@@ -94,24 +94,20 @@ test("the approved crew camera pans, zooms at the pointer and returns to fit", a
     await expect.poll(async () => (await center()).scale).toBe(1);
 
     // The approved still press must also work on painted glyphs with no DOM hit target.
-    const targets = page.locator("[data-crew-model-name]:visible");
-    const glyph = await targets.evaluateAll((buttons) => {
-      const left = document.querySelector('[data-rail="left"]')?.getBoundingClientRect().right ?? 0;
-      const right =
-        document.querySelector('[data-rail="right"]')?.getBoundingClientRect().left ?? innerWidth;
-      return buttons
-        .map((button) => {
-          const box = button.getBoundingClientRect();
-          return {
-            id: button.getAttribute("data-crew-model-name"),
-            x: box.x + box.width / 2,
-            y: box.y + box.height / 2,
-          };
-        })
-        .find(
-          ({ x, y }) => x > left && x < right && y > innerHeight / 5 && y < (innerHeight * 4) / 5,
-        );
-    });
+    const room = await page.evaluate(() => ({
+      left: document.querySelector('[data-rail="left"]')?.getBoundingClientRect().right ?? 0,
+      right:
+        document.querySelector('[data-rail="right"]')?.getBoundingClientRect().left ?? innerWidth,
+      height: innerHeight,
+    }));
+    const glyph = (await crewGlyphs(page)).find(
+      ({ mark, x, y }) =>
+        !mark &&
+        x > room.left &&
+        x < room.right &&
+        y > room.height / 5 &&
+        y < (room.height * 4) / 5,
+    );
     if (!glyph?.id) throw new Error("No painted crewmate is in the zoomed room");
     const mask = await page.addStyleTag({
       content: "[data-crew-model-name] { pointer-events: none !important; }",

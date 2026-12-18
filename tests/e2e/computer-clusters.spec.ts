@@ -2,6 +2,7 @@ import { mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
 import { openDatabase } from "../../src/core/storage/db";
+import { SettingsStore } from "../../src/core/storage/settingsStore";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
 import { seedProject } from "../../src/core/workspace/seedProject";
@@ -46,10 +47,15 @@ function union(boxes: Rect[]): Rect {
 
 test("actual task placement groups work computers, and keyboard inspection opens the same records behind the stage", async () => {
   const peers: DeviceGrant[] = [];
-  const app = await launchApp({
-    userDataDir: clusterFixture([4, 6, 2], peers),
-    withMockProvider: true,
-  });
+  const userDataDir = clusterFixture([4, 6, 2], peers);
+  // With crew labels off each crewmate's target is a box on its glyph, which
+  // this test reads as where the crewmate sits; a label stands above its
+  // glyph and is as wide as its words (docs/crew-orbits.md, "Crew labels").
+  const db = openDatabase(userDataDir);
+  const settings = new SettingsStore(db);
+  settings.setAppearance({ ...settings.getAppearance(), crewLabels: "off" });
+  db.close();
+  const app = await launchApp({ userDataDir, withMockProvider: true });
   try {
     const { page } = app;
     const board = await page.evaluate(() => window.infinitary.tasks.board());

@@ -32,8 +32,11 @@ test("the bare stage keeps the arrow at rest and shows the closed hand only whil
     expect(await crewInspecting(page), "The chosen bare stage is on a crewmate").toBeNull();
     expect(await cursorAt(page, rest)).toBe("auto");
 
+    // The farthest bare stage can lie at either side's window edge, so the drag
+    // heads toward the middle and ends inside the window.
+    const inward = rest.x < (await page.evaluate(() => innerWidth)) / 2 ? 40 : -40;
     await page.mouse.down();
-    const moved = { x: rest.x + 40, y: rest.y };
+    const moved = { x: rest.x + inward, y: rest.y };
     await page.mouse.move(moved.x, moved.y, { steps: 10 });
     await expect(dragging).toHaveCount(1);
     expect(await cursorAt(page, moved)).toBe("grabbing");
