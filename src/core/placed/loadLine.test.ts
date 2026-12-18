@@ -597,12 +597,8 @@ describe("verified processor startup coverage", () => {
     ).toBeUndefined();
   });
 
-  // #1979, reproduced by INF-15191 on hosted Windows: no receipt comes there, so a
-  // run's whole declaration stayed charged for its life and blocked runs beside it.
-  // The reporter's computer: 24 processors with 15 idle, 80 percent of which is the
-  // 12 the second run declares beside a 4-processor one. The first run's caller,
-  // leader and admission time are that reproduction's saved hold; Windows reads a
-  // FILETIME birth (100 ns ticks since 1601) and the wall-clock ms it gives.
+  // A Windows row: its birth is a FILETIME (100 ns ticks since 1601), which the
+  // table also gives as wall-clock milliseconds.
   const win = (pid: number, parent: number, group: number, ticks: bigint): ProcessReading => ({
     pid,
     parent,
@@ -611,6 +607,11 @@ describe("verified processor startup coverage", () => {
     bornMs: Number(ticks / 10_000n - 11_644_473_600_000n),
     residentBytes: 6_000_000,
   });
+  // #1979, reproduced by INF-15191 on hosted Windows: no receipt comes there, so a
+  // run's whole declaration stayed charged for its life and blocked runs beside it.
+  // The reporter's computer: 24 processors with 15 idle, 80 percent of which is the
+  // 12 the second run declares beside a 4-processor one. The first run's caller,
+  // leader and admission time are that reproduction's saved hold.
   it("on Windows, saves a run's launch from the table, and a later reading covers its start", async () => {
     const rows = [
       win(7312, 5904, 0, 134421042086151208n), // the crewmate's shell
