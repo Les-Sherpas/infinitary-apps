@@ -150,8 +150,8 @@ describe("Use on for a connection", () => {
   });
 
   it("shows the first mate a connection's projects and leaves a trail for each Use on change", () => {
-    // Review R1: the first mate reads the list before it replaces it, and
-    // each applied catalog change leaves a feed line (docs/orchestrator-contract.md).
+    // The first mate reads the list before it replaces it, and each applied
+    // catalog change leaves a feed line (docs/orchestrator-contract.md).
     const { service, row } = setup();
     const line = integrationLines["integration-settings"];
     const id = row("Work notes").id;
