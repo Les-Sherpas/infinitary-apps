@@ -3,7 +3,9 @@
  * approved plan, the captain's file_changes answer: "At once when you merged
  * it; one Apply click otherwise"). The receipts come from the real task
  * record: a merge the captain's click approved, one the app made under the
- * project's autonomy, and a change discarded unmerged.
+ * project's autonomy, and a change discarded unmerged; and in a project that
+ * lives only on the computer, a local land the captain's click sent and one
+ * the app sent (INF-14971).
  */
 import { expect, it } from "vitest";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
@@ -12,10 +14,14 @@ import { openInMemoryDatabase } from "../storage/db";
 import type { MergeAuthorization, TaskDelivery } from "../storage/taskRecords";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
+import { seedProject } from "../workspace/seedProject";
 import { captainMergeCommits } from "./captainMerges";
 
 const CAPTAIN_SHA = "1".repeat(40);
 const AUTONOMY_SHA = "2".repeat(40);
+const LOCAL_SHA = "3".repeat(40);
+const LOCAL_FROM = "4".repeat(40);
+const APP_LANDED_SHA = "5".repeat(40);
 const HEAD = "a".repeat(40);
 
 function approval(issuer: MergeAuthorization["issuer"], number: number, sha: string) {
@@ -88,6 +94,41 @@ it("counts only merges the captain's click made, never the app's merge under aut
     "merged",
     "merged",
   ]);
-  expect(captainMergeCommits(changes, "harbour")).toEqual([CAPTAIN_SHA]);
+  expect(captainMergeCommits(changes, "harbour")).toEqual([{ sha: CAPTAIN_SHA }]);
   expect(captainMergeCommits(changes, "lighthouse")).toEqual([]);
+});
+
+it("counts a local land the captain's click sent, with the commits it brought, and never one the app sent", () => {
+  const db = openInMemoryDatabase();
+  seedProject(db, { id: "tideway", name: "tideway", path: "/fleet/tideway", setupKind: "adopt" });
+  const tasks = new TaskService({ db, strict: true, now: () => 10_000 });
+  const lands = [
+    { id: "clicked", sha: LOCAL_SHA, landedBy: "captain" as const },
+    { id: "autonomous", sha: APP_LANDED_SHA },
+  ];
+  for (const land of lands) {
+    seedTask(tasks, {
+      id: land.id,
+      title: `Land ${land.id}`,
+      status: "idle",
+      repoId: "tideway",
+      branch: `inf/${land.id}`,
+    });
+    seedDelivery(tasks, land.id, { mode: "local-only", headSha: land.sha });
+    tasks.close(land.id, {
+      status: "done",
+      reason: "landed",
+      actor: "firstmate",
+      delivery: {
+        landedMode: "fast-forward",
+        landedHead: land.sha,
+        mergedSha: land.sha,
+        landedFrom: LOCAL_FROM,
+        ...(land.landedBy ? { landedBy: land.landedBy } : {}),
+      },
+    });
+  }
+  const changes = new ChangeStore(db).list();
+  expect(changes.map((change) => change.receipt?.outcome)).toEqual(["merged", "merged"]);
+  expect(captainMergeCommits(changes, "tideway")).toEqual([{ sha: LOCAL_SHA, from: LOCAL_FROM }]);
 });

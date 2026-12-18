@@ -44,6 +44,7 @@ import {
 import { countChangeLines, type LineTotals } from "./lineCount";
 import {
   headLandedIn,
+  type LocalLanding,
   landBesideFolder,
   landingBranch,
   requireFolderTakesMerge,
@@ -1197,7 +1198,7 @@ export class WorkspaceService {
   async landTaskWork(
     workspace: TaskWorkspace & { authored?: { head: string; subject: string; body: string } },
     beforeDispatch?: (head?: string) => string | undefined,
-  ): Promise<{ mode: "fast-forward" | "merge"; into: string }> {
+  ): Promise<{ mode: "fast-forward" | "merge"; into: string; landed?: LocalLanding }> {
     const { repoDir, branch, authored } = workspace;
     const head = await git(repoDir, ["rev-parse", `${branch}^{commit}`]);
     const current = await git(repoDir, ["symbolic-ref", "--quiet", "--short", "HEAD"]).catch(
@@ -1218,7 +1219,8 @@ export class WorkspaceService {
     if (authored && authored.head !== head)
       throw new Error("The local branch changed after its story was checked.");
     // A branch already in, merged by hand (#1074), lands with nothing to
-    // write: a merge commit beside the folder would add an empty one.
+    // write: a merge commit beside the folder would add an empty one. It
+    // names nothing landed, since this land brought no commit in.
     if (base === head) {
       check();
       return { mode: "fast-forward", into };
@@ -1229,16 +1231,18 @@ export class WorkspaceService {
     if (into === current) {
       await requireFolderTakesMerge(repoDir, base, head);
       check();
+      // Read just before the merge, so the commits it names as landed are
+      // the ones this merge brought, not one the folder took since `target`.
+      const from = await git(repoDir, ["rev-parse", "HEAD"]);
       try {
         await git(repoDir, ["merge", "--ff-only", head]);
-        return { mode: "fast-forward", into };
+        return { mode: "fast-forward", into, landed: { sha: head, from } };
       } catch {
         // Fall through to a real merge commit.
       }
       check();
       try {
         await git(repoDir, ["merge", "--no-ff", "-m", message, head]);
-        return { mode: "merge", into };
       } catch (caught) {
         await git(repoDir, ["merge", "--abort"]).catch(() => {});
         const said = caught instanceof Error ? caught.message : String(caught);
@@ -1246,9 +1250,22 @@ export class WorkspaceService {
           `Merging ${branch} into ${into} hit a conflict; resolve it manually. ${firstGitError(said)}`,
         );
       }
+      return {
+        mode: "merge",
+        into,
+        landed: { sha: await git(repoDir, ["rev-parse", "HEAD"]), from },
+      };
     }
-    const mode = await landBesideFolder({ repoDir, branch, into, target, head, message, check });
-    return { mode, into };
+    const { mode, landed } = await landBesideFolder({
+      repoDir,
+      branch,
+      into,
+      target,
+      head,
+      message,
+      check,
+    });
+    return { mode, into, landed };
   }
 
   /**
