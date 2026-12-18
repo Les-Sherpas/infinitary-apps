@@ -33,7 +33,7 @@ import { panelRail } from "../plugins/panelRail";
 import { viewPanelChanges } from "../plugins/panelSettings";
 import { FRAME_PANEL_MAX_AUTO_HEIGHT } from "../plugins/Rail";
 import { usePanelCollapsed } from "../plugins/railStore";
-import { takeTypedAhead } from "../plugins/typedAhead";
+import { settleTypedAhead } from "../plugins/typedAhead";
 import { showPanelFile } from "./PanelFileViewer";
 import { PanelStatusMark } from "./PanelStatusMark";
 import { panelBodies } from "./panelBodies";
@@ -332,20 +332,32 @@ export function FramedPanelBody({ content }: { content: FramedPanelContent }) {
   // birth tells the document which.
   useEffect(() => {
     if (!born || draft) return;
-    return onPanelAsk(id, (button, via) => {
+    const settling = new Set<() => void>();
+    const stop = onPanelAsk(id, (button, via) => {
       // The press may have just brought the panel out of its collapse, and
       // its page kept running out of sight: its frame takes focus once it shows.
       requestAnimationFrame(() => {
         focusFrame(frame());
-        // Taken once the frame has focus, so the next letter goes to the page itself.
-        const typed = takeTypedAhead(id);
-        setAsks((now) => ({
-          counts: { ...now.counts, [button]: (now.counts[button] ?? 0) + 1 },
-          via: { ...now.via, [button]: via },
-          typed: { ...now.typed, [button]: typed },
-        }));
+        // Handed over once the frame has focus, so the next letter goes to the page itself.
+        // Handed over at once when nothing was held, before `off` is returned.
+        let handed = false;
+        let off: (() => void) | undefined;
+        off = settleTypedAhead(id, (typed) => {
+          handed = true;
+          if (off) settling.delete(off);
+          setAsks((now) => ({
+            counts: { ...now.counts, [button]: (now.counts[button] ?? 0) + 1 },
+            via: { ...now.via, [button]: via },
+            typed: { ...now.typed, [button]: typed },
+          }));
+        });
+        if (!handed) settling.add(off);
       });
     });
+    return () => {
+      stop();
+      for (const off of settling) off();
+    };
   }, [born, draft, id, frame]);
   // F6 into the panel: the window gave its frame focus; the count tells its
   // document to put focus where a person starts in it. A page born again

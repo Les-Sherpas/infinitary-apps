@@ -16,7 +16,16 @@
 /** How long the window holds letters for a page that is still being born. */
 export const TYPED_AHEAD_MS = 5_000;
 
-type Held = { text: string; end: () => void };
+/**
+ * How long the window waits, once the page has the window's focus, for no
+ * more letters to reach it before it hands over what it held.
+ */
+export const TYPED_AHEAD_QUIET_MS = 100;
+
+/** The most quiet waits the hand-over takes before it hands over anyway. */
+const QUIET_WAITS_MAX = 6;
+
+type Held = { text: string; keys: number; end: () => void };
 
 const held = new Map<string, Held>();
 
@@ -28,7 +37,7 @@ export function holdTypedAhead(
   // Outside a window, as where the asks are tested without one, nothing is typed to hold.
   if (!target) return;
   held.get(panel)?.end();
-  const hold: Held = { text: "", end: () => {} };
+  const hold: Held = { text: "", keys: 0, end: () => {} };
   const key = (event: KeyboardEvent) => {
     const plain = !event.metaKey && !event.ctrlKey && !event.altKey && !event.isComposing;
     if (plain && [...event.key].length === 1) hold.text += event.key;
@@ -39,6 +48,7 @@ export function holdTypedAhead(
       stop();
       return;
     }
+    hold.keys += 1;
     // The window's own key handlers must not see a held letter: it is the panel's.
     event.preventDefault();
     event.stopImmediatePropagation();
@@ -71,4 +81,42 @@ export function takeTypedAhead(panel: string): string {
   held.delete(panel);
   hold.end();
   return hold.text;
+}
+
+/**
+ * Hands `panel`'s page the letters held for it once no more reach the
+ * window. Keys already on their way to the window's own page when its frame
+ * takes focus still arrive here a moment later; taken at once, the hold
+ * would end before them and they would reach nothing (a live run's "prbe 4").
+ * Letters that reach the page itself meanwhile, the page notes as typed
+ * before its field took focus, after these. Returns the way to call it off.
+ */
+export function settleTypedAhead(
+  panel: string,
+  then: (typed: string) => void,
+  target: Window | undefined = globalThis.window,
+): () => void {
+  const hold = held.get(panel);
+  if (!hold || !target) {
+    then(takeTypedAhead(panel));
+    return () => {};
+  }
+  let seen = hold.keys;
+  let waits = 0;
+  let timer = 0;
+  const wait = () => {
+    timer = target.setTimeout(() => {
+      waits += 1;
+      // A later press of the panel holds afresh and hands over its own letters.
+      if (held.get(panel) !== hold) return then("");
+      if (hold.keys !== seen && waits < QUIET_WAITS_MAX) {
+        seen = hold.keys;
+        wait();
+        return;
+      }
+      then(takeTypedAhead(panel));
+    }, TYPED_AHEAD_QUIET_MS);
+  };
+  wait();
+  return () => target.clearTimeout(timer);
 }

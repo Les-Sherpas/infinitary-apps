@@ -1,7 +1,13 @@
 import { expect, test, vi } from "vitest";
 import { userEvent } from "vitest/browser";
 import { noteStrayLetters, typeAhead } from "../../src/renderer/src/frameRealm/panelProps";
-import { holdTypedAhead, TYPED_AHEAD_MS, takeTypedAhead } from "../../src/renderer/src/plugins/typedAhead";
+import {
+  holdTypedAhead,
+  settleTypedAhead,
+  TYPED_AHEAD_MS,
+  TYPED_AHEAD_QUIET_MS,
+  takeTypedAhead,
+} from "../../src/renderer/src/plugins/typedAhead";
 
 /**
  * Find a task pressed as the first key after the Tasks panel's page was let
@@ -48,6 +54,35 @@ test("letters held before another key ended the hold still go once the page is l
   } finally {
     vi.useRealTimers();
   }
+});
+
+test("a letter still reaching the window as the frame takes focus is handed over with the rest", async () => {
+  // This change's live proof: Find a task with "probe 4" typed at once gave
+  // "prbe 4", the "o" reaching the window just after the hold was handed over.
+  vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+  try {
+    holdTypedAhead("now");
+    await userEvent.keyboard("p");
+    let handed: string | undefined;
+    settleTypedAhead("now", (typed) => {
+      handed = typed;
+    });
+    await userEvent.keyboard("o");
+    vi.advanceTimersByTime(TYPED_AHEAD_QUIET_MS);
+    expect(handed).toBeUndefined();
+    vi.advanceTimersByTime(TYPED_AHEAD_QUIET_MS);
+    expect(handed).toBe("po");
+  } finally {
+    vi.useRealTimers();
+  }
+});
+
+test("a press of a panel that held nothing is handed over at once", () => {
+  let handed: string | undefined;
+  settleTypedAhead("now", (typed) => {
+    handed = typed;
+  });
+  expect(handed).toBe("");
 });
 
 test("the page types held letters into the field its ask focuses after it renders", async () => {
