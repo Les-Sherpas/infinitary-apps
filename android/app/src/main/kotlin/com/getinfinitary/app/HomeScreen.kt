@@ -1755,6 +1755,6 @@ private fun KeptRow(
                 Text(line, style = PhoneFonts.caption, color = palette.secondary)
             }
         }
-        Icon(PhoneIcons.chevronRight, contentDescription = null, tint = palette.muted, modifier = Modifier.size(20.dp))
+        RowChevron(20.dp)
     }
 }
