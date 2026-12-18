@@ -38,6 +38,7 @@ import { startHomeFeedback } from "./feedback/feedbackHost";
 import { homeCardFileReads } from "./files/cardFileReads";
 import { startHomeFiles } from "./files/homeFiles";
 import { startFirstLaunch } from "./firstLaunch";
+import { isRepository, openGitRoute } from "./forge/gitEndpoint/openGitRoute";
 import { startHomeForges } from "./forge/homeForges";
 import { startHomeFreezeRecorder } from "./freeze/homeRecorder";
 import { PassSteps, type StepRunner } from "./freeze/passSteps";
@@ -319,6 +320,18 @@ export async function createServices(
   });
   startTimings.mark("forges");
   const forgeSignIns = forges.signIns;
+  // Every child's git reaches a host the app signs in to through the app's
+  // git endpoint, which alone adds the sign-in (docs/forge.md, "Crew git
+  // through the app"); opened before any child starts.
+  const gitRoute = await openGitRoute({
+    dir: paths.gitEndpointDir,
+    helper: host.app.packaged
+      ? join(host.app.resourcesDir, "git-credential-infinitary")
+      : join(host.app.appDir, "resources", "git-credential-infinitary"),
+    signIns: forgeSignIns,
+    packaged: host.app.packaged,
+    resetHosts: () => forgeSignIns.gitHosts(),
+  });
   const forgeFor = forges.forgeFor;
   knownForgeHosts = () => forgeSignIns.knownHosts();
   // The host's one clock and one interval (P5, docs/architecture.md §17):
@@ -348,6 +361,34 @@ export async function createServices(
     strict: !host.app.packaged,
     now: ticker.now,
     readFacts: (read) => readTaskFacts(read),
+  });
+  // What a task's push may move (docs/forge.md, "Crew git through the app"):
+  // its recorded branch and each branch it named through the app by
+  // opening a change from it; a closed task's key opens nothing.
+  gitRoute.attach({
+    ownedBranches: (taskId) => {
+      const task = tasks.get(taskId);
+      const declared = tasks
+        .changesFor(taskId)
+        .filter((change) => change.raisedBy.task === taskId)
+        .map((change) => change.head.branch);
+      return [...(task?.branch ? [task.branch] : []), ...declared];
+    },
+    workingBranches: (forgeHost, repository) =>
+      repos
+        .list()
+        .flatMap((repo) =>
+          repo.workingBranch && isRepository(repo.origin ?? undefined, forgeHost, repository)
+            ? [repo.workingBranch]
+            : [],
+        ),
+  });
+  tasks.onChange((change) => {
+    for (const taskId of change.removed) gitRoute.endpoint.revoke(taskId);
+    for (const taskId of change.taskIds) {
+      const status = tasks.get(taskId)?.status;
+      if (status === "done" || status === "dropped") gitRoute.endpoint.revoke(taskId);
+    }
   });
   const cardStore = new CardStore(db);
   const preferences = new ShellPreferencesService(settings, emit);
@@ -1587,6 +1628,7 @@ export async function createServices(
       return usageRoutes.stop(() => usage.usageReporter.stop().then(() => org.telemetry.stop()));
     },
     stopWorkPresentation: () => workPresentation.dispose(),
+    stopGitRoute: () => gitRoute.close(),
     supervisor,
     tasks,
     taskProtocol,
