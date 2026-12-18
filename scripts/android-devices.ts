@@ -38,11 +38,14 @@ export type AndroidShapeSpec = {
   /** The level the crew scene is meant to hold on a real phone of this shape (docs/android.md, "Crew scene levels"). */
   scene: SceneFloor;
   /**
-   * The lowest level the emulator run must keep. The emulator draws in software and takes 140 to 550 ms a frame, so every
+   * The lowest level the emulator run must keep. The emulator draws in software and takes 40 to 550 ms a frame, so every
    * shape steps down to Lean there; a run proves the scene steps down and settles, not the level a phone holds.
    */
   emulatorScene: SceneFloor;
-  /** The slowest 95th-percentile frame work, in microseconds, a window after warm-up may show: about twice the slowest measured. */
+  /**
+   * The slowest 95th-percentile frame work, in microseconds, a window after warm-up may show: about three times the slowest
+   * measured with no accessibility service listening (docs/android.md, "What a pass proves").
+   */
   workP95BudgetUs: number;
 };
 
