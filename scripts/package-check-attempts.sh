@@ -65,6 +65,18 @@ elif [[ "$1" == pacman && ( "$status" == 124 || "$status" == 137 ) ]]; then
       from=" from $fastest ($((fastest_speed / 1024)) KiB/s)"
     fi
   fi
+elif [[ "$1" == dnf ]]; then
+  # dnf moves to the next mirror its metalink lists only when a download
+  # fails, and its own floor, minrate, fails one only below 1000 bytes a
+  # second for its 30-second timeout. Alpha run 216's Fedora check read
+  # mirror.fcix.net at 20-50 KiB/s while the other mirrors served several
+  # MB/s, and ran past the limit on both attempts. So the retry, and only
+  # the retry, as with pacman, fails a download below 256 KiB a second for
+  # 30 seconds, and librepo takes it again from the next mirror. That floor
+  # sits several times above such a mirror and far below a healthy one, so
+  # a slow network still finishes rather than failing every mirror.
+  set -- "$1" --setopt=minrate=262144 "${@:2}"
+  from=" past mirrors slower than 256 KiB/s"
 fi
 printf 'package check: %s exited with status %s; retrying once%s (limit %s)\n' "$1" "$status" "$from" "$limit" >&2
 exec timeout --kill-after=5s "$limit" "$@"

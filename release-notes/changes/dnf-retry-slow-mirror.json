@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "dnf-retry-slow-mirror",
+      "reason": "Internal: the Linux package checks' dnf retry drops a mirror that sends less than 256 KiB a second, so a slow Fedora mirror no longer fails the Fedora check; the packages and the app are unchanged."
+    }
+  ]
+}
