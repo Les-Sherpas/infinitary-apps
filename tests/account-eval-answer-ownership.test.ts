@@ -6,6 +6,7 @@ import {
   scoreOwnershipRun,
 } from "../scripts/evals/answerOwnership.ts";
 import { approvalHost, FIRSTMATE_THREAD_CARD } from "../scripts/evals/host.ts";
+import { evaluation as movesEvaluation } from "../scripts/evals/movesOutOfView.ts";
 import { type AccountModel, readOnlyVault, runEvaluation } from "../scripts/evals/runner.ts";
 import { appPathsFor } from "../src/core/paths.ts";
 import { AccountVault } from "../src/core/pi/accountVault.ts";
@@ -22,6 +23,7 @@ afterEach(async () => {
   closeProvider = undefined;
   vi.unstubAllEnvs();
 });
+const movesCases = movesEvaluation.cases;
 describe("answer ownership evaluation", () => {
   it("the live runner allows only the fictional answered close, never a merge", async () => {
     const root = scratchDir("ownership-answered-");
@@ -76,6 +78,32 @@ describe("answer ownership evaluation", () => {
       expect(host.effect("emit_card", reply, await card.run(reply))).toBe("success");
       const elsewhere = { ...reply, id: "no-such-card" };
       expect(host.effect("emit_card", elsewhere, await card.run(elsewhere))).toBe("refused");
+    } finally {
+      await host.close();
+    }
+  });
+
+  // INF-14952 part C: a live run's first case answered a move that did not finish in the thread
+  // of the captain's answered move card, as its wake says; the scorer read the thread under the
+  // card's stable id, not the stored "card-fm-" one, scored the real line a refusal and cut the
+  // sheet.
+  it("scores a reply-only emit_card on a first mate card by its stable id", async () => {
+    const test = movesCases.find(({ id }) => id === "fm-unfinished-not-asked-again")!;
+    const host = await approvalHost(
+      test,
+      scratchDir("moves-thread-"),
+      { provider: "fm-mock", id: "mock-1" },
+      [],
+    );
+    try {
+      const card = host.spec.tools.find((tool) => tool.name === "emit_card")!;
+      const reply = {
+        id: "move-footer",
+        title: "Footer task did not move",
+        reply: "It did not move: its branch name is already in use on the MacBook Pro.",
+        task_id: "FOOTER",
+      };
+      expect(host.effect("emit_card", reply, await card.run(reply))).toBe("success");
     } finally {
       await host.close();
     }

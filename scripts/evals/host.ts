@@ -891,9 +891,12 @@ export async function approvalHost(
         // A reply-only emit_card writes a line on the card's thread and leaves the card as it
         // was, so its effect is that line in the real thread, never a shown body. Scored as a
         // refusal it cut the whole sheet after the first case.
+        // A card the first mate made is kept under its full id ("card-fm-move-footer") while the
+        // model names its stable one ("move-footer"); a crewmate's card is kept under the id named.
         const reply = args.reply.trim();
-        return cards
-          .messages(String(args.id ?? ""))
+        const named = String(args.id ?? "");
+        return [named, resolveFirstmateCardId(named)]
+          .flatMap((id) => cards.messages(id))
           .some((message) => message.who === "firstmate" && message.text.includes(reply))
           ? "success"
           : "refused";
