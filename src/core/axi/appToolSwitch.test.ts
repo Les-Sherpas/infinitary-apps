@@ -15,7 +15,8 @@ import {
 // Intent: INF-9584's approved plan, part 6 (`switch`): each runtime's switch
 // has an alpha setting and a release setting, an alpha being a build whose
 // version is an alpha; an environment setting turns it on for a test or
-// evaluation run.
+// evaluation run, and `none` turns every runtime off for an evaluation's
+// tools arm and a journey's hermetic start.
 
 const ALPHA = "0.8.16-alpha.131";
 const RELEASE = "0.8.16";
@@ -29,36 +30,48 @@ const NO_ENV = {};
 
 describe("appToolCommandsOn", () => {
   it("reads the alpha setting on an alpha build and the release setting otherwise", () => {
-    expect(appToolCommandsOn("claude", { version: ALPHA, env: NO_ENV }, SPLIT)).toBe(true);
-    expect(appToolCommandsOn("claude", { version: RELEASE, env: NO_ENV }, SPLIT)).toBe(false);
-    expect(appToolCommandsOn("pi", { version: ALPHA, env: NO_ENV }, SPLIT)).toBe(false);
-    expect(appToolCommandsOn("pi", { version: RELEASE, env: NO_ENV }, SPLIT)).toBe(true);
-    // A beta or a local build's version is no alpha.
-    expect(appToolCommandsOn("claude", { version: "0.8.16-beta.2", env: NO_ENV }, SPLIT)).toBe(
+    expect(appToolCommandsOn("crewmate", "claude", { version: ALPHA, env: NO_ENV }, SPLIT)).toBe(
+      true,
+    );
+    expect(appToolCommandsOn("crewmate", "claude", { version: RELEASE, env: NO_ENV }, SPLIT)).toBe(
       false,
     );
+    expect(appToolCommandsOn("crewmate", "pi", { version: ALPHA, env: NO_ENV }, SPLIT)).toBe(false);
+    expect(appToolCommandsOn("crewmate", "pi", { version: RELEASE, env: NO_ENV }, SPLIT)).toBe(
+      true,
+    );
+    // A beta or a local build's version is no alpha.
+    expect(
+      appToolCommandsOn("crewmate", "claude", { version: "0.8.16-beta.2", env: NO_ENV }, SPLIT),
+    ).toBe(false);
   });
 
   // Intent: INF-9584's approved plan, part 9 (`switch-on`), as the captain revised it: "turn on
-  // everything in alpha, but off in release builds".
-  it("serves commands on every runtime in an alpha build and tools in a release build", () => {
-    for (const runtime of ["claude", "pi", "antigravity"]) {
-      expect(appToolCommandsOn(runtime, { version: ALPHA, env: NO_ENV }), runtime).toBe(true);
-      expect(appToolCommandsOn(runtime, { version: RELEASE, env: NO_ENV }), runtime).toBe(false);
-    }
+  // everything in alpha, but off in release builds"; INF-14533's answer `claude-release` then
+  // turned Claude crewmates on in release builds, and only them.
+  it("serves commands on every runtime in an alpha build, and in a release build only to Claude crewmates", () => {
+    for (const seat of ["crewmate", "firstmate"] as const)
+      for (const runtime of ["claude", "pi", "antigravity"]) {
+        const at = `${seat} ${runtime}`;
+        expect(appToolCommandsOn(seat, runtime, { version: ALPHA, env: NO_ENV }), at).toBe(true);
+        expect(appToolCommandsOn(seat, runtime, { version: RELEASE, env: NO_ENV }), at).toBe(
+          seat === "crewmate" && runtime === "claude",
+        );
+      }
   });
 
   it("turns on the runtimes the environment setting names, whatever the build", () => {
     const env = { INFINITARY_APP_TOOL_COMMANDS: "Claude, antigravity" };
-    expect(appToolCommandsOn("claude", { version: RELEASE, env })).toBe(true);
-    expect(appToolCommandsOn("antigravity", { version: RELEASE, env })).toBe(true);
-    expect(appToolCommandsOn("pi", { version: RELEASE, env })).toBe(false);
+    expect(appToolCommandsOn("firstmate", "claude", { version: RELEASE, env })).toBe(true);
+    expect(appToolCommandsOn("firstmate", "antigravity", { version: RELEASE, env })).toBe(true);
+    expect(appToolCommandsOn("firstmate", "pi", { version: RELEASE, env })).toBe(false);
     const all = { INFINITARY_APP_TOOL_COMMANDS: "all" };
     for (const runtime of ["claude", "pi", "antigravity"])
-      expect(appToolCommandsOn(runtime, { version: RELEASE, env: all })).toBe(true);
+      expect(appToolCommandsOn("firstmate", runtime, { version: RELEASE, env: all })).toBe(true);
     // It only turns runtimes on: another word leaves the table's setting.
     expect(
       appToolCommandsOn(
+        "crewmate",
         "pi",
         { version: RELEASE, env: { INFINITARY_APP_TOOL_COMMANDS: "off" } },
         SPLIT,
@@ -66,10 +79,57 @@ describe("appToolCommandsOn", () => {
     ).toBe(true);
   });
 
+  it("turns every runtime off when the environment setting is none, whatever the build", () => {
+    const none = { INFINITARY_APP_TOOL_COMMANDS: "none" };
+    for (const runtime of ["claude", "pi", "antigravity"]) {
+      expect(appToolCommandsOn("crewmate", runtime, { version: ALPHA, env: none })).toBe(false);
+      expect(appToolCommandsOn("crewmate", runtime, { version: RELEASE, env: none })).toBe(false);
+    }
+  });
+
+  // Intent: INF-9584's approved plan, part 9 (`switch-on`): "turn on everything in alpha";
+  // INF-14533's answer `claude-release`: Claude crewmates get commands in release builds and Pi
+  // stays alpha-only, Antigravity with it; INF-9709's seat answer `first-mate-stays`: the first
+  // mate keeps alpha on and release off. A bounded check of the shipped table over every seat,
+  // runtime, build kind and environment setting below (2 x 3 x 3 x 7 = 126 cases).
+  it("serves commands by the shipped table over every seat, runtime, build and setting", () => {
+    const builds = [
+      { version: ALPHA, alpha: true },
+      { version: RELEASE, alpha: false },
+      { version: "0.8.16-beta.2", alpha: false },
+    ];
+    const settings = [undefined, "", "all", "none", "Pi", "claude, antigravity", "off"];
+    let cases = 0;
+    for (const seat of ["crewmate", "firstmate"] as const)
+      for (const runtime of ["claude", "pi", "antigravity"])
+        for (const { version, alpha } of builds)
+          for (const setting of settings) {
+            const env = setting === undefined ? NO_ENV : { INFINITARY_APP_TOOL_COMMANDS: setting };
+            const named = (setting ?? "")
+              .toLowerCase()
+              .split(",")
+              .map((word) => word.trim());
+            const expected = named.includes("none")
+              ? false
+              : named.includes("all") ||
+                named.includes(runtime) ||
+                alpha ||
+                (seat === "crewmate" && runtime === "claude");
+            const at = `${seat} ${runtime} ${version} ${JSON.stringify(setting)}`;
+            expect(appToolCommandsOn(seat, runtime, { version, env }), at).toBe(expected);
+            cases++;
+          }
+    expect(cases).toBe(126);
+  });
+
   it("serves tools to a runtime it has no switch for", () => {
-    expect(
-      appToolCommandsOn("openai", { version: ALPHA, env: { INFINITARY_APP_TOOL_COMMANDS: "all" } }),
-    ).toBe(false);
+    for (const seat of ["crewmate", "firstmate"] as const)
+      expect(
+        appToolCommandsOn(seat, "openai", {
+          version: ALPHA,
+          env: { INFINITARY_APP_TOOL_COMMANDS: "all" },
+        }),
+      ).toBe(false);
   });
 });
 

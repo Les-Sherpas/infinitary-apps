@@ -199,7 +199,7 @@ export function startHomeFirstmate({
     paths,
     platform: host.app.platform,
     appToolCommands: (backend) =>
-      appToolCommandsOn(backend, { version: host.app.version, env: process.env }),
+      appToolCommandsOn("firstmate", backend, { version: host.app.version, env: process.env }),
     ...(host.installedKeys ? { installedKeys: host.installedKeys } : {}),
     inbox,
     now: ticker.now,

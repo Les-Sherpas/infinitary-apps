@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "claude-crewmate-commands-release",
+      "kind": "improvement",
+      "area": "crewmates",
+      "title": "Claude crewmates use less of your allowance on the app's tools",
+      "body": "Claude crewmates now reach the app's own tools, such as reports, cards and task reads, as short commands in their shell instead of full tool descriptions, which alpha builds already did. Each step of their work sends the model less text. Pi and Antigravity crewmates and the first mate keep the tools they had.",
+      "noPicture": "Nothing on screen changes: crewmates show the same cards, reports and tasks.",
+      "noDocsSite": "No docs site page describes how a crewmate reaches the app's own tools.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

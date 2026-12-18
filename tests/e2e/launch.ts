@@ -593,6 +593,12 @@ export function hermeticEnv(input: {
     // the first mate, which with no signed-in model puts up a sign-in card
     // the journey never asked for. A spec names another level in `env`.
     INFINITARY_MEMORY_PRESSURE: "normal",
+    // Every runtime's crewmates and first mate are served the app's tools, not
+    // commands, unless the spec names another setting (docs/axi-commands.md,
+    // "The switch"): a journey runs at a release version, where Claude crewmates
+    // are served commands, and the stand-in models script tool calls. A spec
+    // that reads the shipped switch names an empty setting.
+    INFINITARY_APP_TOOL_COMMANDS: "none",
     // Every disk's free space is the spec's 200 GiB, never this computer's
     // own (docs/heavy-runs.md, "A disk filling"): a nearly full runner's Disk
     // low line lands among the lines a journey counts in Activity. A spec

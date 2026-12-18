@@ -22,8 +22,8 @@ import { ShellFiles } from "./shellFiles.ts";
 
 /**
  * Which way an evaluated crewmate reaches the app's tools (docs/account-evaluation.md, "Tools or
- * commands"): `tools`, as every crewmate is served today, or `commands`, with the switch
- * (src/core/axi/appToolSwitch.ts) turned on for every runtime by its environment setting.
+ * commands"): `tools` or `commands`, with the switch (src/core/axi/appToolSwitch.ts) turned off
+ * or on for every runtime by its environment setting.
  */
 export type ToolArm = "tools" | "commands";
 
@@ -33,15 +33,19 @@ export function toolArmOf(word: string | undefined): ToolArm {
   throw new Error(`Unknown tool arm ${word}: name tools or commands`);
 }
 
-/** The environment setting a commands arm runs under, which turns every runtime's switch on. */
-export const COMMANDS_ARM_ENV: Readonly<Record<string, string>> = {
-  [`${SETTING_PREFIXES[0]}${APP_TOOL_COMMANDS_SETTING}`]: "all",
+/** The environment setting each arm runs under: `none` serves every runtime tools, `all` commands. */
+export const ARM_ENV: Readonly<Record<ToolArm, Readonly<Record<string, string>>>> = {
+  tools: { [`${SETTING_PREFIXES[0]}${APP_TOOL_COMMANDS_SETTING}`]: "none" },
+  commands: { [`${SETTING_PREFIXES[0]}${APP_TOOL_COMMANDS_SETTING}`]: "all" },
 };
 
-/** The switch an isolated host reads in `arm`: the real switch, on for every runtime only in `commands`. */
+/**
+ * The switch an evaluated crewmate reads in `arm`: the real switch, with every runtime on in
+ * `commands` and off in `tools`, whatever the shipped table's release row says.
+ */
 export function armSwitch(arm: ToolArm): (backend: string) => boolean {
-  const env = arm === "commands" ? COMMANDS_ARM_ENV : {};
-  return (backend) => appToolCommandsOn(backend, { version: "evaluation", env });
+  return (backend) =>
+    appToolCommandsOn("crewmate", backend, { version: "evaluation", env: ARM_ENV[arm] });
 }
 
 /**
@@ -50,7 +54,7 @@ export function armSwitch(arm: ToolArm): (backend: string) => boolean {
  */
 export function applyToolArm(arm: ToolArm, env: NodeJS.ProcessEnv = process.env): void {
   for (const prefix of SETTING_PREFIXES) delete env[`${prefix}${APP_TOOL_COMMANDS_SETTING}`];
-  if (arm === "commands") Object.assign(env, COMMANDS_ARM_ENV);
+  Object.assign(env, ARM_ENV[arm]);
 }
 
 const current = new AsyncLocalStorage<ToolArm>();
