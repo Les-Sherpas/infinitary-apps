@@ -107,6 +107,9 @@ export function integrationsBrief(view: IntegrationsView): Record<string, unknow
     health: row.health,
     paused: row.paused,
     actionsOff: row.actions.filter((action) => !action.enabled).map((action) => action.name),
+    // The whole list, so a change to Use on starts from the projects it serves now.
+    ...(row.useOn ? { useOn: row.useOn } : {}),
+    ...(row.useOnUnread ? { useOnUnread: true } : {}),
   }));
 }
 
@@ -325,6 +328,9 @@ export const integrationLines = {
       );
       return (patch.name !== undefined && row.name !== old.name) ||
         (patch.paused !== undefined && row.paused !== old.paused) ||
+        (patch.useOn !== undefined &&
+          (row.useOnUnread !== old.useOnUnread ||
+            JSON.stringify(row.useOn ?? null) !== JSON.stringify(old.useOn ?? null))) ||
         switched
         ? { id: row.name }
         : null;

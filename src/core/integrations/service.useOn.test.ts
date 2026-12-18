@@ -1,5 +1,6 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { integrationLines } from "@shared/integrationActions";
 import { SLACK_MCP_ADDRESS } from "@shared/slack";
 import type { IntegrationAsk } from "@shared/writeAsk";
 import { describe, expect, it } from "vitest";
@@ -146,6 +147,28 @@ describe("Use on for a connection", () => {
     const line = service.rosterLine() ?? "";
     expect(line).toContain("Work notes (limited by Use on)");
     expect(line.split(USE_ON_ROSTER_WORDS)).toHaveLength(2);
+  });
+
+  it("shows the first mate a connection's projects and leaves a trail for each Use on change", () => {
+    // Review R1: the first mate reads the list before it replaces it, and
+    // each applied catalog change leaves a feed line (docs/orchestrator-contract.md).
+    const { service, row } = setup();
+    const line = integrationLines["integration-settings"];
+    const id = row("Work notes").id;
+    const before = service.view();
+    const limited = service.configure(id, { useOn: ["acme-api"] });
+    expect(line.trailOf([id, { useOn: ["acme-api"] }], limited, before)).toEqual({
+      id: "Work notes",
+    });
+    const brief = line.readValue(limited) as { integrations: Record<string, unknown>[] };
+    expect(brief.integrations.find((entry) => entry.name === "Work notes")?.useOn).toEqual([
+      "acme-api",
+    ]);
+    expect(brief.integrations.find((entry) => entry.name === "Notes")).not.toHaveProperty("useOn");
+    const same = service.configure(id, { useOn: ["acme-api"] });
+    expect(line.trailOf([id, { useOn: ["acme-api"] }], same, limited)).toBeNull();
+    const everywhere = service.configure(id, { useOn: null });
+    expect(line.trailOf([id, { useOn: null }], everywhere, same)).toEqual({ id: "Work notes" });
   });
 
   it("keeps a limit through Edit command and an unreadable connections record, which give the row a new reference", async () => {
