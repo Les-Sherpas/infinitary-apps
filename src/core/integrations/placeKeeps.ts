@@ -62,10 +62,15 @@ export class IntegrationPlaceKeeps {
 
   /**
    * The newest choice that stopped the place asking about the call `action`
-   * is named for, on the connection `ref`; a step's choice is not one.
+   * is named for, on the connection `ref`; a step's choice is not one. A
+   * view of many actions passes its one read of the choices (`RuleReads`).
    */
-  keptFor(ref: string, action: string): IntegrationPlaceKeep | undefined {
-    return (this.store.placeKeeps()[ref] ?? [])
+  keptFor(
+    ref: string,
+    action: string,
+    reads: Pick<IntegrationSettingsStore, "placeKeeps"> = this.store,
+  ): IntegrationPlaceKeep | undefined {
+    return (reads.placeKeeps()[ref] ?? [])
       .filter((kept) => kept.action === action && kept.tool === action)
       .reduce<IntegrationPlaceKeep | undefined>(
         (newest, kept) => (!newest || kept.at >= newest.at ? kept : newest),
