@@ -118,11 +118,9 @@ export function startHomeForges(options: {
     servers: forgeSignInServers({ ...forgeEndpoints, githubFetch: githubReads }),
     projectHosts: () =>
       repos
-        .list()
-        .flatMap((repo) =>
-          repo.host?.name && repo.host.kind !== "git"
-            ? [{ host: repo.host.name, kind: repo.host.kind }]
-            : [],
+        .hosts()
+        .flatMap(({ host }) =>
+          host?.name && host.kind !== "git" ? [{ host: host.name, kind: host.kind }] : [],
         ),
     // A host now known: its projects stamped plain Git hosts are its kind's.
     onSignedIn: (known) => repos.stampKnownHosts([known]),

@@ -276,6 +276,14 @@ export const WALKS: Record<string, { walks: string[]; reason: string }> = {
       walks: ["SCAN repos", "USE TEMP B-TREE FOR ORDER BY"],
       reason: "one row per project the captain adds",
     },
+  "SELECT id, name, path FROM repos ORDER BY added_at": {
+    walks: ["SCAN repos", "USE TEMP B-TREE FOR ORDER BY"],
+    reason: "one row per project the captain adds",
+  },
+  "SELECT id, origin, forge_kind, forge_host FROM repos ORDER BY added_at": {
+    walks: ["SCAN repos", "USE TEMP B-TREE FOR ORDER BY"],
+    reason: "one row per project the captain adds",
+  },
   "SELECT 1 FROM repos WHERE kind != 'personal' LIMIT 1": {
     walks: ["SCAN repos"],
     reason:
