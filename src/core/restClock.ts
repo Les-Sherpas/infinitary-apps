@@ -2,11 +2,12 @@
  * The background's clock for the looks it repeats every few seconds whatever
  * else runs (docs/architecture.md, "The rest clock"): the disk's idle reading,
  * pairing's look at this computer's network, the run's backup reads of its
- * stop and force-stop folders and the disk pause scan. Each wake of the
- * process costs about the same however little runs on it, so the looks share
- * one interval of `REST_STEP_MS` and a look repeating every `n` steps runs on
- * every `n`-th of them: looks due at one moment run on one wake. A look runs
- * at most its period after it joins, and every period after that.
+ * stop and force-stop folders, the disk pause scan and the crew's
+ * idle-client look. Each wake of the process costs about the same however
+ * little runs on it, so the looks share one interval of `REST_STEP_MS` and
+ * a look repeating every `n` steps runs on every `n`-th of them: looks due
+ * at one moment run on one wake. A look runs at most its period after it
+ * joins, and every period after that.
  *
  * A look that throws does not skip the others; every throw of a step is
  * raised once they all ran, as the separate timers they replace raised theirs.

@@ -89,11 +89,20 @@ function distinctFrom(token: string | undefined, from: string): boolean {
 
 /**
  * How long a Claude crewmate waits with nothing running before its client
- * process lets go (`letGoIdleClients`). Over 14 days of crewmate waits
- * between turns (median 5.3 minutes), 5 minutes let go of 84% of the
- * waiting time, and the provider's cache outlasts it.
+ * process lets go (`letGoIdleClients`). Each waiting client holds about
+ * 150 MB, which matters most when several finished crewmates wait at once;
+ * most waits between turns outlast a minute, so the next message usually
+ * waits for a client start, and the provider's hour-long cache outlasts
+ * the wait.
  */
-export const IDLE_CLIENT_MS = 5 * 60 * 1000;
+export const IDLE_CLIENT_MS = 60 * 1000;
+
+/**
+ * How often the idle-client job asks (`CrewWatch.startWatchdog`): a client
+ * goes at most this long after `IDLE_CLIENT_MS`. A whole number of the
+ * rest clock's steps (`REST_STEP_MS`), which wakes the process anyway.
+ */
+export const IDLE_CLIENT_LOOK_MS = 15 * 1000;
 
 export class CrewSessions {
   /** Each task's conversation opening here now (`resumeTask`), which a plain resume joins. */
