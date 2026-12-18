@@ -113,7 +113,7 @@ describe("PersonalExtensions keeps a project's panels' saved data", () => {
 
   // Review of the project panels change (unasked-words): a project runbook added before its
   // panels were asked about waits with more, so its panel's refusal names Allow, the step that
-  // asks; adding a project runbook again only switches it, with no card. A personal runbook's
+  // asks; adding a project runbook again only switches it, with no card. An added runbook's
   // panel still says to add its runbook again.
   it("names Allow for a project runbook's panel nobody agreed to", async () => {
     const h = await harness();
@@ -157,7 +157,7 @@ describe("PersonalExtensions keeps a project's panels' saved data", () => {
       const error = (id: string) =>
         service.snapshot().extensions.find((one) => one.id === id)?.error?.message;
       expect(error(listedId)).toBe(
-        `${listedId}: the captain has not agreed to this panel; Allow on its status mark asks them`,
+        `${listedId}: the captain has not agreed to this panel; Allow on its runbook's row in Settings, Runbooks asks them`,
       );
       expect(error("desk-reading")).toBe(
         "desk-reading: the captain has not agreed to this panel; add its runbook again to ask them",
