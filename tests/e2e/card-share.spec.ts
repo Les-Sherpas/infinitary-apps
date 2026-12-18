@@ -12,7 +12,7 @@ import { ShareStandIn } from "../share-page/standIn";
 import { bodyIn } from "./frames";
 import { launchApp } from "./launch";
 import { showCard, shownEntry, stageAtRest } from "./stack";
-import { commandSearch, pressWindowKey, runFromSearch } from "./windowKeys";
+import { commandSearch, focusOn, pressWindowKey, runFromSearch } from "./windowKeys";
 
 // INF-14427's plan, part 3: Share in a card's menu and as a command opens the Share panel; Create link is the only
 // press that sends; what leaves is read back from the share service and compared with the panel, and holds no hidden
@@ -230,7 +230,7 @@ test("Share opens the panel from the card's menu and the command, and Create lin
       await expect(bodyIn(panel(page)).locator("body")).not.toContainText(SELECTED);
       // Words in the title, which the card's markup marks as no part, and Tab moving on to Hide selected words.
       // The press above left focus on Hide selected words; it starts elsewhere so only Tab can bring it there.
-      await panel(page).locator("[data-share-hide-field]").focus();
+      await focusOn(panel(page).locator("[data-share-hide-field]"));
       const title = bodyIn(panel(page)).locator("[data-share-preview-title]");
       await title.evaluate((element, words) => {
         const node = element.firstChild;
