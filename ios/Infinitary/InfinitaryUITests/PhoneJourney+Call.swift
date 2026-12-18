@@ -69,7 +69,6 @@ extension PhoneJourney {
         try await callEndsItself()
         try await callFromKeys()
         try await callFromAnEmptyHome()
-        try await noCallFromAStableRelease()
         try await callWithoutTheMicrophone()
         try await callNotOffered()
     }
@@ -205,30 +204,6 @@ extension PhoneJourney {
         picture("call-no-microphone")
         let state = try await callState()
         XCTAssertEqual(state.opened, 6, "No call reached the voice")
-    }
-
-    /// The captain's "let's gate this to alpha builds for now": the same computer back on a stable release offers no call,
-    /// from the button or the keys, and offers it again on an alpha.
-    private func noCallFromAStableRelease() async throws {
-        let before = try await callState()
-        try await comeBack(as: "0.9.0")
-        XCTAssertTrue(callStart.waitForAbsence(timeout: 20), "A computer on a stable release offers no call")
-        noCallInTheBox("A computer on a stable release")
-        try await dismissKeyboardForProbe()
-        picture("call-not-offered")
-        try await pressPhoneKey("c", modifiers: [.command, .option], in: app)
-        XCTAssertFalse(callRow.waitForPresence(timeout: 3), "The keys start no call on a stable release")
-        XCTAssertFalse(app.staticTexts["call-problem"].exists, "The keys try no call on a stable release")
-        let after = try await callState()
-        XCTAssertEqual(after.opened, before.opened, "A stable release opens no voice")
-        try await comeBack(as: "0.9.0-alpha.1")
-        callIsOffered()
-    }
-
-    private func comeBack(as version: String) async throws {
-        _ = try await home("offline")
-        _ = try await home("call-build", body: version)
-        _ = try await home("online")
     }
 
     /// Send turning on for words in the box shows the phone takes changes by now, so Call is not missing only because the

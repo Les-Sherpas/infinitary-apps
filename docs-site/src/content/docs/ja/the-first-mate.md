@@ -15,7 +15,7 @@ source:
   "#talk-instead-of-typing":
     "3adc744187b46873"
   "#call-your-first-mate":
-    "c2b0ec240593a315"
+    "46c8283e108c757a"
   "#answer-it-on-a-card":
     "677d2fa50dbf1d37"
   "#the-whole-conversation":
@@ -124,6 +124,7 @@ Linux と Windows では、キーは右 Ctrl です。
 
 **通話を終了** を押すか、もう一度 ⌥⌘C を押すと電話が切れ、Esc で通話が終わることはありません。
 通話が切れたり始められなかったりしたときは、メッセージ欄の下の行に理由が表示され、次にすることのためのボタンも付きます。
+iPhone、iPad、Android のアプリも、コンピューターを経由して同じように一等航海士に電話をかけられます（[iPhone と iPad](/ja/iphone-and-ipad/#talk-to-your-first-mate)）。
 通話で何が誰に送られるかは、[コンピューターから送られるもの](/ja/what-leaves-your-computer/#calls-with-your-first-mate)で説明しています。
 
 ### カードで答える {#answer-it-on-a-card}

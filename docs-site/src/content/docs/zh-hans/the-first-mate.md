@@ -15,7 +15,7 @@ source:
   "#talk-instead-of-typing":
     "3adc744187b46873"
   "#call-your-first-mate":
-    "c2b0ec240593a315"
+    "46c8283e108c757a"
   "#answer-it-on-a-card":
     "677d2fa50dbf1d37"
   "#the-whole-conversation":
@@ -123,6 +123,7 @@ description: 你的大副是谁，它做什么、不做什么，如何与它交�
 
 点击“**结束通话**”或再按一次 ⌥⌘C 即可挂断；按 Esc 永远不会结束通话。
 如果通话中断或无法开始，消息框下方会有一行说明原因，并附带下一步操作的按钮。
+iPhone、iPad 和 Android 应用也以同样的方式经由你的电脑呼叫你的大副（[iPhone 和 iPad](/zh-hans/iphone-and-ipad/#talk-to-your-first-mate)）。
 通话会发送什么、发给谁，请参阅[哪些内容会离开你的电脑](/zh-hans/what-leaves-your-computer/#calls-with-your-first-mate)。
 
 ### 在卡片上回答 {#answer-it-on-a-card}

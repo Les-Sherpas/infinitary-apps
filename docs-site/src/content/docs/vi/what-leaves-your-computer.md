@@ -29,7 +29,7 @@ source:
   "#dictation":
     "50cb335e9e7c664b"
   "#calls-with-your-first-mate":
-    "5a16c3d96ba86241"
+    "0006a0d4f69ac57c"
   "#diagnostics-the-one-switch-that-sends-to-us":
     "485c88a310d6adaf"
   "#feedback-you-send":
@@ -175,6 +175,7 @@ Cuộc gọi là lần duy nhất giọng nói của bạn rời khỏi máy tí
 Trong lúc một cuộc gọi do bạn bắt đầu đang diễn ra, những gì bạn nói, tiêu đề, nội dung và các lựa chọn của thẻ trước mặt bạn, cùng các câu trả lời bằng lời của thuyền phó sẽ được gửi đến mô hình giọng nói trực tiếp bạn đã chọn, bằng đăng nhập hoặc khóa của chính bạn: đến xAI với Grok Voice, Google với Gemini, OpenAI với GPT-Live và GPT-Realtime, Amazon với Nova Sonic, hoặc OpenRouter, rồi OpenRouter chuyển tiếp đến xAI.
 Việc chọn một mô hình cũng thực hiện một cuộc gọi thử ngắn, gửi những lời cố định chứ không phải giọng nói của bạn.
 Không có gì được gửi đi cho đến khi bạn chấp nhận màn hình phê duyệt của nhà cung cấp đó trong Cài đặt → **Trí tuệ** → **Mô hình** → **Giọng nói trực tiếp**.
+Cuộc gọi từ điện thoại hoặc máy tính bảng của bạn gửi giọng nói của bạn đến máy tính của bạn qua cùng kết nối với mọi việc khác của thiết bị đó ([Các máy tính khác và điện thoại của bạn](#your-other-computers-and-your-phone)), rồi máy tính của bạn gửi tiếp đi.
 Infinitary giữ những lời đã nghe và đã nói dưới dạng chữ trên máy tính của bạn, và không bao giờ giữ âm thanh.
 Khóa Gemini ở lại trên máy tính của bạn, trong [Bí mật](/vi/secrets/), và Infinitary chỉ gửi khóa đến Google, để liệt kê các mô hình trực tiếp của Google và mở từng cuộc gọi.
 

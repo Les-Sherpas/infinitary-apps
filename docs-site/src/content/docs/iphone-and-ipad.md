@@ -147,6 +147,10 @@ Tap a photo waiting to be sent to see it full screen and go through the others t
 With a keyboard, press Tab in the box to reach the photos, Return to open one and Esc to close it.
 Your last messages and your first mate's replies show above the box.
 
+Press the phone beside the empty message box to call your first mate and talk out loud, in the live voice model picked on your computer ([Call your first mate](/the-first-mate/#call-your-first-mate)).
+The sound travels through your computer, and **Mute** and **End call** stay in reach on every tab.
+Leaving the app, or showing another computer, ends the call.
+
 ## Infinitary on your Home Screen
 
 Add Infinitary's widget to see what waits on you without opening the app.

@@ -15,7 +15,7 @@ source:
   "#talk-instead-of-typing":
     "3adc744187b46873"
   "#call-your-first-mate":
-    "c2b0ec240593a315"
+    "46c8283e108c757a"
   "#answer-it-on-a-card":
     "677d2fa50dbf1d37"
   "#the-whole-conversation":
@@ -123,6 +123,7 @@ Mientras dura la llamada:
 
 Para colgar, presiona **Colgar** o ⌥⌘C otra vez; Esc nunca termina una llamada.
 Si una llamada se corta o no puede empezar, una línea bajo el cuadro de mensaje dice por qué, con un botón para lo que puedes hacer a continuación.
+Las apps de iPhone, iPad y Android llaman a tu primer oficial de la misma forma, a través de tu computadora ([iPhone y iPad](/es/iphone-and-ipad/#talk-to-your-first-mate)).
 Qué envía una llamada, y a quién, está en [Lo que sale de tu computadora](/es/what-leaves-your-computer/#calls-with-your-first-mate).
 
 ### Responder en una tarjeta {#answer-it-on-a-card}

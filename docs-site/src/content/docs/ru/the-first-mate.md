@@ -15,7 +15,7 @@ source:
   "#talk-instead-of-typing":
     "3adc744187b46873"
   "#call-your-first-mate":
-    "c2b0ec240593a315"
+    "46c8283e108c757a"
   "#answer-it-on-a-card":
     "677d2fa50dbf1d37"
   "#the-whole-conversation":
@@ -123,6 +123,7 @@ description: Кто такой ваш старпом, что он делает �
 
 Чтобы положить трубку, нажмите **Завершить звонок** или ещё раз ⌥⌘C; Esc никогда не завершает звонок.
 Если звонок оборвался или не может начаться, строка под полем сообщения объясняет почему и предлагает кнопку для следующего шага.
+Приложения для iPhone, iPad и Android звонят старпому так же — через ваш компьютер ([iPhone и iPad](/ru/iphone-and-ipad/#talk-to-your-first-mate)).
 Что отправляет звонок и кому — на странице [Что покидает ваш компьютер](/ru/what-leaves-your-computer/#calls-with-your-first-mate).
 
 ### Отвечать на карточке {#answer-it-on-a-card}

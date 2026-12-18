@@ -29,7 +29,7 @@ source:
   "#dictation":
     "50cb335e9e7c664b"
   "#calls-with-your-first-mate":
-    "5a16c3d96ba86241"
+    "0006a0d4f69ac57c"
   "#diagnostics-the-one-switch-that-sends-to-us":
     "485c88a310d6adaf"
   "#feedback-you-send":
@@ -175,6 +175,7 @@ Infinitary 每隔幾小時，會從發布版本的地方檢查有沒有更新的
 在你發起的通話期間，你說的話、你面前卡片的標題、文字和選項，以及你的大副的語音回覆，會憑你自己的登入或金鑰傳送給你選擇的即時語音模型：Grok Voice 傳送到 xAI，Gemini 傳送到 Google，GPT-Live 和 GPT-Realtime 傳送到 OpenAI，Nova Sonic 傳送到 Amazon，或是傳送到 OpenRouter，再由它轉交給 xAI。
 選擇模型時也會進行一次簡短的測試通話，傳送的是固定的文字，而不是你的聲音。
 在你於設定 → **智慧** → **模型** → **即時語音** 中接受該供應商的核准畫面之前，什麼都不會傳送。
+從手機或平板電腦發起的通話，會透過與它其他工作相同的連線，把你的聲音傳到你的電腦（[你的其他電腦和手機](#your-other-computers-and-your-phone)），再由你的電腦轉送出去。
 Infinitary 會把通話中聽到和說出的話以文字保存在你的電腦上，絕不保存聲音。
 Gemini 金鑰留在你電腦上的[機密](/zh-hant/secrets/)中，Infinitary 只把它傳送給 Google，用來列出其即時模型和開啟每次通話。
 

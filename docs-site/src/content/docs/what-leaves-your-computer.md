@@ -136,6 +136,7 @@ A call is the one time your voice leaves your computer.
 While a call you started is on, what you say, the title, words and choices of the card in front of you, and your first mate's spoken replies go to the live voice model you picked, with your own sign-in or key: to xAI for Grok Voice, Google for Gemini, OpenAI for GPT-Live and GPT-Realtime, Amazon for Nova Sonic, or OpenRouter, which passes them on to xAI.
 Picking a model also holds one short test call, which sends fixed words, not your voice.
 Nothing goes until you accept that provider's approval screen in Settings → **Intelligence** → **Models** → **Live voice**.
+A call from your phone or tablet sends your voice to your computer over the same connection as the rest of its work ([Your other computers and your phone](#your-other-computers-and-your-phone)), and your computer sends it on.
 Infinitary keeps the words heard and said as text on your computer, and never keeps the sound.
 A Gemini key stays on your computer in [Secrets](/secrets/), and Infinitary sends it only to Google, to list its live models and to open each call.
 

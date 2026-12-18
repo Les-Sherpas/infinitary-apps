@@ -4,7 +4,7 @@
       "id": "call-keeps-first-word",
       "kind": "fix",
       "area": "firstmate",
-      "title": "Alpha only: calls keep the first word of each reply on USB speakers and sound adapters",
+      "title": "Calls keep the first word of each reply on USB speakers and sound adapters",
       "body": "Some USB speakers, sound adapters and headsets switch off in quiet moments and need about half a second to switch on again, so the start of each spoken reply was lost. A call now plays a very low hum under the voice from start to end that keeps the device on; it is too low to hear on ordinary speakers.",
       "noPicture": "The change is in what the call plays, not in anything on screen.",
       "noDocsSite": "Calls and Live voice are in alpha builds only; the docs site covers them once they are public.",
