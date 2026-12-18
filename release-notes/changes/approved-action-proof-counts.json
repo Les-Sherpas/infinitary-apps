@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "approved-action-proof-counts",
+      "kind": "fix",
+      "area": "crewmates",
+      "title": "A careful change's proof counts an action you approved once",
+      "body": "When you approve one exact action for a careful change's live proof, such as one upload, the crewmate records what that run showed under the same approval. Before, the result could not count until you approved the same check a second time, though nothing needed to run again.",
+      "noPicture": "This changes what the task's proof record accepts, not how any view looks.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
