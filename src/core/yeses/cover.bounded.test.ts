@@ -788,36 +788,51 @@ describe("a group press and its standing rule", () => {
     expect(cases).toBe(6 * (4 * 2 + 10 * 4 + 20 * 8));
   });
 
-  it("G2: after any two presses, an added tool follows its group only when allowed and not destructive or a send, and a reworded tool asks", () => {
+  /*
+   * G2's rule, from the captain's answer "Yes: it takes its group's rule at
+   * once" and the plan's "a reworded tool asks again": a tool the server
+   * adds takes its group's standing rule, Always allowed or asking, at once
+   * and keeps it until a press on its own group or its own line sets it, so
+   * a press on another group changes nothing for it; never when destructive
+   * or a send; and a tool that was there at a press asks once reworded.
+   */
+  it("G2: after any two presses, a tool added before or after the second follows its group only when allowed and not destructive or a send, and a reworded tool asks", () => {
     let cases = 0;
     for (const first of PRESSES)
       for (const second of PRESSES) {
         const f = tracker(KINDS);
-        for (const press of [first, second])
+        const press = (one: { effect: (typeof EFFECTS)[number]; allowed: boolean }) => {
           try {
-            f.service.setGroupRule("mcp-tracker", press.effect, press.allowed);
+            f.service.setGroupRule("mcp-tracker", one.effect, one.allowed);
           } catch {
             // A refused press changes nothing, which G1 owns.
           }
+        };
+        press(first);
+        for (const kind of KINDS) f.actions.push(tool(kind, `between_${kind}`));
+        press(second);
         // A group's standing rule is its last press that went: sends never go allowed.
         const allowedNow = (effect: string) => {
           const last = [first, second]
-            .filter((press) => press.effect === effect && !(press.allowed && effect === "sends"))
+            .filter((one) => one.effect === effect && !(one.allowed && effect === "sends"))
             .at(-1);
           return last?.allowed === true;
         };
         for (const [i, spec] of [...f.actions].entries())
-          f.actions[i] = {
-            ...spec,
-            description: `${spec.description} Now also archives.`,
-          };
+          if (i < KINDS.length)
+            f.actions[i] = {
+              ...spec,
+              description: `${spec.description} Now also archives.`,
+            };
         for (const kind of KINDS) f.actions.push(tool(kind, `added_${kind}`));
         const rules = f.rules();
         const label = JSON.stringify({ first, second });
         cases++;
         for (const kind of KINDS) {
           const follows = kind !== "destroy" && kind !== "send" && allowedNow(EFFECT_OF[kind]);
-          expect(rules[`added_${kind}`], `${label} added ${kind}`).toBe(follows ? "allow" : "ask");
+          const want = follows ? "allow" : "ask";
+          expect(rules[`between_${kind}`], `${label} added between ${kind}`).toBe(want);
+          expect(rules[`added_${kind}`], `${label} added ${kind}`).toBe(want);
         }
         for (const [i, kind] of KINDS.entries())
           expect(rules[`${kind}_${i}`], `${label} reworded ${kind}`).toBe("ask");

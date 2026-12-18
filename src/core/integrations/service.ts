@@ -1139,7 +1139,7 @@ Do not repeat this call; read ${name} to check what happened first.`
     expected?: string,
   ): IntegrationsView {
     const row = this.byId(id);
-    const press = { effect, allowed, expected, name: this.viewOf(row).name };
+    const press = { effect, allowed, expected, name: this.names.rowName(row) };
     pressGroup(this.options.store, this.yeses, row, press);
     const view = this.changed();
     this.options.ruleChanged?.();

@@ -10,7 +10,8 @@ import type { IntegrationGroupRule } from "./store";
  * group's rule at once"). Every action keeps its own rule: a tool the
  * connection listed at a press, or that a press on its own rule set since,
  * is known, and a known tool never follows the group, so rewording it or
- * setting it apart asks as before.
+ * setting it apart asks as before. A press on another group leaves a tool
+ * that follows its own group's rule following it.
  */
 
 /** Whether an action belongs to the actions a group press sets. */
@@ -33,23 +34,26 @@ export function groupFollows(
 }
 
 /**
- * The standing rule after a group press: every action the connection lists
- * now becomes known, and the effect joins or leaves the allowed groups;
- * undefined once no group is allowed, since then no tool follows any.
+ * The standing rule after a group press: the effect joins or leaves the
+ * allowed groups, and the pressed effect's actions become known. An action
+ * of another effect becomes known only where it does not follow its group
+ * now, so a tool that took its group's rule keeps it through a press on
+ * another line. Undefined once no group is allowed, since then no tool
+ * follows any.
  */
 export function afterGroupPress(
   rule: IntegrationGroupRule | undefined,
   actions: readonly IntegrationActionSpec[],
   effect: IntegrationEffect,
   allowed: boolean,
-  at: number,
 ): IntegrationGroupRule | undefined {
   const allow = (rule?.allow ?? []).filter((kept) => kept !== effect);
   if (allowed && effect !== "sends") allow.push(effect as IntegrationGroupEffect);
   if (allow.length === 0) return undefined;
   const known = new Set(rule?.known ?? []);
-  for (const spec of actions) known.add(spec.name);
-  return { allow: allow.sort(), known: [...known].sort(), at };
+  for (const spec of actions)
+    if (spec.effect === effect || !groupFollows(rule, spec)) known.add(spec.name);
+  return { allow: allow.sort(), known: [...known].sort() };
 }
 
 /**

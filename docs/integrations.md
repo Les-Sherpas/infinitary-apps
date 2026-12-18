@@ -88,7 +88,7 @@ It has no sign-in, and a packaged build never connects it.
 ## The rules
 
 Which yes lets a call go without a card is decided by the one check every outside write passes (`primitives/cards-and-consent.md`, "What a yes covers").
-Every action of every new or existing connection starts at Asks you (`ask`), including reads (the captain's accepted INF-950 plan), except where the connection's place asks the person itself.
+Every action of every new or existing connection starts at Asks you (`ask`), including reads (the captain's accepted INF-950 plan), except where the connection's place asks the person itself or the action follows its group's standing rule ("Group rules").
 Always allowed (`allow`) runs it without a card; Off (`never`) refuses it.
 A binding whose place puts its own question to the person before reading or changing what others own or see declares it (`IntegrationBinding.asksItself`: the place's name and the effects it asks about); Google does, with reads and changes, and GitHub and MCP servers do not, since no MCP server's question is relayed (INF-10361, the captain's answer "Reads and changes: Infinitary asks only before sends").
 Those actions start at Always allowed on new and existing connections, drawn in Settings as Google asks, so Infinitary shows no card and Google's question ("Google") is the only one; there is no new rule value.
@@ -150,9 +150,9 @@ The minus only puts the card aside: the ask and its row remain pending, with no 
 The click takes the ask before running it, and the existing `write-answered` steer delivers the outcome once, including refusals.
 The first mate's explicit button choice closes the card's row and takes its ask in the same transaction; its outcome is a `write-answered` wake on the durable inbox, named once by the ask, and an approved call runs as the first mate's own.
 Putting that card aside leaves its row and ask open and sends no outcome wake.
-Grants live in `action-approvals.json` beside the older strict `settings.json`, keyed by connection reference and action, and bound to the action's description and effect.
+Grants live in `action-approvals.json` beside the older strict `settings.json`, keyed by connection reference and action, and bound to the action's description, effect and destructive mark.
 A missing or unreadable grant file asks again; an existing connection has no grant until the captain chooses one.
-Settings changes, removing or replacing a connection, signing in as another account, or changing an MCP tool's description or read-only mark end Always allow; what an action `offers` now, such as a server's resource addresses, is not part of it ("MCP servers").
+Settings changes, removing or replacing a connection, signing in as another account, or changing an MCP tool's description, read-only mark or destructive mark end Always allow; what an action `offers` now, such as a server's resource addresses, is not part of it ("MCP servers").
 MCP refreshes its declarations before the grant check, including on a restarted server; invalidated grants are forgotten, so changing a tool back cannot revive them.
 A connection only signed out, or missing from one read, as GitHub is on a moved first mate until the captain signs in there again, keeps its Always allow and its places (`reconcileRows`): its reference stays in `connections.json`, and its actions are checked against them once it is back.
 Always allow here's places live apart, in `place-approvals.json`, keyed by connection reference and action, at most `PLACES_PER_ACTION` per action, each bound to the action's signature and rule mark as a task's allowance is (`IntegrationPlaceGrant`, `IntegrationYeses`); `IntegrationsService` is their one writer.
@@ -701,13 +701,14 @@ A send reaches other people, so the Sends line only sets its actions to Asks you
 An MCP tool the server marks destructive (`destructiveHint` and not read-only) shows a Destructive badge on its own line, the group's line counts it as keeping its own rule, and no press sets it; the mark lives in `mcp-destructive.json` beside `mcp.json`, which an older build reads unchanged.
 A press checks a local MCP command's revision as a single rule does, writes `action-approvals.json`, `chosen-asks.json` and `rule-marks.json` once each however many actions it sets, pushes the view once, and adds one Activity line naming the count, such as Changed approval for Tracker's 112 reads to Always allowed.
 As a single rule's change does, it ends every task's Allow for this task on the actions it set.
-A press also keeps a standing group rule in `group-rules.json`, by connection reference: the effects set to Always allowed, and every action the connection listed at the press (`known`).
+A press also keeps a standing group rule in `group-rules.json`, by connection reference: the effects set to Always allowed, and the actions whose own rule decides (`known`): every action of the pressed group, and every other action that does not follow its group's standing rule at that moment, so a tool that took its group's rule keeps it through a press on another line.
 A tool the place adds later, so in no `known`, takes its group's standing rule at once unless it is destructive or a send (the captain's answer "Yes: it takes its group's rule at once"); a call it lets go is audited with the approval `group`.
 A known tool keeps its own rule: a later press on its own rule or switch adds it to `known` if it is not there, so it leaves the group for good, and a tool the place rewords loses its grant as any does and asks again, since it was known.
 Pressing a group to Asks you removes it from the standing rule, so a tool added after asks; signing in again forgets the connection's group rules, and removing or replacing the connection drops them.
 An unreadable `group-rules.json` reads as no group rule, so such a tool asks; an older build never reads it.
 The one check reads the group rule after the action's own rule and before a place's own question (`cover`, `src/core/yeses/outsideYeses.ts`), and an unsafe data reader's calls never read it ("A reader's integrations").
-A connection with more than `ACTIONS_SHOWN_OPEN` actions starts with its groups folded under a Find an action field, whose words narrow every group to the actions whose name or label holds them and open the groups that still have one; the field only filters what is shown, and a group press still sets the whole group.
+A connection with more than `ACTIONS_SHOWN_OPEN` actions starts with its groups folded.
+A Find an action field shows whenever a group line holds several actions; its words narrow every group to the actions whose name or label holds them and open the groups that still have one; the field only filters what is shown, and a group press still sets the whole group.
 A home without this change sends no `groupRules`, and Settings then draws each action on its own line as before.
 
 ## Settings -> Integrations

@@ -165,9 +165,9 @@ test("reads Mixed when one action differs, and a press on Mixed allows the group
       : action,
   );
   const f = await settingsOn(tracker(list, ["reads"]));
-  // Ten actions: every group starts open, with no find field.
+  // Ten actions: every group starts open, and Find an action shows since a group holds several.
   await expect.element(page.getByText("Get issue", { exact: true })).toBeVisible();
-  expect(document.querySelector("[data-integration-find]")).toBeNull();
+  await expect.element(page.getByRole("textbox", { name: "Find an action" })).toBeVisible();
   await userEvent.click(page.getByRole("button", { name: "Reads: Mixed: 3 of 4 allowed" }));
   await expect.poll(() => f.requests()).toEqual([["mcp-tracker", "reads", true, REVISION]]);
 });

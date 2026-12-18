@@ -112,6 +112,18 @@ describe("group rules on a 280-tool server", () => {
     );
   });
 
+  it("names in its Activity line only the reads that are on, when one is Off", async () => {
+    const f = await tracker();
+    f.service.configure(f.id, { actions: { get_issue: false } });
+    const before = f.service.view();
+    const after = f.service.setGroupRule(f.id, "reads", true, f.revision());
+    const line = ACTIONS["integration-group-rule"];
+    const trail = line.trailOf?.([f.id, "reads", true], after, before);
+    expect(trail && line.done(trail as never)).toBe(
+      "Changed approval for Tracker's 111 reads to Always allowed",
+    );
+  });
+
   it("sets the 112 creates and updates on Changes and leaves the 56 deletes asking, marked destructive", async () => {
     const f = await tracker();
     f.service.setGroupRule(f.id, "changes", true, f.revision());

@@ -36,14 +36,13 @@ const GROUP_RULES_FILE = "group-rules.json";
 /**
  * A connection's standing group rules (docs/integrations.md, "Group
  * rules"): the effects whose group line the captain set to Always allowed,
- * and every action name the connection listed at a group press or that a
- * press on its own rule set since (`known`). A tool the server adds later
+ * and the action names whose own rule decides (`known`, set by
+ * `afterGroupPress` and `afterActionPress`). A tool the server adds later
  * is in no `known`, so it takes its group's rule; a known one keeps its own.
  */
 const groupRuleSchema = z.strictObject({
   allow: z.array(integrationGroupEffectSchema),
   known: z.array(z.string().min(1).max(48)),
-  at: z.number(),
 });
 export type IntegrationGroupRule = z.infer<typeof groupRuleSchema>;
 

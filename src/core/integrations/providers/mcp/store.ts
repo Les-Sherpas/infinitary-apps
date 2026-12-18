@@ -29,7 +29,11 @@ const noResourcesSchema = z.object({ servers: z.array(z.string().min(1).max(48))
  * It is there only while some tool carries the mark. A missing or unreadable
  * file marks none until the server's next listing marks them again; every
  * yes binds the mark (`actionSignature`), so a yes kept while it was
- * missing ends when it comes back.
+ * missing ends when it comes back. While it is missing, a tool no group or
+ * action press made known is unmarked and can follow a standing Changes
+ * rule (`groupFollows`), so `write` saves it before `mcp.json`. An older
+ * build's listing still saves a new tool without its mark, until this
+ * build lists the server again.
  */
 const DESTRUCTIVE_FILE = "mcp-destructive.json";
 const destructiveSchema = z
@@ -162,10 +166,13 @@ export class McpServerStore {
   }
 
   /**
-   * Write `mcp.json` whole, then the mark files (or remove each when nothing
-   * is marked), each never readable by anyone else even mid-write. They are
-   * not written as one: a stop between them leaves an earlier mark file,
-   * which the next listing writes again.
+   * Write the destructive mark file, then `mcp.json` whole, then the
+   * no-resources mark file (or remove each mark file when nothing is
+   * marked), each never readable by anyone else even mid-write. They are not
+   * written as one: a stop between them leaves an earlier file, which the
+   * next listing writes again. The destructive marks go first, so a stop
+   * leaves a newly listed destructive tool marked, asking, never following
+   * a group's standing rule unmarked.
    */
   write(servers: readonly McpSavedServer[]): void {
     mkdirSync(this.root, { recursive: true, mode: 0o700 });
@@ -178,11 +185,11 @@ export class McpServerStore {
       ...server,
       tools: server.tools.map(({ destructive: _destructive, ...tool }) => tool),
     }));
+    if (destructive.length > 0) this.writeWhole(DESTRUCTIVE_FILE, { servers: destructive });
+    else rmSync(join(this.root, DESTRUCTIVE_FILE), { force: true });
     this.writeWhole(MCP_FILE, { servers: kept });
     if (marked.length > 0) this.writeWhole(NO_RESOURCES_FILE, { servers: marked });
     else rmSync(join(this.root, NO_RESOURCES_FILE), { force: true });
-    if (destructive.length > 0) this.writeWhole(DESTRUCTIVE_FILE, { servers: destructive });
-    else rmSync(join(this.root, DESTRUCTIVE_FILE), { force: true });
   }
 
   private writeWhole(name: string, value: unknown): void {

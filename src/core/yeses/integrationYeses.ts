@@ -171,7 +171,7 @@ export class IntegrationYeses {
     allowed: boolean,
   ): void {
     const all = this.store.groupRules();
-    const next = afterGroupPress(all[ref], actions, effect, allowed, this.now());
+    const next = afterGroupPress(all[ref], actions, effect, allowed);
     if (next) all[ref] = next;
     else if (all[ref]) delete all[ref];
     else return;

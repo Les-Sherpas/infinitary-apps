@@ -391,8 +391,9 @@ export const integrationLines = {
     trailOf: ([id, effect], result, before) => {
       const group = (view: unknown) => {
         const row = (view as IntegrationsView).integrations.find((entry) => entry.id === id);
+        // Off actions read Never whatever the press set, so the line counts the ones that are on, as the group line does.
         const actions = row?.actions.filter(
-          (action) => action.effect === effect && !action.destructive,
+          (action) => action.effect === effect && !action.destructive && action.enabled,
         );
         return row && actions ? { row, actions } : undefined;
       };

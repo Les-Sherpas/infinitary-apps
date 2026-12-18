@@ -20,10 +20,11 @@ import { ruleWords } from "./IntegrationRule";
 const ORDER: readonly IntegrationEffect[] = ["reads", "changes", "sends"];
 
 /**
- * Past this many actions a connection's groups start folded and a find
- * field narrows them: about two screens of action lines, where reaching the
- * Changes line otherwise meant scrolling past every read. Below it every
- * group starts open, as the actions drew before.
+ * Past this many actions a connection's groups start folded: about two
+ * screens of action lines, where reaching the Changes line otherwise meant
+ * scrolling past every read. Below it every group starts open, as the
+ * actions drew before. The find field shows whenever a group line holds
+ * several actions, whatever the count.
  */
 export const ACTIONS_SHOWN_OPEN = 40;
 
@@ -82,11 +83,12 @@ export function GroupedActions({
     effect,
     actions: integration.actions.filter((action) => action.effect === effect),
   })).filter((group) => group.actions.length > 0);
-  const finding = find.trim() !== "";
-  const shown = integration.actions.filter((action) => matches(action, find));
+  const findable = groups.some((group) => group.actions.length > 1);
+  const finding = findable && find.trim() !== "";
+  const shown = finding ? integration.actions.filter((action) => matches(action, find)) : [];
   return (
     <>
-      {many && (
+      {findable && (
         <li className="fm-integrations-find" data-integration-find={integration.id}>
           <label className="fm-integrations-find-label" htmlFor={findId}>
             {m.settingsIntegrationsFind()}
@@ -100,7 +102,7 @@ export function GroupedActions({
         </li>
       )}
       {groups.map(({ effect, actions }) => {
-        const visible = actions.filter((action) => matches(action, find));
+        const visible = finding ? actions.filter((action) => matches(action, find)) : actions;
         if (actions.length === 1)
           return visible.map((action) => (
             <Fragment key={action.name}>{renderAction(action)}</Fragment>
