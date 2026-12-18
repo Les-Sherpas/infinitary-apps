@@ -1105,11 +1105,14 @@ test("a heavy run waiting in line when its task moves keeps its place, and its c
       expect(
         servedWords(
           app,
-          NOTICE_WORDS["computer-move-ended"]({
-            kind: "computer-move-ended",
-            computer: MINI,
-            runs: [movedRun],
-          }),
+          NOTICE_WORDS["computer-move-ended"](
+            {
+              kind: "computer-move-ended",
+              computer: MINI,
+              runs: [movedRun],
+            },
+            { ways: [], text: "" },
+          ),
         ),
       ).toBe(1);
     });
@@ -1172,12 +1175,15 @@ test("a heavy run that left the line for a move the captain cancels gets its pla
       expect(
         servedWords(
           app,
-          NOTICE_WORDS["computer-move-ended"]({
-            kind: "computer-move-ended",
-            computer: HERE.this,
-            stayed: { to: MINI },
-            runs: [movedRun],
-          }),
+          NOTICE_WORDS["computer-move-ended"](
+            {
+              kind: "computer-move-ended",
+              computer: HERE.this,
+              stayed: { to: MINI },
+              runs: [movedRun],
+            },
+            { ways: [], text: "" },
+          ),
         ),
       ).toBe(1);
       await expect
