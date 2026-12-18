@@ -135,8 +135,11 @@ export interface ForgeApi {
   readonly pageParam?: string;
   /** Parse and check a request; throws `ForgeError("refused")` naming the rule it broke. */
   route(method: string, raw: string, bodyBytes?: number): ApiRoute;
-  /** The next page's relative path from a `Link` header, only where `route` would take it. */
-  nextPath(link: string | null): string | null;
+  /**
+   * The next page's relative path from a `Link` header, only where `route`
+   * would take it. `from` is the path whose answer carried the header.
+   */
+  nextPath(link: string | null, from?: string): string | null;
   call(
     method: ApiReadMethod | ApiWriteMethod,
     path: string,
@@ -563,10 +566,29 @@ export function parseApiRequest(
   };
 }
 
+/**
+ * GitHub's next page, spelled on the project's own path when it continues a
+ * read of the project's own listing. GitHub names that page by the
+ * repository's number (`/repositories/{id}/...`), which `parseApiRequest`
+ * never routes as the project's own, so an unsafe data reader, which reads
+ * only its own project, would be refused the page it was handed. The link
+ * answers a read of the project's own path, so its number is the project's;
+ * it maps only when it names the same listing (`rest`), and every other
+ * link is handed back as GitHub gave it.
+ */
 export function nextPagePath(
   link: string | null,
   apiBase: string,
   project: ApiProject | null,
+  from?: string,
 ): string | null {
-  return nextPageOf(link, apiBase, (method, raw) => parseApiRequest(method, raw, project));
+  const next = nextPageOf(link, apiBase, (method, raw) => parseApiRequest(method, raw, project));
+  if (next === null || project === null || from === undefined) return next;
+  const byNumber = /^\/repositories\/\d+\/([^?]+)(\?.*)?$/.exec(next);
+  if (!byNumber) return next;
+  const [, rest = "", query = ""] = byNumber;
+  const asked = parseApiRequest("GET", from, project);
+  if (!asked.own || asked.rest !== rest) return next;
+  const own = `/repos/${encodeURIComponent(project.owner)}/${encodeURIComponent(project.name)}`;
+  return parseApiRequest("GET", `${own}/${rest}${query}`, project).path;
 }
