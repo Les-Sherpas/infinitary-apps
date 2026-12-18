@@ -12,6 +12,8 @@ source:
     "0b427edae1f8b233"
   "#your-other-computers-and-your-phone":
     "e58b76ef31690fec"
+  "#whether-card-links-are-open":
+    "103701228aecdfc3"
   "#integrations-you-connect":
     "dd7b886dec3befd4"
   "#decision-models-you-turn-on":
@@ -27,7 +29,7 @@ source:
   "#dictation":
     "50cb335e9e7c664b"
   "#diagnostics-the-one-switch-that-sends-to-us":
-    "c7df588e2337db43"
+    "485c88a310d6adaf"
   "#feedback-you-send":
     "76ea584a5bb6d80a"
   "#a-report-you-send-from-your-phone":
@@ -85,6 +87,11 @@ Réglages → **Appareils** indique comment ils le trouvent.
 Une connexion que vous saisissez pour un autre ordinateur va une fois à cet ordinateur.
 L’ordinateur où vit votre second n’en garde aucune copie.
 Voir [Vos autres ordinateurs](/fr/your-other-computers/).
+
+## Si les liens de cartes sont ouverts {#whether-card-links-are-open}
+
+Le menu **⋯** d’une carte peut demander à notre service de partage s’il accepte des liens de cartes, sans rien transporter de la carte.
+Il ne le demande jamais tant que la règle `disableCardSharing` d’un administrateur est active ; voir [Gérer Infinitary dans votre organisation](/fr/manage-in-your-organization/).
 
 ## Les intégrations que vous connectez {#integrations-you-connect}
 
@@ -163,7 +170,7 @@ La première fois que vous l’utilisez, elle demande avant de télécharger une
 ## Diagnostics, le seul interrupteur qui nous envoie quelque chose {#diagnostics-the-one-switch-that-sends-to-us}
 
 Réglages → **Général** → **Partage** contient l’interrupteur **Diagnostics**.
-C’est le seul interrupteur qui nous envoie quoi que ce soit ; sans lui, seuls nous parviennent la mention « première du jour » et « première du mois » de la recherche de mises à jour ci-dessus, que **Partage** décrit aussi, et un signalement que vous envoyez depuis votre téléphone (ci-dessous).
+C’est le seul interrupteur qui nous envoie quoi que ce soit ; sans lui, seuls nous parviennent la mention « première du jour » et « première du mois » de la recherche de mises à jour ci-dessus, que **Partage** décrit aussi, la question du menu d’une carte pour savoir si les liens de cartes sont ouverts (ci-dessus), et un signalement que vous envoyez depuis votre téléphone (ci-dessous).
 Il est activé sauf si vous le désactivez, et rien dans l’app n’en dépend.
 
 À votre premier lancement, un avis sous la zone de message indique ce qu’il envoie, avec **Désactiver** et **OK**.

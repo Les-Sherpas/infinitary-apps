@@ -12,6 +12,8 @@ source:
     "0b427edae1f8b233"
   "#your-other-computers-and-your-phone":
     "e58b76ef31690fec"
+  "#whether-card-links-are-open":
+    "103701228aecdfc3"
   "#integrations-you-connect":
     "dd7b886dec3befd4"
   "#decision-models-you-turn-on":
@@ -27,7 +29,7 @@ source:
   "#dictation":
     "50cb335e9e7c664b"
   "#diagnostics-the-one-switch-that-sends-to-us":
-    "c7df588e2337db43"
+    "485c88a310d6adaf"
   "#feedback-you-send":
     "76ea584a5bb6d80a"
   "#a-report-you-send-from-your-phone":
@@ -85,6 +87,11 @@ Codex나 Claude로 하는 검색은 내 요금제를 통해 OpenAI나 Anthropic�
 다른 컴퓨터를 위해 입력한 로그인 정보는 그 컴퓨터로 한 번 가요.
 일등항해사가 있는 컴퓨터는 사본을 남기지 않아요.
 [다른 컴퓨터](/ko/your-other-computers/)를 보세요.
+
+## 카드 링크가 열려 있는지 {#whether-card-links-are-open}
+
+카드의 **⋯** 메뉴는 저희 공유 서비스에 카드 링크를 받는지 물을 수 있고, 카드의 내용은 아무것도 담지 않아요.
+관리자의 `disableCardSharing` 정책이 켜져 있는 동안은 묻지 않아요. [조직에서 Infinitary 관리하기](/ko/manage-in-your-organization/)를 보세요.
 
 ## 연결한 연동 {#integrations-you-connect}
 
@@ -169,7 +176,7 @@ Infinitary는 몇 시간마다 릴리스가 게시되는 곳에서 새 버전이
 ## 진단, 저희에게 보내는 단 하나의 스위치 {#diagnostics-the-one-switch-that-sends-to-us}
 
 설정 → **일반** → **공유**에 **진단** 스위치가 있어요.
-저희에게 무언가를 보내는 스위치는 이것 하나뿐이에요. 이 스위치 없이 저희에게 닿는 것은 위에서 말한 업데이트 확인의 하루 첫 확인과 한 달 첫 확인 표시, 그리고 휴대폰에서 보내는 신고(아래)뿐이고, **공유**에서도 그 표시를 설명해요.
+저희에게 무언가를 보내는 스위치는 이것 하나뿐이에요. 이 스위치 없이 저희에게 닿는 것은 위에서 말한 업데이트 확인의 하루 첫 확인과 한 달 첫 확인 표시, 카드 링크가 열려 있는지 묻는 카드 메뉴의 질문(위), 그리고 휴대폰에서 보내는 신고(아래)뿐이고, **공유**에서도 그 표시를 설명해요.
 끄지 않는 한 켜져 있고, 앱의 어떤 기능도 이 스위치에 기대지 않아요.
 
 처음 실행할 때 메시지 상자 아래의 안내가 무엇을 보내는지 알려 주고, **끄기**와 **확인**이 있어요.

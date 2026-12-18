@@ -12,6 +12,8 @@ source:
     "0b427edae1f8b233"
   "#your-other-computers-and-your-phone":
     "e58b76ef31690fec"
+  "#whether-card-links-are-open":
+    "103701228aecdfc3"
   "#integrations-you-connect":
     "dd7b886dec3befd4"
   "#decision-models-you-turn-on":
@@ -27,7 +29,7 @@ source:
   "#dictation":
     "50cb335e9e7c664b"
   "#diagnostics-the-one-switch-that-sends-to-us":
-    "c7df588e2337db43"
+    "485c88a310d6adaf"
   "#feedback-you-send":
     "76ea584a5bb6d80a"
   "#a-report-you-send-from-your-phone":
@@ -85,6 +87,11 @@ Codex や Claude での検索は、プランを通じて OpenAI や Anthropic �
 別のコンピューター用に入力したサインインは、そのコンピューターへ 1 回だけ送られます。
 一等航海士がいるコンピューターにはコピーが残りません。
 [ほかのコンピューター](/ja/your-other-computers/)を参照してください。
+
+## カードのリンクが開いているかどうか {#whether-card-links-are-open}
+
+カードの **⋯** メニューは、私たちの共有サービスにカードのリンクを受け付けているかどうかを尋ねることがあり、カードの内容は何も送りません。
+管理者の `disableCardSharing` ポリシーがオンのあいだは尋ねません。[組織で Infinitary を管理する](/ja/manage-in-your-organization/)を参照してください。
 
 ## 接続した連携 {#integrations-you-connect}
 
@@ -170,7 +177,7 @@ Infinitary は数時間ごとに、リリースが公開されている場所で
 ## 診断：私たちに送る唯一のスイッチ {#diagnostics-the-one-switch-that-sends-to-us}
 
 設定 → **一般** → **共有** に **診断** スイッチがあります。
-これは私たちに何かを送る唯一のスイッチです。これがなくても私たちに届くのは、上で説明したアップデート確認の「その日最初」「その月最初」の知らせ（これについても **共有** に説明があります）と、スマートフォンから送る報告（下記）だけです。
+これは私たちに何かを送る唯一のスイッチです。これがなくても私たちに届くのは、上で説明したアップデート確認の「その日最初」「その月最初」の知らせ（これについても **共有** に説明があります）、カードのメニューがカードのリンクが開いているかどうかを尋ねる問い合わせ（上記）、スマートフォンから送る報告（下記）だけです。
 オフにしない限りオンになっていますが、アプリのどの機能もこれに依存していません。
 
 初めて起動したときは、メッセージ欄の下に送信内容を説明するお知らせが表示され、**オフにする** と **OK** が並びます。
