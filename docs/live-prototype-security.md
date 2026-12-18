@@ -50,11 +50,11 @@ What changed is where a script-bearing body is served, not what the frame may do
   A body containing `<script>` is not rendered through srcdoc (it would inherit the app CSP, which admits no agent hash).
   The host serves it as a mount instead, and the markup goes out unchanged but for the WebRTC guard at the start of each script that runs: the registry parses it once with htmlparser2, writes the guard into every inline `<script>` that has no `src` and is not a data block, and pins the guarded texts' hashes into that mount's own CSP (`guardFrameScripts` in `src/shared/plugins/frameBodyGuard.ts`, served by `src/main/frames/frameMounts.ts`).
   A `<script src>` stays in the document and never loads - nothing hashed it and `default-src 'none'` refuses the fetch.
-  On the srcdoc vehicle the policy pins the bridge alone, so a script that arrives there runs never.
+  On the srcdoc vehicle the policy pins the bridge and, for a shared card, the app's vote drawing alone, so a script that arrives there runs never.
 - Policy.
-  The host serves the document with `frameCsp([...hashes])`, the existing seam template mounts use: `default-src 'none'`, no connect, media, frame, or worker source, `font-src app-frame:` and `img-src data: app-frame:` only, and `script-src` = the bridge hash plus that card's own script hashes.
+  The host serves the document with `frameCsp([...hashes])`, the existing seam template mounts use: `default-src 'none'`, no connect, media, frame, or worker source, `font-src app-frame:` and `img-src data: app-frame:` only, and `script-src` = the bridge hash plus that card's own script hashes, and on a shared card the vote drawing's hash.
   A script injected at run time has no hash and never executes (e2e).
-  The bridge is the only host-owned script a frame carries: the `fm.viz` figure helper was deleted with contract v2.5, which took its hash out of every scripted body's `script-src`, and a body that wants a figure hand-writes the SVG.
+  The bridge is the only host-owned script a frame carries, besides a shared card's vote drawing ("A shared card's counts" below): the `fm.viz` figure helper was deleted with contract v2.5, which took its hash out of every scripted body's `script-src`, and a body that wants a figure hand-writes the SVG.
 - Isolation.
   A card mount is served at a host of its own, `app-frame://card-<random id>/` (`FrameMountRegistry`, `CARD_MOUNT_CAP` on its own), not under `mount/`: a site is scheme plus host and the browser shares one renderer process per site, so a card under a common host would share - and could wedge - the process every plugin panel runs in.
   Measured: a `while (true)` card under the shared host froze a sibling frame, and removing it did not unfreeze the sibling; at its own host the sibling kept painting.
