@@ -1316,3 +1316,10 @@ A captain's reply on such a row (`thread-reply`) may carry an optional `filesCro
 It lives in the same `payload` JSON, so no migration adds it, and a reply saved before it carries none and reads as before, saying its files did not arrive.
 Naming the files removes it (`reviseFiles`); a launch that finds it still there holds the lane and copies them again (`CrewSteer.resumeCrossing`).
 An older build reads past the key and keeps it when it names the files; a later launch of this build then copies them once more and names them again, which changes nothing the crewmate reads.
+
+## A kept job its task's close decides
+
+A job a task left running on a computer that runs work while still open, as after a move off it, is saved in `kept/jobs.json` beside the task folders with the optional `untilClose: true` (`KeptJobs`, `src/core/tasks/keptJobs.ts`, its one writer; docs/leftover-programs.md, "A job the captain asked to keep").
+The task's close takes the field off, hands the job to the task that carries its work on, or removes the job; a job saved before it has none and reads as before.
+An older build's schema strips the field on read, so it lists the job under Kept running as any kept job, its Remove still works, and its task's close leaves it running; its next write of the file drops the field.
+The format revision stays at 1.

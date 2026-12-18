@@ -1,4 +1,5 @@
 import { type SaidPart, saidPart } from "@shared/i18n/said";
+import type { LeftoversReport } from "@shared/leftoverPrograms";
 import { namesOffering, offeringKey, parseOfferingKey, type Slot } from "@shared/modelSlots";
 import type { ModelSwitch, ModelSwitchView, SwitchOptions } from "@shared/modelSwitch";
 import { PROVIDER_CATALOG } from "@shared/providers";
@@ -871,6 +872,11 @@ export class TaskMoves {
 
   driveComputerMoves(): Promise<void> {
     return this.computers.driveComputerMoves();
+  }
+
+  /** The close on a computer the open task left ran or kept something there (`PlacedCloses.closeThere`): its crewmate hears what, once per close. */
+  tellLeftComputer(taskId: string, deviceId: string, report: LeftoversReport, order: string): void {
+    this.computers.tellLeftComputer(taskId, deviceId, report, order);
   }
 
   tellAwayCopies(taskId: string): void {

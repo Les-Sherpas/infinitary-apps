@@ -188,6 +188,14 @@ function exitOf(stop: StopOutcome): string {
 
 /** The one timeline line a close writes: each kept job, stop and program, and how it went. */
 export function leftoversLine(report: LeftoversReport): string {
+  const parts = leftoversParts(report);
+  // A close that only kept jobs left nothing over: its line says what keeps running.
+  const onlyKept = (report.kept?.length ?? 0) > 0 && parts.length === report.kept?.length;
+  return `${onlyKept ? "At close" : "Leftovers at close"}: ${parts.join("; ")}.`;
+}
+
+/** Each kept job, handed stop, stop, remove and program a close names, and how it went. */
+export function leftoversParts(report: LeftoversReport): string[] {
   const parts: string[] = [];
   const kept = report.kept ?? [];
   for (const job of kept) parts.push(`job "${job.label}" keeps running`);
@@ -207,9 +215,7 @@ export function leftoversLine(report: LeftoversReport): string {
     parts.push(`${program.name || "a program"} (${program.pid}) ${PROGRAM_WORDS[program.outcome]}`);
   }
   if (report.holders === "unreadable") parts.push("its folders could not be checked for programs");
-  // A close that only kept jobs left nothing over: its line says what keeps running.
-  const onlyKept = kept.length > 0 && parts.length === kept.length;
-  return `${onlyKept ? "At close" : "Leftovers at close"}: ${parts.join("; ")}.`;
+  return parts;
 }
 
 /**

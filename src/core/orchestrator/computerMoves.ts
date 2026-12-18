@@ -4,6 +4,7 @@ import { basename, dirname, isAbsolute, join, normalize, sep } from "node:path";
 import { preparedPublicationRemote } from "@shared/contributions";
 import { HERE, PLACE_SAID } from "@shared/deviceNames";
 import { englishOf, said } from "@shared/i18n/said";
+import type { LeftoversReport } from "@shared/leftoverPrograms";
 import { AUTOMATIC_COMPUTER, type ComputerMove } from "@shared/placement";
 import { agoWords, leftBehindLine, moveOutOfReach } from "@shared/recordBar";
 import { RUNS_ON_THIS_MAC } from "@shared/repos";
@@ -31,7 +32,7 @@ import type { DependencyInstall } from "../workspace/workspaceService";
 import { ANSWER_BOUND, ComputerMoveEligibility } from "./computerMoveEligibility";
 import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
 import { ModelWaitError } from "./moveErrors";
-import { tellAwayCopies, tellHandedOver } from "./moveTellings";
+import { tellAwayCopies, tellHandedOver, tellLeftComputer } from "./moveTellings";
 import { SourceConfirmations } from "./sourceConfirmations";
 import { whoAsked } from "./switchLines";
 import type { TaskMovesHost } from "./taskMoves";
@@ -455,6 +456,10 @@ export class ComputerMoves {
 
   tellAwayCopies(taskId: string): void {
     tellAwayCopies(this.options, this, taskId);
+  }
+
+  tellLeftComputer(taskId: string, deviceId: string, report: LeftoversReport, order: string): void {
+    tellLeftComputer(this.options, this, taskId, deviceId, report, order);
   }
 
   /**

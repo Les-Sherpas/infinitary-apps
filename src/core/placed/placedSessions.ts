@@ -272,6 +272,8 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
       devices: options.devices,
       keptJobs: this.keptJobs,
       listsStops: (deviceId) => this.listsStops(deviceId),
+      leftComputer: (task, deviceId, report, order) =>
+        this.host?.leftComputer?.(task, deviceId, report, order),
       log: this.log,
     });
     this.copies = new PlacedCopies({

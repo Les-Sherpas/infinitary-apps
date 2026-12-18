@@ -1,5 +1,6 @@
 import type { CutOffClass } from "@shared/authFailure";
 import type { InvokeRequest, InvokeResponse } from "@shared/ipc";
+import type { LeftoversReport } from "@shared/leftoverPrograms";
 import type { BrowserRuleValues } from "@shared/managedPolicy";
 import type { ComputerSignIns, signInPlace } from "@shared/signIns";
 import type { placedTaskFolders, WorkingCopyBase, WorkOrderResponse } from "@shared/work";
@@ -194,6 +195,13 @@ export type PlacedHost = {
    * of reach"): the task's crewmate is told where, once.
    */
   awayCopyKept?(taskId: string): void;
+  /**
+   * The close of a still-open task's conversation on a computer it left
+   * did something there - ran its stops, ended programs, kept a job
+   * running (`PlacedCloses.closeThere`): its crewmate is told what, once
+   * per close order.
+   */
+  leftComputer?(taskId: string, deviceId: string, report: LeftoversReport, order: string): void;
   /**
    * A closed task's work there is saved home and its working copy there is
    * gone (`PlacedCopies.retire`): a task waiting to branch from it can start.
