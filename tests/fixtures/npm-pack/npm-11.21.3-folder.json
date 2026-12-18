@@ -1,0 +1,26 @@
+[
+  {
+    "id": "@acme/token-meter@2.0.0",
+    "name": "@acme/token-meter",
+    "version": "2.0.0",
+    "size": 179,
+    "unpackedSize": 49,
+    "shasum": "c62564687cfe365d4e745b4fd12450cd9a1eeb50",
+    "integrity": "sha512-5MpzHZ++bsf2WRp444n3M/IVVPGP+0+RXANmq0/BY9UYIUTkmHts/359tUlExuZ1UljRcpS8QGeVbl1LenBxXA==",
+    "filename": "acme-token-meter-2.0.0.tgz",
+    "files": [
+      {
+        "path": "package.json",
+        "size": 47,
+        "mode": 420
+      },
+      {
+        "path": "panel.tsx",
+        "size": 2,
+        "mode": 420
+      }
+    ],
+    "entryCount": 2,
+    "bundled": []
+  }
+]

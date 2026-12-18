@@ -204,16 +204,7 @@ async function fetchNpm(
   } catch (error) {
     throw new PluginSourceError(`Could not fetch ${spec}: ${firstLine(error)}`);
   }
-  const json = stdout.slice(stdout.indexOf("["));
-  let entry:
-    | { name?: unknown; version?: unknown; filename?: unknown; integrity?: unknown }
-    | undefined;
-  try {
-    [entry] = JSON.parse(json) as NonNullable<typeof entry>[];
-  } catch {
-    throw new PluginSourceError(`Could not read what npm fetched for ${spec}.`);
-  }
-  const { name, version, filename, integrity } = entry ?? {};
+  const { name, version, filename, integrity } = packedEntry(stdout) ?? {};
   if (typeof name !== "string" || typeof version !== "string" || typeof filename !== "string") {
     throw new PluginSourceError(`Could not read what npm fetched for ${spec}.`);
   }
@@ -236,6 +227,38 @@ async function fetchNpm(
     suggestedId: name.replace(/^@[^/]+\//, ""),
     identity: name,
   };
+}
+
+export type PackedEntry = {
+  name?: unknown;
+  version?: unknown;
+  filename?: unknown;
+  integrity?: unknown;
+};
+
+/**
+ * The package `npm pack --json` printed, or undefined when its output is not
+ * JSON. npm 11 and earlier print an array of what they packed; npm 12 prints
+ * an object keyed by package name, whose entries hold arrays of their own, so
+ * the JSON starts at whichever bracket comes first. Anything npm logs before
+ * it is skipped.
+ */
+export function packedEntry(stdout: string): PackedEntry | undefined {
+  const starts = [stdout.indexOf("["), stdout.indexOf("{")].filter((at) => at >= 0);
+  if (starts.length === 0) return undefined;
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(stdout.slice(Math.min(...starts)));
+  } catch {
+    return undefined;
+  }
+  const entries: unknown[] = Array.isArray(parsed)
+    ? parsed
+    : parsed !== null && typeof parsed === "object"
+      ? Object.values(parsed)
+      : [];
+  const [entry] = entries;
+  return entry !== null && typeof entry === "object" ? (entry as PackedEntry) : undefined;
 }
 
 async function run(file: string, args: string[], cwd: string): Promise<string> {
