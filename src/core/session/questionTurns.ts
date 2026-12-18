@@ -130,6 +130,8 @@ export class QuestionTurns {
     json?: boolean;
     /** A question set answered one line per question, whose length is its own too. */
     set?: boolean;
+    /** A choice reasoned before its option, whose length is its own too. */
+    reasoned?: boolean;
     /** A model the person named, tried before the walk. */
     named?: { provider: string; id: string };
   }): Promise<QuestionTurn> {
@@ -172,6 +174,7 @@ export class QuestionTurns {
           instruction: input.instruction,
           ...(input.json ? { json: true } : {}),
           ...(input.set ? { set: true } : {}),
+          ...(input.reasoned ? { reasoned: true } : {}),
         }),
       );
       session = await Promise.race([creating, stopped]);

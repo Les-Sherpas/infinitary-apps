@@ -252,23 +252,6 @@ export function nativeChoiceAnswer(input: {
  * implement" - is not an answer and neither is a reply naming none: both
  * are `undefined`, which the caller records as an unparsed failure.
  */
-/**
- * A reasoned reply's answer: its last line with words, read as one option,
- * Markdown emphasis around it dropped. A stray line with no words after the
- * answer, such as a closing tag, is passed over; the reasoning above the
- * answer line is never read.
- */
-export function reasonedOption(text: string, options: readonly string[]): string | undefined {
-  const lines = text
-    .split("\n")
-    .map((line) => line.trim().replace(/^[*_`]+|[*_`.]+$/g, ""))
-    .filter(Boolean);
-  for (const line of lines.reverse()) {
-    if (/[A-Za-z]/.test(line.replace(/<[^>]*>/g, ""))) return parseOption(line, options);
-  }
-  return undefined;
-}
-
 export function parseOption(answer: string, options: readonly string[]): string | undefined {
   // An option carrying an opaque identifier is a capability reference: accept only its exact spelling, never words found in prose.
   if (options.some((option) => option.includes(":")))
@@ -281,6 +264,32 @@ export function parseOption(answer: string, options: readonly string[]): string 
   if (words.length === 1 && first && allowed.has(first)) return first;
   const found = [...new Set(words.filter((word) => allowed.has(word)))];
   return found.length === 1 ? found[0] : undefined;
+}
+
+/**
+ * A reasoned reply's answer: its last line with words, read only when it is
+ * one option alone, after an optional label such as "Answer:" and with
+ * Markdown emphasis dropped. A stray line with no words after the answer,
+ * such as a closing tag, is passed over; the reasoning above the answer line
+ * is never read. A last line still reasoning, as in a reply cut short, reads
+ * as nothing even when it names one option: "so it is not none" is no answer.
+ */
+export function reasonedOption(text: string, options: readonly string[]): string | undefined {
+  const lines = text
+    .split("\n")
+    .map((line) => line.trim().replace(/^[*_`]+|[*_`.]+$/g, ""))
+    .filter((line) => /[A-Za-z]/.test(line.replace(/<[^>]*>/g, "")));
+  const last = lines.at(-1);
+  if (!last) return undefined;
+  // A label's colon is followed by a space; an option's own colons, as in
+  // merge:d:<id>, never are.
+  const alone = last
+    .replace(/^[A-Za-z][A-Za-z ]{0,30}:[*_`]*\s+/, "")
+    .replace(/^[*_`]+/, "")
+    .trim();
+  if (options.some((option) => option.includes(":")))
+    return options.find((option) => option === alone);
+  return options.find((option) => option.toLowerCase() === alone.toLowerCase());
 }
 
 /**
@@ -501,6 +510,7 @@ export class AdaptedDecisionModel implements DecisionModel {
       text: renderAdapterState(state),
       signal,
       ...(named ? { named } : {}),
+      ...(question.reasoned ? { reasoned: true } : {}),
     });
     const usage = burnedBy(turn);
     if ("failed" in turn)
