@@ -127,7 +127,13 @@ extension PhoneJourney {
     /// the record's own surface, which separates the accent from either theme's surface.
     private func arrowLean(_ button: XCUIElement) -> CGFloat? {
         let window = app.windows.firstMatch
-        guard let image = window.screenshot().image.cgImage else { return nil }
+        let shot = window.screenshot().image
+        // A turned Duo's screenshot keeps its pixels unturned and names the turn in its orientation, while frames are in
+        // the turned window's points, so the picture is redrawn upright before the crop.
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = shot.scale
+        let upright = UIGraphicsImageRenderer(size: shot.size, format: format).image { _ in shot.draw(at: .zero) }
+        guard let image = upright.cgImage else { return nil }
         let scale = CGFloat(image.width) / window.frame.width
         let frame = button.frame.offsetBy(dx: -window.frame.minX, dy: -window.frame.minY)
             .applying(CGAffineTransform(scaleX: scale, y: scale)).integral
