@@ -110,6 +110,9 @@ async function viewer(address: string, url: string) {
   };
 }
 
+/** The corner count's words, as it shows them. */
+const counted = (votes: number, notes: number) =>
+  `${m.cardLinkVoteCount({ count: votes })} · ${m.cardLinkNoteCount({ count: notes })}`;
 const count = (page: Page) => shownEntry(page).locator(`[data-card-link-input="${CARD_ID}"]`);
 const view = (page: Page) => page.locator(`[data-link-input-panel="${CARD_ID}"]`);
 
@@ -139,7 +142,7 @@ test("a shared card shows what came in from its link, and From the link lists it
       await expect(link).toHaveText(/\/c\/[A-Za-z0-9_-]{22}#[A-Za-z0-9_-]{43}$/);
       url = (await link.textContent()) ?? "";
       await panel.getByRole("button", { name: m.cardShareClose(), exact: true }).click();
-      await expect(count(page)).toHaveText("0 · 0");
+      await expect(count(page)).toHaveText(counted(0, 0));
     });
 
     const person = await viewer(service.address, url);
@@ -148,12 +151,8 @@ test("a shared card shows what came in from its link, and From the link lists it
       await person.vote({ kind: "one", name: "pace", value: "weekly" });
       await person.vote({ kind: "button", id: "wait" });
       await person.note(HOSTILE, "Every week");
-      await expect(count(page)).toHaveText("2 · 1", { timeout: 2_000 });
-      await expect(count(page)).toHaveAccessibleName(
-        m.cardLinkInputOpen({
-          counts: `${m.cardLinkVoteCount({ count: 2 })} · ${m.cardLinkNoteCount({ count: 1 })}`,
-        }),
-      );
+      await expect(count(page)).toHaveText(counted(2, 1), { timeout: 2_000 });
+      await expect(count(page)).toHaveAccessibleName(m.cardLinkInputOpen({ counts: counted(2, 1) }));
       const body = cardBody(page, TITLE);
       await expect(body.locator("[data-inf-vote-count]")).toHaveText(["0", "1"]);
       await expect(body.locator("input:checked")).toHaveCount(0);
@@ -199,13 +198,13 @@ test("a shared card shows what came in from its link, and From the link lists it
       await count(page).click();
       await view(page).getByRole("button", { name: m.cardLinkNoteRemove() }).click();
       await expect(view(page).locator("[data-link-note]")).toHaveCount(0);
-      await expect(count(page)).toHaveText("2 · 0");
+      await expect(count(page)).toHaveText(counted(2, 0));
       await page.keyboard.press("Escape");
     });
 
     await test.step("after the link ends, what came in stays", async () => {
       await person.note(SECOND_NOTE);
-      await expect(count(page)).toHaveText("2 · 1", { timeout: 2_000 });
+      await expect(count(page)).toHaveText(counted(2, 1), { timeout: 2_000 });
       person.close();
       await shownEntry(page)
         .locator("[data-card-share]")
@@ -216,7 +215,7 @@ test("a shared card shows what came in from its link, and From the link lists it
       await panel.locator("[data-share-end]").click();
       await expect(panel.locator("[data-share-create]")).toBeVisible();
       await panel.getByRole("button", { name: m.cardShareClose(), exact: true }).click();
-      await expect(count(page)).toHaveText("2 · 1");
+      await expect(count(page)).toHaveText(counted(2, 1));
       await count(page).click();
       await expect(view(page).locator("[data-link-note]")).toContainText(SECOND_NOTE);
       await page.keyboard.press("Escape");

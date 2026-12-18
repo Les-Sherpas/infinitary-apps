@@ -181,12 +181,13 @@ The links, their owner keys and link keys are kept in `firstmate.db` (docs/saved
 
 ### What came in from the link
 
-A shared card in the app shows how many votes and notes its link has, as a count beside Share; pressing it opens From the link, a view beside the card.
+A shared card in the app shows how many votes and notes its link has, in words beside Share; pressing it opens From the link, a view beside the card, or over the window's edge where the window has no room beside it.
 The card's own frame draws a count beside each option and the card's buttons a count beside their label, and nothing is ever picked for the person.
 From the link lists every vote with the names of its voters, every note with its place on the card, its replies, Use in my reply and Remove, and what sits on an earlier version.
 It works on open and past cards and in every window; `cards.link-input` opens it from the keyboard.
 
-The app reads the service as the link's owner: `GET /v1/links/:id/items` once a link is made, on start and when the computer wakes, then the link's owner socket for each change (`src/core/cardLinks/cardLinkInput.ts`).
+The app keeps an owner socket open for each link, made when the link is made, on start, when the computer wakes and after a dropped connection, and reads the service as the link's owner, `GET /v1/links/:id/items`, each time the socket connects and after each message on it (`src/core/cardLinks/cardLinkInput.ts`).
+The socket's keep-alive is the bare text `ping`, which the service answers without waking the link; neither its `pong` nor an error causes a read.
 It opens the notes with the link's key and keeps what came in, in three tables in `firstmate.db` that `cardLinkInputStore.ts` alone writes; after the link ends, what came in stays until the card is purged.
 A vote matches its option by question name and option value, so after Update link a vote on a kept option still counts; the rest sit under "On an earlier version".
 A vote's voter name comes from the same browser's notes, and a note's name always reads "(name not checked)".

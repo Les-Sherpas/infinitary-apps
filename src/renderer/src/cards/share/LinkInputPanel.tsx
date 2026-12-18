@@ -136,7 +136,7 @@ export function LinkInputCount({ cardId }: { cardId: string }) {
         whiteSpace: "nowrap",
       }}
     >
-      {formatNumber(counts.votes)} · {formatNumber(counts.notes)}
+      {words}
     </button>
   );
 }
@@ -171,6 +171,48 @@ export function LinkInputPanelHost() {
   return cardId ? <LinkInputPanel key={cardId} cardId={cardId} onClose={close} /> : null;
 }
 
+/** The view's widest and narrowest width beside the card, and its gap from the card and the window's edge, in px. */
+const BESIDE_MOST = 480;
+const BESIDE_LEAST = 280;
+const BESIDE_GAP = 16;
+
+/**
+ * Where From the link fits beside its card without covering it: the wider free side of the window next to the card's
+ * entry, or undefined when neither side holds the narrowest view, where the view lies over the window's end edge.
+ * Read again whenever the window or the card's entry changes size.
+ */
+function useBesideCard(cardId: string): { left: number; width: number } | undefined {
+  const [place, setPlace] = useState<{ left: number; width: number } | undefined>(undefined);
+  useEffect(() => {
+    const entry = () =>
+      document.querySelector(`[data-card-link-input="${CSS.escape(cardId)}"]`)?.closest("[data-stage-entry]") ??
+      null;
+    const measure = () => {
+      const card = entry()?.getBoundingClientRect();
+      if (!card) return setPlace(undefined);
+      const right = window.innerWidth - card.right - 2 * BESIDE_GAP;
+      const left = card.left - 2 * BESIDE_GAP;
+      if (Math.max(right, left) < BESIDE_LEAST) return setPlace(undefined);
+      if (right >= left) {
+        const width = Math.min(BESIDE_MOST, right);
+        return setPlace({ left: card.right + BESIDE_GAP, width });
+      }
+      const width = Math.min(BESIDE_MOST, left);
+      setPlace({ left: card.left - BESIDE_GAP - width, width });
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    const shown = entry();
+    if (shown) observer.observe(shown);
+    window.addEventListener("resize", measure);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, [cardId]);
+  return place;
+}
+
 /**
  * From the link (docs/card-links.md, "What came in from the link"): beside the card, every vote with who cast it and
  * every note with its place on the card, Use in my reply and Remove, then what sits on an earlier version. Every word
@@ -178,13 +220,14 @@ export function LinkInputPanelHost() {
  */
 export function LinkInputPanel({ cardId, onClose }: { cardId: string; onClose: () => void }) {
   const root = useRef<HTMLDivElement>(null);
+  const beside = useBesideCard(cardId);
   const titleId = useId();
   const input = useCardLinkInput(cardId);
   const [failed, setFailed] = useState(false);
   const [removing, setRemoving] = useState<string | null>(null);
 
-  // Focus starts in the view and goes back to what had it, as a dialog's does; the card beside it stays usable, so
-  // Tab is not held inside.
+  // Focus starts in the view and goes back to what had it, as a dialog's does; the card stays usable, uncovered
+  // wherever the window has room beside it, so Tab is not held inside.
   useEffect(() => {
     const previous = document.activeElement as HTMLElement | null;
     root.current?.focus();
@@ -235,9 +278,13 @@ export function LinkInputPanel({ cardId, onClose }: { cardId: string; onClose: (
         position: "fixed",
         top: "var(--space-4)",
         bottom: "var(--space-4)",
-        insetInlineEnd: "var(--space-4)",
         zIndex: 90,
-        width: "min(calc(5 * var(--space-9)), calc(100vw - 2 * var(--space-4)))",
+        ...(beside
+          ? { left: beside.left, width: beside.width }
+          : {
+              insetInlineEnd: "var(--space-4)",
+              width: "min(calc(5 * var(--space-9)), calc(100vw - 2 * var(--space-4)))",
+            }),
         overflowY: "auto",
         boxSizing: "border-box",
         background: "var(--bg-2)",
