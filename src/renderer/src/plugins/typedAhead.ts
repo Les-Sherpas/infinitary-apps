@@ -21,7 +21,12 @@ type Held = { text: string; end: () => void };
 const held = new Map<string, Held>();
 
 /** Starts holding the letters typed in the window for `panel`'s page, until it takes them. */
-export function holdTypedAhead(panel: string, target: Window = window): void {
+export function holdTypedAhead(
+  panel: string,
+  target: Window | undefined = globalThis.window,
+): void {
+  // Outside a window, as where the asks are tested without one, nothing is typed to hold.
+  if (!target) return;
   held.get(panel)?.end();
   const hold: Held = { text: "", end: () => {} };
   const key = (event: KeyboardEvent) => {
