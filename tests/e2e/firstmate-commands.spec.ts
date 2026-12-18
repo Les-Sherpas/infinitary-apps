@@ -98,17 +98,18 @@ for (const { runtime, prefix, launch, requests } of RUNTIMES) {
     expect(await shown(page)).toContain("Gauge repair filed");
 
     // INF-15093 piece 2: a by-key read names the short title, or null for none.
+    // Each read names the one field, since a scripted turn keeps only an answer's start.
     const board = await page.evaluate(async () => (await window.infinitary.tasks.board()).tasks);
     const gauge = board.find((task) => task.title === "Repair the gauge");
     const unnamed = board.find((task) => !task.shortTitle);
     expect(gauge?.shortTitle).toBe("Gauge repair");
     expect(unnamed).toBeDefined();
     const [named, none] = await runLines(page, "Which of these has a short title?", [
-      `infinitary-task-axi tasks --key ${gauge?.key}`,
-      `infinitary-task-axi tasks --key ${unnamed?.key}`,
+      `infinitary-task-axi tasks --key ${gauge?.key} --field short_title`,
+      `infinitary-task-axi tasks --key ${unnamed?.key} --field short_title`,
     ]);
-    expect(named).toMatch(/short_title"?: "?Gauge repair"?/);
-    expect(none).toMatch(/short_title"?: null/);
+    expect(named).toMatch(/field short_title as text[^\n]*?(?:\n|\\n)Gauge repair/);
+    expect(none).toMatch(/field short_title as json[^\n]*?(?:\n|\\n)null/);
 
     const refusals = await runLines(page, "Try a few things the commands do not cover", [
       "ls -la ~",
