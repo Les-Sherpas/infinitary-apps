@@ -32,6 +32,10 @@ asarUnpack:
   # N-API addon and the library beside it load from disk, never from the
   # archive.
   - node_modules/onnxruntime-node/bin/**
+  # better-sqlite3 whole, its JS and its addon: the database thread
+  # (src/core/storage/sqliteThread.ts) loads it by its path on disk, since a
+  # thread's require cannot load a native module from inside the archive.
+  - node_modules/better-sqlite3/**
 
 files:
   - out/**/*

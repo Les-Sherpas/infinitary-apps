@@ -100,13 +100,13 @@ function claude(call: string, args: unknown, content: unknown, isError = false) 
     },
   ];
 }
-function environment() {
+async function environment() {
   const dir = scratchDir("infinitary-repetition-");
   const path = join(dir, "conversation.jsonl");
   writeFileSync(path, "");
   const journal = join(dir, "completions.sqlite");
-  const work = new SessionCompletionStore(journal, () => 2000);
-  work.activate(path);
+  const work = await SessionCompletionStore.open(journal, () => 2000);
+  await work.activate(path);
   const db = openInMemoryDatabase();
   const tasks = new TaskService({ db, now: () => 2000 });
   seedTask(tasks, { id: "task", title: "Compare pictures", status: "running" });
@@ -163,7 +163,7 @@ describe("incremental completed-operation repetition", () => {
     ["Claude", claude],
   ] as const) {
     it(`${backend}: a third working completion wakes nobody; the higher count notifies once across interleaved operations and compaction`, async () => {
-      const e = environment();
+      const e = await environment();
       try {
         const content = await pictureResult();
         const operations = ["A", "B", "C", "A", "B", "C", ...Array(WORKED - 1).fill("A")];
@@ -171,7 +171,7 @@ describe("incremental completed-operation repetition", () => {
         const wakes = WORKED + 3;
         for (const [index, operation] of operations.entries()) {
           append(e.path, ...entries(`call-${index}`, { path: operation, limit: 20 }, content));
-          e.work.scan(e.path, e.deliver);
+          await e.work.scan(e.path, e.deliver);
           expect(e.notices).toHaveLength(index < wakes ? 0 : 1);
           // INF-6091 finding 4: A's third identical working completion wakes nobody.
           if (index === 6) expect(e.notices).toHaveLength(0);
@@ -212,7 +212,7 @@ describe("incremental completed-operation repetition", () => {
         expect(text).not.toContain(content.find((block) => block.type === "image")?.data);
         const count = e.work.work.fingerprintBytes;
         for (const event of [...e.events]) e.deliver(event);
-        e.work.scan(e.path, e.deliver);
+        await e.work.scan(e.path, e.deliver);
         expect(e.work.work.fingerprintBytes).toBe(count);
         expect(e.inbox.pending("firstmate")).toHaveLength(1);
         expect(
@@ -223,7 +223,7 @@ describe("incremental completed-operation repetition", () => {
             .get("task"),
         ).toEqual({ count: WORKED + 1 });
       } finally {
-        e.work.close();
+        await e.work.close();
         e.db.close();
       }
     });
@@ -234,13 +234,13 @@ describe("incremental completed-operation repetition", () => {
     ["Claude", claude],
   ] as const) {
     it(`${backend}: three identical failed completions say they failed`, async () => {
-      const e = environment();
+      const e = await environment();
       try {
         // The real read tool's refusal of a missing file, as its session records it.
         const refusal = [{ type: "text", text: await missingFileRefusal() }];
         for (let index = 0; index < 3; index++)
           append(e.path, ...entries(`failed-${index}`, { path: "gone.md" }, refusal, true));
-        e.work.scan(e.path, e.deliver);
+        await e.work.scan(e.path, e.deliver);
         expect(e.notices).toEqual([expect.objectContaining({ count: 3, outcome: "failed" })]);
         const notice = e.notices[0];
         if (!notice) throw new Error("The third failed result did not produce its notice");
@@ -255,14 +255,14 @@ describe("incremental completed-operation repetition", () => {
           }),
         ).toContain("every one of those calls failed with the same error");
       } finally {
-        e.work.close();
+        await e.work.close();
         e.db.close();
       }
     });
   }
 
-  it("a work computer that does not say whether its calls failed leaves the outcome unknown", () => {
-    const e = environment();
+  it("a work computer that does not say whether its calls failed leaves the outcome unknown", async () => {
+    const e = await environment();
     try {
       for (let sequence = 1; sequence <= 3; sequence++)
         e.deliver({
@@ -281,27 +281,27 @@ describe("incremental completed-operation repetition", () => {
         });
       expect(e.notices).toEqual([expect.objectContaining({ count: 3, outcome: "unknown" })]);
     } finally {
-      e.work.close();
+      await e.work.close();
       e.db.close();
     }
   });
 
-  it("changed content/error starts at one; delivered guidance retires old derived state, unlike compaction", () => {
-    const e = environment();
+  it("changed content/error starts at one; delivered guidance retires old derived state, unlike compaction", async () => {
+    const e = await environment();
     try {
       const result = [{ type: "text", text: readFileSync("CONTRIBUTING.md", "utf8") }];
       for (let index = 0; index < WORKED; index++)
         append(e.path, ...pi(`before-${index}`, { path: "CONTRIBUTING.md" }, result));
-      e.work.scan(e.path, e.deliver);
+      await e.work.scan(e.path, e.deliver);
       expect(e.notices).toHaveLength(1);
       for (const [index, isError] of [true, ...Array(WORKED).fill(false)].entries()) {
         append(e.path, ...pi(`changed-${index}`, { path: "CONTRIBUTING.md" }, result, isError));
-        e.work.scan(e.path, e.deliver);
+        await e.work.scan(e.path, e.deliver);
         expect(e.notices).toHaveLength(index === WORKED ? 2 : 1);
       }
       const changed = [{ type: "text", text: readFileSync("CLAUDE.md", "utf8") }];
       append(e.path, ...pi("new-content-1", { path: "CONTRIBUTING.md" }, changed));
-      e.work.scan(e.path, e.deliver);
+      await e.work.scan(e.path, e.deliver);
       expect(e.db.prepare("SELECT count FROM task_repetitions").get()).toEqual({ count: 1 });
       expect(e.notices).toHaveLength(2);
       append(e.path, {
@@ -312,21 +312,21 @@ describe("incremental completed-operation repetition", () => {
           content: [{ type: "text", text: "Run the prescribed three checks again" }],
         },
       });
-      e.work.scan(e.path, e.deliver);
+      await e.work.scan(e.path, e.deliver);
       expect(e.db.prepare("SELECT COUNT(*) AS n FROM task_repetitions").get()).toEqual({ n: 0 });
       for (let index = 0; index < WORKED; index++)
         append(e.path, ...pi(`after-${index}`, { path: "CONTRIBUTING.md" }, result));
-      e.work.scan(e.path, e.deliver);
+      await e.work.scan(e.path, e.deliver);
       expect(e.notices).toHaveLength(3);
       expect(new Set(e.notices.map((notice) => notice.identity)).size).toBe(3);
     } finally {
-      e.work.close();
+      await e.work.close();
       e.db.close();
     }
   });
 
-  it("waits on gaps, ignores duplicate facts, and rolls back checkpoint, operation and inbox together on a delivery crash", () => {
-    const e = environment();
+  it("waits on gaps, ignores duplicate facts, and rolls back checkpoint, operation and inbox together on a delivery crash", async () => {
+    const e = await environment();
     try {
       const event = (sequence: number): ToolObservation => ({
         type: "tool_observation",
@@ -363,52 +363,52 @@ describe("incremental completed-operation repetition", () => {
       expect(e.inbox.pending("firstmate")).toHaveLength(1);
       expect(e.db.prepare("SELECT COUNT(*) AS n FROM inbox_once").get()).toEqual({ n: 1 });
     } finally {
-      e.work.close();
+      await e.work.close();
       e.db.close();
     }
   });
 
   it("reopens at durable checkpoints, retries pending delivery without rehashing pictures, and retains incomplete pairs", async () => {
-    const e = environment();
+    const e = await environment();
     let work = e.work;
     try {
       const content = await pictureResult();
       append(e.path, ...pi("one", { path: "picture" }, content));
       for (let index = 3; index < WORKED; index++)
         append(e.path, ...pi(`earlier-${index}`, { path: "picture" }, content));
-      work.scan(e.path, e.deliver);
+      await work.scan(e.path, e.deliver);
       const [start, end] = pi("two", { path: "picture" }, content);
       append(e.path, start);
-      work.scan(e.path, e.deliver);
-      work.close();
-      work = new SessionCompletionStore(e.journal);
+      await work.scan(e.path, e.deliver);
+      await work.close();
+      work = await SessionCompletionStore.open(e.journal);
       append(e.path, end);
-      expect(() =>
+      await expect(
         work.scan(e.path, () => {
           throw new Error("home unreachable");
         }),
-      ).toThrow("home unreachable");
-      work.close();
-      work = new SessionCompletionStore(e.journal);
-      work.scan(e.path, e.deliver);
+      ).rejects.toThrow("home unreachable");
+      await work.close();
+      work = await SessionCompletionStore.open(e.journal);
+      await work.scan(e.path, e.deliver);
       expect(work.work).toMatchObject({ lines: 0, fingerprintBytes: 0, completions: 0 });
       append(e.path, ...pi("three", { path: "picture" }, content));
-      work.scan(e.path, e.deliver);
+      await work.scan(e.path, e.deliver);
       expect(e.notices).toHaveLength(1);
       expect(work.work.lines).toBe(2);
       expect(work.work.completions).toBe(1);
       // A crash after the home committed but before the work side
       // acknowledged it must redeliver without incrementing or rehashing.
       append(e.path, ...pi("four", { path: "picture" }, content));
-      expect(() =>
+      await expect(
         work.scan(e.path, (event) => {
           e.deliver(event);
           throw new Error("lost acknowledgement");
         }),
-      ).toThrow("lost acknowledgement");
-      work.close();
-      work = new SessionCompletionStore(e.journal);
-      work.scan(e.path, e.deliver);
+      ).rejects.toThrow("lost acknowledgement");
+      await work.close();
+      work = await SessionCompletionStore.open(e.journal);
+      await work.scan(e.path, e.deliver);
       expect(work.work).toMatchObject({ lines: 0, fingerprintBytes: 0, completions: 0 });
       expect(e.db.prepare("SELECT count FROM task_repetitions").get()).toEqual({
         count: WORKED + 1,
@@ -422,65 +422,65 @@ describe("incremental completed-operation repetition", () => {
       e.deliver(transported.event as ToolObservation);
       expect(e.inbox.pending("firstmate")).toHaveLength(1);
     } finally {
-      work.close();
+      await work.close();
       e.db.close();
     }
   });
 
-  it("first activation is fresh, while later restarts process only the uncheckpointed suffix", () => {
+  it("first activation is fresh, while later restarts process only the uncheckpointed suffix", async () => {
     const dir = scratchDir("infinitary-repetition-activation-");
     const path = join(dir, "source.jsonl");
     const journal = join(dir, "completions.sqlite");
     const content = [{ type: "text", text: readFileSync("CONTRIBUTING.md", "utf8") }];
     for (let index = 0; index < 100; index++) append(path, ...pi(`old-${index}`, {}, content));
-    let work = new SessionCompletionStore(journal);
+    let work = await SessionCompletionStore.open(journal);
     const seen: ToolObservation[] = [];
-    work.scan(path, (fact) => seen.push(fact));
+    await work.scan(path, (fact) => seen.push(fact));
     expect(work.work.lines).toBe(0);
     expect(seen).toHaveLength(0);
     append(path, ...pi("new", {}, content));
-    work.close();
-    work = new SessionCompletionStore(journal);
+    await work.close();
+    work = await SessionCompletionStore.open(journal);
     try {
-      work.scan(path, (fact) => seen.push(fact));
+      await work.scan(path, (fact) => seen.push(fact));
       expect(work.work.lines).toBe(2);
       expect(seen).toHaveLength(1);
     } finally {
-      work.close();
+      await work.close();
     }
   });
 
-  it("a later conversation is not treated as another first activation", () => {
-    const e = environment();
+  it("a later conversation is not treated as another first activation", async () => {
+    const e = await environment();
     let work = e.work;
     try {
       const content = [{ type: "text", text: readFileSync("CONTRIBUTING.md", "utf8") }];
       for (let index = 2; index < WORKED; index++)
         append(e.path, ...pi(`first-${index}`, {}, content));
-      work.scan(e.path, e.deliver);
+      await work.scan(e.path, e.deliver);
       const next = join(e.dir, "next-conversation.jsonl");
       append(next, ...pi("second", {}, content), ...pi("third", {}, content));
-      work.close();
-      work = new SessionCompletionStore(e.journal);
-      work.activate(next, readFileSync(next).length);
-      work.recover(e.deliver);
+      await work.close();
+      work = await SessionCompletionStore.open(e.journal);
+      await work.activate(next, readFileSync(next).length);
+      await work.recover(e.deliver);
       expect(e.notices).toHaveLength(1);
       expect(work.work.completions).toBe(2);
     } finally {
-      work.close();
+      await work.close();
       e.db.close();
     }
   });
 
-  it("keeps checkpoint and notice identity when the task folder moves, without revisiting the kept old copy", () => {
-    const e = environment();
+  it("keeps checkpoint and notice identity when the task folder moves, without revisiting the kept old copy", async () => {
+    const e = await environment();
     let work = e.work;
     try {
       const content = [{ type: "text", text: readFileSync("CONTRIBUTING.md", "utf8") }];
       for (let index = 1; index < WORKED; index++)
         append(e.path, ...pi(`earlier-${index}`, {}, content));
-      work.scan(e.path, e.deliver);
-      work.close();
+      await work.scan(e.path, e.deliver);
+      await work.close();
       const moved = join(e.dir, "moved");
       mkdirSync(moved);
       const source = join(moved, "conversation.jsonl");
@@ -489,27 +489,27 @@ describe("incremental completed-operation repetition", () => {
       cpSync(e.journal, journal);
       // Anything appended to the recovery copy is not this conversation's new work.
       append(e.path, ...pi("old-copy", {}, content));
-      work = new SessionCompletionStore(journal);
-      work.activate(source);
-      work.recover(e.deliver, moved);
+      work = await SessionCompletionStore.open(journal);
+      await work.activate(source);
+      await work.recover(e.deliver, moved);
       expect(work.work.lines).toBe(0);
       expect(e.notices).toHaveLength(0);
       append(source, ...pi("third", {}, content));
-      work.scan(source, e.deliver);
+      await work.scan(source, e.deliver);
       expect(e.notices).toHaveLength(1);
       expect(e.notices[0]?.latest.callId).toBe("third");
     } finally {
-      work.close();
+      await work.close();
       e.db.close();
     }
   });
 
-  it("continues after the deletion owner replaces a transcript without replaying changed history", () => {
-    const e = environment();
+  it("continues after the deletion owner replaces a transcript without replaying changed history", async () => {
+    const e = await environment();
     try {
       const content = [{ type: "text", text: readFileSync("CONTRIBUTING.md", "utf8") }];
       append(e.path, ...pi("first", {}, content));
-      e.work.scan(e.path, e.deliver);
+      await e.work.scan(e.path, e.deliver);
       const changed = `${e.path}.rewritten`;
       append(changed, {
         type: "message",
@@ -517,15 +517,15 @@ describe("incremental completed-operation repetition", () => {
         message: { role: "user", content: "Earlier outside content was removed." },
       });
       renameSync(changed, e.path);
-      e.work.scan(e.path, e.deliver);
+      await e.work.scan(e.path, e.deliver);
       expect(e.events).toHaveLength(1);
       for (let index = 1; index < WORKED; index++)
         append(e.path, ...pi(`later-${index}`, {}, content));
-      e.work.scan(e.path, e.deliver);
+      await e.work.scan(e.path, e.deliver);
       expect(e.notices).toHaveLength(1);
       expect(e.notices[0]?.count).toBe(WORKED);
     } finally {
-      e.work.close();
+      await e.work.close();
       e.db.close();
     }
   });
@@ -533,17 +533,17 @@ describe("incremental completed-operation repetition", () => {
   it("appending one result does constant source work at increasing session lengths and indexed operation counts", async () => {
     const content = await pictureResult();
     for (const length of [10, 100, 500]) {
-      const e = environment();
+      const e = await environment();
       try {
         for (let index = 0; index < length; index++)
           append(e.path, ...pi(`c${index}`, { path: `picture-${index}` }, content));
-        e.work.scan(e.path, e.deliver);
+        await e.work.scan(e.path, e.deliver);
         expect(e.db.prepare("SELECT COUNT(*) AS n FROM task_repetitions").get()).toEqual({
           n: length,
         });
         const before = { ...e.work.work };
         append(e.path, ...pi("appended", { path: "picture-0" }, content));
-        e.work.scan(e.path, e.deliver);
+        await e.work.scan(e.path, e.deliver);
         expect(e.work.work.lines - before.lines).toBe(2);
         expect(e.work.work.completions - before.completions).toBe(1);
         expect(e.work.work.fingerprintBytes - before.fingerprintBytes).toBe(
@@ -576,38 +576,38 @@ describe("incremental completed-operation repetition", () => {
           }),
         );
       } finally {
-        e.work.close();
+        await e.work.close();
         e.db.close();
       }
     }
   });
 
   it("does not reread partial image lines, and releases their buffers once the source line completes", async () => {
-    const e = environment();
+    const e = await environment();
     try {
       const content = await pictureResult();
       const [start, result] = pi("partial", { path: "picture" }, content);
       append(e.path, start);
-      e.work.scan(e.path, e.deliver);
+      await e.work.scan(e.path, e.deliver);
       const line = `${JSON.stringify(result)}\n`;
       const middle = Math.floor(line.length / 2);
       appendFileSync(e.path, line.slice(0, middle));
-      e.work.scan(e.path, e.deliver);
+      await e.work.scan(e.path, e.deliver);
       expect(e.events).toHaveLength(0);
       expect(e.work.retainedSourceBytes).toBe(middle);
       const before = { ...e.work.work };
-      e.work.scan(e.path, e.deliver);
+      await e.work.scan(e.path, e.deliver);
       expect(e.work.work.sourceBytes).toBe(before.sourceBytes);
       expect(e.work.work.fingerprintBytes).toBe(before.fingerprintBytes);
       appendFileSync(e.path, line.slice(middle));
-      e.work.scan(e.path, e.deliver);
+      await e.work.scan(e.path, e.deliver);
       expect(e.events).toHaveLength(1);
       expect(e.work.work.sourceBytes - before.sourceBytes).toBe(
         Buffer.byteLength(line.slice(middle)),
       );
       expect(e.work.retainedSourceBytes).toBe(0);
     } finally {
-      e.work.close();
+      await e.work.close();
       e.db.close();
     }
   });
@@ -747,7 +747,7 @@ describe("incremental completed-operation repetition", () => {
     }
     session.recordPath = recordPath;
     const seen: ToolObservation[] = [];
-    const stop = await followCompletions(
+    const following = await followCompletions(
       session,
       (event) => {
         if (event.type === "tool_observation") seen.push(event);
@@ -756,7 +756,10 @@ describe("incremental completed-operation repetition", () => {
     );
     const nextTask = () => new Promise<void>((done) => setImmediate(done));
     try {
-      await nextTask();
+      // The opening pass waits on the journal's thread, and a pass a piece
+      // asked for meanwhile would fold into it unread: once it has finished,
+      // any pass a piece starts reads the record at once.
+      await following.caughtUp();
       const opened = reads;
       // A reply streams in pieces of a few characters, each in its own read.
       const guide = readFileSync("CONTRIBUTING.md", "utf8");
@@ -777,16 +780,18 @@ describe("incremental completed-operation repetition", () => {
         toolName: "read",
         isError: false,
       });
-      await nextTask();
+      // The pass that event started hands its observation on only once the
+      // completion journal's thread keeps it.
+      await following.caughtUp();
       expect(reads).toBe(opened + 1);
       expect(seen.map((observation) => observation.source)).toEqual(["source.jsonl:read-end"]);
     } finally {
-      await stop();
+      await following();
     }
   });
 
-  it("uses an indexed available usage reading without treating missing cost or tokens as zero", () => {
-    const e = environment();
+  it("uses an indexed available usage reading without treating missing cost or tokens as zero", async () => {
+    const e = await environment();
     try {
       const usage = new UsageStore(e.db);
       expect(usage.latestForTask("task")).toBeNull();
@@ -811,7 +816,7 @@ describe("incremental completed-operation repetition", () => {
         cost: null,
       });
     } finally {
-      e.work.close();
+      await e.work.close();
       e.db.close();
     }
   });
