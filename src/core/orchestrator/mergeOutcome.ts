@@ -23,8 +23,13 @@ export type PrOutcome = {
    * keeps or ends the captain's approval on it, never on the words.
    */
   stop?: MergeStop;
-  /** The merge GitHub confirmed, at the head it merged. */
-  receipt?: { head: string; sha?: string; from?: string; already?: boolean };
+  /**
+   * The merge the host confirmed, at the head it merged. `already` when the
+   * app found it merged rather than sending it; `newer` when the app sent
+   * it and the host, whose merge names no version, put in a later push
+   * instead of the version sent (`otherMergedFacts`).
+   */
+  receipt?: { head: string; sha?: string; from?: string; already?: boolean; newer?: true };
   /**
    * A merge's line in Activity: the result without its address or closing
    * period ("Merged #709 on GitHub", INF-1845).

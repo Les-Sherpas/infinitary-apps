@@ -9,7 +9,7 @@ source:
   "#automations":
     "1138c603a2a9f618"
   "#when-a-change-takes-effect":
-    "1c86c34310cd802f"
+    "a72ea3757fd70b9a"
   "#what-stays-in-settings":
     "7f09783d1a143859"
   "#when-a-file-has-a-problem":
@@ -120,6 +120,7 @@ Para excluí-la, remova os dois arquivos do branch padrão.
 
 - Uma mudança que o Infinitary mesclou vale assim que está no branch padrão, seja porque você clicou no cartão de mesclagem, seja porque ela foi mesclada sozinha, como permitem as configurações do seu projeto ou uma diretriz.
   Se ela chega ao branch padrão a partir do branch de trabalho em um único commit combinado, espera por **Aplicar**.
+  Ela também espera por **Aplicar** se o serviço do projeto mesclou um envio feito depois que a mesclagem foi aprovada.
 - Qualquer outra mudança espera, como uma mesclada por outra pessoa fora do Infinitary, ou enviada direto para o branch padrão.
   A página do projeto, ou a da automação, mostra **Antes**, **Depois** e **Aplicar**, e mantém o que você aprovou até você escolher **Aplicar**.
 - Quando você adiciona um repositório cuja pasta já define algo, os ajustes dele esperam por **Aplicar** e as automações chegam como rascunhos.

@@ -101,6 +101,8 @@ A draft follows its file: each read gives it the file's text.
 
 A rule that is on, or paused, takes new text at a read only when every commit since the text it runs that changed its two files landed through a merge that counts as the captain's.
 Every merge the app makes counts as the captain's, whoever sent it: the captain's merge card click, his words to the first mate, the project's autonomy or a standing merge direction, as he granted each (`ChangeReceipt.approved`, `src/core/projectFiles/captainMerges.ts`).
+It counts only when the host put in a version its approval covers: the approved head, or one an accepted repair carried the approval to (`MergeAuthorization.lineage`); for a merge with no kept approval, or a reviewed pull request, the version the app sent.
+A merge whose host put in a push made after that version, as a host whose merge names no version may, waits, and so does one the app found already made on the host, even of the approved version: `ChangeReceipt.approved` is false for both.
 A merge commit lands each commit it brings in; a squash or a batch lands its one commit.
 In a project that lives only on the computer, a local merge lands every commit between where the default branch stood and where it left it, a fast-forward included: its receipt names both commits (`TaskDelivery.landedFrom`, `src/core/orchestrator/localLandReceipt.ts`).
 On a plain Git host, the merge's push lands every commit between where the host's default branch stood just before the push and the head it sent: the merge approval's receipt names both commits (`MergeAnswer.from`, `MergeAuthorization.receipt.from`).

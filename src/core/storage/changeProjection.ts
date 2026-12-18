@@ -15,7 +15,7 @@ import { changeHostOf, changePageUrl } from "@shared/forgeKinds";
 import { isForkReview, type MergeReview } from "@shared/mergeReview";
 import type { RepoKind } from "@shared/repos";
 import type { TaskPullRequest } from "@shared/tasks";
-import type { TaskDelivery, TaskRecord } from "./taskRecords";
+import type { MergeAuthorization, TaskDelivery, TaskRecord } from "./taskRecords";
 
 /**
  * What a task's delivery slot says about its changes, read as the change
@@ -567,6 +567,20 @@ export const MERGE_RESET = {
 } satisfies Partial<TaskDelivery>;
 
 /**
+ * Whether an approval covers version `head` of its change: the head it
+ * approved, or one a repair it accepted carried it to.
+ */
+export function approvalCovers(
+  authorization: Pick<MergeAuthorization, "approvedHead" | "lineage">,
+  head: string,
+): boolean {
+  return (
+    authorization.approvedHead === head ||
+    authorization.lineage.some((step) => step.toHead === head)
+  );
+}
+
+/**
  * Where the change stands (INF-2490): merged once a merge of it is on the
  * record - its approval's receipt, its review's, or a reading of it that
  * found it merged. The slot's own merge facts and the task's close are the
@@ -620,16 +634,22 @@ function receiptOf(
       (sha && finished?.landedBy === "captain")
         ? { by: "captain" as const }
         : {}),
-      // Every merge the app made counts as the captain's for project files,
-      // whoever sent it (INF-14974): an approval's receipt, a review the app
-      // merged, a pull request merge the app sent, or a local land that
-      // brought this commit in.
-      ...(authorization?.receipt ||
-      reviewed?.by === "captain" ||
-      reviewed?.approved ||
-      (sha && finished?.mergedSha === sha && (finished.landedFrom || finished.mergedByApp))
-        ? { approved: true as const }
-        : {}),
+      // A merge the app made counts as the captain's for project files,
+      // whoever sent it (INF-14974), only when the host put in the version
+      // it was approved to merge (INF-15113): an approval's receipt the app
+      // sent, at its approved head or a repair's; a review the app merged at
+      // the version it sent; a pull request merge the app sent that put in
+      // the version it sent; or a local land that brought this commit in. A
+      // merge found already made on the host, or one that put in a push made
+      // after the approval, is none of them. Always written, so `by` never
+      // speaks for this receipt.
+      approved: Boolean(
+        (authorization?.receipt &&
+          !authorization.receipt.already &&
+          approvalCovers(authorization, authorization.receipt.head)) ||
+          (reviewed && (reviewed.approved ?? reviewed.by === "captain")) ||
+          (sha && finished?.mergedSha === sha && (finished.landedFrom || finished.mergedByApp)),
+      ),
       // A merge that kept its task open has no merging close: the reading
       // that saw it merged keeps its time, even after a later close
       // (INF-2678).

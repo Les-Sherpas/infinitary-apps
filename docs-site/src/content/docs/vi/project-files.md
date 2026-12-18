@@ -9,7 +9,7 @@ source:
   "#automations":
     "1138c603a2a9f618"
   "#when-a-change-takes-effect":
-    "1c86c34310cd802f"
+    "a72ea3757fd70b9a"
   "#what-stays-in-settings":
     "7f09783d1a143859"
   "#when-a-file-has-a-problem":
@@ -120,6 +120,7 @@ Bạn vẫn có thể tạm dừng và tiếp tục nó.
 
 - Một thay đổi do Infinitary gộp có hiệu lực khi nó đã ở trên nhánh mặc định, dù bạn nhấp vào thẻ gộp của nó hay nó tự được gộp theo cài đặt của dự án hoặc một chỉ dẫn cho phép.
   Nếu nó đến nhánh mặc định từ nhánh làm việc của bạn trong một commit gộp duy nhất, nó sẽ chờ **Áp dụng**.
+  Nó cũng chờ **Áp dụng** nếu máy chủ dự án gộp một lần đẩy được thực hiện sau khi việc gộp đã được duyệt.
 - Mọi thay đổi khác đều phải chờ, chẳng hạn một thay đổi do người khác gộp bên ngoài Infinitary, hoặc được đẩy thẳng lên nhánh mặc định.
   Trang của dự án, hoặc trang của tự động hóa, hiện **Trước**, **Sau** và **Áp dụng**, và giữ những gì bạn đã duyệt cho đến khi bạn chọn **Áp dụng**.
 - Khi bạn thêm một kho lưu trữ mà thư mục của nó đã đặt sẵn điều gì đó, các cài đặt của nó chờ **Áp dụng** và các tự động hóa của nó đến dưới dạng bản nháp.

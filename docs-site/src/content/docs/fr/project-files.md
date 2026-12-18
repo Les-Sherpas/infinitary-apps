@@ -9,7 +9,7 @@ source:
   "#automations":
     "1138c603a2a9f618"
   "#when-a-change-takes-effect":
-    "1c86c34310cd802f"
+    "a72ea3757fd70b9a"
   "#what-stays-in-settings":
     "7f09783d1a143859"
   "#when-a-file-has-a-problem":
@@ -120,6 +120,7 @@ Pour la supprimer, retirez ses deux fichiers de la branche par défaut.
 
 - Une modification qu’Infinitary a fusionnée s’applique dès qu’elle est sur la branche par défaut, que vous ayez cliqué sur sa carte de fusion ou qu’elle ait été fusionnée d’elle-même, comme le permettent les réglages de votre projet ou une consigne.
   Si elle y arrive depuis votre branche de travail en un seul commit écrasé, elle attend **Appliquer** à la place.
+  Elle attend aussi **Appliquer** si l’hébergeur du projet a fusionné des commits poussés après l’approbation de la fusion.
 - Toute autre modification attend, comme celle qu’une autre personne a fusionnée en dehors d’Infinitary, ou celle poussée directement sur la branche par défaut.
   La page du projet, ou celle de l’automatisation, affiche **Avant**, **Après** et **Appliquer**, et garde ce que vous avez approuvé jusqu’à ce que vous choisissiez **Appliquer**.
 - Quand vous ajoutez un dépôt dont le dossier définit déjà quelque chose, ses réglages attendent **Appliquer** et ses automatisations arrivent comme brouillons.

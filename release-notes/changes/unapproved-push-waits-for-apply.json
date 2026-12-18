@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "unapproved-push-waits-for-apply",
+      "kind": "fix",
+      "area": "projects",
+      "title": "A change pushed after its merge was approved waits for Apply",
+      "body": "A change to a project's .infinitary folder now takes effect without Apply only when Infinitary merged the very version that was approved. Before, a push made after the merge was approved, which some hosts merge along with it, or a merge someone else made on the host before Infinitary's, could change the project's settings or automations without Apply.",
+      "noPicture": "No view changes: such a change now shows Before, After and Apply on the project's or automation's page, as a change merged outside Infinitary already does.",
+      "docsSite": ["project-files"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

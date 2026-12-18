@@ -320,11 +320,14 @@ describe("the change a task carries after the upgrade", () => {
     const closed = tasks.get("fresh");
     expect(closed?.status).toBe("done");
     change = store.changes.forTask("fresh");
+    // Read merged on the host with no merge the app sent: not approved
+    // (INF-15113).
     expect(change?.receipt).toEqual({
       outcome: "merged",
       reason: "merged",
       head: second,
       sha: BASE,
+      approved: false,
       at: closed?.closedAt,
     });
     expect(change?.versions).toHaveLength(2);
