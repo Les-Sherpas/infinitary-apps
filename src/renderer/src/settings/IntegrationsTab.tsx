@@ -56,15 +56,15 @@ import { appReadExecutor } from "../plugins/reads/appExecutor";
 import { DeviceForgeRows } from "./DeviceForgeRows";
 import { ForgeSignInStep, HostChip, plusIcon, useForgeHostSignIn } from "./ForgeSection";
 import { GoogleClientSetup, googleClientState, useGoogleReturnCheck } from "./GoogleClientSetup";
-import { GroupedActions } from "./IntegrationGroups";
 import {
-  FIRST_GOOGLE,
   GOOGLE_ADD,
   type GoogleAt,
   GoogleOtherAccount,
   GoogleRemoveConfirm,
   needsSetup,
+  useGoogleAim,
 } from "./GoogleRowAsides";
+import { GroupedActions } from "./IntegrationGroups";
 import { ActionPlaceKept, ActionPlaces, DirectionYeses, TaskYeses } from "./IntegrationPlaces";
 import { ActionRule, AskerLine } from "./IntegrationRule";
 import { McpAddForm, type McpFormWait, McpSignInWait, takeMcpFormAttempt } from "./McpAddForm";
@@ -125,7 +125,6 @@ import "./forges.css";
  */
 
 const EMPTY: IntegrationsView = { integrations: [], addable: [] };
-
 const NO_FORGES: ForgesView = { signIns: [], hosts: [], flow: null, ended: null };
 
 const NO_PLACES: IntegrationPlacesView = { places: [], tasks: [] };
@@ -180,22 +179,10 @@ export function IntegrationsTab() {
   const noticeFrom = useRef<HTMLElement | null>(null);
   /** Google's own-client setup is open (docs/integrations.md, "Google"). */
   const [setup, setSetup] = useState(false);
-  /**
-   * Which Google account the setup, notice and page are for: `place` is the
-   * row they open beside, or null under the chips for an account to add;
-   * `target` is what the home is sent. The ref is read in the same press
-   * that sets it, before the state draws.
-   */
-  const [googleAt, setGoogleAt] = useState<GoogleAt>(GOOGLE_ADD);
-  const googleAtNow = useRef<GoogleAt>(GOOGLE_ADD);
-  const aimGoogle = useCallback((at: GoogleAt) => {
-    googleAtNow.current = at;
-    setGoogleAt(at);
-  }, []);
-  /** The Google row whose remove waits for its confirm, by id. */
-  const [removing, setRemoving] = useState<string | null>(null);
-  /** The Google row whose open or turn-on step was pressed last, whose return is checked. */
-  const [returnRow, setReturnRow] = useState<string | null>(null);
+  const google = useGoogleAim(view);
+  const { googleAt, aimedGoogle, aimGoogle, removing, setRemoving, returnRow } = google;
+  const { setReturnRow, googleRows, googleAddClient, googleClient, googleRowAt } = google;
+  const { googleAdd, googleHere, inFoot } = google;
   const hostSignIn = useForgeHostSignIn();
   const pending = useShellStore((s) => s.pendingForgeSignIn);
   // The words from outside this build keeps for a while, deleted in the Data section below.
@@ -301,7 +288,7 @@ export function IntegrationsTab() {
       const run = ++browserRun.current;
       setError(null);
       setBrowser(kind);
-      const target = kind === "google" ? googleAtNow.current.target : undefined;
+      const target = kind === "google" ? aimedGoogle().target : undefined;
       window.infinitary.integrations
         .signIn(kind, consent, target)
         .then(({ id, view: next }) => {
@@ -318,7 +305,7 @@ export function IntegrationsTab() {
           setError(caught instanceof Error ? caught.message : String(caught));
         });
     },
-    [],
+    [aimedGoogle],
   );
   // A kind with a notice shows it first (INF-949): its page opens only on
   // the notice's accept, and Cancel, or leaving the tab, asks nothing.
@@ -347,9 +334,7 @@ export function IntegrationsTab() {
     // Keeping a client replaces the control that opened its setup: the Set up
     // Google chip by the sign-in chip, a row's Set up again by its next step.
     const row = view.integrations.find((integration) =>
-      notice === "google"
-        ? integration.id === googleAtNow.current.place
-        : integration.kind === notice,
+      notice === "google" ? integration.id === aimedGoogle().place : integration.kind === notice,
     );
     const back = noticeFrom.current?.isConnected
       ? noticeFrom.current
@@ -361,28 +346,6 @@ export function IntegrationsTab() {
         : document.querySelector<HTMLElement>(`[data-forge-chip="${notice}"]`);
     back?.focus();
   };
-  // Each Google account has its own client: a row's, or the next account's
-  // on the addable entry.
-  const googleRows = view.integrations.filter((row) => row.kind === "google");
-  const googleAddClient = view.addable.find((entry) => entry.kind === "google")?.client;
-  const googleClientAt = (at: GoogleAt) =>
-    at.place === null
-      ? googleAddClient
-      : view.integrations.find((row) => row.id === at.place)?.client;
-  const googleClient = googleClientAt(googleAt);
-
-  // An older home takes no target, and with one Google account or none it
-  // needs none: its first row and the next account to add are then the same.
-  const severalGoogle = googleRows.length > 1;
-  const googleRowAt = useCallback(
-    (id: string): GoogleAt =>
-      severalGoogle || id !== FIRST_GOOGLE
-        ? { place: id, target: { connection: id } }
-        : { place: id },
-    [severalGoogle],
-  );
-  const googleAdd = (): GoogleAt =>
-    googleRows.length > 0 ? { place: null, target: { add: true } } : GOOGLE_ADD;
   const openSetup = useCallback(() => {
     setError(null);
     setNotice(null);
@@ -393,7 +356,7 @@ export function IntegrationsTab() {
   const beginSignIn = useCallback(
     (kind: IntegrationKind, at?: GoogleAt) => {
       if (kind === "google" && at) aimGoogle(at);
-      const place = googleAtNow.current.place;
+      const place = aimedGoogle().place;
       const client =
         place === null
           ? view.addable.find((entry) => entry.kind === "google")?.client
@@ -401,7 +364,7 @@ export function IntegrationsTab() {
       if (kind === "google" && needsSetup(client)) openSetup();
       else startBrowserSignIn(kind);
     },
-    [view, aimGoogle, openSetup, startBrowserSignIn],
+    [view, aimedGoogle, aimGoogle, openSetup, startBrowserSignIn],
   );
   const cancelSetup = () => {
     setSetup(false);
@@ -636,9 +599,6 @@ export function IntegrationsTab() {
   const googleReturn = useGoogleReturnCheck(googleState, async () => {
     if (googleRow) setView(await window.infinitary.integrations.check(googleRow.id));
   });
-  // Google's setup, notice and page open beside the row they are for, or under the chips.
-  const googleHere = (kind: IntegrationKind, rowId: string | null) =>
-    kind !== "google" || googleAt.place === rowId;
   const answerOther = (add: boolean) =>
     change(async () => {
       const { id, view: next } = await window.infinitary.integrations.answerOtherAccount(
@@ -999,11 +959,6 @@ export function IntegrationsTab() {
     </>
   );
 
-  // A kind's notice and page wait under the chips until it has a row; Google's for an account to add.
-  const inFoot = (kind: IntegrationKind) =>
-    kind === "google"
-      ? googleAt.place === null
-      : !view.integrations.some((row) => row.kind === kind);
   const connectionKinds = view.addable.filter(
     (entry) =>
       !isServerIntegration(entry.kind) && entry.kind !== "inbox" && entry.kind !== "github",
