@@ -244,32 +244,36 @@ async function drawn<K extends string>(
   where: Locator,
   pieces: Record<K, string>,
 ): Promise<Record<K, Drawn>> {
-  return where.evaluate((element, pieces) => {
-    const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
-    const texts: Text[] = [];
-    for (let node = walker.nextNode(); node; node = walker.nextNode()) texts.push(node as Text);
-    const words = texts.map((text) => text.data).join("");
-    // A start at a text's very end would add that text's empty, zero-width box to the piece's.
-    const at = (index: number, end: boolean): [Text, number] => {
-      let rest = index;
-      for (const text of texts) {
-        if (end ? rest <= text.data.length : rest < text.data.length) return [text, rest];
-        rest -= text.data.length;
+  const boxes = await where.evaluate(
+    (element, pieces: Record<string, string>) => {
+      const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+      const texts: Text[] = [];
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) texts.push(node as Text);
+      const words = texts.map((text) => text.data).join("");
+      // A start at a text's very end would add that text's empty, zero-width box to the piece's.
+      const at = (index: number, end: boolean): [Text, number] => {
+        let rest = index;
+        for (const text of texts) {
+          if (end ? rest <= text.data.length : rest < text.data.length) return [text, rest];
+          rest -= text.data.length;
+        }
+        throw new Error(`${index} is past "${words}"`);
+      };
+      const found: Record<string, Drawn> = {};
+      for (const [key, piece] of Object.entries(pieces)) {
+        const start = words.indexOf(piece);
+        if (start < 0) throw new Error(`"${piece}" is not in "${words}"`);
+        const range = document.createRange();
+        range.setStart(...at(start, false));
+        range.setEnd(...at(start + piece.length, true));
+        const { left, right, top, bottom } = range.getBoundingClientRect();
+        found[key] = { left, right, top, bottom };
       }
-      throw new Error(`${index} is past "${words}"`);
-    };
-    const boxes: Record<string, Drawn> = {};
-    for (const [key, piece] of Object.entries<string>(pieces)) {
-      const start = words.indexOf(piece);
-      if (start < 0) throw new Error(`"${piece}" is not in "${words}"`);
-      const range = document.createRange();
-      range.setStart(...at(start, false));
-      range.setEnd(...at(start + piece.length, true));
-      const { left, right, top, bottom } = range.getBoundingClientRect();
-      boxes[key] = { left, right, top, bottom };
-    }
-    return boxes as Record<K, Drawn>;
-  }, pieces);
+      return found;
+    },
+    pieces as Record<string, string>,
+  );
+  return boxes as Record<K, Drawn>;
 }
 
 /**
