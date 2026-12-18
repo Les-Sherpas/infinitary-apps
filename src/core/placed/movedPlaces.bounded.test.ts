@@ -28,7 +28,7 @@ import { type ProcessReading, processesFromPs } from "./processResources";
 // real inbox; the link between the computers is stood in, and so are the
 // move's own steps, which write the record as `TaskMoves` and
 // `SourceConfirmations` do and then tell `MovedPlaces` the end
-// (taskMoves.movedPlaces.test.ts checks those callers tell it).
+// (taskMoves.computerMoveEnded.test.ts checks those callers tell it).
 // After the sequence, the home sends two orders, as its two-second rounds do,
 // and the task's crewmate runs the same commands again.
 // Fixture: recorded Mac ps rows, a wrapper (parent 4210) leading each group,

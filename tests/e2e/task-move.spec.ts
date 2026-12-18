@@ -17,7 +17,7 @@ import { crewmateRestartText } from "../../src/core/orchestrator/crewSession";
 import { NOTICE_WORDS } from "../../src/core/orchestrator/noticeWakes";
 import { captainTurn, renderWake } from "../../src/core/orchestrator/wakes";
 import { catalogRefreshesSettled } from "../../src/core/pi/modelRuntime";
-import { MOVING_REFUSAL } from "../../src/core/placed/loadLine";
+import { MOVING_KEEPS_PLACE } from "../../src/core/placed/loadLine";
 import { HERE } from "../../src/shared/deviceNames";
 import { deviceLabel } from "../../src/shared/devices";
 import * as m from "../../src/shared/i18n/messages.generated";
@@ -40,7 +40,7 @@ import { type LaunchedApp, launchApp } from "./launch";
 import { MOCK_PROVIDER_ID, mockModelsJson } from "./mockModels";
 import { regionShot } from "./pictures";
 import { promptInput } from "./prompt";
-import { served } from "./providerRequest";
+import { served, sinceLastUser } from "./providerRequest";
 import { seedQuotaFixture } from "./quotaFixtures";
 import { expandDock, nowRow, recordBar, recordCard } from "./rails";
 import { readSavedData } from "./savedData";
@@ -1004,8 +1004,16 @@ const homeRuns = (page: Page, taskId: string) =>
   );
 
 /** Whether the stand-in served a crewmate the words a refused or woken run hears. */
-const servedWords = (app: LaunchedApp, words: string): number =>
+/** Requests carrying the words anywhere: each later step of a conversation repeats them. */
+const servedBodies = (app: LaunchedApp, words: string): number =>
   (app.mockProvider?.requestBodies() ?? []).filter((body) => body.includes(words)).length;
+
+/** Turns that opened on the words: a turn's later steps carry tool results and its words again. */
+const servedWords = (app: LaunchedApp, words: string): number =>
+  (app.mockProvider?.requestBodies() ?? []).filter((body) => {
+    const { user, results } = sinceLastUser(body);
+    return results.length === 0 && user.includes(words);
+  }).length;
 
 /** The first mate's own memory reading fails until `restore`, so its line keeps runs waiting. */
 async function failHomeReading(app: LaunchedApp) {
@@ -1093,7 +1101,7 @@ test("a heavy run waiting in line when its task moves keeps its place, and its c
       await moveByKeys(app, page, key, deviceId);
       await expect.poll(() => homeRuns(page, id), { timeout: 30_000 }).toEqual([]);
       await expect
-        .poll(() => servedWords(app, MOVING_REFUSAL.slice(0, 80)), { timeout: 60_000 })
+        .poll(() => servedBodies(app, MOVING_KEEPS_PLACE), { timeout: 60_000 })
         .toBeGreaterThan(0);
     });
 
