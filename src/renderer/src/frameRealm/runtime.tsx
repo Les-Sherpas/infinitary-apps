@@ -23,6 +23,7 @@ import {
   framePanelProps,
   frameRail,
   frameView,
+  noteStrayLetters,
 } from "./panelProps";
 
 /**
@@ -59,6 +60,8 @@ export async function bootPanel(
 ): Promise<void> {
   const host = doc.getElementById(PANEL_ROOT_ID);
   if (!host) throw new Error("this panel document has no root");
+  // Before the module loads: a letter typed as a page born again takes focus is kept.
+  noteStrayLetters(doc);
   const root = createRoot(host);
   let Panel: unknown;
   let config: PanelDocumentConfig | null = null;

@@ -367,29 +367,29 @@ const plainLetter = (event: KeyboardEvent): boolean =>
   !event.isComposing &&
   [...event.key].length === 1;
 
+/** How recent a letter typed into the page must be to follow the window's held ones. */
+export const STRAY_LETTER_MS = 1_000;
+
 /**
- * Letters typed into this page while no field holds focus, since it last
- * took the window's focus. The window stops holding letters when it gives
- * the frame focus, a moment before the ask reaches the page and the page
- * focuses its field; a letter typed in that moment lands here, and
- * `typeAhead` puts it after the window's.
+ * Letters typed into this page while no field holds focus, with when. The
+ * window stops holding letters when it gives the frame focus, a moment
+ * before the ask reaches the page and the page focuses its field, and the
+ * page may still be loading its module then; a letter typed in that moment
+ * lands here, and `typeAhead` puts the recent ones after the window's.
+ * Started as the page boots (`bootPanel`), before its module loads.
  */
-const strays = new WeakMap<Document, string[]>();
+const strays = new WeakMap<Document, { key: string; at: number }[]>();
 
 export function noteStrayLetters(doc: Document = document): () => void {
-  const letters: string[] = [];
+  const letters: { key: string; at: number }[] = [];
   strays.set(doc, letters);
-  const view = doc.defaultView;
-  const focused = () => {
-    letters.length = 0;
-  };
   const key = (event: KeyboardEvent) => {
-    if (plainLetter(event) && !typable(doc.activeElement)) letters.push(event.key);
+    if (!plainLetter(event) || typable(doc.activeElement)) return;
+    letters.push({ key: event.key, at: Date.now() });
+    if (letters.length > 64) letters.shift();
   };
-  view?.addEventListener("focus", focused);
   doc.addEventListener("keydown", key, true);
   return () => {
-    view?.removeEventListener("focus", focused);
     doc.removeEventListener("keydown", key, true);
   };
 }
@@ -405,9 +405,10 @@ export function noteStrayLetters(doc: Document = document): () => void {
  */
 export function typeAhead(held: string, doc: Document = document): void {
   if (held === "") return;
-  const landed = strays.get(doc);
-  let text = held + (landed?.join("") ?? "");
-  if (landed) landed.length = 0;
+  const landed = strays.get(doc) ?? [];
+  const since = Date.now() - STRAY_LETTER_MS;
+  let text = held + landed.flatMap((letter) => (letter.at >= since ? [letter.key] : [])).join("");
+  landed.length = 0;
   const put = (field: HTMLInputElement | HTMLTextAreaElement) => {
     const at = field.selectionStart ?? field.value.length;
     field.setRangeText(text, at, field.selectionEnd ?? at, "end");
@@ -454,7 +455,6 @@ function frameAsks(bridge: FrameBridgeApi): PanelAsks {
   // which the bridge keeps - and has heard since: only a count that moves
   // past it is a new ask, even one pushed before the panel's module loaded.
   const born = bridge.birthState ?? null;
-  if (typeof document !== "undefined") noteStrayLetters();
   let seen: Record<string, number> | null = born === null ? null : askCounts(born);
   let seenFocus: number | null = born === null ? null : focusCount(born);
   const listeners = new Set<(button: string, via: PanelAskVia) => void>();
@@ -471,7 +471,8 @@ function frameAsks(bridge: FrameBridgeApi): PanelAsks {
         const via = askVia(state, button);
         if (listeners.size === 0) unheard = { button, via };
         for (const listener of [...listeners]) listener(button, via);
-        typeAhead(typedAheadOf(state, button));
+        const typed = typedAheadOf(state, button);
+        if (typed !== "") typeAhead(typed);
       }
     }
     seen = counts;
