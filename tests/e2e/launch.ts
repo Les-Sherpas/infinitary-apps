@@ -539,6 +539,11 @@ export function hermeticEnv(input: {
     // A card menu's sharing read and every card link go to the same unused port, never to
     // Infinitary's share service (docs/card-links.md); a spec that shares a card serves its stand-in in `env`.
     INFINITARY_SHARE_SERVICE_URL: "http://127.0.0.1:9",
+    // Git the app's git endpoint passes on to a code host goes to the same
+    // unused port, never to the host with a made-up sign-in; a spec that
+    // serves a stand-in host names it in `env` (docs/forge.md, "Crew git
+    // through the app").
+    INFINITARY_GIT_UPSTREAM_URL: "http://127.0.0.1:9",
     // A task browser resolves only the names a spec gives it, so no page
     // reaches a real network (docs/task-browser.md, "Where a page may go").
     INFINITARY_TASK_BROWSER_HOSTS: "{}",
