@@ -26,7 +26,6 @@ import {
   type CardMessage,
   PAST_CARD_WORDS_LEAD,
 } from "@shared/cards";
-import { CHOICE_ATTACHMENTS } from "@shared/choiceCarried";
 import {
   FOLDED_INTO_16_SINCE,
   MESSAGES_WHILE_READING,
@@ -62,6 +61,7 @@ import { disposableCustody } from "./disposableCustody";
 import { standInDnsSd } from "./dnsSdStandIn";
 import { raiseAskedCard, raiseAskedOriginCards } from "./phoneAskedCards";
 import { phoneBackgroundWaits } from "./phoneBackgroundWaits";
+import { BEFORE_CALLS, startPhoneCall } from "./phoneCall";
 import { keepHarbourCardFiles } from "./phoneCardFiles";
 import { phoneCardReadControls } from "./phoneCardReads";
 import { carriedHeard, raiseCarriedCard, showCarriedPast } from "./phoneCarried";
@@ -163,8 +163,8 @@ export async function startPhoneHome(
     ): Promise<PhoneKeyOutcome & { key: "tab" | "return" | "escape" }>;
   },
   // INF-3563: the Settings pages part's computer starts with accounts, projects, usage and automations to show.
-  // INF-5265: a second computer beside it names itself (tests/helpers/phoneSecondHome.ts).
-  options: { settings?: boolean; name?: string; launch?: boolean } = {},
+  // INF-5265: a second computer beside it names itself (tests/helpers/phoneSecondHome.ts); `call` picks a voice (phoneCall.ts).
+  options: { settings?: boolean; name?: string; launch?: boolean; call?: boolean } = {},
 ) {
   const homeName = options.name ?? (options.launch ? LAUNCH_HOME_NAME : "Test Mac mini");
   // The move-reach part opens the connection again at another port (`reach-another-start`).
@@ -203,6 +203,7 @@ export async function startPhoneHome(
     JSON.stringify(options.launch ? prepareLaunchHome(models) : models),
   );
   if (options.settings) seedPhoneSettings(root, userData);
+  const call = options.call ? await startPhoneCall(userData) : undefined;
   let secretConfirms = 0;
   /** INF-5265: the cards `homes-card` made on this home. */
   let homesCards = 0;
@@ -587,7 +588,7 @@ export async function startPhoneHome(
     without: readonly string[] = [],
   ) => {
     const connection = startConnection({
-      dispatch: async (channel, args, actor) => {
+      dispatch: async (channel, args, actor, viewer) => {
         if (channel === "inf:conversation:state" || channel === "inf:computers:presence") {
           sceneObservationReads += 1;
           if (!sceneSupport) throw new Error("This older home has no scene observation reads");
@@ -654,7 +655,7 @@ export async function startPhoneHome(
         const update = homeUpdate.answer(channel);
         if (update) return update as Awaited<ReturnType<typeof core.dispatch<typeof channel>>>;
         moveReach.heard(channel, args, actor);
-        const result = await core.dispatch(channel, args, actor);
+        const result = await core.dispatch(channel, args, actor, viewer);
         const lost = channel === "inf:converse" ? loseNextReply : undefined;
         if (lost === "after" || typeof lost === "number") loseNextReply = undefined;
         if (lost === "after") await connection.close();
@@ -1960,10 +1961,10 @@ export async function startPhoneHome(
         case "POST carried-past":
           result = await showCarriedPast(core, cardIDs.carried);
           break;
-        // A computer from before the change: this build's home whose welcome leaves choice-attachments out.
+        // A computer from before both changes: this build's home whose welcome leaves choice-attachments and calls out.
         case "POST carried-older-home":
           await connection.close();
-          connection = connect(PROTOCOL_VERSION, true, undefined, [CHOICE_ATTACHMENTS]);
+          connection = connect(PROTOCOL_VERSION, true, undefined, BEFORE_CALLS);
           await connection.settled();
           result = { ok: true };
           break;
@@ -3140,15 +3141,9 @@ export async function startPhoneHome(
           observations.push({ check: "phone-continue-and-steer", result });
           break;
         case "POST capture-composer-start":
-          await controls?.start("composer");
-          result = { ok: true };
-          break;
         case "POST capture-talk-start":
-          await controls?.start("talk");
-          result = { ok: true };
-          break;
         case "POST capture-reopen-start":
-          await controls?.start("reopen");
+          await controls?.start(command?.replace(/^capture-|-start$/g, ""));
           result = { ok: true };
           break;
         case "POST capture-start":
@@ -3192,6 +3187,9 @@ export async function startPhoneHome(
             controlBody(request),
           );
           result ??= await sentRows.command(request, command, controlBody);
+          result ??= await call?.command(core, `${request.method} ${command}`, () =>
+            controlBody(request),
+          );
           result ??= await panels.command(`${request.method} ${command}`);
           result ??= await newCards.command(
             `${request.method} ${command}`,
@@ -3299,6 +3297,7 @@ export async function startPhoneHome(
       await provider.close();
       await googleStandIn.close();
       await pushRelay.close();
+      await call?.stop();
     },
   };
 }
