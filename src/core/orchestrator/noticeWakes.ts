@@ -1046,6 +1046,7 @@ export const NOTICE_WORDS: KindWords<NoticeFacts> = {
  * `crewRenewals`, because that module reaches `wakes`, which spreads these
  * words: importing it from here would start that cycle from this side.
  */
+// i18n-exempt: served to the crewmate as its turn's words, never shown to a person
 export const CONTEXT_CONTINUE_TEXT =
   "Carry on with your task from where its record shows it stands.";
 
