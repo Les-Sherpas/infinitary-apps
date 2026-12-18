@@ -43,6 +43,13 @@ export type AgyCommandPlay = {
    * as a helper the program left running would; logs that program's pid.
    */
   holdOutput?: boolean;
+  /**
+   * Logs its own pid, `{ program: pid }`, before the line naming what it was
+   * started with, so a test can see a stop end it on Windows too, where the
+   * program never hears a stop: Windows ends a program outright, so no
+   * handler there logs `{ stopped: true }`.
+   */
+  logPid?: boolean;
   /** For `acp --login` with `--gemini-dir`: write the token file on exit 0 (default true). */
   writeToken?: boolean;
   /**
@@ -162,12 +169,14 @@ function playCommand(): void {
       exit: 2,
     };
 
-  // The stop is heard before the first line is logged, so that line is the
-  // signal a test waits for before it stops the program.
+  // The stop is heard before anything is logged, so the line naming what it
+  // was started with is the signal a test waits for before it stops the
+  // program, and a pid it logs comes before that line.
   process.on("SIGTERM", () => {
     log({ stopped: true });
     process.exit(143);
   });
+  if (scenario.logPid) log({ program: process.pid });
   logStart();
   // agy 1.5.23 to 1.5.25 in print mode start their background updater, which
   // replaces the installed program, unless this switch is exactly "true"
