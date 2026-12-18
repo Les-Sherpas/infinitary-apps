@@ -149,6 +149,13 @@ export class StandbyKeeper {
   private readonly trusted = new Set<string>();
   /** The files of a full copy named so far, by its stream. */
   private incoming: { stream: string; part: number } | null = null;
+  /**
+   * Set by a drop until the home's next hello. A home from before keeps
+   * sending a stopped copy's pieces, packs and full parts after its drop,
+   * which would fill the emptied folder again; a home always says hello
+   * before it starts a copy.
+   */
+  private dropped = false;
   private readonly access: CopyAccess;
 
   constructor(private readonly options: StandbyKeeperOptions) {
@@ -161,21 +168,27 @@ export class StandbyKeeper {
     switch (channel) {
       case STANDBY_HELLO_ORDER:
         standbyOrders[STANDBY_HELLO_ORDER].request.parse(args);
-        return this.inTurn(() => this.hello());
+        return this.inTurn(() => {
+          this.dropped = false;
+          return this.hello();
+        });
       case STANDBY_PIECE_ORDER:
-        return this.inTurn(async () =>
-          this.piece(standbyOrders[STANDBY_PIECE_ORDER].request.parse(args)[0]),
-        );
+        return this.inTurn(async () => {
+          this.refuseDropped();
+          return this.piece(standbyOrders[STANDBY_PIECE_ORDER].request.parse(args)[0]);
+        });
       case STANDBY_PACK_ORDER:
-        return this.inTurn(() =>
-          this.pack(standbyOrders[STANDBY_PACK_ORDER].request.parse(args)[0]),
-        );
+        return this.inTurn(async () => {
+          this.refuseDropped();
+          return this.pack(standbyOrders[STANDBY_PACK_ORDER].request.parse(args)[0]);
+        });
       case STANDBY_LACKS_ORDER:
         return this.inTurn(() =>
           this.lacks(standbyOrders[STANDBY_LACKS_ORDER].request.parse(args)[0].files),
         );
       case STANDBY_FULL_ORDER:
         return this.inTurn(async () => {
+          this.refuseDropped();
           const done = await this.full(standbyOrders[STANDBY_FULL_ORDER].request.parse(args)[0]);
           if (done.swapped) this.tell("changed");
           return { ok: done.ok };
@@ -202,6 +215,7 @@ export class StandbyKeeper {
           this.hashes.clear();
           this.trusted.clear();
           this.incoming = null;
+          this.dropped = true;
           this.tell("dropped");
           return { dropped: had };
         });
@@ -209,6 +223,13 @@ export class StandbyKeeper {
         // The computer's lock is not the copy's: `StandbyLockKeeper` answers it.
         return Promise.reject(new Error("The copy does not keep the lock."));
     }
+  }
+
+  private refuseDropped(): void {
+    if (this.dropped)
+      throw new Error(
+        "The copy here was dropped; the home says hello before it sends a copy again.",
+      );
   }
 
   /** What the copy did, told to whoever listens for the other copies; never the order's failure. */
