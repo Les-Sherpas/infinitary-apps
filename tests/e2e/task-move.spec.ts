@@ -1003,7 +1003,6 @@ const homeRuns = (page: Page, taskId: string) =>
     taskId,
   );
 
-/** Whether the stand-in served a crewmate the words a refused or woken run hears. */
 /** Requests carrying the words anywhere: each later step of a conversation repeats them. */
 const servedBodies = (app: LaunchedApp, words: string): number =>
   (app.mockProvider?.requestBodies() ?? []).filter((body) => body.includes(words)).length;
