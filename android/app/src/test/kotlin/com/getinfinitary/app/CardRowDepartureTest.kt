@@ -67,6 +67,9 @@ class CardRowDepartureTest : PhoneScreenFixture() {
         val computer = StandInComputer()
         val earlier = round(2)
         val session = inReach(computer, cards = JsonArray(earlier))
+        // inReach can return in the same main looper turn that gave the session its cards, before Compose has drawn the
+        // row; a chord pressed then finds no row to turn and is lost, so the row is read on its first card first.
+        compose.onNodeWithTag("card-pager-count").assertTextEquals(position(1, 4))
         // Ctrl+Shift+[ goes round from the first card to the last, where the journey's walk leaves the row.
         press(window, KeyEvent.KEYCODE_LEFT_BRACKET, KeyEvent.META_CTRL_ON or KeyEvent.META_CTRL_LEFT_ON or KeyEvent.META_SHIFT_ON or KeyEvent.META_SHIFT_LEFT_ON)
         compose.onNodeWithTag("card-pager-count").assertTextEquals(position(4, 4))
