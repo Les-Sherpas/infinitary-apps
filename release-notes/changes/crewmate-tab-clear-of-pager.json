@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "crewmate-tab-clear-of-pager",
+      "kind": "fix",
+      "area": "tasks",
+      "title": "A task's card stays clear of the card pager while its crewmate talks",
+      "body": "While a crewmate's words came in on a task's Crewmate tab, the card could grow down past its place, so the card pager and the first mate's message box were drawn over the tab's message box. The first letter you typed there then moved the whole card up. The card now grows in place as the words come in, and typing in its box leaves it where it is.",
+      "noPicture": "The card now stays where it already settled after the first keystroke, so a still of it shows an ordinary card in its ordinary place.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

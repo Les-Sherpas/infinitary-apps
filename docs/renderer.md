@@ -209,6 +209,8 @@ A live control keeps focus, including the read-only reply field through a lone-c
 Settings and the first-launch gate do not recover to an absent or disabled prompt; returning home or enabling the prompt makes the fallback available again.
 
 `useCardPresentation` owns the shell height.
+It measures again when one of the shown entry's own inputs changes size: a card's chrome and body contents, its thread's messages and reply, and any surface the held shell does not stretch, such as a task's Crewmate tab, whose streamed words grow it with no element added.
+So the shell follows the tab as it grows, and the tab never reaches past its place under the stack's pager (`tests/browser/crewmate-tab-clear-of-pager.test.tsx`).
 Initial thread history resolves before a body is born, so a card/pair is not born at a provisional width.
 Stage widths and folded rails resolve without easing; widths never tween.
 The shell stays at the previous height, bounded by current chrome and the stage envelope, until the shown entry is ready, then eases height only over the shared 360ms with the glide (`--ease-out`) and a fixed centre.
