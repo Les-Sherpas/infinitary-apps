@@ -4,10 +4,12 @@
  * destination that runs work, and the two joined as the connection joins them.
  */
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { createServer, type Server, type Socket } from "node:net";
 import { join } from "node:path";
+import { LOCAL_DOOR_FILES, LOCAL_DOOR_FOLDER } from "@shared/connection";
 import type { HomeMoveOrderChannel, HomeMoveProgress } from "@shared/homeMove";
-import { vi } from "vitest";
+import { onTestFinished, vi } from "vitest";
 import {
   type HandOverHost,
   HOME_ARRIVING_DIR,
@@ -83,6 +85,42 @@ export const ROOMY = 1024 ** 4;
 
 export const GB = 1024 ** 3;
 
+/**
+ * The first mate a destination starts, as a move reads it: once started it
+ * answers at its data folder's local door (`IncomingHomeMove.firstMateRunning`)
+ * until it stops, as at a restart of that computer.
+ */
+export function firstMateAt(homeData: string) {
+  let server: Server | null = null;
+  const sockets = new Set<Socket>();
+  const door = join(homeData, LOCAL_DOOR_FOLDER);
+  const stop = () => {
+    if (!server) return;
+    for (const socket of sockets) socket.destroy();
+    server.close();
+    server = null;
+    rmSync(door, { recursive: true, force: true });
+  };
+  return {
+    async start(): Promise<void> {
+      if (server) return;
+      onTestFinished(stop);
+      const listening = createServer((socket) => {
+        sockets.add(socket);
+        socket.once("close", () => sockets.delete(socket));
+      });
+      server = listening;
+      await new Promise<void>((resolve) => listening.listen(0, "127.0.0.1", resolve));
+      const { port } = listening.address() as { port: number };
+      mkdirSync(door, { recursive: true });
+      writeFileSync(join(door, LOCAL_DOOR_FILES.address), `127.0.0.1:${port}\n`);
+      writeFileSync(join(door, LOCAL_DOOR_FILES.pin), "pin-of-the-first-mate\n");
+      writeFileSync(join(door, LOCAL_DOOR_FILES.key), "key-of-its-door\n");
+    },
+    stop,
+  };
+}
+
 /** The destination: a computer that runs work, its app's data folder beside its work folder. */
 export function destination(
   startHome?: (signal?: AbortSignal) => Promise<boolean>,
@@ -98,6 +136,11 @@ export function destination(
   const homeDir = join(root, "home");
   mkdirSync(join(homeData, "work"), { recursive: true });
   const started: string[] = [];
+  const firstMate = firstMateAt(homeData);
+  const startOwn = async () => {
+    started.push(homeData);
+    return true;
+  };
   const incomingAt = (start = startHome, atLogin = homeAtLogin) =>
     new IncomingHomeMove({
       homeData,
@@ -110,23 +153,31 @@ export function destination(
       reach: listensEverywhere(() => ["192.168.1.30:47213"]),
       background: true,
       free,
-      startHome:
-        start ??
-        (async () => {
-          started.push(homeData);
-          return true;
-        }),
+      startHome: async () => {
+        const answers = await (start ?? startOwn)();
+        if (answers) await firstMate.start();
+        return answers;
+      },
       ...(handOver ? { handOver: handOver(homeData) } : {}),
       ...(atLogin ? { homeAtLogin: atLogin(homeData, homeDir) } : {}),
       log: () => {},
     });
-  return { root, homeData, homeDir, incoming: incomingAt(), incomingAt, started } as {
+  return {
+    root,
+    homeData,
+    homeDir,
+    incoming: incomingAt(),
+    incomingAt,
+    started,
+    firstMate,
+  } as {
     root: string;
     homeData: string;
     homeDir: string;
     incoming: IncomingHomeMove;
     incomingAt: typeof incomingAt;
     started: string[];
+    firstMate: ReturnType<typeof firstMateAt>;
   };
 }
 

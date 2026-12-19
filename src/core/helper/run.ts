@@ -838,9 +838,10 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
       );
   }
   /**
-   * The first mate started on the work this run handed over: it ends as
-   * `HandOverEnd` says, removing nothing; with its grant set aside, its
-   * background start does not start it again.
+   * The first mate started on the work this run handed over, and the
+   * move's old home heard it: it ends as `HandOverEnd` says, removing
+   * nothing; with its grant set aside, its background start does not start
+   * it again.
    */
   function endHandedOver(): void {
     handedOver = true;
@@ -940,6 +941,7 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
         place = homePlace(local, options.interfaces);
       }),
       () => handedOver,
+      (homeNumber) => homeMove.oldHomeHeard(homeNumber),
     ),
     // A computer that runs work is sent no pushes.
     onPush: () => {},
@@ -1071,8 +1073,10 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
         }
       }
       // A run that handed its work over is no device of any home: the old
-      // home dropping it, or the new one not knowing it, removes nothing here.
+      // home dropping it, or the new one not knowing it, removes nothing
+      // here, and an old home that dropped it asks after no arrival again.
       if (handedOver) {
+        if (state.removed) homeMove.oldHomeHeard();
         if (state.removed || state.contact !== "in-reach") handOverEnd.letGo();
         return;
       }

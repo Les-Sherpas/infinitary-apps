@@ -339,6 +339,14 @@ function setWorkAside(
 export const HANDED_OVER_FILE = "handed-over.json";
 
 /**
+ * Kept beside `HANDED_OVER_FILE` from a move's arrival until its old home
+ * heard it (`IncomingHomeMove.oldHomeHeard`): `{ homeNumber }`, the move's
+ * own number. Until then the hand-over's last step waits, so the service
+ * stays to answer the old home's arrive again.
+ */
+export const UNHEARD_FILE = "unheard.json";
+
+/**
  * The hand-over's last step, once the first mate started: the service's
  * grant goes aside, which ends its background start once its run ends
  * (`servicePlist`'s `keepAlive`), and so does the file that starts it, while

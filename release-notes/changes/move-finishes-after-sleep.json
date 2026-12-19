@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "move-finishes-after-sleep",
+      "kind": "fix",
+      "area": "devices",
+      "title": "Moving your first mate finishes when the computer you leave sleeps near the end",
+      "body": "When the computer you move your first mate from sleeps while your first mate starts on the other computer, the move now finishes once it wakes. Before, it could wait at 98% for good, though the other computer already ran your first mate. The other computer now keeps answering until the move is done, even across a restart, and starts your first mate again if it restarted without starting it at login.",
+      "noPicture": "No view changes: the move panel reaches its existing moved step instead of waiting at 98%.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

@@ -6,13 +6,14 @@ export const HAND_OVER_LINGER_MS = 10 * 60 * 1000;
 /**
  * When a work run that handed its work to the first mate arriving on its
  * computer ends (docs/devices.md, "The work already there"): once the
- * first mate started on it and the old home let go, or after
- * `HAND_OVER_LINGER_MS`; and never while a takeover still has its answer
- * to write, which the window reads, since a takeover hands the work over
- * inside its own arrive.
+ * first mate started on it, a move's old home heard that
+ * (`IncomingHomeMove.oldHomeHeard`), and the old home let go, or
+ * `HAND_OVER_LINGER_MS` after it heard; and never while a takeover still
+ * has its answer to write, which the window reads, since a takeover hands
+ * the work over inside its own arrive.
  */
 export class HandOverEnd {
-  /** The first mate started on what this run handed over. */
+  /** The first mate started on what this run handed over, and a move's old home heard it. */
   ending = false;
   private takingOver = 0;
 
@@ -45,7 +46,10 @@ export class HandOverEnd {
     return answer?.id !== ask.id || answer.state === "running";
   }
 
-  /** The first mate started on the handed-over work (`HandOverHost.finished`). */
+  /**
+   * The first mate started on the handed-over work, and a move's old home
+   * heard it (`HandOverHost.finished`).
+   */
   finished(): void {
     this.ending = true;
     setTimeout(() => this.options.end(), this.options.lingerMs ?? HAND_OVER_LINGER_MS).unref?.();

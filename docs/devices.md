@@ -1154,6 +1154,7 @@ Before it changes anything of the destination's own it writes `arriving.json` in
 What was made again at a path set aside goes aside in turn, in `moved-away/<move>/made-since/`, so the undo deletes nothing.
 When that computer already runs work for the same person, the arrive takes that work over after the record is placed and before the first mate starts (below, "The work already there"), and the undo takes that back too.
 An arrive a restart cut short is undone the same way when the old home asks again, unless it had begun to start the first mate: a first mate already answering there is left as it is, one not answering is started again, and a first mate running there is the move arrived.
+An arrive asked again once it arrived answers the same arrival, and first starts the first mate there when none answers, as after a restart of that computer with Start at login off, since the old home takes an arrival only while its first mate runs.
 An abandon asked again while one runs answers with it, and an arrive asked meanwhile waits for it, so the arrive is settled once.
 A move that fails before the stop leaves the first mate as it was, and what arrived for the next move (above, "What an earlier move left").
 Before it sends `inf:home:arrive`, the old home writes the move's mark, `home-moving/pending.json` in its data folder.
@@ -1227,7 +1228,11 @@ A path the undo puts back that was made again meanwhile goes aside first, in `mo
 A service that starts again while a hand-over is noted and not settled loads none of its own work first (`IncomingHomeMove.holdsHandOver`): before the first mate began to start, it takes the hand-over back and then loads; after, it holds its work until the move settles, either way.
 A step the undo cannot take back yet, such as a rename refused while a file is open, stays in the move's journal: the placed record and its folders stay where they are, the destination answers the old home's abandon that it has not dropped the move, and its arrive that it is still putting that work back, and the next undo tries that step again; a service starting again holds its work while one is left.
 A takeover hands the work over the same way, since it arrives as a move does (below, "Taking over"); the service's run then ends only once the takeover's answer, which the window reads, is written.
-Once the first mate started, the service's grant and background start go aside too (`finishHandOver`), so its run ends once the old home lets go, or after ten minutes, and nothing starts it again.
+Once the first mate started and the old home heard it, the service's grant and background start go aside too (`finishHandOver`), so its run ends once the old home lets go, or after ten minutes, and nothing starts it again.
+The old home may sleep, or lose its link, before the arrive's answer reaches it, and only this service answers its next ask, so the last step waits for that hearing: `unheard.json` in the move's folder keeps the move's number from the arrival on, and a restart keeps the service holding its work with its grant and background start in place (`IncomingHomeMove.holdsHandOver`).
+The service takes the old home as having heard once it hears a home number at or above the move's, which only the move's `inf:home:moved` or a later start tells it, such as Start my first mate here again, or once the old home removes it (`IncomingHomeMove.oldHomeHeard`).
+An answer alone is not enough, since a link that drops can lose it, and the old home then asks again.
+A takeover asks after no old home, so it takes the last step at once.
 
 A hand-over by a version before `carryNamed` left those objects in the clone it set aside.
 So once after each hand-over, at the first mate's next start and in the background, the first mate looks at every copy in `work/worktrees/` and brings what its index and history log name and its project lacks from the clones in `moved-away/<move>/work/repos/` and those still in `work/repos/` (`repairHandedOver`, `src/core/homeMove/handOverRepair.ts`).

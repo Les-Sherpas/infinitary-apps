@@ -52,7 +52,13 @@ import type { SecretCustody } from "../secrets/custody";
 import { keepHalf, readStandbyLock } from "../standby/lock";
 import { makeLock } from "../standby/sealedSecrets";
 import { git } from "../workspace/git";
-import { finishHandOver, HANDED_OVER_FILE, handOverWork, madeSinceOf } from "./handOver";
+import {
+  finishHandOver,
+  HANDED_OVER_FILE,
+  handOverWork,
+  madeSinceOf,
+  UNHEARD_FILE,
+} from "./handOver";
 import {
   HandOverJournal,
   type HandOverStep,
@@ -79,7 +85,8 @@ import { type FreeBytes, freeAt, oneDisk } from "./space";
  * and its arrival is kept after; a removal takes it (`cleanUp`).
  */
 export const HOME_ARRIVING_DIR = "home-arriving";
-const ARRIVED_FILE = "arrived.json";
+/** A move's arrival in its folder, which every later ask of it answers (`arrived`). */
+export const ARRIVED_FILE = "arrived.json";
 /** Written before the destination changes anything of its own, and gone once the arrive finished or was undone. */
 export const ARRIVING_FILE = "arriving.json";
 
@@ -211,7 +218,10 @@ export type HandOverHost = {
   stop: () => Promise<void>;
   /** The arrive was undone: it takes its own work up again. */
   resume: () => void;
-  /** The first mate started on what it handed over: it lets go of the rest and ends. */
+  /**
+   * The first mate started on what it handed over, and the move's old home
+   * heard it, or it was a takeover: it lets go of the rest and ends.
+   */
   finished: () => void;
   /** A test's look before each step the hand-over takes (`HandOverJournal`). */
   beforeStep?: (index: number, step: HandOverStep) => void;
@@ -420,7 +430,7 @@ export class IncomingHomeMove {
     const arrivedFile = join(dir, ARRIVED_FILE);
     const settled = existsSync(arrivedFile)
       ? (JSON.parse(readFileSync(arrivedFile, "utf8")) as Arrived)
-      : await this.settleStarting(move, signal);
+      : await this.settleStarting(move, false, signal);
     if (settled)
       return {
         addresses: settled.addresses,
@@ -470,7 +480,7 @@ export class IncomingHomeMove {
   private async abandonOnce(move: string, signal?: AbortSignal): Promise<{ dropped: boolean }> {
     const dir = this.dirOf(move);
     if (this.arriving.has(move) || existsSync(join(dir, ARRIVED_FILE))) return { dropped: false };
-    if (await this.settleStarting(move, signal)) return { dropped: false };
+    if (await this.settleStarting(move, true, signal)) return { dropped: false };
     signal?.throwIfAborted();
     if (!this.undo(move)) return { dropped: false };
     await this.dropLockMade(move);
@@ -485,9 +495,14 @@ export class IncomingHomeMove {
    * mate: a first mate already answering here is left as it is, and one not
    * answering is started again. A first mate running here is the move
    * arrived; one that cannot start is left for the undo. Answers the
-   * arrival, or null.
+   * arrival, or null. `fromMove` says an old home asks after it, as for
+   * `arrived`.
    */
-  private async settleStarting(move: string, signal?: AbortSignal): Promise<Arrived | null> {
+  private async settleStarting(
+    move: string,
+    fromMove: boolean,
+    signal?: AbortSignal,
+  ): Promise<Arrived | null> {
     signal?.throwIfAborted();
     const dir = this.dirOf(move);
     const arrivingFile = join(dir, ARRIVING_FILE);
@@ -512,6 +527,7 @@ export class IncomingHomeMove {
       move,
       { addresses: state.addresses, started: true },
       state.handOver !== undefined,
+      fromMove ? readHomeNumber(join(this.options.homeData, "devices")) : null,
     );
   }
 
@@ -536,10 +552,24 @@ export class IncomingHomeMove {
     if (atLogin) keepMovedToTell(this.options.homeData, { from, atLogin: atLogin.get() });
   }
 
-  /** Keeps the arrival, which every later ask of the move answers, and drops the files that crossed. */
-  private arrived(move: string, arrived: Arrived, handedOver = false): Arrived {
+  /**
+   * Keeps the arrival, which every later ask of the move answers, and drops
+   * the files that crossed. A hand-over takes its last step at once for a
+   * takeover, whose `oldHome` is null, and for a move only once its old home,
+   * at that number, heard the arrival (`oldHomeHeard`): the old home may be
+   * asleep, and only this service answers its arrive again.
+   */
+  private arrived(
+    move: string,
+    arrived: Arrived,
+    handedOver: boolean,
+    oldHome: number | null,
+  ): Arrived {
     const dir = this.dirOf(move);
     if (handedOver) writePrivate(join(dir, HANDED_OVER_FILE), "{}\n");
+    // Before the arrival: a restart between the two never takes the last step unheard.
+    if (handedOver && oldHome !== null)
+      writePrivate(join(dir, UNHEARD_FILE), `${JSON.stringify({ homeNumber: oldHome })}\n`);
     writePrivate(join(dir, ARRIVED_FILE), `${JSON.stringify(arrived)}\n`);
     rmSync(join(dir, ARRIVING_FILE), { force: true });
     rmSync(join(dir, HAND_OVER_STEPS_FILE), { force: true });
@@ -550,7 +580,7 @@ export class IncomingHomeMove {
       rmSync(join(dir, `${RECEIVED_FILE}${suffix}`), { force: true });
     // The move arrived: what earlier unfinished moves left can serve no other.
     void this.dropUnfinished(move);
-    if (handedOver) this.finishHandOver(move);
+    if (handedOver && oldHome === null) this.finishHandOver(move);
     return arrived;
   }
 
@@ -593,8 +623,9 @@ export class IncomingHomeMove {
   }
 
   /**
-   * The hand-over's last step once the first mate started (`finishHandOver`),
-   * taken again by `finishHandOvers` after a restart cut it short.
+   * The hand-over's last step once the first mate started and, for a move,
+   * its old home heard it (`finishHandOver`), taken again by
+   * `finishHandOvers` after a restart cut it short.
    */
   private finishHandOver(move: string): void {
     const host = this.options.handOver;
@@ -615,7 +646,8 @@ export class IncomingHomeMove {
    * At the service's start, before it loads any work of its own: a
    * hand-over a restart cut short is taken back, unless the first mate may
    * already run on it (`starting`), which holds the service's own work until
-   * the move settles (`settleStarting`, then `arrived` or `undo`). Answers
+   * the move settles (`settleStarting`, then `arrived` or `undo`). A move
+   * that arrived holds it until its old home heard (`oldHomeHeard`). Answers
    * whether it holds.
    */
   holdsHandOver(): boolean {
@@ -629,7 +661,11 @@ export class IncomingHomeMove {
     for (const move of names) {
       const dir = this.dirOf(move);
       const arrivingFile = join(dir, ARRIVING_FILE);
-      if (existsSync(join(dir, ARRIVED_FILE)) || !existsSync(arrivingFile)) continue;
+      if (existsSync(join(dir, ARRIVED_FILE))) {
+        if (existsSync(join(dir, UNHEARD_FILE))) holds = true;
+        continue;
+      }
+      if (!existsSync(arrivingFile)) continue;
       let state: Arriving;
       try {
         state = JSON.parse(readFileSync(arrivingFile, "utf8")) as Arriving;
@@ -685,7 +721,11 @@ export class IncomingHomeMove {
     });
   }
 
-  /** Whether a move here handed this computer's work over, finishing what a restart cut short; the service then ends. */
+  /**
+   * Whether a move here handed this computer's work over, finishing what a
+   * restart cut short; the service then ends. One whose old home has not
+   * heard it yet waits for `oldHomeHeard`.
+   */
   finishHandOvers(): boolean {
     let names: string[];
     try {
@@ -696,10 +736,38 @@ export class IncomingHomeMove {
     const handed = names.filter(
       (name) =>
         existsSync(join(this.dirOf(name), HANDED_OVER_FILE)) &&
-        existsSync(join(this.dirOf(name), ARRIVED_FILE)),
+        existsSync(join(this.dirOf(name), ARRIVED_FILE)) &&
+        !existsSync(join(this.dirOf(name), UNHEARD_FILE)),
     );
     for (const move of handed) this.finishHandOver(move);
     return handed.length > 0;
+  }
+
+  /**
+   * The old home heard where the first mate runs now (docs/devices.md, "The
+   * work already there"): this service heard a home number at or above
+   * `homeNumber`, which only the move's `inf:home:moved` or a later start
+   * tells it, or, with none, the old home dropped it. Each arrival waiting
+   * for that takes the hand-over's last step, and the service then ends.
+   * Answers whether one did.
+   */
+  oldHomeHeard(homeNumber?: number): boolean {
+    let names: string[];
+    try {
+      names = readdirSync(this.options.arrivingDir);
+    } catch {
+      return false;
+    }
+    let heard = false;
+    for (const move of names) {
+      const unheard = join(this.dirOf(move), UNHEARD_FILE);
+      if (!existsSync(unheard)) continue;
+      if (homeNumber !== undefined && homeNumber < numberUnheard(unheard)) continue;
+      rmSync(unheard, { force: true });
+      this.finishHandOver(move);
+      heard = true;
+    }
+    return heard;
   }
 
   /**
@@ -1078,9 +1146,14 @@ export class IncomingHomeMove {
     signal?.throwIfAborted();
     const dir = this.dirOf(order.move);
     const arrivedFile = join(dir, ARRIVED_FILE);
-    if (existsSync(arrivedFile)) return JSON.parse(readFileSync(arrivedFile, "utf8")) as Arrived;
+    if (existsSync(arrivedFile))
+      return this.arrivedAgain(
+        order.move,
+        JSON.parse(readFileSync(arrivedFile, "utf8")) as Arrived,
+        signal,
+      );
     if (existsSync(join(dir, ARRIVING_FILE))) {
-      const settled = await this.settleStarting(order.move, signal);
+      const settled = await this.settleStarting(order.move, !this.fromCopy.has(order.move), signal);
       if (settled) return settled;
       signal?.throwIfAborted();
       if (!this.undo(order.move))
@@ -1134,7 +1207,6 @@ export class IncomingHomeMove {
     // From the arrival mark onward, finish or undo this local install even if reach closes.
     signal?.throwIfAborted();
     keep();
-    let started = false;
     try {
       // What this data folder held of a first mate of its own, the window's
       // own grant to another home and its local-only repository go aside:
@@ -1204,19 +1276,47 @@ export class IncomingHomeMove {
       // note its first Activity line comes from.
       if (state.login?.asked !== undefined) await this.setAtLogin(state.login.asked);
       if (state.login) this.tellMoved(manifest.name);
-      this.steps.set(order.move, { phase: "starting" });
-      try {
-        started = await this.options.startHome();
-      } catch (caught) {
-        this.options.log(`could not start the first mate here: ${String(caught)}`);
-      }
-      if (!started) throw new Error("This computer could not start the first mate.");
+      await this.startHere(order.move);
     } catch (caught) {
       this.undo(order.move);
       throw caught;
     }
     this.options.log(`the first mate moved here from ${manifest.name}`);
-    return this.arrived(order.move, { addresses, started: true }, state.handOver !== undefined);
+    return this.arrived(
+      order.move,
+      { addresses, started: true },
+      state.handOver !== undefined,
+      this.fromCopy.has(order.move) ? null : order.homeNumber,
+    );
+  }
+
+  /**
+   * An arrive asked again once it arrived, such as by an old home that slept
+   * through the answer while this computer restarted: a first mate not
+   * answering here is started again, since an arrival is only answered while
+   * its first mate runs.
+   */
+  private async arrivedAgain(
+    move: string,
+    arrived: Arrived,
+    signal?: AbortSignal,
+  ): Promise<Arrived> {
+    if (await this.firstMateRunning()) return arrived;
+    signal?.throwIfAborted();
+    await this.startHere(move);
+    return arrived;
+  }
+
+  /** Starts the first mate here, or refuses the arrive; a start that throws is logged. */
+  private async startHere(move: string): Promise<void> {
+    this.steps.set(move, { phase: "starting" });
+    let started = false;
+    try {
+      started = await this.options.startHome();
+    } catch (caught) {
+      this.options.log(`could not start the first mate here: ${String(caught)}`);
+    }
+    if (!started) throw new Error("This computer could not start the first mate.");
   }
 
   /** Where a project lands here: the same place under this home folder or data folder, else beside the others. */
@@ -1320,6 +1420,21 @@ function place(from: string, to: string): void {
   } catch {
     copyFileSync(from, to);
   }
+}
+
+/**
+ * The move's number an arrival waits for its old home to hear
+ * (`UNHEARD_FILE`); one that cannot be read waits for the old home to drop
+ * this computer instead.
+ */
+function numberUnheard(file: string): number {
+  let read: { homeNumber?: unknown } | null;
+  try {
+    read = JSON.parse(readFileSync(file, "utf8")) as { homeNumber?: unknown } | null;
+  } catch {
+    return Number.POSITIVE_INFINITY;
+  }
+  return typeof read?.homeNumber === "number" ? read.homeNumber : Number.POSITIVE_INFINITY;
 }
 
 /** Whether a first mate answers at this data folder's local door now. */

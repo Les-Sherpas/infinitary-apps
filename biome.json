@@ -601,6 +601,7 @@
         "!src/core/homeMove/resume.test.ts",
         "!src/core/homeMove/workTakeover.test.ts",
         "!src/core/homeMove/workTakeover.property.test.ts",
+        "!src/core/homeMove/arrivalHeard.bounded.test.ts",
         "!src/core/homeMove/handOverObjects.property.test.ts",
         "!src/core/homeMove/handOverRepair.test.ts",
         "!src/core/homeMove/joinHere.test.ts",

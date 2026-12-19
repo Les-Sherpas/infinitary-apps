@@ -173,7 +173,8 @@ The work mode answers a move's orders from the home it runs work for (`docs/devi
 The record lands in the app's own data folder, the parent of its work folder, and the work mode starts the first mate there in the background with the same agent the run command uses (`startRunAgent`).
 Before the first mate starts, the work mode hands its own work to it (`docs/devices.md`, "The work already there"): it stops each conversation it holds where nothing is lost, closes its sign-ins, and from then on loads none and answers only the move's orders, while the arrive moves its sign-ins, tasks and working copies to the first mate.
 A hand-over that fails is taken back, and the work mode loads its own work again.
-Once the first mate started, the work mode says "Your first mate runs on this computer now and took its work over, so this work run ends here.", its grant and background start go aside, and its run ends once the old home lets go of it, or after ten minutes, so the computer runs only the first mate and its crew.
+Once the first mate started and the old home heard it (the move's `inf:home:moved`), the work mode says "Your first mate runs on this computer now and took its work over, so this work run ends here.", its grant and background start go aside, and its run ends once the old home lets go of it, or after ten minutes, so the computer runs only the first mate and its crew.
+Until the old home hears, as while it sleeps, the work mode stays, and starts again with the computer, to answer the move's next ask, starting the first mate again if none answers.
 A computer that cannot start the first mate in the background takes no move.
 
 ### When the first mate moves away from here

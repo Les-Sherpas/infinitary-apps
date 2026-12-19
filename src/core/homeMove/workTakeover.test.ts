@@ -12,7 +12,7 @@ import {
   writeFileSync,
 } from "node:fs";
 import { dirname, join } from "node:path";
-import { HOME_ARRIVE_ORDER, HOME_MOVE_MANIFEST } from "@shared/homeMove";
+import { HOME_ARRIVE_ORDER, HOME_MOVE_MANIFEST, type HomeMoveOrderChannel } from "@shared/homeMove";
 import { describe, expect, it, onTestFinished, vi } from "vitest";
 import { WORK } from "../../../tests/helpers/handedOverCopy";
 import {
@@ -52,7 +52,7 @@ import {
   HOME_ARRIVING_DIR,
   IncomingHomeMove,
 } from "./arriving";
-import { HANDED_OVER_FILE, HANDED_OVER_OUTBOX } from "./handOver";
+import { HANDED_OVER_FILE, HANDED_OVER_OUTBOX, UNHEARD_FILE } from "./handOver";
 import { type HandOverSave, type HandOverStep, HandOverStepLog } from "./handOverJournal";
 import { hashFile, listRecord } from "./record";
 import { HOME_MOVE_WORDS } from "./words";
@@ -439,21 +439,34 @@ describe("the hand-over inside the arrive", () => {
   );
 
   it(
-    "lets the service go once the first mate started, and takes that last step again after a restart cut it short",
+    "keeps the service and its grant until the old home heard the arrival, then lets it go, and takes that last step again after a restart cut it short",
     async () => {
       const calls: string[] = [];
       const to = destination(undefined, undefined, undefined, serviceHost(calls));
       const workDir = join(to.homeData, "work");
       serviceFolder(workDir);
+      // The old home's `inf:home:moved` reaches nothing here, as while that computer sleeps (#2066).
       const { outgoing, progress } = move(oldHome(), to);
       await outgoing.start("mini");
       expect(await finished(progress)).toMatchObject({ stage: "moved" });
-      expect(calls).toEqual(["stop, its sign-ins there", "first step", "finished"]);
+      expect(calls).toEqual(["stop, its sign-ins there", "first step"]);
       const [moveId] = readdirSync(join(workDir, HOME_ARRIVING_DIR));
       const aside = join(to.homeData, "moved-away", moveId as string, "work");
+      expect(existsSync(join(workDir, "home.json"))).toBe(true);
+      expect(existsSync(join(to.homeData, "accounts", CODEX, "svc-codex", "auth.json"))).toBe(true);
+      // Started again meanwhile, the service holds its work and keeps the grant.
+      expect(to.incomingAt().holdsHandOver()).toBe(true);
+      expect(to.incomingAt().finishHandOvers()).toBe(false);
+      // The old home's own number before the move says nothing of the arrival.
+      expect(to.incoming.oldHomeHeard(1)).toBe(false);
+      expect(existsSync(join(workDir, "home.json"))).toBe(true);
+
+      // The move's own number, as `inf:home:moved` tells it.
+      expect(to.incoming.oldHomeHeard(2)).toBe(true);
+      expect(calls.at(-1)).toBe("finished");
       expect(existsSync(join(workDir, "home.json"))).toBe(false);
       expect(existsSync(join(aside, "home.json"))).toBe(true);
-      expect(existsSync(join(to.homeData, "accounts", CODEX, "svc-codex", "auth.json"))).toBe(true);
+      expect(to.incomingAt().holdsHandOver()).toBe(false);
       expect(to.incomingAt().finishHandOvers()).toBe(false);
 
       // A restart between the arrival and its last step: the grant is still there.
@@ -462,6 +475,52 @@ describe("the hand-over inside the arrive", () => {
       expect(to.incomingAt().finishHandOvers()).toBe(true);
       expect(existsSync(join(aside, "home.json"))).toBe(true);
       expect(calls.at(-1)).toBe("finished");
+    },
+    TIMEOUT_MS,
+  );
+
+  it(
+    "starts the first mate again when the old home asks the arrive again after a restart here, still holding the grant until it heard (#2066)",
+    async () => {
+      const calls: string[] = [];
+      const to = destination(undefined, undefined, undefined, serviceHost(calls));
+      const workDir = join(to.homeData, "work");
+      serviceFolder(workDir);
+      let order: unknown;
+      const { outgoing } = move(oldHome(), to, {
+        ask: async (_id, channel, args) => {
+          const sent = JSON.parse(JSON.stringify(args));
+          const answer = await to.incoming.answer(channel as HomeMoveOrderChannel, sent);
+          if (channel !== HOME_ARRIVE_ORDER) return JSON.parse(JSON.stringify(answer));
+          // The old home sleeps before the arrival reaches it.
+          order = sent;
+          return new Promise(() => {});
+        },
+      });
+      await outgoing.start("mini");
+      await vi.waitFor(() => expect(to.started).toHaveLength(1), { timeout: TIMEOUT_MS });
+      const [moveId] = readdirSync(join(workDir, HOME_ARRIVING_DIR));
+      await vi.waitFor(() =>
+        expect(existsSync(join(workDir, HOME_ARRIVING_DIR, moveId as string, UNHEARD_FILE))).toBe(
+          true,
+        ),
+      );
+
+      // This computer restarts: its first mate is not running when the old home wakes and asks again.
+      to.firstMate.stop();
+      to.incoming = to.incomingAt();
+      expect(to.incoming.holdsHandOver()).toBe(true);
+      expect(await to.incoming.firstMateRunning()).toBe(false);
+      const again = await to.incoming.answer(HOME_ARRIVE_ORDER, order);
+      expect(again).toEqual({ addresses: ["192.168.1.30:47213"], started: true });
+      expect(to.started).toHaveLength(2);
+      expect(await to.incoming.firstMateRunning()).toBe(true);
+      expect(existsSync(join(workDir, "home.json"))).toBe(true);
+      expect(calls).not.toContain("finished");
+
+      // Asked once more while it runs, it starts nothing.
+      expect(await to.incoming.answer(HOME_ARRIVE_ORDER, order)).toEqual(again);
+      expect(to.started).toHaveLength(2);
     },
     TIMEOUT_MS,
   );
