@@ -1,0 +1,70 @@
+import type { AppDatabase } from "./db";
+
+/** How often the record is looked at for new writes, in milliseconds. */
+export const CACHE_REST_CHECK_MS = 30_000;
+
+/** Looks in a row that must see no new write before the cache goes back. */
+export const CACHE_REST_QUIET_CHECKS = 2;
+
+export type CacheAtRestOptions = {
+  checkMs?: number;
+  quietChecks?: number;
+  /** Frees the connection's unused cache pages; SQLite's `shrink_memory` by default. */
+  giveBack?: () => void;
+  log?: (line: string) => void;
+};
+
+/**
+ * Gives the record connection's page cache back once the record has gone
+ * quiet, and leaves it alone while work runs.
+ *
+ * `openCheckedDatabase` asks for a 32 MiB cache so housekeeping and board
+ * reads keep their pages hot while work runs. SQLite never returns those
+ * pages by itself, so a long-used home kept the whole cache filled at rest.
+ * `shrink_memory` frees only the pages, not the setting: the next reads
+ * refill from the system's file cache and may grow it back to 32 MiB.
+ *
+ * Writes are the sign of work: every task turn, card and housekeeping pass
+ * writes through this one connection (the app's sole writer), and
+ * `total_changes()` counts them for this connection alone. Reads by
+ * themselves are not counted, so a window reading the board at rest refills
+ * only the pages it reads, and the cache is given back once per quiet
+ * stretch, never again until a new write has come and gone.
+ *
+ * Returns the stop for core disposal.
+ */
+export function giveCacheBackAtRest(db: AppDatabase, options: CacheAtRestOptions = {}): () => void {
+  const checkMs = options.checkMs ?? CACHE_REST_CHECK_MS;
+  const quietChecks = options.quietChecks ?? CACHE_REST_QUIET_CHECKS;
+  const giveBack = options.giveBack ?? (() => db.pragma("shrink_memory"));
+  const changes = db.prepare("SELECT total_changes()").pluck();
+  let seen = changes.get() as number;
+  let quiet = 0;
+  // The pages the open and the start read count as a stretch of their own,
+  // so a start followed by no write at all still gives them back.
+  let givenBack = false;
+  const timer = setInterval(() => {
+    if (!db.open) {
+      clearInterval(timer);
+      return;
+    }
+    // A transaction still open is work in the middle of happening.
+    if (db.inTransaction) return;
+    const now = changes.get() as number;
+    if (now !== seen) {
+      seen = now;
+      quiet = 0;
+      givenBack = false;
+      return;
+    }
+    quiet += 1;
+    if (givenBack || quiet < quietChecks) return;
+    givenBack = true;
+    giveBack();
+    options.log?.(
+      `[storage] gave the record's page cache back after ${Math.round((quiet * checkMs) / 1000)} s without writes`,
+    );
+  }, checkMs);
+  timer.unref?.();
+  return () => clearInterval(timer);
+}
