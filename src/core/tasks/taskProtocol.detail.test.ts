@@ -615,7 +615,8 @@ describe("the task protocol (task-system P3)", () => {
     // The raw board, as the push frame carries it: a schema parse would strip the bulk under test.
     const board = protocol.board();
     const row = board.tasks.find((task) => task.id === "a");
-    expect(row).not.toHaveProperty("goal");
+    // The captain's pick on the review: a null goal keeps the published row shape.
+    expect(row?.goal).toBeNull();
     expect(row?.delivery).toEqual({
       mode: "direct-pr",
       prUrl: "https://github.com/example/chart/pull/88",
@@ -647,6 +648,40 @@ describe("the task protocol (task-system P3)", () => {
       "a",
     ]);
     expect(await protocol.search("team that owns")).toEqual([]);
+  });
+
+  // INF-15578's plan, part slim-board: views draw a row's checks only while its work is live.
+  it("leaves the check readings off a done task's board row, and its record keeps them", () => {
+    const { tasks, protocol } = taskProtocolFixture();
+    tasks.create({ id: "d", title: "Shade the legend", prompt: "p", repoId: "r1" });
+    const head = "c".repeat(40);
+    seedDelivery(tasks, "d", {
+      mode: "direct-pr",
+      prNumber: 91,
+      changeLabel: "#91",
+      headSha: head,
+      ci: "green",
+      checks: {
+        headSha: head,
+        items: [{ name: "linux-checks", state: "success" }],
+        absenceDeclared: false,
+      },
+      runChecks: { runId: 9, name: "linux-checks", state: "passed", at: 5 },
+    });
+    tasks.close("d", { status: "done", reason: "merged", actor: "host" });
+    const row = protocol.board().tasks.find((task) => task.id === "d");
+    expect(row?.status).toBe("done");
+    expect(row?.delivery).toEqual({
+      mode: "direct-pr",
+      prNumber: 91,
+      changeLabel: "#91",
+      headSha: head,
+      ci: "green",
+    });
+    expect(protocol.detail("d").delivery).toMatchObject({
+      checks: { items: [{ name: "linux-checks", state: "success" }] },
+      runChecks: { runId: 9, state: "passed" },
+    });
   });
 
   // INF-15624's review, finding board-search-duplicates: a dropped task closed

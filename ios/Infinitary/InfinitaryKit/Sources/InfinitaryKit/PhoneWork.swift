@@ -108,7 +108,7 @@ public struct PhoneTask: Decodable, Identifiable, Sendable {
         public let review: Review?
         public struct Review: Decodable, Sendable { public let state: String; public let who: String? }
     }
-    /// Only the record's read carries it from a Mac with `board-rows-slim`; its Tasks rows leave it off.
+    /// Only the record's read carries it from a Mac with `board-rows-slim`; its Tasks rows send null.
     public let goal: String?
     public let startedAt: Double?
     public internal(set) var moves: [String: PhoneMove]?

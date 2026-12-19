@@ -245,8 +245,7 @@ type TaskRow = Parameters<typeof nowGroupOf>[0] & {
   key: string;
   projectId: string;
   title: string;
-  /** Only the record's read carries it; a board row leaves it off (`board-rows-slim`). */
-  goal?: string | null;
+  goal: string | null;
   status: string;
   activity: string | null;
   closedAt?: number | null;
@@ -628,7 +627,7 @@ async function task(args: AxiArguments, connection: CaptainConnection): Promise<
     const onBoard = board.tasks.filter((one) =>
       [one.key, one.title].some((field) => foldForSearch(field).includes(needle)),
     );
-    // Board rows carry no goal (`board-rows-slim`): the home matches their goals.
+    // Board rows carry a null goal (`board-rows-slim`): the home matches their goals.
     const found = await read<TaskRow[]>(connection, "task", "inf:tasks:search", [
       query,
       { board: true },

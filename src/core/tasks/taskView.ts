@@ -227,7 +227,7 @@ export function tiersOf(
 }
 
 /**
- * A task as its Tasks row reads it (`board-rows-slim`): no goal text and
+ * A task as its Tasks row reads it (`board-rows-slim`): a null goal and
  * only the delivery summary rows draw. `taskDetailOf` adds both whole for
  * the record's own read.
  */
@@ -341,6 +341,7 @@ export function viewOf(
     kind: record.kind,
     title: record.title,
     ...(record.shortTitle ? { shortTitle: record.shortTitle } : {}),
+    goal: null,
     priority: record.priority,
     status: record.status,
     activity: record.activity,
@@ -393,7 +394,10 @@ export function viewOf(
           ...(goesIntoOwnBranch(record, repo) ? { into: record.shape?.into?.trim() } : {}),
         }
       : null,
-    delivery: boardDeliveryOf(record.delivery),
+    delivery: boardDeliveryOf(
+      record.delivery,
+      record.status === "done" || record.status === "dropped",
+    ),
     outcomeSummary: outcomeHeadline(record),
     waitingCardId,
     ...(answerNote ? { answerNoteId: answerNote.id, answerSince: answerNote.createdAt } : {}),

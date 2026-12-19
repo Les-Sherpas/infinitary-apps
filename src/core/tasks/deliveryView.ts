@@ -1,4 +1,8 @@
-import { BOARD_DELIVERY_FIELDS, type TaskDeliveryView } from "@shared/tasks";
+import {
+  BOARD_DELIVERY_FIELDS,
+  LIVE_ONLY_DELIVERY_FIELDS,
+  type TaskDeliveryView,
+} from "@shared/tasks";
 import { reviewCoversHead, reviewSameFilesAt } from "../orchestrator/reviewCarry";
 import type { TaskDelivery } from "../storage/taskRecords";
 import { DELIVERY_WORDS } from "./boardRecords";
@@ -39,15 +43,19 @@ const LEFT_OUT: ReadonlySet<string> = new Set(DELIVERY_WORDS);
  * of what the record's read sends. Everything else a delivery keeps -
  * evidence, review lines, check records, the captain's steps with their
  * terminal commands - stays off the board, every push of it and each view's
- * copy, and the record's read still carries it.
+ * copy, and the record's read still carries it. Closed work's row also
+ * leaves off `LIVE_ONLY_DELIVERY_FIELDS`.
  */
 export function boardDeliveryOf(
   delivery: TaskDelivery | null | undefined,
+  closed: boolean,
 ): TaskDeliveryView | null {
   const shown = deliveryViewOf(delivery);
   if (!shown) return null;
   const row: Partial<Record<keyof TaskDeliveryView, unknown>> = {};
+  const liveOnly: readonly string[] = LIVE_ONLY_DELIVERY_FIELDS;
   for (const field of BOARD_DELIVERY_FIELDS)
-    if (shown[field] !== undefined) row[field] = shown[field];
+    if (shown[field] !== undefined && !(closed && liveOnly.includes(field)))
+      row[field] = shown[field];
   return row as TaskDeliveryView;
 }

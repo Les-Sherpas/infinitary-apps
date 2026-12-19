@@ -293,6 +293,18 @@ export const BOARD_DELIVERY_FIELDS = [
   "reviewFrom",
 ] as const satisfies readonly (keyof TaskDeliveryView)[];
 
+/**
+ * The `BOARD_DELIVERY_FIELDS` a row of done or dropped work leaves off: the
+ * check readings, which every view draws only while the work is live
+ * (`deliveryOf` in `src/shared/taskFacts.ts`, `PhoneTaskFacts.delivery`). On
+ * a copy of a real record, done rows' readings were 2.6 MB of the 9.1 MB
+ * board left once goals and evidence went.
+ */
+export const LIVE_ONLY_DELIVERY_FIELDS = [
+  "checks",
+  "runChecks",
+] as const satisfies readonly (typeof BOARD_DELIVERY_FIELDS)[number][];
+
 /** Derived on read, never stored (design principle 4). */
 export const taskFlagsSchema = z.object({
   /** An uncleared `blocks` edge points at it. */
@@ -510,13 +522,13 @@ const taskViewShape = {
    */
   shortTitle: z.string().optional(),
   /**
-   * The task's goal text. A home with `board-rows-slim` leaves it off every
+   * The task's goal text. A home with `board-rows-slim` sends null on every
    * row it sends as a Tasks row (the board, its pushes, search and key
-   * lookups, a record's parts) and sends it on the record's own read
-   * (`inf:tasks:detail`), where it is always present; an older home sends
-   * it on every row.
+   * lookups, a record's parts), which keeps the published row shape, and the
+   * whole text on the record's own read (`inf:tasks:detail`); an older home
+   * sends it on every row.
    */
-  goal: z.string().nullable().optional(),
+  goal: z.string().nullable(),
   /** 0 urgent .. 3 low. */
   priority: z.number(),
   status: taskStatusSchema,
@@ -1000,8 +1012,6 @@ export type TaskCardRow = z.infer<typeof taskCardRowSchema>;
 
 /** One record in full: the view plus what the board leaves out. */
 const taskDetailObject = taskViewSchema.extend({
-  /** The goal text, whole: the record's read always carries it, a Tasks row may not. */
-  goal: z.string().nullable(),
   cost: taskCostViewSchema.optional(),
   /**
    * Its parts, each as its Tasks row reads it, in the order they were filed

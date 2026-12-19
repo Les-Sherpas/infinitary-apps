@@ -245,10 +245,10 @@ declare module "@infinitary/contracts" {
      */
     shortTitle?: string;
     /**
-     * The goal text. A board, search or key row leaves it out, and \`tasks.detail\` always carries it;
+     * The goal text: null on a board, search or key row, whole on \`tasks.detail\`;
      * an older home sends it on every row.
      */
-    goal?: string | null;
+    goal: string | null;
     /** 0 urgent .. 3 low. */
     priority: number;
     status: "open" | "active" | "done" | "dropped";
@@ -411,8 +411,6 @@ declare module "@infinitary/contracts" {
    * tasks it would name. A task that is not there is a read that fails: the listener is not called.
    */
   export type PanelTaskDetail = PanelTaskRow & {
-    /** The goal text, whole. */
-    goal: string | null;
     /** The rendered brief its crewmate ran from. */
     brief: string;
     /** The latest complete report. */

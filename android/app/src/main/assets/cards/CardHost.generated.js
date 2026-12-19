@@ -295940,13 +295940,13 @@ ${startersHtml()}`;
      */
     shortTitle: string().optional(),
     /**
-     * The task's goal text. A home with `board-rows-slim` leaves it off every
+     * The task's goal text. A home with `board-rows-slim` sends null on every
      * row it sends as a Tasks row (the board, its pushes, search and key
-     * lookups, a record's parts) and sends it on the record's own read
-     * (`inf:tasks:detail`), where it is always present; an older home sends
-     * it on every row.
+     * lookups, a record's parts), which keeps the published row shape, and the
+     * whole text on the record's own read (`inf:tasks:detail`); an older home
+     * sends it on every row.
      */
-    goal: string().nullable().optional(),
+    goal: string().nullable(),
     /** 0 urgent .. 3 low. */
     priority: number(),
     status: taskStatusSchema,
@@ -296304,8 +296304,6 @@ ${startersHtml()}`;
     ...taskCardHoldsShape
   });
   taskViewSchema.extend({
-    /** The goal text, whole: the record's read always carries it, a Tasks row may not. */
-    goal: string().nullable(),
     cost: taskCostViewSchema.optional(),
     /**
      * Its parts, each as its Tasks row reads it, in the order they were filed
