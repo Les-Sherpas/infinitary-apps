@@ -15,7 +15,7 @@ source:
   "#when-a-page-needs-you":
     "00899ce5117f2c30"
   "#signed-in-sites":
-    "9238972fb5a402e0"
+    "bdf09ef89570d32c"
   "#private-sites":
     "06be0830f254c7a1"
   "#purchases-and-bookings-are-yours":
@@ -173,8 +173,8 @@ Die Zeile unter der Seite sagt, welcher Fall es ist, etwa „vorübergehend · b
 Jeder Computer behält seine eigenen Anmeldungen, und keine wird auf einen anderen Computer oder in eine Datei kopiert.
 Sie bleiben im Browserprofil dieses Computers, nicht im geschützten Speicher, und sind daher so sicher wie die Anmeldung und die Festplatte dieses Computers selbst.
 
-Auf dem Computer, auf dem dein erster Offizier lebt, steht die Liste in den Einstellungen → **Geheimnisse** unter **Angemeldete Websites**, mit den Websites jedes Computers unter seinem Namen.
-Auf einem Computer, der deinen ersten Offizier von woanders aus steuert, steht sie in den Einstellungen → **Allgemein** unter **Website-Anmeldungen**.
+Auf jedem Computer, auch auf einem, der deinen ersten Offizier von anderswo steuert, steht die Liste in den Einstellungen → **Geheimnisse** unter **Angemeldete Websites**, mit den Websites jedes Computers unter seinem Namen.
+Auf einem Computer, der keine geschützten Geheimnisse aufbewahrt, enthält Geheimnisse nur diese Liste.
 Jede Website zeigt, wann du dich angemeldet hast, ihre Regel **Spätere Aufgaben** und **Entfernen**, was dich auf diesem Computer sofort abmeldet.
 **Alle entfernen** meldet diesen Computer bei jeder Website ab, auch bei Anmeldungen, die nie in die Liste kamen.
 

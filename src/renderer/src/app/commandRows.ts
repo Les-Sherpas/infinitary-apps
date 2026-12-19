@@ -74,7 +74,7 @@ function catalogSearchWords(command: KeyboardCommand): readonly string[] {
 /**
  * Whether this build offers a command where it acts: one whose part
  * of the app this build does not show - Devices, behind the multi-machine
- * gate, Secrets without protected storage, or calls outside an alpha - is
+ * gate, Secrets with neither protected storage nor task browsers, or calls outside an alpha - is
  * never listed (docs/keyboard.md, "A command").
  */
 export function commandOffered(id: CommandId, sections: CommandSections): boolean {

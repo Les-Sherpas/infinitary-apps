@@ -15,7 +15,7 @@ source:
   "#when-a-page-needs-you":
     "00899ce5117f2c30"
   "#signed-in-sites":
-    "9238972fb5a402e0"
+    "bdf09ef89570d32c"
   "#private-sites":
     "06be0830f254c7a1"
   "#purchases-and-bookings-are-yours":
@@ -173,8 +173,8 @@ La línea debajo de la página dice cuál es el caso, como «temporal · conserv
 Cada computadora conserva sus propios inicios de sesión, y ninguno se copia a otra computadora ni a un archivo.
 Se quedan en el perfil de navegador de esa computadora, no en el almacenamiento protegido, así que están tan seguros como el inicio de sesión y el disco de esa misma computadora.
 
-En la computadora donde vive tu primer oficial, la lista está en Configuración → **Secretos**, en **Sitios con sesión iniciada**, con los sitios de cada computadora bajo su nombre.
-En una computadora que controla a tu primer oficial desde otro lugar, está en Configuración → **General**, en **Inicios de sesión en sitios web**.
+En cada computadora, incluida una que controla a tu primer oficial desde otro lugar, la lista está en Configuración → **Secretos**, en **Sitios con sesión iniciada**, con los sitios de cada computadora bajo su nombre.
+En una computadora que no guarda secretos protegidos, Secretos solo contiene esta lista.
 Cada sitio muestra cuándo iniciaste sesión, su regla de **Tareas posteriores** y **Quitar**, que cierra su sesión en esa computadora de inmediato.
 **Quitar todo** cierra la sesión de esa computadora en todos los sitios, incluidos los inicios de sesión que nunca se agregaron a la lista.
 

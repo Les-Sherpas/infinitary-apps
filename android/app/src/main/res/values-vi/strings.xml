@@ -7380,6 +7380,7 @@
     <string name="settingsSecretsRowOfferTitle">Mở %1$s trong Bí mật</string>
     <string name="settingsSecretsSaving">Đang lưu…</string>
     <string name="settingsSecretsSignedInSites">Trang đã đăng nhập</string>
+    <string name="settingsSecretsSitesOnly">%1$s không giữ bí mật được bảo vệ nào, nên ở đây chỉ hiện các trang đã đăng nhập.</string>
     <string name="settingsSecretsStorageLocked">Kho lưu trữ đang khóa</string>
     <string name="settingsSecretsStorageNoKeyring">Không có chuỗi khóa</string>
     <string name="settingsSecretsStorageNoStore">Không có kho bí mật</string>
@@ -7995,8 +7996,6 @@
     <string name="settingsWebSearchUseResult">Các trang tìm được, cho thủy thủ đã hỏi</string>
     <string name="settingsWebsiteSignInsAutomaticFailed">%1$s hiện không thể thay đổi quyền đó.</string>
     <string name="settingsWebsiteSignInsEmpty">Chưa có trang nào. Một trang sẽ được thêm khi bạn đăng nhập vào trang đó trong trình duyệt của tác vụ rồi trả lại quyền điều khiển.</string>
-    <string name="settingsWebsiteSignInsHeading">Đăng nhập trang web</string>
-    <string name="settingsWebsiteSignInsLead">Các trang bạn đã đăng nhập trong trình duyệt của tác vụ. Mỗi máy tính lưu riêng trong hồ sơ trình duyệt của mình. Với từng trang, các tác vụ sau có thể dùng mà không hỏi hoặc hỏi bạn mỗi lần.</string>
     <string name="settingsWebsiteSignInsOn">Trên %1$s</string>
     <string name="settingsWebsiteSignInsRemove">Gỡ bỏ</string>
     <string name="settingsWebsiteSignInsRemoveAll">Gỡ bỏ tất cả</string>

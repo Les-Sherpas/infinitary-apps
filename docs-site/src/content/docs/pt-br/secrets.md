@@ -29,7 +29,7 @@ source:
   "#when-secrets-cannot-open":
     "025f8851bf317a6a"
   "#signed-in-sites":
-    "3555cb855578838e"
+    "f344ddb68beb9138"
   "#when-your-first-mate-moves":
     "eb30b42b53a84d06"
 title: Segredos
@@ -276,6 +276,7 @@ Em um computador que não consegue confirmar que é você, **Restaurar do backup
 
 O fim de Segredos lista **Sites com login**: os sites em que você fez login no navegador de uma tarefa.
 Eles ficam no perfil do navegador daquele computador, não no armazenamento protegido.
+Em um computador que não guarda segredos protegidos, Segredos traz só esta lista.
 Veja [O navegador da tripulação](/pt-br/the-crews-browser/#signed-in-sites).
 
 ## Quando seu imediato muda de computador {#when-your-first-mate-moves}

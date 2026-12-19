@@ -6615,6 +6615,7 @@
 "settingsSecretsRowOfferTitle" = "%1$@ in Geheimnisse öffnen";
 "settingsSecretsSaving" = "Wird gespeichert …";
 "settingsSecretsSignedInSites" = "Angemeldete Websites";
+"settingsSecretsSitesOnly" = "%1$@ bewahrt keine geschützten Geheimnisse auf, daher stehen hier nur angemeldete Websites.";
 "settingsSecretsStorageLocked" = "Speicher gesperrt";
 "settingsSecretsStorageNoKeyring" = "Kein Schlüsselbund";
 "settingsSecretsStorageNoStore" = "Kein Geheimnisspeicher";
@@ -7191,8 +7192,6 @@
 "settingsWebSearchUseResult" = "Die gefundenen Seiten, für das Crewmitglied, das gefragt hat";
 "settingsWebsiteSignInsAutomaticFailed" = "%1$@ konnte diese Berechtigung gerade nicht ändern.";
 "settingsWebsiteSignInsEmpty" = "Noch keine. Eine Website kommt hinzu, wenn du dich im Browser einer Aufgabe bei ihr anmeldest und die Kontrolle zurückgibst.";
-"settingsWebsiteSignInsHeading" = "Website-Anmeldungen";
-"settingsWebsiteSignInsLead" = "Websites, bei denen du dich im Browser einer Aufgabe angemeldet hast. Jeder Computer behält seine eigenen in seinem eigenen Browserprofil. Für jede Website nutzen spätere Aufgaben sie ohne Nachfrage oder fragen dich jedes Mal.";
 "settingsWebsiteSignInsOn" = "Auf %1$@";
 "settingsWebsiteSignInsRemove" = "Entfernen";
 "settingsWebsiteSignInsRemoveAll" = "Alle entfernen";

@@ -8142,6 +8142,7 @@
     <string name="settingsSecretsRowOfferTitle">Otwórz sekret %1$s w Sekretach</string>
     <string name="settingsSecretsSaving">Zapisywanie…</string>
     <string name="settingsSecretsSignedInSites">Strony z logowaniem</string>
+    <string name="settingsSecretsSitesOnly">%1$s: brak chronionych sekretów, więc widać tu tylko strony z logowaniem.</string>
     <string name="settingsSecretsStorageLocked">Magazyn zablokowany</string>
     <string name="settingsSecretsStorageNoKeyring">Brak bazy kluczy</string>
     <string name="settingsSecretsStorageNoStore">Brak magazynu sekretów</string>
@@ -8796,8 +8797,6 @@
     <string name="settingsWebSearchUseResult">Znalezione strony, dla członka załogi, który o nie prosił</string>
     <string name="settingsWebsiteSignInsAutomaticFailed">%1$s: nie udało się teraz zmienić tego uprawnienia.</string>
     <string name="settingsWebsiteSignInsEmpty">Jeszcze żadnych. Strona jest dodawana, gdy zalogujesz się na niej w przeglądarce zadania i oddasz sterowanie.</string>
-    <string name="settingsWebsiteSignInsHeading">Logowania na stronach</string>
-    <string name="settingsWebsiteSignInsLead">Strony, na których zalogowano się w przeglądarce zadania. Każdy komputer przechowuje własne logowania we własnym profilu przeglądarki. Przy każdej stronie późniejsze zadania używają logowania bez pytania albo pytają cię za każdym razem.</string>
     <string name="settingsWebsiteSignInsOn">Na komputerze %1$s</string>
     <string name="settingsWebsiteSignInsRemove">Usuń</string>
     <string name="settingsWebsiteSignInsRemoveAll">Usuń wszystkie</string>

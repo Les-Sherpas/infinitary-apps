@@ -205405,6 +205405,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Signed-in sites`;
   }
+  function settingsSecretsSitesOnly(input2) {
+    const place = input2.place;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يحتفظ ${place} بأسرار محمية، لذا تظهر هنا المواقع المسجَّل الدخول إليها فقط.`;
+      case "de":
+        return `${place} bewahrt keine geschützten Geheimnisse auf, daher stehen hier nur angemeldete Websites.`;
+      case "es":
+        return `${place} no guarda secretos protegidos, así que aquí solo aparecen los sitios con sesión iniciada.`;
+      case "fr":
+        return `${place} ne conserve aucun secret protégé, donc seuls les sites connectés apparaissent ici.`;
+      case "ja":
+        return `${place} は保護されたシークレットを保管していないため、ここにはサインイン済みのサイトだけが表示されます。`;
+      case "ko":
+        return `${place}에는 보호된 비밀 정보가 없어서 여기에는 로그인된 사이트만 표시됩니다.`;
+      case "pl":
+        return `${place}: brak chronionych sekretów, więc widać tu tylko strony z logowaniem.`;
+      case "pt-BR":
+        return `${place} não guarda segredos protegidos, então só os sites com login aparecem aqui.`;
+      case "ru":
+        return `${place} не хранит защищённые секреты, поэтому здесь показаны только сайты с выполненным входом.`;
+      case "vi":
+        return `${place} không giữ bí mật được bảo vệ nào, nên ở đây chỉ hiện các trang đã đăng nhập.`;
+      case "zh-Hans":
+        return `${place} 不保存受保护的机密，所以这里只显示已登录的网站。`;
+      case "zh-Hant":
+        return `${place} 不保存受保護的機密，所以這裡只顯示已登入的網站。`;
+      case "en-XA":
+        return `[${place} ķééþš ñö þŕöţéçţéð šéçŕéţš, šö öñļý šîĝñéð-îñ šîţéš šĥöŵ ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${place}‮ keeps no protected secrets, so only signed-in sites show here.‬`;
+    }
+    return `${place} keeps no protected secrets, so only signed-in sites show here.`;
+  }
   function settingsSecretsStorageLocked() {
     switch (currentLanguage()) {
       case "ar":
@@ -226161,72 +226195,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮None yet. A site is added when you sign in to it in a task's browser and return control.‬`;
     }
     return `None yet. A site is added when you sign in to it in a task's browser and return control.`;
-  }
-  function settingsWebsiteSignInsHeading() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `تسجيلات الدخول إلى المواقع`;
-      case "de":
-        return `Website-Anmeldungen`;
-      case "es":
-        return `Inicios de sesión en sitios web`;
-      case "fr":
-        return `Connexions aux sites web`;
-      case "ja":
-        return `Web サイトのサインイン`;
-      case "ko":
-        return `웹사이트 로그인`;
-      case "pl":
-        return `Logowania na stronach`;
-      case "pt-BR":
-        return `Logins em sites`;
-      case "ru":
-        return `Входы на сайты`;
-      case "vi":
-        return `Đăng nhập trang web`;
-      case "zh-Hans":
-        return `网站登录`;
-      case "zh-Hant":
-        return `網站登入`;
-      case "en-XA":
-        return `[Ŵéƀšîţé šîĝñ-îñš ~~~~~~]`;
-      case "ar-XB":
-        return `‮Website sign-ins‬`;
-    }
-    return `Website sign-ins`;
-  }
-  function settingsWebsiteSignInsLead() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `المواقع التي سجّلت الدخول إليها في متصفح مهمة. يحتفظ كل حاسوب بمواقعه في ملف المتصفح الخاص به. لكل موقع، تستخدمه المهام اللاحقة دون أن تسألك، أو تسألك في كل مرة.`;
-      case "de":
-        return `Websites, bei denen du dich im Browser einer Aufgabe angemeldet hast. Jeder Computer behält seine eigenen in seinem eigenen Browserprofil. Für jede Website nutzen spätere Aufgaben sie ohne Nachfrage oder fragen dich jedes Mal.`;
-      case "es":
-        return `Sitios en los que iniciaste sesión en el navegador de una tarea. Cada computadora guarda los suyos en su propio perfil de navegador. Para cada sitio, las tareas posteriores lo usan sin preguntar o te preguntan cada vez.`;
-      case "fr":
-        return `Les sites auxquels vous vous êtes connecté dans le navigateur d’une tâche. Chaque ordinateur garde les siens dans son propre profil de navigateur. Pour chaque site, les tâches suivantes l’utilisent sans demander ou vous demandent à chaque fois.`;
-      case "ja":
-        return `タスクのブラウザでサインインしたサイトです。各コンピューターは自分のブラウザプロファイルにそれぞれ保持します。サイトごとに、以降のタスクが確認なしで使うか、毎回あなたに確認するかを選べます。`;
-      case "ko":
-        return `작업의 브라우저에서 로그인한 사이트예요. 컴퓨터마다 자체 브라우저 프로필에 따로 보관해요. 사이트마다 이후 작업이 묻지 않고 사용할지, 매번 물어볼지 정하세요.`;
-      case "pl":
-        return `Strony, na których zalogowano się w przeglądarce zadania. Każdy komputer przechowuje własne logowania we własnym profilu przeglądarki. Przy każdej stronie późniejsze zadania używają logowania bez pytania albo pytają cię za każdym razem.`;
-      case "pt-BR":
-        return `Sites em que você fez login no navegador de uma tarefa. Cada computador guarda os seus no próprio perfil de navegador. Para cada site, as próximas tarefas o usam sem perguntar ou perguntam a você toda vez.`;
-      case "ru":
-        return `Сайты, на которые вы вошли в браузере задачи. Каждый компьютер хранит свои входы в собственном профиле браузера. Для каждого сайта следующие задачи либо используют вход, не спрашивая, либо каждый раз спрашивают вас.`;
-      case "vi":
-        return `Các trang bạn đã đăng nhập trong trình duyệt của tác vụ. Mỗi máy tính lưu riêng trong hồ sơ trình duyệt của mình. Với từng trang, các tác vụ sau có thể dùng mà không hỏi hoặc hỏi bạn mỗi lần.`;
-      case "zh-Hans":
-        return `你在任务浏览器中登录过的网站。每台电脑都在自己的浏览器配置文件中保留各自的登录。可以为每个网站选择以后的任务直接使用，还是每次都先问你。`;
-      case "zh-Hant":
-        return `你在任務的瀏覽器中登入過的網站。每台電腦都在自己的瀏覽器設定檔中保留各自的登入。可以為每個網站選擇之後的任務直接使用，還是每次都先問你。`;
-      case "en-XA":
-        return `[Šîţéš ýöû šîĝñéð îñ ţö îñ á ţášķ'š ƀŕöŵšéŕ. Éáçĥ çöɱþûţéŕ ķééþš îţš öŵñ îñ îţš öŵñ ƀŕöŵšéŕ þŕöƒîļé. Ƒöŕ éáçĥ šîţé, ļáţéŕ ţášķš ûšé îţ ŵîţĥöûţ ášķîñĝ öŕ ášķ ýöû éáçĥ ţîɱé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Sites you signed in to in a task's browser. Each computer keeps its own in its own browser profile. For each site, later tasks use it without asking or ask you each time.‬`;
-    }
-    return `Sites you signed in to in a task's browser. Each computer keeps its own in its own browser profile. For each site, later tasks use it without asking or ask you each time.`;
   }
   function settingsWebsiteSignInsOn(input2) {
     const computer = input2.computer;
@@ -261151,6 +261119,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsSecretsRowOfferTitle,
     settingsSecretsSaving,
     settingsSecretsSignedInSites,
+    settingsSecretsSitesOnly,
     settingsSecretsStorageLocked,
     settingsSecretsStorageNoKeyring,
     settingsSecretsStorageNoStore,
@@ -261740,8 +261709,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsWebSearchUseResult,
     settingsWebsiteSignInsAutomaticFailed,
     settingsWebsiteSignInsEmpty,
-    settingsWebsiteSignInsHeading,
-    settingsWebsiteSignInsLead,
     settingsWebsiteSignInsOn,
     settingsWebsiteSignInsRemove,
     settingsWebsiteSignInsRemoveAll,
@@ -268060,6 +268027,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsSecretsRowOfferTitle": ["secret"],
     "settingsSecretsSaving": [],
     "settingsSecretsSignedInSites": [],
+    "settingsSecretsSitesOnly": ["place"],
     "settingsSecretsStorageLocked": [],
     "settingsSecretsStorageNoKeyring": [],
     "settingsSecretsStorageNoStore": [],
@@ -268649,8 +268617,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsWebSearchUseResult": [],
     "settingsWebsiteSignInsAutomaticFailed": ["place"],
     "settingsWebsiteSignInsEmpty": [],
-    "settingsWebsiteSignInsHeading": [],
-    "settingsWebsiteSignInsLead": [],
     "settingsWebsiteSignInsOn": ["computer"],
     "settingsWebsiteSignInsRemove": [],
     "settingsWebsiteSignInsRemoveAll": [],
@@ -278047,7 +278013,7 @@ ${FRAME_KEYBOARD_SCRIPT}
       get searchWords() {
         return searchWords(commandSettingsSecretsWords());
       },
-      section: "secrets"
+      section: "secretsTab"
     },
     // INF-4718's plan, piece 2: starts the ask to move secrets from another tool
     // in the message box, for the captain to name the tool; no default key.

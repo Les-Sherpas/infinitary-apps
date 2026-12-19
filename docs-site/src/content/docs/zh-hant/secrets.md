@@ -29,7 +29,7 @@ source:
   "#when-secrets-cannot-open":
     "025f8851bf317a6a"
   "#signed-in-sites":
-    "3555cb855578838e"
+    "f344ddb68beb9138"
   "#when-your-first-mate-moves":
     "eb30b42b53a84d06"
 title: 機密
@@ -276,6 +276,7 @@ Infinitary 使用它們時不會問你，因為登入或加入帶有金鑰的伺
 
 「機密」的底部會列出 **已登入的網站**：你在任務的瀏覽器裡登入過的網站。
 它們留在那台電腦的瀏覽器設定檔裡，而不是受保護的儲存區裡。
+在不保存受保護機密的電腦上，「機密」裡只有這份清單。
 請看 [船員的瀏覽器](/zh-hant/the-crews-browser/#signed-in-sites)。
 
 ## 大副搬家時 {#when-your-first-mate-moves}

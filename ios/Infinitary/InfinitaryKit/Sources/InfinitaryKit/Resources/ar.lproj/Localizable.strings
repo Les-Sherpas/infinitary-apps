@@ -6615,6 +6615,7 @@
 "settingsSecretsRowOfferTitle" = "فتح %1$@ في الأسرار";
 "settingsSecretsSaving" = "جارٍ الحفظ…";
 "settingsSecretsSignedInSites" = "المواقع المسجَّل الدخول إليها";
+"settingsSecretsSitesOnly" = "لا يحتفظ %1$@ بأسرار محمية، لذا تظهر هنا المواقع المسجَّل الدخول إليها فقط.";
 "settingsSecretsStorageLocked" = "التخزين مقفل";
 "settingsSecretsStorageNoKeyring" = "لا توجد سلسلة مفاتيح";
 "settingsSecretsStorageNoStore" = "لا يوجد مخزن للأسرار";
@@ -7191,8 +7192,6 @@
 "settingsWebSearchUseResult" = "الصفحات التي وُجدت، لفرد الطاقم الذي سأل";
 "settingsWebsiteSignInsAutomaticFailed" = "تعذّر على %1$@ تغيير هذا الإذن الآن.";
 "settingsWebsiteSignInsEmpty" = "لا شيء بعد. يُضاف موقع حين تسجّل الدخول إليه في متصفح مهمة وتعيد التحكم.";
-"settingsWebsiteSignInsHeading" = "تسجيلات الدخول إلى المواقع";
-"settingsWebsiteSignInsLead" = "المواقع التي سجّلت الدخول إليها في متصفح مهمة. يحتفظ كل حاسوب بمواقعه في ملف المتصفح الخاص به. لكل موقع، تستخدمه المهام اللاحقة دون أن تسألك، أو تسألك في كل مرة.";
 "settingsWebsiteSignInsOn" = "على %1$@";
 "settingsWebsiteSignInsRemove" = "إزالة";
 "settingsWebsiteSignInsRemoveAll" = "إزالة الكل";

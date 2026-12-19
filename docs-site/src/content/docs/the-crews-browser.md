@@ -148,8 +148,8 @@ The line under the page says which, such as "temporary · keeps what you signed 
 Each computer keeps its own sign-ins, and none is copied to another computer or to a file.
 They stay in that computer's browser profile, not in protected storage, so they are as safe as that computer's own login and disk.
 
-On the computer where your first mate lives, the list is in Settings → **Secrets**, under **Signed-in sites**, with each computer's sites under its name.
-On a computer that controls your first mate from elsewhere, it is in Settings → **General**, under **Website sign-ins**.
+On every computer, including one that controls your first mate from elsewhere, the list is in Settings → **Secrets**, under **Signed-in sites**, with each computer's sites under its name.
+On a computer that keeps no protected secrets, Secrets holds only this list.
 Each site shows when you signed in, its **Later tasks** rule and **Remove**, which signs it out on that computer at once.
 **Remove all** signs that computer out of every site, including sign-ins never added to the list.
 

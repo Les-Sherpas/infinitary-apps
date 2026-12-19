@@ -6615,6 +6615,7 @@
 "settingsSecretsRowOfferTitle" = "Mở %1$@ trong Bí mật";
 "settingsSecretsSaving" = "Đang lưu…";
 "settingsSecretsSignedInSites" = "Trang đã đăng nhập";
+"settingsSecretsSitesOnly" = "%1$@ không giữ bí mật được bảo vệ nào, nên ở đây chỉ hiện các trang đã đăng nhập.";
 "settingsSecretsStorageLocked" = "Kho lưu trữ đang khóa";
 "settingsSecretsStorageNoKeyring" = "Không có chuỗi khóa";
 "settingsSecretsStorageNoStore" = "Không có kho bí mật";
@@ -7191,8 +7192,6 @@
 "settingsWebSearchUseResult" = "Các trang tìm được, cho thủy thủ đã hỏi";
 "settingsWebsiteSignInsAutomaticFailed" = "%1$@ hiện không thể thay đổi quyền đó.";
 "settingsWebsiteSignInsEmpty" = "Chưa có trang nào. Một trang sẽ được thêm khi bạn đăng nhập vào trang đó trong trình duyệt của tác vụ rồi trả lại quyền điều khiển.";
-"settingsWebsiteSignInsHeading" = "Đăng nhập trang web";
-"settingsWebsiteSignInsLead" = "Các trang bạn đã đăng nhập trong trình duyệt của tác vụ. Mỗi máy tính lưu riêng trong hồ sơ trình duyệt của mình. Với từng trang, các tác vụ sau có thể dùng mà không hỏi hoặc hỏi bạn mỗi lần.";
 "settingsWebsiteSignInsOn" = "Trên %1$@";
 "settingsWebsiteSignInsRemove" = "Gỡ bỏ";
 "settingsWebsiteSignInsRemoveAll" = "Gỡ bỏ tất cả";

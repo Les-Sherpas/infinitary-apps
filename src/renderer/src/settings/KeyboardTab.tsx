@@ -110,6 +110,7 @@ export function KeyboardTab() {
   const sections = {
     devices: useShellStore((s) => s.devicesShown),
     secrets: useShellStore((s) => s.secretsShown),
+    secretsTab: useShellStore((s) => s.secretsShown || s.secretsSitesOnly),
     calls: useShellStore((s) => s.callsShown),
     browserDisabled: useShellStore((s) => s.browserDisabled),
   };

@@ -28,6 +28,7 @@ import { ProjectsTab } from "../../settings/ProjectsTab";
 import { RunbooksTab } from "../../settings/RunbooksTab";
 import { SecretsTab } from "../../settings/SecretsTab";
 import { SubscriptionsTab } from "../../settings/SubscriptionsTab";
+import { readSecretsOffer } from "../../settings/secretsTabOf";
 import { UsageTab } from "../../settings/UsageTab";
 import { type PanelSource, type PluginBindings, sidePanelBinding } from "../contributions";
 import type { PluginHost } from "../host";
@@ -154,11 +155,10 @@ export const builtinBindings: PluginBindings = {
     secrets: {
       Component: SecretsTab,
       onAView: true,
-      // A build without protected storage offers no tab: nothing to open and not use.
+      // Without protected storage, offered only for Signed-in sites (`secretsTabOf`).
       enabled: () =>
-        window.infinitary.secrets
-          .shown()
-          .then((result) => result.shown)
+        readSecretsOffer()
+          .then((offer) => offer.shown || offer.sitesOnly)
           .catch(() => false),
     },
     devices: {

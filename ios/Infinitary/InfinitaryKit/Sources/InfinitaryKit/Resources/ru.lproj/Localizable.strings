@@ -6615,6 +6615,7 @@
 "settingsSecretsRowOfferTitle" = "Открыть секрет %1$@ в Секретах";
 "settingsSecretsSaving" = "Сохранение…";
 "settingsSecretsSignedInSites" = "Сайты с выполненным входом";
+"settingsSecretsSitesOnly" = "%1$@ не хранит защищённые секреты, поэтому здесь показаны только сайты с выполненным входом.";
 "settingsSecretsStorageLocked" = "Хранилище заблокировано";
 "settingsSecretsStorageNoKeyring" = "Нет связки ключей";
 "settingsSecretsStorageNoStore" = "Нет хранилища секретов";
@@ -7191,8 +7192,6 @@
 "settingsWebSearchUseResult" = "Найденные страницы, для члена экипажа, который спросил";
 "settingsWebsiteSignInsAutomaticFailed" = "%1$@ сейчас не может изменить это разрешение.";
 "settingsWebsiteSignInsEmpty" = "Пока нет. Сайт появится здесь, когда вы войдёте на него в браузере задачи и вернёте управление.";
-"settingsWebsiteSignInsHeading" = "Входы на сайты";
-"settingsWebsiteSignInsLead" = "Сайты, на которые вы вошли в браузере задачи. Каждый компьютер хранит свои входы в собственном профиле браузера. Для каждого сайта следующие задачи либо используют вход, не спрашивая, либо каждый раз спрашивают вас.";
 "settingsWebsiteSignInsOn" = "На компьютере %1$@";
 "settingsWebsiteSignInsRemove" = "Удалить";
 "settingsWebsiteSignInsRemoveAll" = "Удалить все";

@@ -2,7 +2,7 @@
 
 Settings → Secrets follows Settings' shared column, row gaps, type and tokens.
 It sits after Integrations and before Devices, with a command-search entry and no conflicting default key.
-A build without protected storage has neither the tab nor the command: nothing a person can open and not use.
+A build without protected storage offers the tab and the command only where it keeps task browsers: the tab then holds the heading, one `--fg-2` line naming the computer, `This computer keeps no protected secrets, so only signed-in sites show here.`, and Signed-in sites; with no task browsers it has neither: nothing a person can open and not use.
 That command focuses the section heading, which stays present while loading, when storage is locked or unavailable, and when the list is empty; Tab reaches its controls.
 The page is built around the two things a person does: keeping a secret here, and deciding a use on the exact-use card.
 A footer opens Access, history & recovery without clearing the protected list’s search.
@@ -74,9 +74,10 @@ An interrupted save reports partial files without deleting an earlier working pa
 The main page ends with the sites the captain signed in to in task browsers (`components/cards/TaskBrowser`, "Signed-in sites"), after Protected secrets and in every storage state: loading, locked, unavailable, needing recovery and empty.
 Its lead adds that they stay in that computer's browser profile, not in protected storage, so nothing reads them as secrets.
 Each row uses the same Projects list styling as Protected secrets and names the rule before opening.
-Opening the row offers the same rule control and Remove as in General.
+Opening the row offers the rule control and Remove.
 Lists still group by computer, with Remove all and the empty or unreachable line per computer.
 A build with no task browsers draws nothing there.
+This is their one place on every window, a computer that controls another included, and under the line saying to update an older first mate's computer; General never lists them.
 
 ## The exact-use card
 

@@ -7380,6 +7380,7 @@
     <string name="settingsSecretsRowOfferTitle">在機密中開啟 %1$s</string>
     <string name="settingsSecretsSaving">儲存中…</string>
     <string name="settingsSecretsSignedInSites">已登入的網站</string>
+    <string name="settingsSecretsSitesOnly">%1$s 不保存受保護的機密，所以這裡只顯示已登入的網站。</string>
     <string name="settingsSecretsStorageLocked">儲存空間已鎖定</string>
     <string name="settingsSecretsStorageNoKeyring">沒有金鑰圈</string>
     <string name="settingsSecretsStorageNoStore">沒有機密儲存區</string>
@@ -7995,8 +7996,6 @@
     <string name="settingsWebSearchUseResult">找到的網頁，交給提問的船員</string>
     <string name="settingsWebsiteSignInsAutomaticFailed">%1$s 目前無法變更這項權限。</string>
     <string name="settingsWebsiteSignInsEmpty">還沒有。在任務的瀏覽器中登入一個網站並交還控制權後，它就會出現在這裡。</string>
-    <string name="settingsWebsiteSignInsHeading">網站登入</string>
-    <string name="settingsWebsiteSignInsLead">你在任務的瀏覽器中登入過的網站。每台電腦都在自己的瀏覽器設定檔中保留各自的登入。可以為每個網站選擇之後的任務直接使用，還是每次都先問你。</string>
     <string name="settingsWebsiteSignInsOn">%1$s 上</string>
     <string name="settingsWebsiteSignInsRemove">移除</string>
     <string name="settingsWebsiteSignInsRemoveAll">全部移除</string>

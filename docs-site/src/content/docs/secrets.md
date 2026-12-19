@@ -243,6 +243,7 @@ On a computer that cannot confirm it is you, **Restore from backup** and **Start
 
 The foot of Secrets lists **Signed-in sites**: the sites you signed in to in a task's browser.
 They stay in that computer's browser profile, not in protected storage.
+On a computer that keeps no protected secrets, Secrets holds only this list.
 See [The crew's browser](/the-crews-browser/#signed-in-sites).
 
 ## When your first mate moves
