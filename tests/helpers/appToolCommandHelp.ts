@@ -14,10 +14,10 @@ import { runTaskAxiCli } from "../../src/core/axi/cli";
 import { CREWMATE_TOOLS } from "../../src/core/pi/crewmateTaskTools";
 
 /**
- * Shared helpers for measuring and inspecting the six bridged crewmate
- * app-tool commands (`infinitary-task-axi`, `infinitary-card-axi`,
- * `infinitary-change-axi`, `infinitary-forge-axi`, `infinitary-knowledge-axi`,
- * `infinitary-panel-axi`) in budget tests, served-sentences checks, and
+ * Shared helpers for measuring and inspecting the bridged app-tool commands
+ * (`infinitary-task-axi`, `infinitary-card-axi`, `infinitary-change-axi`,
+ * `infinitary-forge-axi`, `infinitary-knowledge-axi`, `infinitary-panel-axi`
+ * and an unsafe data reader's `infinitary-app-axi`) in budget tests, served-sentences checks, and
  * per-command help-rule tests (INF-9584 part 4, `replay-and-checks`).
  */
 
@@ -74,7 +74,7 @@ export function appToolCommandLines(): string[] {
   return appCommandLines(CREWMATE_TOOLS.filter((tool) => !readers.has(tool.name)));
 }
 
-/** Structured command help across all six bridged commands, for `scripts/served-sentences.ts`. */
+/** Structured command help across every bridged command, for `scripts/served-sentences.ts`. */
 export function servedCommandHelp(): ServedCommandHelp[] {
   const byName = new Map(BRIDGED_CREWMATE_SPECS.map((spec) => [spec.name, spec]));
   return APP_TOOL_COMMANDS.map((def) => {
