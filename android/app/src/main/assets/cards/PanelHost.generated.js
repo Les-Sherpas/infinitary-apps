@@ -274928,11 +274928,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     event.preventDefault();
     event.stopImmediatePropagation();
   }, true);
-  function copyWord(attribute, fallback) {
-    return document.documentElement.getAttribute(attribute) || fallback;
-  }
   function copyShow(button, copied) {
-    var word = copied ? copyWord(${JSON.stringify(FRAME_COPIED_WORD_ATTRIBUTE)}, "Copied") : copyWord(${JSON.stringify(FRAME_COPY_WORD_ATTRIBUTE)}, "Copy");
+    var word = document.documentElement.getAttribute(copied ? ${JSON.stringify(FRAME_COPIED_WORD_ATTRIBUTE)} : ${JSON.stringify(FRAME_COPY_WORD_ATTRIBUTE)}) || "";
     button.setAttribute("data-inf-word", word);
     button.setAttribute("aria-label", word);
     if (copied) button.setAttribute("data-inf-copied", "");
@@ -278753,7 +278750,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-sMgE1wyWJL+Q4Z0WFQzFhFmAKFrvpCCzys6rtMsMwzU=";
+  const FRAME_BRIDGE_SHA256 = "sha256-wrWk1RaCRv9y9hnvSYxr47Rcb+PQZ9uMGNnsId6ApDI=";
   const VOTE_QUESTIONS_MAX = 200;
   const VOTE_OPTIONS_MAX = 64;
   const VOTE_WORD_MAX = 200;

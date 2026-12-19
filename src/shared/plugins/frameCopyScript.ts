@@ -13,13 +13,14 @@
  * (`::before`), never as its text, so the block's `innerText` - the text the
  * captain sees, every line, blank line and indent, without a hidden part -
  * holds no Copy. The words come from the document's own `<html>`
- * (`FRAME_COPY_WORD_ATTRIBUTE` in ./bridge.ts, written by ./frameDocument.ts), in the frame's
- * language; the bridge carries no language of its own.
+ * (`FRAME_COPY_WORD_ATTRIBUTE` in ./bridge.ts, written by
+ * ./frameDocument.ts), in the frame's language; the bridge carries no words
+ * of its own.
  *
  * Only a person's press copies: a trusted click (a mouse, a tap, or Enter or
  * Space on the focused button), or the click `FRAME_PRESS_SCRIPT` sends for a
- * finger's held press (`press.clicking`), which a body's script cannot name. A body's own
- * `click()` does nothing. The copy writes plain text alone: the `copy`
+ * finger's held press (`press.clicking`), which a body's script cannot
+ * name. A body's own `click()` does nothing. The copy writes plain text alone: the `copy`
  * listener below, held on the window's capture before any body script runs,
  * sets `text/plain` and stops every later listener, so neither the app's
  * colors nor a body's own copy handler reach the clipboard. Where the
@@ -45,11 +46,8 @@ export const FRAME_COPY_SCRIPT = `  var copying = { text: null, wrote: false };
     event.preventDefault();
     event.stopImmediatePropagation();
   }, true);
-  function copyWord(attribute, fallback) {
-    return document.documentElement.getAttribute(attribute) || fallback;
-  }
   function copyShow(button, copied) {
-    var word = copied ? copyWord(${JSON.stringify(FRAME_COPIED_WORD_ATTRIBUTE)}, "Copied") : copyWord(${JSON.stringify(FRAME_COPY_WORD_ATTRIBUTE)}, "Copy");
+    var word = document.documentElement.getAttribute(copied ? ${JSON.stringify(FRAME_COPIED_WORD_ATTRIBUTE)} : ${JSON.stringify(FRAME_COPY_WORD_ATTRIBUTE)}) || "";
     button.setAttribute("data-inf-word", word);
     button.setAttribute("aria-label", word);
     if (copied) button.setAttribute("data-inf-copied", "");

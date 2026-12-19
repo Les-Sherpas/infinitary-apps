@@ -26,7 +26,8 @@ const BODY = `
 
   npm run build<span hidden> --secret</span>
 	rsync -a dist/ host:/srv/venue</pre>
-  <p id="plain">An explanation that is not marked.</p>`;
+  <p id="plain">An explanation that is not marked.</p>
+  <p><button type="button" data-inf-action="later">Later</button></p>`;
 
 // Worked out from BODY as a person sees it: a paragraph break is one blank
 // line, <br> one line break, and the hidden part shows nothing.
@@ -48,7 +49,8 @@ async function scriptHash(script: string): Promise<string> {
 
 type Heard = { type: string; text?: string };
 
-async function mount(): Promise<Heard[]> {
+/** The card in its frame; `past` locks it as a past card's mount does, with no answers to fill. */
+async function mount(past = false): Promise<Heard[]> {
   const frameDocument = buildFrameDocument({
     csp: frameCsp([await scriptHash(SCRIPT)]),
     theme: "dark",
@@ -75,6 +77,11 @@ async function mount(): Promise<Heard[]> {
       { fm: FRAME_BRIDGE_VERSION, type: "initialize", document: data.document },
       "*",
     );
+    if (past)
+      frame.contentWindow?.postMessage(
+        { fm: FRAME_BRIDGE_VERSION, type: "form", fill: null, readOnly: true },
+        "*",
+      );
   });
   frame.srcdoc = frameDocument;
   document.body.replaceChildren(frame);
@@ -212,6 +219,31 @@ test("a card's own script cannot press Copy", async () => {
     ),
   ).toBe("Copy");
   expect(heard.filter((message) => message.type === "copy")).toEqual([]);
+});
+
+// The approved plan names past cards: a past card's Copy still copies, since a
+// copy sends nothing and so answers nothing.
+test("a past card's Copy still copies", async () => {
+  await mount(true);
+  await expect.poll(copies).toHaveLength(2);
+  await expect
+    .poll(() =>
+      inFrame(() =>
+        [...document.querySelectorAll<HTMLButtonElement>("button")].map((button) => [
+          button.hasAttribute("data-inf-copy-button") ? "copy" : "answer",
+          button.disabled,
+        ]),
+      ),
+    )
+    .toEqual([
+      ["copy", false],
+      ["copy", false],
+      ["answer", true],
+    ]);
+  await commands.clickInFrame(FRAME, "#email > [data-inf-copy-button]", { x: 0.5, y: 0.5 });
+  expect((await clipboard()).plain).toBe(EMAIL);
+  await commands.clickInFrame(FRAME, "#command > [data-inf-copy-button]", { x: 0.5, y: 0.5 });
+  expect((await clipboard()).plain).toBe(COMMAND);
 });
 
 /**
