@@ -5,6 +5,7 @@ import type { WorkShape } from "@shared/routingPolicy";
 import { describe, expect, it } from "vitest";
 import { walkedHeld } from "../../../tests/helpers/heldWalk";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { seededRandom } from "../../../tests/helpers/seededRandom";
 import { appPathsFor } from "../paths";
 import { openInMemoryDatabase } from "../storage/db";
 import { WorkspaceService } from "../workspace/workspaceService";
@@ -17,9 +18,10 @@ import { TaskService } from "./taskService";
  * files"), checked over seeded random histories of the real pass: after
  * each pass, a task's leftover files are gone exactly when some pass so far
  * ran at least a week after its close while nothing live built on it,
- * through closed intermediates, links, bases and retries. INF-15578's
- * closed-task part stopped the pass reading again the tasks live work
- * still holds; the same tasks must clear at the same passes.
+ * through closed intermediates, links, bases and retries. The pass never
+ * reads again a task live work still holds, since a held task is never
+ * due, so the same tasks must clear at the same passes as a pass that read
+ * them all.
  */
 
 const DAY = 24 * 60 * 60 * 1000;
@@ -30,16 +32,9 @@ const SEED = 15578;
 const CASES = 30;
 const STEPS = 60;
 
-/** Mulberry32: an even spread over small ranges, which a power-of-two LCG's low bits lack. */
 function random(seed: number) {
-  let state = seed >>> 0;
-  return (n: number) => {
-    state = (state + 0x6d2b79f5) >>> 0;
-    let t = state;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) % n;
-  };
+  const next = seededRandom(seed);
+  return (n: number) => Math.floor(next() * n);
 }
 
 async function runCase(
