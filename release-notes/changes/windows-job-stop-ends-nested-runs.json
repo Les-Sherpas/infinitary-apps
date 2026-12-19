@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "windows-job-stop-ends-nested-runs",
+      "kind": "fix",
+      "area": "crewmates",
+      "title": "Stopping a crewmate's background command on Windows ends everything it started",
+      "body": "On a Windows computer, when a crewmate stopped one of its own background commands, its task ended or Infinitary quit, the programs that command had started could keep running, and a heavy run among them kept its place in line, so other work waited behind it. Now the whole command ends, with everything it started. The crewmate's stop also answers once those programs have ended and names any still running, instead of saying they would be stopped later.",
+      "noPicture": "No screen changes: only which programs end on Windows when a crewmate's background command is stopped, and the words the crewmate reads back.",
+      "noDocsSite": "No docs site page describes how a crewmate stops its background commands or what runs on after a task ends.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

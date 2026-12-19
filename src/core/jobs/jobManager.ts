@@ -66,14 +66,35 @@ export const JOB_ID = /^[0-9a-f]{8}$/;
 /** How long a job its owner stopped has after its termination signal before its groups are killed. */
 export const JOB_STOP_GRACE_MS = 5_000;
 
+/** How long a stopped job's processes have to end after the kill before the stop names those still running. */
+export const JOB_STOP_KILL_MS = 2_000;
+const JOB_STOP_POLL_MS = 250;
+
 /**
- * What an owner's stop did (`JobManager.stopOwned`): `groups` counts the
- * process groups that took the termination signal, the job's own and each
- * one a program it started leads, such as a heavy run that took its own
- * place; `unread` when the process table could not be read, so only the
- * job's own group took it.
+ * What an owner's stop did (`JobManager.stopOwned`), once it is done.
+ * `groups` counts the process groups that took the termination signal, the
+ * job's own and each one a program it started leads, such as a heavy run
+ * that took its own place; `unread` when the process table could not be
+ * read, so only the job's own group took it. On Windows (`windows`) the one
+ * group is the Windows job the shell leads, ended at once by force, a heavy
+ * run's job inside it included. `signal` is `KILL` once anything took the
+ * kill, which on Windows is always. `found` counts the processes the table
+ * listed in what it stopped, absent when it could not be read, and `left`
+ * names, by number, those of them still running at the stop's last reading
+ * of it, absent when none came.
  */
-export type JobStop = { jobId: string; already: boolean; groups: number; unread?: true };
+export type JobStop =
+  | { jobId: string; already: true; groups: 0 }
+  | {
+      jobId: string;
+      already: false;
+      groups: number;
+      signal: "TERM" | "KILL";
+      windows?: true;
+      unread?: true;
+      found?: number;
+      left?: number[];
+    };
 
 /**
  * A task's load grant on the computer whose job manager runs its shell,
@@ -107,6 +128,8 @@ type RunningJob = {
   child: ReturnType<typeof spawn>;
   /** It runs on Windows, which has no process groups (`killGroup`). */
   windows: boolean;
+  /** On Windows, the shell's birth `WindowsJobs.lead` answered: the shell leads a job of its own. */
+  led?: string;
   output: { text: string; truncated: boolean; overflowFile?: string };
   /**
    * Who killed it. Its task's end (`owner`) or the app's quit: the exit is
@@ -306,19 +329,20 @@ export class JobManager {
       windowsHide: true,
       stdio: ["ignore", "pipe", "pipe"],
     });
+    let led: string | undefined;
     if (child.pid) {
       const releaseRoot = processRoots.add(child.pid, input.ownerId);
       // Detached, the shell leads a group numbered after it, which a program
       // it starts in the background stays in after the shell ends. On
       // Windows the shell leads a job instead, numbered after it the same way.
       // Inside the crew job, under the crew's memory ceiling (../placed/windowsCrew.ts).
-      const started = windows
+      led = windows
         ? windowsJobs.lead(child.pid, undefined, { owner: input.ownerId, label: input.command })
         : undefined;
       const shellEnded = !windows
         ? this.options.shellGroups?.add(child.pid, input.ownerId)
-        : started
-          ? this.options.shellGroups?.add(child.pid, input.ownerId, started)
+        : led
+          ? this.options.shellGroups?.add(child.pid, input.ownerId, led)
           : undefined;
       child.once("exit", () => {
         releaseRoot();
@@ -332,6 +356,7 @@ export class JobManager {
       startedAt,
       child,
       windows,
+      ...(led === undefined ? {} : { led }),
       output: { text: "", truncated: false },
     };
     const append = (chunk: Buffer) => {
@@ -469,55 +494,123 @@ export class JobManager {
    * termination signal, and so does each group a program under it leads: a
    * heavy run that took its own place in the line runs in a group of its
    * own, which the job's signal alone never reaches. Whatever is left of
-   * those groups after `JOB_STOP_GRACE_MS` is killed. Its exit is still
-   * told, once, marked as its owner's stop.
+   * those groups after `JOB_STOP_GRACE_MS` is killed. On Windows the job
+   * the shell leads is ended at once instead, a heavy run's job inside it
+   * included (`killGroup`). It answers once every process the table listed
+   * in them has ended, or `JOB_STOP_KILL_MS` after the kill, naming those
+   * still running, so the answer never claims an end it did not see
+   * (#2088). Its exit is still told, once, marked as its owner's stop.
    */
   async stopOwned(ownerId: string, jobId: string): Promise<JobStop | undefined> {
     const job = this.jobs.get(jobId);
     if (!job || job.ownerId !== ownerId) return undefined;
     if (job.stoppedBy) return { jobId, already: true, groups: 0 };
-    // Windows' taskkill ends the whole tree by its parents (`killGroup`).
-    const below = job.windows ? [] : await this.groupsBelow(job);
-    // It may have exited, or been stopped, while the table was read.
-    if (this.jobs.get(jobId) !== job) return undefined;
+    const reading = await this.readJob(job);
+    // While the table was read another stop may have begun, which this one
+    // reports as already stopped, or the job may have exited by itself.
     if (job.stoppedBy) return { jobId, already: true, groups: 0 };
+    if (this.jobs.get(jobId) !== job) return undefined;
     job.stoppedBy = "asked";
-    const groups = below ?? [];
+    const groups = reading?.below ?? [];
+    const found = reading?.found;
     killGroup(job, "SIGTERM");
     for (const group of groups) signalGroup(group.id, "SIGTERM");
-    const kill = setTimeout(() => {
+    // Windows takes no gentler stop: its job ended by force at once.
+    let signal: "TERM" | "KILL" = job.windows ? "KILL" : "TERM";
+    let waited = await this.waitEnded(
+      job,
+      found,
+      job.windows ? JOB_STOP_KILL_MS : JOB_STOP_GRACE_MS,
+    );
+    if (!job.windows && !waited.done) {
+      signal = "KILL";
       if (this.jobs.get(jobId) === job) killGroup(job, "SIGKILL");
-      void this.killLeft(groups);
-    }, JOB_STOP_GRACE_MS);
-    kill.unref?.();
-    return { jobId, already: false, groups: 1 + groups.length, ...(below ? {} : { unread: true }) };
+      await this.killLeft(groups);
+      waited = await this.waitEnded(job, found, JOB_STOP_KILL_MS);
+    }
+    return {
+      jobId,
+      already: false,
+      groups: 1 + groups.length,
+      signal,
+      ...(job.windows ? { windows: true as const } : {}),
+      ...(reading || job.windows ? {} : { unread: true as const }),
+      ...(found ? { found: found.length } : {}),
+      ...(waited.left ? { left: waited.left } : {}),
+    };
   }
 
   /**
-   * The groups, other than the job's own, whose leader descends from the
-   * job's shell, each with its leader's birth stamp; undefined when the
-   * table could not be read.
+   * What a stop reaches, from one reading of the table: the groups, other
+   * than the job's own, whose leader descends from the job's shell, each
+   * with its leader's birth stamp, and every living process in the job's
+   * group or one of those. On Windows no group is below: every process in
+   * the job the shell leads, a heavy run's job inside it included, and
+   * with no such job each one the shell started by its parents. Undefined
+   * when the table could not be read.
    */
-  private async groupsBelow(
+  private async readJob(
     job: RunningJob,
-  ): Promise<{ id: number; started: string }[] | undefined> {
+  ): Promise<{ below: { id: number; started: string }[]; found: ProcessReading[] } | undefined> {
     const root = job.child.pid;
-    if (!root || ended(job)) return [];
+    if (!root) return { below: [], found: [] };
+    const endedBefore = ended(job);
     const rows = await (this.options.processes ?? readProcesses)();
     if (!rows) return undefined;
-    // A shell that ended while the table was read may have its number
-    // given to another program, whose descendants are not this job's.
-    if (ended(job)) return [];
     const byPid = new Map(rows.map((row) => [row.pid, row]));
-    return rows
-      .filter(
-        (row) =>
-          row.group === row.pid &&
-          row.group !== root &&
-          !row.exited &&
-          descendsFrom(row.pid, root, byPid) === true,
-      )
-      .map((row) => ({ id: row.group, started: row.started }));
+    if (job.windows) {
+      const led = job.led;
+      const inJob = (row: ProcessReading) =>
+        led !== undefined &&
+        ((row.group === root && row.groupStarted === led) ||
+          row.outerGroups?.some((outer) => outer.group === root && outer.started === led) === true);
+      // Without a job, a shell that ended may have its number given to another program.
+      const underShell = (row: ProcessReading) =>
+        led === undefined &&
+        !ended(job) &&
+        (row.pid === root || descendsFrom(row.pid, root, byPid) === true);
+      return { below: [], found: rows.filter((row) => inJob(row) || underShell(row)) };
+    }
+    // A shell that ended, even while the table was read, may have its
+    // number given to another program, whose descendants are not this job's.
+    const below =
+      endedBefore || ended(job)
+        ? []
+        : rows
+            .filter(
+              (row) =>
+                row.group === row.pid &&
+                row.group !== root &&
+                !row.exited &&
+                descendsFrom(row.pid, root, byPid) === true,
+            )
+            .map((row) => ({ id: row.group, started: row.started }));
+    const groups = new Set([root, ...below.map((group) => group.id)]);
+    return { below, found: rows.filter((row) => groups.has(row.group) && !row.exited) };
+  }
+
+  /**
+   * Waits up to `ms` for every process the stop found to leave the table,
+   * reading it every `JOB_STOP_POLL_MS`, or, with none read before the stop,
+   * for the job's own end. `left`, those still running at the last reading,
+   * is absent when no reading came.
+   */
+  private async waitEnded(
+    job: RunningJob,
+    found: readonly ProcessReading[] | undefined,
+    ms: number,
+  ): Promise<{ done: boolean; left?: number[] }> {
+    const until = Date.now() + ms;
+    let left: number[] | undefined;
+    for (;;) {
+      if (found) {
+        const rows = await (this.options.processes ?? readProcesses)();
+        if (rows) left = stillRunning(found, rows);
+        if (left?.length === 0) return { done: true, left };
+      } else if (this.jobs.get(job.id) !== job) return { done: true };
+      if (Date.now() >= until) return { done: false, ...(left ? { left } : {}) };
+      await new Promise((resolve) => setTimeout(resolve, JOB_STOP_POLL_MS).unref?.());
+    }
   }
 
   /**
@@ -575,14 +668,40 @@ function signalGroup(group: number, signal: NodeJS.Signals): void {
   }
 }
 
-/** Kill a detached shell and every program in its group (its job tree on Windows). */
+/**
+ * Those of the processes a stop `found` that the table (`rows`) still lists
+ * living, each by the same number and birth, by their numbers.
+ */
+export function stillRunning(
+  found: readonly ProcessReading[],
+  rows: readonly ProcessReading[],
+): number[] {
+  const living = new Map(rows.filter((row) => !row.exited).map((row) => [row.pid, row.started]));
+  return found.filter((row) => living.get(row.pid) === row.started).map((row) => row.pid);
+}
+
+/**
+ * Kill a detached shell and every program in its group. On Windows, the job
+ * the shell leads (`led`, the shell's birth `WindowsJobs.lead` answered),
+ * and with no such job, its tree.
+ */
 export function killGroup(
-  job: { child: ReturnType<typeof spawn>; windows: boolean },
+  job: { child: ReturnType<typeof spawn>; windows: boolean; led?: string },
   signal: NodeJS.Signals,
 ): void {
   const pid = job.child.pid;
   if (!pid) return;
   if (job.windows) {
+    // Git Bash's exec ends the program that started each script or program,
+    // so the programs the shell starts, a heavy run's wrapper and what it
+    // runs among them, read as having no parent, and taskkill /T, which
+    // walks parents, never reaches them (#2088). The shell's job holds them
+    // all, whatever their parents, and the birth keeps another program that
+    // took the shell's number out of it.
+    if (job.led !== undefined && windowsJobs.end(pid, job.led)) return;
+    // taskkill names the tree by its root's number, which Windows may give
+    // another program once the shell has exited.
+    if (job.child.exitCode !== null || job.child.signalCode !== null) return;
     // Windows' own taskkill ends the job and every program under it, by
     // force, as Pi's bash does; nothing there takes a gentler signal.
     const root = process.env.SystemRoot ?? "C:\\Windows";
