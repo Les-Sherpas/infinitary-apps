@@ -413,6 +413,7 @@ The tool takes the lines the shell takes, read by `shellCommands` (`src/core/axi
 A pipe, a redirection, a variable, any other program or a path to a command means nothing on the line runs, and the answer says to run anything else in the shell.
 Each command then goes to the same task channel from the app's own process, as the launcher sends it: each word its own form field in order, the working copy as its folder, and no shell's limit, as the client's shell has none.
 So one set of commands serves both ways in: the same tables, help, checks, consents and answers, for every command the crewmate's shell holds, the browser, integrations, files, feedback and the bridged commands among them.
+The app carries them out in its own process, outside the client's sandbox, as it does a shell's, so the sandbox's network and file rules do not bind them: the task's browser opens pages within its own limits (`docs/task-browser.md`), integrations reach their services, and the app reads a file a command names (`@<file>`, `--<flag>-file`, `--body-file`, a bring's file source).
 One command answers as the launcher prints it, several each under their command and verb, a line whose every command failed is an error, and a channel the tool cannot reach answers in the launcher's `NO_CHANNEL` words.
 An answer too long to read whole is saved in the task's temporary folder, as every crewmate tool's is (`serveAnswerFiles`, `docs/claude-client.md`).
 

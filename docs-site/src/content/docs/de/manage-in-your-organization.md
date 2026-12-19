@@ -71,7 +71,7 @@ source:
   "#carry-over-a-claude-code-or-codex-policy":
     "574e2da20251fd52"
   "#what-claude-code-and-antigravity-still-enforce":
-    "780717d0cc53b2b0"
+    "f7acfe4a30d37eb2"
 title: Infinitary in deiner Organisation verwalten
 description: Für Administratoren. Schalte den Browser der Crew, den Fernzugriff, die Diagnose und die eigenen Nutzungsberichte einer Person aus, beschränke die Websites, die der Browser der Crew öffnet, und die Konten, bei denen er sich anmeldet, verlange eine Zustimmung, bevor ein anderes Gerät einen Computer steuert, begrenze, wie viel die Crew selbstständig tut, und führe vor jeder Aktion der Crew deine eigenen Hooks aus, begrenze die MCP-Server, die sie erreicht, die Skills, die sie liest, und woher ihre Leitfäden und Panels kommen, auf den Computern, die du verwaltest, mit einem Mac-Profil, einer Windows-Gruppenrichtlinie oder einer Richtliniendatei, und sende Nutzung, Fehler und ein Audit-Protokoll an deinen eigenen Collector.
 ---
@@ -776,6 +776,8 @@ Ein Modell in einem der beiden unterliegt zwei Richtlinien, der dieser Seite und
   Erzwingt deine Claude-Code-Richtlinie den Auto-Modus, entscheidet Claudes eigener Reviewer über jede Aktion, wobei ihm deine `autoReview`-Regeln als seine Einstellung `autoMode` übergeben werden, und der Reviewer von Infinitary wird nicht zusätzlich gefragt, sodass sich nie zwei Reviews stapeln.
   Einstellungen → **Allgemein** nennt eine Claude-Code-Richtlinie, die das Umgehen von Berechtigungen ausschaltet, und sagt, in welchem Modus Claude-Crewmitglieder arbeiten.
   Lässt seine Sandbox keinen Befehl hinaus (`allowUnsandboxedCommands` auf `false`), erreichen die Befehle eines Crewmitglieds Infinitary nicht, also führt ein Claude-Crewmitglied die eigenen Befehle von Infinitary stattdessen über das Werkzeug `mcp__infinitary__app_command` von Infinitary aus, und jeder andere Befehl bleibt in der Sandbox.
+  Infinitary führt diese Befehle in seinem eigenen Prozess aus, außerhalb der Sandbox, wie für jedes Crewmitglied, sodass die Netzwerk- und Dateiregeln der Sandbox sie nicht binden: Der Browser der Crew öffnet Seiten innerhalb [seiner eigenen Grenzen](#limit-what-the-crews-browser-opens), Integrationen erreichen ihre Dienste, und Infinitary liest die Dateien, die ein Befehl nennt, etwa den Inhalt einer Karte.
+  Dort lehnt Infinitary jeden Befehl ab, durch den es ein Programm außerhalb der Sandbox starten würde.
   Ein Hook sieht diese Aufrufe unter dem Namen dieses Werkzeugs, und Infinitary prüft jeden davon so, wie es eine Aktion auf jedem anderen Modell prüft, da Claudes Reviewer die eigenen Werkzeuge von Infinitary Infinitary überlässt.
   Akzeptiert deine Richtlinie außerdem nur ihre eigenen Berechtigungsregeln (`allowManagedPermissionRulesOnly`), entscheidet Claudes Reviewer auch über diese Aufrufe, und der Reviewer von Infinitary wird nicht gefragt.
 - **Antigravity** führt seine eigene Agentenschleife unter dem Google-Konto der Person und den Bedingungen von Google aus.

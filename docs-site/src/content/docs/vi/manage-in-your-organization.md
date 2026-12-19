@@ -71,7 +71,7 @@ source:
   "#carry-over-a-claude-code-or-codex-policy":
     "574e2da20251fd52"
   "#what-claude-code-and-antigravity-still-enforce":
-    "780717d0cc53b2b0"
+    "f7acfe4a30d37eb2"
 title: Quản lý Infinitary trong tổ chức của bạn
 description: Dành cho quản trị viên. Tắt trình duyệt của thủy thủ đoàn, quyền truy cập từ xa, Chẩn đoán và báo cáo mức sử dụng của riêng một người, giới hạn các trang web mà trình duyệt của thủy thủ đoàn mở và các tài khoản nó đăng nhập vào, yêu cầu sự đồng ý trước khi thiết bị khác điều khiển một máy tính, giới hạn mức thủy thủ đoàn tự làm và chạy hook của riêng bạn trước mỗi thao tác của thủy thủ đoàn, giới hạn các máy chủ MCP mà thủy thủ đoàn kết nối tới, các kỹ năng mà nó đọc và nơi lấy quy trình và bảng của nó, trên các máy tính bạn quản lý, bằng hồ sơ cấu hình Mac, Chính sách Nhóm của Windows hoặc một tệp chính sách, và gửi mức sử dụng, lỗi và nhật ký kiểm tra tới bộ thu thập của riêng bạn.
 ---
@@ -776,6 +776,8 @@ Mô hình trên một trong hai chương trình đó chịu hai chính sách, c�
   Khi chính sách Claude Code của bạn buộc dùng chế độ tự động, trình rà soát riêng của Claude quyết định từng thao tác, với các quy tắc `autoReview` của bạn được chuyển cho nó làm cài đặt `autoMode`, và trình rà soát của Infinitary không được hỏi thêm, nên hai lượt rà soát không bao giờ chồng lên nhau.
   Cài đặt → **Chung** nêu tên chính sách Claude Code tắt việc bỏ qua quyền, và cho biết các thủy thủ chạy Claude làm việc ở chế độ nào.
   Khi sandbox của nó không cho lệnh nào ra ngoài (`allowUnsandboxedCommands` là `false`), các lệnh của thủy thủ không tới được Infinitary, nên thủy thủ chạy Claude chạy các lệnh riêng của Infinitary qua công cụ `mcp__infinitary__app_command` của Infinitary, còn mọi lệnh khác vẫn ở trong sandbox.
+  Infinitary chạy các lệnh đó trong tiến trình riêng của nó, bên ngoài sandbox, như với mọi thủy thủ, nên các quy tắc mạng và tệp của sandbox không ràng buộc chúng: trình duyệt của thủy thủ đoàn mở trang trong [giới hạn riêng của nó](#limit-what-the-crews-browser-opens), các tích hợp tới được dịch vụ của chúng, và Infinitary đọc các tệp mà một lệnh nêu tên, chẳng hạn nội dung của một thẻ.
+  Ở đó, Infinitary từ chối mọi lệnh khiến nó khởi chạy một chương trình bên ngoài sandbox.
   Hook thấy các lệnh gọi này dưới tên của công cụ đó, và Infinitary kiểm tra từng lệnh gọi như kiểm tra một thao tác trên bất kỳ mô hình nào khác, vì trình rà soát của Claude để các công cụ riêng của Infinitary cho Infinitary.
   Khi chính sách của bạn còn chỉ chấp nhận các quy tắc quyền của riêng nó (`allowManagedPermissionRulesOnly`), trình rà soát của Claude cũng quyết định các lệnh gọi đó, và trình rà soát của Infinitary không được hỏi.
 - **Antigravity** chạy vòng lặp tác nhân riêng dưới tài khoản Google của người dùng và theo điều khoản của Google.

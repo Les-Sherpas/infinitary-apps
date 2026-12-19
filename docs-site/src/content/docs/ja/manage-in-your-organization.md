@@ -71,7 +71,7 @@ source:
   "#carry-over-a-claude-code-or-codex-policy":
     "574e2da20251fd52"
   "#what-claude-code-and-antigravity-still-enforce":
-    "780717d0cc53b2b0"
+    "f7acfe4a30d37eb2"
 title: 組織で Infinitary を管理する
 description: 管理者向け。管理するコンピューターで、乗組員のブラウザ、リモートアクセス、診断、各自の使用量レポートを、Mac のプロファイル、Windows のグループ ポリシー、またはポリシーファイルでオフにし、乗組員のブラウザが開くサイトとサインインするアカウントを制限し、ほかのデバイスがコンピューターを操作する前に許可を求め、乗組員が自分だけで行える範囲を制限し、乗組員の各操作の前に自分のフックを実行し、乗組員が接続する MCP サーバー、読み込むスキル、ランブックとパネルの追加元を制限し、使用量、エラー、監査ログを自分のコレクターに送ります。
 ---
@@ -779,6 +779,9 @@ Infinitary がモデルを動かすプログラムのうち 2 つは、独自の
   Claude Code のポリシーがオートモードを強制している場合は、Claude 自身のレビュー担当が各操作を判断し、`autoReview` のルールはその `autoMode` 設定として渡され、Infinitary のレビュー担当には重ねて尋ねないので、2 つのレビューが重なることはありません。
   設定 → **一般** には、権限のバイパスをオフにする Claude Code のポリシーが表示され、Claude の乗組員がどのモードで作業するかが示されます。
   サンドボックスがどのコマンドも外に出さない場合（`allowUnsandboxedCommands` が `false`）、乗組員のコマンドは Infinitary に届かないため、Claude の乗組員は Infinitary 自身のコマンドを Infinitary のツール `mcp__infinitary__app_command` で実行し、それ以外のコマンドはサンドボックス内にとどまります。
+  Infinitary はこれらのコマンドを、どの乗組員の場合とも同じく、サンドボックスの外にある自身のプロセスで実行するため、サンドボックスのネットワークとファイルのルールはこれらに及びません。
+  乗組員のブラウザは[ブラウザ自身の制限](#limit-what-the-crews-browser-opens)の範囲でページを開き、連携はそれぞれのサービスに届き、Infinitary はカードの本文など、コマンドが指定するファイルを読みます。
+  そこでは、サンドボックスの外でプログラムを起動させるコマンドを Infinitary はすべて拒否します。
   フックはこれらの呼び出しをそのツールの名前で受け取ります。
   Claude のレビュー担当は Infinitary 自身のツールを Infinitary に任せるので、Infinitary は他のモデルでの操作と同じようにそれぞれを確認します。
   ポリシーが自身の権限ルールだけを受け入れる場合（`allowManagedPermissionRulesOnly`）は、これらの呼び出しも Claude のレビュー担当が判断し、Infinitary のレビュー担当には尋ねません。

@@ -71,7 +71,7 @@ source:
   "#carry-over-a-claude-code-or-codex-policy":
     "574e2da20251fd52"
   "#what-claude-code-and-antigravity-still-enforce":
-    "780717d0cc53b2b0"
+    "f7acfe4a30d37eb2"
 title: Gerenciar o Infinitary na sua organização
 description: Para administradores. Desative o navegador da tripulação, o acesso remoto, o Diagnóstico e os relatórios de uso próprios de uma pessoa, limite os sites que o navegador da tripulação abre e as contas em que ele faz login, peça uma permissão antes que outro dispositivo controle um computador, limite o quanto a tripulação faz por conta própria e execute seus próprios hooks antes de cada ação da tripulação, limite os servidores MCP que ela alcança, as habilidades que ela lê e de onde vêm os manuais e painéis dela, nos computadores que você gerencia, com um perfil do Mac, a Política de Grupo do Windows ou um arquivo de política, e envie uso, erros e um registro de auditoria ao seu próprio coletor.
 ---
@@ -776,6 +776,8 @@ Um modelo em qualquer um deles responde a duas políticas, a desta página e a d
   Quando sua política do Claude Code força o modo automático, o próprio revisor do Claude decide cada ação, com suas regras `autoReview` passadas a ele como a configuração `autoMode` dele, e o revisor do Infinitary não é consultado também, então duas revisões nunca se somam.
   Ajustes → **Geral** mostra uma política do Claude Code que desativa a opção de ignorar permissões, e diz em qual modo os tripulantes do Claude trabalham.
   Quando o sandbox dele não deixa nenhum comando sair (`allowUnsandboxedCommands` como `false`), os comandos de um tripulante não chegam ao Infinitary, então um tripulante do Claude roda os comandos próprios do Infinitary pela ferramenta `mcp__infinitary__app_command` do Infinitary, e todo outro comando continua no sandbox.
+  O Infinitary executa esses comandos no próprio processo, fora do sandbox, como faz para cada tripulante, então as regras de rede e de arquivos do sandbox não os limitam: o navegador da tripulação abre páginas dentro dos [próprios limites dele](#limit-what-the-crews-browser-opens), as integrações chegam aos serviços delas, e o Infinitary lê os arquivos que um comando nomeia, como o corpo de um cartão.
+  Ali o Infinitary recusa cada comando que o faria iniciar um programa fora do sandbox.
   Um hook vê essas chamadas pelo nome dessa ferramenta, e o Infinitary verifica cada uma como verifica uma ação em qualquer outro modelo, já que o revisor do Claude deixa as ferramentas próprias do Infinitary com o Infinitary.
   Quando sua política também aceita só as próprias regras de permissão (`allowManagedPermissionRulesOnly`), o revisor do Claude decide essas chamadas também, e o revisor do Infinitary não é consultado.
 - O **Antigravity** roda o próprio loop de agente sob a conta Google da pessoa e os termos do Google.
