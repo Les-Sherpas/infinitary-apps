@@ -39,6 +39,7 @@ import {
   renderReviewedPlanSection,
   renderRigorSection,
 } from "../src/core/orchestrator/intentBrief";
+import { notStandingWords } from "../src/core/orchestrator/keptWriteYes";
 import {
   coveredBatchStep,
   coveredOutsideLeftOutStep,
@@ -46,7 +47,6 @@ import {
 import { mergeCardAnswer } from "../src/core/orchestrator/mergeCardSteps";
 import { unknownWaitRefusal, wholeAsksReceipt } from "../src/core/orchestrator/reportIntake";
 import { reviewCardRules } from "../src/core/orchestrator/reportWakes";
-import { notStandingWords } from "../src/core/orchestrator/keptWriteYes";
 import { foldStandingWords, restartStandingWords } from "../src/core/orchestrator/restartStanding";
 import { renderSideEffectSection } from "../src/core/orchestrator/sideEffectBrief";
 import { guidanceMarkWords, renderWake, type WakeFacts } from "../src/core/orchestrator/wakes";
