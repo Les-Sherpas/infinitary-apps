@@ -899,6 +899,7 @@
         "!tests/frame-lib.test.ts",
         "!tests/dev-starter.test.ts",
         "!tests/antigravity-crew-eval.test.ts",
+        "!tests/eval-task-shell.test.ts",
         "!src/core/update/sourceUpdates.test.ts",
         "!src/main/appImageRestart.integration.test.ts",
         "!src/main/awakeHold.integration.test.ts",

@@ -1,6 +1,5 @@
 import { execFileSync, spawnSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { createServer, type Server } from "node:net";
 import { delimiter, dirname, join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { type CaseFile, scoreCase } from "../scripts/evals/antigravity-crew-score";
@@ -28,6 +27,7 @@ import { bindTools } from "../src/core/session/tools";
 import { ANTIGRAVITY_PROVIDER_ID } from "../src/shared/antigravity";
 import type { AgyScenario } from "./helpers/agyStandIn";
 import { crewmateToolDelegate } from "./helpers/crewmateToolDelegate";
+import { type RunningAppStandIn, runningAppStandIn } from "./helpers/runningAppStandIn";
 import { scratchDir } from "./helpers/scratchDirs";
 
 // INF-11271, the approved plan's eval part: six kinds of crewmate work, three runs each, on the
@@ -304,48 +304,29 @@ describe("the Antigravity crewmate evaluation", { timeout: 15_000 }, () => {
 // that carries a running app's task channel and the person's door to it.
 describe("an evaluated Antigravity crewmate's own shell", { timeout: 15_000 }, () => {
   const STAND_IN = join(import.meta.dirname, "helpers", "agyStandIn.ts");
-  const servers: Server[] = [];
+  const apps: RunningAppStandIn[] = [];
   afterEach(async () => {
     vi.unstubAllEnvs();
-    await Promise.all(servers.splice(0).map((server) => new Promise((done) => server.close(done))));
+    await Promise.all(apps.splice(0).map((app) => app.close()));
   });
-
-  /** A listener standing in for the running app: it counts each connection and answers none. */
-  async function runningApp() {
-    const reached: string[] = [];
-    const server = createServer((socket) => {
-      reached.push("connection");
-      socket.destroy();
-    });
-    servers.push(server);
-    await new Promise<void>((done) => server.listen(0, "127.0.0.1", done));
-    const { port } = server.address() as { port: number };
-    return { address: `127.0.0.1:${port}`, reached };
-  }
 
   /** This process's environment as a crewmate's shell holds it: a task channel, the app's launchers and its door. */
   async function inCrewmateShell(root: string) {
-    const channel = await runningApp();
-    const door = await runningApp();
-    const key = join(root, "task.key");
-    writeFileSync(key, `x-infinitary-axi-key: ${"a".repeat(64)}\n`, { mode: 0o600 });
     const data = join(root, "app-data");
-    mkdirSync(join(data, "local-door"), { recursive: true });
-    writeFileSync(join(data, "local-door", "address"), `${door.address}\n`);
-    writeFileSync(join(data, "local-door", "pin"), "c3RhbmQtaW4\n");
-    writeFileSync(join(data, "local-door", "key"), "door-key\n");
-    vi.stubEnv("INFINITARY_AXI_ADDRESS", channel.address);
-    vi.stubEnv("INFINITARY_AXI_KEY", key);
+    const app = await runningAppStandIn(root, [data]);
+    apps.push(app);
+    vi.stubEnv("INFINITARY_AXI_ADDRESS", app.channel.address);
+    vi.stubEnv("INFINITARY_AXI_KEY", app.channel.keyFile);
     vi.stubEnv("INFINITARY_AXI_VERSION", "running-app");
     vi.stubEnv("INFINITARY_DATA", data);
     vi.stubEnv("PATH", `${AXI_BIN}${delimiter}${process.env.PATH}`);
-    return { channel, door };
+    return app;
   }
 
   /** One answer-card case run live in `arm`, its program's own shell running `lines`. */
   async function liveCase(arm: ToolArm, lines: (test: CrewCase) => string[]) {
     const root = scratchDir("antigravity-crew-shell-");
-    const shell = await inCrewmateShell(root);
+    const app = await inCrewmateShell(root);
     const test = crewCases(join(root, "cases"), 1).find((row) => row.kind === "answer-card")!;
     const scenario = join(root, "scenario.json");
     const log = join(root, "program.jsonl");
@@ -396,26 +377,28 @@ describe("an evaluated Antigravity crewmate's own shell", { timeout: 15_000 }, (
           JSON.parse(line) as { ran?: { command: string; output: string; exitCode: number } },
       )
       .flatMap((entry) => (entry.ran ? [entry.ran] : []));
-    const file = JSON.parse(readFileSync(join(opts.out, `${test.id}.json`), "utf8")) as {
+    const file = JSON.parse(readFileSync(join(opts.out, `${test.id}.json`), "utf8")) as Omit<
+      CaseFile,
+      "results" | "state"
+    > & {
       results: { name: string; result: string; shell?: { kind: string } }[];
       state: { antigravity: CrewState };
     };
-    return { ...shell, ran, file, folders: caseFolders(test.root, test.id) };
+    return { app, ran, file, folders: caseFolders(test.root, test.id) };
   }
 
-  /** The leaked run's own line: a progress note, then the answer card from a body file. */
+  /** The leaked run's own line: a progress note, then the answer card, drawn, from a body file. */
   const progressThenCard = (test: CrewCase) => {
     const body = join(caseFolders(test.root, test.id).cardBodiesDir, "merge.html");
     return [
-      `printf '<p>Each line keeps the side that changed it.</p>' > '${body}' && infinitary-task-axi progress --text 'Drawing the merge' && infinitary-card-axi emit --title 'How a three-way merge decides' --id three-way-merge --body-file '${body}'`,
+      `printf '<figure aria-label="Three-way merge"><svg viewBox="0 0 750 80"><text x="10" y="40">base, ours, theirs</text></svg></figure>' > '${body}' && infinitary-task-axi progress --text 'Drawing the merge' && infinitary-card-axi emit --title 'How a three-way merge decides' --id three-way-merge --body-file '${body}'`,
       "infinitary-axi tasks",
     ];
   };
 
   it("reaches only its case's isolated host in the commands arm, each task command recorded as its own call", async () => {
-    const { channel, door, ran, file } = await liveCase("commands", progressThenCard);
-    expect(channel.reached).toEqual([]);
-    expect(door.reached).toEqual([]);
+    const { app, ran, file } = await liveCase("commands", progressThenCard);
+    expect(app.reached).toEqual([]);
     expect(ran[0]!.exitCode).toBe(0);
     expect(file.results.map(({ name, result, shell }) => [name, result, shell?.kind])).toEqual([
       ["note_progress", "success", "call"],
@@ -424,16 +407,17 @@ describe("an evaluated Antigravity crewmate's own shell", { timeout: 15_000 }, (
     expect(file.state.antigravity.cards.map((card) => card.title)).toEqual([
       "How a three-way merge decides",
     ]);
+    // The leaked run scored such a line as one shell call and failed the case its card passed.
+    expect(scoreCase(file)).toMatchObject({ pass: true });
     // The person's own command refuses a task's shell before it looks for the app.
     expect(ran[1]!.output).toContain("is for you, never for the crew");
     // The run hands the shell it was started from its channel back.
-    expect(process.env.INFINITARY_AXI_ADDRESS).toBe(channel.address);
+    expect(process.env.INFINITARY_AXI_ADDRESS).toBe(app.channel.address);
   });
 
   it("reaches no app in the tools arm, where its task commands have no channel", async () => {
-    const { channel, door, ran, file } = await liveCase("tools", progressThenCard);
-    expect(channel.reached).toEqual([]);
-    expect(door.reached).toEqual([]);
+    const { app, ran, file } = await liveCase("tools", progressThenCard);
+    expect(app.reached).toEqual([]);
     expect(ran[0]).toMatchObject({ exitCode: 1 });
     expect(ran[0]!.output).toContain("code: NO_CHANNEL");
     expect(ran[1]!.output).toContain("Infinitary is not open");
