@@ -1299,9 +1299,10 @@ describe("a merge the app took under a direction when the directions change", ()
 
 describe("a new merge card after a repair changed the work the captain approved (INF-15301)", () => {
   // The captain's ask: "why do batch repairs ask for my merge now? don't i have
-  // standing direction to auto merge all batch repairs like this?" A held
-  // batch's fix whose repair changed the approved work ended the kept approval
-  // with a hold, so its new merge card skipped the merge question.
+  // standing direction to auto merge all batch repairs like this?" On a project
+  // that asks before merging, with the merge question on, a repair that changed
+  // the approved work ends the kept approval with no hold, so its new merge card
+  // is asked of the standing directions (docs/delivery-rigor.md, "Ends").
   const tests = {
     id: "d-meter-tests",
     text: "In meter, a pull request that changes only tests (adds or repairs tests, never weakening, skipping or deleting one) merges on its own once all checks pass.",
@@ -1370,6 +1371,11 @@ describe("a new merge card after a repair changed the work the captain approved 
     const ended = at.tasks.get(at.taskId)?.delivery?.mergeAuthorization;
     expect(ended).toMatchObject({ status: "invalidated", holds: false });
     expect(mergeHold(at.tasks.get(at.taskId)?.delivery)).toBeUndefined();
+    await vi.waitFor(() =>
+      expect(heard(at.crewmate)).toContain(
+        "The captain's standing directions are read on your new merge card, so the app approves it once its checks pass only when the merge question names a direction of theirs that covers it; otherwise the card asks the captain.",
+      ),
+    );
     const reply = await at.call({ id: "merge-meter" });
     await tick();
     const card = at.cards().find((entry) => entry.title === "The meter reads true");

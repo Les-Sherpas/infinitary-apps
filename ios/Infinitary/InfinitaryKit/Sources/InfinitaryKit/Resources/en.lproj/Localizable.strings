@@ -2468,8 +2468,8 @@
 "integrationsXSetupTitle" = "Connect X through an app of your own";
 "integrationsXSetupTraining" = "X forbids training a foundation model on its posts. What your AI provider trains on is decided by that provider's own terms.";
 "integrationsXSetupWhichApp" = "X app";
-"keptChecks" = "Your merge waits: the checks have not all passed. Your approval is kept. If a fix changes the work, its crewmate asks you again, unless the task merges on its own; otherwise the merge runs when its checks pass.";
-"keptChecksFailed" = "Your merge waits for a fix: its checks failed. A fix brings a new version with fresh checks: when it changed the work, its crewmate asks you again on a new card, unless the task merges on its own; otherwise your merge runs once they pass.";
+"keptChecks" = "Your merge waits: the checks have not all passed. Your approval is kept. If a fix changes the work, its crewmate asks you again, unless the task merges on its own or one of your standing directions covers it; otherwise the merge runs when its checks pass.";
+"keptChecksFailed" = "Your merge waits for a fix: its checks failed. A fix brings a new version with fresh checks: when it changed the work, its crewmate asks you again on a new card, unless the task merges on its own or one of your standing directions covers it; otherwise your merge runs once they pass.";
 "keptConflict" = "Cannot merge yet: it conflicts with newer work in the project. Your merge is kept and runs once its crewmate has brought it up to date and its checks pass.";
 "keptDraft" = "Cannot merge yet: its pull request is a draft. Your merge is kept and runs once it is ready for review.";
 "keptEndedApprovalApp" = "The app's kept merge approval";
@@ -2487,7 +2487,7 @@
 "keptHostRemoved" = "Cannot merge yet: %1$@ removed this version from your project's merge queue without merging it. Your merge is kept. A fixed version from its crewmate goes to the queue again.";
 "keptOpenWork" = "Cannot merge yet: %1$@. Your merge is kept and runs once that work closes.";
 "keptOpenWorkChecks" = "Cannot merge yet: %1$@, and its checks have not all passed. Your merge is kept and runs once that work closes and its checks pass.";
-"keptOpenWorkChecksFailed" = "Cannot merge yet: %1$@, and its checks failed. Your merge is kept. A fix brings a new version with fresh checks: when it changed the work, its crewmate asks you again on a new card, unless the task merges on its own; otherwise your merge runs once that work closes and the checks pass.";
+"keptOpenWorkChecksFailed" = "Cannot merge yet: %1$@, and its checks failed. Your merge is kept. A fix brings a new version with fresh checks: when it changed the work, its crewmate asks you again on a new card, unless the task merges on its own or one of your standing directions covers it; otherwise your merge runs once that work closes and the checks pass.";
 "keptOpenWorkUnnamed" = "it waits on other work to close first";
 "keptOpenWorkWaits" = "it waits on %1$@ to close first";
 "keptProtected" = "Cannot merge yet: %1$@ holds it for a required review or another rule on the main branch. Your merge is kept and runs once %1$@ allows it.";

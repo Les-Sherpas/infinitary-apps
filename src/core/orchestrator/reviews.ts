@@ -688,8 +688,9 @@ export class Reviews {
    * An independent assessment's verdict on its builder's undecided repair
    * (FI3-663). Accepted, the kept merge runs again under every gate; any
    * other verdict ended the approval, and the builder is told so once, to
-   * put up a new completion card: the captain decides again unless the task
-   * merges on its own (INF-9847).
+   * put up a new completion card, which the captain decides unless the task
+   * merges on its own (INF-9847) or the merge question decides its merges
+   * (INF-15301, `changedWorkDecider`).
    */
   private repairDecided(
     builderId: string,

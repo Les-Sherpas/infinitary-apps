@@ -7,7 +7,7 @@
       "title": "A repair that changes approved work follows your standing directions",
       "body": "When a fix changes work you already approved, such as a held batch's repair, its new merge card is now checked against your standing directions. A fix they cover merges once its checks pass, and anything else still asks you. Before, every such card waited for your click, even when a direction said it could merge on its own.",
       "noPicture": "This changes who decides an existing merge card, not how any view looks.",
-      "docsSite": ["projects"],
+      "docsSite": ["projects", "troubleshooting"],
       "provenance": { "origin": "change" }
     }
   ],

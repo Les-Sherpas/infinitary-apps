@@ -2946,8 +2946,8 @@
     <string name="integrationsXSetupTitle">Conectar X con una app propia</string>
     <string name="integrationsXSetupTraining">X prohíbe entrenar un modelo fundacional con sus publicaciones. Con qué entrena tu proveedor de IA lo deciden las condiciones de ese proveedor.</string>
     <string name="integrationsXSetupWhichApp">App de X</string>
-    <string name="keptChecks">Tu fusión espera: no se superaron todas las comprobaciones. Tu aprobación se mantiene. Si una corrección cambia el trabajo, su tripulante te vuelve a preguntar, salvo que la tarea fusione por su cuenta; si no, la fusión se hace cuando se superen sus comprobaciones.</string>
-    <string name="keptChecksFailed">Tu fusión espera una corrección: sus comprobaciones fallaron. Una corrección trae una versión nueva con comprobaciones nuevas: si cambió el trabajo, su tripulante te vuelve a preguntar en una tarjeta nueva, salvo que la tarea fusione por su cuenta; si no, tu fusión se hace cuando se superen.</string>
+    <string name="keptChecks">Tu fusión espera: no se superaron todas las comprobaciones. Tu aprobación se mantiene. Si una corrección cambia el trabajo, su tripulante te vuelve a preguntar, salvo que la tarea fusione por su cuenta o la cubra una de tus directrices permanentes; si no, la fusión se hace cuando se superen sus comprobaciones.</string>
+    <string name="keptChecksFailed">Tu fusión espera una corrección: sus comprobaciones fallaron. Una corrección trae una versión nueva con comprobaciones nuevas: si cambió el trabajo, su tripulante te vuelve a preguntar en una tarjeta nueva, salvo que la tarea fusione por su cuenta o la cubra una de tus directrices permanentes; si no, tu fusión se hace cuando se superen.</string>
     <string name="keptConflict">Todavía no se puede fusionar: choca con trabajo más reciente del proyecto. Tu fusión queda pendiente y se hace cuando su tripulante lo haya puesto al día y se superen sus comprobaciones.</string>
     <string name="keptDraft">Todavía no se puede fusionar: su solicitud de incorporación de cambios es un borrador. Tu fusión queda pendiente y se hace cuando esté lista para revisión.</string>
     <string name="keptEndedApprovalApp">La aprobación de fusión pendiente de la app</string>
@@ -2965,7 +2965,7 @@
     <string name="keptHostRemoved">Todavía no se puede fusionar: %1$s sacó esta versión de la cola de fusión de tu proyecto sin fusionarla. Tu fusión queda pendiente. Una versión corregida por su tripulante vuelve a la cola.</string>
     <string name="keptOpenWork">Todavía no se puede fusionar: %1$s. Tu fusión queda pendiente y se hace cuando ese trabajo se cierre.</string>
     <string name="keptOpenWorkChecks">Todavía no se puede fusionar: %1$s, y no se superaron todas sus comprobaciones. Tu fusión queda pendiente y se hace cuando ese trabajo se cierre y se superen sus comprobaciones.</string>
-    <string name="keptOpenWorkChecksFailed">Todavía no se puede fusionar: %1$s, y sus comprobaciones fallaron. Tu fusión queda pendiente. Una corrección trae una versión nueva con comprobaciones nuevas: si cambió el trabajo, su tripulante te vuelve a preguntar en una tarjeta nueva, salvo que la tarea fusione por su cuenta; si no, tu fusión se hace cuando ese trabajo se cierre y se superen las comprobaciones.</string>
+    <string name="keptOpenWorkChecksFailed">Todavía no se puede fusionar: %1$s, y sus comprobaciones fallaron. Tu fusión queda pendiente. Una corrección trae una versión nueva con comprobaciones nuevas: si cambió el trabajo, su tripulante te vuelve a preguntar en una tarjeta nueva, salvo que la tarea fusione por su cuenta o la cubra una de tus directrices permanentes; si no, tu fusión se hace cuando ese trabajo se cierre y se superen las comprobaciones.</string>
     <plurals name="keptOpenWorkParts">
         <item quantity="one">su parte %2$s sigue abierta</item>
         <item quantity="many">sus partes %2$s siguen abiertas</item>

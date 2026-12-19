@@ -15,6 +15,7 @@ import type { MergeReview } from "@shared/mergeReview";
 import { isHostAssessment } from "@shared/planCritique";
 import { type KeptPullReview, reviewHolds, reviewWho } from "@shared/pullReview";
 import { opensPullRequest, ownsBatches, type RepoDelivery } from "@shared/repos";
+import { mergeQuestionDecides } from "@shared/taskPolicies";
 import { type AppToolWordsMode, appTool, seatTool } from "../axi/appToolWords";
 import { type ForgeRepo, forgeLocationOf } from "../forge";
 import { approvalCovers, currentChange } from "../storage/changeProjection";
@@ -944,7 +945,7 @@ export type ChangedWorkDecider = "captain" | "self" | "directions";
 /**
  * `mergeQuestion` is whether the decision model's merge use is on now. The
  * question decides only an autonomy the project set: a task-set one skips it
- * at the card (`CrewmateCards` `decideThenPublish`), so it holds as before.
+ * at the card (`CrewmateCards` `decideThenPublish`), so the captain decides.
  */
 function changedWorkDecider(
   tasks: TaskService,
@@ -954,7 +955,7 @@ function changedWorkDecider(
   const autonomy = tasks.policiesOf(tasks.get(taskId))?.autonomy;
   if (!autonomy) return "captain";
   if (autonomy.value) return "self";
-  return mergeQuestion && autonomy.source === "project" ? "directions" : "captain";
+  return mergeQuestionDecides({ autonomy }, mergeQuestion) ? "directions" : "captain";
 }
 
 /** Who decides the new merge card, as the crewmate's answer says it. */
@@ -1322,7 +1323,6 @@ export function decideMergeRepair(
       decided: "ended";
       head: string;
       reason: string;
-      holds: boolean;
       decider: ChangedWorkDecider;
       app: boolean;
     }
@@ -1408,7 +1408,6 @@ export function decideMergeRepair(
     decided: "ended",
     head: undecided.toHead,
     reason,
-    holds,
     decider,
     app: authorization.issuer !== "captain",
   };
@@ -1510,8 +1509,11 @@ function openWorkPart(hold: SettleRefusal | undefined) {
  * only one in its batch when the batch's checks failed (docs/forge.md,
  * "Batches of your own"): its own crewmate repairs it.
  */
-export const FAILED_BATCH_NOTE =
-  "The change's batch failed its checks with it alone, or sent it back. Merge anyway could do nothing there, so never offer or ask for it: the crewmate reads the failed checks on the batch's pull request and fixes the cause in a new version: one it declares unchanged joins the next batch under the kept approval once its checks pass, and a changed one ends the approval and goes up on a new merge card, which the app approves once its checks pass when the task merges on its own and the card does not ask the captain first, and the captain decides otherwise.";
+// i18n-exempt: served to the first mate, never shown to a person
+const CHANGED_CARD_DECIDER =
+  "which the app approves once its checks pass when the task merges on its own, or when the merge question names a standing direction of the captain's that covers it, and the card does not ask the captain first; the captain decides otherwise.";
+
+export const FAILED_BATCH_NOTE = `The change's batch failed its checks with it alone, or sent it back. Merge anyway could do nothing there, so never offer or ask for it: the crewmate reads the failed checks on the batch's pull request and fixes the cause in a new version: one it declares unchanged joins the next batch under the kept approval once its checks pass, and a changed one ends the approval and goes up on a new merge card, ${CHANGED_CARD_DECIDER}`;
 
 // Autonomy can also take a merge card already on screen. Its issuer proves no captain click,
 // not that the captain never saw a card; only a held story note was kept off the stack.
@@ -1552,7 +1554,7 @@ export function keptNote(
   const pinned = issuer === "direction" || exactOffer;
   const declare = pinned
     ? NEW_MERGE_OFFER
-    : `When the crewmate pushes a new version - brought up to date, or a fix for what stopped the merge - it declares the repair with check_change conflictRepair from ${head}: impact none keeps the approval; changed-work ends it and it puts up a new merge card, which the app approves once its checks pass when the task merges on its own and the card does not ask the captain first, and the captain decides otherwise.`;
+    : `When the crewmate pushes a new version - brought up to date, or a fix for what stopped the merge - it declares the repair with check_change conflictRepair from ${head}: impact none keeps the approval; changed-work ends it and it puts up a new merge card, ${CHANGED_CARD_DECIDER}`;
   // i18n-exempt: the first mate reads the repair instructions at this version
   if (pinned && isRepairStop(wait))
     return `${kept} The crewmate reads what stopped ${head} and fixes it if needed. ${NEW_MERGE_OFFER}`;

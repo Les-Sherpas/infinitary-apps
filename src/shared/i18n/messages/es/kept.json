@@ -1,6 +1,6 @@
 {
-  "keptChecks": "Tu fusión espera: no se superaron todas las comprobaciones. Tu aprobación se mantiene. Si una corrección cambia el trabajo, su tripulante te vuelve a preguntar, salvo que la tarea fusione por su cuenta; si no, la fusión se hace cuando se superen sus comprobaciones.",
-  "keptChecksFailed": "Tu fusión espera una corrección: sus comprobaciones fallaron. Una corrección trae una versión nueva con comprobaciones nuevas: si cambió el trabajo, su tripulante te vuelve a preguntar en una tarjeta nueva, salvo que la tarea fusione por su cuenta; si no, tu fusión se hace cuando se superen.",
+  "keptChecks": "Tu fusión espera: no se superaron todas las comprobaciones. Tu aprobación se mantiene. Si una corrección cambia el trabajo, su tripulante te vuelve a preguntar, salvo que la tarea fusione por su cuenta o la cubra una de tus directrices permanentes; si no, la fusión se hace cuando se superen sus comprobaciones.",
+  "keptChecksFailed": "Tu fusión espera una corrección: sus comprobaciones fallaron. Una corrección trae una versión nueva con comprobaciones nuevas: si cambió el trabajo, su tripulante te vuelve a preguntar en una tarjeta nueva, salvo que la tarea fusione por su cuenta o la cubra una de tus directrices permanentes; si no, tu fusión se hace cuando se superen.",
   "keptConflict": "Todavía no se puede fusionar: choca con trabajo más reciente del proyecto. Tu fusión queda pendiente y se hace cuando su tripulante lo haya puesto al día y se superen sus comprobaciones.",
   "keptDraft": "Todavía no se puede fusionar: su solicitud de incorporación de cambios es un borrador. Tu fusión queda pendiente y se hace cuando esté lista para revisión.",
   "keptEndedApprovalApp": "La aprobación de fusión pendiente de la app",
@@ -18,7 +18,7 @@
   "keptHostRemoved": "Todavía no se puede fusionar: {place} sacó esta versión de la cola de fusión de tu proyecto sin fusionarla. Tu fusión queda pendiente. Una versión corregida por su tripulante vuelve a la cola.",
   "keptOpenWork": "Todavía no se puede fusionar: {hold}. Tu fusión queda pendiente y se hace cuando ese trabajo se cierre.",
   "keptOpenWorkChecks": "Todavía no se puede fusionar: {hold}, y no se superaron todas sus comprobaciones. Tu fusión queda pendiente y se hace cuando ese trabajo se cierre y se superen sus comprobaciones.",
-  "keptOpenWorkChecksFailed": "Todavía no se puede fusionar: {hold}, y sus comprobaciones fallaron. Tu fusión queda pendiente. Una corrección trae una versión nueva con comprobaciones nuevas: si cambió el trabajo, su tripulante te vuelve a preguntar en una tarjeta nueva, salvo que la tarea fusione por su cuenta; si no, tu fusión se hace cuando ese trabajo se cierre y se superen las comprobaciones.",
+  "keptOpenWorkChecksFailed": "Todavía no se puede fusionar: {hold}, y sus comprobaciones fallaron. Tu fusión queda pendiente. Una corrección trae una versión nueva con comprobaciones nuevas: si cambió el trabajo, su tripulante te vuelve a preguntar en una tarjeta nueva, salvo que la tarea fusione por su cuenta o la cubra una de tus directrices permanentes; si no, tu fusión se hace cuando ese trabajo se cierre y se superen las comprobaciones.",
   "keptOpenWorkParts": {
     "plural": "count",
     "one": "su parte {keys} sigue abierta",

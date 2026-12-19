@@ -1332,7 +1332,7 @@ It names red checks only for the approved change and version.
 The wake carries the delivery guide's way out without requiring a guide read: if only the captain can pass the hold, the first mate sets this task to ask first and steers its crewmate to revise the same note as the usual Merge card.
 The wake itself changes no policy and passes no checks.
 Its immutable review snapshot lives on `delivery.mergeAuthorization`, independently of the capped review list, and the existing repair declarations, guidance hold, revocation and restart reconciliation apply.
-A behavior-preserving repair merges only at the accepted head after checks pass; changed work needs a new offer, which the captain clicks unless the task merges on its own and the offer does not ask the captain first ([delivery rigor](delivery-rigor.md), "A kept merge approval").
+A behavior-preserving repair merges only at the accepted head after checks pass; changed work needs a new offer, which the captain clicks unless the task merges on its own, or the merge question names a standing direction of the captain's that covers it, and the offer does not ask the captain first ([delivery rigor](delivery-rigor.md), "A kept merge approval").
 Both merges read the change's saved story through one owner (`withPublishedStory`), so a kept approval on a story whose repair the host accepted refreshes the story to the repaired version before either merge goes.
 A sent write whose response identifies another request records its typed uncertainty through the ordinary and numbered merge guards on the original dispatch token (`unbound`).
 The guard records this fact before diagnostic reads, even if an interruption ended its approval while the write awaited a reply.

@@ -782,7 +782,7 @@ A failed batch still needs a repair.
   A repair that changed the approved work, declared by its crewmate or found by the independent assessment, holds only when the captain decides the new merge card at that moment (`changedWorkDecider`), whoever approved the earlier version.
   On a task that merges on its own (INF-9847), the new merge card goes through the one merge gate, so the app approves it once its checks pass unless the card asks the captain first, as it would a new card put up with no declaration.
   On a task the merge question decides - the project's setting asks before merging and the decision model's merge use is on - the new card is asked like any other (INF-15301): the app approves it at green only on an answer naming a current direction heard from the captain whose kept reading allows it (`mergeChoice`), and any other answer leaves the card asking the captain.
-  A task whose own setting asks before merging, or whose merge question is off, holds as before, since its new card would not be asked.
+  A task whose own setting asks before merging, or whose merge question is off, holds the merge for the captain, since its new card is not asked.
   The task's note and the crewmate's answer name whose approval ended, the captain's or the app's, and who decides the new card: the captain, the app on its own, or the captain's standing directions.
   Contract 4.66's unversioned `delivery.mergeOrder` names no approved head, so the boot retires it and says so rather than carrying it forward.
 - **Many merges on one task (INF-2746).**

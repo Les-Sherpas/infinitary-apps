@@ -9,6 +9,7 @@ import { formatList } from "@shared/i18n/format";
 import { SOURCE_LANGUAGE } from "@shared/i18n/languages";
 import { englishOf, type SaidPart, said, saidPart, wordSaid } from "@shared/i18n/said";
 import { isForkReview } from "@shared/mergeReview";
+import { mergeQuestionDecides } from "@shared/taskPolicies";
 import { branchWorkGoesInto } from "@shared/workingBranch";
 import { offeredRebuildBases } from "../batches/line";
 import { declarationsOf } from "../batches/repairSet";
@@ -169,7 +170,7 @@ export class MergeDirections {
 
   private facts(record: TaskRecord, head: string, repo: string, own: boolean) {
     const policy = this.host.tasks.policiesOf(record);
-    if (!policy || policy.autonomy.source !== "project" || !this.enabled()) return undefined;
+    if (!policy || !mergeQuestionDecides(policy, this.enabled())) return undefined;
     const project = this.host.repos.get(repo);
     const batch = project?.batch;
     const run = this.host.tasks.capture.automationRun(record.id);

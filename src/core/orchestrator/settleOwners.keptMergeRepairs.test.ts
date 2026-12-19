@@ -763,7 +763,8 @@ describe("CrewSupervisor", () => {
 
     // INF-9847, the captain's ask that a batch repair not wait for their click: a repair that
     // changed the approved work ends the approval, and holds the merge for the captain only
-    // when the task does not merge on its own at that moment.
+    // when the captain decides the new card: neither the task merges on its own at that
+    // moment nor the merge question decides its merges.
     it("holds an unknown impact until the crewmate decides it, and on a task that merges on its own ends on changed-work with no hold, so the app merges its new card (INF-9847)", async () => {
       const harness = await kept();
       editPolicies(harness, { autonomy: true });

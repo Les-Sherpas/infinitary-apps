@@ -11,7 +11,7 @@ source:
   "#a-crewmate-is-waiting":
     "cc82fce1890bbc60"
   "#the-checks-failed-on-a-pull-request":
-    "d463089ee3437801"
+    "573940ba47c96c3d"
   "#another-computer-is-out-of-reach":
     "d9438a4e80f53599"
   "#a-computer-is-listed-twice":
@@ -89,7 +89,7 @@ Cuando las comprobaciones fallan, el tripulante que hizo la solicitud de incorpo
 Una tarjeta de fusión ofrece entonces **Fusionar tras corregir los errores**.
 Si la presionas, tu fusión se guarda: «Tu fusión espera una corrección: sus comprobaciones fallaron».
 Se ejecuta cuando se superan las comprobaciones de la corrección, o el tripulante vuelve a preguntarte en una tarjeta nueva si la corrección cambió el trabajo.
-En una tarea que fusiona por su cuenta, una corrección que cambió el trabajo se fusiona cuando se superan sus comprobaciones, sin volver a preguntarte.
+En una tarea que fusiona por su cuenta, o cuando una de tus directrices permanentes cubre la corrección, una corrección que cambió el trabajo se fusiona cuando se superan sus comprobaciones, sin volver a preguntarte.
 
 ## Otra computadora está fuera de alcance {#another-computer-is-out-of-reach}
 

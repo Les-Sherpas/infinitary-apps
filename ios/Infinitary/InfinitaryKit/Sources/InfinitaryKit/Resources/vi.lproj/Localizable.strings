@@ -2468,8 +2468,8 @@
 "integrationsXSetupTitle" = "Kết nối X qua ứng dụng của riêng bạn";
 "integrationsXSetupTraining" = "X cấm huấn luyện mô hình nền tảng trên các bài đăng của X. Nhà cung cấp AI của bạn huấn luyện trên dữ liệu nào là do điều khoản riêng của nhà cung cấp đó quyết định.";
 "integrationsXSetupWhichApp" = "Ứng dụng X";
-"keptChecks" = "Lệnh gộp của bạn đang chờ: các kiểm tra chưa đạt hết. Phê duyệt của bạn được giữ lại. Nếu một bản sửa làm thay đổi công việc, thủy thủ sẽ hỏi lại bạn, trừ khi tác vụ tự động gộp; nếu không, lệnh gộp sẽ chạy khi các kiểm tra đạt.";
-"keptChecksFailed" = "Lệnh gộp của bạn đang chờ bản sửa: các kiểm tra đã thất bại. Bản sửa sẽ tạo ra phiên bản mới với các kiểm tra mới: nếu công việc thay đổi, thủy thủ sẽ hỏi lại bạn trên một thẻ mới, trừ khi tác vụ tự động gộp; nếu không, lệnh gộp của bạn sẽ chạy ngay khi các kiểm tra đạt.";
+"keptChecks" = "Lệnh gộp của bạn đang chờ: các kiểm tra chưa đạt hết. Phê duyệt của bạn được giữ lại. Nếu một bản sửa làm thay đổi công việc, thủy thủ sẽ hỏi lại bạn, trừ khi tác vụ tự động gộp hoặc một chỉ dẫn thường trực của bạn áp dụng cho nó; nếu không, lệnh gộp sẽ chạy khi các kiểm tra đạt.";
+"keptChecksFailed" = "Lệnh gộp của bạn đang chờ bản sửa: các kiểm tra đã thất bại. Bản sửa sẽ tạo ra phiên bản mới với các kiểm tra mới: nếu công việc thay đổi, thủy thủ sẽ hỏi lại bạn trên một thẻ mới, trừ khi tác vụ tự động gộp hoặc một chỉ dẫn thường trực của bạn áp dụng cho nó; nếu không, lệnh gộp của bạn sẽ chạy ngay khi các kiểm tra đạt.";
 "keptConflict" = "Chưa thể gộp: không khớp với công việc mới hơn trong dự án. Lệnh gộp của bạn được giữ lại và sẽ chạy khi thủy thủ đã cập nhật và các kiểm tra đạt.";
 "keptDraft" = "Chưa thể gộp: pull request đang ở trạng thái nháp. Lệnh gộp của bạn được giữ lại và sẽ chạy khi sẵn sàng rà soát.";
 "keptEndedApprovalApp" = "Phê duyệt gộp được giữ lại của ứng dụng";
@@ -2487,7 +2487,7 @@
 "keptHostRemoved" = "Chưa thể gộp: %1$@ đã gỡ phiên bản này khỏi hàng chờ gộp của dự án bạn mà chưa gộp. Lệnh gộp của bạn được giữ lại. Phiên bản đã sửa từ thủy thủ sẽ được đưa lại vào hàng chờ.";
 "keptOpenWork" = "Chưa thể gộp: %1$@. Lệnh gộp của bạn được giữ lại và sẽ chạy khi công việc đó đóng.";
 "keptOpenWorkChecks" = "Chưa thể gộp: %1$@, và các kiểm tra chưa đạt hết. Lệnh gộp của bạn được giữ lại và sẽ chạy khi công việc đó đóng và các kiểm tra đạt.";
-"keptOpenWorkChecksFailed" = "Chưa thể gộp: %1$@, và các kiểm tra đã thất bại. Lệnh gộp của bạn được giữ lại. Bản sửa sẽ tạo ra phiên bản mới với các kiểm tra mới: nếu công việc thay đổi, thủy thủ sẽ hỏi lại bạn trên một thẻ mới, trừ khi tác vụ tự động gộp; nếu không, lệnh gộp của bạn sẽ chạy khi công việc đó đóng và các kiểm tra đạt.";
+"keptOpenWorkChecksFailed" = "Chưa thể gộp: %1$@, và các kiểm tra đã thất bại. Lệnh gộp của bạn được giữ lại. Bản sửa sẽ tạo ra phiên bản mới với các kiểm tra mới: nếu công việc thay đổi, thủy thủ sẽ hỏi lại bạn trên một thẻ mới, trừ khi tác vụ tự động gộp hoặc một chỉ dẫn thường trực của bạn áp dụng cho nó; nếu không, lệnh gộp của bạn sẽ chạy khi công việc đó đóng và các kiểm tra đạt.";
 "keptOpenWorkUnnamed" = "nó đang chờ công việc khác đóng trước";
 "keptOpenWorkWaits" = "nó đang chờ %1$@ đóng trước";
 "keptProtected" = "Chưa thể gộp: %1$@ đang giữ lại để chờ một lượt rà soát bắt buộc hoặc quy tắc khác trên nhánh chính. Lệnh gộp của bạn được giữ lại và sẽ chạy ngay khi %1$@ cho phép.";
