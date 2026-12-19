@@ -47,6 +47,7 @@ function system(): Native {
   const kernel32 = koffi.load("kernel32.dll");
   const advapi32 = koffi.load("advapi32.dll");
   const userenv = koffi.load("userenv.dll");
+  // i18n-exempt: native function signatures, never shown to a person.
   native = {
     currentProcess: kernel32.func("void * __stdcall GetCurrentProcess()"),
     openProcessToken: advapi32.func(
