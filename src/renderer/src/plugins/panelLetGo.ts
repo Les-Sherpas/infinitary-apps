@@ -1,37 +1,39 @@
 import type { PersonalStoreChange } from "@shared/personal/manifest";
 import { useEffect, useMemo, useState } from "react";
-import { type Clock, PREPARED_REST_MS, realClock } from "../app/stage/atRest";
+import { type Clock, realClock } from "../app/stage/atRest";
 import type { LiveRead } from "./frames/frameSubscriptions";
 import { appReadExecutor } from "./reads/appExecutor";
 import type { ReadExecutor } from "./reads/executor";
 
 /**
  * A panel let go (docs/ui-plugins.md, "A panel let go"): a side panel's page
- * out of sight - collapsed, off its rail, or gathered into More - for a
- * minute while nobody touches the window is let go, which ends its renderer
- * process, as the stage lets its prepared card go. It is born again when it
- * shows, when the window is touched, when a read its page held would
- * deliver something other than what it last drew, or when its own store
- * changes, so what its header says and whether it is on its rail stay its
- * own code's.
+ * out of sight - collapsed, off its rail, or gathered into More - for 15
+ * seconds while nobody touches the window is let go, which ends its renderer
+ * process. The window's rest for this is the panels' own 15 seconds, not the
+ * stage's prepared-card minute (`PREPARED_REST_MS`), since a minute left
+ * hidden pages holding their memory through most short absences. It is born
+ * again when it shows, when the window is touched, when a read its page held
+ * would deliver something other than what it last drew, or when its own
+ * store changes, so what its header says and whether it is on its rail stay
+ * its own code's.
  */
-export const PANEL_LET_GO_MS = PREPARED_REST_MS;
+export const PANEL_LET_GO_MS = 15_000;
 
 /**
  * A page its data wakes this soon after it was let go reads something that
  * moves every few seconds (such as `computers.resources`): letting it go
- * again would only restart its renderer every minute, so it stays until the
+ * again would only restart its renderer every few seconds, so it stays until the
  * window is touched or the panel shows.
  */
 export const PANEL_RESTLESS_MS = 10_000;
 
 export type LetGoTimer = {
-  /** Whether the panel is out of sight now; going out of sight starts its minute. */
+  /** Whether the panel is out of sight now; going out of sight starts its `ms`. */
   sight: (outOfSight: boolean) => void;
   /** Whether the window is at rest now. */
   rest: (resting: boolean) => void;
   /**
-   * Something the page reads moved: it is born again and its minute starts
+   * Something the page reads moved: it is born again and its `ms` starts
    * over, or, woken within `restlessMs` of being let go, it stays until the
    * panel shows or the window is touched.
    */
@@ -194,8 +196,8 @@ export function watchStore(
 }
 
 /**
- * Whether `panel`'s page is let go now: out of sight for a minute while the
- * window is at rest, and nothing it reads or keeps has moved since.
+ * Whether `panel`'s page is let go now: out of sight for `PANEL_LET_GO_MS`
+ * while the window is at rest, and nothing it reads or keeps has moved since.
  */
 export function usePanelLetGo(panel: string, outOfSight: boolean, resting: boolean): boolean {
   const [letGo, setLetGo] = useState(false);

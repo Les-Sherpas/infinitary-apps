@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "panels-let-go-sooner",
+      "kind": "improvement",
+      "area": "other",
+      "title": "Panels out of sight give back their memory sooner",
+      "body": "A side panel that is collapsed, or has nothing to show, now gives back its memory 15 seconds after you leave the window alone, instead of after a minute. Its header still shows what it holds and still updates. When you open it again it loads for a moment and comes back as you left it, with the same groups or search open and the same scroll place.",
+      "noPicture": "The panels look the same; what changes is how soon a panel out of sight gives back its memory.",
+      "noDocsSite": "The Panels page says how to collapse and expand a panel and that a collapsed one says what it holds; both stay true, and how soon a hidden panel gives back its memory asks nothing of the reader.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

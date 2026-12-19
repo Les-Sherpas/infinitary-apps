@@ -2,16 +2,26 @@ import type { FmEvent } from "@shared/events";
 import type { FeedLine } from "@shared/feed";
 import type { PersonalStoreChange } from "@shared/personal/manifest";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { letGoTimer, watchReads, watchStore } from "./panelLetGo";
+import { watchRest } from "../app/stage/atRest";
+import {
+  letGoTimer,
+  PANEL_LET_GO_MS,
+  PANEL_RESTLESS_MS,
+  watchReads,
+  watchStore,
+} from "./panelLetGo";
 import { COALESCE_MS, type ReadApi, ReadExecutor } from "./reads/executor";
 
 /**
  * The approved plan for less memory at rest (part "panels-let-go"): a side
- * panel's page out of sight for a minute while the window is at rest is let
- * go, and is born again when it shows, when the window is touched, or when
- * what it reads moves, so its header and its presence stay its own code's.
+ * panel's page out of sight while the window is at rest is let go, and is
+ * born again when it shows, when the window is touched, or when what it
+ * reads moves, so its header and its presence stay its own code's. The plan
+ * to cut idle CPU and memory (part "panels-15s") set the time to 15 seconds
+ * after the window was last touched, where it was a minute.
  */
 
+const LET_GO = PANEL_LET_GO_MS;
 const MINUTE = 60_000;
 
 function fakeClock() {
@@ -44,23 +54,42 @@ function fakeClock() {
 function timer() {
   const time = fakeClock();
   const seen: boolean[] = [];
-  const panel = letGoTimer(MINUTE, (letGo) => seen.push(letGo), time.clock);
+  const panel = letGoTimer(LET_GO, (letGo) => seen.push(letGo), time.clock);
   return { time, seen, panel };
 }
 
+describe("a panel out of sight while nobody touches the window", () => {
+  it("is let go 15 seconds after the last touch, and not before", () => {
+    const time = fakeClock();
+    const seen: boolean[] = [];
+    const panel = letGoTimer(PANEL_LET_GO_MS, (letGo) => seen.push(letGo), time.clock);
+    const page = new EventTarget();
+    panel.sight(true);
+    watchRest(page, PANEL_LET_GO_MS, panel.rest, time.clock);
+    time.advance(5_000);
+    page.dispatchEvent(new Event("pointermove"));
+    time.advance(14_999);
+    expect(seen).toEqual([]);
+    time.advance(1);
+    expect(seen).toEqual([true]);
+    page.dispatchEvent(new Event("keydown"));
+    expect(seen).toEqual([true, false]);
+  });
+});
+
 describe("a panel out of sight in a window at rest", () => {
-  it("is let go a minute after it went out of sight, once the window rests", () => {
+  it("is let go its time after it went out of sight, once the window rests", () => {
     const { time, seen, panel } = timer();
     panel.sight(true);
-    time.advance(30_000);
+    time.advance(LET_GO / 2);
     panel.rest(true);
-    time.advance(29_999);
+    time.advance(LET_GO / 2 - 1);
     expect(seen).toEqual([]);
     time.advance(1);
     expect(seen).toEqual([true]);
   });
 
-  it("is let go at once when the window comes to rest after the panel was out of sight a minute", () => {
+  it("is let go at once when the window comes to rest after the panel was out of sight its time", () => {
     const { time, seen, panel } = timer();
     panel.sight(true);
     time.advance(5 * MINUTE);
@@ -86,24 +115,24 @@ describe("a panel out of sight in a window at rest", () => {
     const { time, seen, panel } = timer();
     panel.sight(true);
     panel.rest(true);
-    time.advance(MINUTE);
+    time.advance(LET_GO);
     panel.sight(false);
     expect(seen).toEqual([true, false]);
     panel.sight(true);
-    time.advance(MINUTE);
+    time.advance(LET_GO);
     panel.rest(false);
     expect(seen).toEqual([true, false, true, false]);
   });
 
-  it("is born again when what it reads moves, and let go again a minute later", () => {
+  it("is born again when what it reads moves, and let go again its time later", () => {
     const { time, seen, panel } = timer();
     panel.sight(true);
     panel.rest(true);
-    time.advance(MINUTE);
+    time.advance(LET_GO);
     time.advance(30_000);
     panel.wake();
     expect(seen).toEqual([true, false]);
-    time.advance(MINUTE - 1);
+    time.advance(LET_GO - 1);
     expect(seen).toEqual([true, false]);
     time.advance(1);
     expect(seen).toEqual([true, false, true]);
@@ -115,7 +144,7 @@ describe("a panel out of sight in a window at rest", () => {
     const { time, seen, panel } = timer();
     panel.sight(true);
     panel.rest(true);
-    time.advance(MINUTE);
+    time.advance(LET_GO);
     time.advance(2_000);
     panel.wake();
     time.advance(10 * MINUTE);
@@ -126,20 +155,20 @@ describe("a panel out of sight in a window at rest", () => {
     const { time, seen, panel } = timer();
     panel.sight(true);
     panel.rest(true);
-    time.advance(MINUTE);
+    time.advance(LET_GO);
     panel.wake();
     panel.rest(false);
     panel.rest(true);
-    time.advance(MINUTE);
+    time.advance(LET_GO);
     expect(seen).toEqual([true, false, true]);
   });
 
-  it("keeps counting its minute after its timer is stopped and resumed", () => {
+  it("keeps counting its time after its timer is stopped and resumed", () => {
     const { time, seen, panel } = timer();
     panel.sight(true);
     panel.rest(true);
     panel.stop();
-    time.advance(MINUTE);
+    time.advance(LET_GO);
     expect(seen).toEqual([]);
     panel.resume();
     expect(seen).toEqual([true]);
@@ -164,8 +193,8 @@ describe("the let-go rule over every order of events", () => {
     { name: "stop", run: (t) => t.panel.stop() },
     { name: "resume", run: (t) => t.panel.resume() },
     { name: "+2s", run: (t) => t.time.advance(2_000) },
-    { name: "+30s", run: (t) => t.time.advance(30_000) },
-    { name: "+60s", run: (t) => t.time.advance(MINUTE) },
+    { name: "+10s", run: (t) => t.time.advance(PANEL_RESTLESS_MS) },
+    { name: "+let-go", run: (t) => t.time.advance(LET_GO) },
   ];
   const LENGTH = 5;
 
