@@ -28,6 +28,7 @@ import { createSetAsideProcessSpawner } from "./host/setAsideProcess";
 import { createTaskBrowserHost } from "./host/taskBrowser";
 import { startOwnDisplay, xvfbFailedWords } from "./ownDisplay";
 import { choosePresenceReading } from "./presence";
+import { errorText } from "./processErrors";
 import { followProcessesGone } from "./processesGone";
 import { openWindowOnReopen } from "./runReopen";
 import { onStopSignals } from "./stopSignals";
@@ -337,9 +338,7 @@ export function runWorkMode(args: readonly string[], mainDir: string): void {
     },
   })
     .catch((error: unknown) => {
-      process.stderr.write(
-        `${error instanceof Error ? (error.stack ?? error.message) : String(error)}\n`,
-      );
+      process.stderr.write(`${errorText(error)}\n`);
       return 1;
     })
     .then((code) => {

@@ -8,7 +8,7 @@ import { preferHybridKeyExchange } from "./hybridKeyExchange";
 import { linkCommand, runLinkCommand } from "./linkCommand";
 import { hasNoScreen, NO_SCREEN_WORDS } from "./noScreen";
 import { personWordArg } from "./personWordArg";
-import { installMainProcessErrorHandlers } from "./processErrors";
+import { errorText, installMainProcessErrorHandlers } from "./processErrors";
 import { resetCommand } from "./reset/command";
 import { askLoginShellEarly, runCommand } from "./runCommand";
 import { takeRunAgentMark } from "./runEnvironment";
@@ -131,15 +131,24 @@ if (word) {
   const { showPersonWord } = await import("./personWord");
   void showPersonWord(word);
 } else if (work) {
-  const { prepareWorkMode, runWorkMode } = await import("./work");
-  // On Linux with no display, the work mode's own starts here, before
-  // Chromium opens one (./ownDisplay.ts).
-  if (await prepareWorkMode(work)) {
-    // Its first request trusts this computer's certificates (src/core/trustedRoots.ts). Read
-    // only once no early end is left: Electron on Linux can crash with a signal when the
-    // process exits while the reading thread is still starting.
-    await trustComputerRootsInBackground();
-    runWorkMode(work, dirname(fileURLToPath(import.meta.url)));
+  // A start that throws ends with its error and exit code 1, so the service manager or
+  // command that started it starts it again. Left to Electron, a rejected entry only
+  // reaches the uncaught-exception listeners, which log it (./processErrors.ts), and the
+  // process stays running with nothing on stdout or in its work log.
+  try {
+    const { prepareWorkMode, runWorkMode } = await import("./work");
+    // On Linux with no display, the work mode's own starts here, before
+    // Chromium opens one (./ownDisplay.ts).
+    if (await prepareWorkMode(work)) {
+      // Its first request trusts this computer's certificates (src/core/trustedRoots.ts). Read
+      // only once no early end is left: Electron on Linux can crash with a signal when the
+      // process exits while the reading thread is still starting.
+      await trustComputerRootsInBackground();
+      runWorkMode(work, dirname(fileURLToPath(import.meta.url)));
+    }
+  } catch (error) {
+    await new Promise((done) => process.stderr.write(`${errorText(error)}\n`, done));
+    process.exit(1);
   }
 } else if (status) {
   // Read before readiness: no screen, lock, core, migration or saved-data write.

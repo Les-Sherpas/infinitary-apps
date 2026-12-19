@@ -1,0 +1,13 @@
+{
+  "entries": [
+    {
+      "id": "work-start-failure-exits",
+      "kind": "fix",
+      "area": "devices",
+      "title": "Work on another computer no longer hangs when it cannot start",
+      "body": "When the work on a computer you added could not start, for example because it could not write to its own folder, it could hang without saying why, and that computer stayed out of reach until someone started its work again. It now stops and says why, so it tries again by itself, and a command typed in a terminal shows the reason.",
+      "noPicture": "Your devices looks the same; a computer whose work could not start tries again on its own instead of staying out of reach.",
+      "provenance": { "origin": "change" }
+    }
+  ]
+}

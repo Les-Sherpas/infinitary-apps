@@ -25,3 +25,7 @@ export function installMainProcessErrorHandlers(
 function defaultErrorLog(message: string, error: unknown): void {
   console.error(`[infinitary] ${message}:`, error);
 }
+
+export function errorText(error: unknown): string {
+  return error instanceof Error ? (error.stack ?? error.message) : String(error);
+}
