@@ -2,14 +2,6 @@ import { type Card, mergeEffectOf, settleEffectOf } from "@shared/cards";
 import type { TaskRecord } from "../storage/taskRecords";
 import { cardEmitter, FIRSTMATE_CARD_PREFIX } from "./cardEmit";
 
-/**
- * The action a signed-off card is recorded under (INF-2845, the captain's
- * direction A; the first mate's own cards since INF-6317): its author marked
- * the captain's line under it as saying they are done, and the card ended as
- * Done ends a saved answer.
- */
-export const SIGNED_OFF_ACTION_ID = "signed-off";
-
 /** What the host reads before a crewmate's line may sign an answer off. */
 export type SignOffFacts = {
   taskId: string;

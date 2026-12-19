@@ -1,4 +1,4 @@
-import { NOTE_DONE_ACTION_ID, savedNoteLabelSaid } from "./cardLeave.ts";
+import { savedButtonLabelSaid } from "./cardLeave.ts";
 import { type PastCard, scriptChooser } from "./cards";
 import { SETTLED_BY_REPLY_ACTION_ID } from "./endedCard.ts";
 import {
@@ -27,7 +27,7 @@ export type NamedEnding = Omit<PastCard["ending"], "by"> & {
  * share (design skill, "Past card"). The captain's own choice reads "You
  * chose"; another author's reads in their name. `label` fills the chosen
  * button's blank: its words as the card saved them, or the fact they were
- * worded from, as a note's Got it or Done is, which the card saved in
+ * worded from, as the app's own Got it or Done is, which the card saved in
  * English (`chosenLabel`).
  */
 export function pastEndingSaid(
@@ -60,12 +60,10 @@ export function pastEndingSaid(
   }
 }
 
-/** The chosen button's label as the ending saved it, a note's own button as the fact it was worded from. */
+/** The chosen button's label as the ending saved it, the app's own button as the fact it was worded from. */
 function chosenLabel(ending: NamedEnding): string | SaidPart {
   if (ending.label === undefined) return saidPart("pastEndingAnOption");
-  return (
-    (ending.actionId === NOTE_DONE_ACTION_ID && savedNoteLabelSaid(ending.label)) || ending.label
-  );
+  return savedButtonLabelSaid(ending.actionId, ending.label) ?? ending.label;
 }
 
 /**
