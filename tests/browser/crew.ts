@@ -41,6 +41,8 @@ export const characters = () => [
  * Returns once the first mate is idle on a character that has drawn: the
  * canvas mounts reading idle before its first frame starts the opening
  * greet, so a label on a character that has drawn nothing is not an idle.
+ * One that cannot be seen gives back its canvas's pixels on its first step
+ * (character/motion.ts, `releaseCanvas`), so a 0-wide canvas has stepped.
  */
 export async function firstmateIdle(timeout = 30_000): Promise<void> {
   await expect
@@ -50,9 +52,8 @@ export async function firstmateIdle(timeout = 30_000): Promise<void> {
           const blank = document.createElement("canvas");
           blank.width = canvas.width;
           blank.height = canvas.height;
-          return canvas.toDataURL() === blank.toDataURL()
-            ? "undrawn"
-            : canvas.getAttribute("aria-label");
+          const drawn = canvas.toDataURL() !== blank.toDataURL();
+          return drawn || canvas.width === 0 ? canvas.getAttribute("aria-label") : "undrawn";
         }),
       { timeout, interval: 100 },
     )

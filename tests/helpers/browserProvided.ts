@@ -159,7 +159,7 @@ declare module "vitest/browser" {
     collectGarbage(): Promise<void>;
     seededHome(input?: unknown): Promise<FreshHomeAnswers>;
     layoutReadings(probes: LayoutProbe[]): Promise<LayoutReading[]>;
-    firstmateIdleReadings(): Promise<IdleReading[]>;
+    firstmateIdleReadings(released?: boolean): Promise<IdleReading[]>;
     pageGuardCopies(held: string, cases: GuardCopyCase[]): Promise<GuardCopyReading[]>;
     pageGuardHolds(held: string, cases: GuardHoldCase[]): Promise<GuardHoldReading[]>;
     loadReading(): Promise<LoadReading>;

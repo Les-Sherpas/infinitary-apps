@@ -19,7 +19,13 @@ import { useCommandKeys } from "../../app/keyHints";
 import { motionToken } from "../../design/motion";
 import { litTask, useLitTaskId } from "../../plugins/point/litTask";
 import { requestCharacterReceive, requestCharacterSendoff } from "../emoteSignal";
-import { figuresSeen, onFiguresSeenChange, useAnimationLoop } from "../motion";
+import {
+  figuresGiveBack,
+  figuresSeen,
+  onFiguresSeenChange,
+  releaseCanvas,
+  useAnimationLoop,
+} from "../motion";
 import { onPixelRatioChange } from "../pixelRatio";
 import { prefersReducedMotion } from "../reducedMotion";
 import { stageClock, stageRateTarget } from "../stageClock";
@@ -641,7 +647,7 @@ export function CrewOrbit({
   const paintedRef = useRef(true);
   /** The stage time the model last stepped to, so a loop shown again knows how long it stood. */
   const steppedRef = useRef<number | null>(null);
-  /** Whether the layers hold a frame, so a ring that mounted while unseen draws once. */
+  /** Whether the layers hold a frame, so a ring that mounted or was given back while unseen draws once. */
   const pictureRef = useRef(false);
 
   // The summary, its brackets and its hairline follow the painted crewmate.
@@ -1069,9 +1075,10 @@ export function CrewOrbit({
       );
       light.at = real;
       // Stopped while nothing can be seen, a step keeps the model, its cues
-      // to the character and the label current, and draws nothing once the
-      // layers hold a frame.
-      if (!paint && pictureRef.current) {
+      // to the character and the label current, and draws nothing: it gives
+      // back both layers' pixels, or, while nobody is present with the page
+      // still drawn, keeps the frame they hold.
+      if (!paint && (pictureRef.current || figuresGiveBack(true))) {
         stageClock.target = stageRateTarget(null);
         for (const cue of model.takeCues()) {
           if (cue.kind === "sendoff") requestCharacterSendoff(cue.dx, cue.dy, cue.strength);
@@ -1084,6 +1091,10 @@ export function CrewOrbit({
         if (label !== ariaRef.current) {
           ariaRef.current = label;
           nearRef.current?.setAttribute("aria-label", label);
+        }
+        if (figuresGiveBack(true)) {
+          for (const canvas of [nearRef.current, farRef.current]) if (canvas) releaseCanvas(canvas);
+          pictureRef.current = false;
         }
         return;
       }
@@ -1432,7 +1443,8 @@ export function CrewOrbit({
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
         const view = viewRef.current;
-        if (!view) return;
+        // Given-back layers hold no picture; their first frame seen draws the still.
+        if (!view || figuresGiveBack(true)) return;
         const near = layerOf(nearRef.current, view.box);
         const far = layerOf(farRef.current, view.box);
         if (!near || !far) return;

@@ -35,15 +35,39 @@ export function onFiguresSeenChange(followsCards: boolean, listener: () => void)
 }
 
 /**
+ * Whether a stopped figure gives back its canvas's pixels: while its page is
+ * hidden or, for the home character, it is behind the card stack. While
+ * nobody is present alone the page is still drawn on screen, and the
+ * presence reading can reach the page up to 2 s after someone is back
+ * (src/main/presenceWatch.ts), so the picture stays.
+ */
+export function figuresGiveBack(followsCards: boolean): boolean {
+  return document.hidden || (followsCards && characterBehindCards());
+}
+
+/**
+ * Gives back a canvas's pixels while `figuresGiveBack` holds: the crew's two
+ * layers are each about the size of the window, and their pictures would
+ * otherwise stay in the page and the GPU process unseen. Its first frame
+ * seen sizes the canvas again and draws whole; that frame is an animation
+ * frame, which runs before the page paints, so the canvas never shows blank.
+ */
+export function releaseCanvas(canvas: HTMLCanvasElement): void {
+  if (canvas.width !== 0) canvas.width = 0;
+  if (canvas.height !== 0) canvas.height = 0;
+}
+
+/**
  * Drives a canvas animation loop that runs only while its drawing can be
  * seen, and collapses to a single static frame under prefers-reduced-motion.
  * Each running frame calls `frame(now, true, resumed)`, `resumed` true on
  * the first frame after the loop stood unseen. The returned `step` asks for
  * one `frame(now, false, false)` soon, only while the loop is stopped
  * because nothing can be seen: such a frame keeps something other than the
- * picture current, such as a label, and draws only on a canvas that holds
- * no picture yet. The loop steps once whenever it finds itself unseen, so
- * a canvas that mounted behind the card stack still gets that picture. The
+ * picture current, such as a label. The loop steps once whenever it finds
+ * itself unseen, which is where a figure gives back its canvas's pixels
+ * (`releaseCanvas`) or, while `figuresGiveBack` does not hold, draws once on
+ * a canvas that holds no picture, so it is never blank when shown. The
  * preference is read through ./reducedMotion so a review page can simulate
  * it.
  */
