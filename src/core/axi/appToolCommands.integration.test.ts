@@ -3,6 +3,7 @@ import { writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { decode } from "@toon-format/toon";
 import { describe, expect, it, vi } from "vitest";
+import { firstmateTools } from "../../../tests/helpers/firstmateTools";
 import {
   bashQuote,
   generateForSchema,
@@ -33,6 +34,8 @@ import {
   isBridgedAppTool,
 } from "./appToolRegistry";
 import { parseAxiArguments, runTaskAxiCli } from "./cli";
+import { seatToolSpec } from "./seatCommands";
+import { seatCommandWords } from "./seatRegistry";
 
 // Measured Mac run: 220 seeded cases in three forms, two quoted through bash + PowerShell, complete in ~11 s.
 vi.setConfig({ testTimeout: 30_000 });
@@ -601,5 +604,93 @@ describe("schema-driven AXI bridge (INF-9584 part 1, Layer 1)", () => {
       name: "github_read",
       target: "infinitary-forge-axi read",
     });
+  });
+});
+
+// Bounded check of one rule: on either seat's commands, an --input key reaches the tool as the
+// verb's field it names, by its name or its flag's spelling, and any other key runs nothing and is
+// named in the refusal. Bound: every verb of the crew's and the first mate's commands, each with one
+// --input key taken from every field's name and flag spelling, every name inside an object field two
+// levels down, and keys first mate lines have written that no verb has. The expected answer is read
+// from the verb's schema, never from the parser.
+describe("an --input key on any verb of either seat", () => {
+  const WRITTEN_UNKNOWN = [
+    "repo_id",
+    "project",
+    "repository",
+    "pattern",
+    "direction",
+    "path",
+    "repo",
+  ];
+
+  function inner(schema: JsonSchema, depth: number): string[] {
+    const members = [schema, ...((schema.anyOf ?? schema.oneOf ?? []) as JsonSchema[])];
+    return members.flatMap((member) =>
+      Object.entries((member.properties ?? {}) as Record<string, JsonSchema>).flatMap(
+        ([name, child]) => [name, ...(depth > 1 ? inner(child, depth - 1) : [])],
+      ),
+    );
+  }
+
+  async function seats(): Promise<{ seat: string; spec: BridgeToolSpec; files: boolean }[]> {
+    const held = await firstmateTools();
+    const byName = new Map(held.map((tool) => [tool.name, tool]));
+    return [
+      ...BRIDGED_SPECS.map((spec) => ({ seat: "crew", spec, files: true })),
+      ...held
+        .filter((tool) => seatCommandWords(tool.name) !== undefined)
+        .map((tool) => ({ seat: "first mate", spec: seatToolSpec(tool, byName), files: false })),
+    ];
+  }
+
+  it("reaches the tool as the field it names, or runs nothing and names the key", async () => {
+    let cases = 0;
+    let reached = 0;
+    let refused = 0;
+    for (const { seat, spec, files } of await seats()) {
+      const fields = Object.keys((spec.parameters.properties ?? {}) as Record<string, unknown>);
+      const spelled = new Map<string, string>();
+      for (const name of fields) {
+        spelled.set(name, name);
+        spelled.set(fieldToKebab(name), name);
+      }
+      const keys = new Set([
+        ...spelled.keys(),
+        ...Object.values((spec.parameters.properties ?? {}) as Record<string, JsonSchema>).flatMap(
+          (child) => inner(child, 2),
+        ),
+        ...WRITTEN_UNKNOWN,
+      ]);
+      for (const key of keys) {
+        cases += 1;
+        const at = `${seat} ${spec.name} ${key}`;
+        const args = parseAxiArguments(["--input", JSON.stringify({ [key]: "x" })], {
+          "--input": "value",
+        });
+        const field = spelled.get(key);
+        const read = () => parseAppToolParams("command", "verb", spec, args, "", files);
+        if (!field) {
+          expect(read, at).toThrow(`names ${JSON.stringify(key)}`);
+          refused += 1;
+          continue;
+        }
+        // A verb with other required fields, or a field that is no string, still refuses this
+        // one-key call; the rule holds as long as that refusal is not about the key itself.
+        let taken: Record<string, unknown> | undefined;
+        try {
+          taken = { ...read() };
+        } catch (error) {
+          expect(String(error), at).not.toContain(`names ${JSON.stringify(key)}`);
+        }
+        if (taken) {
+          expect(taken[field], at).toBe("x");
+          reached += 1;
+        }
+      }
+    }
+    expect(cases).toBeGreaterThan(1000);
+    expect(reached).toBeGreaterThan(50);
+    expect(refused).toBeGreaterThan(cases / 4);
   });
 });
