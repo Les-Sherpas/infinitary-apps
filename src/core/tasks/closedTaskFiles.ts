@@ -161,10 +161,12 @@ export class ClosedTaskFiles {
   /**
    * The first pass reads every close a week old. A later one reads only
    * the closes that turned a week old since the last pass, and the tasks
-   * that pass left: held by live work then, not cleared yet, or waiting for
-   * a computer in reach now. A task comes due only by its close aging or
-   * its holder letting go, so that is every task that can have come due,
-   * read without the whole record.
+   * that pass left: held by live work then but not now, not cleared yet, or
+   * waiting for a computer in reach now. A task comes due only by its close
+   * aging or its holder letting go, so that is every task that can have
+   * come due, read without the whole record; a task still held is never
+   * due, so it is not read again (INF-15578 measured 3,202 such reads on
+   * each close).
    */
   private async pass(): Promise<void> {
     const now = this.options.now();
@@ -191,8 +193,9 @@ export class ClosedTaskFiles {
       )
       .map(([id]) => id);
     for (const id of freed) this.heldThere.delete(id);
+    const letGo = [...this.held].filter((id) => !held.has(id));
     const left = tasks.retentionFields([
-      ...new Set([...this.held, ...this.retry, ...back.flatMap(([, ids]) => [...ids]), ...freed]),
+      ...new Set([...letGo, ...this.retry, ...back.flatMap(([, ids]) => [...ids]), ...freed]),
     ]);
     // Only once read: a pass that failed before reads its window again.
     this.lastPassAt = now;
