@@ -805,6 +805,13 @@
 "cardCrewmateSendFailed" = "Эту строку сейчас не удалось отправить.";
 "cardCrewmateSurface" = "Член экипажа";
 "cardDecline" = "Отклонить";
+"cardEndedClose" = "Закрыть";
+"cardEndedCloseCard" = "Закрыть карточку";
+"cardEndedCloseRest" = "Закрыть · здесь вас ничего не ждёт";
+"cardEndedLineCrewmate" = "Член экипажа завершил эту карточку. Здесь вас ничего не ждёт.";
+"cardEndedLineCrewmateReason" = "Член экипажа завершил эту карточку: %1$@. Здесь вас ничего не ждёт.";
+"cardEndedLineFirstmate" = "Ваш старпом завершил эту карточку. Здесь вас ничего не ждёт.";
+"cardEndedLineFirstmateReason" = "Ваш старпом завершил эту карточку: %1$@. Здесь вас ничего не ждёт.";
 "cardEndedSettledLine" = "Решено вашим ответом: %1$@. Здесь вас ничего не ждёт.";
 "cardFileInChange" = "в изменении";
 "cardFileInFolder" = "сохранён в папке %1$@";
@@ -3286,7 +3293,6 @@
 "phoneCardsChoosePhotos" = "Выбрать фото";
 "phoneCardsChosen" = "Выбрано";
 "phoneCardsDoThisOn" = "Сделайте это на компьютере %1$@.";
-"phoneCardsKindEnded" = "Завершена";
 "phoneCardsPagerPast" = "Прошлая карточка";
 "phoneCardsPagerPosition" = "%1$@ из %2$@";
 "phoneCardsPhotoNotAdded" = "Не удалось добавить это фото. Выберите другое.";
@@ -7656,6 +7662,7 @@
 "uiCardFindPrevious" = "Предыдущее совпадение";
 "uiCardKindAttention" = "Внимание";
 "uiCardKindDecision" = "Решение";
+"uiCardKindEnded" = "Завершена";
 "uiCardKindNote" = "Заметка";
 "uiCardKindTask" = "Задача";
 "uiCardListLabel" = "Карточки, которые ждут вас";

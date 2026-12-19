@@ -949,6 +949,13 @@
     <string name="cardCrewmateSendFailed">这条消息暂时无法发送。</string>
     <string name="cardCrewmateSurface">船员</string>
     <string name="cardDecline">拒绝</string>
+    <string name="cardEndedClose">关闭</string>
+    <string name="cardEndedCloseCard">关闭卡片</string>
+    <string name="cardEndedCloseRest">关闭 · 这张卡片上没有等你处理的事</string>
+    <string name="cardEndedLineCrewmate">它的船员结束了这张卡片。这张卡片上没有等你处理的事。</string>
+    <string name="cardEndedLineCrewmateReason">它的船员结束了这张卡片：%1$s。这张卡片上没有等你处理的事。</string>
+    <string name="cardEndedLineFirstmate">你的大副结束了这张卡片。这张卡片上没有等你处理的事。</string>
+    <string name="cardEndedLineFirstmateReason">你的大副结束了这张卡片：%1$s。这张卡片上没有等你处理的事。</string>
     <string name="cardEndedSettledLine">已按你的回复定下：%1$s。这张卡片上没有等你处理的事。</string>
     <string name="cardFileInChange">在这次更改中</string>
     <string name="cardFileInFolder">已保存到文件夹 %1$s</string>
@@ -3670,7 +3677,6 @@
     <string name="phoneCardsChoosePhotos">选择照片</string>
     <string name="phoneCardsChosen">已选择</string>
     <string name="phoneCardsDoThisOn">请在 %1$s 上操作。</string>
-    <string name="phoneCardsKindEnded">已结束</string>
     <string name="phoneCardsPagerPast">过去的卡片</string>
     <string name="phoneCardsPagerPosition">第 %1$s 张，共 %2$s 张</string>
     <string name="phoneCardsPhotoNotAdded">无法添加这张照片。请换一张。</string>
@@ -8469,6 +8475,7 @@
     <string name="uiCardFindPrevious">上一个匹配</string>
     <string name="uiCardKindAttention">注意</string>
     <string name="uiCardKindDecision">决定</string>
+    <string name="uiCardKindEnded">已结束</string>
     <string name="uiCardKindNote">便笺</string>
     <string name="uiCardKindTask">任务</string>
     <plurals name="uiCardListAside">

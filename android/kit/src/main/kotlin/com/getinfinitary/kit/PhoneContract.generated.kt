@@ -524,9 +524,13 @@ object PhoneRecordWords {
 }
 
 object PhonePastEnding {
-    /** A past card's ending in words: how it ended, who ended it and the action and label of the choice, as the Mac's pastEndingWords says it. */
+    /** A past card's ending in words: how it ended, who ended it and the action and label of the choice, as the Mac's pastEndingWords says it; a note's saved English button is worded in the phone's language. */
     fun words(ended: String?, endedBy: String?, label: String?, actionId: String?): String {
-        val shown = label ?: PhoneMessages.`pastEndingAnOption`()
+        val shown = when {
+            actionId == "note-done" && label == "Got it" -> PhoneMessages.`cardGotIt`()
+            actionId == "note-done" && label == "Done" -> PhoneMessages.`cardAnswerDone`()
+            else -> label ?: PhoneMessages.`pastEndingAnOption`()
+        }
         val how = ended ?: "unknown"
         val by = endedBy ?: "captain"
         return when {

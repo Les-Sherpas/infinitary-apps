@@ -1,7 +1,16 @@
 import { z } from "zod";
 import type { CardPresentation } from "./cards";
 import * as m from "./i18n/messages.generated.ts";
-import { englishOf, type Said, said, saidSchema, wordedLine, wordSaid } from "./i18n/said.ts";
+import {
+  englishOf,
+  type Said,
+  type SaidPart,
+  said,
+  saidPart,
+  saidSchema,
+  wordedLine,
+  wordSaid,
+} from "./i18n/said.ts";
 import { formatDurationShort } from "./quotaSignals.ts";
 
 /**
@@ -98,13 +107,21 @@ export const noteDoneSchema = z.object({
   label: z.string(),
   restWords: z.string(),
   closesTask: z.boolean(),
-  /** Absent from a core before the button was worded from the catalog, and on an ended card's Close. */
+  /** Absent from a core before the button was worded from the catalog, an ended card's Close included. */
   said: z.object({ label: saidSchema, restWords: saidSchema }).optional(),
 });
 export type NoteDone = z.infer<typeof noteDoneSchema>;
-const GOT_IT = said("cardGotIt");
+const GOT_IT = saidPart("cardGotIt");
+const ANSWER_DONE = saidPart("cardAnswerDone");
 /** Got it's English, which the past card saves and the crewmate's read wake names. */
 export const NOTE_GOT_IT_LABEL = englishOf(GOT_IT);
+/**
+ * The note's buttons whose English its past card saves as the chosen label
+ * (`CardService.readNote`): Got it, and Done on an answer. The past card
+ * words them in the reader's language (`savedNoteLabelSaid`), and the
+ * phone's generated past-card words read the same list.
+ */
+export const SAVED_NOTE_LABELS: readonly SaidPart[] = [GOT_IT, ANSWER_DONE];
 /** The id the note's button is recorded under, so its past card reads the label. */
 export const NOTE_DONE_ACTION_ID = "note-done";
 /**
@@ -116,15 +133,16 @@ export const ANSWER_DONE_ACTION_ID = "answer-done";
 
 export function noteDoneOf(key: string | undefined, closesTask: boolean): NoteDone {
   if (closesTask && key)
-    return worded(
-      { label: said("cardAnswerDone"), restWords: said("cardAnswerDoneRest", { key }) },
+    return noteDoneFrom(
+      { label: ANSWER_DONE, restWords: said("cardAnswerDoneRest", { key }) },
       true,
     );
   const restWords = key ? said("cardGotItRestRecord", { key }) : said("cardGotItRest");
-  return worded({ label: GOT_IT, restWords }, false);
+  return noteDoneFrom({ label: GOT_IT, restWords }, false);
 }
 
-function worded(facts: NonNullable<NoteDone["said"]>, closesTask: boolean): NoteDone {
+/** A note's button worded in the process's language beside the facts it was worded from. */
+export function noteDoneFrom(facts: NonNullable<NoteDone["said"]>, closesTask: boolean): NoteDone {
   const word = (fact: Said) => wordSaid(fact) ?? englishOf(fact);
   return { label: word(facts.label), restWords: word(facts.restWords), closesTask, said: facts };
 }
@@ -135,6 +153,14 @@ export function wordedNoteDone(done: NoteDone): Pick<NoteDone, "label" | "restWo
     label: wordedLine({ text: done.label, said: done.said?.label }),
     restWords: wordedLine({ text: done.restWords, said: done.said?.restWords }),
   };
+}
+
+/**
+ * The fact a past note card's saved button label was worded from, when the
+ * label is one of `SAVED_NOTE_LABELS`' English; undefined for any other.
+ */
+export function savedNoteLabelSaid(saved: string): SaidPart | undefined {
+  return SAVED_NOTE_LABELS.find((label) => englishOf(label) === saved);
 }
 
 /**

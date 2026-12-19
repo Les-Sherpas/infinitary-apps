@@ -805,6 +805,13 @@
 "cardCrewmateSendFailed" = "Không thể gửi dòng này ngay lúc này.";
 "cardCrewmateSurface" = "Thủy thủ";
 "cardDecline" = "Từ chối";
+"cardEndedClose" = "Đóng";
+"cardEndedCloseCard" = "Đóng thẻ";
+"cardEndedCloseRest" = "Đóng · không có gì trên thẻ này đang chờ bạn";
+"cardEndedLineCrewmate" = "Thủy thủ đã kết thúc thẻ này. Không có gì trên thẻ này đang chờ bạn.";
+"cardEndedLineCrewmateReason" = "Thủy thủ đã kết thúc thẻ này: %1$@. Không có gì trên thẻ này đang chờ bạn.";
+"cardEndedLineFirstmate" = "Thuyền phó của bạn đã kết thúc thẻ này. Không có gì trên thẻ này đang chờ bạn.";
+"cardEndedLineFirstmateReason" = "Thuyền phó của bạn đã kết thúc thẻ này: %1$@. Không có gì trên thẻ này đang chờ bạn.";
 "cardEndedSettledLine" = "Đã chốt theo trả lời của bạn: %1$@. Không có gì trên thẻ này đang chờ bạn.";
 "cardFileInChange" = "trong thay đổi";
 "cardFileInFolder" = "đã lưu trong thư mục %1$@";
@@ -3286,7 +3293,6 @@
 "phoneCardsChoosePhotos" = "Chọn ảnh";
 "phoneCardsChosen" = "Đã chọn";
 "phoneCardsDoThisOn" = "Thực hiện việc này trên %1$@.";
-"phoneCardsKindEnded" = "Đã kết thúc";
 "phoneCardsPagerPast" = "Thẻ trước đây";
 "phoneCardsPagerPosition" = "%1$@ / %2$@";
 "phoneCardsPhotoNotAdded" = "Không thể thêm ảnh này. Hãy chọn ảnh khác.";
@@ -7656,6 +7662,7 @@
 "uiCardFindPrevious" = "Kết quả trước";
 "uiCardKindAttention" = "Cần chú ý";
 "uiCardKindDecision" = "Quyết định";
+"uiCardKindEnded" = "Đã kết thúc";
 "uiCardKindNote" = "Ghi chú";
 "uiCardKindTask" = "Tác vụ";
 "uiCardListLabel" = "Các thẻ đang chờ bạn";

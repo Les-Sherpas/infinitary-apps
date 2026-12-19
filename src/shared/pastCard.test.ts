@@ -134,3 +134,41 @@ describe("pastCardEndingSaid", () => {
     );
   });
 });
+
+// INF-15156: a past note saves the button pressed in English, as
+// `CardService.readNote` does, and a French window read "Vous avez choisi Got it".
+describe("a past note's button", () => {
+  const read = { how: "chose" as const, at: 1, actionId: "note-done", by: "captain" as const };
+
+  it("reads in the window's language", () => {
+    expect(inLanguage("fr", () => pastEndingWords({ ...read, label: "Got it" }))).toBe(
+      "Vous avez choisi Compris",
+    );
+    expect(inLanguage("ar", () => pastEndingWords({ ...read, label: "Done" }))).toBe("اخترت تم");
+  });
+
+  it("reads in the reader's language on the record's Cards row, its English as before", () => {
+    const note = {
+      author: "crewmate" as const,
+      body: "<p>The checklist has three open items; I am fixing the first.</p>",
+      ending: { ...read, label: "Got it" },
+    };
+    expect(pastCardEndingSaid(note)).toEqual({
+      m: "pastEndingYouChose",
+      a: { label: { m: "cardGotIt" } },
+    });
+    expect(inLanguage("fr", () => wordSaid(pastCardEndingSaid(note)))).toBe(
+      "Vous avez choisi Compris",
+    );
+    expect(englishOf(pastCardEndingSaid(note))).toBe("You chose Got it");
+  });
+
+  it("leaves another choice's label as saved", () => {
+    expect(
+      inLanguage("fr", () => pastEndingWords({ ...read, actionId: "go", label: "Got it" })),
+    ).toBe("Vous avez choisi Got it");
+    expect(inLanguage("fr", () => pastEndingWords({ ...read, label: "Lu" }))).toBe(
+      "Vous avez choisi Lu",
+    );
+  });
+});

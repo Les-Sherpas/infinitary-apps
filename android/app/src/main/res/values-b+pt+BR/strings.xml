@@ -1043,6 +1043,13 @@
     <string name="cardCrewmateSendFailed">Não foi possível enviar esta linha agora.</string>
     <string name="cardCrewmateSurface">Tripulante</string>
     <string name="cardDecline">Recusar</string>
+    <string name="cardEndedClose">Fechar</string>
+    <string name="cardEndedCloseCard">Fechar cartão</string>
+    <string name="cardEndedCloseRest">Fechar · nada nele aguarda você</string>
+    <string name="cardEndedLineCrewmate">O tripulante encerrou este cartão. Nada nele aguarda você.</string>
+    <string name="cardEndedLineCrewmateReason">O tripulante encerrou este cartão: %1$s. Nada nele aguarda você.</string>
+    <string name="cardEndedLineFirstmate">Seu imediato encerrou este cartão. Nada nele aguarda você.</string>
+    <string name="cardEndedLineFirstmateReason">Seu imediato encerrou este cartão: %1$s. Nada nele aguarda você.</string>
     <string name="cardEndedSettledLine">Resolvido pela sua resposta: %1$s. Nada nele aguarda você.</string>
     <string name="cardFileInChange">na mudança</string>
     <string name="cardFileInFolder">salvo na pasta %1$s</string>
@@ -3924,7 +3931,6 @@
     <string name="phoneCardsChoosePhotos">Escolher fotos</string>
     <string name="phoneCardsChosen">Escolhido</string>
     <string name="phoneCardsDoThisOn">Faça isso em %1$s.</string>
-    <string name="phoneCardsKindEnded">Encerrado</string>
     <string name="phoneCardsPagerPast">Cartão anterior</string>
     <string name="phoneCardsPagerPosition">%1$s de %2$s</string>
     <string name="phoneCardsPhotoNotAdded">Não foi possível adicionar esta foto. Escolha outra.</string>
@@ -9009,6 +9015,7 @@
     <string name="uiCardFindPrevious">Resultado anterior</string>
     <string name="uiCardKindAttention">Atenção</string>
     <string name="uiCardKindDecision">Decisão</string>
+    <string name="uiCardKindEnded">Encerrado</string>
     <string name="uiCardKindNote">Nota</string>
     <string name="uiCardKindTask">Tarefa</string>
     <plurals name="uiCardListAside">

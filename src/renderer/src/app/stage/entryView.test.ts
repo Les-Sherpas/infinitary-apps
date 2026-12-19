@@ -1,5 +1,5 @@
 import type { Card, CardMessage } from "@shared/cards";
-import { endedLineWords } from "@shared/endedCard";
+import { endedLineOf } from "@shared/endedCard";
 import { SMALLEST_WINDOW } from "@shared/smallestWindow";
 import { describe, expect, it } from "vitest";
 import { centeredRailsWidth } from "../../cards/cardGeometry";
@@ -101,7 +101,7 @@ describe("what the shown entry gives up for a panel asked into sight", () => {
         by: "crewmate",
         reason,
         at: 1_765_000_120_000,
-        line: endedLineWords("crewmate", reason),
+        ...endedLineOf("crewmate", reason),
       },
     });
     expect(givenUp(ended, tasksDocked(1200), true)).toBeNull();

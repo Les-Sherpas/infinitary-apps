@@ -1,0 +1,57 @@
+package com.getinfinitary.app
+
+import android.app.Application
+import androidx.test.core.app.ApplicationProvider
+import com.getinfinitary.kit.PhoneCard
+import com.getinfinitary.kit.PhoneJson
+import com.getinfinitary.kit.PhoneWords
+import org.junit.Assert.assertEquals
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+
+/**
+ * INF-15156: an ended card's line and Close, and a past note's Got it, read in the phone's language on a French phone,
+ * whatever English the Mac saved beside the facts. The cards are as the Mac sends them: the line and its fact as
+ * `endedLineOf` saves them, Close as `endedCloseOf` words it, and the ending `CardService.readNote` saves.
+ */
+@RunWith(RobolectricTestRunner::class)
+@Config(application = Application::class, sdk = [35])
+class EndedCardWordsTest {
+    @Before fun french() {
+        RuntimeEnvironment.setQualifiers("fr")
+        val context: Application = ApplicationProvider.getApplicationContext()
+        PhoneWords.source = ResourceWords(context.resources, context.packageName)
+    }
+
+    private fun card(extra: String) = PhoneCard.read(PhoneJson.parse(
+        """{"id":"card-meter-plan","title":"The meter reads kWh","author":"crewmate","body":"<p>The meter page reads kWh.</p>","actions":[],$extra}""",
+    ))
+
+    @Test fun anEndedCardsLineAndCloseReadFromTheirFacts() {
+        val ended = card(
+            """"ended":{"by":"firstmate","at":1793000003000,"reason":"The crewmate answered it under its own card",""" +
+                """"line":"Your first mate ended this card: The crewmate answered it under its own card. Nothing on it waits on you.",""" +
+                """"said":{"m":"cardEndedLineFirstmateReason","a":{"reason":"The crewmate answered it under its own card"}}},""" +
+                """"noteDone":{"label":"Close","restWords":"Close · nothing on it waits on you","closesTask":false,""" +
+                """"said":{"label":{"m":"cardEndedClose"},"restWords":{"m":"cardEndedCloseRest"}}}""",
+        )
+        assertEquals("Votre second a terminé cette carte : The crewmate answered it under its own card. Rien n’y attend plus de vous.", ended.endedLine)
+        assertEquals("Fermer", ended.noteDoneLabel)
+    }
+
+    @Test fun aCardEndedBeforeItsLinesFactReadsItsSavedLine() {
+        val line = "Its crewmate ended this card. Nothing on it waits on you."
+        assertEquals(line, card(""""ended":{"by":"crewmate","at":1793000003000,"line":"$line"}""").endedLine)
+    }
+
+    @Test fun aPastNotesGotItReadsInThePhonesLanguageAndAChosenLabelAsSaved() {
+        val note = card(""""ending":{"how":"chose","by":"captain","at":1793000005000,"actionId":"note-done","label":"Got it"}""")
+        assertEquals("Vous avez choisi Compris", note.endingWords)
+        val decision = card(""""ending":{"how":"chose","by":"captain","at":1793000005000,"actionId":"ship","label":"Got it"}""")
+        assertEquals("Vous avez choisi Got it", decision.endingWords)
+    }
+}

@@ -851,6 +851,13 @@ cardCrewmateLog
 cardCrewmateSendFailed		
 cardCrewmateSurface		
 cardDecline		
+cardEndedClose		
+cardEndedCloseCard		
+cardEndedCloseRest		
+cardEndedLineCrewmate		
+cardEndedLineCrewmateReason	reason	
+cardEndedLineFirstmate		
+cardEndedLineFirstmateReason	reason	
 cardEndedSettledLine	reason	
 cardFileInChange		
 cardFileInFolder	folder	
@@ -3412,7 +3419,6 @@ phoneCardsChooseFallback
 phoneCardsChoosePhotos		
 phoneCardsChosen		
 phoneCardsDoThisOn	computer	
-phoneCardsKindEnded		
 phoneCardsPagerPast		
 phoneCardsPagerPosition	position,total	
 phoneCardsPhotoNotAdded		
@@ -7925,6 +7931,7 @@ uiCardFindNone
 uiCardFindPrevious		
 uiCardKindAttention		
 uiCardKindDecision		
+uiCardKindEnded		
 uiCardKindNote		
 uiCardKindTask		
 uiCardListAside	count	count

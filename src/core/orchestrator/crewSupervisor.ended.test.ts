@@ -17,7 +17,7 @@ import {
   withAnythingElse,
   withMergeClosesLine,
 } from "@shared/cards";
-import { ENDED_CLOSE_LABEL, endedLineWords } from "@shared/endedCard";
+import { ENDED_CLOSE_LABEL, endedLineOf } from "@shared/endedCard";
 import { describe, expect, it, vi } from "vitest";
 import {
   endTurn,
@@ -95,7 +95,7 @@ describe("a card its author ends after the captain saw it (INF-3071)", () => {
       actions: [],
       noteDone: { label: ENDED_CLOSE_LABEL, closesTask: false },
       corner: { label: ENDED_CLOSE_LABEL },
-      ended: { by: "crewmate", reason: REASON, line: endedLineWords("crewmate", REASON) },
+      ended: { by: "crewmate", reason: REASON, ...endedLineOf("crewmate", REASON) },
     });
     expect(h.supervisor.cards.thread(h.card.id).messages.map((m) => m.who)).toEqual([
       "captain",
@@ -226,7 +226,7 @@ describe("a card its author ends after the captain saw it (INF-3071)", () => {
 
     const fresh = reboot({ paths: h.paths, db: h.db, workspace: h.workspace }, vi.fn());
     const restored = fresh.cards.ended.stack().find((entry) => entry.id === h.card.id);
-    expect(restored?.ended?.line).toBe(endedLineWords("crewmate", REASON));
+    expect(restored?.ended).toMatchObject(endedLineOf("crewmate", REASON));
     expect(restored?.actions).toEqual([]);
     expect(fresh.cards.snapshot().some((entry) => entry.id === h.card.id)).toBe(false);
 
@@ -266,7 +266,7 @@ describe("a card its author ends after the captain saw it (INF-3071)", () => {
     expect(supervisor.cards.ended.stack().find((entry) => entry.id === card.id)).toMatchObject({
       actions: [],
       noteDone: { label: ENDED_CLOSE_LABEL },
-      ended: { by: "firstmate", reason, line: endedLineWords("firstmate", reason) },
+      ended: { by: "firstmate", reason, ...endedLineOf("firstmate", reason) },
     });
     supervisor.pressNote(card.id);
     expect(supervisor.cards.ended.stack().some((entry) => entry.id === card.id)).toBe(false);

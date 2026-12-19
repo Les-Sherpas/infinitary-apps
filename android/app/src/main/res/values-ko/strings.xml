@@ -949,6 +949,13 @@
     <string name="cardCrewmateSendFailed">지금은 이 줄을 보낼 수 없어요.</string>
     <string name="cardCrewmateSurface">선원</string>
     <string name="cardDecline">거절</string>
+    <string name="cardEndedClose">닫기</string>
+    <string name="cardEndedCloseCard">카드 닫기</string>
+    <string name="cardEndedCloseRest">닫기 · 이 카드에서 선장님을 기다리는 것이 없어요</string>
+    <string name="cardEndedLineCrewmate">선원이 이 카드를 끝냈어요. 이 카드에서 선장님을 기다리는 것이 없어요.</string>
+    <string name="cardEndedLineCrewmateReason">선원이 이 카드를 끝냈어요: %1$s. 이 카드에서 선장님을 기다리는 것이 없어요.</string>
+    <string name="cardEndedLineFirstmate">일등항해사가 이 카드를 끝냈어요. 이 카드에서 선장님을 기다리는 것이 없어요.</string>
+    <string name="cardEndedLineFirstmateReason">일등항해사가 이 카드를 끝냈어요: %1$s. 이 카드에서 선장님을 기다리는 것이 없어요.</string>
     <string name="cardEndedSettledLine">선장님의 답장으로 정해졌어요: %1$s. 이 카드에서 선장님을 기다리는 것이 없어요.</string>
     <string name="cardFileInChange">변경에 포함됨</string>
     <string name="cardFileInFolder">%1$s 폴더에 저장됨</string>
@@ -3670,7 +3677,6 @@
     <string name="phoneCardsChoosePhotos">사진 선택</string>
     <string name="phoneCardsChosen">선택됨</string>
     <string name="phoneCardsDoThisOn">%1$s에서 하세요.</string>
-    <string name="phoneCardsKindEnded">끝남</string>
     <string name="phoneCardsPagerPast">지난 카드</string>
     <string name="phoneCardsPagerPosition">%1$s/%2$s</string>
     <string name="phoneCardsPhotoNotAdded">이 사진을 추가할 수 없어요. 다른 사진을 고르세요.</string>
@@ -8469,6 +8475,7 @@
     <string name="uiCardFindPrevious">이전 일치 항목</string>
     <string name="uiCardKindAttention">주의</string>
     <string name="uiCardKindDecision">결정</string>
+    <string name="uiCardKindEnded">끝남</string>
     <string name="uiCardKindNote">알림</string>
     <string name="uiCardKindTask">작업</string>
     <plurals name="uiCardListAside">

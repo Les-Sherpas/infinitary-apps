@@ -32,9 +32,9 @@ import {
   SCENE_OBSERVATIONS_SINCE,
   speaksSince,
 } from "@shared/contractFeatures";
-import { ENDED_CHIP_LABEL, ENDED_CLOSE_LABEL, endedLineWords } from "@shared/endedCard";
+import { ENDED_CLOSE_LABEL, endedLineOf } from "@shared/endedCard";
 import type { FmEvent } from "@shared/events";
-import { englishOf } from "@shared/i18n/said";
+import { englishOf, said } from "@shared/i18n/said";
 import { PROTOCOL_VERSION, VIEW_FLOOR } from "@shared/ipc";
 import { pastEndingWords } from "@shared/pastCard";
 import { RISK_WORDS } from "@shared/risk";
@@ -2448,9 +2448,9 @@ export async function startPhoneHome(
           result = {
             id,
             title: shown.title,
-            chip: ENDED_CHIP_LABEL,
+            chip: englishOf(said("uiCardKindEnded")),
             close: ENDED_CLOSE_LABEL,
-            line: endedLineWords("firstmate", reason),
+            line: endedLineOf("firstmate", reason).line,
           };
           break;
         }

@@ -32240,6 +32240,239 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Decline`;
   }
+  function cardEndedClose() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إغلاق`;
+      case "de":
+        return `Schließen`;
+      case "es":
+        return `Cerrar`;
+      case "fr":
+        return `Fermer`;
+      case "ja":
+        return `閉じる`;
+      case "ko":
+        return `닫기`;
+      case "pl":
+        return `Zamknij`;
+      case "pt-BR":
+        return `Fechar`;
+      case "ru":
+        return `Закрыть`;
+      case "vi":
+        return `Đóng`;
+      case "zh-Hans":
+        return `关闭`;
+      case "zh-Hant":
+        return `關閉`;
+      case "en-XA":
+        return `[Çļöšé ~~]`;
+      case "ar-XB":
+        return `‮Close‬`;
+    }
+    return `Close`;
+  }
+  function cardEndedCloseCard() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إغلاق البطاقة`;
+      case "de":
+        return `Karte schließen`;
+      case "es":
+        return `Cerrar tarjeta`;
+      case "fr":
+        return `Fermer la carte`;
+      case "ja":
+        return `カードを閉じる`;
+      case "ko":
+        return `카드 닫기`;
+      case "pl":
+        return `Zamknij kartę`;
+      case "pt-BR":
+        return `Fechar cartão`;
+      case "ru":
+        return `Закрыть карточку`;
+      case "vi":
+        return `Đóng thẻ`;
+      case "zh-Hans":
+        return `关闭卡片`;
+      case "zh-Hant":
+        return `關閉卡片`;
+      case "en-XA":
+        return `[Çļöšé çáŕð ~~~~]`;
+      case "ar-XB":
+        return `‮Close card‬`;
+    }
+    return `Close card`;
+  }
+  function cardEndedCloseRest() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إغلاق · لا شيء فيها بانتظارك`;
+      case "de":
+        return `Schließen · nichts darauf wartet auf dich`;
+      case "es":
+        return `Cerrar · nada en ella te espera`;
+      case "fr":
+        return `Fermer · rien n’y attend plus de vous`;
+      case "ja":
+        return `閉じる · このカードであなたを待っているものはありません`;
+      case "ko":
+        return `닫기 · 이 카드에서 선장님을 기다리는 것이 없어요`;
+      case "pl":
+        return `Zamknij · nic w tej sprawie nie czeka na ciebie`;
+      case "pt-BR":
+        return `Fechar · nada nele aguarda você`;
+      case "ru":
+        return `Закрыть · здесь вас ничего не ждёт`;
+      case "vi":
+        return `Đóng · không có gì trên thẻ này đang chờ bạn`;
+      case "zh-Hans":
+        return `关闭 · 这张卡片上没有等你处理的事`;
+      case "zh-Hant":
+        return `關閉 · 這張卡片上沒有等你處理的事`;
+      case "en-XA":
+        return `[Çļöšé · ñöţĥîñĝ öñ îţ ŵáîţš öñ ýöû ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Close · nothing on it waits on you‬`;
+    }
+    return `Close · nothing on it waits on you`;
+  }
+  function cardEndedLineCrewmate() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أنهى فرد الطاقم هذه البطاقة. لا شيء فيها بانتظارك.`;
+      case "de":
+        return `Sein Crewmitglied hat diese Karte beendet. Nichts darauf wartet auf dich.`;
+      case "es":
+        return `Su tripulante terminó esta tarjeta. Nada en ella te espera.`;
+      case "fr":
+        return `Son équipier a terminé cette carte. Rien n’y attend plus de vous.`;
+      case "ja":
+        return `担当の乗組員がこのカードを終了しました。このカードであなたを待っているものはありません。`;
+      case "ko":
+        return `선원이 이 카드를 끝냈어요. 이 카드에서 선장님을 기다리는 것이 없어요.`;
+      case "pl":
+        return `Członek załogi zakończył tę kartę. Nic w tej sprawie nie czeka na ciebie.`;
+      case "pt-BR":
+        return `O tripulante encerrou este cartão. Nada nele aguarda você.`;
+      case "ru":
+        return `Член экипажа завершил эту карточку. Здесь вас ничего не ждёт.`;
+      case "vi":
+        return `Thủy thủ đã kết thúc thẻ này. Không có gì trên thẻ này đang chờ bạn.`;
+      case "zh-Hans":
+        return `它的船员结束了这张卡片。这张卡片上没有等你处理的事。`;
+      case "zh-Hant":
+        return `它的船員結束了這張卡片。這張卡片上沒有等你處理的事。`;
+      case "en-XA":
+        return `[Îţš çŕéŵɱáţé éñðéð ţĥîš çáŕð. Ñöţĥîñĝ öñ îţ ŵáîţš öñ ýöû. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Its crewmate ended this card. Nothing on it waits on you.‬`;
+    }
+    return `Its crewmate ended this card. Nothing on it waits on you.`;
+  }
+  function cardEndedLineCrewmateReason(input2) {
+    const reason = input2.reason;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أنهى فرد الطاقم هذه البطاقة: ${reason}. لا شيء فيها بانتظارك.`;
+      case "de":
+        return `Sein Crewmitglied hat diese Karte beendet: ${reason}. Nichts darauf wartet auf dich.`;
+      case "es":
+        return `Su tripulante terminó esta tarjeta: ${reason}. Nada en ella te espera.`;
+      case "fr":
+        return `Son équipier a terminé cette carte : ${reason}. Rien n’y attend plus de vous.`;
+      case "ja":
+        return `担当の乗組員がこのカードを終了しました: ${reason}。このカードであなたを待っているものはありません。`;
+      case "ko":
+        return `선원이 이 카드를 끝냈어요: ${reason}. 이 카드에서 선장님을 기다리는 것이 없어요.`;
+      case "pl":
+        return `Członek załogi zakończył tę kartę: ${reason}. Nic w tej sprawie nie czeka na ciebie.`;
+      case "pt-BR":
+        return `O tripulante encerrou este cartão: ${reason}. Nada nele aguarda você.`;
+      case "ru":
+        return `Член экипажа завершил эту карточку: ${reason}. Здесь вас ничего не ждёт.`;
+      case "vi":
+        return `Thủy thủ đã kết thúc thẻ này: ${reason}. Không có gì trên thẻ này đang chờ bạn.`;
+      case "zh-Hans":
+        return `它的船员结束了这张卡片：${reason}。这张卡片上没有等你处理的事。`;
+      case "zh-Hant":
+        return `它的船員結束了這張卡片：${reason}。這張卡片上沒有等你處理的事。`;
+      case "en-XA":
+        return `[Îţš çŕéŵɱáţé éñðéð ţĥîš çáŕð: ${reason}. Ñöţĥîñĝ öñ îţ ŵáîţš öñ ýöû. ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Its crewmate ended this card: ‬${reason}‮. Nothing on it waits on you.‬`;
+    }
+    return `Its crewmate ended this card: ${reason}. Nothing on it waits on you.`;
+  }
+  function cardEndedLineFirstmate() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أنهى نائب القبطان هذه البطاقة. لا شيء فيها بانتظارك.`;
+      case "de":
+        return `Dein erster Offizier hat diese Karte beendet. Nichts darauf wartet auf dich.`;
+      case "es":
+        return `Tu primer oficial terminó esta tarjeta. Nada en ella te espera.`;
+      case "fr":
+        return `Votre second a terminé cette carte. Rien n’y attend plus de vous.`;
+      case "ja":
+        return `一等航海士がこのカードを終了しました。このカードであなたを待っているものはありません。`;
+      case "ko":
+        return `일등항해사가 이 카드를 끝냈어요. 이 카드에서 선장님을 기다리는 것이 없어요.`;
+      case "pl":
+        return `Twój pierwszy oficer zakończył tę kartę. Nic w tej sprawie nie czeka na ciebie.`;
+      case "pt-BR":
+        return `Seu imediato encerrou este cartão. Nada nele aguarda você.`;
+      case "ru":
+        return `Ваш старпом завершил эту карточку. Здесь вас ничего не ждёт.`;
+      case "vi":
+        return `Thuyền phó của bạn đã kết thúc thẻ này. Không có gì trên thẻ này đang chờ bạn.`;
+      case "zh-Hans":
+        return `你的大副结束了这张卡片。这张卡片上没有等你处理的事。`;
+      case "zh-Hant":
+        return `你的大副結束了這張卡片。這張卡片上沒有等你處理的事。`;
+      case "en-XA":
+        return `[Ýöûŕ ƒîŕšţ ɱáţé éñðéð ţĥîš çáŕð. Ñöţĥîñĝ öñ îţ ŵáîţš öñ ýöû. ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your first mate ended this card. Nothing on it waits on you.‬`;
+    }
+    return `Your first mate ended this card. Nothing on it waits on you.`;
+  }
+  function cardEndedLineFirstmateReason(input2) {
+    const reason = input2.reason;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أنهى نائب القبطان هذه البطاقة: ${reason}. لا شيء فيها بانتظارك.`;
+      case "de":
+        return `Dein erster Offizier hat diese Karte beendet: ${reason}. Nichts darauf wartet auf dich.`;
+      case "es":
+        return `Tu primer oficial terminó esta tarjeta: ${reason}. Nada en ella te espera.`;
+      case "fr":
+        return `Votre second a terminé cette carte : ${reason}. Rien n’y attend plus de vous.`;
+      case "ja":
+        return `一等航海士がこのカードを終了しました: ${reason}。このカードであなたを待っているものはありません。`;
+      case "ko":
+        return `일등항해사가 이 카드를 끝냈어요: ${reason}. 이 카드에서 선장님을 기다리는 것이 없어요.`;
+      case "pl":
+        return `Twój pierwszy oficer zakończył tę kartę: ${reason}. Nic w tej sprawie nie czeka na ciebie.`;
+      case "pt-BR":
+        return `Seu imediato encerrou este cartão: ${reason}. Nada nele aguarda você.`;
+      case "ru":
+        return `Ваш старпом завершил эту карточку: ${reason}. Здесь вас ничего не ждёт.`;
+      case "vi":
+        return `Thuyền phó của bạn đã kết thúc thẻ này: ${reason}. Không có gì trên thẻ này đang chờ bạn.`;
+      case "zh-Hans":
+        return `你的大副结束了这张卡片：${reason}。这张卡片上没有等你处理的事。`;
+      case "zh-Hant":
+        return `你的大副結束了這張卡片：${reason}。這張卡片上沒有等你處理的事。`;
+      case "en-XA":
+        return `[Ýöûŕ ƒîŕšţ ɱáţé éñðéð ţĥîš çáŕð: ${reason}. Ñöţĥîñĝ öñ îţ ŵáîţš öñ ýöû. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your first mate ended this card: ‬${reason}‮. Nothing on it waits on you.‬`;
+    }
+    return `Your first mate ended this card: ${reason}. Nothing on it waits on you.`;
+  }
   function cardEndedSettledLine(input2) {
     const reason = input2.reason;
     switch (currentLanguage()) {
@@ -242252,6 +242485,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Decision`;
   }
+  function uiCardKindEnded() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `انتهت`;
+      case "de":
+        return `Beendet`;
+      case "es":
+        return `Terminada`;
+      case "fr":
+        return `Terminée`;
+      case "ja":
+        return `終了`;
+      case "ko":
+        return `끝남`;
+      case "pl":
+        return `Zakończona`;
+      case "pt-BR":
+        return `Encerrado`;
+      case "ru":
+        return `Завершена`;
+      case "vi":
+        return `Đã kết thúc`;
+      case "zh-Hans":
+        return `已结束`;
+      case "zh-Hant":
+        return `已結束`;
+      case "en-XA":
+        return `[Éñðéð ~~]`;
+      case "ar-XB":
+        return `‮Ended‬`;
+    }
+    return `Ended`;
+  }
   function uiCardKindNote() {
     switch (currentLanguage()) {
       case "ar":
@@ -254526,6 +254792,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardCrewmateSendFailed,
     cardCrewmateSurface,
     cardDecline,
+    cardEndedClose,
+    cardEndedCloseCard,
+    cardEndedCloseRest,
+    cardEndedLineCrewmate,
+    cardEndedLineCrewmateReason,
+    cardEndedLineFirstmate,
+    cardEndedLineFirstmateReason,
     cardEndedSettledLine,
     cardFileInChange,
     cardFileInFolder,
@@ -260375,6 +260648,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     uiCardFindPrevious,
     uiCardKindAttention,
     uiCardKindDecision,
+    uiCardKindEnded,
     uiCardKindNote,
     uiCardKindTask,
     uiCardListAside,
@@ -261388,6 +261662,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardCrewmateSendFailed": [],
     "cardCrewmateSurface": [],
     "cardDecline": [],
+    "cardEndedClose": [],
+    "cardEndedCloseCard": [],
+    "cardEndedCloseRest": [],
+    "cardEndedLineCrewmate": [],
+    "cardEndedLineCrewmateReason": ["reason"],
+    "cardEndedLineFirstmate": [],
+    "cardEndedLineFirstmateReason": ["reason"],
     "cardEndedSettledLine": ["reason"],
     "cardFileInChange": [],
     "cardFileInFolder": ["folder"],
@@ -267237,6 +267518,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "uiCardFindPrevious": [],
     "uiCardKindAttention": [],
     "uiCardKindDecision": [],
+    "uiCardKindEnded": [],
     "uiCardKindNote": [],
     "uiCardKindTask": [],
     "uiCardListAside": ["count"],
@@ -268368,7 +268650,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     label: string(),
     restWords: string(),
     closesTask: boolean(),
-    /** Absent from a core before the button was worded from the catalog, and on an ended card's Close. */
+    /** Absent from a core before the button was worded from the catalog, an ended card's Close included. */
     said: object({ label: saidSchema, restWords: saidSchema }).optional()
   });
   function answerWaitWords(since, now) {
@@ -268458,8 +268740,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     /** The author's reason, written for the captain; absent when it gave none. */
     reason: string().optional(),
     at: number(),
-    /** The thread's app line, whole, so every view draws the same words. */
-    line: string()
+    /** The thread's app line, whole, in English for a view that words nothing itself. */
+    line: string(),
+    /**
+     * The fact `line` was worded from, so each view words it in its own
+     * language (`endedLineWords`); absent on a card ended before it was saved.
+     */
+    said: saidSchema.optional()
   });
   const pastCarriedSchema = strictObject({
     notes: cardNotesSchema.optional(),

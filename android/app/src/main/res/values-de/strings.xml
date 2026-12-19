@@ -996,6 +996,13 @@
     <string name="cardCrewmateSendFailed">Diese Zeile konnte gerade nicht gesendet werden.</string>
     <string name="cardCrewmateSurface">Crewmitglied</string>
     <string name="cardDecline">Ablehnen</string>
+    <string name="cardEndedClose">Schließen</string>
+    <string name="cardEndedCloseCard">Karte schließen</string>
+    <string name="cardEndedCloseRest">Schließen · nichts darauf wartet auf dich</string>
+    <string name="cardEndedLineCrewmate">Sein Crewmitglied hat diese Karte beendet. Nichts darauf wartet auf dich.</string>
+    <string name="cardEndedLineCrewmateReason">Sein Crewmitglied hat diese Karte beendet: %1$s. Nichts darauf wartet auf dich.</string>
+    <string name="cardEndedLineFirstmate">Dein erster Offizier hat diese Karte beendet. Nichts darauf wartet auf dich.</string>
+    <string name="cardEndedLineFirstmateReason">Dein erster Offizier hat diese Karte beendet: %1$s. Nichts darauf wartet auf dich.</string>
     <string name="cardEndedSettledLine">Durch deine Antwort entschieden: %1$s. Nichts darauf wartet auf dich.</string>
     <string name="cardFileInChange">in der Änderung</string>
     <string name="cardFileInFolder">im Ordner %1$s gesichert</string>
@@ -3797,7 +3804,6 @@
     <string name="phoneCardsChoosePhotos">Fotos auswählen</string>
     <string name="phoneCardsChosen">Gewählt</string>
     <string name="phoneCardsDoThisOn">Erledige das auf %1$s.</string>
-    <string name="phoneCardsKindEnded">Beendet</string>
     <string name="phoneCardsPagerPast">Frühere Karte</string>
     <string name="phoneCardsPagerPosition">%1$s von %2$s</string>
     <string name="phoneCardsPhotoNotAdded">Dieses Foto konnte nicht hinzugefügt werden. Wähl ein anderes.</string>
@@ -8739,6 +8745,7 @@
     <string name="uiCardFindPrevious">Vorheriger Treffer</string>
     <string name="uiCardKindAttention">Achtung</string>
     <string name="uiCardKindDecision">Entscheidung</string>
+    <string name="uiCardKindEnded">Beendet</string>
     <string name="uiCardKindNote">Notiz</string>
     <string name="uiCardKindTask">Aufgabe</string>
     <plurals name="uiCardListAside">

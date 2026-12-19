@@ -939,7 +939,7 @@ struct PhoneCardPane: View {
         let thread = session.threads[card.id]?["messages"].list ?? []
         // INF-3071: a card its author ended carries the computer's app line, as on the Mac, among the
         // messages by when it ended, so a line written after it, naming the work a reply started, reads under it.
-        guard let line = card.value["ended"]["line"].text else { return thread }
+        guard let line = card.endedLine else { return thread }
         let at = card.value["ended"]["at"]
         let split = thread.firstIndex { ($0["at"].numeric ?? 0) > (at.numeric ?? .infinity) } ?? thread.count
         return Array(thread[..<split]) + [.object(["who": .string("host"), "text": .string(line), "at": at])]

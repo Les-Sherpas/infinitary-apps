@@ -1090,6 +1090,13 @@
     <string name="cardCrewmateSendFailed">Эту строку сейчас не удалось отправить.</string>
     <string name="cardCrewmateSurface">Член экипажа</string>
     <string name="cardDecline">Отклонить</string>
+    <string name="cardEndedClose">Закрыть</string>
+    <string name="cardEndedCloseCard">Закрыть карточку</string>
+    <string name="cardEndedCloseRest">Закрыть · здесь вас ничего не ждёт</string>
+    <string name="cardEndedLineCrewmate">Член экипажа завершил эту карточку. Здесь вас ничего не ждёт.</string>
+    <string name="cardEndedLineCrewmateReason">Член экипажа завершил эту карточку: %1$s. Здесь вас ничего не ждёт.</string>
+    <string name="cardEndedLineFirstmate">Ваш старпом завершил эту карточку. Здесь вас ничего не ждёт.</string>
+    <string name="cardEndedLineFirstmateReason">Ваш старпом завершил эту карточку: %1$s. Здесь вас ничего не ждёт.</string>
     <string name="cardEndedSettledLine">Решено вашим ответом: %1$s. Здесь вас ничего не ждёт.</string>
     <string name="cardFileInChange">в изменении</string>
     <string name="cardFileInFolder">сохранён в папке %1$s</string>
@@ -4051,7 +4058,6 @@
     <string name="phoneCardsChoosePhotos">Выбрать фото</string>
     <string name="phoneCardsChosen">Выбрано</string>
     <string name="phoneCardsDoThisOn">Сделайте это на компьютере %1$s.</string>
-    <string name="phoneCardsKindEnded">Завершена</string>
     <string name="phoneCardsPagerPast">Прошлая карточка</string>
     <string name="phoneCardsPagerPosition">%1$s из %2$s</string>
     <string name="phoneCardsPhotoNotAdded">Не удалось добавить это фото. Выберите другое.</string>
@@ -9279,6 +9285,7 @@
     <string name="uiCardFindPrevious">Предыдущее совпадение</string>
     <string name="uiCardKindAttention">Внимание</string>
     <string name="uiCardKindDecision">Решение</string>
+    <string name="uiCardKindEnded">Завершена</string>
     <string name="uiCardKindNote">Заметка</string>
     <string name="uiCardKindTask">Задача</string>
     <plurals name="uiCardListAside">

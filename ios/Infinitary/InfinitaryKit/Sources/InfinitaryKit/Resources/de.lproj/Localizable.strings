@@ -805,6 +805,13 @@
 "cardCrewmateSendFailed" = "Diese Zeile konnte gerade nicht gesendet werden.";
 "cardCrewmateSurface" = "Crewmitglied";
 "cardDecline" = "Ablehnen";
+"cardEndedClose" = "Schließen";
+"cardEndedCloseCard" = "Karte schließen";
+"cardEndedCloseRest" = "Schließen · nichts darauf wartet auf dich";
+"cardEndedLineCrewmate" = "Sein Crewmitglied hat diese Karte beendet. Nichts darauf wartet auf dich.";
+"cardEndedLineCrewmateReason" = "Sein Crewmitglied hat diese Karte beendet: %1$@. Nichts darauf wartet auf dich.";
+"cardEndedLineFirstmate" = "Dein erster Offizier hat diese Karte beendet. Nichts darauf wartet auf dich.";
+"cardEndedLineFirstmateReason" = "Dein erster Offizier hat diese Karte beendet: %1$@. Nichts darauf wartet auf dich.";
 "cardEndedSettledLine" = "Durch deine Antwort entschieden: %1$@. Nichts darauf wartet auf dich.";
 "cardFileInChange" = "in der Änderung";
 "cardFileInFolder" = "im Ordner %1$@ gesichert";
@@ -3286,7 +3293,6 @@
 "phoneCardsChoosePhotos" = "Fotos auswählen";
 "phoneCardsChosen" = "Gewählt";
 "phoneCardsDoThisOn" = "Erledige das auf %1$@.";
-"phoneCardsKindEnded" = "Beendet";
 "phoneCardsPagerPast" = "Frühere Karte";
 "phoneCardsPagerPosition" = "%1$@ von %2$@";
 "phoneCardsPhotoNotAdded" = "Dieses Foto konnte nicht hinzugefügt werden. Wähl ein anderes.";
@@ -7656,6 +7662,7 @@
 "uiCardFindPrevious" = "Vorheriger Treffer";
 "uiCardKindAttention" = "Achtung";
 "uiCardKindDecision" = "Entscheidung";
+"uiCardKindEnded" = "Beendet";
 "uiCardKindNote" = "Notiz";
 "uiCardKindTask" = "Aufgabe";
 "uiCardListLabel" = "Karten, die auf dich warten";

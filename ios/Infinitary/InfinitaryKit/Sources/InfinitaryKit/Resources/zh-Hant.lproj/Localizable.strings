@@ -805,6 +805,13 @@
 "cardCrewmateSendFailed" = "這一行現在無法送出。";
 "cardCrewmateSurface" = "船員";
 "cardDecline" = "拒絕";
+"cardEndedClose" = "關閉";
+"cardEndedCloseCard" = "關閉卡片";
+"cardEndedCloseRest" = "關閉 · 這張卡片上沒有等你處理的事";
+"cardEndedLineCrewmate" = "它的船員結束了這張卡片。這張卡片上沒有等你處理的事。";
+"cardEndedLineCrewmateReason" = "它的船員結束了這張卡片：%1$@。這張卡片上沒有等你處理的事。";
+"cardEndedLineFirstmate" = "你的大副結束了這張卡片。這張卡片上沒有等你處理的事。";
+"cardEndedLineFirstmateReason" = "你的大副結束了這張卡片：%1$@。這張卡片上沒有等你處理的事。";
 "cardEndedSettledLine" = "已按你的回覆定下：%1$@。這張卡片上沒有等你處理的事。";
 "cardFileInChange" = "在這次變更中";
 "cardFileInFolder" = "已儲存到檔案夾 %1$@";
@@ -3286,7 +3293,6 @@
 "phoneCardsChoosePhotos" = "選擇照片";
 "phoneCardsChosen" = "已選擇";
 "phoneCardsDoThisOn" = "請在 %1$@ 上進行。";
-"phoneCardsKindEnded" = "已結束";
 "phoneCardsPagerPast" = "過去的卡片";
 "phoneCardsPagerPosition" = "%1$@/%2$@";
 "phoneCardsPhotoNotAdded" = "無法加入這張照片。請選擇另一張。";
@@ -7656,6 +7662,7 @@
 "uiCardFindPrevious" = "上一個相符項目";
 "uiCardKindAttention" = "注意";
 "uiCardKindDecision" = "決定";
+"uiCardKindEnded" = "已結束";
 "uiCardKindNote" = "筆記";
 "uiCardKindTask" = "任務";
 "uiCardListLabel" = "等你處理的卡片";

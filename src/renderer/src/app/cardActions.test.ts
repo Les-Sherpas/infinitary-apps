@@ -7,7 +7,7 @@ import {
   type TurnImage,
 } from "@shared/cards";
 import { COMPOSER_NOTICE_WORDS } from "@shared/composer";
-import { ENDED_CLOSE, ENDED_CORNER, endedLineWords } from "@shared/endedCard";
+import { endedCloseOf, endedCornerOf, endedLineOf } from "@shared/endedCard";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { ImageAttachment } from "../design";
 import { railStore } from "../plugins/railStore";
@@ -1015,9 +1015,9 @@ describe("an ended card's corner", () => {
     id: "ended",
     status: "ready",
     body: "Ended.",
-    noteDone: ENDED_CLOSE,
-    corner: ENDED_CORNER,
-    ended: { by: "crewmate", at: 1, line: endedLineWords("crewmate", undefined) },
+    noteDone: endedCloseOf(),
+    corner: endedCornerOf(),
+    ended: { by: "crewmate", at: 1, ...endedLineOf("crewmate") },
   });
   afterEach(() => {
     vi.unstubAllGlobals();

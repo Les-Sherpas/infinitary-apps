@@ -996,6 +996,13 @@
     <string name="cardCrewmateSendFailed">This line could not be sent right now.</string>
     <string name="cardCrewmateSurface">Crewmate</string>
     <string name="cardDecline">Decline</string>
+    <string name="cardEndedClose">Close</string>
+    <string name="cardEndedCloseCard">Close card</string>
+    <string name="cardEndedCloseRest">Close · nothing on it waits on you</string>
+    <string name="cardEndedLineCrewmate">Its crewmate ended this card. Nothing on it waits on you.</string>
+    <string name="cardEndedLineCrewmateReason">Its crewmate ended this card: %1$s. Nothing on it waits on you.</string>
+    <string name="cardEndedLineFirstmate">Your first mate ended this card. Nothing on it waits on you.</string>
+    <string name="cardEndedLineFirstmateReason">Your first mate ended this card: %1$s. Nothing on it waits on you.</string>
     <string name="cardEndedSettledLine">Settled by your reply: %1$s. Nothing on it waits on you.</string>
     <string name="cardFileInChange">in the change</string>
     <string name="cardFileInFolder">saved in the folder %1$s</string>
@@ -3797,7 +3804,6 @@
     <string name="phoneCardsChoosePhotos">Choose photos</string>
     <string name="phoneCardsChosen">Chosen</string>
     <string name="phoneCardsDoThisOn">Do this on %1$s.</string>
-    <string name="phoneCardsKindEnded">Ended</string>
     <string name="phoneCardsPagerPast">Past card</string>
     <string name="phoneCardsPagerPosition">%1$s of %2$s</string>
     <string name="phoneCardsPhotoNotAdded">Could not add this photo. Choose another.</string>
@@ -8739,6 +8745,7 @@
     <string name="uiCardFindPrevious">Previous match</string>
     <string name="uiCardKindAttention">Attention</string>
     <string name="uiCardKindDecision">Decision</string>
+    <string name="uiCardKindEnded">Ended</string>
     <string name="uiCardKindNote">Note</string>
     <string name="uiCardKindTask">Task</string>
     <plurals name="uiCardListAside">
