@@ -69,6 +69,7 @@ export type RefusalState = Pick<
   | "thisMac"
   | "devicesShown"
   | "secretsShown"
+  | "secretsSitesOnly"
   | "secretsCrewOff"
   | "callsShown"
   | "pendingCardActions"
@@ -579,9 +580,10 @@ const REFUSALS: Readonly<
   // Integrations sign in as the person on the home, like Projects.
   "settings.integrations": () => null,
   // Wherever Settings offers Secrets, a window that controls the first mate
-  // included (docs/secrets.md, "From a window on another computer"); a build
-  // without protected storage has no Secrets at all.
-  "settings.secrets": (s) => (s.secretsShown ? null : m.refuseSecretsIsNotInThisBuild()),
+  // included (docs/secrets.md, "From a window on another computer"); without
+  // protected storage the tab is there only for Signed-in sites (`secretsTabOf`).
+  "settings.secrets": (s) =>
+    s.secretsShown || s.secretsSitesOnly ? null : m.refuseSecretsIsNotInThisBuild(),
   // Only where Secrets is and its page offers the button, and only while the
   // message box takes words.
   "secrets.move": (s) =>

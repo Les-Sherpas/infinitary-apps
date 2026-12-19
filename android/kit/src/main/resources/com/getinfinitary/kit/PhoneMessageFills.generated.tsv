@@ -6868,6 +6868,7 @@ settingsSecretsRowOfferSays	seconds
 settingsSecretsRowOfferTitle	secret	
 settingsSecretsSaving		
 settingsSecretsSignedInSites		
+settingsSecretsSitesOnly	place	
 settingsSecretsStorageLocked		
 settingsSecretsStorageNoKeyring		
 settingsSecretsStorageNoStore		
@@ -7457,8 +7458,6 @@ settingsWebSearchUseReason	service
 settingsWebSearchUseResult		
 settingsWebsiteSignInsAutomaticFailed	place	
 settingsWebsiteSignInsEmpty		
-settingsWebsiteSignInsHeading		
-settingsWebsiteSignInsLead		
 settingsWebsiteSignInsOn	computer	
 settingsWebsiteSignInsRemove		
 settingsWebsiteSignInsRemoveAll		

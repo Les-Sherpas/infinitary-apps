@@ -6615,6 +6615,7 @@
 "settingsSecretsRowOfferTitle" = "シークレットで %1$@ を開く";
 "settingsSecretsSaving" = "保存中…";
 "settingsSecretsSignedInSites" = "サインイン済みのサイト";
+"settingsSecretsSitesOnly" = "%1$@ は保護されたシークレットを保管していないため、ここにはサインイン済みのサイトだけが表示されます。";
 "settingsSecretsStorageLocked" = "ストレージはロック中";
 "settingsSecretsStorageNoKeyring" = "キーリングなし";
 "settingsSecretsStorageNoStore" = "保管場所なし";
@@ -7191,8 +7192,6 @@
 "settingsWebSearchUseResult" = "見つかったページ、尋ねた乗組員向け";
 "settingsWebsiteSignInsAutomaticFailed" = "%1$@ は現在その権限を変更できませんでした。";
 "settingsWebsiteSignInsEmpty" = "まだありません。タスクのブラウザでサイトにサインインして操作を戻すと追加されます。";
-"settingsWebsiteSignInsHeading" = "Web サイトのサインイン";
-"settingsWebsiteSignInsLead" = "タスクのブラウザでサインインしたサイトです。各コンピューターは自分のブラウザプロファイルにそれぞれ保持します。サイトごとに、以降のタスクが確認なしで使うか、毎回あなたに確認するかを選べます。";
 "settingsWebsiteSignInsOn" = "%1$@";
 "settingsWebsiteSignInsRemove" = "削除";
 "settingsWebsiteSignInsRemoveAll" = "すべて削除";

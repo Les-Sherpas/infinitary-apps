@@ -7634,6 +7634,7 @@
     <string name="settingsSecretsRowOfferTitle">%1$s in Geheimnisse öffnen</string>
     <string name="settingsSecretsSaving">Wird gespeichert …</string>
     <string name="settingsSecretsSignedInSites">Angemeldete Websites</string>
+    <string name="settingsSecretsSitesOnly">%1$s bewahrt keine geschützten Geheimnisse auf, daher stehen hier nur angemeldete Websites.</string>
     <string name="settingsSecretsStorageLocked">Speicher gesperrt</string>
     <string name="settingsSecretsStorageNoKeyring">Kein Schlüsselbund</string>
     <string name="settingsSecretsStorageNoStore">Kein Geheimnisspeicher</string>
@@ -8262,8 +8263,6 @@
     <string name="settingsWebSearchUseResult">Die gefundenen Seiten, für das Crewmitglied, das gefragt hat</string>
     <string name="settingsWebsiteSignInsAutomaticFailed">%1$s konnte diese Berechtigung gerade nicht ändern.</string>
     <string name="settingsWebsiteSignInsEmpty">Noch keine. Eine Website kommt hinzu, wenn du dich im Browser einer Aufgabe bei ihr anmeldest und die Kontrolle zurückgibst.</string>
-    <string name="settingsWebsiteSignInsHeading">Website-Anmeldungen</string>
-    <string name="settingsWebsiteSignInsLead">Websites, bei denen du dich im Browser einer Aufgabe angemeldet hast. Jeder Computer behält seine eigenen in seinem eigenen Browserprofil. Für jede Website nutzen spätere Aufgaben sie ohne Nachfrage oder fragen dich jedes Mal.</string>
     <string name="settingsWebsiteSignInsOn">Auf %1$s</string>
     <string name="settingsWebsiteSignInsRemove">Entfernen</string>
     <string name="settingsWebsiteSignInsRemoveAll">Alle entfernen</string>

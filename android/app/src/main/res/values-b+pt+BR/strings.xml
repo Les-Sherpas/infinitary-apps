@@ -7888,6 +7888,7 @@
     <string name="settingsSecretsRowOfferTitle">Abrir %1$s em Segredos</string>
     <string name="settingsSecretsSaving">Salvando…</string>
     <string name="settingsSecretsSignedInSites">Sites com login</string>
+    <string name="settingsSecretsSitesOnly">%1$s não guarda segredos protegidos, então só os sites com login aparecem aqui.</string>
     <string name="settingsSecretsStorageLocked">Armazenamento bloqueado</string>
     <string name="settingsSecretsStorageNoKeyring">Sem chaveiro</string>
     <string name="settingsSecretsStorageNoStore">Sem armazenamento de segredos</string>
@@ -8529,8 +8530,6 @@
     <string name="settingsWebSearchUseResult">As páginas encontradas, para o tripulante que pediu</string>
     <string name="settingsWebsiteSignInsAutomaticFailed">%1$s não conseguiu alterar essa permissão agora.</string>
     <string name="settingsWebsiteSignInsEmpty">Nenhum ainda. Um site é adicionado quando você faz login nele no navegador de uma tarefa e devolve o controle.</string>
-    <string name="settingsWebsiteSignInsHeading">Logins em sites</string>
-    <string name="settingsWebsiteSignInsLead">Sites em que você fez login no navegador de uma tarefa. Cada computador guarda os seus no próprio perfil de navegador. Para cada site, as próximas tarefas o usam sem perguntar ou perguntam a você toda vez.</string>
     <string name="settingsWebsiteSignInsOn">Em %1$s</string>
     <string name="settingsWebsiteSignInsRemove">Remover</string>
     <string name="settingsWebsiteSignInsRemoveAll">Remover tudo</string>

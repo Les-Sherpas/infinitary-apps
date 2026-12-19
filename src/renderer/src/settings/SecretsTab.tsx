@@ -49,10 +49,12 @@ import {
 import { useShellStore } from "../app/store";
 import { Badge, Button, Input, SecretField } from "../design";
 import { thisDesktop } from "../design/core/desktop";
+import { useFirstMatePlace } from "../devices/useFirstMatePlace";
 import { isView } from "../devices/viewWords";
 import { KeyringPasswordForm } from "./KeyringPasswordForm";
 import { SecretQuestion } from "./SecretQuestion";
 import { startSecretsMove } from "./secretsMove";
+import { secretsTabOf } from "./secretsTabOf";
 import { LABEL_GAP, ROW_GAP, SECTION_GAP, SectionLabel, SettingError } from "./settingRows";
 import { WebsiteSignInsSection } from "./WebsiteSignInsSection";
 import "./secrets.css";
@@ -120,7 +122,15 @@ const SETUP_PROBLEM: Record<NonNullable<SecretsView["setup"]>, () => string> = {
  */
 export function SecretsTab() {
   const thisMac = useShellStore((s) => s.thisMac);
-  if (isView(thisMac) && thisMac.secretsNeedUpdateThere)
+  const page = useShellStore((s) =>
+    secretsTabOf({
+      protectedStorage: s.secretsShown,
+      sitesKept: s.secretsSitesOnly,
+      thisMac: s.thisMac,
+    }),
+  );
+  const place = useFirstMatePlace();
+  if (page === "update-there" || page === "sites-only")
     return (
       <section className="fm-secrets" aria-label={SECRETS_WORDS.title}>
         <header className="fm-secrets-heading">
@@ -128,9 +138,16 @@ export function SecretsTab() {
             {SECRETS_WORDS.title}
           </h2>
         </header>
-        <p role="status" data-secrets-update-there="">
-          {m.viewSecretsUpdateThere({ mac: thisMac.name })}
-        </p>
+        {page === "update-there" && isView(thisMac) ? (
+          <p role="status" data-secrets-update-there="">
+            {m.viewSecretsUpdateThere({ mac: thisMac.name })}
+          </p>
+        ) : (
+          <p role="status" data-secrets-sites-only="">
+            {m.settingsSecretsSitesOnly({ place: place.This })}
+          </p>
+        )}
+        <WebsiteSignInsSection />
       </section>
     );
   return <SecretsPage />;
@@ -744,12 +761,9 @@ function SecretsPage() {
       <SettingError error={actError ?? readError} surface="secrets" />
       {/* Last, in every storage state: the sign-ins keep their own storage
           (docs/task-browser.md, "Signed-in sites"). */}
-      {/* A window on another computer keeps its signed-in sites in General. */}
-      {there === null && (
-        <div hidden={managing && !notEnabled}>
-          <WebsiteSignInsSection inSecrets />
-        </div>
-      )}
+      <div hidden={managing && !notEnabled}>
+        <WebsiteSignInsSection />
+      </div>
     </section>
   );
 }

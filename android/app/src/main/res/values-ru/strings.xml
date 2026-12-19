@@ -8142,6 +8142,7 @@
     <string name="settingsSecretsRowOfferTitle">Открыть секрет %1$s в Секретах</string>
     <string name="settingsSecretsSaving">Сохранение…</string>
     <string name="settingsSecretsSignedInSites">Сайты с выполненным входом</string>
+    <string name="settingsSecretsSitesOnly">%1$s не хранит защищённые секреты, поэтому здесь показаны только сайты с выполненным входом.</string>
     <string name="settingsSecretsStorageLocked">Хранилище заблокировано</string>
     <string name="settingsSecretsStorageNoKeyring">Нет связки ключей</string>
     <string name="settingsSecretsStorageNoStore">Нет хранилища секретов</string>
@@ -8796,8 +8797,6 @@
     <string name="settingsWebSearchUseResult">Найденные страницы, для члена экипажа, который спросил</string>
     <string name="settingsWebsiteSignInsAutomaticFailed">%1$s сейчас не может изменить это разрешение.</string>
     <string name="settingsWebsiteSignInsEmpty">Пока нет. Сайт появится здесь, когда вы войдёте на него в браузере задачи и вернёте управление.</string>
-    <string name="settingsWebsiteSignInsHeading">Входы на сайты</string>
-    <string name="settingsWebsiteSignInsLead">Сайты, на которые вы вошли в браузере задачи. Каждый компьютер хранит свои входы в собственном профиле браузера. Для каждого сайта следующие задачи либо используют вход, не спрашивая, либо каждый раз спрашивают вас.</string>
     <string name="settingsWebsiteSignInsOn">На компьютере %1$s</string>
     <string name="settingsWebsiteSignInsRemove">Удалить</string>
     <string name="settingsWebsiteSignInsRemoveAll">Удалить все</string>

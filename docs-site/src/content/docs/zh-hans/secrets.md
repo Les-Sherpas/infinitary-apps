@@ -29,7 +29,7 @@ source:
   "#when-secrets-cannot-open":
     "025f8851bf317a6a"
   "#signed-in-sites":
-    "3555cb855578838e"
+    "f344ddb68beb9138"
   "#when-your-first-mate-moves":
     "eb30b42b53a84d06"
 title: 机密
@@ -276,6 +276,7 @@ Infinitary 使用它们时不会询问，因为登录或添加带密钥的服务
 
 机密底部列出**已登录的网站**：你在任务浏览器中登录过的网站。
 它们保存在那台电脑的浏览器配置文件中，而不是受保护的存储中。
+在不保存受保护机密的电脑上，“机密”中只有这个列表。
 参见[船员的浏览器](/zh-hans/the-crews-browser/#signed-in-sites)。
 
 ## 当你的大副迁移时 {#when-your-first-mate-moves}

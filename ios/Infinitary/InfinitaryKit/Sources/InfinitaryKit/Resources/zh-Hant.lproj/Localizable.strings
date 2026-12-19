@@ -6615,6 +6615,7 @@
 "settingsSecretsRowOfferTitle" = "在機密中開啟 %1$@";
 "settingsSecretsSaving" = "儲存中…";
 "settingsSecretsSignedInSites" = "已登入的網站";
+"settingsSecretsSitesOnly" = "%1$@ 不保存受保護的機密，所以這裡只顯示已登入的網站。";
 "settingsSecretsStorageLocked" = "儲存空間已鎖定";
 "settingsSecretsStorageNoKeyring" = "沒有金鑰圈";
 "settingsSecretsStorageNoStore" = "沒有機密儲存區";
@@ -7191,8 +7192,6 @@
 "settingsWebSearchUseResult" = "找到的網頁，交給提問的船員";
 "settingsWebsiteSignInsAutomaticFailed" = "%1$@ 目前無法變更這項權限。";
 "settingsWebsiteSignInsEmpty" = "還沒有。在任務的瀏覽器中登入一個網站並交還控制權後，它就會出現在這裡。";
-"settingsWebsiteSignInsHeading" = "網站登入";
-"settingsWebsiteSignInsLead" = "你在任務的瀏覽器中登入過的網站。每台電腦都在自己的瀏覽器設定檔中保留各自的登入。可以為每個網站選擇之後的任務直接使用，還是每次都先問你。";
 "settingsWebsiteSignInsOn" = "%1$@ 上";
 "settingsWebsiteSignInsRemove" = "移除";
 "settingsWebsiteSignInsRemoveAll" = "全部移除";

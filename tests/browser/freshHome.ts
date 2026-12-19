@@ -37,14 +37,18 @@ export async function seededHome(input?: unknown): Promise<Answers> {
 
 /**
  * The Settings sections the app declares that `home` offers: Secrets only
- * where the home keeps protected storage, as its own answer says
- * (docs/secrets.md), which a fresh home does not.
+ * where the home keeps protected storage or task browsers, as its own
+ * answers say (docs/secrets.md, "A build without protected storage"); a
+ * fresh home keeps no protected storage.
  */
 export function offeredSettingsSections(home: Answers) {
   const secrets = home["inf:secrets:shown"];
-  const secretsShown = typeof secrets === "object" && secrets.shown;
+  const sites = home["inf:browser:sign-ins"];
+  const secretsOffered =
+    (typeof secrets === "object" && secrets.shown) ||
+    (typeof sites === "object" && sites.available);
   return builtinManifest.contributes.settingsSections.filter(
-    (section) => section.id !== "secrets" || secretsShown,
+    (section) => section.id !== "secrets" || secretsOffered,
   );
 }
 

@@ -6615,6 +6615,7 @@
 "settingsSecretsRowOfferTitle" = "Abrir %1$@ em Segredos";
 "settingsSecretsSaving" = "Salvando…";
 "settingsSecretsSignedInSites" = "Sites com login";
+"settingsSecretsSitesOnly" = "%1$@ não guarda segredos protegidos, então só os sites com login aparecem aqui.";
 "settingsSecretsStorageLocked" = "Armazenamento bloqueado";
 "settingsSecretsStorageNoKeyring" = "Sem chaveiro";
 "settingsSecretsStorageNoStore" = "Sem armazenamento de segredos";
@@ -7191,8 +7192,6 @@
 "settingsWebSearchUseResult" = "As páginas encontradas, para o tripulante que pediu";
 "settingsWebsiteSignInsAutomaticFailed" = "%1$@ não conseguiu alterar essa permissão agora.";
 "settingsWebsiteSignInsEmpty" = "Nenhum ainda. Um site é adicionado quando você faz login nele no navegador de uma tarefa e devolve o controle.";
-"settingsWebsiteSignInsHeading" = "Logins em sites";
-"settingsWebsiteSignInsLead" = "Sites em que você fez login no navegador de uma tarefa. Cada computador guarda os seus no próprio perfil de navegador. Para cada site, as próximas tarefas o usam sem perguntar ou perguntam a você toda vez.";
 "settingsWebsiteSignInsOn" = "Em %1$@";
 "settingsWebsiteSignInsRemove" = "Remover";
 "settingsWebsiteSignInsRemoveAll" = "Remover tudo";

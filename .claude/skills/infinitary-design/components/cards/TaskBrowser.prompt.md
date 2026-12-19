@@ -76,7 +76,7 @@ The foot line's caption reads `temporary · returning control shares this page`,
 `Return control` hands back with one press, without another confirmation or Keep control button.
 While the captain holds a crewmate's browser, a violet row under the chrome shows `Returning control lets the crewmate read and use this browser, including signed-in pages.` in `--text-sm --fg-1`, wrapping at narrow widths.
 Below it, a browser in the kept profile (a crewmate's sign-in request) asks the site's rule for later tasks on one wrapping line in `--text-xs --fg-2`: the legend `Your aurora.example sign-in stays on this computer. Later tasks:`, naming the whole site the sign-in is kept under (`aurora.example` for a page at `login.aurora.example`), then two radios, `Use it without asking` (first, and checked for a site not yet listed) and `Ask me each time`, `--space-3` apart, each radio in `--accent` and `--space-1` from its words, the chosen one's words in `--fg-1`.
-A site the computer the browser runs on already lists starts at its rule there, and a small ghost `Manage` button follows, which opens Signed-in sites in Settings → Secrets, or Website sign-ins in Settings → General where the Secrets tab is not offered.
+A site the computer the browser runs on already lists starts at its rule there, and a small ghost `Manage` button follows, which opens Signed-in sites in Settings → Secrets.
 Outside the kept profile the notice is at least as tall as the browser toolbar and site permission row, growing if the text wraps.
 A browser outside the kept profile asks nothing about saved sign-ins: what the captain signs in to there goes when the browser stops.
 A failed or unsupported save says why under the foot line even if control returned successfully.
@@ -154,14 +154,10 @@ When a crewmate asks for help on a site the computer lists and its browser may n
 That click opens the page in the kept profile, signed in, hands it back to the crewmate, and opens this view, where the row reads `the crewmate is driving · fresh look at the page`; the captain never takes control and types nothing.
 `Sign in myself` is the ordinary handoff above.
 
-Settings → Secrets lists them last, under the micro label `SIGNED-IN SITES`, after Protected secrets, in every storage state (`components/secrets/SecretsTab`, "Signed-in sites").
-Where the window offers no Secrets tab - a build without protected storage, or a computer that controls another - Settings → General lists them instead, after Sharing.
-One `--text-sm --fg-2` line leads: "Sites you signed in to in a task's browser.
-Each computer keeps its own in its own browser profile.
-For each site, later tasks use it without asking or ask you each time."
-In Secrets it goes on: "They stay in that computer's browser profile, not in protected storage."
+Settings → Secrets lists them last, under the micro label `SIGNED-IN SITES`, after Protected secrets, in every storage state and on every window (`components/secrets/SecretsTab`, "Signed-in sites"); a build without protected storage offers the tab for them alone.
+One `--text-sm --fg-2` line leads: "They stay in that computer's browser profile, not in protected storage."
 With other computers, each computer's list has its own `--text-xs --fg-2` heading, `On this computer` first, then `On Mac mini`; a computer that could not be asked shows one `--text-sm --fg-3` line saying so in place of its list.
-Each list is one box (`--bg-1`, `--line-1` hairline, `--radius-m`) with a row per site, `--space-3` by `--space-4`, a `--line-1` hairline between rows: the site in mono `--text-sm` `--fg-1`, then when the captain signed in there - `signed in today`, `signed in yesterday` or the day, `signed in Oct 4` - in `--text-xs` `--fg-3`, then `Later tasks` in `--text-xs --fg-2` with a select of `Ask me each time` and `Use it without asking` (`--bg-2`, `--line-2`, `--radius-s`, `--space-1` by `--space-2`), and a small secondary Button `Remove`.
+Each list uses the Protected secrets list styling, a row per site: the site in mono `--text-sm` `--fg-1`, then when the captain signed in there - `signed in today`, `signed in yesterday` or the day, `signed in Oct 4` - in `--text-xs` `--fg-3`, and the site's rule at the end; opening the row offers `Later tasks` in `--text-xs --fg-2` with a select of `Ask me each time` and `Use it without asking` (`--bg-2`, `--line-2`, `--radius-s`, `--space-1` by `--space-2`), and a small secondary Button `Remove`.
 Below the lists, `--text-xs --fg-3`: "A rule applies to tasks across all projects on that computer.
 Use it without asking never covers a payment or a final submission; Remove signs the site out there."
 Changing a rule to `Ask me each time` leaves a browser already using the site signed in; Remove takes the row away at once and signs that computer's kept profile out of the site, every task browser using it with it; there is no undo, and signing in again adds it anew.

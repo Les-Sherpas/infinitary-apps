@@ -7380,6 +7380,7 @@
     <string name="settingsSecretsRowOfferTitle">비밀 정보에서 %1$s 열기</string>
     <string name="settingsSecretsSaving">저장 중…</string>
     <string name="settingsSecretsSignedInSites">로그인된 사이트</string>
+    <string name="settingsSecretsSitesOnly">%1$s에는 보호된 비밀 정보가 없어서 여기에는 로그인된 사이트만 표시됩니다.</string>
     <string name="settingsSecretsStorageLocked">저장소 잠김</string>
     <string name="settingsSecretsStorageNoKeyring">키링 없음</string>
     <string name="settingsSecretsStorageNoStore">비밀 저장소 없음</string>
@@ -7995,8 +7996,6 @@
     <string name="settingsWebSearchUseResult">찾은 페이지, 요청한 선원에게</string>
     <string name="settingsWebsiteSignInsAutomaticFailed">%1$s에서 지금 그 권한을 바꿀 수 없었어요.</string>
     <string name="settingsWebsiteSignInsEmpty">아직 없어요. 작업의 브라우저에서 사이트에 로그인하고 제어를 돌려주면 추가돼요.</string>
-    <string name="settingsWebsiteSignInsHeading">웹사이트 로그인</string>
-    <string name="settingsWebsiteSignInsLead">작업의 브라우저에서 로그인한 사이트예요. 컴퓨터마다 자체 브라우저 프로필에 따로 보관해요. 사이트마다 이후 작업이 묻지 않고 사용할지, 매번 물어볼지 정하세요.</string>
     <string name="settingsWebsiteSignInsOn">%1$s</string>
     <string name="settingsWebsiteSignInsRemove">제거</string>
     <string name="settingsWebsiteSignInsRemoveAll">모두 제거</string>

@@ -15,7 +15,7 @@ source:
   "#when-a-page-needs-you":
     "00899ce5117f2c30"
   "#signed-in-sites":
-    "9238972fb5a402e0"
+    "bdf09ef89570d32c"
   "#private-sites":
     "06be0830f254c7a1"
   "#purchases-and-bookings-are-yours":
@@ -173,8 +173,8 @@ La ligne sous la page indique laquelle, comme « temporaire · garde ce à quoi
 Chaque ordinateur garde ses propres connexions, et aucune n’est copiée vers un autre ordinateur ni dans un fichier.
 Elles restent dans le profil de navigateur de cet ordinateur, pas dans le stockage protégé, et sont donc aussi sûres que la session et le disque de cet ordinateur.
 
-Sur l’ordinateur où vit votre second, la liste se trouve dans Réglages → **Secrets**, sous **Sites connectés**, avec les sites de chaque ordinateur sous son nom.
-Sur un ordinateur qui contrôle votre second depuis ailleurs, elle se trouve dans Réglages → **Général**, sous **Connexions aux sites web**.
+Sur chaque ordinateur, y compris celui qui pilote votre second depuis ailleurs, la liste se trouve dans Réglages → **Secrets**, sous **Sites connectés**, avec les sites de chaque ordinateur sous son nom.
+Sur un ordinateur qui ne conserve aucun secret protégé, Secrets ne contient que cette liste.
 Chaque site indique quand vous vous êtes connecté, sa règle **Tâches suivantes** et **Retirer**, qui le déconnecte aussitôt sur cet ordinateur.
 **Tout retirer** déconnecte cet ordinateur de chaque site, y compris des connexions jamais ajoutées à la liste.
 

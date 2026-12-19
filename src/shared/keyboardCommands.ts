@@ -52,8 +52,13 @@ export type WindowCommandRunner = "main" | "shell";
  */
 export type CommandRisk = "view" | "edit" | "navigate" | "close";
 
-/** A part of the app a build may not offer, and whether this one does; one unread is not offered. */
-export type CommandSection = "devices" | "secrets" | "calls";
+/**
+ * A part of the app a build may not offer, and whether this one does; one
+ * unread is not offered. `secretsTab` is Settings -> Secrets, offered with
+ * protected storage or for Signed-in sites alone; `secrets` is protected
+ * storage itself.
+ */
+export type CommandSection = "devices" | "secrets" | "secretsTab" | "calls";
 export type CommandSections = Partial<Record<CommandSection, boolean>> & {
   browserDisabled?: boolean;
 };
@@ -1415,7 +1420,7 @@ export const KEYBOARD_COMMANDS = {
     get searchWords() {
       return searchWords(m.commandSettingsSecretsWords());
     },
-    section: "secrets",
+    section: "secretsTab",
   },
   // INF-4718's plan, piece 2: starts the ask to move secrets from another tool
   // in the message box, for the captain to name the tool; no default key.
