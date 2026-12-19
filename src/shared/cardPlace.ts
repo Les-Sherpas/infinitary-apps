@@ -72,9 +72,14 @@ function deciding(place: CardPlace): OwnCardPlace | { place: "ended" } {
   return place.place === "inside" ? place.holderPlace : place;
 }
 
-/** The captain can see it: on the stack, or a row of a card on the stack. */
+/**
+ * The captain can see it: on the stack, a row of a card on the stack, or
+ * ended, which the stack draws marked ended until they close it.
+ */
 export function shownToCaptain(place: CardPlace | undefined): boolean {
-  return place !== undefined && deciding(place).place === "on_stack";
+  if (place === undefined) return false;
+  const decided = deciding(place).place;
+  return decided === "on_stack" || decided === "ended";
 }
 
 /**

@@ -213,12 +213,13 @@ The card service reads it once (`CardService.place`, `cardPlaceOf` in `src/core/
 - `ended`: closed by its author after the captain saw it, drawn marked ended until the captain closes it (`EndedCards`).
 
 The words come from `cardPlaceWords` (`src/shared/cardPlace.ts`), each led by the place's name.
-The crew's card read (`tasks card`, `CardService.cardRead`) and the first mate's `open_work` card read always carry `place`; the `open_work` index and overview and the context block's `open_cards` carry it only for a card not on the stack, and say a row without it is on the stack.
+The crew's card read (`tasks card`, `CardService.cardRead`) and the first mate's `open_work` card read always carry `place`; the `open_work` index and overview and the context block's `open_cards` carry it only for a card not on the stack, and the `open_work` reads say a row without it is on the stack.
 `infinitary-axi card list` lists every open card with a `place` column, each automation card followed by its rows, and ended cards marked; `--place` lists one place.
 `card show` prints the place, and answers for a row's id as for any open card.
 Both read `inf:cards:places`, which carries every card's place and the rows the views' stack leaves out.
 
-The captain can see a card on the stack or a row of a card on the stack (`shownToCaptain`); only those count in the report wake's list, as the newest note the idle ladder names, as the crewmate card a first mate's card would duplicate, and as available to a thread reply, whose receipt otherwise says the captain cannot see the line until the card shows.
+The captain can see a card on the stack, a row of a card on the stack, or an ended card, which the stack draws until they close it (`shownToCaptain`); only those count in the report wake's list, as the newest note the idle ladder names, as the crewmate card a first mate's card would duplicate, and as available to a thread reply, whose receipt otherwise says the captain cannot see the line until the card shows.
+A reply on a card with no place, such as a dated clarification on a card the record closed, is available too.
 A card keeps the captain's turn unless it waits off the stack for someone else, directly or as a row of a waiting card (`keepsCaptainTurn`): a put-aside card keeps its turn without being on screen (INF-1879).
 The reads change nothing: the stack, the phone's stack and the holds themselves stay as they are.
 

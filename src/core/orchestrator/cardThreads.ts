@@ -1098,7 +1098,7 @@ export class CardThreads {
         ...this.mutationBase(this.stack.cards.get(id) ?? card, contributor),
         effect: "reply-only",
         unchanged: REPLY_FIELDS_KEPT,
-        display: shownToCaptain(this.stack.place(id)) ? "available" : "held",
+        display: this.replyDisplay(id),
         ...this.lineResult(line, answer),
       };
       this.recordContribution(input, id, caller, result);
@@ -1357,6 +1357,16 @@ export class CardThreads {
   }
 
   /** What a refusal or a result names of the card as it stands. */
+  /**
+   * Whether the captain sees a reply's line now. A card with no place (the
+   * record closed it, as for a dated clarification) reads its line where
+   * the captain reads that card's record, so it is available.
+   */
+  private replyDisplay(id: string): CardMutation["display"] {
+    const place = this.stack.place(id);
+    return !place || shownToCaptain(place) ? "available" : "held";
+  }
+
   private mutationBase(card: Card, contributor: CardContributor): Omit<CardMutation, "effect"> {
     return {
       cardId: card.id,

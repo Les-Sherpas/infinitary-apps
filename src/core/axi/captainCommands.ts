@@ -460,6 +460,23 @@ async function card(args: AxiArguments, connection: CaptainConnection): Promise<
   const keys = keysOf(await boardOf(connection, "card"));
   if (verb === "act" || verb === "reply" || verb === "close")
     return cardChange(verb, args, connection, cards);
+  if (verb === "thread") {
+    const id = one(args, "card id", CARD_USAGE);
+    const thread = await read<{ messages: { who: string; text: string; at: number }[] }>(
+      connection,
+      "card",
+      "inf:cards:thread",
+      [id],
+    );
+    const rows = thread.messages.map((message) => ({
+      who: message.who,
+      at: new Date(message.at).toISOString(),
+      text: message.text,
+    }));
+    return printed(args, listed("replies", rows, ["who", "at", "text"], args, "0 replies"), [
+      `${C} card show ${id}`,
+    ]);
+  }
   const placed = await read<CardPlaces>(connection, "card", "inf:cards:places");
   const places = new Map(placed.places.map((entry) => [entry.id, entry.place]));
   const key = (taskId: string) => keys.get(taskId) ?? taskId;
@@ -483,7 +500,7 @@ async function card(args: AxiArguments, connection: CaptainConnection): Promise<
       listed(
         "cards",
         rows,
-        ["id", "kind", "title", "from", "place"],
+        ["id", "title", "from", "place"],
         args,
         // i18n-exempt: the command answers in English, as its usage line does
         asked === undefined ? "0 open cards; nothing waits on you" : `0 cards ${asked}`,
@@ -496,22 +513,6 @@ async function card(args: AxiArguments, connection: CaptainConnection): Promise<
     cards.find((shown) => shown.id === id) ??
     (placed.rows as CardRow[]).find((row) => row.id === id);
   const place = places.get(id);
-  if (verb === "thread") {
-    const thread = await read<{ messages: { who: string; text: string; at: number }[] }>(
-      connection,
-      "card",
-      "inf:cards:thread",
-      [id],
-    );
-    const rows = thread.messages.map((message) => ({
-      who: message.who,
-      at: new Date(message.at).toISOString(),
-      text: message.text,
-    }));
-    return printed(args, listed("replies", rows, ["who", "at", "text"], args, "0 replies"), [
-      `${C} card show ${id}`,
-    ]);
-  }
   const full = args.flags["--full"] === true;
   const shown: (CardRow & { ending?: { how: string } }) | null =
     open ??
@@ -704,6 +705,23 @@ async function task(args: AxiArguments, connection: CaptainConnection): Promise<
 
 type Thread = { messages: { who: string; text: string; at: number }[] };
 
+/**
+ * A row an automation card draws is answered on that card, never alone
+ * (docs/automation.md, "A run's card"), so a change naming the row is
+ * refused with the card that draws it.
+ */
+async function refuseRow(connection: CaptainConnection, id: string, verb: string): Promise<void> {
+  const placed = await read<CardPlaces>(connection, "card", "inf:cards:places");
+  const place = placed.places.find((entry) => entry.id === id)?.place;
+  if (place?.place !== "inside") return;
+  throw new AxiError(
+    // i18n-exempt: the command answers in English, as its usage line does
+    `Card ${id} is a row of the automation card ${place.holder}, which answers it; card ${verb} on the row is refused`,
+    "REFUSED",
+    [`${C} card show ${place.holder}`],
+  );
+}
+
 async function cardChange(
   verb: "act" | "reply" | "close",
   args: AxiArguments,
@@ -713,6 +731,7 @@ async function cardChange(
   const id = args.positional[1];
   if (!id) invalid(`card ${verb} takes a card id`, [`Usage: ${C} ${CARD_USAGE}`]);
   const open = cards.find((shown) => shown.id === id);
+  if (!open) await refuseRow(connection, id, verb);
   if (verb === "close") {
     if (args.positional.length > 2) invalid("card close takes one card id");
     if (!open) {

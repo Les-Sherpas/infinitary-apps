@@ -150,6 +150,8 @@ test("the command says a row of an automation card put aside is inside it, aside
   );
   const asideRow = await read(`card show ${ROW}`);
   expect(asideRow.place).toBe(rowWords("aside"));
+  // The row is answered on its automation card, so a press naming the row points there.
+  expect(await sh(`${line} card act ${ROW} send`)).toContain(`card show ${RUN_CARD}`);
 
   await page.evaluate((id) => window.infinitary.cards.minimize(id, false), RUN_CARD);
   await showCard(page, runCard.title);
