@@ -101,7 +101,7 @@ Its approval screen says the call goes to OpenRouter, which passes it on to xAI.
 ## A call
 
 `inf:call:start` opens a call for the window or phone that asks (`Calls`, `src/core/call/calls.ts`); one call at a time, whichever computer or phone started it.
-Its pushes, `inf:call:live`, go to that window or phone alone: state (`connecting`, `live`, `ended` with why), the voice's audio, a cut when the person talks over it, words heard and said, and how many requests are still working.
+Its pushes, `inf:call:live`, go to that window or phone alone: state (`connecting`, `live`, `ended` with why), the voice's audio, a cut when the person talks over it, words heard and said, how many requests are still working, and a move the voice pressed on the window's cards ("Moving through the cards").
 It ends when the person hangs up (`endCall`), the window goes, the connection to the first mate's computer closes, the provider closes it, or it fails; while a call is on the dictation key is the call's ("Mute") and the ambient music hushes.
 A window ends its own call when its connection to the first mate closes, on another computer or its own, since the first mate's word of that end has no connection left to come by: it hears the call end, says The call dropped and no longer has the microphone (`CallsOverLink`, `src/main/callsHere.ts`); every live voice model ends the same way, since the window's side reads only the call's own pushes.
 A window that hangs up while the call still opens gives the microphone back as soon as the system hands it over, and ends the call as soon as it learns its name.
@@ -161,15 +161,44 @@ A microphone the system refuses shows its own line instead (`docs/composer.md`, 
 
 ### What the voice is told
 
-The voice opens with the served call instructions and one tool, `work` (`src/core/prompts/liveVoiceCall.ts`): it is the first mate, answers small talk and what the card in front says straight away, and calls `work` with the person's own words for anything to do, change or look up.
-GPT-Live, which calls no tool, opens with `MARKING_INSTRUCTIONS` instead: the same rules, worded for marking when it needs work.
+The voice opens with the served call instructions and the tool `work` (`src/core/prompts/liveVoiceCall.ts`): it is the first mate, answers small talk and what the card in front says straight away, and calls `work` with the person's own words for anything to do, change or look up.
+A call from a window that runs the voice's moves opens with `MOVING_CALL_SETUP`: a second tool, `press`, beside `work`, and the instructions gain `PRESS_INSTRUCTIONS`, which say to call `press` for every move on the card stack and `work` for everything else, answering a card included, and to say in a few words what moved and where a card brought forward was.
+GPT-Live, which calls no tool, opens with `MARKING_INSTRUCTIONS` instead: the same rules, worded for marking when it needs work, so on a GPT-Live call the voice only talks and every move goes to work.
 While work runs it says a short first-person acknowledgement, and it says a result as its own.
 Calling `work` is its own doing, so it never says it hands, passes or notes anything for anyone, itself included, never waits aloud to see what comes back, and never speaks of itself in the third person or of a copy of itself.
 
+### Moving through the cards
+
+`press` moves through the cards of the window holding the call at once, with no first mate turn.
+It names one move by its keyboard command's id, from `VOICE_MOVES` (`src/shared/voiceMoves.ts`), which the tool lists with the English words `VOICE_MOVE_WORDS` gives each:
+
+- The next, previous or next new card, and Go to a card, with the title words the person said in `card`.
+- Scrolling the card in front up or down.
+- Maximizing or restoring it, showing or hiding its thread, and a task card's tabs.
+- Putting the card in front aside, and bringing back every card put aside.
+
+Every move but putting aside and bringing back changes only what the window shows and is never saved.
+Putting a card aside and bringing cards back go through the same path as the card's minus and Put every card aside or bring them back, which saves `minimized` on the card (`CardService.setMinimized`) for every Mac and phone; it decides nothing and wakes no one.
+The voice never puts every card aside: `cards.minimize-all` from the voice only brings cards back.
+
+`Calls` sends a move only to a window whose connection lists `call-voice-moves`, as the live push `inf:call:live` of kind `move`; a phone lists no such change, so its call is offered `work` alone.
+A press naming anything else moves nothing, and the voice hears that it is not a move and to call `work` for anything else.
+The window runs the move as its key or command search would (`runVoiceMove`, `src/renderer/src/call/voiceMove.ts`), through the same refusals, with `CommandVia` `voice`; scrolling reaches the stage's own scroll, since the scroll keys work only in a message field.
+With Settings open, a move first returns the window to its cards and waits for them to draw, since Settings refuses every stack move and no move of the voice's closes it (`move` in `callController.ts`).
+Go to a card picks the open card whose title holds most of the spoken words, wherever it stands, and brings it forward instead of refusing: a card put aside comes back through the minus's own request, one the project focus holds back is let through.
+One waiting on its author moves nothing, since the window draws no open card off the stack, and the voice hears that it comes back once its author answers.
+The window cannot yet name a row of an automation's card, which it draws only inside that card's body.
+The window answers on `inf:call:moved` that the move ran, with the card in front once the stage drew it and where that card stood before (`from`: aside or held back), or with its own refusal words, in English, since they are served to the voice.
+A go-to's answer waits for its card to reach the front.
+Putting a card aside, going to one put aside and bringing every card back move only once the home saved them and the window read the cards again, so those answers wait for the card to reach or leave the front, or for the cards brought back to leave the put-aside list, up to two seconds (`ranMove` in `callController.ts`).
+`Calls` then tells the voice the card in front and gives the press its result: what moved, the card in front now and, for a card brought from elsewhere, where it was, or that nothing moved and why, which the voice says.
+A move the window does not answer within `MOVE_WAIT_MS` is answered that the screen did not answer.
+
 ### The card in front
 
-The window or phone names the card in front at the start and whenever it changes (`inf:call:card`, in a window `follow` in `callController.ts`); the voice gets its title, words and choices (`cardNote`, `src/core/call/cardNote.ts`).
+The window or phone names the card in front at the start and whenever it changes (`inf:call:card`, in a window `follow` in `callController.ts`); the voice gets its title, version, words and choices (`cardNote`, `src/core/call/cardNote.ts`).
 The note holds at most 1,200 characters, and only the card's words give way: the title and every choice always go whole, and a longer card's words end at the last whole sentence, heading or list item that fits, or at a word end when not even the first one fits, followed by a line saying the card goes on past there (`cutAtSentenceOrWord`, `src/shared/textCut.ts`).
+When the card in front is revised, the voice gets its note again with the new version (`Calls.cardsChanged`); a card that changed nothing the note says is not told twice.
 Grok reads no conversation item as context, so on the realtime protocol the card rides the session's instructions; Gemini, GPT-Live and Nova Sonic get it as a note in the conversation that asks no reply.
 
 ### The bridge
@@ -327,7 +356,7 @@ A stable build writes no trace (`buildCallTraces`).
 
 ## Stand-ins
 
-`VoiceStandIn` (`src/core/call/voiceStandIn.ts`) answers the realtime protocol and OpenAI's Live one for tests and journeys: it accepts the session, answers typed words by asking for work and speaking, and speaks each work result it is asked to reply to; a test makes it hear (`hears`) or say words of its own.
+`VoiceStandIn` (`src/core/call/voiceStandIn.ts`) answers the realtime protocol and OpenAI's Live one for tests and journeys: it accepts the session, answers typed words by asking for work and speaking, and speaks each work result it is asked to reply to; a test makes it hear (`hears`), say words of its own, press a move on the cards (`press`) or read the tools the session offered (`tools`).
 On the Live protocol it speaks only once audio reaches it, and answers that audio with silence, as OpenAI does.
 `NovaVoiceStandIn` (`src/core/call/novaVoiceStandIn.ts`) answers Nova's stream in AWS's own wire format, so the shipped AWS client signs and reads it.
 `GeminiVoiceStandIn` (`src/core/call/geminiVoiceStandIn.ts`) accepts a Gemini Live session and ends one opened without compression at Google's session length, which a test shortens.

@@ -110,6 +110,29 @@ export class VoiceStandIn {
     return callId;
   }
 
+  /** The captain asked aloud for a move on the card stack: the voice presses it, as a realtime voice does. */
+  press(move: string, card?: string): string {
+    const callId = `call-${++this.calls}`;
+    this.speak([
+      { type: "response.created" },
+      {
+        type: "response.function_call_arguments.done",
+        call_id: callId,
+        name: "press",
+        arguments: JSON.stringify(card ? { move, card } : { move }),
+      },
+      this.done(120, 8),
+    ]);
+    return callId;
+  }
+
+  /** The tools the newest session offers, by name. */
+  tools(): string[] {
+    const update = this.received.filter((message) => message.type === "session.update").at(-1);
+    const tools = (update?.session as { tools?: { name?: string }[] } | undefined)?.tools ?? [];
+    return tools.map((tool) => tool.name ?? "");
+  }
+
   /** The captain says something on a Live call, which the voice has not answered yet. */
   captainSays(words: string): void {
     this.speak([this.transcript("input", words)]);

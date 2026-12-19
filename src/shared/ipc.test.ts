@@ -574,6 +574,7 @@ describe("ipc contract", () => {
       "inf:call:audio",
       "inf:call:card",
       "inf:call:end",
+      "inf:call:moved",
       "inf:call:shown",
       "inf:call:start",
       "inf:card-link-input:card",

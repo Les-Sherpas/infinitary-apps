@@ -15,7 +15,7 @@ source:
   "#talk-instead-of-typing":
     "3adc744187b46873"
   "#call-your-first-mate":
-    "46c8283e108c757a"
+    "31c77a2810282e93"
   "#answer-it-on-a-card":
     "677d2fa50dbf1d37"
   "#the-whole-conversation":
@@ -107,6 +107,8 @@ Linux と Windows では、キーは右 Ctrl です。
 
 通話では、一等航海士に声で話しかけ、一等航海士も声で答えます。
 目の前にあるカードがどれかを把握していて、入力したメッセージのときと同じように、頼んだことを実行します。
+コンピュータからの通話では、頼んだ瞬間にカードの間も移動します。次のカード、前のカード、次の新しいカード、タイトルで指定したカード、目の前のカードのスクロール、最大化、スレッド、タスクカードのタブ、目の前のカードを脇に置くこと、すべてのカードを戻すことです。
+これは GPT-Live を除くすべてのライブ音声モデルで使えます。GPT-Live は話すだけです。
 
 まず、設定 → **インテリジェンス** → **モデル** → **ライブ音声** でライブ音声モデルを選びます。
 そこには、あなたのサインインで使える音声が並びます：Grok のサブスクリプションでは Grok Voice、そこで追加する Gemini キーでは Gemini のライブモデル、OpenAI のキーを `https://api.openai.com/v1` で使う[カスタム API](/ja/subscriptions-and-quota/#custom-api) では GPT-Live と GPT-Realtime、Amazon Bedrock のアカウントでは Nova Sonic、OpenRouter 経由では Grok Voice です。

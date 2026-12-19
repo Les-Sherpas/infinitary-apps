@@ -1,8 +1,16 @@
 import { randomUUID } from "node:crypto";
 import type { Card } from "@shared/cards";
 import type { FmEvent } from "@shared/events";
-import type { CallEnd, CallLive, CallStarted } from "@shared/liveVoice";
-import { CALL_SETUP } from "../prompts/liveVoiceCall";
+import type { CallEnd, CallLive, CallMoved, CallStarted } from "@shared/liveVoice";
+import { isVoiceMove, type VoiceMove } from "@shared/voiceMoves";
+import {
+  CALL_SETUP,
+  MOVE_UNANSWERED_RESULT,
+  MOVING_CALL_SETUP,
+  movedResult,
+  moveRefusedResult,
+  NOT_A_MOVE_RESULT,
+} from "../prompts/liveVoiceCall";
 import { CallBridge, type WorkResult } from "./callBridge";
 import { type CallTrace, type CallTraces, NO_TRACES } from "./callTrace";
 import { cardNoteOf } from "./cardNote";
@@ -24,10 +32,15 @@ export const LIVE_VOICE_CALL_PURPOSE = "live-voice-call";
 /** How long a work request waits for the first mate before the voice says it goes on a card. */
 export const WORK_WAIT_MS = 3 * 60_000;
 
+/** How long a move waits for its window to say what it came to. */
+export const MOVE_WAIT_MS = 5_000;
+
 /** Who started a call: its pushes go to that one window alone. */
 export type CallListener = {
   hear(live: CallLive): void;
   onGone(listener: () => void): void;
+  /** It runs the voice's moves on its card stack and answers them (`call-voice-moves`). */
+  moves?: boolean;
 };
 
 /** What a call asks of the first mate. */
@@ -56,6 +69,7 @@ export type CallsOptions = {
     usage: VoiceUsage;
   }): void;
   workWaitMs?: number;
+  moveWaitMs?: number;
   /** Where each call writes its start's trace (`callTrace.ts`); none when absent. */
   traces?: CallTraces;
 };
@@ -65,6 +79,10 @@ type Call = {
   listener: CallListener;
   opened?: OpenedVoice;
   cardId?: string;
+  /** The card note the voice was last given, so a revision is told and nothing else twice. */
+  note?: string;
+  /** Moves sent to the window and not yet answered, each with its wait. */
+  moves: Map<string, { move: VoiceMove; timer: NodeJS.Timeout }>;
   bridge: CallBridge;
   trace: CallTrace;
   timers: Map<string, NodeJS.Timeout>;
@@ -102,6 +120,7 @@ export class Calls {
       id,
       listener,
       ...(input.cardId ? { cardId: input.cardId } : {}),
+      moves: new Map(),
       bridge: new CallBridge(),
       trace: (this.options.traces ?? NO_TRACES).open(id),
       timers: new Map(),
@@ -113,7 +132,10 @@ export class Calls {
     listener.hear({ kind: "state", callId: call.id, state: "connecting" });
     call.unsubscribe = this.options.onEvent((event) => this.heard(call, event));
     try {
-      call.opened = await this.options.voices.open(CALL_SETUP, this.events(call));
+      call.opened = await this.options.voices.open(
+        listener.moves ? MOVING_CALL_SETUP : CALL_SETUP,
+        this.events(call),
+      );
     } catch (error) {
       const reason = error instanceof NoVoice ? endOf(error.why) : "failed";
       this.finish(call, reason);
@@ -124,7 +146,7 @@ export class Calls {
       return { started: false, reason: "hung-up" };
     }
     call.trace.voice(call.opened.model);
-    call.opened.session.setCard(this.note(call, call.cardId));
+    this.show(call, call.cardId, true);
     listener.hear({ kind: "state", callId: call.id, state: "live" });
     call.trace.live();
     return { started: true, callId: call.id };
@@ -142,10 +164,32 @@ export class Calls {
   /** The card in front changed, or none is. */
   card(callId: string, cardId: string | undefined): void {
     const call = this.current(callId);
-    if (!call || call.cardId === cardId) return;
-    if (cardId) call.cardId = cardId;
-    else delete call.cardId;
-    call.opened?.session.setCard(this.note(call, cardId));
+    if (call) this.show(call, cardId);
+  }
+
+  /** Some card changed: a revision of the card in front is told to the voice with its version. */
+  cardsChanged(): void {
+    const call = this.call;
+    if (call && !call.ended && call.cardId) this.show(call, call.cardId);
+  }
+
+  /**
+   * What the window's run of a move came to (`inf:call:moved`): the card in
+   * front is told first, then the result, which the voice says.
+   */
+  moved(callId: string, moveId: string, moved: CallMoved): void {
+    const call = this.current(callId);
+    const pending = call?.moves.get(moveId);
+    if (!call || !pending) return;
+    clearTimeout(pending.timer);
+    call.moves.delete(moveId);
+    if (!moved.ran) {
+      call.opened?.session.sendResult(moveId, moveRefusedResult(moved.refusal), true);
+      return;
+    }
+    this.show(call, moved.cardId ?? undefined);
+    const title = call.cardId ? this.options.card(call.cardId)?.title : undefined;
+    call.opened?.session.sendResult(moveId, movedResult(pending.move, title, moved.from), true);
   }
 
   /**
@@ -179,25 +223,41 @@ export class Calls {
     call.unsubscribe();
     for (const timer of call.timers.values()) clearTimeout(timer);
     call.timers.clear();
+    for (const { timer } of call.moves.values()) clearTimeout(timer);
+    call.moves.clear();
     call.opened?.session.close();
     void call.trace.end(reason);
-    call.listener.hear({ kind: "state", callId: call.id, state: "ended", ended: reason });
+    call.listener.hear({
+      kind: "state",
+      callId: call.id,
+      state: "ended",
+      ended: reason,
+    });
   }
 
-  private note(call: Call, cardId: string | undefined): string | undefined {
-    if (!cardId) return undefined;
-    const card = this.options.card(cardId);
-    if (!card) return undefined;
-    const note = cardNoteOf(card);
-    call.trace.card({ chars: note.chars, sent: note.text.length });
-    return note.text;
+  /** Gives the voice the card in front when it or its version changed, or always at the start. */
+  private show(call: Call, cardId: string | undefined, always = false): void {
+    const card = cardId ? this.options.card(cardId) : undefined;
+    const note = card ? cardNoteOf(card) : undefined;
+    if (!always && call.cardId === cardId && call.note === note?.text) return;
+    if (cardId) call.cardId = cardId;
+    else delete call.cardId;
+    if (note) {
+      call.note = note.text;
+      call.trace.card({ chars: note.chars, sent: note.text.length });
+    } else delete call.note;
+    call.opened?.session.setCard(note?.text);
   }
 
   private events(call: Call): VoiceEvents {
     return {
       audio: (pcm) => {
         if (!call.ended)
-          call.listener.hear({ kind: "audio", callId: call.id, pcm: pcm.toString("base64") });
+          call.listener.hear({
+            kind: "audio",
+            callId: call.id,
+            pcm: pcm.toString("base64"),
+          });
       },
       cut: () => {
         if (!call.ended) call.listener.hear({ kind: "cut", callId: call.id });
@@ -205,14 +265,25 @@ export class Calls {
       heard: (text) => {
         call.trace.words("heard", text);
         if (!call.ended)
-          call.listener.hear({ kind: "words", callId: call.id, who: "captain", text });
+          call.listener.hear({
+            kind: "words",
+            callId: call.id,
+            who: "captain",
+            text,
+          });
       },
       said: (text) => {
         call.trace.words("said", text);
         if (!call.ended)
-          call.listener.hear({ kind: "words", callId: call.id, who: "first-mate", text });
+          call.listener.hear({
+            kind: "words",
+            callId: call.id,
+            who: "first-mate",
+            text,
+          });
       },
       work: (request) => this.work(call, request),
+      press: (press) => this.press(call, press),
       usage: (usage) => {
         if (!call.opened) return;
         this.options.recordUsage({
@@ -262,6 +333,35 @@ export class Calls {
     this.working(call);
   }
 
+  /**
+   * The voice pressed a move: the window holding the call runs it, with no
+   * first mate turn. Anything that is not a move on the card stack, or a
+   * window that runs none, moves nothing and the voice hears so.
+   */
+  private press(call: Call, press: { id: string; move: string; card?: string }): void {
+    if (call.ended || call.moves.has(press.id)) return;
+    const session = call.opened?.session;
+    if (!call.listener.moves || !isVoiceMove(press.move)) {
+      session?.sendResult(press.id, NOT_A_MOVE_RESULT, true);
+      return;
+    }
+    const move = press.move;
+    call.moves.set(press.id, {
+      move,
+      timer: setTimeout(() => {
+        if (!call.moves.delete(press.id) || call.ended) return;
+        call.opened?.session.sendResult(press.id, MOVE_UNANSWERED_RESULT, true);
+      }, this.options.moveWaitMs ?? MOVE_WAIT_MS),
+    });
+    call.listener.hear({
+      kind: "move",
+      callId: call.id,
+      moveId: press.id,
+      move,
+      ...(move === "cards.go-to" && press.card ? { card: press.card.slice(0, 200) } : {}),
+    });
+  }
+
   private heard(call: Call, event: FmEvent): void {
     if (call.ended) return;
     if (event.type === "user_turn" && event.askId) call.bridge.opened(event.askId);
@@ -289,6 +389,10 @@ export class Calls {
   }
 
   private working(call: Call): void {
-    call.listener.hear({ kind: "working", callId: call.id, open: call.bridge.open });
+    call.listener.hear({
+      kind: "working",
+      callId: call.id,
+      open: call.bridge.open,
+    });
   }
 }

@@ -40,7 +40,7 @@ import { batchesViewOf } from "./batches/viewSources";
 import { browserPolicyResult, withoutBrowserAttachment } from "./browser/browserPolicy";
 import { type BrowserViewer, BrowserViews } from "./browser/browserViews";
 import { prepareComposerTurn } from "./composerTurn";
-import { CONTRACT_CHANGES, contractChange } from "./connection/contractChanges";
+import { CONTRACT_CHANGES, contractChange, listsChange } from "./connection/contractChanges";
 import type { CoreServices } from "./coreServices";
 import { setDeviceAbility } from "./devices/abilityChanges";
 import { isCaptainInput } from "./devices/captainPlaces";
@@ -111,6 +111,8 @@ export type CoreActor = ActionActor | { kind: "device"; deviceId: string };
 
 /** A Crewmate tab read answered with the lines from the first one that moved (`crewmate-transcript-tails.md`). */
 const CREWMATE_TRANSCRIPT_TAILS = contractChange("crewmate-transcript-tails");
+/** A call's voice moving through its window's cards (`call-voice-moves.md`). */
+const CALL_VOICE_MOVES = contractChange("call-voice-moves");
 
 /**
  * Remote Login refusals always carry their typed kind and lines; other failures reject.
@@ -177,6 +179,7 @@ export const VIEWER_CHANNELS: ReadonlySet<CoreInvokeChannel> = new Set<CoreInvok
   "inf:call:start",
   "inf:call:audio",
   "inf:call:card",
+  "inf:call:moved",
   "inf:call:end",
 ]);
 
@@ -970,6 +973,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "inf:call:start": refuse(CALL_WINDOW_ONLY),
     "inf:call:audio": refuse(CALL_WINDOW_ONLY),
     "inf:call:card": refuse(CALL_WINDOW_ONLY),
+    "inf:call:moved": refuse(CALL_WINDOW_ONLY),
     "inf:call:end": refuse(CALL_WINDOW_ONLY),
     ...localYesHandlers(services),
 
@@ -1590,7 +1594,11 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       const [input] = parseInvokeRequest("inf:call:start", rawArgs);
       const hear = viewer.hear;
       if (!hear) return { started: false, reason: "failed" };
-      return services.calls.start(input, { hear, onGone: (listener) => viewer.onGone(listener) });
+      return services.calls.start(input, {
+        hear,
+        onGone: (listener) => viewer.onGone(listener),
+        moves: listsChange(viewer.changes, CALL_VOICE_MOVES),
+      });
     }
     if (channel === "inf:call:audio") {
       const [callId, pcm] = parseInvokeRequest("inf:call:audio", rawArgs);
@@ -1600,6 +1608,11 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     if (channel === "inf:call:card") {
       const [callId, cardId] = parseInvokeRequest("inf:call:card", rawArgs);
       services.calls.card(callId, cardId ?? undefined);
+      return { ok: true };
+    }
+    if (channel === "inf:call:moved") {
+      const [callId, moveId, moved] = parseInvokeRequest("inf:call:moved", rawArgs);
+      services.calls.moved(callId, moveId, moved);
       return { ok: true };
     }
     if (channel === "inf:call:end") {
