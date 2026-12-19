@@ -5,6 +5,7 @@ import {
   NOTHING_ALREADY_ALLOWED,
 } from "@shared/captainAllowances";
 import type { EffectiveTaskPolicies } from "@shared/taskPolicies";
+import { appTool } from "../axi/appToolWords";
 import type { InboxRow } from "../storage/inboxStore";
 import type { TaskRecord } from "../storage/taskRecords";
 import { alreadyAllowed } from "../tasks/alreadyAllowed";
@@ -57,7 +58,7 @@ export function rowsWithStanding<Row extends Pick<InboxRow, "facts">>(
  * Empty when there is nothing to say.
  */
 export function restartStandingWords(standing: RestartStanding, brief: string | undefined): string {
-  const listed = alreadyAllowedWords(standing.allowed, "crewmate");
+  const listed = alreadyAllowedWords(standing.allowed, "crewmate", appTool("github_write"));
   // The brief's list opens with the same bytes the list renderer writes, so a
   // brief that carried one is told the list is now empty rather than left standing.
   const allowed =
@@ -83,5 +84,8 @@ export function foldStandingWords(
   standing: RestartStanding | undefined,
 ): string | undefined {
   if (told !== "folded" || !standing) return undefined;
-  return alreadyAllowedWords(standing.allowed, "crewmate") || NOTHING_ALREADY_ALLOWED;
+  return (
+    alreadyAllowedWords(standing.allowed, "crewmate", appTool("github_write")) ||
+    NOTHING_ALREADY_ALLOWED
+  );
 }

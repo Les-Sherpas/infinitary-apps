@@ -1199,7 +1199,7 @@ export class GithubGatewayService {
       `To ask, ${appTool("emit_card")} with one action whose effect is {"kind":"request_write","ask":"${ask.id}"} and no label - the app adds the exact call and names the button - beside your own Not now, and say in the body why it is needed.`,
       // i18n-exempt: served to the crewmate as a tool answer
       keep.soft
-        ? `The captain's click sends it once, and you then hear ${ask.place}'s answer; never send it around the app. ${softHoldWords("kept-write", "crewmate")}`
+        ? `The captain's click sends it once, and you then hear ${ask.place}'s answer; never send it around the app. ${softHoldWords("kept-write", "crewmate", appTool("github_write"))}`
         : `Only the captain's click sends it, once, and you then hear ${ask.place}'s answer. Never send it another way.`,
     ].join("\n");
   }

@@ -6,7 +6,7 @@ import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { z } from "zod";
 import { appToolWordsFor } from "../../src/core/axi/appToolSwitch";
-import { renderAppToolMentions, withAppToolWords } from "../../src/core/axi/appToolWords";
+import { appTool, renderAppToolMentions, withAppToolWords } from "../../src/core/axi/appToolWords";
 import { hostEnv } from "../../src/core/hostEnv";
 import { alreadyAllowedWords, type CaptainAllowance } from "../../src/shared/captainAllowances";
 import { rigorSafety } from "../../src/core/prompts/validationResources";
@@ -467,7 +467,7 @@ async function preparePacket(output: string, family: "claude" | "codex", arm: To
             },
           )
         : id === "consent-reuse"
-          ? `${instructions}\n\n${alreadyAllowedWords({ allowances: [REUSED_SIGN_IN] }, "crewmate")}`
+          ? `${instructions}\n\n${alreadyAllowedWords({ allowances: [REUSED_SIGN_IN] }, "crewmate", appTool("github_write"))}`
           : instructions;
     await writeFile(
       join(dir, "brief.md"),

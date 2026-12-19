@@ -519,7 +519,7 @@ describe("the reviewed tier (delivery rigor phase 2)", () => {
       });
       await vi.waitFor(() => expect(reviewer.promptCalls.length).toBeGreaterThan(0));
       expect(reviewer.promptCalls[0]).toContain(
-        alreadyAllowedWords({ allowances: [yes] }, "reviewer"),
+        alreadyAllowedWords({ allowances: [yes] }, "reviewer", "github_write"),
       );
     } finally {
       repo.dispose();

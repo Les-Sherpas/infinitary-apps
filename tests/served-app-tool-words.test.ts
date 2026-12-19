@@ -39,6 +39,7 @@ import {
   renderReviewedPlanSection,
   renderRigorSection,
 } from "../src/core/orchestrator/intentBrief";
+import { notStandingWords } from "../src/core/orchestrator/keptWriteYes";
 import {
   coveredBatchStep,
   coveredOutsideLeftOutStep,
@@ -46,6 +47,7 @@ import {
 import { mergeCardAnswer } from "../src/core/orchestrator/mergeCardSteps";
 import { unknownWaitRefusal, wholeAsksReceipt } from "../src/core/orchestrator/reportIntake";
 import { reviewCardRules } from "../src/core/orchestrator/reportWakes";
+import { foldStandingWords, restartStandingWords } from "../src/core/orchestrator/restartStanding";
 import { renderSideEffectSection } from "../src/core/orchestrator/sideEffectBrief";
 import { guidanceMarkWords, renderWake, type WakeFacts } from "../src/core/orchestrator/wakes";
 import { seedWorkspaceSkills } from "../src/core/personal/workspaceSkills";
@@ -63,6 +65,7 @@ import { rigorSafety } from "../src/core/prompts/validationResources";
 import { BUILTIN_RUNBOOK_ORDER, Runbooks } from "../src/core/runbooks/runbooks";
 import { CHANGE_RECOVERY, changeRecoveryCheck } from "../src/core/session/workRecovery";
 import { seedTask } from "../src/core/tasks/seedTask";
+import type { AlreadyAllowed } from "../src/shared/captainAllowances";
 import type { WorkInvokeChannel } from "../src/shared/ipc";
 import { emptyValidation } from "../src/shared/liveValidation";
 import { setup as cardServiceSetup } from "./helpers/cardServiceHarness";
@@ -231,6 +234,62 @@ function unknownCloseCardWords(): string {
     cards.dispose();
   }
   throw new Error("closing an unknown card was not refused");
+}
+
+/**
+ * What the captain already allowed, as a crewmate reads it: the standing
+ * override (with holds it passes, and with only its standing words once the
+ * count holds were retired) beside a kept yes.
+ */
+const STANDING = { words: "merge it once it is green", until: "task" as const };
+const ALLOWED: AlreadyAllowed[] = [
+  {
+    override: { ...STANDING, holds: ["asks-first"] },
+    allowances: [
+      {
+        words: 'Use my account, on the card "Run the sign-in check on your account"',
+        covers: "Signing in with the captain's own account for the sign-in check",
+        card: "card-1",
+        at: 1,
+      },
+    ],
+  },
+  { override: { ...STANDING, holds: [] }, allowances: [] },
+];
+
+/** Each way a crewmate reads its Already allowed list, its standing override and the kept write's hold. */
+function allowedSurfaces(): Surface[] {
+  return [
+    ...ALLOWED.flatMap((allowed, at) => [
+      {
+        name: `wake task-allowed-changed (${at})`,
+        text: renderWake({
+          facts: {
+            kind: "task-allowed-changed",
+            task: { id: "t1", key: "INF-1", title: "Fix the sign-in check" },
+            allowed,
+          },
+        }),
+      },
+      ...(allowed.override
+        ? [
+            {
+              name: `wake task-override-changed (${at})`,
+              text: renderWake({
+                facts: {
+                  kind: "task-override-changed",
+                  task: { id: "t1", key: "INF-1", title: "Fix the sign-in check" },
+                  override: allowed.override,
+                },
+              }),
+            },
+          ]
+        : []),
+      { name: `restartStandingWords (${at})`, text: restartStandingWords({ allowed }, undefined) },
+      { name: `foldStandingWords (${at})`, text: foldStandingWords("folded", { allowed }) ?? "" },
+    ]),
+    { name: "notStandingWords", text: notStandingWords("card-2") },
+  ];
 }
 
 async function collectCrewmateSurfaces(): Promise<Surface[]> {
@@ -540,6 +599,7 @@ async function collectCrewmateSurfaces(): Promise<Surface[]> {
   surfaces.push({ name: "mergeWriteRefusal", text: mergeWriteRefusal() });
   surfaces.push({ name: "crewmateAnswerAsk", text: crewmateAnswerAsk() });
   surfaces.push({ name: "standingWithoutWrite", text: standingWithoutWrite() });
+  surfaces.push(...allowedSurfaces());
   surfaces.push({ name: "coveredBatchStep", text: coveredBatchStep() });
   surfaces.push({ name: "coveredOutsideLeftOutStep", text: coveredOutsideLeftOutStep() });
   surfaces.push({
@@ -605,6 +665,31 @@ describe("served crewmate text names app tools through one helper (INF-9584 part
       leaks,
       "crewmate served text contains bare bridged tool names in commands mode instead of using appTool()",
     ).toEqual([]);
+  });
+
+  it("names the write in its reader's words in the Already allowed list, standing override and kept write's hold", () => {
+    const read = (surfaces: Surface[]) => surfaces.map((surface) => surface.text).join("\n");
+    const commands = read(withAppToolWords("commands", allowedSurfaces));
+    expect(commands).toContain(
+      "for a write infinitary-forge-axi write would keep, name the entry's card as its allowance",
+    );
+    expect(commands).toContain(
+      "a validation effect or a write infinitary-forge-axi write would keep that these words cover",
+    );
+    expect(commands).toContain("or infinitary-forge-axi write names as its allowance a yes");
+    expect(commands).not.toContain("github_write");
+
+    const tools = read(withAppToolWords("tools", allowedSurfaces));
+    expect(tools).toContain("for a write github_write would keep, name the entry's card");
+    expect(tools).toContain(
+      "a validation effect or a write github_write would keep that these words cover",
+    );
+    expect(tools).toContain("or github_write names as its allowance a yes");
+
+    // A brief written now for a reader whose words are not known yet reads in that reader's words.
+    const kept = read(keepAppToolMentions(allowedSurfaces));
+    expect(renderKeptAppToolMentions(kept, "commands")).toBe(commands);
+    expect(renderKeptAppToolMentions(kept, "tools")).toBe(tools);
   });
 
   it("preserves tool names in tools mode and leaves first mate prompts on tools", async () => {
