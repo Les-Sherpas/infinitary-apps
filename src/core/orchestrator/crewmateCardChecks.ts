@@ -1,12 +1,13 @@
 import type { MergeEffect } from "@shared/cards";
 import { everyFailureDiagnosed } from "@shared/checkRepair";
 import {
+  CHECK_REQUIRED_NOT_REPORTED_WORDS,
   CHECK_WAITING_TO_START_WORDS,
   checksStillRunning,
-  checksWaitingToStart,
   everyFailureOnMain,
   failedBatch,
   noCheckRan,
+  waitsToStart,
 } from "@shared/checkSnapshot";
 import { softHoldWords } from "@shared/holds";
 import { offersReviewDraft } from "@shared/pullReview";
@@ -103,14 +104,23 @@ export function pendingCiGate(
     // held, worded as waiting, with no promise of a wake.
     const waiting =
       read.overall === "pending" && !read.problem && current && !checksStillRunning(reading)
-        ? checksWaitingToStart(reading.items)
+        ? reading.items.filter(waitsToStart)
         : [];
     const state =
       read.overall === "pending" && read.problem
         ? `${CHECK_WORDS.pending} (${read.problem})`
         : waiting.length > 0
-          ? CHECK_WAITING_TO_START_WORDS
+          ? waiting.every((check) => check.expected === true)
+            ? CHECK_REQUIRED_NOT_REPORTED_WORDS
+            : CHECK_WAITING_TO_START_WORDS
           : CHECK_WORDS[read.overall];
+    // The host holds the pull request for a rule the reading does not show
+    // (#1939): an absence declaration would not let the merge through there.
+    const unread =
+      "blockedUnread" in read && read.blockedUnread
+        ? // i18n-exempt: a card refusal served to the crew
+          " The project's host reads this pull request blocked, and nothing in the reading explains it, so the reading may be incomplete: a check a rule requires may never have reported. Open the pull request where the project lives to see what holds it before declaring or offering anything."
+        : "";
     // An empty reading with no declaration is pending, never no checks
     // (INF-1955), and so is one where every check skipped (INF-3915): the refusal names the declaration that registers them
     // absent, so a project that runs no checks is not held for a wake
@@ -133,7 +143,7 @@ export function pendingCiGate(
     // checks start then, and the kept merge waits on them as on the review.
     if (empty && offersReviewDraft(delivery)) return "checked" as const;
     throw new CardRefusedError(
-      `Card refused: the checks read ${state}, not passed; a merge decision must wait. Read them again with ${appTool("check_change")}, fix or wait, and emit the merge card again once they pass.${read.overall === "red" ? ` If they still fail after you tried, it goes up once every failed check at this version carries your diagnosis (${appTool("check_change")} diagnosis), and the app offers Merge anyway on it; when main's newest run of every failed check failed too, the reading says so and the card goes up at once stating that fact, so spend no rerun on it.` : ""}${batch ? " The failed batch check is the batch's: no checks override passes a batch, so it gets no Merge anyway; fix the cause in a new version, which joins the project's next batch once approved." : ""}${empty ? ` No check has run at this version: if this pull request has no checks that run, declare that with ${appTool("check_change")} absentChecks (its version, the evidence and the local gate run at it), and the reading then says no checks; an empty or all-skipped reading alone stays pending.` : ""}${waiting.length > 0 ? ` ${manualHoldWords(waiting)}` : ""}${waitingReplyNote(deps.host, taskId)} ${softHoldWords("checks", "crewmate")}`,
+      `Card refused: the checks read ${state}, not passed; a merge decision must wait. Read them again with ${appTool("check_change")}, fix or wait, and emit the merge card again once they pass.${read.overall === "red" ? ` If they still fail after you tried, it goes up once every failed check at this version carries your diagnosis (${appTool("check_change")} diagnosis), and the app offers Merge anyway on it; when main's newest run of every failed check failed too, the reading says so and the card goes up at once stating that fact, so spend no rerun on it.` : ""}${batch ? " The failed batch check is the batch's: no checks override passes a batch, so it gets no Merge anyway; fix the cause in a new version, which joins the project's next batch once approved." : ""}${empty ? ` No check has run at this version: if this pull request has no checks that run, declare that with ${appTool("check_change")} absentChecks (its version, the evidence and the local gate run at it), and the reading then says no checks; an empty or all-skipped reading alone stays pending.` : ""}${waiting.length > 0 ? ` ${manualHoldWords(waiting)}` : ""}${unread}${waitingReplyNote(deps.host, taskId)} ${softHoldWords("checks", "crewmate")}`,
       "checks",
       `its checks read ${state}, not passed`,
       // Only checks still running send the wake the refusal promises: the

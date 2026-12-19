@@ -1,0 +1,20 @@
+{
+  "entries": [
+    {
+      "id": "checks-github-holds",
+      "kind": "fix",
+      "area": "tasks",
+      "title": "A task's checks show what GitHub is still waiting for",
+      "body": "When a rule on a pull request's base branch requires a check that never reported, such as a security scan that cannot run while GitHub Actions is off, the task's checks now name it as required and not reported, and it holds the merge. A workflow run that failed to start or waits for approval now reads as failed. When GitHub holds a pull request for a reason the app cannot read, the crewmate says the checks reading may be incomplete.",
+      "picture": {
+        "dark": "checks-github-holds-dark.png",
+        "light": "checks-github-holds-light.png",
+        "alt": "A task's hover preview whose pull request #77 reads required, not reported beside an amber mark"
+      },
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

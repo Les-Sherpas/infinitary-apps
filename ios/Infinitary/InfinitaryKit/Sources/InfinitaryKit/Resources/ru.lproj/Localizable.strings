@@ -7438,6 +7438,7 @@
 "taskBrowserStoppedIdle" = "остановлен после 30 минут простоя";
 "taskBrowserStoppedQuit" = "остановлен при выходе из Infinitary";
 "taskBrowserStoppedTaskClosed" = "остановлен при закрытии задачи";
+"taskChecksRequiredNotReported" = "обязательна, не сообщила";
 "taskChecksWaitingForBatch" = "ждёт своего пакета";
 "taskFilesListen" = "Слушать";
 "taskFilesNone" = "Ни в одной карточке этой задачи пока нет файла, изображения, записи или звукового фрагмента.";

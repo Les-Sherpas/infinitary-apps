@@ -87,8 +87,11 @@ function legacyEndOnce(watch: CiWatch): string {
   return `check-watch:${watch.head}:${watch.since}`;
 }
 
-/** A check a wake names; `manual` waits for a person to start it and holds. */
-export type WatchedCheck = { name: string; state: string; manual?: boolean };
+/**
+ * A check a wake names; `manual` waits for a person to start it and holds,
+ * and `expected`, also `manual`, is required by a rule and never reported.
+ */
+export type WatchedCheck = { name: string; state: string; manual?: boolean; expected?: boolean };
 
 /**
  * What one read of a watched change found (`ChangeChecks.readWatched`).

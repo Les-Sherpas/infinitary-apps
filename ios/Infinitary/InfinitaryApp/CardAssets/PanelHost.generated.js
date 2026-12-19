@@ -234351,6 +234351,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `stopped when the task closed`;
   }
+  function taskChecksRequiredNotReported() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مطلوب، لم يُبلَّغ عنه`;
+      case "de":
+        return `erforderlich, nicht gemeldet`;
+      case "es":
+        return `obligatoria, sin informar`;
+      case "fr":
+        return `obligatoire, non signalée`;
+      case "ja":
+        return `必須、未報告`;
+      case "ko":
+        return `필수, 보고되지 않음`;
+      case "pl":
+        return `wymagane, niezgłoszone`;
+      case "pt-BR":
+        return `obrigatória, não relatada`;
+      case "ru":
+        return `обязательна, не сообщила`;
+      case "vi":
+        return `bắt buộc, chưa báo cáo`;
+      case "zh-Hans":
+        return `必需，未报告`;
+      case "zh-Hant":
+        return `必要，未回報`;
+      case "en-XA":
+        return `[ŕéǫûîŕéð, ñöţ ŕéþöŕţéð ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮required, not reported‬`;
+    }
+    return `required, not reported`;
+  }
   function taskChecksWaitingForBatch() {
     switch (currentLanguage()) {
       case "ar":
@@ -258104,6 +258137,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     taskBrowserStoppedIdle,
     taskBrowserStoppedQuit,
     taskBrowserStoppedTaskClosed,
+    taskChecksRequiredNotReported,
     taskChecksWaitingForBatch,
     taskFilesListen,
     taskFilesNone,
@@ -264911,6 +264945,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "taskBrowserStoppedIdle": [],
     "taskBrowserStoppedQuit": [],
     "taskBrowserStoppedTaskClosed": [],
+    "taskChecksRequiredNotReported": [],
     "taskChecksWaitingForBatch": [],
     "taskFilesListen": [],
     "taskFilesNone": [],
@@ -280974,6 +281009,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     name: string(),
     state: checkStateSchema,
     manual: boolean().optional(),
+    expected: boolean().optional(),
     failureAllowed: boolean().optional()
   });
   const checkSnapshotSchema = object({

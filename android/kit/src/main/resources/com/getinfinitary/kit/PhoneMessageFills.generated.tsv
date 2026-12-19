@@ -7700,6 +7700,7 @@ taskBrowserStoppedGone
 taskBrowserStoppedIdle		
 taskBrowserStoppedQuit		
 taskBrowserStoppedTaskClosed		
+taskChecksRequiredNotReported		
 taskChecksWaitingForBatch		
 taskFilesListen		
 taskFilesNone		

@@ -111,6 +111,13 @@ export type ForgeCheck = {
    */
   manual?: boolean;
   /**
+   * A check a rule on the change's base branch requires that has not
+   * reported at this version, such as one whose workflow cannot run while
+   * Actions is off (#1939). It is also `manual`, which carries its hold
+   * without a watch: nothing is running that could end it on its own.
+   */
+  expected?: boolean;
+  /**
    * A `neutral` check that failed or was cancelled where its project allows
    * it to fail, such as a GitLab job with `allow_failure`: it holds nothing,
    * as the host's own pipeline passes with it (`@shared/checkSnapshot`).
@@ -701,8 +708,10 @@ export function isFullCommitId(sha: string): boolean {
 
 /** A check state in a tool's words: `completed / <conclusion>`, or still running. */
 export function describeCheckState(
-  check: Pick<ForgeCheck, "state" | "manual" | "failureAllowed" | "status">,
+  check: Pick<ForgeCheck, "state" | "manual" | "expected" | "failureAllowed" | "status">,
 ): string {
+  // i18n-exempt: a tool's words, served to the crew
+  if (check.expected) return "expected / required by a rule on the base branch, not reported";
   if (check.manual) return "manual / waiting for a person to start it";
   if (check.failureAllowed) {
     const ended = check.status ? `${check.status}, ` : "";

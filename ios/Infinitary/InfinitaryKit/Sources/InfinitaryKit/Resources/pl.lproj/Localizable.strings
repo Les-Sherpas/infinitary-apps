@@ -7438,6 +7438,7 @@
 "taskBrowserStoppedIdle" = "zatrzymana po 30 minutach nieużywania";
 "taskBrowserStoppedQuit" = "zatrzymana przy zamknięciu Infinitary";
 "taskBrowserStoppedTaskClosed" = "zatrzymana przy zamknięciu zadania";
+"taskChecksRequiredNotReported" = "wymagane, niezgłoszone";
 "taskChecksWaitingForBatch" = "czekają na swój pakiet";
 "taskFilesListen" = "Posłuchaj";
 "taskFilesNone" = "Żadna karta tego zadania nie zawiera jeszcze pliku, obrazu, nagrania ani klipu dźwiękowego.";

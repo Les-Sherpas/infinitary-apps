@@ -9,6 +9,7 @@ import {
   isSignInForgeFailure,
   isTransientForgeFailure,
 } from "../../forge";
+import { readBranchCheckRules } from "./branchRules";
 
 type CheckRunJson = {
   id?: number;
@@ -192,6 +193,14 @@ export class GitHubChecks {
         };
       }),
     ];
+    read.push(...jobless(scoped, runs.items));
+    if (change.number !== undefined && change.base)
+      read.push(
+        ...(await this.unreported(change.number, change.base, [
+          ...runs.items.map((run) => run.name),
+          ...statuses.items.map((status) => status.context),
+        ])),
+      );
     for (const run of scoped) {
       if (run.status !== "completed") {
         read.push({
@@ -216,6 +225,50 @@ export class GitHubChecks {
         workflowRuns !== null &&
         (workflowRuns.total_count ?? workflows.length) <= workflows.length,
     };
+  }
+
+  /**
+   * What the base branch's rules wait for that has not reported at this
+   * version (#1939), each held without a watch (`ForgeCheck.expected`): a
+   * check a `required_status_checks` rule names with no check run or status
+   * of that name, and a tool a `code_scanning` rule waits on with no check
+   * run of its name while GitHub reads the pull request blocked, since a
+   * passing scan leaves its check and a scan's merge protection shows only in
+   * that state. GitHub's page shows the first as expected and waiting for
+   * its status, as when Actions is off and its workflow never runs.
+   */
+  private async unreported(number: number, base: string, reported: string[]) {
+    const rules = await readBranchCheckRules(this.options.repoPath, base, this.options.pages);
+    const seen = new Set(reported);
+    const held: ForgeCheck[] = [];
+    for (const context of rules.required)
+      if (!seen.has(context)) {
+        seen.add(context);
+        held.push({
+          name: context,
+          state: "neutral",
+          manual: true,
+          expected: true,
+          // i18n-exempt: served to the crew in a check reading
+          detail: `A rule on ${base} requires this check, and no check run or status of this name has reported at this version.`,
+        });
+      }
+    const scans = rules.codeScanning.filter((tool) => !seen.has(tool));
+    if (scans.length === 0) return held;
+    const pull = (await this.options.read(`${this.options.repoPath}/pulls/${number}`)) as {
+      mergeable_state?: string;
+    } | null;
+    if (pull?.mergeable_state !== "blocked") return held;
+    for (const tool of scans)
+      held.push({
+        name: tool,
+        state: "neutral",
+        manual: true,
+        expected: true,
+        // i18n-exempt: served to the crew in a check reading
+        detail: `A code scanning rule on ${base} waits for ${tool}'s results, ${this.options.place} reads the pull request blocked, and no check run of this name has reported at this version.`,
+      });
+    return held;
   }
 
   /**
@@ -614,6 +667,45 @@ export class GitHubChecks {
       listed.items.filter((job) => job.run_id === run && neverStarted(job)).map((job) => job.id),
     );
   }
+}
+
+/**
+ * A workflow run that ended before any job of its own, so no check run
+ * carries it (#1939): one that failed to start, such as a workflow file
+ * GitHub cannot run, or one waiting for a maintainer to approve it, as a
+ * first-time contributor's fork run does. Each reads as its run with that
+ * conclusion, unless a later run of the same workflow and event at this
+ * version decides it, as `withoutSupersededRuns` lets a later run decide
+ * its checks. Any other jobless finish is left as before: a run cancelled
+ * or skipped before a job holds nothing GitHub shows as failed.
+ */
+function jobless(scoped: SuiteRunJson[], checks: CheckRunJson[]): ForgeCheck[] {
+  const withJobs = new Set(checks.flatMap((check) => check.check_suite?.id ?? []));
+  return scoped.flatMap((run): ForgeCheck[] => {
+    if (run.status !== "completed" || withJobs.has(run.check_suite_id)) return [];
+    if (run.conclusion !== "startup_failure" && run.conclusion !== "action_required") return [];
+    const later = scoped.some(
+      (next) =>
+        next.workflow_id === run.workflow_id &&
+        next.event === run.event &&
+        next.run_number > run.run_number,
+    );
+    if (later) return [];
+    return [
+      {
+        name: `${run.name ?? "workflow"} (run ${run.run_number})`,
+        state: run.conclusion,
+        summary: true,
+        status: run.status,
+        conclusion: run.conclusion,
+        ...(run.id !== undefined ? { run: run.id } : {}),
+        workflow: run.workflow_id,
+        ...(run.name ? { workflowName: run.name } : {}),
+        event: run.event,
+        ...checkTimes(run.run_started_at, null),
+      },
+    ];
+  });
 }
 
 function runState(run: { status: string; conclusion: string | null }): ForgeCheckState {
