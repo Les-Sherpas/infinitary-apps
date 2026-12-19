@@ -717,6 +717,13 @@ const taskViewShape = {
 // limit (TS7056).
 type TaskViewFields = typeof taskViewShape;
 export interface TaskViewShape extends TaskViewFields {}
+/**
+ * How many keys one exact-key lookup carries (`inf:tasks:keys`): a bound on
+ * the request's size, well above the keys a window draws at once; a window
+ * with more sends several.
+ */
+export const TASK_KEYS_PER_READ = 500;
+
 export const taskViewSchema: z.ZodObject<TaskViewShape> = z.object(taskViewShape);
 export type TaskView = z.infer<typeof taskViewSchema>;
 

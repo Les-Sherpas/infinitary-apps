@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { cardNotesSchema } from "./cardNotes.ts";
 import { cardAnswersSchema } from "./cards.ts";
-import { pastedFilesSchema } from "./channels/common.ts";
+import { pastedFilesSchema } from "./composer.ts";
 import { formatList } from "./i18n/format.ts";
 import * as m from "./i18n/messages.generated.ts";
 import { messageFilesSchema, messagePicturesSchema } from "./pictureSets.ts";

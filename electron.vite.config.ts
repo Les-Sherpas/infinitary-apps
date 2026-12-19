@@ -8,6 +8,7 @@ import { BUNDLED_PACKAGES, bundledPackagesPlugin } from "./scripts/bundled-packa
 import { frameLibPlugin } from "./scripts/frame-lib";
 import { writeCompiledMessages } from "./scripts/generate-messages";
 import { minifyMainPlugin } from "./scripts/minify-main";
+import { pageBundleFencePlugin } from "./scripts/page-bundle-fence";
 import { contractChangeFiles } from "./src/core/connection/contractChanges";
 import { contractRevisionFiles } from "./src/core/prompts/contractVersion";
 import { PRODUCTION_CSP } from "./src/shared/csp";
@@ -184,6 +185,14 @@ export default defineConfig({
         "@firstmate/contracts": resolve(__dirname, "src/shared/personal/contracts.ts"),
       },
     },
-    plugins: [react(), cspMetaPlugin(), asciiSourcePlugin()],
+    plugins: [
+      react(),
+      cspMetaPlugin(),
+      asciiSourcePlugin(),
+      pageBundleFencePlugin(__dirname, [
+        resolve(__dirname, "src/shared/ipc.ts"),
+        `${resolve(__dirname, "src/shared/channels")}/`,
+      ]),
+    ],
   },
 });

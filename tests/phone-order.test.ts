@@ -15,7 +15,7 @@ import {
 } from "../scripts/phone-order.ts";
 import type { AppleRead } from "../scripts/phone-release.ts";
 import { contractAccess } from "../src/shared/contractFeatures.ts";
-import { PROTOCOL_VERSION, VIEW_FLOOR } from "../src/shared/ipc.ts";
+import { PROTOCOL_VERSION, VIEW_FLOOR } from "../src/shared/protocolVersion.ts";
 import { runJobNames } from "./helpers/ciJobNames";
 
 /**
@@ -26,7 +26,7 @@ import { runJobNames } from "./helpers/ciJobNames";
  */
 describe("the release order between the phone and the desktop app", () => {
   it("reads a commit's contract and floor, and a commit from before the floor as strict", () => {
-    const today = readFileSync("src/shared/ipc.ts", "utf8");
+    const today = readFileSync("src/shared/protocolVersion.ts", "utf8");
     expect(contractOf(today)).toEqual({
       major: Number(PROTOCOL_VERSION.split(".")[0]),
       floor: VIEW_FLOOR,

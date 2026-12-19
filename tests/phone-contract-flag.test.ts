@@ -6,14 +6,16 @@ import {
   contractLine,
   IPC_FILE,
   phoneFlag,
+  VERSION_FILE,
+  versionSource,
 } from "../scripts/phone-contract-flag.ts";
-import { PROTOCOL_VERSION, VIEW_FLOOR } from "../src/shared/ipc.ts";
+import { PROTOCOL_VERSION, VIEW_FLOOR } from "../src/shared/protocolVersion.ts";
 
-const ipc = readFileSync(resolve(import.meta.dirname, "..", IPC_FILE), "utf8");
+const versionFile = readFileSync(resolve(import.meta.dirname, "..", VERSION_FILE), "utf8");
 
-/** The ipc file as it read with another version and floor, the rest unchanged. */
+/** The version file as it read with another version and floor, the rest unchanged. */
 const withLine = (version: string, floor: number) =>
-  ipc
+  versionFile
     .replace(
       /export const PROTOCOL_VERSION = "[^"]+";/,
       `export const PROTOCOL_VERSION = "${version}";`,
@@ -29,8 +31,8 @@ const lineOf = (version: string, floor: number) =>
  * and raised the view floor to 15 on purpose, and no phone build followed.
  */
 describe("the phone contract flag", () => {
-  it("reads the major and the view floor the ipc file declares", () => {
-    expect(contractLine(ipc)).toEqual({
+  it("reads the major and the view floor the version file declares", () => {
+    expect(contractLine(versionFile)).toEqual({
       major: Number(PROTOCOL_VERSION.split(".")[0]),
       floor: VIEW_FLOOR,
     });
@@ -52,5 +54,20 @@ describe("the phone contract flag", () => {
     const line = lineOf("16.0.0", 15);
     expect(phoneFlag(line, lineOf("16.1.0", 15))).toBeUndefined();
     expect(phoneFlag(line, line)).toBeUndefined();
+  });
+
+  // The version and floor left the contract's file so the window's page reads
+  // them without the contract; a change's base from before still says them.
+  it("reads a base commit from before the version file had its own file", () => {
+    const older = new Map([[IPC_FILE, withLine("15.2.0", 15)]]);
+    const newer = new Map([...older, [VERSION_FILE, withLine("16.0.0", 15)]]);
+    expect(contractLine(versionSource((file) => older.get(file)) ?? "")).toEqual({
+      major: 15,
+      floor: 15,
+    });
+    expect(contractLine(versionSource((file) => newer.get(file)) ?? "")).toEqual({
+      major: 16,
+      floor: 15,
+    });
   });
 });

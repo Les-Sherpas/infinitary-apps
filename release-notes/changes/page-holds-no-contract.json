@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "page-holds-no-contract",
+      "kind": "improvement",
+      "area": "other",
+      "title": "Infinitary's window uses less memory at rest",
+      "body": "The window no longer keeps a second copy of the rules it checks messages against, so it holds less memory while it sits open, a card on screen included.",
+      "noPicture": "No screen changes: the same window holds less memory.",
+      "noDocsSite": "The docs site describes what Infinitary does, which is unchanged; this change only keeps a copy out of the window.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

@@ -1,3 +1,4 @@
+import { z } from "zod";
 import { TURN_IMAGE_MAX_BYTES, TURN_IMAGES_MAX } from "./cards";
 import { COMPUTER } from "./deviceNames";
 import { FEEDBACK_WORD } from "./feedback";
@@ -266,6 +267,20 @@ export function composerCount(length: number, max: number): string {
 
 export const PASTE_FILE_MAX_BYTES = 5 * 1024 * 1024;
 export const PASTE_FILES_MAX = 4;
+
+/** The pasted texts a message carries as files, each within the composer's own limits. */
+export const pastedFilesSchema = z
+  .array(
+    z.object({
+      /** The file's display name when the text came from a dropped or chosen file. */
+      name: z.string().max(120).optional(),
+      text: z
+        .string()
+        .refine((text) => new TextEncoder().encode(text).length <= PASTE_FILE_MAX_BYTES),
+    }),
+  )
+  .max(PASTE_FILES_MAX);
+
 export function pasteRefusal(text: string, held: number): ComposerNotice | null {
   if (new TextEncoder().encode(text).length > PASTE_FILE_MAX_BYTES) return "file-too-big";
   return held >= PASTE_FILES_MAX ? "files-max" : null;

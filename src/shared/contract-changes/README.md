@@ -6,7 +6,7 @@ This README is not a change.
 
 ## The version moves only on a break
 
-`PROTOCOL_VERSION` (`src/shared/ipc.ts`) is a typed line that only a major change edits.
+`PROTOCOL_VERSION` (`src/shared/protocolVersion.ts`) is a typed line that only a major change edits.
 A minor change adds its file and edits no version line, so two changes open at once each add a file of their own and merge cleanly.
 The minor stays at 1 on major 10, the last minor typed before changes had names, and a major sets it to 0.
 The patch is always 0.
@@ -56,7 +56,7 @@ A major change is anything a side written against the older contract could not s
 1. Add `major-<N+1>.md` and remove `major-<N>.md` and every minor file, since every side that takes work on the new major has them all, and empty `CHANGES_LISTED_FIRST`.
    On a line of its own the file says whether it broke what views send or read: `Views: keep.` or `Views: break.`
    A new member of an open list (`VIEW_OPEN_LISTS`, `src/shared/openLists.ts`) keeps views; a removed or renamed request, push or field a view uses, or a new member of any other closed set a view reads, breaks them.
-   A major that breaks views sets `VIEW_FLOOR` (`src/shared/ipc.ts`) to its own number, and one that keeps them leaves it; `src/core/connection/contractChanges.test.ts` refuses a floor that disagrees.
+   A major that breaks views sets `VIEW_FLOOR` (`src/shared/protocolVersion.ts`) to its own number, and one that keeps them leaves it; `src/core/connection/contractChanges.test.ts` refuses a floor that disagrees.
 2. Set `PROTOCOL_VERSION` to `<N+1>.0.0` and run `pnpm generate:contract`.
 3. Remove each wait for a removed name: a computer takes work only on its home's major (`takesWork`), so the feature no longer waits.
    A view feature may still meet an older home within its floor, so it waits for the name or the new major, as the phone's scene readings wait for `sceneObservationsSince`.

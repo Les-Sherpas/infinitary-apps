@@ -7,7 +7,7 @@
  *
  * A desktop release waits for a phone build that keeps changing things on it: one
  * whose contract the release's view floor reaches (`contractAccess` with a view,
- * src/shared/ipc.ts). An alpha waits for such a build on TestFlight, as Apple
+ * src/shared/contractFeatures.ts). An alpha waits for such a build on TestFlight, as Apple
  * confirmed it to ios-release.yml's availability job; a stable waits for such a
  * build live in the App Store, and waits for nothing until Apple shows a version
  * of Infinitary was ever released there. Once one was, a stable always waits,
@@ -31,29 +31,29 @@
  *
  * A rehearsal says what a live release would wait for, and never fails on it.
  */
-import { execFileSync } from "node:child_process";
 import { appendFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { legacyJobName, splitLevel } from "./ci-job-names.mjs";
+import { versionSourceAt } from "./phone-contract-flag.ts";
 import { type PhoneReleaseArchive, readPhoneReleaseArchive } from "./phone-release-archive.ts";
 import { type AppleRead, appleReader, findPhoneApp } from "./phone-release.ts";
 
 /** What one commit's contract says: its major, and its view floor (absent before INF-1649). */
 export type Contract = { major: number; floor: number | null };
 
-/** Reads a commit's src/shared/ipc.ts: `PROTOCOL_VERSION`'s major and `VIEW_FLOOR`. */
-export function contractOf(ipcSource: string): Contract {
-  const version = /export const PROTOCOL_VERSION = "(\d+)\.\d+\.\d+";/.exec(ipcSource);
-  if (!version) throw new Error("This commit's src/shared/ipc.ts names no PROTOCOL_VERSION.");
-  const floor = /export const VIEW_FLOOR = (\d+);/.exec(ipcSource);
+/** Reads a commit's version file (`versionSourceAt`): `PROTOCOL_VERSION`'s major and `VIEW_FLOOR`. */
+export function contractOf(versionSource: string): Contract {
+  const version = /export const PROTOCOL_VERSION = "(\d+)\.\d+\.\d+";/.exec(versionSource);
+  if (!version) throw new Error("This commit's contract version file names no PROTOCOL_VERSION.");
+  const floor = /export const VIEW_FLOOR = (\d+);/.exec(versionSource);
   return { major: Number(version[1]), floor: floor ? Number(floor[1]) : null };
 }
 
 /**
  * Whether a phone built on one contract changes things on a desktop app built on
  * another: the version rule for a view, as `contractAccess` applies it
- * (src/shared/ipc.ts; tests/phone-order.test.ts holds the two together). The
+ * (src/shared/contractFeatures.ts; tests/phone-order.test.ts holds the two together). The
  * desktop decides: one built before the floor answers any other major only its
  * reads, whatever the phone's hello says.
  */
@@ -202,9 +202,7 @@ export async function storeRelease(
 }
 
 function contractAt(commit: string): Contract {
-  return contractOf(
-    execFileSync("git", ["show", `${commit}:src/shared/ipc.ts`], { encoding: "utf8" }),
-  );
+  return contractOf(versionSourceAt(commit, process.cwd()) ?? "");
 }
 
 /** How a GitHub read waits out GitHub not answering: the pause between tries, and how long one read waits. */

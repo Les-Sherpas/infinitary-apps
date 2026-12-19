@@ -1,5 +1,4 @@
 import { z } from "zod";
-import { TASK_KEYS_PER_READ } from "./channels/tasks";
 import {
   type CrewLive,
   type CrewTranscript,
@@ -22,7 +21,12 @@ import {
 import { panelSettingNamesSchema } from "./panelSettingNames";
 import { RESOURCE_DEMAND_RENEW_MS } from "./resources";
 import { sameSqlAnswer, sqlQuerySchema } from "./sql";
-import { applyTaskBoardDelta, type TaskBoard, type TaskBoardDelta } from "./tasks";
+import {
+  applyTaskBoardDelta,
+  TASK_KEYS_PER_READ,
+  type TaskBoard,
+  type TaskBoardDelta,
+} from "./tasks";
 import { usageQuerySchema, usageTaskCostsQuerySchema, usageTasksQuerySchema } from "./usage";
 import { usageWrappedQuerySchema, WRAPPED_POLL_MS } from "./usageWrapped";
 

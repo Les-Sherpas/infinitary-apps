@@ -1261,11 +1261,6 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       "Always allow here keeps nothing and says so; Only this time or Allow for this task still runs the call",
     ),
   },
-  "src/shared/ipc.ts": {
-    VIEW_FLOOR: record(
-      "a view below it reads only and is told which side to update; only a major whose file says views break moves it",
-    ),
-  },
   "src/shared/keyboard.ts": {
     PANEL_COMMAND_ID_MAX: record("the panel's manifest is refused in words; shorten the command's id"),
   },
@@ -1300,6 +1295,11 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
   "src/shared/placement.ts": {
     RESOLVED_TOOL_LIMIT: record("none needed: no resolved set can exceed it"),
     FLOOR_REJECTIONS: record("the start is held until that level's reset, then placed again"),
+  },
+  "src/shared/protocolVersion.ts": {
+    VIEW_FLOOR: record(
+      "a view below it reads only and is told which side to update; only a major whose file says views break moves it",
+    ),
   },
   "src/shared/quotaSignals.ts": {
     // INF-1714: the captain chose 10%, a policy value, not a measured safe limit.

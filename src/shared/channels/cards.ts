@@ -42,10 +42,11 @@ import {
   pastCardSchema,
   shellEffectSchema,
 } from "../cards";
+import { pastedFilesSchema } from "../composer";
 import { FILE_VIEW_ID, fileViewAnswerSchema } from "../fileViewer";
 import { messageFilesSchema, messagePicturesSchema } from "../pictureSets";
 import { taskBrowserHandleSchema } from "../taskBrowser";
-import { type ChannelDeclaration, okSchema, pastedFilesSchema } from "./common";
+import { type ChannelDeclaration, okSchema } from "./common";
 
 export const cardChannels = {
   "inf:cards:list": {

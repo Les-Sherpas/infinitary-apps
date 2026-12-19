@@ -6,15 +6,15 @@ import {
   HOME_UPDATE_INSTALL,
   HOME_UPDATE_LATER,
 } from "./homeUpdate";
-import { PROTOCOL_MAJORS_BEHIND, PROTOCOL_VERSION, VIEW_FLOOR } from "./ipc";
+import { PROTOCOL_MAJORS_BEHIND, PROTOCOL_VERSION, VIEW_FLOOR } from "./protocolVersion";
 import { RESOURCE_OBSERVATIONS_SINCE } from "./resources";
 import { updateInstallOptionsSchema } from "./update";
 
 /**
  * The version rule as a home applies it, and the features a computer or a
  * home speaks from a contract version on (docs/contract.md, "The version
- * rule"). The version itself and the floor stay in ./ipc.ts beside the
- * channels they number.
+ * rule"). The version itself and the floor are in ./protocolVersion.ts,
+ * which the window's page reads without the contract.
  */
 
 /** What a client may ask of a home under the version rule: everything, or the reads alone. */

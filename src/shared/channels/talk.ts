@@ -9,6 +9,7 @@ import {
   taskLifecycleOpSchema,
   taskMoveFromSchema,
 } from "../cards";
+import { pastedFilesSchema } from "../composer";
 import { conversationPageRequestSchema, conversationPageSchema } from "../conversation";
 import { crewSendResultSchema } from "../crewTranscript";
 import { lastTurnSchema } from "../lastTurn";
@@ -29,7 +30,7 @@ import {
 } from "../repos";
 import { takeBackRequestSchema, takeBackResultSchema } from "../takeBack";
 import { moveOptionsSchema } from "../tasks";
-import { type ChannelDeclaration, okSchema, pastedFilesSchema } from "./common";
+import { type ChannelDeclaration, okSchema } from "./common";
 
 /** Talking to the first mate, a task's own controls and the projects it works in. */
 export const talkChannels = {

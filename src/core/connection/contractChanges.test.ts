@@ -301,7 +301,7 @@ describe("the contract's changes by name", () => {
     const views = viewsDeclaration(text);
     expect(
       viewFloorAgrees(CONTRACT_CHANGES.major, views, VIEW_FLOOR),
-      `major-${CONTRACT_CHANGES.major}.md says "Views: ${views}.", so VIEW_FLOOR (src/shared/ipc.ts) is ${views === "break" ? "that major" : "below it"}`,
+      `major-${CONTRACT_CHANGES.major}.md says "Views: ${views}.", so VIEW_FLOOR (src/shared/protocolVersion.ts) is ${views === "break" ? "that major" : "below it"}`,
     ).toBe(true);
   });
 
