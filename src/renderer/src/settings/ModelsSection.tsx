@@ -21,6 +21,7 @@ import { LiveVoiceGroup } from "./LiveVoiceGroup";
 import { ModelLevels } from "./ModelLevels";
 import { MODELS_WORDS } from "./modelsWords";
 import { SettingError } from "./settingRows";
+import { useFocusThroughSave } from "./useFocusThroughSave";
 
 /**
  * "Which of my models may Firstmate use, and as what." Level-first: four
@@ -115,6 +116,7 @@ export function ModelsSection({
   const byName = slots?.byName ?? [];
   const [resetArmed, setResetArmed] = useState(false);
   const resetButton = useRef<HTMLButtonElement>(null);
+  const group = useFocusThroughSave(saving);
   useEffect(() => {
     if (!open || !focusAccountId) return;
     document.getElementById("fm-subs-models-panel")?.scrollIntoView({ block: "nearest" });
@@ -295,6 +297,7 @@ export function ModelsSection({
   );
   return (
     <fieldset
+      ref={group}
       disabled={saving}
       aria-busy={saving}
       style={{ margin: 0, padding: 0, border: 0, minWidth: 0 }}

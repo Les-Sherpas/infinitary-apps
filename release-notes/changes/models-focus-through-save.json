@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "models-focus-through-save",
+      "kind": "fix",
+      "area": "subscriptions",
+      "title": "Settings keeps your keyboard place on a model's control while its change saves",
+      "body": "In Settings, Intelligence, Models, pressing a model's level or Try first with the keyboard could leave focus nowhere once the change saved, so the next Escape closed Settings instead of the model's open levels. Focus now comes back to the control you pressed, with its focus ring, and Escape closes the levels first.",
+      "noPicture": "Where the keyboard's place stays through a save, and what the next Escape closes, cannot show in a still picture.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
