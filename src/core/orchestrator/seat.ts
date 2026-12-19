@@ -3,6 +3,8 @@ import { HERE } from "@shared/deviceNames";
 import * as m from "@shared/i18n/messages.generated";
 import { englishOf, type Said, said } from "@shared/i18n/said";
 import { FIRSTMATE_SESSION_ID } from "@shared/observe";
+import type { SummaryPoint } from "@shared/summaryPoint";
+import { appToolTextTokens } from "../axi/appToolSwitch";
 import { seatCommandsNote } from "../axi/seatCommands";
 import type { AppPaths } from "../paths";
 import {
@@ -13,8 +15,9 @@ import {
   toolsFingerprint,
 } from "../pi/piResources";
 import { FIRSTMATE_SUMMARY_INSTRUCTIONS } from "../prompts/firstmateSummary";
+import { estimateTokens } from "../routing/capability";
 import { requestTimeoutErrorMessage, turnTimeoutErrorMessage } from "../session/bounds";
-import { SESSION_COMPACTION } from "../session/compaction";
+import { automaticCompaction, summaryCompaction } from "../session/compaction";
 import {
   type ContractStamp,
   LOCAL_MACHINE_ID,
@@ -324,12 +327,41 @@ export type SeatSessionInput = {
   tools: readonly BoundTool[];
   /** The typed tools `tools`' command tool runs (`SeatServing`); absent serves no commands. */
   commands?: readonly BoundTool[];
+  /**
+   * Beside `commands`, the tools the same seat served tools would carry:
+   * Automatic's point comes sooner by what serving commands saves.
+   */
+  typed?: readonly BoundTool[];
   /** The captain-owned instructions served after the prompt (docs/sequences.md); absent serves none. */
   instructions?: ServedInstructions;
   resume?: SessionResume;
-  /** The summary rule, read live (Settings → Intelligence); absent is the app's own. */
+  /** The person's summary point, read live (Settings → Intelligence); absent is Automatic. */
+  summaryPoint?: () => SummaryPoint;
+  /** A summary rule in place of the point's, for a harness that sets its own. */
   compaction?: SessionSpec["compaction"];
 };
+
+/**
+ * The tokens a seat served `commands` through its command tool `tools`
+ * carries fewer than the same seat served `typed`, its tools as tools: their
+ * text and the tools seat's prompt, less the command tool's text and the
+ * prompt that lists the commands (`seatCommandsNote`). `typed` is read from
+ * the tools a seat served tools is built with, never the commands' own: those
+ * add the project reads a tools seat lacks and leave out its `read_more`, so
+ * counting them would put the point below where a tools seat summarizes.
+ */
+export function seatUnservedToolTokens(
+  backend: SeatBackend,
+  tools: readonly BoundTool[],
+  commands: readonly BoundTool[],
+  typed: readonly BoundTool[],
+): number {
+  const typedSeat = estimateTokens(buildFirstmateSystemPrompt(backend)) + appToolTextTokens(typed);
+  const commandSeat =
+    estimateTokens(buildFirstmateSystemPrompt(backend, seatCommandsNote(commands))) +
+    appToolTextTokens(tools);
+  return Math.max(0, typedSeat - commandSeat);
+}
 
 /**
  * The Firstmate seat as a session: one rolling session in the neutral
@@ -344,7 +376,12 @@ export type SeatSessionInput = {
  * queued, so it needs a backend that steers natively.
  */
 export function seatSessionSpec(input: SeatSessionInput): SessionSpec {
-  const { paths, binding, tools, commands } = input;
+  const { paths, binding, tools, commands, typed, summaryPoint } = input;
+  // Automatic's point for what this seat is served: one served commands
+  // summarizes after the same work as one served tools.
+  const automatic = automaticCompaction(
+    commands && typed ? seatUnservedToolTokens(binding.backend, tools, commands, typed) : 0,
+  );
   return {
     machine: LOCAL_MACHINE_ID,
     owner: FIRSTMATE_SESSION_ID,
@@ -377,7 +414,9 @@ export function seatSessionSpec(input: SeatSessionInput): SessionSpec {
         retries: FIRSTMATE_RETRIES,
       },
     },
-    compaction: input.compaction ?? SESSION_COMPACTION,
+    compaction:
+      input.compaction ??
+      (summaryPoint ? () => summaryCompaction(summaryPoint(), automatic) : automatic),
     summaryInstructions: FIRSTMATE_SUMMARY_INSTRUCTIONS,
     needs: { steer: "native" },
   };

@@ -27,7 +27,7 @@ export type SeatTestSpec = {
   tools: readonly BoundTool[];
   instructions?: ServedInstructions;
   resume?: SessionResume;
-  /** The summary rule, as the agent passes the person's Settings choice. */
+  /** A summary rule in place of the one the seat builds from the person's Settings choice. */
   compaction?: SessionSpec["compaction"];
   requestTimeoutMs?: number;
   turnTimeoutMs?: number;
