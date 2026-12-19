@@ -96,7 +96,7 @@ export async function openGitRoute(options: {
   configureGitRoute({
     endpoint: endpoint.address,
     helper: options.helper,
-    hosts: () => signIns.routedGitHosts(options.resetHosts()),
+    hosts: (resetHosts) => signIns.routedGitHosts(resetHosts),
     resetHosts: options.resetHosts,
     taskKey: (taskId) => endpoint.taskKey(taskId),
     fetchKey: () => endpoint.fetchKey(),
