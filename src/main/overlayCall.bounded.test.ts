@@ -23,13 +23,15 @@ import { onPageLeft, pageLeft } from "./pageLeft";
 // never end their own call as the overlay hides, so the main process's path
 // alone must keep the rule.
 //
-// Rules, each after every step:
-// 1. At most one live page captures the microphone.
-// 2. A call started in the overlay has been ended at the first mate by the
+// Rules, each after every step. That at most one page captures the
+// microphone is not one: here only the stand-ins refuse a second call. The
+// first mate's own refusal of a second call is checked in
+// ../core/call/calls.test.ts instead.
+// 1. A call started in the overlay has been ended at the first mate by the
 //    time its panel goes out of sight, or by the end of the step its page died in.
-// 3. A mute from any place reaches the page holding the call.
-// 4. Once the holder goes, no page draws a call.
-// 5. While the overlay is switched on and the microphone is open, the
+// 2. A mute from any place reaches the page holding the call.
+// 3. Once the holder goes, no page draws a call.
+// 4. While the overlay is switched on and the microphone is open, the
 //    call's row or its chip is on screen.
 
 const DEPTH = 4;
@@ -181,10 +183,10 @@ function world() {
     share.tell(page, sharedOf(page));
   };
 
-  // Rule 2's check, made as the panel goes out of sight.
+  // Rule 1's check, made as the panel goes out of sight.
   const outOfSight = (page: Page) => {
     for (const callId of page.started)
-      if (!firstMate.ended.has(callId)) fail("2: an overlay call is on as its panel hides");
+      if (!firstMate.ended.has(callId)) fail("1: an overlay call is on as its panel hides");
   };
 
   const timers = new Map<number, () => void>();
@@ -365,30 +367,27 @@ function world() {
         else share.ask(panel.page, { kind: "end" });
         break;
     }
-    // Rule 3.
+    // Rule 2.
     if (muteAsked && before && before === holder() && before.muted === mutedBefore)
-      fail("3: a mute did not reach the holder");
+      fail("2: a mute did not reach the holder");
   };
 
   const check = () => {
-    // Rule 1.
-    if (pages.filter((page) => page.alive && page.holds !== null).length > 1)
-      fail("1: two pages capture the microphone");
-    // Rule 2, for a panel whose page died: by the end of that step.
+    // Rule 1, for a panel whose page died: by the end of that step.
     for (const page of pages)
       if (page.kind === "panel" && !page.alive)
         for (const callId of page.started)
-          if (!firstMate.ended.has(callId)) fail("2: an overlay call outlived its page");
-    // Rule 4.
-    if (holder() === null && share.on) fail("4: a call is drawn with no holder");
+          if (!firstMate.ended.has(callId)) fail("1: an overlay call outlived its page");
+    // Rule 3.
+    if (holder() === null && share.on) fail("3: a call is drawn with no holder");
     for (const page of pages)
       if (page.alive && page.holds === null && share.shownTo(page) !== null && holder() === null)
-        fail("4: a page draws a call no page holds");
-    // Rule 5.
+        fail("3: a page draws a call no page holds");
+    // Rule 4.
     const open = holder();
     if (open && !open.muted && controller.current().on) {
       const row = (windowFront && windowPage.alive) || panel?.visible === true;
-      if (!row && !chip.onScreen) fail("5: an open microphone with nothing on screen");
+      if (!row && !chip.onScreen) fail("4: an open microphone with nothing on screen");
     }
   };
 

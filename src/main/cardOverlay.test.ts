@@ -482,6 +482,18 @@ describe("the call's mute key", () => {
     expect(h.writes).toEqual([]);
   });
 
+  // The review of this change found a key saved with the switch off went unchecked.
+  it("refuses one of the system's own shortcuts or a held key while the switch is off", () => {
+    const off = { ...ON, on: false };
+    const h = harness({ saved: off, system: [OTHER], held: [{ key: "q", alt: true, meta: true }] });
+    expect(h.controller.set({ ...off, muteKey: OTHER }).refused).toBe("system");
+    expect(h.controller.set({ ...off, muteKey: { key: "q", alt: true, meta: true } }).refused).toBe(
+      "taken",
+    );
+    expect(h.writes).toEqual([]);
+    expect(held(h.registered)).toEqual([]);
+  });
+
   it("refuses being the overlay's key, either way round", () => {
     const h = harness({ saved: ON });
     expect(h.controller.set({ ...ON, muteKey: ON.key }).refused).toBe("same");

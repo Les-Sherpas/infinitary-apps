@@ -59,10 +59,6 @@ export class CallChipController {
   calling(on: boolean): void {
     if (this.callOn === on) return;
     this.callOn = on;
-    if (on && this.deps.exclusiveFullScreen) {
-      this.reading = this.deps.every(() => this.readExclusive(), EXCLUSIVE_READ_MS);
-      this.readExclusive();
-    }
     if (!on) this.endCall();
     this.update();
   }
@@ -72,6 +68,7 @@ export class CallChipController {
    * which window is in front.
    */
   update(): void {
+    this.followExclusive();
     const wanted =
       this.callOn &&
       this.deps.overlayOn() &&
@@ -102,13 +99,34 @@ export class CallChipController {
     this.calling(false);
   }
 
+  /**
+   * Exclusive full screen is read only during a call with the overlay
+   * switched on: with it off, nothing changes for the person, so a game's
+   * full screen never shuts their microphone.
+   */
+  private followExclusive(): void {
+    const read = this.deps.exclusiveFullScreen;
+    const wanted = this.callOn && this.deps.overlayOn() && read !== undefined;
+    if (wanted && read && this.reading === null) {
+      this.reading = this.deps.every(() => this.readExclusive(), EXCLUSIVE_READ_MS);
+      this.setExclusive(read());
+    } else if (!wanted && this.reading !== null) {
+      this.deps.stop(this.reading);
+      this.reading = null;
+      this.setExclusive(false);
+    }
+  }
+
   private readExclusive(): void {
-    const now = this.deps.exclusiveFullScreen?.() ?? false;
+    this.setExclusive(this.deps.exclusiveFullScreen?.() ?? false);
+    this.update();
+  }
+
+  private setExclusive(now: boolean): void {
     if (now === this.exclusive) return;
     this.exclusive = now;
     // The first mate still speaks; only the microphone shuts, and opens as the person left it.
     this.deps.hush(now);
-    this.update();
   }
 
   private endCall(): void {

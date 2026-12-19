@@ -1021,8 +1021,8 @@ function overlayError(
 
 /**
  * Why the call's mute key did not change or does nothing now, in its row's
- * words. A refused change always keeps the key before it, since the switch
- * on is the only time a key is tried (`CardOverlayController.set`).
+ * words. A refused change always keeps the key before it, since every change
+ * of the mute key is tried, switch on or off (`CardOverlayController.set`).
  */
 function muteError(
   overlay: CardOverlay,

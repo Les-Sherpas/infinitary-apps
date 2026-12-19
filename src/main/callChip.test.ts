@@ -134,4 +134,27 @@ describe("the call's chip over other apps", () => {
     h.chip.calling(true);
     expect(h.did).toEqual(["hush", "show"]);
   });
+
+  // The approved plan: nothing changes for people who leave the overlay off.
+  it("on Windows reads no full screen and never hushes while the overlay is switched off", () => {
+    const h = harness({ windows: true });
+    h.world.overlayOn = false;
+    h.world.exclusive = true;
+    h.chip.calling(true);
+    expect(h.reading()).toBe(false);
+    expect(h.did).toEqual([]);
+  });
+
+  it("on Windows gives the microphone back when the overlay is switched off during a hush, and reads again when it comes on", () => {
+    const h = harness({ windows: true });
+    h.world.exclusive = true;
+    h.chip.calling(true);
+    h.world.overlayOn = false;
+    h.chip.update();
+    expect(h.reading()).toBe(false);
+    h.world.overlayOn = true;
+    h.chip.update();
+    expect(h.reading()).toBe(true);
+    expect(h.did).toEqual(["hush", "unhush", "hush"]);
+  });
 });

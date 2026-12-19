@@ -443,7 +443,7 @@ A call the window holds goes on when the overlay leaves.
 
 Nothing the overlay does opens Infinitary's window or a question of macOS, which would take the keys over the game: with no live voice model picked the line under the box says a model is picked in the window, and on a Mac whose microphone macOS has not asked about, that the first call is made from the window.
 During a call the call's two lines take the round's place above the box, and a tap of the dictation key mutes, although the overlay has no dictation.
-While a call is on, a stack left with no cards keeps the panel open as the box alone until the person leaves it (the captain's choice on the change's review).
+While the panel holds a call, a stack left with no cards keeps the panel open as the box alone until the person leaves it, since closing a card never hangs up; a call held in the window goes on as the panel leaves.
 
 ### One call in every page
 
@@ -452,13 +452,13 @@ The page whose microphone and speaker carry the call tells the main process how 
 Such a page draws the call's row from that, its time counted from the holder's own start, and what it asks - mute, hold the microphone open, end, the card it shows - goes to the holder alone (`inf:call:ask`, then `inf:call:asked`).
 The panel names the card it shows while it is open; as it goes, the main process tells the holder the card is no longer named (`card-back`), and the window names its own card in front again.
 A holder that goes leaves no call drawn anywhere.
-`src/main/overlayCall.bounded.test.ts` runs every order of up to four of eighteen steps - a call from the window or the panel, each way the overlay hides, the panel's page dying, the switch off, quitting, another app in front, each mute and each end - through the real controllers, and checks that at most one page has a live microphone, that a call held by the panel is over once the panel hides, that a mute reaches the holder, that no call is drawn with no holder, and that with the switch on an open microphone is always on screen in a row or the chip.
+`src/main/overlayCall.bounded.test.ts` runs every order of up to four of eighteen steps - a call from the window or the panel, each way the overlay hides, the panel's page dying, the switch off, quitting, another app in front, each mute and each end - through the real controllers, and checks that a call held by the panel is over once the panel hides, that a mute reaches the holder, that no call is drawn with no holder, and that with the switch on an open microphone is always on screen in a row or the chip.
 
 ### The mute key
 
-During a call, a system-wide key mutes and unmutes from any app, even a full-screen game: Control+Shift+M (Ctrl+Shift+M on Windows) until a person records another in Settings → Keyboard, under the overlay's own row (the captain's choice on the plan).
+During a call, a system-wide key mutes and unmutes from any app, even a full-screen game: Control+Shift+M (Ctrl+Shift+M on Windows) until a person records another in Settings → Keyboard, under the overlay's own row.
 It follows the overlay's switch, so it works only while cards over other apps are on, and the app holds it with the system only while a call is on, so outside a call it is every other app's (`holdMute`, `src/main/cardOverlay.ts`).
-It obeys the overlay key's rules (`overlayKeyAllowed`), is never the overlay's own key, and a key macOS or Windows keeps, or that another program holds as it is recorded, is refused, keeping the one that worked.
+It obeys the overlay key's rules (`overlayKeyAllowed`), is never the overlay's own key, and a key macOS or Windows keeps, or that another program holds as it is recorded, is refused, keeping the one that worked; it is tried at every change, with the switch on or off.
 When the system refuses it as a call comes on, the row says it does nothing now.
 
 ### The chip over other apps
@@ -467,7 +467,7 @@ During a call held in Infinitary's window, with cards over other apps on, a smal
 It is display only: it takes no keys and no clicks, which pass to the app behind, and it draws no voice level, which lives in the holder's page.
 It goes while Infinitary's window or the overlay's panel is in front, while the screen is locked, and at the call's end, when its window is destroyed.
 A display going away moves it to the display under the pointer.
-On Windows, while a program holds exclusive full screen (`exclusiveFullScreen`, read each second during a call), the chip hides, since a window there would take the game out of full screen, and the microphone stays shut whatever Mute says, opening again as the person left it once the program lets the screen go (`hush`).
+On Windows, while a program holds exclusive full screen (`exclusiveFullScreen`, read each second during a call while the overlay is switched on), the chip hides, since a window there would take the game out of full screen, and the microphone stays shut whatever Mute says, opening again as the person left it once the program lets the screen go or the overlay is switched off (`hush`). With the overlay off, nothing is read and the microphone follows Mute alone.
 
 ## From another computer
 

@@ -162,17 +162,22 @@ export class CardOverlayController {
     if (!overlayKeyAllowed(next.key) || !overlayKeyAllowed(muteKey))
       return { overlay: this.current(), refused: "not-allowed" };
     if (sameChord(next.key, muteKey)) return { overlay: this.current(), refused: "same" };
+    // The mute key is checked first, so a refusal of either leaves both as they were.
+    // It is tried at every change, switch on or off: turning the switch on later
+    // checks only the overlay's key, so a mute key saved unchecked while off
+    // would be held during calls unchecked.
+    const mute = overlayAccelerator(muteKey);
+    if (
+      !this.deps.absent &&
+      mute !== this.muteRegistered &&
+      mute !== overlayAccelerator(callMuteKey(this.saved))
+    ) {
+      if (this.deps.systemShortcut(muteKey)) return { overlay: this.current(), refused: "system" };
+      // Held only during a call, so it is tried now, as the overlay's key is, and let go again.
+      if (!this.deps.register(mute, () => {})) return { overlay: this.current(), refused: "taken" };
+      this.deps.unregister(mute);
+    }
     if (next.on && !this.deps.absent) {
-      // The mute key is checked first, so a refusal of either leaves both as they were.
-      const mute = overlayAccelerator(muteKey);
-      if (mute !== this.muteRegistered && mute !== overlayAccelerator(callMuteKey(this.saved))) {
-        if (this.deps.systemShortcut(muteKey))
-          return { overlay: this.current(), refused: "system" };
-        // Held only during a call, so it is tried now, as the overlay's key is, and let go again.
-        if (!this.deps.register(mute, () => {}))
-          return { overlay: this.current(), refused: "taken" };
-        this.deps.unregister(mute);
-      }
       const accelerator = overlayAccelerator(next.key);
       if (accelerator !== this.registered) {
         if (this.deps.systemShortcut(next.key))

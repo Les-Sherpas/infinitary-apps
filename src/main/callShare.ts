@@ -8,7 +8,7 @@ import type { CallAsk, SharedCall } from "@shared/callShare";
  * mute, hold the microphone open, end, the card it shows - goes to the
  * holder alone (`inf:call:asked`). A holder that goes leaves no call drawn
  * anywhere. Electron stays behind `CallShareDeps`, so the rules run without
- * a window (./callShare.test.ts).
+ * a window (./overlayCall.bounded.test.ts).
  */
 export type CallShareDeps<P> = {
   /** The pages a call is drawn in now: every app window, the overlay's panel included. */

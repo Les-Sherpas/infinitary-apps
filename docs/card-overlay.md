@@ -110,7 +110,7 @@ Each way out sends the panel away without answering, keeping what was typed:
 - the key again;
 - Escape, which first closes card search, then shrinks a card made large, then leaves a control inside the card for the card, and only then leaves; in the message box it first drops a replacing mark, then leaves with the words kept;
 - the hide button just above the card, or above the message box alone;
-- a stack left with no cards, such as after the choice on the last card, while the message box holds nothing unsent and no call is on; with words in it, or during a call, the panel stays as the box alone;
+- a stack left with no cards, such as after the choice on the last card, while the message box holds nothing unsent and the panel holds no call; with words in it, or during a call the panel holds, the panel stays as the box alone (a call held in Infinitary's window goes on as the panel leaves);
 - a click on the game, another app, another Space (the panel loses the keys);
 - the screen locking, the computer sleeping, or a display going away.
 
