@@ -103,7 +103,10 @@ type Call = {
   moves: Map<string, { move: VoiceMove; timer: NodeJS.Timeout }>;
   bridge: CallBridge;
   trace: CallTrace;
-  /** The message the voice's newest request opened, which a request finishing it replaces. */
+  /**
+   * The message the voice's newest request opened, while it has no answer:
+   * a request finishing it replaces it.
+   */
   lastAsk?: string;
   timers: Map<string, NodeJS.Timeout>;
   ended: boolean;
@@ -330,9 +333,9 @@ export class Calls {
 
   /**
    * The voice asked for work: one message to the first mate, marked spoken,
-   * with the card in front. A request that finishes the voice's last one
-   * replaces that message, so the first mate acts on the whole request once
-   * (docs/live-voice.md, "The bridge").
+   * with the card in front. A request that finishes the voice's last one,
+   * before that one's answer, replaces its message, so the first mate acts on
+   * the whole request once (docs/live-voice.md, "The bridge").
    */
   private work(call: Call, request: { id: string; request: string; finishesLast?: true }): void {
     if (call.ended || call.bridge.has(request.id)) return;
@@ -434,6 +437,10 @@ export class Calls {
     if (call.ended) return;
     if (event.type === "user_turn" && event.askId) call.bridge.opened(event.askId);
     else if (event.type === "firstmate_reply" && event.askId && !event.withdrawn) {
+      // An answered request is no longer under way, so nothing said after its
+      // answer finishes it: real voices flagged a new request as finishing an
+      // answered one, which would take that one back and undo what it did.
+      if (event.askId === call.lastAsk) delete call.lastAsk;
       const answered = this.send(call, call.bridge.replied(event.askId, event.words ?? event.text));
       if (answered.length > 0) this.options.firstMate.spokenOnCall(answered);
     } else if (event.type === "turn_failed" && event.taskId === "firstmate")

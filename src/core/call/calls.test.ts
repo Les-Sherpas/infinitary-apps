@@ -458,6 +458,32 @@ describe("a call", () => {
     calls.end(callId);
   });
 
+  // INF-15560: on the call replay, Grok Voice flagged this new request as finishing the
+  // answered question before it, which would take that question back.
+  it("replaces no message the first mate already answered, though the voice says the request finishes it", async () => {
+    const callId = await startCall();
+    standIn.askForWork("Who's working on dark mode?");
+    await until(() => asked[0], "the question reaching the first mate");
+    broadcast({
+      type: "user_turn",
+      text: "Who's working on dark mode?",
+      spoken: true,
+      askId: "ask-1",
+    });
+    broadcast({
+      type: "firstmate_reply",
+      text: "Nobody yet; dark mode is still queued.",
+      askId: "ask-1",
+    });
+    await until(() => spokenAnswers[0], "the question's answer going to the voice");
+    standIn.askForWork("Move the dark mode task to the top of the list.", true);
+
+    const turn = await until(() => asked[1], "the new request reaching the first mate");
+    expect(turn.text).toBe("Move the dark mode task to the top of the list.");
+    expect(turn.replaces).toBeUndefined();
+    calls.end(callId);
+  });
+
   it("carries the captain's speech to the voice and the voice's speech to the window", async () => {
     const callId = await startCall();
     const pcm = Buffer.from([1, 0, 2, 0, 3, 0]).toString("base64");
