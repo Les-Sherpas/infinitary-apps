@@ -74,9 +74,9 @@ function fromRow(row: Row): TaskLink {
 
 /**
  * Each task's links in and out, every type, as one synchronous read has
- * read them so far (the task writer's read projection). A write empties
- * both maps before its own reads, so what they hold is never older than the
- * read that holds them.
+ * read them so far (the task writer's read projection). A write hides both
+ * maps from its own reads and empties them when it ends, so what they hold
+ * is never older than the read that holds them.
  */
 export type SharedLinkReads = {
   linksTo: Map<string, TaskLink[]>;

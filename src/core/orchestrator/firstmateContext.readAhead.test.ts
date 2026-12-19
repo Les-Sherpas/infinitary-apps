@@ -14,13 +14,10 @@ import type { TaskService } from "../tasks/taskService";
 import { seedProject } from "../workspace/seedProject";
 
 /**
- * The first mate's context reads each block's per-task facts one statement
- * per kind and keeps each status list between builds until a write moves
- * it (INF-15626, part fm-context of INF-15578's plan). Its brief: "Keep the
- * context text identical for the same record: add a check that the text
- * built the new way equals today's on a record shaped like a real one."
- * Today's way read each task alone and every list afresh; `aloneAndAfresh`
- * turns the new reads off so a build reads that way again.
+ * The first mate's context text, built with each block's per-task facts read
+ * ahead and status lists kept between builds, equals the text built with each
+ * task read alone and every list read afresh (`aloneAndAfresh`), on a record
+ * shaped like a real one and after each kind of write (INF-15626).
  */
 
 fakeClockEachTest();

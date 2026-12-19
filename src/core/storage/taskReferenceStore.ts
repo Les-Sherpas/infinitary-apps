@@ -48,8 +48,8 @@ export class TaskReferenceStore {
 
   /**
    * `shared` is each task's references as the current synchronous read has
-   * read them, or undefined outside one; the task store empties it before a
-   * write's own reads.
+   * read them, or undefined outside one; a write hides it from its own reads
+   * and empties it when the write ends.
    */
   constructor(
     private readonly db: AppDatabase,

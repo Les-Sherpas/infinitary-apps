@@ -530,7 +530,7 @@ export class CardStore {
   /**
    * The cards resolved at or after `since`, newest first, each without its
    * words: what choosing among them reads. A reader that shows only some of
-   * them reads those whole with `resolutionOf`, so the words of the rest -
+   * them reads those whole with `resolutionsOf`, so the words of the rest -
    * every card the captain answered in a busy few hours - are never read
    * (the first mate's context build, INF-3957).
    */
