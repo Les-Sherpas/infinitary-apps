@@ -234,7 +234,7 @@ describe.each<Backend>(["pi", "claude"])("a %s seat with no task channel", (back
   // none, since a reader on tools reads neither its status nor its open cards.
   it("shows a reader's bare command no task state, as it shows a crewmate's", async () => {
     const reader = await opened(backend, true, true);
-    const crewmate = await opened(backend, true, false, undefined, false);
+    const crewmate = await opened(backend, true, false, undefined, [], false);
     for (const command of ["infinitary-task-axi", "infinitary-card-axi"]) {
       const answer = async (seat: typeof reader) => {
         const tool = seat.spec.tools.find((each) => each.name === "app_command");
