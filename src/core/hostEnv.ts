@@ -4,6 +4,7 @@ import { hostPlatform } from "./platform";
 import { DEV_STARTER_SETTING } from "./update/devStarter";
 import { installerDirs, type LoginShellMiss, readLoginShellPath } from "./userBin";
 import { windowsGit } from "./windowsGit";
+import { readWindowsSavedPath } from "./windowsSavedPath";
 
 /**
  * The environment every child the core starts runs with.
@@ -26,6 +27,15 @@ import { windowsGit } from "./windowsGit";
  * A run started with a settings file (`<app> run --settings`, docs/run.md)
  * names its folders instead (`configureSettingsPath`): then no shell is
  * asked at all, since nobody may be logged in to answer.
+ *
+ * Windows has no such shell to ask. There a program sees the folders that
+ * were saved in its `Path` when it started, and an installer that adds one
+ * later (WinGet, Scoop, Chocolatey, the Path editor) reaches only programs
+ * started after it, while closing the window leaves the app running. So on
+ * Windows each child's search path reads the saved `Path` again
+ * (`windowsSavedPath.ts`), at most once every `SAVED_PATH_REREAD_MS`, and
+ * merges it where a Mac merges the shell's answer: a program installed
+ * while the app runs is found by the next spawn or locator read.
  */
 
 export type LoginPathSource = "interactive" | "login" | "process" | "settings";
@@ -99,6 +109,46 @@ export function loginPathCapture(): LoginPathCapture | undefined {
 export function resetLoginPathForTests(): void {
   captured = undefined;
   capturing = undefined;
+  savedPath = undefined;
+}
+
+/**
+ * How long one reading of Windows' saved search path serves the spawns and
+ * locator reads after it. A reading costs no program start
+ * (`windowsSavedPath.ts`), and Settings' Intelligence tab reads the
+ * locators every ten seconds while it is open, so an install shows there
+ * within one of its reads.
+ */
+export const SAVED_PATH_REREAD_MS = 2_000;
+
+let savedPath: { readAt: number; entries: readonly string[] } | undefined;
+let savedPathMissLogged = false;
+
+/**
+ * Windows' saved `Path`, split into folders, from the newest reading. A
+ * reading Windows refused counts as no folders, so the search path is the
+ * process path as before, and is tried again after the same wait.
+ */
+function windowsSavedEntries(): readonly string[] {
+  const now = Date.now();
+  if (savedPath && now - savedPath.readAt < SAVED_PATH_REREAD_MS) return savedPath.entries;
+  const value = readWindowsSavedPath();
+  if (value === undefined && !savedPathMissLogged) {
+    savedPathMissLogged = true;
+    console.info(
+      "[host-env] Windows' saved search path could not be read; children search the process path",
+    );
+  }
+  savedPath = {
+    readAt: now,
+    entries: (value ?? "").split(win32.delimiter).filter((entry) => entry.length > 0),
+  };
+  return savedPath.entries;
+}
+
+/** One folder on a Windows search path, as Windows compares it: any case, no trailing backslash. */
+function windowsFolderKey(entry: string): string {
+  return win32.normalize(entry).replace(/\\+$/, "").toLowerCase();
 }
 
 async function runCapture(env: NodeJS.ProcessEnv): Promise<LoginPathCapture> {
@@ -140,23 +190,26 @@ export function describeCapture(result: LoginPathCapture): string {
  * precedence - then the shell's path in its own order, then the installer
  * directories it lacks, then anything left. A Dock launch's process path
  * is only system folders the shell's path already holds, so there the
- * child sees exactly what the person's terminal would.
+ * child sees exactly what the person's terminal would. `key` says when two
+ * entries name one folder: the same text by default, any case on Windows.
  */
 export function mergeSearchPath(
   loginEntries: readonly string[],
   processPath: string | undefined,
   installers: readonly string[],
+  key: (entry: string) => string = (entry) => entry,
 ): string {
   const processEntries = (processPath ?? "").split(delimiter).filter((entry) => entry.length > 0);
-  const login = new Set(loginEntries);
+  const login = new Set(loginEntries.map(key));
   const merged: string[] = [];
   const seen = new Set<string>();
   const add = (entry: string) => {
-    if (seen.has(entry)) return;
-    seen.add(entry);
+    const folder = key(entry);
+    if (seen.has(folder)) return;
+    seen.add(folder);
     merged.push(entry);
   };
-  for (const entry of processEntries) if (!login.has(entry)) add(entry);
+  for (const entry of processEntries) if (!login.has(key(entry))) add(entry);
   for (const entry of loginEntries) add(entry);
   for (const entry of installers) add(entry);
   for (const entry of processEntries) add(entry);
@@ -395,15 +448,23 @@ export function bundledGit(): BundledGit | undefined {
  * `settingsSearchPath` when a settings file named the folders), with the
  * app's git directory ahead of everything when there is one: `git` in a
  * crewmate's shell is the app's, and every other program the Mac has stays
- * visible behind it. On Windows the Git for Windows the app chose
- * (`windowsGit.ts`) adds its `cmd` folder after the rest when the path
+ * visible behind it. On Windows, Windows' saved `Path` stands where a Mac's
+ * shell answer does (`windowsSavedEntries`), and the Git for Windows the app
+ * chose (`windowsGit.ts`) adds its `cmd` folder after the rest when the path
  * lacks it, as an install made since the app started does.
  */
 export function hostPath(): string {
   const merged = withWindowsGit(
     captured?.source === "settings"
       ? settingsSearchPath(captured.entries, process.env.PATH)
-      : mergeSearchPath(captured?.entries ?? [], process.env.PATH, installerDirs(process.env)),
+      : hostPlatform() === "win32"
+        ? mergeSearchPath(
+            windowsSavedEntries(),
+            process.env.PATH,
+            installerDirs(process.env),
+            windowsFolderKey,
+          )
+        : mergeSearchPath(captured?.entries ?? [], process.env.PATH, installerDirs(process.env)),
   );
   if (!bundled) return merged;
   const rest = merged.split(delimiter).filter((entry) => entry !== bundled?.shimDir);
