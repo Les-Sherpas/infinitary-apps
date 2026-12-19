@@ -82,6 +82,14 @@ async function noFrames(when: string): Promise<void> {
   expect(frames.count - from, `frames ${when}`).toBe(0);
 }
 
+/** Resolves once the first mate's fade has ended and the frame its end asks for has run. */
+async function fadedIn(): Promise<void> {
+  const frame = document.querySelector("[data-character-frame]");
+  if (!frame) throw new Error("The home drew no first mate");
+  await Promise.all(frame.getAnimations().map((animation) => animation.finished));
+  await pageFrames(2);
+}
+
 /** Chromium's report of a window nobody can see, as a minimized or covered window's page reads it. */
 function pageHidden(hidden: boolean): void {
   if (hidden) Object.defineProperty(document, "hidden", { value: true, configurable: true });
@@ -245,9 +253,9 @@ test("the figures draw while they can be seen and run no frames while the page i
     .poll(backings, { message: "the figures draw once as the card leaves while nobody is present" })
     .not.toContain("0x0");
   picturesDrawn("once the card leaves while nobody is present");
-  // Removing the outgoing card asks the window's focus guard for a frame of
-  // its own, so the frame count starts once the stage is at rest.
-  await stageAtRest();
+  // The first mate fades back in as the card leaves; the fade's end asks the
+  // window's focus guard for a frame of its own, so the count starts after it.
+  await fadedIn();
   await noFrames("once the card leaves while nobody is present");
   bridge.push("inf:window:presence", { away: false, watched: true });
   await bothDraw("once someone is back after the card left");
