@@ -231,7 +231,8 @@ type ShellCore = {
   /**
    * Whether Settings -> Secrets is offered here (`inf:secrets:shown`,
    * docs/secrets.md): a build without protected storage has no tab and its
-   * command is not listed. False until read, and on a Mac that controls another.
+   * command is not listed. False until read; on a Mac that controls another,
+   * the first mate's computer answers it.
    */
   secretsShown: boolean;
   /**
