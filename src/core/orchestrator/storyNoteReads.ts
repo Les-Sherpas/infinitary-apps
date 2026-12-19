@@ -1,3 +1,4 @@
+import type { CardPlace } from "@shared/cardPlace";
 import { type Card, isStoryNote } from "@shared/cards";
 import { currentCheckStatus } from "@shared/checkSnapshot";
 import { currentChange, mergingClose } from "../storage/changeProjection";
@@ -10,6 +11,11 @@ import { candidateHead, standingApprovals, standingAuthorization } from "./merge
 import { storyNoteMergeReceipt } from "./settleCardFacts";
 import { contributionStatusLine, hasMergeLine, receiptMergedLine } from "./settleWords";
 import { taskContributesUpstream } from "./workShape";
+
+/** A story note held off the stack for its task's merge (INF-2533). */
+function heldForMerge(place: CardPlace | undefined): boolean {
+  return place?.place === "waiting" && place.wait.for === "merge";
+}
 
 export function heldMergeFact(
   record: TaskRecord | undefined,
@@ -30,7 +36,7 @@ export function heldMergeFact(
     card.taskId !== record.id ||
     !isStoryNote(card) ||
     (approval.card.lifecycleId && approval.card.lifecycleId !== card.lifecycleId) ||
-    cards.threads.stackHold(card.id)?.why !== "merge"
+    !heldForMerge(cards.place(card.id))
   )
     return undefined;
   const head = candidateHead(approval);

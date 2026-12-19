@@ -84,6 +84,7 @@ const stuck = [
   "axi-claude",
   "axi-mark",
   "axi-version",
+  "axi-place",
 ] as const;
 
 beforeAll(async () => {
@@ -355,6 +356,35 @@ describe("infinitary-axi", () => {
     };
     expect(listed.channels.length).toBeGreaterThan(0);
     expect(listed.channels.filter((row) => row.channel.includes("secret"))).toEqual([]);
+  });
+
+  // INF-15559: the command listed a put-aside card like any other, so a
+  // reader could not tell what the captain sees from what is put aside.
+  it("says where each card is, and lists only one place with --place", async () => {
+    const cardId = "card-stall-axi-place";
+    const { cards } = core.services.supervisor;
+    const placeOf = async (place: string) =>
+      (answer((await run(["card", "list", "--place", place, "--limit", "200"])).stdout).cards as {
+        id: string;
+        place: string;
+      }[]) ?? [];
+    expect(await placeOf("on_stack")).toContainEqual(
+      expect.objectContaining({ id: cardId, place: "on_stack" }),
+    );
+    cards.setMinimized(cardId, true);
+    try {
+      expect((await placeOf("aside")).map((row) => row.id)).toEqual([cardId]);
+      expect((await placeOf("on_stack")).map((row) => row.id)).not.toContain(cardId);
+      const shown = answer((await run(["card", "show", cardId])).stdout);
+      expect(shown.place).toBe(
+        "aside: put aside by the captain, so it is off their stack until they bring it back or its author answers on it",
+      );
+    } finally {
+      cards.setMinimized(cardId, false);
+    }
+    const unknown = await run(["card", "list", "--place", "nowhere"]);
+    expect(unknown.exitCode).toBe(2);
+    expect(unknown.stdout).toContain("No place nowhere");
   });
 
   it("changes as you, and records each change as yours from the command", async () => {

@@ -171,4 +171,6 @@ export type CardStack = {
   othersOpen(taskId: string, except: string | undefined): boolean;
   resolve: CardService["resolve"];
   ended: Pick<CardService["ended"], "has" | "get">;
+  /** Where a card stands for the captain (`CardService.place`). */
+  place: CardService["place"];
 };

@@ -8,6 +8,7 @@ import {
   NOTE_GOT_IT_LABEL,
   noteDoneOf,
 } from "@shared/cardLeave";
+import type { CardPlace, CardPlaces } from "@shared/cardPlace";
 import type { CardRevisionLinks } from "@shared/cards";
 import {
   type Card,
@@ -43,12 +44,13 @@ import { cardAskedOf } from "../tasks/taskOrigin";
 import { CardEmits, cardEmitter, FIRSTMATE_CARD_PREFIX, type OwnCardWrite } from "./cardEmit";
 import { CardEvidence, type CardInteractionEvidence } from "./cardEvidence";
 import { CardFactsRefresh } from "./cardFactsRefresh";
+import { cardPlaceOf } from "./cardPlace";
 import { cardHostMarks } from "./cardProjects";
 import { CardRelease } from "./cardRelease";
 import { CardRequiredActions } from "./cardRequiredActions";
 import { CardResolutions } from "./cardResolutions";
 import type { CardAuthorRef, CardServiceHost, CardStack, CloseOut } from "./cardStackTypes";
-import { CardStage } from "./cardStage";
+import { CardStage, stagedVersion } from "./cardStage";
 import {
   authorKey,
   type CardCaller,
@@ -69,7 +71,6 @@ import { asksAbout, reviewedTaskOf } from "./reviewCard";
 import { isRunCard, RunCards } from "./runCards";
 import { type OpenMergeAction, openMergeActionIn } from "./settleHost";
 import { seenMergeOf } from "./sinceSeen";
-import type { StackHold } from "./stackHold";
 import { StackOrder } from "./stackRanks";
 
 /**
@@ -216,6 +217,7 @@ export class CardService {
       othersOpen: (taskId, except) => this.othersOpen(taskId, except),
       resolve: (...args) => this.resolve(...args),
       ended: this.ended,
+      place: (id) => this.place(id),
     };
     this.threads = new CardThreads(host, stack);
     this.emits = new CardEmits(host, stack, this.threads, this.putOffs);
@@ -778,21 +780,7 @@ export class CardService {
   }
 
   private stageVersion(card: Card): Card {
-    const { shown: version, aside: heldAside } = this.stage.of(card);
-    const aside = !card.minimized && heldAside === true;
-    if (!version) return aside ? { ...card, minimized: true } : card;
-    const {
-      awaiting: _awaiting,
-      sentBackAt: _sentBackAt,
-      minimized: _minimized,
-      ...shown
-    } = version;
-    return {
-      ...shown,
-      ...(card.minimized || aside ? { minimized: true as const } : {}),
-      ...(card.awaiting ? { awaiting: card.awaiting } : {}),
-      ...(card.sentBackAt !== undefined ? { sentBackAt: card.sentBackAt } : {}),
-    };
+    return stagedVersion(card, this.stage.of(card));
   }
 
   /**
@@ -843,9 +831,40 @@ export class CardService {
     return this.threads.cardRead(id);
   }
 
-  /** Why the stack does not show an open card, or undefined while it does (`CardThreads`). */
-  stackHold(id: string): StackHold | undefined {
-    return this.threads.stackHold(id);
+  /**
+   * Where a card stands for the captain (`CardPlace`): the one read every
+   * agent's card read, `open-work`, the turn rules and `infinitary-axi`
+   * serve. A row takes the place of the automation card that draws it, as
+   * the last reconcile left the stack (`RunCards.showing`), so it reads as
+   * the views draw it. Undefined for a card neither open nor ended.
+   */
+  place(id: string): CardPlace | undefined {
+    return cardPlaceOf(id, {
+      open: (cardId) => this.cards.get(cardId),
+      hold: (card) => this.stage.of(card),
+      holder: (cardId) => this.runs.showing(cardId),
+      ended: (cardId) => this.ended.has(cardId),
+    });
+  }
+
+  /**
+   * Every open card's place, rows included, then every ended card's, with
+   * the rows as the stage shows them (`inf:cards:places`): the views' stack
+   * leaves rows out, so a reader that names one has nowhere else to find it.
+   */
+  places(): CardPlaces {
+    const ids = [...this.cards.keys(), ...[...this.ended.values()].map((card) => card.id)];
+    const places = [...new Set(ids)].flatMap((id) => {
+      const place = this.place(id);
+      return place ? [{ id, place }] : [];
+    });
+    const inside = new Set(
+      places.filter(({ place }) => place.place === "inside").map(({ id }) => id),
+    );
+    return {
+      places,
+      rows: inside.size > 0 ? this.snapshot().filter((card) => inside.has(card.id)) : [],
+    };
   }
 
   /** Revise or answer someone else's card (`CardThreads`). */

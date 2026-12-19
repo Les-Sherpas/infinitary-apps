@@ -31,7 +31,7 @@ source:
   "#what-an-integration-can-tell":
     "bd61cabcca4cb06f"
   "#the-infinitary-command":
-    "0b08355cc6ce93f7"
+    "0f126f1f528ab85f"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -432,6 +432,7 @@ Consulta [Automatización](/es/automation/#when-it-runs).
 El recuadro **Comando Infinitary** es para los programas que ejecutas en la computadora donde vive tu primer oficial, y para tus propios agentes de IA.
 Con un comando, pueden leer tus tarjetas y tareas y actuar sobre ellas, y hablar con tu primer oficial como tú.
 Un tripulante nunca lo recibe.
+Cada tarjeta que lista dice dónde está: delante de ti, dentro de la tarjeta de una automatización, apartada, en espera, o terminada y aún visible hasta que la cierres, para que un programa sepa qué tarjetas ves.
 
 Está desactivado hasta que lo activas.
 Cuando está activado, el recuadro muestra la línea que hay que ejecutar, con **Copiar**, y **Enlazarlo** ofrece un nombre más corto donde puede.

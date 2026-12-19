@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "card-places",
+      "kind": "fix",
+      "area": "cards",
+      "title": "Your first mate no longer calls a card on your stack when you put it aside",
+      "body": "Your first mate, your crew and the Infinitary command now read where each card is: in front of you, inside an automation's card, put aside, waiting or ended. A card inside an automation's card you put aside reads as put aside, so nobody points you to a card you cannot see.",
+      "noPicture": "Nothing in the window changes; the fix is in what your first mate, your crew and the Infinitary command read.",
+      "docsSite": ["integrations"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
