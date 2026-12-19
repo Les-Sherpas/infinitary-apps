@@ -9,7 +9,6 @@ import { APPROVED, approved, REPAIRED } from "../../../tests/helpers/crewHarness
 import { ForgeMergeUnconfirmed } from "../forge";
 import { TaskService } from "../tasks/taskService";
 import { createChangeDelivery } from "./changeDelivery";
-import type { CrewSupervisor } from "./crewSupervisor";
 
 // Integration budget (docs/test-cohorts.md): 50 sequences, each on a fresh kept merge fixture,
 // fastest of three Mac runs 7.3 s on a loaded host; five times is 40 s.
@@ -72,7 +71,7 @@ async function sentVersions(referenced: boolean, events: Event[]): Promise<strin
   h.forge.refuse = undefined;
   h.crewmate.finishPrompt();
   await tick();
-  let supervisor: CrewSupervisor = h.supervisor;
+  let supervisor = h.supervisor;
   for (const event of events) {
     if (event === "the app restarts") {
       await supervisor.disposeAll();
