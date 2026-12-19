@@ -170,6 +170,9 @@ test("the figures draw while they can be seen and run no frames while the page i
   // A page hidden and shown again while nobody is present: its canvases were
   // given back, so they draw once, with no frames, as the page shows.
   pageHidden(true);
+  await expect
+    .poll(backings, { message: "the figures give back their pixels as the page hides" })
+    .toEqual(["0x0", "0x0", "0x0"]);
   picturesGivenBack("while the page is hidden and nobody is present");
   pageHidden(false);
   await expect
