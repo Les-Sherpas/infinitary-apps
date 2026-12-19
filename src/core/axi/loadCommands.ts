@@ -50,23 +50,53 @@ function cancelled(data: LoadCancel): string {
   return `${encode({ cancelled: data.id, was: data.state, signal: data.signal })}\n${encode({ result: `${how}; ${was}. It left this computer's line and keeps no place in it.` })}\n`;
 }
 
-/** The words a background job's stop answers with: what took the signal, and how its end arrives. */
+/**
+ * The words a background job's stop answers with, once it is done: what took
+ * the signal, which of the processes it found still run, and how its end arrives.
+ */
 function jobStopped(stop: JobStop): string {
   if (stop.already)
     // i18n-exempt: a command answer served to a model in English
     return `${encode({ stopped: stop.jobId, already: true })}\n${encode({ result: "You already stopped this job; its end reaches you once, when it exits." })}\n`;
-  const groups =
-    stop.groups === 1
+  const groups = stop.windows
+    ? // i18n-exempt: a command answer served to a model in English
+      "Windows has no termination signal, so its processes were ended at once by force"
+    : stop.groups === 1
       ? // i18n-exempt: a command answer served to a model in English
         "Its process group took a termination signal"
       : // i18n-exempt: a command answer served to a model in English
         `Its process group and ${stop.groups - 1} more that programs it started lead, such as a heavy run in its own place, took a termination signal`;
   // i18n-exempt: a command answer served to a model in English
-  const unread = stop.unread
-    ? " This computer's process list could not be read, so a group a program it started leads may still run."
-    : "";
+  const killed =
+    !stop.windows && stop.signal === "KILL" ? "; what was left 5 seconds later was killed" : "";
+  const left = stop.left;
+  const processes = (count: number) =>
+    // i18n-exempt: a command answer served to a model in English
+    count === 1 ? "1 process" : `${count} processes`;
   // i18n-exempt: a command answer served to a model in English
-  return `${encode({ stopped: stop.jobId, signal: "TERM", groups: stop.groups })}\n${encode({ result: `${groups}; whatever is left of them 5 seconds later is killed.${unread} Its end reaches you once, as a job you stopped.` })}\n`;
+  const unknown = "whether any of its processes still runs is unknown";
+  const after = stop.unread
+    ? // i18n-exempt: a command answer served to a model in English
+      ` This computer's process list could not be read, so a group a program it started leads may not have taken the signal, and ${unknown}.`
+    : !left
+      ? // i18n-exempt: a command answer served to a model in English
+        ` This computer's process list could not be read${stop.found === undefined ? "" : " after the stop"}, so ${unknown}.`
+      : left.length === 0
+        ? // i18n-exempt: a command answer served to a model in English
+          ` None of the ${processes(stop.found ?? 0)} it found still runs.`
+        : // i18n-exempt: a command answer served to a model in English
+          ` ${left.length} of the ${processes(stop.found ?? left.length)} it found still ${left.length === 1 ? "runs, process" : "run, processes"} ${left.join(", ")}.`;
+  // i18n-exempt: a command answer served to a model in English
+  const end = left?.length
+    ? " Its end reaches you once, as a job you stopped, which may wait until they end."
+    : " Its end reaches you once, as a job you stopped.";
+  const table = {
+    stopped: stop.jobId,
+    signal: stop.signal,
+    groups: stop.groups,
+    ...(left?.length ? { left } : {}),
+  };
+  return `${encode(table)}\n${encode({ result: `${groups}${killed}.${after}${end}` })}\n`;
 }
 
 /**
@@ -134,7 +164,7 @@ export function loadAxi(
       cancel: {
         usage: "cancel <id>",
         description:
-          "Stop one of this task's own runs, waiting or running, by the id the bare command lists, or one of this task's own background jobs whose start named this command, by the id it gave: its whole process group takes a termination signal, and a kill if it is still there 5 seconds later. A job's stop reaches the groups of the programs it started too, and its end reaches you once, as a job you stopped. A run or job of another task reads as none at all.",
+          "Stop one of this task's own runs, waiting or running, by the id the bare command lists, or one of this task's own background jobs whose start named this command, by the id it gave: its whole process group takes a termination signal, and a kill if it is still there 5 seconds later. A job's stop reaches the groups of the programs it started too, answers once they have ended, naming any process it found still running, and its end reaches you once, as a job you stopped. A run or job of another task reads as none at all.",
         flags: {},
         run: async (args, connection) => {
           const [hold, ...rest] = args.positional;

@@ -253,6 +253,45 @@ describe("the isolated task AXI runtime", () => {
     expect(CREWMATE_LOAD_LINE).not.toContain("measured processor load");
   });
 
+  // #2088: a background job's stop said whatever was left of it would be
+  // killed, though on Windows a nested run's programs ran on. It answers once
+  // it is done, naming by number each process it found that still runs.
+  it("names the processes a background job's stop found still running", async () => {
+    const tool = loadAxi("1.0.0", async () => ({
+      call: async () => ({
+        kind: "answer" as const,
+        answer: {
+          data: {
+            job: {
+              jobId: "30d411a0",
+              already: false,
+              groups: 2,
+              signal: "KILL",
+              found: 5,
+              left: [8424, 7812],
+            },
+          },
+        },
+      }),
+    }));
+    process.exitCode = 0;
+    let text = "";
+    await runTaskAxiCli(tool, ["cancel", "30d411a0"], {
+      write: (chunk) => {
+        text += chunk;
+      },
+    });
+    expect(process.exitCode).toBe(0);
+    expect(decode(text)).toEqual({
+      stopped: "30d411a0",
+      signal: "KILL",
+      groups: 2,
+      left: [8424, 7812],
+      result:
+        "Its process group and 1 more that programs it started lead, such as a heavy run in its own place, took a termination signal; what was left 5 seconds later was killed. 2 of the 5 processes it found still run, processes 8424, 7812. Its end reaches you once, as a job you stopped, which may wait until they end.",
+    });
+  });
+
   // INF-10718 finding 6: crewmates ran `infinitary-stops-axi list` 51 times
   // and 49 were refused with only "Run `--help`". An unknown command names the
   // real commands, the closest one and what the bare command shows; `list`
