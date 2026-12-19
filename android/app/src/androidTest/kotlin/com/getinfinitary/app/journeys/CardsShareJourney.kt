@@ -7,6 +7,8 @@ import androidx.test.uiautomator.Direction
 import androidx.test.uiautomator.UiObject2
 import androidx.test.uiautomator.Until
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -54,7 +56,12 @@ class CardsShareJourney : CardBodyJourney() {
         device.pressBack()
         requireVisible(By.res("share-sheet"), "the Share sheet after Android's share sheet closed")
         requireLinks(1, "Create link")
-        assertEquals("the link's version after Create link", 1, links().getJSONArray("versions").getInt(0))
+        val created = links()
+        assertEquals("the link's version after Create link", 1, created.getJSONArray("versions").getInt(0))
+        // The title as shared holds the hidden word's place, so a Create link that dropped Hide words fails here.
+        val shared = created.getJSONArray("titles").getString(0)
+        assertFalse("Create link shared the hidden word: $shared", shared.contains("group"))
+        assertTrue("Create link shared another title: $shared", shared.contains("How often"))
         inSheet("share-sheet", By.res("share-close"), "Close").click()
         waitForGone(By.res("share-sheet"))
 
@@ -95,7 +102,8 @@ class CardsShareJourney : CardBodyJourney() {
             fail("Update link sent no second version: ${links()}\n${dump()}")
         }
         requireLinks(1, "Update link")
-        inSheet("share-sheet", By.res("share-end"), "End link").click()
+        // The sheet holds End link off while Update link's answer is on its way.
+        inSheet("share-sheet", By.res("share-end").enabled(true), "End link once Update link was answered").click()
         requireVisible(By.res("share-create"), "Create link once the link ended")
         requireLinks(0, "End link")
     }

@@ -57,6 +57,11 @@ extension PhoneJourney {
         let opened = try await home("share-card-links", method: "GET")
         XCTAssertEqual(opened["open"] as? Int, 1, "The computer holds no open link after Create link")
         XCTAssertEqual(opened["versions"] as? [Int], [1])
+        // The title as shared holds the hidden word's place, so a Create link that dropped Hide words fails here.
+        let titles = opened["titles"] as? [String] ?? []
+        XCTAssertEqual(titles.count, 1, "The computer's link has no title: \(opened)")
+        XCTAssertFalse(titles.contains { $0.contains("group") }, "Create link shared the hidden word: \(titles)")
+        XCTAssertTrue(titles.allSatisfy { $0.contains("How often") }, "Create link shared another title: \(titles)")
         tapOnPhone(app.buttons["share-close"])
         XCTAssertTrue(create.waitForAbsence(timeout: 10), app.debugDescription)
 
@@ -112,18 +117,28 @@ extension PhoneJourney {
         XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "enabled == true"), object: update, timeout: 20), .completed,
                        "Update link stayed off after a word was hidden\n\(app.debugDescription)")
         tapOnPhone(update)
-        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "enabled == false"), object: update, timeout: 30), .completed,
-                       "Update link never finished\n\(app.debugDescription)")
-        let updated = try await home("share-card-links", method: "GET")
-        XCTAssertEqual(updated["open"] as? Int, 1, "Update link left no open link")
-        XCTAssertEqual(updated["versions"] as? [Int], [2], "Update link sent no second version")
+        try await waitForVersions([2], "Update link")
 
-        // End link leaves no link open.
+        // End link leaves no link open. The sheet holds End link off while Update link's answer is on its way.
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "enabled == true"), object: end, timeout: 30), .completed,
+                       "End link stayed off after Update link\n\(app.debugDescription)")
         tapOnPhone(end)
         XCTAssertTrue(app.buttons["share-create"].waitForPresence(timeout: 20), "End link left the link\n\(app.debugDescription)")
         let ended = try await home("share-card-links", method: "GET")
         XCTAssertEqual(ended["open"] as? Int, 0, "The computer still holds an open link after End link")
         tapOnPhone(app.buttons["share-close"])
+    }
+
+    /// The computer's one open link for the card, waited for until it holds `versions`.
+    private func waitForVersions(_ versions: [Int], _ after: String) async throws {
+        let deadline = Date().addingTimeInterval(30)
+        var links = try await home("share-card-links", method: "GET")
+        while links["versions"] as? [Int] != versions && Date() < deadline {
+            try await Task.sleep(for: .milliseconds(250))
+            links = try await home("share-card-links", method: "GET")
+        }
+        XCTAssertEqual(links["open"] as? Int, 1, "\(after) left no open link")
+        XCTAssertEqual(links["versions"] as? [Int], versions, "\(after) left the link at \(links)")
     }
 
     /// Types `word` into the Share sheet's Hide words and sends it with Return, then waits for it among the hidden words.

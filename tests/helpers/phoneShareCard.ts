@@ -80,7 +80,7 @@ export function phoneShareControls(core: Core, address: () => string) {
     },
     /**
      * The card's links that are still open, which End link on the phone leaves empty, with the version each holds, which
-     * Update link on the phone raises by one.
+     * Update link on the phone raises by one, and the title each was shared with, which leaves out the words hidden.
      */
     async links() {
       const links = (await core.dispatch("inf:card-links:get", [])).links.filter(
@@ -90,6 +90,7 @@ export function phoneShareControls(core: Core, address: () => string) {
         open: links.length,
         urls: links.map((shared) => shared.url),
         versions: links.map((shared) => shared.version),
+        titles: links.map((shared) => shared.title),
       };
     },
     /** The test home's request for each step; another request answers nothing. */
