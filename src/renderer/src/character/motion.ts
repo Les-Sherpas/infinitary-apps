@@ -35,9 +35,9 @@ export function onFiguresSeenChange(followsCards: boolean, listener: () => void)
 }
 
 /**
- * Gives back a canvas's pixels while its figure cannot be seen: three
- * full-window pictures nobody sees otherwise stay in the page and the GPU
- * process. Its first frame seen sizes the canvas again and draws whole; that
+ * Gives back a canvas's pixels while its figure cannot be seen: the crew's
+ * two layers are each about the size of the window, and nobody sees them
+ * otherwise held in the page and the GPU process. Its first frame seen sizes the canvas again and draws whole; that
  * frame is an animation frame, which runs before the page paints, so the
  * canvas never shows blank.
  */
