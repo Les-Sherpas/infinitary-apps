@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "phone-places-batch-lanes-docs",
+      "reason": "Documentation only: the phone page now says the phone check's Mac places share work with main's and crew requests' desktop journeys and the merge batch's last desktop journeys group, since the batch's other Mac lanes run on GitHub's Macs; nothing a person using the app notices."
+    }
+  ]
+}
