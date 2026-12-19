@@ -405,7 +405,8 @@ A bridged call, its answers and its refusals, a page notice drained into its ans
 
 ### Under a sandbox policy
 
-A Claude Code policy whose sandbox lets no command out (`sandbox.enabled: true` with `sandbox.allowUnsandboxedCommands: false`) runs every command in the client's sandbox, in auto mode and in bypass, and the sandbox refuses the launcher's call to the task channel on 127.0.0.1, so no command a Claude crewmate's shell runs reaches the app.
+A Claude Code policy whose sandbox lets no command out (`sandbox.enabled: true` with `sandbox.allowUnsandboxedCommands: false`) requires every command to run in the client's sandbox, in auto mode and in bypass, and the sandbox refuses the launcher's call to the task channel on 127.0.0.1, so no command a Claude crewmate's shell runs reaches the app.
+Where the sandbox cannot start, such as on Linux without bubblewrap or on a platform it does not support, and the policy leaves `sandbox.failIfUnavailable` unset, its default, the client warns and runs commands unsandboxed: the shell then reaches the app as well, and the tool below is still served with its line and its refusals.
 The session reads those two keys with the rest of the policy at each client start (`sandboxesCommands`, `claudeModePolicy`), and a crewmate whose shell has a task channel is served one more tool, `app_command` (`crewCommandTool`, `src/core/axi/crewCommandTool.ts`), the first mate's tool's name, with one more line in its instructions saying to run the app's commands there and never in its shell (`CREW_COMMAND_LINE`); a resumed conversation keeps its first instructions, and the tool's description says the same.
 The app passes no sandbox setting to make room for it: no `excludedCommands` and no `allowLocalBinding` (`docs/harness-policies.md`).
 

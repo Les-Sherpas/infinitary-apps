@@ -26,10 +26,14 @@ export type ClaudeModePolicy = {
   clientHooks?: readonly string[];
   /**
    * `sandbox.enabled: true` with `sandbox.allowUnsandboxedCommands: false`:
-   * the client runs every command in its sandbox with no way out, and the
-   * sandbox refuses a command's call to the task channel on 127.0.0.1, so a
-   * crewmate's commands reach the app only through its command tool
-   * (`crewCommandTool`, docs/axi-commands.md, "Under a sandbox policy").
+   * the policy requires every command to run in the client's sandbox with no
+   * way out, and the sandbox refuses a command's call to the task channel on
+   * 127.0.0.1, so a crewmate's commands reach the app only through its
+   * command tool (`crewCommandTool`, docs/axi-commands.md, "Under a sandbox
+   * policy"). Where the sandbox cannot start (no bubblewrap on Linux, an
+   * unsupported platform) and `sandbox.failIfUnavailable` is unset, its
+   * default, the client warns and runs commands unsandboxed: the shell then
+   * reaches the app too, and the tool is served alike.
    */
   sandboxesCommands?: true;
 };

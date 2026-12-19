@@ -51,7 +51,7 @@ Before each client starts, the session reads the managed tier with the client li
 | `permissions.disableAutoMode: "disable"`, or `disableAutoMode: "disable"` at the top level | Auto mode |
 | `allowManagedPermissionRulesOnly: true` | Every permission rule not in the managed tier, the app's own `mcp__infinitary` allow rule among them |
 
-It keeps the sandbox's `enabled` and `allowUnsandboxedCommands` too, which turn no mode off: `true` and `false` mean the client runs every command in its sandbox with no way out (`sandboxesCommands`).
+It keeps the sandbox's `enabled` and `allowUnsandboxedCommands` too, which turn no mode off: `true` and `false` mean the policy requires every command to run in the client's sandbox with no way out (`sandboxesCommands`); where the sandbox cannot start, such as on Linux without bubblewrap or on a platform it does not support, and the policy leaves `sandbox.failIfUnavailable` unset, its default, the client warns and runs commands unsandboxed instead.
 
 The session then asks for the mode its role takes under the policy (`claudeRequestedMode`): bypass when allowed, otherwise auto mode for a crewmate, and ask-first mode for the first mate and the question unless the policy accepts only its own rules.
 A crewmate asks for the same mode whatever Crew actions is, since the action gate decides each of its calls in every client mode (`docs/action-gate.md`, "Claude"):

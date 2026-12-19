@@ -21,24 +21,25 @@ import {
 } from "./names";
 
 /**
- * A Claude crewmate's command tool under a Claude Code policy that runs every
- * command in the client's sandbox with no way out (docs/axi-commands.md,
- * "Under a sandbox policy"). That sandbox refuses the launcher's call to the
- * task channel on 127.0.0.1, so the crewmate is served this tool, which
- * takes the same lines and sends each command to the same channel from the
- * app's own process, as the launcher would: the same command tables, help,
- * checks and answers, one set of commands. It starts no program, and takes
- * no command that would have the app start one outside the client's
- * sandbox: a stop, a protected secret run, a bring that runs its source or
- * a page's start, nor the load wrapper's run or its requests about its
- * program's process group.
+ * A Claude crewmate's command tool under a Claude Code policy that requires
+ * every command to run in the client's sandbox with no way out
+ * (docs/axi-commands.md, "Under a sandbox policy"). That sandbox refuses the
+ * launcher's call to the task channel on 127.0.0.1, so the crewmate is
+ * served this tool, which takes the same lines and sends each command to
+ * the same channel from the app's own process, as the launcher would: the
+ * same command tables, help, checks and answers, one set of commands. It
+ * starts no program, and takes no command that would have the app start one
+ * outside the client's sandbox: a stop, a protected secret run, a bring
+ * that runs its source or a page's start, nor the load wrapper's run or its
+ * requests about its program's process group.
  */
 
 /** How the tool is named to a Claude crewmate's model. */
 export const CREW_COMMAND_TOOL = `${CLAUDE_SEAT_TOOL_PREFIX}${APP_COMMAND_TOOL_NAME}`;
 
 // i18n-exempt: served to a crewmate's model in English
-const SANDBOXED = "A Claude Code policy on this computer runs every command in its sandbox";
+const SANDBOXED =
+  "A Claude Code policy on this computer requires every command to run in its sandbox";
 
 // i18n-exempt: served to a crewmate's model in English
 export const CREW_COMMAND_LINE = `${SANDBOXED}, which cannot reach Infinitary: run each line of the app's commands your instructions list through ${CREW_COMMAND_TOOL}, never your shell; it takes the same lines.`;
@@ -271,12 +272,12 @@ export function crewCommandTool(shell: TaskShell, cwd: string): BoundTool {
 }
 
 /**
- * A crewmate's spec as a client whose policy sandboxes every command serves
- * it: its tools and the command tool, and its instructions with the line
- * saying to run its commands there. A spec whose shell has no task channel
- * has no commands to carry, and stays as it is. The command tool's long
- * answers go to the task's temporary folder as its other tools' do
- * (docs/claude-client.md), since it is added after they were served.
+ * A crewmate's spec as a client whose policy requires its sandbox for every
+ * command serves it: its tools and the command tool, and its instructions
+ * with the line saying to run its commands there. A spec whose shell has no
+ * task channel has no commands to carry, and stays as it is. The command
+ * tool's long answers go to the task's temporary folder as its other tools'
+ * do (docs/claude-client.md), since it is added after they were served.
  */
 export function sandboxedCrewSpec(spec: SessionSpec): SessionSpec {
   const shell = spec.shell;
