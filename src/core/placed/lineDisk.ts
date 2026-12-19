@@ -12,11 +12,12 @@ export const LINE_DISK_MAX_AGE_MS = 60_000;
 /**
  * The free space a computer's heavy-run line holds new runs by (docs/heavy-runs.md,
  * "A disk filling"): each read volume's free bytes, the tasks whose working copy it
- * holds (or whose task folder, for a task with no working copy listed), and whether it
- * holds the work area, which stands for a task the reading lists nowhere.
+ * holds (or whose task folder, for a task with no working copy listed), and which of the
+ * app's own areas it holds, which stand for a task the reading lists nowhere yet, such as
+ * one whose folders are still being placed.
  */
 export type LineDisk = {
-  volumes: { freeBytes: number; work: boolean; tasks: string[] }[];
+  volumes: { freeBytes: number; work: boolean; taskArea?: boolean; tasks: string[] }[];
 };
 
 export function lineDiskOf(read: VolumeRead): LineDisk {
@@ -39,17 +40,23 @@ export function lineDiskOf(read: VolumeRead): LineDisk {
       return {
         freeBytes: volume.freeBytes,
         work: here.some(({ location }) => location.kind === "work-area"),
+        taskArea: here.some(({ location }) => location.kind === "task-area"),
         tasks: [...tasks],
       };
     }),
   };
 }
 
-/** The free bytes of the volume holding the task's work, else the work area's; none when unread. */
+/**
+ * The free bytes of the volume holding the task's work, else the work area's, else the
+ * task area's, else the app's own data's; none when no volume was read.
+ */
 export function lineDiskFree(disk: LineDisk, taskId: string): number | undefined {
   return (
     disk.volumes.find((volume) => volume.tasks.includes(taskId)) ??
-    disk.volumes.find((volume) => volume.work)
+    disk.volumes.find((volume) => volume.work) ??
+    disk.volumes.find((volume) => volume.taskArea) ??
+    disk.volumes[0]
   )?.freeBytes;
 }
 

@@ -126,6 +126,16 @@ describe("the heavy-run line's disk hold", () => {
     expect(f.state("B")?.diskFreeBytes).toBeUndefined();
   });
 
+  // Found in the app: a task's run asks before the disk watch has placed its folders,
+  // and a fresh home may have no work area folder yet, so only the app's data was read.
+  it("holds a task the reading lists nowhere by the app's own disk when no work area was read", async () => {
+    const f = setup();
+    f.line.observeDisk({ volumes: [{ freeBytes: 6 * GIB, work: false, tasks: [] }] });
+    await f.line.forTask("A").claim({ pid: pid(0), demand });
+    f.line.observe(reading, null);
+    expect(f.state("A")).toMatchObject({ state: "waiting", diskFreeBytes: 6 * GIB });
+  });
+
   it("holds nothing on a disk reading older than a minute", async () => {
     const f = setup();
     f.line.observeDisk(disk(undefined, 6 * GIB));

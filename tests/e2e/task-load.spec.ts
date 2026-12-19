@@ -1,4 +1,4 @@
-import { existsSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { HERE } from "../../src/shared/deviceNames";
@@ -130,6 +130,22 @@ test("a declared run waits for disk space while its disk reads under 10 GiB", as
   let work: string | undefined;
   try {
     const { page } = app;
+    // The line holds nothing before its first disk reading, so the task starts once the
+    // home has read its disk.
+    await expect
+      .poll(
+        async () => {
+          const view = await page.evaluate(() =>
+            window.infinitary.plugins.read("computers.resources", {}),
+          );
+          const reading = view.computers.find((computer) => computer.computerId === null)?.reading;
+          return reading?.status === "fresh"
+            ? reading.observation.disk?.volumes[0]?.freeBytes
+            : undefined;
+        },
+        { timeout: 30_000 },
+      )
+      .toBe(6 * 1024 ** 3);
     await promptInput(page).fill(`${SPAWN_PROMPT_MARKER} ${LOAD_RUN_MARKER}`);
     await promptInput(page).press("Enter");
     const key = await taskKey(page, LOAD_RUN_MARKER);
@@ -166,7 +182,39 @@ test("a declared run waits for disk space while its disk reads under 10 GiB", as
     await expect(row).toHaveText(loadRunWords(waiting, HERE.this));
     await expect(row).toContainText("waiting for disk space · 6.00 GB free");
   } finally {
+    // The held run never starts, so its waiting wrapper's group is ended here, by the
+    // group the line saved, before the app closes.
+    const groups = readHeldGroups(app.userDataDir);
+    for (const group of groups) {
+      try {
+        process.kill(-group, "SIGTERM");
+      } catch {
+        // Already gone.
+      }
+    }
+    await expect.poll(() => groups.filter(alive)).toEqual([]);
     if (work) writeFileSync(join(work, LOAD_RUN_RELEASE), "done");
     await app.close();
   }
 });
+
+/** The process groups the app's own load line saved for its runs (`load/holds.json`). */
+function readHeldGroups(userDataDir: string): number[] {
+  try {
+    const held = JSON.parse(readFileSync(join(userDataDir, "load", "holds.json"), "utf8")) as {
+      pid: number;
+    }[];
+    return held.map((run) => run.pid);
+  } catch {
+    return [];
+  }
+}
+
+function alive(group: number): boolean {
+  try {
+    process.kill(-group, 0);
+    return true;
+  } catch {
+    return false;
+  }
+}

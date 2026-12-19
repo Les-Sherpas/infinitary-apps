@@ -250,7 +250,7 @@ Starting and placing work do not depend on disk readings; the heavy-run line hol
 #### The line holds new runs on a low disk
 
 While the volume holding a task's work reads under the 10 GiB floor, the floor the pause below uses (`DISK_BRAKE_FLOOR_BYTES`, the captain's pick on the Dec 17 session audit), that computer's line starts none of the task's waiting runs.
-The task's work is its working copy, or its task folder when it has none listed; a run of a task the reading lists nowhere reads the volume holding the work area.
+The task's work is its working copy, or its task folder when it has none listed; a run of a task the reading lists nowhere yet, such as one whose folders are still being placed, reads the volume holding the work area, else the task area, else the app's own data.
 Each computer's line reads its own disks: the sampler hands every disk reading, full or disk-only, to its line (`diskObserved`, `lineDiskOf` in `src/core/placed/lineDisk.ts`), with the folders each volume holds (`placed` on the volume reader's round).
 A disk reading older than a minute (`LINE_DISK_MAX_AGE_MS`), or none, holds nothing, so a computer whose disk cannot be read starts runs as before.
 A held run keeps its place and holds back no run whose task works on another volume; once its disk reads at or above the floor, it starts in its usual order, judged for room as any run.
