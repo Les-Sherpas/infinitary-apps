@@ -716,11 +716,13 @@ export class DecisionStore {
       params.push(...options.taskIds);
     }
     if (options.chosen) where.push("provider IS NOT NULL");
-    const rows = this.db
-      .prepare(
-        `SELECT ${ROUTING_COLUMNS} FROM decisions WHERE ${where.join(" AND ")} ORDER BY at ASC, id ASC`,
-      )
-      .all(...params) as RoutingRow[];
+    // Each count of task ids keeps a statement of its own; the callers ask
+    // for one task or every one. A `json_each` list would keep one statement
+    // but sorts every read in a temporary tree instead of seeking the index.
+    const rows = prepared(
+      this.db,
+      `SELECT ${ROUTING_COLUMNS} FROM decisions WHERE ${where.join(" AND ")} ORDER BY at ASC, id ASC`,
+    ).all(...params) as RoutingRow[];
     return rows.map(fromRoutingRow);
   }
 

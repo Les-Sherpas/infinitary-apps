@@ -19,6 +19,7 @@ import { throughNow } from "../askedFromTheCommand";
 import type { MessageFile } from "../overflow";
 import { MESSAGE_COLUMNS, type MessageRow, messageOf, withWords } from "./cardThreadRows";
 import type { AppDatabase } from "./db";
+import { prepared } from "./statements";
 
 /** One card's thread, counted, with its newest message (the context section). */
 export type ThreadSummary = { cardId: string; count: number; last: CardMessage };
@@ -193,9 +194,10 @@ export class CardThreadStore {
    * it was sent with beside his words (`CardMessage.answers`).
    */
   messages(cardId: string): CardMessage[] {
-    const rows = this.db
-      .prepare(`SELECT ${MESSAGE_COLUMNS} FROM card_messages m WHERE m.card_id = ? ORDER BY m.id`)
-      .all(cardId) as MessageRow[];
+    const rows = prepared(
+      this.db,
+      `SELECT ${MESSAGE_COLUMNS} FROM card_messages m WHERE m.card_id = ? ORDER BY m.id`,
+    ).all(cardId) as MessageRow[];
     return rows.map(messageOf);
   }
 
@@ -258,12 +260,11 @@ export class CardThreadStore {
    * `upTo` when a reader pages from a fixed cut (`TaskTimeline`).
    */
   messagesForTask(taskId: string, upTo = Number.MAX_SAFE_INTEGER): CardMessage[] {
-    const rows = this.db
-      .prepare(
-        `SELECT ${MESSAGE_COLUMNS} FROM card_messages m
+    const rows = prepared(
+      this.db,
+      `SELECT ${MESSAGE_COLUMNS} FROM card_messages m
          WHERE m.card_id IN (SELECT id FROM cards WHERE task_id = ?) AND m.id <= ? ORDER BY m.id`,
-      )
-      .all(taskId, upTo) as MessageRow[];
+    ).all(taskId, upTo) as MessageRow[];
     return rows.map(messageOf);
   }
 

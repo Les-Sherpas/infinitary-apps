@@ -276,13 +276,12 @@ export class TaskEventStore {
   }
 
   listConcerning(taskId: string): ConcernedTaskEvent[] {
-    const rows = this.db
-      .prepare(
-        `SELECT e.*, c.relation AS relation, c.via AS via FROM task_event_concerns c
+    const rows = prepared(
+      this.db,
+      `SELECT e.*, c.relation AS relation, c.via AS via FROM task_event_concerns c
          JOIN task_events e ON e.id = c.event_id
          WHERE c.task_id = ? ORDER BY e.at, e.id`,
-      )
-      .all(taskId) as (Row & { relation: TaskConcernRelation; via: string | null })[];
+    ).all(taskId) as (Row & { relation: TaskConcernRelation; via: string | null })[];
     return rows.map((row) => ({ ...fromRow(row), relation: row.relation, via: row.via }));
   }
 
@@ -962,9 +961,10 @@ export class TaskEventStore {
   }
 
   listFor(taskId: string): TaskEvent[] {
-    const rows = this.db
-      .prepare("SELECT * FROM task_events WHERE task_id = ? ORDER BY at, id")
-      .all(taskId) as Row[];
+    const rows = prepared(
+      this.db,
+      "SELECT * FROM task_events WHERE task_id = ? ORDER BY at, id",
+    ).all(taskId) as Row[];
     return rows.map(fromRow);
   }
 

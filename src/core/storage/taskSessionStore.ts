@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import { basename } from "node:path";
 import { z } from "zod";
 import type { AppDatabase } from "./db";
+import { prepared } from "./statements";
 
 /** One conversation, independent of the task's mutable resume pointer. */
 export const taskSessionSchema = z.object({
@@ -82,11 +83,10 @@ export class TaskSessionStore {
 
   observations(taskId: string): TaskSessionObservationRecord[] {
     if (!this.hasObservations()) return [];
-    return this.db
-      .prepare(
-        "SELECT seq, id, task_id AS taskId, conversation, file, computer, device_id, provider, model, account_id, began, observed_at FROM task_session_observations WHERE task_id = ? ORDER BY seq",
-      )
-      .all(taskId) as TaskSessionObservationRecord[];
+    return prepared(
+      this.db,
+      "SELECT seq, id, task_id AS taskId, conversation, file, computer, device_id, provider, model, account_id, began, observed_at FROM task_session_observations WHERE task_id = ? ORDER BY seq",
+    ).all(taskId) as TaskSessionObservationRecord[];
   }
 
   observation(id: string): TaskSessionObservationRecord | undefined {

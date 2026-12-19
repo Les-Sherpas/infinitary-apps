@@ -111,6 +111,7 @@ import { z } from "zod";
 import { runbookStateSchema } from "../../shared/runbooks";
 import { type SeatDigestEntry, seatDigestEntrySchema } from "../orchestrator/seatDigest";
 import type { AppDatabase } from "./db";
+import { prepared } from "./statements";
 
 const personalSeenSchema = z.object({ version: z.string(), since: z.number() });
 
@@ -320,11 +321,11 @@ export class SettingsStore {
   ) {}
 
   private has(key: string): boolean {
-    return this.db.prepare("SELECT 1 FROM settings WHERE key = ?").get(key) !== undefined;
+    return prepared(this.db, "SELECT 1 FROM settings WHERE key = ?").get(key) !== undefined;
   }
 
   private get(key: string): unknown {
-    const row = this.db.prepare("SELECT value FROM settings WHERE key = ?").get(key) as
+    const row = prepared(this.db, "SELECT value FROM settings WHERE key = ?").get(key) as
       | { value: string }
       | undefined;
     if (!row) return undefined;

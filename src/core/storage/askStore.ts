@@ -604,9 +604,10 @@ export class AskStore {
 
   /** The asks that first attached to a task, oldest first. */
   listFor(taskId: string): AskRecord[] {
-    const rows = this.db
-      .prepare("SELECT * FROM captain_asks WHERE task_id = ? ORDER BY at, rowid")
-      .all(taskId) as Row[];
+    const rows = prepared(
+      this.db,
+      "SELECT * FROM captain_asks WHERE task_id = ? ORDER BY at, rowid",
+    ).all(taskId) as Row[];
     return rows.map(fromRow);
   }
 
