@@ -239,16 +239,18 @@ describe("the sign-in card a waiting task raised", () => {
     expect(signInCard(ctx)?.title).toBe("Sign in to GitHub again");
   });
 
-  // The rule as one sentence: the card is up exactly while some open task
-  // waits for the sign-in or GitHub refused the one on file, and it asks to
-  // sign in again exactly when GitHub refused. Checked on every order of up
-  // to BOUND events over two tasks, each event one the app really sees.
+  // The rule as one sentence: the card is down whenever no open task waits
+  // for the sign-in and GitHub has not refused the one on file, and while it
+  // is up it asks to sign in again exactly when GitHub refused that one.
+  // Checked on every order of up to BOUND events over two tasks, each event
+  // one the app really sees. None of them signs out, so the walk also checks
+  // the card is up while a task waits; a sign-out takes it down even then.
   it("walks every order of events up to the bound", () => {
     expect(ORDERS).toHaveLength(ORDERS_AT_BOUND);
   });
 
   it.each(OPENINGS)(
-    "is up exactly while a task waits or GitHub refused the sign-in, over every order opening %s",
+    "with no sign-out, is up exactly while a task waits or GitHub refused the sign-in, over every order opening %s",
     async (first) => {
       const ctx = setup(fakeCrewmate());
       for (const events of ORDERS.filter((events) => opening(events) === first)) {
