@@ -20,8 +20,10 @@ import {
 } from "../codex/savedResets";
 import { signInsReport } from "../computers/signInsReport";
 import { contractChange, listsChange } from "../connection/contractChanges";
+import { sealedSignInValues } from "../forge/signInValues";
 import type { HostKeychain } from "../host";
 import type { AuthInteractionBridge } from "../pi/piAuth";
+import type { SecretCustody } from "../secrets/custody";
 import {
   type ComputerAccounts,
   type ComputerAccountsOptions,
@@ -625,6 +627,13 @@ export async function startSignIns(options: {
   forges?: (options: ComputerForgesOptions) => HeldForges;
   /** The contract changes its home listed (`SignInHostOptions.homeChanges`). */
   homeChanges?: () => readonly string[] | null | undefined;
+  /**
+   * This computer's native custody, the standby lock's: its sign-ins' tokens
+   * are sealed under a key it keeps (docs/helper.md, "Its own sign-ins").
+   * Absent where this computer has no native store, and each file keeps its
+   * own token, as before.
+   */
+  custody?: SecretCustody;
 }): Promise<HeldSignIns> {
   let host: SignInHost | undefined;
   const version = options.appVersion ?? "0.0.0";
@@ -646,6 +655,7 @@ export async function startSignIns(options: {
     // A sign-in made or gone, or its health, is news to the home.
     onChange: () => void host?.report(),
     log: options.log,
+    ...(options.custody ? { values: sealedSignInValues(options.custody) } : {}),
   });
   host = new SignInHost({
     accounts,

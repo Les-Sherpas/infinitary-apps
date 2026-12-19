@@ -20,6 +20,7 @@ import type { LoadLine } from "../placed/loadLine";
 import type { ShellGroups } from "../placed/shellGroups";
 import type { AwakePort } from "../placed/stayAwake";
 import type { ManagedPolicyOwner } from "../policy/managedPolicy";
+import type { SecretCustody } from "../secrets/custody";
 import type { SessionFactories } from "../session/session";
 import type { StandbyLockHost } from "../standby/lock";
 import type { ClientTailscaleDialer } from "../tailscale/clientDialer";
@@ -241,6 +242,8 @@ export type StartHelperOptions = {
     log: (line: string) => void;
     keychain?: HostKeychain;
     homeChanges?: () => readonly string[] | null | undefined;
+    /** This computer's native custody, the standby lock's, which its sign-ins' sealing key lives in. */
+    custody?: SecretCustody;
   }) => Promise<HeldSignIns>;
   /**
    * This computer's own lock for the first mate's secrets kept with its copy

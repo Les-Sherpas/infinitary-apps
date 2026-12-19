@@ -21,7 +21,7 @@ source:
   "#move-secrets-from-another-tool":
     "7d70b65ca7f3fe05"
   "#keys-for-your-integrations":
-    "c72fde7454e5ffb9"
+    "e33fcbf98aab9345"
   "#use-history-and-backups":
     "df0aac666d890d79"
   "#when-your-computer-cannot-confirm-you":
@@ -208,7 +208,7 @@ Wenn dieser Befehl einen Schlüssel braucht, den Geheimnisse aufbewahrt, bestät
 
 ## Schlüssel für deine Integrationen {#keys-for-your-integrations}
 
-Wenn du dich in Einstellungen → **Integrationen** bei Google oder bei einem MCP-Server anmeldest oder einen MCP-Server mit Schlüsseln hinzufügst, bewahrt Infinitary diese Schlüssel in Geheimnisse auf.
+Wenn du dich in Einstellungen → **Integrationen** bei Google, GitHub, GitLab, Bitbucket oder einem MCP-Server anmeldest oder einen MCP-Server mit Schlüsseln hinzufügst, bewahrt Infinitary diese Schlüssel in Geheimnisse auf.
 Auch das Geheimnis des Google-Clients, den du dort einrichtest, bewahrt es auf.
 Geheimnisse listet sie mit **In Integrationen verwalten** statt Ersetzen und Vergessen auf.
 Der Schlüssel eines Servers bietet auch **Wert kopieren** an; der Eintrag einer Anmeldung nicht.

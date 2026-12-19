@@ -2310,6 +2310,12 @@
 "integrationsConnectOfferNotNow" = "Pas maintenant";
 "integrationsConnectOfferOpen" = "Ouvrez Intégrations pour vous connecter à %1$@.";
 "integrationsConnectOfferTitle" = "Connecter %1$@";
+"integrationsForgeSignInKeyLabel" = "Connexion %2$@ : %1$@";
+"integrationsForgeSignInReadOperation" = "Lire votre connexion %1$@ dans la mémoire d’Infinitary pour ses propres requêtes et git";
+"integrationsForgeSignInRenewOperation" = "Renouveler votre connexion %1$@ pour que vos projets y continuent de fonctionner";
+"integrationsForgeSignInUseLabel" = "Connexion %1$@";
+"integrationsForgeSignInUseReason" = "Infinitary utilise votre connexion %1$@ pour vos projets là-bas.";
+"integrationsForgeSignInUseResult" = "Un jeton gardé uniquement dans la mémoire d’Infinitary";
 "integrationsForgeSignedIn" = "Connecté à %1$@.";
 "integrationsGoogleAccountGone" = "Ce compte Google n'est plus connecté.";
 "integrationsGoogleAccountTaken" = "%1$@ est déjà connecté. Sur la page de Google, choisissez le compte à ajouter.";

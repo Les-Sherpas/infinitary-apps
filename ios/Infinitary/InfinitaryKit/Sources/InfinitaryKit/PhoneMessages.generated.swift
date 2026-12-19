@@ -2406,6 +2406,12 @@ public enum PhoneMessages {
     public static func `integrationsConnectOfferNotNow`() -> String { PhoneWords.format("integrationsConnectOfferNotNow", []) }
     public static func `integrationsConnectOfferOpen`(`name`: String) -> String { PhoneWords.format("integrationsConnectOfferOpen", [`name`]) }
     public static func `integrationsConnectOfferTitle`(`name`: String) -> String { PhoneWords.format("integrationsConnectOfferTitle", [`name`]) }
+    public static func `integrationsForgeSignInKeyLabel`(`account`: String, `name`: String) -> String { PhoneWords.format("integrationsForgeSignInKeyLabel", [`account`, `name`]) }
+    public static func `integrationsForgeSignInReadOperation`(`name`: String) -> String { PhoneWords.format("integrationsForgeSignInReadOperation", [`name`]) }
+    public static func `integrationsForgeSignInRenewOperation`(`name`: String) -> String { PhoneWords.format("integrationsForgeSignInRenewOperation", [`name`]) }
+    public static func `integrationsForgeSignInUseLabel`(`name`: String) -> String { PhoneWords.format("integrationsForgeSignInUseLabel", [`name`]) }
+    public static func `integrationsForgeSignInUseReason`(`name`: String) -> String { PhoneWords.format("integrationsForgeSignInUseReason", [`name`]) }
+    public static func `integrationsForgeSignInUseResult`() -> String { PhoneWords.format("integrationsForgeSignInUseResult", []) }
     public static func `integrationsForgeSignedIn`(`name`: String) -> String { PhoneWords.format("integrationsForgeSignedIn", [`name`]) }
     public static func `integrationsGoogleAccountGone`() -> String { PhoneWords.format("integrationsGoogleAccountGone", []) }
     public static func `integrationsGoogleAccountTaken`(`account`: String) -> String { PhoneWords.format("integrationsGoogleAccountTaken", [`account`]) }
@@ -10783,6 +10789,12 @@ extension PhoneWords {
         "integrationsConnectOfferNotNow": [],
         "integrationsConnectOfferOpen": ["name"],
         "integrationsConnectOfferTitle": ["name"],
+        "integrationsForgeSignInKeyLabel": ["account", "name"],
+        "integrationsForgeSignInReadOperation": ["name"],
+        "integrationsForgeSignInRenewOperation": ["name"],
+        "integrationsForgeSignInUseLabel": ["name"],
+        "integrationsForgeSignInUseReason": ["name"],
+        "integrationsForgeSignInUseResult": [],
         "integrationsForgeSignedIn": ["name"],
         "integrationsGoogleAccountGone": [],
         "integrationsGoogleAccountTaken": ["account"],

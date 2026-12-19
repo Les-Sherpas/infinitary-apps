@@ -139,7 +139,7 @@ Nothing answers a waiting computer while no first mate runs on this computer.
 
 Only a run on the person's own folder of a flavor reaches any of these, each by this flavor's own names (`src/main/reset/outside.ts`):
 
-- **The password store**: every slot of the flavor's Secrets, its standby lock and, on a Mac, its approval key, removed through the same native custody that keeps them (`SecretCustody.remove`).
+- **The password store**: every slot of the flavor's Secrets, its standby lock (with the key a computer that runs work seals its code-host sign-ins with) and, on a Mac, its approval key, removed through the same native custody that keeps them (`SecretCustody.remove`).
   Left there, Secrets beside the fresh folder would open as tampered ("Starting over", `docs/secrets.md`).
   A locked or unreachable store is left for the next start.
 - **Start entries**: the command's starter, let go for good; the start-at-boot entry, as `start-at-boot --off` removes it; the start-at-login item; and the background agent of work this computer runs for another home.

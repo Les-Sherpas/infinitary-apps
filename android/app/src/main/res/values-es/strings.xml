@@ -2768,6 +2768,12 @@
     <string name="integrationsConnectOfferNotNow">Ahora no</string>
     <string name="integrationsConnectOfferOpen">Abre Integraciones para iniciar sesión en %1$s.</string>
     <string name="integrationsConnectOfferTitle">Conectar %1$s</string>
+    <string name="integrationsForgeSignInKeyLabel">Inicio de sesión de %2$s: %1$s</string>
+    <string name="integrationsForgeSignInReadOperation">Leer tu inicio de sesión de %1$s en la memoria de Infinitary para sus propias solicitudes y git</string>
+    <string name="integrationsForgeSignInRenewOperation">Renovar tu inicio de sesión de %1$s para que tus proyectos allí sigan funcionando</string>
+    <string name="integrationsForgeSignInUseLabel">Inicio de sesión de %1$s</string>
+    <string name="integrationsForgeSignInUseReason">Infinitary usa tu inicio de sesión de %1$s para tus proyectos allí.</string>
+    <string name="integrationsForgeSignInUseResult">Un token que solo se guarda en la memoria de Infinitary</string>
     <string name="integrationsForgeSignedIn">Sesión iniciada en %1$s.</string>
     <string name="integrationsGoogleAccountGone">Esa cuenta de Google ya no está conectada.</string>
     <string name="integrationsGoogleAccountTaken">%1$s ya está conectada. En la página de Google, elige la cuenta que quieres añadir.</string>

@@ -2586,6 +2586,12 @@
     <string name="integrationsConnectOfferNotNow">暂不</string>
     <string name="integrationsConnectOfferOpen">打开“集成”登录 %1$s。</string>
     <string name="integrationsConnectOfferTitle">连接 %1$s</string>
+    <string name="integrationsForgeSignInKeyLabel">%2$s 登录：%1$s</string>
+    <string name="integrationsForgeSignInReadOperation">将你的 %1$s 登录读入 Infinitary 的内存，用于它自己的请求和 git</string>
+    <string name="integrationsForgeSignInRenewOperation">续期你的 %1$s 登录，让你在那里的项目继续工作</string>
+    <string name="integrationsForgeSignInUseLabel">%1$s 登录</string>
+    <string name="integrationsForgeSignInUseReason">Infinitary 为你在 %1$s 上的项目使用你的 %1$s 登录。</string>
+    <string name="integrationsForgeSignInUseResult">只保存在 Infinitary 内存中的令牌</string>
     <string name="integrationsForgeSignedIn">已登录 %1$s。</string>
     <string name="integrationsGoogleAccountGone">该 Google 账号已不再连接。</string>
     <string name="integrationsGoogleAccountTaken">%1$s 已连接。请在 Google 页面上选择你要添加的账号。</string>

@@ -1,16 +1,5 @@
-import { createHash, randomUUID } from "node:crypto";
-import {
-  appendFileSync,
-  existsSync,
-  mkdirSync,
-  readdirSync,
-  readFileSync,
-  renameSync,
-  rmSync,
-  statSync,
-  writeFileSync,
-} from "node:fs";
-import { join } from "node:path";
+import { randomUUID } from "node:crypto";
+import { existsSync } from "node:fs";
 import {
   type ForgeKind,
   hostOfAddress,
@@ -20,7 +9,6 @@ import {
 } from "@shared/forge";
 import {
   type CommitIdentity,
-  commitIdentitySchema,
   type ForgeBrowserSignIn,
   type ForgeCliSignInResult,
   type ForgeKeySignIn,
@@ -32,12 +20,31 @@ import {
   type ForgesView,
   isForgeHostName,
 } from "@shared/forges";
+import * as m from "@shared/i18n/messages.generated";
+import { GITHUB_CLI_KEPT_MS, type GitHubCli, type GitHubCliToken } from "./githubCli";
 import {
-  GITHUB_CLI_KEPT_MS,
-  type GitHubCli,
-  type GitHubCliToken,
-  isGitHubCliPath,
-} from "./githubCli";
+  commitIdentityRevision,
+  type ForgeSignInRecord,
+  type ForgeSignInStore,
+  keptKey,
+  keptOf,
+  RENEW_LEAD_MS,
+  renews,
+  sameLasting,
+} from "./signInStore";
+import type { ForgeSignInValues, KeptAnswer, KeptSignIn } from "./signInValues";
+
+export {
+  commitIdentityRevision,
+  FORGETTING_FILE,
+  type ForgeSignInRecord,
+  ForgeSignInStore,
+  forgeSignInKey,
+  HEALTH_LOG,
+  HEALTH_LOG_MAX_BYTES,
+  RENEW_LEAD_MS,
+  SIGN_IN_FILE,
+} from "./signInStore";
 
 /**
  * The app's own sign-ins where projects live (git integration PR 1.2,
@@ -45,18 +52,36 @@ import {
  * provider catalog and never visible to routing. One sign-in per host:
  *
  *   userData/forges/<host>/            0700
- *       sign-in.json                   0600 { token, scopes, login, createdAt,
- *                                             refreshToken?, expiresAt?, refreshExpiresAt?,
+ *       sign-in.json                   0600 { scopes, login, createdAt, id?, user?,
+ *                                             secret? | sealed?, renews?,
+ *                                             expiresAt?, refreshExpiresAt?,
  *                                             kind?, gitUser?, way?, program?,
- *                                             generation?, attributionGeneration? }
+ *                                             generation?, attributionGeneration?,
+ *                                             token?, refreshToken? }
  *       commit-identity.json          0600 optional { generation, identity }
  *   userData/forges/health.log         0600 one dated line per change of health
+ *   userData/forges/forgetting.json    0600 entries a sign-out could not forget yet
+ *
+ * Where a computer keeps its sign-ins (`ForgeSignInValues`, docs/forge.md,
+ * "Where a sign-in is kept"), the file holds no token: the lasting value -
+ * the refresh token of a sign-in that renews, else the token - is a hidden
+ * Secrets entry the file names by reference (`secret`), at the home, or a
+ * seal under this computer's own native custody (`sealed`), on a computer
+ * that runs work, and a renewed access token lives only in this service's
+ * memory. A file with `token` holds its values itself: one an earlier
+ * version wrote, one kept where no custody could take it, or one whose move
+ * is under way. Each moves once (`move`): a reference is written first, then
+ * the value goes into Secrets, then the token fields leave the file, so an
+ * interrupted move repeats onto the same entry; a move that cannot finish
+ * leaves the file as it was and is tried again on the next tick. A sign-in
+ * that renews renews once right after its move, so the values the file held
+ * stop working.
  *
  * One reader only: this file, for the forge's requests, the health read
  * and the app's git endpoint (`gitEndpoint/`), which adds the sign-in to
  * git's requests in the app's own process. The sign-in never rides
  * an environment variable, an argument, a log line, a timeline event or a
- * card. Signing out deletes the host's directory; GitHub offers an OAuth
+ * card. Signing out deletes the host's directory and forgets its entry; GitHub offers an OAuth
  * App with no secret no way to revoke a sign-in from the app, so the
  * person revokes it on GitHub's own page if they want it gone there too.
  *
@@ -112,231 +137,6 @@ import {
  * the app was closed; `docs/forge.md`).
  */
 
-export type ForgeSignInRecord = {
-  generation?: string;
-  attributionGeneration?: string;
-  token: string;
-  scopes: string[];
-  login: string | null;
-  createdAt: number;
-  /** A short-lived sign-in's renewal: the refresh token, and when each runs out. */
-  refreshToken?: string;
-  expiresAt?: number;
-  refreshExpiresAt?: number;
-  /** A host on the person's own server: the kind of host it is ("github"). */
-  kind?: ForgeKind;
-  /** The user name git gives the host; the git helper says `x-access-token` without one. */
-  gitUser?: string;
-  /** Public application identifier for renewing a browser sign-in on this host. */
-  applicationId?: string;
-  /** The sign-in is GitHub CLI's: `token` is empty and never on disk, `program` is asked for it. */
-  way?: "cli";
-  /** GitHub CLI's path on this computer, which the git helper runs too. */
-  program?: string;
-};
-
-/**
- * The key this store keeps one sign-in under: the one name both a connection
- * that calls through the sign-in (`IntegrationConnection.forgeSignIn`) and
- * the gateway, naming the sign-in that would send a write, give it, so the
- * two meet on the sign-in rather than on a kind or an id. This store holds
- * one sign-in per host.
- */
-export function forgeSignInKey(host: string): string {
-  return host;
-}
-
-export const SIGN_IN_FILE = "sign-in.json";
-export const HEALTH_LOG = "health.log";
-export const HEALTH_LOG_MAX_BYTES = 64 * 1024;
-/** A short-lived sign-in renews this long before it runs out: ten of the tick's minutes. */
-export const RENEW_LEAD_MS = 10 * 60_000;
-
-function attributionGeneration(record: ForgeSignInRecord): string {
-  return record.attributionGeneration ?? generation(record);
-}
-
-function generation(record: ForgeSignInRecord): string {
-  return record.generation ?? `legacy:${record.createdAt}`;
-}
-
-export function commitIdentityRevision(record: ForgeSignInRecord): string {
-  return createHash("sha256")
-    .update(JSON.stringify([generation(record), record.login]))
-    .digest("hex");
-}
-
-/** A host’s private directory owns both its sign-in and optional attribution. */
-export class ForgeSignInStore {
-  constructor(readonly root: string) {}
-
-  dirFor(host: string): string {
-    if (!isForgeHostName(host)) throw new Error(`not a host name: ${host}`);
-    return join(this.root, host);
-  }
-
-  /** The hosts with a directory, whatever state their file is in. */
-  hosts(): string[] {
-    if (!existsSync(this.root)) return [];
-    return readdirSync(this.root, { withFileTypes: true })
-      .filter((entry) => entry.isDirectory() && isForgeHostName(entry.name))
-      .map((entry) => entry.name)
-      .sort();
-  }
-
-  /** The sign-in, nothing when there is none, `unreadable` when the file is there but broken. */
-  read(host: string): ForgeSignInRecord | "unreadable" | undefined {
-    const file = join(this.dirFor(host), SIGN_IN_FILE);
-    if (!existsSync(file)) return undefined;
-    try {
-      const parsed = JSON.parse(readFileSync(file, "utf8")) as Partial<ForgeSignInRecord>;
-      const cli =
-        parsed.way === "cli" &&
-        typeof parsed.program === "string" &&
-        isGitHubCliPath(parsed.program);
-      if (cli) {
-        if (parsed.token !== undefined) return "unreadable";
-      } else if (typeof parsed.token !== "string" || !parsed.token) return "unreadable";
-      return {
-        ...(typeof parsed.generation === "string" ? { generation: parsed.generation } : {}),
-        ...(typeof parsed.attributionGeneration === "string"
-          ? { attributionGeneration: parsed.attributionGeneration }
-          : {}),
-        token: cli ? "" : (parsed.token as string),
-        scopes: Array.isArray(parsed.scopes)
-          ? parsed.scopes.filter((s) => typeof s === "string")
-          : [],
-        login: typeof parsed.login === "string" ? parsed.login : null,
-        createdAt: typeof parsed.createdAt === "number" ? parsed.createdAt : 0,
-        ...(typeof parsed.refreshToken === "string" && parsed.refreshToken
-          ? { refreshToken: parsed.refreshToken }
-          : {}),
-        ...(typeof parsed.expiresAt === "number" ? { expiresAt: parsed.expiresAt } : {}),
-        ...(typeof parsed.refreshExpiresAt === "number"
-          ? { refreshExpiresAt: parsed.refreshExpiresAt }
-          : {}),
-        ...(typeof parsed.kind === "string" && parsed.kind ? { kind: parsed.kind } : {}),
-        ...(typeof parsed.applicationId === "string" && parsed.applicationId
-          ? { applicationId: parsed.applicationId }
-          : {}),
-        ...(typeof parsed.gitUser === "string" && parsed.gitUser
-          ? { gitUser: parsed.gitUser }
-          : {}),
-        ...(cli ? { way: "cli" as const, program: parsed.program } : {}),
-      };
-    } catch {
-      return "unreadable";
-    }
-  }
-
-  commitIdentity(host: string, current?: ForgeSignInRecord): CommitIdentity | null {
-    try {
-      const saved = JSON.parse(
-        readFileSync(join(this.dirFor(host), "commit-identity.json"), "utf8"),
-      );
-      const record = current ?? this.read(host);
-      if (!record || record === "unreadable" || typeof saved.generation !== "string")
-        throw new Error();
-      if (attributionGeneration(record) !== saved.generation) return null;
-      return commitIdentitySchema.parse(saved.identity);
-    } catch (error) {
-      if ((error as NodeJS.ErrnoException).code === "ENOENT") return null;
-      throw new Error(`Cannot read the commit identity for ${host}.`);
-    }
-  }
-
-  setCommitIdentity(host: string, identity: CommitIdentity | null, expected: string): void {
-    const record = this.read(host);
-    if (!record || record === "unreadable" || commitIdentityRevision(record) !== expected)
-      throw new Error(
-        `The connection to ${host} changed. Open its current settings before saving.`,
-      );
-    const file = join(this.dirFor(host), "commit-identity.json");
-    if (identity === null) rmSync(file, { force: true });
-    else {
-      const value = {
-        generation: attributionGeneration(record),
-        identity: commitIdentitySchema.parse(identity),
-      };
-      const temp = `${file}.${process.pid}.tmp`;
-      writeFileSync(temp, JSON.stringify(value), { mode: 0o600 });
-      renameSync(temp, file);
-    }
-  }
-
-  replace(host: string, record: ForgeSignInRecord): void {
-    const previous = this.read(host);
-    const sameAccount =
-      previous && previous !== "unreadable" && record.login && previous.login === record.login;
-    // A new sign-in invalidates outstanding editor and health reads, even when
-    // its verified account still owns the identity. Both changes publish atomically.
-    const { attributionGeneration: _oldOwner, ...fresh } = record;
-    this.write(host, {
-      ...fresh,
-      generation: randomUUID(),
-      ...(sameAccount ? { attributionGeneration: attributionGeneration(previous) } : {}),
-    });
-  }
-
-  /** Whether a sign-in file is here for a host, readable or not, without reading what it holds. */
-  present(host: string): boolean {
-    return filePresent(join(this.dirFor(host), SIGN_IN_FILE));
-  }
-
-  /**
-   * The hosts with a sign-in file here, readable or not, without reading any
-   * file: null where the folder cannot be listed, so an unreadable store is
-   * never read as none.
-   */
-  presentHosts(): string[] | null {
-    try {
-      if (statSync(this.root, { throwIfNoEntry: false }) === undefined) return [];
-      return readdirSync(this.root, { withFileTypes: true })
-        .filter((entry) => entry.isDirectory() && isForgeHostName(entry.name))
-        .map((entry) => entry.name)
-        .filter((host) => this.present(host));
-    } catch {
-      return null;
-    }
-  }
-
-  /** Write the one file, whole, never readable by anyone else even mid-write. */
-  write(host: string, record: ForgeSignInRecord): void {
-    mkdirSync(this.root, { recursive: true, mode: 0o700 });
-    const dir = this.dirFor(host);
-    mkdirSync(dir, { recursive: true, mode: 0o700 });
-    const file = join(dir, SIGN_IN_FILE);
-    const temp = `${file}.${process.pid}.tmp`;
-    // GitHub CLI's sign-in is asked for each time: its token is never written.
-    const { token, ...rest } = record;
-    const kept = record.way === "cli" ? rest : record;
-    // One line: the git helper reads the token field with a line tool.
-    writeFileSync(temp, `${JSON.stringify(kept)}\n`, { mode: 0o600 });
-    renameSync(temp, file);
-  }
-
-  remove(host: string): void {
-    rmSync(this.dirFor(host), { recursive: true, force: true });
-  }
-
-  /**
-   * One line of the health log, at the store's root beside every host's
-   * directory - never inside one, so signing out keeps the history. Past
-   * its size the log keeps its newest half, whole lines only.
-   */
-  appendHealth(line: string): void {
-    mkdirSync(this.root, { recursive: true, mode: 0o700 });
-    const file = join(this.root, HEALTH_LOG);
-    appendFileSync(file, `${line}\n`, { mode: 0o600 });
-    if (statSync(file).size <= HEALTH_LOG_MAX_BYTES) return;
-    const text = readFileSync(file);
-    const tail = text.subarray(text.length - HEALTH_LOG_MAX_BYTES / 2);
-    const temp = `${file}.${process.pid}.tmp`;
-    writeFileSync(temp, tail.subarray(tail.indexOf(10) + 1), { mode: 0o600 });
-    renameSync(temp, file);
-  }
-}
-
 /** What a host answers when asked who a sign-in is; `status` is its HTTP status, where it answered. */
 export type ForgeWhoAmI =
   | {
@@ -346,6 +146,8 @@ export type ForgeWhoAmI =
       scopes?: string[];
       /** The user name git gives this sign-in, where the host names one per person (Bitbucket Data Center). */
       gitUser?: string;
+      /** The host's permanent number for the account, which a renamed login keeps. */
+      user?: string;
     }
   | { state: "rejected"; status?: number }
   | { state: "unavailable"; reason: string; status?: number };
@@ -481,9 +283,17 @@ export type ForgeSignInsOptions = {
   onRenewed?: (host: string) => void;
   /** The person's own GitHub CLI, which a GitHub host may sign in through. */
   cli?: GitHubCli;
+  /**
+   * Where this computer keeps its sign-ins' lasting values; absent, or until
+   * `keepValuesIn` names one, each file keeps its own, as before.
+   */
+  values?: ForgeSignInValues;
   log?: (message: string) => void;
   now?: () => number;
 };
+
+/** A token in memory only, for the kept value it came from (`keptKey`). */
+type Held = { from: string; token: string; expiresAt?: number };
 
 export class ForgeSignIns {
   private readonly health = new Map<string, Health>();
@@ -496,8 +306,19 @@ export class ForgeSignIns {
   /** GitHub CLI's last answer per host, kept a minute; one ask at a time per host. */
   private readonly cliTokens = new Map<string, { token: string; at: number }>();
   private readonly cliAsking = new Map<string, Promise<GitHubCliToken>>();
+  /** Each kept sign-in's token, in memory only: a renewal's, or a token read once from its custody. */
+  private readonly held = new Map<string, Held>();
+  /** Kept values this computer answered it can never open, by `keptKey`: those sign-ins need making again. */
+  private readonly unopenable = new Set<string>();
+  private readonly reading = new Map<string, Promise<KeptAnswer<string>>>();
+  private readonly moving = new Map<string, Promise<void>>();
+  private forgettingLeft: Promise<void> | undefined;
+  /** Kept sign-ins whose renewal found the host or the store unable to answer, until the next tick. */
+  private readonly renewPaused = new Set<string>();
+  private values: ForgeSignInValues | undefined;
 
   constructor(private readonly options: ForgeSignInsOptions) {
+    this.values = options.values;
     for (const host of this.signedInHosts()) {
       const record = options.store.read(host);
       this.health.set(host, {
@@ -652,8 +473,9 @@ export class ForgeSignIns {
   }
 
   /**
-   * The sign-in a forge sends with a request. Read at call time, never kept
-   * in memory; a short-lived one about to run out is renewed first.
+   * The sign-in a forge sends with a request: a file's token read at call
+   * time, or a kept sign-in's token held in memory since its last read or
+   * renewal; a short-lived one about to run out is renewed first.
    */
   async token(host: string): Promise<string | undefined> {
     const record = this.usable(host);
@@ -661,9 +483,32 @@ export class ForgeSignIns {
       const asked = await this.askCli(host, record, false);
       return "token" in asked ? asked.token : undefined;
     }
-    if (!record || !this.expiring(record)) return record?.token;
-    await this.renew(host, record);
-    return this.usable(host)?.token;
+    if (!record) return undefined;
+    if (this.expiring(host, record)) await this.renew(host, record);
+    const current = this.usable(host);
+    if (!current) return undefined;
+    const got = await this.accessOf(host, current);
+    return "value" in got ? got.value : undefined;
+  }
+
+  /**
+   * Where this computer keeps its sign-ins from now on: the home's Secrets
+   * once they open after the forges started. A file still holding its token
+   * moves on the next `move`.
+   */
+  keepValuesIn(values: ForgeSignInValues): void {
+    this.values = values;
+  }
+
+  /**
+   * Moves each sign-in whose file still holds its token into this
+   * computer's custody, and forgets the entries a sign-out could not; never
+   * rejects. The app's start and each health tick ask it.
+   */
+  async move(): Promise<void> {
+    if (!this.values) return;
+    await this.forgetLeft();
+    await Promise.all(this.signedInHosts().map((host) => this.moveHost(host)));
   }
 
   /**
@@ -801,10 +646,11 @@ export class ForgeSignIns {
     this.onServers.set(host, provider);
     if (this.flight?.flow.host === host || this.starting?.host === host) this.cancel();
     const before = this.health.get(host)?.state ?? "none";
-    this.options.store.replace(host, {
+    await this.keepNew(host, {
       token: key,
       scopes: reading.scopes ?? [],
       login: reading.login,
+      ...(reading.user ? { user: reading.user } : {}),
       createdAt: this.now(),
       kind: server.kind,
       gitUser: reading.gitUser ?? server.gitUser,
@@ -863,15 +709,19 @@ export class ForgeSignIns {
     if (!offered) this.onServers.set(host, provider);
     if (this.flight?.flow.host === host || this.starting?.host === host) this.cancel();
     const before = this.health.get(host)?.state ?? "none";
+    const replaced = this.usable(host);
     this.options.store.replace(host, {
       token: "",
       scopes: reading.scopes ?? [],
       login: reading.login,
+      ...(reading.user ? { user: reading.user } : {}),
       createdAt: this.now(),
       ...(offered || !server ? {} : { kind: server.kind, gitUser: server.gitUser }),
       way: "cli",
       program,
     });
+    this.forgetKept(replaced);
+    this.held.delete(host);
     this.cliTokens.set(host, { token: asked.token, at: this.now() });
     this.health.set(host, { state: "ok", login: reading.login });
     if (this.ended?.host === host) this.ended = null;
@@ -903,9 +753,12 @@ export class ForgeSignIns {
   signOut(host: string): void {
     if (this.flight?.flow.host === host || this.starting?.host === host) this.cancel();
     const before = this.health.get(host)?.state ?? "none";
+    const record = this.usable(host);
     this.options.store.remove(host);
+    this.forgetKept(record);
     this.onServers.delete(host);
     this.cliTokens.delete(host);
+    this.held.delete(host);
     this.health.delete(host);
     this.ended = null;
     this.record(host, before, "none", "signed out");
@@ -918,11 +771,14 @@ export class ForgeSignIns {
    * answer to who the person is. Concurrent asks for one host share a read.
    */
   async checkHealth(): Promise<void> {
+    this.renewPaused.clear();
+    await this.move();
     await Promise.all(this.signedInHosts().map((host) => this.checkHost(host)));
   }
 
   /** Ask one host now, as the tick would (the integration's Check now). */
   checkNow(host: string): Promise<void> {
+    this.renewPaused.clear();
     return this.checkHost(host);
   }
 
@@ -967,16 +823,24 @@ export class ForgeSignIns {
     } else {
       let current = record;
       let renewal: Renewal | undefined;
-      if (this.expiring(current)) {
+      if (this.expiring(host, current)) {
         renewal = await this.renew(host, current);
         current = this.usable(host) ?? current;
       }
-      let reading = await whoAmI(provider, current.token);
-      if (reading.state === "rejected" && renewal?.outcome !== "renewed" && current.refreshToken) {
+      let got = await this.accessOf(host, current);
+      let reading: ForgeWhoAmI =
+        "value" in got ? await whoAmI(provider, got.value) : keptReading(got.problem);
+      if (
+        reading.state === "rejected" &&
+        "value" in got &&
+        renewal?.outcome !== "renewed" &&
+        renews(current)
+      ) {
         renewal = await this.renew(host, current);
         if (renewal.outcome === "renewed" || renewal.outcome === "superseded") {
           current = this.usable(host) ?? current;
-          reading = await whoAmI(provider, current.token);
+          got = await this.accessOf(host, current);
+          reading = "value" in got ? await whoAmI(provider, got.value) : keptReading(got.problem);
         }
       }
       // Signed out while the read was in flight: nothing to record.
@@ -984,17 +848,24 @@ export class ForgeSignIns {
       if (
         !latest ||
         commitIdentityRevision(latest) !== commitIdentityRevision(record) ||
-        latest.token !== current.token
+        keptKey(latest) !== keptKey(current) ||
+        ("value" in got && this.tokenNow(host, latest) !== got.value)
       )
         return;
       answer = `${answerOf(reading)}${renewalNote(renewal)}`;
       const login = before?.login ?? latest.login;
       if (reading.state === "ok") {
         next = { state: "ok", login: reading.login };
-        if (reading.login !== latest.login) {
-          this.identify(host, latest, reading.login);
-        }
-      } else if (reading.state === "rejected" && renewal?.outcome !== "unavailable") {
+        // A sign-in an earlier version made learns its account's permanent number here.
+        const named = reading.user ? { ...latest, user: reading.user } : latest;
+        if (reading.login !== latest.login) this.identify(host, named, reading.login);
+        else if (named.user !== latest.user) this.options.store.write(host, named);
+      } else if (
+        ("problem" in got && got.problem === "absent") ||
+        (reading.state === "rejected" && renewal?.outcome !== "unavailable")
+      ) {
+        // A kept value this computer can never open, such as an entry the
+        // first mate took with it to another computer, needs a new sign-in.
         next = { state: "needs_reauth", login };
       } else {
         next = { state: "unavailable", login };
@@ -1136,10 +1007,11 @@ export class ForgeSignIns {
     const server = provider.server ? this.serverFor(provider.server.kind) : undefined;
     const before = this.health.get(provider.host)?.state ?? "none";
     const lifetime = lifetimeOf(result, issuedAt);
-    this.options.store.replace(provider.host, {
+    await this.keepNew(provider.host, {
       token: result.token,
       scopes: result.scopes,
       login: reading.state === "ok" ? reading.login : null,
+      ...(reading.state === "ok" && reading.user ? { user: reading.user } : {}),
       createdAt: this.now(),
       ...lifetime,
       ...(server ? { kind: server.kind, gitUser: server.gitUser } : {}),
@@ -1194,9 +1066,22 @@ export class ForgeSignIns {
    * time per host: a refresh token works once, so two racing would spend it
    * twice and the second would read as a refusal.
    */
-  private renew(host: string, record: ForgeSignInRecord): Promise<Renewal> {
+  private renew(host: string, record: ForgeSignInRecord, inMove = false): Promise<Renewal> {
     const running = this.renewing.get(host);
     if (running) return running;
+    // A renewal answered after a move rewrote the file would read as
+    // superseded and drop the host's new refresh token, so one asked during a
+    // move waits for it. A move that rewrote the file renewed a renewing
+    // sign-in itself; one that left the file as it was (nothing to move, or
+    // Secrets or the seal refused) leaves the renewal to be run here.
+    const moving = inMove ? undefined : this.moving.get(host);
+    if (moving)
+      return moving.then(() => {
+        const now = this.usable(host);
+        return now && sameLasting(now, record)
+          ? this.renew(host, now)
+          : ({ outcome: "superseded" } as const);
+      });
     const renewal = this.runRenewal(host, record).finally(() => this.renewing.delete(host));
     this.renewing.set(host, renewal);
     return renewal;
@@ -1208,28 +1093,37 @@ export class ForgeSignIns {
       record.applicationId && record.kind
         ? this.serverFor(record.kind)?.signIn(host, record.applicationId)
         : this.provider(host);
-    const refreshToken = record.refreshToken;
-    if (!provider?.renew || !refreshToken) {
+    const kept = keptOf(record);
+    const renewWith = provider?.renew;
+    if (!renewWith || !renews(record)) {
       return { outcome: "unavailable", reason: "nothing renews this sign-in" };
     }
-    const answer = await provider
-      .renew(refreshToken)
-      .catch((caught): ForgeRenewal => ({ outcome: "unavailable", reason: messageOf(caught) }));
+    const asked = (refresh: string) =>
+      renewWith(refresh).catch(
+        (caught): ForgeRenewal => ({ outcome: "unavailable", reason: messageOf(caught) }),
+      );
+    let answer: ForgeRenewal;
+    if (kept) {
+      const used = await this.spendKept(host, record, kept, "renew", asked);
+      answer =
+        "value" in used ? used.value : { outcome: "unavailable", reason: keptReason(used.problem) };
+      // Each attempt is a Secrets use in Use history: an outage waits for the tick, not each request.
+      if (answer.outcome === "unavailable") this.renewPaused.add(keptKey(record));
+      if (!("value" in used)) return answer;
+    } else answer = await asked(record.refreshToken as string);
     // Signed out, or signed in afresh, while the host answered: the file is
     // no longer this sign-in's, and nothing here may overwrite it.
     const now = this.usable(host);
-    if (!now || generation(now) !== generation(record) || now.refreshToken !== refreshToken)
-      return { outcome: "superseded" };
+    if (!now || !sameLasting(now, record)) return { outcome: "superseded" };
     const at = this.now();
     if (answer.outcome === "renewed") {
-      const { refreshToken: _spent, expiresAt: _ended, refreshExpiresAt: _lapsed, ...kept } = now;
       const lifetime = lifetimeOf(answer, at);
-      this.options.store.write(host, {
-        ...kept,
-        token: answer.token,
-        scopes: answer.scopes.length > 0 ? answer.scopes : now.scopes,
-        ...lifetime,
-      });
+      const scopes = answer.scopes.length > 0 ? answer.scopes : now.scopes;
+      if (kept) await this.keepRenewed(host, now, kept, answer, scopes, lifetime);
+      else {
+        const { refreshToken: _spent, expiresAt: _ended, refreshExpiresAt: _lapsed, ...rest } = now;
+        this.options.store.write(host, { ...rest, token: answer.token, scopes, ...lifetime });
+      }
       this.write(
         `${isoOf(at)} ${host} sign-in renewed${lifetime.expiresAt ? `, short-lived until ${isoOf(lifetime.expiresAt)}` : ""}`,
       );
@@ -1238,11 +1132,335 @@ export class ForgeSignIns {
     }
     if (answer.outcome === "refused") {
       // A refused refresh token never works again: keep the sign-in, drop it.
-      const { refreshToken: _refused, refreshExpiresAt: _lapsed, ...kept } = now;
-      this.options.store.write(host, kept);
+      if (kept) await this.keepRefused(host, now, kept);
+      else {
+        const { refreshToken: _refused, refreshExpiresAt: _lapsed, ...rest } = now;
+        this.options.store.write(host, rest);
+      }
     }
     this.write(`${isoOf(at)} ${host} sign-in renewal ${answer.outcome} (${answer.reason})`);
     return answer;
+  }
+
+  /**
+   * A kept sign-in's renewal: the new lasting value replaces the old one in
+   * its custody (in place, under the same Secrets reference), the new token
+   * stays in memory, and the file keeps only when each ends. A custody that
+   * cannot take it now leaves the values in the file, as on a computer
+   * with none, and the next move takes them again.
+   */
+  private async keepRenewed(
+    host: string,
+    record: ForgeSignInRecord,
+    kept: KeptSignIn,
+    answer: ForgeIssued,
+    scopes: string[],
+    lifetime: Pick<ForgeSignInRecord, "refreshToken" | "expiresAt" | "refreshExpiresAt">,
+  ): Promise<void> {
+    const {
+      refreshToken: _spent,
+      expiresAt: _ended,
+      refreshExpiresAt: _lapsed,
+      sealed: _old,
+      renews: _was,
+      ...rest
+    } = record;
+    const values = this.values;
+    const stored = values
+      ? await values.keep(
+          answer.refreshToken ?? answer.token,
+          this.labelOf(host, record),
+          intoOf(record, kept),
+        )
+      : undefined;
+    const now = this.usable(host);
+    if (!now || !sameLasting(now, record)) {
+      // Signed out while it was kept: the entry a sign-out forgot must not come back.
+      if (stored) this.forgetValue(stored);
+      return;
+    }
+    if (!stored) {
+      this.options.store.write(host, { ...rest, token: answer.token, scopes, ...lifetime });
+      return;
+    }
+    const { refreshToken: _new, ...times } = lifetime;
+    const next: ForgeSignInRecord = {
+      ...rest,
+      ...stored,
+      token: "",
+      scopes,
+      ...times,
+      ...(answer.refreshToken ? { renews: true as const } : {}),
+    };
+    this.options.store.write(host, next);
+    this.held.set(host, {
+      from: keptKey(next),
+      token: answer.token,
+      ...(times.expiresAt !== undefined ? { expiresAt: times.expiresAt } : {}),
+    });
+  }
+
+  /**
+   * A kept refresh token the host refused: the token in memory, when one
+   * is, becomes the lasting value, as a file keeps its token once its
+   * refresh token is dropped; without one the sign-in reads as a token the
+   * host refuses, so it asks to be made again.
+   */
+  private async keepRefused(
+    host: string,
+    record: ForgeSignInRecord,
+    kept: KeptSignIn,
+  ): Promise<void> {
+    const { renews: _refused, refreshExpiresAt: _lapsed, ...rest } = record;
+    const held = this.heldFor(host, record);
+    const stored =
+      held && this.values
+        ? await this.values.keep(held.token, this.labelOf(host, record), intoOf(record, kept))
+        : undefined;
+    const now = this.usable(host);
+    if (!now || !sameLasting(now, record)) return;
+    const next: ForgeSignInRecord = stored ? { ...rest, ...stored } : rest;
+    this.options.store.write(host, next);
+    if (held && stored) this.held.set(host, { from: keptKey(next), token: held.token });
+  }
+
+  /** One use of a kept value; an answer that it can never open here is remembered for health. */
+  private async spendKept<T>(
+    host: string,
+    record: ForgeSignInRecord,
+    kept: KeptSignIn,
+    use: "read" | "renew",
+    work: (value: string) => Promise<T>,
+  ): Promise<KeptAnswer<T>> {
+    if (!this.values) return { problem: "unavailable" };
+    const answer = await this.values
+      .use({ host, name: this.provider(host)?.name ?? host, kept, use, work })
+      .catch((): KeptAnswer<T> => ({ problem: "unavailable" }));
+    if ("problem" in answer && answer.problem === "absent") this.unopenable.add(keptKey(record));
+    return answer;
+  }
+
+  /**
+   * The token a request sends: the file's, or a kept sign-in's from memory,
+   * read once from its custody where nothing renews it. A kept sign-in that
+   * renews gets its token only from a renewal.
+   */
+  private async accessOf(host: string, record: ForgeSignInRecord): Promise<KeptAnswer<string>> {
+    const kept = keptOf(record);
+    if (!kept) return { value: record.token };
+    const held = this.heldFor(host, record);
+    if (held) return { value: held.token };
+    if (this.unopenable.has(keptKey(record))) return { problem: "absent" };
+    if (record.renews) return { problem: "unavailable" };
+    const running = this.reading.get(host);
+    if (running) return running;
+    const read = this.spendKept(host, record, kept, "read", async (value) => value)
+      .then((answer) => {
+        const now = this.usable(host);
+        if ("value" in answer && now && keptKey(now) === keptKey(record))
+          this.held.set(host, { from: keptKey(record), token: answer.value });
+        return answer;
+      })
+      .finally(() => this.reading.delete(host));
+    this.reading.set(host, read);
+    return read;
+  }
+
+  /** The token a request would send now, without asking any custody. */
+  private tokenNow(host: string, record: ForgeSignInRecord): string | undefined {
+    return keptOf(record) ? this.heldFor(host, record)?.token : record.token;
+  }
+
+  private heldFor(host: string, record: ForgeSignInRecord): Held | undefined {
+    const held = this.held.get(host);
+    return held && held.from === keptKey(record) ? held : undefined;
+  }
+
+  /**
+   * A new sign-in, kept where this computer keeps them: its token never
+   * reaches the file when the custody takes it. One the custody cannot take
+   * now is written whole, as before, and moves on the next tick. The
+   * sign-in it replaces has its kept value forgotten.
+   */
+  private async keepNew(host: string, record: ForgeSignInRecord): Promise<void> {
+    const before = this.usable(host);
+    const id = randomUUID();
+    const values = this.values;
+    const stored = values
+      ? await values
+          .keep(record.refreshToken ?? record.token, this.labelOf(host, record), undefined)
+          .catch(() => undefined)
+      : undefined;
+    if (!stored) {
+      this.held.delete(host);
+      this.options.store.replace(host, record);
+      this.forgetKept(before);
+      return;
+    }
+    const { token, refreshToken, ...rest } = record;
+    const next: ForgeSignInRecord = {
+      ...rest,
+      id,
+      token: "",
+      ...stored,
+      ...(refreshToken ? { renews: true as const } : {}),
+    };
+    this.options.store.replace(host, next);
+    this.forgetKept(before);
+    const saved = this.usable(host) ?? next;
+    this.held.set(host, {
+      from: keptKey(saved),
+      token,
+      ...(refreshToken && record.expiresAt !== undefined ? { expiresAt: record.expiresAt } : {}),
+    });
+  }
+
+  /** Forgets a replaced or signed-out sign-in's kept value, unless a sign-in on file still names it. */
+  private forgetKept(record: ForgeSignInRecord | undefined): void {
+    if (record?.secret) this.forgetValue({ secret: record.secret });
+  }
+
+  /**
+   * Forgets a kept Secrets entry no file names, now or, where Secrets cannot
+   * answer, on a later move; a seal goes with its file.
+   */
+  private forgetValue(kept: KeptSignIn): void {
+    if (!("secret" in kept)) return;
+    const named = this.signedInHosts().some((host) => this.usable(host)?.secret === kept.secret);
+    if (named) return;
+    const values = this.values;
+    const forgotten = values ? values.forget(kept).catch(() => false) : Promise.resolve(false);
+    void forgotten.then((gone) => {
+      if (gone) return;
+      const left = this.options.store.forgetting();
+      if (!left.some((entry) => "secret" in entry && entry.secret === kept.secret))
+        this.writeForgetting([...left, kept]);
+    });
+  }
+
+  /**
+   * Forgets each entry a sign-out left, unless a sign-in on file names it
+   * again. One pass at a time: two would each write back what they read.
+   */
+  private forgetLeft(): Promise<void> {
+    if (this.forgettingLeft) return this.forgettingLeft;
+    const pass = this.runForgetLeft().finally(() => {
+      this.forgettingLeft = undefined;
+    });
+    this.forgettingLeft = pass;
+    return pass;
+  }
+
+  private async runForgetLeft(): Promise<void> {
+    const left = this.options.store.forgetting();
+    if (left.length === 0 || !this.values) return;
+    const named = new Set(
+      this.signedInHosts()
+        .map((host) => this.usable(host)?.secret)
+        .filter((ref): ref is string => ref !== undefined),
+    );
+    const still: KeptSignIn[] = [];
+    for (const entry of left) {
+      if ("secret" in entry && named.has(entry.secret)) continue;
+      if (!(await this.values.forget(entry).catch(() => false))) still.push(entry);
+    }
+    // Only what this pass read is settled: a forget refused meanwhile is added again.
+    const read = new Set(left.map(keptName));
+    const added = this.options.store.forgetting().filter((entry) => !read.has(keptName(entry)));
+    this.writeForgetting([...still, ...added]);
+  }
+
+  private writeForgetting(entries: KeptSignIn[]): void {
+    try {
+      this.options.store.setForgetting(entries);
+    } catch (caught) {
+      // i18n-exempt: a line for the console log, never shown to a person
+      this.log(`could not note an entry to forget: ${messageOf(caught)}`);
+    }
+  }
+
+  /**
+   * One host's move into this computer's custody: from its file, or, at a
+   * home, from a seal the computer's work half made before a first mate
+   * arrived here. A Secrets entry's reference is written to the file first,
+   * then the value is kept under it, then the token fields leave the file,
+   * so an interrupted move repeats onto the same entry. A sign-in that
+   * renews renews once right after, so the values that sat in the file
+   * stop working.
+   */
+  private moveHost(host: string): Promise<void> {
+    const running = this.moving.get(host);
+    if (running) return running;
+    const move = this.runMove(host)
+      .catch((caught) => this.log(`could not move the sign-in for ${host}: ${messageOf(caught)}`))
+      .finally(() => this.moving.delete(host));
+    this.moving.set(host, move);
+    return move;
+  }
+
+  private async runMove(host: string): Promise<void> {
+    // A renewal already running finishes on the file it read before the move reads it.
+    await this.renewing.get(host);
+    const values = this.values;
+    let record = this.usable(host);
+    if (!values || !record || record.way === "cli") return;
+    const fromSeal = values.kind === "secret" && keptOf(record) !== undefined && !!record.sealed;
+    if (keptOf(record) && !fromSeal) return;
+    const label = this.labelOf(host, record);
+    let lasting: string;
+    let renewing: boolean;
+    if (fromSeal) {
+      const opened = await this.spendKept(
+        host,
+        record,
+        { sealed: record.sealed as string },
+        "read",
+        async (value) => value,
+      );
+      if (!("value" in opened)) return;
+      lasting = opened.value;
+      renewing = record.renews === true;
+    } else {
+      renewing = record.refreshToken !== undefined;
+      lasting = record.refreshToken ?? record.token;
+    }
+    const id = record.id ?? randomUUID();
+    let into: KeptSignIn | undefined = record.secret ? { secret: record.secret } : undefined;
+    if (!into && values.reserve) {
+      into = await values.reserve(label);
+      if (!into) return;
+      const now = this.usable(host);
+      if (!now || !sameLasting(now, record)) return;
+      record = { ...now, id, ...into };
+      this.options.store.write(host, record);
+    }
+    const stored = await values.keep(lasting, label, into).catch(() => undefined);
+    if (!stored) return;
+    const now = this.usable(host);
+    if (!now || !sameLasting(now, record)) return;
+    const { token, refreshToken: _refresh, sealed: _seal, renews: _renews, ...rest } = now;
+    const next: ForgeSignInRecord = {
+      ...rest,
+      id,
+      token: "",
+      ...stored,
+      ...(renewing ? { renews: true as const } : {}),
+    };
+    this.options.store.write(host, next);
+    this.write(`${isoOf(this.now())} ${host} sign-in moved out of its file`);
+    if (!renewing) {
+      if (token) this.held.set(host, { from: keptKey(next), token });
+      return;
+    }
+    await this.renew(host, next, true);
+  }
+
+  /** The Secrets entry's name: the host's and the account's, kept with the entry. */
+  private labelOf(host: string, record: Pick<ForgeSignInRecord, "login">): string {
+    return m.integrationsForgeSignInKeyLabel({
+      name: this.provider(host)?.name ?? host,
+      account: record.login ?? host,
+    });
   }
 
   private usable(host: string): ForgeSignInRecord | undefined {
@@ -1250,12 +1468,17 @@ export class ForgeSignIns {
     return record && record !== "unreadable" ? record : undefined;
   }
 
-  private expiring(record: ForgeSignInRecord): boolean {
-    return (
-      record.refreshToken !== undefined &&
-      record.expiresAt !== undefined &&
-      this.now() >= record.expiresAt - RENEW_LEAD_MS
-    );
+  /** Whether a sign-in that renews needs its renewal now: its token ends soon, or none is in memory. */
+  private expiring(host: string, record: ForgeSignInRecord): boolean {
+    if (!renews(record)) return false;
+    if (keptOf(record)) {
+      if (this.unopenable.has(keptKey(record)) || this.renewPaused.has(keptKey(record)))
+        return false;
+      const held = this.heldFor(host, record);
+      if (!held) return true;
+      return held.expiresAt !== undefined && this.now() >= held.expiresAt - RENEW_LEAD_MS;
+    }
+    return record.expiresAt !== undefined && this.now() >= record.expiresAt - RENEW_LEAD_MS;
   }
 
   private record(
@@ -1339,6 +1562,33 @@ export class ForgeSignIns {
   private now(): number {
     return this.options.now?.() ?? Date.now();
   }
+}
+
+/** A kept value's name, by which one list entry is told from another. */
+function keptName(kept: KeptSignIn): string {
+  return "secret" in kept ? `secret:${kept.secret}` : `sealed:${kept.sealed}`;
+}
+
+/**
+ * Where a renewal keeps its new value: under the Secrets entry the file
+ * names, even while a seal that a cut-short move left still names the
+ * value, so one sign-in never forks into two entries.
+ */
+function intoOf(record: ForgeSignInRecord, kept: KeptSignIn): KeptSignIn {
+  return record.secret ? { secret: record.secret } : kept;
+}
+
+function keptReason(problem: "unavailable" | "absent"): string {
+  return problem === "absent"
+    ? "its kept sign-in cannot be opened on this computer"
+    : "its kept sign-in could not be read now";
+}
+
+/** A kept sign-in that could not be read, as the health read takes it. */
+function keptReading(problem: "unavailable" | "absent"): ForgeWhoAmI {
+  return problem === "absent"
+    ? { state: "rejected" }
+    : { state: "unavailable", reason: keptReason(problem) };
 }
 
 function serverOf(provider: ForgeSignInProvider | undefined): { server?: ForgeServerView } {
@@ -1459,13 +1709,4 @@ export function forgeGitHosts(sources: ForgeHostSources, options: { servers: boo
       ...filed,
     ]),
   ];
-}
-
-/** Whether a file is there: true where it cannot be told, so an unreadable record is never read as none. */
-function filePresent(path: string): boolean {
-  try {
-    return statSync(path, { throwIfNoEntry: false }) !== undefined;
-  } catch {
-    return true;
-  }
 }

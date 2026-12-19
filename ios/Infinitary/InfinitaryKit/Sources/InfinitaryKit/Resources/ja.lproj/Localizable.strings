@@ -2310,6 +2310,12 @@
 "integrationsConnectOfferNotNow" = "今はしない";
 "integrationsConnectOfferOpen" = "連携を開いて %1$@ にサインインしてください。";
 "integrationsConnectOfferTitle" = "%1$@ に接続";
+"integrationsForgeSignInKeyLabel" = "%2$@ のサインイン: %1$@";
+"integrationsForgeSignInReadOperation" = "Infinitary 自身のリクエストと git のために %1$@ のサインインを Infinitary のメモリに読み込む";
+"integrationsForgeSignInRenewOperation" = "%1$@ のプロジェクトが動き続けるように %1$@ のサインインを更新する";
+"integrationsForgeSignInUseLabel" = "%1$@ のサインイン";
+"integrationsForgeSignInUseReason" = "Infinitary は %1$@ のプロジェクトのために %1$@ のサインインを使います。";
+"integrationsForgeSignInUseResult" = "Infinitary のメモリにだけ置かれるトークン";
 "integrationsForgeSignedIn" = "%1$@ にサインインしました。";
 "integrationsGoogleAccountGone" = "その Google アカウントは接続されていません。";
 "integrationsGoogleAccountTaken" = "%1$@ はすでに接続されています。Google のページで追加したいアカウントを選んでください。";

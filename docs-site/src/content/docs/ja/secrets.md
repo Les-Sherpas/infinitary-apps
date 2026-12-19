@@ -21,7 +21,7 @@ source:
   "#move-secrets-from-another-tool":
     "7d70b65ca7f3fe05"
   "#keys-for-your-integrations":
-    "c72fde7454e5ffb9"
+    "e33fcbf98aab9345"
   "#use-history-and-backups":
     "df0aac666d890d79"
   "#when-your-computer-cannot-confirm-you":
@@ -208,7 +208,7 @@ Automic Vault、.env ファイル、Mac のキーチェーンなど、別のツ�
 
 ## 連携のキー {#keys-for-your-integrations}
 
-設定 → **連携** で Google や MCP サーバーにサインインしたり、キー付きの MCP サーバーを追加したりすると、Infinitary はそのキーをシークレットに保管します。
+設定 → **連携** で Google、GitHub、GitLab、Bitbucket や MCP サーバーにサインインしたり、キー付きの MCP サーバーを追加したりすると、Infinitary はそのキーをシークレットに保管します。
 そこで設定した Google クライアントのシークレットも保管します。
 シークレットでは、それらのキーに「置き換える」と「登録を解除」の代わりに **連携で管理** が表示されます。
 サーバーのキーには **値をコピー** も表示されますが、サインインの項目には表示されません。

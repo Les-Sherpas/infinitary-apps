@@ -64,6 +64,8 @@ export { STUB_REVIEW_REFUSAL };
 export const GITHUB_STUB_KEY = "gho_e2e_sign_in";
 export const STUB_USER_CODE = "WDJB-MJHT";
 export const STUB_LOGIN = "octo";
+/** The stand-in account's permanent number, which GitHub answers beside its login. */
+export const STUB_USER_ID = 583231;
 /** The one open issue every stand-in project holds, which a reader's Build row names. */
 export const STUB_OPEN_ISSUE = 14;
 /** The notification `/notifications` answers with, and the pull request on a listing's second page. */
@@ -411,7 +413,7 @@ export async function startGitHubStub(
           return;
         }
         if (method === "GET" && path === "/user") {
-          send(200, { login: STUB_LOGIN });
+          send(200, { login: STUB_LOGIN, id: STUB_USER_ID });
           return;
         }
         if (method === "GET" && path === "/user/repos") {
@@ -1494,6 +1496,11 @@ export async function startGitHubStub(
     issueShortLived: () => {
       shortLived = true;
     },
+    issuedBefore: (token) => {
+      shortLived = true;
+      const issued = issue(token);
+      return { token: issued.access_token, refreshToken: issued.refresh_token ?? "" };
+    },
     endAccess: () => {
       ended.add(access);
     },
@@ -1593,6 +1600,36 @@ export function seedGitHubSignIn(
   writeFileSync(
     file,
     `${JSON.stringify({ token, scopes: ["repo"], login: STUB_LOGIN, createdAt: 1, ...server })}\n`,
+    { mode: 0o600 },
+  );
+}
+
+/**
+ * A short-lived GitHub sign-in as a version before Secrets kept it
+ * (`docs/saved-data-compatibility.md`, "A code-host sign-in kept in
+ * Secrets"): the access token and refresh token GitHub issued
+ * (`GitHubStub.issuedBefore`) in plain text in the host's file, with the
+ * eight hours and six months GitHub gave them.
+ */
+export function seedShortLivedGitHubSignIn(
+  userDataDir: string,
+  issued: { token: string; refreshToken: string },
+  issuedAt = Date.now(),
+): void {
+  const dir = join(userDataDir, "forges", "github.com");
+  mkdirSync(dir, { recursive: true, mode: 0o700 });
+  chmodSync(join(userDataDir, "forges"), 0o700);
+  writeFileSync(
+    join(dir, "sign-in.json"),
+    `${JSON.stringify({
+      token: issued.token,
+      scopes: ["repo", "workflow"],
+      login: STUB_LOGIN,
+      createdAt: issuedAt,
+      refreshToken: issued.refreshToken,
+      expiresAt: issuedAt + 28_800_000,
+      refreshExpiresAt: issuedAt + 15_897_600_000,
+    })}\n`,
     { mode: 0o600 },
   );
 }

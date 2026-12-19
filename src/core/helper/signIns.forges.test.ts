@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { BITBUCKET, GITHUB_ENTERPRISE, GITLAB } from "@shared/forges";
 import { describe, expect, it, vi } from "vitest";
 import { keepCrewGroupsOff } from "../../../tests/helpers/crewGroupsOff";
+import { disposableCustody } from "../../../tests/helpers/disposableCustody";
 import {
   BITBUCKET_KEY,
   ENTERPRISE_KEY,
@@ -16,6 +17,7 @@ import {
   standInServers,
 } from "../../../tests/helpers/helperSignIns";
 import { ForgeSignInStore, type GitHubCli } from "../forge";
+import { SIGN_IN_SEAL_SLOT } from "../forge/signInValues";
 import { hostEnv } from "../hostEnv";
 
 keepCrewGroupsOff();
@@ -104,6 +106,49 @@ describe("a computer that runs work signs in to its own subscriptions from its h
     await world.signIns.signOutForge(world.deviceId, "github.com");
     await expect.poll(() => world.group()?.signIns?.forges?.signIns).toEqual([]);
     expect(existsSync(join(forges, "github.com"))).toBe(false);
+  });
+
+  // Intent: a computer that runs work keeps its own sign-ins sealed under
+  // the standby lock's native custody, never as a plain token in its file
+  // (docs/forge.md, "Where a sign-in is kept").
+  it("seals its GitHub sign-in under the standby lock's custody, and its git still reaches GitHub", async () => {
+    const github = standInGitHub();
+    const custody = disposableCustody();
+    const world = await joined({
+      gitHelper: HELPER,
+      standbyLock: {
+        custody,
+        authentication: { available: async () => true, confirm: async () => true },
+      },
+    });
+    world.signIns.read();
+    await expect.poll(() => world.group()?.signIns?.forges?.hosts).toHaveLength(1);
+
+    const { signInId } = await world.signIns.startForge(world.deviceId, "github.com");
+    expect(await world.ended(signInId)).toEqual({ kind: "ended", outcome: "signed-in" });
+
+    const forges = join(world.dataDir, "forges");
+    const record = new ForgeSignInStore(forges).read("github.com");
+    expect(record).toMatchObject({
+      token: "",
+      login: "octo-mini",
+      sealed: expect.stringMatching(/^s1\./),
+    });
+    expect(custody.slots.get(SIGN_IN_SEAL_SLOT)?.length).toBe(32);
+    expect(readFileSync(join(forges, "github.com", "sign-in.json"), "utf8")).not.toContain(
+      GITHUB_SIGN_IN,
+    );
+    expect(savedText(world.dataDir).filter(({ text }) => text.includes(GITHUB_SIGN_IN))).toEqual(
+      [],
+    );
+    // The token comes from the seal: the health read sends it to GitHub.
+    await (await world.held()).forges.checkHealth();
+    expect(github.asked).toContainEqual({
+      url: "https://api.github.com/user",
+      auth: `Bearer ${GITHUB_SIGN_IN}`,
+    });
+    // The home hears the computer's view over its connection, after the read.
+    await expect.poll(() => world.group()?.signIns?.forges?.signIns[0]?.state).toBe("ok");
   });
 
   // The captain's ask (INF-3145): a separate computer's own GitHub sign-in

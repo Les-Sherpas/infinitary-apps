@@ -2677,6 +2677,12 @@
     <string name="integrationsConnectOfferNotNow">Not now</string>
     <string name="integrationsConnectOfferOpen">Open Integrations to sign in to %1$s.</string>
     <string name="integrationsConnectOfferTitle">Connect %1$s</string>
+    <string name="integrationsForgeSignInKeyLabel">%2$s sign-in: %1$s</string>
+    <string name="integrationsForgeSignInReadOperation">Read your %1$s sign-in into Infinitary\'s memory for its own requests and git</string>
+    <string name="integrationsForgeSignInRenewOperation">Renew your %1$s sign-in so your projects there keep working</string>
+    <string name="integrationsForgeSignInUseLabel">%1$s sign-in</string>
+    <string name="integrationsForgeSignInUseReason">Infinitary uses your %1$s sign-in for your projects there.</string>
+    <string name="integrationsForgeSignInUseResult">A token kept only in Infinitary\'s memory</string>
     <string name="integrationsForgeSignedIn">Signed in to %1$s.</string>
     <string name="integrationsGoogleAccountGone">That Google account is no longer connected.</string>
     <string name="integrationsGoogleAccountTaken">%1$s is already connected. On Google\'s page, choose the account you want to add.</string>

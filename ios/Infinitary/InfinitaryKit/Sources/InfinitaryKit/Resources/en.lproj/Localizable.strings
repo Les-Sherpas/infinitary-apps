@@ -2310,6 +2310,12 @@
 "integrationsConnectOfferNotNow" = "Not now";
 "integrationsConnectOfferOpen" = "Open Integrations to sign in to %1$@.";
 "integrationsConnectOfferTitle" = "Connect %1$@";
+"integrationsForgeSignInKeyLabel" = "%2$@ sign-in: %1$@";
+"integrationsForgeSignInReadOperation" = "Read your %1$@ sign-in into Infinitary's memory for its own requests and git";
+"integrationsForgeSignInRenewOperation" = "Renew your %1$@ sign-in so your projects there keep working";
+"integrationsForgeSignInUseLabel" = "%1$@ sign-in";
+"integrationsForgeSignInUseReason" = "Infinitary uses your %1$@ sign-in for your projects there.";
+"integrationsForgeSignInUseResult" = "A token kept only in Infinitary's memory";
 "integrationsForgeSignedIn" = "Signed in to %1$@.";
 "integrationsGoogleAccountGone" = "That Google account is no longer connected.";
 "integrationsGoogleAccountTaken" = "%1$@ is already connected. On Google's page, choose the account you want to add.";
