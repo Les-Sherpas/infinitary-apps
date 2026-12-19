@@ -120,6 +120,73 @@ function watchHeartbeatStamps(): unknown[] {
   return stamps;
 }
 
+/** Each heartbeat posted with the stamp of the one before it: the late ones. */
+function watchLateHeartbeats(): { at: bigint; before: bigint }[] {
+  const late: { at: bigint; before: bigint }[] = [];
+  const post = Worker.prototype.postMessage;
+  vi.spyOn(Worker.prototype, "postMessage").mockImplementation(function (
+    this: Worker,
+    value: unknown,
+    transferList?: Parameters<Worker["postMessage"]>[1],
+  ) {
+    if (value && typeof value === "object" && "at" in value && "before" in value) {
+      const { at, before } = value as { at: unknown; before: { at?: unknown } };
+      if (typeof at === "bigint" && typeof before.at === "bigint")
+        late.push({ at, before: before.at });
+    }
+    post.call(this, value, transferList);
+  });
+  return late;
+}
+
+/**
+ * Each heartbeat's speed probe as the recorder took it, and a wait that ends
+ * right after the next heartbeat, before any timer can run.
+ */
+function watchBeats(): { probes: number[]; next: () => Promise<void> } {
+  const probes: number[] = [];
+  const waiting: (() => void)[] = [];
+  const recorderProto = FreezeRecorder.prototype as unknown as { speedProbe: () => number };
+  const probe = recorderProto.speedProbe;
+  vi.spyOn(recorderProto, "speedProbe").mockImplementation(function (this: unknown) {
+    const ns = probe.call(this);
+    probes.push(ns);
+    for (const wake of waiting.splice(0)) wake();
+    return ns;
+  });
+  return { probes, next: () => new Promise((wake) => waiting.push(wake)) };
+}
+
+/** Starts a recorder on a scratch record; the answer fills with its completed lines. */
+function startRecording(
+  recordPath: string,
+  options: { taskWrites?: () => number } = {},
+): FreezeLine[] {
+  const lines: FreezeLine[] = [];
+  armWatchdog();
+  recorder = new FreezeRecorder({
+    recordPath,
+    ...options,
+    onFreeze: (line) => {
+      if ("wallMs" in line) lines.push(line);
+    },
+  });
+  recorder.start();
+  return lines;
+}
+
+const rest = (ms: number) => new Promise((done) => setTimeout(done, ms));
+
+/** A hold after the recorder rested, named so its line can be told from others. */
+function holdAfterRest(ms: number): void {
+  walkEveryRow(ms);
+}
+
+/** Busy work that holds the main thread, as the plan's test spins did. */
+function spinMainThread(ms: number): void {
+  walkEveryRow(ms);
+}
+
 function firstHeartbeatGapMs([start, end]: unknown[]): number {
   assert(
     typeof start === "bigint" && typeof end === "bigint",
@@ -860,6 +927,107 @@ describe("the freeze recorder", () => {
     expect(readFreezes(recordPath).filter((line) => line.incidentId === seen.incidentId)).toEqual([
       seen,
     ]);
+  });
+
+  // INF-15537's approved plan, part quiet-heartbeat: the heartbeat posts the
+  // watchdog a message only when it ends a silence near the line, and the
+  // four test spins must still be timed as the recorder timed them when it
+  // posted every beat. A prototype that slept between looks read its own
+  // sleep as a pause and recorded none of them. Each spin starts right after
+  // a heartbeat, so the 40 ms one stays under the line.
+  it("times spins of 150, 80, 60 and 40 ms by the heartbeats around them, at rest between", async () => {
+    const posted = watchLateHeartbeats();
+    const beats = watchBeats();
+    const recordPath = join(scratchDir("infinitary-freeze-spins-"), "freezes.jsonl");
+    const lines = startRecording(recordPath);
+    for (const ms of [150, 80, 60, 40]) {
+      await rest(400);
+      await beats.next();
+      spinMainThread(ms);
+    }
+    const gaps = await vi.waitFor(() => {
+      const late = posted
+        .map(({ at, before }) => Number(at - before) / 1_000_000)
+        .filter((gap) => gap >= FREEZE_THRESHOLD_MS);
+      expect(lines).toHaveLength(late.length);
+      return late;
+    });
+
+    // Every gap at or past the line, and only those, is a stall of its length.
+    lines.forEach((line, at) => {
+      expect(Math.abs(line.wallMs - (gaps[at] ?? Number.NaN))).toBeLessThanOrEqual(2);
+    });
+    const spun = lines.filter((line) =>
+      line.frames.some((frame) => frame.name === "spinMainThread"),
+    );
+    expect(spun).toHaveLength(3);
+    spun.forEach((line, at) => {
+      expect(line.wallMs).toBeGreaterThanOrEqual([150, 80, 60][at] ?? Number.NaN);
+      expect(line.cpuMs).toBeGreaterThan(0);
+      expect(line.cpuMs).toBeLessThanOrEqual(line.wallMs);
+    });
+  });
+
+  // INF-15537's quiet-heartbeat part: the speed probe and the collections a
+  // stall notes still describe the span from the heartbeat before it. After
+  // the recorder rests, collections, 128 MB brought in and five task writes
+  // come before that heartbeat, and none of them is the stall's.
+  it("notes only what came after the heartbeat before a stall, once the recorder has rested", async () => {
+    setFlagsFromString("--expose-gc");
+    const collect = runInNewContext("gc") as () => void;
+    const beats = watchBeats();
+    const recordPath = join(scratchDir("infinitary-freeze-rested-"), "freezes.jsonl");
+    let writes = 0;
+    const lines = startRecording(recordPath, { taskWrites: () => writes });
+    await rest(1_200);
+    const bytes = 128 * 1024 * 1024;
+    const held = Buffer.allocUnsafe(bytes).fill(1);
+    collect();
+    collect();
+    writes += 5;
+    await beats.next();
+    await beats.next();
+    const probeBefore = beats.probes.at(-1);
+    holdAfterRest(FREEZE_THRESHOLD_MS * 4);
+    const seen = await vi.waitFor(() => {
+      const line = lines.find((each) =>
+        each.frames.some((frame) => frame.name === "holdAfterRest"),
+      );
+      assert(line, "Expected the hold's stall");
+      return line;
+    });
+
+    expect(held.length).toBe(bytes);
+    expect(seen.speed?.beforeNs).toBe(probeBefore);
+    expect(seen.gc?.fullMs ?? 0).toBe(0);
+    expect((seen.paging?.rssAfterBytes ?? 0) - (seen.paging?.rssBeforeBytes ?? 0)).toBeLessThan(
+      bytes / 2,
+    );
+    expect(seen.taskWrites).toBe(0);
+  });
+
+  // INF-15537's quiet-heartbeat part: a gap the watchdog was too busy to see
+  // takes its processor time from the heartbeat just before it, which the
+  // ending heartbeat carries, never from an older message: counted from the
+  // recorder's first beat, the shorter hold before it would be in it too.
+  it("counts only the processor time after the heartbeat before a gap the watchdog was too busy to see", async () => {
+    const beats = watchBeats();
+    const recordPath = join(scratchDir("infinitary-freeze-unseen-cpu-"), "freezes.jsonl");
+    fillRecord(recordPath, RECORD_MAX_LINES / 2);
+    const lines = startRecording(recordPath);
+    walkEveryRow(FREEZE_THRESHOLD_MS - 20);
+    await beats.next();
+    walkEveryRow(FREEZE_THRESHOLD_MS + 5);
+    const seen = await vi.waitFor(() => {
+      const [line] = lines;
+      assert(line, "Expected the gap's line");
+      return line;
+    });
+
+    expect(seen.frames).toEqual([]);
+    expect(seen.wallMs).toBeGreaterThanOrEqual(FREEZE_THRESHOLD_MS + 5);
+    expect(seen.cpuMs).toBeGreaterThan(0);
+    expect(seen.cpuMs).toBeLessThanOrEqual(seen.wallMs);
   });
 
   it("keeps the newest lines and drops the oldest once the record is full", async () => {
