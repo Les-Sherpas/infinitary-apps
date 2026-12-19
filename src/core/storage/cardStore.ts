@@ -749,9 +749,28 @@ export class CardStore {
    * A closed card reads as the version last seen, with how it ended in
    * English beside the fact it was worded from, which a window or phone words
    * in its own language (docs/i18n.md, "Saved facts"); a purged card is
-   * simply absent. Pure read.
+   * simply absent. Pure read. `evidence` is the task's observations its
+   * record read already holds (`observationsForTask`), which a closed card
+   * reads in place of its own read.
    */
-  forTask(taskId: string, extraIds: readonly string[] = []): TaskCardRow[] {
+  forTask(
+    taskId: string,
+    extraIds: readonly string[] = [],
+    evidence?: readonly CardObservation[],
+  ): TaskCardRow[] {
+    const byCard = new Map<string, CardObservation[]>();
+    for (const observation of evidence ?? []) {
+      const own = byCard.get(observation.cardId);
+      if (own) own.push(observation);
+      else byCard.set(observation.cardId, [observation]);
+    }
+    // A card's rows can sit outside the task's (a first mate decision filed
+    // under no task, a host card raised again for another task), so a card
+    // reads from the shared ones only when they are every row it has.
+    const ownEvidence = (cardId: string) => {
+      const own = byCard.get(cardId);
+      return own && own.length === this.evidence.observationCount(cardId) ? own : undefined;
+    };
     const ids = new Set(
       (
         this.db.prepare("SELECT id FROM cards WHERE task_id = ?").all(taskId) as { id: string }[]
@@ -777,7 +796,7 @@ export class CardStore {
         });
         continue;
       }
-      const past = this.past(id);
+      const past = this.past(id, ownEvidence(id));
       if (!past) continue;
       const ending = pastCardEndingSaid(past);
       rows.push({
@@ -844,15 +863,17 @@ export class CardStore {
    * else the offer its closing interaction chose from, else the newest
    * offer, else the row itself - how it ended, the answers he submitted and
    * its thread. Absent for an unknown or still open card. Pure read.
+   * `evidence`, when a caller already read it, is every observation of the
+   * card, oldest first.
    */
-  past(cardId: string): PastCard | undefined {
+  past(cardId: string, evidence?: readonly CardObservation[]): PastCard | undefined {
     const row = this.row(cardId) as
       | (Row & { chosen_action: string | null; answers_json: string | null })
       | undefined;
     if (!row || row.resolved_at === null) return undefined;
     const card = fromRow(row);
     if (!card) return undefined;
-    const observations = this.observations(cardId).filter(
+    const observations = (evidence ?? this.observations(cardId)).filter(
       (entry) => !row.lifecycle_id || entry.lifecycleId === row.lifecycle_id,
     );
     const closing = observations.findLast(
@@ -1073,6 +1094,7 @@ export class CardStore {
       this.db.prepare("DELETE FROM card_observations WHERE task_id = ?").run(taskId);
       this.db.prepare("DELETE FROM cards WHERE task_id = ?").run(taskId);
     })();
+    this.evidence.forgetConverted();
   }
 
   deleteEvidenceFor(cardIds: readonly string[]): void {

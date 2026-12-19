@@ -5,7 +5,7 @@ import {
   playableDemoKind,
   playableSoundKind,
 } from "@shared/cardPictures";
-import type { Card } from "@shared/cards";
+import type { Card, CardObservation } from "@shared/cards";
 import { hookValue } from "@shared/codeNames";
 import { APP_FRAME_SCHEME } from "@shared/csp";
 import type { TaskCardPicture, TaskCardSound } from "@shared/taskFiles";
@@ -147,8 +147,9 @@ export function taskCardRowsWithHolds(
   store: Pick<CardStore, "forTask" | "get">,
   taskId: string,
   extraIds?: readonly string[],
+  evidence?: readonly CardObservation[],
 ): TaskCardRow[] {
-  return store.forTask(taskId, extraIds).map((row) => {
+  return store.forTask(taskId, extraIds, evidence).map((row) => {
     const card = store.get(row.id);
     return card ? { ...row, ...cardHolds(card) } : row;
   });

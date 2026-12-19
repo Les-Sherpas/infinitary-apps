@@ -1397,6 +1397,7 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<{
       "src/core/core.settings.test.ts",
       "src/core/core.settings.trail.test.ts",
       "src/core/core.settingsParity.test.ts",
+      "src/core/core.taskDetailEvidence.test.ts",
       "src/core/core.wiring.test.ts",
       "src/core/dispatcher.media.test.ts",
       "src/core/dispatcher.panelReads.test.ts",

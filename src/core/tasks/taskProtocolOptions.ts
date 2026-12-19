@@ -1,4 +1,4 @@
-import type { Card } from "@shared/cards";
+import type { Card, CardObservation } from "@shared/cards";
 import type { TaskCostView } from "@shared/costLimit";
 import type {
   CrewPicture,
@@ -47,8 +47,20 @@ export type TaskProtocolOptions = {
     /** The card the views draw in this one's place, a run card listing it (`CardService.shownAs`). */
     shownAs?(cardId: string): string;
     snapshot(): Card[];
-    /** Every card a task showed, newest first (the record's Cards row); `extraIds` are ones its timeline names. */
-    forTask?(taskId: string, extraIds: readonly string[]): TaskCardRow[];
+    /**
+     * Every card a task showed, newest first (the record's Cards row); `extraIds` are ones its timeline names,
+     * `evidence` the task's card observations the read already holds.
+     */
+    forTask?(
+      taskId: string,
+      extraIds: readonly string[],
+      evidence?: readonly CardObservation[],
+    ): TaskCardRow[];
+    /**
+     * The task's card observations, oldest first: a record's read takes them once and hands
+     * them to its time, timeline and Cards row, which would each read them again (#2092).
+     */
+    observationsForTask?(taskId: string): readonly CardObservation[];
   };
   /** Live host presentation, independent of the persisted turn activity. */
   workPosture?: (record: TaskRecord) => WorkPosture;
@@ -107,8 +119,15 @@ export type TaskProtocolOptions = {
   modelReason?: (record: TaskRecord) => ModelReason | undefined;
   /** How it got that model (`TaskDetail.modelChoice`); absent when the decision saved no comparison. */
   modelChoice?: (record: TaskRecord) => ModelChoice | undefined;
-  /** Where the task's time went, read from its kept records now (docs/task-record.md, "Where a task's time went"). */
-  time?: (record: TaskRecord, events: readonly TaskEvent[]) => TaskTime | undefined;
+  /**
+   * Where the task's time went, read from its kept records now (docs/task-record.md, "Where a task's time went");
+   * `evidence` is its card observations when the read already holds them.
+   */
+  time?: (
+    record: TaskRecord,
+    events: readonly TaskEvent[],
+    evidence?: readonly CardObservation[],
+  ) => TaskTime | undefined;
   /** Live family spend through the cost-limit owner. */
   cost?: (record: TaskRecord) => TaskCostView | undefined;
   /** Where a task runs (`TaskDetail.runsOn`); absent when no other computer could run it. */

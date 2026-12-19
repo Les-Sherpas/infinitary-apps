@@ -19,6 +19,26 @@ export const ACTION_OBSERVATIONS =
 export const OFFER_OBSERVATION =
   "SELECT * FROM card_observations WHERE id = ? AND card_id = ? AND kind = 'offer'";
 
+// i18n-exempt: SQL, never shown to a person
+const TASK_OBSERVATIONS =
+  "SELECT * FROM card_observations WHERE task_id = ? AND seq <= ? ORDER BY seq";
+
+// i18n-exempt: SQL, never shown to a person
+const CARD_OBSERVATIONS = "SELECT * FROM card_observations WHERE card_id = ? ORDER BY seq";
+
+// i18n-exempt: SQL, never shown to a person
+const CARD_OBSERVATION_COUNT = "SELECT COUNT(*) AS n FROM card_observations WHERE card_id = ?";
+
+/** How many tasks' converted observations the store keeps at once, the least recently read let go first. */
+export const CONVERTED_TASKS_MAX = 16;
+
+/** A row's payload as its kind's schema read it, beside the text it was read from; null when it did not read. */
+type Converted = {
+  kind: CardObservationKind;
+  json: string;
+  payload: CardObservation["payload"] | null;
+};
+
 /**
  * The action observation that closed a resolution, among a card's action
  * observations. CardService commits the row resolution first, then its
@@ -61,6 +81,11 @@ export type ObservationRow = {
 };
 
 export function observationOf(row: ObservationRow): CardObservation | undefined {
+  const payload = payloadOf(row);
+  return payload ? observationWith(row, payload) : undefined;
+}
+
+function payloadOf(row: ObservationRow): CardObservation["payload"] | undefined {
   const schema = cardObservationPayloadSchemas[row.kind];
   if (!schema) return undefined;
   let raw: unknown;
@@ -70,7 +95,13 @@ export function observationOf(row: ObservationRow): CardObservation | undefined 
     return undefined;
   }
   const payload = schema.safeParse(raw);
-  if (!payload.success) return undefined;
+  return payload.success ? payload.data : undefined;
+}
+
+function observationWith(
+  row: ObservationRow,
+  payload: CardObservation["payload"],
+): CardObservation {
   return {
     seq: row.seq,
     id: row.id,
@@ -87,7 +118,7 @@ export function observationOf(row: ObservationRow): CardObservation | undefined 
     interactionId: row.interaction_id,
     messageId: row.message_id,
     build: row.build,
-    payload: payload.data,
+    payload,
   } as CardObservation;
 }
 
@@ -121,6 +152,14 @@ export type CardEvidenceHost = {
 
 export class CardEvidenceStore {
   private readonly captainListeners = new Set<(observation: string) => void>();
+  /**
+   * Each recently read task's payloads as converted, by row seq (#2092): an
+   * open record reads its task's evidence again on every push, and the home
+   * should not parse and check unchanged rows each time. A kept payload
+   * serves a row only while the row holds the same kind and text, since a
+   * rolled-back write gives its seq to the next row.
+   */
+  private readonly converted = new Map<string, Map<number, Converted>>();
 
   constructor(
     private readonly db: AppDatabase,
@@ -145,6 +184,15 @@ export class CardEvidenceStore {
       const remove = this.db.prepare("DELETE FROM card_observations WHERE card_id = ?");
       for (const cardId of cardIds) remove.run(cardId);
     })();
+    this.forgetConverted();
+  }
+
+  /**
+   * Let go of every kept payload, once rows are deleted: a card's rows may
+   * sit under any task's, and the next read converts what is still there.
+   */
+  forgetConverted(): void {
+    this.converted.clear();
   }
 
   /**
@@ -252,26 +300,43 @@ export class CardEvidenceStore {
   }
 
   observations(cardId: string): CardObservation[] {
-    const rows = this.db
-      .prepare("SELECT * FROM card_observations WHERE card_id = ? ORDER BY seq")
-      .all(cardId) as ObservationRow[];
+    const rows = prepared(this.db, CARD_OBSERVATIONS).all(cardId) as ObservationRow[];
     return rows.flatMap((row) => {
       const observation = observationOf(row);
       return observation ? [observation] : [];
     });
   }
 
+  /** How many observation rows a card has, readable or not. */
+  observationCount(cardId: string): number {
+    return (prepared(this.db, CARD_OBSERVATION_COUNT).get(cardId) as { n: number }).n;
+  }
+
   /**
    * Every observation about a task's cards, every lifecycle, oldest first,
    * up to `upTo` when a reader pages from a fixed cut (`TaskTimeline`).
+   * Payloads are shared with the task's earlier reads: callers read them and
+   * never change them.
    */
   observationsForTask(taskId: string, upTo = Number.MAX_SAFE_INTEGER): CardObservation[] {
-    const rows = this.db
-      .prepare("SELECT * FROM card_observations WHERE task_id = ? AND seq <= ? ORDER BY seq")
-      .all(taskId, upTo) as ObservationRow[];
+    const rows = prepared(this.db, TASK_OBSERVATIONS).all(taskId, upTo) as ObservationRow[];
+    const held = this.converted.get(taskId);
+    // This read's rows replace what the task kept, so a row gone since goes too.
+    const kept = new Map<number, Converted>();
+    this.converted.delete(taskId);
+    this.converted.set(taskId, kept);
+    if (this.converted.size > CONVERTED_TASKS_MAX) {
+      const oldest = this.converted.keys().next().value;
+      if (oldest !== undefined) this.converted.delete(oldest);
+    }
     return rows.flatMap((row) => {
-      const observation = observationOf(row);
-      return observation ? [observation] : [];
+      const prior = held?.get(row.seq);
+      const converted =
+        prior?.kind === row.kind && prior.json === row.payload_json
+          ? prior
+          : { kind: row.kind, json: row.payload_json, payload: payloadOf(row) ?? null };
+      kept.set(row.seq, converted);
+      return converted.payload ? [observationWith(row, converted.payload)] : [];
     });
   }
 

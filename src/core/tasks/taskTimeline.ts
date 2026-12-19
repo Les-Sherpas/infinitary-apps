@@ -195,9 +195,18 @@ export class TaskTimeline {
     return this.collect(taskId).placed.map((item) => item.entry);
   }
 
-  /** Plain readings and exact retained details shared with Activity; no current-row substitution. */
-  history(taskId: string): TimelineReading[] {
-    const { placed, records, activityGroups } = this.collect(taskId, undefined, true, shownEvent);
+  /**
+   * Plain readings and exact retained details shared with Activity; no current-row substitution.
+   * `evidence` is the task's card observations when the caller already read them.
+   */
+  history(taskId: string, evidence?: readonly CardObservation[]): TimelineReading[] {
+    const { placed, records, activityGroups } = this.collect(
+      taskId,
+      undefined,
+      true,
+      shownEvent,
+      evidence,
+    );
     const wordsOf = this.offerWords(taskId);
     return placed
       .map(({ entry }) => ({ entry, record: records.get(entry.id) ?? null }))
@@ -365,13 +374,16 @@ export class TaskTimeline {
    * Every entry up to `cut` (or up to now, which becomes the cut), aliases
    * folded, in order. `shown` rewrites each task event before its summary
    * is cut to one line, so a summary keeps the words a reader's marks and
-   * reminders would push past its first line.
+   * reminders would push past its first line. `evidence`, the task's whole
+   * card evidence a caller already read, stands for reading it, so only a
+   * read with no cut passes it.
    */
   private collect(
     taskId: string,
     cut?: TimelineCut,
     includeRecords = false,
     shown: <T extends TaskEvent>(event: T) => T = (event) => event,
+    evidence?: readonly CardObservation[],
   ): {
     placed: Placed[];
     cut: TimelineCut;
@@ -388,7 +400,9 @@ export class TaskTimeline {
       .concerning(taskId)
       .filter((event) => upTo(event.id, cut?.event))
       .map(shown);
-    const observations = cards?.observationsForTask(taskId, cut?.observation) ?? [];
+    const observations = cards
+      ? (evidence ?? cards.observationsForTask(taskId, cut?.observation))
+      : [];
     const messages = cards?.messagesForTask(taskId, cut?.message) ?? [];
     const observedSessions = tasks.archive
       .sessionObservations(taskId)
