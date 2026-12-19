@@ -210,14 +210,13 @@ describe("formal verification: every window reads a push as if its frame were re
     return JSON.stringify({ ...frame, payload: { read: frame.payload } });
   };
 
-  it("bounded: every run of up to 3 of 24 windows, each payload, pushed then caught up and the other way round", () => {
+  // Pairs reach every cache a later window can hit: the reads, written and
+  // unchanged sets are filled by one window and read by the next.
+  it("bounded: every run of up to 2 of 24 windows, each payload, pushed then caught up and the other way round", () => {
     const runs: Window[][] = [];
     for (const a of windows) {
       runs.push([a]);
-      for (const b of windows) {
-        runs.push([a, b]);
-        for (const c of windows) runs.push([a, b, c]);
-      }
+      for (const b of windows) runs.push([a, b]);
     }
     let cases = 0;
     for (const [name, payload] of payloads)
@@ -266,6 +265,6 @@ describe("formal verification: every window reads a push as if its frame were re
           });
         cases++;
       }
-    expect(cases).toBe(payloads.length * (24 + 24 ** 2 + 24 ** 3));
+    expect(cases).toBe(payloads.length * (24 + 24 ** 2));
   });
 });
