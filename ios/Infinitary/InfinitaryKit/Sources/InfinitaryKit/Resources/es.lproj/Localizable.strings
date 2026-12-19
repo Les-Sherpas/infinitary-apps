@@ -954,6 +954,8 @@
 "cardNoteToolBox" = "Recuadro o punto";
 "cardNoteToolLine" = "Línea a mano alzada";
 "cardNoteUnavailable" = "Esta parte no se puede mostrar en esta vista";
+"cardOverlayCallMicFirst" = "Haz tu primera llamada desde la ventana de Infinitary, donde macOS pide usar el micrófono.";
+"cardOverlayCallNoModel" = "Elegir un modelo de voz en vivo abre la ventana de Infinitary, así que elígelo allí.";
 "cardOverlayHide" = "Ocultar las tarjetas";
 "cardOverlayNothing" = "No hay tarjetas esperando";
 "cardOverlayOpensWindow" = "Esta opción abre la ventana de Infinitary, así que elígela allí.";
@@ -6663,6 +6665,16 @@
 "settingsKeepHomeWaits" = "Las fusiones, las inserciones y los usos de secretos esperan hasta que conserves uno. El que no conserves deja de ejecutar a tu primer oficial y guarda una copia del otro.";
 "settingsKeyboardAddBeside" = "Agregar junto a las demás";
 "settingsKeyboardAnywhere" = "En cualquier lugar";
+"settingsKeyboardCallMute" = "Silenciar una llamada desde cualquier app";
+"settingsKeyboardCallMuteChangeLabel" = "Cambiar la tecla que silencia una llamada desde cualquier app";
+"settingsKeyboardCallMuteDescription" = "Durante una llamada, pulsa %1$@ en cualquier app, incluso en un juego a pantalla completa, para silenciar o activar tu micrófono. Funciona mientras las tarjetas sobre otras apps están activadas.";
+"settingsKeyboardCallMuteKept" = "%3$@ no aceptó %2$@. Las llamadas siguen con %1$@.";
+"settingsKeyboardCallMuteNotAllowed" = "%1$@ no puede silenciar una llamada: elige una tecla con Control, Opción o Comando, que no sea Esc, Tab, Retorno, Espacio ni Borrar.";
+"settingsKeyboardCallMuteNotAllowedWindows" = "%1$@ no puede silenciar una llamada: elige una tecla con Ctrl o Alt, que no sea Esc, Tab, Intro, Espacio ni Retroceso.";
+"settingsKeyboardCallMuteRecording" = "Grabando una tecla para silenciar una llamada";
+"settingsKeyboardCallMuteSame" = "%1$@ ya muestra las tarjetas. Elige otra tecla.";
+"settingsKeyboardCallMuteSystem" = "%3$@ usa %2$@ para uno de sus propios atajos. Las llamadas siguen con %1$@.";
+"settingsKeyboardCallMuteTaken" = "%2$@ no aceptó %1$@ para esta llamada, así que ahora no hace nada. Elige otra tecla.";
 "settingsKeyboardCancel" = "Cancelar";
 "settingsKeyboardCardOverlay" = "Mostrar tarjetas sobre otras apps";
 "settingsKeyboardCardOverlayArm" = "Las tarjetas sobre otras apps aún no funcionan en un PC con Windows en Arm, así que este interruptor sigue apagado.";
@@ -6676,6 +6688,7 @@
 "settingsKeyboardCardOverlayPress" = "Presiona una tecla con Control, Opción o Comando. Esc cancela.";
 "settingsKeyboardCardOverlayPressWindows" = "Presiona una tecla con Ctrl o Alt. Esc cancela.";
 "settingsKeyboardCardOverlayRecording" = "Grabando una tecla para las tarjetas sobre otras apps";
+"settingsKeyboardCardOverlaySame" = "%1$@ ya silencia una llamada. Elige otra tecla.";
 "settingsKeyboardCardOverlaySystem" = "%2$@ usa %1$@ para uno de sus propios atajos. Elige otra tecla.";
 "settingsKeyboardCardOverlaySystemKept" = "%3$@ usa %2$@ para uno de sus propios atajos. Las tarjetas siguen con %1$@.";
 "settingsKeyboardCardOverlayTaken" = "%2$@ no aceptó %1$@, así que ahora no hace nada. Elige otra tecla.";

@@ -13,7 +13,7 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
-import { useCallStore } from "../call/callController";
+import { useCallCaption } from "../call/callController";
 import { prefersReducedMotion } from "../character/reducedMotion";
 import { IconButton, useRestLabel } from "../design";
 import { useOverflowTitle } from "../design/core/overflowTitle";
@@ -679,7 +679,7 @@ export function LastTurn() {
   const seq = useShellStore((s) => s.lastTurnSeq);
   const replySeq = useShellStore((s) => s.lastTurnReplySeq);
   const page = useShellStore((s) => s.stripPage);
-  const caption = useCallStore((s) => s.caption);
+  const caption = useCallCaption();
   const cards = useShellStore((s) => s.cards);
   const threads = useShellStore((s) => s.threads);
   const busy = useShellStore((s) => s.firstmateBusy);

@@ -1193,6 +1193,8 @@
     <string name="cardNoteToolBox">Box or spot</string>
     <string name="cardNoteToolLine">Freehand line</string>
     <string name="cardNoteUnavailable">This part cannot be shown in this view</string>
+    <string name="cardOverlayCallMicFirst">Make your first call from Infinitary’s window, where macOS asks to use the microphone.</string>
+    <string name="cardOverlayCallNoModel">Picking a live voice model opens Infinitary’s window, so pick one there.</string>
     <string name="cardOverlayHide">Hide the cards</string>
     <string name="cardOverlayNothing">No cards waiting</string>
     <string name="cardOverlayOpensWindow">This choice opens Infinitary’s window, so make it there.</string>
@@ -7698,6 +7700,16 @@
     <string name="settingsKeepHomeWaits">Merges, pushes and secret uses wait until you keep one. The one you do not keep stops running your first mate and keeps a copy of the other.</string>
     <string name="settingsKeyboardAddBeside">Add beside the others</string>
     <string name="settingsKeyboardAnywhere">Anywhere</string>
+    <string name="settingsKeyboardCallMute">Mute a call from any app</string>
+    <string name="settingsKeyboardCallMuteChangeLabel">Change the key that mutes a call from any app</string>
+    <string name="settingsKeyboardCallMuteDescription">During a call, press %1$s in any app, even a full-screen game, to mute or unmute your microphone. It works while cards over other apps are on.</string>
+    <string name="settingsKeyboardCallMuteKept">%3$s did not accept %2$s. Calls keep %1$s.</string>
+    <string name="settingsKeyboardCallMuteNotAllowed">%1$s cannot mute a call: choose a key with Control, Option or Command, other than Escape, Tab, Return, Space or Delete.</string>
+    <string name="settingsKeyboardCallMuteNotAllowedWindows">%1$s cannot mute a call: choose a key with Ctrl or Alt, other than Escape, Tab, Enter, Space or Backspace.</string>
+    <string name="settingsKeyboardCallMuteRecording">Recording a key that mutes a call</string>
+    <string name="settingsKeyboardCallMuteSame">%1$s already shows the cards. Choose another key.</string>
+    <string name="settingsKeyboardCallMuteSystem">%3$s uses %2$s for one of its own shortcuts. Calls keep %1$s.</string>
+    <string name="settingsKeyboardCallMuteTaken">%2$s did not accept %1$s for this call, so it does nothing now. Choose another key.</string>
     <string name="settingsKeyboardCancel">Cancel</string>
     <string name="settingsKeyboardCardOverlay">Show cards over other apps</string>
     <string name="settingsKeyboardCardOverlayArm">Cards over other apps do not work on a Windows PC on Arm yet, so this switch stays off.</string>
@@ -7711,6 +7723,7 @@
     <string name="settingsKeyboardCardOverlayPress">Press a key with Control, Option or Command. Escape cancels.</string>
     <string name="settingsKeyboardCardOverlayPressWindows">Press a key with Ctrl or Alt. Escape cancels.</string>
     <string name="settingsKeyboardCardOverlayRecording">Recording a key for cards over other apps</string>
+    <string name="settingsKeyboardCardOverlaySame">%1$s already mutes a call. Choose another key.</string>
     <string name="settingsKeyboardCardOverlaySystem">%2$s uses %1$s for one of its own shortcuts. Choose another key.</string>
     <string name="settingsKeyboardCardOverlaySystemKept">%3$s uses %2$s for one of its own shortcuts. The cards keep %1$s.</string>
     <string name="settingsKeyboardCardOverlayTaken">%2$s did not accept %1$s, so it does nothing now. Choose another key.</string>

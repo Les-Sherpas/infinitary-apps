@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { CHOSEN_FILES_MAX, chosenFileSchema, droppedPathSchema } from "../attachments";
+import { callAskSchema, sharedCallSchema } from "../callShare";
 import {
   cardOverlaySchema,
   cardOverlaySetSchema,
@@ -278,6 +279,28 @@ export const shellChannels = {
     effect: "change",
     surface: "host",
     request: z.tuple([z.array(overlayBoxSchema)]),
+    response: okSchema,
+  },
+  // One call in every page of this program (docs/live-voice.md, "One call in every page"): the call
+  // another page holds now, if one does.
+  "inf:call:shared": {
+    effect: "read",
+    surface: "host",
+    request: z.tuple([]),
+    response: sharedCallSchema.nullable(),
+  },
+  // The page holding a call tells how it stands, or that it holds none any more.
+  "inf:call:share": {
+    effect: "change",
+    surface: "host",
+    request: z.tuple([sharedCallSchema.nullable()]),
+    response: okSchema,
+  },
+  // A page that does not hold the call asks the one that does: mute, hold open, end, its card.
+  "inf:call:ask": {
+    effect: "change",
+    surface: "host",
+    request: z.tuple([callAskSchema]),
     response: okSchema,
   },
   // The panels' commands the window has now (docs/keyboard.md, "A panel's

@@ -954,6 +954,8 @@
 "cardNoteToolBox" = "Cadre ou point";
 "cardNoteToolLine" = "Trait à main levée";
 "cardNoteUnavailable" = "Cette partie ne peut pas être affichée dans cette vue";
+"cardOverlayCallMicFirst" = "Passez votre premier appel depuis la fenêtre d’Infinitary, où macOS demande l’accès au micro.";
+"cardOverlayCallNoModel" = "Choisir un modèle de voix en direct ouvre la fenêtre d’Infinitary : choisissez-le là-bas.";
 "cardOverlayHide" = "Masquer les cartes";
 "cardOverlayNothing" = "Aucune carte en attente";
 "cardOverlayOpensWindow" = "Ce choix ouvre la fenêtre d’Infinitary : faites-le là-bas.";
@@ -6663,6 +6665,16 @@
 "settingsKeepHomeWaits" = "Les fusions, les poussées et les usages de secrets attendent que vous en gardiez un. Celui que vous ne gardez pas cesse de faire tourner votre second et garde une copie de l’autre.";
 "settingsKeyboardAddBeside" = "Ajouter à côté des autres";
 "settingsKeyboardAnywhere" = "Partout";
+"settingsKeyboardCallMute" = "Couper le micro d’un appel depuis n’importe quelle app";
+"settingsKeyboardCallMuteChangeLabel" = "Changer le raccourci qui coupe le micro d’un appel depuis n’importe quelle app";
+"settingsKeyboardCallMuteDescription" = "Pendant un appel, appuyez sur %1$@ dans n’importe quelle app, même un jeu en plein écran, pour couper ou rétablir votre micro. Cela marche tant que les cartes par-dessus les autres apps sont activées.";
+"settingsKeyboardCallMuteKept" = "%3$@ n’a pas accepté %2$@. Les appels gardent %1$@.";
+"settingsKeyboardCallMuteNotAllowed" = "%1$@ ne peut pas couper le micro d’un appel : choisissez une touche avec Contrôle, Option ou Commande, autre qu’Échap, Tab, Retour, Espace ou Supprimer.";
+"settingsKeyboardCallMuteNotAllowedWindows" = "%1$@ ne peut pas couper le micro d’un appel : choisissez une touche avec Ctrl ou Alt, autre qu’Échap, Tab, Entrée, Espace ou Retour arrière.";
+"settingsKeyboardCallMuteRecording" = "Capture d’un raccourci pour couper le micro d’un appel";
+"settingsKeyboardCallMuteSame" = "%1$@ affiche déjà les cartes. Choisissez un autre raccourci.";
+"settingsKeyboardCallMuteSystem" = "%3$@ utilise %2$@ pour l’un de ses propres raccourcis. Les appels gardent %1$@.";
+"settingsKeyboardCallMuteTaken" = "%2$@ n’a pas accepté %1$@ pour cet appel, il ne fait donc rien pour le moment. Choisissez un autre raccourci.";
 "settingsKeyboardCancel" = "Annuler";
 "settingsKeyboardCardOverlay" = "Afficher les cartes par-dessus les autres apps";
 "settingsKeyboardCardOverlayArm" = "Les cartes par-dessus les autres apps ne fonctionnent pas encore sur un PC Windows Arm, cet interrupteur reste donc désactivé.";
@@ -6676,6 +6688,7 @@
 "settingsKeyboardCardOverlayPress" = "Appuyez sur une touche avec Contrôle, Option ou Commande. Échap annule.";
 "settingsKeyboardCardOverlayPressWindows" = "Appuyez sur une touche avec Ctrl ou Alt. Échap annule.";
 "settingsKeyboardCardOverlayRecording" = "Capture d’un raccourci pour les cartes par-dessus les autres apps";
+"settingsKeyboardCardOverlaySame" = "%1$@ coupe déjà le micro d’un appel. Choisissez un autre raccourci.";
 "settingsKeyboardCardOverlaySystem" = "%2$@ utilise %1$@ pour l’un de ses propres raccourcis. Choisissez un autre raccourci.";
 "settingsKeyboardCardOverlaySystemKept" = "%3$@ utilise %2$@ pour l’un de ses propres raccourcis. Les cartes gardent %1$@.";
 "settingsKeyboardCardOverlayTaken" = "%2$@ n’a pas accepté %1$@, il ne fait donc rien pour le moment. Choisissez un autre raccourci.";

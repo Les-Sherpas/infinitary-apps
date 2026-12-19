@@ -147,6 +147,7 @@ Gemini 的实时模型和 Nova Sonic 不会标出你每次发言从哪里开始�
 点击“**结束通话**”或再按一次 ⌥⌘C 即可挂断；按 Esc 永远不会结束通话。
 如果通话中断或无法开始，消息框下方会有一行说明原因，并附带下一步操作的按钮。
 按“**关闭**”即可移除这一行。
+在“设置 → 键盘”中打开 **在其他应用上方显示卡片** 后，你也可以从卡片下方的消息框发起通话，即使在全屏游戏上方也可以。这样的通话会在卡片消失时结束。从 Infinitary 窗口发起的通话会继续，其他应用在前台时，屏幕顶部会有一个小标签显示它。通话中，⌃⇧M（Windows 上为 Ctrl+Shift+M）可在任何应用中静音和取消静音。
 iPhone、iPad 和 Android 应用也以同样的方式经由你的电脑呼叫你的大副（[iPhone 和 iPad](/zh-hans/iphone-and-ipad/#talk-to-your-first-mate)）。
 通话会发送什么、发给谁，请参阅[哪些内容会离开你的电脑](/zh-hans/what-leaves-your-computer/#calls-with-your-first-mate)。
 

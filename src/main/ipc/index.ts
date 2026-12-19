@@ -42,6 +42,7 @@ import {
 } from "electron";
 import { copyInWindow, showBrowserMenu } from "../browserMenu";
 import { callsHere } from "../callsHere";
+import { callShare, followCallPage } from "../callsShared";
 import type { CardOverlayHost } from "../cardOverlayWindow";
 import type { FileViews } from "../frames/fileViews";
 import type { FrameMountRegistry } from "../frames/frameMounts";
@@ -55,6 +56,7 @@ import {
 import type { KeyReminderStore } from "../keyReminders";
 import type { WorkLocalYes } from "../localYesWork";
 import { noticedCard, takeNotifiedCard } from "../notifiedCard";
+import { onPageLeft } from "../pageLeft";
 import { presenceWatch } from "../presence";
 import type { ResetAsk } from "../reset/inApp";
 import type { RendererSourceOptions } from "../security/rendererSource";
@@ -153,6 +155,9 @@ export function registerIpc(options: IpcOptions): void {
     // A page that died is gone as well, even one the app never loads again
     // (../rendererRecovery.ts): it watches no browser and holds no call.
     sender.on("render-process-gone", gone);
+    // The overlay's panel leaves as it hides, before it is destroyed: a call it started ends then
+    // (docs/live-voice.md, "In the card overlay").
+    onPageLeft(sender, gone);
     const viewer: BrowserViewer = {
       show: (frame) => {
         if (!sender.isDestroyed()) sender.send("inf:browser:frame", frame);
@@ -333,6 +338,21 @@ export function registerIpc(options: IpcOptions): void {
   });
   handleInvoke("inf:overlay:pointer", rendererSource, (event, over) => {
     cardOverlay.pointer(event.sender, over);
+    return { ok: true as const };
+  });
+  // One call in every page of this program (../callShare.ts, docs/live-voice.md).
+  handleInvoke("inf:call:shared", rendererSource, (event) => {
+    followCallPage(event.sender);
+    return callShare.shownTo(event.sender);
+  });
+  handleInvoke("inf:call:share", rendererSource, (event, call) => {
+    followCallPage(event.sender);
+    callShare.tell(event.sender, call);
+    return { ok: true as const };
+  });
+  handleInvoke("inf:call:ask", rendererSource, (event, ask) => {
+    followCallPage(event.sender);
+    callShare.ask(event.sender, ask);
     return { ok: true as const };
   });
   handleInvoke("inf:overlay:shape", rendererSource, (event, boxes) => {

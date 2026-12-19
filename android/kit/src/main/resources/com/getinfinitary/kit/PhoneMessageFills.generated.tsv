@@ -1012,6 +1012,8 @@ cardNoteStale
 cardNoteToolBox		
 cardNoteToolLine		
 cardNoteUnavailable		
+cardOverlayCallMicFirst		
+cardOverlayCallNoModel		
 cardOverlayHide		
 cardOverlayNothing		
 cardOverlayOpensWindow		
@@ -6920,6 +6922,16 @@ settingsKeepHomeSay	other
 settingsKeepHomeWaits		
 settingsKeyboardAddBeside		
 settingsKeyboardAnywhere		
+settingsKeyboardCallMute		
+settingsKeyboardCallMuteChangeLabel		
+settingsKeyboardCallMuteDescription	key	
+settingsKeyboardCallMuteKept	kept,key,system	
+settingsKeyboardCallMuteNotAllowed	key	
+settingsKeyboardCallMuteNotAllowedWindows	key	
+settingsKeyboardCallMuteRecording		
+settingsKeyboardCallMuteSame	key	
+settingsKeyboardCallMuteSystem	kept,key,system	
+settingsKeyboardCallMuteTaken	key,system	
 settingsKeyboardCancel		
 settingsKeyboardCardOverlay		
 settingsKeyboardCardOverlayArm		
@@ -6933,6 +6945,7 @@ settingsKeyboardCardOverlayNotAllowedWindows	key
 settingsKeyboardCardOverlayPress		
 settingsKeyboardCardOverlayPressWindows		
 settingsKeyboardCardOverlayRecording		
+settingsKeyboardCardOverlaySame	key	
 settingsKeyboardCardOverlaySystem	key,system	
 settingsKeyboardCardOverlaySystemKept	kept,key,system	
 settingsKeyboardCardOverlayTaken	key,system	

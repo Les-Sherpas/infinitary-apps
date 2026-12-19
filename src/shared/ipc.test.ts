@@ -347,6 +347,11 @@ describe("ipc contract", () => {
       "inf:app:start-details",
       "inf:app:start-here",
       "inf:app:stop-command",
+      // INF-15581's approved plan: one call drawn in every page of this program, the card
+      // overlay's panel included, and what those pages ask of the one holding it.
+      "inf:call:ask",
+      "inf:call:share",
+      "inf:call:shared",
       "inf:cards:open-saved-file",
       "inf:cards:open-task-folder",
       // A card's file saved into the Downloads of the computer whose window
@@ -490,6 +495,9 @@ describe("ipc contract", () => {
       "inf:keyboard:next",
       // INF-7063's approved plan: the card overlay's switch, and its panel told to let go.
       "inf:overlay:settings",
+      // INF-15581's approved plan: the call on in another page, and an ask for the page holding it.
+      "inf:call:shared",
+      "inf:call:asked",
       "inf:overlay:leave",
       // INF-7222's accepted plan: the window asked for its unsent message, given it back,
       // and told words are kept (docs/card-overlay.md, "The message box").

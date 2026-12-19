@@ -528,6 +528,8 @@
   "cardNoteToolBox": "Ramka lub punkt",
   "cardNoteToolLine": "Linia odręczna",
   "cardNoteUnavailable": "Tej części nie można pokazać w tym widoku",
+  "cardOverlayCallMicFirst": "Pierwszą rozmowę zacznij w oknie Infinitary, gdzie macOS pyta o dostęp do mikrofonu.",
+  "cardOverlayCallNoModel": "Wybór modelu głosu na żywo otwiera okno Infinitary, więc wybierz go tam.",
   "cardOverlayHide": "Ukryj karty",
   "cardOverlayNothing": "Żadna karta nie czeka",
   "cardOverlayOpensWindow": "Ten wybór otwiera okno Infinitary, więc dokonaj go tam.",

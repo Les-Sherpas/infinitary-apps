@@ -444,6 +444,8 @@
   "cardNoteToolBox": "Khung hoặc điểm",
   "cardNoteToolLine": "Nét vẽ tay",
   "cardNoteUnavailable": "Không thể hiển thị phần này trong chế độ xem hiện tại",
+  "cardOverlayCallMicFirst": "Hãy gọi lần đầu từ cửa sổ Infinitary, nơi macOS hỏi quyền dùng micrô.",
+  "cardOverlayCallNoModel": "Chọn mô hình giọng nói trực tiếp sẽ mở cửa sổ Infinitary, nên hãy chọn tại đó.",
   "cardOverlayHide": "Ẩn các thẻ",
   "cardOverlayNothing": "Không có thẻ nào đang chờ",
   "cardOverlayOpensWindow": "Lựa chọn này sẽ mở cửa sổ Infinitary, nên hãy chọn tại đó.",

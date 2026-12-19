@@ -1018,6 +1018,8 @@ public enum PhoneMessages {
     public static func `cardNoteToolBox`() -> String { PhoneWords.format("cardNoteToolBox", []) }
     public static func `cardNoteToolLine`() -> String { PhoneWords.format("cardNoteToolLine", []) }
     public static func `cardNoteUnavailable`() -> String { PhoneWords.format("cardNoteUnavailable", []) }
+    public static func `cardOverlayCallMicFirst`() -> String { PhoneWords.format("cardOverlayCallMicFirst", []) }
+    public static func `cardOverlayCallNoModel`() -> String { PhoneWords.format("cardOverlayCallNoModel", []) }
     public static func `cardOverlayHide`() -> String { PhoneWords.format("cardOverlayHide", []) }
     public static func `cardOverlayNothing`() -> String { PhoneWords.format("cardOverlayNothing", []) }
     public static func `cardOverlayOpensWindow`() -> String { PhoneWords.format("cardOverlayOpensWindow", []) }
@@ -6926,6 +6928,16 @@ public enum PhoneMessages {
     public static func `settingsKeepHomeWaits`() -> String { PhoneWords.format("settingsKeepHomeWaits", []) }
     public static func `settingsKeyboardAddBeside`() -> String { PhoneWords.format("settingsKeyboardAddBeside", []) }
     public static func `settingsKeyboardAnywhere`() -> String { PhoneWords.format("settingsKeyboardAnywhere", []) }
+    public static func `settingsKeyboardCallMute`() -> String { PhoneWords.format("settingsKeyboardCallMute", []) }
+    public static func `settingsKeyboardCallMuteChangeLabel`() -> String { PhoneWords.format("settingsKeyboardCallMuteChangeLabel", []) }
+    public static func `settingsKeyboardCallMuteDescription`(`key`: String) -> String { PhoneWords.format("settingsKeyboardCallMuteDescription", [`key`]) }
+    public static func `settingsKeyboardCallMuteKept`(`kept`: String, `key`: String, `system`: String) -> String { PhoneWords.format("settingsKeyboardCallMuteKept", [`kept`, `key`, `system`]) }
+    public static func `settingsKeyboardCallMuteNotAllowed`(`key`: String) -> String { PhoneWords.format("settingsKeyboardCallMuteNotAllowed", [`key`]) }
+    public static func `settingsKeyboardCallMuteNotAllowedWindows`(`key`: String) -> String { PhoneWords.format("settingsKeyboardCallMuteNotAllowedWindows", [`key`]) }
+    public static func `settingsKeyboardCallMuteRecording`() -> String { PhoneWords.format("settingsKeyboardCallMuteRecording", []) }
+    public static func `settingsKeyboardCallMuteSame`(`key`: String) -> String { PhoneWords.format("settingsKeyboardCallMuteSame", [`key`]) }
+    public static func `settingsKeyboardCallMuteSystem`(`kept`: String, `key`: String, `system`: String) -> String { PhoneWords.format("settingsKeyboardCallMuteSystem", [`kept`, `key`, `system`]) }
+    public static func `settingsKeyboardCallMuteTaken`(`key`: String, `system`: String) -> String { PhoneWords.format("settingsKeyboardCallMuteTaken", [`key`, `system`]) }
     public static func `settingsKeyboardCancel`() -> String { PhoneWords.format("settingsKeyboardCancel", []) }
     public static func `settingsKeyboardCardOverlay`() -> String { PhoneWords.format("settingsKeyboardCardOverlay", []) }
     public static func `settingsKeyboardCardOverlayArm`() -> String { PhoneWords.format("settingsKeyboardCardOverlayArm", []) }
@@ -6939,6 +6951,7 @@ public enum PhoneMessages {
     public static func `settingsKeyboardCardOverlayPress`() -> String { PhoneWords.format("settingsKeyboardCardOverlayPress", []) }
     public static func `settingsKeyboardCardOverlayPressWindows`() -> String { PhoneWords.format("settingsKeyboardCardOverlayPressWindows", []) }
     public static func `settingsKeyboardCardOverlayRecording`() -> String { PhoneWords.format("settingsKeyboardCardOverlayRecording", []) }
+    public static func `settingsKeyboardCardOverlaySame`(`key`: String) -> String { PhoneWords.format("settingsKeyboardCardOverlaySame", [`key`]) }
     public static func `settingsKeyboardCardOverlaySystem`(`key`: String, `system`: String) -> String { PhoneWords.format("settingsKeyboardCardOverlaySystem", [`key`, `system`]) }
     public static func `settingsKeyboardCardOverlaySystemKept`(`kept`: String, `key`: String, `system`: String) -> String { PhoneWords.format("settingsKeyboardCardOverlaySystemKept", [`kept`, `key`, `system`]) }
     public static func `settingsKeyboardCardOverlayTaken`(`key`: String, `system`: String) -> String { PhoneWords.format("settingsKeyboardCardOverlayTaken", [`key`, `system`]) }
@@ -10454,6 +10467,8 @@ extension PhoneWords {
         "cardNoteToolBox": [],
         "cardNoteToolLine": [],
         "cardNoteUnavailable": [],
+        "cardOverlayCallMicFirst": [],
+        "cardOverlayCallNoModel": [],
         "cardOverlayHide": [],
         "cardOverlayNothing": [],
         "cardOverlayOpensWindow": [],
@@ -16362,6 +16377,16 @@ extension PhoneWords {
         "settingsKeepHomeWaits": [],
         "settingsKeyboardAddBeside": [],
         "settingsKeyboardAnywhere": [],
+        "settingsKeyboardCallMute": [],
+        "settingsKeyboardCallMuteChangeLabel": [],
+        "settingsKeyboardCallMuteDescription": ["key"],
+        "settingsKeyboardCallMuteKept": ["kept", "key", "system"],
+        "settingsKeyboardCallMuteNotAllowed": ["key"],
+        "settingsKeyboardCallMuteNotAllowedWindows": ["key"],
+        "settingsKeyboardCallMuteRecording": [],
+        "settingsKeyboardCallMuteSame": ["key"],
+        "settingsKeyboardCallMuteSystem": ["kept", "key", "system"],
+        "settingsKeyboardCallMuteTaken": ["key", "system"],
         "settingsKeyboardCancel": [],
         "settingsKeyboardCardOverlay": [],
         "settingsKeyboardCardOverlayArm": [],
@@ -16375,6 +16400,7 @@ extension PhoneWords {
         "settingsKeyboardCardOverlayPress": [],
         "settingsKeyboardCardOverlayPressWindows": [],
         "settingsKeyboardCardOverlayRecording": [],
+        "settingsKeyboardCardOverlaySame": ["key"],
         "settingsKeyboardCardOverlaySystem": ["key", "system"],
         "settingsKeyboardCardOverlaySystemKept": ["kept", "key", "system"],
         "settingsKeyboardCardOverlayTaken": ["key", "system"],

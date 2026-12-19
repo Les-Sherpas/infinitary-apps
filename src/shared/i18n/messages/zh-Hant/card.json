@@ -444,6 +444,8 @@
   "cardNoteToolBox": "框或點",
   "cardNoteToolLine": "手繪線",
   "cardNoteUnavailable": "這個檢視無法顯示這個部分",
+  "cardOverlayCallMicFirst": "請在 Infinitary 的視窗中撥打第一通電話，macOS 會在那裡詢問是否允許使用麥克風。",
+  "cardOverlayCallNoModel": "選擇即時語音模型會打開 Infinitary 的視窗，請在那裡選擇。",
   "cardOverlayHide": "隱藏卡片",
   "cardOverlayNothing": "沒有等待中的卡片",
   "cardOverlayOpensWindow": "這個選項會打開 Infinitary 的視窗，請在那裡選擇。",

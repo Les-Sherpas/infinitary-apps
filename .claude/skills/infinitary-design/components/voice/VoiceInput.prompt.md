@@ -199,6 +199,10 @@ The voice mark, Lucide's `audio-lines` at 11 px in `--fg-3`, stands before words
 "Connecting…", "Working…" or "Muted" stands in the bars' place; the dot is `--accent`, `--hot` at work, and hollow in `--idle` while connecting.
 It is never drawn beside the row.
 
+**The chip over other apps**: during a call held in the window, with cards over other apps on, the same chip shows alone at the top centre of the screen while another app is in front, display only: the dot, the time and "Connecting…", "Working…" or "Muted", on `--bg-1` with even padding, and no bars, Mute or End, since it takes no keys or clicks.
+
+**In the card overlay**: the overlay's message box draws the same Call button, row and words; its notice for a missing live voice model keeps Open settings off with a note that it opens the window, and the one for a Mac whose microphone macOS has not asked about has Dismiss alone.
+
 **A call that ended by itself**: one notice under the pill with a ghost Dismiss and one secondary button, such as "The call dropped." and Call again, which is off while a recording runs; a press that takes the notice down while it holds the keyboard leaves the keyboard in the pill.
 
 **Keys**: every control is a Tab stop with the focus ring and is in command search; Esc never ends a call.

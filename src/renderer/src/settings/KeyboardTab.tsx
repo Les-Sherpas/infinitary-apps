@@ -1,5 +1,5 @@
 import type { CardOverlay, CardOverlayRefusal } from "@shared/cardOverlay";
-import { overlayKeyAllowed } from "@shared/cardOverlay";
+import { callMuteKey, overlayKeyAllowed } from "@shared/cardOverlay";
 import { SYSTEM_WORDS } from "@shared/deviceNames";
 import * as m from "@shared/i18n/messages.generated";
 import {
@@ -128,10 +128,11 @@ export function KeyboardTab() {
     prefixRecordingNow.current = next;
     setPrefixRecordingState(next);
   };
-  // The card overlay's key being recorded (docs/card-overlay.md): one recording at a time, as every row's.
-  const [overlayRecording, setOverlayRecordingState] = useState(false);
-  const overlayRecordingNow = useRef(false);
-  const setOverlayRecording = (next: boolean) => {
+  // The card overlay's key or the call's mute key being recorded (docs/card-overlay.md): one
+  // recording at a time, as every row's.
+  const [overlayRecording, setOverlayRecordingState] = useState<OverlayRecording>(false);
+  const overlayRecordingNow = useRef<OverlayRecording>(false);
+  const setOverlayRecording = (next: OverlayRecording) => {
     overlayRecordingNow.current = next;
     setOverlayRecordingState(next);
   };
@@ -145,7 +146,7 @@ export function KeyboardTab() {
   const [resetArmed, setResetArmed] = useState(false);
   const recordingId =
     recording?.id ?? (prefixRecording ? "prefix" : overlayRecording ? "card-overlay" : null);
-  const anyRecording = recording !== null || prefixRecording !== null || overlayRecording;
+  const anyRecording = recording !== null || prefixRecording !== null || overlayRecording !== false;
 
   /** Saves a change whole; a refusal stays beside the row it came from. */
   const write = (next: SavedKeymap, at: AnyCommandId | "all" | "prefix") => {
@@ -323,11 +324,11 @@ export function KeyboardTab() {
       <CardOverlayRow
         recording={overlayRecording}
         pressTo={overlayPress}
-        onRecord={() => {
+        onRecord={(which) => {
           setError(null);
           setRecording(null);
           setPrefixRecording(null);
-          setOverlayRecording(true);
+          setOverlayRecording(which);
         }}
         onStop={() => setOverlayRecording(false)}
       />
@@ -979,6 +980,9 @@ function TypingMarkRow() {
   );
 }
 
+/** Which of the overlay's two keys is being recorded, if one is. */
+type OverlayRecording = false | "key" | "mute";
+
 /** Why the overlay's key did not change or does not work, in the row's words. */
 function overlayError(
   overlay: CardOverlay,
@@ -992,6 +996,8 @@ function overlayError(
     return desktop.windows
       ? m.settingsKeyboardCardOverlayNotAllowedWindows({ key: label(refused.key) })
       : m.settingsKeyboardCardOverlayNotAllowed({ key: label(refused.key) });
+  if (refused?.reason === "same")
+    return m.settingsKeyboardCardOverlaySame({ key: label(refused.key) });
   if (refused?.reason === "system")
     return overlay.on
       ? m.settingsKeyboardCardOverlaySystemKept({
@@ -1014,6 +1020,34 @@ function overlayError(
 }
 
 /**
+ * Why the call's mute key did not change or does nothing now, in its row's
+ * words. A refused change always keeps the key before it, since the switch
+ * on is the only time a key is tried (`CardOverlayController.set`).
+ */
+function muteError(
+  overlay: CardOverlay,
+  refused: { reason: CardOverlayRefusal; key: KeyChord } | null,
+): string | null {
+  const desktop = thisDesktop();
+  const label = (chord: KeyChord) => chordLabel(chord, desktop.keys);
+  const system = SYSTEM_WORDS[desktop.windows ? "windows" : "macos"];
+  const kept = label(callMuteKey(overlay));
+  if (refused?.reason === "not-allowed")
+    return desktop.windows
+      ? m.settingsKeyboardCallMuteNotAllowedWindows({ key: label(refused.key) })
+      : m.settingsKeyboardCallMuteNotAllowed({ key: label(refused.key) });
+  if (refused?.reason === "same")
+    return m.settingsKeyboardCallMuteSame({ key: label(refused.key) });
+  if (refused?.reason === "system")
+    return m.settingsKeyboardCallMuteSystem({ system, key: label(refused.key), kept });
+  if (refused?.reason === "taken")
+    return m.settingsKeyboardCallMuteKept({ system, key: label(refused.key), kept });
+  if (overlay.on && overlay.muteTaken)
+    return m.settingsKeyboardCallMuteTaken({ system, key: kept });
+  return null;
+}
+
+/**
  * The card overlay's switch and key (docs/card-overlay.md), on a Mac or a Windows PC:
  * on, the key shows the card stack over any app, a full-screen game
  * included. A key the system will not register, or one of the system's own
@@ -1025,16 +1059,20 @@ function CardOverlayRow({
   onRecord,
   onStop,
 }: {
-  recording: boolean;
+  recording: OverlayRecording;
   /** Filled with this row's answer to a press the Keyboard tab recorded for it. */
   pressTo: React.MutableRefObject<((chord: KeyChord) => void) | null>;
-  onRecord: () => void;
+  onRecord: (which: "key" | "mute") => void;
   onStop: () => void;
 }) {
   const [overlay, setOverlay] = useState<CardOverlay | null>(null);
   const [refused, setRefused] = useState<{ reason: CardOverlayRefusal; key: KeyChord } | null>(
     null,
   );
+  const [muteRefused, setMuteRefused] = useState<{
+    reason: CardOverlayRefusal;
+    key: KeyChord;
+  } | null>(null);
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
@@ -1052,26 +1090,38 @@ function CardOverlayRow({
     };
   }, []);
 
-  const save = (on: boolean, key: KeyChord) => {
+  /** Saves the switch and both keys; a refusal stays under the row whose key changed. */
+  const save = (on: boolean, key: KeyChord, muteKey: KeyChord, which: "key" | "mute") => {
     setSaving(true);
     void window.infinitary.cardOverlay
-      .set({ on, key })
+      .set({ on, key, muteKey })
       .then(({ overlay: next, refused: reason }) => {
         setOverlay(next);
-        setRefused(reason ? { reason, key } : null);
+        const refusal = reason ? { reason, key: which === "mute" ? muteKey : key } : null;
+        setRefused(which === "key" ? refusal : null);
+        setMuteRefused(which === "mute" ? refusal : null);
         if (reason !== "not-allowed") onStop();
       })
       .catch(() => {})
       .finally(() => setSaving(false));
   };
   pressTo.current = (chord) => {
-    if (!overlayKeyAllowed(chord)) setRefused({ reason: "not-allowed", key: chord });
-    else if (overlay) save(overlay.on, chord);
+    const which = recording === "mute" ? "mute" : "key";
+    const refuse = which === "mute" ? setMuteRefused : setRefused;
+    if (!overlayKeyAllowed(chord)) refuse({ reason: "not-allowed", key: chord });
+    else if (overlay)
+      save(
+        overlay.on,
+        which === "key" ? chord : overlay.key,
+        which === "mute" ? chord : callMuteKey(overlay),
+        which,
+      );
   };
 
   if (!overlay || overlay.problem === "unsupported") return null;
   const desktop = thisDesktop();
   const keyLabel = chordLabel(overlay.key, desktop.keys);
+  const muteLabel = chordLabel(callMuteKey(overlay), desktop.keys);
   // A Windows PC on Arm has no overlay: the row says why, and its switch and key stay put.
   const arm = overlay.problem === "arm";
   return (
@@ -1095,12 +1145,12 @@ function CardOverlayRow({
               variant="secondary"
               size="sm"
               aria-label={m.settingsKeyboardCardOverlayChangeLabel()}
-              aria-pressed={recording}
+              aria-pressed={recording === "key"}
               disabled={saving || arm}
               onClick={() => {
                 setRefused(null);
-                if (recording) onStop();
-                else onRecord();
+                if (recording === "key") onStop();
+                else onRecord("key");
               }}
             >
               {m.settingsKeyboardCardOverlayChange()}
@@ -1110,43 +1160,85 @@ function CardOverlayRow({
                 checked={overlay.on}
                 aria-label={m.settingsKeyboardCardOverlay()}
                 disabled={saving || arm}
-                onChange={(next) => save(next, overlay.key)}
+                onChange={(next) => save(next, overlay.key, callMuteKey(overlay), "key")}
               />
             </span>
           </div>
         }
         error={overlayError(overlay, refused)}
         detail={
-          recording && (
-            <fieldset
-              data-keyboard-card-overlay-recorder=""
-              aria-label={m.settingsKeyboardCardOverlayRecording()}
-              style={{
-                margin: "var(--space-2) 0 0",
-                minWidth: 0,
-                display: "flex",
-                flexDirection: "column",
-                gap: "var(--space-2)",
-                padding: "var(--space-3)",
-                background: "var(--bg-2)",
-                border: "1px solid var(--accent)",
-                borderRadius: "var(--radius-m)",
-              }}
-            >
-              <div aria-live="polite" style={{ fontSize: "var(--text-sm)", color: "var(--fg-2)" }}>
-                {desktop.windows
-                  ? m.settingsKeyboardCardOverlayPressWindows()
-                  : m.settingsKeyboardCardOverlayPress()}
-              </div>
-              <div>
-                <Button variant="ghost" size="sm" onClick={onStop}>
-                  {m.settingsKeyboardPrefixCancel()}
-                </Button>
-              </div>
-            </fieldset>
+          recording === "key" && (
+            <OverlayRecorder label={m.settingsKeyboardCardOverlayRecording()} onStop={onStop} />
           )
         }
       />
+      {!arm && (
+        <SettingRow
+          id="keyboard-call-mute"
+          title={m.settingsKeyboardCallMute()}
+          description={m.settingsKeyboardCallMuteDescription({ key: muteLabel })}
+          control={
+            <div style={{ display: "flex", alignItems: "center", gap: "var(--space-2)" }}>
+              <span data-keyboard-call-mute-key={muteLabel}>
+                <KeyCap>{muteLabel}</KeyCap>
+              </span>
+              <Button
+                variant="secondary"
+                size="sm"
+                aria-label={m.settingsKeyboardCallMuteChangeLabel()}
+                aria-pressed={recording === "mute"}
+                disabled={saving}
+                onClick={() => {
+                  setMuteRefused(null);
+                  if (recording === "mute") onStop();
+                  else onRecord("mute");
+                }}
+              >
+                {m.settingsKeyboardCardOverlayChange()}
+              </Button>
+            </div>
+          }
+          error={muteError(overlay, muteRefused)}
+          detail={
+            recording === "mute" && (
+              <OverlayRecorder label={m.settingsKeyboardCallMuteRecording()} onStop={onStop} />
+            )
+          }
+        />
+      )}
     </div>
+  );
+}
+
+/** The recorder under the overlay's key or the mute key: what to press, and Cancel. */
+function OverlayRecorder({ label, onStop }: { label: string; onStop: () => void }) {
+  const desktop = thisDesktop();
+  return (
+    <fieldset
+      data-keyboard-card-overlay-recorder=""
+      aria-label={label}
+      style={{
+        margin: "var(--space-2) 0 0",
+        minWidth: 0,
+        display: "flex",
+        flexDirection: "column",
+        gap: "var(--space-2)",
+        padding: "var(--space-3)",
+        background: "var(--bg-2)",
+        border: "1px solid var(--accent)",
+        borderRadius: "var(--radius-m)",
+      }}
+    >
+      <div aria-live="polite" style={{ fontSize: "var(--text-sm)", color: "var(--fg-2)" }}>
+        {desktop.windows
+          ? m.settingsKeyboardCardOverlayPressWindows()
+          : m.settingsKeyboardCardOverlayPress()}
+      </div>
+      <div>
+        <Button variant="ghost" size="sm" onClick={onStop}>
+          {m.settingsKeyboardPrefixCancel()}
+        </Button>
+      </div>
+    </fieldset>
   );
 }

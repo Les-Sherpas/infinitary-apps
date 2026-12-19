@@ -1,3 +1,4 @@
+import type { CallAsk, SharedCall } from "@shared/callShare";
 import type { CallEnd, CallLive, CallState } from "@shared/liveVoice";
 import { create } from "zustand";
 import { isHeldEntry, shownEntry } from "../app/stack";
@@ -19,8 +20,17 @@ import { broughtBack, runVoiceMove, shownCardArriving } from "./voiceMove";
 /**
  * Why a call is over without the captain ending it, as the line under the
  * message box says it: a call that was on dropped, or one could not start.
+ * Two lines are the card overlay's alone, which opens no Settings and no
+ * question of macOS: no live voice model is picked (`no-model`), and macOS
+ * has not asked for the microphone yet (`mic-first`).
  */
-export type CallProblem = "dropped" | "not-started" | "unavailable" | "busy";
+export type CallProblem =
+  | "dropped"
+  | "not-started"
+  | "unavailable"
+  | "busy"
+  | "no-model"
+  | "mic-first";
 
 export type CallView = {
   callId: string | null;
@@ -59,6 +69,39 @@ export const useCallStore = create<CallView>(() => IDLE);
 
 export const callOn = (call: Pick<CallView, "state">): boolean => call.state !== "idle";
 
+/**
+ * The call another page of this program holds, the window's or the card
+ * overlay's, as that page tells it (docs/live-voice.md, "One call in every
+ * page"), or null while none does. This page draws it and asks the holder to
+ * act on it.
+ */
+export const useSharedCall = create<{ call: SharedCall | null }>(() => ({ call: null }));
+
+/** Whether a call is on in this page or another of this program. */
+export function anyCallOn(): boolean {
+  return callOn(useCallStore.getState()) || useSharedCall.getState().call !== null;
+}
+
+/** Whether a call is on in this page or another, for what draws it. */
+export function useAnyCallOn(): boolean {
+  const here = useCallStore(callOn);
+  const elsewhere = useSharedCall((s) => s.call !== null);
+  return here || elsewhere;
+}
+
+/** Whether the microphone of the call on now is muted, wherever it is held. */
+export function callMuted(): boolean {
+  return current ? useCallStore.getState().muted : (useSharedCall.getState().call?.muted ?? false);
+}
+
+/** The call's words above the message box: this page's own call's, or those the holder tells. */
+export function useCallCaption(): CallCaption | null {
+  const own = useCallStore((s) => s.caption);
+  const shared = useSharedCall((s) => s.call?.caption ?? null);
+  const onHere = useCallStore(callOn);
+  return onHere ? own : shared;
+}
+
 /** Whether what the captain says now goes to the first mate, once the call is on. */
 export const microphoneOpen = (call: Pick<CallView, "muted" | "heldOpen">): boolean =>
   !call.muted || call.heldOpen;
@@ -70,6 +113,8 @@ export const microphoneOpen = (call: Pick<CallView, "muted" | "heldOpen">): bool
  */
 type Attempt = {
   id: string | null;
+  /** Stops telling the other pages how this call stands. */
+  unshare: () => void;
   /** Why it ended, once it has; `hung-up` only when the captain ended it here. */
   over: CallEnd | null;
   captions: Captions;
@@ -87,10 +132,108 @@ let current: Attempt | null = null;
  */
 let answered: Promise<unknown> = Promise.resolve();
 
+/**
+ * The card another page shows in front, while it names one: the card
+ * overlay's while it is open, which is the card the person reads then.
+ * Undefined while no other page names one.
+ */
+let namedElsewhere: { cardId: string | null } | undefined;
+/** Looks at the card in front again, for the call this page holds. */
+let lookAgain: (() => void) | null = null;
+/**
+ * The main process keeps this page's microphone shut whatever Mute says:
+ * on Windows, while a program holds exclusive full screen (`hush`).
+ */
+let hushed = false;
+
+/** Whether the microphone of the call this page holds carries the captain's words now. */
+const microphoneLive = (): boolean => !hushed && microphoneOpen(useCallStore.getState());
+
 /** The card in front, as the composer names it: none while a held entry or no card shows. */
 function cardInFront(): string | undefined {
+  if (namedElsewhere) return namedElsewhere.cardId ?? undefined;
   const entry = shownEntry(useShellStore.getState());
   return entry && !isHeldEntry(entry) ? (entry.pastCardId ?? entry.id) : undefined;
+}
+
+/** How this page's call stands, as the other pages draw it. */
+function sharedOf(view: CallView): SharedCall | null {
+  if (view.state === "idle") return null;
+  return {
+    callId: view.callId,
+    state: view.state === "live" ? "live" : "connecting",
+    liveSince: view.liveAt === null ? null : performance.timeOrigin + view.liveAt,
+    muted: view.muted,
+    heldOpen: view.heldOpen,
+    working: view.working,
+    caption: view.caption,
+  };
+}
+
+function share(call: SharedCall | null): void {
+  void window.infinitary.voice.shareCall(call).catch(() => {});
+}
+
+/** Tells the other pages how this page's call stands whenever it changes, until it ends. */
+function shareWhileOn(): () => void {
+  let told = "";
+  const tell = (view: CallView) => {
+    const call = sharedOf(view);
+    const text = JSON.stringify(call);
+    if (text === told) return;
+    told = text;
+    share(call);
+  };
+  tell(useCallStore.getState());
+  return useCallStore.subscribe(tell);
+}
+
+/**
+ * What another page, or the mute key, asks of the call this page holds. A
+ * page that holds no call does nothing with it: the main process sends it to
+ * the holder alone.
+ */
+function asked(ask: CallAsk): void {
+  if (ask.kind === "card" || ask.kind === "card-back") {
+    namedElsewhere = ask.kind === "card" ? { cardId: ask.cardId } : undefined;
+    lookAgain?.();
+    return;
+  }
+  if (ask.kind === "hush") {
+    hushed = ask.on;
+    current?.capture?.setOpen(microphoneLive());
+    return;
+  }
+  if (!current) return;
+  if (ask.kind === "mute") toggleMute();
+  else if (ask.kind === "hold") holdMicrophoneOpen(ask.held);
+  else endCall();
+}
+
+/**
+ * This page's part in the one call of this program: it draws a call
+ * another page holds and acts on what other pages ask of the call it holds.
+ * Started once per page.
+ */
+export function followSharedCall(): () => void {
+  const api = window.infinitary.voice;
+  const stopShared = api.onSharedCall((call) => useSharedCall.setState({ call }));
+  const stopAsked = api.onCallAsked(asked);
+  void api
+    .sharedCall()
+    .then((call) => useSharedCall.setState({ call }))
+    .catch(() => {});
+  return () => {
+    stopShared();
+    stopAsked();
+  };
+}
+
+/** Asks the page holding the call another page holds, when this page holds none. */
+function askHolder(ask: CallAsk): boolean {
+  if (current || useSharedCall.getState().call === null) return false;
+  void window.infinitary.voice.askCall(ask).catch(() => {});
+  return true;
 }
 
 function tellEnd(callId: string): void {
@@ -229,14 +372,19 @@ function finish(call: Attempt, reason: CallEnd): void {
   call.capture?.stop();
   call.playback.stop();
   call.unfollow();
+  call.unshare();
   // Unnamed yet, it still listens for its name, to end the call the core is opening.
   if (call.id !== null) call.unhear();
   current = null;
+  // A card another page named was for this call: the next call hears it named again.
+  namedElsewhere = undefined;
+  hushed = false;
   setCallLevels(null);
   useCallStore.setState({
     ...IDLE,
     problem: problemOf(reason, useCallStore.getState().state === "live"),
   });
+  share(null);
 }
 
 /** Names the card in front to the call whenever it changes, and lets a new round take the caption's place. */
@@ -254,16 +402,22 @@ function follow(call: Attempt, cardAtStart: string | undefined): void {
     lastRound = lastTurnSeq;
     caption(call, { kind: "round", spoken: lastTurn?.spoken === true });
   };
-  call.unfollow = useShellStore.subscribe(look);
+  const unsubscribe = useShellStore.subscribe(look);
+  lookAgain = look;
+  call.unfollow = () => {
+    unsubscribe();
+    if (lookAgain === look) lookAgain = null;
+  };
   // A card that came to the front while the call was connecting.
   look();
 }
 
 /** Starts a call; answers why it could not start, or null once it is on or was hung up. */
 export async function startCall(): Promise<CallEnd | null> {
-  if (current) return null;
+  if (current || useSharedCall.getState().call !== null) return null;
   const call: Attempt = {
     id: null,
+    unshare: () => {},
     over: null,
     captions: NO_CAPTIONS,
     capture: null,
@@ -273,6 +427,7 @@ export async function startCall(): Promise<CallEnd | null> {
   };
   current = call;
   useCallStore.setState({ ...IDLE, state: "connecting" });
+  call.unshare = shareWhileOn();
   const before = answered;
   const place = (async () => {
     await before;
@@ -313,7 +468,7 @@ async function openMicrophone(call: Attempt, callId: string): Promise<void> {
   const api = window.infinitary.voice;
   const capture = new CallCapture((pcm) => {
     void api.callAudio(callId, pcm).catch(() => {});
-  }, microphoneOpen(useCallStore.getState()));
+  }, microphoneLive());
   call.capture = capture;
   setCallLevels(() => ({
     captain: capture.level,
@@ -338,7 +493,16 @@ async function openMicrophone(call: Attempt, callId: string): Promise<void> {
   useCallStore.setState({ state: "live", liveAt: performance.now() });
 }
 
+/**
+ * Ends the call this page holds, and never one another page holds: the
+ * card overlay going ends its own call, never the window's.
+ */
+export function endOwnCall(): void {
+  if (current) endCall();
+}
+
 export function endCall(): void {
+  if (askHolder({ kind: "end" })) return;
   const call = current;
   if (!call) return;
   if (call.id !== null) tellEnd(call.id);
@@ -348,17 +512,24 @@ export function endCall(): void {
 function setMicrophone(next: Partial<Pick<CallView, "muted" | "heldOpen">>): void {
   if (!current) return;
   useCallStore.setState(next);
-  current.capture?.setOpen(microphoneOpen(useCallStore.getState()));
+  current.capture?.setOpen(microphoneLive());
 }
 
 /** Mute, or open the microphone again. It may be pressed while the call connects. */
 export function toggleMute(): void {
+  if (askHolder({ kind: "mute" })) return;
   setMicrophone({ muted: !useCallStore.getState().muted, heldOpen: false });
 }
 
 /** The dictation key held while muted: the microphone is open until it comes up. */
 export function holdMicrophoneOpen(held: boolean): void {
+  if (askHolder({ kind: "hold", held })) return;
   setMicrophone({ heldOpen: held && useCallStore.getState().muted });
+}
+
+/** Puts up the line under the message box for a call that could not start here. */
+export function showCallProblem(problem: CallProblem): void {
+  useCallStore.setState({ problem });
 }
 
 /** Takes the line under the message box down. */

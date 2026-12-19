@@ -1311,6 +1311,8 @@
     <string name="cardNoteToolBox">Ramka lub punkt</string>
     <string name="cardNoteToolLine">Linia odręczna</string>
     <string name="cardNoteUnavailable">Tej części nie można pokazać w tym widoku</string>
+    <string name="cardOverlayCallMicFirst">Pierwszą rozmowę zacznij w oknie Infinitary, gdzie macOS pyta o dostęp do mikrofonu.</string>
+    <string name="cardOverlayCallNoModel">Wybór modelu głosu na żywo otwiera okno Infinitary, więc wybierz go tam.</string>
     <string name="cardOverlayHide">Ukryj karty</string>
     <string name="cardOverlayNothing">Żadna karta nie czeka</string>
     <string name="cardOverlayOpensWindow">Ten wybór otwiera okno Infinitary, więc dokonaj go tam.</string>
@@ -8214,6 +8216,16 @@
     <string name="settingsKeepHomeWaits">Scalenia, wypchnięcia i użycia sekretów czekają, aż zostawisz jeden z nich. Ten, którego nie zostawisz, przestanie uruchamiać twojego pierwszego oficera i zachowa kopię drugiego.</string>
     <string name="settingsKeyboardAddBeside">Dodaj obok pozostałych</string>
     <string name="settingsKeyboardAnywhere">Wszędzie</string>
+    <string name="settingsKeyboardCallMute">Wyciszaj rozmowę z dowolnej aplikacji</string>
+    <string name="settingsKeyboardCallMuteChangeLabel">Zmień skrót, który wycisza rozmowę z dowolnej aplikacji</string>
+    <string name="settingsKeyboardCallMuteDescription">W trakcie rozmowy naciśnij %1$s w dowolnej aplikacji, nawet w grze na pełnym ekranie, aby wyciszyć lub włączyć mikrofon. Działa, gdy karty nad innymi aplikacjami są włączone.</string>
+    <string name="settingsKeyboardCallMuteKept">System %3$s nie przyjął skrótu %2$s. Rozmowy zachowują skrót %1$s.</string>
+    <string name="settingsKeyboardCallMuteNotAllowed">Skrót %1$s nie może wyciszać rozmowy: wybierz klawisz z Control, Option lub Command, inny niż Escape, Tab, Return, Spacja czy Delete.</string>
+    <string name="settingsKeyboardCallMuteNotAllowedWindows">Skrót %1$s nie może wyciszać rozmowy: wybierz klawisz z Ctrl lub Alt, inny niż Escape, Tab, Enter, Spacja czy Backspace.</string>
+    <string name="settingsKeyboardCallMuteRecording">Nagrywanie skrótu wyciszającego rozmowę</string>
+    <string name="settingsKeyboardCallMuteSame">Skrót %1$s już pokazuje karty. Wybierz inny.</string>
+    <string name="settingsKeyboardCallMuteSystem">System %3$s używa skrótu %2$s do własnych celów. Rozmowy zachowują skrót %1$s.</string>
+    <string name="settingsKeyboardCallMuteTaken">System %2$s nie przyjął skrótu %1$s dla tej rozmowy, więc teraz nic on nie robi. Wybierz inny.</string>
     <string name="settingsKeyboardCancel">Anuluj</string>
     <string name="settingsKeyboardCardOverlay">Pokazuj karty nad innymi aplikacjami</string>
     <string name="settingsKeyboardCardOverlayArm">Karty nad innymi aplikacjami nie działają jeszcze na komputerach z Windows na Arm, więc ten przełącznik pozostaje wyłączony.</string>
@@ -8227,6 +8239,7 @@
     <string name="settingsKeyboardCardOverlayPress">Naciśnij klawisz z Control, Option lub Command. Escape anuluje.</string>
     <string name="settingsKeyboardCardOverlayPressWindows">Naciśnij klawisz z Ctrl lub Alt. Escape anuluje.</string>
     <string name="settingsKeyboardCardOverlayRecording">Nagrywanie skrótu dla kart nad innymi aplikacjami</string>
+    <string name="settingsKeyboardCardOverlaySame">Skrót %1$s już wycisza rozmowę. Wybierz inny.</string>
     <string name="settingsKeyboardCardOverlaySystem">System %2$s używa skrótu %1$s do własnych celów. Wybierz inny.</string>
     <string name="settingsKeyboardCardOverlaySystemKept">System %3$s używa skrótu %2$s do własnych celów. Karty zachowują skrót %1$s.</string>
     <string name="settingsKeyboardCardOverlayTaken">System %2$s nie przyjął skrótu %1$s, więc teraz nic on nie robi. Wybierz inny.</string>

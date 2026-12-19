@@ -7,7 +7,7 @@ import {
   type WindowCommandId,
 } from "@shared/keyboard";
 import { openStyleList } from "../ambient/styleList";
-import { callOn, endCall, startCall, toggleMute, useCallStore } from "../call/callController";
+import { anyCallOn, endCall, startCall, toggleMute } from "../call/callController";
 import { openCardFind, stepCardFind, useCardFind } from "../cards/cardFind";
 import { cardTaskOf } from "../cards/cardTask";
 import {
@@ -33,6 +33,8 @@ import {
 import { crewOrbit } from "../character/crew/crewSignal";
 import { SAVE_PICTURE_EVENT } from "../design/cards/PictureViewer";
 import { focusWithRing } from "../design/focus";
+import { callFromOverlay } from "../overlay/overlayCall";
+import { isCardOverlayPage } from "../overlay/overlayPage";
 import { giveFocusBack, moveInFrame } from "../plugins/frames/frameFocus";
 import { pluginHost } from "../plugins/host";
 import { panelCommandRefusal, runPanelCommand } from "../plugins/panelCommands";
@@ -607,7 +609,7 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
     shell.beginDraft(FEEDBACK_DRAFT);
   },
   "call.toggle": () => {
-    if (callOn(useCallStore.getState())) endCall();
+    if (anyCallOn()) endCall();
     else callFirstMate();
   },
   "call.mute": () => toggleMute(),
@@ -820,6 +822,11 @@ export function openLiveVoiceKey(): void {
  */
 export function callFirstMate(): void {
   if (callRefusal(useShellStore.getState()) !== null) return;
+  // The card overlay opens neither Settings nor a question of macOS over the game.
+  if (isCardOverlayPage()) {
+    void callFromOverlay();
+    return;
+  }
   void startCall().then((refused) => {
     if (refused === "no-model") openLiveVoiceModels();
   });
@@ -837,7 +844,7 @@ function windowFacts(s: ShellState): WindowFacts {
   return {
     cardArriving: entryId !== undefined && !cardReadyForCommands(s, entryId),
     dialogOpen: modalOpen(),
-    onCall: callOn(useCallStore.getState()),
+    onCall: anyCallOn(),
     viewerPointAt: viewerPointAt() !== null,
     viewerOpen: document.querySelector("[data-picture-viewer], [data-file-viewer]") !== null,
     browserPointAt: (() => {

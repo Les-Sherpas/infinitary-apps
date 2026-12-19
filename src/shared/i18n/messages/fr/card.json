@@ -500,6 +500,8 @@
   "cardNoteToolBox": "Cadre ou point",
   "cardNoteToolLine": "Trait à main levée",
   "cardNoteUnavailable": "Cette partie ne peut pas être affichée dans cette vue",
+  "cardOverlayCallMicFirst": "Passez votre premier appel depuis la fenêtre d’Infinitary, où macOS demande l’accès au micro.",
+  "cardOverlayCallNoModel": "Choisir un modèle de voix en direct ouvre la fenêtre d’Infinitary : choisissez-le là-bas.",
   "cardOverlayHide": "Masquer les cartes",
   "cardOverlayNothing": "Aucune carte en attente",
   "cardOverlayOpensWindow": "Ce choix ouvre la fenêtre d’Infinitary : faites-le là-bas.",

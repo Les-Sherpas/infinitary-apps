@@ -500,6 +500,8 @@
   "cardNoteToolBox": "Caixa ou ponto",
   "cardNoteToolLine": "Linha à mão livre",
   "cardNoteUnavailable": "Esta parte não pode ser mostrada nesta visualização",
+  "cardOverlayCallMicFirst": "Faça sua primeira chamada pela janela do Infinitary, onde o macOS pede para usar o microfone.",
+  "cardOverlayCallNoModel": "Escolher um modelo de voz ao vivo abre a janela do Infinitary, então escolha-o lá.",
   "cardOverlayHide": "Ocultar os cartões",
   "cardOverlayNothing": "Nenhum cartão esperando",
   "cardOverlayOpensWindow": "Esta escolha abre a janela do Infinitary, então faça-a lá.",

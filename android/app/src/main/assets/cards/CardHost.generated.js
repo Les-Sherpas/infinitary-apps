@@ -40188,6 +40188,72 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `This part cannot be shown in this view`;
   }
+  function cardOverlayCallMicFirst() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أجرِ مكالمتك الأولى من نافذة Infinitary، حيث يطلب macOS استخدام الميكروفون.`;
+      case "de":
+        return `Führ deinen ersten Anruf im Fenster von Infinitary, wo macOS nach dem Mikrofon fragt.`;
+      case "es":
+        return `Haz tu primera llamada desde la ventana de Infinitary, donde macOS pide usar el micrófono.`;
+      case "fr":
+        return `Passez votre premier appel depuis la fenêtre d’Infinitary, où macOS demande l’accès au micro.`;
+      case "ja":
+        return `最初の通話は Infinitary のウインドウからかけてください。そこで macOS がマイクの使用を確認します。`;
+      case "ko":
+        return `첫 통화는 Infinitary 창에서 걸어 주세요. 거기서 macOS가 마이크 사용을 물어봐요.`;
+      case "pl":
+        return `Pierwszą rozmowę zacznij w oknie Infinitary, gdzie macOS pyta o dostęp do mikrofonu.`;
+      case "pt-BR":
+        return `Faça sua primeira chamada pela janela do Infinitary, onde o macOS pede para usar o microfone.`;
+      case "ru":
+        return `Сделайте первый звонок из окна Infinitary: там macOS спросит доступ к микрофону.`;
+      case "vi":
+        return `Hãy gọi lần đầu từ cửa sổ Infinitary, nơi macOS hỏi quyền dùng micrô.`;
+      case "zh-Hans":
+        return `请在 Infinitary 的窗口中拨打第一次通话，macOS 会在那里询问是否允许使用麦克风。`;
+      case "zh-Hant":
+        return `請在 Infinitary 的視窗中撥打第一通電話，macOS 會在那裡詢問是否允許使用麥克風。`;
+      case "en-XA":
+        return `[Ṁáķé ýöûŕ ƒîŕšţ çáļļ ƒŕöɱ Îñƒîñîţáŕý’š ŵîñðöŵ, ŵĥéŕé ɱáçÖŠ ášķš ţö ûšé ţĥé ɱîçŕöþĥöñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Make your first call from Infinitary’s window, where macOS asks to use the microphone.‬`;
+    }
+    return `Make your first call from Infinitary’s window, where macOS asks to use the microphone.`;
+  }
+  function cardOverlayCallNoModel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اختيار نموذج الصوت المباشر يفتح نافذة Infinitary، فاختره هناك.`;
+      case "de":
+        return `Ein Live-Sprachmodell zu wählen öffnet das Fenster von Infinitary, wähl es also dort.`;
+      case "es":
+        return `Elegir un modelo de voz en vivo abre la ventana de Infinitary, así que elígelo allí.`;
+      case "fr":
+        return `Choisir un modèle de voix en direct ouvre la fenêtre d’Infinitary : choisissez-le là-bas.`;
+      case "ja":
+        return `ライブ音声モデルを選ぶと Infinitary のウインドウが開くので、そちらで選んでください。`;
+      case "ko":
+        return `실시간 음성 모델을 고르면 Infinitary 창이 열리니 거기서 골라 주세요.`;
+      case "pl":
+        return `Wybór modelu głosu na żywo otwiera okno Infinitary, więc wybierz go tam.`;
+      case "pt-BR":
+        return `Escolher um modelo de voz ao vivo abre a janela do Infinitary, então escolha-o lá.`;
+      case "ru":
+        return `Выбор модели живого голоса открывает окно Infinitary, поэтому выберите её там.`;
+      case "vi":
+        return `Chọn mô hình giọng nói trực tiếp sẽ mở cửa sổ Infinitary, nên hãy chọn tại đó.`;
+      case "zh-Hans":
+        return `选择实时语音模型会打开 Infinitary 的窗口，请在那里选择。`;
+      case "zh-Hant":
+        return `選擇即時語音模型會打開 Infinitary 的視窗，請在那裡選擇。`;
+      case "en-XA":
+        return `[Þîçķîñĝ á ļîṽé ṽöîçé ɱöðéļ öþéñš Îñƒîñîţáŕý’š ŵîñðöŵ, šö þîçķ öñé ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Picking a live voice model opens Infinitary’s window, so pick one there.‬`;
+    }
+    return `Picking a live voice model opens Infinitary’s window, so pick one there.`;
+  }
   function cardOverlayHide() {
     switch (currentLanguage()) {
       case "ar":
@@ -220473,6 +220539,348 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Anywhere`;
   }
+  function settingsKeyboardCallMute() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كتم صوت المكالمة من أي تطبيق`;
+      case "de":
+        return `Anruf aus jeder App stumm schalten`;
+      case "es":
+        return `Silenciar una llamada desde cualquier app`;
+      case "fr":
+        return `Couper le micro d’un appel depuis n’importe quelle app`;
+      case "ja":
+        return `どのアプリからでも通話をミュート`;
+      case "ko":
+        return `어느 앱에서나 통화 음소거`;
+      case "pl":
+        return `Wyciszaj rozmowę z dowolnej aplikacji`;
+      case "pt-BR":
+        return `Silenciar uma chamada de qualquer app`;
+      case "ru":
+        return `Выключать микрофон в звонке из любого приложения`;
+      case "vi":
+        return `Tắt tiếng cuộc gọi từ mọi ứng dụng`;
+      case "zh-Hans":
+        return `在任何应用中静音通话`;
+      case "zh-Hant":
+        return `在任何 App 中將通話靜音`;
+      case "en-XA":
+        return `[Ṁûţé á çáļļ ƒŕöɱ áñý áþþ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Mute a call from any app‬`;
+    }
+    return `Mute a call from any app`;
+  }
+  function settingsKeyboardCallMuteChangeLabel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تغيير المفتاح الذي يكتم صوت المكالمة من أي تطبيق`;
+      case "de":
+        return `Taste ändern, die einen Anruf aus jeder App stumm schaltet`;
+      case "es":
+        return `Cambiar la tecla que silencia una llamada desde cualquier app`;
+      case "fr":
+        return `Changer le raccourci qui coupe le micro d’un appel depuis n’importe quelle app`;
+      case "ja":
+        return `どのアプリからでも通話をミュートするキーを変更`;
+      case "ko":
+        return `어느 앱에서나 통화를 음소거하는 키 바꾸기`;
+      case "pl":
+        return `Zmień skrót, który wycisza rozmowę z dowolnej aplikacji`;
+      case "pt-BR":
+        return `Mudar a tecla que silencia uma chamada de qualquer app`;
+      case "ru":
+        return `Изменить клавишу, которая выключает микрофон в звонке из любого приложения`;
+      case "vi":
+        return `Đổi phím tắt tiếng cuộc gọi từ mọi ứng dụng`;
+      case "zh-Hans":
+        return `更改在任何应用中静音通话的按键`;
+      case "zh-Hant":
+        return `更改在任何 App 中將通話靜音的按鍵`;
+      case "en-XA":
+        return `[Çĥáñĝé ţĥé ķéý ţĥáţ ɱûţéš á çáļļ ƒŕöɱ áñý áþþ ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Change the key that mutes a call from any app‬`;
+    }
+    return `Change the key that mutes a call from any app`;
+  }
+  function settingsKeyboardCallMuteDescription(input2) {
+    const key = input2.key;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أثناء المكالمة، اضغط ${key} في أي تطبيق، حتى في لعبة بملء الشاشة، لكتم الميكروفون أو إعادة تشغيله. يعمل ما دام إظهار البطاقات فوق التطبيقات الأخرى مفعّلًا.`;
+      case "de":
+        return `Drück während eines Anrufs ${key} in jeder App, auch in einem Spiel im Vollbild, um dein Mikrofon stumm oder wieder laut zu schalten. Das geht, solange Karten über anderen Apps an sind.`;
+      case "es":
+        return `Durante una llamada, pulsa ${key} en cualquier app, incluso en un juego a pantalla completa, para silenciar o activar tu micrófono. Funciona mientras las tarjetas sobre otras apps están activadas.`;
+      case "fr":
+        return `Pendant un appel, appuyez sur ${key} dans n’importe quelle app, même un jeu en plein écran, pour couper ou rétablir votre micro. Cela marche tant que les cartes par-dessus les autres apps sont activées.`;
+      case "ja":
+        return `通話中にどのアプリでも ${key} を押すと、フルスクリーンのゲーム中でもマイクをミュートまたは解除できます。ほかのアプリの上にカードを表示がオンのときに使えます。`;
+      case "ko":
+        return `통화 중에 어느 앱에서나, 전체 화면 게임에서도 ${key}를 누르면 마이크를 음소거하거나 다시 켤 수 있어요. 다른 앱 위에 카드 보이기가 켜져 있을 때 동작해요.`;
+      case "pl":
+        return `W trakcie rozmowy naciśnij ${key} w dowolnej aplikacji, nawet w grze na pełnym ekranie, aby wyciszyć lub włączyć mikrofon. Działa, gdy karty nad innymi aplikacjami są włączone.`;
+      case "pt-BR":
+        return `Durante uma chamada, pressione ${key} em qualquer app, até em um jogo em tela cheia, para silenciar ou reativar o microfone. Funciona enquanto os cartões sobre outros apps estão ativados.`;
+      case "ru":
+        return `Во время звонка нажмите ${key} в любом приложении, даже в полноэкранной игре, чтобы выключить или включить микрофон. Работает, пока включён показ карточек поверх других приложений.`;
+      case "vi":
+        return `Trong cuộc gọi, nhấn ${key} ở bất kỳ ứng dụng nào, kể cả trò chơi toàn màn hình, để tắt hoặc bật lại micrô. Phím này hoạt động khi hiện thẻ phía trên ứng dụng khác đang bật.`;
+      case "zh-Hans":
+        return `通话时在任何应用中按 ${key}，即使在全屏游戏中，也能静音或取消静音麦克风。在其他应用上方显示卡片开启时可用。`;
+      case "zh-Hant":
+        return `通話時在任何 App 中按 ${key}，即使在全螢幕遊戲中，也能將麥克風靜音或取消靜音。在其他 App 上方顯示卡片開啟時可用。`;
+      case "en-XA":
+        return `[Ðûŕîñĝ á çáļļ, þŕéšš ${key} îñ áñý áþþ, éṽéñ á ƒûļļ-šçŕééñ ĝáɱé, ţö ɱûţé öŕ ûñɱûţé ýöûŕ ɱîçŕöþĥöñé. Îţ ŵöŕķš ŵĥîļé çáŕðš öṽéŕ öţĥéŕ áþþš áŕé öñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮During a call, press ‬${key}‮ in any app, even a full-screen game, to mute or unmute your microphone. It works while cards over other apps are on.‬`;
+    }
+    return `During a call, press ${key} in any app, even a full-screen game, to mute or unmute your microphone. It works while cards over other apps are on.`;
+  }
+  function settingsKeyboardCallMuteKept(input2) {
+    const kept = input2.kept;
+    const key = input2.key;
+    const system = input2.system;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يقبل ${system} ${key}. تحتفظ المكالمات بـ ${kept}.`;
+      case "de":
+        return `${system} hat ${key} nicht angenommen. Anrufe behalten ${kept}.`;
+      case "es":
+        return `${system} no aceptó ${key}. Las llamadas siguen con ${kept}.`;
+      case "fr":
+        return `${system} n’a pas accepté ${key}. Les appels gardent ${kept}.`;
+      case "ja":
+        return `${system} が ${key} を受け付けませんでした。通話は ${kept} のままです。`;
+      case "ko":
+        return `${system}가 ${key}를 받아들이지 않았어요. 통화는 ${kept}를 그대로 써요.`;
+      case "pl":
+        return `System ${system} nie przyjął skrótu ${key}. Rozmowy zachowują skrót ${kept}.`;
+      case "pt-BR":
+        return `O ${system} não aceitou ${key}. As chamadas continuam com ${kept}.`;
+      case "ru":
+        return `Система ${system} не приняла ${key}. Для звонков остаётся ${kept}.`;
+      case "vi":
+        return `${system} không chấp nhận ${key}. Cuộc gọi vẫn giữ phím ${kept}.`;
+      case "zh-Hans":
+        return `${system} 未接受 ${key}。通话仍使用 ${kept}。`;
+      case "zh-Hant":
+        return `${system} 未接受 ${key}。通話仍使用 ${kept}。`;
+      case "en-XA":
+        return `[${system} ðîð ñöţ áççéþţ ${key}. Çáļļš ķééþ ${kept}. ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${system}‮ did not accept ‬${key}‮. Calls keep ‬${kept}‮.‬`;
+    }
+    return `${system} did not accept ${key}. Calls keep ${kept}.`;
+  }
+  function settingsKeyboardCallMuteNotAllowed(input2) {
+    const key = input2.key;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يمكن لـ ${key} كتم صوت المكالمة: اختر مفتاحًا مع Control أو Option أو Command، غير Esc وTab وReturn والمسافة وDelete.`;
+      case "de":
+        return `${key} kann keinen Anruf stumm schalten: Wähl eine Taste mit Control, Option oder Command, außer Esc, Tab, Return, Leertaste oder Löschen.`;
+      case "es":
+        return `${key} no puede silenciar una llamada: elige una tecla con Control, Opción o Comando, que no sea Esc, Tab, Retorno, Espacio ni Borrar.`;
+      case "fr":
+        return `${key} ne peut pas couper le micro d’un appel : choisissez une touche avec Contrôle, Option ou Commande, autre qu’Échap, Tab, Retour, Espace ou Supprimer.`;
+      case "ja":
+        return `${key} では通話をミュートできません。Control、Option、Command のいずれかを含み、Esc、Tab、Return、Space、Delete 以外のキーを選んでください。`;
+      case "ko":
+        return `${key}로는 통화를 음소거할 수 없어요. Control, Option, Command 중 하나가 들어가고 Esc, Tab, Return, Space, Delete가 아닌 키를 골라 주세요.`;
+      case "pl":
+        return `Skrót ${key} nie może wyciszać rozmowy: wybierz klawisz z Control, Option lub Command, inny niż Escape, Tab, Return, Spacja czy Delete.`;
+      case "pt-BR":
+        return `${key} não pode silenciar uma chamada: escolha uma tecla com Control, Option ou Command, exceto Esc, Tab, Return, Espaço ou Delete.`;
+      case "ru":
+        return `Сочетание ${key} не подходит для микрофона в звонке: выберите клавишу с Control, Option или Command — кроме Escape, Tab, Return, Space и Delete.`;
+      case "vi":
+        return `${key} không thể dùng để tắt tiếng cuộc gọi: hãy chọn phím có Control, Option hoặc Command, ngoại trừ Escape, Tab, Return, Space hoặc Delete.`;
+      case "zh-Hans":
+        return `${key} 无法静音通话：请选择带 Control、Option 或 Command 的按键，且不是 Esc、Tab、Return、空格或 Delete。`;
+      case "zh-Hant":
+        return `${key} 無法將通話靜音：請選擇帶 Control、Option 或 Command 的按鍵，且不是 Esc、Tab、Return、空白鍵或 Delete。`;
+      case "en-XA":
+        return `[${key} çáññöţ ɱûţé á çáļļ: çĥööšé á ķéý ŵîţĥ Çöñţŕöļ, Öþţîöñ öŕ Çöɱɱáñð, öţĥéŕ ţĥáñ Éšçáþé, Ţáƀ, Ŕéţûŕñ, Šþáçé öŕ Ðéļéţé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${key}‮ cannot mute a call: choose a key with Control, Option or Command, other than Escape, Tab, Return, Space or Delete.‬`;
+    }
+    return `${key} cannot mute a call: choose a key with Control, Option or Command, other than Escape, Tab, Return, Space or Delete.`;
+  }
+  function settingsKeyboardCallMuteNotAllowedWindows(input2) {
+    const key = input2.key;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يمكن لـ ${key} كتم صوت المكالمة: اختر مفتاحًا مع Ctrl أو Alt، غير Esc وTab وEnter والمسافة وBackspace.`;
+      case "de":
+        return `${key} kann keinen Anruf stumm schalten: Wähl eine Taste mit Ctrl oder Alt, außer Esc, Tab, Enter, Leertaste oder Rücktaste.`;
+      case "es":
+        return `${key} no puede silenciar una llamada: elige una tecla con Ctrl o Alt, que no sea Esc, Tab, Intro, Espacio ni Retroceso.`;
+      case "fr":
+        return `${key} ne peut pas couper le micro d’un appel : choisissez une touche avec Ctrl ou Alt, autre qu’Échap, Tab, Entrée, Espace ou Retour arrière.`;
+      case "ja":
+        return `${key} では通話をミュートできません。Ctrl か Alt を含み、Esc、Tab、Enter、Space、Backspace 以外のキーを選んでください。`;
+      case "ko":
+        return `${key}로는 통화를 음소거할 수 없어요. Ctrl이나 Alt가 들어가고 Esc, Tab, Enter, Space, Backspace가 아닌 키를 골라 주세요.`;
+      case "pl":
+        return `Skrót ${key} nie może wyciszać rozmowy: wybierz klawisz z Ctrl lub Alt, inny niż Escape, Tab, Enter, Spacja czy Backspace.`;
+      case "pt-BR":
+        return `${key} não pode silenciar uma chamada: escolha uma tecla com Ctrl ou Alt, exceto Esc, Tab, Enter, Espaço ou Backspace.`;
+      case "ru":
+        return `Сочетание ${key} не подходит для микрофона в звонке: выберите клавишу с Ctrl или Alt — кроме Escape, Tab, Enter, Space и Backspace.`;
+      case "vi":
+        return `${key} không thể dùng để tắt tiếng cuộc gọi: hãy chọn phím có Ctrl hoặc Alt, ngoại trừ Escape, Tab, Enter, Space hoặc Backspace.`;
+      case "zh-Hans":
+        return `${key} 无法静音通话：请选择带 Ctrl 或 Alt 的按键，且不是 Esc、Tab、Enter、空格或 Backspace。`;
+      case "zh-Hant":
+        return `${key} 無法將通話靜音：請選擇帶 Ctrl 或 Alt 的按鍵，且不是 Esc、Tab、Enter、空白鍵或 Backspace。`;
+      case "en-XA":
+        return `[${key} çáññöţ ɱûţé á çáļļ: çĥööšé á ķéý ŵîţĥ Çţŕļ öŕ Åļţ, öţĥéŕ ţĥáñ Éšçáþé, Ţáƀ, Éñţéŕ, Šþáçé öŕ Ɓáçķšþáçé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${key}‮ cannot mute a call: choose a key with Ctrl or Alt, other than Escape, Tab, Enter, Space or Backspace.‬`;
+    }
+    return `${key} cannot mute a call: choose a key with Ctrl or Alt, other than Escape, Tab, Enter, Space or Backspace.`;
+  }
+  function settingsKeyboardCallMuteRecording() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `جارٍ تسجيل مفتاح لكتم صوت المكالمة`;
+      case "de":
+        return `Taste zum Stummschalten eines Anrufs wird aufgenommen`;
+      case "es":
+        return `Grabando una tecla para silenciar una llamada`;
+      case "fr":
+        return `Capture d’un raccourci pour couper le micro d’un appel`;
+      case "ja":
+        return `通話をミュートするキーを記録中`;
+      case "ko":
+        return `통화를 음소거하는 키를 기록 중`;
+      case "pl":
+        return `Nagrywanie skrótu wyciszającego rozmowę`;
+      case "pt-BR":
+        return `Gravando uma tecla para silenciar uma chamada`;
+      case "ru":
+        return `Запись клавиши для выключения микрофона в звонке`;
+      case "vi":
+        return `Đang ghi phím tắt tiếng cuộc gọi`;
+      case "zh-Hans":
+        return `正在录制静音通话的按键`;
+      case "zh-Hant":
+        return `正在錄製將通話靜音的按鍵`;
+      case "en-XA":
+        return `[Ŕéçöŕðîñĝ á ķéý ţĥáţ ɱûţéš á çáļļ ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Recording a key that mutes a call‬`;
+    }
+    return `Recording a key that mutes a call`;
+  }
+  function settingsKeyboardCallMuteSame(input2) {
+    const key = input2.key;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${key} يُظهر البطاقات بالفعل. اختر مفتاحًا آخر.`;
+      case "de":
+        return `${key} zeigt schon die Karten. Wähl eine andere Taste.`;
+      case "es":
+        return `${key} ya muestra las tarjetas. Elige otra tecla.`;
+      case "fr":
+        return `${key} affiche déjà les cartes. Choisissez un autre raccourci.`;
+      case "ja":
+        return `${key} はすでにカードの表示に使われています。別のキーを選んでください。`;
+      case "ko":
+        return `${key}는 이미 카드를 보이는 키예요. 다른 키를 골라 주세요.`;
+      case "pl":
+        return `Skrót ${key} już pokazuje karty. Wybierz inny.`;
+      case "pt-BR":
+        return `${key} já mostra os cartões. Escolha outra tecla.`;
+      case "ru":
+        return `${key} уже показывает карточки. Выберите другую клавишу.`;
+      case "vi":
+        return `${key} đã dùng để hiện thẻ. Hãy chọn phím khác.`;
+      case "zh-Hans":
+        return `${key} 已用于显示卡片。请选择其他按键。`;
+      case "zh-Hant":
+        return `${key} 已用於顯示卡片。請選擇其他按鍵。`;
+      case "en-XA":
+        return `[${key} áļŕéáðý šĥöŵš ţĥé çáŕðš. Çĥööšé áñöţĥéŕ ķéý. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${key}‮ already shows the cards. Choose another key.‬`;
+    }
+    return `${key} already shows the cards. Choose another key.`;
+  }
+  function settingsKeyboardCallMuteSystem(input2) {
+    const kept = input2.kept;
+    const key = input2.key;
+    const system = input2.system;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يستخدم ${system} المفتاح ${key} لأحد اختصاراته. تحتفظ المكالمات بـ ${kept}.`;
+      case "de":
+        return `${system} nutzt ${key} für eines seiner eigenen Kürzel. Anrufe behalten ${kept}.`;
+      case "es":
+        return `${system} usa ${key} para uno de sus propios atajos. Las llamadas siguen con ${kept}.`;
+      case "fr":
+        return `${system} utilise ${key} pour l’un de ses propres raccourcis. Les appels gardent ${kept}.`;
+      case "ja":
+        return `${key} は ${system} 自身のショートカットに使われています。通話は ${kept} のままです。`;
+      case "ko":
+        return `${key}는 ${system}가 자체 단축키로 쓰고 있어요. 통화는 ${kept}를 그대로 써요.`;
+      case "pl":
+        return `System ${system} używa skrótu ${key} do własnych celów. Rozmowy zachowują skrót ${kept}.`;
+      case "pt-BR":
+        return `O ${system} usa ${key} em um de seus próprios atalhos. As chamadas continuam com ${kept}.`;
+      case "ru":
+        return `Система ${system} использует ${key} для своего сочетания клавиш. Для звонков остаётся ${kept}.`;
+      case "vi":
+        return `${system} đang dùng ${key} cho một phím tắt riêng. Cuộc gọi vẫn giữ phím ${kept}.`;
+      case "zh-Hans":
+        return `${system} 自身的快捷键已使用 ${key}。通话仍使用 ${kept}。`;
+      case "zh-Hant":
+        return `${system} 自身的快速鍵已使用 ${key}。通話仍使用 ${kept}。`;
+      case "en-XA":
+        return `[${system} ûšéš ${key} ƒöŕ öñé öƒ îţš öŵñ šĥöŕţçûţš. Çáļļš ķééþ ${kept}. ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${system}‮ uses ‬${key}‮ for one of its own shortcuts. Calls keep ‬${kept}‮.‬`;
+    }
+    return `${system} uses ${key} for one of its own shortcuts. Calls keep ${kept}.`;
+  }
+  function settingsKeyboardCallMuteTaken(input2) {
+    const key = input2.key;
+    const system = input2.system;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يقبل ${system} ${key} لهذه المكالمة، لذا لا يفعل شيئًا الآن. اختر مفتاحًا آخر.`;
+      case "de":
+        return `${system} hat ${key} für diesen Anruf nicht angenommen, daher tut die Taste gerade nichts. Wähl eine andere Taste.`;
+      case "es":
+        return `${system} no aceptó ${key} para esta llamada, así que ahora no hace nada. Elige otra tecla.`;
+      case "fr":
+        return `${system} n’a pas accepté ${key} pour cet appel, il ne fait donc rien pour le moment. Choisissez un autre raccourci.`;
+      case "ja":
+        return `${system} がこの通話で ${key} を受け付けなかったため、今は何も起きません。別のキーを選んでください。`;
+      case "ko":
+        return `${system}가 이 통화에서 ${key}를 받아들이지 않아서 지금은 아무 일도 하지 않아요. 다른 키를 골라 주세요.`;
+      case "pl":
+        return `System ${system} nie przyjął skrótu ${key} dla tej rozmowy, więc teraz nic on nie robi. Wybierz inny.`;
+      case "pt-BR":
+        return `O ${system} não aceitou ${key} para esta chamada, então ela não faz nada agora. Escolha outra tecla.`;
+      case "ru":
+        return `Система ${system} не приняла ${key} для этого звонка, поэтому сейчас эта клавиша ничего не делает. Выберите другую клавишу.`;
+      case "vi":
+        return `${system} không chấp nhận ${key} cho cuộc gọi này, nên hiện tại phím này không có tác dụng. Hãy chọn phím khác.`;
+      case "zh-Hans":
+        return `${system} 在这次通话中未接受 ${key}，所以它现在不起作用。请选择其他按键。`;
+      case "zh-Hant":
+        return `${system} 在這次通話中未接受 ${key}，所以它現在沒有作用。請選擇其他按鍵。`;
+      case "en-XA":
+        return `[${system} ðîð ñöţ áççéþţ ${key} ƒöŕ ţĥîš çáļļ, šö îţ ðöéš ñöţĥîñĝ ñöŵ. Çĥööšé áñöţĥéŕ ķéý. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${system}‮ did not accept ‬${key}‮ for this call, so it does nothing now. Choose another key.‬`;
+    }
+    return `${system} did not accept ${key} for this call, so it does nothing now. Choose another key.`;
+  }
   function settingsKeyboardCancel() {
     switch (currentLanguage()) {
       case "ar":
@@ -220934,6 +221342,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Recording a key for cards over other apps‬`;
     }
     return `Recording a key for cards over other apps`;
+  }
+  function settingsKeyboardCardOverlaySame(input2) {
+    const key = input2.key;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${key} يكتم صوت المكالمة بالفعل. اختر مفتاحًا آخر.`;
+      case "de":
+        return `${key} schaltet schon einen Anruf stumm. Wähl eine andere Taste.`;
+      case "es":
+        return `${key} ya silencia una llamada. Elige otra tecla.`;
+      case "fr":
+        return `${key} coupe déjà le micro d’un appel. Choisissez un autre raccourci.`;
+      case "ja":
+        return `${key} はすでに通話のミュートに使われています。別のキーを選んでください。`;
+      case "ko":
+        return `${key}는 이미 통화를 음소거하는 키예요. 다른 키를 골라 주세요.`;
+      case "pl":
+        return `Skrót ${key} już wycisza rozmowę. Wybierz inny.`;
+      case "pt-BR":
+        return `${key} já silencia uma chamada. Escolha outra tecla.`;
+      case "ru":
+        return `${key} уже выключает микрофон в звонке. Выберите другую клавишу.`;
+      case "vi":
+        return `${key} đã dùng để tắt tiếng cuộc gọi. Hãy chọn phím khác.`;
+      case "zh-Hans":
+        return `${key} 已用于静音通话。请选择其他按键。`;
+      case "zh-Hant":
+        return `${key} 已用於將通話靜音。請選擇其他按鍵。`;
+      case "en-XA":
+        return `[${key} áļŕéáðý ɱûţéš á çáļļ. Çĥööšé áñöţĥéŕ ķéý. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${key}‮ already mutes a call. Choose another key.‬`;
+    }
+    return `${key} already mutes a call. Choose another key.`;
   }
   function settingsKeyboardCardOverlaySystem(input2) {
     const key = input2.key;
@@ -316606,6 +317048,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardNoteToolBox,
     cardNoteToolLine,
     cardNoteUnavailable,
+    cardOverlayCallMicFirst,
+    cardOverlayCallNoModel,
     cardOverlayHide,
     cardOverlayNothing,
     cardOverlayOpensWindow,
@@ -321294,6 +321738,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsKeepHomeWaits,
     settingsKeyboardAddBeside,
     settingsKeyboardAnywhere,
+    settingsKeyboardCallMute,
+    settingsKeyboardCallMuteChangeLabel,
+    settingsKeyboardCallMuteDescription,
+    settingsKeyboardCallMuteKept,
+    settingsKeyboardCallMuteNotAllowed,
+    settingsKeyboardCallMuteNotAllowedWindows,
+    settingsKeyboardCallMuteRecording,
+    settingsKeyboardCallMuteSame,
+    settingsKeyboardCallMuteSystem,
+    settingsKeyboardCallMuteTaken,
     settingsKeyboardCancel,
     settingsKeyboardCardOverlay,
     settingsKeyboardCardOverlayArm,
@@ -321307,6 +321761,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsKeyboardCardOverlayPress,
     settingsKeyboardCardOverlayPressWindows,
     settingsKeyboardCardOverlayRecording,
+    settingsKeyboardCardOverlaySame,
     settingsKeyboardCardOverlaySystem,
     settingsKeyboardCardOverlaySystemKept,
     settingsKeyboardCardOverlayTaken,
@@ -324649,6 +325104,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardNoteToolBox": [],
     "cardNoteToolLine": [],
     "cardNoteUnavailable": [],
+    "cardOverlayCallMicFirst": [],
+    "cardOverlayCallNoModel": [],
     "cardOverlayHide": [],
     "cardOverlayNothing": [],
     "cardOverlayOpensWindow": [],
@@ -329337,6 +329794,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsKeepHomeWaits": [],
     "settingsKeyboardAddBeside": [],
     "settingsKeyboardAnywhere": [],
+    "settingsKeyboardCallMute": [],
+    "settingsKeyboardCallMuteChangeLabel": [],
+    "settingsKeyboardCallMuteDescription": ["key"],
+    "settingsKeyboardCallMuteKept": ["kept", "key", "system"],
+    "settingsKeyboardCallMuteNotAllowed": ["key"],
+    "settingsKeyboardCallMuteNotAllowedWindows": ["key"],
+    "settingsKeyboardCallMuteRecording": [],
+    "settingsKeyboardCallMuteSame": ["key"],
+    "settingsKeyboardCallMuteSystem": ["kept", "key", "system"],
+    "settingsKeyboardCallMuteTaken": ["key", "system"],
     "settingsKeyboardCancel": [],
     "settingsKeyboardCardOverlay": [],
     "settingsKeyboardCardOverlayArm": [],
@@ -329350,6 +329817,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsKeyboardCardOverlayPress": [],
     "settingsKeyboardCardOverlayPressWindows": [],
     "settingsKeyboardCardOverlayRecording": [],
+    "settingsKeyboardCardOverlaySame": ["key"],
     "settingsKeyboardCardOverlaySystem": ["key", "system"],
     "settingsKeyboardCardOverlaySystemKept": ["kept", "key", "system"],
     "settingsKeyboardCardOverlayTaken": ["key", "system"],

@@ -1134,6 +1134,8 @@
     <string name="cardNoteToolBox">Khung hoặc điểm</string>
     <string name="cardNoteToolLine">Nét vẽ tay</string>
     <string name="cardNoteUnavailable">Không thể hiển thị phần này trong chế độ xem hiện tại</string>
+    <string name="cardOverlayCallMicFirst">Hãy gọi lần đầu từ cửa sổ Infinitary, nơi macOS hỏi quyền dùng micrô.</string>
+    <string name="cardOverlayCallNoModel">Chọn mô hình giọng nói trực tiếp sẽ mở cửa sổ Infinitary, nên hãy chọn tại đó.</string>
     <string name="cardOverlayHide">Ẩn các thẻ</string>
     <string name="cardOverlayNothing">Không có thẻ nào đang chờ</string>
     <string name="cardOverlayOpensWindow">Lựa chọn này sẽ mở cửa sổ Infinitary, nên hãy chọn tại đó.</string>
@@ -7440,6 +7442,16 @@
     <string name="settingsKeepHomeWaits">Việc gộp, đẩy lên và dùng bí mật sẽ chờ cho đến khi bạn chọn giữ một bản. Bản bạn không giữ sẽ ngừng chạy thuyền phó và lưu một bản sao của bản còn lại.</string>
     <string name="settingsKeyboardAddBeside">Thêm cạnh các phím khác</string>
     <string name="settingsKeyboardAnywhere">Mọi nơi</string>
+    <string name="settingsKeyboardCallMute">Tắt tiếng cuộc gọi từ mọi ứng dụng</string>
+    <string name="settingsKeyboardCallMuteChangeLabel">Đổi phím tắt tiếng cuộc gọi từ mọi ứng dụng</string>
+    <string name="settingsKeyboardCallMuteDescription">Trong cuộc gọi, nhấn %1$s ở bất kỳ ứng dụng nào, kể cả trò chơi toàn màn hình, để tắt hoặc bật lại micrô. Phím này hoạt động khi hiện thẻ phía trên ứng dụng khác đang bật.</string>
+    <string name="settingsKeyboardCallMuteKept">%3$s không chấp nhận %2$s. Cuộc gọi vẫn giữ phím %1$s.</string>
+    <string name="settingsKeyboardCallMuteNotAllowed">%1$s không thể dùng để tắt tiếng cuộc gọi: hãy chọn phím có Control, Option hoặc Command, ngoại trừ Escape, Tab, Return, Space hoặc Delete.</string>
+    <string name="settingsKeyboardCallMuteNotAllowedWindows">%1$s không thể dùng để tắt tiếng cuộc gọi: hãy chọn phím có Ctrl hoặc Alt, ngoại trừ Escape, Tab, Enter, Space hoặc Backspace.</string>
+    <string name="settingsKeyboardCallMuteRecording">Đang ghi phím tắt tiếng cuộc gọi</string>
+    <string name="settingsKeyboardCallMuteSame">%1$s đã dùng để hiện thẻ. Hãy chọn phím khác.</string>
+    <string name="settingsKeyboardCallMuteSystem">%3$s đang dùng %2$s cho một phím tắt riêng. Cuộc gọi vẫn giữ phím %1$s.</string>
+    <string name="settingsKeyboardCallMuteTaken">%2$s không chấp nhận %1$s cho cuộc gọi này, nên hiện tại phím này không có tác dụng. Hãy chọn phím khác.</string>
     <string name="settingsKeyboardCancel">Hủy</string>
     <string name="settingsKeyboardCardOverlay">Hiện thẻ phía trên ứng dụng khác</string>
     <string name="settingsKeyboardCardOverlayArm">Tính năng hiện thẻ phía trên ứng dụng khác chưa hoạt động trên máy tính Windows dùng Arm, nên công tắc này vẫn tắt.</string>
@@ -7453,6 +7465,7 @@
     <string name="settingsKeyboardCardOverlayPress">Nhấn phím có Control, Option hoặc Command. Escape để hủy.</string>
     <string name="settingsKeyboardCardOverlayPressWindows">Nhấn phím có Ctrl hoặc Alt. Escape để hủy.</string>
     <string name="settingsKeyboardCardOverlayRecording">Đang ghi phím cho thẻ phía trên ứng dụng khác</string>
+    <string name="settingsKeyboardCardOverlaySame">%1$s đã dùng để tắt tiếng cuộc gọi. Hãy chọn phím khác.</string>
     <string name="settingsKeyboardCardOverlaySystem">%2$s đang dùng %1$s cho một phím tắt riêng. Hãy chọn phím khác.</string>
     <string name="settingsKeyboardCardOverlaySystemKept">%3$s đang dùng %2$s cho một phím tắt riêng. Các thẻ vẫn giữ phím %1$s.</string>
     <string name="settingsKeyboardCardOverlayTaken">%2$s không chấp nhận %1$s, nên hiện tại phím này không có tác dụng. Hãy chọn phím khác.</string>

@@ -954,6 +954,8 @@
 "cardNoteToolBox" = "Rahmen oder Stelle";
 "cardNoteToolLine" = "Freihandlinie";
 "cardNoteUnavailable" = "Dieser Teil kann in dieser Ansicht nicht angezeigt werden";
+"cardOverlayCallMicFirst" = "Führ deinen ersten Anruf im Fenster von Infinitary, wo macOS nach dem Mikrofon fragt.";
+"cardOverlayCallNoModel" = "Ein Live-Sprachmodell zu wählen öffnet das Fenster von Infinitary, wähl es also dort.";
 "cardOverlayHide" = "Karten ausblenden";
 "cardOverlayNothing" = "Keine Karten warten";
 "cardOverlayOpensWindow" = "Diese Auswahl öffnet das Fenster von Infinitary, triff sie also dort.";
@@ -6663,6 +6665,16 @@
 "settingsKeepHomeWaits" = "Zusammenführungen, Pushes und die Nutzung von Geheimnissen warten, bis du einen behältst. Der, den du nicht behältst, führt deinen ersten Offizier nicht mehr aus und behält eine Kopie des anderen.";
 "settingsKeyboardAddBeside" = "Neben den anderen hinzufügen";
 "settingsKeyboardAnywhere" = "Überall";
+"settingsKeyboardCallMute" = "Anruf aus jeder App stumm schalten";
+"settingsKeyboardCallMuteChangeLabel" = "Taste ändern, die einen Anruf aus jeder App stumm schaltet";
+"settingsKeyboardCallMuteDescription" = "Drück während eines Anrufs %1$@ in jeder App, auch in einem Spiel im Vollbild, um dein Mikrofon stumm oder wieder laut zu schalten. Das geht, solange Karten über anderen Apps an sind.";
+"settingsKeyboardCallMuteKept" = "%3$@ hat %2$@ nicht angenommen. Anrufe behalten %1$@.";
+"settingsKeyboardCallMuteNotAllowed" = "%1$@ kann keinen Anruf stumm schalten: Wähl eine Taste mit Control, Option oder Command, außer Esc, Tab, Return, Leertaste oder Löschen.";
+"settingsKeyboardCallMuteNotAllowedWindows" = "%1$@ kann keinen Anruf stumm schalten: Wähl eine Taste mit Ctrl oder Alt, außer Esc, Tab, Enter, Leertaste oder Rücktaste.";
+"settingsKeyboardCallMuteRecording" = "Taste zum Stummschalten eines Anrufs wird aufgenommen";
+"settingsKeyboardCallMuteSame" = "%1$@ zeigt schon die Karten. Wähl eine andere Taste.";
+"settingsKeyboardCallMuteSystem" = "%3$@ nutzt %2$@ für eines seiner eigenen Kürzel. Anrufe behalten %1$@.";
+"settingsKeyboardCallMuteTaken" = "%2$@ hat %1$@ für diesen Anruf nicht angenommen, daher tut die Taste gerade nichts. Wähl eine andere Taste.";
 "settingsKeyboardCancel" = "Abbrechen";
 "settingsKeyboardCardOverlay" = "Karten über anderen Apps zeigen";
 "settingsKeyboardCardOverlayArm" = "Karten über anderen Apps funktionieren auf einem Windows-PC mit Arm noch nicht, darum bleibt dieser Schalter aus.";
@@ -6676,6 +6688,7 @@
 "settingsKeyboardCardOverlayPress" = "Drück eine Taste mit Control, Option oder Command. Esc bricht ab.";
 "settingsKeyboardCardOverlayPressWindows" = "Drück eine Taste mit Ctrl oder Alt. Esc bricht ab.";
 "settingsKeyboardCardOverlayRecording" = "Taste für Karten über anderen Apps wird aufgenommen";
+"settingsKeyboardCardOverlaySame" = "%1$@ schaltet schon einen Anruf stumm. Wähl eine andere Taste.";
 "settingsKeyboardCardOverlaySystem" = "%2$@ nutzt %1$@ für eines seiner eigenen Kürzel. Wähl eine andere Taste.";
 "settingsKeyboardCardOverlaySystemKept" = "%3$@ nutzt %2$@ für eines seiner eigenen Kürzel. Die Karten behalten %1$@.";
 "settingsKeyboardCardOverlayTaken" = "%2$@ hat %1$@ nicht angenommen, daher tut die Taste gerade nichts. Wähl eine andere Taste.";

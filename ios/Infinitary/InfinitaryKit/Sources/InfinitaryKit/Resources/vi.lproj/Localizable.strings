@@ -954,6 +954,8 @@
 "cardNoteToolBox" = "Khung hoặc điểm";
 "cardNoteToolLine" = "Nét vẽ tay";
 "cardNoteUnavailable" = "Không thể hiển thị phần này trong chế độ xem hiện tại";
+"cardOverlayCallMicFirst" = "Hãy gọi lần đầu từ cửa sổ Infinitary, nơi macOS hỏi quyền dùng micrô.";
+"cardOverlayCallNoModel" = "Chọn mô hình giọng nói trực tiếp sẽ mở cửa sổ Infinitary, nên hãy chọn tại đó.";
 "cardOverlayHide" = "Ẩn các thẻ";
 "cardOverlayNothing" = "Không có thẻ nào đang chờ";
 "cardOverlayOpensWindow" = "Lựa chọn này sẽ mở cửa sổ Infinitary, nên hãy chọn tại đó.";
@@ -6663,6 +6665,16 @@
 "settingsKeepHomeWaits" = "Việc gộp, đẩy lên và dùng bí mật sẽ chờ cho đến khi bạn chọn giữ một bản. Bản bạn không giữ sẽ ngừng chạy thuyền phó và lưu một bản sao của bản còn lại.";
 "settingsKeyboardAddBeside" = "Thêm cạnh các phím khác";
 "settingsKeyboardAnywhere" = "Mọi nơi";
+"settingsKeyboardCallMute" = "Tắt tiếng cuộc gọi từ mọi ứng dụng";
+"settingsKeyboardCallMuteChangeLabel" = "Đổi phím tắt tiếng cuộc gọi từ mọi ứng dụng";
+"settingsKeyboardCallMuteDescription" = "Trong cuộc gọi, nhấn %1$@ ở bất kỳ ứng dụng nào, kể cả trò chơi toàn màn hình, để tắt hoặc bật lại micrô. Phím này hoạt động khi hiện thẻ phía trên ứng dụng khác đang bật.";
+"settingsKeyboardCallMuteKept" = "%3$@ không chấp nhận %2$@. Cuộc gọi vẫn giữ phím %1$@.";
+"settingsKeyboardCallMuteNotAllowed" = "%1$@ không thể dùng để tắt tiếng cuộc gọi: hãy chọn phím có Control, Option hoặc Command, ngoại trừ Escape, Tab, Return, Space hoặc Delete.";
+"settingsKeyboardCallMuteNotAllowedWindows" = "%1$@ không thể dùng để tắt tiếng cuộc gọi: hãy chọn phím có Ctrl hoặc Alt, ngoại trừ Escape, Tab, Enter, Space hoặc Backspace.";
+"settingsKeyboardCallMuteRecording" = "Đang ghi phím tắt tiếng cuộc gọi";
+"settingsKeyboardCallMuteSame" = "%1$@ đã dùng để hiện thẻ. Hãy chọn phím khác.";
+"settingsKeyboardCallMuteSystem" = "%3$@ đang dùng %2$@ cho một phím tắt riêng. Cuộc gọi vẫn giữ phím %1$@.";
+"settingsKeyboardCallMuteTaken" = "%2$@ không chấp nhận %1$@ cho cuộc gọi này, nên hiện tại phím này không có tác dụng. Hãy chọn phím khác.";
 "settingsKeyboardCancel" = "Hủy";
 "settingsKeyboardCardOverlay" = "Hiện thẻ phía trên ứng dụng khác";
 "settingsKeyboardCardOverlayArm" = "Tính năng hiện thẻ phía trên ứng dụng khác chưa hoạt động trên máy tính Windows dùng Arm, nên công tắc này vẫn tắt.";
@@ -6676,6 +6688,7 @@
 "settingsKeyboardCardOverlayPress" = "Nhấn phím có Control, Option hoặc Command. Escape để hủy.";
 "settingsKeyboardCardOverlayPressWindows" = "Nhấn phím có Ctrl hoặc Alt. Escape để hủy.";
 "settingsKeyboardCardOverlayRecording" = "Đang ghi phím cho thẻ phía trên ứng dụng khác";
+"settingsKeyboardCardOverlaySame" = "%1$@ đã dùng để tắt tiếng cuộc gọi. Hãy chọn phím khác.";
 "settingsKeyboardCardOverlaySystem" = "%2$@ đang dùng %1$@ cho một phím tắt riêng. Hãy chọn phím khác.";
 "settingsKeyboardCardOverlaySystemKept" = "%3$@ đang dùng %2$@ cho một phím tắt riêng. Các thẻ vẫn giữ phím %1$@.";
 "settingsKeyboardCardOverlayTaken" = "%2$@ không chấp nhận %1$@, nên hiện tại phím này không có tác dụng. Hãy chọn phím khác.";

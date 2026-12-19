@@ -1252,6 +1252,8 @@
     <string name="cardNoteToolBox">Recuadro o punto</string>
     <string name="cardNoteToolLine">Línea a mano alzada</string>
     <string name="cardNoteUnavailable">Esta parte no se puede mostrar en esta vista</string>
+    <string name="cardOverlayCallMicFirst">Haz tu primera llamada desde la ventana de Infinitary, donde macOS pide usar el micrófono.</string>
+    <string name="cardOverlayCallNoModel">Elegir un modelo de voz en vivo abre la ventana de Infinitary, así que elígelo allí.</string>
     <string name="cardOverlayHide">Ocultar las tarjetas</string>
     <string name="cardOverlayNothing">No hay tarjetas esperando</string>
     <string name="cardOverlayOpensWindow">Esta opción abre la ventana de Infinitary, así que elígela allí.</string>
@@ -7956,6 +7958,16 @@
     <string name="settingsKeepHomeWaits">Las fusiones, las inserciones y los usos de secretos esperan hasta que conserves uno. El que no conserves deja de ejecutar a tu primer oficial y guarda una copia del otro.</string>
     <string name="settingsKeyboardAddBeside">Agregar junto a las demás</string>
     <string name="settingsKeyboardAnywhere">En cualquier lugar</string>
+    <string name="settingsKeyboardCallMute">Silenciar una llamada desde cualquier app</string>
+    <string name="settingsKeyboardCallMuteChangeLabel">Cambiar la tecla que silencia una llamada desde cualquier app</string>
+    <string name="settingsKeyboardCallMuteDescription">Durante una llamada, pulsa %1$s en cualquier app, incluso en un juego a pantalla completa, para silenciar o activar tu micrófono. Funciona mientras las tarjetas sobre otras apps están activadas.</string>
+    <string name="settingsKeyboardCallMuteKept">%3$s no aceptó %2$s. Las llamadas siguen con %1$s.</string>
+    <string name="settingsKeyboardCallMuteNotAllowed">%1$s no puede silenciar una llamada: elige una tecla con Control, Opción o Comando, que no sea Esc, Tab, Retorno, Espacio ni Borrar.</string>
+    <string name="settingsKeyboardCallMuteNotAllowedWindows">%1$s no puede silenciar una llamada: elige una tecla con Ctrl o Alt, que no sea Esc, Tab, Intro, Espacio ni Retroceso.</string>
+    <string name="settingsKeyboardCallMuteRecording">Grabando una tecla para silenciar una llamada</string>
+    <string name="settingsKeyboardCallMuteSame">%1$s ya muestra las tarjetas. Elige otra tecla.</string>
+    <string name="settingsKeyboardCallMuteSystem">%3$s usa %2$s para uno de sus propios atajos. Las llamadas siguen con %1$s.</string>
+    <string name="settingsKeyboardCallMuteTaken">%2$s no aceptó %1$s para esta llamada, así que ahora no hace nada. Elige otra tecla.</string>
     <string name="settingsKeyboardCancel">Cancelar</string>
     <string name="settingsKeyboardCardOverlay">Mostrar tarjetas sobre otras apps</string>
     <string name="settingsKeyboardCardOverlayArm">Las tarjetas sobre otras apps aún no funcionan en un PC con Windows en Arm, así que este interruptor sigue apagado.</string>
@@ -7969,6 +7981,7 @@
     <string name="settingsKeyboardCardOverlayPress">Presiona una tecla con Control, Opción o Comando. Esc cancela.</string>
     <string name="settingsKeyboardCardOverlayPressWindows">Presiona una tecla con Ctrl o Alt. Esc cancela.</string>
     <string name="settingsKeyboardCardOverlayRecording">Grabando una tecla para las tarjetas sobre otras apps</string>
+    <string name="settingsKeyboardCardOverlaySame">%1$s ya silencia una llamada. Elige otra tecla.</string>
     <string name="settingsKeyboardCardOverlaySystem">%2$s usa %1$s para uno de sus propios atajos. Elige otra tecla.</string>
     <string name="settingsKeyboardCardOverlaySystemKept">%3$s usa %2$s para uno de sus propios atajos. Las tarjetas siguen con %1$s.</string>
     <string name="settingsKeyboardCardOverlayTaken">%2$s no aceptó %1$s, así que ahora no hace nada. Elige otra tecla.</string>

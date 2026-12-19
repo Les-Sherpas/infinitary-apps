@@ -1252,6 +1252,8 @@
     <string name="cardNoteToolBox">Cadre ou point</string>
     <string name="cardNoteToolLine">Trait à main levée</string>
     <string name="cardNoteUnavailable">Cette partie ne peut pas être affichée dans cette vue</string>
+    <string name="cardOverlayCallMicFirst">Passez votre premier appel depuis la fenêtre d’Infinitary, où macOS demande l’accès au micro.</string>
+    <string name="cardOverlayCallNoModel">Choisir un modèle de voix en direct ouvre la fenêtre d’Infinitary : choisissez-le là-bas.</string>
     <string name="cardOverlayHide">Masquer les cartes</string>
     <string name="cardOverlayNothing">Aucune carte en attente</string>
     <string name="cardOverlayOpensWindow">Ce choix ouvre la fenêtre d’Infinitary : faites-le là-bas.</string>
@@ -7956,6 +7958,16 @@
     <string name="settingsKeepHomeWaits">Les fusions, les poussées et les usages de secrets attendent que vous en gardiez un. Celui que vous ne gardez pas cesse de faire tourner votre second et garde une copie de l’autre.</string>
     <string name="settingsKeyboardAddBeside">Ajouter à côté des autres</string>
     <string name="settingsKeyboardAnywhere">Partout</string>
+    <string name="settingsKeyboardCallMute">Couper le micro d’un appel depuis n’importe quelle app</string>
+    <string name="settingsKeyboardCallMuteChangeLabel">Changer le raccourci qui coupe le micro d’un appel depuis n’importe quelle app</string>
+    <string name="settingsKeyboardCallMuteDescription">Pendant un appel, appuyez sur %1$s dans n’importe quelle app, même un jeu en plein écran, pour couper ou rétablir votre micro. Cela marche tant que les cartes par-dessus les autres apps sont activées.</string>
+    <string name="settingsKeyboardCallMuteKept">%3$s n’a pas accepté %2$s. Les appels gardent %1$s.</string>
+    <string name="settingsKeyboardCallMuteNotAllowed">%1$s ne peut pas couper le micro d’un appel : choisissez une touche avec Contrôle, Option ou Commande, autre qu’Échap, Tab, Retour, Espace ou Supprimer.</string>
+    <string name="settingsKeyboardCallMuteNotAllowedWindows">%1$s ne peut pas couper le micro d’un appel : choisissez une touche avec Ctrl ou Alt, autre qu’Échap, Tab, Entrée, Espace ou Retour arrière.</string>
+    <string name="settingsKeyboardCallMuteRecording">Capture d’un raccourci pour couper le micro d’un appel</string>
+    <string name="settingsKeyboardCallMuteSame">%1$s affiche déjà les cartes. Choisissez un autre raccourci.</string>
+    <string name="settingsKeyboardCallMuteSystem">%3$s utilise %2$s pour l’un de ses propres raccourcis. Les appels gardent %1$s.</string>
+    <string name="settingsKeyboardCallMuteTaken">%2$s n’a pas accepté %1$s pour cet appel, il ne fait donc rien pour le moment. Choisissez un autre raccourci.</string>
     <string name="settingsKeyboardCancel">Annuler</string>
     <string name="settingsKeyboardCardOverlay">Afficher les cartes par-dessus les autres apps</string>
     <string name="settingsKeyboardCardOverlayArm">Les cartes par-dessus les autres apps ne fonctionnent pas encore sur un PC Windows Arm, cet interrupteur reste donc désactivé.</string>
@@ -7969,6 +7981,7 @@
     <string name="settingsKeyboardCardOverlayPress">Appuyez sur une touche avec Contrôle, Option ou Commande. Échap annule.</string>
     <string name="settingsKeyboardCardOverlayPressWindows">Appuyez sur une touche avec Ctrl ou Alt. Échap annule.</string>
     <string name="settingsKeyboardCardOverlayRecording">Capture d’un raccourci pour les cartes par-dessus les autres apps</string>
+    <string name="settingsKeyboardCardOverlaySame">%1$s coupe déjà le micro d’un appel. Choisissez un autre raccourci.</string>
     <string name="settingsKeyboardCardOverlaySystem">%2$s utilise %1$s pour l’un de ses propres raccourcis. Choisissez un autre raccourci.</string>
     <string name="settingsKeyboardCardOverlaySystemKept">%3$s utilise %2$s pour l’un de ses propres raccourcis. Les cartes gardent %1$s.</string>
     <string name="settingsKeyboardCardOverlayTaken">%2$s n’a pas accepté %1$s, il ne fait donc rien pour le moment. Choisissez un autre raccourci.</string>

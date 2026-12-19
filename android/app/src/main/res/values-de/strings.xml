@@ -1193,6 +1193,8 @@
     <string name="cardNoteToolBox">Rahmen oder Stelle</string>
     <string name="cardNoteToolLine">Freihandlinie</string>
     <string name="cardNoteUnavailable">Dieser Teil kann in dieser Ansicht nicht angezeigt werden</string>
+    <string name="cardOverlayCallMicFirst">Führ deinen ersten Anruf im Fenster von Infinitary, wo macOS nach dem Mikrofon fragt.</string>
+    <string name="cardOverlayCallNoModel">Ein Live-Sprachmodell zu wählen öffnet das Fenster von Infinitary, wähl es also dort.</string>
     <string name="cardOverlayHide">Karten ausblenden</string>
     <string name="cardOverlayNothing">Keine Karten warten</string>
     <string name="cardOverlayOpensWindow">Diese Auswahl öffnet das Fenster von Infinitary, triff sie also dort.</string>
@@ -7698,6 +7700,16 @@
     <string name="settingsKeepHomeWaits">Zusammenführungen, Pushes und die Nutzung von Geheimnissen warten, bis du einen behältst. Der, den du nicht behältst, führt deinen ersten Offizier nicht mehr aus und behält eine Kopie des anderen.</string>
     <string name="settingsKeyboardAddBeside">Neben den anderen hinzufügen</string>
     <string name="settingsKeyboardAnywhere">Überall</string>
+    <string name="settingsKeyboardCallMute">Anruf aus jeder App stumm schalten</string>
+    <string name="settingsKeyboardCallMuteChangeLabel">Taste ändern, die einen Anruf aus jeder App stumm schaltet</string>
+    <string name="settingsKeyboardCallMuteDescription">Drück während eines Anrufs %1$s in jeder App, auch in einem Spiel im Vollbild, um dein Mikrofon stumm oder wieder laut zu schalten. Das geht, solange Karten über anderen Apps an sind.</string>
+    <string name="settingsKeyboardCallMuteKept">%3$s hat %2$s nicht angenommen. Anrufe behalten %1$s.</string>
+    <string name="settingsKeyboardCallMuteNotAllowed">%1$s kann keinen Anruf stumm schalten: Wähl eine Taste mit Control, Option oder Command, außer Esc, Tab, Return, Leertaste oder Löschen.</string>
+    <string name="settingsKeyboardCallMuteNotAllowedWindows">%1$s kann keinen Anruf stumm schalten: Wähl eine Taste mit Ctrl oder Alt, außer Esc, Tab, Enter, Leertaste oder Rücktaste.</string>
+    <string name="settingsKeyboardCallMuteRecording">Taste zum Stummschalten eines Anrufs wird aufgenommen</string>
+    <string name="settingsKeyboardCallMuteSame">%1$s zeigt schon die Karten. Wähl eine andere Taste.</string>
+    <string name="settingsKeyboardCallMuteSystem">%3$s nutzt %2$s für eines seiner eigenen Kürzel. Anrufe behalten %1$s.</string>
+    <string name="settingsKeyboardCallMuteTaken">%2$s hat %1$s für diesen Anruf nicht angenommen, daher tut die Taste gerade nichts. Wähl eine andere Taste.</string>
     <string name="settingsKeyboardCancel">Abbrechen</string>
     <string name="settingsKeyboardCardOverlay">Karten über anderen Apps zeigen</string>
     <string name="settingsKeyboardCardOverlayArm">Karten über anderen Apps funktionieren auf einem Windows-PC mit Arm noch nicht, darum bleibt dieser Schalter aus.</string>
@@ -7711,6 +7723,7 @@
     <string name="settingsKeyboardCardOverlayPress">Drück eine Taste mit Control, Option oder Command. Esc bricht ab.</string>
     <string name="settingsKeyboardCardOverlayPressWindows">Drück eine Taste mit Ctrl oder Alt. Esc bricht ab.</string>
     <string name="settingsKeyboardCardOverlayRecording">Taste für Karten über anderen Apps wird aufgenommen</string>
+    <string name="settingsKeyboardCardOverlaySame">%1$s schaltet schon einen Anruf stumm. Wähl eine andere Taste.</string>
     <string name="settingsKeyboardCardOverlaySystem">%2$s nutzt %1$s für eines seiner eigenen Kürzel. Wähl eine andere Taste.</string>
     <string name="settingsKeyboardCardOverlaySystemKept">%3$s nutzt %2$s für eines seiner eigenen Kürzel. Die Karten behalten %1$s.</string>
     <string name="settingsKeyboardCardOverlayTaken">%2$s hat %1$s nicht angenommen, daher tut die Taste gerade nichts. Wähl eine andere Taste.</string>

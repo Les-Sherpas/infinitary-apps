@@ -1134,6 +1134,8 @@
     <string name="cardNoteToolBox">枠または一点</string>
     <string name="cardNoteToolLine">フリーハンドの線</string>
     <string name="cardNoteUnavailable">この部分はこのビューでは表示できません</string>
+    <string name="cardOverlayCallMicFirst">最初の通話は Infinitary のウインドウからかけてください。そこで macOS がマイクの使用を確認します。</string>
+    <string name="cardOverlayCallNoModel">ライブ音声モデルを選ぶと Infinitary のウインドウが開くので、そちらで選んでください。</string>
     <string name="cardOverlayHide">カードを隠す</string>
     <string name="cardOverlayNothing">待っているカードはありません</string>
     <string name="cardOverlayOpensWindow">この選択は Infinitary のウインドウを開くので、そちらで選んでください。</string>
@@ -7440,6 +7442,16 @@
     <string name="settingsKeepHomeWaits">どちらかを残すまで、マージ、プッシュ、シークレットの使用は待機します。残さない方は一等航海士の実行をやめ、もう一方のコピーを置きます。</string>
     <string name="settingsKeyboardAddBeside">ほかのキーに追加</string>
     <string name="settingsKeyboardAnywhere">どこでも</string>
+    <string name="settingsKeyboardCallMute">どのアプリからでも通話をミュート</string>
+    <string name="settingsKeyboardCallMuteChangeLabel">どのアプリからでも通話をミュートするキーを変更</string>
+    <string name="settingsKeyboardCallMuteDescription">通話中にどのアプリでも %1$s を押すと、フルスクリーンのゲーム中でもマイクをミュートまたは解除できます。ほかのアプリの上にカードを表示がオンのときに使えます。</string>
+    <string name="settingsKeyboardCallMuteKept">%3$s が %2$s を受け付けませんでした。通話は %1$s のままです。</string>
+    <string name="settingsKeyboardCallMuteNotAllowed">%1$s では通話をミュートできません。Control、Option、Command のいずれかを含み、Esc、Tab、Return、Space、Delete 以外のキーを選んでください。</string>
+    <string name="settingsKeyboardCallMuteNotAllowedWindows">%1$s では通話をミュートできません。Ctrl か Alt を含み、Esc、Tab、Enter、Space、Backspace 以外のキーを選んでください。</string>
+    <string name="settingsKeyboardCallMuteRecording">通話をミュートするキーを記録中</string>
+    <string name="settingsKeyboardCallMuteSame">%1$s はすでにカードの表示に使われています。別のキーを選んでください。</string>
+    <string name="settingsKeyboardCallMuteSystem">%2$s は %3$s 自身のショートカットに使われています。通話は %1$s のままです。</string>
+    <string name="settingsKeyboardCallMuteTaken">%2$s がこの通話で %1$s を受け付けなかったため、今は何も起きません。別のキーを選んでください。</string>
     <string name="settingsKeyboardCancel">キャンセル</string>
     <string name="settingsKeyboardCardOverlay">ほかのアプリの上にカードを表示</string>
     <string name="settingsKeyboardCardOverlayArm">ほかのアプリの上のカードは Arm の Windows PC ではまだ使えないため、このスイッチはオフのままです。</string>
@@ -7453,6 +7465,7 @@
     <string name="settingsKeyboardCardOverlayPress">Control、Option、Command のいずれかと一緒にキーを押してください。Esc でキャンセルします。</string>
     <string name="settingsKeyboardCardOverlayPressWindows">Ctrl か Alt と一緒にキーを押してください。Esc でキャンセルします。</string>
     <string name="settingsKeyboardCardOverlayRecording">ほかのアプリの上にカードを表示するキーを記録中</string>
+    <string name="settingsKeyboardCardOverlaySame">%1$s はすでに通話のミュートに使われています。別のキーを選んでください。</string>
     <string name="settingsKeyboardCardOverlaySystem">%1$s は %2$s 自身のショートカットに使われています。別のキーを選んでください。</string>
     <string name="settingsKeyboardCardOverlaySystemKept">%2$s は %3$s 自身のショートカットに使われています。カードは %1$s のままです。</string>
     <string name="settingsKeyboardCardOverlayTaken">%2$s が %1$s を受け付けなかったため、今は何も起きません。別のキーを選んでください。</string>

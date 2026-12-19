@@ -1429,6 +1429,8 @@
     <string name="cardNoteToolBox">إطار أو موضع</string>
     <string name="cardNoteToolLine">خط حر</string>
     <string name="cardNoteUnavailable">لا يمكن عرض هذا الجزء في هذه الواجهة</string>
+    <string name="cardOverlayCallMicFirst">أجرِ مكالمتك الأولى من نافذة Infinitary، حيث يطلب macOS استخدام الميكروفون.</string>
+    <string name="cardOverlayCallNoModel">اختيار نموذج الصوت المباشر يفتح نافذة Infinitary، فاختره هناك.</string>
     <string name="cardOverlayHide">إخفاء البطاقات</string>
     <string name="cardOverlayNothing">لا بطاقات تنتظر</string>
     <string name="cardOverlayOpensWindow">هذا الخيار يفتح نافذة Infinitary، فاختره هناك.</string>
@@ -8730,6 +8732,16 @@
     <string name="settingsKeepHomeWaits">ينتظر الدمج والدفع واستخدام الأسرار حتى تُبقي على واحد. الذي لا تُبقي عليه يتوقف عن تشغيل نائب القبطان ويحتفظ بنسخة من الآخر.</string>
     <string name="settingsKeyboardAddBeside">إضافة بجانب المفاتيح الأخرى</string>
     <string name="settingsKeyboardAnywhere">في أي مكان</string>
+    <string name="settingsKeyboardCallMute">كتم صوت المكالمة من أي تطبيق</string>
+    <string name="settingsKeyboardCallMuteChangeLabel">تغيير المفتاح الذي يكتم صوت المكالمة من أي تطبيق</string>
+    <string name="settingsKeyboardCallMuteDescription">أثناء المكالمة، اضغط %1$s في أي تطبيق، حتى في لعبة بملء الشاشة، لكتم الميكروفون أو إعادة تشغيله. يعمل ما دام إظهار البطاقات فوق التطبيقات الأخرى مفعّلًا.</string>
+    <string name="settingsKeyboardCallMuteKept">لم يقبل %3$s %2$s. تحتفظ المكالمات بـ %1$s.</string>
+    <string name="settingsKeyboardCallMuteNotAllowed">لا يمكن لـ %1$s كتم صوت المكالمة: اختر مفتاحًا مع Control أو Option أو Command، غير Esc وTab وReturn والمسافة وDelete.</string>
+    <string name="settingsKeyboardCallMuteNotAllowedWindows">لا يمكن لـ %1$s كتم صوت المكالمة: اختر مفتاحًا مع Ctrl أو Alt، غير Esc وTab وEnter والمسافة وBackspace.</string>
+    <string name="settingsKeyboardCallMuteRecording">جارٍ تسجيل مفتاح لكتم صوت المكالمة</string>
+    <string name="settingsKeyboardCallMuteSame">%1$s يُظهر البطاقات بالفعل. اختر مفتاحًا آخر.</string>
+    <string name="settingsKeyboardCallMuteSystem">يستخدم %3$s المفتاح %2$s لأحد اختصاراته. تحتفظ المكالمات بـ %1$s.</string>
+    <string name="settingsKeyboardCallMuteTaken">لم يقبل %2$s %1$s لهذه المكالمة، لذا لا يفعل شيئًا الآن. اختر مفتاحًا آخر.</string>
     <string name="settingsKeyboardCancel">إلغاء</string>
     <string name="settingsKeyboardCardOverlay">إظهار البطاقات فوق التطبيقات الأخرى</string>
     <string name="settingsKeyboardCardOverlayArm">لا تعمل البطاقات فوق التطبيقات الأخرى بعد على جهاز Windows بمعالج Arm، لذا يبقى هذا المفتاح مطفأً.</string>
@@ -8743,6 +8755,7 @@
     <string name="settingsKeyboardCardOverlayPress">اضغط مفتاحًا مع Control أو Option أو Command. يلغي Esc.</string>
     <string name="settingsKeyboardCardOverlayPressWindows">اضغط مفتاحًا مع Ctrl أو Alt. يلغي Esc.</string>
     <string name="settingsKeyboardCardOverlayRecording">جارٍ تسجيل مفتاح لإظهار البطاقات فوق التطبيقات الأخرى</string>
+    <string name="settingsKeyboardCardOverlaySame">%1$s يكتم صوت المكالمة بالفعل. اختر مفتاحًا آخر.</string>
     <string name="settingsKeyboardCardOverlaySystem">يستخدم %2$s المفتاح %1$s لأحد اختصاراته. اختر مفتاحًا آخر.</string>
     <string name="settingsKeyboardCardOverlaySystemKept">يستخدم %3$s المفتاح %2$s لأحد اختصاراته. تحتفظ البطاقات بـ %1$s.</string>
     <string name="settingsKeyboardCardOverlayTaken">لم يقبل %2$s %1$s، لذا لا يفعل شيئًا الآن. اختر مفتاحًا آخر.</string>

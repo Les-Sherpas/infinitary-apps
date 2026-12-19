@@ -472,6 +472,8 @@
   "cardNoteToolBox": "Box or spot",
   "cardNoteToolLine": "Freehand line",
   "cardNoteUnavailable": "This part cannot be shown in this view",
+  "cardOverlayCallMicFirst": "Make your first call from Infinitary’s window, where macOS asks to use the microphone.",
+  "cardOverlayCallNoModel": "Picking a live voice model opens Infinitary’s window, so pick one there.",
   "cardOverlayHide": "Hide the cards",
   "cardOverlayNothing": "No cards waiting",
   "cardOverlayOpensWindow": "This choice opens Infinitary’s window, so make it there.",

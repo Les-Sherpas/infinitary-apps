@@ -954,6 +954,8 @@
 "cardNoteToolBox" = "Box or spot";
 "cardNoteToolLine" = "Freehand line";
 "cardNoteUnavailable" = "This part cannot be shown in this view";
+"cardOverlayCallMicFirst" = "Make your first call from Infinitary’s window, where macOS asks to use the microphone.";
+"cardOverlayCallNoModel" = "Picking a live voice model opens Infinitary’s window, so pick one there.";
 "cardOverlayHide" = "Hide the cards";
 "cardOverlayNothing" = "No cards waiting";
 "cardOverlayOpensWindow" = "This choice opens Infinitary’s window, so make it there.";
@@ -6663,6 +6665,16 @@
 "settingsKeepHomeWaits" = "Merges, pushes and secret uses wait until you keep one. The one you do not keep stops running your first mate and keeps a copy of the other.";
 "settingsKeyboardAddBeside" = "Add beside the others";
 "settingsKeyboardAnywhere" = "Anywhere";
+"settingsKeyboardCallMute" = "Mute a call from any app";
+"settingsKeyboardCallMuteChangeLabel" = "Change the key that mutes a call from any app";
+"settingsKeyboardCallMuteDescription" = "During a call, press %1$@ in any app, even a full-screen game, to mute or unmute your microphone. It works while cards over other apps are on.";
+"settingsKeyboardCallMuteKept" = "%3$@ did not accept %2$@. Calls keep %1$@.";
+"settingsKeyboardCallMuteNotAllowed" = "%1$@ cannot mute a call: choose a key with Control, Option or Command, other than Escape, Tab, Return, Space or Delete.";
+"settingsKeyboardCallMuteNotAllowedWindows" = "%1$@ cannot mute a call: choose a key with Ctrl or Alt, other than Escape, Tab, Enter, Space or Backspace.";
+"settingsKeyboardCallMuteRecording" = "Recording a key that mutes a call";
+"settingsKeyboardCallMuteSame" = "%1$@ already shows the cards. Choose another key.";
+"settingsKeyboardCallMuteSystem" = "%3$@ uses %2$@ for one of its own shortcuts. Calls keep %1$@.";
+"settingsKeyboardCallMuteTaken" = "%2$@ did not accept %1$@ for this call, so it does nothing now. Choose another key.";
 "settingsKeyboardCancel" = "Cancel";
 "settingsKeyboardCardOverlay" = "Show cards over other apps";
 "settingsKeyboardCardOverlayArm" = "Cards over other apps do not work on a Windows PC on Arm yet, so this switch stays off.";
@@ -6676,6 +6688,7 @@
 "settingsKeyboardCardOverlayPress" = "Press a key with Control, Option or Command. Escape cancels.";
 "settingsKeyboardCardOverlayPressWindows" = "Press a key with Ctrl or Alt. Escape cancels.";
 "settingsKeyboardCardOverlayRecording" = "Recording a key for cards over other apps";
+"settingsKeyboardCardOverlaySame" = "%1$@ already mutes a call. Choose another key.";
 "settingsKeyboardCardOverlaySystem" = "%2$@ uses %1$@ for one of its own shortcuts. Choose another key.";
 "settingsKeyboardCardOverlaySystemKept" = "%3$@ uses %2$@ for one of its own shortcuts. The cards keep %1$@.";
 "settingsKeyboardCardOverlayTaken" = "%2$@ did not accept %1$@, so it does nothing now. Choose another key.";

@@ -584,6 +584,8 @@
   "cardNoteToolBox": "إطار أو موضع",
   "cardNoteToolLine": "خط حر",
   "cardNoteUnavailable": "لا يمكن عرض هذا الجزء في هذه الواجهة",
+  "cardOverlayCallMicFirst": "أجرِ مكالمتك الأولى من نافذة Infinitary، حيث يطلب macOS استخدام الميكروفون.",
+  "cardOverlayCallNoModel": "اختيار نموذج الصوت المباشر يفتح نافذة Infinitary، فاختره هناك.",
   "cardOverlayHide": "إخفاء البطاقات",
   "cardOverlayNothing": "لا بطاقات تنتظر",
   "cardOverlayOpensWindow": "هذا الخيار يفتح نافذة Infinitary، فاختره هناك.",

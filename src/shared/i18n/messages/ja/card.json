@@ -444,6 +444,8 @@
   "cardNoteToolBox": "枠または一点",
   "cardNoteToolLine": "フリーハンドの線",
   "cardNoteUnavailable": "この部分はこのビューでは表示できません",
+  "cardOverlayCallMicFirst": "最初の通話は Infinitary のウインドウからかけてください。そこで macOS がマイクの使用を確認します。",
+  "cardOverlayCallNoModel": "ライブ音声モデルを選ぶと Infinitary のウインドウが開くので、そちらで選んでください。",
   "cardOverlayHide": "カードを隠す",
   "cardOverlayNothing": "待っているカードはありません",
   "cardOverlayOpensWindow": "この選択は Infinitary のウインドウを開くので、そちらで選んでください。",

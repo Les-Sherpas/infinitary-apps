@@ -147,6 +147,7 @@ Pendant l’appel :
 Pour raccrocher, appuyez sur **Raccrocher** ou de nouveau sur ⌥⌘C ; Échap ne termine jamais un appel.
 Si un appel est coupé ou ne peut pas démarrer, une ligne sous la zone de message dit pourquoi, avec un bouton pour la suite.
 Appuyez sur **Ignorer** pour retirer la ligne.
+Avec **Afficher les cartes par-dessus les autres apps** activé dans Réglages → Clavier, vous pouvez aussi appeler depuis le champ de message sous les cartes, même par-dessus un jeu en plein écran. Cet appel se termine quand les cartes disparaissent. Un appel lancé depuis la fenêtre d’Infinitary continue, et une petite pastille en haut de l’écran l’affiche tant qu’une autre app est au premier plan. Pendant un appel, ⌃⇧M (Ctrl+Maj+M sous Windows) coupe et rétablit le micro depuis n’importe quelle app.
 Les apps iPhone, iPad et Android appellent votre second de la même façon, en passant par votre ordinateur ([iPhone et iPad](/fr/iphone-and-ipad/#talk-to-your-first-mate)).
 Ce qu’un appel envoie, et à qui, se trouve dans [Ce qui quitte votre ordinateur](/fr/what-leaves-your-computer/#calls-with-your-first-mate).
 

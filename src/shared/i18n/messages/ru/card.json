@@ -528,6 +528,8 @@
   "cardNoteToolBox": "Рамка или точка",
   "cardNoteToolLine": "Линия от руки",
   "cardNoteUnavailable": "Эту часть нельзя показать в этом виде",
+  "cardOverlayCallMicFirst": "Сделайте первый звонок из окна Infinitary: там macOS спросит доступ к микрофону.",
+  "cardOverlayCallNoModel": "Выбор модели живого голоса открывает окно Infinitary, поэтому выберите её там.",
   "cardOverlayHide": "Скрыть карточки",
   "cardOverlayNothing": "Нет ожидающих карточек",
   "cardOverlayOpensWindow": "Этот выбор открывает окно Infinitary, поэтому сделайте его там.",

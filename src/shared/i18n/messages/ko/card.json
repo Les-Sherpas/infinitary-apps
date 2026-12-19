@@ -444,6 +444,8 @@
   "cardNoteToolBox": "상자 또는 한 곳",
   "cardNoteToolLine": "자유 곡선",
   "cardNoteUnavailable": "이 보기에서는 이 부분을 보여 줄 수 없어요",
+  "cardOverlayCallMicFirst": "첫 통화는 Infinitary 창에서 걸어 주세요. 거기서 macOS가 마이크 사용을 물어봐요.",
+  "cardOverlayCallNoModel": "실시간 음성 모델을 고르면 Infinitary 창이 열리니 거기서 골라 주세요.",
   "cardOverlayHide": "카드 숨기기",
   "cardOverlayNothing": "기다리는 카드가 없어요",
   "cardOverlayOpensWindow": "이 선택은 Infinitary 창을 여니 거기서 골라 주세요.",

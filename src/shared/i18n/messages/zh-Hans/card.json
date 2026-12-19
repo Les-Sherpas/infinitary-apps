@@ -444,6 +444,8 @@
   "cardNoteToolBox": "框或点",
   "cardNoteToolLine": "手绘线",
   "cardNoteUnavailable": "此视图无法显示这个部分",
+  "cardOverlayCallMicFirst": "请在 Infinitary 的窗口中拨打第一次通话，macOS 会在那里询问是否允许使用麦克风。",
+  "cardOverlayCallNoModel": "选择实时语音模型会打开 Infinitary 的窗口，请在那里选择。",
   "cardOverlayHide": "隐藏卡片",
   "cardOverlayNothing": "没有等待中的卡片",
   "cardOverlayOpensWindow": "这个选项会打开 Infinitary 的窗口，请在那里选择。",

@@ -1311,6 +1311,8 @@
     <string name="cardNoteToolBox">Рамка или точка</string>
     <string name="cardNoteToolLine">Линия от руки</string>
     <string name="cardNoteUnavailable">Эту часть нельзя показать в этом виде</string>
+    <string name="cardOverlayCallMicFirst">Сделайте первый звонок из окна Infinitary: там macOS спросит доступ к микрофону.</string>
+    <string name="cardOverlayCallNoModel">Выбор модели живого голоса открывает окно Infinitary, поэтому выберите её там.</string>
     <string name="cardOverlayHide">Скрыть карточки</string>
     <string name="cardOverlayNothing">Нет ожидающих карточек</string>
     <string name="cardOverlayOpensWindow">Этот выбор открывает окно Infinitary, поэтому сделайте его там.</string>
@@ -8214,6 +8216,16 @@
     <string name="settingsKeepHomeWaits">Слияния, отправки и использование секретов ждут, пока вы не выберете, какой оставить. Тот, что вы не оставите, перестанет запускать вашего старпома и сохранит копию другого.</string>
     <string name="settingsKeyboardAddBeside">Добавить к остальным</string>
     <string name="settingsKeyboardAnywhere">Везде</string>
+    <string name="settingsKeyboardCallMute">Выключать микрофон в звонке из любого приложения</string>
+    <string name="settingsKeyboardCallMuteChangeLabel">Изменить клавишу, которая выключает микрофон в звонке из любого приложения</string>
+    <string name="settingsKeyboardCallMuteDescription">Во время звонка нажмите %1$s в любом приложении, даже в полноэкранной игре, чтобы выключить или включить микрофон. Работает, пока включён показ карточек поверх других приложений.</string>
+    <string name="settingsKeyboardCallMuteKept">Система %3$s не приняла %2$s. Для звонков остаётся %1$s.</string>
+    <string name="settingsKeyboardCallMuteNotAllowed">Сочетание %1$s не подходит для микрофона в звонке: выберите клавишу с Control, Option или Command — кроме Escape, Tab, Return, Space и Delete.</string>
+    <string name="settingsKeyboardCallMuteNotAllowedWindows">Сочетание %1$s не подходит для микрофона в звонке: выберите клавишу с Ctrl или Alt — кроме Escape, Tab, Enter, Space и Backspace.</string>
+    <string name="settingsKeyboardCallMuteRecording">Запись клавиши для выключения микрофона в звонке</string>
+    <string name="settingsKeyboardCallMuteSame">%1$s уже показывает карточки. Выберите другую клавишу.</string>
+    <string name="settingsKeyboardCallMuteSystem">Система %3$s использует %2$s для своего сочетания клавиш. Для звонков остаётся %1$s.</string>
+    <string name="settingsKeyboardCallMuteTaken">Система %2$s не приняла %1$s для этого звонка, поэтому сейчас эта клавиша ничего не делает. Выберите другую клавишу.</string>
     <string name="settingsKeyboardCancel">Отменить</string>
     <string name="settingsKeyboardCardOverlay">Показывать карточки поверх других приложений</string>
     <string name="settingsKeyboardCardOverlayArm">Карточки поверх других приложений пока не работают на компьютере с Windows на Arm, поэтому этот переключатель остаётся выключенным.</string>
@@ -8227,6 +8239,7 @@
     <string name="settingsKeyboardCardOverlayPress">Нажмите клавишу с Control, Option или Command. Escape — отмена.</string>
     <string name="settingsKeyboardCardOverlayPressWindows">Нажмите клавишу с Ctrl или Alt. Escape — отмена.</string>
     <string name="settingsKeyboardCardOverlayRecording">Запись клавиши для карточек поверх других приложений</string>
+    <string name="settingsKeyboardCardOverlaySame">%1$s уже выключает микрофон в звонке. Выберите другую клавишу.</string>
     <string name="settingsKeyboardCardOverlaySystem">Система %2$s использует %1$s для своего сочетания клавиш. Выберите другую клавишу.</string>
     <string name="settingsKeyboardCardOverlaySystemKept">Система %3$s использует %2$s для своего сочетания клавиш. Для карточек остаётся %1$s.</string>
     <string name="settingsKeyboardCardOverlayTaken">Система %2$s не приняла %1$s, поэтому сейчас эта клавиша ничего не делает. Выберите другую клавишу.</string>

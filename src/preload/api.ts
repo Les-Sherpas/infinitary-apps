@@ -895,6 +895,11 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
       callMoved: (callId, moveId, moved) => invoke("inf:call:moved", callId, moveId, moved),
       callEnd: (callId) => invoke("inf:call:end", callId),
       onCall: (listener) => subscribe("inf:call:live", listener),
+      sharedCall: () => invoke("inf:call:shared"),
+      onSharedCall: (listener) => subscribe("inf:call:shared", listener),
+      shareCall: (call) => invoke("inf:call:share", call),
+      askCall: (ask) => invoke("inf:call:ask", ask),
+      onCallAsked: (listener) => subscribe("inf:call:asked", listener),
     },
     auth: {
       providers: () => invoke("inf:auth:providers"),

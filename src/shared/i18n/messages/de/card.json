@@ -472,6 +472,8 @@
   "cardNoteToolBox": "Rahmen oder Stelle",
   "cardNoteToolLine": "Freihandlinie",
   "cardNoteUnavailable": "Dieser Teil kann in dieser Ansicht nicht angezeigt werden",
+  "cardOverlayCallMicFirst": "Führ deinen ersten Anruf im Fenster von Infinitary, wo macOS nach dem Mikrofon fragt.",
+  "cardOverlayCallNoModel": "Ein Live-Sprachmodell zu wählen öffnet das Fenster von Infinitary, wähl es also dort.",
   "cardOverlayHide": "Karten ausblenden",
   "cardOverlayNothing": "Keine Karten warten",
   "cardOverlayOpensWindow": "Diese Auswahl öffnet das Fenster von Infinitary, triff sie also dort.",

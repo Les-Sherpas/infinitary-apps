@@ -954,6 +954,8 @@
 "cardNoteToolBox" = "إطار أو موضع";
 "cardNoteToolLine" = "خط حر";
 "cardNoteUnavailable" = "لا يمكن عرض هذا الجزء في هذه الواجهة";
+"cardOverlayCallMicFirst" = "أجرِ مكالمتك الأولى من نافذة Infinitary، حيث يطلب macOS استخدام الميكروفون.";
+"cardOverlayCallNoModel" = "اختيار نموذج الصوت المباشر يفتح نافذة Infinitary، فاختره هناك.";
 "cardOverlayHide" = "إخفاء البطاقات";
 "cardOverlayNothing" = "لا بطاقات تنتظر";
 "cardOverlayOpensWindow" = "هذا الخيار يفتح نافذة Infinitary، فاختره هناك.";
@@ -6663,6 +6665,16 @@
 "settingsKeepHomeWaits" = "ينتظر الدمج والدفع واستخدام الأسرار حتى تُبقي على واحد. الذي لا تُبقي عليه يتوقف عن تشغيل نائب القبطان ويحتفظ بنسخة من الآخر.";
 "settingsKeyboardAddBeside" = "إضافة بجانب المفاتيح الأخرى";
 "settingsKeyboardAnywhere" = "في أي مكان";
+"settingsKeyboardCallMute" = "كتم صوت المكالمة من أي تطبيق";
+"settingsKeyboardCallMuteChangeLabel" = "تغيير المفتاح الذي يكتم صوت المكالمة من أي تطبيق";
+"settingsKeyboardCallMuteDescription" = "أثناء المكالمة، اضغط %1$@ في أي تطبيق، حتى في لعبة بملء الشاشة، لكتم الميكروفون أو إعادة تشغيله. يعمل ما دام إظهار البطاقات فوق التطبيقات الأخرى مفعّلًا.";
+"settingsKeyboardCallMuteKept" = "لم يقبل %3$@ %2$@. تحتفظ المكالمات بـ %1$@.";
+"settingsKeyboardCallMuteNotAllowed" = "لا يمكن لـ %1$@ كتم صوت المكالمة: اختر مفتاحًا مع Control أو Option أو Command، غير Esc وTab وReturn والمسافة وDelete.";
+"settingsKeyboardCallMuteNotAllowedWindows" = "لا يمكن لـ %1$@ كتم صوت المكالمة: اختر مفتاحًا مع Ctrl أو Alt، غير Esc وTab وEnter والمسافة وBackspace.";
+"settingsKeyboardCallMuteRecording" = "جارٍ تسجيل مفتاح لكتم صوت المكالمة";
+"settingsKeyboardCallMuteSame" = "%1$@ يُظهر البطاقات بالفعل. اختر مفتاحًا آخر.";
+"settingsKeyboardCallMuteSystem" = "يستخدم %3$@ المفتاح %2$@ لأحد اختصاراته. تحتفظ المكالمات بـ %1$@.";
+"settingsKeyboardCallMuteTaken" = "لم يقبل %2$@ %1$@ لهذه المكالمة، لذا لا يفعل شيئًا الآن. اختر مفتاحًا آخر.";
 "settingsKeyboardCancel" = "إلغاء";
 "settingsKeyboardCardOverlay" = "إظهار البطاقات فوق التطبيقات الأخرى";
 "settingsKeyboardCardOverlayArm" = "لا تعمل البطاقات فوق التطبيقات الأخرى بعد على جهاز Windows بمعالج Arm، لذا يبقى هذا المفتاح مطفأً.";
@@ -6676,6 +6688,7 @@
 "settingsKeyboardCardOverlayPress" = "اضغط مفتاحًا مع Control أو Option أو Command. يلغي Esc.";
 "settingsKeyboardCardOverlayPressWindows" = "اضغط مفتاحًا مع Ctrl أو Alt. يلغي Esc.";
 "settingsKeyboardCardOverlayRecording" = "جارٍ تسجيل مفتاح لإظهار البطاقات فوق التطبيقات الأخرى";
+"settingsKeyboardCardOverlaySame" = "%1$@ يكتم صوت المكالمة بالفعل. اختر مفتاحًا آخر.";
 "settingsKeyboardCardOverlaySystem" = "يستخدم %2$@ المفتاح %1$@ لأحد اختصاراته. اختر مفتاحًا آخر.";
 "settingsKeyboardCardOverlaySystemKept" = "يستخدم %3$@ المفتاح %2$@ لأحد اختصاراته. تحتفظ البطاقات بـ %1$@.";
 "settingsKeyboardCardOverlayTaken" = "لم يقبل %2$@ %1$@، لذا لا يفعل شيئًا الآن. اختر مفتاحًا آخر.";
