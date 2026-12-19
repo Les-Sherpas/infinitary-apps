@@ -195,6 +195,7 @@ export function loadAxi(
           const peak = answered(
             await connection.call(`peak:${caller}`, "load.peak", { caller }),
           ) as LoadPeak;
+          // i18n-exempt: a marker line the run wrapper reads and never prints
           return `${peak.cancelled ? "cancelled: true\n" : ""}${peakLine(peak)}\n`;
         },
       },
