@@ -15,8 +15,9 @@ import org.robolectric.annotation.Config
 
 /**
  * INF-15156: an ended card's line and Close, and a past note's Got it, read in the phone's language on a French phone,
- * whatever English the Mac saved beside the facts. The cards are as the Mac sends them: the line and its fact as
- * `endedLineOf` saves them, Close as `endedCloseOf` words it, and the ending `CardService.readNote` saves.
+ * whatever English the Mac saved beside the facts; INF-15314: so does a signed-off answer's Done. The cards are as the
+ * Mac sends them: the line and its fact as `endedLineOf` saves them, Close as `endedCloseOf` words it, and the endings
+ * `CardService.readNote` and `CardThreads.signOff` save.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(application = Application::class, sdk = [35])
@@ -53,5 +54,11 @@ class EndedCardWordsTest {
         assertEquals("Vous avez choisi Compris", note.endingWords)
         val decision = card(""""ending":{"how":"chose","by":"captain","at":1793000005000,"actionId":"ship","label":"Got it"}""")
         assertEquals("Vous avez choisi Got it", decision.endingWords)
+    }
+
+    /** INF-15314: the Done a crewmate's answer ends on when it signs the answer off, as `CardThreads.signOff` saves it. */
+    @Test fun aSignedOffAnswersDoneReadsInThePhonesLanguage() {
+        val signedOff = card(""""ending":{"how":"chose","by":"crewmate","at":1793000005000,"actionId":"signed-off","label":"Done"}""")
+        assertEquals("Son équipier a choisi Terminé", signedOff.endingWords)
     }
 }

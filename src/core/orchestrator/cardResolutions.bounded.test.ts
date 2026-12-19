@@ -1,10 +1,13 @@
-import { ANSWER_DONE_ACTION_ID, NOTE_DONE_ACTION_ID } from "@shared/cardLeave";
+import {
+  ANSWER_DONE_ACTION_ID,
+  NOTE_DONE_ACTION_ID,
+  SIGNED_OFF_ACTION_ID,
+} from "@shared/cardLeave";
 import type { Card, CardAction } from "@shared/cards";
 import { SETTLED_BY_REPLY_ACTION_ID } from "@shared/endedCard";
 import { describe, expect, it } from "vitest";
 import { closesAnswerTask, setup } from "../../../tests/helpers/cardServiceHarness";
 import { seedTask } from "../tasks/seedTask";
-import { SIGNED_OFF_ACTION_ID } from "./cardSignOff";
 import { isCaptainAnswer } from "./reviewHistory";
 
 /**
