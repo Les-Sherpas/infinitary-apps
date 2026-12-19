@@ -41,18 +41,35 @@ export async function claimStagingFolder(recordDir: string): Promise<StagingFold
   const root = join(recordDir, STAGED_FOLDER);
   const dir = join(root, randomUUID());
   held.add(dir);
-  const names = await readdir(root).catch(() => []);
-  // A folder that is not removed now is removed by a later claim.
-  await Promise.all(
-    [
-      ...names.map((name) => join(root, name)).filter((path) => !held.has(path)),
-      ...SHARED_STAGING.map((name) => join(recordDir, name)),
-    ].map((path) => rm(path, { recursive: true, force: true }).catch(() => {})),
-  );
+  await removeStaging(recordDir);
   return {
     dir,
     release: () => {
       held.delete(dir);
     },
   };
+}
+
+/** Whether a name at the top of a record folder is staged skills rather than the record. */
+export function isStaging(top: string): boolean {
+  return top === STAGED_FOLDER || SHARED_STAGING.includes(top);
+}
+
+/**
+ * Removes the staged skills in a record folder that no open session of this
+ * process holds, and the shared ones earlier versions left. Nothing reads
+ * staged skills once their session ended, so a closed task's go at its
+ * week-long pass on every computer, and a home's copy of a work computer's
+ * record keeps none (#1997). Links are removed, never followed. A folder
+ * that is not removed now is removed by a later call.
+ */
+export async function removeStaging(recordDir: string): Promise<void> {
+  const root = join(recordDir, STAGED_FOLDER);
+  const names = await readdir(root).catch(() => []);
+  await Promise.all(
+    [
+      ...names.map((name) => join(root, name)).filter((path) => !held.has(path)),
+      ...SHARED_STAGING.map((name) => join(recordDir, name)),
+    ].map((path) => rm(path, { recursive: true, force: true }).catch(() => {})),
+  );
 }

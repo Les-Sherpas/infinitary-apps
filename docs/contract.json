@@ -192547,6 +192547,10 @@
                 "refresh": {
                   "type": "boolean"
                 },
+                "withoutStaged": {
+                  "type": "boolean",
+                  "const": true
+                },
                 "from": {
                   "maxItems": 1024,
                   "type": "array",

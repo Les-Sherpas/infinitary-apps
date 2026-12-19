@@ -243,7 +243,7 @@ export function appPathsFor(userData: string): AppPaths {
   };
 }
 
-export function crewmateSessionsDir(paths: AppPaths, taskId: string): string {
+export function crewmateSessionsDir(paths: Pick<AppPaths, "crewmatesDir">, taskId: string): string {
   return join(paths.crewmatesDir, taskId, "sessions");
 }
 

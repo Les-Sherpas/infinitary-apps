@@ -1,4 +1,4 @@
-import { writeFileSync } from "node:fs";
+import { mkdirSync, readdirSync, symlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
@@ -149,4 +149,59 @@ describe("PlacedTasks open tasks, every order of events", () => {
     extend([], new Set());
     expect(cases).toBe(416);
   });
+});
+
+// #1997: a work computer's copy home walked each session's staged skill
+// links into whole skill folders, and a closed task kept its staged skills
+// there for good.
+describe("PlacedTasks staged skills", () => {
+  const state = { turn: 3, seq: 41, kept: 41 };
+
+  /** A task whose record holds a transcript, one session's linked skills and an earlier version's shared folder. */
+  function staged(tasks: PlacedTasks, task: string) {
+    const skill = scratchDir("placed-staged-skill-");
+    writeFileSync(join(skill, "SKILL.md"), "the project's own skill");
+    const sessions = tasks.ensure(task).sessions;
+    writeFileSync(join(sessions, "session-1.jsonl"), '{"type":"user"}\n');
+    mkdirSync(join(sessions, "staged", "session-1", "project-skills"), { recursive: true });
+    symlinkSync(skill, join(sessions, "staged", "session-1", "project-skills", "design"));
+    writeFileSync(join(sessions, "staged", "session-1", "manifest.json"), "{}");
+    mkdirSync(join(sessions, "runbook-skills"), { recursive: true });
+    writeFileSync(join(sessions, "runbook-skills", "SKILL.md"), "an earlier version's runbook");
+    return { sessions, skill };
+  }
+
+  it("sends the record home without the skills its sessions staged when the home asks so", () => {
+    const tasks = new PlacedTasks(scratchDir("placed-staged-copy-"));
+    staged(tasks, "a1b2c3d4");
+    const names = (withoutStaged: boolean) =>
+      tasks.copy("a1b2c3d4", [], { withoutStaged }).files.map((file) => file.name);
+    expect(names(true)).toEqual(["session-1.jsonl"]);
+    // An older home asks as before and is answered as before, linked skills followed.
+    expect(names(false)).toEqual([
+      "runbook-skills/SKILL.md",
+      "session-1.jsonl",
+      "staged/session-1/manifest.json",
+      "staged/session-1/project-skills/design/SKILL.md",
+    ]);
+  });
+
+  it.each([
+    { kept: "deleted", keep: undefined },
+    {
+      kept: "kept longer",
+      keep: { key: "INF-1", title: "Footer colors", closedAt: 1, until: null, at: 1 },
+    },
+  ])(
+    "removes a closed task's staged skills with its leftovers $kept, never what they link to",
+    async ({ keep }) => {
+      const tasks = new PlacedTasks(scratchDir("placed-staged-clean-"));
+      const { sessions, skill } = staged(tasks, "a1b2c3d4");
+      tasks.writeState("a1b2c3d4", { ...state, closed: true });
+      await tasks.removeLeftovers("a1b2c3d4", keep);
+      expect(readdirSync(sessions).sort()).toEqual(["session-1.jsonl", "staged"]);
+      expect(readdirSync(join(sessions, "staged"))).toEqual([]);
+      expect(readdirSync(skill)).toEqual(["SKILL.md"]);
+    },
+  );
 });

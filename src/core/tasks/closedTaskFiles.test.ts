@@ -531,6 +531,59 @@ describe("a closed task's leftover files", () => {
     expect(removalNotes(tasks, "aliased")).toEqual([]);
   });
 
+  // #1997: a closed task kept its sessions' staged skills for good, on the home
+  // and on the computer that ran it, 19.5 GB on one reporter's home.
+  it("takes every closed task's staged skills at the pass, earlier versions' too, whatever is kept", async () => {
+    const { paths, tasks, workspace, files, pass, closed } = setup();
+    const skill = scratchDir("infinitary-closed-files-skill-");
+    writeFileSync(join(skill, "SKILL.md"), "the project's own skill");
+    /** One session's staged skills, linked as a session stages them, and an earlier version's shared folder. */
+    const stage = (id: string) => {
+      const sessions = join(paths.crewmatesDir, id, "sessions");
+      mkdirSync(join(sessions, "staged", "session-1", "project-skills"), { recursive: true });
+      symlinkSync(skill, join(sessions, "staged", "session-1", "project-skills", "design"));
+      mkdirSync(join(sessions, "runbook-files"), { recursive: true });
+      writeFileSync(join(sessions, "runbook-files", "SKILL.md"), "an earlier version's runbook");
+    };
+    const sessionsOf = (id: string) => readdirSync(join(paths.crewmatesDir, id, "sessions")).sort();
+    closed("ran-here");
+    stage("ran-here");
+    pass(CLOSED_TASK_FILES_KEPT_MS - 1);
+    await files.sweep();
+    expect(sessionsOf("ran-here")).toEqual(["kept.txt", "runbook-files", "staged"]);
+    pass(1);
+    await files.sweep();
+    await workspace.deletionsSettled();
+    // Its folder's home copy of a task that ran on a computer, whose files the person keeps longer there.
+    seedTask(tasks, { id: "ran-there", title: "ran-there", status: "cancelled", deviceId: "mini" });
+    plantFolder(paths, "ran-there");
+    stage("ran-there");
+    const notYet = () => {
+      throw new Error("The kept files' time has not ended.");
+    };
+    const keeping = new ClosedTaskFiles({
+      paths,
+      tasks,
+      deleteInBackground: () => {},
+      now: () => 200 * DAY,
+      placed: { inReach: () => true, remove: async () => notYet() },
+      keep: {
+        holdsElsewhere: () => true,
+        keptUntil: notYet,
+        keepApart: notYet,
+        keepThere: notYet,
+        keptThere: notYet,
+      },
+    });
+    await keeping.sweep();
+    for (const id of ["ran-here", "ran-there"]) {
+      expect(sessionsOf(id)).toEqual(["kept.txt", "staged"]);
+      expect(readdirSync(join(paths.crewmatesDir, id, "sessions", "staged"))).toEqual([]);
+    }
+    expect(entries(paths, "ran-there")).toContain("evidence");
+    expect(readdirSync(skill)).toEqual(["SKILL.md"]);
+  });
+
   // A pass reads only the closes since the last one (INF-3032), so what it could
   // not remove must come back at the next pass with no close to start it.
   it("tries a computer's removal again at the next pass, with no new close", async () => {
