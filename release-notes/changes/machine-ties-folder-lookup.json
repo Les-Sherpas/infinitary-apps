@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "machine-ties-folder-lookup",
+      "kind": "fix",
+      "area": "other",
+      "title": "Fewer pauses while a virtual machine holds many files open",
+      "body": "Infinitary checks which task each running container, virtual machine or simulator belongs to every time it reads memory use. It now finds each open file's task by looking up the file's folders once, instead of comparing every open file with every open task's folders. While a machine held thousands of files open and many tasks were open, that comparison could pause the app for tens of milliseconds on every reading; it now takes a few milliseconds.",
+      "noPicture": "No screen changes: the app pauses less often while a machine holds many files open.",
+      "noDocsSite": "No docs site page describes how a machine is tied to a task; which task a machine counts as is unchanged.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

@@ -5,9 +5,18 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import * as platform from "../platform";
 import { taskStopsCommand } from "../tasks/taskStops";
 import { isMachineProgram, machineFilesFromLsof } from "./machinePrograms";
-import { machineNames, machineOwners, type TaskTies, tieMachine } from "./machineTies";
+import {
+  folderIndex,
+  machineNames,
+  machineOwners,
+  type TaskTies,
+  tasksHoldingFiles,
+  tiedMachines,
+  tieMachine,
+} from "./machineTies";
 import type { ProcessPass } from "./processResources";
 import { ResourceSampler } from "./resourceSampler";
+import { under } from "./workingFolders";
 
 /**
  * INF-14672 (finding 2 of INF-13309, from SCR-911): a Linux container or
@@ -190,6 +199,98 @@ describe("bounded check: a machine counts as at most one task's", () => {
       cases++;
     }
     expect(cases).toBe(512);
+  });
+});
+
+/**
+ * INF-15578's machine-ties part: a reading looks each open file's parent
+ * folders up in one index of the open tasks' folders, instead of testing
+ * every file against every task's folders, and must tie exactly what that
+ * scan (`under`) tied, on Mac and Windows spellings alike.
+ */
+describe("bounded check: the folder lookup ties what testing every folder tied", () => {
+  /** Every text up to `length` characters from `letters`, the empty one first. */
+  function texts(letters: readonly string[], length: number): string[] {
+    let level = [""];
+    const all = [""];
+    for (let size = 1; size <= length; size++) {
+      level = level.flatMap((text) => letters.map((letter) => text + letter));
+      all.push(...level);
+    }
+    return all;
+  }
+
+  it("agrees for every file up to 5 characters and folder up to 3, with either separator", () => {
+    // Both separators and both cases of one letter, so a folder can be a file's
+    // own name, the start of a longer name, or differ from it only by case.
+    const letters = ["a", "A", "/", "\\"];
+    const files = texts(letters, 5);
+    const folders = texts(letters, 3);
+    let cases = 0;
+    const differ: { separator: string; folder: string; file: string; scanned: boolean }[] = [];
+    for (const separator of ["/", "\\"])
+      for (const folder of folders) {
+        const task: TaskTies = { taskId: "t", prefixes: [folder], stops: [] };
+        const index = folderIndex([task], separator);
+        for (const file of files) {
+          const scanned = under(file, [folder], separator);
+          const looked = tasksHoldingFiles([file], index).has(task);
+          if (looked !== scanned) differ.push({ separator, folder, file, scanned });
+          cases++;
+        }
+      }
+    expect(differ.slice(0, 5)).toEqual([]);
+    expect(cases).toBe(2 * 85 * 1365);
+  });
+});
+
+describe("a machine's files tie the tasks whose folders hold them", () => {
+  const WORK = "/Users/me/Library/Application Support/infinitary/worktrees";
+  const CREW = "/Users/me/Library/Application Support/infinitary/crewmates";
+  const task = (taskId: string, ...prefixes: string[]): TaskTies => ({
+    taskId,
+    prefixes,
+    stops: [],
+  });
+  const one = task("task-1", `${WORK}/task-1`, `${CREW}/task-1/temp`);
+  const ten = task("task-10", `${WORK}/task-10`, `${CREW}/task-10/temp`);
+  const nested = task("nested", `${WORK}/task-1/.lab/nested`);
+  const tasks = [one, ten, nested];
+
+  it("ties a file in task-10's folder to task-10 alone, never to task-1", () => {
+    expect(tiedMachines(new Map([[7, [`${WORK}/task-10/disk.img`]]]), tasks, [], "/")).toEqual([
+      { pid: 7, kind: "machine", taskIds: ["task-10"] },
+    ]);
+  });
+
+  it("ties a file in a worktree nested in another task's to both, shared", () => {
+    expect(
+      tiedMachines(new Map([[7, [`${WORK}/task-1/.lab/nested/share/a.txt`]]]), tasks, [], "/"),
+    ).toEqual([{ pid: 7, kind: "machine", taskIds: ["task-1", "nested"] }]);
+  });
+
+  it("ties a machine holding a task folder itself open, and none holding files outside every folder", () => {
+    const machines = new Map([
+      [7, [`${CREW}/task-10/temp`]],
+      [8, ["/", `${WORK}/task-1x/disk.img`, `${WORK}`, `${CREW}/task-1`]],
+    ]);
+    expect(tiedMachines(machines, tasks, [], "/")).toEqual([
+      { pid: 7, kind: "machine", taskIds: ["task-10"] },
+    ]);
+  });
+
+  it("ties Windows spellings without case, by backslash only", () => {
+    const pc = [
+      task("task-1", "C:\\Users\\Me\\AppData\\Roaming\\infinitary\\worktrees\\task-1"),
+      task("task-10", "C:\\Users\\Me\\AppData\\Roaming\\infinitary\\worktrees\\task-10"),
+    ];
+    const machines = new Map([
+      [7, ["c:\\users\\me\\appdata\\roaming\\INFINITARY\\worktrees\\TASK-10\\disk.vhdx"]],
+      [8, ["C:/Users/Me/AppData/Roaming/infinitary/worktrees/task-1/disk.vhdx"]],
+    ]);
+    expect(tiedMachines(machines, pc, [], "\\")).toEqual([
+      { pid: 7, kind: "machine", taskIds: ["task-10"] },
+    ]);
   });
 });
 
