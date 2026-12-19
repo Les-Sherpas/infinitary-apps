@@ -1281,6 +1281,11 @@ export const workOrders = {
         task: placedTaskIdSchema,
         /** Refresh the app-owned record from a live client before reading (8.15 or later). */
         refresh: z.boolean().optional(),
+        /**
+         * Leave the sessions' staged skills out of the answer, sent only to a
+         * computer that lists `record-copy-leaves-staged` (#1997).
+         */
+        withoutStaged: z.literal(true).optional(),
         from: z
           .array(
             z.object({

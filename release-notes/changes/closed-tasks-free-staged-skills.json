@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "closed-tasks-free-staged-skills",
+      "kind": "fix",
+      "area": "tasks",
+      "title": "Closed tasks no longer keep copies of their skills forever",
+      "body": "A week after a task closes, Infinitary now removes the copies of skills its crewmate's sessions used, on this computer and on the computer that ran it, whatever you chose for keeping working files. The first pass after the update also clears the copies earlier versions left. A task that runs on another computer no longer sends those skills home either, so each of its copies is smaller and faster. The task's record and conversation stay as before.",
+      "noPicture": "Nothing on screen changes: the fix frees disk space and makes copies home smaller.",
+      "noDocsSite": "The tasks page already says a closed task's working files stay a week; the skill copies were never described there and are not working files.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

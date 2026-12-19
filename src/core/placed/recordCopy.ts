@@ -13,9 +13,10 @@ import {
 import { dirname, join, relative, sep } from "node:path";
 import { speaksRecordRefresh } from "@shared/contractFeatures";
 import { SESSION_COPY_FROM_MAX, type WorkOrderResponse } from "@shared/work";
+import { contractChange, listsChange } from "../connection/contractChanges";
 import { dueIn, rewriteOutsideData, textFilesUnder } from "../integrations";
 import { errorText } from "../personal/errorText";
-import { SHARED_STAGING, STAGED_FOLDER } from "../session/stagingFolders";
+import { removeStaging, SHARED_STAGING, STAGED_FOLDER } from "../session/stagingFolders";
 import { claudeCallsBetween } from "../storage/sessionReader";
 import type { WorkDevices } from "./workDevices";
 
@@ -29,8 +30,13 @@ import type { WorkDevices } from "./workDevices";
  * shorter copied whole. A copy that fails stops the live copies until a
  * copy that is not live brings the record home, and a copy too large for
  * one order forgets the staged skills that computer no longer holds
- * (INF-4240).
+ * (INF-4240). A computer whose copy leaves staged skills out
+ * (`record-copy-leaves-staged.md`) has this Mac's staged copies removed
+ * instead, and none named (#1997).
  */
+
+/** Computers whose copy leaves staged skills out (`record-copy-leaves-staged.md`, #1997). */
+const RECORD_COPY_LEAVES_STAGED = contractChange("record-copy-leaves-staged");
 
 /** Live copies share at most one start per second; a turn's end always flushes. */
 const LIVE_COPY_MS = 1_000;
@@ -91,6 +97,9 @@ export class RecordCopy {
    */
   private failed = false;
 
+  /** The record folder whose staged copies went, for a computer that sends none. */
+  private droppedStaged: string | undefined;
+
   /** `dir` is where this Mac keeps the copy: its open session's record folder. */
   constructor(
     private readonly options: RecordCopyOptions,
@@ -138,6 +147,34 @@ export class RecordCopy {
     }
   }
 
+  /** That computer's copy leaves its staged skills out (`record-copy-leaves-staged.md`). */
+  private leavesStaged(): boolean {
+    return listsChange(
+      this.options.devices.version(this.options.deviceId)?.changes,
+      RECORD_COPY_LEAVES_STAGED,
+    );
+  }
+
+  /**
+   * Whether this copy asks without the staged skills: only of a computer
+   * whose copy leaves them out, since an older one would ignore the ask and
+   * send whole every staged file this Mac's copy then no longer names. From
+   * such a computer, the staged copies this Mac's copy holds, earlier
+   * versions' included, go at its first copy: nothing here reads them
+   * (#1997).
+   */
+  private async dropStaged(dir: string): Promise<boolean> {
+    if (!this.leavesStaged()) {
+      this.droppedStaged = undefined;
+      return false;
+    }
+    if (this.droppedStaged === dir) return true;
+    await removeStaging(dir);
+    this.droppedStaged = dir;
+    if (this.staged?.dir === dir) this.staged = undefined;
+    return true;
+  }
+
   /** Coalesced copies outside the event lane, repeated while a call's transcript can still grow. */
   duringTurn(): void {
     if (
@@ -180,6 +217,7 @@ export class RecordCopy {
     const recordDir = this.dir;
     const run = this.copying.then(async () => {
       this.copiedAt = this.options.now();
+      const withoutStaged = await this.dropStaged(recordDir);
       let refresh = speaksRecordRefresh(devices.version(deviceId)?.contract ?? "");
       const naming = new CopyNames();
       try {
@@ -190,6 +228,7 @@ export class RecordCopy {
               task,
               from: naming.from(this.held(recordDir)),
               ...(refresh ? { refresh: true } : {}),
+              ...(withoutStaged ? { withoutStaged: true as const } : {}),
             },
           ]);
           for (const file of answer.files) this.write(recordDir, file);
@@ -250,6 +289,7 @@ export class RecordCopy {
     const seen = new Set<string>();
     const run = this.copying.then(async () => {
       rmSync(staging, { recursive: true, force: true });
+      const withoutStaged = await this.dropStaged(recordDir);
       const naming = new CopyNames();
       try {
         let more = true;
@@ -257,6 +297,7 @@ export class RecordCopy {
           const answer = await devices.askCopy(deviceId, () => [
             {
               task,
+              ...(withoutStaged ? { withoutStaged: true as const } : {}),
               from: naming.from(
                 this.held(recordDir).filter((file) => !wanted.has(file.name)),
                 [...wanted]
@@ -308,6 +349,10 @@ export class RecordCopy {
    * from what the copy already knows it holds of each session's folder.
    */
   private held(dir: string): HeldFile[] {
+    if (this.droppedStaged === dir)
+      return copiedFiles(dir, STAGED_FOLDER)
+        .filter((file) => stagedSet(file.name) === undefined)
+        .map((file) => ({ ...file, set: undefined }));
     if (this.staged?.dir !== dir) this.staged = { dir, folders: new Map() };
     const known = this.staged.folders;
     const stagedDir = join(dir, STAGED_FOLDER);

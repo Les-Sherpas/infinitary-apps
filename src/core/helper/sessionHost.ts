@@ -499,7 +499,9 @@ export class SessionHost {
     if (channel === "inf:session:copy") {
       const [copy] = request as WorkOrderRequest<"inf:session:copy">;
       if (copy.refresh) await this.held.get(copy.task)?.session?.recordPath({ refresh: true });
-      return this.options.tasks.copy(copy.task, copy.from) as WorkOrderResponse<C>;
+      return this.options.tasks.copy(copy.task, copy.from, {
+        withoutStaged: copy.withoutStaged === true,
+      }) as WorkOrderResponse<C>;
     }
     if (channel === "inf:session:source-file") {
       const [piece] = request as WorkOrderRequest<"inf:session:source-file">;

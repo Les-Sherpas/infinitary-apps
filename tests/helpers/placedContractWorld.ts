@@ -115,6 +115,8 @@ export async function placedContractWorld<T extends Pick<ContractWorld, "factory
   inner: T,
   options: {
     protocolVersion?: string;
+    /** The contract changes the computer's hello lists, such as an older computer's. */
+    changes?: string[];
     /** A historical minor-boundary case runs against a matching-major home. */
     homeProtocolVersion?: string;
     now?: () => number;
@@ -217,6 +219,7 @@ export async function placedContractWorld<T extends Pick<ContractWorld, "factory
   const run = startHelper({
     dataDir,
     protocolVersion: options.protocolVersion,
+    ...(options.changes ? { changes: options.changes } : {}),
     say: () => {},
     retryMs: [20],
     conversations:
