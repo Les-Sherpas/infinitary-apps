@@ -196657,6 +196657,9 @@
                     "appCommands": {
                       "type": "boolean"
                     },
+                    "appCommandTool": {
+                      "type": "boolean"
+                    },
                     "fenced": {
                       "type": "boolean",
                       "const": true

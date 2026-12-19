@@ -238,7 +238,7 @@ What the fence does not close, and how each way out stands, is in [Google data f
 
 ## A reader's integrations
 
-An unsafe data reader has no shell, so it lists and calls integrations through two typed tools served to it alone, `integrations` and `use_integration` (`src/core/pi/integrationTools.ts`), on both kinds of model session (`docs/agents-reach.md`, "An unsafe data reader").
+An unsafe data reader has no shell, so it lists and calls integrations through two tools served to it alone, `integrations` and `use_integration` (`src/core/pi/integrationTools.ts`), on both kinds of model session (`docs/agents-reach.md`, "An unsafe data reader"); where the switch serves its runtime commands, it runs them as `infinitary-app-axi integrations` and `use-integration` through its command tool instead (`docs/axi-commands.md`, "With no task channel").
 They reach the same service as every task (`IntegrationsService.forReader`), with the same Off switch, input check and grants, and three rules of the reader's own:
 
 - A read runs at once only when the captain saved it at Always allow and its connection is not an MCP server, whose read-only mark is the server's own claim.
@@ -797,7 +797,7 @@ On the captain’s explicit request, `integration-settings` accepts `changes.run
 ## How a crewmate reaches them
 
 A crewmate runs `infinitary-integrations-axi` on its task channel (`docs/axi-commands.md`, "The integrations command"): discover, then call.
-An unsafe data reader has no shell, so it reaches them through its two typed tools instead ("A reader's integrations").
+An unsafe data reader has no shell, so it reaches them through its own two tools instead, typed or through its command tool ("A reader's integrations").
 Its instructions carry one line for it (`CREWMATE_INTEGRATIONS_LINE`, `src/core/integrations/commandWords.ts`).
 A task on this Mac is granted the command whenever the host has a command process.
 

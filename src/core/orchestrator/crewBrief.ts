@@ -64,7 +64,7 @@ import {
   renderResultShapeSection,
   renderReviewedPlanSection,
   renderRigorSection,
-  UNSAFE_DATA_READER_WORDS,
+  unsafeDataReaderWords,
   withApprovalWords,
   withoutOriginReadLine,
 } from "./intentBrief";
@@ -491,7 +491,7 @@ export class CrewBrief {
       sections.push([ANSWER_AUDIENCE]);
     }
     if (record?.shape?.unsafe_data_reader) {
-      sections.push([UNSAFE_DATA_READER_WORDS]);
+      sections.push([unsafeDataReaderWords()]);
     }
     if (deliverable === "operation") sections.push([OPERATION_AUDIENCE]);
     // The waits' closes are read now, at the start they cleared for.

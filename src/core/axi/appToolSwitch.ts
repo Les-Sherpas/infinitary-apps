@@ -11,8 +11,10 @@ import {
 import type { AppToolWordsMode } from "./appToolWords";
 
 /**
- * Whether a crewmate's bridged app tools, and the first mate's tools, reach it
- * as commands instead of tools (docs/axi-commands.md, "The switch"). Each seat
+ * Whether a crewmate's app tools, and the first mate's tools, reach it as
+ * commands instead of tools (docs/axi-commands.md, "The switch"): through its
+ * shell, or through its command tool for an unsafe data reader and a crewmate
+ * whose computer has no task channel. Each seat
  * (crewmates, the first mate) has a row per runtime with an alpha setting and
  * a release setting: an alpha build is one whose version `isAlphaVersion`
  * reads as an alpha, the test the freeze recorder uses, and every other build
@@ -87,9 +89,8 @@ export function appToolWordsFor(commands: boolean): AppToolWordsMode {
 }
 
 /**
- * The bridged tools a session served commands holds in its shell, and the
- * tools it is still served whole: an unsafe data reader's three are never
- * bridged, so they always stay.
+ * The bridged tools a session served commands holds in its shell or command
+ * tool, and the tools it is still served whole, such as web search.
  */
 export function splitAppCommands<T extends { name: string }>(
   tools: readonly T[],
@@ -139,7 +140,7 @@ export const CLAUDE_TASK_COMMAND_DESCRIPTION_LINE =
  * template, as a tools session reads it; every other verb's help carries the
  * rest, so the prompt carries none of it.
  */
-export function appCommandLines(held: readonly HeldAppTool[]): string[] {
+export function appCommandLines(held: readonly HeldAppTool[], files = true): string[] {
   const byName = new Map(held.map((tool) => [tool.name, tool]));
   return APP_TOOL_COMMANDS.flatMap((def) => {
     const entries: readonly AppToolVerbDef[] = def.verbs;
@@ -153,7 +154,7 @@ export function appCommandLines(held: readonly HeldAppTool[]): string[] {
       verbs.map(({ entry }) => entry.verb),
     );
     const templates = verbs.map(({ entry, tool }) => {
-      const template = `  - \`${verbCallTemplate(def.command, entry.verb, tool.parameters as JsonSchema, entry.shows, entry.showsWhenNeeded)}\``;
+      const template = `  - \`${verbCallTemplate(def.command, entry.verb, tool.parameters as JsonSchema, entry.shows, entry.showsWhenNeeded, files)}\``;
       const under = [
         ...(entry.describedWhole ? [tool.description] : []),
         ...(entry.rulesUnder ?? []).flatMap((rule) => ruleSentence(tool, rule) ?? []),
@@ -180,17 +181,34 @@ export function ruleSentence(
   return at < 0 ? undefined : firstSentence(text.slice(at));
 }
 
-/** The prompt's block for a session served commands, led by what they are. */
-export function appCommandsNote(held: readonly HeldAppTool[]): string | undefined {
-  const lines = appCommandLines(held);
+/**
+ * Where a session's commands run: its shell, through the task channel, or its
+ * command tool over the tools it holds (`heldCommandTool`), which reads no
+ * file where `files` is false.
+ */
+export type AppCommandsCarrier = { kind: "shell" } | { kind: "tool"; name: string; files: boolean };
+
+/** The prompt's block for a session served commands, led by what they are and where they run. */
+export function appCommandsNote(
+  held: readonly HeldAppTool[],
+  carrier: AppCommandsCarrier = { kind: "shell" },
+): string | undefined {
+  const lines = appCommandLines(held, carrier.kind === "shell" || carrier.files);
   if (lines.length === 0) return undefined;
   // i18n-exempt: served to the crew in English
-  return [
-    "The app's tools for this task are commands in your shell; each answers for this task alone:",
-    ...lines,
-    APP_COMMANDS_HELP_LINE,
-    "Several of these commands may share one shell line joined by `;`, and each answers in turn.",
-  ].join("\n");
+  return carrier.kind === "shell"
+    ? [
+        "The app's tools for this task are commands in your shell; each answers for this task alone:",
+        ...lines,
+        APP_COMMANDS_HELP_LINE,
+        "Several of these commands may share one shell line joined by `;`, and each answers in turn.",
+      ].join("\n")
+    : [
+        `The app's tools for this task are commands you run with your \`${carrier.name}\` tool, never a shell; each answers for this task alone:`,
+        ...lines,
+        APP_COMMANDS_HELP_LINE,
+        `Several of these commands may share one \`${carrier.name}\` line joined by \`;\`, and each answers in turn.`,
+      ].join("\n");
 }
 
 /**

@@ -303,6 +303,14 @@ export const placedSpecSchema = z.object({
    */
   appCommands: z.boolean().optional(),
   /**
+   * The bridged app tools among `tools` reach the crewmate as task commands
+   * through one command tool this computer serves over them, never its shell
+   * (docs/axi-commands.md, "With no task channel"): for an unsafe data reader,
+   * or where this computer has no task channel. The home sends it only to a
+   * computer that lists `app-command-tool`.
+   */
+  appCommandTool: z.boolean().optional(),
+  /**
    * An unsafe data reader's fence (`SessionSpec.fenced`, docs/agents-reach.md):
    * only the coding set's reads, each confined to the working copy, and no
    * shell, file change, web or subagent. The home sends it only to a computer

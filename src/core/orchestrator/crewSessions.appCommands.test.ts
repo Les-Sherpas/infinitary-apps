@@ -25,8 +25,7 @@ import { SUPERVISOR_STEER } from "./crewRuntime";
 // left off, serves a crewmate exactly the tools it had; on, a crewmate with a
 // shell is served no bridged app tool, its shell holds them as commands, its
 // prompt carries one line per command and names commands, and Antigravity's
-// field guide and tool budget shrink to what stays. An unsafe data reader,
-// with no shell, keeps its tools.
+// field guide and tool budget shrink to what stays.
 
 fakeCrewTimersEachTest();
 
@@ -38,6 +37,7 @@ async function opened(
   reader = false,
   summaryPoint?: () => SummaryPoint,
   crewmates: FakeCrewmate[] = [],
+  channel = true,
 ) {
   const crewmate = fakeCrewmate();
   const granted: { taskId: string; tools: string[] }[] = [];
@@ -46,15 +46,38 @@ async function opened(
     alsoServes: ["claude", "antigravity"],
     bind: async (accountId): Promise<SessionBinding> =>
       backend === "pi" ? fakeBinding(accountId) : { backend, accountId: accountId ?? "acct" },
-    taskCommands: {
-      grant: (taskId) => ({ env: { INFINITARY_AXI_KEY: `/channel/${taskId}.key` }, path: [] }),
-      grantAppTools: (taskId, tools) => {
-        granted.push({ taskId, tools: tools.map((tool) => tool.name) });
-        return { env: { INFINITARY_AXI_KEY: `/channel/${taskId}.key` }, path: ["/app/axi-bin"] };
-      },
-    },
+    ...(channel
+      ? {
+          taskCommands: {
+            grant: (taskId: string) => ({
+              env: { INFINITARY_AXI_KEY: `/channel/${taskId}.key` },
+              path: [],
+            }),
+            grantAppTools: (taskId: string, tools: readonly BoundTool[]) => {
+              granted.push({ taskId, tools: tools.map((tool) => tool.name) });
+              return {
+                env: { INFINITARY_AXI_KEY: `/channel/${taskId}.key` },
+                path: ["/app/axi-bin"],
+              };
+            },
+          },
+        }
+      : {}),
     appToolCommands: typeof on === "function" ? on : () => on,
     ...(summaryPoint ? { summaryPoint } : {}),
+    // A reader's own reads: the web, and the captain's integrations under its task's rules.
+    ...(reader
+      ? {
+          webRead: async () => "The page reads: meter readings keep their unit.",
+          integrations: {
+            forReader: () => ({
+              list: async () => [],
+              show: async () => ({ refused: true, text: "No such integration." }),
+              call: async () => ({ text: "No such integration." }),
+            }),
+          } as unknown as NonNullable<Parameters<typeof setup>[1]>["integrations"],
+        }
+      : {}),
   });
   seedProject(h.db, {
     id: "meterlab",
@@ -173,14 +196,99 @@ it("shrinks Antigravity's field guide and tool budget to what stays when on", as
   expect(agyListTokens(on.map(agyServedTool))).toBeLessThan(agyListTokens(off.map(agyServedTool)));
 });
 
-it("keeps an unsafe data reader on its tools whatever the switch", async () => {
-  const off = await opened("pi", false, true);
-  const on = await opened("pi", true, true);
-  expect(served(on.spec.tools)).toEqual(served(off.spec.tools));
-  // A reader has no shell to hold commands, so it keeps its app tools as tools.
-  expect(served(on.spec.tools)).toEqual(expect.arrayContaining(["report", "emit_card"]));
-  expect(on.spec.appCommands).toBeUndefined();
-  expect(on.spec.instructions.base).not.toContain("infinitary-task-axi");
+// Intent: INF-15538's approved plan, part 6 (`shell-less`): an unsafe data reader and a crewmate
+// whose computer has no task channel follow their runtime's switch, served the app's commands
+// through one command tool over exactly the tools they hold today, never a shell or a grant; left
+// off, they keep those tools.
+describe.each<Backend>(["pi", "claude"])("a %s seat with no task channel", (backend) => {
+  const toolName = backend === "claude" ? "mcp__infinitary__app_command" : "app_command";
+
+  it("is a reader served its tools through its command tool, reading no file", async () => {
+    const off = await opened(backend, false, true);
+    const on = await opened(backend, true, true);
+    const bridged = served(off.spec.tools).filter(isBridgedAppTool);
+    expect(bridged).toEqual(
+      expect.arrayContaining(["report", "web_read", "integrations", "use_integration"]),
+    );
+    expect(served(on.spec.tools)).toEqual([
+      ...served(off.spec.tools).filter((name) => !isBridgedAppTool(name)),
+      "app_command",
+    ]);
+    expect(served(on.spec.appCommands ?? [])).toEqual(bridged);
+    expect(on.spec.appCommandTool).toBe(true);
+    expect(on.spec.shell).toBeUndefined();
+    expect(on.granted).toEqual([]);
+    const prompt = on.spec.instructions.base;
+    expect(prompt).toContain(
+      `The app's tools for this task are commands you run with your \`${toolName}\` tool, never a shell`,
+    );
+    expect(prompt).toContain("  - `infinitary-app-axi web-read");
+    expect(prompt).not.toContain("@file");
+    expect(on.brief).toContain("the app's commands run only through your command tool");
+    expect(mentions(prompt)).toEqual([]);
+    expect(mentions(on.brief)).toEqual([]);
+  });
+
+  // Formal verification (bounded check), the rule of readerCommandTool.bounded.test.ts at the
+  // seat: a bare command, which a crewmate's tool answers with its task's state, shows a reader
+  // none, since a reader on tools reads neither its status nor its open cards.
+  it("shows a reader's bare command no task state, as it shows a crewmate's", async () => {
+    const reader = await opened(backend, true, true);
+    const crewmate = await opened(backend, true, false, undefined, [], false);
+    for (const command of ["infinitary-task-axi", "infinitary-card-axi"]) {
+      const answer = async (seat: typeof reader) => {
+        const tool = seat.spec.tools.find((each) => each.name === "app_command");
+        if (!tool) throw new Error("no command tool");
+        return (await tool.run({ command }, new AbortController().signal)).text;
+      };
+      expect(await answer(crewmate), command).toContain("openCards");
+      expect(await answer(reader), command).not.toContain("openCards");
+    }
+  });
+
+  it("is a crewmate whose computer opened no channel served its tools through its command tool", async () => {
+    const withChannel = await opened(backend, true);
+    const { spec, granted } = await opened(backend, true, false, undefined, [], false);
+    expect(served(spec.tools).filter(isBridgedAppTool)).toEqual([]);
+    expect(served(spec.tools)).toEqual([...served(withChannel.spec.tools), "app_command"]);
+    expect(served(spec.appCommands ?? [])).toEqual(served(withChannel.spec.appCommands ?? []));
+    expect(spec.appCommandTool).toBe(true);
+    expect(granted).toEqual([]);
+    expect(spec.instructions.base).toContain(`commands you run with your \`${toolName}\` tool`);
+    expect(spec.instructions.base).toContain('infinitary-task-axi report --text "<The report');
+  });
+
+  it("keeps its tools while the switch is off", async () => {
+    for (const reader of [true, false]) {
+      const { spec } = await opened(backend, false, reader, undefined, [], reader);
+      expect(served(spec.tools)).not.toContain("app_command");
+      expect(served(spec.tools)).toEqual(expect.arrayContaining(["report", "emit_card"]));
+      expect(spec.appCommands).toBeUndefined();
+      expect(spec.instructions.base).not.toContain("infinitary-task-axi");
+    }
+  });
+});
+
+// The command tool a seat with no channel holds runs the very tool its line names, with the
+// arguments its typed call would carry.
+it("runs a channel-less crewmate's command line through the tool it names", async () => {
+  const { spec } = await opened("pi", true, false, undefined, [], false);
+  const tool = spec.tools.find((each) => each.name === "app_command");
+  if (!tool) throw new Error("no command tool");
+  const progress = spec.appCommands?.find((each) => each.name === "note_progress");
+  if (!progress) throw new Error("no note_progress");
+  const ran: unknown[] = [];
+  const original = progress.run;
+  (progress as { run: BoundTool["run"] }).run = async (params, signal) => {
+    ran.push(params);
+    return original(params, signal);
+  };
+  const answer = await tool.run(
+    { command: "infinitary-task-axi progress --text 'Reading the saved meter files'" },
+    new AbortController().signal,
+  );
+  expect(ran).toEqual([{ text: "Reading the saved meter files" }]);
+  expect(JSON.stringify(answer)).not.toContain("error:");
 });
 
 // Review finding on part 6: a wake the host sends a crewmate later, outside

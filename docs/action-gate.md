@@ -15,9 +15,9 @@ One function decides every call from typed facts (`gateOrder`, `src/core/policy/
    A hook only stops or asks: a call it lets through still meets the steps after it, and its ask is lifted by the one yes any later step would also need.
 3. A read, an edit inside the working copy or one of the app's own tools runs.
    Each runtime types its own calls (`claudePass`, `piPass`, `acpPass`, `src/core/policy/actionKinds.ts`); an edit is inside only when every path it names resolves, links followed, inside the working copy and outside its `.git` folder.
-   A shell command is one of the app's tools only when it is a single bare command of the app's own (`infinitary-task-axi`, `infinitary-card-axi`, `infinitary-change-axi`, `infinitary-forge-axi`, `infinitary-knowledge-axi` or `infinitary-panel-axi`, `APP_TOOL_COMMANDS`, or the integrations command `infinitary-integrations-axi`) with no shell operator and no path (`runsAppCommand`).
+   A shell command is one of the app's tools only when it is a single bare command of the app's own (`infinitary-task-axi`, `infinitary-card-axi`, `infinitary-change-axi`, `infinitary-forge-axi`, `infinitary-knowledge-axi` or `infinitary-panel-axi`, `APP_TOOL_COMMANDS`, or the integrations command `infinitary-integrations-axi`) with no shell operator and no path (`runsAppCommand`); an unsafe data reader's `infinitary-app-axi` passes only through the command tool, since in a shell that name could only be a program the crewmate wrote.
    The integrations command passes because the one consent check applies the mode to each outside write it asks ([integrations](integrations.md), "The crew's mode"), so one write meets the mode once and asks on one card.
-   A Claude crewmate's command tool under a sandbox policy (`app_command`) passes a line exactly when the shell would ([task commands](axi-commands.md), "Under a sandbox policy").
+   The command tool (`app_command`), which carries the app's commands for a Claude crewmate under a sandbox policy, an unsafe data reader and a crewmate whose computer has no task channel, passes a line exactly when the shell would ([task commands](axi-commands.md), "Under a sandbox policy" and "With no task channel").
    Steps 1 and 2 come before this pass, so an administrator's rule and a hook see reads and inside edits too.
 4. The mode decides:
    - Full access runs the call.

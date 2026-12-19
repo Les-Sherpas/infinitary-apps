@@ -354,3 +354,85 @@ export async function answerTaskAxiCommand<Context>(
     };
   }
 }
+
+/**
+ * A whole command line of `tool`, answered in the app's own process with the
+ * words and exit code `runTaskAxiCli` prints, for a seat with no shell or no
+ * channel whose commands run there (`crewCommandTool.ts`). It follows
+ * axi-sdk-js's dispatcher without reaching it, since that writes
+ * `process.exitCode`: the bare command's home view, help, the version, a
+ * leading flag, an unknown command and each listed one. The home view's
+ * `bin` is the command's name, where a launcher prints its own path.
+ */
+export async function answerTaskAxiLine<Context>(
+  tool: TaskAxiCli<Context>,
+  argv: string[],
+): Promise<{ exitCode: number; stdout: string }> {
+  // The dispatcher reads only the words before `--`; a command reads its own.
+  const flags = argv.includes("--") ? argv.slice(0, argv.indexOf("--")) : argv;
+  const [command] = flags;
+  const fail = (error: unknown) => {
+    const axi = error instanceof AxiError;
+    const message = error instanceof Error ? error.message : String(error);
+    const help = axi ? error.suggestions : [];
+    return {
+      exitCode: axi && error.code === "VALIDATION_ERROR" ? 2 : 1,
+      stdout: `${encode({ error: message, code: axi ? error.code : "UNKNOWN", ...(help.length ? { help } : {}) })}\n`,
+    };
+  };
+  if (flags.length === 1 && command === "--help")
+    return { exitCode: 0, stdout: toolHelpAnswer(tool) };
+  if (flags.length === 1 && (command === "-v" || command === "-V" || command === "--version"))
+    return tool.version
+      ? { exitCode: 0, stdout: `${tool.version}\n` }
+      : // i18n-exempt: the SDK's own words, served to a model
+        fail(new AxiError("Version is not configured for this tool", "VALIDATION_ERROR"));
+  if (command === undefined) {
+    try {
+      const home = await tool.home(await tool.connect());
+      const header = { bin: tool.name, description: tool.description };
+      return {
+        exitCode: 0,
+        stdout:
+          typeof home === "string"
+            ? `${encode(header)}\n${home}\n`
+            : `${encode({ ...header, ...withoutHeader(home) })}\n`,
+      };
+    } catch (error) {
+      return fail(error);
+    }
+  }
+  if (command.startsWith("-"))
+    // i18n-exempt: the SDK's own words, served to a model
+    return fail(
+      new AxiError("Flags must come after the command", "VALIDATION_ERROR", [
+        `Run \`${tool.name} <command> [args] [flags]\``,
+        `Move \`${command}\` after the command instead of before it`,
+      ]),
+    );
+  if (flags.slice(1).includes("--help")) {
+    const help = commandHelpAnswer(tool, command, flags.includes("--full"));
+    if (help) return { exitCode: 0, stdout: help };
+  }
+  if (!Object.hasOwn(tool.commands, command) || RESERVED_COMMANDS.some((name) => name === command))
+    return command === "update"
+      ? // i18n-exempt: the launcher's own words for its reserved command, served to a model
+        fail(
+          new AxiError("This command is managed by the app", "VALIDATION_ERROR", [
+            `Use ${tool.name} --help`,
+          ]),
+        )
+      : { exitCode: 2, stdout: unknownCommandAnswer(tool, command) };
+  return (
+    (await answerTaskAxiCommand(tool, argv)) ?? {
+      exitCode: 2,
+      stdout: unknownCommandAnswer(tool, command),
+    }
+  );
+}
+
+/** A home view's own fields, less the two the header gives (as axi-sdk-js merges them). */
+function withoutHeader(home: Record<string, unknown>): Record<string, unknown> {
+  const { bin: _bin, description: _description, ...rest } = home;
+  return rest;
+}

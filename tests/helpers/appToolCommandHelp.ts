@@ -4,16 +4,20 @@ import {
   type BridgeToolSpec,
   type JsonSchema,
 } from "../../src/core/axi/appToolCommands";
-import { APP_TOOL_COMMANDS, isBridgedAppTool } from "../../src/core/axi/appToolRegistry";
+import {
+  APP_AXI_COMMAND,
+  APP_TOOL_COMMANDS,
+  isBridgedAppTool,
+} from "../../src/core/axi/appToolRegistry";
 import { appCommandLines } from "../../src/core/axi/appToolSwitch";
 import { runTaskAxiCli } from "../../src/core/axi/cli";
 import { CREWMATE_TOOLS } from "../../src/core/pi/crewmateTaskTools";
 
 /**
- * Shared helpers for measuring and inspecting the six bridged crewmate
- * app-tool commands (`infinitary-task-axi`, `infinitary-card-axi`,
- * `infinitary-change-axi`, `infinitary-forge-axi`, `infinitary-knowledge-axi`,
- * `infinitary-panel-axi`) in budget tests, served-sentences checks, and
+ * Shared helpers for measuring and inspecting the bridged app-tool commands
+ * (`infinitary-task-axi`, `infinitary-card-axi`, `infinitary-change-axi`,
+ * `infinitary-forge-axi`, `infinitary-knowledge-axi`, `infinitary-panel-axi`
+ * and an unsafe data reader's `infinitary-app-axi`) in budget tests, served-sentences checks, and
  * per-command help-rule tests (INF-9584 part 4, `replay-and-checks`).
  */
 
@@ -54,12 +58,23 @@ const NEVER_CONNECT = async (): Promise<AppToolConnection> => {
   throw new Error("help measurement must not connect to a task channel");
 };
 
+/**
+ * The commands a crewmate's prompt can name: `infinitary-app-axi` holds an unsafe data reader's
+ * own tools, which no other crewmate is bound (docs/agents-reach.md, "An unsafe data reader").
+ */
+export const CREWMATE_COMMANDS = APP_TOOL_COMMANDS.filter((def) => def.command !== APP_AXI_COMMAND);
+
 /** The prompt's line for each bridged command, for a crewmate holding every bridged tool. */
 export function appToolCommandLines(): string[] {
-  return appCommandLines(CREWMATE_TOOLS);
+  const readers = new Set<string>(
+    APP_TOOL_COMMANDS.filter((def) => def.command === APP_AXI_COMMAND).flatMap((def) =>
+      def.verbs.map((verb) => verb.tool),
+    ),
+  );
+  return appCommandLines(CREWMATE_TOOLS.filter((tool) => !readers.has(tool.name)));
 }
 
-/** Structured command help across all six bridged commands, for `scripts/served-sentences.ts`. */
+/** Structured command help across every bridged command, for `scripts/served-sentences.ts`. */
 export function servedCommandHelp(): ServedCommandHelp[] {
   const byName = new Map(BRIDGED_CREWMATE_SPECS.map((spec) => [spec.name, spec]));
   return APP_TOOL_COMMANDS.map((def) => {

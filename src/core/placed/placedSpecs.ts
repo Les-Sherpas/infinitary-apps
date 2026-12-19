@@ -5,6 +5,7 @@ import { offeringKey } from "@shared/modelSlots";
 import { backendForProvider, type SpeedOffer, speedOfferFor } from "@shared/providers";
 import { ROUTED_SEARCH } from "@shared/webSearch";
 import { type PlacedSpec, type PlacedState, placedSpecSchema, workOrders } from "@shared/work";
+import { APP_COMMAND_TOOL_NAME } from "../axi/names";
 import {
   ComputerBehindError,
   type ContractChangeName,
@@ -272,9 +273,19 @@ export function askedSpec(backend: SessionBackend, spec: HeldSpec, there: OpenTh
     ...(taskKey ? { taskKey } : {}),
     // Only to a computer that builds the fence, refused above for any other.
     ...(spec.fenced ? { fenced: true } : {}),
-    // Served commands, it binds the bridged tools there too, for its shell alone.
-    tools: [...spec.tools, ...(spec.appCommands ?? [])].map((tool) => tool.name),
-    ...(spec.appCommands ? { appCommands: true } : {}),
+    // Served commands, it binds the bridged tools there too, for its shell alone
+    // or for the command tool that computer builds over them in place of the home's.
+    tools: [
+      ...(spec.appCommandTool
+        ? spec.tools.filter((tool) => tool.name !== APP_COMMAND_TOOL_NAME)
+        : spec.tools),
+      ...(spec.appCommands ?? []),
+    ].map((tool) => tool.name),
+    ...(spec.appCommands
+      ? spec.appCommandTool
+        ? { appCommandTool: true }
+        : { appCommands: true }
+      : {}),
     ...(spec.providerSearch !== undefined && takes.listsChange(deviceId, WEB_SEARCH_LIST)
       ? { providerSearch: placedProviderSearch(spec.providerSearch) }
       : {}),
