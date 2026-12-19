@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "eval-shell-leaves-task-channel",
+      "reason": "Developer-only account evaluation runner: a live run no longer hands an evaluated model's own shell the task channel or the local door of the app that started it, and an Antigravity seat's own shell in the commands arm reaches only its case's isolated host, each task command recorded as its own call; nothing in the app changes."
+    }
+  ]
+}

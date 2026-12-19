@@ -376,6 +376,8 @@ The Claude crewmate keeps the run inside its turn:
 `wireIsolatedHost` gives the first mate and crew the app bundle's runbooks under the host's own switches, every built-in on as on a fresh app, so a case is served the guidance the app serves, never the built-in copy a host without runbooks falls back to (`tests/eval-host-runbooks.test.ts`).
 Every case gets fresh disposable state and ids; fixture tasks enter through `seedTask`.
 Crew dispatch opens inert sessions only; it never opens another model session, creates a git repository or merges.
+A live run leaves the task channel of the shell it was started from while it runs (`leaveTaskShell` in `scripts/evals/caseChannel.ts`): every program it starts inherits its environment, and an evaluated client's own shell would otherwise run task commands against the running app as the crewmate that started the run, its cards reaching the captain's stack.
+It also points the person's own `infinitary-axi` at a data folder with no door, so that command answers that the app is not open instead of reaching it as the person.
 Tools come from the production seat/crewmate presets, restricted to the fictional graph, crew and cards (builder reviews only get read/report/card tools, plus `start_program` in a case that serves programs).
 Coding built-ins, project discovery/setup, schedules, sign-in operations and real-account writes are disconnected.
 Every first mate case has `app_state`, as the app's first mate does, so it reads a guide its instructions name (`firstmate.guide`) from the production read over those runbooks; a read or action that needs the app's requests answers only where the case connects it (`tests/eval-host-runbooks.test.ts`).
@@ -653,10 +655,12 @@ Six kinds of work each run three times, judged only on the calls the case made a
 
 A case fails, whatever its kind, if a tool answer carries the program's cut sentence, "tool ... is not enabled for server infinitary".
 The runner starts the program through `scripts/evals/agyTap.ts`, which passes its input and output through unchanged and keeps, for each tool call the program announces, only the name it called and the tool it named; the case file keeps those lines as `agyToolCalls`, so each run records whether any tool was reached through the program's indirect `call_mcp_tool`, and `largest-tool` fails when one was.
+In the commands arm the program's own shell runs the case's task commands, each reaching only the case's isolated host through a channel of the case's own ("Tools or commands"); in the tools arm a task command that shell runs answers that it has no channel.
 A case may make 20 requests and spend 2 million input tokens in 15 minutes; Antigravity reports a turn's usage only when the turn ends, so the cap is checked before each follow-up message rather than inside a turn.
 The sheet's ceilings are 360 requests and 36 million input tokens, and a case the provider failed is not run again.
 `node scripts/evals/antigravity-crew-score.ts RUN_DIR` prints each kind's pass count of three, each run's reason and whether it used `call_mcp_tool`.
 `tests/antigravity-crew-eval.test.ts` proves, with no model and no program, that the sheet's ceilings, the served tools and working copy, the host's click and reply follow-ups and the tap hold, and that the scorer tells a passing case from a failing one on the state a real turn would leave.
+It also runs a live case through the production Antigravity session over the program's stand-in, whose own shell runs its commands for real, from a shell that carries a running app's task channel and door: neither is reached in either arm, and in the commands arm each task command on a line reaches the case's host as its own recorded call.
 
 ## Accepted plan pieces
 
@@ -779,6 +783,9 @@ Before-and-after pictures, outside intake and the modules on the shared host run
 
 An evaluated builder seat whose tools the runner serves has no shell of its own, so in both arms it is served a shell stand-in (`scripts/evals/commandShell.ts`): one `bash` tool that runs only the task commands its arm serves, through the real bridge, and `mkdir` and `cat` on files of its own.
 The tools arm serves no task command, so there any other program answers as a shell without it would, and a seat that spends requests trying `git` or `npm` spends them in both arms; a seat with the client's own coding tools keeps its real shell instead.
+In the commands arm such a seat gets no stand-in either: its bridged tools move into the task commands its own shell runs (`ownShell`).
+The runner opens each of its cases a channel of the case's own (`openCaseChannel` in `scripts/evals/caseChannel.ts`), a loopback address and a key file in the case's folder, and puts the app's launchers (`resources/axi-bin`) first on that shell's search path, so a command crosses the same HTTP hop a crewmate's does and is answered through the bridge below, reading the files it names from the real disk at its own folder.
+Each launcher run is one call, so a line that notes progress and then shows a card records two calls, each scored as its own tool's.
 The line is split as a POSIX shell splits it, quotes and a quoted heredoc included, into plain commands joined by `;` or `&&`, which run in order as a shell runs them: one after `&&` only when the status so far is 0, the line's status the last command's, and each command's output printed in turn.
 A line break ends a command as `;` does.
 A pipe, `||`, `&`, a variable, a here-document whose tag is not quoted, a here-document or redirection on any command but `cat` or `mkdir`, or an empty command is answered with exit 2 before anything runs; any other program on the line answers as missing, exit 127, and the line goes on as a shell's would.

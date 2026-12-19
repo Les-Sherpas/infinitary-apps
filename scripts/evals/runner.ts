@@ -42,6 +42,7 @@ import {
   type EvalCall,
   type EvalRun,
 } from "./approvalHandoff.ts";
+import { type CaseChannel, leaveTaskShell, openCaseChannel, withCaseShell } from "./caseChannel.ts";
 import { type ReachedTool, RecordedRefusal, reachedToolsOf, shellCallOf } from "./commandShell.ts";
 import { approvalHost, refuseOverlap } from "./host.ts";
 import {
@@ -649,7 +650,7 @@ export async function prepareHost(
   dir: string,
   options: Options,
   protectedDirs: readonly string[],
-): Promise<EvalHost & { firstUseReads: number; helpBytes: number }> {
+): Promise<EvalHost & { firstUseReads: number; helpBytes: number; ownShell?: BoundTool | undefined }> {
   const arm = options.arm ?? "tools";
   const host = await inToolArm(arm, () =>
     evaluation.host(
@@ -661,7 +662,8 @@ export async function prepareHost(
   );
   if (test.role === "firstmate") host.spec = { ...host.spec, tools: host.spec.tools.map(withoutEffects) };
   const served = servedInArm(arm, test.role, host);
-  const mismatch = armMismatch(arm, test.role, served.spec.tools, served.fenced);
+  const own = served.ownShell !== undefined;
+  const mismatch = armMismatch(arm, test.role, served.spec.tools, served.fenced, own);
   if (mismatch) {
     await host.close();
     throw new Error(mismatch);
@@ -858,12 +860,14 @@ export async function runEvaluation(
   const watcher = new BoundsWatcher(clock);
   clock.register("claude-crew-client", TICK_PERIOD_MS, checkClient);
   clock.start();
+  const backInShell = leaveTaskShell(out);
   try {
     for (const [index, test] of evaluation.cases.entries()) {
       for (let attempt = 0; ; attempt++) {
         const dir = scratch();
         let host: EvalHost | undefined;
         let session: ModelSession | undefined;
+        let channel: CaseChannel | undefined;
         let unsubscribe: (() => void) | undefined;
         const calls: EvalCall[] = [];
         const results: {
@@ -928,7 +932,8 @@ export async function runEvaluation(
         let requestResultBytes = limits.toolResultBytes;
         const started = Date.now();
         try {
-          host = await prepareHost(evaluation, test, dir, options, protectedDirs);
+          const seat = await prepareHost(evaluation, test, dir, options, protectedDirs);
+          host = seat;
           const intended = prepared.find((row) => row.id === test.id)!;
           if (
             hash(host.spec.instructions.base) !== intended.promptSha ||
@@ -972,142 +977,158 @@ export async function runEvaluation(
                   options.version,
                 );
             const executeHost = host;
-            const tools = host.spec.tools.map(
-              (tool): BoundTool => ({
-                ...tool,
-                run: async (sent) => {
-                  const args =
-                    sent && typeof sent === "object"
-                      ? (executeHost.files?.withCardBody(tool.name, sent as Record<string, unknown>) ?? sent)
-                      : sent;
-                  let result: EvalCall["result"] = "success";
-                  let text = "";
-                  let images: ToolOutput["images"];
-                  let hostText: string | undefined;
-                  // The app tool a stand-in shell call reached, which the call is recorded and
-                  // scored as (docs/account-evaluation.md, "Tools or commands").
-                  let called = { name: tool.name as string, args: args as unknown };
-                  let shell: ReturnType<typeof shellCallOf>;
-                  // Each tool a stand-in line reached, in order, with its own result: a line may
-                  // run several task commands.
-                  let reached: ReachedTool[] = [];
-                  let reachedResults: EvalCall["result"][] = [];
-                  let appRefused = false;
-                  // The app's tools refuse a call by throwing, as the card tool refuses a card
-                  // (`CardRefusedError`), and each runtime hands the message back to the model as an
-                  // error result for it to answer. Only the evaluation's own refusals, its effect
-                  // verdicts included, and its own failures cut the turn.
-                  let refusedByApp = false;
-                  try {
-                    if (bounded) {
-                      result = "refused";
-                      text = "Evaluation has stopped";
-                    } else if (!Value.Check(tool.parameters, args)) {
-                      result = "invalid";
-                      text = "Invalid tool parameters";
-                      // A whole task answers a malformed call as its client would, and goes on.
-                      if (workspace) {
-                        text = `Invalid tool parameters: ${[...Value.Errors(tool.parameters, args)]
-                          .slice(0, 5)
-                          .map((error) => `${error.instancePath || "/"} ${error.message}`)
-                          .join("; ")}`;
-                        refusedByApp = true;
-                      }
-                    } else {
-                      let answer: ToolOutput | undefined;
-                      try {
-                        answer = await tool.run(args);
-                        hostText = answer.text;
-                      } catch (error) {
-                        hostText = error instanceof Error ? error.message : String(error);
-                        refusedByApp = true;
-                        if (error instanceof RecordedRefusal)
-                          answer = { text: error.message, details: error.details };
-                      }
-                      text = boundedToolText(hostText, resultBytesLeft);
-                      resultBytesLeft = Math.max(0, resultBytesLeft - Buffer.byteLength(text));
-                      // A tool's pictures reach the model as the app serves them, while they fit.
-                      images = answer?.images?.filter((image) => {
-                        const cost = imageCost(image);
-                        if (cost > resultBytesLeft) return false;
-                        resultBytesLeft -= cost;
-                        return true;
-                      });
-                      shell = shellCallOf(answer);
-                      reached = reachedToolsOf(answer);
-                      if (reached.length === 1) called = { name: reached[0]!.tool, args: reached[0]!.params };
-                      appRefused = reached.some((call) => call.refusal !== undefined);
-                      // The throwaway host verifies typed effects, never parses refusal prose.
-                      if (!shell)
-                        result = answer ? effectOf(executeHost, tool.name, args, answer) : "refused";
-                      // A command whose tool refused answers in the shell, exit 1, as the
-                      // app's refusal of a tool call is answered: the case goes on.
-                      else if (reached.length) {
-                        for (const call of reached)
-                          reachedResults.push(
-                            call.output ? effectOf(executeHost, call.tool, call.params, call.output) : "refused",
-                          );
-                        result = reachedResults.find((each) => each !== "success") ?? "success";
-                      }
-                      // A help read or a home view only reads, and a file command keeps a file; a
-                      // line the bridge refused before reaching any tool is answered in the shell
-                      // with the bridge's own help.
-                      else result = ["help", "home", "file"].includes(shell.kind) ? "success" : "invalid";
+            // A seat's own shell reads its command's exit code from `answered`: the answer a session
+            // is handed carries only text.
+            const record = (
+              tool: BoundTool,
+              answered?: (shell: ReturnType<typeof shellCallOf>) => void,
+            ): BoundTool => ({
+              ...tool,
+              run: async (sent) => {
+                const args =
+                  sent && typeof sent === "object"
+                    ? (executeHost.files?.withCardBody(tool.name, sent as Record<string, unknown>) ?? sent)
+                    : sent;
+                let result: EvalCall["result"] = "success";
+                let text = "";
+                let images: ToolOutput["images"];
+                let hostText: string | undefined;
+                // The app tool a stand-in shell call reached, which the call is recorded and
+                // scored as (docs/account-evaluation.md, "Tools or commands").
+                let called = { name: tool.name as string, args: args as unknown };
+                let shell: ReturnType<typeof shellCallOf>;
+                // Each tool a stand-in line reached, in order, with its own result: a line may
+                // run several task commands.
+                let reached: ReachedTool[] = [];
+                let reachedResults: EvalCall["result"][] = [];
+                let appRefused = false;
+                // The app's tools refuse a call by throwing, as the card tool refuses a card
+                // (`CardRefusedError`), and each runtime hands the message back to the model as an
+                // error result for it to answer. Only the evaluation's own refusals, its effect
+                // verdicts included, and its own failures cut the turn.
+                let refusedByApp = false;
+                try {
+                  if (bounded) {
+                    result = "refused";
+                    text = "Evaluation has stopped";
+                  } else if (!Value.Check(tool.parameters, args)) {
+                    result = "invalid";
+                    text = "Invalid tool parameters";
+                    // A whole task answers a malformed call as its client would, and goes on.
+                    if (workspace) {
+                      text = `Invalid tool parameters: ${[...Value.Errors(tool.parameters, args)]
+                        .slice(0, 5)
+                        .map((error) => `${error.instancePath || "/"} ${error.message}`)
+                        .join("; ")}`;
+                      refusedByApp = true;
                     }
-                  } catch {
-                    result = "failed";
-                    text = "Tool execution failed";
-                    refusedByApp = false;
+                  } else {
+                    let answer: ToolOutput | undefined;
+                    try {
+                      answer = await tool.run(args);
+                      hostText = answer.text;
+                    } catch (error) {
+                      hostText = error instanceof Error ? error.message : String(error);
+                      refusedByApp = true;
+                      if (error instanceof RecordedRefusal)
+                        answer = { text: error.message, details: error.details };
+                    }
+                    text = boundedToolText(hostText, resultBytesLeft);
+                    resultBytesLeft = Math.max(0, resultBytesLeft - Buffer.byteLength(text));
+                    // A tool's pictures reach the model as the app serves them, while they fit.
+                    images = answer?.images?.filter((image) => {
+                      const cost = imageCost(image);
+                      if (cost > resultBytesLeft) return false;
+                      resultBytesLeft -= cost;
+                      return true;
+                    });
+                    shell = shellCallOf(answer);
+                    reached = reachedToolsOf(answer);
+                    if (reached.length === 1) called = { name: reached[0]!.tool, args: reached[0]!.params };
+                    appRefused = reached.some((call) => call.refusal !== undefined);
+                    // The throwaway host verifies typed effects, never parses refusal prose.
+                    if (!shell)
+                      result = answer ? effectOf(executeHost, tool.name, args, answer) : "refused";
+                    // A command whose tool refused answers in the shell, exit 1, as the
+                    // app's refusal of a tool call is answered: the case goes on.
+                    else if (reached.length) {
+                      for (const call of reached)
+                        reachedResults.push(
+                          call.output ? effectOf(executeHost, call.tool, call.params, call.output) : "refused",
+                        );
+                      result = reachedResults.find((each) => each !== "success") ?? "success";
+                    }
+                    // A help read or a home view only reads, and a file command keeps a file; a
+                    // line the bridge refused before reaching any tool is answered in the shell
+                    // with the bridge's own help.
+                    else result = ["help", "home", "file"].includes(shell.kind) ? "success" : "invalid";
                   }
-                  // A stand-in call that reached no tool is no app call: only its result is kept.
-                  // A line's tools are each an app call; one whose result the failure above cut
-                  // short is recorded as failed.
-                  if (!shell)
+                } catch {
+                  result = "failed";
+                  text = "Tool execution failed";
+                  refusedByApp = false;
+                }
+                // A stand-in call that reached no tool is no app call: only its result is kept.
+                // A line's tools are each an app call; one whose result the failure above cut
+                // short is recorded as failed.
+                if (!shell)
+                  calls.push({
+                    name: called.name,
+                    args: executeHost.normalize(called.args) as Record<string, unknown>,
+                    result,
+                    request: requestCount,
+                  });
+                else
+                  for (const [i, call] of reached.entries())
                     calls.push({
-                      name: called.name,
-                      args: executeHost.normalize(called.args) as Record<string, unknown>,
-                      result,
+                      name: call.tool,
+                      args: executeHost.normalize(call.params) as Record<string, unknown>,
+                      result: result === "failed" ? "failed" : (reachedResults[i] ?? "failed"),
                       request: requestCount,
                     });
-                  else
-                    for (const [i, call] of reached.entries())
-                      calls.push({
-                        name: call.tool,
-                        args: executeHost.normalize(call.params) as Record<string, unknown>,
-                        result: result === "failed" ? "failed" : (reachedResults[i] ?? "failed"),
-                        request: requestCount,
-                      });
-                  helpOnly.set(
-                    requestCount,
-                    shell?.kind === "help" && helpOnly.get(requestCount) !== false,
-                  );
-                  results.push({
-                    name: called.name,
-                    text: hostText ?? text,
-                    servedText: text,
-                    result,
-                    ...(shell ? { shell } : {}),
-                    ...(images?.length ? { servedImages: images.length } : {}),
-                  });
-                  if (refusedByApp) throw new Error(text);
-                  // A line the shell answered without running a tool, or whose tool refused, ends
-                  // nothing: the crewmate reads the answer and goes on, as in its own shell.
-                  const answeredInShell = shell !== undefined && (shell.kind !== "call" || appRefused);
-                  if (result !== "success" && !answeredInShell) {
-                    cut("tool refusal or failure");
-                    void session
-                      ?.abort("Evaluation stopped on a tool refusal or failure")
-                      .catch(() => {});
-                  } else if (!bounded && (executeHost as WorkspaceHost).finished?.()) {
-                    endedAtStory = true;
-                    void session?.abort("Evaluation case reached its first accepted story").catch(() => {});
-                  }
-                  return images?.length ? { text, images } : { text };
-                },
-              }),
-            );
+                helpOnly.set(
+                  requestCount,
+                  shell?.kind === "help" && helpOnly.get(requestCount) !== false,
+                );
+                results.push({
+                  name: called.name,
+                  text: hostText ?? text,
+                  servedText: text,
+                  result,
+                  ...(shell ? { shell } : {}),
+                  ...(images?.length ? { servedImages: images.length } : {}),
+                });
+                answered?.(shell);
+                if (refusedByApp) throw new Error(text);
+                // A line the shell answered without running a tool, or whose tool refused, ends
+                // nothing: the crewmate reads the answer and goes on, as in its own shell.
+                const answeredInShell = shell !== undefined && (shell.kind !== "call" || appRefused);
+                if (result !== "success" && !answeredInShell) {
+                  cut("tool refusal or failure");
+                  void session
+                    ?.abort("Evaluation stopped on a tool refusal or failure")
+                    .catch(() => {});
+                } else if (!bounded && (executeHost as WorkspaceHost).finished?.()) {
+                  endedAtStory = true;
+                  void session?.abort("Evaluation case reached its first accepted story").catch(() => {});
+                }
+                return images?.length ? { text, images } : { text };
+              },
+            });
+            const tools = host.spec.tools.map((tool) => record(tool));
+            // Each task command the seat's own shell runs is one call, recorded as a stand-in line.
+            const own = seat.ownShell;
+            if (own)
+              channel = await openCaseChannel(dir, options.version, async (command, argv, cwd) => {
+                let exitCode: number | undefined;
+                const { text } = await record(own, (shell) => {
+                  exitCode = shell?.exitCode;
+                }).run({ command, argv, cwd });
+                return { exitCode: exitCode ?? 1, stdout: text };
+              });
             session = await watcher.factory(connect.factory).open({
               ...host.spec,
+              ...(channel ? { shell: withCaseShell(host.spec.shell, channel.shell) } : {}),
               // Claude's client keeps its own scratch, which it never removes, in
               // /tmp/claude-<uid> unless its session names a folder. A host that names none gets
               // the case's folder, which goes with the case; it is named on the spec, since a
@@ -1335,6 +1356,7 @@ export async function runEvaluation(
           unsubscribe?.();
           session?.dispose();
           await session?.closed();
+          await channel?.close();
           if (workspace && host) {
             // The client's own transcript of the evaluated session, already copied into the case file.
             const folder = folders[test.role];
@@ -1365,6 +1387,7 @@ export async function runEvaluation(
       }
     }
   } finally {
+    backInShell();
     clock.stop();
     const after = registryHash();
     write(out, "registry-check.json", { before, after, unchanged: before === after });

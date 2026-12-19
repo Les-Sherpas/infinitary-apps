@@ -172,13 +172,18 @@ function lineKind(all: readonly ShellCall[]): ShellCall["kind"] {
   return steps.find((step) => step.kind === "malformed" || step.kind === "refused-line")?.kind ?? "file";
 }
 
-/** One plain command of a line: what it printed, its record, and the tool it reached. */
+/**
+ * One plain command of a line: what it printed, its record, and the tool it reached. Without
+ * `files` the command is a seat's own shell's (`ownShell`): it reads the files it names from the
+ * real disk at `cwd`, as the app's command process does.
+ */
 async function runCommand(
   grant: ShellGrant,
-  files: ShellFiles,
+  files: ShellFiles | undefined,
   { words, files: given }: PlainCommand,
+  cwd = "",
 ): Promise<{ stdout: string; shell: ShellCall; reached?: ReachedTool }> {
-  const onFiles = files.run(words, given ?? {});
+  const onFiles = files?.run(words, given ?? {});
   if (onFiles)
     return {
       stdout: onFiles.stdout,
@@ -197,7 +202,9 @@ async function runCommand(
   const tools = held.map((tool) => ({
     ...tool,
     run: async (sent: unknown, signal?: AbortSignal) => {
-      const params = files.withCardBody(tool.name, sent as Record<string, unknown>);
+      const params = files
+        ? files.withCardBody(tool.name, sent as Record<string, unknown>)
+        : (sent as Record<string, unknown>);
       reached = { tool: tool.name, params };
       try {
         reached.output = await tool.run(params, signal);
@@ -223,12 +230,13 @@ async function runCommand(
     })),
     "evaluation",
     async () => connection,
+    cwd,
   );
   const verbTool = def!.verbs.find((entry) => entry.verb === named.verb)?.tool;
   const fields = held.find((tool) => tool.name === verbTool)?.parameters as
     | { properties?: Record<string, { type?: unknown }> }
     | undefined;
-  const argv = files.inline(words.slice(1), fields?.properties ?? {});
+  const argv = files ? files.inline(words.slice(1), fields?.properties ?? {}) : words.slice(1);
   const { stdout, exitCode } = await withAppToolWords("commands", () => runCli(cli, argv));
   const help = argv.includes("--help") || argv.includes("-h");
   const verb = named.verb && Object.hasOwn(cli.commands, named.verb) ? named.verb : undefined;
@@ -261,6 +269,48 @@ async function runCommand(
 export async function runTaskCommand(grant: ShellGrant, words: string[]): Promise<{ stdout: string; exitCode: number }> {
   const ran = await runCommand(grant, new ShellFiles(), { words });
   return { stdout: ran.stdout, exitCode: ran.shell.exitCode };
+}
+
+/** The name a seat's own shell's task commands are recorded under (`ownShell`). */
+export const OWN_SHELL = "own_shell";
+
+/** One task command a seat's own shell ran: its launcher's name, its words and its folder. */
+const OWN_INPUT = Type.Object({
+  command: Type.String(),
+  argv: Type.Array(Type.String()),
+  cwd: Type.String(),
+});
+
+/**
+ * The task commands of a seat whose client brings its own shell (Antigravity's coding tools), in
+ * the commands arm: never served to the model, it answers each command that shell's launchers send
+ * the case's own channel (`openCaseChannel`), one command a call, through the stand-in's bridge, its
+ * files read from the real disk at the command's folder. A command the grant does not hold is
+ * refused as the app's channel refuses it.
+ */
+export function ownShell(grant: ShellGrant): BoundTool {
+  return {
+    name: OWN_SHELL,
+    label: OWN_SHELL,
+    description: "One task command a seat's own shell ran",
+    parameters: OWN_INPUT,
+    run: async (raw) => {
+      const { command, argv, cwd } = raw as { command: string; argv: string[]; cwd: string };
+      const named = bridgedCommandOf([command]);
+      const def = named ? appToolCommandSpec(named.command) : undefined;
+      const held = def && grant.appTools.some((tool) => def.verbs.some((entry) => entry.tool === tool.name));
+      if (!held)
+        return {
+          text: `error: This task has no ${command} command: it runs only where its task has that tool.\ncode: NO_TOOL\n`,
+          details: { shell: { exitCode: 1, kind: "refused-line", command } satisfies ShellCall },
+        };
+      const ran = await runCommand(grant, undefined, { words: [command, ...argv] }, cwd);
+      return {
+        text: ran.stdout,
+        details: { shell: ran.shell, ...(ran.reached ? { reached: [ran.reached] } : {}) },
+      };
+    },
+  };
 }
 
 function answer(text: string, shell: ShellCall, reached: ReachedTool[]): ToolOutput {
