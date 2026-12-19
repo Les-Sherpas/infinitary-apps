@@ -1081,7 +1081,7 @@ describe("CardService", () => {
   // INF-10798: the first mate pointed the captain to a self-merging task's
   // story note the stack held for its merge; a card read said only "open".
   // Each agent's read of an open card the stack does not show says so and why.
-  it("names why the stack does not show an open card on the agents' card read (INF-10798)", () => {
+  it("names where an open card stands on the agents' card read (INF-10798)", () => {
     const { tasks, make } = setup();
     seedTask(tasks, { id: "t1", title: "Fix the meter", status: "idle" });
     const key = tasks.get("t1")?.key || "t1";
@@ -1101,21 +1101,24 @@ describe("CardService", () => {
     );
     const asked = cards.emitCrewmateCard("t1", decision, "m");
     // Before its crewmate closes out, a new card waits for that close-out.
-    const beforeCloseOut = { why: "close-out", writer: { kind: "crewmate", taskId: "t1" } };
-    expect(cards.stackHold(asked)).toEqual(beforeCloseOut);
-    expect(cards.cardRead(asked)?.offStack).toContain(`the crewmate on ${key} reports`);
+    const beforeCloseOut = {
+      place: "waiting",
+      wait: { for: "close-out", writer: { kind: "crewmate", taskId: "t1" } },
+    };
+    expect(cards.place(asked)).toEqual(beforeCloseOut);
+    expect(cards.cardRead(asked)?.place).toContain(`the crewmate on ${key} reports`);
 
     cards.closeOut({ kind: "crewmate", taskId: "t1" }, "idle");
-    expect(cards.stackHold(note)).toEqual({ why: "merge" });
+    expect(cards.place(note)).toEqual({ place: "waiting", wait: { for: "merge" } });
     expect(cards.cardRead(note)).toMatchObject({ open: true });
-    expect(cards.cardRead(note)?.offStack).toContain("shown once its merge has a result");
-    // The question the same close-out showed is on the stack, and its read says nothing more.
-    expect(cards.stackHold(asked)).toBeUndefined();
-    expect(cards.cardRead(asked)).not.toHaveProperty("offStack");
+    expect(cards.cardRead(note)?.place).toContain("its task's merge has a result");
+    // The question the same close-out showed is on the stack, and its read says so.
+    expect(cards.place(asked)).toEqual({ place: "on_stack" });
+    expect(cards.cardRead(asked)?.place).toMatch(/^on_stack: /);
 
     cards.setMinimized(asked, true);
-    expect(cards.stackHold(asked)).toEqual({ why: "aside" });
-    expect(cards.cardRead(asked)?.offStack).toContain("put aside by the captain");
+    expect(cards.place(asked)).toEqual({ place: "aside" });
+    expect(cards.cardRead(asked)?.place).toContain("put aside by the captain");
   });
 
   // INF-2533: a merge that keeps the task open has a result too. INF-2678:

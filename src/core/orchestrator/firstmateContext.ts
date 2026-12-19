@@ -1,5 +1,6 @@
 import { cardAnswerLines } from "@shared/cardAnswerLines";
 import { ANSWER_DONE_ACTION_ID } from "@shared/cardLeave";
+import { cardPlaceWords } from "@shared/cardPlace";
 import {
   type Card,
   cardMessageText,
@@ -1332,10 +1333,12 @@ export class FirstmateContext {
   }
 
   /**
-   * Every open card on the stack (WI-12, INF-1712), whatever its task's
-   * state and including cards with no task: the agent revises an
-   * overlapping card, steers a crewmate that already carded it, and adds a
-   * card only for something distinct. Full cards are read with open_work.
+   * Every open card (WI-12, INF-1712), whatever its task's state and
+   * including cards with no task: the agent revises an overlapping card,
+   * steers a crewmate that already carded it, and adds a card only for
+   * something distinct. A card the stack does not draw, put aside, waiting
+   * or a row of an automation card, says its place (`cardPlaceWords`); one
+   * with no place is on the stack. Full cards are read with open_work.
    */
   private openCardRows(): { id: string; value: Record<string, unknown> }[] {
     const supervisor = this.options.supervisor;
@@ -1348,6 +1351,7 @@ export class FirstmateContext {
             ? cardEmitter(card.id, card.taskId)
             : card.author;
       const owed = supervisor.cards.owed(card.id);
+      const place = supervisor.cards.place(card.id);
       return {
         id: card.id,
         value: {
@@ -1362,6 +1366,14 @@ export class FirstmateContext {
             },
             this.readerMark(card),
           ),
+          ...(place && place.place !== "on_stack"
+            ? {
+                place: cardPlaceWords(
+                  place,
+                  (taskId) => this.options.tasks.get(taskId)?.key || taskId,
+                ),
+              }
+            : {}),
           ...(owed === "firstmate" || owed === "author"
             ? { waits_on: THREAD_OWED_WORDS[owed] }
             : {}),

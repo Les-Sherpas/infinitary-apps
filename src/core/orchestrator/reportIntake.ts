@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import { keepsCaptainTurn } from "@shared/cardPlace";
 import { cardWord } from "@shared/cards";
 import {
   type AskedResponsePolicy,
@@ -56,7 +57,6 @@ import { READER_DATA_LABEL, readerDataAnswer, readerDataLine } from "./readerDat
 import { implausibleReport } from "./reportPlausibility";
 import { carryPassedReview, taskChangeReader } from "./reviewCarry";
 import { planOpen, savedPlanText } from "./savedPlan";
-import { keepsCaptainTurn } from "./stackHold";
 import { carryTakenOverReview } from "./takeoverCarry";
 import { retireCheckQuestions } from "./validationQuestionRetire";
 
@@ -578,13 +578,14 @@ export class ReportIntake {
       // He answers what is on his screen; with nothing there the Firstmate asks (INF-11).
       if (
         !this.host.cards.openCardsFor(task.id).some((card) => {
-          const hold = this.host.cards.stackHold(card.id);
+          const place = this.host.cards.place(card.id);
           // This report closes out its writer immediately after producing the receipt.
           return (
-            keepsCaptainTurn(hold) ||
-            (hold?.why === "close-out" &&
-              hold.writer.kind === "crewmate" &&
-              hold.writer.taskId === task.id)
+            keepsCaptainTurn(place) ||
+            (place?.place === "waiting" &&
+              place.wait.for === "close-out" &&
+              place.wait.writer.kind === "crewmate" &&
+              place.wait.writer.taskId === task.id)
           );
         })
       ) {

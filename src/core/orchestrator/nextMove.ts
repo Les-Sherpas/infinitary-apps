@@ -1,3 +1,4 @@
+import { keepsCaptainTurn } from "@shared/cardPlace";
 import { type Card, cardWord } from "@shared/cards";
 import * as m from "@shared/i18n/messages.generated";
 import { formatDurationShort } from "@shared/quotaSignals";
@@ -13,7 +14,6 @@ import type { IdleLadderHost } from "./idleLadder";
 import type { NextMoveBegun } from "./idleWakes";
 import { type ClosedParts, lastPartCard, lastPartCardId } from "./lastPartCard";
 import { asksAbout, questionsNaming } from "./reviewCard";
-import { keepsCaptainTurn } from "./stackHold";
 import type { TypedWake } from "./wakes";
 
 /**
@@ -360,7 +360,7 @@ export class NextMove {
 
   private startGateHolds({ gate }: TaskRecord): boolean {
     if (gate?.kind !== "captain" || !gate.ref) return Boolean(gate);
-    return keepsCaptainTurn(this.host.stackHold?.(gate.ref));
+    return keepsCaptainTurn(this.host.place?.(gate.ref));
   }
 
   /**
@@ -376,7 +376,7 @@ export class NextMove {
     let anyCard = false;
     for (const card of this.host.openCards()) {
       if (!asksAbout(card, record.id, this.host.tasks) || own.has(card.id)) continue;
-      if (!keepsCaptainTurn(this.host.stackHold?.(card.id))) continue;
+      if (!keepsCaptainTurn(this.host.place?.(card.id))) continue;
       anyCard = true;
       if (cardWord(card) === "decision") return true;
     }
@@ -405,7 +405,7 @@ export class NextMove {
     if (!pass.captainCards)
       pass.captainCards = new Set(
         [...this.host.openCards()]
-          .filter((card) => keepsCaptainTurn(this.host.stackHold?.(card.id)))
+          .filter((card) => keepsCaptainTurn(this.host.place?.(card.id)))
           .map((card) => card.id),
       );
     return pass.captainCards;
