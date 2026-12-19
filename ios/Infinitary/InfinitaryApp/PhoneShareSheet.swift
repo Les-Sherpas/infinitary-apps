@@ -62,6 +62,9 @@ struct PhoneShareSheet: View {
         .phoneSheetSurface()
         // The first preview needs the card stylesheet, which the page reads from the card host once it has loaded.
         .task(id: host.style != nil) { if host.style != nil && preview == nil { await build(nil) } }
+        // The preview is refused only for a card that offers no Share; a closed share service answers only a press, so
+        // the sheet reads the card's state as it opens and says so at once, as the touch menu's closed row does.
+        .task { if case .closed = PhoneCardShareMenu(await session.cardShareState(opening.cardID)) { refusal = .closed } }
         .onChange(of: preview) { _, _ in draw() }
         .onChange(of: scheme) { _, _ in draw() }
         .onChange(of: nameFocused) { _, focused in if !focused { nameEnded() } }
@@ -202,7 +205,7 @@ struct PhoneShareSheet: View {
                 .buttonStyle(PhoneChoiceStyle(.primary)).accessibilityIdentifier("share-copy")
             } else {
                 Button(PhoneMessages.cardShareCreate(), action: create).buttonStyle(PhoneChoiceStyle(.primary))
-                    .disabled(busy || preview == nil || refusal == .disabled)
+                    .disabled(busy || preview == nil || refusal == .disabled || refusal == .closed)
                     .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { createFrame = $0 }
                     .accessibilityIdentifier("share-create")
             }

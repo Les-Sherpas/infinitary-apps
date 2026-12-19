@@ -561,8 +561,8 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
     }
 
     /// Share and From the link from the keyboard reach the card Home shows, as its menu and count do: From the link
-    /// whenever the card has a count, Share while the computer shares cards. Share opens the Share sheet, which shows the
-    /// computer's reason when the card cannot be shared now, as the Mac's shortcut opens the menu that says why.
+    /// whenever the card has a count, Share while the computer shares cards. Share opens the Share sheet, which says why
+    /// when the card offers no Share or the share service takes no links, as the Mac's shortcut opens the menu that says why.
     private var shareActions: PhoneShareActions? {
         guard messageContext.cardsVisible else { return nil }
         let card: PhoneCard? = switch messageContext.card {
