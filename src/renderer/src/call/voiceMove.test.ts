@@ -134,6 +134,32 @@ describe("going to a card by voice", () => {
     expect(shownEntry(state())?.id).toBe("card-b");
   });
 
+  // Review of INF-15566: a card the home still keeps waiting after the show request must be
+  // refused, not answered as moved with another card in front.
+  it("refuses a crewmate's held card the home still keeps waiting after the show request", async () => {
+    const held = { ...FIX, author: "crewmate" as const, awaiting: "close-out" as const };
+    useShellStore.setState({ cards: [WELCOME, held], cardIndex: 0 });
+    placesThere = {
+      places: [
+        {
+          id: "card-b",
+          place: {
+            place: "waiting",
+            wait: { for: "close-out", writer: { kind: "crewmate", taskId: "task-b" } },
+          },
+        },
+      ],
+      rows: [],
+    };
+    stackThere = [WELCOME, held];
+    expect(await runVoiceMove("cards.go-to", "footer fix")).toEqual({
+      ran: false,
+      refusal: VOICE_MOVE_REFUSALS.notBroughtForward(FIX.title),
+    });
+    expect(show).toHaveBeenCalledWith("card-b");
+    expect(shownEntry(state())?.id).toBe("card-a");
+  });
+
   // Review of INF-15566: bring forward releases only a crewmate's card early, so the voice
   // must not answer that a first mate's card held until its turn ends came forward.
   it("moves nothing for a first mate's card held until its turn ends, and says when it comes back", async () => {
