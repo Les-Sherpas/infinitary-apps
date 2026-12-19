@@ -160,6 +160,10 @@ describe("a crewmate's actions, read from its kept session", () => {
           description: "Click Send",
         }),
         claudeCall(5, "Bash", { command: "echo infinitary-browser-axi" }),
+        // INF-15280: under a sandbox policy the same lines ride the crewmate's command tool.
+        claudeCall(6, "mcp__infinitary__app_command", {
+          command: "infinitary-browser-axi fill @g1:e2 'Sam Lee'",
+        }),
       ]),
     );
     expect(reader.of(task("t3")).map((action) => action.text)).toEqual([

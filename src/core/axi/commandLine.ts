@@ -1,10 +1,11 @@
 /**
  * A command line read the way a POSIX shell would for the plain forms a model
- * writes, without a shell. The first mate's command tool (seatCommands.ts) and
- * the evaluations' shell stand-in (scripts/evals/commandShell.ts) both read a
- * line here, so neither can start a program or expand anything. Only the
+ * writes, without a shell. The first mate's command tool (seatCommands.ts), a
+ * Claude crewmate's under a sandbox policy (crewCommandTool.ts) and the
+ * evaluations' shell stand-in (scripts/evals/commandShell.ts) read a line
+ * here, so none can start a program or expand anything. Only the
  * stand-in, which keeps a crewmate's files in memory, asks for the here-document
- * and redirections a file command takes (`files`); the first mate's tool opens none.
+ * and redirections a file command takes (`files`); the command tools open none.
  */
 
 /** Why a line is not plain commands: nothing on it runs. */

@@ -590,7 +590,7 @@
     {
       "from": "claude",
       "to": "axi",
-      "why": "names the program its client runs each shell command through"
+      "why": "names the program its client runs each shell command through, and serves a crewmate the app's command tool under a sandbox policy"
     },
     {
       "from": "claude",
@@ -1921,6 +1921,11 @@
       "from": "axi",
       "to": "jobs",
       "why": "reads a background job's id shape"
+    },
+    {
+      "from": "axi",
+      "to": "storage",
+      "why": "names the Claude seat's tool server for a crewmate's command tool"
     },
     {
       "from": "axi",

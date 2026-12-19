@@ -1392,12 +1392,20 @@ describe("the Crewmate tab's transcript", () => {
           name: "Bash",
           input: { command: "ls -la src" },
         }),
+        // INF-15280: under a sandbox policy the same line rides the crewmate's command tool.
+        claude.block(5, "m3", {
+          type: "tool_use",
+          id: "fill2",
+          name: "mcp__infinitary__app_command",
+          input: { command: "infinitary-browser-axi fill @g1:e3 'Sam Lee'" },
+        }),
       ]),
     );
     const calls = ofKind(transcripts.of(task(), [], false).lines, "tool");
     expect(calls.map(({ name, target }) => ({ name, target }))).toEqual([
       { name: "Bash", target: "infinitary-browser-axi fill" },
       { name: "Bash", target: "ls -la src" },
+      { name: "app_command", target: "infinitary-browser-axi fill" },
     ]);
     expect(JSON.stringify(calls)).not.toContain("Sam Lee");
   });

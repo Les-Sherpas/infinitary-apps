@@ -3,6 +3,7 @@ import { type Query, query as sdkQuery } from "@anthropic-ai/claude-agent-sdk";
 import { FULL_ACCESS } from "@shared/approvalMode";
 import { PROGRESS_TOOL_NAMES } from "@shared/events";
 import type { Reasoning } from "@shared/reasoning";
+import { sandboxedCrewSpec } from "../axi/crewCommandTool";
 import type { ServedInstructions, ServedState } from "../orchestrator/seat";
 import { TICK_PERIOD_MS } from "../orchestrator/ticker";
 import { fseventsdGeneration } from "../placed/fseventsdReading";
@@ -814,7 +815,8 @@ export class ClaudeRollingSession extends ClaudeQueryCore<SessionEvent> implemen
         this.stillServing(mine);
       }
       const options = claudeSessionOptions({
-        spec: this.spec,
+        // Under a policy whose sandbox no command leaves, the crew's commands ride the app's tool.
+        spec: role === "crew" && policy.sandboxesCommands ? sandboxedCrewSpec(this.spec) : this.spec,
         env,
         configDir,
         executable: resolveClaudeExecutable(env),

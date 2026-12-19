@@ -15,6 +15,14 @@ export const TASK_COMMAND_NAME = /^(infinitary|fm)-[a-z][a-z0-9-]*-axi$/;
  */
 export const CREW_SHELL_PROGRAM = "infinitary-crew-shell";
 
+/**
+ * The one tool that carries a line of the app's commands where no shell can
+ * reach the app: the first mate's (`seatCommands.ts`), and a Claude
+ * crewmate's under a Claude Code policy that sandboxes every command
+ * (`crewCommandTool.ts`).
+ */
+export const APP_COMMAND_TOOL_NAME = "app_command";
+
 export function ownTaskCommand(name: string): string {
   return name.startsWith("fm-") ? `infinitary-${name.slice("fm-".length)}` : name;
 }

@@ -4,7 +4,7 @@ import * as m from "@shared/i18n/messages.generated";
 import type { TaskActionLine } from "@shared/tasks";
 import { cutText } from "@shared/textCut";
 import { ROUTED_SEARCH, WEB_SEARCH_SOURCE_NAMES } from "@shared/webSearch";
-import { runsTaskCommand } from "../axi/names";
+import { APP_COMMAND_TOOL_NAME, runsTaskCommand } from "../axi/names";
 import { CLAUDE_WEB_SEARCH_TOOL, WEB_SEARCH_OFF_REFUSAL } from "../claude/claudeClientTools";
 import { redactObserveText } from "../observe/redact";
 import { QUIET_LOOK_OPENING } from "../orchestrator/quietLook";
@@ -338,8 +338,13 @@ function textsOf(parts: unknown[]): string[] {
   );
 }
 
-/** A shell call that runs one of the app's own task commands, such as `infinitary-browser-axi`. */
+/**
+ * A shell call that runs one of the app's own task commands, such as
+ * `infinitary-browser-axi`, or a call of the tool that carries them where no
+ * shell reaches the app (`crewCommandTool.ts`).
+ */
 function isAppCommand(call: SessionToolCall): boolean {
+  if (bareToolName(call.name) === APP_COMMAND_TOOL_NAME) return true;
   const command = call.arguments.command;
   return (
     call.name.toLowerCase() === "bash" && typeof command === "string" && runsTaskCommand(command)

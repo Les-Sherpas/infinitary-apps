@@ -53,6 +53,40 @@ it("passes and keys a Claude task command the same with or without its descripti
   expect(actionKey(bare)).toBe(actionKey(described));
 });
 
+/**
+ * Bounded check of INF-15280's brief: under a sandbox policy a Claude
+ * crewmate's command tool carries the lines its shell would have run, so a
+ * line passes the gate's first step through the tool exactly as it would
+ * through the shell, never more. Every line of one or two commands drawn
+ * from nine a crewmate writes - the app's task commands, the integrations
+ * command, a stop, a Firstmate 3000 name, a path to a command, a push and an
+ * expansion - joined by `;`, `&&` or a pipe: 9 + 9 x 9 x 3 cases.
+ */
+it("passes a line through the crewmate's command tool exactly as through its shell", () => {
+  const tool = "mcp__infinitary__app_command";
+  const commands = [
+    "infinitary-task-axi progress --text 'Rebased onto main'",
+    "infinitary-card-axi emit --title Done --body-file card.html",
+    "infinitary-browser-axi open https://example.com",
+    "infinitary-integrations-axi call github issues '{}'",
+    "infinitary-stops-axi add --label 'Dev server' 'pkill -f vite'",
+    "fm-task-axi progress --text 'Rebased'",
+    "/opt/bin/infinitary-task-axi progress --text 'Rebased'",
+    "git push origin HEAD",
+    "echo $HOME",
+  ];
+  const lines = [...commands];
+  for (const first of commands)
+    for (const second of commands)
+      for (const join of ["; ", " && ", " | "]) lines.push(`${first}${join}${second}`);
+  for (const command of lines)
+    expect(claudePass(cwd, tool, { command }), command).toBe(claudePass(cwd, "Bash", { command }));
+  expect(lines).toHaveLength(9 + 9 * 9 * 3);
+  // Both ways of the same two lines, typed: one app command passes, a push does not.
+  expect(claudePass(cwd, tool, { command: commands[0] })).toBe("app");
+  expect(claudePass(cwd, tool, { command: "git push origin HEAD" })).toBeUndefined();
+});
+
 describe("piPass", () => {
   const app = new Set(["report", "emit_card"]);
   it("passes Pi's reads, inside edits and the session's app tools", () => {

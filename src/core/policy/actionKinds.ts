@@ -2,7 +2,7 @@ import { sep } from "node:path";
 import type { GateAction, GatePass, GateRuntime } from "@shared/actionGate";
 import { GATE_CALL_MAX, GATE_INPUT_MAX } from "@shared/actionGate";
 import { bridgedToolFromShellCommand } from "../axi/appToolRegistry";
-import { ownTaskCommand } from "../axi/names";
+import { APP_COMMAND_TOOL_NAME, ownTaskCommand } from "../axi/names";
 import { INTEGRATIONS_COMMAND } from "../integrations/commandWords";
 import { outsideWorkingCopy, workingCopyPath } from "../session/fencedReads";
 import { CLAUDE_SEAT_TOOL_SERVER } from "../storage/sessionReader";
@@ -118,17 +118,23 @@ const CLAUDE_EDITS: Record<string, string> = {
 /** The app's own tools on Claude's client, named after the app's tool server. */
 const CLAUDE_APP_PREFIX = `mcp__${CLAUDE_SEAT_TOOL_SERVER}__`;
 
+/**
+ * A crewmate's command tool under a sandbox policy (`crewCommandTool.ts`):
+ * it carries a shell line, which passes as that line would in the shell.
+ */
+const CLAUDE_APP_COMMAND = `${CLAUDE_APP_PREFIX}${APP_COMMAND_TOOL_NAME}`;
+
 export function claudePass(cwd: string, tool: string, input: unknown): GatePass | undefined {
+  if (tool === CLAUDE_APP_COMMAND || tool === "Bash") {
+    const command = text(input, "command");
+    return command && runsAppCommand(command) ? "app" : undefined;
+  }
   if (tool.startsWith(CLAUDE_APP_PREFIX)) return "app";
   if (CLAUDE_READS.has(tool)) return "read";
   const key = CLAUDE_EDITS[tool];
   if (key) {
     const path = text(input, key);
     return path && editsInside(cwd, path) ? "edit" : undefined;
-  }
-  if (tool === "Bash") {
-    const command = text(input, "command");
-    return command && runsAppCommand(command) ? "app" : undefined;
   }
   return undefined;
 }

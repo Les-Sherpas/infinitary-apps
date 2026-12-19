@@ -24,6 +24,7 @@ import {
   unknownCommandAnswer,
 } from "./cli";
 import { NotPlainCommand, type PlainCommand, shellCommands } from "./commandLine";
+import { APP_COMMAND_TOOL_NAME } from "./names";
 import { SEAT_COMMAND_TABLE, SEAT_COMMANDS, seatCommandWords } from "./seatRegistry";
 
 /**
@@ -36,7 +37,7 @@ import { SEAT_COMMAND_TABLE, SEAT_COMMANDS, seatCommandWords } from "./seatRegis
  * formed has no effect.
  */
 
-export const SEAT_COMMAND_TOOL_NAME = "app_command";
+export const SEAT_COMMAND_TOOL_NAME = APP_COMMAND_TOOL_NAME;
 
 /** What one command of a line did, kept on the answer's `details.commands`. */
 export type SeatCommandStep = {

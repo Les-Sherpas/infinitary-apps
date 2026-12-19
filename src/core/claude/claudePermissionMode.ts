@@ -24,6 +24,14 @@ export type ClaudeModePolicy = {
    * hook Infinitary would run as well is left to the client, so it runs once.
    */
   clientHooks?: readonly string[];
+  /**
+   * `sandbox.enabled: true` with `sandbox.allowUnsandboxedCommands: false`:
+   * the client runs every command in its sandbox with no way out, and the
+   * sandbox refuses a command's call to the task channel on 127.0.0.1, so a
+   * crewmate's commands reach the app only through its command tool
+   * (`crewCommandTool`, docs/axi-commands.md, "Under a sandbox policy").
+   */
+  sandboxesCommands?: true;
 };
 
 /** One command hook as the managed tier and an organization's policy both name it. */
@@ -95,11 +103,18 @@ export function claudeModePolicy(effective: Settings | undefined): ClaudeModePol
   const permissions = (
     settings.permissions && typeof settings.permissions === "object" ? settings.permissions : {}
   ) as Record<string, unknown>;
+  const sandbox = (
+    settings.sandbox && typeof settings.sandbox === "object" ? settings.sandbox : {}
+  ) as Record<string, unknown>;
   return {
     bypassOff: permissions.disableBypassPermissionsMode === "disable",
     autoOff: permissions.disableAutoMode === "disable" || settings.disableAutoMode === "disable",
     managedRulesOnly: settings.allowManagedPermissionRulesOnly === true,
     clientHooks: managedHooks(settings),
+    // The client's own defaults: no sandbox, and unsandboxed commands allowed.
+    ...(sandbox.enabled === true && sandbox.allowUnsandboxedCommands === false
+      ? { sandboxesCommands: true as const }
+      : {}),
   };
 }
 

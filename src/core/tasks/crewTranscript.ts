@@ -24,7 +24,7 @@ import { userTextOf, withoutWordsMarks } from "@shared/servedFrame";
 import { planItemStateSchema } from "@shared/taskPlan";
 import { cutText, cutTextEnd } from "@shared/textCut";
 import { bridgedToolFromShellCommand } from "../axi/appToolRegistry";
-import { runsTaskCommand, taskCommandShown } from "../axi/names";
+import { APP_COMMAND_TOOL_NAME, runsTaskCommand, taskCommandShown } from "../axi/names";
 import { redactObserveText } from "../observe/redact";
 import { CAPTAIN_MESSAGE_OPENINGS, CAPTAIN_WORDS_HEAD } from "../orchestrator/captainWakes";
 import { withoutOutsideWords } from "../storage/outsideDataScrub";
@@ -792,7 +792,7 @@ function callLine(
   worktree: string,
 ): Extract<CrewLine, { kind: "tool" }> {
   const bridged =
-    name.toLowerCase() === "bash" && typeof args.command === "string"
+    carriesCommand(name) && typeof args.command === "string"
       ? bridgedToolFromShellCommand(args.command)
       : undefined;
   const shownName = bridged?.tool ?? name;
@@ -818,6 +818,11 @@ function callLine(
   };
 }
 
+/** A call whose `command` is a shell line: the shell's, or the app's command tool's (`crewCommandTool.ts`). */
+function carriesCommand(name: string): boolean {
+  return name.toLowerCase() === "bash" || name === APP_COMMAND_TOOL_NAME;
+}
+
 /** The one argument a call is about, in one line, a path in the working copy relative to it. */
 function targetOf(name: string, args: JsonRecord, worktree: string): string {
   const path = (value: unknown): string => {
@@ -828,13 +833,13 @@ function targetOf(name: string, args: JsonRecord, worktree: string): string {
   };
   const file = path(args.file_path ?? args.path ?? args.notebook_path);
   const pattern = firstLine(args.pattern);
+  if (carriesCommand(name)) {
+    // The app's own task command reads as what it was asked to do, never
+    // what a crewmate typed into a page with it (docs/axi-commands.md).
+    const command = firstLine(args.command);
+    return runsTaskCommand(command) ? taskCommandShown(command) : command;
+  }
   switch (name.toLowerCase()) {
-    case "bash": {
-      // The app's own task command reads as what it was asked to do, never
-      // what a crewmate typed into a page with it (docs/axi-commands.md).
-      const command = firstLine(args.command);
-      return runsTaskCommand(command) ? taskCommandShown(command) : command;
-    }
     case "grep":
       return pattern ? `"${pattern}"${file ? ` in ${file}` : ""}` : file;
     case "glob":
