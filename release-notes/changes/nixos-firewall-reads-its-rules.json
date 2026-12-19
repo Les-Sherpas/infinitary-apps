@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "nixos-firewall-reads-its-rules",
+      "kind": "fix",
+      "title": "NixOS computers stop saying the firewall may keep your devices out once its port is open",
+      "body": "On NixOS, Settings → Devices, a link's command and a computer set up over SSH no longer say the firewall may keep your other computers out after you add networking.firewall.allowedTCPPorts = [ 47623 ]; or a port range holding it. With the nftables firewall, the same notice now shows while the port is closed, where nothing was said before.",
+      "area": "devices",
+      "noPicture": "The notice keeps its words and place; only when it shows on NixOS changed, which no picture taken on a Mac can show.",
+      "noDocsSite": "The docs site gives no firewall steps for NixOS, and the notice's own way line is unchanged.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

@@ -564,7 +564,7 @@ A file whose slowest test fits the 5 s default under the rule carries none.
 | `src/core/helper/windowsCopy.test.ts`, `windowsCopyTrial.test.ts`, `updateTrialOrders.test.ts` | Python's zip module standing in for `tar.exe`, and an update's watcher in the system's shell with a stand-in Task Scheduler, on the real clock | 5 s default; 30 s on the watcher going back |
 | `src/core/devices/packageConnectionUpdate.test.ts` | real TLS on loopback, a computer's run started again on the real clock, `/bin/sh` running root's staging step under a stand-in `sudo` with stand-in `apt-get`, `loginctl` and `mktemp`, and `ar` and `tar` making a small package | 20 s |
 | `src/core/devices/farSystems.test.ts` | `/bin/sh` running the look, the removal and the controller a home sends, with the system's own tools the look asks | 30 s |
-| `src/core/devices/farHome.test.ts` | `/bin/sh` and `/bin/dash` running the account script a root sign-in runs, with stand-in account tools | 5 s default (Mac slowest 0.3 s) |
+| `src/core/devices/farHome.test.ts` | `/bin/sh` and `/bin/dash` running the account script a root sign-in runs, with stand-in account tools, and the far computer's NixOS firewall lines over nixpkgs' own output, with a stand-in `systemctl` | 5 s default (Mac slowest 0.3 s) |
 | `src/core/devices/phoneDoor.test.ts` | each login shell this computer has (sh, bash, zsh, dash, tcsh, csh) running the phone's fixed commands, with the system's curl reaching the door on loopback | 5 s default (Mac slowest 0.1 s) |
 
 Measure with the project's own worker count and no ceiling, several times, and take each test's fastest run.

@@ -2045,8 +2045,10 @@ A Linux home looks at its own firewall (`firewallKeepsOut`, `src/core/devices/fi
 - **ufw** (Ubuntu, and Omarchy's own): on while its settings file, `/etc/ufw/ufw.conf`, says `ENABLED=yes`.
   Its rules are an administrator's to read, so while it is on the port may be closed.
 - **firewalld** (Fedora): running while its service is active, unless `firewall-cmd --query-port` answers that the port is open, or, where it will not answer this user, its default zone is Fedora Workstation's own, which lets every port from 1025 in.
-- **NixOS's own firewall**: on while its `firewall` service is active on a computer that has `/etc/NIXOS`.
-  Its rules are an administrator's to read too.
+- **NixOS's own firewall** (on a computer that has `/etc/NIXOS`): its rules are Nix store files any user may read, named by its unit's `ExecStart` (`systemctl cat`, or the unit file in `/etc/systemd/system`).
+  With the iptables backend, while the `firewall` service is active, the port may be closed unless its start script has an `ip46tables -A nixos-fw -p tcp --dport` line for the port or a range holding it, with no interface; a start script it cannot read keeps the warning.
+  With the nftables backend, while the `nftables` service is active, the port may be closed unless the rules file holding `table inet nixos-fw` has a `tcp dport { ... } accept` set taking it, with no interface; an `nftables` service with no such table is no warning.
+  An opening for one interface, a trusted interface, an `extraCommands` line or a port opened while it runs is not counted, so the warning may stay ("may keep") (`nixosRulesTake`, tests over nixpkgs' own output in `tests/fixtures/nixos-firewall/`).
 
 Anything else is no warning: a firewall it cannot tell of is never said to keep devices out.
 Pairing looks again at most once every ten seconds - each time Settings -> Devices reads where devices find this computer, and with each new link - and pushes what it found when it changed (`PairingAddresses.checkFirewall`).
