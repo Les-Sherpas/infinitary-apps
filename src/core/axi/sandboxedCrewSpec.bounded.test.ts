@@ -15,7 +15,7 @@ import { crewCommandTool, heldCommandTool, sandboxedCrewSpec } from "./crewComma
 // (docs/programs.md, "The runner": a program's script runs outside the sandbox).
 // Rule: under such a policy a Claude crewmate starts or changes no program through any tool it
 // holds, and every other line or call runs as it would without the policy.
-// Bound: every line of up to three commands of eight kinds, joined by ; or &&, through the
+// Bound: every line of up to three commands of nine kinds, joined by ; or &&, through the
 // command tool of a crewmate with no task channel; and every bridged tool called typed, on a
 // crewmate with a task channel and on one without.
 
@@ -97,6 +97,7 @@ describe("a Claude crewmate with no task channel under a sandbox policy", () => 
     const channelTool = crewCommandTool(channelShell, scratchDir("inf-channel-sandbox-"));
     const calls: Call[] = [];
     const tool = served(sandboxedCrewSpec(channelLess(calls)), "app_command");
+    const unsandboxed = served(channelLess([]), "app_command");
 
     /** A command, and what it calls when its line runs: its tool call and whether that failed. */
     type Kind = {
@@ -123,6 +124,9 @@ describe("a Claude crewmate with no task channel under a sandbox policy", () => 
       { line: "infinitary-task-axi program --help", program: true },
       { line: "git status" },
       { line: "infinitary-task-axi progress --text ok > progress.txt" },
+      // The channel's tool refuses a stop under the policy too, but this seat holds no stops
+      // command, so a stop fails here as it does without the policy and the line goes on.
+      { line: "infinitary-stops-axi add --label 'Stop it' true", runs: { fails: true } },
     ];
     const joins = ["; ", " && "] as const;
     let cases = 0;
@@ -162,19 +166,21 @@ describe("a Claude crewmate with no task channel under a sandbox policy", () => 
             calls: expected,
             ok: anySucceeded,
           });
-          // A refused line is refused in the channel's tool's own words.
+          // A line holding a program is refused in the channel's tool's own words, and any other
+          // refused line in the words it has without the policy.
+          const program = chosen.some((kind) => kind.program);
           if (!chosen.every((kind) => kind.runs))
             expect({ line, text: answer.text }).toEqual({
               line,
-              text: (await answered(channelTool, { command: line })).text,
+              text: (await answered(program ? channelTool : unsandboxed, { command: line })).text,
             });
-          if (chosen.some((kind) => kind.program)) programLines++;
+          if (program) programLines++;
           cases++;
         }
       }
     }
-    expect(cases).toBe(8 + 8 ** 2 * 2 + 8 ** 3 * 4);
-    expect(programLines).toBe(3 + (8 ** 2 - 5 ** 2) * 2 + (8 ** 3 - 5 ** 3) * 4);
+    expect(cases).toBe(9 + 9 ** 2 * 2 + 9 ** 3 * 4);
+    expect(programLines).toBe(3 + (9 ** 2 - 6 ** 2) * 2 + (9 ** 3 - 6 ** 3) * 4);
   });
 });
 

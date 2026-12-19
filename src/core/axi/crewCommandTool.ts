@@ -55,7 +55,7 @@ import {
  * code as the channel's command process and the same dispatch to the tool
  * (`answerAppToolOp`), so the tool reaches exactly the tools the seat would
  * be served typed, and a reader's reads no file. Under the same sandbox policy
- * it refuses what the channel's refuses, as `sandboxedCrewSpec` serves it.
+ * it refuses a program as the channel's does, as `sandboxedCrewSpec` serves it.
  */
 
 /** How the tool is named to a Claude crewmate's model. */
@@ -130,7 +130,7 @@ function outsideSandbox(words: readonly string[]): string | undefined {
   // i18n-exempt: served to a crewmate's model in English
   if (command === STOPS_COMMAND)
     return `${SANDBOXED}, and a stop is a command Infinitary would run outside it, so ${STOPS_COMMAND} takes nothing here.`;
-  if (command === TASK_AXI_COMMAND && verb === "program") return programOutsideSandbox("commands");
+  if (startsProgram(words)) return programOutsideSandbox("commands");
   // i18n-exempt: served to a crewmate's model in English
   if (command === LOAD_COMMAND && verb !== undefined && LOAD_WRAPPER_VERBS.has(verb))
     return `${SANDBOXED}, which keeps the ${LOAD_COMMAND} run wrapper from reaching Infinitary, and ${LOAD_COMMAND} ${verb} ${verb === "run" ? "is that wrapper, while this tool starts no program" : "is its own request about its program's process group"}, so nothing was sent: run the program in your shell without the wrapper.`;
@@ -195,12 +195,19 @@ function ofTheLine(refused: string, commands: readonly PlainCommand[]): string {
   return commands.length > 1 ? `${refused} Nothing on this line ran.` : refused;
 }
 
+/** Whether a command is `infinitary-task-axi program`, read by the name the channel runs it under. */
+function startsProgram(words: readonly string[]): boolean {
+  return ownTaskCommand(words[0] ?? "") === TASK_AXI_COMMAND && words[1] === "program";
+}
+
 /**
- * The line's answer when `outsideSandbox` refuses one of its commands before
- * any other refusal `planLine` would give, so the line is refused as the
- * channel's tool refuses it; undefined otherwise, for the tool it guards to
- * answer: a line that is no plain command, or one whose first refusal is of
- * another program, in its own words.
+ * A line holding `infinitary-task-axi program`, as the channel's tool answers
+ * it: its first refusal of an app command, when that comes before any other
+ * program on the line. Undefined otherwise, for the tool it guards to answer:
+ * a line with no program, a line that is no plain command, and one whose first
+ * refusal is of another program, all in its own words, which are the
+ * channel's. The other commands the channel's tool refuses are none this seat
+ * holds, so on a line with no program they fail as without the policy.
  */
 function lineOutsideSandbox(line: string): string | undefined {
   let commands: PlainCommand[];
@@ -210,6 +217,7 @@ function lineOutsideSandbox(line: string): string | undefined {
     if (error instanceof NotPlainCommand) return undefined;
     throw error;
   }
+  if (!commands.some(({ words }) => startsProgram(words))) return undefined;
   for (const { words } of commands) {
     if (!TASK_COMMAND_NAME.test(words[0] ?? "")) return undefined;
     const refused = outsideSandbox(words);
@@ -454,9 +462,9 @@ export function heldCommandTool(held: HeldCommands, cwd: string): BoundTool {
 /**
  * A tool the crewmate already holds, as a client whose policy requires its
  * sandbox for every command serves it: the command tool over the tools it
- * holds answers a line with a command the channel's tool refuses with that
- * refusal, and runs nothing on it; a typed start_program refuses every call;
- * any other tool is as it was.
+ * holds answers a line holding a program as the channel's tool does, and runs
+ * nothing on it; a typed start_program refuses every call; any other tool is
+ * as it was.
  */
 function servedUnderSandbox(tool: BoundTool): BoundTool {
   // Before the channel's command tool is added below, the only tool by its name
