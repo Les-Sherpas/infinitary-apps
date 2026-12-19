@@ -113,7 +113,10 @@ export function createProjectReadTools(lookup: ProjectFolderOf) {
         }),
       ),
       text: Type.Optional(
-        Type.String({ description: "A regular expression a matching line holds" }),
+        Type.String({
+          description:
+            "A regular expression a matching line holds; start it with (?i) to match in any case",
+        }),
       ),
       under: Type.Optional(
         Type.String({

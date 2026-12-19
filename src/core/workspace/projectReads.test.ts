@@ -141,6 +141,18 @@ describe("searching a project", () => {
     expect(both.matches.map((match) => match.path)).toEqual(["README.md"]);
   });
 
+  // Intent: INF-15552, from INF-15538's reading of the captain's first mate on commands: two
+  // searches wrote a case-insensitive match as a leading (?i), which JavaScript refuses.
+  it("matches in any case for an expression that starts with (?i)", async () => {
+    const { project } = layout();
+    const found = await searchProject(project, { text: "(?i)litres_per" });
+    expect(found.matches).toEqual([
+      { path: "src/meter.ts", line: 1, text: "export const LITRES_PER_PULSE = 0.5;" },
+      { path: "src/meter.ts", line: 4, text: "  return pulses * LITRES_PER_PULSE;" },
+    ]);
+    expect((await searchProject(project, { text: "litres_per" })).matches).toEqual([]);
+  });
+
   it("stops at its result cap and says so", async () => {
     const { project } = layout();
     mkdirSync(join(project, "many"));

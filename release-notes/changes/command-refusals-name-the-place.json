@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "command-refusals-name-the-place",
+      "reason": "Changes only what a first mate or crewmate model reads when a command line it wrote cannot run: a refusal now says where a misplaced field goes or where an unclosed quote opened, a crew command refuses a field it does not have instead of dropping it, and a project search takes a leading (?i). A person sees no new screen, setting or wording."
+    }
+  ]
+}

@@ -470,6 +470,53 @@ function isJsonArrayText(raw: string): boolean {
   }
 }
 
+/** The fields an object schema names, its union members' included. */
+function namedFields(schema: JsonSchema): [string, JsonSchema][] {
+  const own = isRecord(schema.properties)
+    ? Object.entries(schema.properties).filter((entry): entry is [string, JsonSchema] =>
+        isRecord(entry[1]),
+      )
+    : [];
+  return [...own, ...(unionMembers(schema) ?? []).flatMap(namedFields)];
+}
+
+/**
+ * The verb's field that holds a field named `key`, and the path to it inside that field, for a key
+ * written at the top of a call that belongs a level or two down, as spawn's `runs_on_ask` belongs
+ * in `shape`. A key two fields hold is left unplaced, since naming one would guess.
+ */
+function nestedHome(
+  fields: readonly FieldDescriptor[],
+  key: string,
+): { field: FieldDescriptor; path: string[]; rule?: string } | undefined {
+  const found: { field: FieldDescriptor; path: string[]; rule?: string }[] = [];
+  const spelled = (name: string) => name === key || fieldToKebab(name) === key;
+  const search = (field: FieldDescriptor, schema: JsonSchema, path: string[], depth: number) => {
+    for (const [name, child] of namedFields(schema)) {
+      // A group's rules are often lines of its own description, `name: rule`, not the child's.
+      const rule =
+        typeof child.description === "string"
+          ? child.description
+          : typeof schema.description === "string"
+            ? schema.description
+                .split("\n")
+                .find((line) => line.startsWith(`${name}: `))
+                ?.slice(name.length + 2)
+            : undefined;
+      if (spelled(name)) found.push({ field, path: [...path, name], ...(rule ? { rule } : {}) });
+      else if (depth > 1) search(field, child, [...path, name], depth - 1);
+    }
+  };
+  for (const field of fields) search(field, field.schema, [], 2);
+  const places = new Set(found.map(({ field, path }) => `${field.name}.${path.join(".")}`));
+  return places.size === 1 ? found[0] : undefined;
+}
+
+/** `{"a":{"b":…}}` for the path `a.b`: where a value goes inside its field's object. */
+function nestedExample(path: readonly string[]): string {
+  return path.reduceRight((inner, name) => `{${JSON.stringify(name)}:${inner}}`, "…");
+}
+
 function invalid(message: string, help: string[]): never {
   throw new AxiError(message, "VALIDATION_ERROR", help);
 }
@@ -587,11 +634,12 @@ function parseScalar(
  * Parses CLI `AxiArguments` into the parameter object handed to the host,
  * where `validateToolArgs` runs the same schema check every runtime runs.
  *
- * That check drops a key it does not know, so with `fieldsOnly` a key of
- * `--input` must be one of the verb's fields, by its name or as its flag
- * spells it (`user-words` for `user_words`), and any other key refuses the
- * call. A model that has read a verb's flags writes a whole call in their
- * spelling, and without this the call runs with those fields missing.
+ * That check drops a key it does not know, so a key of `--input` must be one
+ * of the verb's fields, by its name or as its flag spells it (`user-words`
+ * for `user_words`), and any other key refuses the call, naming where the key
+ * belongs when it is a field inside one of the verb's fields. A model that
+ * has read a verb's flags writes a whole call in their spelling, and without
+ * this the call runs with those fields missing.
  */
 export function parseAppToolParams(
   _commandName: string,
@@ -600,7 +648,6 @@ export function parseAppToolParams(
   args: AxiArguments,
   cwd: string,
   files = true,
-  fieldsOnly = false,
 ): Record<string, unknown> {
   const fields = buildFieldDescriptors(tool.parameters, files);
   const flagLines = verbFlagLines(fields, files);
@@ -650,15 +697,28 @@ export function parseAppToolParams(
     const writtenAs = new Map<string, string>();
     for (const [k, v] of Object.entries(parsed)) {
       if (v === undefined) continue;
-      if (!fieldsOnly) {
-        params[k] = v;
-        continue;
-      }
       const field =
         fields.find((entry) => entry.name === k) ??
         fields.find((entry) => entry.kebab === k || entry.flag === `--${k}`);
       if (!field) {
-        // i18n-exempt: served to the first mate in English
+        const home = nestedHome(fields, k);
+        if (home) {
+          const [first = "", ...rest] = home.path;
+          const flat = home.field.flat?.find((entry) => entry.name === first);
+          invalid(
+            // i18n-exempt: served to the crew in English
+            `${source} names ${quoteArgument(k)} at its top, but ${verb} takes it inside ${home.field.name}, as ${[home.field.name, ...home.path].join(".")}`,
+            [
+              // i18n-exempt: served to the crew in English
+              `Give ${home.field.flag} '${nestedExample(home.path)}', or that object as --input's ${quoteArgument(home.field.name)}`,
+              // i18n-exempt: served to the crew in English
+              ...(flat && rest.length === 0 ? [`It also takes its own flag, ${flat.flag}`] : []),
+              ...(home.rule ? [`${[home.field.name, ...home.path].join(".")}: ${home.rule}`] : []),
+              ...flagLines,
+            ],
+          );
+        }
+        // i18n-exempt: served to the crew in English
         invalid(`${source} names ${quoteArgument(k)}, which is no field of ${verb}`, [
           "Name each field of --input as its flag below, without the leading dashes",
           ...flagLines,

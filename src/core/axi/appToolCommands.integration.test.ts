@@ -486,6 +486,47 @@ describe("schema-driven AXI bridge (INF-9584 part 1, Layer 1)", () => {
     expect(broken.stdout).toContain("inline, @file or a file path");
   });
 
+  // Intent: INF-14004's goal, built in INF-15552: "a crew command line whose --input object names a
+  // field the verb does not have runs nothing and says which field it did not know, or takes the
+  // field's flag spelling as that field". Before, the argument check dropped the field and the call
+  // ran without it.
+  it("refuses an --input key the verb lacks, naming it and any field it belongs in, and takes a flag spelling", async () => {
+    const dir = scratchDir("infinitary-bridge-input-keys-");
+    const reportSpec = BRIDGED_SPECS.find((s) => s.name === "report");
+    if (!reportSpec) throw new Error("Missing report spec");
+    const received: Array<Record<string, unknown>> = [];
+    const connect = async (): Promise<AppToolConnection> => ({
+      call: async (_cmd, _op, input) => {
+        if ("tool" in input) received.push(input.params);
+        return { kind: "answer", answer: { text: JSON.stringify({ ok: true }) } };
+      },
+    });
+    const run = (call: Record<string, unknown>) =>
+      runCli(
+        "infinitary-task-axi",
+        [reportSpec],
+        ["report", "--input", JSON.stringify(call)],
+        connect,
+        dir,
+      );
+
+    const unknown = await run({ text: "Done", summary: "Done", repo_id: "infinitary" });
+    expect(unknown.exitCode).toBe(2);
+    expect(unknown.stdout).toContain('--input names \\"repo_id\\", which is no field of report');
+
+    const misplaced = await run({ text: "Done", summary: "Done", minutes: 20 });
+    expect(misplaced.exitCode).toBe(2);
+    expect(misplaced.stdout).toContain(
+      '--input names \\"minutes\\" at its top, but report takes it inside check_back, as check_back.minutes',
+    );
+    expect(misplaced.stdout).toContain("It also takes its own flag, --check-back-minutes");
+    expect(received).toEqual([]);
+
+    const spelled = await run({ text: "Done", summary: "Done", "needs-firstmate": "Run the gate" });
+    expect(spelled.exitCode).toBe(0);
+    expect(received).toEqual([{ text: "Done", summary: "Done", needs_firstmate: "Run the gate" }]);
+  });
+
   it("attributes bridged command+verb bash calls to their tool in repetition tracking and transcript view", async () => {
     expect(bridgedToolFromShellCommand("infinitary-forge-axi read --path /repos/o/r")).toEqual({
       command: "infinitary-forge-axi",

@@ -8,7 +8,15 @@
  */
 
 /** Why a line is not plain commands: nothing on it runs. */
-export class NotPlainCommand extends Error {}
+export class NotPlainCommand extends Error {
+  /** `opened`: where the quote that never closes opens, an index into the line. */
+  constructor(
+    message: string,
+    readonly opened?: number,
+  ) {
+    super(message);
+  }
+}
 
 const META = new Set(["|", "&", ";", "<", ">", "(", ")", "`"]);
 
@@ -142,17 +150,18 @@ export function shellCommands(line: string, { files = false } = {}): PlainComman
     if (ch === "'") {
       const end = line.indexOf("'", i + 1);
       // i18n-exempt: served to a model in English
-      if (end < 0) throw new NotPlainCommand("an unterminated quote");
+      if (end < 0) throw new NotPlainCommand("an unterminated quote", i);
       add(line.slice(i + 1, end));
       i = end + 1;
       continue;
     }
     if (ch === '"') {
+      const opened = i;
       i++;
       let text = "";
       for (;;) {
         // i18n-exempt: served to a model in English
-        if (i >= line.length) throw new NotPlainCommand("an unterminated quote");
+        if (i >= line.length) throw new NotPlainCommand("an unterminated quote", opened);
         const c = line.charAt(i);
         if (c === '"') {
           i++;
