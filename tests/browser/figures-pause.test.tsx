@@ -245,6 +245,9 @@ test("the figures draw while they can be seen and run no frames while the page i
     .poll(backings, { message: "the figures draw once as the card leaves while nobody is present" })
     .not.toContain("0x0");
   picturesDrawn("once the card leaves while nobody is present");
+  // Removing the outgoing card asks the window's focus guard for a frame of
+  // its own, so the frame count starts once the stage is at rest.
+  await stageAtRest();
   await noFrames("once the card leaves while nobody is present");
   bridge.push("inf:window:presence", { away: false, watched: true });
   await bothDraw("once someone is back after the card left");
