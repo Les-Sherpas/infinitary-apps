@@ -526,6 +526,8 @@ export class CrewWatch {
 
   private async sweepLaneInWords(taskId: string, now: number): Promise<void> {
     if (this.core.options.inbox.isServiceRecipient(taskId)) return;
+    // A steer's copies a quit cut off cross again before its lane is read, once its computer is back.
+    this.core.steer.resumeOwed(taskId);
     const spent = this.core.options.inbox.spent(taskId, INBOX_ATTEMPT_MAX);
     if (spent.length > 0) this.escalateTaskGuidance(taskId, spent);
     // A started task in the backlog keeps its lane until a Start (INF-2062), but for rows a send

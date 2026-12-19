@@ -68,6 +68,7 @@ function boot(options: { enteredSafeMode: boolean }) {
         supervisor: {
           reconcileCutOffs: () => void happened.push("cut-offs"),
           costLimits: { clearClosed: () => void happened.push("closed tasks' cost cards") },
+          steer: { resumeCrossing: () => void happened.push("cut-off copies") },
           watch: {
             announceCarryOn: () => void happened.push("carry-on"),
             sweepInbox: async (now) => void happened.push(`inbox sweep at ${now}`),
@@ -86,12 +87,14 @@ function boot(options: { enteredSafeMode: boolean }) {
 }
 
 describe("recoverAtBoot", () => {
-  it("says safe mode, tells the job ends the last run left, then hears cut-offs before the sweeps", () => {
+  it("says safe mode, holds lanes whose copies were cut off, tells the job ends the last run left, then hears cut-offs before the sweeps", () => {
     const { happened, run } = boot({ enteredSafeMode: true });
     run();
-    // A crewmate's job end must be on its lane before the inbox sweep delivers it.
+    // A crewmate's job end must be on its lane before the inbox sweep delivers it. A steer's
+    // copies the last run cut off hold its lane before either can serve it (INF-8095).
     expect(happened).toEqual([
       `line: ${PANELS_SAFE_MODE_NOTE}`,
+      "cut-off copies",
       "job ends",
       "closed tasks' cost cards",
       "cut-offs",
@@ -107,6 +110,7 @@ describe("recoverAtBoot", () => {
     run();
     expect(events).toEqual([]);
     expect(happened).toEqual([
+      "cut-off copies",
       "job ends",
       "closed tasks' cost cards",
       "cut-offs",
