@@ -1,3 +1,4 @@
+import type { CardObservation } from "@shared/cards";
 import type { LoadRun } from "@shared/load";
 import type { TaskTime } from "@shared/taskTime";
 import type { CrewSupervisor } from "../orchestrator/crewSupervisor";
@@ -89,12 +90,16 @@ export function startHomeTaskProtocol({
   // Where a task's time went, from what each owner keeps, read now; the
   // record's Timeline tab and the crew's tasks key read share it, and only a
   // close keeps its totals (docs/task-record.md, "A finished task's time, kept").
-  const timeOf = (record: TaskRecord, events: readonly TaskEvent[] = tasks.timeline(record.id)) =>
+  const timeOf = (
+    record: TaskRecord,
+    events: readonly TaskEvent[] = tasks.timeline(record.id),
+    observations: readonly CardObservation[] = cardStore.observationsForTask(record.id),
+  ) =>
     taskTimeFrom({
       record,
       events,
       children: tasks.graph.children(record.id),
-      observations: cardStore.observationsForTask(record.id),
+      observations,
       turns: crewTurns.of(record),
       runs: late.loadRuns?.(record) ?? [],
       runningTurnFrom: late.turnStartedAt?.(record) ?? null,
@@ -104,7 +109,7 @@ export function startHomeTaskProtocol({
   tasks.keepTimeAtClose((record) => timeOf(record));
   const taskProtocol = new TaskProtocol({
     tasks,
-    timeline: { history: (id) => timeline.history(id) },
+    timeline: { history: (id, evidence) => timeline.history(id, evidence) },
     validationEvidence: (taskId, evidence) =>
       readKeptValidationEvidence(evidence, crewmateCardPicturesDir(paths, taskId), taskId),
     repos,
@@ -113,7 +118,9 @@ export function startHomeTaskProtocol({
       answerNoteForTask: (taskId) => late.cardStack?.cards.answerNoteForTask(taskId),
       shownAs: (cardId) => late.cardStack?.cards.shownAs(cardId) ?? cardId,
       snapshot: () => late.cardStack?.cards.taskSnapshot() ?? [],
-      forTask: (taskId, extraIds) => taskCardRowsWithHolds(cardStore, taskId, extraIds),
+      forTask: (taskId, extraIds, evidence) =>
+        taskCardRowsWithHolds(cardStore, taskId, extraIds, evidence),
+      observationsForTask: (taskId) => cardStore.observationsForTask(taskId),
     },
     beforePush: () => late.cardStack?.cards.flushBroadcast(),
     step,
@@ -135,7 +142,7 @@ export function startHomeTaskProtocol({
     },
     // And where a task runs, which the crew supervisor decides.
     cost: (record) => late.cost?.(record),
-    time: (record, events) => timeOf(record, events),
+    time: (record, events, evidence) => timeOf(record, events, evidence),
     runsOn: (record) => late.runsOn?.(record),
     place: (record) => late.place?.(record),
     computerMove: (record) => late.computerMove?.(record) ?? {},

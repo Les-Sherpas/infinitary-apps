@@ -407,6 +407,7 @@ Links are the owners' own: a choice, close or thread line replies to its offer, 
 Task events retain a task-scoped stable source identity through export/import, independently of remapped numeric storage ids.
 The order is stable: undated entries first, then by time, then by source (task events, card evidence, thread lines, actions), then by each source's own order.
 `read` pages that order behind a cursor holding the cut it was taken at, and an incomplete agent timeline field read retains its first cut until its final transport page, so later entries cannot shift or repeat a page; `expand` opens one entry's exact source record, or says it is gone or not this task's.
+A record read reads the task's card evidence once and gives the same rows to its timeline, its time and its Cards row (`docs/card-evidence.md`, "Reading it back").
 Activity reads `TaskDetail.timeline`; an agent explicitly requesting `field: "timeline"` receives the same normalized headers with their exact typed source records.
 Ordinary by-key reads do not load or include timeline bodies.
 The query tool retains its most recent incomplete timeline field read under the task's canonical id, so its key and id share a captured cut.
