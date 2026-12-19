@@ -176,10 +176,10 @@ A voice with the `work` tool calls it in the same reply it hears the request in,
 GPT-Live's marking wording still has it acknowledge while work runs.
 Every voice says a result as its own.
 Calling `work` is its own doing, so it never says it hands, passes or notes anything for anyone, itself included, never waits aloud to see what comes back, and never speaks of itself in the third person or of a copy of itself.
-It starts each request once, but words that add to, finish or correct a request still under way go to `work` again as the whole request, the earlier words included, since work under way has only the words it was sent.
+It starts each request once, but words that add to, finish or correct a request still under way go to `work` again as the whole request, the earlier words included, since work under way has only the words it was sent; when that is the last request it sent, it sets the tool's `finishes_last` flag (`FINISHES_LAST`, `src/core/call/voiceSession.ts`), which the realtime, Gemini and Nova Sonic voices all declare.
 A provider can end a turn at a pause mid-sentence, so the rest of a sentence can arrive after its start became a request; words that make sense joined to the end of the last request finish it, even one that sounded whole.
 Only a request said again with nothing new gets "still on it".
-GPT-Live's marks carry no words, so for it the app sends the words said since its last mark (`HeardTurns`, `src/core/call/heardTurns.ts`), and the first mate reads them right after the earlier request.
+GPT-Live's marks carry no words or flag, so for it the app sends the words said since its last mark (`HeardTurns`, `src/core/call/heardTurns.ts`) as a message of their own, and the first mate reads them right after the earlier request.
 
 ### Moving through the cards
 
@@ -242,9 +242,14 @@ A spoken message is saved like a typed one, with `captain_asks.spoken = 1`, and 
 A spoken message keeps no captain text (`captainAskText`), so the correction detector and a retry never read it as typed input, and its authority is marked spoken (`ActionAuthority.spoken`), so a direction cannot cite it as heard from `turn` (docs/knowledge.md, "Heard from the captain").
 It still passes the holds an ask passes, such as the card-question hold, and the actions that need the person's own typed words and every merge stay on cards.
 
+A request with `finishes_last` goes as the replacement of the message the voice's last request opened (`replaces`, `docs/task-capture.md`, "Taking back a message"), so the first mate acts on the whole request once: that message is taken back, withdrawn if no turn read it yet, stopped if a turn is reading it, or undone if a turn already acted on it.
+The conversation then draws the first part Reverted and the whole request with its Edited mark (`docs/composer.md`, "The last turn", "Taking back").
+The flag replaces nothing on a call's first request, or once another message, such as a typed one, is the newest; the request then goes as a message of its own.
+
 `CallBridge` (`src/core/call/callBridge.ts`) matches the first mate's replies to the voice's requests:
 
 - A reply answers every open request whose message opened no later than the message it answers; the newest of them is spoken, and the rest are added without a reply of their own, so the voice speaks once.
+  So the reply to a replacement answers the request it replaced too, and the typed line of a message withdrawn unread answers none.
 - A request whose message never opened is answered at once with the failed result.
 - A request still open after `WORK_WAIT_MS` is answered with the slow result, in which the voice says it will put the answer in the conversation, where the first mate's later reply lands.
 - A failed first mate turn answers every open request with the failed result.
@@ -405,7 +410,8 @@ A stand-in proves what the app sends and does, never what a real voice model say
 
 `scripts/live-voice-replay.ts` holds thirty-nine spoken requests (`scripts/live-voice/calls.ts`), wishes such as "I really hope we can consolidate these" among them, with real voices through the app's own list, test call, sessions and call service; only the first mate's turn is written down in advance.
 Some are said in two parts, "Show me the next" and then, once the voice started work on it, "important card.", as when a provider ends a turn at a pause mid-sentence.
-It scores whether each request that needs work asked for it and each that does not was answered straight away (precision, recall, F1 and accuracy), and counts requests asked twice, two-part requests that never reached work whole, results never spoken, long silences, and words that tell the person someone else does the work, a second self included, such as "Letting me note your consolidation hope" (`tests/live-voice-score.test.ts`).
+Its first mate takes a replacement as the app does, answering the whole request and not the message it replaced.
+It scores whether each request that needs work asked for it and each that does not was answered straight away (precision, recall, F1 and accuracy), and counts requests asked twice, two-part requests that never reached work whole, two-part requests whose whole request did not replace the first part, requests that replaced another request, results never spoken, long silences, and words that tell the person someone else does the work, a second self included, such as "Letting me note your consolidation hope" (`tests/live-voice-score.test.ts`).
 It also lists each request the voice said it was on, such as "On it." or "Let me look.", without starting work, which leaves the person waiting for nothing; "on it" that says what something is on, as in "That's everything on it", is no such acknowledgement.
 It lists each claim that something is done made before its result came, such as "I've opened the voice settings."; an "All set" that ends the talk claims nothing.
 An answer to a request to hear earlier words again, such as "Wait, say that again?", repeats results and acknowledgements the call already had, so neither list counts it.

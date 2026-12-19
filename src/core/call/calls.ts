@@ -52,11 +52,16 @@ export type CallListener = {
 
 /** What a call asks of the first mate. */
 export type CallFirstMate = {
-  /** One spoken request as a captain message; `onAsk` names its message as it opens. */
+  /**
+   * One spoken request as a captain message; `onAsk` names its message as it
+   * opens. `replaces` names the message it takes the place of, which the
+   * first mate takes back only while it is still the newest.
+   */
   converse(turn: {
     text: string;
     visibleCardId?: string;
     spoken: true;
+    replaces?: string;
     onAsk: (askId: string) => void;
   }): Promise<void>;
   /** The reply to these spoken messages went to the live voice to say: it answers them. */
@@ -98,6 +103,8 @@ type Call = {
   moves: Map<string, { move: VoiceMove; timer: NodeJS.Timeout }>;
   bridge: CallBridge;
   trace: CallTrace;
+  /** The message the voice's newest request opened, which a request finishing it replaces. */
+  lastAsk?: string;
   timers: Map<string, NodeJS.Timeout>;
   ended: boolean;
   unsubscribe: () => void;
@@ -321,10 +328,16 @@ export class Calls {
     };
   }
 
-  /** The voice asked for work: one message to the first mate, marked spoken, with the card in front. */
-  private work(call: Call, request: { id: string; request: string }): void {
+  /**
+   * The voice asked for work: one message to the first mate, marked spoken,
+   * with the card in front. A request that finishes the voice's last one
+   * replaces that message, so the first mate acts on the whole request once
+   * (docs/live-voice.md, "The bridge").
+   */
+  private work(call: Call, request: { id: string; request: string; finishesLast?: true }): void {
     if (call.ended || call.bridge.has(request.id)) return;
     const text = request.request.trim();
+    const replaces = request.finishesLast ? call.lastAsk : undefined;
     let askId: string | undefined;
     if (text) {
       void this.options.firstMate
@@ -332,12 +345,15 @@ export class Calls {
           text,
           ...(call.cardId ? { visibleCardId: call.cardId } : {}),
           spoken: true,
+          ...(replaces ? { replaces } : {}),
           onAsk: (id) => {
             askId = id;
           },
         })
         .catch(() => this.send(call, call.bridge.unsent(request.id)));
     }
+    if (askId) call.lastAsk = askId;
+    else delete call.lastAsk;
     call.bridge.requested(request.id, askId);
     if (!askId) {
       // Nothing reached the first mate, so nothing will answer it.

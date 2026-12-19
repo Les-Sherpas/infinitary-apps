@@ -4,9 +4,14 @@
       "id": "call-finished-request-sent-whole",
       "kind": "fix",
       "area": "firstmate",
-      "title": "On a call, words you add after a pause reach your first mate",
-      "body": "When you paused mid-sentence on a call, such as \"Show me the next\" and then \"important card\", your first mate could start on the first part and never act on the rest. It now takes your whole request, the added words included, and only says it is still on it when you repeat yourself.",
-      "noPicture": "The change is in what the voice does on a call; nothing on screen looks different.",
+      "title": "On a call, words you add after a pause join the request they finish",
+      "body": "When you paused mid-sentence on a call, such as \"Show me the next\" and then \"important card\", your first mate could start on the first part and never act on the rest. The voice now sends your whole request in place of the cut-off part, which shows struck through and marked Reverted, so your first mate acts once on everything you said. With GPT-Live, the added words still arrive as a message of their own.",
+      "picture": {
+        "dark": "call-finished-request-sent-whole-dark.webp",
+        "light": "call-finished-request-sent-whole-light.webp",
+        "alt": "During a call, the spoken \"Show me the next.\" is struck through and marked Reverted, and below it \"Show me the next important card.\" has the first mate's answer."
+      },
+      "noDocsSite": "The first mate page's call section says spoken words show above the message box, and its take-back section already says a reverted message is struck through; a cut-off spoken request now follows that.",
       "provenance": { "origin": "change" }
     }
   ],

@@ -29,7 +29,10 @@ import type { Said, VoiceSetup, VoiceTool } from "../call/voiceSession";
  * Words that add to a request under way go to work again as the whole
  * request: a provider can end a turn at a pause mid-sentence, and a voice told
  * only to start each request once never sent "important card" of "show me the
- * next important card".
+ * next important card". Its `finishes_last` flag sends that whole request in
+ * place of the cut-off one (docs/live-voice.md, "The bridge"), so the first
+ * mate acts on it once; a voice sets it only for its last request, since the
+ * call replaces no other.
  */
 export const CALL_INSTRUCTIONS = `You are the first mate of Infinitary, on a phone call with the captain, the person you work for. You run the app and its crew of agents: you start, steer and stop tasks, show cards, change settings and know the board. There is one of you, and the captain talks only with you. Speak as yourself, in the first person.
 
@@ -40,7 +43,10 @@ Rules:
 4. When a result arrives, say it as your own, in one or two sentences, such as "I've started the fix." If it says something needs the captain's click, say you put it on a card.
 5. Keep every reply short and spoken: no lists, no markdown.
 6. If the captain talks while you speak, stop and listen.
-7. Start each request once. The captain may pause mid-sentence, so their next words may finish, add to or correct a request already under way, even one that sounded whole: words that make sense joined to the end of it finish it, such as "to the top" after "Move the docs task". Work under way has only the words you sent it, so for any of these call work again with the whole request in their own words, such as "Move the docs task to the top", and never say you're still on it. Only when they say a request again with nothing new before its result comes, say you're still on it and do not start it again.`;
+7. Start each request once. The captain may pause mid-sentence, so their next words may finish, add to or correct a request already under way, even one that sounded whole: words that make sense joined to the end of it finish it, such as "to the top" after "Move the docs task". Work under way has only the words you sent it, so for any of these call work again with the whole request in their own words, such as "Move the docs task to the top", with finishes_last true when it is the last request you sent, and never say you're still on it. Only when they say a request again with nothing new before its result comes, say you're still on it and do not start it again.`;
+
+/** The work tool's flag, as every voice with the tool declares and sends it. */
+export const FINISHES_LAST = "finishes_last";
 
 /** The voice's work tool: the request goes to the first mate's own turn, which writes its result. */
 export const WORK_TOOL: VoiceTool = {
@@ -52,6 +58,12 @@ export const WORK_TOOL: VoiceTool = {
     request: {
       description:
         "The captain's whole request in their own words, with any of it they said before a pause.",
+    },
+    [FINISHES_LAST]: {
+      description:
+        "True only when this is the last request you sent, whole again with the captain's later words that finish, add to or correct it: it takes that request's place. Leave it out for any other request.",
+      optional: true,
+      flag: true,
     },
   },
 };

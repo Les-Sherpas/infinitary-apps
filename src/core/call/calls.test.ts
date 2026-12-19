@@ -1,5 +1,6 @@
 import { type Card, cardSchema } from "@shared/cards";
 import type { FmEvent } from "@shared/events";
+import * as m from "@shared/i18n/messages.generated";
 import { KEYBOARD_COMMANDS } from "@shared/keyboardCommands";
 import {
   type CallLive,
@@ -13,6 +14,7 @@ import { CardDrafts } from "../orchestrator/cardDrafts";
 import {
   cardChangedResult,
   cardPressedResult,
+  coversEarlier,
   MOVE_UNANSWERED_RESULT,
   NOT_A_MOVE_RESULT,
   WORK_FAILED_RESULT,
@@ -387,6 +389,72 @@ describe("a call", () => {
     const output = await until(() => resultFor(second), "a result for the failed request");
     expect((output.item as { output: string }).output).toBe(WORK_FAILED_RESULT);
     expect(resultFor(first)).toBeUndefined();
+    calls.end(callId);
+  });
+
+  // INF-15560: "show me the next important card" reached the first mate as "Show me the next.",
+  // and the captain chose to replace the cut-off row with the whole request.
+  it("sends words that finish the voice's last request as that message's replacement, and speaks one result for both", async () => {
+    const callId = await startCall();
+    const first = standIn.askForWork("Show me the next.");
+    await until(() => asked[0], "the first part reaching the first mate");
+    broadcast({ type: "user_turn", text: "Show me the next.", spoken: true, askId: "ask-1" });
+    const whole = standIn.askForWork("Show me the next important card.", true);
+
+    const turn = await until(() => asked[1], "the whole request reaching the first mate");
+    expect(turn).toMatchObject({
+      text: "Show me the next important card.",
+      spoken: true,
+      replaces: "ask-1",
+    });
+    broadcast({
+      type: "user_turn",
+      text: "Show me the next important card.",
+      spoken: true,
+      askId: "ask-2",
+    });
+    // The first part was withdrawn unread: its typed line answers no request.
+    broadcast({
+      type: "firstmate_reply",
+      text: m.shellLastTurnRevertedUnread(),
+      eligibility: "completed",
+      withdrawn: true,
+      askId: "ask-1",
+    });
+    broadcast({ type: "firstmate_reply", text: "The next card is in front.", askId: "ask-2" });
+    const outputs = () =>
+      standIn.received.flatMap((message) =>
+        message.type === "conversation.item.create" &&
+        (message.item as { type: string }).type === "function_call_output"
+          ? [message.item]
+          : [],
+      );
+    await until(() => outputs().length === 2, "both requests' results");
+    expect(outputs()).toEqual([
+      {
+        type: "function_call_output",
+        call_id: first,
+        output: coversEarlier("The next card is in front."),
+      },
+      { type: "function_call_output", call_id: whole, output: "The next card is in front." },
+    ]);
+    expect(spokenAnswers).toEqual([["ask-1", "ask-2"]]);
+    calls.end(callId);
+  });
+
+  it("replaces only a message this call's voice asked for, and only when the voice says so", async () => {
+    const earlier = await startCall();
+    standIn.askForWork("Show me the board.");
+    await until(() => asked[0], "the earlier call's request reaching the first mate");
+    calls.end(earlier);
+
+    const callId = await startCall();
+    standIn.askForWork("Show me the next important card.", true);
+    await until(() => asked[1], "the call's first request reaching the first mate");
+    standIn.askForWork("Start the release.");
+    await until(() => asked[2], "a new request reaching the first mate");
+
+    expect(asked.map((turn) => turn.replaces)).toEqual([undefined, undefined, undefined]);
     calls.end(callId);
   });
 
