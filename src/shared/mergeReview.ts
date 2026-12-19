@@ -104,8 +104,9 @@ export type MergeReview = {
    * the host put in the version sent, false when it put in a later push. A
    * merge found already merged has none, and neither has one an app older
    * than it stored, which `by` speaks for. `from` is where the branch stood
-   * before a merge that wrote several commits in a line, such as GitHub's
-   * rebase merge, so every commit from there to `sha` is the merge's.
+   * before a merge that landed several commits in a line, such as GitHub's
+   * rebase merge or GitLab's fast-forward merge, so every commit from there
+   * to `sha` is the merge's.
    */
   receipt?: {
     head: string;

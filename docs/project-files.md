@@ -116,6 +116,8 @@ In a project that lives only on the computer, a local merge lands every commit b
 On a plain Git host, the merge's push lands every commit between where the host's default branch stood just before the push and the head it sent: the merge approval's receipt names both commits (`MergeAnswer.from`, `MergeAuthorization.receipt.from`).
 On GitHub, a rebase merge lands every commit it wrote onto the default branch: the app reads where the default branch stood before it from the repository's activity, so the receipt names both commits, for the task's own pull request and a reviewed one alike (`MergeAnswer.from`, `MergeReview.receipt.from`).
 When GitHub does not list that merge within about two seconds, only the merge's last commit counts, and a change an earlier commit made waits for Apply.
+On GitLab, a merge without squash under the project's fast-forward merge method moves the default branch straight to the merge request's head: the receipt names that head and the start of the diff version GitLab merged, so every commit of that version counts, for the task's own merge request and a reviewed one alike (`MergeAnswer.from`, `MergeReview.receipt.from`).
+When GitLab's answer names no diff version for the merged head, only the head counts.
 A change merged outside the app, by someone else on the project's host, by hand before the app's merge, or pushed straight to the default branch, waits: Settings shows Before, After and Apply, and the rule runs its last applied text until the captain applies it.
 A default branch rewritten so it no longer holds the commit a rule runs also waits for Apply.
 A change that removes a rule's files deletes a draft at once and otherwise waits for Apply, which deletes the rule.
