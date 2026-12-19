@@ -770,6 +770,22 @@ export class TaskEventStore {
     return row ? fromRow(row) : undefined;
   }
 
+  /** `latestStopLine` of each of these tasks in one read; a task with none is left out. */
+  latestStopLines(taskIds: readonly string[]): Map<string, TaskEvent> {
+    if (taskIds.length === 0) return new Map();
+    // The inner statement is `latestStopLine`'s, unqualified as there, so the
+    // partial index's filter still matches it word for word.
+    const rows = prepared(
+      this.db,
+      // i18n-exempt: SQL, never shown to a person
+      `SELECT * FROM task_events WHERE id IN (
+         SELECT (SELECT id FROM task_events ${indexedBy(this.db, "task_events_stop_line")}
+                 WHERE task_id = asked.value AND ${STOP_LINE} ORDER BY at DESC, id DESC LIMIT 1)
+         FROM json_each(?) AS asked)`,
+    ).all(JSON.stringify(taskIds)) as Row[];
+    return new Map(rows.map((row) => [row.task_id, fromRow(row)]));
+  }
+
   latestAtForRef(taskId: string, kind: TaskEventKind, ref: string): number | undefined {
     const row = this.db
       .prepare("SELECT MAX(at) AS at FROM task_events WHERE task_id = ? AND kind = ? AND ref = ?")

@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "idle-ladder-read-ahead",
+      "reason": "Internal: the idle ladder's minute pass reads every live task's links, waits, live parts and stop lines ahead, one statement per kind, so on a record with about 1,500 live tasks its main-thread time on a Linux test computer drops from a 29.6 ms median to 22.3 ms; nothing a person sees changes, and that difference is not noticeable."
+    }
+  ]
+}
