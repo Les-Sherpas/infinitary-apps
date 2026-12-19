@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "board-cache-lean-closed-rows",
+      "kind": "improvement",
+      "area": "other",
+      "title": "The app uses less memory at rest when you have a long history of work",
+      "body": "The app keeps the task board's rows ready between updates. It no longer keeps the full brief, final report and change story of each task finished in the past week, since the board never shows them. A task's record still shows them in full. On a test record the size of a long-used home, the app's background used about 28 MB less memory at rest.",
+      "noPicture": "Nothing on screen changes: the board and every task's record look the same, and only the memory the app holds goes down.",
+      "noDocsSite": "No docs site page describes how much memory the app holds or how the task board keeps its rows.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
