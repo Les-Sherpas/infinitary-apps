@@ -4,10 +4,9 @@ import { createRequire } from "node:module";
  * Windows' saved search path: the machine's `Path` and then the person's, as
  * Windows builds them for a program started now. An installer that adds its
  * folder (WinGet, Scoop, Chocolatey, the Path editor in Settings) writes it
- * to the registry and tells the windows that are open; a program already
- * running, as Infinitary is after its window closes to the notification
- * area, keeps the `PATH` it started with, so only a fresh reading names the
- * new folder (`hostPath`, `hostEnv.ts`).
+ * to the registry; a program already running, as Infinitary is after its
+ * window closes to the notification area, keeps the `PATH` it started with,
+ * so only a fresh reading names the new folder (`hostPath`, `hostEnv.ts`).
  *
  * The reading is `CreateEnvironmentBlock` with the app's own token and
  * nothing inherited, the same block a new sign-in gets: the machine's and
