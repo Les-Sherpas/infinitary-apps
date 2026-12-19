@@ -8,6 +8,7 @@
  * environment and never in CI:
  *   OPENROUTER_API_KEY=… node scripts/live-voice-replay.ts --voice grok-openrouter --out <folder>
  *   OPENAI_API_KEY=… node scripts/live-voice-replay.ts --voice gpt-live,gpt-realtime --calls 1 --out <folder>
+ *   GEMINI_API_KEY=… node scripts/live-voice-replay.ts --voice gemini-2.5-native-audio,gemini-3.1-live --out <folder>
  *
  * `--test-call` holds the pick's test call alone. `--muted` mutes the caller
  * between requests, as Mute does. `--speech <folder>` keeps the spoken
@@ -21,9 +22,11 @@ import type { IncomingMessage } from "node:http";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 import type { Calls } from "../src/core/call/calls.ts";
+import type { LiveVoiceKeys, liveVoiceKeys } from "../src/core/call/liveVoiceKeys.ts";
 import type { LiveVoiceModels, LiveVoiceModelsOptions } from "../src/core/call/liveVoiceModels.ts";
 import type { Socket } from "../src/core/call/voiceSession.ts";
 import type { OpenAiVoice } from "../src/core/pi/openAiVoiceSocket.ts";
+import type { SecretBroker } from "../src/core/secrets/brokers.ts";
 import type { Card } from "../src/shared/cards.ts";
 import type { FmEvent } from "../src/shared/events.ts";
 import type { LiveVoicePick, LiveVoiceSettings } from "../src/shared/liveVoice.ts";
@@ -36,7 +39,7 @@ const OPENROUTER_URL = "wss://openrouter.ai/api/alpha/realtime";
 
 type Voice = {
   pick: LiveVoicePick;
-  key: "OPENROUTER_API_KEY" | "OPENAI_API_KEY";
+  key: "OPENROUTER_API_KEY" | "OPENAI_API_KEY" | "GEMINI_API_KEY";
   /** Opens an OpenAI voice through OpenRouter, under OpenRouter's name for it. */
   relay?: string;
   /** What OpenRouter wants worded otherwise in the messages the app's adapter sends. */
@@ -53,6 +56,15 @@ const VOICES: Record<string, Voice> = {
     key: "OPENAI_API_KEY",
   },
   "gpt-live": { pick: { source: "openai", model: "gpt-live-1.1" }, key: "OPENAI_API_KEY" },
+  // Gemini voices open as the app opens them: a one-session token from the key, then the token's own address.
+  "gemini-2.5-native-audio": {
+    pick: { source: "gemini", model: "gemini-2.5-flash-native-audio-latest" },
+    key: "GEMINI_API_KEY",
+  },
+  "gemini-3.1-live": {
+    pick: { source: "gemini", model: "gemini-3.1-flash-live-preview" },
+    key: "GEMINI_API_KEY",
+  },
   "gpt-realtime-openrouter": {
     pick: { source: "openai", model: "gpt-realtime-2.1" },
     key: "OPENROUTER_API_KEY",
@@ -100,9 +112,11 @@ const calls = CALLS.slice(0, args.calls ? Number(args.calls) : undefined);
 const keys = {
   OPENROUTER_API_KEY: process.env.OPENROUTER_API_KEY,
   OPENAI_API_KEY: process.env.OPENAI_API_KEY,
+  GEMINI_API_KEY: process.env.GEMINI_API_KEY,
 };
 delete process.env.OPENROUTER_API_KEY;
 delete process.env.OPENAI_API_KEY;
+delete process.env.GEMINI_API_KEY;
 const withoutKeys = (text: string) =>
   Object.values(keys).reduce<string>(
     (clean, key) => (key ? clean.replaceAll(key, "<key>") : clean),
@@ -122,6 +136,11 @@ const { openSocket } = await runner.import<typeof import("../src/core/call/voice
 const { openOpenAiVoiceSocket } = await runner.import<
   typeof import("../src/core/pi/openAiVoiceSocket.ts")
 >("/src/core/pi/openAiVoiceSocket.ts");
+
+const { liveVoiceKeys: keysWith, GEMINI_API_URL } = await runner.import<{
+  liveVoiceKeys: typeof liveVoiceKeys;
+  GEMINI_API_URL: string;
+}>("/src/core/call/liveVoiceKeys.ts");
 
 const { MUTE_TAIL_MS } = await runner.import<{ MUTE_TAIL_MS: number }>(
   "/src/renderer/src/call/callAudio.ts",
@@ -184,6 +203,35 @@ class ProtocolLog {
   }
 }
 
+/**
+ * The app's own Gemini key broker, with the key handed to it here instead of
+ * from Secrets, so each session's one-session token is asked for as a call asks.
+ */
+function geminiKeys(key: string): LiveVoiceKeys {
+  let broker: SecretBroker | undefined;
+  return keysWith({
+    secrets: {
+      shown: () => true,
+      keepHidden: async () => undefined,
+      forgetHidden: async () => false,
+      registerBroker: (registered) => {
+        broker = registered;
+      },
+      use: async ({ input }) => {
+        const prepared = await broker?.prepare(input);
+        if (!prepared) return { state: "unavailable" };
+        return { state: "completed", result: await prepared.run({ key: Buffer.from(key) }) };
+      },
+    },
+    settings: {
+      getLiveVoiceKey: () => "replay",
+      readLiveVoiceKeys: () => ["replay"],
+      setLiveVoiceKey: () => {},
+    },
+    url: GEMINI_API_URL,
+  });
+}
+
 function modelsFor(voice: Voice, log: ProtocolLog, usage: unknown[]): LiveVoiceModels {
   const key = keys[voice.key] ?? (args.url ? "stand-in" : undefined);
   if (!key) throw new Error(`Set ${voice.key} first`);
@@ -201,7 +249,12 @@ function modelsFor(voice: Voice, log: ProtocolLog, usage: unknown[]): LiveVoiceM
         refusals = next;
       },
     },
-    keys: { available: () => false } as LiveVoiceModelsOptions["keys"],
+    keys:
+      voice.key === "GEMINI_API_KEY" && !args.url
+        ? geminiKeys(key)
+        : voice.key === "GEMINI_API_KEY"
+          ? ({ token: async () => ({ ok: true, value: "stand-in" }) } as LiveVoiceKeys)
+          : ({ available: () => false } as LiveVoiceKeys),
     grokAccounts: () => [],
     bindGrok: () => Promise.reject(new Error("no sign-in here")),
     bedrock: {
@@ -232,7 +285,7 @@ function modelsFor(voice: Voice, log: ProtocolLog, usage: unknown[]): LiveVoiceM
       key: async () => key,
       ...(args.url ? { url: args.url } : {}),
     },
-    geminiUrl: "http://127.0.0.1:9",
+    geminiUrl: args.url ? args.url.replace(/^ws/, "http") : GEMINI_API_URL,
     openSocket: (url, headers) => log.watch(openSocket(url, headers)),
     recordUsage: (used) => usage.push(used.usage),
   };
