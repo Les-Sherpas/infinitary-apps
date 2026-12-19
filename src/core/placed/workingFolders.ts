@@ -30,9 +30,14 @@ export async function prefixesOf(folders: readonly string[]): Promise<string[]> 
   return [...prefixes];
 }
 
-/** The path is one of the folders or inside one; Windows' paths compare without case, as it names them. */
+/** How paths compare under `separator`: Windows' without case, as it names them. */
+export function pathFold(separator: string): (text: string) => string {
+  return separator === "\\" ? (text) => text.toLowerCase() : (text) => text;
+}
+
+/** The path is one of the folders or inside one. */
 export function under(path: string, prefixes: readonly string[], separator: string = sep): boolean {
-  const fold = separator === "\\" ? (text: string) => text.toLowerCase() : (text: string) => text;
+  const fold = pathFold(separator);
   const folded = fold(path);
   return prefixes.some((prefix) => {
     const at = fold(prefix);
