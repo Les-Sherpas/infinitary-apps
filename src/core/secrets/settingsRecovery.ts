@@ -1,5 +1,6 @@
+import * as m from "@shared/i18n/messages.generated";
 import { SECRETS_RECOVERY_WORDS } from "@shared/secrets";
-import type { HostSecretsRecovery } from "../host";
+import type { HostSecretsRecovery, RecoveryNoPicker } from "../host";
 import type { ProtectedSecrets, RecoveryRestore } from "./protected";
 import type { RecoveryFiles } from "./recoveryArchive";
 import type { SecretRequests } from "./requests";
@@ -22,6 +23,13 @@ export type RecoveryHost = {
   /** Earlier offers no longer apply once the home is replaced, and the next read reopens. */
   homeReplaced: () => void;
 };
+
+/** Why no recovery file was chosen, in the words Settings says. */
+function noPicker(reason: RecoveryNoPicker | undefined): string {
+  if (reason === "no-window") return m.secretsRecoveryNoWindow();
+  if (reason === "old-window") return m.secretsRecoveryOldWindow();
+  return SECRETS_RECOVERY_WORDS.cancelled;
+}
 
 /**
  * Backup, restore and Start over (docs/secrets.md, "Recovery boundary",
@@ -58,16 +66,17 @@ export class SecretsRecovery {
       if (kind === "backup-recovery") {
         const writer = await files.chooseSave();
         this.host.say(
-          writer
+          typeof writer === "function"
             ? SECRETS_RECOVERY_WORDS.save[await owner.protected.backupRecovery(writer)]
-            : SECRETS_RECOVERY_WORDS.cancelled,
+            : noPicker(writer),
         );
       } else {
-        selected = await files.chooseRestore();
-        if (!selected) {
-          this.host.say(SECRETS_RECOVERY_WORDS.cancelled);
+        const chosen = await files.chooseRestore();
+        if (chosen === undefined || typeof chosen === "string") {
+          this.host.say(noPicker(chosen));
           return;
         }
+        selected = chosen;
         restoring = true;
         const result = await owner.protected.restoreRecovery(selected, () =>
           owner.requests.pauseForRecovery(),

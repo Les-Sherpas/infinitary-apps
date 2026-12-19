@@ -94,6 +94,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | feedback (/feedback, to Infinitary's maker) | comentarios | Plural: "Enviar comentarios"; a comment on a card part stays "comentario" in the singular. |
 | fetch (a server's list of models) | obtener | "Obtener del servidor", "Obteniendo…". |
 | file (to the backlog) | anotar | "Por qué se anotó"; only for the backlog, never for work that starts now. |
+| file picker (the computer's own) | selector de archivos | The system window for choosing a file, as Save encrypted backup and Restore from backup open it. |
 | fingerprint (a computer's key) | huella digital |  |
 | first mate | primer oficial | The ship's officer who is second-in-command; a common noun, lowercase: "tu primer oficial", "Primer oficial" only as a short label; "oficial" alone in the thread's short author tag. |
 | first-mate guide (a runbook's guidance for the first mate) | guía del primer oficial | Feminine; "guías" as the card's consent rows already say. |

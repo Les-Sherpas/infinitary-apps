@@ -5425,6 +5425,8 @@
     <string name="secretsPcNotSetUp">This PC does not approve Secrets uses. To set it up, turn on Approves secret uses on its row in Settings, Devices, then confirm it on %1$s.</string>
     <string name="secretsPcSaveOnHome">Save a decision on %1$s. This PC can allow only this time.</string>
     <string name="secretsPcSaveOnHomeTask">Save a decision on %1$s. This PC can allow only this time or for this task.</string>
+    <string name="secretsRecoveryNoWindow">No file picker opened because Infinitary\'s window is closed. Open it, then try again. Nothing changed.</string>
+    <string name="secretsRecoveryOldWindow">Infinitary\'s window is from an older version and cannot open these file pickers. Quit Infinitary and open it again, then try again. Nothing changed.</string>
     <string name="secretsRowsAllow">Allow</string>
     <string name="secretsRowsAlways">Each ticked run exactly, from any task, until removed in Settings</string>
     <string name="secretsRowsAskedBy">Task: %1$s</string>

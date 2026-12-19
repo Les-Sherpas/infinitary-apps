@@ -151471,6 +151471,49 @@
                 "properties": {
                   "kind": {
                     "type": "string",
+                    "const": "secrets-recovery"
+                  },
+                  "paths": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "archive": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "key": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "required": [
+                          "archive",
+                          "key"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "string",
+                        "enum": [
+                          "cancelled",
+                          "no-window"
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "kind",
+                  "paths"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
                     "const": "failed"
                   },
                   "message": {
@@ -194174,6 +194217,26 @@
                   "kind",
                   "panelId",
                   "theme"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "secrets-recovery"
+                  },
+                  "step": {
+                    "type": "string",
+                    "enum": [
+                      "save",
+                      "restore"
+                    ]
+                  }
+                },
+                "required": [
+                  "kind",
+                  "step"
                 ]
               }
             ]

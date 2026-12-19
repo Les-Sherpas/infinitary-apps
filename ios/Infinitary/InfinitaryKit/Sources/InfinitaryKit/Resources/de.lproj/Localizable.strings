@@ -4618,6 +4618,8 @@
 "secretsPcNotSetUp" = "Dieser PC gibt keine Geheimnisse frei. Schalte dazu in seiner Zeile unter Einstellungen, Geräte die Option Gibt Geheimnisse frei ein und bestätige es dann auf %1$@.";
 "secretsPcSaveOnHome" = "Speichere eine Entscheidung auf %1$@. Dieser PC kann nur für dieses Mal erlauben.";
 "secretsPcSaveOnHomeTask" = "Speichere eine Entscheidung auf %1$@. Dieser PC kann nur für dieses Mal oder für diese Aufgabe erlauben.";
+"secretsRecoveryNoWindow" = "Es hat sich keine Dateiauswahl geöffnet, weil das Fenster von Infinitary geschlossen ist. Öffne es und versuche es dann erneut. Nichts wurde geändert.";
+"secretsRecoveryOldWindow" = "Das Fenster von Infinitary stammt aus einer älteren Version und kann diese Dateiauswahl nicht öffnen. Beende Infinitary, öffne es erneut und versuche es dann noch einmal. Nichts wurde geändert.";
 "secretsRowsAllow" = "Erlauben";
 "secretsRowsAlways" = "Genau jeder angehakte Lauf, aus jeder Aufgabe, bis du ihn in den Einstellungen entfernst";
 "secretsRowsAskedBy" = "Aufgabe: %1$@";

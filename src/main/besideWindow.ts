@@ -113,6 +113,10 @@ export type BesideOptions = {
   presence: HostPresence;
   /** This program's own file picker, over its window. */
   chooseFiles: (options: { multiple: boolean }) => Promise<string[]>;
+  /** This program's own pickers for a Secrets backup's or restore's two files, over its window (`chooseSecretRecoveryPaths`). */
+  chooseRecoveryPaths?: (
+    step: "save" | "restore",
+  ) => Promise<{ archive: string; key: string } | "cancelled" | "no-window">;
   /** A picture of one panel as this program's window draws it (`HostPanelCapture`). */
   capturePanel?: HostPanelCapture["capturePanel"];
   /**
@@ -825,7 +829,14 @@ export class BesideWindow {
         answer = { kind: "update", status: await this.ownUpdate(ask) };
       else if (ask.kind === "capture-panel")
         answer = { kind: "capture-panel", picture: await this.panelPicture(ask) };
-      else answer = { kind: "choose-files", paths: await chooseFiles({ multiple: ask.multiple }) };
+      else if (ask.kind === "secrets-recovery") {
+        const choose = this.options.beside.chooseRecoveryPaths;
+        answer = {
+          kind: "secrets-recovery",
+          paths: choose ? await choose(ask.step) : "no-window",
+        };
+      } else
+        answer = { kind: "choose-files", paths: await chooseFiles({ multiple: ask.multiple }) };
     } catch (error) {
       answer = { kind: "failed", message: (error as Error).message };
     }

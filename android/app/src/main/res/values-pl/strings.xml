@@ -5827,6 +5827,8 @@
     <string name="secretsPcNotSetUp">Ten komputer nie zatwierdza użyć sekretów. Aby to ustawić, włącz „Zatwierdza użycia sekretów” w jego wierszu w sekcji Ustawienia → Urządzenia, a potem potwierdź to na komputerze %1$s.</string>
     <string name="secretsPcSaveOnHome">Decyzję zapiszesz na komputerze %1$s. Ten komputer może zezwolić tylko tym razem.</string>
     <string name="secretsPcSaveOnHomeTask">Decyzję zapiszesz na komputerze %1$s. Ten komputer może zezwolić tylko tym razem albo dla tego zadania.</string>
+    <string name="secretsRecoveryNoWindow">Nie otworzyło się okno wyboru plików, bo okno Infinitary jest zamknięte. Otwórz je i spróbuj ponownie. Nic się nie zmieniło.</string>
+    <string name="secretsRecoveryOldWindow">Okno Infinitary pochodzi ze starszej wersji i nie może otworzyć tych okien wyboru plików. Zamknij Infinitary, otwórz je ponownie i spróbuj jeszcze raz. Nic się nie zmieniło.</string>
     <string name="secretsRowsAllow">Zezwól</string>
     <string name="secretsRowsAlways">Dokładnie każde zaznaczone uruchomienie, z dowolnego zadania, do czasu usunięcia w Ustawieniach</string>
     <string name="secretsRowsAskedBy">Zadanie: %1$s</string>

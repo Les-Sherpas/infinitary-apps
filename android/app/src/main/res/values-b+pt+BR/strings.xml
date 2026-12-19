@@ -5626,6 +5626,8 @@
     <string name="secretsPcNotSetUp">Este PC não aprova usos de segredos. Para configurar, ative Aprova usos de segredos na linha dele em Ajustes, Dispositivos, e depois confirme em %1$s.</string>
     <string name="secretsPcSaveOnHome">Salve uma decisão em %1$s. Este PC só pode permitir desta vez.</string>
     <string name="secretsPcSaveOnHomeTask">Salve uma decisão em %1$s. Este PC só pode permitir desta vez ou nesta tarefa.</string>
+    <string name="secretsRecoveryNoWindow">Nenhum seletor de arquivos abriu porque a janela do Infinitary está fechada. Abra-a e tente novamente. Nada mudou.</string>
+    <string name="secretsRecoveryOldWindow">A janela do Infinitary é de uma versão mais antiga e não consegue abrir esses seletores de arquivos. Feche o Infinitary, abra-o de novo e tente novamente. Nada mudou.</string>
     <string name="secretsRowsAllow">Permitir</string>
     <string name="secretsRowsAlways">Cada execução marcada exata, de qualquer tarefa, até você remover nos Ajustes</string>
     <string name="secretsRowsAskedBy">Tarefa: %1$s</string>

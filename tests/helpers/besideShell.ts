@@ -206,6 +206,12 @@ export function besideShell(
     dock: [] as boolean[],
     startAtLogin: false,
     picked: ["/home/kai/report.pdf"],
+    /** What this program's Secrets recovery pickers choose, and each step they were asked for. */
+    recoveryPicked: {
+      archive: "/home/kai/Secrets.infinitary-recovery",
+      key: "/media/kai/USB/Secrets.infinitary-recovery-key",
+    } as { archive: string; key: string } | "cancelled" | "no-window",
+    recoverySteps: [] as ("save" | "restore")[],
     notified: [] as { title: string; body: string }[],
   };
   /** The command's starter (docs/run.md, "The window starts it"), and Stop's signals. */
@@ -249,6 +255,10 @@ export function besideShell(
         setShowInDock: (visible) => program.dock.push(visible),
       },
       chooseFiles: async () => program.picked,
+      chooseRecoveryPaths: async (step) => {
+        program.recoverySteps.push(step);
+        return program.recoveryPicked;
+      },
       installsUpdates: options.installsUpdates ?? false,
       programReplaced: () => command.programReplaced,
       ...(options.starts ? { starter } : {}),

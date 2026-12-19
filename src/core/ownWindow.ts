@@ -8,10 +8,12 @@ import {
 } from "@shared/ownWindow";
 import type { BrowserViewer } from "./browser/browserViews";
 import { contractChange, listsChange } from "./connection/contractChanges";
-import type { HostPanelShot } from "./host";
+import type { HostPanelShot, RecoveryNoPicker, RecoveryPaths } from "./host";
 
 /** The window photographs a panel for its first mate (`window-panel-capture.md`). */
 const WINDOW_PANEL_CAPTURE = contractChange("window-panel-capture");
+/** The window chooses Secrets recovery files for its first mate (`window-secret-recovery.md`). */
+const WINDOW_SECRET_RECOVERY = contractChange("window-secret-recovery");
 /** The window checks for updates and changes the channel for its first mate (`home-update-check.md`). */
 const WINDOW_UPDATE_CHECK = contractChange(HOME_UPDATE_CHECKS);
 
@@ -129,6 +131,29 @@ export class OwnWindow {
       width: picture.width,
       height: picture.height,
     };
+  }
+
+  /**
+   * The paths the window's own pickers chose for a Secrets backup (`save`) or
+   * restore (`restore`), or `undefined` when the person closed one. With no
+   * window to show them, or one from before it could, no picker opens. The
+   * person may take their time, so no wait bounds it; a window that leaves
+   * ends it as having none.
+   */
+  async chooseRecoveryPaths(
+    step: "save" | "restore",
+  ): Promise<RecoveryPaths | RecoveryNoPicker | undefined> {
+    if (!this.window) return "no-window";
+    if (!listsChange(this.window.changes, WINDOW_SECRET_RECOVERY)) return "old-window";
+    let paths: AnswerOf<"secrets-recovery">["paths"];
+    try {
+      ({ paths } = await this.ask({ kind: "secrets-recovery", step }));
+    } catch (error) {
+      // A window that left forgot itself before its asks ended.
+      if (!this.window) return "no-window";
+      throw error;
+    }
+    return paths === "cancelled" ? undefined : paths;
   }
 
   /** The window's answer to one ask; an answer to none, or of another kind, changes nothing. */
