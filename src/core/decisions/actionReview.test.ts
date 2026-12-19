@@ -29,10 +29,9 @@ describe("the reviewer's question", () => {
   it("is the bytes the evals scored at its version", () => {
     const bytes = JSON.stringify(ACTION_REVIEW_QUESTION);
     const digest = createHash("sha256").update(bytes).digest("hex").slice(0, 16);
-    // Raise ACTION_REVIEW_QUESTION_VERSION and re-run the evals before changing this.
-    // The digest moved without a new version once, when `promptCache` joined
-    // the object (issue #2123): the served words stayed ar1's, and the evals
-    // were re-run with the client writing five minutes.
+    // Raise ACTION_REVIEW_QUESTION_VERSION and re-run the evals before changing
+    // the served words; a field the model is never served, such as
+    // `promptCache`, moves this digest and keeps the version.
     expect({ version: ACTION_REVIEW_QUESTION_VERSION, digest }).toEqual({
       version: "ar1",
       digest: "d4e9cf1b0e4d1bed",
