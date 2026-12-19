@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "steer-pictures-after-restart",
+      "kind": "fix",
+      "area": "crewmates",
+      "title": "Pictures still on their way reach the crewmate after a restart",
+      "body": "When a message to a crewmate carries more than four pictures, or files it cannot read in place, the rest are copied into its task's folder before it reads the message. If the app quit or crashed before those copies were done, the crewmate read that the pictures had not arrived. The app now makes those copies again at its next start, before the crewmate reads anything new, so it gets every picture and file. A task on a computer that is away gets them once that computer is back.",
+      "noPicture": "Nothing on screen changes: the crewmate reads the same message, now with every picture named.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
