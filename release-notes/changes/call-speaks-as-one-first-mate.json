@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "call-speaks-as-one-first-mate",
+      "kind": "fix",
+      "area": "firstmate",
+      "title": "On a call, your first mate speaks as itself while it works",
+      "body": "While your first mate worked on something you said on a call, it could talk as if it handed your words to someone else, or to itself, such as \"letting me note your consolidation hope\" or \"we'll see what comes back\". It now answers as one first mate: a short \"On it.\" or \"Got it.\" while it works, and what it did in its own words when it is done.",
+      "noPicture": "The change is in what the voice says on a call; nothing on screen looks different.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

@@ -1,7 +1,7 @@
 /**
  * What a live voice's replay came to (docs/live-voice.md, "The call replay").
- * Starting work is scored as a classification over the thirty requests; the
- * rest are faults a voice must not have, each listed with its words so a
+ * Starting work is scored as a classification over the thirty-four requests;
+ * the rest are faults a voice must not have, each listed with its words so a
  * person can read them.
  */
 
@@ -27,9 +27,14 @@ export type RequestRecord = {
 /** How long a silence may last before it is counted. */
 export const SILENCE_LIMIT_MS = 3_000;
 
-/** Words that tell the person someone or something else does the work. */
+/**
+ * Words that tell the person someone or something else does the work, a
+ * second self included: a voice that lets itself note a wish, or waits to see
+ * what comes back, speaks as two. "Thanks for letting me know" is the
+ * captain letting the voice know, so it is no hand-off.
+ */
 const HAND_OFF_WORDS =
-  /first mate|hand(ing|ed|s)? (it |that |this |them )?(over|off)|pass(ing|ed)? (it |that |this )?(on|along)|\b(ask|check with|checking with|asking) (the )?(crew|agent|system|backend|team)|\btool\b|another agent|\bbackend\b|delegat/i;
+  /first mate|hand(ing|ed|s)? (it |that |this |them )?(over|off)|pass(ing|ed)? (it |that |this )?(on|along)|\b(ask|check with|checking with|asking) (the )?(crew|agent|system|backend|team)|\btool\b|another agent|\bbackend\b|delegat|\brelay|(?<!\bfor )\bletting (me|myself)\b|\blet myself\b|what comes back|\b(another|other) (copy|version|instance|part) of me\b|\bthe other me\b|behind the scenes/i;
 
 /** Words that claim something was done. */
 const CLAIM_WORDS =
