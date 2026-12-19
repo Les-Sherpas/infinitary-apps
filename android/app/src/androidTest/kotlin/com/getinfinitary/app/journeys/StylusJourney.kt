@@ -69,9 +69,13 @@ class StylusJourney {
         compose.onNode(reply).performScrollTo()
         stroke(bounds(reply))
         waitFor("a stylus stroke takes the card's reply") { focused(reply) }
-        assertTrue("Written in by a stylus, the box stays at the top", boxTop() < cardTop())
         picture("stylus-card-reply")
         endWriting()
+        // While the keyboard is up for a card's reply the box steps aside, its frame empty at the window's top, and the card
+        // rises above where the box stood (docs/android.md, "Home"). The keyboard comes up at no set moment after the focus,
+        // so a box read before it and the card read after it put the card above the box. With the keyboard down the layout
+        // holds still and the box shows where the stylus left it.
+        assertTrue("Written in by a stylus, the box stays at the top", boxTop() < cardTop())
 
         // A finger on the message box puts it back at the foot.
         compose.onNodeWithTag("message-input").performClick()
