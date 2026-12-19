@@ -577,6 +577,7 @@
   "cardRecordYouSaid": "Vous avez dit",
   "cardReplyHint": "quelque chose à ajouter ?",
   "cardRequiredActionCrewBrowser": "Le faire dans le navigateur de l’équipage",
+  "cardRequiredActionMergedApart": "{task} a été fusionnée dans {project} et le reste du travail dans {rest}, donc aucun tag ne contiendra tout.",
   "cardRequiredActionNothingMerged": "{task} s'est fermée sans fusion, donc aucun tag ne contiendra son travail.",
   "cardRequiredActionTagFound": "Le tag {tag} contient le travail qu'attendait cette étape.",
   "cardRequiredActionTerminalClosed": "Rien ne s’est exécuté : le terminal s’est fermé avant que vous appuyiez sur Retour.",

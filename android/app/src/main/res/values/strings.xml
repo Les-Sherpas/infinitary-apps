@@ -1247,6 +1247,7 @@
     <string name="cardRecordYouSaid">You said</string>
     <string name="cardReplyHint">anything to add?</string>
     <string name="cardRequiredActionCrewBrowser">Do it in the crew\'s browser</string>
+    <string name="cardRequiredActionMergedApart">%3$s merged in %1$s and the rest of the work in %2$s, so no one tag will hold all of it.</string>
     <string name="cardRequiredActionNothingMerged">%1$s closed without merging, so no tag will hold its work.</string>
     <string name="cardRequiredActionTagFound">%1$s holds the work this step waited for.</string>
     <string name="cardRequiredActionTerminalClosed">Nothing ran: the terminal closed before you pressed Return.</string>
@@ -8706,6 +8707,8 @@
     <string name="taskQueueWaitSince">%2$s · since %1$s</string>
     <string name="taskQueueWaitSinceUnrecorded">%1$s · start of wait not recorded</string>
     <string name="taskQueueWaitTag">Waiting for a tag holding %1$s</string>
+    <string name="taskQueueWaitTagApart">Cannot start by itself: no one tag holds work merged in more than one project (%1$s; the rest in %2$s)</string>
+    <string name="taskQueueWaitTagApartIn">%2$s in %1$s</string>
     <string name="taskRecordCrashHeldGuidance">Its turn may be what brought the app down, so the app stopped running it and keeps its message. Your first mate is choosing whether to steer it, restart it in a new conversation or move it to another model.</string>
     <string name="taskRecordCrashHeldNote">Held, not carried on, because the app stopped unexpectedly twice during its turn.</string>
     <string name="taskRecordCrewRefusedNote">Your first mate read this task\'s report as %1$s refusing its account. That account takes no new crew work, and crew work already on it waits, until you resume it.</string>

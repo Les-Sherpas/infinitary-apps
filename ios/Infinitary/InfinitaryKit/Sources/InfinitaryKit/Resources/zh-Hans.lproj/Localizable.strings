@@ -1004,6 +1004,7 @@
 "cardRecordYouSaid" = "你说了";
 "cardReplyHint" = "还有要补充的吗？";
 "cardRequiredActionCrewBrowser" = "在船员的浏览器中完成";
+"cardRequiredActionMergedApart" = "%3$@ 合并到了 %1$@，其余工作合并到了 %2$@，因此不会有一个标签包含全部工作。";
 "cardRequiredActionNothingMerged" = "%1$@ 未合并就已关闭，因此不会有标签包含它的工作。";
 "cardRequiredActionTagFound" = "标签 %1$@ 已包含此步骤等待的工作。";
 "cardRequiredActionTerminalClosed" = "什么都没有运行：在你按下 Return 键之前终端已关闭。";
@@ -7607,6 +7608,8 @@
 "taskQueueWaitSince" = "%2$@ · 自 %1$@ 起";
 "taskQueueWaitSinceUnrecorded" = "%1$@ · 未记录等待开始时间";
 "taskQueueWaitTag" = "正在等待包含 %1$@ 的标签";
+"taskQueueWaitTagApart" = "无法自行开始：没有一个标签能包含合并到多个项目中的工作（%1$@；其余在 %2$@）";
+"taskQueueWaitTagApartIn" = "%2$@ 在 %1$@";
 "taskRecordCrashHeldGuidance" = "可能正是这个回合让应用停止了，所以应用不再运行它，并保留它的消息。你的大副正在选择是给它指引、在新对话中重新开始，还是换到另一个模型。";
 "taskRecordCrashHeldNote" = "已暂停而未继续，因为应用在它的回合中意外停止了两次。";
 "taskRecordCrewRefusedNote" = "你的大副把这个任务的报告理解为 %1$@ 拒绝了它的账户。在你恢复之前，这个账户不会开始新的乘组工作，已在其上的乘组工作也会等待。";

@@ -94,6 +94,8 @@
   "taskQueueWaitSince": "{wait} · since {since}",
   "taskQueueWaitSinceUnrecorded": "{wait} · start of wait not recorded",
   "taskQueueWaitTag": "Waiting for a tag holding {tasks}",
+  "taskQueueWaitTagApart": "Cannot start by itself: no one tag holds work merged in more than one project ({apart}; the rest in {project})",
+  "taskQueueWaitTagApartIn": "{tasks} in {project}",
   "taskRecordCrashHeldGuidance": "Its turn may be what brought the app down, so the app stopped running it and keeps its message. Your first mate is choosing whether to steer it, restart it in a new conversation or move it to another model.",
   "taskRecordCrashHeldNote": "Held, not carried on, because the app stopped unexpectedly twice during its turn.",
   "taskRecordCrewRefusedNote": "Your first mate read this task's report as {provider} refusing its account. That account takes no new crew work, and crew work already on it waits, until you resume it.",

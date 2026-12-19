@@ -606,6 +606,7 @@
   "cardRecordYouSaid": "Вы сказали",
   "cardReplyHint": "что-нибудь добавить?",
   "cardRequiredActionCrewBrowser": "Сделать в браузере экипажа",
+  "cardRequiredActionMergedApart": "Задача «{task}» слита в {project}, а остальная работа — в {rest}, поэтому ни один тег не будет содержать её целиком.",
   "cardRequiredActionNothingMerged": "Задача «{task}» закрыта без слияния, поэтому её работа не войдёт ни в один тег.",
   "cardRequiredActionTagFound": "Тег {tag} содержит работу, которой ждал этот шаг.",
   "cardRequiredActionTerminalClosed": "Ничего не выполнено: терминал закрылся до того, как вы нажали Return.",

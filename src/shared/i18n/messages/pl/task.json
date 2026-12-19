@@ -98,6 +98,8 @@
   "taskQueueWaitSince": "{wait} · od {since}",
   "taskQueueWaitSinceUnrecorded": "{wait} · nie zapisano początku oczekiwania",
   "taskQueueWaitTag": "Czeka na tag obejmujący: {tasks}",
+  "taskQueueWaitTagApart": "Nie uruchomi się samo: żaden pojedynczy tag nie obejmuje pracy scalonej w więcej niż jednym projekcie ({apart}; reszta w {project})",
+  "taskQueueWaitTagApartIn": "{tasks} w {project}",
   "taskRecordCrashHeldGuidance": "Możliwe, że to jego tura spowodowała awarię aplikacji, więc aplikacja przestała ją wykonywać i zachowuje jej wiadomość. Twój pierwszy oficer wybiera, czy nią pokierować, uruchomić ją ponownie w nowej rozmowie, czy przenieść na inny model.",
   "taskRecordCrashHeldNote": "Zablokowane, a nie kontynuowane, ponieważ aplikacja dwukrotnie nieoczekiwanie przestała działać podczas jego tury.",
   "taskRecordCrewRefusedNote": "Twój pierwszy oficer odczytał raport tego zadania jako odmowę obsługi konta przez dostawcę {provider}. To konto nie przyjmuje nowej pracy załogi, a praca załogi, która już na nim jest, czeka, dopóki go nie wznowisz.",

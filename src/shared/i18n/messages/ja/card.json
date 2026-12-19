@@ -519,6 +519,7 @@
   "cardRecordYouSaid": "あなたの発言",
   "cardReplyHint": "補足があれば",
   "cardRequiredActionCrewBrowser": "乗組員のブラウザーで行う",
+  "cardRequiredActionMergedApart": "{task} は {project} に、残りの作業は {rest} にマージされたため、すべてを含むタグはできません。",
   "cardRequiredActionNothingMerged": "{task} はマージされずに閉じたため、その作業を含むタグはできません。",
   "cardRequiredActionTagFound": "タグ {tag} に、このステップが待っていた作業が含まれています。",
   "cardRequiredActionTerminalClosed": "何も実行されませんでした。Return キーを押す前にターミナルが閉じられました。",
