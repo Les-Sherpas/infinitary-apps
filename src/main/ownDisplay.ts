@@ -3,9 +3,11 @@ import { randomBytes } from "node:crypto";
 import {
   accessSync,
   constants,
+  linkSync,
   lstatSync,
   mkdirSync,
   readFileSync,
+  renameSync,
   rmSync,
   writeFileSync,
 } from "node:fs";
@@ -46,6 +48,9 @@ const XVFB_SAID_KEPT = 16_384;
 const XVFB_SAID_LINE = 300;
 
 const AUTH_FILE = "display.auth";
+
+/** The length of an MIT-MAGIC-COOKIE-1, in bytes. */
+const KEY_BYTES = 16;
 
 /** Where Xvfb makes its socket file, a path built into it. */
 const X_SOCKET_DIR = "/tmp/.X11-unix";
@@ -99,9 +104,7 @@ export async function startOwnDisplay(options: {
   if (!xvfb) return { kind: "no-xvfb" };
   mkdirSync(options.dataDir, { recursive: true, mode: 0o700 });
   const auth = join(options.dataDir, AUTH_FILE);
-  // A fresh key each start, only this user's to read.
-  rmSync(auth, { force: true });
-  writeFileSync(auth, xauthority(randomBytes(16)), { mode: 0o600, flag: "wx" });
+  keepDisplayKey(auth);
   const claimed = await claimFreeDisplay();
   if (!claimed) return { kind: "no-free-display" };
   // Xvfb runs under a small keeper in a session of its own, which ends it
@@ -186,6 +189,53 @@ export async function startOwnDisplay(options: {
   env.XAUTHORITY = auth;
   setWorkDisplay({ display, session });
   return { kind: "started", display, stop };
+}
+
+/**
+ * The work folder's display key, made by the first start that finds none and
+ * read by every start after it. Work modes start on one folder together - the
+ * run beside the controller the home's SSH connection starts, or an update
+ * beside both (INF-15783). A start that removed the file and created it
+ * exclusively would throw when another start created it in between, and the
+ * work mode would then stay running without a word; a key made afresh at each
+ * start would also replace the one another's Xvfb loaded, which an X server
+ * reads again only when the file's modification second changes, so that work
+ * mode's later connections in the same second would be refused.
+ * The key is written whole beside the file and linked into place, so a start
+ * racing another never reads half of one and never fails on the other's file;
+ * a file that is not a whole key of this user's alone, such as one cut short by
+ * a crash, is replaced.
+ */
+function keepDisplayKey(auth: string): void {
+  if (keptKey(auth)) return;
+  const part = `${auth}.${process.pid}.part`;
+  writeFileSync(part, xauthority(randomBytes(KEY_BYTES)), { mode: 0o600 });
+  try {
+    linkSync(part, auth);
+  } catch {
+    // Another start linked its key first, which this one then reads, or the
+    // folder takes no links.
+    if (!keptKey(auth)) renameSync(part, auth);
+  } finally {
+    rmSync(part, { force: true });
+  }
+}
+
+/** Whether `auth` is a whole key in `xauthority`'s format, a file only this user may read. */
+function keptKey(auth: string): boolean {
+  try {
+    const file = lstatSync(auth);
+    if (!file.isFile() || file.uid !== process.getuid?.() || (file.mode & 0o077) !== 0)
+      return false;
+    const entry = readFileSync(auth);
+    const blank = xauthority(Buffer.alloc(KEY_BYTES));
+    return (
+      entry.length === blank.length &&
+      entry.subarray(0, blank.length - KEY_BYTES).equals(blank.subarray(0, -KEY_BYTES))
+    );
+  } catch {
+    return false;
+  }
 }
 
 /**

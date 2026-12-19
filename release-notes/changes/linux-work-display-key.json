@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "linux-work-display-key",
+      "kind": "fix",
+      "area": "devices",
+      "title": "A Linux computer you added by its address no longer drops its work as it starts",
+      "body": "On a Linux computer you added by its address, its work and the connection your computer keeps to it often start together, such as after an update. One of them could stop as it started without saying why, and the computer stayed out of reach until its work was started again. Both now start.",
+      "noPicture": "Your devices looks the same; the computer stays in reach instead of dropping out for a while.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": [
+    {
+      "id": "run-work-command-records",
+      "reason": "Test-only: a failed work-mode journey keeps each command's output, how it ended and its work log beside its trace."
+    }
+  ]
+}

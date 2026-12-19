@@ -1,4 +1,5 @@
 import { spawnSync } from "node:child_process";
+import { randomBytes } from "node:crypto";
 import {
   chmodSync,
   existsSync,
@@ -6,31 +7,47 @@ import {
   mkdirSync,
   readFileSync,
   rmSync,
+  statSync,
   symlinkSync,
+  utimesSync,
   writeFileSync,
 } from "node:fs";
-import { connect, createServer, type Server } from "node:net";
-import { join } from "node:path";
+import { connect, createServer, type Server, type Socket } from "node:net";
+import { dirname, join } from "node:path";
 import { findOnPath } from "@core/userBin";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../tests/helpers/scratchDirs";
-import { type OwnDisplayStart, startOwnDisplay } from "./ownDisplay";
+import { type OwnDisplayStart, startOwnDisplay, xauthority } from "./ownDisplay";
 
 // /tmp is sticky: only a file's owner may remove it there, and the system refuses everyone else
 // with EPERM. A test runs as one user, so these paths stand in for another user's files.
 const othersFiles = vi.hoisted(() => new Set<string>());
+// Another work mode's start on the same folder writing its key at `at` in the instant this one
+// has cleared the way for its own: once the old file is removed, or just before its key is linked.
+const otherStart = vi.hoisted(() => ({ at: null as string | null, key: Buffer.alloc(0) }));
 vi.mock("node:fs", async (importOriginal) => {
   const fs = await importOriginal<typeof import("node:fs")>();
+  const otherStartWrites = (path: string) => {
+    if (path !== otherStart.at) return;
+    otherStart.at = null;
+    fs.writeFileSync(path, otherStart.key, { mode: 0o600 });
+  };
   const rmSync = ((...args: Parameters<typeof fs.rmSync>) => {
     const path = String(args[0]);
-    if (!othersFiles.has(path)) return fs.rmSync(...args);
-    throw Object.assign(new Error(`EPERM: operation not permitted, rm '${path}'`), {
-      code: "EPERM",
-      syscall: "rm",
-      path,
-    });
+    if (othersFiles.has(path))
+      throw Object.assign(new Error(`EPERM: operation not permitted, rm '${path}'`), {
+        code: "EPERM",
+        syscall: "rm",
+        path,
+      });
+    fs.rmSync(...args);
+    otherStartWrites(path);
   }) as typeof fs.rmSync;
-  return { ...fs, default: { ...fs, rmSync }, rmSync };
+  const linkSync = ((...args: Parameters<typeof fs.linkSync>) => {
+    otherStartWrites(String(args[1]));
+    fs.linkSync(...args);
+  }) as typeof fs.linkSync;
+  return { ...fs, default: { ...fs, rmSync, linkSync }, rmSync, linkSync };
 });
 
 // Intent: INF-8182 - on WSL 2 with WSLg, Windows' default, /tmp/.X11-unix is WSLg's own read-only
@@ -43,6 +60,10 @@ vi.mock("node:fs", async (importOriginal) => {
 // for Xvfb does, left that display number skipped until a restart; a lock whose process still runs is held.
 // Intent: INF-12619 - where two users run work on one Linux computer, the lock one user's stopped work
 // left in /tmp is theirs alone to remove; the other user's work failed to take it over and never started.
+// Intent: INF-15783 - the run and the controller the home's SSH connection starts begin on one folder
+// at once; a start that removed and re-created the display key failed on the file the other had just
+// made and stayed running without a word, and a fresh key at each start replaced the one the other's
+// Xvfb had loaded, so that display refused the next connections.
 
 /** The key an X authority entry holds: its fourth length-prefixed field, after address, number and name. */
 function keyIn(file: string): Buffer {
@@ -58,7 +79,14 @@ function keyIn(file: string): Buffer {
  * Opens an X connection to `display` through Linux's abstract socket, as Chromium's X library
  * tries first, and answers the server's first byte: 1 accepted, 0 refused.
  */
-function xAnswer(display: string, key?: Buffer): Promise<number> {
+async function xAnswer(display: string, key?: Buffer): Promise<number> {
+  const { answer, socket } = await xConnection(display, key);
+  socket.destroy();
+  return answer;
+}
+
+/** The same connection left open, as a client that keeps its display holds it. */
+function xConnection(display: string, key?: Buffer): Promise<{ answer: number; socket: Socket }> {
   const name = key ? Buffer.from("MIT-MAGIC-COOKIE-1") : Buffer.alloc(0);
   const data = key ?? Buffer.alloc(0);
   const padded = (field: Buffer) =>
@@ -74,10 +102,7 @@ function xAnswer(display: string, key?: Buffer): Promise<number> {
     socket.once("close", () =>
       reject(new Error(`display ${display} closed the connection unanswered`)),
     );
-    socket.once("data", (answer) => {
-      resolve(answer[0] ?? -1);
-      socket.destroy();
-    });
+    socket.once("data", (answer) => resolve({ answer: answer[0] ?? -1, socket }));
     socket.write(Buffer.concat([setup, padded(name), padded(data)]));
   });
 }
@@ -85,16 +110,24 @@ function xAnswer(display: string, key?: Buffer): Promise<number> {
 describe.runIf(process.platform === "linux")("the work mode's own display on Linux", () => {
   const xvfb = findOnPath("Xvfb", process.env);
   let started: OwnDisplayStart | null = null;
+  /** A second work mode's display on the same folder. */
+  let beside: OwnDisplayStart | null = null;
   const cleanups: (() => void)[] = [];
   afterEach(async () => {
-    const display = started?.kind === "started" ? started.display : undefined;
-    if (started?.kind === "started") started.stop();
+    const displays: string[] = [];
+    for (const start of [started, beside])
+      if (start?.kind === "started") {
+        start.stop();
+        displays.push(start.display);
+      }
     started = null;
+    beside = null;
     for (const cleanup of cleanups.splice(0)) cleanup();
     // The stop only asks Xvfb to end; the next test reads which displays are free.
-    while (display && !(await bindable(`\0/tmp/.X11-unix/X${display.slice(1)}`))) {
-      await new Promise((resolve) => setTimeout(resolve, 20));
-    }
+    for (const display of displays)
+      while (!(await bindable(`\0/tmp/.X11-unix/X${display.slice(1)}`))) {
+        await new Promise((resolve) => setTimeout(resolve, 20));
+      }
   });
 
   async function start(socketDir?: string) {
@@ -143,6 +176,56 @@ describe.runIf(process.platform === "linux")("the work mode's own display on Lin
     mkdirSync(dir);
     symlinkSync(dir, `${dir}-link`);
     await reachedOnAbstractSocketAlone(`${dir}-link`);
+  });
+
+  it("keeps the key a display took when a second work mode starts on the same folder", async () => {
+    const { display, auth } = await start();
+    // The first work mode's Chromium holds its display open for the whole run, so the display
+    // keeps what it loaded from the key file at that connection.
+    const held = await xConnection(display, keyIn(auth));
+    cleanups.push(() => held.socket.destroy());
+    expect(held.answer).toBe(1);
+    const loaded = statSync(auth).mtime;
+    const env: NodeJS.ProcessEnv = {};
+    beside = await startOwnDisplay({
+      platform: "linux",
+      env,
+      chromiumPlatform: "x11",
+      dataDir: dirname(auth),
+      xvfb,
+    });
+    const second = beside.kind === "started" ? beside.display : "";
+    expect(second).toMatch(/^:\d+$/);
+    expect(second).not.toBe(display);
+    expect(env.XAUTHORITY).toBe(auth);
+    // An X server loads its key file again only when the file's modification time, in whole
+    // seconds, is newer than at its last load, so a key the second start wrote in that same
+    // second, as when the run and the home's controller start together, is one it never loads.
+    utimesSync(auth, loaded, loaded);
+    // What the first work mode's next connection reads, as its toolkit's does after Chromium's.
+    expect(await xAnswer(display, keyIn(auth))).toBe(1);
+    expect(await xAnswer(second, keyIn(auth))).toBe(1);
+  });
+
+  it("starts on the key another work mode on the same folder wrote while this one wrote its own", async () => {
+    expect(xvfb, "Xvfb on this Linux computer's search path").toBeDefined();
+    const dataDir = join(scratchDir("inf-own-display-"), "work");
+    const auth = join(dataDir, "display.auth");
+    const theirs = xauthority(randomBytes(16));
+    Object.assign(otherStart, { at: auth, key: theirs });
+    cleanups.push(() => Object.assign(otherStart, { at: null }));
+    started = await startOwnDisplay({
+      platform: "linux",
+      env: {},
+      chromiumPlatform: "x11",
+      dataDir,
+      xvfb,
+    });
+    expect(otherStart.at, "the other start wrote its key on the way").toBeNull();
+    const display = started.kind === "started" ? started.display : "";
+    expect(display).toMatch(/^:\d+$/);
+    expect(readFileSync(auth)).toEqual(theirs);
+    expect(await xAnswer(display, keyIn(auth))).toBe(1);
   });
 
   it("keeps its socket file where the socket folder takes one", async () => {
