@@ -138,5 +138,17 @@ export function phoneCardReadControls(core: Core, queries: () => Promise<void>) 
       await core.dispatch("inf:cards:show-past", [cardId]);
       return { title: live.first.title };
     },
+    /** The test home's request for each step, as `POST <name>`; another request answers nothing. */
+    command(request: string): Promise<unknown> | undefined {
+      const steps: Record<string, () => Promise<unknown>> = {
+        "POST live-card": this.card,
+        "POST live-card-add-task": this.addTask,
+        "POST live-card-end": this.end,
+        "POST live-card-beside": this.beside,
+        "POST live-card-beside-end": this.endBeside,
+        "POST live-card-past": this.past,
+      };
+      return steps[request]?.();
+    },
   };
 }

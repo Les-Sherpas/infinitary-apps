@@ -197,12 +197,7 @@ import SwiftUI
         // Its own hash policy narrows this parent's inline permission. Neither realm can use the network.
         // INF-3460: a kept body that drew while it moved between places is revealed once it reaches the window again.
         view.onWindow = { [weak self] in self?.loadOnWindow(); self?.revealIfShown() }
-        page = """
-        <!doctype html><html><head><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-        <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' app-frame://runtime; style-src 'unsafe-inline'; frame-src about:; img-src data: app-frame:; font-src app-frame:; base-uri 'none'; form-action 'none'">
-        <style>html,body{margin:0;padding:0;background:transparent}iframe{width:100%;border:0}</style>
-        <script src="app-frame://runtime/CardHost.generated.js"></script></head><body></body></html>
-        """
+        page = Self.pageHTML
         loadOnWindow()
         watch = CardWatchdog()
         watchdog = Task { [weak self] in
@@ -224,7 +219,37 @@ import SwiftUI
         return view
     }
 
+    /// The card host's own page; the card's words only ever reach its frame's srcdoc.
+    static let pageHTML = """
+    <!doctype html><html><head><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' app-frame://runtime; style-src 'unsafe-inline'; frame-src about:; img-src data: app-frame:; font-src app-frame:; base-uri 'none'; form-action 'none'">
+    <style>html,body{margin:0;padding:0;background:transparent}iframe{width:100%;border:0}</style>
+    <script src="app-frame://runtime/CardHost.generated.js"></script></head><body></body></html>
+    """
     private var page: String?
+    /// The card is shared as a link (docs/card-links.md, "What came in from the link"): its body also runs the author's
+    /// vote drawing, which only a mount can add, so a body already mounted loads its page again.
+    @ObservationIgnored private(set) var votes = false
+    @ObservationIgnored private var voteInput: PhoneJSON?
+    func shareVotes(_ on: Bool) {
+        guard part == .body, on != votes else { return }
+        votes = on
+        if !on { voteInput = nil }
+        guard mounted, let view else { return }
+        mounted = false; bodyReady = false
+        page = Self.pageHTML
+        if view.window != nil { loadOnWindow() }
+    }
+    /// What came in from the card's links, drawn beside its options.
+    func showVotes(_ input: PhoneJSON) {
+        guard votes else { return }
+        voteInput = input
+        sendVotes()
+    }
+    private func sendVotes() {
+        guard mounted, let view, let voteInput, let argument = try? voteInput.foundation else { return }
+        view.callAsyncJavaScript("window.phoneCard?.votes(input)", arguments: ["input": argument], in: nil, in: .page, completionHandler: nil)
+    }
     /// A body built behind another tab loads only once it is on the screen. WebKit suspends a hidden view's process, and a
     /// page that began loading there drew about half a minute after its tab showed again, its choices unusable until then.
     private func loadOnWindow() {
@@ -425,6 +450,7 @@ import SwiftUI
             "fill": fill, "actions": .array(part != .body ? [] : actions), "width": card.value["width"] == .null ? .string("wide") : card.value["width"],
             "keys": .array(keys.map(PhoneJSON.string))])
         if part == .body, case .object(var fields) = input {
+            if votes { fields["votes"] = .bool(true) }
             var facts: [String: PhoneJSON] = ["actions": .array(card.actions)]
             for key in ["reviewTaskId", "risk"] where card.value[key] != .null { facts[key] = card.value[key] }
             fields["card"] = .object(facts)
@@ -443,7 +469,7 @@ import SwiftUI
         do {
             mounted = true
             webView.callAsyncJavaScript("await window.phoneCard.mount(input)", arguments: ["input": try input.foundation], in: nil, in: .page) { [weak self] result in
-                if case .failure = result { self?.fail() }
+                if case .failure = result { self?.fail() } else { self?.sendVotes() }
             }
         } catch { fail() }
     }

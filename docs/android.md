@@ -158,7 +158,7 @@ In the body's place the stopped card says it stopped responding, says its choice
 A stopped card keeps no page while another tab shows on a compact window, so its body is built again when Home comes back.
 A choice or reply on a stopped card carries the body's last answers as a fallback reading with the gap `no-fresh-reading`, and a stopped body that gave none says the card is not ready and sends nothing until Retry.
 While an accessibility service such as TalkBack is on, a body starts its WebView's accessibility before its page loads: Android System WebView 133 remembers which nodes it shows as leaves by their memory address and forgets them only when a node's children change in a WebView whose accessibility has started, so a body started later could take a closed body's answers and read as its title alone (`CardBody`; the Android check's `card-body-read` part).
-A card keeps one 48 dp bar in place, as the iPhone does (INF-6136, `CardBar`): its kind, a review finding, the quick mark, its task's key, where its crewmate runs, Report's flag on a card the first mate or a crewmate wrote ("Reporting a model's words" below) and the minus that puts it aside, all centred on one line.
+A card keeps one 48 dp bar in place, as the iPhone does (INF-6136, `CardBar`): its kind, a review finding, the quick mark, its task's key, where its crewmate runs, a shared card's count of what came in from its link and the card menu ("Sharing a card as a link" below), Report's flag on a card the first mate or a crewmate wrote ("Reporting a model's words" below) and the minus that puts it aside, all centred on one line.
 The task's key opens that task's record when the board holds the task, as the iPhone's does, and reads as words otherwise.
 Under the bar, a card that declares its risk shows the seven dots in their levels' colors, and a press opens a sheet with each dimension's level and why (`CardRiskDots`).
 Under the title, a card revised since it opened says when and how many parts changed, and a card made from the person's words says who asked and when, the words in a bubble folded past two lines, its label opening the card those words answered (`CardAskedLine`, the kit's `PhoneAsked`).
@@ -386,6 +386,25 @@ One line under it says why Send waits: the computer is out of reach, needs an up
 The kit holds the rules (`PhoneOutputReport.kt`, `PhoneSession.reportPreview` and `report`): the preview names who wrote the words and the kind of model, and the send carries the target, the reason and the device kind (`PhoneLayout.device`: `android_tablet` from 600 dp, `android_phone` below).
 A send that did not go through says so and Send works again; a sent one takes Send away, turns the head's Cancel into Done and adds the line pointing to `/feedback`.
 The sample shows Report too, and its Send sends nothing and says so.
+
+### Sharing a card as a link
+
+The phone shares a card as the Mac's Share panel does (`docs/card-links.md`, "Sharing from the app"), and every step is one request to the computer, which seals and sends the copy; the phone never holds the share service's keys.
+The card menu (`CardShareControls`, `card-menu`) sits on the bar of every card, open or past, before its size and Report, while the computer's welcome lists `card-links` and its sharing is not turned off.
+Opening it asks the computer how the card stands (`PhoneSession.cardShareState`): while it reads it says so, then it offers Share… (`card-share`) and, while the card has a link, Copy link (`card-copy-link`), or one line saying the card cannot be shared or sharing is closed.
+The Share sheet (`ShareSheet`, `share-sheet`) draws the finished page in a card host page of its own (`SharePreview`, `share-preview`), with the words to hide, the private details found, pictures to leave out, the name, what never leaves, the link's days and the allowance, in the panel's order.
+Every choice but the name builds the page again at once; the name builds it once its field is left.
+Words selected in the page reach the sheet as the page reports them (`preview-selection`), and Hide selected words hides them.
+Create link opens Android's own share sheet with the link, where the Mac leaves the author to copy it; End link, Update link and Copy link then stand in its place.
+
+Once a card was shared and the computer lists `card-link-input`, its bar counts the votes and notes that came in (`card-link-input`), which opens From the link (`LinkInputSheet`, `link-input-sheet`): each vote with who cast it, each note with its place, writer and words, Use in my reply and Remove, then what sits on an earlier version.
+Names are what people typed, marked as not checked, and every word is drawn as plain text.
+Use in my reply puts the quote after the card's own unsent reply, or, on a past card, after what the message box holds (`MessageDraft.quote`).
+The shared card's body is mounted with `votes`, and `CardBody.votes` hands it the card's input each time the count's revision changes, so the body draws each option's count with nothing picked.
+The revision is the computer's clock in milliseconds, so the kit reads it as a `Long`.
+With each count the page asks the author's vote drawing to rebuild the rows it drew (`rebuildAccessibility` on its `state`), since the WebView keeps a radio's name from its label as first read and TalkBack would miss the count.
+The kit holds the words and rules (`PhoneCardLinks.kt`), and the session keeps the computer's links and counts by their pushes (`inf:card-links`, `inf:card-link-input`).
+The controls are buttons on the bar that Tab and the arrow keys reach and Enter or Space presses, as Report's flag is; no key opens them.
 
 ### Files on a card
 

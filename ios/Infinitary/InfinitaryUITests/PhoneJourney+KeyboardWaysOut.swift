@@ -102,14 +102,16 @@ extension PhoneJourney {
     /// INF-3468: while the face's reply types, the face rises so the choices under the field show (the captain's pick),
     /// and the head it rises past goes under the pane's top edge. A thumb presses the part of the head that still shows,
     /// so the check presses the element's part below the bar, near its foot: the card's frame reports the risen part
-    /// too, and the pane's top edge sits a little below the bar's foot.
+    /// too, and the pane's top edge sits a little below the bar's foot. iOS gives a head button a tap landing up to about
+    /// 20 points beside it (a run with taps 4 to 24 points beside the card menu), and on an iPhone the head's buttons end
+    /// within that of its middle, so the press lands in the head's leading third, clear of every button.
     private func shownPart(of element: XCUIElement) -> XCUICoordinate {
         waitForSteadyTarget(element)
         let bar = app.navigationBars.firstMatch
         let frame = element.frame
         let top = max(frame.minY, bar.exists ? bar.frame.maxY : frame.minY)
         let y = top < frame.maxY ? frame.maxY - min((frame.maxY - top) / 2, 8) : frame.midY
-        return app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: frame.midX, dy: y))
+        return app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: frame.minX + frame.width * 0.3, dy: y))
     }
 
     private func pullDown(from start: XCUICoordinate) {

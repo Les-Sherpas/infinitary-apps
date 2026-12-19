@@ -276268,9 +276268,247 @@ ${FRAME_KEYBOARD_SCRIPT}
   const VOTE_QUESTIONS_MAX = 200;
   const VOTE_OPTIONS_MAX = 64;
   const VOTE_WORD_MAX = 200;
-  const FRAME_VOTE_AUTHOR_SHA256 = "sha256-i4GLGTTPBRZdib4IVL3o0s9MQuoFoduv1owWakPM+8E=";
+  const AUTHOR_REBUILD = `
+    if (data.rebuildAccessibility === true)
+      Array.prototype.forEach.call(document.querySelectorAll('[data-inf-vote-row]'), function (row) {
+        var was = row.getAttribute('aria-hidden');
+        row.setAttribute('aria-hidden', 'false');
+        if (was === null) row.removeAttribute('aria-hidden'); else row.setAttribute('aria-hidden', was);
+      });`;
+  function frameVoteScript(author) {
+    return `(function () {
+  var VERSION = 1, QUESTIONS = ${VOTE_QUESTIONS_MAX}, OPTIONS = ${VOTE_OPTIONS_MAX}, WORD = ${VOTE_WORD_MAX}, AUTHOR = ${author};
+  var state = null;
+  var questions = [];
+  var TYPED = 'input:not([type]),input[type=text],input[type=search],input[type=email],input[type=url],input[type=tel],input[type=number],input[type=password],input[type=date],input[type=time],input[type=datetime-local],input[type=month],input[type=week],textarea,[contenteditable]:not([contenteditable=false])';
+  function post(message) { message.infVotes = VERSION; parent.postMessage(message, '*'); }
+  function words(el) { return (el.textContent || '').replace(/\\s+/g, ' ').trim().slice(0, WORD); }
+  function rowOf(control) { return control.closest('label') || control.parentElement; }
+  // Past the bounds the host checks, the script leaves a question or option out rather than send a message the host
+  // refuses whole, so the rest of the card still votes.
+  function find() {
+    var groups = {}, order = [];
+    Array.prototype.forEach.call(document.querySelectorAll('input[type=radio][name],input[type=checkbox][name]'), function (control) {
+      var name = control.name;
+      if (!name || name.length > WORD || (control.value || 'on').length > WORD) return;
+      var group = groups[name];
+      if (!group) {
+        if (order.length >= QUESTIONS) return;
+        group = groups[name] = { name: name, many: control.type === 'checkbox', options: [], controls: [] }; order.push(group);
+      }
+      if (group.options.length >= OPTIONS) return;
+      group.controls.push(control);
+      group.options.push({ value: control.value || 'on', label: words(rowOf(control)) });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('select[name]'), function (select) {
+      if (!select.name || select.name.length > WORD || groups[select.name] || order.length >= QUESTIONS) return;
+      var group = groups[select.name] = { name: select.name, many: select.multiple, options: [], controls: [], select: select };
+      order.push(group);
+      // The author answers with the select itself: its options are only named, and the line under it says the counts.
+      if (AUTHOR) {
+        Array.prototype.forEach.call(select.options, function (option) {
+          if (!option.value || option.value.length > WORD || group.options.length >= OPTIONS) return;
+          group.options.push({ value: option.value, label: words(option) });
+        });
+        return;
+      }
+      var list = document.createElement('div');
+      list.setAttribute('data-inf-vote-list', '');
+      Array.prototype.forEach.call(select.options, function (option) {
+        if (!option.value || option.value.length > WORD || group.options.length >= OPTIONS) return;
+        var row = document.createElement('button');
+        row.type = 'button';
+        row.setAttribute('data-inf-vote-option', option.value);
+        row.textContent = option.textContent;
+        list.appendChild(row);
+        group.controls.push(row);
+        group.options.push({ value: option.value, label: words(option) });
+      });
+      select.hidden = true;
+      select.after(list);
+    });
+    questions = order;
+  }
+  function lock() {
+    if (AUTHOR) return;
+    Array.prototype.forEach.call(document.querySelectorAll(TYPED), function (field) {
+      if ('readOnly' in field) field.readOnly = true; else field.setAttribute('contenteditable', 'false');
+      field.setAttribute('aria-readonly', 'true');
+      field.setAttribute('data-inf-vote-typed', '');
+    });
+  }
+  function valueOf(control) { return control.getAttribute('data-inf-vote-option') || control.value || 'on'; }
+  function groupOf(control) {
+    for (var i = 0; i < questions.length; i++) if (questions[i].controls.indexOf(control) >= 0) return questions[i];
+    return null;
+  }
+  function controlFrom(target) {
+    if (!target || !target.closest) return null;
+    var row = target.closest('[data-inf-vote-option]');
+    if (row) return row;
+    var input = target.closest('input[type=radio],input[type=checkbox]');
+    if (input) return input;
+    var label = target.closest('label');
+    return label && label.control && /^(radio|checkbox)$/.test(label.control.type) ? label.control : null;
+  }
+  document.addEventListener('click', function (event) {
+    if (AUTHOR) return;
+    if (event.target.closest && event.target.closest('[data-inf-vote-act]')) {
+      var act = event.target.closest('[data-inf-vote-act]');
+      event.preventDefault(); event.stopImmediatePropagation();
+      var message = { type: 'act', act: act.getAttribute('data-inf-vote-act'), name: act.getAttribute('data-inf-vote-name') };
+      // The line sits right after its question; a note saying why points at that part, as a note on it would.
+      var line = act.closest('[data-inf-vote-under]'), asked = line && line.previousElementSibling;
+      if (asked && !asked.hasAttribute('data-inf-target')) asked = null;
+      if (asked) message.part = { start: Number(asked.getAttribute('data-inf-target')), kind: 'question', excerpt: words(asked.querySelector('legend') || asked) };
+      post(message);
+      return;
+    }
+    var control = controlFrom(event.target);
+    var group = control && groupOf(control);
+    if (!group) return;
+    // The control keeps what the votes say, never what the press would set: only the host's state changes it.
+    event.preventDefault(); event.stopImmediatePropagation();
+    if (!state || state.readOnly || state.closed) return;
+    post({ type: 'press', name: group.name, value: valueOf(control) });
+  }, true);
+  // A radio group's arrow keys move the focus along the options and pick nothing; Space or Enter votes.
+  document.addEventListener('keydown', function (event) {
+    if (AUTHOR) return;
+    var control = event.target;
+    if (!control || control.type !== 'radio' || !groupOf(control)) return;
+    var group = groupOf(control), at = group.controls.indexOf(control);
+    var step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[event.key];
+    if (step) {
+      event.preventDefault(); event.stopImmediatePropagation();
+      var next = group.controls[(at + step + group.controls.length) % group.controls.length];
+      next.focus();
+    } else if (event.key === 'Enter') {
+      event.preventDefault(); control.click();
+    }
+  }, true);
+  // A question drawn as a tradeoff chart hides its option rows behind the chart's marks, so its votes are drawn on
+  // the marks: the bridge's chart script forwards a press on a mark to the option's own control.
+  function markOf(control, value) {
+    var scope = control.closest && control.closest('fieldset');
+    if (!scope) return null;
+    return Array.prototype.find.call(scope.querySelectorAll('[data-inf-tradeoff-pick]'), function (mark) {
+      return mark.getAttribute('data-inf-tradeoff-pick') === value;
+    }) || null;
+  }
+  function clear(root) {
+    Array.prototype.forEach.call(root.querySelectorAll('[data-inf-vote-fill],[data-inf-vote-count],[data-inf-vote-under]'), function (el) { el.remove(); });
+  }
+  function drawCount(row, mark, seen, value, most) {
+    var count = seen.counts[value] || 0;
+    var fill = document.createElement('span');
+    fill.setAttribute('data-inf-vote-fill', '');
+    fill.setAttribute('aria-hidden', 'true');
+    fill.style.inlineSize = (most ? Math.round(100 * count / most) : 0) + '%';
+    var number = document.createElement('span');
+    number.setAttribute('data-inf-vote-count', '');
+    number.textContent = seen.countWords[value] || String(count);
+    if (mark) {
+      (mark.querySelector('p') || mark).append(number);
+      return;
+    }
+    row.prepend(fill);
+    row.append(number);
+  }
+  function draw() {
+    clear(document);
+    if (!state) return;
+    questions.forEach(function (group) {
+      var seen = state.questions[group.name];
+      if (!seen) return;
+      var most = 0;
+      group.options.forEach(function (option) { most += seen.counts[option.value] || 0; });
+      group.controls.forEach(function (control, index) {
+        var value = group.options[index].value, mine = seen.mine.indexOf(value) >= 0;
+        var row = control.getAttribute('data-inf-vote-option') ? control : rowOf(control);
+        var mark = markOf(control, value);
+        if (AUTHOR) {
+          if (!seen.shown) return;
+          row.setAttribute('data-inf-vote-row', '');
+          drawCount(row, mark, seen, value, most);
+          return;
+        }
+        if ('checked' in control && control.type) control.checked = mine;
+        row.setAttribute('data-inf-vote-row', '');
+        if (mine) row.setAttribute('data-inf-vote-mine', ''); else row.removeAttribute('data-inf-vote-mine');
+        control.setAttribute('aria-disabled', state.closed || state.readOnly ? 'true' : 'false');
+        if (mark) mark.toggleAttribute('data-inf-tradeoff-picked', mine);
+        if (!seen.shown) return;
+        drawCount(row, mark, seen, value, most);
+      });
+      var under = document.createElement('div');
+      under.setAttribute('data-inf-vote-under', '');
+      var line = document.createElement('span');
+      line.textContent = seen.line;
+      // The author's select keeps its own look, so its options' counts are named on the line under it.
+      if (AUTHOR && group.select && seen.shown) line.textContent += ' · ' + group.options.map(function (option) {
+        return option.label + ' ' + (seen.countWords[option.value] || String(seen.counts[option.value] || 0));
+      }).join(' · ');
+      under.appendChild(line);
+      (seen.acts || []).forEach(function (act) {
+        var button = document.createElement('button');
+        button.type = 'button';
+        button.setAttribute('data-inf-vote-act', act.act);
+        button.setAttribute('data-inf-vote-name', group.name);
+        button.textContent = act.label;
+        under.appendChild(button);
+      });
+      var last = group.select ? (AUTHOR ? group.select : group.select.nextElementSibling) : group.controls[group.controls.length - 1];
+      var holder = last && (last.closest('fieldset') || (last.getAttribute('data-inf-vote-list') !== null ? last : rowOf(last)));
+      if (holder) holder.after(under);
+    });
+  }
+  addEventListener('message', function (event) {
+    var data = event.data;
+    if (event.source !== parent || !data || data.infVotes !== VERSION || data.type !== 'state') return;
+    state = data;
+    draw();${author ? AUTHOR_REBUILD : ""}
+  });
+  var style = document.createElement('style');
+  style.textContent = '[data-inf-vote-row]{position:relative;isolation:isolate}' +
+    '[data-inf-vote-fill]{position:absolute;inset-block:0;inset-inline-start:0;z-index:-1;background:var(--accent-dim);border-block-end:2px solid var(--accent);border-radius:inherit;pointer-events:none}' +
+    '[data-inf-vote-count]{margin-inline-start:var(--space-2);font-family:var(--font-mono);color:var(--fg-1)}' +
+    '[data-inf-vote-mine]{outline:1px solid var(--accent);outline-offset:2px;border-radius:var(--radius-s)}' +
+    '[data-inf-vote-under]{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-1) var(--space-3);margin-block:var(--space-1) var(--space-3);font-size:var(--text-sm);color:var(--fg-3)}' +
+    '[data-inf-vote-under] button{border:0;background:none;padding:0;min-height:24px;color:var(--accent);font:inherit;cursor:pointer}' +
+    '@media (pointer:coarse){[data-inf-vote-under] button{min-height:44px}}' +
+    '[data-inf-vote-under] button:hover{text-decoration:underline}' +
+    '[data-inf-vote-list]{display:grid;gap:var(--space-1)}' +
+    '[data-inf-vote-list] button{display:flex;align-items:center;min-height:44px;text-align:start;padding:var(--space-1) var(--space-3);border:1px solid var(--line-1);border-radius:var(--radius-m);background:var(--bg-1);color:var(--fg-1);font:inherit;cursor:pointer}' +
+    '[data-inf-vote-typed]{opacity:.6;cursor:not-allowed}';
+  document.head.appendChild(style);
+  function start() { find(); lock(); post({ type: 'questions', questions: questions.map(function (group) { return { name: group.name, many: group.many, options: group.options }; }) }); }
+  // The app swaps a revised card's markup into the frame it already has, so the author's drawing finds the questions
+  // again after any change but its own, and the host answers with the counts.
+  function own(node) {
+    return node.nodeType === 1 && (node.hasAttribute('data-inf-vote-fill') || node.hasAttribute('data-inf-vote-count') || node.hasAttribute('data-inf-vote-under'));
+  }
+  function watch() {
+    if (!AUTHOR || typeof MutationObserver !== 'function' || !document.body) return;
+    var again = 0;
+    new MutationObserver(function (records) {
+      var changed = records.some(function (record) {
+        return Array.prototype.some.call(record.addedNodes, function (node) { return !own(node); }) ||
+          Array.prototype.some.call(record.removedNodes, function (node) { return !own(node); });
+      });
+      if (!changed) return;
+      clearTimeout(again);
+      again = setTimeout(function () { start(); draw(); }, 50);
+    }).observe(document.body, { childList: true, subtree: true });
+  }
+  function begin() { start(); watch(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', begin); else begin();
+})();`;
+  }
+  const FRAME_VOTE_AUTHOR_SCRIPT = frameVoteScript(true);
+  const FRAME_VOTE_AUTHOR_SHA256 = "sha256-/XOmkuzNg173R+sNH+pKLs0ris7qsUboCVy+1bK3BOg=";
   const voteWordSchema = string().max(VOTE_WORD_MAX);
-  discriminatedUnion("type", [
+  const frameVoteMessageSchema = discriminatedUnion("type", [
     strictObject({
       infVotes: literal(1),
       type: literal("questions"),
@@ -281860,7 +282098,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   function tagOf$1(node2) {
     return node2.name?.toLowerCase() ?? "";
   }
-  function words$3(node2) {
+  function words$4(node2) {
     const collect = (each) => {
       if (each.type === Text$1) return each.data ?? "";
       if (!isElement(each) || NON_COPY.has(tagOf$1(each))) return "";
@@ -281918,7 +282156,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   }
   function readTable(table, root2, html) {
     const [header, ...body] = rowsOf(table);
-    const headings = header ? cellsOf(header).slice(1).map(words$3) : [];
+    const headings = header ? cellsOf(header).slice(1).map(words$4) : [];
     if (headings.length < 2) {
       return {
         // i18n-exempt: a card check refusal served to the author model, never shown
@@ -281942,7 +282180,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     for (const row of body) {
       const cells = cellsOf(row);
       const option = hookValue(row.attribs, "option");
-      const shown = words$3(cells[0] ?? row);
+      const shown = words$4(cells[0] ?? row);
       const name = shown || "a row";
       if (!option) {
         return {
@@ -283507,7 +283745,7 @@ ${CARD_MAXIMIZED_STYLE}`;
       eye(1)
     ].join("");
   }
-  const words$2 = (x, y, width, height, text, extra = "") => `<foreignObject x="${x}" y="${y}" width="${width}" height="${height}"><div style="font-size:var(--text-sm);line-height:1.45;color:var(--fg-2)${extra}">${text}</div></foreignObject>`;
+  const words$3 = (x, y, width, height, text, extra = "") => `<foreignObject x="${x}" y="${y}" width="${width}" height="${height}"><div style="font-size:var(--text-sm);line-height:1.45;color:var(--fg-2)${extra}">${text}</div></foreignObject>`;
   const PICTURE = { width: 520, height: 212 };
   const FIRSTMATE = { x: 263, y: 88, size: 176 };
   const CREWMATE = { x: 374, y: 20, size: 30 };
@@ -283521,15 +283759,15 @@ ${CARD_MAXIMIZED_STYLE}`;
 <rect x="0.5" y="0.5" width="519" height="211" rx="8" style="fill:none;stroke:var(--line-1)"/>
 <g data-part="firstmate" data-inf-stage-still style="visibility:hidden">${firstmateStill(FIRSTMATE.x, FIRSTMATE.y, 50)}</g>
 <g transform="translate(0 22)"><g data-part="box"><rect data-look="box" x="190" y="122" width="140" height="18" rx="9" style="fill:none;stroke:var(--accent)"/><text data-look="box-label" x="260" y="135" text-anchor="middle" style="fill:var(--fg-1)">${named.box}</text>
-${words$2(140, 146, 240, 42, said.box, ";text-align:center").replace("<div ", `<div data-part="words" data-last="${said.end}" `)}</g>
-<g data-part="card"><rect data-look="card" x="160" y="40" width="200" height="62" rx="6" style="fill:var(--bg-2);stroke:var(--line-2)"/>${words$2(171, 48, 180, 50, said.card, ";color:var(--fg-1)")}</g></g>
+${words$3(140, 146, 240, 42, said.box, ";text-align:center").replace("<div ", `<div data-part="words" data-last="${said.end}" `)}</g>
+<g data-part="card"><rect data-look="card" x="160" y="40" width="200" height="62" rx="6" style="fill:var(--bg-2);stroke:var(--line-2)"/>${words$3(171, 48, 180, 50, said.card, ";color:var(--fg-1)")}</g></g>
 <g data-part="activity"><line x1="130" y1="1" x2="130" y2="211" style="stroke:var(--line-1)"/><text x="14" y="24" style="fill:var(--fg-1)">${named.activity}</text>
 <g style="fill:var(--line-2)"><circle cx="18" cy="42" r="2.5"/><rect x="26" y="40.5" width="88" height="3" rx="1.5"/><circle cx="18" cy="58" r="2.5"/><rect x="26" y="56.5" width="70" height="3" rx="1.5"/><circle cx="18" cy="74" r="2.5"/><rect x="26" y="72.5" width="94" height="3" rx="1.5"/></g>
-${words$2(12, 88, 112, 98, said.activity)}
+${words$3(12, 88, 112, 98, said.activity)}
 <path data-look="crew" data-inf-stage-still d="M374 12l9 16h-18zM374 12v16" style="fill:none;stroke:var(--line-2);stroke-linejoin:round"/><path d="M364 24C300 18 200 26 132 40" style="fill:none;stroke:var(--line-2);stroke-dasharray:3 3"/></g>
 <g data-part="tasks"><line x1="390" y1="1" x2="390" y2="211" style="stroke:var(--line-1)"/><text x="404" y="24" style="fill:var(--fg-1)">${named.tasks}</text>
 <g style="fill:var(--line-2)"><rect data-look="task" x="404" y="40.5" width="96" height="3" rx="1.5"/><rect x="404" y="56.5" width="72" height="3" rx="1.5"/><rect x="404" y="72.5" width="84" height="3" rx="1.5"/></g>
-${words$2(402, 88, 112, 98, said.tasks)}</g>
+${words$3(402, 88, 112, 98, said.tasks)}</g>
 </svg>
 <div data-part="firstmate" data-inf-stage="firstmate" aria-hidden="true" style="position:absolute;z-index:0;visibility:hidden;${over(FIRSTMATE)}"></div>
 <div data-part="crewmate" data-inf-stage="crewmate" aria-hidden="true" style="position:absolute;z-index:2;${over(CREWMATE)}"></div>
@@ -290508,7 +290746,7 @@ ${startersHtml()}`;
   HOLD_KINDS.filter(
     (kind) => HOLDS[kind].level === "soft" && !("way" in HOLDS[kind])
   );
-  const words$1 = string().trim().min(1).max(4e3);
+  const words$2 = string().trim().min(1).max(4e3);
   const ID_RE = /^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$/;
   const id = string().regex(ID_RE);
   const head = string().regex(/^[a-f0-9]{40,64}$/);
@@ -290516,40 +290754,40 @@ ${startersHtml()}`;
   const validationVerdictSchema = _enum(["go", "no-go", "inconclusive", "no-surface"]);
   const validationScenarioSchema = object({
     id,
-    source: words$1,
+    source: words$2,
     importance: _enum(["required", "supplementary"]),
-    action: words$1,
-    expected: words$1,
-    adverse: words$1,
-    environment: words$1,
-    signal: words$1,
+    action: words$2,
+    expected: words$2,
+    adverse: words$2,
+    environment: words$2,
+    signal: words$2,
     /** The actual product, service or device the claim requires. */
-    boundary: words$1,
+    boundary: words$2,
     /**
      * INF-1824: what a run uses or reaches that needs the captain's consent, in
      * the check's own words. Declared, a run of this check needs its approval.
      */
-    resources: words$1.optional(),
+    resources: words$2.optional(),
     /** What one run of this check costs; an approval covers runs that fit it. */
-    cost: words$1.optional(),
+    cost: words$2.optional(),
     /**
      * The test, journey or manual step that observes this scenario, named at
      * plan time. Absent when no check the task can run reaches it: its gap
      * goes to the captain with the plan, before code (a planned gap).
      */
-    observedBy: words$1.optional()
+    observedBy: words$2.optional()
   });
   const validationObservationSchema = object({
     scenario: id,
     result: _enum(["pass", "fail", "untested"]),
     live: boolean(),
-    actual: words$1,
+    actual: words$2,
     evidence: array(id).max(32),
-    standIns: array(words$1).max(20),
-    unproven: array(words$1).max(20),
-    attempted: array(words$1).max(20),
-    missingCapability: words$1.optional(),
-    reason: words$1.optional()
+    standIns: array(words$2).max(20),
+    unproven: array(words$2).max(20),
+    attempted: array(words$2).max(20),
+    missingCapability: words$2.optional(),
+    reason: words$2.optional()
   });
   const carriedObservationSchema = object({ scenario: id, carriedFrom: revision.min(1) }).strict();
   const keptObservationSchema = validationObservationSchema.extend({
@@ -290557,14 +290795,14 @@ ${startersHtml()}`;
   });
   const validationEvidenceSourceSchema = object({
     id,
-    path: words$1,
-    description: words$1,
+    path: words$2,
+    description: words$2,
     /** A recording's still frame, checked by the existing card-media owner. */
-    poster: words$1.optional()
+    poster: words$2.optional()
   });
   const validationEvidenceSchema = object({
     id,
-    description: words$1,
+    description: words$2,
     digest: string().regex(/^[a-f0-9]{64}$/),
     bytes: number().int().positive().max(16 * 1024 * 1024),
     file: string().regex(/^[a-zA-Z0-9_-]+\.(png|jpg|webp|mp4|gif|txt|json|log)$/),
@@ -290583,7 +290821,7 @@ ${startersHtml()}`;
     scenarioRevision: revision,
     completion: _enum(["complete", "interrupted", "unknown"]),
     verdict: validationVerdictSchema,
-    reason: words$1,
+    reason: words$2,
     observations: array(union([validationObservationSchema, carriedObservationSchema])).max(100)
   };
   const validationRunInputSchema = object({
@@ -290612,13 +290850,13 @@ ${startersHtml()}`;
     /** The findings the code judgment rests on (INF-1875): the verdict is this record, never a line of the report. */
     findings: array(reviewFindingSchema).max(100).optional(),
     /** The reviewer's risk of merging the change as it stands, recorded beside the checks and never a hold. */
-    risk: object({ level: reviewRiskSchema, why: words$1 }).optional(),
+    risk: object({ level: reviewRiskSchema, why: words$2 }).optional(),
     coverage: _enum(["complete", "missing"]),
-    coverageReason: words$1,
+    coverageReason: words$2,
     effects: array(id).max(100),
-    omitted: array(words$1).max(100),
+    omitted: array(words$2).max(100),
     verdict: validationVerdictSchema,
-    reason: words$1
+    reason: words$2
   });
   const validationForgeWriteSchema = object({
     host: string().min(1).max(255),
@@ -290632,20 +290870,20 @@ ${startersHtml()}`;
     id,
     head,
     scenario: id,
-    action: words$1,
-    destination: words$1,
-    audience: words$1,
+    action: words$2,
+    destination: words$2,
+    audience: words$2,
     visibility: _enum(["captain-only", "others", "uncertain"]),
     persistent: boolean(),
-    purpose: words$1,
-    lastingEffects: words$1,
-    cleanup: words$1,
-    access: words$1,
+    purpose: words$2,
+    lastingEffects: words$2,
+    cleanup: words$2,
+    access: words$2,
     /** A reproduction before the first edit has no changed code to clear. */
     preChange: boolean(),
     /** Only a task's own PR needed to obtain proof; never permits merge or marks proof accepted. */
     prerequisitePublication: boolean(),
-    publication: object({ repoId: id, branch: words$1 }).optional(),
+    publication: object({ repoId: id, branch: words$2 }).optional(),
     /** A declared forge write is bound to the exact call sent, not merely a permission id. */
     forgeWrite: validationForgeWriteSchema.optional(),
     /** Current consent to use after exact independent review: direction id, standing, or a kept yes card. */
@@ -290663,10 +290901,10 @@ ${startersHtml()}`;
     id,
     head,
     scenario: id,
-    missingCapability: words$1,
-    reason: words$1,
-    alternatives: array(object({ attempted: words$1, result: words$1 })).min(1).max(20),
-    remedies: array(words$1).min(1).max(20),
+    missingCapability: words$2,
+    reason: words$2,
+    alternatives: array(object({ attempted: words$2, result: words$2 })).min(1).max(20),
+    remedies: array(words$2).min(1).max(20),
     /**
      * INF-11899 part F: asked with the plan, before any run, for a required
      * scenario that names no `observedBy`. Not bound to a run or a version.
@@ -290695,7 +290933,7 @@ ${startersHtml()}`;
     kind: literal("plan"),
     /** Compare-and-set, including zero for a task's first scenario set. */
     previousRevision: revision,
-    reason: words$1,
+    reason: words$2,
     scenarios: array(validationScenarioSchema).max(100)
   });
   const validationDecisionSchema = object({
@@ -290709,7 +290947,7 @@ ${startersHtml()}`;
     kind: literal("effect-state"),
     request: id,
     state: _enum(["started", "succeeded", "failed", "unknown"]),
-    evidence: words$1
+    evidence: words$2
   });
   discriminatedUnion("kind", [
     validationPlanSchema,
@@ -290747,7 +290985,7 @@ ${startersHtml()}`;
       lifecycle: string().optional()
     }).optional(),
     answer: object({ at: number(), action: string(), label: string() }).optional(),
-    outcome: words$1.optional(),
+    outcome: words$2.optional(),
     /** Source of the approval, once granted: a kept card, standing override, or a direction the task's crew is served. */
     yes: string().min(1).max(200).optional(),
     /** The named source as of the request, never rebound to later words under the same id. */
@@ -290761,7 +290999,7 @@ ${startersHtml()}`;
     plans: array(
       object({
         revision,
-        reason: words$1,
+        reason: words$2,
         scenarios: array(validationScenarioSchema),
         at: number()
       })
@@ -292471,7 +292709,7 @@ ${startersHtml()}`;
     lanes: array(taskTimeLaneSchema)
   });
   const STARTED_BACKLOG_REASON = "Started · its work waits for your Start";
-  const words = {
+  const words$1 = {
     backlog: "Backlog",
     queued: "Queued",
     starting: "Starting",
@@ -292485,8 +292723,8 @@ ${startersHtml()}`;
   function taskStatusOf(task, now = Date.now()) {
     const reading = (mark, reason2) => ({
       mark,
-      word: words[mark],
-      reason: reason2 === words[mark] ? "" : reason2
+      word: words$1[mark],
+      reason: reason2 === words$1[mark] ? "" : reason2
     });
     const connecting = task.place?.reach === "connecting";
     const updating = task.place?.reach !== void 0 && task.place.updating === true;
@@ -295039,6 +295277,145 @@ ${startersHtml()}`;
   function viewsOf(grant) {
     return (grant?.sql ?? []).join(",");
   }
+  new TextEncoder();
+  new TextDecoder("utf-8", { fatal: true });
+  const SHARED_CARD_MAX_BYTES = 25 * 1024 * 1024;
+  const SHARED_NOTE_MAX = 2e3;
+  const SHARED_NAME_MAX = 60;
+  strictObject({
+    format: literal("infinitary-shared-card"),
+    version: literal(1),
+    title: string().min(1).max(300),
+    /** The name the author typed for themselves, if any; never checked by anyone. */
+    author: string().min(1).max(SHARED_NAME_MAX).optional(),
+    /** The language the card's own words were written in, for its frame's `lang` and `dir`. */
+    language: string().min(2).max(35),
+    /** The card's width in the app (`CARD_SIZES`). */
+    width: _enum(["regular", "wide", "full"]),
+    /** The body's markup as the frame draws it (`cardBodyMarkup`), pictures carried inside it as `data:` addresses. */
+    html: string().max(SHARED_CARD_MAX_BYTES),
+    /** The card stylesheet when it was shared (`cardStylesheet`). */
+    style: string().max(4 * 1024 * 1024).refine((style) => !/<\/style/i.test(style)),
+    /** The card's buttons, which the page offers as "What would you do?"; never anything that acts. */
+    buttons: array(strictObject({ id: string().min(1).max(64), label: string().min(1).max(120) })).max(VOTE_QUESTIONS_MAX)
+  });
+  const sharedPlaceSchema = strictObject({
+    picture: number().int().positive().max(1024).optional(),
+    box: strictObject({
+      x: number().nonnegative().max(1e6),
+      y: number().nonnegative().max(1e6),
+      width: number().positive().max(1e6),
+      height: number().positive().max(1e6)
+    })
+  });
+  strictObject({
+    text: string().min(1).max(SHARED_NOTE_MAX),
+    name: string().min(1).max(SHARED_NAME_MAX).optional(),
+    at: frameAnnotationTargetSchema.optional(),
+    place: sharedPlaceSchema.optional(),
+    version: number().int().positive()
+  });
+  strictObject({ said: string().min(1).max(500) });
+  const words = (max) => string().max(max);
+  const linkVoterSchema = strictObject({
+    /** Unique across the card's links: a link's guest number alone repeats when a card is shared again. */
+    key: string().min(1).max(96),
+    guest: number().int().nonnegative(),
+    name: words(SHARED_NAME_MAX).optional()
+  });
+  const countedSchema = strictObject({
+    count: number().int().nonnegative(),
+    voters: array(linkVoterSchema).max(200)
+  });
+  const linkOptionSchema = countedSchema.extend({
+    value: words(200),
+    label: words(200)
+  });
+  const linkQuestionSchema = strictObject({
+    name: words(200),
+    many: boolean(),
+    options: array(linkOptionSchema).max(64)
+  });
+  const linkButtonSchema = countedSchema.extend({
+    id: words(64),
+    label: words(120)
+  });
+  const linkEarlierVoteSchema = countedSchema.extend({
+    label: words(200)
+  });
+  const linkNotePlaceSchema = strictObject({
+    excerpt: words(240).optional(),
+    kind: words(32).optional(),
+    picture: boolean().optional()
+  });
+  const linkNoteFields = {
+    id: string().min(1).max(64),
+    voter: linkVoterSchema,
+    text: words(SHARED_NOTE_MAX),
+    place: linkNotePlaceSchema.optional(),
+    /** When the service took it, in milliseconds since 1970. */
+    at: number().nonnegative(),
+    /** The link is still open, so Remove deletes it on the page too. */
+    live: boolean()
+  };
+  const linkNoteSchema = strictObject({
+    ...linkNoteFields,
+    replies: array(strictObject(linkNoteFields)).max(500)
+  });
+  const cardLinkInputSchema = strictObject({
+    cardId: string().min(1).max(128),
+    votes: number().int().nonnegative(),
+    notes: number().int().nonnegative(),
+    questions: array(linkQuestionSchema).max(200),
+    buttons: array(linkButtonSchema).max(200),
+    earlierVotes: array(linkEarlierVoteSchema).max(400),
+    now: array(linkNoteSchema).max(500),
+    earlier: array(linkNoteSchema).max(500)
+  });
+  strictObject({
+    cards: array(
+      strictObject({
+        cardId: string().min(1).max(128),
+        votes: number().int().nonnegative(),
+        notes: number().int().nonnegative(),
+        /** Grows with every change to the card's input, so a window reads it again. */
+        revision: number().int().nonnegative()
+      })
+    ).max(1e4)
+  });
+  union([
+    strictObject({ ok: literal(true) }),
+    strictObject({ ok: literal(false), refusal: _enum(["unreachable", "unavailable"]) })
+  ]);
+  function authorVoteState(input2) {
+    const questions = {};
+    for (const question of input2.questions) {
+      const counts = {};
+      const countWords = {};
+      let total = 0;
+      for (const option of question.options) {
+        counts[option.value] = option.count;
+        countWords[option.value] = formatNumber(option.count);
+        total += option.count;
+      }
+      questions[question.name] = {
+        shown: total > 0,
+        counts,
+        countWords,
+        mine: [],
+        line: total > 0 ? cardLinkVotesFromLink({ count: total }) : shareVotesNone(),
+        acts: []
+      };
+    }
+    return { infVotes: 1, type: "state", readOnly: true, closed: false, questions };
+  }
+  const PREVIEW_PAGE_PART = Number.MAX_SAFE_INTEGER;
+  function escapeText(text) {
+    return text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+  }
+  function sharePreviewPage(preview) {
+    return `<div data-share-preview-page data-inf-target="${PREVIEW_PAGE_PART}" style="padding:var(--space-3);display:flow-root"><h1 data-share-preview-title style="font-size:var(--text-md);font-weight:500;margin:0 0 var(--space-3)">${escapeText(preview.title)}</h1>${preview.html}</div>`;
+  }
   function recordBarOf(task) {
     if (task.status === "done") return null;
     if (task.status === "dropped") {
@@ -295795,6 +296172,13 @@ svg { ${pinned} }
   let frame;
   let documentID;
   let input;
+  let previewing = false;
+  let voteInput;
+  const sendVotes = () => {
+    if (!voteInput || !input?.votes) return;
+    const state = authorVoteState(voteInput);
+    frame?.contentWindow?.postMessage(input.rebuildsAccessibility ? { ...state, rebuildAccessibility: true } : state, "*");
+  };
   let handedBack;
   let bodyDrawn = false;
   let linked = [];
@@ -295826,9 +296210,18 @@ svg { ${pinned} }
   }
   window.addEventListener("message", (event) => {
     if (!frame || event.source !== frame.contentWindow) return;
+    const vote = frameVoteMessageSchema.safeParse(event.data);
+    if (vote.success) {
+      if (vote.data.type === "questions") sendVotes();
+      return;
+    }
     const parsed = frameMessageSchema.safeParse(event.data);
     if (!parsed.success) return;
     const message = parsed.data;
+    if (previewing) {
+      previewHeard(message);
+      return;
+    }
     if (message.type === "ready") {
       if (documentID || !message.document) return;
       documentID = message.document;
@@ -296013,6 +296406,29 @@ svg { ${pinned} }
       }
     }
   });
+  function previewHeard(message) {
+    if (message.type === "ready") {
+      if (documentID || !message.document) return;
+      documentID = message.document;
+      send({ type: "initialize", document: documentID, latePictures: true });
+      send({ type: "annotation", document: documentID, mode: false, queued: [] });
+      return;
+    }
+    if (!documentID || "document" in message && message.document && message.document !== documentID) return;
+    if (message.type === "resize") {
+      if (message.width === 0 || !frame) return;
+      frame.style.height = `${Math.max(48, Math.min(1e6, message.height))}px`;
+      if (message.initialized) void native({ type: "drawn", height: message.height }).catch(() => {
+      });
+    } else if (message.type === "annotate" && message.target.span) {
+      void native({ type: "preview-selection", text: message.target.excerpt.trim() }).catch(() => {
+      });
+      send({ type: "annotation", document: documentID, mode: false, queued: [] });
+    } else if (message.type === "selection-cleared") {
+      void native({ type: "preview-selection", text: "" }).catch(() => {
+      });
+    }
+  }
   window.phoneCard = {
     async mount(given) {
       setCurrentLanguage(given.language ?? "en");
@@ -296020,6 +296436,8 @@ svg { ${pinned} }
       const worded = app === void 0 ? wordSaidBody(given.body) : { body: app, at: () => 0 };
       const value = worded.body === given.body ? given : { ...given, body: worded.body, ...given.marks ? { marks: given.marks.map(worded.at) } : {} };
       input = value;
+      previewing = false;
+      if (!value.votes) voteInput = void 0;
       scale = textScale(value.textScale);
       subscriptions.drop();
       declaration = declared(value);
@@ -296038,10 +296456,11 @@ svg { ${pinned} }
       const body = guardFrameScripts(cardBodyMarkup(drawn, cardBodyHtml(shown) === shown && !cover ? marks : []).html);
       const hashes = await native({ type: "hash", scripts: body.scripts });
       const document2 = buildFrameDocument({
-        csp: `${frameCsp(hashes)}; base-uri 'none'; form-action 'none'`,
+        csp: `${frameCsp(value.votes ? [...hashes, FRAME_VOTE_AUTHOR_SHA256] : hashes)}; base-uri 'none'; form-action 'none'`,
         theme: value.theme,
         style: `${cardStylesheet()}${phoneTextRule(scale)}${phonePressRule()}${phoneThemeRule(value.theme, value.colorTheme)}`,
-        html: body.html
+        html: body.html,
+        ...value.votes ? { script: FRAME_VOTE_AUTHOR_SCRIPT } : {}
       });
       frame = window.document.createElement("iframe");
       frame.title = "Card body";
@@ -296158,6 +296577,38 @@ svg { ${pinned} }
     },
     resync() {
       reads.resync();
+    },
+    // The shared card's counts changed, or first came: the frame draws them beside its options.
+    votes(value) {
+      const parsed = cardLinkInputSchema.safeParse(value);
+      if (!parsed.success) return;
+      voteInput = parsed.data;
+      sendVotes();
+    },
+    // The look the computer builds a Share preview with: the card stylesheet the Mac's panel sends, from the same source.
+    stylesheet() {
+      return cardStylesheet();
+    },
+    async preview(value) {
+      setCurrentLanguage(value.language ?? "en");
+      previewing = true;
+      documentID = void 0;
+      voteInput = void 0;
+      input = { body: "", theme: value.theme, fill: [], readOnly: true, actions: [], width: "regular" };
+      scale = textScale(value.textScale);
+      const document2 = buildFrameDocument({
+        csp: `${frameCsp([])}; base-uri 'none'; form-action 'none'`,
+        theme: value.theme,
+        style: `${cardStylesheet()}${phoneTextRule(scale)}${phoneThemeRule(value.theme, value.colorTheme)}`,
+        html: sharePreviewPage(value)
+      });
+      frame = window.document.createElement("iframe");
+      frame.title = "Share preview";
+      frame.setAttribute("sandbox", FRAME_SANDBOX);
+      frame.setAttribute("scrolling", "no");
+      frame.style.cssText = "display:block;width:100%;height:48px;border:0";
+      frame.srcdoc = document2;
+      window.document.body.replaceChildren(frame);
     },
     expanded(index, state) {
       if (input.expanded || typeof state !== "string") return;

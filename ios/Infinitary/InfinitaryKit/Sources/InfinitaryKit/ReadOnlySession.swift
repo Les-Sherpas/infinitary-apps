@@ -288,6 +288,14 @@ import Observation
     public private(set) var homeTakesPushes = false
     /// The computer takes a report of a model's words (`output-report`; docs/sharing.md, "A report of a model's words").
     public private(set) var homeTakesReports = false
+    /// The computer shares cards as links (`card-links`; docs/card-links.md, "Sharing from the app").
+    public private(set) var homeSharesCards = false
+    /// The computer counts what came in from a card's links (`card-link-input`).
+    public private(set) var homeCountsLinkInput = false
+    /// Every open link and the allowance, as the computer last said; nil until it answers.
+    public internal(set) var cardLinks: PhoneCardLinksView?
+    /// Each shared card's votes and notes by card id.
+    public internal(set) var cardLinkCounts: [String: PhoneCardLinkCount] = [:]
     /// The computer's welcome lists `phone-push-withdraw` (docs/phone-push.md, "Withdrawals").
     public private(set) var homeTakesWithdrawals = false
     /// The computer takes this phone's own Tailscale (`phone-tailscale`), said in its welcome (docs/ios.md, "Tailscale
@@ -518,6 +526,7 @@ import Observation
             if homeUpdates { Task { [weak self] in try? await self?.readHomeUpdate() } }
             if homeWorksOutOwnThemes { Task { [weak self] in try? await self?.readOwnThemes() } }
             if homeSaysCalls { Task { [weak self] in try? await self?.readCallsOffered() } }
+            if homeSharesCards || homeCountsLinkInput { Task { [weak self] in await self?.readCardLinks() } }
             return
         }
         guard was == "in-reach", homeRestartingSince == nil, homeUpdate?.aboutToRestart == true else { return }
@@ -1396,6 +1405,10 @@ import Observation
             homeWorksOutOwnThemes = homeChanges.contains(PhoneContract.ownThemesWorked)
             homeTakesPushes = homeChanges.contains(PhoneContract.phonePush)
             homeTakesReports = homeChanges.contains(PhoneContract.outputReport)
+            homeSharesCards = homeChanges.contains(PhoneContract.cardLinks)
+            homeCountsLinkInput = homeChanges.contains(PhoneContract.cardLinkInput)
+            if !homeSharesCards { cardLinks = nil }
+            if !homeCountsLinkInput { cardLinkCounts = [:] }
             homeTakesWithdrawals = homeChanges.contains(PhoneContract.phonePushWithdraw)
             homeTakesPhoneTailscale = homeChanges.contains(PhoneContract.phoneTailscale)
             homeKeepsGivenAddresses = homeChanges.contains(PhoneContract.homeAddedAddresses)
@@ -1463,6 +1476,11 @@ import Observation
             if frame["channel"] as? String == "inf:computers:presence", frame["payload"] != nil, sceneObservations {
                 if holding { held?.computers = try decoded.computers() } else { computers = try decoded.computers() }
                 supersede(PhoneRequest.computers.rawValue)
+            }
+            // The computer numbers its card link pushes like any other change (`src/core/cardLinks/homeCardLinks.ts`).
+            if let channel = frame["channel"] as? String, channel == "inf:card-links" || channel == "inf:card-link-input",
+               let payload = frame["payload"] {
+                heardCardLinks(channel, payload)
             }
             // A whole board is newer than every delta before it.
             if frame["channel"] as? String == "inf:tasks", frame["payload"] != nil { boardDeltasWaiting = [] }

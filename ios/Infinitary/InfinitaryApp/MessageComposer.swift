@@ -202,6 +202,13 @@ struct MessageComposer: View {
                 text = text.isEmpty ? draft : "\(draft) \(text)"
                 focused = true
             }
+            // Use in my reply on a past card: the viewer's quoted note goes after what is typed, unsent.
+            .onChange(of: messageContext.quote, initial: true) { _, quote in
+                guard let quote else { return }
+                messageContext.quote = nil
+                text = PhoneCardLinks.putInReply(typed: text, quote: quote)
+                focused = true
+            }
             // INF-7417: the widget's message box opens Home ready to type.
             .onChange(of: messageContext.focusComposer, initial: true) { _, focus in
                 guard focus else { return }

@@ -530,7 +530,7 @@ fun PhoneWorkspace(
         LaunchedEffect(holdsFocus, recordShown) { if (!holdsFocus && !recordShown) runCatching { keys.requestFocus() } }
         // Open task in a crewmate's summary: the sidebar's record on a wide window, else the record over Home.
         // A card's task key opens its record where Home opens one from the scene; an asked line's card comes forward on Home.
-        fun cardOpeners(task: (String) -> Unit) = CardOpeners(task) { id -> openCardOnHome(id, session, focus, scope) }
+        fun cardOpeners(task: (String) -> Unit) = CardOpeners(task, card = { id -> openCardOnHome(id, session, focus, scope) }, quote = draft::quote)
         // A record in the panel's place restores a maximized card, so the record shows beside it.
         fun openFromScene(id: String) { if (wide) { rail = PhoneTab.Tasks; record = id; if (maximizedChoice) foldPrefs.maximize(false) } else sceneRecord = id }
         fun openConversation() { conversation.afresh(); sheet = PhoneSheet.Conversation }

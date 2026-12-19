@@ -325,6 +325,16 @@
       "launches": 1
     }
   },
+  "cards-share": {
+    "iphone": {
+      "reads": 305,
+      "launches": 1
+    },
+    "ipad": {
+      "reads": 309,
+      "launches": 1
+    }
+  },
   "tasks-rest": {
     "ipad": {
       "reads": 120,

@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "share-cards-from-the-phones",
+      "reason": "The iPhone, iPad and Android apps gain Share in a card's menu and a shared card's counts and From the link, but the share service takes no links until sharing opens, so no card is shared yet; the note and the help pages come with the change that opens sharing."
+    }
+  ]
+}

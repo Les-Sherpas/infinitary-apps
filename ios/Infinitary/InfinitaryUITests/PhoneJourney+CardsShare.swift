@@ -1,0 +1,165 @@
+import XCTest
+
+/// The cards-share part (scripts/phone-test-plan.ts): its test and the steps only it takes.
+extension PhoneJourney {
+    /// INF-14427, the captain's ask that the iPhone and iPad share a card and read what came in from its link as the Mac
+    /// does (docs/card-links.md, "Sharing from the app").
+    /// Data: a first mate's decision whose body names a file path and asks how often a reading group meets
+    /// (tests/helpers/phoneShareCard.ts); the test home's share service stand-in takes the copy, and a viewer, Ana, votes
+    /// Every week and leaves a note through the link page's own protocol.
+    /// Completion: the card's menu opens Share, whose sheet shows the finished page and the path among the private details;
+    /// a word typed in Hide words is listed as hidden; Create link hands the link to the system's share sheet and the
+    /// computer holds one open link; after the vote the card's count reads "1 vote · 1 note" and its body draws 1 beside
+    /// Every week; From the link names Ana as not checked with her note, and Use in my reply puts the quote in the card's
+    /// reply field, unsent; Remove takes the note away and the count reads "1 vote · 0 notes"; hiding another word on the
+    /// shared card and pressing Update link sends the computer's link a second version; End link leaves no link open.
+    func testCardShare() async throws {
+        try await launchJoined()
+        let fixture = try await home("share-card")
+        let title = try XCTUnwrap(fixture["title"] as? String)
+        let path = try XCTUnwrap(fixture["path"] as? String)
+        let note = try XCTUnwrap(fixture["note"] as? String)
+        showCard(title)
+        waitForShownBodyRevealed()
+
+        let menu = app.buttons["card-menu"]
+        XCTAssertTrue(menu.waitForPresence(timeout: 20), "The card offers no menu\n\(app.debugDescription)")
+        XCTAssertEqual(menu.label, "Card menu")
+        try await appearances("share-bar", showing: menu)
+
+        // Share from the card's menu: the sheet shows the finished page and the path it found.
+        openShare(menu)
+        let detail = app.staticTexts.matching(identifier: "share-detail").firstMatch
+        XCTAssertTrue(detail.waitForPresence(timeout: 30), "The Share sheet lists no private detail\n\(app.debugDescription)")
+        XCTAssertEqual(detail.label, path)
+        XCTAssertTrue(app.descendants(matching: .any)["share-preview"].firstMatch.waitForPresence(timeout: 10), app.debugDescription)
+        try await appearances("share-sheet", showing: detail)
+
+        // A word typed in Hide words and sent with Return is listed among the hidden words.
+        hideWord("group")
+
+        // Create link hands the link to the system's share sheet, a popover from the button on the iPad.
+        let create = app.buttons["share-create"]
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "enabled == true"), object: create, timeout: 20), .completed,
+                       app.debugDescription)
+        tapOnPhone(create)
+        let activity = app.otherElements["ActivityListView"]
+        XCTAssertTrue(activity.waitForPresence(timeout: 30), "Create link brought up no share sheet\n\(app.debugDescription)")
+        // The share sheet has no close of its own and goes at a tap outside it: on the iPhone it rises from the bottom over
+        // the window's lower half, on the iPad it is a popover beside the button, so the tap lands on the window's left
+        // edge above the sheet's top, or mid-height when the sheet starts near the top.
+        let window = app.windows.firstMatch.frame
+        let sheetTop = activity.frame.minY - window.minY
+        let outsideY = sheetTop > window.height * 0.2 ? sheetTop / 2 / window.height : 0.5
+        tapOnPhone(app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.05, dy: outsideY)))
+        XCTAssertTrue(activity.waitForAbsence(timeout: 10), app.debugDescription)
+        XCTAssertTrue(app.staticTexts["share-link-url"].waitForPresence(timeout: 10), app.debugDescription)
+        let opened = try await home("share-card-links", method: "GET")
+        XCTAssertEqual(opened["open"] as? Int, 1, "The computer holds no open link after Create link")
+        XCTAssertEqual(opened["versions"] as? [Int], [1])
+        // The title as shared holds the hidden word's place, so a Create link that dropped Hide words fails here.
+        let titles = opened["titles"] as? [String] ?? []
+        XCTAssertEqual(titles.count, 1, "The computer's link has no title: \(opened)")
+        XCTAssertFalse(titles.contains { $0.contains("group") }, "Create link shared the hidden word: \(titles)")
+        XCTAssertTrue(titles.allSatisfy { $0.contains("How often") }, "Create link shared another title: \(titles)")
+        tapOnPhone(app.buttons["share-close"])
+        XCTAssertTrue(create.waitForAbsence(timeout: 10), app.debugDescription)
+
+        // A viewer votes Every week and leaves a note: the count and the body follow.
+        let voted = try await home("share-card-vote")
+        XCTAssertEqual(voted["votes"] as? Int, 1)
+        XCTAssertEqual(voted["notes"] as? Int, 1)
+        // The count shows only once the computer's counts reach the phone, and reading a missing element's label fails
+        // the test at once, so the wait for its words starts after it is there.
+        let count = app.buttons["card-link-input"]
+        XCTAssertTrue(count.waitForPresence(timeout: 30), "The card shows no count after the vote\n\(app.debugDescription)")
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "label == %@", "From the link: 1 vote · 1 note"), object: count, timeout: 30),
+                       .completed, "The card's count did not follow the vote\n\(app.debugDescription)")
+        waitForShownBodyRevealed()
+        // WebKit reads the count drawn inside an option's label as part of that option, so the option VoiceOver reads
+        // carries it: "Every week 1" once the vote is drawn, "Every week" before.
+        let weekly = app.webViews.descendants(matching: .any).matching(NSPredicate(format: "label == %@", "Every week 1")).firstMatch
+        XCTAssertTrue(weekly.waitForPresence(timeout: 20), "The body draws no vote count beside Every week\n\(app.debugDescription)")
+
+        // From the link names the viewer as not checked, with her note.
+        tapOnPhone(count)
+        let row = app.descendants(matching: .any).matching(identifier: "link-input-note").firstMatch
+        XCTAssertTrue(row.waitForPresence(timeout: 20), "From the link lists no note\n\(app.debugDescription)")
+        let voter = app.staticTexts.matching(identifier: "link-input-voter").firstMatch
+        XCTAssertEqual(voter.label.replacingOccurrences(of: "\u{2068}", with: "").replacingOccurrences(of: "\u{2069}", with: ""),
+                       "Ana (name not checked)")
+        XCTAssertEqual(app.staticTexts.matching(identifier: "link-input-text").firstMatch.label, note)
+        try await appearances("link-input-sheet", showing: voter)
+
+        // Use in my reply puts the quote in the card's reply field, unsent.
+        tapOnPhone(app.buttons["link-input-use"].firstMatch)
+        XCTAssertTrue(row.waitForAbsence(timeout: 10), app.debugDescription)
+        let reply = app.textFields["card-reply"]
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "value == %@", "A viewer of the link, Ana (name not checked), wrote:\n> \(note)"),
+                                             object: reply, timeout: 10), .completed,
+                       "The reply holds \(reply.value as? String ?? "nothing")\n\(app.debugDescription)")
+
+        // Remove takes the note away, on the sheet and in the card's count.
+        tapOnPhone(count)
+        XCTAssertTrue(row.waitForPresence(timeout: 20), "From the link lost the note before Remove\n\(app.debugDescription)")
+        tapOnPhone(app.buttons["link-input-remove"].firstMatch)
+        XCTAssertTrue(row.waitForAbsence(timeout: 20), "Remove left the note\n\(app.debugDescription)")
+        tapOnPhone(app.buttons["link-input-close"])
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "label == %@", "From the link: 1 vote · 0 notes"), object: count, timeout: 30),
+                       .completed, "The card's count did not follow Remove\n\(app.debugDescription)")
+
+        // Hiding another word on the shared card lets Update link send it: the computer's link holds a second version.
+        openShare(menu)
+        let end = app.buttons["share-end"]
+        XCTAssertTrue(end.waitForPresence(timeout: 30), app.debugDescription)
+        let update = app.buttons["share-update"]
+        hideWord("reads")
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "enabled == true"), object: update, timeout: 20), .completed,
+                       "Update link stayed off after a word was hidden\n\(app.debugDescription)")
+        tapOnPhone(update)
+        try await waitForVersions([2], "Update link")
+
+        // End link leaves no link open. The sheet holds End link off while Update link's answer is on its way.
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "enabled == true"), object: end, timeout: 30), .completed,
+                       "End link stayed off after Update link\n\(app.debugDescription)")
+        tapOnPhone(end)
+        XCTAssertTrue(app.buttons["share-create"].waitForPresence(timeout: 20), "End link left the link\n\(app.debugDescription)")
+        let ended = try await home("share-card-links", method: "GET")
+        XCTAssertEqual(ended["open"] as? Int, 0, "The computer still holds an open link after End link")
+        tapOnPhone(app.buttons["share-close"])
+    }
+
+    /// The computer's one open link for the card, waited for until it holds `versions`.
+    private func waitForVersions(_ versions: [Int], _ after: String) async throws {
+        let deadline = Date().addingTimeInterval(30)
+        var links = try await home("share-card-links", method: "GET")
+        while links["versions"] as? [Int] != versions && Date() < deadline {
+            try await Task.sleep(for: .milliseconds(250))
+            links = try await home("share-card-links", method: "GET")
+        }
+        XCTAssertEqual(links["open"] as? Int, 1, "\(after) left no open link")
+        XCTAssertEqual(links["versions"] as? [Int], versions, "\(after) left the link at \(links)")
+    }
+
+    /// Types `word` into the Share sheet's Hide words and sends it with Return, then waits for it among the hidden words.
+    /// The field sits below the page's preview, so the sheet is scrolled up until a tap can reach it.
+    private func hideWord(_ word: String) {
+        let field = app.textFields["share-hide-field"]
+        XCTAssertTrue(field.waitForPresence(timeout: 20), "The Share sheet has no Hide words\n\(app.debugDescription)")
+        let scroll = app.scrollViews.containing(.any, identifier: "share-sheet").firstMatch
+        for _ in 0..<6 where !field.isHittable { scroll.swipeUp(velocity: .slow) }
+        focusForPhoneTyping(field, in: app)
+        field.typeText("\(word)\n")
+        let hidden = app.staticTexts.matching(NSPredicate(format: "identifier == %@ AND label == %@", "share-hidden-word", word)).firstMatch
+        XCTAssertTrue(hidden.waitForPresence(timeout: 20), "Hide words did not list \(word)\n\(app.debugDescription)")
+    }
+
+    /// The card's menu, then Share once the computer says the card can be shared.
+    private func openShare(_ menu: XCUIElement) {
+        tapOnPhone(menu)
+        let share = app.buttons["card-share"]
+        XCTAssertTrue(share.waitForPresence(timeout: 20), "The menu offers no Share\n\(app.debugDescription)")
+        tapOnPhone(share)
+        XCTAssertTrue(app.buttons["share-close"].waitForPresence(timeout: 10), app.debugDescription)
+    }
+}

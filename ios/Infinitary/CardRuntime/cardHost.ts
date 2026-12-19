@@ -1,6 +1,6 @@
 import { type Card, cardAnswersSchema, cardQuestionsSchema, isPlayableBody, splitSettleFacts, takesTaskFacts } from "../../../src/shared/cards";
 import { cardDataName, cardDataNames, demoSources, isReadableLogSource, logSources, playableSoundKind, soundSources, viewablePictures } from "../../../src/shared/cardPictures";
-import { ACTION_VALUE_MAX_BYTES, frameMessageSchema, frameRequestSchema, type FrameAnswers } from "../../../src/shared/plugins/bridge";
+import { ACTION_VALUE_MAX_BYTES, frameMessageSchema, frameRequestSchema, type FrameAnswers, type FrameMessage } from "../../../src/shared/plugins/bridge";
 import { FRAME_SANDBOX, frameCsp } from "../../../src/shared/plugins/containment";
 import { buildFrameDocument, type FrameTheme } from "../../../src/shared/plugins/frameDocument";
 import { guardFrameScripts } from "../../../src/shared/plugins/frameBodyGuard";
@@ -15,6 +15,10 @@ import { wordSaidBody } from "../../../src/shared/i18n/said";
 import { appBodyOf } from "../../../src/shared/welcome";
 import { frameReads } from "../../../src/shared/reads";
 import { type FrameReadDeclaration, type FrameReadRefusal, FrameSubscriptions } from "../../../src/renderer/src/plugins/frames/frameSubscriptions";
+import { cardLinkInputSchema, type CardLinkInput } from "../../../src/shared/cardLinkInput";
+import { FRAME_VOTE_AUTHOR_SCRIPT, FRAME_VOTE_AUTHOR_SHA256, frameVoteMessageSchema } from "../../../src/shared/plugins/frameVoteScript";
+import { authorVoteState } from "../../../src/renderer/src/cards/share/authorVotes";
+import { sharePreviewPage } from "../../../src/renderer/src/cards/share/previewPage";
 import { phoneReads } from "./phoneReads";
 import { phonePressRule } from "./pressRule";
 import { phoneTextRule, textScale } from "./textSize";
@@ -32,6 +36,7 @@ declare global {
       expanded(index: number, state: string): void; textScale(value: number): void; pressMoved(): void;
       fill(answers: unknown): boolean;
       reads(value: CardReads): void; push(channel: string, payload: unknown): void; resync(): void;
+      votes(value: unknown): void; preview(value: Preview): Promise<void>; stylesheet(): string;
     };
   }
 }
@@ -59,7 +64,17 @@ type Input = {
    * body each have theirs rebuilt once as the body first reports drawn (docs/android.md, "Home").
    */
   rebuildsAccessibility?: boolean;
+  /**
+   * The card is shared as a link (docs/card-links.md, "What came in from the link"): its document also runs the
+   * author's vote drawing, as the Mac's does, and `phoneCard.votes` hands it the counts.
+   */
+  votes?: boolean;
 } & CardReads;
+/**
+ * The Share panel's finished page (docs/card-links.md, "Sharing from a phone"): the copy the computer built, drawn as the
+ * Mac's panel draws it, with no script of the card's own. Selected words go to native code, which hides them on a press.
+ */
+type Preview = { title: string; html: string; theme: FrameTheme; colorTheme?: PhoneColorTheme; language?: string; textScale?: number };
 /**
  * INF-5531 piece 2: the live reads and views the open card's crewmate declared, which its body's own script may
  * subscribe to through `inf.subscribe`, as on the Mac (docs/ui-plugins.md, "A card's reads"). Native code passes them
@@ -87,6 +102,17 @@ const native = (message: unknown) => window.webkit.messageHandlers.cardHost.post
 let frame: HTMLIFrameElement | undefined;
 let documentID: string | undefined;
 let input: Input;
+/** The Share panel's page is on screen instead of a card's body: the frame takes only its size and selected words. */
+let previewing = false;
+/** The shared card's counts from its link, which the author's vote drawing draws once the frame names its questions. */
+let voteInput: CardLinkInput | undefined;
+// A host that rebuilds its accessibility (Android) has the vote drawing rebuild each row it drew, whose radio's name the
+// count changed.
+const sendVotes = () => {
+  if (!voteInput || !input?.votes) return;
+  const state = authorVoteState(voteInput);
+  frame?.contentWindow?.postMessage(input.rebuildsAccessibility ? { ...state, rebuildAccessibility: true } : state, "*");
+};
 /**
  * Where a part's cover left it (`expanded`), handed back before the body first drew. Android draws the card's body
  * again after a turn or a theme change while the cover stays open, so Done can reach a body whose frame is not ready;
@@ -145,9 +171,13 @@ function declared(value: CardReads): FrameReadDeclaration {
 
 window.addEventListener("message", (event: MessageEvent) => {
   if (!frame || event.source !== frame.contentWindow) return;
+  // The vote drawing's own envelope: the frame drew its questions, so the counts go to it, as on the Mac.
+  const vote = frameVoteMessageSchema.safeParse(event.data);
+  if (vote.success) { if (vote.data.type === "questions") sendVotes(); return; }
   const parsed = frameMessageSchema.safeParse(event.data);
   if (!parsed.success) return;
   const message = parsed.data;
+  if (previewing) { previewHeard(message); return; }
   if (message.type === "ready") {
     if (documentID || !message.document) return;
     documentID = message.document;
@@ -296,6 +326,31 @@ window.addEventListener("message", (event: MessageEvent) => {
   }
 });
 
+/**
+ * The Share panel's page, as the Mac's PreviewFrame hears it: notes stay off, and the bridge's report of selected words
+ * is all native code takes, the words the author may hide (`preview-selection`, empty once the selection clears).
+ */
+function previewHeard(message: FrameMessage) {
+  if (message.type === "ready") {
+    if (documentID || !message.document) return;
+    documentID = message.document;
+    send({ type: "initialize", document: documentID, latePictures: true });
+    send({ type: "annotation", document: documentID, mode: false, queued: [] });
+    return;
+  }
+  if (!documentID || ("document" in message && message.document && message.document !== documentID)) return;
+  if (message.type === "resize") {
+    if (message.width === 0 || !frame) return;
+    frame.style.height = `${Math.max(48, Math.min(1_000_000, message.height))}px`;
+    if (message.initialized) void native({ type: "drawn", height: message.height }).catch(() => {});
+  } else if (message.type === "annotate" && message.target.span) {
+    void native({ type: "preview-selection", text: message.target.excerpt.trim() }).catch(() => {});
+    send({ type: "annotation", document: documentID, mode: false, queued: [] });
+  } else if (message.type === "selection-cleared") {
+    void native({ type: "preview-selection", text: "" }).catch(() => {});
+  }
+}
+
 window.phoneCard = {
   async mount(given) {
     // The Mac's `useWordedBody` (PrototypeBody.tsx): a body the app wrote itself, in the phone's language, or each
@@ -305,6 +360,8 @@ window.phoneCard = {
     const worded = app === undefined ? wordSaidBody(given.body) : { body: app, at: () => 0 };
     const value = worded.body === given.body ? given : { ...given, body: worded.body, ...(given.marks ? { marks: given.marks.map(worded.at) } : {}) };
     input = value;
+    previewing = false;
+    if (!value.votes) voteInput = undefined;
     scale = textScale(value.textScale);
     subscriptions.drop();
     declaration = declared(value);
@@ -327,8 +384,10 @@ window.phoneCard = {
     // those texts are pinned, never an event attribute or a data block (INF-14701, frameBodyGuard.ts).
     const body = guardFrameScripts(cardBodyMarkup(drawn, cardBodyHtml(shown) === shown && !cover ? marks : []).html);
     const hashes = await native({ type: "hash", scripts: body.scripts }) as string[];
-    const document = buildFrameDocument({ csp: `${frameCsp(hashes)}; base-uri 'none'; form-action 'none'`,
-      theme: value.theme, style: `${cardStylesheet()}${phoneTextRule(scale)}${phonePressRule()}${phoneThemeRule(value.theme, value.colorTheme)}`, html: body.html });
+    // A shared card also runs the author's vote drawing, the app's own pinned script, as the Mac's frame mount adds it.
+    const document = buildFrameDocument({ csp: `${frameCsp(value.votes ? [...hashes, FRAME_VOTE_AUTHOR_SHA256] : hashes)}; base-uri 'none'; form-action 'none'`,
+      theme: value.theme, style: `${cardStylesheet()}${phoneTextRule(scale)}${phonePressRule()}${phoneThemeRule(value.theme, value.colorTheme)}`, html: body.html,
+      ...(value.votes ? { script: FRAME_VOTE_AUTHOR_SCRIPT } : {}) });
     frame = window.document.createElement("iframe");
     frame.title = "Card body";
     frame.setAttribute("sandbox", FRAME_SANDBOX);
@@ -414,6 +473,32 @@ window.phoneCard = {
   // A push from the computer, or a reload of what the phone held, which the card's live reads read again on.
   push(channel, payload) { reads.push(channel, payload); },
   resync() { reads.resync(); },
+  // The shared card's counts changed, or first came: the frame draws them beside its options.
+  votes(value) {
+    const parsed = cardLinkInputSchema.safeParse(value);
+    if (!parsed.success) return;
+    voteInput = parsed.data;
+    sendVotes();
+  },
+  // The look the computer builds a Share preview with: the card stylesheet the Mac's panel sends, from the same source.
+  stylesheet() { return cardStylesheet(); },
+  async preview(value) {
+    setCurrentLanguage(value.language ?? "en");
+    previewing = true;
+    documentID = undefined;
+    voteInput = undefined;
+    input = { body: "", theme: value.theme, fill: [], readOnly: true, actions: [], width: "regular" };
+    scale = textScale(value.textScale);
+    const document = buildFrameDocument({ csp: `${frameCsp([])}; base-uri 'none'; form-action 'none'`, theme: value.theme,
+      style: `${cardStylesheet()}${phoneTextRule(scale)}${phoneThemeRule(value.theme, value.colorTheme)}`, html: sharePreviewPage(value) });
+    frame = window.document.createElement("iframe");
+    frame.title = "Share preview";
+    frame.setAttribute("sandbox", FRAME_SANDBOX);
+    frame.setAttribute("scrolling", "no");
+    frame.style.cssText = "display:block;width:100%;height:48px;border:0";
+    frame.srcdoc = document;
+    window.document.body.replaceChildren(frame);
+  },
   expanded(index, state) {
     if (input.expanded || typeof state !== "string") return;
     if (bodyDrawn) send({ type: "expanded", document: documentID, index, state });

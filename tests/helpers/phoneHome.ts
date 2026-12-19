@@ -109,6 +109,7 @@ import {
   seedPhoneSettings,
   seedRunningPhoneSettings,
 } from "./phoneSettings";
+import { phoneShareControls, startPhoneShare } from "./phoneShareCard";
 import { phoneSshControls } from "./phoneSsh";
 import { phoneTakeOverControls } from "./phoneTakeOver";
 import { phoneTalkControls, TALK_WRITES } from "./phoneTalk";
@@ -192,6 +193,7 @@ export async function startPhoneHome(
     };
   };
   pointSenderAtRelay(pushRelay.url);
+  const shareStandIn = await startPhoneShare();
   const userData = join(root, "app");
   const paths = appPathsFor(userData);
   mkdirSync(paths.authDir, { recursive: true });
@@ -264,6 +266,7 @@ export async function startPhoneHome(
   const settingsRules = options.settings ? await seedRunningPhoneSettings(core) : {};
   const panels = phonePanelControls(core, frameLib);
   const launch = phoneLaunchWorld(core, userData, frameLib, () => connection.settled());
+  const sharing = phoneShareControls(core, () => shareStandIn.address);
   const cardReads = phoneCardReadControls(core, async () => {
     sqlEntry ??= await bundleSqlProcess();
   });
@@ -1193,25 +1196,6 @@ export async function startPhoneHome(
           break;
         case "GET panel-state":
           result = await panels.state();
-          break;
-        // INF-5531 piece 2's phone part: a crewmate's card that reads live, a task added under it, and its end.
-        case "POST live-card":
-          result = await cardReads.card();
-          break;
-        case "POST live-card-add-task":
-          result = await cardReads.addTask();
-          break;
-        case "POST live-card-end":
-          result = await cardReads.end();
-          break;
-        case "POST live-card-beside":
-          result = await cardReads.beside();
-          break;
-        case "POST live-card-beside-end":
-          result = await cardReads.endBeside();
-          break;
-        case "POST live-card-past":
-          result = await cardReads.past();
           break;
         case "GET state":
           result = {
@@ -3182,6 +3166,10 @@ export async function startPhoneHome(
             (await secretUses.command(`${request.method} ${command}`));
           result ??= await projectFilterCommand(core, writes, until, command ?? "");
           result ??= await tasksRestCommand(core, command ?? "");
+          // INF-5531 piece 2's live card, and INF-14427's card to share, a vote and a note from its link, and its links.
+          result ??=
+            (await cardReads.command(`${request.method} ${command}`)) ??
+            (await sharing.command(`${request.method} ${command}`));
           result ??= await runCard.command(`${request.method} ${command}`);
           result ??= await launch.command(`${request.method} ${command}`, () =>
             controlBody(request),
@@ -3297,6 +3285,7 @@ export async function startPhoneHome(
       await provider.close();
       await googleStandIn.close();
       await pushRelay.close();
+      await shareStandIn.close();
       await call?.stop();
     },
   };
