@@ -9,6 +9,7 @@ import { serveAnswerFiles } from "../session/answerFiles";
 import type { SessionSpec, TaskShell } from "../session/session";
 import { type BoundTool, boundTool, type ToolOutput } from "../session/tools";
 import { CLAUDE_SEAT_TOOL_PREFIX } from "../storage/sessionReader";
+import { TASK_AXI_COMMAND } from "./appToolRegistry";
 import { parseAxiArguments, quoteArgument } from "./cli";
 import { NotPlainCommand, type PlainCommand, shellCommands } from "./commandLine";
 import {
@@ -30,8 +31,8 @@ import {
  * same command tables, help, checks and answers, one set of commands. It
  * starts no program, and takes no command that would have the app start one
  * outside the client's sandbox: a stop, a protected secret run, a bring
- * that runs its source or a page's start, nor the load wrapper's run or its
- * requests about its program's process group.
+ * that runs its source, a page's start or a program's script, nor the load
+ * wrapper's run or its requests about its program's process group.
  */
 
 /** How the tool is named to a Claude crewmate's model. */
@@ -92,6 +93,12 @@ function outsideSandbox(words: readonly string[]): string | undefined {
   // i18n-exempt: served to a crewmate's model in English
   if (command === STOPS_COMMAND)
     return `${SANDBOXED}, and a stop is a command Infinitary would run outside it, so ${STOPS_COMMAND} takes nothing here.`;
+  // A program's script runs in the app's program process, whose realm is no
+  // security boundary (docs/programs.md, "The runner"), so it could start any
+  // program outside the sandbox.
+  if (command === TASK_AXI_COMMAND && verb === "program")
+    // i18n-exempt: served to a crewmate's model in English
+    return `${SANDBOXED}, and Infinitary runs a program's script outside it, so ${TASK_AXI_COMMAND} program takes nothing here: do its parts in turn yourself.`;
   // i18n-exempt: served to a crewmate's model in English
   if (command === LOAD_COMMAND && verb !== undefined && LOAD_WRAPPER_VERBS.has(verb))
     return `${SANDBOXED}, which keeps the ${LOAD_COMMAND} run wrapper from reaching Infinitary, and ${LOAD_COMMAND} ${verb} ${verb === "run" ? "is that wrapper, while this tool starts no program" : "is its own request about its program's process group"}, so nothing was sent: run the program in your shell without the wrapper.`;

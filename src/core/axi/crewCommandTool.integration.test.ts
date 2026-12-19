@@ -179,10 +179,11 @@ describe("a Claude crewmate's command tool under a sandbox policy", () => {
 
   it("runs every line of up to three commands as a shell would, and no command that starts a program outside the sandbox", async () => {
     // Intent: INF-15280's brief - stops, protected secret runs and load wrapper
-    // runs stay refused under the sandbox policy; a page's --start command and a
-    // bring whose source runs a program are refused for the same reason (review
-    // of INF-15280; docs/harness-policies.md: never run a refused action another
-    // way), while a bring from a file still goes. The channel's door is a
+    // runs stay refused under the sandbox policy; a page's --start command, a
+    // bring whose source runs a program and a program's script are refused for
+    // the same reason (reviews of INF-15280, the last by the captain's choice;
+    // docs/harness-policies.md: never run a refused action another way), while a
+    // bring from a file still goes. The channel's door is a
     // recording stand-in that answers as the channel does, so every case runs in
     // milliseconds.
     const sent: string[][] = [];
@@ -257,6 +258,10 @@ describe("a Claude crewmate's command tool under a sandbox policy", () => {
       {
         line: "infinitary-browser-axi open http://127.0.0.1:5555/ --start='pnpm dev' --within=45",
       },
+      {
+        line: `infinitary-task-axi program --title 'Two parts' --script 'await Promise.all([task({goal:"a"}), task({goal:"b"})])'`,
+      },
+      { line: "fm-task-axi program --program INF-7 --stop true" },
       { line: "git status" },
       { line: "infinitary-task-axi tasks > tasks.txt" },
     ];
@@ -305,6 +310,6 @@ describe("a Claude crewmate's command tool under a sandbox policy", () => {
     } finally {
       door.close();
     }
-    expect(cases).toBe(15 + 15 ** 2 * 2 + 15 ** 3 * 4);
+    expect(cases).toBe(17 + 17 ** 2 * 2 + 17 ** 3 * 4);
   });
 });
