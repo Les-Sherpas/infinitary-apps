@@ -283095,6 +283095,14 @@ a:hover {
     display: flow-root; margin: var(--space-2) 0; padding: var(--space-2) var(--space-3);
     background: var(--bg-1); border: 1px solid var(--line-1); border-radius: var(--radius-m);
   }
+  /* Authors also write a marked block as raw lines with no paragraphs or
+     breaks (a <div> holding an email as typed); its line breaks are the text's
+     own, so it keeps them as a <pre> does, and Copy, which copies what shows,
+     keeps them too. A block built from paragraphs or <br> keeps normal
+     whitespace, or the newlines between its tags would show as extra lines. */
+  [data-inf-copy]:not(button, pre):not(:has(> :is(p, div, br, ul, ol, dl, table, blockquote, figure, details, h1, h2, h3, h4, h5, h6, hr, section))) {
+    white-space: pre-wrap; overflow-wrap: anywhere;
+  }
   [data-inf-copy]:not(button) > :first-child + * { margin-top: 0; }
   [data-inf-copy]:not(button) > :last-child { margin-bottom: 0; }
   [data-inf-copy-button] {

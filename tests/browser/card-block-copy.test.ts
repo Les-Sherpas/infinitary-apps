@@ -246,6 +246,35 @@ test("a past card's Copy still copies", async () => {
   expect((await clipboard()).plain).toBe(COMMAND);
 });
 
+// Live authors also write an email as raw lines in a marked <div>, with no
+// paragraphs: half the email cards in the card rule's live round did. Its lines
+// are the text's own, so the block shows and copies each one.
+const RAW_EMAIL = "Subject: Booking confirmation, Harbour Room\n\nDear Marta,\n\nThe details are:\n- Date: Friday 14 March\n  - Lunch: the vegetarian option\n\nKind regards,\n[Your name]";
+
+test("a marked block of raw lines shows and copies every line, blank line and indent", async () => {
+  await mount();
+  await expect.poll(copies).toHaveLength(2);
+  await commands.evaluateInFrame(
+    FRAME,
+    "((text) => { document.querySelector('#email').textContent = text; })",
+    RAW_EMAIL,
+  );
+  await expect
+    .poll(() => inFrame(() => !!document.querySelector("#email > [data-inf-copy-button]")))
+    .toBe(true);
+  // Shown: each of the text's ten lines, blank ones included, sits on a line of its own, where a
+  // run-on block would fill one or two.
+  const shown = await inFrame(() => {
+    const block = document.querySelector<HTMLElement>("#email");
+    const range = document.createRange();
+    range.selectNodeContents(block?.lastChild as Node);
+    return new Set([...range.getClientRects()].map((rect) => Math.round(rect.top))).size;
+  });
+  expect(shown).toBe(10);
+  await commands.clickInFrame(FRAME, "#email > [data-inf-copy-button]", { x: 0.5, y: 0.5 });
+  expect((await clipboard()).plain).toBe(RAW_EMAIL);
+});
+
 /**
  * The rule, from #501's ask for the exact block: a press on Copy puts on the clipboard exactly the
  * text the block shows - every line, blank line and indent, and nothing hidden - for any block of
@@ -294,14 +323,16 @@ const escaped = (text: string) =>
   text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 
 /** One generated block: its markup and the text a person sees in it. */
-type Block = { kind: "pre" | "paragraphs"; html: string; shown: string };
+type Block = { kind: "pre" | "raw" | "paragraphs"; html: string; shown: string };
 
 function generated(next: () => number): Block {
   const pick = <T>(items: readonly T[]) => items[Math.floor(next() * items.length)] as T;
   const words = () => Array.from({ length: 1 + Math.floor(next() * 5) }, () => pick(WORDS));
   const hidden = () => (next() < 0.3 ? `<span hidden>${escaped(pick(WORDS))}</span>` : "");
-  if (next() < 0.5) {
-    // A command or a log: whitespace is kept as written, so indents and blank lines are the text's own.
+  const shape = next();
+  if (shape < 0.6) {
+    // A command or a log in a <pre>, or an email typed as raw lines in a <div>: whitespace is kept
+    // as written, so indents and blank lines are the text's own.
     const lines: { html: string; shown: string }[] = [];
     const count = 1 + Math.floor(next() * 7);
     for (let at = 0; at < count; at++) {
@@ -319,7 +350,7 @@ function generated(next: () => number): Block {
       });
     }
     return {
-      kind: "pre",
+      kind: shape < 0.35 ? "pre" : "raw",
       html: lines.map((line) => line.html).join("\n"),
       shown: lines.map((line) => line.shown).join("\n"),
     };
@@ -343,6 +374,7 @@ test("Copy gives back exactly the block's shown text, for any generated block", 
   const next = random(SEED);
   for (let at = 0; at < CASES; at++) {
     const block = generated(next);
+    // #email is a <div>, so a raw block written into it has no <pre> to keep its lines.
     const target = block.kind === "pre" ? "#command" : "#email";
     await commands.evaluateInFrame(
       FRAME,
