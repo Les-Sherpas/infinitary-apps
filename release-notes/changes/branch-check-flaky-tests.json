@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "card-quick-second-pick-kept",
+      "kind": "fix",
+      "area": "cards",
+      "title": "A second quick pick on a card question stays picked",
+      "body": "When you pick an answer on a card and quickly pick another, the second pick now stays. Before, the card could switch back to your first pick when saving the first one finished at the wrong moment.",
+      "noPicture": "The card looks the same; only a quick second pick no longer switches back.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": [
+    {
+      "id": "branch-check-flaky-tests",
+      "reason": "Test-only fixes for branch-check tests that failed intermittently: the unframed containment test no longer navigates its own page, and the annotation review test waits for focus to come back."
+    }
+  ]
+}

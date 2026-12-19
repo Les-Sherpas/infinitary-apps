@@ -419,6 +419,9 @@ export class DraftSync {
     for (const [part, value] of partsOfDraft(latest)) {
       const elsewhere = !was || canonical(was.get(part)) !== canonical(value);
       const refused = sent?.has(part) === true && canonical(sent.get(part)) !== canonical(value);
+      // What this window sent and the draft kept is what its body showed when it went. Handed
+      // back, it would undo a pick the body made since and has not reported yet.
+      if (sent?.has(part) === true && !refused) continue;
       if (!elsewhere && !refused) continue;
       if (marked?.has(part) || flying?.has(part)) continue;
       // A value this window already shows goes nowhere at the first take;

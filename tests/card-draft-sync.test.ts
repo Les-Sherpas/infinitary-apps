@@ -77,7 +77,11 @@ function home() {
   const windows: Window[] = [];
   const drafts = new CardDrafts(db, (draft) => {
     // A live frame reaches only the windows in reach.
-    for (const w of windows) if (w.reachable) w.sync.heardLive(draft);
+    for (const w of windows) {
+      if (!w.reachable) continue;
+      if (w.liveAfterAnswer) setTimeout(() => w.sync.heardLive(draft), 0);
+      else w.sync.heardLive(draft);
+    }
   });
   return { db, drafts, windows };
 }
@@ -88,10 +92,14 @@ type Clock = ReturnType<typeof clock>;
 class Window {
   local: DraftLocal = { answers: null, words: null, notes: null };
   reachable = true;
+  /** Live frames reach this window after the answer to its own request, as two routes over the link may. */
+  liveAfterAnswer = false;
   requests: CardDraftChange[] = [];
   /** The captain is typing here: another window's changes wait, the newest last, as the window holds them. */
   typing = false;
   readonly waiting: DraftParts[] = [];
+  /** Every change this window handed its body. */
+  readonly applied: DraftParts[] = [];
   /** Answers held back until `release`, to show one request in flight. */
   hold = false;
   private held: (() => void)[] = [];
@@ -108,6 +116,7 @@ class Window {
       local: () => this.local,
       lifecycle: () => this.lifecycle,
       apply: (_cardId, parts: DraftParts) => {
+        this.applied.push(parts);
         if (this.typing) {
           this.waiting.push(parts);
           return;
@@ -297,6 +306,24 @@ describe("DraftSync", () => {
     expect(desk.requests.map((change) => change.words)).toEqual(["Keep the header row", ""]);
     expect(stored(at)?.words).toBe("");
     expect(laptop.local.words).toBe("");
+  });
+
+  // A browser journey (tests/browser/card-cursor-chart.test.tsx) lost its second pick this way:
+  // the first pick's answer arrived between the body's second pick and its reading.
+  it("never hands the body back its own pick the draft kept, which would undo a newer pick", async () => {
+    const { at, time, desk } = twoWindows();
+    desk.liveAfterAnswer = true;
+    desk.hold = true;
+    desk.edit({ answers: [pick("format", "csv")] });
+    await time.advance(DRAFT_QUIET_MS);
+    // The body picks json now; its reading reaches the window only after the request comes back.
+    desk.release();
+    await settle();
+    await settle();
+    expect(desk.applied).toEqual([]);
+    desk.edit({ answers: [pick("format", "json")] });
+    await time.advance(DRAFT_QUIET_MS);
+    expect(stored(at)?.answers[0]?.values).toEqual(["json"]);
   });
 
   it("waits for the pause after a request comes back or a welcome, never sending the next keys at once", async () => {
