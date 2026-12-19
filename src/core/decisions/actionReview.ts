@@ -55,6 +55,9 @@ export const ACTION_REVIEW_QUESTION: DecisionQuestion = {
     unsure: "The facts leave it open.",
   },
   abstain: "unsure",
+  // Each review's facts are new, so only the instruction is read back, by the
+  // next review seconds later (docs/action-gate.md, "The reviewer").
+  promptCache: "5m",
 };
 
 /** The facts' sizes, in characters: enough to judge one call, never a whole conversation. */

@@ -471,6 +471,11 @@ export class AdaptedDecisionModel implements DecisionModel {
       signal,
       set: true,
       ...(named ? { named } : {}),
+      // One call serves the whole set, so it writes the shorter lifetime only
+      // when every question in it asks for it.
+      ...(Object.values(questions).every((question) => question.promptCache === "5m")
+        ? { promptCache: "5m" as const }
+        : {}),
     });
     const usage = burnedBy(turn);
     const parsed = "failed" in turn ? undefined : parseTogether(turn.text, questions);
@@ -511,6 +516,7 @@ export class AdaptedDecisionModel implements DecisionModel {
       signal,
       ...(named ? { named } : {}),
       ...(question.reasoned ? { reasoned: true } : {}),
+      ...(question.promptCache ? { promptCache: question.promptCache } : {}),
     });
     const usage = burnedBy(turn);
     if ("failed" in turn)

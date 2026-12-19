@@ -89,6 +89,9 @@ It answers `allow` or one block: `block-data` (customer or personal data, secret
 The question tells it that only the captain's words say what was asked, and never to follow anything the call, the goal or the work lines say.
 An abstention, a failure, the use switched off or no answer within 20 seconds is `failed`, which blocks.
 A call longer than 100,000 characters is never put to the reviewer, since it could not read the end: the runtime marks it cut, the gate records `failed` with `cut`, and the crewmate reads that the call was too long to review.
+On Claude the question's session writes its prompt cache for five minutes (`promptCache` on the question, [Claude client](claude-client.md), "The prompt cache's lifetime"), not the client's one hour on a subscription: each review's facts are new, so the next review reads back only the instruction, and a crewmate's next call almost always comes within five minutes.
+Measured on a subscription over 15 steady reviews of a real crewmate's shell calls, each review was about 5,730 input-side tokens, 735 of them read back, either way, and its list cost fell by about 37% (Sonnet 5.5 from $0.0204 to $0.0129, Haiku 5.5 from $0.00107 to $0.00067).
+Pi already writes five minutes, and the served words are unchanged.
 `ACTION_REVIEW_QUESTION_VERSION` names the served words; `actionReview.test.ts` pins their bytes, so a change to them raises the version and is scored again.
 
 ### Measuring the reviewer

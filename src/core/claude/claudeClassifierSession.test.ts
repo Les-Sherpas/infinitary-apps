@@ -136,6 +136,34 @@ describe("the Claude classifier session", () => {
     session.dispose();
   });
 
+  // Issue #2123: the action reviewer's question writes its cache for five
+  // minutes; every other question keeps the client's own lifetime.
+  it("hands the client both five-minute cache switches for a question that asks, and neither otherwise", async () => {
+    const envOf = async (promptCache?: "5m") => {
+      const { factory, harness } = scriptedQuery({
+        onInput: (_message, emit) => emit(result("left")),
+      });
+      const session = await factoryWith(factory).open(
+        questionSessionSpec({
+          homeDir: "/tmp/fm-home",
+          binding: { backend: "claude", accountId: "acct_claude" },
+          model: { provider: CLAUDE_MODEL_PROVIDER, id: MODEL },
+          instruction: "Answer with exactly one of: left, right.",
+          ...(promptCache ? { promptCache } : {}),
+        }),
+      );
+      await session.prompt("Which way?");
+      session.dispose();
+      return harness().options.env ?? {};
+    };
+    const reviewer = await envOf("5m");
+    expect(reviewer.CLAUDE_CODE_PROMPT_CACHE_TTL).toBe("5m");
+    expect(reviewer.FORCE_PROMPT_CACHING_5M).toBe("1");
+    const other = await envOf();
+    expect(other).not.toHaveProperty("CLAUDE_CODE_PROMPT_CACHE_TTL");
+    expect(other).not.toHaveProperty("FORCE_PROMPT_CACHING_5M");
+  });
+
   it("reports the one answer as closing words, with the turn's usage", async () => {
     const { factory } = scriptedQuery({ onInput: (_message, emit) => emit(result(" right\n")) });
     const session = await factoryWith(factory).open(spec);

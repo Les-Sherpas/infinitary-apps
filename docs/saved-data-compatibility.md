@@ -1241,6 +1241,7 @@ An answer recorded before the question read the radar names the earlier question
 A direction's kept risk radar reading is a `decisions` row of the new kind `merge-reading`: `wake` holds the direction's id, `rule` a hash of its words and the reading question's version, and `verdict` the reading (`MergeReadings`, `docs/decision-models.md`, "merge").
 It uses columns the table already has, so no migration adds it; an older build never reads that kind, and its own merge offers ask the reading question as before.
 A question's optional `reasoned` field, which lets the model reason before its option, is served only by this build and never saved.
+A question's optional `promptCache` field, the prompt cache lifetime its Claude session writes, is likewise read only by this build and never saved.
 The format revision stays at 1.
 
 ## How a folder's fetch failed

@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "action-review-cache-five-minutes",
+      "kind": "improvement",
+      "area": "crewmates",
+      "title": "Automatic review costs less on Claude",
+      "body": "Under Automatic review, each check the reviewer makes on Claude now keeps its reusable part for five minutes instead of an hour, so it costs about a third less at Claude's list price. The reviewer reads the same words and decides the same way as before, and crewmates and the first mate keep Claude's usual one hour.",
+      "noPicture": "Nothing on screen changes; each automatic review on Claude costs less.",
+      "noDocsSite": "No docs site page covers what an automatic review costs or how long Claude keeps its reusable part.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}
