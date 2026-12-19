@@ -269,6 +269,13 @@ describe("a machine's files tie the tasks whose folders hold them", () => {
     ).toEqual([{ pid: 7, kind: "machine", taskIds: ["task-1", "nested"] }]);
   });
 
+  it("ties a file in a folder two open tasks both list to both, shared, in task order", () => {
+    const also = task("also", `${WORK}/task-10`);
+    expect(
+      tiedMachines(new Map([[7, [`${WORK}/task-10/disk.img`]]]), [ten, one, also], [], "/"),
+    ).toEqual([{ pid: 7, kind: "machine", taskIds: ["task-10", "also"] }]);
+  });
+
   it("ties a machine holding a task folder itself open, and none holding files outside every folder", () => {
     const machines = new Map([
       [7, [`${CREW}/task-10/temp`]],
