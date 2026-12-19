@@ -7,7 +7,7 @@ import releaseConfig from "../../../packaging/release-source.json" with { type: 
 import type { TypedWake } from "../orchestrator/wakes";
 import type { VersionSummary } from "./freezeTally";
 import { MemoryRecorder } from "./memoryRecorder";
-import type { PassSteps, RunEnded } from "./passSteps";
+import type { PassSteps, RunEnded, StepMark } from "./passSteps";
 import { type SystemMemory, systemMemorySchema } from "./systemMemory";
 import { takeWatchdog } from "./watchdog";
 
@@ -48,14 +48,14 @@ const WINDOW_READ_BEATS = 10;
 
 /**
  * What one heartbeat took on the main thread: its stamp, the speed probe's
- * time, the step marks sent before it, the main thread's processor time, the
+ * time, the step mark standing then, the main thread's processor time, the
  * whole process's page faults, resident memory, file system reads and
  * voluntary context switches, and the committed task writes.
  */
 type BeatReading = {
   at: bigint;
   probeNs: number;
-  marks: number;
+  step?: StepMark;
   cpu: NodeJS.CpuUsage;
   memory: { major: number; minor: number; rss: number; fsRead: number; voluntary: number };
   taskWrites?: number;
@@ -418,10 +418,9 @@ export class FreezeRecorder {
       this.options.onFreeze(line.data);
     });
     worker.on("error", () => this.stop());
-    // The newest heartbeat's stamp, speed probe, fastest probe and count of
-    // step marks sent, which the watchdog reads without a message
-    // (./watchdog.ts, BEAT_SLOT).
-    const beatClock = new BigInt64Array(new SharedArrayBuffer(8 * 4));
+    // The newest heartbeat's stamp, speed probe and fastest probe, which the
+    // watchdog reads without a message (./watchdog.ts, BEAT_SLOT).
+    const beatClock = new BigInt64Array(new SharedArrayBuffer(8 * 3));
     worker.postMessage({
       record: {
         path: this.options.recordPath,
@@ -434,18 +433,20 @@ export class FreezeRecorder {
         beatClock,
       },
     });
-    // A run's end is always followed by a mark, so it rides with that mark.
-    // Marks are counted as sent, so a heartbeat says which marks came before it.
-    let ended: RunEnded | undefined;
-    let marks = 0;
+    // The watchdog hears each mark, for a stall it sees while it lasts. The
+    // runs ended since the last heartbeat, and the mark standing at it, stay
+    // here: the heartbeat that ends a stall carries both, so a stall's runs
+    // and its step come from this one thread's order, never from how two
+    // threads' messages interleave.
+    let standing: StepMark | undefined;
+    let ran: RunEnded[] = [];
     this.stopSteps = this.options.steps?.source.listen({
       mark: (steps) => {
-        marks += 1;
-        worker.postMessage(ended ? { steps, ran: ended } : { steps });
-        ended = undefined;
+        standing = steps;
+        worker.postMessage({ steps });
       },
       ran: (run) => {
-        ended = run;
+        ran.push(run);
       },
       pass: (pass) => worker.postMessage({ pass }),
     });
@@ -479,7 +480,6 @@ export class FreezeRecorder {
       fastestNs = fastestNs === undefined ? probeNs : Math.min(fastestNs, probeNs);
       Atomics.store(beatClock, 1, BigInt(probeNs));
       Atomics.store(beatClock, 2, BigInt(fastestNs));
-      Atomics.store(beatClock, 3, BigInt(marks));
       const gc = this.collected();
       let window: WindowState | undefined;
       if (windowState && beats++ % WINDOW_READ_BEATS === 0) {
@@ -491,7 +491,7 @@ export class FreezeRecorder {
       const reading: BeatReading = {
         at,
         probeNs,
-        marks,
+        ...(standing ? { step: standing } : {}),
         cpu: process.threadCpuUsage(),
         memory: {
           major: usage.majorPageFault,
@@ -502,12 +502,15 @@ export class FreezeRecorder {
         },
         ...(writes !== undefined ? { taskWrites: writes } : {}),
       };
+      const runs = ran;
+      ran = [];
       if (!before || window || at - before.at >= lateNs) {
         worker.postMessage({
           ...reading,
           fastestNs,
           ...(window ? { window } : {}),
           ...(gc ? { gc } : {}),
+          ...(runs.length ? { ran: runs } : {}),
           ...(before ? { before } : {}),
         });
       }

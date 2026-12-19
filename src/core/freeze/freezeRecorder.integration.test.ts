@@ -160,7 +160,10 @@ function watchBeats(): { probes: number[]; next: () => Promise<void> } {
 /** Starts a recorder on a scratch record; the answer fills with its completed lines. */
 function startRecording(
   recordPath: string,
-  options: { taskWrites?: () => number } = {},
+  options: {
+    taskWrites?: () => number;
+    steps?: { source: PassSteps; recordPath: string };
+  } = {},
 ): FreezeLine[] {
   const lines: FreezeLine[] = [];
   armWatchdog();
@@ -176,6 +179,26 @@ function startRecording(
 }
 
 const rest = (ms: number) => new Promise((done) => setTimeout(done, ms));
+
+/** Builds the recorder into `dir` as recorder.mjs, for a case that runs it in a disposable Node process. */
+async function buildRecorder(dir: string): Promise<void> {
+  const root = resolve(__dirname, "../../..");
+  await build({
+    configFile: false,
+    logLevel: "silent",
+    root,
+    resolve: { alias: { "@shared": resolve(root, "src/shared") } },
+    ssr: { noExternal: true, target: "node" },
+    build: {
+      ssr: resolve(__dirname, "freezeRecorder.ts"),
+      outDir: dir,
+      emptyOutDir: false,
+      minify: false,
+      target: "node24",
+      rollupOptions: { output: { format: "es", entryFileNames: "recorder.mjs" } },
+    },
+  });
+}
 
 /** A hold after the recorder rested, named so its line can be told from others. */
 function holdAfterRest(ms: number): void {
@@ -789,22 +812,7 @@ describe("the freeze recorder", () => {
     const dir = scratchDir("infinitary-freeze-interrupted-");
     const ENDED = "0.0.1-alpha.1";
     const recordPath = join(dir, "freezes.jsonl");
-    const root = resolve(__dirname, "../../..");
-    await build({
-      configFile: false,
-      logLevel: "silent",
-      root,
-      resolve: { alias: { "@shared": resolve(root, "src/shared") } },
-      ssr: { noExternal: true, target: "node" },
-      build: {
-        ssr: resolve(__dirname, "freezeRecorder.ts"),
-        outDir: dir,
-        emptyOutDir: false,
-        minify: false,
-        target: "node24",
-        rollupOptions: { output: { format: "es", entryFileNames: "recorder.mjs" } },
-      },
-    });
+    await buildRecorder(dir);
     const entry = join(dir, "wait.mjs");
     writeFileSync(
       entry,
@@ -964,22 +972,31 @@ describe("the freeze recorder", () => {
     spun.forEach((line, at) => {
       expect(line.wallMs).toBeGreaterThanOrEqual([150, 80, 60][at] ?? Number.NaN);
       expect(line.cpuMs).toBeGreaterThan(0);
-      expect(line.cpuMs).toBeLessThanOrEqual(line.wallMs);
+      // The record rounds each to the millisecond on its own.
+      expect(line.cpuMs).toBeLessThanOrEqual(line.wallMs + 1);
     });
   });
 
   // INF-15537's quiet-heartbeat part: the speed probe and the collections a
   // stall notes still describe the span from the heartbeat before it. After
-  // the recorder rests, collections, 128 MB brought in and five task writes
-  // come before that heartbeat, and none of them is the stall's.
+  // the recorder rests, collections, 128 MB brought in, five task writes and
+  // a step's run come before that heartbeat, and none of them is the stall's.
   it("notes only what came after the heartbeat before a stall, once the recorder has rested", async () => {
     setFlagsFromString("--expose-gc");
     const collect = runInNewContext("gc") as () => void;
     const beats = watchBeats();
     const recordPath = join(scratchDir("infinitary-freeze-rested-"), "freezes.jsonl");
     let writes = 0;
-    const lines = startRecording(recordPath, { taskWrites: () => writes });
+    const steps = new PassSteps();
+    const lines = startRecording(recordPath, {
+      taskWrites: () => writes,
+      steps: {
+        source: steps,
+        recordPath: join(scratchDir("infinitary-freeze-rested-passes-"), "minute-passes.jsonl"),
+      },
+    });
     await rest(1_200);
+    steps.run("idle-ladder", () => walkEveryRow(5));
     const bytes = 128 * 1024 * 1024;
     const held = Buffer.allocUnsafe(bytes).fill(1);
     collect();
@@ -989,7 +1006,7 @@ describe("the freeze recorder", () => {
     await beats.next();
     const probeBefore = beats.probes.at(-1);
     const rssBefore = process.memoryUsage.rss();
-    holdAfterRest(FREEZE_THRESHOLD_MS * 4);
+    steps.run("board-push", () => holdAfterRest(FREEZE_THRESHOLD_MS * 4));
     const seen = await vi.waitFor(() => {
       const line = lines.find((each) =>
         each.frames.some((frame) => frame.name === "holdAfterRest"),
@@ -1006,6 +1023,7 @@ describe("the freeze recorder", () => {
     // computer with nothing touching the buffer, so growth is not judged.
     expect(Math.abs((seen.paging?.rssBeforeBytes ?? 0) - rssBefore)).toBeLessThan(bytes / 2);
     expect(seen.taskWrites).toBe(0);
+    expect(seen.step?.ran?.map((each) => each.name)).toEqual(["board-push"]);
   });
 
   // INF-15537's quiet-heartbeat part: a gap the watchdog was too busy to see
@@ -1029,8 +1047,56 @@ describe("the freeze recorder", () => {
     expect(seen.frames).toEqual([]);
     expect(seen.wallMs).toBeGreaterThanOrEqual(FREEZE_THRESHOLD_MS + 5);
     expect(seen.cpuMs).toBeGreaterThan(0);
-    expect(seen.cpuMs).toBeLessThanOrEqual(seen.wallMs);
+    // The record rounds each to the millisecond on its own.
+    expect(seen.cpuMs).toBeLessThanOrEqual(seen.wallMs + 1);
   });
+
+  // INF-15537's quiet-heartbeat part, and docs/freeze-recorder.md: a pause of
+  // the whole process is no freeze. The watchdog now sleeps until the line
+  // between looks, and only a look the line past its due time is a pause; a
+  // process stopped 300 ms at rest, past either rule's reach, records no stall.
+  it.skipIf(process.platform === "win32")(
+    "records no stall while the whole process is stopped",
+    async () => {
+      const dir = scratchDir("infinitary-freeze-stopped-");
+      const recordPath = join(dir, "freezes.jsonl");
+      await buildRecorder(dir);
+      const entry = join(dir, "rest.mjs");
+      writeFileSync(
+        entry,
+        `import { FreezeRecorder } from "./recorder.mjs";
+        const recorder = new FreezeRecorder({
+          recordPath: process.argv[2],
+          build: { computer: "disposable recorder process", version: "test", commit: null, mutable: true },
+          onFreeze() {},
+        });
+        recorder.start();
+        setInterval(() => {}, 1000);
+        setTimeout(() => console.log("resting"), 500);`,
+      );
+      const child = spawn(process.execPath, [entry, recordPath], {
+        env: hostEnv(),
+        stdio: ["ignore", "pipe", "pipe"],
+      });
+      const ended = once(child, "exit");
+      const stopMs = 300;
+      try {
+        await once(child.stdout, "data");
+        child.kill("SIGSTOP");
+        await rest(stopMs);
+        child.kill("SIGCONT");
+        await rest(500);
+      } finally {
+        child.kill("SIGKILL");
+        await ended;
+      }
+
+      const covering = readFreezes(recordPath).filter(
+        (line) => "wallMs" in line && line.wallMs >= stopMs,
+      );
+      expect(covering).toEqual([]);
+    },
+  );
 
   it("keeps the newest lines and drops the oldest once the record is full", async () => {
     const recordPath = join(scratchDir("infinitary-freeze-full-"), "freezes.jsonl");
