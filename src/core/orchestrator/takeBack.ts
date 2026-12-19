@@ -217,12 +217,15 @@ export class TakeBacks {
 
   /**
    * The message a new one replaces, when it may: the newest and not taken
-   * back. No window applies, since the mark was shown while the draft was open.
+   * back. A view's replacement keeps no window, since the mark was shown
+   * while the draft was open; a call's spoken one shows no draft, so the
+   * window holds for it.
    */
-  replaces(turn: string | { replaces?: string }): string | undefined {
-    const askId = typeof turn === "string" ? undefined : turn.replaces;
-    if (!askId || takeBackRefusal(this.host.tasks, askId, this.host.now(), false)) return undefined;
-    return askId;
+  replaces(turn: string | { replaces?: string; spoken?: true }): string | undefined {
+    if (typeof turn === "string" || !turn.replaces) return undefined;
+    const window = turn.spoken === true;
+    if (takeBackRefusal(this.host.tasks, turn.replaces, this.host.now(), window)) return undefined;
+    return turn.replaces;
   }
 
   /** After the replacement opened, taking `askId` back in the same write. */

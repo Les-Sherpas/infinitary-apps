@@ -357,6 +357,35 @@ describe("FirstmateAgent taking back a message", () => {
     expect(f.agent.takeBack("no-such-message")).toEqual({ outcome: "refused", reason: "unknown" });
   });
 
+  // The review of a call's finished request (docs/live-voice.md, "The
+  // bridge"): the call shows no draft, so a mistaken flag minutes later
+  // must not take back work the first mate already finished.
+  it("takes back a message a call's request replaces only within the minute", async () => {
+    const f = setup({ silent: true });
+    await f.agent.converse({ text: "Show me the next.", spoken: true });
+    const first = newest(f);
+    await finish(f);
+    await f.agent.converse({
+      text: "Show me the next important card.",
+      spoken: true,
+      replaces: first.id,
+    });
+    expect(newest(f).correctionOf).toBe(first.id);
+    await finish(f);
+
+    await f.agent.converse({ text: "Remind me tomorrow morning.", spoken: true });
+    const late = newest(f);
+    await finish(f);
+    vi.setSystemTime(Date.now() + 60_001);
+    await f.agent.converse({
+      text: "Remind me tomorrow morning to check the release notes.",
+      spoken: true,
+      replaces: late.id,
+    });
+    expect(newest(f).correctionOf).toBeUndefined();
+    expect(f.tasks.capture.getAsk(late.id)?.takenBackAt).toBeUndefined();
+  });
+
   it("takes back the newest message when a replacement names it, and hands its words to the undo", async () => {
     const f = setup({ silent: true });
     await f.agent.converse("start a task to delete the old logs");
