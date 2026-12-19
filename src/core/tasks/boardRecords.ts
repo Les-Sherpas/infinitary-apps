@@ -30,13 +30,15 @@ export const DELIVERY_WORDS = [
   "closedPolicies",
 ] as const;
 
-const leanRows = new WeakSet<object>();
-/** Each lean row's outcome headline, worked out from the whole record when it was made lean. */
+/**
+ * Each lean row's outcome headline, worked out from the whole record when it
+ * was made lean; its keys are the lean rows.
+ */
 const headlines = new WeakMap<object, string | null>();
 
 /** Whether this is a lean row, which a read projection must never serve as the record. */
 export function isLean(record: TaskRecord): boolean {
-  return leanRows.has(record);
+  return headlines.has(record);
 }
 
 /**
@@ -50,13 +52,13 @@ export function boardRecordOf(
 ): TaskRecord {
   // TaskService.isClosed, read here as its status words: TaskService reads
   // this module, which must not read it back.
-  if (record.status === "open" || record.status === "active" || leanRows.has(record)) return record;
+  if (record.status === "open" || record.status === "active") return record;
   const { id } = record;
   // Read through the id alone, never the whole record: a closure over it
   // would keep every word this row leaves out.
   const whole = (): TaskRecord | undefined => {
     const saved = read(id);
-    return saved && !leanRows.has(saved) ? saved : undefined;
+    return saved && !headlines.has(saved) ? saved : undefined;
   };
   const lean = { ...record } as Record<string, unknown>;
   for (const field of RECORD_FIELDS) {
@@ -68,7 +70,6 @@ export function boardRecordOf(
   }
   if (record.delivery) lean.delivery = leanDelivery(record.delivery, () => whole()?.delivery);
   headlines.set(lean, outcomeHeadline(record));
-  leanRows.add(lean);
   return Object.freeze(lean) as TaskRecord;
 }
 
