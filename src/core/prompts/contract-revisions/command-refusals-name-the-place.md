@@ -5,7 +5,8 @@ Part 2 of the plan the captain approved for serving commands to every seat in re
 What the first mate is now told, only when its commands are on:
 
 - A refused `--input` key that is a field inside one of the verb's fields names that field, the place inside it (`shape.runs_on_ask`), the flag and object form to give it in, its own flag when it has one, and that key's own rule, in place of the field's whole description.
-- A refused line whose quote never closes names the character where it opened, the text around it, the apostrophe before it that ended single-quoted text early, and the two forms that hold an apostrophe: double quotes, or `"$(cat <<'EOF' ... EOF)"`.
+- A refused `--input` key whose value is an object of the verb's own fields, as `shape` on create, which takes shape's fields at its top, names those fields and their flags.
+- A refused line whose quote never closes names the character where it opened, the text around it, the last apostrophe before it that ended single-quoted text early (in a reading of the four such lines, each one's cause, whether the quote left open was that single quote's partner or a double quote of JSON after it), and the two forms that hold an apostrophe: double quotes, or `"$(cat <<'EOF' ... EOF)"`.
 - `search_project`'s `text` parameter says a leading `(?i)` matches in any case, and the search takes it.
 
 Homes: each refusal is the command tool's own answer (`parseAppToolParams`, `planLine`); the case rule is the `text` parameter's description.

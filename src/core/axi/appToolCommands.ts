@@ -718,6 +718,20 @@ export function parseAppToolParams(
             ],
           );
         }
+        const inner = isRecord(v) ? Object.keys(v) : [];
+        const atTop = inner.flatMap((name) =>
+          fields.filter((entry) => entry.name === name || entry.kebab === name),
+        );
+        if (inner.length > 0 && atTop.length === inner.length)
+          invalid(
+            // i18n-exempt: served to the crew in English
+            `${source} names ${quoteArgument(k)}, which is no field of ${verb}: ${verb} takes its fields at the top of the call, as ${atTop.map((entry) => entry.name).join(", ")}`,
+            [
+              // i18n-exempt: served to the crew in English
+              `Give each beside the call's other fields, or as its flag: ${atTop.map((entry) => entry.flag).join(", ")}`,
+              ...flagLines,
+            ],
+          );
         // i18n-exempt: served to the crew in English
         invalid(`${source} names ${quoteArgument(k)}, which is no field of ${verb}`, [
           "Name each field of --input as its flag below, without the leading dashes",

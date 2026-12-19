@@ -171,26 +171,28 @@ export function seatToolSpec(tool: DescribedTool, held: ReadonlyMap<string, Desc
 
 /**
  * The refusal of a line whose quote opened at `opened` never closes. Most such lines put an
- * apostrophe inside single-quoted text, which ends that text early and leaves the text's own
- * closing quote opening another, so the refusal names that apostrophe when one comes before.
+ * apostrophe inside single-quoted text, which ends that text early and leaves a later quote opening
+ * text of its own, so the refusal names that apostrophe, at `apostrophe`, when the line had one.
  */
-function unclosedQuote(line: string, opened: number): string {
-  const quote = line.charAt(opened);
-  const from = Math.max(0, opened - 30);
-  const shown = `${from > 0 ? "…" : ""}${line.slice(from, opened + 30)}${opened + 30 < line.length ? "…" : ""}`;
-  const apostrophe =
-    quote === "'"
-      ? [...line.slice(0, opened).matchAll(/[A-Za-z]+'[A-Za-z]+/g)].at(-1)?.[0]
-      : undefined;
+function unclosedQuote(line: string, opened: number, apostrophe: number | undefined): string {
+  const around = (at: number) => {
+    const from = Math.max(0, at - 30);
+    const text = `${from > 0 ? "…" : ""}${line.slice(from, at + 30)}${at + 30 < line.length ? "…" : ""}`;
+    return text.replaceAll("\n", " ");
+  };
+  const word =
+    apostrophe === undefined
+      ? undefined
+      : `${/[A-Za-z]+$/.exec(line.slice(0, apostrophe))?.[0] ?? ""}'${/^[A-Za-z]+/.exec(line.slice(apostrophe + 1))?.[0] ?? ""}`;
   // i18n-exempt: served to the first mate in English
   return [
-    `This line has an unterminated quote, so nothing ran: the ${quote} at character ${opened + 1} opens text that never closes, in ${shown.replaceAll("\n", " ")}`,
-    ...(apostrophe
+    `This line has an unterminated quote, so nothing ran: the ${line.charAt(opened)} at character ${opened + 1} opens text that never closes, in ${around(opened)}`,
+    ...(word && apostrophe !== undefined
       ? [
-          `Single-quoted text ends at the next ', so the apostrophe in ${apostrophe} ended it early.`,
+          `Single-quoted text ends at the next ', so the apostrophe in ${word} ended it early, in ${around(apostrophe)}`,
         ]
       : []),
-    `Put text that holds ' in double quotes, "like ${apostrophe ?? "this one's"}", escaping any " $ \` or \\ in it with \\, or as "$(cat <<'EOF'\n...\nEOF\n)" with EOF alone on its line.`,
+    `Put text that holds ' in double quotes, "like ${word ?? "this one's"}", escaping any " $ \` or \\ in it with \\, or as "$(cat <<'EOF'\n...\nEOF\n)" with EOF alone on its line.`,
   ].join("\n");
 }
 
@@ -201,7 +203,8 @@ function planLine(tools: ReadonlyMap<string, BoundTool>, line: string) {
     commands = shellCommands(line);
   } catch (error) {
     if (!(error instanceof NotPlainCommand)) throw error;
-    if (error.opened !== undefined) throw new SeatCommandRefusal(unclosedQuote(line, error.opened));
+    if (error.opened !== undefined)
+      throw new SeatCommandRefusal(unclosedQuote(line, error.opened, error.apostrophe));
     // i18n-exempt: served to the first mate in English
     throw new SeatCommandRefusal(
       `This line has ${error.message}, so nothing ran. It takes only your app commands, joined by ; or &&, with long text in single quotes or as "$(cat <<'EOF' ... EOF)".`,

@@ -480,6 +480,24 @@ describe("the first mate's commands", () => {
     );
     expect(ran).toEqual([]);
   });
+
+  // Intent: the same reading's other way round: create takes shape's fields at its top, and a first
+  // mate wrote them inside a "shape" object, as spawn takes them. The object is the one it wrote.
+  it("say a verb takes an object's fields at its top when --input wraps them in one", async () => {
+    const { ran, run } = await recording();
+    const call = {
+      title: "Read outside issue 1981",
+      goal: "Say what outside issue 1981 asks.",
+      shape: { unsafe_data_reader: true },
+    };
+    const refusal = await run(
+      `infinitary-task-axi create --input ${bashQuote(JSON.stringify(call))}`,
+    ).catch((error: Error) => error.message);
+    expect(refusal).toContain(
+      '--input names "shape", which is no field of create: create takes its fields at the top of the call, as unsafe_data_reader\nGive each beside the call\'s other fields, or as its flag: --unsafe-data-reader',
+    );
+    expect(ran).toEqual([]);
+  });
 });
 
 describe("a line with a quote that never closes", () => {
@@ -494,7 +512,7 @@ describe("a line with a quote that never closes", () => {
     expect(refusal).toBe(
       [
         `This line has an unterminated quote, so nothing ran: the ' at character ${line.length} opens text that never closes, in …alpha is out, so start the fix'`,
-        "Single-quoted text ends at the next ', so the apostrophe in captain's ended it early.",
+        "Single-quoted text ends at the next ', so the apostrophe in captain's ended it early, in … INF-12 --message 'The captain's alpha is out, so start the …",
         `Put text that holds ' in double quotes, "like captain's", escaping any " $ \` or \\ in it with \\, or as "$(cat <<'EOF'\n...\nEOF\n)" with EOF alone on its line.`,
       ].join("\n"),
     );
@@ -514,6 +532,21 @@ describe("a line with a quote that never closes", () => {
     ]);
   });
 
+  // The shape three of the four lines in that reading took: the apostrophe sits in --input's JSON,
+  // so the quote left open is the double quote after it.
+  it("names the apostrophe when the quote left open is a double quote after it", async () => {
+    const { ran, run } = await recording();
+    const call = { task_id: "INF-12", message: "The captain's alpha is out, so start the fix" };
+    const refusal = await run(`infinitary-crew-axi steer --input '${JSON.stringify(call)}'`).catch(
+      (error: Error) => error.message,
+    );
+    expect(refusal).toMatch(
+      /^This line has an unterminated quote, so nothing ran: the " at character 111 opens text that never closes, in /,
+    );
+    expect(refusal).toContain("the apostrophe in captain's ended it early");
+    expect(ran).toEqual([]);
+  });
+
   it("names where a double quote opened, with no apostrophe to point at", async () => {
     const { run } = await recording();
     const refusal = await run('infinitary-card-axi close --card-id "c1').catch(
@@ -522,6 +555,15 @@ describe("a line with a quote that never closes", () => {
     expect(refusal).toMatch(
       /^This line has an unterminated quote, so nothing ran: the " at character 37 /,
     );
+    expect(refusal).not.toContain("apostrophe");
+  });
+
+  it("blames no apostrophe that sits inside double-quoted text", async () => {
+    const { run } = await recording();
+    const refusal = await run(
+      `infinitary-crew-axi steer --task-id INF-12 --message "The captain's alpha" --why 'open`,
+    ).catch((error: Error) => error.message);
+    expect(refusal).toMatch(/^This line has an unterminated quote, so nothing ran: the ' at /);
     expect(refusal).not.toContain("apostrophe");
   });
 });

@@ -9,10 +9,15 @@
 
 /** Why a line is not plain commands: nothing on it runs. */
 export class NotPlainCommand extends Error {
-  /** `opened`: where the quote that never closes opens, an index into the line. */
+  /**
+   * For a quote that never closes, `opened` is where it opens, and `apostrophe` is where the last
+   * single-quoted text before it ended between two letters, as an apostrophe ends it: an index
+   * into the line each.
+   */
   constructor(
     message: string,
     readonly opened?: number,
+    readonly apostrophe?: number,
   ) {
     super(message);
   }
@@ -54,6 +59,7 @@ export function shellCommands(line: string, { files = false } = {}): PlainComman
   let bodies: { tag: string; into: FileWords }[] = [];
   let word: string | undefined;
   let joiner: Joiner | undefined;
+  let apostrophe: number | undefined;
   let i = 0;
   const add = (text: string) => {
     word = (word ?? "") + text;
@@ -150,7 +156,9 @@ export function shellCommands(line: string, { files = false } = {}): PlainComman
     if (ch === "'") {
       const end = line.indexOf("'", i + 1);
       // i18n-exempt: served to a model in English
-      if (end < 0) throw new NotPlainCommand("an unterminated quote", i);
+      if (end < 0) throw new NotPlainCommand("an unterminated quote", i, apostrophe);
+      if (/[A-Za-z]/.test(line.charAt(end - 1)) && /[A-Za-z]/.test(line.charAt(end + 1)))
+        apostrophe = end;
       add(line.slice(i + 1, end));
       i = end + 1;
       continue;
@@ -161,7 +169,8 @@ export function shellCommands(line: string, { files = false } = {}): PlainComman
       let text = "";
       for (;;) {
         // i18n-exempt: served to a model in English
-        if (i >= line.length) throw new NotPlainCommand("an unterminated quote", opened);
+        if (i >= line.length)
+          throw new NotPlainCommand("an unterminated quote", opened, apostrophe);
         const c = line.charAt(i);
         if (c === '"') {
           i++;
