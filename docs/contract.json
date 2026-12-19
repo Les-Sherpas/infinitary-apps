@@ -43095,6 +43095,9 @@
                         "type": "boolean",
                         "const": true
                       },
+                      "sendDraft": {
+                        "type": "string"
+                      },
                       "declines": {
                         "type": "boolean",
                         "const": true
