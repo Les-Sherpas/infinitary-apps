@@ -522,7 +522,12 @@ export class RepoRegistry {
       .prepare(`SELECT ${ROW_COLUMNS} FROM repos ORDER BY added_at`)
       .all() as Row[];
     const offered = this.readOffered();
-    return rows.map((row) => this.viewOf(row, offered));
+    return rows.map((row) => {
+      const view = this.viewOf(row, offered);
+      // A later `get` in this read takes the view just built, as it would build the same.
+      if (this.projection && !this.projection.has(row.id)) this.projection.set(row.id, view);
+      return view;
+    });
   }
 
   /**

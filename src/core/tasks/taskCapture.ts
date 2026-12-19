@@ -699,7 +699,7 @@ export class TaskCapture {
     if (waiting) return waiting;
     // A chosen card may leave its own operation awaiting a verified effect.
     // The immutable raised-event ref retains that identity after its captain gate clears.
-    const id = this.writer.events.latestTaskForRef("card_raised", cardId);
+    const id = this.writer.cardRaisedOn(cardId);
     const pending = id ? this.writer.store.get(id) : undefined;
     return pending?.status === "open" && pending.kind === "operation" && !pending.gate
       ? pending
@@ -1131,7 +1131,7 @@ export class TaskCapture {
 
   /** The task a card was raised on, if any (a revision keeps its row). */
   taskForCard(cardId: string): TaskRecord | undefined {
-    const taskId = this.writer.events.latestTaskForRef("card_raised", cardId);
+    const taskId = this.writer.cardRaisedOn(cardId);
     return taskId ? this.writer.store.get(taskId) : undefined;
   }
 

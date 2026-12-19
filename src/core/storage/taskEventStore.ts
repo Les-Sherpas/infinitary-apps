@@ -582,6 +582,26 @@ export class TaskEventStore {
       .get(taskId) as Pick<TaskEvent, "at" | "text"> | undefined;
   }
 
+  /** `latestRestartObservation` of each of these tasks in one read; a task with none is absent. */
+  latestRestartObservations(
+    taskIds: readonly string[],
+  ): Map<string, Pick<TaskEvent, "at" | "text">> {
+    const byTask = new Map<string, Pick<TaskEvent, "at" | "text">>();
+    if (taskIds.length === 0) return byTask;
+    const rows = prepared(
+      this.db,
+      // i18n-exempt: SQL, never shown to a person
+      `SELECT task_id, at, text FROM task_events ${indexedBy(this.db, "task_events_restart_outcome")}
+       WHERE task_id IN (SELECT value FROM json_each(?)) AND kind = 'note'
+       AND CASE WHEN json_valid(data_json) THEN json_type(data_json, '$.restartOutcome') END = 'object'
+       ORDER BY task_id, at DESC, id DESC`,
+    ).all(JSON.stringify(taskIds)) as { task_id: string; at: number; text: string }[];
+    // The first row of each task is its newest, as the single read's LIMIT 1 takes it.
+    for (const row of rows)
+      if (!byTask.has(row.task_id)) byTask.set(row.task_id, { at: row.at, text: row.text });
+    return byTask;
+  }
+
   /** Only unresolved close reports from this computer, not the closed history. */
   leftoverNotes(computerId: string | null): TaskEvent[] {
     const rows = this.db
@@ -871,6 +891,23 @@ export class TaskEventStore {
       "SELECT MIN(at) AS at FROM task_events WHERE task_id = ? AND kind IN (?, ?) AND at >= ?",
     ).get(taskId, ...kinds, since) as { at: number | null } | undefined;
     return row?.at ?? undefined;
+  }
+
+  /** `latestAt` of each of these tasks in one read; a task with none is absent. */
+  latestAtEach(taskIds: readonly string[], kind: TaskEventKind): Map<string, number> {
+    const byTask = new Map<string, number>();
+    if (taskIds.length === 0) return byTask;
+    // The kind is a quoted literal for the reason `latestAt` gives.
+    const literal = `'${kind.replaceAll("'", "''")}'`;
+    const rows = prepared(
+      this.db,
+      // i18n-exempt: a SQL statement, read by the database and never by a person
+      `SELECT task_id, MAX(at) AS at FROM task_events
+       WHERE task_id IN (SELECT value FROM json_each(?)) AND kind = ${literal}
+       GROUP BY task_id`,
+    ).all(JSON.stringify(taskIds)) as { task_id: string; at: number | null }[];
+    for (const row of rows) if (row.at !== null) byTask.set(row.task_id, row.at);
+    return byTask;
   }
 
   latestAt(taskId: string, kind: TaskEventKind): number | undefined {

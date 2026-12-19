@@ -43,6 +43,7 @@ import { composed, fromRow, parseJson, type Row } from "./taskRecordRows";
 import {
   REFERENCE_SHAPE_FIELDS,
   TASK_REFERENCE_KINDS,
+  type TaskReference,
   TaskReferenceStore,
 } from "./taskReferenceStore";
 import { TaskSpecificationStore } from "./taskSpecificationStore";
@@ -205,11 +206,21 @@ function childOrder(rows: Pick<Row, "id" | "created_at" | "seq">[]): string[] {
 
 export class TaskStore {
   private taskColumns: Set<string> | undefined;
+  /**
+   * Each status list's task ids, oldest first, as `listByStatus` last read
+   * them with the kept copy at `stamp`: a write that moves a task in or out
+   * drops that task's kept record, which moves the stamp.
+   */
+  private readonly keptLists = new Map<string, { stamp: number; ids: string[] }>();
   private projection:
     | {
         records: Map<string, TaskRecord | undefined>;
         lists: Map<string, TaskRecord[]>;
         coverage: Map<string, TaskCoverageFields | undefined>;
+        /** `hostRaised` of tasks read ahead (`primeHostRaised`). */
+        raised: Map<string, boolean>;
+        /** Each task's references (`TaskReferenceStore.list`). */
+        references: Map<string, TaskReference[]>;
         /** The kept copy was found current once in this projection (`keeping`). */
         current?: boolean;
       }
@@ -218,7 +229,13 @@ export class TaskStore {
   /** A synchronous derived view composes each task once, including nested readers. */
   readProjection<T>(read: () => T, known: readonly TaskRecord[] = []): T {
     const outer = this.projection;
-    this.projection ??= { records: new Map(), lists: new Map(), coverage: new Map() };
+    this.projection ??= {
+      records: new Map(),
+      lists: new Map(),
+      coverage: new Map(),
+      raised: new Map(),
+      references: new Map(),
+    };
     try {
       // The board's row-cache owner already has these current records.
       // Prefer a row this projection read itself when one is present.
@@ -240,6 +257,8 @@ export class TaskStore {
       projection?.records.clear();
       projection?.lists.clear();
       projection?.coverage.clear();
+      projection?.raised.clear();
+      projection?.references.clear();
       if (projection) projection.current = false;
       this.projection = projection;
     }
@@ -282,7 +301,7 @@ export class TaskStore {
     this.times = new TaskTimeStore(db);
     this.specifications = new TaskSpecificationStore(db);
     this.shapes = new TaskOwnedShapeStore(db);
-    this.references = new TaskReferenceStore(db);
+    this.references = new TaskReferenceStore(db, () => this.projection?.references);
     this.execution = new TaskExecutionStore(db);
     this.policies = new TaskPolicyStore(db);
     this.delivery = new TaskDeliveryStore(db);
@@ -847,11 +866,34 @@ export class TaskStore {
   hostRaised(id: string): boolean {
     if (this.projection?.records.has(id))
       return isHostRaisedShape(this.projection.records.get(id)?.shape);
+    const known = this.projection?.raised.get(id);
+    if (known !== undefined) return known;
     // i18n-exempt: SQL, never shown to a person
     const row = prepared(this.db, `SELECT shape_json FROM ${this.readTable()} WHERE id = ?`).get(
       id,
     ) as Pick<Row, "shape_json"> | undefined;
-    return isHostRaisedShape(parseJson<WorkShape>(row?.shape_json ?? null));
+    const raised = isHostRaisedShape(parseJson<WorkShape>(row?.shape_json ?? null));
+    this.projection?.raised.set(id, raised);
+    return raised;
+  }
+
+  /**
+   * `hostRaised` of each of these tasks, read in one statement into the
+   * current projection; outside a projection it reads nothing.
+   */
+  primeHostRaised(ids: readonly string[]): void {
+    const projection = this.projection;
+    if (!projection) return;
+    const missing = ids.filter((id) => !projection.records.has(id) && !projection.raised.has(id));
+    if (missing.length === 0) return;
+    const rows = prepared(
+      this.db,
+      // i18n-exempt: SQL, never shown to a person
+      `SELECT id, shape_json FROM ${this.readTable()} WHERE id IN (SELECT value FROM json_each(?))`,
+    ).all(JSON.stringify(missing)) as Pick<Row, "id" | "shape_json">[];
+    const shapes = new Map(rows.map((row) => [row.id, row.shape_json] as const));
+    for (const id of missing)
+      projection.raised.set(id, isHostRaisedShape(parseJson<WorkShape>(shapes.get(id) ?? null)));
   }
 
   /** Coverage needs only task-row facts, never shape, delivery or execution payloads. */
@@ -943,6 +985,12 @@ export class TaskStore {
     if (known) return known;
     const marks = statuses.map(() => "?").join(", ");
     const kept = this.keeping();
+    const held = kept ? this.keptLists.get(key) : undefined;
+    if (kept && held?.stamp === kept.stamp()) {
+      const records = this.readIds(held.ids, kept);
+      this.projection?.lists.set(key, records);
+      return [...records];
+    }
     const records = oldestFirst(
       kept
         ? this.readIds(
@@ -958,6 +1006,9 @@ export class TaskStore {
             ) as Row[],
           ),
     );
+    // Kept only from a read the kept copy served, at the stamp it stood at.
+    if (kept)
+      this.keptLists.set(key, { stamp: kept.stamp(), ids: records.map((record) => record.id) });
     this.projection?.lists.set(key, records);
     return records;
   }

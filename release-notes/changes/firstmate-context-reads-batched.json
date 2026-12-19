@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "firstmate-context-reads-batched",
+      "reason": "Building the first mate's context reads each kind of per-task fact in one statement and keeps the lists of open and started tasks between builds, which cuts a few milliseconds from a main-thread pause on each first mate input; the context text is unchanged and nothing a person sees changes on its own."
+    }
+  ]
+}
