@@ -209,8 +209,11 @@ export type QuestionOption = { value: string; label: string; recommended: boolea
  * voice, docs/live-voice.md "Answering the card in front"): its name, its
  * control's kind, its wording (a fieldset's legend or a lone field's label),
  * its options with their words and recommended marks, whether it is required,
- * and whether it has a Something else row (`writeIn`). A text field or text
- * area offers no options. A disabled control is no question.
+ * whether it has a Something else row (`writeIn`), and what the body opens
+ * with before anyone answers (`opening`: a radio or checkbox written
+ * checked, the value a select opens on, a field's prefilled words), which
+ * a click sends for an untouched question. A text field or text area
+ * offers no options. A disabled control is no question.
  */
 export type QuestionForm = {
   name: string;
@@ -219,6 +222,7 @@ export type QuestionForm = {
   options: QuestionOption[];
   required: boolean;
   writeIn: boolean;
+  opening: QuestionOption[];
 };
 
 const SKIPPED_INPUTS = new Set(["hidden", "submit", "button", "reset", "image", "file"]);
@@ -267,6 +271,7 @@ export function questionForms(body: string): QuestionForm[] {
       options: [],
       required: false,
       writeIn: false,
+      opening: [],
     };
     found.set(name, fresh);
     return fresh;
@@ -287,12 +292,15 @@ export function questionForms(body: string): QuestionForm[] {
         if (attrs.required !== undefined) entry.required = true;
         if (kind === "radio" || kind === "checkbox") {
           if (hasHook(attrs, "write-in")) entry.writeIn = true;
-          else
-            entry.options.push({
+          else {
+            const option = {
               value: attrs.value ?? "on",
               label: labelOf(node),
               recommended: hasHook(attrs, "recommended"),
-            });
+            };
+            entry.options.push(option);
+            if (attrs.checked !== undefined && option.value !== "") entry.opening.push(option);
+          }
         } else if (kind === "select") {
           for (const { option, disabled } of selectOptions(node)) {
             if (disabled) continue;
@@ -308,7 +316,16 @@ export function questionForms(body: string): QuestionForm[] {
               recommended: hasHook(option.attribs, "recommended"),
             });
           }
-        } else if (!entry.label) entry.label = labelOf(node);
+          for (const option of openingOptions(node).options) {
+            const value = optionValue(option);
+            if (value === "" || hasHook(option.attribs, "write-in")) continue;
+            entry.opening.push({ value, label: wordsOf(option), recommended: false });
+          }
+        } else {
+          if (!entry.label) entry.label = labelOf(node);
+          const words = (tag === "textarea" ? textOf(node) : (attrs.value ?? "")).trim();
+          if (words) entry.opening.push({ value: words, label: "", recommended: false });
+        }
         continue;
       }
       walk(node.children ?? []);

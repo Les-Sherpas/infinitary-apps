@@ -209,7 +209,8 @@ The window draws such a thread line as said on a call, the conversation marks th
 
 A press acts only on the card in front, at the version its note named; a card revised since is refused, and the voice reads the new note.
 A button waits for the person's click, and the note marks it and a press is refused with its label, when it carries an effect, a care level, `passes`, `critique`, `until` or `sendDraft`, when a marked yes rides on it, when the card is one a live validation request waits on (every button there answers the request), or when it is the app's Decline on a step only the person can do, which would drop the step (`heldForVoice`, from `cardClickHolds` in `src/core/orchestrator/automaticChoice.ts`); the note and the press read this one rule.
-As in the window, the card's recommended button waits while a required question has no answer, and the voice hears which question; a press sends each question the person may skip and left untouched as its Default, marked skipped, as a click does (`docs/card-authoring.md`).
+As in the window, the card's recommended button waits while a required question has no answer, and the voice hears which question; a question the body opens answered (a checked option, a select's opening value, a prefilled field) counts as answered until the person changes it.
+A press sends each question the person left untouched as a click does (`docs/card-authoring.md`): its opening answer, unchanged, or for a question the person may skip, its Default, marked skipped.
 A phone call is offered `work` alone, so anything about a card from a phone still goes to the first mate.
 Each refusal is served to the voice in English (`CARD_ACT_REFUSALS`, `liveVoiceCall.ts`).
 

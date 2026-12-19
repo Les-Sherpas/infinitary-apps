@@ -248,7 +248,7 @@ describe("a call's voice answering the card in front", () => {
     expect(tasks.get("step")?.status).not.toBe("dropped");
   });
 
-  it("waits on the recommended button while a required question has no answer, and sends a skippable question's Default", async () => {
+  it("waits on the recommended button while a required question has no answer, counts one the body opens answered, and sends a skippable question's Default", async () => {
     const harness = setup();
     await harness.agent.converse("hello");
     harness.session.emitTurnEnd("Hello.");
@@ -262,6 +262,8 @@ describe("a call's voice answering the card in front", () => {
         '<label><input type="radio" name="channel" value="stable" data-inf-recommended> Stable</label>',
         '<label><input type="radio" name="channel" value="alpha"> Alpha</label>',
         "</fieldset>",
+        // Required, and answered as the body opens: the window counts it answered and sends it.
+        '<p><label>Version <input name="version" value="2.4" required></label></p>',
       ].join(""),
       actions: [
         { id: "ship", label: "Ship it", default: true },
@@ -281,6 +283,7 @@ describe("a call's voice answering the card in front", () => {
       expect.arrayContaining([
         { name: "day", values: ["thu"], labels: ["Thursday"], changed: true },
         { name: "channel", values: ["stable"], labels: ["Stable"], changed: false, skipped: true },
+        { name: "version", values: ["2.4"], changed: false },
       ]),
     );
   });

@@ -8,7 +8,7 @@ import {
 } from "@shared/cardAnswers";
 import type { CardDraft, CardDraftChange, CardDraftChanged } from "@shared/cardDrafts";
 import { NOTE_DONE_ACTION_ID } from "@shared/cardLeave";
-import { type QuestionForm, questionForms } from "@shared/cardQuestions";
+import { type QuestionForm, type QuestionOption, questionForms } from "@shared/cardQuestions";
 import type { Card, CardAction } from "@shared/cards";
 import type { FrameAnswer } from "@shared/plugins/bridge";
 import type { VoiceCardAct } from "@shared/voiceMoves";
@@ -240,24 +240,37 @@ function hasAnswer(answers: readonly FrameAnswer[], name: string): boolean {
 }
 
 /**
- * What a press sends for each question the captain may skip and left
- * untouched, as the card's frame sends it on a click (`frameFormScript.ts`,
- * `answerOf`; INF-4425): a question that is not required, whose author
- * marked options, with nothing in the draft, sends those options as its
- * Default, marked skipped.
+ * What a press sends for each question the captain left untouched, as the
+ * card's frame sends it on a click (`frameFormScript.ts`, `answerOf`): the
+ * answer the body opens with (a checked option, a select's opening value, a
+ * field's prefilled words), unchanged; else, for a question the captain may
+ * skip (not required, with options its author marked), those options as its
+ * Default, marked skipped (INF-4425). The draft holds only the captain's own
+ * changes, so a question absent from it is untouched.
  */
-function skippedDefaults(forms: readonly QuestionForm[], draft: CardDraft): FrameAnswer[] {
-  return forms.flatMap((question) => {
+function untouchedAnswers(forms: readonly QuestionForm[], draft: CardDraft): FrameAnswer[] {
+  return forms.flatMap((question): FrameAnswer[] => {
+    if (draft.answers.some((answer) => answer.name === question.name)) return [];
+    const labelled = (options: QuestionOption[]) =>
+      options.some((option) => option.label !== "")
+        ? { labels: options.map((option) => option.label) }
+        : {};
+    if (question.opening.length > 0)
+      return [
+        {
+          name: question.name,
+          values: question.opening.map((option) => option.value),
+          ...labelled(question.opening),
+          changed: false,
+        },
+      ];
     const marked = question.options.filter((option) => option.recommended);
     if (question.required || marked.length === 0) return [];
-    if (draft.answers.some((answer) => answer.name === question.name)) return [];
     return [
       {
         name: question.name,
         values: marked.map((option) => option.value),
-        ...(marked.some((option) => option.label !== "")
-          ? { labels: marked.map((option) => option.label) }
-          : {}),
+        ...labelled(marked),
         changed: false,
         skipped: true,
       },
@@ -286,12 +299,15 @@ function press(
   // waits for an answer (StackedCard), the voice's press of it waits too.
   if (action?.default) {
     const open = forms.find(
-      (question) => question.required && !hasAnswer(draft.answers, question.name),
+      (question) =>
+        question.required &&
+        !hasAnswer(draft.answers, question.name) &&
+        !(question.opening.length > 0 && !draft.answers.some((one) => one.name === question.name)),
     );
     if (open) return refused(CARD_ACT_REFUSALS.unanswered(open.label || open.name));
   }
   const answers = withAnythingElse(
-    [...draft.answers, ...skippedDefaults(forms, draft)],
+    [...draft.answers, ...untouchedAnswers(forms, draft)],
     draft.words,
   );
   const submission: CardSubmission = {
