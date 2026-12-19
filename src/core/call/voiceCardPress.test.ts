@@ -13,6 +13,7 @@ import { asTheVoice } from "../askedFromTheCommand";
 import { CardDrafts } from "../orchestrator/cardDrafts";
 import { CARD_ACT_REFUSALS } from "../prompts/liveVoiceCall";
 import { CardStore } from "../storage/cardStore";
+import { readConversation } from "../storage/conversationRead";
 import type { TaskDelivery } from "../storage/taskRecords";
 import { seedTask } from "../tasks/seedTask";
 import { cardVersionOf } from "./cardNote";
@@ -93,13 +94,26 @@ describe("a call's voice answering the card in front", () => {
       words: "Tell support first",
     });
 
+    const before = harness.tasks.capture.latestAskId();
+    const prompted = session.prompts.length;
     expect(
       voice.act(cardId, "card.press", { button: "ship", version: voice.version(cardId) }),
     ).toEqual({ pressed: "Ship it" });
+    // The card is answered before any first mate turn runs.
+    expect(new CardStore(db).resolutionOf(cardId)).toMatchObject({ through: "voice" });
+    expect(session.prompts).toHaveLength(prompted);
     await tick();
+    // A press is a card choice, not a message: it opens no ask of its own.
+    expect(harness.tasks.capture.latestAskId()).toBe(before);
 
     const choice = new CardStore(db).resolutionOf(cardId);
     expect(choice).toMatchObject({ action: "ship", through: "voice" });
+    // The conversation's line for the choice draws the voice mark.
+    expect(
+      readConversation(db).rounds.find(
+        (round) => round.kind === "choice" && round.card.id === cardId,
+      ),
+    ).toMatchObject({ label: "Ship it", spoken: true });
     const served = session.prompts.at(-1) as string;
     expect(served).toContain(
       `Choice on card "Pick the release day" (${cardId}), spoken on a call.`,
@@ -311,7 +325,7 @@ describe("a call's voice answering the card in front", () => {
     });
   });
 
-  it("replies in the card's thread, marked as the voice's, and the card stays up", () => {
+  it("replies in the card's thread, marked as the voice's, and the card stays up; with no card in front it replies nowhere", () => {
     const harness = setup();
     const cardId = harness.supervisor.addFirstmateCard({
       title: "Pick the release day",
@@ -327,6 +341,16 @@ describe("a call's voice answering the card in front", () => {
       .messages.find((message) => message.text === "Can it wait for the docs?");
     expect(line).toMatchObject({ who: "captain", through: "voice" });
     expect(harness.supervisor.cards.shown(cardId)).toBeDefined();
+
+    // With no card in front, nothing goes into any thread.
+    expect(voice.act(undefined, "card.reply", { words: "Ship it Friday" })).toEqual({
+      refused: CARD_ACT_REFUSALS.noCard,
+    });
+    expect(
+      harness.supervisor.cards
+        .thread(cardId)
+        .messages.some((message) => message.text === "Ship it Friday"),
+    ).toBe(false);
   });
 
   it("presses Got it on a note and Done on a saved answer, which closes its answer task", async () => {
