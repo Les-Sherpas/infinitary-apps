@@ -18,7 +18,7 @@ export function askOf(waiting: ModelSwitch): MoveAsk {
 
 /**
  * The shape a switch routes by: a named model pins it as R0 does, and a
- * level takes the app's pick there - Premium as a premium ask, another level
+ * level takes the app's pick there - On demand as a premium ask, another level
  * as `level_ask` - each dropping the other two; neither leaves the shape as
  * it is.
  */
@@ -36,7 +36,7 @@ export function switchedShape(
 
 /**
  * What a switch keeps on the task's shape, so a later repair or reopen
- * routes the same way: a named model as `override_model_id`, Premium as
+ * routes the same way: a named model as `override_model_id`, On demand as
  * `premium_ask`, another level as `level_ask`. A move with neither, such as
  * the sign-in card's Move, keeps the shape as it was.
  */

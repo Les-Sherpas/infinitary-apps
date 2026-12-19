@@ -593,7 +593,7 @@ describe("ModelsSection - muted provider display", () => {
         `<span>${provider}</span><span class="fm-models-chip-label">${label}</span>`,
       );
     }
-    expect(html).toContain('aria-label="Remove Claude Fable 5.1 from premium tasks"');
+    expect(html).toContain('aria-label="Remove Claude Fable 5.1 from on demand tasks"');
   });
 
   it("renders a provider-only label once without empty model text and retains its pinned star", () => {

@@ -115,7 +115,7 @@ describe("FIRSTMATE_PROMPT_CORE (contract v1)", () => {
       "basis: The task (id or key) whose report specifies this work, or whose reproduction it fixes.",
     );
     expect(SHAPE_GROUP_DESCRIPTION).toContain(
-      'premium_ask: True only when the user asked for premium or the best model in words, or clicked your "Try a premium model" action.',
+      'premium_ask: True only when the user asked for an on demand (premium) model or the best model in words, or clicked your "Try an on demand model" action.',
     );
     expect(SHAPE_GROUP_DESCRIPTION).toContain("override_model_id: The user-named model");
     expect(SHAPE_GROUP_DESCRIPTION).toContain("Only when named by the user");
@@ -398,7 +398,7 @@ describe("FIRSTMATE_PROMPT_CORE (contract v1.4 and v1.7, host-run settle outcome
       "Exhausted repairs follow stall recovery; only captain-owned decisions/access/information earn a card",
     );
     expect(served).toContain(
-      'Offer exactly one extra, non-default, effect-free "Try a premium model" action',
+      'Offer exactly one extra, non-default, effect-free "Try an on demand model" action',
     );
     expect(served).toContain("neither ran at premium nor spent both escalation rounds");
     expect(served).toContain(
@@ -412,7 +412,7 @@ describe("FIRSTMATE_PROMPT_CORE (contract v1.4 and v1.7, host-run settle outcome
     expect(served).toContain(
       "spawn_crewmate again with escalate_from naming that task, their words verbatim as user_words, and the original goal",
     );
-    expect(served.match(/effect-free "Try a premium model" action/g)).toHaveLength(1);
+    expect(served.match(/effect-free "Try an on demand model" action/g)).toHaveLength(1);
   });
 
   it("keeps idle crew resumable until explicitly settled, including verified folder work (WI-11, INF-1279)", () => {

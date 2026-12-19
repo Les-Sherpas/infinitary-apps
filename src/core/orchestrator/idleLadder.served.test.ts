@@ -1017,7 +1017,7 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       }
     },
     {
-      "label": "Try a premium model",
+      "label": "Try an on demand model",
       "tool": "spawn_crewmate",
       "args": {
         "shape": {

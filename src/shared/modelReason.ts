@@ -1,6 +1,6 @@
 import { z } from "zod";
 import * as m from "./i18n/messages.generated.ts";
-import { levelModels } from "./levelWords";
+import { levelModel, levelModels } from "./levelWords";
 import { slotSchema } from "./modelSlots";
 import { type Reasoning, reasoningNote } from "./reasoning";
 import { ruleIdSchema, workKindSchema } from "./routingPolicy";
@@ -109,7 +109,7 @@ export function modelReasonLine(reason: ModelReason): string | null {
   if (reason.rule === "R0") return "The model you named was not available";
   if (reason.served !== reason.asked)
     return `None of your ${levelModels(reason.asked)} could take it`;
-  if (reason.rule === "R1a") return "You asked for premium";
+  if (reason.rule === "R1a") return `You asked for ${levelModel("premium")}`;
   if (reason.rule === "R9" && reason.kept)
     return reason.reviewOf
       ? m.modelReasonReviewKept({ task: reason.reviewOf })

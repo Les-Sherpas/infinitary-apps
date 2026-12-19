@@ -416,7 +416,7 @@ describe("CrewSupervisor: the captain's pictures ride the crewmate's brief", () 
       gate: { kind: "quota-reset", ref: "bucket:premium", cause: "pictures" },
     });
     expect(tasks.timeline(premium.taskId).map((event) => event.text)).toContain(
-      "held: no premium model reads pictures",
+      "held: none of your on demand models reads pictures",
     );
     await vi.waitFor(() =>
       expect(ops.find((line) => line.includes(`task ${premium.taskId}`))).toContain(
@@ -425,8 +425,8 @@ describe("CrewSupervisor: the captain's pictures ride the crewmate's brief", () 
     );
     const record = recordOf(tasks).detail(premium.taskId);
     expect(record.hold).toEqual(taskHoldWords({ kind: "premium", cause: "pictures" }));
-    expect(record.hold?.text).toContain("none of your premium models can read the pictures");
-    expect(record.queueWait?.line).toContain("Waiting for a premium model that reads pictures");
+    expect(record.hold?.text).toContain("none of your on demand models can read the pictures");
+    expect(record.queueWait?.line).toContain("Waiting for an on demand model that reads pictures");
     expect(
       [record.hold?.title, record.hold?.text, record.queueWait?.line]
         .concat(record.waits?.map((wait) => wait.label))

@@ -157,6 +157,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | note (a comment pointed at part of a card) | nota | The queued comment, "Enviar 2 notas". |
 | Notifications (the phone's Settings row) | Notificaciones | Under This phone. |
 | offline, disconnected (never said) | fuera de alcance | |
+| On demand / Hard / Normal / Simple (a task's level), Difficulty | Bajo demanda / Difícil / Normal / Simple, Dificultad | How hard the task is, never a reasoning word; On demand is the level the person asks for. |
 | on pace / empty (an allowance) | al ritmo / se agota, agotada | "se agota en 2h", "agotada"; never "vacía". |
 | Only this time (secrets approval button) | Solo esta vez | Gives the secret to one run. |
 | out of reach | fuera de alcance | Never "desconectado" or "sin conexión". |
@@ -173,7 +174,6 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | polkit authentication agent (Linux, the desktop program that asks for the password) | agente de autenticación de polkit | The technical name Linux guides use; never an AI agent. |
 | port (a computer's SSH port) | puerto | "su puerto si no es el 22". |
 | PR #N | PR #N | Stays as it is, in mono. |
-| Premium / Hard / Normal / Simple (a task's level), Difficulty | Premium / Difícil / Normal / Simple, Dificultad | How hard the task is, never a reasoning word. |
 | preset (keyboard) | preajuste | |
 | press (a button or key) | presionar | Chosen over "pulsar" as the more widely shared word; "pulsa Z" kept in one tight hint. |
 | priority: urgent / high / normal / low (a task's) | Urgente / Alta / Normal / Baja | The record's Priority cell, the priority mark's label and Tasks' By priority headers; normal shows only as a header. |

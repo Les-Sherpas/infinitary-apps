@@ -4,7 +4,7 @@ import { isClientIssueReason } from "@shared/claudeClient";
 import { preparedPublicationRemote } from "@shared/contributions";
 import { COMPUTER, HERE } from "@shared/deviceNames";
 import { said, saidLine } from "@shared/i18n/said";
-import { levelModel, levelModels, levelName } from "@shared/levelWords";
+import { levelModel, levelModels, levelTask } from "@shared/levelWords";
 import { placementNamedModelWait, UNCOMPARED_WAIT } from "@shared/placement";
 import type { TASK_CARD_VIA } from "@shared/provenance";
 import { catalogEntry } from "@shared/providers";
@@ -129,7 +129,7 @@ export function downgradeLine(
   served: RouteResult["bucket"],
   routed: Pick<RouteResult, "bucket" | "withheld" | "picturesUnread">,
 ): string {
-  const lead = `"${title}" is a ${levelName(routed.bucket)} task on ${levelModel(served)}`;
+  const lead = `"${title}" is ${levelTask(routed.bucket)} on ${levelModel(served)}`;
   const withheld = routed.withheld;
   if (!withheld && routed.picturesUnread) {
     return `${lead}. None of your ${levelModels(routed.bucket)} can read the pictures it carries.`;

@@ -48,8 +48,8 @@ const SLOT_HINT: Record<Slot, () => string> = {
 };
 
 /**
- * What an empty level's work does instead. Premium is the one that never
- * falls lower on its own: an ask for it waits until a premium model can
+ * What an empty level's work does instead. On demand is the one that never
+ * falls lower on its own: an ask for it waits until an on demand model can
  * serve it or the captain starts it lower (docs/architecture.md §6, "Degradation").
  */
 const EMPTY_HINT: Record<Slot, () => string> = {

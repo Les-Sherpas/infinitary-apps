@@ -1,6 +1,8 @@
 import * as m from "@shared/i18n/messages.generated";
-import { providerLabel } from "@shared/modelSlots";
+import { levelModel, levelModels } from "@shared/levelWords";
+import { providerLabel, slotSchema } from "@shared/modelSlots";
 import type { CrewStop } from "@shared/tasks";
+import type { LevelWaitCause } from "@shared/taskHold";
 import type { TaskWait } from "@shared/taskWaits";
 import type { AccountHold, WorkPosture } from "@shared/workPosture";
 import type { TaskRecord } from "../storage/taskRecords";
@@ -31,6 +33,23 @@ export function waitedTaskWords(
   if (task.status === "open" && task.activity !== "starting")
     return m.taskWaitNotStarted({ task: key });
   return key;
+}
+
+/**
+ * The models a level gate waits for, in the captain's words ("an on demand
+ * model", "a model for hard tasks"), never the saved level a gate's ref
+ * names; a ref no level reads keeps its own word.
+ */
+export function levelGateModel(level: string): string {
+  const slot = slotSchema.safeParse(level);
+  return slot.success ? levelModel(slot.data) : `a ${level} model`;
+}
+
+function levelWaitLabel(level: string, cause: LevelWaitCause | undefined): string {
+  if (cause === "pictures") return `${levelGateModel(level)} that reads pictures`;
+  if (cause === "empty") return levelGateModel(level);
+  const slot = slotSchema.safeParse(level);
+  return `allowance for ${slot.success ? levelModels(slot.data) : `${level} models`}`;
 }
 
 /**
@@ -129,7 +148,7 @@ export function taskWaitsOf(input: {
       id: "allowance",
       kind: "allowance",
       label: gate.ref?.startsWith("bucket:")
-        ? `${gate.ref.slice(7)} model${gate.cause === "pictures" ? " that reads pictures" : gate.cause === "empty" ? "" : " allowance"}`
+        ? levelWaitLabel(gate.ref.slice("bucket:".length), gate.cause)
         : `${gate.ref ? providerLabel(gate.ref) : "Plan"} allowance`,
       ...(record.shape?.start_wait_since?.gate !== undefined
         ? { since: record.shape.start_wait_since.gate }

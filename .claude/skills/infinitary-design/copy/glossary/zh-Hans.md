@@ -133,7 +133,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | kinds of work (Why this model): Plan, Research, Lookup, Reproduce, Build, Fix, Maintenance, Review, Operation, Unclear | 计划、调研、查询、复现、实现、修复、维护、审查、运维、不明确 | Usage's kinds; step label “1 类型”. |
 | Knowledge (the panel) | 知识 | The panel's name. |
 | Leave (a device) | 离开 | |
-| level (a model's level; also "slot") | 级别 | The Models board's Premium / High / Med / Low; "slot" and "slotted model" say the same thing. |
+| level (a model's level; also "slot") | 级别 | The Models board's On demand / Hard / Normal / Simple; "slot" and "slotted model" say the same thing. |
 | link (to add a device) | 链接 | The one-time link that adds a computer or phone. |
 | live validation | 实测验证 | Trying the change for real; kept apart from the checks. |
 | live voice / live voice model | 实时语音 / 实时语音模型 | Settings → Intelligence's section for speech-to-speech models such as Grok Voice and Gemini Live. |
@@ -161,6 +161,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | note (a comment pointed at part of a card) | 批注 | The queued comment, measure word 条: “发送 2 条批注”; a note card stays 便笺. |
 | Notifications (the phone's Settings row) | 通知 | Under This phone. |
 | Observe | 观测 | |
+| On demand / Hard / Normal / Simple (a task's level), Difficulty | 按需 / 困难 / 普通 / 简单, 难度 | How hard the task is, never a reasoning word; On demand is the level the person asks for. |
 | Only this time (secrets approval button) | 仅此一次 | Gives the secret to one run. |
 | out of reach | 无法联系 | Used instead of offline or disconnected. |
 | Overruled (the Wrapped number) | 推翻建议 | |
@@ -180,7 +181,6 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | polkit authentication agent (Linux, the desktop program that asks for the password) | polkit 身份验证代理 | The technical name Linux guides use; never an AI agent (智能体). |
 | port (a computer's SSH port) | 端口 | |
 | PR #N | PR #N | Kept as is in mono. |
-| Premium / Hard / Normal / Simple (a task's level), Difficulty | 顶级 / 困难 / 普通 / 简单, 难度 | How hard the task is, never a reasoning word. |
 | press (a button) / press (a key) | 点击 / 按 | |
 | priority: urgent / high / normal / low (a task's) | 紧急 / 高 / 普通 / 低 | The record's Priority cell, the priority mark's label and Tasks' By priority headers; normal shows only as a header. |
 | private network | 私有网络 | A network that joins computers wherever they are. |

@@ -1,3 +1,4 @@
+import { levelModels } from "@shared/levelWords";
 import { tierFor } from "../routing/policy";
 import type { RouteResult } from "../routing/router";
 import type { TaskGate, TaskRecord } from "../storage/taskRecords";
@@ -35,10 +36,10 @@ export class ReasoningHolds {
       taskId,
       waitGate,
       cause === "empty"
-        ? `held: no model is placed at ${routed.bucket}`
+        ? `held: you have no ${levelModels(routed.bucket)}`
         : cause === "pictures"
-          ? `held: no ${routed.bucket} model reads pictures`
-          : `held: no ${routed.bucket} model has allowance`,
+          ? `held: none of your ${levelModels(routed.bucket)} reads pictures`
+          : `held: none of your ${levelModels(routed.bucket)} has allowance`,
     );
     this.wakeReasoningWait(taskId, title, routed);
   }

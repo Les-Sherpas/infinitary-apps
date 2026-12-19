@@ -1,7 +1,7 @@
 /**
  * The record's model menu (docs/task-record.md, "The model menu"). The
  * task's goal: the Model value opens a menu for started work, and so does
- * `task.switch-model`; it lists Premium, Hard, Normal and Simple, each
+ * `task.switch-model`; it lists On demand, Hard, Normal and Simple, each
  * opening Auto, naming the app's pick, then each model placed there, the
  * running one tagged Running and one that cannot take the task dimmed with
  * why; the arrows walk it and Esc goes back to the trigger. A pick asks the
@@ -152,7 +152,7 @@ test("the record's model menu lists each level's models, walks by keys, and a pi
   const { page } = launched;
   const mock = launched.mockProvider;
   if (!mock) throw new Error("The stand-in provider did not start.");
-  // Settings places Grok at Normal, Heavy at Hard and Premium, and the Mini at Hard.
+  // Settings places Grok at Normal, Heavy at Hard and On demand, and the Mini at Hard.
   await page.evaluate(
     async ([grok, heavy, mini]) => {
       await window.infinitary.models.setSlotMembership(grok, "medium", true);
@@ -197,7 +197,7 @@ test("the record's model menu lists each level's models, walks by keys, and a pi
     await pressKey(trigger, "ArrowDown");
     await expect(menus(page)).toHaveCount(1);
     await expect(menus(page).first().getByRole("menuitem")).toHaveText([
-      /Premium/,
+      /On demand/,
       /Hard/,
       /Normal/,
       /Simple/,
@@ -247,9 +247,9 @@ test("the record's model menu lists each level's models, walks by keys, and a pi
       m.recordModelMenuTriggerWaiting({ running: RUNNING, to: PICK }),
     );
     // A named model runs at the strongest level it is placed at, as routing
-    // records it (R0): Heavy is placed at Premium too.
+    // records it (R0): Heavy is placed at On demand too.
     await expect(recordCard(page).locator("[data-record-tier-switch]")).toHaveAccessibleName(
-      m.recordModelMenuTierWaiting({ running: "Normal", to: "Premium" }),
+      m.recordModelMenuTierWaiting({ running: "Normal", to: "On demand" }),
     );
     await expect(recordCard(page).locator("[data-record-switch]")).toHaveAttribute(
       "data-record-switch",
@@ -266,9 +266,9 @@ test("the record's model menu lists each level's models, walks by keys, and a pi
     expect((await view(page, task.id))?.model).toBe(`xai/${GROK}`);
   });
 
-  await test.step("Auto under Premium asks for Premium, and the menu then checks it", async () => {
+  await test.step("Auto under On demand asks for On demand, and the menu then checks it", async () => {
     await pressKey(trigger, "ArrowDown");
-    // The waiting pick is checked at Premium, Heavy's strongest level.
+    // The waiting pick is checked at On demand, Heavy's strongest level.
     await expect(item(page, "level:premium")).toBeFocused();
     await page.keyboard.press("ArrowRight");
     await expect(item(page, "auto:premium")).toBeFocused();

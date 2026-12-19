@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "on-demand-level",
+      "kind": "improvement",
+      "title": "The Premium level is now called On demand",
+      "body": "The level for models that take only work you ask them for is now called On demand, in every language the app speaks. It reads that way on the Models board, in a task's model menu and Difficulty, when a task waits for one of those models, and in the phone app. Models you placed there stay where they are.",
+      "area": "settings",
+      "picture": {
+        "dark": "on-demand-level-dark.webp",
+        "light": "on-demand-level-light.webp",
+        "alt": "The Models board's On demand level, with one Grok model placed in it under the Models heading"
+      },
+      "docsSite": ["tasks-and-crewmates"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

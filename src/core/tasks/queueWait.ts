@@ -8,7 +8,12 @@ import type { TaskView } from "@shared/tasks";
 import type { TaskRecord } from "../storage/taskRecords";
 import { savedStartNotice } from "./roomRetry";
 import type { ProjectShares } from "./tagProjects";
-import { type CrewFilingState, crewFilingWaitWords, waitedTaskWords } from "./taskWaits";
+import {
+  type CrewFilingState,
+  crewFilingWaitWords,
+  levelGateModel,
+  waitedTaskWords,
+} from "./taskWaits";
 
 /**
  * What an unstarted part's start waits for when it waits for an outside
@@ -188,7 +193,7 @@ export function queueWaitOf(
         : gate.kind === "at-time"
           ? "Waiting for its start time"
           : gate.ref?.startsWith("bucket:")
-            ? `Waiting for a ${gate.ref.slice("bucket:".length)} model${gate.cause === "pictures" ? " that reads pictures" : gate.cause === "empty" ? "" : " with allowance"}`
+            ? `Waiting for ${levelGateModel(gate.ref.slice("bucket:".length))}${gate.cause === "pictures" ? " that reads pictures" : gate.cause === "empty" ? "" : " with allowance"}`
             : `Waiting for ${gate.ref ? providerLabel(gate.ref) : "a plan’s"} allowance`;
     return dated(reason, stamps?.gate);
   }

@@ -284,7 +284,7 @@ describe("the task graph (R1)", () => {
       });
       const { taskId } = await supervisor.intake.commission({
         title: "Fix the meter",
-        intent: intentOf("Try a premium model"),
+        intent: intentOf("Try an on demand model"),
         shape: { escalate_from: previous.key, premium_ask: true },
       });
       await tick();
@@ -769,7 +769,7 @@ describe("the task graph (R1)", () => {
       gate: { kind: "quota-reset", ref: "bucket:premium", cause: "empty" },
     });
     expect(tasks.timeline(taskId).map((event) => event.text)).toContain(
-      "held: no model is placed at premium",
+      "held: you have no on demand models",
     );
     const record = new TaskProtocol({
       tasks,
@@ -779,7 +779,7 @@ describe("the task graph (R1)", () => {
       emit: () => {},
     }).detail(taskId);
     expect(record.hold).toEqual(taskHoldWords({ kind: "premium", cause: "empty" }));
-    expect(record.hold?.text).toContain("you have no premium models");
+    expect(record.hold?.text).toContain("you have no on demand models");
     expect(
       [record.hold?.title, record.hold?.text, record.queueWait?.line]
         .concat(record.waits?.map((wait) => wait.label))
@@ -820,7 +820,7 @@ describe("the task graph (R1)", () => {
     expect(
       tasks
         .timeline(taskId)
-        .filter((event) => event.text === "held: no premium model has allowance"),
+        .filter((event) => event.text === "held: none of your on demand models has allowance"),
     ).toHaveLength(1);
     expect(cards()).toEqual([]);
     expect(ops.filter((line) => line.includes("needs a premium model"))).toHaveLength(1);
