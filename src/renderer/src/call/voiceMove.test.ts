@@ -111,7 +111,7 @@ describe("going to a card by voice", () => {
 
   // INF-15566's goal: bring forward shows a crewmate's card held for its close-out now.
   it("brings forward a crewmate's card held for its close-out through the show request", async () => {
-    const held = { ...FIX, awaiting: "close-out" as const };
+    const held = { ...FIX, author: "crewmate" as const, awaiting: "close-out" as const };
     useShellStore.setState({ cards: [WELCOME, held], cardIndex: 0 });
     placesThere = {
       places: [
@@ -125,13 +125,35 @@ describe("going to a card by voice", () => {
       ],
       rows: [],
     };
-    stackThere = [WELCOME, FIX];
+    stackThere = [WELCOME, { ...FIX, author: "crewmate" }];
     expect(await runVoiceMove("cards.go-to", "footer fix")).toEqual({
       ran: true,
       target: "card-b",
     });
     expect(show).toHaveBeenCalledWith("card-b");
     expect(shownEntry(state())?.id).toBe("card-b");
+  });
+
+  // Review of INF-15566: bring forward releases only a crewmate's card early, so the voice
+  // must not answer that a first mate's card held until its turn ends came forward.
+  it("moves nothing for a first mate's card held until its turn ends, and says when it comes back", async () => {
+    const held = { ...FIX, author: "firstmate" as const, awaiting: "close-out" as const };
+    useShellStore.setState({ cards: [WELCOME, held], cardIndex: 0 });
+    placesThere = {
+      places: [
+        {
+          id: "card-b",
+          place: { place: "waiting", wait: { for: "close-out", writer: { kind: "firstmate" } } },
+        },
+      ],
+      rows: [],
+    };
+    expect(await runVoiceMove("cards.go-to", "footer fix")).toEqual({
+      ran: false,
+      refusal: VOICE_MOVE_REFUSALS.waitsForATurnEnd(FIX.title, "firstmate"),
+    });
+    expect(show).not.toHaveBeenCalled();
+    expect(shownEntry(state())?.id).toBe("card-a");
   });
 
   // INF-15566's goal: "a move on a row moves its automation card".

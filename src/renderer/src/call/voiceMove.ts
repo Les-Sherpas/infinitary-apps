@@ -129,11 +129,16 @@ async function goToCard(spoken: string): Promise<VoiceMoveRun> {
   const refusal = english(() => cardSearchRefusal(card, shell.thisMac));
   if (refusal !== null) return refused(refusal);
   if (!onStage(card)) {
-    if (place?.place === "waiting" && place.wait.for === "close-out") return showHeld(card, shell);
+    const wait = place?.place === "waiting" ? place.wait : undefined;
+    // Bring forward releases only a crewmate's own card early (`CardRelease.shown`);
+    // any other close-out waits for its writer's turn to end.
+    if (wait?.for === "close-out" && card.author === "crewmate") return showHeld(card, shell);
     return refused(
-      place?.place === "waiting" && place.wait.for === "merge"
+      wait?.for === "merge"
         ? VOICE_MOVE_REFUSALS.waitsForItsMerge(card.title)
-        : VOICE_MOVE_REFUSALS.waitsOnItsAuthor(card.title),
+        : wait?.for === "close-out"
+          ? VOICE_MOVE_REFUSALS.waitsForATurnEnd(card.title, wait.writer.kind)
+          : VOICE_MOVE_REFUSALS.waitsOnItsAuthor(card.title),
     );
   }
   const from: VoiceMovePlace | undefined = card.minimized
@@ -163,7 +168,8 @@ async function showHeld(card: Card, shell: ShellState): Promise<VoiceMoveRun> {
   const get = useShellStore.getState;
   if (!get().focusCard(cardId)) {
     await readCardsAgain(get);
-    get().focusCard(cardId);
+    // A card the home kept waiting would otherwise answer ran with another card in front.
+    if (!get().focusCard(cardId)) return refused(VOICE_MOVE_REFUSALS.notBroughtForward(card.title));
   }
   return { ran: true, target: cardId };
 }
