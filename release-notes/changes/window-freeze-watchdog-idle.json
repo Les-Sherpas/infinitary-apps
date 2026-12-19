@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "window-freeze-watchdog-idle",
+      "reason": "Alpha-only freeze recorder: a window that starts no core of its own no longer arms the recorder's watchdog, and an armed watchdog waits for its recorder without looking every 20 ms. An alpha's window at rest wakes about 4 times a second instead of about 90, a fraction of a percent of one core; nothing on screen changes."
+    }
+  ]
+}

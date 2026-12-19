@@ -50,12 +50,13 @@ export function isFreezeRecorderEnabled(build: {
  * The watchdog, run as a worker thread from source so no build step or
  * packaged archive stands between the app and it. It connects an inspector
  * session to the main thread as it starts and says so through `armed`,
- * which the main thread waits on (`armWatchdog`). It watches only once the
- * recorder hands it its record (`{ record }`), then reads the main thread's
- * heartbeats, each stamped on the process's monotonic clock and carrying
- * `process.threadCpuUsage()`. The main thread also keeps its newest stamp in
- * memory the two threads share, so the watchdog reads how long the main
- * thread has been silent even before it has handled every heartbeat sent. On
+ * which the main thread waits on (`armWatchdog`). It watches, and sets no
+ * timer, only once the recorder hands it its record (`{ record }`), then
+ * reads the main thread's heartbeats, each stamped on the process's monotonic
+ * clock and carrying `process.threadCpuUsage()`. The main thread also keeps
+ * its newest stamp in memory the two threads share, so the watchdog reads how
+ * long the main thread has been silent even before it has handled every
+ * heartbeat sent. On
  * a silence that reaches the line it asks the main thread once for its call
  * path. The main thread answers
  * where it is running, reading its stack frames and nothing else: a
@@ -592,6 +593,13 @@ parentPort.on("message", (message) => {
       readScheduling();
     });
     setInterval(() => { readSystem(); readScheduling(); }, systemMs);
+    // The watch starts with the record, never at arming: a watchdog armed in
+    // a program whose recorder never takes it would otherwise wake that
+    // program every watchMs for as long as it runs. A sleep before the record
+    // is no stall's, so the first look measures from here.
+    tickAt = monoNow();
+    tickWall = Date.now();
+    setTimeout(watch, watchMs);
     return;
   }
   // A step mark or a finished pass is not a heartbeat.
@@ -683,8 +691,6 @@ function begin(since) {
   readSystem();
   readScheduling();
 }
-
-setTimeout(watch, watchMs);
 `;
 
 /** The watchdog the main entry armed, until a recorder takes it. */
@@ -724,7 +730,9 @@ function startWatchdog(wait: boolean): Worker | undefined {
  * app's own code loads (src/main/index.ts), so the recorder that takes it
  * names a stall from its first moment. Reading a call path reads no
  * script, so the code loaded after arming costs it nothing. It watches
- * nothing until the recorder starts.
+ * nothing, and wakes for nothing, until the recorder starts. Only a program
+ * that starts a core arms one: a run at its entry, and a window as it starts
+ * its own core (src/main/freezeArming.ts).
  */
 export function armWatchdog(): void {
   armed ??= startWatchdog(true);

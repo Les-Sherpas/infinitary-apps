@@ -81,6 +81,7 @@ import { frameFontFiles } from "./frames/fontFiles";
 import { frameLibPins } from "./frames/frameLibFiles";
 import { FrameMountRegistry } from "./frames/frameMounts";
 import { handleFrameProtocol } from "./frames/frameProtocol";
+import { armFreezeRecorder } from "./freezeArming";
 import { handOverProfileDir, runHandOver } from "./handOver";
 import { handOverNames, handOverReach } from "./handOverReach";
 import {
@@ -1171,6 +1172,9 @@ export async function startApp(
           await devHold("RUN_START_HOLD");
           // The core's first request trusts this computer's certificates (above).
           await computerTrustSettled();
+          // A run armed its watchdog at its entry (./index.ts); a window arms one only here, as it
+          // starts its own core.
+          if (!windowless) armFreezeRecorder();
           coreCode = await import("./coreCode");
           const core = await coreCode.startCore(voiceHost, {
             policy,

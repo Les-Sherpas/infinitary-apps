@@ -1,6 +1,5 @@
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { armWatchdog, isFreezeRecorderEnabled } from "../core/freeze/watchdog";
 import { hostPlatform } from "../core/platform";
 import { trustComputerRootsInBackground } from "../core/trustedRoots";
 import { appExecutable } from "./appExecutable";
@@ -128,17 +127,6 @@ async function finishAskedReset(windowless = false): Promise<boolean> {
   }
 }
 
-/**
- * Arms the freeze recorder's watchdog where this build runs the recorder,
- * before the app's own code loads, so the recorder that takes it names a
- * stall from its first heartbeat (docs/freeze-recorder.md, "At startup").
- */
-async function armFreezeRecorder(): Promise<void> {
-  const { app } = await import("electron");
-  const build = { packaged: app.isPackaged, version: app.getVersion(), env: process.env };
-  if (isFreezeRecorderEnabled(build)) armWatchdog();
-}
-
 if (word) {
   const { showPersonWord } = await import("./personWord");
   void showPersonWord(word);
@@ -214,7 +202,8 @@ if (word) {
   const agentMark = takeRunAgentMark(process.env);
   askLoginShellEarly(run);
   if (await finishAskedReset(true)) {
-    await armFreezeRecorder();
+    // Armed before the app's own code loads; a window arms its own only as it starts its own core.
+    (await import("./freezeArming")).armFreezeRecorder();
     const { startApp } = await import("./app");
     await startApp(dirname(fileURLToPath(import.meta.url)), { args: run, agentMark });
   }
@@ -223,7 +212,6 @@ if (word) {
   process.stderr.write(`${NO_SCREEN_WORDS.join("\n")}\n`);
   process.exit(1);
 } else if (await finishAskedReset()) {
-  await armFreezeRecorder();
   const { startApp } = await import("./app");
   await startApp(dirname(fileURLToPath(import.meta.url)));
 }
