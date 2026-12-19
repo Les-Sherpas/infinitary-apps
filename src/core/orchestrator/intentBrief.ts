@@ -470,8 +470,8 @@ export function renderAfterMergeFacts(originKey: string, merged: AfterMergeBrief
 }
 
 /** The line a follow-up's brief is filed with, telling it to read its origin itself. */
-function originReadLine(originKey: string): string {
-  return `Read the origin's report and card with the tasks query (${originKey}) before continuing.`;
+function originReadLine(originKey: string, words?: AppToolWordsMode): string {
+  return `Read the origin's report and card with the ${appTool("tasks", words)} query (${originKey}) before continuing.`;
 }
 
 /**
@@ -479,12 +479,20 @@ function originReadLine(originKey: string): string {
  * findings as a section of their own: the line its filing wrote, telling
  * it to go and read them, goes, so the origin reaches it once. An answer
  * gets no section and keeps the line. Only the host's own line goes - the
- * last one, after the crewmate's words - and nothing else is read.
+ * last one, after the crewmate's words - and nothing else is read. A brief
+ * filed before its line was kept for its reader holds the line in its
+ * filer's words, which need not be the mint's, so either words match.
  */
 export function withoutOriginReadLine(brief: string, originKey: string): string {
-  const line = `${originReadLine(originKey)}\n`;
-  const at = brief.lastIndexOf(line);
-  return at < 0 ? brief : brief.slice(0, at) + brief.slice(at + line.length);
+  const found = (["tools", "commands"] as const)
+    .map((words) => {
+      const line = `${originReadLine(originKey, words)}\n`;
+      return { line, at: brief.lastIndexOf(line) };
+    })
+    .reduce((last, next) => (next.at > last.at ? next : last));
+  return found.at < 0
+    ? brief
+    : brief.slice(0, found.at) + brief.slice(found.at + found.line.length);
 }
 
 /**
