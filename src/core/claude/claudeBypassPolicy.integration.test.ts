@@ -30,11 +30,11 @@ import {
 } from "../../../tests/helpers/claudeSeatHarness";
 import { codingSpec } from "../../../tests/helpers/codingSession";
 import { firstmateTools } from "../../../tests/helpers/firstmateTools";
+import { CREW_COMMAND_LINE, CREW_COMMAND_TOOL } from "../axi/crewCommandTool";
 import { appPathsFor } from "../paths";
 import { buildFirstmateSystemPrompt } from "../pi/piResources";
 import { actionKey } from "../policy/actionOrder";
 import type { ActionGateAsk } from "../policy/gateCall";
-import { CREW_COMMAND_LINE, CREW_COMMAND_TOOL } from "../axi/crewCommandTool";
 import type { SessionEvent, TaskShell } from "../session/session";
 import type { BoundTool } from "../session/tools";
 import { resetStoreLeasesForTest } from "./claudeStoreLease";

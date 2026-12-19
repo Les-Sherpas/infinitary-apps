@@ -816,7 +816,8 @@ export class ClaudeRollingSession extends ClaudeQueryCore<SessionEvent> implemen
       }
       const options = claudeSessionOptions({
         // Under a policy whose sandbox no command leaves, the crew's commands ride the app's tool.
-        spec: role === "crew" && policy.sandboxesCommands ? sandboxedCrewSpec(this.spec) : this.spec,
+        spec:
+          role === "crew" && policy.sandboxesCommands ? sandboxedCrewSpec(this.spec) : this.spec,
         env,
         configDir,
         executable: resolveClaudeExecutable(env),
