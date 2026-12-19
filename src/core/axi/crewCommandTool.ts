@@ -4,11 +4,11 @@ import { STOPS_COMMAND } from "@shared/leftoverPrograms";
 import { LOAD_COMMAND } from "@shared/loadCommand";
 import { Type } from "typebox";
 import { BROWSER_COMMAND } from "../browser/commandWords";
-import { SECRETS_COMMAND } from "../secrets/commandWords";
+import { SECRET_BRING_FLAGS, SECRETS_COMMAND } from "../secrets/commandWords";
 import type { SessionSpec, TaskShell } from "../session/session";
 import { type BoundTool, boundTool, type ToolOutput } from "../session/tools";
 import { CLAUDE_SEAT_TOOL_PREFIX } from "../storage/sessionReader";
-import { quoteArgument } from "./cli";
+import { parseAxiArguments, quoteArgument } from "./cli";
 import { NotPlainCommand, type PlainCommand, shellCommands } from "./commandLine";
 import {
   APP_COMMAND_TOOL_NAME,
@@ -28,7 +28,9 @@ import {
  * app's own process, as the launcher would: the same command tables, help,
  * checks and answers, one set of commands. It starts no program, and takes
  * no command that would have the app start one outside the client's
- * sandbox: a stop, a protected secret run, a load run or a page's start.
+ * sandbox: a stop, a protected secret run, a bring that runs its source or
+ * a page's start, nor the load wrapper's run or its requests about its
+ * program's process group.
  */
 
 /** How the tool is named to a Claude crewmate's model. */
@@ -43,8 +45,35 @@ export const CREW_COMMAND_LINE = `${SANDBOXED}, which cannot reach Infinitary: r
 /** The launcher's own bound on one request (`--max-time 120`). */
 const REQUEST_MS = 120_000;
 
-/** The load command's run and the requests only its wrapper makes for the run's program. */
+/** The load command's run and the requests only its wrapper makes about the run's process group. */
 const LOAD_WRAPPER_VERBS = new Set(["run", "claim", "receipt", "peak"]);
+
+/**
+ * Whether a bring's `--from` names a file source, read as its command reads
+ * it: the same flags, then JSON. Anything else, a source that runs a program
+ * or a line its command would refuse, is not.
+ */
+function bringsFile(argv: readonly string[]): boolean {
+  let from: unknown;
+  try {
+    from = JSON.parse(
+      String(parseAxiArguments([...argv], { ...SECRET_BRING_FLAGS }).flags["--from"]),
+    );
+  } catch {
+    return false;
+  }
+  const source =
+    typeof from === "object" && from !== null && Object.hasOwn(from, "source")
+      ? (from as { source: unknown }).source
+      : undefined;
+  return (
+    typeof source === "object" &&
+    source !== null &&
+    !Array.isArray(source) &&
+    Object.hasOwn(source, "file") &&
+    !Object.hasOwn(source, "run")
+  );
+}
 
 /**
  * Why a command would have the app start a program outside the client's
@@ -56,18 +85,27 @@ const LOAD_WRAPPER_VERBS = new Set(["run", "claim", "receipt", "peak"]);
 function outsideSandbox(words: readonly string[]): string | undefined {
   const [typed = "", verb] = words;
   const command = ownTaskCommand(typed);
+  // The command parser reads flags only before `--`, and `--help` there answers help alone.
+  const flags = words.includes("--") ? words.slice(0, words.indexOf("--")) : words;
   // i18n-exempt: served to a crewmate's model in English
   if (command === STOPS_COMMAND)
     return `${SANDBOXED}, and a stop is a command Infinitary would run outside it, so ${STOPS_COMMAND} takes nothing here.`;
   // i18n-exempt: served to a crewmate's model in English
   if (command === LOAD_COMMAND && verb !== undefined && LOAD_WRAPPER_VERBS.has(verb))
-    return `${SANDBOXED}, and ${LOAD_COMMAND} ${verb} belongs to a run, whose program would start outside it, so nothing started: run the program in your shell.`;
+    return `${SANDBOXED}, which keeps the ${LOAD_COMMAND} run wrapper from reaching Infinitary, and ${LOAD_COMMAND} ${verb} ${verb === "run" ? "is that wrapper, while this tool starts no program" : "is its own request about its program's process group"}, so nothing was sent: run the program in your shell without the wrapper.`;
   // i18n-exempt: served to a crewmate's model in English
   if (command === SECRETS_COMMAND && verb === "inject")
     return `${SANDBOXED}, and ${SECRETS_COMMAND} inject would start its program outside it, so nothing was asked.`;
-  // The command parser takes `--start`, `-start` and `--start=<command>` alike, and none after `--`.
-  const flags = words.includes("--") ? words.slice(0, words.indexOf("--")) : words;
-  if (command === BROWSER_COMMAND && flags.some((word) => /^-+start(?:=|$)/.test(word)))
+  if (
+    command === SECRETS_COMMAND &&
+    verb === "bring" &&
+    !flags.includes("--help") &&
+    !bringsFile(words.slice(2))
+  )
+    // i18n-exempt: served to a crewmate's model in English
+    return `${SANDBOXED}, and Infinitary would start a source's run outside it, so ${SECRETS_COMMAND} bring takes only a --from whose source is {"file":"<absolute path>"} here, and nothing was asked.`;
+  // The command parser takes `--start` and `--start=<command>` alike; `-start` is not one of its flags.
+  if (command === BROWSER_COMMAND && flags.some((word) => /^--start(?:=|$)/.test(word)))
     // i18n-exempt: served to a crewmate's model in English
     return `${SANDBOXED}, and Infinitary would run a page's --start command outside it, so nothing opened: open the page without --start.`;
   return undefined;

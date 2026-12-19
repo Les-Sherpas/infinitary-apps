@@ -415,8 +415,9 @@ Each command then goes to the same task channel from the app's own process, as t
 So one set of commands serves both ways in: the same tables, help, checks, consents and answers, for every command the crewmate's shell holds, the browser, integrations, files, feedback and the bridged commands among them.
 One command answers as the launcher prints it, several each under their command and verb, a line whose every command failed is an error, and a channel the tool cannot reach answers in the launcher's `NO_CHANNEL` words.
 
-It refuses each command that would have the app start a program outside the client's sandbox, and runs nothing on that line (`docs/harness-policies.md`: never run a refused action another way): `infinitary-stops-axi`, whose stops the app runs at the task's close; `infinitary-load-axi run` and the wrapper's own `claim`, `receipt` and `peak`; `infinitary-secrets-axi inject`; and `infinitary-browser-axi open` with `--start`.
-Each refusal says why, and the load run's says to run the program in the shell.
+It refuses each command that would have the app start a program outside the client's sandbox, and runs nothing on that line (`docs/harness-policies.md`: never run a refused action another way): `infinitary-stops-axi`, whose stops the app runs at the task's close; `infinitary-secrets-axi inject`; `infinitary-secrets-axi bring` unless its `--from` names a file source, since a source's `run` starts on the captain's press; and `infinitary-browser-axi open` with `--start`.
+It also refuses the load wrapper's commands, which the sandbox keeps from reaching the app in the shell: `infinitary-load-axi run`, which the channel refuses anyway, and the wrapper's own `claim`, `receipt` and `peak` about its program's process group, which a line sent from the app's process does not have.
+Each refusal says why, and the load wrapper's say to run the program in the shell without it.
 
 The action gate passes a line through the tool exactly as it would through the shell (`claudePass`, `docs/action-gate.md`).
 In auto mode the client's allow rule runs the app's tools without its own reviewer, so a line that passes nothing meets Crew actions as on any other runtime (`claudeActionGate`).

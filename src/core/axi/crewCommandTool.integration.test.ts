@@ -145,9 +145,10 @@ describe("a Claude crewmate's command tool under a sandbox policy", () => {
 
   it("runs every line of up to three commands as a shell would, and no command that starts a program outside the sandbox", async () => {
     // Intent: INF-15280's brief - stops, protected secret runs and load wrapper
-    // runs stay refused under the sandbox policy; a page's --start command is
-    // refused for the same reason (docs/harness-policies.md: never run a refused
-    // action another way). The channel's door is a recording stand-in that
+    // runs stay refused under the sandbox policy; a page's --start command and a
+    // bring whose source runs a program are refused for the same reason (review
+    // of INF-15280; docs/harness-policies.md: never run a refused action another
+    // way), while a bring from a file still goes. The channel's door is a recording stand-in that
     // answers as the channel does, so every case runs in milliseconds.
     const sent: string[][] = [];
     const key = "a".repeat(64);
@@ -195,6 +196,26 @@ describe("a Claude crewmate's command tool under a sandbox policy", () => {
       { line: "fm-load-axi run -- make" },
       { line: "infinitary-load-axi claim --pid 4242 --processors 1 --memory-mib 64" },
       { line: "infinitary-secrets-axi inject --secret API_KEY -- ./deploy.sh" },
+      {
+        line: `infinitary-secrets-axi bring --from '{"tool":"vault","source":{"run":["vault","kv","get","app"],"folder":"/work"},"reads":"json","secrets":[{"name":"token","as":"APP_TOKEN"}]}' --reason 'Deploy key' --id b1`,
+      },
+      {
+        line: `fm-secrets-axi bring --from='{"source":{"run":["op","read","op://dev/app"]}}' --id b2`,
+      },
+      {
+        line: `infinitary-secrets-axi bring --from '{"tool":"dotenv","source":{"file":"/work/.env"},"reads":"lines"}' --reason 'Local keys' --id b3`,
+        words: [
+          "infinitary-secrets-axi",
+          "bring",
+          "--from",
+          '{"tool":"dotenv","source":{"file":"/work/.env"},"reads":"lines"}',
+          "--reason",
+          "Local keys",
+          "--id",
+          "b3",
+        ],
+        exit: 0,
+      },
       {
         line: "infinitary-browser-axi open http://127.0.0.1:5555/ --start 'pnpm dev' --within 45",
       },
@@ -249,6 +270,6 @@ describe("a Claude crewmate's command tool under a sandbox policy", () => {
     } finally {
       door.close();
     }
-    expect(cases).toBe(12 + 12 ** 2 * 2 + 12 ** 3 * 4);
+    expect(cases).toBe(15 + 15 ** 2 * 2 + 15 ** 3 * 4);
   });
 });

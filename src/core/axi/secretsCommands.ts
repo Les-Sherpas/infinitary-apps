@@ -6,6 +6,7 @@ import {
   type SecretBringStatus,
   validSecretBring,
 } from "../secrets/bring";
+import { SECRET_BRING_FLAGS } from "../secrets/commandWords";
 import {
   type InjectAnswer,
   type Injection,
@@ -208,7 +209,7 @@ const COMMANDS: Record<string, AxiCommand<SecretsConnection>> = {
     usage: "bring --from '<JSON>' --reason '<why>' --id <bring>",
     description:
       'Bring secrets the captain keeps in another tool into Secrets, never seeing a value: Infinitary shows its own card, and on the captain\'s press runs the tool\'s command or reads the file itself and keeps the output. --from is {"tool":"<the tool\'s name>","source":{"run":["<program>","<args>..."],"folder":"<absolute folder>"} or {"file":"<absolute path>"},"reads":"value"|"lines"|"env0"|"json","secrets":[{"name":"<name in the source>","as":"<name to keep>","place":"<place>","replace":"<reference>"}],"trim":"newline","uses":{"<variable>":"<kept reference>"}}. value: the whole output is one secret (one entry in secrets). lines: NAME=value lines as in a .env file; leave out secrets to list every name after a first read. env0: NAME=value entries ended by a zero byte, as /usr/bin/env -0 prints. json: exact named text fields of a top-level JSON object. uses: optional, for a trusted run with explicit names and no file arguments; your captain confirms delivery to the program for this run only. Never run a command that prints a value yourself. Answers at once; each name, reference and outcome reach your inbox once. status <bring> reads it; cancel <bring> withdraws it.',
-    flags: { "--from": "value", "--reason": "value", "--id": "value" },
+    flags: SECRET_BRING_FLAGS,
     run: async (args, connection) => {
       if (args.positional.length) invalid();
       let from: unknown;

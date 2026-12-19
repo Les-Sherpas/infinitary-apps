@@ -281,6 +281,17 @@ export const SECRETS_STATUS_WORDS = {
 } as const;
 
 /**
+ * A bring's flags, read alike by its command and by the crewmate's command
+ * tool under a sandbox policy, which refuses a bring whose source runs a
+ * program (`crewCommandTool`).
+ */
+export const SECRET_BRING_FLAGS = {
+  "--from": "value",
+  "--reason": "value",
+  "--id": "value",
+} as const;
+
+/**
  * What a bring answers beside its state (docs/secrets.md, "Bringing secrets
  * from another tool"): host words, never a source's output.
  */
