@@ -433,6 +433,14 @@ async function runGit(
   const command = atUtilityQos(app?.binary ?? "git", ["-C", repoDir, ...args]);
   // A push carries a key for itself alone; any other command fetches with the key every child carries.
   const key = gitOperationKey(operationRefs(args), args.join(" ").slice(0, 120));
+  // Worktree/commit plumbing must not stall on user hooks or signing,
+  // and a host the app signs in to answers only through its git endpoint (`hostEnv.ts`).
+  const parameters = [
+    "'commit.gpgsign=false'",
+    "'core.hooksPath=/dev/null'",
+    ...(options.noCleanup || cleanups.held ? ["'maintenance.auto=false'"] : []),
+    ...gitRouteParameters(),
+  ].join(" ");
   const stdout = await runGitProcess(command.file, command.args, {
     maxBuffer: 16 * 1024 * 1024,
     ...(options.timeoutMs ? { timeoutMs: options.timeoutMs } : {}),
@@ -440,7 +448,8 @@ async function runGit(
     ...(options.signal ? { signal: options.signal } : {}),
     ...(options.ownGroup ? { ownGroup: true } : {}),
     env: {
-      ...hostEnv(),
+      // Named here, so `hostEnv` reads none of the route's hosts for settings this replaces.
+      ...hostEnv({ GIT_CONFIG_PARAMETERS: parameters }),
       ...options.env,
       // Where that git's own parts are: never the caller's to change.
       ...app?.env,
@@ -448,14 +457,7 @@ async function runGit(
       // index, and a commit the person or a crewmate makes in that folder
       // meanwhile fails. What has to write the index still locks it.
       GIT_OPTIONAL_LOCKS: "0",
-      // Worktree/commit plumbing must not stall on user hooks or signing,
-      // and a host the app signs in to answers only through its git endpoint (`hostEnv.ts`).
-      GIT_CONFIG_PARAMETERS: [
-        "'commit.gpgsign=false'",
-        "'core.hooksPath=/dev/null'",
-        ...(options.noCleanup || cleanups.held ? ["'maintenance.auto=false'"] : []),
-        ...gitRouteParameters(),
-      ].join(" "),
+      GIT_CONFIG_PARAMETERS: parameters,
       ...key?.env,
     },
   }).finally(() => key?.done());

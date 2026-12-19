@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "git-start-route-reads-once",
+      "reason": "Each start of the app's own git reads its sign-in host lists once instead of four times, about 0.2 ms less main-thread time per start; in before-and-after rounds the window pauses a person could see did not change measurably, so there is nothing to tell them."
+    }
+  ]
+}

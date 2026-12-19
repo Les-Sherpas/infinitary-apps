@@ -218,8 +218,12 @@ export type GitRoute = {
   endpoint: string;
   /** The shipped credential helper's path. */
   helper: string;
-  /** The hosts git reaches through the endpoint: those with a sign-in here. */
-  hosts: () => readonly string[];
+  /**
+   * Of the hosts `resetHosts` read, those git reaches through the endpoint:
+   * each with a sign-in here. Given that reading, so one spawn reads the
+   * hosts once.
+   */
+  hosts: (resetHosts: readonly string[]) => readonly string[];
   /** The hosts whose own credential helpers are set aside (`ForgeSignIns.gitHosts`). */
   resetHosts: () => readonly string[];
   /** A task's key file, kept while the task runs here. */
@@ -265,10 +269,11 @@ function helperCommand(path: string): string {
 export function gitRouteParameters(): string[] {
   if (!gitRoute) return [];
   const { endpoint, helper } = gitRoute;
+  const resetHosts = gitRoute.resetHosts();
   return [
-    ...gitRoute.resetHosts().map((host) => configEntry(`credential.https://${host}.helper`, "")),
+    ...resetHosts.map((host) => configEntry(`credential.https://${host}.helper`, "")),
     ...gitRoute
-      .hosts()
+      .hosts(resetHosts)
       .map((host) => configEntry(`url.${endpoint}/forge/${host}/.insteadOf`, `https://${host}/`)),
     configEntry(`http.${endpoint}/.proxy`, ""),
     configEntry(`credential.${endpoint}.helper`, ""),
@@ -343,10 +348,15 @@ export function personEnv(extra: NodeJS.ProcessEnv = {}): NodeJS.ProcessEnv {
 export function gitRouteEnv(): NodeJS.ProcessEnv {
   if (!gitRoute) return {};
   const parameters = [...inheritedParameters(), ...gitRouteParameters()];
+  return { ...gitRouteVariables(), GIT_CONFIG_PARAMETERS: parameters.join(" ") };
+}
+
+/** `gitRouteEnv` less `GIT_CONFIG_PARAMETERS`, for a child that names its own. */
+function gitRouteVariables(): NodeJS.ProcessEnv {
+  if (!gitRoute) return {};
   return {
     GIT_TERMINAL_PROMPT: "0",
     CARGO_NET_GIT_FETCH_WITH_CLI: "true",
-    GIT_CONFIG_PARAMETERS: parameters.join(" "),
     // Git started by any child - a hook, a Git LFS download in a checkout, a
     // package manager's git dependency - fetches; a task's shell and a
     // pushing operation of the app's git name their own key over this one.
@@ -508,7 +518,10 @@ export function hostEnv(extra: NodeJS.ProcessEnv = {}): NodeJS.ProcessEnv {
   if (/git-askpass$/.test(inherited.GIT_ASKPASS ?? "")) delete inherited.GIT_ASKPASS;
   return {
     ...inherited,
-    ...gitRouteEnv(),
+    // The route's settings read its host lists from the sign-ins folder and
+    // the projects table at each call; `extra` naming its own replaces them,
+    // so they are not read for nothing (the app's own git, `workspace/git.ts`).
+    ...("GIT_CONFIG_PARAMETERS" in extra ? gitRouteVariables() : gitRouteEnv()),
     ...(bundled ? { INFINITARY_GIT_DIR: bundled.dir } : {}),
     ...extra,
     PATH: hostPath(),
