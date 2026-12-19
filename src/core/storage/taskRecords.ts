@@ -1545,9 +1545,9 @@ export class TaskStore {
    * where it would otherwise walk every task to match the tree.
    */
   listDescendants(id: string): TaskRecord[] {
-    const rows = this.db
-      .prepare(
-        `WITH RECURSIVE tree(id, depth) AS (
+    const rows = prepared(
+      this.db,
+      `WITH RECURSIVE tree(id, depth) AS (
            SELECT id, 1 FROM tasks WHERE parent_id = ?
            UNION ALL
            SELECT t.id, tree.depth + 1 FROM tasks t JOIN tree ON t.parent_id = tree.id
@@ -1555,8 +1555,7 @@ export class TaskStore {
          )
          SELECT records.* FROM tree CROSS JOIN ${this.readTable()} records ON records.id = tree.id
          ORDER BY tree.depth, records.created_at, records.seq`,
-      )
-      .all(id) as Row[];
+    ).all(id) as Row[];
     return this.read(rows);
   }
 
@@ -1567,9 +1566,9 @@ export class TaskStore {
    * Priority first, then age.
    */
   listReady(): TaskRecord[] {
-    const rows = this.db
-      .prepare(
-        `SELECT t.* FROM ${this.readTable()} t
+    const rows = prepared(
+      this.db,
+      `SELECT t.* FROM ${this.readTable()} t
          WHERE t.status = 'open' AND t.kind = 'work'
            AND t.gate_kind IS NULL AND t.start_policy = 'when-ready'
            AND NOT EXISTS (
@@ -1577,8 +1576,7 @@ export class TaskStore {
              WHERE l.to_id = t.id AND l.type = 'blocks'
                AND b.status <> 'done')
          ORDER BY t.priority, t.created_at, t.seq`,
-      )
-      .all() as Row[];
+    ).all() as Row[];
     return this.read(rows);
   }
 
@@ -1590,9 +1588,9 @@ export class TaskStore {
    * answers.
    */
   listAwaitingApproval(): TaskRecord[] {
-    const rows = this.db
-      .prepare(
-        `SELECT t.* FROM ${this.readTable()} t
+    const rows = prepared(
+      this.db,
+      `SELECT t.* FROM ${this.readTable()} t
          WHERE t.status = 'open' AND t.kind = 'work'
            AND t.gate_kind IS NULL AND t.start_policy = 'when-ready'
            AND EXISTS (
@@ -1600,8 +1598,7 @@ export class TaskStore {
              WHERE l.to_id = t.id AND l.type = 'blocks'
                AND b.status <> 'done')
          ORDER BY t.priority, t.created_at, t.seq`,
-      )
-      .all() as Row[];
+    ).all() as Row[];
     return this.read(rows);
   }
 

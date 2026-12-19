@@ -773,7 +773,7 @@ export class CardStore {
     };
     const ids = new Set(
       (
-        this.db.prepare("SELECT id FROM cards WHERE task_id = ?").all(taskId) as { id: string }[]
+        prepared(this.db, "SELECT id FROM cards WHERE task_id = ?").all(taskId) as { id: string }[]
       ).map((row) => row.id),
     );
     for (const id of extraIds) ids.add(id);

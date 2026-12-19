@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "task-record-reads-reused",
+      "kind": "fix",
+      "area": "tasks",
+      "title": "Open task records cost the app less work on a large history",
+      "body": "While a task's record is open in a window, a panel or on a phone, the first mate's computer reads it again each time a task changes, and it set up each of that record's lookups from scratch every time. It now sets each lookup up once and reuses it, as it already did for the task list, and the regular check for work that can start does the same. On a computer with a long history and many open records, busy moments hold up the app less.",
+      "noPicture": "No view changes: the first mate's computer does less work each time it reads an open task's record.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
