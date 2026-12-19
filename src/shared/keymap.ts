@@ -655,14 +655,16 @@ export function bindingWarning(
   typed?: string,
 ): string | null {
   if (commandEntry(id, panels, system)?.risk === "close" && !holdsCommandOrControl(binding, system))
-    return "One press of this key can answer or close a card. This can also happen while typing inside a card if Infinitary does not recognize its text field.";
-  if (binding.when !== "not-typing" && !binding.second && holdsOptionAlone(binding, system))
+    return m.settingsKeyboardWarningClose();
+  if (binding.when !== "not-typing" && !binding.second && holdsOptionAlone(binding, system)) {
+    const key = chordLabel(binding, system);
     return typed &&
       [...typed].length === 1 &&
       typed.trim() !== "" &&
       typed.toLowerCase() !== binding.key.toLowerCase()
-      ? `${chordLabel(binding, system)} types “${typed}”, which no text field will take from this key once it is a shortcut.`
-      : `${chordLabel(binding, system)} will no longer type in any text field once it is a shortcut.`;
+      ? m.settingsKeyboardWarningOptionTypes({ key, character: typed })
+      : m.settingsKeyboardWarningOption({ key });
+  }
   return null;
 }
 
@@ -672,11 +674,20 @@ export function scopesOverlap(a: CommandScope, b: CommandScope): boolean {
   return CONTEXTS.some((context) => scopeIsActive(a, context) && scopeIsActive(b, context));
 }
 
-/** Where a command works, as Keyboard settings says it. */
+/**
+ * Where a command works, as Keyboard settings says it, worded when read so
+ * it follows the window's language.
+ */
 export const SCOPE_WORDS: Readonly<Record<CommandScope, string>> = {
-  window: "Anywhere in the window",
-  "message-field": "In the main message and a card's reply",
-  "main-message": "In the main message",
+  get window() {
+    return m.settingsKeyboardPlaceWindow();
+  },
+  get "message-field"() {
+    return m.settingsKeyboardPlaceMessageField();
+  },
+  get "main-message"() {
+    return m.settingsKeyboardPlaceMainMessage();
+  },
 };
 
 /** Where two overlapping scopes both work, in the words a clash names: the narrower's. */

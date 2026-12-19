@@ -1,0 +1,21 @@
+{
+  "entries": [
+    {
+      "id": "keyboard-place-words-in-your-language",
+      "kind": "fix",
+      "area": "settings",
+      "title": "Keyboard settings says where a key works, and warns about it, in your language",
+      "body": "Each command in Keyboard settings now says where it works, such as anywhere in the window or in the main message, in the app's language instead of always in English. The warnings for a risky key are in your language too: a key that can answer or close a card in one press, and a key held with Option alone, which stops typing its character.",
+      "picture": {
+        "dark": "keyboard-place-words-in-your-language-dark.webp",
+        "light": "keyboard-place-words-in-your-language-light.webp",
+        "alt": "Keyboard settings in German recording A for an answer command, its place line reading Überall im Fenster and its warning in German"
+      },
+      "noDocsSite": "The docs site's pages do not quote Keyboard settings' place lines or key warnings; only the language they are shown in changes.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

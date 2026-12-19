@@ -6994,6 +6994,10 @@
     <string name="settingsKeyboardNoMatch">Aucune commande ne correspond</string>
     <string name="settingsKeyboardNotTyping">Hors saisie</string>
     <string name="settingsKeyboardOwn">C’est déjà son raccourci.</string>
+    <string name="settingsKeyboardPlaceMainMessage">Dans le message principal</string>
+    <string name="settingsKeyboardPlaceMessageField">Dans le message principal et la réponse d’une carte</string>
+    <string name="settingsKeyboardPlacePanel">%1$s · partout dans la fenêtre</string>
+    <string name="settingsKeyboardPlaceWindow">Partout dans la fenêtre</string>
     <string name="settingsKeyboardPrefix">Préfixe</string>
     <string name="settingsKeyboardPrefixAlone">%1$s est le préfixe ; appuyez sur la touche qui suit</string>
     <string name="settingsKeyboardPrefixCancel">Annuler</string>
@@ -7036,6 +7040,9 @@
     <string name="settingsKeyboardTypingMarkEnabled">repère des raccourcis à une lettre activé</string>
     <string name="settingsKeyboardUnknownCommand">Absente de cette version d’Infinitary. Ses raccourcis restent enregistrés pour la version qui la contient, et n’exécutent rien ici.</string>
     <string name="settingsKeyboardUnreadable">Vos raccourcis enregistrés n’ont pas pu être lus, donc ceux d’Infinitary sont utilisés. Modifier un raccourci les remplace.</string>
+    <string name="settingsKeyboardWarningClose">Une seule pression sur cette touche peut répondre à une carte ou la fermer. Cela peut aussi arriver pendant la saisie dans une carte si Infinitary ne reconnaît pas son champ de texte.</string>
+    <string name="settingsKeyboardWarningOption">%1$s ne saisira plus rien dans les champs de texte une fois cette touche devenue un raccourci.</string>
+    <string name="settingsKeyboardWarningOptionTypes">%2$s saisit « %1$s » ; une fois cette touche devenue un raccourci, aucun champ de texte ne l’acceptera plus.</string>
     <string name="settingsKeyboardWhereLabel">Où %2$s fonctionne pour %1$s</string>
     <string name="settingsLanguage">Langue</string>
     <string name="settingsLanguageDefault">%1$s (par défaut)</string>

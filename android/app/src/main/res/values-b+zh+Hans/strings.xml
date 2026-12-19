@@ -6524,6 +6524,10 @@
     <string name="settingsKeyboardNoMatch">没有匹配的命令</string>
     <string name="settingsKeyboardNotTyping">不在打字时</string>
     <string name="settingsKeyboardOwn">这已经是它的按键。</string>
+    <string name="settingsKeyboardPlaceMainMessage">在主消息框中</string>
+    <string name="settingsKeyboardPlaceMessageField">在主消息框和卡片回复中</string>
+    <string name="settingsKeyboardPlacePanel">%1$s · 窗口内任何地方</string>
+    <string name="settingsKeyboardPlaceWindow">窗口内任何地方</string>
     <string name="settingsKeyboardPrefix">前缀键</string>
     <string name="settingsKeyboardPrefixAlone">%1$s 是前缀；请按下它之后的键</string>
     <string name="settingsKeyboardPrefixCancel">取消</string>
@@ -6566,6 +6570,9 @@
     <string name="settingsKeyboardTypingMarkEnabled">已开启字母快捷键提示</string>
     <string name="settingsKeyboardUnknownCommand">这个版本的 Infinitary 中没有此命令。它的按键会为有它的版本保留，在这里不会执行任何操作。</string>
     <string name="settingsKeyboardUnreadable">无法读取你保存的按键，所以现在使用的是 Infinitary 自带的按键。更改任一按键都会覆盖它们。</string>
+    <string name="settingsKeyboardWarningClose">按一下这个键就可能回答或关闭卡片。如果 Infinitary 无法识别卡片里的文本框，在卡片中打字时也可能发生这种情况。</string>
+    <string name="settingsKeyboardWarningOption">设为快捷键后，%1$s 将无法再在任何文本框中输入。</string>
+    <string name="settingsKeyboardWarningOptionTypes">%2$s 会输入“%1$s”，设为快捷键后，任何文本框都无法再通过这个键输入它。</string>
     <string name="settingsKeyboardWhereLabel">%1$s 的 %2$s 在哪里生效</string>
     <string name="settingsLanguage">语言</string>
     <string name="settingsLanguageDefault">%1$s（默认）</string>

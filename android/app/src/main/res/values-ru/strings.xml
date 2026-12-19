@@ -7229,6 +7229,10 @@
     <string name="settingsKeyboardNoMatch">Нет подходящих команд</string>
     <string name="settingsKeyboardNotTyping">Не во время набора</string>
     <string name="settingsKeyboardOwn">Это уже клавиша этой команды.</string>
+    <string name="settingsKeyboardPlaceMainMessage">В главном сообщении</string>
+    <string name="settingsKeyboardPlaceMessageField">В главном сообщении и в ответе на карточку</string>
+    <string name="settingsKeyboardPlacePanel">%1$s · везде в окне</string>
+    <string name="settingsKeyboardPlaceWindow">Везде в окне</string>
     <string name="settingsKeyboardPrefix">Префикс</string>
     <string name="settingsKeyboardPrefixAlone">%1$s — это префикс; нажмите клавишу, которая идёт после него</string>
     <string name="settingsKeyboardPrefixCancel">Отменить</string>
@@ -7271,6 +7275,9 @@
     <string name="settingsKeyboardTypingMarkEnabled">значок однобуквенных сочетаний включён</string>
     <string name="settingsKeyboardUnknownCommand">Этой команды нет в данной версии Infinitary. Её клавиши остаются сохранёнными для версии, где она есть, и здесь ничего не запускают.</string>
     <string name="settingsKeyboardUnreadable">Не удалось прочитать ваши сохранённые клавиши, поэтому действуют собственные клавиши Infinitary. Если изменить клавишу, сохранённые будут перезаписаны.</string>
+    <string name="settingsKeyboardWarningClose">Одно нажатие этой клавиши может ответить на карточку или закрыть её. Это может случиться и при наборе текста в карточке, если Infinitary не распознает её текстовое поле.</string>
+    <string name="settingsKeyboardWarningOption">Как только %1$s станет сочетанием для команды, в текстовых полях оно больше ничего не напечатает.</string>
+    <string name="settingsKeyboardWarningOptionTypes">%2$s печатает «%1$s»; как только это сочетание станет командой, ни одно текстовое поле больше не получит от него этот символ.</string>
     <string name="settingsKeyboardWhereLabel">Где работает %2$s для команды «%1$s»</string>
     <string name="settingsLanguage">Язык</string>
     <string name="settingsLanguageDefault">%1$s (по умолчанию)</string>

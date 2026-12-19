@@ -7699,6 +7699,10 @@
     <string name="settingsKeyboardNoMatch">لا يطابق أي أمر</string>
     <string name="settingsKeyboardNotTyping">في غير أثناء الكتابة</string>
     <string name="settingsKeyboardOwn">هذا مفتاحه بالفعل.</string>
+    <string name="settingsKeyboardPlaceMainMessage">في الرسالة الرئيسية</string>
+    <string name="settingsKeyboardPlaceMessageField">في الرسالة الرئيسية والرد على بطاقة</string>
+    <string name="settingsKeyboardPlacePanel">%1$s · في أي مكان في النافذة</string>
+    <string name="settingsKeyboardPlaceWindow">في أي مكان في النافذة</string>
     <string name="settingsKeyboardPrefix">البادئة</string>
     <string name="settingsKeyboardPrefixAlone">%1$s هو البادئة؛ اضغط المفتاح الذي يليه</string>
     <string name="settingsKeyboardPrefixCancel">إلغاء</string>
@@ -7741,6 +7745,9 @@
     <string name="settingsKeyboardTypingMarkEnabled">تم تفعيل علامة اختصارات الحروف</string>
     <string name="settingsKeyboardUnknownCommand">غير موجود في هذا الإصدار من Infinitary. تبقى مفاتيحه محفوظة للإصدار الذي يتضمنه، ولا تشغّل شيئًا هنا.</string>
     <string name="settingsKeyboardUnreadable">تعذّرت قراءة مفاتيحك المحفوظة، لذا تُستخدم مفاتيح Infinitary الأصلية. تغيير أي مفتاح يحفظ فوقها.</string>
+    <string name="settingsKeyboardWarningClose">ضغطة واحدة على هذا المفتاح قد ترد على بطاقة أو تغلقها. وقد يحدث هذا أيضًا أثناء الكتابة داخل بطاقة إذا لم يتعرّف Infinitary على حقل النص فيها.</string>
+    <string name="settingsKeyboardWarningOption">لن يكتب %1$s في أي حقل نص بعد أن يصبح اختصارًا.</string>
+    <string name="settingsKeyboardWarningOptionTypes">يكتب %2$s «%1$s»، ولن يقبله أي حقل نص من هذا المفتاح بعد أن يصبح اختصارًا.</string>
     <string name="settingsKeyboardWhereLabel">أين يعمل %2$s لـ %1$s</string>
     <string name="settingsLanguage">اللغة</string>
     <string name="settingsLanguageDefault">%1$s (الافتراضية)</string>
