@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "intake-list-names-its-reads",
+      "reason": "Repo rule only: the outside intake list script prints each GitHub read the list step still has to save, reads an empty page as the app's read command prints it and refuses batches until every read is saved; the intake replay's list seat reads GitHub through the app's own command. It changes scripts/intake, scripts/evals, their tests and docs/outside-intake.md, not the app."
+    }
+  ]
+}
