@@ -130,6 +130,14 @@ export class KeptForge implements Forge {
   async mergeTaskRefused(_number: number, task: string) {
     return this.refusedTasks.has(task);
   }
+  /**
+   * The host's own words for the merges it took and then failed, by its reference to each;
+   * null for one whose result the host no longer keeps.
+   */
+  failedTasks = new Map<string, string | null>();
+  async mergeTaskFailed(_number: number, task: string) {
+    return this.failedTasks.get(task);
+  }
   async listProjects() {
     return [];
   }

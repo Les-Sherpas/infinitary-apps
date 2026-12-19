@@ -418,7 +418,9 @@ export class KeptMerge {
    * Then open proves nothing and it waits like an unreadable one, never
    * sending again, until it reads merged or closed;
    * a host refusing the read of the merge it took (`attempt.task`) keeps
-   * that wait.
+   * that wait, and the host's own word that the merge it took failed
+   * (`ForgePull.mergeTaskFailed`) ends it: nothing went in, so the task
+   * says the host's words once and every gate runs again.
    */
   private async reconcileAttempt(taskId: string, authorization: MergeAuthorization): Promise<void> {
     const readPull = this.host.readPull;
@@ -442,6 +444,23 @@ export class KeptMerge {
       return;
     }
     const now = this.host.now();
+    if (
+      pull?.state === "open" &&
+      !pull.merged &&
+      pull.mergeTaskFailed !== undefined &&
+      current.attempt?.task !== undefined
+    ) {
+      const words = pull.mergeTaskFailed;
+      this.host.tasks.note(
+        taskId,
+        // i18n-exempt: an English timeline note, like the approval's other notes
+        `${words}${/[.!?]$/.test(words) ? "" : "."} The merge it took did not go in, so the kept merge runs every check again and sends it again only where they pass.`,
+        { news: true, feed: true },
+      );
+      this.approvals.patchStanding(taskId, { attempt: undefined, retryAt: now });
+      await this.runMergeAuthorization(taskId);
+      return;
+    }
     // An open read cannot resolve a sent write with unbound identity, a merge
     // the host took and could not confirm, or a merge on a host naming no
     // version. Only a merged or closed reading settles that attempt; restart
@@ -455,10 +474,11 @@ export class KeptMerge {
         (pull.mergeNamesNoVersion || current.attempt?.unbound || current.attempt?.unconfirmed))
     ) {
       const retries = (current.retries ?? 0) + 1;
-      // The host refused the read of the merge it took: the merge may have
-      // failed, or the task may not be this pull request's, and nothing says
-      // which. The reference is dropped, so it is asked about once, and the
-      // task says once that the pull request is merged or closed on the host.
+      // The host refused the read of the merge it took, or no longer keeps
+      // its result: the merge may have failed, or the task may not be this
+      // pull request's, and nothing says which. The reference is dropped, so
+      // it is asked about once, and the task says once that the pull request
+      // is merged or closed on the host.
       const refused = pull?.mergeTaskRefused && current.attempt?.task !== undefined;
       this.approvals.patchStanding(taskId, {
         waiting: { on: "outcome", head: candidateHead(current), at: now },
@@ -665,7 +685,9 @@ export class KeptMerge {
         } catch {
           pull = undefined;
         }
-        const settled = pull && (pull.merged || pull.state !== "open");
+        // The host's own word that the merge failed settles it too: nothing went in.
+        const settled =
+          pull && (pull.merged || pull.state !== "open" || pull.mergeTaskFailed !== undefined);
         if (!settled) {
           const retries = (due?.retries ?? 0) + 1;
           this.unsettledReads.set(key, { retries, retryAt: retryAfter("outcome", retries, now) });

@@ -157,11 +157,13 @@ describe("a merge on GitHub", () => {
       "still",
     );
     const { forge, seen } = await stub(routes, sleeps);
-    // A merge GitHub took is unconfirmed, which a batch never sends again (outside issue #1941).
+    // A merge GitHub took is unconfirmed, which a batch never sends again (outside issue #1941),
+    // and keeps GitHub's id for it, so a later read asks GitHub how it ended.
     await expect(forge.putIn(merging, "feedbeef", "squash")).rejects.toMatchObject({
       name: "ForgeMergeUnconfirmed",
       failure: "transient",
       message: "GitHub had not finished merging #23 when the app stopped reading",
+      mergeTask: "23/still",
     });
     expect(seen.filter((request) => request.method === "PUT")).toHaveLength(1);
     expect(seen.filter((request) => request.method === "GET")).toHaveLength(sleeps.length);
@@ -203,8 +205,45 @@ describe("a merge on GitHub", () => {
       failure: "transient",
       beforeSend: false,
       message: `GitHub took the merge and its result could not be read: GitHub answered 502 to GET ${MERGE_ASYNC}/${uuid}: Server Error`,
+      mergeTask: `23/${uuid}`,
     });
     expect(seen.filter((request) => request.method === "PUT")).toHaveLength(1);
+  });
+
+  it("reads how a merge GitHub took and did not confirm ended by the id it kept, saying only GitHub's failed result", async () => {
+    // Intent: outside issue #1941's follow-up. A merge GitHub took whose result could not be read
+    // waited until its pull request read merged or closed, even when GitHub's own result already
+    // said it failed.
+    const uuid = "0b9f7d3a-52c1-4e8b-9a6d-1f4c2e7b8a90";
+    let result: { status?: number; json: unknown } = { json: { status: "pending" } };
+    const { forge, seen } = await stub({ [`GET ${MERGE_ASYNC}/${uuid}`]: () => result }, []);
+    const task = `23/${uuid}`;
+    await expect(forge.mergeTaskFailed(23, task)).resolves.toBeUndefined();
+    result = { json: { status: "merged", details: { sha: "squash01" } } };
+    await expect(forge.mergeTaskFailed(23, task)).resolves.toBeUndefined();
+    result = { json: { status: "enqueued", details: { message: "Added to the merge queue" } } };
+    await expect(forge.mergeTaskFailed(23, task)).resolves.toBeUndefined();
+    // GitHub's own failed result, worded as the merge says it when it reads the result in time.
+    result = { json: { status: "failed", details: { message: "Merge conflict" } } };
+    await expect(forge.mergeTaskFailed(23, task)).resolves.toBe(
+      "GitHub did not merge #23: Merge conflict",
+    );
+    result = { json: { status: "failed", details: {} } };
+    await expect(forge.mergeTaskFailed(23, task)).resolves.toBe("GitHub did not merge #23");
+    expect(seen.every((request) => request.headers["x-github-api-version"] === "2026-03-10")).toBe(
+      true,
+    );
+    // GitHub keeps a result 24 hours after its last update and then answers 404 for its id, so
+    // the id says nothing more; a read GitHub fails is no answer at all.
+    result = { status: 404, json: { message: "Not Found" } };
+    await expect(forge.mergeTaskFailed(23, task)).resolves.toBeNull();
+    result = { status: 502, json: { message: "Server Error" } };
+    await expect(forge.mergeTaskFailed(23, task)).rejects.toMatchObject({ failure: "transient" });
+    // A reference kept for another pull request, or none GitHub gave, is never asked about.
+    const asked = seen.length;
+    await expect(forge.mergeTaskFailed(24, task)).resolves.toBeUndefined();
+    await expect(forge.mergeTaskFailed(23, uuid)).resolves.toBeUndefined();
+    expect(seen).toHaveLength(asked);
   });
 
   it("merges directly on a GitHub that does not know the background merge, and takes that merge only when GitHub says it merged", async () => {

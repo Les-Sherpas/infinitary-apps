@@ -716,7 +716,8 @@ export type CrewSupervisorOptions = {
   /**
    * The pinned pull request by its number, for a kept approval's reconcile,
    * in the repository it pinned (`place`) when named. `mergeTask` asks the
-   * host how a merge it took and had not confirmed ended (`ForgePull.mergeTaskRefused`).
+   * host how a merge it took and had not confirmed ended (`ForgePull.mergeTaskFailed`,
+   * `ForgePull.mergeTaskRefused`).
    */
   readPull?: (
     taskId: string,

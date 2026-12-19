@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "github-merge-failed-read-back",
+      "kind": "fix",
+      "area": "projects",
+      "title": "A merge GitHub took and then failed no longer waits unnoticed",
+      "body": "When GitHub took the merge of an approved change but could not say how it ended, the app waited until the pull request showed merged or closed, even after GitHub's merge had failed. The app now asks GitHub how that merge ended. When it failed, the task shows GitHub's words, and the merge runs its checks again and is sent again only where they pass. A batch's merge shows GitHub's words and waits for Try again.",
+      "noPicture": "This changes what the app reads and sends where the project lives and one timeline line, not how any view looks.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
