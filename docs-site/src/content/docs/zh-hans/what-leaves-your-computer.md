@@ -29,7 +29,7 @@ source:
   "#dictation":
     "50cb335e9e7c664b"
   "#calls-with-your-first-mate":
-    "f3114f95df5d5c2a"
+    "7148202abd3cf1c4"
   "#diagnostics-the-one-switch-that-sends-to-us":
     "485c88a310d6adaf"
   "#feedback-you-send":
@@ -177,7 +177,7 @@ Infinitary 每隔几个小时会从发布版本的地方检查是否有新版本
 在你于设置 → **智能** → **模型** → **实时语音**中接受该服务商的批准界面之前，什么都不会发送。
 从手机或平板电脑发起的通话，会通过与它其他工作相同的连接把你的声音发送到你的电脑（[你的其他电脑和手机](#your-other-computers-and-your-phone)），再由你的电脑转发出去。
 Infinitary 会把通话中听到和说出的话以文字形式保存在你的电脑上，绝不保存声音。
-为了查明通话开头为何被截断，它还会把每次通话前 20 秒的记录保存一周：每 0.1 秒的音量、双方各在何时说话以及字数，但绝不保存话语内容或声音。
+为了查明通话开头为何被截断，alpha 版还会把每次通话前 20 秒的记录保存一周：每 0.1 秒的音量、双方各在何时说话以及字数，但绝不保存话语内容或声音。
 Gemini 密钥留在你电脑上的[机密](/zh-hans/secrets/)中，Infinitary 只把它发送给 Google，用于列出其实时模型和开启每次通话。
 
 ## 诊断，唯一向我们发送内容的开关 {#diagnostics-the-one-switch-that-sends-to-us}

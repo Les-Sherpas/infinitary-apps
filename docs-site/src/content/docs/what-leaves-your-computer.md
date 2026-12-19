@@ -138,7 +138,7 @@ Picking a model also holds one short test call, which sends fixed words, not you
 Nothing goes until you accept that provider's approval screen in Settings → **Intelligence** → **Models** → **Live voice**.
 A call from your phone or tablet sends your voice to your computer over the same connection as the rest of its work ([Your other computers and your phone](#your-other-computers-and-your-phone)), and your computer sends it on.
 Infinitary keeps the words heard and said as text on your computer, and never keeps the sound.
-For a week it also keeps a note of each call's first 20 seconds, to find why a call opens cut off: how loud each tenth of a second was and when each side spoke, with how many words but never the words or the sound.
+On alpha builds, for a week it also keeps a note of each call's first 20 seconds, to find why a call opens cut off: how loud each tenth of a second was and when each side spoke, with how many words but never the words or the sound.
 A Gemini key stays on your computer in [Secrets](/secrets/), and Infinitary sends it only to Google, to list its live models and to open each call.
 
 ## Diagnostics, the one switch that sends to us

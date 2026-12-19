@@ -303,7 +303,7 @@ Usage holds only what the provider reports: a call's minutes are not recorded, a
 
 ### The call-start trace
 
-For the first 20 seconds of each call, and of each session a quiet call opens again, the first mate's computer writes one JSON line per event to `logs/call-traces/call-<start>-<call>.jsonl` (`src/core/call/callTrace.ts`).
+On an alpha build, for the first 20 seconds of each call, and of each session a quiet call opens again, the first mate's computer writes one JSON line per event to `logs/call-traces/call-<start>-<call>.jsonl` (`src/core/call/callTrace.ts`).
 Each line has `ms` since the call or the reopened session started:
 
 - `call`, `voice` (provider and model), `card` (the voice note's length, what was sent and whether `CARD_NOTE_CHARS` cut it) and `live`, when the window was told the call is live and starts opening its microphone;
@@ -315,7 +315,8 @@ Each line has `ms` since the call or the reopened session started:
 - `end` with why the call ended.
 
 These tell apart why a call's first words go missing: speech already loud in the first pieces was under way before the microphone opened; speech that stops and starts again within about a second, with the words heard split into two turns, is a turn the provider ended at a pause; loudness rising while the detector's score stays low is the microphone's own processing settling.
-A trace never holds words or audio and is never sent anywhere; traces older than 7 days are deleted when a call starts and when the app starts.
+A trace never holds words or audio and is never sent anywhere; traces older than 7 days are deleted when a call starts and when the app starts, on every build, so a computer moved off alpha keeps none past its week.
+A stable build writes no trace (`buildCallTraces`).
 
 ## Stand-ins
 

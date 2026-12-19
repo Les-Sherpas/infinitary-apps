@@ -29,7 +29,7 @@ source:
   "#dictation":
     "50cb335e9e7c664b"
   "#calls-with-your-first-mate":
-    "f3114f95df5d5c2a"
+    "7148202abd3cf1c4"
   "#diagnostics-the-one-switch-that-sends-to-us":
     "485c88a310d6adaf"
   "#feedback-you-send":
@@ -177,7 +177,7 @@ Beim Wählen eines Modells läuft außerdem ein kurzer Testanruf, der feste Wort
 Nichts wird gesendet, bevor du den Bestätigungsbildschirm dieses Anbieters unter Einstellungen → **Intelligenz** → **Modelle** → **Live-Sprache** akzeptiert hast.
 Ein Anruf von deinem Telefon oder Tablet sendet deine Stimme über dieselbe Verbindung wie seine übrige Arbeit an deinen Computer ([Deine anderen Computer und dein Telefon](#your-other-computers-and-your-phone)), und dein Computer gibt sie weiter.
 Infinitary bewahrt die gehörten und gesprochenen Worte als Text auf deinem Computer auf, den Ton aber nie.
-Eine Woche lang bewahrt es außerdem eine Notiz zu den ersten 20 Sekunden jedes Anrufs auf, um herauszufinden, warum ein Anruf abgeschnitten beginnt: wie laut jede Zehntelsekunde war und wann jede Seite sprach, mit der Zahl der Worte, aber nie den Worten oder dem Ton.
+In Alpha-Versionen bewahrt es außerdem eine Woche lang eine Notiz zu den ersten 20 Sekunden jedes Anrufs auf, um herauszufinden, warum ein Anruf abgeschnitten beginnt: wie laut jede Zehntelsekunde war und wann jede Seite sprach, mit der Zahl der Worte, aber nie den Worten oder dem Ton.
 Ein Gemini-Schlüssel bleibt in [Geheimnisse](/de/secrets/) auf deinem Computer, und Infinitary sendet ihn nur an Google, um dessen Live-Modelle aufzulisten und jeden Anruf zu öffnen.
 
 ## Diagnose, der eine Schalter, der etwas an uns sendet {#diagnostics-the-one-switch-that-sends-to-us}

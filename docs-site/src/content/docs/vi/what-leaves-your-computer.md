@@ -29,7 +29,7 @@ source:
   "#dictation":
     "50cb335e9e7c664b"
   "#calls-with-your-first-mate":
-    "f3114f95df5d5c2a"
+    "7148202abd3cf1c4"
   "#diagnostics-the-one-switch-that-sends-to-us":
     "485c88a310d6adaf"
   "#feedback-you-send":
@@ -177,7 +177,7 @@ Việc chọn một mô hình cũng thực hiện một cuộc gọi thử ngắ
 Không có gì được gửi đi cho đến khi bạn chấp nhận màn hình phê duyệt của nhà cung cấp đó trong Cài đặt → **Trí tuệ** → **Mô hình** → **Giọng nói trực tiếp**.
 Cuộc gọi từ điện thoại hoặc máy tính bảng của bạn gửi giọng nói của bạn đến máy tính của bạn qua cùng kết nối với mọi việc khác của thiết bị đó ([Các máy tính khác và điện thoại của bạn](#your-other-computers-and-your-phone)), rồi máy tính của bạn gửi tiếp đi.
 Infinitary giữ những lời đã nghe và đã nói dưới dạng chữ trên máy tính của bạn, và không bao giờ giữ âm thanh.
-Trong một tuần, nó cũng giữ một ghi chú về 20 giây đầu của mỗi cuộc gọi, để tìm vì sao cuộc gọi mở đầu bị cắt: mỗi phần mười giây to đến đâu và mỗi bên nói lúc nào, kèm số từ, nhưng không bao giờ giữ lời nói hay âm thanh.
+Trên các bản alpha, nó cũng giữ trong một tuần một ghi chú về 20 giây đầu của mỗi cuộc gọi, để tìm vì sao cuộc gọi mở đầu bị cắt: mỗi phần mười giây to đến đâu và mỗi bên nói lúc nào, kèm số từ, nhưng không bao giờ giữ lời nói hay âm thanh.
 Khóa Gemini ở lại trên máy tính của bạn, trong [Bí mật](/vi/secrets/), và Infinitary chỉ gửi khóa đến Google, để liệt kê các mô hình trực tiếp của Google và mở từng cuộc gọi.
 
 ## Chẩn đoán, công tắc duy nhất gửi đến chúng tôi {#diagnostics-the-one-switch-that-sends-to-us}

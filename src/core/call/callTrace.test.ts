@@ -2,7 +2,7 @@ import { mkdtemp, readdir, readFile, rm, stat, utimes, writeFile } from "node:fs
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { callTraces, pieceDb, pruneCallTraces } from "./callTrace";
+import { buildCallTraces, callTraces, pieceDb, pruneCallTraces } from "./callTrace";
 
 /**
  * The call-start trace (INF-15549, from the captain's choice on INF-15531's
@@ -133,5 +133,20 @@ describe("call-start trace", () => {
     const full = Buffer.alloc(3_200);
     for (let i = 0; i < 1_600; i++) full.writeInt16LE(i % 2 ? -32_768 : 32_767, i * 2);
     expect(pieceDb(full)).toBe(0);
+  });
+
+  // The captain's reply on the merge card: "let's gate this to alpha builds only".
+  it("traces calls on an alpha build and writes nothing on a stable one", async () => {
+    const stable = buildCallTraces(dir, "0.8.19").open("2c4d6e80-0000-4000-8000-000000000000");
+    stable.provider({ type: "response.created" });
+    await stable.end("hung-up");
+    expect(await readdir(dir)).toEqual([]);
+
+    const alpha = buildCallTraces(dir, "0.8.20-alpha.228").open(
+      "9a8b7c6d-0000-4000-8000-000000000000",
+    );
+    alpha.provider({ type: "response.created" });
+    await alpha.end("hung-up");
+    expect(await readdir(dir)).toHaveLength(1);
   });
 });

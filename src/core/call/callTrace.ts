@@ -1,6 +1,7 @@
 import { createWriteStream, type WriteStream } from "node:fs";
 import { mkdir, readdir, stat, unlink } from "node:fs/promises";
 import { join } from "node:path";
+import { isAlphaVersion } from "@shared/semver";
 import { VOICE_INPUT_RATE } from "./voiceSession";
 
 /**
@@ -102,6 +103,14 @@ export async function pruneCallTraces(dir: string, now = Date.now()): Promise<vo
     );
     if (changed !== undefined && now - changed > TRACE_KEEP_MS) await unlink(path).catch(() => {});
   }
+}
+
+/**
+ * The traces a build of `version` writes: alpha builds trace their calls and
+ * every other build writes none, though each still deletes old traces.
+ */
+export function buildCallTraces(dir: string, version: string): CallTraces {
+  return isAlphaVersion(version) ? callTraces(dir) : NO_TRACES;
 }
 
 /**
