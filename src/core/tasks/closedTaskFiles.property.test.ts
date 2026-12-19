@@ -111,7 +111,7 @@ async function runCase(seed: number): Promise<{ passes: number; cleared: number;
     } else if (move === 3) {
       const a = recent();
       const b = recent();
-      const type = (["discovered-from", "blocks", "replaced-by"] as const)[pick(3)];
+      const type = (["discovered-from", "blocks", "replaced-by"] as const)[pick(3)] ?? "blocks";
       if (a.id !== b.id) {
         try {
           tasks.graph.link(a.id, b.id, type, "host");
