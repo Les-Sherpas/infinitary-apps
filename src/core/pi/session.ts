@@ -501,7 +501,12 @@ class PiRollingSession implements ModelSession {
           await convert.call(
             agent,
             isCustomApiProvider(session.model?.provider ?? "")
-              ? withoutCompactedThinking(pictures(messages), session.model, session.thinkingLevel)
+              ? withoutCompactedThinking(
+                  pictures(messages),
+                  session.model,
+                  session.thinkingLevel,
+                  session.sessionManager,
+                )
               : messages,
           ),
         );
