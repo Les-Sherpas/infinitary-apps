@@ -147,6 +147,7 @@ export class SettleReports {
           placeOf(this.host.repos, record, ""),
           currentCheckStatus(record?.delivery),
           record?.delivery?.pullReview,
+          result.refusal,
         ),
       );
     // Contention settled nothing: the attempt that owns the task says what became of it.

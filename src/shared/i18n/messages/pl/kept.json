@@ -15,6 +15,18 @@
   "keptGuidance": "Nie można jeszcze scalić: członek załogi nie powiedział jeszcze, czy twoje nowsze słowa zmieniają zatwierdzoną przez ciebie pracę. Twoje scalenie jest zachowane i zostanie wykonane, gdy powie, że nie zmieniają.",
   "keptHostQueue": "Oczekiwanie na kolejkę scalania: serwis {place} przyjął tę wersję do kolejki scalania twojego projektu. Twoje scalenie jest zachowane. Serwis {place} scali ją, gdy kontrole kolejki będą zaliczone.",
   "keptHostRemoved": "Nie można jeszcze scalić: serwis {place} usunął tę wersję z kolejki scalania twojego projektu bez scalenia. Twoje scalenie jest zachowane. Poprawiona wersja od członka załogi trafi do kolejki ponownie.",
+  "keptOpenWork": "Nie można jeszcze scalić: {hold}. Twoje scalenie jest zachowane i zostanie wykonane, gdy ta praca zostanie zamknięta.",
+  "keptOpenWorkChecks": "Nie można jeszcze scalić: {hold}, a nie wszystkie kontrole są zaliczone. Twoje scalenie jest zachowane i zostanie wykonane, gdy ta praca zostanie zamknięta, a kontrole będą zaliczone.",
+  "keptOpenWorkChecksFailed": "Nie można jeszcze scalić: {hold}, a kontrole są niezaliczone. Twoje scalenie jest zachowane. Poprawka przynosi nową wersję z nowymi kontrolami: jeśli zmieniła pracę, członek załogi zapyta cię ponownie na nowej karcie, chyba że zadanie scala samodzielnie; w przeciwnym razie twoje scalenie zostanie wykonane, gdy ta praca zostanie zamknięta, a kontrole będą zaliczone.",
+  "keptOpenWorkParts": {
+    "plural": "count",
+    "one": "jego część {keys} jest wciąż otwarta",
+    "few": "jego części {keys} są wciąż otwarte",
+    "many": "jego części {keys} są wciąż otwarte",
+    "other": "jego części {keys} są wciąż otwarte"
+  },
+  "keptOpenWorkUnnamed": "najpierw czeka na zamknięcie innej pracy",
+  "keptOpenWorkWaits": "najpierw czeka na zamknięcie {keys}",
   "keptProtected": "Nie można jeszcze scalić: serwis {place} blokuje zmianę do czasu wymaganej recenzji lub z powodu innej reguły gałęzi głównej. Twoje scalenie jest zachowane i zostanie wykonane, gdy serwis {place} na nie pozwoli.",
   "keptQuestions": "Nie można jeszcze scalić: recenzja nadal czeka na twoją odpowiedź. Twoje scalenie jest zachowane i zostanie wykonane, gdy na nią odpowiesz.",
   "keptQueueOwn": "Oczekiwanie na kontrolę pakietu: ta wersja zostanie scalona razem z innymi zatwierdzonymi przez ciebie zmianami jako jeden zbiorczy pull request. Twoje scalenie jest zachowane. Aplikacja scali pakiet, gdy jego kontrole będą zaliczone.",
