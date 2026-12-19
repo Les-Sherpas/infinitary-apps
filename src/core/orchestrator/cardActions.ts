@@ -75,6 +75,7 @@ import { currentHandoff } from "./draftHandoff";
 import type { WriteAskSent } from "./githubGateway";
 import { standingAuthorization } from "./mergeAuthorization";
 import { MergeCardActions } from "./mergeCardActions";
+import { pictureSetRefusal, filesRefusal as taskFilesRefusal } from "./messageHandover";
 import { PlanCritiques } from "./planCritiques";
 import type { ProjectFilter } from "./projectFilter";
 import { reviewedTaskOf } from "./reviewCard";
@@ -377,12 +378,7 @@ export class CardActions {
           ...(given ? { files: given } : {}),
         },
       });
-      const failed = (message: string) =>
-        this.core.options.broadcastEvent({
-          type: "firstmate_note",
-          text: `Could not deliver the reply on "${card.title}": ${message}`,
-          taskId,
-        });
+      const failed = (message: string) => this.replyNotDelivered(taskId, card.title, message);
       void this.core.steer
         .steerReplyWithFiles(
           taskId,
@@ -404,6 +400,15 @@ export class CardActions {
         );
     }
     return this.core.cards.thread(id);
+  }
+
+  /** The feed's one line for a reply under the card titled `title` that did not reach its crewmate whole. */
+  replyNotDelivered(taskId: string, title: string, why: string): void {
+    this.core.options.broadcastEvent({
+      type: "firstmate_note",
+      text: `Could not deliver the reply on "${title}": ${why}`,
+      taskId,
+    });
   }
 
   /**
@@ -1535,7 +1540,7 @@ export class CardActions {
   private refusePictureSet(taskId: string | undefined, count: number): void {
     const task = taskId ? this.core.options.tasks.get(taskId) : undefined;
     if (!task || TaskService.isClosed(task)) return;
-    const refused = this.core.steer.pictureSetRefusal(task.id, count);
+    const refused = pictureSetRefusal(this.core, task.id, count);
     if (refused) throw new Error(refused);
   }
 
@@ -1547,7 +1552,7 @@ export class CardActions {
     if (count <= 0) return;
     const task = taskId ? this.core.options.tasks.get(taskId) : undefined;
     if (!task || TaskService.isClosed(task)) return;
-    const refused = this.core.steer.filesRefusal(task.id);
+    const refused = taskFilesRefusal(this.core, task.id);
     if (refused) throw refused;
   }
 
@@ -1672,7 +1677,7 @@ export class CardActions {
   ): Error | undefined {
     if (!files?.length || !card.taskId) return undefined;
     if (this.replyToFirstmate(card, words.trim(), closesTask)) return undefined;
-    return this.core.steer.filesRefusal(card.taskId);
+    return taskFilesRefusal(this.core, card.taskId);
   }
 
   /** Why what a note's press carries cannot follow it, asked before the press closes the note. */

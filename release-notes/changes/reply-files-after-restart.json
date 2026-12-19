@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "reply-files-after-restart",
+      "kind": "fix",
+      "area": "cards",
+      "title": "Files sent with a card reply reach the crewmate after a restart",
+      "body": "When you reply under a crewmate's card with files attached, or with text files for a task on another computer, those files are copied into its task's folder before the crewmate reads your reply. If the app quit or crashed before those copies were done, the crewmate read that the files had not arrived and worked without them. The app now makes those copies again at its next start, before the crewmate reads anything new, so it gets every file. A task on a computer that is away gets them once that computer is back.",
+      "noPicture": "Nothing on screen changes: the crewmate reads the same reply, now with every file named.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

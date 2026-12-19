@@ -1286,3 +1286,8 @@ It lives in the row's existing `payload` JSON, so no migration adds it, and a ro
 Naming the copies removes it (`withHandedNamed`); a launch that finds it still there holds the lane and makes the copies again (`CrewSteer.resumeCrossing`).
 An older build reads past the key, since it reads a row's facts by the fields it knows, and keeps it when it names the copies; a later launch of this build then copies them once more and names them again, which changes nothing the crewmate reads.
 The format revision stays at 1.
+
+A captain's reply on such a row (`thread-reply`) may carry an optional `filesCrossing` the same way: its files' kept copies and the block that names them, until its `files` fact names them (`CrewSteer.steerReplyWithFiles`).
+It lives in the same `payload` JSON, so no migration adds it, and a reply saved before it carries none and reads as before, saying its files did not arrive.
+Naming the files removes it (`reviseFiles`); a launch that finds it still there holds the lane and copies them again (`CrewSteer.resumeCrossing`).
+An older build reads past the key and keeps it when it names the files; a later launch of this build then copies them once more and names them again, which changes nothing the crewmate reads.
