@@ -150,9 +150,9 @@ describe.each<Backend>(["pi", "claude", "antigravity"])("a %s crewmate", (backen
 
 // Intent: INF-9584's approved plan, part 9 (`switch-on`), as the captain revised it: "turn on
 // everything in alpha, but off in release builds", and INF-14533's answer `claude-release`: Claude
-// crewmates get commands in release builds, Pi stays alpha-only and Antigravity with it. The
-// switch here is the shipped table, read at an alpha and a release version with no environment
-// setting.
+// crewmates get commands in release builds and Pi stays alpha-only; INF-15568's answer "Start the
+// release change": Antigravity crewmates get commands in release builds too. The switch here is
+// the shipped table, read at an alpha and a release version with no environment setting.
 const shipped = (version: string) => (b: string) =>
   appToolCommandsOn("crewmate", b, { version, env: {} });
 
@@ -170,23 +170,23 @@ describe.each<Backend>(["pi", "claude", "antigravity"])(
   },
 );
 
-describe.each<Backend>(["pi", "antigravity"])("a %s crewmate on a release build", (backend) => {
-  it("is served its tools", async () => {
-    const { spec, brief } = await opened(backend, shipped("0.1.30"));
-    expect(spec.appCommands).toBeUndefined();
-    expect(served(spec.tools)).toEqual(expect.arrayContaining(["report", "emit_card", "tasks"]));
-    expect(spec.instructions.base).not.toContain("infinitary-task-axi");
-    expect(mentions(brief)).toContain("open_change");
-  });
+it("serves a Pi crewmate its tools on a release build", async () => {
+  const { spec, brief } = await opened("pi", shipped("0.1.30"));
+  expect(spec.appCommands).toBeUndefined();
+  expect(served(spec.tools)).toEqual(expect.arrayContaining(["report", "emit_card", "tasks"]));
+  expect(spec.instructions.base).not.toContain("infinitary-task-axi");
+  expect(mentions(brief)).toContain("open_change");
 });
 
-it("serves a Claude crewmate commands on a release build", async () => {
-  const { spec, granted, brief } = await opened("claude", shipped("0.1.30"));
-  expect(served(spec.tools).filter(isBridgedAppTool)).toEqual([]);
-  expect(served(spec.appCommands ?? []).length).toBeGreaterThan(0);
-  expect(granted[0]?.tools).toEqual(served(spec.appCommands ?? []));
-  expect(spec.instructions.base).toContain("infinitary-task-axi report");
-  expect(brief).toContain("infinitary-change-axi open");
+describe.each<Backend>(["claude", "antigravity"])("a %s crewmate on a release build", (backend) => {
+  it("is served commands", async () => {
+    const { spec, granted, brief } = await opened(backend, shipped("0.1.30"));
+    expect(served(spec.tools).filter(isBridgedAppTool)).toEqual([]);
+    expect(served(spec.appCommands ?? []).length).toBeGreaterThan(0);
+    expect(granted[0]?.tools).toEqual(served(spec.appCommands ?? []));
+    expect(spec.instructions.base).toContain("infinitary-task-axi report");
+    expect(brief).toContain("infinitary-change-axi open");
+  });
 });
 
 it("shrinks Antigravity's field guide and tool budget to what stays when on", async () => {
