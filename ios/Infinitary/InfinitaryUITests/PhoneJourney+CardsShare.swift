@@ -65,11 +65,10 @@ extension PhoneJourney {
         XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "label == %@", "From the link: 1 vote · 1 note"), object: count, timeout: 30),
                        .completed, "The card's count did not follow the vote\n\(app.debugDescription)")
         waitForShownBodyRevealed()
-        let weekly = app.webViews.staticTexts["Every week"].firstMatch
-        XCTAssertTrue(weekly.waitForPresence(timeout: 20), app.debugDescription)
-        let voteCount = app.webViews.staticTexts.matching(NSPredicate(format: "label == '1'")).firstMatch
-        XCTAssertTrue(voteCount.waitForPresence(timeout: 20), "The body draws no vote count\n\(app.debugDescription)")
-        XCTAssertLessThan(abs(voteCount.frame.midY - weekly.frame.midY), 24, "The count \(voteCount.frame) is not beside Every week \(weekly.frame)")
+        // WebKit reads the count drawn inside an option's label as part of that option, so the option VoiceOver reads
+        // carries it: "Every week 1" once the vote is drawn, "Every week" before.
+        let weekly = app.webViews.descendants(matching: .any).matching(NSPredicate(format: "label == %@", "Every week 1")).firstMatch
+        XCTAssertTrue(weekly.waitForPresence(timeout: 20), "The body draws no vote count beside Every week\n\(app.debugDescription)")
 
         // From the link names the viewer as not checked, with her note.
         tapOnPhone(count)
