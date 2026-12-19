@@ -1,4 +1,5 @@
 import {
+  APP_AXI_COMMAND,
   APP_TOOL_COMMANDS,
   type AppToolCommandDef,
   type AppToolVerbDef,
@@ -19,7 +20,6 @@ import {
  */
 
 export const CREW_AXI_COMMAND = "infinitary-crew-axi";
-export const APP_AXI_COMMAND = "infinitary-app-axi";
 export const PROJECT_AXI_COMMAND = "infinitary-project-axi";
 
 /**

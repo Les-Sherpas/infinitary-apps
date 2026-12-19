@@ -331,6 +331,12 @@ export type SessionSpec = {
    * bridged ones among `tools`, which it is also served.
    */
   appCommands?: readonly BoundTool[];
+  /**
+   * `appCommands` run through the command tool among `tools`, never a shell,
+   * since no task channel carries them (docs/axi-commands.md, "With no task
+   * channel"): its shell, if any, is granted none of them.
+   */
+  appCommandTool?: true;
   shape: SessionShape;
   bounds?: SessionBounds;
   /**

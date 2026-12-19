@@ -8,11 +8,14 @@ import type { SourceIdentity } from "@shared/selfSource";
 import { ROUTED_SEARCH } from "@shared/webSearch";
 import {
   appCommandsNote,
+  appToolTextTokens,
   appToolWordsFor,
   splitAppCommands,
   unservedToolTokens,
 } from "../axi/appToolSwitch";
 import { appTool, withAppToolWords } from "../axi/appToolWords";
+import { CREW_COMMAND_TOOL, type HeldCommands, heldCommandTool } from "../axi/crewCommandTool";
+import { APP_COMMAND_TOOL_NAME } from "../axi/names";
 import { type AppPaths, crewmateSessionsDir } from "../paths";
 import { crewmateToolsFor } from "../pi/crewmateTaskTools";
 import {
@@ -154,6 +157,15 @@ export type CrewmateSpec = CrewmateToolDelegate & {
    * opener sets it only where its shell is granted them.
    */
   appCommands?: true;
+  /**
+   * Its `appCommands` run through its command tool over the tools it holds,
+   * since it has no task channel: an unsafe data reader, which has no shell,
+   * or a crewmate whose computer opened none (docs/axi-commands.md, "With no
+   * task channel"). The opener sets it with `appCommands`.
+   */
+  appCommandTool?: true;
+  /** This task's state a bare command shows, where its command tool runs here. */
+  appHome?: HeldCommands["home"];
   /** This computer supports the declared heavy-run command. */
   load?: boolean;
   /** Its shell has `infinitary-stops-axi`, here or on the computer it runs on (docs/leftover-programs.md). */
@@ -469,8 +481,8 @@ export function crewmateSessionSpec(
   spec: CrewmateSpec,
   binding: SessionBinding,
 ): SessionSpec {
-  // An unsafe data reader has no shell, so it is never served commands.
-  const commands = spec.appCommands === true && !spec.fenced;
+  // An unsafe data reader has no shell, so it is served commands only through its command tool.
+  const commands = spec.appCommands === true && (!spec.fenced || spec.appCommandTool === true);
   return withAppToolWords(appToolWordsFor(commands), () =>
     servedCrewmateSpec(paths, spec, binding, commands),
   );
@@ -503,8 +515,35 @@ function servedCrewmateSpec(
       ? serveAnswerFiles(served, spec.tempDir)
       : served;
   const split = commands ? splitAppCommands(answered) : undefined;
-  const tools = split ? split.kept : answered;
-  const commandsNote = split ? appCommandsNote(split.commands) : undefined;
+  // With no task channel its commands run through a tool of its own over the
+  // tools they carry, wrapped as they are; a reader's reads no file.
+  const toolName =
+    binding.backend === "claude" ? CREW_COMMAND_TOOL : APP_COMMAND_TOOL_NAME;
+  const held =
+    split && spec.appCommandTool
+      ? heldCommandTool(
+          {
+            tools: split.commands,
+            files: !spec.fenced,
+            shell: !spec.fenced,
+            ...(spec.appHome ? { home: spec.appHome } : {}),
+          },
+          spec.cwd,
+        )
+      : undefined;
+  const carried =
+    held && answered !== served && spec.tempDir !== undefined
+      ? serveAnswerFiles([held], spec.tempDir)
+      : held
+        ? [held]
+        : [];
+  const tools = split ? [...split.kept, ...carried] : answered;
+  const commandsNote = split
+    ? appCommandsNote(
+        split.commands,
+        held ? { kind: "tool", name: toolName, files: !spec.fenced } : { kind: "shell" },
+      )
+    : undefined;
   const instructions =
     buildCrewmateSystemPrompt(
       binding.backend,
@@ -550,6 +589,7 @@ function servedCrewmateSpec(
       spec.ownBranch,
       spec.noRepositorySkills,
       spec.fenced ? undefined : spec.approvalMode,
+      held ? toolName : undefined,
     ) +
     (commandsNote ? `\n\n${commandsNote}` : "") +
     (spec.images && spec.onGenerateImage ? `\n\n${CREWMATE_PICTURES_LINE}` : "") +
@@ -584,6 +624,7 @@ function servedCrewmateSpec(
     ...(spec.noRepositorySkills ? { noRepositorySkills: true as const } : {}),
     tools,
     ...(split ? { appCommands: split.commands } : {}),
+    ...(held ? { appCommandTool: true as const } : {}),
     ...(spec.shell ? { shell: spec.shell } : {}),
     ...(spec.browserEligible ? { browserEligible: true as const } : {}),
     ...(spec.load ? { load: true } : {}),
@@ -612,6 +653,11 @@ function servedCrewmateSpec(
     bounds: { request: { retries: CREWMATE_RETRIES } },
     // Automatic's point for what this session was served: one served commands
     // summarizes after the same work as one served tools.
-    compaction: automaticCompaction(split ? unservedToolTokens(split.commands, commandsNote) : 0),
+    // Its command tool is served in their place, so its own text counts against them.
+    compaction: automaticCompaction(
+      split
+        ? Math.max(0, unservedToolTokens(split.commands, commandsNote) - appToolTextTokens(carried))
+        : 0,
+    ),
   };
 }

@@ -9,8 +9,18 @@ import { serveAnswerFiles } from "../session/answerFiles";
 import type { SessionSpec, TaskShell } from "../session/session";
 import { type BoundTool, boundTool, type ToolOutput } from "../session/tools";
 import { CLAUDE_SEAT_TOOL_PREFIX } from "../storage/sessionReader";
-import { TASK_AXI_COMMAND } from "./appToolRegistry";
-import { parseAxiArguments, quoteArgument } from "./cli";
+import { type AppToolGrant, answerAppToolOp } from "./appToolCalls";
+import { appToolAxi } from "./appToolCommands";
+import {
+  APP_TOOL_COMMANDS,
+  type AppToolTable,
+  appToolCommandSpec,
+  appToolTable,
+  CREW_COMMAND_TABLE,
+  TASK_AXI_COMMAND,
+} from "./appToolRegistry";
+import { withAppToolWords } from "./appToolWords";
+import { answerTaskAxiLine, parseAxiArguments, quoteArgument } from "./cli";
 import { NotPlainCommand, type PlainCommand, shellCommands } from "./commandLine";
 import {
   APP_COMMAND_TOOL_NAME,
@@ -22,17 +32,28 @@ import {
 } from "./names";
 
 /**
- * A Claude crewmate's command tool under a Claude Code policy that requires
- * every command to run in the client's sandbox with no way out
+ * A crewmate's command tool, which takes the lines a shell takes and runs
+ * each of the app's commands on them from the app's own process: one set of
+ * commands, the same tables, help, checks and answers, for a seat whose
+ * shell cannot carry them. It answers one of two ways.
+ *
+ * Over the task channel, for a Claude crewmate under a Claude Code policy
+ * that requires every command to run in the client's sandbox with no way out
  * (docs/axi-commands.md, "Under a sandbox policy"). That sandbox refuses the
- * launcher's call to the task channel on 127.0.0.1, so the crewmate is
- * served this tool, which takes the same lines and sends each command to
- * the same channel from the app's own process, as the launcher would: the
- * same command tables, help, checks and answers, one set of commands. It
- * starts no program, and takes no command that would have the app start one
- * outside the client's sandbox: a stop, a protected secret run, a bring
- * that runs its source, a page's start or a program's script, nor the load
- * wrapper's run or its requests about its program's process group.
+ * launcher's call to the task channel on 127.0.0.1, so the tool sends each
+ * command to the same channel, as the launcher would. It starts no program,
+ * and takes no command that would have the app start one outside the
+ * client's sandbox: a stop, a protected secret run, a bring that runs its
+ * source, a page's start or a program's script, nor the load wrapper's run or
+ * its requests about its program's process group.
+ *
+ * Over the typed tools the session holds, for a seat with no channel
+ * (docs/axi-commands.md, "With no task channel"): an unsafe data reader,
+ * which has no shell, and a crewmate whose computer opened no task channel.
+ * Each command's verb runs the held tool it names, through the same command
+ * code as the channel's command process and the same dispatch to the tool
+ * (`answerAppToolOp`), so the tool reaches exactly the tools the seat would
+ * be served typed, and a reader's reads no file.
  */
 
 /** How the tool is named to a Claude crewmate's model. */
@@ -120,8 +141,20 @@ function outsideSandbox(words: readonly string[]): string | undefined {
   return undefined;
 }
 
+/** How one command is answered: over the task channel, or by the tools the session holds. */
+type Answerer = (words: readonly string[], signal: AbortSignal | undefined) => Promise<Answer>;
+
+/** One way the tool answers: its answerer, what it refuses first, and what a line's refusal says of the rest. */
+type Carrier = {
+  answer: Answerer;
+  /** Why a command may not run here, checked before any on its line runs. */
+  refuses: (words: readonly string[]) => string | undefined;
+  /** Where anything else runs, after a refusal's words: the seat's shell, or nowhere. */
+  elsewhere: string;
+};
+
 /** The line's commands, each checked before any runs; throws when one may not. */
-function planLine(line: string): PlainCommand[] {
+function planLine(carrier: Carrier, line: string): PlainCommand[] {
   let commands: PlainCommand[];
   try {
     commands = shellCommands(line);
@@ -129,7 +162,7 @@ function planLine(line: string): PlainCommand[] {
     if (!(error instanceof NotPlainCommand)) throw error;
     // i18n-exempt: served to a crewmate's model in English
     throw new Error(
-      `This line has ${error.message}, so nothing ran. It takes only the app's commands, joined by ; or &&, with long text in single quotes or as "$(cat <<'EOF' ... EOF)"; run anything else in your shell.`,
+      `This line has ${error.message}, so nothing ran. It takes only the app's commands, joined by ; or &&, with long text in single quotes or as "$(cat <<'EOF' ... EOF)"${carrier.elsewhere}.`,
     );
   }
   // i18n-exempt: served to a crewmate's model in English
@@ -137,9 +170,9 @@ function planLine(line: string): PlainCommand[] {
   for (const { words } of commands) {
     const [program = ""] = words;
     const refused = TASK_COMMAND_NAME.test(program)
-      ? outsideSandbox(words)
+      ? carrier.refuses(words)
       : // i18n-exempt: served to a crewmate's model in English
-        `${quoteArgument(program)} is not one of the app's commands, which this tool runs by name alone; run anything else in your shell.`;
+        `${quoteArgument(program)} is not one of the app's commands, which this tool runs by name alone${carrier.elsewhere}.`;
     // i18n-exempt: served to a crewmate's model in English
     if (refused)
       throw new Error(commands.length > 1 ? `${refused} Nothing on this line ran.` : refused);
@@ -231,19 +264,14 @@ async function send(
  * there are several. A line whose every command failed is an error, as a
  * shell's failed call is.
  */
-async function runLine(
-  shell: TaskShell,
-  cwd: string,
-  line: string,
-  signal?: AbortSignal,
-): Promise<ToolOutput> {
-  const plan = planLine(line);
+async function runLine(carrier: Carrier, line: string, signal?: AbortSignal): Promise<ToolOutput> {
+  const plan = planLine(carrier, line);
   const answers: { name: string; answer: Answer }[] = [];
   let failed = false;
   for (const { words, after } of plan) {
     if (after === "&&" && failed) continue;
     signal?.throwIfAborted();
-    const answer = await send(shell, cwd, words, signal);
+    const answer = await carrier.answer(words, signal);
     failed = answer.exitCode !== 0;
     answers.push({ name: taskCommandShown(words.slice(0, 2).join(" ")), answer });
   }
@@ -265,17 +293,121 @@ async function runLine(
   return { text };
 }
 
-/** The command tool over the task channel `shell` names; relative paths read from `cwd`. */
-export function crewCommandTool(shell: TaskShell, cwd: string): BoundTool {
+// i18n-exempt: served to a crewmate's model in English
+const IN_YOUR_SHELL = "; run anything else in your shell";
+
+/** The tool, described by what it does and where its commands go. */
+function commandTool(carrier: Carrier, where: string, files: string): BoundTool {
   return boundTool({
     name: APP_COMMAND_TOOL_NAME,
     // i18n-exempt: the client's label for its own transcript, never shown in the app
     label: "App command",
     // i18n-exempt: served to a crewmate's model in English
-    description: `Run the app's commands your instructions list, infinitary-<tool>-axi lines: one, or several joined by ; or &&. ${SANDBOXED}, which cannot reach Infinitary, so run them here and never in your shell. It is no shell: it runs no other program and has no pipes, redirections or variables. Put text in single quotes, and text that holds them in "$(cat <<'EOF' ... EOF)". A relative file path is read from your working copy.`,
+    description: `Run the app's commands your instructions list, infinitary-<tool>-axi lines: one, or several joined by ; or &&.${where} It is no shell: it runs no other program and has no pipes, redirections or variables. Put text in single quotes, and text that holds them in "$(cat <<'EOF' ... EOF)". ${files}`,
     parameters: Type.Object({ command: Type.String() }),
-    run: ({ command }, signal) => runLine(shell, cwd, command, signal),
+    run: ({ command }, signal) => runLine(carrier, command, signal),
   }) as unknown as BoundTool;
+}
+
+/** The command tool over the task channel `shell` names; relative paths read from `cwd`. */
+export function crewCommandTool(shell: TaskShell, cwd: string): BoundTool {
+  return commandTool(
+    {
+      answer: (words, signal) => send(shell, cwd, words, signal),
+      refuses: outsideSandbox,
+      elsewhere: IN_YOUR_SHELL,
+    },
+    // i18n-exempt: served to a crewmate's model in English
+    ` ${SANDBOXED}, which cannot reach Infinitary, so run them here and never in your shell.`,
+    // i18n-exempt: served to a crewmate's model in English
+    "A relative file path is read from your working copy.",
+  );
+}
+
+/** The commands a seat with no task channel holds, and whether it may name files. */
+export type HeldCommands = {
+  /** The typed tools its commands run, as the session would otherwise be served them. */
+  tools: readonly BoundTool[];
+  /**
+   * Its command may read a file a flag names, from `cwd`, as the channel's does; an unsafe data
+   * reader's never does, since its fence lets it read only through its own reads.
+   */
+  files: boolean;
+  /** The seat has a shell, where anything else runs. */
+  shell: boolean;
+  /** This task's state a bare command shows, as the channel's grant keeps it (`AppToolGrant`). */
+  home?: AppToolGrant["appHome"];
+};
+
+/** The command tables a held seat reads, with and without file flags. */
+const HELD_TABLES: Readonly<Record<"files" | "none", AppToolTable>> = {
+  files: CREW_COMMAND_TABLE,
+  none: appToolTable(APP_TOOL_COMMANDS, false),
+};
+
+/**
+ * One command answered by the held tools, as the channel's command process
+ * answers it: the command's own code over the held tools' specs, and each
+ * call dispatched to its tool. A command the seat holds no verb of answers
+ * as one the app does not run, naming those it holds.
+ */
+function heldAnswer(held: HeldCommands, cwd: string): Answerer {
+  const table = HELD_TABLES[held.files ? "files" : "none"];
+  const grant: AppToolGrant = { appTools: held.tools, ...(held.home ? { appHome: held.home } : {}) };
+  const names = new Set(held.tools.map((tool) => tool.name));
+  const commands = table.commands.filter((def) => def.verbs.some(({ tool }) => names.has(tool)));
+  return (words) =>
+    withAppToolWords("commands", async () => {
+      const [typed = "", ...argv] = words;
+      const def = appToolCommandSpec(typed, table);
+      if (!def || !commands.includes(def))
+        return {
+          exitCode: 1,
+          // i18n-exempt: served to a crewmate's model in English
+          stdout: `error: ${typed} is not one of this task's commands: ${commands.map(({ command }) => command).join(", ")}\ncode: UNKNOWN_TOOL\n`,
+        };
+      const specs = held.tools
+        .filter((tool) => def.verbs.some((verb) => verb.tool === tool.name))
+        .map((tool) => ({
+          name: tool.name,
+          description: tool.description,
+          parameters: tool.parameters as unknown as Record<string, unknown>,
+        }));
+      const cli = appToolAxi(
+        def.command,
+        specs,
+        "",
+        async () => ({
+          call: async (_verb, op, input) => ({
+            kind: "answer" as const,
+            answer: await answerAppToolOp(grant, def.command, op, input, table),
+          }),
+        }),
+        cwd,
+        table,
+      );
+      return answerTaskAxiLine(cli, argv);
+    });
+}
+
+/**
+ * The command tool over `held`, for a seat with no task channel; a file a
+ * flag names is read from `cwd` where `held.files` allows it.
+ */
+export function heldCommandTool(held: HeldCommands, cwd: string): BoundTool {
+  return commandTool(
+    {
+      answer: heldAnswer(held, cwd),
+      refuses: () => undefined,
+      elsewhere: held.shell ? IN_YOUR_SHELL : "",
+    },
+    "",
+    held.files
+      ? // i18n-exempt: served to a crewmate's model in English
+        "A relative file path is read from your working copy."
+      : // i18n-exempt: served to a crewmate's model in English
+        "It reads no file: give every value on the line.",
+  );
 }
 
 /**
