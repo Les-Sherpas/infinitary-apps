@@ -300,6 +300,10 @@ const WHOLE_LIST_READS: Partial<Record<string, (typeof RELOAD_READS)[number]>> =
 const asksLightBoard = (args: unknown): boolean =>
   Array.isArray(args) && (args[0] as { closed?: unknown } | null)?.closed === false;
 
+const mebibytes = (bytes: number): string => `${(bytes / 2 ** 20).toFixed(1)} MiB`;
+// i18n-exempt: the home's log words, which only a developer reads
+const DEVICE_WORDS = { mac: "a Mac", work: "a work computer", view: "a view device" } as const;
+
 /** The heartbeat's own timer: an interval that never keeps the process running. */
 function beatOnWallClock(beat: () => void, ms: number): () => void {
   const timer = setInterval(beat, ms);
@@ -1316,6 +1320,8 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
         for (const client of clients) {
           const heard = beat(client.heart, client.wire.bytesRead, client.welcomed);
           if (heard === "silent") {
+            // i18n-exempt: the home's log line, which only a developer reads
+            onProblem(`cut ${whoIs(client)} as silent: nothing heard for ${heartbeatMs / 1000} s`);
             client.closing = true;
             client.ws.terminate();
           } else if (heard === "no-hello") cut(client, CONNECTION_CLOSE.protocol, "hello first");
@@ -1411,16 +1417,44 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
   /**
    * More than `maxBufferedBytes` waits to reach it, here and in the socket. The
    * one order in the outbox counts for at most the half pacing leaves it: it may
-   * be a whole frame, past the limit, as the personal set is.
+   * be a whole frame, past the limit, as the personal set is. Answers to its own
+   * requests waiting here count for nothing: a cut only has it ask them again,
+   * so a view that reads everything again on each reconnect, as a window on a
+   * long record does, would be cut over and over. Pushes, live frames and
+   * orders still count, and the heartbeat still cuts a device that goes silent.
    */
   function behind(client: Client): boolean {
     const order = client.out.waitingOrder;
     const room = Math.min(order, maxBufferedBytes - pacing.aheadBytes);
-    return client.ws.bufferedAmount + client.out.waiting - order + room > maxBufferedBytes;
+    const answers = client.out.waitingAnswers;
+    return (
+      client.ws.bufferedAmount + client.out.waiting - answers - order + room > maxBufferedBytes
+    );
+  }
+
+  /** Who a cut's words name: the local door's client, or a connection's role and the device's kind. */
+  function whoIs(client: Client): string {
+    // i18n-exempt: the home's log words, which only a developer reads
+    return client.local
+      ? "a local client"
+      : `${client.role ? `a ${client.role}` : "an unwelcomed"} connection from ${DEVICE_WORDS[client.device.kind]}`;
+  }
+
+  /** What waited for a client cut as behind, so the home's log names what filled it. */
+  function behindWords(client: Client): string {
+    const by = client.out.waitingByKind();
+    const parts = Object.entries(by)
+      .filter(([, bytes]) => bytes > 0)
+      .map(([kind, bytes]) => `${kind} ${mebibytes(bytes)}`);
+    // i18n-exempt: the home's log line, which only a developer reads
+    return `${mebibytes(client.ws.bufferedAmount)} in its socket and ${mebibytes(client.out.waiting)} in its outbox (${parts.join(", ") || "nothing"}), past ${mebibytes(maxBufferedBytes)}`;
   }
 
   function cut(client: Client, code: number, reason: string) {
     if (client.closing) return;
+    // i18n-exempt: the home's log line, which only a developer reads
+    if (code === CONNECTION_CLOSE.behind)
+      onProblem(`cut ${whoIs(client)} as behind: ${behindWords(client)}`);
     client.closing = true;
     const notice = controlOff.noticeFor(code, listsChange(client.changes, REMOVAL_NOTICE_CHANGE));
     if (notice && client.welcomed && client.ws.readyState === WebSocket.OPEN) {

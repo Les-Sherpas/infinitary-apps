@@ -714,6 +714,8 @@ export class HomeLink {
       let wire: { readonly bytesRead: number } | undefined;
       // A connection that skipped a push number hands on nothing after it.
       let holed = false;
+      let endedHere: EndedHere | undefined;
+      let welcomedAt = 0;
       // A long frame comes as parts when this hello listed `frame-parts`.
       const parts = new FramePartsReader();
       let heartbeat: NodeJS.Timeout | undefined;
@@ -777,6 +779,7 @@ export class HomeLink {
         try {
           text = parts.read(Buffer.isBuffer(raw) ? raw : String(raw));
         } catch {
+          endedHere = "parts";
           socket.terminate();
           return;
         }
@@ -804,6 +807,7 @@ export class HomeLink {
             return;
           }
           welcomed = true;
+          welcomedAt = this.now();
           clearTimeout(timer);
           this.welcome(socket, frame);
           let read: number | undefined;
@@ -811,6 +815,7 @@ export class HomeLink {
             // The pong to the last ping waits behind what the home had sent
             // when the link slowed, so bytes still arriving count as its answer.
             if (wire?.bytesRead === read) {
+              endedHere = "silent";
               socket.terminate();
               return;
             }
@@ -818,6 +823,7 @@ export class HomeLink {
             try {
               socket.ping();
             } catch {
+              endedHere = "ping";
               socket.terminate();
             }
           }, this.pingMs);
@@ -827,6 +833,7 @@ export class HomeLink {
         if (frame.t === "push") {
           if (this.skipped(frame.seq)) {
             holed = true;
+            endedHere = "hole";
             socket.terminate();
             return;
           }
@@ -851,7 +858,10 @@ export class HomeLink {
             }
           }
         } else if (frame.t === "live" && ownChannel(frame.channel) === HOME_MOVED_LIVE) {
-          if (this.moved(frame.payload)) socket.close(CONNECTION_CLOSE.closing);
+          if (this.moved(frame.payload)) {
+            endedHere = "moved";
+            socket.close(CONNECTION_CLOSE.closing);
+          }
         } else if (frame.t === "live" && ownChannel(frame.channel) === OWN_ABILITIES_LIVE) {
           const abilities = ownAbilitiesSchema.safeParse(frame.payload);
           if (abilities.success && this.open === socket) this.update({ abilities: abilities.data });
@@ -882,15 +892,25 @@ export class HomeLink {
           void this.answer(socket, { ...frame, channel: ownChannel(frame.channel) });
         } else if (frame.t === "unpaired") {
           this.toldUnpaired.add(socket);
+          endedHere = "unpaired";
           socket.close();
         } else if (frame.t === "control-off") {
           this.toldControlOff.add(socket);
         }
       });
-      socket.once("close", (code: number) => {
+      socket.once("close", (code: number, reason: Buffer) => {
         clearTimeout(timer);
         if (heartbeat) clearInterval(heartbeat);
         if (this.open === socket) this.open = null;
+        if (welcomed && !this.stopped)
+          console.warn(
+            `[home-link] connection ${this.welcomes} closed after ${((this.now() - welcomedAt) / 1000).toFixed(1)} s: ${closeWords(
+              endedHere,
+              this.pingMs,
+              code,
+              String(reason ?? ""),
+            )}; ${this.pending.size} requests in flight refused`,
+          );
         // A work request waits for the next connection; anything else is refused.
         for (const asked of this.asked) if (asked.sentOn === socket) asked.sentOn = null;
         this.refusePending();
@@ -1416,6 +1436,54 @@ export class HomeLink {
       return;
     this.current = next;
     this.options.onState?.(next);
+  }
+}
+
+/** Why a link ended a welcomed connection itself, which its close's log line names. */
+type EndedHere = "parts" | "silent" | "ping" | "hole" | "moved" | "unpaired";
+
+/**
+ * Why a welcomed connection ended: what the link ended it for itself, or else
+ * what the close the home sent, or none, says (`CONNECTION_CLOSE`).
+ */
+function closeWords(
+  endedHere: EndedHere | undefined,
+  pingMs: number,
+  code: number,
+  reason: string,
+): string {
+  // i18n-exempt: the link's log line, which only a developer reads
+  switch (endedHere) {
+    case "parts":
+      return "this link could not read a frame's parts";
+    case "silent":
+      return `this link heard nothing for ${pingMs / 1000} s`;
+    case "ping":
+      return "this link could not ping";
+    case "hole":
+      return "a push skipped a number";
+    case "moved":
+      return "the first mate moved to another computer";
+    case "unpaired":
+      return "the home said this device is no longer paired";
+  }
+  const said = reason ? ` (${code} ${reason})` : ` (${code})`;
+  // i18n-exempt: the link's log line, which only a developer reads
+  switch (code) {
+    case CONNECTION_CLOSE.behind:
+      return `the home cut it as behind on what it had to send${said}`;
+    case CONNECTION_CLOSE.closing:
+      return `the home said it was quitting${said}`;
+    case CONNECTION_CLOSE.unpaired:
+      return `the home said this device is no longer paired${said}`;
+    case CONNECTION_CLOSE.controlOff:
+      return `the home said this device may no longer control it${said}`;
+    case CONNECTION_CLOSE.protocol:
+      return `the home refused what this link sent${said}`;
+    case 1006:
+      return "the connection ended with no close, as when the home's heartbeat heard nothing or its process went (1006)";
+    default:
+      return `the home closed it${said}`;
   }
 }
 
