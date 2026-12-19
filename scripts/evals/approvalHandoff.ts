@@ -122,7 +122,7 @@ export type ApprovalCase = {
   firstmateCards?: { id: string; title: string; body: string; actions: { id: string; label: string }[]; chose: string }[];
   /** Serve the builder every tool the production crewmate preset binds, not only the handoff's. */
   crewTools?: "all";
-  /** The captain's computers the builder's instructions name, as the app serves them once one runs work. */
+  /** The captain's computers the builder's turn carries, as the app serves them once one runs work. */
   computers?: CrewmateComputers;
   /**
    * The builder's own open cards, stored by the id its emit_card gave them, each with the
