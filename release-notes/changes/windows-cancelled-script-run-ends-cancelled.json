@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "windows-cancelled-script-run-ends-cancelled",
+      "kind": "fix",
+      "area": "crewmates",
+      "title": "A crewmate's cancelled script on Windows no longer reads as passed",
+      "body": "On a Windows computer, when a crewmate cancelled one of its own heavy runs and that run was a shell script or one of the shell's own commands, the run reported success with no word that it had been cancelled, so the crewmate could take a cancelled run for one that passed. Now it ends as cancelled and says so, as a cancelled Windows program's run already did.",
+      "noPicture": "No screen changes: only the exit status and last line a crewmate reads back when it cancels a heavy run on Windows.",
+      "noDocsSite": "No docs site page describes how a crewmate cancels a heavy run or what it reads back.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

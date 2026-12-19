@@ -660,6 +660,13 @@ jobs:
       # only Node programs and ends each one.
       - name: Find a heavy run's job after the app that made it exits
         run: pnpm exec vitest run src/core/placed/windowsJobRestart.integration.test.ts
+      # A heavy run its task cancels by the run's id (docs/heavy-runs.md,
+      # "Cancelling a run"): the real launcher and wrapper under Git Bash run
+      # a native program and a Git Bash script, and each exits 143 with the
+      # ended line. It writes only throwaway folders under the runner
+      # account's temporary folder, and its cancel ends every program it starts.
+      - name: Cancel a heavy run by its id on Windows
+        run: pnpm exec vitest run src/core/placed/loadCancel.windows.integration.test.ts
       # Task programs under one memory ceiling (docs/windows.md): real Node
       # programs in real nested jobs, refused past a 256 MiB crew limit while
       # the test's own process is not. It holds at most about 600 MiB.

@@ -238,6 +238,16 @@ if [ -z "$group" ]; then
   done <<< "$listed"
 fi
 
+# The one line saying an outside signal ended the run, and whether its
+# program had started or the run still waited in line.
+say_ended() {
+  if [ -n "$started" ]; then
+    printf 'ended: signal %s from outside the program ended this run after its program started\n' "$1" >&2
+  else
+    printf 'ended: signal %s from outside the program ended this run while it waited in line; its program never started\n' "$1" >&2
+  fi
+}
+
 # A nested wrapper stays in the already admitted group. The app checks its
 # identity and refuses a demand larger than the outer declaration.
 if [ -z "$group" ] && [ -z "${INFINITARY_LOAD_HOLD:-}" ]; then
@@ -283,23 +293,31 @@ if [ -z "$group" ] && [ -z "${INFINITARY_LOAD_HOLD:-}" ]; then
     # A program's own crash or broken pipe is its own exit and goes unsaid.
     signal=
     case $code in 129) signal=HUP ;; 130) signal=INT ;; 131) signal=QUIT ;; 137) signal=KILL ;; 143) signal=TERM ;; esac
-    if [ -n "$signal" ]; then
-      if [ -n "$started" ]; then
-        printf 'ended: signal %s from outside the program ended this run after its program started\n' "$signal" >&2
-      else
-        printf 'ended: signal %s from outside the program ended this run while it waited in line; its program never started\n' "$signal" >&2
-      fi
-    fi
+    [ -z "$signal" ] || say_ended "$signal"
     # A run whose program started ends with the line's measured peak beside
     # its declaration, after everything the program printed. The line finds
     # the run by its recorded caller, this wrapper: on Windows by the number
     # it named in its claims. A request that fails prints nothing.
     if [ -n "$started" ]; then
       asker=$$
-      if [ -r "/proc/$$/winpid" ]; then read -r asker < "/proc/$$/winpid"; fi
+      windows=
+      if [ -r "/proc/$$/winpid" ]; then read -r asker < "/proc/$$/winpid"; windows=1; fi
       peak=$(INFINITARY_SHELL_CAP_MS= FM3000_SHELL_CAP_MS= INFINITARY_SHELL_ID= \
-        /bin/sh "${0%/*}/infinitary-load-axi" peak --caller "$asker" 2>/dev/null) && [ -n "$peak" ] &&
-        printf '%s\n' "$peak" >&2
+        /bin/sh "${0%/*}/infinitary-load-axi" peak --caller "$asker" 2>/dev/null) || peak=
+      case $peak in
+        cancelled:*)
+          peak=${peak#*$'\n'}
+          # Windows' cancel ends every program in the run's job with status
+          # 143, and Git Bash reads one of its own programs, such as a script
+          # or its sleep, ended from outside as exiting 0; a program there
+          # cannot catch the end, so the line's word is its status.
+          if [ -n "$windows" ] && [ -z "$signal" ]; then
+            code=143
+            say_ended TERM
+          fi
+          ;;
+      esac
+      [ -z "$peak" ] || printf '%s\n' "$peak" >&2
     fi
     exit "$code"
   done

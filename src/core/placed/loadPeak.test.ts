@@ -82,6 +82,8 @@ async function started() {
     },
     /** A reading the sampler took before the group ended, landing after it. */
     late: (rssKib: number) => line.observe(reading, [...wrapper(), ...group(rssKib)]),
+    /** A sampler's pass over the table as it stands. */
+    pass: () => line.observe(reading, rows),
     end: () => {
       live = false;
       rows = wrapper();
@@ -205,7 +207,14 @@ describe("a run's measured peak", () => {
     await vi.waitFor(() => expect(f.signals).toEqual(["SIGTERM"]));
     f.end();
     const answer = await f.line.forTask("INF-10498").peak(CALLER);
-    expect(answer).toEqual({ id: f.id, demand, peakBytes: 2 * gib, readings: 1, ended: true });
+    expect(answer).toEqual({
+      id: f.id,
+      demand,
+      peakBytes: 2 * gib,
+      readings: 1,
+      ended: true,
+      cancelled: true,
+    });
     await vi.advanceTimersByTimeAsync(200);
     expect(await cancelled).toEqual({ id: f.id, state: "running", signal: "TERM" });
     expect(f.release()).toMatchObject({ why: "its task cancelled it", peakBytes: 2 * gib });
@@ -221,4 +230,55 @@ describe("a run's measured peak", () => {
     );
     expect(f.release()).toBeUndefined();
   });
+});
+
+describe("whether a run's wrapper hears that its task cancelled it", () => {
+  // INF-15530: on Windows a cancel ends every program in a run's job with status 143, and
+  // Git Bash reads one of its own programs ended that way, such as a script or its sleep, as
+  // exiting 0, so the run's wrapper exited 0 with no ended line; it now learns the cancel from
+  // its peak answer (docs/heavy-runs.md, "Cancelling a run").
+  // Rule: the answer says its task cancelled the run exactly when the cancel found the run's
+  // program still running, whichever of the cancel's own wait, the wrapper's request and the
+  // sampler's pass sees the run's group end first.
+  // Bounded check: the program running at the cancel, or already ended on its own while a
+  // process it left ran on, times every order of the group's end, the wrapper's request, a
+  // sampler's pass and a second passing: 2 × 24 = 48 cases, each on a fresh line.
+  type Event = "end" | "ask" | "pass" | "second";
+  const orders: Event[][] = [];
+  const permute = (rest: Event[], order: Event[]) => {
+    if (!rest.length) orders.push(order);
+    for (const event of rest)
+      permute(
+        rest.filter((other) => other !== event),
+        [...order, event],
+      );
+  };
+  permute(["end", "ask", "pass", "second"], []);
+
+  it("covers 24 orders", () => {
+    expect(orders).toHaveLength(24);
+  });
+
+  for (const running of [true, false])
+    for (const order of orders)
+      it(`${running ? "program running" : "program already ended"}: ${order.join(" ")}`, async () => {
+        vi.useFakeTimers({ toFake: ["setTimeout", "Date"] });
+        const f = await started();
+        f.read(2 * 1024 * 1024);
+        if (!running) f.leaveHelper(7980);
+        const cancel = f.line.forTask("INF-10498").cancel(f.id);
+        await vi.waitFor(() => expect(f.signals).toEqual(["SIGTERM"]));
+        let asked: Promise<LoadPeak> | undefined;
+        for (const event of order) {
+          if (event === "end") f.end();
+          else if (event === "ask") asked = f.line.forTask("INF-10498").peak(CALLER);
+          else if (event === "pass") f.pass();
+          else await vi.advanceTimersByTimeAsync(1_000);
+        }
+        await vi.advanceTimersByTimeAsync(1_000);
+        expect(await cancel).toEqual({ id: f.id, state: "running", signal: "TERM" });
+        const answer = await asked;
+        expect(answer?.id).toBe(f.id);
+        expect(answer?.cancelled).toBe(running ? true : undefined);
+      });
 });
