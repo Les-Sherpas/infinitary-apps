@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "split-integrations-settings",
+      "reason": "Settings components move to their own files without changing what the app does or shows."
+    }
+  ]
+}
