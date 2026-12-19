@@ -42,7 +42,9 @@ function random(seed: number) {
   };
 }
 
-async function runCase(seed: number): Promise<{ passes: number; cleared: number; held: number; released: number }> {
+async function runCase(
+  seed: number,
+): Promise<{ passes: number; cleared: number; held: number; released: number }> {
   const pick = random(seed);
   const paths = appPathsFor(scratchDir("infinitary-closed-rule-"));
   let now = 1000 * DAY;
