@@ -117,6 +117,8 @@ export type CoreActor = ActionActor | { kind: "device"; deviceId: string };
 const CREWMATE_TRANSCRIPT_TAILS = contractChange("crewmate-transcript-tails");
 /** A call's voice moving through its window's cards (`call-voice-moves.md`). */
 const CALL_VOICE_MOVES = contractChange("call-voice-moves");
+/** A call's voice pressing a button held for the click, lit in its window (`call-voice-held-presses.md`). */
+const CALL_VOICE_HELD_PRESSES = contractChange("call-voice-held-presses");
 
 /**
  * Remote Login refusals always carry their typed kind and lines; other failures reject.
@@ -1608,6 +1610,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
         hear,
         onGone: (listener) => viewer.onGone(listener),
         moves: listsChange(viewer.changes, CALL_VOICE_MOVES),
+        held: listsChange(viewer.changes, CALL_VOICE_HELD_PRESSES),
       });
     }
     if (channel === "inf:call:audio") {

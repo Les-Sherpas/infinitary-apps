@@ -25,9 +25,10 @@ import { voiceCardAct } from "./voiceCardActs";
  * desktop call the voice answers the card in front the way the captain's
  * hand would - picks, typed words, the reply field, a press of an ordinary
  * button, Got it, Done and Decline, and a reply in the thread - through the
- * core path `infinitary-axi card act` takes, marked as spoken on a call. The
- * captain chose that buttons held for their click stay refused to the voice
- * in this part. Each test runs the real first mate, card service, drafts and
+ * core path `infinitary-axi card act` takes, marked as spoken on a call. A
+ * button held for the captain's click only gets ready here: the call presses
+ * it after the voice's read-back and the captain's yes (INF-15546,
+ * voiceHeldPress.test.ts). Each test runs the real first mate, card service, drafts and
  * task record (tests/helpers/firstmateHarness.ts); the call's own part, what
  * the voice is offered and told, is in calls.test.ts.
  */
@@ -157,7 +158,7 @@ describe("a call's voice answering the card in front", () => {
     ]);
   });
 
-  it("presses only at the version it read, and never a button held for the captain's click", () => {
+  it("presses only at the version it read, and a button held for the captain's click only gets ready without the call's confirm", () => {
     const harness = setup();
     const { supervisor, tasks } = harness;
     for (const [id, title] of [
@@ -253,7 +254,7 @@ describe("a call's voice answering the card in front", () => {
       expect(
         voice.act(cardId, "card.press", { button, version: voice.version(cardId) }),
         `${cardId} ${button}`,
-      ).toEqual({ refused: CARD_ACT_REFUSALS.held(label) });
+      ).toEqual({ armed: { button, label } });
     const store = new CardStore(harness.db);
     for (const cardId of [footer, step, check]) {
       expect(supervisor.cards.shown(cardId)).toBeDefined();
