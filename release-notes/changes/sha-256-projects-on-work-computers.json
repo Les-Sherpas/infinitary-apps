@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "sha-256-projects-on-work-computers",
+      "kind": "fix",
+      "area": "devices",
+      "title": "Tasks for SHA-256 projects start on a computer that runs work",
+      "body": "A task for a project whose Git repository uses SHA-256 could not start on a computer that runs work: it stopped with \"could not start - mismatched algorithms: client sha1; server sha256\". That computer now copies the project in the project's own format, SHA-256 or SHA-1, so the task starts. Moving a task there for a project kept only on your own computer works the same way, and a computer whose Git makes SHA-256 repositories by default now copies SHA-1 projects too.",
+      "noPicture": "Nothing new appears on screen: a task that stopped at its start now starts.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

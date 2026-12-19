@@ -965,6 +965,48 @@ describe("the working copies a computer that runs work keeps", () => {
     ).rejects.toThrow("No project is named ../meter.");
   });
 
+  // Outside issue #2119: a project whose repository uses SHA-256 works on a
+  // computer that runs work, and a bundle fetches only into a repository of
+  // its own object format.
+  it("takes a moved task whose project is kept on the home only and uses SHA-256", async () => {
+    const root = scratchDir("infinitary-copies-local-sha256-");
+    const home = join(root, "meter");
+    mkdirSync(home);
+    await git(home, ["init", "--quiet", "--object-format=sha256", "--initial-branch=main"]);
+    writeFileSync(join(home, "meter.ts"), "export const unit = 'kWh';\n");
+    const start = await commitAll(home, "chore: start the meter");
+    const cwd = join(root, "task");
+    await git(home, ["worktree", "add", "--quiet", "-b", "fm/task-t-meter", cwd]);
+    writeFileSync(join(cwd, "meter.ts"), "export const unit = 'Wh';\n");
+    const head = await commitAll(cwd, "fix: meter unit");
+    const packFile = join(root, "move.pack");
+    const { pack } = await packWork(cwd, "fm/task-t-meter", {}, packFile);
+    const { copies } = computer();
+    const project = { local: "repo-meter", base: { branch: "main", sha: start } };
+    expect(
+      await copies.moveIn({ orderId: "move-in:t-meter:1", task: "t-meter", project, head }, {}, {}),
+    ).toEqual({ outcome: "need", have: [] });
+    const bundleFile = join(root, "move.bundle");
+    const made = await bundleRef(home, "refs/heads/fm/task-t-meter", [], bundleFile);
+    if (!made.bundle) throw new Error("The home made no bundle.");
+    const ready = await copies.moveIn(
+      {
+        orderId: "move-in:t-meter:2",
+        task: "t-meter",
+        project,
+        head,
+        bundle: { name: "move.bundle", ...made.bundle },
+        pack: { name: "move.pack", ...pack },
+      },
+      { bundle: bundleFile, pack: packFile },
+      {},
+    );
+    expect(ready).toMatchObject({ outcome: "ready", branch: "fm/task-t-meter" });
+    const dir = ready.outcome === "ready" ? ready.dir : "";
+    expect(await git(dir, ["rev-parse", "--show-object-format"])).toBe("sha256");
+    expect(await git(dir, ["rev-parse", "HEAD"])).toBe(head);
+  });
+
   it("gives a task with no project a working copy of the computer's own local workspace", async () => {
     const { dataDir, copies } = computer();
     const made = await copies.prepare("t-local", undefined);

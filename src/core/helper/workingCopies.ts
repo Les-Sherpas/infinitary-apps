@@ -29,7 +29,7 @@ import { adoptTaskBranch } from "../workspace/adoptTaskBranch";
 import { writeArtifact } from "../workspace/artifacts";
 import { bundleRef, commitOf, sha256Of, takeBundle } from "../workspace/bundles";
 import { changeFileStats } from "../workspace/changeFileStats";
-import { cloneProject } from "../workspace/clone";
+import { cloneProject, objectFormatOf } from "../workspace/clone";
 import { copyKeeper } from "../workspace/copyKeeper";
 import { forgeAuthRequired } from "../workspace/forgeAuth";
 import {
@@ -493,14 +493,17 @@ export class WorkingCopies {
 
   /**
    * The repository here for a project the home keeps only on itself: empty
-   * at first, so the home's bundle carries every commit a moved task needs.
+   * at first, so the home's bundle carries every commit a moved task needs,
+   * and made in the object format `commit`, one of the project's, is written
+   * in, as a bundle fetches only into a repository of its own format.
    */
-  private async localProject(repoId: string): Promise<string> {
+  private async localProject(repoId: string, commit: string): Promise<string> {
     if (!/^[A-Za-z0-9_-]{1,64}$/.test(repoId)) throw new Error(`No project is named ${repoId}.`);
     const dir = join(this.reposDir, `local-${repoId}`);
     if (!existsSync(dir)) {
       await mkdir(this.reposDir, { recursive: true, mode: 0o700 });
-      await git(this.reposDir, ["init", "--quiet", "--bare", dir]);
+      const format = objectFormatOf(commit);
+      await git(this.reposDir, ["init", "--quiet", "--bare", `--object-format=${format}`, dir]);
     }
     return dir;
   }
@@ -881,7 +884,7 @@ export class WorkingCopies {
         ? await this.workspace.ensureDefaultRepo()
         : "origin" in project
           ? (await this.cloneOf(project.origin)).dir
-          : await this.localProject(project.local);
+          : await this.localProject(project.local, project.base.sha);
       if (seed && (await commitOf(repoDir, SEEDED_REF)) !== seed)
         throw new Error("The home's workspace did not arrive here before the moved work.");
       if (!request.pack) {

@@ -33,10 +33,17 @@ export async function cloneProject(
   const remote = { timeoutMs: options.timeoutMs, env: NO_PROMPT };
   try {
     if (!options.bare) return await cloneWhole(origin, dir, remote);
-    await git(dirname(dir), ["init", "--quiet", "--bare", "--", dir]);
-    // "--" so an origin starting with "-" can never be read as a git option.
+    // Read before the repository is made: git fetches only between
+    // repositories of one object format, which `init` fixes for good. An
+    // origin with no commit to read is answered empty or refused below,
+    // before anything is fetched. "--" so an origin starting with "-" can
+    // never be read as a git option.
+    const head = await git(dirname(dir), ["ls-remote", "--symref", "--", origin, "HEAD"], remote);
+    const format = objectFormatOf(/^([0-9a-f]+)\s+HEAD$/m.exec(head)?.[1]);
+    // Stated either way, so a git that makes SHA-256 repositories by default
+    // still clones a SHA-1 project.
+    await git(dirname(dir), ["init", "--quiet", "--bare", `--object-format=${format}`, "--", dir]);
     await git(dir, ["remote", "add", "--", "origin", origin]);
-    const head = await git(dir, ["ls-remote", "--symref", "origin", "HEAD"], remote);
     const name = /^ref: refs\/heads\/(\S+)\s+HEAD$/m.exec(head)?.[1];
     if (!name) {
       if ((await git(dir, ["ls-remote", "--heads", "origin"], remote)) === "")
@@ -62,6 +69,11 @@ export async function cloneProject(
     await rm(dir, { recursive: true, force: true }).catch(() => undefined);
     throw caught;
   }
+}
+
+/** The object format a commit id is written in: 64 hex digits for SHA-256, 40 for SHA-1. */
+export function objectFormatOf(commit: string | undefined): "sha1" | "sha256" {
+  return commit?.length === 64 ? "sha256" : "sha1";
 }
 
 function noDefaultBranch(): Error {

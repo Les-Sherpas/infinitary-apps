@@ -18,13 +18,20 @@ vi.mock("../utilityQos", async (importOriginal) =>
 
 const TIMEOUT_MS = 60_000;
 
-/** A project where it lives: `main` and `docs` branches and a `v1` tag. */
-async function origin() {
+type ObjectFormat = "sha1" | "sha256";
+
+/**
+ * A project where it lives: `main` and `docs` branches and a `v1` tag, its
+ * objects in `format` whatever this computer's git makes by default.
+ */
+async function origin(format: ObjectFormat = "sha1") {
   const root = scratchDir("infinitary-clone-");
   const bare = join(root, "origin.git");
-  await git(root, ["init", "--quiet", "--bare", "--initial-branch=main", bare]);
+  const made = ["--quiet", `--object-format=${format}`, "--initial-branch=main"];
+  await git(root, ["init", ...made, "--bare", bare]);
   const seed = join(root, "seed");
-  await git(root, ["clone", "--quiet", bare, seed]);
+  await git(root, ["init", ...made, seed]);
+  await git(seed, ["remote", "add", "origin", bare]);
   writeFileSync(join(seed, "README.md"), "# website\n");
   await git(seed, ["add", "-A"]);
   await git(seed, [...APP_GIT_IDENTITY, "commit", "-q", "-m", "chore: start the website"]);
@@ -66,6 +73,40 @@ describe("the one clone of a project", () => {
         `refs/remotes/origin/main ${main}`,
       ].join("\n"),
     );
+  });
+
+  // Outside issue #2119: a computer that runs work could not start a task in a
+  // project whose repository uses SHA-256, as git fetches only between
+  // repositories of one object format. A git that makes SHA-256 repositories
+  // by default must not fail every SHA-1 project the same way.
+  it("makes a computer that runs work's clone of a SHA-256 project in SHA-256", async () => {
+    const { root, bare, main } = await origin("sha256");
+    const dir = join(root, "there.git");
+    expect(await cloneProject(bare, dir, { bare: true, timeoutMs: TIMEOUT_MS })).toEqual({
+      empty: false,
+    });
+    expect(await git(dir, ["rev-parse", "--show-object-format"])).toBe("sha256");
+    expect(await git(dir, ["rev-parse", "refs/heads/main"])).toBe(main);
+  });
+
+  it("keeps a SHA-1 project's clone in SHA-1 on a computer whose git makes SHA-256 repositories", async () => {
+    const { root, bare, main } = await origin("sha1");
+    const dir = join(root, "there.git");
+    const before = process.env.GIT_DEFAULT_HASH;
+    process.env.GIT_DEFAULT_HASH = "sha256";
+    try {
+      const plain = join(scratchDir("infinitary-clone-default-"), "plain.git");
+      await git(root, ["init", "--quiet", "--bare", plain]);
+      expect(await git(plain, ["rev-parse", "--show-object-format"])).toBe("sha256");
+      expect(await cloneProject(bare, dir, { bare: true, timeoutMs: TIMEOUT_MS })).toEqual({
+        empty: false,
+      });
+    } finally {
+      if (before === undefined) delete process.env.GIT_DEFAULT_HASH;
+      else process.env.GIT_DEFAULT_HASH = before;
+    }
+    expect(await git(dir, ["rev-parse", "--show-object-format"])).toBe("sha1");
+    expect(await git(dir, ["rev-parse", "refs/heads/main"])).toBe(main);
   });
 
   it.each([false, true])(
