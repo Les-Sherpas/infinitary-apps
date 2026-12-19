@@ -2,19 +2,24 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import ts from "typescript";
 import { CODE_FILE, VITEST_FILE } from "./unit-files.ts";
+import { SPLIT_OWNER_DEPENDENCIES } from "./unit-reach-split-links.ts";
 
 export const PNPM_LOCKFILE = "pnpm-lock.yaml";
+
+/** One explicit link: the tests that read a file the import walk does not reach them from. */
+export type ContractDependency = {
+  owns: (path: string, root: string, lockfilePatch: string) => boolean;
+  readers: readonly string[];
+  includeTests?: true;
+};
 
 /**
  * Explicit indirect contracts that capped two-hop reach does not cover:
  * hub middle modules (> TWO_HOP_IMPORTER_CAP test importers), chains of
  * three or more hops, and non-import readers such as globs or literal paths.
+ * The owners split out of a file keep theirs in ./unit-reach-split-links.ts.
  */
-export const CONTRACT_DEPENDENCIES: ReadonlyArray<{
-  owns: (path: string, root: string, lockfilePatch: string) => boolean;
-  readers: readonly string[];
-  includeTests?: true;
-}> = [
+export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
   {
     owns: (path) =>
       path === "src/core/orchestrator/taskMoves.ts" ||
@@ -42,71 +47,6 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<{
       "tests/browser/record-activity-ages.test.ts",
       "tests/browser/record-card-kinds.test.ts",
       "tests/settings-place-coverage.test.ts",
-    ],
-  },
-  // The moves to another computer split out of `TaskMoves`, which only taskMoves.ts
-  // imports: the tests an edit to that code selected while it lived there.
-  {
-    owns: (path) => path === "src/core/orchestrator/computerMoves.ts",
-    readers: [
-      "src/core/claude/claudeFirstmateSession.test.ts",
-      "src/core/claude/claudeSession.integration.test.ts",
-      "src/core/claude/claudeTimedWait.live.test.ts",
-      "src/core/core.capture.test.ts",
-      "src/core/orchestrator/cardActions.merge.test.ts",
-      "src/core/orchestrator/crewAppCommands.test.ts",
-      "src/core/orchestrator/crewCounts.reads.test.ts",
-      "src/core/orchestrator/crewPrograms.test.ts",
-      "src/core/orchestrator/crewSessions.appCommands.test.ts",
-      "src/core/orchestrator/crewSessions.comingSoon.test.ts",
-      "src/core/orchestrator/crewStarted.automation.test.ts",
-      "src/core/orchestrator/crewTurns.contextSpent.test.ts",
-      "src/core/orchestrator/crewTurns.crashHeld.test.ts",
-      "src/core/orchestrator/crewTurns.localYesHold.bounded.test.ts",
-      "src/core/orchestrator/crewTurns.whoseTurn.test.ts",
-      "src/core/orchestrator/crewWatch.git.test.ts",
-      "src/core/orchestrator/crewWatch.quiet.test.ts",
-      "src/core/orchestrator/crewmateCards.reworkHold.test.ts",
-      "src/core/orchestrator/externalMerge.test.ts",
-      "src/core/orchestrator/firstmateAgent.lane.test.ts",
-      "src/core/orchestrator/firstmateSpentAttempt.test.ts",
-      "src/core/orchestrator/handedResult.test.ts",
-      "src/core/orchestrator/holdRules.test.ts",
-      "src/core/orchestrator/idleLadder.served.test.ts",
-      "src/core/orchestrator/idleLadder.test.ts",
-      "src/core/orchestrator/idleLadder.waits.test.ts",
-      "src/core/orchestrator/intake.taskGraph.test.ts",
-      "src/core/orchestrator/modelSwitch.test.ts",
-      "src/core/orchestrator/repairConversations.test.ts",
-      "src/core/orchestrator/reportIntake.answers.test.ts",
-      "src/core/orchestrator/restingBuilder.lane.test.ts",
-      "src/core/orchestrator/restingBuilder.test.ts",
-      "src/core/orchestrator/reviewHandoff.test.ts",
-      "src/core/orchestrator/reviews.crewStop.test.ts",
-      "src/core/orchestrator/settleOwners.autonomy.test.ts",
-      "src/core/orchestrator/spentStarts.rule.test.ts",
-      "src/core/orchestrator/taskMoves.computer.test.ts",
-      "src/core/orchestrator/taskMoves.computerCarryOn.test.ts",
-      "src/core/orchestrator/taskMoves.computerMoveEnded.test.ts",
-      "src/core/orchestrator/taskMoves.computerRecovery.test.ts",
-      "src/core/orchestrator/taskMoves.computerUnavailable.test.ts",
-      "src/core/orchestrator/taskMoves.test.ts",
-      "src/core/orchestrator/taskPlacement.test.ts",
-      "src/core/orchestrator/updateSaveLimit.test.ts",
-      "src/core/orchestrator/useOnHold.approval.test.ts",
-      "src/core/orchestrator/workPosture.test.ts",
-      "src/core/pi/crewTools.test.ts",
-      "src/core/placed/computerNotices.integration.test.ts",
-      "src/core/placed/crewMemoryNotices.integration.test.ts",
-      "src/core/placed/olderComputerWaits.test.ts",
-      "src/core/placed/placedAccounts.test.ts",
-      "src/core/placed/placedClaudeCost.integration.test.ts",
-      "src/core/placed/placedCutOff.test.ts",
-      "src/core/placed/placedReach.test.ts",
-      "src/core/placed/placedUpdateSave.test.ts",
-      "tests/replay-claude-session.test.ts",
-      "tests/replay-synthetic-recordings.test.ts",
-      "tests/scale-check.test.ts",
     ],
   },
   {
@@ -197,6 +137,21 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<{
     owns: (path) =>
       path === "tests/helpers/reachTimings.json" || path === "tests/helpers/shardTimings.json",
     readers: ["tests/unit-repeats.test.ts"],
+  },
+  // The split owners' rows, which only this file imports: the tests an edit to
+  // them selected while they lived here, some of which pin a selection they decide.
+  {
+    owns: (path) => path === "scripts/unit-reach-split-links.ts",
+    readers: [
+      "tests/android-lane-paths.test.ts",
+      "tests/release-tailscale-contract.test.ts",
+      "tests/release-workflows-alpha-cut.test.ts",
+      "tests/release-workflows-pr-checks.test.ts",
+      "tests/unit-reach.test.ts",
+      "tests/unit-repeats-pass.test.ts",
+      "tests/unit-repeats.test.ts",
+      "tests/wsl-evidence.test.ts",
+    ],
   },
   // Tool-surface moves broke the first mate tests whose stand-ins answer these channels (INF-10458, INF-11301).
   {
@@ -1418,22 +1373,6 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<{
       "tests/window-loads-no-core.test.ts",
     ],
   },
-  // The work-mode self-update owner split out of src/core/helper/run.ts is
-  // imported by run.ts alone, so the update, restart and package tests that
-  // boot a helper through tests/helpers/computerUpdateWorld.ts lie three hops away.
-  {
-    owns: (path) => path === "src/core/helper/runUpdates.ts",
-    readers: [
-      "src/core/devices/computerRestart.test.ts",
-      "src/core/devices/computerUpdate.test.ts",
-      "src/core/devices/computerUpdateDownload.test.ts",
-      "src/core/devices/computerUpdateTrial.test.ts",
-      "src/core/devices/computerUpdateLimit.test.ts",
-      "src/core/devices/packageConnectionUpdate.test.ts",
-      "src/core/devices/packageKeptCopy.test.ts",
-      "src/core/devices/packageWorkerUpdate.test.ts",
-    ],
-  },
   // INF-10224's audit, the captain's pick "1. Six reach rows for tests that read
   // files at run time" (repo rule). Each row names the late fault it answers.
   //
@@ -1539,85 +1478,6 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<{
     owns: (path) => path === "src/core/secrets/vault.ts",
     readers: ["src/core/secrets/settings.test.ts"],
   },
-  // The owners split out of `ChangePresentations`, a hub over `TWO_HOP_IMPORTER_CAP`:
-  // the tests an edit to it selects, which no import walk reaches them from.
-  {
-    owns: (path) =>
-      /^src\/core\/orchestrator\/(storyAttachments|storyHostWords|storyRetainedMedia)\.ts$/.test(path),
-    readers: [
-      "src/core/core.capture.test.ts",
-      "src/core/orchestrator/changeCutover.test.ts",
-      "src/core/orchestrator/changePresentations.contributor.test.ts",
-      "src/core/orchestrator/changePresentations.deliveryMove.test.ts",
-      "src/core/orchestrator/changePresentations.files.test.ts",
-      "src/core/orchestrator/changePresentations.issue.test.ts",
-      "src/core/orchestrator/changePresentations.part.test.ts",
-      "src/core/orchestrator/changePresentations.sections.test.ts",
-      "src/core/orchestrator/changePresentations.test.ts",
-      "src/core/orchestrator/changePresentations.words.test.ts",
-      "src/core/orchestrator/changePublication.test.ts",
-      "src/core/orchestrator/changeRebuild.local.git.test.ts",
-      "src/core/orchestrator/changeRebuild.test.ts",
-      "src/core/orchestrator/ownBatchBranch.bounded.test.ts",
-      "src/core/orchestrator/ownBatchChange.held.test.ts",
-      "src/core/orchestrator/ownBatchChange.ownPull.test.ts",
-      "src/core/orchestrator/ownBatchChange.test.ts",
-      "src/core/orchestrator/ownBatches.test.ts",
-      "src/core/orchestrator/ownBatchesWords.test.ts",
-      "src/core/orchestrator/reviewHandoff.test.ts",
-      "src/core/orchestrator/sinceSeen.test.ts",
-      "src/core/orchestrator/stackApproval.test.ts",
-      "src/core/orchestrator/taskOwnBranch.resolver.test.ts",
-      "src/core/orchestrator/taskOwnBranch.test.ts",
-      "src/core/orchestrator/workingBranchMerge.test.ts",
-      "src/core/placed/placedAccounts.test.ts",
-      "src/core/placed/placedCutOff.test.ts",
-      "src/core/placed/placedRebuild.test.ts",
-      "src/core/placed/placedRestartRecovery.test.ts",
-      "src/core/placed/placedRunsOn.test.ts",
-      "src/core/placed/placedSignIns.test.ts",
-      "src/core/session/refusalSites.test.ts",
-      "src/core/workspace/projectContributions.test.ts",
-      "tests/affected-journeys.test.ts",
-      "tests/githubStub.test.ts",
-      "tests/gitlabStub.test.ts",
-    ],
-  },
-  // The owners split out of `TaskDeliveries`, a hub over `TWO_HOP_IMPORTER_CAP`:
-  // the tests an edit to it selects, and the after-merge tests that reach these
-  // owners through it from three hops away.
-  {
-    owns: (path) =>
-      path === "src/core/tasks/afterMergeSteps.ts" || path === "src/core/tasks/mergeClick.ts",
-    readers: [
-      "src/core/batches/line.test.ts",
-      "src/core/core.capture.test.ts",
-      "src/core/forge/providers/bitbucket/workflows.test.ts",
-      "src/core/forge/providers/github/runChecks.test.ts",
-      "src/core/forge/providers/github/runDiagnosis.test.ts",
-      "src/core/orchestrator/changeCutover.test.ts",
-      "src/core/orchestrator/changePresentations.files.test.ts",
-      "src/core/orchestrator/changePresentations.part.test.ts",
-      "src/core/orchestrator/changePresentations.sections.test.ts",
-      "src/core/orchestrator/changePresentations.test.ts",
-      "src/core/orchestrator/changePublication.test.ts",
-      "src/core/orchestrator/firstmateAgent.turns.test.ts",
-      "src/core/orchestrator/hostOps.test.ts",
-      "src/core/orchestrator/ownBatchAfterMerge.test.ts",
-      "src/core/orchestrator/reviewHandoff.test.ts",
-      "src/core/orchestrator/runWatch.test.ts",
-      "src/core/orchestrator/settleCardFacts.test.ts",
-      "src/core/orchestrator/settleFeed.test.ts",
-      "src/core/orchestrator/starts.classify.test.ts",
-      "src/core/orchestrator/taskMoves.test.ts",
-      "src/core/orchestrator/taskTitles.test.ts",
-      "src/core/session/refusalSites.test.ts",
-      "src/core/tasks/afterMergeSteps.test.ts",
-      "tests/githubStub.test.ts",
-      "tests/gitlabStub.test.ts",
-      "tests/replay-captain-session.test.ts",
-    ],
-  },
   // Tests that list a phone app's folder with readdirSync and read every file in
   // it, so no literal names the file a phone change edits. The phrase test walks
   // both apps' source and reads Info.plist through the message generator's path:
@@ -1649,6 +1509,7 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<{
       path.startsWith("android/app/src/androidTest/kotlin/com/getinfinitary/app/journeys/"),
     readers: ["tests/affected-android.test.ts"],
   },
+  ...SPLIT_OWNER_DEPENDENCIES,
 ];
 
 const MCP_BINDING = "src/core/integrations/providers/mcp/mcpIntegration.ts";

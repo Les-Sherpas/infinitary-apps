@@ -921,7 +921,9 @@ export const RAW_WORDS_LEDGER: Readonly<Record<string, number>> = {
   "src/core/tasks/taskDeliveries.ts": 28,
   "src/core/tasks/taskDetail.ts": 4,
   "src/core/tasks/taskFieldEdits.ts": 56,
-  "src/core/tasks/taskGraph.ts": 24,
+  "src/core/tasks/taskGraph.ts": 16,
+  // Split out of taskGraph.ts with the words it held.
+  "src/core/tasks/taskLinkWrites.ts": 8,
   "src/core/tasks/taskLeftovers.ts": 4,
   "src/core/tasks/taskOrigin.ts": 6,
   "src/core/tasks/taskPlacement.ts": 4,
