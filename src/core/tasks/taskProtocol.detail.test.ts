@@ -612,7 +612,8 @@ describe("the task protocol (task-system P3)", () => {
       captainAction: captainAction as never,
     });
 
-    const board = taskBoardSchema.parse(protocol.board());
+    // The raw board, as the push frame carries it: a schema parse would strip the bulk under test.
+    const board = protocol.board();
     const row = board.tasks.find((task) => task.id === "a");
     expect(row).not.toHaveProperty("goal");
     expect(row?.delivery).toEqual({
@@ -646,6 +647,25 @@ describe("the task protocol (task-system P3)", () => {
       "a",
     ]);
     expect(await protocol.search("team that owns")).toEqual([]);
+  });
+
+  // INF-15624's review, finding board-search-duplicates: a dropped task closed
+  // this week is on the board and in the closed search, and is listed once.
+  it("lists a board row the closed search also finds once when searching the board by goal", async () => {
+    const { tasks, protocol } = taskProtocolFixture();
+    tasks.create({
+      id: "dropped",
+      title: "Retire the old chart",
+      goal: "Retire the chart whose bars ignore the owning team.",
+      prompt: "p",
+      repoId: "r1",
+    });
+    tasks.close("dropped", { status: "dropped", reason: "superseded", actor: "host" });
+    expect(protocol.board().tasks.map((task) => task.id)).toContain("dropped");
+    expect((await protocol.search("owning team")).map((task) => task.id)).toEqual(["dropped"]);
+    expect((await protocol.search("owning team", { board: true })).map((task) => task.id)).toEqual([
+      "dropped",
+    ]);
   });
 
   it("keeps a captain drop of unstarted work as a dropped record, not done", () => {

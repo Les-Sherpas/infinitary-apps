@@ -417,6 +417,9 @@ export class TaskProtocol {
    * `SEARCH_LIMIT`; card and report text is never searched. The record
    * process finds the matches when the host has one (`searchClosed`), so a
    * burst of lookups never walks the closed history on the main thread.
+   * With `{ board: true }`, the board's rows whose goal holds the text come
+   * first, and the closed matches follow without any task already listed,
+   * since a dropped task or a question closed this week is on both.
    */
   async search(text: string, read?: TaskSearchRead): Promise<TaskView[]> {
     if (!foldForSearch(text.trim())) return [];
@@ -425,7 +428,10 @@ export class TaskProtocol {
       ? await this.options.searchClosed(input)
       : this.options.tasks.searchClosed(input);
     const closed = this.foundViews(ids);
-    return read?.board ? [...this.boardGoalMatches(text), ...closed] : closed;
+    if (!read?.board) return closed;
+    const onBoard = this.boardGoalMatches(text);
+    const listed = new Set(onBoard.map((row) => row.id));
+    return [...onBoard, ...closed.filter((row) => !listed.has(row.id))];
   }
 
   /**
