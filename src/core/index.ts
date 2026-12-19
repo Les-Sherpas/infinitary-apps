@@ -24,6 +24,7 @@ import type { AppPaths } from "./paths";
 import { appPanelGatesOf, appPanelsFor, watchAppPanels } from "./personal/appPanelsServed";
 import { followCustomApiFile } from "./pi/customApiFileSource";
 import type { ManagedPolicyOwner } from "./policy/managedPolicy";
+import { restClock } from "./restClock";
 import { createServices } from "./services";
 import { SIGN_IN_RETURN, SIGN_IN_RETURN_WORDS, SignInReturns } from "./signInReturns";
 import { type Standbys, standbyCopies } from "./standby/wiring";
@@ -331,6 +332,7 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
         log: (line) => console.info(line),
       });
   const stopCacheRest = giveCacheBackAtRest(services.recordDatabase, {
+    repeat: restClock.every,
     log: (line) => console.info(line),
   });
   return {

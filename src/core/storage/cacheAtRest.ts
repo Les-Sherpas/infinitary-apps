@@ -1,3 +1,4 @@
+import { ownInterval, type Repeat } from "../restClock";
 import type { AppDatabase } from "./db";
 
 /** How often the record is looked at for new writes, in milliseconds. */
@@ -12,6 +13,8 @@ export type CacheAtRestOptions = {
   /** Frees the connection's unused cache pages; SQLite's `shrink_memory` by default. */
   giveBack?: () => void;
   log?: (line: string) => void;
+  /** The clock the looks run on; the app passes the rest clock's. */
+  repeat?: Repeat;
 };
 
 /**
@@ -20,7 +23,8 @@ export type CacheAtRestOptions = {
  *
  * `openCheckedDatabase` asks for a 32 MiB cache so housekeeping and board
  * reads keep their pages hot while work runs. SQLite never returns those
- * pages by itself, so a long-used home kept the whole cache filled at rest.
+ * pages by itself, so without this look a long-used home keeps the whole
+ * cache filled at rest.
  * `shrink_memory` frees only the pages, not the setting: the next reads
  * refill from the system's file cache and may grow it back to 32 MiB.
  *
@@ -44,9 +48,10 @@ export function giveCacheBackAtRest(db: AppDatabase, options: CacheAtRestOptions
   // The pages the open and the start read count as a stretch of their own,
   // so a start followed by no write at all still gives them back.
   let givenBack = false;
-  const timer = setInterval(() => {
+  const repeat = options.repeat ?? ownInterval;
+  const stop = repeat(checkMs, () => {
     if (!db.open) {
-      clearInterval(timer);
+      stop();
       return;
     }
     // A transaction still open is work in the middle of happening.
@@ -74,7 +79,6 @@ export function giveCacheBackAtRest(db: AppDatabase, options: CacheAtRestOptions
     options.log?.(
       `[storage] gave the record's page cache back after ${Math.round((quiet * checkMs) / 1000)} s without writes`,
     );
-  }, checkMs);
-  timer.unref?.();
-  return () => clearInterval(timer);
+  });
+  return stop;
 }
