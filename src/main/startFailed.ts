@@ -34,7 +34,8 @@ export async function windowStartFailed(
   let profile: string | null = null;
   try {
     const { app } = await import("electron");
-    // An unpackaged run whose folder cannot be read is a development or test run: no box.
+    // A folder choice that cannot be read shows the box only from a packaged app: an unpackaged
+    // run is a development or test run, which a box would hold.
     const hidden = await chosen().then(
       ({ choice }) => windowStaysHidden({ packaged: app.isPackaged, env: process.env, choice }),
       () => !app.isPackaged,
