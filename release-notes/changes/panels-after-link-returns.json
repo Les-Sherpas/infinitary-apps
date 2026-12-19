@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "panels-after-link-returns",
+      "kind": "fix",
+      "area": "devices",
+      "title": "Your own panels draw on another computer after its link comes back",
+      "body": "A window controlling your first mate from another computer could show only Infinitary's own panels after an update, when it opened before its link to your first mate was up. It now asks for your panels again each time its link comes back, so they draw within moments of the link returning.",
+      "noPicture": "The window looks as it always did once your panels draw; the fix only stops them going missing after a window opens while its link is down.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
