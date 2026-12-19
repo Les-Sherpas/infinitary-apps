@@ -293,6 +293,11 @@
     },
     {
       "from": "personal",
+      "to": "devices",
+      "why": "lists panels again when the link comes back"
+    },
+    {
+      "from": "personal",
       "to": "plugins",
       "why": "mounts framed panels and their actions"
     },
