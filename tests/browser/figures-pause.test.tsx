@@ -200,15 +200,15 @@ test("the figures draw while they can be seen and run no frames while the page i
   await expect.poll(() => shownEntry()).not.toBeNull();
   await firstmateIdle(5_000);
   await noFrames("behind the stack after coming back from Settings");
-  expect(drawings, "nothing drew behind the stack after coming back from Settings").toEqual(
-    before,
-  );
+  expect(drawings, "nothing drew behind the stack after coming back from Settings").toEqual(before);
   picturesGivenBack("behind the stack after coming back from Settings");
 
   // Section: the card leaves and both figures draw again.
   bridge.push("inf:cards", []);
   await expect.poll(() => shownEntry()).toBeNull();
-  await expect.poll(backings, { message: "the figures size their canvases again" }).not.toContain("0x0");
+  await expect
+    .poll(backings, { message: "the figures size their canvases again" })
+    .not.toContain("0x0");
   picturesDrawn("once the card leaves");
   await bothDraw("once the card leaves");
   expect([...new Set(bridge.unanswered)]).toEqual([]);
