@@ -27,7 +27,7 @@ import type {
   TaskDelivery,
   TaskRecord,
 } from "../storage/taskRecords";
-import { TaskGraph } from "../tasks/taskGraph";
+import { type SettleRefusal, TaskGraph } from "../tasks/taskGraph";
 import type { TaskService } from "../tasks/taskService";
 import {
   carefulRepairFrom,
@@ -1386,20 +1386,24 @@ export function keptFeedLine(
   place: string,
   checks?: string,
   review?: KeptPullReview,
+  hold?: SettleRefusal,
 ): string {
-  return englishOf(keptFeedSaid(wait, place, checks, review));
+  return englishOf(keptFeedSaid(wait, place, checks, review, hold));
 }
 
 /**
  * The kept merge's feed line as a fact (`keptFeedLine`), worded where it is
  * shown; `place` empty names the project's host in the app's words. A
- * review wait names who it waits on from the task's kept `review`.
+ * review wait names who it waits on from the task's kept `review`, and a
+ * wait on open work names the tasks its close rule's refusal (`hold`)
+ * named, beside the checks when they have not passed too (#2082).
  */
 export function keptFeedSaid(
   wait: MergeWait,
   place: string,
   checks?: string,
   review?: KeptPullReview,
+  hold?: SettleRefusal,
 ): Said {
   const where = { place: place || saidPart("projectsHost") };
   switch (wait) {
@@ -1439,7 +1443,23 @@ export function keptFeedSaid(
       return said("keptHostRemoved", where);
     case "questions":
       return said("keptQuestions");
+    case "open-work": {
+      const held = { hold: openWorkPart(hold) };
+      if (checks === "red") return said("keptOpenWorkChecksFailed", held);
+      if (checks === "pending") return said("keptOpenWorkChecks", held);
+      return said("keptOpenWork", held);
+    }
   }
+}
+
+/** The close rule that holds a kept merge, by the keys of the tasks its refusal names. */
+function openWorkPart(hold: SettleRefusal | undefined) {
+  const tasks = hold?.tasks ?? [];
+  const keys = tasks.map((task) => task.key).join(", ");
+  if (!keys) return saidPart("keptOpenWorkUnnamed");
+  return hold?.refused === "children-open"
+    ? saidPart("keptOpenWorkParts", { count: tasks.length, keys })
+    : saidPart("keptOpenWorkWaits", { keys });
 }
 
 /**
@@ -1505,12 +1525,16 @@ export function keptNote(
       // i18n-exempt: tool guidance served only to the first mate
       return `${kept} The crewmate declared its repair from ${head} unknown. The host starts an independent impact assessment once its turn ends. Only when the task's current report says Careful review is owed does that review answer first; start it if none is open. The host starts the assessment if the review leaves it unanswered within an hour. Do not commission a review for a repair the host routes without routine review. none keeps the approval and the host merges after the gates pass; any other answer ends it and requires a new merge card.`;
     case "checks":
-      if (checks === "red" && issuer === "autonomy" && !batchNote)
-        // i18n-exempt: the first mate’s red-check recovery instruction
-        return `${kept} For ${head}, the checks failed. The crewmate fixes failures in its change. When the remaining failures are not its own to fix and only the captain can pass the hold, it reports needs_firstmate with the checks and diagnoses, asking you to set this task to ask first. ${declare}`;
-      return checks === "red"
-        ? `${kept} For ${head}, the checks failed and the merge waits for a fix. The crewmate reads failed logs and fixes the cause; a changed version is declared as a repair.${batchNote ? ` ${batchNote}` : ""} ${declare}`
-        : `${kept} For ${head}, ${MERGE_CHECKS_HOLD_REASON}. The crewmate reads missing results; the merge runs when its checks pass. ${declare}`;
+      return `${kept} ${checksWaitNote(issuer, head, checks, batchNote)} ${declare}`;
+    case "open-work": {
+      // i18n-exempt: served to the first mate, never shown to a person
+      const rule = `${kept} The task's own close rule holds the merge, not ${place}: the work the outcome above names is still open (a task it waits on, or its own open parts). The host runs the merge again on its own once that work closes; the approved change needs no fix for this hold.`;
+      if (checks !== "red" && checks !== "pending") return rule;
+      // i18n-exempt: the first mate reads the red-check recovery instruction
+      if (pinned && checks === "red")
+        return `${rule} The checks failed for ${head} too. Diagnose them; when only the captain can pass the hold, return this task to asking first. ${NEW_MERGE_OFFER}`;
+      return `${rule} ${checksWaitNote(issuer, head, checks, batchNote)} ${declare}`;
+    }
     case "protected":
       if (skip?.may)
         return `${kept} ${place}'s rules on the main branch hold the merge, and ${place} says the captain's sign-in may skip every rule set that holds it, with squash allowed: ${skip.rules.map((rule) => `${rule.rule} (${rule.ruleset})`).join("; ")}. Steer the crewmate to prepare check_change skipRules at ${head} and put up its merge card, naming the rule ${place}'s refusal names: the kept approval never merges past the rules, so that card is the one new card this wait calls for, and only the captain's click on it sends the merge past the rules. Never ask the captain to get an approval or change the rule, and never merge another way, such as from a shell. If someone approves first, the host merges by itself and the crewmate's card finds nothing to skip.`;
@@ -1556,6 +1580,21 @@ export function keptNote(
   }
 }
 
+/** Who moves on a kept merge's checks that failed or have not all passed at `head`, and how. */
+function checksWaitNote(
+  issuer: MergeAuthorization["issuer"],
+  head: string,
+  checks: string | undefined,
+  batchNote: string | undefined,
+): string {
+  if (checks === "red" && issuer === "autonomy" && !batchNote)
+    // i18n-exempt: the first mate’s red-check recovery instruction
+    return `For ${head}, the checks failed. The crewmate fixes failures in its change. When the remaining failures are not its own to fix and only the captain can pass the hold, it reports needs_firstmate with the checks and diagnoses, asking you to set this task to ask first.`;
+  return checks === "red"
+    ? `For ${head}, the checks failed and the merge waits for a fix. The crewmate reads failed logs and fixes the cause; a changed version is declared as a repair.${batchNote ? ` ${batchNote}` : ""}`
+    : `For ${head}, ${MERGE_CHECKS_HOLD_REASON}. The crewmate reads missing results; the merge runs when its checks pass.`;
+}
+
 /**
  * The kept-merge stops the host sends the task itself as a typed repair row
  * (INF-10951 part 2; docs/forge.md, "A repair of an approved change"): only
@@ -1579,6 +1618,8 @@ const TIMED_WAITS: Partial<Record<MergeWait, number>> = {
   // its bound, wakes nothing either (FI3-663).
   evidence: 10 * 60_000,
   refused: 10 * 60_000,
+  // Nothing tells the kept merge that a wait was removed or a part closed, so it reads the close rules again.
+  "open-work": 10 * 60_000,
   protected: 5 * 60_000,
   review: 5 * 60_000,
   computing: 60_000,
@@ -1628,6 +1669,7 @@ export function wakesFirstmate(wait: MergeWait): boolean {
     wait === "conflict" ||
     wait === "repair" ||
     wait === "refused" ||
+    wait === "open-work" ||
     wait === "sign-in" ||
     wait === "protected" ||
     wait === "review" ||

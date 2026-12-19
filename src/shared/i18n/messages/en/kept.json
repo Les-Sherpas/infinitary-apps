@@ -15,6 +15,16 @@
   "keptGuidance": "Cannot merge yet: its crewmate has not said whether your newer words change the work you approved. Your merge is kept and runs once it says they do not.",
   "keptHostQueue": "Waiting for the merge queue: {place} took this version into your project's merge queue. Your merge is kept. {place} merges it after the queue's checks pass.",
   "keptHostRemoved": "Cannot merge yet: {place} removed this version from your project's merge queue without merging it. Your merge is kept. A fixed version from its crewmate goes to the queue again.",
+  "keptOpenWork": "Cannot merge yet: {hold}. Your merge is kept and runs once that work closes.",
+  "keptOpenWorkChecks": "Cannot merge yet: {hold}, and its checks have not all passed. Your merge is kept and runs once that work closes and its checks pass.",
+  "keptOpenWorkChecksFailed": "Cannot merge yet: {hold}, and its checks failed. Your merge is kept. A fix brings a new version with fresh checks: when it changed the work, its crewmate asks you again on a new card, unless the task merges on its own; otherwise your merge runs once that work closes and the checks pass.",
+  "keptOpenWorkParts": {
+    "plural": "count",
+    "one": "its part {keys} is still open",
+    "other": "its parts {keys} are still open"
+  },
+  "keptOpenWorkUnnamed": "it waits on other work to close first",
+  "keptOpenWorkWaits": "it waits on {keys} to close first",
   "keptProtected": "Cannot merge yet: {place} holds it for a required review or another rule on the main branch. Your merge is kept and runs once {place} allows it.",
   "keptQuestions": "Cannot merge yet: the review is still waiting for your answer. Your merge is kept and runs once you answer it.",
   "keptQueueOwn": "Waiting for the batch check: this version merges with your other approved changes, as one batch pull request. Your merge is kept. The app merges the batch after its checks pass.",
