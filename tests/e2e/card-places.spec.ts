@@ -2,6 +2,7 @@ import { execFile } from "node:child_process";
 import { mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
+import { cardPlaceWords } from "@shared/cardPlace";
 import { INBOX_WORDS } from "@shared/integrations";
 import { decode } from "@toon-format/toon";
 import { INFINITARY_COMMAND } from "../../src/core/integrations";
@@ -36,9 +37,12 @@ import { focusOn, pressKey, runFromSearch } from "./windowKeys";
 const RULE = "r-weekly-reach";
 const RUN_CARD = runCardIdOf(RULE);
 const ROW = "card-export-send";
-const ASIDE =
-  "aside: put aside by the captain, so it is off their stack until they bring it back or its author answers on it";
-const ON_STACK = "on_stack: on the captain's stack, where they can see it";
+/** The row's place words while its automation card is in `holderPlace`. */
+const rowWords = (holderPlace: "aside" | "on_stack") =>
+  cardPlaceWords(
+    { place: "inside", holder: RUN_CARD, holderPlace: { place: holderPlace } },
+    String,
+  );
 
 function fixture(): string {
   const userDataDir = scratchDir("infinitary-card-places-");
@@ -145,9 +149,7 @@ test("the command says a row of an automation card put aside is inside it, aside
     [],
   );
   const asideRow = await read(`card show ${ROW}`);
-  expect(asideRow.place).toBe(
-    `inside ${RUN_CARD}: a row of that automation card, shown only inside it, and that card is ${ASIDE}`,
-  );
+  expect(asideRow.place).toBe(rowWords("aside"));
 
   await page.evaluate((id) => window.infinitary.cards.minimize(id, false), RUN_CARD);
   await showCard(page, runCard.title);
@@ -158,7 +160,5 @@ test("the command says a row of an automation card put aside is inside it, aside
       [ROW, `inside ${RUN_CARD} (on_stack)`],
     ]);
   const backRow = await read(`card show ${ROW}`);
-  expect(backRow.place).toBe(
-    `inside ${RUN_CARD}: a row of that automation card, shown only inside it, and that card is ${ON_STACK}`,
-  );
+  expect(backRow.place).toBe(rowWords("on_stack"));
 });
