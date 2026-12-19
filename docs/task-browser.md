@@ -704,7 +704,7 @@ The view cancels the window's own right click, so the window's menu for selected
 Return control hands the browser back with one press.
 While the captain has control, the view shows `Returning control lets the crewmate read and use this browser, including signed-in pages.` before that press.
 Command search's `Take or return browser control` runs the same control on the shown browser.
-A browser in the kept profile asks the site's rule for later tasks beside it, and a listed site adds Manage, which opens Signed-in sites in Settings → Secrets or Website sign-ins in Settings → General where the Secrets tab is not offered (`openSavedSignIns`, `src/renderer/src/app/shellCommands.ts`; "Signed-in sites").
+A browser in the kept profile asks the site's rule for later tasks beside it, and a listed site adds Manage, which opens Signed-in sites in Settings → Secrets, their one place on every window (`openSavedSignIns`, `src/renderer/src/app/shellCommands.ts`; "Signed-in sites").
 `BrowserControl.returnControl` waits, at most ten seconds, for a load the captain started to finish, so a return during a reload hands back the loaded page; then every page starts a new book, so every older ref is refused, nothing from the captain's time is kept, the crewmate's next answer leads with a line saying control came back, followed by why when the page rests on a refused address ("A page on a refused address"), and its fact carries `returned`, which the view's caption reads as `temporary · keeps what you signed in to until it stops`, or, in the kept profile, `what you signed in to here stays on this computer` until a listed site names it (`signInCaption`).
 While the captain holds a browser in the kept profile, the caption reads `what you sign in to here stays on this computer`.
 The crewmate is woken once through its task's durable lane: `CardActions.browserReturned` steers the typed `browser-returned` wake (`docs/inbox.md`), named by the run, the browser and its count of returns, so the inbox queues each return once.
@@ -862,7 +862,9 @@ The rule lasts across restarts and applies to tasks across every project on that
 Changing it to `Ask me each time` stops later uses and leaves a browser already using the site signed in; Remove signs it out.
 
 **Settings.**
-Settings → Secrets lists them last on the main page, under Signed-in sites, in every storage state, and says they stay in each computer's own browser profile, not in protected storage; where this window offers no Secrets tab - a build without protected storage, or a computer that controls another - Settings → General lists them instead, after Sharing (`signInsInSecrets`).
+Settings → Secrets lists them last, under Signed-in sites, on every window, a computer that controls another included, in every storage state, and says they stay in each computer's own browser profile, not in protected storage (`secretsTabOf`, `src/renderer/src/settings/secretsTabOf.ts`).
+Under the line saying to update a first mate's computer that predates `secrets-from-a-view`, they still show; and where the first mate's computer keeps no protected storage but keeps task browsers, the Secrets tab holds only them, under one line naming that computer and saying it keeps no protected secrets (INF-15602's plan, the captain's pick "A Secrets tab holding only Signed-in sites").
+General never lists them.
 In Secrets, each row shows the site’s current rule and opens to the rule control and Remove.
 The list is per computer: this computer's first, under its name once other computers are listed, then each computer that runs work, with its own sites, or a line saying it could not be asked (`WebsiteSignInsSection`, `src/renderer/src/settings/`, read with `inf:browser:sign-ins`, which answers `available: false` where this build keeps no task browsers).
 Each row shows the site with when the captain signed in there, its rule as a `Later tasks` choice and Remove.

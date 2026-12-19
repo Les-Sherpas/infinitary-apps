@@ -7888,6 +7888,7 @@
     <string name="settingsSecretsRowOfferTitle">Abrir %1$s en Secretos</string>
     <string name="settingsSecretsSaving">Guardando…</string>
     <string name="settingsSecretsSignedInSites">Sitios con sesión iniciada</string>
+    <string name="settingsSecretsSitesOnly">%1$s no guarda secretos protegidos, así que aquí solo aparecen los sitios con sesión iniciada.</string>
     <string name="settingsSecretsStorageLocked">Almacenamiento bloqueado</string>
     <string name="settingsSecretsStorageNoKeyring">Sin llavero</string>
     <string name="settingsSecretsStorageNoStore">Sin almacén de secretos</string>
@@ -8529,8 +8530,6 @@
     <string name="settingsWebSearchUseResult">Las páginas encontradas, para el tripulante que preguntó</string>
     <string name="settingsWebsiteSignInsAutomaticFailed">%1$s no pudo cambiar ese permiso en este momento.</string>
     <string name="settingsWebsiteSignInsEmpty">Todavía no hay ninguno. Un sitio se agrega cuando inicias sesión en él en el navegador de una tarea y devuelves el control.</string>
-    <string name="settingsWebsiteSignInsHeading">Inicios de sesión en sitios web</string>
-    <string name="settingsWebsiteSignInsLead">Sitios en los que iniciaste sesión en el navegador de una tarea. Cada computadora guarda los suyos en su propio perfil de navegador. Para cada sitio, las tareas posteriores lo usan sin preguntar o te preguntan cada vez.</string>
     <string name="settingsWebsiteSignInsOn">En %1$s</string>
     <string name="settingsWebsiteSignInsRemove">Quitar</string>
     <string name="settingsWebsiteSignInsRemoveAll">Quitar todo</string>

@@ -29,7 +29,7 @@ source:
   "#when-secrets-cannot-open":
     "025f8851bf317a6a"
   "#signed-in-sites":
-    "3555cb855578838e"
+    "f344ddb68beb9138"
   "#when-your-first-mate-moves":
     "eb30b42b53a84d06"
 title: Bí mật
@@ -276,6 +276,7 @@ Trên máy tính không thể xác nhận đó là bạn, **Khôi phục từ b�
 
 Cuối mục Bí mật liệt kê **Trang đã đăng nhập**: các trang bạn đã đăng nhập trong trình duyệt của một tác vụ.
 Chúng nằm trong hồ sơ trình duyệt của máy tính đó, không nằm trong kho lưu trữ được bảo vệ.
+Trên một máy tính không giữ bí mật được bảo vệ nào, Bí mật chỉ có danh sách này.
 Xem [Trình duyệt của thủy thủ đoàn](/vi/the-crews-browser/#signed-in-sites).
 
 ## Khi thuyền phó của bạn chuyển đi {#when-your-first-mate-moves}

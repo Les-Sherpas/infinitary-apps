@@ -15,7 +15,7 @@ source:
   "#when-a-page-needs-you":
     "00899ce5117f2c30"
   "#signed-in-sites":
-    "9238972fb5a402e0"
+    "bdf09ef89570d32c"
   "#private-sites":
     "06be0830f254c7a1"
   "#purchases-and-bookings-are-yours":
@@ -173,8 +173,8 @@ A linha abaixo da página diz qual é o caso, como “temporário · guarda o qu
 Cada computador guarda os próprios logins, e nenhum é copiado para outro computador ou para um arquivo.
 Eles ficam no perfil de navegador desse computador, não no armazenamento protegido, então são tão seguros quanto o login e o disco desse computador.
 
-No computador onde fica o seu imediato, a lista está em Ajustes → **Segredos**, em **Sites com login**, com os sites de cada computador sob o nome dele.
-Em um computador que controla o seu imediato de outro lugar, ela está em Ajustes → **Geral**, em **Logins em sites**.
+Em todo computador, inclusive em um que controla seu imediato de outro lugar, a lista está em Ajustes → **Segredos**, em **Sites com login**, com os sites de cada computador sob o nome dele.
+Em um computador que não guarda segredos protegidos, Segredos traz só esta lista.
 Cada site mostra quando você fez login, a regra **Próximas tarefas** dele e **Remover**, que encerra o login dele nesse computador na hora.
 **Remover tudo** desconecta esse computador de todos os sites, incluindo logins que nunca entraram na lista.
 

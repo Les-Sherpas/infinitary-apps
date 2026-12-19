@@ -7888,6 +7888,7 @@
     <string name="settingsSecretsRowOfferTitle">Ouvrir %1$s dans Secrets</string>
     <string name="settingsSecretsSaving">Enregistrement…</string>
     <string name="settingsSecretsSignedInSites">Sites connectés</string>
+    <string name="settingsSecretsSitesOnly">%1$s ne conserve aucun secret protégé, donc seuls les sites connectés apparaissent ici.</string>
     <string name="settingsSecretsStorageLocked">Stockage verrouillé</string>
     <string name="settingsSecretsStorageNoKeyring">Aucun trousseau</string>
     <string name="settingsSecretsStorageNoStore">Aucun stockage des secrets</string>
@@ -8529,8 +8530,6 @@
     <string name="settingsWebSearchUseResult">Les pages trouvées, pour l’équipier qui a demandé</string>
     <string name="settingsWebsiteSignInsAutomaticFailed">%1$s n’a pas pu modifier cette autorisation pour l’instant.</string>
     <string name="settingsWebsiteSignInsEmpty">Aucun pour l’instant. Un site s’ajoute quand vous vous y connectez dans le navigateur d’une tâche et rendez le contrôle.</string>
-    <string name="settingsWebsiteSignInsHeading">Connexions aux sites web</string>
-    <string name="settingsWebsiteSignInsLead">Les sites auxquels vous vous êtes connecté dans le navigateur d’une tâche. Chaque ordinateur garde les siens dans son propre profil de navigateur. Pour chaque site, les tâches suivantes l’utilisent sans demander ou vous demandent à chaque fois.</string>
     <string name="settingsWebsiteSignInsOn">Sur %1$s</string>
     <string name="settingsWebsiteSignInsRemove">Retirer</string>
     <string name="settingsWebsiteSignInsRemoveAll">Tout retirer</string>

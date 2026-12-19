@@ -7380,6 +7380,7 @@
     <string name="settingsSecretsRowOfferTitle">在机密中打开 %1$s</string>
     <string name="settingsSecretsSaving">正在保存…</string>
     <string name="settingsSecretsSignedInSites">已登录的网站</string>
+    <string name="settingsSecretsSitesOnly">%1$s 不保存受保护的机密，所以这里只显示已登录的网站。</string>
     <string name="settingsSecretsStorageLocked">存储已锁定</string>
     <string name="settingsSecretsStorageNoKeyring">没有密钥环</string>
     <string name="settingsSecretsStorageNoStore">没有机密存储</string>
@@ -7995,8 +7996,6 @@
     <string name="settingsWebSearchUseResult">找到的网页，交给提问的船员</string>
     <string name="settingsWebsiteSignInsAutomaticFailed">%1$s 暂时无法更改这项权限。</string>
     <string name="settingsWebsiteSignInsEmpty">还没有。在任务浏览器中登录一个网站并交还控制权后，它就会出现在这里。</string>
-    <string name="settingsWebsiteSignInsHeading">网站登录</string>
-    <string name="settingsWebsiteSignInsLead">你在任务浏览器中登录过的网站。每台电脑都在自己的浏览器配置文件中保留各自的登录。可以为每个网站选择以后的任务直接使用，还是每次都先问你。</string>
     <string name="settingsWebsiteSignInsOn">%1$s 上</string>
     <string name="settingsWebsiteSignInsRemove">移除</string>
     <string name="settingsWebsiteSignInsRemoveAll">全部移除</string>

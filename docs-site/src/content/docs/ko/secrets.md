@@ -29,7 +29,7 @@ source:
   "#when-secrets-cannot-open":
     "025f8851bf317a6a"
   "#signed-in-sites":
-    "3555cb855578838e"
+    "f344ddb68beb9138"
   "#when-your-first-mate-moves":
     "eb30b42b53a84d06"
 title: 비밀 정보
@@ -276,6 +276,7 @@ Infinitary가 보관한 것을 더 이상 읽을 수 없으면 비밀 정보에 
 
 비밀 정보 맨 아래에는 **로그인한 사이트**가 있어요: 작업의 브라우저에서 로그인한 사이트예요.
 보호된 저장소가 아니라 그 컴퓨터의 브라우저 프로필에 남아요.
+보호된 비밀 정보가 없는 컴퓨터에서는 비밀 정보에 이 목록만 있어요.
 [선원들의 브라우저](/ko/the-crews-browser/#signed-in-sites)를 보세요.
 
 ## 일등항해사가 옮겨 갈 때 {#when-your-first-mate-moves}

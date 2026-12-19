@@ -8650,6 +8650,7 @@
     <string name="settingsSecretsRowOfferTitle">فتح %1$s في الأسرار</string>
     <string name="settingsSecretsSaving">جارٍ الحفظ…</string>
     <string name="settingsSecretsSignedInSites">المواقع المسجَّل الدخول إليها</string>
+    <string name="settingsSecretsSitesOnly">لا يحتفظ %1$s بأسرار محمية، لذا تظهر هنا المواقع المسجَّل الدخول إليها فقط.</string>
     <string name="settingsSecretsStorageLocked">التخزين مقفل</string>
     <string name="settingsSecretsStorageNoKeyring">لا توجد سلسلة مفاتيح</string>
     <string name="settingsSecretsStorageNoStore">لا يوجد مخزن للأسرار</string>
@@ -9330,8 +9331,6 @@
     <string name="settingsWebSearchUseResult">الصفحات التي وُجدت، لفرد الطاقم الذي سأل</string>
     <string name="settingsWebsiteSignInsAutomaticFailed">تعذّر على %1$s تغيير هذا الإذن الآن.</string>
     <string name="settingsWebsiteSignInsEmpty">لا شيء بعد. يُضاف موقع حين تسجّل الدخول إليه في متصفح مهمة وتعيد التحكم.</string>
-    <string name="settingsWebsiteSignInsHeading">تسجيلات الدخول إلى المواقع</string>
-    <string name="settingsWebsiteSignInsLead">المواقع التي سجّلت الدخول إليها في متصفح مهمة. يحتفظ كل حاسوب بمواقعه في ملف المتصفح الخاص به. لكل موقع، تستخدمه المهام اللاحقة دون أن تسألك، أو تسألك في كل مرة.</string>
     <string name="settingsWebsiteSignInsOn">على %1$s</string>
     <string name="settingsWebsiteSignInsRemove">إزالة</string>
     <string name="settingsWebsiteSignInsRemoveAll">إزالة الكل</string>

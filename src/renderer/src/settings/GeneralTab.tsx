@@ -33,7 +33,6 @@ import { ROW_GAP, SECTION_GAP, SectionLabel, SettingRow } from "./settingRows";
 import { HomeChannelRow, UpdateChannelRow } from "./UpdateChannelRow";
 import { useSettingSave } from "./useSettingSave";
 import { VersionRow } from "./VersionRow";
-import { useSignInsInSecrets, WebsiteSignInsSection } from "./WebsiteSignInsSection";
 
 // Re-exported for the sections that grew up importing them from here.
 export { SectionLabel, SettingRow } from "./settingRows";
@@ -535,7 +534,6 @@ export function GeneralTab() {
   // are that computer's own: their rows stay off this tab (docs/view.md).
   const thisMac = useShellStore((s) => s.thisMac);
   const remote = isView(thisMac);
-  const signInsInSecrets = useSignInsInSecrets();
   // Beside a command that runs (`ThisMac.byCommand`), quitting closes only
   // the window: Stop is offered, and Start at login starts the first mate.
   const byCommand = thisMac?.role === "home" && thisMac.byCommand === true && !thisMac.command;
@@ -703,8 +701,6 @@ export function GeneralTab() {
       <SharingSection />
       {/* Open card links, under Sharing (docs/card-links.md, "Open links"). */}
       <CardLinksSection />
-      {/* In Secrets wherever this window offers it (WebsiteSignInsSection.tsx). */}
-      {!signInsInSecrets && <WebsiteSignInsSection />}
       <LocalSeatSection />
       <div style={{ marginTop: SECTION_GAP, display: "grid", gap: ROW_GAP }}>
         {/* On a computer that controls another, the first mate's computer's update
