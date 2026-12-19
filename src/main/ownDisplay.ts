@@ -192,15 +192,17 @@ export async function startOwnDisplay(options: {
 }
 
 /**
- * The work folder's display key, made by the first start that finds none and
- * read by every start after it. Work modes start on one folder together - the
- * run beside the controller the home's SSH connection starts, or an update
+ * The display key of the folder a display starts for - a work folder, or the
+ * data folder of a run with no window - made by the first start that finds none
+ * and read by every start after it. Work modes start on one folder together -
+ * the run beside the controller the home's SSH connection starts, or an update
  * beside both (INF-15783). A start that removed the file and created it
  * exclusively would throw when another start created it in between, and the
- * work mode would then stay running without a word; a key made afresh at each
- * start would also replace the one another's Xvfb loaded, which an X server
- * reads again only when the file's modification second changes, so that work
- * mode's later connections in the same second would be refused.
+ * work mode would then stay running with that error on stderr and nothing on
+ * stdout or in its work log; a key made afresh at each start would also
+ * replace the one another's Xvfb loaded, which an X server reads again only
+ * when the file's modification second changes, so that work mode's later
+ * connections in the same second would be refused.
  * The key is written whole beside the file and linked into place, so a start
  * racing another never reads half of one and never fails on the other's file;
  * a file that is not a whole key of this user's alone, such as one cut short by

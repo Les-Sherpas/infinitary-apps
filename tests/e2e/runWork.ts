@@ -54,9 +54,11 @@ export const sshStops: (() => Promise<void>)[] = [];
 
 /**
  * A command the test started from Terminal: what it said on each stream and
- * when, how it ended, and the work folder it ran on. A run that says nothing
- * prints no error of its own, so a failed test keeps all of it, the work
- * folder's own log and a running command's threads (`keepCommands`).
+ * when, how it ended, and the work folder it ran on. A test waiting on a
+ * command's output fails only by that wait running out, which shows none of
+ * what the command wrote on stderr or in its work log, so a failed test keeps
+ * all of it, the work folder's own log and a running command's threads
+ * (`keepCommands`).
  */
 type Command = {
   label: string;

@@ -62,8 +62,8 @@ vi.mock("node:fs", async (importOriginal) => {
 // left in /tmp is theirs alone to remove; the other user's work failed to take it over and never started.
 // Intent: INF-15783 - the run and the controller the home's SSH connection starts begin on one folder
 // at once; a start that removed and re-created the display key failed on the file the other had just
-// made and stayed running without a word, and a fresh key at each start replaced the one the other's
-// Xvfb had loaded, so that display refused the next connections.
+// made and stayed running with nothing on stdout or in its work log, and a fresh key at each start
+// replaced the one the other's Xvfb had loaded, so that display refused the next connections.
 
 /** The key an X authority entry holds: its fourth length-prefixed field, after address, number and name. */
 function keyIn(file: string): Buffer {

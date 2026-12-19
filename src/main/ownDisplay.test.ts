@@ -80,8 +80,9 @@ it.each([
 /**
  * Intent: INF-15783 - the run and the controller the home's SSH connection starts begin on one
  * folder at once. A start that removed and re-created the display key failed on the file the other
- * had just made and stayed running without a word, and a fresh key at each start replaced the one
- * the other's Xvfb had loaded, so that display refused the next connections.
+ * had just made and stayed running with nothing on stdout or in its work log, and a fresh key at
+ * each start replaced the one the other's Xvfb had loaded, so that display refused the next
+ * connections.
  * Bounded check: two starts on one folder, the second running whole before each file call of the
  * first or after its last, from each folder a start can meet, on file systems with and without
  * hard links.
