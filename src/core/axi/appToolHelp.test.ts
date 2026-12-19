@@ -6,6 +6,7 @@ import {
   type AppToolConnection,
   appToolAxi,
   type BridgeToolSpec,
+  firstSentence,
   type JsonSchema,
 } from "./appToolCommands";
 import { APP_TOOL_COMMANDS, isBridgedAppTool } from "./appToolRegistry";
@@ -490,6 +491,35 @@ describe("task command help gives back what each typed tool's schema gives", () 
       } else expect(concise.help, at).toBeUndefined();
     }
     expect(cut).toBeGreaterThan(20);
+  });
+
+  /**
+   * Intent: INF-15661. Concise help cut forge read's `--path` description at
+   * its `e.g.`, so the flag read "e.g." alone, and crew reads were refused for
+   * paths the example would have shown. An abbreviation's stop ends no
+   * sentence.
+   */
+  it("keeps the example a description opens with, as forge read's --path does", async () => {
+    const read = VERBS.find(
+      (entry) => entry.command === "infinitary-forge-axi" && entry.verb === "read",
+    );
+    const properties = read?.spec.parameters.properties as Record<string, { description?: string }>;
+    const concise = decode(await helpText("infinitary-forge-axi", ["read", "--help"])) as VerbHelp;
+    const path = rows(concise).find((row) => row.flag === "--path")?.description;
+    expect(path).toMatch(/^e\.g\. \/repos\/owner\/repo\//);
+    expect(path).toBe(properties.path?.description);
+  });
+
+  // Intent: INF-15661, for an abbreviation inside a description's first sentence.
+  it("ends no first sentence at the stop of e.g. or i.e. inside it", () => {
+    expect(
+      firstSentence(
+        'Delivery expectation refining the repository posture, e.g. "stack on top of PR 41". A posture override is delivery_ask, not this.',
+      ),
+    ).toBe('Delivery expectation refining the repository posture, e.g. "stack on top of PR 41".');
+    expect(firstSentence("The branch a change lands on, i.e. main. The project sets it.")).toBe(
+      "The branch a change lands on, i.e. main.",
+    );
   });
 
   /**

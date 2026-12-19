@@ -53,6 +53,7 @@ export function parseDataCenterApiRequest(
   } = apiShapeOf(method, raw, bodyBytes, {
     encodedSlash: false,
     scope: SCOPE,
+    example: "/rest/api/latest/projects/KEY/repos/slug/pull-requests/12",
     pageParam: DATA_CENTER_PAGE_PARAM,
   });
   if (segments[0] !== "rest" || !segments[1] || !segments[2]) {
