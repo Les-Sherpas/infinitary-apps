@@ -1053,6 +1053,11 @@ export class TaskStore {
       ? `(${SHAPE_RECORD_TABLES.map((table) => `EXISTS(SELECT 1 FROM ${table} s WHERE s.task_id = held.id)`).join(" OR ")})`
       : `(SELECT json_valid(s.shape_json) AND json_type(s.shape_json) = 'object'
            FROM tasks s WHERE s.id = held.id)`;
+    // Left to itself SQLite seeks the escalations through task_events_ref
+    // by kind alone and walks every escalation in the record for each held
+    // task: 475 ms on a record of 2,946 held tasks and 462 escalations,
+    // against 8.6 ms through this index (INF-15578's closed-task part).
+    const escalations = indexedBy(this.db, "task_events_escalated");
     const ids = prepared(
       this.db,
       `WITH RECURSIVE held(id) AS (
@@ -1063,7 +1068,7 @@ export class TaskStore {
            ON l.to_id = held.id AND l.type IN ('blocks', 'replaced-by')
          UNION SELECT ${named("r.ref")} FROM held JOIN task_references r
            ON r.task_id = held.id AND r.kind IN ('basis', 'retry-of') AND ${shaped}
-         UNION SELECT ${named("e.ref")} FROM held JOIN task_events e
+         UNION SELECT ${named("e.ref")} FROM held JOIN task_events e ${escalations}
            ON e.task_id = held.id AND e.kind = 'escalated' AND e.ref <> ''
            AND CASE WHEN json_valid(e.data_json)
              THEN json_type(e.data_json, '$.escalated_from') END = 'text'

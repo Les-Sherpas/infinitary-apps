@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "closed-task-pass-lighter",
+      "kind": "fix",
+      "area": "tasks",
+      "title": "Closing a task no longer pauses the app on a long task history",
+      "body": "Each time a task closed, the app worked out which earlier tasks live work still builds on, so it could clear the leftover files of the rest a week after their close. On a long history that check looked through every retry on a stronger model once per earlier task and then read every such task again, which could pause the app for a moment at each close. It now does the same check in a fraction of the time, and the same leftover files go at the same moment.",
+      "noPicture": "No view changes: the same leftover files go at the same time, with less work at each close.",
+      "noDocsSite": "No docs site page describes how the app decides which closed tasks' files to keep; this fix only makes that cheaper.",
+      "provenance": { "origin": "change" }
+    }
+  ]
+}
