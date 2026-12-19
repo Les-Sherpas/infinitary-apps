@@ -155,19 +155,22 @@ function ranMove(call: Attempt, live: Extract<CallLive, { kind: "move" }>): void
     const cardId = cardInFront() ?? null;
     void api.callMoved(live.callId, live.moveId, { ran: true, cardId, ...from }).catch(() => {});
   };
-  const { target } = run;
-  if (target !== undefined) {
-    // A card brought back from aside reaches the front only once the home saved it and the
-    // window read the cards again, so the answer waits for it, up to a limit.
+  const { target, leaves } = run;
+  if (target !== undefined || leaves !== undefined) {
+    // A card brought back from aside reaches the front, and one put aside leaves it, only
+    // once the home saved it and the window read the cards again, so the answer waits for
+    // that, up to a limit.
+    const landed = () =>
+      target !== undefined ? cardInFront() === target : cardInFront() !== leaves;
     const started = Date.now();
     const check = () => {
-      if (cardInFront() === target || Date.now() - started >= TARGET_WAIT_MS) answer();
+      if (landed() || Date.now() - started >= TARGET_WAIT_MS) answer();
       else setTimeout(check, TARGET_POLL_MS);
     };
     check();
     return;
   }
-  // A page or a put-aside settles the stage's front entry by the next frame.
+  // A page settles the stage's front entry by the next frame.
   // A window in the background draws no frames, so a short timer answers then.
   requestAnimationFrame(() => requestAnimationFrame(answer));
   setTimeout(answer, MOVE_SETTLE_MS);
@@ -175,7 +178,7 @@ function ranMove(call: Attempt, live: Extract<CallLive, { kind: "move" }>): void
 
 /** The longest a move's answer waits for the stage to draw it. */
 const MOVE_SETTLE_MS = 120;
-/** The longest a go-to's answer waits for its card to reach the front, below the core's own wait. */
+/** The longest a go-to's or put-aside's answer waits for the front to change, below the core's own wait. */
 const TARGET_WAIT_MS = 2_000;
 const TARGET_POLL_MS = 40;
 /** The longest a move waits for the card in front to finish drawing before it runs. */

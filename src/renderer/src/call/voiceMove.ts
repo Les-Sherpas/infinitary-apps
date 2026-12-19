@@ -13,8 +13,11 @@ import { useShellStore } from "../app/store";
 /** What a voice move came to in this window: refused in the window's words, or ran. */
 export type VoiceMoveRun =
   | { ran: false; refusal: string }
-  /** It ran; `target` is the card it brings to the front, `from` where that card stood. */
-  | { ran: true; target?: string; from?: VoiceMovePlace };
+  /**
+   * It ran; `target` is the card it brings to the front, `from` where that card stood,
+   * `leaves` the card it puts aside, which stays in front until the home saved it.
+   */
+  | { ran: true; target?: string; from?: VoiceMovePlace; leaves?: string };
 
 const refused = (refusal: string): VoiceMoveRun => ({ ran: false, refusal });
 const RAN: VoiceMoveRun = { ran: true };
@@ -48,8 +51,9 @@ export function runVoiceMove(move: VoiceMove, card: string | undefined): VoiceMo
     shell.bringBackEveryCard();
     return RAN;
   }
+  const leaves = move === "cards.minimize" ? shownEntry(useShellStore.getState())?.id : undefined;
   runWindowCommand(move, "voice");
-  return RAN;
+  return leaves === undefined ? RAN : { ran: true, leaves };
 }
 
 /** Whether the card in front is still drawing, when the window's commands wait for it. */

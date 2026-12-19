@@ -1,8 +1,11 @@
 import { CALL_AUDIO_IN_RATE, CALL_AUDIO_OUT_RATE, type CallEnd } from "@shared/liveVoice";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { lendCardStage } from "../app/cardStage";
 import { followDictationKey } from "../app/dictationKey";
 import { callFirstMate } from "../app/shellCommands";
+import { shownEntry } from "../app/stack";
 import { useShellStore } from "../app/store";
+import { card, DECIDE } from "../app/storeTestKit";
 import { readCallLevels } from "../voice/callLevels";
 import { type CallProblem, endCall, startCall, toggleMute, useCallStore } from "./callController";
 import {
@@ -218,4 +221,69 @@ it("says no model is picked when the call's end arrives before the answer to its
   stage.computer.end("call-1", "no-model");
   expect(await refused).toBe("no-model");
   expect(useCallStore.getState()).toMatchObject({ state: "idle", problem: null });
+});
+
+// INF-15533's approved plan, part voice-card-moves: the voice says what moved, so its answer to
+// putting the card in front aside names the card in front once the home has saved it aside. A
+// branch check on a slow computer showed the answer naming the card put aside instead.
+it("answers a put-aside with the card in front once the home saved it aside, however long that takes", async () => {
+  vi.stubGlobal("document", {
+    activeElement: null,
+    querySelector: () => null,
+    querySelectorAll: () => [],
+  });
+  vi.stubGlobal("HTMLElement", class {});
+  vi.stubGlobal("CSS", { escape: (text: string) => text });
+  vi.stubGlobal("requestAnimationFrame", (next: () => void) => setTimeout(next, 16));
+  const first = card({
+    id: "card-a",
+    title: "Pick the launch day",
+    status: "ready",
+    actions: DECIDE,
+  });
+  const second = card({
+    id: "card-b",
+    title: "Name the release",
+    status: "ready",
+    actions: DECIDE,
+  });
+  useShellStore.setState({
+    cards: [first, second],
+    cardIndex: 0,
+    readyCardId: "card-a",
+    view: "home",
+  });
+  const SAVED_AFTER_MS = 300;
+  const giveBack = lendCardStage(() => ({
+    shownId: shownEntry(useShellStore.getState())?.id ?? "",
+    visibleId: shownEntry(useShellStore.getState())?.id,
+    page: () => {},
+    showNew: () => {},
+    close: () => {},
+    maximized: false,
+    toggleSize: () => {},
+    // The minus's request: the window reads the card aside only once the home saved it.
+    minimize: () =>
+      void setTimeout(
+        () =>
+          useShellStore.setState({
+            cards: [{ ...first, minimized: true }, second],
+            readyCardId: "card-b",
+          }),
+        SAVED_AFTER_MS,
+      ),
+  }));
+  try {
+    await onACall();
+    stage.computer.push({
+      kind: "move",
+      callId: "call-1",
+      moveId: "move-1",
+      move: "cards.minimize",
+    });
+    await vi.waitFor(() => expect(stage.computer.moved).toHaveLength(1), { timeout: 2_000 });
+    expect(stage.computer.moved).toEqual([{ moveId: "move-1", ran: true, cardId: "card-b" }]);
+  } finally {
+    giveBack();
+  }
 });
