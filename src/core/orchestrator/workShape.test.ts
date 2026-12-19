@@ -636,11 +636,26 @@ describe("the deliverable axis (Task B)", () => {
    * sorts it when it starts (FI3-598). The follow-up has no intent: its
    * brief is the one rendered at filing, before any kind existed.
    */
-  async function filedFollowup(kind: "research" | "fix") {
+  async function filedFollowup(kind: "research" | "fix", commands = false) {
     const origin = fakeCrewmate();
     const followup = fakeCrewmate();
     const harness = setup(origin, {
       crewmates: [followup],
+      ...(commands
+        ? {
+            appToolCommands: () => true,
+            taskCommands: {
+              grant: (taskId: string) => ({
+                env: { INFINITARY_AXI_KEY: `/k/${taskId}` },
+                path: [],
+              }),
+              grantAppTools: (taskId: string) => ({
+                env: { INFINITARY_AXI_KEY: `/k/${taskId}` },
+                path: ["/app/axi-bin"],
+              }),
+            },
+          }
+        : {}),
       openChange: vi.fn(async () => "opened"),
       checkChange: vi.fn(async () => "green"),
       readWorkflow: vi.fn(async () => "workflow log"),
@@ -684,8 +699,25 @@ describe("the deliverable axis (Task B)", () => {
       shape: harness.tasks.get(filed.id)?.shape,
       brief: followup.promptCalls[0] ?? "",
       spec: harness.specs[1] as CrewmateSpec,
+      filed,
     };
   }
+
+  // INF-10193: the filing keeps the origin line's tool for the crewmate that reads it,
+  // whose words are known only once its conversation opens.
+  it("names the origin read in a follow-up's own crewmate's words, whatever its filer's", async () => {
+    const tools = await filedFollowup("research");
+    const commands = await filedFollowup("research", true);
+    for (const { filed } of [tools, commands])
+      expect(filed.prompt).toContain("card with the {{tool:tasks}} query");
+    expect(tools.brief).toContain("card with the tasks query");
+    expect(commands.brief).toContain("card with the infinitary-task-axi tasks query");
+    expect(commands.brief).not.toContain("{{tool:");
+    // A change is handed its origin's findings, so the line goes in commands words too.
+    const change = await filedFollowup("fix", true);
+    expect(change.brief.split("Recorded origin ").length).toBe(2);
+    expect(change.brief).not.toContain("Read the origin's report and card");
+  });
 
   it("briefs a follow-up the classifier calls an answer as one, matching the tools it gets (FI3-598)", async () => {
     const { shape, brief, spec } = await filedFollowup("research");

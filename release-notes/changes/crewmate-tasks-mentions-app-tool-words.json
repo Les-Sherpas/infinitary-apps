@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "crewmate-tasks-mentions-app-tool-words",
+      "reason": "Internal: a follow-up's origin line, the program-start answer and refusal, the waits_on refusal, the cut-words receipt and the captain_words_from and card-close refusals name the tasks tool through the one words helper, so a crewmate served commands reads the command. A crewmate served tools reads the same words as before."
+    }
+  ]
+}

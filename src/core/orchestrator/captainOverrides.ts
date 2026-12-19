@@ -16,6 +16,7 @@ import { type SaidPart, said, saidLine, saidList } from "@shared/i18n/said";
 import type { KnowledgeDirectionHeard } from "@shared/knowledge";
 import { CREWMATE_TAB_VIA } from "@shared/provenance";
 import { formatRefusalList } from "@shared/refusalList";
+import { appTool } from "../axi/appToolWords";
 import type { TaskRecord } from "../storage/taskRecords";
 import { alreadyAllowed, inheritedOverride, sameWorkLineage } from "../tasks/alreadyAllowed";
 import { TaskService } from "../tasks/taskService";
@@ -771,17 +772,7 @@ export class CaptainOverrides {
         at: found.at,
         ...(found.line !== undefined ? { line: found.line } : {}),
       };
-    const validCards = this.cardsWithCaptainWords(taskId);
-    const available =
-      validCards.length > 0
-        ? // i18n-exempt: refusal served to a crewmate, never shown to a person
-          ` Cards on ${handle} holding the captain's words: ${formatRefusalList(
-            validCards.map((id) => `"${id}"`),
-            // i18n-exempt: refusal served to a crewmate, never shown to a person
-            `read ${handle} with tasks for the rest`,
-          )}.`
-        : // i18n-exempt: refusal served to a crewmate, never shown to a person
-          ` No card on ${handle} holds the captain's words.`;
+    const available = captainWordsCards(handle, this.cardsWithCaptainWords(taskId));
     const fix = `name the id of your own card the captain replied under or clicked, or ${CREWMATE_TAB_VIA} for a line they typed in your Crewmate tab, or leave captain_words_from out.`;
     switch (found.missing) {
       case "tab":
@@ -902,4 +893,17 @@ export class CaptainOverrides {
       : undefined;
     return !review?.skips;
   }
+}
+
+/** What a refused captain_words_from adds: the task's cards that hold the captain's words. */
+export function captainWordsCards(handle: string, cardIds: readonly string[]): string {
+  return cardIds.length > 0
+    ? // i18n-exempt: refusal served to a crewmate, never shown to a person
+      ` Cards on ${handle} holding the captain's words: ${formatRefusalList(
+        cardIds.map((id) => `"${id}"`),
+        // i18n-exempt: refusal served to a crewmate, never shown to a person
+        `read ${handle} with ${appTool("tasks")} for the rest`,
+      )}.`
+    : // i18n-exempt: refusal served to a crewmate, never shown to a person
+      ` No card on ${handle} holds the captain's words.`;
 }
