@@ -32,6 +32,8 @@ source:
     "e60b2c150ee7b36d"
   "#links-in-a-card":
     "385e226415cbfc72"
+  "#copying-text-from-a-card":
+    "5d35743894a1d425"
   "#merge-cards":
     "59de266b96e346e0"
   "#critique-a-plan":
@@ -259,6 +261,14 @@ Vale para endereços que começam com https:// e para endereços http:// do seu 
 Um endereço longo quebra a linha dentro do cartão.
 Um endereço que o app não consegue abrir fica como texto, no cartão e na conversa, para nunca parecer um link que não faz nada.
 Um endereço na conversa de um cartão, nas suas respostas e nas da tripulação, abre do mesmo jeito.
+
+## Copiar texto de um cartão {#copying-text-from-a-card}
+
+Quando um cartão traz um texto para você levar para fora do app do jeito que está escrito, como um e-mail rascunhado, uma resposta para colar ou um comando, esse texto fica em uma caixa própria com **Copiar** no canto superior direito.
+Clique ou toque em **Copiar**, ou chegue até ele com Tab e pressione Enter, e a caixa inteira vai para a sua área de transferência como texto simples, com cada linha, linha em branco e recuo.
+O botão mostra **Copiado** por um momento.
+Nada é enviado: você cola o texto onde quiser.
+**Copiar** funciona do mesmo jeito no seu computador, em uma janela de outro computador, no seu iPhone, iPad e celular Android, e em um cartão anterior.
 
 ## Cartões de mesclagem {#merge-cards}
 

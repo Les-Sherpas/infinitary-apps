@@ -13,6 +13,7 @@ import {
 import { TASK_KEY_IN_TEXT } from "../taskKeys";
 import { FRAME_BRIDGE_VERSION, FRAME_LOG_NAME_MAX } from "./bridge";
 import { FRAME_ANNOTATION_SCRIPT } from "./frameAnnotationScript";
+import { FRAME_COPY_SCRIPT } from "./frameCopyScript";
 import { FRAME_EXPAND_SCRIPT } from "./frameExpandScript";
 import { FRAME_FIND_SCRIPT } from "./frameFindScript";
 import { FRAME_FORM_SCRIPT } from "./frameFormScript";
@@ -155,6 +156,12 @@ import { READ_VALUE_DECODER } from "./readTransfer";
  * browser's own press handling swallows still acts, and drops the browser's
  * own click for a press it already clicked. A phone's host says `press-moved` when its own scroller
  * or swipe took the press, which then does nothing of its own.
+ *
+ * A block of exact text to take out of the app, marked `data-inf-copy`,
+ * gets the bridge's own Copy in its corner: `FRAME_COPY_SCRIPT`
+ * (./frameCopyScript.ts) copies the block's shown text, as plain text, on a
+ * person's press alone, and asks the host with the one-way `copy` only where
+ * the browser refused.
  *
  * A card body's KEYBOARD is the bridge's to complete once the host says
  * which of its keys it hears (`keys`): `FRAME_KEYBOARD_SCRIPT`
@@ -748,7 +755,7 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}
   ).join(" ")}
 ${FRAME_PICTURE_SCRIPT}
 ${FRAME_PRESS_SCRIPT}
-  var pressed = { ends: [], x: 0, y: 0, mouse: false, drag: null };
+${FRAME_COPY_SCRIPT}  var pressed = { ends: [], x: 0, y: 0, mouse: false, drag: null };
   function selectionEnds(selection) {
     return [selection.anchorNode, selection.anchorOffset, selection.focusNode, selection.focusOffset];
   }
@@ -1008,4 +1015,4 @@ ${FRAME_KEYBOARD_SCRIPT}
  * to the script moves it: re-pin it in the same change, or
  * frameBridgeHash.test.ts fails and every frame's CSP blocks the script.
  */
-export const FRAME_BRIDGE_SHA256 = "sha256-3izK+1mS6RwoJILah23pSzmPb+GGygtACMANSfAz3BE=";
+export const FRAME_BRIDGE_SHA256 = "sha256-wrWk1RaCRv9y9hnvSYxr47Rcb+PQZ9uMGNnsId6ApDI=";

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { setComputerLocale, setCurrentLanguage } from "../i18n/current";
+import { FRAME_COPIED_WORD_ATTRIBUTE, FRAME_COPY_WORD_ATTRIBUTE } from "./bridge";
 import { FRAME_CSP } from "./containment";
 import {
   buildFrameDocument,
@@ -11,6 +12,10 @@ import {
   scriptSafeJson,
 } from "./frameDocument";
 import { FRAME_BRIDGE_SCRIPT } from "./frameScript";
+
+// The bridge's Copy on a block of text to take out reads its words, the catalog's English
+// Copy and Copied here, from the document's <html> (docs/card-authoring.md, "Text to take out").
+const COPY_WORDS = `${FRAME_COPY_WORD_ATTRIBUTE}="Copy" ${FRAME_COPIED_WORD_ATTRIBUTE}="Copied"`;
 
 describe("the frame document", () => {
   it("assembles head, bridge, markup, and an optional template script in order", () => {
@@ -24,7 +29,7 @@ describe("the frame document", () => {
     });
     const order = [
       "<!doctype html>",
-      '<html lang="en" dir="ltr" data-theme="light">',
+      `<html lang="en" dir="ltr" ${COPY_WORDS} data-theme="light">`,
       '<meta http-equiv="Content-Security-Policy" content="',
       '<meta charset="utf-8">',
       "<title>Observe &quot;dev&quot;</title>",
@@ -47,9 +52,11 @@ describe("the frame document", () => {
   it("marks a card's page held, and no other document (FI3-871)", () => {
     const parts = { csp: FRAME_CSP, theme: "dark" as const, style: "", html: "<p>x</p>" };
     expect(buildFrameDocument({ ...parts, held: true })).toContain(
-      '<html lang="en" dir="ltr" data-theme="dark" data-inf-held>',
+      `<html lang="en" dir="ltr" ${COPY_WORDS} data-theme="dark" data-inf-held>`,
     );
-    expect(buildFrameDocument(parts)).toContain('<html lang="en" dir="ltr" data-theme="dark">');
+    expect(buildFrameDocument(parts)).toContain(
+      `<html lang="en" dir="ltr" ${COPY_WORDS} data-theme="dark">`,
+    );
     expect(buildFrameDocument(parts)).not.toMatch(/<html[^>]*data-inf-held/);
   });
 
@@ -85,7 +92,7 @@ describe("the frame document", () => {
     setComputerLocale("en-GB");
     try {
       expect(buildFrameDocument(parts)).toContain(
-        `<html lang="en" dir="ltr" ${FRAME_LOCALE_ATTRIBUTE}="en-GB" data-theme="dark">`,
+        `<html lang="en" dir="ltr" ${FRAME_LOCALE_ATTRIBUTE}="en-GB" ${COPY_WORDS} data-theme="dark">`,
       );
       expect(buildFrameDocument({ ...parts, language: "ja" })).toContain(
         `<html lang="ja" dir="ltr" ${FRAME_LOCALE_ATTRIBUTE}="ja"`,

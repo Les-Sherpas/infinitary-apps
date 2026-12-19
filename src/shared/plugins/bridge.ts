@@ -160,6 +160,19 @@ export const DRAWING_WORDS_LOOK = [
 ] as const;
 /** The words a `draft` message may put in the message box: the start of one sentence. */
 export const FRAME_DRAFT_MAX = 500;
+/**
+ * The longest block of text a `copy` message carries to a host whose web view
+ * refused the frame's own copy (./frameCopyScript.ts), in UTF-16 code units:
+ * far past any card body, which the host caps well below it.
+ */
+export const FRAME_COPY_TEXT_MAX = 1_048_576;
+/**
+ * Where a frame's document carries the words of the Copy button the bridge
+ * draws on a block of text to take out (./frameCopyScript.ts), in its own
+ * language: the bridge carries no words of its own.
+ */
+export const FRAME_COPY_WORD_ATTRIBUTE = "data-inf-copy-word";
+export const FRAME_COPIED_WORD_ATTRIBUTE = "data-inf-copied-word";
 
 /**
  * The pictures a group's strip shows - the lead and five thumbnails - so
@@ -482,6 +495,16 @@ export const frameMessageSchema = z.discriminatedUnion("type", [
       .min(1)
       .max(FRAME_DRAFT_MAX)
       .regex(/^[^\r\n]*$/),
+  }),
+  /**
+   * A press on Copy on a `data-inf-copy` block whose copy the frame's own
+   * browser refused: the block's shown text, for the host's own clipboard.
+   */
+  z.object({
+    fm: fmMarker,
+    type: z.literal("copy"),
+    document: z.string(),
+    text: z.string().max(FRAME_COPY_TEXT_MAX),
   }),
   z.object({
     fm: fmMarker,
