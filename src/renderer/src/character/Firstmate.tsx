@@ -32,7 +32,7 @@ import {
   type MachineSnapshot,
 } from "./machine";
 import { isMeteor } from "./meteors";
-import { figuresSeen, releaseCanvas, useAnimationLoop } from "./motion";
+import { figuresGiveBack, releaseCanvas, useAnimationLoop } from "./motion";
 import { onPixelRatioChange } from "./pixelRatio";
 import { prefersReducedMotion } from "./reducedMotion";
 import { onCharacterRequest } from "./requests";
@@ -131,6 +131,8 @@ export function Firstmate({
   const drawnRef = useRef<DrawnFrame | null>(null);
   /** The timer that steps a stopped loop when the machine's state next changes on its own. */
   const nextChangeRef = useRef(0);
+  /** Whether the canvas holds a picture: a new, resized or given-back backing holds none. */
+  const pictureRef = useRef(false);
   // The base and the color theme over it (docs/themes.md): either one repaints.
   const colorsDrawn = useThemeColorsDrawn();
   const shownColors = `${theme ?? ""}:${colorsDrawn}`;
@@ -205,6 +207,8 @@ export function Firstmate({
         machineRef.current.requestEmote("greet", now);
       }
       const machine = machineRef.current;
+      const givesBack = !paint && figuresGiveBack(true);
+      if (!givesBack && fitBacking(canvas, size)) pictureRef.current = false;
       if (!simRef.current || simRef.current.size !== size) {
         simRef.current = createSim(size, canvas, readKick(), foldStartsRef.current);
       }
@@ -291,10 +295,15 @@ export function Firstmate({
         const due = machine.nextChangeAt();
         if (due !== null)
           nextChangeRef.current = window.setTimeout(step, Math.max(0, due - now) + 1);
-        releaseCanvas(canvas);
-        return;
+        if (givesBack) {
+          releaseCanvas(canvas);
+          pictureRef.current = false;
+          return;
+        }
+        // Nobody present with the page still drawn: the picture stays, and a
+        // canvas that holds none draws once, so it is never blank when shown.
+        if (pictureRef.current) return;
       }
-      fitBacking(canvas, size);
       drawFrame(
         simRef.current,
         canvas,
@@ -305,6 +314,7 @@ export function Firstmate({
         drawn.kick,
         pointerSetupRef.current,
       );
+      pictureRef.current = true;
     },
     size,
     { followsCards: true },
@@ -342,8 +352,8 @@ export function Firstmate({
         const sim = simRef.current;
         const canvas = ref.current;
         const drawn = drawnRef.current;
-        // An unseen canvas holds no picture; its first frame seen draws the still.
-        if (!sim || !canvas || !drawn || !figuresSeen(true)) return;
+        // A given-back canvas holds no picture; its first frame seen draws the still.
+        if (!sim || !canvas || !drawn || figuresGiveBack(true)) return;
         fitBacking(canvas, sim.size);
         drawFrame(
           sim,

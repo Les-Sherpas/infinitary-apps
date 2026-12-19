@@ -16,8 +16,10 @@ import { openSize, openWindow } from "./window";
  * main process reports a locked screen, a sleeping display or a screen
  * saver as nobody present; and the figures stop once they have faded
  * behind the card stack, where their state name still follows the first
- * mate. While unseen each canvas gives back its pixels and draws again in the
- * first frame it is seen (INF-15579's approved plan, part hidden-figures).
+ * mate. While the page is hidden or the figures are behind the stack each
+ * canvas gives back its pixels and draws again in the first frame it is seen
+ * (INF-15579's approved plan, part hidden-figures); while nobody is present
+ * alone the pictures stay, as the page is still drawn on screen.
  */
 
 const TITLE = "Nightly backup";
@@ -162,6 +164,9 @@ test("the figures draw while they can be seen and run no frames while the page i
   // Section: nobody present, as main reports a locked screen or a sleeping display.
   bridge.push("inf:window:presence", { away: true, watched: true });
   await noFrames("while nobody is present");
+  // The page is still drawn on screen while nobody is present, and the
+  // presence reading can reach it after someone is back, so the pictures stay.
+  picturesDrawn("while nobody is present");
   bridge.push("inf:window:presence", { away: false, watched: true });
   await bothDraw("once someone is back");
 
