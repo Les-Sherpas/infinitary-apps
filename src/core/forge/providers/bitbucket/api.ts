@@ -40,6 +40,7 @@ export function parseBitbucketApiRequest(
   } = apiShapeOf(method, raw, bodyBytes, {
     encodedSlash: false,
     scope: SCOPE,
+    example: "/repositories/workspace/repo_slug/pullrequests/12",
     pageParam: BITBUCKET_PAGE_PARAM,
   });
   if (segments[0]?.toLowerCase() === "graphql") {

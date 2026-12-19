@@ -37,7 +37,11 @@ export function parseGitLabApiRequest(
     write,
     segments,
     query,
-  } = apiShapeOf(method, raw, bodyBytes, { encodedSlash: true, scope: SCOPE });
+  } = apiShapeOf(method, raw, bodyBytes, {
+    encodedSlash: true,
+    scope: SCOPE,
+    example: "/projects/group%2Fname/merge_requests/12",
+  });
   if (segments[0]?.toLowerCase() === "graphql") {
     refuse("GraphQL is not available: the gateway sends REST calls only.");
   }
