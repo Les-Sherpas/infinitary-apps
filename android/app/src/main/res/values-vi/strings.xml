@@ -8217,7 +8217,9 @@
     <string name="shellPromptVoiceShort">nhấn/giữ phím %1$s phải để nói</string>
     <string name="shellPromptVoiceShortest">giữ phím %1$s phải để nói</string>
     <string name="shellReducedMotionChangeLinux">Để thay đổi, hãy bật lại hiệu ứng chuyển động trong cài đặt trợ năng của máy tính.</string>
-    <string name="shellReducedMotionChangeMac">Để thay đổi, hãy mở Cài đặt hệ thống › Trợ năng › Màn hình › Giảm chuyển động.</string>
+    <string name="shellReducedMotionChangeMac">Để thay đổi, hãy mở Cài đặt hệ thống › Trợ năng › Chuyển động › Giảm chuyển động.</string>
+    <string name="shellReducedMotionChangeMacDisplay">Để thay đổi, hãy mở Cài đặt hệ thống › Trợ năng › Màn hình › Giảm chuyển động.</string>
+    <string name="shellReducedMotionChangeMacPreferences">Để thay đổi, hãy mở Tùy chọn hệ thống › Trợ năng › Màn hình › Giảm chuyển động.</string>
     <string name="shellReducedMotionCrewSubject">Các thủy thủ</string>
     <string name="shellReducedMotionCrewText">đứng yên trên vòng tròn của mình. Màu sắc vẫn đổi, nhưng bạn sẽ không thấy hiệu ứng xuất hiện, báo cáo, hoàn tất hay nhấp nháy.</string>
     <string name="shellReducedMotionHeadline">Máy tính của bạn đang bật giảm chuyển động, nên thuyền phó của bạn đứng yên.</string>

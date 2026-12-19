@@ -102,3 +102,28 @@ export function platformFromArgv(argv: readonly string[]): string | null {
   const platform = arg?.slice(PLATFORM_ARG.length);
   return platform && /^[a-z0-9]+$/.test(platform) ? platform : null;
 }
+
+/**
+ * How the main process tells a Mac window's page its macOS major version
+ * (26 for macOS 26.1), passed and marked beside the platform, since the
+ * page cannot learn it: Chromium's user agent says 10_15_7 on every macOS.
+ * The pages Apple keeps a setting on move between versions (the Reduced
+ * motion panel's last line). No mark is an unknown version.
+ */
+export const MAC_VERSION_ARG = "--fm-macos-version=";
+export const MAC_VERSION_ATTRIBUTE = "data-macos-version";
+
+/** The major version of a version as the system writes it ("26.1.0"); null for anything else. */
+export function majorVersion(version: string | undefined): number | null {
+  const major = /^(\d{1,3})(?:\.\d+)*$/.exec(version?.trim() ?? "")?.[1];
+  return major ? Number(major) : null;
+}
+
+export function macVersionArgument(major: number): string {
+  return `${MAC_VERSION_ARG}${major}`;
+}
+
+export function macVersionFromArgv(argv: readonly string[]): number | null {
+  const arg = argv.find((entry) => entry.startsWith(MAC_VERSION_ARG));
+  return arg ? majorVersion(arg.slice(MAC_VERSION_ARG.length)) : null;
+}

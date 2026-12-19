@@ -6,6 +6,14 @@ export function hostPlatform(): NodeJS.Platform {
   return process.platform;
 }
 
+/**
+ * The system's own version where Electron reads it (macOS's "27.2.0", not
+ * Darwin's kernel number); undefined in plain Node, which has no such reader.
+ */
+export function hostSystemVersion(): string | undefined {
+  return (process as { getSystemVersion?: () => string }).getSystemVersion?.();
+}
+
 export function hostPlatformProfile() {
   return platformProfile(hostPlatform());
 }

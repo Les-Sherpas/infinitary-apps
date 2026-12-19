@@ -7410,7 +7410,9 @@
 "shellPromptVoiceShort" = "按一下/按住右側 %1$@ 說話";
 "shellPromptVoiceShortest" = "按住右側 %1$@ 說話";
 "shellReducedMotionChangeLinux" = "若要變更，請在桌面環境的輔助使用設定中重新開啟動畫。";
-"shellReducedMotionChangeMac" = "若要變更，請開啟「系統設定」›「輔助使用」›「顯示器」›「減少動態效果」。";
+"shellReducedMotionChangeMac" = "若要變更，請開啟「系統設定」›「輔助使用」›「動態效果」›「減少動態效果」。";
+"shellReducedMotionChangeMacDisplay" = "若要變更，請開啟「系統設定」›「輔助使用」›「顯示器」›「減少動態效果」。";
+"shellReducedMotionChangeMacPreferences" = "若要變更，請開啟「系統偏好設定」›「輔助使用」›「顯示器」›「減少動態效果」。";
 "shellReducedMotionCrewSubject" = "船員";
 "shellReducedMotionCrewText" = "靜靜待在環上。它們的顏色仍會改變，但你不會看到它們出現、回報、完成或閃爍。";
 "shellReducedMotionHeadline" = "你的電腦設定為減少動態效果，所以你的大副會保持靜止。";

@@ -7684,6 +7684,8 @@ object PhoneMessages {
     fun `shellPromptVoiceShortest`(`key`: String): String = PhoneWords.format("shellPromptVoiceShortest", listOf(`key`))
     fun `shellReducedMotionChangeLinux`(): String = PhoneWords.format("shellReducedMotionChangeLinux", listOf())
     fun `shellReducedMotionChangeMac`(): String = PhoneWords.format("shellReducedMotionChangeMac", listOf())
+    fun `shellReducedMotionChangeMacDisplay`(): String = PhoneWords.format("shellReducedMotionChangeMacDisplay", listOf())
+    fun `shellReducedMotionChangeMacPreferences`(): String = PhoneWords.format("shellReducedMotionChangeMacPreferences", listOf())
     fun `shellReducedMotionCrewSubject`(): String = PhoneWords.format("shellReducedMotionCrewSubject", listOf())
     fun `shellReducedMotionCrewText`(): String = PhoneWords.format("shellReducedMotionCrewText", listOf())
     fun `shellReducedMotionHeadline`(): String = PhoneWords.format("shellReducedMotionHeadline", listOf())

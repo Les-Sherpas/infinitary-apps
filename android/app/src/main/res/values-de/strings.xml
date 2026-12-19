@@ -8485,7 +8485,9 @@
     <string name="shellPromptVoiceShort">rechte %1$s drücken/halten zum Sprechen</string>
     <string name="shellPromptVoiceShortest">halt rechte %1$s, sprich</string>
     <string name="shellReducedMotionChangeLinux">Zum Ändern schalte die Animationen in den Bedienungshilfen deines Desktops wieder ein.</string>
-    <string name="shellReducedMotionChangeMac">Zum Ändern öffne Systemeinstellungen › Bedienungshilfen › Anzeige › Bewegung reduzieren.</string>
+    <string name="shellReducedMotionChangeMac">Zum Ändern öffne Systemeinstellungen › Bedienungshilfen › Bewegung › Bewegung reduzieren.</string>
+    <string name="shellReducedMotionChangeMacDisplay">Zum Ändern öffne Systemeinstellungen › Bedienungshilfen › Anzeige › Bewegung reduzieren.</string>
+    <string name="shellReducedMotionChangeMacPreferences">Zum Ändern öffne Systemeinstellungen › Bedienungshilfen › Anzeige › Bewegung reduzieren.</string>
     <string name="shellReducedMotionCrewSubject">Crewmitglieder</string>
     <string name="shellReducedMotionCrewText">sitzen still auf ihrem Ring. Ihre Farbe ändert sich weiterhin, aber du siehst sie nicht ankommen, sich melden, fertig werden oder flackern.</string>
     <string name="shellReducedMotionHeadline">Dein Computer ist auf reduzierte Bewegung eingestellt, deshalb hält dein erster Offizier still.</string>

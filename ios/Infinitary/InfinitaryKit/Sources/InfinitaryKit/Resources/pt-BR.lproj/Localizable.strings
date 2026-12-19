@@ -7410,7 +7410,9 @@
 "shellPromptVoiceShort" = "pressione/segure o %1$@ direito para falar";
 "shellPromptVoiceShortest" = "%1$@ direito para falar";
 "shellReducedMotionChangeLinux" = "Para mudar, ative de novo as animações nos ajustes de acessibilidade do seu desktop.";
-"shellReducedMotionChangeMac" = "Para mudar, abra Ajustes do Sistema › Acessibilidade › Tela › Reduzir movimento.";
+"shellReducedMotionChangeMac" = "Para mudar, abra Ajustes do Sistema › Acessibilidade › Movimento › Reduzir movimento.";
+"shellReducedMotionChangeMacDisplay" = "Para mudar, abra Ajustes do Sistema › Acessibilidade › Tela › Reduzir movimento.";
+"shellReducedMotionChangeMacPreferences" = "Para mudar, abra Preferências do Sistema › Acessibilidade › Exibição › Reduzir Movimento.";
 "shellReducedMotionCrewSubject" = "Os tripulantes";
 "shellReducedMotionCrewText" = "ficam parados no anel. A cor deles ainda muda, mas você não os verá chegar, relatar, terminar ou piscar.";
 "shellReducedMotionHeadline" = "Seu computador está configurado para reduzir o movimento, então seu imediato fica parado.";

@@ -234016,6 +234016,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function shellReducedMotionChangeMac() {
     switch (currentLanguage()) {
       case "ar":
+        return `لتغيير ذلك، افتح إعدادات النظام › تسهيلات الاستخدام › الحركة › تقليل الحركة.`;
+      case "de":
+        return `Zum Ändern öffne Systemeinstellungen › Bedienungshilfen › Bewegung › Bewegung reduzieren.`;
+      case "es":
+        return `Para cambiarlo, abre Configuración del Sistema › Accesibilidad › Movimiento › Reducir movimiento.`;
+      case "fr":
+        return `Pour modifier ce réglage, ouvrez Réglages Système › Accessibilité › Mouvements › Réduire les animations.`;
+      case "ja":
+        return `変更するには、システム設定 › アクセシビリティ › 視差効果 › 視差効果を減らす を開いてください。`;
+      case "ko":
+        return `바꾸려면 시스템 설정 › 손쉬운 사용 › 동작 › 동작 줄이기를 여세요.`;
+      case "pl":
+        return `Aby to zmienić, otwórz Ustawienia systemowe › Dostępność › Ruch › Redukuj ruch.`;
+      case "pt-BR":
+        return `Para mudar, abra Ajustes do Sistema › Acessibilidade › Movimento › Reduzir movimento.`;
+      case "ru":
+        return `Чтобы изменить это, откройте Системные настройки › Универсальный доступ › Движение › Уменьшить движение.`;
+      case "vi":
+        return `Để thay đổi, hãy mở Cài đặt hệ thống › Trợ năng › Chuyển động › Giảm chuyển động.`;
+      case "zh-Hans":
+        return `要更改，请打开“系统设置” › “辅助功能” › “动态效果” › “减弱动态效果”。`;
+      case "zh-Hant":
+        return `若要變更，請開啟「系統設定」›「輔助使用」›「動態效果」›「減少動態效果」。`;
+      case "en-XA":
+        return `[Ţö çĥáñĝé îţ, öþéñ Šýšţéɱ Šéţţîñĝš › Åççéššîƀîļîţý › Ṁöţîöñ › Ŕéðûçé ɱöţîöñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮To change it, open System Settings › Accessibility › Motion › Reduce motion.‬`;
+    }
+    return `To change it, open System Settings › Accessibility › Motion › Reduce motion.`;
+  }
+  function shellReducedMotionChangeMacDisplay() {
+    switch (currentLanguage()) {
+      case "ar":
         return `لتغيير ذلك، افتح إعدادات النظام › تسهيلات الاستخدام › شاشة العرض › تقليل الحركة.`;
       case "de":
         return `Zum Ändern öffne Systemeinstellungen › Bedienungshilfen › Anzeige › Bewegung reduzieren.`;
@@ -234045,6 +234078,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮To change it, open System Settings › Accessibility › Display › Reduce motion.‬`;
     }
     return `To change it, open System Settings › Accessibility › Display › Reduce motion.`;
+  }
+  function shellReducedMotionChangeMacPreferences() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لتغيير ذلك، افتح تفضيلات النظام › تسهيلات الاستخدام › شاشة العرض › تقليل الحركة.`;
+      case "de":
+        return `Zum Ändern öffne Systemeinstellungen › Bedienungshilfen › Anzeige › Bewegung reduzieren.`;
+      case "es":
+        return `Para cambiarlo, abre Preferencias del Sistema › Accesibilidad › Pantalla › Reducir movimiento.`;
+      case "fr":
+        return `Pour modifier ce réglage, ouvrez Préférences Système › Accessibilité › Affichage › Réduire les animations.`;
+      case "ja":
+        return `変更するには、システム環境設定 › アクセシビリティ › ディスプレイ › 視差効果を減らす を開いてください。`;
+      case "ko":
+        return `바꾸려면 시스템 환경설정 › 손쉬운 사용 › 디스플레이 › 동작 줄이기를 여세요.`;
+      case "pl":
+        return `Aby to zmienić, otwórz Preferencje systemowe › Dostępność › Ekran › Redukuj ruch.`;
+      case "pt-BR":
+        return `Para mudar, abra Preferências do Sistema › Acessibilidade › Exibição › Reduzir Movimento.`;
+      case "ru":
+        return `Чтобы изменить это, откройте Системные настройки › Универсальный доступ › Монитор › Уменьшение движения.`;
+      case "vi":
+        return `Để thay đổi, hãy mở Tùy chọn hệ thống › Trợ năng › Màn hình › Giảm chuyển động.`;
+      case "zh-Hans":
+        return `要更改，请打开“系统偏好设置” › “辅助功能” › “显示” › “减弱动态效果”。`;
+      case "zh-Hant":
+        return `若要變更，請開啟「系統偏好設定」›「輔助使用」›「顯示器」›「減少動態效果」。`;
+      case "en-XA":
+        return `[Ţö çĥáñĝé îţ, öþéñ Šýšţéɱ Þŕéƒéŕéñçéš › Åççéššîƀîļîţý › Ðîšþļáý › Ŕéðûçé ɱöţîöñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮To change it, open System Preferences › Accessibility › Display › Reduce motion.‬`;
+    }
+    return `To change it, open System Preferences › Accessibility › Display › Reduce motion.`;
   }
   function shellReducedMotionCrewSubject() {
     switch (currentLanguage()) {
@@ -260299,6 +260365,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     shellPromptVoiceShortest,
     shellReducedMotionChangeLinux,
     shellReducedMotionChangeMac,
+    shellReducedMotionChangeMacDisplay,
+    shellReducedMotionChangeMacPreferences,
     shellReducedMotionCrewSubject,
     shellReducedMotionCrewText,
     shellReducedMotionHeadline,
@@ -267159,6 +267227,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "shellPromptVoiceShortest": ["key"],
     "shellReducedMotionChangeLinux": [],
     "shellReducedMotionChangeMac": [],
+    "shellReducedMotionChangeMacDisplay": [],
+    "shellReducedMotionChangeMacPreferences": [],
     "shellReducedMotionCrewSubject": [],
     "shellReducedMotionCrewText": [],
     "shellReducedMotionHeadline": [],

@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "reduced-motion-hint-macos-page",
+      "kind": "fix",
+      "area": "firstmate",
+      "title": "The Reduced motion panel names the settings page your Mac uses",
+      "body": "On macOS 26 and later, Reduce motion lives under System Settings › Accessibility › Motion, but the Reduced motion panel sent you to Accessibility › Display, where the switch no longer is. The panel now names the page for your Mac's version of macOS: Motion on macOS 26 and later, Display on macOS 13 to 15, and System Preferences › Accessibility › Display on macOS 12.",
+      "noPicture": "Only the words of the panel's last line change, and the panel shows only while Reduce motion is on, so the note's words carry the whole change.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

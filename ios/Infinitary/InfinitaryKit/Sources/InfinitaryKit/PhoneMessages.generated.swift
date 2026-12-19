@@ -7684,6 +7684,8 @@ public enum PhoneMessages {
     public static func `shellPromptVoiceShortest`(`key`: String) -> String { PhoneWords.format("shellPromptVoiceShortest", [`key`]) }
     public static func `shellReducedMotionChangeLinux`() -> String { PhoneWords.format("shellReducedMotionChangeLinux", []) }
     public static func `shellReducedMotionChangeMac`() -> String { PhoneWords.format("shellReducedMotionChangeMac", []) }
+    public static func `shellReducedMotionChangeMacDisplay`() -> String { PhoneWords.format("shellReducedMotionChangeMacDisplay", []) }
+    public static func `shellReducedMotionChangeMacPreferences`() -> String { PhoneWords.format("shellReducedMotionChangeMacPreferences", []) }
     public static func `shellReducedMotionCrewSubject`() -> String { PhoneWords.format("shellReducedMotionCrewSubject", []) }
     public static func `shellReducedMotionCrewText`() -> String { PhoneWords.format("shellReducedMotionCrewText", []) }
     public static func `shellReducedMotionHeadline`() -> String { PhoneWords.format("shellReducedMotionHeadline", []) }
@@ -15929,6 +15931,8 @@ extension PhoneWords {
         "shellPromptVoiceShortest": ["key"],
         "shellReducedMotionChangeLinux": [],
         "shellReducedMotionChangeMac": [],
+        "shellReducedMotionChangeMacDisplay": [],
+        "shellReducedMotionChangeMacPreferences": [],
         "shellReducedMotionCrewSubject": [],
         "shellReducedMotionCrewText": [],
         "shellReducedMotionHeadline": [],

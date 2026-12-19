@@ -7678,6 +7678,8 @@ shellPromptVoiceShort	key
 shellPromptVoiceShortest	key	
 shellReducedMotionChangeLinux		
 shellReducedMotionChangeMac		
+shellReducedMotionChangeMacDisplay		
+shellReducedMotionChangeMacPreferences		
 shellReducedMotionCrewSubject		
 shellReducedMotionCrewText		
 shellReducedMotionHeadline		

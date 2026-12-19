@@ -3,7 +3,7 @@ import type React from "react";
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { onReducedMotionChange, prefersReducedMotion } from "../character/reducedMotion";
 import { Badge, MicroLabel } from "../design";
-import { thisDesktop } from "../design/core/desktop";
+import { type Desktop, thisDesktop } from "../design/core/desktop";
 import { usePopoverPresence } from "../design/motion";
 
 /**
@@ -31,12 +31,21 @@ export const REDUCED_MOTION_COPY = {
       },
     ] as const;
   },
-  get change() {
-    return m.shellReducedMotionChangeMac();
-  },
-  /** Where to change it on a desktop other than a Mac's, whose settings differ by desktop. */
-  get changeOnLinux() {
-    return m.shellReducedMotionChangeLinux();
+  /**
+   * Where to change it on this desktop. A Mac names the page its own macOS
+   * keeps Reduce motion on, as Apple's guide does for each version:
+   * Accessibility › Motion from macOS 26, Accessibility › Display in System
+   * Settings on 13 to 15, and in System Preferences on 12. macOS went from
+   * 15 to 26, so every version after 15 is Motion's, and a Mac whose version
+   * is unknown gets the newest page. Another desktop's settings differ by
+   * desktop, so it gets one general line.
+   */
+  changeOn(desktop: Pick<Desktop, "mac" | "macVersion">): string {
+    if (!desktop.mac) return m.shellReducedMotionChangeLinux();
+    const version = desktop.macVersion;
+    if (version === null || version > 15) return m.shellReducedMotionChangeMac();
+    if (version >= 13) return m.shellReducedMotionChangeMacDisplay();
+    return m.shellReducedMotionChangeMacPreferences();
   },
 };
 
@@ -180,7 +189,7 @@ export function ReducedMotionPanel({ id, ref }: { id?: string; ref?: React.Ref<H
         ))}
       </ul>
       <div style={{ fontSize: "var(--text-sm)", color: "var(--fg-3)" }}>
-        {thisDesktop().mac ? REDUCED_MOTION_COPY.change : REDUCED_MOTION_COPY.changeOnLinux}
+        {REDUCED_MOTION_COPY.changeOn(thisDesktop())}
       </div>
     </div>
   );

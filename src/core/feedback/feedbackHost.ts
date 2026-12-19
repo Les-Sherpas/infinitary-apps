@@ -15,7 +15,7 @@ import type { HostCapabilities } from "../host";
 import type { IntegrationsService } from "../integrations/service";
 import type { GithubGatewayService } from "../orchestrator/githubGateway";
 import type { AccountVault } from "../pi/accountVault";
-import { thisDeviceSystem } from "../platform";
+import { hostSystemVersion, thisDeviceSystem } from "../platform";
 import type { SecretsSettings } from "../secrets/settings";
 import type { TaskRecord } from "../storage/taskRecordTypes";
 import type { TaskService } from "../tasks/taskService";
@@ -221,7 +221,7 @@ export function homeFeedbackHost(deps: FeedbackHostDeps): FeedbackHost {
  * since Darwin's kernel number is not the macOS version.
  */
 export function systemVersion(platform: string): string {
-  const own = (process as { getSystemVersion?: () => string }).getSystemVersion?.();
+  const own = hostSystemVersion();
   if (own && (platform === "darwin" || platform === "win32")) return own;
   // i18n-exempt: a code word in the issue's English diagnostics
   return `kernel ${release()}`;
