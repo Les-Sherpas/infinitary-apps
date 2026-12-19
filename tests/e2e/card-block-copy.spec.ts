@@ -12,8 +12,8 @@ import {
   BLOCK_COPY_TITLE,
   blockCopy,
 } from "./scenarios/blockCopy";
-import { shownCard } from "./stack";
-import { pressKey } from "./windowKeys";
+import { shownCard, shownEntry } from "./stack";
+import { pressKey, runFromSearch } from "./windowKeys";
 import {
   clipboardWords,
   DISPOSABLE_DESKTOP,
@@ -26,7 +26,8 @@ import {
  * ready-to-send email, and its author expected one click to copy the exact block: each block a
  * card marks `data-inf-copy` shows Copy in its top-right corner, and a press puts the block's
  * shown text on the clipboard as plain text, every line, blank line and indent, then reads Copied
- * and Copy again. A block not marked shows no Copy.
+ * and Copy again. A block not marked shows no Copy. Each Copy is a Tab stop from Go to the card's
+ * body, and Enter or Space on it copies (docs/keyboard.md, "A new feature").
  * Portable: the frame's copy writes the system clipboard, so the presses run only on the
  * disposable Linux CI desktop (`DISPOSABLE_DESKTOP`); elsewhere the journey reads the drawing alone.
  */
@@ -58,10 +59,31 @@ test("a card's block of text to take out copies whole with one press on its Copy
     }
     await expect(body.locator("#explained [data-inf-copy-button]")).toHaveCount(0);
 
+    // By keys: Go to the card's body, then Tab reaches each Copy in turn.
+    const focusedCopy = () =>
+      body
+        .locator("body")
+        .evaluate(() => document.activeElement?.closest("[data-inf-copy]")?.id ?? null)
+        .catch(() => null);
+    await runFromSearch(a.app, a.page, "focus.card-body");
+    await expect(shownEntry(a.page).locator("[data-card-body]")).toBeFocused();
+    await a.page.keyboard.press("Tab");
+    await expect.poll(focusedCopy).toBe("email");
+    if (DISPOSABLE_DESKTOP) {
+      await mainProcessSettled(a.app);
+      await watchWindowMenus(a.app);
+      await holdOnClipboard(a.app, "words copied before the journey");
+      await a.page.keyboard.press("Enter");
+      await expect.poll(() => clipboardWords(a.app)).toBe(BLOCK_COPY_EMAIL);
+    }
+    await a.page.keyboard.press("Tab");
+    await expect.poll(focusedCopy).toBe("command");
+    if (DISPOSABLE_DESKTOP) {
+      await a.page.keyboard.press(" ");
+      await expect.poll(() => clipboardWords(a.app)).toBe(BLOCK_COPY_COMMAND);
+    }
+
     if (!DISPOSABLE_DESKTOP) return;
-    await mainProcessSettled(a.app);
-    await watchWindowMenus(a.app);
-    await holdOnClipboard(a.app, "words copied before the journey");
     // e2e-frame-actions: native -- Copy copies only on a person's trusted press, which an in-frame event is not.
     await email.click();
     await expect.poll(() => clipboardWords(a.app)).toBe(BLOCK_COPY_EMAIL);

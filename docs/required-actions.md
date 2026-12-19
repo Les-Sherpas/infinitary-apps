@@ -163,7 +163,8 @@ A correction of a step's words never changes its `terminal`, and two filings of 
 ### The card
 
 The step's card shows the command whole, in mono, with Copy, then where to press Run in Terminal by the computers' names, and the folder and version when it names them (`requiredActionCard`).
-Copy selects the command's own text and copies the selection, since a card's frame has no clipboard permission of its own.
+The command sits in a block marked `data-inf-copy`, so its Copy is the card frame's own (docs/card-authoring.md, "Text to take out"); the card carries no script of its own.
+A window or phone app from before that Copy shows the command with no Copy, where selecting it by hand still copies it.
 Every step with a command has one completion button, I ran it myself, in every window and on the phones, so a step someone ran by hand, or from a window where Run in Terminal does not show, finishes there (INF-14990).
 For completion `terminal` the card says the step completes when the command exits with status 0 or when the captain chooses I ran it myself, and Run in Terminal stays its default; for manual completion I ran it myself takes the place of the step's own label and is the default, unless the step names a site, whose crew's browser button is.
 
@@ -174,7 +175,7 @@ Run in Terminal shows only in a window in front of a computer the step names (`t
 | Infinitary's window on a named computer, or a view on the first mate's Mac when `this-mac` is named | Run in Terminal, I ran it myself, the command and Copy | The terminal opens where the captain sits. |
 | A window on another computer | The command, Copy, I ran it myself, and the computers where Run in Terminal opens it | A terminal opened elsewhere would wait where nobody sees it. |
 | A phone | The command, Copy, I ran it myself, and where to press | A phone runs no terminal step. |
-| A window from an Infinitary before this change | The command, Copy and I ran it myself, with no Run in Terminal | It cannot read the step's `terminal` (`src/shared/contract-changes/terminal-step.md`). |
+| A window from an Infinitary before this change | The command and I ran it myself, with no Run in Terminal, and with Copy only from a version that draws a marked block's Copy | It cannot read the step's `terminal` (`src/shared/contract-changes/terminal-step.md`). |
 | A named computer with no display of the person's own, or no terminal the app can find | Copy and I ran it myself, after a host line says no terminal opened | Nothing can show the command there. |
 
 The press is checked again before the card closes (`TerminalSteps.check`): the step must be the generation the card shows, the window must stand in front of one of its computers (`askedInFrontOf`, the same check the file change service's restart uses), and a computer that runs work must list the change; otherwise the card stays up and says where to press, or to update that computer.
