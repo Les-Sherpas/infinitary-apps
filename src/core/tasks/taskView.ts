@@ -16,12 +16,11 @@ import {
 import { goesIntoOwnBranch } from "@shared/workingBranch";
 import type { WorkPosture } from "@shared/workPosture";
 import { withoutReaderMarksIn } from "../orchestrator/readerData";
-import { reviewCoversHead, reviewSameFilesAt } from "../orchestrator/reviewCarry";
 import type { ProjectRecord } from "../storage/projectStore";
 import type { TaskLink } from "../storage/taskLinkStore";
 import type { PartCounts, TaskRecord } from "../storage/taskRecords";
 import { outcomeHeadline } from "./boardRecords";
-import { deliveryViewOf } from "./deliveryView";
+import { boardDeliveryOf } from "./deliveryView";
 import { standingDependencyWaits } from "./dependencyWaits";
 import { holdingWaits, waitsSince } from "./holdingWaits";
 import { crewFilingStateOf, queueWaitOf } from "./queueWait";
@@ -227,6 +226,11 @@ export function tiersOf(
   return ids.length > 0 && options.tiers ? options.tiers(ids) : new Map();
 }
 
+/**
+ * A task as its Tasks row reads it (`board-rows-slim`): a null goal and
+ * only the delivery summary rows draw. `taskDetailOf` adds both whole for
+ * the record's own read.
+ */
 export function viewOf(
   options: Pick<TaskProtocolOptions, "tasks" | "cards">,
   record: TaskRecord,
@@ -318,13 +322,6 @@ export function viewOf(
   const filing = crewFilingStateOf(record, crewFilingOrigin(record, graph) !== undefined, () =>
     options.tasks.starts.stoppedByCaptain(record),
   );
-  const delivery = deliveryViewOf(record.delivery);
-  // Whether a pass covers the version on offer, so a screen that shows
-  // "passed" can say when it covers only an earlier one (INF-3141).
-  if (delivery?.reviewVerdict === "pass" && delivery.reviewSha && delivery.headSha) {
-    delivery.reviewCovers = reviewCoversHead(delivery, delivery.headSha);
-    if (reviewSameFilesAt(delivery, delivery.headSha)) delivery.reviewSameFiles = true;
-  }
   const view = withMoves({
     id: record.id,
     key: record.key,
@@ -344,7 +341,7 @@ export function viewOf(
     kind: record.kind,
     title: record.title,
     ...(record.shortTitle ? { shortTitle: record.shortTitle } : {}),
-    goal: record.goal,
+    goal: null,
     priority: record.priority,
     status: record.status,
     activity: record.activity,
@@ -397,7 +394,10 @@ export function viewOf(
           ...(goesIntoOwnBranch(record, repo) ? { into: record.shape?.into?.trim() } : {}),
         }
       : null,
-    delivery,
+    delivery: boardDeliveryOf(
+      record.delivery,
+      record.status === "done" || record.status === "dropped",
+    ),
     outcomeSummary: outcomeHeadline(record),
     waitingCardId,
     ...(answerNote ? { answerNoteId: answerNote.id, answerSince: answerNote.createdAt } : {}),

@@ -16,6 +16,7 @@ import {
   type TaskBoard,
   type TaskBoardRead,
   type TaskDetail,
+  type TaskSearchRead,
   type TaskStatus,
   type TaskView,
 } from "@shared/tasks";
@@ -416,14 +417,34 @@ export class TaskProtocol {
    * `SEARCH_LIMIT`; card and report text is never searched. The record
    * process finds the matches when the host has one (`searchClosed`), so a
    * burst of lookups never walks the closed history on the main thread.
+   * With `{ board: true }`, the board's rows whose goal holds the text come
+   * first, and the closed matches follow without any task already listed,
+   * since a dropped task or a question closed this week is on both.
    */
-  async search(text: string): Promise<TaskView[]> {
+  async search(text: string, read?: TaskSearchRead): Promise<TaskView[]> {
     if (!foldForSearch(text.trim())) return [];
     const input = { text, recentFrom: this.now() - BOARD_RECENT_MS, limit: SEARCH_LIMIT };
     const { ids } = this.options.searchClosed
       ? await this.options.searchClosed(input)
       : this.options.tasks.searchClosed(input);
-    return this.foundViews(ids);
+    const closed = this.foundViews(ids);
+    if (!read?.board) return closed;
+    const onBoard = this.boardGoalMatches(text);
+    const listed = new Set(onBoard.map((row) => row.id));
+    return [...onBoard, ...closed.filter((row) => !listed.has(row.id))];
+  }
+
+  /**
+   * The board's rows whose goal holds the typed text, in board order: a
+   * Tasks row carries no goal (`board-rows-slim`), so a reader that matched
+   * goals on the board it holds asks here, where the row cache keeps each
+   * shown record whole.
+   */
+  private boardGoalMatches(text: string): TaskView[] {
+    const needle = foldForSearch(text.trim());
+    const { tasks } = this.board();
+    const records = this.cache?.records;
+    return tasks.filter((row) => foldForSearch(records?.get(row.id)?.goal ?? "").includes(needle));
   }
 
   /** The views of the rows a search found, in its order; whole rows are read only for these. */

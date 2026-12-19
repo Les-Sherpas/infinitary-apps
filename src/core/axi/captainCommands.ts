@@ -625,11 +625,15 @@ async function task(args: AxiArguments, connection: CaptainConnection): Promise<
     const needle = foldForSearch(query);
     const board = await boardOf(connection, "task");
     const onBoard = board.tasks.filter((one) =>
-      [one.key, one.title, one.goal ?? ""].some((field) => foldForSearch(field).includes(needle)),
+      [one.key, one.title].some((field) => foldForSearch(field).includes(needle)),
     );
-    const older = await read<TaskRow[]>(connection, "task", "inf:tasks:search", [query]);
+    // Board rows carry a null goal (`board-rows-slim`): the home matches their goals.
+    const found = await read<TaskRow[]>(connection, "task", "inf:tasks:search", [
+      query,
+      { board: true },
+    ]);
     const seen = new Set(onBoard.map((one) => one.id));
-    const rows = [...onBoard, ...older.filter((one) => !seen.has(one.id))].map((one) => ({
+    const rows = [...onBoard, ...found.filter((one) => !seen.has(one.id))].map((one) => ({
       key: one.key,
       title: one.title,
       status: one.status,

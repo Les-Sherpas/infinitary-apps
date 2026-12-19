@@ -492,7 +492,8 @@ try {
     const cases: Array<[string, Partial<TaskView> & Partial<TaskDetail>]> = [
       ["working with its record, plan and checks", { ...read, delivery: { ...pr, ci: "pending", ciAt: now - min, ciStartedAt: now - 15 * min,
         checks: checks(["pending", "success", "pending"]) } }],
-      ["working before its record answers", { delivery: { ...pr, ci: "pending" } }],
+      // A Tasks row as a home with `board-rows-slim` sends it: a null goal, only the delivery summary.
+      ["working before its record answers", { goal: null, delivery: { ...pr, ci: "pending" } }],
       ["waiting for your merge", { ...read, waitingCardId: "card-1", waitingCardMerges: true, workPosture: { state: "idle", reason: "captain" }, activity: "idle",
         delivery: { ...pr, ci: "green", ciAt: now - 4 * min, ciStartedAt: now - 30 * min, ciFinishedAt: now - 16 * min, checks: checks(["success", "success", "skipped"]) } }],
       ["a decision card is ready", { waitingCardId: "card-2", activity: "idle", workPosture: { state: "idle", reason: "captain" } }],
@@ -627,7 +628,7 @@ try {
       repo: repo ? { name: repo, delivery: "direct-pr" as const, autonomy: false, ...(kind ? { kind } : {}) } : null,
       counts: { needsYou: 0, waitingOnYou: 0, open: 0, active: 0, doneRecent: 0 } });
     const row = (n: number, title: string, patch: Record<string, unknown> = {}): TaskView => ({
-      id: `t-${n}`, key: `INF-${n}`, projectId: "p-inf", parentId: null, kind: "work", title, goal: title, priority: 2,
+      id: `t-${n}`, key: `INF-${n}`, projectId: "p-inf", parentId: null, kind: "work", title, goal: null, priority: 2,
       status: "open", activity: null, closedReason: null, startPolicy: "when-ready",
       flags: { blocked: false, held: false, needsYou: false, ready: false }, blockedBy: [], blocks: [], children: { total: 0, closed: 0 },
       assignee: null, model: null, tier: null, repo: null, delivery: null, outcomeSummary: null, waitingCardId: null,
@@ -1107,7 +1108,7 @@ try {
     const now = Date.UTC(2026, 10, 7, 17, 0);
     const min = 60_000;
     const row = (n: number, title: string, patch: Record<string, unknown> = {}) => {
-      const task = { id: `t-${n}`, key: `INF-${n}`, projectId: "p-har", parentId: null, kind: "work", title, goal: title, priority: 2,
+      const task = { id: `t-${n}`, key: `INF-${n}`, projectId: "p-har", parentId: null, kind: "work", title, goal: null, priority: 2,
         status: "open", activity: null, closedReason: null, startPolicy: "on-request",
         flags: { blocked: false, held: false, needsYou: false, ready: false }, blockedBy: [], blocks: [], children: { total: 0, closed: 0 },
         assignee: null, model: null, tier: null, repo: null, delivery: null, outcomeSummary: null, waitingCardId: null,

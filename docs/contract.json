@@ -100424,11 +100424,21 @@
           {
             "type": "string",
             "maxLength": 200
+          },
+          {
+            "type": "object",
+            "properties": {
+              "board": {
+                "type": "boolean",
+                "const": true
+              }
+            },
+            "additionalProperties": false
           }
         ],
         "items": false,
         "minItems": 1,
-        "maxItems": 1
+        "maxItems": 2
       },
       "response": {
         "type": "array",

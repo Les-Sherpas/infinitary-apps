@@ -274,7 +274,7 @@
         "parentId": null,
         "kind": "work",
         "title": "Show the crewmate's checks on the phone",
-        "goal": "Show the crewmate's checks on the phone",
+        "goal": null,
         "priority": 0,
         "status": "active",
         "activity": "running",

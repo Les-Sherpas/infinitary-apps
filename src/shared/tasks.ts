@@ -264,6 +264,47 @@ export const taskDeliveryViewSchema = z.object({
 });
 export type TaskDeliveryView = z.infer<typeof taskDeliveryViewSchema>;
 
+/**
+ * What a Tasks row's delivery keeps from a home with `board-rows-slim`
+ * (INF-15578's plan, part slim-board): the facts the crew summary, the peek
+ * and a phone's record draw from a row before the record's own read
+ * answers - the change, its checks and its review. Evidence, captain
+ * actions, review lines and check records stay on the record's read: on a
+ * copy of a real record they were 8.4 MB of a 22.0 MB board.
+ */
+export const BOARD_DELIVERY_FIELDS = [
+  "mode",
+  "prUrl",
+  "prNumber",
+  "changeLabel",
+  "headSha",
+  "ci",
+  "ciAt",
+  "checks",
+  "ciStartedAt",
+  "ciFinishedAt",
+  "runChecks",
+  "landedMode",
+  "reviewVerdict",
+  "reviewSha",
+  "reviewCovers",
+  "reviewSameFiles",
+  "reviewRisk",
+  "reviewFrom",
+] as const satisfies readonly (keyof TaskDeliveryView)[];
+
+/**
+ * The `BOARD_DELIVERY_FIELDS` a row of done or dropped work leaves off: the
+ * check readings, which every view draws only while the work is live
+ * (`deliveryOf` in `src/shared/taskFacts.ts`, `PhoneTaskFacts.delivery`). On
+ * a copy of a real record, done rows' readings were 2.6 MB of the 9.1 MB
+ * board left once goals and evidence went.
+ */
+export const LIVE_ONLY_DELIVERY_FIELDS = [
+  "checks",
+  "runChecks",
+] as const satisfies readonly (typeof BOARD_DELIVERY_FIELDS)[number][];
+
 /** Derived on read, never stored (design principle 4). */
 export const taskFlagsSchema = z.object({
   /** An uncleared `blocks` edge points at it. */
@@ -480,6 +521,13 @@ const taskViewShape = {
    * written, and on an older home: a reader uses `taskShortTitle`.
    */
   shortTitle: z.string().optional(),
+  /**
+   * The task's goal text. A home with `board-rows-slim` sends null on every
+   * row it sends as a Tasks row (the board, its pushes, search and key
+   * lookups, a record's parts), which keeps the published row shape, and the
+   * whole text on the record's own read (`inf:tasks:detail`); an older home
+   * sends it on every row.
+   */
   goal: z.string().nullable(),
   /** 0 urgent .. 3 low. */
   priority: z.number(),
@@ -564,6 +612,11 @@ const taskViewShape = {
       into: z.string().optional(),
     })
     .nullable(),
+  /**
+   * On a Tasks row from a home with `board-rows-slim`, only the summary its
+   * rows draw (`BOARD_DELIVERY_FIELDS`): the change, its checks and its
+   * review. The record's own read carries the whole delivery.
+   */
   delivery: taskDeliveryViewSchema.nullable(),
   /**
    * The latest report's one-line headline: the summary its crewmate gave,
@@ -784,6 +837,14 @@ export type TaskBoard = z.infer<typeof taskBoardSchema>;
  */
 export const taskBoardReadSchema = z.object({ closed: z.boolean() });
 export type TaskBoardRead = z.infer<typeof taskBoardReadSchema>;
+
+/**
+ * How a reader asks `inf:tasks:search` (`board-rows-slim`): `board: true`
+ * also lists, first, the board's rows whose goal holds the text, for a
+ * reader that matched goals on board rows before they left the goal off.
+ */
+export const taskSearchReadSchema = z.strictObject({ board: z.literal(true).optional() });
+export type TaskSearchRead = z.infer<typeof taskSearchReadSchema>;
 
 /** Closed rows stay on the board this long after closing. */
 export const BOARD_RECENT_MS = 7 * 24 * 60 * 60 * 1000;

@@ -130,6 +130,7 @@ data class PhoneTask(
     val reviewOf: String? = null,
     val program: Boolean? = null,
     val workPosture: WorkPosture? = null,
+    /** Only the record's read carries it from a Mac with `board-rows-slim`; its Tasks rows send null. */
     val goal: String? = null,
     val startedAt: Double? = null,
     val moves: Map<String, PhoneMove>? = null,

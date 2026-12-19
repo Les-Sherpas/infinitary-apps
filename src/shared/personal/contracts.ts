@@ -246,6 +246,10 @@ export type PanelTaskRow = {
    * and on an older home: the title's first three words stand in for it.
    */
   shortTitle?: string;
+  /**
+   * The goal text: null on a board, search or key row, whole on `tasks.detail`;
+   * an older home sends it on every row.
+   */
   goal: string | null;
   /** 0 urgent .. 3 low. */
   priority: number;
