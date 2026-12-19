@@ -574,16 +574,13 @@ async function buildRecord() {
       const at = Date.now();
       await addClosedHistory(count);
       vi.setSystemTime(at);
-      // Each measure ends with a close whose last step (a placed session's
-      // release) reads the live tasks after the write, and the task store
-      // keeps that list for the next read. The seeding's closes run inside
-      // its transactions, where nothing is kept, so its read is made here.
-      outsideCensus(() => tasks.listLive());
     },
     measure: async (): Promise<Record<string, Counts>> => {
       vi.setSystemTime(Date.now() + TICK_PERIOD_MS);
       // What the seeding or the last measure set off finishes outside every count.
       await settled();
+      // Every measure starts with the live list kept, whichever write came last.
+      outsideCensus(() => tasks.listLive());
       const counts: Record<string, Counts> = {
         "first mate context": await counted("first mate context", () => {
           agent.buildContextBlock();
