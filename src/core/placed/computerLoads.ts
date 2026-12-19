@@ -57,6 +57,8 @@ export class ComputerLoads {
    * kept, named in its next order so that line stops answering them.
    */
   private readonly endedKept = new Map<string, string[]>();
+  /** Computers whose newest kept answer carried ended runs: the next order names what the home kept, or asks again. */
+  private readonly endedAnswered = new Set<string>();
 
   constructor(
     private readonly options: {
@@ -196,14 +198,18 @@ export class ComputerLoads {
   }
 
   /**
-   * Whether a work computer in reach still needs the feed's rounds, which are
-   * its line's only orders and readings: its last answer lists a run, or a
-   * move's order still waits for its answer (`confirm`). Without them a run
-   * waiting there is never admitted and its reading goes stale.
+   * Whether a line still needs the feed's rounds, which are its only orders
+   * and readings: a work computer in reach whose last answer lists a run or
+   * carried ended runs, or whose move's order still waits for its answer
+   * (`confirm`), or ended runs on this computer's line the home has not kept.
+   * Without them a run waiting there is never admitted, its reading goes
+   * stale, and an ended run is never kept or keeps being sent.
    */
   keepsAsking(): boolean {
     const asks = (computerId: string) =>
       this.options.work.inReach(computerId) && this.supports(computerId);
+    if (this.options.ended && (this.options.local.endedRuns?.().length ?? 0) > 0) return true;
+    for (const computerId of this.endedAnswered) if (asks(computerId)) return true;
     for (const [computerId, held] of this.held)
       if (held.snapshot.runs.length > 0 && asks(computerId)) return true;
     for (const [computerId, waiters] of this.waiting)
@@ -349,6 +355,8 @@ export class ComputerLoads {
       // Nothing is named kept, so that line answers them again for the next try.
     }
     this.endedKept.set(computerId, kept);
+    if (runs.length > 0) this.endedAnswered.add(computerId);
+    else this.endedAnswered.delete(computerId);
   }
 
   /**
@@ -492,6 +500,7 @@ export class ComputerLoads {
     this.sentPriorities.clear();
     this.localPriorities.clear();
     this.endedKept.clear();
+    this.endedAnswered.clear();
   }
 
   private now(): number {

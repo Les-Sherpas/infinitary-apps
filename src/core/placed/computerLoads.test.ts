@@ -1,7 +1,7 @@
 import { join } from "node:path";
 import { takesWork } from "@shared/contractFeatures";
 import { PROTOCOL_VERSION } from "@shared/ipc";
-import { LOAD_ORDER, type LoadSnapshot } from "@shared/load";
+import { LOAD_ORDER, type LoadEndedRun, type LoadSnapshot } from "@shared/load";
 import {
   RESOURCE_MAX_AGE_MS,
   RESOURCE_READ_TIMEOUT_MS,
@@ -12,6 +12,7 @@ import { deferred } from "../../../tests/helpers/deferred";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import type { WorkDeviceContact, WorkDeviceVersion } from "../connection/connection";
 import { openDatabase } from "../storage/db";
+import { keptLoadRunOf } from "../tasks/keptLoadRuns";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
 import { ComputerLoads, placedPriorities } from "./computerLoads";
@@ -694,5 +695,78 @@ describe("whether a work computer's line still needs the feed's rounds", () => {
     await f.reader.refresh("mini");
     await told.applied;
     expect(f.reader.keepsAsking()).toBe(false);
+  });
+
+  // Found by the heavy-run-kept journey on this change's branch: the home's
+  // note that it kept a work computer's ended run travels in its next order,
+  // and with no round after the answer that carried the run the computer kept
+  // sending it. The run is one a line measured: a unit test run declaring 1
+  // processor and 2 GiB that peaked at 4,476 MiB over 8 readings.
+  it("asks while a line holds ended runs the home has not kept, and not once they are kept", async () => {
+    const db = openDatabase(scratchDir("ended-asks-"));
+    cleanups.push(() => db.close());
+    const tasks = new TaskService({ db, strict: true });
+    const task = seedTask(tasks, {
+      id: "chart-harbour",
+      title: "Chart the harbour",
+      intent: { goal: "Chart the harbour.", userWords: "Chart the harbour for me." },
+      status: "idle",
+    });
+    const endedRun = (id: string): LoadEndedRun => ({
+      id,
+      taskId: task.id,
+      how: "released",
+      demand: { cpu: 1, memoryBytes: 2048 * 1024 ** 2 },
+      peakBytes: 4476 * 1024 ** 2,
+      readings: 8,
+      endedAgoMs: 0,
+      waitedMs: 0,
+      ranMs: 16_000,
+    });
+    let local: LoadEndedRun[] = [];
+    let carried: LoadEndedRun[] = [endedRun("9b1f0c52-5d2e-4f0b-a7a4-0f6e1d2c3b4a")];
+    const orders: unknown[] = [];
+    const loads = new ComputerLoads({
+      local: {
+        snapshot: () => ({ runs: [] }),
+        reconsider: () => {},
+        taskIds: () => [],
+        endedRuns: () => local,
+        endedKept: (ids) => {
+          local = local.filter((run) => !ids.includes(run.id));
+        },
+      },
+      work: {
+        ask: async (_device, _channel, args) => {
+          orders.push(args);
+          const kept = (args as [{ endedKept?: string[] }])[0].endedKept ?? [];
+          carried = carried.filter((run) => !kept.includes(run.id));
+          return { runs: [], ended: carried };
+        },
+        inReach: () => true,
+        takesCurrentWork: () => true,
+        onWorkDevice: () => () => {},
+      },
+      overrides: () => [],
+      moving: () => [],
+      ended: (computerId, runs, at) =>
+        tasks.keepLoadRuns(
+          runs.map((run) => ({ taskId: run.taskId, run: keptLoadRunOf(run, computerId, at) })),
+        ),
+    });
+    cleanups.push(() => loads.dispose());
+
+    expect(loads.keepsAsking()).toBe(false);
+    await loads.refresh("mini");
+    expect(loads.keepsAsking()).toBe(true);
+    await loads.refresh("mini");
+    expect(orders[1]).toMatchObject([{ endedKept: ["9b1f0c52-5d2e-4f0b-a7a4-0f6e1d2c3b4a"] }]);
+    expect(loads.keepsAsking()).toBe(false);
+
+    local = [endedRun("3c7d2e81-6a4f-4b9e-8d1c-2f5a6b7c8d9e")];
+    expect(loads.keepsAsking()).toBe(true);
+    await loads.refresh(null);
+    expect(local).toEqual([]);
+    expect(loads.keepsAsking()).toBe(false);
   });
 });
