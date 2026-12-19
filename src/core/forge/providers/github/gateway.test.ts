@@ -218,6 +218,15 @@ describe("the GitHub gateway through crewmate tools and the app's sign-in", () =
     expect(JSON.stringify(answer)).not.toContain("gho_");
   });
 
+  // INF-15661: crew reads were refused 47 times in 807 for a path given
+  // without its leading slash.
+  it("reads a path given without its leading slash at the same place on GitHub", async () => {
+    const { read, seen } = await fixture();
+    const answer = JSON.parse((await read.run({ path: "repos/octo/meter/pulls?per_page=1" })).text);
+    expect(answer).toMatchObject({ status: 200, ok: true, body: [{ number: 1 }] });
+    expect(seen.map((request) => request.path)).toEqual(["/repos/octo/meter/pulls?per_page=1"]);
+  });
+
   it("reads another repository, the repo list and search, and keeps a write there for the captain", async () => {
     const { read, write, seen } = await fixture();
     const other = JSON.parse((await read.run({ path: "/repos/acme/site/issues" })).text);
