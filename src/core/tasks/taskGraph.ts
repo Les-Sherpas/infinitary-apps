@@ -26,6 +26,7 @@ export const START_AGAIN_KEY = "startAgain";
 
 /** A `blocks` edge into a task, with the blocker it runs from. */
 export type BlockingEdge = { link: TaskLink; task: TaskRecord };
+type AnswerMove = { waiter: TaskRecord; from: TaskRecord; to: TaskRecord[] };
 
 /** The statuses a blocker predicate holds for, so a read can ask SQLite for only those rows. */
 /**
@@ -751,9 +752,6 @@ export class TaskGraph {
         task.delivery?.mergeAuthorization !== undefined &&
         TaskGraph.approvedToMerge(task),
     );
-    // Read last: a delivery policy reads the project's settings.
-    if (candidates.length === 0 || this.tasks.policiesOf(full)?.delivery.value !== "queue-pr")
-      return undefined;
     // Each candidate's chain is walked once; a single candidate needs no ranking.
     let best: { task: TaskRecord; carried: Set<string> } | undefined;
     for (const task of candidates) {
@@ -761,7 +759,8 @@ export class TaskGraph {
       if (!best || carried.size > best.carried.size) best = { task, carried };
     }
     const authorization = best?.task.delivery?.mergeAuthorization;
-    if (!best || !authorization) return undefined;
+    if (!best || !authorization || this.tasks.policiesOf(full)?.delivery.value !== "queue-pr")
+      return undefined;
     return {
       task: best.task,
       head: TaskGraph.newestApproved(authorization),
@@ -965,52 +964,40 @@ export class TaskGraph {
    * built on it that closed without a merge, a dropped one, the host's own
    * delivery machinery and other side-effect work take no wait, so a wait
    * never moves back and forth. A move that would close a cycle is skipped.
-   * Answers each move made.
+   * Answers each move made; a write opens only for a due move, as it clears the sweep's reads.
    */
-  carryAnswers(
-    actor: TaskEventActor,
-  ): { waiter: TaskRecord; from: TaskRecord; to: TaskRecord[] }[] {
-    const candidates = [
-      ...this.writer.store.listReady(),
-      ...this.writer.store.listAwaitingApproval(),
-    ].filter((record) => record.shape?.side_effect);
-    // A write reads no kept record and clears the sweep's projection, so only a
-    // waiter with a move to make opens one, and the write reads each move again.
-    const due = candidates.filter((waiter) =>
-      this.blocksIn(waiter.id, ["done"]).some(({ task }) => this.answerCarriers(waiter, task)[0]),
-    );
-    if (due.length === 0) return [];
+  carryAnswers(actor: TaskEventActor): AnswerMove[] {
+    const waiters = this.writer.store.listReady().concat(this.writer.store.listAwaitingApproval());
+    const moves = () => waiters.flatMap((w) => (w.shape?.side_effect ? this.answerMoves(w) : []));
+    if (moves().length === 0) return [];
     const at = this.writer.now();
     const run = this.writer.write(() =>
-      due.flatMap((waiter) =>
-        this.blocksIn(waiter.id, ["done"]).flatMap(({ task: from }) => {
-          const [first, ...rest] = this.answerCarriers(waiter, from);
-          if (!first || !this.carryWait(from.id, waiter.id, first.id, actor, at)) return [];
-          const to = [first];
-          for (const carrier of rest) {
-            try {
-              this.insertLink(carrier.id, waiter.id, "blocks", actor, at);
-              to.push(carrier);
-            } catch (caught) {
-              if (!(caught instanceof TaskGraphRefusal)) throw caught;
-            }
+      moves().flatMap(({ waiter, from, to: [first, ...rest] }) => {
+        if (!first || !this.carryWait(from.id, waiter.id, first.id, actor, at)) return [];
+        const to = [first];
+        for (const carrier of rest) {
+          try {
+            this.insertLink(carrier.id, waiter.id, "blocks", actor, at);
+            to.push(carrier);
+          } catch (caught) {
+            if (!(caught instanceof TaskGraphRefusal)) throw caught;
           }
-          return [{ waiter, from, to }];
-        }),
-      ),
+        }
+        return [{ waiter, from, to }];
+      }),
     );
     return run();
   }
 
-  /** The work a side-effect task's done wait that shipped nothing carries on in. */
-  private answerCarriers(waiter: TaskRecord, from: TaskRecord): TaskRecord[] {
-    if (this.workShipped(from)) return [];
-    return this.builtOn(from.id).filter(
-      (other) =>
-        other.id !== waiter.id &&
-        !other.shape?.side_effect &&
-        (TaskService.blockerHoldsClose(other) || this.workShipped(other)),
-    );
+  /** A side-effect waiter's done waits that shipped nothing, with the work each carries on in. */
+  private answerMoves(waiter: TaskRecord): AnswerMove[] {
+    return this.blocksIn(waiter.id, ["done"]).flatMap(({ task: from }) => {
+      if (this.workShipped(from)) return [];
+      const to = this.builtOn(from.id)
+        .filter((other) => other.id !== waiter.id && !other.shape?.side_effect)
+        .filter((other) => TaskService.blockerHoldsClose(other) || this.workShipped(other));
+      return to.length > 0 ? [{ waiter, from, to }] : [];
+    });
   }
 
   /**

@@ -114,6 +114,32 @@ export function firstChildActivityAfter(
 }
 
 /**
+ * Where each of the ready sweep's open-work lists selects from a task table
+ * read as `t`, for `TaskStore.listReady`, `listAwaitingApproval` and
+ * `listDeadBlocked`, which say what each one keeps.
+ */
+// i18n-exempt: SQL, never shown to a person
+export const OPEN_WORK_WHERE = {
+  ready: `WHERE t.status = 'open' AND t.kind = 'work'
+     AND t.gate_kind IS NULL AND t.start_policy = 'when-ready'
+     AND NOT EXISTS (
+       SELECT 1 FROM task_links l JOIN tasks b ON b.id = l.from_id
+       WHERE l.to_id = t.id AND l.type = 'blocks'
+         AND b.status <> 'done')`,
+  "awaiting-approval": `WHERE t.status = 'open' AND t.kind = 'work'
+     AND t.gate_kind IS NULL AND t.start_policy = 'when-ready'
+     AND EXISTS (
+       SELECT 1 FROM task_links l JOIN tasks b ON b.id = l.from_id
+       WHERE l.to_id = t.id AND l.type = 'blocks'
+         AND b.status <> 'done')`,
+  "dead-blocked": `WHERE t.status = 'open' AND t.kind = 'work' AND t.gate_kind IS NULL
+     AND EXISTS (
+       SELECT 1 FROM task_links l JOIN tasks b ON b.id = l.from_id
+       WHERE l.to_id = t.id AND l.type = 'blocks'
+         AND b.status = 'dropped')`,
+} as const;
+
+/**
  * Tasks closed with a container close's reason (finished or cancelled) that
  * have a live child, for the container repair (INF-3846): it seeks the
  * live rows by status, so it grows with open work, never with the closed

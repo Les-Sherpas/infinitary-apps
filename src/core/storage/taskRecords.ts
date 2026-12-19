@@ -56,6 +56,7 @@ import {
   earliestDonePartStart,
   firstChildActivityAfter,
   latestBlockerClose,
+  OPEN_WORK_WHERE,
   programPartCounts,
   rankRow,
   statuses,
@@ -1666,16 +1667,7 @@ export class TaskStore {
    * Priority first, then age.
    */
   listReady(): TaskRecord[] {
-    return this.listOpenWork(
-      "ready",
-      // i18n-exempt: SQL, never shown to a person
-      `WHERE t.status = 'open' AND t.kind = 'work'
-         AND t.gate_kind IS NULL AND t.start_policy = 'when-ready'
-         AND NOT EXISTS (
-           SELECT 1 FROM task_links l JOIN tasks b ON b.id = l.from_id
-           WHERE l.to_id = t.id AND l.type = 'blocks'
-             AND b.status <> 'done')`,
-    );
+    return this.listOpenWork("ready");
   }
 
   /**
@@ -1686,16 +1678,7 @@ export class TaskStore {
    * answers.
    */
   listAwaitingApproval(): TaskRecord[] {
-    return this.listOpenWork(
-      "awaiting-approval",
-      // i18n-exempt: SQL, never shown to a person
-      `WHERE t.status = 'open' AND t.kind = 'work'
-         AND t.gate_kind IS NULL AND t.start_policy = 'when-ready'
-         AND EXISTS (
-           SELECT 1 FROM task_links l JOIN tasks b ON b.id = l.from_id
-           WHERE l.to_id = t.id AND l.type = 'blocks'
-             AND b.status <> 'done')`,
-    );
+    return this.listOpenWork("awaiting-approval");
   }
 
   /**
@@ -1703,28 +1686,21 @@ export class TaskStore {
    * dropped task. The ready sweep turns each into one decision card.
    */
   listDeadBlocked(): TaskRecord[] {
-    return this.listOpenWork(
-      "dead-blocked",
-      // i18n-exempt: SQL, never shown to a person
-      `WHERE t.status = 'open' AND t.kind = 'work' AND t.gate_kind IS NULL
-         AND EXISTS (
-           SELECT 1 FROM task_links l JOIN tasks b ON b.id = l.from_id
-           WHERE l.to_id = t.id AND l.type = 'blocks'
-             AND b.status = 'dropped')`,
-    );
+    return this.listOpenWork("dead-blocked");
   }
 
   /**
-   * The open work `where` selects, priority first, then age, kept for the
-   * projection: the ready sweep reads each of these lists several times.
+   * The open work `OPEN_WORK_WHERE` selects, priority first, then age, kept for
+   * the projection: the ready sweep reads each of these lists several times.
    * With the kept copy it selects only ids from `tasks`, since a query
    * through the records view composes every candidate's shape and history
    * before it can sort or drop the row (docs/task-record.md, "The kept
    * copy").
    */
-  private listOpenWork(key: string, where: string): TaskRecord[] {
+  private listOpenWork(key: keyof typeof OPEN_WORK_WHERE): TaskRecord[] {
     const known = this.projection?.lists.get(key);
     if (known) return known;
+    const where = OPEN_WORK_WHERE[key];
     // i18n-exempt: SQL, never shown to a person
     const order = "ORDER BY t.priority, t.created_at, t.seq";
     const kept = this.keeping();
