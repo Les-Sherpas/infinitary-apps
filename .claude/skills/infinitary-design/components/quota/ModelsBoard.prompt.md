@@ -42,6 +42,7 @@ Where a control sits says how far it reaches (captain's pick from the three-way 
   The copy says Infinitary tries them unless you name a model for the task.
 - The Models disclosure explains automatic choice even while closed.
   When an upgrade kept dormant pins, list them in saved order and offer "Restore saved pins" without enabling them by default.
+- While a change saves, the section's controls are disabled; once it is saved, the control pressed has focus again, with its ring when a key pressed it.
 - No row menu, and no action that reaches past the lane it sits in.
 
 One pill per LISTED model per level, never one per catalog id.
