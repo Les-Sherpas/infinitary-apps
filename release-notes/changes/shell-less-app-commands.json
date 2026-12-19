@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "shell-less-app-commands",
+      "reason": "Changes only how an unsafe data reader and a crewmate on a computer with no task channel reach the app's tools: where the switch serves the app's commands, they now run them through a command tool instead of typed tools, holding the same tools and fences. A person sees the same cards, reports and refusals."
+    }
+  ]
+}
