@@ -293,10 +293,12 @@ const VERBS = APP_TOOL_COMMANDS.flatMap((def) =>
 
 /** A field's flag as docs/axi-commands.md writes the rule: kebab case, from snake or camel case. */
 function flagOf(name: string): string {
-  return `--${name
+  const flag = `--${name
     .replace(/([a-z0-9])([A-Z])/g, "$1-$2")
     .replace(/_/g, "-")
     .toLowerCase()}`;
+  // `--input` is a whole call's (docs/axi-commands.md), so use_integration's `input` is `--input-json`.
+  return flag === "--input" ? "--input-json" : flag;
 }
 
 const SCALARS = new Set(["string", "integer", "number", "boolean"]);
