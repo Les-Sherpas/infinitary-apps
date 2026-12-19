@@ -43,7 +43,9 @@ describe("the first mate's words", () => {
 // Intent: INF-10069's approved plan, part `firstmate-commands`: the first mate's tools become
 // commands behind "the same per-runtime switch as crewmates", with what it is served "unchanged
 // with it off", and "served words name commands". Its first rule, checked over every runtime, build
-// and setting below: it is served commands exactly when its runtime's switch is on.
+// and setting below: it is served commands exactly when its runtime's switch is on. INF-9709's seat
+// answer `first-mate-stays` keeps it off in release builds while INF-14533's `claude-release` turns
+// Claude crewmates on there, so a release build serves a Claude first mate its tools.
 describe("a first mate whose runtime's switch is on", () => {
   /** What the first mate on `backend` is served by an app whose switch reads `build`. */
   async function served(
@@ -56,7 +58,9 @@ describe("a first mate whose runtime's switch is on", () => {
       accounts: [{ id: "acct", providerId: provider, label: "One", enabled: true }],
       availableModels: [{ provider, id: model }],
       claudeSeat: true,
-      ...(build ? { appToolCommands: (runtime) => appToolCommandsOn(runtime, build) } : {}),
+      ...(build
+        ? { appToolCommands: (runtime) => appToolCommandsOn("firstmate", runtime, build) }
+        : {}),
     });
     settings.setFirstmateModel({ provider, id: model });
     await agent.converse("hello");

@@ -13,7 +13,7 @@ source:
   "#the-reviewers-rules":
     "e5a1fb566fedc593"
   "#run-your-organizations-hooks":
-    "b8d462f8e5666041"
+    "4a941418e4aa3f9d"
   "#allow-only-some-mcp-servers":
     "43eda37d3572713d"
   "#the-addresses-of-infinitarys-own-mcp-connections":
@@ -207,6 +207,9 @@ Windows에서 이 정책을 **사용 안 함**으로 설정하거나 줄 없이 
 ```
 
 각 이벤트에는 훅 그룹이 들어 있고, 각 그룹의 `matcher`는 모든 모델에서 그 그룹이 다루는 동작을 지정해요. 예를 들어 셸 명령에는 `Bash`, 편집과 새 파일에는 `Edit|Write`를 써요.
+Claude에서 일하는 선원은 보고와 카드 같은 Infinitary 자체 도구를 `infinitary-task-axi report` 같은 셸 명령으로 호출하므로, `Bash` 훅도 이 호출을 받아요.
+모르는 명령을 거부하는 가드는 이 명령을 통과시켜야 해요.
+그렇지 않으면 선원이 보고할 수 없어요.
 Infinitary는 동작 전인 `PreToolUse`와 동작 후인 `PostToolUse`에서 `command` 훅을 실행해요. 다른 이벤트나 유형의 훅은 설정에 실행되지 않는 훅으로 표시돼요.
 훅은 Claude Code에서와 같은 방식으로 답해요. 동작 전에는 종료 코드 2나 `deny`가 동작을 멈추고, `ask`는 그 사람이 허용할 때까지 동작을 보류해요. 동작 후에는 종료 코드 2나 `block`이 결과를 실패로 처리해요.
 시작할 수 없거나 초 단위의 `timeout`(생략하면 60)을 넘겨 실행되는 훅은 동작을 멈추거나, 동작 후라면 그 결과를 실패로 처리해요.

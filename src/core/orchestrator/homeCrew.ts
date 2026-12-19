@@ -358,7 +358,7 @@ export function startHomeCrew({
     build: host.app.version,
     // Each runtime's switch, read at each crewmate's open (docs/axi-commands.md, "The switch").
     appToolCommands: (backend) =>
-      appToolCommandsOn(backend, { version: host.app.version, env: process.env }),
+      appToolCommandsOn("crewmate", backend, { version: host.app.version, env: process.env }),
     source: () => readSelfSourceAsync(sourceLocation),
     sessions: sessionFactories,
     machines: placed,

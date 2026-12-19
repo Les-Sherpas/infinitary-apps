@@ -336,12 +336,15 @@ describe("what each arm serves", () => {
   it("puts the attempt driver's arm on the environment the switch reads", () => {
     const env: NodeJS.ProcessEnv = { FM3000_APP_TOOL_COMMANDS: "all" };
     applyToolArm("tools", env);
-    expect(env).toEqual({});
+    expect(env).toEqual({ INFINITARY_APP_TOOL_COMMANDS: "none" });
     applyToolArm("commands", env);
     expect(env).toEqual({ INFINITARY_APP_TOOL_COMMANDS: "all" });
     expect(armSwitch("commands")("claude")).toBe(true);
     expect(armSwitch("commands")("pi")).toBe(true);
+    // A release build serves Claude crewmates commands (INF-14533, `claude-release`), so the
+    // tools arm turns the switch off rather than leaving it to the build.
     expect(armSwitch("tools")("claude")).toBe(false);
+    expect(armSwitch("tools")("pi")).toBe(false);
   });
 });
 

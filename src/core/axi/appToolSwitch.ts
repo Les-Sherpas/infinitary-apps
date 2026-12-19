@@ -12,33 +12,48 @@ import type { AppToolWordsMode } from "./appToolWords";
 
 /**
  * Whether a crewmate's bridged app tools, and the first mate's tools, reach it
- * as commands instead of tools (docs/axi-commands.md, "The switch"). Each
- * runtime has its own switch with an alpha setting and a release setting: an
- * alpha build is one whose version `isAlphaVersion` reads as an alpha, the
- * test the freeze recorder uses, and every other build reads the release
- * setting. Every runtime goes on in alpha builds together, Antigravity too
- * though the evaluation gate measured only Claude and Pi (part 9,
- * `switch-on`); release builds stay off until a day of alpha work decides
- * them (part 10).
+ * as commands instead of tools (docs/axi-commands.md, "The switch"). Each seat
+ * (crewmates, the first mate) has a row per runtime with an alpha setting and
+ * a release setting: an alpha build is one whose version `isAlphaVersion`
+ * reads as an alpha, the test the freeze recorder uses, and every other build
+ * reads the release setting. Every alpha setting is on (INF-9584 part 9,
+ * `switch-on`). Release builds serve commands to Claude crewmates only: on
+ * the second alpha day Claude crewmates passed every bar the evaluation rules
+ * set against the tools week and Pi missed four, Antigravity ran no crewmate
+ * work to judge, and the first mate stays off in release builds by the
+ * captain's seat answer (INF-14533, `claude-release`; INF-9709,
+ * `first-mate-stays`).
  */
 
 /** The runtimes a crewmate or the first mate runs on, each with its own switch. */
 export type AppToolRuntime = "claude" | "pi" | "antigravity";
 
+/** Who reads the switch: a crewmate or the first mate, each with its own row per runtime. */
+export type AppToolSeat = "crewmate" | "firstmate";
+
 export type AppToolSwitch = Readonly<
   Record<AppToolRuntime, { readonly alpha: boolean; readonly release: boolean }>
 >;
 
-export const APP_TOOL_COMMANDS_SWITCH: AppToolSwitch = {
-  claude: { alpha: true, release: false },
-  pi: { alpha: true, release: false },
-  antigravity: { alpha: true, release: false },
+export const APP_TOOL_COMMANDS_SWITCH: Readonly<Record<AppToolSeat, AppToolSwitch>> = {
+  crewmate: {
+    claude: { alpha: true, release: true },
+    pi: { alpha: true, release: false },
+    antigravity: { alpha: true, release: false },
+  },
+  firstmate: {
+    claude: { alpha: true, release: false },
+    pi: { alpha: true, release: false },
+    antigravity: { alpha: true, release: false },
+  },
 };
 
 /**
  * `INFINITARY_APP_TOOL_COMMANDS`: a test or evaluation run turns commands on
  * whatever the build, for `all` runtimes or a comma-separated list of them
- * (`claude,pi`). It only turns runtimes on; any other word changes nothing.
+ * (`claude,pi`); `none` serves every runtime tools, for an evaluation's tools
+ * arm and a journey's hermetic start, since a release build serves Claude
+ * crewmates commands. Any other word changes nothing.
  */
 export const APP_TOOL_COMMANDS_SETTING = "APP_TOOL_COMMANDS";
 
@@ -48,17 +63,19 @@ function runtimeOf(backend: string): AppToolRuntime | undefined {
     : undefined;
 }
 
-/** Whether `backend` serves its crewmates and the first mate commands on a build of `version`. */
+/** Whether `backend` serves `seat` commands on a build of `version`. */
 export function appToolCommandsOn(
+  seat: AppToolSeat,
   backend: string,
   build: { version: string; env: Readonly<Record<string, string | undefined>> },
-  table: AppToolSwitch = APP_TOOL_COMMANDS_SWITCH,
+  table: AppToolSwitch = APP_TOOL_COMMANDS_SWITCH[seat],
 ): boolean {
   const runtime = runtimeOf(backend);
   if (!runtime) return false;
   const asked = settingFrom(build.env, APP_TOOL_COMMANDS_SETTING)
     ?.split(",")
     .map((word) => word.trim().toLowerCase());
+  if (asked?.includes("none")) return false;
   if (asked?.includes("all") || asked?.includes(runtime)) return true;
   const setting = table[runtime];
   return isAlphaVersion(build.version) ? setting.alpha : setting.release;

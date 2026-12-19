@@ -8,11 +8,12 @@ import type { TaskRuntime } from "./crewRuntime";
 import type { CrewmateSpec } from "./crewSession";
 
 // Intent: INF-9584's approved plan, part 6 (`switch`), and its review, with
-// part 9 (`switch-on`): commands on in alpha builds, off in release builds. A
-// bounded check over every case below, run on the real switch and the real
-// open, of three rules:
+// part 9 (`switch-on`): commands on in alpha builds, off in release builds,
+// and INF-14533's answer `claude-release`: on in release builds for Claude
+// crewmates. A bounded check over every case below, run on the real switch and
+// the real open, of three rules:
 // 1. With no environment setting, a crewmate is served commands only on an
-//    alpha build; on a release build it opens with the spec it had and in
+//    alpha build or on Claude; otherwise it opens with the spec it had and in
 //    tools words.
 // 2. An unsafe data reader, which has no shell, is never served commands.
 // 3. A computer that runs work is never asked for commands unless it lists the
@@ -43,7 +44,7 @@ const REMOTE = "mac-studio";
 function reachAt(place: Place, version: string, setting: string | undefined) {
   const env = setting === undefined ? {} : { INFINITARY_APP_TOOL_COMMANDS: setting };
   return {
-    appToolCommands: (backend: string) => appToolCommandsOn(backend, { version, env }),
+    appToolCommands: (backend: string) => appToolCommandsOn("crewmate", backend, { version, env }),
     ...(place.local && place.grant ? { taskCommands: { grantAppTools: () => undefined } } : {}),
     machines: {
       keepsBrowsers: (id: string) => id === REMOTE && !place.local && place.browsers,
@@ -70,7 +71,11 @@ it("serves commands only where every rule allows, across every bounded case", as
             } as CrewmateSpec;
             const reach = reachAt(place, version, setting);
             const named = setting?.split(",") ?? [];
-            const settingOn = named.includes("all") || named.includes(runtime) || version === ALPHA;
+            const settingOn =
+              named.includes("all") ||
+              named.includes(runtime) ||
+              version === ALPHA ||
+              runtime === "claude";
             const shellHolds = place.local ? place.grant : place.lists && place.commands;
             const expected = settingOn && !fenced && shellHolds;
             const at = `${runtime} fenced=${fenced} ${version} ${setting} ${JSON.stringify(place)}`;
@@ -90,7 +95,8 @@ it("serves commands only where every rule allows, across every bounded case", as
               expect(opened, at).toBe(crewmate);
               expect([task.appToolWords, words], at).toEqual(["tools", "tools"]);
             }
-            if (setting === undefined && version !== ALPHA) expect(expected, at).toBe(false);
+            if (setting === undefined && version !== ALPHA && runtime !== "claude")
+              expect(expected, at).toBe(false);
             if (fenced) expect(expected, at).toBe(false);
           }
   expect(cases).toBe(480);
