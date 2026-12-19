@@ -23,9 +23,7 @@ describe("the call replay's hand-off fault", () => {
     // What a voice said on a real call while it started work on a wish.
     const wish = "I really hope we can consolidate all these voice call tasks into one.";
     const score = scoreReplay([heard(wish, "Letting me note your consolidation hope.")]);
-    expect(score.faults.handOffs).toEqual([
-      `"${wish}" → Letting me note your consolidation hope.`,
-    ]);
+    expect(score.faults.handOffs).toEqual([`"${wish}" → Letting me note your consolidation hope.`]);
   });
 
   it("lists a voice that waits to see what comes back", () => {
