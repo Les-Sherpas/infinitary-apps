@@ -105,6 +105,22 @@ export function sourceRunIsolated(input: {
 }
 
 /**
+ * Whether the window stays hidden: on a test's isolated folder, and on a development run that asks
+ * (`INFINITARY_HIDE_WINDOW=1`), as an e2e run from source with no isolated folder does (captain
+ * directive: e2e runs are windowless). A packaged app always shows it.
+ */
+export function windowStaysHidden(input: {
+  packaged: boolean;
+  env: Record<string, string | undefined>;
+  choice: UserDataChoice;
+}): boolean {
+  return (
+    input.choice.kind === "isolated" ||
+    (!input.packaged && settingFrom(input.env, "HIDE_WINDOW") === "1")
+  );
+}
+
+/**
  * A packaged build is the release unless its package.json carries the dev
  * stamp. An unreadable or unparseable file reads as the release: the
  * installed app must keep opening the folder it always has.
