@@ -163,10 +163,12 @@ describe("batches.list", () => {
       viewOf({ ...RECORD, open: { ...open, merging: { head: HEAD, since: NOW - 60_000 } } }),
     ).toEqual({ since: NOW - 60_000, tries: 0, said: null });
     expect(viewOf({ ...RECORD, open: { ...open } })).toBeUndefined();
-    expect(viewOf({ ...RECORD, open: { ...open, merging: { ...merging, head: "2".repeat(40) } } }))
-      .toBeUndefined();
-    expect(viewOf({ ...RECORD, open: { ...RECORD.open, merging } as BatchRecord["open"] }))
-      .toBeUndefined();
+    expect(
+      viewOf({ ...RECORD, open: { ...open, merging: { ...merging, head: "2".repeat(40) } } }),
+    ).toBeUndefined();
+    expect(
+      viewOf({ ...RECORD, open: { ...RECORD.open, merging } as BatchRecord["open"] }),
+    ).toBeUndefined();
   });
 
   // Intent: INF-9159's captain ask to update the Batches panel: expose per-change waiting-line

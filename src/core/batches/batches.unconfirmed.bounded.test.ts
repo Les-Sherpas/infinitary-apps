@@ -30,7 +30,12 @@ const CHANGES: BatchChange[] = [
 ];
 
 /** What happens where the project lives before each later pass. */
-const EVENTS = ["nothing", "its merge lands", "the host says its merge failed", "the app restarts"] as const;
+const EVENTS = [
+  "nothing",
+  "its merge lands",
+  "the host says its merge failed",
+  "the app restarts",
+] as const;
 type Event = (typeof EVENTS)[number];
 
 /** Every sequence of `length` events. */

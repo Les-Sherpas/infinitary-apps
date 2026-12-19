@@ -110,7 +110,6 @@ import { BatchPractice, type BatchPracticeSnapshot } from "./practice";
 import { BatchRebuilds, untoldStack } from "./rebuild";
 import { type StackDisposition, stackReady } from "./stackPractice";
 import { BatchStories, batchTitle, trialMark } from "./stories";
-import { type BatchUnmerged, unmergedWait } from "./unmerged";
 import {
   approvedFixInLine,
   type ConfirmedFix,
@@ -120,6 +119,7 @@ import {
   type TrialOwner,
   trialStartTarget,
 } from "./trial";
+import { type BatchUnmerged, unmergedWait } from "./unmerged";
 import { BATCH_WORDS } from "./words";
 import { awaitingWorkflows, workflowsRan } from "./workflows";
 

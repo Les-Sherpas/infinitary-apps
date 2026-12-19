@@ -643,7 +643,9 @@ describe("the controls the Batches panel offers", () => {
     const now = 61_000 + 5 * 60_000;
     expect(stateShort(open({ merging: merging(0) }), now)).toBe("merging 5m");
     expect(stateShort(open({ merging: merging(4) }), now)).toBe("merging 5m");
-    expect(stateFull(open({ merging: merging(0) }))).toMatch(/^Checks passed; merging since [^.]+$/);
+    expect(stateFull(open({ merging: merging(0) }))).toMatch(
+      /^Checks passed; merging since [^.]+$/,
+    );
     expect(stateFull(open({ merging: merging(1) }))).toMatch(
       /^Checks passed; merging since .+\. The merge failed once where the project lives; the app keeps trying \(GitHub answered 502 to PUT \/repos\/acme\/meter\/pulls\/31\/merge-async: Server Error\)$/,
     );

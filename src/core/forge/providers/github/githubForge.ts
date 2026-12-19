@@ -16,11 +16,11 @@ import {
 } from "../../api";
 import {
   type Forge,
+  ForgeAllowanceSpent,
   ForgeBaseMoved,
   type ForgeChange,
   type ForgeChecks,
   type ForgeComment,
-  ForgeAllowanceSpent,
   ForgeError,
   type ForgeLocation,
   ForgeMergeUnconfirmed,
@@ -695,6 +695,7 @@ export class GitHubForge implements Forge {
     // Still running when the reads ended: unknown, so the pull request is read before anything
     // else and the merge is never sent again at this version.
     throw new ForgeMergeUnconfirmed(
+      // i18n-exempt: served to the crewmate in the merge answer, stays English
       `${this.place} had not finished merging ${this.label(change)} when the app stopped reading`,
     );
   }
@@ -819,6 +820,7 @@ export class GitHubForge implements Forge {
           !(caught instanceof ForgeAllowanceSpent)
         )
           throw new ForgeMergeUnconfirmed(
+            // i18n-exempt: served to the crewmate in the merge answer, stays English
             `${this.place} took the merge and its result could not be read: ${caught.message}`,
           );
         throw caught;

@@ -846,11 +846,15 @@ export const BATCH_UNMERGED_OPENING =
 function unmergedCause(facts: Extract<WakeFacts, { kind: "batch-unmerged" }>): string {
   // i18n-exempt: a wake served to the first mate, never shown to a person
   const place = facts.place ?? "the project's host";
+  // i18n-exempt: a wake served to the first mate, never shown to a person
   if (facts.tries > 0)
     return `${place} failed its merge ${facts.tries === 1 ? "once" : `${facts.tries} times`}, each with an error the app treats as passing and sends again at its next look${facts.said ? `, the last saying "${facts.said}"` : ""}`;
+  // i18n-exempt: a wake served to the first mate, never shown to a person
   if (facts.readiness === "computing")
     return `${place} has not yet read it ready to merge, so no merge was sent`;
+  // i18n-exempt: a wake served to the first mate, never shown to a person
   if (facts.readiness === "draft") return `it is a draft on ${place}, so no merge was sent`;
+  // i18n-exempt: a wake served to the first mate, never shown to a person
   return "no merge was sent at this version";
 }
 

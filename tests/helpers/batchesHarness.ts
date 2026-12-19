@@ -1,12 +1,12 @@
 import { createHash } from "node:crypto";
 import { Batches, type BatchesOptions, type BatchHeld } from "../../src/core/batches/batches";
-import type { BatchUnmerged } from "../../src/core/batches/unmerged";
 import {
   type Combined,
   type CombineInput,
   LEFT_OUT_WORDS,
   type MergedBase,
 } from "../../src/core/batches/combine";
+import type { BatchUnmerged } from "../../src/core/batches/unmerged";
 import type {
   Forge,
   ForgeChange,
