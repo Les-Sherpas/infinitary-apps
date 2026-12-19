@@ -481,6 +481,14 @@ export async function seedCaptainSizedRecord(
       step < R.live
         ? (LIVE_HOLDS[step % LIVE_HOLDS.length] as Hold)
         : (CLOSED_HOLDS[step % CLOSED_HOLDS.length] as Hold);
+    // What live work waits on finished: a live task waiting on cancelled
+    // work is a wait that can never end, which wakes the first mate until it
+    // is settled, so a long-running record holds none.
+    const waitedOn = new Set(
+      Array.from({ length: R.live }, (_, step) => step)
+        .filter((step) => holdOf(step) === "waits-on")
+        .map((step) => held[step] as number),
+    );
     // A live holder names what it builds on or retries in its shape.
     const named = new Map<number, { field: "basis" | "escalate_from"; index: number }>();
     for (let step = 0; step < R.live; step += 1) {
@@ -693,7 +701,7 @@ export async function seedCaptainSizedRecord(
       if (!live)
         tasks.close(
           id,
-          index % 7 === 0
+          index % 7 === 0 && !waitedOn.has(index)
             ? { status: "dropped", reason: "cancelled", actor: "host" }
             : { status: "done", reason: "finished", actor: "host" },
         );
@@ -881,6 +889,7 @@ export async function seedCaptainSizedRecord(
       live: tasks.listLive().length,
       active: tasks.listActive().length,
       held: tasks.heldByLiveWork().size,
+      deadWaits: tasks.graph.listDeadBlocked().length,
       cards: count("SELECT COUNT(*) AS n FROM cards WHERE resolved_at IS NOT NULL"),
       openCards: cards.listOpen().length,
       links: count("SELECT COUNT(*) AS n FROM task_links"),
@@ -899,6 +908,7 @@ export async function seedCaptainSizedRecord(
       live: R.live,
       active: R.active,
       held: R.held,
+      deadWaits: 0,
       cards: R.cards,
       openCards: R.openCards,
       links: R.links,
