@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "voice-held-presses",
+      "kind": "feature",
+      "area": "firstmate",
+      "title": "Say yes on a call to press a button that waits for your click",
+      "body": "On a call from your computer, your first mate can now press a button that used to wait for your click, such as Merge, Ask me Monday or an approval. It lights the button on the card, reads it back and asks if you are sure, and presses it only when you say yes next. Anything else in between, such as another card coming to the front or the card changing, puts the light out and presses nothing. Always allow, Yes, make it standing, a merge past the branch rules, a step you run in Terminal, keeping or bringing secrets and buttons that open Settings still wait for your own click.",
+      "picture": {
+        "dark": "voice-held-presses-dark.webp",
+        "light": "voice-held-presses-light.webp",
+        "alt": "A card on a call with its Ask me Monday button lit by an accent ring while the first mate waits for the captain's spoken yes"
+      },
+      "docsSite": ["the-first-mate"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
