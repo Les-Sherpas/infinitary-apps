@@ -569,6 +569,9 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
       files: "tests/e2e/record-controls.spec.ts",
       platforms: "linux",
       mac_all: false,
+      // The comparison for edited files: CI's test checkout is one commit deep and holds no
+      // origin/main, so the request names HEAD, where the named file reads as not edited.
+      base: "HEAD",
     };
     const inputs = chooserInputs(journeys.jobs["choose-journeys"], { inputs: requested });
     // GitHub as it answered that chooser for main's journeys runs. The verify
@@ -744,6 +747,8 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
         platforms: "linux",
         mac_all: false,
         hosted: false,
+        // The comparison for edited files: HEAD, which CI's one-commit test checkout holds.
+        base: "HEAD",
       },
       vars,
     });

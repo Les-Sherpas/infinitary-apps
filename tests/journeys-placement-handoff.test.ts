@@ -79,7 +79,13 @@ describe("the placement the branch check hands journeys.yml", () => {
     // The Linux observations step always leaves its folder and jobs file.
     mkdirSync(join(temp, "linux-journey-times"));
     writeFileSync(join(temp, "linux-journey-jobs.json"), "[]");
-    const inputs = chooserInputs(list, { steps: { journeys: { outputs: listed } } });
+    // The chooser reads which listed files the change edits against its repeat base, which the
+    // list job leaves at origin/main; CI's test checkout is one commit deep and holds no
+    // origin/main, so the comparison is HEAD itself, where no listed file reads as edited.
+    const inputs = {
+      ...chooserInputs(list, { steps: { journeys: { outputs: listed } } }),
+      "repeat-base": "HEAD",
+    };
     const chosen = runStep("select", { inputs }, temp);
     const covered = { proves: "true", journeys: "2" };
     const handed = runStep(
