@@ -280288,7 +280288,20 @@ ${FRAME_KEYBOARD_SCRIPT}
      * "Words to a change's crewmate"): nothing is sent while one stands, and one still standing
      * `WORDS_WAIT_MS` later leaves the batch. A combine starts without it.
      */
-    waits: array(object({ taskId: string(), since: number() })).optional()
+    waits: array(object({ taskId: string(), since: number() })).optional(),
+    /**
+     * Its checks passed at `head` with nothing holding it, since `since` (docs/forge.md, "A batch
+     * whose checks passed"): the panel says merging, not checking. `tries` counts the merges the
+     * host failed with a passing error since then, each tried again at the next pass, and `said`
+     * is the host's words for the last. A reading that is pending or failed again, or a fresh
+     * hold, ends it; a mark at another version is stale (`mergingAt`).
+     */
+    merging: object({
+      head: string(),
+      since: number(),
+      tries: number().int().positive().optional(),
+      said: string().optional()
+    }).optional()
   });
   const batchReceiptSchema = object({
     taskId: string(),
@@ -280609,6 +280622,16 @@ ${FRAME_KEYBOARD_SCRIPT}
            * captain's newer words (`OpenBatch.waits`); absent with none, and from an older home.
            */
           waits: array(batchTaskSchema.extend({ since: number() })).optional(),
+          /**
+           * Its checks passed at its version with nothing holding it (`mergingAt`): since when,
+           * how many merges the host failed since, and the host's words for the last. Absent
+           * while its checks run or it is held, and from an older home.
+           */
+          merging: object({
+            since: number(),
+            tries: number().int().nonnegative(),
+            said: string().nullable()
+          }).optional(),
           /** Its checks as last read at its version; null before the first reading. */
           checks: batchChecksReadingSchema.nullable(),
           /**

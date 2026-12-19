@@ -532,6 +532,7 @@
     <string name="batchesPanelMembersLabel">Các thay đổi trong lô này</string>
     <string name="batchesPanelMerged">đã gộp</string>
     <string name="batchesPanelMergedNumber">#%1$s đã gộp</string>
+    <string name="batchesPanelMerging">đang gộp %1$s</string>
     <plurals name="batchesPanelMinutes">
         <item quantity="other">%1$s phút</item>
     </plurals>
@@ -606,6 +607,10 @@
     <string name="batchesPanelStartNow">Bắt đầu ngay</string>
     <string name="batchesPanelStateChecking">Đang kiểm tra từ %1$s</string>
     <string name="batchesPanelStateCombining">Đang kết hợp lại các thay đổi trên nhánh chính mới nhất</string>
+    <plurals name="batchesPanelStateMergeFailing">
+        <item quantity="other">Đã đạt kiểm tra; đang gộp từ %3$s. Lệnh gộp đã thất bại %1$s lần tại nơi lưu trữ dự án; ứng dụng vẫn tiếp tục thử (%2$s)</item>
+    </plurals>
+    <string name="batchesPanelStateMerging">Đã đạt kiểm tra; đang gộp từ %1$s</string>
     <string name="batchesPanelStateOpening">Đang mở pull request của lô</string>
     <string name="batchesPanelStateQueue">Đã qua các kiểm tra và đang chờ trong hàng chờ gộp của dự án</string>
     <string name="batchesPanelStateWaitsForWords">Đã đạt kiểm tra; từ %2$s đang chờ thủy thủ của %1$s trả lời lời mới của bạn</string>

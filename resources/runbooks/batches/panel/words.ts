@@ -8,14 +8,18 @@ import * as m from "./messages.generated";
 
 type Open = NonNullable<PanelBatchRepo["open"]>;
 
-/** What the open batch is doing now. */
-export type BatchState = "held" | "queued" | "combining" | "opening" | "checking";
+/**
+ * What the open batch is doing now: `merging` once its checks passed at its version with
+ * nothing holding it (#1941), so a batch whose merge keeps failing never reads as checking.
+ */
+export type BatchState = "held" | "queued" | "combining" | "opening" | "merging" | "checking";
 
 export function stateOf(open: Open): BatchState {
   if (open.hold) return "held";
   if (open.queued) return "queued";
   if (open.stale) return "combining";
   if (open.number === null) return "opening";
+  if (open.merging) return "merging";
   return "checking";
 }
 
@@ -173,6 +177,8 @@ export function toneOf(open: Open, hold: HoldState | null = null): "busy" | "dan
     return noOneMoves(held) ? "danger" : "warn";
   }
   if (state === "combining" || state === "opening") return "idle";
+  // A merge the host keeps failing asks for attention, though the app keeps trying.
+  if (state === "merging" && (open.merging?.tries ?? 0) > 0 && !open.waits?.length) return "warn";
   return "busy";
 }
 
@@ -334,11 +340,14 @@ export function stateShort(open: Open, now: number, hold: HoldState | null = nul
       return m.batchesPanelCombining();
     case "opening":
       return m.batchesPanelOpening();
+    case "merging":
     case "checking": {
       // Ready to merge, it waits for a member's crewmate to answer the captain's newer words.
       const wait = open.waits?.[0];
-      return wait
-        ? m.batchesPanelWaitsForWords({ key: taskName(wait), duration: took(now - wait.since) })
+      if (wait)
+        return m.batchesPanelWaitsForWords({ key: taskName(wait), duration: took(now - wait.since) });
+      return open.merging
+        ? m.batchesPanelMerging({ duration: took(now - open.merging.since) })
         : m.batchesPanelChecking({ duration: took(now - open.since) });
     }
   }
@@ -365,9 +374,16 @@ export function stateFull(open: Open): string {
       return m.batchesPanelStateOpening();
     default: {
       const wait = open.waits?.[0];
-      return wait
-        ? m.batchesPanelStateWaitsForWords({ key: taskName(wait), time: clock(wait.since) })
-        : m.batchesPanelStateChecking({ time: clock(open.since) });
+      if (wait) return m.batchesPanelStateWaitsForWords({ key: taskName(wait), time: clock(wait.since) });
+      const merging = open.merging;
+      if (!merging) return m.batchesPanelStateChecking({ time: clock(open.since) });
+      return merging.tries > 0
+        ? m.batchesPanelStateMergeFailing({
+            time: clock(merging.since),
+            count: merging.tries,
+            detail: merging.said ?? "",
+          })
+        : m.batchesPanelStateMerging({ time: clock(merging.since) });
     }
   }
 }
@@ -663,8 +679,9 @@ export type Control = "start-now" | "pause" | "resume" | "stop" | "try-again";
 /**
  * The controls a project's batches take now, as the app would answer them: Start now while
  * no batch is open and a change waits; Pause while changes wait and none is paused; Resume
- * while paused; Stop on a batch whose checks run, never a held one or one being merged; Try
- * again on a held batch. A project from a home before batch controls takes none.
+ * while paused; Stop on a batch whose checks run or passed, never a held one or one in the
+ * host's merge queue; Try again on a held batch. A project from a home before batch controls
+ * takes none.
  */
 export function controlsOf(repo: PanelBatchRepo): Control[] {
   if (repo.paused === undefined) return [];
@@ -673,7 +690,8 @@ export function controlsOf(repo: PanelBatchRepo): Control[] {
   if (!open && repo.line.length > 0) controls.push("start-now");
   if (repo.paused === null && repo.line.length > 0) controls.push("pause");
   if (repo.paused !== null) controls.push("resume");
-  if (open?.head && stateOf(open) === "checking") controls.push("stop");
+  if (open?.head && (stateOf(open) === "checking" || stateOf(open) === "merging"))
+    controls.push("stop");
   if (open?.head && open.hold) controls.push("try-again");
   return controls;
 }

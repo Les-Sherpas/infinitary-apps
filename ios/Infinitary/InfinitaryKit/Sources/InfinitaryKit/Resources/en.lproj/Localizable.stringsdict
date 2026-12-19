@@ -419,6 +419,22 @@
       <string>%1$ld wait for %2$@</string>
     </dict>
   </dict>
+  <key>batchesPanelStateMergeFailing</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Checks passed; merging since %3$@. The merge failed once where the project lives; the app keeps trying (%2$@)</string>
+      <key>other</key>
+      <string>Checks passed; merging since %3$@. The merge failed %1$ld times where the project lives; the app keeps trying (%2$@)</string>
+    </dict>
+  </dict>
   <key>batchesPanelStopSays</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

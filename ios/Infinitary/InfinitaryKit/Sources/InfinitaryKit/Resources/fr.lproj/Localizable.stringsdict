@@ -471,6 +471,24 @@
       <string>%1$ld attendent %2$@</string>
     </dict>
   </dict>
+  <key>batchesPanelStateMergeFailing</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Vérifications réussies ; en fusion depuis %3$@. La fusion a échoué une fois là où se trouve le projet ; l’app continue d’essayer (%2$@)</string>
+      <key>many</key>
+      <string>Vérifications réussies ; en fusion depuis %3$@. La fusion a échoué %1$ld fois là où se trouve le projet ; l’app continue d’essayer (%2$@)</string>
+      <key>other</key>
+      <string>Vérifications réussies ; en fusion depuis %3$@. La fusion a échoué %1$ld fois là où se trouve le projet ; l’app continue d’essayer (%2$@)</string>
+    </dict>
+  </dict>
   <key>batchesPanelStopSays</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

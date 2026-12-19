@@ -481,6 +481,7 @@
 "batchesPanelMembersLabel" = "التغييرات في هذه الدفعة";
 "batchesPanelMerged" = "دُمجت";
 "batchesPanelMergedNumber" = "#%1$@ دُمجت";
+"batchesPanelMerging" = "قيد الدمج منذ %1$@";
 "batchesPanelNeedsYou" = "تحتاجك منذ %1$@";
 "batchesPanelNext" = "التالية %1$@";
 "batchesPanelNextAfter" = "بعد %1$@";
@@ -525,6 +526,7 @@
 "batchesPanelStartNow" = "ابدأ الآن";
 "batchesPanelStateChecking" = "قيد الفحص منذ %1$@";
 "batchesPanelStateCombining" = "يُعاد جمع التغييرات على أحدث نسخة من الفرع الرئيسي";
+"batchesPanelStateMerging" = "نجحت الفحوصات؛ قيد الدمج منذ %1$@";
 "batchesPanelStateOpening" = "يُفتح طلب السحب الخاص بالدفعة";
 "batchesPanelStateQueue" = "نجحت فحوصاتها وتنتظر في قائمة انتظار الدمج في مشروعك";
 "batchesPanelStateWaitsForWords" = "نجحت الفحوصات؛ تنتظر منذ %2$@ أن يُجيب فرد طاقم %1$@ عن كلماتك الأحدث";

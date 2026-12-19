@@ -58,6 +58,7 @@
   "batchesPanelMembersLabel": "この一括プルリクエストの変更",
   "batchesPanelMerged": "マージ済み",
   "batchesPanelMergedNumber": "#{number} マージ済み",
+  "batchesPanelMerging": "マージ中 {duration}",
   "batchesPanelMinutes": {
     "plural": "count",
     "other": "{count}分"
@@ -142,6 +143,11 @@
   "batchesPanelStartNow": "今すぐ開始",
   "batchesPanelStateChecking": "{time} からチェック中",
   "batchesPanelStateCombining": "最新のメインブランチで変更をまとめ直しています",
+  "batchesPanelStateMergeFailing": {
+    "plural": "count",
+    "other": "チェック合格。{time} からマージ中。プロジェクトの置き場所でマージが {count} 回失敗し、アプリが再試行を続けています（{detail}）"
+  },
+  "batchesPanelStateMerging": "チェック合格。{time} からマージ中",
   "batchesPanelStateOpening": "一括プルリクエストを作成しています",
   "batchesPanelStateQueue": "チェックに合格し、プロジェクトのマージキューで待機しています",
   "batchesPanelStateWaitsForWords": "チェック合格。{time} から {key} の担当の乗組員があなたの新しい言葉に答えるのを待っています",

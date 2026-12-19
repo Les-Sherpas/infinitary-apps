@@ -481,6 +481,7 @@
 "batchesPanelMembersLabel" = "Changes in this batch";
 "batchesPanelMerged" = "merged";
 "batchesPanelMergedNumber" = "#%1$@ merged";
+"batchesPanelMerging" = "merging %1$@";
 "batchesPanelNeedsYou" = "needs you %1$@";
 "batchesPanelNext" = "next %1$@";
 "batchesPanelNextAfter" = "after %1$@";
@@ -525,6 +526,7 @@
 "batchesPanelStartNow" = "Start now";
 "batchesPanelStateChecking" = "Checking since %1$@";
 "batchesPanelStateCombining" = "Combining the changes again on the newest main branch";
+"batchesPanelStateMerging" = "Checks passed; merging since %1$@";
 "batchesPanelStateOpening" = "Opening the batch's pull request";
 "batchesPanelStateQueue" = "Passed its checks and waiting in your project's merge queue";
 "batchesPanelStateWaitsForWords" = "Checks passed; waiting since %2$@ for %1$@’s crewmate to answer your newer words";

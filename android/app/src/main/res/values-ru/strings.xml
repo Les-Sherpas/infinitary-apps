@@ -580,6 +580,7 @@
     <string name="batchesPanelMembersLabel">Изменения в этом пакете</string>
     <string name="batchesPanelMerged">слит</string>
     <string name="batchesPanelMergedNumber">#%1$s слит</string>
+    <string name="batchesPanelMerging">сливается %1$s</string>
     <plurals name="batchesPanelMinutes">
         <item quantity="one">%1$s мин</item>
         <item quantity="few">%1$s мин</item>
@@ -684,6 +685,13 @@
     <string name="batchesPanelStartNow">Запустить сейчас</string>
     <string name="batchesPanelStateChecking">Проверяется с %1$s</string>
     <string name="batchesPanelStateCombining">Изменения заново объединяются на самой новой основной ветке</string>
+    <plurals name="batchesPanelStateMergeFailing">
+        <item quantity="one">Проверки пройдены; сливается с %3$s. Слияние не удалось %1$s раз там, где размещён проект; приложение продолжает пытаться (%2$s)</item>
+        <item quantity="few">Проверки пройдены; сливается с %3$s. Слияние не удалось %1$s раза там, где размещён проект; приложение продолжает пытаться (%2$s)</item>
+        <item quantity="many">Проверки пройдены; сливается с %3$s. Слияние не удалось %1$s раз там, где размещён проект; приложение продолжает пытаться (%2$s)</item>
+        <item quantity="other">Проверки пройдены; сливается с %3$s. Слияние не удалось %1$s раза там, где размещён проект; приложение продолжает пытаться (%2$s)</item>
+    </plurals>
+    <string name="batchesPanelStateMerging">Проверки пройдены; сливается с %1$s</string>
     <string name="batchesPanelStateOpening">Открывается пул-реквест пакета</string>
     <string name="batchesPanelStateQueue">Проверки пройдены, пакет ждёт в очереди слияния вашего проекта</string>
     <string name="batchesPanelStateWaitsForWords">Проверки пройдены; с %2$s ждёт, пока член экипажа %1$s ответит на ваши новые слова</string>

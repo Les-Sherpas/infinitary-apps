@@ -481,6 +481,7 @@
 "batchesPanelMembersLabel" = "この一括プルリクエストの変更";
 "batchesPanelMerged" = "マージ済み";
 "batchesPanelMergedNumber" = "#%1$@ マージ済み";
+"batchesPanelMerging" = "マージ中 %1$@";
 "batchesPanelNeedsYou" = "あなたの対応待ち %1$@";
 "batchesPanelNext" = "次は %1$@";
 "batchesPanelNextAfter" = "%1$@ の後";
@@ -525,6 +526,7 @@
 "batchesPanelStartNow" = "今すぐ開始";
 "batchesPanelStateChecking" = "%1$@ からチェック中";
 "batchesPanelStateCombining" = "最新のメインブランチで変更をまとめ直しています";
+"batchesPanelStateMerging" = "チェック合格。%1$@ からマージ中";
 "batchesPanelStateOpening" = "一括プルリクエストを作成しています";
 "batchesPanelStateQueue" = "チェックに合格し、プロジェクトのマージキューで待機しています";
 "batchesPanelStateWaitsForWords" = "チェック合格。%2$@ から %1$@ の担当の乗組員があなたの新しい言葉に答えるのを待っています";

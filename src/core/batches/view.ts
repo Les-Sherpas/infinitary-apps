@@ -5,6 +5,7 @@ import {
   type BatchRecord,
   type BatchRepairView,
   batchRepairOf,
+  mergingAt,
   repairFixesOf,
   repairTrialOf,
 } from "@shared/batches";
@@ -86,6 +87,7 @@ function repoView(
     return { taskId, key: task?.key ?? null, title: title ?? task?.title ?? "" };
   };
   const open = record.open;
+  const merging = mergingAt(open);
   const trial = repairTrialOf(record);
   const fixIds = repairFixesOf(record);
   const gap = repo.batchGap ?? null;
@@ -190,6 +192,15 @@ function repoView(
                   ),
                   since: wait.since,
                 })),
+              }
+            : {}),
+          ...(merging
+            ? {
+                merging: {
+                  since: merging.since,
+                  tries: merging.tries ?? 0,
+                  said: merging.said ?? null,
+                },
               }
             : {}),
           checks: reading ?? null,

@@ -58,6 +58,7 @@
   "batchesPanelMembersLabel": "这批改动",
   "batchesPanelMerged": "已合并",
   "batchesPanelMergedNumber": "#{number} 已合并",
+  "batchesPanelMerging": "合并中 {duration}",
   "batchesPanelMinutes": {
     "plural": "count",
     "other": "{count} 分钟"
@@ -142,6 +143,11 @@
   "batchesPanelStartNow": "立即开始",
   "batchesPanelStateChecking": "自 {time} 起检查中",
   "batchesPanelStateCombining": "正在最新的主分支上重新合成这些改动",
+  "batchesPanelStateMergeFailing": {
+    "plural": "count",
+    "other": "检查已通过；自 {time} 起合并中。合并在项目所在之处失败了 {count} 次，应用会继续尝试（{detail}）"
+  },
+  "batchesPanelStateMerging": "检查已通过；自 {time} 起合并中",
   "batchesPanelStateOpening": "正在创建这批改动的拉取请求",
   "batchesPanelStateQueue": "检查已通过，正在项目的合并队列中等待",
   "batchesPanelStateWaitsForWords": "检查已通过；自 {time} 起等待 {key} 的船员回答你的新话",

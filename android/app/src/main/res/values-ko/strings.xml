@@ -532,6 +532,7 @@
     <string name="batchesPanelMembersLabel">이 일괄 끌어오기 요청의 변경</string>
     <string name="batchesPanelMerged">병합됨</string>
     <string name="batchesPanelMergedNumber">#%1$s 병합됨</string>
+    <string name="batchesPanelMerging">병합 중 %1$s</string>
     <plurals name="batchesPanelMinutes">
         <item quantity="other">%1$s분</item>
     </plurals>
@@ -606,6 +607,10 @@
     <string name="batchesPanelStartNow">지금 시작</string>
     <string name="batchesPanelStateChecking">%1$s부터 검사 중</string>
     <string name="batchesPanelStateCombining">최신 기본 분기에서 변경을 다시 묶고 있어요</string>
+    <plurals name="batchesPanelStateMergeFailing">
+        <item quantity="other">검사 통과, %3$s부터 병합 중. 프로젝트가 있는 곳에서 병합이 %1$s번 실패해서 앱이 계속 다시 시도해요(%2$s)</item>
+    </plurals>
+    <string name="batchesPanelStateMerging">검사 통과, %1$s부터 병합 중</string>
     <string name="batchesPanelStateOpening">일괄 끌어오기 요청을 여는 중이에요</string>
     <string name="batchesPanelStateQueue">검사를 통과해 프로젝트의 병합 대기열에서 기다리고 있어요</string>
     <string name="batchesPanelStateWaitsForWords">검사 통과, %2$s부터 %1$s의 선원이 선장님의 새 말에 답하기를 기다려요</string>

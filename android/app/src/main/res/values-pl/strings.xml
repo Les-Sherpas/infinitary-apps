@@ -580,6 +580,7 @@
     <string name="batchesPanelMembersLabel">Zmiany w tym pakiecie</string>
     <string name="batchesPanelMerged">scalony</string>
     <string name="batchesPanelMergedNumber">#%1$s scalony</string>
+    <string name="batchesPanelMerging">scalanie trwa %1$s</string>
     <plurals name="batchesPanelMinutes">
         <item quantity="one">%1$s min</item>
         <item quantity="few">%1$s min</item>
@@ -684,6 +685,13 @@
     <string name="batchesPanelStartNow">Uruchom teraz</string>
     <string name="batchesPanelStateChecking">Kontrole trwają od %1$s</string>
     <string name="batchesPanelStateCombining">Ponowne łączenie zmian na najnowszej gałęzi głównej</string>
+    <plurals name="batchesPanelStateMergeFailing">
+        <item quantity="one">Kontrole zaliczone; scalanie trwa od %3$s. Scalenie raz nie powiodło się tam, gdzie znajduje się projekt; aplikacja próbuje dalej (%2$s)</item>
+        <item quantity="few">Kontrole zaliczone; scalanie trwa od %3$s. Scalenie %1$s razy nie powiodło się tam, gdzie znajduje się projekt; aplikacja próbuje dalej (%2$s)</item>
+        <item quantity="many">Kontrole zaliczone; scalanie trwa od %3$s. Scalenie %1$s razy nie powiodło się tam, gdzie znajduje się projekt; aplikacja próbuje dalej (%2$s)</item>
+        <item quantity="other">Kontrole zaliczone; scalanie trwa od %3$s. Scalenie %1$s razy nie powiodło się tam, gdzie znajduje się projekt; aplikacja próbuje dalej (%2$s)</item>
+    </plurals>
+    <string name="batchesPanelStateMerging">Kontrole zaliczone; scalanie trwa od %1$s</string>
     <string name="batchesPanelStateOpening">Otwieranie pull requesta pakietu</string>
     <string name="batchesPanelStateQueue">Kontrole zaliczone, czeka w kolejce scalania twojego projektu</string>
     <string name="batchesPanelStateWaitsForWords">Kontrole zaliczone; od %2$s czeka, aż członek załogi zadania %1$s odpowie na twoje nowsze słowa</string>

@@ -612,6 +612,7 @@
     <string name="batchesPanelMembersLabel">التغييرات في هذه الدفعة</string>
     <string name="batchesPanelMerged">دُمجت</string>
     <string name="batchesPanelMergedNumber">#%1$s دُمجت</string>
+    <string name="batchesPanelMerging">قيد الدمج منذ %1$s</string>
     <plurals name="batchesPanelMinutes">
         <item quantity="zero">%1$s د</item>
         <item quantity="one">%1$s د</item>
@@ -736,6 +737,15 @@
     <string name="batchesPanelStartNow">ابدأ الآن</string>
     <string name="batchesPanelStateChecking">قيد الفحص منذ %1$s</string>
     <string name="batchesPanelStateCombining">يُعاد جمع التغييرات على أحدث نسخة من الفرع الرئيسي</string>
+    <plurals name="batchesPanelStateMergeFailing">
+        <item quantity="zero">نجحت الفحوصات؛ قيد الدمج منذ %3$s. فشل الدمج %1$s مرة حيث يوجد المشروع، ويواصل التطبيق المحاولة (%2$s)</item>
+        <item quantity="one">نجحت الفحوصات؛ قيد الدمج منذ %3$s. فشل الدمج مرة واحدة حيث يوجد المشروع، ويواصل التطبيق المحاولة (%2$s)</item>
+        <item quantity="two">نجحت الفحوصات؛ قيد الدمج منذ %3$s. فشل الدمج مرتين حيث يوجد المشروع، ويواصل التطبيق المحاولة (%2$s)</item>
+        <item quantity="few">نجحت الفحوصات؛ قيد الدمج منذ %3$s. فشل الدمج %1$s مرات حيث يوجد المشروع، ويواصل التطبيق المحاولة (%2$s)</item>
+        <item quantity="many">نجحت الفحوصات؛ قيد الدمج منذ %3$s. فشل الدمج %1$s مرة حيث يوجد المشروع، ويواصل التطبيق المحاولة (%2$s)</item>
+        <item quantity="other">نجحت الفحوصات؛ قيد الدمج منذ %3$s. فشل الدمج %1$s مرة حيث يوجد المشروع، ويواصل التطبيق المحاولة (%2$s)</item>
+    </plurals>
+    <string name="batchesPanelStateMerging">نجحت الفحوصات؛ قيد الدمج منذ %1$s</string>
     <string name="batchesPanelStateOpening">يُفتح طلب السحب الخاص بالدفعة</string>
     <string name="batchesPanelStateQueue">نجحت فحوصاتها وتنتظر في قائمة انتظار الدمج في مشروعك</string>
     <string name="batchesPanelStateWaitsForWords">نجحت الفحوصات؛ تنتظر منذ %2$s أن يُجيب فرد طاقم %1$s عن كلماتك الأحدث</string>

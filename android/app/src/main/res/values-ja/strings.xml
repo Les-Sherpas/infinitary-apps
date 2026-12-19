@@ -532,6 +532,7 @@
     <string name="batchesPanelMembersLabel">この一括プルリクエストの変更</string>
     <string name="batchesPanelMerged">マージ済み</string>
     <string name="batchesPanelMergedNumber">#%1$s マージ済み</string>
+    <string name="batchesPanelMerging">マージ中 %1$s</string>
     <plurals name="batchesPanelMinutes">
         <item quantity="other">%1$s分</item>
     </plurals>
@@ -606,6 +607,10 @@
     <string name="batchesPanelStartNow">今すぐ開始</string>
     <string name="batchesPanelStateChecking">%1$s からチェック中</string>
     <string name="batchesPanelStateCombining">最新のメインブランチで変更をまとめ直しています</string>
+    <plurals name="batchesPanelStateMergeFailing">
+        <item quantity="other">チェック合格。%3$s からマージ中。プロジェクトの置き場所でマージが %1$s 回失敗し、アプリが再試行を続けています（%2$s）</item>
+    </plurals>
+    <string name="batchesPanelStateMerging">チェック合格。%1$s からマージ中</string>
     <string name="batchesPanelStateOpening">一括プルリクエストを作成しています</string>
     <string name="batchesPanelStateQueue">チェックに合格し、プロジェクトのマージキューで待機しています</string>
     <string name="batchesPanelStateWaitsForWords">チェック合格。%2$s から %1$s の担当の乗組員があなたの新しい言葉に答えるのを待っています</string>

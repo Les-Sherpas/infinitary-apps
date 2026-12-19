@@ -60,6 +60,7 @@
   "batchesPanelMembersLabel": "Changes in this batch",
   "batchesPanelMerged": "merged",
   "batchesPanelMergedNumber": "#{number} merged",
+  "batchesPanelMerging": "merging {duration}",
   "batchesPanelMinutes": {
     "plural": "count",
     "one": "{count}m",
@@ -154,6 +155,12 @@
   "batchesPanelStartNow": "Start now",
   "batchesPanelStateChecking": "Checking since {time}",
   "batchesPanelStateCombining": "Combining the changes again on the newest main branch",
+  "batchesPanelStateMergeFailing": {
+    "plural": "count",
+    "one": "Checks passed; merging since {time}. The merge failed once where the project lives; the app keeps trying ({detail})",
+    "other": "Checks passed; merging since {time}. The merge failed {count} times where the project lives; the app keeps trying ({detail})"
+  },
+  "batchesPanelStateMerging": "Checks passed; merging since {time}",
   "batchesPanelStateOpening": "Opening the batch's pull request",
   "batchesPanelStateQueue": "Passed its checks and waiting in your project's merge queue",
   "batchesPanelStateWaitsForWords": "Checks passed; waiting since {time} for {key}’s crewmate to answer your newer words",

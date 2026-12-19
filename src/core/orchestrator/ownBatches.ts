@@ -511,6 +511,38 @@ export function createOwnBatches(owners: {
         },
         "agent",
       ),
+    // A batch whose checks passed and that has not merged half an hour later reaches the first
+    // mate once for its version (#1941; docs/forge.md, "A batch whose checks passed"); each pass
+    // past the half hour tells it again and the inbox's once rule drops a repeat.
+    unmerged: ({ repo, open, waitedMs, tries, said, readiness }) =>
+      owners.firstmate()?.notifyOp(
+        {
+          facts: {
+            kind: "batch-unmerged",
+            project: { id: repo.id, name: repo.name },
+            change:
+              open.number === undefined
+                ? // i18n-exempt: a wake's words served to the first mate, never shown to a person
+                  "its pull request"
+                : forgeFor(repo).label({
+                    number: open.number,
+                    branch: open.branch,
+                    headSha: open.head,
+                    url: null,
+                  }),
+            ...(open.url ? { url: open.url } : {}),
+            place: forgeFor(repo).place ?? null,
+            head: open.head,
+            waitedMs,
+            tries,
+            ...(said ? { said } : {}),
+            readiness,
+            members: open.members.map((member) => tasks.get(member.taskId)?.key ?? member.taskId),
+          },
+          once: `batch-unmerged:${repo.id}:${open.head}`,
+        },
+        "agent",
+      ),
     held: ({ repo, batch, sentBack }) =>
       owners.firstmate()?.notifyOp(
         {

@@ -157,7 +157,9 @@ describe("a merge on GitHub", () => {
       "still",
     );
     const { forge, seen } = await stub(routes, sleeps);
+    // A merge GitHub took is unconfirmed, which a batch never sends again (outside issue #1941).
     await expect(forge.putIn(merging, "feedbeef", "squash")).rejects.toMatchObject({
+      name: "ForgeMergeUnconfirmed",
       failure: "transient",
       message: "GitHub had not finished merging #23 when the app stopped reading",
     });
@@ -170,6 +172,7 @@ describe("a merge on GitHub", () => {
       json: { message: "A merge request is already pending for this pull request" },
     });
     await expect(forge.putIn(merging, "feedbeef", "squash")).rejects.toMatchObject({
+      name: "ForgeError",
       failure: "transient",
     });
     // A version that moved is GitHub's verdict, never a merge still running.
@@ -180,6 +183,28 @@ describe("a merge on GitHub", () => {
     await expect(forge.putIn(merging, "feedbeef", "squash")).rejects.toMatchObject({
       failure: "refused",
     });
+  });
+
+  it("calls a merge GitHub took unconfirmed when reading its result fails, sending it once", async () => {
+    // Outside issue #1941: GitHub took the background merge (202) and every read of its result
+    // answered its 502, which the batch read as a passing failure and sent the merge again at
+    // each pass. The merge it took may still land, so it is unconfirmed and never sent again.
+    const sleeps: number[] = [];
+    const uuid = "0b9f7d3a-52c1-4e8b-9a6d-1f4c2e7b8a90";
+    const { forge, seen } = await stub(
+      {
+        ...background(() => null, uuid),
+        [`GET ${MERGE_ASYNC}/${uuid}`]: () => ({ status: 502, json: { message: "Server Error" } }),
+      },
+      sleeps,
+    );
+    await expect(forge.putIn(merging, "feedbeef", "squash")).rejects.toMatchObject({
+      name: "ForgeMergeUnconfirmed",
+      failure: "transient",
+      beforeSend: false,
+      message: `GitHub took the merge and its result could not be read: GitHub answered 502 to GET ${MERGE_ASYNC}/${uuid}: Server Error`,
+    });
+    expect(seen.filter((request) => request.method === "PUT")).toHaveLength(1);
   });
 
   it("merges directly on a GitHub that does not know the background merge, and takes that merge only when GitHub says it merged", async () => {

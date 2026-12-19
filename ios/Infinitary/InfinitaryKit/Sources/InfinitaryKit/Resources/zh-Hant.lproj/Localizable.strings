@@ -481,6 +481,7 @@
 "batchesPanelMembersLabel" = "這個批次的變更";
 "batchesPanelMerged" = "已合併";
 "batchesPanelMergedNumber" = "#%1$@ 已合併";
+"batchesPanelMerging" = "合併中 %1$@";
 "batchesPanelNeedsYou" = "需要你 %1$@";
 "batchesPanelNext" = "下一批次 %1$@";
 "batchesPanelNextAfter" = "排在 %1$@ 之後";
@@ -525,6 +526,7 @@
 "batchesPanelStartNow" = "立即開始";
 "batchesPanelStateChecking" = "從 %1$@ 起檢查中";
 "batchesPanelStateCombining" = "正在最新的主分支上重新合成這些變更";
+"batchesPanelStateMerging" = "檢查已通過；從 %1$@ 起合併中";
 "batchesPanelStateOpening" = "正在開啟這個批次的 pull request";
 "batchesPanelStateQueue" = "檢查已通過，正在專案的合併佇列中等待";
 "batchesPanelStateWaitsForWords" = "檢查已通過；從 %2$@ 起等待 %1$@ 的船員回答你的新話";

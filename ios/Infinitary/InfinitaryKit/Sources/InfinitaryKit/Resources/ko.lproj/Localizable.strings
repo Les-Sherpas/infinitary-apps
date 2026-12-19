@@ -481,6 +481,7 @@
 "batchesPanelMembersLabel" = "이 일괄 끌어오기 요청의 변경";
 "batchesPanelMerged" = "병합됨";
 "batchesPanelMergedNumber" = "#%1$@ 병합됨";
+"batchesPanelMerging" = "병합 중 %1$@";
 "batchesPanelNeedsYou" = "내 차례 %1$@";
 "batchesPanelNext" = "다음 %1$@";
 "batchesPanelNextAfter" = "%1$@ 다음";
@@ -525,6 +526,7 @@
 "batchesPanelStartNow" = "지금 시작";
 "batchesPanelStateChecking" = "%1$@부터 검사 중";
 "batchesPanelStateCombining" = "최신 기본 분기에서 변경을 다시 묶고 있어요";
+"batchesPanelStateMerging" = "검사 통과, %1$@부터 병합 중";
 "batchesPanelStateOpening" = "일괄 끌어오기 요청을 여는 중이에요";
 "batchesPanelStateQueue" = "검사를 통과해 프로젝트의 병합 대기열에서 기다리고 있어요";
 "batchesPanelStateWaitsForWords" = "검사 통과, %2$@부터 %1$@의 선원이 선장님의 새 말에 답하기를 기다려요";

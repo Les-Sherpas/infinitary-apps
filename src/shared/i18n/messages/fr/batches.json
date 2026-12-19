@@ -62,6 +62,7 @@
   "batchesPanelMembersLabel": "Modifications de ce lot",
   "batchesPanelMerged": "fusionné",
   "batchesPanelMergedNumber": "#{number} fusionné",
+  "batchesPanelMerging": "fusion depuis {duration}",
   "batchesPanelMinutes": {
     "plural": "count",
     "one": "{count} min",
@@ -166,6 +167,13 @@
   "batchesPanelStartNow": "Démarrer maintenant",
   "batchesPanelStateChecking": "En vérification depuis {time}",
   "batchesPanelStateCombining": "Nouveau regroupement des modifications sur la branche principale la plus récente",
+  "batchesPanelStateMergeFailing": {
+    "plural": "count",
+    "one": "Vérifications réussies ; en fusion depuis {time}. La fusion a échoué une fois là où se trouve le projet ; l’app continue d’essayer ({detail})",
+    "many": "Vérifications réussies ; en fusion depuis {time}. La fusion a échoué {count} fois là où se trouve le projet ; l’app continue d’essayer ({detail})",
+    "other": "Vérifications réussies ; en fusion depuis {time}. La fusion a échoué {count} fois là où se trouve le projet ; l’app continue d’essayer ({detail})"
+  },
+  "batchesPanelStateMerging": "Vérifications réussies ; en fusion depuis {time}",
   "batchesPanelStateOpening": "Ouverture de la demande de tirage du lot",
   "batchesPanelStateQueue": "Vérifications réussies, en attente dans la file de fusion de votre projet",
   "batchesPanelStateWaitsForWords": "Vérifications réussies ; attend depuis {time} que l’équipier de {key} réponde à tes nouveaux mots",

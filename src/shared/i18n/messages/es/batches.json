@@ -62,6 +62,7 @@
   "batchesPanelMembersLabel": "Cambios en este lote",
   "batchesPanelMerged": "fusionado",
   "batchesPanelMergedNumber": "#{number} fusionado",
+  "batchesPanelMerging": "fusionando {duration}",
   "batchesPanelMinutes": {
     "plural": "count",
     "one": "{count} min",
@@ -166,6 +167,13 @@
   "batchesPanelStartNow": "Empezar ahora",
   "batchesPanelStateChecking": "Comprobando desde las {time}",
   "batchesPanelStateCombining": "Combinando los cambios de nuevo sobre la rama principal más reciente",
+  "batchesPanelStateMergeFailing": {
+    "plural": "count",
+    "one": "Comprobaciones superadas; fusionando desde las {time}. La fusión falló una vez donde vive el proyecto; la app sigue intentándolo ({detail})",
+    "many": "Comprobaciones superadas; fusionando desde las {time}. La fusión falló {count} veces donde vive el proyecto; la app sigue intentándolo ({detail})",
+    "other": "Comprobaciones superadas; fusionando desde las {time}. La fusión falló {count} veces donde vive el proyecto; la app sigue intentándolo ({detail})"
+  },
+  "batchesPanelStateMerging": "Comprobaciones superadas; fusionando desde las {time}",
   "batchesPanelStateOpening": "Abriendo la solicitud de incorporación de cambios del lote",
   "batchesPanelStateQueue": "Superó sus comprobaciones y espera en la cola de fusión de tu proyecto",
   "batchesPanelStateWaitsForWords": "Comprobaciones superadas; espera desde las {time} a que el tripulante de {key} responda a tus palabras más recientes",

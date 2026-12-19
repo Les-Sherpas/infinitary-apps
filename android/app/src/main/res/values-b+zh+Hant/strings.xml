@@ -532,6 +532,7 @@
     <string name="batchesPanelMembersLabel">這個批次的變更</string>
     <string name="batchesPanelMerged">已合併</string>
     <string name="batchesPanelMergedNumber">#%1$s 已合併</string>
+    <string name="batchesPanelMerging">合併中 %1$s</string>
     <plurals name="batchesPanelMinutes">
         <item quantity="other">%1$s 分鐘</item>
     </plurals>
@@ -606,6 +607,10 @@
     <string name="batchesPanelStartNow">立即開始</string>
     <string name="batchesPanelStateChecking">從 %1$s 起檢查中</string>
     <string name="batchesPanelStateCombining">正在最新的主分支上重新合成這些變更</string>
+    <plurals name="batchesPanelStateMergeFailing">
+        <item quantity="other">檢查已通過；從 %3$s 起合併中。合併在專案所在之處失敗了 %1$s 次，應用程式會繼續嘗試（%2$s）</item>
+    </plurals>
+    <string name="batchesPanelStateMerging">檢查已通過；從 %1$s 起合併中</string>
     <string name="batchesPanelStateOpening">正在開啟這個批次的 pull request</string>
     <string name="batchesPanelStateQueue">檢查已通過，正在專案的合併佇列中等待</string>
     <string name="batchesPanelStateWaitsForWords">檢查已通過；從 %2$s 起等待 %1$s 的船員回答你的新話</string>

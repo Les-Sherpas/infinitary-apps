@@ -532,6 +532,7 @@
     <string name="batchesPanelMembersLabel">这批改动</string>
     <string name="batchesPanelMerged">已合并</string>
     <string name="batchesPanelMergedNumber">#%1$s 已合并</string>
+    <string name="batchesPanelMerging">合并中 %1$s</string>
     <plurals name="batchesPanelMinutes">
         <item quantity="other">%1$s 分钟</item>
     </plurals>
@@ -606,6 +607,10 @@
     <string name="batchesPanelStartNow">立即开始</string>
     <string name="batchesPanelStateChecking">自 %1$s 起检查中</string>
     <string name="batchesPanelStateCombining">正在最新的主分支上重新合成这些改动</string>
+    <plurals name="batchesPanelStateMergeFailing">
+        <item quantity="other">检查已通过；自 %3$s 起合并中。合并在项目所在之处失败了 %1$s 次，应用会继续尝试（%2$s）</item>
+    </plurals>
+    <string name="batchesPanelStateMerging">检查已通过；自 %1$s 起合并中</string>
     <string name="batchesPanelStateOpening">正在创建这批改动的拉取请求</string>
     <string name="batchesPanelStateQueue">检查已通过，正在项目的合并队列中等待</string>
     <string name="batchesPanelStateWaitsForWords">检查已通过；自 %2$s 起等待 %1$s 的船员回答你的新话</string>

@@ -496,6 +496,7 @@ batchesPanelListLabel
 batchesPanelMembersLabel		
 batchesPanelMerged		
 batchesPanelMergedNumber	number	
+batchesPanelMerging	duration	
 batchesPanelMinutes	count	count
 batchesPanelNeedsYou	duration	
 batchesPanelNewBatchTitle	count	count
@@ -550,6 +551,8 @@ batchesPanelReviewFix
 batchesPanelStartNow		
 batchesPanelStateChecking	time	
 batchesPanelStateCombining		
+batchesPanelStateMergeFailing	count,detail,time	count
+batchesPanelStateMerging	time	
 batchesPanelStateOpening		
 batchesPanelStateQueue		
 batchesPanelStateWaitsForWords	key,time	

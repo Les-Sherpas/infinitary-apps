@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "batch-merge-failing-said",
+      "kind": "fix",
+      "title": "A batch that passed its checks but keeps failing to merge is no longer silent",
+      "body": "Once a batch's checks pass, the Batches panel says merging instead of checking, and if the merge keeps failing where the project lives, such as during an outage there, its details say how many tries failed and the last answer. When it has still not merged half an hour later, your first mate hears about it once and tells you the way out that fits. A merge that was taken but whose result could not be read is no longer sent again.",
+      "area": "projects",
+      "noPicture": "The new words show only while a merge keeps failing where the project lives, which a still picture of the app reaches only during an outage there; the change's own before and after pictures show them.",
+      "docsSite": ["projects"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

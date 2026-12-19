@@ -60,6 +60,7 @@
   "batchesPanelMembersLabel": "Änderungen in diesem Bündel",
   "batchesPanelMerged": "zusammengeführt",
   "batchesPanelMergedNumber": "#{number} zusammengeführt",
+  "batchesPanelMerging": "führt seit {duration} zusammen",
   "batchesPanelMinutes": {
     "plural": "count",
     "one": "{count} Min.",
@@ -154,6 +155,12 @@
   "batchesPanelStartNow": "Jetzt starten",
   "batchesPanelStateChecking": "Wird seit {time} überprüft",
   "batchesPanelStateCombining": "Die Änderungen werden auf dem neuesten Hauptbranch neu zusammengestellt",
+  "batchesPanelStateMergeFailing": {
+    "plural": "count",
+    "one": "Überprüfungen bestanden; wird seit {time} zusammengeführt. Das Zusammenführen ist dort, wo das Projekt liegt, einmal fehlgeschlagen; die App versucht es weiter ({detail})",
+    "other": "Überprüfungen bestanden; wird seit {time} zusammengeführt. Das Zusammenführen ist dort, wo das Projekt liegt, {count}-mal fehlgeschlagen; die App versucht es weiter ({detail})"
+  },
+  "batchesPanelStateMerging": "Überprüfungen bestanden; wird seit {time} zusammengeführt",
   "batchesPanelStateOpening": "Der Pull Request des Bündels wird geöffnet",
   "batchesPanelStateQueue": "Überprüfungen erfolgreich, wartet in der Merge-Warteschlange deines Projekts",
   "batchesPanelStateWaitsForWords": "Überprüfungen bestanden; wartet seit {time} darauf, dass das Crewmitglied von {key} deine neueren Worte beantwortet",

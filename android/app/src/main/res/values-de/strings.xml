@@ -548,6 +548,7 @@
     <string name="batchesPanelMembersLabel">Änderungen in diesem Bündel</string>
     <string name="batchesPanelMerged">zusammengeführt</string>
     <string name="batchesPanelMergedNumber">#%1$s zusammengeführt</string>
+    <string name="batchesPanelMerging">führt seit %1$s zusammen</string>
     <plurals name="batchesPanelMinutes">
         <item quantity="one">%1$s Min.</item>
         <item quantity="other">%1$s Min.</item>
@@ -632,6 +633,11 @@
     <string name="batchesPanelStartNow">Jetzt starten</string>
     <string name="batchesPanelStateChecking">Wird seit %1$s überprüft</string>
     <string name="batchesPanelStateCombining">Die Änderungen werden auf dem neuesten Hauptbranch neu zusammengestellt</string>
+    <plurals name="batchesPanelStateMergeFailing">
+        <item quantity="one">Überprüfungen bestanden; wird seit %3$s zusammengeführt. Das Zusammenführen ist dort, wo das Projekt liegt, einmal fehlgeschlagen; die App versucht es weiter (%2$s)</item>
+        <item quantity="other">Überprüfungen bestanden; wird seit %3$s zusammengeführt. Das Zusammenführen ist dort, wo das Projekt liegt, %1$s-mal fehlgeschlagen; die App versucht es weiter (%2$s)</item>
+    </plurals>
+    <string name="batchesPanelStateMerging">Überprüfungen bestanden; wird seit %1$s zusammengeführt</string>
     <string name="batchesPanelStateOpening">Der Pull Request des Bündels wird geöffnet</string>
     <string name="batchesPanelStateQueue">Überprüfungen erfolgreich, wartet in der Merge-Warteschlange deines Projekts</string>
     <string name="batchesPanelStateWaitsForWords">Überprüfungen bestanden; wartet seit %2$s darauf, dass das Crewmitglied von %1$s deine neueren Worte beantwortet</string>

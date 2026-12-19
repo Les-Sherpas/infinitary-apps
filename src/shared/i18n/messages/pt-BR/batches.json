@@ -62,6 +62,7 @@
   "batchesPanelMembersLabel": "Alterações neste lote",
   "batchesPanelMerged": "mesclado",
   "batchesPanelMergedNumber": "#{number} mesclado",
+  "batchesPanelMerging": "mesclando há {duration}",
   "batchesPanelMinutes": {
     "plural": "count",
     "one": "{count} min",
@@ -166,6 +167,13 @@
   "batchesPanelStartNow": "Começar agora",
   "batchesPanelStateChecking": "Verificando desde as {time}",
   "batchesPanelStateCombining": "Combinando as alterações de novo sobre o branch principal mais recente",
+  "batchesPanelStateMergeFailing": {
+    "plural": "count",
+    "one": "Verificações aprovadas; mesclando desde as {time}. A mesclagem falhou uma vez onde o projeto fica; o app continua tentando ({detail})",
+    "many": "Verificações aprovadas; mesclando desde as {time}. A mesclagem falhou {count} vezes onde o projeto fica; o app continua tentando ({detail})",
+    "other": "Verificações aprovadas; mesclando desde as {time}. A mesclagem falhou {count} vezes onde o projeto fica; o app continua tentando ({detail})"
+  },
+  "batchesPanelStateMerging": "Verificações aprovadas; mesclando desde as {time}",
   "batchesPanelStateOpening": "Abrindo a solicitação de pull do lote",
   "batchesPanelStateQueue": "Passou nas verificações e espera na fila de mesclagem do seu projeto",
   "batchesPanelStateWaitsForWords": "Verificações aprovadas; esperando desde as {time} que o tripulante de {key} responda às suas palavras mais recentes",

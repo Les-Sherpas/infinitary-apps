@@ -564,6 +564,7 @@
     <string name="batchesPanelMembersLabel">Alterações neste lote</string>
     <string name="batchesPanelMerged">mesclado</string>
     <string name="batchesPanelMergedNumber">#%1$s mesclado</string>
+    <string name="batchesPanelMerging">mesclando há %1$s</string>
     <plurals name="batchesPanelMinutes">
         <item quantity="one">%1$s min</item>
         <item quantity="many">%1$s min</item>
@@ -658,6 +659,12 @@
     <string name="batchesPanelStartNow">Começar agora</string>
     <string name="batchesPanelStateChecking">Verificando desde as %1$s</string>
     <string name="batchesPanelStateCombining">Combinando as alterações de novo sobre o branch principal mais recente</string>
+    <plurals name="batchesPanelStateMergeFailing">
+        <item quantity="one">Verificações aprovadas; mesclando desde as %3$s. A mesclagem falhou uma vez onde o projeto fica; o app continua tentando (%2$s)</item>
+        <item quantity="many">Verificações aprovadas; mesclando desde as %3$s. A mesclagem falhou %1$s vezes onde o projeto fica; o app continua tentando (%2$s)</item>
+        <item quantity="other">Verificações aprovadas; mesclando desde as %3$s. A mesclagem falhou %1$s vezes onde o projeto fica; o app continua tentando (%2$s)</item>
+    </plurals>
+    <string name="batchesPanelStateMerging">Verificações aprovadas; mesclando desde as %1$s</string>
     <string name="batchesPanelStateOpening">Abrindo a solicitação de pull do lote</string>
     <string name="batchesPanelStateQueue">Passou nas verificações e espera na fila de mesclagem do seu projeto</string>
     <string name="batchesPanelStateWaitsForWords">Verificações aprovadas; esperando desde as %2$s que o tripulante de %1$s responda às suas palavras mais recentes</string>

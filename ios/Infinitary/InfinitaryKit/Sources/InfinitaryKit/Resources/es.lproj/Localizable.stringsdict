@@ -471,6 +471,24 @@
       <string>%1$ld esperan a %2$@</string>
     </dict>
   </dict>
+  <key>batchesPanelStateMergeFailing</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Comprobaciones superadas; fusionando desde las %3$@. La fusión falló una vez donde vive el proyecto; la app sigue intentándolo (%2$@)</string>
+      <key>many</key>
+      <string>Comprobaciones superadas; fusionando desde las %3$@. La fusión falló %1$ld veces donde vive el proyecto; la app sigue intentándolo (%2$@)</string>
+      <key>other</key>
+      <string>Comprobaciones superadas; fusionando desde las %3$@. La fusión falló %1$ld veces donde vive el proyecto; la app sigue intentándolo (%2$@)</string>
+    </dict>
+  </dict>
   <key>batchesPanelStopSays</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

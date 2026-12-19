@@ -58,6 +58,7 @@
   "batchesPanelMembersLabel": "這個批次的變更",
   "batchesPanelMerged": "已合併",
   "batchesPanelMergedNumber": "#{number} 已合併",
+  "batchesPanelMerging": "合併中 {duration}",
   "batchesPanelMinutes": {
     "plural": "count",
     "other": "{count} 分鐘"
@@ -142,6 +143,11 @@
   "batchesPanelStartNow": "立即開始",
   "batchesPanelStateChecking": "從 {time} 起檢查中",
   "batchesPanelStateCombining": "正在最新的主分支上重新合成這些變更",
+  "batchesPanelStateMergeFailing": {
+    "plural": "count",
+    "other": "檢查已通過；從 {time} 起合併中。合併在專案所在之處失敗了 {count} 次，應用程式會繼續嘗試（{detail}）"
+  },
+  "batchesPanelStateMerging": "檢查已通過；從 {time} 起合併中",
   "batchesPanelStateOpening": "正在開啟這個批次的 pull request",
   "batchesPanelStateQueue": "檢查已通過，正在專案的合併佇列中等待",
   "batchesPanelStateWaitsForWords": "檢查已通過；從 {time} 起等待 {key} 的船員回答你的新話",

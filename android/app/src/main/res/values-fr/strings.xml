@@ -564,6 +564,7 @@
     <string name="batchesPanelMembersLabel">Modifications de ce lot</string>
     <string name="batchesPanelMerged">fusionné</string>
     <string name="batchesPanelMergedNumber">#%1$s fusionné</string>
+    <string name="batchesPanelMerging">fusion depuis %1$s</string>
     <plurals name="batchesPanelMinutes">
         <item quantity="one">%1$s min</item>
         <item quantity="many">%1$s min</item>
@@ -658,6 +659,12 @@
     <string name="batchesPanelStartNow">Démarrer maintenant</string>
     <string name="batchesPanelStateChecking">En vérification depuis %1$s</string>
     <string name="batchesPanelStateCombining">Nouveau regroupement des modifications sur la branche principale la plus récente</string>
+    <plurals name="batchesPanelStateMergeFailing">
+        <item quantity="one">Vérifications réussies ; en fusion depuis %3$s. La fusion a échoué une fois là où se trouve le projet ; l’app continue d’essayer (%2$s)</item>
+        <item quantity="many">Vérifications réussies ; en fusion depuis %3$s. La fusion a échoué %1$s fois là où se trouve le projet ; l’app continue d’essayer (%2$s)</item>
+        <item quantity="other">Vérifications réussies ; en fusion depuis %3$s. La fusion a échoué %1$s fois là où se trouve le projet ; l’app continue d’essayer (%2$s)</item>
+    </plurals>
+    <string name="batchesPanelStateMerging">Vérifications réussies ; en fusion depuis %1$s</string>
     <string name="batchesPanelStateOpening">Ouverture de la demande de tirage du lot</string>
     <string name="batchesPanelStateQueue">Vérifications réussies, en attente dans la file de fusion de votre projet</string>
     <string name="batchesPanelStateWaitsForWords">Vérifications réussies ; attend depuis %2$s que l’équipier de %1$s réponde à tes nouveaux mots</string>

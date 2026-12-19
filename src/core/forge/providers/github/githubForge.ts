@@ -16,12 +16,14 @@ import {
 } from "../../api";
 import {
   type Forge,
+  ForgeAllowanceSpent,
   ForgeBaseMoved,
   type ForgeChange,
   type ForgeChecks,
   type ForgeComment,
   ForgeError,
   type ForgeLocation,
+  ForgeMergeUnconfirmed,
   ForgeMovedError,
   type ForgeProject,
   type ForgePull,
@@ -690,9 +692,10 @@ export class GitHubForge implements Forge {
         ? new ForgeBaseMoved(what)
         : new ForgeError("refused", what);
     }
-    // Still running when the reads ended: unknown, so the pull request is read before anything else.
-    throw new ForgeError(
-      "transient",
+    // Still running when the reads ended: unknown, so the pull request is read before anything
+    // else and the merge is never sent again at this version.
+    throw new ForgeMergeUnconfirmed(
+      // i18n-exempt: served to the crewmate in the merge answer, stays English
       `${this.place} had not finished merging ${this.label(change)} when the app stopped reading`,
     );
   }
@@ -808,6 +811,18 @@ export class GitHubForge implements Forge {
       } catch (caught) {
         // A result GitHub no longer keeps leaves the outcome unknown, like one still pending.
         if (caught instanceof ForgeError && caught.failure === "not-found") break;
+        // So does a read GitHub failed, such as its server error: the merge it took may still
+        // land, so it is never sent again at this version (#1941). A sign-in or a spent
+        // allowance keeps its own kind, so the caller still waits for it.
+        if (
+          caught instanceof ForgeError &&
+          caught.failure === "transient" &&
+          !(caught instanceof ForgeAllowanceSpent)
+        )
+          throw new ForgeMergeUnconfirmed(
+            // i18n-exempt: served to the crewmate in the merge answer, stays English
+            `${this.place} took the merge and its result could not be read: ${caught.message}`,
+          );
         throw caught;
       }
     }

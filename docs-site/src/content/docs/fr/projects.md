@@ -17,7 +17,7 @@ source:
   "#focus-on-one-project":
     "063e21dd28f4633a"
   "#how-changes-reach-your-project":
-    "e671258aa3097ca0"
+    "1d8c301d31e89a53"
   "#settings-from-a-projects-files":
     "082a97436fcc7e45"
   "#the-accounts-a-project-uses":
@@ -221,6 +221,9 @@ Ses vérifications encore en cours là où se trouve le projet sont annulées, s
 Quand rien ne fait avancer un lot retenu, votre second l’apprend une fois et le relance : il relance la réparation, réessaie le lot ou vous dit ce qui le bloque.
 Un lot attend les vérifications que lance sa propre demande de tirage, même quand la branche de chacune de ses modifications n’en a lancé aucune.
 Quand un lot attend deux heures sans qu’aucune vérification ne commence, votre second l’apprend une fois et propose une issue, comme désactiver **Exiger les vérifications des demandes de tirage** pour un projet dont les demandes de tirage ne lancent aucune vérification.
+Une fois les vérifications d’un lot réussies, le panneau **Lots** indique **fusion** au lieu de **vérification**.
+Si la fusion échoue là où se trouve le projet, par exemple pendant une panne de ce côté, Infinitary réessaie à chaque passage, et les détails du lot indiquent combien d’essais ont échoué et la dernière réponse reçue.
+Quand un lot dont les vérifications ont réussi n’est toujours pas fusionné une demi-heure plus tard, votre second l’apprend une fois et vous indique l’issue qui convient, comme attendre, arrêter le lot et le relancer, ou le fusionner vous-même là où se trouve le projet.
 Pendant qu’une réparation travaille ou qu’un correctif attend votre approbation, le panneau **Lots** affiche seulement l’état (avec **Examiner le correctif** ou **Ouvrir sa carte** quand une carte vous attend), et les actions manuelles restent dans **Réglages → Projets** sous **Intervenir vous-même**.
 Le panneau dit ce qui se passe, comme **en réparation depuis 14 min** ou **vous attend depuis 14 min**, qui a la prochaine étape et la dernière ligne du compte rendu de la réparation, et n’affiche sa barre de vérifications que pendant que des vérifications tournent.
 Sous les modifications en attente, une ligne compte combien sont prêtes pour le prochain lot, en reconstruction, en attente d’une réparation, en attente d’une autre modification sur laquelle elles sont construites (nommée par sa clé) ou pas encore vérifiées, et nomme le correctif d’un lot retenu qui y attend, de sorte que les nombres font le total des modifications en attente.

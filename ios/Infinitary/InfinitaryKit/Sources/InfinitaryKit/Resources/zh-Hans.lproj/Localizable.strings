@@ -481,6 +481,7 @@
 "batchesPanelMembersLabel" = "这批改动";
 "batchesPanelMerged" = "已合并";
 "batchesPanelMergedNumber" = "#%1$@ 已合并";
+"batchesPanelMerging" = "合并中 %1$@";
 "batchesPanelNeedsYou" = "需要你 %1$@";
 "batchesPanelNext" = "下一批 %1$@";
 "batchesPanelNextAfter" = "排在 %1$@ 之后";
@@ -525,6 +526,7 @@
 "batchesPanelStartNow" = "立即开始";
 "batchesPanelStateChecking" = "自 %1$@ 起检查中";
 "batchesPanelStateCombining" = "正在最新的主分支上重新合成这些改动";
+"batchesPanelStateMerging" = "检查已通过；自 %1$@ 起合并中";
 "batchesPanelStateOpening" = "正在创建这批改动的拉取请求";
 "batchesPanelStateQueue" = "检查已通过，正在项目的合并队列中等待";
 "batchesPanelStateWaitsForWords" = "检查已通过；自 %2$@ 起等待 %1$@ 的船员回答你的新话";

@@ -564,6 +564,7 @@
     <string name="batchesPanelMembersLabel">Cambios en este lote</string>
     <string name="batchesPanelMerged">fusionado</string>
     <string name="batchesPanelMergedNumber">#%1$s fusionado</string>
+    <string name="batchesPanelMerging">fusionando %1$s</string>
     <plurals name="batchesPanelMinutes">
         <item quantity="one">%1$s min</item>
         <item quantity="many">%1$s min</item>
@@ -658,6 +659,12 @@
     <string name="batchesPanelStartNow">Empezar ahora</string>
     <string name="batchesPanelStateChecking">Comprobando desde las %1$s</string>
     <string name="batchesPanelStateCombining">Combinando los cambios de nuevo sobre la rama principal más reciente</string>
+    <plurals name="batchesPanelStateMergeFailing">
+        <item quantity="one">Comprobaciones superadas; fusionando desde las %3$s. La fusión falló una vez donde vive el proyecto; la app sigue intentándolo (%2$s)</item>
+        <item quantity="many">Comprobaciones superadas; fusionando desde las %3$s. La fusión falló %1$s veces donde vive el proyecto; la app sigue intentándolo (%2$s)</item>
+        <item quantity="other">Comprobaciones superadas; fusionando desde las %3$s. La fusión falló %1$s veces donde vive el proyecto; la app sigue intentándolo (%2$s)</item>
+    </plurals>
+    <string name="batchesPanelStateMerging">Comprobaciones superadas; fusionando desde las %1$s</string>
     <string name="batchesPanelStateOpening">Abriendo la solicitud de incorporación de cambios del lote</string>
     <string name="batchesPanelStateQueue">Superó sus comprobaciones y espera en la cola de fusión de tu proyecto</string>
     <string name="batchesPanelStateWaitsForWords">Comprobaciones superadas; espera desde las %2$s a que el tripulante de %1$s responda a tus palabras más recientes</string>
