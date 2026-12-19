@@ -15,23 +15,15 @@ import {
   type FakeCrewmate,
   fakeCrewmate,
   fakeCrewTimersEachTest,
-  intentOf,
-  reboot,
   setup,
   tick,
   workComputer,
 } from "../../../tests/helpers/crewHarness";
+import { copiesUntil, heard, nextLaunch, waitingOnCards } from "../../../tests/helpers/crewRestart";
 import { solidPng } from "../../../tests/helpers/images";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { keepImages, loadImages } from "../attachments";
-import { recoverAtBoot } from "../bootRecovery";
 import { CLAUDE_CONTROL_PROFILE } from "../claude/claudeQueryCore";
-import { EMIT_CARD_TOOL } from "../pi/cardTool";
-import { bindTool } from "../session/tools";
-import { InboxStore } from "../storage/inboxStore";
-import { TaskService } from "../tasks/taskService";
-import type { CrewmateSpec } from "./crewSession";
-import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
 
 fakeCrewTimersEachTest();
 
@@ -44,38 +36,6 @@ const nine = Array.from({ length: 9 }, (_, n) => ({
   name: `screen-${n + 1}.png`,
 }));
 const sha = (bytes: Buffer) => createHash("sha256").update(bytes).digest("hex");
-
-/** Every request the crewmate's model was sent, turns and in-turn steers. */
-const heard = (crewmate: FakeCrewmate) => [
-  ...crewmate.promptCalls.map((text, n) => ({ text, images: crewmate.promptImageCalls[n] })),
-  ...crewmate.steer.mock.calls.map(([text, images]) => ({ text, images })),
-];
-
-/** A task whose crewmate ended its first turn and has a decision and a note card up. */
-async function waitingOnCards(h: ReturnType<typeof setup>, crewmate: FakeCrewmate) {
-  const { taskId } = await h.supervisor.intake.commission({
-    title: "Redesign the settings page",
-    intent: intentOf("redesign the settings page"),
-  });
-  await tick();
-  const emitCard = bindTool(EMIT_CARD_TOOL, h.specs.at(-1) as CrewmateSpec);
-  await emitCard.run({
-    title: "Which layout should the settings page use",
-    body: "<p>Keep the current layout, or move to two columns.</p>",
-    actions: [
-      { id: "two", label: "Two columns", default: true },
-      { id: "keep", label: "Keep it" },
-    ],
-  });
-  await emitCard.run({ title: "The settings page is drawn", body: "<p>Both columns fit.</p>" });
-  crewmate.emit({ type: "turn_end", taskId });
-  crewmate.finishPrompt();
-  await tick();
-  const open = h.cardStore.listOpen().filter((entry) => entry.taskId === taskId);
-  const decision = open.find((entry) => entry.actions.length > 0) as Card;
-  const note = open.find((entry) => entry.actions.length === 0) as Card;
-  return { taskId, decision, note };
-}
 
 type Sent = { taskId: string; decision: Card; note: Card; h: ReturnType<typeof setup> };
 
@@ -129,60 +89,6 @@ const KINDS: [string, (sent: Sent) => void][] = [
     },
   ],
 ];
-
-/**
- * Lets the first `arrive` hand-over copies through `deliver` and holds every later one, as a
- * quit leaves them; `release` lets the held ones through.
- */
-function copiesUntil<T extends unknown[], R>(arrive: number, deliver: (...args: T) => Promise<R>) {
-  let started = 0;
-  let open = () => {};
-  const gate = new Promise<void>((resolve) => {
-    open = resolve;
-  });
-  const copy = vi.fn(async (...args: T): Promise<R> => {
-    started += 1;
-    if (started > arrive) await gate;
-    return deliver(...args);
-  });
-  return { copy, started: () => started, release: () => open() };
-}
-
-/**
- * The app's next launch over what the last one left, as `services.ts` builds it: the task record
- * opened again, which marks a turn the quit cut interrupted; the rows in flight back on their lanes
- * but those of tasks on a computer that runs work; the crew over them; and `boot`, its recovery.
- */
-function nextLaunch(
-  h: ReturnType<typeof setup>,
-  crewmate: FakeCrewmate,
-  machines?: CrewSupervisorOptions["machines"],
-) {
-  const tasks = new TaskService({ db: h.db, strict: true });
-  const inbox = new InboxStore(h.db);
-  inbox.resetInFlight(
-    tasks
-      .listActive()
-      .filter((record) => record.deviceId)
-      .map((record) => record.id),
-  );
-  const open = vi.fn(async () => crewmate);
-  const fresh = reboot({ paths: h.paths, db: h.db, workspace: h.workspace, repos: h.repos }, open, {
-    tasks,
-    inbox,
-    ...(machines ? { machines } : {}),
-  });
-  const boot = () =>
-    recoverAtBoot({
-      enteredSafeMode: false,
-      jobs: fresh.jobEnds,
-      supervisor: fresh,
-      inbox,
-      now: Date.now,
-      broadcastEvent: () => {},
-    });
-  return { fresh, boot, open };
-}
 
 /**
  * The crewmate's read of the steer: four pictures ride with it, and the other five are each named
@@ -286,17 +192,15 @@ describe("a quit while a steer's other pictures cross to a computer that is away
       controlProfile: CLAUDE_CONTROL_PROFILE,
       open: async () => next,
     };
-    const { fresh, boot } = nextLaunch(
-      h,
-      next,
-      workComputer(MINI, "Studio Mac mini", {
+    const { fresh, boot } = nextLaunch(h, next, {
+      machines: workComputer(MINI, "Studio Mac mini", {
         sourceFile: second.copy,
         takesHandover: () => true,
         ready: () => reachable,
         folders,
         factories: () => ({ claude: factory, pi: { ...factory, backend: "pi" as const } }),
       }),
-    );
+    });
     boot();
     await tick();
     expect(second.started()).toBe(0);
