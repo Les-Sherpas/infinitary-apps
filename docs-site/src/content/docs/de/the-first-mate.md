@@ -15,7 +15,7 @@ source:
   "#talk-instead-of-typing":
     "3adc744187b46873"
   "#call-your-first-mate":
-    "64a69b017298ce68"
+    "98ebb639b57ec617"
   "#answer-it-on-a-card":
     "677d2fa50dbf1d37"
   "#the-whole-conversation":
@@ -110,6 +110,7 @@ Bei einem Anruf von deinem Computer blättert er außerdem sofort durch deine Ka
 Es beantwortet auch die Karte vorne für dich: Es wählt Optionen, tippt in ihre Felder und ihr Antwortfeld, antwortet in ihrem Verlauf und drückt eine Schaltfläche, deren Worte es dabei sagt; eine Schaltfläche, die auf deinen Klick wartet, etwa ein Merge, braucht dein Ja: Dein erster Offizier hebt sie hervor, liest sie dir vor und fragt, ob du sicher bist, und drückt sie erst, wenn du als Nächstes Ja sagst.
 Alles andere dazwischen, etwa eine andere Karte vorne oder eine geänderte Karte, löscht die Hervorhebung und drückt nichts.
 Einige Schaltflächen bleiben auch dann dein eigener Klick: immer erlauben oder ein Ja dauerhaft machen, ein Merge an den Branch-Regeln vorbei, ein Schritt, den du im Terminal ausführst, Geheimnisse speichern oder hereinholen und Schaltflächen, die die Einstellungen öffnen.
+Mit den Live-Modellen von Gemini und Nova Sonic, die nicht markieren, wo deine Redebeiträge beginnen, bleibt eine Schaltfläche, die auf deinen Klick wartet, dein Klick.
 Eine Karte, die du nach ihrem Titel nennst, kommt nach vorn, wo immer sie ist, auch wenn du sie beiseitegelegt hast oder sie in der Karte einer Automatisierung gezeigt wird.
 Das klappt mit jedem Live-Sprachmodell außer GPT-Live, das nur spricht.
 

@@ -12,7 +12,9 @@ import { openInMemoryDatabase } from "../storage/db";
 import { SettingsStore } from "../storage/settingsStore";
 import { Calls } from "./calls";
 import { LiveVoiceModels } from "./liveVoiceModels";
+import type { SpeechDetector } from "./speechDetector";
 import type { VoiceCardHost } from "./voiceCardActs";
+import type { VoiceEvents } from "./voiceSession";
 import { VoiceStandIn } from "./voiceStandIn";
 
 /**
@@ -22,7 +24,7 @@ import { VoiceStandIn } from "./voiceStandIn";
  * which the window holding the call lights; the press runs only when the
  * voice confirms it after reading it back and hearing the captain's next
  * words, on the same card, version and button. Each test runs the real call
- * service and Grok Voice adapter against a stand-in for xAI's realtime
+ * service, quiet-call wrapper and Grok Voice adapter against a stand-in for xAI's realtime
  * address; the card's own choice is a recording host, since what the core
  * does with a voice press is in voiceCardPress.test.ts and cardActions'
  * voice gates in cardActions.voice.test.ts.
@@ -79,6 +81,13 @@ const RELEASE = cardSchema.parse({
 });
 
 const V1 = "offer-footer-1/life-footer";
+
+/**
+ * A desktop call always loads its speech detector, so its session runs inside
+ * the quiet-call wrapper (`openQuietVoice`); these tests run there too, with
+ * a detector that hears nobody, since no test sends audio.
+ */
+const QUIET_DETECTOR: SpeechDetector = { hears: async () => false };
 
 let standIn: VoiceStandIn;
 let calls: Calls;
@@ -158,6 +167,7 @@ beforeEach(async () => {
       geminiUrl: "http://127.0.0.1:9",
       recordUsage: () => {},
       testCallMs: 2_000,
+      speech: async () => QUIET_DETECTOR,
     }),
     firstMate: { converse: async () => {}, spokenOnCall: () => {} },
     card: (id) => cards.get(id),
@@ -263,10 +273,10 @@ describe("a call's voice pressing a button held for the captain's click", () => 
 
   it("accepts the button's own words in the confirm", async () => {
     await startOn("card-footer");
-    await pressOf("merge");
+    await pressOf("monday");
     await readBackAndYes("turn-yes");
-    expect(await confirmOf("merge")).toBe(cardPressedResult("Merge"));
-    expect(pressed.map((one) => one.actionId)).toEqual(["merge"]);
+    expect(await confirmOf("ask me monday")).toBe(cardPressedResult("Ask me Monday"));
+    expect(pressed.map((one) => one.actionId)).toEqual(["monday"]);
   });
 
   it("refuses a confirm with nothing armed, before the read-back, or before the captain spoke after it, and each drops the arm", async () => {
@@ -366,5 +376,71 @@ describe("a call's voice pressing a button held for the captain's click", () => 
     expect(heard.filter((live) => live.kind === "browser")).toEqual([
       expect.objectContaining({ kind: "browser", browser: BROWSER }),
     ]);
+  });
+});
+
+/**
+ * The captain's answer on the review of INF-15546: a voice whose provider
+ * names no turns (Gemini Live, Nova Sonic) cannot tell the captain's yes from
+ * late words of an earlier turn, so a held button stays the click there. Its
+ * session is a recording one, since those adapters' own messages are in
+ * voiceSession.test.ts and novaVoice.test.ts.
+ */
+describe("a call on a voice that names no turns", () => {
+  it("marks a held button as the captain's click in the card note and refuses its press", async () => {
+    const notes: (string | undefined)[] = [];
+    const results = new Map<string, string>();
+    let events: VoiceEvents | undefined;
+    const noTurns = new Calls({
+      voices: {
+        open: async (_setup, given) => {
+          events = given;
+          return {
+            session: {
+              sendAudio: () => {},
+              setCard: (note) => notes.push(note),
+              sendResult: (id, result) => results.set(id, result),
+              tellEarlier: () => {},
+              close: () => {},
+            },
+            model: { provider: "google", id: "gemini-live-2.5-flash" },
+          };
+        },
+      },
+      firstMate: { converse: async () => {}, spokenOnCall: () => {} },
+      card: (id) => cards.get(id),
+      cardActs: {
+        card: (id) => cards.get(id),
+        draft: (cardId) => ({ cardId, revision: 0, answers: [], words: "", notes: [] }),
+        changeDraft: () => ({ refused: "closed" }),
+        holds: () => ({
+          allowanceActions: [],
+          validationDecision: false,
+          stepCard: false,
+          skippingReviews: [],
+        }),
+        press: (cardId, actionId) => {
+          pressed.push({ cardId, actionId });
+          return {};
+        },
+        pressNote: () => ({}),
+        reply: () => ({}),
+      },
+      onEvent: () => () => {},
+      recordUsage: () => {},
+    });
+    const started = await noTurns.start({ cardId: "card-footer" }, listener(true));
+    if (!started.started || !events) throw new Error("the call did not start");
+
+    expect(notes.at(-1)).toContain('monday "Ask me Monday" (stays the captain\'s click)');
+    events.press?.({ id: "press-1", move: "card.press", button: "monday", version: V1 });
+    await until(() => results.get("press-1"), "the press's answer");
+
+    expect(results.get("press-1")).toBe(
+      cardActRefusedResult(CARD_ACT_REFUSALS.clickOnly("Ask me Monday")),
+    );
+    expect(lights()).toEqual([]);
+    expect(pressed).toEqual([]);
+    noTurns.end(started.callId);
   });
 });

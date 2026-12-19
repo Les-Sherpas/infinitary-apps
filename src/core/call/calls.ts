@@ -160,6 +160,16 @@ function endOf(why: NoVoice["why"]): CallEnd {
   return gone ? "unavailable" : "failed";
 }
 
+/**
+ * Whether the call can hold a press for the captain's yes: its window lights
+ * the button, and its voice names the captain's turns, without which a late
+ * transcript of an earlier turn could pass for the yes (the captain's answer
+ * on the review of INF-15546).
+ */
+function canArm(call: Call): boolean {
+  return call.listener.held === true && call.opened?.namesTurns === true;
+}
+
 export class Calls {
   private call: Call | undefined;
 
@@ -307,7 +317,8 @@ export class Calls {
       ? acts
         ? cardNoteOf(card, acts.draft(card.id), (actionId) => {
             const action = card.actions.find((one) => one.id === actionId);
-            return action ? voiceHoldOf(action, acts.holds(card)) : undefined;
+            const hold = action ? voiceHoldOf(action, acts.holds(card)) : undefined;
+            return hold === "yes" && !canArm(call) ? "click" : hold;
           })
         : cardNoteOf(card)
       : undefined;
@@ -521,13 +532,14 @@ export class Calls {
    * "Buttons held for the click"): nothing runs yet. The call keeps the card,
    * its version and the button, the window holding the call lights it, and
    * the voice hears to read it back and wait for the captain's yes. A window
-   * that cannot light it leaves the button to the click.
+   * that cannot light it, or a voice that names no turns, leaves the button
+   * to the click (`canArm`).
    */
   private arm(call: Call, id: string, armed: { button: string; label: string }): void {
     const cardId = call.cardId;
     const card = cardId ? this.options.cardActs?.card(cardId) : undefined;
     const version = card ? cardVersionOf(card) : undefined;
-    if (!call.listener.held || !cardId || !card || version === undefined) {
+    if (!canArm(call) || !cardId || !card || version === undefined) {
       call.opened?.session.sendResult(
         id,
         cardActRefusedResult(CARD_ACT_REFUSALS.clickOnly(armed.label)),

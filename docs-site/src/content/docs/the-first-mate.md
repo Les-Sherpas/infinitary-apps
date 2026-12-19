@@ -86,6 +86,7 @@ It also answers the card in front for you: it picks options, types into its fiel
 A button that waits for your click, such as a merge, needs your yes: your first mate lights the button, reads it back and asks if you are sure, and presses it only when you say yes next.
 Anything else in between, such as another card coming to the front or the card changing, puts the light out and presses nothing.
 A few buttons stay your own click even then: **Always allow**, **Yes, make it standing**, a merge past the branch rules, a step you run in Terminal, keeping or bringing secrets, and buttons that open Settings.
+With Gemini's live models and Nova Sonic, which do not mark where your turns start, a button that waits for your click stays your click.
 A card you name by its title comes to the front wherever it is, even when you put it aside or it is shown inside an automation's card.
 This works with every live voice model but GPT-Live, which only talks.
 

@@ -76,6 +76,18 @@ const resultOf = (voice: VoiceStandIn, callId: string) =>
       : [];
   })[0];
 
+/**
+ * Whether the app asked the stand-in to speak after the result of `callId`,
+ * which it then says on the same socket before any later press of the voice:
+ * the read-back of an armed press.
+ */
+const spokeAfter = (voice: VoiceStandIn, callId: string) => {
+  const at = voice.received.findIndex(
+    (message) => (message.item as { call_id?: string } | undefined)?.call_id === callId,
+  );
+  return at >= 0 && voice.received.slice(at + 1).some((one) => one.type === "response.create");
+};
+
 /** The version the voice was last told for the card in front, as it names it back. */
 const versionTold = (voice: VoiceStandIn) =>
   /Version: (\S+)\. /.exec(voice.instructions() ?? "")?.[1] ?? "";
@@ -265,6 +277,47 @@ test("a call's voice picks, types and presses on the card in front, and presses 
       .poll(() => resultOf(voice, early))
       .toBe(cardActRefusedResult(CARD_ACT_REFUSALS.noReadBack));
     await expect(monday).not.toHaveAttribute("data-voice-armed");
+    await expect(shownCard(page, FOOTER)).toBeVisible();
+  });
+
+  await test.step("a confirm after the read-back but before the captain spoke presses nothing and puts the light out", async () => {
+    const held = voice.press("card.press", undefined, {
+      button: "monday",
+      version: versionTold(voice),
+    });
+    await expect.poll(() => resultOf(voice, held)).toBe(cardArmedResult("Ask me Monday", FOOTER));
+    await expect(monday).toHaveAttribute("data-voice-armed", "");
+    await expect.poll(() => spokeAfter(voice, held)).toBe(true);
+    const unheard = voice.press("card.confirm", undefined, {
+      button: "monday",
+      version: versionTold(voice),
+    });
+    await expect
+      .poll(() => resultOf(voice, unheard))
+      .toBe(cardActRefusedResult(CARD_ACT_REFUSALS.notHeard));
+    await expect(monday).not.toHaveAttribute("data-voice-armed");
+    await expect(shownCard(page, FOOTER)).toBeVisible();
+  });
+
+  await test.step("another press puts the light out, and a confirm after it presses nothing", async () => {
+    const held = voice.press("card.press", undefined, {
+      button: "monday",
+      version: versionTold(voice),
+    });
+    await expect.poll(() => resultOf(voice, held)).toBe(cardArmedResult("Ask me Monday", FOOTER));
+    await expect(monday).toHaveAttribute("data-voice-armed", "");
+    const words = voice.press("card.type", undefined, { words: REPLY_FIELD });
+    await expect.poll(() => resultOf(voice, words)).toBeDefined();
+    await expect(monday).not.toHaveAttribute("data-voice-armed");
+    voice.takesTurn("turn-after-words");
+    voice.hears("Yes.", "turn-after-words");
+    const late = voice.press("card.confirm", undefined, {
+      button: "monday",
+      version: versionTold(voice),
+    });
+    await expect
+      .poll(() => resultOf(voice, late))
+      .toBe(cardActRefusedResult(CARD_ACT_REFUSALS.notArmed));
     await expect(shownCard(page, FOOTER)).toBeVisible();
   });
 

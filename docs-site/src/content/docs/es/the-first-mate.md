@@ -15,7 +15,7 @@ source:
   "#talk-instead-of-typing":
     "3adc744187b46873"
   "#call-your-first-mate":
-    "64a69b017298ce68"
+    "98ebb639b57ec617"
   "#answer-it-on-a-card":
     "677d2fa50dbf1d37"
   "#the-whole-conversation":
@@ -110,6 +110,7 @@ En una llamada desde tu ordenador, también recorre tus tarjetas en cuanto se lo
 También responde por ti la tarjeta que tienes delante: elige opciones, escribe en sus campos y en su cuadro de respuesta, responde en su hilo y pulsa un botón diciendo sus palabras al hacerlo; un botón que espera tu clic, como una fusión, necesita tu sí: tu primer oficial lo ilumina, te lo lee y te pregunta si estás seguro, y solo lo pulsa cuando dices que sí a continuación.
 Cualquier otra cosa entre medias, como que otra tarjeta pase al frente o que la tarjeta cambie, apaga la luz y no pulsa nada.
 Algunos botones siguen siendo tu propio clic incluso así: permitir siempre o hacer permanente un sí, una fusión saltándose las reglas de la rama, un paso que ejecutas en Terminal, guardar o traer secretos y los botones que abren Ajustes.
+Con los modelos en vivo de Gemini y Nova Sonic, que no marcan dónde empiezan tus turnos de habla, un botón que espera tu clic sigue siendo tu clic.
 Una tarjeta que pides por su título pasa al frente esté donde esté, aunque la hayas apartado o se muestre dentro de la tarjeta de una automatización.
 Funciona con todos los modelos de voz en directo salvo GPT-Live, que solo habla.
 

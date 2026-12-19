@@ -110,8 +110,12 @@ export function heldForVoice(action: CardAction, holds: CardClickHolds): boolean
  */
 export type VoiceHold = "yes" | "click";
 
-export function voiceHoldOf(action: CardAction, holds: CardClickHolds): VoiceHold | undefined {
-  if (clickOnlyForVoice(action, holds.skippingReviews)) return "click";
+export function voiceHoldOf(
+  action: CardAction,
+  holds: CardClickHolds,
+  answers?: readonly CardAnswer[],
+): VoiceHold | undefined {
+  if (clickOnlyForVoice(action, holds.skippingReviews, answers)) return "click";
   return heldForVoice(action, holds) ? "yes" : undefined;
 }
 
@@ -346,7 +350,7 @@ function press(
     return went.refusal ? refused(went.refusal) : { pressed: button.label };
   }
   if (!action) return refused(CARD_ACT_REFUSALS.clickOnly(button.label));
-  const hold = voiceHoldOf(action, host.holds(card));
+  const hold = voiceHoldOf(action, host.holds(card), answers);
   if (hold === "click") return refused(CARD_ACT_REFUSALS.clickOnly(button.label));
   if (hold === "yes" && !confirmed) return { armed: { button: action.id, label: button.label } };
   const went = host.press(card.id, action.id, answers, submission);

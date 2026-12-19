@@ -15,11 +15,12 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { DECLINE_ACTION_ID } from "@shared/cardLeave";
 import { type Card, FIRSTMATE_CARD_META } from "@shared/cards";
+import { FSEVENTSD_AUTO_OFF_OP } from "@shared/hostOps";
 import { checkYesCovers, type ValidationScenario } from "@shared/liveValidation";
 import type { TaskBrowserFact } from "@shared/taskBrowser";
 import { TERMINAL_STEP_OP } from "@shared/terminalStep";
 
-import type { IntegrationAsk, WriteAsk } from "@shared/writeAsk";
+import { buildRowAlwaysFieldOf, type IntegrationAsk, type WriteAsk } from "@shared/writeAsk";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
   completionBody,
@@ -516,11 +517,11 @@ describe("a call's voice pressing for the captain: the gates it passes", () => {
     await tick();
   });
 
-  it("hands a Secrets use card's Allow to the same decision a click reaches, where the computer asks its own confirmation", async () => {
+  it("hands a Secrets use card's Allow once to the same Secrets decision a click reaches", async () => {
     const h = setup(fakeCrewmate());
     const decide = vi.fn(async () => {});
     h.supervisor.hostOps.setSecretsDecision(decide);
-    const offer = randomUUID();
+    const offer = `allow-once:${randomUUID()}`;
     const cardId = "card-secrets-use-confirmation";
     h.supervisor.cards.hostCards.raiseHostCard({
       id: cardId,
@@ -539,6 +540,37 @@ describe("a call's voice pressing for the captain: the gates it passes", () => {
     pressByVoice(h.supervisor, cardId, "allow");
 
     expect(decide).toHaveBeenCalledExactlyOnceWith(offer, undefined);
+  });
+
+  it("turns off fseventsd's automatic restart from its host card, which a body's script cannot press", async () => {
+    const h = setup(fakeCrewmate());
+    const check = vi.fn();
+    const start = vi.fn();
+    h.supervisor.hostOps.setFseventsdOff({ check, start });
+    const cardId = "card-fseventsd-auto-off";
+    h.supervisor.cards.hostCards.raiseHostCard({
+      id: cardId,
+      title: "Turn off fseventsd's automatic restart?",
+      body: "<p>Infinitary restarts fseventsd by itself when it uses too much processor time.</p>",
+      meta: FIRSTMATE_CARD_META,
+      actions: [
+        {
+          id: "off",
+          label: "Turn it off",
+          effect: { kind: "host", op: FSEVENTSD_AUTO_OFF_OP, arg: cardId },
+        },
+      ],
+    });
+
+    expect(() => h.supervisor.cardActions.act(cardId, "off", "frame")).toThrow(
+      CardChoiceUnavailableError,
+    );
+    expect(check).not.toHaveBeenCalled();
+
+    pressByVoice(h.supervisor, cardId, "off");
+
+    expect(check).toHaveBeenCalledExactlyOnceWith(cardId);
+    expect(start).toHaveBeenCalledExactlyOnceWith(cardId);
   });
 
   it("runs an integration approval card's Only this time", async () => {
@@ -717,6 +749,60 @@ describe("a call's voice pressing for the captain: the buttons held for the clic
 
     expect(h.supervisor.cards.shown(id)).toBeDefined();
     expect(h.cardStore.resolutionOf(id)).toBeUndefined();
+  });
+
+  it("refuses a Secrets use card's Always allow, which keeps a rule until removed in Settings", async () => {
+    const h = setup(fakeCrewmate());
+    const decide = vi.fn(async () => {});
+    h.supervisor.hostOps.setSecretsDecision(decide);
+    const cardId = "card-secrets-use-always";
+    h.supervisor.cards.hostCards.raiseHostCard({
+      id: cardId,
+      title: "Allow this use of your secrets?",
+      body: "<p>Give the staging key to the checked deployment recipient?</p>",
+      meta: FIRSTMATE_CARD_META,
+      actions: [
+        {
+          id: "once",
+          label: "Only this time",
+          effect: { kind: "host", op: "secrets-decision", arg: `allow-once:${randomUUID()}` },
+        },
+        {
+          id: "always",
+          label: "Always allow",
+          effect: { kind: "host", op: "secrets-decision", arg: `allow-always:${randomUUID()}` },
+        },
+      ],
+    });
+
+    expect(() => pressByVoice(h.supervisor, cardId, "always")).toThrow(CLICK_ONLY);
+    await tick();
+
+    expect(decide).not.toHaveBeenCalled();
+    expect(h.supervisor.cards.shown(cardId)).toBeDefined();
+  });
+
+  it("refuses a press with a row's From now on ticked, which keeps the pick as a standing answer", async () => {
+    const h = await integrationCard();
+    const ticked = {
+      answers: [{ name: buildRowAlwaysFieldOf("pr-a"), values: ["always"], changed: true }],
+    };
+
+    expect(() =>
+      asTheVoice(() =>
+        h.supervisor.cardActions.act(
+          h.cardId,
+          "once",
+          "voice",
+          ticked,
+          voiceSubmission(h.supervisor.cards.shown(h.cardId)),
+        ),
+      ),
+    ).toThrow(CLICK_ONLY);
+    await tick();
+
+    expect(h.send).not.toHaveBeenCalled();
+    expect(h.supervisor.cards.shown(h.cardId)).toBeDefined();
   });
 
   it("refuses Run in Terminal on a step only the captain can do", async () => {

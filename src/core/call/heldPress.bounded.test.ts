@@ -15,15 +15,18 @@ import type { VoiceEvents, VoiceSession } from "./voiceSession";
  * version of the same card stays in front; another press, a different card
  * in front, a new version of the card or the call's end in between drops the
  * arm, and words from a turn the provider took at or before the read-back
- * never count as the captain's answer.
+ * never count as the captain's answer. On a voice that names no turns
+ * (no `taken`), no press is held at all and the button stays the click,
+ * the captain's answer on the review of INF-15546.
  *
- * Every order of up to five events from the alphabet below runs on the real
- * `Calls` and the real `voiceCardAct` behind it, with the provider's
- * session replaced by one that hands the call its events directly, which
- * is the only seam: what each realtime message becomes is in
- * voiceHeldPress.test.ts. What should be pressed is worked out by the small
- * state machine `expectedOf`, written from the rule above, never from the
- * code under test.
+ * Every order of up to five events from the alphabet below, on a voice
+ * that names turns and on one that does not, runs on the real `Calls` and
+ * the real `voiceCardAct` behind it, with the provider's session replaced
+ * by one that hands the call its events directly. What each realtime
+ * message becomes, through the quiet-call wrapper every desktop call runs
+ * in, is in voiceHeldPress.test.ts. What should be pressed is worked out by
+ * the small state machine `expectedOf`, written from the rule above, never
+ * from the code under test.
  */
 
 const EVENTS = [
@@ -77,7 +80,10 @@ const OTHER = cardSchema.parse({
 });
 
 /** What the rule says each order presses, and whether a held press waits after each event. */
-function expectedOf(order: readonly Event[]): { held: number; plain: number; armed: boolean[] } {
+function expectedOf(
+  order: readonly Event[],
+  namesTurns: boolean,
+): { held: number; plain: number; armed: boolean[] } {
   let ended = false;
   let footerInFront = true;
   let arm: { readBackAt?: number; heard: boolean } | undefined;
@@ -89,7 +95,8 @@ function expectedOf(order: readonly Event[]): { held: number; plain: number; arm
   for (const [step, event] of order.entries()) {
     if (!ended) {
       if (event === "arm") {
-        arm = footerInFront ? { heard: false } : undefined;
+        // A voice that names no turns leaves the held button to the click.
+        arm = footerInFront && namesTurns ? { heard: false } : undefined;
       } else if (event === "say") {
         if (arm && arm.readBackAt === undefined) arm.readBackAt = step;
       } else if (event === "take") {
@@ -121,7 +128,7 @@ function expectedOf(order: readonly Event[]): { held: number; plain: number; arm
   return { held, plain, armed };
 }
 
-async function run(order: readonly Event[]) {
+async function run(order: readonly Event[], namesTurns: boolean) {
   let version = 1;
   const cards = new Map<string, Card>([
     ["card-footer", cardAt(version)],
@@ -157,7 +164,11 @@ async function run(order: readonly Event[]) {
     voices: {
       open: async (_setup, given) => {
         events = given;
-        return { session, model: { provider: "stand-in", id: "voice" } };
+        return {
+          session,
+          model: { provider: "stand-in", id: "voice" },
+          ...(namesTurns ? { namesTurns: true as const } : {}),
+        };
       },
     },
     firstMate: { converse: async () => {}, spokenOnCall: () => {} },
@@ -233,23 +244,24 @@ describe("formal verification: a held press runs only after its read-back and th
     let cases = 0;
     let heldPresses = 0;
     for (let length = 1; length <= BOUND; length += 1)
-      for (const order of orders(length)) {
-        cases += 1;
-        const got = await run(order);
-        const want = expectedOf(order);
-        const where = order.join(" ");
-        if (got.held !== want.held || got.plain !== want.plain || got.other !== 0)
-          expect({ held: got.held, plain: got.plain, other: got.other }, where).toEqual({
-            held: want.held,
-            plain: want.plain,
-            other: 0,
-          });
-        if (got.armed.join() !== want.armed.join()) expect(got.armed, where).toEqual(want.armed);
-        if (want.held > 0) heldPresses += 1;
-      }
+      for (const order of orders(length))
+        for (const namesTurns of [true, false]) {
+          cases += 1;
+          const got = await run(order, namesTurns);
+          const want = expectedOf(order, namesTurns);
+          const where = `${order.join(" ")}${namesTurns ? "" : " (a voice naming no turns)"}`;
+          if (got.held !== want.held || got.plain !== want.plain || got.other !== 0)
+            expect({ held: got.held, plain: got.plain, other: got.other }, where).toEqual({
+              held: want.held,
+              plain: want.plain,
+              other: 0,
+            });
+          if (got.armed.join() !== want.armed.join()) expect(got.armed, where).toEqual(want.armed);
+          if (want.held > 0) heldPresses += 1;
+        }
     // Every order of the bound ran, and both outcomes were reached.
     let total = 0;
-    for (let length = 1; length <= BOUND; length += 1) total += EVENTS.length ** length;
+    for (let length = 1; length <= BOUND; length += 1) total += 2 * EVENTS.length ** length;
     expect(cases).toBe(total);
     expect(heldPresses).toBeGreaterThan(0);
     expect(heldPresses).toBeLessThan(cases);

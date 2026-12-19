@@ -1158,14 +1158,6 @@ export function requestWriteEffectOf(
 }
 
 /**
- * What the shell does after a click, when the core asks it to: open
- * Settings, on a section, and - for the host's restore-account op - with
- * the account whose sign-in the Subscriptions tab re-runs on arrival, or -
- * for a sign-in where projects live - the host whose sign-in the Projects
- * tab starts on arrival, or what the Devices tab does on arrival.
- * Returned by `inf:cards:act`; the shell never reads an action id.
- */
-/**
  * The task's browser view to open, as the card's attachment named it, with
  * the card it came from (docs/task-browser.md, "Asking for help").
  */
@@ -1182,6 +1174,14 @@ export const shellBrowserSchema = z.object({
 });
 export type ShellBrowser = z.infer<typeof shellBrowserSchema>;
 
+/**
+ * What the shell does after a click, when the core asks it to: open
+ * Settings, on a section, and - for the host's restore-account op - with
+ * the account whose sign-in the Subscriptions tab re-runs on arrival, or -
+ * for a sign-in where projects live - the host whose sign-in the Projects
+ * tab starts on arrival, or what the Devices tab does on arrival.
+ * Returned by `inf:cards:act`; the shell never reads an action id.
+ */
 export const shellEffectSchema = z.object({
   kind: z.literal("open"),
   target: z.enum(["settings", "subscriptions", "projects", "devices", "browser", "wrapped"]),

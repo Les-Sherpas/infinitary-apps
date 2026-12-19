@@ -504,9 +504,8 @@ export class CardActions {
   ): { effect?: ShellEffect } {
     // The captain's own press: their click, or a call's voice pressing for them.
     const captains = source === "chrome" || source === "voice";
-    // A voice's press is recorded as the captain's own controls, marked
-    // through the voice (`throughFact`) and by its submission's input kind,
-    // so the saved choice and every wake keep the shape they had.
+    // A voice's press records as the captain's controls, marked through the
+    // voice (`throughFact`), so the saved choice and wakes keep their shape.
     const hand: CardActionSource = source === "voice" ? "chrome" : source;
     // The version the captain chose from: the stage's, while a revision
     // waits on its author's close-out.
@@ -548,7 +547,11 @@ export class CardActions {
     // What stays the captain's click even after a spoken yes (`clickOnlyForVoice`).
     if (
       source === "voice" &&
-      clickOnlyForVoice(chosen, cardClickHolds(associated?.delivery, card).skippingReviews)
+      clickOnlyForVoice(
+        chosen,
+        cardClickHolds(associated?.delivery, card).skippingReviews,
+        chromeValue(value)?.answers,
+      )
     )
       throw new CardChoiceUnavailableError("click-only");
     // Keep on an ask card goes with its typed values on `inf:secrets:keep`, never

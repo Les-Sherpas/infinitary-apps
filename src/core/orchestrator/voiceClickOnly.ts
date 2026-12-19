@@ -1,5 +1,7 @@
 import type { CardAction, CardActionSource } from "@shared/cards";
+import { secretUseAnswerOf } from "@shared/secrets";
 import { TERMINAL_STEP_OP } from "@shared/terminalStep";
+import { BUILD_ROW_ALWAYS_FIELD, BUILD_ROW_ALWAYS_VALUE } from "@shared/writeAsk";
 
 /**
  * Where a choice came from: the captain's own controls in a window, a phone
@@ -18,7 +20,10 @@ export type ChoiceSource = CardActionSource | "voice";
  * the captain's click_only answer on INF-15533's plan). Each kind either
  * keeps acting after the call or needs the captain's own hand:
  *
- * - Always allow and Yes, make it standing, which outlast the call.
+ * - Always allow and Yes, make it standing, which outlast the call: an
+ *   integration's Always allow, a Secrets use card's Always allow, a write's
+ *   standing yes, and a press with a reader row's From now on box ticked in
+ *   `answers`, which keeps its choice as the automation's standing answer.
  * - A merge past the branch rules (`skippingReviews` names the merge reviews
  *   that skip them).
  * - Run in Terminal, a step the captain runs in their own terminal.
@@ -32,7 +37,16 @@ export type ChoiceSource = CardActionSource | "voice";
 export function clickOnlyForVoice(
   action: Pick<CardAction, "effect">,
   skippingReviews: readonly string[],
+  answers?: readonly { name: string; values: readonly string[] }[],
 ): boolean {
+  if (
+    answers?.some(
+      (answer) =>
+        answer.name.startsWith(BUILD_ROW_ALWAYS_FIELD) &&
+        answer.values[0] === BUILD_ROW_ALWAYS_VALUE,
+    )
+  )
+    return true;
   const effect = action.effect;
   if (!effect) return false;
   if (effect.kind === "request_write")
@@ -43,7 +57,8 @@ export function clickOnlyForVoice(
     return (
       effect.op === TERMINAL_STEP_OP ||
       effect.op === "secrets-keep" ||
-      effect.op === "secrets-bring"
+      effect.op === "secrets-bring" ||
+      (effect.op === "secrets-decision" && secretUseAnswerOf(effect.arg ?? "") === "allow-always")
     );
   if (effect.kind === "open") return effect.target !== "browser";
   return false;
