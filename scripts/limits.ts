@@ -894,6 +894,11 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     DIAGNOSTICS_PENDING_CAP: physical("none yet: a new event past it is silently dropped"),
     CONTRIBUTION_PREVIEW_LIMIT: physical("the viewer shows 20 in full and counts the rest"),
   },
+  "src/core/storage/cardEvidenceStore.ts": {
+    CONVERTED_TASKS_MAX: physical(
+      "the least recently read task's card evidence is let go and checked again at its next read",
+    ),
+  },
   "src/core/storage/inboxStore.ts": {
     INBOX_BACKOFF_CEILING_MS: record("retried every 15 minutes, forever, until the provider answers"),
     // The captain's "after the third identical failure" (INF-3714, direction A).

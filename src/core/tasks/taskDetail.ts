@@ -139,9 +139,11 @@ export function taskDetailOf(
   const reasoning = reasoningOf(record, timeline);
   const browser = options.browser?.(id);
   const cost = options.cost?.(record);
-  const time = options.time?.(record, timeline);
+  // One read of the task's card evidence serves its time, timeline and Cards row (#2092).
+  const evidence = options.cards.observationsForTask?.(id);
+  const time = options.time?.(record, timeline, evidence);
   const hold = holdOf(record);
-  const cards = options.cards.forTask?.(id, cardIdsOf(timeline)) ?? [];
+  const cards = options.cards.forTask?.(id, cardIdsOf(timeline), evidence) ?? [];
   const cardTitle = (cardId: string) => cards.find((card) => card.id === cardId)?.title;
   // Other tasks' events that concern this one, each naming the task that
   // wrote it (docs/task-record.md, "Whom an event concerns").
@@ -246,7 +248,7 @@ export function taskDetailOf(
     ...(reasoning ? { reasoning } : {}),
     cards,
     events,
-    ...(options.timeline ? { timeline: options.timeline.history(id) } : {}),
+    ...(options.timeline ? { timeline: options.timeline.history(id, evidence) } : {}),
     ...(time ? { time } : {}),
     activityLog: condenseActivity(events, modelLabel, {
       cardTitle,

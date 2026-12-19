@@ -44,6 +44,18 @@ The seven kinds:
 | `effect_receipt` | never, in capture 1 | the schema a D4 receipt will use |
 | `seen` | the window showed an offer on the stage, visible and focused - once per offer on the legacy path, or once per exact released update | optional `updateId` identifies a released update; source `stage`, actor `captain` |
 
+### Reading it back
+
+A task's evidence is read by `CardEvidenceStore.observationsForTask`, and one card's by `CardStore.observations`, each through one prepared statement (`prepared`, `src/core/storage/statements.ts`).
+Reading a row parses its payload and checks it against its kind's schema; a row that fails the check is left out.
+The task read keeps each row's checked payload by its `seq` for the `CONVERTED_TASKS_MAX` (16) tasks read most recently, the least recently read let go first, so reading a task's unchanged evidence again checks none of it (outside request #2092).
+A kept payload serves a row only while its kind and payload text are the same: a write rolled back gives its `seq` to the next row written.
+Each read replaces what its task kept, so a row gone since is let go, and `deleteForTask` or a purge of task-less evidence lets go of everything kept.
+Payloads a read returns are shared with later reads, so a reader reads them and never changes them.
+
+A task's record reads the task's evidence once (`TaskProtocolOptions.cards.observationsForTask`) and gives the same rows to its time, its unified timeline (`docs/task-record.md`) and its Cards row.
+A closed card in the Cards row reads its past card from those rows when every row of its own is filed under the task; a card with rows elsewhere, such as a first mate decision filed under no task, reads its own.
+
 ### Lifecycles and offers
 
 `CardEvidence.stamp` gives a card a `lifecycleId` when it is not on the stack, and a new `offerId` when its content fingerprint (sha256 over author, title, meta, model, body, actions, pictures, width, and the live attachment, where its task runs, and a declared asking, design-only or continues fact when it has them) changes.
@@ -196,6 +208,8 @@ Never drop the table or rewrite its rows to recover from a capture problem.
 - `src/renderer/src/app/cardActions.test.ts`, `src/renderer/src/plugins/frames/frameController.test.ts`, `src/shared/ipc.test.ts` - the gesture, the mounted offer and the definitions on the wire.
 - `tests/export-human-supervision.test.ts` - episodes, legacy strata, pictures and checksums, determinism, redaction, refusal, exclusions, and the CLI gate; `tests/export-corpus.test.ts` holds the default export's five files.
 - `cardEvidence.test.ts` "what changed since the captain looked" and `tests/e2e/card-changes.spec.ts` - the `seen` kind: once per offer, stale looks ignored, and the revised line and bars it drives.
+- `src/core/storage/cardEvidenceReuse.test.ts` - a task's evidence read back exactly after every sequence of up to four writes, reads, rolled-back writes and deletes; the kept payloads' bound; a closed card read from its task's rows or its own.
+- `src/core/core.taskDetailEvidence.test.ts` - through the booted core, a task's record read checks each observation once and an unchanged read checks none.
 - `tests/e2e/card-evidence.spec.ts` - the stale-offer journey through the app and the real export command, every question shape the bridge defines, and no draft kept on a close or a quit.
 
 Author-directed replies also commit their bounded named answers in the existing `message_ref` observation.
