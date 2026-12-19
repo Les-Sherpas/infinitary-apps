@@ -548,6 +548,7 @@
   "cardRecordYouSaid": "Du hast gesagt",
   "cardReplyHint": "noch etwas hinzuzufügen?",
   "cardRequiredActionCrewBrowser": "Im Browser der Crew erledigen",
+  "cardRequiredActionMergedApart": "{task} wurde in {project} zusammengeführt und der Rest der Arbeit in {rest}, daher wird kein einzelnes Tag alles enthalten.",
   "cardRequiredActionNothingMerged": "{task} wurde ohne Merge geschlossen, daher wird kein Tag ihre Arbeit enthalten.",
   "cardRequiredActionTagFound": "Das Tag {tag} enthält die Arbeit, auf die dieser Schritt gewartet hat.",
   "cardRequiredActionTerminalClosed": "Nichts lief: Das Terminal wurde geschlossen, bevor du Return gedrückt hast.",

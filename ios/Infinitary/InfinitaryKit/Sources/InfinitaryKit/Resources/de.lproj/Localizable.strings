@@ -1004,6 +1004,7 @@
 "cardRecordYouSaid" = "Du hast gesagt";
 "cardReplyHint" = "noch etwas hinzuzufügen?";
 "cardRequiredActionCrewBrowser" = "Im Browser der Crew erledigen";
+"cardRequiredActionMergedApart" = "%3$@ wurde in %1$@ zusammengeführt und der Rest der Arbeit in %2$@, daher wird kein einzelnes Tag alles enthalten.";
 "cardRequiredActionNothingMerged" = "%1$@ wurde ohne Merge geschlossen, daher wird kein Tag ihre Arbeit enthalten.";
 "cardRequiredActionTagFound" = "Das Tag %1$@ enthält die Arbeit, auf die dieser Schritt gewartet hat.";
 "cardRequiredActionTerminalClosed" = "Nichts lief: Das Terminal wurde geschlossen, bevor du Return gedrückt hast.";
@@ -7608,6 +7609,8 @@
 "taskQueueWaitSince" = "%2$@ · seit %1$@";
 "taskQueueWaitSinceUnrecorded" = "%1$@ · Beginn der Wartezeit nicht erfasst";
 "taskQueueWaitTag" = "Wartet auf ein Tag, das %1$@ enthält";
+"taskQueueWaitTagApart" = "Kann nicht von selbst starten: Kein einzelnes Tag enthält Arbeit, die in mehr als einem Projekt zusammengeführt wurde (%1$@; der Rest in %2$@)";
+"taskQueueWaitTagApartIn" = "%2$@ in %1$@";
 "taskRecordCrashHeldGuidance" = "Vielleicht hat genau dieser Zug die App zum Absturz gebracht, deshalb führt die App ihn nicht mehr aus und behält seine Nachricht. Dein erster Offizier entscheidet, ob er sie lenkt, in einem neuen Gespräch neu startet oder zu einem anderen Modell verschiebt.";
 "taskRecordCrashHeldNote" = "Angehalten statt fortgesetzt, weil die App während ihres Zugs zweimal unerwartet beendet wurde.";
 "taskRecordCrewRefusedNote" = "Dein erster Offizier hat den Bericht dieser Aufgabe als Ablehnung ihres Kontos durch %1$@ gelesen. Dieses Konto übernimmt keine neue Crew-Arbeit, und Crew-Arbeit, die schon darauf läuft, wartet, bis du es fortsetzt.";

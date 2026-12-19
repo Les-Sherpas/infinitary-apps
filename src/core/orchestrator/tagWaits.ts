@@ -1,6 +1,7 @@
 import { existsSync } from "node:fs";
 import { TAG_LOOK_MINUTES } from "@shared/tagExpression";
 import type { TaskRecord } from "../storage/taskRecords";
+import { spansProjects } from "../tasks/tagProjects";
 import { TaskGraph } from "../tasks/taskGraph";
 import { TaskService } from "../tasks/taskService";
 import { TagReader } from "../workspace/tagReader";
@@ -61,12 +62,12 @@ export class TagWaits {
     merged: readonly TaskRecord[],
     expression?: string,
   ): Promise<TagHolding | undefined> {
-    const repoId = merged[0]?.repoId;
+    const repoId = spansProjects(merged) ? undefined : merged[0]?.repoId;
     const commits = new Set<string>();
     for (const task of merged) {
       const commit = task.delivery?.mergedSha;
       // A merge the record names no commit for can never be found in a tag.
-      if (!repoId || task.repoId !== repoId || !commit) return undefined;
+      if (!repoId || !commit) return undefined;
       commits.add(commit);
     }
     const repo = repoId ? this.options.repos.get(repoId) : undefined;

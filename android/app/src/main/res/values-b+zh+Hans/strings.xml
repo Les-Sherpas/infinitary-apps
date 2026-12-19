@@ -1187,6 +1187,7 @@
     <string name="cardRecordYouSaid">你说了</string>
     <string name="cardReplyHint">还有要补充的吗？</string>
     <string name="cardRequiredActionCrewBrowser">在船员的浏览器中完成</string>
+    <string name="cardRequiredActionMergedApart">%3$s 合并到了 %1$s，其余工作合并到了 %2$s，因此不会有一个标签包含全部工作。</string>
     <string name="cardRequiredActionNothingMerged">%1$s 未合并就已关闭，因此不会有标签包含它的工作。</string>
     <string name="cardRequiredActionTagFound">标签 %1$s 已包含此步骤等待的工作。</string>
     <string name="cardRequiredActionTerminalClosed">什么都没有运行：在你按下 Return 键之前终端已关闭。</string>
@@ -8433,6 +8434,8 @@
     <string name="taskQueueWaitSince">%2$s · 自 %1$s 起</string>
     <string name="taskQueueWaitSinceUnrecorded">%1$s · 未记录等待开始时间</string>
     <string name="taskQueueWaitTag">正在等待包含 %1$s 的标签</string>
+    <string name="taskQueueWaitTagApart">无法自行开始：没有一个标签能包含合并到多个项目中的工作（%1$s；其余在 %2$s）</string>
+    <string name="taskQueueWaitTagApartIn">%2$s 在 %1$s</string>
     <string name="taskRecordCrashHeldGuidance">可能正是这个回合让应用停止了，所以应用不再运行它，并保留它的消息。你的大副正在选择是给它指引、在新对话中重新开始，还是换到另一个模型。</string>
     <string name="taskRecordCrashHeldNote">已暂停而未继续，因为应用在它的回合中意外停止了两次。</string>
     <string name="taskRecordCrewRefusedNote">你的大副把这个任务的报告理解为 %1$s 拒绝了它的账户。在你恢复之前，这个账户不会开始新的乘组工作，已在其上的乘组工作也会等待。</string>

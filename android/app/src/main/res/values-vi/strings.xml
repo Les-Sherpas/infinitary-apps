@@ -1187,6 +1187,7 @@
     <string name="cardRecordYouSaid">Bạn đã nói</string>
     <string name="cardReplyHint">có gì muốn thêm không?</string>
     <string name="cardRequiredActionCrewBrowser">Làm trong trình duyệt của thủy thủ đoàn</string>
+    <string name="cardRequiredActionMergedApart">%3$s đã được gộp ở %1$s và phần công việc còn lại ở %2$s, nên sẽ không có tag nào chứa tất cả.</string>
     <string name="cardRequiredActionNothingMerged">%1$s đã đóng mà không được hợp nhất, nên sẽ không có tag nào chứa công việc của nó.</string>
     <string name="cardRequiredActionTagFound">Tag %1$s đã chứa công việc mà bước này chờ.</string>
     <string name="cardRequiredActionTerminalClosed">Không có gì chạy: terminal đã đóng trước khi bạn nhấn Return.</string>
@@ -8433,6 +8434,8 @@
     <string name="taskQueueWaitSince">%2$s · từ %1$s</string>
     <string name="taskQueueWaitSinceUnrecorded">%1$s · chưa ghi nhận thời điểm bắt đầu chờ</string>
     <string name="taskQueueWaitTag">Đang chờ một tag chứa %1$s</string>
+    <string name="taskQueueWaitTagApart">Không thể tự khởi chạy: không tag nào chứa được công việc đã gộp ở nhiều dự án (%1$s; phần còn lại ở %2$s)</string>
+    <string name="taskQueueWaitTagApartIn">%2$s ở %1$s</string>
     <string name="taskRecordCrashHeldGuidance">Có thể chính lượt này đã làm ứng dụng dừng, nên ứng dụng ngừng chạy lượt đó và giữ lại tin nhắn. Thuyền phó của bạn đang chọn giữa việc định hướng, khởi động lại trong một cuộc trò chuyện mới hoặc chuyển sang mô hình khác.</string>
     <string name="taskRecordCrashHeldNote">Đang giữ lại thay vì tiếp tục, vì ứng dụng đã dừng bất ngờ hai lần trong lượt của tác vụ.</string>
     <string name="taskRecordCrewRefusedNote">Thuyền phó của bạn đọc báo cáo của tác vụ này là %1$s từ chối tài khoản của nó. Tài khoản đó không nhận công việc mới của thủy thủ đoàn, và công việc đang có trên đó sẽ chờ, cho đến khi bạn tiếp tục nó.</string>

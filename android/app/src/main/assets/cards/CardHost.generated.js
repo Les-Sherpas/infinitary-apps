@@ -40204,6 +40204,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Do it in the crew's browser`;
   }
+  function cardRequiredActionMergedApart(input2) {
+    const project = input2.project;
+    const rest = input2.rest;
+    const task = input2.task;
+    switch (currentLanguage()) {
+      case "ar":
+        return `دُمجت ${task} في ${project} ودُمج باقي العمل في ${rest}، لذا لن يتضمن وسم واحد العمل كله.`;
+      case "de":
+        return `${task} wurde in ${project} zusammengeführt und der Rest der Arbeit in ${rest}, daher wird kein einzelnes Tag alles enthalten.`;
+      case "es":
+        return `${task} se fusionó en ${project} y el resto del trabajo en ${rest}, así que ningún tag contendrá todo.`;
+      case "fr":
+        return `${task} a été fusionnée dans ${project} et le reste du travail dans ${rest}, donc aucun tag ne contiendra tout.`;
+      case "ja":
+        return `${task} は ${project} に、残りの作業は ${rest} にマージされたため、すべてを含むタグはできません。`;
+      case "ko":
+        return `${task}은(는) ${project}에, 나머지 작업은 ${rest}에 병합되어서 모두를 담는 태그는 없어요.`;
+      case "pl":
+        return `Zadanie ${task} scalono w ${project}, a resztę pracy w ${rest}, więc żaden pojedynczy tag nie obejmie całości.`;
+      case "pt-BR":
+        return `${task} foi mesclada em ${project} e o resto do trabalho em ${rest}, então nenhuma tag vai conter tudo.`;
+      case "ru":
+        return `Задача «${task}» слита в ${project}, а остальная работа — в ${rest}, поэтому ни один тег не будет содержать её целиком.`;
+      case "vi":
+        return `${task} đã được gộp ở ${project} và phần công việc còn lại ở ${rest}, nên sẽ không có tag nào chứa tất cả.`;
+      case "zh-Hans":
+        return `${task} 合并到了 ${project}，其余工作合并到了 ${rest}，因此不会有一个标签包含全部工作。`;
+      case "zh-Hant":
+        return `${task} 合併到了 ${project}，其餘工作合併到了 ${rest}，因此不會有一個標籤包含全部工作。`;
+      case "en-XA":
+        return `[${task} ɱéŕĝéð îñ ${project} áñð ţĥé ŕéšţ öƒ ţĥé ŵöŕķ îñ ${rest}, šö ñö öñé ţáĝ ŵîļļ ĥöļð áļļ öƒ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${task}‮ merged in ‬${project}‮ and the rest of the work in ‬${rest}‮, so no one tag will hold all of it.‬`;
+    }
+    return `${task} merged in ${project} and the rest of the work in ${rest}, so no one tag will hold all of it.`;
+  }
   function cardRequiredActionNothingMerged(input2) {
     const task = input2.task;
     switch (currentLanguage()) {
@@ -240903,6 +240939,76 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Waiting for a tag holding ${tasks}`;
   }
+  function taskQueueWaitTagApart(input2) {
+    const apart = input2.apart;
+    const project = input2.project;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يمكن أن تبدأ من تلقاء نفسها: لا يتضمن وسم واحد عملًا دُمج في أكثر من مشروع (${apart}؛ والباقي في ${project})`;
+      case "de":
+        return `Kann nicht von selbst starten: Kein einzelnes Tag enthält Arbeit, die in mehr als einem Projekt zusammengeführt wurde (${apart}; der Rest in ${project})`;
+      case "es":
+        return `No puede iniciarse sola: ningún tag contiene por sí solo trabajo fusionado en más de un proyecto (${apart}; el resto en ${project})`;
+      case "fr":
+        return `Ne peut pas démarrer d’elle-même : aucun tag ne contient à lui seul un travail fusionné dans plus d’un projet (${apart} ; le reste dans ${project})`;
+      case "ja":
+        return `自動では開始できません。複数のプロジェクトにマージされた作業をすべて含むタグはありません（${apart}、残りは ${project}）`;
+      case "ko":
+        return `스스로 시작할 수 없어요. 여러 프로젝트에 병합된 작업을 모두 담는 태그는 없어요(${apart}, 나머지는 ${project})`;
+      case "pl":
+        return `Nie uruchomi się samo: żaden pojedynczy tag nie obejmuje pracy scalonej w więcej niż jednym projekcie (${apart}; reszta w ${project})`;
+      case "pt-BR":
+        return `Não pode iniciar sozinha: nenhuma tag contém sozinha trabalho mesclado em mais de um projeto (${apart}; o resto em ${project})`;
+      case "ru":
+        return `Не запустится сама: ни один тег не содержит работу, слитую в нескольких проектах (${apart}; остальное в ${project})`;
+      case "vi":
+        return `Không thể tự khởi chạy: không tag nào chứa được công việc đã gộp ở nhiều dự án (${apart}; phần còn lại ở ${project})`;
+      case "zh-Hans":
+        return `无法自行开始：没有一个标签能包含合并到多个项目中的工作（${apart}；其余在 ${project}）`;
+      case "zh-Hant":
+        return `無法自行開始：沒有一個標籤能包含合併到多個專案中的工作（${apart}；其餘在 ${project}）`;
+      case "en-XA":
+        return `[Çáññöţ šţáŕţ ƀý îţšéļƒ: ñö öñé ţáĝ ĥöļðš ŵöŕķ ɱéŕĝéð îñ ɱöŕé ţĥáñ öñé þŕöĵéçţ (${apart}; ţĥé ŕéšţ îñ ${project}) ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Cannot start by itself: no one tag holds work merged in more than one project (‬${apart}‮; the rest in ‬${project}‮)‬`;
+    }
+    return `Cannot start by itself: no one tag holds work merged in more than one project (${apart}; the rest in ${project})`;
+  }
+  function taskQueueWaitTagApartIn(input2) {
+    const project = input2.project;
+    const tasks = input2.tasks;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${tasks} في ${project}`;
+      case "de":
+        return `${tasks} in ${project}`;
+      case "es":
+        return `${tasks} en ${project}`;
+      case "fr":
+        return `${tasks} dans ${project}`;
+      case "ja":
+        return `${tasks} は ${project}`;
+      case "ko":
+        return `${tasks}은(는) ${project}`;
+      case "pl":
+        return `${tasks} w ${project}`;
+      case "pt-BR":
+        return `${tasks} em ${project}`;
+      case "ru":
+        return `${tasks} в ${project}`;
+      case "vi":
+        return `${tasks} ở ${project}`;
+      case "zh-Hans":
+        return `${tasks} 在 ${project}`;
+      case "zh-Hant":
+        return `${tasks} 在 ${project}`;
+      case "en-XA":
+        return `[${tasks} îñ ${project} ~~]`;
+      case "ar-XB":
+        return `${tasks}‮ in ‬${project}`;
+    }
+    return `${tasks} in ${project}`;
+  }
   function taskRecordCrashHeldGuidance() {
     switch (currentLanguage()) {
       case "ar":
@@ -256805,6 +256911,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardRecordYouSaid,
     cardReplyHint,
     cardRequiredActionCrewBrowser,
+    cardRequiredActionMergedApart,
     cardRequiredActionNothingMerged,
     cardRequiredActionTagFound,
     cardRequiredActionTerminalClosed,
@@ -262399,6 +262506,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     taskQueueWaitSince,
     taskQueueWaitSinceUnrecorded,
     taskQueueWaitTag,
+    taskQueueWaitTagApart,
+    taskQueueWaitTagApartIn,
     taskRecordCrashHeldGuidance,
     taskRecordCrashHeldNote,
     taskRecordCrewRefusedNote,
@@ -263721,6 +263830,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardRecordYouSaid": [],
     "cardReplyHint": [],
     "cardRequiredActionCrewBrowser": [],
+    "cardRequiredActionMergedApart": ["project", "rest", "task"],
     "cardRequiredActionNothingMerged": ["task"],
     "cardRequiredActionTagFound": ["tag"],
     "cardRequiredActionTerminalClosed": [],
@@ -269315,6 +269425,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "taskQueueWaitSince": ["since", "wait"],
     "taskQueueWaitSinceUnrecorded": ["wait"],
     "taskQueueWaitTag": ["tasks"],
+    "taskQueueWaitTagApart": ["apart", "project"],
+    "taskQueueWaitTagApartIn": ["project", "tasks"],
     "taskRecordCrashHeldGuidance": [],
     "taskRecordCrashHeldNote": [],
     "taskRecordCrewRefusedNote": ["provider"],

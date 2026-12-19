@@ -96,6 +96,8 @@
   "taskQueueWaitSince": "{wait} · desde {since}",
   "taskQueueWaitSinceUnrecorded": "{wait} · inicio de la espera no registrado",
   "taskQueueWaitTag": "Esperando un tag que contenga {tasks}",
+  "taskQueueWaitTagApart": "No puede iniciarse sola: ningún tag contiene por sí solo trabajo fusionado en más de un proyecto ({apart}; el resto en {project})",
+  "taskQueueWaitTagApartIn": "{tasks} en {project}",
   "taskRecordCrashHeldGuidance": "Puede que su turno sea lo que tumbó la app, así que la app dejó de ejecutarlo y conserva su mensaje. Tu primer oficial está decidiendo si guiarla, reiniciarla en una conversación nueva o moverla a otro modelo.",
   "taskRecordCrashHeldNote": "Retenida en lugar de continuar, porque la app se cerró de forma inesperada dos veces durante su turno.",
   "taskRecordCrewRefusedNote": "Tu primer oficial interpretó el informe de esta tarea como un rechazo de su cuenta por parte de {provider}. Esa cuenta no recibe trabajo nuevo de la tripulación, y el que ya está en ella espera, hasta que la reanudes.",
