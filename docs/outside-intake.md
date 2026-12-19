@@ -206,6 +206,7 @@ From the digest, the task record and the project's files, the proposer:
 - names no `allowance` on any `github_write`, sends nothing itself, and raises no card: plain writes go out through the send task and everything else through the picks task.
 
 Its drafts and asks follow-ups, filed with `file_followup` and neither `issue` nor `start_as`, each open their goal with one line, `Items:` and the item numbers it holds, which the list step reads as in flight ("The list"), and name the reader's key.
+The list step reads that line's list only up to its first `.` or `;` that ends a sentence, and only numbers standing alone, `#` optional, never digits inside a task key, file name or commit id, so every item the follow-up holds sits in the list before anything else the line says.
 A reproduce or plan follow-up opens its goal with the outside request instead ("The outside request first") and names the reader's key.
 The asks follow-up lists each ask as one numbered entry: the item's number and kind; for an offer, its question, its choices, the reply drafted under each, and the brief a `start` or `later` follow-up would carry, under the stranger-quote rule ("Offers") and beginning with the outside request ("The outside request first"); for a non-plain reply, the write's method and path, its body exactly as it is to be sent, what is odd about it, and what each claim rests on, as a drafts entry does ("The send task").
 The proposer reports to the first mate what it filed and closes; it waits on no click, so a round's batches never wait on the maintainer.

@@ -55,11 +55,23 @@ function goalOf(answer, file) {
   throw new Error(`${file} holds no goal: read it again with --field goal`);
 }
 
-/** The numbers on a goal's first line when it is the `Items:` line, else null. */
+/**
+ * The list on an `Items:` line runs to its first `.` or `;` that ends a sentence: proposers go on
+ * after it, on the same line, with round keys, report file names and commit ids.
+ */
+const ITEMS_LIST = /^Items:(.*?)(?:[.;](?=\s|$)|$)/;
+/**
+ * An item number stands alone, `#` optional: digits joined to a word, directly or by `-`, `.` or
+ * `/`, are part of a task key (INF-15704), a file name (task-report-6aa15335.txt), a commit id
+ * (699dd1bee3), SHA-256 or a version (0.8.16), never an item.
+ */
+const ITEM_NUMBER = /(?<!\w|\w[-./])\d+(?!\w|[-./]\w)/g;
+
+/** The item numbers the list on a goal's first line holds when it is the `Items:` line, else null. */
 export function itemsLine(goal) {
   const first = (goal ?? "").split("\n", 1)[0].trim();
-  const line = first.match(/^Items:(.*)$/);
-  return line ? (line[1].match(/\d+/g) ?? []).map(Number) : null;
+  const list = first.match(ITEMS_LIST);
+  return list ? (list[1].match(ITEM_NUMBER) ?? []).map(Number) : null;
 }
 
 /**
