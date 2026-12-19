@@ -30,7 +30,13 @@ function held<T>() {
   const gate = new Promise<void>((resolve) => {
     release = resolve;
   });
-  return { release, answer: async (value: T) => (await gate, value) };
+  return {
+    release,
+    answer: async (value: T) => {
+      await gate;
+      return value;
+    },
+  };
 }
 
 test("a level and Try first pressed by keys keep focus through their saves, so Escape closes the levels", async () => {
