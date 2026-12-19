@@ -293,6 +293,27 @@ describe("queued task wait facts (nightly audit finding 4)", () => {
       f.db.close();
     }
   });
+  // The captain's ask to rename the premium level to on demand: the gate keeps its saved ref,
+  // bucket:premium, and the board's tile names the level On demand.
+  it("names a level gate's models in the level's words, never its saved value", () => {
+    const f = fixture();
+    try {
+      f.create("map", "when-ready");
+      f.tasks.placement.setGate("map", { kind: "quota-reset", ref: "bucket:premium" });
+      expect(f.line("map")?.line).toContain("Waiting for an on demand model with allowance");
+      f.tasks.placement.setGate("map", {
+        kind: "quota-reset",
+        ref: "bucket:high",
+        cause: "pictures",
+      });
+      expect(f.line("map")?.line).toContain(
+        "Waiting for a model for hard tasks that reads pictures",
+      );
+    } finally {
+      f.protocol.dispose();
+      f.db.close();
+    }
+  });
   it("dates a released prerequisite and a failed preparation rather than using the filing time", () => {
     const f = fixture();
     try {
