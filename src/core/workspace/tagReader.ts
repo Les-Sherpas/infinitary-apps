@@ -6,6 +6,7 @@ import {
   holds,
   type ProjectTag,
   projectTags,
+  tipsHolding,
 } from "./projectTags";
 
 /**
@@ -54,6 +55,25 @@ function matching(tags: readonly ProjectTag[], expression: string): Promise<Set<
 export type FirstTagAnswer = { tag: string | null } | { unread: string };
 
 /**
+ * How many settled answers the reader keeps: one per wait, the waits of a
+ * few hundred open tag-moment tasks and the rules over them, each a few
+ * hundred bytes beside the listing it shares with the others.
+ */
+export const TAG_ANSWERS_KEPT = 2_000;
+
+/** One read of a folder's tags, which the reads made meanwhile share. */
+type Listing = {
+  tags: ProjectTag[];
+  /** Every name with its commit: two listings with the same give every read the same answer. */
+  signature: string;
+  /** The names each expression matched, worked out once for every read of this listing. */
+  matched: Map<string, Promise<Set<string>>>;
+};
+
+/** An answer worked out from a listing, and whether a later read of that listing may reuse it. */
+type Worked = { tag: string | undefined; settled: boolean };
+
+/**
  * The one reader of which tag first holds merged work (docs/task-record.md,
  * "A tag wait" and "First tag of merged work"), shared by the tag waits and
  * a task's by-key read so both give one answer. It lists the tags of the
@@ -68,7 +88,18 @@ export class TagReader {
    * and a task read at the same moment. It is dropped once read, so the
    * next read lists the tags again.
    */
-  private readonly listings = new Map<string, Promise<ProjectTag[]>>();
+  private readonly listings = new Map<string, Promise<Listing>>();
+
+  /**
+   * Settled answers by folder, expression and commits, with the listing
+   * each was worked out from. A commit's history and time never change, so
+   * while origin lists the same tags the answer stands and a look asks git
+   * nothing more for it; a look made after any tag came, moved or went
+   * works it out again. A running app's look asked git about every wait
+   * each time: one process per wait every five minutes, all started in one
+   * turn (INF-15439).
+   */
+  private readonly answers = new Map<string, { signature: string; tag: string | undefined }>();
 
   constructor(
     private readonly workspace: {
@@ -87,10 +118,42 @@ export class TagReader {
     commits: readonly string[],
     expression: string,
   ): Promise<string | undefined> {
-    const listed = await this.listing(folder);
-    const names = await matching(listed, expression);
-    const tags = listed.filter((tag) => names.has(tag.name));
-    if (tags.length === 0) return undefined;
+    const listing = await this.listing(folder);
+    const key = [folder, expression, ...[...new Set(commits)].sort()].join("\0");
+    const kept = this.answers.get(key);
+    if (kept?.signature === listing.signature) {
+      // Read again: it moves to the end, last to be dropped.
+      this.answers.delete(key);
+      this.answers.set(key, kept);
+      return kept.tag;
+    }
+    const worked = await this.work(folder, listing, commits, expression);
+    if (worked.settled) {
+      this.answers.delete(key);
+      this.answers.set(key, { signature: listing.signature, tag: worked.tag });
+      if (this.answers.size > TAG_ANSWERS_KEPT) {
+        const oldest = this.answers.keys().next().value;
+        if (oldest !== undefined) this.answers.delete(oldest);
+      }
+    }
+    return worked.tag;
+  }
+
+  /**
+   * `firstHolding`'s answer from git. Settled only when every commit and
+   * every matching tag's commit is in the folder and its complete history
+   * answered every tag at once; a merge not fetched yet, a shallow folder
+   * or a failed read is worked out again by the next read.
+   */
+  private async work(
+    folder: string,
+    listing: Listing,
+    commits: readonly string[],
+    expression: string,
+  ): Promise<Worked> {
+    const names = await this.matching(listing, expression);
+    const tags = listing.tags.filter((tag) => names.has(tag.name));
+    if (tags.length === 0) return { tag: undefined, settled: true };
     const all = [...commits, ...tags.map((tag) => tag.commit)];
     let times = await heldCommitTimes(folder, all);
     const unfetched = tags.filter((tag) => !times.has(tag.commit));
@@ -107,7 +170,7 @@ export class TagReader {
       times = await heldCommitTimes(folder, all);
     }
     // A merge commit the folder still lacks is in no tag it holds.
-    if (commits.some((commit) => !times.has(commit))) return undefined;
+    if (commits.some((commit) => !times.has(commit))) return { tag: undefined, settled: false };
     const present = tags
       .filter((tag) => times.has(tag.commit))
       .sort(
@@ -116,11 +179,20 @@ export class TagReader {
           // Tags on one commit share a time; numeric name order puts alpha.9 before alpha.10.
           a.name.localeCompare(b.name, "en", { numeric: true }),
       );
+    const tips = present.map((tag) => tag.commit);
+    const asked = await Promise.all(
+      [...new Set(commits)].map((commit) => tipsHolding(folder, commit, tips)),
+    );
+    const held = asked.filter((tipsOf) => tipsOf !== undefined);
+    if (held.length === asked.length) {
+      const first = present.find((tag) => held.every((tipsOf) => tipsOf.has(tag.commit)));
+      return { tag: first?.name, settled: present.length === tags.length };
+    }
     found: for (const tag of present) {
       for (const commit of commits) if (!(await holds(folder, commit, tag.commit))) continue found;
-      return tag.name;
+      return { tag: tag.name, settled: false };
     }
-    return undefined;
+    return { tag: undefined, settled: false };
   }
 
   /**
@@ -136,11 +208,29 @@ export class TagReader {
   }
 
   /** The folder's tags, listed once for the reads made at the same time. */
-  private listing(folder: string): Promise<ProjectTag[]> {
+  private listing(folder: string): Promise<Listing> {
     const reading = this.listings.get(folder);
     if (reading) return reading;
-    const tags = projectTags(folder).finally(() => this.listings.delete(folder));
-    this.listings.set(folder, tags);
-    return tags;
+    const listing = projectTags(folder)
+      .then((tags) => ({
+        tags,
+        signature: tags.map((tag) => `${tag.name} ${tag.commit}`).join("\n"),
+        matched: new Map<string, Promise<Set<string>>>(),
+      }))
+      .finally(() => this.listings.delete(folder));
+    this.listings.set(folder, listing);
+    return listing;
+  }
+
+  /**
+   * The names of a listing's tags `expression` matches, on one thread for
+   * every read of the listing: a look started a thread for each wait.
+   */
+  private matching(listing: Listing, expression: string): Promise<Set<string>> {
+    const known = listing.matched.get(expression);
+    if (known) return known;
+    const matched = matching(listing.tags, expression);
+    listing.matched.set(expression, matched);
+    return matched;
   }
 }
