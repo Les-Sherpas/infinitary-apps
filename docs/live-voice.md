@@ -184,7 +184,7 @@ The voice never puts every card aside: `cards.minimize-all` from the voice only 
 `Calls` sends a move only to a window whose connection lists `call-voice-moves`, as the live push `inf:call:live` of kind `move`; a phone lists no such change, so its call is offered `work` alone.
 A press naming anything else moves nothing, and the voice hears that it is not a move and to call `work` for anything else.
 The window runs the move as its key or command search would (`runVoiceMove`, `src/renderer/src/call/voiceMove.ts`), through the same refusals, with `CommandVia` `voice`; scrolling reaches the stage's own scroll, since the scroll keys work only in a message field.
-With Settings open, a move first returns the window to its cards, since Settings refuses every stack move and no move of the voice's closes it.
+With Settings open, a move first returns the window to its cards and waits for them to draw, since Settings refuses every stack move and no move of the voice's closes it (`move` in `callController.ts`).
 Go to a card picks the open card whose title holds most of the spoken words, wherever it stands, and brings it forward instead of refusing: a card put aside comes back through the minus's own request, one the project focus holds back is let through.
 One waiting on its author moves nothing, since the window draws no open card off the stack, and the voice hears that it comes back once its author answers.
 The window cannot yet name a row of an automation's card, which it draws only inside that card's body.

@@ -124,6 +124,10 @@ function heard(call: Attempt, live: CallLive): void {
 function move(call: Attempt, live: Extract<CallLive, { kind: "move" }>): void {
   // Moves spoken one after another land while the card the last one brought up still
   // draws, which the window's commands refuse; the voice's move waits for it instead.
+  // Settings draws no cards: the window returns to them first, and the stage that then
+  // mounts reads as a card still arriving, so the same wait covers it.
+  const shell = useShellStore.getState();
+  if (shell.view !== "home") shell.setView("home");
   const started = Date.now();
   const when = () => {
     if (call.over) return;

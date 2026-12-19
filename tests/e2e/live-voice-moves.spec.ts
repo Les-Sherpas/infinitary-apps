@@ -276,8 +276,9 @@ test("a call's voice moves through the cards, puts one aside and brings it back,
     await expect(general).toBeVisible();
     const previous = voice.press("cards.previous");
     await expect(general).toHaveCount(0);
-    const moved = movedResult("cards.previous", "\u0000").split("\u0000")[0] ?? "";
-    await expect.poll(() => resultOf(voice, previous)?.startsWith(moved)).toBe(true);
+    // The card before the checklist on the stack, by priority.
+    await expect(shownCard(page, PICTURE)).toBeVisible();
+    await expect.poll(() => resultOf(voice, previous)).toBe(movedResult("cards.previous", PICTURE));
     expect(spokenMessages(userDataDir)).toBe(asksBefore);
   });
 });
