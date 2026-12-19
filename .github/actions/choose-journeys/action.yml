@@ -21,6 +21,9 @@ inputs:
   base:
     description: The commit the change's list is read from, for whether the request holds it
     default: origin/main
+  repeat-base:
+    description: Comparison ref for directly edited files that run extra rounds
+    default: origin/main
   hosted-timings:
     description: "'true' where the Linux parts run on GitHub's hosted Ubuntu, so the parts are cut by the times the journeys took there"
     default: 'false'
@@ -241,10 +244,11 @@ runs:
       working-directory: ${{ inputs.working-directory }}
       run: |
         node scripts/affected-journeys.ts --named "$NAMED" --json > "$RUNNER_TEMP/affected.json"
-        node scripts/journey-budget.ts --selection "$RUNNER_TEMP/affected.json" --timings "$RUNNER_TEMP/journey-times" --linux-timings "$RUNNER_TEMP/linux-journey-times" --linux-jobs "$RUNNER_TEMP/linux-journey-jobs.json" --hosted-timings "$RUNNER_TEMP/hosted-journey-times" --hosted-jobs "$RUNNER_TEMP/hosted-journey-jobs.json" --platforms "$PLATFORMS" $EVERY > "$RUNNER_TEMP/placement.json"
+        node scripts/journey-budget.ts --base "$REPEAT_BASE" --selection "$RUNNER_TEMP/affected.json" --timings "$RUNNER_TEMP/journey-times" --linux-timings "$RUNNER_TEMP/linux-journey-times" --linux-jobs "$RUNNER_TEMP/linux-journey-jobs.json" --hosted-timings "$RUNNER_TEMP/hosted-journey-times" --hosted-jobs "$RUNNER_TEMP/hosted-journey-jobs.json" --platforms "$PLATFORMS" $EVERY > "$RUNNER_TEMP/placement.json"
       env:
         NAMED: ${{ inputs.files }}
         PLATFORMS: ${{ inputs.platforms || 'linux' }}
+        REPEAT_BASE: ${{ inputs.repeat-base }}
         EVERY: ${{ inputs.every-on-mac == 'true' && '--every-on-mac' || '' }}
     # Whether this request's Linux files hold every journey the branch's
     # chooser lists, so journeys.yml's mark-the-change-proved can post the
