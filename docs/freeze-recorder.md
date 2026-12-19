@@ -12,16 +12,17 @@ A stable build and an ordinary development run never start it.
 
 ## How it notices a freeze
 
-The main thread sends a heartbeat every 10 ms (`HEARTBEAT_MS`) to a watchdog on its own worker thread, each stamped on the process's monotonic clock (`process.hrtime`), which both threads read alike, and carrying `process.threadCpuUsage()`.
-The main thread also writes each stamp to memory the two threads share, so the watchdog reads how long the main thread has been silent even before it has handled every heartbeat sent.
-The watchdog looks at least every 20 ms (`WATCH_MS`) and again the moment a silence would reach the line, so it notices a stall within a millisecond or two of the line when its own work is not holding it.
+The main thread beats every 10 ms (`HEARTBEAT_MS`), each beat stamped on the process's monotonic clock (`process.hrtime`), which the main thread and the watchdog on its own worker thread read alike.
+It writes each beat's stamp and its speed probe ("The record") to memory the two threads share, and posts the watchdog a message only for a beat that ends a silence near the line, carries a changed window state, or is the run's first.
+That message carries `process.threadCpuUsage()`, the other readings of its own beat and of the beat before it, and the steps that ended between them ("The minute pass's steps"), so the watchdog notes the span before a stall from what the main thread took then, however long it rested before (INF-15537's plan, part quiet-heartbeat: a message every beat woke the watchdog a hundred times a second at rest).
+The watchdog looks the moment the main thread's silence would reach the line, and at least once each line's length, so it notices a stall within a millisecond or two of the line when its own work is not holding it.
 When no heartbeat has come for 50 ms (`FREEZE_THRESHOLD_MS`, INF-2078's plan: the stall a person feels while typing or scrolling), the watchdog asks the main thread once for its call path, through the inspector (`inspector.Session.connectToMainThread()`).
 The watchdog asks first and persists an incident start right after, before it handles the answer or another heartbeat: rewriting a record of 500 lines takes milliseconds, and a stall just past the line can end within them (INF-9755, which found a third of call paths read after their stall had ended while two rewrites went ahead of the request).
 When the next heartbeat arrives, it completes the same incident with the processor time the main thread spent during it.
 A stall's length is the gap between the stamps of the heartbeat before it and the one that ended it, so the watchdog's own work after it notices the stall, such as rewriting the record or reading the system's memory, never counts in it (INF-7493, which found stalls just past the line recorded 8 to 16 ms too long with a record an alpha user's size and, whatever its size, many never recorded).
 A gap the watchdog did not see while it lasted, such as one just past the line or one that fell while the watchdog was busy with its own work, is recorded complete when its ending heartbeat arrives, with no start, no call path and no capture times.
 Elapsed times use the monotonic clock; wall time labels the record only.
-A gap through which the watchdog itself did not run for 50 ms, less the time its own work took, is the whole process or computer pausing, such as for sleep, and is not recorded; the watchdog's own work, such as rewriting a large record, never counts as such a pause.
+A gap through which the watchdog itself did not run for 50 ms past its next look's due time, less the time its own work took, is the whole process or computer pausing, such as for sleep, and is not recorded; the watchdog's own work, such as rewriting a large record, and its sleep until its next look never count as such a pause.
 
 The main thread answers where it is running, the next time V8 lets the inspector in: busy JavaScript answers within milliseconds, and a long built-in call or a wait on a file or another program answers once it returns.
 The answer is a short script the main thread runs there (`readCallPath` in the watchdog), which asks V8 for the stack's frames through Node's `getCallSites` and reads each one's function, file, line and column, and nothing else.
@@ -68,7 +69,7 @@ Each line also notes sleep and paging, so a stall right after the computer wakes
 `sleep` is the newest time the computer slept in this run, as the watchdog saw it: `wokeAt`, when its next look found the wall clock had run on past the monotonic clock, which stops while the computer sleeps, and `sleptMs`, by how much.
 It is the newest sleep up to the line's writing, however long ago, so a reader compares `wokeAt` with `at`; a clock set by hand reads the same way.
 `paging` holds the whole process's page faults between the heartbeat before the stall and the one that ended it, `majorFaults` for pages it waited on the disk for, from a file or swap, and `minorFaults` for the rest, with its resident memory at each (`rssBeforeBytes`, `rssAfterBytes`); resident memory growing across a stall is memory paged back in.
-The watchdog reads both on its own thread, since both are the process's, at each heartbeat; only a completion has `paging`.
+The main thread reads both at each heartbeat, though both are the whole process's, and sends them with the heartbeat that ends a stall; only a completion has `paging`.
 Beside it, `waits` holds the whole process's file system reads and voluntary context switches across the same span, so a stall mostly off the processor can be told as a wait on the disk or on something else (INF-12444, which found 32.4 s of alpha.173's 79.5 s of stalls off the processor inside SQLite reads, and could not say what the main thread waited on).
 `fileReads` is Node's `fsRead` and `voluntarySwitches` its `voluntaryContextSwitches`, read with the page faults; both count every thread, the watchdog's own included, and each system counts them its own way.
 On Linux, `fileReads` are block reads from storage, so a read the file cache serves adds none, and `voluntarySwitches` are every time a thread gave up the processor to wait.
@@ -76,7 +77,7 @@ On macOS, `fileReads` count only file system bookkeeping read through the kernel
 On a Mac, then, many switches in a stall mostly off the processor is the main thread reading from the disk or a pipe, and few is a wait on something else; only a completion has `waits`, and an old line leaves it absent.
 A completion also notes `gc` when the main thread collected garbage between the heartbeat before the stall and the one that ended it (INF-4506, which found task closes of 589 to 735 ms in the record that took under 100 ms on a copy of the same saved record, and could not tell whether collections filled the rest).
 `ms` is the collections' whole time, `fullMs` the part in full collections (V8's mark-compact), and `count` how many ran.
-The main thread reads them from V8's collection profile at each heartbeat and sends them with it; their time is part of the stall's `wallMs` and `cpuMs`, never added to it.
+The main thread reads them from V8's collection profile at each heartbeat and sends them with the heartbeat that ends a stall; their time is part of the stall's `wallMs` and `cpuMs`, never added to it.
 A stall with no collection in it, and an old line, leave `gc` absent.
 Each line, started or completed, also carries `system`, the watchdog's newest reading of the whole computer's memory ("The system's memory"), and `scheduling`: the system's 1-, 5- and 15-minute load averages (`loadAvg`, on macOS and Linux), the core process's scheduling `priority` and `nice` (read on the watchdog's thread via `/bin/ps` on macOS and `/proc/self/stat` on Linux), the macOS QoS band matching that priority (`qos`), and on completed stalls the fraction of the stall's wall time the main thread spent on CPU (`cpuShare`, 0 to 1).
 A completed stall also carries `taskWrites`, the count of committed task writes between the heartbeat before the stall and the one that ended it.
@@ -115,7 +116,7 @@ A stall seen only at its end carries the step mark as it stood at the heartbeat 
 
 A completed stall's `step` also carries `ran`: every step that ended between the heartbeat before the stall and the one that ended it, added up by name, most time first, each with its runs, its own time (`ms`), its own processor time (`cpuMs`) and any `triggers` recorded on its runs.
 A step's own time leaves out the steps run inside it, so a board push inside a turn's end counts once, under the board push.
-The main thread sends each run's own time with the mark that follows its end, so `ran` costs no message of its own.
+The main thread keeps each run's own time until its next heartbeat and sends the runs with the heartbeat that ends a stall, so `ran` costs no message of its own and a stall's runs come from the main thread's own order.
 Its sum against the stall's `wallMs` is the share of the stall the steps account for; the rest ran in no step (INF-7202 found two thirds of the stall time there, and stalls that looked like several short pieces run back to back).
 
 The pass record is `minute-passes.jsonl` in the app's data folder (`AppPaths.passRecordPath`), written only by the watchdog, off its watching timer so a large file never looks like the computer slept.
