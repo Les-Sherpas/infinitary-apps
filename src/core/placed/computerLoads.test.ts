@@ -661,3 +661,38 @@ describe("a computer's line ranked by the home's priorities", () => {
     ]);
   });
 });
+
+// The readings-at-rest review: a work computer's line hears orders and is
+// read only on the resource feed's rounds, so the feed keeps them going while
+// that line lists a run or a move's order waits for its answer, and lets them
+// stop once neither holds.
+describe("whether a work computer's line still needs the feed's rounds", () => {
+  it("asks while its line lists a run or a move's order waits, and not once both end", async () => {
+    const f = fixture();
+    expect(f.reader.keepsAsking()).toBe(false);
+    await f.reader.refresh("mini");
+    expect(f.reader.keepsAsking()).toBe(true);
+    f.contact("gone");
+    expect(f.reader.keepsAsking()).toBe(false);
+    f.contact("in-reach");
+    expect(f.reader.keepsAsking()).toBe(true);
+
+    f.ask.mockImplementationOnce(async () => ({ runs: [] }));
+    await f.reader.refresh("mini");
+    expect(f.reader.keepsAsking()).toBe(false);
+
+    const unanswered = deferred<unknown>();
+    f.ask
+      .mockImplementationOnce(() => unanswered.promise)
+      .mockImplementationOnce(async () => ({ runs: [] }));
+    f.moving([]);
+    const told = f.reader.confirm("mini");
+    expect(f.reader.keepsAsking()).toBe(true);
+    unanswered.reject(new Error("Load reading unavailable"));
+    expect(await told.confirmed).toBe(false);
+    expect(f.reader.keepsAsking()).toBe(true);
+    await f.reader.refresh("mini");
+    await told.applied;
+    expect(f.reader.keepsAsking()).toBe(false);
+  });
+});

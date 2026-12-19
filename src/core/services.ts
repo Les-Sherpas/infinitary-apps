@@ -81,7 +81,7 @@ import { PiAuthService } from "./pi/piAuth";
 import { standInProviders } from "./pi/providerAddress";
 import { attachComputerNotices } from "./placed/computerNotices";
 import { startHomeAutomaticPlacement } from "./placed/homeAutomaticPlacement";
-import { startHomeAwake } from "./placed/homeAwake";
+import { crewWorkDevices, startHomeAwake } from "./placed/homeAwake";
 import { startHomeFseventsd } from "./placed/homeFseventsd";
 import { servePlacedToCrew } from "./placed/homePlacedCrew";
 import { startHomePlacedSessions } from "./placed/homePlacedSessions";
@@ -1217,6 +1217,7 @@ export async function createServices(
     repos,
     ticker,
     awake: (deviceId) => awake.line(deviceId),
+    crewWork: () => crewWorkDevices({ tasks, jobs, crew: supervisor.facts }),
   });
   awakeComputers = computers;
   // The boot sweep (R1): overdue parked decisions return, and time gates

@@ -9,6 +9,7 @@ import { openInMemoryDatabase } from "../storage/db";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
 import { ComputerResourceFeed, crewAtWork } from "./computerResourceFeed";
+import { crewWorkDevices } from "./homeAwake";
 
 // INF-1621 piece 1: crew work, not a screen, must keep the shared reading alive.
 describe("resource demand while crew work exists", () => {
@@ -169,11 +170,11 @@ it("polls disk only while idle and returns to full sampling when work starts", a
 
 // The approved readings-at-rest plan: at rest with a task waiting for review,
 // the background started ps, vm_stat and sysctl every two seconds because any
-// active task kept the feed sampling. Only a screen's ask, a crewmate's turn
-// or a run the load line holds keeps it going now; placement's own ask still
-// gets a reading taken after it.
+// active task kept the feed sampling. Only a screen's ask or crew work keeps
+// it going now - a turn, a crewmate's background command, a run the load line
+// holds - and placement's own ask still starts a round at rest.
 describe("what keeps the feed sampling with no screen asking", () => {
-  it("samples while a turn runs or the line holds a run, never for a task waiting on the captain", async () => {
+  it("samples while a turn, a crewmate's command or a held run goes on, never for a task waiting on the captain", async () => {
     vi.useFakeTimers();
     const tasks = new TaskService({ db: openInMemoryDatabase(), strict: true });
     const waiting = seedTask(tasks, {
@@ -184,6 +185,15 @@ describe("what keeps the feed sampling with no screen asking", () => {
       outcome: "Fixed the rounding in the ledger totals; the merge card is up.",
     });
     const line = { active: false };
+    const jobs = new Map<string, number>();
+    const crew = {
+      workDevices: () =>
+        crewWorkDevices({
+          tasks,
+          jobs: { runningByOwner: () => jobs },
+          crew: { clientWorkDevices: () => [] },
+        }),
+    };
     let samples = 0;
     const feed = new ComputerResourceFeed({
       resources: {
@@ -198,7 +208,7 @@ describe("what keeps the feed sampling with no screen asking", () => {
       onComputers: () => () => {},
       onWork: (listener) => tasks.onChange(() => listener()),
       onContact: () => () => {},
-      working: () => crewAtWork(tasks, line),
+      working: () => crewAtWork(crew, line, { keepsAsking: () => false }),
       emit: () => {},
       now: () => Date.now(),
     });
@@ -218,20 +228,25 @@ describe("what keeps the feed sampling with no screen asking", () => {
       await vi.advanceTimersByTimeAsync(RESOURCE_REFRESH_MS);
       expect(samples).toBe(afterLease + 2);
 
+      // The turn ends with the command it started still running in the background.
+      jobs.set(waiting.id, 1);
       tasks.turns.setActivity(waiting.id, "idle");
+      await vi.advanceTimersByTimeAsync(RESOURCE_REFRESH_MS);
+      expect(samples).toBe(afterLease + 3);
+      jobs.clear();
       await vi.advanceTimersByTimeAsync(RESOURCE_REFRESH_MS * 3);
-      expect(samples).toBe(afterLease + 2);
+      expect(samples).toBe(afterLease + 3);
       expect(tasks.get(waiting.id)?.status).toBe("active");
 
       // The line tells a hold's start the way LoadLine's own change does.
       line.active = true;
       tasks.invalidatePresentation("load-line");
-      expect(samples).toBe(afterLease + 3);
-      await vi.advanceTimersByTimeAsync(RESOURCE_REFRESH_MS);
       expect(samples).toBe(afterLease + 4);
+      await vi.advanceTimersByTimeAsync(RESOURCE_REFRESH_MS);
+      expect(samples).toBe(afterLease + 5);
       line.active = false;
       await vi.advanceTimersByTimeAsync(RESOURCE_REFRESH_MS * 3);
-      expect(samples).toBe(afterLease + 4);
+      expect(samples).toBe(afterLease + 5);
     } finally {
       feed.dispose();
       vi.useRealTimers();

@@ -256,18 +256,20 @@ export class ComputerResourceFeed {
 
 /**
  * Whether crew work keeps the feed sampling with no screen asking: a
- * crewmate's turn starting or running on any computer, as staying awake
- * reads it, or a run this computer's load line holds. A task that waits on
- * the captain, a review or a check keeps nothing going, since each round
- * starts the sampler's programs, such as `ps` and `vm_stat` on a Mac, every
- * two seconds.
- * Its turn's start and end are task writes, so `onWork` hears both.
+ * crewmate's turn or background work on any computer, read as staying awake
+ * reads it (`crewWorkDevices`), a run this computer's load line holds, or a
+ * work computer's line that still needs the rounds' orders
+ * (`ComputerLoads.keepsAsking`). A task that only waits on the captain, a
+ * review or a check keeps nothing going, since each round starts the
+ * sampler's programs, such as `ps` and `vm_stat` on a Mac, every two seconds.
+ * A turn's start and end are task writes, so `onWork` hears both.
  */
 export function crewAtWork(
-  tasks: { workingDevices(): readonly (string | null)[] },
+  crew: { workDevices(): readonly (string | null)[] },
   line: { readonly active: boolean },
+  loads: { keepsAsking(): boolean },
 ): boolean {
-  return line.active || tasks.workingDevices().length > 0;
+  return line.active || loads.keepsAsking() || crew.workDevices().length > 0;
 }
 
 /** What a task change can move in a push: the computers and their declared runs, never a reading's or a run's age. */

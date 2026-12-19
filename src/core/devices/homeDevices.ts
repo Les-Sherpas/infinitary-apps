@@ -201,6 +201,8 @@ export type DevicesCrew = {
   ticker: Ticker;
   /** Whether a computer stays awake while it works, its row's line. */
   awake?: (deviceId: string) => AwakeLine | undefined;
+  /** Where crewmates work now, turns and background work (`crewWorkDevices`). */
+  crewWork?: () => (string | null)[];
 };
 
 export async function startHomeDevices(options: {
@@ -418,6 +420,8 @@ export async function startHomeDevices(options: {
         kind: device.kind,
       }),
   });
+  // Turns alone until the crew is attached, which adds its background work.
+  let crewWork: () => (string | null)[] = () => tasks.workingDevices();
   const computerResourceFeed = new ComputerResourceFeed({
     resources: computerResources,
     idleDisk: {
@@ -438,9 +442,9 @@ export async function startHomeDevices(options: {
     ],
     onComputers: (listener) => devices.subscribe(listener),
     onWork: (listener) => tasks.onChange(() => listener()),
-    // Asked on every resource tick and task change, so it reads the running
-    // turns without composing a task record.
-    working: () => crewAtWork(tasks, loadLine),
+    // Asked on every resource tick and task change, so it reads where crew
+    // work goes on without composing a task record.
+    working: () => crewAtWork({ workDevices: () => crewWork() }, loadLine, computerLoads),
     load: (computerId) => computerLoads.read(computerId),
     refreshLoad: (computerId) => computerLoads.refresh(computerId),
     onContact: (listener) => workDevices.onWorkDevice(listener),
@@ -843,7 +847,8 @@ export async function startHomeDevices(options: {
       onDeviceSignIns = changed;
       if (accountSignInEnded) onAccountSignInEnded = accountSignInEnded;
     },
-    attachCrew: ({ supervisor, placed, repos, ticker, awake }) => {
+    attachCrew: ({ supervisor, placed, repos, ticker, awake, crewWork: work }) => {
+      if (work) crewWork = work;
       // Written only at the start, before the record opens (`joinWorkHere`), so read once.
       const joinFailedId = joinFailedBeside(paths.userData, (id) => devices.keyPinOf(id)) ?? null;
       // Your devices, and Remove for a computer that runs work (docs/devices.md).

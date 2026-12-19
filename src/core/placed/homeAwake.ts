@@ -11,6 +11,28 @@ import { AwakeHold } from "./stayAwake";
 import type { WorkDevices } from "./workDevices";
 
 /**
+ * Where crewmates work now, one entry per piece of work: a turn starting or
+ * running (`TaskService.workingDevices`), background work a crewmate's
+ * client or another computer counts, and this computer's job runner holding
+ * a crewmate's command. Each is a device id, or null on this computer.
+ * Staying awake and the resource feed (`crewAtWork`) both follow it.
+ */
+export function crewWorkDevices(sources: {
+  tasks: { workingDevices(): (string | null)[] };
+  jobs: { runningByOwner(): ReadonlyMap<string, number> };
+  crew: { clientWorkDevices(): (string | null)[] };
+}): (string | null)[] {
+  const crewJobs = [...sources.jobs.runningByOwner().keys()].some(
+    (owner) => owner !== FIRSTMATE_SESSION_ID,
+  );
+  return [
+    ...sources.tasks.workingDevices(),
+    ...sources.crew.clientWorkDevices(),
+    ...(crewJobs ? [null] : []),
+  ];
+}
+
+/**
  * Staying awake on the home (docs/helper.md, "Staying awake while it
  * works"): this computer's own hold and every computer's awake question,
  * following where crewmates' turns and background runs go on. `line` is each
@@ -68,16 +90,7 @@ export function startHomeAwake(options: {
   });
   const following = followWorkingComputers(
     {
-      devices: () => {
-        const crewJobs = [...options.jobs.runningByOwner().keys()].some(
-          (owner) => owner !== FIRSTMATE_SESSION_ID,
-        );
-        return [
-          ...options.tasks.workingDevices(),
-          ...options.crew.clientWorkDevices(),
-          ...(crewJobs ? [null] : []),
-        ];
-      },
+      devices: () => crewWorkDevices(options),
       onChange: (listener) => options.tasks.onChange(listener),
     },
     (computerId, working) => choices.setWorking(computerId, working),

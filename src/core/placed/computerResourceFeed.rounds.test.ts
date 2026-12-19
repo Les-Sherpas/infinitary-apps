@@ -88,7 +88,8 @@ function home() {
       contact = listener;
       return () => {};
     },
-    working: () => crewAtWork(tasks, { active: false }),
+    working: () =>
+      crewAtWork({ workDevices: () => tasks.workingDevices() }, { active: false }, loads),
     load: (computerId) => loads.read(computerId),
     refreshLoad: (computerId) => loads.refresh(computerId),
     emit: () => {

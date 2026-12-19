@@ -195,6 +195,22 @@ export class ComputerLoads {
     return reading?.status === "fresh" && reading.runs.some((run) => run.taskId === taskId);
   }
 
+  /**
+   * Whether a work computer in reach still needs the feed's rounds, which are
+   * its line's only orders and readings: its last answer lists a run, or a
+   * move's order still waits for its answer (`confirm`). Without them a run
+   * waiting there is never admitted and its reading goes stale.
+   */
+  keepsAsking(): boolean {
+    const asks = (computerId: string) =>
+      this.options.work.inReach(computerId) && this.supports(computerId);
+    for (const [computerId, held] of this.held)
+      if (held.snapshot.runs.length > 0 && asks(computerId)) return true;
+    for (const [computerId, waiters] of this.waiting)
+      if (waiters.length > 0 && asks(computerId)) return true;
+    return false;
+  }
+
   supports(computerId: string): boolean {
     return this.options.work.takesCurrentWork(computerId);
   }

@@ -725,7 +725,7 @@ Pending pause notices go home without process numbers and remain on the helper u
 The home includes a receipt for qualifying disk evidence only after its warning observer sees it; an older peer continues to receive the empty request.
 These observations do not choose a computer, change Runs on, start a conversation or reserve capacity.
 They are kept in memory and never load accounts or sign-ins just to answer a reading.
-The shared feed samples every two seconds while a crewmate's turn runs or a local declared run remains, even with no screen subscriber; screen demand retains its existing lease ("Shared live readings" below).
+The shared feed samples every two seconds while crew work goes on - a crewmate's turn or background work, a local declared run, or a work computer's line that lists a run or owes a move its answer - even with no screen subscriber; screen demand retains its existing lease ("Shared live readings" below).
 
 - `ResourceSampler` measures CPU time deltas across a window of at least 250 milliseconds, no longer than five seconds, and reports the idle fraction and logical processor count.
   A read within five seconds of the previous endpoint reuses that endpoint and measures the whole interval, finishing the minimum window if needed.
@@ -784,9 +784,9 @@ A slow computer cannot hold another computer's completed reading back.
 The renderer shares one upstream push subscription and freezes each pushed value before fanning it out to its local readers.
 Read-catalog subscribers renew demand every five seconds; those requests return the shared cache rather than starting their own loops.
 The last screen demand expires after fifteen seconds.
-Without a screen asking, only crew work keeps samples going: a crewmate's turn starting or running on any computer, as staying awake reads it (`TaskService.workingDevices`), or a run this computer's heavy-run line holds (`crewAtWork`).
-A task that waits on the captain, a review or a check keeps nothing going, so an app at rest with a card up starts no sampling programs every two seconds; a turn's start and end are task writes, so the feed hears both at once.
-Automatic placement asks with `readCurrent`, which renews demand and waits for a round that started after its ask, so a start at rest still reads fresh numbers.
+Without a screen asking, only crew work keeps samples going (`crewAtWork`): a crewmate's turn or background work on any computer, the same work staying awake follows (`crewWorkDevices`), a run this computer's heavy-run line holds, or a work computer in reach whose line's last answer lists a run or whose move order still waits for its answer (`ComputerLoads.keepsAsking`), since the rounds are that line's only orders and readings.
+A task that only waits on the captain, a review or a check keeps nothing going, so an app at rest with a card up starts no sampling programs every two seconds; a turn's start and end are task writes, so the feed hears both at once.
+Automatic placement asks with `readCurrent`, which renews demand and, when no round is running, as at rest, starts one and waits for it, so a start at rest still reads fresh numbers; while a round is already running it waits for that round instead.
 Memory warnings read every completed round, and on a Mac the host's one-minute clock also reads each Mac in reach for them, so a warning at rest arrives within a minute.
 A read already in flight stays bounded by its timeout.
 Closing the core stops the loop and invalidates the receiver.
