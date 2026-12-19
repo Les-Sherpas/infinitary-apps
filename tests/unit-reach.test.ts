@@ -181,6 +181,15 @@ describe("local direct unit reach", () => {
     ).toEqual([]);
   });
 
+  // The page's panel places table copies each channel's reach out of the contract, so a reach
+  // change in a channel file must run the test that holds the table to it.
+  it("selects the panel places test for a channel definition", () => {
+    const places = "src/shared/panelChangePlace.test.ts";
+    expect(directUnitReach(["src/shared/channels/settings.ts"], [places], root)).toEqual([places]);
+    expect(directUnitReach(["src/shared/panelChanges.ts"], [places], root)).toEqual([places]);
+    expect(directUnitReach(["src/shared/composer.ts"], [places], root)).toEqual([]);
+  });
+
   // The accepted daily velocity audit asks inventory tests to name their
   // covered files, beyond the six explicit contract edges already installed.
   it.each([

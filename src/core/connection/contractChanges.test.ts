@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { clientFrameSchema, homeFrameSchema, listedChanges } from "@shared/connection";
-import { PROTOCOL_VERSION, VIEW_FLOOR } from "@shared/ipc";
+import { PROTOCOL_VERSION, VIEW_FLOOR } from "@shared/protocolVersion";
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
 import { CHANGES_LISTED_FIRST } from "./changesListedFirst";

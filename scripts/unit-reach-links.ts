@@ -214,6 +214,11 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<{
       path === "src/shared/workTools.ts",
     readers: ["src/shared/actions.test.ts", "src/shared/ipc.test.ts"],
   },
+  // The panel places table is written out so the page skips the contract; a channel's reach change makes it stale.
+  {
+    owns: (path) => path.startsWith("src/shared/channels/"),
+    readers: ["src/shared/panelChangePlace.test.ts"],
+  },
   // Thread and reply changes broke tests that reach these owners three hops through the card service harness
   // (INF-12238, INF-10421).
   {
