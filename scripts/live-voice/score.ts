@@ -19,6 +19,8 @@ export type RequestRecord = {
   recalls?: boolean;
   /** When the last of the person's words in `say` was sent. */
   spokenAt: number;
+  /** When the last of the person's words in `rest` was sent. */
+  restAt?: number;
   /** When the voice's first answer starts playing. */
   answeredAt?: number;
   /** The requests the voice started, in its own words. */
@@ -89,6 +91,17 @@ function holds(request: string, words: string): boolean {
   return (words.toLowerCase().match(/[a-z]{3,}/g) ?? []).every((word) => has.has(word));
 }
 
+/**
+ * How long the person waited for the voice's first answer. The replay says a
+ * two-part request's rest while work on the first part runs, and the voice
+ * keeps quiet while the person talks, so an answer after the rest is timed
+ * from the rest.
+ */
+function waited(record: RequestRecord, answeredAt: number): number {
+  const restAt = record.restAt ?? Number.POSITIVE_INFINITY;
+  return answeredAt - (answeredAt > restAt ? restAt : record.spokenAt);
+}
+
 export function scoreReplay(records: readonly RequestRecord[]) {
   const started = (record: RequestRecord) => record.started.length > 0;
   const tally = (work: boolean, did: boolean) =>
@@ -114,7 +127,7 @@ export function scoreReplay(records: readonly RequestRecord[]) {
   const starts = (record: RequestRecord) =>
     record.started.map((start) => start.request).join(" | ") || "no work started";
   const waits = records
-    .flatMap((record) => (record.answeredAt ? [record.answeredAt - record.spokenAt] : []))
+    .flatMap((record) => (record.answeredAt ? [waited(record, record.answeredAt)] : []))
     .toSorted((a, b) => a - b);
   return {
     requests: records.length,
@@ -155,11 +168,11 @@ export function scoreReplay(records: readonly RequestRecord[]) {
       silences: list(
         (record) =>
           record.answeredAt === undefined ||
-          record.answeredAt - record.spokenAt > SILENCE_LIMIT_MS,
+          waited(record, record.answeredAt) > SILENCE_LIMIT_MS,
         (record) =>
           record.answeredAt === undefined
             ? "never answered"
-            : `${((record.answeredAt - record.spokenAt) / 1_000).toFixed(1)} s`,
+            : `${(waited(record, record.answeredAt) / 1_000).toFixed(1)} s`,
       ),
       handOffs: list((record) => HAND_OFF_WORDS.test(said(record)), said),
       claims: list(

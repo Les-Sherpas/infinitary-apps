@@ -259,3 +259,38 @@ describe("the call replay's unfinished fault", () => {
     expect(score.faults.repeated).toEqual([]);
   });
 });
+
+/** The cut request's times on GPT-Realtime's final replay, in ms, with "Show me the next" ending at 1 s. */
+function answeredAt(at: number): RequestRecord {
+  return {
+    ...finishedLater([], "Got it. Let me look."),
+    started: [
+      { request: "Show me the next.", at: 2_384 },
+      { request: "Show me the next important card.", at: 5_326 },
+    ],
+    restAt: 3_600,
+    answeredAt: at,
+  };
+}
+
+// The replay says a two-part request's rest while work on its first part runs,
+// and the voice keeps quiet while the person talks (docs/live-voice.md, "What
+// the voice is told", rule 6), so timing its answer from the first part listed
+// a silence for every voice that waited out the rest.
+describe("the call replay's wait for an answer", () => {
+  it("times an answer after the rest from the rest", () => {
+    const score = scoreReplay([answeredAt(4_950)]);
+    expect(score.faults.silences).toEqual([]);
+    expect(score.medianAnswerMs).toBe(1_350);
+  });
+
+  it("lists a silence that outlasts the limit after the rest", () => {
+    const score = scoreReplay([answeredAt(7_000)]);
+    expect(score.faults.silences).toEqual([`"Show me the next … important card." → 3.4 s`]);
+  });
+
+  it("times an answer before the rest from the first part", () => {
+    const score = scoreReplay([answeredAt(2_048)]);
+    expect(score.medianAnswerMs).toBe(1_048);
+  });
+});

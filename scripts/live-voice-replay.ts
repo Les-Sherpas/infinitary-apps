@@ -445,6 +445,7 @@ async function holdCall(
           await wait(50);
         line("SAYS", request.rest);
         restAt = await microphone.say(speech(request.rest, speechFolder));
+        record.restAt = restAt;
       }
       const until = Date.now() + REQUEST_MS;
       while (!ended && Date.now() < until && !(finished(record) && lastVoiceAt > restAt)) {
