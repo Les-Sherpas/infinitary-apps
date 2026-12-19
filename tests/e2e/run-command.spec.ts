@@ -1,7 +1,8 @@
-import { existsSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { RUN_FORCE_DIR } from "../../src/core/helper/runForce";
+import { OWN_DISPLAY_SWITCH } from "../../src/core/helper/serviceLifecycle";
 import { RUN_STOP_FILE, RUN_STOP_FOR_FILE } from "../../src/core/helper/windowsTask";
 import { describeCapture } from "../../src/core/hostEnv";
 import { writeLoginShellStub } from "../../src/core/loginShellStub";
@@ -86,6 +87,41 @@ test("a second command while one runs says Infinitary is already open and exits 
   expect(first.child.exitCode).toBeNull();
   first.child.kill("SIGTERM");
   expect(await first.exited, first.error()).toBe(0);
+});
+
+/**
+ * INF-15895: a run whose start throws before the app is ready ends with its reason and a non-zero
+ * exit, so the service manager that started it starts it again, rather than running on with
+ * nothing said. Data: a run started as the Linux user service starts one inside a desktop session,
+ * with the desktop's DISPLAY still set and `--ozone-platform=x11` (run-desktop-display.spec.ts),
+ * on a data folder it may not write, as one an earlier command run as another user made is; the
+ * journeys' own X screen stands in for the desktop's. With no display at all, Chromium's own start
+ * ends such a run, so only a desktop's display shows the run staying up. Completion: the run
+ * exits. Linux only: there the start writes the data folder, its own display's key, before the app
+ * is ready (src/main/ownDisplay.ts); a Mac's start writes nothing there before then.
+ */
+test("on Linux, a run started in a desktop session on a data folder it may not write ends with that error and exit code 1", async () => {
+  test.skip(process.platform !== "linux", "only Linux's start writes the data folder before ready");
+  const desktop = process.env.DISPLAY;
+  if (!desktop)
+    throw new Error("Linux journeys run on an X screen that DISPLAY names; none is set.");
+  const userDataDir = scratchDir("infinitary-run-command-");
+  const env = { ...(await runEnv(userDataDir)), DISPLAY: desktop };
+  // e2e-fixture: mutation -- the run's data folder is one it may not write.
+  chmodSync(userDataDir, 0o555);
+  try {
+    const ran = run(env, [], [OWN_DISPLAY_SWITCH]);
+    expect(await ran.exited, ran.error()).toBe(1);
+    expect(said(ran.error())).toEqual(
+      RUN_WORDS.couldNotStart(`EACCES: permission denied, open '${userDataDir}/`).map((line) =>
+        expect.stringContaining(line),
+      ),
+    );
+    expect(ran.lines()).toEqual([]);
+  } finally {
+    // e2e-fixture: mutation -- writable again, so the test's scratch folder can be removed.
+    chmodSync(userDataDir, 0o755);
+  }
 });
 
 /**
