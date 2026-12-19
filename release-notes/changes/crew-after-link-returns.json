@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "crew-after-link-returns",
+      "kind": "fix",
+      "area": "devices",
+      "title": "Every crewmate shows on another computer after its link comes back",
+      "body": "A window controlling your first mate from another computer could show far fewer crewmates than you have when it opened before its link to your first mate was up. It now reads your crew again each time its link comes back, so every crewmate shows within moments of the link returning.",
+      "noPicture": "The stage looks as it always did once the whole crew shows; the fix only stops crewmates going missing after a window opens while its link is down.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

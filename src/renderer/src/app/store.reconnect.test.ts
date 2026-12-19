@@ -46,6 +46,7 @@ function onceReads() {
     devices: { shown: vi.fn(async () => ({ shown: true })) },
     secrets: { shown: vi.fn(async () => ({ shown: true })) },
     voice: { callShown: vi.fn(async () => ({ shown: true })) },
+    tasks: { board: vi.fn(async () => board([task("t-idle", "idle")])) },
   };
 }
 
