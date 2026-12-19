@@ -1,13 +1,12 @@
 import type { CallEnd, CallLive, CallState } from "@shared/liveVoice";
 import { create } from "zustand";
 import { isHeldEntry, shownEntry } from "../app/stack";
-import { cardsPutAside } from "../app/stackActions";
 import { useShellStore } from "../app/store";
 import { setCallLevels } from "../voice/callLevels";
 import { readMicAccess, settledMicLine } from "../voice/micAccess";
 import { CallCapture, CallPlayback } from "./callAudio";
 import { type CallCaption, type Captions, captioned, NO_CAPTIONS } from "./callCaption";
-import { runVoiceMove, shownCardArriving } from "./voiceMove";
+import { broughtBack, runVoiceMove, shownCardArriving } from "./voiceMove";
 
 /**
  * The window's side of a call with the first mate (docs/live-voice.md): it
@@ -166,7 +165,7 @@ function ranMove(call: Attempt, live: Extract<CallLive, { kind: "move" }>): void
         ? cardInFront() === target
         : leaves !== undefined
           ? cardInFront() !== leaves
-          : !cardsPutAside(useShellStore.getState()).some((card) => brings?.includes(card.id));
+          : broughtBack(brings ?? []);
     const started = Date.now();
     const check = () => {
       if (landed() || Date.now() - started >= TARGET_WAIT_MS) answer();

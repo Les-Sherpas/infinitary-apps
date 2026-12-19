@@ -58,6 +58,11 @@ export function runVoiceMove(move: VoiceMove, card: string | undefined): VoiceMo
   return leaves === undefined ? RAN : { ran: true, leaves };
 }
 
+/** Whether every card in `ids` has left the put-aside list, as a bring-back saves them. */
+export function broughtBack(ids: readonly string[]): boolean {
+  return !cardsPutAside(useShellStore.getState()).some((card) => ids.includes(card.id));
+}
+
 /** Whether the card in front is still drawing, when the window's commands wait for it. */
 export function shownCardArriving(): boolean {
   const shell = useShellStore.getState();
