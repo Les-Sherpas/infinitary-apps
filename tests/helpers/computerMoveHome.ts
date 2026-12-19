@@ -159,7 +159,7 @@ export function computerMoveHome() {
           "fetch",
           "--quiet",
           join(thereOf(machine), "work"),
-          `${h.branch}:refs/heads/${h.branch}`,
+          `refs/heads/${h.branch}:refs/heads/${h.branch}`,
         ]);
         return { head: manifest.head, branch: manifest.branch, repoDir: h.repo.path };
       },

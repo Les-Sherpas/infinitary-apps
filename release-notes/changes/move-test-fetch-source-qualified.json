@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "move-test-fetch-source-qualified",
+      "reason": "Test-only: the computer move tests name their fetch source fully so they pass when git's fetch.prune is on."
+    }
+  ]
+}
