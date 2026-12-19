@@ -1,4 +1,5 @@
-import { under } from "./workingFolders";
+import { sep } from "node:path";
+import { pathFold } from "./workingFolders";
 
 /**
  * Which open task a machine counts as (docs/helper.md, "A task's machines"). A
@@ -76,10 +77,54 @@ function holdsWord(text: string, word: string, nameCharacters: RegExp): boolean 
 const NAME_CHARACTER = /[a-z0-9._-]/;
 const WORD_CHARACTER = /[a-z0-9]/;
 
-/** Whether one task ties the machine holding `files` open, whose machine names are `names`. */
-function ties(task: TaskTies, files: readonly string[], names: readonly string[]): boolean {
-  // Its task folder: a disk, a shared folder or any file it holds lies in one.
-  if (task.prefixes.length && files.some((file) => under(file, task.prefixes))) return true;
+/**
+ * Each task folder, folded as `under` compares it, and the tasks it is a folder
+ * of. Built once a reading, so a machine's open files are looked up by their
+ * parent folders instead of each one being tested against every task's folders,
+ * which cost thousands of open files times every open task's folders a reading.
+ */
+export type FolderIndex = { separator: string; tasks: ReadonlyMap<string, readonly TaskTies[]> };
+
+export function folderIndex(tasks: readonly TaskTies[], separator: string = sep): FolderIndex {
+  const fold = pathFold(separator);
+  const index = new Map<string, TaskTies[]>();
+  for (const task of tasks)
+    for (const prefix of task.prefixes) {
+      const at = fold(prefix);
+      const holders = index.get(at);
+      if (!holders) index.set(at, [task]);
+      else if (!holders.includes(task)) holders.push(task);
+    }
+  return { separator, tasks: index };
+}
+
+/**
+ * The tasks one of whose folders holds one of `files`: the file itself or any
+ * text before one of its separators, the cases where `under` finds a folder
+ * equal to the file or the file starting with the folder and a separator.
+ */
+export function tasksHoldingFiles(files: readonly string[], index: FolderIndex): Set<TaskTies> {
+  const held = new Set<TaskTies>();
+  if (index.tasks.size === 0) return held;
+  const fold = pathFold(index.separator);
+  const add = (folder: string) => {
+    for (const task of index.tasks.get(folder) ?? []) held.add(task);
+  };
+  for (const file of files) {
+    const folded = fold(file);
+    add(folded);
+    for (
+      let at = folded.indexOf(index.separator);
+      at >= 0;
+      at = folded.indexOf(index.separator, at + 1)
+    )
+      add(folded.slice(0, at));
+  }
+  return held;
+}
+
+/** Whether one task ties the machine by its registered stop or its name, whose machine names are `names`. */
+function tiesByName(task: TaskTies, names: readonly string[]): boolean {
   // Its registered stop names the machine, which that stop shuts down at the close.
   if (names.some((name) => task.stops.some((stop) => holdsWord(stop, name, NAME_CHARACTER))))
     return true;
@@ -97,10 +142,15 @@ export function tieMachine(
   files: readonly string[],
   tasks: readonly TaskTies[],
   places: readonly MachineFolder[] = MACHINE_FOLDERS,
+  folders: FolderIndex = folderIndex(tasks),
 ): MachineTie {
   const names = [...new Set(files.flatMap((file) => machineNames(file, places)))];
+  // Its task folder: a disk, a shared folder or any file it holds lies in one.
+  const held = tasksHoldingFiles(files, folders);
   const taskIds = [
-    ...new Set(tasks.filter((task) => ties(task, files, names)).map((task) => task.taskId)),
+    ...new Set(
+      tasks.filter((task) => held.has(task) || tiesByName(task, names)).map((task) => task.taskId),
+    ),
   ];
   if (taskIds.length === 1 && taskIds[0]) return { status: "task", taskId: taskIds[0] };
   if (taskIds.length > 1) return { status: "shared", taskIds };
@@ -132,10 +182,12 @@ export function tiedMachines(
   machines: ReadonlyMap<number, readonly string[]>,
   tasks: readonly TaskTies[],
   places: readonly MachineFolder[] = MACHINE_FOLDERS,
+  separator: string = sep,
 ): MachineHolding[] {
   if (tasks.length === 0) return [];
+  const folders = folderIndex(tasks, separator);
   return [...machines].flatMap(([pid, files]) => {
-    const tie = tieMachine(files, tasks, places);
+    const tie = tieMachine(files, tasks, places, folders);
     if (tie.status === "none") return [];
     const taskIds = tie.status === "task" ? [tie.taskId] : tie.taskIds;
     return [{ pid, ...machineIdentity(files, places), taskIds }];
