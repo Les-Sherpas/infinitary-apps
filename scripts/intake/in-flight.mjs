@@ -10,8 +10,9 @@ import { decode } from "@toon-format/toon";
 
 /**
  * The titles whose live tasks hold items in flight, and the file each title's list is saved to.
- * A picks or send task's goal names by key the follow-ups it took, which the first mate dropped
- * when it filed the task, so their `Items:` lines stay in flight while it is live.
+ * A live task counts when its title starts with one, since the first mate may add words such as
+ * ", batch 23". A picks or send task's goal names by key the follow-ups it took, which the first
+ * mate dropped when it filed the task, so their `Items:` lines stay in flight while it is live.
  */
 export const IN_FLIGHT_TITLES = [
   { title: "Outside intake drafts to send", file: "tasks-drafts", takes: false },
@@ -80,7 +81,7 @@ export function inFlightFrom(answers) {
       }
       const answer = answers[name];
       for (const row of rowsOf(answer, name)) {
-        const kind = IN_FLIGHT_TITLES.find((entry) => entry.title === row.title);
+        const kind = IN_FLIGHT_TITLES.find((entry) => String(row.title).startsWith(entry.title));
         if (!kind || CLOSED.has(row.status) || live.has(row.key)) continue;
         live.set(row.key, { key: row.key, title: row.title, takes: kind.takes });
       }
