@@ -147,8 +147,7 @@ export function requiredActionCard(
         ? saidMark(said("cardRequiredActionTerminalCompletes"), "p")
         : byHand
           ? "<p>Your confirmation runs nothing.</p>"
-          : "<p>Your first mate will check a fresh connection from its own computer. Opening Settings does not complete this action.</p>") +
-      (terminal ? COPY_SCRIPT : ""),
+          : "<p>Your first mate will check a fresh connection from its own computer. Opening Settings does not complete this action.</p>"),
     actions: [
       {
         id: "defer",
@@ -220,7 +219,8 @@ export function terminalOf(action: CaptainAction | undefined): RequiredActionTer
 }
 
 /**
- * The command whole, in mono, with Copy, then where Run in Terminal opens it
+ * The command whole, in mono, marked as text to take out so the card frame
+ * draws its Copy (docs/card-authoring.md, "Text to take out"), then where Run in Terminal opens it
  * and the folder and version it runs in: every window shows this, so a
  * window that cannot open the terminal still carries the exact text.
  */
@@ -232,9 +232,7 @@ function terminalBlock(
   const computers = terminal.on.map(name).join(", ");
   return (
     `<figure data-inf-terminal-command aria-label="${e(terminal.command.split("\n")[0] ?? "")}">` +
-    `<pre class="inf-mono">${e(terminal.command)}</pre>` +
-    // i18n-exempt: HTML attributes, not words
-    saidMark(said("cardNoteCopy"), "button", 'type="button" data-inf-copy') +
+    `<pre class="inf-mono" data-inf-copy>${e(terminal.command)}</pre>` +
     "</figure>" +
     saidMark(said("cardRequiredActionTerminalWhere", { computers }), "p") +
     (terminal.folder
@@ -249,13 +247,6 @@ function terminalBlock(
       : "")
   );
 }
-
-/**
- * Copy selects the command's own text and copies the selection: a card's
- * frame has no clipboard permission of its own, and a selection copy needs none.
- */
-const COPY_SCRIPT =
-  "<script>document.querySelectorAll('[data-inf-terminal-command]').forEach(function(f){var b=f.querySelector('[data-inf-copy]'),p=f.querySelector('pre');if(!b||!p)return;b.addEventListener('click',function(){var r=document.createRange();r.selectNodeContents(p);var s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');});});</script>";
 
 /**
  * The website a step the captain confirms is done on, with the label of its

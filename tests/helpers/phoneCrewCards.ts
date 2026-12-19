@@ -127,6 +127,32 @@ export async function raiseDefaultCard(
 }
 
 /**
+ * Outside request #501: a card holding the commands that publish a site, in
+ * one block marked `data-inf-copy` of several lines, a blank line, an
+ * indented line and a tabbed one, beside words that are not in the block.
+ * Answers its title and the block's text as the captain sees it, which its
+ * Copy puts on the device's clipboard.
+ */
+async function raiseCopyCard(core: Core): Promise<{ title: string; text: string }> {
+  await clearPhoneCards(core);
+  const title = "Publish the venue site";
+  const text = "cd ~/venue-site\n\n  npm run build\n\trsync -a dist/ host:/srv/venue";
+  core.services.supervisor.addFirstmateCard({
+    id: "phone-copy-card",
+    title,
+    body: `<p>The venue confirmed the booking. Run these in a terminal on your Mac to publish the site:</p>
+              <pre class="inf-mono" data-inf-copy>${text}</pre>`,
+    actions: [
+      { id: "published", label: "I published it", default: true },
+      { id: "wait", label: "Not now" },
+    ],
+  });
+  core.services.supervisor.cards.closeOut({ kind: "firstmate" }, "turn-end");
+  core.services.supervisor.cards.flushBroadcast();
+  return { title, text };
+}
+
+/**
  * INF-7994, the captain: "careful review vs not is an orthogonal choice that
  * should not affect the technical decisions". A plan card of three parts,
  * two built only for one approach each, whose strip draws a careful review
@@ -310,6 +336,7 @@ async function raiseBatchSetupCard(core: Core) {
 export const CREW_CARD_FIXTURES: Record<string, (core: Core) => Promise<unknown>> = {
   "reader-card": raiseReaderCard,
   "default-card": (core) => raiseDefaultCard(core),
+  "copy-card": raiseCopyCard,
   "preview-default-card": (core) => raiseDefaultCard(core, true),
   "plan-careful-card": raisePlanCarefulCard,
   "question-card": (core) => raiseSurveyQuestions(core, false),

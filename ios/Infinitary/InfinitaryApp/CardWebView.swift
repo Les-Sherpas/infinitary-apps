@@ -517,6 +517,9 @@ import SwiftUI
         case "draft":
             guard let text = payload["text"].text, !text.isEmpty else { replyHandler(nil, PhoneMessages.phoneCardWebCannotDo()); return }
             onDraft?(text); replyHandler(true, nil)
+        case "copy":
+            guard let text = payload["text"].text else { replyHandler(nil, PhoneMessages.phoneCardWebCannotDo()); return }
+            UIPasteboard.general.string = text; replyHandler(true, nil)
         case "task":
             guard let key = payload["key"].text, keys.contains(key) else { replyHandler(nil, PhoneMessages.phoneCardWebCannotDo()); return }
             onTask?(key); replyHandler(true, nil)

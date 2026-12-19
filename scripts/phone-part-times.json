@@ -100,6 +100,9 @@
   "cards-run": {
     "iphone": 80941
   },
+  "cards-copy": {
+    "iphone": 60000
+  },
   "sent-rows": {
     "iphone": 240000
   },

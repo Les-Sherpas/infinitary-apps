@@ -65,8 +65,13 @@ export const WEBKIT_HIGHLIGHT_DELAY_MS = 120;
  * `manipulation` - stays the browser's. So does a press outside a control or
  * picture that selected words: holding a finger on text selects it. A
  * mouse's click is untouched.
+ *
+ * `press.clicking` is the click this script is sending for a person's held
+ * press, while it is sent: the one untrusted click the bridge's own Copy
+ * (./frameCopyScript.ts) takes as a person's, which a body's script cannot
+ * name.
  */
-export const FRAME_PRESS_SCRIPT = `  var press = { held: null, released: null, acted: false };
+export const FRAME_PRESS_SCRIPT = `  var press = { held: null, released: null, acted: false, clicking: null };
   var PRESS_OWN = "input:not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]):not([type=reset]):not([type=image]), textarea, select, option, [contenteditable]:not([contenteditable=false]), video, audio, canvas, [draggable=true]";
   var PRESS_CONTROL = "a[href], button, label, summary, input, [role=button], [data-inf-action], [data-inf-draft], [data-inf-log], [data-inf-demo-play], img, svg";
   function takesOwnTouches(element) {
@@ -84,10 +89,12 @@ export const FRAME_PRESS_SCRIPT = `  var press = { held: null, released: null, a
     var activation = navigator.userActivation;
     if (activation && !activation.isActive && held.target.closest("[data-inf-picture]")) return;
     press.acted = true;
-    held.target.dispatchEvent(new MouseEvent("click", {
+    var click = new MouseEvent("click", {
       bubbles: true, cancelable: true, composed: true, view: window, detail: 1,
       screenX: at.screenX, screenY: at.screenY, clientX: at.clientX, clientY: at.clientY
-    }));
+    });
+    press.clicking = click;
+    try { held.target.dispatchEvent(click); } finally { press.clicking = null; }
   }
   window.addEventListener("pointerdown", function (event) {
     press.acted = false;

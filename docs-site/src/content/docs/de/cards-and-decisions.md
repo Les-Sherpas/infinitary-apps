@@ -32,6 +32,8 @@ source:
     "e60b2c150ee7b36d"
   "#links-in-a-card":
     "385e226415cbfc72"
+  "#copying-text-from-a-card":
+    "5d35743894a1d425"
   "#merge-cards":
     "59de266b96e346e0"
   "#critique-a-plan":
@@ -259,6 +261,14 @@ Das betrifft Adressen, die mit https:// beginnen, und http://-Adressen auf deine
 Eine lange Adresse bricht innerhalb der Karte um.
 Eine Adresse, die die App nicht öffnen kann, bleibt als Text stehen, in der Karte und in ihrem Verlauf, damit sie nie wie ein Link aussieht, der nichts tut.
 Eine Adresse im Verlauf einer Karte, in deinen Antworten und in denen der Crew, öffnet sich genauso.
+
+## Text aus einer Karte kopieren {#copying-text-from-a-card}
+
+Wenn eine Karte Text enthält, den du so, wie er dasteht, aus der App mitnehmen sollst, etwa eine entworfene E-Mail, eine Antwort zum Einfügen oder einen Befehl, steht dieser Text in einem eigenen Kasten mit **Kopieren** in der oberen rechten Ecke.
+Klicke oder tippe auf **Kopieren**, oder erreiche es mit Tab und drücke Enter, und der ganze Kasten landet als reiner Text in deiner Zwischenablage, mit jeder Zeile, jeder Leerzeile und jeder Einrückung.
+Die Schaltfläche zeigt kurz **Kopiert**.
+Nichts wird gesendet: Du fügst den Text dort ein, wo du ihn brauchst.
+**Kopieren** funktioniert genauso auf deinem Computer, in einem Fenster auf einem anderen Computer, auf deinem iPhone, iPad und Android-Telefon und auf einer früheren Karte.
 
 ## Karten zum Zusammenführen {#merge-cards}
 
