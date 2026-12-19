@@ -12,6 +12,7 @@ import { type QuestionForm, questionForms } from "@shared/cardQuestions";
 import type { Card, CardAction } from "@shared/cards";
 import type { FrameAnswer } from "@shared/plugins/bridge";
 import type { VoiceCardAct } from "@shared/voiceMoves";
+import type { CardClickHolds } from "../orchestrator/automaticChoice";
 import { CARD_ACT_REFUSALS } from "../prompts/liveVoiceCall";
 import { cardButtonsOf, cardVersionOf } from "./cardNote";
 import type { VoicePressArgs } from "./voiceSession";
@@ -35,8 +36,8 @@ export type VoiceCardHost = {
   card(cardId: string): Card | undefined;
   draft(cardId: string): CardDraft;
   changeDraft(cardId: string, change: CardDraftChange): CardDraftChanged;
-  /** A consent the card carries on this button, kept outside its actions: an allowance's yes or a validation request's approval. */
-  consents(card: Card, actionId: string): boolean;
+  /** What the card's task holds on it for the captain's click, kept outside its buttons (`cardClickHolds`). */
+  holds(card: Card): CardClickHolds;
   /** The card's choice; a refusal says why it did not go. */
   press(
     cardId: string,
@@ -75,6 +76,22 @@ export function heldForClick(action: CardAction): boolean {
       action.critique ||
       action.until ||
       action.sendDraft,
+  );
+}
+
+/**
+ * A button a call's voice never presses, the one rule the press and the
+ * card note share: one held for the click by its own fields, one a marked
+ * yes rides on, any button on a card a live validation question waits on,
+ * and the app's Decline on a step only the captain can do, which drops the
+ * step.
+ */
+export function heldForVoice(action: CardAction, holds: CardClickHolds): boolean {
+  return (
+    heldForClick(action) ||
+    holds.allowanceActions.includes(action.id) ||
+    holds.validationDecision ||
+    (holds.stepCard && action.declines === true)
   );
 }
 
@@ -212,6 +229,42 @@ function type(
   );
 }
 
+/** The captain's own answer to a question: a pick or words, never a skip's Default. */
+function hasAnswer(answers: readonly FrameAnswer[], name: string): boolean {
+  const answer = answers.find((one) => one.name === name);
+  return Boolean(
+    answer &&
+      !answer.skipped &&
+      (answer.values.some((value) => value !== "") || (answer.written ?? "") !== ""),
+  );
+}
+
+/**
+ * What a press sends for each question the captain may skip and left
+ * untouched, as the card's frame sends it on a click (`frameFormScript.ts`,
+ * `answerOf`; INF-4425): a question that is not required, whose author
+ * marked options, with nothing in the draft, sends those options as its
+ * Default, marked skipped.
+ */
+function skippedDefaults(forms: readonly QuestionForm[], draft: CardDraft): FrameAnswer[] {
+  return forms.flatMap((question) => {
+    const marked = question.options.filter((option) => option.recommended);
+    if (question.required || marked.length === 0) return [];
+    if (draft.answers.some((answer) => answer.name === question.name)) return [];
+    return [
+      {
+        name: question.name,
+        values: marked.map((option) => option.value),
+        ...(marked.some((option) => option.label !== "")
+          ? { labels: marked.map((option) => option.label) }
+          : {}),
+        changed: false,
+        skipped: true,
+      },
+    ];
+  });
+}
+
 /** A button the card in front shows at the version the voice read, unless it waits for the captain's click. */
 function press(
   host: VoiceCardHost,
@@ -227,7 +280,20 @@ function press(
     buttons.find((one) => one.id === asked) ??
     buttons.find((one) => one.label.toLowerCase() === asked.trim().toLowerCase());
   if (!button) return refused(CARD_ACT_REFUSALS.noButton(asked));
-  const answers = withAnythingElse(draft.answers, draft.words);
+  const action = card.actions.find((one) => one.id === button.id);
+  const forms = questionForms(card.body);
+  // As the window holds its recommended button while a required question
+  // waits for an answer (StackedCard), the voice's press of it waits too.
+  if (action?.default) {
+    const open = forms.find(
+      (question) => question.required && !hasAnswer(draft.answers, question.name),
+    );
+    if (open) return refused(CARD_ACT_REFUSALS.unanswered(open.label || open.name));
+  }
+  const answers = withAnythingElse(
+    [...draft.answers, ...skippedDefaults(forms, draft)],
+    draft.words,
+  );
   const submission: CardSubmission = {
     id: `voice-${randomUUID()}`,
     ...(card.offerId ? { offerId: card.offerId } : {}),
@@ -238,8 +304,7 @@ function press(
     const went = host.pressNote(card.id, answers, submission);
     return went.refusal ? refused(went.refusal) : { pressed: button.label };
   }
-  const action = card.actions.find((one) => one.id === button.id);
-  if (!action || heldForClick(action) || host.consents(card, action.id))
+  if (!action || heldForVoice(action, host.holds(card)))
     return refused(CARD_ACT_REFUSALS.held(button.label));
   const went = host.press(card.id, action.id, answers, submission);
   return went.refusal ? refused(went.refusal) : { pressed: button.label };

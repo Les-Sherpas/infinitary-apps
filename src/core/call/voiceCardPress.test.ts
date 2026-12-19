@@ -7,10 +7,14 @@ import {
   tick,
   toolsOf,
 } from "../../../tests/helpers/firstmateHarness";
+import { noSurfaceProof } from "../../../tests/helpers/liveValidation";
+import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import { asTheVoice } from "../askedFromTheCommand";
 import { CardDrafts } from "../orchestrator/cardDrafts";
 import { CARD_ACT_REFUSALS } from "../prompts/liveVoiceCall";
 import { CardStore } from "../storage/cardStore";
+import type { TaskDelivery } from "../storage/taskRecords";
+import { seedTask } from "../tasks/seedTask";
 import { cardVersionOf } from "./cardNote";
 import { homeVoiceCardHost } from "./homeCardActs";
 import { voiceCardAct } from "./voiceCardActs";
@@ -141,10 +145,22 @@ describe("a call's voice answering the card in front", () => {
 
   it("presses only at the version it read, and never a button held for the captain's click", () => {
     const harness = setup();
-    const cardId = harness.supervisor.addFirstmateCard({
+    const { supervisor, tasks } = harness;
+    for (const [id, title] of [
+      ["footer", "Fix the footer overlap"],
+      ["step", "Turn on two-factor sign-in for the release account"],
+      ["check", "Run the export check"],
+    ] as const)
+      seedTask(tasks, { id, title, status: "idle" });
+    // Buttons held by their own fields, and a yes the crewmate marked with allows.
+    const footer = supervisor.addFirstmateCard({
+      taskId: "footer",
       title: "Merge the footer fix?",
       body: "<p>The footer no longer overlaps the last card.</p>",
       actions: [
+        { id: "merge", label: "Merge", effect: { kind: "merge", after: "close" } },
+        { id: "careful", label: "Review carefully", care: "reviewed" },
+        { id: "allow", label: "Allow for this task" },
         {
           id: "later",
           label: "Ask me tomorrow",
@@ -153,19 +169,120 @@ describe("a call's voice answering the card in front", () => {
         { id: "wait", label: "Not now", default: true },
       ],
     });
+    tasks.delivery.offerAllowance("footer", footer, {
+      offer: supervisor.cards.shown(footer)?.offerId as string,
+      action: "allow",
+      covers: "Write to the project's issues",
+    });
+    // A step only the captain can do: its Decline drops the step.
+    const step = supervisor.addFirstmateCard({
+      taskId: "step",
+      title: "Turn on two-factor sign-in",
+      body: "<p>Turn on two-factor sign-in for the release account, then say it is done.</p>",
+      actions: [{ id: "later-step", label: "Not yet", default: true }],
+    });
+    tasks.delivery.recordPermissionRecords("step", {
+      captainAction: {
+        requirements: [],
+        generation: 1,
+        state: "ready",
+        cardId: step,
+        presentedGeneration: 1,
+        activatedAt: 1000,
+      },
+    });
+    // A live validation question waits on the whole card: every button answers it.
+    const check = supervisor.addFirstmateCard({
+      taskId: "check",
+      title: "Run the export check?",
+      body: "<p>The export check reads the test account's data once.</p>",
+      actions: [
+        { id: "approve-check", label: "Approve the check", default: true },
+        { id: "keep-held", label: "Keep it held" },
+      ],
+    });
+    seedDelivery(tasks, "check", {
+      liveValidation: {
+        ...noSurfaceProof("head"),
+        permissions: [
+          {
+            request: { kind: "check", id: "export-check", head: "head" },
+            state: "requested",
+            at: 1000,
+            decision: {
+              card: check,
+              offer: supervisor.cards.shown(check)?.offerId as string,
+              action: "approve-check",
+            },
+          },
+        ],
+      } as unknown as TaskDelivery["liveValidation"],
+    });
     const voice = voiceOn(harness);
-    const version = voice.version(cardId);
-    expect(voice.act(cardId, "card.press", { button: "wait", version: `${version}-old` })).toEqual({
+    const version = voice.version(footer);
+    expect(voice.act(footer, "card.press", { button: "wait", version: `${version}-old` })).toEqual({
       refused: CARD_ACT_REFUSALS.changed,
     });
-    expect(voice.act(cardId, "card.press", { button: "later", version })).toEqual({
-      refused: CARD_ACT_REFUSALS.held("Ask me tomorrow"),
+    expect(voice.act(footer, "card.press", { button: "ship", version })).toEqual({
+      refused: CARD_ACT_REFUSALS.noButton("ship"),
     });
-    expect(voice.act(cardId, "card.press", { button: "merge", version })).toEqual({
-      refused: CARD_ACT_REFUSALS.noButton("merge"),
+    const held: [string, string, string][] = [
+      [footer, "merge", "Merge"],
+      [footer, "careful", "Review carefully"],
+      [footer, "allow", "Allow for this task"],
+      [footer, "later", "Ask me tomorrow"],
+      [step, DECLINE_ACTION_ID, "Decline"],
+      [check, "approve-check", "Approve the check"],
+      [check, "keep-held", "Keep it held"],
+    ];
+    for (const [cardId, button, label] of held)
+      expect(
+        voice.act(cardId, "card.press", { button, version: voice.version(cardId) }),
+        `${cardId} ${button}`,
+      ).toEqual({ refused: CARD_ACT_REFUSALS.held(label) });
+    const store = new CardStore(harness.db);
+    for (const cardId of [footer, step, check]) {
+      expect(supervisor.cards.shown(cardId)).toBeDefined();
+      expect(store.resolutionOf(cardId)).toBeUndefined();
+    }
+    expect(tasks.get("step")?.status).not.toBe("dropped");
+  });
+
+  it("waits on the recommended button while a required question has no answer, and sends a skippable question's Default", async () => {
+    const harness = setup();
+    await harness.agent.converse("hello");
+    harness.session.emitTurnEnd("Hello.");
+    harness.session.resolveNextPrompt();
+    await tick();
+    const cardId = harness.supervisor.addFirstmateCard({
+      title: "Pick the release day",
+      body: [
+        RELEASE_BODY,
+        "<fieldset><legend>Channel</legend>",
+        '<label><input type="radio" name="channel" value="stable" data-inf-recommended> Stable</label>',
+        '<label><input type="radio" name="channel" value="alpha"> Alpha</label>',
+        "</fieldset>",
+      ].join(""),
+      actions: [
+        { id: "ship", label: "Ship it", default: true },
+        { id: "hold", label: "Hold the release" },
+      ],
     });
-    expect(harness.supervisor.cards.shown(cardId)).toBeDefined();
+    const voice = voiceOn(harness);
+    expect(
+      voice.act(cardId, "card.press", { button: "ship", version: voice.version(cardId) }),
+    ).toEqual({ refused: CARD_ACT_REFUSALS.unanswered("Release day") });
     expect(new CardStore(harness.db).resolutionOf(cardId)).toBeUndefined();
+    voice.act(cardId, "card.pick", { question: "day", value: "thu" });
+    expect(
+      voice.act(cardId, "card.press", { button: "ship", version: voice.version(cardId) }),
+    ).toEqual({ pressed: "Ship it" });
+    expect(new CardStore(harness.db).resolutionOf(cardId)?.answers).toEqual(
+      expect.arrayContaining([
+        { name: "day", values: ["thu"], labels: ["Thursday"], changed: true },
+        { name: "channel", values: ["stable"], labels: ["Stable"], changed: false, skipped: true },
+      ]),
+    );
   });
 
   it("declines a decision with the app's Decline, marked as the voice's", () => {

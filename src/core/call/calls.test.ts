@@ -731,7 +731,7 @@ describe("a call's voice answering the card in front", () => {
       card: (id) => (id === RELEASE.id ? RELEASE : undefined),
       draft: (id) => drafts.of(id),
       changeDraft: (id, change) => drafts.change(id, change),
-      consents: () => false,
+      holds: () => ({ allowanceActions: [], validationDecision: false, stepCard: false }),
       press: (_cardId, actionId, _answers, submission) => {
         pressed.push({
           actionId,

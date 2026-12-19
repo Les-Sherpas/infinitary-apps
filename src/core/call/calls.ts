@@ -21,7 +21,7 @@ import { CallBridge, type WorkResult } from "./callBridge";
 import { type CallTrace, type CallTraces, NO_TRACES } from "./callTrace";
 import { cardNoteOf } from "./cardNote";
 import { type LiveVoiceModels, NoVoice, type OpenedVoice } from "./liveVoiceModels";
-import { heldForClick, type VoiceCardHost, voiceCardAct } from "./voiceCardActs";
+import { heldForVoice, type VoiceCardHost, voiceCardAct } from "./voiceCardActs";
 import type { VoiceEvents, VoicePressArgs, VoiceUsage } from "./voiceSession";
 
 /**
@@ -256,7 +256,7 @@ export class Calls {
       ? acts
         ? cardNoteOf(card, acts.draft(card.id), (actionId) => {
             const action = card.actions.find((one) => one.id === actionId);
-            return Boolean(action && (heldForClick(action) || acts.consents(card, actionId)));
+            return Boolean(action && heldForVoice(action, acts.holds(card)));
           })
         : cardNoteOf(card)
       : undefined;

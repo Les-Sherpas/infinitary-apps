@@ -1,4 +1,4 @@
-import { cardConsentOn } from "../orchestrator/automaticChoice";
+import { cardClickHolds } from "../orchestrator/automaticChoice";
 import type { CardDrafts } from "../orchestrator/cardDrafts";
 import type { CrewSupervisor } from "../orchestrator/crewSupervisor";
 import type { TaskService } from "../tasks/taskService";
@@ -26,8 +26,8 @@ export function homeVoiceCardHost(input: {
     card: (cardId) => supervisor.cards.shown(cardId),
     draft: (cardId) => drafts.of(cardId),
     changeDraft: (cardId, change) => drafts.change(cardId, change),
-    consents: (card, actionId) =>
-      cardConsentOn(card.taskId ? tasks.get(card.taskId)?.delivery : undefined, card.id, actionId),
+    holds: (card) =>
+      cardClickHolds(card.taskId ? tasks.get(card.taskId)?.delivery : undefined, card),
     press: (cardId, actionId, answers, submission) => {
       try {
         supervisor.cardActions.act(

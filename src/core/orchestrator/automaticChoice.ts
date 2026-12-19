@@ -51,26 +51,30 @@ export function cardConsents(
 }
 
 /**
- * Whether the card's task keeps one of those consents on this button: a
- * marked yes, or a live validation question's approval. Only the captain's
- * own click presses such a button, never a call's voice (docs/live-voice.md).
+ * What a card's task holds on it for the captain's own click, beside its
+ * buttons' own fields: the buttons a marked yes rides on, a live validation
+ * question waiting on the whole card (every button on it answers that
+ * question), and whether the card is a step only the captain can do, whose
+ * Decline drops the step (docs/required-actions.md). A call's voice presses
+ * none of these (docs/live-voice.md, "Answering the card in front").
  */
-export function cardConsentOn(
+export type CardClickHolds = {
+  allowanceActions: string[];
+  validationDecision: boolean;
+  stepCard: boolean;
+};
+
+export function cardClickHolds(
   delivery: TaskRecord["delivery"] | undefined,
-  cardId: string,
-  actionId: string,
-): boolean {
-  return Boolean(
-    delivery?.allowanceOffers?.some(
-      (offer) => offer.card === cardId && offer.action === actionId,
-    ) ||
-      delivery?.liveValidation?.permissions.some(
-        (permission) =>
-          permission.state === "requested" &&
-          permission.decision?.card === cardId &&
-          permission.decision.action === actionId,
-      ),
-  );
+  card: { id: string; taskId?: string },
+): CardClickHolds {
+  return {
+    allowanceActions: (delivery?.allowanceOffers ?? [])
+      .filter((offer) => offer.card === card.id)
+      .map((offer) => offer.action),
+    validationDecision: cardConsents(delivery, card.id).validationDecision,
+    stepCard: Boolean(card.taskId && delivery?.captainAction),
+  };
 }
 
 /**

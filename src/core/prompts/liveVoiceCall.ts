@@ -160,6 +160,8 @@ export const CARD_ACT_REFUSALS = {
   oneOption: (name: string) => `"${name}" takes one option`,
   noWriteIn: (name: string) => `"${name}" has no Something else row or field to type into`,
   noWords: "say the words to type or reply",
+  unanswered: (name: string) =>
+    `"${name}" is required and has no answer yet, so the recommended button waits; pick or type it first`,
   closed: "the card closed",
   tooLarge: "that is more than the card takes",
 } as const;
