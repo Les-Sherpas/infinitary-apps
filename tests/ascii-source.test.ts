@@ -10,15 +10,16 @@ import { scratchDir } from "./helpers/scratchDirs.ts";
 
 /**
  * Every script the main, preload and page builds write holds no letter past
- * Latin-1, and the build refuses one that does (docs/architecture.md,
- * "Loading the main code"). The preload and page builds broke the rule on
- * main: Vite's last pass printed every chunk again in UTF-8, undoing the
- * escapes. Each fixture builds through Vite with a target other than
+ * ASCII, and the build refuses one that does (docs/architecture.md,
+ * "Loading the main code"): Node holds an ES module's source at two bytes a
+ * letter once one letter is past ASCII, Latin-1 ones included. The preload
+ * and page builds broke the rule on main: Vite's last pass printed every
+ * chunk again in UTF-8, undoing the escapes. Each fixture builds through Vite with a target other than
  * `esnext`, as electron-vite gives every Electron build, since only then does
  * that last pass run.
  */
 
-const PAST_LATIN1 = /[\u{100}-\u{10ffff}]/u;
+const PAST_ASCII = /[\u{80}-\u{10ffff}]/u;
 
 function scripts(dir: string): string[] {
   return readdirSync(dir, { recursive: true, encoding: "utf8" }).filter((name) =>
@@ -33,11 +34,11 @@ function write(dir: string, files: Record<string, string>): void {
   }
 }
 
-test("a preload script stays Latin-1 through Vite's last pass and keeps its words", async () => {
+test("a preload script stays ASCII through Vite's last pass and keeps its words", async () => {
   const dir = realpathSync(scratchDir("ascii-preload-"));
   write(dir, {
     "index.ts": [
-      "// The bridge's labels → as the window shows them.",
+      "// The bridge's labels » as the window shows them.",
       "export const label = 'Größe → 設定';",
       "export const step = (n: number) => `Schritt ${n} → ${n + 1}`;",
       "",
@@ -64,7 +65,7 @@ test("a preload script stays Latin-1 through Vite's last pass and keeps its word
 
   expect(scripts(outDir)).toEqual(["index.cjs"]);
   const text = readFileSync(join(outDir, "index.cjs"), "utf8");
-  expect(text).not.toMatch(PAST_LATIN1);
+  expect(text).not.toMatch(PAST_ASCII);
   const preload = createRequire(import.meta.url)(join(outDir, "index.cjs")) as {
     label: string;
     step: (n: number) => string;
@@ -73,7 +74,7 @@ test("a preload script stays Latin-1 through Vite's last pass and keeps its word
   expect(preload.step(2)).toBe("Schritt 2 → 3");
 });
 
-test("a page's chunks, workers and worklets stay Latin-1 through Vite's last pass and keep their words", async () => {
+test("a page's chunks, workers and worklets stay ASCII through Vite's last pass and keep their words", async () => {
   const dir = realpathSync(scratchDir("ascii-page-"));
   write(dir, {
     "entry.ts": [
@@ -116,7 +117,7 @@ test("a page's chunks, workers and worklets stay Latin-1 through Vite's last pas
   expect(built.filter((name) => /capture\.worklet/.test(name))).toHaveLength(1);
   expect(built.filter((name) => /count\.worker/.test(name))).toHaveLength(1);
   for (const name of built) {
-    expect(readFileSync(join(outDir, name), "utf8"), name).not.toMatch(PAST_LATIN1);
+    expect(readFileSync(join(outDir, name), "utf8"), name).not.toMatch(PAST_ASCII);
   }
 
   const entry = built.find((name) => /entry/.test(name)) ?? "";
@@ -140,12 +141,12 @@ test("a page's chunks, workers and worklets stay Latin-1 through Vite's last pas
   expect(posted).toEqual(["Gezählt → 3"]);
 });
 
-test("the build refuses a written script that still holds a letter past Latin-1, naming it", async () => {
+test("the build refuses a written script that still holds a letter past ASCII, naming it", async () => {
   const dir = realpathSync(scratchDir("ascii-refuse-"));
   write(dir, {
     "entry.ts": "export const ready = 'bereit';\n",
     // The public folder is copied as it is, past every plugin's escape.
-    "public/legacy.js": "window.legacyLabel = 'Fertig';\nwindow.legacyArrow = '→';\n",
+    "public/legacy.js": "window.legacyLabel = 'Fertig';\nwindow.legacyRange = '± 2';\n",
   });
   const outDir = join(dir, "out");
   const building = build({
@@ -161,5 +162,5 @@ test("the build refuses a written script that still holds a letter past Latin-1,
     },
   });
 
-  await expect(building).rejects.toThrow(/legacy\.js: "→" \(U\+2192\) on line 2/);
+  await expect(building).rejects.toThrow(/legacy\.js: "±" \(U\+00B1\) on line 2/);
 });

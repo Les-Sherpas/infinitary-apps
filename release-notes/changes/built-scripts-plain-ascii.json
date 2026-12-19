@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "built-scripts-plain-ascii",
+      "kind": "improvement",
+      "area": "other",
+      "title": "Infinitary uses less memory while it waits",
+      "body": "The program that keeps your first mate and crew running in the background now holds about 6 MB less memory at rest, because its code is kept in a more compact form.",
+      "noPicture": "Nothing on screen changes; the saving shows only in a computer's memory use.",
+      "noDocsSite": "No docs site page covers how much memory the app's background program uses.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
