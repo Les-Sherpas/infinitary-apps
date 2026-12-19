@@ -406,6 +406,7 @@ On Linux the lines name the desktop instead of macOS, and access off says to tur
 Any other failure to open the microphone keeps the line that says it is unavailable and you can still type.
 A line about access stays through later holds until one works, and the window reads macOS again when it comes back, so access turned on in System Settings takes the line down without a restart.
 The macOS prompt carries the app's own sentence (`NSMicrophoneUsageDescription` in `electron-builder.yml`, which the local app's config inherits).
+Since macOS asks once for dictation and calls alike, the sentence says that dictation turns speech into text on this computer, that a call sends it to the live voice model the person picked (`docs/live-voice.md`), and that Infinitary never keeps the sound.
 A "Microphone access" card an earlier version raised comes down at the next launch.
 Development and e2e runs stand in for macOS's answer with `INFINITARY_MIC_ACCESS`; the e2e launcher sets `granted` unless a spec names another.
 
