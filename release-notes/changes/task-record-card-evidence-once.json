@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "task-record-card-evidence-once",
+      "kind": "fix",
+      "area": "tasks",
+      "title": "A task's record no longer checks its cards' history again on every update",
+      "body": "Each time a task's record updated, the app read back every card the task had shown, with each revision, answer and choice, and checked it up to three times: for the task's time, its timeline and its list of cards. A record open on a task with many cards now reads that history once per update and checks only what was added since, so the home does less of this work while the task runs.",
+      "noPicture": "No view changes: the record shows the same time, timeline and cards, read with less work.",
+      "noDocsSite": "No docs site page describes how the app reads a task's card history; this fix only makes that cheaper.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
