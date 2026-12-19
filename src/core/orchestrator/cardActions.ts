@@ -377,12 +377,7 @@ export class CardActions {
           ...(given ? { files: given } : {}),
         },
       });
-      const failed = (message: string) =>
-        this.core.options.broadcastEvent({
-          type: "firstmate_note",
-          text: `Could not deliver the reply on "${card.title}": ${message}`,
-          taskId,
-        });
+      const failed = (message: string) => this.replyNotDelivered(taskId, card.title, message);
       void this.core.steer
         .steerReplyWithFiles(
           taskId,
@@ -404,6 +399,15 @@ export class CardActions {
         );
     }
     return this.core.cards.thread(id);
+  }
+
+  /** The feed's one line for a reply under the card titled `title` that did not reach its crewmate whole. */
+  replyNotDelivered(taskId: string, title: string, why: string): void {
+    this.core.options.broadcastEvent({
+      type: "firstmate_note",
+      text: `Could not deliver the reply on "${title}": ${why}`,
+      taskId,
+    });
   }
 
   /**

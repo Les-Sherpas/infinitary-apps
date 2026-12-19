@@ -23,6 +23,7 @@ import { withoutOutsideWords } from "../storage/outsideDataScrub";
 import type { TaskRecord } from "../storage/taskRecords";
 import { entryNote, inputNote } from "../tasks/crewTranscript";
 import { TaskService } from "../tasks/taskService";
+import type { ReplyFilesCrossing } from "./captainWakes";
 import type { CrewCore } from "./crewCore";
 import { handedFold } from "./crewFolds";
 import type {
@@ -65,11 +66,13 @@ import {
   markRefused,
   remarkGuidance,
   renderWake,
+  replyCrossingOf,
   replyWordsSpan,
   type TypedWake,
   type WakeBody,
   withAttachmentsDropped,
   withAttachmentsKept,
+  withFilesCrossing,
   withGuidanceMark,
   withHandedNamed,
 } from "./wakes";
@@ -108,6 +111,9 @@ export class CrewSteer {
 
   /** Lane rows whose pictures and files past those that ride this launch is copying. */
   private readonly crossingRows = new Set<number>();
+
+  /** Lane rows whose captain's reply's files this launch is copying (`crossReplyFiles`). */
+  private readonly replyRows = new Set<number>();
 
   /**
    * Tasks whose lane holds a steer a past launch recorded with copies still to cross
@@ -346,7 +352,11 @@ export class CrewSteer {
       if (
         this.core.options.inbox
           .allFor(taskId)
-          .some((row) => !this.crossingRows.has(row.id) && crossingOf(row.facts))
+          .some(
+            (row) =>
+              (!this.crossingRows.has(row.id) && crossingOf(row.facts)) ||
+              (!this.replyRows.has(row.id) && replyCrossingOf(row.facts)),
+          )
       )
         this.owed.add(taskId);
     for (const taskId of [...this.owed]) this.resumeOwed(taskId);
@@ -361,14 +371,24 @@ export class CrewSteer {
     this.owed.delete(taskId);
     if (!open) return;
     for (const row of this.core.options.inbox.allFor(taskId)) {
+      if (!row.facts) continue;
       const crossing = crossingOf(row.facts);
-      if (!crossing || !row.facts || this.crossingRows.has(row.id)) continue;
-      void this.crossOver(
-        taskId,
-        row.id,
-        { facts: row.facts, ...(row.ways ? { ways: row.ways } : {}) },
-        crossing,
-        crossing.gone,
+      if (crossing && !this.crossingRows.has(row.id))
+        void this.crossOver(
+          taskId,
+          row.id,
+          { facts: row.facts, ...(row.ways ? { ways: row.ways } : {}) },
+          crossing,
+          crossing.gone,
+        );
+      // Queued after the row's pictures, the order its first send copied them in
+      // (`steerReplyWithFiles`): naming the pictures revises the row as it stood when their copy
+      // began, so naming them after the files would undo the files' naming.
+      const reply = replyCrossingOf(row.facts);
+      if (!reply || this.replyRows.has(row.id)) continue;
+      this.replyRows.add(row.id);
+      this.crossReplyFiles(taskId, Promise.resolve(row.id), reply.crossing, (why) =>
+        this.core.cardActions.replyNotDelivered(taskId, reply.title, why),
       );
     }
   }
@@ -1578,7 +1598,9 @@ export class CrewSteer {
    * A captain's reply under a card with text, kept, or referenced files, already accepted on its
    * thread: text files on this computer and reference-only replies ride immediately; kept non-text
    * files (on home and work computers alike) and text files to another computer hold the lane
-   * while they cross into the task's hand-over folder, then revise the row with their paths.
+   * while they cross into the task's hand-over folder, then revise the row with their paths. Until
+   * then the row keeps them (`filesCrossing`), so a launch after a quit copies them again
+   * (`resumeCrossing`).
    */
   async steerReplyWithFiles(
     taskId: string,
@@ -1605,26 +1627,53 @@ export class CrewSteer {
     const row = new Promise<number>((resolve) => {
       resolveRow = resolve;
     });
-    const before = this.handing.get(taskId) ?? Promise.resolve();
-    const crossing = before.then(async () => {
-      const rowId = await row;
-      if (rowId < 0) return;
-      try {
-        this.reviseFiles(rowId, await this.crewmateFiles(taskId, block, kept));
-      } catch (caught) {
-        failed(caught instanceof Error ? caught.message : String(caught));
-      }
-    });
-    this.handing.set(taskId, crossing);
-    void crossing.then(() => this.handOverEnded(taskId, crossing));
+    const crossing: ReplyFilesCrossing = { block, files: [...kept] };
+    this.crossReplyFiles(taskId, row, crossing, failed);
     let rowId = -1;
     try {
-      await this.sendSteer(taskId, reply(CAPTAIN_FILES_MISSING), "captain", checked, true, (id) => {
-        rowId = id;
-      });
+      await this.sendSteer(
+        taskId,
+        withFilesCrossing(reply(CAPTAIN_FILES_MISSING), crossing),
+        "captain",
+        checked,
+        true,
+        (id) => {
+          rowId = id;
+          this.replyRows.add(id);
+        },
+      );
     } finally {
       resolveRow(rowId);
     }
+  }
+
+  /**
+   * Copies a held reply's files into its task's folder once every hand-over before it on the lane
+   * has ended, and names them on its row (`reviseFiles`), holding the lane until then. `row` is the
+   * reply's row once recorded, or -1 when it was not. A copy that cannot cross leaves the row
+   * saying they did not arrive, with its crossing, which the next launch tries again while the row
+   * is still unread.
+   */
+  private crossReplyFiles(
+    taskId: string,
+    row: Promise<number>,
+    crossing: ReplyFilesCrossing,
+    failed: (why: string) => void,
+  ): void {
+    const before = this.handing.get(taskId) ?? Promise.resolve();
+    const ended = before.then(async () => {
+      const rowId = await row;
+      if (rowId < 0) return;
+      try {
+        this.reviseFiles(rowId, await this.crewmateFiles(taskId, crossing.block, crossing.files));
+      } catch (caught) {
+        failed(caught instanceof Error ? caught.message : String(caught));
+      } finally {
+        this.replyRows.delete(rowId);
+      }
+    });
+    this.handing.set(taskId, ended);
+    void ended.then(() => this.handOverEnded(taskId, ended));
   }
 
   /**
@@ -1635,9 +1684,11 @@ export class CrewSteer {
     const kept = this.core.options.inbox.get(rowId);
     if (!kept?.facts || kept.deliveredAt !== null) return;
     this.core.options.inbox.revise(rowId, {
-      facts: mapGuidance(kept.facts, (facts) =>
-        facts.kind === "thread-reply" ? { ...facts, files: there } : facts,
-      ),
+      facts: mapGuidance(kept.facts, (facts) => {
+        if (facts.kind !== "thread-reply") return facts;
+        const { filesCrossing: _crossed, ...reply } = facts;
+        return { ...reply, files: there };
+      }),
       ...(kept.ways ? { ways: kept.ways } : {}),
     });
   }
