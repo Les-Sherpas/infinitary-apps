@@ -170,6 +170,9 @@ test("Copy is a Tab stop, and Enter or Space on it copies", async () => {
 test("a finger's held press on Copy copies, as on a phone", async () => {
   await mount();
   await expect.poll(copies).toHaveLength(2);
+  // The clipboard holds the other block first, so a hold that copied nothing cannot pass.
+  await commands.clickInFrame(FRAME, "#email > [data-inf-copy-button]", { x: 0.5, y: 0.5 });
+  expect((await clipboard()).plain).toBe(EMAIL);
   await commands.holdTouchInFrame(FRAME, "#command > [data-inf-copy-button]", 400);
   expect((await clipboard()).plain).toBe(COMMAND);
 });
@@ -187,4 +190,88 @@ test("a card's own script cannot press Copy", async () => {
     await inFrame(() => document.querySelector("#command > [data-inf-copy-button]")?.getAttribute("data-inf-word")),
   ).toBe("Copy");
   expect(heard.filter((message) => message.type === "copy")).toEqual([]);
+});
+
+/**
+ * The rule, from #501's ask for the exact block: a press on Copy puts on the clipboard exactly the
+ * text the block shows - every line, blank line and indent, and nothing hidden - for any block of
+ * text a card holds. Each case writes a generated block into the card, presses its Copy with the
+ * mouse and reads the clipboard back; the expected text is worked out from the generated lines,
+ * never read from the frame.
+ */
+const SEED = 501;
+const CASES = 40;
+const WORDS = ["Hi", "Dana,", "thanks", "for", "the", "booking", "npm", "run", "build", "&&", "<done>", "sudo", "rsync", "-a", "dist/", "Best,", "Sam", "80", "guests", "é", "日本"];
+
+function random(seed: number): () => number {
+  let state = seed >>> 0;
+  return () => {
+    state = (state + 0x6d2b79f5) >>> 0;
+    let t = state;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+const escape = (text: string) => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+
+/** One generated block: its markup and the text a person sees in it. */
+type Block = { kind: "pre" | "paragraphs"; html: string; shown: string };
+
+function generated(next: () => number): Block {
+  const pick = <T,>(items: readonly T[]) => items[Math.floor(next() * items.length)] as T;
+  const words = () => Array.from({ length: 1 + Math.floor(next() * 5) }, () => pick(WORDS));
+  const hidden = () => (next() < 0.3 ? `<span hidden>${escape(pick(WORDS))}</span>` : "");
+  if (next() < 0.5) {
+    // A command or a log: whitespace is kept as written, so indents and blank lines are the text's own.
+    const lines: { html: string; shown: string }[] = [];
+    const count = 1 + Math.floor(next() * 7);
+    for (let at = 0; at < count; at++) {
+      const blank = at > 0 && at < count - 1 && next() < 0.25;
+      if (blank) {
+        lines.push({ html: "", shown: "" });
+        continue;
+      }
+      const indent = at === 0 ? "" : pick(["", "", "  ", "    ", "\t"]);
+      const text = words().join(" ");
+      const bold = next() < 0.2;
+      lines.push({
+        html: `${indent}${bold ? `<b>${escape(text)}</b>` : escape(text)}${hidden()}`,
+        shown: `${indent}${text}`,
+      });
+    }
+    return {
+      kind: "pre",
+      html: lines.map((line) => line.html).join("\n"),
+      shown: lines.map((line) => line.shown).join("\n"),
+    };
+  }
+  // An email: paragraphs a blank line apart, a <br> a line break.
+  const paragraphs = Array.from({ length: 1 + Math.floor(next() * 4) }, () =>
+    Array.from({ length: 1 + Math.floor(next() * 3) }, () => words().join(" ")),
+  );
+  return {
+    kind: "paragraphs",
+    html: paragraphs.map((lines) => `<p>${lines.map((line) => `${escape(line)}${hidden()}`).join("<br>")}</p>`).join(""),
+    shown: paragraphs.map((lines) => lines.join("\n")).join("\n\n"),
+  };
+}
+
+test("Copy gives back exactly the block's shown text, for any generated block", async () => {
+  await mount();
+  await expect.poll(copies).toHaveLength(2);
+  const next = random(SEED);
+  for (let at = 0; at < CASES; at++) {
+    const block = generated(next);
+    const target = block.kind === "pre" ? "#command" : "#email";
+    await commands.evaluateInFrame(
+      FRAME,
+      "(({ target, html }) => { document.querySelector(target).innerHTML = html; })",
+      { target, html: block.html },
+    );
+    await expect.poll(() => commands.evaluateInFrame(FRAME, "((target) => !!document.querySelector(target + ' > [data-inf-copy-button]'))", target)).toBe(true);
+    await commands.clickInFrame(FRAME, `${target} > [data-inf-copy-button]`, { x: 0.5, y: 0.5 });
+    expect((await clipboard()).plain, `case ${at}: ${JSON.stringify(block.html)}`).toBe(block.shown);
+  }
 });
