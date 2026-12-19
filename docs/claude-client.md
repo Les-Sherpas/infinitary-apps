@@ -439,7 +439,7 @@ Each usage record it sends carries that lifetime as `cacheLifetime`, the usage l
 A reattached client is a new reading: the lifetime it keeps starts from its own first request.
 A one-shot question whose `DecisionQuestion.promptCache` is `5m` writes five minutes whatever the account: its session hands the client `CLAUDE_CODE_PROMPT_CACHE_TTL=5m` and `FORCE_PROMPT_CACHING_5M=1` (`CLAUDE_FIVE_MINUTE_CACHE_ENV`), both because older clients, such as the SDK's bundled one, know only the second, and a client that knows neither writes its own lifetime.
 Only the action reviewer asks for it ([action gate](action-gate.md), "The reviewer"); coding sessions, the first mate's seat and every other question keep the client's lifetime.
-`claudeClassifierSession.test.ts` holds the two switches on such a question and none on another, and `claudeActionReviewCache.integration.test.ts` holds, on the boxed client, that the reviewer's request carries no one-hour mark while a kind question keeps the client's.
+`claudeClassifierSession.test.ts` holds the two switches on such a question and none on another, `claudeSession.test.ts` holds none on a crewmate's session, and `claudeClassifierSession.integration.test.ts` holds, on the boxed client, that the reviewer's request carries no one-hour mark while a kind question keeps the client's.
 A review's usage row shares its crewmate's task id, so it lands in the ledger the quiet look reads; a review that answers within its deadline is recorded before the crewmate's next request, whose row is then the newest, and `quietLook.crew.test.ts` holds that a look still goes after one.
 
 ## App-owned automatic compaction

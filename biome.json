@@ -358,7 +358,6 @@
         "!src/core/claude/claudeEntrypoint.integration.test.ts",
         "!src/core/claude/claudeClientScratch.integration.test.ts",
         "!src/core/claude/claudeClassifierSession.integration.test.ts",
-        "!src/core/claude/claudeActionReviewCache.integration.test.ts",
         "!src/core/claude/claudeCrewAgents.integration.test.ts",
         "!src/core/claude/claudeCrewContract.integration.test.ts",
         "!src/core/claude/claudeProjectResources.integration.test.ts",
