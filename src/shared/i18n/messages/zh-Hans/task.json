@@ -92,6 +92,8 @@
   "taskQueueWaitSince": "{wait} · 自 {since} 起",
   "taskQueueWaitSinceUnrecorded": "{wait} · 未记录等待开始时间",
   "taskQueueWaitTag": "正在等待包含 {tasks} 的标签",
+  "taskQueueWaitTagApart": "无法自行开始：没有一个标签能包含合并到多个项目中的工作（{apart}；其余在 {project}）",
+  "taskQueueWaitTagApartIn": "{tasks} 在 {project}",
   "taskRecordCrashHeldGuidance": "可能正是这个回合让应用停止了，所以应用不再运行它，并保留它的消息。你的大副正在选择是给它指引、在新对话中重新开始，还是换到另一个模型。",
   "taskRecordCrashHeldNote": "已暂停而未继续，因为应用在它的回合中意外停止了两次。",
   "taskRecordCrewRefusedNote": "你的大副把这个任务的报告理解为 {provider} 拒绝了它的账户。在你恢复之前，这个账户不会开始新的乘组工作，已在其上的乘组工作也会等待。",

@@ -1004,6 +1004,7 @@
 "cardRecordYouSaid" = "Twoje słowa";
 "cardReplyHint" = "coś do dodania?";
 "cardRequiredActionCrewBrowser" = "Zrób to w przeglądarce załogi";
+"cardRequiredActionMergedApart" = "Zadanie %3$@ scalono w %1$@, a resztę pracy w %2$@, więc żaden pojedynczy tag nie obejmie całości.";
 "cardRequiredActionNothingMerged" = "Zadanie %1$@ zamknięto bez scalenia, więc żaden tag nie obejmie jego pracy.";
 "cardRequiredActionTagFound" = "Tag %1$@ obejmuje pracę, na którą czekał ten krok.";
 "cardRequiredActionTerminalClosed" = "Nic nie uruchomiono: terminal zamknięto przed naciśnięciem klawisza Return.";
@@ -7607,6 +7608,8 @@
 "taskQueueWaitSince" = "%2$@ · od %1$@";
 "taskQueueWaitSinceUnrecorded" = "%1$@ · nie zapisano początku oczekiwania";
 "taskQueueWaitTag" = "Czeka na tag obejmujący: %1$@";
+"taskQueueWaitTagApart" = "Nie uruchomi się samo: żaden pojedynczy tag nie obejmuje pracy scalonej w więcej niż jednym projekcie (%1$@; reszta w %2$@)";
+"taskQueueWaitTagApartIn" = "%2$@ w %1$@";
 "taskRecordCrashHeldGuidance" = "Możliwe, że to jego tura spowodowała awarię aplikacji, więc aplikacja przestała ją wykonywać i zachowuje jej wiadomość. Twój pierwszy oficer wybiera, czy nią pokierować, uruchomić ją ponownie w nowej rozmowie, czy przenieść na inny model.";
 "taskRecordCrashHeldNote" = "Zablokowane, a nie kontynuowane, ponieważ aplikacja dwukrotnie nieoczekiwanie przestała działać podczas jego tury.";
 "taskRecordCrewRefusedNote" = "Twój pierwszy oficer odczytał raport tego zadania jako odmowę obsługi konta przez dostawcę %1$@. To konto nie przyjmuje nowej pracy załogi, a praca załogi, która już na nim jest, czeka, dopóki go nie wznowisz.";

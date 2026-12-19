@@ -606,6 +606,7 @@
   "cardRecordYouSaid": "Twoje słowa",
   "cardReplyHint": "coś do dodania?",
   "cardRequiredActionCrewBrowser": "Zrób to w przeglądarce załogi",
+  "cardRequiredActionMergedApart": "Zadanie {task} scalono w {project}, a resztę pracy w {rest}, więc żaden pojedynczy tag nie obejmie całości.",
   "cardRequiredActionNothingMerged": "Zadanie {task} zamknięto bez scalenia, więc żaden tag nie obejmie jego pracy.",
   "cardRequiredActionTagFound": "Tag {tag} obejmuje pracę, na którą czekał ten krok.",
   "cardRequiredActionTerminalClosed": "Nic nie uruchomiono: terminal zamknięto przed naciśnięciem klawisza Return.",

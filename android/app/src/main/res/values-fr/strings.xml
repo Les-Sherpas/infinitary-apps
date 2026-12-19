@@ -1307,6 +1307,7 @@
     <string name="cardRecordYouSaid">Vous avez dit</string>
     <string name="cardReplyHint">quelque chose à ajouter ?</string>
     <string name="cardRequiredActionCrewBrowser">Le faire dans le navigateur de l’équipage</string>
+    <string name="cardRequiredActionMergedApart">%3$s a été fusionnée dans %1$s et le reste du travail dans %2$s, donc aucun tag ne contiendra tout.</string>
     <string name="cardRequiredActionNothingMerged">%1$s s\'est fermée sans fusion, donc aucun tag ne contiendra son travail.</string>
     <string name="cardRequiredActionTagFound">Le tag %1$s contient le travail qu\'attendait cette étape.</string>
     <string name="cardRequiredActionTerminalClosed">Rien ne s’est exécuté : le terminal s’est fermé avant que vous appuyiez sur Retour.</string>
@@ -8980,6 +8981,8 @@
     <string name="taskQueueWaitSince">%2$s · depuis %1$s</string>
     <string name="taskQueueWaitSinceUnrecorded">%1$s · début de l’attente non enregistré</string>
     <string name="taskQueueWaitTag">Attend un tag qui contienne %1$s</string>
+    <string name="taskQueueWaitTagApart">Ne peut pas démarrer d’elle-même : aucun tag ne contient à lui seul un travail fusionné dans plus d’un projet (%1$s ; le reste dans %2$s)</string>
+    <string name="taskQueueWaitTagApartIn">%2$s dans %1$s</string>
     <string name="taskRecordCrashHeldGuidance">Son tour est peut-être ce qui a fait tomber l\'app : l\'app a donc cessé de l\'exécuter et garde son message. Votre second choisit s\'il faut l\'orienter, la relancer dans une nouvelle conversation ou la déplacer vers un autre modèle.</string>
     <string name="taskRecordCrashHeldNote">Retenue au lieu de reprendre, car l\'app s\'est arrêtée de façon inattendue deux fois pendant son tour.</string>
     <string name="taskRecordCrewRefusedNote">Votre second a lu le rapport de cette tâche comme un refus de son compte par %1$s. Ce compte ne prend aucun nouveau travail de l’équipage, et celui qui y tourne déjà attend, tant que vous ne le reprenez pas.</string>

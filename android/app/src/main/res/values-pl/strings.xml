@@ -1367,6 +1367,7 @@
     <string name="cardRecordYouSaid">Twoje słowa</string>
     <string name="cardReplyHint">coś do dodania?</string>
     <string name="cardRequiredActionCrewBrowser">Zrób to w przeglądarce załogi</string>
+    <string name="cardRequiredActionMergedApart">Zadanie %3$s scalono w %1$s, a resztę pracy w %2$s, więc żaden pojedynczy tag nie obejmie całości.</string>
     <string name="cardRequiredActionNothingMerged">Zadanie %1$s zamknięto bez scalenia, więc żaden tag nie obejmie jego pracy.</string>
     <string name="cardRequiredActionTagFound">Tag %1$s obejmuje pracę, na którą czekał ten krok.</string>
     <string name="cardRequiredActionTerminalClosed">Nic nie uruchomiono: terminal zamknięto przed naciśnięciem klawisza Return.</string>
@@ -9254,6 +9255,8 @@
     <string name="taskQueueWaitSince">%2$s · od %1$s</string>
     <string name="taskQueueWaitSinceUnrecorded">%1$s · nie zapisano początku oczekiwania</string>
     <string name="taskQueueWaitTag">Czeka na tag obejmujący: %1$s</string>
+    <string name="taskQueueWaitTagApart">Nie uruchomi się samo: żaden pojedynczy tag nie obejmuje pracy scalonej w więcej niż jednym projekcie (%1$s; reszta w %2$s)</string>
+    <string name="taskQueueWaitTagApartIn">%2$s w %1$s</string>
     <string name="taskRecordCrashHeldGuidance">Możliwe, że to jego tura spowodowała awarię aplikacji, więc aplikacja przestała ją wykonywać i zachowuje jej wiadomość. Twój pierwszy oficer wybiera, czy nią pokierować, uruchomić ją ponownie w nowej rozmowie, czy przenieść na inny model.</string>
     <string name="taskRecordCrashHeldNote">Zablokowane, a nie kontynuowane, ponieważ aplikacja dwukrotnie nieoczekiwanie przestała działać podczas jego tury.</string>
     <string name="taskRecordCrewRefusedNote">Twój pierwszy oficer odczytał raport tego zadania jako odmowę obsługi konta przez dostawcę %1$s. To konto nie przyjmuje nowej pracy załogi, a praca załogi, która już na nim jest, czeka, dopóki go nie wznowisz.</string>
