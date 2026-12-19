@@ -51,7 +51,7 @@ import type { KindWords, TypedWake, WakeFacts, WakeLane } from "./wakes";
 
 /**
  * A captain's reply's files on their way to its task's hand-over folder: each kept copy, and the
- * block that names them as `CrewSteer.crewmateFiles` takes it.
+ * block that names them as `crewmateFiles` (messageHandover.ts) takes it.
  */
 export type ReplyFilesCrossing = { block: string; files: MessageFile[] };
 

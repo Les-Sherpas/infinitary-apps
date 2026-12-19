@@ -95,7 +95,7 @@ export const LEDGER: Ledger = {
     "src/core/orchestrator/crewWebSearch.ts": [
       stands("older", "the routed web search and the provider search switch reach a computer only where its contract has the change that adds them, and a function asked before each search cannot cross the link", 1),
     ],
-    "src/core/orchestrator/crewSteer.ts": [stands("older", "a computer takes a response expectation and hand-over files only where its contract lists the change that adds them", 2), stands("owns", "a file kept for a message is copied to the computer that runs the task", 2)],
+    "src/core/orchestrator/crewSteer.ts": [stands("older", "a computer takes a response expectation only where its contract lists the change that adds it", 1), stands("owns", "a file kept for a message is copied to the computer that runs the task", 1)],
     "src/core/orchestrator/crewSupervisor.ts": [
       stands("one record", "a task on another computer is adopted from the home's record of it, which keeps where it runs", 1),
       stands("owns", "a turn the home's own quit stopped is resumed at the home; a computer that runs a task resumes its own", 1),
@@ -134,6 +134,7 @@ export const LEDGER: Ledger = {
     "src/core/orchestrator/idleAccountHolds.ts": [stands("owns", OWN_SESSION, 1)],
     "src/core/orchestrator/keptApproval.ts": [stands("one record", BRANCH_HOME, 1)],
     "src/core/orchestrator/lostStarts.ts": [stands("link", OUT_OF_REACH, 1)],
+    "src/core/orchestrator/messageHandover.ts": [stands("older", "a computer takes hand-over files only where its contract lists the change that adds them", 1), stands("owns", "a file kept for a message is copied to the computer that runs the task", 1)],
     "src/core/orchestrator/modelReroutes.ts": [stands("link", MOVES, 4)],
     "src/core/orchestrator/moveTellings.ts": [stands("link", MOVES, 1)],
     "src/core/orchestrator/personalRead.ts": [stands("owns", "the personal workspace's version is read on the computer that holds it", 1)],

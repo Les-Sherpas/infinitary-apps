@@ -39,20 +39,14 @@ import { laneOrder } from "./crewTurns";
 import {
   briefedFilesLine,
   briefedPicturesLine,
-  handedFilesLines,
   pendingFilesLine,
   pendingPicturesLine,
   type ReferencedFile,
   referencedFilesLines,
 } from "./handedPictures";
 import { isCaptainGuidance } from "./mergeAuthorization";
-import {
-  HANDOVER_UPDATE_REFUSED,
-  handOverFiles,
-  handOverMore,
-  handoverHost,
-  type PictureHandoverHost,
-} from "./pictureHandover";
+import { crewmateFiles, filesRefusal, pictureHost, pictureSetRefusal } from "./messageHandover";
+import { HANDOVER_UPDATE_REFUSED, handOverFiles, handOverMore } from "./pictureHandover";
 import { noteSend } from "./repairConversations";
 import { reviewHandoffOf } from "./reportWakes";
 import { describeStatus } from "./settleService";
@@ -773,8 +767,8 @@ export class CrewSteer {
         onHeld && ((id) => onHeld(id)),
       );
     const refused =
-      this.pictureSetRefusal(taskId, attachments?.length ?? 0) ??
-      (keptFiles.length > 0 && !this.pictureHost(taskId).receives
+      pictureSetRefusal(this.core, taskId, attachments?.length ?? 0) ??
+      (keptFiles.length > 0 && !pictureHost(this.core, taskId).receives
         ? HANDOVER_UPDATE_REFUSED
         : undefined);
     if (refused) throw new Error(refused);
@@ -832,7 +826,7 @@ export class CrewSteer {
     const keptFiles = crossing.files ?? [];
     this.crossingRows.add(rowId);
     const before = this.handing.get(taskId) ?? Promise.resolve();
-    const host = this.pictureHost(taskId);
+    const host = pictureHost(this.core, taskId);
     const copied = Promise.all([
       more.length > 0
         ? handOverMore(host, more).catch(() => ({ handed: [], missing: more.length }))
@@ -1237,16 +1231,6 @@ export class CrewSteer {
   }
 
   /**
-   * The refusal a message of `count` pictures meets when the task's computer cannot take
-   * those past the ones that ride, for a send to check before it records anything.
-   */
-  pictureSetRefusal(taskId: string, count: number): string | undefined {
-    return count > TURN_IMAGES_MAX && !this.pictureHost(taskId).receives
-      ? HANDOVER_UPDATE_REFUSED
-      : undefined;
-  }
-
-  /**
    * The refusal a steer's pictures meet at the task's computer. A first mate steer naming messages
    * to a task not yet placed sends nothing past the riding count to a computer (`steerInternal`).
    */
@@ -1261,11 +1245,11 @@ export class CrewSteer {
     if (source.asks?.length && this.unplaced(taskId)) return undefined;
     if (
       source.attachedFiles?.some((file) => file.kind === "file") &&
-      !this.pictureHost(taskId).receives
+      !pictureHost(this.core, taskId).receives
     ) {
       return HANDOVER_UPDATE_REFUSED;
     }
-    return this.pictureSetRefusal(taskId, source.attachments?.length ?? 0);
+    return pictureSetRefusal(this.core, taskId, source.attachments?.length ?? 0);
   }
 
   /**
@@ -1279,16 +1263,6 @@ export class CrewSteer {
       record !== undefined &&
       (this.waitsToStart(record) || this.opensNow(record)) &&
       !this.core.tasks.has(taskId)
-    );
-  }
-
-  /** Where a steer's pictures past those that ride are delivered: the task's hand-over folder. */
-  private pictureHost(taskId: string): PictureHandoverHost {
-    return handoverHost(
-      this.core.facts.machineOf(taskId),
-      this.core.options.machines,
-      async (path, name, sha256) =>
-        (await this.core.sessions.deliverHandover(taskId, path, name, sha256)).path,
     );
   }
 
@@ -1535,66 +1509,6 @@ export class CrewSteer {
   }
 
   /**
-   * Why a captain's message with text files cannot reach this task's computer, answered before
-   * the message is accepted: a work computer whose Infinitary takes no hand-over files.
-   */
-  filesRefusal(taskId: string): Error | undefined {
-    const machine = this.core.facts.machineOf(taskId);
-    if (machine === LOCAL_MACHINE_ID) return undefined;
-    const machines = this.core.options.machines;
-    return machines?.sourceFile && machines.takesHandover?.(machine)
-      ? undefined
-      : new Error(
-          "Update Infinitary on the work computer before it can receive this message’s attachments.",
-        );
-  }
-
-  /**
-   * The text files a captain's message hands a task's crewmate, as it reads them (`withPastedFiles`
-   * wrote each full copy here). A task on another computer gets each copy in its hand-over folder
-   * first and reads that path, so its crewmate can open every file whole; a copy that cannot cross
-   * throws.
-   */
-  async crewmateFiles(
-    taskId: string,
-    block: string,
-    kept: readonly MessageFile[],
-  ): Promise<string> {
-    if (kept.length === 0) return block;
-    const textFiles = kept.filter((file) => file.kind === "text");
-    const binaryFiles = kept.filter((file) => file.kind === "file");
-    const referencedFiles = kept.filter(
-      (file): file is Extract<MessageFile, { kind: "reference" }> => file.kind === "reference",
-    );
-    let there = block;
-    if (textFiles.length > 0 && this.core.facts.machineOf(taskId) !== LOCAL_MACHINE_ID) {
-      const refused = this.filesRefusal(taskId);
-      if (refused) throw refused;
-      for (const file of textFiles) {
-        const copy = await this.core.sessions.deliverHandover(
-          taskId,
-          file.path,
-          file.name,
-          file.sha256,
-        );
-        there = there.split(file.path).join(copy.path);
-      }
-    }
-    if (binaryFiles.length > 0) {
-      const refused = this.filesRefusal(taskId);
-      if (refused) throw refused;
-      const { handed, missing } = await handOverFiles(this.pictureHost(taskId), binaryFiles);
-      const lines = handedFilesLines(handed, missing);
-      there = [there, lines].filter(Boolean).join("\n\n");
-    }
-    if (referencedFiles.length > 0) {
-      const lines = referencedFilesLines(referencedFiles, this.core.facts.machineOf(taskId));
-      there = [there, lines].filter(Boolean).join("\n\n");
-    }
-    return there;
-  }
-
-  /**
    * A captain's reply under a card with text, kept, or referenced files, already accepted on its
    * thread: text files on this computer and reference-only replies ride immediately; kept non-text
    * files (on home and work computers alike) and text files to another computer hold the lane
@@ -1617,7 +1531,7 @@ export class CrewSteer {
       (!hasBinary && (!hasText || this.core.facts.machineOf(taskId) === LOCAL_MACHINE_ID))
     ) {
       const withRefs = kept.some((file) => file.kind === "reference")
-        ? await this.crewmateFiles(taskId, block, kept)
+        ? await crewmateFiles(this.core, taskId, block, kept)
         : block;
       await this.steerCrewmate(taskId, reply(withRefs || undefined), "captain", source);
       return;
@@ -1665,7 +1579,10 @@ export class CrewSteer {
       const rowId = await row;
       if (rowId < 0) return;
       try {
-        this.reviseFiles(rowId, await this.crewmateFiles(taskId, crossing.block, crossing.files));
+        this.reviseFiles(
+          rowId,
+          await crewmateFiles(this.core, taskId, crossing.block, crossing.files),
+        );
       } catch (caught) {
         failed(caught instanceof Error ? caught.message : String(caught));
       } finally {
@@ -1734,7 +1651,7 @@ export class CrewSteer {
       const textBlock = files ? withPastedFiles("", files, kept) : "";
       if (attachedFiles) {
         if (attachedFiles.some((file) => !isTurnReferencedFile(file))) {
-          const refused = this.filesRefusal(taskId);
+          const refused = filesRefusal(this.core, taskId);
           if (refused) throw refused;
         }
         kept.push(
@@ -1745,7 +1662,9 @@ export class CrewSteer {
           ),
         );
       }
-      const given = kept.length ? await this.crewmateFiles(taskId, textBlock, kept) : undefined;
+      const given = kept.length
+        ? await crewmateFiles(this.core, taskId, textBlock, kept)
+        : undefined;
       await this.steerCrewmate(
         taskId,
         {

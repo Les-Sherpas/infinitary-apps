@@ -87,6 +87,7 @@ Record the version, selection reasons, files or parts, required platforms or dev
   The outside-data inventory in `src/core/integrations/outsideDataInventory.ts` selects the saved-data and hold-rule inbox tests that exercise retention through the integration service.
   The update over the connection, `src/core/devices/computerConnectionUpdates.ts`, is linked to the four tests that drive it through `tests/helpers/computerUpdateWorld.ts`, three hops away.
   The event outbox and crew hand-over owners, `src/core/helper/sessionHostOutbox.ts` and `src/core/orchestrator/crewHandover.ts`, select their event-ordering, restart, update and file-delivery tests through the session entry points and harnesses.
+  So does a message's hand-over to its task's folder, `src/core/orchestrator/messageHandover.ts`, which the steering and card owners call, to the same file-delivery tests.
   The completion card's checks gate, `src/core/orchestrator/crewmateCardChecks.ts`, selects every test that reaches `CrewmateCards` (`src/core/orchestrator/crewmateCards.ts`), a hub over `TWO_HOP_IMPORTER_CAP`.
   So are the record owners `DevicePairing` keeps behind its own methods, `src/core/devices/pairingSshRecords.ts`, `pairingSystems.ts`, `pairingFarewells.ts` and `pairingWayBack.ts`, each to the tests that drive its record through it.
   The Remote Login, system and farewell owners select both `pairing.test.ts` and `pairingRecords.test.ts`.
