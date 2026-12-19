@@ -35,7 +35,8 @@ export function startHomeCardLinks(options: {
   policy: Pick<ManagedPolicyOwner, "current" | "subscribe">;
   tasks: Pick<TaskService, "get">;
   card: (cardId: string) => Card | undefined;
-  answeredWith: (cardId: string) => { said?: string } | undefined;
+  /** The id of the button that answered a card, `host:`-prefixed for a host step; undefined while it is open. */
+  chosenAction: (cardId: string) => string | undefined;
   homeKey: () => string;
   computerNames: () => string[];
   /** The running build's version; an alpha version (`isAlphaVersion`) reads the share service's alpha open. */
@@ -58,7 +59,13 @@ export function startHomeCardLinks(options: {
     client,
     channel: isAlphaVersion(options.version) ? "alpha" : "stable",
     card: options.card,
-    answeredWith: options.answeredWith,
+    answeredWith: (cardId) => {
+      const action = options.chosenAction(cardId);
+      if (action === undefined) return undefined;
+      const id = action.replace(/^host:/, "");
+      const said = options.card(cardId)?.actions.find((one) => one.id === id)?.label;
+      return said ? { said } : {};
+    },
     consentOn: (card) => {
       const record = card.taskId ? options.tasks.get(card.taskId) : undefined;
       const { allowance, validationDecision } = cardConsents(record?.delivery, card.id);
