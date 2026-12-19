@@ -2,9 +2,15 @@ import { existsSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import { PROBE_FILES } from "../scripts/affected-probes.ts";
+import {
+  HEAVY_RUN_NEEDS,
+  unitRepeatsNeeds,
+  VITEST_RUN_MAX_PROCESSORS,
+} from "../scripts/heavy-run-place.ts";
 import { MAC_UNIT_FILES } from "../scripts/mac-unit-tests.ts";
 import {
   laterParts,
+  localRunNeeds,
   needsPart,
   REACH_PART_FLOOR,
   REACH_PART_SECONDS,
@@ -20,6 +26,7 @@ import {
   runLinuxReach,
   runLocalUnits,
   runRepetitions,
+  SELECTOR_GATES,
   selectLinuxReach,
   selectLocalUnits,
   selectRepeats,
@@ -176,6 +183,76 @@ describe("direct-reader local execution", () => {
     const once = ["tests/generate-self-source.test.ts", "tests/phone-order.test.ts"];
     expect(runLocalUnits({ repeat: [], once, onMac: [] }, "2/2", run, () => {})).toBe(0);
     expect(run).toHaveBeenCalledExactlyOnceWith(repetitionArgs(once, "2/2"));
+  });
+});
+
+// INF-15404: one place holds every round, so it asks for the widest round's memory, which grows with the files.
+describe("the local rounds' place in the load line", () => {
+  const files = (count: number, folder: string) =>
+    Array.from({ length: count }, (_, at) => `tests/${folder}/file-${at}.test.ts`);
+
+  it("asks for the widest round: the direct readers', the selector's own checks' or the edited files'", () => {
+    const readers = {
+      repeat: files(3, "edited"),
+      once: [...SELECTOR_GATES, ...files(40, "readers")],
+      onMac: [],
+    };
+    expect(localRunNeeds(readers)).toEqual(unitRepeatsNeeds(40));
+    const edited = {
+      repeat: files(12, "edited"),
+      once: [...SELECTOR_GATES, ...files(5, "readers")],
+      onMac: [],
+    };
+    expect(localRunNeeds(edited)).toEqual(unitRepeatsNeeds(12));
+    const gates = { repeat: [], once: [...SELECTOR_GATES, ...files(1, "readers")], onMac: [] };
+    expect(localRunNeeds(gates)).toEqual(unitRepeatsNeeds(SELECTOR_GATES.length));
+    expect(localRunNeeds(readers, 1)).toEqual(unitRepeatsNeeds(40, 1));
+  });
+
+  // Peaks on the Mac mini beside the widest round's files and workers: whole runs as the line's end line named them
+  // (INF-15404's own runs, INF-11910's five proof runs and INF-15350's run of 323 direct readers), and one round of one
+  // file that a sampler read the same way. The same 30 files measured 9,802 and 14,300 MiB on two runs, so the band
+  // is as wide as runs of one selection spread.
+  const measured = [
+    { files: 1, workers: 1, peakMib: 4323 },
+    { files: 1, workers: 1, peakMib: 5010 },
+    { files: 1, workers: 1, peakMib: 5079 },
+    { files: 1, workers: 1, peakMib: 7274 },
+    { files: 7, workers: 2, peakMib: 7723 },
+    { files: 8, workers: 2, peakMib: 8975 },
+    { files: 8, workers: 2, peakMib: 9513 },
+    { files: 19, workers: 2, peakMib: 10012 },
+    { files: 30, workers: 2, peakMib: 9802 },
+    { files: 30, workers: 2, peakMib: 14300 },
+    { files: 64, workers: 2, peakMib: 12593 },
+    { files: 323, workers: 2, peakMib: 12898 },
+    { files: 323, workers: 2, peakMib: 15462 },
+  ];
+
+  it.each(measured)(
+    "declares close to the $peakMib MiB a run whose widest round held $files files on $workers workers measured",
+    ({ files, workers, peakMib }) => {
+      const { needs } = unitRepeatsNeeds(files, workers);
+      expect(needs.processors).toBe(workers);
+      expect(needs.memoryMib).toBeGreaterThanOrEqual(peakMib * 0.7);
+      expect(needs.memoryMib).toBeLessThanOrEqual(peakMib * 1.5);
+    },
+  );
+
+  it("grows with the round's files, within 2 processors and the most it names when an outside hold wraps it", () => {
+    const most = HEAVY_RUN_NEEDS["unit-repeats"];
+    expect(most.processors).toBe(VITEST_RUN_MAX_PROCESSORS);
+    for (const workers of [1, 2, 8]) {
+      let last = 0;
+      for (let count = 1; count <= 2000; count++) {
+        const { needs } = unitRepeatsNeeds(count, workers);
+        expect(needs.memoryMib).toBeGreaterThanOrEqual(last);
+        expect(needs.processors).toBeLessThanOrEqual(most.processors);
+        expect(needs.memoryMib).toBeLessThanOrEqual(most.memoryMib);
+        last = needs.memoryMib;
+      }
+    }
+    expect(unitRepeatsNeeds(2000).needs).toEqual(most);
   });
 });
 

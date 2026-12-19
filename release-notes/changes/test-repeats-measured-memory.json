@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "test-repeats-measured-memory",
+      "reason": "Repository's own test command: pnpm test:repeats asks this computer's load line for memory close to what its rounds measured, sized to its widest round, instead of a fixed 3 GiB; nothing in the app changes."
+    }
+  ]
+}

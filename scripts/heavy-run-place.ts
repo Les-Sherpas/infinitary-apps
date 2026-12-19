@@ -91,6 +91,41 @@ export function vitestRunNeeds(
   };
 }
 
+/**
+ * What `pnpm test:repeats` (`scripts/unit-repeats.ts --run`) measured on the 14-core Mac mini, as the line counts it
+ * (summed resident memory of the run's processes, INF-15404): 4.2 to 7.1 GiB for a round of one file on one worker,
+ * 7.5 to 9.8 GiB for 7 to 19 files on two and 9.6 to 15.1 GiB for 30 to 323 files on two, where one selection of 30
+ * files measured 9.6 and 14 GiB on two runs. Vitest's own process and the esbuild service its projects' Vite servers
+ * share hold 2.5 to 4 GiB before any worker and up to 6.3 GiB in a wide round. A worker holds 0.5 to 2.5 GiB after one
+ * file and 2 to 4.5 GiB in a wide round, whose shared workers pass their 2 GiB share inside a file before Vitest
+ * replaces them (`TEST_PROCESS_MEMORY_BYTES`). Integration files start programs of their own, a nested Vitest run of
+ * 4.5 GiB among them. The workers' figures below carry the runner's growth too and lean to the high end of each spread,
+ * since a run past its declaration lets the line admit other runs beside it.
+ */
+const REPEATS_RUNNER_MIB = 4096;
+/** A worker's share after one file, */
+const REPEATS_WORKER_MIB = 1024;
+/** what each doubling of the files it runs adds, */
+const REPEATS_WORKER_DOUBLING_MIB = 1024;
+/** and the most it reaches. */
+const REPEATS_WORKER_MOST_MIB = 5632;
+
+/**
+ * Worker count and load-line needs for `pnpm test:repeats`, which holds one place for every round: its workers as
+ * `vitestRunNeeds` counts them for its widest round of `files`, and memory close to what such a round measured.
+ */
+export function unitRepeatsNeeds(
+  files: number,
+  maxWorkers?: number,
+): { workers: number; needs: HeavyRunNeeds } {
+  const { workers } = vitestRunNeeds(files, maxWorkers);
+  const doublings = Math.log2(Math.max(1, files / workers));
+  const worker = Math.min(REPEATS_WORKER_MOST_MIB, REPEATS_WORKER_MIB + REPEATS_WORKER_DOUBLING_MIB * doublings);
+  // Whole 256 MiB steps, so the line's words name a round figure.
+  const memoryMib = Math.ceil((REPEATS_RUNNER_MIB + workers * worker) / 256) * 256;
+  return { workers, needs: { processors: workers, memoryMib } };
+}
+
 /** INF-2165: local journeys default to two workers; CLI overrides are resolved by Playwright. */
 export const LOCAL_JOURNEY_WORKERS = 2;
 
@@ -147,7 +182,7 @@ export const HEAVY_RUN_NEEDS: Record<HeavyRunKind, HeavyRunNeeds> = {
   phone: phoneRunNeeds(1),
   journeys: journeyRunNeeds(LOCAL_JOURNEY_WORKERS),
   "check-changed": { processors: LOCAL_RUN_MAX_PROCESSORS, memoryMib: 4096 },
-  "unit-repeats": vitestRunNeeds(VITEST_RUN_MAX_PROCESSORS).needs,
+  "unit-repeats": unitRepeatsNeeds(Number.POSITIVE_INFINITY).needs,
   vitest: vitestRunNeeds(VITEST_RUN_MAX_PROCESSORS).needs,
   typecheck: TYPECHECK_NEEDS,
   build: BUILD_NEEDS,
