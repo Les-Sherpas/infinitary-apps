@@ -7229,6 +7229,10 @@
     <string name="settingsKeyboardNoMatch">Żadne polecenie nie pasuje</string>
     <string name="settingsKeyboardNotTyping">Poza pisaniem</string>
     <string name="settingsKeyboardOwn">To już jest jego skrót.</string>
+    <string name="settingsKeyboardPlaceMainMessage">W głównej wiadomości</string>
+    <string name="settingsKeyboardPlaceMessageField">W głównej wiadomości i w odpowiedzi na kartę</string>
+    <string name="settingsKeyboardPlacePanel">%1$s · wszędzie w oknie</string>
+    <string name="settingsKeyboardPlaceWindow">Wszędzie w oknie</string>
     <string name="settingsKeyboardPrefix">Prefiks</string>
     <string name="settingsKeyboardPrefixAlone">%1$s to prefiks; naciśnij klawisz, który po nim następuje</string>
     <string name="settingsKeyboardPrefixCancel">Anuluj</string>
@@ -7271,6 +7275,9 @@
     <string name="settingsKeyboardTypingMarkEnabled">znacznik skrótów literowych włączony</string>
     <string name="settingsKeyboardUnknownCommand">Nie ma go w tej wersji Infinitary. Jego skróty pozostają zapisane dla wersji, która je ma, a tutaj niczego nie uruchamiają.</string>
     <string name="settingsKeyboardUnreadable">Nie udało się odczytać twoich zapisanych skrótów, więc używane są własne skróty Infinitary. Zmiana skrótu je nadpisze.</string>
+    <string name="settingsKeyboardWarningClose">Jedno naciśnięcie tego klawisza może odpowiedzieć na kartę lub ją zamknąć. Może się to zdarzyć także podczas pisania w karcie, jeśli Infinitary nie rozpozna jej pola tekstowego.</string>
+    <string name="settingsKeyboardWarningOption">Gdy ten klawisz stanie się skrótem, %1$s nie będzie już pisać w żadnym polu tekstowym.</string>
+    <string name="settingsKeyboardWarningOptionTypes">%2$s wpisuje „%1$s”, a gdy ten klawisz stanie się skrótem, żadne pole tekstowe nie przyjmie już z niego tego znaku.</string>
     <string name="settingsKeyboardWhereLabel">Gdzie działa skrót %2$s polecenia %1$s</string>
     <string name="settingsLanguage">Język</string>
     <string name="settingsLanguageDefault">%1$s (domyślny)</string>
