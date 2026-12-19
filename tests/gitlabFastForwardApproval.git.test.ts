@@ -27,23 +27,23 @@ import { cpSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { RepoView } from "@shared/repos";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { freshDatabase } from "../../../tests/helpers/database";
-import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { seedDelivery } from "../../../tests/helpers/taskDelivery";
-import { GitLabForge } from "../forge/providers/gitlab/gitlabForge";
-import { appMergeFacts } from "../orchestrator/mergeHostState";
-import { Scheduler } from "../orchestrator/scheduler";
-import { ChangeStore } from "../storage/changeStore";
-import { ScheduleStore } from "../storage/scheduleStore";
-import { seedTask } from "../tasks/seedTask";
-import { TaskService } from "../tasks/taskService";
-import { RepoRegistry } from "../workspace/repoRegistry";
-import { seedProject } from "../workspace/seedProject";
-import { captainMergeCommits } from "./captainMerges";
-import { ProjectFileRules } from "./projectFileRules";
+import { GitLabForge } from "../src/core/forge/providers/gitlab/gitlabForge";
+import { appMergeFacts } from "../src/core/orchestrator/mergeHostState";
+import { Scheduler } from "../src/core/orchestrator/scheduler";
+import { captainMergeCommits } from "../src/core/projectFiles/captainMerges";
+import { ProjectFileRules } from "../src/core/projectFiles/projectFileRules";
+import { ChangeStore } from "../src/core/storage/changeStore";
+import { ScheduleStore } from "../src/core/storage/scheduleStore";
+import { seedTask } from "../src/core/tasks/seedTask";
+import { TaskService } from "../src/core/tasks/taskService";
+import { RepoRegistry } from "../src/core/workspace/repoRegistry";
+import { seedProject } from "../src/core/workspace/seedProject";
+import { freshDatabase } from "./helpers/database";
+import { scratchDir } from "./helpers/scratchDirs";
+import { seedDelivery } from "./helpers/taskDelivery";
 
-vi.mock("../utilityQos", async (importOriginal) =>
-  (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
+vi.mock("../src/core/utilityQos", async (importOriginal) =>
+  (await import("./helpers/unclampedQos")).unclampedQos(importOriginal),
 );
 
 const SETTINGS = ".infinitary/settings.json";
