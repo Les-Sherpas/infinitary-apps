@@ -549,6 +549,7 @@
     <string name="batchesPanelHoldMergeWay">Retenido desde las %1$s: los ajustes de fusión de tu proyecto rechazan esta forma de fusionar</string>
     <string name="batchesPanelHoldRefused">Retenido desde las %2$s: se rechazó la fusión (%1$s)</string>
     <string name="batchesPanelHoldRules">Retenido desde las %1$s: las reglas de rama de tu proyecto rechazan la fusión</string>
+    <string name="batchesPanelHoldUnconfirmed">Retenido desde las %1$s: la fusión no se confirmó donde se aloja tu proyecto, y la solicitud de incorporación de cambios sigue abierta</string>
     <string name="batchesPanelHours">%1$s h %2$s min</string>
     <string name="batchesPanelInQueue">en la cola de fusión</string>
     <string name="batchesPanelLastDay">Último día</string>
@@ -732,6 +733,7 @@
     <string name="batchesPanelWhoRule">Lo retiene una regla donde se aloja tu proyecto, como una revisión obligatoria.</string>
     <string name="batchesPanelWhoSentBack">%1$s sacó los cambios que fallaron y está corrigiendo el resto.</string>
     <string name="batchesPanelWhoStalled">Nada está moviendo este lote: %1$s se detuvo y no hay comprobaciones en curso.</string>
+    <string name="batchesPanelWhoUnconfirmed">Donde se aloja tu proyecto, no se confirmó la fusión. No se volvió a enviar nada: Volver a intentar envía una fusión nueva.</string>
     <string name="batchesReadWords">tus lotes de cambios aprobados</string>
     <string name="bedrockAddressInvalid">Esa dirección no se puede usar: escríbela completa, empezando por https://, sin inicio de sesión, consulta ni #.</string>
     <string name="bedrockAddressMoved">%1$s ahora apunta a un lugar distinto del que aprobaste. Vuelve a iniciar sesión en Amazon Bedrock para aprobarlo.</string>
@@ -7411,6 +7413,8 @@
     <string name="settingsProjectsBatchHeldTitleRule">Lote retenido por una regla donde se aloja tu proyecto</string>
     <string name="settingsProjectsBatchHeldTitleSetting">Lote retenido: un ajuste del proyecto impide la fusión</string>
     <string name="settingsProjectsBatchHeldTitleStalled">Lote retenido: nada lo está moviendo</string>
+    <string name="settingsProjectsBatchHeldTitleUnconfirmed">Lote retenido: su fusión no se confirmó</string>
+    <string name="settingsProjectsBatchHeldUnconfirmed">Retenido desde las %1$s: sus comprobaciones se superaron, pero la fusión no se confirmó donde se aloja el proyecto, y la solicitud de incorporación de cambios sigue abierta allí. No se volvió a enviar nada: Volver a intentar envía una fusión nueva.</string>
     <string name="settingsProjectsBatchHeldWhoApprove">%1$s hizo una corrección. Apruébala para fusionar este lote.</string>
     <string name="settingsProjectsBatchHeldWhoCard">%1$s necesita tu respuesta para seguir.</string>
     <string name="settingsProjectsBatchHeldWhoFixFailed">Las comprobaciones con la corrección de %1$s fallaron. No necesitas hacer nada.</string>

@@ -4487,6 +4487,10 @@
                         "detail": {
                           "type": "string"
                         },
+                        "unconfirmed": {
+                          "type": "boolean",
+                          "const": true
+                        },
                         "notRun": {
                           "type": "array",
                           "items": {
@@ -7045,6 +7049,10 @@
                           },
                           "detail": {
                             "type": "string"
+                          },
+                          "unconfirmed": {
+                            "type": "boolean",
+                            "const": true
                           },
                           "notRun": {
                             "type": "array",
@@ -9975,6 +9983,10 @@
                       "detail": {
                         "type": "string"
                       },
+                      "unconfirmed": {
+                        "type": "boolean",
+                        "const": true
+                      },
                       "notRun": {
                         "type": "array",
                         "items": {
@@ -12422,6 +12434,10 @@
                       "detail": {
                         "type": "string"
                       },
+                      "unconfirmed": {
+                        "type": "boolean",
+                        "const": true
+                      },
                       "notRun": {
                         "type": "array",
                         "items": {
@@ -14579,6 +14595,10 @@
                                       "type": "null"
                                     }
                                   ]
+                                },
+                                "unconfirmed": {
+                                  "type": "boolean",
+                                  "const": true
                                 }
                               },
                               "required": [
@@ -25989,6 +26009,10 @@
                       },
                       "detail": {
                         "type": "string"
+                      },
+                      "unconfirmed": {
+                        "type": "boolean",
+                        "const": true
                       },
                       "notRun": {
                         "type": "array",

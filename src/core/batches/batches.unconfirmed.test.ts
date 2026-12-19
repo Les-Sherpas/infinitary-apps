@@ -83,6 +83,8 @@ describe("a batch merge whose outcome the host did not confirm", () => {
     const detail = BATCH_WORDS.notMerged("GitHub");
     expect(home.open().unconfirmed).toBeUndefined();
     expect(home.open().hold).toMatchObject({ reason: "merge-way", head, detail });
+    // The host's own word that its merge failed is a refusal, so it is never marked unconfirmed.
+    expect(home.open().hold).not.toHaveProperty("unconfirmed");
     expect(home.heard.notes.at(-1)).toEqual(BATCH_WORDS.refused("meter", "#31", detail));
     const told = home.heard.notes.length;
     await home.pass();
@@ -105,6 +107,9 @@ describe("a batch merge whose outcome the host did not confirm", () => {
       reason: "merge-way",
       head,
       detail: BATCH_WORDS.unconfirmed("GitHub"),
+      // The mark the Batches panel and Settings read to say not confirmed, never refused (a
+      // defect found while fixing #1941).
+      unconfirmed: true,
     });
     // The host never answered, so the feed says so and never calls the merge refused.
     expect(home.heard.notes.at(-1)).toEqual(BATCH_WORDS.unanswered("meter", "#31", "GitHub"));

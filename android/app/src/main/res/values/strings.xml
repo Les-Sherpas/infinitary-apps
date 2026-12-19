@@ -534,6 +534,7 @@
     <string name="batchesPanelHoldMergeWay">Held since %1$s: your project\'s merge settings refuse this way to merge</string>
     <string name="batchesPanelHoldRefused">Held since %2$s: the merge was refused (%1$s)</string>
     <string name="batchesPanelHoldRules">Held since %1$s: your project\'s branch rules refuse the merge</string>
+    <string name="batchesPanelHoldUnconfirmed">Held since %1$s: the merge was not confirmed where your project lives, and the pull request is still open</string>
     <string name="batchesPanelHours">%1$sh %2$sm</string>
     <string name="batchesPanelInQueue">in merge queue</string>
     <string name="batchesPanelLastDay">Last day</string>
@@ -701,6 +702,7 @@
     <string name="batchesPanelWhoRule">A rule where your project lives holds it, such as a required review.</string>
     <string name="batchesPanelWhoSentBack">%1$s took out the changes that failed and is fixing the rest.</string>
     <string name="batchesPanelWhoStalled">Nothing is moving this batch: %1$s stopped and no checks are running.</string>
+    <string name="batchesPanelWhoUnconfirmed">Where your project lives, the merge was not confirmed. Nothing was sent again: Try again sends a new merge.</string>
     <string name="batchesReadWords">your batches of approved changes</string>
     <string name="bedrockAddressInvalid">That address cannot be used: write it whole, starting with https://, with no sign-in, query or # in it.</string>
     <string name="bedrockAddressMoved">%1$s now points somewhere other than when you approved it. Sign in to Amazon Bedrock again to approve it.</string>
@@ -7167,6 +7169,8 @@
     <string name="settingsProjectsBatchHeldTitleRule">Batch held by a rule where your project lives</string>
     <string name="settingsProjectsBatchHeldTitleSetting">Batch held: a project setting blocks the merge</string>
     <string name="settingsProjectsBatchHeldTitleStalled">Batch held: nothing is moving it</string>
+    <string name="settingsProjectsBatchHeldTitleUnconfirmed">Batch held: its merge was not confirmed</string>
+    <string name="settingsProjectsBatchHeldUnconfirmed">Held since %1$s: its checks passed, but the merge was not confirmed where the project lives, and the pull request is still open there. Nothing was sent again: Try again sends a new merge.</string>
     <string name="settingsProjectsBatchHeldWhoApprove">%1$s made a fix. Approve it to merge this batch.</string>
     <string name="settingsProjectsBatchHeldWhoCard">%1$s needs your answer to go on.</string>
     <string name="settingsProjectsBatchHeldWhoFixFailed">The checks with %1$s’s fix failed. Nothing is needed from you.</string>

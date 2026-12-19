@@ -471,6 +471,7 @@
 "batchesPanelHoldMergeWay" = "Retenu depuis %1$@ : les réglages de fusion de votre projet refusent ce mode de fusion";
 "batchesPanelHoldRefused" = "Retenu depuis %2$@ : la fusion a été refusée (%1$@)";
 "batchesPanelHoldRules" = "Retenu depuis %1$@ : les règles de branche de votre projet refusent la fusion";
+"batchesPanelHoldUnconfirmed" = "Retenu depuis %1$@ : la fusion n’a pas été confirmée là où votre projet est hébergé, et la demande de tirage est toujours ouverte";
 "batchesPanelHours" = "%1$@ h %2$@ min";
 "batchesPanelInQueue" = "dans la file de fusion";
 "batchesPanelLastDay" = "Dernier jour";
@@ -574,6 +575,7 @@
 "batchesPanelWhoRule" = "Une règle le retient là où votre projet est hébergé, par exemple une revue requise.";
 "batchesPanelWhoSentBack" = "%1$@ a retiré les changements en échec et corrige le reste.";
 "batchesPanelWhoStalled" = "Rien ne fait avancer ce lot : %1$@ s’est arrêté et aucune vérification ne tourne.";
+"batchesPanelWhoUnconfirmed" = "La fusion n’a pas été confirmée là où votre projet est hébergé. Rien n’a été renvoyé : Réessayer envoie une nouvelle fusion.";
 "batchesReadWords" = "vos lots de modifications approuvées";
 "bedrockAddressInvalid" = "Cette adresse ne peut pas être utilisée : écrivez-la en entier, en commençant par https://, sans identifiant, requête ni #.";
 "bedrockAddressMoved" = "%1$@ mène maintenant ailleurs qu’au moment où vous l’avez approuvée. Reconnectez-vous à Amazon Bedrock pour l’approuver.";
@@ -6188,6 +6190,8 @@
 "settingsProjectsBatchHeldTitleRule" = "Lot retenu par une règle là où votre projet est hébergé";
 "settingsProjectsBatchHeldTitleSetting" = "Lot retenu : un réglage du projet bloque la fusion";
 "settingsProjectsBatchHeldTitleStalled" = "Lot retenu : rien ne le fait avancer";
+"settingsProjectsBatchHeldTitleUnconfirmed" = "Lot retenu : sa fusion n’a pas été confirmée";
+"settingsProjectsBatchHeldUnconfirmed" = "Retenu depuis %1$@ : ses vérifications ont réussi, mais la fusion n’a pas été confirmée là où le projet est hébergé, et la demande de tirage y est toujours ouverte. Rien n’a été renvoyé : Réessayer envoie une nouvelle fusion.";
 "settingsProjectsBatchHeldWhoApprove" = "%1$@ a préparé un correctif. Approuvez-le pour fusionner ce lot.";
 "settingsProjectsBatchHeldWhoCard" = "%1$@ a besoin de votre réponse pour continuer.";
 "settingsProjectsBatchHeldWhoFixFailed" = "Les vérifications avec le correctif de %1$@ ont échoué. Vous n’avez rien à faire.";

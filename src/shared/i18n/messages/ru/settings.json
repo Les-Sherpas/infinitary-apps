@@ -1848,6 +1848,8 @@
   "settingsProjectsBatchHeldTitleRule": "Пакет приостановлен правилом там, где размещён ваш проект",
   "settingsProjectsBatchHeldTitleSetting": "Пакет приостановлен: настройка проекта не даёт выполнить слияние",
   "settingsProjectsBatchHeldTitleStalled": "Пакет приостановлен: его никто не двигает",
+  "settingsProjectsBatchHeldTitleUnconfirmed": "Пакет приостановлен: слияние не подтверждено",
+  "settingsProjectsBatchHeldUnconfirmed": "Приостановлен с {since}: проверки пройдены, но там, где размещён проект, слияние не подтвердили, и пул-реквест там всё ещё открыт. Повторно ничего не отправлено: «Повторить» отправит новое слияние.",
   "settingsProjectsBatchHeldWhoApprove": "Задача {key} сделала исправление. Одобрите его, чтобы слить этот пакет.",
   "settingsProjectsBatchHeldWhoCard": "Задаче {key} нужен ваш ответ, чтобы продолжить.",
   "settingsProjectsBatchHeldWhoFixFailed": "Проверки с исправлением {key} не прошли. От вас ничего не нужно.",

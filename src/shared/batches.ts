@@ -145,6 +145,13 @@ export const batchHoldSchema = z.object({
   /** The host's own words for a merge it refused. */
   detail: z.string().optional(),
   /**
+   * The host never said how the merge sent at `head` ended, and its pull request is still
+   * open there (`BATCH_WORDS.unconfirmed`): neither merged nor refused, so the Batches panel
+   * and Settings say the merge was not confirmed. Absent on every other hold, and on one
+   * kept before it was recorded, which reads as refused.
+   */
+  unconfirmed: z.literal(true).optional(),
+  /**
    * The checks of the held version that were cancelled, skipped or still
    * unfinished when last read: none of them ran to an end on its changes.
    * Absent where it is not known: the reading was incomplete, the batch is
@@ -1204,6 +1211,8 @@ export const batchesViewSchema = z.object({
               at: z.number(),
               checks: z.array(z.string()),
               detail: z.string().nullable(),
+              /** The host did not confirm its merge (`BatchHold.unconfirmed`); absent otherwise, and from an older home. */
+              unconfirmed: z.literal(true).optional(),
             })
             .nullable(),
           /** In the host's own merge queue at its version. */

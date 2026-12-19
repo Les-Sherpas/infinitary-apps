@@ -491,6 +491,7 @@ public enum PhoneMessages {
     public static func `batchesPanelHoldMergeWay`(`time`: String) -> String { PhoneWords.format("batchesPanelHoldMergeWay", [`time`]) }
     public static func `batchesPanelHoldRefused`(`detail`: String, `time`: String) -> String { PhoneWords.format("batchesPanelHoldRefused", [`detail`, `time`]) }
     public static func `batchesPanelHoldRules`(`time`: String) -> String { PhoneWords.format("batchesPanelHoldRules", [`time`]) }
+    public static func `batchesPanelHoldUnconfirmed`(`time`: String) -> String { PhoneWords.format("batchesPanelHoldUnconfirmed", [`time`]) }
     public static func `batchesPanelHours`(`hours`: String, `minutes`: String) -> String { PhoneWords.format("batchesPanelHours", [`hours`, `minutes`]) }
     public static func `batchesPanelInQueue`() -> String { PhoneWords.format("batchesPanelInQueue", []) }
     public static func `batchesPanelLastDay`() -> String { PhoneWords.format("batchesPanelLastDay", []) }
@@ -610,6 +611,7 @@ public enum PhoneMessages {
     public static func `batchesPanelWhoRule`() -> String { PhoneWords.format("batchesPanelWhoRule", []) }
     public static func `batchesPanelWhoSentBack`(`key`: String) -> String { PhoneWords.format("batchesPanelWhoSentBack", [`key`]) }
     public static func `batchesPanelWhoStalled`(`key`: String) -> String { PhoneWords.format("batchesPanelWhoStalled", [`key`]) }
+    public static func `batchesPanelWhoUnconfirmed`() -> String { PhoneWords.format("batchesPanelWhoUnconfirmed", []) }
     public static func `batchesReadWords`() -> String { PhoneWords.format("batchesReadWords", []) }
     public static func `bedrockAddressInvalid`() -> String { PhoneWords.format("bedrockAddressInvalid", []) }
     public static func `bedrockAddressMoved`(`host`: String) -> String { PhoneWords.format("bedrockAddressMoved", [`host`]) }
@@ -6437,6 +6439,8 @@ public enum PhoneMessages {
     public static func `settingsProjectsBatchHeldTitleRule`() -> String { PhoneWords.format("settingsProjectsBatchHeldTitleRule", []) }
     public static func `settingsProjectsBatchHeldTitleSetting`() -> String { PhoneWords.format("settingsProjectsBatchHeldTitleSetting", []) }
     public static func `settingsProjectsBatchHeldTitleStalled`() -> String { PhoneWords.format("settingsProjectsBatchHeldTitleStalled", []) }
+    public static func `settingsProjectsBatchHeldTitleUnconfirmed`() -> String { PhoneWords.format("settingsProjectsBatchHeldTitleUnconfirmed", []) }
+    public static func `settingsProjectsBatchHeldUnconfirmed`(`since`: String) -> String { PhoneWords.format("settingsProjectsBatchHeldUnconfirmed", [`since`]) }
     public static func `settingsProjectsBatchHeldWhoApprove`(`key`: String) -> String { PhoneWords.format("settingsProjectsBatchHeldWhoApprove", [`key`]) }
     public static func `settingsProjectsBatchHeldWhoCard`(`key`: String) -> String { PhoneWords.format("settingsProjectsBatchHeldWhoCard", [`key`]) }
     public static func `settingsProjectsBatchHeldWhoFixFailed`(`key`: String) -> String { PhoneWords.format("settingsProjectsBatchHeldWhoFixFailed", [`key`]) }
@@ -8764,6 +8768,7 @@ extension PhoneWords {
         "batchesPanelHoldMergeWay": ["time"],
         "batchesPanelHoldRefused": ["detail", "time"],
         "batchesPanelHoldRules": ["time"],
+        "batchesPanelHoldUnconfirmed": ["time"],
         "batchesPanelHours": ["hours", "minutes"],
         "batchesPanelInQueue": [],
         "batchesPanelLastDay": [],
@@ -8883,6 +8888,7 @@ extension PhoneWords {
         "batchesPanelWhoRule": [],
         "batchesPanelWhoSentBack": ["key"],
         "batchesPanelWhoStalled": ["key"],
+        "batchesPanelWhoUnconfirmed": [],
         "batchesReadWords": [],
         "bedrockAddressInvalid": [],
         "bedrockAddressMoved": ["host"],
@@ -14710,6 +14716,8 @@ extension PhoneWords {
         "settingsProjectsBatchHeldTitleRule": [],
         "settingsProjectsBatchHeldTitleSetting": [],
         "settingsProjectsBatchHeldTitleStalled": [],
+        "settingsProjectsBatchHeldTitleUnconfirmed": [],
+        "settingsProjectsBatchHeldUnconfirmed": ["since"],
         "settingsProjectsBatchHeldWhoApprove": ["key"],
         "settingsProjectsBatchHeldWhoCard": ["key"],
         "settingsProjectsBatchHeldWhoFixFailed": ["key"],

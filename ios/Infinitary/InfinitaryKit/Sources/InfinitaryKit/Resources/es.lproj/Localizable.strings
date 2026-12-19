@@ -471,6 +471,7 @@
 "batchesPanelHoldMergeWay" = "Retenido desde las %1$@: los ajustes de fusión de tu proyecto rechazan esta forma de fusionar";
 "batchesPanelHoldRefused" = "Retenido desde las %2$@: se rechazó la fusión (%1$@)";
 "batchesPanelHoldRules" = "Retenido desde las %1$@: las reglas de rama de tu proyecto rechazan la fusión";
+"batchesPanelHoldUnconfirmed" = "Retenido desde las %1$@: la fusión no se confirmó donde se aloja tu proyecto, y la solicitud de incorporación de cambios sigue abierta";
 "batchesPanelHours" = "%1$@ h %2$@ min";
 "batchesPanelInQueue" = "en la cola de fusión";
 "batchesPanelLastDay" = "Último día";
@@ -574,6 +575,7 @@
 "batchesPanelWhoRule" = "Lo retiene una regla donde se aloja tu proyecto, como una revisión obligatoria.";
 "batchesPanelWhoSentBack" = "%1$@ sacó los cambios que fallaron y está corrigiendo el resto.";
 "batchesPanelWhoStalled" = "Nada está moviendo este lote: %1$@ se detuvo y no hay comprobaciones en curso.";
+"batchesPanelWhoUnconfirmed" = "Donde se aloja tu proyecto, no se confirmó la fusión. No se volvió a enviar nada: Volver a intentar envía una fusión nueva.";
 "batchesReadWords" = "tus lotes de cambios aprobados";
 "bedrockAddressInvalid" = "Esa dirección no se puede usar: escríbela completa, empezando por https://, sin inicio de sesión, consulta ni #.";
 "bedrockAddressMoved" = "%1$@ ahora apunta a un lugar distinto del que aprobaste. Vuelve a iniciar sesión en Amazon Bedrock para aprobarlo.";
@@ -6188,6 +6190,8 @@
 "settingsProjectsBatchHeldTitleRule" = "Lote retenido por una regla donde se aloja tu proyecto";
 "settingsProjectsBatchHeldTitleSetting" = "Lote retenido: un ajuste del proyecto impide la fusión";
 "settingsProjectsBatchHeldTitleStalled" = "Lote retenido: nada lo está moviendo";
+"settingsProjectsBatchHeldTitleUnconfirmed" = "Lote retenido: su fusión no se confirmó";
+"settingsProjectsBatchHeldUnconfirmed" = "Retenido desde las %1$@: sus comprobaciones se superaron, pero la fusión no se confirmó donde se aloja el proyecto, y la solicitud de incorporación de cambios sigue abierta allí. No se volvió a enviar nada: Volver a intentar envía una fusión nueva.";
 "settingsProjectsBatchHeldWhoApprove" = "%1$@ hizo una corrección. Apruébala para fusionar este lote.";
 "settingsProjectsBatchHeldWhoCard" = "%1$@ necesita tu respuesta para seguir.";
 "settingsProjectsBatchHeldWhoFixFailed" = "Las comprobaciones con la corrección de %1$@ fallaron. No necesitas hacer nada.";

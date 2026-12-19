@@ -44,6 +44,7 @@
   "batchesPanelHoldMergeWay": "從 {time} 起暫緩：專案的合併設定不允許這種合併方式",
   "batchesPanelHoldRefused": "從 {time} 起暫緩：合併遭到拒絕（{detail}）",
   "batchesPanelHoldRules": "從 {time} 起暫緩：專案的分支規則拒絕合併",
+  "batchesPanelHoldUnconfirmed": "從 {time} 起暫緩：專案所在處沒有確認合併，pull request 仍然開著",
   "batchesPanelHours": "{hours} 小時 {minutes} 分",
   "batchesPanelInQueue": "在合併佇列中",
   "batchesPanelLastDay": "最近一天",
@@ -211,5 +212,6 @@
   "batchesPanelWhoRule": "專案所在處有一條規則擋下它，例如必要的審查。",
   "batchesPanelWhoSentBack": "{key} 移除了未通過的變更，正在修正其餘部分。",
   "batchesPanelWhoStalled": "沒有任何進展在推動這個批次：{key} 已停下，也沒有檢查在執行。",
+  "batchesPanelWhoUnconfirmed": "專案所在處沒有確認合併。沒有再次傳送任何內容：再試一次會傳送一次新的合併。",
   "batchesReadWords": "你已核准變更的批次"
 }

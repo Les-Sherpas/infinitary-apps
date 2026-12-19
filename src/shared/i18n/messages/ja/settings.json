@@ -1728,6 +1728,8 @@
   "settingsProjectsBatchHeldTitleRule": "プロジェクトの保管先のルールにより一括プルリクエストを保留中",
   "settingsProjectsBatchHeldTitleSetting": "一括プルリクエストを保留中：プロジェクトの設定がマージを止めています",
   "settingsProjectsBatchHeldTitleStalled": "一括プルリクエストを保留中：進めているものはありません",
+  "settingsProjectsBatchHeldTitleUnconfirmed": "一括プルリクエストを保留中：マージが確認されていません",
+  "settingsProjectsBatchHeldUnconfirmed": "{since} から保留中：チェックには合格しましたが、プロジェクトの保管先でマージが確認されておらず、プルリクエストはそこでまだ開いています。何も再送信していません。再試行すると新しいマージを送ります。",
   "settingsProjectsBatchHeldWhoApprove": "{key} が修正しました。承認するとこのバッチがマージされます。",
   "settingsProjectsBatchHeldWhoCard": "{key} が続行するため、あなたの返答が必要です。",
   "settingsProjectsBatchHeldWhoFixFailed": "{key} の修正を含めたチェックが失敗しました。あなたの操作は不要です。",

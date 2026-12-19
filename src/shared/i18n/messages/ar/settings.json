@@ -1928,6 +1928,8 @@
   "settingsProjectsBatchHeldTitleRule": "الدفعة معلّقة بسبب قاعدة حيث يُستضاف مشروعك",
   "settingsProjectsBatchHeldTitleSetting": "الدفعة معلّقة: إعداد في المشروع يمنع الدمج",
   "settingsProjectsBatchHeldTitleStalled": "الدفعة معلّقة: لا شيء يحرّكها",
+  "settingsProjectsBatchHeldTitleUnconfirmed": "الدفعة معلّقة: لم يُؤكَّد دمجها",
+  "settingsProjectsBatchHeldUnconfirmed": "معلّقة منذ {since}: نجحت فحوصاتها، لكن الدمج لم يُؤكَّد حيث يُستضاف المشروع، وطلب السحب ما زال مفتوحًا هناك. لم يُرسل شيء مرة أخرى: إعادة المحاولة ترسل دمجًا جديدًا.",
   "settingsProjectsBatchHeldWhoApprove": "أعدّ {key} تصحيحًا. وافق عليه لدمج هذه الدفعة.",
   "settingsProjectsBatchHeldWhoCard": "يحتاج {key} إلى إجابتك للمتابعة.",
   "settingsProjectsBatchHeldWhoFixFailed": "فشلت الفحوصات مع إصلاح {key}. لا يلزمك فعل شيء.",

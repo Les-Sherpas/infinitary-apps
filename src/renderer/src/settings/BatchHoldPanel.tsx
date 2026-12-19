@@ -109,16 +109,7 @@ export function BatchHoldPanel({
   const report =
     row?.outcomeSummary && crewHolds(state) && state !== "passed" ? row.outcomeSummary : null;
   const since = formatTime(hold.at, { hour: "numeric", minute: "2-digit" });
-  const summary =
-    hold.reason === "checks"
-      ? hold.checks.length === 0 && hold.detail
-        ? BATCH_HOLD_WORDS.notCarried(since, batch.members.length)
-        : BATCH_HOLD_WORDS.checks(since, hold.checks, batch.members.length)
-      : hold.reason === "rules"
-        ? BATCH_HOLD_WORDS.rules(since)
-        : hold.detail
-          ? BATCH_HOLD_WORDS.refused(since, hold.detail)
-          : BATCH_HOLD_WORDS.noWay(since);
+  const summary = BATCH_HOLD_WORDS.summary(hold, since, batch.members.length);
   const answer = async (made: BatchAnswer, words: string) => {
     if (!(await send(made, words))) return;
     setChosen([]);
@@ -246,7 +237,7 @@ export function BatchHoldPanel({
         style={{ display: "flex", flexDirection: "column", gap: "var(--space-1)" }}
       >
         <span style={{ fontSize: "var(--text-sm)", fontWeight: 500, color: "var(--fg-1)" }}>
-          {BATCH_HOLD_WORDS.heldTitle(state)}
+          {BATCH_HOLD_WORDS.heldTitle(state, hold.unconfirmed === true)}
         </span>
         {who && (
           <span data-batch-hold-who style={{ fontSize: "var(--text-sm)", color: "var(--fg-1)" }}>

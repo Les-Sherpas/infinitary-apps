@@ -253,6 +253,8 @@ export function holdSentence(open: Open, hold: HoldState): string {
     case "card":
       return m.batchesPanelWhoCard({ key });
     case "setting":
+      // Before `detail`, which an unconfirmed hold carries too: the host never refused that merge.
+      if (open.hold?.unconfirmed) return m.batchesPanelWhoUnconfirmed();
       return open.hold?.detail ? m.batchesPanelWhoRefused() : m.batchesPanelWhoNoWay();
     case "rule":
       return m.batchesPanelWhoRule();
@@ -360,9 +362,11 @@ export function stateFull(open: Open): string {
     const since = clock(hold.at);
     if (hold.reason === "rules") return m.batchesPanelHoldRules({ time: since });
     if (hold.reason === "merge-way")
-      return hold.detail
-        ? m.batchesPanelHoldRefused({ time: since, detail: hold.detail })
-        : m.batchesPanelHoldMergeWay({ time: since });
+      return hold.unconfirmed
+        ? m.batchesPanelHoldUnconfirmed({ time: since })
+        : hold.detail
+          ? m.batchesPanelHoldRefused({ time: since, detail: hold.detail })
+          : m.batchesPanelHoldMergeWay({ time: since });
     return m.batchesPanelHoldChecks({ time: since });
   }
   switch (stateOf(open)) {

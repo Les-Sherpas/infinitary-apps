@@ -1,7 +1,7 @@
 import { AUTOMATIC_COMPUTER } from "@shared/placement";
 import type { RepoView } from "@shared/repos";
 import { describe, expect, it } from "vitest";
-import { PROJECT_ROW_WORDS, projectRowWords } from "./projectsWords";
+import { BATCH_HOLD_WORDS, PROJECT_ROW_WORDS, projectRowWords } from "./projectsWords";
 
 // INF-1495, the captain's approved direction A: a closed project row says only
 // what differs from a new project. The rows below are the shapes the captain's
@@ -79,5 +79,43 @@ describe("projectRowWords", () => {
       runsOn: null,
     };
     expect(projectRowWords(personal, FOLDER, null)).toEqual([PROJECT_ROW_WORDS.personal]);
+  });
+});
+
+// Intent: a defect found while fixing #1941: Settings titled a batch held because the host never
+// confirmed its merge "a project setting blocks the merge" and said "the merge was refused". It
+// says the merge was not confirmed; a merge the host did refuse keeps the host's words.
+describe("a held batch whose merge the host never confirmed, in Settings", () => {
+  const HEAD = "9f1e2d3c4b5a69788796a5b4c3d2e1f0a9b8c7d6";
+
+  it("says the merge was not confirmed, never refused or blocked by a setting", () => {
+    const hold = {
+      at: 2_000,
+      head: HEAD,
+      reason: "merge-way" as const,
+      checks: [],
+      detail:
+        "GitHub did not confirm the merge and the pull request is still open there. Nothing was sent again: Try again sends a new merge.",
+      unconfirmed: true as const,
+    };
+    expect(BATCH_HOLD_WORDS.heldTitle("setting", true)).toBe(
+      "Batch held: its merge was not confirmed",
+    );
+    expect(BATCH_HOLD_WORDS.summary(hold, "12:03 PM", 2)).toBe(
+      "Held since 12:03 PM: its checks passed, but the merge was not confirmed where the project lives, and the pull request is still open there. Nothing was sent again: Try again sends a new merge.",
+    );
+  });
+
+  it("keeps the host's own words for a merge it refused", () => {
+    const hold = {
+      at: 2_000,
+      head: HEAD,
+      reason: "merge-way" as const,
+      checks: [],
+      detail: "Commits must have verified signatures.",
+    };
+    expect(BATCH_HOLD_WORDS.summary(hold, "12:03 PM", 2)).toBe(
+      "Held since 12:03 PM: the merge was refused where the project lives: Commits must have verified signatures.",
+    );
   });
 });

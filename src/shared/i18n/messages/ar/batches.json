@@ -49,6 +49,7 @@
   "batchesPanelHoldMergeWay": "معلّقة منذ {time}: إعدادات الدمج في مشروعك ترفض طريقة الدمج هذه",
   "batchesPanelHoldRefused": "معلّقة منذ {time}: رُفض الدمج ({detail})",
   "batchesPanelHoldRules": "معلّقة منذ {time}: قواعد الفروع في مشروعك ترفض الدمج",
+  "batchesPanelHoldUnconfirmed": "معلّقة منذ {time}: لم يُؤكَّد الدمج حيث يُستضاف مشروعك، وطلب السحب ما زال مفتوحًا",
   "batchesPanelHours": "{hours} س {minutes} د",
   "batchesPanelInQueue": "في قائمة انتظار الدمج",
   "batchesPanelLastDay": "آخر يوم",
@@ -296,5 +297,6 @@
   "batchesPanelWhoRule": "تُبقيها قاعدة حيث يُستضاف مشروعك معلّقة، مثل مراجعة مطلوبة.",
   "batchesPanelWhoSentBack": "أخرج {key} التغييرات التي فشلت ويصلح الباقي.",
   "batchesPanelWhoStalled": "لا شيء يحرّك هذه الدفعة: توقّف {key} ولا تعمل أي فحوصات.",
+  "batchesPanelWhoUnconfirmed": "لم يُؤكَّد الدمج حيث يُستضاف مشروعك. لم يُرسل شيء مرة أخرى: إعادة المحاولة ترسل دمجًا جديدًا.",
   "batchesReadWords": "دفعاتك من التغييرات المعتمدة"
 }

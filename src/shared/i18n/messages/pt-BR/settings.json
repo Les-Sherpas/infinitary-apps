@@ -1808,6 +1808,8 @@
   "settingsProjectsBatchHeldTitleRule": "Lote retido por uma regra onde seu projeto fica",
   "settingsProjectsBatchHeldTitleSetting": "Lote retido: um ajuste do projeto impede a mesclagem",
   "settingsProjectsBatchHeldTitleStalled": "Lote retido: nada está movendo ele",
+  "settingsProjectsBatchHeldTitleUnconfirmed": "Lote retido: a mesclagem não foi confirmada",
+  "settingsProjectsBatchHeldUnconfirmed": "Retido desde as {since}: as verificações passaram, mas a mesclagem não foi confirmada onde o projeto fica, e a solicitação de pull continua aberta lá. Nada foi enviado de novo: Tentar de novo envia uma nova mesclagem.",
   "settingsProjectsBatchHeldWhoApprove": "{key} fez uma correção. Aprove para mesclar este lote.",
   "settingsProjectsBatchHeldWhoCard": "{key} precisa da sua resposta para continuar.",
   "settingsProjectsBatchHeldWhoFixFailed": "As verificações com a correção de {key} falharam. Você não precisa fazer nada.",

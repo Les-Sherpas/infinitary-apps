@@ -47,6 +47,7 @@
   "batchesPanelHoldMergeWay": "Wstrzymany od {time}: ustawienia scalania twojego projektu nie pozwalają na ten sposób scalania",
   "batchesPanelHoldRefused": "Wstrzymany od {time}: scalenie odrzucono ({detail})",
   "batchesPanelHoldRules": "Wstrzymany od {time}: reguły gałęzi twojego projektu nie pozwalają na scalenie",
+  "batchesPanelHoldUnconfirmed": "Wstrzymany od {time}: tam, gdzie znajduje się twój projekt, nie potwierdzono scalenia, a pull request jest nadal otwarty",
   "batchesPanelHours": "{hours} godz. {minutes} min",
   "batchesPanelInQueue": "w kolejce scalania",
   "batchesPanelLastDay": "Ostatnia doba",
@@ -262,5 +263,6 @@
   "batchesPanelWhoRule": "Blokuje go reguła obowiązująca tam, gdzie znajduje się twój projekt, na przykład wymagana recenzja.",
   "batchesPanelWhoSentBack": "Zadanie {key} wyjęło zmiany, które nie przeszły kontroli, i naprawia resztę.",
   "batchesPanelWhoStalled": "Nic nie posuwa tego pakietu naprzód: zadanie {key} się zatrzymało i żadne kontrole nie trwają.",
+  "batchesPanelWhoUnconfirmed": "Tam, gdzie znajduje się twój projekt, nie potwierdzono scalenia. Niczego nie wysłano ponownie: „Spróbuj ponownie” wyśle nowe scalenie.",
   "batchesReadWords": "twoje pakiety zatwierdzonych zmian"
 }

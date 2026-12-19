@@ -471,6 +471,7 @@
 "batchesPanelHoldMergeWay" = "معلّقة منذ %1$@: إعدادات الدمج في مشروعك ترفض طريقة الدمج هذه";
 "batchesPanelHoldRefused" = "معلّقة منذ %2$@: رُفض الدمج (%1$@)";
 "batchesPanelHoldRules" = "معلّقة منذ %1$@: قواعد الفروع في مشروعك ترفض الدمج";
+"batchesPanelHoldUnconfirmed" = "معلّقة منذ %1$@: لم يُؤكَّد الدمج حيث يُستضاف مشروعك، وطلب السحب ما زال مفتوحًا";
 "batchesPanelHours" = "%1$@ س %2$@ د";
 "batchesPanelInQueue" = "في قائمة انتظار الدمج";
 "batchesPanelLastDay" = "آخر يوم";
@@ -574,6 +575,7 @@
 "batchesPanelWhoRule" = "تُبقيها قاعدة حيث يُستضاف مشروعك معلّقة، مثل مراجعة مطلوبة.";
 "batchesPanelWhoSentBack" = "أخرج %1$@ التغييرات التي فشلت ويصلح الباقي.";
 "batchesPanelWhoStalled" = "لا شيء يحرّك هذه الدفعة: توقّف %1$@ ولا تعمل أي فحوصات.";
+"batchesPanelWhoUnconfirmed" = "لم يُؤكَّد الدمج حيث يُستضاف مشروعك. لم يُرسل شيء مرة أخرى: إعادة المحاولة ترسل دمجًا جديدًا.";
 "batchesReadWords" = "دفعاتك من التغييرات المعتمدة";
 "bedrockAddressInvalid" = "لا يمكن استخدام هذا العنوان: اكتبه كاملًا مبتدئًا بـ https://، دون بيانات دخول أو استعلام أو #.";
 "bedrockAddressMoved" = "يشير %1$@ الآن إلى مكان غير الذي وافقت عليه. سجّل الدخول إلى Amazon Bedrock مجددًا للموافقة عليه.";
@@ -6188,6 +6190,8 @@
 "settingsProjectsBatchHeldTitleRule" = "الدفعة معلّقة بسبب قاعدة حيث يُستضاف مشروعك";
 "settingsProjectsBatchHeldTitleSetting" = "الدفعة معلّقة: إعداد في المشروع يمنع الدمج";
 "settingsProjectsBatchHeldTitleStalled" = "الدفعة معلّقة: لا شيء يحرّكها";
+"settingsProjectsBatchHeldTitleUnconfirmed" = "الدفعة معلّقة: لم يُؤكَّد دمجها";
+"settingsProjectsBatchHeldUnconfirmed" = "معلّقة منذ %1$@: نجحت فحوصاتها، لكن الدمج لم يُؤكَّد حيث يُستضاف المشروع، وطلب السحب ما زال مفتوحًا هناك. لم يُرسل شيء مرة أخرى: إعادة المحاولة ترسل دمجًا جديدًا.";
 "settingsProjectsBatchHeldWhoApprove" = "أعدّ %1$@ تصحيحًا. وافق عليه لدمج هذه الدفعة.";
 "settingsProjectsBatchHeldWhoCard" = "يحتاج %1$@ إلى إجابتك للمتابعة.";
 "settingsProjectsBatchHeldWhoFixFailed" = "فشلت الفحوصات مع إصلاح %1$@. لا يلزمك فعل شيء.";

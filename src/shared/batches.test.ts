@@ -662,6 +662,42 @@ describe("the controls the Batches panel offers", () => {
     expect(controlsOf(repo({ open: open({ merging: merging(4) }) }))).toEqual(["stop"]);
   });
 
+  // Intent: a defect found while fixing #1941: a batch held because the host never confirmed
+  // its merge, its pull request still open, read "the merge was refused" in the details card and
+  // under the batch. It reads as not confirmed; a merge the host did refuse still reads refused.
+  it("says a merge the host never confirmed was not confirmed, never refused", () => {
+    const unconfirmed = open({
+      hold: {
+        reason: "merge-way",
+        at: 2_000,
+        checks: [],
+        detail:
+          "GitHub did not confirm the merge and the pull request is still open there. Nothing was sent again: Try again sends a new merge.",
+        unconfirmed: true,
+      },
+    });
+    expect(stateFull(unconfirmed)).toMatch(
+      /^Held since .+: the merge was not confirmed where your project lives, and the pull request is still open$/,
+    );
+    expect(holdSentence(unconfirmed, "setting")).toBe(
+      "Where your project lives, the merge was not confirmed. Nothing was sent again: Try again sends a new merge.",
+    );
+    const refused = open({
+      hold: {
+        reason: "merge-way",
+        at: 2_000,
+        checks: [],
+        detail: "Commits must have verified signatures.",
+      },
+    });
+    expect(stateFull(refused)).toMatch(
+      /^Held since .+: the merge was refused \(Commits must have verified signatures\.\)$/,
+    );
+    expect(holdSentence(refused, "setting")).toBe(
+      "Where your project lives, the merge was refused.",
+    );
+  });
+
   it("offers Start now and Pause for changes in line, and Start now and Resume while paused", () => {
     expect(controlsOf(repo({ line: [waiting] }))).toEqual(["start-now", "pause"]);
     expect(controlsOf(repo({ line: [waiting], paused: 5_000 }))).toEqual(["start-now", "resume"]);

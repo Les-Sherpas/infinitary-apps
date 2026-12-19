@@ -1768,6 +1768,8 @@
   "settingsProjectsBatchHeldTitleRule": "Batch held by a rule where your project lives",
   "settingsProjectsBatchHeldTitleSetting": "Batch held: a project setting blocks the merge",
   "settingsProjectsBatchHeldTitleStalled": "Batch held: nothing is moving it",
+  "settingsProjectsBatchHeldTitleUnconfirmed": "Batch held: its merge was not confirmed",
+  "settingsProjectsBatchHeldUnconfirmed": "Held since {since}: its checks passed, but the merge was not confirmed where the project lives, and the pull request is still open there. Nothing was sent again: Try again sends a new merge.",
   "settingsProjectsBatchHeldWhoApprove": "{key} made a fix. Approve it to merge this batch.",
   "settingsProjectsBatchHeldWhoCard": "{key} needs your answer to go on.",
   "settingsProjectsBatchHeldWhoFixFailed": "The checks with {key}’s fix failed. Nothing is needed from you.",

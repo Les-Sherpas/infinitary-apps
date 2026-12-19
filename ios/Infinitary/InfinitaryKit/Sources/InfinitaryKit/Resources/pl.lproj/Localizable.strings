@@ -471,6 +471,7 @@
 "batchesPanelHoldMergeWay" = "Wstrzymany od %1$@: ustawienia scalania twojego projektu nie pozwalają na ten sposób scalania";
 "batchesPanelHoldRefused" = "Wstrzymany od %2$@: scalenie odrzucono (%1$@)";
 "batchesPanelHoldRules" = "Wstrzymany od %1$@: reguły gałęzi twojego projektu nie pozwalają na scalenie";
+"batchesPanelHoldUnconfirmed" = "Wstrzymany od %1$@: tam, gdzie znajduje się twój projekt, nie potwierdzono scalenia, a pull request jest nadal otwarty";
 "batchesPanelHours" = "%1$@ godz. %2$@ min";
 "batchesPanelInQueue" = "w kolejce scalania";
 "batchesPanelLastDay" = "Ostatnia doba";
@@ -574,6 +575,7 @@
 "batchesPanelWhoRule" = "Blokuje go reguła obowiązująca tam, gdzie znajduje się twój projekt, na przykład wymagana recenzja.";
 "batchesPanelWhoSentBack" = "Zadanie %1$@ wyjęło zmiany, które nie przeszły kontroli, i naprawia resztę.";
 "batchesPanelWhoStalled" = "Nic nie posuwa tego pakietu naprzód: zadanie %1$@ się zatrzymało i żadne kontrole nie trwają.";
+"batchesPanelWhoUnconfirmed" = "Tam, gdzie znajduje się twój projekt, nie potwierdzono scalenia. Niczego nie wysłano ponownie: „Spróbuj ponownie” wyśle nowe scalenie.";
 "batchesReadWords" = "twoje pakiety zatwierdzonych zmian";
 "bedrockAddressInvalid" = "Tego adresu nie można użyć: wpisz go w całości, zaczynając od https://, bez danych logowania, zapytania i znaku #.";
 "bedrockAddressMoved" = "Adres %1$@ wskazuje teraz inne miejsce niż w chwili, gdy został przez ciebie zatwierdzony. Zaloguj się ponownie do Amazon Bedrock, aby go zatwierdzić.";
@@ -6188,6 +6190,8 @@
 "settingsProjectsBatchHeldTitleRule" = "Pakiet wstrzymany przez regułę tam, gdzie znajduje się twój projekt";
 "settingsProjectsBatchHeldTitleSetting" = "Pakiet wstrzymany: ustawienie projektu blokuje scalenie";
 "settingsProjectsBatchHeldTitleStalled" = "Pakiet wstrzymany: nic go nie posuwa naprzód";
+"settingsProjectsBatchHeldTitleUnconfirmed" = "Pakiet wstrzymany: nie potwierdzono jego scalenia";
+"settingsProjectsBatchHeldUnconfirmed" = "Wstrzymany od %1$@: jego kontrole zostały zaliczone, ale tam, gdzie znajduje się projekt, nie potwierdzono scalenia, a pull request jest tam nadal otwarty. Niczego nie wysłano ponownie: „Spróbuj ponownie” wyśle nowe scalenie.";
 "settingsProjectsBatchHeldWhoApprove" = "Zadanie %1$@ przygotowało poprawkę. Zatwierdź ją, aby scalić ten pakiet.";
 "settingsProjectsBatchHeldWhoCard" = "Zadanie %1$@ potrzebuje twojej odpowiedzi, aby iść dalej.";
 "settingsProjectsBatchHeldWhoFixFailed" = "Kontrole z poprawką z zadania %1$@ nie zostały zaliczone. Nic nie jest potrzebne z twojej strony.";

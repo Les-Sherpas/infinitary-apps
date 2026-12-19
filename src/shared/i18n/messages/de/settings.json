@@ -1768,6 +1768,8 @@
   "settingsProjectsBatchHeldTitleRule": "Bündel angehalten durch eine Regel dort, wo dein Projekt liegt",
   "settingsProjectsBatchHeldTitleSetting": "Bündel angehalten: Eine Projekteinstellung verhindert das Zusammenführen",
   "settingsProjectsBatchHeldTitleStalled": "Bündel angehalten: Nichts bringt es voran",
+  "settingsProjectsBatchHeldTitleUnconfirmed": "Bündel angehalten: Das Zusammenführen wurde nicht bestätigt",
+  "settingsProjectsBatchHeldUnconfirmed": "Seit {since} angehalten: Die Überprüfungen waren erfolgreich, aber das Zusammenführen wurde dort, wo das Projekt liegt, nicht bestätigt, und der Pull Request ist dort noch offen. Nichts wurde erneut gesendet: Erneut versuchen sendet ein neues Zusammenführen.",
   "settingsProjectsBatchHeldWhoApprove": "{key} hat eine Korrektur erstellt. Bestätige sie, um dieses Bündel zusammenzuführen.",
   "settingsProjectsBatchHeldWhoCard": "{key} braucht deine Antwort, um weiterzumachen.",
   "settingsProjectsBatchHeldWhoFixFailed": "Die Überprüfungen mit der Korrektur von {key} sind fehlgeschlagen. Du musst nichts tun.",

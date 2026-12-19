@@ -519,6 +519,7 @@
     <string name="batchesPanelHoldMergeWay">%1$s부터 보류 중: 프로젝트의 병합 설정이 이 병합 방식을 거부해요</string>
     <string name="batchesPanelHoldRefused">%2$s부터 보류 중: 병합이 거부됐어요(%1$s)</string>
     <string name="batchesPanelHoldRules">%1$s부터 보류 중: 프로젝트의 분기 규칙이 병합을 거부해요</string>
+    <string name="batchesPanelHoldUnconfirmed">%1$s부터 보류 중: 프로젝트가 있는 곳에서 병합이 확인되지 않았고 끌어오기 요청이 아직 열려 있어요</string>
     <string name="batchesPanelHours">%1$s시간 %2$s분</string>
     <string name="batchesPanelInQueue">병합 대기열에 있음</string>
     <string name="batchesPanelLastDay">최근 하루</string>
@@ -670,6 +671,7 @@
     <string name="batchesPanelWhoRule">필수 검토 같은 프로젝트가 있는 곳의 규칙이 막고 있어요.</string>
     <string name="batchesPanelWhoSentBack">%1$s이(가) 실패한 변경을 빼고 나머지를 고치고 있습니다.</string>
     <string name="batchesPanelWhoStalled">이 배치를 진행하는 것이 없습니다. %1$s이(가) 멈췄고 실행 중인 검사도 없습니다.</string>
+    <string name="batchesPanelWhoUnconfirmed">프로젝트가 있는 곳에서 병합이 확인되지 않았어요. 아무것도 다시 보내지 않았어요. 다시 시도하면 새 병합을 보내요.</string>
     <string name="batchesReadWords">승인된 변경을 묶은 일괄 끌어오기 요청</string>
     <string name="bedrockAddressInvalid">이 주소는 사용할 수 없습니다. https://로 시작하는 전체 주소를 쓰고 로그인 정보, 쿼리, #은 넣지 마세요.</string>
     <string name="bedrockAddressMoved">%1$s이(가) 승인할 때와 다른 곳을 가리킵니다. 다시 승인하려면 Amazon Bedrock에 다시 로그인하세요.</string>
@@ -6923,6 +6925,8 @@
     <string name="settingsProjectsBatchHeldTitleRule">프로젝트가 있는 곳의 규칙으로 일괄 끌어오기 요청 보류됨</string>
     <string name="settingsProjectsBatchHeldTitleSetting">일괄 끌어오기 요청 보류됨: 프로젝트 설정이 병합을 막아요</string>
     <string name="settingsProjectsBatchHeldTitleStalled">일괄 끌어오기 요청 보류됨: 진행 중인 것이 없어요</string>
+    <string name="settingsProjectsBatchHeldTitleUnconfirmed">일괄 끌어오기 요청 보류됨: 병합이 확인되지 않았어요</string>
+    <string name="settingsProjectsBatchHeldUnconfirmed">%1$s부터 보류 중: 검사는 통과했지만, 프로젝트가 있는 곳에서 병합이 확인되지 않았고 끌어오기 요청이 그곳에서 아직 열려 있어요. 아무것도 다시 보내지 않았어요. 다시 시도하면 새 병합을 보내요.</string>
     <string name="settingsProjectsBatchHeldWhoApprove">%1$s이(가) 수정을 만들었습니다. 승인하면 이 배치가 병합됩니다.</string>
     <string name="settingsProjectsBatchHeldWhoCard">%1$s이(가) 계속하려면 답변이 필요합니다.</string>
     <string name="settingsProjectsBatchHeldWhoFixFailed">%1$s의 수정을 포함한 검사가 실패했습니다. 하실 일은 없습니다.</string>

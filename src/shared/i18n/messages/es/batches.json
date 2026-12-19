@@ -46,6 +46,7 @@
   "batchesPanelHoldMergeWay": "Retenido desde las {time}: los ajustes de fusión de tu proyecto rechazan esta forma de fusionar",
   "batchesPanelHoldRefused": "Retenido desde las {time}: se rechazó la fusión ({detail})",
   "batchesPanelHoldRules": "Retenido desde las {time}: las reglas de rama de tu proyecto rechazan la fusión",
+  "batchesPanelHoldUnconfirmed": "Retenido desde las {time}: la fusión no se confirmó donde se aloja tu proyecto, y la solicitud de incorporación de cambios sigue abierta",
   "batchesPanelHours": "{hours} h {minutes} min",
   "batchesPanelInQueue": "en la cola de fusión",
   "batchesPanelLastDay": "Último día",
@@ -245,5 +246,6 @@
   "batchesPanelWhoRule": "Lo retiene una regla donde se aloja tu proyecto, como una revisión obligatoria.",
   "batchesPanelWhoSentBack": "{key} sacó los cambios que fallaron y está corrigiendo el resto.",
   "batchesPanelWhoStalled": "Nada está moviendo este lote: {key} se detuvo y no hay comprobaciones en curso.",
+  "batchesPanelWhoUnconfirmed": "Donde se aloja tu proyecto, no se confirmó la fusión. No se volvió a enviar nada: Volver a intentar envía una fusión nueva.",
   "batchesReadWords": "tus lotes de cambios aprobados"
 }

@@ -471,6 +471,7 @@
 "batchesPanelHoldMergeWay" = "Held since %1$@: your project's merge settings refuse this way to merge";
 "batchesPanelHoldRefused" = "Held since %2$@: the merge was refused (%1$@)";
 "batchesPanelHoldRules" = "Held since %1$@: your project's branch rules refuse the merge";
+"batchesPanelHoldUnconfirmed" = "Held since %1$@: the merge was not confirmed where your project lives, and the pull request is still open";
 "batchesPanelHours" = "%1$@h %2$@m";
 "batchesPanelInQueue" = "in merge queue";
 "batchesPanelLastDay" = "Last day";
@@ -574,6 +575,7 @@
 "batchesPanelWhoRule" = "A rule where your project lives holds it, such as a required review.";
 "batchesPanelWhoSentBack" = "%1$@ took out the changes that failed and is fixing the rest.";
 "batchesPanelWhoStalled" = "Nothing is moving this batch: %1$@ stopped and no checks are running.";
+"batchesPanelWhoUnconfirmed" = "Where your project lives, the merge was not confirmed. Nothing was sent again: Try again sends a new merge.";
 "batchesReadWords" = "your batches of approved changes";
 "bedrockAddressInvalid" = "That address cannot be used: write it whole, starting with https://, with no sign-in, query or # in it.";
 "bedrockAddressMoved" = "%1$@ now points somewhere other than when you approved it. Sign in to Amazon Bedrock again to approve it.";
@@ -6188,6 +6190,8 @@
 "settingsProjectsBatchHeldTitleRule" = "Batch held by a rule where your project lives";
 "settingsProjectsBatchHeldTitleSetting" = "Batch held: a project setting blocks the merge";
 "settingsProjectsBatchHeldTitleStalled" = "Batch held: nothing is moving it";
+"settingsProjectsBatchHeldTitleUnconfirmed" = "Batch held: its merge was not confirmed";
+"settingsProjectsBatchHeldUnconfirmed" = "Held since %1$@: its checks passed, but the merge was not confirmed where the project lives, and the pull request is still open there. Nothing was sent again: Try again sends a new merge.";
 "settingsProjectsBatchHeldWhoApprove" = "%1$@ made a fix. Approve it to merge this batch.";
 "settingsProjectsBatchHeldWhoCard" = "%1$@ needs your answer to go on.";
 "settingsProjectsBatchHeldWhoFixFailed" = "The checks with %1$@’s fix failed. Nothing is needed from you.";

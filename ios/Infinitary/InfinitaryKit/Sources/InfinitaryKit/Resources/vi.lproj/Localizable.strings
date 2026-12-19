@@ -471,6 +471,7 @@
 "batchesPanelHoldMergeWay" = "Tạm giữ từ %1$@: cài đặt gộp của dự án từ chối cách gộp này";
 "batchesPanelHoldRefused" = "Tạm giữ từ %2$@: lệnh gộp bị từ chối (%1$@)";
 "batchesPanelHoldRules" = "Tạm giữ từ %1$@: quy tắc nhánh của dự án từ chối lệnh gộp";
+"batchesPanelHoldUnconfirmed" = "Tạm giữ từ %1$@: lệnh gộp chưa được xác nhận tại nơi lưu trữ dự án, và pull request vẫn đang mở";
 "batchesPanelHours" = "%1$@ giờ %2$@ phút";
 "batchesPanelInQueue" = "trong hàng chờ gộp";
 "batchesPanelLastDay" = "Ngày qua";
@@ -574,6 +575,7 @@
 "batchesPanelWhoRule" = "Một quy tắc tại nơi lưu trữ dự án đang giữ lô này, chẳng hạn yêu cầu rà soát.";
 "batchesPanelWhoSentBack" = "%1$@ đã rút các thay đổi thất bại ra và đang sửa phần còn lại.";
 "batchesPanelWhoStalled" = "Không có gì đang xử lý lô này: %1$@ đã dừng và không có kiểm tra nào đang chạy.";
+"batchesPanelWhoUnconfirmed" = "Tại nơi lưu trữ dự án, lệnh gộp chưa được xác nhận. Không có gì được gửi lại: nhấn Thử lại để gửi một lần gộp mới.";
 "batchesReadWords" = "các lô thay đổi đã duyệt của bạn";
 "bedrockAddressInvalid" = "Không thể dùng địa chỉ đó: hãy nhập đầy đủ, bắt đầu bằng https://, không có thông tin đăng nhập, chuỗi truy vấn hay dấu #.";
 "bedrockAddressMoved" = "%1$@ hiện trỏ đến một nơi khác với lúc bạn phê duyệt. Hãy đăng nhập lại vào Amazon Bedrock để phê duyệt.";
@@ -6188,6 +6190,8 @@
 "settingsProjectsBatchHeldTitleRule" = "Lô đang tạm giữ do quy tắc tại nơi lưu trữ dự án của bạn";
 "settingsProjectsBatchHeldTitleSetting" = "Lô đang tạm giữ: cài đặt dự án đang chặn việc gộp";
 "settingsProjectsBatchHeldTitleStalled" = "Lô đang tạm giữ: không có gì đang xử lý";
+"settingsProjectsBatchHeldTitleUnconfirmed" = "Lô đang tạm giữ: việc gộp chưa được xác nhận";
+"settingsProjectsBatchHeldUnconfirmed" = "Tạm giữ từ %1$@: các kiểm tra đã đạt, nhưng thao tác gộp chưa được xác nhận tại nơi lưu trữ dự án, và pull request vẫn đang mở ở đó. Không có gì được gửi lại: nhấn Thử lại để gửi một lần gộp mới.";
 "settingsProjectsBatchHeldWhoApprove" = "%1$@ đã tạo bản sửa. Hãy duyệt để gộp lô này.";
 "settingsProjectsBatchHeldWhoCard" = "%1$@ cần câu trả lời của bạn để tiếp tục.";
 "settingsProjectsBatchHeldWhoFixFailed" = "Các bước kiểm tra với bản sửa của %1$@ đã thất bại. Bạn không cần làm gì.";

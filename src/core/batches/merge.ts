@@ -116,7 +116,14 @@ export class BatchMerges {
     const detail = task ? BATCH_WORDS.notMerged(place) : BATCH_WORDS.unconfirmed(place);
     const held = hold(
       { ...record, open: rest },
-      { at: this.host.options.now(), head: open.head, reason: "merge-way", checks: [], detail },
+      {
+        at: this.host.options.now(),
+        head: open.head,
+        reason: "merge-way",
+        checks: [],
+        detail,
+        ...(task ? {} : { unconfirmed: true as const }),
+      },
     );
     this.host.save(repo.id, held.record);
     if (held.fresh)

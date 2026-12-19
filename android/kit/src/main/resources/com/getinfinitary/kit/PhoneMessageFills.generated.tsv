@@ -485,6 +485,7 @@ batchesPanelHoldChecks	time
 batchesPanelHoldMergeWay	time	
 batchesPanelHoldRefused	detail,time	
 batchesPanelHoldRules	time	
+batchesPanelHoldUnconfirmed	time	
 batchesPanelHours	hours,minutes	
 batchesPanelInQueue		
 batchesPanelLastDay		
@@ -604,6 +605,7 @@ batchesPanelWhoRepairing	key
 batchesPanelWhoRule		
 batchesPanelWhoSentBack	key	
 batchesPanelWhoStalled	key	
+batchesPanelWhoUnconfirmed		
 batchesReadWords		
 bedrockAddressInvalid		
 bedrockAddressMoved	host	
@@ -6431,6 +6433,8 @@ settingsProjectsBatchHeldTitleRepairing
 settingsProjectsBatchHeldTitleRule		
 settingsProjectsBatchHeldTitleSetting		
 settingsProjectsBatchHeldTitleStalled		
+settingsProjectsBatchHeldTitleUnconfirmed		
+settingsProjectsBatchHeldUnconfirmed	since	
 settingsProjectsBatchHeldWhoApprove	key	
 settingsProjectsBatchHeldWhoCard	key	
 settingsProjectsBatchHeldWhoFixFailed	key	

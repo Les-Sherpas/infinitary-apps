@@ -519,6 +519,7 @@
     <string name="batchesPanelHoldMergeWay">自 %1$s 起暂缓：项目的合并设置不允许这种合并方式</string>
     <string name="batchesPanelHoldRefused">自 %2$s 起暂缓：合并被拒绝（%1$s）</string>
     <string name="batchesPanelHoldRules">自 %1$s 起暂缓：项目的分支规则拒绝了合并</string>
+    <string name="batchesPanelHoldUnconfirmed">自 %1$s 起暂缓：项目托管处没有确认合并，拉取请求仍然开着</string>
     <string name="batchesPanelHours">%1$s 小时 %2$s 分</string>
     <string name="batchesPanelInQueue">在合并队列中</string>
     <string name="batchesPanelLastDay">最近一天</string>
@@ -670,6 +671,7 @@
     <string name="batchesPanelWhoRule">项目托管处的一条规则暂缓了它，例如必需的审查。</string>
     <string name="batchesPanelWhoSentBack">%1$s 移除了未通过的改动，正在修正其余部分。</string>
     <string name="batchesPanelWhoStalled">没有任何进展在推动这批改动：%1$s 已停下，也没有检查在运行。</string>
+    <string name="batchesPanelWhoUnconfirmed">项目托管处没有确认合并。没有再次发送任何内容：重试会发送一次新的合并。</string>
     <string name="batchesReadWords">你已批准改动的批量拉取请求</string>
     <string name="bedrockAddressInvalid">这个地址无法使用：请写出完整地址，以 https:// 开头，不要包含登录信息、查询或 #。</string>
     <string name="bedrockAddressMoved">%1$s 现在指向的地方与你批准时不同。请重新登录 Amazon Bedrock 来批准它。</string>
@@ -6923,6 +6925,8 @@
     <string name="settingsProjectsBatchHeldTitleRule">这批改动因项目托管处的一条规则而暂缓</string>
     <string name="settingsProjectsBatchHeldTitleSetting">这批改动已暂缓：项目的一项设置阻止了合并</string>
     <string name="settingsProjectsBatchHeldTitleStalled">这批改动已暂缓：没有任何进展</string>
+    <string name="settingsProjectsBatchHeldTitleUnconfirmed">这批改动已暂缓：合并没有得到确认</string>
+    <string name="settingsProjectsBatchHeldUnconfirmed">自 %1$s 起暂缓：检查已通过，但项目托管处没有确认合并，拉取请求在那里仍然开着。没有再次发送任何内容：重试会发送一次新的合并。</string>
     <string name="settingsProjectsBatchHeldWhoApprove">%1$s 做好了修正。批准即可合并这批改动。</string>
     <string name="settingsProjectsBatchHeldWhoCard">%1$s 需要你的回答才能继续。</string>
     <string name="settingsProjectsBatchHeldWhoFixFailed">带着 %1$s 的修复运行的检查失败了。你无需操作。</string>

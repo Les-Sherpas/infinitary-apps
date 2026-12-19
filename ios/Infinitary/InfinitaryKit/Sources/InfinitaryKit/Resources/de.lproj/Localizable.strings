@@ -471,6 +471,7 @@
 "batchesPanelHoldMergeWay" = "Seit %1$@ angehalten: Die Einstellungen deines Projekts erlauben diese Art des Zusammenführens nicht";
 "batchesPanelHoldRefused" = "Seit %2$@ angehalten: Das Zusammenführen wurde abgelehnt (%1$@)";
 "batchesPanelHoldRules" = "Seit %1$@ angehalten: Die Branch-Regeln deines Projekts lehnen das Zusammenführen ab";
+"batchesPanelHoldUnconfirmed" = "Seit %1$@ angehalten: Das Zusammenführen wurde dort, wo dein Projekt liegt, nicht bestätigt, und der Pull Request ist noch offen";
 "batchesPanelHours" = "%1$@ Std. %2$@ Min.";
 "batchesPanelInQueue" = "in der Merge-Warteschlange";
 "batchesPanelLastDay" = "Letzter Tag";
@@ -574,6 +575,7 @@
 "batchesPanelWhoRule" = "Eine Regel dort, wo dein Projekt liegt, hält es an, zum Beispiel ein erforderliches Review.";
 "batchesPanelWhoSentBack" = "%1$@ hat die fehlgeschlagenen Änderungen herausgenommen und korrigiert den Rest.";
 "batchesPanelWhoStalled" = "Nichts bringt dieses Bündel voran: %1$@ hat angehalten, und keine Überprüfungen laufen.";
+"batchesPanelWhoUnconfirmed" = "Dort, wo dein Projekt liegt, wurde das Zusammenführen nicht bestätigt. Nichts wurde erneut gesendet: Erneut versuchen sendet ein neues Zusammenführen.";
 "batchesReadWords" = "deine Bündel freigegebener Änderungen";
 "bedrockAddressInvalid" = "Diese Adresse lässt sich nicht verwenden: Schreib sie vollständig, beginnend mit https://, ohne Anmeldung, Abfrage oder #.";
 "bedrockAddressMoved" = "%1$@ zeigt jetzt an einen anderen Ort als bei deiner Freigabe. Melde dich erneut bei Amazon Bedrock an, um sie freizugeben.";
@@ -6188,6 +6190,8 @@
 "settingsProjectsBatchHeldTitleRule" = "Bündel angehalten durch eine Regel dort, wo dein Projekt liegt";
 "settingsProjectsBatchHeldTitleSetting" = "Bündel angehalten: Eine Projekteinstellung verhindert das Zusammenführen";
 "settingsProjectsBatchHeldTitleStalled" = "Bündel angehalten: Nichts bringt es voran";
+"settingsProjectsBatchHeldTitleUnconfirmed" = "Bündel angehalten: Das Zusammenführen wurde nicht bestätigt";
+"settingsProjectsBatchHeldUnconfirmed" = "Seit %1$@ angehalten: Die Überprüfungen waren erfolgreich, aber das Zusammenführen wurde dort, wo das Projekt liegt, nicht bestätigt, und der Pull Request ist dort noch offen. Nichts wurde erneut gesendet: Erneut versuchen sendet ein neues Zusammenführen.";
 "settingsProjectsBatchHeldWhoApprove" = "%1$@ hat eine Korrektur erstellt. Bestätige sie, um dieses Bündel zusammenzuführen.";
 "settingsProjectsBatchHeldWhoCard" = "%1$@ braucht deine Antwort, um weiterzumachen.";
 "settingsProjectsBatchHeldWhoFixFailed" = "Die Überprüfungen mit der Korrektur von %1$@ sind fehlgeschlagen. Du musst nichts tun.";

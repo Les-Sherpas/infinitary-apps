@@ -471,6 +471,7 @@
 "batchesPanelHoldMergeWay" = "%1$@ から保留中：プロジェクトのマージ設定で、このマージ方法が許可されていません";
 "batchesPanelHoldRefused" = "%2$@ から保留中：マージが拒否されました（%1$@）";
 "batchesPanelHoldRules" = "%1$@ から保留中：プロジェクトのブランチルールによりマージが拒否されています";
+"batchesPanelHoldUnconfirmed" = "%1$@ から保留中：プロジェクトの保管先でマージが確認されておらず、プルリクエストはまだ開いています";
 "batchesPanelHours" = "%1$@時間%2$@分";
 "batchesPanelInQueue" = "マージキュー内";
 "batchesPanelLastDay" = "過去1日";
@@ -574,6 +575,7 @@
 "batchesPanelWhoRule" = "プロジェクトの保管先のルール（必須のレビューなど）により保留されています。";
 "batchesPanelWhoSentBack" = "%1$@ が失敗した変更を外し、残りを修正しています。";
 "batchesPanelWhoStalled" = "このバッチを進めているものはありません。%1$@ は止まっていて、実行中のチェックもありません。";
+"batchesPanelWhoUnconfirmed" = "プロジェクトの保管先でマージが確認されていません。何も再送信していません。再試行すると新しいマージを送ります。";
 "batchesReadWords" = "承認済みの変更をまとめた一括プルリクエスト";
 "bedrockAddressInvalid" = "このアドレスは使えません。https:// から始めて全体を書き、サインイン情報、クエリ、# を含めないでください。";
 "bedrockAddressMoved" = "%1$@ は承認したときとは別の場所を指しています。承認し直すには Amazon Bedrock にもう一度サインインしてください。";
@@ -6188,6 +6190,8 @@
 "settingsProjectsBatchHeldTitleRule" = "プロジェクトの保管先のルールにより一括プルリクエストを保留中";
 "settingsProjectsBatchHeldTitleSetting" = "一括プルリクエストを保留中：プロジェクトの設定がマージを止めています";
 "settingsProjectsBatchHeldTitleStalled" = "一括プルリクエストを保留中：進めているものはありません";
+"settingsProjectsBatchHeldTitleUnconfirmed" = "一括プルリクエストを保留中：マージが確認されていません";
+"settingsProjectsBatchHeldUnconfirmed" = "%1$@ から保留中：チェックには合格しましたが、プロジェクトの保管先でマージが確認されておらず、プルリクエストはそこでまだ開いています。何も再送信していません。再試行すると新しいマージを送ります。";
 "settingsProjectsBatchHeldWhoApprove" = "%1$@ が修正しました。承認するとこのバッチがマージされます。";
 "settingsProjectsBatchHeldWhoCard" = "%1$@ が続行するため、あなたの返答が必要です。";
 "settingsProjectsBatchHeldWhoFixFailed" = "%1$@ の修正を含めたチェックが失敗しました。あなたの操作は不要です。";

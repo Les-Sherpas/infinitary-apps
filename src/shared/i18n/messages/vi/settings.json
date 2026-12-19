@@ -1728,6 +1728,8 @@
   "settingsProjectsBatchHeldTitleRule": "Lô đang tạm giữ do quy tắc tại nơi lưu trữ dự án của bạn",
   "settingsProjectsBatchHeldTitleSetting": "Lô đang tạm giữ: cài đặt dự án đang chặn việc gộp",
   "settingsProjectsBatchHeldTitleStalled": "Lô đang tạm giữ: không có gì đang xử lý",
+  "settingsProjectsBatchHeldTitleUnconfirmed": "Lô đang tạm giữ: việc gộp chưa được xác nhận",
+  "settingsProjectsBatchHeldUnconfirmed": "Tạm giữ từ {since}: các kiểm tra đã đạt, nhưng thao tác gộp chưa được xác nhận tại nơi lưu trữ dự án, và pull request vẫn đang mở ở đó. Không có gì được gửi lại: nhấn Thử lại để gửi một lần gộp mới.",
   "settingsProjectsBatchHeldWhoApprove": "{key} đã tạo bản sửa. Hãy duyệt để gộp lô này.",
   "settingsProjectsBatchHeldWhoCard": "{key} cần câu trả lời của bạn để tiếp tục.",
   "settingsProjectsBatchHeldWhoFixFailed": "Các bước kiểm tra với bản sửa của {key} đã thất bại. Bạn không cần làm gì.",

@@ -519,6 +519,7 @@
     <string name="batchesPanelHoldMergeWay">Tạm giữ từ %1$s: cài đặt gộp của dự án từ chối cách gộp này</string>
     <string name="batchesPanelHoldRefused">Tạm giữ từ %2$s: lệnh gộp bị từ chối (%1$s)</string>
     <string name="batchesPanelHoldRules">Tạm giữ từ %1$s: quy tắc nhánh của dự án từ chối lệnh gộp</string>
+    <string name="batchesPanelHoldUnconfirmed">Tạm giữ từ %1$s: lệnh gộp chưa được xác nhận tại nơi lưu trữ dự án, và pull request vẫn đang mở</string>
     <string name="batchesPanelHours">%1$s giờ %2$s phút</string>
     <string name="batchesPanelInQueue">trong hàng chờ gộp</string>
     <string name="batchesPanelLastDay">Ngày qua</string>
@@ -670,6 +671,7 @@
     <string name="batchesPanelWhoRule">Một quy tắc tại nơi lưu trữ dự án đang giữ lô này, chẳng hạn yêu cầu rà soát.</string>
     <string name="batchesPanelWhoSentBack">%1$s đã rút các thay đổi thất bại ra và đang sửa phần còn lại.</string>
     <string name="batchesPanelWhoStalled">Không có gì đang xử lý lô này: %1$s đã dừng và không có kiểm tra nào đang chạy.</string>
+    <string name="batchesPanelWhoUnconfirmed">Tại nơi lưu trữ dự án, lệnh gộp chưa được xác nhận. Không có gì được gửi lại: nhấn Thử lại để gửi một lần gộp mới.</string>
     <string name="batchesReadWords">các lô thay đổi đã duyệt của bạn</string>
     <string name="bedrockAddressInvalid">Không thể dùng địa chỉ đó: hãy nhập đầy đủ, bắt đầu bằng https://, không có thông tin đăng nhập, chuỗi truy vấn hay dấu #.</string>
     <string name="bedrockAddressMoved">%1$s hiện trỏ đến một nơi khác với lúc bạn phê duyệt. Hãy đăng nhập lại vào Amazon Bedrock để phê duyệt.</string>
@@ -6923,6 +6925,8 @@
     <string name="settingsProjectsBatchHeldTitleRule">Lô đang tạm giữ do quy tắc tại nơi lưu trữ dự án của bạn</string>
     <string name="settingsProjectsBatchHeldTitleSetting">Lô đang tạm giữ: cài đặt dự án đang chặn việc gộp</string>
     <string name="settingsProjectsBatchHeldTitleStalled">Lô đang tạm giữ: không có gì đang xử lý</string>
+    <string name="settingsProjectsBatchHeldTitleUnconfirmed">Lô đang tạm giữ: việc gộp chưa được xác nhận</string>
+    <string name="settingsProjectsBatchHeldUnconfirmed">Tạm giữ từ %1$s: các kiểm tra đã đạt, nhưng thao tác gộp chưa được xác nhận tại nơi lưu trữ dự án, và pull request vẫn đang mở ở đó. Không có gì được gửi lại: nhấn Thử lại để gửi một lần gộp mới.</string>
     <string name="settingsProjectsBatchHeldWhoApprove">%1$s đã tạo bản sửa. Hãy duyệt để gộp lô này.</string>
     <string name="settingsProjectsBatchHeldWhoCard">%1$s cần câu trả lời của bạn để tiếp tục.</string>
     <string name="settingsProjectsBatchHeldWhoFixFailed">Các bước kiểm tra với bản sửa của %1$s đã thất bại. Bạn không cần làm gì.</string>

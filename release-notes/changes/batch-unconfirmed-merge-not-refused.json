@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "batch-unconfirmed-merge-not-refused",
+      "kind": "fix",
+      "title": "A batch whose merge was never confirmed no longer says it was refused",
+      "body": "When the place your project lives takes a batch's merge without confirming it and the pull request stays open, the Batches panel and Settings now say the merge was not confirmed, in your language, instead of saying it was refused or that a project setting blocks it. Try again still sends a new merge.",
+      "area": "projects",
+      "noPicture": "The words show only on a batch held because the place a project lives did not confirm its merge, which a still picture of the app reaches only during such a failure there; the change's own before and after pictures show them.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

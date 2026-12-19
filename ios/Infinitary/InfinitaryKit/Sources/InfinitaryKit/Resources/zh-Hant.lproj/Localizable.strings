@@ -471,6 +471,7 @@
 "batchesPanelHoldMergeWay" = "從 %1$@ 起暫緩：專案的合併設定不允許這種合併方式";
 "batchesPanelHoldRefused" = "從 %2$@ 起暫緩：合併遭到拒絕（%1$@）";
 "batchesPanelHoldRules" = "從 %1$@ 起暫緩：專案的分支規則拒絕合併";
+"batchesPanelHoldUnconfirmed" = "從 %1$@ 起暫緩：專案所在處沒有確認合併，pull request 仍然開著";
 "batchesPanelHours" = "%1$@ 小時 %2$@ 分";
 "batchesPanelInQueue" = "在合併佇列中";
 "batchesPanelLastDay" = "最近一天";
@@ -574,6 +575,7 @@
 "batchesPanelWhoRule" = "專案所在處有一條規則擋下它，例如必要的審查。";
 "batchesPanelWhoSentBack" = "%1$@ 移除了未通過的變更，正在修正其餘部分。";
 "batchesPanelWhoStalled" = "沒有任何進展在推動這個批次：%1$@ 已停下，也沒有檢查在執行。";
+"batchesPanelWhoUnconfirmed" = "專案所在處沒有確認合併。沒有再次傳送任何內容：再試一次會傳送一次新的合併。";
 "batchesReadWords" = "你已核准變更的批次";
 "bedrockAddressInvalid" = "這個位址無法使用：請寫出完整位址，以 https:// 開頭，不要包含登入資訊、查詢或 #。";
 "bedrockAddressMoved" = "%1$@ 現在指向的地方與你核准時不同。請重新登入 Amazon Bedrock 來核准它。";
@@ -6188,6 +6190,8 @@
 "settingsProjectsBatchHeldTitleRule" = "批次因專案所在處的一條規則而暫緩";
 "settingsProjectsBatchHeldTitleSetting" = "批次已暫緩：專案的一項設定擋下了合併";
 "settingsProjectsBatchHeldTitleStalled" = "批次已暫緩：沒有任何進展";
+"settingsProjectsBatchHeldTitleUnconfirmed" = "批次已暫緩：合併沒有得到確認";
+"settingsProjectsBatchHeldUnconfirmed" = "從 %1$@ 起暫緩：檢查已通過，但專案所在處沒有確認合併，pull request 在那裡仍然開著。沒有再次傳送任何內容：再試一次會傳送一次新的合併。";
 "settingsProjectsBatchHeldWhoApprove" = "%1$@ 做好了修正。核准即可合併這個批次。";
 "settingsProjectsBatchHeldWhoCard" = "%1$@ 需要你的回答才能繼續。";
 "settingsProjectsBatchHeldWhoFixFailed" = "帶著 %1$@ 的修正執行的檢查失敗了。你不需要做任何事。";

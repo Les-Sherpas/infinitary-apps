@@ -534,6 +534,7 @@
     <string name="batchesPanelHoldMergeWay">Seit %1$s angehalten: Die Einstellungen deines Projekts erlauben diese Art des Zusammenführens nicht</string>
     <string name="batchesPanelHoldRefused">Seit %2$s angehalten: Das Zusammenführen wurde abgelehnt (%1$s)</string>
     <string name="batchesPanelHoldRules">Seit %1$s angehalten: Die Branch-Regeln deines Projekts lehnen das Zusammenführen ab</string>
+    <string name="batchesPanelHoldUnconfirmed">Seit %1$s angehalten: Das Zusammenführen wurde dort, wo dein Projekt liegt, nicht bestätigt, und der Pull Request ist noch offen</string>
     <string name="batchesPanelHours">%1$s Std. %2$s Min.</string>
     <string name="batchesPanelInQueue">in der Merge-Warteschlange</string>
     <string name="batchesPanelLastDay">Letzter Tag</string>
@@ -701,6 +702,7 @@
     <string name="batchesPanelWhoRule">Eine Regel dort, wo dein Projekt liegt, hält es an, zum Beispiel ein erforderliches Review.</string>
     <string name="batchesPanelWhoSentBack">%1$s hat die fehlgeschlagenen Änderungen herausgenommen und korrigiert den Rest.</string>
     <string name="batchesPanelWhoStalled">Nichts bringt dieses Bündel voran: %1$s hat angehalten, und keine Überprüfungen laufen.</string>
+    <string name="batchesPanelWhoUnconfirmed">Dort, wo dein Projekt liegt, wurde das Zusammenführen nicht bestätigt. Nichts wurde erneut gesendet: Erneut versuchen sendet ein neues Zusammenführen.</string>
     <string name="batchesReadWords">deine Bündel freigegebener Änderungen</string>
     <string name="bedrockAddressInvalid">Diese Adresse lässt sich nicht verwenden: Schreib sie vollständig, beginnend mit https://, ohne Anmeldung, Abfrage oder #.</string>
     <string name="bedrockAddressMoved">%1$s zeigt jetzt an einen anderen Ort als bei deiner Freigabe. Melde dich erneut bei Amazon Bedrock an, um sie freizugeben.</string>
@@ -7167,6 +7169,8 @@
     <string name="settingsProjectsBatchHeldTitleRule">Bündel angehalten durch eine Regel dort, wo dein Projekt liegt</string>
     <string name="settingsProjectsBatchHeldTitleSetting">Bündel angehalten: Eine Projekteinstellung verhindert das Zusammenführen</string>
     <string name="settingsProjectsBatchHeldTitleStalled">Bündel angehalten: Nichts bringt es voran</string>
+    <string name="settingsProjectsBatchHeldTitleUnconfirmed">Bündel angehalten: Das Zusammenführen wurde nicht bestätigt</string>
+    <string name="settingsProjectsBatchHeldUnconfirmed">Seit %1$s angehalten: Die Überprüfungen waren erfolgreich, aber das Zusammenführen wurde dort, wo das Projekt liegt, nicht bestätigt, und der Pull Request ist dort noch offen. Nichts wurde erneut gesendet: Erneut versuchen sendet ein neues Zusammenführen.</string>
     <string name="settingsProjectsBatchHeldWhoApprove">%1$s hat eine Korrektur erstellt. Bestätige sie, um dieses Bündel zusammenzuführen.</string>
     <string name="settingsProjectsBatchHeldWhoCard">%1$s braucht deine Antwort, um weiterzumachen.</string>
     <string name="settingsProjectsBatchHeldWhoFixFailed">Die Überprüfungen mit der Korrektur von %1$s sind fehlgeschlagen. Du musst nichts tun.</string>

@@ -471,6 +471,7 @@
 "batchesPanelHoldMergeWay" = "Retido desde as %1$@: os ajustes de mesclagem do seu projeto recusam esta forma de mesclar";
 "batchesPanelHoldRefused" = "Retido desde as %2$@: a mesclagem foi recusada (%1$@)";
 "batchesPanelHoldRules" = "Retido desde as %1$@: as regras de branch do seu projeto recusam a mesclagem";
+"batchesPanelHoldUnconfirmed" = "Retido desde as %1$@: a mesclagem não foi confirmada onde seu projeto fica, e a solicitação de pull continua aberta";
 "batchesPanelHours" = "%1$@ h %2$@ min";
 "batchesPanelInQueue" = "na fila de mesclagem";
 "batchesPanelLastDay" = "Último dia";
@@ -574,6 +575,7 @@
 "batchesPanelWhoRule" = "Uma regra onde seu projeto fica o retém, como uma revisão obrigatória.";
 "batchesPanelWhoSentBack" = "%1$@ tirou as alterações que falharam e está corrigindo o resto.";
 "batchesPanelWhoStalled" = "Nada está movendo este lote: %1$@ parou e nenhuma verificação está rodando.";
+"batchesPanelWhoUnconfirmed" = "Onde seu projeto fica, a mesclagem não foi confirmada. Nada foi enviado de novo: Tentar de novo envia uma nova mesclagem.";
 "batchesReadWords" = "seus lotes de alterações aprovadas";
 "bedrockAddressInvalid" = "Esse endereço não pode ser usado: escreva-o inteiro, começando com https://, sem login, consulta ou #.";
 "bedrockAddressMoved" = "%1$@ agora aponta para um lugar diferente de quando você o aprovou. Faça login no Amazon Bedrock de novo para aprová-lo.";
@@ -6188,6 +6190,8 @@
 "settingsProjectsBatchHeldTitleRule" = "Lote retido por uma regra onde seu projeto fica";
 "settingsProjectsBatchHeldTitleSetting" = "Lote retido: um ajuste do projeto impede a mesclagem";
 "settingsProjectsBatchHeldTitleStalled" = "Lote retido: nada está movendo ele";
+"settingsProjectsBatchHeldTitleUnconfirmed" = "Lote retido: a mesclagem não foi confirmada";
+"settingsProjectsBatchHeldUnconfirmed" = "Retido desde as %1$@: as verificações passaram, mas a mesclagem não foi confirmada onde o projeto fica, e a solicitação de pull continua aberta lá. Nada foi enviado de novo: Tentar de novo envia uma nova mesclagem.";
 "settingsProjectsBatchHeldWhoApprove" = "%1$@ fez uma correção. Aprove para mesclar este lote.";
 "settingsProjectsBatchHeldWhoCard" = "%1$@ precisa da sua resposta para continuar.";
 "settingsProjectsBatchHeldWhoFixFailed" = "As verificações com a correção de %1$@ falharam. Você não precisa fazer nada.";

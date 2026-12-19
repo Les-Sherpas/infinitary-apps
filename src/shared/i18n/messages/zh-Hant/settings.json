@@ -1728,6 +1728,8 @@
   "settingsProjectsBatchHeldTitleRule": "批次因專案所在處的一條規則而暫緩",
   "settingsProjectsBatchHeldTitleSetting": "批次已暫緩：專案的一項設定擋下了合併",
   "settingsProjectsBatchHeldTitleStalled": "批次已暫緩：沒有任何進展",
+  "settingsProjectsBatchHeldTitleUnconfirmed": "批次已暫緩：合併沒有得到確認",
+  "settingsProjectsBatchHeldUnconfirmed": "從 {since} 起暫緩：檢查已通過，但專案所在處沒有確認合併，pull request 在那裡仍然開著。沒有再次傳送任何內容：再試一次會傳送一次新的合併。",
   "settingsProjectsBatchHeldWhoApprove": "{key} 做好了修正。核准即可合併這個批次。",
   "settingsProjectsBatchHeldWhoCard": "{key} 需要你的回答才能繼續。",
   "settingsProjectsBatchHeldWhoFixFailed": "帶著 {key} 的修正執行的檢查失敗了。你不需要做任何事。",

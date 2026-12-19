@@ -5549,6 +5549,8 @@
   {"said":{"m":"settingsProjectsBatchHeldTitleRule"},"words":"Batch held by a rule where your project lives"},
   {"said":{"m":"settingsProjectsBatchHeldTitleSetting"},"words":"Batch held: a project setting blocks the merge"},
   {"said":{"m":"settingsProjectsBatchHeldTitleStalled"},"words":"Batch held: nothing is moving it"},
+  {"said":{"m":"settingsProjectsBatchHeldTitleUnconfirmed"},"words":"Batch held: its merge was not confirmed"},
+  {"said":{"m":"settingsProjectsBatchHeldUnconfirmed","a":{"since":"‹since›"}},"words":"Held since ‹since›: its checks passed, but the merge was not confirmed where the project lives, and the pull request is still open there. Nothing was sent again: Try again sends a new merge."},
   {"said":{"m":"settingsProjectsBatchHeldWhoApprove","a":{"key":"‹key›"}},"words":"‹key› made a fix. Approve it to merge this batch."},
   {"said":{"m":"settingsProjectsBatchHeldWhoCard","a":{"key":"‹key›"}},"words":"‹key› needs your answer to go on."},
   {"said":{"m":"settingsProjectsBatchHeldWhoFixFailed","a":{"key":"‹key›"}},"words":"The checks with ‹key›’s fix failed. Nothing is needed from you."},

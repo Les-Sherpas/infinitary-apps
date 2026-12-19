@@ -190277,6 +190277,73 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Batch held: nothing is moving it`;
   }
+  function settingsProjectsBatchHeldTitleUnconfirmed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الدفعة معلّقة: لم يُؤكَّد دمجها`;
+      case "de":
+        return `Bündel angehalten: Das Zusammenführen wurde nicht bestätigt`;
+      case "es":
+        return `Lote retenido: su fusión no se confirmó`;
+      case "fr":
+        return `Lot retenu : sa fusion n’a pas été confirmée`;
+      case "ja":
+        return `一括プルリクエストを保留中：マージが確認されていません`;
+      case "ko":
+        return `일괄 끌어오기 요청 보류됨: 병합이 확인되지 않았어요`;
+      case "pl":
+        return `Pakiet wstrzymany: nie potwierdzono jego scalenia`;
+      case "pt-BR":
+        return `Lote retido: a mesclagem não foi confirmada`;
+      case "ru":
+        return `Пакет приостановлен: слияние не подтверждено`;
+      case "vi":
+        return `Lô đang tạm giữ: việc gộp chưa được xác nhận`;
+      case "zh-Hans":
+        return `这批改动已暂缓：合并没有得到确认`;
+      case "zh-Hant":
+        return `批次已暫緩：合併沒有得到確認`;
+      case "en-XA":
+        return `[Ɓáţçĥ ĥéļð: îţš ɱéŕĝé ŵáš ñöţ çöñƒîŕɱéð ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Batch held: its merge was not confirmed‬`;
+    }
+    return `Batch held: its merge was not confirmed`;
+  }
+  function settingsProjectsBatchHeldUnconfirmed(input2) {
+    const since = input2.since;
+    switch (currentLanguage()) {
+      case "ar":
+        return `معلّقة منذ ${since}: نجحت فحوصاتها، لكن الدمج لم يُؤكَّد حيث يُستضاف المشروع، وطلب السحب ما زال مفتوحًا هناك. لم يُرسل شيء مرة أخرى: إعادة المحاولة ترسل دمجًا جديدًا.`;
+      case "de":
+        return `Seit ${since} angehalten: Die Überprüfungen waren erfolgreich, aber das Zusammenführen wurde dort, wo das Projekt liegt, nicht bestätigt, und der Pull Request ist dort noch offen. Nichts wurde erneut gesendet: Erneut versuchen sendet ein neues Zusammenführen.`;
+      case "es":
+        return `Retenido desde las ${since}: sus comprobaciones se superaron, pero la fusión no se confirmó donde se aloja el proyecto, y la solicitud de incorporación de cambios sigue abierta allí. No se volvió a enviar nada: Volver a intentar envía una fusión nueva.`;
+      case "fr":
+        return `Retenu depuis ${since} : ses vérifications ont réussi, mais la fusion n’a pas été confirmée là où le projet est hébergé, et la demande de tirage y est toujours ouverte. Rien n’a été renvoyé : Réessayer envoie une nouvelle fusion.`;
+      case "ja":
+        return `${since} から保留中：チェックには合格しましたが、プロジェクトの保管先でマージが確認されておらず、プルリクエストはそこでまだ開いています。何も再送信していません。再試行すると新しいマージを送ります。`;
+      case "ko":
+        return `${since}부터 보류 중: 검사는 통과했지만, 프로젝트가 있는 곳에서 병합이 확인되지 않았고 끌어오기 요청이 그곳에서 아직 열려 있어요. 아무것도 다시 보내지 않았어요. 다시 시도하면 새 병합을 보내요.`;
+      case "pl":
+        return `Wstrzymany od ${since}: jego kontrole zostały zaliczone, ale tam, gdzie znajduje się projekt, nie potwierdzono scalenia, a pull request jest tam nadal otwarty. Niczego nie wysłano ponownie: „Spróbuj ponownie” wyśle nowe scalenie.`;
+      case "pt-BR":
+        return `Retido desde as ${since}: as verificações passaram, mas a mesclagem não foi confirmada onde o projeto fica, e a solicitação de pull continua aberta lá. Nada foi enviado de novo: Tentar de novo envia uma nova mesclagem.`;
+      case "ru":
+        return `Приостановлен с ${since}: проверки пройдены, но там, где размещён проект, слияние не подтвердили, и пул-реквест там всё ещё открыт. Повторно ничего не отправлено: «Повторить» отправит новое слияние.`;
+      case "vi":
+        return `Tạm giữ từ ${since}: các kiểm tra đã đạt, nhưng thao tác gộp chưa được xác nhận tại nơi lưu trữ dự án, và pull request vẫn đang mở ở đó. Không có gì được gửi lại: nhấn Thử lại để gửi một lần gộp mới.`;
+      case "zh-Hans":
+        return `自 ${since} 起暂缓：检查已通过，但项目托管处没有确认合并，拉取请求在那里仍然开着。没有再次发送任何内容：重试会发送一次新的合并。`;
+      case "zh-Hant":
+        return `從 ${since} 起暫緩：檢查已通過，但專案所在處沒有確認合併，pull request 在那裡仍然開著。沒有再次傳送任何內容：再試一次會傳送一次新的合併。`;
+      case "en-XA":
+        return `[Ĥéļð šîñçé ${since}: îţš çĥéçķš þáššéð, ƀûţ ţĥé ɱéŕĝé ŵáš ñöţ çöñƒîŕɱéð ŵĥéŕé ţĥé þŕöĵéçţ ļîṽéš, áñð ţĥé þûļļ ŕéǫûéšţ îš šţîļļ öþéñ ţĥéŕé. Ñöţĥîñĝ ŵáš šéñţ áĝáîñ: Ţŕý áĝáîñ šéñðš á ñéŵ ɱéŕĝé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Held since ‬${since}‮: its checks passed, but the merge was not confirmed where the project lives, and the pull request is still open there. Nothing was sent again: Try again sends a new merge.‬`;
+    }
+    return `Held since ${since}: its checks passed, but the merge was not confirmed where the project lives, and the pull request is still open there. Nothing was sent again: Try again sends a new merge.`;
+  }
   function settingsProjectsBatchHeldWhoApprove(input2) {
     const key = input2.key;
     switch (currentLanguage()) {
@@ -260098,6 +260165,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsProjectsBatchHeldTitleRule,
     settingsProjectsBatchHeldTitleSetting,
     settingsProjectsBatchHeldTitleStalled,
+    settingsProjectsBatchHeldTitleUnconfirmed,
+    settingsProjectsBatchHeldUnconfirmed,
     settingsProjectsBatchHeldWhoApprove,
     settingsProjectsBatchHeldWhoCard,
     settingsProjectsBatchHeldWhoFixFailed,
@@ -266984,6 +267053,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsProjectsBatchHeldTitleRule": [],
     "settingsProjectsBatchHeldTitleSetting": [],
     "settingsProjectsBatchHeldTitleStalled": [],
+    "settingsProjectsBatchHeldTitleUnconfirmed": [],
+    "settingsProjectsBatchHeldUnconfirmed": ["since"],
     "settingsProjectsBatchHeldWhoApprove": ["key"],
     "settingsProjectsBatchHeldWhoCard": ["key"],
     "settingsProjectsBatchHeldWhoFixFailed": ["key"],
@@ -280137,6 +280208,13 @@ ${FRAME_KEYBOARD_SCRIPT}
     /** The host's own words for a merge it refused. */
     detail: string().optional(),
     /**
+     * The host never said how the merge sent at `head` ended, and its pull request is still
+     * open there (`BATCH_WORDS.unconfirmed`): neither merged nor refused, so the Batches panel
+     * and Settings say the merge was not confirmed. Absent on every other hold, and on one
+     * kept before it was recorded, which reads as refused.
+     */
+    unconfirmed: literal(true).optional(),
+    /**
      * The checks of the held version that were cancelled, skipped or still
      * unfinished when last read: none of them ran to an end on its changes.
      * Absent where it is not known: the reading was incomplete, the batch is
@@ -280609,7 +280687,9 @@ ${FRAME_KEYBOARD_SCRIPT}
             reason: _enum(["checks", "merge-way", "rules"]),
             at: number(),
             checks: array(string()),
-            detail: string().nullable()
+            detail: string().nullable(),
+            /** The host did not confirm its merge (`BatchHold.unconfirmed`); absent otherwise, and from an older home. */
+            unconfirmed: literal(true).optional()
           }).nullable(),
           /** In the host's own merge queue at its version. */
           queued: boolean(),

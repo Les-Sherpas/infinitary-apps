@@ -44,6 +44,7 @@
   "batchesPanelHoldMergeWay": "自 {time} 起暂缓：项目的合并设置不允许这种合并方式",
   "batchesPanelHoldRefused": "自 {time} 起暂缓：合并被拒绝（{detail}）",
   "batchesPanelHoldRules": "自 {time} 起暂缓：项目的分支规则拒绝了合并",
+  "batchesPanelHoldUnconfirmed": "自 {time} 起暂缓：项目托管处没有确认合并，拉取请求仍然开着",
   "batchesPanelHours": "{hours} 小时 {minutes} 分",
   "batchesPanelInQueue": "在合并队列中",
   "batchesPanelLastDay": "最近一天",
@@ -211,5 +212,6 @@
   "batchesPanelWhoRule": "项目托管处的一条规则暂缓了它，例如必需的审查。",
   "batchesPanelWhoSentBack": "{key} 移除了未通过的改动，正在修正其余部分。",
   "batchesPanelWhoStalled": "没有任何进展在推动这批改动：{key} 已停下，也没有检查在运行。",
+  "batchesPanelWhoUnconfirmed": "项目托管处没有确认合并。没有再次发送任何内容：重试会发送一次新的合并。",
   "batchesReadWords": "你已批准改动的批量拉取请求"
 }

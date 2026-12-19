@@ -44,6 +44,7 @@
   "batchesPanelHoldMergeWay": "{time} から保留中：プロジェクトのマージ設定で、このマージ方法が許可されていません",
   "batchesPanelHoldRefused": "{time} から保留中：マージが拒否されました（{detail}）",
   "batchesPanelHoldRules": "{time} から保留中：プロジェクトのブランチルールによりマージが拒否されています",
+  "batchesPanelHoldUnconfirmed": "{time} から保留中：プロジェクトの保管先でマージが確認されておらず、プルリクエストはまだ開いています",
   "batchesPanelHours": "{hours}時間{minutes}分",
   "batchesPanelInQueue": "マージキュー内",
   "batchesPanelLastDay": "過去1日",
@@ -211,5 +212,6 @@
   "batchesPanelWhoRule": "プロジェクトの保管先のルール（必須のレビューなど）により保留されています。",
   "batchesPanelWhoSentBack": "{key} が失敗した変更を外し、残りを修正しています。",
   "batchesPanelWhoStalled": "このバッチを進めているものはありません。{key} は止まっていて、実行中のチェックもありません。",
+  "batchesPanelWhoUnconfirmed": "プロジェクトの保管先でマージが確認されていません。何も再送信していません。再試行すると新しいマージを送ります。",
   "batchesReadWords": "承認済みの変更をまとめた一括プルリクエスト"
 }

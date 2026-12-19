@@ -1728,6 +1728,8 @@
   "settingsProjectsBatchHeldTitleRule": "这批改动因项目托管处的一条规则而暂缓",
   "settingsProjectsBatchHeldTitleSetting": "这批改动已暂缓：项目的一项设置阻止了合并",
   "settingsProjectsBatchHeldTitleStalled": "这批改动已暂缓：没有任何进展",
+  "settingsProjectsBatchHeldTitleUnconfirmed": "这批改动已暂缓：合并没有得到确认",
+  "settingsProjectsBatchHeldUnconfirmed": "自 {since} 起暂缓：检查已通过，但项目托管处没有确认合并，拉取请求在那里仍然开着。没有再次发送任何内容：重试会发送一次新的合并。",
   "settingsProjectsBatchHeldWhoApprove": "{key} 做好了修正。批准即可合并这批改动。",
   "settingsProjectsBatchHeldWhoCard": "{key} 需要你的回答才能继续。",
   "settingsProjectsBatchHeldWhoFixFailed": "带着 {key} 的修复运行的检查失败了。你无需操作。",

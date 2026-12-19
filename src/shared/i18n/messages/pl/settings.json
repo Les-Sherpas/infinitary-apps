@@ -1848,6 +1848,8 @@
   "settingsProjectsBatchHeldTitleRule": "Pakiet wstrzymany przez regułę tam, gdzie znajduje się twój projekt",
   "settingsProjectsBatchHeldTitleSetting": "Pakiet wstrzymany: ustawienie projektu blokuje scalenie",
   "settingsProjectsBatchHeldTitleStalled": "Pakiet wstrzymany: nic go nie posuwa naprzód",
+  "settingsProjectsBatchHeldTitleUnconfirmed": "Pakiet wstrzymany: nie potwierdzono jego scalenia",
+  "settingsProjectsBatchHeldUnconfirmed": "Wstrzymany od {since}: jego kontrole zostały zaliczone, ale tam, gdzie znajduje się projekt, nie potwierdzono scalenia, a pull request jest tam nadal otwarty. Niczego nie wysłano ponownie: „Spróbuj ponownie” wyśle nowe scalenie.",
   "settingsProjectsBatchHeldWhoApprove": "Zadanie {key} przygotowało poprawkę. Zatwierdź ją, aby scalić ten pakiet.",
   "settingsProjectsBatchHeldWhoCard": "Zadanie {key} potrzebuje twojej odpowiedzi, aby iść dalej.",
   "settingsProjectsBatchHeldWhoFixFailed": "Kontrole z poprawką z zadania {key} nie zostały zaliczone. Nic nie jest potrzebne z twojej strony.",

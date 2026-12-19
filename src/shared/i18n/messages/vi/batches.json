@@ -44,6 +44,7 @@
   "batchesPanelHoldMergeWay": "Tạm giữ từ {time}: cài đặt gộp của dự án từ chối cách gộp này",
   "batchesPanelHoldRefused": "Tạm giữ từ {time}: lệnh gộp bị từ chối ({detail})",
   "batchesPanelHoldRules": "Tạm giữ từ {time}: quy tắc nhánh của dự án từ chối lệnh gộp",
+  "batchesPanelHoldUnconfirmed": "Tạm giữ từ {time}: lệnh gộp chưa được xác nhận tại nơi lưu trữ dự án, và pull request vẫn đang mở",
   "batchesPanelHours": "{hours} giờ {minutes} phút",
   "batchesPanelInQueue": "trong hàng chờ gộp",
   "batchesPanelLastDay": "Ngày qua",
@@ -211,5 +212,6 @@
   "batchesPanelWhoRule": "Một quy tắc tại nơi lưu trữ dự án đang giữ lô này, chẳng hạn yêu cầu rà soát.",
   "batchesPanelWhoSentBack": "{key} đã rút các thay đổi thất bại ra và đang sửa phần còn lại.",
   "batchesPanelWhoStalled": "Không có gì đang xử lý lô này: {key} đã dừng và không có kiểm tra nào đang chạy.",
+  "batchesPanelWhoUnconfirmed": "Tại nơi lưu trữ dự án, lệnh gộp chưa được xác nhận. Không có gì được gửi lại: nhấn Thử lại để gửi một lần gộp mới.",
   "batchesReadWords": "các lô thay đổi đã duyệt của bạn"
 }

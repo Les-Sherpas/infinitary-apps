@@ -564,6 +564,7 @@
     <string name="batchesPanelHoldMergeWay">Приостановлен с %1$s: настройки слияния вашего проекта не разрешают такой способ слияния</string>
     <string name="batchesPanelHoldRefused">Приостановлен с %2$s: слияние отклонено (%1$s)</string>
     <string name="batchesPanelHoldRules">Приостановлен с %1$s: правила веток вашего проекта не разрешают слияние</string>
+    <string name="batchesPanelHoldUnconfirmed">Приостановлен с %1$s: там, где размещён ваш проект, слияние не подтверждено, и пул-реквест всё ещё открыт</string>
     <string name="batchesPanelHours">%1$s ч %2$s мин</string>
     <string name="batchesPanelInQueue">в очереди слияния</string>
     <string name="batchesPanelLastDay">Последние сутки</string>
@@ -763,6 +764,7 @@
     <string name="batchesPanelWhoRule">Его задерживает правило там, где размещён ваш проект, например обязательное ревью.</string>
     <string name="batchesPanelWhoSentBack">Задача %1$s убрала непройденные изменения и исправляет остальное.</string>
     <string name="batchesPanelWhoStalled">Этот пакет никто не двигает: задача %1$s остановилась, и проверки не выполняются.</string>
+    <string name="batchesPanelWhoUnconfirmed">Там, где размещён ваш проект, слияние не подтвердили. Повторно ничего не отправлено: «Повторить» отправит новое слияние.</string>
     <string name="batchesReadWords">ваши пакеты одобренных изменений</string>
     <string name="bedrockAddressInvalid">Этот адрес нельзя использовать: напишите его полностью, начиная с https://, без данных для входа, параметров запроса и символа #.</string>
     <string name="bedrockAddressMoved">Адрес %1$s теперь указывает не туда, куда указывал, когда вы его одобрили. Снова войдите в Amazon Bedrock, чтобы одобрить его.</string>
@@ -7655,6 +7657,8 @@
     <string name="settingsProjectsBatchHeldTitleRule">Пакет приостановлен правилом там, где размещён ваш проект</string>
     <string name="settingsProjectsBatchHeldTitleSetting">Пакет приостановлен: настройка проекта не даёт выполнить слияние</string>
     <string name="settingsProjectsBatchHeldTitleStalled">Пакет приостановлен: его никто не двигает</string>
+    <string name="settingsProjectsBatchHeldTitleUnconfirmed">Пакет приостановлен: слияние не подтверждено</string>
+    <string name="settingsProjectsBatchHeldUnconfirmed">Приостановлен с %1$s: проверки пройдены, но там, где размещён проект, слияние не подтвердили, и пул-реквест там всё ещё открыт. Повторно ничего не отправлено: «Повторить» отправит новое слияние.</string>
     <string name="settingsProjectsBatchHeldWhoApprove">Задача %1$s сделала исправление. Одобрите его, чтобы слить этот пакет.</string>
     <string name="settingsProjectsBatchHeldWhoCard">Задаче %1$s нужен ваш ответ, чтобы продолжить.</string>
     <string name="settingsProjectsBatchHeldWhoFixFailed">Проверки с исправлением %1$s не прошли. От вас ничего не нужно.</string>

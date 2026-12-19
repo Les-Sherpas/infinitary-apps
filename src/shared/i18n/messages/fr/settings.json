@@ -1808,6 +1808,8 @@
   "settingsProjectsBatchHeldTitleRule": "Lot retenu par une règle là où votre projet est hébergé",
   "settingsProjectsBatchHeldTitleSetting": "Lot retenu : un réglage du projet bloque la fusion",
   "settingsProjectsBatchHeldTitleStalled": "Lot retenu : rien ne le fait avancer",
+  "settingsProjectsBatchHeldTitleUnconfirmed": "Lot retenu : sa fusion n’a pas été confirmée",
+  "settingsProjectsBatchHeldUnconfirmed": "Retenu depuis {since} : ses vérifications ont réussi, mais la fusion n’a pas été confirmée là où le projet est hébergé, et la demande de tirage y est toujours ouverte. Rien n’a été renvoyé : Réessayer envoie une nouvelle fusion.",
   "settingsProjectsBatchHeldWhoApprove": "{key} a préparé un correctif. Approuvez-le pour fusionner ce lot.",
   "settingsProjectsBatchHeldWhoCard": "{key} a besoin de votre réponse pour continuer.",
   "settingsProjectsBatchHeldWhoFixFailed": "Les vérifications avec le correctif de {key} ont échoué. Vous n’avez rien à faire.",

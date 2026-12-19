@@ -549,6 +549,7 @@
     <string name="batchesPanelHoldMergeWay">Retenu depuis %1$s : les réglages de fusion de votre projet refusent ce mode de fusion</string>
     <string name="batchesPanelHoldRefused">Retenu depuis %2$s : la fusion a été refusée (%1$s)</string>
     <string name="batchesPanelHoldRules">Retenu depuis %1$s : les règles de branche de votre projet refusent la fusion</string>
+    <string name="batchesPanelHoldUnconfirmed">Retenu depuis %1$s : la fusion n’a pas été confirmée là où votre projet est hébergé, et la demande de tirage est toujours ouverte</string>
     <string name="batchesPanelHours">%1$s h %2$s min</string>
     <string name="batchesPanelInQueue">dans la file de fusion</string>
     <string name="batchesPanelLastDay">Dernier jour</string>
@@ -732,6 +733,7 @@
     <string name="batchesPanelWhoRule">Une règle le retient là où votre projet est hébergé, par exemple une revue requise.</string>
     <string name="batchesPanelWhoSentBack">%1$s a retiré les changements en échec et corrige le reste.</string>
     <string name="batchesPanelWhoStalled">Rien ne fait avancer ce lot : %1$s s’est arrêté et aucune vérification ne tourne.</string>
+    <string name="batchesPanelWhoUnconfirmed">La fusion n’a pas été confirmée là où votre projet est hébergé. Rien n’a été renvoyé : Réessayer envoie une nouvelle fusion.</string>
     <string name="batchesReadWords">vos lots de modifications approuvées</string>
     <string name="bedrockAddressInvalid">Cette adresse ne peut pas être utilisée : écrivez-la en entier, en commençant par https://, sans identifiant, requête ni #.</string>
     <string name="bedrockAddressMoved">%1$s mène maintenant ailleurs qu’au moment où vous l’avez approuvée. Reconnectez-vous à Amazon Bedrock pour l’approuver.</string>
@@ -7411,6 +7413,8 @@
     <string name="settingsProjectsBatchHeldTitleRule">Lot retenu par une règle là où votre projet est hébergé</string>
     <string name="settingsProjectsBatchHeldTitleSetting">Lot retenu : un réglage du projet bloque la fusion</string>
     <string name="settingsProjectsBatchHeldTitleStalled">Lot retenu : rien ne le fait avancer</string>
+    <string name="settingsProjectsBatchHeldTitleUnconfirmed">Lot retenu : sa fusion n’a pas été confirmée</string>
+    <string name="settingsProjectsBatchHeldUnconfirmed">Retenu depuis %1$s : ses vérifications ont réussi, mais la fusion n’a pas été confirmée là où le projet est hébergé, et la demande de tirage y est toujours ouverte. Rien n’a été renvoyé : Réessayer envoie une nouvelle fusion.</string>
     <string name="settingsProjectsBatchHeldWhoApprove">%1$s a préparé un correctif. Approuvez-le pour fusionner ce lot.</string>
     <string name="settingsProjectsBatchHeldWhoCard">%1$s a besoin de votre réponse pour continuer.</string>
     <string name="settingsProjectsBatchHeldWhoFixFailed">Les vérifications avec le correctif de %1$s ont échoué. Vous n’avez rien à faire.</string>

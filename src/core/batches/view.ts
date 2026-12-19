@@ -178,6 +178,7 @@ function repoView(
                 at: open.hold.at,
                 checks: open.hold.checks,
                 detail: open.hold.detail ?? null,
+                ...(open.hold.unconfirmed ? { unconfirmed: true as const } : {}),
               }
             : null,
           queued: open.queued === open.head,

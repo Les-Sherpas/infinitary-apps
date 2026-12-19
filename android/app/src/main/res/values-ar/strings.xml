@@ -594,6 +594,7 @@
     <string name="batchesPanelHoldMergeWay">معلّقة منذ %1$s: إعدادات الدمج في مشروعك ترفض طريقة الدمج هذه</string>
     <string name="batchesPanelHoldRefused">معلّقة منذ %2$s: رُفض الدمج (%1$s)</string>
     <string name="batchesPanelHoldRules">معلّقة منذ %1$s: قواعد الفروع في مشروعك ترفض الدمج</string>
+    <string name="batchesPanelHoldUnconfirmed">معلّقة منذ %1$s: لم يُؤكَّد الدمج حيث يُستضاف مشروعك، وطلب السحب ما زال مفتوحًا</string>
     <string name="batchesPanelHours">%1$s س %2$s د</string>
     <string name="batchesPanelInQueue">في قائمة انتظار الدمج</string>
     <string name="batchesPanelLastDay">آخر يوم</string>
@@ -825,6 +826,7 @@
     <string name="batchesPanelWhoRule">تُبقيها قاعدة حيث يُستضاف مشروعك معلّقة، مثل مراجعة مطلوبة.</string>
     <string name="batchesPanelWhoSentBack">أخرج %1$s التغييرات التي فشلت ويصلح الباقي.</string>
     <string name="batchesPanelWhoStalled">لا شيء يحرّك هذه الدفعة: توقّف %1$s ولا تعمل أي فحوصات.</string>
+    <string name="batchesPanelWhoUnconfirmed">لم يُؤكَّد الدمج حيث يُستضاف مشروعك. لم يُرسل شيء مرة أخرى: إعادة المحاولة ترسل دمجًا جديدًا.</string>
     <string name="batchesReadWords">دفعاتك من التغييرات المعتمدة</string>
     <string name="bedrockAddressInvalid">لا يمكن استخدام هذا العنوان: اكتبه كاملًا مبتدئًا بـ https://، دون بيانات دخول أو استعلام أو #.</string>
     <string name="bedrockAddressMoved">يشير %1$s الآن إلى مكان غير الذي وافقت عليه. سجّل الدخول إلى Amazon Bedrock مجددًا للموافقة عليه.</string>
@@ -8143,6 +8145,8 @@
     <string name="settingsProjectsBatchHeldTitleRule">الدفعة معلّقة بسبب قاعدة حيث يُستضاف مشروعك</string>
     <string name="settingsProjectsBatchHeldTitleSetting">الدفعة معلّقة: إعداد في المشروع يمنع الدمج</string>
     <string name="settingsProjectsBatchHeldTitleStalled">الدفعة معلّقة: لا شيء يحرّكها</string>
+    <string name="settingsProjectsBatchHeldTitleUnconfirmed">الدفعة معلّقة: لم يُؤكَّد دمجها</string>
+    <string name="settingsProjectsBatchHeldUnconfirmed">معلّقة منذ %1$s: نجحت فحوصاتها، لكن الدمج لم يُؤكَّد حيث يُستضاف المشروع، وطلب السحب ما زال مفتوحًا هناك. لم يُرسل شيء مرة أخرى: إعادة المحاولة ترسل دمجًا جديدًا.</string>
     <string name="settingsProjectsBatchHeldWhoApprove">أعدّ %1$s تصحيحًا. وافق عليه لدمج هذه الدفعة.</string>
     <string name="settingsProjectsBatchHeldWhoCard">يحتاج %1$s إلى إجابتك للمتابعة.</string>
     <string name="settingsProjectsBatchHeldWhoFixFailed">فشلت الفحوصات مع إصلاح %1$s. لا يلزمك فعل شيء.</string>

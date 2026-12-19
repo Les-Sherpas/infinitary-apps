@@ -564,6 +564,7 @@
     <string name="batchesPanelHoldMergeWay">Wstrzymany od %1$s: ustawienia scalania twojego projektu nie pozwalają na ten sposób scalania</string>
     <string name="batchesPanelHoldRefused">Wstrzymany od %2$s: scalenie odrzucono (%1$s)</string>
     <string name="batchesPanelHoldRules">Wstrzymany od %1$s: reguły gałęzi twojego projektu nie pozwalają na scalenie</string>
+    <string name="batchesPanelHoldUnconfirmed">Wstrzymany od %1$s: tam, gdzie znajduje się twój projekt, nie potwierdzono scalenia, a pull request jest nadal otwarty</string>
     <string name="batchesPanelHours">%1$s godz. %2$s min</string>
     <string name="batchesPanelInQueue">w kolejce scalania</string>
     <string name="batchesPanelLastDay">Ostatnia doba</string>
@@ -763,6 +764,7 @@
     <string name="batchesPanelWhoRule">Blokuje go reguła obowiązująca tam, gdzie znajduje się twój projekt, na przykład wymagana recenzja.</string>
     <string name="batchesPanelWhoSentBack">Zadanie %1$s wyjęło zmiany, które nie przeszły kontroli, i naprawia resztę.</string>
     <string name="batchesPanelWhoStalled">Nic nie posuwa tego pakietu naprzód: zadanie %1$s się zatrzymało i żadne kontrole nie trwają.</string>
+    <string name="batchesPanelWhoUnconfirmed">Tam, gdzie znajduje się twój projekt, nie potwierdzono scalenia. Niczego nie wysłano ponownie: „Spróbuj ponownie” wyśle nowe scalenie.</string>
     <string name="batchesReadWords">twoje pakiety zatwierdzonych zmian</string>
     <string name="bedrockAddressInvalid">Tego adresu nie można użyć: wpisz go w całości, zaczynając od https://, bez danych logowania, zapytania i znaku #.</string>
     <string name="bedrockAddressMoved">Adres %1$s wskazuje teraz inne miejsce niż w chwili, gdy został przez ciebie zatwierdzony. Zaloguj się ponownie do Amazon Bedrock, aby go zatwierdzić.</string>
@@ -7655,6 +7657,8 @@
     <string name="settingsProjectsBatchHeldTitleRule">Pakiet wstrzymany przez regułę tam, gdzie znajduje się twój projekt</string>
     <string name="settingsProjectsBatchHeldTitleSetting">Pakiet wstrzymany: ustawienie projektu blokuje scalenie</string>
     <string name="settingsProjectsBatchHeldTitleStalled">Pakiet wstrzymany: nic go nie posuwa naprzód</string>
+    <string name="settingsProjectsBatchHeldTitleUnconfirmed">Pakiet wstrzymany: nie potwierdzono jego scalenia</string>
+    <string name="settingsProjectsBatchHeldUnconfirmed">Wstrzymany od %1$s: jego kontrole zostały zaliczone, ale tam, gdzie znajduje się projekt, nie potwierdzono scalenia, a pull request jest tam nadal otwarty. Niczego nie wysłano ponownie: „Spróbuj ponownie” wyśle nowe scalenie.</string>
     <string name="settingsProjectsBatchHeldWhoApprove">Zadanie %1$s przygotowało poprawkę. Zatwierdź ją, aby scalić ten pakiet.</string>
     <string name="settingsProjectsBatchHeldWhoCard">Zadanie %1$s potrzebuje twojej odpowiedzi, aby iść dalej.</string>
     <string name="settingsProjectsBatchHeldWhoFixFailed">Kontrole z poprawką z zadania %1$s nie zostały zaliczone. Nic nie jest potrzebne z twojej strony.</string>

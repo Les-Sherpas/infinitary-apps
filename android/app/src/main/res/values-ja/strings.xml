@@ -519,6 +519,7 @@
     <string name="batchesPanelHoldMergeWay">%1$s から保留中：プロジェクトのマージ設定で、このマージ方法が許可されていません</string>
     <string name="batchesPanelHoldRefused">%2$s から保留中：マージが拒否されました（%1$s）</string>
     <string name="batchesPanelHoldRules">%1$s から保留中：プロジェクトのブランチルールによりマージが拒否されています</string>
+    <string name="batchesPanelHoldUnconfirmed">%1$s から保留中：プロジェクトの保管先でマージが確認されておらず、プルリクエストはまだ開いています</string>
     <string name="batchesPanelHours">%1$s時間%2$s分</string>
     <string name="batchesPanelInQueue">マージキュー内</string>
     <string name="batchesPanelLastDay">過去1日</string>
@@ -670,6 +671,7 @@
     <string name="batchesPanelWhoRule">プロジェクトの保管先のルール（必須のレビューなど）により保留されています。</string>
     <string name="batchesPanelWhoSentBack">%1$s が失敗した変更を外し、残りを修正しています。</string>
     <string name="batchesPanelWhoStalled">このバッチを進めているものはありません。%1$s は止まっていて、実行中のチェックもありません。</string>
+    <string name="batchesPanelWhoUnconfirmed">プロジェクトの保管先でマージが確認されていません。何も再送信していません。再試行すると新しいマージを送ります。</string>
     <string name="batchesReadWords">承認済みの変更をまとめた一括プルリクエスト</string>
     <string name="bedrockAddressInvalid">このアドレスは使えません。https:// から始めて全体を書き、サインイン情報、クエリ、# を含めないでください。</string>
     <string name="bedrockAddressMoved">%1$s は承認したときとは別の場所を指しています。承認し直すには Amazon Bedrock にもう一度サインインしてください。</string>
@@ -6923,6 +6925,8 @@
     <string name="settingsProjectsBatchHeldTitleRule">プロジェクトの保管先のルールにより一括プルリクエストを保留中</string>
     <string name="settingsProjectsBatchHeldTitleSetting">一括プルリクエストを保留中：プロジェクトの設定がマージを止めています</string>
     <string name="settingsProjectsBatchHeldTitleStalled">一括プルリクエストを保留中：進めているものはありません</string>
+    <string name="settingsProjectsBatchHeldTitleUnconfirmed">一括プルリクエストを保留中：マージが確認されていません</string>
+    <string name="settingsProjectsBatchHeldUnconfirmed">%1$s から保留中：チェックには合格しましたが、プロジェクトの保管先でマージが確認されておらず、プルリクエストはそこでまだ開いています。何も再送信していません。再試行すると新しいマージを送ります。</string>
     <string name="settingsProjectsBatchHeldWhoApprove">%1$s が修正しました。承認するとこのバッチがマージされます。</string>
     <string name="settingsProjectsBatchHeldWhoCard">%1$s が続行するため、あなたの返答が必要です。</string>
     <string name="settingsProjectsBatchHeldWhoFixFailed">%1$s の修正を含めたチェックが失敗しました。あなたの操作は不要です。</string>

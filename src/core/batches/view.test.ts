@@ -171,6 +171,39 @@ describe("batches.list", () => {
     ).toBeUndefined();
   });
 
+  // Intent: a defect found while fixing #1941: the Batches panel called a merge the host never
+  // confirmed refused, because `batches.list` gave it nothing but the hold's English words.
+  it("passes on that the host never confirmed a held batch's merge", () => {
+    const open = RECORD.open as NonNullable<BatchRecord["open"]>;
+    const detail =
+      "GitHub did not confirm the merge and the pull request is still open there. Nothing was sent again: Try again sends a new merge.";
+    const held = (unconfirmed: boolean): BatchRecord => ({
+      ...RECORD,
+      open: {
+        ...open,
+        hold: {
+          reason: "merge-way",
+          head: HEAD,
+          checks: [],
+          at: NOW - 240_000,
+          detail,
+          ...(unconfirmed ? { unconfirmed: true as const } : {}),
+        },
+      },
+    });
+    const [unconfirmed] = batchesView(sources([{ ...METER, batch: held(true) }])).repos;
+    expect(unconfirmed?.open?.hold).toEqual({
+      reason: "merge-way",
+      checks: [],
+      at: NOW - 240_000,
+      detail,
+      unconfirmed: true,
+    });
+    // A hold kept before the mark was recorded carries the same words and is not marked.
+    const [older] = batchesView(sources([{ ...METER, batch: held(false) }])).repos;
+    expect(older?.open?.hold).not.toHaveProperty("unconfirmed");
+  });
+
   // Intent: INF-9159's captain ask to update the Batches panel: expose per-change waiting-line
   // practice state and held-snapshot practice status cleanly on `batches.list`.
   it("reports waiting-line practice results and held-snapshot status", () => {

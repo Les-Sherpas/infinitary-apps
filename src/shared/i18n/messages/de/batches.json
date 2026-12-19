@@ -45,6 +45,7 @@
   "batchesPanelHoldMergeWay": "Seit {time} angehalten: Die Einstellungen deines Projekts erlauben diese Art des Zusammenführens nicht",
   "batchesPanelHoldRefused": "Seit {time} angehalten: Das Zusammenführen wurde abgelehnt ({detail})",
   "batchesPanelHoldRules": "Seit {time} angehalten: Die Branch-Regeln deines Projekts lehnen das Zusammenführen ab",
+  "batchesPanelHoldUnconfirmed": "Seit {time} angehalten: Das Zusammenführen wurde dort, wo dein Projekt liegt, nicht bestätigt, und der Pull Request ist noch offen",
   "batchesPanelHours": "{hours} Std. {minutes} Min.",
   "batchesPanelInQueue": "in der Merge-Warteschlange",
   "batchesPanelLastDay": "Letzter Tag",
@@ -228,5 +229,6 @@
   "batchesPanelWhoRule": "Eine Regel dort, wo dein Projekt liegt, hält es an, zum Beispiel ein erforderliches Review.",
   "batchesPanelWhoSentBack": "{key} hat die fehlgeschlagenen Änderungen herausgenommen und korrigiert den Rest.",
   "batchesPanelWhoStalled": "Nichts bringt dieses Bündel voran: {key} hat angehalten, und keine Überprüfungen laufen.",
+  "batchesPanelWhoUnconfirmed": "Dort, wo dein Projekt liegt, wurde das Zusammenführen nicht bestätigt. Nichts wurde erneut gesendet: Erneut versuchen sendet ein neues Zusammenführen.",
   "batchesReadWords": "deine Bündel freigegebener Änderungen"
 }

@@ -599,6 +599,11 @@ declare module "@infinitary/contracts" {
         at: number;
         checks: string[];
         detail: string | null;
+        /**
+         * The host never said how its merge ended, and its pull request is still open there:
+         * not confirmed, never refused. Absent otherwise, and from an older home.
+         */
+        unconfirmed?: true;
       } | null;
       /** In the host's own merge queue. */
       queued: boolean;

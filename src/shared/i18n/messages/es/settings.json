@@ -1808,6 +1808,8 @@
   "settingsProjectsBatchHeldTitleRule": "Lote retenido por una regla donde se aloja tu proyecto",
   "settingsProjectsBatchHeldTitleSetting": "Lote retenido: un ajuste del proyecto impide la fusión",
   "settingsProjectsBatchHeldTitleStalled": "Lote retenido: nada lo está moviendo",
+  "settingsProjectsBatchHeldTitleUnconfirmed": "Lote retenido: su fusión no se confirmó",
+  "settingsProjectsBatchHeldUnconfirmed": "Retenido desde las {since}: sus comprobaciones se superaron, pero la fusión no se confirmó donde se aloja el proyecto, y la solicitud de incorporación de cambios sigue abierta allí. No se volvió a enviar nada: Volver a intentar envía una fusión nueva.",
   "settingsProjectsBatchHeldWhoApprove": "{key} hizo una corrección. Apruébala para fusionar este lote.",
   "settingsProjectsBatchHeldWhoCard": "{key} necesita tu respuesta para seguir.",
   "settingsProjectsBatchHeldWhoFixFailed": "Las comprobaciones con la corrección de {key} fallaron. No necesitas hacer nada.",
