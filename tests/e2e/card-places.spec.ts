@@ -275,14 +275,14 @@ test("the command puts a row's automation card aside, brings cards forward, and 
   );
   expect((await read("card list --place aside")).cards ?? []).toEqual([]);
 
-  // A card waiting for its author's answer keeps waiting: put aside saves how
-  // it arrives, and bring forward moves nothing and says when it shows.
+  // A card waiting for its author's answer keeps waiting: neither move moves
+  // it, and it arrives on the stack, since its author's answer clears a put aside.
   const waitWords = cardPlaceWords({ place: "waiting", wait: { for: "answer" } }, String);
   expect(await read(`card aside ${WAITING}`)).toEqual({
     card: WAITING,
     moved: "nothing",
     place: waitWords,
-    arrives: "aside",
+    arrives: "on_stack",
   });
   expect(await read(`card forward ${WAITING}`)).toEqual({
     card: WAITING,

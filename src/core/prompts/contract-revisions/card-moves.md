@@ -5,7 +5,7 @@ On whether the first mate may put a card aside, the captain answered: "Yes, only
 
 What the first mate is now told, all in the app action catalog's lines, which `app_state` serves and the fixed context does not carry:
 
-- A new asked-tier line, `card-aside`, puts a card aside only when the captain asks, never on the first mate's own judgment. A row of an automation card puts that card aside, and a card waiting off the stack stays waiting and arrives aside. Its home is the catalog line.
+- A new asked-tier line, `card-aside`, puts a card aside only when the captain asks, never on the first mate's own judgment. A row of an automation card puts that card aside, and a card waiting for a merge or a close-out stays waiting and arrives aside, while one waiting for its author's answer comes back when they answer. Its home is the catalog line.
 - `show-card`'s line now says where a card goes: to the front of the stack, from aside too, with a row bringing its automation card; a card waiting for a merge or its author's answer stays off the stack until then. Its `current` lists each open card off the stack by its place, and the line says to bring back every card whose place is aside when the captain asks for all of them. The line no longer says never to minimize a card, since `card-aside` now owns that rule.
 
 Each first mate move leaves one Activity line; the captain's own minus leaves none, as before.

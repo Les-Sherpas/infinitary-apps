@@ -231,16 +231,17 @@ Every surface moves a card with the same three moves, through the two requests t
 - Bring back: `inf:cards:minimize` with `false`, from the window's bring-back of every card and `infinitary-axi card forward --all`, once for each card whose place is `aside`.
 - Bring forward: `inf:cards:show`, from the window's command search and the first mate's `show-card`, and `infinitary-axi card forward <id>`, which brings the card to the front of the stack, from aside too.
 
-The card service owns each move (`CardService.setMinimized` and `showOpenCard`) and answers where the card stands after it (`CardMove`); the requests keep their answers, so phones and older windows are unchanged.
+The card service owns each move (`CardService.setMinimized` and `showOpenCard`); the requests keep their answers, so phones and older windows are unchanged.
 A move naming a row of an automation card moves that card, since the views draw the row only inside it, and leaves the row's own saved card as it was.
-A card waiting off the stack keeps its wait: put aside saves it to arrive aside, and bring forward moves nothing on a card waiting for a story note's merge or its author's answer, clearing only a saved put aside so it arrives on the stack.
+A card waiting off the stack keeps its wait: put aside saves a card waiting for a story note's merge or a close-out to arrive aside, and bring forward moves nothing on a card waiting for that merge or its author's answer, clearing only a saved put aside so it arrives on the stack.
+A card waiting for its author's answer arrives on the stack whatever was saved, since that answer clears a put aside (`appendMessage`).
 Bring forward on a crewmate's card held for its close-out shows it now, as the first mate's `show-card` always has (`CardRelease.shown`).
 No move changes a card's answers, thread, task or whose turn it is; `tests/card-moves.bounded.test.ts` checks every sequence of up to three moves on one card in each state, beside another card on the stack.
 
 The first mate puts a card aside only when the captain asks, an `asked` line whose words say never on its own judgment (the captain's answer on INF-15559's plan); the host cannot read whether the captain asked, so the line's words and the first mate's judgment hold that (`primitives/app-actions.md`, "Authority").
 It brings every card back by bringing forward each card its `show-card` read lists as `aside`.
 The first mate's move writes one Activity line; the captain's own minus and show write none.
-`infinitary-axi` prints the card it moved, a row's automation card, or `nothing`, the place in words, and for a waiting card how it arrives.
+`infinitary-axi` prints the card it moved, a row's automation card, or `nothing`, the place in words, and for a waiting card how it arrives once its wait ends.
 
 ## A merge card behind its change
 

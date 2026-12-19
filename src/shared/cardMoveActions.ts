@@ -46,7 +46,7 @@ export const cardMoveLines = {
     current: "inf:cards:places",
     value: cardIdSchema,
     // i18n-exempt: served to the first mate, a model, never shown
-    line: "Put a card aside, off the captain's stack until they or you bring it forward or its author answers on it, only when the captain asks you to; never on your own judgment. A row of an automation card puts that card aside; a card waiting off the stack stays waiting and arrives aside. current lists each open card off the stack by its place. It closes, answers and runs nothing.",
+    line: "Put a card aside, off the captain's stack until they or you bring it forward or its author answers on it, only when the captain asks you to; never on your own judgment. A row of an automation card puts that card aside; a card waiting for a merge or a close-out stays waiting and arrives aside, while one waiting for its author's answer comes back when they answer. current lists each open card off the stack by its place. It closes, answers and runs nothing.",
     alwaysTrail: true,
     toRequest: (v) => [v.cardId, true],
     readValue: offStack,

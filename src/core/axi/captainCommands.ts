@@ -748,12 +748,22 @@ async function cardMove(
     verb === "aside" ? [id, true] : [id],
   );
   const now = (await placesNow()).get(id) ?? was;
-  // A card waiting off the stack, or ended, stays where it is; a waiting one
-  // arrives as the move saved it, read from the stack the window draws.
-  const stays = own(now).place === "waiting" || now.place === "ended";
-  const arrives = stays
-    ? (await read<CardRow[]>(connection, "card", "inf:cards:list")).find((row) => row.id === holder)
-    : undefined;
+  // A card waiting off the stack, or ended, stays where it is. One waiting
+  // for its author's answer arrives on the stack, since that answer clears a
+  // put aside (docs/card-threads.md, "Moving a card"); one waiting for a
+  // merge or a close-out arrives as the move saved it, read from the stack
+  // the window draws.
+  const waits = own(now);
+  const stays = waits.place === "waiting" || now.place === "ended";
+  const arrives =
+    waits.place !== "waiting"
+      ? undefined
+      : waits.wait.for === "answer" ||
+          !(await read<CardRow[]>(connection, "card", "inf:cards:list")).find(
+            (row) => row.id === holder,
+          )?.minimized
+        ? "on_stack"
+        : "aside";
   return printed(
     args,
     {
@@ -761,9 +771,7 @@ async function cardMove(
       // i18n-exempt: the command answers in English, as its usage line does
       moved: stays ? "nothing" : holder,
       place: cardPlaceWords(now, key),
-      ...(own(now).place === "waiting"
-        ? { arrives: arrives?.minimized ? "aside" : "on_stack" }
-        : {}),
+      ...(arrives ? { arrives } : {}),
     },
     // i18n-exempt: the command answers in English, as its usage line does
     [verb === "aside" ? `${C} card forward ${id}` : `${C} card list`],

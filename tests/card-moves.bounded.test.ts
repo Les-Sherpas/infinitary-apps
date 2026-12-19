@@ -9,7 +9,9 @@ import { setup } from "./helpers/cardServiceHarness";
 /**
  * INF-15559's approved plan, part 2: "put aside then bring forward returns
  * a card to its place, a row's move moves only its holder, and no move
- * changes answers, thread, task or turn owner." The captain's ask: "we need
+ * changes answers, thread, task or turn owner", with one exception the
+ * card service keeps: bring forward shows a crewmate's card held for its
+ * close-out now (`CardRelease.shown`). The captain's ask: "we need
  * to be able to move the cards either from put aside to in front of the
  * user or the other way."
  *

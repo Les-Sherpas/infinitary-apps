@@ -54,16 +54,3 @@ export function cardPlaceOf(id: string, reads: PlaceReads): CardPlace | undefine
     return { place: "inside", holder: holderId, holderPlace: ownPlace(holder, reads.hold(holder)) };
   return ownPlace(card, reads.hold(card));
 }
-
-/**
- * Where a move left the card it named (`CardService.setMinimized`,
- * `showOpenCard`): the place read after the move, and the automation card
- * the move changed when the card is one of its rows. A card waiting off
- * the stack says how it arrives once its wait ends, as the move saved it.
- */
-export type CardMove = {
-  card: string;
-  holder?: string;
-  place: CardPlace | undefined;
-  arrives?: "aside" | "on_stack";
-};

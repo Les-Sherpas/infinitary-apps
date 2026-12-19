@@ -44,7 +44,7 @@ import { cardAskedOf } from "../tasks/taskOrigin";
 import { CardEmits, cardEmitter, FIRSTMATE_CARD_PREFIX, type OwnCardWrite } from "./cardEmit";
 import { CardEvidence, type CardInteractionEvidence } from "./cardEvidence";
 import { CardFactsRefresh } from "./cardFactsRefresh";
-import { type CardMove, cardPlaceOf } from "./cardPlace";
+import { cardPlaceOf } from "./cardPlace";
 import { cardHostMarks } from "./cardProjects";
 import { CardRelease } from "./cardRelease";
 import { CardRequiredActions } from "./cardRequiredActions";
@@ -1215,12 +1215,11 @@ export class CardService {
    * (docs/card-threads.md, "Moving a card"): every surface's move goes
    * through here. A row of an automation card moves that card, since the
    * views draw the row only inside it; a card waiting off the stack keeps
-   * its wait and arrives as saved here.
+   * its wait and arrives as saved here, unless its author's answer brings it
+   * back first (`appendMessage`).
    */
-  setMinimized(cardId: string, aside: boolean): CardMove {
-    const moved = this.moveTarget(cardId);
-    this.saveAside(moved, aside);
-    return this.moveAnswer(cardId, moved);
+  setMinimized(cardId: string, aside: boolean): void {
+    this.saveAside(this.moveTarget(cardId), aside);
   }
 
   /**
@@ -1246,16 +1245,6 @@ export class CardService {
     // The rows run cards list are brought in step first, as the stack draws them.
     this.runCardRows();
     return this.runs.showing(cardId) ?? cardId;
-  }
-
-  private moveAnswer(cardId: string, moved: string): CardMove {
-    const card = this.cards.get(moved);
-    return {
-      card: cardId,
-      ...(moved !== cardId ? { holder: moved } : {}),
-      place: this.place(cardId),
-      ...(card && !onStage(card) ? { arrives: card.minimized ? "aside" : "on_stack" } : {}),
-    };
   }
 
   /**
@@ -1287,13 +1276,12 @@ export class CardService {
    * answer stays off the stack, keeping its wait, and only loses a saved
    * put aside. The card is published before any view is asked to focus it.
    */
-  showOpenCard(shown: string): CardMove {
+  showOpenCard(shown: string): void {
     const cardId = this.moveTarget(shown);
     this.releases.shown(cardId);
     this.saveAside(cardId, false);
     this.broadcastSnapshot();
     this.host.broadcastEvent({ type: "open_card_shown", cardId });
-    return this.moveAnswer(shown, cardId);
   }
 
   /**

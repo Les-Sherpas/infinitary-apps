@@ -1145,13 +1145,11 @@ describe("CardService", () => {
     const waiting = { place: "waiting", wait: { for: "merge" } };
     expect(cards.place(note)).toEqual(waiting);
 
-    expect(cards.setMinimized(note, true)).toEqual({
-      card: note,
-      place: waiting,
-      arrives: "aside",
-    });
+    cards.setMinimized(note, true);
+    expect(cards.place(note)).toEqual(waiting);
     expect(cards.get(note)?.minimized).toBe(true);
-    expect(cards.showOpenCard(note)).toEqual({ card: note, place: waiting, arrives: "on_stack" });
+    cards.showOpenCard(note);
+    expect(cards.place(note)).toEqual(waiting);
     expect(cards.get(note)?.minimized).toBeUndefined();
   });
 
