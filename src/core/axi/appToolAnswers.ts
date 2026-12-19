@@ -610,6 +610,7 @@ function shapeCheckChangeAnswer(rawText: string): ShapedAppAnswer | undefined {
     ...(typeof c.link === "string" && c.link.length > 0 ? { link: c.link } : {}),
     ...(c.summary === true ? { summary: true } : {}),
     ...(c.manual === true ? { manual: true } : {}),
+    ...(c.expected === true ? { expected: true } : {}),
     ...(c.failureAllowed === true ? { failureAllowed: true } : {}),
   }));
 

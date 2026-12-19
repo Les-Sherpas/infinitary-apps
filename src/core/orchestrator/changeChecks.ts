@@ -2,6 +2,7 @@ import { createHash, randomUUID } from "node:crypto";
 import { type BatchCheckFact, type BatchSendBackFact, isBatchCheckName } from "@shared/batches";
 import {
   CHECK_FAILURE_ALLOWED_WORDS,
+  CHECK_REQUIRED_NOT_REPORTED_WORDS,
   CHECK_WAITING_TO_START_WORDS,
   checkSnapshotSummary,
   checksStillRunning,
@@ -10,6 +11,7 @@ import {
   currentCheckStatus,
   type MainCheckEvidence,
   noCheckRan,
+  waitsToStart,
 } from "@shared/checkSnapshot";
 import { checksTimes } from "@shared/checksSpan";
 import { type ContributionState, contributesUpstream } from "@shared/contributions";
@@ -28,6 +30,7 @@ import {
   type ForgeChange,
   type ForgeCheck,
   type ForgeCheckState,
+  type ForgeChecks,
   type ForgePull,
   isRedCheckState,
   isSignInForgeFailure,
@@ -82,6 +85,8 @@ export type CheckRun = {
   signIn?: SignInFact;
   checked?: CheckedChange;
   merged?: { pull: ForgePull; forge: Forge };
+  /** The host reads the pull request blocked and nothing in the reading explains it (#1939). */
+  blockedUnread?: true;
 };
 
 /**
@@ -146,12 +151,14 @@ export class ChangeChecks {
     overall: PrCiOverall;
     recorded: boolean;
     problem?: string;
+    blockedUnread?: true;
   }> {
     const run = await this.run(taskId);
     return {
       overall: run.recorded ? (this.reading(taskId)?.overall ?? "pending") : "pending",
       recorded: run.recorded,
       ...(run.problem ? { problem: run.problem } : {}),
+      ...(run.blockedUnread ? { blockedUnread: true as const } : {}),
     };
   }
 
@@ -609,6 +616,8 @@ export class ChangeChecks {
       const earlyOwed = watched && after?.ciWatch?.failureSeen !== true;
       const empty = watched && noneStarted(checks);
       const held = this.readiness.readinessProblem(taskId, change);
+      const blockedUnread =
+        mergeability?.readiness === "blocked" && !explainsBlock(checks, mergeability);
       return {
         text: [
           `${changeWords(forge, change)} head ${change.headSha}`,
@@ -654,11 +663,13 @@ export class ChangeChecks {
             ? emptyWords(audience, change.number === undefined)
             : watchWords(forge, audience, watched, earlyOwed)),
           ...(audience === "crewmate" && !stillRunning && checksWaitingToStart(checks.items).length
-            ? [manualHoldWords(checksWaitingToStart(checks.items))]
+            ? [manualHoldWords(checks.items.filter(waitsToStart))]
             : []),
+          ...(blockedUnread ? [blockedUnreadWords(forge, change.base ?? mergeability?.base)] : []),
         ].join("\n"),
         recorded: true,
         checked,
+        ...(blockedUnread ? { blockedUnread: true as const } : {}),
       };
     } catch (caught) {
       const message = caught instanceof Error ? caught.message : String(caught);
@@ -890,10 +901,11 @@ export class ChangeChecks {
       ? {
           headSha: checked.change.headSha,
           ...(checked.change.number !== undefined ? { prNumber: checked.change.number } : {}),
-          items: checks.map(({ name, state, manual, failureAllowed }) => ({
+          items: checks.map(({ name, state, manual, expected, failureAllowed }) => ({
             name,
             state,
             ...(manual ? { manual } : {}),
+            ...(expected ? { expected } : {}),
             ...(failureAllowed ? { failureAllowed } : {}),
           })),
           absenceDeclared: this.absenceDeclared(task, checked),
@@ -1129,14 +1141,22 @@ function running(items: { state: ForgeCheckState }[]): boolean {
  * and so does one that failed where its project allows it.
  */
 function named(
-  items: { name: string; state: ForgeCheckState; manual?: boolean; failureAllowed?: boolean }[],
+  items: {
+    name: string;
+    state: ForgeCheckState;
+    manual?: boolean;
+    expected?: boolean;
+    failureAllowed?: boolean;
+  }[],
 ): WatchedCheck[] {
   return items.map((item) =>
-    item.manual
-      ? { name: item.name, state: CHECK_WAITING_TO_START_WORDS, manual: true }
-      : item.failureAllowed
-        ? { name: item.name, state: CHECK_FAILURE_ALLOWED_WORDS }
-        : { name: item.name, state: item.state },
+    item.expected
+      ? { name: item.name, state: CHECK_REQUIRED_NOT_REPORTED_WORDS, manual: true, expected: true }
+      : item.manual
+        ? { name: item.name, state: CHECK_WAITING_TO_START_WORDS, manual: true }
+        : item.failureAllowed
+          ? { name: item.name, state: CHECK_FAILURE_ALLOWED_WORDS }
+          : { name: item.name, state: item.state },
   );
 }
 
@@ -1163,6 +1183,32 @@ function watchAfter(
     return { ciWatch: armed };
   }
   return audience === "crewmate" && existing ? { ciWatch: undefined } : {};
+}
+
+/**
+ * Whether a reading accounts for the host reading its pull request blocked
+ * (#1939): a check failed, is still running or holds, part of the reading
+ * is missing, or a review the host requires still holds it. Anything else
+ * blocks for a rule the app does not read, such as a required check under a
+ * branch protection rule, which only an administrator can read.
+ */
+function explainsBlock(checks: ForgeChecks, pull: ForgePull): boolean {
+  return (
+    checks.complete === false ||
+    checks.problem !== undefined ||
+    reviewHolds(pull.review) ||
+    checks.items.some(
+      (check) => check.state === "pending" || waitsToStart(check) || isRedCheckState(check.state),
+    )
+  );
+}
+
+/** What check_change says of a pull request the host holds for a reason its reading lacks. */
+export function blockedUnreadWords(forge: Forge, base: string | undefined): string {
+  // i18n-exempt: a host's name in words served to the crew
+  const place = forge.place ?? "The project's host";
+  // i18n-exempt: served to the crew in check_change's answer
+  return `${place} reads this pull request blocked, and nothing in this reading explains it, so the reading may be incomplete: a rule on ${base ?? "its base branch"} may wait for a check, a result or a review the app does not read, such as a check a branch protection rule requires. Open the pull request where the project lives to see what holds it, and say on the merge card that the checks reading may be incomplete.`;
 }
 
 /**

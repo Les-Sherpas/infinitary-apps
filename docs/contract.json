@@ -84609,6 +84609,9 @@
                                   "manual": {
                                     "type": "boolean"
                                   },
+                                  "expected": {
+                                    "type": "boolean"
+                                  },
                                   "failureAllowed": {
                                     "type": "boolean"
                                   }
@@ -87030,6 +87033,9 @@
                             "manual": {
                               "type": "boolean"
                             },
+                            "expected": {
+                              "type": "boolean"
+                            },
                             "failureAllowed": {
                               "type": "boolean"
                             }
@@ -89355,6 +89361,9 @@
                                   "manual": {
                                     "type": "boolean"
                                   },
+                                  "expected": {
+                                    "type": "boolean"
+                                  },
                                   "failureAllowed": {
                                     "type": "boolean"
                                   }
@@ -91654,6 +91663,9 @@
                                     ]
                                   },
                                   "manual": {
+                                    "type": "boolean"
+                                  },
+                                  "expected": {
                                     "type": "boolean"
                                   },
                                   "failureAllowed": {
@@ -99310,6 +99322,9 @@
                               "manual": {
                                 "type": "boolean"
                               },
+                              "expected": {
+                                "type": "boolean"
+                              },
                               "failureAllowed": {
                                 "type": "boolean"
                               }
@@ -101631,6 +101646,9 @@
                                 ]
                               },
                               "manual": {
+                                "type": "boolean"
+                              },
+                              "expected": {
                                 "type": "boolean"
                               },
                               "failureAllowed": {
@@ -176288,6 +176306,9 @@
                                   "manual": {
                                     "type": "boolean"
                                   },
+                                  "expected": {
+                                    "type": "boolean"
+                                  },
                                   "failureAllowed": {
                                     "type": "boolean"
                                   }
@@ -178658,6 +178679,9 @@
                                     ]
                                   },
                                   "manual": {
+                                    "type": "boolean"
+                                  },
+                                  "expected": {
                                     "type": "boolean"
                                   },
                                   "failureAllowed": {

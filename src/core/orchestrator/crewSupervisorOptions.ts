@@ -739,7 +739,10 @@ export type CrewSupervisorOptions = {
    */
   checkCi?: (
     taskId: string,
-  ) => Promise<PrCiOverall | { overall: PrCiOverall; recorded: boolean; problem?: string }>;
+  ) => Promise<
+    | PrCiOverall
+    | { overall: PrCiOverall; recorded: boolean; problem?: string; blockedUnread?: true }
+  >;
   /**
    * The crewmate's own pair where the project lives (git integration PR
    * 1.2): `open_change` offers the task's branch as a proposed change and

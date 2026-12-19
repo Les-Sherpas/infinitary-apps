@@ -41,12 +41,16 @@ export function isRedCheckState(state: ForgeCheckState): boolean {
  * and nothing finishes on its own for a wake to report. `failureAllowed`
  * marks a `neutral` check that failed or was cancelled where its project
  * allows it to fail, such as a GitLab job with `allow_failure`: it holds
- * nothing, as GitLab's own pipeline passes with it.
+ * nothing, as GitLab's own pipeline passes with it. `expected` marks a
+ * check a rule on the base branch requires that has not reported at this
+ * version (#1939); it is also `manual`, so it holds the same way, worded as
+ * required and not reported.
  */
 export const checkItemSchema = z.object({
   name: z.string(),
   state: checkStateSchema,
   manual: z.boolean().optional(),
+  expected: z.boolean().optional(),
   failureAllowed: z.boolean().optional(),
 });
 export type CheckItem = z.infer<typeof checkItemSchema>;
@@ -124,6 +128,10 @@ const STATE_WORDS: Record<ForgeCheckState, string> = {
 
 export const CHECK_WAITING_TO_START_WORDS = "waiting to be started";
 
+/** A required check that has not reported, in the crew's words; a person reads the catalog's. */
+// i18n-exempt: served to the crew; a person reads `m.taskChecksRequiredNotReported`
+export const CHECK_REQUIRED_NOT_REPORTED_WORDS = "required, not reported";
+
 export const CHECK_FAILURE_ALLOWED_WORDS = "allowed to fail";
 
 /**
@@ -165,14 +173,16 @@ export function noCheckRan(items: readonly { state: ForgeCheckState }[]): boolea
  * The checks of a reading that ran where the project lives, any one of which
  * ends the project's record that it runs no pull request checks
  * (docs/forge.md, "A project with no checks"): a skipped check did not run,
- * and the batch check is the app's own, by its name or an earlier queue's.
+ * a required check that has not reported (`expected`) did not either, and
+ * the batch check is the app's own, by its name or an earlier queue's.
  */
-export function checksThatRan<T extends { name: string; state: ForgeCheckState }>(
-  items: readonly T[],
-): T[] {
+export function checksThatRan<
+  T extends { name: string; state: ForgeCheckState; expected?: boolean },
+>(items: readonly T[]): T[] {
   return items.filter(
     (item) =>
       item.state !== "skipped" &&
+      item.expected !== true &&
       item.name !== BATCH_CHECK &&
       !item.name.startsWith(`${BATCH_CHECK} [`),
   );
@@ -243,8 +253,10 @@ export function checkSnapshotSummary(reading: CheckSnapshot): {
 function itemWords(check: {
   state: ForgeCheckState;
   manual?: boolean;
+  expected?: boolean;
   failureAllowed?: boolean;
 }): string {
+  if (check.expected === true) return m.taskChecksRequiredNotReported();
   if (waitsToStart(check)) return CHECK_WAITING_TO_START_WORDS;
   if (failsAllowed(check)) return CHECK_FAILURE_ALLOWED_WORDS;
   return STATE_WORDS[check.state];
@@ -267,6 +279,8 @@ export function checkSnapshotState(reading: CheckSnapshot): string {
     return checksWaitingForBatchWords();
   if (reading.items.some((check) => check.state === "pending")) return STATE_WORDS.pending;
   if (reading.complete === false) return CHECKS_INCOMPLETE_WORDS;
+  if (reading.items.every((check) => !waitsToStart(check) || check.expected === true))
+    return m.taskChecksRequiredNotReported();
   return CHECK_WAITING_TO_START_WORDS;
 }
 
