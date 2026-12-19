@@ -167,6 +167,16 @@ test("the figures draw while they can be seen and run no frames while the page i
   // The page is still drawn on screen while nobody is present, and the
   // presence reading can reach it after someone is back, so the pictures stay.
   picturesDrawn("while nobody is present");
+  // A page hidden and shown again while nobody is present: its canvases were
+  // given back, so they draw once, with no frames, as the page shows.
+  pageHidden(true);
+  picturesGivenBack("while the page is hidden and nobody is present");
+  pageHidden(false);
+  await expect
+    .poll(backings, { message: "the figures draw once as the page shows to nobody" })
+    .not.toContain("0x0");
+  picturesDrawn("once the page shows while nobody is present");
+  await noFrames("once the page shows while nobody is present");
   bridge.push("inf:window:presence", { away: false, watched: true });
   await bothDraw("once someone is back");
 
@@ -216,5 +226,24 @@ test("the figures draw while they can be seen and run no frames while the page i
     .not.toContain("0x0");
   picturesDrawn("once the card leaves");
   await bothDraw("once the card leaves");
+
+  // Section: a card answered elsewhere, such as from a phone, while nobody is
+  // present at this computer. The figures were given back behind the stack,
+  // so they draw once as the card leaves and run no frames.
+  bridge.push("inf:cards", saved);
+  await expect.poll(() => shownEntry()).not.toBeNull();
+  await stageAtRest();
+  await noFrames("behind the card stack again");
+  picturesGivenBack("behind the card stack again");
+  bridge.push("inf:window:presence", { away: true, watched: true });
+  bridge.push("inf:cards", []);
+  await expect.poll(() => shownEntry()).toBeNull();
+  await expect
+    .poll(backings, { message: "the figures draw once as the card leaves while nobody is present" })
+    .not.toContain("0x0");
+  picturesDrawn("once the card leaves while nobody is present");
+  await noFrames("once the card leaves while nobody is present");
+  bridge.push("inf:window:presence", { away: false, watched: true });
+  await bothDraw("once someone is back after the card left");
   expect([...new Set(bridge.unanswered)]).toEqual([]);
 }, 60_000);
