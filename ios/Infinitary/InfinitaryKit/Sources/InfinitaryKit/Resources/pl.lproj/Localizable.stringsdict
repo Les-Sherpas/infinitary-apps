@@ -1903,6 +1903,26 @@
       <string>Usługi %2$@ są włączone.</string>
     </dict>
   </dict>
+  <key>keptOpenWorkParts</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>jego część %2$@ jest wciąż otwarta</string>
+      <key>few</key>
+      <string>jego części %2$@ są wciąż otwarte</string>
+      <key>many</key>
+      <string>jego części %2$@ są wciąż otwarte</string>
+      <key>other</key>
+      <string>jego części %2$@ są wciąż otwarte</string>
+    </dict>
+  </dict>
   <key>knowledgePanelAllDirections</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

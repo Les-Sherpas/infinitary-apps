@@ -5,6 +5,7 @@
  * discard. Each case changes one live fact while the merge is out and
  * reads what the settle answered and what the task record kept.
  */
+import * as m from "@shared/i18n/messages.generated";
 import { MERGE_WORDS } from "@shared/vocabulary";
 import { describe, expect, it } from "vitest";
 import {
@@ -34,6 +35,19 @@ async function firstmateMergeAfter(world: World, change: () => void) {
   };
   const answer = await world.settle.settleTaskDetailed(TASK, "merge-pr");
   return { answer, looked, sentWhileOut };
+}
+
+/** A kept merge's request that `change`s one live fact while it is out, then takes the last look; the heads it sent. */
+function lastLook(world: World, change: () => void) {
+  const sent: string[] = [];
+  world.merge = async (guard, boundary) => {
+    change();
+    const refusal = guard?.beforeDispatch(HEAD) ?? boundary?.beforeDispatch(HEAD);
+    if (refusal) return { ok: false, stop: "withdrawn", text: `Cannot merge: ${refusal}` };
+    sent.push(HEAD);
+    return { ok: true, text: `Merged #${PR} on GitHub.`, receipt: { head: HEAD } };
+  };
+  return sent;
 }
 
 describe("the last look before a merge goes out", () => {
@@ -136,18 +150,6 @@ describe("an app-approved merge with a reported check-back", () => {
       declared: { checkBack: { minutes: 10, waitingFor: "Confirm the merge completed" } },
     });
     return world;
-  }
-
-  function lastLook(world: World, change: () => void) {
-    const sent: string[] = [];
-    world.merge = async (guard, boundary) => {
-      change();
-      const refusal = guard?.beforeDispatch(HEAD) ?? boundary?.beforeDispatch(HEAD);
-      if (refusal) return { ok: false, stop: "withdrawn", text: `Cannot merge: ${refusal}` };
-      sent.push(HEAD);
-      return { ok: true, text: `Merged #${PR} on GitHub.`, receipt: { head: HEAD } };
-    };
-    return sent;
   }
 
   it("sends the merge despite the matching reminder", async () => {
@@ -291,6 +293,37 @@ describe("an app-approved merge with a reported check-back", () => {
       });
     },
   );
+});
+
+// Outside issue #2082: a kept merge the task's close rules held read "GitHub
+// refused it". A wait linked while the merge is out stops it at the last look,
+// and the approval waits on that work by name.
+describe("a kept merge the close rules stop at the last look (#2082)", () => {
+  it("waits on the open work and names the task it waits on", async () => {
+    const world = settleWorld();
+    world.live.autonomy = true;
+    seedDelivery(world.tasks, TASK, {
+      mergeAuthorization: standingApproval({ issuer: "autonomy" }),
+    });
+    seedTask(world.tasks, { id: "settings-copy", title: "Tidy the settings copy", status: "idle" });
+    const key = world.tasks.get("settings-copy")?.key ?? "";
+    const sent = lastLook(world, () =>
+      world.tasks.graph.linkWaits(TASK, ["settings-copy"], "crewmate"),
+    );
+
+    await world.kept.runMergeAuthorization(TASK);
+
+    expect(sent).toEqual([]);
+    expect(world.tasks.get(TASK)?.delivery?.mergeAuthorization?.waiting).toMatchObject({
+      on: "open-work",
+      head: HEAD,
+    });
+    const lines = world.tasks
+      .timeline(TASK)
+      .filter((event) => event.data?.feedLine === true)
+      .map((event) => event.text);
+    expect(lines.at(-1)).toBe(m.keptOpenWork({ hold: m.keptOpenWorkWaits({ keys: key }) }));
+  });
 });
 
 describe("a settle's refusals before anything goes out", () => {

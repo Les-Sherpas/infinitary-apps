@@ -2852,6 +2852,15 @@
     <string name="keptGuidance">Noch kein Zusammenführen möglich: Sein Crewmitglied hat noch nicht gesagt, ob deine neueren Worte die bestätigte Arbeit verändern. Dein Zusammenführen bleibt vorgemerkt und läuft, sobald es sagt, dass sie das nicht tun.</string>
     <string name="keptHostQueue">Wartet auf die Warteschlange zum Zusammenführen: %1$s hat diese Version in die Warteschlange zum Zusammenführen deines Projekts aufgenommen. Dein Zusammenführen bleibt vorgemerkt. %1$s führt sie zusammen, sobald die Überprüfungen der Warteschlange erfolgreich sind.</string>
     <string name="keptHostRemoved">Noch kein Zusammenführen möglich: %1$s hat diese Version aus der Warteschlange zum Zusammenführen deines Projekts entfernt, ohne sie zusammenzuführen. Dein Zusammenführen bleibt vorgemerkt. Eine von seinem Crewmitglied korrigierte Version kommt wieder in die Warteschlange.</string>
+    <string name="keptOpenWork">Noch kein Zusammenführen möglich: %1$s. Dein Zusammenführen bleibt vorgemerkt und läuft, sobald diese Arbeit abgeschlossen ist.</string>
+    <string name="keptOpenWorkChecks">Noch kein Zusammenführen möglich: %1$s, und noch sind nicht alle Überprüfungen erfolgreich. Dein Zusammenführen bleibt vorgemerkt und läuft, sobald diese Arbeit abgeschlossen ist und die Überprüfungen erfolgreich sind.</string>
+    <string name="keptOpenWorkChecksFailed">Noch kein Zusammenführen möglich: %1$s, und die Überprüfungen sind fehlgeschlagen. Dein Zusammenführen bleibt vorgemerkt. Eine Korrektur bringt eine neue Version mit neuen Überprüfungen: Hat sie die Arbeit verändert, fragt dich sein Crewmitglied auf einer neuen Karte erneut, außer die Aufgabe führt selbst zusammen; sonst läuft dein Zusammenführen, sobald diese Arbeit abgeschlossen ist und die Überprüfungen erfolgreich sind.</string>
+    <plurals name="keptOpenWorkParts">
+        <item quantity="one">ihr Teil %2$s ist noch offen</item>
+        <item quantity="other">ihre Teile %2$s sind noch offen</item>
+    </plurals>
+    <string name="keptOpenWorkUnnamed">sie wartet zuerst auf den Abschluss anderer Arbeit</string>
+    <string name="keptOpenWorkWaits">sie wartet zuerst auf den Abschluss von %1$s</string>
     <string name="keptProtected">Noch kein Zusammenführen möglich: %1$s hält es für ein erforderliches Review oder eine andere Regel auf dem Hauptbranch zurück. Dein Zusammenführen bleibt vorgemerkt und läuft, sobald %1$s es zulässt.</string>
     <string name="keptQuestions">Noch kein Zusammenführen möglich: Die Review-Fragen warten noch auf deine Antwort. Dein Zusammenführen bleibt vorgemerkt und läuft, sobald du sie beantwortet hast.</string>
     <string name="keptQueueOwn">Wartet auf die Sammelprüfung: Diese Version wird mit deinen anderen bestätigten Änderungen zusammengeführt, als ein gebündelter Pull Request. Dein Zusammenführen bleibt vorgemerkt. Die App führt das Bündel zusammen, sobald seine Überprüfungen erfolgreich sind.</string>

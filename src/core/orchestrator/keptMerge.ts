@@ -371,6 +371,7 @@ export class KeptMerge {
         placeOf(this.host.repos, record, ""),
         currentCheckStatus(record?.delivery),
         record?.delivery?.pullReview,
+        result.refusal,
       ),
     );
     this.settle.wakeOnSettle(

@@ -48,6 +48,7 @@ const EVERY_WAIT: Record<MergeWait, true> = {
   transient: true,
   outcome: true,
   refused: true,
+  "open-work": true,
   guidance: true,
   queue: true,
   "host-queue": true,
