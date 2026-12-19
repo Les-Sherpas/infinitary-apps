@@ -5,15 +5,25 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
 import { isBridgedAppTool } from "../src/core/axi/appToolRegistry";
-import { DISTINCTIVE_BRIDGED_APP_TOOLS, withAppToolWords } from "../src/core/axi/appToolWords";
+import {
+  DISTINCTIVE_BRIDGED_APP_TOOLS,
+  keepAppToolMentions,
+  renderKeptAppToolMentions,
+  withAppToolWords,
+} from "../src/core/axi/appToolWords";
 import { browserCommands, browserRules } from "../src/core/axi/browserCommands";
 import { claudeCrewmateTools } from "../src/core/claude/claudeTaskTools";
 import { mergeWriteRefusal } from "../src/core/forge/apiWriteGuard";
 import { renderBriefKnowledge } from "../src/core/knowledge/context";
 import { crewmateAnswerAsk } from "../src/core/orchestrator/answerDelivery";
+import { captainWordsCards } from "../src/core/orchestrator/captainOverrides";
 import { threadSteerPreamble } from "../src/core/orchestrator/captainWakes";
 import { standingWithoutWrite } from "../src/core/orchestrator/cardYeses";
 import { foldRecoveryText } from "../src/core/orchestrator/crewFolds";
+import {
+  notYourProgramRefusal,
+  programStartedAnswer,
+} from "../src/core/orchestrator/crewmatePrograms";
 import { crewmateRestartText } from "../src/core/orchestrator/crewSession";
 import { BATCH_SENT_BACK_WORDS } from "../src/core/orchestrator/deliveryWakes";
 import { idleNoteNudgeText, idleThreadNudgeText } from "../src/core/orchestrator/idleWakes";
@@ -21,6 +31,7 @@ import {
   renderAnswerBasisSection,
   renderAnswerShapeSection,
   renderBasisSection,
+  renderFollowupBrief,
   renderIntentBrief,
   renderProgramPartSection,
   renderResultShapeSection,
@@ -33,6 +44,7 @@ import {
   coveredOutsideLeftOutStep,
 } from "../src/core/orchestrator/mergeAuthorization";
 import { mergeCardAnswer } from "../src/core/orchestrator/mergeCardSteps";
+import { unknownWaitRefusal, wholeAsksReceipt } from "../src/core/orchestrator/reportIntake";
 import { reviewCardRules } from "../src/core/orchestrator/reportWakes";
 import { renderSideEffectSection } from "../src/core/orchestrator/sideEffectBrief";
 import { guidanceMarkWords, renderWake, type WakeFacts } from "../src/core/orchestrator/wakes";
@@ -50,8 +62,10 @@ import {
 import { rigorSafety } from "../src/core/prompts/validationResources";
 import { BUILTIN_RUNBOOK_ORDER, Runbooks } from "../src/core/runbooks/runbooks";
 import { CHANGE_RECOVERY, changeRecoveryCheck } from "../src/core/session/workRecovery";
+import { seedTask } from "../src/core/tasks/seedTask";
 import type { WorkInvokeChannel } from "../src/shared/ipc";
 import { emptyValidation } from "../src/shared/liveValidation";
+import { setup as cardServiceSetup } from "./helpers/cardServiceHarness";
 import { crewmateToolDelegate } from "./helpers/crewmateToolDelegate";
 
 /**
@@ -183,6 +197,41 @@ const BATCH_REPAIR_REFUSED: WakeFacts[] = [
 ];
 
 type Surface = { name: string; text: string };
+
+/** More names than a refusal lists inline (`REFUSAL_LIST_CAP`), so it names the read for the rest. */
+const LISTED_PAST_CAP = Array.from({ length: 12 }, (_, at) => `pin-q${at}`);
+
+/** The refusal a crewmate's close of an unknown card gets, read from the card service itself. */
+function unknownCloseCardWords(): string {
+  const { tasks, make } = cardServiceSetup();
+  seedTask(tasks, { id: "t1", title: "Fix the pin", status: "running" });
+  const cards = make();
+  try {
+    for (const id of LISTED_PAST_CAP)
+      cards.emitCrewmateCard(
+        "t1",
+        {
+          id,
+          title: "Which way?",
+          body: "<p>Two ways to go.</p>",
+          actions: [
+            { id: "left", label: "Left" },
+            { id: "right", label: "Right", default: true },
+          ],
+        },
+        "m",
+      );
+    cards.close("card-missing", { kind: "crewmate", taskId: "t1" });
+  } catch (refused) {
+    const words = (refused as Error).message;
+    // A refusal listing every card inline names no read, so it would prove nothing here.
+    expect(words).toContain("for the rest");
+    return words;
+  } finally {
+    cards.dispose();
+  }
+  throw new Error("closing an unknown card was not refused");
+}
 
 async function collectCrewmateSurfaces(): Promise<Surface[]> {
   const surfaces: Surface[] = [];
@@ -386,6 +435,23 @@ async function collectCrewmateSurfaces(): Promise<Surface[]> {
   for (const tier of ["quick", "standard", "reviewed"] as const) {
     surfaces.push({ name: `rigor section ${tier}`, text: renderRigorSection(tier) });
   }
+  const followup = {
+    goal: "Fix the pin",
+    why: "The pin moves.",
+    filedBy: "crewmate 1",
+    originTitle: "Audit the pins",
+    originKey: "INF-5",
+  };
+  surfaces.push({
+    name: "renderFollowupBrief",
+    text: renderFollowupBrief(followup, "queue-pr"),
+  });
+  surfaces.push({
+    name: "renderFollowupBrief (filed kept, read by its crewmate)",
+    text: renderKeptAppToolMentions(
+      keepAppToolMentions(() => renderFollowupBrief(followup, "queue-pr")),
+    ),
+  });
 
   for (const facts of CREWMATE_WAKES) {
     surfaces.push({ name: `wake ${facts.kind}`, text: renderWake({ facts }) });
@@ -441,6 +507,21 @@ async function collectCrewmateSurfaces(): Promise<Surface[]> {
       },
     }),
   });
+  surfaces.push({ name: "programStartedAnswer", text: programStartedAnswer("INF-2", "Audit") });
+  surfaces.push({ name: "notYourProgramRefusal", text: notYourProgramRefusal("INF-3") });
+  surfaces.push({ name: "unknownWaitRefusal", text: unknownWaitRefusal("INF-404") });
+  surfaces.push({
+    name: "wholeAsksReceipt",
+    text:
+      wholeAsksReceipt(
+        { needsFirstmate: "Merge it.", waitReason: "A sign-in.", waitingFor: "The checks." },
+        "INF-1",
+      ) ?? "",
+  });
+  const captainCards = captainWordsCards("INF-1", LISTED_PAST_CAP);
+  expect(captainCards).toContain("for the rest");
+  surfaces.push({ name: "captainWordsCards", text: captainCards });
+  surfaces.push({ name: "unknownCloseCardRefusal (crewmate)", text: unknownCloseCardWords() });
   surfaces.push({ name: "BATCH_SENT_BACK_WORDS.reproof", text: BATCH_SENT_BACK_WORDS.reproof });
   surfaces.push({ name: "BATCH_SENT_BACK_WORDS.outside", text: BATCH_SENT_BACK_WORDS.outside });
   surfaces.push({
