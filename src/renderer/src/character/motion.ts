@@ -35,17 +35,28 @@ export function onFiguresSeenChange(followsCards: boolean, listener: () => void)
 }
 
 /**
+ * Gives back a canvas's pixels while its figure cannot be seen: three
+ * full-window pictures nobody sees otherwise stay in the page and the GPU
+ * process. Its first frame seen sizes the canvas again and draws whole; that
+ * frame is an animation frame, which runs before the page paints, so the
+ * canvas never shows blank.
+ */
+export function releaseCanvas(canvas: HTMLCanvasElement): void {
+  if (canvas.width !== 0) canvas.width = 0;
+  if (canvas.height !== 0) canvas.height = 0;
+}
+
+/**
  * Drives a canvas animation loop that runs only while its drawing can be
  * seen, and collapses to a single static frame under prefers-reduced-motion.
  * Each running frame calls `frame(now, true, resumed)`, `resumed` true on
  * the first frame after the loop stood unseen. The returned `step` asks for
  * one `frame(now, false, false)` soon, only while the loop is stopped
  * because nothing can be seen: such a frame keeps something other than the
- * picture current, such as a label, and draws only on a canvas that holds
- * no picture yet. The loop steps once whenever it finds itself unseen, so
- * a canvas that mounted behind the card stack still gets that picture. The
- * preference is read through ./reducedMotion so a review page can simulate
- * it.
+ * picture current, such as a label, and draws nothing. The loop steps once
+ * whenever it finds itself unseen, which is where a figure gives back its
+ * canvas's pixels (`releaseCanvas`). The preference is read through
+ * ./reducedMotion so a review page can simulate it.
  */
 export function useAnimationLoop(
   frame: (now: number, paint: boolean, resumed: boolean) => void,

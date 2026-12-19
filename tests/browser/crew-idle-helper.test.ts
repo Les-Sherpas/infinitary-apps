@@ -21,3 +21,14 @@ test("idle wait requires a drawn character after the opening greet", async () =>
     { read: "First mate - idle", resolved: true },
   ]);
 });
+
+// A character behind a card gives back its canvas's pixels while it cannot be
+// seen (docs/renderer.md, "When the figures can be seen"): its 0 x 0 canvas
+// has stepped, so its idle resolves the wait as a drawn one does.
+test("idle wait takes an idle on a canvas the character gave back while unseen", async () => {
+  expect(await commands.firstmateIdleReadings(true)).toEqual([
+    { read: "First mate - idle", resolved: false },
+    { read: "First mate - greet", resolved: false },
+    { read: "First mate - idle", resolved: true },
+  ]);
+});

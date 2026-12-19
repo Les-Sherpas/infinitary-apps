@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "hidden-figures-give-back-pictures",
+      "kind": "improvement",
+      "area": "firstmate",
+      "title": "Infinitary uses less memory while a card covers the first mate",
+      "body": "While a card covers the first mate and the crew, or the window is hidden, their drawings now give back the memory they hold, and they are drawn again before they show. With a card up, the window and its graphics process use about 50 MB less on a standard screen and more on a Retina screen. Nothing changes on screen.",
+      "noPicture": "No screen changes: the figures look and move as before; only the memory they hold while unseen changes.",
+      "noDocsSite": "No docs site page describes how much memory the first mate's drawings hold while a card covers them.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

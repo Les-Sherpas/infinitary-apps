@@ -16,7 +16,8 @@ import { openSize, openWindow } from "./window";
  * main process reports a locked screen, a sleeping display or a screen
  * saver as nobody present; and the figures stop once they have faded
  * behind the card stack, where their state name still follows the first
- * mate.
+ * mate. While unseen each canvas gives back its pixels and draws again in the
+ * first frame it is seen (INF-15579's approved plan, part hidden-figures).
  */
 
 const TITLE = "Nightly backup";
@@ -88,6 +89,49 @@ function pageHidden(hidden: boolean): void {
 
 const label = () => characters()[0]?.getAttribute("aria-label");
 
+/** The three figure canvases: the first mate's and the crew's far and near layers. */
+function figureCanvases(): HTMLCanvasElement[] {
+  const far = document.querySelector<HTMLCanvasElement>('canvas[data-crew-layer="far"]');
+  if (!far) throw new Error("The stage drew no far crew layer");
+  return [...characters(), far, nearCrew()];
+}
+
+/** Each figure canvas's backing size, as `width x height`. */
+const backings = () => figureCanvases().map((canvas) => `${canvas.width}x${canvas.height}`);
+
+/** Whether a canvas holds any ink. */
+function inked(canvas: HTMLCanvasElement): boolean {
+  if (canvas.width === 0 || canvas.height === 0) return false;
+  const pixels = canvas.getContext("2d")?.getImageData(0, 0, canvas.width, canvas.height).data;
+  return pixels?.some((value, i) => i % 4 === 3 && value > 0) ?? false;
+}
+
+/**
+ * Behind the stack or on a hidden page each figure gives back its canvas's
+ * pixels, keeping its CSS
+ * size, so the layout stays where it was.
+ */
+function picturesGivenBack(when: string): void {
+  expect(backings(), `backings ${when}`).toEqual(["0x0", "0x0", "0x0"]);
+  for (const canvas of figureCanvases())
+    expect(canvas.clientWidth, `a given-back canvas keeps its size ${when}`).toBeGreaterThan(0);
+}
+
+/**
+ * Each figure canvas holds a whole picture: a backing of its CSS size at the
+ * page's pixel ratio, the first mate's with ink. This home runs no crewmate,
+ * so the crew's layers are sized but hold no ink.
+ */
+function picturesDrawn(when: string): void {
+  const ratio = window.devicePixelRatio || 1;
+  for (const canvas of figureCanvases()) {
+    expect(canvas.width, `backing width ${when}`).toBe(Math.round(canvas.clientWidth * ratio));
+    expect(canvas.height, `backing height ${when}`).toBe(Math.round(canvas.clientHeight * ratio));
+  }
+  const [firstmate] = figureCanvases();
+  expect(firstmate && inked(firstmate), `the first mate's picture ${when}`).toBe(true);
+}
+
 test("the figures draw while they can be seen and run no frames while the page is hidden, nobody is present or a card covers them", async () => {
   const home = await seededHome({ title: TITLE });
   const saved = home["inf:cards:list"] as Card[];
@@ -104,9 +148,15 @@ test("the figures draw while they can be seen and run no frames while the page i
   await bothDraw("while shown");
 
   // Section: the page hidden, as Chromium reads a minimized, hidden or covered window.
+  picturesDrawn("while shown");
   pageHidden(true);
   await noFrames("while the page is hidden");
+  picturesGivenBack("while the page is hidden");
+  // The first frame the page runs once shown draws both figures before it
+  // paints: this frame was asked for after the loops', so it runs after them.
   pageHidden(false);
+  await pageFrames(1);
+  picturesDrawn("in the first frame the page shows");
   await bothDraw("once the page shows again");
 
   // Section: nobody present, as main reports a locked screen or a sleeping display.
@@ -120,6 +170,7 @@ test("the figures draw while they can be seen and run no frames while the page i
   await expect.poll(() => shownEntry()).not.toBeNull();
   await stageAtRest();
   await noFrames("behind the card stack");
+  picturesGivenBack("behind the card stack");
 
   // Behind the stack the state name still follows the first mate's turn.
   bridge.push("inf:events", [{ type: "firstmate_state", busy: true }]);
@@ -139,8 +190,8 @@ test("the figures draw while they can be seen and run no frames while the page i
   await noFrames("after the turn behind the stack");
 
   // Section: Settings and back with the card still up. The figures mount
-  // again behind the stack, draw once so neither canvas is blank, and run
-  // no frames.
+  // again behind the stack, keep their label current, hold no picture and
+  // run no frames.
   const before = { ...drawings };
   await userEvent.click(page.getByRole("button", { name: "Settings", exact: true }));
   await expect.poll(() => characters().length, { message: "Settings replaces the home" }).toBe(0);
@@ -148,14 +199,17 @@ test("the figures draw while they can be seen and run no frames while the page i
   await expect.poll(() => characters().length, { message: "the home is back" }).toBe(1);
   await expect.poll(() => shownEntry()).not.toBeNull();
   await firstmateIdle(5_000);
-  await expect
-    .poll(() => drawings.crew - before.crew, { message: "the crew drew once behind the stack" })
-    .toBeGreaterThan(0);
   await noFrames("behind the stack after coming back from Settings");
+  expect(drawings, "nothing drew behind the stack after coming back from Settings").toEqual(
+    before,
+  );
+  picturesGivenBack("behind the stack after coming back from Settings");
 
   // Section: the card leaves and both figures draw again.
   bridge.push("inf:cards", []);
   await expect.poll(() => shownEntry()).toBeNull();
+  await expect.poll(backings, { message: "the figures size their canvases again" }).not.toContain("0x0");
+  picturesDrawn("once the card leaves");
   await bothDraw("once the card leaves");
   expect([...new Set(bridge.unanswered)]).toEqual([]);
 }, 60_000);
