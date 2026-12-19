@@ -33,6 +33,7 @@ export type BlockingEdge = { link: TaskLink; task: TaskRecord };
  * the merge that is closing the task.
  */
 const APPROVED_TO_MERGE: ReadonlySet<string> = new Set(["standing", "consumed"]);
+const APPROVED_CANDIDATES = Symbol("approved candidates");
 
 function statusesWhere(holds: (blocker: Pick<TaskRecord, "status">) => boolean): TaskStatus[] {
   return taskStatusSchema.options.filter((status) => holds({ status }));
@@ -677,9 +678,9 @@ export class TaskGraph {
 
   /** Work whose waits left are an approved prerequisite and what its base carries (`approvedBase`). */
   private approvedCandidates(): TaskRecord[] {
-    return this.writer.store
-      .listAwaitingApproval()
-      .filter((record) => this.approvedBase(record) !== undefined);
+    return this.tasks.projectedFact(this, APPROVED_CANDIDATES, () =>
+      this.writer.store.listAwaitingApproval().filter((r) => this.approvedBase(r) !== undefined),
+    );
   }
 
   /**
@@ -724,8 +725,7 @@ export class TaskGraph {
     among?: TaskRecord,
   ): ApprovedBase | undefined {
     const full = this.writer.store.get(record.id);
-    if (!full || this.tasks.policiesOf(full)?.delivery.value !== "queue-pr") return undefined;
-    if (full.shape?.side_effect || full.shape?.merge_from?.length) return undefined;
+    if (!full || full.shape?.side_effect || full.shape?.merge_from?.length) return undefined;
     const needs = this.needsMerge(record);
     const waits = this.blocksIn(
       record.id,
@@ -751,6 +751,9 @@ export class TaskGraph {
         task.delivery?.mergeAuthorization !== undefined &&
         TaskGraph.approvedToMerge(task),
     );
+    // Read last: a delivery policy reads the project's settings.
+    if (candidates.length === 0 || this.tasks.policiesOf(full)?.delivery.value !== "queue-pr")
+      return undefined;
     // Each candidate's chain is walked once; a single candidate needs no ranking.
     let best: { task: TaskRecord; carried: Set<string> } | undefined;
     for (const task of candidates) {
@@ -971,19 +974,17 @@ export class TaskGraph {
       ...this.writer.store.listReady(),
       ...this.writer.store.listAwaitingApproval(),
     ].filter((record) => record.shape?.side_effect);
-    if (candidates.length === 0) return [];
+    // A write reads no kept record and clears the sweep's projection, so only a
+    // waiter with a move to make opens one, and the write reads each move again.
+    const due = candidates.filter((waiter) =>
+      this.blocksIn(waiter.id, ["done"]).some(({ task }) => this.answerCarriers(waiter, task)[0]),
+    );
+    if (due.length === 0) return [];
     const at = this.writer.now();
     const run = this.writer.write(() =>
-      candidates.flatMap((waiter) =>
+      due.flatMap((waiter) =>
         this.blocksIn(waiter.id, ["done"]).flatMap(({ task: from }) => {
-          if (this.workShipped(from)) return [];
-          const carriers = this.builtOn(from.id).filter(
-            (other) =>
-              other.id !== waiter.id &&
-              !other.shape?.side_effect &&
-              (TaskService.blockerHoldsClose(other) || this.workShipped(other)),
-          );
-          const [first, ...rest] = carriers;
+          const [first, ...rest] = this.answerCarriers(waiter, from);
           if (!first || !this.carryWait(from.id, waiter.id, first.id, actor, at)) return [];
           const to = [first];
           for (const carrier of rest) {
@@ -999,6 +1000,17 @@ export class TaskGraph {
       ),
     );
     return run();
+  }
+
+  /** The work a side-effect task's done wait that shipped nothing carries on in. */
+  private answerCarriers(waiter: TaskRecord, from: TaskRecord): TaskRecord[] {
+    if (this.workShipped(from)) return [];
+    return this.builtOn(from.id).filter(
+      (other) =>
+        other.id !== waiter.id &&
+        !other.shape?.side_effect &&
+        (TaskService.blockerHoldsClose(other) || this.workShipped(other)),
+    );
   }
 
   /**
