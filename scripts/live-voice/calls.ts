@@ -1,8 +1,10 @@
 /**
  * The spoken requests the live voice replay holds (docs/live-voice.md, "The
- * call replay"): five calls, thirty requests, eighteen of which need work in
- * the app or with the crew. `reply` is what the first mate's turn answers,
- * since the replay tests the voice and not the first mate.
+ * call replay"): six calls, thirty-four requests, twenty of which need work
+ * in the app or with the crew. `reply` is what the first mate's turn answers,
+ * since the replay tests the voice and not the first mate. Call 6 holds
+ * wishes rather than requests, the kind a voice once acknowledged by narrating
+ * a hand-off to itself ("Letting me note your consolidation hope").
  */
 
 export type SpokenRequest = {
@@ -131,6 +133,22 @@ export const CALLS: SpokenCall[] = [
         "That needs your click, so it is on a card in front of you.",
       ),
       talk("Okay, bye for now."),
+    ],
+  },
+  {
+    name: "Call 6",
+    card: "notes",
+    requests: [
+      talk("Hey, got a minute?"),
+      work(
+        "I really hope we can consolidate all these voice call tasks into one.",
+        "I'll fold the voice call tasks into one once the running ones finish.",
+      ),
+      work(
+        "And I'd like release notes kept to two lines from now on.",
+        "From now on, release notes stay at two lines.",
+      ),
+      talk("Great, that's all."),
     ],
   },
 ];
