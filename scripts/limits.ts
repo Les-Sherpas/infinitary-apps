@@ -1339,6 +1339,9 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     FRAME_LOG_NAME_MAX: physical("clipped by the bridge; the card body keeps the whole line"),
     FRAME_STORE_KEY_MAX: physical("refused as a malformed request (bad_request); the bound is unnamed"),
     FRAME_DATA_SRC_MAX: record("none needed: every data address the host mints fits; others are refused"),
+    FRAME_COPY_TEXT_MAX: physical(
+      "a card body's markup is at most 512 KiB (FRAME_TEMPLATE_MAX_BYTES), so a block's shown text never reaches 1 MiB; the frame's own copy still holds a longer one",
+    ),
   },
   "src/shared/plugins/frameDocument.ts": {
     FRAME_TEMPLATE_MAX_BYTES: physical(

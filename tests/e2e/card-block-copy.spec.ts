@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { cardBody } from "./frames";
 import { launchApp } from "./launch";
+import { within } from "./layout";
 import { mainProcessSettled } from "./mainProcess";
 import { promptInput } from "./prompt";
 import {
@@ -13,7 +14,12 @@ import {
 } from "./scenarios/blockCopy";
 import { shownCard } from "./stack";
 import { pressKey } from "./windowKeys";
-import { clipboardWords, DISPOSABLE_DESKTOP, holdOnClipboard, watchWindowMenus } from "./windowMenu";
+import {
+  clipboardWords,
+  DISPOSABLE_DESKTOP,
+  holdOnClipboard,
+  watchWindowMenus,
+} from "./windowMenu";
 
 /**
  * Intent: outside request #501 and INF-11793's approved plan, part block-copy. A card held a
@@ -45,8 +51,10 @@ test("a card's block of text to take out copies whole with one press on its Copy
       const outer = await block.boundingBox();
       const corner = await button.boundingBox();
       if (!outer || !corner) throw new Error("a marked block or its Copy is not drawn");
-      expect(outer.x + outer.width - (corner.x + corner.width)).toBeLessThan(16);
-      expect(corner.y - outer.y).toBeLessThan(16);
+      expect(within(corner, outer)).toEqual([]);
+      // The top-right quarter of the block: Copy floats at its end, ahead of the block's first line.
+      expect(corner.x).toBeGreaterThan(outer.x + outer.width / 2);
+      expect(corner.y + corner.height).toBeLessThan(outer.y + outer.height / 2);
     }
     await expect(body.locator("#explained [data-inf-copy-button]")).toHaveCount(0);
 
@@ -54,10 +62,12 @@ test("a card's block of text to take out copies whole with one press on its Copy
     await mainProcessSettled(a.app);
     await watchWindowMenus(a.app);
     await holdOnClipboard(a.app, "words copied before the journey");
+    // e2e-frame-actions: native -- Copy copies only on a person's trusted press, which an in-frame event is not.
     await email.click();
     await expect.poll(() => clipboardWords(a.app)).toBe(BLOCK_COPY_EMAIL);
     await expect(email).toHaveAccessibleName(m.cardNoteCopied());
     await expect(email).toHaveAccessibleName(m.cardNoteCopy(), { timeout: 5000 });
+    // e2e-frame-actions: native -- Copy copies only on a person's trusted press, which an in-frame event is not.
     await command.click();
     await expect.poll(() => clipboardWords(a.app)).toBe(BLOCK_COPY_COMMAND);
   } finally {

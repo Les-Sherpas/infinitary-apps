@@ -1,9 +1,9 @@
 import { FRAME_BRIDGE_VERSION } from "@shared/plugins/bridge";
 import { frameCsp } from "@shared/plugins/containment";
 import { buildFrameDocument } from "@shared/plugins/frameDocument";
-import { cardStylesheet } from "../../src/renderer/src/cards/prototypeSrcdoc";
 import { expect, test } from "vitest";
 import { commands, userEvent } from "vitest/browser";
+import { cardStylesheet } from "../../src/renderer/src/cards/prototypeSrcdoc";
 
 /**
  * Copy on a card's block of exact text (#501: a card held a ready-to-send
@@ -91,7 +91,13 @@ const modifier = navigator.platform.includes("Mac") ? "Meta" : "Control";
 async function clipboard(): Promise<{ plain: string; html: string }> {
   const sink = document.createElement("div");
   sink.contentEditable = "true";
-  Object.assign(sink.style, { position: "fixed", left: "0", bottom: "0", width: "240px", height: "40px" });
+  Object.assign(sink.style, {
+    position: "fixed",
+    left: "0",
+    bottom: "0",
+    width: "240px",
+    height: "40px",
+  });
   document.body.append(sink);
   let read: { plain: string; html: string } | undefined;
   sink.addEventListener(
@@ -133,14 +139,22 @@ test("a press on a marked block's Copy puts its exact shown text on the clipboar
   await commands.clickInFrame(FRAME, "#email > [data-inf-copy-button]", { x: 0.5, y: 0.5 });
   expect(await clipboard()).toEqual({ plain: EMAIL, html: "" });
   expect(
-    await inFrame(() => document.querySelector("#email > [data-inf-copy-button]")?.getAttribute("data-inf-word")),
+    await inFrame(() =>
+      document.querySelector("#email > [data-inf-copy-button]")?.getAttribute("data-inf-word"),
+    ),
   ).toBe("Copied");
 
   await commands.clickInFrame(FRAME, "#command > [data-inf-copy-button]", { x: 0.5, y: 0.5 });
   expect((await clipboard()).plain).toBe(COMMAND);
   // Copied reads Copy again a moment later.
   await expect
-    .poll(() => inFrame(() => document.querySelector("#email > [data-inf-copy-button]")?.getAttribute("data-inf-word")), { timeout: 4000 })
+    .poll(
+      () =>
+        inFrame(() =>
+          document.querySelector("#email > [data-inf-copy-button]")?.getAttribute("data-inf-word"),
+        ),
+      { timeout: 4000 },
+    )
     .toBe("Copy");
   // Chromium's own copy held, so the frame asked the host for nothing.
   expect(heard.filter((message) => message.type === "copy")).toEqual([]);
@@ -156,13 +170,19 @@ test("Copy is a Tab stop, and Enter or Space on it copies", async () => {
     getSelection()?.removeAllRanges();
   });
   await userEvent.keyboard("{Tab}");
-  expect(await inFrame(() => (document.activeElement as HTMLElement | null)?.parentElement?.id)).toBe("email");
+  expect(
+    await inFrame(() => (document.activeElement as HTMLElement | null)?.parentElement?.id),
+  ).toBe("email");
   await userEvent.keyboard("{Enter}");
   expect((await clipboard()).plain).toBe(EMAIL);
 
-  await inFrame(() => document.querySelector<HTMLElement>("#email > [data-inf-copy-button]")?.focus());
+  await inFrame(() =>
+    document.querySelector<HTMLElement>("#email > [data-inf-copy-button]")?.focus(),
+  );
   await userEvent.keyboard("{Tab}");
-  expect(await inFrame(() => (document.activeElement as HTMLElement | null)?.parentElement?.id)).toBe("command");
+  expect(
+    await inFrame(() => (document.activeElement as HTMLElement | null)?.parentElement?.id),
+  ).toBe("command");
   await userEvent.keyboard(" ");
   expect((await clipboard()).plain).toBe(COMMAND);
 });
@@ -187,7 +207,9 @@ test("a card's own script cannot press Copy", async () => {
   await inFrame(() => new Promise((done) => requestAnimationFrame(done)));
   expect((await clipboard()).plain).toBe(EMAIL);
   expect(
-    await inFrame(() => document.querySelector("#command > [data-inf-copy-button]")?.getAttribute("data-inf-word")),
+    await inFrame(() =>
+      document.querySelector("#command > [data-inf-copy-button]")?.getAttribute("data-inf-word"),
+    ),
   ).toBe("Copy");
   expect(heard.filter((message) => message.type === "copy")).toEqual([]);
 });
@@ -201,7 +223,29 @@ test("a card's own script cannot press Copy", async () => {
  */
 const SEED = 501;
 const CASES = 40;
-const WORDS = ["Hi", "Dana,", "thanks", "for", "the", "booking", "npm", "run", "build", "&&", "<done>", "sudo", "rsync", "-a", "dist/", "Best,", "Sam", "80", "guests", "é", "日本"];
+const WORDS = [
+  "Hi",
+  "Dana,",
+  "thanks",
+  "for",
+  "the",
+  "booking",
+  "npm",
+  "run",
+  "build",
+  "&&",
+  "<done>",
+  "sudo",
+  "rsync",
+  "-a",
+  "dist/",
+  "Best,",
+  "Sam",
+  "80",
+  "guests",
+  "é",
+  "日本",
+];
 
 function random(seed: number): () => number {
   let state = seed >>> 0;
@@ -214,15 +258,16 @@ function random(seed: number): () => number {
   };
 }
 
-const escape = (text: string) => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+const escaped = (text: string) =>
+  text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 
 /** One generated block: its markup and the text a person sees in it. */
 type Block = { kind: "pre" | "paragraphs"; html: string; shown: string };
 
 function generated(next: () => number): Block {
-  const pick = <T,>(items: readonly T[]) => items[Math.floor(next() * items.length)] as T;
+  const pick = <T>(items: readonly T[]) => items[Math.floor(next() * items.length)] as T;
   const words = () => Array.from({ length: 1 + Math.floor(next() * 5) }, () => pick(WORDS));
-  const hidden = () => (next() < 0.3 ? `<span hidden>${escape(pick(WORDS))}</span>` : "");
+  const hidden = () => (next() < 0.3 ? `<span hidden>${escaped(pick(WORDS))}</span>` : "");
   if (next() < 0.5) {
     // A command or a log: whitespace is kept as written, so indents and blank lines are the text's own.
     const lines: { html: string; shown: string }[] = [];
@@ -237,7 +282,7 @@ function generated(next: () => number): Block {
       const text = words().join(" ");
       const bold = next() < 0.2;
       lines.push({
-        html: `${indent}${bold ? `<b>${escape(text)}</b>` : escape(text)}${hidden()}`,
+        html: `${indent}${bold ? `<b>${escaped(text)}</b>` : escaped(text)}${hidden()}`,
         shown: `${indent}${text}`,
       });
     }
@@ -253,7 +298,9 @@ function generated(next: () => number): Block {
   );
   return {
     kind: "paragraphs",
-    html: paragraphs.map((lines) => `<p>${lines.map((line) => `${escape(line)}${hidden()}`).join("<br>")}</p>`).join(""),
+    html: paragraphs
+      .map((lines) => `<p>${lines.map((line) => `${escaped(line)}${hidden()}`).join("<br>")}</p>`)
+      .join(""),
     shown: paragraphs.map((lines) => lines.join("\n")).join("\n\n"),
   };
 }
@@ -270,8 +317,18 @@ test("Copy gives back exactly the block's shown text, for any generated block", 
       "(({ target, html }) => { document.querySelector(target).innerHTML = html; })",
       { target, html: block.html },
     );
-    await expect.poll(() => commands.evaluateInFrame(FRAME, "((target) => !!document.querySelector(target + ' > [data-inf-copy-button]'))", target)).toBe(true);
+    await expect
+      .poll(() =>
+        commands.evaluateInFrame(
+          FRAME,
+          "((target) => !!document.querySelector(target + ' > [data-inf-copy-button]'))",
+          target,
+        ),
+      )
+      .toBe(true);
     await commands.clickInFrame(FRAME, `${target} > [data-inf-copy-button]`, { x: 0.5, y: 0.5 });
-    expect((await clipboard()).plain, `case ${at}: ${JSON.stringify(block.html)}`).toBe(block.shown);
+    expect((await clipboard()).plain, `case ${at}: ${JSON.stringify(block.html)}`).toBe(
+      block.shown,
+    );
   }
 });

@@ -5,8 +5,8 @@ import { textDirection } from "../i18n/languages";
 import { cardNoteCopied, cardNoteCopy } from "../i18n/messages.generated";
 import { PANEL_READ_NAMES, personalIdSchema } from "../personal/manifest";
 import { sqlViewNameSchema } from "../sql";
-import { BUILTIN_FRAME_PANELS, FRAME_LIB_BOOT, frameLibUrl } from "./frameLib";
 import { FRAME_COPIED_WORD_ATTRIBUTE, FRAME_COPY_WORD_ATTRIBUTE } from "./bridge";
+import { BUILTIN_FRAME_PANELS, FRAME_LIB_BOOT, frameLibUrl } from "./frameLib";
 import { FRAME_BRIDGE_SCRIPT } from "./frameScript";
 import { PANEL_NAME_PATTERN, panelCardIdSchema } from "./panelCards";
 
