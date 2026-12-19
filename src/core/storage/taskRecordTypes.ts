@@ -418,8 +418,18 @@ export type MergeAuthorization = {
    * `task` is the host's own reference to a merge it took and has not
    * confirmed, which a later read asks how it ended.
    * `unbound` keeps identity failures read-only even on a host naming a merge version.
+   * `unconfirmed` is a merge the host took and could not confirm (`ForgeMergeUnconfirmed`),
+   * such as GitHub's background merge whose result could not be read: it may still land, so
+   * it is read-only the same way.
    */
-  attempt?: { token: string; head: string; at: number; task?: string; unbound?: true };
+  attempt?: {
+    token: string;
+    head: string;
+    at: number;
+    task?: string;
+    unbound?: true;
+    unconfirmed?: true;
+  };
   /**
    * Merges sent under earlier approvals of the task's other pull requests,
    * or of this one, whose outcome was never read back, kept by pull request

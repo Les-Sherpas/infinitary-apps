@@ -17,6 +17,7 @@ import {
   type ForgeChange,
   type ForgeCheckState,
   ForgeError,
+  ForgeMergeUnconfirmed,
   type ForgePull,
   type ForgeReadiness,
   ForgeWriteError,
@@ -241,6 +242,34 @@ describe("a merge request whose answer never came is read back before anything i
       problem: "could not reach GitHub: socket hang up",
       stop: "outcome",
     });
+    expect(putIns()).toHaveLength(1);
+  });
+});
+
+// Intent: outside issue #1941's follow-up for one change's merge: GitHub took the background
+// merge (202) and every read of its result failed with its 502, so the merge it took may still
+// land. It is never sent again at that version, under the captain's kept approval or on the
+// first mate's own merge, while the pull request still reads open there.
+describe("a merge GitHub took and could not confirm (#1941)", () => {
+  const unconfirmed = () =>
+    new ForgeMergeUnconfirmed(
+      "GitHub took the merge and its result could not be read: GitHub answered 502 to GET /repos/x/y/pulls/23/merge-async/0b9f7d3a-52c1-4e8b-9a6d-1f4c2e7b8a90: Server Error",
+    );
+
+  it("waits on the outcome under a kept approval, sending it once", async () => {
+    const { service, forge, guard, putIns } = await approved();
+    forge.fail.putIn = unconfirmed();
+    expect(await service.merges.merge("ab12cd34", guard())).toMatchObject({
+      ok: false,
+      stop: "outcome",
+    });
+    expect(putIns()).toHaveLength(1);
+  });
+
+  it("sends it once on a merge with no kept approval", async () => {
+    const { service, forge, putIns } = await approved();
+    forge.fail.putIn = unconfirmed();
+    expect(await service.merges.merge("ab12cd34")).toMatchObject({ ok: false });
     expect(putIns()).toHaveLength(1);
   });
 });

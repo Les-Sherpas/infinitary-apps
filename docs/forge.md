@@ -1305,6 +1305,10 @@ The guard records this fact before diagnostic reads, even if an interruption end
 That evidence neither revives the revoked approval nor changes a replacement approval's wait; a later approval inherits the marked token.
 An open read after restart cannot clear that attempt or permit another send; the requested request must confirm its outcome.
 A failed confirmation read cannot turn that sent write into a computing wait.
+A merge the host took and could not confirm (`ForgeMergeUnconfirmed`), such as GitHub's background merge whose result could not be read, may still land, so the same guards mark it on its attempt (`unconfirmed`), for the task's own pull request and one named by its number (outside issue #1941).
+The put-in's retries never send it again (`MergeAttempt.noResend`), a merge under no kept approval included, and while the pull request reads open, before a restart or after one, the approval waits on the outcome and sends nothing until it reads merged or closed, as a batch keeps its unconfirmed merge (`OpenBatch.unconfirmed`).
+Under a kept approval, a hiccup after any other merge request left is read back first, and that merge is sent again only while the pull request still reads open at the approved version.
+Evidence: `src/core/orchestrator/changeMerge.test.ts` ("a merge GitHub took and could not confirm") and `settleOwners.keptMergeUnconfirmed.bounded.test.ts` (every sequence of two later runs of the approval, with a restart, an unreadable read, a push or the merge landing before each, for both kinds of pull request, sending the merge once).
 A confirmed continuing merge consumes the approval and wakes the crewmate once without closing its task or removing its working copy.
 A host merge result is not new captain guidance about that approval.
 Only a pull request GitHub reads as clean at the reviewed head is sent, so a sign-in that could bypass the branch's rules never does.

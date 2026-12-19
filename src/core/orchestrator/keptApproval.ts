@@ -947,7 +947,8 @@ export class KeptApproval {
             removalAnswer(delivery, head, handed.removed) !== undefined,
         };
       },
-      markUnbound: () => this.markUnbound(taskId, sent),
+      markUnbound: () => this.markAttempt(taskId, sent, "unbound"),
+      markUnconfirmed: () => this.markAttempt(taskId, sent, "unconfirmed"),
       beforeDispatch: (dispatchHead, mark) => {
         const record = this.host.tasks.get(taskId);
         const now = standingAuthorization(record?.delivery);
@@ -998,14 +999,23 @@ export class KeptApproval {
     return guard;
   }
 
-  private markUnbound(taskId: string, token: string | undefined): void {
+  /**
+   * A fact about the send this token recorded, kept on that attempt wherever it now sits: on the
+   * approval, carried unsettled past it, or on a queued one. It is written even after the
+   * approval ended, since the send it describes still went out.
+   */
+  private markAttempt(
+    taskId: string,
+    token: string | undefined,
+    fact: "unbound" | "unconfirmed",
+  ): void {
     const top = this.host.tasks.get(taskId)?.delivery?.mergeAuthorization;
     if (!token || !top) return;
     let changed = false;
     const attempt = (value: NonNullable<MergeAuthorization["attempt"]>) => {
-      if (value.token !== token || value.unbound) return value;
+      if (value.token !== token || value[fact]) return value;
       changed = true;
-      return { ...value, unbound: true as const };
+      return { ...value, [fact]: true as const };
     };
     const mark = (value: MergeAuthorization): MergeAuthorization => ({
       ...value,

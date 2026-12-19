@@ -564,6 +564,10 @@ export class ChangeMerge {
       const sent = dispatched && !(caught instanceof ForgeError && caught.beforeSend);
       const unbound = sent && caught instanceof ForgeWriteError && caught.outcome === "uncertain";
       if (unbound) guard?.markUnbound?.();
+      // A merge the host took and could not confirm may still land, so it is
+      // never sent again at this version, here or by a later run (#1941).
+      const unconfirmed = sent && caught instanceof ForgeMergeUnconfirmed;
+      if (unconfirmed) guard?.markUnconfirmed?.();
       const refusal = guard
         ? await this.refusalStop(forge, guard, caught, message, taskId)
         : undefined;
@@ -578,7 +582,9 @@ export class ChangeMerge {
         problem: message,
         ...(isTransientForgeFailure(caught) ? { transient: true } : {}),
         ...(sent ? { dispatched: true } : {}),
-        ...(unbound || (sent && forge.mergeNamesNoVersion && isTransientForgeFailure(caught))
+        ...(unbound ||
+        unconfirmed ||
+        (sent && forge.mergeNamesNoVersion && isTransientForgeFailure(caught))
           ? { noResend: true }
           : {}),
         ...(caught instanceof ForgeMergeUnconfirmed && caught.mergeTask

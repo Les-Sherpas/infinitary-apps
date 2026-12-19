@@ -149,5 +149,10 @@ export type MergeGuard = {
   place?: { host: string; owner: string; name: string };
   /** The dispatch token outlives its approval, so identity evidence follows that token. */
   markUnbound?: () => void;
+  /**
+   * The host took the merge and could not confirm it (`ForgeMergeUnconfirmed`): marked on the
+   * same token, so no later open read of the pull request sends it again.
+   */
+  markUnconfirmed?: () => void;
   beforeDispatch: (head: string, mark?: boolean) => string | undefined;
 };

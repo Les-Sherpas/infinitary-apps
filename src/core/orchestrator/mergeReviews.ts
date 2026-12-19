@@ -1035,6 +1035,9 @@ export class MergeReviews {
       const sent = dispatched && !(caught instanceof ForgeError && caught.beforeSend);
       const unbound = sent && caught instanceof ForgeWriteError && caught.outcome === "uncertain";
       if (unbound) guard?.markUnbound?.();
+      // A merge the host took and could not confirm may still land: a later run
+      // only reads it back, never sending it again at this version (#1941).
+      if (sent && caught instanceof ForgeMergeUnconfirmed) guard?.markUnconfirmed?.();
       const after = sent ? await forge.pull?.(review.number).catch(() => undefined) : undefined;
       if (after?.merged && (after.headSha === candidate.headSha || forge.mergeNamesNoVersion))
         return merged(after.mergedSha, after.headSha);

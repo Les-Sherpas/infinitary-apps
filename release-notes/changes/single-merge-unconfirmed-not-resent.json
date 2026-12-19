@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "single-merge-unconfirmed-not-resent",
+      "kind": "fix",
+      "area": "projects",
+      "title": "A merge GitHub took but could not report on is no longer sent again",
+      "body": "When GitHub took the merge of a pull request but could not say how it ended, such as during an outage there, the app sent the same merge again, a few times at once and again on its later tries. It now sends it once and waits, reading the pull request until it shows merged or closed.",
+      "noPicture": "This changes what the app sends where the project lives, not how any view looks.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
