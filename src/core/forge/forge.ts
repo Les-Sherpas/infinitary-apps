@@ -202,6 +202,13 @@ export type ForgePull = {
   state: "open" | "closed";
   merged: boolean;
   mergedSha?: string;
+  /**
+   * Where the branch it went into stood before a merge that moved it straight
+   * to `mergedSha`, as `MergeAnswer.from` names it for a merge the app sends:
+   * the merge brought in every commit `git rev-list mergedFrom..mergedSha`
+   * names. Only with `mergedSha`, and only where the host's reading names it.
+   */
+  mergedFrom?: string;
   /** The host's last change time, including review activity, never a local guess. */
   updatedAt?: string;
   headSha: string;

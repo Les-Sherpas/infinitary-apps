@@ -915,6 +915,8 @@ export class MergeReviews {
               review.id,
               pull.headSha,
               pull.mergedSha,
+              undefined,
+              pull.mergedFrom,
             );
             return {
               ok: true,
@@ -1040,7 +1042,7 @@ export class MergeReviews {
       if (sent && caught instanceof ForgeMergeUnconfirmed) guard?.markUnconfirmed?.();
       const after = sent ? await forge.pull?.(review.number).catch(() => undefined) : undefined;
       if (after?.merged && (after.headSha === candidate.headSha || forge.mergeNamesNoVersion))
-        return merged(after.mergedSha, after.headSha);
+        return merged(after.mergedSha, after.headSha, after.mergedFrom);
       const refusal = guard
         ? await this.merges.refusalStop(forge, guard, caught, message, taskId)
         : /Head branch was modified/i.test(message)
