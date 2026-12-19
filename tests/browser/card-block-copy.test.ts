@@ -364,7 +364,8 @@ function generated(next: () => number): Block {
     kind: "paragraphs",
     html: paragraphs
       .map((lines) => `<p>${lines.map((line) => `${escaped(line)}${hidden()}`).join("<br>")}</p>`)
-      .join(""),
+      // A newline between the tags, as authors write them, which a block of paragraphs never shows.
+      .join("\n"),
     shown: paragraphs.map((lines) => lines.join("\n")).join("\n\n"),
   };
 }

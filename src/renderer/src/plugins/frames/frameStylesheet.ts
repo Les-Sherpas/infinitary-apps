@@ -202,9 +202,10 @@ export const FRAME_BASE_STYLE = `
   /* Authors also write a marked block as raw lines with no paragraphs or
      breaks (a <div> holding an email as typed); its line breaks are the text's
      own, so it keeps them as a <pre> does, and Copy, which copies what shows,
-     keeps them too. A block built from paragraphs or <br> keeps normal
-     whitespace, or the newlines between its tags would show as extra lines. */
-  [data-inf-copy]:not(button, pre):not(:has(> :is(p, div, br, ul, ol, dl, table, blockquote, figure, details, h1, h2, h3, h4, h5, h6, hr, section))) {
+     keeps them too. A block built from paragraphs, <br> or other blocks keeps
+     normal whitespace, or the newlines between its tags would show as extra
+     lines. */
+  [data-inf-copy]:not(button, pre):not(:has(> :is(p, div, pre, br, ul, ol, dl, table, blockquote, figure, details, h1, h2, h3, h4, h5, h6, hr, section))) {
     white-space: pre-wrap; overflow-wrap: anywhere;
   }
   [data-inf-copy]:not(button) > :first-child + * { margin-top: 0; }
