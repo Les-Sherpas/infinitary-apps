@@ -12,7 +12,6 @@ import { clockTime, type QuotaSnapshotView } from "@shared/quota";
 import { type SeatToolHeard, seatServing } from "../axi/seatCommands";
 import type { ServedSequences } from "../personal/sequencesSkill";
 import { createPiSessionFactory } from "../pi/sessionFactory";
-import { summaryCompaction } from "../session/compaction";
 import type {
   ModelSession,
   SessionEvent,
@@ -415,10 +414,15 @@ export class FirstmateSeat {
         binding,
         model,
         tools,
-        ...(serving ? { commands: serving.commands } : {}),
+        ...(serving
+          ? {
+              commands: serving.commands,
+              typed: this.host.tools(answerWhole, () => writer?.writingModel?.(), false),
+            }
+          : {}),
         instructions: { text: sequences.text, sha: sequences.sha },
         ...(resume ? { resume } : {}),
-        compaction: () => summaryCompaction(this.options.settings.getSummaryPoint()),
+        summaryPoint: () => this.options.settings.getSummaryPoint(),
       }),
     );
     if (this.disposed) {

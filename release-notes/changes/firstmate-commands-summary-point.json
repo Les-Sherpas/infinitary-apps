@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "firstmate-commands-summary-point",
+      "reason": "Internal: in alpha builds the first mate served the app's tools as commands summarizes after the same work as one served tools, about 9,000 tokens sooner; nothing a person sees or sets changes, and release builds serve the first mate tools."
+    }
+  ]
+}

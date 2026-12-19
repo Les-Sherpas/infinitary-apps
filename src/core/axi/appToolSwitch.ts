@@ -177,15 +177,13 @@ export function appCommandsNote(held: readonly HeldAppTool[]): string | undefine
 }
 
 /**
- * The tokens a session served commands carries fewer than one served the same
- * tools as tools: each bridged tool's name, description and schema as a
- * provider is sent them, less the command lines served in their place. Counted
- * at the app's own four characters a token (`estimateTokens`), which counts a
- * schema's dense JSON as fewer tokens than a provider does, so the summary
- * point this lowers never falls below where a tools session would summarize.
+ * The tokens `held` tools take as a provider is sent them: each one's name,
+ * description and schema, at the app's own four characters a token
+ * (`estimateTokens`), which counts a schema's dense JSON as fewer tokens than
+ * a provider does.
  */
-export function unservedToolTokens(held: readonly HeldAppTool[], note: string | undefined): number {
-  const tools = held.reduce(
+export function appToolTextTokens(held: readonly HeldAppTool[]): number {
+  return held.reduce(
     (sum, tool) =>
       sum +
       estimateTokens(
@@ -197,5 +195,15 @@ export function unservedToolTokens(held: readonly HeldAppTool[], note: string | 
       ),
     0,
   );
-  return Math.max(0, tools - (note ? estimateTokens(note) : 0));
+}
+
+/**
+ * The tokens a session served commands carries fewer than one served the same
+ * tools as tools: each bridged tool's text (`appToolTextTokens`), less the
+ * command lines served in their place. Undercounting the schemas keeps the
+ * summary point this lowers from falling below where a tools session would
+ * summarize.
+ */
+export function unservedToolTokens(held: readonly HeldAppTool[], note: string | undefined): number {
+  return Math.max(0, appToolTextTokens(held) - (note ? estimateTokens(note) : 0));
 }
