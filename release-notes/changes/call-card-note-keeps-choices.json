@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "call-card-note-keeps-choices",
+      "kind": "fix",
+      "area": "firstmate",
+      "title": "On a call, your first mate knows a long card's choices",
+      "body": "On a call, your first mate reads the card in front of you. A long card was cut part way through a word, so it never learned the card's choices and could not tell you what you can pick. Now it always gets the card's title and every choice, and a long card's words stop at the end of a sentence, heading or word, with a note that the card goes on.",
+      "noPicture": "The change is in what the call's voice is told about the card, not in anything on screen.",
+      "noDocsSite": "Calls and Live voice are in alpha builds only; the docs site covers them once they are public.",
+      "provenance": { "origin": "change" }
+    }
+  ]
+}

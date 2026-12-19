@@ -1,10 +1,10 @@
 import { randomUUID } from "node:crypto";
 import type { Card } from "@shared/cards";
-import { cardWords } from "@shared/cardWords";
 import type { FmEvent } from "@shared/events";
 import type { CallEnd, CallLive, CallStarted } from "@shared/liveVoice";
-import { CALL_SETUP, cardNoteText } from "../prompts/liveVoiceCall";
+import { CALL_SETUP } from "../prompts/liveVoiceCall";
 import { CallBridge, type WorkResult } from "./callBridge";
+import { cardNote } from "./cardNote";
 import { type LiveVoiceModels, NoVoice, type OpenedVoice } from "./liveVoiceModels";
 import type { VoiceEvents, VoiceUsage } from "./voiceSession";
 
@@ -22,9 +22,6 @@ export const LIVE_VOICE_CALL_PURPOSE = "live-voice-call";
 
 /** How long a work request waits for the first mate before the voice says it goes on a card. */
 export const WORK_WAIT_MS = 3 * 60_000;
-
-/** The longest card text the voice is given: the title, the words and the choices. */
-const CARD_NOTE_CHARS = 1_200;
 
 /** Who started a call: its pushes go to that one window alone. */
 export type CallListener = {
@@ -70,14 +67,6 @@ type Call = {
   ended: boolean;
   unsubscribe: () => void;
 };
-
-/** The card in front as the voice reads it: its title, words and choices. */
-export function cardNote(card: Card): string {
-  const words = cardWords(card.body).replace(/\s+/g, " ").trim();
-  const choices = card.actions.map((action) => action.label).filter(Boolean);
-  const note = cardNoteText({ title: card.title, words, choices });
-  return note.length <= CARD_NOTE_CHARS ? note : `${note.slice(0, CARD_NOTE_CHARS - 1).trimEnd()}…`;
-}
 
 /**
  * Why a call that opened no session is over. `unavailable` sends the person
