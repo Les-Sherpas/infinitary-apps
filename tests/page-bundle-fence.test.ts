@@ -67,9 +67,12 @@ test("a page that imports the contract fails to build, naming the imports that b
 
 test("a page that imports the contract later, on demand, fails to build too", async () => {
   const dir = page({
-    "main.ts": 'void import("./shared/ipc").then(({ invokeContract }) => console.log(invokeContract));\n',
+    "main.ts":
+      'void import("./shared/ipc").then(({ invokeContract }) => console.log(invokeContract));\n',
   });
-  await expect(buildPage(dir)).rejects.toThrow("kept out of this bundle; it came in through main.ts");
+  await expect(buildPage(dir)).rejects.toThrow(
+    "kept out of this bundle; it came in through main.ts",
+  );
 });
 
 test("a page that reads the contract's types and its version file alone builds", async () => {
