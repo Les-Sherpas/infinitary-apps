@@ -331,10 +331,10 @@ export class CrewToolHooks {
   }
 
   /**
-   * An unsafe data reader's integrations, as typed tools since it has no
-   * shell for the command: its task's rules, every answer fenced whole, and
-   * every call that waits kept on its one approval card
-   * (`IntegrationsService.forReader`).
+   * An unsafe data reader's integrations, which it holds itself since it has
+   * no task channel, as tools or through its command tool: its task's rules,
+   * every answer fenced whole, and every call that waits kept on its one
+   * approval card (`IntegrationsService.forReader`).
    */
   private readerIntegrationHooks(
     task: TaskRuntime,

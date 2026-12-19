@@ -902,23 +902,24 @@ export class SessionHost {
       const appHome = listsChange(this.options.homeChanges?.(), TASK_COMMAND_FACTS)
         ? (command: string) => this.taskCommandFacts(held, command)
         : undefined;
-      const carried =
+      // A reader's answers reach it whole, since its fence refuses the temporary folder.
+      const heldTool =
         split && commandTool
-          ? serveAnswerFiles(
-              [
-                heldCommandTool(
-                  {
-                    tools: split.commands,
-                    files: !spec.fenced,
-                    shell: !spec.fenced,
-                    ...(appHome ? { home: appHome } : {}),
-                  },
-                  folders.work,
-                ),
-              ],
-              folders.temp,
+          ? heldCommandTool(
+              {
+                tools: split.commands,
+                files: !spec.fenced,
+                shell: !spec.fenced,
+                ...(appHome ? { home: appHome } : {}),
+              },
+              folders.work,
             )
-          : [];
+          : undefined;
+      const carried = !heldTool
+        ? []
+        : spec.fenced
+          ? [heldTool]
+          : serveAnswerFiles([heldTool], folders.temp);
       const tools = split ? [...split.kept, ...carried] : bound;
       // Grant the forwarded bound app tools to this computer's AxiChannel so
       // the bridged task commands work here too (panel tools stay home-only);
@@ -932,11 +933,7 @@ export class SessionHost {
       const appShell =
         bridged.length > 0
           ? withAppToolWords(words, () =>
-              this.options.commands?.grantAppTools?.(
-                held.task,
-                bridged,
-                appHome,
-              ),
+              this.options.commands?.grantAppTools?.(held.task, bridged, appHome),
             )
           : undefined;
       // Its git reaches a code host only through this computer's endpoint,

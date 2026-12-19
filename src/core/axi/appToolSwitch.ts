@@ -11,8 +11,10 @@ import {
 import type { AppToolWordsMode } from "./appToolWords";
 
 /**
- * Whether a crewmate's bridged app tools, and the first mate's tools, reach it
- * as commands instead of tools (docs/axi-commands.md, "The switch"). Each seat
+ * Whether a crewmate's app tools, and the first mate's tools, reach it as
+ * commands instead of tools (docs/axi-commands.md, "The switch"): through its
+ * shell, or through its command tool for an unsafe data reader and a crewmate
+ * whose computer has no task channel. Each seat
  * (crewmates, the first mate) has a row per runtime with an alpha setting and
  * a release setting: an alpha build is one whose version `isAlphaVersion`
  * reads as an alpha, the test the freeze recorder uses, and every other build

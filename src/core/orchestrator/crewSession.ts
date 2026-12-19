@@ -516,7 +516,8 @@ function servedCrewmateSpec(
       : served;
   const split = commands ? splitAppCommands(answered) : undefined;
   // With no task channel its commands run through a tool of its own over the
-  // tools they carry, wrapped as they are; a reader's reads no file.
+  // tools they carry, its long answers saved as theirs are; a reader's reads
+  // no file, and its answers reach it whole, since its fence refuses that folder.
   const toolName =
     binding.backend === "claude" ? CREW_COMMAND_TOOL : APP_COMMAND_TOOL_NAME;
   const held =
@@ -532,7 +533,7 @@ function servedCrewmateSpec(
         )
       : undefined;
   const carried =
-    held && answered !== served && spec.tempDir !== undefined
+    held && !spec.fenced && answered !== served && spec.tempDir !== undefined
       ? serveAnswerFiles([held], spec.tempDir)
       : held
         ? [held]
