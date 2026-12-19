@@ -1,4 +1,5 @@
 import type { TaskDelivery } from "../storage/taskRecords";
+import { DELIVERY_WORDS } from "./boardRecords";
 
 /**
  * A row's delivery as the board and a task's record send it (INF-3908): the
@@ -14,13 +15,12 @@ export function deliveryViewOf(
   delivery: TaskDelivery | null | undefined,
 ): (TaskDelivery & { reviewCovers?: boolean; reviewSameFiles?: boolean }) | null {
   if (!delivery) return null;
-  const {
-    presentation: _presentation,
-    presentations: _presentations,
-    liveValidation: _liveValidation,
-    ciRepair: _ciRepair,
-    closedPolicies: _closedPolicies,
-    ...view
-  } = delivery;
-  return view;
+  // Copied by key, never read: a lean board row reads these words from the
+  // saved record when they are read (`boardRecords.ts`).
+  const view: Record<string, unknown> = {};
+  for (const field of Object.keys(delivery))
+    if (!LEFT_OUT.has(field)) view[field] = delivery[field as keyof TaskDelivery];
+  return view as TaskDelivery;
 }
+
+const LEFT_OUT: ReadonlySet<string> = new Set(DELIVERY_WORDS);

@@ -139,7 +139,7 @@ function entries(chars: number, salt: number): string[] {
 }
 
 /** A change story of about `chars` characters as saved, in the shape the app saves. */
-function story(taskId: string, chars: number): ChangePresentationRecord {
+export function story(taskId: string, chars: number): ChangePresentationRecord {
   const rating = (salt: number) => ({ level: "low" as const, why: prose(60, salt) });
   const shaped = (verification: string[]) =>
     changePresentationSchema.parse({
@@ -182,7 +182,7 @@ function story(taskId: string, chars: number): ChangePresentationRecord {
   return { revisions: [shaped(entries(rest, 17))], receipts: [] };
 }
 
-function validation(taskId: string, chars: number, at: number): LiveValidation {
+export function validation(taskId: string, chars: number, at: number): LiveValidation {
   const head = commit(`${taskId}-head`);
   const part = Math.max(1, Math.floor((chars - 700) / 8));
   const words = (salt: number) => prose(Math.min(part, 4_000), salt);
@@ -233,7 +233,7 @@ function validation(taskId: string, chars: number, at: number): LiveValidation {
   });
 }
 
-function repair(taskId: string, chars: number, at: number): CheckRepairLedger {
+export function repair(taskId: string, chars: number, at: number): CheckRepairLedger {
   const headSha = commit(`${taskId}-head`);
   const evidence = prose(Math.max(1, Math.floor((chars - 400) / 2)), 31);
   return {
