@@ -69,6 +69,11 @@ test("selection keeps usual Copy, unrelated typing does not repaint, and an abse
     };
     const comment = page.getByRole("textbox", { name: NOTE_COMMENT_LABEL });
     const annotate = page.getByRole("button", { name: new RegExp(`^${ANNOTATE}`) });
+    const pointAt = page.getByRole("button", { name: new RegExp(`^${POINT_AT}`) });
+    // Closing the editor hands focus to Point at on the next animation frame; a selection
+    // made before that lands would lose the frame's focus and never be offered.
+    const focusHandedBack = () =>
+      expect.poll(() => document.activeElement === pointAt.element()).toBe(true);
     // INF-3786: with Point at off a selection only offers Annotate; frame-focused
     // Escape consumes the offer, never the card (review r2).
     await selectWords();
@@ -80,7 +85,7 @@ test("selection keeps usual Copy, unrelated typing does not repaint, and an abse
     expect(frame.isConnected).toBe(true);
 
     // With Point at on, a selection opens the editor at once with the caret in its comment.
-    await userEvent.click(page.getByRole("button", { name: new RegExp(`^${POINT_AT}`) }));
+    await userEvent.click(pointAt);
     await selectWords();
     await expect.element(comment).toBeVisible();
     await expect.poll(() => document.activeElement === comment.element()).toBe(true);
@@ -88,6 +93,7 @@ test("selection keeps usual Copy, unrelated typing does not repaint, and an abse
     expect(selectedSpan).toBeDefined();
     await userEvent.keyboard("{Escape}");
     await expect.element(comment).not.toBeInTheDocument();
+    await focusHandedBack();
     expect(useShellStore.getState().annotationPick).toBeNull();
     expect(frame.isConnected).toBe(true);
     // The pick turned Point at off, so the next selection only offers Annotate again.
@@ -100,6 +106,7 @@ test("selection keeps usual Copy, unrelated typing does not repaint, and an abse
     await expect.poll(() => document.activeElement === comment.element()).toBe(true);
     await userEvent.keyboard("{Enter}");
     await expect.poll(() => useShellStore.getState().replyNotes[card.id]?.length).toBe(1);
+    await focusHandedBack();
     expect(useShellStore.getState().replyNotes[card.id]?.[0]).toMatchObject({
       comment: "",
       span: selectedSpan,
