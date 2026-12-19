@@ -1,7 +1,8 @@
 import { type Card, onStage } from "@shared/cards";
-import * as m from "@shared/i18n/messages.generated";
+import { inLanguage } from "@shared/i18n/current";
+import { SOURCE_LANGUAGE } from "@shared/i18n/languages";
 import type { VoiceMovePlace } from "@shared/liveVoice";
-import type { VoiceMove } from "@shared/voiceMoves";
+import { VOICE_MOVE_REFUSALS, type VoiceMove } from "@shared/voiceMoves";
 import { cardSearchRefusal } from "../app/cardSearchRows";
 import { cardReadyForCommands, scrollShownCard } from "../app/cardStage";
 import { runWindowCommand, windowCommandRefusal } from "../app/shellCommands";
@@ -17,6 +18,8 @@ export type VoiceMoveRun =
 
 const refused = (refusal: string): VoiceMoveRun => ({ ran: false, refusal });
 const RAN: VoiceMoveRun = { ran: true };
+/** The window's refusals are catalog words; served to the voice, they stay English (docs/i18n.md). */
+const english = <T>(word: () => T): T => inLanguage(SOURCE_LANGUAGE, word);
 
 /**
  * A call's voice moving through this window's cards (docs/live-voice.md,
@@ -25,20 +28,23 @@ const RAN: VoiceMoveRun = { ran: true };
  * the captain's own keys could not.
  */
 export function runVoiceMove(move: VoiceMove, card: string | undefined): VoiceMoveRun {
+  // Settings refuses every stack move, and no key of the voice's closes it: a move
+  // returns the window to its cards first, so a call never needs a hand to get back.
+  if (useShellStore.getState().view !== "home") useShellStore.getState().setView("home");
   // A message field's own keys page the card; the voice reaches the stage's scroll directly.
   if (move === "message.scroll-card-down" || move === "message.scroll-card-up")
     return scrollShownCard(move === "message.scroll-card-down" ? 1 : -1)
       ? RAN
-      : refused(m.refuseCardScrollsNoFurther());
+      : refused(VOICE_MOVE_REFUSALS.scrollsNoFurther);
   // Go to a card opens command search to type in; the voice names the card instead,
   // and reaches a card off the stack too.
   if (move === "cards.go-to") return goToCard(card ?? "");
-  const refusal = windowCommandRefusal(move);
+  const refusal = english(() => windowCommandRefusal(move));
   if (refusal !== null) return refused(refusal);
   // The voice only brings cards back: on a full stage the key would put every card aside.
   if (move === "cards.minimize-all") {
     const shell = useShellStore.getState();
-    if (cardsPutAside(shell).length === 0) return refused(m.refuseNoCardIsPutAside());
+    if (cardsPutAside(shell).length === 0) return refused(VOICE_MOVE_REFUSALS.nothingPutAside);
     shell.bringBackEveryCard();
     return RAN;
   }
@@ -62,13 +68,12 @@ function wordsOf(text: string): string[] {
  * Brings forward the open card whose title holds most of the spoken words,
  * wherever it stands: on the stack it is shown, put aside it comes back
  * through the minus's own request, held back by the project focus it is let
- * through, and waiting on its author it is shown in front without going
- * back on the stack, as a click on it in Activity does. The first card in
- * the window's card list wins a tie.
+ * through. One waiting on its author moves nothing. The first card in the
+ * window's card list wins a tie.
  */
 function goToCard(spoken: string): VoiceMoveRun {
   const said = wordsOf(spoken);
-  if (said.length === 0) return refused(m.refuseSayWhichCard());
+  if (said.length === 0) return refused(VOICE_MOVE_REFUSALS.sayWhichCard);
   const shell = useShellStore.getState();
   const held = new Set(shell.heldBackCardIds);
   let best: { card: Card; score: number } | undefined;
@@ -79,19 +84,17 @@ function goToCard(spoken: string): VoiceMoveRun {
     if (score > (best?.score ?? 0)) best = { card, score };
   }
   const card = best?.card;
-  if (!card) return refused(m.refuseNoCardMatches({ words: spoken.trim() }));
-  const refusal = cardSearchRefusal(card, shell.thisMac);
+  if (!card) return refused(VOICE_MOVE_REFUSALS.noTitleMatches(spoken.trim()));
+  const refusal = english(() => cardSearchRefusal(card, shell.thisMac));
   if (refusal !== null) return refused(refusal);
+  // The window draws no open card off the stack: one waiting on its author moves
+  // nothing, and the voice hears when it comes back.
+  if (!onStage(card)) return refused(VOICE_MOVE_REFUSALS.waitsOnItsAuthor(card.title));
   const from: VoiceMovePlace | undefined = card.minimized
     ? "aside"
-    : !onStage(card)
-      ? "waiting"
-      : held.has(card.id)
-        ? "held-back"
-        : undefined;
-  if (from === "waiting") shell.openPastCard(card.id);
-  else if (!shell.focusCard(card.id))
-    return refused(m.refuseNoCardMatches({ words: spoken.trim() }));
-  if (useShellStore.getState().view !== "home") useShellStore.getState().setView("home");
+    : held.has(card.id)
+      ? "held-back"
+      : undefined;
+  if (!shell.focusCard(card.id)) return refused(VOICE_MOVE_REFUSALS.noTitleMatches(spoken.trim()));
   return { ran: true, target: card.id, ...(from ? { from } : {}) };
 }

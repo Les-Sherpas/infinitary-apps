@@ -4950,7 +4950,6 @@
     <string name="refuseBrowserTabCannotBeFound">Thẻ mục Trình duyệt hiển thị ảnh của một trang, nên không thể tìm từ trong đó</string>
     <string name="refuseCallsAreNotInThisBuild">Cuộc gọi không có trong bản dựng này</string>
     <string name="refuseCardIsComingUp">Thẻ đang được mở lên</string>
-    <string name="refuseCardScrollsNoFurther">Thẻ không cuộn thêm được theo hướng đó</string>
     <string name="refuseCloseTheOpenDialogFirst">Hãy đóng hộp thoại đang mở trước</string>
     <string name="refuseCommandSearchIsOpen">Tìm kiếm lệnh đang mở</string>
     <string name="refuseDevicesOn">Thiết bị nằm trên %1$s</string>
@@ -4960,10 +4959,8 @@
     <string name="refuseFirstMateShownNow">Thuyền phó này đang được hiện</string>
     <string name="refuseInfinitaryCouldNotConfirmHowThisCopy">Infinitary không thể xác nhận bản sao này đã được cài đặt theo cách nào</string>
     <string name="refuseNoCallIsOn">Không có cuộc gọi nào</string>
-    <string name="refuseNoCardIsPutAside">Không có thẻ nào được để sang một bên</string>
     <string name="refuseNoCardIsShown">Không có thẻ nào đang hiển thị</string>
     <string name="refuseNoCardIsShownOrPutAside">Không có thẻ nào đang hiển thị hoặc được gác lại</string>
-    <string name="refuseNoCardMatches">Không có tiêu đề thẻ nào khớp với “%1$s”</string>
     <string name="refuseNoCardThreadIsReadAboveIts">Không có chuỗi trao đổi nào của thẻ đang được xem phía trên tin nhắn mới nhất</string>
     <string name="refuseNoCardsAreOpen">Không có thẻ nào đang mở</string>
     <string name="refuseNoMessageToRevert">Không có tin nhắn nào để hoàn tác: tin nhắn đã quá một phút hoặc đã được hoàn tác rồi</string>
@@ -4976,7 +4973,6 @@
     <string name="refuseNothingIsBeingFound">Không có nội dung nào đang được tìm trong thẻ này</string>
     <string name="refuseOnlyOneFirstMate">Ở đây chỉ giữ một thuyền phó</string>
     <string name="refuseRunbooksFolderOn">Thư mục quy trình của bạn nằm trên %1$s</string>
-    <string name="refuseSayWhichCard">Hãy nói thẻ nào cần hiển thị</string>
     <string name="refuseSecretsIsNotInThisBuild">Bí mật không có trong bản dựng này</string>
     <string name="refuseSecretsTab">Bí mật</string>
     <string name="refuseSettingsIsAlreadyOpen">Cài đặt đã mở rồi</string>

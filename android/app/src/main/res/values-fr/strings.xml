@@ -5336,7 +5336,6 @@
     <string name="refuseBrowserTabCannotBeFound">L’onglet Navigateur montre une image d’une page, ses mots ne peuvent donc pas être recherchés</string>
     <string name="refuseCallsAreNotInThisBuild">Les appels ne sont pas inclus dans cette version</string>
     <string name="refuseCardIsComingUp">La carte est en train de s’afficher</string>
-    <string name="refuseCardScrollsNoFurther">La carte ne défile pas plus loin dans ce sens</string>
     <string name="refuseCloseTheOpenDialogFirst">Fermez d’abord la boîte de dialogue ouverte</string>
     <string name="refuseCommandSearchIsOpen">La recherche de commandes est ouverte</string>
     <string name="refuseDevicesOn">Appareils est sur %1$s</string>
@@ -5346,10 +5345,8 @@
     <string name="refuseFirstMateShownNow">Il est déjà affiché</string>
     <string name="refuseInfinitaryCouldNotConfirmHowThisCopy">Infinitary n’a pas pu confirmer comment cette copie a été installée</string>
     <string name="refuseNoCallIsOn">Aucun appel n’est en cours</string>
-    <string name="refuseNoCardIsPutAside">Aucune carte n’est mise de côté</string>
     <string name="refuseNoCardIsShown">Aucune carte n’est affichée</string>
     <string name="refuseNoCardIsShownOrPutAside">Aucune carte n’est affichée ni mise de côté</string>
-    <string name="refuseNoCardMatches">Aucun titre de carte ne correspond à « %1$s »</string>
     <string name="refuseNoCardThreadIsReadAboveIts">Aucun fil de carte n’est lu au-dessus de son dernier message</string>
     <string name="refuseNoCardsAreOpen">Aucune carte ouverte</string>
     <string name="refuseNoMessageToRevert">Aucun message à annuler : il date de plus d’une minute ou a déjà été annulé</string>
@@ -5362,7 +5359,6 @@
     <string name="refuseNothingIsBeingFound">Aucune recherche n’est en cours dans cette carte</string>
     <string name="refuseOnlyOneFirstMate">Un seul second est gardé ici</string>
     <string name="refuseRunbooksFolderOn">Votre dossier de procédures est sur %1$s</string>
-    <string name="refuseSayWhichCard">Dites quelle carte afficher</string>
     <string name="refuseSecretsIsNotInThisBuild">Secrets n’est pas inclus dans cette version</string>
     <string name="refuseSecretsTab">Secrets</string>
     <string name="refuseSettingsIsAlreadyOpen">Les Réglages sont déjà ouverts</string>

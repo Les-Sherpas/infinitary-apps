@@ -143,12 +143,12 @@ function ranMove(call: Attempt, live: Extract<CallLive, { kind: "move" }>): void
       .catch(() => {});
     return;
   }
+  const from = run.from ? { from: run.from } : {};
   let answered = false;
   const answer = () => {
     if (answered || call.over) return;
     answered = true;
     const cardId = cardInFront() ?? null;
-    const from = run.from ? { from: run.from } : {};
     void api.callMoved(live.callId, live.moveId, { ran: true, cardId, ...from }).catch(() => {});
   };
   const { target } = run;

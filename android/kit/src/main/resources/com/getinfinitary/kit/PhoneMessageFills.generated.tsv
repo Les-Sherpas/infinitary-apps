@@ -4560,7 +4560,6 @@ refuseARecordingIsRunning
 refuseBrowserTabCannotBeFound		
 refuseCallsAreNotInThisBuild		
 refuseCardIsComingUp		
-refuseCardScrollsNoFurther		
 refuseCloseTheOpenDialogFirst		
 refuseCommandSearchIsOpen		
 refuseDevicesOn	home	
@@ -4570,10 +4569,8 @@ refuseFirstMateCannotControl
 refuseFirstMateShownNow		
 refuseInfinitaryCouldNotConfirmHowThisCopy		
 refuseNoCallIsOn		
-refuseNoCardIsPutAside		
 refuseNoCardIsShown		
 refuseNoCardIsShownOrPutAside		
-refuseNoCardMatches	words	
 refuseNoCardThreadIsReadAboveIts		
 refuseNoCardsAreOpen		
 refuseNoMessageToRevert		
@@ -4586,7 +4583,6 @@ refuseNoUpdateIsSavingWorkNow
 refuseNothingIsBeingFound		
 refuseOnlyOneFirstMate		
 refuseRunbooksFolderOn	computer	
-refuseSayWhichCard		
 refuseSecretsIsNotInThisBuild		
 refuseSecretsTab		
 refuseSettingsIsAlreadyOpen		

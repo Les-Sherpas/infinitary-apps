@@ -8,18 +8,22 @@ import {
 import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
 import { SettingsStore } from "../../src/core/storage/settingsStore";
+import { seedTask } from "../../src/core/tasks/seedTask";
+import { TaskService } from "../../src/core/tasks/taskService";
 import type { Card } from "../../src/shared/cards";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { GROK_VOICE_MODEL, LIVE_VOICE_APPROVAL_VERSION } from "../../src/shared/liveVoice";
+import { VOICE_MOVE_REFUSALS } from "../../src/shared/voiceMoves";
 import { seedGrokSubscription } from "../helpers/liveVoiceHome";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedAccountRegistry } from "./accountFixtures";
 import { voiceSettled } from "./dictation";
 import { bubbleWords, mateBubble } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
+import { recordTab } from "./rails";
 import { readSavedData } from "./savedData";
-import { cardScroller, shownCard, stagePrepared } from "./stack";
-import { focusOn, pressKey } from "./windowKeys";
+import { cardScroller, cardThread, shownCard, stagePrepared } from "./stack";
+import { focusOn, pressKey, runFromSearch } from "./windowKeys";
 
 /**
  * INF-15533's approved plan, part voice-card-moves, from the captain's words:
@@ -39,6 +43,8 @@ const LAUNCH = "Pick the launch day";
 const NAME = "Name the release";
 const PICTURE = "Choose the release notes picture";
 const LONG = "Read the launch checklist";
+const CHART = "Chart the harbour soundings";
+const BUDGET = "Approve the harbour budget";
 
 const card = (id: string, title: string, priority: number, body?: string): Card => ({
   id,
@@ -114,6 +120,18 @@ test("a call's voice moves through the cards, puts one aside and brings it back,
     cards.upsert(card("card-second", NAME, 20));
     cards.upsert(card("card-third", PICTURE, 10));
     cards.upsert(card("card-long", LONG, 5, CHECKLIST));
+    cards.appendMessage({ cardId: "card-long", who: "captain", text: "Who owns step 12?" });
+    cards.appendMessage({ cardId: "card-long", who: "firstmate", text: "The release crew does." });
+    const tasks = new TaskService({ db, strict: true });
+    seedTask(tasks, {
+      id: "harbour",
+      title: CHART,
+      intent: { goal: "Chart the harbour's soundings.", userWords: "Chart the harbour for me." },
+      status: "idle",
+    });
+    cards.upsert({ ...card("card-chart", CHART, 4), taskId: "harbour" });
+    // Sent back to its author, so it waits off the stack.
+    cards.upsert({ ...card("card-budget", BUDGET, 3), awaiting: "answer" });
   } finally {
     db.close();
   }
@@ -122,7 +140,7 @@ test("a call's voice moves through the cards, puts one aside and brings it back,
     withMockProvider: true,
     env: { INFINITARY_LIVE_VOICE_GROK_URL: url },
   });
-  const { page } = launched;
+  const { page, app } = launched;
   await keepFirstmateOnStandIn(page);
   await voiceSettled(page);
   const box = page.locator("[data-prompt-dock]");
@@ -170,7 +188,7 @@ test("a call's voice moves through the cards, puts one aside and brings it back,
     const none = voice.press("cards.minimize-all");
     await expect
       .poll(() => resultOf(voice, none))
-      .toBe(moveRefusedResult(m.refuseNoCardIsPutAside()));
+      .toBe(moveRefusedResult(VOICE_MOVE_REFUSALS.nothingPutAside));
 
     const aside = voice.press("cards.minimize");
     await expect.poll(() => minimizedOf(userDataDir, "card-first")).toBe(true);
@@ -211,6 +229,55 @@ test("a call's voice moves through the cards, puts one aside and brings it back,
     const press = voice.press("cards.done");
     await expect.poll(() => resultOf(voice, press)).toBe(NOT_A_MOVE_RESULT);
     await expect(shownCard(page, LONG)).toBeVisible();
+    expect(spokenMessages(userDataDir)).toBe(asksBefore);
+  });
+
+  await test.step("the voice hides and shows the card's thread", async () => {
+    const thread = cardThread(page, "card-long");
+    const shown = (await thread.count()) > 0;
+    const first = voice.press("cards.thread");
+    await expect(thread).toHaveCount(shown ? 0 : 1);
+    await expect.poll(() => resultOf(voice, first)).toBe(movedResult("cards.thread", LONG));
+    const second = voice.press("cards.thread");
+    await expect(thread).toHaveCount(shown ? 1 : 0);
+    await expect.poll(() => resultOf(voice, second)).toBeDefined();
+  });
+
+  await test.step("the voice shows a task card's tab, and hears the window's refusal on a card about no task", async () => {
+    const other = voice.press("cards.show-timeline");
+    await expect
+      .poll(() => resultOf(voice, other))
+      .toBe(moveRefusedResult(m.refuseThisCardIsNotAboutATask()));
+    const go = voice.press("cards.go-to", "harbour soundings");
+    await expect(shownCard(page, CHART)).toBeVisible();
+    await expect.poll(() => resultOf(voice, go)).toBe(movedResult("cards.go-to", CHART));
+    const tab = voice.press("cards.show-timeline");
+    await expect(recordTab(page, "timeline")).toHaveAttribute("aria-selected", "true");
+    await expect.poll(() => resultOf(voice, tab)).toBeDefined();
+  });
+
+  await test.step("going to a card waiting on its author moves nothing and says when it comes back", async () => {
+    const go = voice.press("cards.go-to", "harbour budget");
+    await expect
+      .poll(() => resultOf(voice, go))
+      .toBe(moveRefusedResult(VOICE_MOVE_REFUSALS.waitsOnItsAuthor(BUDGET)));
+    await expect(recordTab(page, "timeline")).toHaveAttribute("aria-selected", "true");
+  });
+
+  await test.step("a move with Settings open returns the window to its cards", async () => {
+    const general = page.locator("[data-settings-column]");
+    await runFromSearch(app, page, "settings.open");
+    await expect(general).toBeVisible();
+    const go = voice.press("cards.go-to", "launch checklist");
+    await expect(general).toHaveCount(0);
+    await expect(shownCard(page, LONG)).toBeVisible();
+    await expect.poll(() => resultOf(voice, go)).toBe(movedResult("cards.go-to", LONG));
+    await runFromSearch(app, page, "settings.open");
+    await expect(general).toBeVisible();
+    const previous = voice.press("cards.previous");
+    await expect(general).toHaveCount(0);
+    const moved = movedResult("cards.previous", "\u0000").split("\u0000")[0] ?? "";
+    await expect.poll(() => resultOf(voice, previous)?.startsWith(moved)).toBe(true);
     expect(spokenMessages(userDataDir)).toBe(asksBefore);
   });
 });

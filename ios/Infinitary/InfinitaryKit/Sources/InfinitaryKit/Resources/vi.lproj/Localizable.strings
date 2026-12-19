@@ -4368,7 +4368,6 @@
 "refuseBrowserTabCannotBeFound" = "Thẻ mục Trình duyệt hiển thị ảnh của một trang, nên không thể tìm từ trong đó";
 "refuseCallsAreNotInThisBuild" = "Cuộc gọi không có trong bản dựng này";
 "refuseCardIsComingUp" = "Thẻ đang được mở lên";
-"refuseCardScrollsNoFurther" = "Thẻ không cuộn thêm được theo hướng đó";
 "refuseCloseTheOpenDialogFirst" = "Hãy đóng hộp thoại đang mở trước";
 "refuseCommandSearchIsOpen" = "Tìm kiếm lệnh đang mở";
 "refuseDevicesOn" = "Thiết bị nằm trên %1$@";
@@ -4378,10 +4377,8 @@
 "refuseFirstMateShownNow" = "Thuyền phó này đang được hiện";
 "refuseInfinitaryCouldNotConfirmHowThisCopy" = "Infinitary không thể xác nhận bản sao này đã được cài đặt theo cách nào";
 "refuseNoCallIsOn" = "Không có cuộc gọi nào";
-"refuseNoCardIsPutAside" = "Không có thẻ nào được để sang một bên";
 "refuseNoCardIsShown" = "Không có thẻ nào đang hiển thị";
 "refuseNoCardIsShownOrPutAside" = "Không có thẻ nào đang hiển thị hoặc được gác lại";
-"refuseNoCardMatches" = "Không có tiêu đề thẻ nào khớp với “%1$@”";
 "refuseNoCardThreadIsReadAboveIts" = "Không có chuỗi trao đổi nào của thẻ đang được xem phía trên tin nhắn mới nhất";
 "refuseNoCardsAreOpen" = "Không có thẻ nào đang mở";
 "refuseNoMessageToRevert" = "Không có tin nhắn nào để hoàn tác: tin nhắn đã quá một phút hoặc đã được hoàn tác rồi";
@@ -4394,7 +4391,6 @@
 "refuseNothingIsBeingFound" = "Không có nội dung nào đang được tìm trong thẻ này";
 "refuseOnlyOneFirstMate" = "Ở đây chỉ giữ một thuyền phó";
 "refuseRunbooksFolderOn" = "Thư mục quy trình của bạn nằm trên %1$@";
-"refuseSayWhichCard" = "Hãy nói thẻ nào cần hiển thị";
 "refuseSecretsIsNotInThisBuild" = "Bí mật không có trong bản dựng này";
 "refuseSecretsTab" = "Bí mật";
 "refuseSettingsIsAlreadyOpen" = "Cài đặt đã mở rồi";

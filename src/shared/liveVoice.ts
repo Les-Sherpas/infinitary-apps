@@ -283,10 +283,10 @@ export type CallLive = z.infer<typeof callLiveSchema>;
 
 /**
  * Where a card a voice move brought to the front stood before it: put aside,
- * off the stack waiting on its author, or held back by this window's
- * project focus. Absent for a card already on the stack.
+ * or held back by this window's project focus. Absent for a card already on
+ * the stack.
  */
-export const VOICE_MOVE_PLACES = ["aside", "waiting", "held-back"] as const;
+export const VOICE_MOVE_PLACES = ["aside", "held-back"] as const;
 export type VoiceMovePlace = (typeof VOICE_MOVE_PLACES)[number];
 
 /**

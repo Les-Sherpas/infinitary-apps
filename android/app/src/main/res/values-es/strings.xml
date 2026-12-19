@@ -5336,7 +5336,6 @@
     <string name="refuseBrowserTabCannotBeFound">La pestaña Navegador muestra una imagen de una página, así que sus palabras no se pueden buscar</string>
     <string name="refuseCallsAreNotInThisBuild">Las llamadas no están en esta compilación</string>
     <string name="refuseCardIsComingUp">La tarjeta aún está apareciendo</string>
-    <string name="refuseCardScrollsNoFurther">La tarjeta no se desplaza más en esa dirección</string>
     <string name="refuseCloseTheOpenDialogFirst">Primero cierra el cuadro de diálogo abierto</string>
     <string name="refuseCommandSearchIsOpen">La búsqueda de comandos está abierta</string>
     <string name="refuseDevicesOn">Dispositivos está en %1$s</string>
@@ -5346,10 +5345,8 @@
     <string name="refuseFirstMateShownNow">Ya se muestra</string>
     <string name="refuseInfinitaryCouldNotConfirmHowThisCopy">Infinitary no pudo confirmar cómo se instaló esta copia</string>
     <string name="refuseNoCallIsOn">No hay ninguna llamada en curso</string>
-    <string name="refuseNoCardIsPutAside">No hay ninguna tarjeta apartada</string>
     <string name="refuseNoCardIsShown">No se muestra ninguna tarjeta</string>
     <string name="refuseNoCardIsShownOrPutAside">No se muestra ni está apartada ninguna tarjeta</string>
-    <string name="refuseNoCardMatches">Ningún título de tarjeta coincide con «%1$s»</string>
     <string name="refuseNoCardThreadIsReadAboveIts">Ningún hilo de tarjeta está leído por encima de su último mensaje</string>
     <string name="refuseNoCardsAreOpen">No hay tarjetas abiertas</string>
     <string name="refuseNoMessageToRevert">No hay mensaje que revertir: tiene más de un minuto o ya se revirtió</string>
@@ -5362,7 +5359,6 @@
     <string name="refuseNothingIsBeingFound">No se está buscando nada en esta tarjeta</string>
     <string name="refuseOnlyOneFirstMate">Aquí solo hay un primer oficial</string>
     <string name="refuseRunbooksFolderOn">Tu carpeta de manuales está en %1$s</string>
-    <string name="refuseSayWhichCard">Di qué tarjeta mostrar</string>
     <string name="refuseSecretsIsNotInThisBuild">Secretos no está en esta compilación</string>
     <string name="refuseSecretsTab">Secretos</string>
     <string name="refuseSettingsIsAlreadyOpen">Configuración ya está abierta</string>

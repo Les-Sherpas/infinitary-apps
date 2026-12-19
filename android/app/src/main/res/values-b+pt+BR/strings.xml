@@ -5336,7 +5336,6 @@
     <string name="refuseBrowserTabCannotBeFound">A aba Navegador mostra uma imagem de uma página, então as palavras dela não podem ser buscadas</string>
     <string name="refuseCallsAreNotInThisBuild">As ligações não estão nesta versão</string>
     <string name="refuseCardIsComingUp">O cartão ainda está aparecendo</string>
-    <string name="refuseCardScrollsNoFurther">O cartão não rola mais nessa direção</string>
     <string name="refuseCloseTheOpenDialogFirst">Feche primeiro a caixa de diálogo aberta</string>
     <string name="refuseCommandSearchIsOpen">A busca de comandos está aberta</string>
     <string name="refuseDevicesOn">Dispositivos está em %1$s</string>
@@ -5346,10 +5345,8 @@
     <string name="refuseFirstMateShownNow">Ele já está sendo exibido</string>
     <string name="refuseInfinitaryCouldNotConfirmHowThisCopy">O Infinitary não conseguiu confirmar como esta cópia foi instalada</string>
     <string name="refuseNoCallIsOn">Nenhuma ligação em andamento</string>
-    <string name="refuseNoCardIsPutAside">Nenhum cartão foi deixado de lado</string>
     <string name="refuseNoCardIsShown">Nenhum cartão está sendo mostrado</string>
     <string name="refuseNoCardIsShownOrPutAside">Nenhum cartão está sendo mostrado nem foi deixado de lado</string>
-    <string name="refuseNoCardMatches">Nenhum título de cartão corresponde a “%1$s”</string>
     <string name="refuseNoCardThreadIsReadAboveIts">Nenhuma conversa de cartão está sendo lida acima da última mensagem</string>
     <string name="refuseNoCardsAreOpen">Não há cartões abertos</string>
     <string name="refuseNoMessageToRevert">Nenhuma mensagem para reverter: já passou de um minuto ou já foi revertida</string>
@@ -5362,7 +5359,6 @@
     <string name="refuseNothingIsBeingFound">Nada está sendo buscado neste cartão</string>
     <string name="refuseOnlyOneFirstMate">Só há um imediato aqui</string>
     <string name="refuseRunbooksFolderOn">Sua pasta de manuais está em %1$s</string>
-    <string name="refuseSayWhichCard">Diga qual cartão mostrar</string>
     <string name="refuseSecretsIsNotInThisBuild">Segredos não está nesta versão</string>
     <string name="refuseSecretsTab">Segredos</string>
     <string name="refuseSettingsIsAlreadyOpen">Ajustes já está aberto</string>

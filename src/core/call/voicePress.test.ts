@@ -11,6 +11,7 @@ import {
   openGeminiVoice,
   openRealtimeVoice,
   openSocket,
+  toolCalled,
   type VoiceEvents,
   type VoiceSession,
   XAI_REALTIME,
@@ -223,5 +224,15 @@ describe("GPT-Live", () => {
       session = undefined;
       await standIn.stop();
     }
+  });
+});
+
+// OpenAI's Realtime reference lists no function name on response.function_call_arguments.done.
+describe("a call whose event names no tool", () => {
+  it("is a press when it carries a move and no request, otherwise work", () => {
+    toolCalled(MOVING_CALL_SETUP, events(), { id: "a", args: { move: "cards.next" } });
+    toolCalled(MOVING_CALL_SETUP, events(), { id: "b", args: { request: "Merge it." } });
+    expect(pressed).toEqual([{ id: "a", move: "cards.next" }]);
+    expect(work).toEqual([{ id: "b", request: "Merge it." }]);
   });
 });

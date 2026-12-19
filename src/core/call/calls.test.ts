@@ -7,7 +7,6 @@ import {
   LIVE_VOICE_APPROVAL_VERSION,
   LIVE_VOICE_GROK_PROVIDER,
 } from "@shared/liveVoice";
-import { VOICE_MOVES } from "@shared/voiceMoves";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import {
   MOVE_UNANSWERED_RESULT,
@@ -519,9 +518,33 @@ describe("a call's moves on the card stack", () => {
     calls.end(callId);
   });
 
-  // Formal verification, bounded check: "a voice press runs only a move flagged for the voice",
-  // over every keyboard command and a few names no command has.
-  it("pushes to the window exactly the presses that name a voice move, and no first mate turn", async () => {
+  // Formal verification, bounded check, from the plan's words "Limit direct operations to UI
+  // state only": a press runs without a first mate turn only a move that changes what the window
+  // shows, or puts the card in front aside or brings cards back as the minus does. Checked over
+  // every keyboard command and a few names no command has, against the moves the approved plan
+  // names, typed here so widening the voice's list fails until this list is edited on purpose.
+  const UI_ONLY_MOVES = [
+    "cards.next",
+    "cards.previous",
+    "cards.next-new",
+    "cards.go-to",
+    "message.scroll-card-down",
+    "message.scroll-card-up",
+    "cards.maximize",
+    "cards.thread",
+    "cards.show-info",
+    "cards.show-timeline",
+    "cards.show-cards",
+    "cards.show-files",
+    "cards.show-activity",
+    "cards.show-crewmate",
+    "cards.show-browser",
+    "cards.next-tab",
+    "cards.previous-tab",
+    "cards.minimize",
+    "cards.minimize-all",
+  ];
+  it("pushes to the window exactly the presses that name a UI-only move, and no first mate turn", async () => {
     const callId = await startMovingCall(MERGE_CARD.id);
     const names = [
       ...Object.keys(KEYBOARD_COMMANDS),
@@ -543,11 +566,10 @@ describe("a call's moves on the card stack", () => {
     );
 
     const pushed = movesHeard().map((move) => pressed.get(move.moveId));
-    expect(new Set(pushed)).toEqual(new Set(VOICE_MOVES));
-    expect(pushed).toHaveLength(VOICE_MOVES.length);
+    expect(new Set(pushed)).toEqual(new Set(UI_ONLY_MOVES));
+    expect(pushed).toHaveLength(UI_ONLY_MOVES.length);
     for (const [id, name] of pressed)
-      if (!(VOICE_MOVES as readonly string[]).includes(name))
-        expect(resultOf(id), name).toBe(NOT_A_MOVE_RESULT);
+      if (!UI_ONLY_MOVES.includes(name)) expect(resultOf(id), name).toBe(NOT_A_MOVE_RESULT);
     expect(asked).toEqual([]);
     calls.end(callId);
   });

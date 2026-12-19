@@ -4368,7 +4368,6 @@
 "refuseBrowserTabCannotBeFound" = "تعرض علامة تبويب المتصفح صورة لصفحة، لذا لا يمكن البحث في كلماتها";
 "refuseCallsAreNotInThisBuild" = "المكالمات غير موجودة في هذا الإصدار";
 "refuseCardIsComingUp" = "ما زالت البطاقة تظهر";
-"refuseCardScrollsNoFurther" = "لا تتمرر البطاقة أكثر في هذا الاتجاه";
 "refuseCloseTheOpenDialogFirst" = "أغلق مربع الحوار المفتوح أولًا";
 "refuseCommandSearchIsOpen" = "البحث في الأوامر مفتوح";
 "refuseDevicesOn" = "الأجهزة على %1$@";
@@ -4378,10 +4377,8 @@
 "refuseFirstMateShownNow" = "إنه معروض الآن";
 "refuseInfinitaryCouldNotConfirmHowThisCopy" = "تعذّر على Infinitary التأكد من طريقة تثبيت هذه النسخة";
 "refuseNoCallIsOn" = "لا توجد مكالمة جارية";
-"refuseNoCardIsPutAside" = "لا توجد بطاقة موضوعة جانبًا";
 "refuseNoCardIsShown" = "لا توجد بطاقة معروضة";
 "refuseNoCardIsShownOrPutAside" = "لا توجد بطاقة معروضة أو موضوعة جانبًا";
-"refuseNoCardMatches" = "لا يطابق عنوان أي بطاقة «%1$@»";
 "refuseNoCardThreadIsReadAboveIts" = "لا توجد سلسلة بطاقة مقروءة حتى ما قبل أحدث رسائلها";
 "refuseNoCardsAreOpen" = "لا توجد بطاقات مفتوحة";
 "refuseNoMessageToRevert" = "لا توجد رسالة للتراجع عنها: مرّت عليها أكثر من دقيقة أو تم التراجع عنها";
@@ -4394,7 +4391,6 @@
 "refuseNothingIsBeingFound" = "لا يجري البحث عن شيء في هذه البطاقة";
 "refuseOnlyOneFirstMate" = "لا يوجد هنا سوى نائب قبطان واحد";
 "refuseRunbooksFolderOn" = "مجلد أدلة التشغيل على %1$@";
-"refuseSayWhichCard" = "قل أي بطاقة تريد عرضها";
 "refuseSecretsIsNotInThisBuild" = "الأسرار غير موجودة في هذا الإصدار";
 "refuseSecretsTab" = "الأسرار";
 "refuseSettingsIsAlreadyOpen" = "الإعدادات مفتوحة بالفعل";

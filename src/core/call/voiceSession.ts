@@ -140,6 +140,9 @@ export function toolParameters(tool: VoiceTool, capitals = false): Record<string
 /**
  * Tells the call what the voice called: a press when it named the setup's
  * press tool, otherwise work, as a call with one tool always took any call.
+ * OpenAI's Realtime reference lists no name on a call's arguments event, so a
+ * call that names no tool is a press when the setup offers one and its
+ * arguments carry a move and no request.
  */
 export function toolCalled(
   setup: Pick<VoiceSetup, "tools">,
@@ -147,7 +150,15 @@ export function toolCalled(
   call: { id: string; name?: unknown; args: Record<string, unknown> | undefined },
 ): void {
   const text = (key: string) => (typeof call.args?.[key] === "string" ? call.args[key] : "");
-  const tool = setup.tools.find((candidate) => candidate.name === call.name);
+  const tool =
+    typeof call.name === "string"
+      ? setup.tools.find((candidate) => candidate.name === call.name)
+      : setup.tools.find(
+          (candidate) =>
+            candidate.kind === "press" &&
+            typeof call.args?.move === "string" &&
+            call.args.request === undefined,
+        );
   if (tool?.kind === "press" && events.press) {
     const card = text("card").trim();
     events.press({ id: call.id, move: text("move"), ...(card ? { card } : {}) });

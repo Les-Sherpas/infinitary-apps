@@ -5,8 +5,9 @@ import type { Said, VoiceSetup, VoiceTool } from "../call/voiceSession";
 /**
  * What the live voice model is told on a call (docs/live-voice.md, "What the
  * voice is told"): it is the first mate, speaking for itself, and starts
- * anything the app or the crew must do with its one tool, whose result the
- * first mate's own turn writes. Served text: it speaks for every person and
+ * anything the app or the crew must do with its work tool, whose result the
+ * first mate's own turn writes; a call whose window moves through its cards
+ * also presses those moves itself (`PRESS_INSTRUCTIONS`). Served text: it speaks for every person and
  * project, never for this repository. It never lets the voice name a
  * hand-off, even to itself: the voice is the first mate, not someone asking
  * it, and a voice that knows only not to name who does the work said
@@ -76,7 +77,7 @@ export const PRESS_TOOL: VoiceTool = {
 
 /** What a voice that can press is told beside the call's rules. */
 export const PRESS_INSTRUCTIONS = `Moving through the cards:
-- To move through the cards on the captain's screen, call press, never work: show the next, previous or next new card, go to a card by its title, even one put aside or waiting, scroll the card in front, maximize or restore it, show one of its tabs, show or hide its thread, put the card in front aside, or bring back every card put aside. Its result comes at once.
+- These moves come before rule 1: to move through the cards on the captain's screen, call press, never work, even when the captain says show or open: show the next, previous or next new card, go to a card by its title, even one put aside, scroll the card in front, maximize or restore it, show one of its tabs, show or hide its thread, put the card in front aside, or bring back every card put aside. Its result comes at once.
 - After a press, say in a few words what moved, such as "Here's the next one: the release notes card." If its result says it did not happen, say why in a few words. If it says where the card was, such as put aside, say that too.
 - Everything else still goes to work, including choosing, answering, approving or closing a card.`;
 
@@ -126,8 +127,6 @@ export const MOVING_CALL_SETUP: VoiceSetup = {
 /** Where a card the move brought forward stood, in words the voice says. */
 const PLACE_WORDS: Record<VoiceMovePlace, string> = {
   aside: "It was put aside; it is back on the stack now.",
-  waiting:
-    "It is off the stack, waiting on its author; it is shown in front without going back on the stack.",
   "held-back": "The project focus held it back; it is let through now.",
 };
 

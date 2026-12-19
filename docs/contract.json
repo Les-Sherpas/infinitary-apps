@@ -80166,7 +80166,6 @@
                     "type": "string",
                     "enum": [
                       "aside",
-                      "waiting",
                       "held-back"
                     ]
                   }

@@ -1,5 +1,6 @@
 import type { Card } from "@shared/cards";
-import * as m from "@shared/i18n/messages.generated";
+import { setCurrentLanguage } from "@shared/i18n/current";
+import { VOICE_MOVE_REFUSALS } from "@shared/voiceMoves";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { shownEntry } from "../app/stack";
 import { useShellStore } from "../app/store";
@@ -10,7 +11,8 @@ import { runVoiceMove } from "./voiceMove";
  * INF-15533's approved plan, part voice-card-moves, as INF-15559's approved
  * plan changed it: going to a card by voice "that is put aside, waiting or
  * inside another card runs bring forward instead of failing, and the voice
- * names the card's place when a move lands elsewhere". Putting aside and
+ * names the card's place when a move lands elsewhere"; INF-15566's goal says
+ * bring forward on a card waiting on its author moves nothing. Putting aside and
  * bringing back go through the minus's own request (`cards.minimize`).
  */
 
@@ -57,15 +59,16 @@ describe("going to a card by voice", () => {
     expect(shownEntry(state())?.id).toBe("card-b");
   });
 
-  it("shows a card waiting on its author in front without putting it back on the stack", () => {
-    const waiting = { ...FIX, awaiting: "close-out" as const };
+  // INF-15566's approved goal: bring forward on a card waiting for its author's answer
+  // "moves nothing and says when it shows".
+  it("moves nothing for a card waiting on its author, and says when it comes back", () => {
+    const waiting = { ...FIX, awaiting: "answer" as const };
     useShellStore.setState({ cards: [WELCOME, waiting], cardIndex: 0 });
     expect(runVoiceMove("cards.go-to", "merge the footer")).toEqual({
-      ran: true,
-      target: "card-b",
-      from: "waiting",
+      ran: false,
+      refusal: VOICE_MOVE_REFUSALS.waitsOnItsAuthor(FIX.title),
     });
-    expect(shownEntry(state())).toMatchObject({ pastCardId: "card-b" });
+    expect(shownEntry(state())?.id).toBe("card-a");
     expect(minimize).not.toHaveBeenCalled();
   });
 
@@ -89,16 +92,16 @@ describe("going to a card by voice", () => {
     });
     expect(runVoiceMove("cards.go-to", "footer")).toEqual({
       ran: false,
-      refusal: m.refuseNoCardMatches({ words: "footer" }),
+      refusal: VOICE_MOVE_REFUSALS.noTitleMatches("footer"),
     });
     expect(runVoiceMove("cards.go-to", "  ")).toEqual({
       ran: false,
-      refusal: m.refuseSayWhichCard(),
+      refusal: VOICE_MOVE_REFUSALS.sayWhichCard,
     });
   });
 });
 
-describe("bringing every card back by voice", () => {
+describe("moves the window's own keys run", () => {
   // The command's refusals read the window: one with no dialog, viewer or card page drawn.
   beforeEach(() => {
     vi.stubGlobal("document", {
@@ -121,8 +124,35 @@ describe("bringing every card back by voice", () => {
     useShellStore.setState({ cards: [WELCOME, FIX], cardIndex: 0 });
     expect(runVoiceMove("cards.minimize-all", undefined)).toEqual({
       ran: false,
-      refusal: m.refuseNoCardIsPutAside(),
+      refusal: VOICE_MOVE_REFUSALS.nothingPutAside,
     });
     expect(minimize).not.toHaveBeenCalled();
+  });
+
+  // Review of INF-15544: with Settings open every stack move was refused and no voice move
+  // closed it, so the captain needed a hand to get back to the cards on a call.
+  it("returns the window to its cards from Settings before the move runs", () => {
+    useShellStore.setState({
+      cards: [WELCOME, FIX],
+      cardIndex: 0,
+      readyCardId: "card-a",
+      view: "settings",
+    });
+    expect(runVoiceMove("cards.next", undefined)).toEqual({ ran: true });
+    expect(state().view).toBe("home");
+  });
+
+  // docs/i18n.md, "What stays English": refusals served to a model are English.
+  it("answers the window's refusal in English whatever the app's language", () => {
+    useShellStore.setState({ cards: [WELCOME], cardIndex: 0, readyCardId: "card-a" });
+    setCurrentLanguage("de");
+    try {
+      expect(runVoiceMove("cards.show-timeline", undefined)).toEqual({
+        ran: false,
+        refusal: "This card is not about a task",
+      });
+    } finally {
+      setCurrentLanguage("en");
+    }
   });
 });

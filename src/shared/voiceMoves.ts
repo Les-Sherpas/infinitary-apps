@@ -39,3 +39,22 @@ const MOVES: ReadonlySet<string> = new Set(VOICE_MOVES);
 export function isVoiceMove(id: string): id is VoiceMove {
   return MOVES.has(id);
 }
+
+/**
+ * Refusals only the voice hears, served to a model and so in English
+ * (docs/i18n.md, "What stays English"), like the window's own refusals,
+ * which `runVoiceMove` reads in the source language.
+ */
+export const VOICE_MOVE_REFUSALS = {
+  // i18n-exempt: served to the call's voice, a model, never shown
+  scrollsNoFurther: "The card scrolls no further that way",
+  // i18n-exempt: served to the call's voice, a model, never shown
+  nothingPutAside: "No card is put aside",
+  // i18n-exempt: served to the call's voice, a model, never shown
+  sayWhichCard: "Say which card to show",
+  // i18n-exempt: served to the call's voice, a model, never shown
+  noTitleMatches: (words: string) => `No card's title matches "${words}"`,
+  waitsOnItsAuthor: (title: string) =>
+    // i18n-exempt: served to the call's voice, a model, never shown
+    `"${title}" is off the stack, waiting on its author; it comes back once its author answers`,
+} as const;
