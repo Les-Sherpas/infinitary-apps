@@ -4,6 +4,7 @@ import {
   creditTrailer,
   type MergeWays,
   mergeWayFor,
+  mergingAt,
   type OpenBatch,
   WORDS_WAIT_MS,
   withCredit,
@@ -207,6 +208,30 @@ export class BatchMerges {
     return saved;
   }
 
+  /**
+   * A merge the host failed with a passing error, such as its server error or a busy reply,
+   * which sent nothing that could still land: the next pass sends it again. Each try is counted
+   * on the batch with the host's words and logged once (#1941), so a batch whose checks passed
+   * and that keeps failing to merge is seen, and its owner hears of it after a while
+   * (`BatchesOptions.unmerged`).
+   */
+  private failedTry(
+    repo: RepoView,
+    record: BatchRecord,
+    open: OpenBatch,
+    caught: ForgeError,
+  ): BatchRecord {
+    const merging = mergingAt(open) ?? { head: open.head, since: this.host.options.now() };
+    const tries = (merging.tries ?? 0) + 1;
+    console.warn(
+      `[batches] ${repo.name}: the merge of ${this.host.label(repo, open)} failed (try ${tries}); the next pass tries again: ${caught.message}`,
+    );
+    return this.host.save(repo.id, {
+      ...record,
+      open: { ...open, merging: { ...merging, tries, said: caught.message } },
+    });
+  }
+
   /** Merge at the batch's version, keeping one commit per change. */
   async merge(
     repo: RepoView,
@@ -295,14 +320,20 @@ export class BatchMerges {
     } catch (caught) {
       // An unbound post-write response is not a refusal, even on a version-holding host.
       const unbound = caught instanceof ForgeWriteError && caught.outcome === "uncertain";
+      // A merge the host took and could not report on is never sent again at this version:
+      // the next pass reads how it ended (#1941).
       if (
         unbound ||
+        (caught instanceof ForgeMergeUnconfirmed && !caught.beforeSend) ||
         (forge.mergeNamesNoVersion &&
           caught instanceof ForgeError &&
           !caught.beforeSend &&
           !(caught instanceof ForgeAllowanceSpent) &&
           isTransientForgeFailure(caught))
       ) {
+        console.warn(
+          `[batches] ${repo.name}: the merge of ${this.host.label(repo, open)} was sent and not confirmed, so it is not sent again at this version: ${caught.message}`,
+        );
         const { hold: _hold, ...waiting } = open;
         return this.host.save(repo.id, {
           ...record,
@@ -325,6 +356,8 @@ export class BatchMerges {
           },
         });
       }
+      if (caught instanceof ForgeError && isTransientForgeFailure(caught))
+        return this.failedTry(repo, record, open, caught);
       if (!(caught instanceof ForgeError) || caught.failure !== "refused") throw caught;
       // The host's verdict on the merge itself: held with its own words, never sent again.
       const held = hold(record, {

@@ -481,6 +481,7 @@
 "batchesPanelMembersLabel" = "Zmiany w tym pakiecie";
 "batchesPanelMerged" = "scalony";
 "batchesPanelMergedNumber" = "#%1$@ scalony";
+"batchesPanelMerging" = "scalanie trwa %1$@";
 "batchesPanelNeedsYou" = "czeka na ciebie %1$@";
 "batchesPanelNext" = "następny %1$@";
 "batchesPanelNextAfter" = "po zadaniu %1$@";
@@ -525,6 +526,7 @@
 "batchesPanelStartNow" = "Uruchom teraz";
 "batchesPanelStateChecking" = "Kontrole trwają od %1$@";
 "batchesPanelStateCombining" = "Ponowne łączenie zmian na najnowszej gałęzi głównej";
+"batchesPanelStateMerging" = "Kontrole zaliczone; scalanie trwa od %1$@";
 "batchesPanelStateOpening" = "Otwieranie pull requesta pakietu";
 "batchesPanelStateQueue" = "Kontrole zaliczone, czeka w kolejce scalania twojego projektu";
 "batchesPanelStateWaitsForWords" = "Kontrole zaliczone; od %2$@ czeka, aż członek załogi zadania %1$@ odpowie na twoje nowsze słowa";

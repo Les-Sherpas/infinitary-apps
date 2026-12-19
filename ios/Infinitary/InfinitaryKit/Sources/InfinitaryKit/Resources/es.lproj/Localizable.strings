@@ -481,6 +481,7 @@
 "batchesPanelMembersLabel" = "Cambios en este lote";
 "batchesPanelMerged" = "fusionado";
 "batchesPanelMergedNumber" = "#%1$@ fusionado";
+"batchesPanelMerging" = "fusionando %1$@";
 "batchesPanelNeedsYou" = "te necesita %1$@";
 "batchesPanelNext" = "próximo: %1$@";
 "batchesPanelNextAfter" = "tras %1$@";
@@ -525,6 +526,7 @@
 "batchesPanelStartNow" = "Empezar ahora";
 "batchesPanelStateChecking" = "Comprobando desde las %1$@";
 "batchesPanelStateCombining" = "Combinando los cambios de nuevo sobre la rama principal más reciente";
+"batchesPanelStateMerging" = "Comprobaciones superadas; fusionando desde las %1$@";
 "batchesPanelStateOpening" = "Abriendo la solicitud de incorporación de cambios del lote";
 "batchesPanelStateQueue" = "Superó sus comprobaciones y espera en la cola de fusión de tu proyecto";
 "batchesPanelStateWaitsForWords" = "Comprobaciones superadas; espera desde las %2$@ a que el tripulante de %1$@ responda a tus palabras más recientes";

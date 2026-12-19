@@ -627,6 +627,30 @@
       <string>%1$ld تنتظر %2$@</string>
     </dict>
   </dict>
+  <key>batchesPanelStateMergeFailing</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>نجحت الفحوصات؛ قيد الدمج منذ %3$@. فشل الدمج %1$ld مرة حيث يوجد المشروع، ويواصل التطبيق المحاولة (%2$@)</string>
+      <key>one</key>
+      <string>نجحت الفحوصات؛ قيد الدمج منذ %3$@. فشل الدمج مرة واحدة حيث يوجد المشروع، ويواصل التطبيق المحاولة (%2$@)</string>
+      <key>two</key>
+      <string>نجحت الفحوصات؛ قيد الدمج منذ %3$@. فشل الدمج مرتين حيث يوجد المشروع، ويواصل التطبيق المحاولة (%2$@)</string>
+      <key>few</key>
+      <string>نجحت الفحوصات؛ قيد الدمج منذ %3$@. فشل الدمج %1$ld مرات حيث يوجد المشروع، ويواصل التطبيق المحاولة (%2$@)</string>
+      <key>many</key>
+      <string>نجحت الفحوصات؛ قيد الدمج منذ %3$@. فشل الدمج %1$ld مرة حيث يوجد المشروع، ويواصل التطبيق المحاولة (%2$@)</string>
+      <key>other</key>
+      <string>نجحت الفحوصات؛ قيد الدمج منذ %3$@. فشل الدمج %1$ld مرة حيث يوجد المشروع، ويواصل التطبيق المحاولة (%2$@)</string>
+    </dict>
+  </dict>
   <key>batchesPanelStopSays</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

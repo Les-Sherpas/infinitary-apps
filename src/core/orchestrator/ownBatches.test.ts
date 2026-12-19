@@ -319,6 +319,60 @@ describe("the batches of a person's own, wired to the task record", () => {
     expect(at.forge.calls.filter((call) => call.startsWith("putIn"))).toEqual([]);
   });
 
+  // Intent: outside issue #1941: a batch whose checks all passed sat unmerged for hours while
+  // GitHub answered each merge with its server error, and nobody heard. Half an hour after its
+  // checks passed, the first mate hears it once for that version, with the tries and the host's
+  // words, through the inbox's once rule.
+  it("tells the first mate once when a batch whose checks passed has not merged half an hour later", async () => {
+    const said = "GitHub answered 502 to PUT /repos/acme/meter/pulls/31/merge-async: Server Error";
+    const at = home();
+    at.approve(PARSER);
+    at.approve(EXPORT);
+    await at.pass();
+    at.forge.report([{ name: "build", state: "success" }], "clean");
+    at.forge.mergeFails = said;
+    await at.pass();
+    const told = () =>
+      at.heard.told.filter((t) => t.wake.facts.kind === "batch-unmerged").map((t) => t.wake);
+    at.advance(30 * 60_000 - 1_000);
+    await at.pass();
+    expect(told()).toEqual([]);
+    at.advance(1_000);
+    await at.pass();
+    const sent = () => at.forge.calls.filter((call) => call.startsWith("putIn")).length;
+    const tries = sent();
+    await at.pass();
+    const head = at.forge.batchHead;
+    expect(told()).toEqual([
+      {
+        facts: {
+          kind: "batch-unmerged",
+          project: { id: REPO, name: "meter" },
+          change: "#31",
+          url: "https://github.com/acme/meter/pull/31",
+          place: "GitHub",
+          head,
+          waitedMs: expect.any(Number),
+          tries,
+          said,
+          readiness: "clean",
+          members: [at.tasks.get(PARSER.id)?.key, at.tasks.get(EXPORT.id)?.key],
+        },
+        once: `batch-unmerged:${REPO}:${head}`,
+      },
+    ]);
+    expect(
+      Number((told()[0]?.facts as { waitedMs?: number } | undefined)?.waitedMs),
+    ).toBeGreaterThanOrEqual(30 * 60_000);
+    // Each pass sends the merge again, and the batch merges once GitHub takes it.
+    expect(tries).toBeGreaterThan(1);
+    expect(sent()).toBe(tries + 1);
+    at.forge.mergeFails = undefined;
+    await at.pass();
+    expect(at.record().open).toBeUndefined();
+    expect(told()).toHaveLength(1);
+  });
+
   it("wakes the one change's own task when a batch of one fails, and tells the first mate nothing", async () => {
     const at = home();
     at.approve(PARSER);

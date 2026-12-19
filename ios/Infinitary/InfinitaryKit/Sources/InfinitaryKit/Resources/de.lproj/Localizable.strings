@@ -481,6 +481,7 @@
 "batchesPanelMembersLabel" = "Änderungen in diesem Bündel";
 "batchesPanelMerged" = "zusammengeführt";
 "batchesPanelMergedNumber" = "#%1$@ zusammengeführt";
+"batchesPanelMerging" = "führt seit %1$@ zusammen";
 "batchesPanelNeedsYou" = "braucht dich seit %1$@";
 "batchesPanelNext" = "nächstes %1$@";
 "batchesPanelNextAfter" = "nach %1$@";
@@ -525,6 +526,7 @@
 "batchesPanelStartNow" = "Jetzt starten";
 "batchesPanelStateChecking" = "Wird seit %1$@ überprüft";
 "batchesPanelStateCombining" = "Die Änderungen werden auf dem neuesten Hauptbranch neu zusammengestellt";
+"batchesPanelStateMerging" = "Überprüfungen bestanden; wird seit %1$@ zusammengeführt";
 "batchesPanelStateOpening" = "Der Pull Request des Bündels wird geöffnet";
 "batchesPanelStateQueue" = "Überprüfungen erfolgreich, wartet in der Merge-Warteschlange deines Projekts";
 "batchesPanelStateWaitsForWords" = "Überprüfungen bestanden; wartet seit %2$@ darauf, dass das Crewmitglied von %1$@ deine neueren Worte beantwortet";

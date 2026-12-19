@@ -17,7 +17,7 @@ source:
   "#focus-on-one-project":
     "063e21dd28f4633a"
   "#how-changes-reach-your-project":
-    "e671258aa3097ca0"
+    "1d8c301d31e89a53"
   "#settings-from-a-projects-files":
     "082a97436fcc7e45"
   "#the-accounts-a-project-uses":
@@ -221,6 +221,9 @@ As verificações dele ainda em andamento onde o projeto fica são canceladas, e
 Quando nada está movendo um lote retido, seu imediato fica sabendo uma vez e o faz andar: cutuca o reparo, tenta o lote de novo ou diz a você o que o impede.
 Um lote espera as verificações que a própria solicitação de pull dele executa, mesmo quando o branch de cada mudança não executou nenhuma.
 Quando um lote espera duas horas sem nenhuma verificação começar, seu imediato fica sabendo uma vez e oferece uma saída, como desligar **Exigir verificações nas solicitações de pull** em um projeto cujas solicitações de pull não executam verificações.
+Quando as verificações de um lote são aprovadas, o painel **Lotes** diz **mesclando** em vez de **verificando**.
+Se a mesclagem falhar onde o projeto fica, como durante uma queda lá, o Infinitary tenta de novo a cada olhada, e os detalhes do lote dizem quantas tentativas falharam e a última resposta que recebeu.
+Quando um lote cujas verificações foram aprovadas ainda não foi mesclado meia hora depois, seu imediato fica sabendo uma vez e diz a saída que serve, como esperar, parar o lote e começá-lo de novo, ou mesclá-lo você mesmo onde o projeto fica.
 Enquanto um reparo está trabalhando ou uma correção aguarda sua aprovação, o painel **Lotes** mostra apenas o estado (com **Revisar a correção** ou **Abrir cartão** quando um cartão espera por você), e as ações manuais ficam em **Configurações → Projetos** em **Intervir você mesmo**.
 O painel diz o que está acontecendo, como **em reparo há 14 min** ou **precisa de você há 14 min**, quem tem o próximo passo e a última linha do relatório do reparo, e mostra sua barra de verificações só enquanto verificações estão rodando.
 Abaixo das mudanças em espera, uma linha conta quantas se encaixam no próximo lote, estão sendo reconstruídas, aguardam um reparo, aguardam outra mudança sobre a qual foram construídas (nomeada pela chave dela) ou ainda não foram verificadas, e nomeia a correção de um lote retido que espera ali, então os números somam as mudanças em espera.

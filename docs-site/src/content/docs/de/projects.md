@@ -17,7 +17,7 @@ source:
   "#focus-on-one-project":
     "063e21dd28f4633a"
   "#how-changes-reach-your-project":
-    "e671258aa3097ca0"
+    "1d8c301d31e89a53"
   "#settings-from-a-projects-files":
     "082a97436fcc7e45"
   "#the-accounts-a-project-uses":
@@ -221,6 +221,9 @@ Seine noch laufenden Überprüfungen werden dort, wo das Projekt liegt, abgebroc
 Wenn nichts ein angehaltenes Bündel voranbringt, erfährt dein erster Offizier es einmal und bringt es wieder in Gang: Er stößt die Reparatur an, versucht das Bündel erneut oder sagt dir, was es aufhält.
 Ein Bündel wartet auf die Überprüfungen, die sein eigener Pull Request ausführt, auch wenn der Branch keiner seiner Änderungen welche ausgeführt hat.
 Wartet ein Bündel zwei Stunden, ohne dass eine Überprüfung beginnt, erfährt dein erster Offizier es einmal und bietet einen Ausweg an, etwa **Überprüfungen für Pull Requests verlangen** auszuschalten, wenn die Pull Requests des Projekts keine Überprüfungen ausführen.
+Sobald die Überprüfungen eines Bündels bestanden sind, zeigt das Panel **Bündel** **führt zusammen** statt **prüft**.
+Schlägt das Zusammenführen dort fehl, wo das Projekt liegt, etwa bei einem Ausfall dort, versucht Infinitary es bei jedem Blick erneut, und die Details des Bündels nennen, wie viele Versuche fehlgeschlagen sind, und die letzte Antwort, die es bekam.
+Ist ein Bündel, dessen Überprüfungen bestanden sind, eine halbe Stunde später noch nicht zusammengeführt, erfährt dein erster Offizier es einmal und nennt dir den passenden Ausweg, etwa warten, das Bündel stoppen und neu starten oder es selbst dort zusammenführen, wo das Projekt liegt.
 Während eine Reparatur läuft oder eine Korrektur auf deine Bestätigung wartet, zeigt das Panel **Bündel** nur den Status (mit **Korrektur prüfen** oder **Karte öffnen**, wenn eine Karte auf dich wartet), und manuelle Eingriffe bleiben in **Einstellungen → Projekte** unter **Selbst eingreifen**.
 Das Panel sagt, was gerade geschieht, etwa **wird seit 14 Min. repariert** oder **braucht dich seit 14 Min.**, wer den nächsten Schritt hat und die letzte Berichtszeile der Reparatur, und zeigt seinen Überprüfungsbalken nur, während Überprüfungen laufen.
 Unter den wartenden Änderungen zählt eine Zeile, wie viele ins nächste Bündel passen, neu bauen, auf eine Reparatur warten, auf eine andere Änderung warten, auf der sie aufbauen (mit deren Schlüssel genannt), oder noch nicht geprüft sind, und nennt die dort wartende Korrektur eines angehaltenen Bündels, sodass die Zahlen zusammen die wartenden Änderungen ergeben.

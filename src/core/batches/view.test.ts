@@ -145,6 +145,30 @@ describe("batches.list", () => {
     ]);
   });
 
+  // Intent: outside issue #1941: the panel said checking for a batch whose checks passed and whose
+  // merge kept failing. `batches.list` carries since when it has been merging, how many merges the
+  // host failed and the host's last words, only at the version it holds and only while unheld.
+  it("gives a batch whose checks passed its merging facts, never a held or stale one's", () => {
+    const { hold: _hold, ...open } = RECORD.open as NonNullable<BatchRecord["open"]>;
+    const said = "GitHub answered 502 to PUT /repos/acme/meter/pulls/31/merge-async: Server Error";
+    const merging = { head: HEAD, since: NOW - 2_400_000, tries: 40, said };
+    const viewOf = (batch: BatchRecord) =>
+      batchesView(sources([{ ...METER, batch }])).repos[0]?.open?.merging;
+    expect(viewOf({ ...RECORD, open: { ...open, merging } })).toEqual({
+      since: NOW - 2_400_000,
+      tries: 40,
+      said,
+    });
+    expect(
+      viewOf({ ...RECORD, open: { ...open, merging: { head: HEAD, since: NOW - 60_000 } } }),
+    ).toEqual({ since: NOW - 60_000, tries: 0, said: null });
+    expect(viewOf({ ...RECORD, open: { ...open } })).toBeUndefined();
+    expect(viewOf({ ...RECORD, open: { ...open, merging: { ...merging, head: "2".repeat(40) } } }))
+      .toBeUndefined();
+    expect(viewOf({ ...RECORD, open: { ...RECORD.open, merging } as BatchRecord["open"] }))
+      .toBeUndefined();
+  });
+
   // Intent: INF-9159's captain ask to update the Batches panel: expose per-change waiting-line
   // practice state and held-snapshot practice status cleanly on `batches.list`.
   it("reports waiting-line practice results and held-snapshot status", () => {

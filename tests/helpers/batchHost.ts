@@ -48,6 +48,8 @@ export class BatchHostForge extends FakeForge {
   };
   /** The batch branch's version, as last pushed. */
   batchHead = "";
+  /** The host's words for failing each merge with a passing error, such as its server error. */
+  mergeFails?: string;
   readonly attachments = {
     destination: async () => METER_DESTINATION,
     upload: async () => {
@@ -150,6 +152,7 @@ export class BatchHostForge extends FakeForge {
   }
   override async putIn(change: ForgeChange, headSha: string, way?: MergeWay) {
     this.calls.push(`putIn ${change.branch} ${headSha} ${way}`);
+    if (this.mergeFails) throw new ForgeError("transient", this.mergeFails);
     const mergedSha = commitId(`merge of ${headSha}`);
     Object.assign(this.batch as object, { state: "closed", merged: true, mergedSha });
     return { sha: mergedSha };

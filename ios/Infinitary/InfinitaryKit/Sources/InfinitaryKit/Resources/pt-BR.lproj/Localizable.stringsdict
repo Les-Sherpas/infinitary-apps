@@ -471,6 +471,24 @@
       <string>%1$ld aguardam %2$@</string>
     </dict>
   </dict>
+  <key>batchesPanelStateMergeFailing</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Verificações aprovadas; mesclando desde as %3$@. A mesclagem falhou uma vez onde o projeto fica; o app continua tentando (%2$@)</string>
+      <key>many</key>
+      <string>Verificações aprovadas; mesclando desde as %3$@. A mesclagem falhou %1$ld vezes onde o projeto fica; o app continua tentando (%2$@)</string>
+      <key>other</key>
+      <string>Verificações aprovadas; mesclando desde as %3$@. A mesclagem falhou %1$ld vezes onde o projeto fica; o app continua tentando (%2$@)</string>
+    </dict>
+  </dict>
   <key>batchesPanelStopSays</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

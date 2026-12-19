@@ -5035,6 +5035,29 @@
                           "since"
                         ]
                       }
+                    },
+                    "merging": {
+                      "type": "object",
+                      "properties": {
+                        "head": {
+                          "type": "string"
+                        },
+                        "since": {
+                          "type": "number"
+                        },
+                        "tries": {
+                          "type": "integer",
+                          "exclusiveMinimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "said": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "head",
+                        "since"
+                      ]
                     }
                   },
                   "required": [
@@ -7571,6 +7594,29 @@
                             "since"
                           ]
                         }
+                      },
+                      "merging": {
+                        "type": "object",
+                        "properties": {
+                          "head": {
+                            "type": "string"
+                          },
+                          "since": {
+                            "type": "number"
+                          },
+                          "tries": {
+                            "type": "integer",
+                            "exclusiveMinimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "said": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "head",
+                          "since"
+                        ]
                       }
                     },
                     "required": [
@@ -10477,6 +10523,29 @@
                         "since"
                       ]
                     }
+                  },
+                  "merging": {
+                    "type": "object",
+                    "properties": {
+                      "head": {
+                        "type": "string"
+                      },
+                      "since": {
+                        "type": "number"
+                      },
+                      "tries": {
+                        "type": "integer",
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "said": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "head",
+                      "since"
+                    ]
                   }
                 },
                 "required": [
@@ -12901,6 +12970,29 @@
                         "since"
                       ]
                     }
+                  },
+                  "merging": {
+                    "type": "object",
+                    "properties": {
+                      "head": {
+                        "type": "string"
+                      },
+                      "since": {
+                        "type": "number"
+                      },
+                      "tries": {
+                        "type": "integer",
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "said": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "head",
+                      "since"
+                    ]
                   }
                 },
                 "required": [
@@ -14545,6 +14637,34 @@
                               "since"
                             ]
                           }
+                        },
+                        "merging": {
+                          "type": "object",
+                          "properties": {
+                            "since": {
+                              "type": "number"
+                            },
+                            "tries": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            "said": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "since",
+                            "tries",
+                            "said"
+                          ]
                         },
                         "checks": {
                           "anyOf": [
@@ -26418,6 +26538,29 @@
                         "since"
                       ]
                     }
+                  },
+                  "merging": {
+                    "type": "object",
+                    "properties": {
+                      "head": {
+                        "type": "string"
+                      },
+                      "since": {
+                        "type": "number"
+                      },
+                      "tries": {
+                        "type": "integer",
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "said": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "head",
+                      "since"
+                    ]
                   }
                 },
                 "required": [

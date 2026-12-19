@@ -64,6 +64,7 @@
   "batchesPanelMembersLabel": "Zmiany w tym pakiecie",
   "batchesPanelMerged": "scalony",
   "batchesPanelMergedNumber": "#{number} scalony",
+  "batchesPanelMerging": "scalanie trwa {duration}",
   "batchesPanelMinutes": {
     "plural": "count",
     "one": "{count} min",
@@ -178,6 +179,14 @@
   "batchesPanelStartNow": "Uruchom teraz",
   "batchesPanelStateChecking": "Kontrole trwają od {time}",
   "batchesPanelStateCombining": "Ponowne łączenie zmian na najnowszej gałęzi głównej",
+  "batchesPanelStateMergeFailing": {
+    "plural": "count",
+    "one": "Kontrole zaliczone; scalanie trwa od {time}. Scalenie raz nie powiodło się tam, gdzie znajduje się projekt; aplikacja próbuje dalej ({detail})",
+    "few": "Kontrole zaliczone; scalanie trwa od {time}. Scalenie {count} razy nie powiodło się tam, gdzie znajduje się projekt; aplikacja próbuje dalej ({detail})",
+    "many": "Kontrole zaliczone; scalanie trwa od {time}. Scalenie {count} razy nie powiodło się tam, gdzie znajduje się projekt; aplikacja próbuje dalej ({detail})",
+    "other": "Kontrole zaliczone; scalanie trwa od {time}. Scalenie {count} razy nie powiodło się tam, gdzie znajduje się projekt; aplikacja próbuje dalej ({detail})"
+  },
+  "batchesPanelStateMerging": "Kontrole zaliczone; scalanie trwa od {time}",
   "batchesPanelStateOpening": "Otwieranie pull requesta pakietu",
   "batchesPanelStateQueue": "Kontrole zaliczone, czeka w kolejce scalania twojego projektu",
   "batchesPanelStateWaitsForWords": "Kontrole zaliczone; od {time} czeka, aż członek załogi zadania {key} odpowie na twoje nowsze słowa",

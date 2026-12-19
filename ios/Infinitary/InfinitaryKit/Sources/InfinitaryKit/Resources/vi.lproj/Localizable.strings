@@ -481,6 +481,7 @@
 "batchesPanelMembersLabel" = "Các thay đổi trong lô này";
 "batchesPanelMerged" = "đã gộp";
 "batchesPanelMergedNumber" = "#%1$@ đã gộp";
+"batchesPanelMerging" = "đang gộp %1$@";
 "batchesPanelNeedsYou" = "đang chờ bạn %1$@";
 "batchesPanelNext" = "tiếp theo %1$@";
 "batchesPanelNextAfter" = "sau %1$@";
@@ -525,6 +526,7 @@
 "batchesPanelStartNow" = "Bắt đầu ngay";
 "batchesPanelStateChecking" = "Đang kiểm tra từ %1$@";
 "batchesPanelStateCombining" = "Đang kết hợp lại các thay đổi trên nhánh chính mới nhất";
+"batchesPanelStateMerging" = "Đã đạt kiểm tra; đang gộp từ %1$@";
 "batchesPanelStateOpening" = "Đang mở pull request của lô";
 "batchesPanelStateQueue" = "Đã qua các kiểm tra và đang chờ trong hàng chờ gộp của dự án";
 "batchesPanelStateWaitsForWords" = "Đã đạt kiểm tra; từ %2$@ đang chờ thủy thủ của %1$@ trả lời lời mới của bạn";

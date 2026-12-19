@@ -64,6 +64,7 @@
   "batchesPanelMembersLabel": "Изменения в этом пакете",
   "batchesPanelMerged": "слит",
   "batchesPanelMergedNumber": "#{number} слит",
+  "batchesPanelMerging": "сливается {duration}",
   "batchesPanelMinutes": {
     "plural": "count",
     "one": "{count} мин",
@@ -178,6 +179,14 @@
   "batchesPanelStartNow": "Запустить сейчас",
   "batchesPanelStateChecking": "Проверяется с {time}",
   "batchesPanelStateCombining": "Изменения заново объединяются на самой новой основной ветке",
+  "batchesPanelStateMergeFailing": {
+    "plural": "count",
+    "one": "Проверки пройдены; сливается с {time}. Слияние не удалось {count} раз там, где размещён проект; приложение продолжает пытаться ({detail})",
+    "few": "Проверки пройдены; сливается с {time}. Слияние не удалось {count} раза там, где размещён проект; приложение продолжает пытаться ({detail})",
+    "many": "Проверки пройдены; сливается с {time}. Слияние не удалось {count} раз там, где размещён проект; приложение продолжает пытаться ({detail})",
+    "other": "Проверки пройдены; сливается с {time}. Слияние не удалось {count} раза там, где размещён проект; приложение продолжает пытаться ({detail})"
+  },
+  "batchesPanelStateMerging": "Проверки пройдены; сливается с {time}",
   "batchesPanelStateOpening": "Открывается пул-реквест пакета",
   "batchesPanelStateQueue": "Проверки пройдены, пакет ждёт в очереди слияния вашего проекта",
   "batchesPanelStateWaitsForWords": "Проверки пройдены; с {time} ждёт, пока член экипажа {key} ответит на ваши новые слова",

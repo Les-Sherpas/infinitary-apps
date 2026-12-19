@@ -32,6 +32,7 @@ import type { FseventsdReading } from "@shared/resources";
 import type { EffectiveTaskPolicies } from "@shared/taskPolicies";
 import { seatTool } from "../axi/appToolWords";
 import type { CorrectionInput, CorrectionReview } from "../decisions/correctionTypes";
+import type { ForgeReadiness } from "../forge";
 import type { FreezeLine } from "../freeze/freezeRecorder";
 import type { FreezeLocation, VersionSummary } from "../freeze/freezeTally";
 import { capWithOverflow } from "../overflow";
@@ -332,6 +333,32 @@ export type NoticeFacts =
       head: string;
       /** How long since the app pushed this version or the host confirmed its pull request. */
       waitedMs: number;
+      /** The changes it carries, by task key, in order. */
+      members: string[];
+    }
+  | {
+      /**
+       * A batch's checks passed at its version half an hour ago or more with nothing holding
+       * it, and it has not merged (#1941; docs/forge.md, "A batch whose checks passed"):
+       * each merge failed with a passing error, or the host never read it ready to merge.
+       * Told once per version.
+       */
+      kind: "batch-unmerged";
+      project: { id: string; name: string };
+      /** The batch's pull request, as it is named where the project lives. */
+      change: string;
+      url?: string;
+      /** Where the project lives, such as GitHub; null for a host with no name. */
+      place: string | null;
+      head: string;
+      /** How long since its checks passed at this version with nothing holding it. */
+      waitedMs: number;
+      /** The merges the host failed with a passing error since then. */
+      tries: number;
+      /** The host's words for the last of them. */
+      said?: string;
+      /** How the host read the pull request at the pass that told it. */
+      readiness: ForgeReadiness;
       /** The changes it carries, by task key, in order. */
       members: string[];
     }
@@ -812,6 +839,26 @@ function renderBatchNoChecks(facts: Extract<WakeFacts, { kind: "batch-no-checks"
   return `${BATCH_NO_CHECKS_OPENING} "${facts.project.name}" (repo_id ${facts.project.id}): ${facts.change}${facts.url ? ` (${facts.url})` : ""} at ${facts.head}, carrying ${facts.members.join(", ")}, has waited ${formatDurationShort(facts.waitedMs)} since the app pushed it, and nothing counts its empty reading as no checks, so it never merges as it stands. A change's absentChecks declaration covers only its own pushed branch: the batch pull request runs the project's pull request checks. Offer the captain on one card the way that fits what you can find out: 1. if the project's pull requests run no checks, the captain turns off Require pull request checks for it (${seatTool("app_change")}'s project-settings requireChecks false, on their words), and the batch merges at the app's next look; 2. if a change's crewmate holds evidence that the project's pull requests run none, steer it to declare that with check_change absentChecks project true; 3. if the project's pull request checks exist and the host never started them, as in a host outage, stop the batch with ${seatTool("app_change")}'s project-batch-control stop once the host runs again, which closes this pull request and puts its changes back in line, then start-now. You hear this once for this version.`;
 }
 
+export const BATCH_UNMERGED_OPENING =
+  "[fm-op] a batch of the captain's approved changes whose checks passed has not merged in project";
+
+/** Why a batch whose checks passed has not merged, from the host's own answers. */
+function unmergedCause(facts: Extract<WakeFacts, { kind: "batch-unmerged" }>): string {
+  // i18n-exempt: a wake served to the first mate, never shown to a person
+  const place = facts.place ?? "the project's host";
+  if (facts.tries > 0)
+    return `${place} failed its merge ${facts.tries === 1 ? "once" : `${facts.tries} times`}, each with an error the app treats as passing and sends again at its next look${facts.said ? `, the last saying "${facts.said}"` : ""}`;
+  if (facts.readiness === "computing")
+    return `${place} has not yet read it ready to merge, so no merge was sent`;
+  if (facts.readiness === "draft") return `it is a draft on ${place}, so no merge was sent`;
+  return "no merge was sent at this version";
+}
+
+function renderBatchUnmerged(facts: Extract<WakeFacts, { kind: "batch-unmerged" }>): string {
+  // i18n-exempt: a wake served to the first mate, never shown to a person
+  return `${BATCH_UNMERGED_OPENING} "${facts.project.name}" (repo_id ${facts.project.id}): ${facts.change}${facts.url ? ` (${facts.url})` : ""} at ${facts.head}, carrying ${facts.members.join(", ")}, passed its checks ${formatDurationShort(facts.waitedMs)} ago and is still open: ${unmergedCause(facts)}. The Batches panel shows it as merging. Its ways out: 1. if the host's words name an outage on its side, wait, since the app sends the merge again at each look and the batch merges once the host takes it; 2. stop the batch with ${seatTool("app_change")}'s project-batch-control stop, which closes this pull request, puts its changes back at the front of the line and pauses new batches, then start-now, which combines them on a new pull request; 3. the captain merges the pull request where the project lives, keeping each commit, and the app's next look records the batch merged. Judge which fits from the host's words and the pull request's page, and tell the captain on one card what keeps it open when the way out needs their choice. You hear this once for this version.`;
+}
+
 export const SEAT_MOVED_OPENING = "Your seat moved on the captain's word";
 
 const SEAT_PAUSE_WORDS: Record<SeatPauseClass, string> = {
@@ -990,6 +1037,7 @@ export const NOTICE_WORDS: KindWords<NoticeFacts> = {
   "batch-held": (facts) => renderBatchHeld(facts),
   "batch-stalled": (facts) => renderBatchStalled(facts),
   "batch-no-checks": (facts) => renderBatchNoChecks(facts),
+  "batch-unmerged": (facts) => renderBatchUnmerged(facts),
   "away-copy-kept": (facts) => awayCopyKeptWords(facts),
   "computer-move-ended": (facts) => moveEndedWords(facts),
   "work-handed-over": ({ running }) =>

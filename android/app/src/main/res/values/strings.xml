@@ -548,6 +548,7 @@
     <string name="batchesPanelMembersLabel">Changes in this batch</string>
     <string name="batchesPanelMerged">merged</string>
     <string name="batchesPanelMergedNumber">#%1$s merged</string>
+    <string name="batchesPanelMerging">merging %1$s</string>
     <plurals name="batchesPanelMinutes">
         <item quantity="one">%1$sm</item>
         <item quantity="other">%1$sm</item>
@@ -632,6 +633,11 @@
     <string name="batchesPanelStartNow">Start now</string>
     <string name="batchesPanelStateChecking">Checking since %1$s</string>
     <string name="batchesPanelStateCombining">Combining the changes again on the newest main branch</string>
+    <plurals name="batchesPanelStateMergeFailing">
+        <item quantity="one">Checks passed; merging since %3$s. The merge failed once where the project lives; the app keeps trying (%2$s)</item>
+        <item quantity="other">Checks passed; merging since %3$s. The merge failed %1$s times where the project lives; the app keeps trying (%2$s)</item>
+    </plurals>
+    <string name="batchesPanelStateMerging">Checks passed; merging since %1$s</string>
     <string name="batchesPanelStateOpening">Opening the batch\'s pull request</string>
     <string name="batchesPanelStateQueue">Passed its checks and waiting in your project\'s merge queue</string>
     <string name="batchesPanelStateWaitsForWords">Checks passed; waiting since %2$s for %1$s’s crewmate to answer your newer words</string>

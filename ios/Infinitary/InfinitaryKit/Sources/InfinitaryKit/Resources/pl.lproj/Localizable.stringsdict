@@ -523,6 +523,26 @@
       <string>%1$ld czeka na zadanie %2$@</string>
     </dict>
   </dict>
+  <key>batchesPanelStateMergeFailing</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Kontrole zaliczone; scalanie trwa od %3$@. Scalenie raz nie powiodło się tam, gdzie znajduje się projekt; aplikacja próbuje dalej (%2$@)</string>
+      <key>few</key>
+      <string>Kontrole zaliczone; scalanie trwa od %3$@. Scalenie %1$ld razy nie powiodło się tam, gdzie znajduje się projekt; aplikacja próbuje dalej (%2$@)</string>
+      <key>many</key>
+      <string>Kontrole zaliczone; scalanie trwa od %3$@. Scalenie %1$ld razy nie powiodło się tam, gdzie znajduje się projekt; aplikacja próbuje dalej (%2$@)</string>
+      <key>other</key>
+      <string>Kontrole zaliczone; scalanie trwa od %3$@. Scalenie %1$ld razy nie powiodło się tam, gdzie znajduje się projekt; aplikacja próbuje dalej (%2$@)</string>
+    </dict>
+  </dict>
   <key>batchesPanelStopSays</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

@@ -481,6 +481,7 @@
 "batchesPanelMembersLabel" = "Изменения в этом пакете";
 "batchesPanelMerged" = "слит";
 "batchesPanelMergedNumber" = "#%1$@ слит";
+"batchesPanelMerging" = "сливается %1$@";
 "batchesPanelNeedsYou" = "ждёт вас %1$@";
 "batchesPanelNext" = "следующий в %1$@";
 "batchesPanelNextAfter" = "после %1$@";
@@ -525,6 +526,7 @@
 "batchesPanelStartNow" = "Запустить сейчас";
 "batchesPanelStateChecking" = "Проверяется с %1$@";
 "batchesPanelStateCombining" = "Изменения заново объединяются на самой новой основной ветке";
+"batchesPanelStateMerging" = "Проверки пройдены; сливается с %1$@";
 "batchesPanelStateOpening" = "Открывается пул-реквест пакета";
 "batchesPanelStateQueue" = "Проверки пройдены, пакет ждёт в очереди слияния вашего проекта";
 "batchesPanelStateWaitsForWords" = "Проверки пройдены; с %2$@ ждёт, пока член экипажа %1$@ ответит на ваши новые слова";

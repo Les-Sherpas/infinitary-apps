@@ -378,10 +378,11 @@ export class ForgeBaseMoved extends ForgeError {
 }
 
 /**
- * A merge the host took and has not confirmed, on a host whose merge names
- * no version: an outcome not yet known, never sent again. `mergeTask` is
- * the host's own reference to that merge, when it gave one, which a later
- * read asks how it ended (`Forge.mergeTaskRefused`).
+ * A merge the host took and has not confirmed: on a host whose merge names
+ * no version, or one whose background merge's result could not be read,
+ * such as GitHub's. An outcome not yet known, never sent again by a batch.
+ * `mergeTask` is the host's own reference to that merge, when it gave one,
+ * which a later read asks how it ended (`Forge.mergeTaskRefused`).
  */
 export class ForgeMergeUnconfirmed extends ForgeError {
   constructor(

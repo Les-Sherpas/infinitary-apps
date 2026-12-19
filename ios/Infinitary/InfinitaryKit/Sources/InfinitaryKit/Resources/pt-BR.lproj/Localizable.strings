@@ -481,6 +481,7 @@
 "batchesPanelMembersLabel" = "Alterações neste lote";
 "batchesPanelMerged" = "mesclado";
 "batchesPanelMergedNumber" = "#%1$@ mesclado";
+"batchesPanelMerging" = "mesclando há %1$@";
 "batchesPanelNeedsYou" = "precisa de você há %1$@";
 "batchesPanelNext" = "próximo às %1$@";
 "batchesPanelNextAfter" = "após %1$@";
@@ -525,6 +526,7 @@
 "batchesPanelStartNow" = "Começar agora";
 "batchesPanelStateChecking" = "Verificando desde as %1$@";
 "batchesPanelStateCombining" = "Combinando as alterações de novo sobre o branch principal mais recente";
+"batchesPanelStateMerging" = "Verificações aprovadas; mesclando desde as %1$@";
 "batchesPanelStateOpening" = "Abrindo a solicitação de pull do lote";
 "batchesPanelStateQueue" = "Passou nas verificações e espera na fila de mesclagem do seu projeto";
 "batchesPanelStateWaitsForWords" = "Verificações aprovadas; esperando desde as %2$@ que o tripulante de %1$@ responda às suas palavras mais recentes";

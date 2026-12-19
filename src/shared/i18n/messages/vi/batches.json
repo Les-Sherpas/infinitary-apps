@@ -58,6 +58,7 @@
   "batchesPanelMembersLabel": "Các thay đổi trong lô này",
   "batchesPanelMerged": "đã gộp",
   "batchesPanelMergedNumber": "#{number} đã gộp",
+  "batchesPanelMerging": "đang gộp {duration}",
   "batchesPanelMinutes": {
     "plural": "count",
     "other": "{count} phút"
@@ -142,6 +143,11 @@
   "batchesPanelStartNow": "Bắt đầu ngay",
   "batchesPanelStateChecking": "Đang kiểm tra từ {time}",
   "batchesPanelStateCombining": "Đang kết hợp lại các thay đổi trên nhánh chính mới nhất",
+  "batchesPanelStateMergeFailing": {
+    "plural": "count",
+    "other": "Đã đạt kiểm tra; đang gộp từ {time}. Lệnh gộp đã thất bại {count} lần tại nơi lưu trữ dự án; ứng dụng vẫn tiếp tục thử ({detail})"
+  },
+  "batchesPanelStateMerging": "Đã đạt kiểm tra; đang gộp từ {time}",
   "batchesPanelStateOpening": "Đang mở pull request của lô",
   "batchesPanelStateQueue": "Đã qua các kiểm tra và đang chờ trong hàng chờ gộp của dự án",
   "batchesPanelStateWaitsForWords": "Đã đạt kiểm tra; từ {time} đang chờ thủy thủ của {key} trả lời lời mới của bạn",

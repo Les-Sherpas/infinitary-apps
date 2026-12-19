@@ -3506,6 +3506,7 @@
       "states": [
         "in line",
         "checking",
+        "merging",
         "waiting for its merge",
         "verifying delivered version",
         "held",
@@ -3521,24 +3522,54 @@
         },
         {
           "from": "checking",
+          "to": "merging",
+          "why": "its checks pass with nothing holding it, so the merge is sent once the host reads it mergeable",
+          "by": "batches"
+        },
+        {
+          "from": "merging",
+          "to": "merging",
+          "why": "the host fails the merge with an error the app treats as passing, so the next pass sends it again, and half an hour after its checks passed the first mate hears it once",
+          "by": "batches"
+        },
+        {
+          "from": "merging",
+          "to": "held",
+          "why": "a check fails on a new reading, a rule where it lives blocks it, the project allows no merge that keeps its commits, the host refuses the merge or removes it from the branch's merge queue",
+          "by": "batches"
+        },
+        {
+          "from": "merging",
+          "to": "checking",
+          "why": "its checks run again, an approval is withdrawn, a change's commit words are revised or the default branch moved, so it is combined again",
+          "by": "batches"
+        },
+        {
+          "from": "merging",
+          "to": "withdrawn",
+          "why": "every change in it lost its approval",
+          "by": "batches"
+        },
+        {
+          "from": "merging",
           "to": "merged",
-          "why": "the checks pass and the host confirms delivery of the approved batch version, directly or through its merge queue",
+          "why": "the host takes the merge and confirms delivery of the approved batch version, directly or through its merge queue",
           "by": "batches"
         },
         {
           "from": "checking",
           "to": "held",
-          "why": "a check fails, the project allows no merge that keeps its commits, a rule where it lives blocks it, or the host removes it from the branch's merge queue",
+          "why": "a check fails or a rule where it lives blocks it",
           "by": "batches"
         },
         {
-          "from": "checking",
+          "from": "merging",
           "to": "waiting for its merge",
-          "why": "the host took the merge and still reads it as running, so nothing is sent again",
+          "why": "the host took the merge and still reads it as running or could not say how it ended, so nothing is sent again",
           "by": "batches"
         },
         {
-          "from": "checking",
+          "from": "merging",
           "to": "verifying delivered version",
           "why": "a successful write retains its source, endpoint and sent members read-only until confirmation and receipt preparation succeed",
           "by": "batches"
@@ -3576,7 +3607,7 @@
         {
           "from": "waiting for its merge",
           "to": "held",
-          "why": "the host says the merge failed",
+          "why": "the host says the merge failed, or gave no way to read it and the pull request is still open",
           "by": "batches"
         },
         {

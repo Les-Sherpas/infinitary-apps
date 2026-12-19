@@ -613,6 +613,12 @@ export type PanelBatchRepo = {
      * since the batch first waited for it; absent with none, and from an older home.
      */
     waits?: (PanelBatchTask & { since: number })[];
+    /**
+     * Its checks passed at its version with nothing holding it: since when, how many merges the
+     * host failed since, and the host's words for the last. Absent while its checks run or it is
+     * held, and from an older home.
+     */
+    merging?: { since: number; tries: number; said: string | null };
     checks: PanelBatchChecks | null;
     /**
      * The task repairing its hold: the one recorded as its repair, or a held batch of one's own

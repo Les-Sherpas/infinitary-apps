@@ -481,6 +481,7 @@
 "batchesPanelMembersLabel" = "Modifications de ce lot";
 "batchesPanelMerged" = "fusionné";
 "batchesPanelMergedNumber" = "#%1$@ fusionné";
+"batchesPanelMerging" = "fusion depuis %1$@";
 "batchesPanelNeedsYou" = "vous attend depuis %1$@";
 "batchesPanelNext" = "prochain à %1$@";
 "batchesPanelNextAfter" = "après %1$@";
@@ -525,6 +526,7 @@
 "batchesPanelStartNow" = "Démarrer maintenant";
 "batchesPanelStateChecking" = "En vérification depuis %1$@";
 "batchesPanelStateCombining" = "Nouveau regroupement des modifications sur la branche principale la plus récente";
+"batchesPanelStateMerging" = "Vérifications réussies ; en fusion depuis %1$@";
 "batchesPanelStateOpening" = "Ouverture de la demande de tirage du lot";
 "batchesPanelStateQueue" = "Vérifications réussies, en attente dans la file de fusion de votre projet";
 "batchesPanelStateWaitsForWords" = "Vérifications réussies ; attend depuis %2$@ que l’équipier de %1$@ réponde à tes nouveaux mots";

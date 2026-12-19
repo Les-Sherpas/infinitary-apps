@@ -1,7 +1,8 @@
 /**
  * The words of the wakes batches of your own queue, byte for byte
- * (`tests/helpers/wakeWords.ts` says why): the hold, the stuck batch and the batch no
- * check started on that the first mate hears, the send-back a change's own crewmate hears
+ * (`tests/helpers/wakeWords.ts` says why): the hold, the stuck batch, the batch no check
+ * started on and the batch whose checks passed that has not merged that the first mate
+ * hears, the send-back a change's own crewmate hears
  * (docs/forge.md, "Batches of your own"),
  * the one steer telling a crewmate its approved change waits in a line, and the
  * one telling it to rebuild on the open batch's version (docs/forge.md, "A change
@@ -154,6 +155,52 @@ const CASES: WordsCases<OwnBatchWakeKind> = {
       },
       words:
         "[fm-op] no check has started on a batch of the captain's approved changes in project \"meter\" (repo_id p-7a21): #31 (https://github.com/acme/meter/pull/31) at 5f0c2a9e41b7d3c8a6e2f9b0d4c1a7e3b8f6d2c0, carrying MTR-12, MTR-14, has waited 2h since the app pushed it, and nothing counts its empty reading as no checks, so it never merges as it stands. A change's absentChecks declaration covers only its own pushed branch: the batch pull request runs the project's pull request checks. Offer the captain on one card the way that fits what you can find out: 1. if the project's pull requests run no checks, the captain turns off Require pull request checks for it (app_change's project-settings requireChecks false, on their words), and the batch merges at the app's next look; 2. if a change's crewmate holds evidence that the project's pull requests run none, steer it to declare that with check_change absentChecks project true; 3. if the project's pull request checks exist and the host never started them, as in a host outage, stop the batch with app_change's project-batch-control stop once the host runs again, which closes this pull request and puts its changes back in line, then start-now. You hear this once for this version.",
+    },
+  ],
+  "batch-unmerged": [
+    {
+      // Outside issue #1941: a batch whose checks passed kept failing to merge for hours with
+      // GitHub's 502, and nobody heard. Half an hour after its checks passed the first mate hears
+      // it once, with the tries, the host's words and the ways out.
+      name: "a batch whose merge GitHub kept failing with its server error",
+      wake: {
+        facts: {
+          kind: "batch-unmerged",
+          project: { id: "p-7a21", name: "meter" },
+          change: "#31",
+          url: "https://github.com/acme/meter/pull/31",
+          place: "GitHub",
+          head: "5f0c2a9e41b7d3c8a6e2f9b0d4c1a7e3b8f6d2c0",
+          waitedMs: 30 * 60_000,
+          tries: 30,
+          said: "GitHub answered 502 to PUT /repos/acme/meter/pulls/31/merge-async: Server Error",
+          readiness: "clean",
+          members: ["MTR-12", "MTR-14"],
+        },
+      },
+      words:
+        "[fm-op] a batch of the captain's approved changes whose checks passed has not merged in project \"meter\" (repo_id p-7a21): #31 (https://github.com/acme/meter/pull/31) at 5f0c2a9e41b7d3c8a6e2f9b0d4c1a7e3b8f6d2c0, carrying MTR-12, MTR-14, passed its checks 30m ago and is still open: GitHub failed its merge 30 times, each with an error the app treats as passing and sends again at its next look, the last saying \"GitHub answered 502 to PUT /repos/acme/meter/pulls/31/merge-async: Server Error\". The Batches panel shows it as merging. Its ways out: 1. if the host's words name an outage on its side, wait, since the app sends the merge again at each look and the batch merges once the host takes it; 2. stop the batch with app_change's project-batch-control stop, which closes this pull request, puts its changes back at the front of the line and pauses new batches, then start-now, which combines them on a new pull request; 3. the captain merges the pull request where the project lives, keeping each commit, and the app's next look records the batch merged. Judge which fits from the host's words and the pull request's page, and tell the captain on one card what keeps it open when the way out needs their choice. You hear this once for this version.",
+    },
+    {
+      // Outside issue #1941, the case of a pull request GitHub never reads ready: no merge is
+      // sent, so the wake is keyed on checks passed and not merged rather than on failed tries.
+      name: "a batch whose pull request GitHub never read ready to merge",
+      wake: {
+        facts: {
+          kind: "batch-unmerged",
+          project: { id: "p-7a21", name: "meter" },
+          change: "#31",
+          url: "https://github.com/acme/meter/pull/31",
+          place: "GitHub",
+          head: "5f0c2a9e41b7d3c8a6e2f9b0d4c1a7e3b8f6d2c0",
+          waitedMs: 45 * 60_000,
+          tries: 0,
+          readiness: "computing",
+          members: ["MTR-12", "MTR-14"],
+        },
+      },
+      words:
+        "[fm-op] a batch of the captain's approved changes whose checks passed has not merged in project \"meter\" (repo_id p-7a21): #31 (https://github.com/acme/meter/pull/31) at 5f0c2a9e41b7d3c8a6e2f9b0d4c1a7e3b8f6d2c0, carrying MTR-12, MTR-14, passed its checks 45m ago and is still open: GitHub has not yet read it ready to merge, so no merge was sent. The Batches panel shows it as merging. Its ways out: 1. if the host's words name an outage on its side, wait, since the app sends the merge again at each look and the batch merges once the host takes it; 2. stop the batch with app_change's project-batch-control stop, which closes this pull request, puts its changes back at the front of the line and pauses new batches, then start-now, which combines them on a new pull request; 3. the captain merges the pull request where the project lives, keeping each commit, and the app's next look records the batch merged. Judge which fits from the host's words and the pull request's page, and tell the captain on one card what keeps it open when the way out needs their choice. You hear this once for this version.",
     },
   ],
   "batch-sent-back": [
