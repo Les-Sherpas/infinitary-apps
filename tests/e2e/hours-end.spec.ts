@@ -14,6 +14,8 @@ import { resizeWindow } from "./layout";
 import { MOCK_MODEL_ID, MOCK_PROVIDER_ID } from "./mockModels";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { heroShot, regionShot } from "./pictures";
+import { holdCpuBusy, homeReading, replayedCpu } from "./placementCpu";
+import { replayedMemory, replayMemoryWithRoom } from "./placementMemory";
 import { seedHostedOrigins, seedProject } from "./projectSeed";
 import { promptInput } from "./prompt";
 import {
@@ -40,8 +42,10 @@ import { focusOn, typeInto } from "./windowKeys";
  *
  * Real: the direction as the app stores it, both questions as the app sends
  * them through the person's own model, the start, the turn, the pause, the
- * Activity line and the message typed in the Crewmate tab. Stand-in: the model (`scenarios/hoursEnd.ts`), whose
- * scripted answers prove the host's side only.
+ * Activity line and the message typed in the Crewmate tab. Stand-ins: the
+ * model (`scenarios/hoursEnd.ts`), whose scripted answers prove the host's
+ * side only, and this computer's processor and memory readings, recorded
+ * ones with room (`placementCpu.ts`, `placementMemory.ts`).
  */
 
 const PROJECT = "ledger";
@@ -98,6 +102,19 @@ test.beforeEach(async () => {
       }),
     `${MOCK_PROVIDER_ID}/${MOCK_MODEL_ID}`,
   );
+  // The runner is not the computer this journey describes: on a hosted Mac's
+  // three processors and 7 GB, its own load can leave no room for a standard
+  // task, and Automatic then rightly waits for room and never reaches the
+  // hours. So the home reads INF-1129's recorded available counters and a
+  // recorded memory reading with room before the task is asked for.
+  await (await holdCpuBusy(launched))();
+  await replayMemoryWithRoom(launched);
+  await expect
+    .poll(() => homeReading(launched), { timeout: 90_000 })
+    .toMatchObject({
+      status: "fresh",
+      observation: { cpu: replayedCpu("available"), memory: replayedMemory() },
+    });
 });
 
 test.afterEach(async () => {
