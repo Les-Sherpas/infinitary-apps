@@ -100,7 +100,7 @@ const INVITE_CARD = "Connect your iMac";
 /** The host's sign-in card for the home's Claude account, in the host's own words. */
 const SIGN_IN_CARD = needsReauthCopy("Claude", "Work");
 /** Settings sections that stay on the Mac where Firstmate lives, by id. */
-const HOME_ONLY_SECTIONS = ["secrets", "observe"] as const;
+const HOME_ONLY_SECTIONS = ["observe"] as const;
 
 function sectionLabel(id: string): string {
   const section = builtinManifest.contributes.settingsSections.find((entry) => entry.id === id);
@@ -510,6 +510,12 @@ test("a second Mac joins at its first launch, controls this Firstmate, rides out
       // The other Mac's own settings stay there (docs/view.md, "Settings on a view").
       for (const id of HOME_ONLY_SECTIONS)
         await expect(page.getByRole("tab", { name: sectionLabel(id), exact: true })).toHaveCount(0);
+      // Secrets is that Mac's, offered here as there: it keeps no protected storage in this
+      // run but keeps task browsers, so its Signed-in sites alone (docs/secrets.md, "A build
+      // without protected storage").
+      await expect(
+        page.getByRole("tab", { name: sectionLabel("secrets"), exact: true }),
+      ).toHaveCount(1);
       await page.getByRole("tab", { name: sectionLabel("devices"), exact: true }).click();
       await page.getByRole("button", { name: "Leave MacBook Pro" }).click();
       await page.getByRole("button", { name: "Leave", exact: true }).click();
