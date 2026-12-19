@@ -1,0 +1,18 @@
+{
+  "entries": [
+    {
+      "id": "sign-ins-on-a-computer-that-also-controls",
+      "kind": "fix",
+      "area": "settings",
+      "title": "Website sign-ins now lists every computer that runs your work",
+      "body": "A computer that both controls your first mate and runs its work was left out of Website sign-ins, so sites you signed in to in a task's browser there never showed, and Remove, the Later tasks choice and Remove all could not reach them. Its sites now show under its name, beside every other computer that runs your work. When your organization changes its browser rules, that computer now hears it at once too, as other computers that run your work already did.",
+      "picture": {
+        "dark": "sign-ins-on-a-computer-that-also-controls-dark.webp",
+        "light": "sign-ins-on-a-computer-that-also-controls-light.webp",
+        "alt": "Settings, Website sign-ins: the sites kept on this computer, then a list headed On MacBook Pro, a computer that also controls the first mate, with apple.com, google.com and slack.com, each with its Later tasks choice and Remove, and Remove all under the list"
+      },
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
