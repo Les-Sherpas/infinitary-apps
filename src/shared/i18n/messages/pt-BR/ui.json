@@ -162,6 +162,7 @@
   "uiTaskPriorityNormal": "Normal",
   "uiTaskPriorityUrgent": "Urgente",
   "uiTaskResourceRun": "Execução",
+  "uiTaskResourceRunDisk": "aguardando espaço em disco · {space} GB livres",
   "uiTaskResourceRunFree": {
     "plural": "processors",
     "one": "primeiro da fila · {processors} processador e {memory} GB livres",

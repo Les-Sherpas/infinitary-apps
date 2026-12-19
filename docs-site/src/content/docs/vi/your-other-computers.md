@@ -228,6 +228,8 @@ Một máy tính Linux có màn hình nền không cho cách nào để ngăn ng
 Hoạt động cảnh báo một lần khi một ổ đĩa đầy nhanh đến mức sẽ hết chỗ trong vòng hai giờ hoặc còn trống dưới 20 GiB, ngay cả khi thủy thủ đoàn đang nghỉ.
 Thuyền phó liên hệ với thủy thủ có tác vụ đang ghi tệp đó, hoặc hỏi bạn khi thủy thủ đoàn không xử lý được.
 Một cảnh báo không ngăn các tác vụ mới bắt đầu.
+Khi đĩa chứa công việc của một tác vụ còn trống dưới 10 GiB, máy tính của nó không bắt đầu lượt chạy nặng mới nào của tác vụ đó, như cài đặt, build và kiểm tra; các lượt đang chạy vẫn tiếp tục.
+Hồ sơ tác vụ cho thấy lượt chạy đang chờ dung lượng đĩa, kèm dung lượng trống, và lượt chạy tự bắt đầu khi đĩa có thêm chỗ.
 Nếu dung lượng trống xuống dưới 10 GiB trên máy Mac, Infinitary có thể tạm dừng một chương trình của tác vụ có tệp cứ lớn dần và sẽ làm đầy đĩa trong vòng 30 phút.
 Hoạt động và hồ sơ tác vụ cho bạn biết chương trình nào đã tạm dừng. Các tác vụ khác vẫn tiếp tục chạy, và một ổ đĩa sắp đầy nhưng ổn định thì không làm tạm dừng gì cả.
 Thủy thủ có thể kết thúc hoặc tiếp tục chương trình đã tạm dừng. Infinitary không bao giờ tự động cho nó chạy tiếp.

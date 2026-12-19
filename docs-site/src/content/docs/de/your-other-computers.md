@@ -228,6 +228,8 @@ Ein Linux-Computer, dessen Desktop keine Möglichkeit bietet, den Ruhezustand au
 Die Aktivität warnt einmal, wenn ein Datenträger voraussichtlich innerhalb von zwei Stunden voll ist oder weniger als 20 GiB frei hat, auch wenn die Crew gerade nicht arbeitet.
 Dein Erster Offizier wendet sich an das Crewmitglied, dessen Aufgabe die Datei schreibt, oder fragt dich, wenn die Crew nicht helfen kann.
 Eine Warnung verhindert nicht, dass neue Aufgaben starten.
+Solange das Laufwerk mit der Arbeit einer Aufgabe weniger als 10 GiB frei hat, startet ihr Computer keine neuen rechenintensiven Läufe dieser Aufgabe, etwa Installationen, Builds und Prüfungen; laufende Läufe laufen weiter.
+Der Aufgabeneintrag zeigt, dass der Lauf auf Speicherplatz wartet, mit dem freien Speicher, und der Lauf startet von selbst, sobald das Laufwerk mehr frei hat.
 Sinkt der freie Speicher auf einem Mac unter 10 GiB, kann Infinitary genau ein Aufgabenprogramm pausieren, dessen Datei weiter wächst und das Laufwerk innerhalb von 30 Minuten füllen würde.
 Aktivität und Aufgabenprotokoll nennen das Programm. Andere Aufgaben laufen weiter, und dauerhaft knapper, aber unveränderter Speicher löst keine Pause aus.
 Das Crewmitglied kann das Programm beenden oder fortsetzen. Infinitary setzt es nie automatisch fort.

@@ -156,6 +156,7 @@
   "uiTaskPriorityNormal": "Normal",
   "uiTaskPriorityUrgent": "Urgent",
   "uiTaskResourceRun": "Run",
+  "uiTaskResourceRunDisk": "waiting for disk space · {space} GB free",
   "uiTaskResourceRunFree": {
     "plural": "processors",
     "one": "first in line · {processors} processor and {memory} GB free",

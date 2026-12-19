@@ -180,6 +180,7 @@
   "uiTaskPriorityNormal": "عادية",
   "uiTaskPriorityUrgent": "عاجلة",
   "uiTaskResourceRun": "التشغيل",
+  "uiTaskResourceRunDisk": "بانتظار مساحة على القرص · المتاح: {space} غيغابايت",
   "uiTaskResourceRunFree": {
     "plural": "processors",
     "zero": "الأول في الدور · المتاح: {processors} معالج و{memory} غيغابايت",

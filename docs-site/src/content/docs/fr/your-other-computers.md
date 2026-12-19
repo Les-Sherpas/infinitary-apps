@@ -228,6 +228,8 @@ Un ordinateur Linux dont le bureau n’offre aucun moyen d’empêcher la veille
 L’activité vous avertit une fois si un disque risque d’être plein dans les deux heures ou s’il reste moins de 20 Gio, même lorsque l’équipage ne travaille pas.
 Votre second contacte le membre d’équipage dont la tâche écrit le fichier, ou s’adresse à vous si l’équipage ne peut pas intervenir.
 Un avertissement n’empêche pas le démarrage de nouvelles tâches.
+Tant que le disque qui contient le travail d’une tâche a moins de 10 Gio libres, son ordinateur ne démarre aucune nouvelle exécution lourde de cette tâche, comme des installations, des compilations ou des vérifications ; celles déjà en cours continuent.
+La fiche de la tâche montre que l’exécution attend de l’espace disque, avec l’espace libre, et l’exécution démarre d’elle-même dès que le disque en a plus.
 S’il reste moins de 10 Gio sur un Mac, Infinitary peut mettre en pause un programme de tâche dont le fichier continue de grossir et remplirait le disque en 30 minutes.
 L’activité et le dossier de la tâche nomment le programme. Les autres tâches continuent, et un espace libre faible mais stable ne déclenche aucune pause.
 Le membre d’équipage peut arrêter ou reprendre le programme. Infinitary ne le reprend jamais automatiquement.

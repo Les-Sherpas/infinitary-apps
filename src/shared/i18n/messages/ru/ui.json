@@ -168,6 +168,7 @@
   "uiTaskPriorityNormal": "Обычный",
   "uiTaskPriorityUrgent": "Срочно",
   "uiTaskResourceRun": "Запуск",
+  "uiTaskResourceRunDisk": "ждёт места на диске · свободно: {space} ГБ",
   "uiTaskResourceRunFree": {
     "plural": "processors",
     "one": "первый в очереди · свободно: {processors} процессор и {memory} ГБ",

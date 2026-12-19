@@ -111,3 +111,62 @@ test("a declared run waits visibly, starts after readings recover, and releases 
     await app.close();
   }
 });
+
+/**
+ * The captain's pick on the Dec 17 session audit: "Hold them only under 10 GiB, the pause
+ * floor you chose". A task's declared run waits for disk space while the disk holding its
+ * work reads under 10 GiB, and its record says so with the free space.
+ * Fixture: the real channel, native wrapper and disk watch; the development stand-in for
+ * free space (`INFINITARY_DISK_FREE_GIB`, docs/e2e-contracts.md) reads 6 GiB.
+ * Signal: the line's own run facts and the task record's Run words.
+ * Shared resources: none; the app's disposable data/HOME, keys and working folder only.
+ */
+test("a declared run waits for disk space while its disk reads under 10 GiB", async () => {
+  const app = await launchApp({
+    scenarios: [loadRun],
+    withMockProvider: true,
+    env: { INFINITARY_DISK_FREE_GIB: "6" },
+  });
+  let work: string | undefined;
+  try {
+    const { page } = app;
+    await promptInput(page).fill(`${SPAWN_PROMPT_MARKER} ${LOAD_RUN_MARKER}`);
+    await promptInput(page).press("Enter");
+    const key = await taskKey(page, LOAD_RUN_MARKER);
+    const task = (await page.evaluate(() => window.infinitary.tasks.board())).tasks.find(
+      (task) => task.key === key,
+    );
+    if (!task) throw new Error("Missing declared-run task");
+    const ownRun = async () => {
+      const view = await page.evaluate(() =>
+        window.infinitary.plugins.read("computers.resources", {}),
+      );
+      return view.computers
+        .find((computer) => computer.computerId === null)
+        ?.load?.runs.find((run) => run.taskId === task.id);
+    };
+    await expect.poll(async () => (await ownRun())?.diskFreeBytes).toBe(6 * 1024 ** 3);
+    work = readSavedData(
+      app.userDataDir,
+      (db) =>
+        (
+          db.prepare("SELECT worktree_dir AS dir FROM tasks WHERE id = ?").get(task.id) as {
+            dir: string;
+          }
+        ).dir,
+    );
+    const waiting = await ownRun();
+    expect(waiting).toMatchObject({ state: "waiting", demand: LOAD_RUN_DEMAND });
+    if (!waiting) throw new Error("Missing waiting declaration");
+    expect(existsSync(join(work, LOAD_RUN_READY))).toBe(false);
+    await expandDock(page, "now");
+    await pressRow(page, key);
+    await expectRecordBody(page);
+    const row = recordCard(page).locator("[data-task-load]");
+    await expect(row).toHaveText(loadRunWords(waiting, HERE.this));
+    await expect(row).toContainText("waiting for disk space · 6.00 GB free");
+  } finally {
+    if (work) writeFileSync(join(work, LOAD_RUN_RELEASE), "done");
+    await app.close();
+  }
+});
