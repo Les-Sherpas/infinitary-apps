@@ -1412,6 +1412,7 @@ export async function createServices(
       sourceComputer,
       ...devices.list().map((device) => device.name),
     ],
+    version: host.app.version,
     ...(standIns.shareServiceUrl ? { serviceAddress: standIns.shareServiceUrl } : {}),
   });
   supervisor.cards.setAnsweredListener((card, said) => void cardLinks.answered(card.id, said));

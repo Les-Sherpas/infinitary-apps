@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { hostname, userInfo } from "node:os";
 import { join } from "node:path";
 import type { Card } from "@shared/cards";
+import { isAlphaVersion } from "@shared/semver";
 import type { CoreEventSink } from "../events";
 import { cardConsents } from "../orchestrator/automaticChoice";
 import { type AppPaths, crewmateCardPicturesDir } from "../paths";
@@ -37,6 +38,8 @@ export function startHomeCardLinks(options: {
   answeredWith: (cardId: string) => { said?: string } | undefined;
   homeKey: () => string;
   computerNames: () => string[];
+  /** The running build's version; an alpha version (`isAlphaVersion`) reads the share service's alpha open. */
+  version: string;
   /** A stand-in share service's address, read only in an unpackaged build (`standIns.ts`). */
   serviceAddress?: string;
 }): { cardLinks: CardLinks; cardLinkInput: CardLinkInput } {
@@ -53,6 +56,7 @@ export function startHomeCardLinks(options: {
   const links = new CardLinks({
     store,
     client,
+    channel: isAlphaVersion(options.version) ? "alpha" : "stable",
     card: options.card,
     answeredWith: options.answeredWith,
     consentOn: (card) => {

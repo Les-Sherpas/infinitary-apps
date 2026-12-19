@@ -110,6 +110,7 @@ function author(
   const links = new CardLinks({
     store,
     client,
+    channel: "alpha",
     card: (id) => (id === "card-reading-list" ? cardOf(cardBody.current) : undefined),
     answeredWith: () => undefined,
     consentOn: () => false,
