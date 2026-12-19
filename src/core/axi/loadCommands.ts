@@ -70,7 +70,9 @@ function jobStopped(stop: JobStop): string {
   const killed =
     !stop.windows && stop.signal === "KILL" ? "; what was left 5 seconds later was killed" : "";
   const left = stop.left;
-  const processes = (count: number) => (count === 1 ? "1 process" : `${count} processes`);
+  const processes = (count: number) =>
+    // i18n-exempt: a command answer served to a model in English
+    count === 1 ? "1 process" : `${count} processes`;
   // i18n-exempt: a command answer served to a model in English
   const unknown = "whether any of its processes still runs is unknown";
   const after = stop.unread
@@ -162,7 +164,7 @@ export function loadAxi(
       cancel: {
         usage: "cancel <id>",
         description:
-          "Stop one of this task's own runs, waiting or running, by the id the bare command lists, or one of this task's own background jobs whose start named this command, by the id it gave: its whole process group takes a termination signal, and a kill if it is still there 5 seconds later. A job's stop reaches the groups of the programs it started too, and its end reaches you once, as a job you stopped. A run or job of another task reads as none at all.",
+          "Stop one of this task's own runs, waiting or running, by the id the bare command lists, or one of this task's own background jobs whose start named this command, by the id it gave: its whole process group takes a termination signal, and a kill if it is still there 5 seconds later. A job's stop reaches the groups of the programs it started too, answers once they have ended, naming any process it found still running, and its end reaches you once, as a job you stopped. A run or job of another task reads as none at all.",
         flags: {},
         run: async (args, connection) => {
           const [hold, ...rest] = args.positional;
