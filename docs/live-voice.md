@@ -162,7 +162,7 @@ A microphone the system refuses shows its own line instead (`docs/composer.md`, 
 ### What the voice is told
 
 The voice opens with the served call instructions and the tool `work` (`src/core/prompts/liveVoiceCall.ts`): it is the first mate, answers small talk and what the card in front says straight away, and calls `work` with the person's own words for anything to do, change or look up.
-A call from a window that runs the voice's moves opens with `MOVING_CALL_SETUP`: a second tool, `press`, beside `work`, and the instructions gain `PRESS_INSTRUCTIONS`, which say to call `press` for every move on the card stack and `work` for everything else, answering a card included, and to say in a few words what moved and where a card brought forward was.
+A call from a window that runs the voice's moves opens with `MOVING_CALL_SETUP`: a second tool, `press`, beside `work`, and the instructions gain `PRESS_INSTRUCTIONS`, which say to call `press` for every move on the card stack and every answer on the card in front, and `work` for everything else, to say in a few words what moved and where a card brought forward was, to say a button's words as it presses it, and to ask first when unsure which button, option or question the person means.
 GPT-Live, which calls no tool, opens with `MARKING_INSTRUCTIONS` instead: the same rules, worded for marking when it needs work, so on a GPT-Live call the voice only talks and every move goes to work.
 While work runs it says a short first-person acknowledgement, and it says a result as its own.
 Calling `work` is its own doing, so it never says it hands, passes or notes anything for anyone, itself included, never waits aloud to see what comes back, and never speaks of itself in the third person or of a copy of itself.
@@ -194,11 +194,29 @@ Putting a card aside, going to one put aside and bringing every card back move o
 `Calls` then tells the voice the card in front and gives the press its result: what moved, the card in front now and, for a card brought from elsewhere, where it was, or that nothing moved and why, which the voice says.
 A move the window does not answer within `MOVE_WAIT_MS` is answered that the screen did not answer.
 
+### Answering the card in front
+
+On a call that runs the voice's moves, `press` also answers the card in front as the person's hand would, with no first mate turn (`voiceCardAct`, `src/core/call/voiceCardActs.ts`; the home side is `homeVoiceCardHost` in `homeCardActs.ts`):
+
+- `card.pick` picks options of a question by value or label, `|` between several for checkboxes; a radio or select takes one, and an empty value clears the pick.
+- `card.type` types words into a text question, into a question's Something else row, or, naming no question, into the card's reply field, whose words go with the next button.
+- `card.press` presses a button by id or label, Decline, Got it and Done included, at the version the note named.
+- `card.reply` adds a line to the card's thread, which leaves the card up.
+
+Picks and words go through the card's draft (`CardDrafts.change`), so every window and phone shows them, and the voice gets the note again with them.
+A press takes the path a click takes (`CardActions.act`, or `pressNote` for a note), with the draft's answers and words, as a submission of input kind `voice` bound to the card's version; the choice, the thread line and any ask it opens are marked `through: "voice"` (`asTheVoice`, `src/core/askedFromTheCommand.ts`).
+The window draws such a thread line as said on a call, the conversation marks the round spoken, and the first mate reads the choice as spoken on a call.
+
+A press acts only on the card in front, at the version its note named; a card revised since is refused, and the voice reads the new note.
+A button that carries an effect, a care level, `passes`, `critique`, `until` or `sendDraft`, or one a consent rides on (`cardConsentOn`, `src/core/orchestrator/automaticChoice.ts`), waits for the person's click: the note marks it and a press is refused with its label.
+A phone call is offered `work` alone, so anything about a card from a phone still goes to the first mate.
+Each refusal is served to the voice in English (`CARD_ACT_REFUSALS`, `liveVoiceCall.ts`).
+
 ### The card in front
 
-The window or phone names the card in front at the start and whenever it changes (`inf:call:card`, in a window `follow` in `callController.ts`); the voice gets its title, version, words and choices (`cardNote`, `src/core/call/cardNote.ts`).
-The note holds at most 1,200 characters, and only the card's words give way: the title and every choice always go whole, and a longer card's words end at the last whole sentence, heading or list item that fits, or at a word end when not even the first one fits, followed by a line saying the card goes on past there (`cutAtSentenceOrWord`, `src/shared/textCut.ts`).
-When the card in front is revised, the voice gets its note again with the new version (`Calls.cardsChanged`); a card that changed nothing the note says is not told twice.
+The window or phone names the card in front at the start and whenever it changes (`inf:call:card`, in a window `follow` in `callController.ts`); the voice gets its title, version, words, its buttons by id and label, with the recommended one and those that wait for a click marked, its questions by name and kind with their labels, options, required and recommended marks and what the draft picks or holds now, and the words in its reply field (`cardNote`, `src/core/call/cardNote.ts`; `questionForms`, `src/shared/cardQuestions.ts`).
+The note holds at most 1,200 characters, and only the card's words give way: the title, every button and every question always go whole, and a longer card's words end at the last whole sentence, heading or list item that fits, or at a word end when not even the first one fits, followed by a line saying the card goes on past there (`cutAtSentenceOrWord`, `src/shared/textCut.ts`).
+When the card in front is revised or its draft changes, the voice gets its note again (`Calls.cardsChanged`); a card that changed nothing the note says is not told twice.
 Grok reads no conversation item as context, so on the realtime protocol the card rides the session's instructions; Gemini, GPT-Live and Nova Sonic get it as a note in the conversation that asks no reply.
 
 ### The bridge

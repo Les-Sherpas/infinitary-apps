@@ -15,7 +15,7 @@ source:
   "#talk-instead-of-typing":
     "3adc744187b46873"
   "#call-your-first-mate":
-    "31c77a2810282e93"
+    "7ecc50eb7213885f"
   "#answer-it-on-a-card":
     "677d2fa50dbf1d37"
   "#the-whole-conversation":
@@ -107,6 +107,7 @@ Bạn có thể nói lâu bao nhiêu tùy ý: khoảng mỗi hai phút, những 
 Trong cuộc gọi, bạn nói chuyện thành tiếng với thuyền phó của bạn, và thuyền phó trả lời thành tiếng.
 Thuyền phó biết thẻ nào đang ở trước mặt bạn và làm những gì bạn yêu cầu, như với một tin nhắn gõ.
 Trong cuộc gọi từ máy tính, thuyền phó còn chuyển giữa các thẻ ngay khi bạn yêu cầu: thẻ tiếp theo, thẻ trước hoặc thẻ mới tiếp theo, một thẻ theo tiêu đề, cuộn thẻ trước mặt, phóng to nó, chuỗi trao đổi của nó và các thẻ con của thẻ tác vụ, đặt thẻ trước mặt sang một bên hoặc đưa mọi thẻ trở lại.
+Nó cũng trả lời thẻ phía trước thay bạn: chọn tùy chọn, gõ vào các ô và ô trả lời, trả lời trong luồng của thẻ, và nhấn nút trong khi đọc tên nút; nút chờ bạn bấm, như hợp nhất, vẫn do bạn nhấn.
 Điều này hoạt động với mọi mô hình giọng nói trực tiếp trừ GPT-Live, vốn chỉ nói chuyện.
 
 Trước tiên, hãy chọn một mô hình giọng nói trực tiếp trong Cài đặt → **Trí tuệ** → **Mô hình** → **Giọng nói trực tiếp**.

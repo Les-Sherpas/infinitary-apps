@@ -1104,7 +1104,7 @@ INF-924 made that box and the reply row one field, on the captain's Approve and 
 
 The first mate's computer keeps each open card's unsent draft - the body's picks by question, the words in the card's own field and its queued notes - for every window that shows the card, the window on that computer included (INF-5446, the captain's ask: answers selected on a card show up on other devices too, like when the card is not finished).
 A pick or the field's words in one window show in the others a moment later, and they are still there after either computer restarts.
-Nothing in a draft is sent to anyone until the captain presses a button or sends a reply; no agent, published view, card record or export reads it.
+Nothing in a draft is sent to anyone until the captain presses a button or sends a reply; no agent, published view, card record or export reads it, except the voice on the captain's own call, which reads and changes the draft of the card in front as the captain's hand would (`docs/live-voice.md`, "Answering the card in front").
 
 - `CardDrafts` (`src/core/orchestrator/cardDrafts.ts`) is the one writer of `card_drafts`, one row per part: `answer:<name>`, `words` or `notes`, each with the draft revision that last changed it.
   The table's triggers delete a card's draft in the same write that resolves or removes the card, and a change for a card that is no longer open is refused (`closed`), so a draft never comes back after the card closes.

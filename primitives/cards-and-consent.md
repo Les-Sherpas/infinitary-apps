@@ -38,7 +38,7 @@ A question that needs a structured answer uses the questions in the body ([decis
 - A required action's words: the first mate's `update_task revise_required_action` and the crewmate's `revise_required_action`, through `CardService.reviseRequiredAction` to `TaskService.delivery.reviseRequiredAction` (`docs/required-actions.md`, "Correcting the words").
 - The shape lint at both emit boundaries: [`src/core/pi/cardLint.ts`](../src/core/pi/cardLint.ts).
 - Card pictures: `verifyCardImages` in [`src/core/pi/cardImages.ts`](../src/core/pi/cardImages.ts).
-- An open card's unsent draft - picks, the field's words and queued notes, kept for every window until the card closes - has its own writer, [`CardDrafts`](../src/core/orchestrator/cardDrafts.ts) (`card_drafts`), and is never read by an agent (`docs/card-authoring.md`, "Unsent picks follow you").
+- An open card's unsent draft - picks, the field's words and queued notes, kept for every window until the card closes - has its own writer, [`CardDrafts`](../src/core/orchestrator/cardDrafts.ts) (`card_drafts`), and is never read by an agent but the voice on the captain's own call, which answers the card in front through it (`docs/card-authoring.md`, "Unsent picks follow you"; `docs/live-voice.md`, "Answering the card in front").
 - A click: `CardActions.act` in [`src/core/orchestrator/cardActions.ts`](../src/core/orchestrator/cardActions.ts) dispatches on the action's `effect`, never on its id.
 - The card contract has one home per kind in [`src/core/prompts/cardContract.ts`](../src/core/prompts/cardContract.ts) (`CARD_AUTHORING`, `CARD_MECHANICS`, `CARD_REPLY`, and `HANDOFF` for what a choice authorizes); no persona prompt repeats it.
 

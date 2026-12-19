@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "voice-picks-buttons",
+      "kind": "feature",
+      "area": "firstmate",
+      "title": "Answer the card in front by voice on a call",
+      "body": "On a call from your computer, ask your first mate to pick an option, fill in a field or the card's reply box, reply in the card's thread, or press a button, Decline, Got it and Done included. It happens right away, the voice says the button as it presses it, and the card's thread and your first mate see that the answer was spoken on a call. A button that waits for your click, such as a merge, still waits for it.",
+      "noPicture": "The card looks the same as when you pick and press by hand; only the voice doing it is new, and a still picture cannot show who pressed.",
+      "docsSite": ["the-first-mate"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
