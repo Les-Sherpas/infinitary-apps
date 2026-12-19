@@ -5816,6 +5816,10 @@
 "settingsKeyboardNoMatch" = "Żadne polecenie nie pasuje";
 "settingsKeyboardNotTyping" = "Poza pisaniem";
 "settingsKeyboardOwn" = "To już jest jego skrót.";
+"settingsKeyboardPlaceMainMessage" = "W głównej wiadomości";
+"settingsKeyboardPlaceMessageField" = "W głównej wiadomości i w odpowiedzi na kartę";
+"settingsKeyboardPlacePanel" = "%1$@ · wszędzie w oknie";
+"settingsKeyboardPlaceWindow" = "Wszędzie w oknie";
 "settingsKeyboardPrefix" = "Prefiks";
 "settingsKeyboardPrefixAlone" = "%1$@ to prefiks; naciśnij klawisz, który po nim następuje";
 "settingsKeyboardPrefixCancel" = "Anuluj";
@@ -5858,6 +5862,9 @@
 "settingsKeyboardTypingMarkEnabled" = "znacznik skrótów literowych włączony";
 "settingsKeyboardUnknownCommand" = "Nie ma go w tej wersji Infinitary. Jego skróty pozostają zapisane dla wersji, która je ma, a tutaj niczego nie uruchamiają.";
 "settingsKeyboardUnreadable" = "Nie udało się odczytać twoich zapisanych skrótów, więc używane są własne skróty Infinitary. Zmiana skrótu je nadpisze.";
+"settingsKeyboardWarningClose" = "Jedno naciśnięcie tego klawisza może odpowiedzieć na kartę lub ją zamknąć. Może się to zdarzyć także podczas pisania w karcie, jeśli Infinitary nie rozpozna jej pola tekstowego.";
+"settingsKeyboardWarningOption" = "Gdy ten klawisz stanie się skrótem, %1$@ nie będzie już pisać w żadnym polu tekstowym.";
+"settingsKeyboardWarningOptionTypes" = "%2$@ wpisuje „%1$@”, a gdy ten klawisz stanie się skrótem, żadne pole tekstowe nie przyjmie już z niego tego znaku.";
 "settingsKeyboardWhereLabel" = "Gdzie działa skrót %2$@ polecenia %1$@";
 "settingsLanguage" = "Język";
 "settingsLanguageDefault" = "%1$@ (domyślny)";

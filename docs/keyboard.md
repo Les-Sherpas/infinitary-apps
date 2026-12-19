@@ -836,7 +836,7 @@ A hint draws both keys (`⌘K S`); a menu cannot show two keys, so it shows the 
 
 ## Changing keys
 
-Settings → Keyboard lists every command in the catalog's order: its words, where it works (`SCOPE_WORDS`), its keys as key caps, and "Changed" when a person changed them; a search narrows it by words or keys.
+Settings → Keyboard lists every command in the catalog's order: its words, where it works (`SCOPE_WORDS`, catalog messages worded in the window's language), its keys as key caps, and "Changed" when a person changed them; a search narrows it by words or keys.
 Each row has Record, Remove (no key at all) and Reset (the chosen preset's keys); Reset all keys, beside the search, asks once ("Confirm reset") and puts every command back to the chosen preset's keys.
 The customization is Keyboard settings only (the captain's `customization=ui-only` on FI3-800): there is no file to import or export, and the first mate never changes keys.
 
@@ -893,7 +893,7 @@ One pair of core requests carries them, on the first mate's own computer only: t
 - two keys for a command that is not a window command, and two keys whose first neither holds ⌘ or ⌃ nor works only when not typing;
 - a second key with its own job, except an arrow, which may finish a pair.
 
-A key held with ⌥ alone works anywhere, as Emacs's ⌥X does; it no longer types its character in any text field, so the recorder warns, naming the character (`bindingWarning`: "⌥X types “≈”, which no text field will take from this key once it is a shortcut.").
+A key held with ⌥ alone works anywhere, as Emacs's ⌥X does; it no longer types its character in any text field, so the recorder warns, naming the character (`bindingWarning`: "⌥X types “≈”, which no text field will take from this key once it is a shortcut."); each warning is one catalog message in the window's language, with the key and the character filled in.
 
 On a Ctrl system an anywhere shortcut holds Ctrl or Alt instead, and the keys it keeps for itself are its own (`CTRL_SYSTEM_KEYS`): Ctrl+Q and Ctrl+W, Alt+F4, the editing keys with Ctrl+Y and Ctrl+Shift+V, the input method's Ctrl+Space, Ctrl+Shift+U and Ctrl+., a terminal's Ctrl+Alt+T, and Ctrl+Alt with a function key; every chord that holds the Super key belongs to the desktop.
 Ctrl+X and Ctrl+V cut and paste only in a text field, so, like a Mac text field's Control keys, they may work when not typing or be a second key; Ctrl+C copies text selected anywhere and keeps its job.

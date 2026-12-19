@@ -6524,6 +6524,10 @@
     <string name="settingsKeyboardNoMatch">일치하는 명령이 없어요</string>
     <string name="settingsKeyboardNotTyping">입력 중이 아닐 때</string>
     <string name="settingsKeyboardOwn">이미 이 명령의 키예요.</string>
+    <string name="settingsKeyboardPlaceMainMessage">메인 메시지 칸</string>
+    <string name="settingsKeyboardPlaceMessageField">메인 메시지 칸과 카드 답장</string>
+    <string name="settingsKeyboardPlacePanel">%1$s · 창 어디서나</string>
+    <string name="settingsKeyboardPlaceWindow">창 어디서나</string>
     <string name="settingsKeyboardPrefix">접두 키</string>
     <string name="settingsKeyboardPrefixAlone">%1$s이(가) 접두 키예요. 이어서 누를 키를 누르세요</string>
     <string name="settingsKeyboardPrefixCancel">취소</string>
@@ -6566,6 +6570,9 @@
     <string name="settingsKeyboardTypingMarkEnabled">문자 단축키 표시 켜짐</string>
     <string name="settingsKeyboardUnknownCommand">이 버전의 Infinitary에는 없는 명령이에요. 키는 이 명령이 있는 버전을 위해 저장된 채로 남고, 여기서는 아무것도 실행하지 않아요.</string>
     <string name="settingsKeyboardUnreadable">저장한 키를 읽을 수 없어서 Infinitary의 기본 키를 쓰고 있어요. 키를 바꾸면 그 위에 새로 저장돼요.</string>
+    <string name="settingsKeyboardWarningClose">이 키를 한 번만 눌러도 카드에 답하거나 카드를 닫을 수 있어요. Infinitary가 카드의 입력란을 알아보지 못하면 카드 안에서 입력하는 중에도 그럴 수 있어요.</string>
+    <string name="settingsKeyboardWarningOption">단축키로 정하면 어떤 입력란에서도 %1$s 키로 입력할 수 없게 돼요.</string>
+    <string name="settingsKeyboardWarningOptionTypes">%2$s 키를 누르면 “%1$s” 글자가 입력되지만, 단축키로 정하면 어떤 입력란에서도 이 키로 그 글자를 입력할 수 없게 돼요.</string>
     <string name="settingsKeyboardWhereLabel">%1$s의 %2$s 키가 작동하는 곳</string>
     <string name="settingsLanguage">언어</string>
     <string name="settingsLanguageDefault">%1$s(기본)</string>

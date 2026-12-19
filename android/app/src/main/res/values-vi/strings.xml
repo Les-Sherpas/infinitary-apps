@@ -6524,6 +6524,10 @@
     <string name="settingsKeyboardNoMatch">Không có lệnh nào khớp</string>
     <string name="settingsKeyboardNotTyping">Khi không gõ</string>
     <string name="settingsKeyboardOwn">Đó đã là phím hiện tại của lệnh này.</string>
+    <string name="settingsKeyboardPlaceMainMessage">Trong tin nhắn chính</string>
+    <string name="settingsKeyboardPlaceMessageField">Trong tin nhắn chính và phần trả lời của thẻ</string>
+    <string name="settingsKeyboardPlacePanel">%1$s · mọi nơi trong cửa sổ</string>
+    <string name="settingsKeyboardPlaceWindow">Mọi nơi trong cửa sổ</string>
     <string name="settingsKeyboardPrefix">Phím tiền tố</string>
     <string name="settingsKeyboardPrefixAlone">%1$s là phím tiền tố; hãy nhấn phím đi sau nó</string>
     <string name="settingsKeyboardPrefixCancel">Hủy</string>
@@ -6566,6 +6570,9 @@
     <string name="settingsKeyboardTypingMarkEnabled">đã bật dấu gợi ý phím chữ</string>
     <string name="settingsKeyboardUnknownCommand">Không có trong phiên bản Infinitary này. Các phím của lệnh vẫn được giữ cho phiên bản có hỗ trợ, và sẽ không chạy gì tại đây.</string>
     <string name="settingsKeyboardUnreadable">Không thể đọc các phím bạn đã lưu nên Infinitary đang dùng phím mặc định. Thay đổi bất kỳ phím nào sẽ lưu đè lên bản cũ.</string>
+    <string name="settingsKeyboardWarningClose">Chỉ một lần nhấn phím này có thể trả lời hoặc đóng một thẻ. Điều này cũng có thể xảy ra khi bạn đang gõ trong thẻ nếu Infinitary không nhận ra ô nhập văn bản của thẻ.</string>
+    <string name="settingsKeyboardWarningOption">Khi đã thành phím tắt, %1$s sẽ không còn gõ được vào ô nhập văn bản nào nữa.</string>
+    <string name="settingsKeyboardWarningOptionTypes">%2$s gõ ra “%1$s”, nhưng khi phím này đã thành phím tắt, sẽ không ô nhập văn bản nào nhận ký tự đó từ phím này nữa.</string>
     <string name="settingsKeyboardWhereLabel">Nơi phím %2$s cho %1$s hoạt động</string>
     <string name="settingsLanguage">Ngôn ngữ</string>
     <string name="settingsLanguageDefault">%1$s (mặc định)</string>

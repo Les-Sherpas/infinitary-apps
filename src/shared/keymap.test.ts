@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { inLanguage } from "./i18n/current";
+import { CATALOG_LANGUAGES } from "./i18n/messages.generated";
 import {
   bindingLabel,
   COMMAND_IDS,
@@ -30,6 +32,7 @@ import {
   readSavedKeymap,
   resolveBindings,
   type SavedKeymap,
+  SCOPE_WORDS,
   sharedPlace,
   unknownCommands,
   withAllCatalogKeys,
@@ -516,6 +519,48 @@ describe("changes Keyboard settings makes", () => {
 
   it("covers every command", () => {
     expect(Object.keys(resolveBindings(DEFAULT_SAVED_KEYMAP))).toEqual(COMMAND_IDS);
+  });
+});
+
+/**
+ * INF-15651: Keyboard settings' place lines and its warnings for a risky key
+ * follow the window's language. en-XA brackets each message it words, so
+ * words that skipped the catalog read without the brackets.
+ */
+describe("Keyboard settings' place words and key warnings in the window's language", () => {
+  const catalogWorded = /^\[.*~\]$/s;
+  const optionKey: KeyBinding = { key: "x", alt: true };
+  const words = (): Record<string, string | null> => ({
+    window: SCOPE_WORDS.window,
+    "message field": SCOPE_WORDS["message-field"],
+    "main message": SCOPE_WORDS["main-message"],
+    "answers a card": bindingWarning({ key: "a", when: "not-typing" }, "cards.choice-1"),
+    "stops typing a character": bindingWarning(optionKey, "commands.search", [], "mac", "≈"),
+    "stops typing": bindingWarning(optionKey, "commands.search", [], "mac", "x"),
+  });
+
+  it("words every place a command works and every key warning from the catalog", () => {
+    const pseudo = inLanguage("en-XA", words);
+    expect(Object.entries(pseudo).filter(([, said]) => !catalogWorded.test(said ?? ""))).toEqual(
+      [],
+    );
+    expect(pseudo["stops typing a character"]).toContain("⌥X");
+    expect(pseudo["stops typing a character"]).toContain("≈");
+    expect(pseudo["stops typing"]).toContain("⌥X");
+  });
+
+  it("says them in each catalog language, with the key and the character filled in", () => {
+    const english = words();
+    for (const language of CATALOG_LANGUAGES.filter((tag) => tag !== "en")) {
+      const said = inLanguage(language, words);
+      for (const [name, worded] of Object.entries(said)) {
+        expect(worded, `${language}: ${name}`).toBeTruthy();
+        expect(worded, `${language}: ${name}`).not.toBe(english[name]);
+      }
+      expect(said["stops typing a character"], language).toContain("⌥X");
+      expect(said["stops typing a character"], language).toContain("≈");
+      expect(said["stops typing"], language).toContain("⌥X");
+    }
   });
 });
 
