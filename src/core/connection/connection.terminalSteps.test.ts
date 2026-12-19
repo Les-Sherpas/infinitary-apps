@@ -62,9 +62,11 @@ describe("a terminal step pushed to windows that read it differently", () => {
       client.push((push) => push.channel === "inf:cards").then((push) => push.payload as Pushed[]);
 
     at.events.emit("inf:cards", [card]);
-    const [inFrontRead, elsewhereRead, beforeRead] = await Promise.all(
-      [inFront, elsewhere, before].map(cards),
-    );
+    const [inFrontRead, elsewhereRead, beforeRead] = await Promise.all([
+      cards(inFront),
+      cards(elsewhere),
+      cards(before),
+    ]);
     expect(inFrontRead).toEqual([card]);
     const withoutRun = card.actions.filter((action) => action.id !== REQUIRED_ACTION_TERMINAL);
     expect(withoutRun.length).toBe(card.actions.length - 1);
