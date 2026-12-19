@@ -37,6 +37,7 @@ export function giveCacheBackAtRest(db: AppDatabase, options: CacheAtRestOptions
   const checkMs = options.checkMs ?? CACHE_REST_CHECK_MS;
   const quietChecks = options.quietChecks ?? CACHE_REST_QUIET_CHECKS;
   const giveBack = options.giveBack ?? (() => db.pragma("shrink_memory"));
+  // i18n-exempt: SQL, never shown to a person
   const changes = db.prepare("SELECT total_changes()").pluck();
   let seen = changes.get() as number;
   let quiet = 0;
@@ -61,8 +62,8 @@ export function giveCacheBackAtRest(db: AppDatabase, options: CacheAtRestOptions
     if (givenBack || quiet < quietChecks) return;
     givenBack = true;
     giveBack();
+    // i18n-exempt: a log line, never shown to a person
     options.log?.(
-      // i18n-exempt: a log line, never shown to a person
       `[storage] gave the record's page cache back after ${Math.round((quiet * checkMs) / 1000)} s without writes`,
     );
   }, checkMs);
