@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "card-link-wait-counts-earlier-push",
+      "reason": "Test-only: the card-link reader's unit test now counts a push of new votes and notes that arrived before its wait began, so it no longer fails intermittently when the reader answers quickly, and its wake test waits for the first read instead of sitting out two seconds. Nothing in the app changes."
+    }
+  ]
+}

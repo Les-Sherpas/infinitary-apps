@@ -127,9 +127,14 @@ function author(
     const preview = links.preview("card-reading-list", CHOICES, LOOK);
     return preview.ok ? { ...LOOK, seen: preview.preview.digest } : LOOK;
   };
-  /** Resolves at the first counts push that passes, or fails after two seconds, the plan's bound for a vote to show. */
+  /**
+   * Resolves at the first counts push that passes, or fails after two seconds, the plan's bound for a vote to show.
+   * A push made before the call counts: the reader's read can land before the page's own answer reaches the test, and
+   * a wait for only the next push then waits for one that never comes (INF-15654).
+   */
   const until = (test: (counts: CardLinkInputCounts) => boolean) =>
     new Promise<void>((resolve, reject) => {
+      if (pushes.some(test)) return resolve();
       const timer = setTimeout(() => reject(new Error("no counts push within 2 s")), 2_000);
       waiting.push({
         test,
@@ -331,12 +336,19 @@ describe("what came in from a card's link", () => {
   });
 
   it("catches up on a vote made while the computer slept when it wakes", async () => {
-    const side = author({ current: PLAN });
+    let answered = 0;
+    const counting: typeof fetch = async (url, init) => {
+      const response = await fetch(url, init);
+      if (String(url).endsWith("/items")) answered += 1;
+      return response;
+    };
+    const side = author({ current: PLAN }, counting);
     const made = await side.links.create("card-reading-list", CHOICES, side.seen());
     if (!made.ok) throw new Error(made.refusal);
     const sealing = await linkKeys(side.store, made.link.id);
     const page = await viewer(made.link.id);
-    await side.until(() => true).catch(() => {});
+    // The computer sleeps after its connection's first read was answered, so that read cannot hold the vote.
+    await expect.poll(() => answered).toBeGreaterThan(0);
     side.input.stop();
     await page.send(
       { t: "vote", ...(await voteDigests(sealing, { kind: "button", id: "start" })) },
