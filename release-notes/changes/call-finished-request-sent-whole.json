@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "call-finished-request-sent-whole",
+      "kind": "fix",
+      "area": "firstmate",
+      "title": "On a call, words you add after a pause reach your first mate",
+      "body": "When you paused mid-sentence on a call, such as \"Show me the next\" and then \"important card\", your first mate could start on the first part and never act on the rest. It now takes your whole request, the added words included, and only says it is still on it when you repeat yourself.",
+      "noPicture": "The change is in what the voice does on a call; nothing on screen looks different.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
