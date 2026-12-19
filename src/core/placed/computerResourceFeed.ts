@@ -52,7 +52,7 @@ export class ComputerResourceFeed {
       /** ComputerResources invalidates its receiver before this listener runs. */
       onContact: (listener: (contact: { deviceId: string }) => void) => () => void;
       emit: (view: ComputerResourcesView) => void;
-      /** Crew work keeps observations alive even with no screen subscriber. */
+      /** Crew work keeps observations alive even with no screen subscriber (`crewAtWork`). */
       working?: () => boolean;
       load?: (computerId: string | null) => ComputerLoadReading | undefined;
       refreshLoad?: (computerId: string | null) => Promise<unknown>;
@@ -252,6 +252,22 @@ export class ComputerResourceFeed {
   private now(): number {
     return (this.options.now ?? (() => performance.now()))();
   }
+}
+
+/**
+ * Whether crew work keeps the feed sampling with no screen asking: a
+ * crewmate's turn starting or running on any computer, as staying awake
+ * reads it, or a run this computer's load line holds. A task that waits on
+ * the captain, a review or a check keeps nothing going, since each round
+ * starts the sampler's programs, such as `ps` and `vm_stat` on a Mac, every
+ * two seconds.
+ * Its turn's start and end are task writes, so `onWork` hears both.
+ */
+export function crewAtWork(
+  tasks: { workingDevices(): readonly (string | null)[] },
+  line: { readonly active: boolean },
+): boolean {
+  return line.active || tasks.workingDevices().length > 0;
 }
 
 /** What a task change can move in a push: the computers and their declared runs, never a reading's or a run's age. */

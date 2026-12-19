@@ -7,7 +7,7 @@ import { keptLoadRunInEvent, keptLoadRunOf } from "../tasks/keptLoadRuns";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
 import { ComputerLoads } from "./computerLoads";
-import { ComputerResourceFeed } from "./computerResourceFeed";
+import { ComputerResourceFeed, crewAtWork } from "./computerResourceFeed";
 
 // INF-13791's diagnosis of alpha.193's stalls: a heavy run that ended was kept
 // on its task inside the resource feed's two-second round, the task record's
@@ -88,7 +88,7 @@ function home() {
       contact = listener;
       return () => {};
     },
-    working: () => tasks.hasStatus("active"),
+    working: () => crewAtWork(tasks, { active: false }),
     load: (computerId) => loads.read(computerId),
     refreshLoad: (computerId) => loads.refresh(computerId),
     emit: () => {

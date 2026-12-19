@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "readings-at-rest",
+      "kind": "improvement",
+      "area": "other",
+      "title": "The app does less in the background while every crewmate waits for you",
+      "body": "While every crewmate waits for your answer, a review or a check, the app no longer reads this computer's processor and memory every two seconds, so it uses less processor time and wakes the computer less often at rest. It still reads them while a crewmate works, while a heavy run waits or runs, while a window shows the readings and before it picks a computer for a task.",
+      "noPicture": "Nothing on screen changes; the app reads the computer less often in the background.",
+      "noDocsSite": "No docs site page describes how often the app reads the computer's processor and memory.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

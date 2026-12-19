@@ -1,7 +1,14 @@
 import type { LoadRun } from "@shared/load";
-import { type ComputerResourcesView, RESOURCE_REFRESH_MS } from "@shared/resources";
+import {
+  type ComputerResourcesView,
+  RESOURCE_DEMAND_LEASE_MS,
+  RESOURCE_REFRESH_MS,
+} from "@shared/resources";
 import { describe, expect, it, vi } from "vitest";
-import { ComputerResourceFeed } from "./computerResourceFeed";
+import { openInMemoryDatabase } from "../storage/db";
+import { seedTask } from "../tasks/seedTask";
+import { TaskService } from "../tasks/taskService";
+import { ComputerResourceFeed, crewAtWork } from "./computerResourceFeed";
 
 // INF-1621 piece 1: crew work, not a screen, must keep the shared reading alive.
 describe("resource demand while crew work exists", () => {
@@ -158,4 +165,76 @@ it("polls disk only while idle and returns to full sampling when work starts", a
     feed.dispose();
     vi.useRealTimers();
   }
+});
+
+// The approved readings-at-rest plan: at rest with a task waiting for review,
+// the background started ps, vm_stat and sysctl every two seconds because any
+// active task kept the feed sampling. Only a screen's ask, a crewmate's turn
+// or a run the load line holds keeps it going now; placement's own ask still
+// gets a reading taken after it.
+describe("what keeps the feed sampling with no screen asking", () => {
+  it("samples while a turn runs or the line holds a run, never for a task waiting on the captain", async () => {
+    vi.useFakeTimers();
+    const tasks = new TaskService({ db: openInMemoryDatabase(), strict: true });
+    const waiting = seedTask(tasks, {
+      id: "c41f7a2e",
+      title: "Fix the ledger totals",
+      intent: { goal: "Fix the ledger totals.", userWords: "The ledger totals are off by a cent." },
+      status: "completed",
+      outcome: "Fixed the rounding in the ledger totals; the merge card is up.",
+    });
+    const line = { active: false };
+    let samples = 0;
+    const feed = new ComputerResourceFeed({
+      resources: {
+        read: () => ({ status: "unknown", reason: "missing" }),
+        refresh: async () => {
+          samples++;
+          return { status: "unknown", reason: "missing" };
+        },
+        sampledAt: () => undefined,
+      },
+      computers: () => [{ computerId: null, label: "This computer" }],
+      onComputers: () => () => {},
+      onWork: (listener) => tasks.onChange(() => listener()),
+      onContact: () => () => {},
+      working: () => crewAtWork(tasks, line),
+      emit: () => {},
+      now: () => Date.now(),
+    });
+    try {
+      await vi.advanceTimersByTimeAsync(RESOURCE_REFRESH_MS * 3);
+      expect(samples).toBe(0);
+
+      await feed.readCurrent();
+      expect(samples).toBe(1);
+      await vi.advanceTimersByTimeAsync(RESOURCE_DEMAND_LEASE_MS + RESOURCE_REFRESH_MS);
+      const afterLease = samples;
+      await vi.advanceTimersByTimeAsync(RESOURCE_REFRESH_MS * 3);
+      expect(samples).toBe(afterLease);
+
+      tasks.turns.setActivity(waiting.id, "running");
+      expect(samples).toBe(afterLease + 1);
+      await vi.advanceTimersByTimeAsync(RESOURCE_REFRESH_MS);
+      expect(samples).toBe(afterLease + 2);
+
+      tasks.turns.setActivity(waiting.id, "idle");
+      await vi.advanceTimersByTimeAsync(RESOURCE_REFRESH_MS * 3);
+      expect(samples).toBe(afterLease + 2);
+      expect(tasks.get(waiting.id)?.status).toBe("active");
+
+      // The line tells a hold's start the way LoadLine's own change does.
+      line.active = true;
+      tasks.invalidatePresentation("load-line");
+      expect(samples).toBe(afterLease + 3);
+      await vi.advanceTimersByTimeAsync(RESOURCE_REFRESH_MS);
+      expect(samples).toBe(afterLease + 4);
+      line.active = false;
+      await vi.advanceTimersByTimeAsync(RESOURCE_REFRESH_MS * 3);
+      expect(samples).toBe(afterLease + 4);
+    } finally {
+      feed.dispose();
+      vi.useRealTimers();
+    }
+  });
 });
