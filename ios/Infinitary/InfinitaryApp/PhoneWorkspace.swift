@@ -560,10 +560,11 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
         return PhoneReportActions(card: onCard, reply: onReply)
     }
 
-    /// Share and From the link from the keyboard reach the card Home shows, as its menu and count do. Share opens only
-    /// once the computer says the card can be shared now.
+    /// Share and From the link from the keyboard reach the card Home shows, as its menu and count do: From the link
+    /// whenever the card has a count, Share while the computer shares cards. Share opens the Share sheet, which shows the
+    /// computer's reason when the card cannot be shared now, as the Mac's shortcut opens the menu that says why.
     private var shareActions: PhoneShareActions? {
-        guard messageContext.cardsVisible, session.offersCardShare else { return nil }
+        guard messageContext.cardsVisible else { return nil }
         let card: PhoneCard? = switch messageContext.card {
         case .current(let id): session.cards.first { $0.id == id }
         case .past(let id): session.pastCards.first { $0.id == id }
@@ -571,14 +572,11 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
         }
         guard let card, card.panelEntryID == nil else { return nil }
         let context = messageContext
-        let session = session
-        let onShare: @MainActor () -> Void = {
-            Task {
-                if case .share = PhoneCardShareMenu(await session.cardShareState(card.id)) { context.share = PhoneShareOpening(card) }
-            }
-        }
+        var onShare: (@MainActor () -> Void)?
+        if session.offersCardShare { onShare = { context.share = PhoneShareOpening(card) } }
         var onInput: (@MainActor () -> Void)?
         if session.cardLinkCounts[card.id] != nil { onInput = { context.linkInput = PhoneShareOpening(card) } }
+        if onShare == nil && onInput == nil { return nil }
         return PhoneShareActions(share: onShare, linkInput: onInput)
     }
 
