@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "clone-again-after-copies-deleted",
+      "kind": "fix",
+      "area": "devices",
+      "title": "Tasks start again after a project's copies are deleted on a computer that runs work",
+      "body": "If a project's copies were deleted on a computer that runs work while Infinitary kept running there, every later task in that project failed to start on that computer with a \"no such file or directory\" error until Infinitary was reopened there. That computer now copies the project again for the next task, and the task starts.",
+      "noPicture": "No screen changes: the task starts instead of showing Could not start.",
+      "noDocsSite": "The docs site does not describe where a computer that runs work keeps its copies of a project; this fix only makes a deleted copy come back.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

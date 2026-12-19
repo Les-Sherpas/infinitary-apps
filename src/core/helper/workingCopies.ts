@@ -471,12 +471,20 @@ export class WorkingCopies {
   /**
    * The project's clone here: made once per origin, as a bare repository
    * that knows only `origin`'s default branch, under a temporary name that
-   * becomes its own only once it is whole.
+   * becomes its own only once it is whole. A clone deleted while the app
+   * runs, as removing a project's copies by hand does, is made again: the
+   * remembered one is forgotten only while it is still the one remembered,
+   * so starts racing past the same deletion share one new clone.
    */
   private cloneOf(origin: string): Promise<{ dir: string; cloned: boolean }> {
     const key = createHash("sha256").update(origin).digest("hex").slice(0, 16);
     const known = this.cloning.get(key);
-    if (known) return known.then(({ dir }) => ({ dir, cloned: false }));
+    if (known)
+      return known.then(({ dir }) => {
+        if (existsSync(dir)) return { dir, cloned: false };
+        if (this.cloning.get(key) === known) this.cloning.delete(key);
+        return this.cloneOf(origin);
+      });
     const run = this.cloneOnce(origin, join(this.reposDir, key));
     this.cloning.set(key, run);
     run.catch(() => this.cloning.delete(key));

@@ -5,6 +5,7 @@ import {
   readdirSync,
   readFileSync,
   realpathSync,
+  rmSync,
   writeFileSync,
 } from "node:fs";
 import { join } from "node:path";
@@ -395,6 +396,32 @@ describe("the working copies a computer that runs work keeps", () => {
     const later = await copies.prepare("t-later", { origin });
     expect(later.acquired?.base).toMatchObject({ sha: newer, fetch: "fetched" });
     expect(await git(later.dir, ["rev-parse", "HEAD"])).toBe(newer);
+  });
+
+  // Outside request #1928: the project's copies were deleted on a computer
+  // that runs work while its app ran, and every later task there failed to
+  // start with ENOENT until that app restarted, since the clone it
+  // remembered was answered without looking for its folder.
+  it.each([
+    ["the whole repos folder", (dataDir: string) => join(dataDir, "repos")],
+    [
+      "only the project's clone",
+      (dataDir: string) => join(dataDir, "repos", readdirSync(join(dataDir, "repos"))[0] ?? ""),
+    ],
+  ])("clones a project again once %s was deleted while it runs, and starts the next task", async (_, deleted) => {
+    const { origin, main } = await project();
+    const { dataDir, copies } = computer();
+    expect((await copies.prepare("t-before", { origin })).cloned).toBe(true);
+    rmSync(deleted(dataDir), { recursive: true, force: true });
+
+    const [after, alongside] = await Promise.all([
+      copies.prepare("t-after", { origin }),
+      copies.prepare("t-alongside", { origin }),
+    ]);
+    expect([after.cloned, alongside.cloned].sort()).toEqual([false, true]);
+    expect(await git(after.dir, ["rev-parse", "HEAD"])).toBe(main);
+    expect(await git(alongside.dir, ["rev-parse", "HEAD"])).toBe(main);
+    expect(readdirSync(join(dataDir, "repos"))).toHaveLength(1);
   });
 
   // This computer's git fetches the project's SSH address over another
