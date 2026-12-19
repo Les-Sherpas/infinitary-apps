@@ -13,15 +13,16 @@ import { APP_CATALOG_PROMPT_MARKER } from "./mockProvider";
 import { feedLine } from "./rails";
 import { launchSecrets, type SecretsJourneyGlobal } from "./secretsHarness";
 import { settingsSection } from "./settings";
-import { focusOn, pressKey } from "./windowKeys";
+import { focusOn, pressKey, runFromSearch } from "./windowKeys";
 
 /**
  * INF-7970's approved plan, part 1 (docs/secrets.md, "From a window on another
  * computer"): Settings -> Secrets opens in a window that controls the first
  * mate, at the same bar as on the first mate's own computer (the captain's
- * pick). From there the captain adds a secret and forgets one, the Forget
- * question opening only in that window with Keep focused; each change adds a
- * feed line naming that computer. Copy value stays off there with a
+ * pick), and Open Secrets in command search opens it there too (INF-15616).
+ * From there the captain adds a secret and forgets one, the Forget question
+ * opening only in that window with Keep focused; each change adds a feed line
+ * naming that computer. Copy value stays off there with a
  * line naming the first mate's computer, and a copy sent anyway is refused and
  * writes no clipboard. The first mate's card for a secret's row opens it in the
  * window it was pressed in.
@@ -55,7 +56,7 @@ test("Secrets opens in a window on another computer: add, forget and the row car
     }, KEPT);
     const invite = await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }));
     air = await launchApp({ env: { INFINITARY_DEVICE_NAME: "MacBook Air" } });
-    const { page } = air;
+    const { app, page } = air;
     // Joining starts the window over as the other Mac's, so the call is not awaited in it.
     await page.evaluate((link) => {
       void window.infinitary.devices.join(link);
@@ -78,6 +79,15 @@ test("Secrets opens in a window on another computer: add, forget and the row car
       await openSecrets(page);
       await expect(rowOf(KEPT)).toBeVisible();
       await expect(section).toContainText(m.settingsSecretsCustodyThere({ mac: "MacBook Pro" }));
+    });
+
+    // INF-15616: the command opens the tab Settings offers here, as on the first mate's computer.
+    await test.step("Open Secrets in command search opens the same Secrets on the window", async () => {
+      await page.keyboard.press("Escape");
+      await expect(page.locator("[data-settings-column]")).toHaveCount(0);
+      await runFromSearch(app, page, "settings.secrets");
+      await expect(rowOf(KEPT)).toBeVisible();
+      await expect(section.locator("[data-secrets-heading]")).toBeFocused();
     });
 
     await test.step("Add secret from the window keeps it there and adds a feed line naming this computer", async () => {
