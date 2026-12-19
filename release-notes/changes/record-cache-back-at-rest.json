@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "record-cache-back-at-rest",
+      "kind": "improvement",
+      "area": "other",
+      "title": "The background uses less memory when nothing is running",
+      "body": "Infinitary's background keeps a large cache of your task record while work runs, so the board and its upkeep stay fast. About a minute after the last task or card changes, it now gives that cache back, so on a long-used computer the background holds about 20 MB less while you are away. The next read fills it again as needed.",
+      "noPicture": "Nothing changes on screen; the difference shows only in the background's memory, as Activity Monitor reads it.",
+      "noDocsSite": "No docs site page describes how much memory the background holds or how it caches the task record.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

@@ -24,9 +24,11 @@ import type { AppPaths } from "./paths";
 import { appPanelGatesOf, appPanelsFor, watchAppPanels } from "./personal/appPanelsServed";
 import { followCustomApiFile } from "./pi/customApiFileSource";
 import type { ManagedPolicyOwner } from "./policy/managedPolicy";
+import { restClock } from "./restClock";
 import { createServices } from "./services";
 import { SIGN_IN_RETURN, SIGN_IN_RETURN_WORDS, SignInReturns } from "./signInReturns";
 import { type Standbys, standbyCopies } from "./standby/wiring";
+import { giveCacheBackAtRest } from "./storage/cacheAtRest";
 import { schedulePendingQueryIndexes } from "./storage/queryIndexes";
 import { recordStartAtLogin } from "./storage/startAtLoginRecord";
 import { homeViewWindows } from "./viewWindows";
@@ -329,6 +331,10 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
           : {}),
         log: (line) => console.info(line),
       });
+  const stopCacheRest = giveCacheBackAtRest(services.recordDatabase, {
+    repeat: restClock.every,
+    log: (line) => console.info(line),
+  });
   return {
     services,
     paths: services.paths,
@@ -339,6 +345,7 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
       // even when the shell's limit ends the process before it finishes.
       services.runNote.end();
       cancelDeferredIndexes();
+      stopCacheRest();
       savedWork.abort();
       letCleanupsRun();
       // The health log dates the quit and the sign-in on file first, so a
