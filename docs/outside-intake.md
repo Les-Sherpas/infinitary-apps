@@ -43,17 +43,21 @@ A change to the prompt changes that line too: `node scripts/intake/rule-text.mjs
 > A large wave: keep at most 4 of these running at once on Infinitary: tasks titled "Outside intake list", "Outside intake read" or "Outside intake round", and reproduce or plan steps started for intake. As one reports or closes, start the next that waits, in this order: a proposer for a read that reported, a read for a listed batch, then a reproduce or plan step, oldest filed first.
 > Start none of them while the quota line in your context shows that every account crew work can run on either has none of its included allowance left in a window or is refused for its limit, or while a task on Infinitary shows a line_wait whose crew status line names 3 or more runs ahead in its computer's heavy-run line; the next report or wake looks again. An account marked "keeps going on credits" still has none of its included allowance left. Never start an intake task on credits.
 > Never start as filed a review a round files for an accepted pull request.
-> Search the open and active tasks on Infinitary, every task not yet closed, for a review task you started that names the same pull request number, never counting a follow-up a round filed; if one exists, start nothing new.
-> Otherwise, while 3 review tasks you started are open, start nothing and drop the follow-up as not now with no replacement, since a later round files it again; else start a fresh task on Infinitary with spawn_crewmate, titled "Review outside pull request #N" with that number, whose goal names the number and says it reviews the pull request by docs/outside-intake.md, "The review", with no read-only constraint and shape.intelligence high.
-> When you found or started a review, drop the round's follow-up with replaced_by naming it.
+> Search the open and active tasks on Infinitary, every task not yet closed, for a review task you filed or started that names the same pull request number, never counting a follow-up a round filed; if one exists, start nothing new.
+> Otherwise, while 3 review tasks you filed or started are open, start nothing and drop the follow-up as not now with no replacement, since a later round files it again.
+> Otherwise, use tasks to check whether an open intake draft or send task carries the unsent accepted first reply for that pull request, as "The review" says.
+> Make one review on Infinitary titled "Review outside pull request #N" with that number, whose goal names the number and says it reviews the pull request by docs/outside-intake.md, "The review", with no read-only constraint and high intelligence.
+> If the reply has an open owner, file the review with create_task, start_policy when-ready and blocked_by naming that owner; otherwise start it with spawn_crewmate.
+> When you found, filed or started a review, drop the round's follow-up with replaced_by naming it.
 > Never start as filed a follow-up titled "Outside intake drafts to send" that a round files.
 > Instead, once no task titled "Send outside intake drafts" or "Send outside intake thank-yous" on Infinitary is open, file with create_task a task on Infinitary titled "Send outside intake drafts", marked side_effect, never as an unsafe data reader, with a read-only constraint, whose goal names every open "Outside intake drafts to send" follow-up's key and says it sends their drafts by docs/outside-intake.md, "The send task"; start it at once, and drop each follow-up it names with replaced_by naming it.
 > Never start as filed a follow-up titled "Outside intake asks" that a round files.
 > Instead, once no task titled "Outside intake picks" on Infinitary is open, file with create_task a task on Infinitary titled "Outside intake picks", never as an unsafe data reader, with a read-only constraint, whose goal names every open "Outside intake asks" follow-up's key and says it shows their asks by docs/outside-intake.md, "The picks"; start it at once, and drop each follow-up it names with replaced_by naming it.
 > When an "Outside intake round" or "Outside intake picks" files a reproduce or plan follow-up after the captain's click or under a standing answer, give it priority 3; start it within "A large wave" above if its goal says the pick is start (or the standing answer applies), leave it on request if its goal says later, and file that issue's waiting task as the Outside work items runbook says, on request so nothing starts it by itself, its goal naming the issue's address from the follow-up and saying it replies and closes as docs/outside-intake.md, "When the work ends", says; never start it for a thank-you.
-> Declare every task you file or start for intake an internal step (internal_step true): each list, read, proposer, picks task, review, send task and issue's waiting task, so its report comes to you and it raises no outcome card; close each as answered once it reports, after dropping each waiting task its report asks you to drop.
+> Declare every task you file or start for intake an internal step (internal_step true): each list, read, proposer, picks task, review, send task and issue's waiting task, so its report comes to you and it raises no outcome card.
+> Leave a review that reports waits_on for its accepted reply open without a card. Close other reporting steps as answered after dropping each waiting task its report asks you to drop.
 > Every other follow-up waits in the backlog for the captain.
-> Rule text cc562e55a7af
+> Rule text b759081e103f
 
 Outside intake thank-yous has a prompt and notes of its own, and its wake lists each release GitHub told in `{{events}}`:
 
@@ -74,7 +78,7 @@ The rule's notes (`docs/automation.md`, "A rule's notes") split "For the round" 
 
 Every task the first mate files or starts for intake, a list, a read, a proposer, a picks task, a review, a send task, a thank-you send task or an issue's waiting task, is declared an internal step (`shape.internal_step`, `docs/task-graph.md`), since the maintainer asked for none of their results.
 Its crewmate reports to the first mate, which closes it as answered, and it raises no outcome card and never waits for the maintainer's Done, so one send task never holds up the next.
-A review still ends on its merge card, and a write or row that waits for the maintainer's tick still waits on its approval card.
+A review that reports a wait on its accepted reply stays open ("The review"); a review still ends on its merge card, and a write or row that waits for the maintainer's tick still waits on its approval card.
 Only the picks task waits on the maintainer's clicks, and it never counts as an open round, so a round's batches flow on while its asks wait ("The picks").
 
 ### A large wave
@@ -508,13 +512,19 @@ When the record holds no line for the issue, the card says so, and its crewmate 
 Once runs wait for approval on an `accepted` pull request's newest version and it reaches the review ("Which pull requests reach the review", "Check starts"), or once every check passed on it and the crew's review has not yet published its story comment there, the round files, with `file_followup`, one follow-up to review it, naming its number as plain text in the follow-up's title and goal.
 A round never approves a pull request's runs, so its review is filed while they wait; filing it only once every check passed would wait for checks that never run.
 The first mate never starts that follow-up as filed: a filed follow-up declares no kind, so the kind classifier sorts it, and a review is none of its kinds, so it can land as a read-only quick answer that cannot comment or show a merge card.
-Instead, under the rule's standing yes ("The rule"), the first mate searches the open and active tasks, every task not yet closed, for a review task it started that names the same pull request number, and starts nothing new if one exists; a follow-up a round filed never counts as that review.
-Otherwise it starts a fresh task with `spawn_crewmate`, titled "Review outside pull request #N", whose goal names the number and this section as its method, with no read-only constraint, so the task delivers a change and keeps its delivery tools, and with `shape.intelligence` high.
-Either way it drops the round's follow-up with `replaced_by` naming the existing or new review, and starts nothing else a round files.
+Instead, under the rule's standing yes ("The rule"), the first mate searches the open and active tasks, every task not yet closed, for a review task it filed or started that names the same pull request number, and makes no new review if one exists; a follow-up a round filed never counts as that review.
+Otherwise it starts a fresh task with `spawn_crewmate`, titled "Review outside pull request #N", whose goal names the number and this section as its method, with no read-only constraint, so the task delivers a change and keeps its delivery tools, and with `shape.intelligence` high; while an open task carries the pull request's accepted first reply unsent, it files the review when-ready with `blocked_by` naming that task instead.
+Use `tasks` to find the draft for that pull request in an "Outside intake drafts to send" follow-up or in the drafts an open "Send outside intake drafts" task carries; use the task that holds the draft now, not another send task that happens to be open.
+The wait follows the draft when a send task replaces its follow-up (`docs/task-graph.md`, "A wait follows moved work").
+File with `create_task`, the same title and goal, no read-only constraint, `intelligence` high and `start_policy` when-ready.
+When the sender closes and the ready-start wake arrives for a queued review, the first mate gives it the go under the rule's standing yes without asking the maintainer.
+The review still checks the pull request on GitHub because a send can close without posting the draft.
+Whether the review already exists, was just filed or started, the first mate drops the round's follow-up with `replaced_by` naming it, and starts nothing else a round files.
 The round files a review each round that lists the pull request until the review publishes its story comment with its merge card (`docs/forge.md`), except after Not now (below); the first mate's search keeps one review per pull request.
 The first mate reads none of the pull request's words, so the review's goal carries only the number and this method.
 
-The review's crewmate first confirms on GitHub that the pull request carries `accepted` and that runs wait for approval on its newest version, or that every check passed on it; if neither, it reports which to the first mate, shows no card, and stops, and a later round files the review again.
+The review's crewmate first confirms on GitHub that the pull request carries `accepted` and that runs wait for approval on its newest version, or that every check passed on it; if neither, it reports which to the first mate and shows no card: while a task that sends its accepted reply is open, it names that task in `waits_on` and waits for it; otherwise it stops, and a later round files the review again.
+Use the same task lookup as the first mate, and repeat the GitHub check when the wait clears.
 It reads the code and GitHub's runs, and runs nothing from the change on the project's machines or the maintainer's computers (`docs/public-ci.md`, "How an outside pull request moves").
 When every check already passed on the newest version, it reviews the change and shows a merge card with `asks_first`.
 
