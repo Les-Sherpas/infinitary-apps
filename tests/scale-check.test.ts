@@ -579,6 +579,8 @@ async function buildRecord() {
       vi.setSystemTime(Date.now() + TICK_PERIOD_MS);
       // What the seeding or the last measure set off finishes outside every count.
       await settled();
+      // Every measure starts with the live list kept, whichever write came last.
+      outsideCensus(() => tasks.listLive());
       const counts: Record<string, Counts> = {
         "first mate context": await counted("first mate context", () => {
           agent.buildContextBlock();

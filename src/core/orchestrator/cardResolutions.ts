@@ -206,6 +206,11 @@ export class CardResolutions {
     return this.host.cardStore.resolutionOf(cardId);
   }
 
+  /** `resolutionOf` of each of these cards in one pass; a card with none is absent. */
+  resolutionsOf(cardIds: readonly string[]): Map<string, CardResolution> {
+    return this.host.cardStore.resolutionsOf(cardIds);
+  }
+
   /**
    * Persisted closing offer and submitted answers for a single task read;
    * with `cardId`, only that card's; `app` takes the app's choice too, never a consent's reader.

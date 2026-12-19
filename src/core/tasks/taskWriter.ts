@@ -177,6 +177,15 @@ export class TaskWriter {
         originEvents: Map<string, TaskEvent[]>;
         /** Each task's latest stop line, or none (`latestStopLine`). */
         stopLines: Map<string, TaskEvent | undefined>;
+        /** The task each card was raised on (`cardRaisedOn`). */
+        raisedOn: Map<string, string | undefined>;
+        /** Each task's last report time (`lastReportAt`), undefined for none. */
+        lastReports: Map<string, number | undefined>;
+        /** Each task's latest restart note (`restartObservation`), undefined for none. */
+        restarts: Map<string, Pick<TaskEvent, "at" | "text"> | undefined>;
+        /** Each side's escalation refs by task (`escalationRefs`). */
+        escalatedTo: Map<string, string[]>;
+        escalatedFrom: Map<string, string[]>;
       }
     | undefined;
   readonly events: TaskEventStore;
@@ -201,7 +210,7 @@ export class TaskWriter {
     this.db = options.db;
     this.store = new TaskStore(options.db, { keep: true, freeze: options.strict ?? false });
     this.events = new TaskEventStore(options.db);
-    this.links = new TaskLinkStore(options.db);
+    this.links = new TaskLinkStore(options.db, () => this.projection);
     this.references = this.store.references;
     this.asks = new AskStore(options.db);
     this.conversations = new TaskSessionStore(options.db);
@@ -216,6 +225,55 @@ export class TaskWriter {
     const line = this.events.latestStopLine(id);
     lines?.set(id, line);
     return line;
+  }
+
+  /** The task a card was raised on, if any, read once per synchronous projection. */
+  cardRaisedOn(cardId: string): string | undefined {
+    const known = this.projection?.raisedOn;
+    if (known?.has(cardId)) return known.get(cardId);
+    const taskId = this.events.latestTaskForRef("card_raised", cardId);
+    known?.set(cardId, taskId);
+    return taskId;
+  }
+
+  /** `TaskEventStore.escalationRefs`, read once per synchronous projection. */
+  escalationRefs(taskId: string, side: "escalated_to" | "escalated_from"): string[] {
+    const known =
+      side === "escalated_to" ? this.projection?.escalatedTo : this.projection?.escalatedFrom;
+    const held = known?.get(taskId);
+    if (held) return [...held];
+    const refs = this.events.escalationRefs(taskId, side);
+    known?.set(taskId, refs);
+    return [...refs];
+  }
+
+  /**
+   * Reads ahead into the current projection the per-task facts the crew
+   * roster reads of each of these tasks - its last report, its latest
+   * restart note, its stronger-model moves both ways, its references, its
+   * links and its live parts - one statement per kind for the lot, where
+   * each reader would read one task at a time. Each reader takes what it
+   * finds here and reads the rest itself, so its answer is the same.
+   */
+  readAheadTaskFacts(taskIds: readonly string[]): void {
+    const projection = this.projection;
+    if (!projection || taskIds.length === 0) return;
+    const unreported = taskIds.filter((id) => !projection.lastReports.has(id));
+    const reported = this.events.latestAtEach(unreported, "report");
+    for (const id of unreported) projection.lastReports.set(id, reported.get(id));
+    const unrestarted = taskIds.filter((id) => !projection.restarts.has(id));
+    const restarts = this.events.latestRestartObservations(unrestarted);
+    for (const id of unrestarted) projection.restarts.set(id, restarts.get(id));
+    for (const [side, held] of [
+      ["escalated_to", projection.escalatedTo],
+      ["escalated_from", projection.escalatedFrom],
+    ] as const) {
+      const unread = taskIds.filter((id) => !held.has(id));
+      for (const [id, refs] of this.events.escalationRefsOf(unread, side)) held.set(id, refs);
+    }
+    this.references.prime(taskIds);
+    this.links.prime(taskIds);
+    this.store.primeLiveChildren(taskIds);
   }
 
   /** A task by id or by key (`FM3K-12`, any case); tools accept either. */

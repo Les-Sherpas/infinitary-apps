@@ -6,6 +6,7 @@ import {
 } from "../tasks/projectKey";
 import type { AppDatabase } from "./db";
 import { ProjectTagStore } from "./projectTagStore";
+import { prepared } from "./statements";
 
 /**
  * Projects (task-system design section 8, captain decision D5, amended by
@@ -201,6 +202,21 @@ export class ProjectStore {
       .prepare("SELECT p.* FROM repos r JOIN projects p ON p.id = r.project_id WHERE r.id = ?")
       .get(repoId) as Row | undefined;
     return row ? fromRow(row) : this.get(repoProjectId(repoId));
+  }
+
+  /** `forRepo` of each of these repositories, in one read for the registered ones. */
+  forRepos(repoIds: readonly string[]): Map<string, ProjectRecord | undefined> {
+    const byRepo = new Map<string, ProjectRecord | undefined>();
+    if (repoIds.length > 0 && this.hasMembership()) {
+      const rows = prepared(
+        this.db,
+        // i18n-exempt: SQL, never shown to a person
+        "SELECT r.id AS member_of, p.* FROM repos r JOIN projects p ON p.id = r.project_id WHERE r.id IN (SELECT value FROM json_each(?))",
+      ).all(JSON.stringify(repoIds)) as (Row & { member_of: string })[];
+      for (const row of rows) byRepo.set(row.member_of, fromRow(row));
+    }
+    for (const id of repoIds) if (!byRepo.has(id)) byRepo.set(id, this.forRepo(id));
+    return byRepo;
   }
 
   /** A project's registered repositories, oldest first; none for Scratch or a removed project. */

@@ -630,12 +630,12 @@ export class TaskGraph {
    * the rest of its timeline.
    */
   escalatedFrom(id: string): string[] {
-    return this.writer.events.escalationRefs(id, "escalated_from");
+    return this.writer.escalationRefs(id, "escalated_from");
   }
 
   /** The attempts a stronger-model move retried this task as, by id: the other side of `escalatedFrom`. */
   escalatedTo(id: string): string[] {
-    return this.writer.events.escalationRefs(id, "escalated_to");
+    return this.writer.escalationRefs(id, "escalated_to");
   }
 
   /** Predecessors are work to recover, never a spec or a routing discount. */

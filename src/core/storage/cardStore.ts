@@ -530,7 +530,7 @@ export class CardStore {
   /**
    * The cards resolved at or after `since`, newest first, each without its
    * words: what choosing among them reads. A reader that shows only some of
-   * them reads those whole with `resolutionOf`, so the words of the rest -
+   * them reads those whole with `resolutionsOf`, so the words of the rest -
    * every card the captain answered in a busy few hours - are never read
    * (the first mate's context build, INF-3957).
    */
@@ -548,7 +548,7 @@ export class CardStore {
       chosen_action: string;
       resolved_at: number;
     }[];
-    const actionsOf = prepared(this.db, ACTION_OBSERVATIONS);
+    const actionsOf = this.actionsOfEach(rows.map((row) => row.id));
     const offerActionsOf = prepared(
       this.db,
       `SELECT json_extract(payload_json, '$.actions') AS actions FROM card_observations
@@ -559,7 +559,7 @@ export class CardStore {
       let offerId: string | null | undefined;
       try {
         offerId = closingAction(
-          actionsOf.all(row.id) as ObservationRow[],
+          actionsOf.get(row.id) ?? [],
           row.chosen_action,
           row.resolved_at,
         )?.offerId;
@@ -586,6 +586,22 @@ export class CardStore {
     });
   }
 
+  /**
+   * Each of these cards' action observations in one read, each card's in
+   * `seq` order as `ACTION_OBSERVATIONS` reads one card's.
+   */
+  private actionsOfEach(cardIds: readonly string[]): Map<string, ObservationRow[]> {
+    const byCard = new Map<string, ObservationRow[]>(cardIds.map((id) => [id, []]));
+    if (cardIds.length === 0) return byCard;
+    const rows = prepared(
+      this.db,
+      // i18n-exempt: SQL, never shown to a person
+      "SELECT * FROM card_observations WHERE card_id IN (SELECT value FROM json_each(?)) AND kind = 'action' ORDER BY card_id, seq",
+    ).all(JSON.stringify(cardIds)) as ObservationRow[];
+    for (const row of rows) byCard.get(row.card_id)?.push(row);
+    return byCard;
+  }
+
   /** One resolution whole, words and closing offer included, as `resolvedSince` reads it. */
   resolutionOf(cardId: string): CardResolution | undefined {
     const row = prepared(
@@ -595,7 +611,27 @@ export class CardStore {
     return row ? this.resolutionOfRow(row) : undefined;
   }
 
-  private resolutionOfRow(row: ResolvedRow): CardResolution | undefined {
+  /** `resolutionOf` of each of these cards, two reads for the lot; a card with none is absent. */
+  resolutionsOf(cardIds: readonly string[]): Map<string, CardResolution> {
+    const byCard = new Map<string, CardResolution>();
+    if (cardIds.length === 0) return byCard;
+    const rows = prepared(
+      this.db,
+      // i18n-exempt: SQL, never shown to a person
+      "SELECT * FROM cards WHERE id IN (SELECT value FROM json_each(?)) AND resolved_at IS NOT NULL AND chosen_action IS NOT NULL",
+    ).all(JSON.stringify(cardIds)) as ResolvedRow[];
+    const actions = this.actionsOfEach(rows.map((row) => row.id));
+    for (const row of rows) {
+      const resolution = this.resolutionOfRow(row, actions.get(row.id) ?? []);
+      if (resolution) byCard.set(row.id, resolution);
+    }
+    return byCard;
+  }
+
+  private resolutionOfRow(
+    row: ResolvedRow,
+    actions?: ObservationRow[],
+  ): CardResolution | undefined {
     const card = fromRow(row);
     if (!card) return undefined;
     const answers = row.answers_json
@@ -603,7 +639,7 @@ export class CardStore {
       : undefined;
     const action = row.chosen_action.replace(/^host:/, "");
     const closing = closingAction(
-      prepared(this.db, ACTION_OBSERVATIONS).all(card.id) as ObservationRow[],
+      actions ?? (prepared(this.db, ACTION_OBSERVATIONS).all(card.id) as ObservationRow[]),
       action,
       row.resolved_at,
     );

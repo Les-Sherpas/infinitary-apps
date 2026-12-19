@@ -46,6 +46,7 @@ import { captainLanguageFact } from "../prompts/captainLanguage";
 import { timeZoneFact } from "../prompts/timeZone";
 import type { SelfSourceFacts } from "../selfSource/resolve";
 import type { CardResolution } from "../storage/cardStore";
+import type { ProjectRecord } from "../storage/projectStore";
 import type { ScheduleRecord } from "../storage/scheduleStore";
 import type { TaskRecord } from "../storage/taskRecords";
 import { standingDependencyWaits } from "../tasks/dependencyWaits";
@@ -327,8 +328,11 @@ export class FirstmateContext {
       .filter(({ cardId, taskId }) => taskId !== undefined || cardId.startsWith("card-fm-"))
       .map((head) => ({
         at: head.resolvedAt,
-        shown: (): { lines: string[]; told?: TurnOrigin } => {
-          const resolution = cards.resolutionOf(head.cardId);
+        cardId: head.cardId,
+        shown: (
+          resolutions: ReadonlyMap<string, CardResolution>,
+        ): { lines: string[]; told?: TurnOrigin } => {
+          const resolution = resolutions.get(head.cardId);
           if (!resolution) return { lines: [] };
           const origin = choiceOrigin(resolution);
           return {
@@ -346,7 +350,12 @@ export class FirstmateContext {
     const entries = [...cardLines, ...clickLines].sort((a, b) => b.at - a.at);
     if (entries.length === 0) return { lines: [], told: [] };
     const rest = entries.length - RESOLVED_CONTEXT_LIMIT;
-    const shown = entries.slice(0, RESOLVED_CONTEXT_LIMIT).map((entry) => entry.shown());
+    const newest = entries.slice(0, RESOLVED_CONTEXT_LIMIT);
+    // Only the shown cards' words are read, all in one pass.
+    const resolutions = cards.resolutionsOf(
+      newest.flatMap((entry) => ("cardId" in entry ? [entry.cardId] : [])),
+    );
+    const shown = newest.map((entry) => entry.shown(resolutions));
     return {
       lines: [
         `what the captain did outside this conversation since your last turn (already done; not a request; a card line summarizes the choice and submitted answers; ${seatTool("tasks")} by key carries the full saved report and closing offer):`,
@@ -563,14 +572,16 @@ export class FirstmateContext {
   }
 
   /** The snapshot whose lifetime is the current model context, not an app setting. */
-  private projectScopes() {
-    return this.options.repos
-      .list()
+  private projectScopes(
+    repos: readonly RepoView[],
+    projects: ReadonlyMap<string, ProjectRecord | undefined>,
+  ) {
+    return repos
       .filter((repo) => repo.kind !== "personal")
       .map((repo) => ({
         repo_id: repo.id,
         name: repo.name,
-        ...this.projectFact(repo),
+        ...projectFact(repo, projects.get(repo.id)),
         scope: repo.scope || "not set",
       }));
   }
@@ -634,19 +645,6 @@ export class FirstmateContext {
   }
 
   /**
-   * The project a repository belongs to (INF-4220): its key, and its name
-   * where it is not the repository's, as in a project of several.
-   */
-  private projectFact(repo: { id: string; name: string }): Record<string, string> {
-    const project = this.options.tasks.projects.forRepo(repo.id);
-    if (!project) return {};
-    return {
-      project: project.key,
-      ...(project.name !== repo.name ? { project_name: project.name } : {}),
-    };
-  }
-
-  /**
    * The complete context block, as a context that has read nothing would
    * get it. Small on purpose: crew_status and the read tools are the query
    * side. The marker stays plain model-facing
@@ -686,12 +684,16 @@ export class FirstmateContext {
     told: TurnOrigin[];
   } {
     const repos = this.options.repos.list();
+    const projects = this.options.tasks.projects.forRepos(repos.map((repo) => repo.id));
     const schedules = this.options.scheduler?.list() ?? [];
     const outcomes = this.options.supervisionLog?.(5) ?? [];
+    // The stack once per build, as the author wrote each card: the lines
+    // below read a card's id, task, author, title, body and actions, which
+    // the full presentation (`snapshot`) only adds to, and that walks each
+    // card's task origins and seen marks (INF-15626).
+    const stage = this.options.supervisor.cards.taskSnapshot();
     const shown =
-      visibleCardId !== undefined
-        ? this.options.supervisor.cards.snapshot().find((card) => card.id === visibleCardId)
-        : undefined;
+      visibleCardId !== undefined ? stage.find((card) => card.id === visibleCardId) : undefined;
     // An ended card still on the captain's screen keeps its thread with its
     // author (docs/card-authoring.md, "A card its author ended while the
     // captain had seen it"), so a reply under it is about it as under an open one.
@@ -819,7 +821,7 @@ export class FirstmateContext {
       ? this.options.tasks.capture.taskForCard(introductionId)
       : undefined;
     const computerVersions = this.options.computerVersions?.();
-    const openAsks = this.openAskRows();
+    const openAsks = this.openAskRows(stage);
     const whole = (value: unknown): ContextSection => ({ kind: "whole", value });
     const rows = (entries: { id: string; value: unknown }[]): ContextSection => ({
       kind: "rows",
@@ -832,7 +834,7 @@ export class FirstmateContext {
     const saved: Record<string, ContextSection> = {
       project_scopes: whole({
         note: "Project scopes: use these to choose where new work goes. Not repeated until a project or scope changes, or this context is lost.",
-        projects: this.projectScopes(),
+        projects: this.projectScopes(repos, projects),
       }),
       repos: rows(
         repos.map((repo) => ({
@@ -840,7 +842,7 @@ export class FirstmateContext {
           value: {
             name: repo.name,
             repo_id: repo.id,
-            ...this.projectFact(repo),
+            ...projectFact(repo, projects.get(repo.id)),
             path: repo.path,
             setup: repo.setupKind,
             workspace: repo.kind,
@@ -878,7 +880,7 @@ export class FirstmateContext {
       // it (part 1 of INF-8221's plan, and the captain's "build it" on it):
       // whole in each new conversation and after each fold, then as it changes.
       firstmate_tasks: rows(this.firstmateTaskRows()),
-      open_cards: rows(this.openCardRows()),
+      open_cards: rows(this.openCardRows(stage)),
       // By ask id, so a wake sends only the messages that changed (INF-8684's
       // fix 2); the note goes once with the rows and again only as the count past
       // the listed few moves.
@@ -1076,12 +1078,12 @@ export class FirstmateContext {
    * crewmate, one row per message by its id. A message the notice answered stays listed while its notice
    * is up. Answered ones are read through the tasks tool.
    */
-  private openAskRows(): {
+  private openAskRows(stage: readonly Card[]): {
     note?: string;
     rows: { id: string; value: Record<string, unknown> }[];
   } {
     const ending = this.options.supervisor.askEnding;
-    const shown = new Set(this.options.supervisor.cards.snapshot().map((card) => card.id));
+    const shown = new Set(stage.map((card) => card.id));
     const rows: { at: number; row: Record<string, unknown> }[] = [];
     try {
       const threads = ending.openThreads();
@@ -1340,9 +1342,9 @@ export class FirstmateContext {
    * or a row of an automation card, says its place (`cardPlaceWords`); one
    * with no place is on the stack. Full cards are read with open_work.
    */
-  private openCardRows(): { id: string; value: Record<string, unknown> }[] {
+  private openCardRows(stage: readonly Card[]): { id: string; value: Record<string, unknown> }[] {
     const supervisor = this.options.supervisor;
-    return supervisor.cards.snapshot().map((card) => {
+    return stage.map((card) => {
       const task = card.taskId ? this.options.tasks.get(card.taskId) : undefined;
       const emitter =
         card.author === "host"
@@ -1469,4 +1471,19 @@ function indexRank(record: TaskRecord): number {
   if (record.status === "active") return 1;
   if (record.status === "open") return 2;
   return 3;
+}
+
+/**
+ * The project a repository belongs to (INF-4220): its key, and its name
+ * where it is not the repository's, as in a project of several.
+ */
+function projectFact(
+  repo: { name: string },
+  project: ProjectRecord | undefined,
+): Record<string, string> {
+  if (!project) return {};
+  return {
+    project: project.key,
+    ...(project.name !== repo.name ? { project_name: project.name } : {}),
+  };
 }

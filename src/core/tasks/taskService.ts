@@ -450,6 +450,11 @@ export class TaskService {
       attributions: new Map(),
       originEvents: new Map(),
       stopLines: new Map(),
+      raisedOn: new Map(),
+      lastReports: new Map(),
+      restarts: new Map(),
+      escalatedTo: new Map(),
+      escalatedFrom: new Map(),
     };
     try {
       return run();
@@ -745,7 +750,16 @@ export class TaskService {
 
   /** Latest host-observed recovery fact; no session is opened by this read. */
   restartObservation(id: string): Pick<TaskEvent, "at" | "text"> | undefined {
-    return this.writer.events.latestRestartObservation(id);
+    const known = this.writer.projection?.restarts;
+    if (known?.has(id)) return known.get(id);
+    const event = this.writer.events.latestRestartObservation(id);
+    known?.set(id, event);
+    return event;
+  }
+
+  /** `TaskWriter.readAheadTaskFacts`: the roster's per-task reads for these tasks, a statement per kind. */
+  readAheadTaskFacts(ids: readonly string[]): void {
+    this.writer.readAheadTaskFacts(ids);
   }
 
   /** One timeline event by its id, whatever its task; undefined once it is gone. */
@@ -784,7 +798,11 @@ export class TaskService {
 
   /** When the task's crewmate last reported (INF-1244: its crew line says how long ago). */
   lastReportAt(id: string): number | undefined {
-    return this.writer.events.latestAt(id, "report");
+    const known = this.writer.projection?.lastReports;
+    if (known?.has(id)) return known.get(id);
+    const at = this.writer.events.latestAt(id, "report");
+    known?.set(id, at);
+    return at;
   }
 
   /** The newer of the task's last check-back report and its last steer carrying none of these cards. */
