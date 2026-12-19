@@ -1666,18 +1666,15 @@ export class TaskStore {
    * Priority first, then age.
    */
   listReady(): TaskRecord[] {
-    const rows = prepared(
-      this.db,
-      `SELECT t.* FROM ${this.readTable()} t
-         WHERE t.status = 'open' AND t.kind = 'work'
-           AND t.gate_kind IS NULL AND t.start_policy = 'when-ready'
-           AND NOT EXISTS (
-             SELECT 1 FROM task_links l JOIN tasks b ON b.id = l.from_id
-             WHERE l.to_id = t.id AND l.type = 'blocks'
-               AND b.status <> 'done')
-         ORDER BY t.priority, t.created_at, t.seq`,
-    ).all() as Row[];
-    return this.read(rows);
+    return this.listOpenWork(
+      "ready",
+      `WHERE t.status = 'open' AND t.kind = 'work'
+         AND t.gate_kind IS NULL AND t.start_policy = 'when-ready'
+         AND NOT EXISTS (
+           SELECT 1 FROM task_links l JOIN tasks b ON b.id = l.from_id
+           WHERE l.to_id = t.id AND l.type = 'blocks'
+             AND b.status <> 'done')`,
+    );
   }
 
   /**
@@ -1688,18 +1685,15 @@ export class TaskStore {
    * answers.
    */
   listAwaitingApproval(): TaskRecord[] {
-    const rows = prepared(
-      this.db,
-      `SELECT t.* FROM ${this.readTable()} t
-         WHERE t.status = 'open' AND t.kind = 'work'
-           AND t.gate_kind IS NULL AND t.start_policy = 'when-ready'
-           AND EXISTS (
-             SELECT 1 FROM task_links l JOIN tasks b ON b.id = l.from_id
-             WHERE l.to_id = t.id AND l.type = 'blocks'
-               AND b.status <> 'done')
-         ORDER BY t.priority, t.created_at, t.seq`,
-    ).all() as Row[];
-    return this.read(rows);
+    return this.listOpenWork(
+      "awaiting-approval",
+      `WHERE t.status = 'open' AND t.kind = 'work'
+         AND t.gate_kind IS NULL AND t.start_policy = 'when-ready'
+         AND EXISTS (
+           SELECT 1 FROM task_links l JOIN tasks b ON b.id = l.from_id
+           WHERE l.to_id = t.id AND l.type = 'blocks'
+             AND b.status <> 'done')`,
+    );
   }
 
   /**
@@ -1707,17 +1701,42 @@ export class TaskStore {
    * dropped task. The ready sweep turns each into one decision card.
    */
   listDeadBlocked(): TaskRecord[] {
-    const rows = this.db
-      .prepare(
-        `SELECT DISTINCT t.* FROM ${this.readTable()} t
-         JOIN task_links l ON l.to_id = t.id AND l.type = 'blocks'
-         JOIN tasks b ON b.id = l.from_id
-         WHERE t.status = 'open' AND t.kind = 'work' AND t.gate_kind IS NULL
-           AND b.status = 'dropped'
-         ORDER BY t.priority, t.created_at, t.seq`,
-      )
-      .all() as Row[];
-    return this.read(rows);
+    return this.listOpenWork(
+      "dead-blocked",
+      `WHERE t.status = 'open' AND t.kind = 'work' AND t.gate_kind IS NULL
+         AND EXISTS (
+           SELECT 1 FROM task_links l JOIN tasks b ON b.id = l.from_id
+           WHERE l.to_id = t.id AND l.type = 'blocks'
+             AND b.status = 'dropped')`,
+    );
+  }
+
+  /**
+   * The open work `where` selects, priority first, then age, kept for the
+   * projection: the ready sweep reads each of these lists several times.
+   * With the kept copy it selects only ids from `tasks`, since a query
+   * through the records view composes every candidate's shape and history
+   * before it can sort or drop the row (docs/task-record.md, "The kept
+   * copy").
+   */
+  private listOpenWork(key: string, where: string): TaskRecord[] {
+    const known = this.projection?.lists.get(key);
+    if (known) return known;
+    const order = "ORDER BY t.priority, t.created_at, t.seq";
+    const kept = this.keeping();
+    const records = kept
+      ? this.readIds(
+          // i18n-exempt: SQL, never shown to a person
+          prepared(this.db, `SELECT t.id FROM tasks t ${where} ${order}`)
+            .pluck()
+            .all() as string[],
+          kept,
+        )
+      : this.read(
+          prepared(this.db, `SELECT t.* FROM ${this.readTable()} t ${where} ${order}`).all() as Row[],
+        );
+    this.projection?.lists.set(key, records);
+    return records;
   }
 
   countMissingInvariants(): number {

@@ -85,6 +85,9 @@ function reopenContainer(
  * on its own part and neither could ever move. Returns the ids it opened.
  */
 export function reopenHeldContainers(writer: TaskWriter, loop: ContainerLoop): string[] {
+  // A write that changes nothing still clears the ready sweep's projection,
+  // which runs this on every pass, so a pass with no such parent opens none.
+  if (writer.store.closedParentsWithLiveChildren().length === 0) return [];
   const run = writer.write((): string[] => {
     const at = writer.now();
     const opened: string[] = [];

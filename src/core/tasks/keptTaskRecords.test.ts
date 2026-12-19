@@ -143,6 +143,17 @@ function checkReads(
       () => fresh.listLiveChildren(one).map(seen),
     ],
     ["list", () => tasks.list().map(seen), () => fresh.list().map(seen)],
+    ["listReady", () => store.listReady().map(seen), () => fresh.listReady().map(seen)],
+    [
+      "listAwaitingApproval",
+      () => store.listAwaitingApproval().map(seen),
+      () => fresh.listAwaitingApproval().map(seen),
+    ],
+    [
+      "listDeadBlocked",
+      () => store.listDeadBlocked().map(seen),
+      () => fresh.listDeadBlocked().map(seen),
+    ],
   ];
   const chosen = reads.filter(() => random.next() < 0.6);
   const run = () => {
