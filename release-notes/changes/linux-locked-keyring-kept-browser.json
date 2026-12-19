@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "linux-locked-keyring-kept-browser",
+      "kind": "fix",
+      "area": "crewmates",
+      "title": "A task's browser opens your signed-in sites on Linux computers with a locked keyring",
+      "body": "On a Linux computer whose keyring is locked when Infinitary starts, such as a server with no screen, a task's browser opening a site you are signed in to could wait until its command timed out, and keep waiting until the app restarted. Infinitary now checks the keyring when it starts, without asking you to unlock it, and where it is locked or does not answer, the browser keeps your sign-ins with its own key instead. A site you signed in to while the keyring was unlocked may ask you to sign in again when you use it while the keyring is locked.",
+      "noPicture": "No screen changes: a task's browser opens the page instead of waiting.",
+      "noDocsSite": "The crew's browser page says signed-in sites are as safe as the computer's own login and disk, which still holds; it never named the keyring's key.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

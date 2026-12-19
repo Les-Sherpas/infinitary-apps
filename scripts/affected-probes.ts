@@ -214,6 +214,11 @@ export const PROBES = [
     ],
   },
   {
+    why: "Chromium's password store chosen on a real Linux Secret Service: a private session bus and gnome-keyring, which the probe installs on a throwaway GitHub-hosted runner",
+    files: ["src/main/host/linuxPasswordStore.test.ts"],
+    paths: ["src/main/host/linuxPasswordStore.ts", "tests/helpers/linuxSession.ts"],
+  },
+  {
     why: "staying awake on real Linux services: GNOME's session manager and Xfce's power service, which the probe installs on a throwaway GitHub-hosted runner, and the machine's own systemd",
     files: ["src/main/host/desktopSleepInhibit.linux.integration.test.ts"],
     paths: [
