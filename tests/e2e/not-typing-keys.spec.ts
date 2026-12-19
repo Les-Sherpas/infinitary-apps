@@ -82,8 +82,9 @@ test("a bare key works outside typing and cannot borrow a field, another frame o
   const settings = () => page.getByRole("tab", { name: "General", exact: true });
   // Electron injects a window key into the shell, not an out-of-process frame.
   // Witness it through the native owner, then deliver it to the focused frame through its key driver.
-  // Settings takes the cards and the side panels away, so a key that opens it
-  // comes up only once its frame is gone (`pressKeyTakingFrame`).
+  // Settings takes the cards away, so a key that opens it from a card comes
+  // up only once its frame is gone (`pressKeyTakingFrame`); the side panels'
+  // frames stay, folded away behind Settings (outside request #2080).
   const frameKey = async (target: Locator, key: string, frame: "stays" | "goes") => {
     await focusOn(target);
     await frameHoldsWindowFocus(target);
@@ -292,7 +293,7 @@ test("a bare key works outside typing and cannot borrow a field, another frame o
       // out of Tasks between them (docs/e2e-contracts.md, `pressRow`).
       await expect(shownEntry(page)).toBeFocused();
       await focusFrameAfterStage(page, dockFrameElement(page, "now"));
-      await frameKey(nowRow(page, task.key), "s", "goes");
+      await frameKey(nowRow(page, task.key), "s", "stays");
       await expect(settings()).toBeVisible();
       await home();
       await showCard(page, NOT_TYPING_TITLES.served);

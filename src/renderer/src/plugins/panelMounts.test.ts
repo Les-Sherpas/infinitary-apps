@@ -405,10 +405,9 @@ describe("the window's answer about its panels", () => {
     }
   });
 
-  it("says while Settings is open that nothing on the rails is on screen, on the rows its rails hold", async () => {
-    // INF-6925's finding 2: Settings draws no rails, so a placed panel the
-    // window called drawn had no box to photograph, and the answer said
-    // nothing of it.
+  it("says while Settings is open that the rails are away, on the rows its rails hold", async () => {
+    // INF-6925's finding 2: with Settings open the captain sees nothing on
+    // the rails, and the answer said nothing of it.
     const host = new PluginHost();
     plugins = new PersonalPlugins(host, () => {});
     const snapshot: PersonalSnapshot = {

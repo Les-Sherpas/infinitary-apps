@@ -222,7 +222,7 @@ export function readPanelMounts(facts: MountFacts): PanelMount[] {
   return mounts.map((mount) => (ON_RAIL_STATES.has(mount.state) ? { ...mount, away } : mount));
 }
 
-/** Settings draws no rails (App.tsx); otherwise they are away while folded. */
+/** Settings folds the rails away (App.tsx), which the answer names apart from the other folds. */
 function awayNow(): RailsAway | null {
   if (useShellStore.getState().view === "settings") return "settings";
   return railsFolded() ? "folded" : null;
