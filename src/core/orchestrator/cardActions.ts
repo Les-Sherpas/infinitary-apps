@@ -117,17 +117,17 @@ export class CardChoiceUnavailableError extends Error {
   }
 }
 
-/**
- * The refused click on a merge card behind its change (INF-4031): what
- * changed, and that the card now shows it, since the refusal holds or
- * redraws the card at once.
- */
 /** A choice the captain's own command or a call's voice made says so (INF-3898 piece 2). */
 function throughFact(): { through?: MarkedThrough } {
   const through = throughNow();
   return through ? { through } : {};
 }
 
+/**
+ * The refused click on a merge card behind its change (INF-4031): what
+ * changed, and that the card now shows it, since the refusal holds or
+ * redraws the card at once.
+ */
 function mergeBehindRefusal(behind: MergeBehind | undefined): string {
   if (behind?.why === "earlier") return m.mergeRefusedEarlier();
   if (behind?.why === "unpushed") return m.mergeRefusedUnpushed();
