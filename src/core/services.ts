@@ -1427,8 +1427,8 @@ export async function createServices(
           taskTitle: (id) => tasks.get(id)?.title,
         })
       : supervisor.watch.deliverJobEnd(end);
-  // Boot recovery (bootRecovery.ts): safe mode once, each job end the last run left, then the
-  // cut-off, inbox and idle sweeps, and supervision-lane wakes go to the first mate.
+  // Boot recovery (bootRecovery.ts): safe mode, unfinished steer copies, each job end the last
+  // run left, then the cut-off, inbox and idle sweeps; supervision-lane wakes go to the first mate.
   if (!options.paused)
     recoverAtBoot({
       enteredSafeMode,
