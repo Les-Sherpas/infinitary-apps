@@ -11,7 +11,7 @@ import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { readInMain } from "./mainProcess";
 import { expandDock, nowRow, openGroup, pressRow } from "./rails";
-import { clickInBody, shownCard } from "./stack";
+import { shownCard } from "./stack";
 
 /**
  * A step only the captain can do that runs in their own terminal (the #399
@@ -115,7 +115,8 @@ test("Run in Terminal runs the step's command after Return and completes it on e
       await readInMain(() =>
         launched.app.evaluate(({ clipboard }) => clipboard.writeText("before Copy")),
       );
-      await clickInBody(body.getByRole("button", { name: "Copy" }));
+      // e2e-frame-actions: native -- Copy copies only on a person's trusted press, which an in-frame event is not.
+      await body.getByRole("button", { name: "Copy" }).click();
       await expect.poll(clipboard).toBe("printf 'switched\\n'");
     }
     await card.getByRole("button", { name: /^Run in Terminal/ }).click();
