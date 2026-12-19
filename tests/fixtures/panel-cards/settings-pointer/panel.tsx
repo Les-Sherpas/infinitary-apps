@@ -6,9 +6,10 @@ import { useState } from "react";
  * The settings-pointer fixture (tests/e2e/settings-handover-cards.spec.ts):
  * a panel of the person's own that opens a place in Settings through
  * `point.openSettings`, naming the section by its button and the item by
- * what is typed in its field, and says what each call answered.
+ * what is typed in its field, and says what each call answered. Its
+ * time-tracker button names a plugin's section that no plugin beside it adds.
  */
-const SECTIONS = ["projects", "devices", "secrets"] as const;
+const SECTIONS = ["projects", "devices", "secrets", "time-tracker"] as const;
 
 export default function Panel({ id, point }: PanelProps) {
   const [item, setItem] = useState("");

@@ -53,8 +53,8 @@ import { focusOn, pressKey } from "./windowKeys";
 
 const POINTER = "settings-pointer";
 const POINTER_FIXTURE = join(process.cwd(), "tests", "fixtures", "panel-cards", POINTER);
-/** What the pointer panel says when its call to open Secrets opened nothing. */
-const SECRETS_NOT_OPENED = "secrets not opened";
+/** A plugin's Settings section that no plugin in this launch adds, so no window here offers it. */
+const UNOFFERED = "time-tracker";
 
 /**
  * Counts the links this first mate's computer makes from here on: each one is
@@ -342,12 +342,11 @@ test("the phone and kept-job cards, a panel's calls and the asked lines point at
     });
 
     await test.step("a section this window does not offer opens nothing, from a panel or the first mate", async () => {
-      // Without protected storage this launch offers no Secrets.
-      await expect(await pointAt(page, "secrets", "history")).toHaveText(SECRETS_NOT_OPENED);
+      await expect(await pointAt(page, UNOFFERED, "today")).toHaveText(`${UNOFFERED} not opened`);
       await expect(settings).toHaveCount(0);
-      await ask(page, "show-settings", { section: "secrets", item: "history" });
+      await ask(page, "show-settings", { section: UNOFFERED, item: "today" });
       await expect(
-        feedLine(page, ACTIONS["show-settings"].done({ section: "secrets" })),
+        feedLine(page, ACTIONS["show-settings"].done({ section: UNOFFERED })),
       ).toBeVisible();
       await expect(settings).toHaveCount(0);
     });
