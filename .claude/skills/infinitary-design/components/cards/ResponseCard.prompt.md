@@ -61,6 +61,7 @@ A source on another task adds "· through 3 tasks" to the label, in its voice.
 A long message never fills the card: folded, its lines run together and are cut after two lines with an ellipsis.
 Only when the words are cut, the bubble itself is the control: click or tap it to open the whole message with its paragraphs as written, and again to fold it; no separate Show all or Show less link is drawn (INF-1963).
 On desktop it is a Tab stop with the focus ring, and Enter or Space activates it.
+On desktop its words select and copy like the card body, cut or not; a drag that selects them never opens or folds the bubble (issue #593).
 `QuestionBubble` on desktop and `PhoneQuestionBubble` in the native app own the same treatment for the asked line; callers provide the words and expansion state, keeping their own label and time.
 The line keeps clear of the risk chart as the title does, and a card about no message of the captain's draws none.
 

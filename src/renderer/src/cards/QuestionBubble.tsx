@@ -5,6 +5,13 @@ import { askedWords } from "./askedWords";
 /** How many lines a folded question shows. */
 const FOLDED_LINES = 2;
 
+/** Where the page's selection starts and ends, or nothing when no text is selected. */
+function selectionEnds(): unknown[] {
+  const selection = window.getSelection();
+  if (!selection || selection.isCollapsed) return [];
+  return [selection.anchorNode, selection.anchorOffset, selection.focusNode, selection.focusOffset];
+}
+
 /**
  * The captain's question, without its caller's label or time. The caller keeps
  * expansion state; this component owns measurement and activation. A cut bubble
@@ -22,6 +29,7 @@ export function QuestionBubble({
 }) {
   const [cut, setCut] = useState(false);
   const words = useRef<HTMLSpanElement>(null);
+  const selectedAtPress = useRef<unknown[]>([]);
   const shown = askedWords(text, open);
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: new words in the same two lines resize nothing, so measure again
@@ -43,7 +51,20 @@ export function QuestionBubble({
       disabled={!interactive}
       aria-expanded={interactive ? open : undefined}
       aria-label={interactive ? (open ? m.cardAskedShowLess() : m.cardAskedShowAll()) : undefined}
-      onClick={() => onOpenChange(!open)}
+      onMouseDown={() => {
+        selectedAtPress.current = selectionEnds();
+      }}
+      onClick={(event) => {
+        // A drag that selected words ends in a click on the bubble; it leaves
+        // them selected to copy and never folds. The selection's ends, not its
+        // text, tell it apart, so the same words selected elsewhere count too.
+        const ends = selectionEnds();
+        const same =
+          ends.length === selectedAtPress.current.length &&
+          ends.every((end, at) => end === selectedAtPress.current[at]);
+        if (event.detail > 0 && ends.length > 0 && !same) return;
+        onOpenChange(!open);
+      }}
       style={{
         alignSelf: "flex-start",
         maxWidth: "100%",
@@ -54,6 +75,8 @@ export function QuestionBubble({
         background: "color-mix(in srgb, var(--fg-1) 8%, transparent)",
         textAlign: "start",
         cursor: interactive ? "pointer" : "default",
+        // Chromium starts no selection inside a button unless it says so (issue #593).
+        userSelect: "text",
       }}
     >
       <span

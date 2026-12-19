@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "select-asked-words",
+      "kind": "fix",
+      "area": "cards",
+      "title": "You can select and copy your own words on a card",
+      "body": "The message you sent, shown under a card's title after \"You asked\", now selects and copies like the rest of the card. Dragging across words in a long message selects them and leaves it as it was; a click still opens or folds it.",
+      "noPicture": "The card looks the same at rest; only dragging across the words now selects them.",
+      "noDocsSite": "No docs site page describes selecting text on a card.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

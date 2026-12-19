@@ -58,6 +58,38 @@ const LONG_TITLE = "Yes: a card you replied under keeps its place";
 const linesShown = (element: HTMLElement) =>
   Math.round(element.clientHeight / Number.parseFloat(getComputedStyle(element).lineHeight));
 
+/** A person's drag across the first line of the bubble's words, as they select text to copy it. */
+async function dragAcrossFirstLine(words: HTMLElement): Promise<void> {
+  const { width } = words.getBoundingClientRect();
+  const y = Number.parseFloat(getComputedStyle(words).lineHeight) / 2;
+  await userEvent.dragAndDrop(words, words, {
+    sourcePosition: { x: 1, y },
+    targetPosition: { x: width - 1, y },
+    steps: 8,
+    force: true,
+  });
+}
+
+/** A person's drag across the letters `from` up to `to` of the bubble's words. */
+async function dragAcrossLetters(words: HTMLElement, from: number, to: number): Promise<void> {
+  const text = words.firstChild as Text;
+  const letter = (at: number) => {
+    const range = document.createRange();
+    range.setStart(text, at);
+    range.setEnd(text, at + 1);
+    return range.getBoundingClientRect();
+  };
+  const box = words.getBoundingClientRect();
+  const first = letter(from);
+  const last = letter(to - 1);
+  await userEvent.dragAndDrop(words, words, {
+    sourcePosition: { x: first.left + 1 - box.x, y: first.top + first.height / 2 - box.y },
+    targetPosition: { x: last.right - 1 - box.x, y: last.top + last.height / 2 - box.y },
+    steps: 8,
+    force: true,
+  });
+}
+
 async function shownCard(title: string): Promise<void> {
   await expect.element(page.getByRole("region", { name: title, exact: true })).toBeVisible();
   await stageAtRest();
@@ -84,6 +116,8 @@ test("a card shows the message it answers, folding a long one to two lines", asy
     askedWords(SHORT_ASK, false),
   );
   expect((inShown("[data-question-bubble]") as HTMLButtonElement).disabled).toBe(true);
+  await dragAcrossFirstLine(inShown("[data-question-bubble-words]"));
+  expect(getSelection()?.toString()).toBe(SHORT_ASK);
   await userEvent.click(cardLeave());
 
   await shownCard(LONG_TITLE);
@@ -95,6 +129,20 @@ test("a card shows the message it answers, folding a long one to two lines", asy
   expect(toggle.getAttribute("aria-expanded")).toBe("false");
   expect(linesShown(words)).toBe(2);
   expect(words.scrollHeight > words.clientHeight).toBe(true);
+  await dragAcrossFirstLine(words);
+  expect(LONG_ASK.startsWith(getSelection()?.toString() ?? "")).toBe(true);
+  expect(getSelection()?.toString().length).toBeGreaterThan(20);
+  expect(toggle.getAttribute("aria-expanded")).toBe("false");
+  const shownWords = words.textContent ?? "";
+  const once = shownWords.indexOf("the ");
+  const again = shownWords.indexOf("the ", once + 1);
+  getSelection()?.removeAllRanges();
+  await dragAcrossLetters(words, once, once + 3);
+  expect(getSelection()?.toString()).toBe("the");
+  await dragAcrossLetters(words, again, again + 3);
+  expect(getSelection()?.toString()).toBe("the");
+  expect(getSelection()?.anchorOffset).toBe(again);
+  expect(toggle.getAttribute("aria-expanded")).toBe("false");
 
   await userEvent.click(toggle);
   await expect.element(toggle).toHaveAccessibleName(ASKED_SHOW_LESS);
