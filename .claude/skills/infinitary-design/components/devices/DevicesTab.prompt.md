@@ -569,7 +569,7 @@ A Linux or Windows home looks at its own firewall, reading only what any user ma
   To let them in, run this once in a terminal:" over `sudo ufw allow 47623/tcp`.
 - firewalld running, unless it answers that the port is open or its zone is Fedora Workstation's own, which lets every port from 1025 in: "The firewall on this computer may keep your other computers out.
   To let them in, run this once in a terminal:" over `sudo firewall-cmd --permanent --add-port=47623/tcp && sudo firewall-cmd --reload`.
-- NixOS's own firewall on: "The firewall on this computer may keep your other computers out.
+- NixOS's own firewall on, with either backend, unless its rules accept the port on every interface: "The firewall on this computer may keep your other computers out.
   To let them in, add this to your NixOS configuration and rebuild it:" over `networking.firewall.allowedTCPPorts = [ 47623 ];`.
 - Windows Defender Firewall keeping the port closed on a network profile in use, as it does where its person did not let Infinitary in when Windows asked: "The firewall on this computer may keep your other computers out.
   To let them in, run this once in PowerShell as an administrator:" over one line that adds a rule letting Infinitary's program in at the port on those profiles, first removing a rule that blocks it, or letting rules apply where the profile blocks every incoming connection.

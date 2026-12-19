@@ -65,21 +65,50 @@ const PRIVATE_ADDRESS = [
   "if printf '%s\\n' \"$A\" | grep -Eq 'inet (10\\.|192\\.168\\.|172\\.(1[6-9]|2[0-9]|3[01])\\.|100\\.(6[4-9]|[7-9][0-9]|1[01][0-9]|12[0-7])\\.)'; then printf 'infinitary:private=yes\\n'; fi",
 ];
 
+/** The line that opens NixOS's own nftables table, as an extended regular expression. */
+// i18n-exempt: a shell script run on the other computer, never shown
+const NIXOS_TABLE = "^[[:space:]]*table[[:space:]]+inet[[:space:]]+nixos-fw[[:space:]]*[{]";
+
+/**
+ * Prints the programs the unit named `$U` starts, as `unitStarts` reads them
+ * (src/core/devices/firewall.ts): `systemctl cat`'s text, or the unit file
+ * NixOS links in `/etc/systemd/system` where it does not answer.
+ */
+// i18n-exempt: a shell script run on the other computer, never shown
+const UNIT_STARTS = `{ systemctl cat "$U" 2>/dev/null || cat "/etc/systemd/system/$U" 2>/dev/null; } | awk '/^ExecStart=/ { s = substr($0, 11); sub(/^[-@:+!]*/, "", s); sub(/[ \\t].*$/, "", s); if (s == "") n = 0; else p[++n] = s } END { for (i = 1; i <= n; i++) print p[i] }'`;
+
+/** An awk program that exits 0 when a NixOS iptables start script accepts port `p` on every interface, as `nixosRulesTake` reads it. */
+// i18n-exempt: a shell script run on the other computer, never shown
+const IPTABLES_TAKE =
+  '/^[[:space:]]*ip46tables -A nixos-fw -p tcp --dport [0-9]+(:[0-9]+)? -j nixos-fw-accept[[:space:]]*$/ { n = split($7, r, ":"); if (p + 0 >= r[1] + 0 && p + 0 <= r[n] + 0) f = 1 } END { exit !f }';
+
+/** An awk program that exits 0 when a NixOS nftables rules file accepts port `p` on every interface inside `table inet nixos-fw`, as `nixosRulesTake` reads it. */
+// i18n-exempt: a shell script run on the other computer, never shown
+const NFTABLES_TAKE = `!d && /${NIXOS_TABLE}/ { t = 1 } t { if ($0 ~ /^[[:space:]]*tcp dport [{] [0-9, -]+ [}] accept[[:space:]]*$/) { s = $0; sub(/^[^{]*[{]/, "", s); sub(/[}].*$/, "", s); m = split(s, a, ","); for (i = 1; i <= m; i++) { k = split(a[i], r, "-"); if (p + 0 >= r[1] + 0 && p + 0 <= r[k] + 0) f = 1 } } d += gsub(/[{]/, "{") - gsub(/[}]/, "}"); if (d <= 0) t = 0 } END { exit !f }`;
+
 /**
  * Prints `infinitary:firewall=<name>` for the Linux firewall that may keep
  * this computer's other computers out, read as `firewallKeepsOut` reads it
  * there (src/core/devices/firewall.ts): ufw on, firewalld running without
- * the port open outside Fedora Workstation's zone, or NixOS's own.
+ * the port open outside Fedora Workstation's zone, or NixOS's own with no
+ * rule accepting the port on every interface - its iptables start script,
+ * which keeps the warning when it cannot be read, or its nftables rules file
+ * holding `table inet nixos-fw`, as `nixosRulesTake` reads them.
  */
 // i18n-exempt: a shell script run on the other computer, never shown
-const FIREWALL = [
+export const FIREWALL = [
   "if grep -Eqi '^[[:space:]]*ENABLED[[:space:]]*=[[:space:]]*yes[[:space:]]*$' /etc/ufw/ufw.conf 2>/dev/null; then",
   "  printf 'infinitary:firewall=ufw\\n'",
   "elif command -v systemctl >/dev/null 2>&1; then",
   "  if command -v firewall-cmd >/dev/null 2>&1 && systemctl is-active --quiet firewalld.service; then",
   `    if ! firewall-cmd --query-port=${CONNECTION_PORT}/tcp >/dev/null 2>&1 && [ "$(firewall-cmd --get-default-zone 2>/dev/null)" != FedoraWorkstation ]; then printf 'infinitary:firewall=firewalld\\n'; fi`,
   "  elif [ -e /etc/NIXOS ] && systemctl is-active --quiet firewall.service; then",
-  "    printf 'infinitary:firewall=nixos\\n'",
+  `    F="$(U=firewall.service; ${UNIT_STARTS} | head -n 1)"`,
+  `    if [ -z "$F" ] || ! awk -v p=${CONNECTION_PORT} '${IPTABLES_TAKE}' "$F" 2>/dev/null; then printf 'infinitary:firewall=nixos\\n'; fi`,
+  "  elif [ -e /etc/NIXOS ] && systemctl is-active --quiet nftables.service; then",
+  '    R=""',
+  `    for F in $(U=nftables.service; ${UNIT_STARTS}); do [ -n "$R" ] || ! grep -Eq '${NIXOS_TABLE}' "$F" 2>/dev/null || R="$F"; done`,
+  `    if [ -n "$R" ] && ! awk -v p=${CONNECTION_PORT} '${NFTABLES_TAKE}' "$R"; then printf 'infinitary:firewall=nixos\\n'; fi`,
   "  fi",
   "fi",
 ];

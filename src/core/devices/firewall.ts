@@ -23,8 +23,14 @@ import { findOnPath } from "../userBin";
  *   when `firewall-cmd --query-port` finds the port open, which firewalld
  *   answers someone at the desktop; with no answer, open only in Fedora
  *   Workstation's own zone, which lets every port from 1025 in.
- * - **NixOS's own firewall**: on while its `firewall` service is active.
- *   Its rules are root's to read too.
+ * - **NixOS's own firewall**: its rules are files in the Nix store, which
+ *   any user may read. With its iptables backend, the `firewall` service
+ *   runs the start script its unit names; with its nftables backend, the
+ *   `nftables` service loads a rules file holding `table inet nixos-fw`.
+ *   It may keep devices out unless a rule there accepts the port on every
+ *   interface (`nixosRulesTake`). A start script it cannot read still may,
+ *   since the service is on; an nftables service with no NixOS table is
+ *   someone else's ruleset, and no warning.
  *
  * Anything it cannot tell is no warning: an unknown firewall is never said
  * to keep devices out.
@@ -47,6 +53,9 @@ export type FirewallLook = {
 
 const UFW_SETTINGS = "/etc/ufw/ufw.conf";
 const NIXOS_MARK = "/etc/NIXOS";
+/** Where NixOS links each unit it generates, read when `systemctl cat` does not answer. */
+const NIXOS_UNITS = "/etc/systemd/system";
+const NIXOS_TABLE = /^\s*table\s+inet\s+nixos-fw\s*\{/;
 /** Fedora Workstation's own zone, which lets every port from 1025 in. */
 const OPEN_ZONE = "FedoraWorkstation";
 
@@ -69,8 +78,66 @@ export async function firewallKeepsOut(look: FirewallLook): Promise<DeviceFirewa
     const zone = await run(firewallCmd, ["--get-default-zone"]);
     return zone.ok && zone.output === OPEN_ZONE ? null : { name: "firewalld", port };
   }
-  if (exists(NIXOS_MARK) && (await active("firewall.service"))) return { name: "nixos", port };
+  if (!exists(NIXOS_MARK)) return null;
+  const starts = async (unit: string) => {
+    const cat = await run(systemctl, ["cat", unit]);
+    return unitStarts((cat.ok ? cat.output : null) ?? readFile(`${NIXOS_UNITS}/${unit}`) ?? "");
+  };
+  if (await active("firewall.service")) {
+    const [script] = await starts("firewall.service");
+    const rules = script ? readFile(script) : null;
+    return rules !== null && nixosRulesTake(rules, port) ? null : { name: "nixos", port };
+  }
+  if (await active("nftables.service")) {
+    const rules = (await starts("nftables.service"))
+      .map(readFile)
+      .find((text) => text?.split("\n").some((line) => NIXOS_TABLE.test(line)));
+    return rules && !nixosRulesTake(rules, port) ? { name: "nixos", port } : null;
+  }
   return null;
+}
+
+/**
+ * The programs a systemd unit's text starts, in order: each `ExecStart`'s
+ * path after its prefixes, such as NixOS's `@`. An empty `ExecStart=`
+ * clears the ones before it, as systemd reads a drop-in that replaces them.
+ */
+function unitStarts(unit: string): string[] {
+  const paths: string[] = [];
+  for (const [, path] of unit.matchAll(/^ExecStart=[-@:+!]*(\S*)/gm)) {
+    if (path) paths.push(path);
+    else paths.length = 0;
+  }
+  return paths;
+}
+
+/**
+ * Whether NixOS's own firewall accepts TCP at `port` on every interface, as
+ * nixpkgs writes `networking.firewall.allowedTCPPorts` and its port ranges:
+ * in the iptables start script, `ip46tables -A nixos-fw -p tcp --dport 47623
+ * -j nixos-fw-accept` (a range as `47000:48000`); in the nftables rules file,
+ * `tcp dport { 22, 47000-48000 } accept` inside `table inet nixos-fw`. A line
+ * naming an interface (`-i`, `iifname`) lets in only that interface's
+ * network, which a device may not dial from, so it is not counted.
+ */
+export function nixosRulesTake(rules: string, port: number): boolean {
+  let depth = 0;
+  for (const line of rules.split("\n")) {
+    const opens = depth === 0 && NIXOS_TABLE.test(line);
+    if (opens || depth > 0) {
+      const set = /^\s*tcp dport \{ (\d[\d\s,-]*) \} accept\s*$/.exec(line)?.[1];
+      if (set && rulePortsTake(set, port)) return true;
+      // A port set opens and closes on its own line, so only the table's and its chains' braces move the depth.
+      depth += (line.match(/\{/g)?.length ?? 0) - (line.match(/\}/g)?.length ?? 0);
+      continue;
+    }
+    const range =
+      /^\s*ip46tables -A nixos-fw -p tcp --dport (\d+(?::\d+)?) -j nixos-fw-accept\s*$/.exec(
+        line,
+      )?.[1];
+    if (range && rulePortsTake(range.replace(":", "-"), port)) return true;
+  }
+  return false;
 }
 
 function readable(path: string): string | null {

@@ -1,0 +1,81 @@
+#! /nix/store/iffxa6i9x35jmihd0hk2ck9v6b8az265-nftables-1.1.7/bin/nft -f
+# previous deletions, if any
+include "/run/nftables/deletions.nft"
+# current deletions
+include "/nix/store/akail6ci6dhvmqvmwyl4dlrf87mbmssy-nftables-deletions"
+table inet nixos-fw {
+  set temp-ports {
+  comment "Temporarily opened ports"
+  type inet_proto . inet_service
+  flags interval
+  auto-merge
+}
+
+chain rpfilter {
+  type filter hook prerouting priority mangle + 10; policy drop;
+
+  meta nfproto ipv4 udp sport . udp dport { 67 . 68, 68 . 67 } accept comment "DHCPv4 client/server"
+  fib saddr . mark  oif exists accept
+
+  jump rpfilter-allow
+
+  
+
+}
+
+
+chain rpfilter-allow {
+  
+}
+
+chain input {
+  type filter hook input priority filter; policy drop;
+
+  iifname { "lo" } accept comment "trusted interfaces"
+
+  # Multicast ICMPv6 echo replies get marked as invalid by conntrack.
+  # Accept them before conntrack to avoid dropped replies.
+  icmpv6 type echo-reply accept
+
+  # Some ICMPv6 types like NDP is untracked
+  ct state vmap {
+    invalid : drop,
+    established : accept,
+    related : accept,
+    new : jump input-allow,
+    untracked: jump input-allow,
+  }
+
+  
+  
+  
+
+  
+
+}
+
+chain input-allow {
+
+  
+
+
+
+  meta l4proto . th dport @temp-ports accept
+
+  icmp type echo-request  accept comment "allow ping"
+
+
+  icmpv6 type != { nd-redirect, 139 } accept comment "Accept all ICMPv6 messages except redirects and node information queries (type 139).  See RFC 4890, section 4.4."
+  ip6 daddr fe80::/64 udp dport 546 accept comment "DHCPv6 client"
+
+  
+
+}
+
+
+
+}
+
+
+
+
