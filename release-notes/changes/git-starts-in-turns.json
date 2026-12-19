@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "git-starts-in-turns",
+      "kind": "fix",
+      "area": "projects",
+      "title": "Fewer short pauses when the app reads many projects at once",
+      "body": "The app reads your projects with git: each minute it checks every project for changed project files, and after it starts it checks your projects' tags for every release step and Work reaches a tag rule that waits on one. It started all of those reads at the same moment, so with many projects or waiting steps the window could pause for a few tenths of a second. It now starts them a few at a time, so the window keeps answering while they run.",
+      "noPicture": "Nothing on screen changes; the window pauses less, which a still picture cannot show.",
+      "noDocsSite": "No docs site page describes how the app starts its reads of your projects.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

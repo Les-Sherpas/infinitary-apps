@@ -13,6 +13,7 @@ import { fetchFailureKind } from "./fetchFailure";
 import { GitCleanups } from "./gitCleanup";
 import { removeLeftOverLocks } from "./gitLeftOverLocks";
 import { runGitProcess } from "./gitProcess";
+import { GitStarts } from "./gitStarts";
 
 /**
  * The one identity the app commits under for itself (a fresh fleet init, the
@@ -414,7 +415,19 @@ async function editGitConfig(
 
 const worktreeCommands = new Map<string, Promise<unknown>>();
 
-async function runGit(
+/** Every git the runner starts, in the order asked and a few per turn of the main thread. */
+const starts = new GitStarts();
+
+function runGit(
+  repoDir: string,
+  args: string[],
+  options: Parameters<typeof startGit>[2],
+): Promise<string> {
+  // The whole start waits its turn, the environment it builds included: that is half its cost.
+  return starts.start(() => startGit(repoDir, args, options));
+}
+
+async function startGit(
   repoDir: string,
   args: string[],
   options: {

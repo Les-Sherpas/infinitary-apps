@@ -1029,6 +1029,8 @@ The owner's verdict: git is bundled with the app, the GitHub Desktop model, beca
   The git sign-in environment above rides every one of those runs unchanged.
 - **A read never blocks a commit**: every command the app's git runner runs (`git()` in `git.ts`) carries `GIT_OPTIONAL_LOCKS=0`, so a `git status` in a project's folder or a working copy never takes `index.lock`, which a commit the person or a crewmate makes at that moment needs.
   A command that has to write the index, such as the fast-forward after a merge, still takes the lock, and a crewmate's shell runs git with its usual locks.
+- **A burst never holds the window** (`gitStarts.ts`): each start holds the main thread about a millisecond, building its environment and spawning git, and a pass can ask for many at once, such as the tag look's first look (one per wait) or the project-files step (one per project).
+  The runner starts them in the order asked, at most `GIT_START_SLICE_MS` (8 ms) of starts per turn of the main thread, and hands the rest to the turns after; a lone git, or a turn's first, starts at once.
 - **Without it**: an unpackaged checkout that has not vendored the trees (any platform but macOS), or whose Mac could not build the launcher, runs the git on its search path, as before; `INFINITARY_SYSTEM_GIT=1` asks for that on purpose in dev and e2e, and a packaged app ignores it.
 - **A limit**: Apple's git reads its own system config, which names the Mac keychain's credential helper; the app's git does not, and that helper is not part of it.
   A plain host reached over `https://` whose sign-in only that helper held now answers nothing under the app (git fails at once, never prompts).
