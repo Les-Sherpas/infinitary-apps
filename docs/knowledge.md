@@ -103,6 +103,7 @@ Findings relate to each other as contradicts, supersedes (the newer replaces the
 A finding's status is one of not yet checked, checked, disputed, superseded or retired.
 
 Retiring an entry takes the captain's word, through the first mate on that turn; a crewmate cannot retire one, and its history stays readable.
+Each refusal names the path that passes (`assertRetirer`, `src/core/knowledge/access.ts`): a crewmate is told to report the ids to retire, such as findings it marked superseded after a re-import, with `needs_firstmate`; the first mate on any other turn, a crewmate's report or a card's closing wake included, is told to ask the captain on a card naming the ids and retire on their click.
 `retire_many` retires a whole approved list in one write (`id` names the approving task, plus `reason`), only on an action that names a source carrying the captain's authority.
 The approval is the closing choice on a task's card: the card must have been resolved with a choice (a dismissal approves nothing), it retires every active entry that card names (the service also takes `ids` and `except` to narrow the list; the tool leaves them out to keep the first mate's fixed context inside its budget).
 The first mate judges that the choice approved removal; the host reads no words.

@@ -202,6 +202,27 @@ export function assertRecorder(actor: KnowledgeActor): void {
   }
 }
 
+/**
+ * Who may retire: the first mate on an action naming the captain's own words
+ * or their click on its card. Each refusal names the path that passes, so a
+ * crewmate's superseded ids reach the captain through the first mate instead
+ * of each side pointing at the other (#1950).
+ */
+export function assertRetirer(actor: KnowledgeActor): void {
+  if (actor.kind === "crewmate") {
+    refuse(
+      // i18n-exempt: a refusal served to the model as its tool result.
+      "Retiring waits for the captain: a crewmate cannot retire. Report the ids to retire, such as findings you marked superseded, with needs_firstmate; the first mate asks the captain on a card naming them.",
+    );
+  }
+  if (actor.origin !== "captain-turn" || !actor.canCreate) {
+    refuse(
+      // i18n-exempt: a refusal served to the model as its tool result.
+      "Retiring takes the captain's own words or their click on your card, and this action names neither. Ask them on a card naming the ids; on their click, retire each, or retire_many naming a task whose card they resolved listing them.",
+    );
+  }
+}
+
 /** Reconciliation of a saved reference is the crewmate's, not Firstmate's. */
 export function assertNotReferenceReconciliation(actor: KnowledgeActor, entry: EntryRow): void {
   if (actor.kind === "firstmate" && entry.lane === "reference") {
