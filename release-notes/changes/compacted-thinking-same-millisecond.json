@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "compacted-thinking-same-millisecond",
+      "reason": "Internal: a custom Anthropic Messages connection now sends back the thinking of a turn that starts in the same millisecond as a compaction summary, as it already did for every later turn; requests succeeded either way and nothing a person sees changes."
+    }
+  ]
+}
