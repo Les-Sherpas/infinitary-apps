@@ -90,7 +90,6 @@ export function cardCornerOf(kind: CardLeaveKind): CardCornerWords {
   const row: LeaveRow = CARD_LEAVE[kind];
   return { icon: row.icon, label: row.label, restWords: row.restWords, operation: row.operation };
 }
-export const ANSWER_DONE_LABEL = m.cardAnswerDone();
 export function answerDoneRest(key: string): string {
   return m.cardAnswerDoneRest({ key });
 }
@@ -116,12 +115,10 @@ const ANSWER_DONE = saidPart("cardAnswerDone");
 /** Got it's English, which the past card saves and the crewmate's read wake names. */
 export const NOTE_GOT_IT_LABEL = englishOf(GOT_IT);
 /**
- * The note's buttons whose English its past card saves as the chosen label
- * (`CardService.readNote`): Got it, and Done on an answer. The past card
- * words them in the reader's language (`savedNoteLabelSaid`), and the
- * phone's generated past-card words read the same list.
+ * Done's English, which an answer's past card saves and each reader words in
+ * their own language (`savedButtonLabelSaid`), whatever the core speaks.
  */
-export const SAVED_NOTE_LABELS: readonly SaidPart[] = [GOT_IT, ANSWER_DONE];
+export const ANSWER_DONE_LABEL = englishOf(ANSWER_DONE);
 /** The id the note's button is recorded under, so its past card reads the label. */
 export const NOTE_DONE_ACTION_ID = "note-done";
 /**
@@ -130,6 +127,26 @@ export const NOTE_DONE_ACTION_ID = "note-done";
  * this line is what tells them apart before the task's close is recorded.
  */
 export const ANSWER_DONE_ACTION_ID = "answer-done";
+/**
+ * The action a signed-off card is recorded under (INF-2845, the captain's
+ * direction A; the first mate's own cards since INF-6317): its author marked
+ * the captain's line under it as saying they are done, and the card ended as
+ * Done ends a saved answer, its past card saving Done's English as the label.
+ */
+export const SIGNED_OFF_ACTION_ID = "signed-off";
+/**
+ * The app's own buttons whose English a past card saves as the chosen label,
+ * each under the action it is recorded under: a note's Got it, and Done on an
+ * answer (`CardService.readNote`), and the Done a signed-off answer ends on
+ * (`CardThreads.signOff`). The past card words them in the reader's language
+ * (`savedButtonLabelSaid`), and the phones' generated past-card words read the
+ * same list.
+ */
+export const SAVED_BUTTON_LABELS: readonly { actionId: string; label: SaidPart }[] = [
+  { actionId: NOTE_DONE_ACTION_ID, label: GOT_IT },
+  { actionId: NOTE_DONE_ACTION_ID, label: ANSWER_DONE },
+  { actionId: SIGNED_OFF_ACTION_ID, label: ANSWER_DONE },
+];
 
 export function noteDoneOf(key: string | undefined, closesTask: boolean): NoteDone {
   if (closesTask && key)
@@ -156,11 +173,17 @@ export function wordedNoteDone(done: NoteDone): Pick<NoteDone, "label" | "restWo
 }
 
 /**
- * The fact a past note card's saved button label was worded from, when the
- * label is one of `SAVED_NOTE_LABELS`' English; undefined for any other.
+ * The fact a past card's saved button label was worded from, when the action
+ * and the label's English are one of `SAVED_BUTTON_LABELS`; undefined for any
+ * other, whose label the card's author wrote.
  */
-export function savedNoteLabelSaid(saved: string): SaidPart | undefined {
-  return SAVED_NOTE_LABELS.find((label) => englishOf(label) === saved);
+export function savedButtonLabelSaid(
+  actionId: string | undefined,
+  saved: string,
+): SaidPart | undefined {
+  return SAVED_BUTTON_LABELS.find(
+    (button) => button.actionId === actionId && englishOf(button.label) === saved,
+  )?.label;
 }
 
 /**

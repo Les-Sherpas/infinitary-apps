@@ -312,17 +312,18 @@ try {
     const [settled] = words;
     return settled === pastEndingWords({ how, at: 0, label: "{label}" }) ? undefined : settled;
   };
-  // A note's button is saved in English on its past card (`savedNoteLabelSaid`, src/shared/cardLeave.ts): each saved
-  // label's English, read from the catalog since the marked owner answers marks, beside the message that words it.
-  const { NOTE_DONE_ACTION_ID, SAVED_NOTE_LABELS } = await runner.import<typeof import("../src/shared/cardLeave.ts")>(join(REPO_ROOT, "src/shared/cardLeave.ts"));
+  // The app's own buttons are saved in English on their past card (`savedButtonLabelSaid`, src/shared/cardLeave.ts):
+  // each saved label's action and English, read from the catalog since the marked owner answers marks, beside the
+  // message that words it.
+  const { SAVED_BUTTON_LABELS } = await runner.import<typeof import("../src/shared/cardLeave.ts")>(join(REPO_ROOT, "src/shared/cardLeave.ts"));
   const { wordSaid } = await runner.import<typeof import("../src/shared/i18n/said.ts")>(join(REPO_ROOT, "src/shared/i18n/said.ts"));
   const englishDir = join(REPO_ROOT, "src/shared/i18n/messages/en");
   const english: Record<string, unknown> = Object.assign({}, ...readdirSync(englishDir).filter((file) => file.endsWith(".json")).map((file) => JSON.parse(readFileSync(join(englishDir, file), "utf8"))));
-  const noteLabels = SAVED_NOTE_LABELS.map((fact) => {
+  const savedLabels = SAVED_BUTTON_LABELS.map(({ actionId, label: fact }) => {
     const saved = english[fact.m];
     const words = wordSaid(fact);
-    if (typeof saved !== "string" || words === undefined) throw new Error(`The catalog has no ${fact.m} for a saved note label`);
-    return { saved, words };
+    if (typeof saved !== "string" || words === undefined) throw new Error(`The catalog has no ${fact.m} for a saved button label`);
+    return { actionId, saved, words };
   });
   const endingCases = ending.how.enum.map((how: Ending["how"]) => {
     const variants = new Map<string, string[]>();
@@ -340,7 +341,7 @@ try {
       }),
     ].join("\n");
   }).join("\n");
-  const pastWords = `\npublic enum PhonePastEnding {\n    public static func words(_ ending: PhoneJSON) -> String {\n        let label = switch (ending["actionId"].text, ending["label"].text) {\n${noteLabels.map(({ saved, words }) => `        case (${JSON.stringify(NOTE_DONE_ACTION_ID)}?, ${JSON.stringify(saved)}?): ${swiftWords(words)}`).join("\n")}\n        case (_, let saved?): saved\n        default: ${swiftWords(catalog.pastEndingAnOption())}\n        }\n        return switch (ending["how"].text ?? "unknown", ending["by"].text ?? "captain") {\n${endingCases}\n        default: ${swiftWords(pastEndingWords({ how: "unknown", at: 0 }))}\n        }\n    }\n}\n`;
+  const pastWords = `\npublic enum PhonePastEnding {\n    public static func words(_ ending: PhoneJSON) -> String {\n        let label = switch (ending["actionId"].text, ending["label"].text) {\n${savedLabels.map(({ actionId, saved, words }) => `        case (${JSON.stringify(actionId)}?, ${JSON.stringify(saved)}?): ${swiftWords(words)}`).join("\n")}\n        case (_, let saved?): saved\n        default: ${swiftWords(catalog.pastEndingAnOption())}\n        }\n        return switch (ending["how"].text ?? "unknown", ending["by"].text ?? "captain") {\n${endingCases}\n        default: ${swiftWords(pastEndingWords({ how: "unknown", at: 0 }))}\n        }\n    }\n}\n`;
   // INF-1183: the fixed commands a phone runs over SSH come from the home's door owner, never a native copy.
   const link = await runner.import<typeof import("../src/shared/phoneLink.ts")>(join(REPO_ROOT, "src/shared/phoneLink.ts"));
   const sshCommands = `\npublic enum PhoneSSHCommand {\n    public static let header = ${JSON.stringify(link.PHONE_LINK_HEADER)}\n    public static let version = ${JSON.stringify(link.PHONE_LINK_VERSION)}\n    public static let link = ${JSON.stringify(link.PHONE_LINK_COMMAND)}\n    public static let placeKey = ${JSON.stringify(link.PHONE_PLACE_KEY_COMMAND)}\n    public static let placed = ${JSON.stringify(link.PHONE_KEY_PLACED)}\n    public static let notOpen = ${JSON.stringify(link.PHONE_LINK_NONE.notOpen)}\n    public static let tooOld = ${JSON.stringify(link.PHONE_LINK_NONE.tooOld)}\n    public static let noCurl = ${JSON.stringify(link.PHONE_LINK_NONE.noCurl)}\n}\n`;
@@ -604,7 +605,7 @@ try {
       }),
     ];
   }).join("\n");
-  const ktPastWords = `\nobject PhonePastEnding {\n    /** A past card's ending in words: how it ended, who ended it and the action and label of the choice, as the Mac's pastEndingWords says it; a note's saved English button is worded in the phone's language. */\n    fun words(ended: String?, endedBy: String?, label: String?, actionId: String?): String {\n        val shown = when {\n${noteLabels.map(({ saved, words }) => `            actionId == ${kt(NOTE_DONE_ACTION_ID)} && label == ${kt(saved)} -> ${ktWords(words)}`).join("\n")}\n            else -> label ?: ${ktWords(catalog.pastEndingAnOption())}\n        }\n        val how = ended ?: "unknown"\n        val by = endedBy ?: "captain"\n        return when {\n${ktEndingCases}\n            else -> ${ktWords(pastEndingWords({ how: "unknown", at: 0 }))}\n        }\n    }\n}\n`;
+  const ktPastWords = `\nobject PhonePastEnding {\n    /** A past card's ending in words: how it ended, who ended it and the action and label of the choice, as the Mac's pastEndingWords says it; the app's own button saved in English is worded in the phone's language. */\n    fun words(ended: String?, endedBy: String?, label: String?, actionId: String?): String {\n        val shown = when {\n${savedLabels.map(({ actionId, saved, words }) => `            actionId == ${kt(actionId)} && label == ${kt(saved)} -> ${ktWords(words)}`).join("\n")}\n            else -> label ?: ${ktWords(catalog.pastEndingAnOption())}\n        }\n        val how = ended ?: "unknown"\n        val by = endedBy ?: "captain"\n        return when {\n${ktEndingCases}\n            else -> ${ktWords(pastEndingWords({ how: "unknown", at: 0 }))}\n        }\n    }\n}\n`;
   const ktSsh = `\nobject PhoneSSHCommand {\n${[
     ["header", link.PHONE_LINK_HEADER], ["version", link.PHONE_LINK_VERSION], ["link", link.PHONE_LINK_COMMAND],
     ["placeKey", link.PHONE_PLACE_KEY_COMMAND], ["placed", link.PHONE_KEY_PLACED], ["notOpen", link.PHONE_LINK_NONE.notOpen],
