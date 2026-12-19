@@ -1,0 +1,18 @@
+{
+  "entries": [
+    {
+      "id": "kept-merge-names-open-work",
+      "kind": "fix",
+      "area": "tasks",
+      "title": "A held merge names the work it waits for and its checks",
+      "body": "When you approve a merge while the change still waits on another task, or on one of its own parts, the task's Activity now names that task and says your merge runs once it closes. The same line says when the change's checks failed or are still running, so you learn about both at once. Before, it said the place the project lives, such as GitHub, refused the merge, and a failed check showed only after the other work had finished.",
+      "picture": {
+        "dark": "kept-merge-names-open-work-dark.webp",
+        "light": "kept-merge-names-open-work-light.webp",
+        "alt": "A task's Activity saying the merge cannot go through yet because it waits on another task to close first and its checks failed, and that the merge is kept"
+      },
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
