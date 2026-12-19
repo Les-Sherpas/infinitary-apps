@@ -527,6 +527,25 @@ describe("JobManager (R2: the exit is the wake)", () => {
     expect(calls).toEqual(["keep true"]);
   });
 
+  // #2093: every foreground command's close asked the home for a presentation
+  // pass, about 60 a minute that moved nothing; only a job's start and end do.
+  it("tells a change only when a command becomes a job and when that job ends", async () => {
+    const exits: JobExit[] = [];
+    let changes = 0;
+    const jobs = new JobManager({
+      onChange: () => void changes++,
+      onExit: (exit) => void exits.push(exit),
+    });
+    expect(await jobs.run({ ownerId: "t1", command: "true", cwd: "/tmp" })).toMatchObject({
+      kind: "done",
+    });
+    expect(changes).toBe(0);
+    await jobs.run({ ownerId: "t1", command: "true", cwd: "/tmp", background: true });
+    expect(changes).toBe(1);
+    await expect.poll(() => exits).toHaveLength(1);
+    expect(changes).toBe(2);
+  });
+
   it("caps captured output at the tail", async () => {
     const { jobs } = manager();
     const outcome = await jobs.run({
