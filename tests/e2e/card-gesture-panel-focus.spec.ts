@@ -68,10 +68,14 @@ test("Play and a picture on a card open on the first press after focus sat in th
     await expect(play).toBeVisible();
     await expect(picture).toBeVisible();
     const viewer = page.locator("[data-picture-viewer]");
-    // Scrolling the card moves no focus, so the press still starts from the panel's.
-    const opensOnFirstPress = async (target: Locator) => {
+    // The person scrolls the card to what they will press before they use the panel. A press
+    // right after the card scrolled can reach the window's page instead of the card's frame,
+    // before Chromium has drawn the frame where it now stands.
+    const bringIntoView = async (target: Locator) => {
       await target.scrollIntoViewIfNeeded();
       await atRest(shownCard(page, DEMO_CARD_TITLE));
+    };
+    const opensOnFirstPress = async (target: Locator) => {
       await pressPointer(page, target);
       await expect(viewer).toBeVisible();
       await pressWindowKey(app, "Escape");
@@ -79,6 +83,7 @@ test("Play and a picture on a card open on the first press after focus sat in th
     };
 
     // A press on the Tasks panel's Search button focuses the panel's frame by the shell's move.
+    await bringIntoView(play);
     await pressPointer(page, panelHeaderButton(page, "now", "search"));
     const query = nowFrame(page).locator("[data-now-query]");
     await expect(query).toBeVisible();
@@ -86,6 +91,7 @@ test("Play and a picture on a card open on the first press after focus sat in th
     await opensOnFirstPress(play);
 
     // The same from the Group button, with a picture.
+    await bringIntoView(picture);
     await pressPointer(page, panelHeaderButton(page, "now", "group"));
     await expect.poll(() => pageNamesPanelFrame(page)).toBe(true);
     await opensOnFirstPress(picture);
@@ -93,6 +99,7 @@ test("Play and a picture on a card open on the first press after focus sat in th
     // A plain click in the panel, then command search opened and closed back into it. The press
     // on the card's title first puts focus in the window's own page: closing the viewer gave the
     // card's frame focus by the shell's move, so the page would go on naming the card.
+    await bringIntoView(play);
     await pressPointer(page, shownCard(page, DEMO_CARD_TITLE).locator("[data-card-title]"));
     await pressPointer(page, query);
     await expect.poll(() => pageNamesPanelFrame(page)).toBe(true);
