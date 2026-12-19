@@ -4,6 +4,7 @@ import type { MachineLoginOutcome } from "@shared/accounts";
 import { CLAUDE_PROVIDER_ID } from "@shared/providers";
 import { CLAUDE_FOLDER_FILE, MADE_LOGIN_FILE } from "../claude/claudeAuth";
 import { HOME_ADDRESSES_FILE, JoinedHome } from "../devices/joinedHome";
+import { DISPLAY_KEY_FILE, isDisplayKeyPart } from "../displayKey";
 import { HOME_ARRIVING_DIR } from "../homeMove/arriving";
 import { removeAll } from "../removeWhole";
 import { STANDBY_DIR } from "../standby/keeper";
@@ -106,7 +107,8 @@ const CLONES = ["repos", "default-workspace"] as const;
 
 /**
  * What a finished removal also takes, beside the route the home's SSH
- * connection published: the logs, the `logs/` folder's records, Electron's own files, and the
+ * connection published: the logs, the `logs/` folder's records, Electron's own files, the
+ * display's key with any part file a start left beside it (`isDisplayKeyPart`), and the
  * `launch-fact.json` protocol 9.0 kept, which nothing reads now. None of it
  * is the person's.
  */
@@ -115,7 +117,7 @@ const LEFTOVERS = [
   "service.log",
   "logs",
   "chromium",
-  "display.auth",
+  DISPLAY_KEY_FILE,
   "launch-fact.json",
 ] as const;
 
@@ -208,7 +210,8 @@ export async function cleanUp(options: CleanUpOptions): Promise<CleanUpResult> {
   } catch {
     unremoved.push(join(dataDir, ROUTE_FILE));
   }
-  for (const name of LEFTOVERS) remove(join(dataDir, name));
+  for (const name of [...LEFTOVERS, ...namesIn(dataDir).filter(isDisplayKeyPart)])
+    remove(join(dataDir, name));
   // The agent, and the copy it starts, go only once the rest is gone: until
   // then its next run is what finishes the removal. Its file goes first, in
   // one step, so one that stays still has the copy it starts.
