@@ -99,6 +99,7 @@ export type FirstmateWakeKind =
   | "dead-gate"
   | "captain-hold-ended"
   | "nothing-merged"
+  | "tag-projects"
   | "plan-unfiled"
   | "plan-parts-wait"
   | "reasoning-wait"

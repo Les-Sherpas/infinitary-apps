@@ -731,6 +731,33 @@ const CASES: WordsCases<FirstmateStartWakeKind> = {
         '[fm-op] queued side-effect task b9299a73 INF-2697 "Tell issue #78 how it ended" stays unstarted: every task it waits on closed with nothing merged (INF-2695 "Reproduce issue #78" (answered), INF-2696 "Restructure the wakes file" (done)), so nothing has shipped for its outside action to tell. Read its goal before asking the captain: it may already record their word on what the outside item hears.',
     },
   ],
+  "tag-projects": [
+    {
+      // INF-15656's audit, INF-14514: a tag-moment task whose waits merged in two projects sat unstarted, told nothing.
+      name: "its one wording",
+      wake: {
+        facts: {
+          kind: "tag-projects",
+          task: { id: "b9299a73", key: "INF-14514", title: "Announce the new runner image" },
+          projects: [
+            {
+              project: "infinitary",
+              merged: [
+                { id: "c1d2e3f4", key: "INF-14501", title: "Pin the runner's base image" },
+                { ...TASK, key: "INF-14502" },
+              ],
+            },
+            {
+              project: "infinitary-infra-2",
+              merged: [{ id: "d5e6f7a8", key: "INF-14510", title: "Build the runner image" }],
+            },
+          ],
+        },
+      },
+      words:
+        '[fm-op] queued side-effect task b9299a73 INF-14514 "Announce the new runner image" stays unstarted: its moment is a tag holding all the work it waits on, and that work merged in more than one project (INF-14501 "Pin the runner\'s base image", INF-14502 "Restructure the wakes file" in infinitary; INF-14510 "Build the runner image" in infinitary-infra-2), while a tag belongs to one project, so no tag will ever hold it all. Read its goal and the person\'s standing directions before asking the captain: when it tells of one project\'s release, remove its waits on the other projects\' work with link_tasks remove so that project\'s tag starts it; when the merges themselves are its moment, set moment merge with update_task, which starts it; otherwise drop it.',
+    },
+  ],
   "plan-unfiled": [
     {
       // The approved plan's chain: a missed start_plan call after a default-choice approval wakes the first mate once.

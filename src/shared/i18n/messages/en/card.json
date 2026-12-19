@@ -548,6 +548,7 @@
   "cardRecordYouSaid": "You said",
   "cardReplyHint": "anything to add?",
   "cardRequiredActionCrewBrowser": "Do it in the crew's browser",
+  "cardRequiredActionMergedApart": "{task} merged in {project} and the rest of the work in {rest}, so no one tag will hold all of it.",
   "cardRequiredActionNothingMerged": "{task} closed without merging, so no tag will hold its work.",
   "cardRequiredActionTagFound": "{tag} holds the work this step waited for.",
   "cardRequiredActionTerminalClosed": "Nothing ran: the terminal closed before you pressed Return.",

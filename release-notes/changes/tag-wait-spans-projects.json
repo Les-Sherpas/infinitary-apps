@@ -1,0 +1,18 @@
+{
+  "entries": [
+    {
+      "id": "tag-wait-spans-projects",
+      "kind": "fix",
+      "area": "tasks",
+      "title": "A task waiting for a release tag says when no tag can hold its work",
+      "body": "A task set to start once a release tag holds its work no longer waits out of sight when that work merged in more than one project, since a tag belongs to one project. Its line in Tasks now says it cannot start by itself and names the work merged in the other project, your first mate hears about it once, and a step for you that waits the same way shows its card at once.",
+      "picture": {
+        "dark": "tag-wait-spans-projects-dark.webp",
+        "light": "tag-wait-spans-projects-light.webp",
+        "alt": "A queued task in Tasks whose line says it cannot start by itself, naming the work merged in a second project"
+      },
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

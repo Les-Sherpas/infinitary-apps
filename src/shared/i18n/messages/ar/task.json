@@ -102,6 +102,8 @@
   "taskQueueWaitSince": "{wait} · منذ {since}",
   "taskQueueWaitSinceUnrecorded": "{wait} · لم يُسجَّل بدء الانتظار",
   "taskQueueWaitTag": "بانتظار وسم يتضمن {tasks}",
+  "taskQueueWaitTagApart": "لا يمكن أن تبدأ من تلقاء نفسها: لا يتضمن وسم واحد عملًا دُمج في أكثر من مشروع ({apart}؛ والباقي في {project})",
+  "taskQueueWaitTagApartIn": "{tasks} في {project}",
   "taskRecordCrashHeldGuidance": "قد يكون دورها هو ما أوقف التطبيق، لذا توقّف التطبيق عن تشغيله ويحتفظ برسالتها. يختار نائب القبطان الآن بين توجيهها أو إعادة تشغيلها في محادثة جديدة أو نقلها إلى نموذج آخر.",
   "taskRecordCrashHeldNote": "موقوفة ولم تُستأنف، لأن التطبيق توقّف فجأة مرتين أثناء دورها.",
   "taskRecordCrewRefusedNote": "قرأ نائب القبطان تقرير هذه المهمة على أنه رفض من {provider} لحسابها. لن يبدأ أي عمل جديد للطاقم على ذلك الحساب، وسينتظر عمل الطاقم الجاري عليه، حتى تستأنفه.",

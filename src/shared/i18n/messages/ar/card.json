@@ -664,6 +664,7 @@
   "cardRecordYouSaid": "قلت",
   "cardReplyHint": "هل من إضافة؟",
   "cardRequiredActionCrewBrowser": "نفّذها في متصفح الطاقم",
+  "cardRequiredActionMergedApart": "دُمجت {task} في {project} ودُمج باقي العمل في {rest}، لذا لن يتضمن وسم واحد العمل كله.",
   "cardRequiredActionNothingMerged": "أُغلقت {task} دون دمج، لذا لن يتضمن أي وسم عملها.",
   "cardRequiredActionTagFound": "يتضمن الوسم {tag} العمل الذي انتظرته هذه الخطوة.",
   "cardRequiredActionTerminalClosed": "لم يعمل شيء: أُغلقت الطرفية قبل أن تضغط Return.",

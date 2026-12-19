@@ -519,6 +519,7 @@
   "cardRecordYouSaid": "내가 한 말",
   "cardReplyHint": "덧붙일 말이 있나요?",
   "cardRequiredActionCrewBrowser": "선원들의 브라우저에서 하기",
+  "cardRequiredActionMergedApart": "{task}은(는) {project}에, 나머지 작업은 {rest}에 병합되어서 모두를 담는 태그는 없어요.",
   "cardRequiredActionNothingMerged": "{task} 작업이 병합되지 않고 닫혀서 그 작업을 포함할 태그는 없어요.",
   "cardRequiredActionTagFound": "태그 {tag}에 이 단계가 기다리던 작업이 포함되어 있어요.",
   "cardRequiredActionTerminalClosed": "아무것도 실행되지 않았어요. Return 키를 누르기 전에 터미널이 닫혔어요.",
