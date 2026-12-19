@@ -149,7 +149,7 @@ describe("GitLab's gateway policy", () => {
     expect(refused("GET", "/projects/acme%2Fsite/issues#x")).toContain("fragment");
     expect(refused("GET", "/projects?search=a&search=b")).toContain("repeats");
     expect(refused("GET", "/projects?per_page=101")).toContain("per_page");
-    expect(refused("GET", "https://gitlab.com/api/v4/projects")).toContain("relative");
+    expect(refused("GET", "https://gitlab.com/api/v4/projects")).toContain("never a URL or host");
     expect(refused("GET", "/projects", 5)).toContain("no body");
   });
 
