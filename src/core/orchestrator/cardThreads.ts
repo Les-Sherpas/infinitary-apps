@@ -1356,7 +1356,6 @@ export class CardThreads {
     return undefined;
   }
 
-  /** What a refusal or a result names of the card as it stands. */
   /**
    * Whether the captain sees a reply's line now. A card with no place (the
    * record closed it, as for a dated clarification) reads its line where
@@ -1367,6 +1366,7 @@ export class CardThreads {
     return !place || shownToCaptain(place) ? "available" : "held";
   }
 
+  /** What a refusal or a result names of the card as it stands. */
   private mutationBase(card: Card, contributor: CardContributor): Omit<CardMutation, "effect"> {
     return {
       cardId: card.id,
