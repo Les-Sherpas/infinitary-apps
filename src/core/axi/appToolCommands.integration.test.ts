@@ -618,8 +618,8 @@ describe("schema-driven AXI bridge (INF-9584 part 1, Layer 1)", () => {
 // verb's field it names, by its name or its flag's spelling, and any other key runs nothing and is
 // named in the refusal. Bound: every verb of the crew's and the first mate's commands, each with one
 // --input key taken from every field's name and flag spelling, every name inside an object field two
-// levels down, and keys first mate lines have written that no verb has. The expected answer is read
-// from the verb's schema, never from the parser.
+// levels down, and keys first mate lines have written on verbs that lack them. The expected answer is
+// read from the verb's schema, never from the parser.
 describe("an --input key on any verb of either seat", () => {
   const WRITTEN_UNKNOWN = [
     "repo_id",
@@ -669,35 +669,28 @@ describe("an --input key on any verb of either seat", () => {
         ),
         ...WRITTEN_UNKNOWN,
       ]);
+      const required = (spec.parameters.required ?? []) as string[];
       for (const key of keys) {
         cases += 1;
         const at = `${seat} ${spec.name} ${key}`;
-        const args = parseAxiArguments(["--input", JSON.stringify({ [key]: "x" })], {
-          "--input": "value",
-        });
         const field = spelled.get(key);
+        // --input's values reach the tool's own check unread, so a placeholder fills each other
+        // required field and the call reads to its end.
+        const others = required.filter((name) => name !== field).map((name) => [name, "other"]);
+        const input = { ...Object.fromEntries(others), [key]: "x" };
+        const args = parseAxiArguments(["--input", JSON.stringify(input)], { "--input": "value" });
         const read = () => parseAppToolParams("command", "verb", spec, args, "", files);
-        if (!field) {
+        if (field) {
+          expect(read()[field], at).toBe("x");
+          reached += 1;
+        } else {
           expect(read, at).toThrow(`names ${JSON.stringify(key)}`);
           refused += 1;
-          continue;
-        }
-        // A verb with other required fields, or a field that is no string, still refuses this
-        // one-key call; the rule holds as long as that refusal is not about the key itself.
-        let taken: Record<string, unknown> | undefined;
-        try {
-          taken = { ...read() };
-        } catch (error) {
-          expect(String(error), at).not.toContain(`names ${JSON.stringify(key)}`);
-        }
-        if (taken) {
-          expect(taken[field], at).toBe("x");
-          reached += 1;
         }
       }
     }
     expect(cases).toBeGreaterThan(1000);
-    expect(reached).toBeGreaterThan(50);
+    expect(reached).toBeGreaterThan(cases / 4);
     expect(refused).toBeGreaterThan(cases / 4);
   });
 });
