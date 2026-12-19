@@ -283,6 +283,12 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
     title: m.settingsKeyboardCardOverlay,
     drawnOn: "state",
   },
+  {
+    section: "keyboard",
+    item: "keyboard-call-mute",
+    title: m.settingsKeyboardCallMute,
+    drawnOn: "state",
+  },
   // Intelligence draws it, beside the models the crew uses.
   { section: "subscriptions", item: "firstmate-model", title: m.settingsGeneralFirstMateModel },
   {

@@ -189,6 +189,7 @@ export function stubCallStage(): void {
         callEnd: async (id: string) => stage.computer.end(id, "hung-up"),
         callMoved: async (_id: string, moveId: string, moved: CallMoved) =>
           void stage.computer.moved.push({ moveId, ...moved }),
+        shareCall: async () => ({ ok: true as const }),
         micAccess: async () => "granted",
       },
     },
