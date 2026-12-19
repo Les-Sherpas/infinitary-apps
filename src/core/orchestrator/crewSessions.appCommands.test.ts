@@ -2,6 +2,7 @@ import type { SummaryPoint } from "@shared/summaryPoint";
 import { describe, expect, it, vi } from "vitest";
 import {
   endTurn,
+  type FakeCrewmate,
   fakeCrewmate,
   fakeCrewTimersEachTest,
   intentOf,
@@ -36,10 +37,12 @@ async function opened(
   on: boolean | ((backend: string) => boolean),
   reader = false,
   summaryPoint?: () => SummaryPoint,
+  crewmates: FakeCrewmate[] = [],
 ) {
   const crewmate = fakeCrewmate();
   const granted: { taskId: string; tools: string[] }[] = [];
   const h = setup(crewmate, {
+    crewmates,
     alsoServes: ["claude", "antigravity"],
     bind: async (accountId): Promise<SessionBinding> =>
       backend === "pi" ? fakeBinding(accountId) : { backend, accountId: accountId ?? "acct" },
@@ -203,6 +206,85 @@ it("names commands in a wake the host sends a crewmate whose switch is on", asyn
   expect(woke).toContain("The first failed check on PR #23");
   expect(woke).toContain("infinitary-change-axi check");
   expect(woke).not.toContain("check_change");
+});
+
+// Intent: INF-10360: a crewmate served commands reads its write where the project lives as that
+// command in what the captain already allowed - the standing override and the Already allowed
+// list on its next turn, and the list a stronger-model retry of its work is briefed with - and
+// never as the tool's name.
+it("names the write as a command in what the captain already allowed", async () => {
+  const retry = fakeCrewmate();
+  const { h, crewmate } = await opened("pi", true, false, undefined, [retry]);
+  const taskId = h.tasks.list()[0]?.id ?? "";
+  const key = h.tasks.get(taskId)?.key ?? "";
+  const served = (fake: FakeCrewmate) =>
+    [
+      ...fake.promptCalls,
+      ...fake.steer.mock.calls.map((call) =>
+        typeof call[0] === "string" ? call[0] : JSON.stringify(call[0]),
+      ),
+    ].join("\n");
+  await h.specs[0]?.onCard?.({
+    title: "Run the meter check on your account",
+    body: "<p>The check needs your own account; it changes nothing on it.</p>",
+    actions: [
+      { id: "yes", label: "Use my account", default: true },
+      { id: "no", label: "Not now" },
+    ],
+    allows: { action: "yes", covers: "Signing in with your own account for the meter check" },
+  });
+  await endTurn(crewmate, taskId, "The meter check waits on your consent.");
+  const card = h.supervisor.cards.snapshot().find((entry) => entry.taskId === taskId);
+  if (!card) throw new Error("the consent card did not go up");
+  h.supervisor.cardActions.act(card.id, "yes", "chrome");
+  await vi.waitFor(() =>
+    expect(served(crewmate)).toContain(
+      "for a write infinitary-forge-axi write would keep, name the entry's card as its allowance",
+    ),
+  );
+  await endTurn(crewmate, taskId);
+  expect(
+    h.supervisor.overrides.declareOverride(taskId, {
+      words: "merge it once it is green",
+      holds: ["asks-first"],
+      until: "task",
+    }).ok,
+  ).toBe(true);
+  await h.supervisor.steer.steerInternal(
+    taskId,
+    {
+      facts: {
+        kind: "checks-settled",
+        outcome: "first-failure",
+        change: "PR #23",
+        checks: [{ name: "unit", state: "failure" }],
+      },
+    },
+    SUPERVISOR_STEER,
+  );
+  await vi.waitFor(() =>
+    expect(served(crewmate)).toContain(
+      "a validation effect or a write infinitary-forge-axi write would keep that these words cover",
+    ),
+  );
+  expect(served(crewmate)).not.toContain("github_write");
+
+  crewmate.finishPrompt();
+  await tick();
+  await h.supervisor.intake.commission({
+    title: "Load saved readings whole again",
+    intent: intentOf("a saved meter reading loses its unit"),
+    repoId: "meterlab",
+    shape: { escalate_from: key },
+  });
+  await vi.waitFor(() => expect(retry.promptCalls.length).toBeGreaterThan(0));
+  expect(retry.promptCalls[0]).toContain(
+    `The captain's yes on ${key} "Load saved readings whole", whose work this is`,
+  );
+  expect(retry.promptCalls[0]).toContain(
+    "for a write infinitary-forge-axi write would keep, name the entry's card as its allowance",
+  );
+  expect(retry.promptCalls[0]).not.toContain("github_write");
 });
 
 // Intent: INF-9709's approved plan, part summary-point, on the captain's answer "After the same

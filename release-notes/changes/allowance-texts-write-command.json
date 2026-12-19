@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "allowance-texts-write-command",
+      "reason": "Internal: a crewmate served commands now reads its write where the project lives as that command, never the tool's name, in its Already allowed list, the captain's standing override and the kept write's hold; what a crewmate served tools reads, and what the first mate reads, stays the same."
+    }
+  ]
+}

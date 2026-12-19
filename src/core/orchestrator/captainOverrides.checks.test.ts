@@ -143,7 +143,7 @@ describe("CrewSupervisor", () => {
           until: "task",
         });
         expect(notices()).toEqual([
-          standingOverrideWords({ words, holds: ["checks"], until: "task" }),
+          standingOverrideWords({ words, holds: ["checks"], until: "task" }, "github_write"),
         ]);
         expect(h.supervisor.facts.crewStatus(h.taskId)[0]?.override).toEqual({
           passes: "the checks for the rest of this task",
