@@ -92,13 +92,19 @@ function allowanceLine(entry: ServedAllowance): string {
  * covers is not asked again; the reader judges what falls inside it. A
  * write `github_write` would keep for the captain's click goes on the yes
  * it names as its allowance (`kept-write`); a browser handoff and anything
- * no entry names still ask. Empty when nothing is recorded.
+ * no entry names still ask. Empty when nothing is recorded. `write` is the
+ * reader's name for that write (`standingOverrideWords`); only a crewmate's
+ * list names it.
  */
-export function alreadyAllowedWords(allowed: AlreadyAllowed, reader: AllowedReader): string {
+export function alreadyAllowedWords(
+  allowed: AlreadyAllowed,
+  reader: AllowedReader,
+  write: string,
+): string {
   const lines = [
     ...(allowed.override
       ? [
-          `- ${reader === "reviewer" ? reviewerOverrideWords(allowed.override) : standingOverrideWords(allowed.override)}`,
+          `- ${reader === "reviewer" ? reviewerOverrideWords(allowed.override) : standingOverrideWords(allowed.override, write)}`,
         ]
       : []),
     ...allowed.allowances.map(allowanceLine),
@@ -107,7 +113,7 @@ export function alreadyAllowedWords(allowed: AlreadyAllowed, reader: AllowedRead
   const close =
     reader === "reviewer"
       ? "Access or a step an entry covers is not a finding; access or a step none covers still needs the captain's consent on a card."
-      : "Where an ask of yours falls inside an entry, it is that consent: do not ask again; for a write github_write would keep, name the entry's card as its allowance, except a yes the action gate kept, which lets only its own call run, once. A browser handoff and anything no entry names still ask. Only the captain's words take an entry back.";
+      : `Where an ask of yours falls inside an entry, it is that consent: do not ask again; for a write ${write} would keep, name the entry's card as its allowance, except a yes the action gate kept, which lets only its own call run, once. A browser handoff and anything no entry names still ask. Only the captain's words take an entry back.`;
   return [alreadyAllowedOpening(reader), ...lines, close].join("\n");
 }
 
