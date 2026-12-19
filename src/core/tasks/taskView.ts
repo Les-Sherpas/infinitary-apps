@@ -20,11 +20,11 @@ import { reviewCoversHead, reviewSameFilesAt } from "../orchestrator/reviewCarry
 import type { ProjectRecord } from "../storage/projectStore";
 import type { TaskLink } from "../storage/taskLinkStore";
 import type { PartCounts, TaskRecord } from "../storage/taskRecords";
+import { outcomeHeadline } from "./boardRecords";
 import { deliveryViewOf } from "./deliveryView";
 import { standingDependencyWaits } from "./dependencyWaits";
 import { holdingWaits, waitsSince } from "./holdingWaits";
 import { crewFilingStateOf, queueWaitOf } from "./queueWait";
-import { reportHeadline } from "./recordActivity";
 import { savedStartNotice } from "./roomRetry";
 import { stepWayBack } from "./stepWaits";
 import type { TaskProtocolOptions } from "./taskProtocolOptions";
@@ -398,11 +398,7 @@ export function viewOf(
         }
       : null,
     delivery,
-    // A summary stored before reports skipped their Intent section reads
-    // again from the report (the popup audit, A2).
-    outcomeSummary: record.outcome
-      ? reportHeadline(record.outcome, record.outcomeSummary)
-      : record.outcomeSummary,
+    outcomeSummary: outcomeHeadline(record),
     waitingCardId,
     ...(answerNote ? { answerNoteId: answerNote.id, answerSince: answerNote.createdAt } : {}),
     ...(record.delivery?.captainAction
