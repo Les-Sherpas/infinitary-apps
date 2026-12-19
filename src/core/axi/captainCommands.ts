@@ -1405,10 +1405,17 @@ async function receipts(args: AxiArguments, connection: CaptainConnection): Prom
   ]);
 }
 
+/** A card's place as card list labels it, or nothing for a card the read did not place. */
+function placeLabel(placed: CardPlaces, id: string): string {
+  const place = placed.places.find((entry) => entry.id === id)?.place;
+  return place ? cardPlaceLabel(place) : "";
+}
+
 /** The bare command: what waits on you, then the next commands. */
 async function home(connection: CaptainConnection): Promise<Record<string, unknown>> {
-  const [cards, board, crew, snapshot] = await Promise.all([
+  const [cards, placed, board, crew, snapshot] = await Promise.all([
     read<CardRow[]>(connection, "home", "inf:cards:list"),
+    read<CardPlaces>(connection, "home", "inf:cards:places"),
     boardOf(connection, "home"),
     read<{ working: number; idle: number; queued: number }>(connection, "home", "inf:crew:counts"),
     read<Snapshot>(connection, "home", "inf:quota:snapshot"),
@@ -1438,9 +1445,9 @@ async function home(connection: CaptainConnection): Promise<Record<string, unkno
         ? "0 open cards; nothing waits on you"
         : cards.slice(0, 10).map((one) => ({
             id: one.id,
-            kind: cardKind(one),
             title: one.title,
             from: cardFrom(one, keys),
+            place: placeLabel(placed, one.id),
           })),
     tasks: `${count("waiting")} ${NOW_GROUP_LABELS.waiting} · ${moving.length} working · ${idle.length} idle${rests} · ${count("queued")} queued · ${count("backlog")} in the backlog · ${count("done")} done this week`,
     working:

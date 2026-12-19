@@ -307,12 +307,12 @@ describe("infinitary-axi", () => {
     const bin = join(BIN_DIR, INFINITARY_COMMAND).replace(homedir(), "~");
     expect(home.stdout).toContain(`bin: ${bin}`);
     const homeRows = decode(home.stdout) as {
-      cards: { id: string; kind: string }[];
+      cards: { id: string; place: string }[];
       tasks: string;
       help: string[];
     };
     expect(homeRows.cards).toContainEqual(
-      expect.objectContaining({ id: cardId, kind: "decision" }),
+      expect.objectContaining({ id: cardId, place: "on_stack" }),
     );
     expect(homeRows.tasks).toMatch(/^\d+ waiting on you · \d+ working · /);
     expect(homeRows.help).toContain(`${INFINITARY_COMMAND} card show <id>`);
@@ -381,6 +381,23 @@ describe("infinitary-axi", () => {
       );
     } finally {
       cards.setMinimized(cardId, false);
+    }
+    // The captain's answer on the review: the plain summary shows each card's place instead of its kind.
+    const overview = async () =>
+      (decode((await run([])).stdout) as { cards: { id: string; place: string }[] }).cards;
+    const shownFirst = (await overview())[0];
+    if (!shownFirst) throw new Error("the plain summary lists no card");
+    expect(shownFirst.place).toBe("on_stack");
+    cards.setMinimized(shownFirst.id, true);
+    try {
+      expect(await overview()).toContainEqual({
+        id: shownFirst.id,
+        title: expect.any(String),
+        from: expect.any(String),
+        place: "aside",
+      });
+    } finally {
+      cards.setMinimized(shownFirst.id, false);
     }
     const unknown = await run(["card", "list", "--place", "nowhere"]);
     expect(unknown.exitCode).toBe(2);
