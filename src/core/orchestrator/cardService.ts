@@ -32,7 +32,7 @@ import {
 import { unknownCloseCardRefusal } from "@shared/refusalList";
 import { SPENT_START_CARD_PREFIX } from "@shared/spentStartAnswer";
 import { shortTaskTitle } from "@shared/taskTitle";
-import { seatTool, seatWords } from "../axi/appToolWords";
+import { appTool, seatTool, seatWords } from "../axi/appToolWords";
 import { unstepped } from "../freeze/passSteps";
 import { decidedCardWidth } from "../pi/cardWidth";
 import type { WritingModel } from "../session/session";
@@ -911,7 +911,11 @@ export class CardService {
     if (!card) {
       if (this.host.cardStore.get(id)) throw new Error(`Card "${id}" is already closed.`);
       const open = this.cards.values();
-      throw new Error(seatWords(unknownCloseCardRefusal(id, actor, open, FIRSTMATE_CARD_PREFIX)));
+      throw new Error(
+        seatWords(
+          unknownCloseCardRefusal(id, actor, open, FIRSTMATE_CARD_PREFIX, appTool("tasks")),
+        ),
+      );
     }
     if (actor.kind === "firstmate" && !card.id.startsWith(FIRSTMATE_CARD_PREFIX)) {
       // Retired with the close rule (cards-as-threads phase 1, captain's Q3

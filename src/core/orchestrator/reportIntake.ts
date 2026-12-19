@@ -26,7 +26,7 @@ import type { CrewStop } from "@shared/tasks";
 import { savedShortTitle, shortTitleRefusal, taskTitleRefusal } from "@shared/taskTitle";
 import { cutText } from "@shared/textCut";
 import { parseWithZodRefusal } from "@shared/zodRefusal";
-import { appTool } from "../axi/appToolWords";
+import { appTool, keepAppToolMentions } from "../axi/appToolWords";
 import { crewmateCardPicturesDir } from "../paths";
 import {
   verifyKeptValidationEvidence,
@@ -152,16 +152,19 @@ export class ReportIntake {
       ...(shortTitle ? { shortTitle } : {}),
       goal: keptGoal,
       why: keptWhy,
-      prompt: renderFollowupBrief(
-        {
-          goal: keptGoal,
-          why: reader ? `${keptWhy}\n${fencedListReminder(READER_DATA_LABEL)}` : why,
-          filedBy: task.crewmate,
-          originTitle: origin.title,
-          originKey: origin.key,
-        },
-        delivery,
-        personal ? this.host.personalFacts() : undefined,
+      // Another task's crewmate reads it, in words known only once its conversation opens.
+      prompt: keepAppToolMentions(() =>
+        renderFollowupBrief(
+          {
+            goal: keptGoal,
+            why: reader ? `${keptWhy}\n${fencedListReminder(READER_DATA_LABEL)}` : why,
+            filedBy: task.crewmate,
+            originTitle: origin.title,
+            originKey: origin.key,
+          },
+          delivery,
+          personal ? this.host.personalFacts() : undefined,
+        ),
       ),
       ...(input.blocksMe ? { blocksOrigin: true } : {}),
       ...(input.testFailure ? { testFailure: true } : {}),
@@ -956,9 +959,7 @@ export class ReportIntake {
     for (const ref of refs) {
       const named = this.options.tasks.resolve(ref);
       if (!named) {
-        throw new Error(
-          `Report refused: waits_on names "${ref}", which is no task. Search with tasks and pass its key.`,
-        );
+        throw new Error(unknownWaitRefusal(ref));
       }
       // A replaced task's wait is recorded on the task carrying its work (INF-1826).
       const record = this.options.tasks.graph.carrierOf(named.id) ?? named;
@@ -1110,7 +1111,10 @@ export class ReportIntake {
  * first mate and the task's wait receive: each field's counts, and the
  * read that returns its whole words.
  */
-function wholeAsksReceipt(whole: WholeAsks | undefined, taskKey: string): string | undefined {
+export function wholeAsksReceipt(
+  whole: WholeAsks | undefined,
+  taskKey: string,
+): string | undefined {
   // i18n-exempt: served to the crewmate's model, which reads English.
   const fields = [
     ["needs_firstmate", whole?.needsFirstmate],
@@ -1119,7 +1123,13 @@ function wholeAsksReceipt(whole: WholeAsks | undefined, taskKey: string): string
   ].flatMap(([field, words]) => (words ? [`${field} (${words.length} characters)`] : []));
   if (!fields.length) return undefined;
   // i18n-exempt: served to the crewmate's model, which reads English.
-  return `Delivered cut to its first ${DELIVERED_ASK_LIMIT} characters, with a mark naming its counts: ${fields.join(", ")}. This report keeps the whole words; you and the first mate read them with tasks key ${taskKey} field reports.`;
+  return `Delivered cut to its first ${DELIVERED_ASK_LIMIT} characters, with a mark naming its counts: ${fields.join(", ")}. This report keeps the whole words; you and the first mate read them with ${appTool("tasks")} key ${taskKey} field reports.`;
+}
+
+/** The report's refusal of a waits_on entry that resolves to no task. */
+export function unknownWaitRefusal(ref: string): string {
+  // i18n-exempt: served to the crewmate's model, never shown to a person
+  return `Report refused: waits_on names "${ref}", which is no task. Search with ${appTool("tasks")} and pass its key.`;
 }
 
 /**

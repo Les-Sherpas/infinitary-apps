@@ -1,3 +1,4 @@
+import { appTool } from "../axi/appToolWords";
 import type { StartProgramInput } from "../session/tools";
 import type { TaskRecord } from "../storage/taskRecords";
 import { TaskGraphRefusal } from "../tasks/taskGraph";
@@ -94,7 +95,7 @@ export class CrewmatePrograms {
     task.filedThisTurn.push({ key: keyOf(program), title, blocks: false, program: true });
     // The sweep starts it now, as it starts any when-ready task whose gates are clear.
     this.core.intake.graphChanged();
-    return `Started program ${keyOf(program)} "${title}", found on your task, which now waits on it until it ends. End your turn: its end steers you once, and then read its result with tasks key ${keyOf(program)}. If it reaches its bound you hear that instead.`;
+    return programStartedAnswer(keyOf(program), title);
   }
 
   private change(task: TaskRuntime, input: StartProgramInput): string {
@@ -102,7 +103,7 @@ export class CrewmatePrograms {
     const program = tasks.resolve(input.program?.trim() ?? "");
     const origin = program ? tasks.crewFilingOrigin(program.id) : undefined;
     if (!program?.shape?.program || origin?.id !== task.id)
-      return `Nothing was changed. "${input.program}" is no program your task started; search with tasks.`;
+      return notYourProgramRefusal(input.program);
     if (TaskService.isClosed(program)) return `${keyOf(program)} has already ended.`;
     if (input.stop)
       return this.core.intake.dropTask(program.id, {
@@ -139,6 +140,16 @@ export function programsWithheld(
   const books = options.runbooks?.list({ kept: true });
   if (books?.find((book) => book.id === PROGRAMS_RUNBOOK_ID)?.enabled === false) return "off";
   return undefined;
+}
+
+/** start_program's answer once the program is filed. */
+export function programStartedAnswer(key: string, title: string): string {
+  return `Started program ${key} "${title}", found on your task, which now waits on it until it ends. End your turn: its end steers you once, and then read its result with ${appTool("tasks")} key ${key}. If it reaches its bound you hear that instead.`;
+}
+
+/** start_program's refusal of a change to a program this task did not start. */
+export function notYourProgramRefusal(program: string | undefined): string {
+  return `Nothing was changed. "${program}" is no program your task started; search with ${appTool("tasks")}.`;
 }
 
 function keyOf(record: Pick<TaskRecord, "key" | "id">): string {
