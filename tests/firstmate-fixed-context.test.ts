@@ -982,6 +982,14 @@ const PROTECTED: { intent: ProtectedIntent; rule: string; home: Home; says: stri
     home: { wake: "line wait" },
     says: "Leave off the card, too, each task whose crewmate said its next steps need the computer it is on.",
   },
+  // #1466 case 1: a stop recorded on a bare Not now silenced begun work, so the captain never
+  // got the card saying it stands still.
+  {
+    intent: "what reaches the captain",
+    rule: "a declines click with no words is no captain stop",
+    home: { tool: "create_task", parameter: "start_policy" },
+    says: "Only the captain's words, or a card choice that says to keep it waiting, ask work to wait: a Not now or other declines choice with no words of theirs is no pause.",
+  },
   {
     intent: "consent",
     rule: "a direction saved before heard marks is no yes until the captain ticks it",

@@ -213,7 +213,7 @@ const CASES: WordsCases<FirstmateIdleWakeKind> = {
         },
       },
       words:
-        '[fm-op] task INF-12 "Restructure the wakes file" is begun work (it is a part of INF-10 "Move secrets behind one owner", where work has started), and nothing will move it: it has waited on request for 1h for a start nobody has given, no card of it asks the captain anything, and no stop from the captain is recorded on it. Begun work is always moving, waiting on the captain with a card up, or stopped by the captain. First read its history with tasks: if the captain asked for it to wait, record that with update_task captain_stop true and leave it. Otherwise give it a next move: start it with update_task start_now, or start_policy when-ready to start once nothing holds it; put what holds it to the captain on a card naming it in task_id or related; or drop it with update_task drop and a reason if it is no longer needed. You are told this once: if it still stands after this turn, the app shows the captain one card about it.',
+        '[fm-op] task INF-12 "Restructure the wakes file" is begun work (it is a part of INF-10 "Move secrets behind one owner", where work has started), and nothing will move it: it has waited on request for 1h for a start nobody has given, no card of it asks the captain anything, and no stop from the captain is recorded on it. Begun work is always moving, waiting on the captain with a card up, or stopped by the captain. First read its history with tasks: if the captain asked for it to wait, record that with update_task captain_stop true and leave it. Only the captain\'s words, or a card choice that says to keep it waiting, ask work to wait: a Not now or other declines choice with no words of theirs is no pause. Otherwise give it a next move: start it with update_task start_now, or start_policy when-ready to start once nothing holds it; put what holds it to the captain on a card naming it in task_id or related; or drop it with update_task drop and a reason if it is no longer needed. You are told this once: if it still stands after this turn, the app shows the captain one card about it.',
     },
     {
       name: "started work went back to the backlog",
@@ -228,7 +228,7 @@ const CASES: WordsCases<FirstmateIdleWakeKind> = {
         },
       },
       words:
-        '[fm-op] task INF-12 "Restructure the wakes file" is begun work (it started before), and nothing will move it: it went back to the backlog 15m ago and waits there for a start, no card of it asks the captain anything, and no stop from the captain is recorded on it. Begun work is always moving, waiting on the captain with a card up, or stopped by the captain. First read its history with tasks: if the captain asked for it to wait, record that with update_task captain_stop true and leave it. Otherwise give it a next move: start it with update_task start_now; put what holds it to the captain on a card naming it in task_id or related; or drop it with update_task drop and a reason if it is no longer needed. You are told this once: if it still stands after this turn, the app shows the captain one card about it.',
+        '[fm-op] task INF-12 "Restructure the wakes file" is begun work (it started before), and nothing will move it: it went back to the backlog 15m ago and waits there for a start, no card of it asks the captain anything, and no stop from the captain is recorded on it. Begun work is always moving, waiting on the captain with a card up, or stopped by the captain. First read its history with tasks: if the captain asked for it to wait, record that with update_task captain_stop true and leave it. Only the captain\'s words, or a card choice that says to keep it waiting, ask work to wait: a Not now or other declines choice with no words of theirs is no pause. Otherwise give it a next move: start it with update_task start_now; put what holds it to the captain on a card naming it in task_id or related; or drop it with update_task drop and a reason if it is no longer needed. You are told this once: if it still stands after this turn, the app shows the captain one card about it.',
     },
     {
       // #357: the crew's stop names who, why and until, and the only starts it takes.
@@ -250,7 +250,26 @@ const CASES: WordsCases<FirstmateIdleWakeKind> = {
         },
       },
       words:
-        "[fm-op] task INF-12 \"Restructure the wakes file\" was stopped by its review INF-14 15m ago and waits in the backlog: CONTRIBUTING.md says a release workflow change waits for a maintainer. It waits until a maintainer replies on the change. While it waits nothing returns to review and no review handoff reaches it. Start it with update_task start_now only on the captain's words to start it (from naming where they are, or this turn's) or once what it waits for has cleared (reason naming what cleared); otherwise put the stop to the captain on a card naming it in task_id, and when they say to keep it waiting, record that with update_task captain_stop true; or drop it with update_task drop and a reason if it is no longer needed. You are told this once: if it still stands after this turn, the app shows the captain one card about it.",
+        "[fm-op] task INF-12 \"Restructure the wakes file\" was stopped by its review INF-14 15m ago and waits in the backlog: CONTRIBUTING.md says a release workflow change waits for a maintainer. It waits until a maintainer replies on the change. While it waits nothing returns to review and no review handoff reaches it. Start it with update_task start_now only on the captain's words to start it (from naming where they are, or this turn's) or once what it waits for has cleared (reason naming what cleared); otherwise put the stop to the captain on a card naming it in task_id, and when they say to keep it waiting, record that with update_task captain_stop true; or drop it with update_task drop and a reason if it is no longer needed. Only the captain's words, or a card choice that says to keep it waiting, ask work to wait: a Not now or other declines choice with no words of theirs is no pause. You are told this once: if it still stands after this turn, the app shows the captain one card about it.",
+    },
+    {
+      // #1466 case 1: a crewmate's filing nobody judged, told what asks it to wait.
+      name: "a crewmate's filing nobody judged",
+      wake: {
+        facts: {
+          kind: "next-move",
+          task: TASK,
+          key: "INF-12",
+          stands: "filing",
+          begun: {
+            why: "filed",
+            task: { id: "c2d8e1a0", key: "INF-10", title: "Move secrets behind one owner" },
+          },
+          standingMs: 600_000,
+        },
+      },
+      words:
+        '[fm-op] task INF-12 "Restructure the wakes file", a crewmate\'s filing from INF-10 "Move secrets behind one owner", has waited on request for 10m with no verdict, no start, no drop and no stop from the captain, so nobody has judged it. Give it one of four outcomes: start it now with update_task start_now; queue it behind its wait with update_task start_policy when-ready and blocked_by naming the work it waits on; leave it for the captain\'s Start with update_task verdict and priority, saying why it waits for their Start and what waiting costs; or drop it with update_task drop and a reason, with replaced_by naming the task that covers it when one does. If the captain asked for it to wait, record that with update_task captain_stop true. Only the captain\'s words, or a card choice that says to keep it waiting, ask work to wait: a Not now or other declines choice with no words of theirs is no pause. You are told this once.',
     },
   ],
   "idle-owed": [
