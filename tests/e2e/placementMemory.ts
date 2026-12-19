@@ -4,8 +4,8 @@ import type { LaunchedApp } from "./launch";
  * Real `process.getSystemMemoryInfo()` readings in KiB, as Electron gives
  * them, of computers with room for a standard task (0.5 processor, 2 GiB):
  *
- * - darwin: Electron 43.10.1 on a 64 GiB Mac mini at 2026-12-19T01:29:27Z,
- *   macOS's pressure level normal.
+ * - darwin: Electron 43.10.1 on a 64 GiB Mac mini, macOS's pressure level
+ *   normal.
  * - linux: the hosted Windows lab's fresh Alpine machine's `/proc/meminfo`
  *   lines Electron reads on Linux (MemTotal, MemFree, MemAvailable,
  *   SwapTotal, SwapFree); `src/main/host/resourceMemory.test.ts` keeps the
