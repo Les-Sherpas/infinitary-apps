@@ -182,8 +182,9 @@ describe("a Claude crewmate's command tool under a sandbox policy", () => {
     // runs stay refused under the sandbox policy; a page's --start command and a
     // bring whose source runs a program are refused for the same reason (review
     // of INF-15280; docs/harness-policies.md: never run a refused action another
-    // way), while a bring from a file still goes. The channel's door is a recording stand-in that
-    // answers as the channel does, so every case runs in milliseconds.
+    // way), while a bring from a file still goes. The channel's door is a
+    // recording stand-in that answers as the channel does, so every case runs in
+    // milliseconds.
     const sent: string[][] = [];
     const key = "a".repeat(64);
     const door = createServer((request, response) => {
