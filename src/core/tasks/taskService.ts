@@ -63,6 +63,7 @@ import { CrewFilings, type FileFollowupInput, type FileFollowupResult } from "./
 import { GateAllowances } from "./gateAllowances";
 import { type KeptLoadRun, keepLoadRuns } from "./keptLoadRuns";
 import { ListedTasks } from "./listedTasks";
+import { readAheadLive } from "./liveReadAhead";
 import {
   joinWithRepositories,
   moveIntoProject,
@@ -425,6 +426,11 @@ export class TaskService {
     return this.writer.store.boardSeq();
   }
 
+  /** Reads ahead, into the current projection, what a pass reads of each of these tasks (`readAheadLive`). */
+  readAhead(ids: readonly string[]): void {
+    readAheadLive(this.writer, ids);
+  }
+
   /** One synchronous projection shares task reads, never a conversation or turn's writes. */
   readProjection<T>(read: () => T, known: readonly TaskRecord[] = []): T {
     // A lean board row reads its left-out words through `get`, so serving it
@@ -443,6 +449,7 @@ export class TaskService {
       facts: new Map(),
       attributions: new Map(),
       originEvents: new Map(),
+      stopLines: new Map(),
     };
     try {
       return run();

@@ -175,6 +175,8 @@ export class TaskWriter {
         attributions: Map<string, AskAttribution[]>;
         /** Each task's origin events, read ahead for the thread walk. */
         originEvents: Map<string, TaskEvent[]>;
+        /** Each task's latest stop line, or none (`latestStopLine`). */
+        stopLines: Map<string, TaskEvent | undefined>;
       }
     | undefined;
   readonly events: TaskEventStore;
@@ -205,6 +207,15 @@ export class TaskWriter {
     this.conversations = new TaskSessionStore(options.db);
     this.projects = new ProjectStore(options.db);
     this.now = options.now ?? (() => Date.now());
+  }
+
+  /** A task's latest stop line (`TaskEventStore.latestStopLine`), read once a projection. */
+  latestStopLine(id: string): TaskEvent | undefined {
+    const lines = this.projection?.stopLines;
+    if (lines?.has(id)) return lines.get(id);
+    const line = this.events.latestStopLine(id);
+    lines?.set(id, line);
+    return line;
   }
 
   /** A task by id or by key (`FM3K-12`, any case); tools accept either. */
