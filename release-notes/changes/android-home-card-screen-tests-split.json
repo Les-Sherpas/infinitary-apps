@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "android-home-card-screen-tests-split",
+      "reason": "Moves Android Home card tests into their own suite without changing app behavior or coverage."
+    }
+  ]
+}
