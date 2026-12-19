@@ -92,26 +92,30 @@ export function mergedReceipt(pull: ForgePull): NonNullable<PrOutcome["receipt"]
   return {
     head: pull.headSha,
     ...(pull.mergedSha ? { sha: pull.mergedSha } : {}),
+    ...(pull.mergedSha && pull.mergedFrom ? { from: pull.mergedFrom } : {}),
     already: true,
   };
 }
 
 /**
  * The merge facts a pull request's merge records on its task: its commit
- * when the host named it, the start of the range a plain Git push brought in,
- * and whether the app sent the merge and the host put in the version it sent
- * (`TaskDelivery.mergedByApp`), rather than finding it already made on the
- * host or merging a later push. Every fact is always written, so a later
- * merge never keeps an earlier one's.
+ * when the host named it; and for a merge the app sent where the host put in
+ * the version sent, that the app made it (`TaskDelivery.mergedByApp`) and the
+ * start of the range it brought in. Project files count a merge with either
+ * of those two as the app's, so a merge found already made on the host, or
+ * one where the host put in a later push, keeps neither, even when its host
+ * names the start. Every fact is always written, so a later merge never
+ * keeps an earlier one's.
  */
 export function appMergeFacts(
   receipt: PrOutcome["receipt"],
 ): Pick<TaskDelivery, "mergedSha" | "landedFrom" | "mergedByApp"> {
   const sha = receipt?.sha;
+  const own = Boolean(sha && !receipt?.already && !receipt?.newer);
   return {
     mergedSha: sha,
-    landedFrom: sha ? receipt?.from : undefined,
-    mergedByApp: sha && !receipt?.already && !receipt?.newer ? true : undefined,
+    landedFrom: own ? receipt?.from : undefined,
+    mergedByApp: own ? true : undefined,
   };
 }
 

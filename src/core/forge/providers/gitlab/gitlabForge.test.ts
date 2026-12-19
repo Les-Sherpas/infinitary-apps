@@ -119,6 +119,100 @@ describe("GitLabForge", () => {
     expect((await forge.pull(4)).readiness).toBe(readiness);
   });
 
+  // Intent: INF-15659, a GitLab merge request merged by fast-forward with
+  // squash off, read back through pull after a locked or lost merge answer
+  // or found merged, names the head it left the branch at and the merged
+  // diff version's start, so a read-back receipt counts every commit it
+  // landed. The head and start are !47598 of a public GitLab project that
+  // merges by fast-forward, which landed 8 commits: GitLab named neither a
+  // merge nor a squash commit, and its push event moved main from the start
+  // to the head. Bounded check: every state, every commit GitLab may name,
+  // every diff version and every squash choice GitLab may report.
+  describe("the commit a merged merge request left the target branch at, read back", () => {
+    const head = "46414519dbffc0965b143e50c6221fb4020b38a4";
+    const start = "286939ec6c4f91e58e412df21f233f079142d02e";
+    const later = "8deb2050a6269f166f66db934d8d6bb0ff1f6c37";
+    const commit = "c4d1e0f9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3";
+    const STATES = ["merged", "opened", "closed", "locked"] as const;
+    const NAMED = {
+      nothing: {},
+      "a merge commit": { merge_commit_sha: commit },
+      "the head as its merge commit": { merge_commit_sha: head },
+      "a squash commit": { squash_commit_sha: commit },
+      "the head as its squash commit": { squash_commit_sha: head },
+    } as const;
+    const VERSIONS = {
+      "no version": null,
+      "the merged head's version": { base_sha: start, head_sha: head, start_sha: start },
+      "another head's version": { base_sha: start, head_sha: later, start_sha: start },
+      "a version with a short start": { head_sha: head, start_sha: start.slice(0, 12) },
+      "a version starting at its head": { head_sha: head, start_sha: head },
+      "a version with no start": { head_sha: head, start_sha: null },
+    } as const;
+    // `squash` is the merge request's own choice; `squash_on_merge`, where a
+    // newer GitLab sends it, takes the project's squash setting into account.
+    const SQUASH = {
+      "no squash fields": {},
+      "squash off": { squash: false },
+      "squash off, the project squashes": { squash: false, squash_on_merge: true },
+      "squash on": { squash: true },
+      "squash on, the project never squashes": { squash: true, squash_on_merge: false },
+    } as const;
+    const SQUASHED: Record<keyof typeof SQUASH, boolean> = {
+      "no squash fields": false,
+      "squash off": false,
+      "squash off, the project squashes": true,
+      "squash on": true,
+      "squash on, the project never squashes": false,
+    };
+
+    it("names the head only for a merge GitLab wrote no commit for and did not squash, and the start only from the merged head's version", async () => {
+      const wrong: string[] = [];
+      let cases = 0;
+      for (const state of STATES)
+        for (const [named, fields] of Object.entries(NAMED))
+          for (const [version, diff_refs] of Object.entries(VERSIONS))
+            for (const [squash, flags] of Object.entries(SQUASH)) {
+              const { forge } = forgeAnswering((_method, path) =>
+                path === `/api/v4${PROJECT}/merge_requests/4`
+                  ? Response.json(
+                      request({
+                        state,
+                        sha: head,
+                        detailed_merge_status: "mergeable",
+                        merge_commit_sha: null,
+                        squash_commit_sha: null,
+                        ...fields,
+                        ...flags,
+                        diff_refs,
+                      }),
+                    )
+                  : Response.json({ message: "404 Not Found" }, { status: 404 }),
+              );
+              const pull = await forge.pull(4);
+              const commitNamed =
+                "merge_commit_sha" in fields
+                  ? fields.merge_commit_sha
+                  : "squash_commit_sha" in fields
+                    ? fields.squash_commit_sha
+                    : undefined;
+              const left =
+                state !== "merged"
+                  ? undefined
+                  : (commitNamed ?? (SQUASHED[squash as keyof typeof SQUASH] ? undefined : head));
+              const from =
+                left === head && version === "the merged head's version" ? start : undefined;
+              const seen = JSON.stringify({ sha: pull.mergedSha, from: pull.mergedFrom });
+              const expected = JSON.stringify({ sha: left, from });
+              if (seen !== expected)
+                wrong.push(`${state}, ${named}, ${version}, ${squash}: ${seen}, not ${expected}`);
+              cases++;
+            }
+      expect(wrong).toEqual([]);
+      expect(cases).toBe(4 * 5 * 6 * 5);
+    });
+  });
+
   // INF-8759: a merge request held for a review says who it waits on, from
   // GitLab's own status, its reviewers and its approvals; unknown never
   // reads as none.
