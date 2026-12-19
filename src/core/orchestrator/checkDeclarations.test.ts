@@ -30,8 +30,8 @@ describe("evidence-backed check declarations", () => {
     const standing = standingOverride({ override }, headSha);
     expect(standing?.words).toBe(override.words);
     expect(overridePasses({ override }, "checks", headSha)).toBe(false);
-    expect(standingOverrideWords(standing!)).toContain(override.words);
-    expect(standingOverrideWords(standing!)).toContain("count holds are retired");
+    expect(standingOverrideWords(standing!, "github_write")).toContain(override.words);
+    expect(standingOverrideWords(standing!, "github_write")).toContain("count holds are retired");
   });
 
   // Captain INF-1555 F12: an offer expresses readiness; old inputs cannot record a second verdict.
