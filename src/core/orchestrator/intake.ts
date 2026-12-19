@@ -1271,6 +1271,38 @@ export class TaskIntake {
   }
 
   /**
+   * Why update_task drop refuses work a crewmate holds, with the ways that
+   * need no one first (INF-15889's plan, "close refusals name the first
+   * mate's own way"): a task waiting on another task stays waiting, since
+   * its link holds it; a wait its crew declared in words is linked to the
+   * task whose close ends it; another task doing its work closes it carried
+   * on. Only then the discard, for work that is not wanted.
+   */
+  private startedDropRefusal(record: TaskRecord, handle: string): string {
+    const key = record.key || record.id;
+    // i18n-exempt: served to the first mate's update_task, never shown to a person
+    const lead = `Cannot drop ${handle} here: a crewmate holds it.`;
+    // i18n-exempt: served to the first mate's update_task, never shown to a person
+    const carried = (who: string, by = "that task") =>
+      `When ${who} does ${key}'s work itself, close ${key} with ${seatTool("settle_task")} done, why carried_on, carried_by ${by}.`;
+    // i18n-exempt: served to the first mate's update_task, never shown to a person
+    const discard = `Discard it with ${seatTool("settle_task")} only when its work is not wanted.`;
+    const blockers = this.options.tasks.graph.holdingClose(record.id);
+    if (blockers.length > 0) {
+      const names = blockers.map((task) => task.key || task.id).join(", ");
+      const one = blockers.length === 1;
+      // i18n-exempt: served to the first mate's update_task, never shown to a person
+      return `${lead} It waits on ${names}. Leaving it waiting needs no one: the link already holds ${key} until ${one ? "that task closes" : "they close"}. ${one ? carried(names, names) : carried("one of them")} ${discard}`;
+    }
+    const stop = this.options.tasks.starts.crewStopOf(record);
+    // i18n-exempt: served to the first mate's update_task, never shown to a person
+    if (stop)
+      return `${lead} ${stop.by === "review" ? `Its review ${stop.review ?? ""}` : "Its crewmate"} stopped it to wait until ${stop.until.replace(/\.$/, "")}. When another task's close ends that wait, link it with ${seatTool("link_tasks")} type blocks, from that task to ${key}, and leave ${key} waiting. ${carried("another task")} ${discard}`;
+    // i18n-exempt: served to the first mate's update_task, never shown to a person
+    return `${lead} ${carried("another task")} ${discard}`;
+  }
+
+  /**
    * update_task drop: an open row (planned or queued work) closes as
    * dropped. A parent with open children needs `confirm`, which drops
    * them too as superseded (design section 7). Work a crewmate holds is
@@ -1296,11 +1328,10 @@ export class TaskIntake {
       ? this.resolveTaskRef(input.replacedBy, "replaced_by")
       : undefined;
     const handle = `${record.key || record.id} "${record.title}"`;
-    if (record.status !== "open") {
+    if (record.status !== "open")
       return record.status === "active"
-        ? `Cannot drop ${handle} here: a crewmate holds it. Use ${seatTool("settle_task")} (discard) for work that has started, or done with why carried_on when another task carries its work.`
+        ? this.startedDropRefusal(record, handle)
         : `${handle} is already ${describeStatus(record)}.`;
-    }
     const started = this.options.tasks.graph
       .descendants(record.id)
       .filter((child) => child.status === "active");

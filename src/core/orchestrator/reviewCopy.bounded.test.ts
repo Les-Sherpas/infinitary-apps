@@ -10,21 +10,22 @@ import type { TaskRecord } from "../storage/taskRecords";
 import { git } from "../workspace/git";
 import { holdsUnmergedWork, type UnmergedWork } from "../workspace/unmergedWork";
 import { type TaskWorkspace, WorkspaceService } from "../workspace/workspaceService";
-import { reviewOwnWork } from "./reviewCopy";
+import { ownWork } from "./reviewCopy";
 
 /**
- * The rule (#1112): the hold on closing an independent review as done or
+ * The rule (#1112, INF-15700): the hold on closing a task as done or
  * discarding it counts as its own unmerged work exactly the edits and the
- * commits made in its copy past the builder's version it was last assigned,
- * never the builder's commits its copy started on; every other task's hold,
- * and a review's on a computer that cannot read past a version, counts every
- * commit not on the main branch, as before.
+ * commits made in its copy past the version it started on - an independent
+ * review's builder version it was last assigned, or a part's approved
+ * version it was built on - never that task's commits its copy started on;
+ * every other task's hold, and one on a computer that cannot read past a
+ * version, counts every commit not on the main branch, as before.
  * A bounded check: every combination below starts a builder and a second
  * task from it over real git on each side - at the home through
  * `WorkspaceService`, and on a computer that runs work through its own
  * `WorkingCopies` with each order answered by that computer's handler - and
  * reads the second task's copy as the close and the discard read it
- * (`reviewOwnWork` over the ordinary reading). The expected answer is worked
+ * (`ownWork` over the ordinary reading). The expected answer is worked
  * out from what the case made, never from the code's own reading.
  */
 
@@ -41,8 +42,13 @@ vi.mock("../utilityQos", async (importOriginal) =>
 );
 
 type Case = {
-  /** A review reads its builder; a follow-on task starts from the builder too but delivers its own work. */
-  kind: "review" | "follow-on";
+  /**
+   * A review reads its builder; a built-on part started at the builder's
+   * approved version (`built_on`) and delivers its own work past it
+   * (INF-15700); a follow-on task starts from the builder too, with no
+   * recorded start version, and delivers its own work.
+   */
+  kind: "review" | "built-on" | "follow-on";
   /** The builder committed again after the start, and the copy moved forward to it while idle. */
   refreshed: boolean;
   /** Commits the task made in its own copy. */
@@ -59,10 +65,10 @@ const BUILDER_COMMITS = 2;
 
 function cases(side: "home" | "there"): Case[] {
   const all: Case[] = [];
-  // An older computer's contract changes nothing for a task that is not a review.
+  // An older computer's contract changes nothing for a task with no start version.
   const contracts = (kind: Case["kind"]) =>
-    side === "there" && kind === "review" ? [true, false] : [true];
-  for (const kind of ["review", "follow-on"] as const)
+    side === "there" && kind !== "follow-on" ? [true, false] : [true];
+  for (const kind of ["review", "built-on", "follow-on"] as const)
     for (const refreshed of [false, true])
       for (const ownCommits of [0, 1, 2] as const)
         for (const edit of [false, true])
@@ -86,7 +92,7 @@ function named(c: Case): string {
 /** What the hold reads as the case's own unmerged work, worked out from what it made. */
 function expected(c: Case): UnmergedWork {
   const builderInCopy = c.merged ? 0 : BUILDER_COMMITS + (c.refreshed ? 1 : 0);
-  const ownOnly = c.kind === "review" && c.readsPast;
+  const ownOnly = c.kind !== "follow-on" && c.readsPast;
   return { dirty: c.edit, unlandedCommits: c.ownCommits + (ownOnly ? 0 : builderInCopy) };
 }
 
@@ -187,6 +193,15 @@ function recordOf(
   headSha: string,
   where: Partial<TaskRecord>,
 ): TaskRecord {
+  // A built-on part's own pushed version is none of the builder's, so its
+  // record names the builder's only as the version it started on.
+  if (kind === "built-on")
+    return {
+      id: task,
+      shape: { kind: "work", built_on: { task: builder, branch: `inf/${builder}`, head: headSha } },
+      delivery: {},
+      ...where,
+    } as TaskRecord;
   return {
     id: task,
     parentId: builder,
@@ -209,7 +224,7 @@ async function inLanes(
 
 const LANES = 4;
 
-describe("a review's close and discard hold only on the work it made past the builder's version it was assigned", () => {
+describe("a close and discard hold only on the work a task made past the version it started on", () => {
   it.concurrent("holds at the home, for every combination of kind, builder commits, move forward, own commits, edit and merge", {
     timeout: HOME_BUDGET,
   }, async () => {
@@ -233,7 +248,7 @@ describe("a review's close and discard hold only on the work it made past the bu
         },
         record: (task, builder, kind, headSha, cwd) =>
           recordOf(task, builder, kind, headSha, { worktreeDir: cwd }),
-        own: (record, work) => reviewOwnWork(record, work, undefined),
+        own: (record, work) => ownWork(record, work, undefined),
       };
       let n = 0;
       for (const c of lane) await checkCase(c, `h${index}-${++n}`, side);
@@ -273,7 +288,7 @@ describe("a review's close and discard hold only on the work it made past the bu
             return record;
           },
           own: (record, work) =>
-            reviewOwnWork(record, work, {
+            ownWork(record, work, {
               unpushed: (taskId, pushed) => there.unpushedThere(taskId, pushed),
             }),
         };

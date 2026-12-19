@@ -18,26 +18,39 @@ export function readsBuilder(
 }
 
 /**
- * What a review's working copy holds of its own (#1112). Its copy starts at
- * the builder's version its latest assignment named (`delivery.headSha`),
- * so each builder commit not yet on the main branch reads as unmerged there
- * too, though the builder carries it on. Its own work is its edits and the
- * commits its checkout holds past that version, read where the copy lives
- * (`unpushedCommits`). The holds on closing it read this; its close still
- * saves the whole copy. Any other task's reading stands as read, and so
- * does a review's while nothing can say what lies past its version: a
- * computer on an older contract or out of reach, or no folder here.
+ * The version a task's working copy started on that is another task's work,
+ * which the holds on closing it never count as its own: a review's builder
+ * version its latest assignment named (`delivery.headSha`), or the approved
+ * version of an earlier part a part started on (`shape.built_on.head`,
+ * docs/task-graph.md, "A part that starts at approval"). Undefined for any
+ * other task, whose copy starts on the main line.
  */
-export async function reviewOwnWork(
+export function startedVersion(record: TaskRecord): string | undefined {
+  if (readsBuilder(record)) return record.delivery?.headSha;
+  return record.shape?.built_on?.head;
+}
+
+/**
+ * What a task's working copy holds of its own (#1112, INF-15700). A copy
+ * that starts on another task's version (`startedVersion`) holds each of
+ * that task's commits not yet on the main branch too, though that task
+ * carries them on. Its own work is its edits and the commits its checkout
+ * holds past that version, read where the copy lives (`unpushedCommits`).
+ * The holds on closing and discarding it read this; its close still saves
+ * the whole copy. Any other task's reading stands as read, and so does one
+ * while nothing can say what lies past its version: a computer on an older
+ * contract or out of reach, or no folder here.
+ */
+export async function ownWork(
   record: TaskRecord,
   work: UnmergedWork,
   machines: Pick<CrewMachines, "unpushed"> | undefined,
 ): Promise<UnmergedWork> {
-  const assigned = readsBuilder(record) ? record.delivery?.headSha : undefined;
+  const started = startedVersion(record);
   // While its checks follow a change it selected, `headSha` is that change's
-  // version, not the builder's.
-  if (!assigned || record.delivery?.checkTarget || work.unlandedCommits === 0) return work;
-  const past = await unpushedCommits(record, assigned, machines, null);
+  // version, and the read past a version answers nothing.
+  if (!started || record.delivery?.checkTarget || work.unlandedCommits === 0) return work;
+  const past = await unpushedCommits(record, started, machines, null);
   if (past === null) return work;
   // Commits it took in from the main branch also lie past its version, and
   // the reading as read leaves those out, so the smaller count stands.
