@@ -797,6 +797,7 @@ On Linux the app reads the default keyring before Chromium starts, with no promp
 A store named at launch with `--password-store`, and KDE, where Chromium keeps its key in KWallet, are left as they are.
 Cookies saved while the keyring was unlocked cannot be read in a run that starts with it locked, so a site visited then finds no sign-in and may replace it; a later run with the keyring unlocked reads what that run saved and re-encrypts it with the keyring's key.
 Each installed engine keeps its profile under the app’s data, `task-browser-chrome-kept` or `task-browser-edge-kept`, opened in its own default context ("Installed browser engines").
+The files command refuses every kept profile, under the app's data and in the work folder's Chromium folder, so no crewmate copies its cookies or site storage from that computer (`docs/files.md`, "What is refused").
 Every browser opened in the kept profile shares it, and one kept connection guard serves it, so a page there may go only where some browser in it may go ("Where a page may go").
 
 **Signing in.**
