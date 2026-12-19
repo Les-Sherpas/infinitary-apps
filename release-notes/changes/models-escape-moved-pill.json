@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "models-escape-moved-pill",
+      "kind": "fix",
+      "area": "subscriptions",
+      "title": "Escape in a model's levels goes back to its pill after a level change moved it",
+      "body": "In Settings, Intelligence, Models, turning on a level for a model in Not in use moves its pill to that level, and Escape then closed the model's levels with focus on nothing. Escape now puts focus on the model's pill where it sits now, so you can keep going from the keyboard.",
+      "noPicture": "Where focus lands after Escape is a keyboard journey that a still picture cannot show.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
