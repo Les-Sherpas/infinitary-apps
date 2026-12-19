@@ -1,6 +1,8 @@
 package com.getinfinitary.app
 
 import android.annotation.SuppressLint
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.content.Context
 import android.graphics.Rect
 import android.graphics.RectF
@@ -525,6 +527,11 @@ class CardBody(
                 val text = payload["text"].text
                 if (text.isNullOrEmpty()) return answer(null, PhoneMessages.`phoneCardWebCannotDo`())
                 events.draft(text); answer(null)
+            }
+            "copy" -> {
+                val text = payload["text"].text ?: return answer(null, PhoneMessages.`phoneCardWebCannotDo`())
+                context.getSystemService(ClipboardManager::class.java)?.setPrimaryClip(ClipData.newPlainText(null, text))
+                answer(null)
             }
             "action" -> {
                 val action = payload["id"].text

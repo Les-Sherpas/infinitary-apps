@@ -219,6 +219,14 @@ A long address wraps inside the card.
 An address the app cannot open stays as words, in the card and in its thread, so it never looks like a link that does nothing.
 An address in a card's thread, in your replies and in the crew's, opens the same way.
 
+## Copying text from a card
+
+When a card holds text for you to take out of the app as written, such as a drafted email, a reply to paste or a command, that text sits in its own box with **Copy** in the top-right corner.
+Click or tap **Copy**, or press Tab to reach it and press Enter, and the whole box goes to your clipboard as plain text, every line, blank line and indent included.
+The button reads **Copied** for a moment.
+Nothing is sent: you paste the text where you want it.
+**Copy** works the same on your computer, in a window on another computer, on your iPhone, iPad and Android phone, and on a past card.
+
 ## Merge cards
 
 When a change is ready, its crewmate brings a merge card.

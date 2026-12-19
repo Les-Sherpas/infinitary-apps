@@ -5,7 +5,8 @@ import { type TerminalStepReads, terminalStepFor } from "../connection/terminalS
 import { REQUIRED_ACTION_TERMINAL, requiredActionCard } from "./requiredActionCard";
 
 // The #399 plan (docs/required-actions.md, "A step that runs in your
-// terminal"): a step's card draws its command whole in mono with Copy, the
+// terminal"): a step's card draws its command whole in mono with Copy (the
+// #501 plan: the block marked data-inf-copy, whose Copy the card frame draws), the
 // computers where Run in Terminal opens it, its folder and version, and the
 // button carries the step's task, generation and computers. INF-14990, the
 // captain's choice "every step with a command also gets 'I ran it myself'":
@@ -60,9 +61,10 @@ describe("a terminal step's card", () => {
   it("draws the command whole in mono, escaped, with Copy, where to press, its folder and version", () => {
     const { body } = card({ kind: "terminal" });
     expect(body).toContain(
-      `<pre class="inf-mono">cd ~/nix-config\nsudo darwin-rebuild switch --flake '.#my-mac' &amp;&amp; echo &lt;done&gt;</pre>`,
+      `<pre class="inf-mono" data-inf-copy>cd ~/nix-config\nsudo darwin-rebuild switch --flake '.#my-mac' &amp;&amp; echo &lt;done&gt;</pre>`,
     );
-    expect(body).toMatch(/<button type="button" data-inf-copy [^>]*>Copy<\/button>/);
+    expect(body).not.toContain("<button");
+    expect(body).not.toContain("<script");
     expect(body).toContain("Press Run in Terminal in Infinitary's window on Studio, Build box.");
     expect(body).toContain("In the folder /Users/sam/nix-config");
     expect(body).toContain(`At version ${VERSION}, with nothing uncommitted`);

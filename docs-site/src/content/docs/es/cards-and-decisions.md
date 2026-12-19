@@ -32,6 +32,8 @@ source:
     "e60b2c150ee7b36d"
   "#links-in-a-card":
     "385e226415cbfc72"
+  "#copying-text-from-a-card":
+    "5d35743894a1d425"
   "#merge-cards":
     "59de266b96e346e0"
   "#critique-a-plan":
@@ -259,6 +261,14 @@ Se aplica a las direcciones que empiezan por https:// y a las direcciones http:/
 Una dirección larga se ajusta dentro de la tarjeta.
 Una dirección que la app no puede abrir se queda como texto, en la tarjeta y en su hilo, para que nunca parezca un enlace que no hace nada.
 Una dirección en el hilo de una tarjeta, en tus respuestas y en las de la tripulación, se abre de la misma manera.
+
+## Copiar texto de una tarjeta {#copying-text-from-a-card}
+
+Cuando una tarjeta contiene texto para que lo saques de la app tal como está escrito, como un correo redactado, una respuesta para pegar o un comando, ese texto va en su propio recuadro con **Copiar** en la esquina superior derecha.
+Haz clic o toca **Copiar**, o llega a él con Tab y pulsa Intro, y todo el recuadro pasa a tu portapapeles como texto sin formato, con cada línea, línea en blanco y sangría.
+El botón muestra **Copiado** un momento.
+No se envía nada: pegas el texto donde lo quieras.
+**Copiar** funciona igual en tu computadora, en una ventana de otra computadora, en tu iPhone, iPad y teléfono Android, y en una tarjeta pasada.
 
 ## Tarjetas de fusión {#merge-cards}
 
