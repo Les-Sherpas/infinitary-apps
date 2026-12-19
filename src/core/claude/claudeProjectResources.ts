@@ -1,6 +1,6 @@
 import { copyFile, mkdir, rm, stat, symlink, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { folderLinkType } from "../platform";
+import { folderLinkType, hostPlatform } from "../platform";
 import { stageRunbookSkills } from "../runbooks/runbooks";
 import {
   PERSONAL_RESOURCE_RULES,
@@ -181,6 +181,25 @@ export async function stageClaudePlugins(
 
 /** Where a coding session stages its working copy's skills, inside its staging folder. */
 export const CLAUDE_PROJECT_SKILLS_DIR = "project-skills";
+
+/**
+ * The folder a coding session reads the person's own instructions, skills
+ * and plugins from: the home's set kept on a computer that runs work
+ * (`personalRoot`), otherwise the folder the client takes as `~` under the
+ * session's environment. The client asks Node's `os.homedir()`, which on
+ * Windows reads USERPROFILE whatever HOME says, so on a Windows PC where HOME
+ * names another folder (as Git for Windows, MSYS2 and Cygwin users often set
+ * it) the person's Claude folder is still under the profile. Undefined leaves
+ * the reader on this process's own home folder.
+ */
+export function claudePersonalHome(
+  spec: Pick<SessionSpec, "personalRoot">,
+  env: NodeJS.ProcessEnv,
+): string | undefined {
+  if (spec.personalRoot !== undefined) return spec.personalRoot;
+  const named = hostPlatform() === "win32" ? env.USERPROFILE : env.HOME;
+  return named?.trim() || undefined;
+}
 
 /**
  * A coding session's working copy as one attach hands it to the client: its
