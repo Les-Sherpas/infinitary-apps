@@ -7,7 +7,7 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { panelBody } from "./frames";
 import { launchApp } from "./launch";
 import { settingsSection } from "./settings";
-import { focusOn, pressKey, pressKeyTakingFrame } from "./windowKeys";
+import { focusOn, pressKey } from "./windowKeys";
 
 /**
  * Kept running (docs/leftover-programs.md, "Kept running"), the captain's
@@ -119,7 +119,8 @@ test("kept jobs are listed, checked and removed by keys, and a failed remove kee
     const section = settingsSection(page, PANEL);
     const job = (id: string) => section.locator(`[data-kept-job="${id}"]`);
     await test.step("Enter on a row opens Settings → Automation with the keyboard on its Check", async () => {
-      await pressKeyTakingFrame(row("task-1-s1"), "Enter");
+      // The panel's frame stays, folded away behind Settings (outside request #2080).
+      await pressKey(row("task-1-s1"), "Enter");
       await expect(job("task-1-s1")).toContainText(BACKUP);
       await expect(job("task-1-s1")).toContainText(COMPUTER);
       await expect(job("task-1-s1")).toContainText("captain");

@@ -534,7 +534,7 @@ export async function pressKey(target: Locator, key: string): Promise<void> {
 
 /**
  * `pressKey` for a key whose command takes away the frame `target` sits
- * in, as Settings takes the cards and the side panels: the key goes down,
+ * in, as Settings takes the cards: the key goes down,
  * and comes up once the frame is gone. Playwright's keyboard reaches a
  * frame through Chromium's debugger, which answers a key only when the
  * frame it went to has handled it, and a frame removed first never does:

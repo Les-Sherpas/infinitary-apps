@@ -1412,11 +1412,11 @@ describe("PersonalExtensions places a build on the rail", () => {
     }
   });
 
-  it("says when the rails are folded away or Settings is open, beside a drawn panel's photo or its refusal", async () => {
+  it("says when the rails are folded away or Settings is open, beside a drawn panel's photo", async () => {
     // INF-6925's finding 2: a placed panel's photos were refused in words
-    // that also said it was drawn. With Settings open the window has no
-    // rails and no box to photograph; folded away for a card, the panel
-    // keeps its box and is photographed.
+    // that also said it was drawn. Folded away for a card or behind
+    // Settings (outside request #2080), the panel keeps its box and is
+    // photographed.
     const h = await harness();
     seedTask(h.tasks, { id: "t-away", title: "Build a clock", status: "running" });
     let word: WindowWord = { state: "drawn", why: null, away: "folded" };
@@ -1430,10 +1430,11 @@ describe("PersonalExtensions places a build on the rail", () => {
         if (channel === "inf:plugins:personal") window.answer(payload as PersonalSnapshot);
       },
       capture: {
-        capturePanel: async () =>
-          word.away === "settings"
-            ? null
-            : { png: Buffer.from("89504e47", "hex"), width: 300, height: 120 },
+        capturePanel: async () => ({
+          png: Buffer.from("89504e47", "hex"),
+          width: 300,
+          height: 120,
+        }),
       },
     });
     try {
@@ -1456,10 +1457,14 @@ describe("PersonalExtensions places a build on the rail", () => {
       word = { state: "drawn", why: null, away: "settings" };
       h.write("fresh/panel.tsx", `${PANEL}\n// smaller rows`);
       await service.place("t-away");
-      const refused = await service.capture("fresh", "t-away");
-      expect(refused).toMatchObject({ ok: false, id: "fresh" });
-      expect(refused.ok ? "" : refused.reason).toBe(
-        '"fresh" is not on screen: drawn on the left rail; the captain has Settings open, where the window draws no rails, so nothing of it is on screen to photograph until they go back',
+      const behindSettings = await service.capture("fresh", "t-away");
+      expect(behindSettings).toMatchObject({
+        ok: true,
+        photographed: "docked",
+        window: { state: "drawn", away: "settings" },
+      });
+      expect(renderCaptureText(behindSettings)).toContain(
+        "The window says it is drawn on the left rail; the captain has Settings open, which folds the window's rails away, so the captain does not see it until they go back, though it can still be photographed",
       );
     } finally {
       service.dispose();
