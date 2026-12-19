@@ -1,5 +1,6 @@
 package com.getinfinitary.app.journeys
 
+import android.os.SystemClock
 import android.view.KeyEvent
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.uiautomator.By
@@ -224,14 +225,43 @@ class TalkTasksJourney : TalkJourney() {
         }
         type(By.res("tasks-search"), "harbour")
         tap(By.res("task-phone-work"))
-        // The Tags row sits below Goal and Project, past the record's first screen.
-        fun record() = device.findObject(By.res("task-record"))?.findObject(By.scrollable(true))
-        val tags = reveal(By.res("task-record-tags"), "The record shows a Tags row") { record() }
-        fact("The record names the task's tag") { requireThat(wordsIn(tags) == "feature", "The Tags row reads \"${wordsIn(tags)}\"") }
+        recordStandsStill()
+        // The Tags row sits below Goal and Project, past the record's first screen. The facts' scroller is found by its
+        // class: it reads as scrollable only while its facts overrun it, and the tabs above it are a HorizontalScrollView.
+        fun record() = device.findObject(By.res("task-record"))?.findObject(By.clazz("android.widget.ScrollView"))
+        fun tags() = reveal(By.res("task-record-tags"), "The record shows a Tags row") { record() }
+        tags()
+        fact("The record names the task's tag") {
+            // A read that lands after the find draws the facts again, so the row is found again where it then stands.
+            val words = withLatest("The record's Tags row", find = ::tags) { wordsIn(it) }
+            requireThat(words == "feature", "The Tags row reads \"$words\"")
+        }
         picture("task-record-tags")
         // The record's tabs sit above Goal, so the steps after this read them from the record's top again.
         runCatching { record()?.scroll(Direction.UP, 4f) }
         device.waitForIdle()
+    }
+
+    /**
+     * Waits until the open record's tagged parts keep their places for [RECORD_STILL_MS]. The record opens on the board's
+     * row, then grows as its own read lands and as the search's keyboard closes under it, and UiAutomator's waitForIdle
+     * waits for neither (docs/testing.md, "The Android check on request"). Looking while it grew once found no scroller
+     * under the record and then waited, without scrolling, for a Tags row the read had pushed below the record's view.
+     * Only the tops of tagged parts count: the record draws its ages again each second.
+     */
+    private fun recordStandsStill() {
+        fun places() = device.findObject(By.res("task-record"))
+            ?.findObjects(By.res(java.util.regex.Pattern.compile("(task-)?record-.+")))?.map { it.resourceName to it.visibleBounds.top }
+        var last: List<Pair<String?, Int>>? = null
+        var since = SystemClock.uptimeMillis()
+        requireSoon("The record's facts never stood still", 4 * WAIT_MS) {
+            val now = runCatching { places() }.getOrNull()
+            if (now == null || now != last) {
+                last = now
+                since = SystemClock.uptimeMillis()
+            }
+            now != null && SystemClock.uptimeMillis() - since >= RECORD_STILL_MS
+        }
     }
 
     private fun startStopAndSteer(fixture: JSONObject) {
@@ -382,6 +412,8 @@ class TalkTasksJourney : TalkJourney() {
     }
 
     companion object {
+        /** Longer than the second between the record's own reads, so a hold spans one of them. */
+        private const val RECORD_STILL_MS = 1_500L
         private const val REFUSAL = "This task changed on your computer. Look at it again."
     }
 }

@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "android-tasks-journey-tags-after-record-settles",
+      "reason": "The Android test that checks a task's record names its tag now looks for the Tags row once the record has stopped growing, and finds the record's scroller by its kind, so it scrolls to the row instead of waiting for a row its own read pushed out of view; tests only, nothing in the app changes."
+    }
+  ]
+}
