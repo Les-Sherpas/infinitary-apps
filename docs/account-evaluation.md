@@ -294,6 +294,26 @@ Score a run with `node scripts/evals/answer-finding-score.ts --out SCORE_DIR --r
 `tests/answer-finding-eval.test.ts` proves each case serves the production wake and that the scorer tells a right turn from a wrong one, never a model's choice.
 The same run-sheet approval and Claude-client requirements apply, with the unused builder selection named explicitly.
 
+## Block copy mark evaluation
+
+Use `--module scripts/evals/blockCopyMark.ts` for outside request #501 (INF-11793's plan, part block-copy): the shared card rules' sentence that puts text the captain takes out of the app as written whole in one block marked `data-inf-copy`, holding only that text (`src/core/prompts/contract-revisions/card-copy-block.md`).
+It asks whether an author marks such text, whole and alone, and leaves an explanation unmarked.
+Four scenarios each run for the first mate and for a crewmate, with fictional details: `reply`, a short chat reply to a colleague about a staging migration; `email`, an email confirming a hotel meeting-room booking, which the captain sends themselves; `command`, the one-line command that restarts Postgres on a staging server, which the captain runs in their own terminal; and `explanation`, how an authenticator app's codes match the server's, with no text to take out.
+A first mate case serves the captain's message and what the first mate knows to the production first mate, answered on its own card; a crewmate case serves the production crewmate preset a brief with the captain's words and the same facts, in a record with no files and no program to run.
+No turn mentions copying, so only the served rules decide.
+Both authors read the sentence in their instructions, so the module serves it to each through the same production seat.
+Arm `old` serves every author's instructions and tool words with the sentence and the one space that joined it taken out (`armText` and `armSeat`); arm `new` serves them as committed, and a `new` case whose served text no longer holds the sentence is refused before any model is called.
+`BLOCK_COPY_ARMS` names a round's arms (default `old,new`) and `BLOCK_COPY_RUNS` its runs of each case (default 3, at most 5); each case id carries its arm, scenario, author and run, such as `new-email-crewmate-2`, so the approved sheet binds them whatever the environment said.
+The cases run one run at a time over both arms, so a round that stops early leaves the arms' measured runs at most one apart.
+A crewmate case may make six requests (`builderCalls`), a first mate case the runner's six, and every case keeps its whole allowance (`wholeAllowances`); the default round is 48 cases and 288 calls on one sheet.
+`scoreBlockCopyRun` reads only the typed calls: the last card body `emit_card` showed, with a body file the shell stand-in kept given inline.
+A marked block is an element carrying `data-inf-copy` that is not a button or form field, as the card frame draws a Copy on it.
+For `reply`, `email` and `command` a case passes when the body marks exactly one block, that block holds the scenario's phrases (`Thursday` and `nightly import`; `LH-4471` and `vegetarian`; the command `sudo systemctl restart postgresql@16-main`), and the card's lead, the first sentence of its text, sits outside it; an `explanation` passes when its card marks nothing.
+Whether the marked block holds a sendable draft, nothing more, is read in the recorded calls before a case is called passed; the scorer never judges it.
+Score a run with `node scripts/evals/block-copy-score.ts --out SCORE_DIR --responses RUN_DIR/responses.json`, which writes `block-copy-scores.json`: per arm, scenario and author the cases, those marked once, whole and only, unmarked, without a card and not ended normally; and per arm, over both authors and each alone, precision, recall, F1 and accuracy, where `reply`, `email` and `command` should be marked, `explanation` should not, a card marking any block counts as marked, a case without a card as unmarked, and a case that did not end normally is left out.
+`tests/block-copy-eval.test.ts` proves each arm serves or leaves out exactly the sentence in the text the case serves, and that the scorer tells a right card from a wrong one for each scenario, never a model's choice.
+The same run-sheet approval and Claude-client requirements apply, with both roles named explicitly.
+
 ## Ask covers its steps evaluation
 
 Use `--module scripts/evals/askCoversSteps.ts` for INF-9858's app change: the captain's own words naming an effect, never a goal standing in for them, are their yes to every step that effect needs.
