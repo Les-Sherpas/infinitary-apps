@@ -23,7 +23,8 @@ struct PhoneCardQuote: Equatable {
 }
 
 /// The card's menu and, on a shared card, the count of what came in from its link, at the end of the card's head.
-/// Both show on every card, open or past, while the computer shares cards and sharing is not turned off.
+/// The count shows on any card that has one while the computer lists card-link-input, even with sharing turned off, as on
+/// the Mac; the menu shows on every card, open or past, while the computer shares cards and sharing is not turned off.
 struct PhoneCardShareControls: View {
     let card: PhoneCard
     let session: ReadOnlySession
@@ -31,7 +32,7 @@ struct PhoneCardShareControls: View {
     @State private var menuOpen = false
 
     var body: some View {
-        if session.offersCardShare && card.panelEntryID == nil {
+        if card.panelEntryID == nil {
             if let count = session.cardLinkCounts[card.id] {
                 let words = PhoneCardLinks.countWords(votes: count.votes, notes: count.notes)
                 Button { messageContext.linkInput = PhoneShareOpening(card) } label: {
@@ -42,15 +43,19 @@ struct PhoneCardShareControls: View {
                 .accessibilityLabel(PhoneMessages.cardLinkInputOpen(counts: words))
                 .accessibilityIdentifier("card-link-input")
             }
-            Button { menuOpen = true } label: {
-                Label(PhoneMessages.cardShareMenu(), systemImage: "ellipsis")
-                    .labelStyle(.iconOnly).frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
-            }
-            .accessibilityIdentifier("card-menu")
-            .popover(isPresented: $menuOpen, arrowEdge: .bottom) {
-                PhoneCardShareMenuList(card: card, session: session) { menuOpen = false }
-                    .presentationCompactAdaptation(.popover)
-            }
+            if session.offersCardShare { menu }
+        }
+    }
+
+    private var menu: some View {
+        Button { menuOpen = true } label: {
+            Label(PhoneMessages.cardShareMenu(), systemImage: "ellipsis")
+                .labelStyle(.iconOnly).frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
+        }
+        .accessibilityIdentifier("card-menu")
+        .popover(isPresented: $menuOpen, arrowEdge: .bottom) {
+            PhoneCardShareMenuList(card: card, session: session) { menuOpen = false }
+                .presentationCompactAdaptation(.popover)
         }
     }
 }

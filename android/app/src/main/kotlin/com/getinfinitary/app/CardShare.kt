@@ -36,14 +36,14 @@ import kotlinx.coroutines.launch
 
 /**
  * The card's share controls on its bar, open or past, before its size and Report (docs/android.md, "Sharing a card as a
- * link"): the count of what came in from a shared card's links, which opens From the link, and the card menu. Both show
- * only while the computer lists sharing cards and has not turned it off (`links`).
+ * link"): the count of what came in from a shared card's links, which opens From the link whenever the computer lists
+ * card-link-input, even with sharing turned off, as on the Mac; and the card menu, only while the computer lists sharing
+ * cards and has not turned it off (`links`).
  */
 @Composable
 internal fun CardShareControls(session: PhoneSession, card: PhoneCard, links: PhoneCardLinks.View?, counts: PhoneCardLinks.Counts?) {
-    if (links == null || links.disabled) return
     counts?.let { LinkInputCount(session, card, it) }
-    CardMenuButton(session, card)
+    if (links != null && !links.disabled) CardMenuButton(session, card)
 }
 
 /** The card menu: it asks the computer how the card stands as it opens, then offers Share and, with a link, Copy link. */
