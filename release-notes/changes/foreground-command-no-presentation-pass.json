@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "foreground-command-no-presentation-pass",
+      "kind": "fix",
+      "area": "crewmates",
+      "title": "A crewmate's quick shell commands no longer make the app redo its task views",
+      "body": "Each shell command a crewmate or your first mate ran on this computer made the app recheck every open task for its views, even when the command finished at once and changed nothing. A busy crewmate could set off about one recheck a second. Now only a command that keeps running in the background, and its end, does.",
+      "noPicture": "No screen changes: the app does less work in the background while crewmates run commands.",
+      "noDocsSite": "The docs site does not describe when the app redraws its task views; this fix removes extra work behind them.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

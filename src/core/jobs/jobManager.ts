@@ -374,7 +374,9 @@ export class JobManager {
         this.limited.delete(shellId);
         if (timer) clearTimeout(timer);
         this.jobs.delete(id);
-        this.options.onChange?.();
+        // A command that never became a job changed no job membership, and
+        // each change asks the home for a presentation pass (#2093).
+        if (becameJob) this.options.onChange?.();
         // Only a job has a row. The quit's kill leaves it for the next boot
         // to name, and so does an exit, for its hearer to let go once its
         // owner heard it; a job that finished on its own before the quit's
