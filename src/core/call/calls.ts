@@ -4,7 +4,8 @@ import type { FmEvent } from "@shared/events";
 import type { CallEnd, CallLive, CallStarted } from "@shared/liveVoice";
 import { CALL_SETUP } from "../prompts/liveVoiceCall";
 import { CallBridge, type WorkResult } from "./callBridge";
-import { cardNote } from "./cardNote";
+import { type CallTrace, type CallTraces, NO_TRACES } from "./callTrace";
+import { cardNoteOf } from "./cardNote";
 import { type LiveVoiceModels, NoVoice, type OpenedVoice } from "./liveVoiceModels";
 import type { VoiceEvents, VoiceUsage } from "./voiceSession";
 
@@ -55,6 +56,8 @@ export type CallsOptions = {
     usage: VoiceUsage;
   }): void;
   workWaitMs?: number;
+  /** Where each call writes its start's trace (`callTrace.ts`); none when absent. */
+  traces?: CallTraces;
 };
 
 type Call = {
@@ -63,6 +66,7 @@ type Call = {
   opened?: OpenedVoice;
   cardId?: string;
   bridge: CallBridge;
+  trace: CallTrace;
   timers: Map<string, NodeJS.Timeout>;
   ended: boolean;
   unsubscribe: () => void;
@@ -93,11 +97,13 @@ export class Calls {
 
   async start(input: { cardId?: string }, listener: CallListener): Promise<CallStarted> {
     if (this.call && !this.call.ended) return { started: false, reason: "busy" };
+    const id = randomUUID();
     const call: Call = {
-      id: randomUUID(),
+      id,
       listener,
       ...(input.cardId ? { cardId: input.cardId } : {}),
       bridge: new CallBridge(),
+      trace: (this.options.traces ?? NO_TRACES).open(id),
       timers: new Map(),
       ended: false,
       unsubscribe: () => {},
@@ -117,15 +123,20 @@ export class Calls {
       call.opened.session.close();
       return { started: false, reason: "hung-up" };
     }
-    call.opened.session.setCard(this.note(call.cardId));
+    call.trace.voice(call.opened.model);
+    call.opened.session.setCard(this.note(call, call.cardId));
     listener.hear({ kind: "state", callId: call.id, state: "live" });
+    call.trace.live();
     return { started: true, callId: call.id };
   }
 
   /** A piece of the captain's speech, 16 kHz 16-bit mono as base64. */
   audio(callId: string, pcm: string): void {
     const call = this.current(callId);
-    call?.opened?.session.sendAudio(Buffer.from(pcm, "base64"));
+    if (!call?.opened) return;
+    const piece = Buffer.from(pcm, "base64");
+    call.trace.piece(piece);
+    call.opened.session.sendAudio(piece);
   }
 
   /** The card in front changed, or none is. */
@@ -134,7 +145,7 @@ export class Calls {
     if (!call || call.cardId === cardId) return;
     if (cardId) call.cardId = cardId;
     else delete call.cardId;
-    call.opened?.session.setCard(this.note(cardId));
+    call.opened?.session.setCard(this.note(call, cardId));
   }
 
   /**
@@ -169,13 +180,17 @@ export class Calls {
     for (const timer of call.timers.values()) clearTimeout(timer);
     call.timers.clear();
     call.opened?.session.close();
+    void call.trace.end(reason);
     call.listener.hear({ kind: "state", callId: call.id, state: "ended", ended: reason });
   }
 
-  private note(cardId: string | undefined): string | undefined {
+  private note(call: Call, cardId: string | undefined): string | undefined {
     if (!cardId) return undefined;
     const card = this.options.card(cardId);
-    return card ? cardNote(card) : undefined;
+    if (!card) return undefined;
+    const note = cardNoteOf(card);
+    call.trace.card({ chars: note.chars, sent: note.text.length });
+    return note.text;
   }
 
   private events(call: Call): VoiceEvents {
@@ -188,10 +203,12 @@ export class Calls {
         if (!call.ended) call.listener.hear({ kind: "cut", callId: call.id });
       },
       heard: (text) => {
+        call.trace.words("heard", text);
         if (!call.ended)
           call.listener.hear({ kind: "words", callId: call.id, who: "captain", text });
       },
       said: (text) => {
+        call.trace.words("said", text);
         if (!call.ended)
           call.listener.hear({ kind: "words", callId: call.id, who: "first-mate", text });
       },
@@ -206,6 +223,9 @@ export class Calls {
         });
       },
       closed: (how) => this.finish(call, how === "failed" ? "failed" : "provider-closed"),
+      provider: (event) => call.trace.provider(event),
+      scored: (score) => call.trace.score(score),
+      reopened: (why, fromAudioMs) => call.trace.session(why, fromAudioMs),
     };
   }
 

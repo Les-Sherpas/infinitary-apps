@@ -301,6 +301,22 @@ The provider's transcript of the call stays in the window's memory for captions 
 A call's tokens land in usage with the task id `live-voice-call`, and a test call's with `live-voice-check`, on the account the call used or as Google's model, so both count as other work (`docs/usage.md`).
 Usage holds only what the provider reports: a call's minutes are not recorded, and a provider that reports no tokens, as Grok Voice does, leaves nothing in usage.
 
+### The call-start trace
+
+For the first 20 seconds of each call, and of each session a quiet call opens again, the first mate's computer writes one JSON line per event to `logs/call-traces/call-<start>-<call>.jsonl` (`src/core/call/callTrace.ts`).
+Each line has `ms` since the call or the reopened session started:
+
+- `call`, `voice` (provider and model), `card` (the voice note's length, what was sent and whether `CARD_NOTE_CHARS` cut it) and `live`, when the window was told the call is live and starts opening its microphone;
+- `piece` for each 0.1 s of the person's audio, with its place in the call's audio (`audioMs`) and loudness in dB against full scale (null for digital silence); the first piece starts as the microphone opens and the wake hum starts;
+- `score`, the speech detector's highest chance of speech in the next piece it read, when a quiet call runs;
+- `provider` for each provider event by type, with the audio times it names (`audioStartMs`, `audioEndMs`); audio, transcript and argument deltas are left out;
+- `heard` and `said`, how many words one side's transcript held, timed by its first piece, never the words;
+- `session` when a quiet call reopens, saying why (`speech`, `work` or `move`) and where in the call's audio the new session starts;
+- `end` with why the call ended.
+
+These tell apart why a call's first words go missing: speech already loud in the first pieces was under way before the microphone opened; speech that stops and starts again within about a second, with the words heard split into two turns, is a turn the provider ended at a pause; loudness rising while the detector's score stays low is the microphone's own processing settling.
+A trace never holds words or audio and is never sent anywhere; traces older than 7 days are deleted when a call starts and when the app starts.
+
 ## Stand-ins
 
 `VoiceStandIn` (`src/core/call/voiceStandIn.ts`) answers the realtime protocol and OpenAI's Live one for tests and journeys: it accepts the session, answers typed words by asking for work and speaking, and speaks each work result it is asked to reply to; a test makes it hear (`hears`) or say words of its own.

@@ -29,7 +29,7 @@ source:
   "#dictation":
     "50cb335e9e7c664b"
   "#calls-with-your-first-mate":
-    "0006a0d4f69ac57c"
+    "f3114f95df5d5c2a"
   "#diagnostics-the-one-switch-that-sends-to-us":
     "485c88a310d6adaf"
   "#feedback-you-send":
@@ -177,6 +177,7 @@ Infinitary 每隔幾小時，會從發布版本的地方檢查有沒有更新的
 在你於設定 → **智慧** → **模型** → **即時語音** 中接受該供應商的核准畫面之前，什麼都不會傳送。
 從手機或平板電腦發起的通話，會透過與它其他工作相同的連線，把你的聲音傳到你的電腦（[你的其他電腦和手機](#your-other-computers-and-your-phone)），再由你的電腦轉送出去。
 Infinitary 會把通話中聽到和說出的話以文字保存在你的電腦上，絕不保存聲音。
+為了查明通話開頭為何被截斷，它還會把每次通話前 20 秒的紀錄保存一週：每 0.1 秒的音量、雙方各在何時說話以及字數，但絕不保存話語內容或聲音。
 Gemini 金鑰留在你電腦上的[機密](/zh-hant/secrets/)中，Infinitary 只把它傳送給 Google，用來列出其即時模型和開啟每次通話。
 
 ## 診斷，唯一一個會傳東西給我們的開關 {#diagnostics-the-one-switch-that-sends-to-us}

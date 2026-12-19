@@ -29,7 +29,7 @@ source:
   "#dictation":
     "50cb335e9e7c664b"
   "#calls-with-your-first-mate":
-    "0006a0d4f69ac57c"
+    "f3114f95df5d5c2a"
   "#diagnostics-the-one-switch-that-sends-to-us":
     "485c88a310d6adaf"
   "#feedback-you-send":
@@ -183,6 +183,7 @@ Infinitary는 몇 시간마다 릴리스가 게시되는 곳에서 새 버전이
 설정 → **지능** → **모델** → **실시간 음성**에서 그 제공자의 승인 화면을 수락하기 전까지는 아무것도 가지 않아요.
 휴대폰이나 태블릿에서 건 통화는 그 기기의 다른 작업과 같은 연결로 선장님의 목소리를 컴퓨터에 보내고([다른 컴퓨터와 휴대폰](#your-other-computers-and-your-phone)), 컴퓨터가 이를 넘겨요.
 Infinitary는 통화에서 듣고 말한 내용을 컴퓨터에 텍스트로 남기고, 소리는 절대 보관하지 않아요.
+통화 첫머리가 잘리는 이유를 찾으려고, 각 통화의 처음 20초에 대한 기록도 일주일 동안 남겨요. 0.1초마다의 소리 크기와 각자 언제 말했는지, 단어 수를 남기고, 말한 내용이나 소리는 남기지 않아요.
 Gemini 키는 컴퓨터의 [비밀 정보](/ko/secrets/)에 남고, Infinitary는 실시간 모델 목록을 가져오고 각 통화를 열 때만 이 키를 Google에 보내요.
 
 ## 진단, 저희에게 보내는 단 하나의 스위치 {#diagnostics-the-one-switch-that-sends-to-us}

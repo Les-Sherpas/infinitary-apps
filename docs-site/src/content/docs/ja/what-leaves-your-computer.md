@@ -29,7 +29,7 @@ source:
   "#dictation":
     "50cb335e9e7c664b"
   "#calls-with-your-first-mate":
-    "0006a0d4f69ac57c"
+    "f3114f95df5d5c2a"
   "#diagnostics-the-one-switch-that-sends-to-us":
     "485c88a310d6adaf"
   "#feedback-you-send":
@@ -184,6 +184,7 @@ Infinitary は数時間ごとに、リリースが公開されている場所で
 設定 → **インテリジェンス** → **モデル** → **ライブ音声** でそのプロバイダーの承認画面を受け入れるまで、何も送られません。
 スマートフォンやタブレットからの通話では、あなたの声はほかの作業と同じ接続でコンピューターに送られ（[ほかのコンピューターとスマートフォン](#your-other-computers-and-your-phone)）、コンピューターがそこから先へ送ります。
 Infinitary は、通話で聞き取った言葉と話した言葉を文字としてコンピューターに残し、音声は決して保存しません。
+また、通話の冒頭が途切れる理由を調べるため、各通話の最初の 20 秒の記録を 1 週間残します。0.1 秒ごとの音の大きさと、それぞれがいつ話したか、その語数を残し、言葉そのものや音声は残しません。
 Gemini キーはコンピューターの[シークレット](/ja/secrets/)に残り、Infinitary はライブモデルの一覧を取得するためと各通話を開くためにだけ、それを Google に送ります。
 
 ## 診断：私たちに送る唯一のスイッチ {#diagnostics-the-one-switch-that-sends-to-us}

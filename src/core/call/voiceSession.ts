@@ -5,6 +5,7 @@ import {
   earlierResultNote,
   retoldInstructions,
 } from "../prompts/liveVoiceCall";
+import type { ProviderEvent, Reopened } from "./callTrace";
 
 /**
  * One live voice model's realtime session (docs/live-voice.md): it hears the
@@ -40,6 +41,15 @@ export type VoiceEvents = {
   ending?(): void;
   /** The provider took the captain's turn into the conversation, as a realtime commit says, naming the turn's `item` id. */
   taken?(item?: string): void;
+  /**
+   * An event from the provider, by its type and the audio times it names, for
+   * the call-start trace; audio, transcript and argument deltas are left out.
+   */
+  provider?(event: ProviderEvent): void;
+  /** The speech detector's highest score in the next piece of the person's audio it read. */
+  scored?(score: number): void;
+  /** A quiet call opened a new session, whose audio starts at `fromAudioMs` of the call's. */
+  reopened?(why: Reopened, fromAudioMs: number): void;
 };
 
 /** One side's words on the call, as a new session is told them. */
@@ -378,6 +388,16 @@ export async function openRealtimeVoice(input: {
   socket.on("message", (data) => {
     const message = parse(data);
     if (!message) return;
+    if (typeof message.type === "string" && !message.type.endsWith(".delta"))
+      input.events.provider?.({
+        type: message.type,
+        ...(count(message.audio_start_ms) !== undefined
+          ? { audioStartMs: count(message.audio_start_ms) }
+          : {}),
+        ...(count(message.audio_end_ms) !== undefined
+          ? { audioEndMs: count(message.audio_end_ms) }
+          : {}),
+      });
     switch (message.type) {
       case "response.created":
         responding = true;
@@ -500,6 +520,21 @@ export async function openRealtimeVoice(input: {
 }
 
 /**
+ * What one Gemini message says, as trace types: Gemini names no type, so each
+ * is the field that carries it. Audio and transcripts are left out, as the
+ * realtime deltas are.
+ */
+function geminiEvents(message: Record<string, unknown>): string[] {
+  const content = message.serverContent as Record<string, unknown> | undefined;
+  const types = ["interrupted", "turnComplete", "generationComplete", "waitingForInput"]
+    .filter((field) => content?.[field])
+    .map((field) => `serverContent.${field}`);
+  for (const field of ["toolCall", "toolCallCancellation", "goAway", "sessionResumptionUpdate"])
+    if (message[field] !== undefined) types.push(field);
+  return types;
+}
+
+/**
  * Gemini Live, over Google's bidirectional protocol, opened with a
  * one-session token minted from the person's key inside Secrets, so the key
  * never reaches the session or its address.
@@ -579,6 +614,7 @@ export async function openGeminiVoice(input: {
     const message = parse(data);
     if (!message) return;
     const content = message.serverContent as Record<string, unknown> | undefined;
+    for (const type of geminiEvents(message)) input.events.provider?.({ type });
     if (content) {
       const turn = content.modelTurn as { parts?: unknown[] } | undefined;
       for (const part of turn?.parts ?? []) {

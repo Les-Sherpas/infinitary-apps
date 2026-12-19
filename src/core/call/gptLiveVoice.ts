@@ -11,6 +11,7 @@ import {
 import { HeardTurns, MID_REQUEST_MS } from "./heardTurns";
 import {
   type Carry,
+  count,
   parse,
   REFUSED_SETUP,
   RETOLD_BYTES,
@@ -260,6 +261,13 @@ export async function openGptLiveVoice(input: {
   socket.on("message", (data) => {
     const message = parse(data);
     if (!message || closed) return;
+    if (typeof message.type === "string" && !message.type.endsWith(".delta"))
+      events.provider?.({
+        type: message.type,
+        ...(count(message.offset_ms) !== undefined
+          ? { audioStartMs: count(message.offset_ms) }
+          : {}),
+      });
     switch (message.type) {
       case "session.output_audio.delta": {
         if (typeof message.delta !== "string") break;

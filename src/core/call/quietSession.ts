@@ -1,3 +1,4 @@
+import type { Reopened } from "./callTrace";
 import { OneStream } from "./novaVoice";
 import type { SpeechDetector } from "./speechDetector";
 import {
@@ -139,6 +140,8 @@ export async function openQuietVoice(input: {
   let ending = false;
   let done = false;
   let held: Buffer[] = [];
+  /** All the person's audio the call has had, in bytes. */
+  let heardBytes = 0;
   /**
    * The person's turn the provider has not taken yet, as sent: from `HOLD_MS`
    * before its first word until the provider takes it, the voice answers or
@@ -231,6 +234,9 @@ export async function openQuietVoice(input: {
           unwritten.set(item, place);
         }
       },
+      provider: (event) => {
+        if (live()) events.provider?.(event);
+      },
       // A session that is closing still reports what it cost.
       usage: (usage) => events.usage(usage),
       closed: (how, detail) => {
@@ -265,9 +271,11 @@ export async function openQuietVoice(input: {
   };
 
   /** Opens the next session; meanwhile what is said and sent waits, and then goes to it in order. */
-  const reopen = () => {
+  const reopen = (why: Reopened) => {
     if (done || phase !== "closed") return;
     phase = "opening";
+    const heldBytes = held.reduce((sum, pcm) => sum + pcm.length, 0);
+    events.reopened?.(why, (heardBytes - heldBytes) / ((VOICE_INPUT_RATE * 2) / 1_000));
     line.hold();
     for (const pcm of held) line.send({ kind: "audio", pcm });
     turn = held;
@@ -323,7 +331,7 @@ export async function openQuietVoice(input: {
       const speaking = turnSpeaks ? turn : [];
       sleep();
       held = speaking;
-      reopen();
+      reopen("move");
     }
   }, TICK_MS);
 
@@ -341,6 +349,7 @@ export async function openQuietVoice(input: {
   return {
     sendAudio(pcm) {
       if (done) return;
+      heardBytes += pcm.length;
       if (phase === "closed") {
         held.push(pcm);
         trim(held, HOLD_BYTES);
@@ -352,9 +361,9 @@ export async function openQuietVoice(input: {
       const heard = () => {
         active = spokeAt = Date.now();
         turnSpeaks = true;
-        reopen();
+        reopen("speech");
       };
-      void detector.hears(pcm).then(
+      void detector.hears(pcm, events.scored).then(
         (speech) => {
           if (speech && !done) heard();
         },
@@ -369,19 +378,19 @@ export async function openQuietVoice(input: {
     sendResult(id, result, speak) {
       if (done) return;
       active = Date.now();
-      reopen();
+      reopen("work");
       line.send({ kind: "result", id, result, speak });
     },
     sendText(text) {
       if (done) return;
       active = Date.now();
-      reopen();
+      reopen("work");
       line.send({ kind: "text", text });
     },
     tellEarlier(request, result, speak) {
       if (done) return;
       active = Date.now();
-      reopen();
+      reopen("work");
       line.send({ kind: "earlier", request, result, speak });
     },
     close() {

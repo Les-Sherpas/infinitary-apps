@@ -49,6 +49,26 @@ describe("speech detector", () => {
     expect((first ?? 99) / 10).toBeLessThanOrEqual(2.14);
   });
 
+  // INF-15549: the call-start trace keeps each piece's score, so a sound that
+  // opened a turn can be told from room noise afterwards.
+  it("scores each piece with the highest chance of speech it read: high in words, low in the pause", async () => {
+    const detector = model.detector();
+    const pcm = pcmOf("speech-16k.wav");
+    const scores: number[] = [];
+    for (let at = 0; at < pcm.length; at += PIECE_BYTES) {
+      let score: number | undefined;
+      await detector.hears(pcm.subarray(at, at + PIECE_BYTES), (read) => {
+        score = read;
+      });
+      scores.push(score ?? -1);
+    }
+    // Every full piece is read: 100 ms holds three of the model's 32 ms windows.
+    expect(scores.slice(0, -1).every((score) => score >= 0 && score <= 1)).toBe(true);
+    // Pieces 10 to 18 lie inside the 0.62-2.04 s pause; pieces 1 to 4 inside the first words.
+    expect(Math.max(...scores.slice(10, 19))).toBeLessThan(0.35);
+    expect(Math.max(...scores.slice(1, 5))).toBeGreaterThan(0.5);
+  });
+
   it("hears no speech in a noisy room", async () => {
     expect(await heardPieces(model, pcmOf("room-tone-16k.wav"))).toEqual([]);
   });

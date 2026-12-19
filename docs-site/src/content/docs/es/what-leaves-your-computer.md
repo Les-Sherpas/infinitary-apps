@@ -29,7 +29,7 @@ source:
   "#dictation":
     "50cb335e9e7c664b"
   "#calls-with-your-first-mate":
-    "0006a0d4f69ac57c"
+    "f3114f95df5d5c2a"
   "#diagnostics-the-one-switch-that-sends-to-us":
     "485c88a310d6adaf"
   "#feedback-you-send":
@@ -177,6 +177,7 @@ Elegir un modelo también hace una breve llamada de prueba, que envía palabras 
 No se envía nada hasta que aceptas la pantalla de aprobación de ese proveedor en Configuración → **Inteligencia** → **Modelos** → **Voz en vivo**.
 Una llamada desde tu teléfono o tableta envía tu voz a tu computadora por la misma conexión que el resto de su trabajo ([Tus otras computadoras y tu teléfono](#your-other-computers-and-your-phone)), y tu computadora la reenvía.
 Infinitary guarda como texto en tu computadora las palabras oídas y dichas, y nunca guarda el sonido.
+Durante una semana también guarda una nota de los primeros 20 segundos de cada llamada, para averiguar por qué una llamada empieza cortada: qué tan fuerte fue cada décima de segundo y cuándo habló cada lado, con cuántas palabras pero nunca las palabras ni el sonido.
 Una clave de Gemini se queda en tu computadora, en [Secretos](/es/secrets/), e Infinitary solo la envía a Google, para listar sus modelos en vivo y abrir cada llamada.
 
 ## Diagnósticos, el único interruptor que nos envía algo {#diagnostics-the-one-switch-that-sends-to-us}

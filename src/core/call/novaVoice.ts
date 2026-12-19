@@ -88,6 +88,26 @@ type Piece =
   | { kind: "text"; text: string; reply: boolean }
   | { kind: "result"; id: string; request: string; result: string; reply: boolean };
 
+/** The text Nova sends when the person talked over the voice. */
+const INTERRUPTED = /^\s*\{\s*"interrupted"\s*:\s*true\s*\}\s*$/;
+
+/**
+ * What one Nova event says, as a trace type: its kind, with the role a
+ * content block starts for or the reason it ends. Audio and text are left
+ * out, as the realtime deltas are, except the text that says the voice was cut.
+ */
+function novaEvent(kind: string, body: Record<string, unknown>): string | undefined {
+  if (kind === "audioOutput") return undefined;
+  if (kind === "textOutput")
+    return typeof body.content === "string" && INTERRUPTED.test(body.content)
+      ? "textOutput.interrupted"
+      : undefined;
+  if (kind === "contentStart" && typeof body.role === "string") return `${kind}.${body.role}`;
+  if (kind === "contentEnd" && typeof body.stopReason === "string")
+    return `${kind}.${body.stopReason}`;
+  return kind;
+}
+
 /** One stream: what it is sent, in Nova's order of events. */
 class NovaStream {
   private readonly prompt = randomUUID();
@@ -279,6 +299,8 @@ export async function openNovaVoice(input: {
         if (closed) return;
         const [kind, body] = Object.entries(event)[0] ?? [];
         if (!body) continue;
+        const traced = kind ? novaEvent(kind, body) : undefined;
+        if (traced) events.provider?.({ type: traced });
         if (kind === "contentStart") {
           const fields = parse(body.additionalModelFields ?? "{}");
           blocks.set(body.contentId, {
@@ -288,7 +310,7 @@ export async function openNovaVoice(input: {
         } else if (kind === "textOutput") {
           const text = typeof body.content === "string" ? body.content : "";
           const block = blocks.get(body.contentId);
-          if (/^\s*\{\s*"interrupted"\s*:\s*true\s*\}\s*$/.test(text)) {
+          if (INTERRUPTED.test(text)) {
             voiceUntil = 0;
             events.cut();
           } else if (text && block?.role === "USER") {

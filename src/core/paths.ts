@@ -78,6 +78,8 @@ export type AppPaths = {
   claudeRenewalRecordPath: string;
   /** Each failed try at a direct Mac copy's update on this computer, newest last (`macUpdateFailures.ts`); never sent. */
   updateFailureRecordPath: string;
+  /** The call-start traces on the first mate's computer (`callTrace.ts`), kept a week; never sent. */
+  callTracesDir: string;
   /**
    * The task channel's keys (docs/axi-commands.md, "The channel"): 0700,
    * one 0600 file per task granted a command, emptied each time the app
@@ -213,6 +215,7 @@ export function appPathsFor(userData: string): AppPaths {
     panelLogPath: join(userData, "logs", "panels.log"),
     claudeRenewalRecordPath: join(userData, "logs", "claude-renewals.jsonl"),
     updateFailureRecordPath: join(userData, "logs", "update-failures.jsonl"),
+    callTracesDir: join(userData, "logs", "call-traces"),
     taskChannelDir: join(userData, "task-channel"),
     gitEndpointDir: join(userData, "git-endpoint"),
     phoneDoorDir: join(userData, PHONE_DOOR_FOLDER),

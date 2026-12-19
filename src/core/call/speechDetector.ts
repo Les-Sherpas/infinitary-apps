@@ -44,8 +44,11 @@ type Runtime = {
 
 /** One call's detector: it keeps the model's state between the pieces it reads, in order. */
 export type SpeechDetector = {
-  /** Whether the person speaks anywhere in this piece of 16 kHz 16-bit mono. */
-  hears(pcm: Buffer): Promise<boolean>;
+  /**
+   * Whether the person speaks anywhere in this piece of 16 kHz 16-bit mono;
+   * `scored` gets the highest chance of speech the model read in it.
+   */
+  hears(pcm: Buffer, scored?: (score: number) => void): Promise<boolean>;
 };
 
 /** The loaded model, which gives each call a detector of its own. */
@@ -75,7 +78,8 @@ function detectorOn(runtime: Runtime, session: Session): SpeechDetector {
   let speaking = false;
   let line: Promise<unknown> = Promise.resolve();
 
-  const read = async (pcm: Buffer): Promise<boolean> => {
+  const read = async (pcm: Buffer, scored?: (score: number) => void): Promise<boolean> => {
+    let highest: number | undefined;
     for (let i = 0; i + 1 < pcm.length; i += 2) pending.push(pcm.readInt16LE(i) / 32_768);
     let heard = speaking;
     while (pending.length >= WINDOW) {
@@ -95,17 +99,19 @@ function detectorOn(runtime: Runtime, session: Session): SpeechDetector {
       state = new Float32Array(next);
       context = input.slice(WINDOW);
       const chance = output[0] ?? 0;
+      highest = Math.max(highest ?? 0, chance);
       over = chance >= START ? over + 1 : 0;
       if (!speaking && over >= IN_A_ROW) speaking = true;
       else if (speaking && chance < GO_ON) speaking = false;
       heard ||= speaking;
     }
+    if (highest !== undefined) scored?.(highest);
     return heard;
   };
 
   return {
-    hears(pcm) {
-      const next = line.then(() => read(pcm));
+    hears(pcm, scored) {
+      const next = line.then(() => read(pcm, scored));
       line = next.catch(() => {});
       return next;
     },

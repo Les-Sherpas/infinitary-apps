@@ -1,0 +1,137 @@
+import { mkdtemp, readdir, readFile, rm, stat, utimes, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { callTraces, pieceDb, pruneCallTraces } from "./callTrace";
+
+/**
+ * The call-start trace (INF-15549, from the captain's choice on INF-15531's
+ * card: "Loudness, turn times and word counts, no words"). It names the sound
+ * behind calls that open with a cut-off line: the first 20 s of each call and
+ * of each session a quiet call reopens, kept a week, never words or audio.
+ */
+
+let dir: string;
+beforeEach(async () => {
+  dir = await mkdtemp(join(tmpdir(), "call-trace-"));
+});
+afterEach(async () => {
+  await rm(dir, { recursive: true, force: true });
+});
+
+/** A 0.1 s piece at 16 kHz of a 440 Hz tone at `amplitude` of full scale. */
+function tone(amplitude: number): Buffer {
+  const pcm = Buffer.alloc(3_200);
+  for (let i = 0; i < 1_600; i++)
+    pcm.writeInt16LE(
+      Math.round(amplitude * 32_767 * Math.sin((2 * Math.PI * 440 * i) / 16_000)),
+      i * 2,
+    );
+  return pcm;
+}
+
+async function lines(): Promise<Record<string, unknown>[]> {
+  const [name] = await readdir(dir);
+  if (!name) return [];
+  const text = await readFile(join(dir, name), "utf8");
+  return text
+    .trim()
+    .split("\n")
+    .map((line) => JSON.parse(line) as Record<string, unknown>);
+}
+
+describe("call-start trace", () => {
+  it("keeps loudness, provider events, turn times and word counts, and never the words", async () => {
+    let now = 1_797_659_613_000;
+    const trace = callTraces(dir, () => now).open("6f1c2a9e-0000-4000-8000-000000000000");
+    trace.voice({ provider: "xai", id: "grok-voice-latest" });
+    // Tonight's card: 3,916 characters, cut to 1,200.
+    trace.card({ chars: 3_916, sent: 1_200 });
+    trace.live();
+    now += 100;
+    trace.piece(tone(0.5));
+    trace.score(0.912_345);
+    now += 100;
+    trace.piece(Buffer.alloc(3_200));
+    trace.provider({ type: "input_audio_buffer.speech_started", audioStartMs: 40 });
+    now += 600;
+    trace.words("heard", "Hey,");
+    trace.words("heard", " what's next?");
+    now += 200;
+    trace.provider({ type: "input_audio_buffer.speech_stopped", audioEndMs: 900 });
+    trace.words("said", "Sounds like you got cut off.");
+    trace.words("said", "Go ahead and finish the sentence.");
+    now += 300;
+    await trace.end("hung-up");
+
+    const written = await lines();
+    expect(written).toEqual([
+      { ms: 0, event: "call" },
+      { ms: 0, event: "voice", provider: "xai", model: "grok-voice-latest" },
+      { ms: 0, event: "card", chars: 3_916, sent: 1_200, cut: true },
+      { ms: 0, event: "live" },
+      // A sine at half of full scale has an RMS of 0.5/√2: 20·log10(0.3536) = -9.0 dB.
+      { ms: 100, event: "piece", n: 0, audioMs: 0, db: -9 },
+      { ms: 100, event: "score", n: 0, score: 0.912 },
+      { ms: 200, event: "piece", n: 1, audioMs: 100, db: null },
+      { ms: 200, event: "provider", type: "input_audio_buffer.speech_started", audioStartMs: 40 },
+      { ms: 800, event: "heard", words: 3 },
+      { ms: 1_000, event: "provider", type: "input_audio_buffer.speech_stopped", audioEndMs: 900 },
+      { ms: 1_000, event: "said", words: 12 },
+      { ms: 1_300, event: "end", why: "hung-up" },
+    ]);
+    const [name] = await readdir(dir);
+    const text = await readFile(join(dir, name ?? ""), "utf8");
+    for (const word of ["Hey", "next", "Sounds", "cut off", "sentence"])
+      expect(text).not.toContain(word);
+  });
+
+  it("writes only the first 20 s, and 20 s again from each session a quiet call reopens", async () => {
+    let now = 0;
+    const trace = callTraces(dir, () => now).open("0b7e5c11-0000-4000-8000-000000000000");
+    now = 19_900;
+    trace.provider({ type: "response.created" });
+    now = 20_000;
+    trace.provider({ type: "response.done" });
+    trace.words("heard", "late words");
+    now = 45_000;
+    // 30 s of quiet closed the session; the person spoke 0.5 s before it reopened.
+    trace.session("speech", 44_500);
+    now = 45_300;
+    trace.provider({ type: "session.updated" });
+    now = 65_000;
+    trace.provider({ type: "response.created" });
+    await trace.end("hung-up");
+
+    expect(await lines()).toEqual([
+      { ms: 0, event: "call" },
+      { ms: 19_900, event: "provider", type: "response.created" },
+      { ms: 0, event: "session", why: "speech", callMs: 45_000, fromAudioMs: 44_500 },
+      { ms: 300, event: "provider", type: "session.updated" },
+    ]);
+  });
+
+  it("deletes traces older than a week and keeps newer ones and other logs", async () => {
+    const now = Date.UTC(2026, 11, 19, 6, 0);
+    const day = 24 * 60 * 60_000;
+    const files = {
+      "call-20261211T060000-old.jsonl": now - 8 * day,
+      "call-20261213T060000-new.jsonl": now - 6 * day,
+      "panels.log": now - 30 * day,
+    };
+    for (const [name, at] of Object.entries(files)) {
+      await writeFile(join(dir, name), "{}\n");
+      await utimes(join(dir, name), at / 1_000, at / 1_000);
+    }
+    await pruneCallTraces(dir, now);
+    expect((await readdir(dir)).sort()).toEqual(["call-20261213T060000-new.jsonl", "panels.log"]);
+    expect((await stat(join(dir, "panels.log"))).size).toBe(3);
+  });
+
+  it("reads digital silence as no level and full scale as 0 dB", () => {
+    expect(pieceDb(Buffer.alloc(3_200))).toBeNull();
+    const full = Buffer.alloc(3_200);
+    for (let i = 0; i < 1_600; i++) full.writeInt16LE(i % 2 ? -32_768 : 32_767, i * 2);
+    expect(pieceDb(full)).toBe(0);
+  });
+});
