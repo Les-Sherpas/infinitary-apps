@@ -6519,7 +6519,12 @@
     <string name="settingsDevicesTailscaleOtherTailnet">Em outra rede Tailscale, %3$s. Em outra rede, %1$s não consegue alcançar %2$s.</string>
     <string name="settingsDevicesTailscalePhoneInApp">No Tailscale dentro do Infinitary.</string>
     <string name="settingsDevicesTailscalePhoneTurnOn">Ative no Infinitary em %1$s, na página de %2$s em Ajustes.</string>
+    <string name="settingsDevicesTailscaleSaid">O que o Tailscale disse</string>
     <string name="settingsDevicesTailscaleSignIn">Entrar no Tailscale</string>
+    <string name="settingsDevicesTailscaleSignInUnreachable">Este computador não conseguiu acessar o serviço de login do Tailscale.</string>
+    <string name="settingsDevicesTailscaleSignInUnreachablePlace">%1$s não conseguiu acessar o serviço de login do Tailscale.</string>
+    <string name="settingsDevicesTailscaleSignInWaiting">Aguardando a página de login do Tailscale…</string>
+    <string name="settingsDevicesTailscaleSignInWaitingPlace">Aguardando a página de login do Tailscale para %1$s…</string>
     <string name="settingsDevicesTailscaleSignOut">Sair</string>
     <string name="settingsDevicesTailscaleStarting">Iniciando Tailscale…</string>
     <string name="settingsDevicesTailscaleSwitchLabel">Tailscale integrado</string>

@@ -7170,7 +7170,12 @@
     <string name="settingsDevicesTailscaleOtherTailnet">على شبكة Tailscale أخرى، %3$s. من شبكة أخرى، لا يصل %1$s إلى %2$s.</string>
     <string name="settingsDevicesTailscalePhoneInApp">على Tailscale داخل Infinitary.</string>
     <string name="settingsDevicesTailscalePhoneTurnOn">شغّله في Infinitary على %1$s، في صفحة %2$s ضمن الإعدادات.</string>
+    <string name="settingsDevicesTailscaleSaid">ما قاله Tailscale</string>
     <string name="settingsDevicesTailscaleSignIn">تسجيل الدخول إلى Tailscale</string>
+    <string name="settingsDevicesTailscaleSignInUnreachable">تعذّر على هذا الكمبيوتر الوصول إلى خدمة تسجيل الدخول في Tailscale.</string>
+    <string name="settingsDevicesTailscaleSignInUnreachablePlace">تعذّر على %1$s الوصول إلى خدمة تسجيل الدخول في Tailscale.</string>
+    <string name="settingsDevicesTailscaleSignInWaiting">في انتظار صفحة تسجيل الدخول في Tailscale…</string>
+    <string name="settingsDevicesTailscaleSignInWaitingPlace">في انتظار صفحة تسجيل الدخول في Tailscale لـ %1$s…</string>
     <string name="settingsDevicesTailscaleSignOut">تسجيل الخروج</string>
     <string name="settingsDevicesTailscaleStarting">جارٍ تشغيل Tailscale…</string>
     <string name="settingsDevicesTailscaleSwitchLabel">Tailscale المدمج</string>

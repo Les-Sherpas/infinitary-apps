@@ -5431,7 +5431,12 @@
 "settingsDevicesTailscaleOtherTailnet" = "On another Tailscale network, %3$@. On another network, %1$@ cannot reach %2$@.";
 "settingsDevicesTailscalePhoneInApp" = "On Tailscale in Infinitary.";
 "settingsDevicesTailscalePhoneTurnOn" = "Turn it on in Infinitary on %1$@, on the page for %2$@ in Settings.";
+"settingsDevicesTailscaleSaid" = "What Tailscale said";
 "settingsDevicesTailscaleSignIn" = "Sign in to Tailscale";
+"settingsDevicesTailscaleSignInUnreachable" = "This computer could not reach Tailscale's sign-in service.";
+"settingsDevicesTailscaleSignInUnreachablePlace" = "%1$@ could not reach Tailscale's sign-in service.";
+"settingsDevicesTailscaleSignInWaiting" = "Waiting for Tailscale's sign-in page…";
+"settingsDevicesTailscaleSignInWaitingPlace" = "Waiting for Tailscale's sign-in page for %1$@…";
 "settingsDevicesTailscaleSignOut" = "Sign out";
 "settingsDevicesTailscaleStarting" = "Starting Tailscale…";
 "settingsDevicesTailscaleSwitchLabel" = "Built-in Tailscale";

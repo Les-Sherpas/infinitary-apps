@@ -53,6 +53,8 @@
     "tests/fixtures/oversized-card/**/*.ts",
     // The key table with lists that the Settings rows test draws.
     "tests/fixtures/policyListRules.ts",
+    // Real built-in Tailscale helper lines the Devices rows test draws from.
+    "tests/fixtures/tailscale-status/**/*.ts",
     "tests/fixtures/personal/**/*.ts",
     "tests/fixtures/personal/**/*.tsx",
     "tests/fixtures/phone-panels/**/*.ts",

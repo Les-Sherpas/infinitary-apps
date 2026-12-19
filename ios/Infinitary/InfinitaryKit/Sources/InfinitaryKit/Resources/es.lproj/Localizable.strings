@@ -5431,7 +5431,12 @@
 "settingsDevicesTailscaleOtherTailnet" = "En otra red de Tailscale, %3$@. Desde otra red, %1$@ no puede llegar a %2$@.";
 "settingsDevicesTailscalePhoneInApp" = "En Tailscale dentro de Infinitary.";
 "settingsDevicesTailscalePhoneTurnOn" = "Actívalo en Infinitary en %1$@, en la página de %2$@ en Configuración.";
+"settingsDevicesTailscaleSaid" = "Lo que dijo Tailscale";
 "settingsDevicesTailscaleSignIn" = "Iniciar sesión en Tailscale";
+"settingsDevicesTailscaleSignInUnreachable" = "Este equipo no pudo conectar con el servicio de inicio de sesión de Tailscale.";
+"settingsDevicesTailscaleSignInUnreachablePlace" = "%1$@ no pudo conectar con el servicio de inicio de sesión de Tailscale.";
+"settingsDevicesTailscaleSignInWaiting" = "Esperando la página de inicio de sesión de Tailscale…";
+"settingsDevicesTailscaleSignInWaitingPlace" = "Esperando la página de inicio de sesión de Tailscale para %1$@…";
 "settingsDevicesTailscaleSignOut" = "Cerrar sesión";
 "settingsDevicesTailscaleStarting" = "Iniciando Tailscale…";
 "settingsDevicesTailscaleSwitchLabel" = "Tailscale integrado";

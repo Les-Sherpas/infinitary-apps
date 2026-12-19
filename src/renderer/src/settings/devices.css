@@ -77,6 +77,35 @@
   margin-block-start: 6px;
 }
 
+/* Tailscale's own words behind a sign-in that never got its page
+   (components/devices/DevicesTab, "Built-in Tailscale on a row"). */
+.fm-devices-tailscale-said {
+  margin-block-start: 6px;
+  font-size: var(--text-sm);
+  color: var(--fg-2);
+}
+
+.fm-devices-tailscale-said summary {
+  cursor: pointer;
+  inline-size: fit-content;
+}
+
+.fm-devices-tailscale-said summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: var(--space-1);
+  border-radius: var(--radius-s);
+}
+
+.fm-devices-tailscale-said-words {
+  display: block;
+  margin-block-start: 4px;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--fg-3);
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
 .fm-devices-tailscale-warn {
   display: flex;
   flex-wrap: wrap;

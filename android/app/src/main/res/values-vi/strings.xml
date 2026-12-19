@@ -6085,7 +6085,12 @@
     <string name="settingsDevicesTailscaleOtherTailnet">Đang ở mạng Tailscale khác, %3$s. Ở mạng khác, %1$s không thể kết nối tới %2$s.</string>
     <string name="settingsDevicesTailscalePhoneInApp">Đang dùng Tailscale trong Infinitary.</string>
     <string name="settingsDevicesTailscalePhoneTurnOn">Hãy bật trong Infinitary trên %1$s, ở trang %2$s trong Cài đặt.</string>
+    <string name="settingsDevicesTailscaleSaid">Thông báo từ Tailscale</string>
     <string name="settingsDevicesTailscaleSignIn">Đăng nhập Tailscale</string>
+    <string name="settingsDevicesTailscaleSignInUnreachable">Máy tính này không kết nối được với dịch vụ đăng nhập của Tailscale.</string>
+    <string name="settingsDevicesTailscaleSignInUnreachablePlace">%1$s không kết nối được với dịch vụ đăng nhập của Tailscale.</string>
+    <string name="settingsDevicesTailscaleSignInWaiting">Đang chờ trang đăng nhập của Tailscale…</string>
+    <string name="settingsDevicesTailscaleSignInWaitingPlace">Đang chờ trang đăng nhập của Tailscale cho %1$s…</string>
     <string name="settingsDevicesTailscaleSignOut">Đăng xuất</string>
     <string name="settingsDevicesTailscaleStarting">Đang khởi động Tailscale…</string>
     <string name="settingsDevicesTailscaleSwitchLabel">Tailscale tích hợp</string>

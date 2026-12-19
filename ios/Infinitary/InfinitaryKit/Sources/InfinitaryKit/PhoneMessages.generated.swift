@@ -5653,7 +5653,12 @@ public enum PhoneMessages {
     public static func `settingsDevicesTailscaleOtherTailnet`(`device`: String, `home`: String, `tailnet`: String) -> String { PhoneWords.format("settingsDevicesTailscaleOtherTailnet", [`device`, `home`, `tailnet`]) }
     public static func `settingsDevicesTailscalePhoneInApp`() -> String { PhoneWords.format("settingsDevicesTailscalePhoneInApp", []) }
     public static func `settingsDevicesTailscalePhoneTurnOn`(`device`: String, `home`: String) -> String { PhoneWords.format("settingsDevicesTailscalePhoneTurnOn", [`device`, `home`]) }
+    public static func `settingsDevicesTailscaleSaid`() -> String { PhoneWords.format("settingsDevicesTailscaleSaid", []) }
     public static func `settingsDevicesTailscaleSignIn`() -> String { PhoneWords.format("settingsDevicesTailscaleSignIn", []) }
+    public static func `settingsDevicesTailscaleSignInUnreachable`() -> String { PhoneWords.format("settingsDevicesTailscaleSignInUnreachable", []) }
+    public static func `settingsDevicesTailscaleSignInUnreachablePlace`(`place`: String) -> String { PhoneWords.format("settingsDevicesTailscaleSignInUnreachablePlace", [`place`]) }
+    public static func `settingsDevicesTailscaleSignInWaiting`() -> String { PhoneWords.format("settingsDevicesTailscaleSignInWaiting", []) }
+    public static func `settingsDevicesTailscaleSignInWaitingPlace`(`place`: String) -> String { PhoneWords.format("settingsDevicesTailscaleSignInWaitingPlace", [`place`]) }
     public static func `settingsDevicesTailscaleSignOut`() -> String { PhoneWords.format("settingsDevicesTailscaleSignOut", []) }
     public static func `settingsDevicesTailscaleStarting`() -> String { PhoneWords.format("settingsDevicesTailscaleStarting", []) }
     public static func `settingsDevicesTailscaleSwitchLabel`() -> String { PhoneWords.format("settingsDevicesTailscaleSwitchLabel", []) }
@@ -13951,7 +13956,12 @@ extension PhoneWords {
         "settingsDevicesTailscaleOtherTailnet": ["device", "home", "tailnet"],
         "settingsDevicesTailscalePhoneInApp": [],
         "settingsDevicesTailscalePhoneTurnOn": ["device", "home"],
+        "settingsDevicesTailscaleSaid": [],
         "settingsDevicesTailscaleSignIn": [],
+        "settingsDevicesTailscaleSignInUnreachable": [],
+        "settingsDevicesTailscaleSignInUnreachablePlace": ["place"],
+        "settingsDevicesTailscaleSignInWaiting": [],
+        "settingsDevicesTailscaleSignInWaitingPlace": ["place"],
         "settingsDevicesTailscaleSignOut": [],
         "settingsDevicesTailscaleStarting": [],
         "settingsDevicesTailscaleSwitchLabel": [],

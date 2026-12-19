@@ -6302,7 +6302,12 @@
     <string name="settingsDevicesTailscaleOtherTailnet">On another Tailscale network, %3$s. On another network, %1$s cannot reach %2$s.</string>
     <string name="settingsDevicesTailscalePhoneInApp">On Tailscale in Infinitary.</string>
     <string name="settingsDevicesTailscalePhoneTurnOn">Turn it on in Infinitary on %1$s, on the page for %2$s in Settings.</string>
+    <string name="settingsDevicesTailscaleSaid">What Tailscale said</string>
     <string name="settingsDevicesTailscaleSignIn">Sign in to Tailscale</string>
+    <string name="settingsDevicesTailscaleSignInUnreachable">This computer could not reach Tailscale\'s sign-in service.</string>
+    <string name="settingsDevicesTailscaleSignInUnreachablePlace">%1$s could not reach Tailscale\'s sign-in service.</string>
+    <string name="settingsDevicesTailscaleSignInWaiting">Waiting for Tailscale\'s sign-in page…</string>
+    <string name="settingsDevicesTailscaleSignInWaitingPlace">Waiting for Tailscale\'s sign-in page for %1$s…</string>
     <string name="settingsDevicesTailscaleSignOut">Sign out</string>
     <string name="settingsDevicesTailscaleStarting">Starting Tailscale…</string>
     <string name="settingsDevicesTailscaleSwitchLabel">Built-in Tailscale</string>

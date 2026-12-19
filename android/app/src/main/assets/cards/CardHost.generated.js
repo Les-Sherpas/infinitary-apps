@@ -161450,6 +161450,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Turn it on in Infinitary on ${device}, on the page for ${home} in Settings.`;
   }
+  function settingsDevicesTailscaleSaid() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ما قاله Tailscale`;
+      case "de":
+        return `Was Tailscale gemeldet hat`;
+      case "es":
+        return `Lo que dijo Tailscale`;
+      case "fr":
+        return `Ce qu’a dit Tailscale`;
+      case "ja":
+        return `Tailscale からのメッセージ`;
+      case "ko":
+        return `Tailscale 메시지`;
+      case "pl":
+        return `Co zgłosił Tailscale`;
+      case "pt-BR":
+        return `O que o Tailscale disse`;
+      case "ru":
+        return `Что сообщил Tailscale`;
+      case "vi":
+        return `Thông báo từ Tailscale`;
+      case "zh-Hans":
+        return `Tailscale 的提示`;
+      case "zh-Hant":
+        return `Tailscale 的訊息`;
+      case "en-XA":
+        return `[Ŵĥáţ Ţáîļšçáļé šáîð ~~~~~~~]`;
+      case "ar-XB":
+        return `‮What Tailscale said‬`;
+    }
+    return `What Tailscale said`;
+  }
   function settingsDevicesTailscaleSignIn() {
     switch (currentLanguage()) {
       case "ar":
@@ -161482,6 +161515,140 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Sign in to Tailscale‬`;
     }
     return `Sign in to Tailscale`;
+  }
+  function settingsDevicesTailscaleSignInUnreachable() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر على هذا الكمبيوتر الوصول إلى خدمة تسجيل الدخول في Tailscale.`;
+      case "de":
+        return `Dieser Computer konnte den Anmeldedienst von Tailscale nicht erreichen.`;
+      case "es":
+        return `Este equipo no pudo conectar con el servicio de inicio de sesión de Tailscale.`;
+      case "fr":
+        return `Cet ordinateur n’a pas pu joindre le service de connexion de Tailscale.`;
+      case "ja":
+        return `このコンピューターは Tailscale のサインインサービスに接続できませんでした。`;
+      case "ko":
+        return `이 컴퓨터가 Tailscale 로그인 서비스에 연결하지 못했습니다.`;
+      case "pl":
+        return `Ten komputer nie mógł połączyć się z usługą logowania Tailscale.`;
+      case "pt-BR":
+        return `Este computador não conseguiu acessar o serviço de login do Tailscale.`;
+      case "ru":
+        return `Этому компьютеру не удалось связаться со службой входа Tailscale.`;
+      case "vi":
+        return `Máy tính này không kết nối được với dịch vụ đăng nhập của Tailscale.`;
+      case "zh-Hans":
+        return `此电脑无法连接 Tailscale 的登录服务。`;
+      case "zh-Hant":
+        return `這台電腦無法連線到 Tailscale 的登入服務。`;
+      case "en-XA":
+        return `[Ţĥîš çöɱþûţéŕ çöûļð ñöţ ŕéáçĥ Ţáîļšçáļé'š šîĝñ-îñ šéŕṽîçé. ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This computer could not reach Tailscale's sign-in service.‬`;
+    }
+    return `This computer could not reach Tailscale's sign-in service.`;
+  }
+  function settingsDevicesTailscaleSignInUnreachablePlace(input2) {
+    const place = input2.place;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر على ${place} الوصول إلى خدمة تسجيل الدخول في Tailscale.`;
+      case "de":
+        return `${place} konnte den Anmeldedienst von Tailscale nicht erreichen.`;
+      case "es":
+        return `${place} no pudo conectar con el servicio de inicio de sesión de Tailscale.`;
+      case "fr":
+        return `${place} n’a pas pu joindre le service de connexion de Tailscale.`;
+      case "ja":
+        return `${place}は Tailscale のサインインサービスに接続できませんでした。`;
+      case "ko":
+        return `${place}이(가) Tailscale 로그인 서비스에 연결하지 못했습니다.`;
+      case "pl":
+        return `Komputer ${place} nie mógł połączyć się z usługą logowania Tailscale.`;
+      case "pt-BR":
+        return `${place} não conseguiu acessar o serviço de login do Tailscale.`;
+      case "ru":
+        return `Компьютеру ${place} не удалось связаться со службой входа Tailscale.`;
+      case "vi":
+        return `${place} không kết nối được với dịch vụ đăng nhập của Tailscale.`;
+      case "zh-Hans":
+        return `${place} 无法连接 Tailscale 的登录服务。`;
+      case "zh-Hant":
+        return `${place} 無法連線到 Tailscale 的登入服務。`;
+      case "en-XA":
+        return `[${place} çöûļð ñöţ ŕéáçĥ Ţáîļšçáļé'š šîĝñ-îñ šéŕṽîçé. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${place}‮ could not reach Tailscale's sign-in service.‬`;
+    }
+    return `${place} could not reach Tailscale's sign-in service.`;
+  }
+  function settingsDevicesTailscaleSignInWaiting() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `في انتظار صفحة تسجيل الدخول في Tailscale…`;
+      case "de":
+        return `Warte auf die Anmeldeseite von Tailscale…`;
+      case "es":
+        return `Esperando la página de inicio de sesión de Tailscale…`;
+      case "fr":
+        return `En attente de la page de connexion de Tailscale…`;
+      case "ja":
+        return `Tailscale のサインインページを待っています…`;
+      case "ko":
+        return `Tailscale 로그인 페이지를 기다리는 중…`;
+      case "pl":
+        return `Oczekiwanie na stronę logowania Tailscale…`;
+      case "pt-BR":
+        return `Aguardando a página de login do Tailscale…`;
+      case "ru":
+        return `Ожидание страницы входа Tailscale…`;
+      case "vi":
+        return `Đang chờ trang đăng nhập của Tailscale…`;
+      case "zh-Hans":
+        return `正在等待 Tailscale 的登录页面…`;
+      case "zh-Hant":
+        return `正在等待 Tailscale 的登入頁面…`;
+      case "en-XA":
+        return `[Ŵáîţîñĝ ƒöŕ Ţáîļšçáļé'š šîĝñ-îñ þáĝé… ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting for Tailscale's sign-in page…‬`;
+    }
+    return `Waiting for Tailscale's sign-in page…`;
+  }
+  function settingsDevicesTailscaleSignInWaitingPlace(input2) {
+    const place = input2.place;
+    switch (currentLanguage()) {
+      case "ar":
+        return `في انتظار صفحة تسجيل الدخول في Tailscale لـ ${place}…`;
+      case "de":
+        return `Warte auf die Anmeldeseite von Tailscale für ${place}…`;
+      case "es":
+        return `Esperando la página de inicio de sesión de Tailscale para ${place}…`;
+      case "fr":
+        return `En attente de la page de connexion de Tailscale pour ${place}…`;
+      case "ja":
+        return `${place}の Tailscale サインインページを待っています…`;
+      case "ko":
+        return `${place}의 Tailscale 로그인 페이지를 기다리는 중…`;
+      case "pl":
+        return `Oczekiwanie na stronę logowania Tailscale dla komputera ${place}…`;
+      case "pt-BR":
+        return `Aguardando a página de login do Tailscale para ${place}…`;
+      case "ru":
+        return `Ожидание страницы входа Tailscale для компьютера ${place}…`;
+      case "vi":
+        return `Đang chờ trang đăng nhập của Tailscale cho ${place}…`;
+      case "zh-Hans":
+        return `正在等待 ${place} 的 Tailscale 登录页面…`;
+      case "zh-Hant":
+        return `正在等待 ${place} 的 Tailscale 登入頁面…`;
+      case "en-XA":
+        return `[Ŵáîţîñĝ ƒöŕ Ţáîļšçáļé'š šîĝñ-îñ þáĝé ƒöŕ ${place}… ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting for Tailscale's sign-in page for ‬${place}‮…‬`;
+    }
+    return `Waiting for Tailscale's sign-in page for ${place}…`;
   }
   function settingsDevicesTailscaleSignOut() {
     switch (currentLanguage()) {
@@ -259930,7 +260097,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsDevicesTailscaleOtherTailnet,
     settingsDevicesTailscalePhoneInApp,
     settingsDevicesTailscalePhoneTurnOn,
+    settingsDevicesTailscaleSaid,
     settingsDevicesTailscaleSignIn,
+    settingsDevicesTailscaleSignInUnreachable,
+    settingsDevicesTailscaleSignInUnreachablePlace,
+    settingsDevicesTailscaleSignInWaiting,
+    settingsDevicesTailscaleSignInWaitingPlace,
     settingsDevicesTailscaleSignOut,
     settingsDevicesTailscaleStarting,
     settingsDevicesTailscaleSwitchLabel,
@@ -266839,7 +267011,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsDevicesTailscaleOtherTailnet": ["device", "home", "tailnet"],
     "settingsDevicesTailscalePhoneInApp": [],
     "settingsDevicesTailscalePhoneTurnOn": ["device", "home"],
+    "settingsDevicesTailscaleSaid": [],
     "settingsDevicesTailscaleSignIn": [],
+    "settingsDevicesTailscaleSignInUnreachable": [],
+    "settingsDevicesTailscaleSignInUnreachablePlace": ["place"],
+    "settingsDevicesTailscaleSignInWaiting": [],
+    "settingsDevicesTailscaleSignInWaitingPlace": ["place"],
     "settingsDevicesTailscaleSignOut": [],
     "settingsDevicesTailscaleStarting": [],
     "settingsDevicesTailscaleSwitchLabel": [],
@@ -284467,6 +284644,12 @@ ${startersHtml()}`;
     magicDnsEnabled: boolean().optional(),
     httpsEnabled: boolean().optional(),
     certDomains: array(string().max(255)).max(8).optional(),
+    /**
+     * Why it is not running: the helper's own failure while `state` is `error`, or,
+     * while `state` is `needs-login` with no `authUrl`, Tailscale's last
+     * sign-in error, such as its sign-in service refusing the connection.
+     * Carried in this field a computer on an older version already reads.
+     */
     error: string().max(500).optional()
   });
   strictObject({

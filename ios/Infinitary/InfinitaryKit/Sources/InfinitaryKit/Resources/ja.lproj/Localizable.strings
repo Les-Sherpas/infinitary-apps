@@ -5431,7 +5431,12 @@
 "settingsDevicesTailscaleOtherTailnet" = "別のTailscaleネットワーク（%3$@）に参加しています。別のネットワークからは、%1$@は%2$@に接続できません。";
 "settingsDevicesTailscalePhoneInApp" = "InfinitaryでTailscaleに参加しています。";
 "settingsDevicesTailscalePhoneTurnOn" = "%1$@のInfinitaryで、設定の%2$@のページからオンにしてください。";
+"settingsDevicesTailscaleSaid" = "Tailscale からのメッセージ";
 "settingsDevicesTailscaleSignIn" = "Tailscale にサインイン";
+"settingsDevicesTailscaleSignInUnreachable" = "このコンピューターは Tailscale のサインインサービスに接続できませんでした。";
+"settingsDevicesTailscaleSignInUnreachablePlace" = "%1$@は Tailscale のサインインサービスに接続できませんでした。";
+"settingsDevicesTailscaleSignInWaiting" = "Tailscale のサインインページを待っています…";
+"settingsDevicesTailscaleSignInWaitingPlace" = "%1$@の Tailscale サインインページを待っています…";
 "settingsDevicesTailscaleSignOut" = "サインアウト";
 "settingsDevicesTailscaleStarting" = "Tailscale を起動中…";
 "settingsDevicesTailscaleSwitchLabel" = "内蔵 Tailscale";

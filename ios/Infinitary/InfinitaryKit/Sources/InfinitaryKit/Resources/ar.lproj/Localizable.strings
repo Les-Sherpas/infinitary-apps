@@ -5431,7 +5431,12 @@
 "settingsDevicesTailscaleOtherTailnet" = "على شبكة Tailscale أخرى، %3$@. من شبكة أخرى، لا يصل %1$@ إلى %2$@.";
 "settingsDevicesTailscalePhoneInApp" = "على Tailscale داخل Infinitary.";
 "settingsDevicesTailscalePhoneTurnOn" = "شغّله في Infinitary على %1$@، في صفحة %2$@ ضمن الإعدادات.";
+"settingsDevicesTailscaleSaid" = "ما قاله Tailscale";
 "settingsDevicesTailscaleSignIn" = "تسجيل الدخول إلى Tailscale";
+"settingsDevicesTailscaleSignInUnreachable" = "تعذّر على هذا الكمبيوتر الوصول إلى خدمة تسجيل الدخول في Tailscale.";
+"settingsDevicesTailscaleSignInUnreachablePlace" = "تعذّر على %1$@ الوصول إلى خدمة تسجيل الدخول في Tailscale.";
+"settingsDevicesTailscaleSignInWaiting" = "في انتظار صفحة تسجيل الدخول في Tailscale…";
+"settingsDevicesTailscaleSignInWaitingPlace" = "في انتظار صفحة تسجيل الدخول في Tailscale لـ %1$@…";
 "settingsDevicesTailscaleSignOut" = "تسجيل الخروج";
 "settingsDevicesTailscaleStarting" = "جارٍ تشغيل Tailscale…";
 "settingsDevicesTailscaleSwitchLabel" = "Tailscale المدمج";

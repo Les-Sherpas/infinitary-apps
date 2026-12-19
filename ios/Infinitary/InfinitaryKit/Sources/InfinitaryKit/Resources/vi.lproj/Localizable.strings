@@ -5431,7 +5431,12 @@
 "settingsDevicesTailscaleOtherTailnet" = "Đang ở mạng Tailscale khác, %3$@. Ở mạng khác, %1$@ không thể kết nối tới %2$@.";
 "settingsDevicesTailscalePhoneInApp" = "Đang dùng Tailscale trong Infinitary.";
 "settingsDevicesTailscalePhoneTurnOn" = "Hãy bật trong Infinitary trên %1$@, ở trang %2$@ trong Cài đặt.";
+"settingsDevicesTailscaleSaid" = "Thông báo từ Tailscale";
 "settingsDevicesTailscaleSignIn" = "Đăng nhập Tailscale";
+"settingsDevicesTailscaleSignInUnreachable" = "Máy tính này không kết nối được với dịch vụ đăng nhập của Tailscale.";
+"settingsDevicesTailscaleSignInUnreachablePlace" = "%1$@ không kết nối được với dịch vụ đăng nhập của Tailscale.";
+"settingsDevicesTailscaleSignInWaiting" = "Đang chờ trang đăng nhập của Tailscale…";
+"settingsDevicesTailscaleSignInWaitingPlace" = "Đang chờ trang đăng nhập của Tailscale cho %1$@…";
 "settingsDevicesTailscaleSignOut" = "Đăng xuất";
 "settingsDevicesTailscaleStarting" = "Đang khởi động Tailscale…";
 "settingsDevicesTailscaleSwitchLabel" = "Tailscale tích hợp";

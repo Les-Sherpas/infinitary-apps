@@ -5431,7 +5431,12 @@
 "settingsDevicesTailscaleOtherTailnet" = "В другой сети Tailscale: %3$@. Из другой сети %1$@ не сможет подключиться: %2$@ будет недоступен.";
 "settingsDevicesTailscalePhoneInApp" = "В Tailscale в Infinitary.";
 "settingsDevicesTailscalePhoneTurnOn" = "Включите его в Infinitary на устройстве %1$@: в Настройках откройте страницу «%2$@».";
+"settingsDevicesTailscaleSaid" = "Что сообщил Tailscale";
 "settingsDevicesTailscaleSignIn" = "Войти в Tailscale";
+"settingsDevicesTailscaleSignInUnreachable" = "Этому компьютеру не удалось связаться со службой входа Tailscale.";
+"settingsDevicesTailscaleSignInUnreachablePlace" = "Компьютеру %1$@ не удалось связаться со службой входа Tailscale.";
+"settingsDevicesTailscaleSignInWaiting" = "Ожидание страницы входа Tailscale…";
+"settingsDevicesTailscaleSignInWaitingPlace" = "Ожидание страницы входа Tailscale для компьютера %1$@…";
 "settingsDevicesTailscaleSignOut" = "Выйти";
 "settingsDevicesTailscaleStarting" = "Запуск Tailscale…";
 "settingsDevicesTailscaleSwitchLabel" = "Встроенный Tailscale";

@@ -33,6 +33,12 @@ export const tailscaleStatusSchema = z.strictObject({
   magicDnsEnabled: z.boolean().optional(),
   httpsEnabled: z.boolean().optional(),
   certDomains: z.array(z.string().max(255)).max(8).optional(),
+  /**
+   * Why it is not running: the helper's own failure while `state` is `error`, or,
+   * while `state` is `needs-login` with no `authUrl`, Tailscale's last
+   * sign-in error, such as its sign-in service refusing the connection.
+   * Carried in this field a computer on an older version already reads.
+   */
   error: z.string().max(500).optional(),
 });
 export type TailscaleStatus = z.infer<typeof tailscaleStatusSchema>;

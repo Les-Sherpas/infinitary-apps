@@ -385,6 +385,10 @@ export function DeviceRow({
               switchLabel={m.settingsDevicesTailscaleSwitchOnPlace({ place: label })}
               offSummary={m.settingsDevicesTailscaleOffPlace({ place: label })}
               needsLoginSummary={m.settingsDevicesTailscaleNeedsLoginPlace({ place: label })}
+              waitingSummary={m.settingsDevicesTailscaleSignInWaitingPlace({ place: label })}
+              unreachableSummary={m.settingsDevicesTailscaleSignInUnreachablePlace({
+                place: label,
+              })}
               unavailableSummary={
                 peerTailscale.needsUpdate
                   ? m.settingsDevicesTailscaleNeedsUpdatePlace({ place: label })

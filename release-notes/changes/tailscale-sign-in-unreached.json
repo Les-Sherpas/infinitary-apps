@@ -1,0 +1,18 @@
+{
+  "entries": [
+    {
+      "id": "tailscale-sign-in-unreached",
+      "kind": "fix",
+      "area": "devices",
+      "title": "Built-in Tailscale says why its sign-in page has not come",
+      "body": "When you turn on built-in Tailscale and its sign-in page has not come yet, Settings -> Devices now says it is waiting for that page. If the computer cannot reach Tailscale's sign-in service, the row says so, shows what Tailscale said under What Tailscale said, and offers Try again. Before, the row asked you to sign in on Tailscale's page with nothing to press.",
+      "picture": {
+        "dark": "tailscale-sign-in-unreached-dark.webp",
+        "light": "tailscale-sign-in-unreached-light.webp",
+        "alt": "Settings -> Devices with the Tailscale row saying this computer could not reach Tailscale's sign-in service, What Tailscale said opened on a connection refused error, and a Try again button"
+      },
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

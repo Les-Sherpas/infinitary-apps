@@ -137,6 +137,7 @@ type HelperEvent = {
   magicDnsEnabled?: boolean;
   httpsEnabled?: boolean;
   certDomains?: string[];
+  loginError?: string;
   domain?: string;
   certPem?: string;
   keyPem?: string;
@@ -930,6 +931,8 @@ export class TailscaleService {
         ...(Array.isArray(ev.certDomains) && ev.certDomains.length > 0
           ? { certDomains: ev.certDomains.slice(0, 8) }
           : {}),
+        // Tailscale's words, which the status schema bounds at 500 characters.
+        ...(ev.loginError ? { error: ev.loginError.slice(0, 500) } : {}),
       });
     } else if (ev.event === "error" && ev.message && this.current.enabled) {
       this.updateStatus({

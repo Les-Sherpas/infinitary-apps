@@ -6736,7 +6736,12 @@
     <string name="settingsDevicesTailscaleOtherTailnet">W innej sieci Tailscale: %3$s. Z innej sieci urządzenie %1$s nie połączy się z komputerem %2$s.</string>
     <string name="settingsDevicesTailscalePhoneInApp">W sieci Tailscale przez Infinitary.</string>
     <string name="settingsDevicesTailscalePhoneTurnOn">Włącz go w Infinitary na urządzeniu %1$s, na stronie komputera %2$s w Ustawieniach.</string>
+    <string name="settingsDevicesTailscaleSaid">Co zgłosił Tailscale</string>
     <string name="settingsDevicesTailscaleSignIn">Zaloguj się do Tailscale</string>
+    <string name="settingsDevicesTailscaleSignInUnreachable">Ten komputer nie mógł połączyć się z usługą logowania Tailscale.</string>
+    <string name="settingsDevicesTailscaleSignInUnreachablePlace">Komputer %1$s nie mógł połączyć się z usługą logowania Tailscale.</string>
+    <string name="settingsDevicesTailscaleSignInWaiting">Oczekiwanie na stronę logowania Tailscale…</string>
+    <string name="settingsDevicesTailscaleSignInWaitingPlace">Oczekiwanie na stronę logowania Tailscale dla komputera %1$s…</string>
     <string name="settingsDevicesTailscaleSignOut">Wyloguj się</string>
     <string name="settingsDevicesTailscaleStarting">Uruchamianie Tailscale…</string>
     <string name="settingsDevicesTailscaleSwitchLabel">Wbudowany Tailscale</string>

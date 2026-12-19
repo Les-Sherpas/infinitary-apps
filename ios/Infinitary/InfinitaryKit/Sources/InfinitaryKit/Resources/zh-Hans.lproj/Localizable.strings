@@ -5431,7 +5431,12 @@
 "settingsDevicesTailscaleOtherTailnet" = "在另一个 Tailscale 网络 %3$@ 上。在其他网络中，%1$@ 无法连接 %2$@。";
 "settingsDevicesTailscalePhoneInApp" = "在 Infinitary 中使用 Tailscale。";
 "settingsDevicesTailscalePhoneTurnOn" = "请在 %1$@ 上的 Infinitary 中打开它：设置里 %2$@ 的页面。";
+"settingsDevicesTailscaleSaid" = "Tailscale 的提示";
 "settingsDevicesTailscaleSignIn" = "登录 Tailscale";
+"settingsDevicesTailscaleSignInUnreachable" = "此电脑无法连接 Tailscale 的登录服务。";
+"settingsDevicesTailscaleSignInUnreachablePlace" = "%1$@ 无法连接 Tailscale 的登录服务。";
+"settingsDevicesTailscaleSignInWaiting" = "正在等待 Tailscale 的登录页面…";
+"settingsDevicesTailscaleSignInWaitingPlace" = "正在等待 %1$@ 的 Tailscale 登录页面…";
 "settingsDevicesTailscaleSignOut" = "退出登录";
 "settingsDevicesTailscaleStarting" = "正在启动 Tailscale…";
 "settingsDevicesTailscaleSwitchLabel" = "内置 Tailscale";

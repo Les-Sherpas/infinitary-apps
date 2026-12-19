@@ -6519,7 +6519,12 @@
     <string name="settingsDevicesTailscaleOtherTailnet">Sur un autre réseau Tailscale, %3$s. Depuis un autre réseau, %1$s ne peut pas joindre %2$s.</string>
     <string name="settingsDevicesTailscalePhoneInApp">Sur Tailscale dans Infinitary.</string>
     <string name="settingsDevicesTailscalePhoneTurnOn">Activez-le dans Infinitary sur %1$s, sur la page de %2$s dans Réglages.</string>
+    <string name="settingsDevicesTailscaleSaid">Ce qu’a dit Tailscale</string>
     <string name="settingsDevicesTailscaleSignIn">Se connecter à Tailscale</string>
+    <string name="settingsDevicesTailscaleSignInUnreachable">Cet ordinateur n’a pas pu joindre le service de connexion de Tailscale.</string>
+    <string name="settingsDevicesTailscaleSignInUnreachablePlace">%1$s n’a pas pu joindre le service de connexion de Tailscale.</string>
+    <string name="settingsDevicesTailscaleSignInWaiting">En attente de la page de connexion de Tailscale…</string>
+    <string name="settingsDevicesTailscaleSignInWaitingPlace">En attente de la page de connexion de Tailscale pour %1$s…</string>
     <string name="settingsDevicesTailscaleSignOut">Se déconnecter</string>
     <string name="settingsDevicesTailscaleStarting">Démarrage de Tailscale…</string>
     <string name="settingsDevicesTailscaleSwitchLabel">Tailscale intégré</string>

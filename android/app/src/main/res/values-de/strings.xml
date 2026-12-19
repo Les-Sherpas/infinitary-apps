@@ -6302,7 +6302,12 @@
     <string name="settingsDevicesTailscaleOtherTailnet">In einem anderen Tailscale-Netzwerk, %3$s. In einem anderen Netzwerk erreicht %1$s %2$s nicht.</string>
     <string name="settingsDevicesTailscalePhoneInApp">Mit Tailscale verbunden in Infinitary.</string>
     <string name="settingsDevicesTailscalePhoneTurnOn">Schalte es in Infinitary auf %1$s ein, auf der Seite von %2$s unter Einstellungen.</string>
+    <string name="settingsDevicesTailscaleSaid">Was Tailscale gemeldet hat</string>
     <string name="settingsDevicesTailscaleSignIn">Bei Tailscale anmelden</string>
+    <string name="settingsDevicesTailscaleSignInUnreachable">Dieser Computer konnte den Anmeldedienst von Tailscale nicht erreichen.</string>
+    <string name="settingsDevicesTailscaleSignInUnreachablePlace">%1$s konnte den Anmeldedienst von Tailscale nicht erreichen.</string>
+    <string name="settingsDevicesTailscaleSignInWaiting">Warte auf die Anmeldeseite von Tailscale…</string>
+    <string name="settingsDevicesTailscaleSignInWaitingPlace">Warte auf die Anmeldeseite von Tailscale für %1$s…</string>
     <string name="settingsDevicesTailscaleSignOut">Abmelden</string>
     <string name="settingsDevicesTailscaleStarting">Tailscale wird gestartet…</string>
     <string name="settingsDevicesTailscaleSwitchLabel">Integriertes Tailscale</string>

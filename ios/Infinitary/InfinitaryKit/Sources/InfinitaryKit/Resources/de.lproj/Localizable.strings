@@ -5431,7 +5431,12 @@
 "settingsDevicesTailscaleOtherTailnet" = "In einem anderen Tailscale-Netzwerk, %3$@. In einem anderen Netzwerk erreicht %1$@ %2$@ nicht.";
 "settingsDevicesTailscalePhoneInApp" = "Mit Tailscale verbunden in Infinitary.";
 "settingsDevicesTailscalePhoneTurnOn" = "Schalte es in Infinitary auf %1$@ ein, auf der Seite von %2$@ unter Einstellungen.";
+"settingsDevicesTailscaleSaid" = "Was Tailscale gemeldet hat";
 "settingsDevicesTailscaleSignIn" = "Bei Tailscale anmelden";
+"settingsDevicesTailscaleSignInUnreachable" = "Dieser Computer konnte den Anmeldedienst von Tailscale nicht erreichen.";
+"settingsDevicesTailscaleSignInUnreachablePlace" = "%1$@ konnte den Anmeldedienst von Tailscale nicht erreichen.";
+"settingsDevicesTailscaleSignInWaiting" = "Warte auf die Anmeldeseite von Tailscale…";
+"settingsDevicesTailscaleSignInWaitingPlace" = "Warte auf die Anmeldeseite von Tailscale für %1$@…";
 "settingsDevicesTailscaleSignOut" = "Abmelden";
 "settingsDevicesTailscaleStarting" = "Tailscale wird gestartet…";
 "settingsDevicesTailscaleSwitchLabel" = "Integriertes Tailscale";

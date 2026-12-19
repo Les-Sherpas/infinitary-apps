@@ -5431,7 +5431,12 @@
 "settingsDevicesTailscaleOtherTailnet" = "W innej sieci Tailscale: %3$@. Z innej sieci urządzenie %1$@ nie połączy się z komputerem %2$@.";
 "settingsDevicesTailscalePhoneInApp" = "W sieci Tailscale przez Infinitary.";
 "settingsDevicesTailscalePhoneTurnOn" = "Włącz go w Infinitary na urządzeniu %1$@, na stronie komputera %2$@ w Ustawieniach.";
+"settingsDevicesTailscaleSaid" = "Co zgłosił Tailscale";
 "settingsDevicesTailscaleSignIn" = "Zaloguj się do Tailscale";
+"settingsDevicesTailscaleSignInUnreachable" = "Ten komputer nie mógł połączyć się z usługą logowania Tailscale.";
+"settingsDevicesTailscaleSignInUnreachablePlace" = "Komputer %1$@ nie mógł połączyć się z usługą logowania Tailscale.";
+"settingsDevicesTailscaleSignInWaiting" = "Oczekiwanie na stronę logowania Tailscale…";
+"settingsDevicesTailscaleSignInWaitingPlace" = "Oczekiwanie na stronę logowania Tailscale dla komputera %1$@…";
 "settingsDevicesTailscaleSignOut" = "Wyloguj się";
 "settingsDevicesTailscaleStarting" = "Uruchamianie Tailscale…";
 "settingsDevicesTailscaleSwitchLabel" = "Wbudowany Tailscale";

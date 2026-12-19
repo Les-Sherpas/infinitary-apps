@@ -6736,7 +6736,12 @@
     <string name="settingsDevicesTailscaleOtherTailnet">В другой сети Tailscale: %3$s. Из другой сети %1$s не сможет подключиться: %2$s будет недоступен.</string>
     <string name="settingsDevicesTailscalePhoneInApp">В Tailscale в Infinitary.</string>
     <string name="settingsDevicesTailscalePhoneTurnOn">Включите его в Infinitary на устройстве %1$s: в Настройках откройте страницу «%2$s».</string>
+    <string name="settingsDevicesTailscaleSaid">Что сообщил Tailscale</string>
     <string name="settingsDevicesTailscaleSignIn">Войти в Tailscale</string>
+    <string name="settingsDevicesTailscaleSignInUnreachable">Этому компьютеру не удалось связаться со службой входа Tailscale.</string>
+    <string name="settingsDevicesTailscaleSignInUnreachablePlace">Компьютеру %1$s не удалось связаться со службой входа Tailscale.</string>
+    <string name="settingsDevicesTailscaleSignInWaiting">Ожидание страницы входа Tailscale…</string>
+    <string name="settingsDevicesTailscaleSignInWaitingPlace">Ожидание страницы входа Tailscale для компьютера %1$s…</string>
     <string name="settingsDevicesTailscaleSignOut">Выйти</string>
     <string name="settingsDevicesTailscaleStarting">Запуск Tailscale…</string>
     <string name="settingsDevicesTailscaleSwitchLabel">Встроенный Tailscale</string>
