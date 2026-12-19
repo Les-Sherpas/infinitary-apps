@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import type { AttachmentRef } from "@shared/attachments";
+import { shownToCaptain } from "@shared/cardPlace";
 import { type CardMutation, TURN_IMAGES_MAX, type TurnImage } from "@shared/cards";
 import { deviceUpdateCardOfOffer } from "@shared/deviceUpdateNudge";
 import type { HostReplyEmote } from "@shared/emotes";
@@ -619,7 +620,8 @@ export function buildFirstmateTools(
           const crew = supervisor.cards
             .openCardDigests(record.id)
             .findLast(
-              (open) => open.emitter === "crewmate" && !supervisor.cards.stackHold(open.id),
+              (open) =>
+                open.emitter === "crewmate" && shownToCaptain(supervisor.cards.place(open.id)),
             );
           crewCard = crew ? { id: crew.id, title: crew.title, taskId: ref } : undefined;
           return crewCard;
@@ -815,7 +817,7 @@ export function buildFirstmateTools(
           storedCard: (id) => supervisor.cards.get(id) ?? supervisor.cards.stored(id),
           pastCard: (id) => supervisor.cards.past(id),
           owed: (id) => supervisor.cards.owed(id),
-          stackHold: (id) => supervisor.cards.stackHold(id),
+          place: (id) => supervisor.cards.place(id),
           thread: (id) => supervisor.cards.thread(id),
           served: supervisor.cards.threads,
         },

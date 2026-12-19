@@ -201,19 +201,26 @@ The host refuses the mark with its reason and writes nothing (`crewmateSettleRef
 Where the mark is refused, the card's choices stay for the captain's click, and its author answers in the thread without the mark (the captain's plan on INF-11646: "Those choices stay.").
 The mark crosses from a computer that runs work in `inf:work:reply`'s `settles`; an older home drops it, and the line is written as a plain answer.
 
-## Why a card is off the stack
+## Where a card is
 
-An open card the stack does not show is not one the captain can find, so the agents' reads of it say so (INF-10798).
-The first mate's `open_work` index row, its overview and its card read carry `off_stack`, and the crew's card read (`tasks card`, `CardService.cardRead`) carries `offStack`, only while the stack holds the card back.
-Both read one typed fact, `stackHold` (`stackHold.ts`), from the card's saved wait and its `StageHold`, and say it in words (`stackHoldWords`):
+Every open card has one place, and every reader says it in the same words, so no agent or integration calls a card on the captain's stack when the stack does not draw it (INF-10798, INF-15559).
+The card service reads it once (`CardService.place`, `cardPlaceOf` in `src/core/orchestrator/cardPlace.ts`) from the card's saved wait, its `StageHold` and the automation card that draws it (`RunCards.showing`), the same facts the views' stack draws from (`stagedVersion`, `EndedCards.stack`, `visibleCards`):
 
-- `merge`: a story note held until its task's merge has a result (`StageHold.forMerge`; "When a card reaches the stage");
-- `close-out`: written on and waiting for its writer's close-out, named as the first mate's turn end or the crewmate on its task reporting or ending its turn (`StageHold.writer`, else the card's author);
-- `answer`: a card an older version sent away on a reply, waiting for its author's answer;
-- `aside`: the captain put it aside (`Card.minimized`, `StageHold.aside`).
+- `on_stack`: the stack draws it;
+- `aside`: the captain put it aside (`Card.minimized`, `StageHold.aside`);
+- `waiting`: held off the stack for a story note's merge (`StageHold.forMerge`; "When a card reaches the stage"), for its writer's close-out, named as the first mate's turn end or the crewmate on its task reporting or ending its turn (`StageHold.writer`, else the card's author), or for its author's answer to a reply an older version sent it away on;
+- `inside`: a row of an automation card (`docs/automation.md`, "A run's card"), which the views draw only inside that card, so it takes that card's place, named beside it;
+- `ended`: closed by its author after the captain saw it, drawn marked ended until the captain closes it (`EndedCards`).
 
-An open card held off the stack is not on the captain's screen: it does not count in the report wake's list or prevent the first mate from showing a card for that work.
-A thread line on a held card is saved, and its receipt says the captain cannot see it until the card shows.
+The words come from `cardPlaceWords` (`src/shared/cardPlace.ts`), each led by the place's name.
+The crew's card read (`tasks card`, `CardService.cardRead`) and the first mate's `open_work` card read always carry `place`; the `open_work` index and overview and the context block's `open_cards` carry it only for a card not on the stack, and the `open_work` reads say a row without it is on the stack.
+`infinitary-axi card list` lists every open card with a `place` column, each automation card followed by its rows, and ended cards marked; `--place` lists one place.
+`card show` prints the place, and answers for a row's id as for any open card.
+Both read `inf:cards:places`, which carries every card's place and the rows the views' stack leaves out.
+
+The captain can see a card on the stack, a row of a card on the stack, or an ended card, which the stack draws until they close it (`shownToCaptain`); only those count in the report wake's list, as the newest note the idle ladder names, as the crewmate card a first mate's card would duplicate, and as available to a thread reply, whose receipt otherwise says the captain cannot see the line until the card shows.
+A reply on a card with no place, such as a dated clarification on a card the record closed, is available too.
+A card keeps the captain's turn unless it waits off the stack for someone else, directly or as a row of a waiting card (`keepsCaptainTurn`): a put-aside card keeps its turn without being on screen (INF-1879).
 The reads change nothing: the stack, the phone's stack and the holds themselves stay as they are.
 
 ## A merge card behind its change

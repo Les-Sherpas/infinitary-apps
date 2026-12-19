@@ -441,7 +441,11 @@ describe("shared cards", () => {
       cardId: id,
       text: `For the record: the remover is ${REMOVER}.`,
     });
-    expect(clarification).toMatchObject({ effect: "reply-only", clarification: true });
+    expect(clarification).toMatchObject({
+      effect: "reply-only",
+      clarification: true,
+      display: "available",
+    });
     expect(f.cards.get(id)).toBeUndefined();
     expect(f.cardStore.get(id)).toMatchObject({ title: closed.title, body: closed.body });
     expect(f.cards.thread(id).messages.at(-1)).toMatchObject({

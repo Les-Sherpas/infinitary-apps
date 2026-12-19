@@ -185,6 +185,8 @@ describe("a card its author ends after the captain saw it (INF-3071)", () => {
     });
 
     expect(receipt).toContain(`It answers the captain's message ${asked}.`);
+    // The ended card is on the captain's stack, so the receipt never says they cannot see the line (INF-15559's review).
+    expect(receipt).not.toContain("The captain cannot see your line");
     expect(h.supervisor.cards.thread(h.card.id).messages.at(-1)).toMatchObject({
       who: "crewmate",
       text: "Your first mate starts it.",
