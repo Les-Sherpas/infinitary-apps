@@ -32,6 +32,7 @@ import {
 import { isSlackAddress, SLACK_USER_SCOPES } from "@shared/slack";
 import { cutTextEnd } from "@shared/textCut";
 import { isXAddress, X_DATA_FENCE, X_NAME, X_SCOPES } from "@shared/x";
+import { seatTool } from "../../../axi/appToolWords";
 import { type HttpCredential, httpSecretBroker } from "../../../secrets/httpBroker";
 import { type ProgramStarted, programSecretBroker } from "../../../secrets/programBroker";
 import type { UseState } from "../../../secrets/requests";
@@ -1272,9 +1273,12 @@ export function mcpIntegration(
         } catch (error) {
           // A server that asks for a sign-in: the person signs in in their browser.
           if (!challenge || !address) throw error;
+          // Only the first mate's add comes here (Settings passes signIn), so
+          // the words name its passing call with the values it holds: a
+          // refusal carries what passes (docs/principles.md).
           if (!signIn)
             throw new McpConnectError(
-              `${name} asks for a sign-in, which you make in your browser from Settings → Integrations → ${INTEGRATION_KIND_NAMES.mcp}.`,
+              `${name} asks for a sign-in, which the captain makes in their browser. Offer it with ${seatTool("app_change")} integration-add, value ${JSON.stringify({ kind: "mcp", name, runs: address })}: its card opens the ${INTEGRATION_KIND_NAMES.mcp} form filled in.`,
             );
           mine = await signInFor(id, name, address, network ?? "public", challenge, signIn);
           link = await connectSignedIn({ id, name, runs, network });

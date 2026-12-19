@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "mcp-sign-in-offer-after-add",
+      "kind": "fix",
+      "area": "firstmate",
+      "title": "Your first mate offers the filled-in MCP form when a server asks for a sign-in",
+      "body": "When you ask your first mate to add an MCP server that asks for a sign-in, it now brings you its card with Open Integrations, which opens the MCP server form filled in, instead of first telling you the server cannot be added this way. It also offers that card for a server at a plain http address on the computer where your first mate lives, which the form signs in to.",
+      "noPicture": "No screen changes: the card and the form are the ones your first mate already offered.",
+      "noDocsSite": "The Integrations page already says your first mate brings a card that opens the form filled in for a server that asks for a sign-in; this fix makes it do so right after trying to add one.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

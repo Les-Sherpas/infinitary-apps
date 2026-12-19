@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   fakeClockEachTest,
   notifyProse,
@@ -6,6 +6,11 @@ import {
   tick,
   toolsOf,
 } from "../../../tests/helpers/firstmateHarness";
+import { integrationKeys } from "../../../tests/helpers/integrationKeys";
+import { closeOpened, opened, serviceIn } from "../../../tests/helpers/mcpIntegrationHome";
+import { serveSignInNotes } from "../../../tests/helpers/mcpSignInStandIn";
+import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { integrationHandlers } from "../dispatcher/integrationHandlers";
 import { FIRSTMATE_RECIPIENT, InboxStore } from "../storage/inboxStore";
 import type { TypedWake } from "./wakes";
 
@@ -16,6 +21,7 @@ vi.mock("../utilityQos", async (importOriginal) =>
 );
 
 fakeClockEachTest();
+afterEach(closeOpened);
 
 const VIEW = { integrations: [], addable: [{ kind: "mcp", name: "MCP server" }] };
 const EU = { kind: "mcp", name: "Acme EU", runs: "https://eu.mcp.acme.example/mcp" };
@@ -80,6 +86,17 @@ describe("the first mate's offer of an MCP server that signs in", () => {
     await add(US);
     await add(EU);
     expect(titles().sort()).toEqual(["Add Acme EU", "Add Acme US"]);
+    await end();
+  });
+
+  // #1929: the form signs in over plain http only on this computer, so the offer does too.
+  it("refuses an offer at a plain http address off this computer", async () => {
+    const { agent, add, titles, end } = world();
+    await agent.converse("add the Acme MCP server");
+    expect(await add({ ...EU, runs: "http://eu.mcp.acme.example/mcp" })).toContain(
+      "Only an MCP server at an https address, or an http address on this computer, signs in",
+    );
+    expect(titles()).toEqual([]);
     await end();
   });
 
@@ -195,4 +212,68 @@ describe("the first mate's offer of an MCP server that signs in", () => {
       await end();
     },
   );
+});
+
+/** Real timers while a stand-in server is reached, then the harness's fake clock again. */
+async function real<T>(work: () => Promise<T>): Promise<T> {
+  vi.useRealTimers();
+  try {
+    return await work();
+  } finally {
+    vi.useFakeTimers({ toFake: ["Date", "setTimeout", "clearTimeout"] });
+  }
+}
+
+/**
+ * #1929: asked to add a server that asks for a sign-in, the first mate's
+ * integration-add-mcp was refused with words naming only Settings, so it
+ * relayed a failure before offering the form. The refusal now names the
+ * passing call, and that call offers an http server on this computer too.
+ */
+describe("the first mate's add of an MCP server that asks for a sign-in", () => {
+  it("is refused naming the integration-add call whose card offers the form filled in", async () => {
+    const standIn = await real(() => serveSignInNotes("modern"));
+    const pages: string[] = [];
+    const home = serviceIn(scratchDir("mcp-offer-"), integrationKeys().keys, {
+      open: async (page) => {
+        pages.push(page);
+      },
+    });
+    opened.push({ service: home.service, close: () => void standIn.close() });
+    const harness = setup();
+    const handlers = integrationHandlers(
+      {
+        integrations: home.service,
+        integrationInbox: { added: () => {}, link: () => {} } as never,
+      },
+      undefined,
+      () => {},
+    ) as unknown as Record<string, (...args: unknown[]) => unknown>;
+    harness.agent.bindAppDispatch((async (channel: string, args: unknown[]) =>
+      handlers[channel]?.(...(args ?? []))) as never);
+    const change = (action: string, value: unknown) =>
+      real(
+        async () =>
+          (
+            await toolsOf(harness.specs)
+              .get("app_change")
+              ?.execute("add", { action, value, evidence: "add the Notes MCP server" })
+          )?.content[0]?.text ?? "",
+      );
+    await harness.agent.converse(`add the Notes MCP server at ${standIn.url}`);
+
+    const refusal = await change("integration-add-mcp", { name: "Notes", runs: standIn.url });
+    const named = /Offer it with app_change integration-add, value (\{.*\}): /.exec(refusal);
+    expect(named?.[1]).toBeDefined();
+    expect(JSON.parse(named?.[1] ?? "")).toEqual({ kind: "mcp", name: "Notes", runs: standIn.url });
+    expect(pages).toEqual([]);
+
+    await change("integration-add", JSON.parse(named?.[1] ?? ""));
+    const [card] = harness.supervisor.cards.snapshot();
+    expect(card?.title).toBe("Add Notes");
+    expect(home.service.view().integrations).toEqual([]);
+    harness.session.emitTurnEnd("Done.");
+    harness.session.resolveNextPrompt();
+    await tick();
+  });
 });
