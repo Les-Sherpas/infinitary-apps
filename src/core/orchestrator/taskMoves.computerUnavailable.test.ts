@@ -53,7 +53,12 @@ describe("a started task moves to another computer (INF-1713, real git)", {
     );
     const work = join(h.thereOf(MINI), "work");
     // A turn's end brought its branch home (`bringBranchHome`, which records it).
-    await git(h.repo.path, ["fetch", "--quiet", work, `${h.branch}:refs/heads/${h.branch}`]);
+    await git(h.repo.path, [
+      "fetch",
+      "--quiet",
+      work,
+      `refs/heads/${h.branch}:refs/heads/${h.branch}`,
+    ]);
     const held = await git(h.repo.path, ["rev-parse", `refs/heads/${h.branch}`]);
     const broughtAt = Date.now() - 3 * 60 * 60 * 1000;
     h.tasks.placement.recordHomeCopy(h.taskId, { sha: held, at: broughtAt });
