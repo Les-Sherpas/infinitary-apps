@@ -161,6 +161,20 @@ function pillNote(model: SlotModelView): string | undefined {
   return model.isNew ? newModelNote(model) : undefined;
 }
 
+/**
+ * The name on a model's pill, on the board `inside` sits in: the one in
+ * `level`'s lane while the model is still there, else its first pill, top
+ * to bottom. A model always has one, in a level or in Not in use.
+ */
+function pillName(inside: Element, key: string, level: LevelTarget | null): HTMLElement | null {
+  const board = inside.closest("[data-models-board]");
+  const name = `[data-model-row="${CSS.escape(key)}"] > .fm-models-chip-name`;
+  return (
+    (level && board?.querySelector<HTMLElement>(`[data-slot-group="${level}"] ${name}`)) ||
+    (board?.querySelector<HTMLElement>(name) ?? null)
+  );
+}
+
 function levelAt(x: number, y: number): LevelTarget | null {
   const level = document
     .elementFromPoint(x, y)
@@ -208,8 +222,10 @@ export function ModelLevels({
   const selected = models.find((model) => offeringKey(model) === selectedKey);
   // A model chosen with the keyboard opens its levels with focus in them,
   // the keyboard's way to do what a drag does; Escape there goes back to the
-  // pill it came from (docs/keyboard.md, "Lists and Settings").
-  const opener = useRef<HTMLElement | null>(null);
+  // model's pill (docs/keyboard.md, "Lists and Settings"). The lane is kept,
+  // not the element: a level change that takes the model out of that lane
+  // draws its pill anew in another, and the old element is gone.
+  const openedFrom = useRef<LevelTarget | null>(null);
   const focusPanel = useRef(false);
   useEffect(() => {
     if (!focusPanel.current || !selectedKey) return;
@@ -375,7 +391,7 @@ export function ModelLevels({
             if (suppressClick.current) return;
             const opening = selectedKey !== key;
             // A click the keyboard made (Enter or Space) has no pointer detail.
-            opener.current = event.currentTarget;
+            openedFrom.current = level;
             focusPanel.current = opening && event.detail === 0;
             setSelectedKey(opening ? key : null);
           }}
@@ -573,7 +589,7 @@ export function ModelLevels({
           // Escape closes the levels alone, not Settings around them.
           event.stopPropagation();
           setSelectedKey(null);
-          if (opener.current?.isConnected) opener.current.focus();
+          pillName(event.currentTarget, key, openedFrom.current)?.focus();
         }}
       >
         <div className="fm-models-panel-head">
