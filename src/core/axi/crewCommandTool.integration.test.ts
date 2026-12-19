@@ -1,10 +1,11 @@
-import { copyFileSync, writeFileSync } from "node:fs";
+import { copyFileSync, readFileSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { channelFixture, shell } from "../../../tests/helpers/axiChannelFixture";
 import { bundleAxiProcess } from "../../../tests/helpers/axiProcessBundle";
+import { codingSpec } from "../../../tests/helpers/codingSession";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import type { BrowserAnswer } from "../browser/crewmateCommands";
 import type { CrewmateBrowser } from "../browser/taskBrowsers";
@@ -12,7 +13,7 @@ import { CREWMATE_TOOLS } from "../pi/crewmateTaskTools";
 import type { BoundTool } from "../session/tools";
 import { isBridgedAppTool } from "./appToolRegistry";
 import { AXI_ADDRESS_ENV, AXI_KEY_ENV, type TaskShell } from "./channel";
-import { crewCommandTool } from "./crewCommandTool";
+import { CREW_COMMAND_TOOL, crewCommandTool, sandboxedCrewSpec } from "./crewCommandTool";
 
 /**
  * A Claude crewmate's command tool under a Claude Code policy that sandboxes
@@ -117,6 +118,39 @@ describe("a Claude crewmate's command tool under a sandbox policy", () => {
       "browser.navigate",
       "browser.act",
     ]);
+  });
+
+  it("saves a long answer in the task's temporary folder, as the crewmate's other tools do", async () => {
+    // Intent: review of INF-15280 - docs/claude-client.md: every crewmate tool answer longer
+    // than ANSWER_WHOLE_MAX_CHARACTERS is saved whole in the task's temporary folder.
+    const channel = await openChannel();
+    const backlog = Array.from(
+      { length: 1_500 },
+      (_, n) => `INF-${10_000 + n} open p2 Check the keel bolts on deck ${n} after the refit`,
+    ).join("\n");
+    const tasks = CREWMATE_TOOLS.find((spec) => spec.name === "tasks");
+    if (!tasks) throw new Error("the crew's tools hold no tasks read");
+    const granted = channel.grantAppTools("long-task", [
+      { ...tasks, label: tasks.name, run: async () => ({ text: backlog }) },
+    ]);
+    const scratch = scratchDir("infinitary-crew-answers-");
+    const spec = sandboxedCrewSpec({
+      ...codingSpec({
+        binding: { backend: "claude", accountId: "acct-1" },
+        cwd: scratchDir("infinitary-crew-long-"),
+        shell: granted,
+      }),
+      scratch,
+    });
+    const line = "infinitary-task-axi tasks";
+    const tool = spec.tools.find((served) => CREW_COMMAND_TOOL.endsWith(`__${served.name}`));
+    const answer = await tool?.run({ command: line });
+    const path = /`([^`]+)`/.exec(answer?.text ?? "")?.[1] ?? "";
+    expect(path.startsWith(join(scratch, "answers"))).toBe(true);
+    // Saved whole: the launcher's answer to the same line, to the character.
+    const ran = await shell(granted, [], {}, line);
+    expect(ran.stdout).toContain("INF-11499 open p2 Check the keel bolts on deck 1499");
+    expect(readFileSync(path, "utf8")).toBe(ran.stdout);
   });
 
   it("answers in the launcher's words when the channel is gone", async () => {

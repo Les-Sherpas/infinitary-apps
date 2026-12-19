@@ -5,6 +5,7 @@ import { LOAD_COMMAND } from "@shared/loadCommand";
 import { Type } from "typebox";
 import { BROWSER_COMMAND } from "../browser/commandWords";
 import { SECRET_BRING_FLAGS, SECRETS_COMMAND } from "../secrets/commandWords";
+import { serveAnswerFiles } from "../session/answerFiles";
 import type { SessionSpec, TaskShell } from "../session/session";
 import { type BoundTool, boundTool, type ToolOutput } from "../session/tools";
 import { CLAUDE_SEAT_TOOL_PREFIX } from "../storage/sessionReader";
@@ -273,14 +274,17 @@ export function crewCommandTool(shell: TaskShell, cwd: string): BoundTool {
  * A crewmate's spec as a client whose policy sandboxes every command serves
  * it: its tools and the command tool, and its instructions with the line
  * saying to run its commands there. A spec whose shell has no task channel
- * has no commands to carry, and stays as it is.
+ * has no commands to carry, and stays as it is. The command tool's long
+ * answers go to the task's temporary folder as its other tools' do
+ * (docs/claude-client.md), since it is added after they were served.
  */
 export function sandboxedCrewSpec(spec: SessionSpec): SessionSpec {
   const shell = spec.shell;
   if (!shell?.env[AXI_ADDRESS_ENV] || !shell.env[AXI_KEY_ENV]) return spec;
+  const tool = crewCommandTool(shell, spec.cwd);
   return {
     ...spec,
-    tools: [...spec.tools, crewCommandTool(shell, spec.cwd)],
+    tools: [...spec.tools, ...(spec.scratch ? serveAnswerFiles([tool], spec.scratch) : [tool])],
     instructions: {
       ...spec.instructions,
       base: `${spec.instructions.base}\n\n${CREW_COMMAND_LINE}`,
