@@ -1,0 +1,18 @@
+{
+  "entries": [
+    {
+      "id": "thread-settings-caret-right-to-left",
+      "kind": "fix",
+      "area": "cards",
+      "title": "A reply's settings arrow points down when open in Arabic",
+      "body": "In Arabic, the small arrow beside the settings a card reply sent now points down when you open them, as it does in English, instead of pointing up.",
+      "picture": {
+        "dark": "thread-settings-caret-right-to-left-dark.webp",
+        "light": "thread-settings-caret-right-to-left-light.webp",
+        "alt": "A card's thread in Arabic, your reply's two settings open under it and the arrow beside them pointing down"
+      },
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

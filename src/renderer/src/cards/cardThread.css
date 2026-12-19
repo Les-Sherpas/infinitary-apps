@@ -35,8 +35,12 @@
   border-bottom: 4px solid transparent;
   transition: transform var(--dur-fast) var(--ease-out);
 }
+/* Right to left, the closed caret points left, so it turns the other way to point down. */
 [aria-expanded="true"] > [data-thread-settings-caret] {
   transform: rotate(90deg);
+}
+[aria-expanded="true"] > [data-thread-settings-caret]:dir(rtl) {
+  transform: rotate(-90deg);
 }
 
 [data-thread-settings] {
