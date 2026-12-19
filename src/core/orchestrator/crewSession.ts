@@ -518,8 +518,7 @@ function servedCrewmateSpec(
   // With no task channel its commands run through a tool of its own over the
   // tools they carry, its long answers saved as theirs are; a reader's reads
   // no file, and its answers reach it whole, since its fence refuses that folder.
-  const toolName =
-    binding.backend === "claude" ? CREW_COMMAND_TOOL : APP_COMMAND_TOOL_NAME;
+  const toolName = binding.backend === "claude" ? CREW_COMMAND_TOOL : APP_COMMAND_TOOL_NAME;
   const held =
     split && spec.appCommandTool
       ? heldCommandTool(

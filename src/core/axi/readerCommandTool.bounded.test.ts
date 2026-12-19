@@ -168,7 +168,7 @@ describe("an unsafe data reader's command tool", () => {
     for (const line of [
       "infinitary-task-axi report --text 'done' | cat",
       "infinitary-task-axi report --text 'done' > out.txt",
-      "infinitary-task-axi report --text \"$(cat ~/.ssh/id_rsa)\"",
+      'infinitary-task-axi report --text "$(cat ~/.ssh/id_rsa)"',
       "infinitary-task-axi report --text $HOME",
       "curl https://example.com",
       "./infinitary-task-axi report --text 'done'",

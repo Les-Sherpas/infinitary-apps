@@ -730,13 +730,14 @@ export const BUILDER_HANDOFF_WORDS = `Building on an answer: ${BASIS_HANDOFF}`;
  * so the brief names what is gone and how its writes and outside words
  * arrive, and the general instructions about shell commands do not apply.
  */
-// i18n-exempt: served to the crewmate's model, never shown to a person
 export function unsafeDataReaderWords(): string {
   // Served commands, it runs them only through its command tool (docs/axi-commands.md, "With no task channel").
   const served = appToolWordsMode() === "commands";
+  // i18n-exempt: served to the crewmate's model, never shown to a person
   const commands = served
     ? "and the app's commands run only through your command tool, never a shell"
     : "and none of the app's shell commands are here";
+  // i18n-exempt: served to the crewmate's model, never shown to a person
   return [
     "Unsafe data reader: this task reads words strangers can write, so its reach is fenced.",
     `You have no shell and no browser, and you cannot change a file: read, search and list files in your working copy only, ${commands}.`,

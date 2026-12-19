@@ -417,7 +417,11 @@ export async function answerTaskAxiLine<Context>(
   if (!Object.hasOwn(tool.commands, command) || RESERVED_COMMANDS.some((name) => name === command))
     return command === "update"
       ? // i18n-exempt: the launcher's own words for its reserved command, served to a model
-        fail(new AxiError("This command is managed by the app", "VALIDATION_ERROR", [`Use ${tool.name} --help`]))
+        fail(
+          new AxiError("This command is managed by the app", "VALIDATION_ERROR", [
+            `Use ${tool.name} --help`,
+          ]),
+        )
       : { exitCode: 2, stdout: unknownCommandAnswer(tool, command) };
   return (
     (await answerTaskAxiCommand(tool, argv)) ?? {

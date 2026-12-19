@@ -43,8 +43,8 @@ export const READER_INTEGRATION_ANSWER_MAX = ANSWER_WHOLE_MAX_CHARACTERS;
 export type ReaderRule = IntegrationRule | "closed";
 
 export const READER_WORDS = {
-  // i18n-exempt: served only to the reader's model, in the words it reads its tools by.
   get forge(): string {
+    // i18n-exempt: served only to the reader's model, in the words it reads its tools by.
     return `Refused: an unsafe data reader reaches where its own project lives through ${appTool("github_read")} alone, never through an integration. Nothing was read.`;
   },
   // i18n-exempt: served only to the reader's model, as a kept ask's outcome.

@@ -353,7 +353,10 @@ const HELD_TABLES: Readonly<Record<"files" | "none", AppToolTable>> = {
  */
 function heldAnswer(held: HeldCommands, cwd: string): Answerer {
   const table = HELD_TABLES[held.files ? "files" : "none"];
-  const grant: AppToolGrant = { appTools: held.tools, ...(held.home ? { appHome: held.home } : {}) };
+  const grant: AppToolGrant = {
+    appTools: held.tools,
+    ...(held.home ? { appHome: held.home } : {}),
+  };
   const names = new Set(held.tools.map((tool) => tool.name));
   const commands = table.commands.filter((def) => def.verbs.some(({ tool }) => names.has(tool)));
   return (words) =>
