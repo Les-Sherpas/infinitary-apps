@@ -325,7 +325,30 @@ describe("the call replay's replacement faults", () => {
       ]),
     ]);
     expect(score.faults.unreplaced).toEqual([]);
+    expect(score.faults.replacedByPart).toEqual([]);
     expect(score.faults.replacedOther).toEqual([]);
+  });
+
+  // The captain accepted that on Grok the finishing words can arrive as their own row; in place
+  // of the first part they would hide it and leave the first mate "Important card." alone.
+  it("lists a two-part request whose added words alone took its first part's place", () => {
+    const score = scoreReplay([
+      replaced(finishedLater(["Show me the next.", "Important card."], "Taking that as important."), [
+        undefined,
+        "own",
+      ]),
+    ]);
+    expect(score.faults.replacedByPart).toEqual([
+      `"Show me the next … important card." → Show me the next. | Important card.`,
+    ]);
+  });
+
+  it("lists no replacement when the added words went as a message of their own", () => {
+    const score = scoreReplay([
+      finishedLater(["Show me the next.", "Important card."], "Taking that as important."),
+    ]);
+    expect(score.faults.replacedByPart).toEqual([]);
+    expect(score.faults.unreplaced).toEqual([]);
   });
 
   it("lists a request that took the place of another request", () => {

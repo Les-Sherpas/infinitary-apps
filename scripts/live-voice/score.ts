@@ -177,6 +177,16 @@ export function scoreReplay(records: readonly RequestRecord[]) {
           ),
         starts,
       ),
+      // Only part of the request in place of its first part takes back words
+      // the first mate then never gets, such as "Important card." alone.
+      replacedByPart: list(
+        (record) =>
+          record.rest !== undefined &&
+          record.started.some(
+            (start) => start.replaces === "own" && !holds(start.request, whole(record)),
+          ),
+        starts,
+      ),
       // A request in place of another takes that one back.
       replacedOther: list(
         (record) => record.started.some((start) => start.replaces === "other"),
