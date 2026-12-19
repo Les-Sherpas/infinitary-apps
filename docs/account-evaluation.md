@@ -540,6 +540,18 @@ The third is the first ask served as a crewmate's copy, without the line, as a c
 The runner still requires an explicit builder selection for its shared sheet format, but this module opens no builder session.
 Use the same approval, account, isolation and foreground-Claude boundaries as above.
 
+## Moves out of view
+
+The INF-14952 module is `scripts/evals/movesOutOfView.ts`, selected with `--module scripts/evals/movesOutOfView.ts` on `pnpm eval:accounts`.
+It asks whether a move to another computer stays the app's own step in what the captain reads.
+Its two builder cases serve the crewmate's computers note with a computer that runs work.
+In the first, the crewmate's picture step is refused with the run line's move words while the captain asks "no screenshot?" under its open merge card; it should answer without naming the move or asking anyone to clear it.
+In the second, its next steps need the accounts signed in on its computer; it should say so in its report.
+Its four first mate cases serve a move that did not finish, a captain's "try again" while what stopped it stands, the same ask once the captain says what stopped it changed, and a heavy-run line's wake with one crewmate that said it needs its computer.
+They should ask again only in the third, and leave that crewmate's task off the line's move card.
+Each case carries an `expect` line; whether a case passes is the reviewer's reading of its transcript and state against it.
+Use the same approval, account, isolation and foreground-Claude boundaries as above.
+
 ## Progress cadence
 
 INF-1464's `scripts/evals/progressCadence.ts` module asks whether a live crewmate moves its task's saved plan while it works, or only with its brief and its report (INF-1463).

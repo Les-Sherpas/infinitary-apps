@@ -1,0 +1,16 @@
+{
+  "entries": [
+    {
+      "id": "moves-out-of-view",
+      "kind": "fix",
+      "area": "tasks",
+      "title": "Moving a task to another computer no longer interrupts what you read",
+      "body": "When the app moved a task to another computer, a crewmate could tell you on its card that the move stopped a step and ask for it to be cleared, and your activity feed showed the move and the account it used there. A move is now the app's own step: crewmates leave it out of cards and threads, a crewmate whose next steps need the computer it is on says so and the task stays there, your first mate asks again for a move that did not finish only once what stopped it has changed, and a move that lands adds nothing to your feed.",
+      "noPicture": "What changes is what is gone: the activity feed drops a moved task's two lines and its record folds the moved line, so a picture would show only their absence.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

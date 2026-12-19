@@ -253,6 +253,7 @@ const CASES: WordsCases<FirstmateNoticeWakeKind> = {
       words: `[fm-op] On Mac mini, a run of finished task INF-2413 still counts as running in the heavy-run line while 2 other runs wait there. Nothing was stopped. In response to this notice, do not kill, pause or slow running work; judge these facts and steer future work instead. Facts: {"kind":"line-blocked","computerId":"mac-mini","label":"Mac mini","run":{"taskId":"479823ee","key":"INF-2413","id":"6f1c2b7e-1f0a-4c55-9d3e-2b8a4f6c9e10","demand":{"cpu":4,"memoryBytes":8589934592}},"waiting":2,"leftBehind":{"stops":[{"task":"479823ee","key":"INF-2413","id":"s1","label":"Stop the test machine","outcome":"timed-out"}],"programs":[],"runs":[{"task":"479823ee","key":"INF-2413","id":"6f1c2b7e-1f0a-4c55-9d3e-2b8a4f6c9e10","state":"running","demand":{"cpu":4,"memoryBytes":8589934592}}]}}. What finished tasks left is the app's record, not a reading of memory use.`,
     },
   ],
+  // INF-14952 part C: no move is offered for a task whose crewmate said it needs its computer.
   "line-wait": [
     {
       name: "the one move card for a computer's line lists each task that can move, by move_task's names",
@@ -294,7 +295,7 @@ const CASES: WordsCases<FirstmateNoticeWakeKind> = {
       },
       words: [
         "[fm-op] On Mac mini, a heavy run of task INF-2413 has waited 30 minutes. Nothing was stopped. Never kill, pause or slow running work in response to this notice.",
-        "First judge, for each task under movable, whether a standing direction already says where such work runs. For each task one does, call move_task with stay_from that direction's d: id and leave it off the card. If any task under movable is left, offer the captain one card for this computer's line, with id line-move-mac-mini, listing each task left as a choice and its destinations by label. If that card is up, revise it in place with the same id; never take it down to raise another. Say what each move would wait for, from its waitsFor. Call move_task only on the captain's ask, with the destination's moveTo as computer and from_card line-move-mac-mini; for each task their choice keeps here, call move_task with stay_from line-move-mac-mini.",
+        "First judge, for each task under movable, whether a standing direction already says where such work runs. For each task one does, call move_task with stay_from that direction's d: id and leave it off the card. Leave off the card, too, each task whose crewmate said its next steps need the computer it is on. If any task under movable is left, offer the captain one card for this computer's line, with id line-move-mac-mini, listing each task left as a choice and its destinations by label. If that card is up, revise it in place with the same id; never take it down to raise another. Say what each move would wait for, from its waitsFor. Call move_task only on the captain's ask, with the destination's moveTo as computer and from_card line-move-mac-mini; for each task their choice keeps here, call move_task with stay_from line-move-mac-mini.",
         'Facts: {"kind":"line-wait","computerId":"mac-mini","label":"Mac mini","run":{"id":"6f1c2b7e-1f0a-4c55-9d3e-2b8a4f6c9e10","taskId":"479823ee","demand":{"cpu":4,"memoryBytes":8589934592},"state":"waiting","ahead":1,"reason":"line","ageMs":1800000,"key":"INF-2413","taskState":"open"},"running":[],"destinations":[{"computerId":null,"label":"This computer","room":{"cpu":8,"memoryBytes":16000000000}}],"card":"line-move-mac-mini","movable":[{"taskId":"479823ee","key":"INF-2413","ageMs":1800000,"to":[{"computerId":null,"label":"This computer","moveTo":"this-mac"}],"waitsFor":["its independent review finishes"]}]}',
       ].join("\n"),
     },
@@ -329,7 +330,7 @@ const CASES: WordsCases<FirstmateNoticeWakeKind> = {
       },
       words: [
         "[fm-op] On Mac mini, a heavy run of task INF-2413 has waited 30 minutes. Nothing was stopped. Never kill, pause or slow running work in response to this notice.",
-        "First judge, for each task under movable, whether a standing direction already says where such work runs. For each task one does, call move_task with stay_from that direction's d: id and leave it off the card. If any task under movable is left, offer the captain one card for this computer's line, with id line-move-mac-mini, listing each task left as a choice and its destinations by label. If that card is up, revise it in place with the same id; never take it down to raise another. Say what each move would wait for, from its waitsFor. Call move_task only on the captain's ask, with the destination's moveTo as computer and from_card line-move-mac-mini; for each task their choice keeps here, call move_task with stay_from line-move-mac-mini.",
+        "First judge, for each task under movable, whether a standing direction already says where such work runs. For each task one does, call move_task with stay_from that direction's d: id and leave it off the card. Leave off the card, too, each task whose crewmate said its next steps need the computer it is on. If any task under movable is left, offer the captain one card for this computer's line, with id line-move-mac-mini, listing each task left as a choice and its destinations by label. If that card is up, revise it in place with the same id; never take it down to raise another. Say what each move would wait for, from its waitsFor. Call move_task only on the captain's ask, with the destination's moveTo as computer and from_card line-move-mac-mini; for each task their choice keeps here, call move_task with stay_from line-move-mac-mini.",
         'Facts: {"kind":"line-wait","computerId":"mac-mini","label":"Mac mini","run":{"id":"6f1c2b7e-1f0a-4c55-9d3e-2b8a4f6c9e10","taskId":"479823ee","demand":{"cpu":4,"memoryBytes":8589934592},"state":"waiting","ahead":1,"reason":"line","ageMs":1800000,"key":"INF-2413","taskState":"open"},"running":[],"moveDestinations":[{"computerId":null,"label":"This computer"}],"destinations":[{"computerId":null,"label":"This computer","room":{"cpu":8,"memoryBytes":16000000000}}],"card":"line-move-mac-mini","movable":[{"taskId":"479823ee","key":"INF-2413","ageMs":1800000,"to":[{"computerId":null,"label":"This computer","moveTo":"this-mac"}]}]}',
       ].join("\n"),
     },
@@ -375,7 +376,7 @@ const CASES: WordsCases<FirstmateNoticeWakeKind> = {
       },
       words: [
         "[fm-op] On Mac mini, a heavy run of task INF-12178 has waited 30 minutes. Nothing was stopped. Never kill, pause or slow running work in response to this notice.",
-        "First judge, for each task under movable, whether a standing direction already says where such work runs. For each task one does, call move_task with stay_from that direction's d: id and leave it off the card. If any task under movable is left, offer the captain one card for this computer's line, with id line-move-mac-mini-4, listing each task left as a choice and its destinations by label. If that card is up, revise it in place with the same id; never take it down to raise another. Say what each move would wait for, from its waitsFor. Call move_task only on the captain's ask, with the destination's moveTo as computer and from_card line-move-mac-mini-4; for each task their choice keeps here, call move_task with stay_from line-move-mac-mini-4.",
+        "First judge, for each task under movable, whether a standing direction already says where such work runs. For each task one does, call move_task with stay_from that direction's d: id and leave it off the card. Leave off the card, too, each task whose crewmate said its next steps need the computer it is on. If any task under movable is left, offer the captain one card for this computer's line, with id line-move-mac-mini-4, listing each task left as a choice and its destinations by label. If that card is up, revise it in place with the same id; never take it down to raise another. Say what each move would wait for, from its waitsFor. Call move_task only on the captain's ask, with the destination's moveTo as computer and from_card line-move-mac-mini-4; for each task their choice keeps here, call move_task with stay_from line-move-mac-mini-4.",
         "Tasks under kept were already kept on this computer by the captain and stay off the card.",
         'Facts: {"kind":"line-wait","computerId":"mac-mini","label":"Mac mini","run":{"id":"6f1c2b7e-1f0a-4c55-9d3e-2b8a4f6c9e10","taskId":"479823ee","demand":{"cpu":4,"memoryBytes":8589934592},"state":"waiting","ahead":1,"reason":"line","ageMs":1800000,"key":"INF-12178","taskState":"open"},"running":[],"destinations":[{"computerId":null,"label":"This computer","room":{"cpu":8,"memoryBytes":16000000000}}],"card":"line-move-mac-mini-4","movable":[{"taskId":"479823ee","key":"INF-12178","ageMs":1800000,"to":[{"computerId":null,"label":"This computer","moveTo":"this-mac"}]}],"kept":["INF-11061","INF-12185"]}',
       ].join("\n"),
@@ -670,7 +671,8 @@ const CASES: WordsCases<FirstmateNoticeWakeKind> = {
     },
   ],
   // INF-13309's finding 4, the captain's pick: "A move that does not finish wakes your first
-  // mate, which answers on the card or message that asked for it."
+  // mate, which answers on the card or message that asked for it." INF-14952 part C: it asks
+  // again only once what stopped the move changed.
   "computer-move-unfinished": [
     {
       name: "a move the captain chose on a card, which the destination could not take",
@@ -687,7 +689,7 @@ const CASES: WordsCases<FirstmateNoticeWakeKind> = {
         },
       },
       words:
-        "[fm-op] task INF-204 \"Restructure the wakes file\" did not move from Kun's MacBook Pro to Kun's Mac mini: the Mac mini's disk is full. It stays on Kun's MacBook Pro with its work and conversation, and nothing of it moved. The captain asked for it on card move-lab: answer once in that card's thread, with emit_card id move-lab and reply. Say that it did not move and why, in plain words. Ask again with move_task only on the captain's word.",
+        "[fm-op] task INF-204 \"Restructure the wakes file\" did not move from Kun's MacBook Pro to Kun's Mac mini: the Mac mini's disk is full. It stays on Kun's MacBook Pro with its work and conversation, and nothing of it moved. The captain asked for it on card move-lab: answer once in that card's thread, with emit_card id move-lab and reply. Say that it did not move and why, in plain words. Ask again with move_task only on the captain's word and only once what stopped it has changed; until then it fails the same way, so tell them what still stops it.",
     },
     {
       name: "a move the first mate asked on the captain's message, its reason ending in a full stop",
@@ -703,7 +705,7 @@ const CASES: WordsCases<FirstmateNoticeWakeKind> = {
         },
       },
       words:
-        "[fm-op] task INF-204 \"Restructure the wakes file\" did not move from Kun's Mac mini to Kun's MacBook Pro: The task's conversation there is still held here. It stays on Kun's Mac mini with its work and conversation, and nothing of it moved. You asked for it on the captain's words: tell the captain where they asked for it. Say that it did not move and why, in plain words. Ask again with move_task only on the captain's word.",
+        "[fm-op] task INF-204 \"Restructure the wakes file\" did not move from Kun's Mac mini to Kun's MacBook Pro: The task's conversation there is still held here. It stays on Kun's Mac mini with its work and conversation, and nothing of it moved. You asked for it on the captain's words: tell the captain where they asked for it. Say that it did not move and why, in plain words. Ask again with move_task only on the captain's word and only once what stopped it has changed; until then it fails the same way, so tell them what still stops it.",
     },
     {
       name: "a move the captain pressed on the task's record",
@@ -719,7 +721,7 @@ const CASES: WordsCases<FirstmateNoticeWakeKind> = {
         },
       },
       words:
-        "[fm-op] task INF-204 \"Restructure the wakes file\" did not move from Kun's Mac mini to this computer: this computer has no signed-in account that serves Claude Opus 5.5. It stays on Kun's Mac mini with its work and conversation, and nothing of it moved. The captain asked for it from the task's record: tell the captain in your conversation. Say that it did not move and why, in plain words. Ask again with move_task only on the captain's word.",
+        "[fm-op] task INF-204 \"Restructure the wakes file\" did not move from Kun's Mac mini to this computer: this computer has no signed-in account that serves Claude Opus 5.5. It stays on Kun's Mac mini with its work and conversation, and nothing of it moved. The captain asked for it from the task's record: tell the captain in your conversation. Say that it did not move and why, in plain words. Ask again with move_task only on the captain's word and only once what stopped it has changed; until then it fails the same way, so tell them what still stops it.",
     },
   ],
   // A read of the captain's panel failing for an hour (INF-6767's plan: "a card only when there is something to decide").

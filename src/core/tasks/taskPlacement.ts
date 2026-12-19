@@ -271,7 +271,8 @@ export class TaskPlacement {
    * here, or none here for a computer that runs work - and the move turns
    * to removing the copy it left. Its start's placement ends: it describes
    * where the task started. Refused for a closed task or one that already
-   * runs on `deviceId`.
+   * runs on `deviceId`. Its line is a quiet timeline row, never news or a
+   * feed line: a landed move is the app's own step (INF-14952, part C).
    */
   commitComputerMove(
     id: string,
@@ -325,11 +326,11 @@ export class TaskPlacement {
         kind: "note",
         text: input.text,
         data: {
-          news: true,
+          news: false,
           computerMove: input.move,
           ...(input.said ? { said: input.said } : {}),
         },
-        feed: true,
+        feed: false,
       });
     })();
   }

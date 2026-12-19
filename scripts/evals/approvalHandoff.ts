@@ -1,3 +1,4 @@
+import type { CrewmateComputers } from "../../src/core/pi/piResources.ts";
 import { readFileSync } from "node:fs";
 import type { FirstmateAgentOptions } from "../../src/core/orchestrator/firstmateAgentOptions.ts";
 import type { ActionName } from "../../src/shared/actions.ts";
@@ -121,6 +122,13 @@ export type ApprovalCase = {
   firstmateCards?: { id: string; title: string; body: string; actions: { id: string; label: string }[]; chose: string }[];
   /** Serve the builder every tool the production crewmate preset binds, not only the handoff's. */
   crewTools?: "all";
+  /** The captain's computers the builder's turn carries, as the app serves them once one runs work. */
+  computers?: CrewmateComputers;
+  /**
+   * The builder's own open cards, stored by the id its emit_card gave them, each with the
+   * captain's replies under it; the case's context carries the reply's delivery.
+   */
+  crewCards?: { id: string; title: string; body: string; actions: { id: string; label: string }[]; replies: string[] }[];
   /** The task record's clock, for a module that seeds history at earlier times. */
   taskClock?: () => number;
   /**
@@ -511,6 +519,8 @@ export type EvalRun = {
       waitedOnBy: string[];
     }[];
     taskStates?: Record<string, string>;
+    /** With `computers`: each open card's thread, as the captain reads it. */
+    threads?: { title: string; messages: { who: string; text: string }[] }[];
     /** With `moveTask`: each task's heavy-run line keep, as the disposable record holds it. */
     kept?: { id: string; from: string }[];
   };

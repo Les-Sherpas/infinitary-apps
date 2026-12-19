@@ -92,6 +92,8 @@ export function computerMoveHome() {
       jobs?: { running: boolean };
       /** The home telling a computer's line its moving list changed. */
       moveChangedLine?: CrewSupervisorOptions["moveChangedLine"];
+      /** The home's account choice for a crewmate's start and each reopen. */
+      accounts?: CrewSupervisorOptions["accounts"];
     } = {},
   ) {
     const crewmate = fakeCrewmate();
@@ -228,6 +230,7 @@ export function computerMoveHome() {
       ...(options.crewmates ? { crewmates: options.crewmates } : {}),
       ...(options.jobs ? { hasRunningJobs: () => options.jobs?.running === true } : {}),
       ...(options.moveChangedLine ? { moveChangedLine: options.moveChangedLine } : {}),
+      ...(options.accounts ? { accounts: options.accounts } : {}),
       ...(browser
         ? {
             browsers: {
