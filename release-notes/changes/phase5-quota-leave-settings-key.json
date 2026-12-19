@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "phase5-quota-leave-settings-key",
+      "reason": "Internal: the quota journey presses Escape on the Settings tab it is on instead of wherever focus fell after a save, so a model's levels holding focus no longer keep Settings open and fail the run; nothing a person sees changes."
+    }
+  ]
+}
