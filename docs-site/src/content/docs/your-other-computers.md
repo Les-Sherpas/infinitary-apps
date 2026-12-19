@@ -218,6 +218,7 @@ When your first mate arrives, Activity says whether it starts at sign-in there; 
 Once it runs there, that computer can control and run your first mate.
 The computer it left keeps taking work, and keeps **Can control your first mate** and **Can run your first mate** on, unless you turned one of them off to start the move.
 It keeps the subscriptions and other sign-ins your first mate had there, so it takes work without asking you to sign in again.
+The exception is a GitHub, GitLab or Bitbucket sign-in your first mate kept in Secrets: that computer asks you to sign in to it again.
 Your [Secrets](/secrets/#when-your-first-mate-moves) go along once you confirm on the computer it leaves, and you sign in again there only to the subscriptions it lacks.
 What that computer already ran for you becomes your first mate's own: its subscriptions, its other sign-ins and its tasks, so it stays one computer in your list.
 If your first mate moved there on an earlier version, it does the same the first time it starts after an update, and Activity says so once; if it cannot, that computer's row in Settings → **Devices** says so, its work keeps running as before, and your first mate tries again after its next update.
