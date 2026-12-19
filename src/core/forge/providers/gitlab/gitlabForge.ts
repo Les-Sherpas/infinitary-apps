@@ -18,6 +18,7 @@ import {
   ForgeWriteError,
   isFullCommitId,
   isSignInForgeFailure,
+  type MergeAnswer,
   SEND_DRAFT_OPERATION,
   type TeamQueueLeftovers,
   type WhichChange,
@@ -502,7 +503,7 @@ export class GitLabForge implements Forge {
     change: ForgeChange,
     headSha: string,
     way: MergeWay | undefined,
-  ): Promise<{ sha?: string; mergedHead?: string }> {
+  ): Promise<MergeAnswer> {
     this.requireMaintainer();
     // The project's merges are read before every merge (`mergeWays`), never assumed.
     if (!way)
@@ -564,11 +565,20 @@ export class GitLabForge implements Forge {
       }
       answer = after;
     }
-    const sha = answer.merge_commit_sha ?? answer.squash_commit_sha;
-    const mergedHead = answer.sha;
+    const mergedHead =
+      typeof answer.sha === "string" && isFullCommitId(answer.sha) ? answer.sha : undefined;
+    // A fast-forward merge without squash writes no commit of its own, so
+    // GitLab names neither a merge nor a squash commit: the target branch
+    // went to the head itself.
+    const sha =
+      answer.merge_commit_sha ??
+      answer.squash_commit_sha ??
+      (way === "merge" ? mergedHead : undefined);
+    const from = sha !== undefined && sha === mergedHead ? fastForwardStart(answer) : undefined;
     return {
       ...(sha ? { sha } : {}),
-      ...(typeof mergedHead === "string" && isFullCommitId(mergedHead) ? { mergedHead } : {}),
+      ...(from ? { from } : {}),
+      ...(mergedHead ? { mergedHead } : {}),
     };
   }
 

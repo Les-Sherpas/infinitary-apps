@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "gitlab-fast-forward-merge-applies-project-files",
+      "kind": "fix",
+      "area": "projects",
+      "title": "A change merged by fast-forward on GitLab takes effect without Apply",
+      "body": "In a GitLab project that merges by fast-forward and does not allow squashing, a change to its .infinitary folder that Infinitary merges now takes effect at once, whichever of the merge request's commits made it. Before, every such change waited for you to choose Apply even after you merged it.",
+      "noPicture": "No view changes: the project's page already shows settings taken from the file; a change merged by fast-forward on GitLab now reaches that state without Apply.",
+      "noDocsSite": "The project files page already says a change Infinitary merged takes effect once it is on the default branch; this fix makes that hold for a merge request merged by fast-forward on GitLab.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
