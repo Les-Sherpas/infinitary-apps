@@ -562,6 +562,7 @@
         "!src/core/orchestrator/mergeReviews.test.ts",
         "!src/core/orchestrator/mergeRefreshRace.test.ts",
         "!tests/gitlabMergeReview.test.ts",
+        "!tests/gitlabFastForwardApproval.git.test.ts",
         "!tests/mergeCardWay.test.ts",
         "!tests/batchChecksWait.test.ts",
         "!tests/githubStubRepo.test.ts",
