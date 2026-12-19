@@ -111,7 +111,7 @@ export class ShareStandIn {
     parts: string[],
   ): Promise<void> {
     const method = request.method ?? "GET";
-    if (parts[0] === "status") return send(response, 200, { open: true });
+    if (parts[0] === "status") return send(response, 200, { open: true, stable: true });
     if (parts[0] !== "links") return send(response, 404, { error: "not-found" });
     if (parts.length === 1 && method === "POST") {
       const card = await body(request);
