@@ -1,0 +1,6 @@
+{
+  "entries": [],
+  "exclusions": [
+    { "id": "intake-send-call-budget", "reason": "Repo rule only: docs/outside-intake.md's send task now names the gateway's 200 calls per task in each app run, which its reads spend as well as its writes, in place of a 400-write cap it could never reach; no app behavior changes." }
+  ]
+}

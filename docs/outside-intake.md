@@ -618,7 +618,9 @@ A draft this method says should not be sent, such as a first reply for an issue 
 It sends each other draft with no allowance, so it waits on the send task's approval card for the maintainer's tick, and its report says why each waits: a reply with anything odd about it ("What is odd") and a reply that says no or answers a dispute.
 A rerun that fails its check is not sent and raises no card: the report names it, and the next round decides again.
 It never sends a reply it rewrote without the maintainer's click.
-It sends every draft that passes, with no cap, paced inside GitHub's limits on writes from one account: one write at a time, at most 400 in one send task, and none after GitHub answers that a limit was reached; a reply it did not send is named in its report and comes back in a later round, since its item is still owed.
+It sends every draft that passes, paced inside GitHub's limits on writes from one account: one write at a time, and none after GitHub answers that a limit was reached.
+Its reads and its writes both spend the gateway's calls for one task, 200 in each run of the app (`docs/forge.md`, "Caps"), so it reads a fact from a list that covers many items, such as the project's issues or comments updated since the drafts' round, rather than from each item, and before each batch of writes reads again only what changed since its last read.
+Once those calls run out it sends nothing more; a reply it did not send is named in its report and comes back in a later round, since its item is still owed.
 It reruns the failed runs of at most 4 pull requests, those waiting longest first, so a wave of reruns never fills GitHub's machines at once; a rerun it leaves is named in its report, and a later round drafts it again.
 It reports to the first mate what it sent under which direction, what it dropped or left for a later round and why, what waits for the click and why, and what GitHub refused, which comes back next round ("What a round lists"); as an internal step it raises no outcome card ("The rule").
 
