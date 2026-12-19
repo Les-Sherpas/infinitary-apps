@@ -187,9 +187,9 @@ The voice never puts every card aside: `cards.minimize-all` from the voice only 
 A press naming anything else moves nothing, and the voice hears that it is not a move and to call `work` for anything else.
 The window runs the move as its key or command search would (`runVoiceMove`, `src/renderer/src/call/voiceMove.ts`), through the same refusals, with `CommandVia` `voice`; scrolling reaches the stage's own scroll, since the scroll keys work only in a message field.
 With Settings open, a move first returns the window to its cards and waits for them to draw, since Settings refuses every stack move and no move of the voice's closes it (`move` in `callController.ts`).
-Go to a card picks the open card whose title holds most of the spoken words, wherever it stands, and brings it forward instead of refusing: a card put aside comes back through the minus's own request, one the project focus holds back is let through.
-One waiting on its author moves nothing, since the window draws no open card off the stack, and the voice hears that it comes back once its author answers.
-The window cannot yet name a row of an automation's card, which it draws only inside that card's body.
+Go to a card reads every card's place first (`inf:cards:places`), then picks the open card or row whose title holds most of the spoken words, wherever it stands, and brings it forward instead of refusing: a card put aside comes back through the minus's own request, one the project focus holds back is let through, and a row of an automation's card brings that card, which draws the row only inside its body.
+A crewmate's card held for its close-out comes forward through bring forward's own request (`inf:cards:show`), as every surface's bring forward does (`docs/card-threads.md`, "Moving a card").
+One waiting on its author's answer or its change's merge moves nothing, and the voice hears where it waits and when it comes back.
 The window answers on `inf:call:moved` that the move ran, with the card in front once the stage drew it and where that card stood before (`from`: aside or held back), or with its own refusal words, in English, since they are served to the voice.
 A go-to's answer waits for its card to reach the front.
 Putting a card aside, going to one put aside and bringing every card back move only once the home saved them and the window read the cards again, so those answers wait for the card to reach or leave the front, or for the cards brought back to leave the put-aside list, up to two seconds (`ranMove` in `callController.ts`).

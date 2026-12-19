@@ -15,7 +15,7 @@ source:
   "#talk-instead-of-typing":
     "3adc744187b46873"
   "#call-your-first-mate":
-    "7ecc50eb7213885f"
+    "dc87db9bad5c3a9d"
   "#answer-it-on-a-card":
     "677d2fa50dbf1d37"
   "#the-whole-conversation":
@@ -108,6 +108,7 @@ Em uma ligação, você fala com o seu imediato em voz alta, e ele responde em v
 Ele sabe qual cartão está à sua frente e faz o que você pede, como faria com uma mensagem digitada.
 Numa chamada do seu computador, ele também percorre seus cartões assim que você pede: o próximo cartão, o anterior ou o próximo novo, um cartão pelo título, rolar o cartão à sua frente, maximizá-lo, sua conversa e as abas de um cartão de tarefa, e deixar o cartão à sua frente de lado ou trazer todos os cartões de volta.
 Ele também responde por você o cartão da frente: escolhe opções, digita nos campos e na caixa de resposta, responde na conversa dele e aperta um botão dizendo o nome dele; um botão que espera o seu clique, como um merge, continua sendo seu.
+Um cartão que você pede pelo título vem para a frente onde quer que esteja, mesmo que você o tenha deixado de lado ou que ele apareça dentro do cartão de uma automação.
 Isso funciona com todo modelo de voz ao vivo, menos o GPT-Live, que só conversa.
 
 Primeiro escolha um modelo de voz ao vivo em Ajustes → **Inteligência** → **Modelos** → **Voz ao vivo**.

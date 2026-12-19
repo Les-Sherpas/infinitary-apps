@@ -229,7 +229,7 @@ Every surface moves a card with the same three moves, through the two requests t
 
 - Put aside: `inf:cards:minimize` with `true`, from the window's minus, a phone, the call's voice, the first mate's `card-aside` and `infinitary-axi card aside <id>`.
 - Bring back: `inf:cards:minimize` with `false`, from the window's bring-back of every card and `infinitary-axi card forward --all`, once for each card whose place is `aside`.
-- Bring forward: `inf:cards:show`, from the window's command search and the first mate's `show-card`, and `infinitary-axi card forward <id>`, which brings the card to the front of the stack, from aside too.
+- Bring forward: `inf:cards:show`, from a phone, the call's voice for a card held for its close-out, the first mate's `show-card` and `infinitary-axi card forward <id>`, which brings the card to the front of the stack, from aside too; the window's own command search and the voice's go-to on a card the window draws, a row's automation card included, bring it forward in the window, a card put aside through the minus's request.
 
 The card service owns each move (`CardService.setMinimized` and `showOpenCard`); the requests keep their answers, so phones and older windows are unchanged.
 A move naming a row of an automation card moves that card, since the views draw the row only inside it, and leaves the row's own saved card as it was.

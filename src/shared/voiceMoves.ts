@@ -74,4 +74,10 @@ export const VOICE_MOVE_REFUSALS = {
   waitsOnItsAuthor: (title: string) =>
     // i18n-exempt: served to the call's voice, a model, never shown
     `"${title}" is off the stack, waiting on its author; it comes back once its author answers`,
+  waitsForItsMerge: (title: string) =>
+    // i18n-exempt: served to the call's voice, a model, never shown
+    `"${title}" is off the stack, waiting for its change to merge; it comes back once the change merges`,
+  notBroughtForward: (title: string) =>
+    // i18n-exempt: served to the call's voice, a model, never shown
+    `"${title}" could not be brought forward`,
 } as const;
