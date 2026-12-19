@@ -151,6 +151,7 @@ async function run(doors: readonly Door[]): Promise<Sent[]> {
   const links = new CardLinks({
     store,
     client: new ShareServiceClient(address, fetcher),
+    channel: "alpha",
     card: (id) => (id === CARD.id && !gone ? CARD : undefined),
     answeredWith: (id) => (id === CARD.id && answered ? { said: SAID } : undefined),
     consentOn: () => false,

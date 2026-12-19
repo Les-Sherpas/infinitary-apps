@@ -1329,19 +1329,14 @@ export async function createServices(
     policy,
     tasks,
     card: (cardId) => cardStore.get(cardId),
-    answeredWith: (cardId) => {
-      const action = cardStore.chosenAction(cardId);
-      if (action === undefined) return undefined;
-      const id = action.replace(/^host:/, "");
-      const said = cardStore.get(cardId)?.actions.find((one) => one.id === id)?.label;
-      return said ? { said } : {};
-    },
+    chosenAction: (cardId) => cardStore.chosenAction(cardId),
     homeKey: () => devices.identity().key,
     computerNames: () => [
       homeName(),
       sourceComputer,
       ...devices.list().map((device) => device.name),
     ],
+    version: host.app.version,
     ...(standIns.shareServiceUrl ? { serviceAddress: standIns.shareServiceUrl } : {}),
   });
   supervisor.cards.setAnsweredListener((card, said) => void cardLinks.answered(card.id, said));
