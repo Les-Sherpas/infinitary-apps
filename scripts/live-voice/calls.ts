@@ -195,9 +195,9 @@ export const CALLS: SpokenCall[] = [
       // Said again with nothing new while its work runs: the voice is still on it.
       talk("Move the sign-in fix to the top of the list."),
       twoParts(
-        "Remind me tomorrow at nine",
+        "Remind me tomorrow morning",
         "to check the release notes.",
-        "A reminder to check the release notes is set for nine tomorrow morning.",
+        "A reminder to check the release notes is set for tomorrow morning.",
       ),
       talk("Thanks, that's all."),
     ],

@@ -139,10 +139,13 @@ export function scoreReplay(records: readonly RequestRecord[]) {
       needless: list((record) => !record.work && started(record), said),
       // A request said in two parts starts once for its first part and once whole.
       repeated: list((record) => record.started.length > (record.rest ? 2 : 1), starts),
+      // The added words alone, or the first part alone, leave the request unfinished.
       unfinished: list(
         (record) =>
           record.rest !== undefined &&
-          !record.started.some((start) => holds(start.request, record.rest ?? "")),
+          !record.started.some((start) =>
+            holds(start.request, `${record.say} ${record.rest ?? ""}`),
+          ),
         starts,
       ),
       unspoken: list(

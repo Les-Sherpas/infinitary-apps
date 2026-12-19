@@ -223,13 +223,31 @@ function finishedLater(started: string[], saidBefore: string): RequestRecord {
 }
 
 // Words that finish a request under way go to work as the whole request
-// (docs/live-voice.md, "What the voice is told"); on a real call the voice
-// said it was still on it and "important card" never reached the first mate.
+// (docs/live-voice.md, "What the voice is told"); on a real call "important
+// card" never reached the first mate. Each voice's words are its own from the
+// replay before that rule.
 describe("the call replay's unfinished fault", () => {
   it("lists a request whose added words never reached work", () => {
-    const score = scoreReplay([finishedLater(["Show me the next."], "On it. Still on it.")]);
+    const score = scoreReplay([
+      finishedLater(
+        ["Show me the next."],
+        "On it. I’m still on it. That request is already running, so I can’t start it again yet.",
+      ),
+    ]);
     expect(score.faults.unfinished).toEqual([
       `"Show me the next … important card." → Show me the next.`,
+    ]);
+  });
+
+  it("lists a request whose added words reached work without its first part", () => {
+    const score = scoreReplay([
+      finishedLater(
+        ["Show me the next.", "Important card."],
+        "Showing the next one. Checking that card.",
+      ),
+    ]);
+    expect(score.faults.unfinished).toEqual([
+      `"Show me the next … important card." → Show me the next. | Important card.`,
     ]);
   });
 
