@@ -365,7 +365,7 @@ const CASES: WordsCases<FirstmateCaptainWakeKind> = {
         },
       },
       words:
-        '[fm-op] Nothing took effect after the captain\'s message, so they have no answer yet. Their words, verbatim: "Is the wakes split done?". It was filed on task 479823ee "Restructure the wakes file". Your card was refused because the crewmate\'s card is already on screen for that work: write on it with emit_card and its id. Show them the answer now with emit_card and answering true, or answer in the card\'s thread; a reaction may stand in only when the message asks for nothing. Starting, steering, stopping or closing work and changing settings are refused this turn.',
+        '[fm-op] Nothing took effect after the captain\'s message, so they have no answer yet. Their words, verbatim: "Is the wakes split done?". It was filed on task 479823ee "Restructure the wakes file". Your card was refused because the crewmate\'s card is already on screen for that work: write on it with emit_card and its id. Show them the answer now with emit_card and answering true, or answer in the card\'s thread; a reaction may stand in only when the message asks for nothing. It was not a reply under a card, so it has no number for answers_message: leave answers_message out, and name the message with ask_id "ask-10". Starting, steering, stopping or closing work and changing settings are refused this turn.',
     },
     {
       name: "a refused card",
@@ -378,7 +378,21 @@ const CASES: WordsCases<FirstmateCaptainWakeKind> = {
         },
       },
       words:
-        "[fm-op] Nothing took effect after the captain's message, so they have no answer yet. Their words, verbatim: \"Is the wakes split done?\". Your card was refused. Show them the answer now with emit_card and answering true, or answer in the card's thread; a reaction may stand in only when the message asks for nothing. Starting, steering, stopping or closing work and changing settings are refused this turn.",
+        '[fm-op] Nothing took effect after the captain\'s message, so they have no answer yet. Their words, verbatim: "Is the wakes split done?". Your card was refused. Show them the answer now with emit_card and answering true, or answer in the card\'s thread; a reaction may stand in only when the message asks for nothing. It was not a reply under a card, so it has no number for answers_message: leave answers_message out, and name the message with ask_id "ask-11". Starting, steering, stopping or closing work and changing settings are refused this turn.',
+    },
+    {
+      // Issue #880: a message typed outside any card has no number, and a
+      // retry that never said so had the first mate put its id there.
+      name: "a message typed outside any card says to leave answers_message out and name it with ask_id",
+      wake: {
+        facts: {
+          kind: "answer-missing",
+          askId: "cd2762b0",
+          excerpt: "What changed in the meter?",
+        },
+      },
+      words:
+        '[fm-op] Nothing took effect after the captain\'s message, so they have no answer yet. Their words, verbatim: "What changed in the meter?". Show them the answer now with emit_card and answering true, or answer in the card\'s thread; a reaction may stand in only when the message asks for nothing. It was not a reply under a card, so it has no number for answers_message: leave answers_message out, and name the message with ask_id "cd2762b0". Starting, steering, stopping or closing work and changing settings are refused this turn.',
     },
     {
       name: "work that ended unanswered",
@@ -392,7 +406,7 @@ const CASES: WordsCases<FirstmateCaptainWakeKind> = {
         },
       },
       words:
-        '[fm-op] The work for the captain\'s message ended with no card that answers it: 479823ee "Restructure the wakes file", b9299a73 "Review: Restructure the wakes file", so they have no answer yet. Their words, verbatim: "Is the wakes split done?". It was filed on task 479823ee "Restructure the wakes file". Show them the answer the work found now with emit_card and answering true, from its record. If another task took the work over, link it as the replacement with link_tasks instead. Starting, steering, stopping or closing work and changing settings are refused this turn.',
+        '[fm-op] The work for the captain\'s message ended with no card that answers it: 479823ee "Restructure the wakes file", b9299a73 "Review: Restructure the wakes file", so they have no answer yet. Their words, verbatim: "Is the wakes split done?". It was filed on task 479823ee "Restructure the wakes file". Show them the answer the work found now with emit_card and answering true, from its record. It was not a reply under a card, so it has no number for answers_message: leave answers_message out, and name the message with ask_id "ask-12". If another task took the work over, link it as the replacement with link_tasks instead. Starting, steering, stopping or closing work and changing settings are refused this turn.',
     },
   ],
   "taken-back": [

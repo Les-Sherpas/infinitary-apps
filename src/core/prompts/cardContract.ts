@@ -551,6 +551,17 @@ export const CARD_PARAMS = {
     "With reply alone and answers_message on your own card: ends it as read, as Done does, so the message it answers counts it. close_card withdraws it and answers nothing.",
   firstmateSettles:
     "With reply alone and answers_message on your own decision whose choices the captain's words settled: what they decided, in a few words. Its choices go, and their message is its answer.",
+  /**
+   * Served to the first mate before any call, with the rule its refusal
+   * carries (`ANSWERS_MESSAGE_REFUSAL_HINT`): a message's id written here
+   * unquoted makes the whole call unreadable, and every runtime's model client
+   * refuses that before the app's tool or its refusal runs, so only words
+   * served before the call reach it; the no-card answer retry
+   * (`renderAnswerMissing`) says it again. Only the first mate is served
+   * message ids (`open_asks`, `ask_id`) to put here.
+   */
+  firstmateAnswersMessage:
+    "The captain's line number it answers, as a wake or the card's thread gives it, such as 5897; a message's id goes in ask_id. A message typed outside any card has none: leave this out.",
   id: "Stable kebab-case id",
   asks_again:
     "Only after a refusal for a question the captain already answered: card names the card it cited, why says what changed.",

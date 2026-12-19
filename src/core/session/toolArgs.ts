@@ -137,13 +137,25 @@ function compiledSchemaOf(parameters: object): z.ZodObject {
   return compiled;
 }
 
+/** The tool's own words for each refused top-level parameter that has some, once each. */
+function hintsFor(hints: Readonly<Record<string, string>> | undefined, error: z.ZodError): string {
+  if (!hints) return "";
+  const refused = new Set(error.issues.map((issue) => issue.path[0]));
+  return [...refused]
+    .flatMap((name) =>
+      typeof name === "string" && Object.hasOwn(hints, name) ? [` ${hints[name]}`] : [],
+    )
+    .join("");
+}
+
 /**
  * Validate raw tool arguments against a bound tool's parameter schema using
  * `zodRefusal` so Claude, Pi and Antigravity seats all return the same
- * plain-English refusal with parameter paths, what came, and what passes.
+ * plain-English refusal with parameter paths, what came, and what passes,
+ * followed by the tool's own words for each refused parameter that has them.
  */
 export function validateToolArgs(
-  tool: Pick<BoundTool, "name" | "parameters">,
+  tool: Pick<BoundTool, "name" | "parameters" | "refusalHints">,
   rawArgs: unknown,
 ): { ok: true; data: Record<string, unknown> } | { ok: false; message: string } {
   const schema = compiledSchemaOf(tool.parameters);
@@ -152,6 +164,6 @@ export function validateToolArgs(
   // i18n-exempt: tool schema refusal served only to the agent
   return {
     ok: false,
-    message: `${tool.name} refused: ${zodRefusal(parsed.error, { input: rawArgs })}`,
+    message: `${tool.name} refused: ${zodRefusal(parsed.error, { input: rawArgs })}${hintsFor(tool.refusalHints, parsed.error)}`,
   };
 }

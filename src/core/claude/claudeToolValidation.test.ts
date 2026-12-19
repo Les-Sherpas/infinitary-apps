@@ -1,9 +1,11 @@
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import { Type } from "typebox";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { z } from "zod";
 import { AcpToolServer } from "../antigravity/acpToolServer";
+import { agyFieldGuide } from "../antigravity/toolBudget";
+import { createEmitCardTool } from "../pi/cardTool";
 import { piToolOf } from "../pi/toolSpec";
 import { boundTool, stringEnum, zodParameter } from "../session/tools";
 import { claudeToolServer } from "./claudeTaskTools";
@@ -212,6 +214,107 @@ describe("runtime tool validation boundaries (Claude, Pi, Antigravity)", () => {
       const text = (result.content as { type: string; text: string }[])[0]?.text ?? "";
       expect(text).toBe("observations must be a list. count is too large; at most 5 pass.");
       expect(text).not.toContain("is required");
+    } finally {
+      await client.close();
+      await server.instance.close();
+    }
+  });
+
+  // Issue #880: a first mate answering a message typed outside any card put
+  // the message's id in answers_message and repeated the call; the refusal
+  // must say what the field takes and that it can be left out, so the next
+  // call passes.
+  it("refuses an answers_message that is a message id with what it takes, and the call without it shows the card, on all three seats", async () => {
+    const onCard = vi.fn(() => "card-fm-meter");
+    const emitCard = createEmitCardTool(onCard, undefined, { role: "firstmate" });
+    const card = { title: "What changed in the meter", body: "<p>The meter reads tokens.</p>" };
+    const withId = { ...card, answers_message: "cd2762b0" };
+    const expected =
+      "emit_card refused: answers_message is text (8 characters), and a number passes. answers_message takes only the number of the captain's line it answers, as a wake or the card's thread gives it, such as 5897, never a message's id. A message with no such number, such as one typed outside any card, takes none: leave answers_message out. Nothing was shown.";
+
+    // Pi boundary
+    const pi = piToolOf(emitCard);
+    expect(() => pi.prepareArguments?.(withId)).toThrow(expected);
+    expect(onCard).not.toHaveBeenCalled();
+    await pi.execute(
+      "call-1",
+      pi.prepareArguments?.(card) as never,
+      undefined,
+      undefined,
+      undefined as never,
+    );
+    expect(onCard).toHaveBeenCalledTimes(1);
+
+    // Antigravity boundary
+    const agy = new AcpToolServer([emitCard]);
+    const refusedOnAgy = await agy.call("emit_card", withId);
+    expect(refusedOnAgy.isError).toBe(true);
+    expect((refusedOnAgy.content as { type: string; text: string }[])[0]?.text).toBe(expected);
+    expect(onCard).toHaveBeenCalledTimes(1);
+    expect((await agy.call("emit_card", card)).isError).toBeFalsy();
+    expect(onCard).toHaveBeenCalledTimes(2);
+
+    // Claude boundary
+    const server = claudeToolServer([emitCard]);
+    const client = new Client({ name: "test-client", version: "1.0.0" });
+    const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
+    await server.instance.connect(serverTransport);
+    await client.connect(clientTransport);
+    try {
+      const refused = await client.callTool({ name: "emit_card", arguments: withId });
+      expect(refused.isError).toBe(true);
+      expect((refused.content as { type: string; text: string }[])[0]?.text).toBe(expected);
+      expect(onCard).toHaveBeenCalledTimes(2);
+      expect((await client.callTool({ name: "emit_card", arguments: card })).isError).toBeFalsy();
+      expect(onCard).toHaveBeenCalledTimes(3);
+
+      // A message's number still passes, and a refusal of another field says nothing of it.
+      const numbered = await client.callTool({
+        name: "emit_card",
+        arguments: { ...card, answers_message: 5897 },
+      });
+      expect(numbered.isError).toBeFalsy();
+      expect(onCard).toHaveBeenLastCalledWith(expect.objectContaining({ answersMessage: 5897 }));
+      const otherField = await client.callTool({
+        name: "emit_card",
+        arguments: { ...card, width: "huge" },
+      });
+      expect(otherField.isError).toBe(true);
+      const otherText = (otherField.content as { type: string; text: string }[])[0]?.text ?? "";
+      expect(otherText).toContain("width");
+      expect(otherText).not.toContain("answers_message");
+    } finally {
+      await client.close();
+      await server.instance.close();
+    }
+  });
+
+  // Issue #880: the message id the first mate wrote was unquoted, so the model
+  // client refused the whole call as unreadable before the refusal above could
+  // run; what the field takes must reach the first mate before it writes the call.
+  it("serves the first mate what answers_message takes before any call, on all three seats", async () => {
+    const emitCard = createEmitCardTool(() => "card-fm-meter", undefined, { role: "firstmate" });
+    const expected =
+      "The captain's line number it answers, as a wake or the card's thread gives it, such as 5897; a message's id goes in ask_id. A message typed outside any card has none: leave this out.";
+    type Served = { properties?: Record<string, { description?: string }> };
+
+    // Pi boundary
+    const pi = piToolOf(emitCard);
+    expect((pi.parameters as Served).properties?.answers_message?.description).toBe(expected);
+
+    // Antigravity boundary: its served schemas are bare, and its field guide carries each field's words.
+    expect(agyFieldGuide([emitCard]).split("\n")).toContain(`- answers_message: ${expected}`);
+
+    // Claude boundary
+    const server = claudeToolServer([emitCard]);
+    const client = new Client({ name: "test-client", version: "1.0.0" });
+    const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
+    await server.instance.connect(serverTransport);
+    await client.connect(clientTransport);
+    try {
+      const { tools } = await client.listTools();
+      const served = tools.find((tool) => tool.name === "emit_card")?.inputSchema as Served;
+      expect(served.properties?.answers_message?.description).toBe(expected);
     } finally {
       await client.close();
       await server.instance.close();

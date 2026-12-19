@@ -1,0 +1,13 @@
+# The answer retry for a message under no card says to leave answers_message out
+
+Issue #880: a first mate answering a captain's message that was not a reply under a card had its `emit_card` call refused on every try, so the answer never reached a card.
+The retry wake for such a message (`answer-missing`) said nothing about `answers_message`, and the first mate filled it with the message's `open_asks` id, written bare, which the model client refused as unreadable before any app tool saw the call.
+
+What the first mate is now told:
+
+- The `answer-missing` wake, when the message was not a reply under a card, says it has no number for `answers_message`, to leave that field out, and to name the message with `ask_id`, giving its `open_asks` id in quotes, so the id is tied to the field it belongs in. The retry turn has read that message, so `ask_id` accepts it. The retry for a reply under a card is unchanged and still names the card and the message's number.
+- `emit_card`'s refusal of an `answers_message` that is not a message's number, such as an id written in quotes, adds what the field takes, with one example, and that a message with no such number, such as one typed outside any card, leaves it out. The crewmate's `emit_card` gives the same words.
+- The first mate's `emit_card` schema describes `answers_message` before any call: a line's number as a wake or the card's thread gives it, a message's id goes in `ask_id`, and a message typed outside any card has none. An id written there unquoted makes the call unreadable, which each runtime's model client (the Claude client, Pi's argument parser, Antigravity) refuses before the app's tool or its refusal runs, so the refusal above never reaches it: this description reaches the first try, and the wake above repeats it on the retry for a message typed outside any card. A crewmate is served no message ids, so its schema keeps the field bare.
+
+Homes: the first rule is the `answer-missing` wake; the second is `emit_card`'s refusal, carried by the bound tool's new `refusalHints`, which the shared argument check adds after its own words when it refuses that parameter; the third is the first mate's `answers_message` description (`CARD_PARAMS.firstmateAnswersMessage`), which says the refusal's rule before the call because the refusal cannot reach an unreadable one.
+Cost: the first mate's fixed context grows by 50 tokens (22,627 to 22,677 by the app's own count, 6,981 left under its budget); the crewmates' does not change. The wake grows by about 40 tokens on the retries it reaches, and the refusal by about 60 tokens when it is served.
