@@ -1,5 +1,6 @@
 import { join } from "node:path";
 import { browserRulesOf } from "@shared/browserRules";
+import { deviceRunsWork } from "@shared/devices";
 import type { FmEvent } from "@shared/events";
 import { browserRuleValues, type ManagedPolicy } from "@shared/managedPolicy";
 import { canOpenAgain } from "@shared/taskBrowser";
@@ -136,11 +137,12 @@ export function createHomeBrowserStores(options: HomeBrowserOptions): HomeBrowse
     activeTasks: () => tasks.listActive().map((task) => task.id),
     nameOf: (deviceId) =>
       options.devices.list().find((device) => device.id === deviceId)?.name ?? "That computer",
-    // Each computer that runs work keeps its own signed-in sites, which Settings lists.
+    // Each computer that runs work keeps its own signed-in sites, which Settings lists,
+    // a computer that also controls the first mate (kind `mac`) among them.
     computers: () =>
       options.devices
         .list()
-        .filter((device) => device.kind === "work")
+        .filter((device) => deviceRunsWork(device.kind))
         .map((device) => device.id),
     privateSites,
     installedOnly: () => options.policy().disableBuiltInBrowserEngine === true,

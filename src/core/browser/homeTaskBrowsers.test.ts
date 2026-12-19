@@ -1,9 +1,15 @@
-import { canOpenAgain } from "@shared/taskBrowser";
+import { join } from "node:path";
+import { type DeviceKind, type DeviceView, deviceKindSchema } from "@shared/devices";
+import { PROTOCOL_VERSION } from "@shared/ipc";
+import { type EffectivePolicy, NO_POLICY } from "@shared/managedPolicy";
+import { canOpenAgain, type SavedSignIn } from "@shared/taskBrowser";
 import { describe, expect, it } from "vitest";
+import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { harness } from "../../../tests/helpers/taskBrowserStandIn";
+import type { WorkDeviceContact } from "../connection/connectionTypes";
 import type { TaskRecord } from "../storage/taskRecordTypes";
 import type { TaskChange } from "../tasks/taskWriter";
-import { openTaskChannel } from "./homeTaskBrowsers";
+import { createHomeBrowserStores, openTaskChannel } from "./homeTaskBrowsers";
 import { TASK_BROWSER_IDLE_MS } from "./taskBrowsers";
 
 /**
@@ -112,5 +118,137 @@ describe("a closed task the browser limit refused", () => {
     expect(browsers.waits("t5")).toBe(false);
     browsers.stopByCaptain("t1");
     expect(slotFree).toEqual([]);
+  });
+});
+
+/**
+ * The computers that run work, as the home picks them for Settings' signed-in
+ * sites and its browser policy order (docs/task-browser.md, "Signed-in sites";
+ * docs/managed-policy.md, "The crew's browser"). Intent: INF-15603, a
+ * computer that also controls the first mate (kind `mac`) runs work too, yet
+ * its sites never showed in Settings, so Remove, the rule and Remove all could
+ * not reach them. Each case is one device kind; every kind is covered.
+ */
+const RUNS_WORK: Record<DeviceKind, boolean> = { mac: true, work: true, view: false };
+
+/** A paired computer of each kind, each keeping one site of its own. */
+const PAIRED: { device: DeviceView; site: SavedSignIn }[] = [
+  {
+    device: { id: "macbook-pro", kind: "mac", name: "MacBook Pro", pairedAt: 1_765_000_000_000 },
+    site: { site: "apple.com", savedAt: 1_765_900_000_000, id: "apple-entry", automatic: true },
+  },
+  {
+    device: { id: "windows-pc", kind: "work", name: "Windows PC", pairedAt: 1_765_100_000_000 },
+    site: { site: "github.com", savedAt: 1_765_800_000_000, id: "github-entry" },
+  },
+  {
+    device: { id: "macbook-air", kind: "view", name: "MacBook Air", pairedAt: 1_765_200_000_000 },
+    site: { site: "slack.com", savedAt: 1_765_700_000_000, id: "slack-entry", automatic: true },
+  },
+];
+
+function homeWith(paired: typeof PAIRED) {
+  const dir = scratchDir("infinitary-home-computers-");
+  const asked: [string, string, unknown][] = [];
+  const contacts = new Set<(contact: WorkDeviceContact) => void>();
+  let policy: EffectivePolicy = NO_POLICY;
+  const stores = createHomeBrowserStores({
+    host: {
+      app: { packaged: false } as never,
+      browser: {
+        open: async () => {
+          throw new Error("No page opens here.");
+        },
+      },
+    },
+    paths: {
+      webSignInsDir: join(dir, "web-sign-ins"),
+      privateSitesFile: join(dir, "private-sites.json"),
+      crewmatesDir: join(dir, "crewmates"),
+    } as never,
+    tasks: {
+      get: () => undefined,
+      note: () => undefined,
+      listActive: () => [],
+      onChange: () => () => undefined,
+    } as never,
+    workDevices: {
+      ask: async (deviceId, channel, args) => {
+        asked.push([deviceId, channel, args]);
+        if (channel === "inf:task-browser:sign-ins")
+          return { signIns: [paired.find((one) => one.device.id === deviceId)?.site] };
+        if (channel === "inf:task-browser:facts") return { facts: [] };
+        return { ok: true };
+      },
+      onWorkDevice: (listener) => {
+        contacts.add(listener);
+        return () => contacts.delete(listener);
+      },
+      version: () => ({
+        contract: PROTOCOL_VERSION,
+        takesWork: true,
+        changes: ["kept-sign-ins", "task-browser-policy"],
+      }),
+    },
+    devices: { list: () => paired.map((one) => one.device) },
+    cardStack: () => undefined,
+    broadcastEvent: () => undefined,
+    policy: () => policy,
+  });
+  if (!stores) throw new Error("This host keeps task browsers, so the home has its stores.");
+  return {
+    stores,
+    asked,
+    inReach: (deviceId: string) => {
+      for (const listener of contacts) listener({ deviceId, contact: "in-reach" });
+    },
+    setPolicy: (next: EffectivePolicy) => {
+      policy = next;
+    },
+  };
+}
+
+const settled = () => new Promise((settle) => setImmediate(settle));
+
+describe("the computers that run work, of every kind", () => {
+  it("Settings lists each one's signed-in sites and asks no computer that only controls", async () => {
+    expect(deviceKindSchema.options).toEqual(Object.keys(RUNS_WORK));
+    for (const kind of deviceKindSchema.options) {
+      const paired = PAIRED.filter((one) => one.device.kind === kind);
+      const { stores, asked } = homeWith(paired);
+      const view = await stores.signInsView();
+      const listed = RUNS_WORK[kind]
+        ? paired.map(({ device, site }) => ({
+            deviceId: device.id,
+            name: device.name,
+            signIns: [site],
+          }))
+        : undefined;
+      expect(view.computers, kind).toEqual(listed);
+      expect(
+        asked.map(([deviceId]) => deviceId),
+        kind,
+      ).toEqual(RUNS_WORK[kind] ? paired.map(({ device }) => device.id) : []);
+      stores.closeAll();
+    }
+  });
+
+  it("each one in reach hears the home's browser policy order each time it changes", async () => {
+    for (const kind of deviceKindSchema.options) {
+      const paired = PAIRED.filter((one) => one.device.kind === kind);
+      const { stores, asked, inReach, setPolicy } = homeWith(paired);
+      for (const { device } of paired) inReach(device.id);
+      await settled();
+      asked.length = 0;
+      setPolicy({ ...NO_POLICY, disableBrowser: true });
+      stores.policyChanged();
+      await settled();
+      expect(asked, kind).toEqual(
+        RUNS_WORK[kind]
+          ? paired.map(({ device }) => [device.id, "inf:task-browser:policy", [{ disabled: true }]])
+          : [],
+      );
+      stores.closeAll();
+    }
   });
 });
