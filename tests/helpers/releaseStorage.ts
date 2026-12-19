@@ -6,20 +6,30 @@ import { type ReadWaiting, ReleaseStorage } from "../../scripts/release-storage.
  * `unavailableReads` reads answer HTTP 500 first, as R2 did during an incident.
  * `unavailableWrites` uploads answer HTTP 500 first, as R2 did to an alpha's first installer
  * upload; with `keptBeforeError`, R2 keeps each of those uploads' bytes before it answers 500.
+ * The first `answeredTogether` uploads get no answer until all of them have arrived, as R2 is
+ * still taking a release's first installers when its last one starts; a client that waits for
+ * one upload's answer before sending the next never hears back.
  */
 export function releaseStorageFixture({
   waiting,
   unavailableReads = 0,
   unavailableWrites = 0,
   keptBeforeError = false,
+  answeredTogether = 0,
 }: {
   waiting?: ReadWaiting;
   unavailableReads?: number;
   unavailableWrites?: number;
   keptBeforeError?: boolean;
+  answeredTogether?: number;
 } = {}) {
   let unavailable = unavailableReads;
   let unavailableUploads = unavailableWrites;
+  let awaitedUploads = answeredTogether;
+  let answerUploads = () => {};
+  const uploadsArrived = new Promise<void>((resolve) => {
+    answerUploads = resolve;
+  });
   const objects = new Map<string, { bytes: Buffer; etag: string }>();
   const calls: {
     method: string;
@@ -50,9 +60,12 @@ export function releaseStorageFixture({
         ? new Response(new Uint8Array(current.bytes), { headers: { etag: current.etag } })
         : new Response(null, { status: 404 });
     if (method !== "PUT") throw new Error(`Unexpected storage method ${method}`);
+    const held = awaitedUploads > 0;
+    if (held && --awaitedUploads === 0) answerUploads();
     // The body is read before any refusal, as fetch sends it: a file stream left unread would
     // still open its file after the caller let it go.
     const bytes = Buffer.from(await new Response(init?.body).arrayBuffer());
+    if (held) await uploadsArrived;
     if (
       (headers.get("if-none-match") === "*" && current) ||
       (headers.has("if-match") && headers.get("if-match") !== current?.etag)

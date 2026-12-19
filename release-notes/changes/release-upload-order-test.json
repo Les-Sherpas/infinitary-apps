@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "release-upload-order-test",
+      "reason": "Internal: the release upload order test now has its stand-in storage answer no upload until every file's has started, so it passes however fast each file's hash read finishes; the release scripts and the app are unchanged."
+    }
+  ]
+}

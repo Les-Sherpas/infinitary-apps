@@ -1,8 +1,7 @@
 import { createHash } from "node:crypto";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import type { AddressInfo } from "node:net";
-import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
@@ -15,6 +14,7 @@ import {
   ReleaseStorage,
 } from "../scripts/release-storage.mjs";
 import { releaseStorageFixture } from "./helpers/releaseStorage";
+import { scratchDir } from "./helpers/scratchDirs.ts";
 
 // INF-1613/INF-1620: immutable public downloads precede one conditional feed switch.
 // Real project picture bytes stand in only for artifact identity, never for a signed installer.
@@ -452,12 +452,11 @@ describe("publishing a release's downloads", () => {
   const names = [zip, ...rest];
   const keyOf = (name: string) => `releases/v${version}/${name}`;
   const release = (count: number) => {
-    const folder = mkdtempSync(join(tmpdir(), "publish-downloads-"));
-    const files = names.slice(0, count).map((name) => {
+    const folder = scratchDir("publish-downloads-");
+    return names.slice(0, count).map((name) => {
       writeFileSync(join(folder, name), bytes);
       return join(folder, name);
     });
-    return { files, done: () => rmSync(folder, { recursive: true, force: true }) };
   };
   /** The download site serving exactly what the storage holds, as the public read-back sees it. */
   const siteOf =
@@ -472,38 +471,34 @@ describe("publishing a release's downloads", () => {
       };
     };
 
+  // Storage answers no upload until every file's has started, so the order in which the files'
+  // hash reads finish cannot put a sidecar first. A publisher that sends one file at a time waits
+  // on its first upload's answer for good, so this test times out on it.
   it("starts every file's upload before any file's sidecar, and reports each file in file order", async () => {
-    const f = releaseStorageFixture();
-    const { files, done } = release(names.length);
-    try {
-      const results = await publishDownloads(
-        f.storage,
-        { version, files, downloadBase },
-        { read: siteOf(f.objects, (key) => (key === keyOf(zip) ? [4096] : [])) },
-      );
-      expect(
-        f.calls
-          .slice(0, names.length)
-          .map((call) => `${call.method} ${call.key}`)
-          .sort(),
-      ).toEqual(names.map((name) => `PUT ${keyOf(name)}`).sort());
-      expect(results.map((result) => result.key)).toEqual(names.map(keyOf));
-      expect(results.map((result) => ("size" in result ? result.size : null))).toEqual(
-        names.map(() => bytes.length),
-      );
-      expect(results.map((result) => ("resumedAt" in result ? result.resumedAt : null))).toEqual([
-        [4096],
-        [],
-        [],
-        [],
-      ]);
-      for (const name of names)
-        expect(f.objects.get(`${keyOf(name)}.sha256`)?.bytes.toString()).toBe(
-          `${sha256}  ${name}\n`,
-        );
-    } finally {
-      done();
-    }
+    const f = releaseStorageFixture({ answeredTogether: names.length });
+    const results = await publishDownloads(
+      f.storage,
+      { version, files: release(names.length), downloadBase },
+      { read: siteOf(f.objects, (key) => (key === keyOf(zip) ? [4096] : [])) },
+    );
+    expect(
+      f.calls
+        .slice(0, names.length)
+        .map((call) => `${call.method} ${call.key}`)
+        .sort(),
+    ).toEqual(names.map((name) => `PUT ${keyOf(name)}`).sort());
+    expect(results.map((result) => result.key)).toEqual(names.map(keyOf));
+    expect(results.map((result) => ("size" in result ? result.size : null))).toEqual(
+      names.map(() => bytes.length),
+    );
+    expect(results.map((result) => ("resumedAt" in result ? result.resumedAt : null))).toEqual([
+      [4096],
+      [],
+      [],
+      [],
+    ]);
+    for (const name of names)
+      expect(f.objects.get(`${keyOf(name)}.sha256`)?.bytes.toString()).toBe(`${sha256}  ${name}\n`);
   });
 
   // Bounded check: every subset of failing files, for releases of one to four files. A file fails
@@ -517,28 +512,23 @@ describe("publishing a release's downloads", () => {
           if (fails(index))
             f.objects.set(keyOf(name), { bytes: Buffer.from("other bytes"), etag: '"other"' });
         });
-        const { files, done } = release(count);
-        try {
-          const results = await publishDownloads(
-            f.storage,
-            { version, files, downloadBase },
-            { read: siteOf(f.objects) },
-          );
-          expect(results.map((result) => result.key)).toEqual(names.slice(0, count).map(keyOf));
-          results.forEach((result, index) => {
-            const name = names[index] ?? "";
-            if (fails(index)) {
-              expect(result.error).toBe(`Published bytes never change: ${keyOf(name)}`);
-              expect(f.objects.has(`${keyOf(name)}.sha256`)).toBe(false);
-            } else {
-              expect(result.error).toBeUndefined();
-              expect(f.objects.get(keyOf(name))?.bytes.equals(bytes)).toBe(true);
-              expect(f.objects.has(`${keyOf(name)}.sha256`)).toBe(true);
-            }
-          });
-        } finally {
-          done();
-        }
+        const results = await publishDownloads(
+          f.storage,
+          { version, files: release(count), downloadBase },
+          { read: siteOf(f.objects) },
+        );
+        expect(results.map((result) => result.key)).toEqual(names.slice(0, count).map(keyOf));
+        results.forEach((result, index) => {
+          const name = names[index] ?? "";
+          if (fails(index)) {
+            expect(result.error).toBe(`Published bytes never change: ${keyOf(name)}`);
+            expect(f.objects.has(`${keyOf(name)}.sha256`)).toBe(false);
+          } else {
+            expect(result.error).toBeUndefined();
+            expect(f.objects.get(keyOf(name))?.bytes.equals(bytes)).toBe(true);
+            expect(f.objects.has(`${keyOf(name)}.sha256`)).toBe(true);
+          }
+        });
       }
     }
   });
