@@ -71,7 +71,7 @@ source:
   "#carry-over-a-claude-code-or-codex-policy":
     "574e2da20251fd52"
   "#what-claude-code-and-antigravity-still-enforce":
-    "906c4068edf75cdb"
+    "a2f53aa7bd42e7df"
 title: 在你的組織中管理 Infinitary
 description: 給管理員看的。透過 Mac 設定描述檔、Windows 群組原則或原則檔案，在你管理的電腦上關閉船員的瀏覽器、遠端存取、診斷，以及個人自己的用量回報，限制船員的瀏覽器開啟的網站和登入的帳號，在其他裝置操作某台電腦之前先取得許可，限制船員自行處理的範圍，在船員的每項操作之前執行你自己的 Hook，限制船員連線的 MCP 伺服器、讀取的技能以及作業手冊和面板的來源，並把用量、錯誤和稽核日誌傳送到你自己的收集器。
 ---
@@ -775,6 +775,8 @@ Infinitary 用來執行模型的程式中，有兩個是完整的程式，帶有
   Claude Code 留給人決定的操作，只有在這個人在卡片上同意後才會執行。
   當你的 Claude Code 原則強制使用自動模式時，由 Claude 自己的審查者決定每項操作，你的 `autoReview` 規則會當作它的 `autoMode` 設定傳給它，Infinitary 的審查者不會再被詢問，所以兩次審查永遠不會疊加。
   設定 → **一般** 會指出關閉了略過權限的 Claude Code 原則，並說明 Claude 船員以哪種模式工作。
+  當它的沙盒不讓任何指令出去時（`allowUnsandboxedCommands` 為 `false`），船員的指令無法到達 Infinitary，所以 Claude 船員改用 Infinitary 的工具 `mcp__infinitary__app_command` 執行 Infinitary 自己的指令，其他指令仍留在沙盒中。
+  Hook 會以這個工具的名稱看到這些呼叫；由於 Claude 的審查者把 Infinitary 自己的工具留給 Infinitary，Infinitary 會像檢查其他任何模型上的操作一樣檢查每一次呼叫。
 - **Antigravity** 在這個人的 Google 帳號和 Google 的條款下執行它自己的代理程式迴圈。
   它在每項操作前都會詢問 Infinitary，Infinitary 用與其他所有模型相同的檢查來回覆每一項，在 **自動審查** 下使用自己的審查者。
   Antigravity 自己拒絕的操作仍會被拒絕。

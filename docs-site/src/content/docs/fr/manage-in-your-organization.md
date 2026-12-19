@@ -71,7 +71,7 @@ source:
   "#carry-over-a-claude-code-or-codex-policy":
     "574e2da20251fd52"
   "#what-claude-code-and-antigravity-still-enforce":
-    "906c4068edf75cdb"
+    "a2f53aa7bd42e7df"
 title: Gérer Infinitary dans votre organisation
 description: Pour les administrateurs. Désactivez le navigateur de l’équipage, l’accès à distance, les Diagnostics et les rapports d’utilisation propres à une personne, limitez les sites qu’ouvre le navigateur de l’équipage et les comptes auxquels il se connecte, demandez un accord avant qu’un autre appareil pilote un ordinateur, limitez ce que l’équipage fait de lui-même et exécutez vos propres hooks avant chaque action de l’équipage, limitez les serveurs MCP qu’il joint, les compétences qu’il lit et la provenance de ses procédures et panneaux, sur les ordinateurs que vous gérez, avec un profil Mac, une stratégie de groupe Windows ou un fichier de stratégie, et envoyez l’utilisation, les erreurs et un journal d’audit à votre propre collecteur.
 ---
@@ -775,6 +775,8 @@ Un modèle sur l’un d’eux répond à deux stratégies, celle de cette page e
   Une action que Claude Code retient pour une personne ne s’exécute qu’après le oui de la personne sur une carte.
   Quand votre stratégie Claude Code impose le mode auto, le propre relecteur de Claude décide de chaque action, avec vos règles `autoReview` qui lui sont passées comme son réglage `autoMode`, et le relecteur d’Infinitary n’est pas sollicité en plus, si bien que deux revues ne s’empilent jamais.
   Réglages → **Général** nomme une stratégie Claude Code qui désactive le contournement des permissions, et indique dans quel mode travaillent les équipiers Claude.
+  Quand son bac à sable ne laisse sortir aucune commande (`allowUnsandboxedCommands` à `false`), les commandes d’un équipier n’atteignent pas Infinitary, donc un équipier Claude exécute les commandes propres d’Infinitary par l’outil `mcp__infinitary__app_command` d’Infinitary, et toute autre commande reste dans le bac à sable.
+  Un hook voit ces appels sous le nom de cet outil, et Infinitary vérifie chacun comme il vérifie une action sur n’importe quel autre modèle, puisque le relecteur de Claude laisse les outils propres d’Infinitary à Infinitary.
 - **Antigravity** fait tourner sa propre boucle d’agent sous le compte Google de la personne et les conditions de Google.
   Il demande à Infinitary avant chaque action, et Infinitary répond à chacune par la même vérification que pour tout autre modèle, avec son propre relecteur en **Revue automatique**.
   Une action qu’Antigravity refuse de lui-même reste refusée.

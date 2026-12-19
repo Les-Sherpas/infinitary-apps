@@ -71,7 +71,7 @@ source:
   "#carry-over-a-claude-code-or-codex-policy":
     "574e2da20251fd52"
   "#what-claude-code-and-antigravity-still-enforce":
-    "906c4068edf75cdb"
+    "a2f53aa7bd42e7df"
 title: Infinitary in deiner Organisation verwalten
 description: Für Administratoren. Schalte den Browser der Crew, den Fernzugriff, die Diagnose und die eigenen Nutzungsberichte einer Person aus, beschränke die Websites, die der Browser der Crew öffnet, und die Konten, bei denen er sich anmeldet, verlange eine Zustimmung, bevor ein anderes Gerät einen Computer steuert, begrenze, wie viel die Crew selbstständig tut, und führe vor jeder Aktion der Crew deine eigenen Hooks aus, begrenze die MCP-Server, die sie erreicht, die Skills, die sie liest, und woher ihre Leitfäden und Panels kommen, auf den Computern, die du verwaltest, mit einem Mac-Profil, einer Windows-Gruppenrichtlinie oder einer Richtliniendatei, und sende Nutzung, Fehler und ein Audit-Protokoll an deinen eigenen Collector.
 ---
@@ -775,6 +775,8 @@ Ein Modell in einem der beiden unterliegt zwei Richtlinien, der dieser Seite und
   Eine Aktion, die Claude Code für eine Person zurückhält, wird erst nach dem Ja der Person auf einer Karte ausgeführt.
   Erzwingt deine Claude-Code-Richtlinie den Auto-Modus, entscheidet Claudes eigener Reviewer über jede Aktion, wobei ihm deine `autoReview`-Regeln als seine Einstellung `autoMode` übergeben werden, und der Reviewer von Infinitary wird nicht zusätzlich gefragt, sodass sich nie zwei Reviews stapeln.
   Einstellungen → **Allgemein** nennt eine Claude-Code-Richtlinie, die das Umgehen von Berechtigungen ausschaltet, und sagt, in welchem Modus Claude-Crewmitglieder arbeiten.
+  Lässt seine Sandbox keinen Befehl hinaus (`allowUnsandboxedCommands` auf `false`), erreichen die Befehle eines Crewmitglieds Infinitary nicht, also führt ein Claude-Crewmitglied die eigenen Befehle von Infinitary stattdessen über das Werkzeug `mcp__infinitary__app_command` von Infinitary aus, und jeder andere Befehl bleibt in der Sandbox.
+  Ein Hook sieht diese Aufrufe unter dem Namen dieses Werkzeugs, und Infinitary prüft jeden davon so, wie es eine Aktion auf jedem anderen Modell prüft, da Claudes Reviewer die eigenen Werkzeuge von Infinitary Infinitary überlässt.
 - **Antigravity** führt seine eigene Agentenschleife unter dem Google-Konto der Person und den Bedingungen von Google aus.
   Es fragt Infinitary vor jeder Aktion, und Infinitary beantwortet jede über dieselbe Prüfung wie bei jedem anderen Modell, mit seinem eigenen Reviewer unter **Automatisches Review**.
   Eine Aktion, die Antigravity von sich aus ablehnt, bleibt abgelehnt.

@@ -71,7 +71,7 @@ source:
   "#carry-over-a-claude-code-or-codex-policy":
     "574e2da20251fd52"
   "#what-claude-code-and-antigravity-still-enforce":
-    "906c4068edf75cdb"
+    "a2f53aa7bd42e7df"
 title: Administrar Infinitary en tu organización
 description: Para administradores. Desactiva el navegador de la tripulación, el acceso remoto, los Diagnósticos y los informes de uso propios de una persona, limita los sitios que abre el navegador de la tripulación y las cuentas en las que inicia sesión, pide un permiso antes de que otro dispositivo controle una computadora, limita cuánto hace la tripulación por su cuenta y ejecuta tus propios hooks antes de cada acción de la tripulación, limita los servidores MCP a los que llega, las habilidades que lee y de dónde vienen sus manuales y paneles, en las computadoras que administras, con un perfil de Mac, una directiva de grupo de Windows o un archivo de directiva, y envía el uso, los errores y un registro de auditoría a tu propio recopilador.
 ---
@@ -775,6 +775,8 @@ Un modelo en cualquiera de los dos responde a dos directivas, la de esta página
   Una acción que Claude Code retiene para una persona se ejecuta solo después del sí de la persona en una tarjeta.
   Cuando tu directiva de Claude Code impone el modo automático, el propio revisor de Claude decide cada acción, con tus reglas `autoReview` pasadas como su ajuste `autoMode`, y no se consulta además al revisor de Infinitary, así que nunca se acumulan dos revisiones.
   Configuración → **General** nombra una directiva de Claude Code que desactiva la omisión de permisos, y dice en qué modo trabajan los tripulantes de Claude.
+  Cuando su sandbox no deja salir ningún comando (`allowUnsandboxedCommands` en `false`), los comandos de un tripulante no llegan a Infinitary, así que un tripulante de Claude ejecuta los comandos propios de Infinitary con la herramienta `mcp__infinitary__app_command` de Infinitary, y cualquier otro comando sigue en el sandbox.
+  Un hook ve esas llamadas con el nombre de esa herramienta, e Infinitary revisa cada una como revisa una acción en cualquier otro modelo, ya que el revisor de Claude deja las herramientas propias de Infinitary a Infinitary.
 - **Antigravity** ejecuta su propio bucle de agente con la cuenta de Google de la persona y bajo las condiciones de Google.
   Le pregunta a Infinitary antes de cada acción, e Infinitary responde a cada una con la misma comprobación que a cualquier otro modelo, con su propio revisor en **Revisión automática**.
   Una acción que Antigravity rechaza por su cuenta sigue rechazada.

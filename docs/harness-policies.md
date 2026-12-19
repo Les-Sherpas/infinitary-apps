@@ -35,6 +35,7 @@ An existing Codex policy is written again in Infinitary's, and until it is, a Co
 - **The Claude Code client** reads its managed tier in every session, whatever `settingSources` says (`docs/claude-client.md`, "Access a company set up"): its `deny` and `ask` rules, its sandbox, its auto mode's own rules (`autoMode`) and the modes it accepts.
   `claudeBypassPolicy.integration.test.ts` holds on the real client that its `deny` rules, `ask` rules, its auto mode's reviewer and, on a Mac, its sandbox keep holding in each mode the app asks for (under bypass the app passes no permission prompt, so the client refuses an action its `ask` rule holds on its own), and that its MCP server lists leave the app's own tools, an in-process server neither list names, and a crewmate's commands running.
   It also measures a crewmate served the app's tools as commands: in auto mode the client's reviewer reads each command once and its block holds, and its sandbox refuses the commands' call to the app (`docs/axi-commands.md`, "The switch").
+  Where its sandbox lets no command out, the sandbox refuses the call a crewmate's command makes to the app on 127.0.0.1, so a Claude crewmate is then served its commands through one tool of the app's own, with no sandbox setting loosened (`docs/axi-commands.md`, "Under a sandbox policy").
 - **Antigravity** runs its own agent loop and answers to the person's Google account and Google's terms (`docs/antigravity-client.md`); a crewmate's program asks before every call, and Infinitary answers each question through the action gate, with allow-once or a refusal (`docs/action-gate.md`, "Antigravity"); whatever the program refuses on its own stays refused.
 
 A program's policy that breaks the crew is named in Settings, never loosened: Infinitary passes no setting that weakens a company's managed tier, and never runs a refused action another way.
@@ -48,6 +49,8 @@ Before each client starts, the session reads the managed tier with the client li
 | `permissions.disableBypassPermissionsMode: "disable"` | Permission bypass |
 | `permissions.disableAutoMode: "disable"`, or `disableAutoMode: "disable"` at the top level | Auto mode |
 | `allowManagedPermissionRulesOnly: true` | Every permission rule not in the managed tier, the app's own `mcp__infinitary` allow rule among them |
+
+It keeps the sandbox's `enabled` and `allowUnsandboxedCommands` too, which turn no mode off: `true` and `false` mean the client runs every command in its sandbox with no way out (`sandboxesCommands`).
 
 The session then asks for the mode its role takes under the policy (`claudeRequestedMode`): bypass when allowed, otherwise auto mode for a crewmate, and ask-first mode for the first mate and the question unless the policy accepts only its own rules.
 A crewmate asks for the same mode whatever Crew actions is, since the action gate decides each of its calls in every client mode (`docs/action-gate.md`, "Claude"):

@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "claude-crew-commands-sandbox-policy",
+      "kind": "fix",
+      "area": "crewmates",
+      "title": "Claude crewmates reach the app under a Claude Code sandbox that lets no command out",
+      "body": "Where an organization's Claude Code policy runs every command in its sandbox with no way out, a Claude crewmate's commands, such as its browser and integrations, could not reach Infinitary. Claude crewmates now run them through one of Infinitary's own tools there, and the sandbox stays as the policy sets it.",
+      "noPicture": "Nothing on screen changes: the crew's work arrives as it does without such a policy.",
+      "docsSite": [
+        "manage-in-your-organization"
+      ],
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

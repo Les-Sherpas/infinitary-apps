@@ -17,6 +17,7 @@ One function decides every call from typed facts (`gateOrder`, `src/core/policy/
    Each runtime types its own calls (`claudePass`, `piPass`, `acpPass`, `src/core/policy/actionKinds.ts`); an edit is inside only when every path it names resolves, links followed, inside the working copy and outside its `.git` folder.
    A shell command is one of the app's tools only when it is a single bare command of the app's own (`infinitary-task-axi`, `infinitary-card-axi`, `infinitary-change-axi`, `infinitary-forge-axi`, `infinitary-knowledge-axi` or `infinitary-panel-axi`, `APP_TOOL_COMMANDS`, or the integrations command `infinitary-integrations-axi`) with no shell operator and no path (`runsAppCommand`).
    The integrations command passes because the one consent check applies the mode to each outside write it asks ([integrations](integrations.md), "The crew's mode"), so one write meets the mode once and asks on one card.
+   A Claude crewmate's command tool under a sandbox policy (`app_command`) passes a line exactly when the shell would ([task commands](axi-commands.md), "Under a sandbox policy").
    Steps 1 and 2 come before this pass, so an administrator's rule and a hook see reads and inside edits too.
 4. The mode decides:
    - Full access runs the call.
@@ -52,6 +53,7 @@ A Claude crewmate's session adds two entry points (`claudeActionGate`, `src/core
 
 The crewmate asks for bypass whenever Claude Code's policy allows it, whatever Crew actions is, since the gate now decides ([claude client](claude-client.md), "A policy that turns bypass off").
 When the policy forces the client into auto mode, the client's own reviewer decides each call under the organization's `autoReview` rules, so Infinitary's reviewer is not asked as well and two reviews never stack: the hook marks such a call `runtimeReviews`, and the gate runs it under Automatic review without a record.
+The app's own tools are the exception, since the client's allow rule runs them without its reviewer: a line the command tool carries meets the mode as on any other runtime.
 Under Ask first the gate still stops each call that has no yes.
 
 ### Pi
