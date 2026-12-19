@@ -15,9 +15,10 @@ export type VoiceMoveRun =
   | { ran: false; refusal: string }
   /**
    * It ran; `target` is the card it brings to the front, `from` where that card stood,
-   * `leaves` the card it puts aside, which stays in front until the home saved it.
+   * `leaves` the card it puts aside and `brings` the cards it brings back, which move
+   * only once the home saved them and the window read the cards again.
    */
-  | { ran: true; target?: string; from?: VoiceMovePlace; leaves?: string };
+  | { ran: true; target?: string; from?: VoiceMovePlace; leaves?: string; brings?: string[] };
 
 const refused = (refusal: string): VoiceMoveRun => ({ ran: false, refusal });
 const RAN: VoiceMoveRun = { ran: true };
@@ -47,9 +48,10 @@ export function runVoiceMove(move: VoiceMove, card: string | undefined): VoiceMo
   // The voice only brings cards back: on a full stage the key would put every card aside.
   if (move === "cards.minimize-all") {
     const shell = useShellStore.getState();
-    if (cardsPutAside(shell).length === 0) return refused(VOICE_MOVE_REFUSALS.nothingPutAside);
+    const brings = cardsPutAside(shell).map((card) => card.id);
+    if (brings.length === 0) return refused(VOICE_MOVE_REFUSALS.nothingPutAside);
     shell.bringBackEveryCard();
-    return RAN;
+    return { ran: true, brings };
   }
   const leaves = move === "cards.minimize" ? shownEntry(useShellStore.getState())?.id : undefined;
   runWindowCommand(move, "voice");

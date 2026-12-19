@@ -1,6 +1,7 @@
 import type { CallEnd, CallLive, CallState } from "@shared/liveVoice";
 import { create } from "zustand";
 import { isHeldEntry, shownEntry } from "../app/stack";
+import { cardsPutAside } from "../app/stackActions";
 import { useShellStore } from "../app/store";
 import { setCallLevels } from "../voice/callLevels";
 import { readMicAccess, settledMicLine } from "../voice/micAccess";
@@ -155,13 +156,16 @@ function ranMove(call: Attempt, live: Extract<CallLive, { kind: "move" }>): void
     const cardId = cardInFront() ?? null;
     void api.callMoved(live.callId, live.moveId, { ran: true, cardId, ...from }).catch(() => {});
   };
-  const { target, leaves } = run;
-  if (target !== undefined || leaves !== undefined) {
-    // A card brought back from aside reaches the front, and one put aside leaves it, only
-    // once the home saved it and the window read the cards again, so the answer waits for
-    // that, up to a limit.
+  const { target, leaves, brings } = run;
+  if (target !== undefined || leaves !== undefined || brings !== undefined) {
+    // A card brought to the front, put aside or brought back moves only once the home saved
+    // it and the window read the cards again, so the answer waits for that, up to a limit.
     const landed = () =>
-      target !== undefined ? cardInFront() === target : cardInFront() !== leaves;
+      target !== undefined
+        ? cardInFront() === target
+        : leaves !== undefined
+          ? cardInFront() !== leaves
+          : !cardsPutAside(useShellStore.getState()).some((card) => brings?.includes(card.id));
     const started = Date.now();
     const check = () => {
       if (landed() || Date.now() - started >= TARGET_WAIT_MS) answer();
@@ -178,7 +182,7 @@ function ranMove(call: Attempt, live: Extract<CallLive, { kind: "move" }>): void
 
 /** The longest a move's answer waits for the stage to draw it. */
 const MOVE_SETTLE_MS = 120;
-/** The longest a go-to's or put-aside's answer waits for the front to change, below the core's own wait. */
+/** The longest a go-to's, put-aside's or bring-back's answer waits for the cards to move, below the core's own wait. */
 const TARGET_WAIT_MS = 2_000;
 const TARGET_POLL_MS = 40;
 /** The longest a move waits for the card in front to finish drawing before it runs. */

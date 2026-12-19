@@ -224,8 +224,7 @@ it("says no model is picked when the call's end arrives before the answer to its
 });
 
 // INF-15533's approved plan, part voice-card-moves: the voice says what moved, so its answer to
-// putting the card in front aside names the card in front once the home has saved it aside. A
-// branch check on a slow computer showed the answer naming the card put aside instead.
+// putting the card in front aside names the card in front once the home has saved it aside.
 it("answers a put-aside with the card in front once the home saved it aside, however long that takes", async () => {
   vi.stubGlobal("document", {
     activeElement: null,
@@ -286,4 +285,54 @@ it("answers a put-aside with the card in front once the home saved it aside, how
   } finally {
     giveBack();
   }
+});
+
+// The same plan rule for bringing back every card put aside: with every card aside, the answer
+// names the card that comes back to the front once the home saved it, never no card at all.
+it("answers a bring-back with the card in front once the home brought the cards back", async () => {
+  vi.stubGlobal("document", {
+    activeElement: null,
+    querySelector: () => null,
+    querySelectorAll: () => [],
+  });
+  vi.stubGlobal("HTMLElement", class {});
+  vi.stubGlobal("CSS", { escape: (text: string) => text });
+  vi.stubGlobal("requestAnimationFrame", (next: () => void) => setTimeout(next, 16));
+  const first = card({
+    id: "card-a",
+    title: "Pick the launch day",
+    status: "ready",
+    actions: DECIDE,
+  });
+  const second = card({
+    id: "card-b",
+    title: "Name the release",
+    status: "ready",
+    actions: DECIDE,
+  });
+  useShellStore.setState({
+    cards: [
+      { ...first, minimized: true },
+      { ...second, minimized: true },
+    ],
+    cardIndex: 0,
+    view: "home",
+  });
+  const SAVED_AFTER_MS = 300;
+  // The minus's request on the home, which saves each card back a moment later.
+  Object.assign(window.infinitary, {
+    cards: {
+      minimize: () => new Promise((saved) => setTimeout(() => saved({ ok: true }), SAVED_AFTER_MS)),
+      list: async () => [first, second],
+    },
+  });
+  await onACall();
+  stage.computer.push({
+    kind: "move",
+    callId: "call-1",
+    moveId: "move-1",
+    move: "cards.minimize-all",
+  });
+  await vi.waitFor(() => expect(stage.computer.moved).toHaveLength(1), { timeout: 2_000 });
+  expect(stage.computer.moved).toEqual([{ moveId: "move-1", ran: true, cardId: "card-a" }]);
 });

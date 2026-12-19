@@ -115,7 +115,10 @@ describe("moves the window's own keys run", () => {
 
   it("brings back the cards put aside through the minus's request", async () => {
     useShellStore.setState({ cards: [WELCOME, { ...FIX, minimized: true }], cardIndex: 0 });
-    expect(runVoiceMove("cards.minimize-all", undefined)).toEqual({ ran: true });
+    expect(runVoiceMove("cards.minimize-all", undefined)).toEqual({
+      ran: true,
+      brings: ["card-b"],
+    });
     await settle();
     expect(minimize).toHaveBeenCalledWith("card-b", false);
   });
