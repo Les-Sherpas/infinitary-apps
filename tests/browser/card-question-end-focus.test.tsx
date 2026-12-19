@@ -43,6 +43,12 @@ test("only the person's own Enter past a card's last question moves focus onto i
   answerStack(bridge, home);
   const saved = home["inf:cards:drafts"];
   bridge.answer("inf:cards:draft", draftStandIn(Array.isArray(saved) ? saved : []).change);
+  // Where Chromium keeps focus, which a frame's gesture asks when the page does not name its frame
+  // (`frameHoldsFocus`). Every focus move here is the person's own click or the stage's own
+  // move, never the shell focusing a frame element, so the page names the frame Chromium holds.
+  bridge.answer("inf:frames:focused", () =>
+    document.activeElement instanceof HTMLIFrameElement ? document.activeElement.name : null,
+  );
   await openSize();
   await openWindow(bridge);
   const frame = await bodyDrawn(TITLE);
@@ -108,9 +114,15 @@ test("only the person's own Enter past a card's last question moves focus onto i
         (forged) => window.parent.postMessage({ ...forged, type: "questioned", end: true }, "*"),
         heard,
       );
+      const asked = bridge.requests("inf:frames:focused").length;
       await expect.poll(() => ends, { message: where }).toBe(before + 1);
-      // The window waits this many frames for a gesture's frame to take focus.
+      // The window waits this many frames for a gesture's frame to take focus, then asks where
+      // Chromium keeps it, and acts on the answer a frame later at most.
       for (let frames = 0; frames <= GESTURE_FOCUS_FRAMES; frames++) await nextFrame();
+      await expect
+        .poll(() => bridge.requests("inf:frames:focused").length, { message: `${where} asked` })
+        .toBe(asked + 1);
+      await nextFrame();
       expect(document.activeElement, `${where} after the script's end`).toBe(target);
     }
   } finally {

@@ -153,7 +153,7 @@ export function windowPanelCards(panel: string): PanelCards {
  * The host's answers to a frame's card actions (`PANEL_CARD_ACTIONS`): a
  * card a frame puts up comes to the front only while that frame holds the
  * window's focus, which only the captain's own click or key gives it
- * (`whenFrameHoldsFocus`); otherwise it waits behind, marked new.
+ * (`frameHoldsFocus`); otherwise it waits behind, marked new.
  */
 export function framePanelCardAction(
   panel: string,

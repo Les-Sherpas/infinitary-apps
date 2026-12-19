@@ -260,7 +260,7 @@ export function guardFrameFocus(): () => void {
  * captain's and runs nothing, or `otherwise` when the caller does something
  * else with a gesture that is not his (a panel's card put up behind).
  */
-export function whenFrameHoldsFocus(
+function whenFrameHoldsFocus(
   frame: () => HTMLIFrameElement | null,
   then: () => void,
   frames = GESTURE_FOCUS_FRAMES,
@@ -294,6 +294,19 @@ export function frameHoldsFocus(frame: () => HTMLIFrameElement | null): Promise<
       () => resolve(chromiumFocusIn(frame())),
     ),
   );
+}
+
+/**
+ * Runs `then` once `frameHoldsFocus` says the frame holds the window's
+ * focus, else `otherwise`: the gate every frame's gesture passes, a card's
+ * as a panel's.
+ */
+export function whenFrameHeld(
+  frame: () => HTMLIFrameElement | null,
+  then: () => void,
+  otherwise?: () => void,
+): void {
+  void frameHoldsFocus(frame).then((held) => (held ? then() : otherwise?.()));
 }
 
 async function chromiumFocusIn(frame: HTMLIFrameElement | null): Promise<boolean> {

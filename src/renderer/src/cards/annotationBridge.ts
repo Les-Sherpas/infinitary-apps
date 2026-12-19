@@ -6,7 +6,7 @@ import type { FrameAnnotationTarget, FramePicture } from "@shared/plugins/bridge
 import { useLayoutEffect, useMemo, useRef } from "react";
 import { useShellStore } from "../app/store";
 import type { FrameController } from "../plugins/frames/frameController";
-import { whenFrameHoldsFocus } from "../plugins/frames/frameFocus";
+import { whenFrameHeld } from "../plugins/frames/frameFocus";
 import { startCardCursorAtWordsEnd } from "./cardVisual";
 import { cardBodyHtml } from "./prototypeSrcdoc";
 import { revealInCard } from "./RevisionNavigation";
@@ -279,7 +279,7 @@ export function useAnnotationBridge(
       onAnnotation: (picked, box, focusComment, keys) => {
         if (latest.current.admit?.() === false || useShellStore.getState().sendingReplies[cardId])
           return;
-        whenFrameHoldsFocus(
+        whenFrameHeld(
           () => frame.current,
           () => {
             const rect = frame.current?.getBoundingClientRect();

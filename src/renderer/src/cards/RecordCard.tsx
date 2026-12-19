@@ -26,7 +26,7 @@ import { recordTemplate } from "../plugins/builtin";
 import { BUILTIN_PLUGIN_ID } from "../plugins/builtin/manifest";
 import { FrameMount } from "../plugins/frames/FrameMount";
 import { windowGesture } from "../plugins/frames/frameActivation";
-import { whenFrameHoldsFocus } from "../plugins/frames/frameFocus";
+import { whenFrameHeld } from "../plugins/frames/frameFocus";
 import { pluginHost } from "../plugins/host";
 import {
   knowledgeOpenSchema,
@@ -609,7 +609,7 @@ export function RecordCard({
               // first, as one in a card's body does, and only while the page
               // holds focus (../plugins/frames/frameFocus); otherwise it does nothing.
               onEscape: () =>
-                whenFrameHoldsFocus(
+                whenFrameHeld(
                   () => recordBody.current?.querySelector("iframe") ?? null,
                   () => void closeCardFindFrom(recordBody.current),
                 ),
@@ -618,7 +618,7 @@ export function RecordCard({
               onImage: (index, pictures, frame) => {
                 const set = recordProofPictures(detailRef.current?.liveValidation, index, pictures);
                 if (set)
-                  whenFrameHoldsFocus(
+                  whenFrameHeld(
                     () => frame ?? null,
                     () => onPicture?.(set, frame ?? null, detailRef.current?.title),
                   );
@@ -630,7 +630,7 @@ export function RecordCard({
                   windowGesture(),
                 );
                 if (set)
-                  whenFrameHoldsFocus(
+                  whenFrameHeld(
                     () => frame ?? null,
                     () => onPicture?.(set, frame ?? null, detailRef.current?.title),
                   );
@@ -645,7 +645,7 @@ export function RecordCard({
                     admitted: true,
                   });
                 // Opening a task takes the stage: only the captain's own click or Enter.
-                if (point.gesture === "open") whenFrameHoldsFocus(() => frame ?? null, run);
+                if (point.gesture === "open") whenFrameHeld(() => frame ?? null, run);
                 else run();
               },
             }}
