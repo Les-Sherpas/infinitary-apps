@@ -1065,6 +1065,11 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
   "src/main/host/linuxSecretCustody.ts": {
     KEYRING_PROMPT_LIMIT_MS: physical("Unlock cancels the store's prompt and stops waiting on it, and the card offers Set up keyring again, whose next press opens a fresh prompt"),
   },
+  "src/main/host/linuxPasswordStore.ts": {
+    KEYRING_READ_LIMIT_MS: physical(
+      "Chromium starts with its basic password store, as for a locked keyring, and the next start reads the keyring again",
+    ),
+  },
   "src/main/host/panelCapture.ts": {
     CAPTURE_STABLE_MAX_POLLS: physical("photographs the last measured box anyway"),
   },

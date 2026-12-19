@@ -793,6 +793,9 @@ The sign-in stays where the browser engine put it; nothing copies it to a file, 
 
 **The kept profile.**
 The built-in engine's kept profile is one partition on disk, `persist:task-browser-kept` (`KEPT_PARTITION`, `src/shared/taskBrowser.ts`), with Electron's cookie encryption fuse on in every packaged build, so its cookies on disk are encrypted with a key the system keeps for the app (`enableCookieEncryption`, `electron-builder.yml`; the fuse is one way, and `tests/release-contract.test.ts` holds it).
+On Linux the app reads the default keyring before Chromium starts, with no prompt and a two-second limit (`chooseChromiumPasswordStore`, `src/main/chromiumPasswordStore.ts`): where it is locked, missing or silent, Chromium starts with its basic store and encrypts with its own fixed key, since asking the keyring then opens a system prompt, and on a computer with no display GNOME Keyring can leave that prompt unfinished and the kept profile waiting forever (#1954).
+A store named at launch with `--password-store`, and KDE, where Chromium keeps its key in KWallet, are left as they are.
+Cookies saved while the keyring was unlocked cannot be read in a run that starts with it locked, so a site visited then finds no sign-in and may replace it; a later run with the keyring unlocked reads what that run saved and re-encrypts it with the keyring's key.
 Each installed engine keeps its profile under the app’s data, `task-browser-chrome-kept` or `task-browser-edge-kept`, opened in its own default context ("Installed browser engines").
 Every browser opened in the kept profile shares it, and one kept connection guard serves it, so a page there may go only where some browser in it may go ("Where a page may go").
 
@@ -882,7 +885,7 @@ The rule rides the grant's notice, not the card tool's own words, so it costs th
 The next request card on that site that offers it leads with `Sign in myself` as its default and keeps `Use my sign-in (did not work last time)` as a second choice, without the site, which the card names.
 The captain's next sign-in on the site clears the mark; a rule change keeps it.
 
-A signed-in site is as safe as that computer's own login and its disk: in the built-in engine's kept profile, also the key its system keeps for the app; in Chrome's, only Chrome's own fixed stand-in key, which never reaches the system's keychain ("Installed browser engines").
+A signed-in site is as safe as that computer's own login and its disk: in the built-in engine's kept profile, also the key its system keeps for the app, or on Linux Chromium's fixed key where the keyring was locked when the app started; in Chrome's, only Chrome's own fixed stand-in key, which never reaches the system's keychain ("Installed browser engines").
 
 ## A final submission
 
