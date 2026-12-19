@@ -6524,6 +6524,10 @@
     <string name="settingsKeyboardNoMatch">一致するコマンドはありません</string>
     <string name="settingsKeyboardNotTyping">入力中以外</string>
     <string name="settingsKeyboardOwn">すでにこのコマンドのキーです。</string>
+    <string name="settingsKeyboardPlaceMainMessage">メインのメッセージ欄</string>
+    <string name="settingsKeyboardPlaceMessageField">メインのメッセージ欄とカードの返信</string>
+    <string name="settingsKeyboardPlacePanel">%1$s · ウインドウのどこでも</string>
+    <string name="settingsKeyboardPlaceWindow">ウインドウのどこでも</string>
     <string name="settingsKeyboardPrefix">プレフィックス</string>
     <string name="settingsKeyboardPrefixAlone">%1$s がプレフィックスです。続くキーを押してください</string>
     <string name="settingsKeyboardPrefixCancel">キャンセル</string>
@@ -6566,6 +6570,9 @@
     <string name="settingsKeyboardTypingMarkEnabled">文字ショートカットの目印をオンにしました</string>
     <string name="settingsKeyboardUnknownCommand">このバージョンの Infinitary にはないコマンドです。キーは対応するバージョンのために保存されたままで、ここでは何も実行しません。</string>
     <string name="settingsKeyboardUnreadable">保存したキーを読み取れなかったため、Infinitary 本来のキーを使っています。キーを変更すると、保存内容が上書きされます。</string>
+    <string name="settingsKeyboardWarningClose">このキーを 1 回押すだけで、カードに回答したりカードを閉じたりすることがあります。Infinitary がカード内のテキスト欄を認識できない場合は、カード内で入力している最中にも起こることがあります。</string>
+    <string name="settingsKeyboardWarningOption">ショートカットにすると、%1$s ではどのテキスト欄にも入力できなくなります。</string>
+    <string name="settingsKeyboardWarningOptionTypes">%2$s では「%1$s」が入力されますが、ショートカットにすると、どのテキスト欄でもこのキーからは入力できなくなります。</string>
     <string name="settingsKeyboardWhereLabel">%1$s の %2$s が使える場所</string>
     <string name="settingsLanguage">言語</string>
     <string name="settingsLanguageDefault">%1$s（既定）</string>

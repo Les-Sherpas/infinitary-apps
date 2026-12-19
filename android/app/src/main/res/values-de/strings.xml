@@ -6759,6 +6759,10 @@
     <string name="settingsKeyboardNoMatch">Kein Befehl passt</string>
     <string name="settingsKeyboardNotTyping">Außer beim Tippen</string>
     <string name="settingsKeyboardOwn">Das ist bereits seine Taste.</string>
+    <string name="settingsKeyboardPlaceMainMessage">In der Hauptnachricht</string>
+    <string name="settingsKeyboardPlaceMessageField">In der Hauptnachricht und der Antwort einer Karte</string>
+    <string name="settingsKeyboardPlacePanel">%1$s · überall im Fenster</string>
+    <string name="settingsKeyboardPlaceWindow">Überall im Fenster</string>
     <string name="settingsKeyboardPrefix">Präfix</string>
     <string name="settingsKeyboardPrefixAlone">%1$s ist das Präfix; drücke die Taste danach</string>
     <string name="settingsKeyboardPrefixCancel">Abbrechen</string>
@@ -6801,6 +6805,9 @@
     <string name="settingsKeyboardTypingMarkEnabled">Hinweis für Buchstaben-Kurzbefehle aktiviert</string>
     <string name="settingsKeyboardUnknownCommand">Nicht in dieser Version von Infinitary. Seine Tasten bleiben für die Version gespeichert, die ihn kennt, und lösen hier nichts aus.</string>
     <string name="settingsKeyboardUnreadable">Deine gespeicherten Tasten ließen sich nicht lesen, deshalb gelten die Tasten von Infinitary. Änderst du eine Taste, werden sie überschrieben.</string>
+    <string name="settingsKeyboardWarningClose">Ein Druck auf diese Taste kann eine Karte beantworten oder schließen. Das kann auch beim Tippen in einer Karte passieren, wenn Infinitary ihr Textfeld nicht erkennt.</string>
+    <string name="settingsKeyboardWarningOption">%1$s tippt in keinem Textfeld mehr, sobald die Taste ein Tastenkürzel ist.</string>
+    <string name="settingsKeyboardWarningOptionTypes">%2$s tippt „%1$s“, doch sobald die Taste ein Tastenkürzel ist, nimmt kein Textfeld dieses Zeichen mehr von ihr an.</string>
     <string name="settingsKeyboardWhereLabel">Wo %2$s für %1$s wirkt</string>
     <string name="settingsLanguage">Sprache</string>
     <string name="settingsLanguageDefault">%1$s (Standard)</string>
