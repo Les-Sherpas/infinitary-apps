@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "hand-over-display-key",
+      "reason": "Hardening a person does not notice: on Linux, a first mate taking over a computer's work keeps the running work's display key in the work folder, where the files command refuses it, instead of setting it aside where the files command could copy it and the running work's later browsers could not find it."
+    }
+  ]
+}

@@ -55,6 +55,10 @@ const KEPT_IN_WORK = new Set([
   "work.log",
   "service.log",
   "chromium",
+  // On Linux, its display's key: that display reads it, and the service's
+  // later children find the display by it (`XAUTHORITY`). Here the files
+  // command refuses it; under `moved-away/` it would read it.
+  "display.auth",
   // Its grant, which keeps its background start running, goes once the first mate started (`finishHandOver`).
   "home.json",
   "joined",
