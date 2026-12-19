@@ -4823,6 +4823,8 @@ object PhoneMessages {
     fun `secretsPcNotSetUp`(`home`: String): String = PhoneWords.format("secretsPcNotSetUp", listOf(`home`))
     fun `secretsPcSaveOnHome`(`home`: String): String = PhoneWords.format("secretsPcSaveOnHome", listOf(`home`))
     fun `secretsPcSaveOnHomeTask`(`home`: String): String = PhoneWords.format("secretsPcSaveOnHomeTask", listOf(`home`))
+    fun `secretsRecoveryNoWindow`(): String = PhoneWords.format("secretsRecoveryNoWindow", listOf())
+    fun `secretsRecoveryOldWindow`(): String = PhoneWords.format("secretsRecoveryOldWindow", listOf())
     fun `secretsRowsAllow`(): String = PhoneWords.format("secretsRowsAllow", listOf())
     fun `secretsRowsAlways`(): String = PhoneWords.format("secretsRowsAlways", listOf())
     fun `secretsRowsAskedBy`(`task`: String): String = PhoneWords.format("secretsRowsAskedBy", listOf(`task`))

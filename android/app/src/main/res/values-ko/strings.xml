@@ -5223,6 +5223,8 @@
     <string name="secretsPcNotSetUp">이 PC는 비밀 정보 사용을 승인하지 않아요. 설정하려면 설정, 기기에서 이 PC 행의 비밀 정보 사용 승인을 켠 다음 %1$s에서 확인하세요.</string>
     <string name="secretsPcSaveOnHome">%1$s에서 결정을 저장하세요. 이 PC에서는 이번만 허용할 수 있어요.</string>
     <string name="secretsPcSaveOnHomeTask">%1$s에서 결정을 저장하세요. 이 PC에서는 이번만 또는 이 작업에만 허용할 수 있어요.</string>
+    <string name="secretsRecoveryNoWindow">Infinitary 창이 닫혀 있어서 파일 선택 창이 열리지 않았어요. 창을 연 다음 다시 시도하세요. 아무것도 바뀌지 않았어요.</string>
+    <string name="secretsRecoveryOldWindow">Infinitary 창이 이전 버전이라 이 파일 선택 창을 열 수 없어요. Infinitary를 종료하고 다시 연 다음 다시 시도하세요. 아무것도 바뀌지 않았어요.</string>
     <string name="secretsRowsAllow">허용</string>
     <string name="secretsRowsAlways">선택한 각 실행 그대로, 어느 작업에서든, 설정에서 제거할 때까지</string>
     <string name="secretsRowsAskedBy">작업: %1$s</string>

@@ -3804,6 +3804,8 @@
   {"said":{"m":"secretsPcNotSetUp","a":{"home":"‹home›"}},"words":"This PC does not approve Secrets uses. To set it up, turn on Approves secret uses on its row in Settings, Devices, then confirm it on ‹home›."},
   {"said":{"m":"secretsPcSaveOnHome","a":{"home":"‹home›"}},"words":"Save a decision on ‹home›. This PC can allow only this time."},
   {"said":{"m":"secretsPcSaveOnHomeTask","a":{"home":"‹home›"}},"words":"Save a decision on ‹home›. This PC can allow only this time or for this task."},
+  {"said":{"m":"secretsRecoveryNoWindow"},"words":"No file picker opened because Infinitary's window is closed. Open it, then try again. Nothing changed."},
+  {"said":{"m":"secretsRecoveryOldWindow"},"words":"Infinitary's window is from an older version and cannot open these file pickers. Quit Infinitary and open it again, then try again. Nothing changed."},
   {"said":{"m":"secretsRowsAllow"},"words":"Allow"},
   {"said":{"m":"secretsRowsAlways"},"words":"Each ticked run exactly, from any task, until removed in Settings"},
   {"said":{"m":"secretsRowsAskedBy","a":{"task":"‹task›"}},"words":"Task: ‹task›"},

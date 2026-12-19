@@ -5223,6 +5223,8 @@
     <string name="secretsPcNotSetUp">這台電腦不核准使用機密。要設定，請在設定、裝置中這台電腦的那一列開啟「核准使用機密」，然後在 %1$s 上確認。</string>
     <string name="secretsPcSaveOnHome">請在 %1$s 上儲存決定。這台電腦只能允許僅此一次。</string>
     <string name="secretsPcSaveOnHomeTask">請在 %1$s 上儲存決定。這台電腦只能允許僅此一次或在此任務中允許。</string>
+    <string name="secretsRecoveryNoWindow">Infinitary 的視窗已關閉，因此沒有開啟檔案選擇器。請開啟視窗後再試一次。沒有任何變更。</string>
+    <string name="secretsRecoveryOldWindow">Infinitary 的視窗來自較舊的版本，無法開啟這些檔案選擇器。請結束 Infinitary 並重新開啟，然後再試一次。沒有任何變更。</string>
     <string name="secretsRowsAllow">允許</string>
     <string name="secretsRowsAlways">完全相同的每個已勾選執行，來自任何任務，直到在設定中移除</string>
     <string name="secretsRowsAskedBy">任務：%1$s</string>

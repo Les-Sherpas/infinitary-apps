@@ -4617,6 +4617,8 @@
 "secretsPcNotSetUp" = "Ten komputer nie zatwierdza użyć sekretów. Aby to ustawić, włącz „Zatwierdza użycia sekretów” w jego wierszu w sekcji Ustawienia → Urządzenia, a potem potwierdź to na komputerze %1$@.";
 "secretsPcSaveOnHome" = "Decyzję zapiszesz na komputerze %1$@. Ten komputer może zezwolić tylko tym razem.";
 "secretsPcSaveOnHomeTask" = "Decyzję zapiszesz na komputerze %1$@. Ten komputer może zezwolić tylko tym razem albo dla tego zadania.";
+"secretsRecoveryNoWindow" = "Nie otworzyło się okno wyboru plików, bo okno Infinitary jest zamknięte. Otwórz je i spróbuj ponownie. Nic się nie zmieniło.";
+"secretsRecoveryOldWindow" = "Okno Infinitary pochodzi ze starszej wersji i nie może otworzyć tych okien wyboru plików. Zamknij Infinitary, otwórz je ponownie i spróbuj jeszcze raz. Nic się nie zmieniło.";
 "secretsRowsAllow" = "Zezwól";
 "secretsRowsAlways" = "Dokładnie każde zaznaczone uruchomienie, z dowolnego zadania, do czasu usunięcia w Ustawieniach";
 "secretsRowsAskedBy" = "Zadanie: %1$@";

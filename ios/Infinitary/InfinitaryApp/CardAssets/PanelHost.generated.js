@@ -132578,6 +132578,72 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Save a decision on ${home}. This PC can allow only this time or for this task.`;
   }
+  function secretsRecoveryNoWindow() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يُفتح منتقي الملفات لأن نافذة Infinitary مغلقة. افتحها ثم حاول مرة أخرى. لم يتغيّر شيء.`;
+      case "de":
+        return `Es hat sich keine Dateiauswahl geöffnet, weil das Fenster von Infinitary geschlossen ist. Öffne es und versuche es dann erneut. Nichts wurde geändert.`;
+      case "es":
+        return `No se abrió ningún selector de archivos porque la ventana de Infinitary está cerrada. Ábrela y vuelve a intentarlo. No cambió nada.`;
+      case "fr":
+        return `Aucun sélecteur de fichiers ne s’est ouvert, car la fenêtre d’Infinitary est fermée. Ouvrez-la, puis réessayez. Rien n’a changé.`;
+      case "ja":
+        return `Infinitary のウインドウが閉じているため、ファイル選択画面が開きませんでした。ウインドウを開いてから、もう一度お試しください。何も変更されていません。`;
+      case "ko":
+        return `Infinitary 창이 닫혀 있어서 파일 선택 창이 열리지 않았어요. 창을 연 다음 다시 시도하세요. 아무것도 바뀌지 않았어요.`;
+      case "pl":
+        return `Nie otworzyło się okno wyboru plików, bo okno Infinitary jest zamknięte. Otwórz je i spróbuj ponownie. Nic się nie zmieniło.`;
+      case "pt-BR":
+        return `Nenhum seletor de arquivos abriu porque a janela do Infinitary está fechada. Abra-a e tente novamente. Nada mudou.`;
+      case "ru":
+        return `Окно выбора файлов не открылось, потому что окно Infinitary закрыто. Откройте его и попробуйте снова. Ничего не изменилось.`;
+      case "vi":
+        return `Không có hộp chọn tệp nào mở ra vì cửa sổ Infinitary đang đóng. Hãy mở nó rồi thử lại. Không có gì thay đổi.`;
+      case "zh-Hans":
+        return `Infinitary 的窗口已关闭，因此没有打开文件选择器。请打开窗口后再试一次。没有任何更改。`;
+      case "zh-Hant":
+        return `Infinitary 的視窗已關閉，因此沒有開啟檔案選擇器。請開啟視窗後再試一次。沒有任何變更。`;
+      case "en-XA":
+        return `[Ñö ƒîļé þîçķéŕ öþéñéð ƀéçáûšé Îñƒîñîţáŕý'š ŵîñðöŵ îš çļöšéð. Öþéñ îţ, ţĥéñ ţŕý áĝáîñ. Ñöţĥîñĝ çĥáñĝéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮No file picker opened because Infinitary's window is closed. Open it, then try again. Nothing changed.‬`;
+    }
+    return `No file picker opened because Infinitary's window is closed. Open it, then try again. Nothing changed.`;
+  }
+  function secretsRecoveryOldWindow() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نافذة Infinitary من إصدار أقدم ولا يمكنها فتح منتقيات الملفات هذه. أنهِ Infinitary وافتحه من جديد، ثم حاول مرة أخرى. لم يتغيّر شيء.`;
+      case "de":
+        return `Das Fenster von Infinitary stammt aus einer älteren Version und kann diese Dateiauswahl nicht öffnen. Beende Infinitary, öffne es erneut und versuche es dann noch einmal. Nichts wurde geändert.`;
+      case "es":
+        return `La ventana de Infinitary es de una versión anterior y no puede abrir estos selectores de archivos. Cierra Infinitary, vuelve a abrirlo y vuelve a intentarlo. No cambió nada.`;
+      case "fr":
+        return `La fenêtre d’Infinitary provient d’une version plus ancienne et ne peut pas ouvrir ces sélecteurs de fichiers. Quittez Infinitary, rouvrez-le, puis réessayez. Rien n’a changé.`;
+      case "ja":
+        return `Infinitary のウインドウが古いバージョンのため、これらのファイル選択画面を開けません。Infinitary を終了して開き直してから、もう一度お試しください。何も変更されていません。`;
+      case "ko":
+        return `Infinitary 창이 이전 버전이라 이 파일 선택 창을 열 수 없어요. Infinitary를 종료하고 다시 연 다음 다시 시도하세요. 아무것도 바뀌지 않았어요.`;
+      case "pl":
+        return `Okno Infinitary pochodzi ze starszej wersji i nie może otworzyć tych okien wyboru plików. Zamknij Infinitary, otwórz je ponownie i spróbuj jeszcze raz. Nic się nie zmieniło.`;
+      case "pt-BR":
+        return `A janela do Infinitary é de uma versão mais antiga e não consegue abrir esses seletores de arquivos. Feche o Infinitary, abra-o de novo e tente novamente. Nada mudou.`;
+      case "ru":
+        return `Окно Infinitary от более старой версии и не может открыть эти окна выбора файлов. Закройте Infinitary, откройте его снова и попробуйте ещё раз. Ничего не изменилось.`;
+      case "vi":
+        return `Cửa sổ Infinitary thuộc phiên bản cũ hơn và không mở được các hộp chọn tệp này. Hãy thoát Infinitary, mở lại rồi thử lại. Không có gì thay đổi.`;
+      case "zh-Hans":
+        return `Infinitary 的窗口来自较旧的版本，无法打开这些文件选择器。请退出 Infinitary 并重新打开，然后再试一次。没有任何更改。`;
+      case "zh-Hant":
+        return `Infinitary 的視窗來自較舊的版本，無法開啟這些檔案選擇器。請結束 Infinitary 並重新開啟，然後再試一次。沒有任何變更。`;
+      case "en-XA":
+        return `[Îñƒîñîţáŕý'š ŵîñðöŵ îš ƒŕöɱ áñ öļðéŕ ṽéŕšîöñ áñð çáññöţ öþéñ ţĥéšé ƒîļé þîçķéŕš. Ǫûîţ Îñƒîñîţáŕý áñð öþéñ îţ áĝáîñ, ţĥéñ ţŕý áĝáîñ. Ñöţĥîñĝ çĥáñĝéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary's window is from an older version and cannot open these file pickers. Quit Infinitary and open it again, then try again. Nothing changed.‬`;
+    }
+    return `Infinitary's window is from an older version and cannot open these file pickers. Quit Infinitary and open it again, then try again. Nothing changed.`;
+  }
   function secretsRowsAllow() {
     switch (currentLanguage()) {
       case "ar":
@@ -261763,6 +261829,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     secretsPcNotSetUp,
     secretsPcSaveOnHome,
     secretsPcSaveOnHomeTask,
+    secretsRecoveryNoWindow,
+    secretsRecoveryOldWindow,
     secretsRowsAllow,
     secretsRowsAlways,
     secretsRowsAskedBy,
@@ -268743,6 +268811,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "secretsPcNotSetUp": ["home"],
     "secretsPcSaveOnHome": ["home"],
     "secretsPcSaveOnHomeTask": ["home"],
+    "secretsRecoveryNoWindow": [],
+    "secretsRecoveryOldWindow": [],
     "secretsRowsAllow": [],
     "secretsRowsAlways": [],
     "secretsRowsAskedBy": ["task"],

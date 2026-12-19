@@ -4617,6 +4617,8 @@
 "secretsPcNotSetUp" = "Este PC no aprueba usos de secretos. Para configurarlo, activa Aprueba usos de secretos en su fila en Ajustes, Dispositivos, y luego confírmalo en %1$@.";
 "secretsPcSaveOnHome" = "Guarda una decisión en %1$@. Este PC solo puede permitir esta vez.";
 "secretsPcSaveOnHomeTask" = "Guarda una decisión en %1$@. Este PC solo puede permitir esta vez o para esta tarea.";
+"secretsRecoveryNoWindow" = "No se abrió ningún selector de archivos porque la ventana de Infinitary está cerrada. Ábrela y vuelve a intentarlo. No cambió nada.";
+"secretsRecoveryOldWindow" = "La ventana de Infinitary es de una versión anterior y no puede abrir estos selectores de archivos. Cierra Infinitary, vuelve a abrirlo y vuelve a intentarlo. No cambió nada.";
 "secretsRowsAllow" = "Permitir";
 "secretsRowsAlways" = "Cada ejecución marcada exacta, desde cualquier tarea, hasta que la quites en Configuración";
 "secretsRowsAskedBy" = "Tarea: %1$@";

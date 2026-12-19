@@ -6228,6 +6228,8 @@
     <string name="secretsPcNotSetUp">لا يوافق هذا الحاسوب على استخدام الأسرار. لإعداده، شغّل يوافق على استخدام الأسرار في صفّه ضمن الإعدادات، الأجهزة، ثم أكّد ذلك على %1$s.</string>
     <string name="secretsPcSaveOnHome">احفظ قرارًا على %1$s. يستطيع هذا الحاسوب السماح لهذه المرة فقط.</string>
     <string name="secretsPcSaveOnHomeTask">احفظ قرارًا على %1$s. يستطيع هذا الحاسوب السماح لهذه المرة فقط أو لهذه المهمة.</string>
+    <string name="secretsRecoveryNoWindow">لم يُفتح منتقي الملفات لأن نافذة Infinitary مغلقة. افتحها ثم حاول مرة أخرى. لم يتغيّر شيء.</string>
+    <string name="secretsRecoveryOldWindow">نافذة Infinitary من إصدار أقدم ولا يمكنها فتح منتقيات الملفات هذه. أنهِ Infinitary وافتحه من جديد، ثم حاول مرة أخرى. لم يتغيّر شيء.</string>
     <string name="secretsRowsAllow">السماح</string>
     <string name="secretsRowsAlways">كل تشغيل محدد بعينه، من أي مهمة، حتى تزيله من الإعدادات</string>
     <string name="secretsRowsAskedBy">المهمة: %1$s</string>

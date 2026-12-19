@@ -4617,6 +4617,8 @@
 "secretsPcNotSetUp" = "Ce PC n’approuve pas l’utilisation des secrets. Pour le configurer, activez Approuve l’utilisation des secrets sur sa ligne dans Réglages, Appareils, puis confirmez sur %1$@.";
 "secretsPcSaveOnHome" = "Enregistrez une décision sur %1$@. Ce PC ne peut autoriser que cette fois.";
 "secretsPcSaveOnHomeTask" = "Enregistrez une décision sur %1$@. Ce PC ne peut autoriser que cette fois ou pour cette tâche.";
+"secretsRecoveryNoWindow" = "Aucun sélecteur de fichiers ne s’est ouvert, car la fenêtre d’Infinitary est fermée. Ouvrez-la, puis réessayez. Rien n’a changé.";
+"secretsRecoveryOldWindow" = "La fenêtre d’Infinitary provient d’une version plus ancienne et ne peut pas ouvrir ces sélecteurs de fichiers. Quittez Infinitary, rouvrez-le, puis réessayez. Rien n’a changé.";
 "secretsRowsAllow" = "Autoriser";
 "secretsRowsAlways" = "Chaque exécution cochée exacte, depuis n’importe quelle tâche, jusqu’à ce que vous la retiriez dans les Réglages";
 "secretsRowsAskedBy" = "Tâche : %1$@";

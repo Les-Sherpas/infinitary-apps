@@ -5625,6 +5625,8 @@
     <string name="secretsPcNotSetUp">Ce PC n’approuve pas l’utilisation des secrets. Pour le configurer, activez Approuve l’utilisation des secrets sur sa ligne dans Réglages, Appareils, puis confirmez sur %1$s.</string>
     <string name="secretsPcSaveOnHome">Enregistrez une décision sur %1$s. Ce PC ne peut autoriser que cette fois.</string>
     <string name="secretsPcSaveOnHomeTask">Enregistrez une décision sur %1$s. Ce PC ne peut autoriser que cette fois ou pour cette tâche.</string>
+    <string name="secretsRecoveryNoWindow">Aucun sélecteur de fichiers ne s’est ouvert, car la fenêtre d’Infinitary est fermée. Ouvrez-la, puis réessayez. Rien n’a changé.</string>
+    <string name="secretsRecoveryOldWindow">La fenêtre d’Infinitary provient d’une version plus ancienne et ne peut pas ouvrir ces sélecteurs de fichiers. Quittez Infinitary, rouvrez-le, puis réessayez. Rien n’a changé.</string>
     <string name="secretsRowsAllow">Autoriser</string>
     <string name="secretsRowsAlways">Chaque exécution cochée exacte, depuis n’importe quelle tâche, jusqu’à ce que vous la retiriez dans les Réglages</string>
     <string name="secretsRowsAskedBy">Tâche : %1$s</string>

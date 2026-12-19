@@ -147,4 +147,51 @@ describe("this computer's window, as a first mate a command started asks it", ()
       await expect(closed).resolves.toBe("no-window");
     });
   });
+
+  // Outside issue #2132: beside a command the first mate's program has no window, so a
+  // Secrets backup's and restore's pickers are the window's to show, and only paths come back.
+  describe("a Secrets recovery's file pickers", () => {
+    const chosen = {
+      archive: "/home/sam/Documents/Secrets.infinitary-recovery",
+      key: "/media/sam/USB/Secrets.infinitary-recovery-key",
+    };
+
+    it("finds no window when none is open, and asks nobody", async () => {
+      const { own, sent } = firstMate();
+      await expect(own.chooseRecoveryPaths("save")).resolves.toBe("no-window");
+      expect(sent).toEqual([]);
+    });
+
+    it("asks no window from before the ask, which would never answer it", async () => {
+      const { own, sent } = firstMate();
+      own.here(connection(["window-panel-capture"]).viewer);
+      await expect(own.chooseRecoveryPaths("restore")).resolves.toBe("old-window");
+      expect(sent).toEqual([]);
+    });
+
+    it("asks the window for the step and hears the paths its pickers chose", async () => {
+      const { own, sent } = firstMate();
+      own.here(connection(["window-secret-recovery"]).viewer);
+      const save = own.chooseRecoveryPaths("save");
+      expect(sent[0]?.ask).toEqual({ kind: "secrets-recovery", step: "save" });
+      own.answer(sent[0]?.id ?? "", { kind: "secrets-recovery", paths: chosen });
+      await expect(save).resolves.toEqual(chosen);
+      const restore = own.chooseRecoveryPaths("restore");
+      expect(sent[1]?.ask).toEqual({ kind: "secrets-recovery", step: "restore" });
+      own.answer(sent[1]?.id ?? "", { kind: "secrets-recovery", paths: "cancelled" });
+      await expect(restore).resolves.toBeUndefined();
+    });
+
+    it("reads a window that left, or had no window to show them over, as none open", async () => {
+      const { own, sent } = firstMate();
+      const window = connection(["window-secret-recovery"]);
+      own.here(window.viewer);
+      const closed = own.chooseRecoveryPaths("save");
+      own.answer(sent[0]?.id ?? "", { kind: "secrets-recovery", paths: "no-window" });
+      await expect(closed).resolves.toBe("no-window");
+      const left = own.chooseRecoveryPaths("save");
+      window.drop();
+      await expect(left).resolves.toBe("no-window");
+    });
+  });
 });
