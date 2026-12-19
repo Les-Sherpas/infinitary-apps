@@ -1466,6 +1466,11 @@ import Observation
                 if holding { held?.computers = try decoded.computers() } else { computers = try decoded.computers() }
                 supersede(PhoneRequest.computers.rawValue)
             }
+            // The computer numbers its card link pushes like any other change (`src/core/cardLinks/homeCardLinks.ts`).
+            if let channel = frame["channel"] as? String, channel == "inf:card-links" || channel == "inf:card-link-input",
+               let payload = frame["payload"] {
+                heardCardLinks(channel, payload)
+            }
             // A whole board is newer than every delta before it.
             if frame["channel"] as? String == "inf:tasks", frame["payload"] != nil { boardDeltasWaiting = [] }
             if holding, frame["channel"] as? String == "inf:tasks", frame["payload"] != nil {
@@ -1610,10 +1615,6 @@ import Observation
             if frame["channel"] as? String == PhoneContract.callLive, let payload = frame["payload"],
                let value = try? PhoneJSON.read(payload), let (id, live) = PhoneCallLive.read(value) {
                 call.heard(id, live)
-            }
-            if let channel = frame["channel"] as? String, channel == "inf:card-links" || channel == "inf:card-link-input",
-               let payload = frame["payload"] {
-                heardCardLinks(channel, payload)
             }
             // INF-5445 piece 2: another screen changed a card's draft. A frame missed while away is read at the next welcome.
             if frame["channel"] as? String == "inf:cards:draft", let payload = frame["payload"],
