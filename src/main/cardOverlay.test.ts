@@ -482,7 +482,7 @@ describe("the call's mute key", () => {
     expect(h.writes).toEqual([]);
   });
 
-  // The review of this change found a key saved with the switch off went unchecked.
+  // A mute key changed with the switch off is checked too, so turning the switch on never holds an unchecked key.
   it("refuses one of the system's own shortcuts or a held key while the switch is off", () => {
     const off = { ...ON, on: false };
     const h = harness({ saved: off, system: [OTHER], held: [{ key: "q", alt: true, meta: true }] });
