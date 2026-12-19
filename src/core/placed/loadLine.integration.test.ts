@@ -961,7 +961,12 @@ describe("the declared heavy-run line through its native command", () => {
         },
       });
     const low = sampler(6);
-    await expect.poll(async () => (await low.readDisk(), seen)).toBe(6 * 1024 ** 3);
+    await expect
+      .poll(async () => {
+        await low.readDisk();
+        return seen;
+      })
+      .toBe(6 * 1024 ** 3);
     const channel = await AxiChannel.open({
       spawner: forkChildProcess(entry),
       binDir: bin,
@@ -987,7 +992,12 @@ describe("the declared heavy-run line through its native command", () => {
       );
       expect(a.output()).toBe("");
       const roomy = sampler(12);
-      await expect.poll(async () => (await roomy.readDisk(), seen)).toBe(12 * 1024 ** 3);
+      await expect
+        .poll(async () => {
+          await roomy.readDisk();
+          return seen;
+        })
+        .toBe(12 * 1024 ** 3);
       await expect.poll(a.output).toContain("started");
       expect(a.errors()).toContain("state: running after less than a minute in line");
     } finally {

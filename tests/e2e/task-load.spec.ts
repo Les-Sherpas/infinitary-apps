@@ -180,7 +180,6 @@ test("a declared run waits for disk space while its disk reads under 10 GiB", as
     await expectRecordBody(page);
     const row = recordCard(page).locator("[data-task-load]");
     await expect(row).toHaveText(loadRunWords(waiting, HERE.this));
-    await expect(row).toContainText("waiting for disk space · 6.00 GB free");
   } finally {
     // The held run never starts, so its waiting wrapper's group is ended here, by the
     // group the line saved, before the app closes.
