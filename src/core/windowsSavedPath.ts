@@ -21,16 +21,17 @@ import { createRequire } from "node:module";
 /** `TOKEN_QUERY | TOKEN_DUPLICATE`, what `CreateEnvironmentBlock` asks of a primary token. */
 const TOKEN_ACCESS = 0x0008 | 0x0002;
 
-type Handle = unknown;
+/** A handle or an address, which koffi 3 gives as a BigInt; an output slot starts as null. */
+type Pointer = bigint;
 
 type Native = {
-  currentProcess: () => Handle;
-  openProcessToken: (process: Handle, access: number, token: Handle[]) => number;
-  closeHandle: (handle: Handle) => number;
-  createEnvironmentBlock: (block: Handle[], token: Handle, inherit: number) => number;
-  destroyEnvironmentBlock: (block: Handle) => number;
+  currentProcess: () => Pointer;
+  openProcessToken: (process: Pointer, access: number, token: [Pointer | null]) => number;
+  closeHandle: (handle: Pointer) => number;
+  createEnvironmentBlock: (block: [Pointer | null], token: Pointer, inherit: number) => number;
+  destroyEnvironmentBlock: (block: Pointer) => number;
   /** One NUL-ended UTF-16 string `offset` bytes into the block. */
-  stringAt: (block: Handle, offset: number) => string;
+  stringAt: (block: Pointer, offset: number) => string;
 };
 
 let native: Native | undefined;
@@ -56,7 +57,10 @@ function system(): Native {
       "int32_t __stdcall CreateEnvironmentBlock(_Out_ void **block, void *token, int32_t inherit)",
     ),
     destroyEnvironmentBlock: userenv.func("int32_t __stdcall DestroyEnvironmentBlock(void *block)"),
-    stringAt: (block, offset) => koffi.decode(block, offset, "str16") as string,
+    // decode.string16 reads the characters at the address; koffi.decode with
+    // a "str16" type would read a pointer there and the string it points to,
+    // which in a block of characters is an access violation that ends the process.
+    stringAt: (block, offset) => koffi.decode.string16(block + BigInt(offset)),
   };
   return native;
 }
@@ -84,27 +88,31 @@ export function pathInEnvironment(strings: readonly string[]): string | undefine
 export function readWindowsSavedPath(): string | undefined {
   try {
     const api = system();
-    const token: Handle[] = [null];
+    const token: [Pointer | null] = [null];
     if (!api.openProcessToken(api.currentProcess(), TOKEN_ACCESS, token)) return undefined;
+    const tokenHandle = token[0];
+    if (tokenHandle === null) return undefined;
     try {
-      const block: Handle[] = [null];
-      if (!api.createEnvironmentBlock(block, token[0], 0)) return undefined;
+      const block: [Pointer | null] = [null];
+      if (!api.createEnvironmentBlock(block, tokenHandle, 0)) return undefined;
+      const start = block[0];
+      if (start === null) return undefined;
       try {
         const strings: string[] = [];
         // UTF-16: each string takes two bytes per code unit plus its NUL;
         // an empty string is the block's end.
         for (let offset = 0; ; ) {
-          const entry = api.stringAt(block[0], offset);
+          const entry = api.stringAt(start, offset);
           if (entry.length === 0) break;
           strings.push(entry);
           offset += (entry.length + 1) * 2;
         }
         return pathInEnvironment(strings);
       } finally {
-        api.destroyEnvironmentBlock(block[0]);
+        api.destroyEnvironmentBlock(start);
       }
     } finally {
-      api.closeHandle(token[0]);
+      api.closeHandle(tokenHandle);
     }
   } catch {
     return undefined;
