@@ -104,9 +104,21 @@ export function coversEarlier(result: string): string {
   return `${result} (This result also covers an earlier request; say it once.)`;
 }
 
-/** The card in front as the voice reads it: its title, words and choices. */
-export function cardNoteText(card: { title: string; words: string; choices: string[] }): string {
-  return `Title: "${card.title}". ${card.words}${card.choices.length ? ` Choices: ${card.choices.join(", ")}.` : " No choices; it is a note."}`;
+/** What follows a card's words when the voice is given only their start. */
+export const CARD_GOES_ON = "(The card goes on past here; you were not given the rest.)";
+
+/**
+ * The card in front as the voice reads it: its title, words and choices.
+ * `goesOn` says the words are only the card's first words.
+ */
+export function cardNoteText(card: {
+  title: string;
+  words: string;
+  choices: string[];
+  goesOn?: boolean;
+}): string {
+  const words = card.goesOn ? `${card.words} ${CARD_GOES_ON}`.trimStart() : card.words;
+  return `Title: "${card.title}". ${words}${card.choices.length ? ` Choices: ${card.choices.join(", ")}.` : " No choices; it is a note."}`;
 }
 
 /** The call's instructions with the card in front after them, which replaces any earlier one. */

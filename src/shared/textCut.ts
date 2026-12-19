@@ -43,3 +43,38 @@ export function characterBoundary(text: string, index: number): number {
     ? index + 1
     : index;
 }
+
+let sentences: Intl.Segmenter | undefined;
+let words: Intl.Segmenter | undefined;
+
+/**
+ * The longest start of `text` within `max` code units that ends a sentence,
+ * or, when not even the first sentence fits, a word; "" when no word fits.
+ * Ends follow Unicode's segmentation rules, so a line break ends a sentence
+ * and a script written without spaces, such as Chinese, cuts between its
+ * words. A word ends only before a space or another word: Unicode also
+ * ends words inside one written run, such as `src/core` in a path or `four`
+ * in `four-minute`, and a cut there leaves half of it. The locale is fixed
+ * so the same text cuts the same way on every computer.
+ */
+export function cutAtSentenceOrWord(text: string, max: number): string {
+  if (text.length <= max) return text;
+  sentences ??= new Intl.Segmenter("en", { granularity: "sentence" });
+  let end = 0;
+  for (const { index, segment } of sentences.segment(text)) {
+    const after = index + segment.trimEnd().length;
+    if (after > max) break;
+    end = Math.max(end, after);
+  }
+  if (end === 0) {
+    words ??= new Intl.Segmenter("en", { granularity: "word" });
+    // The end of the word just read, kept once what follows shows it stands apart.
+    let wordEnd: number | undefined;
+    for (const { index, segment, isWordLike } of words.segment(text)) {
+      if (wordEnd !== undefined && (isWordLike || /^\s/.test(segment))) end = wordEnd;
+      if (index + segment.length > max) break;
+      wordEnd = isWordLike ? index + segment.length : undefined;
+    }
+  }
+  return text.slice(0, end).trimEnd();
+}
