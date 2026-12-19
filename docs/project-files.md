@@ -119,6 +119,8 @@ When GitHub does not list that merge within about two seconds, only the merge's 
 A change merged outside the app, by someone else on the project's host, by hand before the app's merge, or pushed straight to the default branch, waits: Settings shows Before, After and Apply, and the rule runs its last applied text until the captain applies it.
 A default branch rewritten so it no longer holds the commit a rule runs also waits for Apply.
 A change that removes a rule's files deletes a draft at once and otherwise waits for Apply, which deletes the rule.
+A merge the app reads back from the host, after the host answered it as still merging or its answer was lost, names the commits the host's reading names: on GitLab, a merge request merged by the project's fast-forward merge method without squash names the head it left the default branch at and the start of the diff version GitLab merged (`ForgePull.mergedFrom`, `MergeReview.receipt.from`).
+When such a merge counts as the captain's, every commit of that version counts; one the app found already made keeps the start on its receipt and still waits (`appMergeFacts`).
 
 Changed text is a new revision of the rule, and a delivery not yet handed to the first mate is taken back, as for an edit in Setup.
 No read turns a rule on, pauses it or stamps the captain's authority; only a merge that counts as the captain's, or Apply, stamps it.

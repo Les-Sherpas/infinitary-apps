@@ -706,6 +706,49 @@ describe("reviewed contributor changes", () => {
     });
   });
 
+  // Intent: INF-15659, a GitLab merge request merged by fast-forward with
+  // squash off, read back after GitLab answered the merge as still merging,
+  // counts every commit it landed: the host's reading names the head the
+  // merge left main at and the merged diff version's start (`mergedFrom`),
+  // and the reviewed merge's receipt keeps both.
+  it("keeps where main stood before a fast-forward merge read back after its answer said still merging", async () => {
+    const start = "286939ec6c4f91e58e412df21f233f079142d02e";
+    const at = await onGitHub({ delivery_ask: "queue-pr" });
+    at.host.pull = openPull({ headRepo: "contributor/y" });
+    let sent = 0;
+    Object.assign(at.forge, {
+      putIn: async () => {
+        sent += 1;
+        at.host.pull = openPull({
+          headRepo: "contributor/y",
+          state: "closed",
+          merged: true,
+          mergedSha: HEAD,
+          mergedFrom: start,
+        });
+        throw new ForgeError("transient", "gitlab.example.com is still merging !23");
+      },
+    });
+    const review = await at.prepare();
+    const outcome = await at.service.reviews.mergeReview(at.task.id, review.id);
+    expect(outcome, outcome.text).toMatchObject({ ok: true });
+    expect(sent).toBe(1);
+    expect(at.reviews().find((item) => item.id === review.id)?.receipt).toMatchObject({
+      head: HEAD,
+      sha: HEAD,
+      from: start,
+      by: "captain",
+      approved: true,
+    });
+    const fork = at.tasks
+      .changesFor(at.task.id)
+      .find((change) => change.handle?.number === review.number);
+    expect(fork?.receipt).toMatchObject({ outcome: "merged", sha: HEAD, from: start });
+    expect(fork ? captainMergeCommits([fork], fork.repoId) : []).toEqual([
+      { sha: HEAD, from: start },
+    ]);
+  });
+
   // Intent: INF-15113, filed from INF-15106's review of INF-14974: "a later
   // push to an approved pull request merged on the host can change a rule
   // prompt that runs without Apply". A reviewed pull request's merge counts

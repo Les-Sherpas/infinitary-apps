@@ -9,8 +9,9 @@
  * standing direction approved, one found merged on the host with no
  * approval, and a change discarded unmerged; in a project that lives only on
  * the computer, a local land the captain's click sent and one the app sent
- * (INF-14971); on a plain Git host, the push the click or autonomy sent; and
- * a kept approval's merge at every version the host may put in.
+ * (INF-14971); on a plain Git host, the push the click or autonomy sent; a
+ * kept approval's merge at every version the host may put in; and a GitLab
+ * fast-forward merge read back merged (INF-15659).
  */
 import { expect, it } from "vitest";
 import { insertDirectPrTask, setup } from "../../../tests/helpers/prCiHarness";
@@ -22,6 +23,7 @@ import {
 } from "../../../tests/helpers/settleHarness";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import type { ForgePull } from "../forge";
+import { GitLabForge } from "../forge/providers/gitlab/gitlabForge";
 import type { PrOutcome } from "../orchestrator/changeMerge";
 import { mergedReceipt } from "../orchestrator/mergeHostState";
 import { ChangeStore } from "../storage/changeStore";
@@ -41,6 +43,8 @@ const APP_LANDED_SHA = "5".repeat(40);
 const DIRECTION_SHA = "6".repeat(40);
 const OUTSIDE_SHA = "7".repeat(40);
 const HEAD = "a".repeat(40);
+/** Where main stood before a merge read back, as a GitLab fast-forward's merged diff version starts. */
+const BEFORE_MERGE = "286939ec6c4f91e58e412df21f233f079142d02e";
 
 function approval(issuer: MergeAuthorization["issuer"], number: number, sha: string) {
   return {
@@ -255,6 +259,62 @@ it.each([
   );
 });
 
+// Intent: INF-15659, a GitLab merge request merged by fast-forward with
+// squash off and read back merged (`alreadyMerged`, after GitLab answered
+// the merge as still merging, its answer was lost, or it was found merged)
+// names the head it left main at and the merged diff version's start on its
+// receipt, so a read-back that counts as the app's merge counts every commit
+// it landed; found merged, as this one is, it still waits. The real GitLab
+// forge reads GitLab's answer in the shape a public project that merges by
+// fast-forward gave for a merge request of 8 commits, through the real
+// settle, consumed approval and change record.
+it("a GitLab fast-forward merge read back merged keeps where main stood on its receipt, and waits when found", async () => {
+  const forge = new GitLabForge(
+    { kind: "gitlab", host: "gitlab.com", owner: "acme", name: "meter", dir: "/r" },
+    {
+      token: async () => "glpat-disposable-test-key",
+      apiBaseUrl: "https://gitlab.com/api/v4",
+      fetch: async () =>
+        Response.json({
+          iid: 23,
+          project_id: 7,
+          source_project_id: 7,
+          target_project_id: 7,
+          source_branch: "inf/meter",
+          target_branch: "main",
+          title: "fix: the meter",
+          web_url: "https://gitlab.com/acme/meter/-/merge_requests/23",
+          state: "merged",
+          sha: SETTLE_HEAD,
+          squash: false,
+          merge_commit_sha: null,
+          squash_commit_sha: null,
+          diff_refs: { base_sha: BEFORE_MERGE, head_sha: SETTLE_HEAD, start_sha: BEFORE_MERGE },
+        }),
+    },
+  );
+  const pull = await forge.pull(23);
+  const world = settleWorld();
+  seedDelivery(world.tasks, TASK, { mergeAuthorization: standingApproval({ issuer: "captain" }) });
+  world.merge = async () => ({
+    ok: true,
+    text: "!23 is already merged on gitlab.com.",
+    receipt: mergedReceipt(pull),
+  });
+
+  await world.settle.reportCardSettle(TASK, "merge-pr");
+
+  expect(world.tasks.get(TASK)).toMatchObject({ status: "done", closedReason: "merged" });
+  const changes = new ChangeStore(world.db).list();
+  expect(changes.find((change) => change.taskId === TASK)?.receipt).toMatchObject({
+    outcome: "merged",
+    sha: SETTLE_HEAD,
+    from: BEFORE_MERGE,
+    approved: false,
+  });
+  expect(captainMergeCommits(changes, "project")).toEqual([]);
+});
+
 // Intent: INF-14974, the same words: the first mate's own merge that keeps
 // its task open, because a question of the crewmate's is still up, counts
 // as the captain's at once, not only at the task's later close.
@@ -344,7 +404,9 @@ const DIRECTION = {
 // sent it and the host put in a version the approval covers: its approved
 // head, or one an accepted repair carried it to. A merge the app found
 // already made on the host, even of a covered version, and one where the
-// host put in a later push, wait for Apply. Bounded check: every issuer,
+// host put in a later push, wait for Apply; a found merge waits even when
+// the host names where the branch stood before it (INF-15659: GitLab's
+// fast-forward, `ForgePull.mergedFrom`). Bounded check: every issuer,
 // every version the approval stands at, every answer the merge can give,
 // and the task closing or staying open, through the real settle, kept
 // approval, change record and captainMergeCommits. A direction's approval
@@ -428,6 +490,7 @@ it("counts a kept approval's merge only when the app sent it and the host put in
               merged: true,
               headSha,
               mergedSha: MERGE_SHA,
+              mergedFrom: BEFORE_MERGE,
             });
           const receipts: Record<(typeof answers)[number], NonNullable<PrOutcome["receipt"]>> = {
             sent: { head, sha: MERGE_SHA },
