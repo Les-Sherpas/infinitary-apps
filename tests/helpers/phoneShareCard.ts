@@ -78,12 +78,19 @@ export function phoneShareControls(core: Core, address: () => string) {
         heard();
       });
     },
-    /** The card's links that are still open, which End link on the phone leaves empty. */
+    /**
+     * The card's links that are still open, which End link on the phone leaves empty, with the version each holds, which
+     * Update link on the phone raises by one.
+     */
     async links() {
       const links = (await core.dispatch("inf:card-links:get", [])).links.filter(
         (shared) => shared.cardId === cardId,
       );
-      return { open: links.length, urls: links.map((shared) => shared.url) };
+      return {
+        open: links.length,
+        urls: links.map((shared) => shared.url),
+        versions: links.map((shared) => shared.version),
+      };
     },
     /** The test home's request for each step; another request answers nothing. */
     command(request: string): Promise<unknown> | undefined {

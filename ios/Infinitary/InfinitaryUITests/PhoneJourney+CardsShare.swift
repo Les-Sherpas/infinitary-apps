@@ -8,9 +8,11 @@ extension PhoneJourney {
     /// (tests/helpers/phoneShareCard.ts); the test home's share service stand-in takes the copy, and a viewer, Ana, votes
     /// Every week and leaves a note through the link page's own protocol.
     /// Completion: the card's menu opens Share, whose sheet shows the finished page and the path among the private details;
-    /// Create link hands the link to the system's share sheet and the computer holds one open link; after the vote the
-    /// card's count reads "1 vote · 1 note" and its body draws 1 beside Every week; From the link names Ana as not checked
-    /// with her note, and Use in my reply puts the quote in the card's reply field, unsent; End link leaves no link open.
+    /// a word typed in Hide words is listed as hidden; Create link hands the link to the system's share sheet and the
+    /// computer holds one open link; after the vote the card's count reads "1 vote · 1 note" and its body draws 1 beside
+    /// Every week; From the link names Ana as not checked with her note, and Use in my reply puts the quote in the card's
+    /// reply field, unsent; Remove takes the note away and the count reads "1 vote · 0 notes"; hiding another word on the
+    /// shared card and pressing Update link sends the computer's link a second version; End link leaves no link open.
     func testCardShare() async throws {
         try await launchJoined()
         let fixture = try await home("share-card")
@@ -33,6 +35,9 @@ extension PhoneJourney {
         XCTAssertTrue(app.descendants(matching: .any)["share-preview"].firstMatch.waitForPresence(timeout: 10), app.debugDescription)
         try await appearances("share-sheet", showing: detail)
 
+        // A word typed in Hide words and sent with Return is listed among the hidden words.
+        hideWord("group")
+
         // Create link hands the link to the system's share sheet, a popover from the button on the iPad.
         let create = app.buttons["share-create"]
         XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "enabled == true"), object: create, timeout: 20), .completed,
@@ -51,6 +56,7 @@ extension PhoneJourney {
         XCTAssertTrue(app.staticTexts["share-link-url"].waitForPresence(timeout: 10), app.debugDescription)
         let opened = try await home("share-card-links", method: "GET")
         XCTAssertEqual(opened["open"] as? Int, 1, "The computer holds no open link after Create link")
+        XCTAssertEqual(opened["versions"] as? [Int], [1])
         tapOnPhone(app.buttons["share-close"])
         XCTAssertTrue(create.waitForAbsence(timeout: 10), app.debugDescription)
 
@@ -88,15 +94,49 @@ extension PhoneJourney {
                                              object: reply, timeout: 10), .completed,
                        "The reply holds \(reply.value as? String ?? "nothing")\n\(app.debugDescription)")
 
-        // End link from the menu's Share leaves no link open.
+        // Remove takes the note away, on the sheet and in the card's count.
+        tapOnPhone(count)
+        XCTAssertTrue(row.waitForPresence(timeout: 20), "From the link lost the note before Remove\n\(app.debugDescription)")
+        tapOnPhone(app.buttons["link-input-remove"].firstMatch)
+        XCTAssertTrue(row.waitForAbsence(timeout: 20), "Remove left the note\n\(app.debugDescription)")
+        tapOnPhone(app.buttons["link-input-close"])
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "label == %@", "From the link: 1 vote · 0 notes"), object: count, timeout: 30),
+                       .completed, "The card's count did not follow Remove\n\(app.debugDescription)")
+
+        // Hiding another word on the shared card lets Update link send it: the computer's link holds a second version.
         openShare(menu)
         let end = app.buttons["share-end"]
         XCTAssertTrue(end.waitForPresence(timeout: 30), app.debugDescription)
+        let update = app.buttons["share-update"]
+        hideWord("reads")
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "enabled == true"), object: update, timeout: 20), .completed,
+                       "Update link stayed off after a word was hidden\n\(app.debugDescription)")
+        tapOnPhone(update)
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "enabled == false"), object: update, timeout: 30), .completed,
+                       "Update link never finished\n\(app.debugDescription)")
+        let updated = try await home("share-card-links", method: "GET")
+        XCTAssertEqual(updated["open"] as? Int, 1, "Update link left no open link")
+        XCTAssertEqual(updated["versions"] as? [Int], [2], "Update link sent no second version")
+
+        // End link leaves no link open.
         tapOnPhone(end)
         XCTAssertTrue(app.buttons["share-create"].waitForPresence(timeout: 20), "End link left the link\n\(app.debugDescription)")
         let ended = try await home("share-card-links", method: "GET")
         XCTAssertEqual(ended["open"] as? Int, 0, "The computer still holds an open link after End link")
         tapOnPhone(app.buttons["share-close"])
+    }
+
+    /// Types `word` into the Share sheet's Hide words and sends it with Return, then waits for it among the hidden words.
+    /// The field sits below the page's preview, so the sheet is scrolled up until a tap can reach it.
+    private func hideWord(_ word: String) {
+        let field = app.textFields["share-hide-field"]
+        XCTAssertTrue(field.waitForPresence(timeout: 20), "The Share sheet has no Hide words\n\(app.debugDescription)")
+        let scroll = app.scrollViews.containing(.any, identifier: "share-sheet").firstMatch
+        for _ in 0..<6 where !field.isHittable { scroll.swipeUp(velocity: .slow) }
+        focusForPhoneTyping(field, in: app)
+        field.typeText("\(word)\n")
+        let hidden = app.staticTexts.matching(NSPredicate(format: "identifier == %@ AND label == %@", "share-hidden-word", word)).firstMatch
+        XCTAssertTrue(hidden.waitForPresence(timeout: 20), "Hide words did not list \(word)\n\(app.debugDescription)")
     }
 
     /// The card's menu, then Share once the computer says the card can be shared.
