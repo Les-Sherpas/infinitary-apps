@@ -6994,6 +6994,10 @@
     <string name="settingsKeyboardNoMatch">Nenhum comando corresponde</string>
     <string name="settingsKeyboardNotTyping">Quando não estiver digitando</string>
     <string name="settingsKeyboardOwn">Essa já é a tecla dele.</string>
+    <string name="settingsKeyboardPlaceMainMessage">Na mensagem principal</string>
+    <string name="settingsKeyboardPlaceMessageField">Na mensagem principal e na resposta de um cartão</string>
+    <string name="settingsKeyboardPlacePanel">%1$s · em qualquer lugar da janela</string>
+    <string name="settingsKeyboardPlaceWindow">Em qualquer lugar da janela</string>
     <string name="settingsKeyboardPrefix">Prefixo</string>
     <string name="settingsKeyboardPrefixAlone">%1$s é o prefixo; pressione a tecla que vem depois</string>
     <string name="settingsKeyboardPrefixCancel">Cancelar</string>
@@ -7036,6 +7040,9 @@
     <string name="settingsKeyboardTypingMarkEnabled">aviso de atalhos de letras ativado</string>
     <string name="settingsKeyboardUnknownCommand">Não está nesta versão do Infinitary. As teclas dele continuam salvas para a versão que o tem e não fazem nada aqui.</string>
     <string name="settingsKeyboardUnreadable">Não foi possível ler suas teclas salvas, então as teclas do próprio Infinitary estão em uso. Mudar uma tecla grava por cima delas.</string>
+    <string name="settingsKeyboardWarningClose">Pressionar esta tecla uma vez pode responder ou fechar um cartão. Isso também pode acontecer enquanto você digita dentro de um cartão se o Infinitary não reconhecer o campo de texto dele.</string>
+    <string name="settingsKeyboardWarningOption">%1$s não vai mais digitar em nenhum campo de texto quando for um atalho.</string>
+    <string name="settingsKeyboardWarningOptionTypes">%2$s digita “%1$s”, que nenhum campo de texto vai aceitar desta tecla quando ela for um atalho.</string>
     <string name="settingsKeyboardWhereLabel">Onde %2$s funciona para %1$s</string>
     <string name="settingsLanguage">Idioma</string>
     <string name="settingsLanguageDefault">%1$s (padrão)</string>

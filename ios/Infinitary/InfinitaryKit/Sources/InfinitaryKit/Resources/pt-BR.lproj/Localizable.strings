@@ -5816,6 +5816,10 @@
 "settingsKeyboardNoMatch" = "Nenhum comando corresponde";
 "settingsKeyboardNotTyping" = "Quando não estiver digitando";
 "settingsKeyboardOwn" = "Essa já é a tecla dele.";
+"settingsKeyboardPlaceMainMessage" = "Na mensagem principal";
+"settingsKeyboardPlaceMessageField" = "Na mensagem principal e na resposta de um cartão";
+"settingsKeyboardPlacePanel" = "%1$@ · em qualquer lugar da janela";
+"settingsKeyboardPlaceWindow" = "Em qualquer lugar da janela";
 "settingsKeyboardPrefix" = "Prefixo";
 "settingsKeyboardPrefixAlone" = "%1$@ é o prefixo; pressione a tecla que vem depois";
 "settingsKeyboardPrefixCancel" = "Cancelar";
@@ -5858,6 +5862,9 @@
 "settingsKeyboardTypingMarkEnabled" = "aviso de atalhos de letras ativado";
 "settingsKeyboardUnknownCommand" = "Não está nesta versão do Infinitary. As teclas dele continuam salvas para a versão que o tem e não fazem nada aqui.";
 "settingsKeyboardUnreadable" = "Não foi possível ler suas teclas salvas, então as teclas do próprio Infinitary estão em uso. Mudar uma tecla grava por cima delas.";
+"settingsKeyboardWarningClose" = "Pressionar esta tecla uma vez pode responder ou fechar um cartão. Isso também pode acontecer enquanto você digita dentro de um cartão se o Infinitary não reconhecer o campo de texto dele.";
+"settingsKeyboardWarningOption" = "%1$@ não vai mais digitar em nenhum campo de texto quando for um atalho.";
+"settingsKeyboardWarningOptionTypes" = "%2$@ digita “%1$@”, que nenhum campo de texto vai aceitar desta tecla quando ela for um atalho.";
 "settingsKeyboardWhereLabel" = "Onde %2$@ funciona para %1$@";
 "settingsLanguage" = "Idioma";
 "settingsLanguageDefault" = "%1$@ (padrão)";

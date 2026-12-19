@@ -5816,6 +5816,10 @@
 "settingsKeyboardNoMatch" = "Нет подходящих команд";
 "settingsKeyboardNotTyping" = "Не во время набора";
 "settingsKeyboardOwn" = "Это уже клавиша этой команды.";
+"settingsKeyboardPlaceMainMessage" = "В главном сообщении";
+"settingsKeyboardPlaceMessageField" = "В главном сообщении и в ответе на карточку";
+"settingsKeyboardPlacePanel" = "%1$@ · везде в окне";
+"settingsKeyboardPlaceWindow" = "Везде в окне";
 "settingsKeyboardPrefix" = "Префикс";
 "settingsKeyboardPrefixAlone" = "%1$@ — это префикс; нажмите клавишу, которая идёт после него";
 "settingsKeyboardPrefixCancel" = "Отменить";
@@ -5858,6 +5862,9 @@
 "settingsKeyboardTypingMarkEnabled" = "значок однобуквенных сочетаний включён";
 "settingsKeyboardUnknownCommand" = "Этой команды нет в данной версии Infinitary. Её клавиши остаются сохранёнными для версии, где она есть, и здесь ничего не запускают.";
 "settingsKeyboardUnreadable" = "Не удалось прочитать ваши сохранённые клавиши, поэтому действуют собственные клавиши Infinitary. Если изменить клавишу, сохранённые будут перезаписаны.";
+"settingsKeyboardWarningClose" = "Одно нажатие этой клавиши может ответить на карточку или закрыть её. Это может случиться и при наборе текста в карточке, если Infinitary не распознает её текстовое поле.";
+"settingsKeyboardWarningOption" = "Как только %1$@ станет сочетанием для команды, в текстовых полях оно больше ничего не напечатает.";
+"settingsKeyboardWarningOptionTypes" = "%2$@ печатает «%1$@»; как только это сочетание станет командой, ни одно текстовое поле больше не получит от него этот символ.";
 "settingsKeyboardWhereLabel" = "Где работает %2$@ для команды «%1$@»";
 "settingsLanguage" = "Язык";
 "settingsLanguageDefault" = "%1$@ (по умолчанию)";

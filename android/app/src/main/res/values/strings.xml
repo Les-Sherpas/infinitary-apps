@@ -6759,6 +6759,10 @@
     <string name="settingsKeyboardNoMatch">No command matches</string>
     <string name="settingsKeyboardNotTyping">When not typing</string>
     <string name="settingsKeyboardOwn">That is already its key.</string>
+    <string name="settingsKeyboardPlaceMainMessage">In the main message</string>
+    <string name="settingsKeyboardPlaceMessageField">In the main message and a card\'s reply</string>
+    <string name="settingsKeyboardPlacePanel">%1$s · anywhere in the window</string>
+    <string name="settingsKeyboardPlaceWindow">Anywhere in the window</string>
     <string name="settingsKeyboardPrefix">Prefix</string>
     <string name="settingsKeyboardPrefixAlone">%1$s is the prefix; press the key that follows it</string>
     <string name="settingsKeyboardPrefixCancel">Cancel</string>
@@ -6801,6 +6805,9 @@
     <string name="settingsKeyboardTypingMarkEnabled">letter shortcut mark enabled</string>
     <string name="settingsKeyboardUnknownCommand">Not in this version of Infinitary. Its keys stay saved for the version that has it, and run nothing here.</string>
     <string name="settingsKeyboardUnreadable">Your saved keys could not be read, so Infinitary\'s own keys are in use. Changing a key saves over them.</string>
+    <string name="settingsKeyboardWarningClose">One press of this key can answer or close a card. This can also happen while typing inside a card if Infinitary does not recognize its text field.</string>
+    <string name="settingsKeyboardWarningOption">%1$s will no longer type in any text field once it is a shortcut.</string>
+    <string name="settingsKeyboardWarningOptionTypes">%2$s types “%1$s”, which no text field will take from this key once it is a shortcut.</string>
     <string name="settingsKeyboardWhereLabel">Where %2$s for %1$s works</string>
     <string name="settingsLanguage">Language</string>
     <string name="settingsLanguageDefault">%1$s (default)</string>
