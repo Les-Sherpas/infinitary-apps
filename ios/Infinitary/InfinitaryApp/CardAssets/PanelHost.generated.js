@@ -6711,6 +6711,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function currentLanguage() {
     return language;
   }
+  function inLanguage(tag, word) {
+    const spoken = language;
+    language = tag;
+    try {
+      return word();
+    } finally {
+      language = spoken;
+    }
+  }
   function languageLocale() {
     return languageFormatTag(language);
   }
@@ -6741,6 +6750,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return rules.select(count);
   }
   function formatList(items, join = "and") {
+    if (currentLanguage() !== SOURCE_LANGUAGE) {
+      const type = join === "and" ? "conjunction" : "disjunction";
+      return new Intl.ListFormat(languageLocale(), { style: "long", type }).format(items);
+    }
     if (items.length <= 1) return items.join("");
     return `${items.slice(0, -1).join(", ")} ${join} ${items.at(-1)}`;
   }
@@ -274434,6 +274447,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "list-style-type"
   ];
   const FRAME_DRAFT_MAX = 500;
+  const FRAME_COPY_TEXT_MAX = 1048576;
+  const FRAME_COPY_WORD_ATTRIBUTE = "data-inf-copy-word";
+  const FRAME_COPIED_WORD_ATTRIBUTE = "data-inf-copied-word";
   const PICTURE_STRIP_SHOWN = 6;
   const AS_BUILT_WORDS = "As built";
   const DEFAULT_WORDS = "Default";
@@ -274633,6 +274649,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       type: literal("draft"),
       document: string(),
       text: string().min(1).max(FRAME_DRAFT_MAX).regex(/^[^\r\n]*$/)
+    }),
+    /**
+     * A press on Copy on a `data-inf-copy` block whose copy the frame's own
+     * browser refused: the block's shown text, for the host's own clipboard.
+     */
+    object({
+      fm: fmMarker,
+      type: literal("copy"),
+      document: string(),
+      text: string().max(FRAME_COPY_TEXT_MAX)
     }),
     object({
       fm: fmMarker,
@@ -274891,6 +274917,68 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   var annotationStyle = document.createElement('style');
   annotationStyle.textContent = 'body:has([data-inf-target]){padding-block:var(--space-1)}[data-inf-point-lit]{background:var(--accent-dim)!important;border-radius:var(--radius-xs);box-shadow:0 0 0 3px var(--accent-dim),0 0 0 4px var(--line-2)}[data-inf-point-queued]:not(tr),tr[data-inf-point-queued]>:first-child{position:relative}[data-inf-point-queued]:not(tr)::before,tr[data-inf-point-queued]>:first-child::before{content:"";position:absolute;inset-inline-start:calc(-1 * var(--space-1));top:2px;bottom:2px;width:2px;border-radius:2px;background:var(--accent);pointer-events:none}img[data-inf-point-queued]{box-shadow:-4px 0 0 -2px var(--accent)}img[data-inf-point-queued]:dir(rtl){box-shadow:4px 0 0 -2px var(--accent)}::highlight(inf-point),::highlight(inf-point-reveal){background:var(--accent-dim);text-decoration:underline;text-decoration-color:var(--accent)}::highlight(inf-point-queued){text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px}';
   document.head.appendChild(annotationStyle);
+`;
+  const FRAME_COPIED_MS = 1500;
+  const FRAME_COPY_SCRIPT = `  var copying = { text: null, wrote: false };
+  var COPY_BLOCK = "[data-inf-copy]:not(button):not(input):not(select):not(textarea):not(option)";
+  listen.call(window, "copy", function (event) {
+    if (copying.text === null) return;
+    event.clipboardData.setData("text/plain", copying.text);
+    copying.wrote = true;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+  }, true);
+  function copyWord(attribute, fallback) {
+    return document.documentElement.getAttribute(attribute) || fallback;
+  }
+  function copyShow(button, copied) {
+    var word = copied ? copyWord(${JSON.stringify(FRAME_COPIED_WORD_ATTRIBUTE)}, "Copied") : copyWord(${JSON.stringify(FRAME_COPY_WORD_ATTRIBUTE)}, "Copy");
+    button.setAttribute("data-inf-word", word);
+    button.setAttribute("aria-label", word);
+    if (copied) button.setAttribute("data-inf-copied", "");
+    else button.removeAttribute("data-inf-copied");
+  }
+  function copyPress(event) {
+    if (!event.isTrusted && event !== press.clicking) return;
+    var button = event.currentTarget;
+    var block = button.parentElement;
+    if (!block || !block.matches(COPY_BLOCK)) return;
+    var text = block.innerText;
+    copying.text = text;
+    copying.wrote = false;
+    var done = false;
+    try { done = document.execCommand("copy") && copying.wrote; } catch (e) { done = false; }
+    copying.text = null;
+    if (!done) {
+      if (text.length > ${FRAME_COPY_TEXT_MAX}) return;
+      post({ type: "copy", text: text });
+    }
+    copyShow(button, true);
+    clearTimeout(button.infCopied);
+    button.infCopied = setTimeout(function () { copyShow(button, false); }, ${FRAME_COPIED_MS});
+  }
+  function decorateCopies() {
+    var blocks = document.querySelectorAll(COPY_BLOCK);
+    for (var i = 0; i < blocks.length; i++) {
+      var block = blocks[i];
+      var first = block.firstElementChild;
+      if (first && first.hasAttribute("data-inf-copy-button")) continue;
+      var button = document.createElement("button");
+      button.type = "button";
+      button.setAttribute("data-inf-copy-button", "");
+      copyShow(button, false);
+      listen.call(button, "click", copyPress);
+      block.insertBefore(button, block.firstChild);
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", decorateCopies, { once: true });
+  else decorateCopies();
+  new MutationObserver(function (records) {
+    for (var i = 0; i < records.length; i++) {
+      var record = records[i];
+      if (record.type === "attributes" || record.addedNodes.length) { decorateCopies(); return; }
+    }
+  }).observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ["data-inf-copy"] });
 `;
   const FRAME_EXPAND_SCRIPT = `  var expandable = function () { return Array.prototype.slice.call(document.querySelectorAll("[data-inf-expand]")); };
   // inf.expand: false when the host opens none or the state is too large.
@@ -275931,11 +276019,12 @@ ${FRAME_TAG_SCRIPT}
     var field = row && form.fields.get(row);
     if (field && !field.hidden) field.focus();
   }
-  // A locked card answers nothing more, but its demo still plays and its
-  // starters still start the captain's message: a Play button is a viewer
-  // and a starter sends nothing, so neither is an answer.
+  // A locked card answers nothing more, but its demo still plays, its
+  // starters still start the captain's message and its Copy still copies: a
+  // Play button is a viewer, a starter and a copy send nothing, so none is an
+  // answer.
   function lockForm() {
-    document.querySelectorAll("input, select, textarea, button:not([data-inf-demo-play]):not([data-inf-draft]), fieldset").forEach(function (control) {
+    document.querySelectorAll("input, select, textarea, button:not([data-inf-demo-play]):not([data-inf-draft]):not([data-inf-copy-button]), fieldset").forEach(function (control) {
       if (!control.disabled) control.disabled = true;
     });
   }
@@ -276932,7 +277021,7 @@ ${FRAME_TAG_SCRIPT}
     return x >= left && x <= left + width && y >= top && y <= top + height ? STRIP_SHOWN : -1;
   }`;
   const WEBKIT_HIGHLIGHT_DELAY_MS = 120;
-  const FRAME_PRESS_SCRIPT = `  var press = { held: null, released: null, acted: false };
+  const FRAME_PRESS_SCRIPT = `  var press = { held: null, released: null, acted: false, clicking: null };
   var PRESS_OWN = "input:not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]):not([type=reset]):not([type=image]), textarea, select, option, [contenteditable]:not([contenteditable=false]), video, audio, canvas, [draggable=true]";
   var PRESS_CONTROL = "a[href], button, label, summary, input, [role=button], [data-inf-action], [data-inf-draft], [data-inf-log], [data-inf-demo-play], img, svg";
   function takesOwnTouches(element) {
@@ -276950,10 +277039,12 @@ ${FRAME_TAG_SCRIPT}
     var activation = navigator.userActivation;
     if (activation && !activation.isActive && held.target.closest("[data-inf-picture]")) return;
     press.acted = true;
-    held.target.dispatchEvent(new MouseEvent("click", {
+    var click = new MouseEvent("click", {
       bubbles: true, cancelable: true, composed: true, view: window, detail: 1,
       screenX: at.screenX, screenY: at.screenY, clientX: at.clientX, clientY: at.clientY
-    }));
+    });
+    press.clicking = click;
+    try { held.target.dispatchEvent(click); } finally { press.clicking = null; }
   }
   window.addEventListener("pointerdown", function (event) {
     press.acted = false;
@@ -278408,7 +278499,7 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}
   ).join(" ")}
 ${FRAME_PICTURE_SCRIPT}
 ${FRAME_PRESS_SCRIPT}
-  var pressed = { ends: [], x: 0, y: 0, mouse: false, drag: null };
+${FRAME_COPY_SCRIPT}  var pressed = { ends: [], x: 0, y: 0, mouse: false, drag: null };
   function selectionEnds(selection) {
     return [selection.anchorNode, selection.anchorOffset, selection.focusNode, selection.focusOffset];
   }
@@ -278662,7 +278753,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-3izK+1mS6RwoJILah23pSzmPb+GGygtACMANSfAz3BE=";
+  const FRAME_BRIDGE_SHA256 = "sha256-sMgE1wyWJL+Q4Z0WFQzFhFmAKFrvpCCzys6rtMsMwzU=";
   const VOTE_QUESTIONS_MAX = 200;
   const VOTE_OPTIONS_MAX = 64;
   const VOTE_WORD_MAX = 200;
@@ -278944,7 +279035,8 @@ ${FRAME_KEYBOARD_SCRIPT}
   const FRAME_LOCALE_ATTRIBUTE = "data-locale";
   function languageAttributes(language2 = currentLanguage()) {
     const locale = regionalLocale(language2);
-    return `lang="${escapeAttribute(language2)}" dir="${textDirection(language2)}"${locale ? ` ${FRAME_LOCALE_ATTRIBUTE}="${escapeAttribute(locale)}"` : ""}`;
+    const [copy, copied] = inLanguage(language2, () => [cardNoteCopy(), cardNoteCopied()]);
+    return `lang="${escapeAttribute(language2)}" dir="${textDirection(language2)}"${locale ? ` ${FRAME_LOCALE_ATTRIBUTE}="${escapeAttribute(locale)}"` : ""} ${FRAME_COPY_WORD_ATTRIBUTE}="${escapeAttribute(copy)}" ${FRAME_COPIED_WORD_ATTRIBUTE}="${escapeAttribute(copied)}"`;
   }
   const PANEL_ROOT_ID = "inf-panel-root";
   const PANEL_CONFIG_ID = "inf-panel-config";

@@ -190,6 +190,24 @@ export const FRAME_BASE_STYLE = `
     border-style: solid; border-width: 5px 0 5px 8px;
     border-color: transparent transparent transparent currentColor;
   }
+  /* Text to take out of the app as written (docs/card-authoring.md "Text to
+     take out"): a block marked data-inf-copy sits in a box, and the bridge
+     floats one Copy into its top-right corner, ahead of its text, so the text
+     wraps beside it and never under it. The word is the button's ::before,
+     never its text, so the block's own text holds no Copy. */
+  [data-inf-copy]:not(button) {
+    display: flow-root; margin: var(--space-2) 0; padding: var(--space-2) var(--space-3);
+    background: var(--bg-1); border: 1px solid var(--line-1); border-radius: var(--radius-m);
+  }
+  [data-inf-copy]:not(button) > :first-child + * { margin-top: 0; }
+  [data-inf-copy]:not(button) > :last-child { margin-bottom: 0; }
+  [data-inf-copy-button] {
+    float: inline-end; margin-block: 0 var(--space-1); margin-inline: var(--space-2) calc(-1 * var(--space-1));
+    padding: 1px var(--space-2); font-size: var(--text-xs); color: var(--fg-2); background: var(--bg-2);
+    border-color: var(--line-1); user-select: none; -webkit-user-select: none;
+  }
+  [data-inf-copy-button]::before { content: attr(data-inf-word); }
+  [data-inf-copy-button][data-inf-copied] { color: var(--ok); }
   /* Something new (card pictures, contract v4.69): a figure marked
      data-inf-new carries a mono New tag over its first corner, so a picture
      with no before reads as new, never as an omission. */

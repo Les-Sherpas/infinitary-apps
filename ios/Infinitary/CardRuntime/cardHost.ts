@@ -292,6 +292,10 @@ window.addEventListener("message", (event: MessageEvent) => {
     case "draft":
       if (pressed()) void native({ type: "draft", text: message.text }).catch(() => {});
       break;
+    // A block's Copy whose copy the web view refused: the device's clipboard takes its text on the captain's own press.
+    case "copy":
+      if (pressed()) void native({ type: "copy", text: message.text }).catch(() => {});
+      break;
     case "task":
       if (message.gesture === "open" && linked.includes(message.key)) void native({ type: "task", key: message.key }).catch(() => {});
       break;
