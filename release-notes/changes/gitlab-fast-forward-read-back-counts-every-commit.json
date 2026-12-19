@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "gitlab-fast-forward-read-back-counts-every-commit",
+      "kind": "fix",
+      "area": "projects",
+      "title": "A GitLab merge still in progress when Infinitary merged it counts every commit",
+      "body": "In a GitLab project that merges by fast-forward without squashing, a change to the .infinitary folder in a merge request Infinitary reviewed and merged now takes effect at once, whichever of its commits made it, even when GitLab answered that it was still merging or its answer never arrived. Before, the change waited for you to choose Apply. A merge request Infinitary finds already merged this way now names the commit it left the default branch at, and its changes still wait for Apply.",
+      "noPicture": "No view changes: the project's page already shows settings taken from the file; such a merge now reaches that state without Apply.",
+      "noDocsSite": "The project files page already says a change Infinitary merged takes effect once it is on the default branch; this fix makes that hold when GitLab answers a fast-forward merge as still merging.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

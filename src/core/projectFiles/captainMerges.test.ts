@@ -9,8 +9,9 @@
  * standing direction approved, one found merged on the host with no
  * approval, and a change discarded unmerged; in a project that lives only on
  * the computer, a local land the captain's click sent and one the app sent
- * (INF-14971); on a plain Git host, the push the click or autonomy sent; and
- * a kept approval's merge at every version the host may put in.
+ * (INF-14971); on a plain Git host, the push the click or autonomy sent; a
+ * kept approval's merge at every version the host may put in; and a GitLab
+ * fast-forward merge read back merged (INF-15659).
  */
 import { expect, it } from "vitest";
 import { insertDirectPrTask, setup } from "../../../tests/helpers/prCiHarness";
@@ -41,6 +42,8 @@ const APP_LANDED_SHA = "5".repeat(40);
 const DIRECTION_SHA = "6".repeat(40);
 const OUTSIDE_SHA = "7".repeat(40);
 const HEAD = "a".repeat(40);
+/** Where main stood before a merge read back, as a GitLab fast-forward's merged diff version starts. */
+const BEFORE_MERGE = "286939ec6c4f91e58e412df21f233f079142d02e";
 
 function approval(issuer: MergeAuthorization["issuer"], number: number, sha: string) {
   return {
@@ -255,6 +258,44 @@ it.each([
   );
 });
 
+// Intent: INF-15659, a GitLab merge request merged by fast-forward with
+// squash off and read back merged (`alreadyMerged`, after GitLab answered
+// the merge as still merging, its answer was lost, or it was found merged)
+// names the head it left main at and the merged diff version's start on its
+// receipt, so a read-back that counts as the app's merge counts every commit
+// it landed; found merged, as this one is, it still waits. The pull carries
+// what GitLabForge.pull reads for such a merge (its own test owns that
+// reading), through the real settle, consumed approval and change record.
+it("a GitLab fast-forward merge read back merged keeps where main stood on its receipt, and waits when found", async () => {
+  const world = settleWorld();
+  seedDelivery(world.tasks, TASK, { mergeAuthorization: standingApproval({ issuer: "captain" }) });
+  const pull: ForgePull = {
+    ...(world.live.pull as ForgePull),
+    state: "closed",
+    merged: true,
+    headSha: SETTLE_HEAD,
+    mergedSha: SETTLE_HEAD,
+    mergedFrom: BEFORE_MERGE,
+  };
+  world.merge = async () => ({
+    ok: true,
+    text: "!23 is already merged on gitlab.com.",
+    receipt: mergedReceipt(pull),
+  });
+
+  await world.settle.reportCardSettle(TASK, "merge-pr");
+
+  expect(world.tasks.get(TASK)).toMatchObject({ status: "done", closedReason: "merged" });
+  const changes = new ChangeStore(world.db).list();
+  expect(changes.find((change) => change.taskId === TASK)?.receipt).toMatchObject({
+    outcome: "merged",
+    sha: SETTLE_HEAD,
+    from: BEFORE_MERGE,
+    approved: false,
+  });
+  expect(captainMergeCommits(changes, "project")).toEqual([]);
+});
+
 // Intent: INF-14974, the same words: the first mate's own merge that keeps
 // its task open, because a question of the crewmate's is still up, counts
 // as the captain's at once, not only at the task's later close.
@@ -344,7 +385,9 @@ const DIRECTION = {
 // sent it and the host put in a version the approval covers: its approved
 // head, or one an accepted repair carried it to. A merge the app found
 // already made on the host, even of a covered version, and one where the
-// host put in a later push, wait for Apply. Bounded check: every issuer,
+// host put in a later push, wait for Apply; a found merge waits even when
+// the host names where the branch stood before it (INF-15659: GitLab's
+// fast-forward, `ForgePull.mergedFrom`). Bounded check: every issuer,
 // every version the approval stands at, every answer the merge can give,
 // and the task closing or staying open, through the real settle, kept
 // approval, change record and captainMergeCommits. A direction's approval
@@ -428,6 +471,7 @@ it("counts a kept approval's merge only when the app sent it and the host put in
               merged: true,
               headSha,
               mergedSha: MERGE_SHA,
+              mergedFrom: BEFORE_MERGE,
             });
           const receipts: Record<(typeof answers)[number], NonNullable<PrOutcome["receipt"]>> = {
             sent: { head, sha: MERGE_SHA },
