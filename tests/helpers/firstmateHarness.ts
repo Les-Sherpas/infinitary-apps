@@ -63,7 +63,13 @@ type ContextObject = Record<string, unknown> & {
   quota: string;
   self_source: string;
   crew: Array<Record<string, unknown> & { task_id: string; title: string }>;
-  open_cards?: Array<{ card_id: string; task?: string; task_id?: string; line: string }>;
+  open_cards?: Array<{
+    card_id: string;
+    task?: string;
+    task_id?: string;
+    line: string;
+    place?: string;
+  }>;
   backlog?: { note: string; projects: Array<Record<string, unknown>> };
   surfaces: {
     panels: Array<{ id: string }>;
