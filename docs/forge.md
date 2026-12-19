@@ -299,7 +299,8 @@ Each code-host sign-in's lasting value - its refresh token where it renews, else
   Its sign-ins' lasting values are sealed with AES-256-GCM under one random key its own native store keeps - the Keychain, the Secret Service or Credential Manager, in the standby lock's store under the `forge-sign-ins` slot - and the seal is written in the sign-in's file in place of the token (`sealed`).
   A computer with no native store keeps the token in its file, as before.
   When a first mate starts on that computer, the home opens each seal with the same key and moves the sign-in into Secrets.
-  When a first mate leaves a computer, the sign-ins it kept in Secrets are not opened by that computer's work half, so they read as needing a sign-in again there.
+  When a first mate leaves a computer, the sign-ins it kept in Secrets are not opened by that computer's work half, so each reads as needing a sign-in again there.
+  The move carries their hidden entries to the new home's Secrets, where no sign-in names them and Settings offers no Forget, so each lasting value stays there until Reset.
 - **What it does not close.**
   On Linux and Windows a program running as the same user that reads Secrets' root from its store and the sealed files can still reach a sign-in, as `docs/secrets.md` says of every value ("Threat model and the accepted boundary"); the same holds for a work computer's sealing key and its files.
   Only a shell fenced off from the store would close that, and crew shells are not fenced today.
