@@ -1,4 +1,5 @@
 import type { CardLinkRefusal } from "@shared/cardLinks";
+import type { UpdateChannel } from "@shared/updateChannel";
 import { z } from "zod";
 
 /**
@@ -86,13 +87,19 @@ export class ShareServiceClient {
     return { ok: false, refusal: refusalOf(response.status, error) };
   }
 
-  async open(): Promise<ServiceAnswer<boolean>> {
+  /**
+   * Whether sharing is open for a build on `channel`. `open` opens alpha builds; a stable build also needs `stable`, so
+   * the service opens sharing to alpha builds first and to stable builds separately, without a new release. An answer
+   * without `open` closes every build, as operators stopping sharing do.
+   */
+  async open(channel: UpdateChannel): Promise<ServiceAnswer<boolean>> {
     const answer = await this.request("/v1/status", { method: "GET" });
     if (!answer.ok) return answer;
     const body = (await answer.response.json().catch(() => undefined)) as
-      | { open?: unknown }
+      | { open?: unknown; stable?: unknown }
       | undefined;
-    return { ok: true, value: body?.open === true };
+    const open = body?.open === true;
+    return { ok: true, value: channel === "alpha" ? open : open && body?.stable === true };
   }
 
   async create(

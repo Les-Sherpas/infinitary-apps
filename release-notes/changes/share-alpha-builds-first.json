@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "share-alpha-builds-first",
+      "reason": "The app now reads the share service's answer per release channel, so sharing can open to alpha builds before stable builds; the service is still closed to every build, so nothing anyone sees changes until it opens."
+    }
+  ]
+}
