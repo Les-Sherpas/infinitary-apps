@@ -1,3 +1,4 @@
+import { type CardPlace, keepsCaptainTurn, ON_STACK, shownToCaptain } from "@shared/cardPlace";
 import { type Card, cardWord } from "@shared/cards";
 import type { ProofAwaitingReader } from "@shared/liveValidation";
 import { answeringAgainLine, providerOutageFold } from "@shared/plainProblem";
@@ -48,7 +49,6 @@ import { type IdleRule, type IdleTurn, idleTurn, reworking, type Witnesses } fro
 import { wakeBuiltOn } from "./reportWakes";
 import { asksAbout } from "./reviewCard";
 import { proofAwaitingReaderOf } from "./reviewCarry";
-import { keepsCaptainTurn, type StackHold } from "./stackHold";
 import { carryWaitsOn } from "./startWakes";
 import { waitingGuidance } from "./waitingGuidance";
 import type { TypedWake, WakeFacts, WakeTask } from "./wakes";
@@ -153,7 +153,8 @@ export type IdleLadderHost = Pick<
   oldestRunningJob?: (taskId: string) => RunningJob | undefined;
   oldestBoundJob?: (taskId: string, now: number) => BoundJob | undefined;
   openCards(): Iterable<Card>;
-  stackHold?(id: string): StackHold | undefined;
+  /** Where a card stands for the captain (`CardService.place`); on the stack when absent. */
+  place?(id: string): CardPlace | undefined;
   heldMerge?(record: TaskRecord): HeldMergeFact | undefined;
   /** A saved marked answer waits for explicit Done even after it was read. */
   answerNoteForTask?(taskId: string): Card | undefined;
@@ -303,7 +304,7 @@ export class IdleLadder {
     const waitingOnCaptain = reportingWait ?? Boolean(record?.delivery?.captainWait);
     const screen = idleCardFacts(
       this.host.openCards(),
-      (id) => this.host.stackHold?.(id),
+      (id) => this.placeOf(id),
       this.host.tasks,
       taskId,
       gate,
@@ -712,7 +713,9 @@ export class IdleLadder {
   private noteFor(taskId: string): WakeNote | undefined {
     const notes = [...this.host.openCards()].filter(
       (card) =>
-        card.taskId === taskId && cardWord(card) === "note" && !this.host.stackHold?.(card.id),
+        card.taskId === taskId &&
+        cardWord(card) === "note" &&
+        shownToCaptain(this.placeOf(card.id)),
     );
     const note = newestCard(notes);
     return note ? { id: note.id, title: note.title } : undefined;
@@ -732,6 +735,10 @@ export class IdleLadder {
     );
   }
 
+  private placeOf(id: string): CardPlace | undefined {
+    return this.host.place ? this.host.place(id) : ON_STACK;
+  }
+
   private cardOpen(id: string): boolean {
     for (const card of this.host.openCards()) if (card.id === id) return true;
     return false;
@@ -745,7 +752,7 @@ export class IdleLadder {
         cardEmitter(card.id, card.taskId ?? taskId) !== "crewmate"
       )
         continue;
-      if (keepsCaptainTurn(this.host.stackHold?.(card.id))) return true;
+      if (keepsCaptainTurn(this.placeOf(card.id))) return true;
     }
     return false;
   }

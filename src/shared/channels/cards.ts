@@ -31,6 +31,7 @@ import {
   CARD_MEDIA_TYPES,
   CARD_TYPEFACE_TYPES,
 } from "../cardPictures";
+import { cardPlacesSchema } from "../cardPlace";
 import {
   CARD_REPLY_MAX_CHARS,
   cardActionSourceSchema,
@@ -358,6 +359,17 @@ export const cardChannels = {
     surface: "host",
     request: z.tuple([z.string().min(1).max(256), z.string().min(1).max(128).nullable()]),
     response: openCardFileResultSchema,
+  },
+  // Where every open card stands for the captain, and every ended card the
+  // stack still draws (docs/card-threads.md, "Where a card is"): a pure
+  // read, with the rows an automation card draws, which `inf:cards:list`
+  // leaves out, as the stage shows them.
+  "inf:cards:places": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: cardPlacesSchema,
   },
   // A closed card as the captain last saw it (FI3-579 piece 2): a pure
   // read, null for a card that is open or unknown.

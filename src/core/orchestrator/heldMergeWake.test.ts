@@ -240,7 +240,7 @@ it("replays the crewmate's report and the first mate setting the held self-merge
       "Only the captain can decide whether to proceed with the failed integration check.",
   });
   await tick();
-  expect(f.supervisor.cards.threads.stackHold(card)).toEqual({ why: "merge" });
+  expect(f.supervisor.cards.place(card)).toEqual({ place: "waiting", wait: { for: "merge" } });
   const heldMerge = heldFact(f, taskId);
   expect(heldMerge).toEqual({ issuer: "autonomy", heldNote: card, head, checks: "red" });
   const wake = awake(f).find((line) =>
@@ -291,7 +291,7 @@ it("replays the crewmate's report and the first mate setting the held self-merge
   const shown = f.cards().filter((entry) => entry.id === card);
   expect(shown, JSON.stringify(answer)).toHaveLength(1);
   expect(shown[0]?.actions.some((action) => action.effect?.kind === "merge")).toBe(true);
-  expect(f.supervisor.cards.threads.stackHold(card)).toBeUndefined();
+  expect(f.supervisor.cards.place(card)).toEqual({ place: "on_stack" });
   expect(f.tasks.get(taskId)?.delivery?.ci).toBe("red");
   f.session.emitTurnEnd("The task now asks first.");
   f.session.resolveNextPrompt();

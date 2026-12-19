@@ -559,7 +559,7 @@ describe("a crewmate's published story shows on a note and merges from its card"
     const offered = supervisor.cards.snapshot().find((card) => card.title === question.title);
     expect(offered?.author).toBe("firstmate");
 
-    expect(supervisor.cards.stackHold(held.id)).toEqual({ why: "merge" });
+    expect(supervisor.cards.place(held.id)).toEqual({ place: "waiting", wait: { for: "merge" } });
     const delivery = tasks.get(taskId)?.delivery;
     expect(delivery).toMatchObject({
       ci: "red",
@@ -573,7 +573,7 @@ describe("a crewmate's published story shows on a note and merges from its card"
           {
             approval: delivery?.mergeAuthorization,
             checks: delivery?.checks,
-            hold: supervisor.cards.stackHold(held.id),
+            place: supervisor.cards.place(held.id),
             wake,
             sorts,
             receipt: receipt.text,
