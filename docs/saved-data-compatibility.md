@@ -1278,3 +1278,11 @@ It is a new key in lines the journal already writes, so no migration adds it, an
 An older build reads past the key, since it reads journal lines by the fields it knows, and shows the use as before.
 A recovery archive or recovered history holding such an item is refused by an older build's strict history schema, as one holding `forProgram` is ("MCP server keys in Secrets"); the files stay as they are, and a build that knows the field reads them again.
 On a computer that runs work, a task's kept receipts (`secret-receipts.json`) may carry `failure` too; an older build's strict receipt schema skips such a receipt, so its `status` reads it from the home, or not at all once the home no longer knows it.
+
+## What a steer still has to copy
+
+A crewmate lane row of kind `attachments-kept` may carry an optional `crossing`: the steer's kept pictures past those that ride and its kept attached files, each as its saved reference, until their copies reach the task's hand-over folder (`docs/inbox.md`, "A lane behind a hand-over of files").
+It lives in the row's existing `payload` JSON, so no migration adds it, and a row saved before it carries none and reads as before, saying its pictures did not arrive.
+Naming the copies removes it (`withHandedNamed`); a launch that finds it still there holds the lane and makes the copies again (`CrewSteer.resumeCrossing`).
+An older build reads past the key, since it reads a row's facts by the fields it knows, and keeps it when it names the copies; a later launch of this build then copies them once more and names them again, which changes nothing the crewmate reads.
+The format revision stays at 1.
