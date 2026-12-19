@@ -131,9 +131,8 @@ export function terminalStepFrames(
   entry: JournalEntry,
   held?: { payload: unknown },
 ): (text: string, spelling: Spelling, reads: TerminalStepReads) => string {
-  let unchanged = unchangedReads.get(entry);
-  if (!unchanged) unchangedReads.set(entry, (unchanged = new Set()));
-  const kept = unchanged;
+  const kept = unchangedReads.get(entry) ?? new Set<string>();
+  unchangedReads.set(entry, kept);
   const plain = new Map<Spelling, { text: string; marked: boolean }>();
   const walked = new Map<string, unknown>();
   const written = new Map<string, string>();
