@@ -543,6 +543,15 @@ export function createCatalogDispatch({
         // The captain's own click on the Cards row is not news; Firstmate's
         // pointing is, as one feed line and never a card.
         if (actor.kind === "firstmate") trail(name, { title: (result as PastCard).title }, actor);
+      } else if (name === "card-aside") {
+        // As show-card: the captain's own minus is not news; the first mate's
+        // move is, naming the card that went aside, a row's automation card.
+        if (actor.kind === "firstmate") {
+          const { cards } = services.supervisor;
+          const place = cards.place(args[0] as string);
+          const moved = place?.place === "inside" ? place.holder : (args[0] as string);
+          trail(name, { title: cards.get(moved)?.title ?? moved }, actor);
+        }
       } else if (name === "show-task") {
         // As show-card: the first mate's pointing is one feed line.
         if (actor.kind === "firstmate") {

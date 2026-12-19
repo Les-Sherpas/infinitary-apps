@@ -396,6 +396,7 @@ The **Infinitary command** box is for programs you run on the computer where you
 With one command, they can read and act on your cards and tasks and talk to your first mate as you.
 A crewmate never gets it.
 Each card it lists says where it is: in front of you, inside an automation's card, put aside, waiting, or ended and still shown until you close it, so a program can tell which cards you can see.
+It can also put a card aside, bring one forward, or bring every card back, as your own minus does.
 
 It is off until you turn it on.
 Once it is on, the box shows the line to run, with **Copy**, and **Link it** offers a shorter name where it can.

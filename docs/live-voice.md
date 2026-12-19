@@ -229,6 +229,7 @@ Each `work` call goes to the first mate's real turn loop (`FirstmateAgent.conver
 A spoken message is saved like a typed one, with `captain_asks.spoken = 1`, and the first mate's wake carries a note that it was spoken: it answers spoken words before any other work in its turn, answers every spoken message since its last reply in one or two short sentences for the ear, puts anything longer and any choice on a card, and asks on a card for an action that needs the person's own typed words (`spokenOnACallNote`, `src/core/orchestrator/wakes.ts`).
 A spoken message keeps no captain text (`captainAskText`), so the correction detector and a retry never read it as typed input, and its authority is marked spoken (`ActionAuthority.spoken`), so a direction cannot cite it as heard from `turn` (docs/knowledge.md, "Heard from the captain").
 It still passes the holds an ask passes, such as the card-question hold, and the actions that need the person's own typed words and every merge stay on cards.
+Asked by voice to put a card aside, bring one forward or bring every card back, the first mate makes the same moves as the window's minus and its show (`card-aside`, `show-card`), and its reply can say where the card landed from the place its read gives (`docs/card-threads.md`, "Moving a card").
 
 `CallBridge` (`src/core/call/callBridge.ts`) matches the first mate's replies to the voice's requests:
 
