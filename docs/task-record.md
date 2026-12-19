@@ -21,6 +21,7 @@ The typed scheduling columns and the existing activity/assignment/outcome indexe
 The host joins the same projection with settings, project, device, narrowed sign-in and declared-run facts through their existing owners.
 A board's current cached record can seed that read, so its posture witnesses do not decode the record again.
 The open messages' read (`AskEnding.openThreads`) reads ahead into the projection what each message's thread walk reads, one statement per kind for each level of work instead of one per task (`AskThreads.readAhead`); the walk reads anything not read ahead itself, so each thread is the one it walks alone.
+The crew status of the first mate's context reads ahead the same way for its active tasks (`TaskService.readAheadTaskFacts`): each task's links, references, live children, last report, newest restart note and escalations, one statement per kind; the context then reads the card stack once, the shown captain resolutions in one pass and the projects of every repository in one statement.
 A presentation refresh borrows current records from the board cache, overlays pending creates, changes and removals, and reuses them in its pure metadata publication only while the task sequence remains unchanged.
 Owner-derived posture, place, ask and dependency facts share the same projection through `TaskService.projectedFact`; each task's fact is derived once for that snapshot.
 The crew counts read every active row's posture in one such projection, as the presentation pass does (INF-2342).
@@ -40,6 +41,7 @@ The former public `recordDelivery` field bag is private; fixture injection of ol
 The rule: a task record read at any moment equals a fresh build of that task's saved rows at that moment, delivery facts included.
 It keeps every live task's record and the most recently read closed ones, at most the larger of 256 (`KEPT_CLOSED`) and the number of kept live records: the idle pass reads each waiting task's closed blocker and its parts every minute, and a smaller bound would rebuild them all on each pass.
 The live lists (`listByStatus`, `listLive`, `listOpen`, `listActive`, `listChildren`, `listLiveChildren`) and `getMany` select ids in their usual order and build only the records the copy lacks, in one read of their rows; `getAmong` answers held records from it.
+`listByStatus` also keeps the ids it selected and answers from them again while the copy has dropped nothing since (`KeptTaskRecords.stamp`), so the first mate's context, which reads the same lists on every turn, skips the select between writes.
 A record's delivery facts are still composed on first read, and the composed value stays with the kept record until a write drops it.
 
 There is one copy per database connection, shared by every `TaskStore` and `TaskWriter` on it, and these drop records from it:
