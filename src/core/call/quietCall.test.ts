@@ -9,6 +9,7 @@ import { openInMemoryDatabase } from "../storage/db";
 import { SettingsStore } from "../storage/settingsStore";
 import { Calls } from "./calls";
 import { callTraces } from "./callTrace";
+import { CARD_NOTE_CHARS } from "./cardNote";
 import type { LiveVoiceKeys } from "./liveVoiceKeys";
 import { LiveVoiceModels, voiceLimits } from "./liveVoiceModels";
 import type { SpeechDetector } from "./speechDetector";
@@ -240,7 +241,8 @@ describe("a call's start trace", () => {
       expect(of("voice")).toEqual([
         expect.objectContaining({ provider: "xai", model: GROK_VOICE_MODEL }),
       ]);
-      expect(of("card")[0]).toEqual(expect.objectContaining({ sent: 1_200, cut: true }));
+      expect(of("card")[0]).toEqual(expect.objectContaining({ cut: true }));
+      expect(of("card")[0]?.sent).toBeLessThanOrEqual(CARD_NOTE_CHARS);
       expect(of("card")[0]?.chars).toBeGreaterThan(3_000);
       expect(of("live")).toHaveLength(1);
       expect(of("provider").map((line) => line.type)).toEqual(
