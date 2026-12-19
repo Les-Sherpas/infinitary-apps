@@ -4,7 +4,11 @@ import {
   type BridgeToolSpec,
   type JsonSchema,
 } from "../../src/core/axi/appToolCommands";
-import { APP_TOOL_COMMANDS, isBridgedAppTool } from "../../src/core/axi/appToolRegistry";
+import {
+  APP_AXI_COMMAND,
+  APP_TOOL_COMMANDS,
+  isBridgedAppTool,
+} from "../../src/core/axi/appToolRegistry";
 import { appCommandLines } from "../../src/core/axi/appToolSwitch";
 import { runTaskAxiCli } from "../../src/core/axi/cli";
 import { CREWMATE_TOOLS } from "../../src/core/pi/crewmateTaskTools";
@@ -54,9 +58,20 @@ const NEVER_CONNECT = async (): Promise<AppToolConnection> => {
   throw new Error("help measurement must not connect to a task channel");
 };
 
+/**
+ * The commands a crewmate's prompt can name: `infinitary-app-axi` holds an unsafe data reader's
+ * own tools, which no other crewmate is bound (docs/agents-reach.md, "An unsafe data reader").
+ */
+export const CREWMATE_COMMANDS = APP_TOOL_COMMANDS.filter((def) => def.command !== APP_AXI_COMMAND);
+
 /** The prompt's line for each bridged command, for a crewmate holding every bridged tool. */
 export function appToolCommandLines(): string[] {
-  return appCommandLines(CREWMATE_TOOLS);
+  const readers = new Set<string>(
+    APP_TOOL_COMMANDS.filter((def) => def.command === APP_AXI_COMMAND).flatMap((def) =>
+      def.verbs.map((verb) => verb.tool),
+    ),
+  );
+  return appCommandLines(CREWMATE_TOOLS.filter((tool) => !readers.has(tool.name)));
 }
 
 /** Structured command help across all six bridged commands, for `scripts/served-sentences.ts`. */

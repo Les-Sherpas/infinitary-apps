@@ -80,8 +80,8 @@ const shape = {
       input_schema: { type: "object" },
     },
     {
-      name: "mcp__infinitary__web_read",
-      description: "Read a page",
+      name: "mcp__infinitary__web_search",
+      description: "Search the web",
       input_schema: { type: "object" },
     },
   ],
@@ -147,7 +147,7 @@ describe("the next-call fork", () => {
     expect(fork.tools.map((tool) => tool.name)).toEqual([
       "note_progress",
       "github_read",
-      "web_read",
+      "web_search",
     ]);
   });
 
@@ -167,7 +167,7 @@ describe("the next-call fork", () => {
     expect(printed).toMatch(/^noted: true\n/);
     // A plain shell call is left as it was.
     expect(fork.entries[3]!.message?.content).toEqual(transcript[5]!.message?.content);
-    expect(fork.tools.map((tool) => tool.name)).toEqual(["web_read"]);
+    expect(fork.tools.map((tool) => tool.name)).toEqual(["web_search"]);
     expect(fork.held).toEqual(["note_progress", "github_read"]);
     expect(fork.system).toContain("Call infinitary-task-axi progress at real milestones.");
     expect(fork.system).toContain("The app's tools for this task are commands in your shell");
@@ -239,10 +239,10 @@ describe("the next-call fork", () => {
       withAppToolWords("commands", () => crewmateBackendNote("claude")),
     );
     expect(asCommands?.systemPrompt?.at(-1)).toContain("infinitary-forge-axi");
-    // web_read is not bridged, so it stays a typed tool in both arms.
+    // web_search is not bridged, so it stays a typed tool in both arms.
     expect(asCommands?.tools?.map((tool) => tool.name)).toEqual([
       "Bash",
-      "mcp__infinitary__web_read",
+      "mcp__infinitary__web_search",
     ]);
     expect(served("tools")).toEqual(snapshot.attachment);
   });

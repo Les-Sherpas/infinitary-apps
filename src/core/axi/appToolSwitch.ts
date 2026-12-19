@@ -89,9 +89,8 @@ export function appToolWordsFor(commands: boolean): AppToolWordsMode {
 }
 
 /**
- * The bridged tools a session served commands holds in its shell, and the
- * tools it is still served whole: an unsafe data reader's three are never
- * bridged, so they always stay.
+ * The bridged tools a session served commands holds in its shell or command
+ * tool, and the tools it is still served whole, such as web search.
  */
 export function splitAppCommands<T extends { name: string }>(
   tools: readonly T[],
