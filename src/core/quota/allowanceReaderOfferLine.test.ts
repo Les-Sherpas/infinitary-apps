@@ -1,10 +1,9 @@
 import type { AllowanceReaderOfferState } from "@shared/allowanceReader";
 import { allowanceReaderOfferLines } from "@shared/allowanceReaderOfferActions";
 import { CLAUDE_ACCESS_ALLOWANCE_TEXT, CLAUDE_ACCESS_REASON } from "@shared/claudeAccess";
-import type { CustomApiView } from "@shared/customApi";
 import type { QuotaSnapshotView } from "@shared/quota";
 import { describe, expect, it } from "vitest";
-import type { AccountRecord } from "../pi/accountVault";
+import type { AccountRecord, AccountVault } from "../pi/accountVault";
 import { openInMemoryDatabase } from "../storage/db";
 import { SettingsStore } from "../storage/settingsStore";
 import { customTokenConnectionsWithoutReader, quotaContextLine } from "./homeQuota";
@@ -125,19 +124,9 @@ describe("the allowance line's fact for a reader offer", () => {
             createdAt: 0,
             ...(hasReader ? { allowanceReader: "hub-usage" } : {}),
           };
-          const customView: CustomApiView = {
+          const credentials: ReturnType<AccountVault["customCredentialFacts"]>[number] = {
             accountId: account.id,
-            label: account.label,
-            baseUrl: "https://hub.example.test/v1",
-            mode: "public",
-            protocol: "openai-completions",
-            keyPresent: kind === "custom-key",
-            noKey: false,
-            headers: [],
             enabled,
-            allowStorageDefault: false,
-            certificates: [],
-            models: [],
             ...(kind === "custom-token"
               ? { tokenCommand: { command: "printf token", refreshSeconds: 300 } }
               : {}),
@@ -145,7 +134,7 @@ describe("the allowance line's fact for a reader offer", () => {
           };
           const connections = customTokenConnectionsWithoutReader({
             list: () => [account],
-            customViews: () => (kind === "claude" ? [] : [customView]),
+            customCredentialFacts: () => (kind === "claude" ? [] : [credentials]),
           });
           const expected = enabled && kind === "custom-token" && !hasReader;
           for (const offer of offerStates) {

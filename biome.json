@@ -351,6 +351,7 @@
         "!src/core/pi/seatCompaction.integration.test.ts",
         "!src/core/quota/allowanceReader.integration.test.ts",
         "!src/core/quota/customAllowanceReader.integration.test.ts",
+        "!src/core/quota/readerless.integration.test.ts",
         "!src/core/quota/allowanceReader.property.test.ts",
         "!src/core/pi/customApiKeptChecks.test.ts",
         "!src/core/claude/claudeAutoMemory.integration.test.ts",

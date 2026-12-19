@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "readerless-without-catalog",
+      "kind": "fix",
+      "area": "subscriptions",
+      "title": "Less background work with custom connections saved",
+      "body": "With custom connections saved, the first mate's computer no longer rebuilds every connection's model list each time a task changes. That work grew with each connection you added, so a computer with several connections does far less of it when many tasks change at once, such as when computers that run work reconnect.",
+      "noPicture": "No screen changes: the app does less work in the background when tasks change.",
+      "noDocsSite": "No docs site page describes how the app reads custom connections when tasks change; this fix only makes that cheaper.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

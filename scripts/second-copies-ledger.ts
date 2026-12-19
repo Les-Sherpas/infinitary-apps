@@ -442,7 +442,7 @@ export const LEDGER: Ledger = {
     accounts: {
       shape: "the account and allowance shape every computer reports (`ComputerSignIns`, built by `signInsReport`), read through the port's `signIns` side",
       stores: {
-        "account vault": String.raw`\b(?:vault|accountVault)\.(?:views|customViews|availableModelsByAccount)\(`,
+        "account vault": String.raw`\b(?:vault|accountVault)\.(?:views|customViews|customCredentialFacts|availableModelsByAccount)\(`,
         "allowance reading": String.raw`\bquota\.latest\(`,
       },
       reads: {

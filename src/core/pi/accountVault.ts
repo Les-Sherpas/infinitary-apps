@@ -425,6 +425,12 @@ export class AccountVault {
       .filter((account) => isCustomApiProvider(account.providerId))
       .map((account) => this.pi.custom.view(account.id, account.label, account.enabled));
   }
+  /** Each saved custom connection's credential settings as `customViews` gives them, building no view. */
+  customCredentialFacts() {
+    return this.list()
+      .filter((account) => isCustomApiProvider(account.providerId))
+      .map((account) => this.pi.custom.credentialFacts(account.id, account.enabled));
+  }
   customChecked(accountId: string, modelId?: string) {
     return this.pi.custom.checked(accountId, modelId);
   }

@@ -643,6 +643,24 @@ export class CustomApiAccountOwner {
     const live = this.requireLive(accountId);
     return { ...this.viewStored(live.stored, enabled, accountId), label };
   }
+  /**
+   * The credential settings `view` gives a saved connection, from its saved
+   * settings alone. A view builds the model catalog, and the home's sign-ins
+   * read, which every run of task writes repeats, needs only these
+   * (`readerlessOf`, outside issue #2067).
+   */
+  credentialFacts(
+    accountId: string,
+    enabled: boolean,
+  ): Pick<CustomApiView, "accountId" | "enabled" | "tokenCommand" | "allowanceReader"> {
+    const { tokenCommand, allowanceReader } = this.requireLive(accountId).stored.input;
+    return {
+      accountId,
+      enabled,
+      ...(tokenCommand ? { tokenCommand } : {}),
+      ...(allowanceReader ? { allowanceReader } : {}),
+    };
+  }
   /** The saved connection's allowance reader, if its Save carried one. */
   allowanceReader(accountId: string): string | undefined {
     return this.live.get(accountId)?.stored.input.allowanceReader;

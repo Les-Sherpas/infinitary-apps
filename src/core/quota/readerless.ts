@@ -40,20 +40,20 @@ export function readerlessOf(
 /**
  * Enabled custom connections on this computer that connect with a token
  * command and have no allowance reader yet (`readerlessOf`), read from its
- * own store.
+ * own store's saved settings, with no connection view or model catalog built.
  */
 export function customTokenConnectionsWithoutReader(
-  vault: Pick<AccountVault, "list" | "customViews">,
+  vault: Pick<AccountVault, "list" | "customCredentialFacts">,
 ): CustomTokenConnection[] {
   const accounts = vault.list();
-  // Its custom views are read only when it holds a custom connection to list.
+  // Its custom connections are read only when it holds one to list.
   if (!accounts.some((account) => account.enabled && isCustomApiProvider(account.providerId)))
     return [];
-  let views: ReturnType<AccountVault["customViews"]>;
+  let custom: ReturnType<AccountVault["customCredentialFacts"]>;
   try {
-    views = vault.customViews();
+    custom = vault.customCredentialFacts();
   } catch {
     return [];
   }
-  return readerlessOf(accounts, views);
+  return readerlessOf(accounts, custom);
 }
