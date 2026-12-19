@@ -20,7 +20,9 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.core.view.WindowInsetsCompat
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import androidx.test.uiautomator.By
 import androidx.test.uiautomator.UiDevice
+import androidx.test.uiautomator.UiObject2
 import java.io.File
 import com.getinfinitary.app.MainActivity
 import org.junit.Assert.assertEquals
@@ -224,6 +226,7 @@ class StylusJourney {
     /** A stylus stroke across the left half of a field, past the slop that starts handwriting. */
     private fun stroke(field: Rect) {
         val (left, top) = origin()
+        val at = System.currentTimeMillis()
         val y = top + field.center.y
         val from = left + field.left + field.width * 0.2f
         val start = SystemClock.uptimeMillis()
@@ -233,7 +236,44 @@ class StylusJourney {
         }
         inject(stylusEvent(start, start + (STROKE_STEPS + 1) * 16L, MotionEvent.ACTION_UP, from + field.width * 0.3f, y))
         compose.waitForIdle()
+        closeStylusLesson(at)
     }
+
+    /**
+     * A stroke the keyboard never took for handwriting reaches its field as a stylus tap, which happens now and then on a
+     * busy emulator. On such a tap Gboard may open its own stylus lesson, "Try out your stylus", over the app a second or
+     * two later, a window whose own text field then takes every key, so Ctrl+Shift+K never reaches the app. A stroke ends
+     * in the keyboard's handwriting session, which takes the handwriting window's SPY flag away (`handwritingWindowFlags`),
+     * or in Gboard's answer to the tap: the lesson, closed here with its Cancel, or a line in its log saying it shows none.
+     * No public call tells an app either, and only the log tells when Gboard has decided against the lesson.
+     */
+    private fun closeStylusLesson(strokeAt: Long) {
+        waitFor("the stroke to start a handwriting session or Gboard to answer the stylus tap") {
+            handwritingWindowFlags()?.contains("SPY") == false || stylusLessonCancel() != null || lessonDeclinedSince(strokeAt)
+        }
+        stylusLessonCancel()?.let { cancel ->
+            cancel.click()
+            waitFor("Gboard's stylus lesson closes") { stylusLessonCancel() == null }
+        }
+    }
+
+    /**
+     * Whether Gboard logged, since `at` (the device's wall clock in milliseconds), that it shows no stylus lesson: handwriting
+     * started, the lesson's wait was cancelled, or it was not shown. A tap that schedules the lesson logs "Schedule" first.
+     */
+    private fun lessonDeclinedSince(at: Long): Boolean {
+        val lines = UiDevice.getInstance(instrumentation).executeShellCommand("logcat -d -v epoch -s $LESSON_LOG:I").lineSequence()
+            .filter { line -> line.trim().substringBefore(" ").toDoubleOrNull()?.let { it * 1000 >= at } == true }
+            .toList()
+        val scheduled = lines.indexOfLast { "Schedule to show" in it }
+        return lines.withIndex().any { (index, line) ->
+            index > scheduled && LESSON_DECLINED.any { it in line }
+        }
+    }
+
+    /** The Cancel of Gboard's stylus lesson, the one Gboard window that names a dialog's close button, or null. */
+    private fun stylusLessonCancel(): UiObject2? =
+        UiDevice.getInstance(instrumentation).findObject(By.pkg(GBOARD).res("android:id/closeButton"))
 
     private fun stylusEvent(down: Long, at: Long, action: Int, x: Float, y: Float): MotionEvent {
         val properties = arrayOf(MotionEvent.PointerProperties().apply { id = 0; toolType = MotionEvent.TOOL_TYPE_STYLUS })
@@ -277,5 +317,9 @@ class StylusJourney {
         const val STROKE_STEPS = 8
         /** The name Android gives the handwriting window on the default display. */
         const val HANDWRITING_WINDOW = "stylus-handwriting-event-receiver-0"
+        const val GBOARD = "com.google.android.inputmethod.latin"
+        /** Gboard's log tag for its stylus lesson, and its words when it shows none. */
+        const val LESSON_LOG = "StylusEducationPopupDialog"
+        val LESSON_DECLINED = listOf("not shown", "future cancelled")
     }
 }

@@ -645,12 +645,15 @@ class SettingsPagesJourney : TalkJourney() {
     // The list has no Back, so pressing Back while one shows never goes past the list.
     private fun backToList() {
         settingsToTop()
+        // Back to Settings is pressed through its node, never at its place on the screen: on a busy emulator the screen's
+        // reading still held Back a second after a press had taken the sheet to the list, and a second tap there landed
+        // on the list and closed the sheet. A node the list no longer holds takes no press, and a second press that does
+        // land leaves the list where it is. The node is reached too when a focused field, such as a project's cost
+        // amount, scrolls the page back down to itself after a scroll to the top.
         repeat(3) {
-            // Back to Settings is pressed where it shows, or else through its node: a focused field, such as a project's
-            // cost amount, scrolls the page back down to itself after a scroll to the top.
-            val shown = runCatching { device.findObject(By.res("settings-back"))?.click() != null }.getOrDefault(false)
-            if (!shown) sheetPart("settings-back")?.performAction(AccessibilityNodeInfo.ACTION_CLICK)
-            device.waitForIdle()
+            val back = sheetPart("settings-back") ?: return@repeat
+            back.performAction(AccessibilityNodeInfo.ACTION_CLICK)
+            waitForGone(By.res("settings-back"), 5_000)
         }
         settingsReveal(By.res("settings-computer"), "the Settings list")
     }

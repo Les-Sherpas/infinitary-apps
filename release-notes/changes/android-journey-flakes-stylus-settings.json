@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "android-journey-flakes-stylus-settings",
+      "reason": "Repairs two Android emulator journeys: the stylus journey closes the keyboard's own first-run stylus lesson when it opens over the app, and the Settings pages journey presses Back to Settings through its node so a stale screen reading never closes the sheet. Tests only; the app does not change."
+    }
+  ]
+}
