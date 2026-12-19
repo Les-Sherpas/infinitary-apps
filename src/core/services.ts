@@ -1146,7 +1146,7 @@ export async function createServices(
     placed,
     repos,
     ticker,
-    awake: (deviceId) => awake.line(deviceId),
+    awake,
   });
   awakeComputers = computers;
   // The boot sweep (R1): overdue parked decisions return, and time gates
