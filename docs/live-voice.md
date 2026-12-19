@@ -189,7 +189,8 @@ Go to a card picks the open card whose title holds most of the spoken words, whe
 One waiting on its author moves nothing, since the window draws no open card off the stack, and the voice hears that it comes back once its author answers.
 The window cannot yet name a row of an automation's card, which it draws only inside that card's body.
 The window answers on `inf:call:moved` that the move ran, with the card in front once the stage drew it and where that card stood before (`from`: aside or held back), or with its own refusal words, in English, since they are served to the voice.
-Going to a card, putting one aside and bringing cards back move only once the home saved them and the window read the cards again, so those answers wait for the card to reach or leave the front, or for the cards brought back to leave the put-aside list, up to two seconds (`ranMove` in `callController.ts`).
+A go-to's answer waits for its card to reach the front.
+Putting a card aside, going to one put aside and bringing every card back move only once the home saved them and the window read the cards again, so those answers wait for the card to reach or leave the front, or for the cards brought back to leave the put-aside list, up to two seconds (`ranMove` in `callController.ts`).
 `Calls` then tells the voice the card in front and gives the press its result: what moved, the card in front now and, for a card brought from elsewhere, where it was, or that nothing moved and why, which the voice says.
 A move the window does not answer within `MOVE_WAIT_MS` is answered that the screen did not answer.
 

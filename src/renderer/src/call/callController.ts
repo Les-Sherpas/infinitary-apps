@@ -158,8 +158,9 @@ function ranMove(call: Attempt, live: Extract<CallLive, { kind: "move" }>): void
   };
   const { target, leaves, brings } = run;
   if (target !== undefined || leaves !== undefined || brings !== undefined) {
-    // A card brought to the front, put aside or brought back moves only once the home saved
-    // it and the window read the cards again, so the answer waits for that, up to a limit.
+    // A go-to's answer waits for its card to reach the front. A card put aside, brought back
+    // from aside by a go-to or brought back with every card moves only once the home saved it
+    // and the window read the cards again, so those answers wait for that, up to a limit.
     const landed = () =>
       target !== undefined
         ? cardInFront() === target
