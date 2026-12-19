@@ -1,7 +1,8 @@
-import { spawn } from "node:child_process";
+import { type ChildProcess, spawn } from "node:child_process";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { type NetworkInterfaceInfo, userInfo } from "node:os";
 import { join } from "node:path";
+import { type TestInfo, test } from "@playwright/test";
 import electronPath from "electron";
 import { type HomeConnection, startConnection } from "../../src/core/connection/connection";
 import { claimLink } from "../../src/core/devices/dial";
@@ -21,6 +22,7 @@ import { forwardSocket, type SocketForward } from "../helpers/socketForward";
 import type { SshServer } from "../helpers/sshServer";
 import { trackChildTree } from "../helpers/stopChildTree";
 import { builtAppDir, packagedEntry } from "./launch";
+import { appThreads } from "./launchDiagnostics";
 import { signedInClaudeHome, writeMockClaudeClient } from "./mockClaudeClient";
 import type { MockProviderServer } from "./mockProvider";
 import { writeWorkServiceManager } from "./workFixtures";
@@ -50,8 +52,86 @@ export const sshServers: SshServer[] = [];
 export const forwards: SocketForward[] = [];
 export const sshStops: (() => Promise<void>)[] = [];
 
+/**
+ * A command the test started from Terminal: what it said on each stream and
+ * when, how it ended, and the work folder it ran on. A run that says nothing
+ * prints no error of its own, so a failed test keeps all of it, the work
+ * folder's own log and a running command's threads (`keepCommands`).
+ */
+type Command = {
+  label: string;
+  child: ChildProcess;
+  startedAt: number;
+  said: string[];
+  dataDir: string | undefined;
+  ended?: { code: number | null; signal: NodeJS.Signals | null; at: number };
+};
+
+const commands: Command[] = [];
+
+function startedCommand(label: string, child: ChildProcess, env: NodeJS.ProcessEnv): void {
+  const command: Command = {
+    label,
+    child,
+    startedAt: Date.now(),
+    said: [],
+    dataDir: env.INFINITARY_HELPER_DATA_DIR,
+  };
+  const heard = (stream: "stdout" | "stderr") => (chunk: unknown) => {
+    for (const line of String(chunk).split("\n").filter(Boolean))
+      command.said.push(`+${Date.now() - command.startedAt} ms ${stream}: ${line}`);
+  };
+  child.stdout?.on("data", heard("stdout"));
+  child.stderr?.on("data", heard("stderr"));
+  child.once("exit", (code, signal) => {
+    command.ended = { code, signal, at: Date.now() };
+  });
+  commands.push(command);
+}
+
+/**
+ * Each command's record, beside the test's trace: what it said, how it ended
+ * or the threads of one still running (Linux reads them from /proc), and
+ * every log its work folder kept. Read before anything is stopped, so a
+ * silent run is kept as it was when the test gave up.
+ */
+async function keepCommands(info: TestInfo): Promise<void> {
+  const folders = new Set<string>();
+  for (const [index, command] of commands.entries()) {
+    const { child, ended, startedAt } = command;
+    const threads =
+      !ended && child.pid !== undefined && process.platform === "linux"
+        ? appThreads(child.pid)
+        : "";
+    const lines = [
+      `${command.label}: pid ${child.pid}, started ${new Date(startedAt).toISOString()}`,
+      ended
+        ? `ended after ${ended.at - startedAt} ms with ${ended.signal ?? `code ${ended.code}`}`
+        : `still running ${Date.now() - startedAt} ms after it started`,
+      ...command.said,
+      ...(threads ? ["threads:", threads] : []),
+    ];
+    const path = info.outputPath(`command-${index + 1}.txt`);
+    writeFileSync(path, `${lines.join("\n")}\n`);
+    await info.attach(`command ${index + 1}: ${command.label.slice(0, 80)}`, {
+      path,
+      contentType: "text/plain",
+    });
+    if (command.dataDir) folders.add(command.dataDir);
+  }
+  for (const [index, folder] of [...folders].entries())
+    for (const log of ["work.log", "service.log"]) {
+      const path = join(folder, log);
+      if (existsSync(path))
+        await info.attach(`work folder ${index + 1}: ${log}`, { path, contentType: "text/plain" });
+    }
+}
+
 /** Stops what the test left running; each journey runs it after each test. */
 export async function endRunWork(): Promise<void> {
+  const info = test.info();
+  if (info.status !== info.expectedStatus) await keepCommands(info);
+  commands.splice(0);
   await Promise.all(sshStops.splice(0).map((stop) => stop()));
   await Promise.all(sshServers.splice(0).map((server) => server.stop()));
   await Promise.all(forwards.splice(0).map((forward) => forward.close()));
@@ -267,6 +347,7 @@ export function work(args: string[], env: NodeJS.ProcessEnv, input = "", package
     { env, cwd, detached: process.platform !== "win32" },
   );
   children.push(trackChildTree(child, cwd));
+  startedCommand(`work ${args.join(" ")}`, child, env);
   let out = "";
   let error = "";
   child.stderr.on("data", (chunk) => {
@@ -293,6 +374,7 @@ export function terminal(command: string, env: NodeJS.ProcessEnv, input: string)
     detached: process.platform !== "win32",
   });
   children.push(trackChildTree(child, cwd));
+  startedCommand(`sh -c ${command}`, child, env);
   let out = "";
   let error = "";
   child.stdout.on("data", (chunk) => {
