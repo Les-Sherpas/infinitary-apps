@@ -90,6 +90,8 @@ function computer() {
   writeFileSync(join(homeData, "display.auth"), "display key");
   writeFileSync(join(homeData, "display.auth.4242.part"), "display key");
   writeJson(join(homeData, "Partitions", "task-browser-kept", "Cookies.json"), {});
+  writeJson(join(homeData, "task-browser-chrome-kept", "Default", "Cookies.json"), {});
+  writeJson(join(homeData, "task-browser-edge-kept", "Default", "Cookies.json"), {});
   // The work service's folder.
   writeJson(join(workDir, "home.json"), { grant: "kept until the first mate starts" });
   writeJson(join(workDir, "installed.json"), { version: 1, service: null, app: "app/1" });
