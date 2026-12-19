@@ -1172,10 +1172,11 @@ export class ChangeMerge {
     const pull = await this.context.pullOf(forge, prNumber);
     // A merge the host took and had not confirmed, still open: the host's
     // own word on that merge says whether it failed.
-    if (mergeTask && forge.mergeTaskRefused && pull.state === "open" && !pull.merged) {
-      if (await forge.mergeTaskRefused(prNumber, mergeTask))
-        return { ...pull, mergeTaskRefused: true };
-    }
+    if (!mergeTask || pull.state !== "open" || pull.merged) return pull;
+    const failed = await forge.mergeTaskFailed?.(prNumber, mergeTask);
+    if (failed !== undefined) return { ...pull, mergeTaskFailed: failed };
+    if (await forge.mergeTaskRefused?.(prNumber, mergeTask))
+      return { ...pull, mergeTaskRefused: true };
     return pull;
   }
 

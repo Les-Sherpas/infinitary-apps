@@ -241,6 +241,11 @@ export type ForgePull = {
    * pull request's: it does not confirm either, so nothing is sent again.
    */
   mergeTaskRefused?: true;
+  /**
+   * The host's own word that the merge it took failed (`Forge.mergeTaskFailed`),
+   * in its words: nothing went in, so that merge's outcome is known.
+   */
+  mergeTaskFailed?: string;
 };
 
 /**
@@ -389,7 +394,8 @@ export class ForgeBaseMoved extends ForgeError {
  * no version, or one whose background merge's result could not be read,
  * such as GitHub's. An outcome not yet known, never sent again by a batch.
  * `mergeTask` is the host's own reference to that merge, when it gave one,
- * which a later read asks how it ended (`Forge.mergeTaskRefused`).
+ * which a later read asks how it ended (`Forge.mergeTaskRefused`,
+ * `Forge.mergeTaskFailed`).
  */
 export class ForgeMergeUnconfirmed extends ForgeError {
   constructor(
@@ -476,6 +482,14 @@ export interface Forge {
    * once it merged. A refusal is not proof the merge failed.
    */
   mergeTaskRefused?(number: number, task: string): Promise<boolean>;
+  /**
+   * The host's own word that a merge it took and had not confirmed
+   * (`ForgeMergeUnconfirmed.mergeTask`) failed, in its words, as its merge
+   * would have answered had the result been read in time: nothing went in.
+   * Undefined while it runs, once it merged or went into a merge queue, and
+   * for a result the host no longer keeps (GitHub's background merge).
+   */
+  mergeTaskFailed?(number: number, task: string): Promise<string | undefined>;
   /** The selected contributor change publishes its saved story in a comment. */
   readonly storyInComment?: boolean;
   /**

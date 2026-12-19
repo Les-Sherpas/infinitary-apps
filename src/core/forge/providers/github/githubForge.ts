@@ -650,7 +650,8 @@ export class GitHubForge implements Forge {
         `no merge this project allows was read before merging ${this.label(change)}`,
         true,
       );
-    const path = `${this.repoPath()}/pulls/${numbered(change)}/merge`;
+    const number = numbered(change);
+    const path = `${this.repoPath()}/pulls/${number}/merge`;
     // `sha` is GitHub's "match head commit" guard: the merge is refused if
     // the change moved on after its checks were read.
     const body = {
@@ -664,7 +665,7 @@ export class GitHubForge implements Forge {
             commit_message: change.squashMessage ?? change.body ?? "",
           }),
     };
-    const first = await this.asyncMerge(`${path}-async`, body, {
+    const first = await this.asyncMerge(number, body, {
       ordinary: true,
       direct: () => this.putInDirect(change, path, body),
     });
@@ -677,7 +678,7 @@ export class GitHubForge implements Forge {
     const reading =
       first?.status === "failed" && /\bmerge queue\b/i.test(first.details?.message ?? "")
         ? await this.asyncMerge(
-            `${path}-async`,
+            number,
             { sha: headSha, merge_action: "merge_queue" },
             { ordinary: true },
           )
@@ -687,17 +688,49 @@ export class GitHubForge implements Forge {
     if (reading?.status === "enqueued") return { queued: true };
     if (reading?.status === "failed") {
       const said = reading.details?.message ?? "";
-      const what = `GitHub did not merge ${this.label(change)}${said ? `: ${said}` : ""}`;
+      const what = notMerged(number, said);
       throw /^Base branch was modified\b/i.test(said)
         ? new ForgeBaseMoved(what)
         : new ForgeError("refused", what);
     }
     // Still running when the reads ended: unknown, so the pull request is read before anything
-    // else and the merge is never sent again at this version.
+    // else and the merge is never sent again at this version. Its id is kept, so a later read
+    // asks GitHub how it ended (`mergeTaskFailed`).
+    const uuid = reading?.details?.uuid;
     throw new ForgeMergeUnconfirmed(
       // i18n-exempt: served to the crewmate in the merge answer, stays English
       `${this.place} had not finished merging ${this.label(change)} when the app stopped reading`,
+      uuid ? mergeTaskOf(number, uuid) : undefined,
     );
+  }
+
+  /**
+   * GitHub's word on a background merge it took and had not confirmed, read
+   * by the reference its unconfirmed merge kept (`ForgeMergeUnconfirmed.mergeTask`,
+   * `<N>/<id>`): its result's own words when it failed, as the merge would
+   * have answered them had the result been read in time, so nothing went in.
+   * Undefined while it runs, once it merged or went into the merge queue,
+   * and for a result GitHub no longer keeps. A reference that does not name
+   * this pull request is never asked about.
+   */
+  async mergeTaskFailed(number: number, task: string): Promise<string | undefined> {
+    const kept = /^(\d+)\/(.+)$/.exec(task);
+    if (!kept?.[2] || Number(kept[1]) !== number) return undefined;
+    let reading: AsyncMergeJson | null;
+    try {
+      reading = (await this.request(
+        "GET",
+        `${this.asyncMergePath(number)}/${encodeURIComponent(kept[2])}`,
+        undefined,
+        ASYNC_MERGE_API_VERSION,
+      )) as AsyncMergeJson | null;
+    } catch (caught) {
+      if (caught instanceof ForgeError && caught.failure === "not-found") return undefined;
+      throw caught;
+    }
+    return reading?.status === "failed"
+      ? notMerged(number, reading.details?.message ?? "")
+      : undefined;
   }
 
   /**
@@ -759,20 +792,21 @@ export class GitHubForge implements Forge {
    * `direct` is the merge for a GitHub that does not know the call.
    */
   private async asyncMerge(
-    path: string,
+    number: number,
     body: object,
     how: { ordinary: true; direct: () => Promise<MergeAnswer> },
   ): Promise<AsyncMergeJson | { direct: MergeAnswer } | null>;
   private async asyncMerge(
-    path: string,
+    number: number,
     body: object,
     how?: { ordinary: true },
   ): Promise<AsyncMergeJson | null>;
   private async asyncMerge(
-    path: string,
+    number: number,
     body: object,
     how?: { ordinary: true; direct?: () => Promise<MergeAnswer> },
   ): Promise<AsyncMergeJson | { direct: MergeAnswer } | null> {
+    const path = this.asyncMergePath(number);
     let reading: AsyncMergeJson | null;
     try {
       reading = (await this.request("PUT", path, body, ASYNC_MERGE_API_VERSION)) as AsyncMergeJson;
@@ -822,11 +856,16 @@ export class GitHubForge implements Forge {
           throw new ForgeMergeUnconfirmed(
             // i18n-exempt: served to the crewmate in the merge answer, stays English
             `${this.place} took the merge and its result could not be read: ${caught.message}`,
+            mergeTaskOf(number, uuid),
           );
         throw caught;
       }
     }
     return reading;
+  }
+
+  private asyncMergePath(number: number): string {
+    return `${this.repoPath()}/pulls/${number}/merge-async`;
   }
 
   /** GitHub's own reading of its merge queue (`isInMergeQueue`), which its REST pull request does not carry. */
@@ -1184,17 +1223,14 @@ export class GitHubForge implements Forge {
    */
   async putInSkippingRules(change: ForgeChange, headSha: string): Promise<ForgeSkipMerge> {
     this.requireMaintainer();
-    const reading = await this.asyncMerge(
-      `${this.repoPath()}/pulls/${numbered(change)}/merge-async`,
-      {
-        sha: headSha,
-        merge_method: "squash",
-        merge_action: "direct_merge",
-        bypass_rules: true,
-        commit_title: change.squashSubject ?? change.title ?? "",
-        commit_message: change.squashMessage ?? change.body ?? "",
-      },
-    );
+    const reading = await this.asyncMerge(numbered(change), {
+      sha: headSha,
+      merge_method: "squash",
+      merge_action: "direct_merge",
+      bypass_rules: true,
+      commit_title: change.squashSubject ?? change.title ?? "",
+      commit_message: change.squashMessage ?? change.body ?? "",
+    });
     const message = reading?.details?.message ?? "";
     if (reading?.status === "merged") {
       return reading.details?.sha
@@ -1573,6 +1609,16 @@ function readinessOf(pull: PullStateJson): ForgeReadiness {
     default:
       return pull.mergeable === false ? "conflict" : "computing";
   }
+}
+
+/** GitHub's background merge's id, kept with the pull request it merges (`mergeTaskFailed`). */
+function mergeTaskOf(number: number, uuid: string): string {
+  return `${number}/${uuid}`;
+}
+
+/** GitHub's own refusal of a background merge, as its result says it. */
+function notMerged(number: number, said: string): string {
+  return `GitHub did not merge #${number}${said ? `: ${said}` : ""}`;
 }
 
 function numbered(change: ForgeChange): number {

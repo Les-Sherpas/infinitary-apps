@@ -487,6 +487,33 @@ describe("a kept merge whose outcome is unknown on a host naming no version (INF
     },
   );
 
+  // A merge GitHub took and could not confirm outlives an approval the captain withdrew; GitHub's
+  // result, read later by the id GitHub gave, saying that merge failed means nothing went in, so
+  // the send holds the pull request no more, and nothing is sent again.
+  it("leaves a withdrawn approval's unconfirmed send once GitHub says the merge it took failed, and sends nothing", async () => {
+    const reference = "7/0b9f7d3a-52c1-4e8b-9a6d-1f4c2e7b8a90";
+    const h = await approved();
+    h.forge.refuse = new ForgeMergeUnconfirmed("GitHub took the merge", reference);
+    h.supervisor.cardActions.act(h.card.id, "merge");
+    await vi.waitFor(() => expect(h.authorization()?.waiting?.on).toBe("outcome"));
+    h.forge.refuse = undefined;
+    h.crewmate.finishPrompt();
+    await tick();
+    h.supervisor.settling.approvals.endAuthorization(
+      h.taskId,
+      "revoked",
+      "the captain withdrew it",
+    );
+    const now = Date.now();
+    await h.supervisor.settling.kept.reconcileUnsettledSends(now);
+    expect(h.tasks.unresolvedMergeSends().map((record) => record.id)).toContain(h.taskId);
+    h.forge.failedTasks.set(reference, "GitHub did not merge #7: Merge conflict");
+    await h.supervisor.settling.kept.reconcileUnsettledSends(now + 60 * 60_000);
+    expect(h.tasks.unresolvedMergeSends().map((record) => record.id)).not.toContain(h.taskId);
+    expect(h.forge.sends).toBe(1);
+    await h.supervisor.disposeAll();
+  });
+
   // INF-5193: the first mate's own merge call, permitted with autonomy on,
   // runs under no kept approval, so on a host whose merge names no version it
   // is refused at the send: it could neither see a merge sent earlier whose

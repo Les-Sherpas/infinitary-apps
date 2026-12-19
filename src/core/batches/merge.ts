@@ -65,7 +65,8 @@ export class BatchMerges {
    * A merge sent at this version whose outcome the host did not confirm,
    * the pull request still open: never sent again. The host's merge queue
    * holding it reads as queued; the host's own word that the merge failed,
-   * or no word at all, holds the batch with nothing sent until Try again;
+   * in its words where it gives them (`Forge.mergeTaskFailed`), or no word
+   * at all, holds the batch with nothing sent until Try again;
    * a merge the host still reports as running waits, shown from the first
    * such reading with Try again (`mergeWait`). A batch whose changes left,
    * or whose words changed, while that merge runs moves to a new pull
@@ -88,8 +89,10 @@ export class BatchMerges {
       return next;
     }
     const task = unconfirmed?.mergeTask;
+    const failed = task ? await forge.mergeTaskFailed?.(number, task) : undefined;
     const refused =
-      task && forge.mergeTaskRefused ? await forge.mergeTaskRefused(number, task) : !task;
+      failed !== undefined ||
+      (task && forge.mergeTaskRefused ? await forge.mergeTaskRefused(number, task) : !task);
     // The host's own merge is still running: the next pass reads it again. From the first
     // such reading Settings shows the wait with Try again, and the feed says it once, since a
     // host can read a merge that never ends as running too.
@@ -113,7 +116,7 @@ export class BatchMerges {
       return waiting;
     }
     const place = forge.place ?? BATCH_WORDS.host;
-    const detail = task ? BATCH_WORDS.notMerged(place) : BATCH_WORDS.unconfirmed(place);
+    const detail = failed ?? (task ? BATCH_WORDS.notMerged(place) : BATCH_WORDS.unconfirmed(place));
     const held = hold(
       { ...record, open: rest },
       {
