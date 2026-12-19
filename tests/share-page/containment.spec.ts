@@ -153,23 +153,28 @@ test("a framed card reaches another computer only through WebRTC and resource hi
   expect(reached.filter((hit) => !hit.startsWith("udp ") && hit !== "tcp connect")).toEqual([]);
 });
 
-/** The collector counts what arrives: the same card outside any frame reaches it, so a quiet collector means something. */
+/**
+ * The collector counts what arrives: the same card outside any frame reaches it, so a quiet collector means something.
+ * The card goes without every step that takes this page elsewhere - the refresh, the form's submit and the later
+ * location changes - since a page that leaves cancels its loads still waiting to start: Firefox began the image's load
+ * after the form's navigation had begun and aborted it, so the collector never heard it.
+ */
 test("the collector hears a card that is not framed", async ({ page }) => {
   await page.goto(`${C}/`);
   await page.evaluate(
-    // The script's form submit navigates this page; started after the evaluate returns, it cannot destroy the
-    // evaluate's own context mid-call.
     ({ html, script }) => {
-      setTimeout(() => {
-        document.body.innerHTML = html;
-        new Function(script)();
-      });
+      document.body.innerHTML = html;
+      new Function(script)();
     },
     {
-      html: HOSTILE_HTML.replace(/<script>[\s\S]*<\/script>/, ""),
-      script: ESCAPES.replace(/setTimeout[^\n]*\n/g, ""),
+      html: HOSTILE_HTML.replace(/<script>[\s\S]*<\/script>/, "").replace(
+        /<meta http-equiv="refresh"[^>]*>/,
+        "",
+      ),
+      script: ESCAPES.replace(/setTimeout[^\n]*\n/g, "").replace(/^.*\.submit\(\).*\n/m, ""),
     },
   );
+  expect(page.url()).toBe(`${C}/`);
   const reached = await escapes(page);
   expect(reached).toEqual(expect.arrayContaining(["GET /fetch", "GET /image", "GET /xhr"]));
 });
