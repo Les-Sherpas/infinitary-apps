@@ -663,11 +663,12 @@ describe("a computer's line ranked by the home's priorities", () => {
   });
 });
 
-// The readings-at-rest review: a work computer's line hears orders and is
-// read only on the resource feed's rounds, so the feed keeps them going while
-// that line lists a run or a move's order waits for its answer, and lets them
-// stop once neither holds.
-describe("whether a work computer's line still needs the feed's rounds", () => {
+// The readings-at-rest review: a line hears orders and is read only on the
+// resource feed's rounds, so the feed keeps them going for a work computer
+// just heard from, while a work computer's line lists a run or a move's order
+// waits for its answer, and while any line holds ended runs the home has not
+// kept, and lets them stop once none holds.
+describe("whether a line still needs the feed's rounds", () => {
   it("asks while its line lists a run or a move's order waits, and not once both end", async () => {
     const f = fixture();
     expect(f.reader.keepsAsking()).toBe(false);
@@ -697,11 +698,33 @@ describe("whether a work computer's line still needs the feed's rounds", () => {
     expect(f.reader.keepsAsking()).toBe(false);
   });
 
-  // Found by the heavy-run-kept journey on this change's branch: the home's
-  // note that it kept a work computer's ended run travels in its next order,
-  // and with no round after the answer that carried the run the computer kept
-  // sending it. The run is one a line measured: a unit test run declaring 1
-  // processor and 2 GiB that peaked at 4,476 MiB over 8 readings.
+  // A computer coming back into reach may hold runs that ended while it was
+  // away, which only an order collects: one order per contact, answered or not.
+  it("asks once for a work computer just heard from", async () => {
+    const f = fixture();
+    expect(f.reader.keepsAsking()).toBe(false);
+    f.contact("in-reach");
+    expect(f.reader.keepsAsking()).toBe(true);
+    f.ask.mockImplementationOnce(async () => {
+      throw new Error("Load reading unavailable");
+    });
+    await f.reader.refresh("mini");
+    expect(f.reader.keepsAsking()).toBe(false);
+
+    f.contact("gone");
+    expect(f.reader.keepsAsking()).toBe(false);
+    f.contact("in-reach");
+    expect(f.reader.keepsAsking()).toBe(true);
+    f.ask.mockImplementationOnce(async () => ({ runs: [] }));
+    await f.reader.refresh("mini");
+    expect(f.reader.keepsAsking()).toBe(false);
+  });
+
+  // The home's note that it kept a work computer's ended run travels in its
+  // next order, so without a round after the answer that carried the run the
+  // computer keeps sending it. The run is one a line measured: a unit test
+  // run declaring 1 processor and 2 GiB that peaked at 4,476 MiB over 8
+  // readings.
   it("asks while a line holds ended runs the home has not kept, and not once they are kept", async () => {
     const db = openDatabase(scratchDir("ended-asks-"));
     cleanups.push(() => db.close());

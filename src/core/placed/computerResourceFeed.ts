@@ -258,8 +258,10 @@ export class ComputerResourceFeed {
  * Whether crew work keeps the feed sampling with no screen asking: a
  * crewmate's turn or background work on any computer, read as staying awake
  * reads it (`crewWorkDevices`), a run this computer's load line holds, or a
- * work computer's line that still needs the rounds' orders
- * (`ComputerLoads.keepsAsking`). A task that only waits on the captain, a
+ * line that still needs the rounds' orders (`ComputerLoads.keepsAsking`): a
+ * work computer just heard from, one whose line lists a run or whose move
+ * order waits, or ended runs on any line, this computer's included, that the
+ * home has not kept. A task that only waits on the captain, a
  * review or a check keeps nothing going, since each round starts the
  * sampler's programs, such as `ps` and `vm_stat` on a Mac, every two seconds.
  * A turn's start and end are task writes, so `onWork` hears both.
