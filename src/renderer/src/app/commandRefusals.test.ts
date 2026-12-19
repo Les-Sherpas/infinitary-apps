@@ -253,9 +253,11 @@ describe("why a window command cannot run now", () => {
     expect(commandRefusal("browser.card", HOME, { ...CLEAR, browserCard: true })).toBeNull();
   });
 
-  // INF-1109's accepted Secrets boundary (docs/secrets.md, "Remote decisions"): its Settings stay
-  // on the home, so their command is refused wherever the tab is not offered.
-  it("keeps the Secrets command on the home", () => {
+  // INF-15616: Settings offers the first mate's Secrets on a window that controls it
+  // (docs/secrets.md, "From a window on another computer"), so Open Secrets opens it there, and
+  // Move secrets from another tool, offered wherever Secrets is, starts there as its button does.
+  // Where that computer needs an update for Secrets, the tab only says so and has no Move button.
+  describe("the Secrets commands on a window that controls another computer", () => {
     const view = {
       role: "view",
       name: "Mac mini",
@@ -266,10 +268,21 @@ describe("why a window command cannot run now", () => {
       heardAt: null,
       caughtUp: 1,
     } as const;
-    expect(commandRefusal("settings.secrets", HOME, CLEAR)).toBeNull();
-    expect(commandRefusal("settings.secrets", { ...HOME, thisMac: view }, CLEAR)).toBe(
-      "Secrets is on Mac mini",
-    );
+
+    it("runs Open Secrets and Move secrets from another tool there", () => {
+      const onAView = { ...HOME, thisMac: view };
+      expect(commandRefusal("settings.secrets", HOME, CLEAR)).toBeNull();
+      expect(commandRefusal("settings.secrets", onAView, CLEAR)).toBeNull();
+      expect(commandRefusal("secrets.move", onAView, CLEAR)).toBeNull();
+    });
+
+    it("opens Secrets but refuses Move while that computer needs an update for Secrets", () => {
+      const older = { ...HOME, thisMac: { ...view, secretsNeedUpdateThere: true as const } };
+      expect(commandRefusal("settings.secrets", older, CLEAR)).toBeNull();
+      expect(commandRefusal("secrets.move", older, CLEAR)).toBe(
+        "Update Infinitary on Mac mini to manage Secrets from here.",
+      );
+    });
   });
 
   // INF-1690's accepted answer: a build without protected storage has no Secrets to open.
