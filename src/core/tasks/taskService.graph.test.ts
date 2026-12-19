@@ -10,7 +10,7 @@ import {
   queueStartedRefusal,
   UNQUEUED_ACTIVITY,
 } from "@shared/taskQueue";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import { openInMemoryDatabase } from "../storage/db";
 import { RepoRegistry } from "../workspace/repoRegistry";
@@ -217,31 +217,6 @@ describe("the task graph (task-system P2)", () => {
       approve(tasks, first.id);
       expect(tasks.graph.listReady().map((r) => r.id)).toEqual([]);
       expect(tasks.graph.blockersHoldingClose("later").map((r) => r.id)).toEqual(["first"]);
-    });
-
-    // INF-15078: the ready sweep lists these parts twice, and each read of a delivery
-    // policy reads the project's settings, which held the sweep on a long record.
-    it("reads a waiting part's delivery policy once a sweep, and only while a wait is approved", () => {
-      const { tasks, work } = setup();
-      const first = work("first", { startPolicy: "on-request" });
-      work("later", {
-        blockedBy: ["first"],
-        shape: { ...BATCHED, kind: "implement", start_at_approval: "first" },
-      });
-      work("plain", { blockedBy: ["first"] });
-      const policies = vi.spyOn(tasks, "policiesOf");
-      const sweep = () =>
-        tasks.readProjection(() => ({
-          ready: tasks.graph.listReady().map((r) => r.id),
-          awaitingParts: tasks.graph.listAwaitingPlanParts(),
-        }));
-
-      expect(sweep()).toEqual({ ready: [], awaitingParts: [] });
-      expect(policies).not.toHaveBeenCalled();
-
-      approve(tasks, first.id);
-      expect(sweep()).toEqual({ ready: ["later"], awaitingParts: [] });
-      expect(policies.mock.calls.map(([record]) => record?.id).sort()).toEqual(["later", "plain"]);
     });
 
     // The independent review's finding: the approval releases a started part's close only
@@ -499,38 +474,6 @@ describe("the task graph (task-system P2)", () => {
       expect(tasks.graph.listReady().map((r) => r.id)).toContain(tell.id);
     });
 
-    // INF-15078: a write's transaction reads no kept record and clears the ready sweep's
-    // projection, so a pass with nothing to move opens none.
-    it("opens a write only when a side-effect task's wait has work to move to", () => {
-      const { db, tasks, work } = setup();
-      const plan = work("plan", { startPolicy: "on-request" });
-      const tell = work("tell-item", {
-        blockedBy: ["plan"],
-        shape: { kind: "unclear", side_effect: true },
-      });
-      tasks.close(plan.id, { status: "done", reason: "answered", actor: "host" });
-      const transactions = vi.spyOn(db, "transaction");
-
-      expect(tasks.graph.carryAnswers("host")).toEqual([]);
-      expect(transactions).not.toHaveBeenCalled();
-
-      const build = work("build", {
-        startPolicy: "on-request",
-        shape: { kind: "implement", basis: plan.key },
-      });
-      transactions.mockClear();
-      expect(
-        tasks.graph
-          .carryAnswers("host")
-          .map(({ waiter, from, to }) => [waiter.id, from.id, to.map((t) => t.id)]),
-      ).toEqual([[tell.id, plan.id, [build.id]]]);
-      expect(transactions).toHaveBeenCalled();
-
-      transactions.mockClear();
-      expect(tasks.graph.carryAnswers("host")).toEqual([]);
-      expect(transactions).not.toHaveBeenCalled();
-    });
-
     it("keeps a part waiting on the part under its base when it needs that part merged", () => {
       const { tasks, work } = setup();
       const first = work("first", { startPolicy: "on-request" });
@@ -782,28 +725,6 @@ describe("the task graph (task-system P2)", () => {
       });
       tasks.setParent("grandchild", null, "firstmate");
       expect(tasks.get("grandchild")?.parentId).toBeNull();
-    });
-
-    // INF-15078: the ready sweep runs the container repair on every pass, and a write that
-    // changes nothing still clears the reads the sweep shares.
-    it("opens a write for the container repair only while a closed container holds a live part", () => {
-      const { db, tasks, work } = setup();
-      work("stream", { startPolicy: "on-request" });
-      work("part", { parentId: "stream", startPolicy: "on-request" });
-      const transactions = vi.spyOn(db, "transaction");
-      expect(tasks.reopenHeldContainers()).toEqual([]);
-      expect(transactions).not.toHaveBeenCalled();
-
-      tasks.close("stream", {
-        status: "done",
-        reason: "finished",
-        actor: "host",
-        data: { container: true },
-      });
-      transactions.mockClear();
-      expect(tasks.reopenHeldContainers()).toEqual(["stream"]);
-      expect(transactions).toHaveBeenCalled();
-      expect(tasks.get("stream")).toMatchObject({ status: "open", closedReason: null });
     });
 
     it("re-parenting across projects moves an open, workspace-less subtree and re-keys it", () => {

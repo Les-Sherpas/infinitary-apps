@@ -33,8 +33,6 @@ export type BlockingEdge = { link: TaskLink; task: TaskRecord };
  * the merge that is closing the task.
  */
 const APPROVED_TO_MERGE: ReadonlySet<string> = new Set(["standing", "consumed"]);
-
-/** `TaskGraph.approvedCandidates`, read once per projection (`TaskService.projectedFact`). */
 const APPROVED_CANDIDATES = Symbol("approved candidates");
 
 function statusesWhere(holds: (blocker: Pick<TaskRecord, "status">) => boolean): TaskStatus[] {
@@ -681,9 +679,7 @@ export class TaskGraph {
   /** Work whose waits left are an approved prerequisite and what its base carries (`approvedBase`). */
   private approvedCandidates(): TaskRecord[] {
     return this.tasks.projectedFact(this, APPROVED_CANDIDATES, () =>
-      this.writer.store
-        .listAwaitingApproval()
-        .filter((record) => this.approvedBase(record) !== undefined),
+      this.writer.store.listAwaitingApproval().filter((r) => this.approvedBase(r) !== undefined),
     );
   }
 
@@ -755,8 +751,7 @@ export class TaskGraph {
         task.delivery?.mergeAuthorization !== undefined &&
         TaskGraph.approvedToMerge(task),
     );
-    // Read last: the delivery policy reads the project's settings, and most
-    // tasks that wait have no approved wait at all.
+    // Read last: a delivery policy reads the project's settings.
     if (candidates.length === 0 || this.tasks.policiesOf(full)?.delivery.value !== "queue-pr")
       return undefined;
     // Each candidate's chain is walked once; a single candidate needs no ranking.
@@ -979,13 +974,10 @@ export class TaskGraph {
       ...this.writer.store.listReady(),
       ...this.writer.store.listAwaitingApproval(),
     ].filter((record) => record.shape?.side_effect);
-    // A write reads no kept record and clears the sweep's projection, so the
-    // search runs outside one and only waiters with a move to make open it,
-    // where each move is read again.
+    // A write reads no kept record and clears the sweep's projection, so only a
+    // waiter with a move to make opens one, and the write reads each move again.
     const due = candidates.filter((waiter) =>
-      this.blocksIn(waiter.id, ["done"]).some(
-        ({ task: from }) => this.answerCarriers(waiter, from).length > 0,
-      ),
+      this.blocksIn(waiter.id, ["done"]).some(({ task }) => this.answerCarriers(waiter, task)[0]),
     );
     if (due.length === 0) return [];
     const at = this.writer.now();
@@ -1010,12 +1002,7 @@ export class TaskGraph {
     return run();
   }
 
-  /**
-   * The work a side-effect waiter's done wait carries on in (`carryAnswers`):
-   * none when the wait shipped something, else each task whose basis names
-   * it that is live or shipped, leaving out the waiter and other
-   * side-effect work.
-   */
+  /** The work a side-effect task's done wait that shipped nothing carries on in. */
   private answerCarriers(waiter: TaskRecord, from: TaskRecord): TaskRecord[] {
     if (this.workShipped(from)) return [];
     return this.builtOn(from.id).filter(
