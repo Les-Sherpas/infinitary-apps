@@ -2803,6 +2803,7 @@
 "mergeDirectionReadingStopped" = "Sua diretriz %1$@ abrangeria esta mesclagem, mas o modelo de decisão não conseguiu ler nas palavras dela uma classificação de risco, então esta mesclagem pergunta a você.";
 "mergeDirectionSource" = "Conforme sua diretriz %1$@: “%2$@”";
 "mergeDirectionStale" = "Esta mesclagem precisa de uma nova proposta porque a versão ou a aprovação mudou.";
+"mergeDirectionUnread" = "O modelo de decisão não conseguiu ler na sua diretriz %1$@ uma classificação de risco, então esta mesclagem pergunta a você.";
 "mergeDirectionUnsure" = "O modelo de decisão não conseguiu determinar se alguma diretriz abrange esta mesclagem.";
 "mergeDirectionUseOff" = "“Mesclar conforme suas diretrizes” foi desativado";
 "mergeHeldCommitted" = "Um commit mais recente foi feito no branch desta tarefa depois que este cartão apareceu. Mesclar volta quando o cartão mostrar o commit mais recente.";

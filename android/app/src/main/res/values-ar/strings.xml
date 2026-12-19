@@ -3726,6 +3726,7 @@
     <string name="mergeDirectionReadingStopped">يغطي توجيهك %1$s هذا الدمج، لكن نموذج القرار لم يتمكن من قراءة تقييم للمخاطر في كلماته، لذلك يسألك هذا الدمج.</string>
     <string name="mergeDirectionSource">وفق توجيهك %1$s: «%2$s»</string>
     <string name="mergeDirectionStale">يتطلب هذا الدمج عرضًا جديدًا لأن الإصدار أو الموافقة عليه قد تغير.</string>
+    <string name="mergeDirectionUnread">لم يتمكن نموذج القرار من قراءة تقييم للمخاطر في توجيهك %1$s، لذلك يسألك هذا الدمج.</string>
     <string name="mergeDirectionUnsure">لم يتمكن نموذج القرار من تحديد ما إذا كان هناك توجيه ينطبق على هذا الدمج.</string>
     <string name="mergeDirectionUseOff">تم إيقاف «الدمج وفق توجيهاتك»</string>
     <string name="mergeHeldCommitted">أُنشئ إيداع أحدث على فرع هذه المهمة بعد ظهور هذه البطاقة. يعود الدمج عندما تعرض البطاقة الإيداع الأحدث.</string>

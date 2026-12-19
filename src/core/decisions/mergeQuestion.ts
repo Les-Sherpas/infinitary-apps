@@ -283,9 +283,9 @@ export function mergeChoice(
 
 /**
  * The direction whose reading stopped a merge answer: the one the answer
- * named when its reading is unsure, else one with no reading, when the
- * answer would otherwise have stood. Named on the offer's note, so the
- * person can tell a model that could not tell from a direction it could
+ * named when its reading is unsure or missing, else one with no reading,
+ * when the answer would otherwise have stood. Named on the offer's note, so
+ * the person can tell a model that could not tell from a direction it could
  * not read.
  */
 export function readingStop(
@@ -297,7 +297,7 @@ export function readingStop(
   if (choice !== "unsure" || answer?.outcome !== "answered") return undefined;
   if (answer.value !== "none" && !answer.value.startsWith("merge:d:")) return undefined;
   const named = directions.find((d) => answer.value === `merge:d:${d.id}`);
-  if (named && readings[named.id] === "unsure") return named.id;
+  if (named && (readings[named.id] === "unsure" || !readings[named.id])) return named.id;
   return directions.find((d) => !readings[d.id])?.id;
 }
 

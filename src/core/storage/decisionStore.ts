@@ -45,7 +45,8 @@ export type DecisionKind =
   | "sort"
   | "correction"
   | "merge"
-  | "merge-reading";
+  | "merge-reading"
+  | "merge-reading-told";
 
 const mergeReceiptSchema = z.object({
   outcome: decisionOutcomeSchema.optional(),
@@ -508,6 +509,33 @@ export class DecisionStore {
     ).get(directionId, `${wordsSha}:${version}`) as { verdict: string | null } | undefined;
     const reading = radarReadingSchema.safeParse(row?.verdict);
     return reading.success ? { directionId, wordsSha, version, reading: reading.data } : undefined;
+  }
+
+  /**
+   * That the person was told a direction's words could not be read
+   * (`MergeReadings`): one row under kind `merge-reading-told`, keyed as a
+   * kept reading is, so the feed tells once per words and reading question
+   * version across restarts.
+   */
+  recordMergeReadingTold(
+    at: number,
+    told: { directionId: string; wordsSha: string; version: string },
+  ): void {
+    prepared(
+      this.db,
+      // i18n-exempt: the decision ledger’s prepared SQL
+      `INSERT INTO decisions (kind,task_id,at,wake,rule,facts_json) VALUES ('merge-reading-told','',?,?,?,?)`,
+    ).run(at, told.directionId, `${told.wordsSha}:${told.version}`, JSON.stringify(told));
+  }
+
+  mergeReadingTold(directionId: string, wordsSha: string, version: string): boolean {
+    return (
+      prepared(
+        this.db,
+        // i18n-exempt: the decision ledger’s prepared SQL
+        `SELECT 1 FROM decisions WHERE kind='merge-reading-told' AND wake=? AND rule=? LIMIT 1`,
+      ).get(directionId, `${wordsSha}:${version}`) !== undefined
+    );
   }
 
   /** Run a decision + its effect atomically (the store-first guarantee). */

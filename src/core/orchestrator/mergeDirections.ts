@@ -36,7 +36,7 @@ export type MergeDecisionInputs = {
   directions(repo: string): MergeDirection[];
   /** An automation rule by its id, when it still exists: its name and schedule. */
   rule?(ruleId: string): { name: string; spec: AutomationSpec } | undefined;
-  /** Told once when a direction's words are kept as unsure (`MergeReadings`). */
+  /** Told once per direction's words when they are kept as unsure or most votes abstained (`MergeReadings`). */
   onUnreadable?(direction: MergeDirection): void;
   /** Every current direction, whatever it applies to: what a read ahead reads (`readAhead`). */
   everyDirection?(): MergeDirection[];
@@ -78,7 +78,12 @@ function target(record: TaskRecord, review?: string) {
 export function mergeAnswerWords(receipt: MergeReceipt) {
   const d = receipt.direction;
   if (receipt.choice === "unsure" && receipt.stoppedBy)
-    return saidPart("mergeDirectionReadingStopped", { id: `d:${receipt.stoppedBy}` });
+    return saidPart(
+      receipt.answer?.value === `merge:d:${receipt.stoppedBy}`
+        ? "mergeDirectionReadingStopped"
+        : "mergeDirectionUnread",
+      { id: `d:${receipt.stoppedBy}` },
+    );
   if (d && receipt.choice === `merge:d:${d.id}`)
     return saidPart("mergeDirectionSource", { id: `d:${d.id}`, words: d.words });
   if (d && receipt.choice === `ask:d:${d.id}`)
@@ -181,7 +186,7 @@ export class MergeDirections {
     // a model session. A direction with a kept reading asks nothing (`MergeReadings.read`).
     for (const d of this.input.everyDirection()) {
       if (!this.enabled()) return;
-      await this.readings.read([d], AbortSignal.timeout(MERGE_DECISION_DEADLINE_MS));
+      await this.readings.readAhead(d, AbortSignal.timeout(MERGE_DECISION_DEADLINE_MS));
     }
   }
 

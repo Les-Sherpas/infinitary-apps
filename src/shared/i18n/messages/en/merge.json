@@ -16,6 +16,7 @@
   "mergeDirectionReadingStopped": "Your direction {id} would cover this merge, but the decision model could not read its words for a risk rating, so this merge asks you.",
   "mergeDirectionSource": "Under your direction {id}: “{words}”",
   "mergeDirectionStale": "This merge needs a new offer because the version or its approval changed.",
+  "mergeDirectionUnread": "The decision model could not read your direction {id} for a risk rating, so this merge asks you.",
   "mergeDirectionUnsure": "The decision model could not tell whether a direction covers this merge.",
   "mergeDirectionUseOff": "Merge under your directions was turned off",
   "mergeHeldCommitted": "A newer commit was made on this task's branch after this card went up. Merge returns when this card shows the newer commit.",

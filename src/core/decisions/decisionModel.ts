@@ -121,13 +121,6 @@ export function abstentionOf(question: DecisionQuestion): string {
 }
 
 /**
- * The words the ADAPTER may answer with: the declared options plus the
- * abstention. A native model never sees the abstention - so its own
- * distribution is over the real options - but a chat model has no
- * distribution to read, so "answer unclear rather than guessing" is the
- * only way it can decline, exactly as S3's instruction has always said.
- */
-/**
  * How an adapter's word is recorded. A question that offers its abstention
  * as an option of its own (`explicitAbstention`) takes that word as an
  * answer, as a native model's confident choice of it is: unclear evidence is
@@ -140,6 +133,13 @@ export function adaptedOutcome(
   return value === question.abstain && !question.explicitAbstention ? "abstained" : "answered";
 }
 
+/**
+ * The words the ADAPTER may answer with: the declared options plus the
+ * abstention. A native model never sees the abstention - so its own
+ * distribution is over the real options - but a chat model has no
+ * distribution to read, so "answer unclear rather than guessing" is the
+ * only way it can decline, exactly as S3's instruction has always said.
+ */
 export function adapterOptions(question: DecisionQuestion): string[] {
   const options = Object.keys(question.criteria);
   if (question.abstain && !options.includes(question.abstain)) options.push(question.abstain);

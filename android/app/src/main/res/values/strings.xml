@@ -3266,6 +3266,7 @@
     <string name="mergeDirectionReadingStopped">Your direction %1$s would cover this merge, but the decision model could not read its words for a risk rating, so this merge asks you.</string>
     <string name="mergeDirectionSource">Under your direction %1$s: “%2$s”</string>
     <string name="mergeDirectionStale">This merge needs a new offer because the version or its approval changed.</string>
+    <string name="mergeDirectionUnread">The decision model could not read your direction %1$s for a risk rating, so this merge asks you.</string>
     <string name="mergeDirectionUnsure">The decision model could not tell whether a direction covers this merge.</string>
     <string name="mergeDirectionUseOff">Merge under your directions was turned off</string>
     <string name="mergeHeldCommitted">A newer commit was made on this task\'s branch after this card went up. Merge returns when this card shows the newer commit.</string>

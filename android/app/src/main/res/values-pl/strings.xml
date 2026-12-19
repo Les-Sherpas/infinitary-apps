@@ -3496,6 +3496,7 @@
     <string name="mergeDirectionReadingStopped">Twoja wytyczna %1$s obejmowałaby to scalenie, ale model decyzji nie odczytał z jej słów oceny ryzyka, więc to scalenie pyta ciebie.</string>
     <string name="mergeDirectionSource">Zgodnie z twoją wytyczną %1$s: „%2$s”</string>
     <string name="mergeDirectionStale">To scalenie wymaga nowej propozycji, bo zmieniła się wersja albo jej zatwierdzenie.</string>
+    <string name="mergeDirectionUnread">Model decyzji nie odczytał z twojej wytycznej %1$s oceny ryzyka, więc to scalenie pyta ciebie.</string>
     <string name="mergeDirectionUnsure">Modelowi decyzji nie udało się ustalić, czy jakaś wytyczna obejmuje to scalenie.</string>
     <string name="mergeDirectionUseOff">Wyłączono „Scalanie według twoich wytycznych”</string>
     <string name="mergeHeldCommitted">Po pojawieniu się tej karty na gałęzi tego zadania powstał nowszy commit. Przycisk scalenia wróci, gdy ta karta pokaże nowszy commit.</string>

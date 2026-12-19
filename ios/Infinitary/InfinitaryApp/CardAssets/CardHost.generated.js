@@ -97958,6 +97958,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `This merge needs a new offer because the version or its approval changed.`;
   }
+  function mergeDirectionUnread(input2) {
+    const id2 = input2.id;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يتمكن نموذج القرار من قراءة تقييم للمخاطر في توجيهك ${id2}، لذلك يسألك هذا الدمج.`;
+      case "de":
+        return `Das Entscheidungsmodell konnte deine Anweisung ${id2} nicht auf eine Risikobewertung hin lesen, daher fragt diese Zusammenführung dich.`;
+      case "es":
+        return `El modelo de decisión no pudo leer en tu directriz ${id2} una calificación de riesgo, así que esta fusión te pregunta.`;
+      case "fr":
+        return `Le modèle de décision n’a pas pu lire dans votre directive ${id2} une note de risque : cette fusion vous est donc demandée.`;
+      case "ja":
+        return `判断モデルが指示 ${id2} の文面からリスク評価を読み取れなかったため、このマージはあなたに確認します。`;
+      case "ko":
+        return `결정 모델이 지침 ${id2}의 문구에서 위험도 등급을 읽지 못해 이 병합은 직접 확인을 요청합니다.`;
+      case "pl":
+        return `Model decyzji nie odczytał z twojej wytycznej ${id2} oceny ryzyka, więc to scalenie pyta ciebie.`;
+      case "pt-BR":
+        return `O modelo de decisão não conseguiu ler na sua diretriz ${id2} uma classificação de risco, então esta mesclagem pergunta a você.`;
+      case "ru":
+        return `Модель принятия решений не смогла прочитать в вашем указании ${id2} оценку риска, поэтому это слияние спрашивает вас.`;
+      case "vi":
+        return `Mô hình quyết định không đọc được mức đánh giá rủi ro trong chỉ dẫn ${id2} của bạn, nên lần hợp nhất này hỏi bạn.`;
+      case "zh-Hans":
+        return `决策模型无法从你的指示 ${id2} 中读出风险评级，因此此次合并需要询问你。`;
+      case "zh-Hant":
+        return `決策模型無法從你的指示 ${id2} 中讀出風險評級，因此這次合併需要詢問你。`;
+      case "en-XA":
+        return `[Ţĥé ðéçîšîöñ ɱöðéļ çöûļð ñöţ ŕéáð ýöûŕ ðîŕéçţîöñ ${id2} ƒöŕ á ŕîšķ ŕáţîñĝ, šö ţĥîš ɱéŕĝé ášķš ýöû. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The decision model could not read your direction ‬${id2}‮ for a risk rating, so this merge asks you.‬`;
+    }
+    return `The decision model could not read your direction ${id2} for a risk rating, so this merge asks you.`;
+  }
   function mergeDirectionUnsure() {
     switch (currentLanguage()) {
       case "ar":
@@ -261688,6 +261722,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     mergeDirectionReadingStopped,
     mergeDirectionSource,
     mergeDirectionStale,
+    mergeDirectionUnread,
     mergeDirectionUnsure,
     mergeDirectionUseOff,
     mergeHeldCommitted,
@@ -268695,6 +268730,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "mergeDirectionReadingStopped": ["id"],
     "mergeDirectionSource": ["id", "words"],
     "mergeDirectionStale": [],
+    "mergeDirectionUnread": ["id"],
     "mergeDirectionUnsure": [],
     "mergeDirectionUseOff": [],
     "mergeHeldCommitted": [],

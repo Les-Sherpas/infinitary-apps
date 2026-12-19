@@ -16,6 +16,7 @@
   "mergeDirectionReadingStopped": "Twoja wytyczna {id} obejmowałaby to scalenie, ale model decyzji nie odczytał z jej słów oceny ryzyka, więc to scalenie pyta ciebie.",
   "mergeDirectionSource": "Zgodnie z twoją wytyczną {id}: „{words}”",
   "mergeDirectionStale": "To scalenie wymaga nowej propozycji, bo zmieniła się wersja albo jej zatwierdzenie.",
+  "mergeDirectionUnread": "Model decyzji nie odczytał z twojej wytycznej {id} oceny ryzyka, więc to scalenie pyta ciebie.",
   "mergeDirectionUnsure": "Modelowi decyzji nie udało się ustalić, czy jakaś wytyczna obejmuje to scalenie.",
   "mergeDirectionUseOff": "Wyłączono „Scalanie według twoich wytycznych”",
   "mergeHeldCommitted": "Po pojawieniu się tej karty na gałęzi tego zadania powstał nowszy commit. Przycisk scalenia wróci, gdy ta karta pokaże nowszy commit.",

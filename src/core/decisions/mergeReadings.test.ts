@@ -21,12 +21,14 @@ type Vote = RadarReading | "failed" | "abstained";
 
 function models(answers: Vote[]) {
   const asked: string[] = [];
+  const switches = { mark: 0 };
   let next = 0;
   return {
     asked,
+    switches,
     models: {
       allowsUse: () => true,
-      switchMark: () => 0,
+      switchMark: () => switches.mark,
       decide: async (
         _caller: unknown,
         state: DecisionState,
@@ -45,9 +47,8 @@ function models(answers: Vote[]) {
   };
 }
 
-function readings(answers: Vote[]) {
-  const ledger = new DecisionStore(openInMemoryDatabase());
-  const { models: m, asked } = models(answers);
+function readings(answers: Vote[], ledger = new DecisionStore(openInMemoryDatabase())) {
+  const { models: m, asked, switches } = models(answers);
   const unreadable: string[] = [];
   const owner = new MergeReadings(
     m,
@@ -55,7 +56,7 @@ function readings(answers: Vote[]) {
     () => 1000,
     (d) => unreadable.push(d.id),
   );
-  return { owner, asked, ledger, unreadable };
+  return { owner, asked, ledger, unreadable, switches };
 }
 
 const signal = new AbortController().signal;
@@ -120,16 +121,43 @@ describe("MergeReadings", () => {
 
   // INF-15759: Jev's below-floor abstentions were kept as unsure for every
   // merge direction, which stopped every merge under them. With no fallback
-  // to the person's own model ("drop. don't fallback"), merges under such a
-  // direction ask, and the person hears why once.
-  it("keeps nothing when every vote abstained, asks again, and tells the person once", async () => {
+  // to the person's own model ("drop. don't fallback"), the captain chose on
+  // INF-15890's review that such words read as unsure for that read only.
+  it("reads words most votes abstained on as unsure for that read only, asks again, and tells the person once", async () => {
     const { owner, asked, unreadable } = readings(["abstained"]);
 
-    expect(await owner.read([lowMerges], signal)).toEqual({});
+    expect(await owner.read([lowMerges], signal)).toEqual({ "d-meter-low": "unsure" });
     expect(owner.kept([lowMerges])).toEqual({});
     await owner.read([lowMerges], signal);
     expect(asked).toHaveLength(2 * READING_VOTES);
     expect(unreadable).toEqual(["d-meter-low"]);
+  });
+
+  // INF-15890's review: the told mark lived in memory, so every start told
+  // the person again about each direction its read ahead could not read.
+  it("tells the person once per words across a restart", async () => {
+    const first = readings(["abstained"]);
+    await first.owner.read([lowMerges], signal);
+    const restarted = readings(["abstained"], first.ledger);
+    await restarted.owner.read([lowMerges], signal);
+
+    expect(first.unreadable).toEqual(["d-meter-low"]);
+    expect(restarted.unreadable).toEqual([]);
+  });
+
+  // INF-15890's review: a read ahead at every start and knowledge write asked
+  // each abstained direction three more billed calls.
+  it("reads ahead nothing for words most votes just abstained on until a switch moves, while an offer still asks", async () => {
+    const { owner, asked, switches } = readings(["abstained"]);
+    await owner.read([lowMerges], signal, "export-format");
+
+    await owner.readAhead(lowMerges, signal);
+    expect(asked).toHaveLength(READING_VOTES);
+    await owner.read([lowMerges], signal, "export-format");
+    expect(asked).toHaveLength(2 * READING_VOTES);
+    switches.mark = 1;
+    await owner.readAhead(lowMerges, signal);
+    expect(asked).toHaveLength(3 * READING_VOTES);
   });
 
   it("keeps nothing when one vote abstained and the two answers differ", async () => {
@@ -163,8 +191,9 @@ describe("MergeReadings", () => {
 // outcomes a reading can get. The rule, from INF-15759's spec: a reading is
 // kept only from answered votes, as the reading two or more answers name, or
 // as unsure when all three answered with no two alike; anything else keeps
-// nothing and asks again. The person is told once when the kept reading is
-// unsure, or when nothing is kept and two or more votes abstained.
+// nothing. Words two or more votes abstained on read as unsure for that read
+// only, kept nowhere. The person is told once when the read is unsure for
+// either reason.
 describe("the kept reading over every three votes", () => {
   const outcomes: Vote[] = ["none", "merge-all-low", "unsure", "abstained", "failed"];
   const combinations = outcomes.flatMap((a) =>
@@ -178,21 +207,21 @@ describe("the kept reading over every three votes", () => {
     return answered.length === 3 ? "unsure" : undefined;
   }
 
-  function toldSays(votes: Vote[]): boolean {
-    const reading = ruleSays(votes);
-    if (reading) return reading === "unsure";
-    return votes.filter((v) => v === "abstained").length >= 2;
+  function readSays(votes: Vote[]): RadarReading | undefined {
+    const kept = ruleSays(votes);
+    if (kept) return kept;
+    return votes.filter((v) => v === "abstained").length >= 2 ? "unsure" : undefined;
   }
 
   it.each(combinations.map((votes) => [votes.join(","), votes] as const))(
     "%s",
     async (_name, votes) => {
       const { owner, unreadable } = readings(votes);
-      const expected = ruleSays(votes);
-      expect(await owner.read([lowMerges], signal)).toEqual(
-        expected ? { "d-meter-low": expected } : {},
-      );
-      expect(unreadable).toEqual(toldSays(votes) ? ["d-meter-low"] : []);
+      const kept = ruleSays(votes);
+      const read = readSays(votes);
+      expect(await owner.read([lowMerges], signal)).toEqual(read ? { "d-meter-low": read } : {});
+      expect(owner.kept([lowMerges])).toEqual(kept ? { "d-meter-low": kept } : {});
+      expect(unreadable).toEqual(read === "unsure" ? ["d-meter-low"] : []);
     },
   );
 });

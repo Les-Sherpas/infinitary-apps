@@ -1253,6 +1253,7 @@ An answer recorded before the question read the radar names the earlier question
 The row may also carry an optional `answer`, the model's own option, outcome, source, failure word and detail before the readings were applied, and `stoppedBy`, the direction whose unclear or missing reading stopped a merge answer; an older build strips both on read, and a shape this build cannot read drops alone.
 A direction's kept risk radar reading is a `decisions` row of the new kind `merge-reading`: `wake` holds the direction's id, `rule` a hash of its words and the reading question's version, and `verdict` the reading (`MergeReadings`, `docs/decision-models.md`, "merge").
 It uses columns the table already has, so no migration adds it; an older build never reads that kind, and its own merge offers ask the reading question as before.
+That the person was told a direction could not be read is a `decisions` row of kind `merge-reading-told`, keyed the same way in `wake` and `rule`; an older build never reads it.
 A question's optional `reasoned` field, which lets the model reason before its option, is served only by this build and never saved.
 A question's optional `promptCache` field, the prompt cache lifetime its Claude session writes, is likewise read only by this build and never saved.
 A task's timeline note may carry `startedRun`, the automation run that started a task whose origin was already saved (`STARTED_RUN_KEY`, `TaskCapture.startingRun`); an older build shows the note's text and reads no run from it.

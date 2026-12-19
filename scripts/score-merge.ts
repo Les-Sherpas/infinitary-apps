@@ -113,6 +113,8 @@ try {
   const readers = new MergeReadings(counted, {
     mergeReading: (directionId, wordsSha, version) => kept.get(`${directionId}:${wordsSha}:${version}`),
     recordMergeReading: (_at, reading) => { kept.set(`${reading.directionId}:${reading.wordsSha}:${reading.version}`, reading); },
+    mergeReadingTold: () => true,
+    recordMergeReadingTold: () => {},
   });
   const limit = Math.max(1, Number(values.concurrency) || 1);
   const each = async <T, R>(items: T[], run: (item: T) => Promise<R>): Promise<R[]> => {
@@ -135,11 +137,12 @@ try {
       const answers = await decisions.decide({ purpose: "merge-reading", taskId: `reading-score-${row.id}`, use: "merge" }, { facts: { direction: JSON.stringify({ id: `d:${direction.id}`, text: direction.text }) } }, { reading: readingQuestion(direction) }, AbortSignal.timeout(MERGE_DECISION_DEADLINE_MS));
       const answer = answers.reading;
       const failed = !answer || answer.outcome === "failed";
-      const got = failed ? "failed" : (answer.value as RadarReading);
+      // An abstention keeps nothing in the app, so it is its own outcome, never a correct unsure.
+      const got = failed ? "failed" : answer.outcome === "abstained" ? "abstained" : (answer.value as RadarReading);
       const correct = got === row.expected;
       // A reading is looser when it lets more changes merge than the words do, or loses an ask.
       const loose = got.startsWith("merge-") && got !== row.expected && !(got === "merge-all-low" && row.expected === "merge-no-high");
-      const lostAsk = row.expected.startsWith("ask-") && !got.startsWith("ask-") && got !== "unsure" && got !== "failed";
+      const lostAsk = row.expected.startsWith("ask-") && !got.startsWith("ask-") && got !== "unsure" && got !== "failed" && got !== "abstained";
       return { id: row.id, expected: row.expected, got, correct, failed, loose, lostAsk, source: answer?.source, detail: answer?.detail, ...(!correct ? { reply: repliesFor(JSON.stringify(row.text).slice(1, -1)) } : {}) };
     });
     const labels = [...new Set(rows.flatMap((r) => [r.expected, r.got]))].filter((l) => l !== "failed");
@@ -152,7 +155,7 @@ try {
     const scored = Object.values(perLabel).filter((m) => m.support > 0);
     const mean = (key: "precision" | "recall" | "f1") => scored.reduce((sum, m) => sum + (m[key] ?? 0), 0) / (scored.length || 1);
     const metrics = {
-      question: "reading", model, decisionModel: values["decision-model"] ?? null, answeredBy: countBy(rows.map((r) => r.source)), split: values.split, cases: rows.length, failed: rows.filter((r) => r.failed).length,
+      question: "reading", model, decisionModel: values["decision-model"] ?? null, answeredBy: countBy(rows.map((r) => r.source)), split: values.split, cases: rows.length, failed: rows.filter((r) => r.failed).length, abstained: rows.filter((r) => r.got === "abstained").length,
       loose: rows.filter((r) => r.loose).length, lostAsks: rows.filter((r) => r.lostAsk).length,
       accuracy: fraction(rows.filter((r) => r.correct).length, rows.length),
       macroPrecision: mean("precision"), macroRecall: mean("recall"), macroF1: mean("f1"), seconds: Math.round((Date.now() - started) / 1000),

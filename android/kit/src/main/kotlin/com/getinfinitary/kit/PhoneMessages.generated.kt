@@ -2923,6 +2923,7 @@ object PhoneMessages {
     fun `mergeDirectionReadingStopped`(`id`: String): String = PhoneWords.format("mergeDirectionReadingStopped", listOf(`id`))
     fun `mergeDirectionSource`(`id`: String, `words`: String): String = PhoneWords.format("mergeDirectionSource", listOf(`id`, `words`))
     fun `mergeDirectionStale`(): String = PhoneWords.format("mergeDirectionStale", listOf())
+    fun `mergeDirectionUnread`(`id`: String): String = PhoneWords.format("mergeDirectionUnread", listOf(`id`))
     fun `mergeDirectionUnsure`(): String = PhoneWords.format("mergeDirectionUnsure", listOf())
     fun `mergeDirectionUseOff`(): String = PhoneWords.format("mergeDirectionUseOff", listOf())
     fun `mergeHeldCommitted`(): String = PhoneWords.format("mergeHeldCommitted", listOf())

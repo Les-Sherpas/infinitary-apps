@@ -2803,6 +2803,7 @@
 "mergeDirectionReadingStopped" = "Votre directive %1$@ couvrirait cette fusion, mais le modèle de décision n’a pas pu lire dans ses mots une note de risque : cette fusion vous est donc demandée.";
 "mergeDirectionSource" = "Selon votre directive %1$@ : « %2$@ »";
 "mergeDirectionStale" = "Cette fusion nécessite une nouvelle proposition, car la version ou son approbation a changé.";
+"mergeDirectionUnread" = "Le modèle de décision n’a pas pu lire dans votre directive %1$@ une note de risque : cette fusion vous est donc demandée.";
 "mergeDirectionUnsure" = "Le modèle de décision n’a pas pu déterminer si une directive couvre cette fusion.";
 "mergeDirectionUseOff" = "« Fusionner selon vos directives » a été désactivé";
 "mergeHeldCommitted" = "Un commit plus récent a été fait sur la branche de cette tâche après l’apparition de cette carte. Fusionner revient quand la carte affiche le commit plus récent.";

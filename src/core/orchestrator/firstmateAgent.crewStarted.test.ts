@@ -593,6 +593,7 @@ describe("work an automation leads to is the crew's own", () => {
       seedTasks: [
         { id: "audit", title: "Audit the export", status: "completed" },
         { id: "fix", title: "Fix the export's dates", status: "queued" },
+        { id: "fix-again", title: "Fix the export's dates", status: "queued" },
       ],
     });
     tasks.capture.saveOrigin("fix", { kind: "report", taskId: "audit" });
@@ -620,6 +621,9 @@ describe("work an automation leads to is the crew's own", () => {
       name: sweep.name,
       run: 52,
     });
+    // INF-15890's review: Start again's fresh row lost the starting run.
+    tasks.capture.carryStartAgain("fix", "fix-again");
+    expect(tasks.capture.startingRun("fix-again")).toEqual(tasks.capture.startingRun("fix"));
     session.emitTurnEnd("Started the fix.");
     session.resolveNextPrompt();
     await tick();

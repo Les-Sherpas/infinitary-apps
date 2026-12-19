@@ -3381,6 +3381,7 @@
     <string name="mergeDirectionReadingStopped">Tu directriz %1$s cubriría esta fusión, pero el modelo de decisión no pudo leer en sus palabras una calificación de riesgo, así que esta fusión te pregunta.</string>
     <string name="mergeDirectionSource">Según tu directriz %1$s: «%2$s»</string>
     <string name="mergeDirectionStale">Esta fusión necesita una nueva propuesta porque cambió la versión o su aprobación.</string>
+    <string name="mergeDirectionUnread">El modelo de decisión no pudo leer en tu directriz %1$s una calificación de riesgo, así que esta fusión te pregunta.</string>
     <string name="mergeDirectionUnsure">El modelo de decisión no pudo determinar si alguna directriz cubre esta fusión.</string>
     <string name="mergeDirectionUseOff">se desactivó «Fusionar según tus directrices»</string>
     <string name="mergeHeldCommitted">Se hizo un commit más reciente en la rama de esta tarea después de que apareciera esta tarjeta. Fusionar vuelve cuando la tarjeta muestre el commit más reciente.</string>

@@ -25,7 +25,20 @@ const testsOnly: MergeDirection = {
   scope: "meter",
 };
 
-it("names the direction whose unclear reading stopped a merge answer, tells the person once and keeps the model's answer", async () => {
+const docsOnly: MergeDirection = {
+  id: "d-meter-docs",
+  text: "In meter, a pull request that only edits docs merges on its own once all checks pass.",
+  revision: 1,
+  origin: "captain-turn",
+  heard: { from: "turn" },
+  scope: "meter",
+};
+
+function offering(
+  directions: MergeDirection[],
+  reading: (direction: string) => Pick<DecisionAnswer, "value" | "outcome">,
+  mergeValue: string,
+) {
   const h = setup(fakeCrewmate());
   const project = seedProject(h.db, {
     id: "meter",
@@ -49,30 +62,25 @@ it("names the direction whose unclear reading stopped a merge answer, tells the 
     {
       ledger,
       words: () => "Add a test for the meter export's date format.",
-      directions: () => [testsOnly],
+      directions: () => directions,
       onUnreadable: (d) => unreadable.push(d.id),
       models: {
         allowsUse: () => true,
         switchMark: () => 0,
-        decide: async (_caller, _state, questions): Promise<Record<string, DecisionAnswer>> => {
+        decide: async (_caller, state, questions): Promise<Record<string, DecisionAnswer>> => {
           const serving = nativeServing(questions, "meter-decision-model");
           if (questions.merge)
             return {
               merge: {
-                value: "merge:d:d-meter-tests",
+                value: mergeValue,
                 outcome: "answered",
                 source: "meter/v1",
                 version: serving.versions.merge ?? "",
                 detail: "p=0.91",
               },
             };
-          return {
-            reading: {
-              value: "unsure",
-              outcome: "answered",
-              version: serving.versions.reading ?? "",
-            },
-          };
+          const id = (JSON.parse(String(state.facts.direction)) as { id: string }).id.slice(2);
+          return { reading: { ...reading(id), version: serving.versions.reading ?? "" } };
         },
       },
     },
@@ -98,6 +106,15 @@ it("names the direction whose unclear reading stopped a merge answer, tells the 
       .map((event) => event.text);
     return { receipt, notes };
   };
+  return { h, offer, unreadable };
+}
+
+it("names the direction whose unclear reading stopped a merge answer, tells the person once and keeps the model's answer", async () => {
+  const { h, offer, unreadable } = offering(
+    [testsOnly],
+    () => ({ value: "unsure", outcome: "answered" }),
+    "merge:d:d-meter-tests",
+  );
 
   const first = await offer("export-test");
   expect(first.receipt).toMatchObject({
@@ -123,6 +140,45 @@ it("names the direction whose unclear reading stopped a merge answer, tells the 
 
   await offer("export-test-again");
   expect(unreadable).toEqual(["d-meter-tests"]);
+});
+
+// INF-15890's review, the captain's choice: a direction the decision model
+// abstained on reads as unsure for that offer only, so a merge under a
+// direction it reads stands.
+it("merges under a readable direction while another direction cannot be read", async () => {
+  const { offer, unreadable } = offering(
+    [testsOnly, docsOnly],
+    (id) =>
+      id === "d-meter-docs"
+        ? { value: "unsure", outcome: "abstained" }
+        : { value: "none", outcome: "answered" },
+    "merge:d:d-meter-tests",
+  );
+
+  const { receipt } = await offer("export-test");
+
+  expect(receipt).toMatchObject({ choice: "merge:d:d-meter-tests" });
+  expect(unreadable).toEqual(["d-meter-docs"]);
+});
+
+// INF-15890's review: a direction the answer did not name was said to cover
+// the merge when only its missing reading stopped it.
+it("names a direction with no reading the answer did not name without saying it covers the merge", async () => {
+  const { offer } = offering(
+    [testsOnly, docsOnly],
+    (id) =>
+      id === "d-meter-docs"
+        ? { value: "unsure", outcome: "failed" }
+        : { value: "none", outcome: "answered" },
+    "merge:d:d-meter-tests",
+  );
+
+  const { receipt, notes } = await offer("export-test");
+
+  expect(receipt).toMatchObject({ choice: "unsure", stoppedBy: "d-meter-docs" });
+  expect(notes).toEqual([
+    "Version 5d41402abc4b: The decision model could not read your direction d:d-meter-docs for a risk rating, so this merge asks you.",
+  ]);
 });
 
 it("tells the person which direction cannot be read, by its id and opening words", () => {

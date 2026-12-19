@@ -302,13 +302,17 @@ export class TaskCapture {
    * its work came from (`automationRun`).
    */
   startingRun(id: string): AutomationOrigin | undefined {
+    return this.startedRun(id) ?? this.automationRun(id);
+  }
+
+  private startedRun(id: string): AutomationOrigin | undefined {
     const events = this.writer.events.listFor(id);
     for (let index = events.length - 1; index >= 0; index--) {
       const event = events[index];
       const run = event ? startedRunOf(event) : undefined;
       if (run) return run;
     }
-    return this.automationRun(id);
+    return undefined;
   }
 
   /**
@@ -356,9 +360,17 @@ export class TaskCapture {
    * Start again's fresh row keeps the run its dropped task kept, and the
    * host's mark stays the host's: saved on the fresh row when Start again
    * files it, never read back through a `replaced-by` link, which a carrier
-   * an existing task closed into also has.
+   * an existing task closed into also has. The run that started the dropped
+   * task is carried too, after its origin, so the fresh row's change is
+   * still offered under that run.
    */
   carryStartAgain(fromId: string, toId: string): void {
+    this.carryOrigin(fromId, toId);
+    const started = this.startedRun(fromId);
+    if (started) this.saveStartedRun(toId, started);
+  }
+
+  private carryOrigin(fromId: string, toId: string): void {
     this.writer.write(() => {
       const run = this.automationRun(fromId);
       const marked = this.hostMarked(fromId);

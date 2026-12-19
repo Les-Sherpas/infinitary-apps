@@ -3381,6 +3381,7 @@
     <string name="mergeDirectionReadingStopped">Votre directive %1$s couvrirait cette fusion, mais le modèle de décision n’a pas pu lire dans ses mots une note de risque : cette fusion vous est donc demandée.</string>
     <string name="mergeDirectionSource">Selon votre directive %1$s : « %2$s »</string>
     <string name="mergeDirectionStale">Cette fusion nécessite une nouvelle proposition, car la version ou son approbation a changé.</string>
+    <string name="mergeDirectionUnread">Le modèle de décision n’a pas pu lire dans votre directive %1$s une note de risque : cette fusion vous est donc demandée.</string>
     <string name="mergeDirectionUnsure">Le modèle de décision n’a pas pu déterminer si une directive couvre cette fusion.</string>
     <string name="mergeDirectionUseOff">« Fusionner selon vos directives » a été désactivé</string>
     <string name="mergeHeldCommitted">Un commit plus récent a été fait sur la branche de cette tâche après l’apparition de cette carte. Fusionner revient quand la carte affiche le commit plus récent.</string>

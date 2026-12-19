@@ -3151,6 +3151,7 @@
     <string name="mergeDirectionReadingStopped">指示 %1$s はこのマージに該当しますが、判断モデルがその文面からリスク評価を読み取れなかったため、このマージはあなたに確認します。</string>
     <string name="mergeDirectionSource">あなたの指示 %1$s に基づくマージ：「%2$s」</string>
     <string name="mergeDirectionStale">バージョンまたは承認状況が変わったため、マージをもう一度提案する必要があります。</string>
+    <string name="mergeDirectionUnread">判断モデルが指示 %1$s の文面からリスク評価を読み取れなかったため、このマージはあなたに確認します。</string>
     <string name="mergeDirectionUnsure">判断モデルは、このマージに該当する指示があるか判断できませんでした。</string>
     <string name="mergeDirectionUseOff">「指示に従ってマージ」がオフになりました</string>
     <string name="mergeHeldCommitted">このカードの表示後に、このタスクのブランチで新しいコミットが作られました。カードが新しいコミットを表示すると、マージが戻ります。</string>
