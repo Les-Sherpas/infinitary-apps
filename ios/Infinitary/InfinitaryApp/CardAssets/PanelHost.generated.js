@@ -123320,6 +123320,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The card is still coming up`;
   }
+  function refuseCardScrollsNoFurther() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا تتمرر البطاقة أكثر في هذا الاتجاه`;
+      case "de":
+        return `Die Karte lässt sich in diese Richtung nicht weiter scrollen`;
+      case "es":
+        return `La tarjeta no se desplaza más en esa dirección`;
+      case "fr":
+        return `La carte ne défile pas plus loin dans ce sens`;
+      case "ja":
+        return `カードはその方向にこれ以上スクロールできません`;
+      case "ko":
+        return `카드가 그 방향으로 더 스크롤되지 않아요`;
+      case "pl":
+        return `Karty nie da się przewinąć dalej w tę stronę`;
+      case "pt-BR":
+        return `O cartão não rola mais nessa direção`;
+      case "ru":
+        return `Карточка дальше в эту сторону не прокручивается`;
+      case "vi":
+        return `Thẻ không cuộn thêm được theo hướng đó`;
+      case "zh-Hans":
+        return `卡片无法再朝该方向滚动`;
+      case "zh-Hant":
+        return `卡片無法再朝該方向捲動`;
+      case "en-XA":
+        return `[Ţĥé çáŕð šçŕöļļš ñö ƒûŕţĥéŕ ţĥáţ ŵáý ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The card scrolls no further that way‬`;
+    }
+    return `The card scrolls no further that way`;
+  }
   function refuseCloseTheOpenDialogFirst() {
     switch (currentLanguage()) {
       case "ar":
@@ -123618,6 +123651,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `No call is on`;
   }
+  function refuseNoCardIsPutAside() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا توجد بطاقة موضوعة جانبًا`;
+      case "de":
+        return `Keine Karte ist beiseitegelegt`;
+      case "es":
+        return `No hay ninguna tarjeta apartada`;
+      case "fr":
+        return `Aucune carte n’est mise de côté`;
+      case "ja":
+        return `脇に置いたカードはありません`;
+      case "ko":
+        return `치워 둔 카드가 없어요`;
+      case "pl":
+        return `Żadna karta nie jest odłożona na bok`;
+      case "pt-BR":
+        return `Nenhum cartão foi deixado de lado`;
+      case "ru":
+        return `Нет убранных в сторону карточек`;
+      case "vi":
+        return `Không có thẻ nào được để sang một bên`;
+      case "zh-Hans":
+        return `没有放在一边的卡片`;
+      case "zh-Hant":
+        return `沒有放在一旁的卡片`;
+      case "en-XA":
+        return `[Ñö çáŕð îš þûţ ášîðé ~~~~~~~]`;
+      case "ar-XB":
+        return `‮No card is put aside‬`;
+    }
+    return `No card is put aside`;
+  }
   function refuseNoCardIsShown() {
     switch (currentLanguage()) {
       case "ar":
@@ -123683,6 +123749,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮No card is shown or put aside‬`;
     }
     return `No card is shown or put aside`;
+  }
+  function refuseNoCardMatches(input2) {
+    const words2 = input2.words;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يطابق عنوان أي بطاقة «${words2}»`;
+      case "de":
+        return `Kein Kartentitel passt zu „${words2}“`;
+      case "es":
+        return `Ningún título de tarjeta coincide con «${words2}»`;
+      case "fr":
+        return `Aucun titre de carte ne correspond à « ${words2} »`;
+      case "ja":
+        return `「${words2}」に一致するタイトルのカードはありません`;
+      case "ko":
+        return `제목이 “${words2}”와 맞는 카드가 없어요`;
+      case "pl":
+        return `Tytuł żadnej karty nie pasuje do „${words2}”`;
+      case "pt-BR":
+        return `Nenhum título de cartão corresponde a “${words2}”`;
+      case "ru":
+        return `Ни один заголовок карточки не совпадает с «${words2}»`;
+      case "vi":
+        return `Không có tiêu đề thẻ nào khớp với “${words2}”`;
+      case "zh-Hans":
+        return `没有标题与“${words2}”匹配的卡片`;
+      case "zh-Hant":
+        return `沒有標題符合「${words2}」的卡片`;
+      case "en-XA":
+        return `[Ñö çáŕð'š ţîţļé ɱáţçĥéš “${words2}” ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮No card's title matches “‬${words2}‮”‬`;
+    }
+    return `No card's title matches “${words2}”`;
   }
   function refuseNoCardThreadIsReadAboveIts() {
     switch (currentLanguage()) {
@@ -124080,6 +124180,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Your runbooks folder is on ‬${computer}`;
     }
     return `Your runbooks folder is on ${computer}`;
+  }
+  function refuseSayWhichCard() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قل أي بطاقة تريد عرضها`;
+      case "de":
+        return `Sag, welche Karte gezeigt werden soll`;
+      case "es":
+        return `Di qué tarjeta mostrar`;
+      case "fr":
+        return `Dites quelle carte afficher`;
+      case "ja":
+        return `どのカードを表示するか言ってください`;
+      case "ko":
+        return `어떤 카드를 보여 줄지 말해 주세요`;
+      case "pl":
+        return `Powiedz, którą kartę pokazać`;
+      case "pt-BR":
+        return `Diga qual cartão mostrar`;
+      case "ru":
+        return `Скажите, какую карточку показать`;
+      case "vi":
+        return `Hãy nói thẻ nào cần hiển thị`;
+      case "zh-Hans":
+        return `请说出要显示哪张卡片`;
+      case "zh-Hant":
+        return `請說出要顯示哪張卡片`;
+      case "en-XA":
+        return `[Šáý ŵĥîçĥ çáŕð ţö šĥöŵ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Say which card to show‬`;
+    }
+    return `Say which card to show`;
   }
   function refuseSecretsIsNotInThisBuild() {
     switch (currentLanguage()) {
@@ -259080,6 +259213,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     refuseBrowserTabCannotBeFound,
     refuseCallsAreNotInThisBuild,
     refuseCardIsComingUp,
+    refuseCardScrollsNoFurther,
     refuseCloseTheOpenDialogFirst,
     refuseCommandSearchIsOpen,
     refuseDevicesOn,
@@ -259089,8 +259223,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     refuseFirstMateShownNow,
     refuseInfinitaryCouldNotConfirmHowThisCopy,
     refuseNoCallIsOn,
+    refuseNoCardIsPutAside,
     refuseNoCardIsShown,
     refuseNoCardIsShownOrPutAside,
+    refuseNoCardMatches,
     refuseNoCardThreadIsReadAboveIts,
     refuseNoCardsAreOpen,
     refuseNoMessageToRevert,
@@ -259103,6 +259239,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     refuseNothingIsBeingFound,
     refuseOnlyOneFirstMate,
     refuseRunbooksFolderOn,
+    refuseSayWhichCard,
     refuseSecretsIsNotInThisBuild,
     refuseSecretsTab,
     refuseSettingsIsAlreadyOpen,
@@ -265989,6 +266126,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "refuseBrowserTabCannotBeFound": [],
     "refuseCallsAreNotInThisBuild": [],
     "refuseCardIsComingUp": [],
+    "refuseCardScrollsNoFurther": [],
     "refuseCloseTheOpenDialogFirst": [],
     "refuseCommandSearchIsOpen": [],
     "refuseDevicesOn": ["home"],
@@ -265998,8 +266136,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "refuseFirstMateShownNow": [],
     "refuseInfinitaryCouldNotConfirmHowThisCopy": [],
     "refuseNoCallIsOn": [],
+    "refuseNoCardIsPutAside": [],
     "refuseNoCardIsShown": [],
     "refuseNoCardIsShownOrPutAside": [],
+    "refuseNoCardMatches": ["words"],
     "refuseNoCardThreadIsReadAboveIts": [],
     "refuseNoCardsAreOpen": [],
     "refuseNoMessageToRevert": [],
@@ -266012,6 +266152,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "refuseNothingIsBeingFound": [],
     "refuseOnlyOneFirstMate": [],
     "refuseRunbooksFolderOn": ["computer"],
+    "refuseSayWhichCard": [],
     "refuseSecretsIsNotInThisBuild": [],
     "refuseSecretsTab": [],
     "refuseSettingsIsAlreadyOpen": [],

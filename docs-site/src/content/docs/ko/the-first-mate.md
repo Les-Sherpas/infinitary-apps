@@ -15,7 +15,7 @@ source:
   "#talk-instead-of-typing":
     "3adc744187b46873"
   "#call-your-first-mate":
-    "46c8283e108c757a"
+    "31c77a2810282e93"
   "#answer-it-on-a-card":
     "677d2fa50dbf1d37"
   "#the-whole-conversation":
@@ -106,6 +106,8 @@ Linux와 Windows에서는 오른쪽 Ctrl 키예요.
 
 통화에서는 일등항해사와 소리 내어 이야기하고, 일등항해사도 소리 내어 답해요.
 선장님 앞에 어떤 카드가 있는지 알고, 입력한 메시지에 하듯이 선장님이 부탁한 일을 해요.
+컴퓨터에서 건 통화에서는 부탁하는 즉시 카드 사이도 옮겨 다녀요. 다음 카드, 이전 카드, 다음 새 카드, 제목으로 찾은 카드, 앞에 있는 카드 스크롤, 최대화, 스레드, 작업 카드의 탭, 앞에 있는 카드 치워 두기, 모든 카드 다시 꺼내기예요.
+GPT-Live를 뺀 모든 라이브 음성 모델에서 돼요. GPT-Live는 말만 해요.
 
 먼저 설정 → **지능** → **모델** → **실시간 음성**에서 실시간 음성 모델을 고르세요.
 그곳에는 선장님의 로그인으로 쓸 수 있는 음성이 나와요: Grok 구독이 있으면 Grok Voice, 그곳에서 추가하는 Gemini 키가 있으면 Gemini의 실시간 모델, `https://api.openai.com/v1`에서 OpenAI 키를 쓰는 [사용자 지정 API](/ko/subscriptions-and-quota/#custom-api)가 있으면 GPT-Live와 GPT-Realtime, Amazon Bedrock 계정이 있으면 Nova Sonic, 그리고 OpenRouter를 거치는 Grok Voice예요.

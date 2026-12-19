@@ -5915,6 +5915,7 @@
     <string name="refuseBrowserTabCannotBeFound">تعرض علامة تبويب المتصفح صورة لصفحة، لذا لا يمكن البحث في كلماتها</string>
     <string name="refuseCallsAreNotInThisBuild">المكالمات غير موجودة في هذا الإصدار</string>
     <string name="refuseCardIsComingUp">ما زالت البطاقة تظهر</string>
+    <string name="refuseCardScrollsNoFurther">لا تتمرر البطاقة أكثر في هذا الاتجاه</string>
     <string name="refuseCloseTheOpenDialogFirst">أغلق مربع الحوار المفتوح أولًا</string>
     <string name="refuseCommandSearchIsOpen">البحث في الأوامر مفتوح</string>
     <string name="refuseDevicesOn">الأجهزة على %1$s</string>
@@ -5924,8 +5925,10 @@
     <string name="refuseFirstMateShownNow">إنه معروض الآن</string>
     <string name="refuseInfinitaryCouldNotConfirmHowThisCopy">تعذّر على Infinitary التأكد من طريقة تثبيت هذه النسخة</string>
     <string name="refuseNoCallIsOn">لا توجد مكالمة جارية</string>
+    <string name="refuseNoCardIsPutAside">لا توجد بطاقة موضوعة جانبًا</string>
     <string name="refuseNoCardIsShown">لا توجد بطاقة معروضة</string>
     <string name="refuseNoCardIsShownOrPutAside">لا توجد بطاقة معروضة أو موضوعة جانبًا</string>
+    <string name="refuseNoCardMatches">لا يطابق عنوان أي بطاقة «%1$s»</string>
     <string name="refuseNoCardThreadIsReadAboveIts">لا توجد سلسلة بطاقة مقروءة حتى ما قبل أحدث رسائلها</string>
     <string name="refuseNoCardsAreOpen">لا توجد بطاقات مفتوحة</string>
     <string name="refuseNoMessageToRevert">لا توجد رسالة للتراجع عنها: مرّت عليها أكثر من دقيقة أو تم التراجع عنها</string>
@@ -5938,6 +5941,7 @@
     <string name="refuseNothingIsBeingFound">لا يجري البحث عن شيء في هذه البطاقة</string>
     <string name="refuseOnlyOneFirstMate">لا يوجد هنا سوى نائب قبطان واحد</string>
     <string name="refuseRunbooksFolderOn">مجلد أدلة التشغيل على %1$s</string>
+    <string name="refuseSayWhichCard">قل أي بطاقة تريد عرضها</string>
     <string name="refuseSecretsIsNotInThisBuild">الأسرار غير موجودة في هذا الإصدار</string>
     <string name="refuseSecretsTab">الأسرار</string>
     <string name="refuseSettingsIsAlreadyOpen">الإعدادات مفتوحة بالفعل</string>

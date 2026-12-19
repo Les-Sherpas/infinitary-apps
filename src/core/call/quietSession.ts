@@ -224,6 +224,15 @@ export async function openQuietVoice(input: {
         asked.set(call.id, { session: number, request: call.request });
         events.work(call);
       },
+      ...(events.press
+        ? {
+            press: (call: { id: string; move: string; card?: string }) => {
+              if (!live()) return;
+              asked.set(call.id, { session: number, request: call.move });
+              events.press?.(call);
+            },
+          }
+        : {}),
       taken: (item) => {
         if (!live()) return;
         endTurn();

@@ -1313,11 +1313,7 @@ export async function createServices(
     card: (cardId) => cardStore.get(cardId),
     onEvent: eventSeam.listen,
     recordUsage,
-    ...(standIns.liveVoiceGrokUrl ? { grokUrl: standIns.liveVoiceGrokUrl } : {}),
-    ...(standIns.liveVoiceGeminiUrl ? { geminiUrl: standIns.liveVoiceGeminiUrl } : {}),
-    ...(standIns.liveVoiceOpenRouterUrl ? { openRouterUrl: standIns.liveVoiceOpenRouterUrl } : {}),
-    ...(standIns.bedrockUrl ? { bedrockUrl: standIns.bedrockUrl } : {}),
-    ...(standIns.liveVoiceQuietMs ? { quietMs: standIns.liveVoiceQuietMs } : {}),
+    standIns,
   });
   sayOnCall = (askId, words) => calls.say(askId, words);
   homeDevices.cardAdds.attach((wake) => firstmate.notifyOp(wake, "agent"));
@@ -1533,7 +1529,11 @@ export async function createServices(
     emit,
   });
   reconcileFirstRun = () => firstLaunch.reconcile();
-  onCardsChanged = () => firstLaunch.cardsChanged();
+  onCardsChanged = () => {
+    firstLaunch.cardsChanged();
+    // A revision of the card in front reaches a call's voice with its new version.
+    calls.cardsChanged();
+  };
   onCardPlaced = (card) => firstLaunch.cardPlaced(card);
   onCaptainTurnAccepted = () => firstLaunch.captainTurnAccepted();
   eventSeam.attachFirstLaunch((taskId) => firstLaunch.crewmateStarted(taskId));

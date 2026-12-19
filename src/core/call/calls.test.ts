@@ -1,13 +1,19 @@
 import { type Card, cardSchema } from "@shared/cards";
 import type { FmEvent } from "@shared/events";
+import { KEYBOARD_COMMANDS } from "@shared/keyboardCommands";
 import {
   type CallLive,
   GROK_VOICE_MODEL,
   LIVE_VOICE_APPROVAL_VERSION,
   LIVE_VOICE_GROK_PROVIDER,
 } from "@shared/liveVoice";
+import { VOICE_MOVES } from "@shared/voiceMoves";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { WORK_FAILED_RESULT } from "../prompts/liveVoiceCall";
+import {
+  MOVE_UNANSWERED_RESULT,
+  NOT_A_MOVE_RESULT,
+  WORK_FAILED_RESULT,
+} from "../prompts/liveVoiceCall";
 import { openInMemoryDatabase } from "../storage/db";
 import { SettingsStore } from "../storage/settingsStore";
 import { type CallFirstMate, Calls, LIVE_VOICE_CALL_PURPOSE } from "./calls";
@@ -466,6 +472,189 @@ describe("a call", () => {
     standIn.refuseWith = status;
     expect(await calls.start({}, listener)).toEqual({ started: false, reason });
     expect(heard.at(-1)).toMatchObject({ kind: "state", state: "ended", ended: reason });
+  });
+});
+
+/** The window holding the call, which runs the voice's moves (`call-voice-moves`). */
+const movingListener = { ...listener, moves: true };
+
+async function startMovingCall(cardId?: string): Promise<string> {
+  pickGrok();
+  const started = await calls.start(cardId ? { cardId } : {}, movingListener);
+  if (!started.started) throw new Error(`call did not start: ${started.reason}`);
+  return started.callId;
+}
+
+const resultOf = (toolCall: string) =>
+  standIn.received.flatMap((message) => {
+    const item = message.item as { type?: string; call_id?: string; output?: string } | undefined;
+    return message.type === "conversation.item.create" &&
+      item?.type === "function_call_output" &&
+      item.call_id === toolCall
+      ? [item.output ?? ""]
+      : [];
+  })[0];
+
+const movesHeard = () => heard.flatMap((live) => (live.kind === "move" ? [live] : []));
+
+/**
+ * INF-15533's approved plan, part voice-card-moves, from the captain's words:
+ * "let the first mate directly handle common UI-only operations like putting
+ * a card aside, moving to the next card, and other card navigation, without
+ * going through the first mate agent ... Limit direct operations to UI state only."
+ */
+describe("a call's moves on the card stack", () => {
+  it("offers the press tool beside work only to a window that runs moves", async () => {
+    let callId = await startMovingCall();
+    await until(() => standIn.tools().length > 0 || undefined, "the session's tools");
+    expect(standIn.tools()).toEqual(["work", "press"]);
+    expect(standIn.instructions()).toContain("Moving through the cards:");
+    calls.end(callId);
+
+    standIn.received.length = 0;
+    callId = await startCall();
+    await until(() => standIn.tools().length > 0 || undefined, "the session's tools");
+    expect(standIn.tools()).toEqual(["work"]);
+    expect(standIn.instructions()).not.toContain("Moving through the cards:");
+    calls.end(callId);
+  });
+
+  // Formal verification, bounded check: "a voice press runs only a move flagged for the voice",
+  // over every keyboard command and a few names no command has.
+  it("pushes to the window exactly the presses that name a voice move, and no first mate turn", async () => {
+    const callId = await startMovingCall(MERGE_CARD.id);
+    const names = [
+      ...Object.keys(KEYBOARD_COMMANDS),
+      "",
+      "merge",
+      "Next card",
+      "cards.next ",
+      "CARDS.NEXT",
+      "card.merge",
+      "__proto__",
+    ];
+    const pressed = new Map(names.map((name) => [standIn.press(name), name]));
+    await until(
+      () =>
+        [...pressed.keys()].every(
+          (id) => movesHeard().some((m) => m.moveId === id) || resultOf(id) !== undefined,
+        ) || undefined,
+      "every press pushed or answered",
+    );
+
+    const pushed = movesHeard().map((move) => pressed.get(move.moveId));
+    expect(new Set(pushed)).toEqual(new Set(VOICE_MOVES));
+    expect(pushed).toHaveLength(VOICE_MOVES.length);
+    for (const [id, name] of pressed)
+      if (!(VOICE_MOVES as readonly string[]).includes(name))
+        expect(resultOf(id), name).toBe(NOT_A_MOVE_RESULT);
+    expect(asked).toEqual([]);
+    calls.end(callId);
+  });
+
+  it("moves nothing for a window that runs no moves, even when the voice calls press unoffered", async () => {
+    const callId = await startCall(MERGE_CARD.id);
+    const press = standIn.press("cards.next");
+    await until(() => resultOf(press), "the press's result");
+    expect(movesHeard()).toEqual([]);
+    calls.end(callId);
+  });
+
+  it("tells the voice the card the move brought to the front, then what moved", async () => {
+    const callId = await startMovingCall(MERGE_CARD.id);
+    const press = standIn.press("cards.next");
+    const move = await until(() => movesHeard()[0], "the move pushed to the window");
+    expect(move).toEqual({ kind: "move", callId, moveId: press, move: "cards.next" });
+
+    calls.moved(callId, press, { ran: true, cardId: RELEASE_NOTE.id });
+    const output = await until(() => resultOf(press), "the move's result");
+    expect(output).toBe(
+      'Done: show the next card. The card in front now: "Release 0.29 is out". Say what moved in a few words.',
+    );
+    expect(standIn.instructions()).toContain("Release 0.29 is out");
+    calls.end(callId);
+  });
+
+  it("names the card to go to only on a go-to move", async () => {
+    const callId = await startMovingCall();
+    standIn.press("cards.go-to", "release note");
+    standIn.press("cards.next", "release note");
+    await until(() => movesHeard()[1], "both moves pushed");
+    expect(movesHeard().map(({ move, card }) => ({ move, card }))).toEqual([
+      { move: "cards.go-to", card: "release note" },
+      { move: "cards.next", card: undefined },
+    ]);
+    calls.end(callId);
+  });
+
+  // INF-15559's approved plan: "the voice names the card's place when a move lands elsewhere".
+  it("tells the voice where a card brought forward stood", async () => {
+    const callId = await startMovingCall(MERGE_CARD.id);
+    const press = standIn.press("cards.go-to", "release");
+    await until(() => movesHeard()[0], "the move pushed to the window");
+    calls.moved(callId, press, { ran: true, cardId: RELEASE_NOTE.id, from: "aside" });
+    expect(await until(() => resultOf(press), "the move's result")).toBe(
+      'Done: go to a card by its title. The card in front now: "Release 0.29 is out". It was put aside; it is back on the stack now. Say where it was. Say what moved in a few words.',
+    );
+    calls.end(callId);
+  });
+
+  it("gives the voice the window's own words when the window refused the move", async () => {
+    const callId = await startMovingCall(MERGE_CARD.id);
+    const press = standIn.press("cards.minimize-all");
+    await until(() => movesHeard()[0], "the move pushed to the window");
+    calls.moved(callId, press, { ran: false, refusal: "No card is put aside" });
+    expect(await until(() => resultOf(press), "the move's result")).toBe(
+      "Nothing moved: No card is put aside. Say so in a few words.",
+    );
+    calls.end(callId);
+  });
+
+  it("tells the voice nothing moved when the window never answers", async () => {
+    calls = new Calls({
+      voices: models,
+      firstMate: { converse: async () => {}, spokenOnCall: () => {} },
+      card: (id) => CARDS.get(id),
+      onEvent: () => () => {},
+      recordUsage: () => {},
+      moveWaitMs: 20,
+    });
+    const callId = await startMovingCall(MERGE_CARD.id);
+    const press = standIn.press("cards.previous");
+    expect(await until(() => resultOf(press), "the move's result")).toBe(MOVE_UNANSWERED_RESULT);
+    // A late answer after the wait is not told twice.
+    calls.moved(callId, press, { ran: true, cardId: RELEASE_NOTE.id });
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(
+      standIn.received.filter(
+        (message) => (message.item as { call_id?: string } | undefined)?.call_id === press,
+      ),
+    ).toHaveLength(1);
+    calls.end(callId);
+  });
+
+  it("tells the voice each revision of the card in front, with its version, and nothing twice", async () => {
+    const revised = { ...MERGE_CARD, offerId: "offer-2" };
+    CARDS.set(MERGE_CARD.id, { ...MERGE_CARD, offerId: "offer-1" });
+    try {
+      const callId = await startMovingCall(MERGE_CARD.id);
+      await until(() => standIn.instructions()?.includes("Version: offer-1"), "the first version");
+      const updates = () => standIn.received.filter((m) => m.type === "session.update").length;
+      const before = updates();
+
+      calls.cardsChanged();
+      await new Promise((resolve) => setTimeout(resolve, 20));
+      expect(updates()).toBe(before);
+
+      CARDS.set(MERGE_CARD.id, { ...revised, title: "Merge the footer fix, take two?" });
+      calls.cardsChanged();
+      await until(() => standIn.instructions()?.includes("Version: offer-2"), "the revision");
+      expect(standIn.instructions()).toContain('Title: "Merge the footer fix, take two?"');
+      expect(updates()).toBe(before + 1);
+      calls.end(callId);
+    } finally {
+      CARDS.set(MERGE_CARD.id, MERGE_CARD);
+    }
   });
 });
 

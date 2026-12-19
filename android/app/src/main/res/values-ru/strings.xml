@@ -5529,6 +5529,7 @@
     <string name="refuseBrowserTabCannotBeFound">На вкладке «Браузер» показано изображение страницы, поэтому текст в ней не найти</string>
     <string name="refuseCallsAreNotInThisBuild">Звонков нет в этой сборке</string>
     <string name="refuseCardIsComingUp">Карточка ещё появляется</string>
+    <string name="refuseCardScrollsNoFurther">Карточка дальше в эту сторону не прокручивается</string>
     <string name="refuseCloseTheOpenDialogFirst">Сначала закройте открытое диалоговое окно</string>
     <string name="refuseCommandSearchIsOpen">Открыт поиск команд</string>
     <string name="refuseDevicesOn">Раздел «Устройства» доступен только там: %1$s</string>
@@ -5538,8 +5539,10 @@
     <string name="refuseFirstMateShownNow">Он показан сейчас</string>
     <string name="refuseInfinitaryCouldNotConfirmHowThisCopy">Infinitary не удалось определить, как была установлена эта копия</string>
     <string name="refuseNoCallIsOn">Сейчас нет звонка</string>
+    <string name="refuseNoCardIsPutAside">Нет убранных в сторону карточек</string>
     <string name="refuseNoCardIsShown">Ни одна карточка не показана</string>
     <string name="refuseNoCardIsShownOrPutAside">Нет показанных или убранных в сторону карточек</string>
+    <string name="refuseNoCardMatches">Ни один заголовок карточки не совпадает с «%1$s»</string>
     <string name="refuseNoCardThreadIsReadAboveIts">Ни одна переписка карточки не прокручена выше последнего сообщения</string>
     <string name="refuseNoCardsAreOpen">Открытых карточек нет</string>
     <string name="refuseNoMessageToRevert">Нет сообщения, которое можно отозвать: прошло больше минуты или его уже отозвали</string>
@@ -5552,6 +5555,7 @@
     <string name="refuseNothingIsBeingFound">Поиск в этой карточке не идёт</string>
     <string name="refuseOnlyOneFirstMate">Здесь хранится только один старпом</string>
     <string name="refuseRunbooksFolderOn">Папка ваших руководств находится на компьютере %1$s</string>
+    <string name="refuseSayWhichCard">Скажите, какую карточку показать</string>
     <string name="refuseSecretsIsNotInThisBuild">Раздела «Секреты» нет в этой сборке</string>
     <string name="refuseSecretsTab">Секреты</string>
     <string name="refuseSettingsIsAlreadyOpen">Настройки уже открыты</string>

@@ -6,11 +6,13 @@ import { setCallLevels } from "../voice/callLevels";
 import { readMicAccess, settledMicLine } from "../voice/micAccess";
 import { CallCapture, CallPlayback } from "./callAudio";
 import { type CallCaption, type Captions, captioned, NO_CAPTIONS } from "./callCaption";
+import { runVoiceMove, shownCardArriving } from "./voiceMove";
 
 /**
  * The window's side of a call with the first mate (docs/live-voice.md): it
- * starts and ends the call, sends the microphone, plays the voice, and
- * names the card in front whenever it changes. It draws nothing; the call's
+ * starts and ends the call, sends the microphone, plays the voice, names
+ * the card in front whenever it changes, and runs the voice's moves on its
+ * cards. It draws nothing; the call's
  * look reads `useCallStore`, the one place the window keeps a call.
  */
 
@@ -111,8 +113,69 @@ function heard(call: Attempt, live: CallLive): void {
     if (live.open === 0) caption(call, { kind: "answered" });
   } else if (live.kind === "words")
     caption(call, { kind: live.who === "captain" ? "heard" : "said", text: live.text });
+  else if (live.kind === "move") move(call, live);
   else if (live.state === "ended") finish(call, live.ended ?? "failed");
 }
+
+/**
+ * Runs a move the voice made on this window's cards and says what it came
+ * to, with the card in front once the stage has drawn the move.
+ */
+function move(call: Attempt, live: Extract<CallLive, { kind: "move" }>): void {
+  // Moves spoken one after another land while the card the last one brought up still
+  // draws, which the window's commands refuse; the voice's move waits for it instead.
+  const started = Date.now();
+  const when = () => {
+    if (call.over) return;
+    if (shownCardArriving() && Date.now() - started < ARRIVAL_WAIT_MS)
+      setTimeout(when, TARGET_POLL_MS);
+    else ranMove(call, live);
+  };
+  when();
+}
+
+function ranMove(call: Attempt, live: Extract<CallLive, { kind: "move" }>): void {
+  const api = window.infinitary.voice;
+  const run = runVoiceMove(live.move, live.card);
+  if (!run.ran) {
+    void api
+      .callMoved(live.callId, live.moveId, { ran: false, refusal: run.refusal })
+      .catch(() => {});
+    return;
+  }
+  let answered = false;
+  const answer = () => {
+    if (answered || call.over) return;
+    answered = true;
+    const cardId = cardInFront() ?? null;
+    const from = run.from ? { from: run.from } : {};
+    void api.callMoved(live.callId, live.moveId, { ran: true, cardId, ...from }).catch(() => {});
+  };
+  const { target } = run;
+  if (target !== undefined) {
+    // A card brought back from aside reaches the front only once the home saved it and the
+    // window read the cards again, so the answer waits for it, up to a limit.
+    const started = Date.now();
+    const check = () => {
+      if (cardInFront() === target || Date.now() - started >= TARGET_WAIT_MS) answer();
+      else setTimeout(check, TARGET_POLL_MS);
+    };
+    check();
+    return;
+  }
+  // A page or a put-aside settles the stage's front entry by the next frame.
+  // A window in the background draws no frames, so a short timer answers then.
+  requestAnimationFrame(() => requestAnimationFrame(answer));
+  setTimeout(answer, MOVE_SETTLE_MS);
+}
+
+/** The longest a move's answer waits for the stage to draw it. */
+const MOVE_SETTLE_MS = 120;
+/** The longest a go-to's answer waits for its card to reach the front, below the core's own wait. */
+const TARGET_WAIT_MS = 2_000;
+const TARGET_POLL_MS = 40;
+/** The longest a move waits for the card in front to finish drawing before it runs. */
+const ARRIVAL_WAIT_MS = 1_500;
 
 /**
  * What the line under the message box says of this end; nothing for the

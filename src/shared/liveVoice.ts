@@ -1,6 +1,7 @@
 import { z } from "zod";
 import * as m from "./i18n/messages.generated";
 import { GROK_PROVIDER_ID } from "./providers";
+import { VOICE_MOVES } from "./voiceMoves";
 
 /**
  * Live voice models (docs/live-voice.md): the models a call with the first
@@ -264,5 +265,41 @@ export const callLiveSchema = z.discriminatedUnion("kind", [
     /** Requests the call started that have no result yet. */
     open: z.number().int().nonnegative(),
   }),
+  /**
+   * A move the voice made on the card stack, which the window runs as its
+   * command and answers on `inf:call:moved` (docs/live-voice.md, "Moving
+   * through the cards"). `card` is the title words Go to a card looks for.
+   * Only a window whose connection lists `call-voice-moves` hears one.
+   */
+  z.strictObject({
+    kind: z.literal("move"),
+    callId: z.string(),
+    moveId: z.string().min(1).max(128),
+    move: z.enum(VOICE_MOVES),
+    card: z.string().max(200).optional(),
+  }),
 ]);
 export type CallLive = z.infer<typeof callLiveSchema>;
+
+/**
+ * Where a card a voice move brought to the front stood before it: put aside,
+ * off the stack waiting on its author, or held back by this window's
+ * project focus. Absent for a card already on the stack.
+ */
+export const VOICE_MOVE_PLACES = ["aside", "waiting", "held-back"] as const;
+export type VoiceMovePlace = (typeof VOICE_MOVE_PLACES)[number];
+
+/**
+ * What a window's run of a voice move came to: it ran, with the card in
+ * front once it had and where that card came from, or the window refused it
+ * in its own words.
+ */
+export const callMovedSchema = z.discriminatedUnion("ran", [
+  z.strictObject({
+    ran: z.literal(true),
+    cardId: z.string().min(1).max(128).nullable(),
+    from: z.enum(VOICE_MOVE_PLACES).optional(),
+  }),
+  z.strictObject({ ran: z.literal(false), refusal: z.string().min(1).max(300) }),
+]);
+export type CallMoved = z.infer<typeof callMovedSchema>;

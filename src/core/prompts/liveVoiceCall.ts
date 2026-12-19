@@ -1,4 +1,6 @@
-import type { Said, VoiceSetup } from "../call/voiceSession";
+import type { VoiceMovePlace } from "@shared/liveVoice";
+import { VOICE_MOVES, type VoiceMove } from "@shared/voiceMoves";
+import type { Said, VoiceSetup, VoiceTool } from "../call/voiceSession";
 
 /**
  * What the live voice model is told on a call (docs/live-voice.md, "What the
@@ -21,13 +23,62 @@ Rules:
 6. If the captain talks while you speak, stop and listen.
 7. Start each request once. If no result has come yet for something already under way, say you're still on it; never start it again.`;
 
-/** The voice's one tool: the request goes to the first mate's own turn, which writes its result. */
-export const WORK_TOOL: VoiceSetup["tool"] = {
+/** The voice's work tool: the request goes to the first mate's own turn, which writes its result. */
+export const WORK_TOOL: VoiceTool = {
+  kind: "work",
   name: "work",
   description:
     "How you act in the app and with the crew: do what the captain asked, or look up its current state. Its result, what you did or found, arrives later.",
-  parameter: "The captain's request, in their own words.",
+  parameters: {
+    request: { description: "The captain's request, in their own words." },
+  },
 };
+
+/** What each move does, as the press tool lists it. */
+export const VOICE_MOVE_WORDS: Readonly<Record<VoiceMove, string>> = {
+  "cards.next": "show the next card",
+  "cards.previous": "show the previous card",
+  "cards.next-new": "show the next new card",
+  "cards.go-to": "go to a card by its title",
+  "message.scroll-card-down": "scroll the card in front down",
+  "message.scroll-card-up": "scroll the card in front up",
+  "cards.maximize": "maximize the card in front, or restore it",
+  "cards.thread": "show or hide the card's thread",
+  "cards.show-info": "show the task card's Info tab",
+  "cards.show-timeline": "show the task card's Timeline tab",
+  "cards.show-cards": "show the task card's Cards tab",
+  "cards.show-files": "show the task card's Files tab",
+  "cards.show-activity": "show the task card's Activity tab",
+  "cards.show-crewmate": "show the task card's Crewmate tab",
+  "cards.show-browser": "show the task card's Browser tab",
+  "cards.next-tab": "show the task card's next tab",
+  "cards.previous-tab": "show the task card's previous tab",
+  "cards.minimize": "put the card in front aside",
+  "cards.minimize-all": "bring back every card put aside",
+};
+
+/**
+ * The voice's press tool: a move on the card stack of the window holding the
+ * call, which that window runs at once with no first mate turn.
+ */
+export const PRESS_TOOL: VoiceTool = {
+  kind: "press",
+  name: "press",
+  description: `Move through the cards on the captain's screen at once. It changes only what the screen shows, or puts the card in front aside or brings cards back, as the captain's own keys do. Moves: ${VOICE_MOVES.map((move) => `${move} (${VOICE_MOVE_WORDS[move]})`).join("; ")}.`,
+  parameters: {
+    move: { description: "The move to make.", options: VOICE_MOVES },
+    card: {
+      description: "For cards.go-to only: words of the card's title, as the captain said them.",
+      optional: true,
+    },
+  },
+};
+
+/** What a voice that can press is told beside the call's rules. */
+export const PRESS_INSTRUCTIONS = `Moving through the cards:
+- To move through the cards on the captain's screen, call press, never work: show the next, previous or next new card, go to a card by its title, even one put aside or waiting, scroll the card in front, maximize or restore it, show one of its tabs, show or hide its thread, put the card in front aside, or bring back every card put aside. Its result comes at once.
+- After a press, say in a few words what moved, such as "Here's the next one: the release notes card." If its result says it did not happen, say why in a few words. If it says where the card was, such as put aside, say that too.
+- Everything else still goes to work, including choosing, answering, approving or closing a card.`;
 
 /**
  * The same call for GPT-Live, which has no tool and marks the moment it needs
@@ -58,11 +109,52 @@ Delegate to the backend before giving an answer that depends on it. Do not guess
 While it runs, say a short, natural acknowledgement in the first person, such as "On it.", "Got it." or "Let me look." The backend is how you do your own work, not someone else: never mention it. Never say you are handing, passing or sending anything on, noting anything for anyone, letting anyone know, yourself included, or waiting to see what comes back. Never speak of yourself in the third person, or of a copy of you, a tool, a system, another agent or anyone else doing the work. Never say anything was started, changed, approved or done until its result says so.
 When a result arrives, say it as your own, such as "I've started the fix." If it says something needs the captain's click, say you put it on a card.`;
 
+/** A call whose window runs no move, such as a phone's, and the Settings test call. */
 export const CALL_SETUP: VoiceSetup = {
   instructions: CALL_INSTRUCTIONS,
-  tool: WORK_TOOL,
+  tools: [WORK_TOOL],
   marking: MARKING_INSTRUCTIONS,
 };
+
+/** A call from a window that runs the voice's moves on its card stack. GPT-Live calls no tool, so it only talks. */
+export const MOVING_CALL_SETUP: VoiceSetup = {
+  instructions: `${CALL_INSTRUCTIONS}\n\n${PRESS_INSTRUCTIONS}`,
+  tools: [WORK_TOOL, PRESS_TOOL],
+  marking: MARKING_INSTRUCTIONS,
+};
+
+/** Where a card the move brought forward stood, in words the voice says. */
+const PLACE_WORDS: Record<VoiceMovePlace, string> = {
+  aside: "It was put aside; it is back on the stack now.",
+  waiting:
+    "It is off the stack, waiting on its author; it is shown in front without going back on the stack.",
+  "held-back": "The project focus held it back; it is let through now.",
+};
+
+/** What the voice hears once its move ran: what moved, the card in front now and where it came from. */
+export function movedResult(
+  move: VoiceMove,
+  title: string | undefined,
+  from?: VoiceMovePlace,
+): string {
+  const front =
+    title === undefined ? "No card is in front now." : `The card in front now: "${title}".`;
+  const place = from ? ` ${PLACE_WORDS[from]} Say where it was.` : "";
+  return `Done: ${VOICE_MOVE_WORDS[move]}. ${front}${place} Say what moved in a few words.`;
+}
+
+/** What the voice hears when the window refused its move, in the window's own words. */
+export function moveRefusedResult(refusal: string): string {
+  return `Nothing moved: ${refusal}. Say so in a few words.`;
+}
+
+/** What the voice hears when it pressed something that is not a move on the card stack. */
+export const NOT_A_MOVE_RESULT =
+  "Nothing moved: that is not a move on the card stack. If the captain asked for something else, call work with their request.";
+
+/** What the voice hears when the window holding the call did not answer its move in time. */
+export const MOVE_UNANSWERED_RESULT =
+  "Nothing moved: the screen did not answer. Say so in a few words and offer to try again.";
 
 /** What a voice hears when it marks one request twice: there is one result, and it comes once. */
 export const ALREADY_UNDER_WAY =
@@ -110,17 +202,19 @@ export function coversEarlier(result: string): string {
 export const CARD_GOES_ON = "(The card goes on past here; you were not given the rest.)";
 
 /**
- * The card in front as the voice reads it: its title, words and choices.
+ * The card in front as the voice reads it: its title, version, words and
+ * choices. The version changes whenever the card's author revises it;
  * `goesOn` says the words are only the card's first words.
  */
 export function cardNoteText(card: {
   title: string;
+  version?: string;
   words: string;
   choices: string[];
   goesOn?: boolean;
 }): string {
   const words = card.goesOn ? `${card.words} ${CARD_GOES_ON}`.trimStart() : card.words;
-  return `Title: "${card.title}". ${words}${card.choices.length ? ` Choices: ${card.choices.join(", ")}.` : " No choices; it is a note."}`;
+  return `Title: "${card.title}".${card.version ? ` Version: ${card.version}.` : ""} ${words}${card.choices.length ? ` Choices: ${card.choices.join(", ")}.` : " No choices; it is a note."}`;
 }
 
 /** The call's instructions with the card in front after them, which replaces any earlier one. */

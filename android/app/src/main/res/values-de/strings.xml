@@ -5143,6 +5143,7 @@
     <string name="refuseBrowserTabCannotBeFound">Der Tab „Browser“ zeigt ein Bild einer Seite, darum lassen sich seine Wörter nicht finden</string>
     <string name="refuseCallsAreNotInThisBuild">Anrufe sind in diesem Build nicht enthalten</string>
     <string name="refuseCardIsComingUp">Die Karte wird noch eingeblendet</string>
+    <string name="refuseCardScrollsNoFurther">Die Karte lässt sich in diese Richtung nicht weiter scrollen</string>
     <string name="refuseCloseTheOpenDialogFirst">Schließ zuerst den offenen Dialog</string>
     <string name="refuseCommandSearchIsOpen">Die Befehlssuche ist offen</string>
     <string name="refuseDevicesOn">Geräte ist auf %1$s</string>
@@ -5152,8 +5153,10 @@
     <string name="refuseFirstMateShownNow">Er wird gerade gezeigt</string>
     <string name="refuseInfinitaryCouldNotConfirmHowThisCopy">Infinitary konnte nicht bestätigen, wie diese Kopie installiert wurde</string>
     <string name="refuseNoCallIsOn">Es läuft kein Anruf</string>
+    <string name="refuseNoCardIsPutAside">Keine Karte ist beiseitegelegt</string>
     <string name="refuseNoCardIsShown">Es wird keine Karte angezeigt</string>
     <string name="refuseNoCardIsShownOrPutAside">Keine Karte wird angezeigt oder liegt beiseite</string>
+    <string name="refuseNoCardMatches">Kein Kartentitel passt zu „%1$s“</string>
     <string name="refuseNoCardThreadIsReadAboveIts">Kein Kartenverlauf ist oberhalb seiner neuesten Nachricht gelesen</string>
     <string name="refuseNoCardsAreOpen">Keine Karten sind offen</string>
     <string name="refuseNoMessageToRevert">Keine Nachricht zum Zurücknehmen: Sie ist älter als eine Minute oder schon zurückgenommen</string>
@@ -5166,6 +5169,7 @@
     <string name="refuseNothingIsBeingFound">In dieser Karte wird gerade nichts gesucht</string>
     <string name="refuseOnlyOneFirstMate">Hier gibt es nur einen ersten Offizier</string>
     <string name="refuseRunbooksFolderOn">Dein Leitfäden-Ordner ist auf %1$s</string>
+    <string name="refuseSayWhichCard">Sag, welche Karte gezeigt werden soll</string>
     <string name="refuseSecretsIsNotInThisBuild">Geheimnisse ist in diesem Build nicht enthalten</string>
     <string name="refuseSecretsTab">Geheimnisse</string>
     <string name="refuseSettingsIsAlreadyOpen">Die Einstellungen sind schon offen</string>

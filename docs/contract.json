@@ -80125,6 +80125,97 @@
         ]
       }
     },
+    "inf:call:moved": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "ran": {
+                    "type": "boolean",
+                    "const": true
+                  },
+                  "cardId": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "from": {
+                    "type": "string",
+                    "enum": [
+                      "aside",
+                      "waiting",
+                      "held-back"
+                    ]
+                  }
+                },
+                "required": [
+                  "ran",
+                  "cardId"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "ran": {
+                    "type": "boolean",
+                    "const": false
+                  },
+                  "refusal": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 300
+                  }
+                },
+                "required": [
+                  "ran",
+                  "refusal"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          }
+        ],
+        "items": false,
+        "minItems": 3,
+        "maxItems": 3
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "const": true
+          }
+        },
+        "required": [
+          "ok"
+        ]
+      }
+    },
     "inf:call:end": {
       "effect": "change",
       "reach": "views",
@@ -191612,6 +191703,57 @@
               "kind",
               "callId",
               "open"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "move"
+              },
+              "callId": {
+                "type": "string"
+              },
+              "moveId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "move": {
+                "type": "string",
+                "enum": [
+                  "cards.next",
+                  "cards.previous",
+                  "cards.next-new",
+                  "cards.go-to",
+                  "message.scroll-card-down",
+                  "message.scroll-card-up",
+                  "cards.maximize",
+                  "cards.thread",
+                  "cards.show-info",
+                  "cards.show-timeline",
+                  "cards.show-cards",
+                  "cards.show-files",
+                  "cards.show-activity",
+                  "cards.show-crewmate",
+                  "cards.show-browser",
+                  "cards.next-tab",
+                  "cards.previous-tab",
+                  "cards.minimize",
+                  "cards.minimize-all"
+                ]
+              },
+              "card": {
+                "type": "string",
+                "maxLength": 200
+              }
+            },
+            "required": [
+              "kind",
+              "callId",
+              "moveId",
+              "move"
             ]
           }
         ]

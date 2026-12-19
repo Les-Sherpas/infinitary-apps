@@ -4950,6 +4950,7 @@
     <string name="refuseBrowserTabCannotBeFound">ブラウザタブはページの画像なので、その言葉は検索できません</string>
     <string name="refuseCallsAreNotInThisBuild">このビルドには通話がありません</string>
     <string name="refuseCardIsComingUp">カードはまだ表示中です</string>
+    <string name="refuseCardScrollsNoFurther">カードはその方向にこれ以上スクロールできません</string>
     <string name="refuseCloseTheOpenDialogFirst">開いているダイアログを先に閉じてください</string>
     <string name="refuseCommandSearchIsOpen">コマンド検索が開いています</string>
     <string name="refuseDevicesOn">デバイスは %1$s にあります</string>
@@ -4959,8 +4960,10 @@
     <string name="refuseFirstMateShownNow">すでに表示中です</string>
     <string name="refuseInfinitaryCouldNotConfirmHowThisCopy">Infinitary はこのコピーのインストール方法を確認できませんでした</string>
     <string name="refuseNoCallIsOn">通話中ではありません</string>
+    <string name="refuseNoCardIsPutAside">脇に置いたカードはありません</string>
     <string name="refuseNoCardIsShown">カードが表示されていません</string>
     <string name="refuseNoCardIsShownOrPutAside">表示中のカードも脇に置いたカードもありません</string>
+    <string name="refuseNoCardMatches">「%1$s」に一致するタイトルのカードはありません</string>
     <string name="refuseNoCardThreadIsReadAboveIts">最新メッセージより上を読んでいるカードのスレッドはありません</string>
     <string name="refuseNoCardsAreOpen">開いているカードはありません</string>
     <string name="refuseNoMessageToRevert">取り消せるメッセージがありません。送信から 1 分を過ぎたか、すでに取り消しています</string>
@@ -4973,6 +4976,7 @@
     <string name="refuseNothingIsBeingFound">このカードでは何も検索していません</string>
     <string name="refuseOnlyOneFirstMate">ここにある一等航海士は1人だけです</string>
     <string name="refuseRunbooksFolderOn">ランブックのフォルダは %1$s にあります</string>
+    <string name="refuseSayWhichCard">どのカードを表示するか言ってください</string>
     <string name="refuseSecretsIsNotInThisBuild">このビルドにはシークレットがありません</string>
     <string name="refuseSecretsTab">シークレット</string>
     <string name="refuseSettingsIsAlreadyOpen">設定はすでに開いています</string>

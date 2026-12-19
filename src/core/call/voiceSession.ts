@@ -31,6 +31,12 @@ export type VoiceEvents = {
   said(text: string): void;
   /** The voice asked for work: one request, in the captain's words. */
   work(call: { id: string; request: string }): void;
+  /**
+   * The voice pressed a move on the card stack (`VoiceSetup.tools`' press):
+   * `move` is the command's id as the voice said it, `card` the title words
+   * Go to a card looks for. Only a call whose setup offers press hears one.
+   */
+  press?(call: { id: string; move: string; card?: string }): void;
   /** What a response cost, as the provider reported it. */
   usage(usage: VoiceUsage): void;
   /** The provider ended the session, or it failed. */
@@ -96,10 +102,63 @@ export type VoiceSession = {
   close(): void;
 };
 
-/** What a session opens with: the instructions and tool, or `marking` alone. */
+/**
+ * One tool a voice may call. `work` takes the captain's `request`; `press`
+ * takes a `move` and, for Go to a card, the `card`'s title words. Each
+ * argument is a string; `options` lists the only values it takes.
+ */
+export type VoiceTool = {
+  kind: "work" | "press";
+  name: string;
+  description: string;
+  parameters: Readonly<
+    Record<string, { description: string; options?: readonly string[]; optional?: true }>
+  >;
+};
+
+/**
+ * A tool's arguments as a JSON schema. Gemini names the types in capitals
+ * and refuses the lowercase names the others take.
+ */
+export function toolParameters(tool: VoiceTool, capitals = false): Record<string, unknown> {
+  const properties: Record<string, unknown> = {};
+  for (const [name, parameter] of Object.entries(tool.parameters))
+    properties[name] = {
+      type: capitals ? "STRING" : "string",
+      description: parameter.description,
+      ...(parameter.options ? { enum: [...parameter.options] } : {}),
+    };
+  return {
+    type: capitals ? "OBJECT" : "object",
+    properties,
+    required: Object.entries(tool.parameters)
+      .filter(([, parameter]) => !parameter.optional)
+      .map(([name]) => name),
+  };
+}
+
+/**
+ * Tells the call what the voice called: a press when it named the setup's
+ * press tool, otherwise work, as a call with one tool always took any call.
+ */
+export function toolCalled(
+  setup: Pick<VoiceSetup, "tools">,
+  events: Pick<VoiceEvents, "work" | "press">,
+  call: { id: string; name?: unknown; args: Record<string, unknown> | undefined },
+): void {
+  const text = (key: string) => (typeof call.args?.[key] === "string" ? call.args[key] : "");
+  const tool = setup.tools.find((candidate) => candidate.name === call.name);
+  if (tool?.kind === "press" && events.press) {
+    const card = text("card").trim();
+    events.press({ id: call.id, move: text("move"), ...(card ? { card } : {}) });
+  } else events.work({ id: call.id, request: text("request") });
+}
+
+/** What a session opens with: the instructions and tools, or `marking` alone. */
 export type VoiceSetup = {
   instructions: string;
-  tool: { name: string; description: string; parameter: string };
+  /** Work first; a call whose window runs no move offers work alone. */
+  tools: readonly VoiceTool[];
   /** The instructions for a voice that calls no tool and marks when it needs work instead, as GPT-Live does. */
   marking: string;
   /**
@@ -205,8 +264,8 @@ export class VoiceUnreachable extends Error {}
  */
 export type RealtimeDialect = {
   inputRate: typeof VOICE_INPUT_RATE | 24_000;
-  first(tool: Record<string, unknown>): Record<string, unknown>;
-  later(tool: Record<string, unknown>): Record<string, unknown>;
+  first(tools: readonly Record<string, unknown>[]): Record<string, unknown>;
+  later(tools: readonly Record<string, unknown>[]): Record<string, unknown>;
   /**
    * How a new session is told what was said when it resumes nothing: as
    * conversation items, or in its instructions for a voice that reads no
@@ -218,14 +277,14 @@ export type RealtimeDialect = {
 /** The rate the window captures speech at, 16-bit mono. */
 export const VOICE_INPUT_RATE = 16_000;
 
-const grokSession = (tool: Record<string, unknown>) => ({
+const grokSession = (tools: readonly Record<string, unknown>[]) => ({
   voice: "eve",
   turn_detection: { type: "server_vad" },
   audio: {
     input: { format: { type: "audio/pcm", rate: VOICE_INPUT_RATE } },
     output: { format: { type: "audio/pcm", rate: 24_000 } },
   },
-  tools: [tool],
+  tools,
 });
 
 /** Grok Voice through OpenRouter, which passes no resumption on to xAI. */
@@ -242,8 +301,8 @@ export const GROK_REALTIME: RealtimeDialect = {
  */
 export const XAI_REALTIME: RealtimeDialect = {
   ...GROK_REALTIME,
-  first: (tool) => ({ ...grokSession(tool), resumption: { enabled: true } }),
-  later: (tool) => ({ ...grokSession(tool), resumption: { enabled: true } }),
+  first: (tools) => ({ ...grokSession(tools), resumption: { enabled: true } }),
+  later: (tools) => ({ ...grokSession(tools), resumption: { enabled: true } }),
 };
 
 /**
@@ -252,7 +311,7 @@ export const XAI_REALTIME: RealtimeDialect = {
  */
 export const OPENAI_REALTIME: RealtimeDialect = {
   inputRate: 24_000,
-  first: (tool) => ({
+  first: (tools) => ({
     type: "realtime",
     output_modalities: ["audio"],
     audio: {
@@ -263,7 +322,7 @@ export const OPENAI_REALTIME: RealtimeDialect = {
       },
       output: { format: { type: "audio/pcm", rate: 24_000 }, voice: "marin" },
     },
-    tools: [tool],
+    tools,
   }),
   later: () => ({ type: "realtime" }),
   retell: "items",
@@ -316,16 +375,12 @@ export async function openRealtimeVoice(input: {
     dialect.retell === "instructions"
       ? retoldInstructions(input.setup.instructions, retold)
       : input.setup.instructions;
-  const tool = {
+  const tools = input.setup.tools.map((tool) => ({
     type: "function",
-    name: input.setup.tool.name,
-    description: input.setup.tool.description,
-    parameters: {
-      type: "object",
-      properties: { request: { type: "string", description: input.setup.tool.parameter } },
-      required: ["request"],
-    },
-  };
+    name: tool.name,
+    description: tool.description,
+    parameters: toolParameters(tool),
+  }));
   const update = (fields: Record<string, unknown>, instructions: string) => ({
     type: "session.update",
     session: { ...fields, instructions },
@@ -351,7 +406,7 @@ export async function openRealtimeVoice(input: {
       socket.send(
         JSON.stringify(
           update(
-            dialect.first(tool),
+            dialect.first(tools),
             carry ? cardInstructions(instructions, carry.card) : instructions,
           ),
         ),
@@ -425,9 +480,8 @@ export async function openRealtimeVoice(input: {
         break;
       case "response.function_call_arguments.done": {
         const args = parse(typeof message.arguments === "string" ? message.arguments : "{}");
-        const request = typeof args?.request === "string" ? args.request : "";
         if (typeof message.call_id === "string")
-          input.events.work({ id: message.call_id, request });
+          toolCalled(input.setup, input.events, { id: message.call_id, name: message.name, args });
         break;
       }
       case "error": {
@@ -476,7 +530,7 @@ export async function openRealtimeVoice(input: {
     },
     setCard(note) {
       // Grok reads no conversation item as context, so the card rides the instructions.
-      send(update(dialect.later(tool), cardInstructions(instructions, note)));
+      send(update(dialect.later(tools), cardInstructions(instructions, note)));
     },
     sendResult(id, result, speak) {
       ask(
@@ -579,20 +633,12 @@ export async function openGeminiVoice(input: {
             systemInstruction: { parts: [{ text: instructions }] },
             tools: [
               {
-                functionDeclarations: [
-                  {
-                    name: input.setup.tool.name,
-                    description: input.setup.tool.description,
-                    parameters: {
-                      type: "OBJECT",
-                      properties: {
-                        request: { type: "STRING", description: input.setup.tool.parameter },
-                      },
-                      required: ["request"],
-                    },
-                    behavior: "NON_BLOCKING",
-                  },
-                ],
+                functionDeclarations: input.setup.tools.map((tool) => ({
+                  name: tool.name,
+                  description: tool.description,
+                  parameters: toolParameters(tool, true),
+                  behavior: "NON_BLOCKING",
+                })),
               },
             ],
             inputAudioTranscription: {},
@@ -610,6 +656,8 @@ export async function openGeminiVoice(input: {
   const send = (message: unknown) => {
     if (!closed && socket.readyState === WebSocket.OPEN) socket.send(JSON.stringify(message));
   };
+  // Gemini takes a result only under the name of the function that asked for it.
+  const named = new Map<string, string>();
   socket.on("message", (data) => {
     const message = parse(data);
     if (!message) return;
@@ -633,12 +681,10 @@ export async function openGeminiVoice(input: {
     }
     const calls = (message.toolCall as { functionCalls?: unknown[] } | undefined)?.functionCalls;
     for (const call of calls ?? []) {
-      const typed = call as { id?: unknown; args?: { request?: unknown } };
-      if (typeof typed.id === "string")
-        input.events.work({
-          id: typed.id,
-          request: typeof typed.args?.request === "string" ? typed.args.request : "",
-        });
+      const typed = call as { id?: unknown; name?: unknown; args?: Record<string, unknown> };
+      if (typeof typed.id !== "string") continue;
+      if (typeof typed.name === "string") named.set(typed.id, typed.name);
+      toolCalled(input.setup, input.events, { id: typed.id, name: typed.name, args: typed.args });
     }
     const resumption = message.sessionResumptionUpdate as
       | { newHandle?: unknown; resumable?: unknown }
@@ -705,7 +751,7 @@ export async function openGeminiVoice(input: {
           functionResponses: [
             {
               id,
-              name: input.setup.tool.name,
+              name: named.get(id) ?? input.setup.tools[0]?.name,
               response: { result, scheduling: speak ? "WHEN_IDLE" : "SILENT" },
             },
           ],

@@ -590,6 +590,7 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
   ],
   "inf:call:audio": ["window", "The person's speech on a call, from this window's microphone"],
   "inf:call:card": ["window", "The card in front of the person on a call, as this window shows it"],
+  "inf:call:moved": ["window", "What this window's run of a call's move on its card stack came to"],
   "inf:call:end": ["window", "Hangs up the call this window started"],
   "inf:settings:live-voice:set": [
     "consent",

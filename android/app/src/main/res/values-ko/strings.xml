@@ -4950,6 +4950,7 @@
     <string name="refuseBrowserTabCannotBeFound">브라우저 탭은 페이지의 그림이라 그 안의 단어는 찾을 수 없어요</string>
     <string name="refuseCallsAreNotInThisBuild">이 빌드에는 통화가 없어요</string>
     <string name="refuseCardIsComingUp">카드가 아직 나타나는 중이에요</string>
+    <string name="refuseCardScrollsNoFurther">카드가 그 방향으로 더 스크롤되지 않아요</string>
     <string name="refuseCloseTheOpenDialogFirst">열린 대화상자를 먼저 닫으세요</string>
     <string name="refuseCommandSearchIsOpen">명령 검색이 열려 있어요</string>
     <string name="refuseDevicesOn">기기는 %1$s에 있어요</string>
@@ -4959,8 +4960,10 @@
     <string name="refuseFirstMateShownNow">지금 표시 중이에요</string>
     <string name="refuseInfinitaryCouldNotConfirmHowThisCopy">Infinitary가 이 사본의 설치 방식을 확인하지 못했어요</string>
     <string name="refuseNoCallIsOn">통화 중이 아니에요</string>
+    <string name="refuseNoCardIsPutAside">치워 둔 카드가 없어요</string>
     <string name="refuseNoCardIsShown">표시된 카드가 없어요</string>
     <string name="refuseNoCardIsShownOrPutAside">표시된 카드도 치워 둔 카드도 없어요</string>
+    <string name="refuseNoCardMatches">제목이 “%1$s”와 맞는 카드가 없어요</string>
     <string name="refuseNoCardThreadIsReadAboveIts">최신 메시지보다 위를 읽고 있는 카드 스레드가 없어요</string>
     <string name="refuseNoCardsAreOpen">열린 카드가 없습니다</string>
     <string name="refuseNoMessageToRevert">되돌릴 메시지가 없어요. 1분이 지났거나 이미 되돌렸어요</string>
@@ -4973,6 +4976,7 @@
     <string name="refuseNothingIsBeingFound">이 카드에서 찾고 있는 것이 없어요</string>
     <string name="refuseOnlyOneFirstMate">여기에는 일등항해사가 한 명뿐이에요</string>
     <string name="refuseRunbooksFolderOn">런북 폴더는 %1$s에 있어요</string>
+    <string name="refuseSayWhichCard">어떤 카드를 보여 줄지 말해 주세요</string>
     <string name="refuseSecretsIsNotInThisBuild">이 빌드에는 비밀 정보가 없어요</string>
     <string name="refuseSecretsTab">비밀 정보</string>
     <string name="refuseSettingsIsAlreadyOpen">설정이 이미 열려 있어요</string>

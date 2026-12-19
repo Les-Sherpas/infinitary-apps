@@ -4368,6 +4368,7 @@
 "refuseBrowserTabCannotBeFound" = "La pestaña Navegador muestra una imagen de una página, así que sus palabras no se pueden buscar";
 "refuseCallsAreNotInThisBuild" = "Las llamadas no están en esta compilación";
 "refuseCardIsComingUp" = "La tarjeta aún está apareciendo";
+"refuseCardScrollsNoFurther" = "La tarjeta no se desplaza más en esa dirección";
 "refuseCloseTheOpenDialogFirst" = "Primero cierra el cuadro de diálogo abierto";
 "refuseCommandSearchIsOpen" = "La búsqueda de comandos está abierta";
 "refuseDevicesOn" = "Dispositivos está en %1$@";
@@ -4377,8 +4378,10 @@
 "refuseFirstMateShownNow" = "Ya se muestra";
 "refuseInfinitaryCouldNotConfirmHowThisCopy" = "Infinitary no pudo confirmar cómo se instaló esta copia";
 "refuseNoCallIsOn" = "No hay ninguna llamada en curso";
+"refuseNoCardIsPutAside" = "No hay ninguna tarjeta apartada";
 "refuseNoCardIsShown" = "No se muestra ninguna tarjeta";
 "refuseNoCardIsShownOrPutAside" = "No se muestra ni está apartada ninguna tarjeta";
+"refuseNoCardMatches" = "Ningún título de tarjeta coincide con «%1$@»";
 "refuseNoCardThreadIsReadAboveIts" = "Ningún hilo de tarjeta está leído por encima de su último mensaje";
 "refuseNoCardsAreOpen" = "No hay tarjetas abiertas";
 "refuseNoMessageToRevert" = "No hay mensaje que revertir: tiene más de un minuto o ya se revirtió";
@@ -4391,6 +4394,7 @@
 "refuseNothingIsBeingFound" = "No se está buscando nada en esta tarjeta";
 "refuseOnlyOneFirstMate" = "Aquí solo hay un primer oficial";
 "refuseRunbooksFolderOn" = "Tu carpeta de manuales está en %1$@";
+"refuseSayWhichCard" = "Di qué tarjeta mostrar";
 "refuseSecretsIsNotInThisBuild" = "Secretos no está en esta compilación";
 "refuseSecretsTab" = "Secretos";
 "refuseSettingsIsAlreadyOpen" = "Configuración ya está abierta";
