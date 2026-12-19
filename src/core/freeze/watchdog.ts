@@ -9,12 +9,6 @@ import { isAlphaVersion } from "@shared/semver";
  * script of any size comes from.
  */
 
-/**
- * The longest the watchdog goes between looks at the heartbeat. It also looks
- * at the moment a silence would reach the line, so it notices a stall at the
- * line rather than up to this much past it.
- */
-const WATCH_MS = 20;
 /** How long the watchdog waits for a call path after the stall ended before writing the line without one. */
 const LATE_NAMES_MS = 1_000;
 /**
@@ -53,12 +47,14 @@ export function isFreezeRecorderEnabled(build: {
  * which the main thread waits on (`armWatchdog`). It watches, and sets no
  * timer, only once the recorder hands it its record (`{ record }`), then
  * reads the main thread's heartbeats, each stamped on the process's monotonic
- * clock and carrying `process.threadCpuUsage()`. The main thread also keeps
- * its newest stamp in memory the two threads share, so the watchdog reads how
- * long the main thread has been silent even before it has handled every
- * heartbeat sent. On
- * a silence that reaches the line it asks the main thread once for its call
- * path. The main thread answers
+ * clock. The main thread keeps its newest stamp in memory the two threads
+ * share, so the watchdog reads how long the main thread has been silent with
+ * no message. The main thread posts a heartbeat only when it ends a silence
+ * near the line, carries a changed window state or is its first, with
+ * `process.threadCpuUsage()`, the step runs since the heartbeat before it and
+ * that heartbeat's readings. The watchdog looks when a silence would reach
+ * the line, and on a silence that reaches it asks the main thread once for
+ * its call path. The main thread answers
  * where it is running, reading its stack frames and nothing else: a
  * debugger pause, which this used, read every frame's scopes on the main
  * thread and added tens of milliseconds to the stall it named (INF-4535).
@@ -77,9 +73,9 @@ export function isFreezeRecorderEnabled(build: {
  * time the computer slept, seen as its wall clock running on past the
  * monotonic one, which stops in sleep, and the newest reading of the whole
  * computer's memory pressure and swap, read here every few seconds and again
- * as each stall begins. A gap through which the
- * watchdog itself did not run for the line, its own work aside, is the whole
- * process or computer pausing, such as for sleep, and is no freeze.
+ * as each stall begins. A watchdog look that came the line or more past its
+ * due time, its own work aside, means the whole process or computer paused,
+ * such as for sleep, and the main thread's silence until then is no freeze.
  */
 const WATCHDOG_SOURCE = String.raw`
 const { parentPort, workerData } = require("node:worker_threads");
@@ -88,7 +84,7 @@ const fs = require("node:fs");
 const os = require("node:os");
 const { randomUUID } = require("node:crypto");
 const { execFile } = require("node:child_process");
-const { watchMs, lateMs, systemMs, armed } = workerData;
+const { lateMs, systemMs, armed } = workerData;
 
 // Milliseconds on the process's monotonic clock, which every thread reads
 // alike and which stops while the computer sleeps. The main thread stamps
@@ -142,23 +138,16 @@ let lines = [];
 // Each kept line's incident identity, or null for a legacy line, so a rewrite
 // finds an incident's line without parsing every kept one.
 let ids = [];
-// The newest heartbeat handled: its stamp and what it said.
-let beatAt = 0;
-let beatCpu = null;
-let beatProbe = null;
-let beatTaskWrites = null;
+// Whether a heartbeat was handled. The main thread posts one only when it
+// ends a silence near the line, carries a changed window state, or is the
+// first; it keeps the newest one's stamp, speed probe and fastest probe in
+// the memory the two threads share (BEAT_SLOT).
+let beatHeard = false;
 let fastestProbe = null;
 let windowState = null;
 // The minute pass's step running and the steps whose work is unsettled, as
 // the main thread last said (./passSteps.ts), and its pass record.
 let stepMark = null;
-// The steps that ended since the last heartbeat, each with its own time less
-// that of the steps inside it: a stall's are those ended before the beat
-// that ends it.
-let ranSinceBeat = [];
-// The step mark as it stood at the newest heartbeat handled, for a gap seen
-// only at its end.
-let beatStep = null;
 let passLines = null;
 let passWriting = Promise.resolve();
 let tickAt = monoNow();
@@ -166,10 +155,6 @@ let tickWall = Date.now();
 // The newest time the computer slept: the wall clock ran on while the
 // monotonic one, which stops while the computer sleeps, did not.
 let lastSleep = null;
-// The process's page faults, resident memory, file system reads and
-// voluntary context switches at the last heartbeat, read here, since all are
-// the whole process's, to see memory paged back in and the disk waited on.
-let beatMemory = null;
 let stall = null;
 let capturing = null;
 // The whole computer's memory state, newest first read (./systemMemory.ts).
@@ -179,8 +164,9 @@ let systemReading = false;
 let processScheduling = null;
 let schedulingReading = false;
 // When the watchdog last ran, a look or a message, and the time its own work
-// had taken in all by then.
+// had taken in all by then, and when its next look was due.
 let lookAt = monoNow();
+let dueAt = lookAt;
 let ownMs = 0;
 let lookOwnMs = 0;
 let owning = false;
@@ -190,9 +176,14 @@ let pausedAt = 0;
 
 const cpuOf = (usage) => usage.user + usage.system;
 
+// Where the main thread keeps its newest heartbeat's readings in the memory
+// the two threads share (./freezeRecorder.ts).
+const BEAT_SLOT = { at: 0, probeNs: 1, fastestNs: 2 };
+const beatSlot = (slot) => Atomics.load(record.beatClock, slot);
+
 // The newest heartbeat's stamp, read from the memory the main thread writes
-// it to, so a heartbeat still waiting in this thread's messages counts.
-const heard = () => msOf(Atomics.load(record.beatClock, 0));
+// it to, so a heartbeat it posted no message for counts.
+const heard = () => msOf(beatSlot(BEAT_SLOT.at));
 
 // The wall time of a stamp, for labels only.
 const wallAt = (stamp) => new Date(Date.now() - (monoNow() - stamp)).toISOString();
@@ -214,8 +205,11 @@ function own(work) {
 // A watchdog that went the line without running, its own work aside, was
 // paused with the whole process or computer, such as for sleep, so the main
 // thread's silence until now is no freeze. A stall already noticed goes on.
+// Only time past its due look counts: it sleeps up to the line on purpose
+// between looks, and a look a millisecond late would otherwise read as a
+// pause and restart the silence it measures.
 function look(now) {
-  const away = now - lookAt - (ownMs - lookOwnMs);
+  const away = now - Math.max(lookAt, dueAt) - (ownMs - lookOwnMs);
   lookAt = now;
   lookOwnMs = ownMs;
   if (record !== null && !stall && away >= record.thresholdMs) pausedAt = now;
@@ -231,15 +225,12 @@ function stepOf(mark) {
   return step;
 }
 
-function memoryNow() {
-  const usage = process.resourceUsage();
-  return {
-    major: usage.majorPageFault,
-    minor: usage.minorPageFault,
-    rss: process.memoryUsage.rss(),
-    fsRead: usage.fsRead,
-    voluntary: usage.voluntaryContextSwitches,
-  };
+// The readings of the heartbeat before this one, as the main thread took them.
+function readingsBefore(target, before) {
+  target.cpuBefore = before.cpu;
+  target.probeBefore = Math.round(before.probeNs);
+  if (typeof before.taskWrites === "number") target.taskWritesBefore = before.taskWrites;
+  target.memoryBefore = before.memory;
 }
 
 const SIZE_UNIT = { K: 1024, M: 1024 * 1024, G: 1024 * 1024 * 1024 };
@@ -553,8 +544,8 @@ function end(done, at, message, probe) {
   done.cpuAfter = message.cpu;
   // The collections the main thread ran since its heartbeat before the stall.
   if (message.gc) done.gc = message.gc;
-  done.ran = ranOf(ranSinceBeat);
-  done.memoryAfter = memoryNow();
+  done.ran = ranOf(Array.isArray(message.ran) ? message.ran : []);
+  done.memoryAfter = message.memory;
   if (typeof message.taskWrites === "number" && done.taskWritesBefore !== undefined) {
     done.taskWrites = Math.max(0, message.taskWrites - done.taskWritesBefore);
   }
@@ -587,25 +578,22 @@ parentPort.on("message", (message) => {
       }
     });
     parentPort.postMessage({ recovered: true });
-    // Defer initial subprocess reads so the queued first heartbeat captures baseline RSS before uv_spawn.
-    setImmediate(() => {
-      readSystem();
-      readScheduling();
-    });
+    readSystem();
+    readScheduling();
     setInterval(() => { readSystem(); readScheduling(); }, systemMs);
     // The watch starts with the record, never at arming: a watchdog armed in
     // a program whose recorder never takes it would otherwise wake that
-    // program every watchMs for as long as it runs. A sleep before the record
+    // program every line's length for as long as it runs. A sleep before the record
     // is no stall's, so the first look measures from here.
     tickAt = monoNow();
     tickWall = Date.now();
-    setTimeout(watch, watchMs);
+    dueAt = tickAt + record.thresholdMs;
+    setTimeout(watch, record.thresholdMs);
     return;
   }
   // A step mark or a finished pass is not a heartbeat.
   if (message.steps) {
     stepMark = message.steps;
-    if (message.ran) ranSinceBeat.push(message.ran);
     return;
   }
   if (message.pass) {
@@ -614,45 +602,37 @@ parentPort.on("message", (message) => {
   }
   const at = msOf(message.at);
   const probe = typeof message.probeNs === "number" ? Math.round(message.probeNs) : null;
-  const taskWrites = typeof message.taskWrites === "number" ? message.taskWrites : null;
-  if (probe !== null && (fastestProbe === null || probe < fastestProbe)) fastestProbe = probe;
+  if (typeof message.fastestNs === "number") fastestProbe = Math.round(message.fastestNs);
+  const before = message.before && typeof message.before.at === "bigint" ? message.before : null;
   if (stall && at <= stall.startedAt) {
-    // A heartbeat from before the stall, handled only now: the readings
-    // before the stall are its.
-    stall.cpuBefore = message.cpu;
-    if (probe !== null) stall.probeBefore = probe;
-    if (taskWrites !== null) stall.taskWritesBefore = taskWrites;
+    // A heartbeat from before the stall, handled only now, ends nothing: the
+    // stall's readings come from the heartbeat that ends it, which carries
+    // those of the one before it.
   } else if (stall) {
     const done = stall;
     stall = null;
+    if (before) readingsBefore(done, before);
     end(done, at, message, probe);
-  } else if (record && beatCpu !== null && at - Math.max(beatAt, pausedAt) >= record.thresholdMs) {
+  } else if (record && before && at - Math.max(msOf(before.at), pausedAt) >= record.thresholdMs) {
     // A gap the watchdog did not see while it lasted, being busy or looking
     // just before the line: complete at once, with what stood as it began.
-    const startedAt = Math.max(beatAt, pausedAt);
-    const done = { incidentId: randomUUID(), at: wallAt(startedAt), startedAt, cpuBefore: beatCpu };
+    const startedAt = Math.max(msOf(before.at), pausedAt);
+    const done = { incidentId: randomUUID(), at: wallAt(startedAt), startedAt };
     if (windowState) done.window = windowState;
-    if (beatProbe !== null) done.probeBefore = beatProbe;
-    if (beatTaskWrites !== null) done.taskWritesBefore = beatTaskWrites;
-    if (beatMemory) done.memoryBefore = beatMemory;
+    readingsBefore(done, before);
     const loadAvg = readLoadAvg();
     if (loadAvg) done.loadAvg = loadAvg;
-    const step = stepOf(beatStep);
+    const step = stepOf(before.step);
     if (step) done.step = step;
     end(done, at, message, probe);
   }
   if (message.window) windowState = message.window;
-  beatAt = at;
-  beatCpu = message.cpu;
-  beatProbe = probe;
-  if (taskWrites !== null) beatTaskWrites = taskWrites;
-  beatMemory = memoryNow();
-  beatStep = stepMark;
-  ranSinceBeat = [];
+  beatHeard = true;
 });
 
-// Looks at least every watchMs, and again the moment the main thread's
-// silence would reach the line.
+// Looks the moment the main thread's silence would reach the line, and at
+// least once each line's length, so a stall at rest costs one look per line
+// rather than one every few milliseconds.
 function watch() {
   const now = monoNow();
   const wall = Date.now();
@@ -663,22 +643,26 @@ function watch() {
   tickAt = now;
   tickWall = wall;
   look(now);
-  let next = watchMs;
-  if (record !== null && !stall && beatCpu !== null) {
+  let next = record.thresholdMs;
+  if (!stall && beatHeard) {
     const since = Math.max(heard(), pausedAt);
     const silentMs = now - since;
     if (silentMs >= record.thresholdMs) begin(since);
-    else next = Math.min(watchMs, Math.ceil(record.thresholdMs - silentMs));
+    else next = Math.ceil(record.thresholdMs - silentMs);
   }
+  dueAt = now + next;
   setTimeout(watch, next);
 }
 
 function begin(since) {
-  stall = { incidentId: randomUUID(), at: wallAt(since), startedAt: since, cpuBefore: beatCpu };
+  stall = { incidentId: randomUUID(), at: wallAt(since), startedAt: since };
   if (windowState) stall.window = windowState;
-  if (beatProbe !== null) stall.probeBefore = beatProbe;
-  if (beatTaskWrites !== null) stall.taskWritesBefore = beatTaskWrites;
-  if (beatMemory) stall.memoryBefore = beatMemory;
+  // The start notes the newest heartbeat's speed from the shared memory; the
+  // heartbeat that ends the stall carries every reading of the one before it,
+  // which the completion takes instead.
+  stall.probeBefore = Number(beatSlot(BEAT_SLOT.probeNs));
+  const fastest = Number(beatSlot(BEAT_SLOT.fastestNs));
+  if (fastest > 0) fastestProbe = fastest;
   const loadAvg = readLoadAvg();
   if (loadAvg) stall.loadAvg = loadAvg;
   const step = stepOf(stepMark);
@@ -707,7 +691,6 @@ function startWatchdog(wait: boolean): Worker | undefined {
     worker = new Worker(WATCHDOG_SOURCE, {
       eval: true,
       workerData: {
-        watchMs: WATCH_MS,
         lateMs: LATE_NAMES_MS,
         systemMs: SYSTEM_READING_MS,
         armed: state,
