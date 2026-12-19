@@ -83,7 +83,11 @@ type MergeRequestJson = {
   /** `opened`, `closed`, `locked` (GitLab is merging it) or `merged`. */
   state: string;
   sha?: string | null;
-  diff_refs?: { head_sha?: string | null } | null;
+  /**
+   * The merge request's newest diff version: its head, and `start_sha`, the
+   * target branch's head when GitLab made that version.
+   */
+  diff_refs?: { head_sha?: string | null; start_sha?: string | null } | null;
   draft?: boolean;
   work_in_progress?: boolean;
   detailed_merge_status?: string;
@@ -91,6 +95,10 @@ type MergeRequestJson = {
   has_conflicts?: boolean;
   merge_commit_sha?: string | null;
   squash_commit_sha?: string | null;
+  /** The merge request's own squash choice, which the project's squash setting may override. */
+  squash?: boolean;
+  /** Whether GitLab squashes it on merge, the project's squash setting taken into account. */
+  squash_on_merge?: boolean;
   merge_error?: string | null;
   /** The people asked to review it. */
   reviewers?: { username?: string }[];
@@ -601,7 +609,17 @@ export class GitLabForge implements Forge {
   async pull(number: number, options?: ForgePullOptions): Promise<ForgePull> {
     const request = await this.mergeRequest(number);
     const merged = request.state === "merged";
-    const mergedSha = request.merge_commit_sha ?? request.squash_commit_sha;
+    // A merge without squash under the fast-forward merge method writes no
+    // commit of its own, so GitLab names neither a merge nor a squash commit:
+    // the target branch went to the head itself. A squash with no commit
+    // named is never taken for one, since the commit it wrote is not the head.
+    const commit = request.merge_commit_sha ?? request.squash_commit_sha;
+    const head =
+      typeof request.sha === "string" && isFullCommitId(request.sha) ? request.sha : undefined;
+    const mergedSha =
+      commit || ((request.squash_on_merge ?? request.squash) === true ? undefined : head);
+    const mergedFrom =
+      mergedSha !== undefined && mergedSha === head ? fastForwardStart(request) : undefined;
     const readiness = readinessOf(request);
     const open = request.state === "opened" || request.state === "locked";
     // Only a merge request GitLab does not read clean may be held by a review.
@@ -636,6 +654,7 @@ export class GitLabForge implements Forge {
       state: request.state === "opened" || request.state === "locked" ? "open" : "closed",
       merged,
       ...(merged && mergedSha ? { mergedSha } : {}),
+      ...(merged && mergedFrom ? { mergedFrom } : {}),
       ...(request.updated_at ? { updatedAt: request.updated_at } : {}),
       headSha: headOf(request, this.place),
       base: request.target_branch,
@@ -990,6 +1009,24 @@ function headOf(request: MergeRequestJson, place: string): string {
     );
   }
   return head;
+}
+
+/**
+ * Where the target branch stood before a merge that moved it straight to the
+ * merge request's head, read from the diff version GitLab merged: GitLab
+ * merges only the head its newest version names, and a fast-forward needs the
+ * branch to still be an ancestor of that head, so every commit from the
+ * version's start to the head is the version's own (docs/forge.md, "GitLab
+ * merge requests"). Undefined when the answer names no such version.
+ */
+function fastForwardStart(answer: MergeRequestJson): string | undefined {
+  const start = answer.diff_refs?.start_sha;
+  return answer.diff_refs?.head_sha === answer.sha &&
+    typeof start === "string" &&
+    isFullCommitId(start) &&
+    start !== answer.sha
+    ? start
+    : undefined;
 }
 
 function unreadable(place: string, what: string): ForgeError {
