@@ -27,7 +27,7 @@ export function noteDroppedLinkMessage(data: unknown, why: string): void {
 export type FrameLinkSteps = {
   /** Whether the frame's card is the one the captain can act on now. */
   admitted: () => boolean;
-  /** Runs `then` once the frame holds the window's focus, else `otherwise` (`whenFrameHoldsFocus`). */
+  /** Runs `then` once the frame holds the window's focus, else `otherwise` (`whenFrameHeld`). */
   whenFocused: (then: () => void, otherwise: () => void) => void;
   focusedOn: () => string;
   /** The browser: `inf:app:open-external`. */

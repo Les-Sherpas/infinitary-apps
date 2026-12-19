@@ -52,7 +52,7 @@ import type {
   FrameInset,
   FrameMountSpec,
 } from "../plugins/frames/frameController";
-import { GESTURE_FOCUS_FRAMES, whenFrameHoldsFocus } from "../plugins/frames/frameFocus";
+import { whenFrameHeld } from "../plugins/frames/frameFocus";
 import { describeFocus, openFrameLink } from "../plugins/frames/frameLink";
 import {
   dismissEmptyAnnotation,
@@ -608,10 +608,12 @@ function cardFrameSpec(
     if (admitted()) props.onInteraction?.();
   };
   // A gesture that opens something over the window or in the browser, or
-  // moves the captain's focus, counts only from a frame that holds focus
-  // (../plugins/frames/frameFocus).
+  // moves the captain's focus, counts only from a frame that holds focus,
+  // asked as a panel's gesture is: the page first, then where Chromium keeps
+  // focus, since the page goes on naming a panel's frame the shell focused
+  // after the captain's click moved into this one (../plugins/frames/frameFocus).
   const fromCaptain = (then: () => void) => {
-    if (admitted()) whenFrameHoldsFocus(() => frameRef.current, then);
+    if (admitted()) whenFrameHeld(() => frameRef.current, then);
   };
   return {
     pluginId: "host",
@@ -652,8 +654,7 @@ function cardFrameSpec(
     onLink: (href) =>
       openFrameLink(href, {
         admitted,
-        whenFocused: (then, otherwise) =>
-          whenFrameHoldsFocus(() => frameRef.current, then, GESTURE_FOCUS_FRAMES, otherwise),
+        whenFocused: (then, otherwise) => whenFrameHeld(() => frameRef.current, then, otherwise),
         focusedOn: () => describeFocus(document.activeElement),
         open: (address) => window.infinitary.app.openExternal(address),
         onRefused: props.onRefusedLink,

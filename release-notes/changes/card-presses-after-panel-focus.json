@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "card-presses-after-panel-focus",
+      "kind": "fix",
+      "area": "cards",
+      "title": "Play, pictures and links on a card open on the first press after you used a side panel",
+      "body": "After you pressed a button in a side panel's header, such as Search in Tasks, or closed command search back into a panel, a press on a card's Play button, picture, link or task now opens it. Before, the press did nothing until you clicked somewhere else in the window first.",
+      "noPicture": "No view changes: the card's existing controls now respond to the first press.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
