@@ -54,10 +54,12 @@ function partsOf(
 ): NoteParts {
   const answers = new Map((draft?.answers ?? []).map((answer) => [answer.name, answer]));
   const questions = questionForms(card.body).map((question): CardNoteQuestion => {
+    // The draft keeps only the captain's own changes; an untouched question holds what the card opens with, as the window shows it.
     const answer = answers.get(question.name);
+    const opening = question.opening.map((option) => option.value);
     return {
       ...question,
-      ...(answer ? { picked: answer.values } : {}),
+      ...(answer ? { picked: answer.values } : opening.length > 0 ? { picked: opening } : {}),
       ...(answer?.written ? { written: answer.written } : {}),
     };
   });

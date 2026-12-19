@@ -296,7 +296,7 @@ export type CardNoteButton = {
 
 /** One question the card note names, with what its draft holds now. */
 export type CardNoteQuestion = QuestionForm & {
-  /** The values picked or typed now; absent while the card's draft holds no answer to it. */
+  /** The values picked or typed now: the draft's answer, else what the card opens with; absent when neither holds one. */
   picked?: string[];
   /** The words in its Something else row. */
   written?: string;

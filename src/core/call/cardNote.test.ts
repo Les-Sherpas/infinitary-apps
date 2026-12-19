@@ -81,6 +81,29 @@ describe("the card note a call gives the voice", () => {
     );
   });
 
+  it("gives a question the card opens answered its opening answer while the draft holds none", () => {
+    const card = cardSchema.parse({
+      id: "card-release-version",
+      title: "Confirm the release",
+      body: [
+        "<fieldset><legend>Release day</legend>",
+        '<label><input type="radio" name="day" value="tue"> Tuesday</label>',
+        '<label><input type="radio" name="day" value="thu" checked> Thursday</label></fieldset>',
+        '<p><label>Version <input name="version" value="2.4" required></label></p>',
+      ].join(""),
+      author: "crewmate",
+      meta: "Release",
+      priority: 1,
+      status: "ready",
+      createdAt: 1000,
+      actions: [{ id: "ship", label: "Ship it", default: true }],
+    });
+    expect(cardNote(card)).toContain(
+      'Questions: day (radio, "Release day"): tue "Tuesday", thu "Thursday"; picked thu; ' +
+        'version (text, "Version", required); now "2.4".',
+    );
+  });
+
   it("names the version, each button and question, and what the card's draft holds now", () => {
     const release = cardSchema.parse({
       id: "card-release-day",
