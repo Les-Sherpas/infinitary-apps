@@ -34,9 +34,10 @@ import { unknownOpenCardRefusal } from "@shared/refusalList";
 import { SECRET_BRING_CARD_WORDS } from "@shared/secretBring";
 import { SECRET_ASK_CARD_WORDS, SECRET_USE_CARD, secretRowsProblem } from "@shared/secrets";
 import type { TaskBrowserHandle } from "@shared/taskBrowser";
+import type { MarkedThrough } from "@shared/through";
 import { ACTION_VALUE_MAX_BYTES } from "../../shared/plugins/bridge";
 import { askedFromAView, askingViewLists } from "../askedFromAView";
-import { askedFromTheCommand, THROUGH_THE_COMMAND, throughNow } from "../askedFromTheCommand";
+import { throughNow } from "../askedFromTheCommand";
 import { keepFiles, keepImages } from "../attachments";
 import { browserPolicyResult, isOpenBrowser } from "../browser/browserPolicy";
 import type { BrowserReturned, BrowserSlotFree, PageUnanswered } from "../browser/taskBrowsers";
@@ -121,6 +122,12 @@ export class CardChoiceUnavailableError extends Error {
  * changed, and that the card now shows it, since the refusal holds or
  * redraws the card at once.
  */
+/** A choice the captain's own command or a call's voice made says so (INF-3898 piece 2). */
+function throughFact(): { through?: MarkedThrough } {
+  const through = throughNow();
+  return through ? { through } : {};
+}
+
 function mergeBehindRefusal(behind: MergeBehind | undefined): string {
   if (behind?.why === "earlier") return m.mergeRefusedEarlier();
   if (behind?.why === "unpushed") return m.mergeRefusedUnpushed();
@@ -189,9 +196,10 @@ export class CardActions {
       reply.attachedFiles,
     );
     // A window or the phone sends its card field whole and empties it. The
-    // captain's command sends words typed elsewhere, and a view that keeps no
-    // drafts sent a field of its own, so the field the draft keeps stays.
-    if (!askedFromTheCommand() && (!askedFromAView() || askingViewLists(CARD_DRAFTS_CHANGE)))
+    // captain's command sends words typed elsewhere, a call's voice words it
+    // heard, and a view that keeps no drafts sent a field of its own, so the
+    // field the draft keeps stays.
+    if (!throughNow() && (!askedFromAView() || askingViewLists(CARD_DRAFTS_CHANGE)))
       this.core.options.emptyCardField?.(thread.cardId);
     return thread;
   }
@@ -1307,7 +1315,7 @@ export class CardActions {
             ? { declinedStep: { waiting: this.waitingSteps(card.taskId) } }
             : {}),
           // A choice the captain's own command made says so (INF-3898 piece 2).
-          ...(source === "chrome" && throughNow() ? { through: THROUGH_THE_COMMAND } : {}),
+          ...(source === "chrome" ? throughFact() : {}),
           ...(source === "chrome" ? this.captainPlace() : {}),
         },
       };
@@ -1388,7 +1396,7 @@ export class CardActions {
         card: { id: card.id, title: card.title, ...(taskId ? { taskId } : {}) },
         choice,
         carriedOut: true,
-        ...(throughNow() ? { through: THROUGH_THE_COMMAND } : {}),
+        ...throughFact(),
         ...this.captainPlace(),
       },
     };
@@ -1424,7 +1432,7 @@ export class CardActions {
         choice,
         carriedOut: true,
         standing: { covers, project: { id: repoId, name }, sent: sent.outcome },
-        ...(throughNow() ? { through: THROUGH_THE_COMMAND } : {}),
+        ...throughFact(),
         ...this.captainPlace(),
       },
     };

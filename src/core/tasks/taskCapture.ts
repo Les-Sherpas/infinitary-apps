@@ -15,7 +15,7 @@ import type { ConversationPage, ConversationPageRequest } from "@shared/conversa
 import { reportSummary } from "@shared/feed";
 import type { LastTurn, LastTurnReply } from "@shared/lastTurn";
 import { savedTaskTitle } from "@shared/taskTitle";
-import { THROUGH_THE_COMMAND, throughNow } from "../askedFromTheCommand";
+import { messageThroughNow, THROUGH_THE_VOICE, throughNow } from "../askedFromTheCommand";
 import {
   type AskDelivery,
   type DeliveryEntry,
@@ -742,6 +742,7 @@ export class TaskCapture {
 
   /** A captain turn begins: the ask row exists before the agent runs. */
   openAsk(input: OpenAskInput): AskRecord {
+    const through = messageThroughNow();
     const record: AskRecord = {
       id: input.id,
       at: input.at ?? this.writer.now(),
@@ -768,8 +769,9 @@ export class TaskCapture {
       answeredAt: null,
       crewmateAskedAt: null,
       // A message the captain's own command sent says so (INF-3898 piece 2).
-      ...(throughNow() ? { through: THROUGH_THE_COMMAND } : {}),
-      ...(input.spoken ? { spoken: true as const } : {}),
+      ...(through ? { through } : {}),
+      // A call's voice answering a card says its words, like a message said on the call.
+      ...(input.spoken || throughNow() === THROUGH_THE_VOICE ? { spoken: true as const } : {}),
       ...(input.typedUnder ? { typedUnder: input.typedUnder } : {}),
       ...(input.correctionOf ? { correctionOf: input.correctionOf } : {}),
     };

@@ -13,6 +13,7 @@ import { recoverAtBoot, tellFirstmateJobEnd } from "./bootRecovery";
 import { startHomeBrowsers } from "./browser/homeBrowsers";
 import { openTaskChannel } from "./browser/homeTaskBrowsers";
 import { openHomeCalls } from "./call/homeCalls";
+import { homeVoiceCardHost } from "./call/homeCardActs";
 import { startHomeCardLinks } from "./cardLinks/homeCardLinks";
 import { readClaudeWorkSettings, resolvePlacedClaudePolicyFixture } from "./claude/claudeAccess";
 import { claudeCrewMode } from "./claude/claudePermissionMode";
@@ -882,7 +883,12 @@ export async function createServices(
     timeline,
     githubGateway,
   });
-  const cardDrafts = new CardDrafts(db, (draft) => emit("inf:cards:draft", draft));
+  // A call's voice reads the card in front with its picks, so a change to its draft reaches the call too.
+  let draftChanged = () => {};
+  const cardDrafts = new CardDrafts(db, (draft) => {
+    emit("inf:cards:draft", draft);
+    draftChanged();
+  });
   // The search services the person adds with their own keys and the routed search (docs/web-search.md).
   const { webSearchKeys, webSearch } = openHomeWebSearch({
     keys: integrationKeys,
@@ -1312,11 +1318,13 @@ export async function createServices(
     bindAccount: (accountId, providerId) => crewBinder.bindAccount(accountId, providerId),
     firstMate: () => firstmate,
     card: (cardId) => cardStore.get(cardId),
+    cardActs: homeVoiceCardHost({ supervisor, drafts: cardDrafts, tasks }),
     onEvent: eventSeam.listen,
     recordUsage,
     standIns,
   });
   sayOnCall = (askId, words) => calls.say(askId, words);
+  draftChanged = () => calls.cardsChanged();
   homeDevices.cardAdds.attach((wake) => firstmate.notifyOp(wake, "agent"));
   // Cards shared as links (docs/card-links.md): built, sealed and sent here, whichever window asked.
   const { cardLinks, cardLinkInput } = startHomeCardLinks({

@@ -51,6 +51,29 @@ export function cardConsents(
 }
 
 /**
+ * Whether the card's task keeps one of those consents on this button: a
+ * marked yes, or a live validation question's approval. Only the captain's
+ * own click presses such a button, never a call's voice (docs/live-voice.md).
+ */
+export function cardConsentOn(
+  delivery: TaskRecord["delivery"] | undefined,
+  cardId: string,
+  actionId: string,
+): boolean {
+  return Boolean(
+    delivery?.allowanceOffers?.some(
+      (offer) => offer.card === cardId && offer.action === actionId,
+    ) ||
+      delivery?.liveValidation?.permissions.some(
+        (permission) =>
+          permission.state === "requested" &&
+          permission.decision?.card === cardId &&
+          permission.decision.action === actionId,
+      ),
+  );
+}
+
+/**
  * What the app takes on the captain's behalf: the card's default action and
  * its proposals, and the setting it chose under.
  */

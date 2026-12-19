@@ -309,6 +309,7 @@ function RoundView({
         <CardTile card={round.card} onOpen={onOpen} />
         <You
           words={m.shellConversationChose({ label: round.label })}
+          spoken={round.spoken === true}
           sent={round.sent}
           files={round.files}
         />
@@ -320,7 +321,12 @@ function RoundView({
   return (
     <>
       <CardTile card={round.card} onOpen={onOpen} />
-      <You words={round.words ?? round.you} sent={round.sent} files={round.files} />
+      <You
+        words={round.words ?? round.you}
+        spoken={round.spoken === true}
+        sent={round.sent}
+        files={round.files}
+      />
       {answer ? (
         <Mate words={answer.text} who={answer.who} />
       ) : reply ? (

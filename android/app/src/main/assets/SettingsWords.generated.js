@@ -28136,6 +28136,8 @@ ${events}` : prompt;
   }
   const THROUGH_THE_COMMAND = "command";
   const throughSchema = literal(THROUGH_THE_COMMAND);
+  const THROUGH_THE_VOICE = "voice";
+  _enum([THROUGH_THE_COMMAND, THROUGH_THE_VOICE]);
   const lastTurnEligibilitySchema = _enum(["completed", "queued"]);
   const lastTurnReplySchema = object({
     text: string(),

@@ -18,7 +18,7 @@ import { formatTime } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import { hasNotTypingKeys } from "@shared/keyboard";
 import { questionSendKeyLabel } from "@shared/questionSend";
-import { CAPTAIN_COMMAND } from "@shared/through";
+import { CAPTAIN_COMMAND, THROUGH_THE_VOICE } from "@shared/through";
 import {
   type CSSProperties,
   type MouseEvent,
@@ -1356,7 +1356,9 @@ function Message({ message }: { message: CardMessage }) {
         ) : null}
         {message.who === "captain" && message.through ? (
           <span data-thread-through="" style={{ fontSize: "var(--text-xs)", color: "var(--fg-3)" }}>
-            {m.cardThreadFromCommand({ command: CAPTAIN_COMMAND })}
+            {message.through === THROUGH_THE_VOICE
+              ? m.uiCallSpoken()
+              : m.cardThreadFromCommand({ command: CAPTAIN_COMMAND })}
           </span>
         ) : null}
         {message.notes?.map((note, at) => (

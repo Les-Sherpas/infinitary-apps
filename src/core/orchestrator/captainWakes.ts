@@ -24,11 +24,11 @@ import {
 import { COMPUTER, HERE } from "@shared/deviceNames";
 import type { ProjectSetupOutcome, ProjectSetupRowOutcome } from "@shared/projectSetup";
 import { SAVED_SIGN_IN_FAILED_WORDS, UNKNOWN_OUTCOME_WORDS } from "@shared/taskBrowser";
-import type { Through } from "@shared/through";
+import type { MarkedThrough } from "@shared/through";
 import type { WriteAskOutcome } from "@shared/writeAsk";
 import { browserCommand } from "../browser/commandWords";
 import type { CaptainInputPlace } from "../devices/captainPlaces";
-import { FROM_THE_COMMAND } from "../integrations/commandWords";
+import { fromWords } from "../integrations/commandWords";
 import type { MessageFile } from "../overflow";
 import { appCardThreadPreamble } from "../prompts/appCardThread";
 import { browserSlotFreeWords } from "../prompts/browserSlotFree";
@@ -135,8 +135,8 @@ export type CaptainFacts =
        * had stopped, or it ended when the app quit.
        */
       browserGone?: "stopped" | "quit";
-      /** The choice came from the captain's own command, `infinitary-axi` (INF-3898 piece 2). */
-      through?: Through;
+      /** The choice came from the captain's own command, `infinitary-axi` (INF-3898 piece 2), or a call's voice. */
+      through?: MarkedThrough;
       /**
        * The app already carried out the choice - a merge, a discard, an app
        * card's own button - and its author hears nothing of what the card's
@@ -1028,7 +1028,7 @@ export const CAPTAIN_WORDS: KindWords<CaptainFacts> = {
       const about = `card "${facts.card.title}"${facts.card.id ? ` (${facts.card.id})` : ""}${facts.card.taskId ? ` on task ${facts.card.taskId}` : ""}`;
       return facts.source === "frame"
         ? `[fm-op] a script chose "${facts.choice.label}" (${facts.choice.id}) on ${about}.${valueText(facts.choice)}${answersText(facts.choice, facts.source)}`
-        : `[user]\n${facts.choice.label}\nChoice on ${about}${facts.through ? `, ${FROM_THE_COMMAND}` : ""}.${declined}${declinedStepText(facts.declinedStep)}${facts.carriedOut ? ` ${CARRIED_OUT_WORDS}` : ""}${standingText(facts)}${valueText(facts.choice)}${answersText(facts.choice)}${carriedText(facts.choice.carried, "firstmate")}`;
+        : `[user]\n${facts.choice.label}\nChoice on ${about}${facts.through ? `, ${fromWords(facts.through)}` : ""}.${declined}${declinedStepText(facts.declinedStep)}${facts.carriedOut ? ` ${CARRIED_OUT_WORDS}` : ""}${standingText(facts)}${valueText(facts.choice)}${answersText(facts.choice)}${carriedText(facts.choice.carried, "firstmate")}`;
     }
     if (facts.browserGone) return renderBrowserGone(facts);
     if (facts.automatic) return renderAutomaticChoice(facts, facts.automatic);

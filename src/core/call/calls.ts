@@ -2,9 +2,15 @@ import { randomUUID } from "node:crypto";
 import type { Card } from "@shared/cards";
 import type { FmEvent } from "@shared/events";
 import type { CallEnd, CallLive, CallMoved, CallStarted } from "@shared/liveVoice";
-import { isVoiceMove, type VoiceMove } from "@shared/voiceMoves";
+import { isVoiceCardAct, isVoiceMove, type VoiceCardAct, type VoiceMove } from "@shared/voiceMoves";
+import { asTheVoice } from "../askedFromTheCommand";
 import {
   CALL_SETUP,
+  CARD_ACT_REFUSALS,
+  CARD_REPLIED_RESULT,
+  cardActRefusedResult,
+  cardChangedResult,
+  cardPressedResult,
   MOVE_UNANSWERED_RESULT,
   MOVING_CALL_SETUP,
   movedResult,
@@ -15,7 +21,8 @@ import { CallBridge, type WorkResult } from "./callBridge";
 import { type CallTrace, type CallTraces, NO_TRACES } from "./callTrace";
 import { cardNoteOf } from "./cardNote";
 import { type LiveVoiceModels, NoVoice, type OpenedVoice } from "./liveVoiceModels";
-import type { VoiceEvents, VoiceUsage } from "./voiceSession";
+import { heldForClick, type VoiceCardHost, voiceCardAct } from "./voiceCardActs";
+import type { VoiceEvents, VoicePressArgs, VoiceUsage } from "./voiceSession";
 
 /**
  * A call with the first mate (docs/live-voice.md): the live voice model the
@@ -68,6 +75,12 @@ export type CallsOptions = {
     model: { provider: string; id: string };
     usage: VoiceUsage;
   }): void;
+  /**
+   * What the voice does on the card in front (`voiceCardActs.ts`): the card
+   * as the stage shows it, its draft and its press. Absent, the voice reads
+   * only the card's own fields and answers no card.
+   */
+  cardActs?: VoiceCardHost;
   workWaitMs?: number;
   moveWaitMs?: number;
   /** Where each call writes its start's trace (`callTrace.ts`); none when absent. */
@@ -237,8 +250,16 @@ export class Calls {
 
   /** Gives the voice the card in front when it or its version changed, or always at the start. */
   private show(call: Call, cardId: string | undefined, always = false): void {
-    const card = cardId ? this.options.card(cardId) : undefined;
-    const note = card ? cardNoteOf(card) : undefined;
+    const acts = this.options.cardActs;
+    const card = cardId ? (acts?.card(cardId) ?? this.options.card(cardId)) : undefined;
+    const note = card
+      ? acts
+        ? cardNoteOf(card, acts.draft(card.id), (actionId) => {
+            const action = card.actions.find((one) => one.id === actionId);
+            return Boolean(action && (heldForClick(action) || acts.consents(card, actionId)));
+          })
+        : cardNoteOf(card)
+      : undefined;
     if (!always && call.cardId === cardId && call.note === note?.text) return;
     if (cardId) call.cardId = cardId;
     else delete call.cardId;
@@ -338,9 +359,13 @@ export class Calls {
    * first mate turn. Anything that is not a move on the card stack, or a
    * window that runs none, moves nothing and the voice hears so.
    */
-  private press(call: Call, press: { id: string; move: string; card?: string }): void {
+  private press(call: Call, press: { id: string; move: string } & VoicePressArgs): void {
     if (call.ended || call.moves.has(press.id)) return;
     const session = call.opened?.session;
+    if (call.listener.moves && isVoiceCardAct(press.move)) {
+      this.answer(call, press.id, press.move, press);
+      return;
+    }
     if (!call.listener.moves || !isVoiceMove(press.move)) {
       session?.sendResult(press.id, NOT_A_MOVE_RESULT, true);
       return;
@@ -360,6 +385,33 @@ export class Calls {
       move,
       ...(move === "cards.go-to" && press.card ? { card: press.card.slice(0, 200) } : {}),
     });
+  }
+
+  /**
+   * The voice answered the card in front (docs/live-voice.md, "Answering the
+   * card in front"): run at once on the home, marked as the voice's, with no
+   * first mate turn. The card note goes again with what changed before the
+   * voice hears the result.
+   */
+  private answer(call: Call, id: string, act: VoiceCardAct, args: VoicePressArgs): void {
+    const session = call.opened?.session;
+    const acts = this.options.cardActs;
+    if (!acts) {
+      session?.sendResult(id, cardActRefusedResult(CARD_ACT_REFUSALS.noAnswering), true);
+      return;
+    }
+    const result = asTheVoice(() => voiceCardAct(acts, call.cardId, act, args));
+    if (call.ended) return;
+    this.show(call, call.cardId);
+    const words =
+      "refused" in result
+        ? cardActRefusedResult(result.refused)
+        : "changed" in result
+          ? cardChangedResult(result.changed)
+          : "pressed" in result
+            ? cardPressedResult(result.pressed)
+            : CARD_REPLIED_RESULT;
+    call.opened?.session.sendResult(id, words, true);
   }
 
   private heard(call: Call, event: FmEvent): void {

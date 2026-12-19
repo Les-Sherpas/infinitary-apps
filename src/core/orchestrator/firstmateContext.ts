@@ -24,7 +24,7 @@ import { cutText } from "@shared/textCut";
 import { encode } from "@toon-format/toon";
 import { seatTool, seatWords } from "../axi/appToolWords";
 import type { CaptainInputPlace } from "../devices/captainPlaces";
-import { FROM_THE_COMMAND } from "../integrations/commandWords";
+import { fromWords } from "../integrations/commandWords";
 import { contextSavedKnowledge, savedKnowledge } from "../knowledge/context";
 import { renderDirections } from "../knowledge/directions";
 import {
@@ -389,7 +389,7 @@ export class FirstmateContext {
           ? "marked the answer Done"
           : "read the note (Got it)";
     // A choice the captain's own command made says so, as a panel's click names its panel.
-    const from = through ? `${FROM_THE_COMMAND}, ` : "";
+    const from = through ? `${fromWords(through)}, ` : "";
     const line = `- card ${card.id} (${cardPresentation(card)}) "${mark(card.title)}" ${about}: ${what}, ${from}${ageText(now - resolvedAt)}`;
     // The answers to the body's own questions ride the choice (contract
     // 4.22), indented under it.
@@ -425,7 +425,7 @@ export class FirstmateContext {
     const task = this.options.tasks.get(taskId);
     // A move a panel made on his click names it, so "task card" never says where it did not happen;
     // a move his own command made names it the same way.
-    const where = panel ? `from the ${panel} panel` : through ? FROM_THE_COMMAND : undefined;
+    const where = panel ? `from the ${panel} panel` : through ? fromWords(through) : undefined;
     const age = where ? `${where}, ${ageText(now - at)}` : ageText(now - at);
     const what =
       op === "start-again"
@@ -483,7 +483,7 @@ export class FirstmateContext {
         const excerpt = cards.threads.fromReader(card, last) ? readerDataLine(cut, last.at) : cut;
         return `- card ${card.id} "${this.readerMark(card)(card.title)}" ${about}: ${count} message${
           count === 1 ? "" : "s"
-        }, last from ${last.who}${last.through ? ` ${FROM_THE_COMMAND}` : ""} ${ageText(now - last.at)} - "${excerpt}" (${THREAD_OWED_WORDS[owed]})`;
+        }, last from ${last.who}${last.through ? ` ${fromWords(last.through)}` : ""} ${ageText(now - last.at)} - "${excerpt}" (${THREAD_OWED_WORDS[owed]})`;
       }),
     ];
   }

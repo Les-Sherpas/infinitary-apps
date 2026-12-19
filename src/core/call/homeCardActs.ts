@@ -1,0 +1,64 @@
+import { cardConsentOn } from "../orchestrator/automaticChoice";
+import type { CardDrafts } from "../orchestrator/cardDrafts";
+import type { CrewSupervisor } from "../orchestrator/crewSupervisor";
+import type { TaskService } from "../tasks/taskService";
+import type { VoiceCardHost } from "./voiceCardActs";
+
+/** Why a press or reply did not go, in the words the core refused it with. */
+function refusalOf(error: unknown): { refusal: string } {
+  return { refusal: error instanceof Error ? error.message : String(error) };
+}
+
+/**
+ * A call's voice on the card in front, through the same doors a window's
+ * click and `infinitary-axi card` take (docs/live-voice.md, "Answering the
+ * card in front"): the stage's card, its draft's one writer, the card's
+ * choice, a note's own button and its thread. The call marks each press and
+ * reply as the voice's (`asTheVoice`) before it comes here.
+ */
+export function homeVoiceCardHost(input: {
+  supervisor: Pick<CrewSupervisor, "cards" | "cardActions" | "pressNote">;
+  drafts: Pick<CardDrafts, "of" | "change">;
+  tasks: Pick<TaskService, "get">;
+}): VoiceCardHost {
+  const { supervisor, drafts, tasks } = input;
+  return {
+    card: (cardId) => supervisor.cards.shown(cardId),
+    draft: (cardId) => drafts.of(cardId),
+    changeDraft: (cardId, change) => drafts.change(cardId, change),
+    consents: (card, actionId) =>
+      cardConsentOn(card.taskId ? tasks.get(card.taskId)?.delivery : undefined, card.id, actionId),
+    press: (cardId, actionId, answers, submission) => {
+      try {
+        supervisor.cardActions.act(
+          cardId,
+          actionId,
+          "chrome",
+          answers.length > 0 ? { answers } : null,
+          submission,
+        );
+        supervisor.cards.flushBroadcast();
+        return {};
+      } catch (error) {
+        return refusalOf(error);
+      }
+    },
+    pressNote: (cardId, answers, submission) => {
+      try {
+        supervisor.pressNote(cardId, submission, answers.length > 0 ? { answers } : undefined);
+        supervisor.cards.flushBroadcast();
+        return {};
+      } catch (error) {
+        return refusalOf(error);
+      }
+    },
+    reply: (cardId, words) => {
+      try {
+        supervisor.cardActions.replyFromView(cardId, { text: words }, undefined, null);
+        return {};
+      } catch (error) {
+        return refusalOf(error);
+      }
+    },
+  };
+}

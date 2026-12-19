@@ -2,6 +2,7 @@ import type { Card } from "@shared/cards";
 import type { ConversationRound } from "@shared/conversation";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { freshDatabase } from "../../../tests/helpers/database";
+import { asTheVoice } from "../askedFromTheCommand";
 import { CardService } from "../orchestrator/cardService";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
@@ -115,6 +116,40 @@ describe("the conversation's read", () => {
     expect(page.rounds[1]).toMatchObject({ card: { id: asked.id, taskKey: expect.any(String) } });
     expect(page.rounds[2]).toMatchObject({ card: { presentation: "decision" } });
     expect(page.rounds[0]).toMatchObject({ card: { presentation: "note" } });
+  });
+
+  // INF-15545: what a call's voice pressed or said under a card draws with the voice mark, like a message said on a call.
+  it("marks a press and a line under a card that a call's voice made as spoken", () => {
+    const { db, cards, crewCard, tick } = fixture();
+    const asked = crewCard("asked", "Which chart reads best?");
+    tick();
+    asTheVoice(() => cards.addMessage(asked.id, "captain", "use bars, not lines"));
+    tick();
+    const noteId = cards.addFirstmateCard({
+      title: "Reminder set",
+      body: "<p>Friday.</p>",
+      actions: [],
+    });
+    tick();
+    const note = cards.shown(noteId) as Card;
+    cards.pressNote(note, {
+      id: "voice-press-1",
+      ...(note.offerId ? { offerId: note.offerId } : {}),
+      input: { kind: "voice" },
+    });
+    tick();
+    cards.addMessage(asked.id, "captain", "and label the axes");
+
+    expect(
+      readConversation(db).rounds.map((round) => [
+        summary(round),
+        round.kind !== "message" && round.spoken === true,
+      ]),
+    ).toEqual([
+      ["reply Which chart reads best?: and label the axes -> none", false],
+      ["choice Reminder set: Got it", true],
+      ["reply Which chart reads best?: use bars, not lines -> none", true],
+    ]);
   });
 
   it("draws a line typed under the first mate's own card once, with its card and answer", () => {

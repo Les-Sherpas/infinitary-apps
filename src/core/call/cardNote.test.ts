@@ -8,6 +8,11 @@ import { cardNote } from "./cardNote";
  * was cut through a word ("...those crews k…") and lost every choice. The
  * title and choices are to go whole, the words to end at a sentence or a
  * word, and the note to say in plain words that the card goes on.
+ *
+ * INF-15545: the voice answers the card in front as the captain's hand would,
+ * so the note names what `infinitary-axi card show` prints - the version, each
+ * button's id and words, and each question's name, kind, options, required
+ * and recommended marks - and what the card's draft holds now.
  */
 
 const card = (fields: { title: string; body: string; labels: string[] }) =>
@@ -53,7 +58,7 @@ describe("the card note a call gives the voice", () => {
       labels: ["Merge", "Not now"],
     });
     expect(cardNote(merge)).toBe(
-      'Title: "Merge the footer fix?". The footer no longer overlaps the last card on small windows. Choices: Merge, Not now.',
+      'Title: "Merge the footer fix?". The footer no longer overlaps the last card on small windows. Buttons: choice-0 "Merge"; choice-1 "Not now".',
     );
   });
 
@@ -68,9 +73,54 @@ describe("the card note a call gives the voice", () => {
         "- Smaller teams saw no change: every file came in under ten seconds " +
         "One choice waits. Only teams with more than five thousand reports a month would notice its outcome, and today four customers are that large. " +
         "What should a team with more than five thousand reports get? " +
-        "Leave it as built, with a progress bar Split the export into one file per month Email a link when the file is ready " +
-        "What the other options would change " +
-        "(The card goes on past here; you were not given the rest.) Choices: Not now, Send my choice.",
+        "(The card goes on past here; you were not given the rest.) " +
+        'Buttons: choice-0 "Not now"; choice-1 "Send my choice". ' +
+        'Questions: large (radio, "What should a team with more than five thousand reports get?"): ' +
+        'leave "Leave it as built, with a progress bar", split "Split the export into one file per month", ' +
+        'email "Email a link when the file is ready".',
+    );
+  });
+
+  it("names the version, each button and question, and what the card's draft holds now", () => {
+    const release = cardSchema.parse({
+      id: "card-release-day",
+      title: "Pick the release day",
+      body: [
+        "<p>The release is ready.</p>",
+        "<fieldset><legend>Release day</legend>",
+        '<label><input type="radio" name="day" value="tue" required data-inf-recommended> Tuesday</label>',
+        '<label><input type="radio" name="day" value="thu" required> Thursday</label>',
+        '<label><input type="radio" name="day" value="other" data-inf-write-in> Something else</label></fieldset>',
+        '<label for="release-name">Release name</label><input id="release-name" name="release_name">',
+      ].join(""),
+      author: "crewmate",
+      meta: "Release",
+      priority: 1,
+      status: "ready",
+      createdAt: 1000,
+      offerId: "offer-7",
+      lifecycleId: "life-2",
+      actions: [
+        { id: "ship", label: "Ship it", default: true },
+        { id: "merge", label: "Merge" },
+      ],
+    });
+    const draft = {
+      cardId: release.id,
+      revision: 3,
+      answers: [
+        { name: "day", values: [], changed: true, written: "Friday after lunch" },
+        { name: "release_name", values: ["Blue"], changed: true },
+      ],
+      words: "Tell support first",
+      notes: [],
+    };
+    expect(cardNote(release, draft, (id) => id === "merge")).toBe(
+      'Title: "Pick the release day". Version: offer-7/life-2. The release is ready. Release day Tuesday Thursday Something else Release name ' +
+        'Buttons: ship "Ship it" (recommended); merge "Merge" (waits for the captain\'s click). ' +
+        'Questions: day (radio, "Release day", required): tue "Tuesday" (recommended), thu "Thursday", a Something else row; picked Something else "Friday after lunch"; ' +
+        'release_name (text, "Release name"); now "Blue". ' +
+        'Its reply field holds: "Tell support first".',
     );
   });
 });

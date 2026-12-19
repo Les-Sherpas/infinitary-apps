@@ -76,6 +76,7 @@ import {
   CARD_FILE_KIND,
   CARD_LIVE_READS,
   CARD_NOTE_PLACES,
+  CARD_VOICE_PRESSES,
   cardPushFor,
   FIRSTMATE_CARD_EFFORT,
   FSEVENTSD_AUTO_RESTART,
@@ -810,6 +811,8 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
         fileKinds: isPhoneSystem(hello.system) || listsChange(hello.changes, CARD_FILE_KIND),
         // A view without the command's mark, the phone included, gets the line without it.
         through: viewHas(hello, "from-the-command"),
+        // A view from before the voice's presses reads the mark as the command's alone.
+        throughVoice: listsChange(hello.changes, CARD_VOICE_PRESSES),
         // An older desktop or phone reads answers strictly: a view gets the mark once its hello lists it.
         skipped: listsChange(hello.changes, CARD_ANSWER_SKIPPED),
         // A view that draws no place, the phone included, reads each such note as a line of words.

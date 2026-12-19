@@ -28,7 +28,7 @@ import { heldMerges } from "@shared/mergeHeld";
 import { pastCardEndingSaid } from "@shared/pastCard";
 import { type KeptPutOff, keptPutOffSchema } from "@shared/putOff";
 import type { TaskCardRow } from "@shared/tasks";
-import { THROUGH_THE_COMMAND, type Through } from "@shared/through";
+import { type MarkedThrough, markedThroughOf } from "@shared/through";
 import { throughNow } from "../askedFromTheCommand";
 import {
   ACTION_OBSERVATIONS,
@@ -147,8 +147,8 @@ export type CardResolution = {
   carried?: ChoiceCarriedRecord;
   /** Exact offer dispatched at the closing interaction, when capture exists. */
   offer?: CardObservationPayload<"offer">;
-  /** The choice came from the captain's own command, `infinitary-axi`, not the window. */
-  through?: Through;
+  /** The choice came from the captain's own command, `infinitary-axi`, or a call's voice, not the window. */
+  through?: MarkedThrough;
   by?: "host"; // The app's Decision cards choice: `host:<id>` on the row, `action` its id.
 };
 
@@ -472,7 +472,7 @@ export class CardStore {
     });
   }
 
-  /** The choice that closes a card; one the captain's command made is marked so (`throughNow`). */
+  /** The choice that closes a card; one the captain's command or a call's voice made is marked so (`throughNow`). */
   resolve(cardId: string, chosenAction: string, answers?: readonly CardAnswer[]): void {
     this.db
       .prepare(
@@ -613,6 +613,7 @@ export class CardStore {
       ? (prepared(this.db, OFFER_OBSERVATION).get(offerId, card.id) as ObservationRow | undefined)
       : undefined;
     const offer = offerRow ? observationOf(offerRow) : undefined;
+    const through = markedThroughOf(row.resolved_through);
     return {
       card,
       action,
@@ -621,7 +622,7 @@ export class CardStore {
       ...(carried ? { carried } : {}),
       ...(offer?.kind === "offer" ? { offer: offer.payload } : {}),
       ...(answers?.success && answers.data.length > 0 ? { answers: answers.data } : {}),
-      ...(row.resolved_through === THROUGH_THE_COMMAND ? { through: THROUGH_THE_COMMAND } : {}),
+      ...(through ? { through } : {}),
     };
   }
 

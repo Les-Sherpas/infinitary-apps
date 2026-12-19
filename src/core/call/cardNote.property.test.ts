@@ -12,8 +12,26 @@ import { CARD_NOTE_CHARS, cardNote } from "./cardNote";
  * whole, and otherwise keeps a start of the card's words that ends at a
  * sentence or word end, followed by a plain line that the card goes on and
  * within the note's length unless the title and choices alone take more.
- * cardNote.test.ts owns the typed examples.
+ * Since the voice answers the card in front (docs/live-voice.md, "Answering
+ * the card in front"), the choices are its buttons by id and words and its
+ * questions with each option's words. cardNote.test.ts owns the typed
+ * examples and the questions' wording.
  */
+
+/** The words of each radio option a generated body wraps in its label, as the page shows them. */
+function optionWords(body: string): string[] {
+  return [
+    ...body.matchAll(/<label><input type="radio" name="pick" value="x"> ([^<]*)<\/label>/g),
+  ].map((match) =>
+    (match[1] ?? "")
+      .replace(/&#39;/g, "'")
+      .replace(/&quot;/g, '"')
+      .replace(/&lt;/g, "<")
+      .replace(/&gt;/g, ">")
+      .replace(/&amp;/g, "&")
+      .trim(),
+  );
+}
 
 const SEED = 20261218;
 const CASES = 2_000;
@@ -175,15 +193,21 @@ describe("formal verification: the card note a call gives the voice", () => {
       const card = generatedCard(next, index);
       const note = cardNote(card);
       const words = cardWords(card.body).replace(/\s+/g, " ").trim();
-      const choices = card.actions.map((action) => action.label).filter(Boolean);
       const opening = `Title: "${card.title}". `;
-      const closing = choices.length
-        ? ` Choices: ${choices.join(", ")}.`
-        : " No choices; it is a note.";
+      const buttons = card.actions.length
+        ? ` Buttons: ${card.actions.map((action) => `${action.id} "${action.label}"`).join("; ")}.`
+        : " No buttons.";
       const where = `case ${index}: ${note.slice(0, 120)}`;
 
       expect(note.startsWith(opening), where).toBe(true);
-      expect(note.endsWith(closing), where).toBe(true);
+      const at = note.lastIndexOf(buttons);
+      expect(at, where).toBeGreaterThan(0);
+      const closing = note.slice(at);
+      // Every option's words go whole after the buttons, however much of the card's words was cut.
+      for (const option of optionWords(card.body))
+        expect(closing.includes(`"${option}"`), `${where} option ${option.slice(0, 40)}`).toBe(
+          true,
+        );
       const middle = note.slice(opening.length, note.length - closing.length);
 
       if (!middle.endsWith(CARD_GOES_ON)) {

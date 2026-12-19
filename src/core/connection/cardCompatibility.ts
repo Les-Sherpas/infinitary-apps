@@ -287,6 +287,9 @@ export const CARD_ANSWERED_BY_CREWMATE = contractChange("card-answered-by-crewma
 /** A card's origin line naming a reply's source card and carrying `cardId` (`card-asked-replied.md`). */
 export const CARD_ASKED_REPLIED = contractChange("card-asked-replied");
 
+/** A call's voice answering the card in front: a captain's line marked `voice` (`card-voice-presses.md`). */
+export const CARD_VOICE_PRESSES = contractChange("card-voice-presses");
+
 /** Strict older desktops need fields removed; readers without annotations keep a readable note. */
 export function threadLinesFor(
   value: unknown,
@@ -294,6 +297,8 @@ export function threadLinesFor(
     sharing: boolean;
     annotations: boolean;
     through?: boolean;
+    /** Whether the view reads a line marked as a call's voice's, not only the command's (`CARD_VOICE_PRESSES`). */
+    throughVoice?: boolean;
     skipped?: boolean;
     places?: boolean;
     sent?: boolean;
@@ -341,7 +346,9 @@ export function threadLinesFor(
       return {
         ...line,
         ...("answers" in line ? { answers: answers(line.answers) } : {}),
-        ...(reads.through && through ? { through } : {}),
+        ...(reads.through && through && (through !== "voice" || reads.throughVoice)
+          ? { through }
+          : {}),
         ...(reads.sent && sent ? { sent } : {}),
         ...(reads.sentFiles && files ? { files } : {}),
         ...(reads.sentFiles && words !== undefined ? { words } : {}),
@@ -612,6 +619,8 @@ export type CardReads = {
   /** Whether the view reads what a card file's bytes said it is (`CARD_FILE_KIND`). */
   fileKinds?: boolean;
   through: boolean;
+  /** Whether the view reads a captain's line marked `voice` (`CARD_VOICE_PRESSES`). */
+  throughVoice?: boolean;
   skipped: boolean;
   /** Whether the view reads a note's place and page (`card-note-places.md`). */
   places: boolean;
@@ -729,6 +738,7 @@ function readsEveryLineField(reads: CardReads, sharedCards: boolean): boolean {
     sharedCards &&
     reads.annotations &&
     reads.through &&
+    reads.throughVoice === true &&
     reads.skipped &&
     reads.places &&
     reads.sent &&
@@ -748,6 +758,7 @@ export function threadAnswerFor(
     sharing: sharedCards,
     annotations: reads.annotations,
     through: reads.through,
+    throughVoice: reads.throughVoice === true,
     skipped: reads.skipped,
     places: reads.places,
     sent: reads.sent,

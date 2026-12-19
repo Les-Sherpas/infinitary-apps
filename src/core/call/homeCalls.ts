@@ -17,6 +17,7 @@ import { GEMINI_API_URL, liveVoiceKeys } from "./liveVoiceKeys";
 import { LiveVoiceModels, type LiveVoiceModelsOptions } from "./liveVoiceModels";
 import { MOVE_BY_MS, MOVE_LOOK_MS } from "./quietSession";
 import { loadSpeechModel, type SpeechModel, speechModelPath } from "./speechDetector";
+import type { VoiceCardHost } from "./voiceCardActs";
 
 /**
  * The live voice models list and calls, built at the home (docs/live-voice.md).
@@ -38,6 +39,8 @@ export function openHomeCalls(input: {
   bindAccount(accountId: string, providerId: string): Promise<SessionBinding>;
   firstMate: () => CallFirstMate;
   card(cardId: string): Card | undefined;
+  /** What the voice does on the card in front (`voiceCardActs.ts`). */
+  cardActs?: VoiceCardHost;
   onEvent(listener: (event: FmEvent) => void): () => void;
   recordUsage: LiveVoiceModelsOptions["recordUsage"] & CallsOptions["recordUsage"];
   /** Stand-in addresses and times, honored only in development and journeys (`standIns.ts`). */
@@ -118,6 +121,7 @@ export function openHomeCalls(input: {
       spokenOnCall: (askIds) => input.firstMate().spokenOnCall(askIds),
     },
     card: input.card,
+    ...(input.cardActs ? { cardActs: input.cardActs } : {}),
     onEvent: input.onEvent,
     recordUsage: input.recordUsage,
     traces: buildCallTraces(tracesDir, input.build.version),

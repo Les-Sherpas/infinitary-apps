@@ -111,7 +111,7 @@ export class VoiceStandIn {
   }
 
   /** The captain asked aloud for a move on the card stack: the voice presses it, as a realtime voice does. */
-  press(move: string, card?: string): string {
+  press(move: string, card?: string, more: Readonly<Record<string, string>> = {}): string {
     const callId = `call-${++this.calls}`;
     this.speak([
       { type: "response.created" },
@@ -119,7 +119,7 @@ export class VoiceStandIn {
         type: "response.function_call_arguments.done",
         call_id: callId,
         name: "press",
-        arguments: JSON.stringify(card ? { move, card } : { move }),
+        arguments: JSON.stringify({ move, ...(card ? { card } : {}), ...more }),
       },
       this.done(120, 8),
     ]);

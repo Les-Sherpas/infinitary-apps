@@ -8,11 +8,16 @@ import {
   LIVE_VOICE_GROK_PROVIDER,
 } from "@shared/liveVoice";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { throughNow } from "../askedFromTheCommand";
+import { CardDrafts } from "../orchestrator/cardDrafts";
 import {
+  cardChangedResult,
+  cardPressedResult,
   MOVE_UNANSWERED_RESULT,
   NOT_A_MOVE_RESULT,
   WORK_FAILED_RESULT,
 } from "../prompts/liveVoiceCall";
+import { CardStore } from "../storage/cardStore";
 import { openInMemoryDatabase } from "../storage/db";
 import { SettingsStore } from "../storage/settingsStore";
 import { type CallFirstMate, Calls, LIVE_VOICE_CALL_PURPOSE } from "./calls";
@@ -22,6 +27,7 @@ import {
   LiveVoiceModels,
   type LiveVoiceModelsOptions,
 } from "./liveVoiceModels";
+import type { VoiceCardHost } from "./voiceCardActs";
 import { VoiceStandIn } from "./voiceStandIn";
 
 /**
@@ -198,7 +204,7 @@ describe("a call", () => {
           : undefined,
       "the card in the session's instructions",
     );
-    expect(instructions).toContain("Choices: Merge, Not now.");
+    expect(instructions).toContain('Buttons: merge "Merge" (recommended); wait "Not now".');
     expect(calls.live).toBe(true);
     calls.end(callId);
   });
@@ -210,7 +216,7 @@ describe("a call", () => {
       () => standIn.instructions()?.includes("Release 0.29 is out"),
       "the new card in the instructions",
     );
-    expect(standIn.instructions()).toContain("No choices; it is a note.");
+    expect(standIn.instructions()).toContain("No buttons.");
     expect(standIn.instructions()).not.toContain("Merge the footer fix?");
 
     calls.card(callId, undefined);
@@ -677,6 +683,128 @@ describe("a call's moves on the card stack", () => {
     } finally {
       CARDS.set(MERGE_CARD.id, MERGE_CARD);
     }
+  });
+});
+
+/**
+ * INF-15545, part voice-picks-buttons of INF-15533's approved plan: the card
+ * note gains what `infinitary-axi card show` prints and the card's picks, and
+ * the voice answers the card in front of the window holding the call, marked
+ * as the voice's; a phone's call, which runs no moves, answers no card.
+ */
+describe("a call's voice answering the card in front", () => {
+  const RELEASE = cardSchema.parse({
+    id: "card-release-day",
+    title: "Pick the release day",
+    body: [
+      "<p>The release is ready.</p>",
+      "<fieldset><legend>Release day</legend>",
+      '<label><input type="radio" name="day" value="tue" data-inf-recommended> Tuesday</label>',
+      '<label><input type="radio" name="day" value="thu"> Thursday</label></fieldset>',
+    ].join(""),
+    author: "firstmate",
+    meta: "Release",
+    priority: 1,
+    status: "ready",
+    createdAt: 3000,
+    offerId: "offer-release-1",
+    lifecycleId: "life-release-1",
+    actions: [
+      { id: "ship", label: "Ship it", default: true },
+      { id: "hold", label: "Hold the release" },
+    ],
+  });
+  let drafts: CardDrafts;
+  let pressed: {
+    actionId: string;
+    through: string | undefined;
+    input?: string;
+    offerId?: string;
+  }[];
+
+  beforeEach(() => {
+    const db = openInMemoryDatabase();
+    new CardStore(db).upsert(RELEASE);
+    drafts = new CardDrafts(db, () => calls.cardsChanged());
+    pressed = [];
+    const host: VoiceCardHost = {
+      card: (id) => (id === RELEASE.id ? RELEASE : undefined),
+      draft: (id) => drafts.of(id),
+      changeDraft: (id, change) => drafts.change(id, change),
+      consents: () => false,
+      press: (_cardId, actionId, _answers, submission) => {
+        pressed.push({
+          actionId,
+          through: throughNow(),
+          input: submission.input?.kind,
+          ...(submission.offerId ? { offerId: submission.offerId } : {}),
+        });
+        return {};
+      },
+      pressNote: () => ({}),
+      reply: () => ({}),
+    };
+    calls = new Calls({
+      voices: models,
+      firstMate: {
+        converse: async (turn) => {
+          asked.push(turn);
+        },
+        spokenOnCall: () => {},
+      },
+      card: (id) => CARDS.get(id),
+      cardActs: host,
+      onEvent: () => () => {},
+      recordUsage: () => {},
+    });
+  });
+
+  it("gives the voice the card's version, buttons and questions, and the note again with a pick", async () => {
+    const callId = await startMovingCall(RELEASE.id);
+    await until(
+      () => standIn.instructions()?.includes("Version: offer-release-1/life-release-1."),
+      "the card's version",
+    );
+    expect(standIn.instructions()).toContain(
+      'Buttons: ship "Ship it" (recommended); hold "Hold the release". Questions: day (radio, "Release day"): tue "Tuesday" (recommended), thu "Thursday".',
+    );
+    const pick = standIn.press("card.pick", undefined, { question: "day", value: "thu" });
+    await until(() => resultOf(pick), "the pick's result");
+    expect(resultOf(pick)).toBe(cardChangedResult('picked "Thursday" for "Release day"'));
+    expect(standIn.instructions()).toContain('thu "Thursday"; picked thu.');
+    expect(asked).toEqual([]);
+    calls.end(callId);
+  });
+
+  it("presses a button at the card's version marked as the voice's, with no first mate turn", async () => {
+    const callId = await startMovingCall(RELEASE.id);
+    const press = standIn.press("card.press", undefined, {
+      button: "hold",
+      version: "offer-release-1/life-release-1",
+    });
+    await until(() => resultOf(press), "the press's result");
+    expect(resultOf(press)).toBe(cardPressedResult("Hold the release"));
+    expect(pressed).toEqual([
+      { actionId: "hold", through: "voice", input: "voice", offerId: "offer-release-1" },
+    ]);
+    expect(asked).toEqual([]);
+    calls.end(callId);
+  });
+
+  it("answers no card on a call whose window runs no moves, as a phone's, even when the voice calls press unoffered", async () => {
+    const callId = await startCall(RELEASE.id);
+    const pick = standIn.press("card.pick", undefined, { question: "day", value: "thu" });
+    const press = standIn.press("card.press", undefined, {
+      button: "ship",
+      version: "offer-release-1/life-release-1",
+    });
+    await until(() => resultOf(press), "the press's result");
+    await until(() => resultOf(pick), "the pick's result");
+    // A phone's call offers the voice work alone, so a press it was never offered is no act on the card.
+    expect(standIn.tools()).toEqual(["work"]);
+    expect(drafts.of(RELEASE.id).answers).toEqual([]);
+    expect(pressed).toEqual([]);
+    calls.end(callId);
   });
 });
 

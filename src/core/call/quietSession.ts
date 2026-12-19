@@ -6,6 +6,7 @@ import {
   type Said,
   VOICE_INPUT_RATE,
   type VoiceEvents,
+  type VoicePressArgs,
   type VoiceSession,
 } from "./voiceSession";
 
@@ -226,7 +227,7 @@ export async function openQuietVoice(input: {
       },
       ...(events.press
         ? {
-            press: (call: { id: string; move: string; card?: string }) => {
+            press: (call: { id: string; move: string } & VoicePressArgs) => {
               if (!live()) return;
               asked.set(call.id, { session: number, request: call.move });
               events.press?.(call);

@@ -32,11 +32,13 @@ export type VoiceEvents = {
   /** The voice asked for work: one request, in the captain's words. */
   work(call: { id: string; request: string }): void;
   /**
-   * The voice pressed a move on the card stack (`VoiceSetup.tools`' press):
-   * `move` is the command's id as the voice said it, `card` the title words
-   * Go to a card looks for. Only a call whose setup offers press hears one.
+   * The voice pressed a move on the card stack or an act on the card in
+   * front (`VoiceSetup.tools`' press): `move` is the command's or act's id
+   * as the voice said it, `card` the title words Go to a card looks for, and
+   * the rest what an act on the card in front names (`VoicePressArgs`).
+   * Only a call whose setup offers press hears one.
    */
-  press?(call: { id: string; move: string; card?: string }): void;
+  press?(call: { id: string; move: string } & VoicePressArgs): void;
   /** What a response cost, as the provider reported it. */
   usage(usage: VoiceUsage): void;
   /** The provider ended the session, or it failed. */
@@ -102,9 +104,22 @@ export type VoiceSession = {
   close(): void;
 };
 
+/** What a press names beside its move, each only when the voice gave it. */
+export type VoicePressArgs = {
+  card?: string;
+  question?: string;
+  value?: string;
+  words?: string;
+  button?: string;
+  version?: string;
+};
+
+const PRESS_ARGS = ["card", "question", "value", "words", "button", "version"] as const;
+
 /**
  * One tool a voice may call. `work` takes the captain's `request`; `press`
- * takes a `move` and, for Go to a card, the `card`'s title words. Each
+ * takes a `move` and, for Go to a card, the `card`'s title words, or an act on
+ * the card in front and what it names. Each
  * argument is a string; `options` lists the only values it takes.
  */
 export type VoiceTool = {
@@ -160,8 +175,16 @@ export function toolCalled(
             call.args.request === undefined,
         );
   if (tool?.kind === "press" && events.press) {
-    const card = text("card").trim();
-    events.press({ id: call.id, move: text("move"), ...(card ? { card } : {}) });
+    const args: VoicePressArgs = {};
+    for (const key of PRESS_ARGS) {
+      const given = call.args?.[key];
+      if (typeof given !== "string") continue;
+      // A title's words are looked for trimmed; a value given as nothing clears a pick.
+      if (key === "card") {
+        if (given.trim()) args.card = given.trim();
+      } else args[key] = given;
+    }
+    events.press({ id: call.id, move: text("move"), ...args });
   } else events.work({ id: call.id, request: text("request") });
 }
 

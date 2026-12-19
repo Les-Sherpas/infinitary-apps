@@ -5,7 +5,7 @@ import { SOURCE_LANGUAGE } from "@shared/i18n/languages";
 import * as m from "@shared/i18n/messages.generated";
 import { frameServedInput } from "@shared/servedFrame";
 import { TAKE_BACK_WINDOW_MS, type TakeBackRefusal, type TakeBackResult } from "@shared/takeBack";
-import { throughNow } from "../askedFromTheCommand";
+import { messageThroughNow } from "../askedFromTheCommand";
 import { type AskRecord, askReceipt } from "../storage/askStore";
 import { FIRSTMATE_RECIPIENT, type InboxRow, type InboxStore } from "../storage/inboxStore";
 import type { TaskService } from "../tasks/taskService";
@@ -27,7 +27,7 @@ import { renderWake, type TypedWake } from "./wakes";
  * opens: its id and time let any window take it back without a reload.
  */
 export function receiptOf(ask: AskRecord): FmEvent {
-  const through = throughNow();
+  const through = messageThroughNow();
   const words = ask.deliveryFacts.receipt;
   const files = words === undefined ? undefined : sentFilesOf(ask.messageFiles);
   return {

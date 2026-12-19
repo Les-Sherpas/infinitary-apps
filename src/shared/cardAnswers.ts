@@ -248,11 +248,12 @@ export type CardQuestionsGap = z.infer<typeof cardQuestionsGapSchema>;
  * and which (`mouse`, `pen` or `touch`); the focused button's own key
  * (`Enter` or `Space`); or a window command that presses it, by its key
  * (`key` with the `command` and the `keys` it had installed then, such as
- * ⌘1) or chosen in command search. The window sends none when it could not
+ * ⌘1) or chosen in command search; or `voice`, a call's voice pressing
+ * the card in front (docs/live-voice.md), which the home sets itself. The window sends none when it could not
  * tell, so a missing input is unknown, never guessed.
  */
 export const cardPressInputSchema = z.strictObject({
-  kind: z.enum(["pointer", "key", "command-search"]),
+  kind: z.enum(["pointer", "key", "command-search", "voice"]),
   pointer: z.enum(["mouse", "pen", "touch"]).optional(),
   key: z.enum(["Enter", "Space"]).optional(),
   command: z.string().max(64).optional(),

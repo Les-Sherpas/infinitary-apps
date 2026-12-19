@@ -2,7 +2,7 @@ import { isForkReview } from "@shared/mergeReview";
 import { deliveryForRecord } from "@shared/repos";
 import type { WorkShape } from "@shared/routingPolicy";
 import type { TaskTime } from "@shared/taskTime";
-import { askedFromTheCommand, THROUGH_THE_COMMAND } from "../askedFromTheCommand";
+import { throughNow } from "../askedFromTheCommand";
 import { AskStore } from "../storage/askStore";
 import { currentChange, placeStories, storyLedgers } from "../storage/changeProjection";
 import type { AppDatabase } from "../storage/db";
@@ -418,10 +418,11 @@ export class TaskWriter {
    * transaction; those tasks are touched so their readers read it.
    */
   addEvent(written: InsertTaskEvent, about: readonly string[] = []): number {
-    // The captain's own command acts as the captain; what it causes says so (INF-1895).
+    // The captain's own command and a call's voice act as the captain; what they cause says so (INF-1895).
+    const through = throughNow();
     const event: InsertTaskEvent =
-      written.actor === "captain" && askedFromTheCommand()
-        ? { ...written, data: { ...written.data, through: THROUGH_THE_COMMAND } }
+      written.actor === "captain" && through
+        ? { ...written, data: { ...written.data, through } }
         : written;
     const id = this.events.insert(event);
     this.touch(event.taskId);

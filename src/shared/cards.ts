@@ -34,7 +34,7 @@ import { SETTLE_FACTS_OPEN } from "./settleFacts.ts";
 
 export { CARD_WIDTHS, type CardWidth, cardWidthSchema, widerCardWidth } from "./cardWidth.ts";
 
-import { throughSchema } from "./through.ts";
+import { markedThroughSchema } from "./through.ts";
 
 export {
   SETTLE_FACT_VALUE_CLASS,
@@ -987,8 +987,8 @@ export const cardMessageSchema = z.strictObject({
    * together (`replyWithSettings`).
    */
   answers: cardAnswersSchema.optional(),
-  /** On a captain's line: sent from his own command, `infinitary-axi`, not the window. */
-  through: throughSchema.optional(),
+  /** On a captain's line: sent from his own command, `infinitary-axi`, or by a call's voice, not the window. */
+  through: markedThroughSchema.optional(),
   /** On a captain's line: the pictures it sent, each read with `inf:pictures:sent`. */
   sent: sentPicturesSchema.optional(),
   ...sentLineFields,

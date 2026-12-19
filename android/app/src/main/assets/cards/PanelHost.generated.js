@@ -274892,7 +274892,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   }
   const cardQuestionsGapSchema = _enum(["no-fresh-reading", "too-large", "invalid"]);
   const cardPressInputSchema = strictObject({
-    kind: _enum(["pointer", "key", "command-search"]),
+    kind: _enum(["pointer", "key", "command-search", "voice"]),
     pointer: _enum(["mouse", "pen", "touch"]).optional(),
     key: _enum(["Enter", "Space"]).optional(),
     command: string().max(64).optional(),
@@ -275704,6 +275704,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   const OWN_SPELLING = "inf";
   const THROUGH_THE_COMMAND = "command";
   const throughSchema = literal(THROUGH_THE_COMMAND);
+  const THROUGH_THE_VOICE = "voice";
+  const markedThroughSchema = _enum([THROUGH_THE_COMMAND, THROUGH_THE_VOICE]);
   function isReadyDecision(card) {
     return !card.awaiting && card.actions.length > 0;
   }
@@ -276134,8 +276136,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
      * together (`replyWithSettings`).
      */
     answers: cardAnswersSchema.optional(),
-    /** On a captain's line: sent from his own command, `infinitary-axi`, not the window. */
-    through: throughSchema.optional(),
+    /** On a captain's line: sent from his own command, `infinitary-axi`, or by a call's voice, not the window. */
+    through: markedThroughSchema.optional(),
     /** On a captain's line: the pictures it sent, each read with `inf:pictures:sent`. */
     sent: sentPicturesSchema.optional(),
     ...sentLineFields

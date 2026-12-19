@@ -1,4 +1,4 @@
-import { CAPTAIN_COMMAND } from "@shared/through";
+import { CAPTAIN_COMMAND, type MarkedThrough, THROUGH_THE_VOICE } from "@shared/through";
 
 /**
  * The integrations' command on a crewmate's search path (docs/axi-commands.md,
@@ -28,6 +28,19 @@ export const INFINITARY_COMMAND = CAPTAIN_COMMAND;
  * click names its panel.
  */
 export const FROM_THE_COMMAND = `from ${INFINITARY_COMMAND}`;
+
+/**
+ * What the first mate's turn says beside a choice, press or thread line a
+ * call's voice made on the card in front for the captain
+ * (docs/live-voice.md, "Answering the card in front").
+ */
+// i18n-exempt: served only to the first mate, never shown
+export const SPOKEN_ON_A_CALL = "spoken on a call";
+
+/** The words beside a captain's input marked `through`: the command's, or the call's. */
+export function fromWords(through: MarkedThrough): string {
+  return through === THROUGH_THE_VOICE ? SPOKEN_ON_A_CALL : FROM_THE_COMMAND;
+}
 
 /**
  * The inbox's own command before `infinitary-axi`, kept as a second name of

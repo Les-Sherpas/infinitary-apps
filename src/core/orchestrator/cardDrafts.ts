@@ -22,7 +22,9 @@ import type { AppDatabase } from "../storage/db";
  * same write that resolves or removes the card, and a change for a card
  * that is no longer open is refused, so a deleted draft never comes back.
  * No agent, published view, card evidence or export reads a draft: a pick
- * sends nothing until the captain presses a button.
+ * sends nothing until the captain presses a button. A call's voice reads and
+ * changes the draft of the card in front as the captain's own hand would
+ * (`of`, docs/live-voice.md "Answering the card in front").
  */
 
 type Row = { card_id: string; part: string; value_json: string; revision: number };
@@ -77,6 +79,21 @@ export class CardDrafts {
       else byCard.set(row.card_id, { lifecycle: row.lifecycle_id, rows: [row] });
     }
     return [...byCard].map(([cardId, held]) => draftOf(cardId, held.lifecycle, held.rows));
+  }
+
+  /**
+   * One card's draft as every window reads it, empty when it holds nothing:
+   * what a call's voice reads and changes on the card in front
+   * (docs/live-voice.md, "Answering the card in front").
+   */
+  of(cardId: string): CardDraft {
+    const lifecycle = this.db
+      .prepare<[string], Pick<Card, "lifecycle_id">>(
+        // i18n-exempt: SQL, never shown
+        "SELECT lifecycle_id FROM cards WHERE id = ?",
+      )
+      .get(cardId)?.lifecycle_id;
+    return draftOf(cardId, lifecycle ?? null, this.rows(cardId));
   }
 
   /** Whether an open card holds unsent reply words or queued notes in its reply field. */

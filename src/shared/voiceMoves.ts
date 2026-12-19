@@ -41,6 +41,23 @@ export function isVoiceMove(id: string): id is VoiceMove {
 }
 
 /**
+ * What a call's voice does on the card in front with the same `press` tool
+ * (docs/live-voice.md, "Answering the card in front"): pick an option, type
+ * into a field or the card's own reply field, press a button, or reply in its
+ * thread. The home runs them on the card's draft and its choice, never the
+ * window, and only on the card in front of the window holding the call.
+ */
+export const VOICE_CARD_ACTS = ["card.pick", "card.type", "card.press", "card.reply"] as const;
+
+export type VoiceCardAct = (typeof VOICE_CARD_ACTS)[number];
+
+const CARD_ACTS: ReadonlySet<string> = new Set(VOICE_CARD_ACTS);
+
+export function isVoiceCardAct(id: string): id is VoiceCardAct {
+  return CARD_ACTS.has(id);
+}
+
+/**
  * Refusals only the voice hears, served to a model and so in English
  * (docs/i18n.md, "What stays English"), like the window's own refusals,
  * which `runVoiceMove` reads in the source language.

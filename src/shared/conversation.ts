@@ -82,6 +82,8 @@ export const conversationRoundSchema = z.discriminatedUnion("kind", [
     card: conversationCardSchema,
     /** The button's words. */
     label: z.string(),
+    /** Pressed by voice on a call with the first mate (docs/live-voice.md). */
+    spoken: z.literal(true).optional(),
     /** The pictures the card's field sent with the choice. */
     sent: sentPicturesSchema.optional(),
     /** The text files it sent, by name and size. */
@@ -94,6 +96,8 @@ export const conversationRoundSchema = z.discriminatedUnion("kind", [
     card: conversationCardSchema,
     you: z.string(),
     answer: conversationAnswerSchema.nullable(),
+    /** Said on a call with the first mate (docs/live-voice.md), not typed. */
+    spoken: z.literal(true).optional(),
     /**
      * The first mate's reply line, for a line typed under its own card, which
      * is also a message (null while none was given); absent on any other line.

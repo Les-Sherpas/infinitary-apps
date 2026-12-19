@@ -26,7 +26,7 @@ import {
   type TaskEventKind,
   type TaskEventView,
 } from "@shared/tasks";
-import { THROUGH_THE_COMMAND } from "../askedFromTheCommand";
+import { THROUGH_THE_COMMAND, THROUGH_THE_VOICE } from "../askedFromTheCommand";
 import { INFINITARY_COMMAND } from "../integrations/commandWords";
 import type { TaskConcernRelation } from "../storage/taskEventStore";
 import { keptLoadRunInEvent } from "./keptLoadRuns";
@@ -146,7 +146,8 @@ export type ActivityContext = {
  * - a move a panel made on the captain's click says which panel
  *   (`data.panel`, docs/ui-plugins.md "A panel's cards"), and a change the
  *   captain made through `infinitary-axi` says so (`data.through`,
- *   docs/axi-commands.md, "Infinitary from your terminal");
+ *   docs/axi-commands.md, "Infinitary from your terminal"), as does one a
+ *   call's voice made on the card in front (docs/live-voice.md);
  * - another task's event that concerns this one (FI3-1189's rule 1) is a
  *   row naming that task (`from`), in its time: what happened to it, by how
  *   it stands to this one (`concernedWords`). It takes no fold, and the
@@ -213,7 +214,9 @@ export function condenseActivity(
           ? `${words} From the ${data.panel} panel.`
           : data.through === THROUGH_THE_COMMAND
             ? `${words}${/[.!?]$/.test(words) ? "" : "."} From ${INFINITARY_COMMAND}.`
-            : words;
+            : data.through === THROUGH_THE_VOICE
+              ? `${words}${/[.!?]$/.test(words) ? "" : "."} ${englishOf(said("uiCallSpoken"))}.`
+              : words;
       const span = changeSpan(text, change, changeUrl);
       return {
         id: event.id,

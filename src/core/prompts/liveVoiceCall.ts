@@ -1,5 +1,11 @@
+import type { QuestionForm } from "@shared/cardQuestions";
 import type { VoiceMovePlace } from "@shared/liveVoice";
-import { VOICE_MOVES, type VoiceMove } from "@shared/voiceMoves";
+import {
+  VOICE_CARD_ACTS,
+  VOICE_MOVES,
+  type VoiceCardAct,
+  type VoiceMove,
+} from "@shared/voiceMoves";
 import type { Said, VoiceSetup, VoiceTool } from "../call/voiceSession";
 
 /**
@@ -58,18 +64,54 @@ export const VOICE_MOVE_WORDS: Readonly<Record<VoiceMove, string>> = {
   "cards.minimize-all": "bring back every card put aside",
 };
 
+/** What each act on the card in front does, as the press tool lists it. */
+export const VOICE_CARD_ACT_WORDS: Readonly<Record<VoiceCardAct, string>> = {
+  "card.pick": "pick an option of a question on the card in front",
+  "card.type":
+    "type words into a question's field or Something else row, or into the card's reply field",
+  "card.press": "press a button on the card in front",
+  "card.reply": "reply in the card's thread",
+};
+
 /**
  * The voice's press tool: a move on the card stack of the window holding the
- * call, which that window runs at once with no first mate turn.
+ * call, which that window runs at once with no first mate turn, or an act on
+ * the card in front, which the app runs on the card's draft and choice as the
+ * captain's own hand does.
  */
 export const PRESS_TOOL: VoiceTool = {
   kind: "press",
   name: "press",
-  description: `Move through the cards on the captain's screen at once. It changes only what the screen shows, or puts the card in front aside or brings cards back, as the captain's own keys do. Moves: ${VOICE_MOVES.map((move) => `${move} (${VOICE_MOVE_WORDS[move]})`).join("; ")}.`,
+  description: `Move through the cards on the captain's screen, or answer the card in front, at once, as the captain's own keys and clicks do. Moves: ${VOICE_MOVES.map((move) => `${move} (${VOICE_MOVE_WORDS[move]})`).join("; ")}. On the card in front: ${VOICE_CARD_ACTS.map((act) => `${act} (${VOICE_CARD_ACT_WORDS[act]})`).join("; ")}.`,
   parameters: {
-    move: { description: "The move to make.", options: VOICE_MOVES },
+    move: {
+      description: "The move or act to make.",
+      options: [...VOICE_MOVES, ...VOICE_CARD_ACTS],
+    },
     card: {
       description: "For cards.go-to only: words of the card's title, as the captain said them.",
+      optional: true,
+    },
+    question: {
+      description:
+        "For card.pick, and for card.type into a question: the question's name, as the card note gives it. Leave it out for card.type into the reply field.",
+      optional: true,
+    },
+    value: {
+      description:
+        "For card.pick: the option's value, as the card note gives it; several checkbox values joined by |, or nothing to clear the pick.",
+      optional: true,
+    },
+    words: {
+      description: "For card.type and card.reply: the words, as the captain said them.",
+      optional: true,
+    },
+    button: {
+      description: "For card.press: the button's id, as the card note gives it.",
+      optional: true,
+    },
+    version: {
+      description: "For card.press: the card's version, as the card note gives it.",
       optional: true,
     },
   },
@@ -79,7 +121,48 @@ export const PRESS_TOOL: VoiceTool = {
 export const PRESS_INSTRUCTIONS = `Moving through the cards:
 - These moves come before rule 1: to move through the cards on the captain's screen, call press, never work, even when the captain says show or open: show the next, previous or next new card, go to a card by its title, even one put aside, scroll the card in front, maximize or restore it, show one of its tabs, show or hide its thread, put the card in front aside, or bring back every card put aside. Its result comes at once.
 - After a press, say in a few words what moved, such as "Here's the next one: the release notes card." If its result says it did not happen, say why in a few words. If it says where the card was, such as put aside, say that too.
-- Everything else still goes to work, including choosing, answering, approving or closing a card.`;
+
+Answering the card in front:
+- These come before rule 1 too: to answer the card in front of the captain, call press, never work, as the captain's own hand would: card.pick picks an option; card.type types words into a question's field, into its Something else row, or with no question into the card's reply field, whose words go with the next button; card.press presses a button, Decline, Got it and Done included; card.reply replies in the card's thread. Name questions, options and buttons by the names and values the card note gives, and give card.press the card's version from the note.
+- Say the button's words as you press it, such as "Pressing Ship it." When you are unsure which button, option or question the captain means, ask before you press or pick.
+- A button marked "waits for the captain's click" is never pressed by voice: say it waits for their click on the screen.
+- Everything else still goes to work, including anything about a card that is not in front.`;
+
+/** What the voice hears once it picked or typed on the card in front. */
+export function cardChangedResult(what: string): string {
+  return `Done: ${what}. The card in front shows it now; say so in a few words.`;
+}
+
+/** What the voice hears once its press went; the card in front next comes as its own note. */
+export function cardPressedResult(label: string): string {
+  return `Pressed "${label}". Say in a few words what you pressed.`;
+}
+
+/** What the voice hears once its reply is in the card's thread. */
+export const CARD_REPLIED_RESULT =
+  "Your reply is in the card's thread; the card stays up. Say so in a few words.";
+
+/** What the voice hears when an act on the card in front did not happen, and why. */
+export function cardActRefusedResult(refusal: string): string {
+  return `Nothing happened: ${refusal}. Say so in a few words.`;
+}
+
+/** Why an act on the card in front did not happen, served to the voice and so in English. */
+export const CARD_ACT_REFUSALS = {
+  noCard: "no card is in front of the captain",
+  noAnswering: "this call cannot answer cards; ask the captain to use the screen",
+  changed:
+    "the card in front changed since you read it. Read its new version in the card note, and ask the captain again if the change matters",
+  noButton: (id: string) => `the card in front has no button "${id}"`,
+  held: (label: string) => `"${label}" waits for the captain's own click on the screen`,
+  noQuestion: (name: string) => `the card in front has no question "${name}"`,
+  noOption: (name: string, value: string) => `"${name}" has no option "${value}"`,
+  oneOption: (name: string) => `"${name}" takes one option`,
+  noWriteIn: (name: string) => `"${name}" has no Something else row or field to type into`,
+  noWords: "say the words to type or reply",
+  closed: "the card closed",
+  tooLarge: "that is more than the card takes",
+} as const;
 
 /**
  * The same call for GPT-Live, which has no tool and marks the moment it needs
@@ -149,7 +232,7 @@ export function moveRefusedResult(refusal: string): string {
 
 /** What the voice hears when it pressed something that is not a move on the card stack. */
 export const NOT_A_MOVE_RESULT =
-  "Nothing moved: that is not a move on the card stack. If the captain asked for something else, call work with their request.";
+  "Nothing moved: that is not a move on the card stack or an act on the card in front. If the captain asked for something else, call work with their request.";
 
 /** What the voice hears when the window holding the call did not answer its move in time. */
 export const MOVE_UNANSWERED_RESULT =
@@ -200,20 +283,76 @@ export function coversEarlier(result: string): string {
 /** What follows a card's words when the voice is given only their start. */
 export const CARD_GOES_ON = "(The card goes on past here; you were not given the rest.)";
 
+/** One button the card note names: its id, which a press names, and its words. */
+export type CardNoteButton = {
+  id: string;
+  label: string;
+  recommended: boolean;
+  /** It waits for the captain's own click: a call's voice cannot press it. */
+  held?: true;
+};
+
+/** One question the card note names, with what its draft holds now. */
+export type CardNoteQuestion = QuestionForm & {
+  /** The values picked or typed now; absent while the card's draft holds no answer to it. */
+  picked?: string[];
+  /** The words in its Something else row. */
+  written?: string;
+};
+
+const CHOICE_KINDS = new Set(["radio", "checkbox", "select"]);
+
+function buttonWords(button: CardNoteButton): string {
+  const marks = [
+    ...(button.recommended ? ["recommended"] : []),
+    ...(button.held ? ["waits for the captain's click"] : []),
+  ];
+  return `${button.id} "${button.label}"${marks.length ? ` (${marks.join(", ")})` : ""}`;
+}
+
+function questionWords(question: CardNoteQuestion): string {
+  const head = `${question.name} (${question.kind}${question.label ? `, "${question.label}"` : ""}${question.required ? ", required" : ""})`;
+  const options = question.options.map(
+    (option) =>
+      `${option.value}${option.label && option.label !== option.value ? ` "${option.label}"` : ""}${option.recommended ? " (recommended)" : ""}`,
+  );
+  if (question.writeIn) options.push("a Something else row");
+  const offered = options.length ? `: ${options.join(", ")}` : "";
+  if (question.picked === undefined && question.written === undefined) return head + offered;
+  const picked = question.picked ?? [];
+  if (!CHOICE_KINDS.has(question.kind)) return `${head}${offered}; now "${picked.join(" ")}"`;
+  const now = [
+    ...picked,
+    ...(question.written !== undefined ? [`Something else "${question.written}"`] : []),
+  ];
+  return `${head}${offered}; picked ${now.length ? now.join(", ") : "nothing"}`;
+}
+
 /**
- * The card in front as the voice reads it: its title, version, words and
- * choices. The version changes whenever the card's author revises it;
- * `goesOn` says the words are only the card's first words.
+ * The card in front as the voice reads it: its title, version, words,
+ * buttons by id and words, its questions with their options and what is
+ * picked now, and the words in its reply field. The version changes whenever
+ * the card's author revises it; `goesOn` says the words are only the card's
+ * first words.
  */
 export function cardNoteText(card: {
   title: string;
   version?: string;
   words: string;
-  choices: string[];
+  buttons: readonly CardNoteButton[];
+  questions: readonly CardNoteQuestion[];
+  reply?: string;
   goesOn?: boolean;
 }): string {
   const words = card.goesOn ? `${card.words} ${CARD_GOES_ON}`.trimStart() : card.words;
-  return `Title: "${card.title}".${card.version ? ` Version: ${card.version}.` : ""} ${words}${card.choices.length ? ` Choices: ${card.choices.join(", ")}.` : " No choices; it is a note."}`;
+  const buttons = card.buttons.length
+    ? ` Buttons: ${card.buttons.map(buttonWords).join("; ")}.`
+    : " No buttons.";
+  const questions = card.questions.length
+    ? ` Questions: ${card.questions.map(questionWords).join("; ")}.`
+    : "";
+  const reply = card.reply ? ` Its reply field holds: "${card.reply}".` : "";
+  return `Title: "${card.title}".${card.version ? ` Version: ${card.version}.` : ""} ${words}${buttons}${questions}${reply}`;
 }
 
 /** The call's instructions with the card in front after them, which replaces any earlier one. */

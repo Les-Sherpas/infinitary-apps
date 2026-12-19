@@ -16,7 +16,7 @@ import {
   cardContributorSchema,
   cardRevisionSchema,
 } from "@shared/cards";
-import { THROUGH_THE_COMMAND } from "@shared/through";
+import { markedThroughOf } from "@shared/through";
 import { z } from "zod";
 import { lineFiles } from "./sentFiles";
 
@@ -107,8 +107,8 @@ function storedMessageOf(row: MessageRow): CardMessage {
   }
   if (row.answers_message !== null) message.answersMessage = row.answers_message;
   if (row.clarification === 1) message.clarification = true;
-  if (row.who === "captain" && row.through === THROUGH_THE_COMMAND)
-    message.through = THROUGH_THE_COMMAND;
+  const through = row.who === "captain" ? markedThroughOf(row.through) : undefined;
+  if (through) message.through = through;
   if (row.who === "host" && row.revision_json) {
     try {
       const revision = cardRevisionSchema.safeParse(JSON.parse(row.revision_json));

@@ -1,0 +1,264 @@
+import { DECLINE_ACTION_ID, NOTE_DONE_ACTION_ID } from "@shared/cardLeave";
+import { describe, expect, it, vi } from "vitest";
+import {
+  decodeContext,
+  fakeClockEachTest,
+  setup,
+  tick,
+  toolsOf,
+} from "../../../tests/helpers/firstmateHarness";
+import { asTheVoice } from "../askedFromTheCommand";
+import { CardDrafts } from "../orchestrator/cardDrafts";
+import { CARD_ACT_REFUSALS } from "../prompts/liveVoiceCall";
+import { CardStore } from "../storage/cardStore";
+import { cardVersionOf } from "./cardNote";
+import { homeVoiceCardHost } from "./homeCardActs";
+import { voiceCardAct } from "./voiceCardActs";
+
+/**
+ * INF-15545, part voice-picks-buttons of INF-15533's approved plan: on a
+ * desktop call the voice answers the card in front the way the captain's
+ * hand would - picks, typed words, the reply field, a press of an ordinary
+ * button, Got it, Done and Decline, and a reply in the thread - through the
+ * core path `infinitary-axi card act` takes, marked as spoken on a call. The
+ * captain chose that buttons held for their click stay refused to the voice
+ * in this part. Each test runs the real first mate, card service, drafts and
+ * task record (tests/helpers/firstmateHarness.ts); the call's own part, what
+ * the voice is offered and told, is in calls.test.ts.
+ */
+
+fakeClockEachTest();
+
+const RELEASE_BODY = [
+  "<p>The release is ready; pick the day it goes out.</p>",
+  "<fieldset><legend>Release day</legend>",
+  '<label><input type="radio" name="day" value="tue" required data-inf-recommended> Tuesday</label>',
+  '<label><input type="radio" name="day" value="thu" required> Thursday</label>',
+  '<label><input type="radio" name="day" value="other" data-inf-write-in> Something else</label>',
+  "</fieldset>",
+  '<label for="release-name">Release name</label><input id="release-name" name="release_name">',
+].join("");
+
+function voiceOn(harness: ReturnType<typeof setup>) {
+  const drafts = new CardDrafts(harness.db, () => {});
+  const host = homeVoiceCardHost({ supervisor: harness.supervisor, drafts, tasks: harness.tasks });
+  return {
+    drafts,
+    act: (front: string | undefined, ...rest: [Parameters<typeof voiceCardAct>[2], object]) =>
+      asTheVoice(() => voiceCardAct(host, front, rest[0], rest[1])),
+    version: (cardId: string) => {
+      const shown = harness.supervisor.cards.shown(cardId);
+      return shown ? (cardVersionOf(shown) ?? "") : "";
+    },
+  };
+}
+
+describe("a call's voice answering the card in front", () => {
+  it("picks, types and presses an ordinary button with the draft's answers, and the first mate hears it was spoken on a call", async () => {
+    const harness = setup();
+    const { supervisor, session, db } = harness;
+    await harness.agent.converse("hello");
+    session.emitTurnEnd("Hello.");
+    session.resolveNextPrompt();
+    await tick();
+    const cardId = supervisor.addFirstmateCard({
+      title: "Pick the release day",
+      body: RELEASE_BODY,
+      actions: [
+        { id: "ship", label: "Ship it", default: true },
+        { id: "hold", label: "Hold the release" },
+      ],
+    });
+    const voice = voiceOn(harness);
+
+    expect(
+      voice.act(cardId, "card.type", { question: "day", words: "Friday after lunch" }),
+    ).toEqual({ changed: 'wrote the words in the Something else row of "Release day"' });
+    expect(voice.act(cardId, "card.type", { question: "release_name", words: "Blue" })).toEqual({
+      changed: 'typed the words into "Release name"',
+    });
+    expect(voice.act(cardId, "card.type", { words: "Tell support first" })).toEqual({
+      changed: "typed the words into the card's reply field",
+    });
+    // Every window reads the same draft, which is how the picks show on every Mac and phone.
+    expect(voice.drafts.of(cardId)).toMatchObject({
+      answers: [
+        { name: "day", values: [], changed: true, written: "Friday after lunch" },
+        { name: "release_name", values: ["Blue"], changed: true },
+      ],
+      words: "Tell support first",
+    });
+
+    expect(
+      voice.act(cardId, "card.press", { button: "ship", version: voice.version(cardId) }),
+    ).toEqual({ pressed: "Ship it" });
+    await tick();
+
+    const choice = new CardStore(db).resolutionOf(cardId);
+    expect(choice).toMatchObject({ action: "ship", through: "voice" });
+    const served = session.prompts.at(-1) as string;
+    expect(served).toContain(
+      `Choice on card "Pick the release day" (${cardId}), spoken on a call.`,
+    );
+    expect(served).toContain("Friday after lunch");
+    expect(served).toContain("Blue");
+    expect(served).toContain("Tell support first");
+    const resolutions = decodeContext(served).captain_resolutions as string[];
+    expect(resolutions).toContainEqual(
+      expect.stringContaining(
+        `- card ${cardId} (decision) "Pick the release day" no task: chose "Ship it", spoken on a call,`,
+      ),
+    );
+  });
+
+  it("picks one option of a radio, and refuses an option, a question or a second option the card does not offer", () => {
+    const harness = setup();
+    const cardId = harness.supervisor.addFirstmateCard({
+      title: "Pick the release day",
+      body: RELEASE_BODY,
+      actions: [{ id: "ship", label: "Ship it", default: true }],
+    });
+    const voice = voiceOn(harness);
+    expect(voice.act(cardId, "card.pick", { question: "day", value: "thu" })).toEqual({
+      changed: 'picked "Thursday" for "Release day"',
+    });
+    expect(voice.drafts.of(cardId).answers).toEqual([
+      { name: "day", values: ["thu"], labels: ["Thursday"], changed: true },
+    ]);
+    expect(voice.act(cardId, "card.pick", { question: "day", value: "fri" })).toEqual({
+      refused: CARD_ACT_REFUSALS.noOption("day", "fri"),
+    });
+    expect(voice.act(cardId, "card.pick", { question: "day", value: "tue|thu" })).toEqual({
+      refused: CARD_ACT_REFUSALS.oneOption("day"),
+    });
+    expect(voice.act(cardId, "card.pick", { question: "speed", value: "fast" })).toEqual({
+      refused: CARD_ACT_REFUSALS.noQuestion("speed"),
+    });
+    expect(voice.drafts.of(cardId).answers).toEqual([
+      { name: "day", values: ["thu"], labels: ["Thursday"], changed: true },
+    ]);
+  });
+
+  it("presses only at the version it read, and never a button held for the captain's click", () => {
+    const harness = setup();
+    const cardId = harness.supervisor.addFirstmateCard({
+      title: "Merge the footer fix?",
+      body: "<p>The footer no longer overlaps the last card.</p>",
+      actions: [
+        {
+          id: "later",
+          label: "Ask me tomorrow",
+          until: { kind: "date", at: Date.UTC(2027, 0, 4, 17) },
+        },
+        { id: "wait", label: "Not now", default: true },
+      ],
+    });
+    const voice = voiceOn(harness);
+    const version = voice.version(cardId);
+    expect(voice.act(cardId, "card.press", { button: "wait", version: `${version}-old` })).toEqual({
+      refused: CARD_ACT_REFUSALS.changed,
+    });
+    expect(voice.act(cardId, "card.press", { button: "later", version })).toEqual({
+      refused: CARD_ACT_REFUSALS.held("Ask me tomorrow"),
+    });
+    expect(voice.act(cardId, "card.press", { button: "merge", version })).toEqual({
+      refused: CARD_ACT_REFUSALS.noButton("merge"),
+    });
+    expect(harness.supervisor.cards.shown(cardId)).toBeDefined();
+    expect(new CardStore(harness.db).resolutionOf(cardId)).toBeUndefined();
+  });
+
+  it("declines a decision with the app's Decline, marked as the voice's", () => {
+    const harness = setup();
+    const cardId = harness.supervisor.addFirstmateCard({
+      title: "Pick the release day",
+      body: RELEASE_BODY,
+      actions: [
+        { id: "ship", label: "Ship it", default: true },
+        { id: "hold", label: "Hold the release" },
+      ],
+    });
+    const voice = voiceOn(harness);
+    expect(
+      voice.act(cardId, "card.press", {
+        button: DECLINE_ACTION_ID,
+        version: voice.version(cardId),
+      }),
+    ).toEqual({ pressed: "Decline" });
+    expect(new CardStore(harness.db).resolutionOf(cardId)).toMatchObject({
+      action: DECLINE_ACTION_ID,
+      through: "voice",
+    });
+  });
+
+  it("replies in the card's thread, marked as the voice's, and the card stays up", () => {
+    const harness = setup();
+    const cardId = harness.supervisor.addFirstmateCard({
+      title: "Pick the release day",
+      body: RELEASE_BODY,
+      actions: [{ id: "ship", label: "Ship it", default: true }],
+    });
+    const voice = voiceOn(harness);
+    expect(voice.act(cardId, "card.reply", { words: "Can it wait for the docs?" })).toEqual({
+      replied: true,
+    });
+    const line = harness.supervisor.cards
+      .thread(cardId)
+      .messages.find((message) => message.text === "Can it wait for the docs?");
+    expect(line).toMatchObject({ who: "captain", through: "voice" });
+    expect(harness.supervisor.cards.shown(cardId)).toBeDefined();
+  });
+
+  it("presses Got it on a note and Done on a saved answer, which closes its answer task", async () => {
+    const { supervisor, crewSpecs, tasks, db, ...rest } = setup({});
+    const harness = { supervisor, crewSpecs, tasks, db, ...rest };
+    const { taskId } = await supervisor.intake.commission({
+      title: "Check the issue 12 reply against the guide",
+      intent: {
+        goal: "Say whether the issue 12 reply follows the reply guide",
+        userWords: "does the issue 12 reply follow our guide?",
+        constraints: [{ kind: "read-only" }],
+      },
+      shape: { kind: "research" },
+    });
+    await vi.waitFor(() => expect(crewSpecs).toHaveLength(1));
+    const onCard = crewSpecs[0]?.callbacks?.onCard;
+    await onCard?.({
+      title: "The reply opens with the summary",
+      body: "<p>The summary line is first, as the guide asks.</p>",
+      actions: [],
+    });
+    await onCard?.({
+      title: "The issue 12 reply lacks the thanks line",
+      body: "<p>The guide asks every reply to thank the reporter; this one does not.</p>",
+      actions: [],
+      answering: true,
+    });
+    await toolsOf(crewSpecs).get("report")?.execute("r1", {
+      text: "The answer is on its card.",
+      summary: "The reply lacks the thanks line.",
+    });
+    const [note, answer] = [
+      "The reply opens with the summary",
+      "The issue 12 reply lacks the thanks line",
+    ].map((title) => supervisor.cards.openCardsFor(taskId).find((card) => card.title === title));
+    if (!note || !answer) throw new Error("the crewmate's notes are not up");
+    const voice = voiceOn(harness);
+
+    expect(
+      voice.act(note.id, "card.press", {
+        button: NOTE_DONE_ACTION_ID,
+        version: voice.version(note.id),
+      }),
+    ).toEqual({ pressed: "Got it" });
+    expect(
+      voice.act(answer.id, "card.press", { button: "Done", version: voice.version(answer.id) }),
+    ).toEqual({ pressed: "Done" });
+    const store = new CardStore(db);
+    expect(store.resolutionOf(note.id)).toMatchObject({ through: "voice" });
+    expect(store.resolutionOf(answer.id)).toMatchObject({ through: "voice" });
+    await vi.waitFor(() =>
+      expect(tasks.get(taskId)).toMatchObject({ status: "done", closedReason: "answered" }),
+    );
+  });
+});

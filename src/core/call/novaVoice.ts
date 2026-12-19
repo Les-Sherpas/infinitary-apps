@@ -12,6 +12,7 @@ import {
   VOICE_INPUT_RATE,
   VOICE_SETUP_MS,
   type VoiceEvents,
+  type VoicePressArgs,
   type VoiceSession,
   type VoiceSetup,
   VoiceUnreachable,
@@ -278,7 +279,7 @@ export async function openNovaVoice(input: {
     },
     ...(events.press
       ? {
-          press: (call: { id: string; move: string; card?: string }) => {
+          press: (call: { id: string; move: string } & VoicePressArgs) => {
             requests.set(call.id, call.move);
             events.press?.(call);
           },
