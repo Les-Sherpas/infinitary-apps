@@ -264,6 +264,35 @@ export const taskDeliveryViewSchema = z.object({
 });
 export type TaskDeliveryView = z.infer<typeof taskDeliveryViewSchema>;
 
+/**
+ * What a Tasks row's delivery keeps from a home with `board-rows-slim`
+ * (INF-15578's plan, part slim-board): the facts the crew summary, the peek
+ * and a phone's record draw from a row before the record's own read
+ * answers - the change, its checks and its review. Evidence, captain
+ * actions, review lines and check records stay on the record's read: on a
+ * copy of a real record they were 8.4 MB of a 22.0 MB board.
+ */
+export const BOARD_DELIVERY_FIELDS = [
+  "mode",
+  "prUrl",
+  "prNumber",
+  "changeLabel",
+  "headSha",
+  "ci",
+  "ciAt",
+  "checks",
+  "ciStartedAt",
+  "ciFinishedAt",
+  "runChecks",
+  "landedMode",
+  "reviewVerdict",
+  "reviewSha",
+  "reviewCovers",
+  "reviewSameFiles",
+  "reviewRisk",
+  "reviewFrom",
+] as const satisfies readonly (keyof TaskDeliveryView)[];
+
 /** Derived on read, never stored (design principle 4). */
 export const taskFlagsSchema = z.object({
   /** An uncleared `blocks` edge points at it. */
@@ -480,7 +509,14 @@ const taskViewShape = {
    * written, and on an older home: a reader uses `taskShortTitle`.
    */
   shortTitle: z.string().optional(),
-  goal: z.string().nullable(),
+  /**
+   * The task's goal text. A home with `board-rows-slim` leaves it off every
+   * row it sends as a Tasks row (the board, its pushes, search and key
+   * lookups, a record's parts) and sends it on the record's own read
+   * (`inf:tasks:detail`), where it is always present; an older home sends
+   * it on every row.
+   */
+  goal: z.string().nullable().optional(),
   /** 0 urgent .. 3 low. */
   priority: z.number(),
   status: taskStatusSchema,
@@ -564,6 +600,11 @@ const taskViewShape = {
       into: z.string().optional(),
     })
     .nullable(),
+  /**
+   * On a Tasks row from a home with `board-rows-slim`, only the summary its
+   * rows draw (`BOARD_DELIVERY_FIELDS`): the change, its checks and its
+   * review. The record's own read carries the whole delivery.
+   */
   delivery: taskDeliveryViewSchema.nullable(),
   /**
    * The latest report's one-line headline: the summary its crewmate gave,
@@ -785,6 +826,14 @@ export type TaskBoard = z.infer<typeof taskBoardSchema>;
 export const taskBoardReadSchema = z.object({ closed: z.boolean() });
 export type TaskBoardRead = z.infer<typeof taskBoardReadSchema>;
 
+/**
+ * How a reader asks `inf:tasks:search` (`board-rows-slim`): `board: true`
+ * also lists, first, the board's rows whose goal holds the text, for a
+ * reader that matched goals on board rows before they left the goal off.
+ */
+export const taskSearchReadSchema = z.strictObject({ board: z.literal(true).optional() });
+export type TaskSearchRead = z.infer<typeof taskSearchReadSchema>;
+
 /** Closed rows stay on the board this long after closing. */
 export const BOARD_RECENT_MS = 7 * 24 * 60 * 60 * 1000;
 
@@ -951,6 +1000,8 @@ export type TaskCardRow = z.infer<typeof taskCardRowSchema>;
 
 /** One record in full: the view plus what the board leaves out. */
 const taskDetailObject = taskViewSchema.extend({
+  /** The goal text, whole: the record's read always carries it, a Tasks row may not. */
+  goal: z.string().nullable(),
   cost: taskCostViewSchema.optional(),
   /**
    * Its parts, each as its Tasks row reads it, in the order they were filed

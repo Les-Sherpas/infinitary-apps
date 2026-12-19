@@ -100,7 +100,14 @@ beforeAll(async () => {
   for (const id of stuck) {
     const worktreeDir = join(userDataDir, "worktrees", id);
     mkdirSync(worktreeDir, { recursive: true });
-    seedTask(tasks, { id, title: `Tidy ${id}`, status: "completed", worktreeDir });
+    seedTask(tasks, {
+      id,
+      title: `Tidy ${id}`,
+      // Only its goal names the lighthouse, for task search (`board-rows-slim`).
+      ...(id === "axi-read" ? { goal: "Sweep the lighthouse log before the storm." } : {}),
+      status: "completed",
+      worktreeDir,
+    });
     tasks.turns.recordRecovery(id, {
       rung: 2,
       count: 2,
@@ -336,6 +343,10 @@ describe("infinitary-axi", () => {
 
     const task = answer((await run(["task", "show", key])).stdout);
     expect(task).toMatchObject({ key, title: "Tidy axi-read" });
+    // A board row carries no goal; task search still finds a live task by its goal's words.
+    const found = await run(["task", "search", "lighthouse"]);
+    expect(found.exitCode).toBe(0);
+    expect(answer(found.stdout).tasks).toEqual([{ key, title: "Tidy axi-read", status: "active" }]);
 
     const detail = answer((await run(["api", "show", "inf:tasks:detail"])).stdout);
     expect(detail).toMatchObject({ channel: "inf:tasks:detail", effect: "read", required: 1 });

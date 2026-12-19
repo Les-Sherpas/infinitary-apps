@@ -295939,7 +295939,14 @@ ${startersHtml()}`;
      * written, and on an older home: a reader uses `taskShortTitle`.
      */
     shortTitle: string().optional(),
-    goal: string().nullable(),
+    /**
+     * The task's goal text. A home with `board-rows-slim` leaves it off every
+     * row it sends as a Tasks row (the board, its pushes, search and key
+     * lookups, a record's parts) and sends it on the record's own read
+     * (`inf:tasks:detail`), where it is always present; an older home sends
+     * it on every row.
+     */
+    goal: string().nullable().optional(),
     /** 0 urgent .. 3 low. */
     priority: number(),
     status: taskStatusSchema,
@@ -296015,6 +296022,11 @@ ${startersHtml()}`;
        */
       into: string().optional()
     }).nullable(),
+    /**
+     * On a Tasks row from a home with `board-rows-slim`, only the summary its
+     * rows draw (`BOARD_DELIVERY_FIELDS`): the change, its checks and its
+     * review. The record's own read carries the whole delivery.
+     */
     delivery: taskDeliveryViewSchema.nullable(),
     /**
      * The latest report's one-line headline: the summary its crewmate gave,
@@ -296183,6 +296195,7 @@ ${startersHtml()}`;
     closedLeftOut: object({ done: record(string(), array(string())) }).optional()
   });
   const taskBoardReadSchema = object({ closed: boolean() });
+  const taskSearchReadSchema = strictObject({ board: literal(true).optional() });
   const taskEventViewSchema = object({
     id: number(),
     at: number(),
@@ -296291,6 +296304,8 @@ ${startersHtml()}`;
     ...taskCardHoldsShape
   });
   taskViewSchema.extend({
+    /** The goal text, whole: the record's read always carries it, a Tasks row may not. */
+    goal: string().nullable(),
     cost: taskCostViewSchema.optional(),
     /**
      * Its parts, each as its Tasks row reads it, in the order they were filed
@@ -296679,8 +296694,9 @@ ${startersHtml()}`;
     },
     // Closed work the board no longer lists, found by typed text (FI3-579
     // piece 3): the Tasks filter's "earlier" group. Empty text finds nothing.
+    // `{ board: true }` lists the board's rows whose goal holds it first.
     "inf:tasks:search": {
-      request: tuple([string().max(200)])
+      request: tuple([string().max(200), taskSearchReadSchema.optional()])
     },
     // The recorded tasks with exactly these keys, live or closed at any age
     // (INF-3896): the window looks up every task key it draws that the board

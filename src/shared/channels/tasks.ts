@@ -24,7 +24,13 @@ import {
   taskBrowserReturnSchema,
   taskBrowserSizeSchema,
 } from "../taskBrowser";
-import { taskBoardReadSchema, taskBoardSchema, taskDetailSchema, taskViewSchema } from "../tasks";
+import {
+  taskBoardReadSchema,
+  taskBoardSchema,
+  taskDetailSchema,
+  taskSearchReadSchema,
+  taskViewSchema,
+} from "../tasks";
 import { type ChannelDeclaration, okSchema } from "./common";
 
 /** The feed, the crew's counts, the task board and records, and a task's browser. */
@@ -123,11 +129,12 @@ export const taskChannels = {
   },
   // Closed work the board no longer lists, found by typed text (FI3-579
   // piece 3): the Tasks filter's "earlier" group. Empty text finds nothing.
+  // `{ board: true }` lists the board's rows whose goal holds it first.
   "inf:tasks:search": {
     effect: "read",
     surface: "core",
     reach: "views",
-    request: z.tuple([z.string().max(200)]),
+    request: z.tuple([z.string().max(200), taskSearchReadSchema.optional()]),
     response: z.array(taskViewSchema),
   },
   // The recorded tasks with exactly these keys, live or closed at any age

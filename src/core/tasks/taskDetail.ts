@@ -19,6 +19,7 @@ import { askReceipt } from "../storage/askStore";
 import { currentChange, taskPullRequestsOf } from "../storage/changeProjection";
 import type { TaskEvent } from "../storage/taskEventStore";
 import type { TaskRecord } from "../storage/taskRecords";
+import { deliveryViewOf } from "./deliveryView";
 import { standingDependencyWaits } from "./dependencyWaits";
 import { openWorkUnderFinished, settlePartsStatus } from "./partsStatus";
 import { type ConcernedEventView, condenseActivity } from "./recordActivity";
@@ -203,11 +204,12 @@ export function taskDetailOf(
   // listed only on the record's read (INF-2490).
   const pullRequests = taskPullRequestsOf(tasks.changesFor(id), finishingChange(options, record));
   // The record keeps a reader's words marked for the agents that read it; the person reads them bare.
+  // The row leaves the goal and most of the delivery to this read (`board-rows-slim`).
+  const delivery = deliveryViewOf(record.delivery);
   return withoutReaderMarksIn({
     ...view,
-    ...(view.delivery && pullRequests.length > 0
-      ? { delivery: { ...view.delivery, pullRequests } }
-      : {}),
+    goal: record.goal,
+    delivery: delivery && pullRequests.length > 0 ? { ...delivery, pullRequests } : delivery,
     ...(origin
       ? {
           filing: {

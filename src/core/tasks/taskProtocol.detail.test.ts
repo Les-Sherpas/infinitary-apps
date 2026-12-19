@@ -8,6 +8,7 @@ import { describe, expect, it } from "vitest";
 import { noSurfaceProof } from "../../../tests/helpers/liveValidation";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import { taskProtocolFixture } from "../../../tests/helpers/taskProtocol";
+import { carriesTerminalStep } from "../connection/terminalStepCompatibility";
 import { DecisionStore } from "../storage/decisionStore";
 import { seedTask } from "./seedTask";
 import { exportTaskRecords, parseTaskExport } from "./taskExport";
@@ -569,6 +570,82 @@ describe("the task protocol (task-system P3)", () => {
       revision: 1,
       verdict: "no-surface",
     });
+  });
+
+  // INF-15578's plan, part slim-board: on a copy of a real record goal text was 7.9 MB and
+  // delivery 8.4 MB of a 22.0 MB board, and its 4 terminal marks rode in delivery.
+  it("leaves the goal and all but the delivery summary off a board row, and the record carries both whole", async () => {
+    const { tasks, protocol } = taskProtocolFixture();
+    tasks.create({
+      id: "a",
+      title: "Color the chart",
+      goal: "Color the chart's bars by the team that owns each check.",
+      prompt: "p",
+      repoId: "r1",
+    });
+    const head = "b".repeat(40);
+    const captainAction = {
+      requirements: [],
+      generation: 1,
+      state: "deferred",
+      cardId: "card-rebuild",
+      presentedGeneration: 1,
+      activatedAt: 1,
+      opened: { runId: "run-1", computer: "dev-1" },
+    };
+    seedDelivery(tasks, "a", {
+      mode: "direct-pr",
+      prUrl: "https://github.com/example/chart/pull/88",
+      prNumber: 88,
+      changeLabel: "#88",
+      prBase: "main",
+      headSha: head,
+      ci: "red",
+      checks: {
+        headSha: head,
+        items: [{ name: "linux-checks", state: "failure" }],
+        absenceDeclared: false,
+      },
+      reviewVerdict: "findings",
+      reviewSha: head,
+      reviewRounds: 2,
+      captainAction: captainAction as never,
+    });
+
+    const board = taskBoardSchema.parse(protocol.board());
+    const row = board.tasks.find((task) => task.id === "a");
+    expect(row).not.toHaveProperty("goal");
+    expect(row?.delivery).toEqual({
+      mode: "direct-pr",
+      prUrl: "https://github.com/example/chart/pull/88",
+      prNumber: 88,
+      changeLabel: "#88",
+      headSha: head,
+      ci: "red",
+      checks: {
+        headSha: head,
+        items: [{ name: "linux-checks", state: "failure" }],
+        absenceDeclared: false,
+      },
+      reviewVerdict: "findings",
+      reviewSha: head,
+    });
+    // The row's own step summary stays; its terminal run rides only the record's read.
+    expect(row?.requiredAction).toMatchObject({ cardId: "card-rebuild", state: "deferred" });
+    expect(carriesTerminalStep(JSON.stringify(board))).toBe(false);
+
+    const detail = taskDetailSchema.parse(protocol.detail("a"));
+    expect(detail.goal).toBe("Color the chart's bars by the team that owns each check.");
+    expect(detail.delivery).toMatchObject({
+      reviewRounds: 2,
+      captainAction: { opened: { runId: "run-1", computer: "dev-1" } },
+    });
+    expect(detail.parts ?? []).toEqual([]);
+    // A reader that matched goals on the board asks the home to (`{ board: true }`).
+    expect((await protocol.search("team that owns", { board: true })).map((t) => t.id)).toEqual([
+      "a",
+    ]);
+    expect(await protocol.search("team that owns")).toEqual([]);
   });
 
   it("keeps a captain drop of unstarted work as a dropped record, not done", () => {

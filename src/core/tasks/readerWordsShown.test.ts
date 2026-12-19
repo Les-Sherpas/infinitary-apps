@@ -102,7 +102,8 @@ it("serves a reader's saved words to the person's screens without marks, and kee
       board: protocol.board(),
       keys: protocol.byKeys([reader.key, followup.key]),
     };
-    expect(served.board.tasks.find((row) => row.id === followup.id)?.goal).toBe(GOAL);
+    // A Tasks row leaves the goal to the record's read (`board-rows-slim`), checked above as `shown.goal`.
+    expect(served.board.tasks.map((row) => row.id)).toContain(followup.id);
     expect(JSON.stringify(served)).not.toMatch(MARKS);
   } finally {
     protocol.dispose();
