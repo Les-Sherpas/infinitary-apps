@@ -88,6 +88,15 @@ export function comparisonBase(base: string, resolves: (ref: string) => boolean)
   throw new Error(`The comparison base ${base} names no commit in this checkout, nor does ${remote}; request a branch where the project lives or a commit.`);
 }
 
+export function journeyComparison(ref: string): { base: string; changed: string[] } {
+  const base = comparisonBase(ref, (candidate) =>
+    spawnSync("git", ["rev-parse", "--verify", "--quiet", "--end-of-options", `${candidate}^{commit}`], { stdio: "ignore" }).status === 0,
+  );
+  const changed = changedPaths(base, "HEAD");
+  if (changed === undefined) throw new Error("Cannot read the comparison for edited journey files.");
+  return { base, changed };
+}
+
 export function runJourneyRounds(
   rounds: readonly string[][],
   run: (files: string[], round: number) => number | null,
@@ -108,11 +117,7 @@ function main(): void {
   const files = value("--files").split(/\s+/).filter(Boolean);
   if (!files.length || files.some((file) => !/^tests\/e2e\/[^/]+\.spec\.ts$/.test(file) || !existsSync(file)))
     throw new Error("Name existing selected journey files, not an empty or unreadable selection.");
-  const base = comparisonBase(value("--base") || "origin/main", (ref) =>
-    spawnSync("git", ["rev-parse", "--verify", "--quiet", `${ref}^{commit}`], { stdio: "ignore" }).status === 0,
-  );
-  const changed = changedPaths(base, "HEAD");
-  if (changed === undefined) throw new Error("Cannot read the comparison for edited journey files.");
+  const { base, changed } = journeyComparison(value("--base") || "origin/main");
   const extra = args.includes("--") ? args.slice(args.indexOf("--") + 1) : [];
   const rounds = journeyRounds(files, changed);
   const onceTag = value("--edited-once-except");
