@@ -422,9 +422,11 @@ describe("a tag-moment side-effect task whose waits merged in two projects (INF-
       `Cannot start by itself: no one tag holds work merged in more than one project (${key("runner")} in pad; the rest in shop)`,
     );
     expect(wakes().map((row) => row.ref)).toEqual(["tell-item"]);
-    expect(renderWake(wakes()[0]!)).toContain(
-      `(${key("fix")} "Fix the negative reading", ${key("chart")} "Chart the readings by hour" in shop; ${key("runner")} "Ship the reading runner" in pad)`,
-    );
+    expect(wakes().map((row) => renderWake(row))).toEqual([
+      expect.stringContaining(
+        `(${key("fix")} "Fix the negative reading", ${key("chart")} "Chart the readings by hour" in shop; ${key("runner")} "Ship the reading runner" in pad)`,
+      ),
+    ]);
   });
 });
 

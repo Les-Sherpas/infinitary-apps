@@ -58,7 +58,9 @@ function startExpected({ waits, tagWait, look, gate }: Case): boolean {
 function cardExpected(c: Case): boolean {
   if (c.gate !== "none") return false;
   const neverTagged =
-    c.tagWait && !c.waits.includes("open") && (c.waits.includes("dropped") || mergedIn(c.waits) !== 1);
+    c.tagWait &&
+    !c.waits.includes("open") &&
+    (c.waits.includes("dropped") || mergedIn(c.waits) !== 1);
   return neverTagged || startExpected(c);
 }
 
