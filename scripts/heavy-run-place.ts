@@ -91,6 +91,39 @@ export function vitestRunNeeds(
   };
 }
 
+/**
+ * What `pnpm test:repeats` (`scripts/unit-repeats.ts --run`) measured on the 14-core Mac mini, as the line counts it
+ * (summed resident memory of the run's processes, INF-15404). Vitest's own process and the esbuild service its
+ * projects' Vite servers share held about 4 GiB in a run of one file, before any worker, and 5.5 to 6.3 GiB in runs of
+ * 7 to 323 files. A worker grows with the files it runs: 0.5 to 1 GiB after one file, 1 to 2 GiB after three or four,
+ * and 2 to 4.5 GiB in a wide round, whose shared workers pass their 2 GiB share inside a file before Vitest replaces
+ * them (`TEST_PROCESS_MEMORY_BYTES`). Integration files start programs of their own, a nested Vitest run of 4.5 GiB
+ * among them. The workers' figures below carry the runner's growth too, so a run's total stays close to its peak.
+ */
+const REPEATS_RUNNER_MIB = 4096;
+/** A worker's share after one file, */
+const REPEATS_WORKER_MIB = 1024;
+/** what each doubling of the files it runs adds, */
+const REPEATS_WORKER_DOUBLING_MIB = 768;
+/** and the most it reaches. */
+const REPEATS_WORKER_MOST_MIB = 5120;
+
+/**
+ * Worker count and load-line needs for `pnpm test:repeats`, which holds one place for every round: its workers as
+ * `vitestRunNeeds` counts them for its widest round of `files`, and memory close to what such a round measured.
+ */
+export function unitRepeatsNeeds(
+  files: number,
+  maxWorkers?: number,
+): { workers: number; needs: HeavyRunNeeds } {
+  const { workers } = vitestRunNeeds(files, maxWorkers);
+  const doublings = Math.log2(Math.max(1, files / workers));
+  const worker = Math.min(REPEATS_WORKER_MOST_MIB, REPEATS_WORKER_MIB + REPEATS_WORKER_DOUBLING_MIB * doublings);
+  // Whole 256 MiB steps, so the line's words name a round figure.
+  const memoryMib = Math.ceil((REPEATS_RUNNER_MIB + workers * worker) / 256) * 256;
+  return { workers, needs: { processors: workers, memoryMib } };
+}
+
 /** INF-2165: local journeys default to two workers; CLI overrides are resolved by Playwright. */
 export const LOCAL_JOURNEY_WORKERS = 2;
 
@@ -147,7 +180,7 @@ export const HEAVY_RUN_NEEDS: Record<HeavyRunKind, HeavyRunNeeds> = {
   phone: phoneRunNeeds(1),
   journeys: journeyRunNeeds(LOCAL_JOURNEY_WORKERS),
   "check-changed": { processors: LOCAL_RUN_MAX_PROCESSORS, memoryMib: 4096 },
-  "unit-repeats": vitestRunNeeds(VITEST_RUN_MAX_PROCESSORS).needs,
+  "unit-repeats": unitRepeatsNeeds(Number.POSITIVE_INFINITY).needs,
   vitest: vitestRunNeeds(VITEST_RUN_MAX_PROCESSORS).needs,
   typecheck: TYPECHECK_NEEDS,
   build: BUILD_NEEDS,
