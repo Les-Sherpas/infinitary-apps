@@ -105,6 +105,7 @@ The registry is read with Windows' own `reg.exe` in `C:\Windows\System32` in its
 Where `reg` cannot list Policies or read a listed key - an organization can block registry tools, `reg` among them, for every account - Windows PowerShell from `C:\Windows\System32` reads every hive `reg` could not answer, in one start, through its registry provider's cmdlets, which that block leaves open; a key neither can read is unreadable.
 The script calls only cmdlets and type checks, so it runs in Constrained Language Mode, where AppLocker or WDAC script rules put PowerShell, and it starts without the .NET profiler variables and with its module path pinned to Windows' own modules folder, as every Windows PowerShell the app runs its own scripts in is (`docs/windows.md`, "Windows PowerShell"), since a standard user can set either.
 Once `reg` has refused, later reads go to PowerShell alone.
+A `reg` that could not start counts as refused, but one stopped at its 10-second time limit has not refused: that read goes to PowerShell, and the next asks `reg` again (outside issue #2124).
 A hive with no `SOFTWARE\Policies` key has no source; `reg` cannot list it, so PowerShell answers that, and any other error it meets stays unreadable.
 Every program runs with the environment `hostEnv()` gives, and every source is read side by side.
 

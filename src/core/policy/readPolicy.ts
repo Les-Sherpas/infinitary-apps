@@ -134,7 +134,7 @@ export type PolicyIo = {
   /** A folder's entries, or null when there is no folder. */
   list: (folder: string) => Promise<string[] | null>;
   /** Runs a system program and answers its exit code and output. */
-  run: (file: string, args: readonly string[]) => Promise<{ code: number; stdout: string }>;
+  run: (file: string, args: readonly string[]) => Promise<ProgramAnswer>;
   /** The program that reads a property list: `/usr/bin/plutil`. */
   plutil: string;
   /** `reg.exe` in the system folder. */
@@ -142,6 +142,41 @@ export type PolicyIo = {
   /** Windows PowerShell in the system folder, which reads the registry where `reg.exe` is blocked. */
   powershell: string;
 };
+
+/**
+ * What a system program answered: its exit code, -1 when it did not start or
+ * did not exit on its own, and its output. `timedOut` marks a program stopped
+ * at its time limit, which gave no answer at all, apart from one that
+ * answered with a refusal or could not start.
+ */
+export type ProgramAnswer = { code: number; stdout: string; timedOut?: true };
+
+export function runProgram(
+  file: string,
+  args: readonly string[],
+  env: NodeJS.ProcessEnv,
+  timeoutMs: number,
+): Promise<ProgramAnswer> {
+  return new Promise((resolve) => {
+    execFile(
+      file,
+      [...args],
+      { env, timeout: timeoutMs, maxBuffer: 1024 * 1024, windowsHide: true },
+      (error, stdout) => {
+        const code = error ? (typeof error.code === "number" ? error.code : -1) : 0;
+        // Node sets `killed` only when it stopped the program itself, which
+        // here is the time limit alone: output past maxBuffer answers its own
+        // error without `killed`, and a program another process ended keeps
+        // it false.
+        resolve({
+          code,
+          stdout: String(stdout ?? ""),
+          ...(error?.killed ? { timedOut: true } : {}),
+        });
+      },
+    );
+  });
+}
 
 function absent(error: unknown): boolean {
   const code = (error as NodeJS.ErrnoException | undefined)?.code;
@@ -186,23 +221,7 @@ export function systemPolicyIo(): PolicyIo {
         throw error;
       }
     },
-    run: (file, args) =>
-      new Promise((resolve) => {
-        execFile(
-          file,
-          [...args],
-          {
-            env: file === powershell ? shellEnv : env,
-            timeout: 10_000,
-            maxBuffer: 1024 * 1024,
-            windowsHide: true,
-          },
-          (error, stdout) => {
-            const code = error ? (typeof error.code === "number" ? error.code : -1) : 0;
-            resolve({ code, stdout: String(stdout ?? "") });
-          },
-        );
-      }),
+    run: (file, args) => runProgram(file, args, file === powershell ? shellEnv : env, 10_000),
     plutil: "/usr/bin/plutil",
     reg: windowsProgram(env, "System32", "reg.exe"),
     powershell,
@@ -804,16 +823,29 @@ const hiveKind = (hive: PolicyHive): PolicySourceKind =>
  */
 export type RegistryValues = Record<string, unknown> | null | undefined;
 
-/** What `reg` gave for one hive's key: what it read, none, or that `reg` could not answer. */
+/**
+ * What `reg` gave for one hive's key: what it read, none, or that it did not
+ * read it, because it refused or could not start, or because it was stopped
+ * at its time limit.
+ */
 type RegAnswer =
   | { hive: PolicyHive; read: Record<string, unknown> | null }
-  | { hive: PolicyHive; refused: true };
+  | { hive: PolicyHive; unread: "refused" | "timed-out" };
 
 /**
- * The readers that `reg` refused, so a later read goes straight to
- * PowerShell instead of starting `reg` only to be refused again.
+ * The readers that `reg` refused or could not start for, so a later read goes
+ * straight to PowerShell instead of starting `reg` only to be refused again.
+ * A `reg` stopped at its time limit is no refusal, so it never puts a reader
+ * here: a PC busy for one read would otherwise read through PowerShell for
+ * the rest of the run, where one slow PowerShell start makes the key
+ * unreadable.
  */
 const regRefused = new WeakSet<PolicyIo>();
+
+const regUnread = (hive: PolicyHive, answer: ProgramAnswer): RegAnswer => ({
+  hive,
+  unread: answer.timedOut ? "timed-out" : "refused",
+});
 
 /** The key every policy lives under, which `reg` can list in each hive whenever it is not blocked. */
 const POLICIES_ROOT = "SOFTWARE\\Policies";
@@ -840,7 +872,7 @@ async function regSource(io: PolicyIo, hive: PolicyHive, key: string): Promise<R
   let parent = underRoot ? root : location.slice(0, cut);
   for (const name of below) {
     const listing = await io.run(io.reg, ["query", parent, "/reg:64"]);
-    if (listing.code !== 0) return { hive, refused: true };
+    if (listing.code !== 0) return regUnread(hive, listing);
     const child = `${parent}\\${name}`;
     const listed = listing.stdout
       .split(/\r?\n/)
@@ -849,7 +881,7 @@ async function regSource(io: PolicyIo, hive: PolicyHive, key: string): Promise<R
     parent = child;
   }
   const answer = await io.run(io.reg, ["query", location, "/s", "/reg:64"]);
-  if (answer.code !== 0) return { hive, refused: true };
+  if (answer.code !== 0) return regUnread(hive, answer);
   return { hive, read: registryObject(answer.stdout, location) };
 }
 
@@ -865,18 +897,19 @@ export async function readRegistryKey(
   key: string,
 ): Promise<Map<PolicyHive, RegistryValues>> {
   const answers: RegAnswer[] = regRefused.has(io)
-    ? hives.map((hive) => ({ hive, refused: true }))
+    ? hives.map((hive) => ({ hive, unread: "refused" }))
     : await Promise.all(hives.map((hive) => regSource(io, hive, key)));
-  const refused = answers.filter((answer) => "refused" in answer).map(({ hive }) => hive);
-  if (refused.length > 0) regRefused.add(io);
+  const unread = answers.filter((answer) => "unread" in answer).map(({ hive }) => hive);
+  if (answers.some((answer) => "unread" in answer && answer.unread === "refused"))
+    regRefused.add(io);
   const powershell =
-    refused.length > 0
-      ? await powershellReads(io, refused, key)
+    unread.length > 0
+      ? await powershellReads(io, unread, key)
       : new Map<PolicyHive, RegistryValues>();
   return new Map(
     answers.map((answer) => [
       answer.hive,
-      "refused" in answer ? powershell.get(answer.hive) : answer.read,
+      "unread" in answer ? powershell.get(answer.hive) : answer.read,
     ]),
   );
 }

@@ -2,11 +2,13 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { LIST_RULES } from "../../../tests/fixtures/policyListRules";
+import { NOT_STARTED, TIMED_OUT } from "../../../tests/fixtures/policyProgramAnswers";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import {
   POLICY_REGISTRY_KEY,
   type PolicyIo,
   type PolicyPlaces,
+  type ProgramAnswer,
   policyPlacesFor,
   powershellEnv,
   readPolicySources,
@@ -480,6 +482,133 @@ describe("the Windows policy keys", () => {
       disableBrowser: false,
       allowRemoteAccess: ["phones"],
     });
+  });
+});
+
+// Outside issue #2124 (part B) and docs/managed-policy.md, "Reading each
+// source": a reg stopped at its time limit is no refusal, so it never sends a
+// later read to PowerShell alone; only a reg that refuses or cannot start
+// does. In every read a key neither reg nor PowerShell answers stays
+// unreadable, so a broken policy still fails closed.
+describe("a reg that gives no answer in time", () => {
+  type RegOutcome = "answers" | "refuses" | "times out" | "cannot start";
+  type ReadPlan = {
+    reg: Record<"HKLM" | "HKCU", RegOutcome>;
+    powershell: "answers" | "times out";
+  };
+  const HIVES = ["HKLM", "HKCU"] as const;
+  const REG_OUTCOMES: RegOutcome[] = ["answers", "refuses", "times out", "cannot start"];
+  const PLANS: ReadPlan[] = REG_OUTCOMES.flatMap((machine) =>
+    REG_OUTCOMES.flatMap((user) =>
+      (["answers", "times out"] as const).map((powershell) => ({
+        reg: { HKLM: machine, HKCU: user },
+        powershell,
+      })),
+    ),
+  );
+  const READS = 3;
+
+  // A PC whose machine key turns the browser off and whose account has no key.
+  const REG_ANSWERS: RegAnswers = {
+    [MACHINE_POLICIES]: policies("HKEY_LOCAL_MACHINE", "Microsoft", "Infinitary"),
+    [USER_POLICIES]: policies("HKEY_CURRENT_USER", "Microsoft"),
+    [MACHINE]: {
+      code: 0,
+      stdout: ["", MACHINE, "    disableBrowser    REG_DWORD    0x1", ""].join("\r\n"),
+    },
+  };
+  const POWERSHELL_HIVES = {
+    HKLM: { state: "read", values: { disableBrowser: { kind: "DWord", value: "1" } }, lists: {} },
+    HKCU: { state: "absent" },
+  };
+  const REG_FAILURES: Record<Exclude<RegOutcome, "answers">, ProgramAnswer> = {
+    refuses: BLOCKED,
+    "times out": TIMED_OUT,
+    "cannot start": NOT_STARTED,
+  };
+  const MACHINE_READ = {
+    kind: "windows-machine",
+    location: MACHINE,
+    state: "read",
+    values: { disableBrowser: true },
+    unknownKeys: [],
+    unknownValues: [],
+  };
+  const unreadable = (kind: string, location: string) => ({
+    kind,
+    location,
+    state: "unreadable",
+    values: {},
+    unknownKeys: [],
+    unknownValues: [],
+  });
+
+  /** A stand-in reg and Windows PowerShell answering each read as its plan says. */
+  function plannedIo() {
+    const io = {
+      readText: async () => null,
+      list: async () => null,
+      plutil: "/usr/bin/plutil",
+      reg: "C:\\Windows\\System32\\reg.exe",
+      powershell: "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      plan: PLANS[0] as ReadPlan,
+      started: [] as string[],
+      run: async (file: string, args: readonly string[]) => {
+        if (file === io.powershell) {
+          io.started.push("powershell");
+          if (io.plan.powershell === "times out") return TIMED_OUT;
+          const script = args.at(-1) ?? "";
+          const named = HIVES.filter((hive) =>
+            script.includes(`Registry::HKEY_${hive === "HKLM" ? "LOCAL_MACHINE" : "CURRENT_USER"}`),
+          );
+          const answer = Object.fromEntries(named.map((hive) => [hive, POWERSHELL_HIVES[hive]]));
+          return { code: 0, stdout: `${JSON.stringify(answer)}\r\n` };
+        }
+        io.started.push("reg");
+        const asked = args[1] ?? "";
+        const outcome = io.plan.reg[asked.startsWith("HKEY_LOCAL_MACHINE") ? "HKLM" : "HKCU"];
+        return outcome === "answers" ? (REG_ANSWERS[asked] ?? NOT_FOUND) : REG_FAILURES[outcome];
+      },
+    };
+    return io;
+  }
+
+  it(`asks reg again after it timed out and reads unreadable only a key neither answered, in every run of ${READS} reads`, async () => {
+    let runs: ReadPlan[][] = [[]];
+    for (let read = 0; read < READS; read++)
+      runs = runs.flatMap((run) => PLANS.map((plan) => [...run, plan]));
+    const wrong: unknown[] = [];
+    for (const run of runs) {
+      const io = plannedIo();
+      let regRefusedBefore = false;
+      for (const [read, plan] of run.entries()) {
+        io.plan = plan;
+        io.started.length = 0;
+        const sources = await readPolicySources(REGISTRY, io);
+        const regAsked = !regRefusedBefore;
+        const regRead = (hive: "HKLM" | "HKCU") => regAsked && plan.reg[hive] === "answers";
+        const keyRead = (hive: "HKLM" | "HKCU") => regRead(hive) || plan.powershell === "answers";
+        const expected = {
+          regAsked,
+          powershellStarted: HIVES.some((hive) => !regRead(hive)),
+          sources: [
+            keyRead("HKLM") ? MACHINE_READ : unreadable("windows-machine", MACHINE),
+            ...(keyRead("HKCU") ? [] : [unreadable("windows-user", USER)]),
+          ],
+        };
+        const actual = {
+          regAsked: io.started.includes("reg"),
+          powershellStarted: io.started.includes("powershell"),
+          sources,
+        };
+        if (JSON.stringify(actual) !== JSON.stringify(expected))
+          wrong.push({ run: run.slice(0, read + 1), expected, actual });
+        if (regAsked && HIVES.some((hive) => ["refuses", "cannot start"].includes(plan.reg[hive])))
+          regRefusedBefore = true;
+      }
+    }
+    expect(runs).toHaveLength(32 ** READS);
+    expect(wrong.slice(0, 3)).toEqual([]);
   });
 });
 

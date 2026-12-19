@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "windows-policy-slow-registry-read",
+      "kind": "fix",
+      "area": "crewmates",
+      "title": "One slow policy check on Windows no longer leaves crewmates falling back to Ask first",
+      "body": "On a Windows PC, when one check of your organization's policy took longer than 10 seconds, Infinitary switched to a slower way of reading it until you restarted. Each time that slower way stalled, the policy briefly counted as unreadable: crewmates with Full access fell back to Ask first, and remote connections closed, until the next check. The next check now goes back to the usual way. A policy that cannot be read at all still applies every restriction, as before.",
+      "noPicture": "No screen changes: crewmates keep the access you chose instead of briefly asking first.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
