@@ -40,6 +40,7 @@ import {
   type CaptainFacts,
   CREWMATE_TAB_STEER_LEAD,
   crewmateTabLine,
+  type ReplyFilesCrossing,
   threadReplyLead,
 } from "./captainWakes";
 import { DELIVERY_WORDS, type DeliveryFacts } from "./deliveryWakes";
@@ -852,6 +853,30 @@ export function crossingOf(
     files: facts.crossing.files ?? [],
     gone: Math.max(0, (facts.pending ?? 0) - pictures.length),
   };
+}
+
+/** A captain's reply that keeps the files still crossing to its task's folder (`replyCrossingOf`). */
+export function withFilesCrossing(body: WakeBody, crossing: ReplyFilesCrossing): WakeBody {
+  if (typeof body === "string") return body;
+  return {
+    ...body,
+    facts: mapGuidance(body.facts, (facts) =>
+      facts.kind === "thread-reply" ? { ...facts, filesCrossing: crossing } : facts,
+    ),
+  };
+}
+
+/**
+ * The files a captain's reply on a lane row still has crossing to its task's folder, beneath every
+ * wrapper a send put on it, with the title of the card it answers.
+ */
+export function replyCrossingOf(
+  facts: WakeFacts | undefined,
+): { crossing: ReplyFilesCrossing; title: string } | undefined {
+  const inner = innerFactsOf(facts);
+  return inner?.kind === "thread-reply" && inner.filesCrossing
+    ? { crossing: inner.filesCrossing, title: inner.card.title }
+    : undefined;
 }
 
 /** The pictures a lane row's message keeps copies of, in order: a choice's included. */

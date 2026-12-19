@@ -180,7 +180,8 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<{
   {
     owns: (path) =>
       path === "src/core/orchestrator/crewHandover.ts" ||
-      path === "src/core/orchestrator/crewSessions.ts",
+      path === "src/core/orchestrator/crewSessions.ts" ||
+      path === "src/core/orchestrator/messageHandover.ts",
     readers: [
       "src/core/orchestrator/attachedFiles.test.ts",
       "src/core/orchestrator/crewSessions.lifecycle.test.ts",

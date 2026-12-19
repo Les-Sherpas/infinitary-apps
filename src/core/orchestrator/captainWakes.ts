@@ -29,6 +29,7 @@ import type { WriteAskOutcome } from "@shared/writeAsk";
 import { browserCommand } from "../browser/commandWords";
 import type { CaptainInputPlace } from "../devices/captainPlaces";
 import { FROM_THE_COMMAND } from "../integrations/commandWords";
+import type { MessageFile } from "../overflow";
 import { appCardThreadPreamble } from "../prompts/appCardThread";
 import { browserSlotFreeWords } from "../prompts/browserSlotFree";
 import {
@@ -47,6 +48,12 @@ import { pageUnansweredWords } from "../prompts/pageUnanswered";
 import { morePicturesOnChoiceHint } from "./handedPictures";
 import { readerSavedLine, withReaderDataReminder } from "./readerData";
 import type { KindWords, TypedWake, WakeFacts, WakeLane } from "./wakes";
+
+/**
+ * A captain's reply's files on their way to its task's hand-over folder: each kept copy, and the
+ * block that names them as `crewmateFiles` (messageHandover.ts) takes it.
+ */
+export type ReplyFilesCrossing = { block: string; files: MessageFile[] };
 
 export type CaptainFacts =
   | {
@@ -272,6 +279,12 @@ export type CaptainFacts =
        * the record cite as theirs, so a file's content is never quoted as something they typed.
        */
       files?: string;
+      /**
+       * The files `files` still waits for while they cross into the task's hand-over folder, and
+       * the block that names them, kept until `files` carries them, so a launch after a quit
+       * copies them again (`CrewSteer.resumeCrossing`).
+       */
+      filesCrossing?: ReplyFilesCrossing;
       /** The computer or phone whose window they wrote from, as `card-choice` names it. */
       from?: string;
       /**
