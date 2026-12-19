@@ -131,6 +131,14 @@ function orders(bound: number): Event[][] {
   return found;
 }
 
+const ORDERS = orders(BOUND);
+const opening = (events: Event[]) => events.slice(0, 3).join(", ");
+/**
+ * One case per opening three events: all 318 orders in one case ran past
+ * Vitest's 5 s limit on a Linux check machine.
+ */
+const OPENINGS = [...new Set(ORDERS.map(opening))];
+
 async function apply(
   ctx: Harness,
   ids: Partial<Record<Name, string>>,
@@ -235,31 +243,34 @@ describe("the sign-in card a waiting task raised", () => {
   // waits for the sign-in or GitHub refused the one on file, and it asks to
   // sign in again exactly when GitHub refused. Checked on every order of up
   // to BOUND events over two tasks, each event one the app really sees.
-  it("is up exactly while a task waits or GitHub refused the sign-in, over every order of events", async () => {
-    const crewmate = fakeCrewmate();
-    const ctx = setup(crewmate);
-    let tried = 0;
-    for (const events of orders(BOUND)) {
-      const ids: Partial<Record<Name, string>> = {};
-      let state: Model = { A: "new", B: "new", refused: false };
-      for (const [step, event] of events.entries()) {
-        await apply(ctx, ids, event, step);
-        state = next(state, event) ?? state;
-        const expected = state.refused
-          ? "Sign in to GitHub again"
-          : state.A === "held" || state.B === "held"
-            ? "Sign in to GitHub"
-            : undefined;
-        expect(
-          { events: events.slice(0, step + 1), title: ctx.supervisor.cards.get(CARD)?.title },
-          `after ${events.slice(0, step + 1).join(", ")}`,
-        ).toEqual({ events: events.slice(0, step + 1), title: expected });
-      }
-      await reset(ctx, ids);
-      tried += 1;
-    }
-    expect(tried).toBe(ORDERS_AT_BOUND);
+  it("walks every order of events up to the bound", () => {
+    expect(ORDERS).toHaveLength(ORDERS_AT_BOUND);
   });
+
+  it.each(OPENINGS)(
+    "is up exactly while a task waits or GitHub refused the sign-in, over every order opening %s",
+    async (first) => {
+      const ctx = setup(fakeCrewmate());
+      for (const events of ORDERS.filter((events) => opening(events) === first)) {
+        const ids: Partial<Record<Name, string>> = {};
+        let state: Model = { A: "new", B: "new", refused: false };
+        for (const [step, event] of events.entries()) {
+          await apply(ctx, ids, event, step);
+          state = next(state, event) ?? state;
+          const expected = state.refused
+            ? "Sign in to GitHub again"
+            : state.A === "held" || state.B === "held"
+              ? "Sign in to GitHub"
+              : undefined;
+          expect(
+            { events: events.slice(0, step + 1), title: ctx.supervisor.cards.get(CARD)?.title },
+            `after ${events.slice(0, step + 1).join(", ")}`,
+          ).toEqual({ events: events.slice(0, step + 1), title: expected });
+        }
+        await reset(ctx, ids);
+      }
+    },
+  );
 
   // A card saved before the waiting task's mark existed carried the same
   // action id as the refusal's: one is a waiting task's only where no
