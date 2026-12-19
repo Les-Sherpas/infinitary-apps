@@ -688,10 +688,13 @@ export class FirstmateContext {
     const repos = this.options.repos.list();
     const schedules = this.options.scheduler?.list() ?? [];
     const outcomes = this.options.supervisionLog?.(5) ?? [];
+    // The stack once per build, as the author wrote each card: the lines
+    // below read a card's id, task, author, title, body and actions, which
+    // the full presentation (`snapshot`) only adds to, and that walks each
+    // card's task origins and seen marks (INF-15626).
+    const stage = this.options.supervisor.cards.taskSnapshot();
     const shown =
-      visibleCardId !== undefined
-        ? this.options.supervisor.cards.snapshot().find((card) => card.id === visibleCardId)
-        : undefined;
+      visibleCardId !== undefined ? stage.find((card) => card.id === visibleCardId) : undefined;
     // An ended card still on the captain's screen keeps its thread with its
     // author (docs/card-authoring.md, "A card its author ended while the
     // captain had seen it"), so a reply under it is about it as under an open one.
@@ -819,7 +822,7 @@ export class FirstmateContext {
       ? this.options.tasks.capture.taskForCard(introductionId)
       : undefined;
     const computerVersions = this.options.computerVersions?.();
-    const openAsks = this.openAskRows();
+    const openAsks = this.openAskRows(stage);
     const whole = (value: unknown): ContextSection => ({ kind: "whole", value });
     const rows = (entries: { id: string; value: unknown }[]): ContextSection => ({
       kind: "rows",
@@ -878,7 +881,7 @@ export class FirstmateContext {
       // it (part 1 of INF-8221's plan, and the captain's "build it" on it):
       // whole in each new conversation and after each fold, then as it changes.
       firstmate_tasks: rows(this.firstmateTaskRows()),
-      open_cards: rows(this.openCardRows()),
+      open_cards: rows(this.openCardRows(stage)),
       // By ask id, so a wake sends only the messages that changed (INF-8684's
       // fix 2); the note goes once with the rows and again only as the count past
       // the listed few moves.
@@ -1076,12 +1079,12 @@ export class FirstmateContext {
    * crewmate, one row per message by its id. A message the notice answered stays listed while its notice
    * is up. Answered ones are read through the tasks tool.
    */
-  private openAskRows(): {
+  private openAskRows(stage: readonly Card[]): {
     note?: string;
     rows: { id: string; value: Record<string, unknown> }[];
   } {
     const ending = this.options.supervisor.askEnding;
-    const shown = new Set(this.options.supervisor.cards.snapshot().map((card) => card.id));
+    const shown = new Set(stage.map((card) => card.id));
     const rows: { at: number; row: Record<string, unknown> }[] = [];
     try {
       const threads = ending.openThreads();
@@ -1340,9 +1343,9 @@ export class FirstmateContext {
    * or a row of an automation card, says its place (`cardPlaceWords`); one
    * with no place is on the stack. Full cards are read with open_work.
    */
-  private openCardRows(): { id: string; value: Record<string, unknown> }[] {
+  private openCardRows(stage: readonly Card[]): { id: string; value: Record<string, unknown> }[] {
     const supervisor = this.options.supervisor;
-    return supervisor.cards.snapshot().map((card) => {
+    return stage.map((card) => {
       const task = card.taskId ? this.options.tasks.get(card.taskId) : undefined;
       const emitter =
         card.author === "host"
