@@ -293,7 +293,7 @@ describe("the task graph (R1)", () => {
       expect(crewmate.promptCalls[0]).toContain("attempt 1 at the premium tier");
       const escalated = tasks.timeline(previous.id).find((event) => event.kind === "escalated");
       expect(taskFeedLine(tasks.get(previous.id) as TaskRecord, escalated as TaskEvent)?.text).toBe(
-        `Moved to a stronger model: Premium; continues as ${fresh?.key}`,
+        `Moved to a stronger model: On demand; continues as ${fresh?.key}`,
       );
     },
   );
@@ -590,7 +590,7 @@ describe("the task graph (R1)", () => {
         rule: "R1a",
       },
     });
-    // Premium is the one class Firstmate may only relay, never judge, so a
+    // On demand is the one class Firstmate may only relay, never judge, so a
     // downgrade of it is the captain's to answer.
     const {
       taskId,

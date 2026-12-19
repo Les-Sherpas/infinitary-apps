@@ -147,7 +147,7 @@ describe("ModelsSection - slot taglines", () => {
     // An ask for premium waits rather than running lower on its own
     // (crewSupervisor's reasoning wait), so the empty level says so.
     expect(hint("premium")).toContain(
-      "Empty. Work that asks for premium waits until you add a model here or choose to run it lower.",
+      "Empty. Work that asks for an on demand model waits until you add a model here or choose to run it lower.",
     );
     expect(html).not.toContain("Everyday work");
     expect(html).not.toContain("Quick fixes, triage");

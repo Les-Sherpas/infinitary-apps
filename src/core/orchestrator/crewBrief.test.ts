@@ -402,7 +402,7 @@ describe("CrewSupervisor: the captain's pictures ride the crewmate's brief", () 
       '"Fix the dialog" is a hard task on a model for normal tasks. None of your models for hard tasks can read the pictures it carries.',
     );
 
-    // Premium is the captain's ask, so a lower level waits for the first mate.
+    // On demand is the captain's ask, so a lower level waits for the first mate.
     const premium = await supervisor.intake.commission({
       title: "Redesign the dialog",
       intent: intentOf("redesign the dialog in this picture"),
