@@ -959,6 +959,25 @@ describe("local direct unit reach", () => {
     expect(directUnitReach(["src/shared/voice.ts"], readers, root)).toEqual([]);
   });
 
+  // The size-warning split must keep the composition root's existing tests in reach.
+  it.each(["src/core/homeAccountStartup.ts", "src/core/homeProjectGit.ts"])(
+    "keeps core-boot coverage when only %s changes",
+    (owner) => {
+      const root = process.cwd();
+      const files = unitFiles(root);
+      // This selector test names the paths directly, unlike the tests that drive boot.
+      const readers = directUnitReach(["src/core/services.ts"], files, root).filter(
+        (file) => file !== "tests/unit-reach.test.ts",
+      );
+      expect(readers).toContain("src/core/core.boot.test.ts");
+      expect(directUnitReach([owner], files, root)).toEqual(expect.arrayContaining(readers));
+      const { run, elsewhere } = selectLinuxReach([owner], root);
+      expect([...run, ...elsewhere.map(({ file }) => file)]).toEqual(
+        expect.arrayContaining(readers),
+      );
+    },
+  );
+
   // docs/testing.md, "What a task branch requests": the work-mode update owner split out of
   // src/core/helper/run.ts keeps its update, restart and package tests selected through run.ts.
   it("keeps the work-mode update tests selected for runUpdates.ts", () => {

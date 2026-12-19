@@ -1806,7 +1806,7 @@ The sign-ins a first mate kept on this same computer before it moved away become
 
 - **The stores.**
   `startComputerAccounts` (`src/core/helper/accounts.ts`) keeps an `AccountVault` over `work/accounts/`, with Pi's accounts and each Claude account in a folder of its own, and `startComputerForges` (`src/core/helper/forges.ts`) a `ForgeSignIns` over `work/forges/`.
-  The accounts are built by `createOwnAccounts` (`src/core/accounts/ownAccounts.ts`), the one function the home's `createServices` calls for its own: the vault and its model lists, credential health, the allowance reads with their plan watch and deferred list retry, cut-off recording and Keep going on credits.
+  The accounts are built by `createOwnAccounts` (`src/core/accounts/ownAccounts.ts`), the one function the home's account startup (`src/core/homeAccountStartup.ts`) calls for its own: the vault and its model lists, credential health, the allowance reads with their plan watch and deferred list retry, cut-off recording and Keep going on credits.
   Claude’s `mayAsk` is false here because nobody may sit at this screen (below, "Claude's allowance, never asking").
   The same build supplies the Antigravity backend, allowance reader, and background model-offer check; the work computer publishes their results alongside its own account rows.
   They are loaded with the first order about sign-ins, the first conversation, or at start when either store already holds a sign-in, so a computer that signs in to nothing never loads them, and a short-lived GitHub sign-in keeps renewing with nobody asking.
@@ -2012,7 +2012,7 @@ A rule about what every computer keeps is written once, for every computer (`doc
 A feature that touches what a computer holds, its sign-ins, allowance, models, clones, working copies, task files, jobs, browsers or resources, is built in four places, each once:
 
 1. **The owner.**
-   The part that holds the data is one class, built on every computer by one function that the home's `createServices` (`src/core/services.ts`) and this mode's `startHelper` (`src/core/helper/run.ts`) both call, with every option that carries a rule required, so neither side can leave one out.
+   The part that holds the data is one class, built on every computer by one function that the home and this mode both call from their startup wiring, with every option that carries a rule required, so neither side can leave one out.
 2. **The report.**
    The computer says what it holds in one typed shape per area, built by one function on every computer; the home builds the same shape of itself in process, as `signInsReport` (`src/core/computers/signInsReport.ts`) builds `ComputerSignIns` for `SignInHost.list` there and for the home's own adapter here.
 3. **The rule.**

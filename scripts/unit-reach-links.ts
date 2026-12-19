@@ -1355,7 +1355,7 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<{
   // core.capture.test.ts, which the row above already gives every core file.
   // index.ts is a hub over TWO_HOP_IMPORTER_CAP, so what it imports reaches
   // them only through this row; the owners split out of services.ts
-  // (INF-10972) are imported by services.ts alone, three hops away.
+  // are imported by services.ts alone, three hops away.
   {
     owns: (path, root) =>
       moduleImports(root, CORE_INDEX).has(path) ||
@@ -1366,6 +1366,8 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<{
         "src/core/browser/homeBrowsers.ts",
         "src/core/computers/homeComputerPort.ts",
         "src/core/decisions/homeQuestions.ts",
+        "src/core/homeAccountStartup.ts",
+        "src/core/homeProjectGit.ts",
         "src/core/integrations/homeIntegrations.ts",
         "src/core/observe/homeObserve.ts",
         "src/core/personal/homeLaunchWatch.ts",

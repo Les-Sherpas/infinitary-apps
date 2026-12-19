@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "split-home-services",
+      "reason": "Internal file split: account startup and project Git wiring move to separate modules without changing boot order or application behavior."
+    }
+  ]
+}

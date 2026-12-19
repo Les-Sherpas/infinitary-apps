@@ -1,4 +1,4 @@
-import { join, resolve } from "node:path";
+import { join } from "node:path";
 import { deviceLabel } from "@shared/devices";
 import { settingFrom } from "@shared/envSettings";
 import { installSshHostName, type KnownForgeHost } from "@shared/forge";
@@ -6,10 +6,8 @@ import { speakChoice } from "@shared/i18n/start";
 import { parseOfferingKey } from "@shared/modelSlots";
 import { runAntigravityMultiAccount, runComingSoonProviders } from "@shared/providers";
 import type { ComputerSignIns } from "@shared/signIns";
-import { branchWorkGoesInto } from "@shared/workingBranch";
 import { startHomeAccountCards } from "./accounts/homeAccountCards";
 import { startHomeAccountUpkeep } from "./accounts/homeAccountUpkeep";
-import { createOwnAccounts } from "./accounts/ownAccounts";
 import { initAttachmentsDir } from "./attachments";
 import { recoverAtBoot, tellFirstmateJobEnd } from "./bootRecovery";
 import { startHomeBrowsers } from "./browser/homeBrowsers";
@@ -17,12 +15,9 @@ import { openTaskChannel } from "./browser/homeTaskBrowsers";
 import { openHomeCalls } from "./call/homeCalls";
 import { startHomeCardLinks } from "./cardLinks/homeCardLinks";
 import { readClaudeWorkSettings, resolvePlacedClaudePolicyFixture } from "./claude/claudeAccess";
-import { ClaudeAuthBackend } from "./claude/claudeAuth";
-import { primeClaudeExecutable } from "./claude/claudeCli";
 import { claudeCrewMode } from "./claude/claudePermissionMode";
-import { defaultClaudeConfigDir } from "./claude/claudeQuota";
-import { lateSavedResetCalls, type SavedResets, signOutCodexHome } from "./codex/savedResets";
-import { type Computer, homeCopyKeeper, type SignInsNow } from "./computers/computers";
+import { lateSavedResetCalls, type SavedResets } from "./codex/savedResets";
+import type { Computer, SignInsNow } from "./computers/computers";
 import { startHomeComputerPort } from "./computers/homeComputerPort";
 import type { CoreServices } from "./coreServices";
 import { CORRECTION_CASES, CORRECTION_QUESTIONS } from "./decisions/correctionConsumer";
@@ -39,11 +34,12 @@ import { startHomeFeedback } from "./feedback/feedbackHost";
 import { homeCardFileReads } from "./files/cardFileReads";
 import { startHomeFiles } from "./files/homeFiles";
 import { startFirstLaunch } from "./firstLaunch";
-import { isRepository, openGitRoute } from "./forge/gitEndpoint/openGitRoute";
 import { startHomeForges } from "./forge/homeForges";
 import { startHomeFreezeRecorder } from "./freeze/homeRecorder";
 import { PassSteps, type StepRunner } from "./freeze/passSteps";
+import { startHomeAccounts } from "./homeAccountStartup";
 import { startHomeNotifier } from "./homeNotifier";
+import { attachHomeProjectGit, homeProjectWorkspace, openHomeProjectGit } from "./homeProjectGit";
 import { startHomeProjects } from "./homeProjects";
 import { openHomeHooks } from "./hooks/openHomeHooks";
 import type { HostCapabilities } from "./host";
@@ -75,7 +71,6 @@ import { watchHomeLaunch } from "./personal/homeLaunchWatch";
 import { startHomePersonal } from "./personal/homePersonal";
 import { PanelOutsideData } from "./personal/panelOutsideData";
 import { PersonalStore } from "./personal/personalStore";
-import { appPiAccountBackend } from "./pi/appPiAccountBackend";
 import { standInCatalog } from "./pi/modelRuntime";
 import { PiAuthService } from "./pi/piAuth";
 import { standInProviders } from "./pi/providerAddress";
@@ -219,45 +214,18 @@ export async function createServices(
   const auth = await PiAuthService.create(paths);
   // Settled reads move the lists and the news; wired once the feed exists.
   let onCatalogSettled: () => void = () => {};
-  // The registered account backends (broker phase 7). Pi serves everything
-  // it can reach; a subscription it cannot reach gets its own first-party
-  // client, and the vault owns the store matrix over both.
-  // A pi.dev overlay that lands after a sign-in, or after the account-list
-  // read it races, moves what an account serves just as a settled read does.
-  const piBackend = appPiAccountBackend(paths.modelsPath, standIns, () => onCatalogSettled());
-  // Learn where the machine's Claude Code is before anything asks (F14),
-  // on the person's own search path once it is known, so the Claude chip
-  // and the first health read never wait on it.
-  void loginPath.then(() => primeClaudeExecutable());
-  const renewalRecord = paths.claudeRenewalRecordPath;
-  const claudeBackend = new ClaudeAuthBackend({ keychain: host.keychain, renewalRecord });
   // A sign-in or sign-out first holds the Firstmate's seat off the account
   // it rewrites (W1 S9); late-bound because the agent is built below.
   let holdSeat: ((accountId: string) => Promise<() => void>) | undefined;
-  // The store and the runtime catalog reads (docs/model-lists.md), built as
-  // every computer that runs work builds its own. The rail protects the
-  // slot record's starter and kept ids, read once a read lands, long after
-  // the record exists below.
-  const own = createOwnAccounts({
+  const { own, claudeBackend } = startHomeAccounts({
+    host,
     paths,
-    clientVersion: host.app.version,
-    // The settings store opens below; the reader first reads it at the
-    // routing's start refresh. A development or end-to-end run may name its
-    // own file; a packaged app never reads that setting.
-    servedStarters: { store: () => settings, url: standIns.startersUrl, starters: true },
-    store: {
-      pi: piBackend,
-      backends: [claudeBackend],
-      holdSeat: async (accountId) => (await holdSeat?.(accountId)) ?? (() => {}),
-      signOutCodex: (home) => signOutCodexHome(home, host.app.version),
-      packaged: host.app.packaged,
-      claudeConfigDir: () => defaultClaudeConfigDir(),
-      rail: { protectedIds: (providerId) => slots.protectedIds(providerId) },
-      onSettled: () => onCatalogSettled(),
-      log: (line) => console.warn(`[models] ${line}`),
-      info: (line) => console.info(`[models] ${line}`),
-    },
-    claude: { access: () => claudeBackend.access(), keychain: host.keychain, mayAsk: true },
+    standIns,
+    loginPath,
+    settings: () => settings,
+    protectedIds: (providerId) => slots.protectedIds(providerId),
+    holdSeat: (accountId) => holdSeat?.(accountId),
+    onCatalogSettled: () => onCatalogSettled(),
   });
   const { vault, served, checkAccount, readStale, antigravity } = own;
   startTimings.mark("pi-accounts");
@@ -294,11 +262,11 @@ export async function createServices(
     resourcesPath: host.app.resourcesDir,
     appPath: host.app.appDir,
   });
-  const workspace = homeCopyKeeper(paths, knownHosts, (repoDir, taskId) =>
-    branchWorkGoesInto(
-      taskId ? tasks.get(taskId) : undefined,
-      repos.list().find((repo) => resolve(repo.path) === resolve(repoDir)),
-    ),
+  const workspace = homeProjectWorkspace(
+    paths,
+    knownHosts,
+    () => tasks,
+    () => repos,
   );
   const {
     settings,
@@ -332,18 +300,7 @@ export async function createServices(
   });
   startTimings.mark("forges");
   const forgeSignIns = forges.signIns;
-  // Every child's git reaches a host the app signs in to through the app's
-  // git endpoint, which alone adds the sign-in (docs/forge.md, "Crew git
-  // through the app"); opened before any child starts.
-  const gitRoute = await openGitRoute({
-    dir: paths.gitEndpointDir,
-    helper: host.app.packaged
-      ? join(host.app.resourcesDir, "git-credential-infinitary")
-      : join(host.app.appDir, "resources", "git-credential-infinitary"),
-    signIns: forgeSignIns,
-    packaged: host.app.packaged,
-    resetHosts: () => forgeSignIns.gitHosts(),
-  });
+  const gitRoute = await openHomeProjectGit(host.app, paths, forgeSignIns);
   const forgeFor = forges.forgeFor;
   knownForgeHosts = () => forgeSignIns.knownHosts();
   // The host's one clock and one interval (P5, docs/architecture.md §17):
@@ -374,34 +331,7 @@ export async function createServices(
     now: ticker.now,
     readFacts: (read) => readTaskFacts(read),
   });
-  // What a task's push may move (docs/forge.md, "Crew git through the app"):
-  // its recorded branch and each branch it named through the app by
-  // opening a change from it; a closed task's key opens nothing.
-  gitRoute.attach({
-    ownedBranches: (taskId) => {
-      const task = tasks.get(taskId);
-      const declared = tasks
-        .changesFor(taskId)
-        .filter((change) => change.raisedBy.task === taskId)
-        .map((change) => change.head.branch);
-      return [...(task?.branch ? [task.branch] : []), ...declared];
-    },
-    workingBranches: (forgeHost, repository) =>
-      repos
-        .list()
-        .flatMap((repo) =>
-          repo.workingBranch && isRepository(repo.origin ?? undefined, forgeHost, repository)
-            ? [repo.workingBranch]
-            : [],
-        ),
-  });
-  tasks.onChange((change) => {
-    for (const taskId of change.removed) gitRoute.endpoint.revoke(taskId);
-    for (const taskId of change.taskIds) {
-      const status = tasks.get(taskId)?.status;
-      if (status === "done" || status === "dropped") gitRoute.endpoint.revoke(taskId);
-    }
-  });
+  attachHomeProjectGit(gitRoute, tasks, repos);
   const cardStore = new CardStore(db);
   const preferences = new ShellPreferencesService(settings, emit);
   // Boot recovery and the inbox below word their turns in the captain's choice.
