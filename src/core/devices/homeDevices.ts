@@ -199,10 +199,14 @@ export type DevicesCrew = {
   placed: Pick<PlacedSessions, "bringHome">;
   repos: RepoRegistry;
   ticker: Ticker;
-  /** Whether a computer stays awake while it works, its row's line. */
-  awake?: (deviceId: string) => AwakeLine | undefined;
-  /** Where crewmates work now, turns and background work (`crewWorkDevices`). */
-  crewWork?: () => (string | null)[];
+  /**
+   * Staying awake: each computer's row line, and where crewmates work now,
+   * turns and background work (`crewWorkDevices`), which the resource feed follows.
+   */
+  awake?: {
+    line(deviceId: string): AwakeLine | undefined;
+    crewWork(): (string | null)[];
+  };
 };
 
 export async function startHomeDevices(options: {
@@ -847,8 +851,8 @@ export async function startHomeDevices(options: {
       onDeviceSignIns = changed;
       if (accountSignInEnded) onAccountSignInEnded = accountSignInEnded;
     },
-    attachCrew: ({ supervisor, placed, repos, ticker, awake, crewWork: work }) => {
-      if (work) crewWork = work;
+    attachCrew: ({ supervisor, placed, repos, ticker, awake }) => {
+      if (awake) crewWork = () => awake.crewWork();
       // Written only at the start, before the record opens (`joinWorkHere`), so read once.
       const joinFailedId = joinFailedBeside(paths.userData, (id) => devices.keyPinOf(id)) ?? null;
       // Your devices, and Remove for a computer that runs work (docs/devices.md).
@@ -859,7 +863,7 @@ export async function startHomeDevices(options: {
         tasks,
         repos,
         stopTasks: (deviceId) => supervisor.sessions.stopTasksOn(deviceId),
-        ...(awake ? { awake } : {}),
+        ...(awake ? { awake: (deviceId: string) => awake.line(deviceId) } : {}),
         runsOnMoved: (taskId) => supervisor.placement.runsOnChanged(taskId),
         bringHome: (deviceId) => placed.bringHome(deviceId),
         // Carry its tasks on (docs/devices.md, "Joined again"): the captain's

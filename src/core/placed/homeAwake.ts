@@ -36,7 +36,8 @@ export function crewWorkDevices(sources: {
  * Staying awake on the home (docs/helper.md, "Staying awake while it
  * works"): this computer's own hold and every computer's awake question,
  * following where crewmates' turns and background runs go on. `line` is each
- * row's line in Settings -> Devices, null for this computer; `stop` lets this
+ * row's line in Settings -> Devices, null for this computer; `crewWork` is
+ * where that work goes on now (`crewWorkDevices`); `stop` lets this
  * computer's hold go at quit.
  */
 export function startHomeAwake(options: {
@@ -57,6 +58,7 @@ export function startHomeAwake(options: {
   changed: () => void;
 }): {
   line: (computerId: string | null) => AwakeLine | undefined;
+  crewWork: () => (string | null)[];
   /** Background work started or ended, which no task write tells. */
   backgroundMoved: () => void;
   stop: () => void;
@@ -97,6 +99,7 @@ export function startHomeAwake(options: {
   );
   return {
     line: (computerId) => choices.line(computerId),
+    crewWork: () => crewWorkDevices(options),
     backgroundMoved: following.read,
     stop: () => {
       following.stop();
