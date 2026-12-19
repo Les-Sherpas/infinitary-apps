@@ -1225,9 +1225,11 @@ const FLAG_FORMS_WITHOUT_FILES: Partial<Record<FlagForm, string>> = {
  * as the served-sentence check splits them. A sentence here may open with a
  * field's name in lower case (`mark is the newest...`). An ellipsis ends
  * none, nor does a mark before an opening bracket, as in `repo? (project`.
+ * Nor does the stop of `e.g.` or `i.e.`, which the served-sentence check
+ * does split at: a description that opens with an example keeps it.
  */
 export function firstSentence(text: string): string {
-  const end = /(?<=[^.][.!?])\s+(?=[^\s(])|\n/.exec(text);
+  const end = /(?<=[^.][.!?])(?<!\b(?:e\.g|i\.e)\.)\s+(?=[^\s(])|\n/i.exec(text);
   return (end ? text.slice(0, end.index) : text).trim();
 }
 
