@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "load-claim-kept-on-unavailable-readings",
+      "reason": "A heavy run that waited while the computer's readings were unavailable now starts as soon as the line admits it rather than up to two seconds later, and asks the line less often meanwhile; the difference is too small for a person to notice, and the change fixes a timing-sensitive journey."
+    }
+  ]
+}

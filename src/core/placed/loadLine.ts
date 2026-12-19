@@ -762,16 +762,19 @@ export class LoadLine {
       const repeated = this.held.some(
         (held) => held.taskId === taskId && held.pid === input?.pid && held.state === "waiting",
       );
-      const answer = await this.claimOnce(taskId, input);
+      const { answer, verified } = await this.claimOnce(taskId, input);
       if (!hold || !repeated || !answer.id || answer.state !== "waiting") return this.told(answer);
-      // An unverified caller's wait asks again on the reading cadence (INF-3192).
-      if (answer.reason === "unavailable") return this.told(answer);
+      // A caller no readable table checked asks again on the reading cadence (INF-3192).
+      // A checked caller waiting for readings to return is kept like any other wait, so
+      // it hears its admission from the reading that makes it; an at-once answer leaves
+      // its wrapper asleep for the cadence, up to two seconds past its start (INF-15592).
+      if (!verified) return this.told(answer);
       await this.changeOf(answer.id, shown(answer), hold.signal);
       if (hold.signal?.aborted) return answer;
       if (hold.permitted && !hold.permitted())
         throw new Error("This task no longer has a load command.");
       // A start is told only from a fresh identity check, never from the wait.
-      return this.told(await this.claimOnce(taskId, input));
+      return this.told((await this.claimOnce(taskId, input)).answer);
     } catch (error) {
       this.journal({
         event: "refuse",
@@ -836,7 +839,11 @@ export class LoadLine {
     return (this.options.processes ?? readProcesses)();
   }
 
-  private async claimOnce(taskId: string, input: LoadClaim): Promise<LoadClaimAnswer> {
+  /** The claim's answer, and whether a readable process table checked its caller in it. */
+  private async claimOnce(
+    taskId: string,
+    input: LoadClaim,
+  ): Promise<{ answer: LoadClaimAnswer; verified: boolean }> {
     this.check();
     const asked = this.now();
     const demand = loadDemandSchema.parse(input.demand);
@@ -866,13 +873,17 @@ export class LoadLine {
                 held.demand.memoryBytes === demand.memoryBytes,
             )
           : undefined;
-      if (held) return { ...this.runOf(held.id), state: "waiting", reason: "unavailable" };
+      if (held)
+        return {
+          answer: { ...this.runOf(held.id), state: "waiting", reason: "unavailable" },
+          verified: false,
+        };
       // An unreadable table proves nothing about a new caller either: it asks
       // again on the next reading, and nothing is held or started until a
       // readable table checks its identity (INF-3192).
       if (rows === null) {
         this.journal({ event: "unread", taskId, demand });
-        return { state: "waiting", ahead: 0, reason: "unavailable" };
+        return { answer: { state: "waiting", ahead: 0, reason: "unavailable" }, verified: false };
       }
       throw new Error("The run's process is not running; nothing started.");
     }
@@ -888,7 +899,7 @@ export class LoadLine {
           `The outer run declared less than this run needs: it declared ${declared(parent.demand.cpu, parent.demand.memoryBytes)}, and this run declares ${declared(demand.cpu, demand.memoryBytes)}. Declare at least ${declared(Math.max(demand.cpu, parent.demand.cpu), Math.max(demand.memoryBytes, parent.demand.memoryBytes))} on the outer infinitary-load-axi run, the whole run's needs; nothing started.`,
         );
       }
-      return this.runOf(parent.id);
+      return { answer: this.runOf(parent.id), verified: true };
     }
     // Again with the group's birth stamp: the move may have been asked during the read.
     if (this.leavesForMove(taskId, row.pid, row.started)) throw this.moveRefusal();
@@ -994,7 +1005,7 @@ export class LoadLine {
       this.startTold.set(held.id, this.wallNow());
       this.admittedAt.delete(held.id);
     }
-    return answer;
+    return { answer, verified: true };
   }
 
   /** Whether the task is moving and this group holds no run its wrapper may have been told to start. */

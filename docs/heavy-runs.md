@@ -42,7 +42,8 @@ Waiting is cheap, so a long line leaves the processors it waits for (INF-8835): 
 A run's first claim answers at once, so the wrapper shows where it waits.
 The line keeps each later claim from a waiting run until that run starts, leaves, or changes its place or reason, or for `CLAIM_HOLD_MS` (30 seconds), then answers; the wrapper asks again after the existing two-second cadence.
 A start is still told only from a fresh identity check made when the claim answers, never from the wait itself.
-A claim on an unverified caller, answered with `reason: unavailable`, is not kept: it asks again on the cadence.
+A claim no readable process table checked, answered with `reason: unavailable`, is not kept: it asks again on the cadence.
+A checked caller waiting because the computer's readings are unavailable is kept like any other wait, so its wrapper hears its start from the reading that admits it, not a cadence later (INF-15592).
 A claim verifies its caller from the sampler's newest process table when that table is fresh and lists the caller, and lists the process table itself only for a caller the sampler has not seen yet, such as a wrapper that just started.
 A claim that reaches its one-minute deadline, or that the app stops answering because the task's key was revoked or the app quits, answers with the typed `CLAIM_UNAVAILABLE` outcome and the same reading cadence.
 A transport timeout on a claim carries that outcome too; a first transport timeout has already waited out its bound, and later attempts reuse the last cadence received.

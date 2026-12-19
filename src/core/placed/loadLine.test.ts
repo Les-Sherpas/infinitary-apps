@@ -1510,13 +1510,14 @@ describe("held claims", () => {
   function heldLine(claimHoldMs?: number) {
     const rows: ProcessReading[] = identities.map((row) => ({ ...row }));
     const listings = { count: 0 };
+    const table = { readable: true };
     const line = new LoadLine({
       stateFile: join(scratchDir("held-claims-"), "holds.json"),
       now: () => 0,
       wallClock: () => 0,
       processes: async () => {
         listings.count++;
-        return rows;
+        return table.readable ? rows : null;
       },
       groupExists: () => true,
       ...(claimHoldMs === undefined ? {} : { claimHoldMs }),
@@ -1525,8 +1526,15 @@ describe("held claims", () => {
     line.observe(reading, rows);
     const front = { pid: rowAt(rows, 0).pid, demand: { cpu: 4, memoryBytes: gib } };
     const waiter = { pid: rowAt(rows, 1).pid, demand: { cpu: 4, memoryBytes: gib } };
-    return { line, rows, listings, front, waiter };
+    return { line, rows, listings, table, front, waiter };
   }
+  /** The sampler's reading when its memory read fails (`ResourceSampler.sample`). */
+  const unread: ResourceObservation = {
+    epoch: reading.epoch,
+    sequence: 2,
+    status: "unknown",
+    reason: "unavailable",
+  };
   /** Whether `claim` is still unanswered after a tenth of a second. */
   async function unanswered(claim: Promise<unknown>): Promise<boolean> {
     const pending = Symbol("pending");
@@ -1586,6 +1594,35 @@ describe("held claims", () => {
     await expect(
       f.line.forTask("waiting").claim(f.waiter, { permitted: () => false }),
     ).rejects.toThrow("This task no longer has a load command.");
+  });
+
+  // INF-15592: a task-load journey round on hosted Linux failed with its run admitted
+  // but its wrapper still asleep between claims, since the line answered a checked
+  // run waiting on unavailable readings at once and the wrapper slept the cadence.
+  it("keeps a checked run's repeated claim while readings are unavailable, until the reading that starts it", async () => {
+    const f = heldLine();
+    f.line.observe(unread, f.rows);
+    expect(await f.line.forTask("waiting").claim(f.waiter, {})).toMatchObject({
+      state: "waiting",
+      reason: "unavailable",
+    });
+    const repeated = f.line.forTask("waiting").claim(f.waiter, {});
+    expect(await unanswered(repeated)).toBe(true);
+    f.line.observe({ ...reading, sequence: 3 }, f.rows);
+    expect(await repeated).toMatchObject({ state: "running", taskId: "waiting" });
+  });
+
+  // INF-3192: a claim no readable table checked grants nothing and asks again on the
+  // cadence, so it is never kept, even from a run already waiting in line.
+  it("answers a waiting run's claim at once when no readable table checks its caller", async () => {
+    const f = heldLine();
+    f.line.observe(unread, f.rows);
+    const kept = await held(f.line.forTask("waiting").claim(f.waiter, {}));
+    f.line.observe({ ...unread, sequence: 3 }, null);
+    f.table.readable = false;
+    const repeated = f.line.forTask("waiting").claim(f.waiter, {});
+    expect(await unanswered(repeated)).toBe(false);
+    expect(await repeated).toMatchObject({ id: kept.id, state: "waiting", reason: "unavailable" });
   });
 
   it("lists the process table for a caller the sampler's table does not yet list", async () => {
