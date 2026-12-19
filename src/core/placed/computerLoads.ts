@@ -57,6 +57,10 @@ export class ComputerLoads {
    * kept, named in its next order so that line stops answering them.
    */
   private readonly endedKept = new Map<string, string[]>();
+  /** Computers whose newest kept answer carried ended runs: the next order names what the home kept, or asks again. */
+  private readonly endedAnswered = new Set<string>();
+  /** Computers heard from since their last order: the first order after a contact collects what their line kept while away. */
+  private readonly contacted = new Set<string>();
 
   constructor(
     private readonly options: {
@@ -101,6 +105,7 @@ export class ComputerLoads {
     },
   ) {
     this.unsubscribe = options.work.onWorkDevice(({ deviceId }) => {
+      this.contacted.add(deviceId);
       this.projection?.delete(deviceId);
       this.generations.set(deviceId, (this.generations.get(deviceId) ?? 0) + 1);
       this.asking.delete(deviceId);
@@ -195,6 +200,30 @@ export class ComputerLoads {
     return reading?.status === "fresh" && reading.runs.some((run) => run.taskId === taskId);
   }
 
+  /**
+   * Whether a line still needs the feed's rounds, which are its only orders
+   * and readings: a work computer in reach that has had no order since it was
+   * last heard from, whose last answer lists a run or carried ended runs, or
+   * whose move's order still waits for its answer (`confirm`), or ended runs
+   * on this computer's line the home has not kept. Without them a run waiting
+   * there is never admitted, its reading goes stale, and an ended run is
+   * never kept or keeps being sent. The home builds this reader before the
+   * feed and contact listeners run in the order they subscribed, so a
+   * contact counts here by the time the feed hears it.
+   */
+  keepsAsking(): boolean {
+    const asks = (computerId: string) =>
+      this.options.work.inReach(computerId) && this.supports(computerId);
+    if (this.options.ended && (this.options.local.endedRuns?.().length ?? 0) > 0) return true;
+    for (const computerId of this.endedAnswered) if (asks(computerId)) return true;
+    for (const computerId of this.contacted) if (asks(computerId)) return true;
+    for (const [computerId, held] of this.held)
+      if (held.snapshot.runs.length > 0 && asks(computerId)) return true;
+    for (const [computerId, waiters] of this.waiting)
+      if (waiters.length > 0 && asks(computerId)) return true;
+    return false;
+  }
+
   supports(computerId: string): boolean {
     return this.options.work.takesCurrentWork(computerId);
   }
@@ -223,6 +252,7 @@ export class ComputerLoads {
     const generation = this.generations.get(computerId) ?? 0;
     const order = (this.sent.get(computerId) ?? 0) + 1;
     this.sent.set(computerId, order);
+    this.contacted.delete(computerId);
     const at = this.now();
     let timer: ReturnType<typeof setTimeout> | undefined;
     try {
@@ -333,6 +363,8 @@ export class ComputerLoads {
       // Nothing is named kept, so that line answers them again for the next try.
     }
     this.endedKept.set(computerId, kept);
+    if (runs.length > 0) this.endedAnswered.add(computerId);
+    else this.endedAnswered.delete(computerId);
   }
 
   /**
@@ -476,6 +508,8 @@ export class ComputerLoads {
     this.sentPriorities.clear();
     this.localPriorities.clear();
     this.endedKept.clear();
+    this.endedAnswered.clear();
+    this.contacted.clear();
   }
 
   private now(): number {
