@@ -714,8 +714,8 @@ async function refuseRow(connection: CaptainConnection, id: string, verb: string
   const placed = await read<CardPlaces>(connection, "card", "inf:cards:places");
   const place = placed.places.find((entry) => entry.id === id)?.place;
   if (place?.place !== "inside") return;
+  // i18n-exempt: the command answers in English, as its usage line does
   throw new AxiError(
-    // i18n-exempt: the command answers in English, as its usage line does
     `Card ${id} is a row of the automation card ${place.holder}, which answers it; card ${verb} on the row is refused`,
     "REFUSED",
     [`${C} card show ${place.holder}`],
