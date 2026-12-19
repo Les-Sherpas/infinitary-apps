@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process";
-import { writeFileSync } from "node:fs";
+import { existsSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { decode } from "@toon-format/toon";
 import { describe, expect, it, vi } from "vitest";
@@ -37,7 +37,7 @@ import { parseAxiArguments, runTaskAxiCli } from "./cli";
 import { seatToolSpec } from "./seatCommands";
 import { seatCommandWords } from "./seatRegistry";
 
-// Measured Mac run: 220 seeded cases in three forms, two quoted through bash + PowerShell, complete in ~11 s.
+// Measured Mac run: 250 seeded cases in three forms, two quoted through bash + PowerShell, complete in ~11 s.
 vi.setConfig({ testTimeout: 30_000 });
 
 const AXI_BIN = resolve(__dirname, "../../../resources/axi-bin");
@@ -146,13 +146,15 @@ async function runCli(
 }
 
 describe("schema-driven AXI bridge (INF-9584 part 1, Layer 1)", () => {
-  it("maps all 22 bridged crewmate tools across the 6 commands and excludes the 3 reader tools", () => {
-    expect(BRIDGED_SPECS).toHaveLength(22);
-    expect(APP_TOOL_COMMANDS).toHaveLength(6);
+  // Intent (INF-15538's approved plan, part 6): an unsafe data reader's own three tools are
+  // commands too, under the first mate's names for the same tools.
+  it("maps all 25 bridged crewmate tools across the 7 commands, the reader's 3 among them", () => {
+    expect(BRIDGED_SPECS).toHaveLength(25);
+    expect(APP_TOOL_COMMANDS).toHaveLength(7);
     const totalVerbs = APP_TOOL_COMMANDS.reduce((sum, cmd) => sum + cmd.verbs.length, 0);
-    expect(totalVerbs).toBe(22);
+    expect(totalVerbs).toBe(25);
     for (const reader of ["web_read", "integrations", "use_integration"]) {
-      expect(isBridgedAppTool(reader)).toBe(false);
+      expect(appCommandForTool(reader)?.command).toBe("infinitary-app-axi");
     }
   });
 
@@ -206,13 +208,14 @@ describe("schema-driven AXI bridge (INF-9584 part 1, Layer 1)", () => {
 
   /**
    * Formal verification (fixed-seed property test, Layer 1):
-   * Rule: Every valid parameter object for any of the 22 bridged crewmate
+   * Rule: Every valid parameter object for any of the 25 bridged crewmate
    * tools parses back to the identical parameter object, whether it is
    * written as flags (each boolean bare, as `--no-<flag>`, or with true or
    * false after a space or `=`), as one inline `--input` object, or split
-   * between the two, and whether it is passed straight or through bash and
-   * PowerShell quoting via the real launchers (the flags form in every case,
-   * one of the two `--input` forms in turn).
+   * between the two, and whether it is passed straight or, for a command a
+   * shell runs, through bash and PowerShell quoting via the real launchers
+   * (the flags form in every case, one of the two `--input` forms in turn).
+   * The reader's command has no launcher: only its command tool runs it.
    * INF-9707's evaluation saw `--side-effect true` and inline `--input` JSON
    * refused.
    * Rule (INF-9709 part command-templates): every small object a bridged
@@ -220,7 +223,7 @@ describe("schema-driven AXI bridge (INF-9584 part 1, Layer 1)", () => {
    * to exactly the object its JSON form gives; a separately seeded generator
    * writes each such object that way, so the cases above stay as they were.
    */
-  it("round-trips 220 fixed-seed schema-generated calls across all 22 tools as flags, inline --input and both, through bash and PowerShell quoting", () => {
+  it("round-trips 250 fixed-seed schema-generated calls across all 25 tools as flags, inline --input and both, through bash and PowerShell quoting where a launcher runs them", () => {
     const rng = mulberry32(0x9584_0001);
     const flatRng = mulberry32(0x9709_0001);
     const CASES_PER_TOOL = 10;
@@ -301,6 +304,7 @@ describe("schema-driven AXI bridge (INF-9584 part 1, Layer 1)", () => {
           // Each process spawn costs about 10 ms, so quoting takes the flags form in every
           // case and one of the two --input forms in turn.
           if (index !== 0 && index !== 1 + (i % 2)) continue;
+          if (!existsSync(join(AXI_BIN, mapping.command))) continue;
 
           // 2. Real /bin/bash quoting round-trip.
           const bashArgv = roundTripBash([mapping.verb, ...argv]);

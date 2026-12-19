@@ -13,15 +13,15 @@ import {
 } from "./appToolWords";
 
 /**
- * INF-9584 part 3 (`served-words`): every served mention of the 22 bridged
+ * INF-9584 part 3 (`served-words`): every served mention of the 25 bridged
  * crewmate app tools goes through one helper, naming tools until a runtime's
  * switch is on and `<command> <verb>` once it is on.
  */
 describe("appToolWords (INF-9584 part 3)", () => {
   it("defaults to tools mode and maps every bridged tool to itself", () => {
     expect(appToolWordsMode()).toBe("tools");
-    expect(BRIDGED_APP_TOOL_NAMES).toHaveLength(22);
-    expect(DISTINCTIVE_BRIDGED_APP_TOOLS).toHaveLength(18);
+    expect(BRIDGED_APP_TOOL_NAMES).toHaveLength(25);
+    expect(DISTINCTIVE_BRIDGED_APP_TOOLS).toHaveLength(20);
     for (const tool of BRIDGED_APP_TOOL_NAMES) {
       expect(appTool(tool)).toBe(tool);
       expect(appTool(tool, "tools")).toBe(tool);
