@@ -7783,6 +7783,7 @@
 "trayOpen" = "Open Infinitary";
 "trayQuit" = "Quit Infinitary";
 "uiButtonPending" = "Working...";
+"uiCallArmed" = "Waiting for your yes";
 "uiCallConnecting" = "Connecting…";
 "uiCallControls" = "Call with your first mate";
 "uiCallEnd" = "End call";

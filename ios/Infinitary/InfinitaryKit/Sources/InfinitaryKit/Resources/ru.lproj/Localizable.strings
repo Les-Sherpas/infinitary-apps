@@ -7783,6 +7783,7 @@
 "trayOpen" = "Открыть Infinitary";
 "trayQuit" = "Завершить Infinitary";
 "uiButtonPending" = "Выполняется…";
+"uiCallArmed" = "Ждёт вашего согласия";
 "uiCallConnecting" = "Соединение…";
 "uiCallControls" = "Звонок со старпомом";
 "uiCallEnd" = "Завершить звонок";

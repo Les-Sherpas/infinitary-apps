@@ -8614,6 +8614,7 @@
     <string name="trayOpen">開啟 Infinitary</string>
     <string name="trayQuit">結束 Infinitary</string>
     <string name="uiButtonPending">處理中…</string>
+    <string name="uiCallArmed">正在等待許可</string>
     <string name="uiCallConnecting">連線中…</string>
     <string name="uiCallControls">與你的大副通話</string>
     <string name="uiCallEnd">結束通話</string>

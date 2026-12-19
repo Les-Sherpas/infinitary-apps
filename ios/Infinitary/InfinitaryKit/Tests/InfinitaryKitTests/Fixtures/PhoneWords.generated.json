@@ -7266,6 +7266,7 @@
   {"said":{"m":"trayOpen"},"words":"Open Infinitary"},
   {"said":{"m":"trayQuit"},"words":"Quit Infinitary"},
   {"said":{"m":"uiButtonPending"},"words":"Working..."},
+  {"said":{"m":"uiCallArmed"},"words":"Waiting for your yes"},
   {"said":{"m":"uiCallConnecting"},"words":"Connecting…"},
   {"said":{"m":"uiCallControls"},"words":"Call with your first mate"},
   {"said":{"m":"uiCallEnd"},"words":"End call"},

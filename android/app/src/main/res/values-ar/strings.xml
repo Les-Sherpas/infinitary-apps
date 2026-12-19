@@ -9994,6 +9994,7 @@
     <string name="trayOpen">فتح Infinitary</string>
     <string name="trayQuit">إنهاء Infinitary</string>
     <string name="uiButtonPending">جارٍ العمل...</string>
+    <string name="uiCallArmed">بانتظار موافقتك</string>
     <string name="uiCallConnecting">جارٍ الاتصال…</string>
     <string name="uiCallControls">مكالمة مع نائب القبطان</string>
     <string name="uiCallEnd">إنهاء المكالمة</string>

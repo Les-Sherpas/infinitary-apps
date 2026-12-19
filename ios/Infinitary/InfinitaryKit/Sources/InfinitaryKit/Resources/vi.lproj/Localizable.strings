@@ -7783,6 +7783,7 @@
 "trayOpen" = "Mở Infinitary";
 "trayQuit" = "Thoát Infinitary";
 "uiButtonPending" = "Đang xử lý…";
+"uiCallArmed" = "Đang chờ sự đồng ý của bạn";
 "uiCallConnecting" = "Đang kết nối…";
 "uiCallControls" = "Cuộc gọi với thuyền phó";
 "uiCallEnd" = "Kết thúc cuộc gọi";

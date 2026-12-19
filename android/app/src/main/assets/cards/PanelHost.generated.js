@@ -247178,6 +247178,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Working...`;
   }
+  function uiCallArmed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بانتظار موافقتك`;
+      case "de":
+        return `Wartet auf deine Zustimmung`;
+      case "es":
+        return `Esperando tu permiso`;
+      case "fr":
+        return `En attente de votre accord`;
+      case "ja":
+        return `許可待ち`;
+      case "ko":
+        return `허용 대기 중`;
+      case "pl":
+        return `Czeka na Twoją zgodę`;
+      case "pt-BR":
+        return `Aguardando sua permissão`;
+      case "ru":
+        return `Ждёт вашего согласия`;
+      case "vi":
+        return `Đang chờ sự đồng ý của bạn`;
+      case "zh-Hans":
+        return `正在等待许可`;
+      case "zh-Hant":
+        return `正在等待許可`;
+      case "en-XA":
+        return `[Ŵáîţîñĝ ƒöŕ ýöûŕ ýéš ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting for your yes‬`;
+    }
+    return `Waiting for your yes`;
+  }
   function uiCallConnecting() {
     switch (currentLanguage()) {
       case "ar":
@@ -266090,6 +266123,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     trayOpen,
     trayQuit,
     uiButtonPending,
+    uiCallArmed,
     uiCallConnecting,
     uiCallControls,
     uiCallEnd,
@@ -273097,6 +273131,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "trayOpen": [],
     "trayQuit": [],
     "uiButtonPending": [],
+    "uiCallArmed": [],
     "uiCallConnecting": [],
     "uiCallControls": [],
     "uiCallEnd": [],
@@ -277355,25 +277390,22 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     /** The file's display name, when the picture came from a file; text, never markup. */
     name: string().max(120).optional()
   });
+  const shellBrowserSchema = object({
+    taskId: string(),
+    session: string(),
+    generation: number().int().positive(),
+    cardId: string(),
+    /**
+     * The card stays up unanswered, docked beside the page, so what the
+     * press carried from its field goes back there (`choice-attachments`).
+     */
+    docked: literal(true).optional()
+  });
   object({
     kind: literal("open"),
     target: _enum(["settings", "subscriptions", "projects", "devices", "browser", "wrapped"]),
-    /**
-     * `browser`: the task's browser view to open, as the card's attachment
-     * named it, with the card it came from (docs/task-browser.md, "Asking
-     * for help").
-     */
-    browser: object({
-      taskId: string(),
-      session: string(),
-      generation: number().int().positive(),
-      cardId: string(),
-      /**
-       * The card stays up unanswered, docked beside the page, so what the
-       * press carried from its field goes back there (`choice-attachments`).
-       */
-      docked: literal(true).optional()
-    }).optional(),
+    /** `browser`: the task's browser view to open. */
+    browser: shellBrowserSchema.optional(),
     restoreAccountId: string().optional(),
     /**
      * Settings -> Intelligence uses one saved Codex reset of this account on

@@ -9166,6 +9166,7 @@
     <string name="trayOpen">Abrir Infinitary</string>
     <string name="trayQuit">Salir de Infinitary</string>
     <string name="uiButtonPending">Trabajando...</string>
+    <string name="uiCallArmed">Esperando tu permiso</string>
     <string name="uiCallConnecting">Conectando…</string>
     <string name="uiCallControls">Llamada con tu primer oficial</string>
     <string name="uiCallEnd">Colgar</string>

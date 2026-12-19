@@ -9442,6 +9442,7 @@
     <string name="trayOpen">Otwórz Infinitary</string>
     <string name="trayQuit">Zakończ Infinitary</string>
     <string name="uiButtonPending">Trwa praca...</string>
+    <string name="uiCallArmed">Czeka na Twoją zgodę</string>
     <string name="uiCallConnecting">Łączenie…</string>
     <string name="uiCallControls">Połączenie z twoim pierwszym oficerem</string>
     <string name="uiCallEnd">Zakończ połączenie</string>
