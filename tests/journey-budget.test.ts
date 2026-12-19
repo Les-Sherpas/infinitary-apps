@@ -533,6 +533,60 @@ describe("INF-8593 hosted journey parts", () => {
   const place = (files: Map<string, string[]>, readings = hosted) =>
     budget(files, times, () => false, false, [], false, "linux", readings);
 
+  // INF-15142, approved fix 3: budget the runner's two extra rounds for edited files only.
+  it("fits the extra rounds of every edited subset, using separate worker slots each round", () => {
+    const taskMove = "tests/e2e/task-move.spec.ts";
+    const desktop = [taskMove, "tests/e2e/task-load.spec.ts"];
+    const parallel = ["tests/e2e/add-project.spec.ts", "tests/e2e/app-close.spec.ts"];
+    const files = [...desktop, ...parallel];
+    const selected = new Map(files.map((file) => [file, ["requested by name"]]));
+    for (let mask = 0; mask < 1 << files.length; mask++) {
+      const edited = files.filter((_, index) => mask & (1 << index));
+      for (const hostedReadings of [[], hosted]) {
+        const result = budget(
+          selected,
+          times,
+          tagged,
+          false,
+          [],
+          false,
+          "linux",
+          hostedReadings,
+          edited,
+        );
+        expect(linuxFiles(result).toSorted()).toEqual(files.toSorted());
+        for (const part of result.linux) {
+          const members = part.files.split(" ");
+          const estimate = (round: string[]) => {
+            if (!hostedReadings.length) {
+              return (
+                round.reduce(
+                  (total, file) => total + (times.get(file) ?? middleReading(part.lane)),
+                  0,
+                ) / (part.lane === "desktop" ? 0.6 : 1)
+              );
+            }
+            const durations = round.map((file) => reading.get(file) ?? 0);
+            // The two selected parallel files fit in the four recorded workers.
+            return part.lane === "parallel"
+              ? Math.max(0, ...durations)
+              : durations.reduce((a, b) => a + b, 0);
+          };
+          expect(
+            part.estimatedMs,
+            `edited mask ${mask}, ${result.timingSource}, ${part.files}`,
+          ).toBeCloseTo(
+            estimate(members) + 2 * estimate(members.filter((file) => edited.includes(file))),
+          );
+        }
+        if (hostedReadings.length && edited.includes(taskMove)) {
+          // Three task-move rounds exceed six minutes on their own; the other desktop file no longer fits.
+          expect(result.linux.filter((part) => part.lane === "desktop")).toHaveLength(2);
+        }
+      }
+    }
+  });
+
   it("reads every one of the batch's nine hosted groups", () => {
     expect(hosted).toHaveLength(9);
   });

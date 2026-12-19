@@ -1655,6 +1655,9 @@ That Mac part runs on GitHub's `macos-15`, as the swept batch's Mac lanes do, un
 A file with a tagged test runs on both: its tagged tests on the Mac, and its other tests on Linux, where its tagged tests skip or run their shared steps.
 A tagged test still needs native proof; a Linux-only request does not claim to provide that proof.
 `linux-overflow` packs the chosen files into six-minute groups separately for parallel and desktop files, on Linux machines running beside the Mac.
+The chooser uses the runner's repeat base to budget the first round of every chosen file plus two rounds of only the directly edited files in each part.
+Parallel estimates spread each round over the workers separately, since every round finishes before the next one starts.
+The file stays in one part; the chooser does not change which journeys run or count the separate run-alone pass.
 Where its parts run on GitHub's hosted Ubuntu (a hosted call, or no `LINUX_RUNNER` and no `journeys` queue in `LINUX_QUEUES`), they are cut by measured hosted time instead (INF-8593's fix 3, the captain's pick).
 The chooser's `hosted-timing-run` step reads the batch workflow's plain run list for the newest passing run from one of this project's own `infinitary-batch/` branches that kept a `journey-timing-Linux-source-*` report, writes the jobs of each of its attempts, and downloads those reports; a batch that ran the desktop sweep has a reading for every journey on hosted Ubuntu.
 `hostedPlacement` in `scripts/journey-budget.ts` reads them as the calibrated estimate below does, then cuts each lane into the fewest parts of at most six minutes, evened out, a parallel part's time being its files spread over the observed workers, so the serial lane splits as the parallel one does.
@@ -1673,6 +1676,7 @@ A journey that changes lanes needs a reading from its new lane; other journeys i
 It rejects ambiguous reusable-job identities rather than guessing between overlapping jobs.
 Each selected file needs a compatible reading; partial coverage retains the entire prior placement rather than mixing Mac test-work sums with Linux elapsed intervals.
 An observed skip-only file has zero executed work but stays selected, unlike a missing file.
+When the selection has an edited file, affected-job reports cannot calibrate it: their file intervals can span multiple rounds.
 The estimator preserves file boundaries, schedules files over the observed parallel worker count, keeps desktop serial, and adds observed setup/cleanup outside the executed file span using final job timestamps.
 It uses the largest compatible observed file interval and lane overhead, not a replacement platform multiplier.
 The allocator evaluates advisory lane allocations within the same five jobs, retaining each nonempty lane and accepting only a lower predicted completion without higher predicted summed job occupancy.
@@ -1815,7 +1819,7 @@ The names are read as a `Journeys:` trailer's are, separated by spaces or commas
 The chooser places every named file on Linux and their tagged tests on the Mac, GitHub's unless the part holds a `PROJECT_MAC_JOURNEYS` journey ("Journeys on the pull request").
 Its `mac_all` input runs every named journey on the Mac as well, every test of it, for a check of the Mac itself such as a `starve` experiment.
 `mac_all` and `mac_once` place their files on the Mac even when `platforms` names only Linux, since a request that asks for a Mac round gets one (`scripts/journey-budget.ts`; INF-6259's weekly audit found one passed with its Mac round never run).
-Its `base` input, the comparison that decides which named files the change edits, is read where the checkout holds it, or else as the branch of that name where the project lives, so `main` reads `origin/main`; a base that names neither stops each job with words before it runs a journey (`comparisonBase`, `scripts/journey-runs.ts`).
+Its `base` input, the comparison that decides which named files the change edits, is read where the checkout holds it, or else as the branch of that name where the project lives, so `main` reads `origin/main`; a base that names neither stops placement or execution with words before it runs a journey (`comparisonBase`, `scripts/journey-runs.ts`).
 It is a computer's route for journeys in CI mode ("Where the heavy checks run"), such as a journey a change is still being written against.
 Its optional `mac_runner` input selects an isolated Mac runner for that request, as `verify.yml` does, without changing shared runner variables.
 Ordinary journeys pin the built-in task browser even with an installed browser present.

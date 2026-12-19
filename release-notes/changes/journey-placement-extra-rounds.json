@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "journey-placement-extra-rounds",
+      "reason": "Counts extra rounds of edited journeys when placing Linux CI jobs; it changes only how the repository is checked."
+    }
+  ]
+}
