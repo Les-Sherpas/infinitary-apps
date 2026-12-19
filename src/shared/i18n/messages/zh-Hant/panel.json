@@ -1,4 +1,6 @@
 {
+  "panelAllow": "允許",
+  "panelAsksMore": "來自 {project} 的新版本要求讀取或執行更多內容。在你允許新版本之前，這個面板會繼續顯示你加入的版本。",
   "panelBackgroundExited": "這個面板的背景工作已停止。",
   "panelBackgroundPaused": "這個面板的背景工作已暫停：它是為較舊版本的 Infinitary 製作的。",
   "panelBackgroundStopped": "這個面板的背景工作停止回應了。",
@@ -111,6 +113,7 @@
   "panelMarkDeclined": "你在 {place} 上選了「暫時不要」",
   "panelMarkDetails": "關於{title}",
   "panelMarkFailing": "背景讀取自 {time} 起一直失敗",
+  "panelMarkMore": "新版本要求更多權限",
   "panelMarkPaused": "背景工作已暫停",
   "panelMarkStopped": "背景工作已停止",
   "panelMountFailed": "無法開啟這個面板。",

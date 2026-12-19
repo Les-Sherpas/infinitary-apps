@@ -3025,6 +3025,8 @@
 "nowPanelTagsChooseProject" = "Choose a project to see its tags";
 "nowPanelTagsNoProject" = "No project has tags yet";
 "nowPanelTagsNoneYet" = "%1$@ has no tags yet";
+"panelAllow" = "Allow";
+"panelAsksMore" = "A newer version from %1$@ asks to read or do more. This panel keeps showing the version you added until you allow the new one.";
 "panelBackgroundExited" = "This panel's background work stopped.";
 "panelBackgroundPaused" = "This panel's background work is paused: it was made for an earlier version of the app.";
 "panelBackgroundStopped" = "This panel's background work stopped responding.";
@@ -3129,6 +3131,7 @@
 "panelMarkDeclined" = "You chose Not now on %1$@";
 "panelMarkDetails" = "About %1$@";
 "panelMarkFailing" = "Background reads failing since %1$@";
+"panelMarkMore" = "Newer version asks for more";
 "panelMarkPaused" = "Background work paused";
 "panelMarkStopped" = "Background work stopped";
 "panelMountFailed" = "This panel could not be opened.";
@@ -4097,6 +4100,7 @@
 "projectFilesFaultUnknownKey" = "%2$@ has the key %1$@, which a project file does not take.";
 "projectFilesFaultUnpaired" = "%2$@ has no %1$@ beside it.";
 "projectFilesFaultsTitle" = "Faults in the project's files at %1$@";
+"projectFilesHeldPanel" = "The %1$@ panel keeps its last added version.";
 "projectFilesHeldRule" = "The %1$@ rule keeps its last applied version.";
 "projectFilesHeldRunbook" = "The %1$@ runbook keeps its last applied version.";
 "projectFilesHeldSettings" = "The settings keep their last applied version.";
@@ -4107,6 +4111,10 @@
 "projectFilesMergeChecksOn" = "Merging requires pull request checks for this repository.";
 "projectFilesMergeChecksRemoved" = "Merging returns Require pull request checks to the value saved in the app.";
 "projectFilesMergeOther" = "Merging changes %1$@, which the app does not read.";
+"projectFilesMergePanelAdd" = "Merging adds the %1$@ panel to %2$@; it arrives off.";
+"projectFilesMergePanelAddHere" = "Merging adds the %1$@ panel to this project; it arrives off.";
+"projectFilesMergePanelChange" = "Merging changes the %1$@ panel; a version that asks to read or do more waits for your Allow.";
+"projectFilesMergePanelRemove" = "Merging removes the %1$@ panel.";
 "projectFilesMergePrompt" = "Merging changes the %1$@ rule's prompt.";
 "projectFilesMergeRemove" = "Merging removes the %1$@ rule.";
 "projectFilesMergeRigor" = "Merging sets this repository's rigor to %1$@.";
@@ -5953,6 +5961,7 @@
 "settingsModelsSummaryDecisionsUnanswered" = "decisions unanswered";
 "settingsModelsSummaryNew" = "%1$@ new";
 "settingsModelsSummaryNotInUse" = "%1$@ not in use";
+"settingsOffPanelFromProject" = "From %1$@";
 "settingsOutsideDataDelete" = "Delete %1$@";
 "settingsOutsideDataDeleteButton" = "Delete";
 "settingsOutsideDataDescription" = "Replaces the %3$@ your first mate and crew read with a note, in every saved conversation, on %1$@ and on the computers that run your work. It also goes on its own %2$@ days after it was read.";
@@ -5978,6 +5987,9 @@
 "settingsPanelsNothing" = "Nothing to show right now";
 "settingsPanelsOffIn" = "Off in %1$@";
 "settingsPanelsOffInFilter" = "Off for the project filter";
+"settingsPanelsProjectMore" = "Its folder changed at %1$@ and now asks to read or do more. The version you added shows until you allow this one.";
+"settingsPanelsProjectPolicy" = "Not shown: your organization turned off what your projects' own files bring.";
+"settingsPanelsProjectWaiting" = "Its folder changed at %1$@ in a change you did not merge. The version you added shows until you apply this change.";
 "settingsPanelsProjects" = "Projects";
 "settingsPanelsProjectsLegend" = "Show %1$@ in";
 "settingsPanelsProjectsOf" = "Projects %1$@ shows in";
@@ -6429,12 +6441,13 @@
 "settingsRunbooksPanels" = "While it is on, it shows %1$@ on your rails.";
 "settingsRunbooksPersonalPolicy" = "Not used: your organization turned off your own runbooks, your copies of built-in runbooks included. A built-in runbook your copy replaced is used in its place.";
 "settingsRunbooksProjectAsking" = "Its add card is waiting for your answer.";
+"settingsRunbooksProjectAsksMore" = "Its panels at %1$@ ask to read or do more than you agreed to. The version you added serves until you allow them.";
 "settingsRunbooksProjectBehind" = "Update Infinitary on %1$@ before it runs this task: it uses a runbook from your project's files, which only a newer version holds to its policy.";
 "settingsRunbooksProjectFileAdded" = "%1$@ added";
 "settingsRunbooksProjectFileChanged" = "%1$@ changed";
 "settingsRunbooksProjectFileRemoved" = "%1$@ removed";
 "settingsRunbooksProjectFrom" = "From %2$@ at %1$@";
-"settingsRunbooksProjectPanels" = "It lists the panels %1$@, which a project's runbook does not show yet.";
+"settingsRunbooksProjectPanels" = "It shows the panels %1$@ in this project while it is on.";
 "settingsRunbooksProjectPolicy" = "Not used: your organization turned off runbooks from your projects' own files.";
 "settingsRunbooksProjectRemoved" = "Its folder was removed at %1$@ in a change you did not merge. Apply turns it off.";
 "settingsRunbooksProjectReplaces" = "While it is on, %1$@ is off for this project's tasks.";

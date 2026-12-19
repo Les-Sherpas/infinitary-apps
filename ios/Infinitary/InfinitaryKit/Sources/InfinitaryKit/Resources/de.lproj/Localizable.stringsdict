@@ -2659,6 +2659,22 @@
       <string>%1$ld offene Aufgaben kommen zu %2$@, ihre Kürzel bleiben:</string>
     </dict>
   </dict>
+  <key>projectsMovePanels</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld Panel aus den Dateien der verschobenen Repositorys kommt ausgeschaltet zu %2$@; füge es dort erneut hinzu, um es anzuzeigen.</string>
+      <key>other</key>
+      <string>%1$ld Panels aus den Dateien der verschobenen Repositorys kommen ausgeschaltet zu %2$@; füge jedes dort erneut hinzu, um es anzuzeigen.</string>
+    </dict>
+  </dict>
   <key>projectsMoveRunbooks</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -2705,6 +2721,22 @@
       <string>%1$ld Projekt hinzufügen?</string>
       <key>other</key>
       <string>%1$ld Projekte hinzufügen?</string>
+    </dict>
+  </dict>
+  <key>projectsSetupPanels</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Seine Dateien bringen %1$ld Panel mit, das ausgeschaltet ankommt; unter Einstellungen, Panels schaltest du es ein.</string>
+      <key>other</key>
+      <string>Seine Dateien bringen %1$ld Panels mit, die ausgeschaltet ankommen; unter Einstellungen, Panels schaltest du jedes ein.</string>
     </dict>
   </dict>
   <key>projectsSetupRunbooks</key>

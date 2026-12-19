@@ -280,6 +280,10 @@ private fun StatusSection(model: PanelsModel, panel: PhonePanel, section: PhoneP
                 tag = PanelStatusPress.Update.key("panel-status-${panel.id}"),
             ) { model.statusPress(PanelStatusPress.Update, panel) }
         }
+        is PhonePanelStatus.More -> {
+            words(PhoneMessages.`panelAsksMore`(section.project))
+            button(PhoneMessages.`panelAllow`(), PanelStatusPress.Allow)
+        }
     }
 }
 
@@ -298,6 +302,7 @@ private fun restWords(section: PhonePanelStatus): String = when (section) {
     is PhonePanelStatus.Failing -> PhoneMessages.`panelMarkFailing`(since(section.reads.firstOrNull()?.since ?: ""))
     is PhonePanelStatus.Asking -> PhoneMessages.`panelMarkAsking`(section.asks.firstOrNull()?.place ?: "")
     is PhonePanelStatus.Paused -> PhoneMessages.`panelMarkPaused`()
+    is PhonePanelStatus.More -> PhoneMessages.`panelMarkMore`()
     is PhonePanelStatus.Declined -> PhoneMessages.`panelMarkDeclined`(section.asks.firstOrNull()?.place ?: "")
 }
 

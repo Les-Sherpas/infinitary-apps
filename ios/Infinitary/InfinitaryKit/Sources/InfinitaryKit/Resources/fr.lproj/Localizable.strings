@@ -3025,6 +3025,8 @@
 "nowPanelTagsChooseProject" = "Choisissez un projet pour voir ses étiquettes";
 "nowPanelTagsNoProject" = "Aucun projet n’a encore d’étiquettes";
 "nowPanelTagsNoneYet" = "%1$@ n’a pas encore d’étiquettes";
+"panelAllow" = "Autoriser";
+"panelAsksMore" = "Une version plus récente de %1$@ demande à lire ou à faire davantage. Ce panneau affiche la version que vous avez ajoutée jusqu’à ce que vous autorisiez la nouvelle.";
 "panelBackgroundExited" = "Le travail en arrière-plan de ce panneau s’est arrêté.";
 "panelBackgroundPaused" = "Le travail en arrière-plan de ce panneau est en pause : il a été conçu pour une version antérieure de l’app.";
 "panelBackgroundStopped" = "Le travail en arrière-plan de ce panneau ne répond plus.";
@@ -3129,6 +3131,7 @@
 "panelMarkDeclined" = "Vous avez choisi Pas maintenant sur %1$@";
 "panelMarkDetails" = "À propos de %1$@";
 "panelMarkFailing" = "Les lectures en arrière-plan échouent depuis %1$@";
+"panelMarkMore" = "La nouvelle version demande plus";
 "panelMarkPaused" = "Travail en arrière-plan en pause";
 "panelMarkStopped" = "Travail en arrière-plan arrêté";
 "panelMountFailed" = "Ce panneau n’a pas pu être ouvert.";
@@ -4097,6 +4100,7 @@
 "projectFilesFaultUnknownKey" = "%2$@ contient la clé %1$@, qu'un fichier de projet n'accepte pas.";
 "projectFilesFaultUnpaired" = "%2$@ n'a pas de %1$@ à côté.";
 "projectFilesFaultsTitle" = "Problèmes dans les fichiers du projet au commit %1$@";
+"projectFilesHeldPanel" = "Le panneau %1$@ garde sa dernière version ajoutée.";
 "projectFilesHeldRule" = "La règle %1$@ garde sa dernière version appliquée.";
 "projectFilesHeldRunbook" = "La procédure %1$@ garde sa dernière version appliquée.";
 "projectFilesHeldSettings" = "Les réglages gardent leur dernière version appliquée.";
@@ -4107,6 +4111,10 @@
 "projectFilesMergeChecksOn" = "La fusion exige les vérifications des demandes de tirage pour ce dépôt.";
 "projectFilesMergeChecksRemoved" = "La fusion rend à « Exiger les vérifications des demandes de tirage » la valeur enregistrée dans l’app.";
 "projectFilesMergeOther" = "La fusion modifie %1$@, que l'app ne lit pas.";
+"projectFilesMergePanelAdd" = "La fusion ajoute le panneau %1$@ à %2$@, désactivé.";
+"projectFilesMergePanelAddHere" = "La fusion ajoute le panneau %1$@ à ce projet, désactivé.";
+"projectFilesMergePanelChange" = "La fusion modifie le panneau %1$@ ; une version qui demande à lire ou à faire davantage attend votre autorisation.";
+"projectFilesMergePanelRemove" = "La fusion retire le panneau %1$@.";
 "projectFilesMergePrompt" = "La fusion modifie la consigne de la règle %1$@.";
 "projectFilesMergeRemove" = "La fusion retire la règle %1$@.";
 "projectFilesMergeRigor" = "La fusion règle le soin de ce dépôt sur %1$@.";
@@ -5953,6 +5961,7 @@
 "settingsModelsSummaryDecisionsUnanswered" = "décisions sans réponse";
 "settingsModelsSummaryNew" = "nouveaux : %1$@";
 "settingsModelsSummaryNotInUse" = "inutilisés : %1$@";
+"settingsOffPanelFromProject" = "De %1$@";
 "settingsOutsideDataDelete" = "Supprimer le %1$@";
 "settingsOutsideDataDeleteButton" = "Supprimer";
 "settingsOutsideDataDescription" = "Remplace par une note le %3$@ que votre second et votre équipage ont lu, dans chaque conversation enregistrée, sur %1$@ et sur les ordinateurs qui exécutent votre travail. Il disparaît aussi de lui-même %2$@ jours après avoir été lu.";
@@ -5978,6 +5987,9 @@
 "settingsPanelsNothing" = "Rien à afficher pour l’instant";
 "settingsPanelsOffIn" = "Masqué dans %1$@";
 "settingsPanelsOffInFilter" = "Masqué par le filtre de projet";
+"settingsPanelsProjectMore" = "Son dossier a changé au commit %1$@ et demande maintenant à lire ou à faire davantage. La version que vous avez ajoutée s’affiche jusqu’à ce que vous autorisiez celle-ci.";
+"settingsPanelsProjectPolicy" = "Non affichés : votre organisation a désactivé ce qu’apportent les propres fichiers de vos projets.";
+"settingsPanelsProjectWaiting" = "Son dossier a changé au commit %1$@, dans une modification que vous n’avez pas fusionnée. La version que vous avez ajoutée s’affiche jusqu’à ce que vous appliquiez cette modification.";
 "settingsPanelsProjects" = "Projets";
 "settingsPanelsProjectsLegend" = "Afficher %1$@ dans";
 "settingsPanelsProjectsOf" = "Projets où %1$@ s’affiche";
@@ -6429,12 +6441,13 @@
 "settingsRunbooksPanels" = "Tant qu’elle est activée, elle affiche %1$@ dans vos colonnes.";
 "settingsRunbooksPersonalPolicy" = "Non utilisée : votre organisation a désactivé vos propres procédures, y compris vos copies de procédures intégrées. La procédure intégrée que votre copie remplaçait est utilisée à sa place.";
 "settingsRunbooksProjectAsking" = "Sa carte d’ajout attend votre réponse.";
+"settingsRunbooksProjectAsksMore" = "Ses panneaux à %1$@ demandent à lire ou à faire plus que ce que vous avez accepté. La version que vous avez ajoutée reste en service jusqu’à ce que vous les autorisiez.";
 "settingsRunbooksProjectBehind" = "Mettez à jour Infinitary sur %1$@ avant qu’il exécute cette tâche : elle utilise une procédure issue des fichiers de votre projet, que seule une version plus récente soumet à la stratégie.";
 "settingsRunbooksProjectFileAdded" = "%1$@ ajouté";
 "settingsRunbooksProjectFileChanged" = "%1$@ modifié";
 "settingsRunbooksProjectFileRemoved" = "%1$@ retiré";
 "settingsRunbooksProjectFrom" = "Depuis %2$@ au commit %1$@";
-"settingsRunbooksProjectPanels" = "Elle indique les panneaux %1$@, qu’une procédure de projet n’affiche pas encore.";
+"settingsRunbooksProjectPanels" = "Elle affiche les panneaux %1$@ dans ce projet tant qu’elle est activée.";
 "settingsRunbooksProjectPolicy" = "Non utilisée : votre organisation a désactivé les procédures issues des propres fichiers de vos projets.";
 "settingsRunbooksProjectRemoved" = "Son dossier a été retiré au commit %1$@, dans une modification que vous n’avez pas fusionnée. Appliquer la désactive.";
 "settingsRunbooksProjectReplaces" = "Tant qu’elle est activée, %1$@ est désactivée pour les tâches de ce projet.";

@@ -152,7 +152,9 @@ function Waiting({
       <span style={{ color: "var(--fg-1)" }}>
         {waiting.removed
           ? m.settingsRunbooksProjectRemoved({ commit })
-          : m.settingsRunbooksProjectWaiting({ commit })}
+          : waiting.more
+            ? m.settingsRunbooksProjectAsksMore({ commit })
+            : m.settingsRunbooksProjectWaiting({ commit })}
       </span>
       {waiting.files.map((file) => (
         <div key={file.path} data-runbook-file={file.path} style={{ display: "grid", gap: 4 }}>
@@ -183,17 +185,34 @@ function Waiting({
           variant="primary"
           disabled={saving}
           onClick={() =>
-            void save(() => window.infinitary.settings.applyRunbook(book.id, waiting.commit))
+            void save(async () => {
+              const next = await window.infinitary.settings.applyRunbook(book.id, waiting.commit);
+              // Applying a change whose panels ask for more puts the add card up; Settings covers the stage.
+              if (next.find((each) => each.id === book.id)?.project?.asking) {
+                const shell = useShellStore.getState();
+                shell.setView("home");
+                shell.focusCard(projectRunbookCardId(book.id));
+              }
+              return next;
+            })
           }
         >
-          {m.projectFilesApply()}
+          {waiting.more ? m.panelAllow() : m.projectFilesApply()}
         </Button>
       </div>
     </section>
   );
 }
 
-function Side({ title, text, data }: { title: string; text: string | undefined; data: string }) {
+export function Side({
+  title,
+  text,
+  data,
+}: {
+  title: string;
+  text: string | undefined;
+  data: string;
+}) {
   return (
     <div data-runbook-side={data} style={{ display: "flex", flexDirection: "column", gap: 4 }}>
       <span style={{ fontWeight: 500, color: "var(--fg-1)" }}>{title}</span>
@@ -214,9 +233,12 @@ function Side({ title, text, data }: { title: string; text: string | undefined; 
   );
 }
 
-const QUIET: React.CSSProperties = { fontSize: "var(--text-sm)", color: SETTINGS_QUIET_TEXT };
+export const QUIET: React.CSSProperties = {
+  fontSize: "var(--text-sm)",
+  color: SETTINGS_QUIET_TEXT,
+};
 
-const BOX: React.CSSProperties = {
+export const BOX: React.CSSProperties = {
   display: "flex",
   flexDirection: "column",
   gap: 2,

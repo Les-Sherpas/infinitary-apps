@@ -1,17 +1,19 @@
 ---
 source:
   start:
-    "ec02a4d38ce66744"
+    "387883508b51896f"
   "#the-folder":
-    "8639165e42da1f9f"
+    "3c560b0722f4484d"
   "#settings":
     "410f90d783108b00"
   "#automations":
     "1138c603a2a9f618"
   "#runbooks":
-    "0f2b1cdccc526b5d"
+    "d998c3272bc3872e"
+  "#panels":
+    "7966bc843c8f83d6"
   "#when-a-change-takes-effect":
-    "3fbb014e20151aa5"
+    "835bd4a6d485728e"
   "#what-stays-in-settings":
     "7f09783d1a143859"
   "#when-a-file-has-a-problem":
@@ -21,13 +23,13 @@ source:
   "#next":
     "d3a924d5333736bd"
 title: Tệp của dự án
-description: Giữ các tự động hóa, quy trình và một số cài đặt của một kho lưu trữ ngay bên cạnh mã của nó, trong thư mục .infinitary, để mọi người làm việc trên đó cùng dùng chung.
+description: Giữ các tự động hóa, quy trình, bảng và một số cài đặt của một kho lưu trữ ngay bên cạnh mã của nó, trong thư mục .infinitary, để mọi người làm việc trên đó cùng dùng chung.
 ---
 
-Một kho lưu trữ có thể giữ một số cài đặt của riêng nó, các tự động hóa và các quy trình của nó bên cạnh mã, trong thư mục `.infinitary` ở cấp trên cùng.
-Mọi người thêm kho lưu trữ đó vào Infinitary sẽ dùng chung các cài đặt, tự động hóa và quy trình này, và một thay đổi đối với chúng được xem xét và gộp như mọi thay đổi khác.
+Một kho lưu trữ có thể giữ một số cài đặt của riêng nó, các tự động hóa, các quy trình và các bảng của nó bên cạnh mã, trong thư mục `.infinitary` ở cấp trên cùng.
+Mọi người thêm kho lưu trữ đó vào Infinitary sẽ dùng chung các cài đặt, tự động hóa, quy trình và bảng này, và một thay đổi đối với chúng được xem xét và gộp như mọi thay đổi khác.
 Infinitary chỉ đọc thư mục này từ nhánh mặc định của kho lưu trữ, nên một chỉnh sửa trên nhánh khác, hoặc một chỉnh sửa chưa được commit, không thay đổi gì.
-Một tệp có thể mô tả một cài đặt, một tự động hóa hoặc một quy trình, nhưng không bao giờ duyệt điều gì thay bạn: một tự động hóa hoặc quy trình mới chờ bạn bật nó.
+Một tệp có thể mô tả một cài đặt, một tự động hóa, một quy trình hoặc một bảng, nhưng không bao giờ duyệt điều gì thay bạn: một tự động hóa, quy trình hoặc bảng mới chờ bạn bật nó.
 
 ## Thư mục {#the-folder}
 
@@ -41,14 +43,19 @@ Một tệp có thể mô tả một cài đặt, một tự động hóa hoặc
     release/
       runbook.json
       firstmate.md
+  panels/
+    deploys/
+      manifest.json
+      panel.tsx
 ```
 
 - `settings.json` đặt các cài đặt của riêng kho lưu trữ.
 - Mỗi tự động hóa là một cặp tệp trong `rules`: một tệp `.json` chứa tên và thời điểm chạy, và một tệp `.md` chứa yêu cầu của nó.
 - Mỗi thư mục trong `runbooks` là một quy trình của dự án.
+- Mỗi thư mục trong `panels` là một bảng của dự án.
 
 Infinitary không đọc tệp nào khác trong thư mục, và nêu tên mọi tệp khác mà nó tìm thấy ở đó trên trang của dự án.
-Tệp nào cũng không bắt buộc, và mỗi tệp nằm ngoài `runbooks` chứa tối đa 64 KB văn bản.
+Tệp nào cũng không bắt buộc, và mỗi tệp nằm ngoài `runbooks` và `panels` chứa tối đa 64 KB văn bản.
 
 ## Cài đặt {#settings}
 
@@ -132,11 +139,23 @@ Một kho lưu trữ mang đến tối đa 20 quy trình.
 
 Một quy trình từ kho lưu trữ chỉ hướng dẫn dự án của chính nó, nên `runbook.json` của nó không được nêu `wakes`, `offers`, `startsOff`, `projects` hoặc `naming`.
 Nó có thể nêu một quy trình tích hợp sẵn trong `replaces`: khi quy trình của bạn đang bật, quy trình tích hợp sẵn đó không hướng dẫn ai trong dự án này, nhưng vẫn hướng dẫn các dự án khác của bạn.
-Các bảng mà nó nêu tên chưa được hiển thị.
+Các bảng mà nó nêu tên hiển thị trong dự án này khi quy trình đang bật, và thẻ của nó nêu những gì mỗi bảng đọc và làm.
 
 Một quy trình mới đến ở trạng thái tắt và không hướng dẫn ai.
 Hãy bật nó trong **Cài đặt → Quy trình**, dưới **Từ các dự án của bạn**, rồi chọn **Thêm** trên thẻ nêu tên kho lưu trữ, phiên bản, những gì nó chạm tới và bất kỳ quy trình tích hợp sẵn nào nó tắt.
 Infinitary giữ một bản sao của phiên bản đó, và chỉ bản sao này hướng dẫn: thuyền phó của bạn, và thủy thủ đoàn của các tác vụ trong dự án này.
+
+## Bảng {#panels}
+
+Mỗi thư mục trong `panels`, chẳng hạn `panels/deploys/`, là một bảng cho dự án chứa kho lưu trữ đó.
+Nó chứa một tệp `manifest.json` và một tệp `panel.tsx`, như mọi bảng đã thêm, nhưng không có `name` hoặc `version`, vì kho lưu trữ là bên tạo ra nó và mỗi commit là một phiên bản.
+Một thư mục bảng không được chứa `server.ts`: một bảng từ dự án không chạy mã riêng nào trong Infinitary, và thư mục đó được nêu tên trên trang của dự án.
+Một kho lưu trữ mang đến tối đa 20 bảng, và tên của một thư mục là các từ viết thường nối với nhau bằng dấu gạch nối.
+
+Một bảng mới đến ở trạng thái tắt và không hiển thị ở đâu cả.
+Hãy bật nó trong **Cài đặt → Bảng**, dưới **Từ các dự án của bạn**, rồi chọn **Thêm** trên thẻ nêu tên kho lưu trữ, phiên bản, và những gì bảng đọc, những dịch vụ nó liên lạc tới, liệu nó có di chuyển tác vụ không và những cài đặt nào nó thay đổi.
+Infinitary giữ một bản sao của phiên bản đó, chỉ hiển thị nó trong dự án này, và giữ những gì bạn đã đồng ý.
+Xem [Bảng từ các dự án của bạn](/vi/panels/#panels-from-your-projects) để biết nó hiển thị thế nào.
 
 ## Khi nào một thay đổi có hiệu lực {#when-a-change-takes-effect}
 
@@ -147,7 +166,9 @@ Infinitary giữ một bản sao của phiên bản đó, và chỉ bản sao n�
   Trang của dự án, hoặc trang của tự động hóa, hiện **Trước**, **Sau** và **Áp dụng**, và giữ những gì bạn đã duyệt cho đến khi bạn chọn **Áp dụng**.
 - Khi bạn thêm một kho lưu trữ mà thư mục của nó đã đặt sẵn điều gì đó, các cài đặt của nó chờ **Áp dụng**, các tự động hóa của nó đến dưới dạng bản nháp và các quy trình của nó đến ở trạng thái tắt.
 - Một quy trình cũng theo cùng quy tắc này: một thay đổi đang chờ bạn hiện từng tệp đã thay đổi dưới **Từ các dự án của bạn** trong **Cài đặt → Quy trình**, với **Trước**, **Sau** và **Áp dụng**, và phiên bản bạn đã thêm tiếp tục hướng dẫn cho đến khi bạn chọn **Áp dụng**.
-- Chuyển một kho lưu trữ sang một dự án khác sẽ tắt các quy trình của nó ở đó cho đến khi bạn thêm lại, và gỡ kho lưu trữ sẽ dừng chúng ngay lập tức.
+- Một bảng cũng theo cùng quy tắc này, miễn là phiên bản mới không đọc và làm gì nhiều hơn những gì bạn đã đồng ý.
+  Một phiên bản đòi hỏi nhiều hơn không bao giờ có hiệu lực nhờ một lần gộp: phiên bản bạn đã thêm vẫn tiếp tục hiển thị, chấm của nó cho biết một phiên bản mới hơn đòi hỏi nhiều hơn, và **Cho phép** ở đó hoặc trong **Cài đặt → Bảng** sẽ hiện lại thẻ.
+- Chuyển một kho lưu trữ sang một dự án khác sẽ tắt các quy trình và bảng của nó ở đó cho đến khi bạn thêm lại, và gỡ kho lưu trữ sẽ dừng chúng ngay lập tức và xóa dữ liệu đã lưu của các bảng của nó.
 
 Trước khi bạn gộp một thay đổi đối với thư mục, thẻ gộp của nó cho biết việc gộp sẽ làm gì, chẳng hạn “Gộp sẽ đặt độ kỹ lưỡng của kho lưu trữ này thành Cẩn thận.”
 

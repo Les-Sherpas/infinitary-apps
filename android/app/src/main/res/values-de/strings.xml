@@ -3520,6 +3520,8 @@
     <string name="nowPanelTagsChooseProject">Wähl ein Projekt, um seine Tags zu sehen</string>
     <string name="nowPanelTagsNoProject">Noch kein Projekt hat Tags</string>
     <string name="nowPanelTagsNoneYet">%1$s hat noch keine Tags</string>
+    <string name="panelAllow">Erlauben</string>
+    <string name="panelAsksMore">Eine neuere Version aus %1$s möchte mehr lesen oder tun. Dieses Panel zeigt die Version, die du hinzugefügt hast, bis du die neue erlaubst.</string>
     <string name="panelBackgroundExited">Die Hintergrundarbeit dieses Panels wurde beendet.</string>
     <string name="panelBackgroundPaused">Die Hintergrundarbeit dieses Panels ist pausiert: Es wurde für eine frühere Version der App gemacht.</string>
     <string name="panelBackgroundStopped">Die Hintergrundarbeit dieses Panels reagiert nicht mehr.</string>
@@ -3632,6 +3634,7 @@
     <string name="panelMarkDeclined">Du hast „Nicht jetzt“ für %1$s gewählt</string>
     <string name="panelMarkDetails">Über %1$s</string>
     <string name="panelMarkFailing">Lesen im Hintergrund schlägt seit %1$s fehl</string>
+    <string name="panelMarkMore">Neuere Version möchte mehr</string>
     <string name="panelMarkPaused">Hintergrundarbeit pausiert</string>
     <string name="panelMarkStopped">Hintergrundarbeit gestoppt</string>
     <string name="panelMountFailed">Dieses Panel konnte nicht geöffnet werden.</string>
@@ -4720,6 +4723,7 @@
     <string name="projectFilesFaultUnknownKey">%2$s hat den Schlüssel %1$s, den eine Projektdatei nicht annimmt.</string>
     <string name="projectFilesFaultUnpaired">%2$s hat keine %1$s daneben.</string>
     <string name="projectFilesFaultsTitle">Fehler in den Dateien des Projekts bei %1$s</string>
+    <string name="projectFilesHeldPanel">Das Panel %1$s behält seine zuletzt hinzugefügte Version.</string>
     <string name="projectFilesHeldRule">Die Regel %1$s behält ihre zuletzt übernommene Version.</string>
     <string name="projectFilesHeldRunbook">Der Leitfaden %1$s behält seine zuletzt übernommene Version.</string>
     <string name="projectFilesHeldSettings">Die Einstellungen behalten ihre zuletzt übernommene Version.</string>
@@ -4730,6 +4734,10 @@
     <string name="projectFilesMergeChecksOn">Das Zusammenführen macht Überprüfungen für Pull Requests in diesem Repository zur Pflicht.</string>
     <string name="projectFilesMergeChecksRemoved">Das Zusammenführen setzt „Überprüfungen für Pull Requests verlangen“ auf den in der App gespeicherten Wert zurück.</string>
     <string name="projectFilesMergeOther">Das Zusammenführen ändert %1$s, das die App nicht liest.</string>
+    <string name="projectFilesMergePanelAdd">Das Zusammenführen fügt %2$s das Panel %1$s hinzu, ausgeschaltet.</string>
+    <string name="projectFilesMergePanelAddHere">Das Zusammenführen fügt diesem Projekt das Panel %1$s hinzu, ausgeschaltet.</string>
+    <string name="projectFilesMergePanelChange">Das Zusammenführen ändert das Panel %1$s; eine Version, die mehr lesen oder tun möchte, wartet auf dein Erlauben.</string>
+    <string name="projectFilesMergePanelRemove">Das Zusammenführen entfernt das Panel %1$s.</string>
     <string name="projectFilesMergePrompt">Das Zusammenführen ändert den Prompt der Regel %1$s.</string>
     <string name="projectFilesMergeRemove">Das Zusammenführen entfernt die Regel %1$s.</string>
     <string name="projectFilesMergeRigor">Das Zusammenführen setzt die Sorgfalt dieses Repositorys auf %1$s.</string>
@@ -4825,6 +4833,10 @@
         <item quantity="one">%1$s offene Aufgabe kommt zu %2$s, ihr Kürzel bleibt:</item>
         <item quantity="other">%1$s offene Aufgaben kommen zu %2$s, ihre Kürzel bleiben:</item>
     </plurals>
+    <plurals name="projectsMovePanels">
+        <item quantity="one">%1$s Panel aus den Dateien der verschobenen Repositorys kommt ausgeschaltet zu %2$s; füge es dort erneut hinzu, um es anzuzeigen.</item>
+        <item quantity="other">%1$s Panels aus den Dateien der verschobenen Repositorys kommen ausgeschaltet zu %2$s; füge jedes dort erneut hinzu, um es anzuzeigen.</item>
+    </plurals>
     <plurals name="projectsMoveRunbooks">
         <item quantity="one">%1$s Leitfaden aus den Dateien der verschobenen Repositorys kommt ausgeschaltet zu %2$s; füge ihn dort erneut hinzu, um ihn zu nutzen.</item>
         <item quantity="other">%1$s Leitfäden aus den Dateien der verschobenen Repositorys kommen ausgeschaltet zu %2$s; füge jeden dort erneut hinzu, um ihn zu nutzen.</item>
@@ -4858,6 +4870,10 @@
     <string name="projectsSetupDeliveryLocalOnly">Lokal zusammengeführt</string>
     <string name="projectsSetupDeliveryQueuePr">Gebündelte Pull Requests</string>
     <string name="projectsSetupLeftFolder">Sein Ordner liegt noch in deinem Projektordner, daher verknüpft das Hinzufügen diesen Ordner, statt das Projekt ein zweites Mal zu klonen.</string>
+    <plurals name="projectsSetupPanels">
+        <item quantity="one">Seine Dateien bringen %1$s Panel mit, das ausgeschaltet ankommt; unter Einstellungen, Panels schaltest du es ein.</item>
+        <item quantity="other">Seine Dateien bringen %1$s Panels mit, die ausgeschaltet ankommen; unter Einstellungen, Panels schaltest du jedes ein.</item>
+    </plurals>
     <plurals name="projectsSetupRunbooks">
         <item quantity="one">Seine Dateien bringen %1$s Leitfaden mit, der ausgeschaltet ankommt; unter Einstellungen, Leitfäden schaltest du ihn ein.</item>
         <item quantity="other">Seine Dateien bringen %1$s Leitfäden mit, die ausgeschaltet ankommen; unter Einstellungen, Leitfäden schaltest du jeden ein.</item>
@@ -6880,6 +6896,7 @@
     <string name="settingsModelsSummaryDecisionsUnanswered">Entscheidungen unbeantwortet</string>
     <string name="settingsModelsSummaryNew">%1$s neu</string>
     <string name="settingsModelsSummaryNotInUse">%1$s nicht in Gebrauch</string>
+    <string name="settingsOffPanelFromProject">Aus %1$s</string>
     <string name="settingsOutsideDataDelete">%1$s löschen</string>
     <string name="settingsOutsideDataDeleteButton">Löschen</string>
     <string name="settingsOutsideDataDescription">Ersetzt die %3$s, die dein erster Offizier und deine Crew gelesen haben, in jeder gespeicherten Unterhaltung durch eine Notiz, auf %1$s und auf den Computern, die deine Arbeit ausführen. Sie verschwinden außerdem von selbst %2$s Tage, nachdem sie gelesen wurden.</string>
@@ -6905,6 +6922,9 @@
     <string name="settingsPanelsNothing">Gerade nichts anzuzeigen</string>
     <string name="settingsPanelsOffIn">Aus in %1$s</string>
     <string name="settingsPanelsOffInFilter">Aus durch den Projektfilter</string>
+    <string name="settingsPanelsProjectMore">Sein Ordner hat sich bei %1$s geändert und möchte jetzt mehr lesen oder tun. Die Version, die du hinzugefügt hast, wird angezeigt, bis du diese erlaubst.</string>
+    <string name="settingsPanelsProjectPolicy">Nicht angezeigt: Deine Organisation hat ausgeschaltet, was die eigenen Dateien deiner Projekte mitbringen.</string>
+    <string name="settingsPanelsProjectWaiting">Sein Ordner hat sich bei %1$s in einer Änderung geändert, die du nicht zusammengeführt hast. Die Version, die du hinzugefügt hast, wird angezeigt, bis du diese Änderung übernimmst.</string>
     <string name="settingsPanelsProjects">Projekte</string>
     <string name="settingsPanelsProjectsLegend">%1$s anzeigen in</string>
     <string name="settingsPanelsProjectsOf">Projekte, in denen %1$s erscheint</string>
@@ -7428,12 +7448,13 @@
     <string name="settingsRunbooksPanels">Solange er an ist, zeigt er %1$s auf deinen Leisten.</string>
     <string name="settingsRunbooksPersonalPolicy">Nicht verwendet: Deine Organisation hat deine eigenen Leitfäden ausgeschaltet, auch deine Kopien mitgelieferter Leitfäden. Ein mitgelieferter Leitfaden, den deine Kopie ersetzt hat, wird stattdessen verwendet.</string>
     <string name="settingsRunbooksProjectAsking">Seine Karte zum Hinzufügen wartet auf deine Antwort.</string>
+    <string name="settingsRunbooksProjectAsksMore">Seine Panels bei %1$s möchten mehr lesen oder tun, als du erlaubt hast. Die Version, die du hinzugefügt hast, gilt weiter, bis du sie erlaubst.</string>
     <string name="settingsRunbooksProjectBehind">Aktualisiere Infinitary auf %1$s, bevor er diese Aufgabe ausführt: Sie nutzt einen Leitfaden aus den Dateien deines Projekts, für den erst eine neuere Version die Richtlinie durchsetzt.</string>
     <string name="settingsRunbooksProjectFileAdded">%1$s hinzugefügt</string>
     <string name="settingsRunbooksProjectFileChanged">%1$s geändert</string>
     <string name="settingsRunbooksProjectFileRemoved">%1$s entfernt</string>
     <string name="settingsRunbooksProjectFrom">Aus %2$s bei %1$s</string>
-    <string name="settingsRunbooksProjectPanels">Er nennt die Panels %1$s, die ein Leitfaden aus einem Projekt noch nicht zeigt.</string>
+    <string name="settingsRunbooksProjectPanels">Er zeigt die Panels %1$s in diesem Projekt, solange er eingeschaltet ist.</string>
     <string name="settingsRunbooksProjectPolicy">Nicht verwendet: Deine Organisation hat Leitfäden aus den eigenen Dateien deiner Projekte ausgeschaltet.</string>
     <string name="settingsRunbooksProjectRemoved">Sein Ordner wurde bei %1$s in einer Änderung entfernt, die du nicht zusammengeführt hast. Übernehmen schaltet ihn aus.</string>
     <string name="settingsRunbooksProjectReplaces">Solange er an ist, ist %1$s für die Aufgaben dieses Projekts aus.</string>

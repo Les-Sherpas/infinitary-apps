@@ -254,6 +254,10 @@ export class Runbooks {
     if (new Set(this.bundled.map(({ manifest }) => manifest.id)).size !== this.bundled.length)
       throw new Error("Runbook names must be unique.");
   }
+  /** Whether the home's policy lets what a project's own folder brings serve (`disableRepositorySkills`). */
+  projectsAllowed(): boolean {
+    return this.repositoryAllowed();
+  }
   builtins(): RunbookManifest[] {
     return this.bundled.map(({ manifest }) => manifest);
   }

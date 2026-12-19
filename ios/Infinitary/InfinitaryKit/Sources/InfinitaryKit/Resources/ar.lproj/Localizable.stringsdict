@@ -3987,6 +3987,30 @@
       <string>تنضم %1$ld مهمة مفتوحة إلى %2$@ مع الاحتفاظ برموزها:</string>
     </dict>
   </dict>
+  <key>projectsMovePanels</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>تنتقل %1$ld لوحة من ملفات المستودعات المنقولة إلى %2$@ وهي متوقفة؛ أضف كلًّا منها هناك من جديد لعرضها.</string>
+      <key>one</key>
+      <string>تنتقل %1$ld لوحة من ملفات المستودعات المنقولة إلى %2$@ وهي متوقفة؛ أضفها هناك من جديد لعرضها.</string>
+      <key>two</key>
+      <string>تنتقل %1$ld لوحتان من ملفات المستودعات المنقولة إلى %2$@ وهما متوقفتان؛ أضف كلًّا منهما هناك من جديد لعرضها.</string>
+      <key>few</key>
+      <string>تنتقل %1$ld لوحات من ملفات المستودعات المنقولة إلى %2$@ وهي متوقفة؛ أضف كلًّا منها هناك من جديد لعرضها.</string>
+      <key>many</key>
+      <string>تنتقل %1$ld لوحةً من ملفات المستودعات المنقولة إلى %2$@ وهي متوقفة؛ أضف كلًّا منها هناك من جديد لعرضها.</string>
+      <key>other</key>
+      <string>تنتقل %1$ld لوحة من ملفات المستودعات المنقولة إلى %2$@ وهي متوقفة؛ أضف كلًّا منها هناك من جديد لعرضها.</string>
+    </dict>
+  </dict>
   <key>projectsMoveRunbooks</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -4057,6 +4081,30 @@
       <string>إضافة %1$ld مشروعًا؟</string>
       <key>other</key>
       <string>إضافة %1$ld مشروع؟</string>
+    </dict>
+  </dict>
+  <key>projectsSetupPanels</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>تجلب ملفاته %1$ld لوحة تصل متوقفة؛ شغّل كلًّا منها من الإعدادات، اللوحات.</string>
+      <key>one</key>
+      <string>تجلب ملفاته %1$ld لوحة تصل متوقفة؛ شغّلها من الإعدادات، اللوحات.</string>
+      <key>two</key>
+      <string>تجلب ملفاته %1$ld لوحتين تصلان متوقفتين؛ شغّل كلًّا منهما من الإعدادات، اللوحات.</string>
+      <key>few</key>
+      <string>تجلب ملفاته %1$ld لوحات تصل متوقفة؛ شغّل كلًّا منها من الإعدادات، اللوحات.</string>
+      <key>many</key>
+      <string>تجلب ملفاته %1$ld لوحةً تصل متوقفة؛ شغّل كلًّا منها من الإعدادات، اللوحات.</string>
+      <key>other</key>
+      <string>تجلب ملفاته %1$ld لوحة تصل متوقفة؛ شغّل كلًّا منها من الإعدادات، اللوحات.</string>
     </dict>
   </dict>
   <key>projectsSetupRunbooks</key>

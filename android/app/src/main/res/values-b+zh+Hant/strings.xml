@@ -3397,6 +3397,8 @@
     <string name="nowPanelTagsChooseProject">選擇一個專案以查看它的標籤</string>
     <string name="nowPanelTagsNoProject">還沒有專案有標籤</string>
     <string name="nowPanelTagsNoneYet">%1$s 還沒有標籤</string>
+    <string name="panelAllow">允許</string>
+    <string name="panelAsksMore">來自 %1$s 的新版本要求讀取或執行更多內容。在你允許新版本之前，這個面板會繼續顯示你加入的版本。</string>
     <string name="panelBackgroundExited">這個面板的背景工作已停止。</string>
     <string name="panelBackgroundPaused">這個面板的背景工作已暫停：它是為較舊版本的 Infinitary 製作的。</string>
     <string name="panelBackgroundStopped">這個面板的背景工作停止回應了。</string>
@@ -3507,6 +3509,7 @@
     <string name="panelMarkDeclined">你在 %1$s 上選了「暫時不要」</string>
     <string name="panelMarkDetails">關於%1$s</string>
     <string name="panelMarkFailing">背景讀取自 %1$s 起一直失敗</string>
+    <string name="panelMarkMore">新版本要求更多權限</string>
     <string name="panelMarkPaused">背景工作已暫停</string>
     <string name="panelMarkStopped">背景工作已停止</string>
     <string name="panelMountFailed">無法開啟這個面板。</string>
@@ -4565,6 +4568,7 @@
     <string name="projectFilesFaultUnknownKey">%2$s 含有鍵 %1$s，專案檔案不接受它。</string>
     <string name="projectFilesFaultUnpaired">%2$s 旁邊沒有 %1$s。</string>
     <string name="projectFilesFaultsTitle">專案檔案在提交 %1$s 中有問題</string>
+    <string name="projectFilesHeldPanel">面板「%1$s」保留上次加入的版本。</string>
     <string name="projectFilesHeldRule">規則「%1$s」保留上次套用的版本。</string>
     <string name="projectFilesHeldRunbook">作業手冊「%1$s」保留上次套用的版本。</string>
     <string name="projectFilesHeldSettings">設定保留上次套用的版本。</string>
@@ -4575,6 +4579,10 @@
     <string name="projectFilesMergeChecksOn">合併後，此存放庫要求 pull request 檢查。</string>
     <string name="projectFilesMergeChecksRemoved">合併後，「要求 pull request 檢查」恢復為應用程式中儲存的值。</string>
     <string name="projectFilesMergeOther">合併會變更 %1$s，App 不會讀取這個檔案。</string>
+    <string name="projectFilesMergePanelAdd">合併會把面板「%1$s」加入 %2$s，並維持關閉。</string>
+    <string name="projectFilesMergePanelAddHere">合併會把面板「%1$s」加入這個專案，並維持關閉。</string>
+    <string name="projectFilesMergePanelChange">合併會變更面板「%1$s」；要求讀取或執行更多內容的版本會等待你允許。</string>
+    <string name="projectFilesMergePanelRemove">合併會移除面板「%1$s」。</string>
     <string name="projectFilesMergePrompt">合併會變更規則「%1$s」的提示詞。</string>
     <string name="projectFilesMergeRemove">合併會移除規則「%1$s」。</string>
     <string name="projectFilesMergeRigor">合併後，此存放庫的謹慎度設為%1$s。</string>
@@ -4659,6 +4667,9 @@
     <plurals name="projectsMoveOpenTasks">
         <item quantity="other">%1$s 項未完成的任務加入 %2$s，編號不變：</item>
     </plurals>
+    <plurals name="projectsMovePanels">
+        <item quantity="other">移入的存放庫檔案中有 %1$s 個面板，會以關閉狀態加入 %2$s；要顯示的話，請在那裡逐一重新加入。</item>
+    </plurals>
     <plurals name="projectsMoveRunbooks">
         <item quantity="other">移入的存放庫檔案中有 %1$s 份作業手冊，會以關閉狀態加入 %2$s；要使用的話，請在那裡逐一重新加入。</item>
     </plurals>
@@ -4689,6 +4700,9 @@
     <string name="projectsSetupDeliveryLocalOnly">本機合併</string>
     <string name="projectsSetupDeliveryQueuePr">批次 pull request</string>
     <string name="projectsSetupLeftFolder">它的資料夾還在你的專案資料夾中，所以加入時會連結這個資料夾，而不是再複製一份。</string>
+    <plurals name="projectsSetupPanels">
+        <item quantity="other">它的檔案帶有 %1$s 個面板，加入時處於關閉狀態；可在「設定」→「面板」中逐一開啟。</item>
+    </plurals>
     <plurals name="projectsSetupRunbooks">
         <item quantity="other">它的檔案帶有 %1$s 份作業手冊，加入時處於關閉狀態；可在「設定」→「作業手冊」中逐一開啟。</item>
     </plurals>
@@ -6649,6 +6663,7 @@
     <string name="settingsModelsSummaryDecisionsUnanswered">決定：無人回覆</string>
     <string name="settingsModelsSummaryNew">%1$s 個新模型</string>
     <string name="settingsModelsSummaryNotInUse">%1$s 個未使用</string>
+    <string name="settingsOffPanelFromProject">來自 %1$s</string>
     <string name="settingsOutsideDataDelete">刪除 %1$s</string>
     <string name="settingsOutsideDataDeleteButton">刪除</string>
     <string name="settingsOutsideDataDescription">在 %1$s 以及執行你工作的電腦上的每一段已儲存的對話中，把你的大副和船員讀過的 %3$s替換成一則說明。它在被讀取 %2$s 天後也會自行刪除。</string>
@@ -6674,6 +6689,9 @@
     <string name="settingsPanelsNothing">目前沒有可顯示的內容</string>
     <string name="settingsPanelsOffIn">在 %1$s 中關閉</string>
     <string name="settingsPanelsOffInFilter">因專案篩選關閉</string>
+    <string name="settingsPanelsProjectMore">它的資料夾在提交 %1$s 中被變更，現在要求讀取或執行更多內容。在你允許這個版本之前，仍會顯示你加入的版本。</string>
+    <string name="settingsPanelsProjectPolicy">不顯示：你的組織關閉了來自你專案本身檔案的內容。</string>
+    <string name="settingsPanelsProjectWaiting">它的資料夾在提交 %1$s 中被變更，這項變更不是你合併的。在你套用這項變更之前，仍會顯示你加入的版本。</string>
     <string name="settingsPanelsProjects">專案</string>
     <string name="settingsPanelsProjectsLegend">在以下專案顯示「%1$s」</string>
     <string name="settingsPanelsProjectsOf">顯示「%1$s」的專案</string>
@@ -7179,12 +7197,13 @@
     <string name="settingsRunbooksPanels">開啟時，會在側欄上顯示 %1$s。</string>
     <string name="settingsRunbooksPersonalPolicy">未使用：你的組織關閉了你自己的作業手冊，包括你複製的內建作業手冊。被你的副本取代的內建作業手冊會代替它使用。</string>
     <string name="settingsRunbooksProjectAsking">它的加入卡片正在等你回答。</string>
+    <string name="settingsRunbooksProjectAsksMore">它在 %1$s 的面板要求讀取或執行超出你同意範圍的內容。在你允許之前，仍使用你新增的版本。</string>
     <string name="settingsRunbooksProjectBehind">請先在 %1$s 上更新 Infinitary，再讓它執行這項任務：這項任務使用了來自你專案檔案的作業手冊，只有較新的版本才會對它套用組織的原則。</string>
     <string name="settingsRunbooksProjectFileAdded">已新增 %1$s</string>
     <string name="settingsRunbooksProjectFileChanged">已變更 %1$s</string>
     <string name="settingsRunbooksProjectFileRemoved">已移除 %1$s</string>
     <string name="settingsRunbooksProjectFrom">來自 %2$s，提交 %1$s</string>
-    <string name="settingsRunbooksProjectPanels">它列出了面板 %1$s，但專案的作業手冊目前還不會顯示面板。</string>
+    <string name="settingsRunbooksProjectPanels">開啟時，它會在這個專案中顯示面板 %1$s。</string>
     <string name="settingsRunbooksProjectPolicy">未使用：你的組織關閉了來自你專案本身檔案的作業手冊。</string>
     <string name="settingsRunbooksProjectRemoved">它的資料夾在提交 %1$s 中被移除，這項變更不是你合併的。套用會關閉它。</string>
     <string name="settingsRunbooksProjectReplaces">它開啟期間，%1$s 在這個專案的任務中維持關閉。</string>

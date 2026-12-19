@@ -1,0 +1,24 @@
+{
+  "entries": [
+    {
+      "id": "project-panels",
+      "kind": "feature",
+      "area": "projects",
+      "title": "Keep panels for a project in its own repository",
+      "body": "Each folder in a repository's .infinitary/panels is now a panel for that repository's project, and a project's runbook can bring panels too. It arrives off and is listed under From your projects in Settings, Panels. Turning it on asks first on a card that shows what it reads and does. Once added, it shows only in its own project, with the project's name in its header, on your computer, iPhone, iPad and Android phone. A newer version that asks for more keeps the one you added showing until you choose Allow.",
+      "picture": {
+        "dark": "project-panels-dark.webp",
+        "light": "project-panels-light.webp",
+        "alt": "Settings, Panels with a From your projects group for harbour, listing a Deploys panel from the harbour repository turned on, and a relay panel refused because it ships server code"
+      },
+      "docsSite": [
+        "project-files",
+        "panels"
+      ],
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

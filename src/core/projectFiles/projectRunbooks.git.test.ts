@@ -13,7 +13,7 @@
  *   through adds, moves and removals.
  */
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { Scheduler } from "@core/orchestrator/scheduler";
 import { Runbooks } from "@core/runbooks/runbooks";
@@ -21,9 +21,11 @@ import { ScheduleStore } from "@core/storage/scheduleStore";
 import { SettingsStore } from "@core/storage/settingsStore";
 import type { PolicyLocks } from "@shared/managedPolicy";
 import type { ProjectFileFault } from "@shared/projectFiles";
+import { projectRunbookPanelShownId } from "@shared/projectPanels";
 import { projectRunbookId, type RunbookFacts } from "@shared/runbooks";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { freshDatabase } from "../../../tests/helpers/database";
+import { PANEL } from "../../../tests/helpers/pluginInstallerHarness";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { pickFrom, seededRandom } from "../../../tests/helpers/seededRandom";
 import type { CaptainMerge } from "./captainMerges";
@@ -34,6 +36,10 @@ import {
   type ProjectRunbooksOptions,
 } from "./projectRunbooks";
 import { listRunbookFolders, PROJECT_RUNBOOK_FOLDERS, writeRunbookTree } from "./runbookFolders";
+
+vi.mock("../utilityQos", async (importOriginal) =>
+  (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
+);
 
 const BUILTINS = join(process.cwd(), "resources/runbooks");
 const NOW = Date.parse("2026-12-01T12:00:00Z");
@@ -147,13 +153,16 @@ function world(repos: Repository[], projects: Map<string, string>) {
   cleanups.push(() => db.close());
   const here = new Set(repos.map((repo) => repo.id));
   const root = scratchDir("infinitary-project-runbooks-data-");
+  const cacheRoot = scratchDir("infinitary-project-runbooks-cache-");
   cleanups.push(() => rmSync(root, { recursive: true, force: true }));
+  cleanups.push(() => rmSync(cacheRoot, { recursive: true, force: true }));
   const projectOf = (repoId: string) => {
     const project = here.has(repoId) ? projects.get(repoId) : undefined;
     return project ? { id: project, key: project.toUpperCase(), name: project } : undefined;
   };
   const options: ProjectRunbooksOptions = {
     root,
+    cacheRoot,
     repository: (repoId) => {
       const repo = repos.find((one) => one.id === repoId);
       return repo && here.has(repoId) ? { id: repo.id, name: repo.id, path: repo.dir } : undefined;
@@ -849,5 +858,134 @@ describe("a tree holding names that leave their folder", () => {
     });
     expect(existsSync(into)).toBe(false);
     expect(readdirSync(join(outside, "read"))).toEqual([]);
+  });
+});
+
+/** A runbook listing its `board` panel, whose manifest asks for `reads` and whose text carries `version`. */
+function runbookWithPanel(version: string, reads: readonly string[]): Record<string, string> {
+  const root = ".infinitary/runbooks/release";
+  return {
+    ...runbookFiles("release", { crew: "Tag each release from main." }, { panels: ["board"] }),
+    [`${root}/board/manifest.json`]: JSON.stringify({ title: "Release board", reads }),
+    [`${root}/board/panel.tsx`]: `${PANEL}// ${version}\n`,
+  };
+}
+
+describe("panels a project's runbook lists", { timeout: 60_000 }, () => {
+  // INF-14675's plan, part 2 ("Reading", "Arrives off"): the runbook's add card names its panel's reads;
+  // after Add it the panel serves in that project within them, and a merged version asking for more
+  // keeps the agreed copy until Allow puts the card up again.
+  it("serves within what the runbook's card showed, and asks again for more", async () => {
+    const repo = repository("harbour");
+    repo.push(runbookWithPanel("v1", ["tasks.board"]));
+    const w = world([repo], new Map([["harbour", "Harbour"]]));
+    await w.read(repo);
+    const id = projectRunbookId("harbour", "release");
+    expect(w.projectRunbooks.panelEntries()).toEqual([]);
+    w.runbooks.set(id, true);
+    expect(w.cards.at(-1)?.body).toContain("Release board");
+    expect(w.cards.at(-1)?.body).toContain("<code>tasks.board</code>");
+    await w.addIt(id);
+    const served = () => w.projectRunbooks.panelEntries();
+    const version = () =>
+      served().map(
+        (one) => /\/\/ (\S+)\n$/.exec(readFileSync(join(one.dir, "panel.tsx"), "utf8"))?.[1],
+      );
+    expect(served()).toMatchObject([
+      {
+        grants: { within: { reads: ["tasks.board"] } },
+        project: { id: "Harbour", name: "Harbour" },
+      },
+    ]);
+    expect(version()).toEqual(["v1"]);
+    repo.captainSquash(runbookWithPanel("v2", ["tasks.board", "feed.recent"]));
+    await w.read(repo);
+    expect(version()).toEqual(["v1"]);
+    expect(served()).toMatchObject([
+      { grants: { within: { reads: ["tasks.board"] } }, asksMore: true },
+    ]);
+    const shown = served()[0]?.id ?? "";
+    expect(w.projectRunbooks.itemOf(shown)).toBe(id);
+    expect(w.projectRunbooks.allow(id)).toBe(true);
+    expect(w.cards.at(-1)?.body).toContain("<code>feed.recent</code>");
+    await w.addIt(id);
+    expect(version()).toEqual(["v2"]);
+    expect(served()).toMatchObject([
+      { grants: { within: { reads: ["tasks.board", "feed.recent"] } } },
+    ]);
+    expect(served()[0]?.asksMore).toBeUndefined();
+  });
+
+  // INF-14675's plan, part 2 ("Arrives off"): a runbook added before its panels were asked about has
+  // agreed to none of them, which is asking for more: they draw nothing, its row offers Allow, and
+  // Add it there records their grants.
+  it("asks for the panels of a runbook added before they were asked about", async () => {
+    const repo = repository("harbour");
+    repo.push(runbookWithPanel("v1", ["tasks.board"]));
+    const w = world([repo], new Map([["harbour", "Harbour"]]));
+    await w.read(repo);
+    const id = projectRunbookId("harbour", "release");
+    w.runbooks.set(id, true);
+    await w.addIt(id);
+    // The saved switches as a version before panels kept them: no grant for the panel it lists.
+    const state = join(w.root, "state.json");
+    const saved = JSON.parse(readFileSync(state, "utf8")) as { runbooks: { panels?: unknown }[] };
+    for (const one of saved.runbooks) delete one.panels;
+    writeFileSync(state, JSON.stringify(saved));
+    const again = w.restarted();
+    await again.read(
+      { id: "harbour", name: "harbour", path: repo.dir },
+      repo.head(),
+      async () => true,
+    );
+    expect(again.panelEntries()).toMatchObject([{ grants: "unasked", asksMore: true }]);
+    expect(again.allow(id)).toBe(true);
+    expect(w.cards.at(-1)?.body).toContain("<code>tasks.board</code>");
+    await w.addIt(id, again);
+    expect(again.panelEntries()).toMatchObject([
+      { grants: { within: { reads: ["tasks.board"] } } },
+    ]);
+    expect(again.panelEntries()[0]?.asksMore).toBeUndefined();
+  });
+
+  // INF-14675's plan, part 2 ("Removing the repository"): its runbooks' panels leave with their saved data and places.
+  it("clears the saved data and places of the panels its runbooks list when the repository goes", async () => {
+    const repo = repository("harbour");
+    repo.push(runbookWithPanel("v1", ["tasks.board"]));
+    const w = world([repo], new Map([["harbour", "Harbour"]]));
+    const cleared: [string, string[]][] = [];
+    w.projectRunbooks.bindPlace(
+      () => {},
+      (repoId, shownIds) => {
+        cleared.push([repoId, shownIds]);
+      },
+    );
+    await w.read(repo);
+    const id = projectRunbookId("harbour", "release");
+    w.runbooks.set(id, true);
+    await w.addIt(id);
+    w.here.delete("harbour");
+    w.projectRunbooks.repositoryGone("harbour");
+    expect(w.projectRunbooks.panelEntries()).toEqual([]);
+    expect(cleared).toEqual([
+      ["harbour", [projectRunbookPanelShownId("harbour", "release", "board")]],
+    ]);
+  });
+
+  it("holds the runbook back when a panel it lists holds server.ts", async () => {
+    const repo = repository("harbour");
+    repo.push({
+      ...runbookWithPanel("v1", ["tasks.board"]),
+      ".infinitary/runbooks/release/board/server.ts": "export const actions = {};\n",
+    });
+    const w = world([repo], new Map([["harbour", "Harbour"]]));
+    await w.read(repo);
+    expect(w.faults(repo)).toContainEqual({
+      kind: "unknown-file",
+      path: ".infinitary/runbooks/release/board/server.ts",
+    });
+    expect(() => w.runbooks.set(projectRunbookId("harbour", "release"), true)).toThrow(
+      /server\.ts/,
+    );
   });
 });

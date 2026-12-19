@@ -97,6 +97,7 @@ import { startLocalYes } from "./policy/localYesWiring";
 import { createManagedPolicy, type ManagedPolicyOwner } from "./policy/managedPolicy";
 import { POLICY_ADDRESS_FOLDER, policyUserAgent } from "./policy/policyAddress";
 import { ShellPreferencesService } from "./preferences/shellPreferences";
+import { listPanelFolders } from "./projectFiles/panelFolders";
 import { listRunbookFolders } from "./projectFiles/runbookFolders";
 import { type BudgetCopy, budgetCopiesOf, withBudgetRows } from "./quota/budgetRows";
 import { startHomeCredits } from "./quota/homeCredits";
@@ -299,16 +300,23 @@ export async function createServices(
       repos.list().find((repo) => resolve(repo.path) === resolve(repoDir)),
     ),
   );
-  const { settings, pluginRecords, runbooks, projectRunbooks, repos, fseventsdWatched } =
-    await startHomeRunbooks({
-      db,
-      host,
-      paths,
-      runbookSource,
-      policy,
-      knownHosts,
-      startTimings,
-    });
+  const {
+    settings,
+    pluginRecords,
+    runbooks,
+    projectRunbooks,
+    projectPanels,
+    repos,
+    fseventsdWatched,
+  } = await startHomeRunbooks({
+    db,
+    host,
+    paths,
+    runbookSource,
+    policy,
+    knownHosts,
+    startTimings,
+  });
   // The app's own sign-ins and forges where projects live (docs/forge.md).
   // The wait before an act that cannot be taken back, which the copies on
   // other computers follow while they run (docs/devices.md, "Before an act
@@ -834,6 +842,8 @@ export async function createServices(
     crew: () => supervisor,
     pluginRecords,
     runbooks,
+    projectPanels,
+    projectRunbooks,
     clock: ticker,
     emit,
   });
@@ -1064,6 +1074,7 @@ export async function createServices(
       secretBrings: () => secretBrings,
       fileRules: (repoId) => automationScheduler?.fileRules(repoId) ?? [],
       projectRunbooks,
+      projectPanels,
       port: () => computerPort,
       firstmate: () => firstmate,
     },
@@ -1138,6 +1149,7 @@ export async function createServices(
     pluginRecords,
     runbooks,
     projectRunbooks,
+    projectPanels,
     paths,
     personalStore,
     supervisor,
@@ -1162,6 +1174,9 @@ export async function createServices(
     runbooksOf: (repoId) => projectRunbooks.countOf(repoId),
     runbooksIn: async (path) =>
       (await listRunbookFolders(path, await workspace.projectFilesHead(path, false))).trees.size,
+    panelsOf: (repoId) => projectPanels.countOf(repoId),
+    panelsIn: async (path) =>
+      (await listPanelFolders(path, await workspace.projectFilesHead(path, false))).trees.size,
   });
   // A sign-in where projects live, as the captain meets it (PR 1.2), and
   // the first read of every sign-in, below the UI.
@@ -1281,6 +1296,7 @@ export async function createServices(
     integrationInbox,
     runbooks,
     projectRunbooks,
+    projectPanels,
     repos,
     defaultBranchHead: (repoDir, fetch) => workspace.projectFilesHead(repoDir, fetch),
     offerAnswers,
@@ -1635,6 +1651,7 @@ export async function createServices(
     scheduler,
     projectFiles,
     projectRunbooks,
+    projectPanels,
     ticker,
     step,
     jobs,

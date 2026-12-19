@@ -9,10 +9,10 @@ import {
 } from "../workspace/repositoryMove";
 
 type MoveServices = Pick<CoreServices, "repos" | "tasks" | "scheduler"> &
-  Partial<Pick<CoreServices, "projectRunbooks">>;
+  Partial<Pick<CoreServices, "projectRunbooks" | "projectPanels">>;
 
 function impactOf(
-  services: Pick<MoveServices, "tasks" | "scheduler" | "projectRunbooks">,
+  services: Pick<MoveServices, "tasks" | "scheduler" | "projectRunbooks" | "projectPanels">,
   move: RepositoryMove,
 ) {
   return moveImpact(move, {
@@ -21,6 +21,7 @@ function impactOf(
       services.scheduler.rules().filter((rule) => rule.projectId === projectId).length,
     fileRulesOf: (repoId) => services.scheduler.fileRules(repoId).length,
     runbooksOf: (repoId) => services.projectRunbooks?.countOf(repoId) ?? 0,
+    panelsOf: (repoId) => services.projectPanels?.countOf(repoId) ?? 0,
   });
 }
 

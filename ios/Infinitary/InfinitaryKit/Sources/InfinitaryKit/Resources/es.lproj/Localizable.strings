@@ -3025,6 +3025,8 @@
 "nowPanelTagsChooseProject" = "Elige un proyecto para ver sus etiquetas";
 "nowPanelTagsNoProject" = "Ningún proyecto tiene etiquetas aún";
 "nowPanelTagsNoneYet" = "%1$@ aún no tiene etiquetas";
+"panelAllow" = "Permitir";
+"panelAsksMore" = "Una versión más reciente de %1$@ pide leer o hacer más. Este panel sigue mostrando la versión que agregaste hasta que permitas la nueva.";
 "panelBackgroundExited" = "El trabajo en segundo plano de este panel se detuvo.";
 "panelBackgroundPaused" = "El trabajo en segundo plano de este panel está en pausa: se hizo para una versión anterior de la app.";
 "panelBackgroundStopped" = "El trabajo en segundo plano de este panel dejó de responder.";
@@ -3129,6 +3131,7 @@
 "panelMarkDeclined" = "Elegiste Ahora no en %1$@";
 "panelMarkDetails" = "Sobre %1$@";
 "panelMarkFailing" = "Las lecturas en segundo plano fallan desde las %1$@";
+"panelMarkMore" = "La versión nueva pide más";
 "panelMarkPaused" = "Trabajo en segundo plano en pausa";
 "panelMarkStopped" = "Trabajo en segundo plano detenido";
 "panelMountFailed" = "No se pudo abrir este panel.";
@@ -4097,6 +4100,7 @@
 "projectFilesFaultUnknownKey" = "%2$@ tiene la clave %1$@, que un archivo de proyecto no admite.";
 "projectFilesFaultUnpaired" = "%2$@ no tiene %1$@ al lado.";
 "projectFilesFaultsTitle" = "Fallos en los archivos del proyecto en %1$@";
+"projectFilesHeldPanel" = "El panel %1$@ conserva su última versión agregada.";
 "projectFilesHeldRule" = "La regla %1$@ conserva su última versión aplicada.";
 "projectFilesHeldRunbook" = "El manual %1$@ conserva su última versión aplicada.";
 "projectFilesHeldSettings" = "Los ajustes conservan su última versión aplicada.";
@@ -4107,6 +4111,10 @@
 "projectFilesMergeChecksOn" = "Al fusionar, este repositorio exige comprobaciones en las solicitudes de incorporación de cambios.";
 "projectFilesMergeChecksRemoved" = "Al fusionar, Exigir comprobaciones en las solicitudes de incorporación de cambios vuelve al valor guardado en la app.";
 "projectFilesMergeOther" = "Fusionar cambia %1$@, que la app no lee.";
+"projectFilesMergePanelAdd" = "Fusionar añade el panel %1$@ a %2$@, desactivado.";
+"projectFilesMergePanelAddHere" = "Fusionar añade el panel %1$@ a este proyecto, desactivado.";
+"projectFilesMergePanelChange" = "Fusionar cambia el panel %1$@; una versión que pide leer o hacer más espera a que la permitas.";
+"projectFilesMergePanelRemove" = "Fusionar quita el panel %1$@.";
 "projectFilesMergePrompt" = "Fusionar cambia la instrucción de la regla %1$@.";
 "projectFilesMergeRemove" = "Fusionar quita la regla %1$@.";
 "projectFilesMergeRigor" = "Al fusionar, el cuidado de este repositorio pasa a %1$@.";
@@ -5953,6 +5961,7 @@
 "settingsModelsSummaryDecisionsUnanswered" = "decisiones sin responder";
 "settingsModelsSummaryNew" = "nuevos: %1$@";
 "settingsModelsSummaryNotInUse" = "sin usar: %1$@";
+"settingsOffPanelFromProject" = "De %1$@";
 "settingsOutsideDataDelete" = "Eliminar %1$@";
 "settingsOutsideDataDeleteButton" = "Eliminar";
 "settingsOutsideDataDescription" = "Reemplaza por una nota el %3$@ que leyeron tu primer oficial y tu tripulación, en cada conversación guardada, en %1$@ y en las computadoras que ejecutan tu trabajo. También se borra solo %2$@ días después de leerse.";
@@ -5978,6 +5987,9 @@
 "settingsPanelsNothing" = "Nada que mostrar por ahora";
 "settingsPanelsOffIn" = "Apagado en %1$@";
 "settingsPanelsOffInFilter" = "Apagado por el filtro de proyecto";
+"settingsPanelsProjectMore" = "Su carpeta cambió en %1$@ y ahora pide leer o hacer más. La versión que agregaste se muestra hasta que permitas esta.";
+"settingsPanelsProjectPolicy" = "No se muestran: tu organización desactivó lo que traen los propios archivos de tus proyectos.";
+"settingsPanelsProjectWaiting" = "Su carpeta cambió en %1$@ con un cambio que no fusionaste tú. La versión que agregaste se muestra hasta que apliques este cambio.";
 "settingsPanelsProjects" = "Proyectos";
 "settingsPanelsProjectsLegend" = "Mostrar %1$@ en";
 "settingsPanelsProjectsOf" = "Proyectos en los que se muestra %1$@";
@@ -6429,12 +6441,13 @@
 "settingsRunbooksPanels" = "Mientras está activo, muestra %1$@ en tus barras.";
 "settingsRunbooksPersonalPolicy" = "Sin usar: tu organización desactivó tus propios manuales, incluidas tus copias de manuales incluidos. Se usa en su lugar el manual incluido que tu copia reemplazó.";
 "settingsRunbooksProjectAsking" = "Su tarjeta para agregarlo espera tu respuesta.";
+"settingsRunbooksProjectAsksMore" = "Sus paneles en %1$@ piden leer o hacer más de lo que aceptaste. La versión que añadiste sigue en uso hasta que los permitas.";
 "settingsRunbooksProjectBehind" = "Actualiza Infinitary en %1$@ antes de que ejecute esta tarea: usa un manual de los archivos de tu proyecto, al que solo una versión más reciente aplica la directiva.";
 "settingsRunbooksProjectFileAdded" = "%1$@ agregado";
 "settingsRunbooksProjectFileChanged" = "%1$@ cambiado";
 "settingsRunbooksProjectFileRemoved" = "%1$@ quitado";
 "settingsRunbooksProjectFrom" = "De %2$@ en %1$@";
-"settingsRunbooksProjectPanels" = "Indica los paneles %1$@, que un manual de proyecto todavía no muestra.";
+"settingsRunbooksProjectPanels" = "Muestra los paneles %1$@ en este proyecto mientras está activado.";
 "settingsRunbooksProjectPolicy" = "Sin usar: tu organización desactivó los manuales de los propios archivos de tus proyectos.";
 "settingsRunbooksProjectRemoved" = "Su carpeta se quitó en %1$@ con un cambio que no fusionaste tú. Aplicar lo desactiva.";
 "settingsRunbooksProjectReplaces" = "Mientras está activo, %1$@ está desactivado para las tareas de este proyecto.";

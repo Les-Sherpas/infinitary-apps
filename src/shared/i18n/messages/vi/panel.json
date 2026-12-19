@@ -1,4 +1,6 @@
 {
+  "panelAllow": "Cho phép",
+  "panelAsksMore": "Một phiên bản mới hơn từ {project} xin đọc hoặc làm nhiều hơn. Bảng này vẫn hiển thị phiên bản bạn đã thêm cho đến khi bạn cho phép phiên bản mới.",
   "panelBackgroundExited": "Công việc chạy nền của bảng này đã dừng.",
   "panelBackgroundPaused": "Công việc chạy nền của bảng này đang tạm dừng: bảng được tạo cho phiên bản cũ hơn của ứng dụng.",
   "panelBackgroundStopped": "Công việc chạy nền của bảng này đã ngừng phản hồi.",
@@ -111,6 +113,7 @@
   "panelMarkDeclined": "Bạn đã chọn Để sau trên {place}",
   "panelMarkDetails": "Về {title}",
   "panelMarkFailing": "Đọc nền thất bại từ {time}",
+  "panelMarkMore": "Phiên bản mới xin thêm quyền",
   "panelMarkPaused": "Công việc nền đang tạm dừng",
   "panelMarkStopped": "Công việc nền đã dừng",
   "panelMountFailed": "Không thể mở bảng này.",

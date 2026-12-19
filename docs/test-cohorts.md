@@ -360,6 +360,7 @@ A file whose slowest test fits the 5 s default under the rule carries none.
 | `src/core/orchestrator/intake.git.test.ts` | real git for settle facts, delivery overrides, typed results, branch_from and merge_from, at the run's own priority | 5 s default; 60 s on branch_from and merge_from, kept (Mac slowest case 0.6 s) |
 | `src/core/orchestrator/repositoryMoves.git.test.ts` | real git for a started task moving to another repository of its project, at the run's own priority | 5 s default (Mac slowest case 0.9 s) |
 | `src/core/projectFiles/projectFileSettings.git.test.ts` | real git for a repository's own settings file read into the registry, over seeded sequences of commits | 5 s default; the seeded sequences test is 50 s (Mac fastest 9.0 s) |
+| `src/core/projectFiles/projectPanels.git.test.ts` | real git for a repository's own panels read, added, applied, allowed, moved and removed, at the run's own priority, over seeded commit histories and seeded manifests | 5 s default (Mac slowest case 0.8 s); seeded histories 15 s (Mac fastest 2.7 s), seeded manifests 15 s (Mac fastest 2.2 s) |
 | `src/core/projectFiles/projectRunbooks.git.test.ts` | real git for a repository's own runbooks read, added, applied, moved and removed, over seeded commit histories, seeded manifests and bounded sequences of moves | 10 s on its cases (Mac fastest 1.7 s); seeded histories 125 s (Mac fastest 24.9 s), seeded manifests 35 s (Mac fastest 6.5 s), the bounded sequences 280 s (Mac fastest 55.4 s, on a loaded host) |
 | `src/core/orchestrator/reviews.tier.test.ts` | real git in scratch projects for the reviewed tier, at the run's own priority | 5 s default (Mac slowest case 0.6 s) |
 | `src/core/orchestrator/settleOwners.autonomy.test.ts` | real git in the kept merge fixture's project folder, at the run's own priority | 5 s default (Mac slowest case 0.4 s) |
@@ -484,6 +485,7 @@ A file whose slowest test fits the 5 s default under the rule carries none.
 | `src/core/forge/providers/plainGit.test.ts` | real git, at the run's own priority | 5 s default (five times its slowest is 2.5 s) |
 | `tests/bench-patch-pool.test.ts` | real git, python3's tomllib (benchmark tooling, `scripts/bench/`) | 5 s default |
 | `src/core/personal/personalExtensions.test.ts` | real git, at the run's own priority | 5 s default |
+| `src/core/personal/personalExtensions.projectPanels.test.ts` | real git, at the run's own priority | 5 s default |
 | `src/core/personal/personalExtensionsKeptFiles.test.ts` | real git and the real panel process, at the run's own priority | 5 s default |
 | `src/core/personal/personalExtensions.twoBuilds.test.ts` | real git, two live panel builds at once, at the run's own priority | 5 s default |
 | `tests/test-workload.test.ts` | node | 5 s default |

@@ -8349,6 +8349,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Default`;
   }
+  function panelAllow() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `سماح`;
+      case "de":
+        return `Erlauben`;
+      case "es":
+        return `Permitir`;
+      case "fr":
+        return `Autoriser`;
+      case "ja":
+        return `許可`;
+      case "ko":
+        return `허용`;
+      case "pl":
+        return `Zezwól`;
+      case "pt-BR":
+        return `Permitir`;
+      case "ru":
+        return `Разрешить`;
+      case "vi":
+        return `Cho phép`;
+      case "zh-Hans":
+        return `允许`;
+      case "zh-Hant":
+        return `允許`;
+      case "en-XA":
+        return `[Åļļöŵ ~~]`;
+      case "ar-XB":
+        return `‮Allow‬`;
+    }
+    return `Allow`;
+  }
   function placeAs(input) {
     const user = input.user;
     switch (currentLanguage()) {
@@ -16697,6 +16730,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Its add card is waiting for your answer.`;
   }
+  function settingsRunbooksProjectAsksMore(input) {
+    const commit = input.commit;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تطلب لوحاته عند ${commit} أن تقرأ أو تفعل أكثر مما وافقت عليه. تبقى النسخة التي أضفتها تعمل حتى تسمح بها.`;
+      case "de":
+        return `Seine Panels bei ${commit} möchten mehr lesen oder tun, als du erlaubt hast. Die Version, die du hinzugefügt hast, gilt weiter, bis du sie erlaubst.`;
+      case "es":
+        return `Sus paneles en ${commit} piden leer o hacer más de lo que aceptaste. La versión que añadiste sigue en uso hasta que los permitas.`;
+      case "fr":
+        return `Ses panneaux à ${commit} demandent à lire ou à faire plus que ce que vous avez accepté. La version que vous avez ajoutée reste en service jusqu’à ce que vous les autorisiez.`;
+      case "ja":
+        return `${commit} のパネルが、同意した範囲より多くの読み取りや操作を求めています。許可するまで、追加したバージョンが使われます。`;
+      case "ko":
+        return `${commit}의 패널이 동의한 것보다 더 많이 읽거나 하려고 합니다. 허용할 때까지 추가한 버전이 계속 쓰입니다.`;
+      case "pl":
+        return `Jego panele w ${commit} proszą o więcej odczytów lub działań, niż zgoda obejmuje. Dodana przez ciebie wersja działa, dopóki na nie nie zezwolisz.`;
+      case "pt-BR":
+        return `Os painéis dele em ${commit} pedem para ler ou fazer mais do que você aceitou. A versão que você adicionou continua valendo até você permitir.`;
+      case "ru":
+        return `Его панели в ${commit} просят читать или делать больше, чем вы согласились. Добавленная вами версия работает, пока вы их не разрешите.`;
+      case "vi":
+        return `Các bảng của nó tại ${commit} muốn đọc hoặc làm nhiều hơn những gì bạn đã đồng ý. Phiên bản bạn đã thêm vẫn được dùng cho đến khi bạn cho phép.`;
+      case "zh-Hans":
+        return `它在 ${commit} 的面板要求读取或执行超出你同意范围的内容。在你允许之前，仍使用你添加的版本。`;
+      case "zh-Hant":
+        return `它在 ${commit} 的面板要求讀取或執行超出你同意範圍的內容。在你允許之前，仍使用你新增的版本。`;
+      case "en-XA":
+        return `[Îţš þáñéļš áţ ${commit} ášķ ţö ŕéáð öŕ ðö ɱöŕé ţĥáñ ýöû áĝŕééð ţö. Ţĥé ṽéŕšîöñ ýöû áððéð šéŕṽéš ûñţîļ ýöû áļļöŵ ţĥéɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Its panels at ‬${commit}‮ ask to read or do more than you agreed to. The version you added serves until you allow them.‬`;
+    }
+    return `Its panels at ${commit} ask to read or do more than you agreed to. The version you added serves until you allow them.`;
+  }
   function settingsRunbooksProjectFileAdded(input) {
     const path = input.path;
     switch (currentLanguage()) {
@@ -16838,35 +16905,35 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const panels = input.panels;
     switch (currentLanguage()) {
       case "ar":
-        return `يذكر اللوحات ${panels}، ولا يعرضها دليل تشغيل المشروع بعد.`;
+        return `تعرض اللوحات ${panels} في هذا المشروع ما دامت مفعّلة.`;
       case "de":
-        return `Er nennt die Panels ${panels}, die ein Leitfaden aus einem Projekt noch nicht zeigt.`;
+        return `Er zeigt die Panels ${panels} in diesem Projekt, solange er eingeschaltet ist.`;
       case "es":
-        return `Indica los paneles ${panels}, que un manual de proyecto todavía no muestra.`;
+        return `Muestra los paneles ${panels} en este proyecto mientras está activado.`;
       case "fr":
-        return `Elle indique les panneaux ${panels}, qu’une procédure de projet n’affiche pas encore.`;
+        return `Elle affiche les panneaux ${panels} dans ce projet tant qu’elle est activée.`;
       case "ja":
-        return `パネル ${panels} を挙げていますが、プロジェクトのランブックではまだ表示されません。`;
+        return `オンの間、このプロジェクトでパネル ${panels} を表示します。`;
       case "ko":
-        return `적어 둔 패널 ${panels}은(는) 프로젝트의 런북에서는 아직 보이지 않아요.`;
+        return `켜져 있는 동안 이 프로젝트에서 패널 ${panels}을(를) 보여 줘요.`;
       case "pl":
-        return `Wymienia panele ${panels}, których procedura projektu jeszcze nie pokazuje.`;
+        return `Pokazuje panele ${panels} w tym projekcie, dopóki jest włączona.`;
       case "pt-BR":
-        return `Ele nomeia os painéis ${panels}, que um manual de projeto ainda não mostra.`;
+        return `Ele mostra os painéis ${panels} neste projeto enquanto está ativado.`;
       case "ru":
-        return `В нём указаны панели ${panels}, которые руководство из проекта пока не показывает.`;
+        return `Пока оно включено, оно показывает панели ${panels} в этом проекте.`;
       case "vi":
-        return `Quy trình này liệt kê các bảng ${panels}, nhưng quy trình của dự án chưa hiển thị được bảng.`;
+        return `Quy trình này hiển thị các bảng ${panels} trong dự án này khi đang bật.`;
       case "zh-Hans":
-        return `它列出了面板 ${panels}，但项目的操作手册暂时还不会显示面板。`;
+        return `开启时，它会在此项目中显示面板 ${panels}。`;
       case "zh-Hant":
-        return `它列出了面板 ${panels}，但專案的作業手冊目前還不會顯示面板。`;
+        return `開啟時，它會在這個專案中顯示面板 ${panels}。`;
       case "en-XA":
-        return `[Îţ ļîšţš ţĥé þáñéļš ${panels}, ŵĥîçĥ á þŕöĵéçţ'š ŕûñƀööķ ðöéš ñöţ šĥöŵ ýéţ. ~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îţ šĥöŵš ţĥé þáñéļš ${panels} îñ ţĥîš þŕöĵéçţ ŵĥîļé îţ îš öñ. ~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮It lists the panels ‬${panels}‮, which a project's runbook does not show yet.‬`;
+        return `‮It shows the panels ‬${panels}‮ in this project while it is on.‬`;
     }
-    return `It lists the panels ${panels}, which a project's runbook does not show yet.`;
+    return `It shows the panels ${panels} in this project while it is on.`;
   }
   function settingsRunbooksProjectPolicy() {
     switch (currentLanguage()) {
@@ -22056,25 +22123,28 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       policyOff: literal(true).optional(),
       /** The built-in runbook it turns off for this project's tasks while it is on. */
       replaces: string().optional(),
-      /** The panel folders its manifest lists, which no project runbook shows yet. */
+      /** The panel folders its manifest lists, each shown while it is on (docs/project-files.md, "Panels"). */
       panels: array(string()).optional(),
       /**
-       * A change to its folder the captain did not merge, waiting for Apply
-       * while the version added keeps serving: each changed file with its text
-       * Before and After where it is text, or the folder's removal.
+       * A change to its folder the captain did not merge, or one that asks a
+       * panel for more, waiting while the version added keeps serving.
        */
-      waiting: strictObject({
-        commit: string(),
-        removed: literal(true).optional(),
-        files: array(
-          strictObject({
-            path: string(),
-            change: _enum(["add", "edit", "remove"]),
-            before: string().max(PROJECT_RUNBOOK_CHANGE_TEXT).optional(),
-            after: string().max(PROJECT_RUNBOOK_CHANGE_TEXT).optional()
-          })
-        ).max(PROJECT_RUNBOOK_CHANGED_FILES)
-      }).optional()
+      waiting: projectFolderWaitingSchema().optional()
+    });
+  }
+  function projectFolderWaitingSchema() {
+    return strictObject({
+      commit: string(),
+      removed: literal(true).optional(),
+      more: literal(true).optional(),
+      files: array(
+        strictObject({
+          path: string(),
+          change: _enum(["add", "edit", "remove"]),
+          before: string().max(PROJECT_RUNBOOK_CHANGE_TEXT).optional(),
+          after: string().max(PROJECT_RUNBOOK_CHANGE_TEXT).optional()
+        })
+      ).max(PROJECT_RUNBOOK_CHANGED_FILES)
     });
   }
   strictObject({
@@ -30987,7 +31057,7 @@ ${events}` : prompt;
     if (waiting) {
       const commit = waiting.commit.slice(0, 7);
       notes.push(
-        waiting.removed ? settingsRunbooksProjectRemoved({ commit }) : settingsRunbooksProjectWaiting({ commit })
+        waiting.removed ? settingsRunbooksProjectRemoved({ commit }) : waiting.more ? settingsRunbooksProjectAsksMore({ commit }) : settingsRunbooksProjectWaiting({ commit })
       );
       for (const file of waiting.files) {
         notes.push(
@@ -31005,7 +31075,12 @@ ${file.after}`);
         commit: project.commit.slice(0, 7)
       }) : project.repository.name,
       ...notes.length ? { notes } : {},
-      ...waiting ? { apply: { commit: waiting.commit, label: projectFilesApply() } } : {}
+      ...waiting ? {
+        apply: {
+          commit: waiting.commit,
+          label: waiting.more ? panelAllow() : projectFilesApply()
+        }
+      } : {}
     };
   }
   function runbooksPage(input) {

@@ -15,6 +15,12 @@ export const offPanelSchema = z.object({
    * with Remove whether or not your panels are on.
    */
   blocked: z.literal(true).optional(),
+  /**
+   * A panel from a project's own folder (docs/project-files.md, "Panels"),
+   * by its project's name: listed without Remove, since it leaves with its
+   * folder or its switch in Settings, Panels.
+   */
+  project: z.string().max(100).optional(),
 });
 
 export type OffPanel = z.infer<typeof offPanelSchema>;
@@ -26,7 +32,8 @@ export function sameOffPanel(a: OffPanel, b: OffPanel): boolean {
     a.title === b.title &&
     a.by === b.by &&
     a.sharedData === b.sharedData &&
-    a.blocked === b.blocked
+    a.blocked === b.blocked &&
+    a.project === b.project
   );
 }
 

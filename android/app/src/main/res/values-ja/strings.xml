@@ -3397,6 +3397,8 @@
     <string name="nowPanelTagsChooseProject">プロジェクトを選ぶとタグが表示されます</string>
     <string name="nowPanelTagsNoProject">タグのあるプロジェクトはまだありません</string>
     <string name="nowPanelTagsNoneYet">%1$s にはまだタグがありません</string>
+    <string name="panelAllow">許可</string>
+    <string name="panelAsksMore">%1$s の新しいバージョンが、より多くの読み取りや操作を求めています。新しいバージョンを許可するまで、このパネルは追加したバージョンを表示します。</string>
     <string name="panelBackgroundExited">このパネルのバックグラウンド処理が停止しました。</string>
     <string name="panelBackgroundPaused">このパネルのバックグラウンド処理は一時停止中です：以前のバージョンのアプリ向けに作られています。</string>
     <string name="panelBackgroundStopped">このパネルのバックグラウンド処理が応答しなくなりました。</string>
@@ -3507,6 +3509,7 @@
     <string name="panelMarkDeclined">%1$s で「今はしない」を選びました</string>
     <string name="panelMarkDetails">%1$s について</string>
     <string name="panelMarkFailing">%1$s からバックグラウンドの読み込みが失敗しています</string>
+    <string name="panelMarkMore">新しいバージョンが追加の許可を求めています</string>
     <string name="panelMarkPaused">バックグラウンド処理が一時停止しています</string>
     <string name="panelMarkStopped">バックグラウンド処理が停止しています</string>
     <string name="panelMountFailed">このパネルを開けませんでした。</string>
@@ -4565,6 +4568,7 @@
     <string name="projectFilesFaultUnknownKey">%2$s にキー %1$s がありますが、プロジェクトファイルでは使えません。</string>
     <string name="projectFilesFaultUnpaired">%2$s の横に %1$s がありません。</string>
     <string name="projectFilesFaultsTitle">コミット %1$s のプロジェクトファイルの問題</string>
+    <string name="projectFilesHeldPanel">パネル「%1$s」は最後に追加したバージョンのままです。</string>
     <string name="projectFilesHeldRule">ルール「%1$s」は最後に適用したバージョンのままです。</string>
     <string name="projectFilesHeldRunbook">ランブック「%1$s」は最後に適用したバージョンのままです。</string>
     <string name="projectFilesHeldSettings">設定は最後に適用したバージョンのままです。</string>
@@ -4575,6 +4579,10 @@
     <string name="projectFilesMergeChecksOn">マージすると、このリポジトリでプルリクエストのチェックが必須になります。</string>
     <string name="projectFilesMergeChecksRemoved">マージすると、「プルリクエストのチェックを必須にする」がアプリに保存された値に戻ります。</string>
     <string name="projectFilesMergeOther">マージすると %1$s が変わります。このファイルはアプリが読みません。</string>
+    <string name="projectFilesMergePanelAdd">マージするとパネル「%1$s」がオフの状態で %2$s に追加されます。</string>
+    <string name="projectFilesMergePanelAddHere">マージするとパネル「%1$s」がオフの状態でこのプロジェクトに追加されます。</string>
+    <string name="projectFilesMergePanelChange">マージするとパネル「%1$s」が変わります。より多くの読み取りや操作を求めるバージョンは、あなたの許可を待ちます。</string>
+    <string name="projectFilesMergePanelRemove">マージするとパネル「%1$s」が削除されます。</string>
     <string name="projectFilesMergePrompt">マージするとルール「%1$s」のプロンプトが変わります。</string>
     <string name="projectFilesMergeRemove">マージするとルール「%1$s」が削除されます。</string>
     <string name="projectFilesMergeRigor">マージすると、このリポジトリの慎重さが%1$sになります。</string>
@@ -4659,6 +4667,9 @@
     <plurals name="projectsMoveOpenTasks">
         <item quantity="other">未完了のタスク%1$s件が %2$s に加わります。キーはそのままです：</item>
     </plurals>
+    <plurals name="projectsMovePanels">
+        <item quantity="other">移動するリポジトリのファイルにあるパネル%1$s件は、オフの状態で %2$s に入ります。表示するには、そちらでそれぞれもう一度追加してください。</item>
+    </plurals>
     <plurals name="projectsMoveRunbooks">
         <item quantity="other">移動するリポジトリのファイルにあるランブック%1$s件は、オフの状態で %2$s に入ります。使うには、そちらでそれぞれもう一度追加してください。</item>
     </plurals>
@@ -4689,6 +4700,9 @@
     <string name="projectsSetupDeliveryLocalOnly">ローカルマージ</string>
     <string name="projectsSetupDeliveryQueuePr">一括プルリクエスト</string>
     <string name="projectsSetupLeftFolder">フォルダがまだプロジェクトのフォルダに残っているので、追加するともう一度クローンせずにそのフォルダをリンクします。</string>
+    <plurals name="projectsSetupPanels">
+        <item quantity="other">このファイルからパネルが%1$s件加わり、オフの状態で届きます。設定のパネルでそれぞれオンにできます。</item>
+    </plurals>
     <plurals name="projectsSetupRunbooks">
         <item quantity="other">このファイルからランブックが%1$s件加わり、オフの状態で届きます。設定のランブックでそれぞれオンにできます。</item>
     </plurals>
@@ -6649,6 +6663,7 @@
     <string name="settingsModelsSummaryDecisionsUnanswered">判断：応答なし</string>
     <string name="settingsModelsSummaryNew">%1$s個が新規</string>
     <string name="settingsModelsSummaryNotInUse">%1$s個が未使用</string>
+    <string name="settingsOffPanelFromProject">%1$s から</string>
     <string name="settingsOutsideDataDelete">%1$sを削除</string>
     <string name="settingsOutsideDataDeleteButton">削除</string>
     <string name="settingsOutsideDataDescription">%1$sと作業を実行するコンピューター上の保存されたすべての会話で、一等航海士と乗組員が読んだ%3$sをメモに置き換えます。読まれてから %2$s 日たつと自動的にも消えます。</string>
@@ -6674,6 +6689,9 @@
     <string name="settingsPanelsNothing">今は表示するものがありません</string>
     <string name="settingsPanelsOffIn">%1$s では非表示</string>
     <string name="settingsPanelsOffInFilter">プロジェクトの絞り込みで非表示</string>
+    <string name="settingsPanelsProjectMore">コミット %1$s でフォルダが変わり、より多くの読み取りや操作を求めています。これを許可するまで、追加したバージョンが表示されます。</string>
+    <string name="settingsPanelsProjectPolicy">表示されません。組織がプロジェクト自身のファイルから届くものをオフにしています。</string>
+    <string name="settingsPanelsProjectWaiting">あなたがマージしていない変更で、コミット %1$s でフォルダが変わりました。この変更を適用するまで、追加したバージョンが表示されます。</string>
     <string name="settingsPanelsProjects">プロジェクト</string>
     <string name="settingsPanelsProjectsLegend">%1$s を表示するプロジェクト</string>
     <string name="settingsPanelsProjectsOf">%1$s を表示するプロジェクト</string>
@@ -7179,12 +7197,13 @@
     <string name="settingsRunbooksPanels">オンの間、パネル列に %1$s を表示します。</string>
     <string name="settingsRunbooksPersonalPolicy">使用されません。組織があなた自身のランブックをオフにしています。組み込みランブックのコピーも含みます。コピーが置き換えていた組み込みランブックが代わりに使われます。</string>
     <string name="settingsRunbooksProjectAsking">追加の確認カードが回答を待っています。</string>
+    <string name="settingsRunbooksProjectAsksMore">%1$s のパネルが、同意した範囲より多くの読み取りや操作を求めています。許可するまで、追加したバージョンが使われます。</string>
     <string name="settingsRunbooksProjectBehind">このタスクを実行する前に、%1$s の Infinitary を更新してください。このタスクはプロジェクトのファイルにあるランブックを使い、そのポリシーを守れるのは新しいバージョンだけです。</string>
     <string name="settingsRunbooksProjectFileAdded">%1$s（追加）</string>
     <string name="settingsRunbooksProjectFileChanged">%1$s（変更）</string>
     <string name="settingsRunbooksProjectFileRemoved">%1$s（削除）</string>
     <string name="settingsRunbooksProjectFrom">%1$s 時点の %2$s から</string>
-    <string name="settingsRunbooksProjectPanels">パネル %1$s を挙げていますが、プロジェクトのランブックではまだ表示されません。</string>
+    <string name="settingsRunbooksProjectPanels">オンの間、このプロジェクトでパネル %1$s を表示します。</string>
     <string name="settingsRunbooksProjectPolicy">使用されません。組織がプロジェクト自身のファイルにあるランブックをオフにしています。</string>
     <string name="settingsRunbooksProjectRemoved">あなたがマージしていない変更で、コミット %1$s でフォルダが削除されました。「適用」でオフになります。</string>
     <string name="settingsRunbooksProjectReplaces">オンの間、このプロジェクトのタスクでは %1$s がオフになります。</string>

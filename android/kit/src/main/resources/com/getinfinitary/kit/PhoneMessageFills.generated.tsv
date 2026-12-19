@@ -3147,6 +3147,8 @@ nowPanelTags
 nowPanelTagsChooseProject		
 nowPanelTagsNoProject		
 nowPanelTagsNoneYet	project	
+panelAllow		
+panelAsksMore	project	
 panelBackgroundExited		
 panelBackgroundPaused		
 panelBackgroundStopped		
@@ -3253,6 +3255,7 @@ panelMarkAsking	place
 panelMarkDeclined	place	
 panelMarkDetails	title	
 panelMarkFailing	time	
+panelMarkMore		
 panelMarkPaused		
 panelMarkStopped		
 panelMountFailed		
@@ -4251,6 +4254,7 @@ projectFilesFaultUnknownFile	path
 projectFilesFaultUnknownKey	key,path	
 projectFilesFaultUnpaired	missing,path	
 projectFilesFaultsTitle	commit	
+projectFilesHeldPanel	panel	
 projectFilesHeldRule	rule	
 projectFilesHeldRunbook	runbook	
 projectFilesHeldSettings		
@@ -4261,6 +4265,10 @@ projectFilesMergeChecksOff
 projectFilesMergeChecksOn		
 projectFilesMergeChecksRemoved		
 projectFilesMergeOther	path	
+projectFilesMergePanelAdd	panel,project	
+projectFilesMergePanelAddHere	panel	
+projectFilesMergePanelChange	panel	
+projectFilesMergePanelRemove	panel	
 projectFilesMergePrompt	rule	
 projectFilesMergeRemove	rule	
 projectFilesMergeRigor	rigor	
@@ -4323,6 +4331,7 @@ projectsMoveNoOpenTask
 projectsMoveNoTask		
 projectsMoveNotNow		
 projectsMoveOpenTasks	count,project	count
+projectsMovePanels	count,project	count
 projectsMoveRunbooks	count,project	count
 projectsMoveTitleInto	project,repositories	
 projectsMoveTitleOwn	repositories	
@@ -4347,6 +4356,7 @@ projectsSetupDeliveryDirectPr
 projectsSetupDeliveryLocalOnly		
 projectsSetupDeliveryQueuePr		
 projectsSetupLeftFolder		
+projectsSetupPanels	count	count
 projectsSetupRunbooks	count	count
 projectsSetupWorkLead	name	
 projectsSetupWorkLeadInto	key,name,project	
@@ -6183,6 +6193,7 @@ settingsModelsSummaryDecisionsAuto
 settingsModelsSummaryDecisionsUnanswered		
 settingsModelsSummaryNew	count	
 settingsModelsSummaryNotInUse	count	
+settingsOffPanelFromProject	project	
 settingsOutsideDataDelete	what	
 settingsOutsideDataDeleteButton		
 settingsOutsideDataDescription	computer,days,what	
@@ -6208,6 +6219,9 @@ settingsPanelsNone
 settingsPanelsNothing		
 settingsPanelsOffIn	project	
 settingsPanelsOffInFilter		
+settingsPanelsProjectMore	commit	
+settingsPanelsProjectPolicy		
+settingsPanelsProjectWaiting	commit	
 settingsPanelsProjects		
 settingsPanelsProjectsLegend	title	
 settingsPanelsProjectsOf	title	
@@ -6677,6 +6691,7 @@ settingsRunbooksOpenFolder
 settingsRunbooksPanels	panels	
 settingsRunbooksPersonalPolicy		
 settingsRunbooksProjectAsking		
+settingsRunbooksProjectAsksMore	commit	
 settingsRunbooksProjectBehind	computer	
 settingsRunbooksProjectFileAdded	path	
 settingsRunbooksProjectFileChanged	path	

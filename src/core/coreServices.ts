@@ -155,6 +155,8 @@ export type CoreServices = {
   projectFiles: ProjectFileRules;
   /** The runbooks repositories' own folders bring (docs/runbooks.md, "From a project"). */
   projectRunbooks: import("./projectFiles/projectRunbooks").ProjectRunbooks;
+  /** The panels repositories' own folders bring (docs/project-files.md, "Panels"). */
+  projectPanels: import("./projectFiles/projectPanels").ProjectPanels;
   /** The host's one clock and interval (P5); stopped at dispose. */
   ticker: Ticker;
   jobs: JobManager;

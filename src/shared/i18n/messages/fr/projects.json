@@ -62,6 +62,12 @@
     "many": "{count} de tâches ouvertes rejoignent {project}, clés conservées :",
     "other": "{count} tâches ouvertes rejoignent {project}, clés conservées :"
   },
+  "projectsMovePanels": {
+    "plural": "count",
+    "one": "{count} panneau issu des fichiers des dépôts déplacés arrive dans {project} désactivé ; ajoutez-le de nouveau là-bas pour l’afficher.",
+    "many": "{count} panneaux issus des fichiers des dépôts déplacés arrivent dans {project} désactivés ; ajoutez chacun de nouveau là-bas pour l’afficher.",
+    "other": "{count} panneaux issus des fichiers des dépôts déplacés arrivent dans {project} désactivés ; ajoutez chacun de nouveau là-bas pour l’afficher."
+  },
   "projectsMoveRunbooks": {
     "plural": "count",
     "one": "{count} procédure issue des fichiers des dépôts déplacés arrive dans {project} désactivée ; ajoutez-la de nouveau là-bas pour l’utiliser.",
@@ -101,6 +107,12 @@
   "projectsSetupDeliveryLocalOnly": "Fusion locale",
   "projectsSetupDeliveryQueuePr": "Demandes de tirage groupées",
   "projectsSetupLeftFolder": "Son dossier est encore dans votre dossier de projets, donc l’ajouter lie ce dossier au lieu de cloner le projet une deuxième fois.",
+  "projectsSetupPanels": {
+    "plural": "count",
+    "one": "Ses fichiers apportent {count} panneau, qui arrive désactivé ; activez-le dans Réglages, Panneaux.",
+    "many": "Ses fichiers apportent {count} panneaux, qui arrivent désactivés ; activez chacun dans Réglages, Panneaux.",
+    "other": "Ses fichiers apportent {count} panneaux, qui arrivent désactivés ; activez chacun dans Réglages, Panneaux."
+  },
   "projectsSetupRunbooks": {
     "plural": "count",
     "one": "Ses fichiers apportent {count} procédure, qui arrive désactivée ; activez-la dans Réglages, Procédures.",

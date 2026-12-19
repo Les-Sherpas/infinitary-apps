@@ -11,7 +11,7 @@ object PhonePanelGate {
     /** The channels the parent page may ask on. */
     val pageAsks: Set<PhonePanelRequest> = PhonePanelRequest.entries.toSet() - setOf(
         PhonePanelRequest.`pluginsFiles`, PhonePanelRequest.`pluginsLibrary`, PhonePanelRequest.`pluginsRetry`,
-        PhonePanelRequest.`pluginsUpdate`, PhonePanelRequest.`pluginsAskAgain`, PhonePanelRequest.`pluginsAskFirstmate`,
+        PhonePanelRequest.`pluginsUpdate`, PhonePanelRequest.`pluginsAllow`, PhonePanelRequest.`pluginsAskAgain`, PhonePanelRequest.`pluginsAskFirstmate`,
         PhonePanelRequest.`pluginsPersonalList`, PhonePanelRequest.`shellPreferences`, PhonePanelRequest.`pluginsAppPanels`,
         PhonePanelRequest.`pluginsAppPanelFiles`, PhonePanelRequest.`pluginsKeptFile`,
     )

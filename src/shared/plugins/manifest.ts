@@ -451,3 +451,31 @@ function sortKeys(value: unknown): unknown {
       .map((key) => [key, sortKeys((value as Record<string, unknown>)[key])]),
   );
 }
+
+/**
+ * Whether `asked` grants nothing `agreed` does not (docs/project-files.md,
+ * "Panels"): every read, view, setting and integration action or event it
+ * names is agreed, its store is no larger, and it moves tasks only where
+ * that was agreed. An integration's reason is words on the card, not a
+ * grant, so a new reason alone asks for nothing more. Integrations match by
+ * name as `panelIntegrationsSchema` tells two apart, ignoring case.
+ */
+export function capabilitiesWithin(asked: PluginCapabilities, agreed: PluginCapabilities): boolean {
+  const a = capabilitiesSchema.parse(asked);
+  const b = capabilitiesSchema.parse(agreed);
+  const subset = (x: readonly string[] | undefined, y: readonly string[] | undefined) =>
+    (x ?? []).every((one) => (y ?? []).includes(one));
+  if (!subset(a.reads, b.reads) || !subset(a.sql, b.sql) || !subset(a.actions, b.actions))
+    return false;
+  if (a.moves && !b.moves) return false;
+  if (a.storage && (!b.storage || a.storage.kv.maxBytes > b.storage.kv.maxBytes)) return false;
+  const key = (name: string) => name.trim().toLowerCase();
+  return (a.integrations ?? []).every((use) => {
+    const same = (b.integrations ?? []).find(
+      (one) => key(one.integration) === key(use.integration),
+    );
+    return (
+      same !== undefined && subset(use.actions, same.actions) && subset(use.events, same.events)
+    );
+  });
+}

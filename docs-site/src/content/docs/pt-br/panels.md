@@ -16,8 +16,10 @@ source:
     "ff78e25c6348225f"
   "#files-a-panel-shows":
     "6168c3b263e83377"
+  "#panels-from-your-projects":
+    "ea85538008423599"
   "#turn-your-panels-off":
-    "eb9704164cae1067"
+    "8fe81eec21e4708d"
 title: Painéis
 description: Os painéis ficam nos lados esquerdo e direito da janela e mostram suas tarefas, a atividade da sua tripulação e qualquer outra coisa que você peça ao seu imediato para criar.
 ---
@@ -142,9 +144,21 @@ O painel guarda sua própria cópia de cada arquivo, até 2 GB, e descarta as ma
 As cópias vão embora quando você remove o painel.
 No seu iPhone ou iPad, o arquivo abre no visualizador do seu celular, como [os arquivos de um cartão](/pt-br/iphone-and-ipad/#open-a-cards-files).
 
+## Painéis dos seus projetos {#panels-from-your-projects}
+
+Um repositório pode trazer painéis próprios, na pasta `.infinitary/panels` dele (veja [Arquivos do projeto](/pt-br/project-files/#panels)).
+Um painel assim chega desativado.
+Abra **Ajustes**, depois **Painéis**, e encontre-o em **Dos seus projetos**, pelo projeto dele.
+Ative a chave dele e escolha **Adicionar** no cartão que diz o que ele lê e faz.
+A partir daí, ele aparece só no próprio projeto, com o nome do projeto no cabeçalho.
+
+Quando uma versão mais nova pede para ler ou fazer mais, a versão que você adicionou continua aparecendo e um pequeno ponto aparece ao lado do nome dele.
+Pressione o ponto e depois **Permitir** para ver o novo cartão; **Adicionar** mostra a versão mais nova.
+Remover o repositório do Infinitary leva os painéis dele embora junto com os dados salvos.
+
 ## Desativar seus painéis {#turn-your-panels-off}
 
-**Ajustes**, **Geral**, **Seus painéis** desativa de uma vez todos os painéis que seu imediato criou para você.
+**Ajustes**, **Geral**, **Seus painéis** desativa de uma vez todos os painéis que seu imediato criou para você, incluindo os painéis dos seus projetos.
 Os painéis do próprio app continuam.
 Ative a chave de novo para trazer seus painéis de volta.
 
@@ -155,9 +169,9 @@ Ative-os de novo quando estiver pronto.
 Se um dos seus painéis parar de funcionar, o painel avisa, e o resto da janela continua.
 
 Quando um dos seus painéis precisa de atenção, um pequeno ponto aparece ao lado do nome dele.
-O ponto aparece quando o trabalho do painel em segundo plano parou ou está pausado, quando ele espera seu OK para acessar um serviço, ou quando as leituras dele em segundo plano continuam falhando.
+O ponto aparece quando o trabalho do painel em segundo plano parou ou está pausado, quando ele espera seu OK para acessar um serviço, quando as leituras dele em segundo plano continuam falhando, ou quando uma versão mais nova do seu projeto pede mais.
 Deixe o ponteiro sobre o ponto, ou chegue até ele com Tab, para ver uma linha sobre ele.
-Pressione o ponto, ou pressione Enter, para abrir os detalhes, e use o botão que estiver lá: **Tentar de novo**, **Atualizar o painel**, **Perguntar de novo** ou **Perguntar ao imediato**.
+Pressione o ponto, ou pressione Enter, para abrir os detalhes, e use o botão que estiver lá: **Tentar de novo**, **Atualizar o painel**, **Permitir**, **Perguntar de novo** ou **Perguntar ao imediato**.
 Pressione Esc para fechar os detalhes.
 O app Infinitary no seu iPhone ou iPad mostra o mesmo ponto; toque nele para ler os detalhes.
 

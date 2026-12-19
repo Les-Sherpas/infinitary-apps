@@ -1115,7 +1115,9 @@ function projectRunbookLines(
     notes.push(
       waiting.removed
         ? m.settingsRunbooksProjectRemoved({ commit })
-        : m.settingsRunbooksProjectWaiting({ commit }),
+        : waiting.more
+          ? m.settingsRunbooksProjectAsksMore({ commit })
+          : m.settingsRunbooksProjectWaiting({ commit }),
     );
     for (const file of waiting.files) {
       notes.push(
@@ -1137,7 +1139,14 @@ function projectRunbookLines(
         })
       : project.repository.name,
     ...(notes.length ? { notes } : {}),
-    ...(waiting ? { apply: { commit: waiting.commit, label: m.projectFilesApply() } } : {}),
+    ...(waiting
+      ? {
+          apply: {
+            commit: waiting.commit,
+            label: waiting.more ? m.panelAllow() : m.projectFilesApply(),
+          },
+        }
+      : {}),
   };
 }
 

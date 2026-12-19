@@ -2327,6 +2327,20 @@
       <string>%1$ld tác vụ đang mở gia nhập %2$@, giữ nguyên mã:</string>
     </dict>
   </dict>
+  <key>projectsMovePanels</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>%1$ld bảng từ tệp của các kho lưu trữ được chuyển sẽ đến %2$@ ở trạng thái tắt; hãy thêm lại từng bảng ở đó để hiển thị.</string>
+    </dict>
+  </dict>
   <key>projectsMoveRunbooks</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -2367,6 +2381,20 @@
       <string>ld</string>
       <key>other</key>
       <string>Thêm %1$ld dự án?</string>
+    </dict>
+  </dict>
+  <key>projectsSetupPanels</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>Các tệp của nó có %1$ld bảng, ban đầu ở trạng thái tắt; bạn có thể bật từng bảng trong Cài đặt → Bảng.</string>
     </dict>
   </dict>
   <key>projectsSetupRunbooks</key>

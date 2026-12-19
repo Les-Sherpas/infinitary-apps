@@ -44,6 +44,7 @@ export function startHomeAutomation({
   integrationInbox,
   runbooks,
   projectRunbooks,
+  projectPanels,
   repos,
   defaultBranchHead,
   offerAnswers,
@@ -66,6 +67,8 @@ export function startHomeAutomation({
   runbooks: Pick<Runbooks, "wakes" | "subscribe">;
   /** The runbooks a repository's own folder brings, read with its rules (docs/project-files.md, "Runbooks"). */
   projectRunbooks?: ProjectFileRulesOptions["runbooks"];
+  /** The panels a repository's own folder brings, read with its runbooks (docs/project-files.md, "Panels"). */
+  projectPanels?: ProjectFileRulesOptions["panels"];
   /** The repositories whose project files declare rules (docs/project-files.md). */
   repos: Pick<
     RepoRegistry,
@@ -132,6 +135,7 @@ export function startHomeAutomation({
     captainMerges: (repoId) => captainMergeCommits(changes.list(), repoId),
     notify: (wake) => notifyFirstmate(wake, "scheduled"),
     ...(projectRunbooks ? { runbooks: projectRunbooks } : {}),
+    ...(projectPanels ? { panels: projectPanels } : {}),
     now,
     zone: localTimeZone,
     // A repository's own settings (docs/project-files.md, "Settings"); the registry writes them.

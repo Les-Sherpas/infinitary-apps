@@ -1,4 +1,6 @@
 {
+  "panelAllow": "허용",
+  "panelAsksMore": "{project}의 새 버전이 더 많이 읽거나 하려고 해요. 새 버전을 허용할 때까지 이 패널은 추가한 버전을 계속 보여 줘요.",
   "panelBackgroundExited": "이 패널의 백그라운드 작업이 멈췄어요.",
   "panelBackgroundPaused": "이 패널의 백그라운드 작업이 일시 정지됐어요: 앱의 이전 버전용으로 만들어졌어요.",
   "panelBackgroundStopped": "이 패널의 백그라운드 작업이 응답을 멈췄어요.",
@@ -111,6 +113,7 @@
   "panelMarkDeclined": "{place}에서 나중에를 골랐어요",
   "panelMarkDetails": "{title} 정보",
   "panelMarkFailing": "{time}부터 백그라운드 읽기가 실패하고 있어요",
+  "panelMarkMore": "새 버전이 더 많은 권한을 요청해요",
   "panelMarkPaused": "백그라운드 작업이 일시 정지됐어요",
   "panelMarkStopped": "백그라운드 작업이 멈췄어요",
   "panelMountFailed": "이 패널을 열 수 없었어요.",

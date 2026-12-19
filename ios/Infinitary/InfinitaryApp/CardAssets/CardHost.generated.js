@@ -100566,6 +100566,73 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Reply`;
   }
+  function panelAllow() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `سماح`;
+      case "de":
+        return `Erlauben`;
+      case "es":
+        return `Permitir`;
+      case "fr":
+        return `Autoriser`;
+      case "ja":
+        return `許可`;
+      case "ko":
+        return `허용`;
+      case "pl":
+        return `Zezwól`;
+      case "pt-BR":
+        return `Permitir`;
+      case "ru":
+        return `Разрешить`;
+      case "vi":
+        return `Cho phép`;
+      case "zh-Hans":
+        return `允许`;
+      case "zh-Hant":
+        return `允許`;
+      case "en-XA":
+        return `[Åļļöŵ ~~]`;
+      case "ar-XB":
+        return `‮Allow‬`;
+    }
+    return `Allow`;
+  }
+  function panelAsksMore(input2) {
+    const project = input2.project;
+    switch (currentLanguage()) {
+      case "ar":
+        return `نسخة أحدث من ${project} تطلب أن تقرأ أو تفعل أكثر. تبقى هذه اللوحة تعرض النسخة التي أضفتها حتى تسمح بالجديدة.`;
+      case "de":
+        return `Eine neuere Version aus ${project} möchte mehr lesen oder tun. Dieses Panel zeigt die Version, die du hinzugefügt hast, bis du die neue erlaubst.`;
+      case "es":
+        return `Una versión más reciente de ${project} pide leer o hacer más. Este panel sigue mostrando la versión que agregaste hasta que permitas la nueva.`;
+      case "fr":
+        return `Une version plus récente de ${project} demande à lire ou à faire davantage. Ce panneau affiche la version que vous avez ajoutée jusqu’à ce que vous autorisiez la nouvelle.`;
+      case "ja":
+        return `${project} の新しいバージョンが、より多くの読み取りや操作を求めています。新しいバージョンを許可するまで、このパネルは追加したバージョンを表示します。`;
+      case "ko":
+        return `${project}의 새 버전이 더 많이 읽거나 하려고 해요. 새 버전을 허용할 때까지 이 패널은 추가한 버전을 계속 보여 줘요.`;
+      case "pl":
+        return `Nowsza wersja z ${project} prosi o więcej odczytów lub działań. Ten panel pokazuje dodaną przez ciebie wersję, dopóki nie zezwolisz na nową.`;
+      case "pt-BR":
+        return `Uma versão mais nova de ${project} pede para ler ou fazer mais. Este painel continua mostrando a versão que você adicionou até você permitir a nova.`;
+      case "ru":
+        return `Более новая версия из ${project} просит читать или делать больше. Эта панель показывает добавленную вами версию, пока вы не разрешите новую.`;
+      case "vi":
+        return `Một phiên bản mới hơn từ ${project} xin đọc hoặc làm nhiều hơn. Bảng này vẫn hiển thị phiên bản bạn đã thêm cho đến khi bạn cho phép phiên bản mới.`;
+      case "zh-Hans":
+        return `来自 ${project} 的新版本要求读取或执行更多内容。在你允许新版本之前，这个面板继续显示你添加的版本。`;
+      case "zh-Hant":
+        return `來自 ${project} 的新版本要求讀取或執行更多內容。在你允許新版本之前，這個面板會繼續顯示你加入的版本。`;
+      case "en-XA":
+        return `[Å ñéŵéŕ ṽéŕšîöñ ƒŕöɱ ${project} ášķš ţö ŕéáð öŕ ðö ɱöŕé. Ţĥîš þáñéļ ķééþš šĥöŵîñĝ ţĥé ṽéŕšîöñ ýöû áððéð ûñţîļ ýöû áļļöŵ ţĥé ñéŵ öñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A newer version from ‬${project}‮ asks to read or do more. This panel keeps showing the version you added until you allow the new one.‬`;
+    }
+    return `A newer version from ${project} asks to read or do more. This panel keeps showing the version you added until you allow the new one.`;
+  }
   function panelBackgroundExited() {
     switch (currentLanguage()) {
       case "ar":
@@ -104263,6 +104330,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Background reads failing since ‬${time2}`;
     }
     return `Background reads failing since ${time2}`;
+  }
+  function panelMarkMore() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نسخة أحدث تطلب أكثر`;
+      case "de":
+        return `Neuere Version möchte mehr`;
+      case "es":
+        return `La versión nueva pide más`;
+      case "fr":
+        return `La nouvelle version demande plus`;
+      case "ja":
+        return `新しいバージョンが追加の許可を求めています`;
+      case "ko":
+        return `새 버전이 더 많은 권한을 요청해요`;
+      case "pl":
+        return `Nowsza wersja prosi o więcej`;
+      case "pt-BR":
+        return `A versão nova pede mais`;
+      case "ru":
+        return `Новая версия просит больше`;
+      case "vi":
+        return `Phiên bản mới xin thêm quyền`;
+      case "zh-Hans":
+        return `新版本要求更多权限`;
+      case "zh-Hant":
+        return `新版本要求更多權限`;
+      case "en-XA":
+        return `[Ñéŵéŕ ṽéŕšîöñ ášķš ƒöŕ ɱöŕé ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Newer version asks for more‬`;
+    }
+    return `Newer version asks for more`;
   }
   function panelMarkPaused() {
     switch (currentLanguage()) {
@@ -109646,6 +109746,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Faults in the project's files at ${commit}`;
   }
+  function projectFilesHeldPanel(input2) {
+    const panel = input2.panel;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تحتفظ اللوحة ${panel} بآخر نسخة أُضيفت.`;
+      case "de":
+        return `Das Panel ${panel} behält seine zuletzt hinzugefügte Version.`;
+      case "es":
+        return `El panel ${panel} conserva su última versión agregada.`;
+      case "fr":
+        return `Le panneau ${panel} garde sa dernière version ajoutée.`;
+      case "ja":
+        return `パネル「${panel}」は最後に追加したバージョンのままです。`;
+      case "ko":
+        return `패널 ${panel}은(는) 마지막으로 추가한 버전을 유지해요.`;
+      case "pl":
+        return `Panel ${panel} zachowuje ostatnią dodaną wersję.`;
+      case "pt-BR":
+        return `O painel ${panel} mantém a última versão adicionada.`;
+      case "ru":
+        return `Панель ${panel} сохраняет последнюю добавленную версию.`;
+      case "vi":
+        return `Bảng ${panel} giữ nguyên phiên bản được thêm gần nhất.`;
+      case "zh-Hans":
+        return `面板“${panel}”保留上次添加的版本。`;
+      case "zh-Hant":
+        return `面板「${panel}」保留上次加入的版本。`;
+      case "en-XA":
+        return `[Ţĥé ${panel} þáñéļ ķééþš îţš ļášţ áððéð ṽéŕšîöñ. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The ‬${panel}‮ panel keeps its last added version.‬`;
+    }
+    return `The ${panel} panel keeps its last added version.`;
+  }
   function projectFilesHeldRule(input2) {
     const rule = input2.rule;
     switch (currentLanguage()) {
@@ -109980,6 +110114,143 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Merging changes ‬${path}‮, which the app does not read.‬`;
     }
     return `Merging changes ${path}, which the app does not read.`;
+  }
+  function projectFilesMergePanelAdd(input2) {
+    const panel = input2.panel;
+    const project = input2.project;
+    switch (currentLanguage()) {
+      case "ar":
+        return `الدمج يضيف اللوحة ${panel} إلى ${project} وهي متوقفة.`;
+      case "de":
+        return `Das Zusammenführen fügt ${project} das Panel ${panel} hinzu, ausgeschaltet.`;
+      case "es":
+        return `Fusionar añade el panel ${panel} a ${project}, desactivado.`;
+      case "fr":
+        return `La fusion ajoute le panneau ${panel} à ${project}, désactivé.`;
+      case "ja":
+        return `マージするとパネル「${panel}」がオフの状態で ${project} に追加されます。`;
+      case "ko":
+        return `병합하면 패널 ${panel}이(가) 꺼진 상태로 ${project}에 추가돼요.`;
+      case "pl":
+        return `Scalenie dodaje panel ${panel} do projektu ${project}, wyłączony.`;
+      case "pt-BR":
+        return `Mesclar adiciona o painel ${panel} a ${project}, desativado.`;
+      case "ru":
+        return `Слияние добавит панель ${panel} в проект ${project} в выключенном состоянии.`;
+      case "vi":
+        return `Gộp sẽ thêm bảng ${panel} vào ${project} ở trạng thái tắt.`;
+      case "zh-Hans":
+        return `合并会把面板“${panel}”添加到 ${project}，并保持关闭。`;
+      case "zh-Hant":
+        return `合併會把面板「${panel}」加入 ${project}，並維持關閉。`;
+      case "en-XA":
+        return `[Ṁéŕĝîñĝ áððš ţĥé ${panel} þáñéļ ţö ${project}; îţ áŕŕîṽéš öƒƒ. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Merging adds the ‬${panel}‮ panel to ‬${project}‮; it arrives off.‬`;
+    }
+    return `Merging adds the ${panel} panel to ${project}; it arrives off.`;
+  }
+  function projectFilesMergePanelAddHere(input2) {
+    const panel = input2.panel;
+    switch (currentLanguage()) {
+      case "ar":
+        return `الدمج يضيف اللوحة ${panel} إلى هذا المشروع وهي متوقفة.`;
+      case "de":
+        return `Das Zusammenführen fügt diesem Projekt das Panel ${panel} hinzu, ausgeschaltet.`;
+      case "es":
+        return `Fusionar añade el panel ${panel} a este proyecto, desactivado.`;
+      case "fr":
+        return `La fusion ajoute le panneau ${panel} à ce projet, désactivé.`;
+      case "ja":
+        return `マージするとパネル「${panel}」がオフの状態でこのプロジェクトに追加されます。`;
+      case "ko":
+        return `병합하면 패널 ${panel}이(가) 꺼진 상태로 이 프로젝트에 추가돼요.`;
+      case "pl":
+        return `Scalenie dodaje panel ${panel} do tego projektu, wyłączony.`;
+      case "pt-BR":
+        return `Mesclar adiciona o painel ${panel} a este projeto, desativado.`;
+      case "ru":
+        return `Слияние добавит панель ${panel} в этот проект в выключенном состоянии.`;
+      case "vi":
+        return `Gộp sẽ thêm bảng ${panel} vào dự án này ở trạng thái tắt.`;
+      case "zh-Hans":
+        return `合并会把面板“${panel}”添加到此项目，并保持关闭。`;
+      case "zh-Hant":
+        return `合併會把面板「${panel}」加入這個專案，並維持關閉。`;
+      case "en-XA":
+        return `[Ṁéŕĝîñĝ áððš ţĥé ${panel} þáñéļ ţö ţĥîš þŕöĵéçţ; îţ áŕŕîṽéš öƒƒ. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Merging adds the ‬${panel}‮ panel to this project; it arrives off.‬`;
+    }
+    return `Merging adds the ${panel} panel to this project; it arrives off.`;
+  }
+  function projectFilesMergePanelChange(input2) {
+    const panel = input2.panel;
+    switch (currentLanguage()) {
+      case "ar":
+        return `الدمج يغيّر اللوحة ${panel}؛ والنسخة التي تطلب أن تقرأ أو تفعل أكثر تنتظر سماحك.`;
+      case "de":
+        return `Das Zusammenführen ändert das Panel ${panel}; eine Version, die mehr lesen oder tun möchte, wartet auf dein Erlauben.`;
+      case "es":
+        return `Fusionar cambia el panel ${panel}; una versión que pide leer o hacer más espera a que la permitas.`;
+      case "fr":
+        return `La fusion modifie le panneau ${panel} ; une version qui demande à lire ou à faire davantage attend votre autorisation.`;
+      case "ja":
+        return `マージするとパネル「${panel}」が変わります。より多くの読み取りや操作を求めるバージョンは、あなたの許可を待ちます。`;
+      case "ko":
+        return `병합하면 패널 ${panel}이(가) 바뀌어요. 더 많이 읽거나 하려는 버전은 허용을 기다려요.`;
+      case "pl":
+        return `Scalenie zmienia panel ${panel}; wersja, która prosi o więcej odczytów lub działań, czeka na twoje zezwolenie.`;
+      case "pt-BR":
+        return `Mesclar altera o painel ${panel}; uma versão que pede para ler ou fazer mais espera você permitir.`;
+      case "ru":
+        return `Слияние изменит панель ${panel}; версия, которая просит читать или делать больше, ждёт вашего разрешения.`;
+      case "vi":
+        return `Gộp sẽ thay đổi bảng ${panel}; phiên bản xin đọc hoặc làm nhiều hơn sẽ chờ bạn cho phép.`;
+      case "zh-Hans":
+        return `合并会更改面板“${panel}”；要求读取或执行更多内容的版本会等待你允许。`;
+      case "zh-Hant":
+        return `合併會變更面板「${panel}」；要求讀取或執行更多內容的版本會等待你允許。`;
+      case "en-XA":
+        return `[Ṁéŕĝîñĝ çĥáñĝéš ţĥé ${panel} þáñéļ; á ṽéŕšîöñ ţĥáţ ášķš ţö ŕéáð öŕ ðö ɱöŕé ŵáîţš ƒöŕ ýöûŕ Åļļöŵ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Merging changes the ‬${panel}‮ panel; a version that asks to read or do more waits for your Allow.‬`;
+    }
+    return `Merging changes the ${panel} panel; a version that asks to read or do more waits for your Allow.`;
+  }
+  function projectFilesMergePanelRemove(input2) {
+    const panel = input2.panel;
+    switch (currentLanguage()) {
+      case "ar":
+        return `الدمج يزيل اللوحة ${panel}.`;
+      case "de":
+        return `Das Zusammenführen entfernt das Panel ${panel}.`;
+      case "es":
+        return `Fusionar quita el panel ${panel}.`;
+      case "fr":
+        return `La fusion retire le panneau ${panel}.`;
+      case "ja":
+        return `マージするとパネル「${panel}」が削除されます。`;
+      case "ko":
+        return `병합하면 패널 ${panel}이(가) 제거돼요.`;
+      case "pl":
+        return `Scalenie usuwa panel ${panel}.`;
+      case "pt-BR":
+        return `Mesclar remove o painel ${panel}.`;
+      case "ru":
+        return `Слияние удалит панель ${panel}.`;
+      case "vi":
+        return `Gộp sẽ gỡ bỏ bảng ${panel}.`;
+      case "zh-Hans":
+        return `合并会移除面板“${panel}”。`;
+      case "zh-Hant":
+        return `合併會移除面板「${panel}」。`;
+      case "en-XA":
+        return `[Ṁéŕĝîñĝ ŕéɱöṽéš ţĥé ${panel} þáñéļ. ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Merging removes the ‬${panel}‮ panel.‬`;
+    }
+    return `Merging removes the ${panel} panel.`;
   }
   function projectFilesMergePrompt(input2) {
     const rule = input2.rule;
@@ -113033,6 +113304,128 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${count} open tasks join ${project}, keys kept:`;
     }
   }
+  function projectsMovePanels(input2) {
+    const count = formatNumber(input2.count);
+    const project = input2.project;
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `تنتقل ${count} لوحة من ملفات المستودعات المنقولة إلى ${project} وهي متوقفة؛ أضف كلًّا منها هناك من جديد لعرضها.`;
+          case "one":
+            return `تنتقل ${count} لوحة من ملفات المستودعات المنقولة إلى ${project} وهي متوقفة؛ أضفها هناك من جديد لعرضها.`;
+          case "two":
+            return `تنتقل ${count} لوحتان من ملفات المستودعات المنقولة إلى ${project} وهما متوقفتان؛ أضف كلًّا منهما هناك من جديد لعرضها.`;
+          case "few":
+            return `تنتقل ${count} لوحات من ملفات المستودعات المنقولة إلى ${project} وهي متوقفة؛ أضف كلًّا منها هناك من جديد لعرضها.`;
+          case "many":
+            return `تنتقل ${count} لوحةً من ملفات المستودعات المنقولة إلى ${project} وهي متوقفة؛ أضف كلًّا منها هناك من جديد لعرضها.`;
+          default:
+            return `تنتقل ${count} لوحة من ملفات المستودعات المنقولة إلى ${project} وهي متوقفة؛ أضف كلًّا منها هناك من جديد لعرضها.`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} Panel aus den Dateien der verschobenen Repositorys kommt ausgeschaltet zu ${project}; füge es dort erneut hinzu, um es anzuzeigen.`;
+          default:
+            return `${count} Panels aus den Dateien der verschobenen Repositorys kommen ausgeschaltet zu ${project}; füge jedes dort erneut hinzu, um es anzuzeigen.`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} panel de los archivos de los repositorios que se mueven pasa a ${project} desactivado; vuelve a agregarlo allí para mostrarlo.`;
+          case "many":
+            return `${count} de paneles de los archivos de los repositorios que se mueven pasan a ${project} desactivados; vuelve a agregar cada uno allí para mostrarlo.`;
+          default:
+            return `${count} paneles de los archivos de los repositorios que se mueven pasan a ${project} desactivados; vuelve a agregar cada uno allí para mostrarlo.`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} panneau issu des fichiers des dépôts déplacés arrive dans ${project} désactivé ; ajoutez-le de nouveau là-bas pour l’afficher.`;
+          case "many":
+            return `${count} panneaux issus des fichiers des dépôts déplacés arrivent dans ${project} désactivés ; ajoutez chacun de nouveau là-bas pour l’afficher.`;
+          default:
+            return `${count} panneaux issus des fichiers des dépôts déplacés arrivent dans ${project} désactivés ; ajoutez chacun de nouveau là-bas pour l’afficher.`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `移動するリポジトリのファイルにあるパネル${count}件は、オフの状態で ${project} に入ります。表示するには、そちらでそれぞれもう一度追加してください。`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `옮기는 저장소의 파일에서 온 패널 ${count}개는 꺼진 채로 ${project}에 들어가요. 표시하려면 그곳에서 각각 다시 추가하세요.`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} panel z plików przenoszonych repozytoriów trafia do projektu ${project} jako wyłączony; aby go pokazać, dodaj go tam ponownie.`;
+          case "few":
+            return `${count} panele z plików przenoszonych repozytoriów trafiają do projektu ${project} jako wyłączone; aby je pokazać, dodaj tam każdy ponownie.`;
+          case "many":
+            return `${count} paneli z plików przenoszonych repozytoriów trafia do projektu ${project} jako wyłączone; aby je pokazać, dodaj tam każdy ponownie.`;
+          default:
+            return `${count} panelu z plików przenoszonych repozytoriów trafia do projektu ${project} jako wyłączone; aby je pokazać, dodaj tam każdy ponownie.`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} painel dos arquivos dos repositórios movidos chega a ${project} desativado; adicione-o de novo lá para mostrá-lo.`;
+          case "many":
+            return `${count} painéis dos arquivos dos repositórios movidos chegam a ${project} desativados; adicione cada um de novo lá para mostrá-lo.`;
+          default:
+            return `${count} painéis dos arquivos dos repositórios movidos chegam a ${project} desativados; adicione cada um de novo lá para mostrá-lo.`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} панель из файлов переносимых репозиториев попадёт в проект ${project} выключенной; чтобы показать её, добавьте её там снова.`;
+          case "few":
+            return `${count} панели из файлов переносимых репозиториев попадут в проект ${project} выключенными; чтобы показать каждую, добавьте её там снова.`;
+          case "many":
+            return `${count} панелей из файлов переносимых репозиториев попадут в проект ${project} выключенными; чтобы показать каждую, добавьте её там снова.`;
+          default:
+            return `${count} панели из файлов переносимых репозиториев попадут в проект ${project} выключенными; чтобы показать каждую, добавьте её там снова.`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} bảng từ tệp của các kho lưu trữ được chuyển sẽ đến ${project} ở trạng thái tắt; hãy thêm lại từng bảng ở đó để hiển thị.`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `所移入仓库的文件中有 ${count} 个面板，会以关闭状态进入 ${project}；要显示，请在那里逐一重新添加。`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `移入的存放庫檔案中有 ${count} 個面板，會以關閉狀態加入 ${project}；要顯示的話，請在那裡逐一重新加入。`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${count} þáñéļ ƒŕöɱ ţĥé ɱöṽîñĝ ŕéþöšîţöŕîéš' ƒîļéš áŕŕîṽéš îñ ${project} öƒƒ; áðð îţ áĝáîñ ţĥéŕé ţö šĥöŵ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+          default:
+            return `[${count} þáñéļš ƒŕöɱ ţĥé ɱöṽîñĝ ŕéþöšîţöŕîéš' ƒîļéš áŕŕîṽé îñ ${project} öƒƒ; áðð éáçĥ áĝáîñ ţĥéŕé ţö šĥöŵ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${count}‮ panel from the moving repositories' files arrives in ‬${project}‮ off; add it again there to show it.‬`;
+          default:
+            return `${count}‮ panels from the moving repositories' files arrive in ‬${project}‮ off; add each again there to show it.‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${count} panel from the moving repositories' files arrives in ${project} off; add it again there to show it.`;
+      default:
+        return `${count} panels from the moving repositories' files arrive in ${project} off; add each again there to show it.`;
+    }
+  }
   function projectsMoveRunbooks(input2) {
     const count = formatNumber(input2.count);
     const project = input2.project;
@@ -114094,6 +114487,127 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Its folder is still in your projects folder, so adding it links that folder instead of cloning a second copy.‬`;
     }
     return `Its folder is still in your projects folder, so adding it links that folder instead of cloning a second copy.`;
+  }
+  function projectsSetupPanels(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `تجلب ملفاته ${count} لوحة تصل متوقفة؛ شغّل كلًّا منها من الإعدادات، اللوحات.`;
+          case "one":
+            return `تجلب ملفاته ${count} لوحة تصل متوقفة؛ شغّلها من الإعدادات، اللوحات.`;
+          case "two":
+            return `تجلب ملفاته ${count} لوحتين تصلان متوقفتين؛ شغّل كلًّا منهما من الإعدادات، اللوحات.`;
+          case "few":
+            return `تجلب ملفاته ${count} لوحات تصل متوقفة؛ شغّل كلًّا منها من الإعدادات، اللوحات.`;
+          case "many":
+            return `تجلب ملفاته ${count} لوحةً تصل متوقفة؛ شغّل كلًّا منها من الإعدادات، اللوحات.`;
+          default:
+            return `تجلب ملفاته ${count} لوحة تصل متوقفة؛ شغّل كلًّا منها من الإعدادات، اللوحات.`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Seine Dateien bringen ${count} Panel mit, das ausgeschaltet ankommt; unter Einstellungen, Panels schaltest du es ein.`;
+          default:
+            return `Seine Dateien bringen ${count} Panels mit, die ausgeschaltet ankommen; unter Einstellungen, Panels schaltest du jedes ein.`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Sus archivos traen ${count} panel, que llega desactivado; actívalo en Configuración, Paneles.`;
+          case "many":
+            return `Sus archivos traen ${count} de paneles, que llegan desactivados; activa cada uno en Configuración, Paneles.`;
+          default:
+            return `Sus archivos traen ${count} paneles, que llegan desactivados; activa cada uno en Configuración, Paneles.`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Ses fichiers apportent ${count} panneau, qui arrive désactivé ; activez-le dans Réglages, Panneaux.`;
+          case "many":
+            return `Ses fichiers apportent ${count} panneaux, qui arrivent désactivés ; activez chacun dans Réglages, Panneaux.`;
+          default:
+            return `Ses fichiers apportent ${count} panneaux, qui arrivent désactivés ; activez chacun dans Réglages, Panneaux.`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `このファイルからパネルが${count}件加わり、オフの状態で届きます。設定のパネルでそれぞれオンにできます。`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `파일에 패널 ${count}개가 들어 있고, 꺼진 채로 들어와요. 설정, 패널에서 각각 켤 수 있어요.`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Jego pliki zawierają ${count} panel, który przychodzi wyłączony; włącz go w sekcji Ustawienia → Panele.`;
+          case "few":
+            return `Jego pliki zawierają ${count} panele, które przychodzą wyłączone; włącz każdy w sekcji Ustawienia → Panele.`;
+          case "many":
+            return `Jego pliki zawierają ${count} paneli, które przychodzą wyłączone; włącz każdy w sekcji Ustawienia → Panele.`;
+          default:
+            return `Jego pliki zawierają ${count} panelu, które przychodzą wyłączone; włącz każdy w sekcji Ustawienia → Panele.`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Os arquivos dele trazem ${count} painel, que chega desativado; ative-o em Ajustes, Painéis.`;
+          case "many":
+            return `Os arquivos dele trazem ${count} painéis, que chegam desativados; ative cada um em Ajustes, Painéis.`;
+          default:
+            return `Os arquivos dele trazem ${count} painéis, que chegam desativados; ative cada um em Ajustes, Painéis.`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `В его файлах есть ${count} панель. Она появится выключенной; включить её можно в Настройках, в разделе «Панели».`;
+          case "few":
+            return `В его файлах есть ${count} панели. Они появятся выключенными; включить каждую можно в Настройках, в разделе «Панели».`;
+          case "many":
+            return `В его файлах есть ${count} панелей. Они появятся выключенными; включить каждую можно в Настройках, в разделе «Панели».`;
+          default:
+            return `В его файлах есть ${count} панели. Они появятся выключенными; включить каждую можно в Настройках, в разделе «Панели».`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `Các tệp của nó có ${count} bảng, ban đầu ở trạng thái tắt; bạn có thể bật từng bảng trong Cài đặt → Bảng.`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `它的文件带有 ${count} 个面板，进入时处于关闭状态；可在“设置”→“面板”中逐一开启。`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `它的檔案帶有 ${count} 個面板，加入時處於關閉狀態；可在「設定」→「面板」中逐一開啟。`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[Îţš ƒîļéš ƀŕîñĝ ${count} þáñéļ, ŵĥîçĥ áŕŕîṽéš öƒƒ; Šéţţîñĝš, Þáñéļš ţûŕñš îţ öñ. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+          default:
+            return `[Îţš ƒîļéš ƀŕîñĝ ${count} þáñéļš, ŵĥîçĥ áŕŕîṽé öƒƒ; Šéţţîñĝš, Þáñéļš ţûŕñš éáçĥ öñ. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `‮Its files bring ‬${count}‮ panel, which arrives off; Settings, Panels turns it on.‬`;
+          default:
+            return `‮Its files bring ‬${count}‮ panels, which arrive off; Settings, Panels turns each on.‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `Its files bring ${count} panel, which arrives off; Settings, Panels turns it on.`;
+      default:
+        return `Its files bring ${count} panels, which arrive off; Settings, Panels turns each on.`;
+    }
   }
   function projectsSetupRunbooks(input2) {
     const count = formatNumber(input2.count);
@@ -180821,6 +181335,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${count} not in use`;
   }
+  function settingsOffPanelFromProject(input2) {
+    const project = input2.project;
+    switch (currentLanguage()) {
+      case "ar":
+        return `من ${project}`;
+      case "de":
+        return `Aus ${project}`;
+      case "es":
+        return `De ${project}`;
+      case "fr":
+        return `De ${project}`;
+      case "ja":
+        return `${project} から`;
+      case "ko":
+        return `${project}에서`;
+      case "pl":
+        return `Z ${project}`;
+      case "pt-BR":
+        return `De ${project}`;
+      case "ru":
+        return `Из ${project}`;
+      case "vi":
+        return `Từ ${project}`;
+      case "zh-Hans":
+        return `来自 ${project}`;
+      case "zh-Hant":
+        return `來自 ${project}`;
+      case "en-XA":
+        return `[Ƒŕöɱ ${project} ~~]`;
+      case "ar-XB":
+        return `‮From ‬${project}`;
+    }
+    return `From ${project}`;
+  }
   function settingsOutsideDataDelete(input2) {
     const what = input2.what;
     switch (currentLanguage()) {
@@ -181650,6 +182198,107 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Off for the project filter‬`;
     }
     return `Off for the project filter`;
+  }
+  function settingsPanelsProjectMore(input2) {
+    const commit = input2.commit;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تغيّر مجلدها عند الإيداع ${commit} وصارت تطلب أن تقرأ أو تفعل أكثر. تبقى النسخة التي أضفتها معروضة حتى تسمح بهذه.`;
+      case "de":
+        return `Sein Ordner hat sich bei ${commit} geändert und möchte jetzt mehr lesen oder tun. Die Version, die du hinzugefügt hast, wird angezeigt, bis du diese erlaubst.`;
+      case "es":
+        return `Su carpeta cambió en ${commit} y ahora pide leer o hacer más. La versión que agregaste se muestra hasta que permitas esta.`;
+      case "fr":
+        return `Son dossier a changé au commit ${commit} et demande maintenant à lire ou à faire davantage. La version que vous avez ajoutée s’affiche jusqu’à ce que vous autorisiez celle-ci.`;
+      case "ja":
+        return `コミット ${commit} でフォルダが変わり、より多くの読み取りや操作を求めています。これを許可するまで、追加したバージョンが表示されます。`;
+      case "ko":
+        return `커밋 ${commit}에서 폴더가 바뀌어 이제 더 많이 읽거나 하려고 해요. 이 버전을 허용할 때까지 추가한 버전이 보여요.`;
+      case "pl":
+        return `Jego folder zmienił się w wersji ${commit} i teraz prosi o więcej odczytów lub działań. Dodana przez ciebie wersja jest pokazywana, dopóki nie zezwolisz na tę.`;
+      case "pt-BR":
+        return `A pasta dele mudou no commit ${commit} e agora pede para ler ou fazer mais. A versão que você adicionou aparece até você permitir esta.`;
+      case "ru":
+        return `Его папка изменилась на коммите ${commit} и теперь просит читать или делать больше. Добавленная вами версия показывается, пока вы не разрешите эту.`;
+      case "vi":
+        return `Thư mục của bảng này đã thay đổi tại ${commit} và giờ xin đọc hoặc làm nhiều hơn. Phiên bản bạn đã thêm vẫn hiển thị cho đến khi bạn cho phép phiên bản này.`;
+      case "zh-Hans":
+        return `它的文件夹在提交 ${commit} 中被更改，现在要求读取或执行更多内容。在你允许此版本之前，仍显示你添加的版本。`;
+      case "zh-Hant":
+        return `它的資料夾在提交 ${commit} 中被變更，現在要求讀取或執行更多內容。在你允許這個版本之前，仍會顯示你加入的版本。`;
+      case "en-XA":
+        return `[Îţš ƒöļðéŕ çĥáñĝéð áţ ${commit} áñð ñöŵ ášķš ţö ŕéáð öŕ ðö ɱöŕé. Ţĥé ṽéŕšîöñ ýöû áððéð šĥöŵš ûñţîļ ýöû áļļöŵ ţĥîš öñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Its folder changed at ‬${commit}‮ and now asks to read or do more. The version you added shows until you allow this one.‬`;
+    }
+    return `Its folder changed at ${commit} and now asks to read or do more. The version you added shows until you allow this one.`;
+  }
+  function settingsPanelsProjectPolicy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `غير معروضة: أوقفت مؤسستك ما تجلبه ملفات مشاريعك نفسها.`;
+      case "de":
+        return `Nicht angezeigt: Deine Organisation hat ausgeschaltet, was die eigenen Dateien deiner Projekte mitbringen.`;
+      case "es":
+        return `No se muestran: tu organización desactivó lo que traen los propios archivos de tus proyectos.`;
+      case "fr":
+        return `Non affichés : votre organisation a désactivé ce qu’apportent les propres fichiers de vos projets.`;
+      case "ja":
+        return `表示されません。組織がプロジェクト自身のファイルから届くものをオフにしています。`;
+      case "ko":
+        return `표시 안 함: 조직이 프로젝트 자체 파일에서 오는 항목을 껐어요.`;
+      case "pl":
+        return `Niepokazywane: twoja organizacja wyłączyła to, co przynoszą własne pliki twoich projektów.`;
+      case "pt-BR":
+        return `Não mostrados: sua organização desativou o que os próprios arquivos dos seus projetos trazem.`;
+      case "ru":
+        return `Не показываются: ваша организация отключила то, что приносят собственные файлы ваших проектов.`;
+      case "vi":
+        return `Không hiển thị: tổ chức của bạn đã tắt những gì chính tệp của các dự án của bạn mang đến.`;
+      case "zh-Hans":
+        return `不显示：你的组织关闭了来自你项目自身文件的内容。`;
+      case "zh-Hant":
+        return `不顯示：你的組織關閉了來自你專案本身檔案的內容。`;
+      case "en-XA":
+        return `[Ñöţ šĥöŵñ: ýöûŕ öŕĝáñîžáţîöñ ţûŕñéð öƒƒ ŵĥáţ ýöûŕ þŕöĵéçţš' öŵñ ƒîļéš ƀŕîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Not shown: your organization turned off what your projects' own files bring.‬`;
+    }
+    return `Not shown: your organization turned off what your projects' own files bring.`;
+  }
+  function settingsPanelsProjectWaiting(input2) {
+    const commit = input2.commit;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تغيّر مجلدها عند الإيداع ${commit} في تغيير لم تدمجه أنت. تبقى النسخة التي أضفتها معروضة حتى تطبّق هذا التغيير.`;
+      case "de":
+        return `Sein Ordner hat sich bei ${commit} in einer Änderung geändert, die du nicht zusammengeführt hast. Die Version, die du hinzugefügt hast, wird angezeigt, bis du diese Änderung übernimmst.`;
+      case "es":
+        return `Su carpeta cambió en ${commit} con un cambio que no fusionaste tú. La versión que agregaste se muestra hasta que apliques este cambio.`;
+      case "fr":
+        return `Son dossier a changé au commit ${commit}, dans une modification que vous n’avez pas fusionnée. La version que vous avez ajoutée s’affiche jusqu’à ce que vous appliquiez cette modification.`;
+      case "ja":
+        return `あなたがマージしていない変更で、コミット ${commit} でフォルダが変わりました。この変更を適用するまで、追加したバージョンが表示されます。`;
+      case "ko":
+        return `직접 병합하지 않은 변경으로 커밋 ${commit}에서 폴더가 바뀌었어요. 이 변경을 적용할 때까지 추가한 버전이 보여요.`;
+      case "pl":
+        return `Jego folder zmienił się w wersji ${commit}, w zmianie scalonej bez twojego udziału. Dodana przez ciebie wersja jest pokazywana, dopóki nie zastosujesz tej zmiany.`;
+      case "pt-BR":
+        return `A pasta dele mudou no commit ${commit}, em uma alteração que você não mesclou. A versão que você adicionou aparece até você aplicar esta alteração.`;
+      case "ru":
+        return `Его папка изменилась на коммите ${commit} в изменении, которое вы не сливали. Добавленная вами версия показывается, пока вы не примените это изменение.`;
+      case "vi":
+        return `Thư mục của bảng này đã thay đổi tại ${commit} trong một thay đổi bạn chưa gộp. Phiên bản bạn đã thêm vẫn hiển thị cho đến khi bạn áp dụng thay đổi này.`;
+      case "zh-Hans":
+        return `它的文件夹在提交 ${commit} 中被更改，该更改不是你合并的。在你应用此更改之前，仍显示你添加的版本。`;
+      case "zh-Hant":
+        return `它的資料夾在提交 ${commit} 中被變更，這項變更不是你合併的。在你套用這項變更之前，仍會顯示你加入的版本。`;
+      case "en-XA":
+        return `[Îţš ƒöļðéŕ çĥáñĝéð áţ ${commit} îñ á çĥáñĝé ýöû ðîð ñöţ ɱéŕĝé. Ţĥé ṽéŕšîöñ ýöû áððéð šĥöŵš ûñţîļ ýöû áþþļý ţĥîš çĥáñĝé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Its folder changed at ‬${commit}‮ in a change you did not merge. The version you added shows until you apply this change.‬`;
+    }
+    return `Its folder changed at ${commit} in a change you did not merge. The version you added shows until you apply this change.`;
   }
   function settingsPanelsProjects() {
     switch (currentLanguage()) {
@@ -198838,6 +199487,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Its add card is waiting for your answer.`;
   }
+  function settingsRunbooksProjectAsksMore(input2) {
+    const commit = input2.commit;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تطلب لوحاته عند ${commit} أن تقرأ أو تفعل أكثر مما وافقت عليه. تبقى النسخة التي أضفتها تعمل حتى تسمح بها.`;
+      case "de":
+        return `Seine Panels bei ${commit} möchten mehr lesen oder tun, als du erlaubt hast. Die Version, die du hinzugefügt hast, gilt weiter, bis du sie erlaubst.`;
+      case "es":
+        return `Sus paneles en ${commit} piden leer o hacer más de lo que aceptaste. La versión que añadiste sigue en uso hasta que los permitas.`;
+      case "fr":
+        return `Ses panneaux à ${commit} demandent à lire ou à faire plus que ce que vous avez accepté. La version que vous avez ajoutée reste en service jusqu’à ce que vous les autorisiez.`;
+      case "ja":
+        return `${commit} のパネルが、同意した範囲より多くの読み取りや操作を求めています。許可するまで、追加したバージョンが使われます。`;
+      case "ko":
+        return `${commit}의 패널이 동의한 것보다 더 많이 읽거나 하려고 합니다. 허용할 때까지 추가한 버전이 계속 쓰입니다.`;
+      case "pl":
+        return `Jego panele w ${commit} proszą o więcej odczytów lub działań, niż zgoda obejmuje. Dodana przez ciebie wersja działa, dopóki na nie nie zezwolisz.`;
+      case "pt-BR":
+        return `Os painéis dele em ${commit} pedem para ler ou fazer mais do que você aceitou. A versão que você adicionou continua valendo até você permitir.`;
+      case "ru":
+        return `Его панели в ${commit} просят читать или делать больше, чем вы согласились. Добавленная вами версия работает, пока вы их не разрешите.`;
+      case "vi":
+        return `Các bảng của nó tại ${commit} muốn đọc hoặc làm nhiều hơn những gì bạn đã đồng ý. Phiên bản bạn đã thêm vẫn được dùng cho đến khi bạn cho phép.`;
+      case "zh-Hans":
+        return `它在 ${commit} 的面板要求读取或执行超出你同意范围的内容。在你允许之前，仍使用你添加的版本。`;
+      case "zh-Hant":
+        return `它在 ${commit} 的面板要求讀取或執行超出你同意範圍的內容。在你允許之前，仍使用你新增的版本。`;
+      case "en-XA":
+        return `[Îţš þáñéļš áţ ${commit} ášķ ţö ŕéáð öŕ ðö ɱöŕé ţĥáñ ýöû áĝŕééð ţö. Ţĥé ṽéŕšîöñ ýöû áððéð šéŕṽéš ûñţîļ ýöû áļļöŵ ţĥéɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Its panels at ‬${commit}‮ ask to read or do more than you agreed to. The version you added serves until you allow them.‬`;
+    }
+    return `Its panels at ${commit} ask to read or do more than you agreed to. The version you added serves until you allow them.`;
+  }
   function settingsRunbooksProjectBehind(input2) {
     const computer = input2.computer;
     switch (currentLanguage()) {
@@ -199013,35 +199696,35 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const panels = input2.panels;
     switch (currentLanguage()) {
       case "ar":
-        return `يذكر اللوحات ${panels}، ولا يعرضها دليل تشغيل المشروع بعد.`;
+        return `تعرض اللوحات ${panels} في هذا المشروع ما دامت مفعّلة.`;
       case "de":
-        return `Er nennt die Panels ${panels}, die ein Leitfaden aus einem Projekt noch nicht zeigt.`;
+        return `Er zeigt die Panels ${panels} in diesem Projekt, solange er eingeschaltet ist.`;
       case "es":
-        return `Indica los paneles ${panels}, que un manual de proyecto todavía no muestra.`;
+        return `Muestra los paneles ${panels} en este proyecto mientras está activado.`;
       case "fr":
-        return `Elle indique les panneaux ${panels}, qu’une procédure de projet n’affiche pas encore.`;
+        return `Elle affiche les panneaux ${panels} dans ce projet tant qu’elle est activée.`;
       case "ja":
-        return `パネル ${panels} を挙げていますが、プロジェクトのランブックではまだ表示されません。`;
+        return `オンの間、このプロジェクトでパネル ${panels} を表示します。`;
       case "ko":
-        return `적어 둔 패널 ${panels}은(는) 프로젝트의 런북에서는 아직 보이지 않아요.`;
+        return `켜져 있는 동안 이 프로젝트에서 패널 ${panels}을(를) 보여 줘요.`;
       case "pl":
-        return `Wymienia panele ${panels}, których procedura projektu jeszcze nie pokazuje.`;
+        return `Pokazuje panele ${panels} w tym projekcie, dopóki jest włączona.`;
       case "pt-BR":
-        return `Ele nomeia os painéis ${panels}, que um manual de projeto ainda não mostra.`;
+        return `Ele mostra os painéis ${panels} neste projeto enquanto está ativado.`;
       case "ru":
-        return `В нём указаны панели ${panels}, которые руководство из проекта пока не показывает.`;
+        return `Пока оно включено, оно показывает панели ${panels} в этом проекте.`;
       case "vi":
-        return `Quy trình này liệt kê các bảng ${panels}, nhưng quy trình của dự án chưa hiển thị được bảng.`;
+        return `Quy trình này hiển thị các bảng ${panels} trong dự án này khi đang bật.`;
       case "zh-Hans":
-        return `它列出了面板 ${panels}，但项目的操作手册暂时还不会显示面板。`;
+        return `开启时，它会在此项目中显示面板 ${panels}。`;
       case "zh-Hant":
-        return `它列出了面板 ${panels}，但專案的作業手冊目前還不會顯示面板。`;
+        return `開啟時，它會在這個專案中顯示面板 ${panels}。`;
       case "en-XA":
-        return `[Îţ ļîšţš ţĥé þáñéļš ${panels}, ŵĥîçĥ á þŕöĵéçţ'š ŕûñƀööķ ðöéš ñöţ šĥöŵ ýéţ. ~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îţ šĥöŵš ţĥé þáñéļš ${panels} îñ ţĥîš þŕöĵéçţ ŵĥîļé îţ îš öñ. ~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮It lists the panels ‬${panels}‮, which a project's runbook does not show yet.‬`;
+        return `‮It shows the panels ‬${panels}‮ in this project while it is on.‬`;
     }
-    return `It lists the panels ${panels}, which a project's runbook does not show yet.`;
+    return `It shows the panels ${panels} in this project while it is on.`;
   }
   function settingsRunbooksProjectPolicy() {
     switch (currentLanguage()) {
@@ -256735,6 +257418,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     noticeAskInProject,
     noticeReadyToMerge,
     noticeReply,
+    panelAllow,
+    panelAsksMore,
     panelBackgroundExited,
     panelBackgroundPaused,
     panelBackgroundStopped,
@@ -256841,6 +257526,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     panelMarkDeclined,
     panelMarkDetails,
     panelMarkFailing,
+    panelMarkMore,
     panelMarkPaused,
     panelMarkStopped,
     panelMountFailed,
@@ -257001,6 +257687,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     projectFilesFaultUnknownKey,
     projectFilesFaultUnpaired,
     projectFilesFaultsTitle,
+    projectFilesHeldPanel,
     projectFilesHeldRule,
     projectFilesHeldRunbook,
     projectFilesHeldSettings,
@@ -257011,6 +257698,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     projectFilesMergeChecksOn,
     projectFilesMergeChecksRemoved,
     projectFilesMergeOther,
+    projectFilesMergePanelAdd,
+    projectFilesMergePanelAddHere,
+    projectFilesMergePanelChange,
+    projectFilesMergePanelRemove,
     projectFilesMergePrompt,
     projectFilesMergeRemove,
     projectFilesMergeRigor,
@@ -257073,6 +257764,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     projectsMoveNoTask,
     projectsMoveNotNow,
     projectsMoveOpenTasks,
+    projectsMovePanels,
     projectsMoveRunbooks,
     projectsMoveTitleInto,
     projectsMoveTitleOwn,
@@ -257097,6 +257789,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     projectsSetupDeliveryLocalOnly,
     projectsSetupDeliveryQueuePr,
     projectsSetupLeftFolder,
+    projectsSetupPanels,
     projectsSetupRunbooks,
     projectsSetupWorkLead,
     projectsSetupWorkLeadInto,
@@ -258933,6 +259626,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsModelsSummaryDecisionsUnanswered,
     settingsModelsSummaryNew,
     settingsModelsSummaryNotInUse,
+    settingsOffPanelFromProject,
     settingsOutsideDataDelete,
     settingsOutsideDataDeleteButton,
     settingsOutsideDataDescription,
@@ -258958,6 +259652,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsPanelsNothing,
     settingsPanelsOffIn,
     settingsPanelsOffInFilter,
+    settingsPanelsProjectMore,
+    settingsPanelsProjectPolicy,
+    settingsPanelsProjectWaiting,
     settingsPanelsProjects,
     settingsPanelsProjectsLegend,
     settingsPanelsProjectsOf,
@@ -259427,6 +260124,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsRunbooksPanels,
     settingsRunbooksPersonalPolicy,
     settingsRunbooksProjectAsking,
+    settingsRunbooksProjectAsksMore,
     settingsRunbooksProjectBehind,
     settingsRunbooksProjectFileAdded,
     settingsRunbooksProjectFileChanged,
@@ -263606,6 +264304,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "noticeAskInProject": ["ask", "project"],
     "noticeReadyToMerge": [],
     "noticeReply": [],
+    "panelAllow": [],
+    "panelAsksMore": ["project"],
     "panelBackgroundExited": [],
     "panelBackgroundPaused": [],
     "panelBackgroundStopped": [],
@@ -263712,6 +264412,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panelMarkDeclined": ["place"],
     "panelMarkDetails": ["title"],
     "panelMarkFailing": ["time"],
+    "panelMarkMore": [],
     "panelMarkPaused": [],
     "panelMarkStopped": [],
     "panelMountFailed": [],
@@ -263872,6 +264573,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "projectFilesFaultUnknownKey": ["key", "path"],
     "projectFilesFaultUnpaired": ["missing", "path"],
     "projectFilesFaultsTitle": ["commit"],
+    "projectFilesHeldPanel": ["panel"],
     "projectFilesHeldRule": ["rule"],
     "projectFilesHeldRunbook": ["runbook"],
     "projectFilesHeldSettings": [],
@@ -263882,6 +264584,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "projectFilesMergeChecksOn": [],
     "projectFilesMergeChecksRemoved": [],
     "projectFilesMergeOther": ["path"],
+    "projectFilesMergePanelAdd": ["panel", "project"],
+    "projectFilesMergePanelAddHere": ["panel"],
+    "projectFilesMergePanelChange": ["panel"],
+    "projectFilesMergePanelRemove": ["panel"],
     "projectFilesMergePrompt": ["rule"],
     "projectFilesMergeRemove": ["rule"],
     "projectFilesMergeRigor": ["rigor"],
@@ -263944,6 +264650,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "projectsMoveNoTask": [],
     "projectsMoveNotNow": [],
     "projectsMoveOpenTasks": ["count", "project"],
+    "projectsMovePanels": ["count", "project"],
     "projectsMoveRunbooks": ["count", "project"],
     "projectsMoveTitleInto": ["project", "repositories"],
     "projectsMoveTitleOwn": ["repositories"],
@@ -263968,6 +264675,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "projectsSetupDeliveryLocalOnly": [],
     "projectsSetupDeliveryQueuePr": [],
     "projectsSetupLeftFolder": [],
+    "projectsSetupPanels": ["count"],
     "projectsSetupRunbooks": ["count"],
     "projectsSetupWorkLead": ["name"],
     "projectsSetupWorkLeadInto": ["key", "name", "project"],
@@ -265804,6 +266512,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsModelsSummaryDecisionsUnanswered": [],
     "settingsModelsSummaryNew": ["count"],
     "settingsModelsSummaryNotInUse": ["count"],
+    "settingsOffPanelFromProject": ["project"],
     "settingsOutsideDataDelete": ["what"],
     "settingsOutsideDataDeleteButton": [],
     "settingsOutsideDataDescription": ["computer", "days", "what"],
@@ -265829,6 +266538,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsPanelsNothing": [],
     "settingsPanelsOffIn": ["project"],
     "settingsPanelsOffInFilter": [],
+    "settingsPanelsProjectMore": ["commit"],
+    "settingsPanelsProjectPolicy": [],
+    "settingsPanelsProjectWaiting": ["commit"],
     "settingsPanelsProjects": [],
     "settingsPanelsProjectsLegend": ["title"],
     "settingsPanelsProjectsOf": ["title"],
@@ -266298,6 +267010,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsRunbooksPanels": ["panels"],
     "settingsRunbooksPersonalPolicy": [],
     "settingsRunbooksProjectAsking": [],
+    "settingsRunbooksProjectAsksMore": ["commit"],
     "settingsRunbooksProjectBehind": ["computer"],
     "settingsRunbooksProjectFileAdded": ["path"],
     "settingsRunbooksProjectFileChanged": ["path"],
@@ -277278,6 +277991,18 @@ ${FRAME_KEYBOARD_SCRIPT}
      * served as an added panel and leaves when that runbook is turned off.
      */
     runbook: string().min(1).max(100).optional(),
+    /**
+     * The project whose repository's own folder brings it (docs/project-files.md,
+     * "Panels"): it is served as an added panel, its project's name is `by`,
+     * and it leaves when it is turned off or its repository leaves the app.
+     */
+    project: strictObject({ id: string().max(100), name: string().max(100) }).optional(),
+    /**
+     * A newer version of a project's panel asks for more than the captain
+     * agreed to: the version agreed keeps drawing, and the status mark offers
+     * Allow, which puts up its add card.
+     */
+    asksMore: literal(true).optional(),
     title: string().min(1).max(40),
     sharedData: literal(true).optional(),
     placement: personalPlacementSchema,
@@ -287127,25 +287852,28 @@ ${startersHtml()}`;
       policyOff: literal(true).optional(),
       /** The built-in runbook it turns off for this project's tasks while it is on. */
       replaces: string().optional(),
-      /** The panel folders its manifest lists, which no project runbook shows yet. */
+      /** The panel folders its manifest lists, each shown while it is on (docs/project-files.md, "Panels"). */
       panels: array(string()).optional(),
       /**
-       * A change to its folder the captain did not merge, waiting for Apply
-       * while the version added keeps serving: each changed file with its text
-       * Before and After where it is text, or the folder's removal.
+       * A change to its folder the captain did not merge, or one that asks a
+       * panel for more, waiting while the version added keeps serving.
        */
-      waiting: strictObject({
-        commit: string(),
-        removed: literal(true).optional(),
-        files: array(
-          strictObject({
-            path: string(),
-            change: _enum(["add", "edit", "remove"]),
-            before: string().max(PROJECT_RUNBOOK_CHANGE_TEXT).optional(),
-            after: string().max(PROJECT_RUNBOOK_CHANGE_TEXT).optional()
-          })
-        ).max(PROJECT_RUNBOOK_CHANGED_FILES)
-      }).optional()
+      waiting: projectFolderWaitingSchema().optional()
+    });
+  }
+  function projectFolderWaitingSchema() {
+    return strictObject({
+      commit: string(),
+      removed: literal(true).optional(),
+      more: literal(true).optional(),
+      files: array(
+        strictObject({
+          path: string(),
+          change: _enum(["add", "edit", "remove"]),
+          before: string().max(PROJECT_RUNBOOK_CHANGE_TEXT).optional(),
+          after: string().max(PROJECT_RUNBOOK_CHANGE_TEXT).optional()
+        })
+      ).max(PROJECT_RUNBOOK_CHANGED_FILES)
     });
   }
   strictObject({

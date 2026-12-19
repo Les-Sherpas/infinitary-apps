@@ -1,4 +1,6 @@
 {
+  "panelAllow": "Permitir",
+  "panelAsksMore": "Una versión más reciente de {project} pide leer o hacer más. Este panel sigue mostrando la versión que agregaste hasta que permitas la nueva.",
   "panelBackgroundExited": "El trabajo en segundo plano de este panel se detuvo.",
   "panelBackgroundPaused": "El trabajo en segundo plano de este panel está en pausa: se hizo para una versión anterior de la app.",
   "panelBackgroundStopped": "El trabajo en segundo plano de este panel dejó de responder.",
@@ -115,6 +117,7 @@
   "panelMarkDeclined": "Elegiste Ahora no en {place}",
   "panelMarkDetails": "Sobre {title}",
   "panelMarkFailing": "Las lecturas en segundo plano fallan desde las {time}",
+  "panelMarkMore": "La versión nueva pide más",
   "panelMarkPaused": "Trabajo en segundo plano en pausa",
   "panelMarkStopped": "Trabajo en segundo plano detenido",
   "panelMountFailed": "No se pudo abrir este panel.",

@@ -46,6 +46,10 @@
     "plural": "count",
     "other": "{count} tác vụ đang mở gia nhập {project}, giữ nguyên mã:"
   },
+  "projectsMovePanels": {
+    "plural": "count",
+    "other": "{count} bảng từ tệp của các kho lưu trữ được chuyển sẽ đến {project} ở trạng thái tắt; hãy thêm lại từng bảng ở đó để hiển thị."
+  },
   "projectsMoveRunbooks": {
     "plural": "count",
     "other": "{count} quy trình từ tệp của các kho lưu trữ được chuyển sẽ đến {project} ở trạng thái tắt; hãy thêm lại từng quy trình ở đó để dùng."
@@ -79,6 +83,10 @@
   "projectsSetupDeliveryLocalOnly": "Gộp cục bộ",
   "projectsSetupDeliveryQueuePr": "Pull request theo lô",
   "projectsSetupLeftFolder": "Thư mục của kho vẫn còn trong thư mục dự án của bạn, nên việc thêm sẽ liên kết tới thư mục đó thay vì clone thêm một bản thứ hai.",
+  "projectsSetupPanels": {
+    "plural": "count",
+    "other": "Các tệp của nó có {count} bảng, ban đầu ở trạng thái tắt; bạn có thể bật từng bảng trong Cài đặt → Bảng."
+  },
   "projectsSetupRunbooks": {
     "plural": "count",
     "other": "Các tệp của nó có {count} quy trình, ban đầu ở trạng thái tắt; bạn có thể bật từng quy trình trong Cài đặt → Quy trình."

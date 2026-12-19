@@ -110,7 +110,10 @@ describe("a proposed folder", () => {
 describe("the setup card for a folder that brings runbooks", () => {
   const LINE = "Its files bring 2 runbooks, which arrive off; Settings, Runbooks turns each on.";
 
-  const bodyWith = async (runbooksIn: (path: string) => Promise<number>) => {
+  const bodyWith = async (
+    runbooksIn: (path: string) => Promise<number>,
+    panelsIn?: (path: string) => Promise<number>,
+  ) => {
     const home = scratchDir("infinitary-setup-home-");
     mkdirSync(join(home, "harbour"));
     const bodies: string[] = [];
@@ -126,6 +129,7 @@ describe("the setup card for a folder that brings runbooks", () => {
       broadcast: () => undefined,
       home,
       runbooksIn,
+      ...(panelsIn ? { panelsIn } : {}),
     });
     await setups.propose({ kind: "adopt", path: "~/harbour" });
     return bodies[0] ?? "";
@@ -138,6 +142,24 @@ describe("the setup card for a folder that brings runbooks", () => {
       await bodyWith(async () => {
         throw new Error("not a git repository");
       }),
+    ).not.toContain("Its files bring");
+  });
+
+  // INF-14675's approved plan, part 2: the same card counts the panels its `.infinitary/panels/` brings.
+  it("counts the panels it brings beside its runbooks", async () => {
+    const body = await bodyWith(
+      async () => 2,
+      async () => 1,
+    );
+    expect(body).toContain(LINE);
+    expect(body).toContain(
+      "Its files bring 1 panel, which arrives off; Settings, Panels turns it on.",
+    );
+    expect(
+      await bodyWith(
+        async () => 0,
+        async () => 0,
+      ),
     ).not.toContain("Its files bring");
   });
 });

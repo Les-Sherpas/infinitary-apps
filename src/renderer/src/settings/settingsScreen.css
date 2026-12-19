@@ -159,7 +159,8 @@
   gap: var(--space-3);
   border-block-start: 1px solid var(--line-1);
 }
-[data-off-panel-blocked] {
+[data-off-panel-blocked],
+[data-off-panel-project] {
   flex: none;
   font-size: var(--text-sm);
   color: var(--fg-3);

@@ -3025,6 +3025,8 @@
 "nowPanelTagsChooseProject" = "اختر مشروعًا لترى وسومه";
 "nowPanelTagsNoProject" = "لا يوجد مشروع له وسوم بعد";
 "nowPanelTagsNoneYet" = "ليس لدى %1$@ وسوم بعد";
+"panelAllow" = "سماح";
+"panelAsksMore" = "نسخة أحدث من %1$@ تطلب أن تقرأ أو تفعل أكثر. تبقى هذه اللوحة تعرض النسخة التي أضفتها حتى تسمح بالجديدة.";
 "panelBackgroundExited" = "توقف العمل الخلفي لهذه اللوحة.";
 "panelBackgroundPaused" = "العمل الخلفي لهذه اللوحة متوقف مؤقتًا: صُنعت لإصدار أقدم من التطبيق.";
 "panelBackgroundStopped" = "توقف العمل الخلفي لهذه اللوحة عن الاستجابة.";
@@ -3129,6 +3131,7 @@
 "panelMarkDeclined" = "اخترت «ليس الآن» على %1$@";
 "panelMarkDetails" = "حول %1$@";
 "panelMarkFailing" = "القراءات الخلفية تفشل منذ %1$@";
+"panelMarkMore" = "نسخة أحدث تطلب أكثر";
 "panelMarkPaused" = "العمل الخلفي متوقف مؤقتًا";
 "panelMarkStopped" = "توقف العمل الخلفي";
 "panelMountFailed" = "تعذّر فتح هذه اللوحة.";
@@ -4097,6 +4100,7 @@
 "projectFilesFaultUnknownKey" = "%2$@ فيه المفتاح %1$@، ولا يقبله ملف المشروع.";
 "projectFilesFaultUnpaired" = "%2$@ ليس بجانبه %1$@.";
 "projectFilesFaultsTitle" = "أخطاء في ملفات المشروع عند الإيداع %1$@";
+"projectFilesHeldPanel" = "تحتفظ اللوحة %1$@ بآخر نسخة أُضيفت.";
 "projectFilesHeldRule" = "تحتفظ القاعدة %1$@ بآخر نسخة طُبّقت.";
 "projectFilesHeldRunbook" = "يحتفظ دليل التشغيل %1$@ بآخر نسخة طُبّقت.";
 "projectFilesHeldSettings" = "تحتفظ الإعدادات بآخر نسخة طُبّقت.";
@@ -4107,6 +4111,10 @@
 "projectFilesMergeChecksOn" = "الدمج يفعّل طلب فحوصات طلبات السحب لهذا المستودع.";
 "projectFilesMergeChecksRemoved" = "الدمج يعيد «طلب فحوصات طلبات السحب» إلى القيمة المحفوظة في التطبيق.";
 "projectFilesMergeOther" = "الدمج يغيّر %1$@، ولا يقرؤه التطبيق.";
+"projectFilesMergePanelAdd" = "الدمج يضيف اللوحة %1$@ إلى %2$@ وهي متوقفة.";
+"projectFilesMergePanelAddHere" = "الدمج يضيف اللوحة %1$@ إلى هذا المشروع وهي متوقفة.";
+"projectFilesMergePanelChange" = "الدمج يغيّر اللوحة %1$@؛ والنسخة التي تطلب أن تقرأ أو تفعل أكثر تنتظر سماحك.";
+"projectFilesMergePanelRemove" = "الدمج يزيل اللوحة %1$@.";
 "projectFilesMergePrompt" = "الدمج يغيّر موجّه القاعدة %1$@.";
 "projectFilesMergeRemove" = "الدمج يزيل القاعدة %1$@.";
 "projectFilesMergeRigor" = "الدمج يضبط العناية لهذا المستودع على %1$@.";
@@ -5953,6 +5961,7 @@
 "settingsModelsSummaryDecisionsUnanswered" = "القرارات: بلا إجابة";
 "settingsModelsSummaryNew" = "جديدة: %1$@";
 "settingsModelsSummaryNotInUse" = "غير مستخدمة: %1$@";
+"settingsOffPanelFromProject" = "من %1$@";
 "settingsOutsideDataDelete" = "حذف %1$@";
 "settingsOutsideDataDeleteButton" = "حذف";
 "settingsOutsideDataDescription" = "يستبدل بملاحظة %3$@ الذي قرأه نائب القبطان وطاقمك، في كل محادثة محفوظة، على %1$@ وعلى الحواسيب التي تشغّل عملك. ويُزال أيضًا من تلقاء نفسه بعد %2$@ يومًا من قراءته.";
@@ -5978,6 +5987,9 @@
 "settingsPanelsNothing" = "لا شيء لعرضه الآن";
 "settingsPanelsOffIn" = "متوقفة في %1$@";
 "settingsPanelsOffInFilter" = "متوقفة بسبب عامل تصفية المشاريع";
+"settingsPanelsProjectMore" = "تغيّر مجلدها عند الإيداع %1$@ وصارت تطلب أن تقرأ أو تفعل أكثر. تبقى النسخة التي أضفتها معروضة حتى تسمح بهذه.";
+"settingsPanelsProjectPolicy" = "غير معروضة: أوقفت مؤسستك ما تجلبه ملفات مشاريعك نفسها.";
+"settingsPanelsProjectWaiting" = "تغيّر مجلدها عند الإيداع %1$@ في تغيير لم تدمجه أنت. تبقى النسخة التي أضفتها معروضة حتى تطبّق هذا التغيير.";
 "settingsPanelsProjects" = "المشاريع";
 "settingsPanelsProjectsLegend" = "إظهار %1$@ في";
 "settingsPanelsProjectsOf" = "المشاريع التي تظهر فيها %1$@";
@@ -6429,12 +6441,13 @@
 "settingsRunbooksPanels" = "أثناء تشغيله، يعرض %1$@ على أشرطتك.";
 "settingsRunbooksPersonalPolicy" = "غير مستخدم: أوقفت مؤسستك أدلة التشغيل الخاصة بك، بما فيها نسخك من أدلة التشغيل المضمّنة. يُستخدم دليل التشغيل المضمّن الذي استبدلته نسختك مكانها.";
 "settingsRunbooksProjectAsking" = "بطاقة إضافته بانتظار إجابتك.";
+"settingsRunbooksProjectAsksMore" = "تطلب لوحاته عند %1$@ أن تقرأ أو تفعل أكثر مما وافقت عليه. تبقى النسخة التي أضفتها تعمل حتى تسمح بها.";
 "settingsRunbooksProjectBehind" = "حدّث Infinitary على %1$@ قبل أن يشغّل هذه المهمة: فهي تستخدم دليل تشغيل من ملفات مشروعك، ولا يُخضعه للسياسة إلا إصدار أحدث.";
 "settingsRunbooksProjectFileAdded" = "أُضيف %1$@";
 "settingsRunbooksProjectFileChanged" = "تغيّر %1$@";
 "settingsRunbooksProjectFileRemoved" = "أُزيل %1$@";
 "settingsRunbooksProjectFrom" = "من %2$@ عند الإيداع %1$@";
-"settingsRunbooksProjectPanels" = "يذكر اللوحات %1$@، ولا يعرضها دليل تشغيل المشروع بعد.";
+"settingsRunbooksProjectPanels" = "تعرض اللوحات %1$@ في هذا المشروع ما دامت مفعّلة.";
 "settingsRunbooksProjectPolicy" = "غير مستخدم: أوقفت مؤسستك أدلة التشغيل الآتية من ملفات مشاريعك نفسها.";
 "settingsRunbooksProjectRemoved" = "أُزيل مجلده عند الإيداع %1$@ في تغيير لم تدمجه أنت. التطبيق يوقفه.";
 "settingsRunbooksProjectReplaces" = "ما دام قيد التشغيل، يكون %1$@ متوقفًا لمهام هذا المشروع.";

@@ -1,17 +1,19 @@
 ---
 source:
   start:
-    "ec02a4d38ce66744"
+    "387883508b51896f"
   "#the-folder":
-    "8639165e42da1f9f"
+    "3c560b0722f4484d"
   "#settings":
     "410f90d783108b00"
   "#automations":
     "1138c603a2a9f618"
   "#runbooks":
-    "0f2b1cdccc526b5d"
+    "d998c3272bc3872e"
+  "#panels":
+    "7966bc843c8f83d6"
   "#when-a-change-takes-effect":
-    "3fbb014e20151aa5"
+    "835bd4a6d485728e"
   "#what-stays-in-settings":
     "7f09783d1a143859"
   "#when-a-file-has-a-problem":
@@ -21,13 +23,13 @@ source:
   "#next":
     "d3a924d5333736bd"
 title: Arquivos do projeto
-description: Guarde as automações, os manuais e alguns dos ajustes de um repositório ao lado do código, numa pasta .infinitary, para que todos que trabalham nele os compartilhem.
+description: Guarde as automações, os manuais, os painéis e alguns dos ajustes de um repositório ao lado do código, numa pasta .infinitary, para que todos que trabalham nele os compartilhem.
 ---
 
-Um repositório pode guardar alguns dos próprios ajustes, as suas automações e os seus manuais ao lado do código, numa pasta `.infinitary` na raiz.
-Todos que adicionam o repositório ao Infinitary passam a compartilhar esses ajustes, automações e manuais, e uma mudança neles é revisada e mesclada como qualquer outra.
+Um repositório pode guardar alguns dos próprios ajustes, as suas automações, os seus manuais e os seus painéis ao lado do código, numa pasta `.infinitary` na raiz.
+Todos que adicionam o repositório ao Infinitary passam a compartilhar esses ajustes, automações, manuais e painéis, e uma mudança neles é revisada e mesclada como qualquer outra.
 O Infinitary lê a pasta só do branch padrão do repositório, então uma edição em outro branch, ou ainda sem commit, não muda nada.
-Um arquivo pode descrever um ajuste, uma automação ou um manual, mas nunca aprova nada por você: uma automação ou um manual novo espera você ativá-lo.
+Um arquivo pode descrever um ajuste, uma automação, um manual ou um painel, mas nunca aprova nada por você: uma automação, um manual ou um painel novo espera você ativá-lo.
 
 ## A pasta {#the-folder}
 
@@ -41,14 +43,19 @@ Um arquivo pode descrever um ajuste, uma automação ou um manual, mas nunca apr
     release/
       runbook.json
       firstmate.md
+  panels/
+    deploys/
+      manifest.json
+      panel.tsx
 ```
 
 - `settings.json` define os ajustes do próprio repositório.
 - Cada automação é um par de arquivos em `rules`: um arquivo `.json` com o nome e quando ela roda, e um arquivo `.md` com a mensagem.
 - Cada pasta em `runbooks` é um manual do projeto.
+- Cada pasta em `panels` é um painel do projeto.
 
 O Infinitary não lê nenhum outro arquivo da pasta e mostra o nome de qualquer outro arquivo que encontrar ali na página do projeto.
-Todo arquivo é opcional, e cada um fora de `runbooks` guarda no máximo 64 KB de texto.
+Todo arquivo é opcional, e cada um fora de `runbooks` e `panels` guarda no máximo 64 KB de texto.
 
 ## Ajustes {#settings}
 
@@ -132,11 +139,23 @@ Um repositório traz no máximo 20 manuais.
 
 Um manual de um repositório orienta só o próprio projeto, então o seu `runbook.json` não pode nomear `wakes`, `offers`, `startsOff`, `projects` nem `naming`.
 Ele pode nomear um manual incluído em `replaces`: enquanto o seu estiver ativado, esse manual incluído não orienta ninguém neste projeto, e continua orientando os seus outros projetos.
-Os painéis que ele nomeia ainda não aparecem.
+Os painéis que ele nomeia aparecem neste projeto enquanto o manual estiver ativado, e o cartão dele diz o que cada um lê e faz.
 
 Um manual novo chega desativado e não orienta ninguém.
 Ative-o em **Ajustes → Manuais**, em **Dos seus projetos**, e escolha **Adicionar** no cartão que nomeia o repositório, a versão, o que ele alcança e qualquer manual incluído que ele desativa.
 O Infinitary guarda uma cópia dessa versão, e só a cópia orienta alguém: o seu imediato e a tripulação das tarefas deste projeto.
+
+## Painéis {#panels}
+
+Cada pasta em `panels`, como `panels/deploys/`, é um painel do projeto em que o repositório está.
+Ela guarda um `manifest.json` e um `panel.tsx`, como qualquer painel adicionado, sem `name` nem `version`, já que o repositório é o autor dele e cada commit é uma versão.
+Uma pasta de painel não pode guardar um `server.ts`: um painel de um projeto não roda código próprio no Infinitary, e a pasta é nomeada na página do projeto.
+Um repositório traz no máximo 20 painéis, e o nome de uma pasta é feito de palavras em minúsculas unidas por hífens.
+
+Um painel novo chega desativado e não aparece em lugar nenhum.
+Ative-o em **Ajustes → Painéis**, em **Dos seus projetos**, e escolha **Adicionar** no cartão que nomeia o repositório, a versão e o que o painel lê, quais serviços ele alcança, se ele move tarefas e quais ajustes ele muda.
+O Infinitary guarda uma cópia dessa versão, mostra-a só neste projeto e mantém o que você aceitou.
+Veja [Painéis dos seus projetos](/pt-br/panels/#panels-from-your-projects) para saber como ele aparece.
 
 ## Quando uma mudança vale {#when-a-change-takes-effect}
 
@@ -147,7 +166,9 @@ O Infinitary guarda uma cópia dessa versão, e só a cópia orienta alguém: o 
   A página do projeto, ou a da automação, mostra **Antes**, **Depois** e **Aplicar**, e mantém o que você aprovou até você escolher **Aplicar**.
 - Quando você adiciona um repositório cuja pasta já define algo, os ajustes dele esperam por **Aplicar**, as automações chegam como rascunhos e os manuais chegam desativados.
 - Um manual segue a mesma regra: uma mudança esperando por você mostra cada arquivo alterado em **Dos seus projetos**, em **Ajustes → Manuais**, com **Antes**, **Depois** e **Aplicar**, e a versão que você adicionou continua orientando até você escolher **Aplicar**.
-- Mover um repositório para outro projeto desativa os manuais dele lá até você adicioná-los de novo, e remover o repositório os para na hora.
+- Um painel segue a mesma regra, desde que a nova versão não leia nem faça mais do que você aceitou.
+  Uma versão que pede mais nunca vale por uma mesclagem: a versão que você adicionou continua aparecendo, o ponto dela diz que uma versão mais nova pede mais, e **Permitir** ali ou em **Ajustes → Painéis** mostra o cartão de novo.
+- Mover um repositório para outro projeto desativa os manuais e os painéis dele lá até você adicioná-los de novo, e remover o repositório os para na hora e apaga os dados salvos dos painéis dele.
 
 Antes de você mesclar uma mudança na pasta, o cartão de mesclagem diz o que a mesclagem faz, como "A mesclagem define o cuidado deste repositório como Cuidadoso."
 

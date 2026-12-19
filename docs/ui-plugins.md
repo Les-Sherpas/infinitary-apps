@@ -488,6 +488,8 @@ The host stamps `source` (`yours` | `installed`) from the root it found the plug
 **Two roots, one scan** (item 2): `PersonalExtensions` scans `userData/plugins/<id>` from the `plugins` table (migration 43, `PluginRecords` its one writer: id, source, pinned version, installed-at, the consented capabilities).
 An added plugin is served only what the captain consented to: a tree on disk asking for anything else, or holding a `server.ts`, mounts nothing, with the reason named.
 A third root holds the panels of the runbooks that are on (`docs/runbooks.md`, "Panels"), checked the same way by `src/core/personal/framedPanels.ts`; an id either root above holds stays theirs, and the runbook's panel is named in the snapshot's `refused` list, which the window lists among its refused panels.
+The same root holds the panels of a project's own `.infinitary/panels/` folder and of the project runbooks the captain added (`docs/project-files.md`, "Panels"), each served from its kept copy only the grants agreed on its add card (`FramedGrants` `{ within }`): a kept copy asking for more is refused, never widened.
+Their shown id joins the folder's name and a mark of their repository and path there, and their store slice is keyed by repository and folder, so neither clashes with another root's; the snapshot names their `project`, and `asksMore` when a newer version waits for the captain's Allow (`inf:plugins:allow`).
 
 **Install by talking** (item 3): `install_plugin` (the first mate's 25th tool) -> `PluginInstaller` (`src/core/plugins/`): fetch as plain files (npm `pack --ignore-scripts`, git with hooks off, or a folder; links refused; pinned) -> `checkPluginTree`, the same check the scan runs (the manifest, no server code, the tidy-up's refusals, a compile for the frame realm) -> one host consent card (`card-plugin-<id>`, host ops `add-plugin` / `decline-plugin` only the captain's click on card chrome runs; only Don't add declines, while the minus keeps the staged offer pending) -> one feed line.
 Under the `allowedInstallSources` policy key (`docs/managed-policy.md`, "Install sources") the installer judges the source before it fetches and again at the Add it click, and refuses a place no entry allows with words naming the key and its entries.
@@ -496,7 +498,7 @@ The card's body is `panelConsentBody` (`src/core/plugins/consentWords.ts`): rows
 A top-level `runbook.json` instead takes guidance admission through the same installer and consent effects, and its card agrees to the panels the runbook lists, shown while it is on; `docs/runbooks.md` ("Panels") owns that contract.
 An added panel's update asks again only on a capability diff, while every runbook update asks again (`docs/runbooks.md`, "Adding from elsewhere"); `personalize remove` uninstalls an added panel, and answers that a runbook's panel goes with its runbook's switch.
 
-**One switch** (item 5): the `panels` preference and safe mode take back every root, runbook panels included, in the same tick.
+**One switch** (item 5): the `panels` preference and safe mode take back every root, runbook and project panels included, in the same tick.
 
 ### The frame realm (item 4)
 

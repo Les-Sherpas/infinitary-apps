@@ -3,6 +3,7 @@ import * as m from "@shared/i18n/messages.generated";
 import {
   PROJECT_SETTINGS_PATH,
   type ProjectFileFault,
+  panelFolderOf,
   ruleKeyOf,
   runbookFolderOf,
 } from "@shared/projectFiles";
@@ -112,7 +113,7 @@ function faultWords(fault: ProjectFileFault): string {
   }
 }
 
-/** What the faults hold back, once each: a rule by its key, or the settings. */
+/** What the faults hold back, once each: a rule by its key, the settings, a runbook or a panel. */
 function heldWords(faults: readonly ProjectFileFault[]): string[] {
   const words = new Set<string>();
   for (const fault of faults) {
@@ -121,7 +122,9 @@ function heldWords(faults: readonly ProjectFileFault[]): string[] {
     else if (fault.path === PROJECT_SETTINGS_PATH) words.add(m.projectFilesHeldSettings());
     else {
       const folder = runbookFolderOf(fault.path);
+      const panel = panelFolderOf(fault.path);
       if (folder) words.add(m.projectFilesHeldRunbook({ runbook: folder }));
+      else if (panel) words.add(m.projectFilesHeldPanel({ panel }));
     }
   }
   return [...words];

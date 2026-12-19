@@ -693,6 +693,7 @@ enum class PhonePanelRequest(val raw: String) {
     `knowledgeGraph`("inf:knowledge:graph"),
     `knowledgeRefs`("inf:knowledge:refs"),
     `knowledgeUses`("inf:knowledge:uses"),
+    `pluginsAllow`("inf:plugins:allow"),
     `pluginsAppPanelFiles`("inf:plugins:app-panel-files"),
     `pluginsAppPanels`("inf:plugins:app-panels"),
     `pluginsAskAgain`("inf:plugins:ask-again"),
@@ -731,7 +732,7 @@ enum class PhonePanelRequest(val raw: String) {
 
     val changes: Boolean
         get() = when (this) {
-            `pluginsAskAgain`, `pluginsAskFirstmate`, `pluginsDb`, `pluginsFetch`, `pluginsIntegrations`, `pluginsInvoke`, `pluginsRetry`, `pluginsSettingsChange`, `pluginsUpdate`, `taskPin`, `taskRun` -> true
+            `pluginsAllow`, `pluginsAskAgain`, `pluginsAskFirstmate`, `pluginsDb`, `pluginsFetch`, `pluginsIntegrations`, `pluginsInvoke`, `pluginsRetry`, `pluginsSettingsChange`, `pluginsUpdate`, `taskPin`, `taskRun` -> true
             else -> false
         }
 

@@ -3025,6 +3025,8 @@
 "nowPanelTagsChooseProject" = "프로젝트를 선택하면 태그가 표시됩니다";
 "nowPanelTagsNoProject" = "태그가 있는 프로젝트가 아직 없습니다";
 "nowPanelTagsNoneYet" = "%1$@에는 아직 태그가 없습니다";
+"panelAllow" = "허용";
+"panelAsksMore" = "%1$@의 새 버전이 더 많이 읽거나 하려고 해요. 새 버전을 허용할 때까지 이 패널은 추가한 버전을 계속 보여 줘요.";
 "panelBackgroundExited" = "이 패널의 백그라운드 작업이 멈췄어요.";
 "panelBackgroundPaused" = "이 패널의 백그라운드 작업이 일시 정지됐어요: 앱의 이전 버전용으로 만들어졌어요.";
 "panelBackgroundStopped" = "이 패널의 백그라운드 작업이 응답을 멈췄어요.";
@@ -3129,6 +3131,7 @@
 "panelMarkDeclined" = "%1$@에서 나중에를 골랐어요";
 "panelMarkDetails" = "%1$@ 정보";
 "panelMarkFailing" = "%1$@부터 백그라운드 읽기가 실패하고 있어요";
+"panelMarkMore" = "새 버전이 더 많은 권한을 요청해요";
 "panelMarkPaused" = "백그라운드 작업이 일시 정지됐어요";
 "panelMarkStopped" = "백그라운드 작업이 멈췄어요";
 "panelMountFailed" = "이 패널을 열 수 없었어요.";
@@ -4097,6 +4100,7 @@
 "projectFilesFaultUnknownKey" = "%2$@에 키 %1$@이(가) 있는데, 프로젝트 파일에서는 쓸 수 없어요.";
 "projectFilesFaultUnpaired" = "%2$@ 옆에 %1$@이(가) 없어요.";
 "projectFilesFaultsTitle" = "커밋 %1$@의 프로젝트 파일 문제";
+"projectFilesHeldPanel" = "패널 %1$@은(는) 마지막으로 추가한 버전을 유지해요.";
 "projectFilesHeldRule" = "규칙 %1$@은(는) 마지막으로 적용한 버전을 유지해요.";
 "projectFilesHeldRunbook" = "런북 %1$@은(는) 마지막으로 적용한 버전을 유지해요.";
 "projectFilesHeldSettings" = "설정은 마지막으로 적용한 버전을 유지해요.";
@@ -4107,6 +4111,10 @@
 "projectFilesMergeChecksOn" = "병합하면 이 저장소에서 끌어오기 요청 검사를 요구합니다.";
 "projectFilesMergeChecksRemoved" = "병합하면 '끌어오기 요청 검사 요구'가 앱에 저장된 값으로 돌아갑니다.";
 "projectFilesMergeOther" = "병합하면 %1$@이(가) 바뀌어요. 앱은 이 파일을 읽지 않아요.";
+"projectFilesMergePanelAdd" = "병합하면 패널 %1$@이(가) 꺼진 상태로 %2$@에 추가돼요.";
+"projectFilesMergePanelAddHere" = "병합하면 패널 %1$@이(가) 꺼진 상태로 이 프로젝트에 추가돼요.";
+"projectFilesMergePanelChange" = "병합하면 패널 %1$@이(가) 바뀌어요. 더 많이 읽거나 하려는 버전은 허용을 기다려요.";
+"projectFilesMergePanelRemove" = "병합하면 패널 %1$@이(가) 제거돼요.";
 "projectFilesMergePrompt" = "병합하면 규칙 %1$@의 프롬프트가 바뀌어요.";
 "projectFilesMergeRemove" = "병합하면 규칙 %1$@이(가) 제거돼요.";
 "projectFilesMergeRigor" = "병합하면 이 저장소의 주의 수준이 %1$@(으)로 설정됩니다.";
@@ -5953,6 +5961,7 @@
 "settingsModelsSummaryDecisionsUnanswered" = "결정: 답 없음";
 "settingsModelsSummaryNew" = "%1$@개 새로 추가됨";
 "settingsModelsSummaryNotInUse" = "%1$@개 사용 안 함";
+"settingsOffPanelFromProject" = "%1$@에서";
 "settingsOutsideDataDelete" = "%1$@ 삭제";
 "settingsOutsideDataDeleteButton" = "삭제";
 "settingsOutsideDataDescription" = "%1$@와 작업을 실행하는 컴퓨터의 저장된 모든 대화에서 일등항해사와 선원들이 읽은 %3$@를 메모로 바꿔요. 읽은 지 %2$@일이 지나면 저절로 지워지기도 해요.";
@@ -5978,6 +5987,9 @@
 "settingsPanelsNothing" = "지금은 보여 줄 것이 없어요";
 "settingsPanelsOffIn" = "%1$@에서 꺼짐";
 "settingsPanelsOffInFilter" = "프로젝트 필터로 꺼짐";
+"settingsPanelsProjectMore" = "커밋 %1$@에서 폴더가 바뀌어 이제 더 많이 읽거나 하려고 해요. 이 버전을 허용할 때까지 추가한 버전이 보여요.";
+"settingsPanelsProjectPolicy" = "표시 안 함: 조직이 프로젝트 자체 파일에서 오는 항목을 껐어요.";
+"settingsPanelsProjectWaiting" = "직접 병합하지 않은 변경으로 커밋 %1$@에서 폴더가 바뀌었어요. 이 변경을 적용할 때까지 추가한 버전이 보여요.";
 "settingsPanelsProjects" = "프로젝트";
 "settingsPanelsProjectsLegend" = "%1$@ 표시 범위";
 "settingsPanelsProjectsOf" = "%1$@이(가) 표시되는 프로젝트";
@@ -6431,12 +6443,13 @@
 "settingsRunbooksPanels" = "켜져 있는 동안 레일에 보여 주는 패널: %1$@";
 "settingsRunbooksPersonalPolicy" = "사용 안 함: 조직이 내 런북을 껐어요. 기본 제공 런북의 사본도 포함돼요. 사본이 대신하던 기본 제공 런북이 대신 사용돼요.";
 "settingsRunbooksProjectAsking" = "추가 카드가 답을 기다리고 있어요.";
+"settingsRunbooksProjectAsksMore" = "%1$@의 패널이 동의한 것보다 더 많이 읽거나 하려고 합니다. 허용할 때까지 추가한 버전이 계속 쓰입니다.";
 "settingsRunbooksProjectBehind" = "이 작업을 실행하기 전에 %1$@의 Infinitary를 업데이트하세요. 이 작업은 프로젝트 파일의 런북을 쓰는데, 그 정책을 지키는 건 새 버전뿐이에요.";
 "settingsRunbooksProjectFileAdded" = "%1$@ 추가됨";
 "settingsRunbooksProjectFileChanged" = "%1$@ 변경됨";
 "settingsRunbooksProjectFileRemoved" = "%1$@ 제거됨";
 "settingsRunbooksProjectFrom" = "%2$@의 버전 %1$@에서 가져옴";
-"settingsRunbooksProjectPanels" = "적어 둔 패널 %1$@은(는) 프로젝트의 런북에서는 아직 보이지 않아요.";
+"settingsRunbooksProjectPanels" = "켜져 있는 동안 이 프로젝트에서 패널 %1$@을(를) 보여 줘요.";
 "settingsRunbooksProjectPolicy" = "사용 안 함: 조직이 프로젝트 자체 파일에서 온 런북을 껐어요.";
 "settingsRunbooksProjectRemoved" = "직접 병합하지 않은 변경으로 커밋 %1$@에서 폴더가 제거됐어요. 적용하면 꺼져요.";
 "settingsRunbooksProjectReplaces" = "켜져 있는 동안 이 프로젝트의 작업에서는 %1$@이(가) 꺼져요.";

@@ -3323,6 +3323,26 @@
       <string>%1$ld otwartego zadania dołącza do projektu %2$@, z zachowaniem kluczy:</string>
     </dict>
   </dict>
+  <key>projectsMovePanels</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld panel z plików przenoszonych repozytoriów trafia do projektu %2$@ jako wyłączony; aby go pokazać, dodaj go tam ponownie.</string>
+      <key>few</key>
+      <string>%1$ld panele z plików przenoszonych repozytoriów trafiają do projektu %2$@ jako wyłączone; aby je pokazać, dodaj tam każdy ponownie.</string>
+      <key>many</key>
+      <string>%1$ld paneli z plików przenoszonych repozytoriów trafia do projektu %2$@ jako wyłączone; aby je pokazać, dodaj tam każdy ponownie.</string>
+      <key>other</key>
+      <string>%1$ld panelu z plików przenoszonych repozytoriów trafia do projektu %2$@ jako wyłączone; aby je pokazać, dodaj tam każdy ponownie.</string>
+    </dict>
+  </dict>
   <key>projectsMoveRunbooks</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -3381,6 +3401,26 @@
       <string>Dodać %1$ld projektów?</string>
       <key>other</key>
       <string>Dodać %1$ld projektu?</string>
+    </dict>
+  </dict>
+  <key>projectsSetupPanels</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Jego pliki zawierają %1$ld panel, który przychodzi wyłączony; włącz go w sekcji Ustawienia → Panele.</string>
+      <key>few</key>
+      <string>Jego pliki zawierają %1$ld panele, które przychodzą wyłączone; włącz każdy w sekcji Ustawienia → Panele.</string>
+      <key>many</key>
+      <string>Jego pliki zawierają %1$ld paneli, które przychodzą wyłączone; włącz każdy w sekcji Ustawienia → Panele.</string>
+      <key>other</key>
+      <string>Jego pliki zawierają %1$ld panelu, które przychodzą wyłączone; włącz każdy w sekcji Ustawienia → Panele.</string>
     </dict>
   </dict>
   <key>projectsSetupRunbooks</key>

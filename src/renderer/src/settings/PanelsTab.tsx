@@ -29,6 +29,7 @@ import { RemoveQuestion } from "../plugins/RemoveQuestion";
 import { railFolds } from "../plugins/railFolds";
 import { railStore, useRailLayout } from "../plugins/railStore";
 import { RowKeptLine, RowRemoveButton } from "./PanelRowRemove";
+import { ProjectPanelGroup } from "./ProjectPanelRows";
 import { ProjectsPicker, ProjectsTag, usePickerProjects } from "./ProjectsPicker";
 import {
   GROUP_WORDS,
@@ -564,6 +565,7 @@ export function PanelsTab() {
         <KeyCap>{chordLabel({ key: "Backspace" }, keys)}</KeyCap>
         <span>{PANELS_WORDS.keys.remove}</span>
       </p>
+      <ProjectPanelGroup />
       <div style={{ marginTop: SECTION_GAP }}>
         <Button
           variant={resetArmed ? "danger" : "ghost"}

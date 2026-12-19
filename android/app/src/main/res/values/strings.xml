@@ -3520,6 +3520,8 @@
     <string name="nowPanelTagsChooseProject">Choose a project to see its tags</string>
     <string name="nowPanelTagsNoProject">No project has tags yet</string>
     <string name="nowPanelTagsNoneYet">%1$s has no tags yet</string>
+    <string name="panelAllow">Allow</string>
+    <string name="panelAsksMore">A newer version from %1$s asks to read or do more. This panel keeps showing the version you added until you allow the new one.</string>
     <string name="panelBackgroundExited">This panel\'s background work stopped.</string>
     <string name="panelBackgroundPaused">This panel\'s background work is paused: it was made for an earlier version of the app.</string>
     <string name="panelBackgroundStopped">This panel\'s background work stopped responding.</string>
@@ -3632,6 +3634,7 @@
     <string name="panelMarkDeclined">You chose Not now on %1$s</string>
     <string name="panelMarkDetails">About %1$s</string>
     <string name="panelMarkFailing">Background reads failing since %1$s</string>
+    <string name="panelMarkMore">Newer version asks for more</string>
     <string name="panelMarkPaused">Background work paused</string>
     <string name="panelMarkStopped">Background work stopped</string>
     <string name="panelMountFailed">This panel could not be opened.</string>
@@ -4720,6 +4723,7 @@
     <string name="projectFilesFaultUnknownKey">%2$s has the key %1$s, which a project file does not take.</string>
     <string name="projectFilesFaultUnpaired">%2$s has no %1$s beside it.</string>
     <string name="projectFilesFaultsTitle">Faults in the project\'s files at %1$s</string>
+    <string name="projectFilesHeldPanel">The %1$s panel keeps its last added version.</string>
     <string name="projectFilesHeldRule">The %1$s rule keeps its last applied version.</string>
     <string name="projectFilesHeldRunbook">The %1$s runbook keeps its last applied version.</string>
     <string name="projectFilesHeldSettings">The settings keep their last applied version.</string>
@@ -4730,6 +4734,10 @@
     <string name="projectFilesMergeChecksOn">Merging requires pull request checks for this repository.</string>
     <string name="projectFilesMergeChecksRemoved">Merging returns Require pull request checks to the value saved in the app.</string>
     <string name="projectFilesMergeOther">Merging changes %1$s, which the app does not read.</string>
+    <string name="projectFilesMergePanelAdd">Merging adds the %1$s panel to %2$s; it arrives off.</string>
+    <string name="projectFilesMergePanelAddHere">Merging adds the %1$s panel to this project; it arrives off.</string>
+    <string name="projectFilesMergePanelChange">Merging changes the %1$s panel; a version that asks to read or do more waits for your Allow.</string>
+    <string name="projectFilesMergePanelRemove">Merging removes the %1$s panel.</string>
     <string name="projectFilesMergePrompt">Merging changes the %1$s rule\'s prompt.</string>
     <string name="projectFilesMergeRemove">Merging removes the %1$s rule.</string>
     <string name="projectFilesMergeRigor">Merging sets this repository\'s rigor to %1$s.</string>
@@ -4825,6 +4833,10 @@
         <item quantity="one">%1$s open task joins %2$s, keys kept:</item>
         <item quantity="other">%1$s open tasks join %2$s, keys kept:</item>
     </plurals>
+    <plurals name="projectsMovePanels">
+        <item quantity="one">%1$s panel from the moving repositories\' files arrives in %2$s off; add it again there to show it.</item>
+        <item quantity="other">%1$s panels from the moving repositories\' files arrive in %2$s off; add each again there to show it.</item>
+    </plurals>
     <plurals name="projectsMoveRunbooks">
         <item quantity="one">%1$s runbook from the moving repositories\' files arrives in %2$s off; add it again there to use it.</item>
         <item quantity="other">%1$s runbooks from the moving repositories\' files arrive in %2$s off; add each again there to use it.</item>
@@ -4858,6 +4870,10 @@
     <string name="projectsSetupDeliveryLocalOnly">Local merge</string>
     <string name="projectsSetupDeliveryQueuePr">Batched pull requests</string>
     <string name="projectsSetupLeftFolder">Its folder is still in your projects folder, so adding it links that folder instead of cloning a second copy.</string>
+    <plurals name="projectsSetupPanels">
+        <item quantity="one">Its files bring %1$s panel, which arrives off; Settings, Panels turns it on.</item>
+        <item quantity="other">Its files bring %1$s panels, which arrive off; Settings, Panels turns each on.</item>
+    </plurals>
     <plurals name="projectsSetupRunbooks">
         <item quantity="one">Its files bring %1$s runbook, which arrives off; Settings, Runbooks turns it on.</item>
         <item quantity="other">Its files bring %1$s runbooks, which arrive off; Settings, Runbooks turns each on.</item>
@@ -6880,6 +6896,7 @@
     <string name="settingsModelsSummaryDecisionsUnanswered">decisions unanswered</string>
     <string name="settingsModelsSummaryNew">%1$s new</string>
     <string name="settingsModelsSummaryNotInUse">%1$s not in use</string>
+    <string name="settingsOffPanelFromProject">From %1$s</string>
     <string name="settingsOutsideDataDelete">Delete %1$s</string>
     <string name="settingsOutsideDataDeleteButton">Delete</string>
     <string name="settingsOutsideDataDescription">Replaces the %3$s your first mate and crew read with a note, in every saved conversation, on %1$s and on the computers that run your work. It also goes on its own %2$s days after it was read.</string>
@@ -6905,6 +6922,9 @@
     <string name="settingsPanelsNothing">Nothing to show right now</string>
     <string name="settingsPanelsOffIn">Off in %1$s</string>
     <string name="settingsPanelsOffInFilter">Off for the project filter</string>
+    <string name="settingsPanelsProjectMore">Its folder changed at %1$s and now asks to read or do more. The version you added shows until you allow this one.</string>
+    <string name="settingsPanelsProjectPolicy">Not shown: your organization turned off what your projects\' own files bring.</string>
+    <string name="settingsPanelsProjectWaiting">Its folder changed at %1$s in a change you did not merge. The version you added shows until you apply this change.</string>
     <string name="settingsPanelsProjects">Projects</string>
     <string name="settingsPanelsProjectsLegend">Show %1$s in</string>
     <string name="settingsPanelsProjectsOf">Projects %1$s shows in</string>
@@ -7428,12 +7448,13 @@
     <string name="settingsRunbooksPanels">While it is on, it shows %1$s on your rails.</string>
     <string name="settingsRunbooksPersonalPolicy">Not used: your organization turned off your own runbooks, your copies of built-in runbooks included. A built-in runbook your copy replaced is used in its place.</string>
     <string name="settingsRunbooksProjectAsking">Its add card is waiting for your answer.</string>
+    <string name="settingsRunbooksProjectAsksMore">Its panels at %1$s ask to read or do more than you agreed to. The version you added serves until you allow them.</string>
     <string name="settingsRunbooksProjectBehind">Update Infinitary on %1$s before it runs this task: it uses a runbook from your project\'s files, which only a newer version holds to its policy.</string>
     <string name="settingsRunbooksProjectFileAdded">%1$s added</string>
     <string name="settingsRunbooksProjectFileChanged">%1$s changed</string>
     <string name="settingsRunbooksProjectFileRemoved">%1$s removed</string>
     <string name="settingsRunbooksProjectFrom">From %2$s at %1$s</string>
-    <string name="settingsRunbooksProjectPanels">It lists the panels %1$s, which a project\'s runbook does not show yet.</string>
+    <string name="settingsRunbooksProjectPanels">It shows the panels %1$s in this project while it is on.</string>
     <string name="settingsRunbooksProjectPolicy">Not used: your organization turned off runbooks from your projects\' own files.</string>
     <string name="settingsRunbooksProjectRemoved">Its folder was removed at %1$s in a change you did not merge. Apply turns it off.</string>
     <string name="settingsRunbooksProjectReplaces">While it is on, %1$s is off for this project\'s tasks.</string>

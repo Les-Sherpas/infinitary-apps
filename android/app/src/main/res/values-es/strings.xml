@@ -3643,6 +3643,8 @@
     <string name="nowPanelTagsChooseProject">Elige un proyecto para ver sus etiquetas</string>
     <string name="nowPanelTagsNoProject">Ningún proyecto tiene etiquetas aún</string>
     <string name="nowPanelTagsNoneYet">%1$s aún no tiene etiquetas</string>
+    <string name="panelAllow">Permitir</string>
+    <string name="panelAsksMore">Una versión más reciente de %1$s pide leer o hacer más. Este panel sigue mostrando la versión que agregaste hasta que permitas la nueva.</string>
     <string name="panelBackgroundExited">El trabajo en segundo plano de este panel se detuvo.</string>
     <string name="panelBackgroundPaused">El trabajo en segundo plano de este panel está en pausa: se hizo para una versión anterior de la app.</string>
     <string name="panelBackgroundStopped">El trabajo en segundo plano de este panel dejó de responder.</string>
@@ -3757,6 +3759,7 @@
     <string name="panelMarkDeclined">Elegiste Ahora no en %1$s</string>
     <string name="panelMarkDetails">Sobre %1$s</string>
     <string name="panelMarkFailing">Las lecturas en segundo plano fallan desde las %1$s</string>
+    <string name="panelMarkMore">La versión nueva pide más</string>
     <string name="panelMarkPaused">Trabajo en segundo plano en pausa</string>
     <string name="panelMarkStopped">Trabajo en segundo plano detenido</string>
     <string name="panelMountFailed">No se pudo abrir este panel.</string>
@@ -4875,6 +4878,7 @@
     <string name="projectFilesFaultUnknownKey">%2$s tiene la clave %1$s, que un archivo de proyecto no admite.</string>
     <string name="projectFilesFaultUnpaired">%2$s no tiene %1$s al lado.</string>
     <string name="projectFilesFaultsTitle">Fallos en los archivos del proyecto en %1$s</string>
+    <string name="projectFilesHeldPanel">El panel %1$s conserva su última versión agregada.</string>
     <string name="projectFilesHeldRule">La regla %1$s conserva su última versión aplicada.</string>
     <string name="projectFilesHeldRunbook">El manual %1$s conserva su última versión aplicada.</string>
     <string name="projectFilesHeldSettings">Los ajustes conservan su última versión aplicada.</string>
@@ -4885,6 +4889,10 @@
     <string name="projectFilesMergeChecksOn">Al fusionar, este repositorio exige comprobaciones en las solicitudes de incorporación de cambios.</string>
     <string name="projectFilesMergeChecksRemoved">Al fusionar, Exigir comprobaciones en las solicitudes de incorporación de cambios vuelve al valor guardado en la app.</string>
     <string name="projectFilesMergeOther">Fusionar cambia %1$s, que la app no lee.</string>
+    <string name="projectFilesMergePanelAdd">Fusionar añade el panel %1$s a %2$s, desactivado.</string>
+    <string name="projectFilesMergePanelAddHere">Fusionar añade el panel %1$s a este proyecto, desactivado.</string>
+    <string name="projectFilesMergePanelChange">Fusionar cambia el panel %1$s; una versión que pide leer o hacer más espera a que la permitas.</string>
+    <string name="projectFilesMergePanelRemove">Fusionar quita el panel %1$s.</string>
     <string name="projectFilesMergePrompt">Fusionar cambia la instrucción de la regla %1$s.</string>
     <string name="projectFilesMergeRemove">Fusionar quita la regla %1$s.</string>
     <string name="projectFilesMergeRigor">Al fusionar, el cuidado de este repositorio pasa a %1$s.</string>
@@ -4991,6 +4999,11 @@
         <item quantity="many">%1$s de tareas abiertas se unen a %2$s, con sus claves:</item>
         <item quantity="other">%1$s tareas abiertas se unen a %2$s, con sus claves:</item>
     </plurals>
+    <plurals name="projectsMovePanels">
+        <item quantity="one">%1$s panel de los archivos de los repositorios que se mueven pasa a %2$s desactivado; vuelve a agregarlo allí para mostrarlo.</item>
+        <item quantity="many">%1$s de paneles de los archivos de los repositorios que se mueven pasan a %2$s desactivados; vuelve a agregar cada uno allí para mostrarlo.</item>
+        <item quantity="other">%1$s paneles de los archivos de los repositorios que se mueven pasan a %2$s desactivados; vuelve a agregar cada uno allí para mostrarlo.</item>
+    </plurals>
     <plurals name="projectsMoveRunbooks">
         <item quantity="one">%1$s manual de los archivos de los repositorios que se mueven pasa a %2$s desactivado; vuelve a agregarlo allí para usarlo.</item>
         <item quantity="many">%1$s de manuales de los archivos de los repositorios que se mueven pasan a %2$s desactivados; vuelve a agregar cada uno allí para usarlo.</item>
@@ -5027,6 +5040,11 @@
     <string name="projectsSetupDeliveryLocalOnly">Fusión local</string>
     <string name="projectsSetupDeliveryQueuePr">Solicitudes de incorporación de cambios por lotes</string>
     <string name="projectsSetupLeftFolder">Su carpeta sigue en tu carpeta de proyectos, así que al agregarlo se vincula esa carpeta en lugar de clonar el proyecto otra vez.</string>
+    <plurals name="projectsSetupPanels">
+        <item quantity="one">Sus archivos traen %1$s panel, que llega desactivado; actívalo en Configuración, Paneles.</item>
+        <item quantity="many">Sus archivos traen %1$s de paneles, que llegan desactivados; activa cada uno en Configuración, Paneles.</item>
+        <item quantity="other">Sus archivos traen %1$s paneles, que llegan desactivados; activa cada uno en Configuración, Paneles.</item>
+    </plurals>
     <plurals name="projectsSetupRunbooks">
         <item quantity="one">Sus archivos traen %1$s manual, que llega desactivado; actívalo en Configuración, Manuales.</item>
         <item quantity="many">Sus archivos traen %1$s de manuales, que llegan desactivados; activa cada uno en Configuración, Manuales.</item>
@@ -7111,6 +7129,7 @@
     <string name="settingsModelsSummaryDecisionsUnanswered">decisiones sin responder</string>
     <string name="settingsModelsSummaryNew">nuevos: %1$s</string>
     <string name="settingsModelsSummaryNotInUse">sin usar: %1$s</string>
+    <string name="settingsOffPanelFromProject">De %1$s</string>
     <string name="settingsOutsideDataDelete">Eliminar %1$s</string>
     <string name="settingsOutsideDataDeleteButton">Eliminar</string>
     <string name="settingsOutsideDataDescription">Reemplaza por una nota el %3$s que leyeron tu primer oficial y tu tripulación, en cada conversación guardada, en %1$s y en las computadoras que ejecutan tu trabajo. También se borra solo %2$s días después de leerse.</string>
@@ -7136,6 +7155,9 @@
     <string name="settingsPanelsNothing">Nada que mostrar por ahora</string>
     <string name="settingsPanelsOffIn">Apagado en %1$s</string>
     <string name="settingsPanelsOffInFilter">Apagado por el filtro de proyecto</string>
+    <string name="settingsPanelsProjectMore">Su carpeta cambió en %1$s y ahora pide leer o hacer más. La versión que agregaste se muestra hasta que permitas esta.</string>
+    <string name="settingsPanelsProjectPolicy">No se muestran: tu organización desactivó lo que traen los propios archivos de tus proyectos.</string>
+    <string name="settingsPanelsProjectWaiting">Su carpeta cambió en %1$s con un cambio que no fusionaste tú. La versión que agregaste se muestra hasta que apliques este cambio.</string>
     <string name="settingsPanelsProjects">Proyectos</string>
     <string name="settingsPanelsProjectsLegend">Mostrar %1$s en</string>
     <string name="settingsPanelsProjectsOf">Proyectos en los que se muestra %1$s</string>
@@ -7677,12 +7699,13 @@
     <string name="settingsRunbooksPanels">Mientras está activo, muestra %1$s en tus barras.</string>
     <string name="settingsRunbooksPersonalPolicy">Sin usar: tu organización desactivó tus propios manuales, incluidas tus copias de manuales incluidos. Se usa en su lugar el manual incluido que tu copia reemplazó.</string>
     <string name="settingsRunbooksProjectAsking">Su tarjeta para agregarlo espera tu respuesta.</string>
+    <string name="settingsRunbooksProjectAsksMore">Sus paneles en %1$s piden leer o hacer más de lo que aceptaste. La versión que añadiste sigue en uso hasta que los permitas.</string>
     <string name="settingsRunbooksProjectBehind">Actualiza Infinitary en %1$s antes de que ejecute esta tarea: usa un manual de los archivos de tu proyecto, al que solo una versión más reciente aplica la directiva.</string>
     <string name="settingsRunbooksProjectFileAdded">%1$s agregado</string>
     <string name="settingsRunbooksProjectFileChanged">%1$s cambiado</string>
     <string name="settingsRunbooksProjectFileRemoved">%1$s quitado</string>
     <string name="settingsRunbooksProjectFrom">De %2$s en %1$s</string>
-    <string name="settingsRunbooksProjectPanels">Indica los paneles %1$s, que un manual de proyecto todavía no muestra.</string>
+    <string name="settingsRunbooksProjectPanels">Muestra los paneles %1$s en este proyecto mientras está activado.</string>
     <string name="settingsRunbooksProjectPolicy">Sin usar: tu organización desactivó los manuales de los propios archivos de tus proyectos.</string>
     <string name="settingsRunbooksProjectRemoved">Su carpeta se quitó en %1$s con un cambio que no fusionaste tú. Aplicar lo desactiva.</string>
     <string name="settingsRunbooksProjectReplaces">Mientras está activo, %1$s está desactivado para las tareas de este proyecto.</string>

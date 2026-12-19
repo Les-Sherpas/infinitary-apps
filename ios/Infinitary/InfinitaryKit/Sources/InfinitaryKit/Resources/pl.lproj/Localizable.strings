@@ -3025,6 +3025,8 @@
 "nowPanelTagsChooseProject" = "Wybierz projekt, aby zobaczyć jego etykiety";
 "nowPanelTagsNoProject" = "Żaden projekt nie ma jeszcze etykiet";
 "nowPanelTagsNoneYet" = "Projekt %1$@ nie ma jeszcze etykiet";
+"panelAllow" = "Zezwól";
+"panelAsksMore" = "Nowsza wersja z %1$@ prosi o więcej odczytów lub działań. Ten panel pokazuje dodaną przez ciebie wersję, dopóki nie zezwolisz na nową.";
 "panelBackgroundExited" = "Proces w tle tego panelu zatrzymał się.";
 "panelBackgroundPaused" = "Proces w tle tego panelu jest na pauzie: panel powstał dla wcześniejszej wersji aplikacji.";
 "panelBackgroundStopped" = "Proces w tle tego panelu przestał odpowiadać.";
@@ -3129,6 +3131,7 @@
 "panelMarkDeclined" = "Wybrano „Nie teraz”: %1$@";
 "panelMarkDetails" = "O panelu %1$@";
 "panelMarkFailing" = "Odczyty w tle nie udają się od %1$@";
+"panelMarkMore" = "Nowsza wersja prosi o więcej";
 "panelMarkPaused" = "Praca w tle na pauzie";
 "panelMarkStopped" = "Praca w tle zatrzymana";
 "panelMountFailed" = "Nie udało się otworzyć tego panelu.";
@@ -4097,6 +4100,7 @@
 "projectFilesFaultUnknownKey" = "Plik %2$@ ma klucz %1$@, którego plik projektu nie przyjmuje.";
 "projectFilesFaultUnpaired" = "Obok pliku %2$@ brakuje pliku %1$@.";
 "projectFilesFaultsTitle" = "Błędy w plikach projektu w wersji %1$@";
+"projectFilesHeldPanel" = "Panel %1$@ zachowuje ostatnią dodaną wersję.";
 "projectFilesHeldRule" = "Reguła %1$@ zachowuje ostatnią zastosowaną wersję.";
 "projectFilesHeldRunbook" = "Procedura %1$@ zachowuje ostatnią zastosowaną wersję.";
 "projectFilesHeldSettings" = "Ustawienia zachowują ostatnią zastosowaną wersję.";
@@ -4107,6 +4111,10 @@
 "projectFilesMergeChecksOn" = "Po scaleniu kontrole pull requesta będą wymagane w tym repozytorium.";
 "projectFilesMergeChecksRemoved" = "Scalenie przywraca ustawieniu „Wymagaj kontroli pull requesta” wartość zapisaną w aplikacji.";
 "projectFilesMergeOther" = "Scalenie zmienia plik %1$@, którego aplikacja nie odczytuje.";
+"projectFilesMergePanelAdd" = "Scalenie dodaje panel %1$@ do projektu %2$@, wyłączony.";
+"projectFilesMergePanelAddHere" = "Scalenie dodaje panel %1$@ do tego projektu, wyłączony.";
+"projectFilesMergePanelChange" = "Scalenie zmienia panel %1$@; wersja, która prosi o więcej odczytów lub działań, czeka na twoje zezwolenie.";
+"projectFilesMergePanelRemove" = "Scalenie usuwa panel %1$@.";
 "projectFilesMergePrompt" = "Scalenie zmienia wiadomość reguły %1$@.";
 "projectFilesMergeRemove" = "Scalenie usuwa regułę %1$@.";
 "projectFilesMergeRigor" = "Scalenie ustawia staranność tego repozytorium na: %1$@.";
@@ -5953,6 +5961,7 @@
 "settingsModelsSummaryDecisionsUnanswered" = "decyzje: bez odpowiedzi";
 "settingsModelsSummaryNew" = "nowe: %1$@";
 "settingsModelsSummaryNotInUse" = "nieużywane: %1$@";
+"settingsOffPanelFromProject" = "Z %1$@";
 "settingsOutsideDataDelete" = "Usuń: %1$@";
 "settingsOutsideDataDeleteButton" = "Usuń";
 "settingsOutsideDataDescription" = "Zastępuje notatką dane (%3$@) odczytane przez twojego pierwszego oficera i załogę – w każdej zapisanej rozmowie, na komputerze %1$@ i na komputerach, na których działa twoja praca. Dane znikają też same po %2$@ dniach od odczytania.";
@@ -5978,6 +5987,9 @@
 "settingsPanelsNothing" = "Na razie nie ma nic do pokazania";
 "settingsPanelsOffIn" = "Wyłączony w projekcie %1$@";
 "settingsPanelsOffInFilter" = "Wyłączony dla filtra projektów";
+"settingsPanelsProjectMore" = "Jego folder zmienił się w wersji %1$@ i teraz prosi o więcej odczytów lub działań. Dodana przez ciebie wersja jest pokazywana, dopóki nie zezwolisz na tę.";
+"settingsPanelsProjectPolicy" = "Niepokazywane: twoja organizacja wyłączyła to, co przynoszą własne pliki twoich projektów.";
+"settingsPanelsProjectWaiting" = "Jego folder zmienił się w wersji %1$@, w zmianie scalonej bez twojego udziału. Dodana przez ciebie wersja jest pokazywana, dopóki nie zastosujesz tej zmiany.";
 "settingsPanelsProjects" = "Projekty";
 "settingsPanelsProjectsLegend" = "Pokazuj panel %1$@ w";
 "settingsPanelsProjectsOf" = "Projekty, w których widać panel %1$@";
@@ -6429,12 +6441,13 @@
 "settingsRunbooksPanels" = "Gdy jest włączona, pokazuje na twoich paskach bocznych: %1$@.";
 "settingsRunbooksPersonalPolicy" = "Nieużywana: twoja organizacja wyłączyła twoje własne procedury, w tym twoje kopie wbudowanych procedur. Zamiast twojej kopii używana jest wbudowana procedura, którą ta kopia zastępowała.";
 "settingsRunbooksProjectAsking" = "Jej karta dodawania czeka na twoją odpowiedź.";
+"settingsRunbooksProjectAsksMore" = "Jego panele w %1$@ proszą o więcej odczytów lub działań, niż zgoda obejmuje. Dodana przez ciebie wersja działa, dopóki na nie nie zezwolisz.";
 "settingsRunbooksProjectBehind" = "Zaktualizuj Infinitary na komputerze %1$@, zanim uruchomi to zadanie: zadanie używa procedury z plików twojego projektu, a jej zasad pilnuje tylko nowsza wersja.";
 "settingsRunbooksProjectFileAdded" = "Dodano: %1$@";
 "settingsRunbooksProjectFileChanged" = "Zmieniono: %1$@";
 "settingsRunbooksProjectFileRemoved" = "Usunięto: %1$@";
 "settingsRunbooksProjectFrom" = "Z repozytorium %2$@, wersja %1$@";
-"settingsRunbooksProjectPanels" = "Wymienia panele %1$@, których procedura projektu jeszcze nie pokazuje.";
+"settingsRunbooksProjectPanels" = "Pokazuje panele %1$@ w tym projekcie, dopóki jest włączona.";
 "settingsRunbooksProjectPolicy" = "Nieużywana: twoja organizacja wyłączyła procedury z własnych plików twoich projektów.";
 "settingsRunbooksProjectRemoved" = "Jej folder usunięto w wersji %1$@, w zmianie scalonej bez twojego udziału. „Zastosuj” ją wyłącza.";
 "settingsRunbooksProjectReplaces" = "Gdy jest włączona, procedura %1$@ jest wyłączona w zadaniach tego projektu.";

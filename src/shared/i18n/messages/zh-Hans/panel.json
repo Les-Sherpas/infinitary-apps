@@ -1,4 +1,6 @@
 {
+  "panelAllow": "允许",
+  "panelAsksMore": "来自 {project} 的新版本要求读取或执行更多内容。在你允许新版本之前，这个面板继续显示你添加的版本。",
   "panelBackgroundExited": "这个面板的后台工作已停止。",
   "panelBackgroundPaused": "这个面板的后台工作已暂停：它是为较早版本的应用制作的。",
   "panelBackgroundStopped": "这个面板的后台工作停止响应了。",
@@ -111,6 +113,7 @@
   "panelMarkDeclined": "你在 {place} 上选择了“暂不”",
   "panelMarkDetails": "关于{title}",
   "panelMarkFailing": "后台读取自 {time} 起一直失败",
+  "panelMarkMore": "新版本要求更多权限",
   "panelMarkPaused": "后台工作已暂停",
   "panelMarkStopped": "后台工作已停止",
   "panelMountFailed": "无法打开这个面板。",

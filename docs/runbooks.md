@@ -61,7 +61,7 @@ A project's runbook serves after every built-in, added and personal runbook, and
 A replacement it names, which only a built-in may be, is off for its own project's tasks while it is on, with any copy replacing that built-in; everywhere else the built-in serves as before.
 A built-in the policy locks, or one a runbook it locks on replaces, stays as the policy has it, and neither the add card nor the row says it is turned off (`Runbooks.projectMayReplace`).
 The guide index lists it last, naming its project, and `firstmate.guide` and `runbooks.crew` read it by id.
-It brings no panel, wake or choice, which a manifest may not declare.
+It brings no wake or choice, which a manifest may not declare; the panels it lists are checked and shown as docs/project-files.md, "Panels" says.
 `disableRepositorySkills` serves none of them (docs/managed-policy.md).
 
 ## Adding and removing
@@ -108,7 +108,7 @@ The first mate's surfaces name each runbook's panel by its runbook and list the 
 A personal runbook's panel is served what its manifest asks, as your own panels are.
 An added runbook's panels are agreed on its own add card: under Shows panels the card names each panel with one line for what it reads, each integration it uses, whether it moves tasks and each setting it may change, and Add it records those grants on the runbook's record (`plugins.panels_json`).
 The exact names it reads, each integration's rule and reason, the moves and settings fine print and what each panel keeps sit under the card's Full details, as on a panel's own card.
-A panel whose files on disk ask for more than was agreed, or one with no recorded agreement, mounts nothing and says to add its runbook again.
+A panel whose files on disk ask for more than was agreed, or one with no recorded agreement, mounts nothing and says to add its runbook again; a project runbook's panel with no recorded agreement says instead that Allow on its runbook's row in Settings → Runbooks asks, as that row and the phone's Runbooks page offer it.
 Settings → Runbooks names a runbook's panels under its switch.
 An added runbook is read only under its record's id: files changed to name another runbook are listed as not available, never served under that one's agreement.
 Removing an added runbook clears every slice of saved data its id owns, whatever its files list now; asking the first mate to remove a runbook's panel answers that its runbook's switch takes it away.

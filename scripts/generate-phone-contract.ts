@@ -422,7 +422,7 @@ try {
   type Invalidation = { pushes?: readonly string[]; valueFromPush?: string; deltaFromPush?: { channel: string } };
   const reading = Object.values(readCatalog) as unknown as { channel: string; invalidate: Invalidation }[];
   const panelHostRequests = ["inf:plugins:invoke", "inf:plugins:db", "inf:plugins:integrations", "inf:plugins:fetch",
-    "inf:plugins:retry", "inf:plugins:update", "inf:plugins:ask-again", "inf:plugins:ask-firstmate", "inf:plugins:library", "inf:plugins:files", "inf:plugins:personal:list", "inf:shell:preferences", "inf:cards:list",
+    "inf:plugins:retry", "inf:plugins:update", "inf:plugins:allow", "inf:plugins:ask-again", "inf:plugins:ask-firstmate", "inf:plugins:library", "inf:plugins:files", "inf:plugins:personal:list", "inf:shell:preferences", "inf:cards:list",
     "inf:plugins:app-panels", "inf:plugins:app-panel-files",
     // The captain's own panel's `files.show`: native code reads the kept file a piece at a time into the system viewer.
     "inf:plugins:kept-file",

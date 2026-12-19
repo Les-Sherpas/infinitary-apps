@@ -16,8 +16,10 @@ source:
     "ff78e25c6348225f"
   "#files-a-panel-shows":
     "6168c3b263e83377"
+  "#panels-from-your-projects":
+    "ea85538008423599"
   "#turn-your-panels-off":
-    "eb9704164cae1067"
+    "8fe81eec21e4708d"
 title: Bảng
 description: Các bảng nằm ở hai bên trái và phải của cửa sổ và hiển thị các tác vụ của bạn, hoạt động của thủy thủ đoàn và bất cứ thứ gì khác bạn nhờ thuyền phó xây dựng.
 ---
@@ -142,9 +144,21 @@ Bảng giữ bản sao riêng của từng tệp, tối đa 2 GB, và bỏ nhữ
 Các bản sao của nó biến mất khi bạn gỡ bỏ bảng.
 Trên iPhone hoặc iPad, tệp mở trong trình xem của điện thoại, giống như [tệp của thẻ](/vi/iphone-and-ipad/#open-a-cards-files).
 
+## Bảng từ các dự án của bạn {#panels-from-your-projects}
+
+Một kho lưu trữ có thể mang đến các bảng của riêng nó, trong thư mục `.infinitary/panels` của nó (xem [Tệp của dự án](/vi/project-files/#panels)).
+Một bảng như vậy đến ở trạng thái tắt.
+Mở **Cài đặt**, rồi **Bảng**, và tìm nó dưới **Từ các dự án của bạn**, theo dự án của nó.
+Bật công tắc của nó và chọn **Thêm** trên thẻ nêu những gì nó đọc và làm.
+Sau đó nó chỉ hiển thị trong dự án của chính nó, với tên của dự án ở phần đầu.
+
+Khi một phiên bản mới hơn muốn đọc hoặc làm nhiều hơn, phiên bản bạn đã thêm vẫn tiếp tục hiển thị và một chấm nhỏ xuất hiện bên cạnh tên của nó.
+Nhấn vào chấm, rồi **Cho phép**, để xem thẻ mới; **Thêm** sẽ hiển thị phiên bản mới hơn.
+Gỡ kho lưu trữ khỏi Infinitary sẽ lấy đi các bảng của nó cùng dữ liệu đã lưu của chúng.
+
 ## Tắt các bảng của bạn {#turn-your-panels-off}
 
-**Cài đặt**, **Chung**, **Bảng của bạn** tắt cùng lúc mọi bảng mà thuyền phó đã xây dựng cho bạn.
+**Cài đặt**, **Chung**, **Bảng của bạn** tắt cùng lúc mọi bảng mà thuyền phó đã xây dựng cho bạn, kể cả các bảng từ các dự án của bạn.
 Khi công tắc tắt, danh sách dưới **Bảng của bạn** cho phép bạn gỡ bỏ một bảng của riêng bạn hoặc một bảng đã thêm mà không chạy nó.
 Xác nhận **Gỡ bỏ** để lấy đi bảng đó cùng dữ liệu đã lưu của nó.
 Nếu một bảng khác dùng chung dữ liệu đó, dữ liệu vẫn được giữ lại với bảng còn lại.
@@ -158,8 +172,8 @@ Hãy bật chúng lại khi bạn sẵn sàng.
 Nếu một trong các bảng của bạn ngừng hoạt động, bảng đó sẽ cho biết, và phần còn lại của cửa sổ vẫn tiếp tục chạy.
 
 Khi một trong các bảng của bạn cần được xem qua, một chấm nhỏ xuất hiện bên cạnh tên của nó.
-Chấm này hiện khi công việc chạy nền của bảng đã dừng hoặc đang tạm dừng, khi bảng đang chờ bạn đồng ý để liên lạc với một dịch vụ, hoặc khi các lần đọc chạy nền của bảng liên tục không thành công.
+Chấm này hiện khi công việc chạy nền của bảng đã dừng hoặc đang tạm dừng, khi bảng đang chờ bạn đồng ý để liên lạc với một dịch vụ, khi các lần đọc chạy nền của bảng liên tục không thành công, hoặc khi một phiên bản mới hơn từ dự án của bạn đòi hỏi nhiều hơn.
 Đặt con trỏ lên chấm, hoặc di chuyển tới nó bằng Tab, để xem một dòng về nó.
-Nhấn vào chấm, hoặc nhấn Enter, để mở chi tiết, rồi dùng nút ở đó: **Thử lại**, **Cập nhật bảng**, **Hỏi lại** hoặc **Hỏi thuyền phó**.
+Nhấn vào chấm, hoặc nhấn Enter, để mở chi tiết, rồi dùng nút ở đó: **Thử lại**, **Cập nhật bảng**, **Cho phép**, **Hỏi lại** hoặc **Hỏi thuyền phó**.
 Nhấn Esc để đóng phần chi tiết.
 Ứng dụng Infinitary trên iPhone hoặc iPad của bạn hiển thị cùng chấm đó; chạm vào nó để đọc chi tiết.

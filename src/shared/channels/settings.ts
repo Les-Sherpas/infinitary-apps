@@ -28,6 +28,7 @@ import {
   personalPanelsSchema,
   shellPreferencesSchema,
 } from "../preferences";
+import { projectPanelViewSchema } from "../projectPanels";
 import { runbookViewSchema } from "../runbooks";
 import {
   phoneDiagnosticSchema,
@@ -376,6 +377,36 @@ export const settingsChannels = {
     reach: "views",
     request: z.tuple([z.string(), z.string()]),
     response: z.array(runbookViewSchema),
+  },
+  /** The panels repositories' own folders bring, by project (docs/project-files.md, "Panels"). */
+  "inf:settings:project-panels:get": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: z.array(projectPanelViewSchema),
+  },
+  /**
+   * A project panel's switch: off is a plain switch; on turns back on one
+   * already added in its project, or puts up its add card.
+   */
+  "inf:settings:project-panels:set": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([z.string(), z.boolean()]),
+    response: z.array(projectPanelViewSchema),
+  },
+  /**
+   * Applies a project panel's waiting change at the commit Settings showed,
+   * or puts its add card up when the change asks for more.
+   */
+  "inf:settings:project-panels:apply": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([z.string(), z.string()]),
+    response: z.array(projectPanelViewSchema),
   },
   /** Removes an added runbook, as the first mate's install_plugin remove does (docs/runbooks.md). */
   "inf:settings:runbooks:remove": {

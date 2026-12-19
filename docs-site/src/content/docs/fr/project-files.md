@@ -1,17 +1,19 @@
 ---
 source:
   start:
-    "ec02a4d38ce66744"
+    "387883508b51896f"
   "#the-folder":
-    "8639165e42da1f9f"
+    "3c560b0722f4484d"
   "#settings":
     "410f90d783108b00"
   "#automations":
     "1138c603a2a9f618"
   "#runbooks":
-    "0f2b1cdccc526b5d"
+    "d998c3272bc3872e"
+  "#panels":
+    "7966bc843c8f83d6"
   "#when-a-change-takes-effect":
-    "3fbb014e20151aa5"
+    "835bd4a6d485728e"
   "#what-stays-in-settings":
     "7f09783d1a143859"
   "#when-a-file-has-a-problem":
@@ -21,13 +23,13 @@ source:
   "#next":
     "d3a924d5333736bd"
 title: Fichiers du projet
-description: Gardez les automatisations, les procédures et certains réglages d’un dépôt à côté de son code, dans un dossier .infinitary, pour que tous ceux qui y travaillent les partagent.
+description: Gardez les automatisations, les procédures, les panneaux et certains réglages d’un dépôt à côté de son code, dans un dossier .infinitary, pour que tous ceux qui y travaillent les partagent.
 ---
 
-Un dépôt peut garder certains de ses propres réglages, ses automatisations et ses procédures à côté de son code, dans un dossier `.infinitary` à sa racine.
-Tous ceux qui ajoutent le dépôt à Infinitary partagent alors ses réglages, ses automatisations et ses procédures, et une modification de ceux-ci est relue et fusionnée comme toute autre modification.
+Un dépôt peut garder certains de ses propres réglages, ses automatisations, ses procédures et ses panneaux à côté de son code, dans un dossier `.infinitary` à sa racine.
+Tous ceux qui ajoutent le dépôt à Infinitary partagent alors ses réglages, ses automatisations, ses procédures et ses panneaux, et une modification de ceux-ci est relue et fusionnée comme toute autre modification.
 Infinitary lit le dossier uniquement sur la branche par défaut du dépôt : une modification sur une autre branche, ou pas encore enregistrée dans un commit, ne change rien.
-Un fichier peut décrire un réglage, une automatisation ou une procédure, mais jamais approuver quoi que ce soit à votre place : une nouvelle automatisation ou procédure attend que vous l’activiez.
+Un fichier peut décrire un réglage, une automatisation, une procédure ou un panneau, mais jamais approuver quoi que ce soit à votre place : une nouvelle automatisation, une nouvelle procédure ou un nouveau panneau attend que vous l’activiez.
 
 ## Le dossier {#the-folder}
 
@@ -41,14 +43,19 @@ Un fichier peut décrire un réglage, une automatisation ou une procédure, mais
     release/
       runbook.json
       firstmate.md
+  panels/
+    deploys/
+      manifest.json
+      panel.tsx
 ```
 
 - `settings.json` définit les réglages propres au dépôt.
 - Chaque automatisation est une paire de fichiers dans `rules` : un fichier `.json` avec son nom et le moment où elle s’exécute, et un fichier `.md` avec sa consigne.
 - Chaque dossier dans `runbooks` est une procédure du projet.
+- Chaque dossier dans `panels` est un panneau du projet.
 
 Infinitary ne lit aucun autre fichier du dossier, et nomme sur la page du projet tout autre fichier qu’il y trouve.
-Chaque fichier est facultatif, et chaque fichier hors de `runbooks` contient au plus 64 Ko de texte.
+Chaque fichier est facultatif, et chaque fichier hors de `runbooks` et `panels` contient au plus 64 Ko de texte.
 
 ## Réglages {#settings}
 
@@ -132,11 +139,23 @@ Un dépôt apporte au plus 20 procédures.
 
 Une procédure venue d’un dépôt ne guide que son propre projet : son `runbook.json` ne peut donc nommer ni `wakes`, ni `offers`, ni `startsOff`, ni `projects`, ni `naming`.
 Il peut nommer une procédure intégrée dans `replaces` : tant que la vôtre est activée, cette procédure intégrée ne guide personne dans ce projet, et guide toujours vos autres projets.
-Les panneaux qu’il nomme ne sont pas encore affichés.
+Les panneaux qu’il nomme s’affichent dans ce projet tant que la procédure est activée, et sa carte dit ce que chacun lit et fait.
 
 Une nouvelle procédure arrive désactivée et ne guide personne.
 Activez-la dans **Réglages → Procédures**, sous **De vos projets**, puis choisissez **L’ajouter** sur la carte qui nomme le dépôt, la version, ce à quoi elle accède et toute procédure intégrée qu’elle désactive.
 Infinitary garde une copie de cette version, et seule la copie guide quelqu’un : votre second, et l’équipage des tâches de ce projet.
+
+## Panneaux {#panels}
+
+Chaque dossier dans `panels`, comme `panels/deploys/`, est un panneau pour le projet auquel appartient le dépôt.
+Il contient un `manifest.json` et un `panel.tsx`, comme tout panneau ajouté, sans `name` ni `version`, puisque le dépôt en est l’auteur et que chaque commit en est une version.
+Un dossier de panneau ne peut pas contenir de `server.ts` : un panneau venu d’un projet n’exécute aucun code à lui dans Infinitary, et le dossier est nommé sur la page du projet.
+Un dépôt apporte au plus 20 panneaux, et le nom d’un dossier est fait de mots en minuscules reliés par des traits d’union.
+
+Un nouveau panneau arrive désactivé et ne s’affiche nulle part.
+Activez-le dans **Réglages → Panneaux**, sous **De vos projets**, puis choisissez **L’ajouter** sur la carte qui nomme le dépôt, la version, et ce que le panneau lit, les services qu’il joint, s’il déplace des tâches et les réglages qu’il modifie.
+Infinitary garde une copie de cette version, ne l’affiche que dans ce projet, et garde ce que vous avez accepté.
+Voir [Les panneaux de vos projets](/fr/panels/#panels-from-your-projects) pour la façon dont il s’affiche.
 
 ## Quand une modification s’applique {#when-a-change-takes-effect}
 
@@ -147,7 +166,9 @@ Infinitary garde une copie de cette version, et seule la copie guide quelqu’un
   La page du projet, ou celle de l’automatisation, affiche **Avant**, **Après** et **Appliquer**, et garde ce que vous avez approuvé jusqu’à ce que vous choisissiez **Appliquer**.
 - Quand vous ajoutez un dépôt dont le dossier définit déjà quelque chose, ses réglages attendent **Appliquer**, ses automatisations arrivent comme brouillons et ses procédures arrivent désactivées.
 - Une procédure suit la même règle : une modification qui vous attend affiche chaque fichier modifié sous **De vos projets** dans **Réglages → Procédures**, avec **Avant**, **Après** et **Appliquer**, et la version que vous avez ajoutée continue de guider jusqu’à ce que vous choisissiez **Appliquer**.
-- Déplacer un dépôt vers un autre projet y désactive ses procédures jusqu’à ce que vous les ajoutiez de nouveau, et retirer le dépôt les arrête aussitôt.
+- Un panneau suit la même règle, tant que la nouvelle version ne lit et ne fait rien de plus que ce que vous avez accepté.
+  Une version qui en demande plus ne s’applique jamais par une fusion : la version que vous avez ajoutée continue de s’afficher, son point dit qu’une version plus récente en demande plus, et **Autoriser** à cet endroit ou dans **Réglages → Panneaux** affiche de nouveau la carte.
+- Déplacer un dépôt vers un autre projet y désactive ses procédures et ses panneaux jusqu’à ce que vous les ajoutiez de nouveau, et retirer le dépôt les arrête aussitôt et supprime les données enregistrées de ses panneaux.
 
 Avant que vous fusionniez une modification du dossier, sa carte de fusion dit ce que fait la fusion, comme « La fusion règle le soin de ce dépôt sur Minutieux. »
 

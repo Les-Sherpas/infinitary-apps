@@ -188,29 +188,38 @@ function projectRunbookViewSchema() {
     policyOff: z.literal(true).optional(),
     /** The built-in runbook it turns off for this project's tasks while it is on. */
     replaces: z.string().optional(),
-    /** The panel folders its manifest lists, which no project runbook shows yet. */
+    /** The panel folders its manifest lists, each shown while it is on (docs/project-files.md, "Panels"). */
     panels: z.array(z.string()).optional(),
     /**
-     * A change to its folder the captain did not merge, waiting for Apply
-     * while the version added keeps serving: each changed file with its text
-     * Before and After where it is text, or the folder's removal.
+     * A change to its folder the captain did not merge, or one that asks a
+     * panel for more, waiting while the version added keeps serving.
      */
-    waiting: z
-      .strictObject({
-        commit: z.string(),
-        removed: z.literal(true).optional(),
-        files: z
-          .array(
-            z.strictObject({
-              path: z.string(),
-              change: z.enum(["add", "edit", "remove"]),
-              before: z.string().max(PROJECT_RUNBOOK_CHANGE_TEXT).optional(),
-              after: z.string().max(PROJECT_RUNBOOK_CHANGE_TEXT).optional(),
-            }),
-          )
-          .max(PROJECT_RUNBOOK_CHANGED_FILES),
-      })
-      .optional(),
+    waiting: projectFolderWaitingSchema().optional(),
+  });
+}
+
+/**
+ * A change to a project's runbook or panel folder that waits while the
+ * version added keeps serving (docs/project-files.md, "Which text runs"):
+ * each changed file with its text Before and After where it is text, or
+ * the folder's removal. `more`: the change asks a panel for more than the
+ * captain agreed to, so only the add card, never Apply or a merge, takes it.
+ */
+export function projectFolderWaitingSchema() {
+  return z.strictObject({
+    commit: z.string(),
+    removed: z.literal(true).optional(),
+    more: z.literal(true).optional(),
+    files: z
+      .array(
+        z.strictObject({
+          path: z.string(),
+          change: z.enum(["add", "edit", "remove"]),
+          before: z.string().max(PROJECT_RUNBOOK_CHANGE_TEXT).optional(),
+          after: z.string().max(PROJECT_RUNBOOK_CHANGE_TEXT).optional(),
+        }),
+      )
+      .max(PROJECT_RUNBOOK_CHANGED_FILES),
   });
 }
 

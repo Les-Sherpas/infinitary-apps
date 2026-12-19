@@ -32,6 +32,8 @@ export function framedCodeOf(view: PersonalExtensionView): FramedPanelContent | 
     ...(!installed && view.paused && !view.running ? { paused: { asked: view.paused.asked } } : {}),
     // Its integration calls waiting on the captain or turned down, whatever its source.
     ...(view.integrationAsks?.length ? { integrationAsks: view.integrationAsks } : {}),
+    // A project's panel whose newer version asks for more: the mark's Allow puts up its add card.
+    ...(view.asksMore && view.project ? { asksMore: { project: view.project.name } } : {}),
     // Its reads that keep failing: the core counts only the captain's own panels.
     ...(!installed && view.failing?.length ? { failing: view.failing } : {}),
   };

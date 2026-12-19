@@ -443,6 +443,18 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "consent",
     "The captain's Apply of a change to a project runbook they did not merge, at the commit Settings showed: new words reaching the first mate and crew wait for their own click, never a first mate operation",
   ],
+  "inf:settings:project-panels:apply": [
+    "consent",
+    "The captain's Apply of a change to a project panel they did not merge, at the commit Settings showed: new code drawing in the window waits for their own click, never a first mate operation",
+  ],
+  "inf:settings:project-panels:set": [
+    "consent",
+    "The captain's switch on a panel from a project's own folder: turning it on grants a repository's code what its add card names, which only their click on that card gives",
+  ],
+  "inf:plugins:allow": [
+    "consent",
+    "The status mark's Allow on a project panel whose newer version asks for more: it puts up the add card, whose click alone grants the new reads",
+  ],
   "inf:settings:runbooks:remove": [
     "destructive",
     "Deletes an added runbook's files and its panels' saved data on the captain's Remove in Settings → Runbooks; the first mate removes one through the runbook installer's remove action",

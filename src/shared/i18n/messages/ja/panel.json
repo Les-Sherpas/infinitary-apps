@@ -1,4 +1,6 @@
 {
+  "panelAllow": "許可",
+  "panelAsksMore": "{project} の新しいバージョンが、より多くの読み取りや操作を求めています。新しいバージョンを許可するまで、このパネルは追加したバージョンを表示します。",
   "panelBackgroundExited": "このパネルのバックグラウンド処理が停止しました。",
   "panelBackgroundPaused": "このパネルのバックグラウンド処理は一時停止中です：以前のバージョンのアプリ向けに作られています。",
   "panelBackgroundStopped": "このパネルのバックグラウンド処理が応答しなくなりました。",
@@ -111,6 +113,7 @@
   "panelMarkDeclined": "{place} で「今はしない」を選びました",
   "panelMarkDetails": "{title} について",
   "panelMarkFailing": "{time} からバックグラウンドの読み込みが失敗しています",
+  "panelMarkMore": "新しいバージョンが追加の許可を求めています",
   "panelMarkPaused": "バックグラウンド処理が一時停止しています",
   "panelMarkStopped": "バックグラウンド処理が停止しています",
   "panelMountFailed": "このパネルを開けませんでした。",

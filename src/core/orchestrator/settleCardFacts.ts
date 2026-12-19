@@ -899,6 +899,33 @@ export class SettleFacts {
     });
   }
 
+  /**
+   * What merging does to one panel a repository's own folder brings
+   * (docs/project-files.md, "On a merge card"): a new one arrives off, and a
+   * change applies at once only within what was agreed.
+   */
+  private projectPanelSaid(
+    repoId: string | undefined,
+    reach: Extract<ReturnType<typeof projectFileReach>[number], { kind: "panel" }>,
+  ): Said {
+    const known =
+      repoId === undefined
+        ? undefined
+        : this.options.projectPanels
+            ?.views()
+            .find((view) => view.repository.id === repoId && view.folder === reach.folder);
+    const panel = known?.title ?? reach.folder;
+    const project =
+      known?.project.name ??
+      (repoId === undefined ? undefined : this.options.projectRunbooks?.projectOf(repoId)?.name);
+    if (reach.change === "add")
+      return project
+        ? said("projectFilesMergePanelAdd", { panel, project })
+        : said("projectFilesMergePanelAddHere", { panel });
+    if (reach.change === "remove") return said("projectFilesMergePanelRemove", { panel });
+    return said("projectFilesMergePanelChange", { panel });
+  }
+
   /** One sentence per rule or file the change reaches under `.infinitary/`, or nothing. */
   private projectFilesLine(
     repoId: string | undefined,
@@ -917,6 +944,7 @@ export class SettleFacts {
           : [said("projectFilesMergeSettings")];
       if (reach.kind === "other") return said("projectFilesMergeOther", { path: reach.path });
       if (reach.kind === "runbook") return this.projectRunbookSaid(repoId, reach);
+      if (reach.kind === "panel") return this.projectPanelSaid(repoId, reach);
       const rule = names.get(reach.key) ?? reach.key;
       if (reach.change === "add") return said("projectFilesMergeAdd", { rule });
       if (reach.change === "remove") return said("projectFilesMergeRemove", { rule });

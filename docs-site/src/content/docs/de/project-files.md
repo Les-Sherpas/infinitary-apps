@@ -1,17 +1,19 @@
 ---
 source:
   start:
-    "ec02a4d38ce66744"
+    "387883508b51896f"
   "#the-folder":
-    "8639165e42da1f9f"
+    "3c560b0722f4484d"
   "#settings":
     "410f90d783108b00"
   "#automations":
     "1138c603a2a9f618"
   "#runbooks":
-    "0f2b1cdccc526b5d"
+    "d998c3272bc3872e"
+  "#panels":
+    "7966bc843c8f83d6"
   "#when-a-change-takes-effect":
-    "3fbb014e20151aa5"
+    "835bd4a6d485728e"
   "#what-stays-in-settings":
     "7f09783d1a143859"
   "#when-a-file-has-a-problem":
@@ -21,13 +23,13 @@ source:
   "#next":
     "d3a924d5333736bd"
 title: Projektdateien
-description: Bewahre die Automatisierungen, Leitfäden und einige Einstellungen eines Repositorys neben seinem Code auf, in einem Ordner .infinitary, damit alle, die daran arbeiten, sie teilen.
+description: Bewahre die Automatisierungen, Leitfäden, Panels und einige Einstellungen eines Repositorys neben seinem Code auf, in einem Ordner .infinitary, damit alle, die daran arbeiten, sie teilen.
 ---
 
-Ein Repository kann einige seiner eigenen Einstellungen, seine Automatisierungen und seine Leitfäden neben seinem Code aufbewahren, in einem Ordner `.infinitary` ganz oben.
-Alle, die das Repository zu Infinitary hinzufügen, teilen dann seine Einstellungen, Automatisierungen und Leitfäden, und eine Änderung daran wird geprüft und zusammengeführt wie jede andere Änderung.
+Ein Repository kann einige seiner eigenen Einstellungen, seine Automatisierungen, seine Leitfäden und seine Panels neben seinem Code aufbewahren, in einem Ordner `.infinitary` ganz oben.
+Alle, die das Repository zu Infinitary hinzufügen, teilen dann seine Einstellungen, Automatisierungen, Leitfäden und Panels, und eine Änderung daran wird geprüft und zusammengeführt wie jede andere Änderung.
 Infinitary liest den Ordner nur aus dem Standard-Branch des Repositorys, deshalb ändert eine Bearbeitung in einem anderen Branch, oder eine noch nicht committete, nichts.
-Eine Datei kann eine Einstellung, eine Automatisierung oder einen Leitfaden beschreiben, aber nie etwas für dich freigeben: Eine neue Automatisierung und ein neuer Leitfaden warten jeweils, bis du sie einschaltest.
+Eine Datei kann eine Einstellung, eine Automatisierung, einen Leitfaden oder ein Panel beschreiben, aber nie etwas für dich freigeben: Eine neue Automatisierung, ein neuer Leitfaden und ein neues Panel warten jeweils, bis du sie einschaltest.
 
 ## Der Ordner {#the-folder}
 
@@ -41,14 +43,19 @@ Eine Datei kann eine Einstellung, eine Automatisierung oder einen Leitfaden besc
     release/
       runbook.json
       firstmate.md
+  panels/
+    deploys/
+      manifest.json
+      panel.tsx
 ```
 
 - `settings.json` legt die eigenen Einstellungen des Repositorys fest.
 - Jede Automatisierung ist ein Dateipaar in `rules`: eine `.json`-Datei mit ihrem Namen und wann sie läuft, und eine `.md`-Datei mit ihrer Nachricht.
 - Jeder Ordner in `runbooks` ist ein Leitfaden für das Projekt.
+- Jeder Ordner in `panels` ist ein Panel für das Projekt.
 
 Infinitary liest keine andere Datei im Ordner und nennt jede andere Datei, die es dort findet, auf der Seite des Projekts.
-Jede Datei ist optional, und jede Datei außerhalb von `runbooks` enthält höchstens 64 KB Text.
+Jede Datei ist optional, und jede Datei außerhalb von `runbooks` und `panels` enthält höchstens 64 KB Text.
 
 ## Einstellungen {#settings}
 
@@ -132,11 +139,23 @@ Ein Repository bringt höchstens 20 Leitfäden mit.
 
 Ein Leitfaden aus einem Repository leitet nur sein eigenes Projekt an, deshalb darf seine `runbook.json` weder `wakes`, `offers`, `startsOff`, `projects` noch `naming` nennen.
 Sie darf in `replaces` einen mitgelieferten Leitfaden nennen: Solange deiner an ist, leitet dieser mitgelieferte in diesem Projekt niemanden an und leitet deine anderen Projekte weiterhin an.
-Panels, die sie nennt, werden noch nicht angezeigt.
+Panels, die sie nennt, werden in diesem Projekt angezeigt, solange der Leitfaden an ist, und seine Karte nennt, was jedes davon liest und tut.
 
 Ein neuer Leitfaden kommt ausgeschaltet an und leitet niemanden an.
 Schalte ihn unter **Einstellungen → Leitfäden** bei **Aus deinen Projekten** ein und wähle **Hinzufügen** auf der Karte, die das Repository, die Version, worauf er zugreift und jeden mitgelieferten Leitfaden nennt, den er ausschaltet.
 Infinitary behält eine Kopie dieser Version, und nur die Kopie leitet jemanden an: deinen ersten Offizier und die Crew der Aufgaben dieses Projekts.
+
+## Panels {#panels}
+
+Jeder Ordner in `panels`, etwa `panels/deploys/`, ist ein Panel für das Projekt, zu dem das Repository gehört.
+Er enthält eine `manifest.json` und eine `panel.tsx`, wie jedes hinzugefügte Panel, ohne `name` oder `version`, denn das Repository ist sein Ersteller und jeder Commit eine Version.
+Ein Panel-Ordner darf keine `server.ts` enthalten: Ein Panel aus einem Projekt führt in Infinitary keinen eigenen Code aus, und der Ordner wird auf der Seite des Projekts genannt.
+Ein Repository bringt höchstens 20 Panels mit, und der Name eines Ordners besteht aus kleingeschriebenen Wörtern, die mit Bindestrichen verbunden sind.
+
+Ein neues Panel kommt ausgeschaltet an und wird nirgends angezeigt.
+Schalte es unter **Einstellungen → Panels** bei **Aus deinen Projekten** ein und wähle **Hinzufügen** auf der Karte, die das Repository und die Version nennt und sagt, was das Panel liest, welche Dienste es erreicht, ob es Aufgaben verschiebt und welche Einstellungen es ändert.
+Infinitary behält eine Kopie dieser Version, zeigt sie nur in diesem Projekt und behält, wozu du zugestimmt hast.
+Wie es angezeigt wird, steht unter [Panels aus deinen Projekten](/de/panels/#panels-from-your-projects).
 
 ## Wann eine Änderung gilt {#when-a-change-takes-effect}
 
@@ -147,7 +166,9 @@ Infinitary behält eine Kopie dieser Version, und nur die Kopie leitet jemanden 
   Die Seite des Projekts oder die Seite der Automatisierung zeigt **Vorher**, **Nachher** und **Übernehmen** und behält, was du freigegeben hast, bis du **Übernehmen** wählst.
 - Wenn du ein Repository hinzufügst, dessen Ordner schon etwas festlegt, warten seine Einstellungen auf **Übernehmen**, seine Automatisierungen kommen als Entwürfe an, und seine Leitfäden kommen ausgeschaltet an.
 - Für einen Leitfaden gilt dieselbe Regel: Eine Änderung, die auf dich wartet, zeigt jede geänderte Datei unter **Aus deinen Projekten** in **Einstellungen → Leitfäden**, mit **Vorher**, **Nachher** und **Übernehmen**, und die Version, die du hinzugefügt hast, leitet weiter an, bis du **Übernehmen** wählst.
-- Wenn du ein Repository in ein anderes Projekt verschiebst, sind seine Leitfäden dort aus, bis du sie erneut hinzufügst, und wenn du das Repository entfernst, enden sie sofort.
+- Für ein Panel gilt dieselbe Regel, solange die neue Version nicht mehr liest und tut, als du erlaubt hast.
+  Eine Version, die mehr verlangt, gilt nie durch ein Zusammenführen: Die Version, die du hinzugefügt hast, wird weiter angezeigt, ihr Punkt sagt, dass eine neuere Version mehr verlangt, und **Erlauben** dort oder unter **Einstellungen → Panels** zeigt die Karte erneut.
+- Wenn du ein Repository in ein anderes Projekt verschiebst, sind seine Leitfäden und Panels dort aus, bis du sie erneut hinzufügst, und wenn du das Repository entfernst, enden sie sofort und die gespeicherten Daten seiner Panels werden gelöscht.
 
 Bevor du eine Änderung am Ordner zusammenführst, sagt ihre Karte zum Zusammenführen, was das Zusammenführen bewirkt, etwa „Das Zusammenführen setzt die Sorgfalt dieses Repositorys auf Sorgfältig.“
 

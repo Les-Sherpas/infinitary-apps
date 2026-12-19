@@ -312,6 +312,7 @@ describe("the move card's words for rules in a repository's files", () => {
           automationsAbout: () => 4,
           fileRulesOf: (repoId) => (repoId === "repo-website" ? 2 : 0),
           runbooksOf: (repoId) => (repoId === "repo-website" ? 1 : 0),
+          panelsOf: (repoId) => (repoId === "repo-website" ? 2 : 0),
         }),
       raiseCard: (card) => raised.push(card),
       tell: () => {},
@@ -332,6 +333,10 @@ describe("the move card's words for rules in a repository's files", () => {
     // INF-14675's approved plan, part 1: its runbooks move too, arriving off.
     expect(body).toContain(
       ">1 runbook from the moving repositories' files arrives in Sea off; add it again there to use it.<",
+    );
+    // Part 2: and its panels.
+    expect(body).toContain(
+      ">2 panels from the moving repositories' files arrive in Sea off; add each again there to show it.<",
     );
   });
 });

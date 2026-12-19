@@ -3025,6 +3025,8 @@
 "nowPanelTagsChooseProject" = "Выберите проект, чтобы увидеть его метки";
 "nowPanelTagsNoProject" = "Ни в одном проекте пока нет меток";
 "nowPanelTagsNoneYet" = "В проекте %1$@ пока нет меток";
+"panelAllow" = "Разрешить";
+"panelAsksMore" = "Более новая версия из %1$@ просит читать или делать больше. Эта панель показывает добавленную вами версию, пока вы не разрешите новую.";
 "panelBackgroundExited" = "Фоновая работа этой панели остановилась.";
 "panelBackgroundPaused" = "Фоновая работа этой панели приостановлена: панель сделана для более ранней версии приложения.";
 "panelBackgroundStopped" = "Фоновая работа этой панели перестала отвечать.";
@@ -3129,6 +3131,7 @@
 "panelMarkDeclined" = "Вы выбрали «Не сейчас»: %1$@";
 "panelMarkDetails" = "О панели %1$@";
 "panelMarkFailing" = "Фоновое чтение не удаётся с %1$@";
+"panelMarkMore" = "Новая версия просит больше";
 "panelMarkPaused" = "Фоновая работа приостановлена";
 "panelMarkStopped" = "Фоновая работа остановлена";
 "panelMountFailed" = "Не удалось открыть эту панель.";
@@ -4097,6 +4100,7 @@
 "projectFilesFaultUnknownKey" = "В файле %2$@ есть ключ %1$@, которого файл проекта не принимает.";
 "projectFilesFaultUnpaired" = "Рядом с файлом %2$@ нет файла %1$@.";
 "projectFilesFaultsTitle" = "Ошибки в файлах проекта на коммите %1$@";
+"projectFilesHeldPanel" = "Панель %1$@ сохраняет последнюю добавленную версию.";
 "projectFilesHeldRule" = "Правило %1$@ сохраняет последнюю применённую версию.";
 "projectFilesHeldRunbook" = "Руководство %1$@ сохраняет последнюю применённую версию.";
 "projectFilesHeldSettings" = "Настройки сохраняют последнюю применённую версию.";
@@ -4107,6 +4111,10 @@
 "projectFilesMergeChecksOn" = "После слияния проверки пул-реквестов для этого репозитория станут обязательными.";
 "projectFilesMergeChecksRemoved" = "Слияние вернёт настройке «Требовать проверки пул-реквестов» значение, сохранённое в приложении.";
 "projectFilesMergeOther" = "Слияние изменит файл %1$@, который приложение не читает.";
+"projectFilesMergePanelAdd" = "Слияние добавит панель %1$@ в проект %2$@ в выключенном состоянии.";
+"projectFilesMergePanelAddHere" = "Слияние добавит панель %1$@ в этот проект в выключенном состоянии.";
+"projectFilesMergePanelChange" = "Слияние изменит панель %1$@; версия, которая просит читать или делать больше, ждёт вашего разрешения.";
+"projectFilesMergePanelRemove" = "Слияние удалит панель %1$@.";
 "projectFilesMergePrompt" = "Слияние изменит сообщение правила %1$@.";
 "projectFilesMergeRemove" = "Слияние удалит правило %1$@.";
 "projectFilesMergeRigor" = "Слияние установит для этого репозитория тщательность: %1$@.";
@@ -5953,6 +5961,7 @@
 "settingsModelsSummaryDecisionsUnanswered" = "решения: без ответа";
 "settingsModelsSummaryNew" = "новых: %1$@";
 "settingsModelsSummaryNotInUse" = "не используется: %1$@";
+"settingsOffPanelFromProject" = "Из %1$@";
 "settingsOutsideDataDelete" = "Удалить %1$@";
 "settingsOutsideDataDeleteButton" = "Удалить";
 "settingsOutsideDataDescription" = "Заменяет %3$@, которое прочитали старпом и экипаж, примечанием во всех сохранённых разговорах, которые хранят %1$@ и компьютеры, выполняющие вашу работу. Кроме того, оно удаляется само через %2$@ дн. после прочтения.";
@@ -5978,6 +5987,9 @@
 "settingsPanelsNothing" = "Сейчас нечего показать";
 "settingsPanelsOffIn" = "Скрыта в проекте %1$@";
 "settingsPanelsOffInFilter" = "Скрыта фильтром проектов";
+"settingsPanelsProjectMore" = "Его папка изменилась на коммите %1$@ и теперь просит читать или делать больше. Добавленная вами версия показывается, пока вы не разрешите эту.";
+"settingsPanelsProjectPolicy" = "Не показываются: ваша организация отключила то, что приносят собственные файлы ваших проектов.";
+"settingsPanelsProjectWaiting" = "Его папка изменилась на коммите %1$@ в изменении, которое вы не сливали. Добавленная вами версия показывается, пока вы не примените это изменение.";
 "settingsPanelsProjects" = "Проекты";
 "settingsPanelsProjectsLegend" = "Где показывать панель «%1$@»";
 "settingsPanelsProjectsOf" = "Проекты, где видна панель «%1$@»";
@@ -6429,12 +6441,13 @@
 "settingsRunbooksPanels" = "Пока руководство включено, оно показывает в ваших колонках: %1$@.";
 "settingsRunbooksPersonalPolicy" = "Не используется: ваша организация отключила ваши собственные руководства, включая копии встроенных руководств. Вместо копии используется встроенное руководство, которое она заменяла.";
 "settingsRunbooksProjectAsking" = "Его карточка добавления ждёт вашего ответа.";
+"settingsRunbooksProjectAsksMore" = "Его панели в %1$@ просят читать или делать больше, чем вы согласились. Добавленная вами версия работает, пока вы их не разрешите.";
 "settingsRunbooksProjectBehind" = "Обновите Infinitary на компьютере %1$@, прежде чем он выполнит эту задачу: она использует руководство из файлов вашего проекта, а применять к нему политику умеет только более новая версия.";
 "settingsRunbooksProjectFileAdded" = "Файл %1$@ добавлен";
 "settingsRunbooksProjectFileChanged" = "Файл %1$@ изменён";
 "settingsRunbooksProjectFileRemoved" = "Файл %1$@ удалён";
 "settingsRunbooksProjectFrom" = "Из репозитория %2$@ на коммите %1$@";
-"settingsRunbooksProjectPanels" = "В нём указаны панели %1$@, которые руководство из проекта пока не показывает.";
+"settingsRunbooksProjectPanels" = "Пока оно включено, оно показывает панели %1$@ в этом проекте.";
 "settingsRunbooksProjectPolicy" = "Не используется: ваша организация отключила руководства из собственных файлов ваших проектов.";
 "settingsRunbooksProjectRemoved" = "Его папка удалена на коммите %1$@ в изменении, которое вы не сливали. «Применить» выключит его.";
 "settingsRunbooksProjectReplaces" = "Пока оно включено, руководство «%1$@» выключено для задач этого проекта.";

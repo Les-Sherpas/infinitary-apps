@@ -3323,6 +3323,26 @@
       <string>%1$ld открытые задачи переходят в проект %2$@, номера сохраняются:</string>
     </dict>
   </dict>
+  <key>projectsMovePanels</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld панель из файлов переносимых репозиториев попадёт в проект %2$@ выключенной; чтобы показать её, добавьте её там снова.</string>
+      <key>few</key>
+      <string>%1$ld панели из файлов переносимых репозиториев попадут в проект %2$@ выключенными; чтобы показать каждую, добавьте её там снова.</string>
+      <key>many</key>
+      <string>%1$ld панелей из файлов переносимых репозиториев попадут в проект %2$@ выключенными; чтобы показать каждую, добавьте её там снова.</string>
+      <key>other</key>
+      <string>%1$ld панели из файлов переносимых репозиториев попадут в проект %2$@ выключенными; чтобы показать каждую, добавьте её там снова.</string>
+    </dict>
+  </dict>
   <key>projectsMoveRunbooks</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -3381,6 +3401,26 @@
       <string>Добавить %1$ld проектов?</string>
       <key>other</key>
       <string>Добавить %1$ld проекта?</string>
+    </dict>
+  </dict>
+  <key>projectsSetupPanels</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>В его файлах есть %1$ld панель. Она появится выключенной; включить её можно в Настройках, в разделе «Панели».</string>
+      <key>few</key>
+      <string>В его файлах есть %1$ld панели. Они появятся выключенными; включить каждую можно в Настройках, в разделе «Панели».</string>
+      <key>many</key>
+      <string>В его файлах есть %1$ld панелей. Они появятся выключенными; включить каждую можно в Настройках, в разделе «Панели».</string>
+      <key>other</key>
+      <string>В его файлах есть %1$ld панели. Они появятся выключенными; включить каждую можно в Настройках, в разделе «Панели».</string>
     </dict>
   </dict>
   <key>projectsSetupRunbooks</key>

@@ -623,6 +623,15 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
         readableRequest("inf:settings:runbooks:apply", () =>
           invoke("inf:settings:runbooks:apply", id, commit),
         ),
+      getProjectPanels: () => invoke("inf:settings:project-panels:get"),
+      setProjectPanel: (id, enabled) =>
+        readableRequest("inf:settings:project-panels:set", () =>
+          invoke("inf:settings:project-panels:set", id, enabled),
+        ),
+      applyProjectPanel: (id, commit) =>
+        readableRequest("inf:settings:project-panels:apply", () =>
+          invoke("inf:settings:project-panels:apply", id, commit),
+        ),
       removeRunbook: (id) =>
         readableRequest("inf:settings:runbooks:remove", () =>
           invoke("inf:settings:runbooks:remove", id),
@@ -1125,6 +1134,7 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
         reportMounts: (mounts) => invoke("inf:plugins:personal:mounts", mounts),
         retry: (extensionId, options) => invoke("inf:plugins:retry", extensionId, options),
         update: (extensionId) => invoke("inf:plugins:update", extensionId),
+        allow: (extensionId) => invoke("inf:plugins:allow", extensionId),
         askFirstmate: (extensionId) => invoke("inf:plugins:ask-firstmate", extensionId),
         offPanels: () => invoke("inf:plugins:off-panels"),
         remove: (extensionId, source) =>

@@ -44,6 +44,13 @@ A panel a crewmate is building right now is not removed: the row says "{title} i
 Remove it once that task's turn ends." in `--fg-2`, the task's key a link to it, with an OK in place of the two buttons.
 While a row asks, it does not drag.
 
+**From your projects.**
+Between the key line and Reset, the panels a repository's own `.infinitary` folder brings sit under the micro label "From your projects", grouped by project, each project's name at `--text-sm` weight 500 `--fg-1` over its rows (docs/project-files.md, "Panels").
+Each is a Settings row (`settingRows.tsx`'s `SettingRow`), not a rail row: its title, "From {repository} at {commit}" in its detail and a `Switch` at its end, as Settings → Runbooks lays out a project's runbooks.
+The switch puts up the add card the first time and brings it forward; a folder the app refuses shows its reason in the row's error line and no switch.
+A change waiting on the captain sits in the row's detail in a `--warn-dim` box: the sentence, each changed file Before and After, and a primary Apply, or Allow when the newer version asks to read or do more.
+These rows do not drag; their place on the rails is set as any panel's is, once added.
+
 **Reset.**
 A ghost `Button` sm "Reset to defaults" at the section's end, disabled while a reset would change nothing saved: every panel already sits where it asks to be and no More pick or older saved place is left.
 A first click arms it as a danger `Button` "Confirm reset", and leaving it disarms it; the second puts every panel back in the slot and order it asks for, and leaves each shown, hidden, open or collapsed as it was.
@@ -56,3 +63,4 @@ The row becomes the same question as in Settings → Panels, with Cancel focused
 After Cancel, focus returns to that row's Remove button; after removal it moves to the next Remove button, the preceding one, or the switch if the list is empty.
 The question says when saved data stays with another panel, and closes if the listed panel disappears or its identifying details change.
 There are no switches or drag handles in this list: none of these panels is running.
+A panel from a project's folder has no Remove: its row says "From {project}" at `--fg-3` in its place, since removing its repository or its folder takes it away.

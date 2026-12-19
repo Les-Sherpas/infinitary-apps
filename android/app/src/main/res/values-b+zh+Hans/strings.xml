@@ -3397,6 +3397,8 @@
     <string name="nowPanelTagsChooseProject">选择一个项目以查看它的标签</string>
     <string name="nowPanelTagsNoProject">还没有项目有标签</string>
     <string name="nowPanelTagsNoneYet">%1$s 还没有标签</string>
+    <string name="panelAllow">允许</string>
+    <string name="panelAsksMore">来自 %1$s 的新版本要求读取或执行更多内容。在你允许新版本之前，这个面板继续显示你添加的版本。</string>
     <string name="panelBackgroundExited">这个面板的后台工作已停止。</string>
     <string name="panelBackgroundPaused">这个面板的后台工作已暂停：它是为较早版本的应用制作的。</string>
     <string name="panelBackgroundStopped">这个面板的后台工作停止响应了。</string>
@@ -3507,6 +3509,7 @@
     <string name="panelMarkDeclined">你在 %1$s 上选择了“暂不”</string>
     <string name="panelMarkDetails">关于%1$s</string>
     <string name="panelMarkFailing">后台读取自 %1$s 起一直失败</string>
+    <string name="panelMarkMore">新版本要求更多权限</string>
     <string name="panelMarkPaused">后台工作已暂停</string>
     <string name="panelMarkStopped">后台工作已停止</string>
     <string name="panelMountFailed">无法打开这个面板。</string>
@@ -4565,6 +4568,7 @@
     <string name="projectFilesFaultUnknownKey">%2$s 含有键 %1$s，项目文件不接受它。</string>
     <string name="projectFilesFaultUnpaired">%2$s 旁边没有 %1$s。</string>
     <string name="projectFilesFaultsTitle">项目文件在提交 %1$s 中有问题</string>
+    <string name="projectFilesHeldPanel">面板“%1$s”保留上次添加的版本。</string>
     <string name="projectFilesHeldRule">规则“%1$s”保留上次应用的版本。</string>
     <string name="projectFilesHeldRunbook">操作手册“%1$s”保留上次应用的版本。</string>
     <string name="projectFilesHeldSettings">设置保留上次应用的版本。</string>
@@ -4575,6 +4579,10 @@
     <string name="projectFilesMergeChecksOn">合并后，此仓库要求拉取请求检查。</string>
     <string name="projectFilesMergeChecksRemoved">合并后，“要求拉取请求检查”恢复为应用中保存的值。</string>
     <string name="projectFilesMergeOther">合并会更改 %1$s，应用不会读取该文件。</string>
+    <string name="projectFilesMergePanelAdd">合并会把面板“%1$s”添加到 %2$s，并保持关闭。</string>
+    <string name="projectFilesMergePanelAddHere">合并会把面板“%1$s”添加到此项目，并保持关闭。</string>
+    <string name="projectFilesMergePanelChange">合并会更改面板“%1$s”；要求读取或执行更多内容的版本会等待你允许。</string>
+    <string name="projectFilesMergePanelRemove">合并会移除面板“%1$s”。</string>
     <string name="projectFilesMergePrompt">合并会更改规则“%1$s”的提示词。</string>
     <string name="projectFilesMergeRemove">合并会移除规则“%1$s”。</string>
     <string name="projectFilesMergeRigor">合并后，此仓库的把关设为%1$s。</string>
@@ -4659,6 +4667,9 @@
     <plurals name="projectsMoveOpenTasks">
         <item quantity="other">%1$s 项未完成的任务加入 %2$s，编号不变：</item>
     </plurals>
+    <plurals name="projectsMovePanels">
+        <item quantity="other">所移入仓库的文件中有 %1$s 个面板，会以关闭状态进入 %2$s；要显示，请在那里逐一重新添加。</item>
+    </plurals>
     <plurals name="projectsMoveRunbooks">
         <item quantity="other">所移入仓库的文件中有 %1$s 本操作手册，会以关闭状态进入 %2$s；要使用，请在那里逐一重新添加。</item>
     </plurals>
@@ -4689,6 +4700,9 @@
     <string name="projectsSetupDeliveryLocalOnly">本地合并</string>
     <string name="projectsSetupDeliveryQueuePr">批量拉取请求</string>
     <string name="projectsSetupLeftFolder">它的文件夹还在你的项目文件夹中，所以添加时会关联这个文件夹，而不是再克隆一份。</string>
+    <plurals name="projectsSetupPanels">
+        <item quantity="other">它的文件带有 %1$s 个面板，进入时处于关闭状态；可在“设置”→“面板”中逐一开启。</item>
+    </plurals>
     <plurals name="projectsSetupRunbooks">
         <item quantity="other">它的文件带有 %1$s 本操作手册，进入时处于关闭状态；可在“设置”→“操作手册”中逐一开启。</item>
     </plurals>
@@ -6649,6 +6663,7 @@
     <string name="settingsModelsSummaryDecisionsUnanswered">决定：无人作答</string>
     <string name="settingsModelsSummaryNew">%1$s 个新模型</string>
     <string name="settingsModelsSummaryNotInUse">%1$s 个未使用</string>
+    <string name="settingsOffPanelFromProject">来自 %1$s</string>
     <string name="settingsOutsideDataDelete">删除 %1$s</string>
     <string name="settingsOutsideDataDeleteButton">删除</string>
     <string name="settingsOutsideDataDescription">在 %1$s 以及运行你工作的电脑上的每一段已保存的对话中，把你的大副和船员读过的 %3$s替换成一条说明。它在被读取 %2$s 天后也会自行删除。</string>
@@ -6674,6 +6689,9 @@
     <string name="settingsPanelsNothing">目前没有可显示的内容</string>
     <string name="settingsPanelsOffIn">在 %1$s 中关闭</string>
     <string name="settingsPanelsOffInFilter">因项目筛选关闭</string>
+    <string name="settingsPanelsProjectMore">它的文件夹在提交 %1$s 中被更改，现在要求读取或执行更多内容。在你允许此版本之前，仍显示你添加的版本。</string>
+    <string name="settingsPanelsProjectPolicy">不显示：你的组织关闭了来自你项目自身文件的内容。</string>
+    <string name="settingsPanelsProjectWaiting">它的文件夹在提交 %1$s 中被更改，该更改不是你合并的。在你应用此更改之前，仍显示你添加的版本。</string>
     <string name="settingsPanelsProjects">项目</string>
     <string name="settingsPanelsProjectsLegend">在以下项目显示 %1$s</string>
     <string name="settingsPanelsProjectsOf">显示 %1$s 的项目</string>
@@ -7179,12 +7197,13 @@
     <string name="settingsRunbooksPanels">开启时，会在侧栏上显示 %1$s。</string>
     <string name="settingsRunbooksPersonalPolicy">未使用：你的组织关闭了你自己的操作手册，包括你复制的内置操作手册。被你的副本替换的内置操作手册会代替它使用。</string>
     <string name="settingsRunbooksProjectAsking">它的添加卡片正在等你回答。</string>
+    <string name="settingsRunbooksProjectAsksMore">它在 %1$s 的面板要求读取或执行超出你同意范围的内容。在你允许之前，仍使用你添加的版本。</string>
     <string name="settingsRunbooksProjectBehind">请先在 %1$s 上更新 Infinitary，再让它运行此任务：此任务使用了来自你项目文件的操作手册，只有较新的版本才会对它执行组织的策略。</string>
     <string name="settingsRunbooksProjectFileAdded">已添加 %1$s</string>
     <string name="settingsRunbooksProjectFileChanged">已更改 %1$s</string>
     <string name="settingsRunbooksProjectFileRemoved">已移除 %1$s</string>
     <string name="settingsRunbooksProjectFrom">来自 %2$s，提交 %1$s</string>
-    <string name="settingsRunbooksProjectPanels">它列出了面板 %1$s，但项目的操作手册暂时还不会显示面板。</string>
+    <string name="settingsRunbooksProjectPanels">开启时，它会在此项目中显示面板 %1$s。</string>
     <string name="settingsRunbooksProjectPolicy">未使用：你的组织关闭了来自你项目自身文件的操作手册。</string>
     <string name="settingsRunbooksProjectRemoved">它的文件夹在提交 %1$s 中被移除，该更改不是你合并的。应用会关闭它。</string>
     <string name="settingsRunbooksProjectReplaces">它开启期间，%1$s 在此项目的任务中保持关闭。</string>

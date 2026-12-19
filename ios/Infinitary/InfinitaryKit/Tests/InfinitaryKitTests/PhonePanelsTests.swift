@@ -142,6 +142,28 @@ struct PhonePanelsTests {
         #expect(idle.statusSections.map(\.key) == ["paused"])
     }
 
+    /// INF-14683 (done when: "iPhone and Android Panels tabs draw it with the project's name as owner"): a panel from a
+    /// project's own folder names its project in the header, and a newer version asking for more puts a captain-toned
+    /// "more" section after paused work, as the desktop's `panelStatusSections` does; an older computer sends neither field.
+    @Test func aProjectPanelNamesItsProjectAndAsksForMore() throws {
+        guard case .object(var entry) = try panel("deploys-1a2b3c4d", by: "Shop") else { Issue.record("no panel"); return }
+        entry["project"] = try PhoneJSON.read(["id": "proj-1", "name": "Shop"] as [String: Any])
+        entry["paused"] = try PhoneJSON.read(["api": 1, "serves": [2], "asked": false] as [String: Any])
+        entry["asksMore"] = .bool(true)
+        let decoded = try #require(PhonePanelList.decode(.object(["extensions": .array([.object(entry)])])).first)
+        #expect(decoded.owner == "Shop")
+        #expect(decoded.project == PhonePanel.Project(id: "proj-1", name: "Shop"))
+        #expect(decoded.statusSections.map(\.key) == ["paused", "more"])
+        #expect(decoded.statusSections.map(\.tone) == ["idle", "captain"])
+        guard case .more(let project) = decoded.statusSections[1] else { Issue.record("no more section"); return }
+        #expect(project == "Shop")
+        // A plugin's panel that says asksMore without a project draws no section: only a project panel can ask.
+        entry["project"] = nil
+        entry["paused"] = nil
+        let plugin = try #require(PhonePanelList.decode(.object(["extensions": .array([.object(entry)])])).first)
+        #expect(plugin.statusSections.isEmpty)
+    }
+
     @Test func aLibraryFileThatFailsItsPinIsRefused() throws {
         let good = Data("export const a = 1;".utf8)
         let answer = { (pin: String) in PhoneJSON.object(["version": .string("1.0.0"), "files": .array([.object([
